@@ -74,7 +74,7 @@
 ; What a man has on: every article of apparel he wears, each on the body part its own `worn-on`
 ; names - a bowler on his head, a band on his left ring finger. Seen with him, and held as
 ; {<man> wear <article> <part>}: the part rides as the aux, read off the article.
-(attr wear (type entity array 16) (per obs) (auto-percept) (lookup-aux worn-on) (belief-timeout 3 h))
+(attr wear (type entity array 16) (per obs) (auto-percept) (lookup-aux worn-on) (belief-timeout 3 h) (noted-within 60))
 ; The body part an article of apparel is worn on (a body-part kind); read off it into its wearer's
 ; `wear` beliefs, never perceived as a fact of the article alone.
 (attr worn-on (type kind body-part) (imperceptible))
@@ -99,21 +99,22 @@
 (attr age-span (type kind age-band array 3) (per obs) (auto-percept))
 ; gender / appearance / height / girth are conceptual: kind-typed, value is an
 ; ontology term. @excl now lives on the concept in concepts.mon (rule 4b / 5).
-(attr gender (type kind) (per obs) (auto-percept))
-(attr appearance (type kind) (per obs) (auto-percept))
-(attr height (type kind) (per obs) (auto-percept))
-(attr girth (type kind) (per obs) (auto-percept))
+(attr gender (type kind) (per obs) (auto-percept) (noted-within 60))
+(attr appearance (type kind) (per obs) (auto-percept) (noted-within 20))
+(attr height (type kind) (per obs) (auto-percept) (noted-within 60))
+(attr girth (type kind) (per obs) (auto-percept) (noted-within 60))
 ; Hair / eye colour - observable physical traits (serial_predation
-; generalized fixation). Kind-typed; seeded at creation from the
-; hereditary trait tables (hair-color.txt / eye-color.txt).
-(attr hair-color (type kind color) (per obs) (auto-percept))
-(attr eye-color (type kind color) (per obs) (auto-percept))
+; generalized fixation). Kind-typed; dealt at birth from the hereditary
+; trait tables (funcs/human-traits.mc). Beyond noted-within a look takes in
+; only the colour's coarse kind (dark-color / light-color).
+(attr hair-color (type kind color) (per obs) (auto-percept) (noted-within 20) (coarse-within 40))
+(attr eye-color (type kind color) (per obs) (auto-percept) (noted-within 2) (coarse-within 5))
 ; How much hair he has and the facial hair he wears, each a leaf of the body-feature an outfit's
 ; mesh socket shows (funcs/looks.mc).
-(attr hair (type kind hair) (per obs) (auto-percept))
-(attr facial-hair (type kind facial-hair) (per obs) (auto-percept))
+(attr hair (type kind hair) (per obs) (auto-percept) (noted-within 20))
+(attr facial-hair (type kind facial-hair) (per obs) (auto-percept) (noted-within 20))
 ; How he moves, set by the acts that move him (derive-gait) and seen only while one runs.
-(attr gait (type kind gait) (per obs) (auto-percept) (seen-during WALK RUN SUPER-RUN))
+(attr gait (type kind gait) (per obs) (auto-percept) (seen-during WALK RUN SUPER-RUN) (noted-within 60))
 ; A lame leg, 0 none .. 1 crippled: dealt at birth; a leg injury will raise it. It alone limps him.
 (attr lameness (type float) (range 0 1) (int-per feel) (ext-per imperceptible) (state-flags-tar @excl))
 ; One person's own hand. Not seen by looking at him: it is known from what he writes,
@@ -403,7 +404,7 @@
 ; auto-percept, so anyone who looks at the body or the prop reads it: that IS
 ; the evidence channel. Wired onto the body-part archetypes, prop and
 ; structure-part; the .mc (yield-evidence ..) macro is the writer.
-(attr blemishes (type kind blemish array 8 overwrite-last) (state "blemish") (per obs) (auto-percept))
+(attr blemishes (type kind blemish array 8 overwrite-last) (state "blemish") (per obs) (auto-percept) (noted-within 5))
 ; The day a body part was last wounded, which its wounds heal from (funcs/wounds.mc).
 (attr wounded-at (type date) (state-flags-tar @excl) (imperceptible))
 

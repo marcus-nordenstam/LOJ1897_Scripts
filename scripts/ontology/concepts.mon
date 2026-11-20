@@ -874,9 +874,14 @@
       (children english irish st-revieran french)))
 
   (child physical-quality
+    ; A look too far to tell black from brown takes in only that the colour is dark: dark-color and
+    ; light-color are (coarse).
     (child color
-      (children blue brown green grey hazel black red auburn
-                blonde white))
+      (child dark-color (coarse)
+        (children black brown auburn))
+      (child light-color (coarse)
+        (children white grey blonde))
+      (children blue green hazel red))
     (child gender
       (children male female))
     (child appearance
