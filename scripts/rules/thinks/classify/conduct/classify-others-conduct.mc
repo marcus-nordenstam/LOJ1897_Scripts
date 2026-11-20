@@ -6,7 +6,7 @@
 ; evidence exists (the dark-tetrad impressions), so a dim @self has heard ill of drops to
 ; `lax`; a dim it has no evidence for is simply not minted and reads `fair` in the fold
 ; (unknown -> benefit of the doubt). So an observer thinks worse of someone only as it
-; witnesses bad character - reputation is evidence-grounded and non-uniform.
+; witnesses bad character - reputation rests on evidence and is non-uniform.
 ;
 ; Mapping: callous / selfish (psychopathy / narcissism) -> lax honesty + generosity.
 ; diligence has no abduced impression, so it is never banded down for others (always reads

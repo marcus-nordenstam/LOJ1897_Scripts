@@ -837,7 +837,7 @@
   ?asks)
 
 ; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a clause with no
-; interval - and each person, with the line that grounds it: (knows ?who ?fact) answers as (prob ..)
+; interval - and each person, with the line it rests on: (knows ?who ?fact) answers as (prob ..)
 ; does, (knows /not ..) whether he is taken NOT to know it, (knows .. /why) the line. A line marks
 ; every fact it carries, for its speaker and for everyone who heard it.
 

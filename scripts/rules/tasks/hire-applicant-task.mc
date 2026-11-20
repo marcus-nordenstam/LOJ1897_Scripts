@@ -26,7 +26,7 @@
   (role ?org {@self duty-to ?org recruit-staff}
     (and
       ; THE PAPER MAN AND THE MAN: the officer heard of him off a form - a name, realis and
-      ; ungrounded. The man at the counter carries the same name; reconcile them, so what was
+      ; unperceived. The man at the counter carries the same name; reconcile them, so what was
       ; promised to the one on paper is now known of the one in the room.
       (try
         (role ?applicant {?applicant name ?pname}

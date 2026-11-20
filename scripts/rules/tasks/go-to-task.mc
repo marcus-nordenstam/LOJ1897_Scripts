@@ -54,7 +54,7 @@
 ; whose address he knows.
 (define-func go-reachable (?dest)
   (cond (case (is-spot ?dest) @true)
-        (else (or (grounded ?dest)
+        (else (or (perceived ?dest)
                   (substantial (tolerate (spatial ?dest space)))
                   (substantial (any {?dest address}))))))
 

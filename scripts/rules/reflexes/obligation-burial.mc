@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; obligation-burial - a priest who learns of an unburied death owes the dead man his burial,
-; grounded in his office; learning the body buried, by his own rite or another's, discharges it.
+; owed by his office; learning the body buried, by his own rite or another's, discharges it.
 ; ----------------------------------------------------------------------------
 
 (reflex {?corpse condition [k dead]}

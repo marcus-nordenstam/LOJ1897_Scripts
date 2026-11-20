@@ -441,7 +441,7 @@
   ; is {host, date} (a host throws at most one thing per date). The appointment
   ; beliefs that carry it are {@self organize <occ>} (host) and the told copy
   ; of the host's own {<host> invite @self /aux <occ>} (guest).
-  (child occasion (grounding-anchors host held-on)
+  (child occasion (anchors host held-on)
     (decorations (states host venue held-on hours))
     (children dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day))
 
@@ -451,7 +451,7 @@
   ; taking part), where and when ({<conv> venue <space> /i <began> <ended>}) and the
   ; occasion it was part of ({<conv> occasion <occasion>}), said instead of the venue when
   ; held. The live contract between the participants is its public bb (funcs/talk.mc).
-  (child talk (grounding-anchors participant (prefer occasion venue))
+  (child talk (anchors participant (prefer occasion venue))
     (decorations (states participant venue occasion)))
 
   ; Intoxicants - the abstract substance an NPC can form a `craving` for
@@ -475,7 +475,7 @@
   ; ANCHORS. A post is pinned by the org that keeps it and that org's own id for the
   ; seat: (org, job-id). Not by who holds it - a job outlives its holder, and the
   ; next clerk in the chair has the SAME job, not a new one.
-  (child org-pos (grounding-anchors org job-id)
+  (child org-pos (anchors org job-id)
     (decorations
       (states org since offered-to job-id level salary working-hours))
     (children apprenticeship-pos membership)
@@ -560,7 +560,7 @@
       (children suffrage-movement)))
   ; ANCHORS. An org is pinned by its NAME - unique in this world - so a mind that
   ; hears of one and later learns its name knows it for the org it already knew of.
-  (child org (grounding-anchors name)
+  (child org (anchors name)
     (decorations
       (states employee-register membership-roll sell duty-holder display-ad founder job owns-building
               record workplace))
@@ -625,7 +625,7 @@
   ; mx_make_human (upper/middle/lower). Turning it into a fully derived
   ; belief - the eight-value form, classified from prestige + breeding +
   ; wealth - is future work and needs founder-seeded title/lineage/education
-  ; grounding.
+  ; to stand on.
   ; ----------------------------------------------------------------------
   (child economic-situation
     (children destitute poor struggling-finances stable-finances comfortable prosperous wealthy))

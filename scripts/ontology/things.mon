@@ -17,9 +17,9 @@
       (children robot cyborg)
       (child animal
         ; ANCHORS. A man is matched by his NAME: the man read of on an application and
-        ; the man at the counter are one the moment both are named the same. Grounding
-        ; itself comes from PERCEIVING him - this is the key that finds the pair.
-        (child human (grounding-anchors name)
+        ; the man at the counter are one the moment both are named the same. Only seeing
+        ; him perceives him - the name is the key that finds the pair.
+        (child human (anchors name)
           (decorations
             (states physical-mobility alertness satiety ease stimulation company wedding-day obligation todo frequent facing
                     know withhold avoid expect-answer expect-question meet threaten commission hired-by
@@ -378,7 +378,7 @@
         (decorations (states declares-org author write-date))
         (children diploma)
         ; A letter is said by its envelope: "your letter to me of the 14th".
-        (child letter (grounding-anchors author addressee write-date)
+        (child letter (anchors author addressee write-date)
           (children adverts-letter)
           ; The occasion aspect's invitation: its writing names the occasion, and
           ; holding one is how a guest knows an occasion exists at all.
@@ -453,12 +453,12 @@
         ; it stands. Every recruiting fact lives here rather than in an officer's
         ; memory, so the book outlives the man keeping it and a second officer reads
         ; the same picture.
-        (child employee-register (grounding-anchors name))
+        (child employee-register (anchors name))
         ; membership-roll - a club's members. A club has MEMBERS, not posts: nothing
         ; stands vacant, nothing is advertised, nobody holds a rank. Its own kind
         ; because sharing the register's was what let three row shapes live under one
         ; schema.
-        (child membership-roll (grounding-anchors name))
+        (child membership-roll (anchors name))
         ; job-posting - the notice a recruiting officer pins to the parish board: a
         ; table of job-kind / org-name / apply-at (the address to present oneself at),
         ; the application form's twin. Read, it yields the reader's own beliefs about a
@@ -582,9 +582,9 @@
         (children home-office-arrangement bedroom-arrangement)))
     ; Man-made structures
     ; ANCHORS. A place is matched by its ADDRESS: the room a notice sends a man to and the
-    ; room he walks into are one when the address agrees. Grounding is still the WALKING
+    ; room he walks into are one when the address agrees. Perceiving it is still the WALKING
     ; IN - an address off a page tells you where a place is, not which place you are in.
-    (child structure (grounding-anchors address)
+    (child structure (anchors address)
       (decorations
         (states breakfast-hour lunch-hour supper-hour)
         (attrs variant birth-date era-min era-max address nav-mesh blocks-nav-terrain)
@@ -797,7 +797,7 @@
   ; ANCHORS. A space is matched by its ADDRESS, exactly as a structure is - the back-office a
   ; notice names and the back-office a man walks into are one place when the address agrees.
   ; A town carries no address, so it inherits the decl and never uses it.
-  (child space (+ per obs) (grounding-anchors address)
+  (child space (+ per obs) (anchors address)
     (decorations (states occupant tenant))
     ; An open part of a room or of an open-air structure - the bar-back, a stage: stood in, its
     ; floor the floor of the space it lies in, never a room of its own.

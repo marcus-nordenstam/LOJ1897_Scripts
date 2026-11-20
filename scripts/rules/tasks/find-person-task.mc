@@ -23,7 +23,7 @@
                  (not (premises-searched ?last ?find-person)))
            (effects (maintain-proposal {@self wander ?last} /tolerate-fail))))
     (try (role ?home {?person home ?home}
-                     (grounded ?home)
+                     (perceived ?home)
                      (one-premises ?home)
                      (not (premises-searched ?home ?find-person))
            (effects (maintain-proposal {@self wander ?home} /tolerate-fail))))
@@ -32,7 +32,7 @@
              (role ?wp {?org workplace ?wp}
                (when (place-holding ?wp): ?work
                      (substantial ?work)
-                     (grounded ?work)
+                     (perceived ?work)
                      (not (premises-searched ?work ?find-person)))
                (effects (maintain-proposal {@self wander ?work} /tolerate-fail))))))
     (try (belief (substantial (seen-house-of ?person))

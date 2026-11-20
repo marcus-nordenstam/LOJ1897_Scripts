@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; confess_by_letter (think) - the POSTED half of grounding reciprocal
+; confess_by_letter (think) - the POSTED half of reciprocal
 ; courtship. confess-fancy declares in person, but a suitor and a SPECIFIC
 ; beloved rarely share a room, so a spoken confession almost never gets its
 ; chance. This is how it travels the rest of the time: @self writes the beloved a

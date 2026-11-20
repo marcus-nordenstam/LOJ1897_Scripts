@@ -10,7 +10,7 @@
 ; The (do ...) block runs per ?victim (after the role binds) and tolerantly
 ; captures the mockable material @self holds about the victim (each capture holds
 ; the whole belief, or @unknown) - only what @self knows or can
-; see, so the insult is grounded. ?low_aspect is the single worst of the four
+; see, so the insult rests on what he knows. ?low_aspect is the single worst of the four
 ; amiable traits; ?volatility the hot-head extreme. The barb_ladder cells read those
 ; handles by context: a high anger load -> the displaced-anger lash-out (perceptual
 ; barbs, what is at hand); otherwise the dispositional put-down (status barbs). A

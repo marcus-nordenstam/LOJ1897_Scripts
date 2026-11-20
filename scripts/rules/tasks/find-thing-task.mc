@@ -9,7 +9,7 @@
 ; report is still nowhere he can walk to.
 (define-func find-thing-known (?thing ?place)
   (flip (substantial ?place)
-        (and (flip (is-object ?thing) (grounded ?thing) @true)
+        (and (flip (is-object ?thing) (perceived ?thing) @true)
              (within-place ?thing ?place))
         (placed ?thing)))
 
