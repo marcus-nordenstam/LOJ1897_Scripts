@@ -45,6 +45,10 @@ clock-name: 12 noon
 clock-about: about {t}
 clock-forgotten: some time that day
 
+; The small words a name spelled from the world (a street, a house) keeps lower case after its first
+; word; every other word of it is said with its capital - "Rue de Valette", "Rue St Francis".
+name-particle: de du des la le les en of the and on upon
+
 ; Ones
 number 0 = zero
 number 1 = one

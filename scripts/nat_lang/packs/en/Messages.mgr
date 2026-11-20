@@ -47,14 +47,25 @@
 :: realize-only elaborated flowery
 .
 
-; A beat that says what a man said: its clock first, the line after it - "About noon she said: ..".
+; A beat that says what a man said: its clock first, the line after it - "At about noon, she said: ..";
+; a clock told only as a part of the day is said bare - "In the evening, she said: ..".
+"at $t(NP) ++, $sub_np(NP) said ++: $msg(MSG)"
+( msg [] $t(NP) { $sub_np(NP) /past SAY $msg(MSG) ? } )
+:: realize-only when:said-beat-on-dial
+.
+
 "$t(NP) ++, $sub_np(NP) said ++: $msg(MSG)"
 ( msg [] $t(NP) { $sub_np(NP) /past SAY $msg(MSG) ? } )
 :: realize-only
 .
 
 ; A beat of what happened, said with the clock it began at: "Mary Le Feuvre drank claret at about ten
-; to nine at night".
+; to nine at night", "at noon"; a clock told only as a part of the day bare - "in the evening".
+"$st(ST) at $t(NP)"
+( msg [] $t(NP) $st(ST) )
+:: realize-only when:beat-on-dial
+.
+
 "$st(ST) $t(NP)"
 ( msg [] $t(NP) $st(ST) )
 :: realize-only

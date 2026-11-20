@@ -134,6 +134,14 @@
         (case (unknown ?began) @true)
         (else (> ?began ?after))))
 
+; A beat's clock ?clock is said "at" it when told off the dial: "at noon", "at about seven", never "at in
+; the evening" (Messages.mgr :: when:beat-on-dial, when:said-beat-on-dial).
+(define-func beat-on-dial (?clock ?act)
+  (clock-on-dial ?clock))
+
+(define-func said-beat-on-dial (?clock ?who ?said)
+  (clock-on-dial ?clock))
+
 ; The line a man told @self ?belief in, or @nothing when he saw it himself.
 (define-func told-line (?belief)
   (bind @nothing ?line)
