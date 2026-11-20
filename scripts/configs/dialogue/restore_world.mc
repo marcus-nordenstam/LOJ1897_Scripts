@@ -1,5 +1,5 @@
 ; The restore gauntlet's world (Merlin tests/talkie/restore/): the town at the func tests' founder
-; density, lived through the first window and saved on its Sunday afternoon, when the town is awake
+; density, lived a year to the January 1701 window and saved on its Sunday afternoon, when the town is awake
 ; (run_restore_tests.ps1), then restored for every script. What the scripts judge is that a lived,
 ; saved and restored mind still talks: they read nothing the run happened to do, only what each man's
 ; own restored memory holds and what the player tells him. Three residents are cast, the first three
