@@ -69,13 +69,13 @@
       ; The mockable material, read per victim; a read he has no answer to is @unknown.
       ; Each capture holds the whole belief.
       (do
-        (tolerate (any {?victim girth ?}):?girth)
-        (tolerate (any {?victim height ?}):?height)
-        (tolerate (any {?victim sobriety ?}):?sobriety)
-        (tolerate (lowest /target {?victim politeness|industriousness|orderliness|compassion ?}):?low_aspect)
-        (tolerate (any {?victim volatility ?}):?volatility)
-        (tolerate (any {?victim class-situation [k lower]}):?class-situation)
-        (tolerate (any {?victim prestige ?}):?prestige))
+        (any {?victim girth ?}):?girth
+        (any {?victim height ?}):?height
+        (any {?victim sobriety ?}):?sobriety
+        (lowest /target {?victim politeness|industriousness|orderliness|compassion ?}):?low_aspect
+        (any {?victim volatility ?}):?volatility
+        (any {?victim class-situation [k lower]}):?class-situation
+        (any {?victim prestige ?}):?prestige)
 
       ; Compose the barb: context is the anger-driven ladder choice; ?barb the
       ; belief @self voices. No material in that context -> nothing binds -> silence.

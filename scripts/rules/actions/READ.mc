@@ -108,7 +108,7 @@
       (on [k articles-of-incorporation]
         (adopt-aoc ?doc))
       (on [k employee-register]
-        (tolerate (any {? employee-register ?doc}): ?employee-register)
+        (any {? employee-register ?doc}): ?employee-register
         (if (substantial ?employee-register)
             (then
               (bind ?employee-register.subject ?eorg)

@@ -29,7 +29,7 @@
     (effects
       ; Sobriety: the inverse of accumulated intoxication, hard-capped at 0.15 once a standing
       ; craving for drink has formed, and docked 0.25 x the gambling-addiction severity.
-      (tolerate (prob {@self craving ?})): ?craving
+      (prob {@self craving ?}): ?craving
       (bind (- 1.0 ?intoxication) ?sober)
       (mint-band {@self honesty}    (/ (+ ?politeness (- 1.0 ?machiavellianism)) 2.0)
         [k good] 0.66 [k fair] 0.33 [k lax] -1)

@@ -49,10 +49,10 @@
 
       ; The moral material @self can voice, read per victim - each tolerant.
       (do
-        (tolerate (any {?victim break-off|disinherit ? /ever}):?misdeed)
-        (tolerate (any {?victim sobriety ?}):?sobriety)
-        (tolerate (any {?victim lover ?}):?lover)
-        (tolerate (any {?victim decorum ?}):?decorum))
+        (any {?victim break-off|disinherit ? /ever}):?misdeed
+        (any {?victim sobriety ?}):?sobriety
+        (any {?victim lover ?}):?lover
+        (any {?victim decorum ?}):?decorum)
 
       (select-row (table contempt_ladder)
         (bind context ?ctx)
