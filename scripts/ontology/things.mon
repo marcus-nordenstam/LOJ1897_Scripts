@@ -681,23 +681,23 @@
         ; motor that drives no bone - must be declared last (init_motor_set checks it).
         (child legs (motor))
         (child head (motor)
-          (decorations (attrs -variant -birth-date -name blemishes))
+          (decorations (attrs -variant -birth-date -name blemishes wounded-at))
           (population (cap 4096) (non-occluder)))
         (child hand
           (child right-hand (motor) (side right)
             (decorations
-              (attrs -variant -birth-date -name blemishes)
+              (attrs -variant -birth-date -name blemishes wounded-at)
               (spatials grip)
               (structs right-ring-finger))
             (population (cap 4352) (non-occluder)))
           (child left-hand (motor) (side left)
             (decorations
-              (attrs -variant -birth-date -name blemishes)
+              (attrs -variant -birth-date -name blemishes wounded-at)
               (spatials grip)
               (structs left-ring-finger))
             (population (cap 4352) (non-occluder))))
         (child mouth (motor)
-          (decorations (attrs -variant -birth-date -name blemishes))
+          (decorations (attrs -variant -birth-date -name blemishes wounded-at))
           (population (cap 4096) (non-occluder)))
         (child eyes (motor))
         (child eyelid (motor))
@@ -707,14 +707,14 @@
         (child left-arm (motor) (side left))
         (child finger
           (decorations
-            (attrs -variant -birth-date -name blemishes)
+            (attrs -variant -birth-date -name blemishes wounded-at)
             (spatials grip))
           (population (cap 8704) (non-occluder))
           (child ring-finger
             (child left-ring-finger (side left))
             (child right-ring-finger (side right))))
         (child eye
-          (decorations (attrs -variant -birth-date -name blemishes))
+          (decorations (attrs -variant -birth-date -name blemishes wounded-at))
           (population (cap 8704) (non-occluder))
           (child left-eye (side left))
           (child right-eye (side right)))
@@ -724,7 +724,7 @@
         ; (neck, arm, leg, lungs) land alongside the method rows
         ; that need them.
         (child torso
-          (decorations (attrs -variant -birth-date -name blemishes))
+          (decorations (attrs -variant -birth-date -name blemishes wounded-at))
           (population (cap 4096) (non-occluder)))
         ; Parts apparel is worn on and nothing acts with: the neck a cravat goes round, the feet
         ; boots go on. The legs trousers go on are the legs motor above.

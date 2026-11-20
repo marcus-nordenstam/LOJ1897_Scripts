@@ -36,10 +36,12 @@
 ; wound / stain / mark). Written to the struck part's `blemishes` attr, which is /obs +
 ; auto-percept, so anyone who looks at the body reads it - that is the whole evidence
 ; channel. Every blow leaves its own mark, so a part struck twice carries the leaf twice; a
-; body with no such part is a no-op.
+; body with no such part is a no-op. A wound dates its part, which it heals from (wounds.mc).
 (define-func /inline yield-evidence (?ye-target ?ye-site ?ye-blemish)
   (for-each ?ye-part (spatial ?ye-target parts ?ye-site /env) [/limit 1]
-    (add-attr-item ?ye-part blemishes ?ye-blemish)))
+    (add-attr-item ?ye-part blemishes ?ye-blemish)
+    (if (is-a ?ye-blemish [k wound])
+        (then (set-attr ?ye-part wounded-at (time date))))))
 
 ; (kill-blow ?foe ?method): the fatal physics - the crime row (goal kill, task the
 ; specific verb), the objective violent death-cause on the corpse, then (die) (NO

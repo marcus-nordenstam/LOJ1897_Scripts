@@ -54,11 +54,10 @@
     (set-attr ?baby birth-date (create-date (time year) (time month) (time day)))
     (start-aging ?baby)
     (seed-carrying-cash-pile ?baby)
+    (seed-human-vitals ?baby)
     ; The parents are read off the act's abs twin: inside the baby's mind the
     ; mother's own symbols name nothing.
     (enter-mind ?baby)
-    ; The body is the baby's own - (private) - so it is seeded from inside its mind.
-    (seed-human-vitals @self)
     (observe ?xgive-birth.subject): ?known-mother
     (observe ?xgive-birth.target): ?known-father
     (begin-belief {@self mother ?known-mother})

@@ -8,14 +8,17 @@
 ; Two rules:
 ;   - sleep        : tired or sleepy -> go-to-bed (tasks/go-to-bed-task.mc), which goes home to
 ;                    a bedroom and SLEEPs there; a need while tired, a crisis once sleepy. A
-;                    night's unslept debt tires him in the day, and that is a nap.
+;                    night's unslept debt tires him in the day, and that is a nap. A pain that
+;                    would rouse him keeps him from sleep until it fades.
 ;   - idle-go-home : the mild fallback - when nothing pulls you, drift home.
 ; ----------------------------------------------------------------------------
 
 (include "../../macros/intensity-macros.mc")
+(include "../../macros/physiology-macros.mc")
 
 (driver sleep-driver
-  (belief {@self alertness [k tired|sleepy]}
+  (belief {@self alertness [k tired|sleepy]} {@self pain ?pain}
+    (when (< ?pain (rousing_pain)))
     (role ?home {@self home ?home}
       (declare-utility (flip {@self alertness [k sleepy]} crisis need) default)
       (effects (maintain-proposal {@self go-to-bed ?home})))))

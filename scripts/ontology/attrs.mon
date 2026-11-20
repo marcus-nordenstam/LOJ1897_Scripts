@@ -135,7 +135,7 @@
 ; sleepiness, only as the {@self alertness alert|tired|sleepy} band run_physiology
 ; mints. The sleep act's completion reduces it (1/6 per hour slept), waking time
 ; accrues it.
-(attr fatigue (type float) (range 0 2) (imperceptible) (private) (state-flags-tar @excl))
+(attr fatigue (type float) (range 0 2) (imperceptible) (think-mutable) (state-flags-tar @excl))
 
 ; Chronotype, the hours a man's body clock runs behind the town's (negative = ahead): an early
 ; riser sleeps, wakes and hungers before his household, a night owl after. Dealt at birth.
@@ -149,35 +149,35 @@
 ; reduce it (meal size is authored in the meal events via set-attr). Meal UTILITY
 ; is proximity to the household mealtime, never hunger (tell-only comms plan,
 ; ruling 10).
-(attr hunger (type float) (range 0 2) (imperceptible) (private) (state-flags-tar @excl))
+(attr hunger (type float) (range 0 2) (imperceptible) (think-mutable) (state-flags-tar @excl))
 
 ; Adrenaline, the fight-or-flight surge (0 calm .. 1 full surge). Pumped to 1 by the
 ; fight / flee / scream acts and by being struck; decays back to 0 over ~1h of non-fight
 ; acts (the post-fight crash). It MASKS the perceived physiological drives: the run_physiology
 ; func derives sleepiness = fatigue*(1-adrenaline) and appetite = hunger*(1-adrenaline), so a
 ; combatant does not feel tired / hungry mid-fight and then crashes once it fades.
-(attr adrenaline (type float) (range 0 1) (imperceptible) (private) (state-flags-tar @excl))
+(attr adrenaline (type float) (range 0 1) (imperceptible) (think-mutable) (state-flags-tar @excl))
 
 ; Sleepiness = the ADRENALINE-MASKED fatigue (raw fatigue is the untouched debt). Derived by the
 ; run_physiology func; drops to ~0 during a fight, re-emerges at full on the crash. Imperceptible:
 ; the mind knows it only as its {@self alertness <band>}, which run_physiology mints.
-(attr sleepiness (type float) (range 0 2) (imperceptible) (private) (state-flags-tar @excl))
-; The felt hurt of the body, 0 none .. 1 agony. A blow writes it on its victim (PUNCH /
-; SHOOT / STRANGLE through inflict-pain); only its bearer feels it.
-(attr pain (type float) (range 0 1) (int-per feel) (ext-per imperceptible) (state-flags-tar @excl))
+(attr sleepiness (type float) (range 0 2) (imperceptible) (think-mutable) (state-flags-tar @excl))
+; The felt hurt of the body, 0 none .. 1 agony: a blow's sting (inflict-pain) fading toward the
+; ache of his unhealed wounds (run_physiology). Only its bearer feels it.
+(attr pain (type float) (range 0 1) (int-per feel) (ext-per imperceptible) (think-mutable) (state-flags-tar @excl))
 ; The coin pile a man carries stowed about him: his carrying-cash-pile. Felt by him, unseen by others.
 (attr carrying-cash-pile (type entity) (int-per feel) (ext-per imperceptible))
 
 ; Appetite = the ADRENALINE-MASKED hunger (raw hunger is the untouched debt). Derived by the
 ; run_physiology func; suppressed mid-fight. Imperceptible: the mind knows it only as its
 ; {@self satiety <band>}, which run_physiology mints.
-(attr appetite (type float) (range 0 2) (imperceptible) (private) (state-flags-tar @excl))
+(attr appetite (type float) (range 0 2) (imperceptible) (think-mutable) (state-flags-tar @excl))
 
 ; The leisure drives (funcs/leisure-drives.mc), known to the mind only as its ease, stimulation
 ; and company bands; social-hunger below zero is the fatigue of too much company.
-(attr strain (type float) (range 0 1) (imperceptible) (private) (state-flags-tar @excl))
-(attr tedium (type float) (range 0 1) (imperceptible) (private) (state-flags-tar @excl))
-(attr social-hunger (type float) (range -1 1) (imperceptible) (private) (state-flags-tar @excl))
+(attr strain (type float) (range 0 1) (imperceptible) (think-mutable) (state-flags-tar @excl))
+(attr tedium (type float) (range 0 1) (imperceptible) (think-mutable) (state-flags-tar @excl))
+(attr social-hunger (type float) (range -1 1) (imperceptible) (think-mutable) (state-flags-tar @excl))
 
 ; Emigration marker (0 / 1). Set by (mark-emigrating @self) in the per-NPC
 ; emigration think event; the zero-role (sweep-emigrants) world-act collects
@@ -185,9 +185,8 @@
 ; Imperceptible - leaving is a private decision, not a visible-on-sight trait.
 (attr emigrating (type float) (range 0 1) (imperceptible))
 
-; Accumulated intoxication, 0..1 - the get-drunk seed event bumps it; the F3.7
-; sobriety classifier reads it (see hsim_derive.cc).
-(attr intoxication (type float) (range 0 1) (int-per feel) (ext-per obs) (state-flags-tar @excl) (continuous) (belief-timeout 2 h))
+; What he has drunk and not yet cleared, 0..1: DRINK adds to it, run_physiology clears it.
+(attr intoxication (type float) (range 0 1) (int-per feel) (ext-per imperceptible) (think-mutable) (state-flags-tar @excl) (continuous) (belief-timeout 2 h))
 
 ; Gambling addiction, 0..1 (1 = morbidly addicted) - a behavioural addiction,
 ; the standing DISPOSITION to gamble (not an act, not a specific game). The
@@ -293,7 +292,7 @@
 (attr bites (type int) (range 0 100) (int-per feel) (ext-per obs) (auto-percept) (state-flags-tar @excl) (belief-timeout 6 h))
 
 ; Weather (region)
-(attr rain (type kind strength-measurement) (default heavy) (per obs) (auto-percept) (belief-timeout 1 h))
+(attr rain (type kind strength-measurement) (default none) (per obs) (auto-percept) (belief-timeout 1 h))
 (attr snow (type kind strength-measurement) (default none) (per obs) (auto-percept) (belief-timeout 1 h))
 (attr fog (type kind strength-measurement) (default none) (per obs) (auto-percept) (belief-timeout 1 h))
 (attr wind (type kind strength-measurement) (default none) (per obs) (auto-percept) (belief-timeout 1 h))
@@ -397,6 +396,8 @@
 ; the evidence channel. Wired onto the body-part archetypes, prop and
 ; structure-part; the .mc (yield-evidence ..) macro is the writer.
 (attr blemishes (type kind blemish array 8 overwrite-last) (state "blemish") (per obs) (auto-percept))
+; The day a body part was last wounded, which its wounds heal from (funcs/wounds.mc).
+(attr wounded-at (type date) (state-flags-tar @excl) (imperceptible))
 
 ; the space an entity is in
 

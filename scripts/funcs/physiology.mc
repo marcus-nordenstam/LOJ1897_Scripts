@@ -113,6 +113,28 @@
         (then (bind ?m ?horizon) (break))))
   ?horizon)
 
+(define-func clear-intoxication (?hours)
+  (bind (attr @self intoxication) ?intoxication)
+  (if (> ?intoxication 0.0)
+      (then (set-attr @self intoxication
+                      (max 0.0 (- ?intoxication (* ?hours (intoxication_clear_per_hour))))))))
+
+; Pain is a blow's sting over the ache of his unhealed wounds, the sting fading by its half-life
+; over the ?span minutes charged, and a sting within the settled margin is gone. A span charged in
+; one lump fades the sting only from the instant pain was last written - a blow late in the span is
+; fresh.
+(define-func settle-pain (?span)
+  (bind (attr @self pain) ?pain)
+  (if (> ?pain 0.0)
+      (then
+        (bind (min ?span (elapsed /minutes /float (attr-timestamp @self pain))) ?stung-for)
+        (bind (pow 0.5 (/ ?stung-for (pain_sting_half_life_min))) ?fade)
+        (bind (wound-ache @self) ?ache)
+        (bind (+ ?ache (* (max 0.0 (- ?pain ?ache)) ?fade)) ?faded)
+        (bind (flip (< (- ?faded ?ache) (pain_settled_margin)) ?ache ?faded) ?settled)
+        (if (not (= ?settled ?pain))
+            (then (set-attr @self pain ?settled))))))
+
 (define-func /physiology run_physiology (?duration ?act)
   ; WHICH ACT RECOVERS THE BODY IS CONTENT, so it is decided here. The engine used to
   ; answer this by comparing the concluded act against a hardcoded SLEEP and handing
@@ -143,6 +165,8 @@
   (set-attr @self hunger ?hunger)
   (set-attr @self appetite ?appetite)
   (emit-body-bands ?sleepiness ?appetite)
+  (clear-intoxication ?hours)
+  (settle-pain ?duration)
   (run-leisure-drives ?hours ?act)
   (if (eq ?act SLEEP) (then (book-bedtime-alarm ?fatigue ?mask))))
 
@@ -162,8 +186,9 @@
             (working-at (any {@self job ?}).target (+ (next-end (day-interval (time seconds)) (time seconds)) 1)))))
 
 ; A jump window opens at the town's waking hour after a month nobody lived: the body is the one a
-; night's sleep leaves - rested, calm, as hungry as the night's fast made him. A man who lives by
-; night comes to it spent from his shift instead, with the debt that sleeps him till his waking hour.
+; night's sleep leaves - rested, calm, sober, as hungry as the night's fast made him, aching only
+; from the wounds the month has not healed. A man who lives by night comes to it spent from his
+; shift instead, with the debt that sleeps him till his waking hour.
 (define-func /window-start morning_body ()
   (* (- (night_waking_hour) (+ /float (hour (time seconds)) (/ /float (minute (time seconds)) (minutes_per_hour))))
      (minutes_per_hour)): ?until-waking-min
@@ -181,4 +206,7 @@
   (set-attr @self hunger ?hunger)
   (set-attr @self appetite ?appetite)
   (emit-body-bands ?sleepiness ?appetite)
+  (if (> (attr @self intoxication) 0.0)
+      (then (set-attr @self intoxication 0.0)))
+  (settle-pain (elapsed /minutes /float (attr-timestamp @self pain)))
   (morning-leisure-drives))

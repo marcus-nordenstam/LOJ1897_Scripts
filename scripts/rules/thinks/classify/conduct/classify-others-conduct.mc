@@ -8,11 +8,11 @@
 ; (unknown -> benefit of the doubt). So an observer thinks worse of someone only as it
 ; witnesses bad character - reputation is evidence-grounded and non-uniform.
 ;
-; Mapping: callous / selfish (psychopathy / narcissism) -> lax honesty + generosity;
-; hot-tempered (volatility) -> lax sobriety. diligence has no abduced impression, so it
-; is never banded down for others (always reads fair). The self side (conduct_bands.mc)
-; bands @self's OWN four dims from their real values. The (or ... held-lax) role input
-; keeps the rule eligible so a band can toggle back OFF if the impression is forgotten.
+; Mapping: callous / selfish (psychopathy / narcissism) -> lax honesty + generosity.
+; diligence has no abduced impression, so it is never banded down for others (always reads
+; fair); sobriety is judged by drinking alone (classify-others-sobriety). The self side
+; (classify-self-conduct) bands @self's OWN dims. The (or ... held-lax) role input keeps the
+; rule eligible so a band can toggle back OFF if the impression is forgotten.
 ; ----------------------------------------------------------------------------
 
 (think classify-others-conduct
@@ -21,7 +21,7 @@
   (rng-stream behaviour)
 
   (role ?other (or {?other seem ?}
-                   {?other honesty|generosity|sobriety [k lax]})
+                   {?other honesty|generosity [k lax]})
 
     (effects
       (mint-band-about {?other honesty}
@@ -31,7 +31,4 @@
       (mint-band-about {?other generosity}
         (clamp (+ (prob {?other seem [k callous]})
                   (prob {?other seem [k selfish]})) 0.0 1.0)
-        [k lax] 0.5)
-      (mint-band-about {?other sobriety}
-        (prob {?other seem [k hot-tempered]})
         [k lax] 0.5))))

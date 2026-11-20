@@ -15,6 +15,17 @@
 (define-macro fatigue_accrue_per_hour () 0.0625)
 (define-macro fatigue_max () 2.0)
 
+; INTOXICATION: what he has drunk and not yet cleared, cleared at a constant rate (about two
+; thirds of a drink an hour).
+(define-macro intoxication_clear_per_hour () 0.08)
+
+; PAIN: a blow's sting fades toward the ache of his unhealed wounds with this half-life, and within
+; the margin of the ache it is the ache.
+(define-macro pain_sting_half_life_min () 30.0)
+(define-macro pain_settled_margin () 0.005)
+; The least pain that wakes a sleeper (rouse.mc): every wound's ache stays under it (wounds.mc).
+(define-macro rousing_pain () 0.1)
+
 ; THE BODY CLOCK: a pressure toward sleep in fatigue units, read on the PERSONAL clock (the
 ; world hour minus the man's chronotype). It holds +amp through the night and -amp through the
 ; day, ramping across midnight and across the morning hour, so a late night or a lie-in pulls

@@ -13,7 +13,7 @@
   (effects
     ; gambling-addiction is the standing DISPOSITION (a state) - and the amplifier
     ; gamble-urge feeds back into: accumulating ~0.5 per fire (~2 to morbid), it
-    ; deepens the pull. The sobriety + wealth classifiers read it graded.
+    ; deepens the pull.
     (set-attr @self gambling-addiction
               (min 1.0 (+ (attr @self gambling-addiction) 0.5)))
     (set-outcome ?PLAY-GAME /succ)))

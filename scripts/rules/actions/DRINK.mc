@@ -2,8 +2,8 @@
 ; DRINK ?fluid - a drink: ?fluid, the drink a glass he holds grips, goes down and the glass is
 ; empty (drink.ms2: his hand grips the glass, the glass grips the fluid). go-drink proposes a few,
 ; a session's. The {@self DRINK ?fluid} act-belief is the drinking memory days-since-last and the
-; sobriety classifier read; an alcoholic drink adds to his intoxication, and an established heavy
-; drinker may come to crave it.
+; sobriety classifier read; an alcoholic drink adds to his intoxication, and a man deep in a binge
+; may come to crave it.
 ; ----------------------------------------------------------------------------
 
 ; What one drink of an alcoholic drink adds to his intoxication.
@@ -22,7 +22,7 @@
           (if (is-a ?fluid [k alcoholic-drink])
               (then
                 (set-attr @self intoxication (min 1.0 (+ (attr @self intoxication) (intoxication-per-drink))))
-                ; Dependence onset: only an established heavy drinker is at risk, scaled by
+                ; Dependence onset: only a man deep in a binge is at risk, scaled by
                 ; temperament (weak restraint + negative-affect self-medication). Idempotent.
                 (if (and (>= (attr @self intoxication) 0.5)
                          (chance (* 0.02

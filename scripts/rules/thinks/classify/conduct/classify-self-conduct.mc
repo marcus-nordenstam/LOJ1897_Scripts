@@ -8,29 +8,25 @@
 ; Four dims band here (honesty / diligence / generosity / sobriety); the fuse's
 ; remaining terms come from elsewhere - piety from {X piety} (classify-self-piety and
 ; classify-others-piety), decorum from the {X decorum} float, and chastity
-; on demand from (count (every {X lover ? /ever})). Bands: good >= 0.66, fair >= 0.33,
+; on demand from (count (every {X lover ? /ever})). Sobriety is his drinking alone
+; (funcs/sobriety.mc), held down by a craving for drink. Bands: good >= 0.66, fair >= 0.33,
 ; lax the floor.
 ; ----------------------------------------------------------------------------
 
 (think classify-self-conduct
-  ; Monthly cooldown: sobriety folds the continuously-drifting intoxication attr and the give
-  ; act-record, so the bands need a periodic recompute to stay fresh between the rare belief
-  ; commits. The timer is desynced across the herd; cold_start_window self-primes it.
+  ; Monthly: sobriety and generosity read his act memories, which no single commit re-bands.
   (cooldown 1 m try-once)
 
   (belief {@self politeness ?politeness}
               {@self machiavellianism ?machiavellianism}
               {@self industriousness ?industriousness}
               {@self compassion ?compassion}
-              {@self gambling-addiction ?gambling-addiction}
               {@self class-situation ?}
 
-    (when (poll {@self intoxication ?intoxication}))
     (effects
-      ; Sobriety: the inverse of accumulated intoxication, hard-capped at 0.15 once a standing
-      ; craving for drink has formed, and docked 0.25 x the gambling-addiction severity.
+      ; A standing craving for drink caps sobriety at 0.15.
       (prob {@self craving ?}): ?craving
-      (bind (- 1.0 ?intoxication) ?sober)
+      (bind (sobriety-of @self) ?sober)
       (mint-band {@self honesty}    (/ (+ ?politeness (- 1.0 ?machiavellianism)) 2.0)
         [k good] 0.66 [k fair] 0.33 [k lax] -1)
       (mint-band {@self diligence}  ?industriousness
@@ -39,6 +35,5 @@
       (mint-band {@self generosity} (clamp (+ ?compassion (* (>= ?gifts 1) 0.20)) 0.0 1.0)
         [k good] 0.66 [k fair] 0.33 [k lax] -1)
       (mint-band {@self sobriety}   (clamp (+ (* (- 1.0 ?craving) ?sober)
-                                              (* ?craving (min ?sober 0.15))
-                                              (* ?gambling-addiction -0.25)) 0.0 1.0)
+                                              (* ?craving (min ?sober 0.15))) 0.0 1.0)
         [k good] 0.66 [k fair] 0.33 [k lax] -1))))
