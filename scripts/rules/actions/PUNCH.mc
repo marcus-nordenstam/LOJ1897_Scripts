@@ -7,6 +7,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self PUNCH ?foe}:?PUNCH
+  (salient)
   (motor body)
   (track-skill-level [k martial])
   (theme violent-to) (construed-act harm-act) (contradicts safety) (duration (seconds 1 min))

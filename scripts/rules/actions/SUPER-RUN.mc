@@ -11,6 +11,7 @@
 (include "../../macros/tunables.mc")
 
 (action {@self SUPER-RUN ?dest}:?SUPER-RUN
+  (salient)
   (inherit WALK)
   (presentation
     (proc-anim procedural_locomotion)

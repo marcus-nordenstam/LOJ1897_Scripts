@@ -8,6 +8,7 @@
 (include "../../macros/tunables.mc")
 
 (action {@self RUN ?dest}:?RUN
+  (salient)
   (inherit WALK)
   (presentation
     (proc-anim procedural_locomotion)

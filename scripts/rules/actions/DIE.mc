@@ -2,6 +2,7 @@
 ; carries its cause.
 
 (action {@self DIE ?cause}:?DIE
+  (salient)
   (duration 1.5)
   (motor legs)
   (tar [k death-cause] @excl)

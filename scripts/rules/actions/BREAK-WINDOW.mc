@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self BREAK-WINDOW ?win}:?BREAK-WINDOW
+  (salient)
   (motor body)
   (track-skill-level [k illicit])
   (tar [k window] @object) (duration (seconds 1 min))

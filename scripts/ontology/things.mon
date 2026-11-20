@@ -18,8 +18,10 @@
       (child animal
         ; ANCHORS. A man is matched by his NAME: the man read of on an application and
         ; the man at the counter are one the moment both are named the same. Only seeing
-        ; him perceives him - the name is the key that finds the pair.
-        (child human (anchors name)
+        ; him perceives him - the name is the key that finds the pair. A stranger is told from
+        ; others within 30 m; beyond it he is seen only when watched or doing something salient,
+        ; and then as a figure the witness cannot place.
+        (child human (anchors name) (recognized-within 30)
           (decorations
             (states physical-mobility alertness satiety ease stimulation company wedding-day obligation todo frequent facing
                     know withhold avoid expect-answer expect-question meet threaten commission hired-by

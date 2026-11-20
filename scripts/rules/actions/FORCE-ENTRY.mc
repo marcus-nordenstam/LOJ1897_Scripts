@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self FORCE-ENTRY ?door}:?FORCE-ENTRY
+  (salient)
   (motor body)
   (track-skill-level [k illicit])
   (tar [k door] @object) (duration (seconds 2 min))
