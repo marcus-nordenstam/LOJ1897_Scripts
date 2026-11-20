@@ -20,9 +20,9 @@
 ;                       proprietor's home; the back-office-room is a room of his residence).
 ;   occupancy         - whole: the org takes the whole building; shared: it takes a
 ;                       sub-premise (a floor / suite) and other orgs may share the building.
-;   names-building    - yes: the org NAMES its premises after itself (the building's `name`
-;                       becomes the org's name, and a name-sign goes up) - a pub, a factory,
-;                       a hotel. no: the building keeps its address as its only identity.
+;   names-building    - yes: the org NAMES its premises after itself (the org's name goes
+;                       into the building's address) - a pub, a factory, a hotel. no: the
+;                       building's address names no place.
 ;                       Independent of occupancy: Companies House takes a whole office and
 ;                       still leaves it "14 Compton Ave". A building name is durable - the
 ;                       first namer wins and a later tenant works at that name.

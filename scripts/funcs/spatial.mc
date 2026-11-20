@@ -233,7 +233,7 @@
 (define-func building-at (?address)
   (bind @nothing ?found)
   (for-each ?b (env-entities [k building])
-    (if (= (attr ?b address) ?address)
+    (if (= (address-premises (attr ?b address)) (address-premises ?address))
       (then
         (bind ?b ?found)
         (break))))

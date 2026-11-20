@@ -340,8 +340,9 @@
 ; `name`. A ROAD carries the numberless form [a _ compton ave]; a BUILDING or addressed
 ; exterior space composes its number onto its road's: [a 14 compton ave]; a sub-let
 ; interior space (a floor, an apartment) extends its building's with a unit:
-; [a 14 compton ave 2] / [a 14 compton ave b]. The value IS the premises' identity when it
-; has no name - what a notice writes, what a reader imagines, what the address-sign shows.
+; [a 14 compton ave 2] / [a 14 compton ave b]. A named premises carries its name in its address,
+; and so do its rooms. The value IS the place's identity - what a notice writes, what a reader
+; imagines, what the address-sign shows; a place has no `name` of its own.
 ; Perceptible on sight: observing a premise mirrors {premise address [a ...]}, and the same
 ; value rides the written / spoken wire as a bare symbol, like a name.
 ; (spec-attr address) marks this as THE canonical address relation - the addressed-objects

@@ -86,8 +86,8 @@
           (establish-posts ?creg ?kind)
           (delist ?bldg)
           (table-match businesses org-kind ?kind name ?cname)
-          (file-articles ?art ?kind ?cname ?cplace ?creg)
-          (name-premises ?bldg ?kind ?cname))))))
+          (name-premises ?bldg ?kind ?cname)
+          (file-articles ?art ?kind ?cname ?cplace ?creg))))))
 
 ; free-premises-for ?org-kind - the first building on the for-sale register of the premises
 ; kind the businesses table gives ?org-kind (an office when it names none), or @nothing.

@@ -35,25 +35,16 @@
           (then (begin-belief {?job working-hours ?ssh-hours}))))))
 
 ; name-premises - an org that NAMES its building (businesses names-building = yes: a pub, a
-; hotel, a factory) gives the building its `name` and hangs the building-name-sign. The
-; name is the BUILDING's from then on - it is the premises' identity, not the org's, so a
-; building already named keeps its name (first namer wins; a later tenant works "at the
-; Laughing Pig"). The sign is a structural PART of the building at a zero local offset,
-; which puts it on the fixture walk perception runs when the building itself is perceived.
-; An org that does not name its building mounts nothing: the building's address is its
-; identity, and an org has no sign of its own.
+; hotel, a factory) writes its name into the building's address, and so into the address of
+; every unit and room in it. The name is the BUILDING's from then on - a building already
+; named keeps its name (first namer wins; a later tenant works "at the Laughing Pig").
 (define-func name-premises (?bldg ?org-kind ?org-name)
   (do
-    (bind ?bldg ?np-bldg)
-    (bind ?org-name ?np-name)
     (table-match businesses org-kind ?org-kind names-building ?np-names)
-    (if (and (substantial ?np-name)
+    (if (and (substantial ?org-name)
              (= ?np-names yes)
-             (not (substantial (attr ?np-bldg name))))
-      (then
-        (set-attr ?np-bldg name ?np-name)
-        (create-entity [k building-name-sign] @nothing ?np-bldg): ?np-sign
-        (set-attr ?np-sign name ?np-name)))))
+             (nothing (address-place-name (attr ?bldg address))))
+      (then (set-place-name ?bldg ?org-name)))))
 
 ; delist ?b - pull building ?b's row off every for-sale register.
 (define-func delist (?b)

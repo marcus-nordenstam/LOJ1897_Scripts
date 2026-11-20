@@ -582,14 +582,13 @@
       (decorations
         (states breakfast-hour lunch-hour supper-hour)
         (attrs variant birth-date era-min era-max address nav-mesh blocks-nav-terrain)
-        (attr name (auto-percept) (ext-per obs))
         (spatials bounds))
       (population (cap 256) (children-block-spots))
       (child path
         (child road
           (decorations
             (spatials -bounds spline)
-            (attrs -birth-date -name -era-min -era-max -blocks-nav-terrain address-even-side address-start address-step
+            (attrs -birth-date -era-min -era-max -blocks-nav-terrain address-even-side address-start address-step
                    address-ascends-forward))
           (population (cap 128) (-children-block-spots) (non-occluder)))
         (children trail))
@@ -738,10 +737,10 @@
         (decorations (attrs blemishes))
         (population (cap 4096) (blocks-spots) (children-block-spots))
         (children wall)
-        ; A sign on a structure's face carries no text of its own: a building-name-sign shows its
-        ; building's `name`, an address-sign its building's `address`.
+        ; A sign on a structure's face carries no text of its own: an address-sign shows its
+        ; building's `address`, its name with it when the building has one.
         (child exterior-sign (+ facets exterior) (facets exterior)
-          (children building-name-sign address-sign))
+          (children address-sign))
         ; A passage is a way through a wall and never a space: nothing is filed in one and nobody
         ; stands in one. Every way into a building or between its rooms is one, so a body enters by
         ; crossing it. An opening has nothing in it and never bars the way (an open front, a
@@ -799,7 +798,6 @@
     (child area (composition area)
       (decorations
         (attrs variant birth-date address)
-        (attr name (auto-percept) (ext-per obs))
         (spatials bounds))
       (population (cap 1024) (non-occluder))
       (children bar-back stage))
