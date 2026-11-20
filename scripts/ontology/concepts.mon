@@ -884,7 +884,11 @@
     (child girth
       (children thin medium-girth fat))
     (child height
-      (children short medium-height tall)))
+      (children short medium-height tall))
+    ; How a man moves, each manner named for its cause: limping is a lame leg (born so, or
+    ; later a leg injury), shuffling age, drunken-stagger drink.
+    (child gait
+      (children steady limping shuffling drunken-stagger)))
 
   ; Handwriting: the SCHOOL a hand was taught in is what a reader names on sight; the
   ; leaf is one person's own hand, dealt so that no two living people share one.

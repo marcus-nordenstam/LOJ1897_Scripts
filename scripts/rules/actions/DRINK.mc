@@ -6,8 +6,7 @@
 ; may come to crave it.
 ; ----------------------------------------------------------------------------
 
-; What one drink of an alcoholic drink adds to his intoxication.
-(define-macro intoxication-per-drink () 0.11)
+(include "../../macros/physiology-macros.mc")
 
 (action {@self DRINK ?fluid}:?DRINK
   (construed-act sensual-act)

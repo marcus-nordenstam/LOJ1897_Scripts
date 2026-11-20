@@ -71,6 +71,7 @@
   ; A presented walk starts its search now, so the first effects tick already has a plan to
   ; poll. The player walks where his keys point, to no spot at all.
   (init
+    (derive-gait)
     (if (is-npc)
         (then (check (is-spot ?dest))
               (if (walk-navigates)

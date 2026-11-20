@@ -49,7 +49,8 @@
             (spatials grip bounds)
             (attrs physical-motors game-role birth-date death-date death-cause age age-band age-span
                    chronotype
-                   gender appearance height girth hair-color eye-color handwriting hand-slant hand-weight
+                   gender appearance height girth hair-color eye-color hair facial-hair gait lameness
+                   handwriting hand-slant hand-weight
                    hand-letter-spacing hand-line-spacing hand-regularity attractiveness name
                    condition pregnant-when sexual-orient fatigue hunger adrenaline sleepiness appetite strain tedium social-hunger pain
                    openness intellect industriousness orderliness enthusiasm assertiveness compassion politeness
@@ -91,11 +92,16 @@
       (child stain
         (children ink-stain blood-stain dirt-stain gunpowder-residue ash mud-stain paint-stain wine-stain))
       (child mark
-        (children scratch-mark dent crack scuff tool-mark tear)))
+        (children scratch-mark dent crack scuff tool-mark tear scar pockmark)))
     ; Features of a body that an outfit assembles from catalog meshes: the hair,
-    ; eyebrow and facial-hair sockets of a modular humanoid.
+    ; eyebrow and facial-hair sockets of a modular humanoid. A man's hair and facial-hair
+    ; attrs hold one of their leaves, which the socket's mesh shows.
     (child body-feature
-      (children hair eyebrows facial-hair))
+      (child hair
+        (children full-head balding bald))
+      (child facial-hair
+        (children full-beard moustache side-whiskers clean-shaven))
+      (children eyebrows))
     ; Meals & food. The leaves double as the OCCASION vocabulary the
     ; evidence layer samples ("the wine, at supper") - a poisoning's
     ; consume record carries one of these as its /aux occasion, chosen

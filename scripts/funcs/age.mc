@@ -69,7 +69,8 @@
         (remove-attr-item ?h age-span ?old))
       (add-attr-item-unique ?h age-span ?span-lo)
       (add-attr-item-unique ?h age-span ?span-mid)
-      (add-attr-item-unique ?h age-span ?span-hi))))
+      (add-attr-item-unique ?h age-span ?span-hi)))
+  (age-looks ?h ?yrs))
 
 ; ----------------------------------------------------------------------------
 ; start-aging - stamp a new person's age now and book the yearly re-stamp on
@@ -79,5 +80,7 @@
 
 (define-func start-aging (?h)
   (refresh-age ?h)
+  ; A man first stamped past middle age has thinned through the years before this one.
+  (thin-hair ?h (- (attr ?h age) (band-min-age [k middle-aged]) 1))
   (attr ?h birth-date): ?bd
   (register-annual-func (month ?bd) (day ?bd) refresh-age ?h))

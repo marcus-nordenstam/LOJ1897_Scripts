@@ -15,9 +15,11 @@
 (define-macro fatigue_accrue_per_hour () 0.0625)
 (define-macro fatigue_max () 2.0)
 
-; INTOXICATION: what he has drunk and not yet cleared, cleared at a constant rate (about two
-; thirds of a drink an hour).
+; INTOXICATION: what he has drunk and not yet cleared - one alcoholic drink adds its share -
+; cleared at a constant rate (about two thirds of a drink an hour). Past staggering he staggers.
+(define-macro intoxication-per-drink () 0.11)
 (define-macro intoxication_clear_per_hour () 0.08)
+(define-macro staggering_intoxication () 0.4)
 
 ; PAIN: a blow's sting fades toward the ache of his unhealed wounds with this half-life, and within
 ; the margin of the ache it is the ache.

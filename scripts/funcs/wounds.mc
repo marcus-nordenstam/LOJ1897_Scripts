@@ -1,9 +1,8 @@
 ; ----------------------------------------------------------------------------
 ; wounds - how a wound aches and heals. A blow stamps its part's wounded-at (yield-evidence); each
 ; wound on the part aches at its soreness until its heal-days have passed since, and then it is
-; healed: one that scars stays among the part's blemishes, any other leaves them at the next
-; midnight. Every soreness is under the pain that rouses a sleeper, so a healing man sleeps the
-; night through.
+; healed and leaves the part's blemishes at the next midnight, a scar in its place where it scars.
+; Every soreness is under the pain that rouses a sleeper, so a healing man sleeps the night through.
 ; ----------------------------------------------------------------------------
 
 (define-table wound_healing (fields wound soreness heal-days scars)
@@ -15,11 +14,16 @@
   (record [k puncture-wound] 0.08 42 1)
   (record [k burn-wound]     0.08 42 1))
 
-; The soreness ?wound on ?part aches with until its heal-days have passed, else 0.
+; True when ?wound on ?part has healed: its heal-days have passed since the part was wounded.
+(define-func wound-healed (?part ?wound)
+  (and (table-match wound_healing wound ?wound heal-days ?heal-days)
+       (>= (elapsed /days (attr ?part wounded-at)) ?heal-days)))
+
+; The soreness an unhealed ?wound on ?part aches with, else 0.
 (define-func wound-soreness (?part ?wound)
   (bind 0.0 ?aching)
-  (if (and (table-match wound_healing wound ?wound soreness ?soreness heal-days ?heal-days)
-           (< (elapsed /days (attr ?part wounded-at)) ?heal-days))
+  (if (and (table-match wound_healing wound ?wound soreness ?soreness)
+           (not (wound-healed ?part ?wound)))
       (then (bind ?soreness ?aching)))
   ?aching)
 
@@ -31,16 +35,16 @@
       (bind (max ?ache (wound-soreness ?part ?wound)) ?ache)))
   ?ache)
 
-; True when ?wound on ?part has healed and leaves no scar.
-(define-func wound-heals-away (?part ?wound)
-  (and (table-match wound_healing wound ?wound heal-days ?heal-days scars ?scars)
-       (= ?scars 0)
-       (>= (elapsed /days (attr ?part wounded-at)) ?heal-days)))
+(define-func wound-scars (?wound)
+  (and (table-match wound_healing wound ?wound scars ?scars) (= ?scars 1)))
 
-; A healed wound that leaves no scar leaves its part.
+; A healed wound leaves its part, and a scar where it scars.
 (define-func /nightly heal-wounds ()
   (for-each ?body (env-entities [k human])
     (for-each ?part (spatial ?body parts /env)
       (for-each ?wound (attr-values ?part blemishes)
-        (if (wound-heals-away ?part ?wound)
-            (then (remove-attr-item ?part blemishes ?wound)))))))
+        (if (wound-healed ?part ?wound)
+            (then
+              (remove-attr-item ?part blemishes ?wound)
+              (if (wound-scars ?wound)
+                  (then (add-attr-item-unique ?part blemishes [k scar])))))))))

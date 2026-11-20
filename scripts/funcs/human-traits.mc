@@ -272,6 +272,7 @@
 ; unsubstantial parents, newborn with both.
 (define-func seed-human-genetics (?h ?gender ?mother ?father)
   (seed-singular-traits ?h ?mother ?father)
+  (seed-looks ?h ?gender)
   (seed-continuous-traits ?h ?gender ?mother ?father)
   (accentuate-traits ?h ?gender)
   (set-attr ?h chronotype (clamp (sample-gaussian 0.0 (chronotype_sigma_hours))
