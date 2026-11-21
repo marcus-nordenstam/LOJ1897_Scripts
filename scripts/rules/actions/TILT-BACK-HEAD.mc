@@ -5,7 +5,7 @@
 (action {@self TILT-BACK-HEAD ?target}
   (belief-timeout 1 min)
   (duration procedural)
-  (motor head)
+  (motor head-motor)
   (tar @excl)
   (presentation
     (anim right_drink)

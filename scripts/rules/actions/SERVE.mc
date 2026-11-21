@@ -10,7 +10,7 @@
 (include "../../macros/physiology-macros.mc")
 
 (action {@self SERVE ?pile ?hand}:?SERVE
-  (sided aux left-hand right-hand)
+  (sided aux left-hand-motor right-hand-motor)
   (tar [k pile] @object)
   (duration (seconds 1 min))
   (effects

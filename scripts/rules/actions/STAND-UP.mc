@@ -4,7 +4,7 @@
 
 (action {@self STAND-UP ?target}
   (duration 1.0)
-  (motor legs)
+  (motor legs-motor)
   (tar @excl)
   (presentation
     (anim-flags backwards)

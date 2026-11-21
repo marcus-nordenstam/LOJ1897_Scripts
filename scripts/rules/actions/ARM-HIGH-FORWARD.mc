@@ -3,7 +3,7 @@
 (action {@self ARM-HIGH-FORWARD ?target}
   (belief-timeout 1 min)
   (duration procedural)
-  (sided target left-arm right-arm)
+  (sided target left-arm-motor right-arm-motor)
   (tar @excl)
   (presentation
     (anim-left Left_Lantern_Hold)

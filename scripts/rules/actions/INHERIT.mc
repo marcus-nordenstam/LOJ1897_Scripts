@@ -14,7 +14,7 @@
 ;(include "../../macros/collection-macros.mc")
 
 ;(action {@self INHERIT ?dead ?pile}
-;  (motor body)
+;  (motor body-motor)
 ;  (duration (seconds 240 min))
 ;  (effects
 ;    ; Buildings: every deed the deceased owned passes to @self.

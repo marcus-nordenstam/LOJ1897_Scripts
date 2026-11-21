@@ -9,7 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self JUMP ?target}:?JUMP
-  (motor legs)
+  (motor legs-motor)
   (tar @excl)
   (duration 1.0)
   (cap-outcome succ)

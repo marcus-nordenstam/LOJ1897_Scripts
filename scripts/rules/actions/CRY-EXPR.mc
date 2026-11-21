@@ -6,7 +6,7 @@
   (salient)
   (belief-timeout 1 min)
   (duration procedural)
-  (motor face)
+  (motor face-motor)
   (tar @excl)
   (presentation
     (expression Scene_01_CryingLady_X_008.esp)

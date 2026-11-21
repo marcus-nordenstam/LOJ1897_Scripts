@@ -4,7 +4,7 @@
 
 (action {@self OPEN-JAW ?target}
   (duration 1.0)
-  (motor mouth)
+  (motor mouth-motor)
   (tar @excl)
   (presentation
     (proc-anim open_jaw)

@@ -15,7 +15,7 @@
 ;; ----------------------------------------------------------------------------
 
 ;(action {@self PARTNER ?art}
-;  (motor body)
+;  (motor body-motor)
 ;  (duration (seconds 90 min))
 ;  (effects
 ;    (fire-self)

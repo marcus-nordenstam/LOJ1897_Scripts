@@ -10,7 +10,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self RECORD-OFFER ?applicant-name ?job-id}:?RECORD-OFFER
-  (motor right-hand)
+  (motor right-hand-motor)
   (track-skill-level [k personnel])
   (tar ?)
   (aux ?)

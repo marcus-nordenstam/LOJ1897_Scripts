@@ -5,7 +5,7 @@
 (action {@self ARM-BURY-FACE ?target}
   (belief-timeout 1 min)
   (duration procedural)
-  (sided target left-arm right-arm)
+  (sided target left-arm-motor right-arm-motor)
   (tar @excl)
   (presentation
     (anim-left left_hand_bury_face)

@@ -52,7 +52,7 @@
 
 (action {@self WALK ?dest}:?WALK
   (construed-act exertion-act)
-  (motor legs)
+  (motor legs-motor)
   (tar @excl)
   (belief-timeout 600)
   (presentation

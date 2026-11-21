@@ -10,7 +10,7 @@
 
 (action {@self TURN-TO ?target}:?TURN-TO
   (belief-timeout 1 min)
-  (motor legs)
+  (motor legs-motor)
   (tar @excl)
   (duration procedural)
   (presentation

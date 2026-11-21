@@ -17,7 +17,7 @@
 ; errand would have bought (provision-basket), decided think-side.
 (action {@self STOCK-LARDER ?spot ?basket}:?STOCK-LARDER
   (construed-act toil-act)
-  (motor body)
+  (motor body-motor)
   (duration (seconds 5 min))
   (effects
     (spatial @self space /env): ?kitchen

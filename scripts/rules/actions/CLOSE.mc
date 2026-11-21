@@ -6,7 +6,7 @@
 (include "../../macros/tunables.mc")
 
 (action {@self CLOSE ?thing}:?CLOSE
-  (motor right-hand)
+  (motor right-hand-motor)
   (tar [k physical-object] @object @excl)
   (duration (open_seconds))
   (cap-outcome succ)

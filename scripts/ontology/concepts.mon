@@ -865,6 +865,24 @@
     (nationality
       (.. english irish st-revieran french)))
 
+  ; A MOTOR is a capacity an act occupies ((motor ..) on the act), never a piece of the body; one that
+  ; drives a body part is named for it. The set is these kinds in declaration order, so this order IS
+  ; the motor index: legs-motor is the base layer, and mind-motor - the motor that drives no bone -
+  ; must be declared last (init_motor_set checks it).
+  (motor
+    (legs-motor (.motor))
+    (head-motor (.motor))
+    (right-hand-motor (.motor))
+    (left-hand-motor (.motor))
+    (mouth-motor (.motor))
+    (eyes-motor (.motor))
+    (eyelid-motor (.motor))
+    (body-motor (.motor))
+    (face-motor (.motor))
+    (right-arm-motor (.motor))
+    (left-arm-motor (.motor))
+    (mind-motor (.motor)))
+
   ; How a thing is: each child is a value kind a state, an attr or a (describes ..) holds, and its
   ; values are the kinds under it (blonde is-a hair-color).
   (quality

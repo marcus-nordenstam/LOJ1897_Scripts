@@ -6,7 +6,7 @@
 
 (action {@self BREAK-WINDOW ?win}:?BREAK-WINDOW
   (salient)
-  (motor body)
+  (motor body-motor)
   (track-skill-level [k illicit])
   (tar [k window] @object) (duration (seconds 1 min))
   (effects

@@ -8,7 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self ENROL ?reg ?post}:?ENROL
-  (motor right-hand)
+  (motor right-hand-motor)
   (duration (seconds 15 min))
   (effects
     ; The vacant line for this post is what @self fills; a job outside the establishment

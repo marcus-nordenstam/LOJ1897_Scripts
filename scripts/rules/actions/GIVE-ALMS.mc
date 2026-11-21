@@ -4,7 +4,7 @@
 ; days-since-last reads. No aim, no end-goal.
 
 (action {@self GIVE-ALMS ?church}:?GIVE-ALMS
-  (motor body)
+  (motor body-motor)
   (duration (seconds 60 min))
   (effects
     (set-outcome ?GIVE-ALMS /succ)))

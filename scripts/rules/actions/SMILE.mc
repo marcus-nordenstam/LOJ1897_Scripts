@@ -5,7 +5,7 @@
 (action {@self SMILE ?target}
   (belief-timeout 1 min)
   (duration procedural)
-  (motor face)
+  (motor face-motor)
   (tar @excl)
   (presentation
     (expression smile_neutral.esp)

@@ -17,7 +17,7 @@
 
 (action {@self BURY ?corpse}:?BURY
   (construed-act toil-act)
-  (motor body)
+  (motor body-motor)
   (duration (seconds 60 min))
   (effects
     ; The burier READS the body before it goes in the ground: any blemish of the

@@ -4,7 +4,7 @@
 
 (action {@self ARM-DRINK ?target}
   (duration 1)
-  (sided target left-arm right-arm)
+  (sided target left-arm-motor right-arm-motor)
   (tar @excl)
   (presentation
     (anim right_drink)

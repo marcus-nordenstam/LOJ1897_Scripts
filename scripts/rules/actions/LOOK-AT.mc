@@ -15,7 +15,7 @@
 
 (action {@self LOOK-AT ?target}:?LOOK-AT
   (belief-timeout 1 min)
-  (motor head)
+  (motor head-motor)
   (tar @excl)
   (duration procedural)
   (presentation

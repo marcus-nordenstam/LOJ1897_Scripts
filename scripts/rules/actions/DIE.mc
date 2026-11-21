@@ -4,7 +4,7 @@
 (action {@self DIE ?cause}:?DIE
   (salient)
   (duration 1.5)
-  (motor legs)
+  (motor legs-motor)
   (tar [k death-cause] @excl)
   (presentation
     (preroll 0.0) (in 0.2) (out 0.0))

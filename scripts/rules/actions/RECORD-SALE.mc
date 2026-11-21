@@ -8,7 +8,7 @@
 ;; ----------------------------------------------------------------------------
 
 ;(action {@self RECORD-SALE ?dwell}
-;  (motor body)
+;  (motor body-motor)
 ;  (track-skill-level [k accountancy])
 ;  (duration (seconds 60 min))
 ;  (effects

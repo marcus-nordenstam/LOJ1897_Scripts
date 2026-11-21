@@ -10,7 +10,7 @@
 
 
 (action {@self STOW ?thing}:?STOW
-  (motor mind)
+  (motor mind-motor)
   (tar @excl)
   (duration 0.6)
   (presentation

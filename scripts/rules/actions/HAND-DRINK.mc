@@ -4,7 +4,7 @@
 
 (action {@self HAND-DRINK ?target}
   (duration 1)
-  (sided target left-hand right-hand)
+  (sided target left-hand-motor right-hand-motor)
   (tar @excl)
   (construed-act aid-act)
   (presentation

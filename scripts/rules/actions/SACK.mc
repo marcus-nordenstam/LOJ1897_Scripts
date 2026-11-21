@@ -4,7 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self SACK ?worker ?reg}:?SACK
-  (motor mouth)
+  (motor mouth-motor)
   (duration (seconds 45 min))
   (effects
     (table-set ?reg (where worker (name ?worker))

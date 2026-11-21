@@ -19,7 +19,7 @@
 ; self-role gate, so the promotion scan rejects O(1) before any mind-entry.
 (action {@self CONVEY ?corpse}:?CONVEY
   (construed-act toil-act)
-  (motor body)
+  (motor body-motor)
   (duration (seconds 15 min))
   (effects
     ; PLACEMENT (not travel): deposit the carried body into a room of this church.

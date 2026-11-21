@@ -15,7 +15,7 @@
 (action {@self EAT ?food ?owner}:?EAT
   (construed-act sensual-act)
   (tar [k food] @object @consumed)
-  (motor body)
+  (motor body-motor)
   (belief-timeout 30 min)
   (duration (seconds (* (bite_minutes) (attr ?food bites)) min))
   (effects

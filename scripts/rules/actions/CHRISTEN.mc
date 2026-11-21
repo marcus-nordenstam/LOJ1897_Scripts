@@ -6,7 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self CHRISTEN ?child ?father}:?CHRISTEN
-  (motor mouth)
+  (motor mouth-motor)
   (duration 10)
   (effects
     (check (unsubstantial (attr ?child name)))

@@ -6,7 +6,7 @@
 
 (action {@self AWAIT ?target}:?AWAIT
   (belief-timeout 1 h)
-  (motor legs)
+  (motor legs-motor)
   (tar [k human] @object)
   (duration procedural)
   (presentation

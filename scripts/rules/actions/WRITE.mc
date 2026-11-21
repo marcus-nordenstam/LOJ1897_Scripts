@@ -25,7 +25,7 @@
 (action {@self WRITE ?doc ?sentence}:?WRITE
   (belief-timeout 30 min)
   (track-skill-level [k literacy])
-  (motor right-hand)
+  (motor right-hand-motor)
   (tar @excl)
   (aux @msg @excl)
   (duration

@@ -4,7 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self STRIKE-ADVERT ?reg ?job-id}:?STRIKE-ADVERT
-  (motor right-hand)
+  (motor right-hand-motor)
   (track-skill-level [k personnel])
   (tar [k document] @object)
   (duration (seconds 5 min))

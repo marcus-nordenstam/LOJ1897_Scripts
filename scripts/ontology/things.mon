@@ -684,38 +684,34 @@
       (door-leaf
         (.decorations (.attrs hinge-side swing-angle))
         (.population (.cap 4096) (.blocks-spots)))
+      ; The parts of a body: what is worn on, wounded, gripped with. The motors an act occupies are
+      ; not parts (concepts.mon `motor`); one that drives a part is named for it.
       (body-part
-        ; A (motor) kind is a motor an act occupies; the set is these kinds in declaration
-        ; order, so this order IS the motor index. legs is the base layer, and mind - the
-        ; motor that drives no bone - must be declared last (init_motor_set checks it).
-        (legs (.motor))
-        (head (.motor)
+        (legs)
+        (head
           (.decorations (.attrs -variant -birth-date -name blemishes wounded-at))
           (.population (.cap 4096) (.non-occluder)))
         (hand
-          (right-hand (.motor) (.side right)
+          (right-hand (.side right)
             (.decorations
               (.attrs -variant -birth-date -name blemishes wounded-at)
               (.spatials grip)
               (.structs right-ring-finger))
             (.population (.cap 4352) (.non-occluder)))
-          (left-hand (.motor) (.side left)
+          (left-hand (.side left)
             (.decorations
               (.attrs -variant -birth-date -name blemishes wounded-at)
               (.spatials grip)
               (.structs left-ring-finger))
             (.population (.cap 4352) (.non-occluder))))
-        (mouth (.motor)
+        (mouth
           (.decorations (.attrs -variant -birth-date -name blemishes wounded-at))
           (.population (.cap 4096) (.non-occluder)))
-        (eyes-motor (.motor))
-        (eyelid (.motor))
-        (body (.motor))
-        (face (.motor)
+        (face
           (lower-face
             (nose (.describes nose-shape))))
-        (right-arm (.motor) (.side right))
-        (left-arm (.motor) (.side left))
+        (right-arm (.side right))
+        (left-arm (.side left))
         (finger
           (.decorations
             (.attrs -variant -birth-date -name blemishes wounded-at)
@@ -738,10 +734,9 @@
           (.decorations (.attrs -variant -birth-date -name blemishes wounded-at))
           (.population (.cap 4096) (.non-occluder)))
         ; Parts apparel is worn on and nothing acts with: the neck a cravat goes round, the feet
-        ; boots go on. The legs trousers go on are the legs motor above.
+        ; boots go on. Trousers go on the legs above.
         (neck)
-        (feet)
-        (mind (.motor)))
+        (feet))
       ; A structure's own fabric - its walls, its roof, the signs on its face - shared by its
       ; rooms and in none of them. A door or a window is the rooms' it opens into.
       (structure-part (.composition shell)

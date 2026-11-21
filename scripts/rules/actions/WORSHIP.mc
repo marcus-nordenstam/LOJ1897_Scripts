@@ -7,7 +7,7 @@
 
 (action {@self WORSHIP}:?WORSHIP
   (construed-act devotion-act)
-  (motor body)
+  (motor body-motor)
   (duration (seconds 90 min))
   (init (check (stands-in-room [k nave])))
   (effects

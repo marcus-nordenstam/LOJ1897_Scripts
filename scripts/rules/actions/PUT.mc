@@ -15,7 +15,7 @@
 
 (action {@self PUT ?item ?spot}:?PUT
   (lod unpresented)
-  (motor body)
+  (motor body-motor)
   (tar @excl)
   (duration (seconds 1 min))
 

@@ -5,7 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self QUIT-WORK ?reg}:?QUIT-WORK
-  (motor mouth)
+  (motor mouth-motor)
   (tar ?)
   (duration (seconds 60 min))
   (effects

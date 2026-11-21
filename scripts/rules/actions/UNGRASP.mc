@@ -11,7 +11,7 @@
 
 (action {@self UNGRASP ?item ?hand}:?UNGRASP
   (lod presented)
-  (sided aux left-hand right-hand)
+  (sided aux left-hand-motor right-hand-motor)
   (tar @excl)
   (duration 0)
   (presentation

@@ -8,7 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self POUR ?source ?vessel}:?POUR
-  (motor right-hand)
+  (motor right-hand-motor)
   (tar @excl)
   (duration 0.8)
   (presentation

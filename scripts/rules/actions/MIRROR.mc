@@ -9,7 +9,7 @@
 
 (action {@self MIRROR ?other}:?MIRROR
   (belief-timeout 1 min)
-  (motor legs)
+  (motor legs-motor)
   (tar @excl)
   (duration procedural)
   (presentation

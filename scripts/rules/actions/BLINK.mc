@@ -4,7 +4,7 @@
 
 (action {@self BLINK ?target}
   (duration 0.3)
-  (motor eyelid)
+  (motor eyelid-motor)
   (tar @excl)
   (presentation
     (proc-anim blink)

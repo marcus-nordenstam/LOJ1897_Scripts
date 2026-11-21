@@ -9,7 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self INGEST ?thing}:?INGEST
-  (motor mouth)
+  (motor mouth-motor)
   (tar @excl)
   (duration 0)
   (presentation

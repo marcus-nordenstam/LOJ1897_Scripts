@@ -4,7 +4,7 @@
 
 (action {@self DEAD-IDLE ?target}
   (duration procedural)
-  (motor legs)
+  (motor legs-motor)
   (internal)
   (tar @excl)
   (presentation

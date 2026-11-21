@@ -16,7 +16,7 @@
 
 (action {@self SAY ?msg ?audience}:?SAY
   (belief-timeout 1 min)
-  (motor mouth)
+  (motor mouth-motor)
   (unique)
   ; A line once begun is said to its end: nothing outbids it on the mouth.
   (uninterruptable)
