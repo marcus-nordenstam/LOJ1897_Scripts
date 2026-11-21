@@ -74,7 +74,7 @@
 ; What a man has on: every article of apparel he wears, each on the body part its own `worn-on`
 ; names - a bowler on his head, a band on his left ring finger. Seen with him, and held as
 ; {<man> wear <article> <part>}: the part rides as the aux, read off the article.
-(.attr wear (.type entity array 16) (.per obs) (.auto-percept) (.lookup-aux worn-on) (.belief-timeout 3 h) (.noted-within 60))
+(.attr wear (.type entity array 16) (.worn) (.per obs) (.auto-percept) (.lookup-aux worn-on) (.belief-timeout 3 h) (.noted-within 60))
 ; The body part an article of apparel is worn on (a body-part kind); read off it into its wearer's
 ; `wear` beliefs, never perceived as a fact of the article alone.
 (.attr worn-on (.type kind body-part) (.imperceptible))
@@ -100,16 +100,18 @@
 ; gender / appearance / height / girth are conceptual: kind-typed, value is an
 ; ontology term. @excl now lives on the concept in concepts.mon (rule 4b / 5).
 (.attr gender (.per obs) (.auto-percept) (.noted-within 60))
-(.attr appearance (.per obs) (.auto-percept) (.noted-within 20))
+(.attr appearance (.per obs) (.auto-percept) (.noted-within 20) (.seen-on face))
 (.attr height (.per obs) (.auto-percept) (.noted-within 60))
 (.attr girth (.per obs) (.auto-percept) (.noted-within 60))
 ; His head hair, his facial hair, his eyes and a nose worth noting, each one descriptor of the feature
 ; (funcs/human-traits.mc, funcs/looks.mc): how far a look takes in each value is declared on the
-; feature's kind (things.mon). An ordinary nose is unassigned, so nobody notes it.
-(.attr hair (.type descr head-hair) (.per obs) (.auto-percept) (.noted-within 40) (.state-flags-tar @excl))
-(.attr facial-hair (.type descr) (.per obs) (.auto-percept) (.noted-within 20) (.state-flags-tar @excl))
-(.attr eyes (.type descr eye) (.per obs) (.auto-percept) (.noted-within 8) (.state-flags-tar @excl))
-(.attr nose (.type descr) (.per obs) (.auto-percept) (.noted-within 8) (.state-flags-tar @excl))
+; feature's kind (things.mon). An ordinary nose is unassigned, so nobody notes it. Each is (seen-on) the
+; part a look reads it off, so the outermost thing worn over that part that carries it is read in its
+; place (a wig's hair), and one that covers it and carries none hides it (a hood).
+(.attr hair (.type descr head-hair) (.per obs) (.auto-percept) (.noted-within 40) (.state-flags-tar @excl) (.seen-on head))
+(.attr facial-hair (.type descr) (.per obs) (.auto-percept) (.noted-within 20) (.state-flags-tar @excl) (.seen-on lower-face))
+(.attr eyes (.type descr eye) (.per obs) (.auto-percept) (.noted-within 8) (.state-flags-tar @excl) (.seen-on face))
+(.attr nose (.type descr) (.per obs) (.auto-percept) (.noted-within 8) (.state-flags-tar @excl) (.seen-on lower-face))
 ; How he moves, set by the acts that move him (derive-gait) and seen only while one runs.
 (.attr gait (.per obs) (.auto-percept) (.seen-during WALK RUN SUPER-RUN) (.noted-within 60))
 ; A lame leg, 0 none .. 1 crippled: dealt at birth; a leg injury will raise it. It alone limps him.

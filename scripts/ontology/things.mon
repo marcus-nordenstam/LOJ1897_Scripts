@@ -175,7 +175,20 @@
           (.. pipe cigar cigarette-holder))
         ; Footwear, the muddy-prints clue class.
         (footwear (.worn-on feet)
-          (.. boots shoes)))
+          (.. boots shoes))
+        ; Worn over the head it hides the hair: a man in a hood is known, his hair is not seen.
+        (hood (.worn-on head) (.facets covers))
+        ; Worn to hide who the wearer is: any one put on makes him a figure to every look, showing what
+        ; it carries in place of his own - a wig its hair, a false beard its facial hair - or, a mask,
+        ; nothing of the lower face beneath it.
+        (disguise-piece (+ .facets disguise) (.facets disguise)
+          (.decorations (.attrs hair facial-hair nose))
+          (.population (.cap 256) (.non-occluder))
+          (wig (.worn-on head) (.facets covers))
+          (false-beard (.worn-on face))
+          (false-moustache (.worn-on face))
+          (putty-nose (.worn-on face))
+          (face-mask (.worn-on lower-face) (.facets covers))))
       (garment (+ .facets totable) (.facets totable) (.worn-on torso)
         ; Grouped by the body part a garment is worn on: the torso unless a group says otherwise.
         (.. police-uniform)
