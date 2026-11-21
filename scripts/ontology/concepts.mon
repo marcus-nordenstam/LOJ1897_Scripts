@@ -880,10 +880,31 @@
     ; light-color are (coarse).
     (color
       (dark-color (.coarse)
-        (.. black brown auburn))
+        (.. black brown))
       (light-color (.coarse)
-        (.. white grey blonde))
-      (.. blue green hazel red))
+        (.. white grey))
+      (.. blue green red))
+    ; A man's own colouring, each its own family, never the colour of a thing.
+    (hair-color
+      (dark-haired (.coarse)
+        (.. black-haired brown-haired auburn-haired))
+      (fair-haired (.coarse)
+        (.. blonde grey-haired white-haired))
+      (.. red-haired))
+    (eye-color
+      (dark-eyed (.coarse)
+        (.. brown-eyed))
+      (light-eyed (.coarse)
+        (.. grey-eyed))
+      (.. blue-eyed green-eyed hazel-eyed))
+    (hair-amount
+      (.. full-head balding bald))
+    (hair-length
+      (.. cropped collar-length shoulder-length waist-length))
+    (hair-style
+      (.. parted slicked-back tousled pinned-up braided curled))
+    (nose-shape
+      (.. aquiline snub broad-nosed bulbous crooked-nose))
     (gender
       (.. male female))
     (appearance

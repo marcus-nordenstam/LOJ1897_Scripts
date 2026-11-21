@@ -95,14 +95,13 @@
         (.. ink-stain blood-stain dirt-stain gunpowder-residue ash mud-stain paint-stain wine-stain))
       (mark
         (.. scratch-mark dent crack scuff tool-mark tear scar pockmark)))
-    ; Features of a body that an outfit assembles from catalog meshes: the hair,
-    ; eyebrow and facial-hair sockets of a modular humanoid. A man's hair and facial-hair
-    ; attrs hold one of their leaves, which the socket's mesh shows.
+    ; Features of a body that an outfit assembles from catalog meshes: the head-hair,
+    ; eyebrow and facial-hair sockets of a modular humanoid.
     (body-feature
       (hair
-        (.. full-head balding bald))
-      (facial-hair
-        (.. full-beard moustache side-whiskers clean-shaven))
+        (facial-hair
+          (.. full-beard moustache side-whiskers clean-shaven))
+        (.. head-hair))
       (.. eyebrows))
     ; Meals & food. The leaves double as the OCCASION vocabulary the
     ; evidence layer samples ("the wine, at supper") - a poisoning's
@@ -710,7 +709,9 @@
         (eyes (.motor))
         (eyelid (.motor))
         (body (.motor))
-        (face (.motor))
+        (face (.motor)
+          (lower-face
+            (.. nose)))
         (right-arm (.motor) (.side right))
         (left-arm (.motor) (.side left))
         (finger

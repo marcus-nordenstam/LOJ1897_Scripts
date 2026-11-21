@@ -43,19 +43,19 @@
 
 (define-table eye_color_dist
   (fields value weight)
-  (record [k brown] 4)
-  (record [k blue]  4)
-  (record [k green] 2)
-  (record [k hazel] 2)
-  (record [k grey]  1))
+  (record [k brown-eyed] 4)
+  (record [k blue-eyed]  4)
+  (record [k green-eyed] 2)
+  (record [k hazel-eyed] 2)
+  (record [k grey-eyed]  1))
 
 (define-table hair_color_dist
   (fields value weight)
-  (record [k brown]  5)
-  (record [k black]  3)
-  (record [k blonde] 2)
-  (record [k auburn] 1)
-  (record [k red]    1))
+  (record [k brown-haired]  5)
+  (record [k black-haired]  3)
+  (record [k blonde]        2)
+  (record [k auburn-haired] 1)
+  (record [k red-haired]    1))
 
 (define-table height_dist
   (fields value weight)
