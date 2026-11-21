@@ -99,9 +99,9 @@
     ; eyebrow and facial-hair sockets of a modular humanoid.
     (body-feature
       (hair
-        (facial-hair
+        (facial-hair (.describes hair-color hair-style)
           (.. full-beard moustache side-whiskers clean-shaven))
-        (.. head-hair))
+        (head-hair (.describes hair-amount hair-color hair-length hair-style)))
       (.. eyebrows))
     ; Meals & food. The leaves double as the OCCASION vocabulary the
     ; evidence layer samples ("the wine, at supper") - a poisoning's

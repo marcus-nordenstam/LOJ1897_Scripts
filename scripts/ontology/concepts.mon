@@ -5,10 +5,8 @@
 
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
   ; sky carries a sky-condition.
-  (weather (.per obs)
-    (.. rain snow fog wind sky)
-    (thunder (.per obs))
-    (temperature (.per obs)))
+  (weather
+    (.. rain snow fog wind sky thunder temperature))
 
   (phrase
     (.. yes no))
@@ -46,7 +44,7 @@
     (.. unlocked))
 
   ; Structural integrity of a barrier (@excl - distinct from the life-state
-  ; `condition` axis). The integrity attr on a door / window: intact until forced
+  ; `condition`). The integrity attr on a door / window: intact until forced
   ; or smashed, then broken - a permanent passable gap however the leaf stands. Perceived.
   (integrity
     (.. intact)
@@ -68,7 +66,7 @@
   (held-value
     (.. life safety trust liberty kin-loyalty privacy))
 
-  ; Life-state axis (@excl - one value at a time per subject). alive is the
+  ; Life-state (@excl - one value at a time per subject). alive is the
   ; universal default (the condition attr's default value); a dead-mint
   ; supersedes it via @excl contradiction resolution at every channel (percept
   ; mirror, told, read, begin-belief) with no explicit end. consumed is the
@@ -79,14 +77,14 @@
     (dead (.facets gossip-worthy))
     (.. consumed))
 
-  ; Consciousness axis (@excl), HUMAN-NPC only - the awareness attr is listed
+  ; Consciousness (@excl), HUMAN-NPC only - the awareness attr is listed
   ; on human-npc alone, so props never carry it. Default awake; sleep writes asleep,
   ; a subdue blow writes unconscious, and waking / recovery writes awake back.
   ; The physical-mobility classifier reads the awareness attr for bedridden.
   (awareness
     (.. awake asleep unconscious))
 
-  ; Interment axis (@excl), HUMAN-NPC only. Default unburied; the burial rite
+  ; Interment (@excl), HUMAN-NPC only. Default unburied; the burial rite
   ; mints buried (belief-only - the rite destroys the entity), which supersedes
   ; the unburied percept in every witness. The bury / convey chains cast off the
   ; positive unburied belief; the standing dead + unburied pair is the body-state
@@ -153,9 +151,9 @@
   ; belief - it PROPOSES the killing task directly from kill_method_table each cycle,
   ; so the method is re-picked on the fly rather than latched into a belief.)
 
-  ; Unified domain axis (PR-skill-life). ONE hierarchical taxonomy that
+  ; Unified domain taxonomy (PR-skill-life). ONE hierarchical taxonomy that
   ; `interest`, `skill-level`, and `calling` (states.mon) all target as three
-  ; progressive bands on the same axis: casual pull -> earned competence ->
+  ; progressive bands of the same taxonomy: casual pull -> earned competence ->
   ; life mission. They COMPOSE (an NPC may hold all three on one domain).
   ; Replaces the former separate `interest` / `skill_kind` / `field_of_study`
   ; enums; their leaves are re-parented here unchanged (the `medicine`
@@ -398,7 +396,7 @@
     (.. physician-role lawyer-role scholar-role musician-role artist-role sportsman-role))
 
   ; Interests are now `{@self interest <domain>}` beliefs (the casual-pull
-  ; band of the unified `domain` axis above); `interest` is an explicit
+  ; band of the unified `domain` taxonomy above); `interest` is an explicit
   ; verb-state in states.mon. The former standalone `interest` topic enum was
   ; folded into `domain` (PR-skill-life): music/theatre/literature ->
   ; performance-art, history/science -> academic-field, riding -> martial,
@@ -614,7 +612,7 @@
   (movement
     (political
       (.. suffrage-movement)))
-  ; Fields of study were folded into the unified `domain` axis:
+  ; Fields of study were folded into the unified `domain` taxonomy:
   ; the former field_of_study leaves now live under `domain > academic-field`.
   ; The `study` / `diploma` relations and `skill-level` (states.mon) target
   ; `domain` (a field-of-study is an academic-field sub-kind of domain).
@@ -875,7 +873,9 @@
     (nationality
       (.. english irish st-revieran french)))
 
-  (physical-quality
+  ; How a thing is: each child is a value kind a state, an attr or a (describes ..) holds, and its
+  ; values are the kinds under it (blonde is-a hair-color).
+  (quality
     ; A look too far to tell black from brown takes in only that the colour is dark: dark-color and
     ; light-color are (coarse).
     (color
@@ -1020,7 +1020,7 @@
         scrawl-121 scrawl-122 scrawl-123 scrawl-124 scrawl-125 scrawl-126 scrawl-127 scrawl-128
         scrawl-129 scrawl-130)))
 
-  (blood-type (.per obs)
+  (blood-type
     (.. A-blood B-blood AB-blood O-blood))
 
   ; game-role distinguishes the player-vs-NPC dispatch the engine
@@ -1036,9 +1036,7 @@
   ; ---------------------------------------------------------------------
 
   ; Transaction states.
-  (.. price)
-  (item (.per obs))
-  (view (.per obs))
+  (.. price item view)
 
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
   ; human, the bond and kin flags, the disclosure tier) is declared in states.mon.

@@ -171,34 +171,34 @@
 ; scalars. The regulator (the scalars) lives in the _stance_by_object
 ; cache, NOT here; each scalar projects to one infinitive verb-state per
 ; band as it crosses a threshold, and that verb belief - {@self like sue}
-; - is what rules / NLG / recall read. Target scope per axis: warmth ->
+; - is what rules / NLG / recall read. Target scope per scalar: warmth ->
 ; ANY object instance; esteem/trust -> agents (human|org); attraction ->
-; human. Per axis at most one verb is held toward a given target.
+; human. Per scalar at most one verb is held toward a given target.
 ; ---- stance ----
-; warmth axis (affiliative): strong / mild, each side; felt about an object or a kind
+; warmth (affiliative): strong / mild, each side; felt about an object or a kind
 (.state adore (.appraisal_input) (.tar ?))
 (.state like (.appraisal_input) (.tar ?))
 (.state dislike (.appraisal_input) (.tar ?) (.self-known) (.motivation))
 (.state detest (.appraisal_input) (.tar ?) (.self-known) (.motivation))
-; esteem axis (look up / look down)
+; esteem (look up / look down)
 (.state revere (.appraisal_input) (.tar [k human|org] @object))
 (.state admire (.appraisal_input) (.tar [k human|org] @object))
 (.state disdain (.appraisal_input) (.tar [k human|org] @object) (.self-known))
 (.state despise (.appraisal_input) (.tar [k human|org] @object) (.self-known))
-; trust axis (will you keep faith)
+; trust (will you keep faith)
 (.state rely (.appraisal_input) (.tar [k human|org] @object))
 (.state trust (.appraisal_input) (.tar [k human|org] @object))
 (.state distrust (.appraisal_input) (.tar [k human|org] @object))
 (.state mistrust (.appraisal_input) (.tar [k human|org] @object))
-; care axis (does his welfare count as mine): love and hate strong, cherish and begrudge mild
+; care (does his welfare count as mine): love and hate strong, cherish and begrudge mild
 (.state cherish (.appraisal_input) (.tar [k physical-object] @object))
 (.state begrudge (.appraisal_input) (.tar [k physical-object] @object) (.self-known))
 (.state hate (.appraisal_input) (.tar [k physical-object] @object) (.self-known) (.motivation))
-; attraction axis (one-sided pull)
+; attraction (one-sided pull)
 (.state fancy (.appraisal_input) (.tar [k human] @object) (.self-known) (.motivation) (.disclosure friend+) (.facets gossip-worthy news-worthy) (.tell-rank 14))
 (.state desire (.appraisal_input) (.tar [k human] @object) (.motivation))
 (.state crave (.appraisal_input) (.tar [k human] @object) (.motivation))
-; dread axis (one-sided fear OF a person - the long-tail of the fear
+; dread (one-sided fear OF a person - the long-tail of the fear
 ; emotion: durable, slow-decay, so you remember whom you fear for a
 ; lifetime. Verbs avoid the `fear` emotion-kind name (taxonomy clash).
 (.state wary (.appraisal_input) (.tar [k human] @object))
@@ -255,7 +255,7 @@
 ; Social predicate states. The noun-form social roles (mother,
 ; friend, spouse, ...) are declared at the end of this file.
 ; ---- social ----
-; The three independent axes of "having a thing":
+; The three independent ways of "having a thing":
 ; (a) Legal - own / lease / rent / borrow (verb-states below).
 ; (b) Physical grip - the placement index's grip edge (the hand
 ;     grips the item), read in .mc as (spatial ?hand grip) /
@@ -392,7 +392,7 @@
 (.state invite (.tar [k human] @object) (.aux [k occasion] @object))
 
 ; ---- competence ----
-; skill-level: the earned-competence band of the unified domain axis
+; skill-level: the earned-competence band of the unified domain taxonomy
 ; (interest -> skill-level -> calling), emitted by the action pipeline as an
 ; act decorated (track-skill-level <domain>) is performed - skill accrues on
 ; completion, decays over time, and thresholds into a rung
@@ -525,7 +525,7 @@
 ; Acquired interior drives (F4.3). A drive is neither an emotion nor a
 ; heritable temperament - it is deposited by a life of events and then
 ; shapes which events cast the NPC.
-;   interest - the casual-pull band of the unified `domain` axis
+;   interest - the casual-pull band of the unified `domain` taxonomy
 ;     (interest -> skill-level -> calling): an NPC is drawn to a domain
 ;     without (yet) practising it. {@self interest <domain>}. Seeded
 ;     hereditary in mx_make_human + grown by the substrate-rooted S3
