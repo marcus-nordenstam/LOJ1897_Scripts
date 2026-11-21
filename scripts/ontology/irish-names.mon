@@ -1,29 +1,29 @@
-(abstract name (name-kind human)
-  (child first-name
-    (child male-name (name-gender male)
-      (child male-irish-name (+ pname)
-        (children Aidan Aengus Barra Brendan Brian Cathal Colm Conall
+(.abstract name (.name-kind human)
+  (first-name
+    (male-name (.name-gender male)
+      (male-irish-name (+ .pname)
+        (.. Aidan Aengus Barra Brendan Brian Cathal Colm Conall
                   Cillian Conor Cormac Darragh Dermot Declan Desmond Donal
                   Eamon Eoghan Fergus Finley Flann Liam Lorcan Malachy
                   Michel Niall Oisin Patrick Ronan Seamus Shane Tadhg
                   Tiernan Tomas)))
-    (child female-name (name-gender female)
-      (child female-irish-name (+ pname)
-        (children Aileen Aisling Aoife Ailish Bridget Brigid Ciara Colleen
+    (female-name (.name-gender female)
+      (female-irish-name (+ .pname)
+        (.. Aileen Aisling Aoife Ailish Bridget Brigid Ciara Colleen
                   Darina Dervla Deirdre Eileen Eithne Fiona Finola Grainne
                   Kathleen Maeve Moira Muireann Niamh Orla Roisin Saoirse
                   Siobhan Sorcha Sheila Una Treasa))))
-  (child surname
-    (child common-surname
-      (child common-irish-surname (+ pname)
-        (children MacCarthy MacDermott MacMahon O'Brien O'Connell O'Connor O'Donnell O'Grady
+  (surname
+    (common-surname
+      (common-irish-surname (+ .pname)
+        (.. MacCarthy MacDermott MacMahon O'Brien O'Connell O'Connor O'Donnell O'Grady
                   O'Leary O'Malley O'Neill O'Reilly O'Sullivan Barrett Brady Brennan
                   Carey Connelly Corrigan Daly Devlin Doherty Donnelly Duffy
                   Gallagher Hughes Kelly Kenny Kerrigan Lynch McCarthy McGrath
                   McHugh McNamara Murphy Murray Nolan Quinn Reilly Riley
                   Sullivan Tierney Ward Whelan Woods)))
-    (child upper-class-surname
-      (child upper-class-irish-surname (+ pname)
-        (children Burke Butler Byrne Callaghan Carroll Collins Connolly Donovan
+    (upper-class-surname
+      (upper-class-irish-surname (+ .pname)
+        (.. Burke Butler Byrne Callaghan Carroll Collins Connolly Donovan
                   Doyle Fitzgerald Flynn Kavanagh Keane Kennedy Maguire Power
                   Quinlan Ryan Sheehan Walsh)))))

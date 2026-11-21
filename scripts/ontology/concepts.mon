@@ -1,72 +1,72 @@
 ; Abstract concepts
 
-(abstract concept
-  (children nothing something someone)
+(.abstract concept
+  (.. nothing something someone)
 
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
   ; sky carries a sky-condition.
-  (child weather (per obs)
-    (children rain snow fog wind sky)
-    (child thunder (per obs))
-    (child temperature (per obs)))
+  (weather (.per obs)
+    (.. rain snow fog wind sky)
+    (thunder (.per obs))
+    (temperature (.per obs)))
 
-  (child phrase
-    (children yes no))
+  (phrase
+    (.. yes no))
 
   ; Sidedness. Used by sided actions (REACH_FOR, GRASP, ARM_DRINK, ...) to
   ; designate which arm/hand engages. The (side ?x) rule-function evaluates
   ; to one of these by reading /side off the symbol's kind.
-  (child side
-    (child left (side left))
-    (child right (side right)))
+  (side
+    (left (.side left))
+    (right (.side right)))
 
-  (child availability
-    (children for-sale for-rent off-the-market))
+  (availability
+    (.. for-sale for-rent off-the-market))
 
   ; A general open/shut STATUS. The value kinds for perceivable open/closed
   ; states - e.g. the struct-status attr on interior-space (attrs.mon): a room
   ; reads `open` while its premises trade and `closed` once shuttered (perceived
   ; on sight, so a worker who steps into a closed room learns his firm has folded).
-  (child status
-    (children open closed))
+  (status
+    (.. open closed))
 
   ; A movable barrier's leaf position (@excl - one at a time): ajar = a passable gap,
   ; shut = the leaf drawn to (still openable if unlocked). The opening-status attr
   ; on a door / window / drawer, perceived on sight. A barrier holding a nav_passable
   ; value lets a body through the opening it closes.
-  (child opening-status
-    (child ajar (facets nav_passable))
-    (children shut))
+  (opening-status
+    (ajar (.facets nav_passable))
+    (.. shut))
 
   ; A barrier's lock state (@excl). The lock-status attr on a door / window / drawer;
   ; a part loads unlocked. Perceived on sight so a thief can case it. A shut barrier
   ; holding a nav_locked value stops every walk that meets it.
-  (child lock-status
-    (child locked (facets nav_locked))
-    (children unlocked))
+  (lock-status
+    (locked (.facets nav_locked))
+    (.. unlocked))
 
   ; Structural integrity of a barrier (@excl - distinct from the life-state
   ; `condition` axis). The integrity attr on a door / window: intact until forced
   ; or smashed, then broken - a permanent passable gap however the leaf stands. Perceived.
-  (child integrity
-    (children intact)
-    (child broken (facets nav_passable)))
+  (integrity
+    (.. intact)
+    (broken (.facets nav_passable)))
 
   ; Discretion of an acquisition (@excl): covert = leave no trace to me (steal /
   ; hire someone), overt = the ordinary open purchase. Rides the aux of an acquire
   ; task; rules test only [k covert], anything else is overt by default.
-  (child discretion
-    (children covert overt))
+  (discretion
+    (.. covert overt))
 
-  (child legal-right
-    (children property))
+  (legal-right
+    (.. property))
 
   ; Held-VALUE taxonomy: the virtues a person can be attested to hold via
   ; {person value <kind>} attitude beliefs (states.mon `value`). The wrong-act
   ; reflex gate compares an act's (contradicts <kind>) declaration against
   ; them; `property` reuses the legal-right kind above.
-  (child held-value
-    (children life safety trust liberty kin-loyalty privacy))
+  (held-value
+    (.. life safety trust liberty kin-loyalty privacy))
 
   ; Life-state axis (@excl - one value at a time per subject). alive is the
   ; universal default (the condition attr's default value); a dead-mint
@@ -74,44 +74,44 @@
   ; mirror, told, read, begin-belief) with no explicit end. consumed is the
   ; prop twin of dead - an eaten / drunk / used-up consumable - minted ongoing
   ; and never ended, superseding the prop's default alive.
-  (child condition
-    (children alive)
-    (child dead (facets gossip-worthy))
-    (children consumed))
+  (condition
+    (.. alive)
+    (dead (.facets gossip-worthy))
+    (.. consumed))
 
   ; Consciousness axis (@excl), HUMAN-NPC only - the awareness attr is listed
   ; on human-npc alone, so props never carry it. Default awake; sleep writes asleep,
   ; a subdue blow writes unconscious, and waking / recovery writes awake back.
   ; The physical-mobility classifier reads the awareness attr for bedridden.
-  (child awareness
-    (children awake asleep unconscious))
+  (awareness
+    (.. awake asleep unconscious))
 
   ; Interment axis (@excl), HUMAN-NPC only. Default unburied; the burial rite
   ; mints buried (belief-only - the rite destroys the entity), which supersedes
   ; the unburied percept in every witness. The bury / convey chains cast off the
   ; positive unburied belief; the standing dead + unburied pair is the body-state
   ; that drives those duty chains.
-  (child internment
-    (children unburied buried))
+  (internment
+    (.. unburied buried))
 
   ; The band the mind knows its tiredness by: run_physiology mints {@self alertness <kind>}
   ; from the masked `sleepiness` attr with the band dead-band. The sleep drive reads it.
-  (child alertness
-    (children alert tired sleepy))
+  (alertness
+    (.. alert tired sleepy))
 
   ; The band the mind knows its hunger by: run_physiology mints {@self satiety <kind>}
   ; from the masked `appetite` attr with the band dead-band. The meal drives read it.
-  (child satiety
-    (children sated hungry famished))
+  (satiety
+    (.. sated hungry famished))
 
   ; The bands the mind knows its leisure drives by, minted by run-leisure-drives
   ; (funcs/leisure-drives.mc) from the strain, tedium and social-hunger attrs.
-  (child ease
-    (children at-ease strained frayed))
-  (child stimulation
-    (children engaged bored restless))
-  (child company
-    (children crowded companionable lonely isolated))
+  (ease
+    (.. at-ease strained frayed))
+  (stimulation
+    (.. engaged bored restless))
+  (company
+    (.. crowded companionable lonely isolated))
 
   ; Observable locomotion level - the physical-mobility state, mirrored
   ; directly as a belief (like `condition` / `alertness`; no separate
@@ -123,8 +123,8 @@
   ; (severe injury) and the social state of staying-in-bed;
   ; physical-mobility being derived means the same symbol can mean both
   ; as the substrate behind it varies.
-  (child physical-mobility
-    (children mobile crutch-assisted wheelchair-bound bedridden))
+  (physical-mobility
+    (.. mobile crutch-assisted wheelchair-bound bedridden))
 
   ; Existential-frame taxonomy. The target of the `life-aim` drive in
   ; states.mon: what an NPC wants their LIFE to amount to. Distinct
@@ -138,8 +138,8 @@
   ; prior dominant life-aim belief on a qualitative shift (PR-aim-
   ; history), so multi-decade life-aim history is queryable as
   ; repeated {@self life-aim ?} beliefs with non-overlapping intervals.
-  (child life-aim
-    (children legacy-aim wealth-aim piety-aim respectability-aim autonomy-aim power-aim belonging-aim))
+  (life-aim
+    (.. legacy-aim wealth-aim piety-aim respectability-aim autonomy-aim power-aim belonging-aim))
 
   ; A predator's stable victim-type FIXATION (serial_predation Phase 2): one
   ; {@self <trait>-fixation <value>} belief per trait it names, so a fixation on
@@ -147,7 +147,7 @@
   ; PROFILE ("blond, blue-eyed"). NOT @excl - a profile is several beliefs. Seeded
   ; once per predator by copying the traits off a random "type prototype" person,
   ; so victim-type consistency EMERGES (and the profile is guaranteed achievable).
-  (children hair-color-fixation eye-color-fixation)
+  (.. hair-color-fixation eye-color-fixation)
 
   ; (method / method_means RETIRED: choose_kill_method no longer mints a chosen-MO
   ; belief - it PROPOSES the killing task directly from kill_method_table each cycle,
@@ -173,76 +173,76 @@
   ; kind matching is subsumptive, so an act decorated with a leaf
   ; (marksmanship) still answers a category-level read (martial). Decorate at
   ; the level the competence is really earned at.
-  (child domain
+  (domain
     ; Studied disciplines (former field_of_study) + scholarly topics.
-    (child academic-field
-      (children classics engineering medicine law theology commerce natural-science accountancy
+    (academic-field
+      (.. classics engineering medicine law theology commerce natural-science accountancy
                 navigation husbandry primary-school-curriculum secondary-school-curriculum history science)
       ; Reading and writing as ONE earned competence - the literate NPC
       ; takes in a document and drafts a clear letter. Distinct from
       ; `literature` (performance-art), which is the literary ART, and
       ; from the `writing` attr, which is a document's text.
-      (children literacy))
+      (.. literacy))
     ; Expressive / cultural arts.
-    (child performance-art
-      (children music theatre-art literature))
+    (performance-art
+      (.. music theatre-art literature))
     ; Combat / physical skills (former skill_kind combat leaves).
-    (child martial
-      (children marksmanship knife-fighting swordsmanship pugilism wrestling horsemanship riding))
+    (martial
+      (.. marksmanship knife-fighting swordsmanship pugilism wrestling horsemanship riding))
     ; Criminal competences (former skill_kind operational leaves).
-    (child illicit
-      (children poisoning-knowledge forgery lockpicking climbing evading detecting)
+    (illicit
+      (.. poisoning-knowledge forgery lockpicking climbing evading detecting)
       ; garrotting: the footpad / street-violence craft (the 1862
       ; garrotting panic) - the silent approach, the cosh, the
       ; ligature. The recidivist's competence, distinct from a
       ; one-off desperate labourer's brute strength. skill-affinity
       ; maps it to strangle / bludgeon (perpetration.mc). Held by
       ; ticket-of-leave men + career footpads in the for-hire pool.
-      (children garrotting))
+      (.. garrotting))
     ; Physical recreation (the `sports` interest). NOT the standalone
     ; `sport` competition-discipline enum below (cricket / rowing / ...),
     ; which is the achievement target of the win achievement belief.
-    (child athletics
-      (children sports))
+    (athletics
+      (.. sports))
     ; Practised leisure: recreational competences one measurably gets better
     ; at, unlike the topical `avocation` interests below. `gaming` is skill
     ; at the table - reading opponents, the odds, the bluff - across every
     ; game kind; the money/non-money split is the (gambling) FACET on the
     ; game, not a branch here.
-    (child pastime
-      (children gaming))
+    (pastime
+      (.. gaming))
     ; The social crafts: competences at handling other PEOPLE, as opposed to
     ; a subject (academic-field), a body (martial / athletics) or a tool.
-    (child social-craft
+    (social-craft
       ; Running and adjudicating a proceeding - a club meet, a race, a
       ; service. The competence behind the duties an office carries.
-      (children officiating)
+      (.. officiating)
       ; Drawing another into intimacy against the odds.
-      (children seduction)
+      (.. seduction)
       ; Judging, hiring, promoting and dismissing staff - the duty aspect an
       ; org officer performs (org_duties, duty-tables.mc). The `work` task
       ; itself is a SHELL (it proposes the held duty and DWELL), so the
       ; competence lives on the specific duty tasks, never on `work`.
-      (children personnel))
+      (.. personnel))
     ; Topical interests one holds without practising a skill.
-    (child avocation
-      (children antiques))
-    (child devotional
-      (children religion spiritualism))
-    (child civic
-      (children suffrage-cause)))
+    (avocation
+      (.. antiques))
+    (devotional
+      (.. religion spiritualism))
+    (civic
+      (.. suffrage-cause)))
 
   ; skill-level - the /aux of {@self skill-level <domain> <rung>} beliefs the action
   ; pipeline emits as an act decorated (track-skill-level <domain>) is performed and
   ; its competence in that domain crosses a band (skill_level_pipeline_plan.md).
-  (child skill-level
-    (children beginner competent proficient virtuoso))
+  (skill-level
+    (.. beginner competent proficient virtuoso))
 
   ; school-grade - the /aux of {@self school-grades <school> <grade>} beliefs,
   ; minted when an NPC graduates a school. The letter-grade credential earned at
   ; a curriculum level; distinct from skill-level (act-earned competence).
-  (child school-grade
-    (children A B C D F))
+  (school-grade
+    (.. A B C D F))
 
   ; Military rank - (state army-rank): an officer keeps his rank as his title, "Captain Brennan".
   ; It scales the martial skill band a
@@ -250,23 +250,23 @@
   ; the contract-killing fee. The officer tier (ensign+) is gentry-born -
   ; the fallen-officer killer an upper-class instigator can reach directly
   ; (the Sebastian Moran case). Seeded by seed_military_service.
-  (child military-rank
-    (children private corporal sergeant ensign lieutenant captain major colonel))
+  (military-rank
+    (.. private corporal sergeant ensign lieutenant captain major colonel))
 
   ; (Relational stance no longer uses band-kind aux taxonomies; the continuous
   ; warmth/esteem/trust/attraction scalar projects directly to infinitive
   ; verb-state beliefs - like/dislike/admire/... - declared in states.mon's
   ; (stance) block. See Docs/social/relational_stance.md.)
 
-  (child death-cause
-    (children disease-death accident-death old-age childbirth violence suicide)
+  (death-cause
+    (.. disease-death accident-death old-age childbirth violence suicide)
     ; The covert kill: no violent mechanism in the body, so a burial
     ; verdict (serial_predation Phase 1) reads the corpse as natural.
     ; Written by the poison kill terminal; the divergence between this
     ; body-truth and the village's circumstance-of-death story is the
     ; detective's case. Named `poisoning` (the manner of death), not
     ; `poison`: the bare term is already the kill TASK relation.
-    (children poisoning))
+    (.. poisoning))
 
   ; Specific diseases an NPC can have. Distinct
   ; from `disease-death` which is the cause-of-death enum value;
@@ -277,8 +277,8 @@
   ; perception) will hold one of these values per sick NPC. Sub-kinds
   ; are starter content for 1897 medical reality; extend as content
   ; demands.
-  (child disease
-    (children consumption cholera smallpox typhus dysentery influenza scarlet-fever pneumonia))
+  (disease
+    (.. consumption cholera smallpox typhus dysentery influenza scarlet-fever pneumonia))
 
   ; Observable symptoms. Distinct from disease:
   ; symptoms are what others SEE (cough / fever / pallor / weakness);
@@ -286,8 +286,8 @@
   ; leaf has a corresponding env attr on body archetypes (per obs);
   ; the disease attr is /reason or /imperceptible. Starter set; extend
   ; as content demands.
-  (child symptom
-    (children cough fever pallor weakness rash chills))
+  (symptom
+    (.. cough fever pallor weakness rash chills))
 
   ; Cause-of-death narrative witnesses form when
   ; perceiving a death scene (vs death-cause, the objective cause). Used
@@ -295,13 +295,13 @@
   ; village-wide; the "staged story" emerges from observers agreeing on
   ; a particular incident kind. Extensible as new staging shapes are
   ; authored.
-  (child incident
-    (children burglary domestic-violence accident-incident duel illness-complication))
+  (incident
+    (.. burglary domestic-violence accident-incident duel illness-complication))
 
   ; Region mood components (the mood-kinds attr is plural - a region carries
   ; several at once, so no @excl).
-  (child mood
-    (children anti-aristocratic anti-outsider plague-fear pro-reform war-weariness))
+  (mood
+    (.. anti-aristocratic anti-outsider plague-fear pro-reform war-weariness))
 
   ; Personal emotion - transient affective states, held as the state
   ; {subject emotion <kind>} (states.mon). Its sub is human, so {?other emotion anger} is a
@@ -309,13 +309,13 @@
   ; coexist (joy about one thing, grief about another). The state declares
   ; no /tar, so it holds an emotion kind, its own name's. The directed "about"
   ; focus rides in the belief's aux field. See Docs/emotion/emotion_system.md.
-  (child emotion
-    (children joy pride hope relief gratitude affection grief distress
+  (emotion
+    (.. joy pride hope relief gratitude affection grief distress
               anger fear shame guilt envy jealousy disgust contempt)
     ; admiration: positive esteem - looking UP at competence / honour /
     ; virtue (the sibling of contempt). Minted by honour-act; the Class I
     ; stance coupling routes it to esteem+.
-    (children admiration)
+    (.. admiration)
     ; longing: the felt pull of attraction - the transient affective surface
     ; of the durable attraction scalar (fancy/desire/crave verb-states).
     ; Minted by the standing attraction driver toward a mate-valued
@@ -323,9 +323,9 @@
     ; avoid colliding with the `desire` attraction verb-state label. No stance
     ; coupling row: the attraction scalar is already driven by mate-value, so
     ; this is a pure feeling (mood / NLG surface), not a stance re-driver.
-    (children longing)
+    (.. longing)
     ; sympathy: feeling for another's misfortune - felt, never the compassion trait that scales it.
-    (children sympathy))
+    (.. sympathy))
 
   ; Personal pressure - second-order standing motivational loads that build
   ; when beliefs + drives + appraisals + constraints converge (plan section
@@ -338,12 +338,12 @@
   ; How close a listener must be to hear of a pressure: a grievance or lament is for friends; a
   ; confession (moral-violation) or the fear of one coming out (exposure-risk) only for the
   ; intimate; a rivalry grudge is aired freely.
-  (child pressure (disclosure friend+)
-    (children status-loss attachment-loss autonomy-loss resource-scarcity humiliation injustice
+  (pressure (.disclosure friend+)
+    (.. status-loss attachment-loss autonomy-loss resource-scarcity humiliation injustice
               existential-threat obligation-strain)
-    (child exposure-risk (disclosure confidant+))
-    (child moral-violation (disclosure confidant+))
-    (child rivalry-pressure (disclosure acquaintance+)))
+    (exposure-risk (.disclosure confidant+))
+    (moral-violation (.disclosure confidant+))
+    (rivalry-pressure (.disclosure acquaintance+)))
 
   ; Justifying narratives - the cognitive frames an NPC holds to make a
   ; past or planned harmful act acceptable to themselves (plan section
@@ -352,8 +352,8 @@
   ; narrative discounts inhibition; a guilty NPC's justify beliefs are
   ; queryable through interrogation in isim. Different perpetrators hold
   ; different narratives; a non-guilty NPC holds none.
-  (child narrative
-    (children they-deserved-it i-had-no-choice it-was-necessary everyone-does-this i-was-protecting-kin they-are-subhuman the-law-is-unjust self-defense))
+  (narrative
+    (.. they-deserved-it i-had-no-choice it-was-necessary everyone-does-this i-was-protecting-kin they-are-subhuman the-law-is-unjust self-defense))
 
   ; Role-identities an NPC self-identifies as. Held as {@self identity
   ; <role>} self-beliefs; derived by hsim_derive::classify_identities from
@@ -378,15 +378,15 @@
   ; merchant / steward are job kinds; etc.). The `_role` suffix reads
   ; naturally when minted: `{@self identity parent-role}` = "I identify
   ; as a parent."
-  (child role
-    (children parent-role spouse-role worker-role christian-role gentleman-role lady-role merchant-role servant-role
+  (role
+    (.. parent-role spouse-role worker-role christian-role gentleman-role lady-role merchant-role servant-role
               soldier-role steward-role)
     ; Dark Tetrad and trait-composite identities.
     ; machiavellian / sadist read the homonymous Dark Tetrad attr
     ; against a tunable threshold in situations.hsc; coward fires on
     ; EITHER (low assertiveness AND high withdrawal) OR (high
     ; inhibition AND not-respectable).
-    (children machiavellian-role sadist-role coward-role)
+    (.. machiavellian-role sadist-role coward-role)
     ; Skill-driven trade / talent identities (PR-skill-life S8). Derived by
     ; classify_identities from a held {@self skill-level <domain>} at >=
     ; competent: physician <- medicine, lawyer <- law, scholar <- any other
@@ -395,7 +395,7 @@
     ; sportsman <- athletics. The competence (not the job title) confers the
     ; identity, so a trained-in-medicine apothecary still identifies as a
     ; physician. Composite (non-@excl): a polymath holds several.
-    (children physician-role lawyer-role scholar-role musician-role artist-role sportsman-role))
+    (.. physician-role lawyer-role scholar-role musician-role artist-role sportsman-role))
 
   ; Interests are now `{@self interest <domain>}` beliefs (the casual-pull
   ; band of the unified `domain` axis above); `interest` is an explicit
@@ -409,11 +409,11 @@
   ; Competitive sports - the target of the win achievement
   ; belief (states.mon), written by the sporting_event hsim event. A `sport`
   ; is the competition discipline; distinct from the `sports` interest above.
-  (child sport
-    (children cricket rowing rugby horse-racing))
+  (sport
+    (.. cricket rowing rugby horse-racing))
 
   ; An individual with no body, a mental object as a thing is; every other concept is a value.
-  (child abstract-object
+  (abstract-object
     ; Games - the thing one plays (a hand of cards, a frame of billiards). A
     ; game is a group activity OBJECT: each occasion is a per-mind game object
     ; of one of these kinds (a Mental Object per knowledge_design_notes), wired
@@ -422,14 +422,14 @@
     ; cutting the taxonomy - a card-game may or may not be played for stakes.
     ; The standing DISPOSITION to gamble is the `gambling-addiction` attr
     ; (attrs.mon), not a kind here.
-    (child game
-      (decorations (states participant))
-      (child card-game
-        (child poker (facets gambling))
-        (child blackjack (facets gambling))
-        (children whist bridge-game))
-      (children billiards)
-      (child dominoes (facets gambling)))
+    (game
+      (.decorations (.states participant))
+      (card-game
+        (poker (.facets gambling))
+        (blackjack (.facets gambling))
+        (.. whist bridge-game))
+      (.. billiards)
+      (dominoes (.facets gambling)))
 
     ; Occasions - a planned social gathering (a wedding, dinner party, church
     ; service, market day, ...). Per the occasion/ceremony model an occasion is a
@@ -443,9 +443,9 @@
     ; is {host, date} (a host throws at most one thing per date). The appointment
     ; beliefs that carry it are {@self organize <occ>} (host) and the told copy
     ; of the host's own {<host> invite @self /aux <occ>} (guest).
-    (child occasion (anchors host held-on)
-      (decorations (states host venue held-on hours))
-      (children dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day))
+    (occasion (.anchors host held-on)
+      (.decorations (.states host venue held-on hours))
+      (.. dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day))
 
     ; Talks - a talk between people. ONE bodiless abs object, created when the talk
     ; begins, and every participant holds his own mental talk linked to it. It has no name:
@@ -453,67 +453,67 @@
     ; taking part), where and when ({<conv> venue <space> /i <began> <ended>}) and the
     ; occasion it was part of ({<conv> occasion <occasion>}), said instead of the venue when
     ; held. The live contract between the participants is its public bb (funcs/talk.mc).
-    (child talk (anchors participant (prefer occasion venue))
-      (decorations (states participant venue occasion)))
+    (talk (.anchors participant (.prefer occasion venue))
+      (.decorations (.states participant venue occasion)))
 
     ; ANCHORS. A post is pinned by the org that keeps it and that org's own id for the
     ; seat: (org, job-id). Not by who holds it - a job outlives its holder, and the
     ; next clerk in the chair has the SAME job, not a new one.
-    (child org-pos (anchors org job-id)
-      (decorations
-        (states org since offered-to job-id level salary working-hours))
-      (children apprenticeship-pos membership)
-      (child job
+    (org-pos (.anchors org job-id)
+      (.decorations
+        (.states org since offered-to job-id level salary working-hours))
+      (.. apprenticeship-pos membership)
+      (job
         ; org-head groups every "head of an org" position, so {@self job [k org-head]}
         ; matches ANY head via is-a. It is a SOCIAL marker (status / ambition's "take
         ; the seat"); OPERATIONAL behaviour dispatches on duties ({@self duty-to ?org
         ; [k <duty>]}), never on job kind. Head-ness is a KIND, not a rank, and a head
         ; job carries NO salary (heading an org != being employed - employment = a
         ; salaried job; a head who also draws a wage holds a second, staff job too).
-        (child org-head
+        (org-head
           ; The head of a domestic household org (org household).
-          (children head-of-household)
+          (.. head-of-household)
           ; The head of any non-household org (business / gov / club). Its sub-kinds
           ; are the specific Victorian head titles, so a bank's banker, a museum's
           ; curator etc. is-a head-of-non-household-org (the social-marker test).
-          (child head-of-non-household-org
+          (head-of-non-household-org
             ; business owner-heads (may-own in occupations.mc)
-            (children proprietor banker industrialist merchant solicitor apothecary-job editor house-agent
+            (.. proprietor banker industrialist merchant solicitor apothecary-job editor house-agent
                       landlord)
             ; public-institution heads - one per org, distinct from their
             ; staff (priest=church, physician=hospital, principal=school,
             ; librarian=library, curator=museum, superintendent=the civic
             ; facilities: agency / registries / theatre / meeting-hall /
             ; sports-ground)
-            (children priest physician principal librarian curator superintendent)))
+            (.. priest physician principal librarian curator superintendent)))
         ; --- staff / standalone occupations (NOT org heads) ---
-        (children printer journalist clerk teacher engineer surgeon typist barber
+        (.. printer journalist clerk teacher engineer surgeon typist barber
                   gardener cook farmer nurse)
         ; Estate manager - day-to-day authority over an estate org, but a senior
         ; staff MANAGER, not the estate's owner-head.
-        (children steward shop-clerk waiter maid bartender factory-worker)
+        (.. steward shop-clerk waiter maid bartender factory-worker)
         ; Professional race rider employed by a race-club - the ONLY
         ; NPCs permitted to ride in the annual horse-racing meet
         ; (hold-sporting-event). Club members attend; they never ride.
-        (children jockey)
+        (.. jockey)
         ; University don - head + teaching staff of a university. The university head
         ; is duty-assigned, so professor stays a STAFF kind (not an org-head).
-        (children professor)
+        (.. professor)
         ; Phase 9 senior_appointment hires public-org appointees under
         ; this kind. Distinct from clerk so prestige / pretty-print can
         ; render a senior official differently from an ordinary employee.
         ; ("Holding a post" is just this job-state - there is no separate
         ; office-as-position concept.)
-        (children official)
+        (.. official)
         ; The law officers: a hail from one is answered as an obligation by a man with nothing
         ; to hide from the law (funcs/talk.mc hail-utility).
-        (child law-officer
-          (children detective constable))
+        (law-officer
+          (.. detective constable))
         ; Performer parent-kind (Phase 9 dialogue) - witnesses whose job
         ; is_a performer hold an audience-aware self-conception that
         ; gates the theatrical register decoration.
-        (child performer
-          (children actor singer musician magician))
+        (performer
+          (.. actor singer musician magician))
         ; The marginal stratum (serial_predation Phase 5): the socially
         ; invisible class - the historical victim pool of the Cream
         ; case study. NOT in the occupations table (the catalog drives
@@ -522,26 +522,26 @@
         ; k_marginal_immigrant_frac), employer-less so the labour
         ; market can still hire them out of it (upward mobility), and
         ; left to the existing destitute / disreputable classifiers.
-        (children prostitute vagrant)
-        (child casual-laborer
-          (children preacher lecturer))))
+        (.. prostitute vagrant)
+        (casual-laborer
+          (.. preacher lecturer))))
 
     ; ANCHORS. An org is pinned by its NAME - unique in this world - so a mind that
     ; hears of one and later learns its name knows it for the org it already knew of.
-    (child org (anchors name)
-      (decorations
-        (states employee-register membership-roll sell duty-holder display-ad founder job owns-building
+    (org (.anchors name)
+      (.decorations
+        (.states employee-register membership-roll sell duty-holder display-ad founder job owns-building
                 record workplace))
-      (child edu
-        (children apprenticeship-org private-school state-school university))
-      (child gov
+      (edu
+        (.. apprenticeship-org private-school state-school university))
+      (gov
         ; A church keeps hours of divine service (tables/church-services.mc).
-        (child church-org
-          (decorations
-            (states service-hours)))
-        (children hospital-org)
-        (child agency
-          (children land-registry company-registry))
+        (church-org
+          (.decorations
+            (.states service-hours)))
+        (.. hospital-org)
+        (agency
+          (.. land-registry company-registry))
         ; Public civic / cultural institutions. Founded + minimally staffed
         ; at sim start by the govt-bootstrap pass (public_orgs.hsc), each
         ; occupying its own building kind (businesses.hsc). They are the
@@ -549,18 +549,18 @@
         ; library <- literature/history/science, museum <- antiques,
         ; meeting-hall <- suffrage + the civic default, sports-ground <-
         ; sports/riding.
-        (children library-org museum-org meeting-hall-org sports-ground-org))
-      (child com
-        (child club-org
+        (.. library-org museum-org meeting-hall-org sports-ground-org))
+      (com
+        (club-org
           ; Athletic clubs - founded procedurally (k_foundable_club_kinds).
-          (child athletic-club
-            (children race-club rugby-union))
+          (athletic-club
+            (.. race-club rugby-union))
           ; Social/gentlemen's clubs - the named institutions (the Albion,
           ; St-Revi, Mariner's, Meridian House, the Foundry) are specific
           ; pre-placed instances, not procedurally founded.
-          (children social-club))
-        (child business
-          (children factory-org bank-org shipping-agent insurance-co solicitor-firm house-agency newspaper-org
+          (.. social-club))
+        (business
+          (.. factory-org bank-org shipping-agent insurance-co solicitor-firm house-agency newspaper-org
                     pawnbroker hotel-org restaurant-org bookseller grocer pub-org apothecary-org
                     barbershop-org antiques-shop theatre-org)
           ; A property business. Covers both the landed / agricultural
@@ -569,7 +569,7 @@
           ; `landlord`). Owns property, generates revenue, employs people,
           ; and is sold / inherited / dissolved by the ordinary org
           ; lifecycle - being a landlord is therefore not a special case.
-          (children estate)))
+          (.. estate)))
       ; The staffed domestic establishment of a quality home (manor /
       ; townhouse). Founded by the staff-household pass with the household
       ; head as founder, seated at the home itself; employs maid / cook /
@@ -578,42 +578,42 @@
       ; establishment is inherited with the rest of the estate
       ; (propagate_death's inherit_or_dissolve_orgs). The staff are the
       ; interception / surveillance surface (see Docs/hsim/hsim_social.md).
-      (children household)))
+      (.. household)))
 
   ; Intoxicants - the abstract substance an NPC can form a `craving` for
   ; (the (drive) block in states.mon) and that the drinking behaviour events
   ; act on. `alcohol` is the abstract substance; the physical `beer` prop
   ; (Objects.mon) is a separate, concrete layer.
-  (child substance
-    (children alcohol)
+  (substance
+    (.. alcohol)
     ; Cardiac glycoside; the canonical poison in
     ; the case study. Concrete bottles are `prop` entities containing it.
-    (children digitalis))
+    (.. digitalis))
 
-  (child living-arrangement
+  (living-arrangement
     ; home-tenure: the owner-occupier arrangement (renamed from `owner` to free that
     ; word from legal-ownership `own`). Target is the dwelling's owner (self or org).
-    (children home-tenure houseguest renting))
+    (.. home-tenure houseguest renting))
 
-  (child capacity
-    (children pub-patron))
+  (capacity
+    (.. pub-patron))
 
   ; level grades a human, or a job / org-pos - the seniority WITHIN a position,
   ; orthogonal to the job KIND. A trainee clerk is {@self job ?j} + {?j level trainee}.
   ; (Head-ness is NOT a level; it is the job kind org-head - see the job taxonomy.)
-  (child level
-    (children trainee apprentice junior regular senior))
+  (level
+    (.. trainee apprentice junior regular senior))
   ; salary decorates a job object with its wage: {?j salary <amount>}. PRESENCE means
   ; the job is PAID; its absence means unpaid (a head-of-household job has no salary).
   ; A money-seeker gates on (not (believes {@self job.salary})). Stamped at hire from
   ; the occupation's authored wage (occupations.mc); heads/unpaid roles mint no salary.
-  (children salary)
-  (child org-unit
-    (child social
-      (children family)))
-  (child movement
-    (child political
-      (children suffrage-movement)))
+  (.. salary)
+  (org-unit
+    (social
+      (.. family)))
+  (movement
+    (political
+      (.. suffrage-movement)))
   ; Fields of study were folded into the unified `domain` axis:
   ; the former field_of_study leaves now live under `domain > academic-field`.
   ; The `study` / `diploma` relations and `skill-level` (states.mon) target
@@ -629,15 +629,15 @@
   ; wealth - is future work and needs founder-seeded title/lineage/education
   ; to stand on.
   ; ----------------------------------------------------------------------
-  (child economic-situation
-    (children destitute poor struggling-finances stable-finances comfortable prosperous wealthy))
+  (economic-situation
+    (.. destitute poor struggling-finances stable-finances comfortable prosperous wealthy))
   ; repute - PUBLIC respectability, banded per (observer, subject) by thinks/classify/repute/
   ; from the conduct bands + piety + decorum + chastity the observer holds
   ; of the subject. Per-observer and non-telepathic: self reads complete inputs
   ; (so self-repute IS the truth), a tracked other reads only what leaked, a
   ; stranger reads middling. One belief, one classifier - no separate truth label.
-  (child repute
-    (children exemplary respectable questionable disreputable scandalous))
+  (repute
+    (.. exemplary respectable questionable disreputable scandalous))
   ; conduct-level - a shared 3-level band (lax / fair / good) for the per-observer
   ; conduct dimensions (honesty / diligence / generosity / sobriety), banded PER-(mind,
   ; subject): {@self <dim> <level>} from @self's own dims, {?other <dim> <level>} abduced
@@ -645,27 +645,27 @@
   ; repute fuses these bands (+ piety, the decorum float, and per-observer
   ; chastity) identically for self and for a tracked other - reputation is genuinely
   ; per-observer, sharpening with evidence.
-  (child conduct-level
-    (children lax fair good))
+  (conduct-level
+    (.. lax fair good))
   ; piety-band - observed piety: how often the observer knows the subject to worship
   ; (thinks/classify/piety/). A regular churchgoer reads devout, a lapsed one slides through
   ; observant to secular.
-  (child piety-band
-    (children devout observant secular))
+  (piety-band
+    (.. devout observant secular))
   ; impression - perceived-CHARACTER kinds abduced from witnessed episodes
   ; (abduction v2). The (impression <attr> [k impression <leaf>] <weight>)
   ; rows in definitions/signals.mc map an emitting event's trait-attr gate
   ; terms to these leaves; a witness then mints {actor seems <leaf>} at the
   ; authored weight. Targets of the `seems` relation (states.mon), never
   ; minted as a band; NOT @excl there - the leaves are independent.
-  (child impression
-    (children hot-tempered callous cruel selfish))
-  (child class-situation
-    (children upper middle lower))
-  (child social-trajectory
-    (children rising stable-trajectory declining))
-  (child life-satisfaction
-    (children fulfilled content secure-but-hollow struggling-life loner adrift))
+  (impression
+    (.. hot-tempered callous cruel selfish))
+  (class-situation
+    (.. upper middle lower))
+  (social-trajectory
+    (.. rising stable-trajectory declining))
+  (life-satisfaction
+    (.. fulfilled content secure-but-hollow struggling-life loner adrift))
 
   ; Perceptible life-stage. age-band is the single current band (one per
   ; person, @excl - re-minted on a band crossing); a PERCEIVED approximation
@@ -680,19 +680,19 @@
   ;   infant 0-2  juvenile 3-9  adolescent 10-15  youth 16-17
   ;   young-adult 18-29  middle-aged 30-49  mature 50-69  elderly 70+
   ; (`juvenile` not `child` - `child` is already the kinship bond kind.)
-  (child age-band
-    (children infant juvenile adolescent youth young-adult middle-aged mature elderly))
+  (age-band
+    (.. infant juvenile adolescent youth young-adult middle-aged mature elderly))
   ; The proximity window: each person's own band PLUS its immediate neighbours
   ; (band +/- 1), so 2-3 values. Non-@excl. Proximity ("are we age peers")
   ; binds @self's single age-band and tests whether the candidate's age-span
   ; covers it - i.e. |band(self) - band(other)| <= 1 (same or adjacent).
-  (children age-span)
+  (.. age-span)
 
   ; Derived archetypes (F3.4) - a named conjunction over situations and
   ; dimensions; non-@excl, an NPC may match several. Prototype kinds are
   ; added with their classifiers - these four are F3.7 / Phase 7 consumers.
-  (child prototype
-    (children deserving-poor undeserving-poor self-made-man nouveau-riche drunkard)
+  (prototype
+    (.. deserving-poor undeserving-poor self-made-man nouveau-riche drunkard)
     ; fallen-woman: a woman whose sexual misconduct became PUBLICLY
     ; known - the divorce that answered a discovered affair (hse_engine
     ; run_generative_betrayal marks directly) or an adulterous liaison
@@ -704,7 +704,7 @@
     ; record's repudiation-act reactions carry the parish scorn. NOT
     ; irreversible: a fall lived down quietly for a decade may
     ; rehabilitate on a small annual roll.
-    (children fallen-woman)
+    (.. fallen-woman)
     ; for-hire: available to be hired as a contract killer (the
     ; contract-killing redesign, classify_hirelings, annual). Derived
     ; when the person is LETHALLY CAPABLE (a skill-level in a martial leaf,
@@ -718,18 +718,18 @@
     ; `served` belief, not a separate label. A self-belief the person
     ; holds; the connection gate reads it on the instigator's
     ; acquaintances.
-    (children for-hire)
+    (.. for-hire)
     ; go-between: the underworld FIXER - acquainted both upward (toward
     ; respectable society) and downward (into the for-hire pool). The
     ; corrupt publican / fence / flash sporting-man. Derived by
     ; classify_fixers (annual). An upper-class instigator can only reach
     ; a killer THROUGH one of these; takes a cut of the fee.
-    (children go-between))
+    (.. go-between))
 
-  (child message
-    (children declaration property-description article advert chapter))
-  (child payment
-    (children wage annual-wage))
+  (message
+    (.. declaration property-description article advert chapter))
+  (payment
+    (.. wage annual-wage))
 
   ; Reified act-categories - the context-free "what kind of act" tags
   ; that the appraisal pipeline reads off any anchor belief
@@ -759,8 +759,8 @@
   ; neutral-act      : legacy "do not appraise" tag - kept so .act files
   ;                    declaring `nature = neutral-act` keep parsing.
   ;                    New code: just omit (construed-act ...) entirely.
-  (child construed-act
-    (children wrong-act harm-act slight-act appropriation-act coercion-act abandonment-act betray-act expose-act
+  (construed-act
+    (.. wrong-act harm-act slight-act appropriation-act coercion-act abandonment-act betray-act expose-act
               threaten-act help-act aid-act provision-act honour-act commitment-act intimacy-act suffer-loss-act
               achieve-act neutral-act)
     ; rivalrous-act: actor competes with patient for a shared scarce
@@ -769,14 +769,14 @@
     ; rivalry-pressure on the outcompeted patient via the reaction
     ; row in appraisal.hsc. Placed at end to keep older taxonomy
     ; kind ids stable.
-    (children rivalrous-act)
+    (.. rivalrous-act)
     ; repudiation-act: actor formally casts the patient off (a husband
     ; divorcing an adulterous wife). The patient bears the public
     ; disgrace - shame + status-loss on the patient, third-party
     ; contempt at the PATIENT (society sides with the wronged
     ; husband), unlike abandonment-act where third parties fault the
     ; deserter. Appended at end to keep kind ids stable.
-    (children repudiation-act)
+    (.. repudiation-act)
     ; degrade-act: a deliberated PUBLIC put-down - humiliation with an
     ; audience. Distinct from slight-act (the dyadic insult sting):
     ; the audience makes the injury a STATUS event, so the patient
@@ -784,125 +784,125 @@
     ; without any secret being disclosed. Carried by the
     ; public-humiliation perpetration leaf. Appended at end to keep
     ; kind ids stable.
-    (children degrade-act)
+    (.. degrade-act)
     ; What an act is like to DO, whoever else is in it: the leisure drives read them off a
     ; running act's label (funcs/leisure-drives.mc).
-    (children sensual-act play-act social-act rest-act exertion-act toil-act devotion-act pain-act)
+    (.. sensual-act play-act social-act rest-act exertion-act toil-act devotion-act pain-act)
     ; misfortune-act: harm befalling a man with no actor - his health failing - construed from the
     ; value of the state that holds it ((construed-act misfortune-act) on the value kind).
-    (children misfortune-act))
+    (.. misfortune-act))
 
   ; Declared after construed-act, which its misfortunes name.
-  (child health-situation
-    (children robust frail)
-    (child ailing (construed-act misfortune-act))
-    (child invalid (construed-act misfortune-act)))
+  (health-situation
+    (.. robust frail)
+    (ailing (.construed-act misfortune-act))
+    (invalid (.construed-act misfortune-act)))
 
   ; A line's MOVE - what it does in the talk, (msg-class ?msg). Written as a qualifier of its
   ; wrapper, (msg /utterable /reply ..), else its formulaic phrase's, else its wrapper's
   ; (default-for ..). A move its hearer owes a reply carries answer-owed (wherever it is said to
   ; him) or answer-owed-in-talk (from a participant of his talk) - owe-reply, funcs/talk.mc.
-  (child msg-class
-    (child question (facets answer-owed) (default-for qs))
-    (child flirtation (facets answer-owed))
-    (child smalltalk (facets answer-owed-in-talk))
-    (child tidings (facets answer-owed-in-talk))
-    (child opener)
-    (child statement (facets answer-owed-in-talk) (default-for msg))
-    (child reply))
+  (msg-class
+    (question (.facets answer-owed) (.default-for qs))
+    (flirtation (.facets answer-owed))
+    (smalltalk (.facets answer-owed-in-talk))
+    (tidings (.facets answer-owed-in-talk))
+    (opener)
+    (statement (.facets answer-owed-in-talk) (.default-for msg))
+    (reply))
 
   ; A line's CONSTRUAL - how its hearer takes it, (msg-construal ?msg), its (construed-act ..)
   ; (reflexes/construe-speech.mc). Written as a qualifier, (msg /utterable /insult ..), else its
   ; formulaic phrase's.
-  (child msg-construal
-    (child insult (construed-act slight-act))
-    (child jilt (construed-act abandonment-act wrong-act))
-    (child urge (construed-act coercion-act)))
+  (msg-construal
+    (insult (.construed-act slight-act))
+    (jilt (.construed-act abandonment-act wrong-act))
+    (urge (.construed-act coercion-act)))
 
   ; The phrases a (formulaic <phrase> ..) says, each with the move and construal its lines carry:
   ; its own (msg-class ..) / (msg-construal ..), else its nearest ancestor's.
-  (child formulaic-phrase (msg-class reply)
-    (child opening-phrase (msg-class opener))
-    (child response)
-    (child refusal
-      (child manners-refusal (msg-construal insult)))
-    (child rebuff (msg-construal insult))
-    (child breakup (msg-construal jilt))
-    (child leave-taking)
-    (child did-not-know)
-    (child already-knew)
-    (child introduction)
-    (child probe)
-    (child yes-its)
-    (child yes-this-is)
-    (child no-dont-know)
-    (child flirt-phrase
-      (child compliment (msg-class flirtation))
-      (child return-compliment)))
+  (formulaic-phrase (.msg-class reply)
+    (opening-phrase (.msg-class opener))
+    (response)
+    (refusal
+      (manners-refusal (.msg-construal insult)))
+    (rebuff (.msg-construal insult))
+    (breakup (.msg-construal jilt))
+    (leave-taking)
+    (did-not-know)
+    (already-knew)
+    (introduction)
+    (probe)
+    (yes-its)
+    (yes-this-is)
+    (no-dont-know)
+    (flirt-phrase
+      (compliment (.msg-class flirtation))
+      (return-compliment)))
 
-  (child sky-condition
-    (children clear overcast cloudy))
+  (sky-condition
+    (.. clear overcast cloudy))
 
   ; The parts of the day: the rows of tables/day-parts.mc.
-  (child part-of-day
-    (children dawn morning midday afternoon evening night))
+  (part-of-day
+    (.. dawn morning midday afternoon evening night))
 
-  (child strength-measurement
-    (children none light medium-strength heavy))
+  (strength-measurement
+    (.. none light medium-strength heavy))
 
-  (child mass-measurement
-    (children weight))
+  (mass-measurement
+    (.. weight))
 
   ; Sexual orientation - a kind-typed /feel attr (attrs.mon). Genetic;
   ; learned of others only by a spouse / immediate family (believe_about
   ; Band 4). The Big Five personality aspects and the dark tetrad are 0..1
   ; float attrs, not kinds, so they need no taxonomy here.
-  (child sexual-orient
-    (children hetero bi homo))
+  (sexual-orient
+    (.. hetero bi homo))
 
-  (child cultural-aspect
+  (cultural-aspect
     ; How a man is spoken of who is no kin or intimate of the speaker: the title before his surname
     ; (funcs/address.mc term-of-reference), worded by the pack (kinds.mkind).
-    (child title
-      (children mister-title missus-title miss-title doctor-title reverend-title constable-title
+    (title
+      (.. mister-title missus-title miss-title doctor-title reverend-title constable-title
                 professor-title sir-title lady-title lord-title duke-title duchess-title
                 captain-title major-title colonel-title))
     ; An honour the crown gave: a knighthood or baronetcy ("Sir Arthur"), or a peerage, held by its
     ; holder's own peerage name ("Lord Ashford", "the Duke of Bedford") - (state honour), (state
     ; peerage).
-    (child honour
-      (children knight baronet baron viscount earl marquess duke))
-    (child nationality
-      (children english irish st-revieran french)))
+    (honour
+      (.. knight baronet baron viscount earl marquess duke))
+    (nationality
+      (.. english irish st-revieran french)))
 
-  (child physical-quality
+  (physical-quality
     ; A look too far to tell black from brown takes in only that the colour is dark: dark-color and
     ; light-color are (coarse).
-    (child color
-      (child dark-color (coarse)
-        (children black brown auburn))
-      (child light-color (coarse)
-        (children white grey blonde))
-      (children blue green hazel red))
-    (child gender
-      (children male female))
-    (child appearance
-      (children ugly plain-looking beautiful))
-    (child girth
-      (children thin medium-girth fat))
-    (child height
-      (children short medium-height tall))
+    (color
+      (dark-color (.coarse)
+        (.. black brown auburn))
+      (light-color (.coarse)
+        (.. white grey blonde))
+      (.. blue green hazel red))
+    (gender
+      (.. male female))
+    (appearance
+      (.. ugly plain-looking beautiful))
+    (girth
+      (.. thin medium-girth fat))
+    (height
+      (.. short medium-height tall))
     ; How a man moves, each manner named for its cause: limping is a lame leg (born so, or
     ; later a leg injury), shuffling age, drunken-stagger drink.
-    (child gait
-      (children steady limping shuffling drunken-stagger)))
+    (gait
+      (.. steady limping shuffling drunken-stagger)))
 
   ; Handwriting: the SCHOOL a hand was taught in is what a reader names on sight; the
   ; leaf is one person's own hand, dealt so that no two living people share one.
-  (child handwriting
+  (handwriting
     ; the educated formal hand
-    (child copperplate
-      (children
+    (copperplate
+      (..
         copperplate-001 copperplate-002 copperplate-003 copperplate-004 copperplate-005 copperplate-006 copperplate-007 copperplate-008
         copperplate-009 copperplate-010 copperplate-011 copperplate-012 copperplate-013 copperplate-014 copperplate-015 copperplate-016
         copperplate-017 copperplate-018 copperplate-019 copperplate-020 copperplate-021 copperplate-022 copperplate-023 copperplate-024
@@ -912,16 +912,16 @@
         copperplate-049 copperplate-050 copperplate-051 copperplate-052 copperplate-053 copperplate-054 copperplate-055 copperplate-056
         copperplate-057 copperplate-058 copperplate-059 copperplate-060))
     ; the flourished ornamental hand
-    (child spencerian
-      (children
+    (spencerian
+      (..
         spencerian-001 spencerian-002 spencerian-003 spencerian-004 spencerian-005 spencerian-006 spencerian-007 spencerian-008
         spencerian-009 spencerian-010 spencerian-011 spencerian-012 spencerian-013 spencerian-014 spencerian-015 spencerian-016
         spencerian-017 spencerian-018 spencerian-019 spencerian-020 spencerian-021 spencerian-022 spencerian-023 spencerian-024
         spencerian-025 spencerian-026 spencerian-027 spencerian-028 spencerian-029 spencerian-030 spencerian-031 spencerian-032
         spencerian-033 spencerian-034 spencerian-035 spencerian-036 spencerian-037 spencerian-038 spencerian-039 spencerian-040))
     ; the clerk's and lawyer's engrossing hand
-    (child round-hand
-      (children
+    (round-hand
+      (..
         round-hand-001 round-hand-002 round-hand-003 round-hand-004 round-hand-005 round-hand-006 round-hand-007 round-hand-008
         round-hand-009 round-hand-010 round-hand-011 round-hand-012 round-hand-013 round-hand-014 round-hand-015 round-hand-016
         round-hand-017 round-hand-018 round-hand-019 round-hand-020 round-hand-021 round-hand-022 round-hand-023 round-hand-024
@@ -931,8 +931,8 @@
         round-hand-049 round-hand-050 round-hand-051 round-hand-052 round-hand-053 round-hand-054 round-hand-055 round-hand-056
         round-hand-057 round-hand-058 round-hand-059 round-hand-060))
     ; the fast business hand
-    (child commercial
-      (children
+    (commercial
+      (..
         commercial-001 commercial-002 commercial-003 commercial-004 commercial-005 commercial-006 commercial-007 commercial-008
         commercial-009 commercial-010 commercial-011 commercial-012 commercial-013 commercial-014 commercial-015 commercial-016
         commercial-017 commercial-018 commercial-019 commercial-020 commercial-021 commercial-022 commercial-023 commercial-024
@@ -949,16 +949,16 @@
         commercial-105 commercial-106 commercial-107 commercial-108 commercial-109 commercial-110 commercial-111 commercial-112
         commercial-113 commercial-114 commercial-115 commercial-116 commercial-117 commercial-118 commercial-119 commercial-120))
     ; the slanted hand of the lady's or scholar's schooling
-    (child italic
-      (children
+    (italic
+      (..
         italic-001 italic-002 italic-003 italic-004 italic-005 italic-006 italic-007 italic-008
         italic-009 italic-010 italic-011 italic-012 italic-013 italic-014 italic-015 italic-016
         italic-017 italic-018 italic-019 italic-020 italic-021 italic-022 italic-023 italic-024
         italic-025 italic-026 italic-027 italic-028 italic-029 italic-030 italic-031 italic-032
         italic-033 italic-034 italic-035 italic-036 italic-037 italic-038 italic-039 italic-040))
     ; the laboured, rounded board-school hand
-    (child schoolroom
-      (children
+    (schoolroom
+      (..
         schoolroom-001 schoolroom-002 schoolroom-003 schoolroom-004 schoolroom-005 schoolroom-006 schoolroom-007 schoolroom-008
         schoolroom-009 schoolroom-010 schoolroom-011 schoolroom-012 schoolroom-013 schoolroom-014 schoolroom-015 schoolroom-016
         schoolroom-017 schoolroom-018 schoolroom-019 schoolroom-020 schoolroom-021 schoolroom-022 schoolroom-023 schoolroom-024
@@ -979,8 +979,8 @@
         schoolroom-137 schoolroom-138 schoolroom-139 schoolroom-140 schoolroom-141 schoolroom-142 schoolroom-143 schoolroom-144
         schoolroom-145 schoolroom-146 schoolroom-147 schoolroom-148 schoolroom-149 schoolroom-150))
     ; the barely lettered hand
-    (child scrawl
-      (children
+    (scrawl
+      (..
         scrawl-001 scrawl-002 scrawl-003 scrawl-004 scrawl-005 scrawl-006 scrawl-007 scrawl-008
         scrawl-009 scrawl-010 scrawl-011 scrawl-012 scrawl-013 scrawl-014 scrawl-015 scrawl-016
         scrawl-017 scrawl-018 scrawl-019 scrawl-020 scrawl-021 scrawl-022 scrawl-023 scrawl-024
@@ -999,15 +999,15 @@
         scrawl-121 scrawl-122 scrawl-123 scrawl-124 scrawl-125 scrawl-126 scrawl-127 scrawl-128
         scrawl-129 scrawl-130)))
 
-  (child blood-type (per obs)
-    (children A-blood B-blood AB-blood O-blood))
+  (blood-type (.per obs)
+    (.. A-blood B-blood AB-blood O-blood))
 
   ; game-role distinguishes the player-vs-NPC dispatch the engine
   ; reads from the social-identity beliefs (the `role` identity
   ; taxonomy above: parent / spouse / worker / christian / ...) that
   ; the appraisal pipeline reads.
-  (child game-role
-    (children player nonplayer))
+  (game-role
+    (.. player nonplayer))
 
   ; ---------------------------------------------------------------------
   ; Relational nouns. A noun is a kind and nothing else; a state of the
@@ -1015,14 +1015,14 @@
   ; ---------------------------------------------------------------------
 
   ; Transaction states.
-  (children price)
-  (child item (per obs))
-  (child view (per obs))
+  (.. price)
+  (item (.per obs))
+  (view (.per obs))
 
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
   ; human, the bond and kin flags, the disclosure tier) is declared in states.mon.
-  (child relationship
-    (children parent mother father brother sister sibling half-sibling grandmother
+  (relationship
+    (.. parent mother father brother sister sibling half-sibling grandmother
               grandfather grandparent grandchild aunt uncle niece nephew cousin
               mother-in-law father-in-law parent-in-law sister-in-law brother-in-law sibling-in-law daughter-in-law son-in-law
               child-in-law stepmother stepfather stepchild child)
@@ -1030,65 +1030,65 @@
     ; "guardian is the legal guardian of ward". Inclusive bond
     ; (multiple wards possible). The case study's Ashcombe/Clara pair
     ; uses this for the pre-perpetration relationship.
-    (children ward spouse fiancee lover friend acquaintance neighbour enemy)
+    (.. ward spouse fiancee lover friend acquaintance neighbour enemy)
     ; talk-to: on-speaking-terms social contact (appears in the relationship
     ; ground-alt alongside friend/acquaintance). A human-human bond.
-    (children talk-to)
+    (.. talk-to)
     ; The per-mind handle for "whoever killed X": {?dead killer ?o},
     ; where ?o is each mind's own imagined unknown-culprit object
     ; (mx_imagine_or_recall - per-mind identity by design) until
     ; evidence ever names a real person. Minted into the dead's circle
     ; by the burial-verdict pass when the corpse carries violent
     ; evidence (serial_predation Phase 1).
-    (children killer love)
+    (.. killer love)
     ; Directed competitive bond. May be
     ; asymmetric (A fixates on B; B indifferent). Sourced by
     ; rivalry-pressure-driving events (lost-job-to, outbid-by,
     ; out-courted-by). Read by deliberation affinity rows and by
     ; appraisal to weight slight-act reactions higher when the
     ; source is a held rival.
-    (children rival)
+    (.. rival)
     ; Conspiracy bond. Subject = principal
     ; (recruiter), target = helper. Aux carries the embedded
     ; goal-fact that `recruit` minted into the helper's mind.
     ; Closes the loop on the existing `recruit (tar human) (aux ?)`
     ; behaviour label - recruit is the ACT, accomplice is the
     ; ongoing BOND.
-    (children accomplice)
+    (.. accomplice)
     ; Co-equity bond in a venture. Symmetric -
     ; minted on both sides when the partnership is formed. Aux
     ; carries the org. Distinct from `founder` (one-shot
     ; constitutive, @excl) and `employer` (subordinate relation).
     ; Same org may have many partners.
-    (children business-partner))
+    (.. business-partner))
 
-  (children marriage-desirability)
+  (.. marriage-desirability)
 
-  (child birthplace (facets self-disclosable))
+  (birthplace (.facets self-disclosable))
 
   ; Residential / venue knowledge and the apprenticeship bond (subject is a
   ; human). The verb-shaped vocational relations (retire / carrying-loot /
   ; since / duty-to / duty-holder / study / schooling) live in states.mon.
-  (child vocational-state
-    (children home)
+  (vocational-state
+    (.. home)
     ; WHERE the NPC believes provisions are sold - the shop they buy food
     ; at. Per-mind venue knowledge, learned honestly (the public register
     ; read at orientation, or having found food at a shop's counter);
     ; meals.mc provisioning / starving chains route on it. @excl: one
     ; habitual shop; a new discovery supersedes.
-    (children provisions-shop)
+    (.. provisions-shop)
     ; A private hiding-spot cache the NPC MADE (an interior sub-space they own).
     ; A DEFINED relation so {@self hiding-spot <cache>} mints reasoned (/rsn) and
     ; PERSISTS - an undefined label mints /obs and self-perception disproves it
     ; every cycle, which re-opens the make-secret-cache gate and floods a bedroom's
     ; sub-spaces. Inclusive.
-    (children hiding-spot)
+    (.. hiding-spot)
     ; Work life-cycle. The position is the job OBJECT ({@self job ?j}); its org,
     ; wage, seniority and start-date are decorations ON that object ({?j org ?},
     ; {?j salary ?}, {?j level ?}, {?j since <year>}) - there is no separate `employer`
     ; relation. master is the person a youth apprentices under - a mentorship bond
     ; held on the apprentice ({@self master <person>}), not a job-object decoration.
-    (children master))
+    (.. master))
 
   ; Property holdings: a holder's owned buildings and land are recorded as
   ; repeated singular {holder owns-building <building>} / {holder land <land>}
@@ -1096,17 +1096,17 @@
   ; buildings need an explicit relation because the `building` label is reserved
   ; for whereabouts ({X building <bldg>} = X is located in the building, for any
   ; subject) - so ownership is a distinct `owns-building` label declared here.
-  (children owns-building)
+  (.. owns-building)
 
   ; States describing an organisation (subject is the org mental object).
   ; employee is repeated once per worker; record points at the org's
   ; articles-of-incorporation document.
-  (child org-state
-    (children informal-name founder head-job)
+  (org-state
+    (.. informal-name founder head-job)
     ; building FIRST: a workplace named on a page by its street address is imagined as
     ; a building until seen (the decode invents the field's first expected kind); a
     ; sub-let floor / apartment is the space form.
-    (children workplace employee)
+    (.. workplace employee)
     ; display-ad - the org is DISPLAYING an advert for this post. An ongoing org
     ; state: minted by the post-ad task when the notice goes up, ended by remove-ad
     ; when it comes down. It answers "what stands", so it must never be re-derived
@@ -1114,21 +1114,21 @@
     ; re-posts yesterday's opening and cannot span a shift. It is ALSO the sentence
     ; the notice carries, so a seeker who READs the board adopts the same fact the
     ; org holds - one term, no separate advert vocabulary.
-    (children display-ad record))
+    (.. display-ad record))
 
   ; Building -> tenant link: the queryable form of a lease, whose contract
   ; records are the private lease-agreement documents kept at both parties'
   ; premises. @excl - one ongoing tenant at a time (a re-lease opens a fresh
   ; interval after the prior one ends).
-  (children tenant)
+  (.. tenant)
 
   ; Building -> occupant link: everyone habitually present in the building,
   ; regardless of legal title - household members and staff at a home,
   ; employees at a workplace. Distinct from owner / tenant (which are about
   ; title); non-@excl, since a building has many occupants and a person
   ; occupies both their home and their workplace.
-  (children occupant)
+  (.. occupant)
 
   ; States describing an activity-object.
-  (child activity-state
-    (children participant todo)))
+  (activity-state
+    (.. participant todo)))

@@ -1,10 +1,10 @@
-(abstract name (name-kind human)
-  (child first-name
-    (child male-name (name-gender male)
+(.abstract name (.name-kind human)
+  (first-name
+    (male-name (.name-gender male)
       ; A name's (alias ..) are the short forms it goes by: "Tom" is Thomas to every name match,
       ; and no pool ever draws an alias as a man's name.
-      (child male-english-name (+ pname)
-        (children Arthur Albert Abel Barnaby
+      (male-english-name (+ .pname)
+        (.. Arthur Albert Abel Barnaby
                   Bertram Cecil Clarence Cornelius David
                   Donald Edwin Ernest Francis Felix George
                   Harold Harry Henry Herbert Hugh Horace Hubert Humphrey
@@ -12,53 +12,53 @@
                   Maurice Mortimer Oscar Percy Phineas
                   Reginald Rupert Sidney Stephen
                   Thaddeus Vernon Wilbur Wilfred Winthrop)
-        (child Alfred (alias Alf))
-        (child Archibald (alias Archie))
-        (child Bartholomew (alias Bart))
-        (child Benjamin (alias Ben))
-        (child Charles (alias Charlie))
-        (child Christopher (alias Kit))
-        (child Daniel (alias Dan Danny))
-        (child Edward (alias Ed Ted Ned))
-        (child Frederick (alias Fred Freddie))
-        (child James (alias Jim Jimmy Jem))
-        (child Joseph (alias Joe))
-        (child Leonard (alias Len))
-        (child Michael (alias Mick))
-        (child Nathaniel (alias Nat))
-        (child Peter (alias Pete))
-        (child Richard (alias Dick Rick))
-        (child Robert (alias Rob Bob Bobby))
-        (child Samuel (alias Sam))
-        (child Thomas (alias Tom Tommy))
-        (child Walter (alias Walt Wally))
-        (child William (alias Will Bill Billy))))
-    (child female-name (name-gender female)
-      (child female-english-name (+ pname)
-        (children Alice Arabella Ada Anna Beatrice
+        (Alfred (.alias Alf))
+        (Archibald (.alias Archie))
+        (Bartholomew (.alias Bart))
+        (Benjamin (.alias Ben))
+        (Charles (.alias Charlie))
+        (Christopher (.alias Kit))
+        (Daniel (.alias Dan Danny))
+        (Edward (.alias Ed Ted Ned))
+        (Frederick (.alias Fred Freddie))
+        (James (.alias Jim Jimmy Jem))
+        (Joseph (.alias Joe))
+        (Leonard (.alias Len))
+        (Michael (.alias Mick))
+        (Nathaniel (.alias Nat))
+        (Peter (.alias Pete))
+        (Richard (.alias Dick Rick))
+        (Robert (.alias Rob Bob Bobby))
+        (Samuel (.alias Sam))
+        (Thomas (.alias Tom Tommy))
+        (Walter (.alias Walt Wally))
+        (William (.alias Will Bill Billy))))
+    (female-name (.name-gender female)
+      (female-english-name (+ .pname)
+        (.. Alice Arabella Ada Anna Beatrice
                   Sophia Sophie Clara Doris
                   Edith Emmeline Eliza Eleanor Nora Emily Flora
                   Cecilia Ivy
                   Lillian Louisa Jane Mary Mabel Maggie Martha
                   Minnie Rose Olivia Sarah Violet)
-        (child Amelia (alias Millie))
-        (child Caroline (alias Carrie))
-        (child Catherine (alias Kate Kitty))
-        (child Charlotte (alias Lottie))
-        (child Constance (alias Connie))
-        (child Elizabeth (alias Beth Betsy Bess Lizzie))
-        (child Florence (alias Flo Florrie))
-        (child Harriet (alias Hattie))
-        (child Henrietta (alias Hetty))
-        (child Isabella (alias Bella))
-        (child Matilda (alias Tilly))
-        (child Rebecca (alias Becky))
-        (child Susannah (alias Sue Susie))
-        (child Victoria (alias Vicky)))))
-  (child surname
-    (child common-surname
-      (child common-english-surname (+ pname)
-        (children Adams Abbott Archer Baker Barker Bennett Black Blake
+        (Amelia (.alias Millie))
+        (Caroline (.alias Carrie))
+        (Catherine (.alias Kate Kitty))
+        (Charlotte (.alias Lottie))
+        (Constance (.alias Connie))
+        (Elizabeth (.alias Beth Betsy Bess Lizzie))
+        (Florence (.alias Flo Florrie))
+        (Harriet (.alias Hattie))
+        (Henrietta (.alias Hetty))
+        (Isabella (.alias Bella))
+        (Matilda (.alias Tilly))
+        (Rebecca (.alias Becky))
+        (Susannah (.alias Sue Susie))
+        (Victoria (.alias Vicky)))))
+  (surname
+    (common-surname
+      (common-english-surname (+ .pname)
+        (.. Adams Abbott Archer Baker Barker Bennett Black Blake
                   Bolton Brooks Bond Booth Brown Burton Carter
                   Chapman Clarke Clark Coleman Cook Cooper Cox Dawson
                   Davis Dixon Ellis Edwards Evans Fisher Foster Green
@@ -70,9 +70,9 @@
                   Robinson Roberts Rogers Russell Scott Shaw Simmons Simpson
                   Spencer Stone Taylor Thompson Turner Walker Watson Webb
                   White Williams Wright)))
-    (child upper-class-surname
-      (child upper-class-english-surname (+ pname)
-        (children Ainsworth Ashford Barrington Beaumont Bedford Bellingham Blakely Cavendish
+    (upper-class-surname
+      (upper-class-english-surname (+ .pname)
+        (.. Ainsworth Ashford Barrington Beaumont Bedford Bellingham Blakely Cavendish
                   Chatsworth Chesterfield Chetwynd Clarendon Clifton Compton Cantor Darcy
                   Devereux Fairfax Fitzwilliam Grosvenor Harrington Heathcote Langley Lascelles
                   Lovat Mandeville Montague Pembroke Pemberley Radcliffe Ravenscroft Rossetti

@@ -7,7 +7,7 @@
 ; relation. Env attrs contribute the physical realization of a state.
 
 ; Spatial predicate states.
-(state facing (tar [k physical-object|space] @object))
+(.state facing (.tar [k physical-object|space] @object))
 
 ; `frequent` is the whereabouts-HABIT summary, minted by the habit tally (a per-mind
 ; count of where a man spends each part of his day, read off the `space` spatial label's
@@ -15,10 +15,10 @@
 ; goes to <place>". Whereabouts are spatial memories, never beliefs, so no belief fuse
 ; folds into it. Behavioural, not a physical state; unconstrained target, non-excl (many
 ; places over overlapping spans). Must differ from `space` (`space` is @excl).
-(state frequent (tar ?) (aux [k part-of-day]))
+(.state frequent (.tar ?) (.aux [k part-of-day]))
 
 ; to believe that someone ELSE knows something; theory-of-knowledge
-(state know (tar @pattern))
+(.state know (.tar @pattern))
 
 ; avoid: a held aversive state w.r.t. an embedded task pattern,
 ; a substance, a person, a place, or any other symbol. Composes
@@ -33,21 +33,21 @@
 ; sub-kind. Read by deliberation (an actor's standing avoid-
 ; beliefs suppress branches that would put them in the avoided
 ; state).
-(state avoid (tar ?))
+(.state avoid (.tar ?))
 
-(state expect-answer (tar ?))
-(state expect-question (tar ?))
+(.state expect-answer (.tar ?))
+(.state expect-question (.tar ?))
 
 ; meet: an arranged meeting between two people; the aux carries the
 ; venue. A tryst-note's writing quotes it ({author meet recipient
 ; /aux <hotel>}) - the paper that names the place.
-(state meet (tar [k human] @object) (aux ?))
+(.state meet (.tar [k human] @object) (.aux ?))
 
 ; threaten: a conditional the subject presses on the target, told to him and held by both -
 ; {?c threaten ?v (consequence <condition> <outcome> <deadline>)}: if the condition still holds
 ; at the deadline (-{?v pay ?c /during <told> <deadline>}), the outcome follows ({?c expose
 ; ?v}). The coercer holds it as his commitment, the victim as his dread.
-(state threaten (tar [k human] @object) (aux ?) (facets blackmailable) (motivation) (disclosure intimate+) (talkable))
+(.state threaten (.tar [k human] @object) (.aux ?) (.facets blackmailable) (.motivation) (.disclosure intimate+) (.talkable))
 
 ; ---- Contract killing (the hire_assassin redesign) ----------------
 ; commission: the STANDING murder contract - the instigator (subject)
@@ -55,23 +55,23 @@
 ; (the threaten-anchor shape); ends when the hit is done or a party
 ; dies. blackmailable: an instigator who commissioned a murder is
 ; exposed to the killer's later leverage.
-(state commission (tar [k human] @object) (aux [k human] @object) (facets blackmailable))
+(.state commission (.tar [k human] @object) (.aux [k human] @object) (.facets blackmailable))
 ; hired-by: the reciprocal the KILLER holds - {killer hired-by
 ; instigator /aux victim}. The killer's knowledge of who paid him is
 ; the latent blackmail-back leverage (deferred).
-(state hired-by (tar [k human] @object) (aux [k human] @object) (facets blackmailable))
+(.state hired-by (.tar [k human] @object) (.aux [k human] @object) (.facets blackmailable))
 ; vouched-for: the connection edge that UNLOCKS commissioning - the
 ; subject has been introduced to / can deal with the target (a
 ; for-hire killer or a go-between fixer). Minted by the connection
 ; gate (seek_killer_connection); read as the precondition for a
 ; commission.
-(state vouched-for (tar [k human] @object))
+(.state vouched-for (.tar [k human] @object))
 ; sought-introduction: the WITNESS record - the subject (the asked
 ; acquaintance) remembers that the aux instigator asked them to be
 ; put in touch with a hard man. A permanent evidence thread ("he
 ; asked me where to find someone who'd do violence"). Held in the
 ; asked party's mind.
-(state sought-introduction (tar [k human] @object) (aux ?))
+(.state sought-introduction (.tar [k human] @object) (.aux ?))
 
 ; Household mealtimes - the COOK's authority (tell-only comms plan,
 ; ruling 11): {<home> breakfast-hour 6} / {<home> lunch-hour 12} /
@@ -82,9 +82,9 @@
 ; (asked-me-about) - so a forgotten mealtime self-heals by asking).
 ; The 2h meal window opens AT the hour; the meal aspect (meals.mc)
 ; gate on it. Int-hour target (a scalar - bypasses tar checks).
-(state breakfast-hour (tar ? @excl))
-(state lunch-hour (tar ? @excl))
-(state supper-hour (tar ? @excl))
+(.state breakfast-hour (.tar ? @excl))
+(.state lunch-hour (.tar ? @excl))
+(.state supper-hour (.tar ? @excl))
 
 ; The cook's personal grocery-run slot (2a staggering, household.mc
 ; set_shop_schedule / plan_provisioning). Each cook picks a random
@@ -92,8 +92,8 @@
 ; trips spread across the week and day instead of every household
 ; converging on the one shop the same day (the 256-contents stampede).
 ; Int scalar targets, held on the cook's OWN self-object.
-(state shop-weekday (tar ? @excl))
-(state shop-hour (tar ? @excl))
+(.state shop-weekday (.tar ? @excl))
+(.state shop-hour (.tar ? @excl))
 
 ; under-suspicion: the graded wariness an observer has accumulated
 ; toward someone hiding something (see Docs/hsim/hsim_social.md).
@@ -106,7 +106,7 @@
 ; this is an evidence-accumulator, not an affective stance. No decay
 ; (a Victorian misgiving, once seeded, is nursed). One value at a
 ; time per watched person.
-(state under-suspicion (tar ? @excl))
+(.state under-suspicion (.tar ? @excl))
 
 ; (under_attack RETIRED: the victim's threat perception is no longer a minted
 ; state - fight_defence reads the WITNESSED violent act directly, matched by the
@@ -124,7 +124,7 @@
 ; continuous stance scalars projecting to infinitive verb-states
 ; (like/admire/distrust/...) in the (stance) block above.
 ; value: a held virtue - the identity / values appraisal input.
-(state value (appraisal_input) (tar ?) (disclosure friend+) (facets self-disclosable) (tell-rank 26))
+(.state value (.appraisal_input) (.tar ?) (.disclosure friend+) (.facets self-disclosable) (.tell-rank 26))
 ; justify: a held cognitive narrative that frames a past or
 ; planned act as acceptable.
 ; Target is a `narrative` kind ({@self justify they-deserved-it
@@ -137,7 +137,7 @@
 ; feedback loop that turns a one-off crime into a habit.
 ; Detective-gameplay payoff: a guilty NPC's justify beliefs are
 ; queryable through normal interrogation.
-(state justify (appraisal_input) (tar [k narrative] @object) (self-known))
+(.state justify (.appraisal_input) (.tar [k narrative] @object) (.self-known))
 ; infatuation RETIRED: directed
 ; attraction is now the one-sided attraction stance scalar, projected
 ; to fancy/desire/crave verb-state beliefs (the same regulator/
@@ -153,7 +153,7 @@
 ; state in hsim_derive::classify_identities (kids -> parent,
 ; job -> worker, ...); explicit identity-adoption events
 ; may extend the set.
-(state identity (appraisal_input) (tar [k role]))
+(.state identity (.appraisal_input) (.tar [k role]))
 
 ; Relational stance (see Docs/social/relational_stance.md) - the durable, signed,
 ; per-target orientation toward another person: the slow leaky integral
@@ -176,40 +176,40 @@
 ; human. Per axis at most one verb is held toward a given target.
 ; ---- stance ----
 ; warmth axis (affiliative): strong / mild, each side; felt about an object or a kind
-(state adore (appraisal_input) (tar ?))
-(state like (appraisal_input) (tar ?))
-(state dislike (appraisal_input) (tar ?) (self-known) (motivation))
-(state detest (appraisal_input) (tar ?) (self-known) (motivation))
+(.state adore (.appraisal_input) (.tar ?))
+(.state like (.appraisal_input) (.tar ?))
+(.state dislike (.appraisal_input) (.tar ?) (.self-known) (.motivation))
+(.state detest (.appraisal_input) (.tar ?) (.self-known) (.motivation))
 ; esteem axis (look up / look down)
-(state revere (appraisal_input) (tar [k human|org] @object))
-(state admire (appraisal_input) (tar [k human|org] @object))
-(state disdain (appraisal_input) (tar [k human|org] @object) (self-known))
-(state despise (appraisal_input) (tar [k human|org] @object) (self-known))
+(.state revere (.appraisal_input) (.tar [k human|org] @object))
+(.state admire (.appraisal_input) (.tar [k human|org] @object))
+(.state disdain (.appraisal_input) (.tar [k human|org] @object) (.self-known))
+(.state despise (.appraisal_input) (.tar [k human|org] @object) (.self-known))
 ; trust axis (will you keep faith)
-(state rely (appraisal_input) (tar [k human|org] @object))
-(state trust (appraisal_input) (tar [k human|org] @object))
-(state distrust (appraisal_input) (tar [k human|org] @object))
-(state mistrust (appraisal_input) (tar [k human|org] @object))
+(.state rely (.appraisal_input) (.tar [k human|org] @object))
+(.state trust (.appraisal_input) (.tar [k human|org] @object))
+(.state distrust (.appraisal_input) (.tar [k human|org] @object))
+(.state mistrust (.appraisal_input) (.tar [k human|org] @object))
 ; care axis (does his welfare count as mine): love and hate strong, cherish and begrudge mild
-(state cherish (appraisal_input) (tar [k physical-object] @object))
-(state begrudge (appraisal_input) (tar [k physical-object] @object) (self-known))
-(state hate (appraisal_input) (tar [k physical-object] @object) (self-known) (motivation))
+(.state cherish (.appraisal_input) (.tar [k physical-object] @object))
+(.state begrudge (.appraisal_input) (.tar [k physical-object] @object) (.self-known))
+(.state hate (.appraisal_input) (.tar [k physical-object] @object) (.self-known) (.motivation))
 ; attraction axis (one-sided pull)
-(state fancy (appraisal_input) (tar [k human] @object) (self-known) (motivation) (disclosure friend+) (facets gossip-worthy news-worthy) (tell-rank 14))
-(state desire (appraisal_input) (tar [k human] @object) (motivation))
-(state crave (appraisal_input) (tar [k human] @object) (motivation))
+(.state fancy (.appraisal_input) (.tar [k human] @object) (.self-known) (.motivation) (.disclosure friend+) (.facets gossip-worthy news-worthy) (.tell-rank 14))
+(.state desire (.appraisal_input) (.tar [k human] @object) (.motivation))
+(.state crave (.appraisal_input) (.tar [k human] @object) (.motivation))
 ; dread axis (one-sided fear OF a person - the long-tail of the fear
 ; emotion: durable, slow-decay, so you remember whom you fear for a
 ; lifetime. Verbs avoid the `fear` emotion-kind name (taxonomy clash).
-(state wary (appraisal_input) (tar [k human] @object))
-(state dread (appraisal_input) (tar [k human] @object))
-(state terror (appraisal_input) (tar [k human] @object))
+(.state wary (.appraisal_input) (.tar [k human] @object))
+(.state dread (.appraisal_input) (.tar [k human] @object))
+(.state terror (.appraisal_input) (.tar [k human] @object))
 ; favourite: the particular @self holds the warmest within its category (classify-favourite-*).
-(state favourite (tar ?) (self-known))
+(.state favourite (.tar ?) (.self-known))
 ; fondness / aversion: a SENSITIVITY - a love or hate of a kind held from the start, born or his
 ; temperament's (a pet peeve); meeting the kind sets off an emotion it causes (funcs/particulars.mc).
-(state fondness (tar ?) (self-known))
-(state aversion (tar ?) (self-known))
+(.state fondness (.tar ?) (.self-known))
+(.state aversion (.tar ?) (.self-known))
 
 ; seem - the abduced-IMPRESSION relation (abduction v2): an
 ; observer's perceived-character conclusion about another person,
@@ -219,7 +219,7 @@
 ; definitions/signals.mc. The target is an impression KIND leaf
 ; (concepts.mon). Non-@excl: a person can seem hot-tempered AND
 ; cruel - each leaf is an independent conclusion.
-(state seem (tar [k impression]))
+(.state seem (.tar [k impression]))
 
 ; Construals are tags, not beliefs. Each construal is one of
 ; the construed-act sub-kinds in concepts.mon (wrong-act,
@@ -238,10 +238,10 @@
 ; relations below. Appraisal_input - a held "X is rude to me"
 ; influences future categorization of X's acts.
 ; ---- semantic_summary ----
-(state rude-to (appraisal_input) (tar [k human] @object))
-(state violent-to (appraisal_input) (tar [k human] @object))
-(state thief-to (appraisal_input) (tar [k human] @object))
-(state coercive-to (appraisal_input) (tar [k human] @object))
+(.state rude-to (.appraisal_input) (.tar [k human] @object))
+(.state violent-to (.appraisal_input) (.tar [k human] @object))
+(.state thief-to (.appraisal_input) (.tar [k human] @object))
+(.state coercive-to (.appraisal_input) (.tar [k human] @object))
 ; mention: the spoken-of-topic gist - the subject has SPOKEN OF the
 ; target concept, a witnessed remark distilled to its topic (not an
 ; enacted state). {<despairing> mention [k suicide]}
@@ -250,7 +250,7 @@
 ; valet-testimony half of the Not-Proven engine). A real
 ; confide/say replaces it when hsim deliberation composes
 ; utterances.
-(state mention (appraisal_input) (tar ?))
+(.state mention (.appraisal_input) (.tar ?))
 
 ; Social predicate states. The noun-form social roles (mother,
 ; friend, spouse, ...) are declared at the end of this file.
@@ -274,7 +274,7 @@
 ; reading documents (title-deed) whose writings encode the legal fact.
 ; physical-object subsumes structure (a building is-a physical-object), so physical-object|space|org
 ; covers props, buildings, spaces AND orgs within the 3-kind field cap.
-(state own (tar [k physical-object|space|org] @object))
+(.state own (.tar [k physical-object|space|org] @object))
 ; hold: physical grip - what the actor currently has in
 ; hand / on body / in carried containers. Dual purpose:
 ; goal-target verb-state ({@self goal {@self hold ?t}}) AND
@@ -282,18 +282,18 @@
 ; (struct-descent to the hands, then their grip edges). When
 ; the predicate matches a standing goal, the engine ends the
 ; satisfied belief.
-(state hold (tar [k physical-object] @object))
+(.state hold (.tar [k physical-object] @object))
 ; lease: premises rental. Subject is the lessee, target is
 ; the leased premises (building / space), aux is the lessor.
 ; Interval-ends on lease expiry / termination.
-(state lease (tar [k structure|space] @object) (aux [k human|org] @object))
+(.state lease (.tar [k structure|space] @object) (.aux [k human|org] @object))
 ; rent: movable-prop rental (carriage, horse, tools). Distinct
 ; from lease by target kind (object vs space). Aux is the
 ; lessor.
-(state rent (tar [k physical-object] @object) (aux [k human|org] @object))
+(.state rent (.tar [k physical-object] @object) (.aux [k human|org] @object))
 ; borrow: free loan, no payment. Interval-ends on return.
 ; Aux is the lender.
-(state borrow (tar [k physical-object] @object) (aux [k human|org] @object))
+(.state borrow (.tar [k physical-object] @object) (.aux [k human|org] @object))
 ; sell: shopkeeper's memory of an over-the-counter purchase.
 ; Subject is the seller (a clerk / shopkeeper, or in some
 ; cases the shop org itself); target is the item (a specific
@@ -301,13 +301,13 @@
 ; Minted by hsim::acquire_weapon in purchase mode; the
 ; belief decays under normal forgetting so "if recent" the
 ; shopkeeper still remembers, but a years-stale sale fades.
-(state sell (tar [k physical-object] @object) (aux [k human] @object))
+(.state sell (.tar [k physical-object] @object) (.aux [k human] @object))
 ; owe: {debtor owe creditor <debt>} - debtor is the subject,
 ; creditor the target. The auxiliary slot holds the debt - an
 ; integer amount for a money debt, a debt mobject for a non-money
 ; obligation. One owe belief per (debtor, creditor) pair; the
 ; amount is updated in place.
-(state owe (tar [k human|org] @object) (self-known) (motivation))
+(.state owe (.tar [k human|org] @object) (.self-known) (.motivation))
 ; inherit: {heir inherit <thing> <benefactor>} - the HAVE-state of a
 ; bequest, one relation per inherited object (partial / split
 ; inheritances are expressible per thing). Tense lives in the
@@ -317,17 +317,17 @@
 ; future tense (/futr), replacing the retired heir_of - blocked on
 ; engine future-interval support; wills and disinherit re-wire to
 ; it when that lands.
-(state inherit (tar ?) (aux [k human] @object))
+(.state inherit (.tar ?) (.aux [k human] @object))
 ; member-of: club / society membership - distinct from employment
 ; (`employer`). Non-exclusive: an NPC may join several.
-(state member-of (tar [k org] @object) (self-known))
+(.state member-of (.tar [k org] @object) (.self-known))
 ; participant: who takes part in a GROUP ACTIVITY object - {<game>
 ; participant <co-player>}, {<talk> participant <participant>}. Subject
 ; is the activity (overriding the block's human default), target a person;
 ; one interval per spell of taking part, so leaving ends it and rejoining
 ; begins a new one. The inverse, player-side belief of a game is {@self
 ; play <game>} (tasks.mon); the two are wired symmetrically per-mind.
-(state participant (tar [k human] @object))
+(.state participant (.tar [k human] @object))
 ; dwell / work are activity TASKS, not states - they live in
 ; tasks.mon ({@self dwell <home>} / {@self work <org>}).
 ; backed-by: an investor who has put up founding capital for this
@@ -336,23 +336,23 @@
 ; firm (org): invest_errand seals an org target, patronage a
 ; human one. Non-exclusive - a venture may have several backers.
 ; A non-passive rename is an open ruling.
-(state backed-by (tar [k human|org] @object) (disclosure acquaintance+))
+(.state backed-by (.tar [k human|org] @object) (.disclosure acquaintance+))
 ; captor-of: {captor captor-of victim} - kidnap-in-progress
 ; relationship. Ended by release / escape / mortality.
-(state captor-of (tar [k human] @object))
+(.state captor-of (.tar [k human] @object))
 ; circumstance-of-death: {victim circumstance-of-death
 ; <incident>} - the cause-of-death narrative witnesses
 ; form when perceiving a death scene. F2 gossip carries it
 ; village-wide so the staged story crystallizes. @excl -
 ; one held narrative per observer per victim.
-(state circumstance-of-death (tar [k incident] @excl @object) (facets gossip-worthy) (tell-rank 11))
+(.state circumstance-of-death (.tar [k incident] @excl @object) (.facets gossip-worthy) (.tell-rank 11))
 ; suspect: {victim suspect culprit /aux <act-clause>} - whom
 ; the holder believes wronged them, the aux quoting the act
 ; suspected of. Minted when filing a crime report whose
 ; grievance names its actor; the crime_report letter carries
 ; the same sentence for the player. Non-exclusive - several
 ; suspicions may stand at once.
-(state suspect (tar [k human] @object) (aux ?))
+(.state suspect (.tar [k human] @object) (.aux ?))
 
 ; Occasions (the occasion/ceremony model). Two roles share this block:
 ;  (a) the DECORATIONS on an occasion Mental Object (concepts.mon
@@ -370,26 +370,26 @@
 ;      the date passes (the expiry sweep) or when something blocks
 ;      attendance.
 ; ---- occasion_agenda ----
-(state host (tar [k human] @object))
-(state venue (tar [k building|unit|space] @object))
+(.state host (.tar [k human] @object))
+(.state venue (.tar [k building|unit|space] @object))
 ; occasion: the occasion a talk was part of - {<talk> occasion <occasion>}.
-(state occasion)
+(.state occasion)
 ; `held-on` (the occasion's date), NOT the core temporal `date` relation
 ; (year/month/day/hour/date/...): reusing `date` would impose this
 ; (sub occasion) constraint on every time object's own `date` belief.
-(state held-on (tar ? @excl))
+(.state held-on (.tar ? @excl))
 ; A document's envelope as written: the name it is signed with (an alias on a forged letter) and the
 ; date written on it. A reader learns them reading it, its writer writing it (funcs/documents.mc).
-(state author (tar [k human] @excl))
-(state write-date (tar ? @excl))
-(state hours (tar ?) (aux ?))
-(state organize (tar [k occasion] @object))
+(.state author (.tar [k human] @excl))
+(.state write-date (.tar ? @excl))
+(.state hours (.tar ?) (.aux ?))
+(.state organize (.tar [k occasion] @object))
 ; invite: {<host> invite <guest> /aux <occ>}. The host records it as
 ; he posts the letters (attend_host_review / the no-show walk read
 ; his own rows); the guest is TOLD the same host-subject belief at
 ; delivery and reads his appointments as {?host invite @self /aux
 ; ?occ} (review_appointments).
-(state invite (tar [k human] @object) (aux [k occasion] @object))
+(.state invite (.tar [k human] @object) (.aux [k occasion] @object))
 
 ; ---- competence ----
 ; skill-level: the earned-competence band of the unified domain axis
@@ -399,11 +399,11 @@
 ; (skill_level_pipeline_plan.md). Target is the decoration's domain; /aux is
 ; the earned rung. Exclusive per domain (a new rung supersedes the prior),
 ; handled by the pipeline's band-emit.
-(state skill-level (tar ?) (aux) (disclosure stranger+) (self-known))
+(.state skill-level (.tar ?) (.aux) (.disclosure stranger+) (.self-known))
 ; school-grades: the credential earned on graduating a school - target
 ; is the school/curriculum, /aux the letter grade (A..F), rolled from the
 ; school_grades table on graduating (graduate-from-study).
-(state school-grades (tar ?) (aux [k school-grade]))
+(.state school-grades (.tar ?) (.aux [k school-grade]))
 ; serve: military / naval service, a seeded biographical
 ; self-belief ({@self serve <rank>}). Tense lives in the
 ; interval (the interval-tense doctrine): ONGOING = still
@@ -415,7 +415,7 @@
 ; with the rank. Drives the contract-killing pool (a
 ; discharged or serving soldier with the bad-seed or
 ; desperation gate is for-hire) and the soldier identity.
-(state serve (tar [k military-rank]) (self-known))
+(.state serve (.tar [k military-rank]) (.self-known))
 
 ; Non-kin social bonds (relocated from the concept tree - they are
 ; relations, not nouns, and nothing queried their old is-a
@@ -424,16 +424,16 @@
 ; respected-by are dormant utility bonds (matchable vocabulary, no
 ; current producer); renaming the passive forms is an open ruling.
 ; ---- bond ----
-(state close-to (tar [k human] @object) (disclosure close_friend+) (closeness close_friend) (describe-in bonds))
-(state relied-on-by (tar [k human] @object))
-(state respected-by (tar [k human] @object))
+(.state close-to (.tar [k human] @object) (.disclosure close_friend+) (.closeness close_friend) (.describe-in bonds))
+(.state relied-on-by (.tar [k human] @object))
+(.state respected-by (.tar [k human] @object))
 
 ; Vocational / educational states (relocated from the concept tree -
 ; relations, not nouns).
 ; ---- vocational ----
 ; since: the year the job was taken up, held on the job object ({?j since <year>}).
 ; Drives tenure for the duty-assignment seniority comparison. Stamped at hire.
-(state since (tar ? @excl))
+(.state since (.tar ? @excl))
 ; THE ESTABLISHMENT. A JOB is a thing in its own right, distinct from
 ; whoever happens to hold it, and its identity is (org, job-id): the org's
 ; own reference for the seat. An IDENTIFIER, not a position - the register
@@ -451,8 +451,8 @@
 ; hold the same fact about the same seat. It is what an acceptance SPENDS - the
 ; act that fills the seat ends the offer - and what a lapse clears when nobody
 ; comes. Not a memory of having offered: that would be an act worn as a state.
-(state offered-to (tar [k human] @excl @object))
-(state job-id (tar ? @excl))
+(.state offered-to (.tar [k human] @excl @object))
+(.state job-id (.tar ? @excl))
 ; DUTIES (capability-based org dispatch). A duty is an obligation TO a party of a
 ; given kind; its aux is the TASK the holder is obliged to perform (the duty tasks
 ; live in tasks.mon like every task). duty-to is the FULFILLMENT belief (behaviour
@@ -462,12 +462,12 @@
 ; (which job-holder gets which duty) is authored in .mc over the org's
 ; employee-register document + its `duties` list; behaviour NEVER dispatches on job
 ; kind or rank - only on the held duty.
-(state duty-to (tar [k human|org] @object) (aux [k task]) (motivation))
+(.state duty-to (.tar [k human|org] @object) (.aux [k task]) (.motivation))
 ; {@self obligation {@self <act> ..} ?owed-to}: one concrete act @self owes, the act clause
 ; nested, the aux the party it is owed to, /caused_by its ground - a duty meeting its occasion
 ; (a death: the priest buries), an invitation, a promise. duty-to is the standing norm.
-(state obligation (tar ?) (aux ?) (motivation) (disclosure acquaintance+) (talkable))
-(state duty-holder (tar [k human] @object) (aux [k task]))
+(.state obligation (.tar ?) (.aux ?) (.motivation) (.disclosure acquaintance+) (.talkable))
+(.state duty-holder (.tar [k human] @object) (.aux [k task]))
 ; Education life-cycle. study names the field a pupil reads and the
 ; school they read it at ({@self study <field> /aux <school>});
 ; schooling is the schooling-level outcome left behind when the
@@ -476,8 +476,8 @@
 ; declared here. `study` shares its NAME with the `study` room
 ; kind (Spaces.mon); kind references disambiguate with the full
 ; path (the hiding-spot precedent, concepts.mon).
-(state study (tar @excl [k academic-field]) (aux [k org] @object) (self-known))
-(state schooling (tar ? @excl))
+(.state study (.tar @excl [k academic-field]) (.aux [k org] @object) (.self-known))
+(.state schooling (.tar ? @excl))
 
 ; Achievements - sporting / competitive participation and victories.
 ; Targets stay unconstrained until the Phase 6 sports events pin the
@@ -485,7 +485,7 @@
 ; ---- achievement ----
 ; win: an achievement you HAVE (conferred, not performed) - hence a
 ; state, not an act; the past victory reads through the interval tense.
-(state win (tar ?))
+(.state win (.tar ?))
 
 ; Zero-sum outcome records. NOT tasks - act-RECORDS minted by
 ; classifiers from base substrate facts (`{actor hired_at ?org}`,
@@ -496,16 +496,16 @@
 ; outdo: actor positionally outcompetes patient (won a post
 ; the patient applied for; outbid them at auction; married
 ; the partner they courted).
-(state outdo (appraisal_input) (tar [k human] @object) (aux ?) (construed-act rivalrous-act) (abduct) (facets gossip-worthy) (tell-rank 3))
+(.state outdo (.appraisal_input) (.tar [k human] @object) (.aux ?) (.construed-act rivalrous-act) (.abduct) (.facets gossip-worthy) (.tell-rank 3))
 ; public-humiliation: the class-tagged status-injury fact a humiliate
 ; act SAYs aloud ({@self public-humiliation ?victim}); the victim
 ; perceives + construes it (degrade-act cascade). INTERIM content - the
 ; construed-act / barb-content wiring is the deferred follow-up.
-(state public-humiliation (appraisal_input) (tar [k human] @object) (facets gossip-worthy) (tell-rank 4))
+(.state public-humiliation (.appraisal_input) (.tar [k human] @object) (.facets gossip-worthy) (.tell-rank 4))
 ; confront-publicly: the status-injury fact an expose act broadcasts
 ; ({@self confront-publicly ?victim}); the expose-chain crime row + the
 ; gossip news ground-alt read it. Sibling of public-humiliation.
-(state confront-publicly (appraisal_input) (tar [k human] @object) (facets gossip-worthy) (tell-rank 7))
+(.state confront-publicly (.appraisal_input) (.tar [k human] @object) (.facets gossip-worthy) (.tell-rank 7))
 
 ; Loss-outcome records. NOT tasks - act-RECORDS minted by the
 ; absence-discovery classifier (the hse arrival sweep) when an
@@ -520,7 +520,7 @@
 ; dated at DISCOVERY (the sweep that found it gone), not at
 ; the unknown taking time. reportable_crime: a discovered
 ; theft is what a victim takes to the police station.
-(state stolen-from (appraisal_input) (tar [k human] @object) (construed-act suffer-loss-act) (facets reportable_crime))
+(.state stolen-from (.appraisal_input) (.tar [k human] @object) (.construed-act suffer-loss-act) (.facets reportable_crime))
 
 ; Acquired interior drives (F4.3). A drive is neither an emotion nor a
 ; heritable temperament - it is deposited by a life of events and then
@@ -544,13 +544,13 @@
 ;     may crave more than one thing). The target is the craved substance
 ;     kind: {@self craving alcohol}.
 ; ---- drive ----
-(state interest (tar [k domain]) (disclosure acquaintance+) (talkable) (motivation) (describe-in interest) (facets self-disclosable) (tell-rank 17))
-(state calling (tar [k domain] @excl) (disclosure friend+) (motivation) (facets self-disclosable) (tell-rank 25))
-(state craving (tar ?) (self-known) (motivation))
+(.state interest (.tar [k domain]) (.disclosure acquaintance+) (.talkable) (.motivation) (.describe-in interest) (.facets self-disclosable) (.tell-rank 17))
+(.state calling (.tar [k domain] @excl) (.disclosure friend+) (.motivation) (.facets self-disclosable) (.tell-rank 25))
+(.state craving (.tar ?) (.self-known) (.motivation))
 ; forage: the transient food-acquisition goal (meals_think mints
 ; {@self forage}, the food-source desires drive it). A goal-driver
 ; label, not a disposition; defined so the goal clause is a valid term.
-(state forage)
+(.state forage)
 ; life-aim - the existential-frame drive: what the NPC
 ; wants their LIFE to amount to. Target is a life-aim kind
 ; (legacy-aim / wealth-aim / piety-aim / respectability-aim
@@ -567,7 +567,7 @@
 ; qualitative shift, so multi-decade life-aim history is
 ; queryable as repeated {@self life-aim ?} beliefs with
 ; non-overlapping intervals. See PR-aim-history.
-(state life-aim (disclosure friend+) (motivation) (facets self-disclosable) (tell-rank 27))
+(.state life-aim (.disclosure friend+) (.motivation) (.facets self-disclosable) (.tell-rank 27))
 
 ; Derived dimensions (F3.2) - each a single numeric quality, computed
 ; and cached by an F3.5 classifier, never authored by hand (the same
@@ -576,34 +576,34 @@
 ; ---- dimension ----
 ; Conduct bands - a conduct-level per (observer, subject), from his own traits for
 ; @self and from witnessed character for a tracked other (thinks/classify/conduct/).
-(state honesty (tar [k conduct-level] @excl))
-(state sobriety (tar [k conduct-level] @excl))
+(.state honesty (.tar [k conduct-level] @excl))
+(.state sobriety (.tar [k conduct-level] @excl))
 ; piety - outward observance, a piety-band banded per (observer, subject) from the worship
 ; the observer holds of the subject; the subject's true faith is his devoutness attr.
-(state piety (tar [k piety-band] @excl))
-(state diligence (tar [k conduct-level] @excl))
+(.state piety (.tar [k piety-band] @excl))
+(.state diligence (.tar [k conduct-level] @excl))
 ; chastity - the self-derived TRUE chastity float (@self-only,
 ; secret-inclusive). Others judge a person's chastity PER-OBSERVER, on
 ; demand from the liaisons they themselves know of ((count-beliefs-about
 ; ?other lover)); there is no omniscient public chastity band.
-(state chastity (tar ? @excl) (range 0 1))
-(state decorum (tar ? @excl) (range 0 1))
-(state generosity (tar [k conduct-level] @excl))
+(.state chastity (.tar ? @excl) (.range 0 1))
+(.state decorum (.tar ? @excl) (.range 0 1))
+(.state generosity (.tar [k conduct-level] @excl))
 ; work-standing - a BOSS's subjective assessment of an EMPLOYEE's job
 ; performance (Section 4.11 career model; NOT self-derived). Held in
 ; the boss's mind as {<employee> work-standing <0..1>}, nudged by the
 ; employee's workday conduct + any workplace incident; promotion /
 ; firing read it. The boss is the org head (or, in a household, the
 ; steward over the staff, the head over the steward).
-(state work-standing (tar ? @excl) (range 0 1))
+(.state work-standing (.tar ? @excl) (.range 0 1))
 ; Conduct-risk
-(state aggression (tar ? @excl) (range 0 1))
+(.state aggression (.tar ? @excl) (.range 0 1))
 ; disinhibition: the externalizing temperament - low industriousness
 ; + low politeness + high volatility. The temperamental root of
 ; impulsive / antisocial conduct; the drinking events read the
 ; aspects directly, this caches the fused score for the F3 cascade
 ; and the interview.
-(state disinhibition (tar ? @excl) (range 0 1))
+(.state disinhibition (.tar ? @excl) (.range 0 1))
 ; inhibition: the moral/conscientious brake (plan section
 ; 10.3-AFFECT item D). Fuses Big Five aspects (politeness +
 ; industriousness + compassion), F3 dimensions (piety + decorum -
@@ -614,32 +614,32 @@
 ; loop is built in: stress lowers inhibition, lowered inhibition
 ; makes a harm branch likelier to fire, the harm event mints
 ; justify beliefs which further lower inhibition.
-(state inhibition (tar ? @excl) (range 0 1))
+(.state inhibition (.tar ? @excl) (.range 0 1))
 ; The 1.0-centered multipliers an aggressive / a prosocial outlet rides (0..4).
-(state aggressive-tilt (tar ? @excl) (range 0 4))
-(state prosocial-tilt (tar ? @excl) (range 0 4))
-(state infidelity-disposition (tar ? @excl) (range 0 1))
+(.state aggressive-tilt (.tar ? @excl) (.range 0 4))
+(.state prosocial-tilt (.tar ? @excl) (.range 0 4))
+(.state infidelity-disposition (.tar ? @excl) (.range 0 1))
 ; Material
-(state wealth (tar ? @excl) (range 0 1))
-(state income-security (tar ? @excl) (range 0 1))
+(.state wealth (.tar ? @excl) (.range 0 1))
+(.state income-security (.tar ? @excl) (.range 0 1))
 ; Standing
-(state prestige (tar ? @excl) (range 0 1))
-(state breeding (tar ? @excl) (range 0 1))
-(state influence (tar ? @excl) (range 0 1))
-(state connectedness (tar ? @excl) (range 0 1))
+(.state prestige (.tar ? @excl) (.range 0 1))
+(.state breeding (.tar ? @excl) (.range 0 1))
+(.state influence (.tar ? @excl) (.range 0 1))
+(.state connectedness (.tar ? @excl) (.range 0 1))
 ; Physical / mental
-(state constitution (tar ? @excl) (range 0 1))
-(state affliction (tar ? @excl) (range 0 1))
-(state soundness (tar ? @excl) (range 0 1))
+(.state constitution (.tar ? @excl) (.range 0 1))
+(.state affliction (.tar ? @excl) (.range 0 1))
+(.state soundness (.tar ? @excl) (.range 0 1))
 ; Mind
-(state radicalism (tar ? @excl) (range 0 1))
-(state education (tar ? @excl) (range 0 1))
+(.state radicalism (.tar ? @excl) (.range 0 1))
+(.state education (.tar ? @excl) (.range 0 1))
 ; Felt life - contentment / agitation are the valence / arousal
 ; halves of mood; their classifiers read
 ; derive_mood. agitation is added by the emotion model.
-(state belonging (tar ? @excl) (range 0 1))
-(state contentment (tar ? @excl) (range 0 1))
-(state agitation (tar ? @excl) (range 0 1))
+(.state belonging (.tar ? @excl) (.range 0 1))
+(.state contentment (.tar ? @excl) (.range 0 1))
+(.state agitation (.tar ? @excl) (.range 0 1))
 ; stress: the salience-weighted aggregate of standing `pressure`
 ; beliefs (plan section 10.3-AFFECT item F). Sibling to
 ; contentment / agitation; written by derive_mood. 0..100. Read by
@@ -647,56 +647,56 @@
 ; categorize() threshold (item G) - both produce the runaway
 ; feedback loop that turns simmering pressure into paranoid
 ; construal and crime-decision motivation.
-(state stress (tar ? @excl) (range 0 1))
-(state purpose (tar ? @excl) (range 0 1))
-(state autonomy (tar ? @excl) (range 0 1))
+(.state stress (.tar ? @excl) (.range 0 1))
+(.state purpose (.tar ? @excl) (.range 0 1))
+(.state autonomy (.tar ? @excl) (.range 0 1))
 ; Rootedness in the community - tenure, employer, property, kin,
 ; club memberships. The life-satisfaction band classifier reads
 ; it to distinguish a LONER (low life_sat with high rootedness:
 ; established but solitary by character) from an ADRIFT drifter
 ; (low life_sat with low rootedness: newly arrived, no anchor).
-(state rootedness (tar ? @excl) (range 0 1))
+(.state rootedness (.tar ? @excl) (.range 0 1))
 ; family-alignment (PR-skill-life S7) - how far the NPC's drives
 ; (interest / skill-level / calling domains) echo their LIVING
 ; parents'. 1 = every drive follows the family path; 0 = full
 ; divergence (the rebellion signal). classify_family_alignment caches
 ; it annually; a parent reads each child's score to feel the
 ; autonomy-loss pressure when a child strikes out on their own.
-(state family-alignment (tar ? @excl) (range 0 1))
+(.state family-alignment (.tar ? @excl) (.range 0 1))
 
 ; starve - the physiology-to-belief seam marker. Minted/ended by the
 ; meals starving_watch pair at the hunger threshold crossing, so the
 ; starvation-tail chains gate on a CACHED self-belief instead of
 ; re-reading the hunger attr per deliberation. Label-only self state.
-(state starve (motivation))
+(.state starve (.motivation))
 
 
 ; Document -> org back-link: the inverse of org-state's `record`
 ; (concepts.mon). Lets any mind reconstruct its own per-mind org
 ; object from the stable articles-of-incorporation env anchor, via
 ; mx_imagine_or_recall(orgkind, mx_observe(articles), "declares-org").
-(state declares-org (tar [k org] @excl @object))
+(.state declares-org (.tar [k org] @excl @object))
 
 ; household-cook - @self is THE cook of <home> (one per household,
 ; elected via the home's public-bb `cook` marker; provisioning_think).
-(state household-cook (tar [k unit] @excl @object))
+(.state household-cook (.tar [k unit] @excl @object))
 
 ; Historical-sim-only situation predicates (hsim_ prefix). Read by the
 ; event engine to drive crime / drama template eligibility and role
 ; binding. Pruned from NPC minds at the historical -> interactive
 ; phase transition.
 ; ---- hsim ----
-(state hsim-motive (tar @excl))
-(state hsim-secret-at-risk)
-(state hsim-publicly-humiliated)
-(state hsim-family-dishonored)
-(state hsim-legacy-threatened)
-(state hsim-class-resentful)
-(state hsim-religious-zealot)
-(state hsim-political-radical)
-(state hsim-witness-to-suffering)
-(state hsim-business-failing)
-(state hsim-homeless)
+(.state hsim-motive (.tar @excl))
+(.state hsim-secret-at-risk)
+(.state hsim-publicly-humiliated)
+(.state hsim-family-dishonored)
+(.state hsim-legacy-threatened)
+(.state hsim-class-resentful)
+(.state hsim-religious-zealot)
+(.state hsim-political-radical)
+(.state hsim-witness-to-suffering)
+(.state hsim-business-failing)
+(.state hsim-homeless)
 
 ; The relations that were once minted for a noun by its declaration (a noun IS
 ; a state) are declared here, one row per noun the corpus uses as a relation,
@@ -706,143 +706,143 @@
 ; (its transmission mechanism and per-field flags), so the row leaves those out.
 
 ; Nouns the rules and funcs use as relation labels.
-(state abandonment-act (tar [k abandonment-act] @object))
-(state accomplice (tar [k human] @object) (aux ?))
-(state acquaintance (tar [k human] @object) (inclusive_bond) (converse acquaintance) (disclosure acquaintance+) (closeness acquaintance) (describe-in bonds) (talkable))
+(.state abandonment-act (.tar [k abandonment-act] @object))
+(.state accomplice (.tar [k human] @object) (.aux ?))
+(.state acquaintance (.tar [k human] @object) (.inclusive_bond) (.converse acquaintance) (.disclosure acquaintance+) (.closeness acquaintance) (.describe-in bonds) (.talkable))
 ; defers-to: {@self defers-to officer} - @self, with nothing to hide from the law, owes a law officer
 ; the answers a law-abiding man gives one (thinks/defer-to-law-think.mc): the police register.
-(state defers-to (tar [k human] @object) (closeness police))
-(state aid-act (tar [k aid-act] @object))
-(state alertness (tar @excl) (self-known) (motivation))
-(state appropriation-act (tar [k appropriation-act] @object))
-(state availability (tar @excl))
-(state betray-act (tar [k betray-act] @object))
-(state child (tar [k human] @object) (inclusive_bond) (converse parent) (kin) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in children) (talkable) (self-known) (facets gossip-worthy news-worthy) (tell-rank 15))
-(state son (tar [k human] @object) (inclusive_bond) (converse parent) (refines child) (target-gender male) (kin) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in children) (talkable) (self-known) (facets gossip-worthy news-worthy) (tell-rank 15))
-(state daughter (tar [k human] @object) (inclusive_bond) (converse parent) (refines child) (target-gender female) (kin) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in children) (talkable) (self-known) (facets gossip-worthy news-worthy) (tell-rank 15))
-(state class-situation (tar @excl) (disclosure stranger+) (talkable))
-(state coercion-act (tar [k coercion-act] @object))
-(state commitment-act (tar [k commitment-act] @object))
-(state degrade-act (tar [k degrade-act] @object))
-(state display-ad (tar [k job] @object))
-(state economic-situation (tar @excl))
-(state emotion (episodic) (self-known) (motivation) (describe-in regard))
-(state employee-register (obs))
-(state expose-act (tar [k expose-act] @object))
-(state father (tar [k human] @object @excl) (inclusive_bond) (converse child) (refines parent) (target-gender male) (kin) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in parents) (talkable) (self-known) (facets self-disclosable) (tell-rank 21))
-(state fiancee (tar [k human] @object @excl) (exclusive_bond) (self-known) (converse fiancee) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in spouse) (talkable) (motivation) (facets gossip-worthy news-worthy) (tell-rank 13))
-(state hair-color-fixation (tar [k color]) (motivation))
-(state eye-color-fixation (tar [k color]))
-(state founder (tar [k human] @object @excl))
-(state friend (tar [k human] @object) (inclusive_bond) (converse friend) (disclosure acquaintance+) (closeness friend) (describe-in bonds) (talkable) (facets self-disclosable) (tell-rank 23))
-(state half-sibling (tar [k human] @object) (inclusive_bond) (converse half-sibling) (refines sibling) (kin) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in siblings))
-(state harm-act (tar [k harm-act] @object))
-(state health-situation (tar @excl) (disclosure acquaintance+) (talkable))
-(state help-act (tar [k help-act] @object))
-(state hiding-spot (tar [k interior-space] @object))
-(state home (tar [k building|unit] @object @excl) (disclosure acquaintance+) (talkable) (facets news-worthy self-disclosable) (tell-rank 19))
-(state honour-act (tar [k honour-act] @object))
-(state job (disclosure stranger+) (talkable) (self-known) (motivation) (describe-in occupation) (facets news-worthy self-disclosable) (tell-rank 16))
-(state level (tar @excl))
-(state love (appraisal_input) (tar [k physical-object] @object) (describe-in regard) (disclosure friend+) (facets gossip-worthy news-worthy) (tell-rank 13))
-(state lover (tar [k human] @object) (inclusive_bond) (converse lover) (appraisal_input) (disclosure confidant) (closeness intimate) (construed-act intimacy-act) (describe-in spouse) (talkable) (self-known) (facets gossip-worthy news-worthy) (tell-rank 14))
-(state master (tar [k human] @object @excl) (self-known))
-(state membership-roll (obs))
-(state mother (tar [k human] @object @excl) (inclusive_bond) (converse child) (refines parent) (target-gender female) (kin) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in parents) (talkable) (self-known) (facets self-disclosable) (tell-rank 20))
-(state nationality (tar @excl) (disclosure stranger+) (talkable) (facets self-disclosable) (tell-rank 24))
-(state occupant (tar [k human] @object))
-(state org (disclosure stranger+))
-(state owns-building (tar [k building] @object))
-(state parent (tar [k human] @object) (inclusive_bond) (converse child) (kin) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in parents) (talkable))
-(state physical-mobility (tar @excl))
-(state pressure (motivation))
-(state provision-act (tar [k provision-act] @object))
-(state provisions-shop (tar [k structure] @object @excl) (disclosure acquaintance+))
-(state record (tar [k document] @object @excl))
-(state repudiation-act (tar [k repudiation-act] @object))
-(state repute (tar @excl) (motivation))
-(state rivalrous-act (tar [k rivalrous-act] @object))
-(state salary (tar ? @excl))
-(state satiety (tar @excl) (self-known) (motivation))
-(state ease (tar @excl) (self-known) (motivation))
-(state stimulation (tar @excl) (self-known) (motivation))
-(state company (tar @excl) (self-known) (motivation))
+(.state defers-to (.tar [k human] @object) (.closeness police))
+(.state aid-act (.tar [k aid-act] @object))
+(.state alertness (.tar @excl) (.self-known) (.motivation))
+(.state appropriation-act (.tar [k appropriation-act] @object))
+(.state availability (.tar @excl))
+(.state betray-act (.tar [k betray-act] @object))
+(.state child (.tar [k human] @object) (.inclusive_bond) (.converse parent) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
+(.state son (.tar [k human] @object) (.inclusive_bond) (.converse parent) (.refines child) (.target-gender male) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
+(.state daughter (.tar [k human] @object) (.inclusive_bond) (.converse parent) (.refines child) (.target-gender female) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
+(.state class-situation (.tar @excl) (.disclosure stranger+) (.talkable))
+(.state coercion-act (.tar [k coercion-act] @object))
+(.state commitment-act (.tar [k commitment-act] @object))
+(.state degrade-act (.tar [k degrade-act] @object))
+(.state display-ad (.tar [k job] @object))
+(.state economic-situation (.tar @excl))
+(.state emotion (.episodic) (.self-known) (.motivation) (.describe-in regard))
+(.state employee-register (.obs))
+(.state expose-act (.tar [k expose-act] @object))
+(.state father (.tar [k human] @object @excl) (.inclusive_bond) (.converse child) (.refines parent) (.target-gender male) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 21))
+(.state fiancee (.tar [k human] @object @excl) (.exclusive_bond) (.self-known) (.converse fiancee) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in spouse) (.talkable) (.motivation) (.facets gossip-worthy news-worthy) (.tell-rank 13))
+(.state hair-color-fixation (.tar [k color]) (.motivation))
+(.state eye-color-fixation (.tar [k color]))
+(.state founder (.tar [k human] @object @excl))
+(.state friend (.tar [k human] @object) (.inclusive_bond) (.converse friend) (.disclosure acquaintance+) (.closeness friend) (.describe-in bonds) (.talkable) (.facets self-disclosable) (.tell-rank 23))
+(.state half-sibling (.tar [k human] @object) (.inclusive_bond) (.converse half-sibling) (.refines sibling) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings))
+(.state harm-act (.tar [k harm-act] @object))
+(.state health-situation (.tar @excl) (.disclosure acquaintance+) (.talkable))
+(.state help-act (.tar [k help-act] @object))
+(.state hiding-spot (.tar [k interior-space] @object))
+(.state home (.tar [k building|unit] @object @excl) (.disclosure acquaintance+) (.talkable) (.facets news-worthy self-disclosable) (.tell-rank 19))
+(.state honour-act (.tar [k honour-act] @object))
+(.state job (.disclosure stranger+) (.talkable) (.self-known) (.motivation) (.describe-in occupation) (.facets news-worthy self-disclosable) (.tell-rank 16))
+(.state level (.tar @excl))
+(.state love (.appraisal_input) (.tar [k physical-object] @object) (.describe-in regard) (.disclosure friend+) (.facets gossip-worthy news-worthy) (.tell-rank 13))
+(.state lover (.tar [k human] @object) (.inclusive_bond) (.converse lover) (.appraisal_input) (.disclosure confidant) (.closeness intimate) (.construed-act intimacy-act) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 14))
+(.state master (.tar [k human] @object @excl) (.self-known))
+(.state membership-roll (.obs))
+(.state mother (.tar [k human] @object @excl) (.inclusive_bond) (.converse child) (.refines parent) (.target-gender female) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 20))
+(.state nationality (.tar @excl) (.disclosure stranger+) (.talkable) (.facets self-disclosable) (.tell-rank 24))
+(.state occupant (.tar [k human] @object))
+(.state org (.disclosure stranger+))
+(.state owns-building (.tar [k building] @object))
+(.state parent (.tar [k human] @object) (.inclusive_bond) (.converse child) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable))
+(.state physical-mobility (.tar @excl))
+(.state pressure (.motivation))
+(.state provision-act (.tar [k provision-act] @object))
+(.state provisions-shop (.tar [k structure] @object @excl) (.disclosure acquaintance+))
+(.state record (.tar [k document] @object @excl))
+(.state repudiation-act (.tar [k repudiation-act] @object))
+(.state repute (.tar @excl) (.motivation))
+(.state rivalrous-act (.tar [k rivalrous-act] @object))
+(.state salary (.tar ? @excl))
+(.state satiety (.tar @excl) (.self-known) (.motivation))
+(.state ease (.tar @excl) (.self-known) (.motivation))
+(.state stimulation (.tar @excl) (.self-known) (.motivation))
+(.state company (.tar @excl) (.self-known) (.motivation))
 ; wedding-day: {@self wedding-day <date>} - the day his family set for his wedding (a founding match).
-(state wedding-day (tar ? @excl) (self-known))
-(state sibling (tar [k human] @object) (inclusive_bond) (converse sibling) (kin) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in siblings) (talkable) (facets self-disclosable) (tell-rank 22))
-(state brother (tar [k human] @object) (inclusive_bond) (converse sibling) (refines sibling) (target-gender male) (kin) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in siblings) (talkable) (facets self-disclosable) (tell-rank 22))
-(state sister (tar [k human] @object) (inclusive_bond) (converse sibling) (refines sibling) (target-gender female) (kin) (appraisal_input) (disclosure acquaintance+) (closeness close_friend) (describe-in siblings) (talkable) (facets self-disclosable) (tell-rank 22))
-(state misfortune-act (tar [k misfortune-act] @object))
-(state slight-act (tar [k slight-act] @object))
-(state social-trajectory (tar @excl))
-(state spouse (tar [k human] @object @excl) (exclusive_bond) (converse spouse) (appraisal_input) (disclosure stranger+) (closeness close_friend) (describe-in spouse) (talkable) (self-known) (facets gossip-worthy news-worthy) (tell-rank 12))
-(state husband (tar [k human] @object @excl) (exclusive_bond) (converse spouse) (refines spouse) (target-gender male) (appraisal_input) (disclosure stranger+) (closeness close_friend) (describe-in spouse) (talkable) (self-known) (facets gossip-worthy news-worthy) (tell-rank 12))
-(state wife (tar [k human] @object @excl) (exclusive_bond) (converse spouse) (refines spouse) (target-gender female) (appraisal_input) (disclosure stranger+) (closeness close_friend) (describe-in spouse) (talkable) (self-known) (facets gossip-worthy news-worthy) (tell-rank 12))
-(state suffer-loss-act (tar [k suffer-loss-act] @object))
-(state tenant (tar [k human|org] @object @excl))
-(state threaten-act (tar [k threaten-act] @object))
-(state unease (tar [k talk] @object) (motivation))
+(.state wedding-day (.tar ? @excl) (.self-known))
+(.state sibling (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
+(.state brother (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.refines sibling) (.target-gender male) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
+(.state sister (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.refines sibling) (.target-gender female) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
+(.state misfortune-act (.tar [k misfortune-act] @object))
+(.state slight-act (.tar [k slight-act] @object))
+(.state social-trajectory (.tar @excl))
+(.state spouse (.tar [k human] @object @excl) (.exclusive_bond) (.converse spouse) (.appraisal_input) (.disclosure stranger+) (.closeness close_friend) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 12))
+(.state husband (.tar [k human] @object @excl) (.exclusive_bond) (.converse spouse) (.refines spouse) (.target-gender male) (.appraisal_input) (.disclosure stranger+) (.closeness close_friend) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 12))
+(.state wife (.tar [k human] @object @excl) (.exclusive_bond) (.converse spouse) (.refines spouse) (.target-gender female) (.appraisal_input) (.disclosure stranger+) (.closeness close_friend) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 12))
+(.state suffer-loss-act (.tar [k suffer-loss-act] @object))
+(.state tenant (.tar [k human|org] @object @excl))
+(.state threaten-act (.tar [k threaten-act] @object))
+(.state unease (.tar [k talk] @object) (.motivation))
 ; wonder <fact> - @self wants to know the fact clause <fact> ({?home supper-hour ?}): the motive of
 ; finding it out (drivers/want-to-know-driver.mc).
-(state wonder (tar @pattern) (self-known) (motivation))
+(.state wonder (.tar @pattern) (.self-known) (.motivation))
 ; means <reference> <meaning> - what the subject meant by a talk reference he said (@then, @there, @he,
 ; @she, @it): the time, place, man or thing it stood for. @self wonders it of a speaker whose line their
 ; talk gives no meaning (the engine begins and ends that wonder at each deliberation), and asks him.
-(state means (tar ?) (aux ?) (talkable))
+(.state means (.tar ?) (.aux ?) (.talkable))
 ; withhold <fact> <asker> - the subject will not tell <asker> the fact clause <fact>: he answered
 ; <asker>'s question about it "none of your business" (funcs/speech.mc), and <asker> does not ask him
 ; it again until they are closer (reflexes/withhold-lifts.mc).
-(state withhold (tar @pattern) (aux [k human] @object))
+(.state withhold (.tar @pattern) (.aux [k human] @object))
 ; news <belief> - a belief of @self's about himself, under a (facets news-worthy) label, worth
 ; telling those who do not know it; gossip <belief> - one about a third party, under a (facets
 ; gossip-worthy) label, worth passing on (reflexes/speech-value.mc). Each fades as any belief does.
-(state news (tar ?) (self-known) (motivation))
-(state gossip (tar ?) (self-known) (motivation))
+(.state news (.tar ?) (.self-known) (.motivation))
+(.state gossip (.tar ?) (.self-known) (.motivation))
 ; confidant <person> - a close friend of @self's who is neither kin nor his spouse: the one he tells
 ; what he keeps from them (thinks/classify/classify-confidant.mc).
-(state confidant (tar [k human] @object) (disclosure close_friend+) (closeness confidant) (describe-in bonds))
-(state workplace (tar [k building|space] @object @excl))
-(state wrong-act (tar [k wrong-act] @object))
+(.state confidant (.tar [k human] @object) (.disclosure close_friend+) (.closeness confidant) (.describe-in bonds))
+(.state workplace (.tar [k building|space] @object @excl))
+(.state wrong-act (.tar [k wrong-act] @object))
 
 ; A task someone means to do; the func-contract fixture kind_value.mc reads it.
-(state todo (tar [k task]))
+(.state todo (.tar [k task]))
 
 ; A job's working hours, a weekly interval: one relation per distinct interval.
-(state working-hours (tar ?))
+(.state working-hours (.tar ?))
 ; A church's hours of divine service, a weekly interval: one relation per service.
-(state service-hours (tar ?))
+(.state service-hours (.tar ?))
 
 ; Nouns an env attr realizes - the attr adds the mechanism.
-(state age-band (tar @excl))
+(.state age-band (.tar @excl))
 ; The honour a man holds - a knighthood, a baronetcy, a peerage - and the name of his peerage, the
 ; place it is of ([n Ashford]): how he is spoken of, "Sir Arthur", "Lord Ashford" (funcs/address.mc).
-(state honour (tar @excl))
-(state peerage (tar ? @excl))
+(.state honour (.tar @excl))
+(.state peerage (.tar ? @excl))
 ; The rank a soldier holds or held, an officer's said as his title.
-(state army-rank (tar [k military-rank] @excl))
-(state age-span (tar [k age-band]))
-(state appearance (tar @excl))
-(state awareness (tar @excl))
-(state blemish (tar [k blemish]))
-(state color (tar @excl))
-(state condition (tar @excl) (worthy-by-value) (facets gossip-worthy) (tell-rank 10))
-(state death-cause (tar @excl))
-(state eye-color (tar [k color] @excl))
-(state fog (tar [k strength-measurement] @excl))
-(state game-role (tar @excl))
-(state gender (tar @excl) (disclosure stranger+) (talkable))
-(state girth (tar @excl))
-(state hair-color (tar [k color] @excl))
-(state height (tar @excl))
-(state integrity (tar @excl))
-(state internment (tar @excl))
-(state lock-status (tar @excl))
-(state mood)
-(state name (tar ? @excl) (disclosure stranger+) (talkable) (facets self-disclosable))
-(state opening-status (tar @excl))
-(state prototype)
-(state rain (tar [k strength-measurement] @excl))
-(state sexual-orient (tar @excl))
-(state sky (tar [k sky-condition] @excl))
-(state snow (tar [k strength-measurement] @excl))
-(state wind (tar [k strength-measurement] @excl))
+(.state army-rank (.tar [k military-rank] @excl))
+(.state age-span (.tar [k age-band]))
+(.state appearance (.tar @excl))
+(.state awareness (.tar @excl))
+(.state blemish (.tar [k blemish]))
+(.state color (.tar @excl))
+(.state condition (.tar @excl) (.worthy-by-value) (.facets gossip-worthy) (.tell-rank 10))
+(.state death-cause (.tar @excl))
+(.state eye-color (.tar [k color] @excl))
+(.state fog (.tar [k strength-measurement] @excl))
+(.state game-role (.tar @excl))
+(.state gender (.tar @excl) (.disclosure stranger+) (.talkable))
+(.state girth (.tar @excl))
+(.state hair-color (.tar [k color] @excl))
+(.state height (.tar @excl))
+(.state integrity (.tar @excl))
+(.state internment (.tar @excl))
+(.state lock-status (.tar @excl))
+(.state mood)
+(.state name (.tar ? @excl) (.disclosure stranger+) (.talkable) (.facets self-disclosable))
+(.state opening-status (.tar @excl))
+(.state prototype)
+(.state rain (.tar [k strength-measurement] @excl))
+(.state sexual-orient (.tar @excl))
+(.state sky (.tar [k sky-condition] @excl))
+(.state snow (.tar [k strength-measurement] @excl))
+(.state wind (.tar [k strength-measurement] @excl))

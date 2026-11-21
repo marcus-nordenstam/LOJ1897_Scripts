@@ -1,28 +1,28 @@
-(abstract name (name-kind human)
-  (child first-name
-    (child male-name (name-gender male)
-      (child male-st-revieran-name (+ pname)
-        (children Ambrose Anatole Alphonse Augustus Armand Blaise Clement Cyril
+(.abstract name (.name-kind human)
+  (first-name
+    (male-name (.name-gender male)
+      (male-st-revieran-name (+ .pname)
+        (.. Ambrose Anatole Alphonse Augustus Armand Blaise Clement Cyril
                   Edgar Edmond Francois Ferdinand Gaspard Gideon Henri Isidore
                   Louis Laurent Marcellin Octave Percival Philippe Theophile
                   Urbain Victor)))
-    (child female-name (name-gender female)
-      (child female-st-revieran-name (+ pname)
-        (children Adelaide Amelie Annabelle Adele Agnes Aimee Albertine Aline
+    (female-name (.name-gender female)
+      (female-st-revieran-name (+ .pname)
+        (.. Adelaide Amelie Annabelle Adele Agnes Aimee Albertine Aline
                   Angelique Antoinette Blanche Clemence Elodie Estelle Felicie Eugenie
                   Flavie Georgina Henriette Hortense Isabelle Josephine Kateline Lucienne
                   Louise Marguerite Odette Philomene Rosalie Sidonie Therese Ursule
                   Victorine Wilhelmine Yvonne Zelie))))
-  (child surname
-    (child common-surname
-      (child common-st-revieran-surname (+ pname)
-        (children Ahier Bichard Blampied Bougourd Bree Brehault Briard Cabot
+  (surname
+    (common-surname
+      (common-st-revieran-surname (+ .pname)
+        (.. Ahier Bichard Blampied Bougourd Bree Brehault Briard Cabot
                   Carre Chevalier Collenette Dupre Falle Fautrat Godel Goudie
                   Guille Hacquoil Huelin Jehan Maindonald Ozanne Pipon Queripel
                   Touzel)))
-    (child upper-class-surname
-      (child upper-class-st-revieran-surname (+ pname)
-        (children Allez Amy Balleine Bisson Botterill Brehaut Corbet De-Gruchy
+    (upper-class-surname
+      (upper-class-st-revieran-surname (+ .pname)
+        (.. Allez Amy Balleine Bisson Botterill Brehaut Corbet De-Gruchy
                   De-La-Haye De-La-Mare De-La-Cour De-Veulle Dumaresq Falla Fallaize Gosselin
                   Hamon Journeaux La-Cloche Laine Le-Brocq Le-Cornu Le-Geyt Le-Gros
                   Le-Marquand Le-Masurier Le-Patourel Lempriere Larbalestier Le-Sueur Le-Vasseur Marett
