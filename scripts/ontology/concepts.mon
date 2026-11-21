@@ -306,8 +306,8 @@
   ; Personal emotion - transient affective states, held as the state
   ; {subject emotion <kind>} (states.mon). Its sub is human, so {?other emotion anger} is a
   ; valid held belief (theory of mind for free). Non-@excl: emotions
-  ; coexist (joy about one thing, grief about another). /tar is omitted, so
-  ; the target defaults to emotion's own subkinds. The directed "about"
+  ; coexist (joy about one thing, grief about another). The state declares
+  ; no /tar, so it holds an emotion kind, its own name's. The directed "about"
   ; focus rides in the belief's aux field. See Docs/emotion/emotion_system.md.
   (child emotion
     (children joy pride hope relief gratitude affection grief distress
@@ -412,47 +412,173 @@
   (child sport
     (children cricket rowing rugby horse-racing))
 
-  ; Games - the thing one plays (a hand of cards, a frame of billiards). A
-  ; game is a group activity OBJECT: each occasion is a per-mind game object
-  ; of one of these kinds (a Mental Object per knowledge_design_notes), wired
-  ; {@self play_game <game>} + {<game> participant <co-player>}. The
-  ; `(gambling)` FACET (not a kind branch) marks the money games, cross-
-  ; cutting the taxonomy - a card-game may or may not be played for stakes.
-  ; The standing DISPOSITION to gamble is the `gambling-addiction` attr
-  ; (attrs.mon), not a kind here.
-  (child game
-    (decorations (states participant))
-    (child card-game
-      (child poker (facets gambling))
-      (child blackjack (facets gambling))
-      (children whist bridge-game))
-    (children billiards)
-    (child dominoes (facets gambling)))
+  ; An individual with no body, a mental object as a thing is; every other concept is a value.
+  (child abstract-object
+    ; Games - the thing one plays (a hand of cards, a frame of billiards). A
+    ; game is a group activity OBJECT: each occasion is a per-mind game object
+    ; of one of these kinds (a Mental Object per knowledge_design_notes), wired
+    ; {@self play_game <game>} + {<game> participant <co-player>}. The
+    ; `(gambling)` FACET (not a kind branch) marks the money games, cross-
+    ; cutting the taxonomy - a card-game may or may not be played for stakes.
+    ; The standing DISPOSITION to gamble is the `gambling-addiction` attr
+    ; (attrs.mon), not a kind here.
+    (child game
+      (decorations (states participant))
+      (child card-game
+        (child poker (facets gambling))
+        (child blackjack (facets gambling))
+        (children whist bridge-game))
+      (children billiards)
+      (child dominoes (facets gambling)))
 
-  ; Occasions - a planned social gathering (a wedding, dinner party, church
-  ; service, market day, ...). Per the occasion/ceremony model an occasion is a
-  ; per-mind Mental Object (knowledge_design_notes), NOT an env entity: the host,
-  ; each invitee, and any onlooker each mint their OWN occasion object, all
-  ; anchored to the SHARED env entities (the host NPC + the venue building) plus
-  ; the date, so cross-mind agreement falls out of the shared anchors - there is
-  ; no ground-truth occasion entity, name string, or hsim-side ledger. Decorated
-  ; with {<occ> host <human>} / {<occ> venue <building>} / {<occ> date <date>} /
-  ; {<occ> hours <start> /aux <end>} (states.mon). The constitutive identity pair
-  ; is {host, date} (a host throws at most one thing per date). The appointment
-  ; beliefs that carry it are {@self organize <occ>} (host) and the told copy
-  ; of the host's own {<host> invite @self /aux <occ>} (guest).
-  (child occasion (anchors host held-on)
-    (decorations (states host venue held-on hours))
-    (children dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day))
+    ; Occasions - a planned social gathering (a wedding, dinner party, church
+    ; service, market day, ...). Per the occasion/ceremony model an occasion is a
+    ; per-mind Mental Object (knowledge_design_notes), NOT an env entity: the host,
+    ; each invitee, and any onlooker each mint their OWN occasion object, all
+    ; anchored to the SHARED env entities (the host NPC + the venue building) plus
+    ; the date, so cross-mind agreement falls out of the shared anchors - there is
+    ; no ground-truth occasion entity, name string, or hsim-side ledger. Decorated
+    ; with {<occ> host <human>} / {<occ> venue <building>} / {<occ> date <date>} /
+    ; {<occ> hours <start> /aux <end>} (states.mon). The constitutive identity pair
+    ; is {host, date} (a host throws at most one thing per date). The appointment
+    ; beliefs that carry it are {@self organize <occ>} (host) and the told copy
+    ; of the host's own {<host> invite @self /aux <occ>} (guest).
+    (child occasion (anchors host held-on)
+      (decorations (states host venue held-on hours))
+      (children dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day))
 
-  ; Talks - a talk between people. ONE bodiless abs object, created when the talk
-  ; begins, and every participant holds his own mental talk linked to it. It has no name:
-  ; it is known by who took part ({<conv> participant <npc>}, one interval per spell of
-  ; taking part), where and when ({<conv> venue <space> /i <began> <ended>}) and the
-  ; occasion it was part of ({<conv> occasion <occasion>}), said instead of the venue when
-  ; held. The live contract between the participants is its public bb (funcs/talk.mc).
-  (child talk (anchors participant (prefer occasion venue))
-    (decorations (states participant venue occasion)))
+    ; Talks - a talk between people. ONE bodiless abs object, created when the talk
+    ; begins, and every participant holds his own mental talk linked to it. It has no name:
+    ; it is known by who took part ({<conv> participant <npc>}, one interval per spell of
+    ; taking part), where and when ({<conv> venue <space> /i <began> <ended>}) and the
+    ; occasion it was part of ({<conv> occasion <occasion>}), said instead of the venue when
+    ; held. The live contract between the participants is its public bb (funcs/talk.mc).
+    (child talk (anchors participant (prefer occasion venue))
+      (decorations (states participant venue occasion)))
+
+    ; ANCHORS. A post is pinned by the org that keeps it and that org's own id for the
+    ; seat: (org, job-id). Not by who holds it - a job outlives its holder, and the
+    ; next clerk in the chair has the SAME job, not a new one.
+    (child org-pos (anchors org job-id)
+      (decorations
+        (states org since offered-to job-id level salary working-hours))
+      (children apprenticeship-pos membership)
+      (child job
+        ; org-head groups every "head of an org" position, so {@self job [k org-head]}
+        ; matches ANY head via is-a. It is a SOCIAL marker (status / ambition's "take
+        ; the seat"); OPERATIONAL behaviour dispatches on duties ({@self duty-to ?org
+        ; [k <duty>]}), never on job kind. Head-ness is a KIND, not a rank, and a head
+        ; job carries NO salary (heading an org != being employed - employment = a
+        ; salaried job; a head who also draws a wage holds a second, staff job too).
+        (child org-head
+          ; The head of a domestic household org (org household).
+          (children head-of-household)
+          ; The head of any non-household org (business / gov / club). Its sub-kinds
+          ; are the specific Victorian head titles, so a bank's banker, a museum's
+          ; curator etc. is-a head-of-non-household-org (the social-marker test).
+          (child head-of-non-household-org
+            ; business owner-heads (may-own in occupations.mc)
+            (children proprietor banker industrialist merchant solicitor apothecary-job editor house-agent
+                      landlord)
+            ; public-institution heads - one per org, distinct from their
+            ; staff (priest=church, physician=hospital, principal=school,
+            ; librarian=library, curator=museum, superintendent=the civic
+            ; facilities: agency / registries / theatre / meeting-hall /
+            ; sports-ground)
+            (children priest physician principal librarian curator superintendent)))
+        ; --- staff / standalone occupations (NOT org heads) ---
+        (children printer journalist clerk teacher engineer surgeon typist barber
+                  gardener cook farmer nurse)
+        ; Estate manager - day-to-day authority over an estate org, but a senior
+        ; staff MANAGER, not the estate's owner-head.
+        (children steward shop-clerk waiter maid bartender factory-worker)
+        ; Professional race rider employed by a race-club - the ONLY
+        ; NPCs permitted to ride in the annual horse-racing meet
+        ; (hold-sporting-event). Club members attend; they never ride.
+        (children jockey)
+        ; University don - head + teaching staff of a university. The university head
+        ; is duty-assigned, so professor stays a STAFF kind (not an org-head).
+        (children professor)
+        ; Phase 9 senior_appointment hires public-org appointees under
+        ; this kind. Distinct from clerk so prestige / pretty-print can
+        ; render a senior official differently from an ordinary employee.
+        ; ("Holding a post" is just this job-state - there is no separate
+        ; office-as-position concept.)
+        (children official)
+        ; The law officers: a hail from one is answered as an obligation by a man with nothing
+        ; to hide from the law (funcs/talk.mc hail-utility).
+        (child law-officer
+          (children detective constable))
+        ; Performer parent-kind (Phase 9 dialogue) - witnesses whose job
+        ; is_a performer hold an audience-aware self-conception that
+        ; gates the theatrical register decoration.
+        (child performer
+          (children actor singer musician magician))
+        ; The marginal stratum (serial_predation Phase 5): the socially
+        ; invisible class - the historical victim pool of the Cream
+        ; case study. NOT in the occupations table (the catalog drives
+        ; org-bound employment; marginal work has no org, no register,
+        ; no premises): assigned at immigrant spawn (spawn-immigrant,
+        ; k_marginal_immigrant_frac), employer-less so the labour
+        ; market can still hire them out of it (upward mobility), and
+        ; left to the existing destitute / disreputable classifiers.
+        (children prostitute vagrant)
+        (child casual-laborer
+          (children preacher lecturer))))
+
+    ; ANCHORS. An org is pinned by its NAME - unique in this world - so a mind that
+    ; hears of one and later learns its name knows it for the org it already knew of.
+    (child org (anchors name)
+      (decorations
+        (states employee-register membership-roll sell duty-holder display-ad founder job owns-building
+                record workplace))
+      (child edu
+        (children apprenticeship-org private-school state-school university))
+      (child gov
+        ; A church keeps hours of divine service (tables/church-services.mc).
+        (child church-org
+          (decorations
+            (states service-hours)))
+        (children hospital-org)
+        (child agency
+          (children land-registry company-registry))
+        ; Public civic / cultural institutions. Founded + minimally staffed
+        ; at sim start by the govt-bootstrap pass (public_orgs.hsc), each
+        ; occupying its own building kind (businesses.hsc). They are the
+        ; venues the interest activity aspect sends enthusiasts to (L5):
+        ; library <- literature/history/science, museum <- antiques,
+        ; meeting-hall <- suffrage + the civic default, sports-ground <-
+        ; sports/riding.
+        (children library-org museum-org meeting-hall-org sports-ground-org))
+      (child com
+        (child club-org
+          ; Athletic clubs - founded procedurally (k_foundable_club_kinds).
+          (child athletic-club
+            (children race-club rugby-union))
+          ; Social/gentlemen's clubs - the named institutions (the Albion,
+          ; St-Revi, Mariner's, Meridian House, the Foundry) are specific
+          ; pre-placed instances, not procedurally founded.
+          (children social-club))
+        (child business
+          (children factory-org bank-org shipping-agent insurance-co solicitor-firm house-agency newspaper-org
+                    pawnbroker hotel-org restaurant-org bookseller grocer pub-org apothecary-org
+                    barbershop-org antiques-shop theatre-org)
+          ; A property business. Covers both the landed / agricultural
+          ; estate and the residential-letting company a landlord runs
+          ; (hsim::become_landlord founds one and hires the founder as its
+          ; `landlord`). Owns property, generates revenue, employs people,
+          ; and is sold / inherited / dissolved by the ordinary org
+          ; lifecycle - being a landlord is therefore not a special case.
+          (children estate)))
+      ; The staffed domestic establishment of a quality home (manor /
+      ; townhouse). Founded by the staff-household pass with the household
+      ; head as founder, seated at the home itself; employs maid / cook /
+      ; steward / gardener through the ordinary org machinery, so its
+      ; employee-register doubles as the servants' wage-book and the
+      ; establishment is inherited with the rest of the estate
+      ; (propagate_death's inherit_or_dissolve_orgs). The staff are the
+      ; interception / surveillance surface (see Docs/hsim/hsim_social.md).
+      (children household)))
 
   ; Intoxicants - the abstract substance an NPC can form a `craving` for
   ; (the (drive) block in states.mon) and that the drinking behaviour events
@@ -472,76 +598,6 @@
   (child capacity
     (children pub-patron))
 
-  ; ANCHORS. A post is pinned by the org that keeps it and that org's own id for the
-  ; seat: (org, job-id). Not by who holds it - a job outlives its holder, and the
-  ; next clerk in the chair has the SAME job, not a new one.
-  (child org-pos (anchors org job-id)
-    (decorations
-      (states org since offered-to job-id level salary working-hours))
-    (children apprenticeship-pos membership)
-    (child job
-      ; org-head groups every "head of an org" position, so {@self job [k org-head]}
-      ; matches ANY head via is-a. It is a SOCIAL marker (status / ambition's "take
-      ; the seat"); OPERATIONAL behaviour dispatches on duties ({@self duty-to ?org
-      ; [k <duty>]}), never on job kind. Head-ness is a KIND, not a rank, and a head
-      ; job carries NO salary (heading an org != being employed - employment = a
-      ; salaried job; a head who also draws a wage holds a second, staff job too).
-      (child org-head
-        ; The head of a domestic household org (org household).
-        (children head-of-household)
-        ; The head of any non-household org (business / gov / club). Its sub-kinds
-        ; are the specific Victorian head titles, so a bank's banker, a museum's
-        ; curator etc. is-a head-of-non-household-org (the social-marker test).
-        (child head-of-non-household-org
-          ; business owner-heads (may-own in occupations.mc)
-          (children proprietor banker industrialist merchant solicitor apothecary-job editor house-agent
-                    landlord)
-          ; public-institution heads - one per org, distinct from their
-          ; staff (priest=church, physician=hospital, principal=school,
-          ; librarian=library, curator=museum, superintendent=the civic
-          ; facilities: agency / registries / theatre / meeting-hall /
-          ; sports-ground)
-          (children priest physician principal librarian curator superintendent)))
-      ; --- staff / standalone occupations (NOT org heads) ---
-      (children printer journalist clerk teacher engineer surgeon typist barber
-                gardener cook farmer nurse)
-      ; Estate manager - day-to-day authority over an estate org, but a senior
-      ; staff MANAGER, not the estate's owner-head.
-      (children steward shop-clerk waiter maid bartender factory-worker)
-      ; Professional race rider employed by a race-club - the ONLY
-      ; NPCs permitted to ride in the annual horse-racing meet
-      ; (hold-sporting-event). Club members attend; they never ride.
-      (children jockey)
-      ; University don - head + teaching staff of a university. The university head
-      ; is duty-assigned, so professor stays a STAFF kind (not an org-head).
-      (children professor)
-      ; Phase 9 senior_appointment hires public-org appointees under
-      ; this kind. Distinct from clerk so prestige / pretty-print can
-      ; render a senior official differently from an ordinary employee.
-      ; ("Holding a post" is just this job-state - there is no separate
-      ; office-as-position concept.)
-      (children official)
-      ; The law officers: a hail from one is answered as an obligation by a man with nothing
-      ; to hide from the law (funcs/talk.mc hail-utility).
-      (child law-officer
-        (children detective constable))
-      ; Performer parent-kind (Phase 9 dialogue) - witnesses whose job
-      ; is_a performer hold an audience-aware self-conception that
-      ; gates the theatrical register decoration.
-      (child performer
-        (children actor singer musician magician))
-      ; The marginal stratum (serial_predation Phase 5): the socially
-      ; invisible class - the historical victim pool of the Cream
-      ; case study. NOT in the occupations table (the catalog drives
-      ; org-bound employment; marginal work has no org, no register,
-      ; no premises): assigned at immigrant spawn (spawn-immigrant,
-      ; k_marginal_immigrant_frac), employer-less so the labour
-      ; market can still hire them out of it (upward mobility), and
-      ; left to the existing destitute / disreputable classifiers.
-      (children prostitute vagrant)
-      (child casual-laborer
-        (children preacher lecturer))))
-
   ; level grades a human, or a job / org-pos - the seniority WITHIN a position,
   ; orthogonal to the job KIND. A trainee clerk is {@self job ?j} + {?j level trainee}.
   ; (Head-ness is NOT a level; it is the job kind org-head - see the job taxonomy.)
@@ -558,60 +614,6 @@
   (child movement
     (child political
       (children suffrage-movement)))
-  ; ANCHORS. An org is pinned by its NAME - unique in this world - so a mind that
-  ; hears of one and later learns its name knows it for the org it already knew of.
-  (child org (anchors name)
-    (decorations
-      (states employee-register membership-roll sell duty-holder display-ad founder job owns-building
-              record workplace))
-    (child edu
-      (children apprenticeship-org private-school state-school university))
-    (child gov
-      ; A church keeps hours of divine service (tables/church-services.mc).
-      (child church-org
-        (decorations
-          (states service-hours)))
-      (children hospital-org)
-      (child agency
-        (children land-registry company-registry))
-      ; Public civic / cultural institutions. Founded + minimally staffed
-      ; at sim start by the govt-bootstrap pass (public_orgs.hsc), each
-      ; occupying its own building kind (businesses.hsc). They are the
-      ; venues the interest activity aspect sends enthusiasts to (L5):
-      ; library <- literature/history/science, museum <- antiques,
-      ; meeting-hall <- suffrage + the civic default, sports-ground <-
-      ; sports/riding.
-      (children library-org museum-org meeting-hall-org sports-ground-org))
-    (child com
-      (child club-org
-        ; Athletic clubs - founded procedurally (k_foundable_club_kinds).
-        (child athletic-club
-          (children race-club rugby-union))
-        ; Social/gentlemen's clubs - the named institutions (the Albion,
-        ; St-Revi, Mariner's, Meridian House, the Foundry) are specific
-        ; pre-placed instances, not procedurally founded.
-        (children social-club))
-      (child business
-        (children factory-org bank-org shipping-agent insurance-co solicitor-firm house-agency newspaper-org
-                  pawnbroker hotel-org restaurant-org bookseller grocer pub-org apothecary-org
-                  barbershop-org antiques-shop theatre-org)
-        ; A property business. Covers both the landed / agricultural
-        ; estate and the residential-letting company a landlord runs
-        ; (hsim::become_landlord founds one and hires the founder as its
-        ; `landlord`). Owns property, generates revenue, employs people,
-        ; and is sold / inherited / dissolved by the ordinary org
-        ; lifecycle - being a landlord is therefore not a special case.
-        (children estate)))
-    ; The staffed domestic establishment of a quality home (manor /
-    ; townhouse). Founded by the staff-household pass with the household
-    ; head as founder, seated at the home itself; employs maid / cook /
-    ; steward / gardener through the ordinary org machinery, so its
-    ; employee-register doubles as the servants' wage-book and the
-    ; establishment is inherited with the rest of the estate
-    ; (propagate_death's inherit_or_dissolve_orgs). The staff are the
-    ; interception / surveillance surface (see Docs/hsim/hsim_social.md).
-    (children household))
-
   ; Fields of study were folded into the unified `domain` axis:
   ; the former field_of_study leaves now live under `domain > academic-field`.
   ; The `study` / `diploma` relations and `skill-level` (states.mon) target
@@ -1008,8 +1010,8 @@
     (children player nonplayer))
 
   ; ---------------------------------------------------------------------
-  ; Relational states. A noun is automatically a state, so each is
-  ; declared once here; states.mon holds only non-noun verb states.
+  ; Relational nouns. A noun is a kind and nothing else; a state of the
+  ; same name is declared in states.mon with its own fields.
   ; ---------------------------------------------------------------------
 
   ; Transaction states.

@@ -14,7 +14,7 @@
 
 (action {@self OPEN ?thing}:?OPEN
   (motor right-hand)
-  (tar [k object] @object @excl)
+  (tar [k physical-object] @object @excl)
   (duration (open_seconds))
   (cap-outcome succ)
   (presentation

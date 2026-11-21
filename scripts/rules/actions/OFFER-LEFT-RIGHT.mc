@@ -8,7 +8,7 @@
 (action {@self OFFER-LEFT ?thing ?recipient}:?OFFER-LEFT
   (belief-timeout 1 min)
   (motor left-hand)
-  (tar [k object] @object) (aux [k human] @object)
+  (tar [k physical-object] @object) (aux [k human] @object)
   (construed-act provision-act)
   (duration procedural)
   (presentation
@@ -21,7 +21,7 @@
 (action {@self OFFER-RIGHT ?thing ?recipient}:?OFFER-RIGHT
   (belief-timeout 1 min)
   (motor right-hand)
-  (tar [k object] @object) (aux [k human] @object)
+  (tar [k physical-object] @object) (aux [k human] @object)
   (construed-act provision-act)
   (duration procedural)
   (presentation

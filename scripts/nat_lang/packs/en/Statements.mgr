@@ -959,8 +959,8 @@ $form(FORM)
 { $sub_np(NP) DRINK }
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|read) a $obj(KIND|/isa|object) "
-{ $sub_np(NP) READ $obj(KIND|/isa|object) }
+" $sub_np(NP) $verb(VERB|read) a $obj(KIND|/isa|physical-object) "
+{ $sub_np(NP) READ $obj(KIND|/isa|physical-object) }
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|read) $obj(NP) "
@@ -971,8 +971,8 @@ $form(FORM)
 { $sub_np(NP) READ }
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|write) a $obj(KIND|/isa|object) "
-{ $sub_np(NP) WRITE $obj(KIND|/isa|object) ? }
+" $sub_np(NP) $verb(VERB|write) a $obj(KIND|/isa|physical-object) "
+{ $sub_np(NP) WRITE $obj(KIND|/isa|physical-object) ? }
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|write) $obj(NP) "

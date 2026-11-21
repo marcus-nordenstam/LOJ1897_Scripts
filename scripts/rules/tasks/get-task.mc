@@ -7,7 +7,7 @@
 
 (task {@self get ?item}:?get
   (belief-timeout 5 min)
-  (tar @excl [k object] @object)
+  (tar @excl [k physical-object] @object)
   (and
     (try
       (when (not (spatial @self can-reach ?item)))

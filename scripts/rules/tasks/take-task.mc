@@ -20,7 +20,7 @@
 
 (task {@self take ?item}:?take
   (belief-timeout 5 min)
-  (tar @excl [k object] @object)
+  (tar @excl [k physical-object] @object)
   (and
     (try
       (when (not (claim ?item)))

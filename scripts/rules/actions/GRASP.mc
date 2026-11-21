@@ -19,7 +19,7 @@
 
 (action {@self GRASP ?item ?hand}:?GRASP
   (sided aux left-hand right-hand)
-  (tar [k object] @excl)
+  (tar [k physical-object] @excl)
   (duration (seconds 1 min))
   (presentation
     (anim-right right_hand_grip)

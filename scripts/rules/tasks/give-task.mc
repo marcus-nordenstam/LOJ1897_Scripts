@@ -11,7 +11,7 @@
 
 (task {@self give ?thing ?recipient}:?give
   (belief-timeout 5 min)
-  (tar @excl [k object] @object)
+  (tar @excl [k physical-object] @object)
   (aux [k human] @object)
   (and
     (try

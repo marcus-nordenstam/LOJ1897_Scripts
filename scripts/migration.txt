@@ -27,3 +27,7 @@ kind entrance = opening
 kind main-entrance = opening
 kind window-opening = opening
 kind doorway = opening
+
+# --- object is physical-object, beside abstract-object (2026-11-21) ----------------------
+# Stored by Prefabs/P_Anchor_A and Prefabs/P_WineRack_DeskModel_A.
+kind object = physical-object

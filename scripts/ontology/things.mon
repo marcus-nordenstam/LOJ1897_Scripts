@@ -2,7 +2,7 @@
 ; that holds it. Paren scope is parentage; a clause on a node holds for every pop beneath it.
 (physical thing
   ; PHYSICAL objects
-  (child object (+ per obs)
+  (child physical-object (+ per obs)
     (child label
       (children applications mail out-mail))
     ; Natural (non-living) things

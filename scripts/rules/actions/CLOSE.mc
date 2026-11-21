@@ -7,7 +7,7 @@
 
 (action {@self CLOSE ?thing}:?CLOSE
   (motor right-hand)
-  (tar [k object] @object @excl)
+  (tar [k physical-object] @object @excl)
   (duration (open_seconds))
   (cap-outcome succ)
   (presentation
