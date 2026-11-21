@@ -103,15 +103,13 @@
 (.attr appearance (.per obs) (.auto-percept) (.noted-within 20))
 (.attr height (.per obs) (.auto-percept) (.noted-within 60))
 (.attr girth (.per obs) (.auto-percept) (.noted-within 60))
-; Hair / eye colour, dealt at birth from the hereditary trait tables (funcs/human-traits.mc).
-; Beyond noted-within a look takes in only the colour's coarse kind (dark-haired / fair-haired,
-; dark-eyed / light-eyed).
-(.attr hair-color (.per obs) (.auto-percept) (.noted-within 20) (.coarse-within 40))
-(.attr eye-color (.per obs) (.auto-percept) (.noted-within 2) (.coarse-within 5))
-; How much hair he has, and the facial hair he wears, a leaf of the body-feature an outfit's
-; mesh socket shows (funcs/looks.mc).
-(.attr hair (.type kind hair-amount) (.per obs) (.auto-percept) (.noted-within 20))
-(.attr facial-hair (.type kind facial-hair) (.per obs) (.auto-percept) (.noted-within 20))
+; His head hair, his facial hair, his eyes and a nose worth noting, each one descriptor of the feature
+; (funcs/human-traits.mc, funcs/looks.mc): how far a look takes in each value is declared on the
+; feature's kind (things.mon). An ordinary nose is unassigned, so nobody notes it.
+(.attr hair (.type descr head-hair) (.per obs) (.auto-percept) (.noted-within 40) (.state-flags-tar @excl))
+(.attr facial-hair (.type descr) (.per obs) (.auto-percept) (.noted-within 20) (.state-flags-tar @excl))
+(.attr eyes (.type descr eye) (.per obs) (.auto-percept) (.noted-within 8) (.state-flags-tar @excl))
+(.attr nose (.type descr) (.per obs) (.auto-percept) (.noted-within 8) (.state-flags-tar @excl))
 ; How he moves, set by the acts that move him (derive-gait) and seen only while one runs.
 (.attr gait (.per obs) (.auto-percept) (.seen-during WALK RUN SUPER-RUN) (.noted-within 60))
 ; A lame leg, 0 none .. 1 crippled: dealt at birth; a leg injury will raise it. It alone limps him.

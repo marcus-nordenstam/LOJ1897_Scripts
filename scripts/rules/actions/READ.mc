@@ -18,7 +18,7 @@
 
 
 (action {@self READ ?doc}:?READ
-  (motor eyes)
+  (motor eyes-motor)
   (tar @excl)
   (presentation
     (preroll 0.0) (in 0.4) (out 0.4))

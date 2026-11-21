@@ -132,19 +132,25 @@
                0.0 1.0)
         (clamp (sample-gaussian ?mean ?sigma) 0.0 1.0)))
 
-; One SINGULAR kind-typed trait (appearance, girth, height, hair, eyes). A child
-; takes its mother's, its father's, or a fresh draw, at even odds; a parentless
-; human always takes the draw. ?sampled is the caller's draw from that trait's
+; A parent's value of a trait: the attr itself, or the kind of ?value-kind its descriptor holds.
+(define-func parent-trait (?parent ?trait ?value-kind)
+  (cond (case (substantial ?value-kind) (descr-value (attr ?parent ?trait) ?value-kind))
+        (else (attr ?parent ?trait))))
+
+; One SINGULAR kind-typed trait (appearance, girth, height, hair colour, eye colour).
+; A child takes its mother's, its father's, or a fresh draw, at even odds; a parentless
+; human always takes the draw. ?value-kind names the kind a descriptor trait's parents
+; pass on (@nothing for a kind attr). ?sampled is the caller's draw from that trait's
 ; own distribution table - the tables differ per trait, so the draw cannot be
 ; made here.
-(define-func inherit-trait (?trait ?sampled ?mother ?father)
+(define-func inherit-trait (?trait ?value-kind ?sampled ?mother ?father)
   (tolerate (and (substantial ?mother) (substantial ?father))): ?has-parents
   (if ?has-parents
     (then
       (random-int 0 2): ?pick
       (switch ?pick
-        (on 0 (attr ?mother ?trait))
-        (on 1 (attr ?father ?trait))
+        (on 0 (parent-trait ?mother ?trait ?value-kind))
+        (on 1 (parent-trait ?father ?trait ?value-kind))
         (else ?sampled)))
     (else ?sampled)))
 
@@ -252,20 +258,22 @@
 ; the parents' own values.
 (define-func seed-singular-traits (?h ?mother ?father)
   (set-attr ?h appearance
-    (inherit-trait appearance (table-sample-weighted appearance_dist value weight)
+    (inherit-trait appearance @nothing (table-sample-weighted appearance_dist value weight)
                    ?mother ?father))
   (set-attr ?h girth
-    (inherit-trait girth (table-sample-weighted girth_dist value weight)
+    (inherit-trait girth @nothing (table-sample-weighted girth_dist value weight)
                    ?mother ?father))
   (set-attr ?h height
-    (inherit-trait height (table-sample-weighted height_dist value weight)
+    (inherit-trait height @nothing (table-sample-weighted height_dist value weight)
                    ?mother ?father))
-  (set-attr ?h hair-color
-    (inherit-trait hair-color (table-sample-weighted hair_color_dist value weight)
-                   ?mother ?father))
-  (set-attr ?h eye-color
-    (inherit-trait eye-color (table-sample-weighted eye_color_dist value weight)
-                   ?mother ?father)))
+  (set-attr ?h hair
+    (compose-descr [k head-hair]
+      (inherit-trait hair [k hair-color] (table-sample-weighted hair_color_dist value weight)
+                     ?mother ?father)))
+  (set-attr ?h eyes
+    (compose-descr [k eye]
+      (inherit-trait eyes [k eye-color] (table-sample-weighted eye_color_dist value weight)
+                     ?mother ?father))))
 
 ; THE genetic layer: everything a human inherits or is dealt at the moment it
 ; exists. The one call every creation path makes - founder and immigrant with

@@ -8,21 +8,21 @@
 ; safer). PURE .mc: no C++ generator, no C++ fixation op - the whole scan is
 ; role-casting over the predator's own acquaintance beliefs + belief-matching.
 ;
-; hair-color / eye-color are (auto-percept) attrs (attrs.mon), so ANYONE who
-; observes a person mirrors {?them hair-color X} / {?them eye-color Y} into their
-; OWN beliefs - the physical look is knowable non-telepathically, exactly like
-; the predator perceives it. No C++ attr backdoor.
+; hair / eyes are (auto-percept) descriptor attrs (attrs.mon), so ANYONE who
+; observes a person mirrors {?them hair [d head-hair ..]} / {?them eyes [d eye ..]}
+; into their OWN beliefs - the physical look is knowable non-telepathically, exactly
+; like the predator perceives it. No C++ attr backdoor.
 ;
 ; Two rules:
 ;   - seed-predation-profile: a latent predator (top lethal-disposition tail) with
-;     no victim-type yet copies the PERCEIVED look (hair-color + eye-color) of a
-;     random adult he knows into {@self hair-color-fixation ..} / {@self eye-color-fixation ..}
+;     no victim-type yet copies the PERCEIVED look (hair colour + eyes) of a
+;     random adult he knows into {@self hair-fixation ..} / {@self eye-fixation ..}
 ;     beliefs, so
 ;     victim-type consistency emerges ("blond, blue-eyed"). One-shot.
 ;   - predation: role-casts a victim from the predator's OWN non-kin acquaintance
-;     ties, HARD-filtered to his type via (overlapping-target {?victim hair-color}
-;     {@self hair-color-fixation}) (the non-@excl overlap op - the victim's hair colour
-;     is his hair fixation OR his eye colour his eye fixation), then weighted-samples by SOCIAL
+;     ties, HARD-filtered to his type via (overlapping-target {?victim hair}
+;     {@self hair-fixation}) (the non-@excl overlap op - the victim's hair includes
+;     his hair fixation OR his eyes his eye fixation), then weighted-samples by SOCIAL
 ;     INVISIBILITY in the score (low class / stained repute = safer). (when ...)
 ;     gates the disposition floor + rate. Mints the kill goal + arms stalk_target.
 ;
@@ -44,7 +44,7 @@
               {@self sadism ?sadism}
               {@self inhibition ?inhibition}
               {@self age-band [k young-adult|middle-aged|mature|elderly]}
-              {@self hair-color-fixation ?}:?fixation_bond
+              {@self hair-fixation ?}:?fixation_bond
 
     ; The victim: cast from the predator's OWN non-kin acquaintance ties (his
     ; acquaintance graph, role-cast - no world scan), HARD-filtered to his type (the
@@ -56,10 +56,10 @@
                   {@self spouse|fiancee|friend|lover|acquaintance|neighbour|enemy ?victim}
                   {?victim age-band [k young-adult|middle-aged|mature|elderly]}
                   (none {@self (kin-labels) ?victim})
-                  ; TYPE FLOOR (cacheable non-@excl overlap): the victim's hair is the
+                  ; TYPE FLOOR (cacheable non-@excl overlap): the victim's hair includes the
                   ; predator's hair fixation OR the victim's eyes his eye fixation.
-                  (or (overlapping-target {?victim hair-color} {@self hair-color-fixation})
-                      (overlapping-target {?victim eye-color} {@self eye-color-fixation}))
+                  (or (overlapping-target {?victim hair} {@self hair-fixation})
+                      (overlapping-target {?victim eyes} {@self eye-fixation}))
                   ; Invisibility score. Low class / stained repute = safer.
                   (select (score (+ 0.1
                                     (flip {?victim class-situation [k lower]} 1.0 0.0)

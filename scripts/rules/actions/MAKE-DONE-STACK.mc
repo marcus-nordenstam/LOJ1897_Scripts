@@ -14,7 +14,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self MAKE-DONE-STACK ?working-stack ?where}:?MAKE-DONE-STACK
-  (motor eyes)
+  (motor eyes-motor)
   (tar @excl)
   (duration 0)
   (presentation

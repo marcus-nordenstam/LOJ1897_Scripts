@@ -5,18 +5,18 @@
   (belief {@self psychopathy ?psychopathy}
               {@self sadism ?sadism}
               {@self age-band [k young-adult|middle-aged|mature|elderly]}
-              -{@self hair-color-fixation ?}
-    ; A random adult the predator KNOWS the look of (has both perceived colour
-    ; beliefs about), sampled by roulette - the victim-type prototype.
+              -{@self hair-fixation ?}
+    ; A random adult the predator KNOWS the look of (has perceived his hair and
+    ; eyes), sampled by roulette - the victim-type prototype.
     (role ?proto {?proto isa [k human], condition [k alive]}
                  {?proto age-band [k young-adult|middle-aged|mature|elderly]}
                  (!= ?proto @self)
-                 {?proto hair-color ?hair-color}
-                 {?proto eye-color ?eye-color}
+                 {?proto hair ?hair}
+                 {?proto eyes ?eyes}
                  (select (score 1) (policy roulette))
       ; Only the hard lethal-disposition tail ever seeds (same floor as the hunt).
       (when (>= (* 0.5 (+ ?psychopathy ?sadism)) 0.65))
       (effects
         ; Copy the perceived look as the type signature (effect, so (target ...) is fine).
-        (begin-belief {@self hair-color-fixation ?hair-color})
-        (begin-belief {@self eye-color-fixation ?eye-color})))))
+        (begin-belief {@self hair-fixation (compose-descr [k head-hair] (descr-value ?hair [k hair-color]))})
+        (begin-belief {@self eye-fixation ?eyes})))))

@@ -139,14 +139,6 @@
   (life-aim
     (.. legacy-aim wealth-aim piety-aim respectability-aim autonomy-aim power-aim belonging-aim))
 
-  ; A predator's stable victim-type FIXATION (serial_predation Phase 2): one
-  ; {@self <trait>-fixation <value>} belief per trait it names, so a fixation on
-  ; brown hair never matches brown eyes; together they are the victim-type
-  ; PROFILE ("blond, blue-eyed"). NOT @excl - a profile is several beliefs. Seeded
-  ; once per predator by copying the traits off a random "type prototype" person,
-  ; so victim-type consistency EMERGES (and the profile is guaranteed achievable).
-  (.. hair-color-fixation eye-color-fixation)
-
   ; (method / method_means RETIRED: choose_kill_method no longer mints a chosen-MO
   ; belief - it PROPOSES the killing task directly from kill_method_table each cycle,
   ; so the method is re-picked on the fly rather than latched into a belief.)
@@ -902,7 +894,7 @@
     (hair-length
       (.. cropped collar-length shoulder-length waist-length))
     (hair-style
-      (.. parted slicked-back tousled pinned-up braided curled))
+      (.. parted slicked-back tousled pinned-up braided curled trimmed bushy waxed))
     (nose-shape
       (.. aquiline snub broad-nosed bulbous crooked-nose))
     (gender

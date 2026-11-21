@@ -43,7 +43,7 @@
                     hsim-family-dishonored hsim-legacy-threatened hsim-class-resentful hsim-religious-zealot hsim-political-radical hsim-witness-to-suffering hsim-business-failing hsim-homeless
                     abandonment-act accomplice acquaintance aid-act appropriation-act betray-act brother child class-situation
                     coercion-act commitment-act daughter degrade-act economic-situation emotion expose-act father fiancee
-                    hair-color-fixation eye-color-fixation friend half-sibling harm-act health-situation help-act
+                    hair-fixation eye-fixation friend half-sibling harm-act health-situation help-act
                     hiding-spot home honour-act
                     husband job level love lover master misfortune-act mother nationality owns-building
                     parent pressure provision-act provisions-shop repudiation-act repute rivalrous-act sibling
@@ -51,7 +51,7 @@
             (.spatials grip bounds)
             (.attrs physical-motors game-role birth-date death-date death-cause age age-band age-span
                    chronotype
-                   gender appearance height girth hair-color eye-color hair facial-hair gait lameness
+                   gender appearance height girth hair facial-hair eyes nose gait lameness
                    handwriting hand-slant hand-weight
                    hand-letter-spacing hand-line-spacing hand-regularity attractiveness name
                    condition pregnant-when sexual-orient fatigue hunger adrenaline sleepiness appetite strain tedium social-hunger pain
@@ -99,9 +99,11 @@
     ; eyebrow and facial-hair sockets of a modular humanoid.
     (body-feature
       (hair
-        (facial-hair (.describes hair-color hair-style)
+        (facial-hair (.describes hair-color hair-style) (.noted-within hair-style 10)
           (.. full-beard moustache side-whiskers clean-shaven))
-        (head-hair (.describes hair-amount hair-color hair-length hair-style)))
+        (head-hair (.describes hair-amount hair-color hair-length hair-style)
+                   (.noted-within hair-amount 20) (.noted-within hair-color 20) (.coarse-within hair-color 40)
+                   (.noted-within hair-length 20) (.noted-within hair-style 10)))
       (.. eyebrows))
     ; Meals & food. The leaves double as the OCCASION vocabulary the
     ; evidence layer samples ("the wine, at supper") - a poisoning's
@@ -706,12 +708,12 @@
         (mouth (.motor)
           (.decorations (.attrs -variant -birth-date -name blemishes wounded-at))
           (.population (.cap 4096) (.non-occluder)))
-        (eyes (.motor))
+        (eyes-motor (.motor))
         (eyelid (.motor))
         (body (.motor))
         (face (.motor)
           (lower-face
-            (.. nose)))
+            (nose (.describes nose-shape))))
         (right-arm (.motor) (.side right))
         (left-arm (.motor) (.side left))
         (finger
@@ -722,7 +724,7 @@
           (ring-finger
             (left-ring-finger (.side left))
             (right-ring-finger (.side right))))
-        (eye
+        (eye (.describes eye-color)
           (.decorations (.attrs -variant -birth-date -name blemishes wounded-at))
           (.population (.cap 8704) (.non-occluder))
           (left-eye (.side left))
