@@ -54,13 +54,13 @@
 ; perception-native replacement for an explicit liveness mint. THE one truth of whether
 ; a person lives: (die) writes it, and the engine reads it by its special id.
 (.attr condition (.default alive) (.spec-attr condition) (.per obs) (.auto-percept))
-; Consciousness axis - human-npc only (props never carry it). Default awake; SLEEP's
+; Consciousness - human-npc only (props never carry it). Default awake; SLEEP's
 ; (init ..) writes asleep and its (cease ..) awake, a subdue blow writes unconscious.
 ; Anything but awake is OBLIVIOUS: the mind hears and feels but neither sees nor
 ; thinks. Mirrors like condition, so a witness who observes the body internalizes
 ; {them awareness asleep|unconscious}; @excl (concept-side) supersedes the prior value.
 (.attr awareness (.default awake) (.spec-attr awareness) (.per obs) (.auto-percept) (.belief-timeout 2 h))
-; Interment axis - human-npc only. Default unburied, so anyone who observes a
+; Interment - human-npc only. Default unburied, so anyone who observes a
 ; person holds {them internment unburied}; the burial rite mints buried
 ; belief-side, which @excl-supersedes the unburied percept in every witness.
 (.attr internment (.default unburied) (.per obs) (.auto-percept))
@@ -336,7 +336,7 @@
 (.attr swing-angle (.type float) (.range -180 180) (.default 90) (.imperceptible))
 ; A drawer's travel when fully open, as a fraction of its own depth.
 (.attr drawer-travel (.type float) (.range 0 1) (.default 0.8) (.imperceptible))
-; Structural integrity of a barrier (intact|broken) - distinct from the condition axis.
+; Structural integrity of a barrier (intact|broken) - distinct from its condition.
 (.attr integrity (.default intact) (.per obs) (.auto-percept) (.nav-gate))
 ; Era bounds - the building physically exists from era-min to era-max.
 (.attr era-min (.type date) (.imperceptible))

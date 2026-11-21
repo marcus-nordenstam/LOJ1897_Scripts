@@ -2,7 +2,7 @@
 ; Interests (PR-skill-life S3). NPCs pick up - and occasionally drop -
 ; interests over their lives, on top of the 0-3 hereditary interests the
 ; `interest` attr seeds at birth. All are {@self interest <domain>} beliefs
-; (the unified `domain` axis, S1), so an acquired interest is indistinguishable
+; (the unified `domain` value kind, S1), so an acquired interest is indistinguishable
 ; in form from a born one.
 ;
 ; S3 replaces the old chance-primary interest_acquired (which sampled a RANDOM
@@ -132,7 +132,7 @@
                (chance (* 0.0083 ?openness ?openness))))
 
     (effects
-      ; A brand-new interest sampled off the whole domain axis (leaf-only, so a
+      ; A brand-new interest sampled off the whole domain value kind (leaf-only, so a
       ; category node is never picked); idempotent per domain at commit.
       (random-subkind [k domain]): ?d
       (if (is-kind ?d)

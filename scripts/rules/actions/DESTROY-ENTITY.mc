@@ -5,9 +5,9 @@
 ;
 ; The realization comes FIRST: @self's own act is about to take the thing out of the
 ; world, so every ongoing belief he holds about it ends (a tense flip - "it WAS in my
-; hand" stands as history) and it goes onto the condition axis as consumed. Without
+; hand" stands as history) and its condition becomes consumed. Without
 ; that his beliefs outlive the thing, and a rule still gating on one reaches for a
-; referent the world no longer has. The @excl body-state axes are what the sweep
+; referent the world no longer has. The @excl body states are what the sweep
 ; keeps - see realize-destroyed.
 ; ----------------------------------------------------------------------------
 

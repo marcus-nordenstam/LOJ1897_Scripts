@@ -6,7 +6,7 @@
 
 ; The money curve tunables (were the C++ money_cost_util constants). money_utility_scale
 ; MUST match the engine k_utility_value_scale (utility_bands.h) - the felt cost lands on
-; the same 0-1000 value axis every other (affect)/(cost) adjustment does.
+; the same 0-1000 value scale every other (affect)/(cost) adjustment does.
 (define-macro money_reference_balance () 100.0)   ; a comfortable liquid balance
 (define-macro money_reserve_balance   () 15.0)    ; survival floor the cost diverges toward
 (define-macro money_utility_scale   () 10.0)    ; = k_utility_value_scale
