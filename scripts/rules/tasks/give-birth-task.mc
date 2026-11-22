@@ -1,9 +1,9 @@
 ; ----------------------------------------------------------------------------
-; give-birth ?father - a woman at term bears ?father's child, names it, and makes it and each of
-; her other living children known to each other: she delivers (GIVE-BIRTH), holds the child hers,
-; christens it (CHRISTEN) and holds its name, and her pregnancy is over. The introductions are a
-; decision made for her - one intent per other child (drivers/introductions-driver.mc), worth more
-; than anything she has going. The child is kept under the task's own key, so a restart reads it
+; give-birth ?father - a woman at term bears ?father's child, names it, and makes it known to its
+; father and to each of her other living children: she delivers (GIVE-BIRTH), holds the child hers
+; and ?father its father, christens it (CHRISTEN) and holds its name, and her pregnancy is over. The
+; introductions are a decision made for her - one intent for the father and one per other child
+; (drivers/introductions-driver.mc), worth more than anything she has going. The child is kept under the task's own key, so a restart reads it
 ; back instead of delivering a second. Proposed by deliver-driver (drivers/births-driver.mc).
 ; ----------------------------------------------------------------------------
 
@@ -22,7 +22,9 @@
     (stage
       (effects
         (bind (kin-label child ?child) ?bond)
-        (begin-belief {@self ?bond ?child})))
+        (begin-belief {@self ?bond ?child})
+        (bind (kin-label parent ?father) ?fathered)
+        (begin-belief {?child ?fathered ?father})))
 
     (stage
       (effects
@@ -37,4 +39,7 @@
           (if (and (neq ?sibling ?child) (unsubstantial (any {?sibling condition [k dead]})))
               (then (begin-intent {@self intent {@self introduce ?child ?sibling}}
                                   [/utility crisis 1000]))))
+        (if (unsubstantial (any {?father condition [k dead]}))
+            (then (begin-intent {@self intent {@self introduce ?child ?father}}
+                                [/utility crisis 1000])))
         (set-outcome ?give-birth /succ)))))

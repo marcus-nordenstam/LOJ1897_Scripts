@@ -28,6 +28,14 @@
         (case (and (substantial (ranked-father ?person)) (substantial ?name)) (name-part /first ?name))
         (else @nothing)))
 
+; The bond that names ?y as ?x's kin, as @self holds them: father or mother when he holds ?y ?x's
+; parent, son or daughter when he holds ?x ?y's parent, else brother or sister.
+(define-func kin-bond-of (?x ?y)
+  (kin-label (cond (case (substantial (any {?x parent|mother|father ?y})) parent)
+                   (case (substantial (any {?y parent|mother|father ?x})) child)
+                   (else sibling))
+             ?y))
+
 ; ?person is @self's kin: a tie of blood or marriage.
 (define-func kin-of (?person)
   (substantial (any {@self parent|mother|father|brother|sister|sibling|half-sibling|grandmother|grandfather|grandparent|grandchild|aunt|uncle|niece|nephew|cousin|mother-in-law|father-in-law|parent-in-law|sister-in-law|brother-in-law|sibling-in-law|daughter-in-law|son-in-law|child-in-law|stepmother|stepfather|stepchild|child|spouse|fiancee ?person})))

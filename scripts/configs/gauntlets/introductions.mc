@@ -1,9 +1,9 @@
 ; ----------------------------------------------------------------------------
 ; introductions - a mother at term with her infant child beside her, at home with her husband.
 ; She bears the child and christens it, and the birth makes it her intent to introduce the newborn
-; and her elder child to each other: said to both at once, each pointed out to the other, the elder
-; comes to hold the newborn as a brother or sister. The funcs are written once here and included by
-; introductions-jump.mc and introductions-real.mc.
+; to her elder child and to its father: said to both at once, each pointed out to the other, the
+; elder comes to hold the newborn as a brother or sister and the father as a son or daughter. The
+; funcs are written once here and included by introductions-jump.mc and introductions-real.mc.
 ; ----------------------------------------------------------------------------
 
 (include "movement.mc")
@@ -37,6 +37,7 @@
   (spatial (head (env-entities [k pub-building])) space /env): ?town
   (movement-nth-home ?town 0): ?home
   (make-human ?home [k lower] [k male]): ?father
+  (cast father ?father)
   (make-human ?home [k lower] [k female]): ?mother
   (cast mother ?mother)
   (introductions-make-child ?home ?mother ?father 1): ?elder
@@ -54,9 +55,11 @@
 (define-func introductions-validate ()
   (cast mother): ?mother
   (cast elder): ?elder
+  (cast father): ?father
   (expect (> (acts ?mother give-birth succ) 0) "mother: never gave birth")
   (expect (in-mind ?mother (= (count (every {@self child ?})) 2)) "mother: does not hold the newborn hers")
   (expect (in-mind ?mother (introductions-children-named)) "mother: does not know her newborn's name")
-  (expect (> (acts ?mother introduce succ) 0) "mother: never introduced the newborn")
+  (expect (> (acts ?mother introduce succ) 1) "mother: never introduced the newborn to both")
   (expect (in-mind ?elder (substantial (any {@self sibling ?})))
-          "elder: holds no brother or sister"))
+          "elder: holds no brother or sister")
+  (expect (in-mind ?father (= (count (every {@self child ?})) 2)) "father: does not hold the newborn his"))

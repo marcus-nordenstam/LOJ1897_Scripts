@@ -12,6 +12,9 @@
 (.attr death-date (.type date) (.state-flags-tar @excl) (.imperceptible))
 (.attr death-cause (.imperceptible))
 
+; The instant until which a man is salient to every look - seen out to his kind's salient range.
+(.attr salient-until (.type instant) (.imperceptible) (.salience))
+
 ; Provenance marker (diagnostics). 1 = this NPC was created WITHOUT parents - a
 ; founder, or an immigrant minted from a parent-less spec - so it legitimately
 ; holds NO {@self mother/father} belief. 0 = born in-sim with parents (kin
@@ -108,7 +111,7 @@
 ; feature's kind (things.mon). An ordinary nose is unassigned, so nobody notes it. Each is (seen-on) the
 ; part a look reads it off, so the outermost thing worn over that part that carries it is read in its
 ; place (a wig's hair), and one that covers it and carries none hides it (a hood).
-(.attr hair (.type descr head-hair) (.per obs) (.auto-percept) (.noted-within 40) (.state-flags-tar @excl) (.seen-on head))
+(.attr hair (.type descr head-hair) (.per obs) (.auto-percept) (.noted-within 30) (.state-flags-tar @excl) (.seen-on head))
 (.attr facial-hair (.type descr) (.per obs) (.auto-percept) (.noted-within 20) (.state-flags-tar @excl) (.seen-on lower-face))
 (.attr eyes (.type descr eye) (.per obs) (.auto-percept) (.noted-within 8) (.state-flags-tar @excl) (.seen-on face))
 (.attr nose (.type descr) (.per obs) (.auto-percept) (.noted-within 8) (.state-flags-tar @excl) (.seen-on lower-face))
