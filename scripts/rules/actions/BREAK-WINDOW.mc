@@ -6,6 +6,8 @@
 
 (action {@self BREAK-WINDOW ?win}:?BREAK-WINDOW
   (salient)
+  (salient-after 2 h)
+  (salient-around 100 1 h)
   (motor body-motor)
   (track-skill-level [k illicit])
   (tar [k window] @object) (duration (seconds 1 min))

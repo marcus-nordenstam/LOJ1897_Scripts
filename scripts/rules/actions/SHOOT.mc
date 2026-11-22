@@ -6,6 +6,8 @@
 
 (action {@self SHOOT ?foe}:?SHOOT
   (salient)
+  (salient-after 2 h)
+  (salient-around 100 1 h)
   (motor body-motor)
   (track-skill-level [k martial])
   (theme violent-to) (construed-act harm-act) (contradicts safety) (duration (seconds 1 min))

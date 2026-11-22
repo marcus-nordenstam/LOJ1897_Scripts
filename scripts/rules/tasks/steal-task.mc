@@ -12,6 +12,8 @@
 
 (task {@self steal ?kind}:?steal
   (salient)
+  (salient-after 2 h)
+  (salient-around 100 1 h)
   (belief-timeout 15 min)
   (obs)
   (track-skill-level [k illicit])
