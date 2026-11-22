@@ -58,10 +58,6 @@
 ; The lameness at which he limps.
 (define-macro limping_lameness () 0.3)
 
-(define-func band-min-age (?band)
-  (table-match age_bands band ?band min-age ?min-age)
-  ?min-age)
-
 ; How much hair a year older: full may begin to thin, thinning may go.
 (define-func thinned-hair (?amount)
   (cond (case (and (eq ?amount [k full-head]) (chance (balding_chance_per_year))) [k balding])
@@ -118,10 +114,10 @@
 (define-func age-looks (?h ?years)
   (rng-stream looks)
   (if (and (eq (attr ?h gender) [k male])
-           (>= ?years (band-min-age [k young-adult]))
+           (>= ?years (from-age [k young-adult]))
            (unsubstantial (attr ?h facial-hair)))
       (then (set-attr ?h facial-hair (grown-facial-hair ?h (table-sample-weighted facial_hair_dist value weight)))))
-  (if (>= ?years (band-min-age [k middle-aged]))
+  (if (>= ?years (from-age [k middle-aged]))
       (then (thin-hair ?h 1))))
 
 ; His manner of moving now, named for its cause: drink, then a lame leg, then age.
@@ -130,7 +126,7 @@
                     [k drunken-stagger])
               (case (>= (attr @self lameness) (limping_lameness))
                     [k limping])
-              (case (>= (attr @self age) (band-min-age [k elderly]))
+              (case (>= (attr @self age) (from-age [k elderly]))
                     [k shuffling])
               (else [k steady]))
         ?gait)

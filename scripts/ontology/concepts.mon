@@ -663,15 +663,18 @@
   ; Exact age (birth-date) is communicated only to friends-and-closer. The
   ; ladder is contiguous + ORDERED, deliberately NARROW under 30 and WIDE at
   ; 30+, so a "same / adjacent band" peer test stands in for the old numeric
-  ; age-diff windows (tight among the young, loose among adults). The band
-  ; BOUNDARIES are the single source of truth in C++ (age_band_for); keep this
-  ; list in lockstep with it.
-  ; Bands (ranges, in lockstep with age_band_index in hsim_belief_propagation.cc):
-  ;   infant 0-2  juvenile 3-9  adolescent 10-15  youth 16-17
-  ;   young-adult 18-29  middle-aged 30-49  mature 50-69  elderly 70+
+  ; age-diff windows (tight among the young, loose among adults). Each band's
+  ; (from-age ..) is where it starts, the one place the ladder's ages live.
   ; (`juvenile` not `child` - `child` is already the kinship bond kind.)
-  (age-band
-    (.. infant juvenile adolescent youth young-adult middle-aged mature elderly))
+  (age-band (.persistence one-way)
+    (infant (.from-age 0))
+    (juvenile (.from-age 3))
+    (adolescent (.from-age 10))
+    (youth (.from-age 16))
+    (young-adult (.from-age 18))
+    (middle-aged (.from-age 30))
+    (mature (.from-age 50))
+    (elderly (.from-age 70)))
   ; The proximity window: each person's own band PLUS its immediate neighbours
   ; (band +/- 1), so 2-3 values. Non-@excl. Proximity ("are we age peers")
   ; binds @self's single age-band and tests whether the candidate's age-span
@@ -895,33 +898,35 @@
         (.. white grey))
       (.. blue green red))
     ; A man's own colouring, each its own family, never the colour of a thing.
-    (hair-color
+    ; How each persists: (persistence ..) - a man's gender, eyes and nose never change, he grows only
+    ; taller, balder and older, and his hair colour and girth change seldom; the rest as they will.
+    (hair-color (.persistence rarely)
       (dark-haired (.coarse)
         (.. black-haired brown-haired auburn-haired))
       (fair-haired (.coarse)
         (.. blonde grey-haired white-haired))
       (.. red-haired))
-    (eye-color
+    (eye-color (.persistence fixed)
       (dark-eyed (.coarse)
         (.. brown-eyed))
       (light-eyed (.coarse)
         (.. grey-eyed))
       (.. blue-eyed green-eyed hazel-eyed))
-    (hair-amount
+    (hair-amount (.persistence one-way)
       (.. full-head balding bald))
     (hair-length
       (.. cropped collar-length shoulder-length waist-length))
     (hair-style
       (.. parted slicked-back tousled pinned-up braided curled trimmed bushy waxed))
-    (nose-shape
+    (nose-shape (.persistence fixed)
       (.. aquiline snub broad-nosed bulbous crooked-nose))
-    (gender
+    (gender (.persistence fixed)
       (.. male female))
     (appearance
       (.. ugly plain-looking beautiful))
-    (girth
+    (girth (.persistence rarely)
       (.. thin medium-girth fat))
-    (height
+    (height (.persistence one-way)
       (.. short medium-height tall))
     ; How a man moves, each manner named for its cause: limping is a lame leg (born so, or
     ; later a leg injury), shuffling age, drunken-stagger drink.
