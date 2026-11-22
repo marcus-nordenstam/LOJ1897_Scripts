@@ -640,8 +640,8 @@
 ; ?partner taking him up would join it.
 (define-func hailable (?partner)
   (bind (talk-of ?partner) ?theirs)
-  (and (not (attr-is ?partner awareness [k asleep]))
-       (not (attr-is ?partner awareness [k unconscious]))
+  (and (unsubstantial (any {?partner awareness [k asleep]}))
+       (unsubstantial (any {?partner awareness [k unconscious]}))
        (not (turned-down-by ?partner))
        (or (unsubstantial ?theirs) (seat-for ?theirs @self))
        (room-with ?partner)))
