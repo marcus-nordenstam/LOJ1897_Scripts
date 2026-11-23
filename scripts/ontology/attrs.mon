@@ -8,7 +8,7 @@
 ; NOTE: "isa" (kind attr) is auto-created on every population - no need to declare it.
 
 ; Lifecycle dates (used by historical sim; persist into interactive).
-(.attr birth-date (.type date) (.spec-attr date) (.per feel) (.talkable) (.told-to-police) (.describe-in age))
+(.attr birth-date (.type date) (.spec-attr date) (.per feel) (.talkable) (.told-to-police) (.describe-in age) (.persistence fixed year))
 (.attr death-date (.type date) (.state-flags-tar @excl) (.imperceptible))
 (.attr death-cause (.imperceptible))
 
