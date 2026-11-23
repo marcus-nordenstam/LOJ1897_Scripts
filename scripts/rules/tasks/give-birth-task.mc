@@ -15,7 +15,7 @@
       (effects
         (if (bb-any ?give-birth child)
             (then (bind (bb-read ?give-birth child) ?child))
-            (else (maintain-proposal {@self GIVE-BIRTH ?father}:?GIVE-BIRTH
+            (else (maintain-proposal {@self GIVE-BIRTH}:?GIVE-BIRTH
                     [/postlude (bind (bb-read ?GIVE-BIRTH created) ?child)
                                (bb-write ?give-birth child ?child)])))))
 
@@ -26,10 +26,12 @@
         (bind (kin-label parent ?father) ?fathered)
         (begin-belief {?child ?fathered ?father})))
 
+    ; Its father's surname when she knows his name, else hers.
     (stage
+      (bind (flip (substantial (name ?father)) (name ?father) (name @self)) ?family-name)
       (effects
         (if (unsubstantial (name ?child))
-            (then (maintain-proposal {@self CHRISTEN ?child ?father}:?CHRISTEN
+            (then (maintain-proposal {@self CHRISTEN ?child ?family-name}:?CHRISTEN
                     [/postlude (begin-belief {?child name (bb-read ?CHRISTEN name)})])))))
 
     (stage

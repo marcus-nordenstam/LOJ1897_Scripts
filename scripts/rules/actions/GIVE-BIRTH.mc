@@ -1,14 +1,13 @@
 ; ----------------------------------------------------------------------------
 ; give-birth (action) - the physical act of delivery: a woman carrying a
-; pregnancy bears the child of herself and ?father, in the room she is standing
-; in. The THIRD way a human comes into being, beside the founder pass and the
+; pregnancy bears the child of herself and the man her body is pregnant by, in
+; the room she is standing in. The THIRD way a human comes into being, beside the founder pass and the
 ; immigrant arrival, and the only one with a lineage - so it seeds the SAME
 ; genetic layer those do (human-traits.mc), with both parents supplied instead of
 ; neither. That is the whole difference between being born and being minted.
 ;
-; The target is the father because the proposing think already read him off her
-; pregnancy: the body does no deliberation, it bears the child it is told whose
-; it is.
+; The father is read off her body (pregnant-by), never handed in by her mind: a
+; body bears its child whoever she takes the father to be, or if she has no idea.
 ;
 ; PHYSICAL ONLY. A newborn gets a body, its parents' traits and the knowledge of
 ; who bore it. It gets no name - CHRISTEN gives it - and no nationality, class or
@@ -32,7 +31,8 @@
 (include "../../funcs/age.mc")
 (include "../../funcs/money.mc")
 
-(action {@self GIVE-BIRTH ?father}:?GIVE-BIRTH
+(action {@self GIVE-BIRTH}:?GIVE-BIRTH
+  (lint-waive action-target)
   (motor all)
   (xaction ?xgive-birth)
   (presentation
@@ -43,6 +43,7 @@
     ; there would be nowhere to put the child.
     (spatial @self space /env): ?room
     (check (substantial ?room))
+    (attr @self pregnant-by): ?father
     (table-sample-weighted gender_dist value weight): ?gender
     (create-entity [k human] ?room): ?baby
     (check (substantial ?baby))

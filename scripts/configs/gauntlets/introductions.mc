@@ -40,6 +40,10 @@
   (cast father ?father)
   (make-human ?home [k lower] [k female]): ?mother
   (cast mother ?mother)
+  (enter-mind ?mother)
+  (observe ?father): ?known-father
+  (begin-belief {?known-father name (attr ?father name)})
+  (exit-mind)
   (introductions-make-child ?home ?mother ?father 1): ?elder
   (cast elder ?elder)
   (introductions-at-term ?mother ?father)
