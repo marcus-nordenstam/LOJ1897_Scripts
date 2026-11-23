@@ -102,6 +102,8 @@
 (.attr age-span (.type kind age-band array 3) (.per obs) (.auto-percept))
 ; gender / appearance / height / girth are conceptual: kind-typed, value is an
 ; ontology term. @excl now lives on the concept in concepts.mon (rule 4b / 5).
+; Dealt by the engine at creation, never shared, the dead included; seen by others only, never said.
+(.attr face (.type int) (.range 1 2147483647) (.ext-per obs) (.auto-percept) (.noted-within 30) (.seen-on face) (.state-flags-tar @excl) (.face))
 (.attr gender (.per obs) (.auto-percept) (.noted-within 60))
 (.attr appearance (.per obs) (.auto-percept) (.noted-within 20) (.seen-on face))
 (.attr height (.per obs) (.auto-percept) (.noted-within 60))

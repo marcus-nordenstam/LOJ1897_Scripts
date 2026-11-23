@@ -16,12 +16,12 @@
     (being
       (.. robot cyborg)
       (animal
-        ; ANCHORS. A man is matched by his NAME: the man read of on an application and
-        ; the man at the counter are one the moment both are named the same. Only seeing
-        ; him perceives him - the name is the key that finds the pair. A man is told from others
-        ; within 30 m; from there to 60 m he is seen only while salient, and then as a figure the
-        ; witness cannot place; beyond 60 m he is not seen.
-        (human (.anchors name) (.recognized-within 30) (.salient-within 60)
+        ; ANCHORS. A man is matched by his FACE, else by his NAME: two men seen are one or two by
+        ; their faces, and the man read of on an application and the man at the counter are one
+        ; the moment both are named the same - a face cannot be said, so the reported man never
+        ; holds one. A man is told from others within 30 m; from there to 60 m he is seen only
+        ; while salient, and then as a figure the witness cannot place; beyond 60 m he is not seen.
+        (human (.anchors (.prefer face name)) (.recognized-within 30) (.salient-within 60)
           (.decorations
             (.states physical-mobility alertness satiety ease stimulation company wedding-day obligation todo frequent facing
                     know withhold avoid expect-answer expect-question meet threaten commission hired-by
@@ -51,7 +51,7 @@
             (.spatials grip bounds)
             (.attrs physical-motors game-role birth-date death-date death-cause salient-until age age-band age-span
                    chronotype
-                   gender appearance height girth hair facial-hair eyes nose gait lameness
+                   face gender appearance height girth hair facial-hair eyes nose gait lameness
                    handwriting hand-slant hand-weight
                    hand-letter-spacing hand-line-spacing hand-regularity attractiveness name
                    condition pregnant-when sexual-orient fatigue hunger adrenaline sleepiness appetite strain tedium social-hunger pain
