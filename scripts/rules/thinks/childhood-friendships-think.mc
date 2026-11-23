@@ -42,7 +42,7 @@
       ; Non-belief gate, not a @self role filter: the enthusiasm-scaled chance.
       ; High enthusiasm (the sociable Extraversion aspect) makes friends more readily;
       ; mean-1.0 multiplier - friendship volume is unchanged.
-      (when (chance (* 0.0125 (+ 0.5 ?enthusiasm))))
+      (when (latch-eval (chance (* 0.0125 (+ 0.5 ?enthusiasm)))))
 
       (effects
         ; befriend mints the mutual tie (friend, or acquaintance if either side is

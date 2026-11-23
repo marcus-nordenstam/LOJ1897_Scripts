@@ -28,5 +28,5 @@
             (when (and (!= ?innocent ?victim)
                        (!= ?innocent @self)
                        (>= ?narcissism 0.7)
-                       (chance 0.04)))
+                       (latch-eval (chance 0.04))))
             (effects (maintain-proposal {@self denounce ?innocent ?victim}))))))))

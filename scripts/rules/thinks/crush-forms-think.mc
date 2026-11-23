@@ -58,10 +58,10 @@
 
       ; The trait chance (openness x enthusiasm x compassion) is a non-belief filter,
       ; rolled once per NPC per month in (when) rather than as a role criterion.
-      (when (chance (* 0.30
-                       ?openness
-                       ?enthusiasm
-                       ?compassion)))
+      (when (latch-eval (chance (* 0.30
+                                   ?openness
+                                   ?enthusiasm
+                                   ?compassion))))
 
       (effects
         ; A crush is a strong directed pull: one fire crosses the `fancy` band courtship reads.

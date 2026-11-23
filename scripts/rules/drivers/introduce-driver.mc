@@ -18,7 +18,7 @@
          (select (score (near @self ?stranger)) (policy argmax unknown-last))
   
       ; Sociability gate: an extraverted NPC strikes up an introduction more readily.
-      (when (chance (* 0.5 (+ 0.4 ?enthusiasm))))
+      (when (latch-eval (chance (* 0.5 (+ 0.4 ?enthusiasm)))))
   
       ; Begun, not maintained: co-presence decides whether he says it, and once begun the line is
       ; said wherever the listener walks - the tell follows him, or fails if it cannot.

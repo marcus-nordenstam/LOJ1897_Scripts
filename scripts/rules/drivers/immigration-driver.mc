@@ -57,8 +57,8 @@
           ;; argument is strictly positive whenever it is rolled.
           (bind (population-pressure) ?pressure)
           (when (and (< ?pressure (homeostat_immigration_pressure))
-                     (chance (* (immigrant_admit_scale)
-                                (- (homeostat_immigration_pressure) ?pressure)))))
+                     (latch-eval (chance (* (immigrant_admit_scale)
+                                            (- (homeostat_immigration_pressure) ?pressure))))))
 
           (declare-utility duty)
 

@@ -24,10 +24,10 @@
   
       ; The fearful flight: timidity = high volatility + low sadism + high compassion, the
       ; mirror of fight_defence's combat resolve, so most victims lean one way or the other.
-      (when (chance (clamp (+ ?volatility
-                              (- 1.0 ?sadism)
-                              ?compassion)
-                           0.05 0.95)))
+      (when (latch-eval (chance (clamp (+ ?volatility
+                                          (- 1.0 ?sadism)
+                                          ?compassion)
+                                       0.05 0.95))))
   
       (declare-utility survival always-pick)
   

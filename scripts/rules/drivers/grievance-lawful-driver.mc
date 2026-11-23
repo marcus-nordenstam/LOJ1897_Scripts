@@ -25,8 +25,8 @@
       {@self pressure [k injustice] ?target}:?pressure
       -{@self report-crime ?target /succ /caused_by ?pressure}
       (when (or {@self report-crime ?target}
-                (chance (* (k-grievance-rate)
-                           (* 0.5 (grievance-drive ?pressure ?target ?prosocial-tilt))))))
+                (latch-eval (chance (* (k-grievance-rate)
+                                       (* 0.5 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self report-crime ?target /caused_by ?pressure})))))
 
@@ -39,8 +39,8 @@
       {@self pressure [k resource-scarcity] ?target}:?pressure
       -{@self report-crime ?target /succ /caused_by ?pressure}
       (when (or {@self report-crime ?target}
-                (chance (* (k-grievance-rate)
-                           (* 0.3 (grievance-drive ?pressure ?target ?prosocial-tilt))))))
+                (latch-eval (chance (* (k-grievance-rate)
+                                       (* 0.3 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self report-crime ?target /caused_by ?pressure})))))
 
@@ -56,8 +56,8 @@
       {@self pressure [k exposure-risk] ?target}:?pressure
       -{@self confess-letter ?target /succ /caused_by ?pressure}
       (when (or {@self confess-letter ?target}
-                (chance (* (k-grievance-rate)
-                           (* 0.2 (grievance-drive ?pressure ?target ?prosocial-tilt))))))
+                (latch-eval (chance (* (k-grievance-rate)
+                                       (* 0.2 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self confess-letter ?target /caused_by ?pressure})))))
 
@@ -70,7 +70,7 @@
       {@self pressure [k moral-violation] ?target}:?pressure
       -{@self confess-letter ?target /succ /caused_by ?pressure}
       (when (or {@self confess-letter ?target}
-                (chance (* (k-grievance-rate)
-                           (* 0.5 (grievance-drive ?pressure ?target ?prosocial-tilt))))))
+                (latch-eval (chance (* (k-grievance-rate)
+                                       (* 0.5 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self confess-letter ?target /caused_by ?pressure})))))

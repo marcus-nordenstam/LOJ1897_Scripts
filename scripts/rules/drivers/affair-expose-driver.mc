@@ -47,5 +47,5 @@
                                           {?cheater lover @self})}))))))
 
           (try
-            (when (chance (* 0.3 ?infidelity-disposition)))
+            (when (latch-eval (chance (* 0.3 ?infidelity-disposition))))
             (effects (maintain-proposal {@self CREATE-ENTITY [k denunciation-letter]}))))))))

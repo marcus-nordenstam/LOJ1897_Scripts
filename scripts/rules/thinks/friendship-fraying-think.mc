@@ -42,7 +42,7 @@
       ;; already have severed this pair from the other direction, so the live re-check
       ;; preserves the hold. (when) carries only the per-pair fray (chance) - /12 of the
       ;; annual 0.5 - a non-belief gate, so it never sits in the role.
-      (when (chance 0.04))
+      (when (latch-eval (chance 0.04)))
 
       (effects
         (end-belief {@self friend ?b})))))

@@ -25,7 +25,7 @@
              {@self friend|close-to ?b}
 
       ; ~annual cadence per soured tie; a non-belief gate, so it lives in (when).
-      (when (chance 0.0833))
+      (when (latch-eval (chance 0.0833)))
 
       (effects
         (end-belief {@self friend ?b})

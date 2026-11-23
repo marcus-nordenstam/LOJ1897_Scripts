@@ -62,10 +62,10 @@
       (when (and (latch-eval (chance (* (crime-scale) 0.025
                             (- 1.0 ?compassion)
                             ?narcissism)))
-                 (chance (+ (* 0.2 (+ (prob {@self dislike ?victim})
-                                      (prob {@self disdain ?victim})))
-                            (* 0.3 (+ (prob {@self detest  ?victim})
-                                      (prob {@self despise ?victim})))))))
+                 (latch-eval (chance (+ (* 0.2 (+ (prob {@self dislike ?victim})
+                                                  (prob {@self disdain ?victim})))
+                                        (* 0.3 (+ (prob {@self detest  ?victim})
+                                                  (prob {@self despise ?victim}))))))))
 
       (declare-utility want)
 

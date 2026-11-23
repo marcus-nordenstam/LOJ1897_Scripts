@@ -56,15 +56,15 @@
 
       ; The actor's impulse (dispositional base + displaced anger) and the victim-
       ; stance gate are both non-belief (chance) tests, so they live in (when).
-      (when (and (chance (+ (* (crime-scale) 0.06
-                               (- 1.0 ?politeness)
-                               ?narcissism)
-                            (* (crime-scale) 0.08 ?emo_load)))
-                 (chance (+ 0.10
-                            (* 0.15 (+ (prob {@self dislike ?victim})
-                                       (prob {@self disdain ?victim})))
-                            (* 0.30 (+ (prob {@self detest  ?victim})
-                                       (prob {@self despise ?victim})))))))
+      (when (and (latch-eval (chance (+ (* (crime-scale) 0.06
+                                           (- 1.0 ?politeness)
+                                           ?narcissism)
+                                        (* (crime-scale) 0.08 ?emo_load))))
+                 (latch-eval (chance (+ 0.10
+                                        (* 0.15 (+ (prob {@self dislike ?victim})
+                                                   (prob {@self disdain ?victim})))
+                                        (* 0.30 (+ (prob {@self detest  ?victim})
+                                                   (prob {@self despise ?victim}))))))))
 
       ; The mockable material, read per victim; a read he has no answer to is @unknown.
       ; Each capture holds the whole belief.
