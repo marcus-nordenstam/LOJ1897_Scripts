@@ -24,6 +24,7 @@
       (try
         (belief {@self fiancee ?partner} -{@self spouse ?}
                     (within-place @self ?venue)
+                    (spatial ?partner co-located @self)
                     -{@self SAY ? ?partner /succ /caused_by ?wed}
           (when (hours (- ?start (attend-prep-lead)) ?end))
           (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self spouse ?partner}) ?partner}}))))
