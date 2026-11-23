@@ -1,8 +1,8 @@
 ; ----------------------------------------------------------------------------
 ; hire-applicant ?applicant ?job - a man is standing at the counter to take up ?job, the
 ; seat he was offered: he told the officer his name and his errand. If he is one of the
-; men she has heard of only on paper, the two objects are reconciled first, so the promise she
-; wrote lands on the man in front of her. Then the seat decides:
+; men she has heard of only on paper, his name made the two one the moment he gave it, so the
+; promise she wrote is held of the man in front of her. Then the seat decides:
 ;   vacant -> HIRE him onto its line; the signing done, tell him it is his and conclude
 ;   held   -> tell him who holds it and conclude
 ; The seat carries everything the word needs: its kind, its org and its line.
@@ -25,16 +25,6 @@
   (aux [k job])
   (role ?org {@self duty-to ?org recruit-staff}
     (and
-      ; THE PAPER MAN AND THE MAN: the officer heard of him off a form - a name, realis and
-      ; unperceived. The man at the counter carries the same name; reconcile them, so what was
-      ; promised to the one on paper is now held of the one in the room.
-      (try
-        (role ?applicant {?applicant name ?pname}
-          (role ?paper [k human] {?paper name ?pname}
-                                 (is-reconcilable ?paper)
-                                 (!= ?paper ?applicant)
-            (effects (reconcile ?paper ?applicant)))))
-
       ; SIGN HIM ON: his seat is nobody's yet. HIRE writes a man standing in front of the
       ; book, so his reach is this rung's to assert.
       (try

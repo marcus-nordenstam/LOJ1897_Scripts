@@ -784,6 +784,10 @@
 (.state tenant (.tar [k human|org] @object @excl))
 (.state threaten-act (.tar [k threaten-act] @object))
 (.state unease (.tar [k talk] @object) (.motivation))
+; aka <man> - the subject, a man @self holds no face for, is <man>, as sure as the evidence makes it: two
+; objects kept and believed one man, never made one (identity plan R17). Minted and ended by the aka
+; thinks (thinks/aka-*-think.mc).
+(.state aka (.tar [k human] @object))
 ; wonder <fact> - @self wants to know the fact clause <fact> ({?home supper-hour ?}): the motive of
 ; finding it out (drivers/want-to-know-driver.mc).
 (.state wonder (.tar @pattern) (.self-known) (.motivation))
