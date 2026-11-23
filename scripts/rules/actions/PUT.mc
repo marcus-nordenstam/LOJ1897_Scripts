@@ -12,7 +12,6 @@
 ; the thing is put down on a table or on the floor of a room, never vaguely in it.
 ; ----------------------------------------------------------------------------
 
-
 (action {@self PUT ?item ?spot}:?PUT
   (lod unpresented)
   (motor body-motor)

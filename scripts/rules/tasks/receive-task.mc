@@ -16,7 +16,7 @@
       (effects (maintain-proposal {@self go-to ?giver})))
     (try
       (when (spatial @self can-reach ?giver))
-      (effects (bb-public-maintain ?giver receiving @self)))
+      (effects (bb-public-maintain ?giver receiving @self (give_post_ttl_seconds))))
     (try
       (when (and (spatial @self can-reach ?giver)
                  (not (bb-public-any @self take))))

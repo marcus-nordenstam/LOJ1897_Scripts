@@ -15,7 +15,7 @@
   (aux [k human] @object)
   (and
     (try
-      (effects (bb-public-maintain ?recipient receive-from @self)))
+      (effects (bb-public-maintain ?recipient receive-from @self (give_post_ttl_seconds))))
     (try
       (when (and (!= (spatial ?thing held-by) @self)
                  (!= (spatial ?thing held-by) ?recipient)))

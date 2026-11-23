@@ -32,7 +32,7 @@
     (role ?home {@self home ?home}
       (when (bb-public-none ?home cook))
       (effects
-        (bb-public-maintain ?home cook @self (cook_marker_ttl_cycles))
+        (bb-public-maintain ?home cook @self (cook_marker_ttl_seconds))
         (begin-belief {@self household-cook ?home})))))
 
 (think claim-cook-woman
@@ -44,7 +44,7 @@
       (role -?mother [k human] {@self mother ?mother} {?mother home ?home})
       (when (bb-public-none ?home cook))
       (effects
-        (bb-public-maintain ?home cook @self (cook_marker_ttl_cycles))
+        (bb-public-maintain ?home cook @self (cook_marker_ttl_seconds))
         (begin-belief {@self household-cook ?home})))))
 
 (think claim-cook-man
@@ -57,9 +57,9 @@
       (role -?daughter [k human] {@self child ?daughter} {?daughter gender [k female]} {?daughter home ?home})
       (when (bb-public-none ?home cook))
       (effects
-        (bb-public-maintain ?home cook @self (cook_marker_ttl_cycles))
+        (bb-public-maintain ?home cook @self (cook_marker_ttl_seconds))
         (begin-belief {@self household-cook ?home})))))
 
 (think renew-cook
   (role ?home {@self household-cook ?home}
-    (effects (bb-public-maintain ?home cook @self (cook_marker_ttl_cycles)))))
+    (effects (bb-public-maintain ?home cook @self (cook_marker_ttl_seconds)))))

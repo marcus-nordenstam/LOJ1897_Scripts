@@ -82,21 +82,6 @@
 
 ; The practice-marker window (days) the strive outlet stamps; read by skill atrophy.
 (define-macro skill_practice_window_days () 548)
-; find-building's `surveyed` private-bb marker lifetime, in hsim cycles (= months).
-; Long enough for one coverage sweep to complete without re-surveying; short enough
-; that a searcher's markers self-reclaim within a year of the search ending.
-(define-macro survey_marker_ttl_cycles () 12)
-
-; buy-home's public-bb `claimed` marker lifetime, in hsim cycles (= months). A buyer
-; posts it on the dwelling he commits to (choose_home) so a rival seeker in the same
-; window defers. choose_home cont-fires and RE-POSTS the claim every cycle the buyer
-; stays committed, so the ttl only bounds how fast an ABANDONED claim self-clears once
-; he stops (bought the dwelling and destroyed its listing, or lost the motor). 3 cycles
-; comfortably bridges the one-cycle gap from selection to buy_home_act destroying the
-; listing, and frees an abandoned claim within a season so a rival is not blocked for
-; the rest of the march buying window.
-(define-macro claim_marker_ttl_cycles () 3)
-
 ; Covert-letter channel model (route-covert-letter's authored knobs; composed
 ; by send-covert-letter in affair_macros.mc). Channel weights are relative -
 ; the courier needs the sender's own staff, poste-restante needs standing, so
@@ -205,10 +190,12 @@
 (define-macro near_building_m          () 20.0)
 (define-macro near_space_m             () 6.0)
 
-; The household cook's public-bb claim lifetime, in hsim cycles (= months). The
-; sitting cook RE-POSTS it every cycle (renew-cook), so the ttl only bounds how
-; fast a DEAD or emigrated cook's household re-elects.
-(define-macro cook_marker_ttl_cycles () 3)
+; The household cook's public-bb claim lifetime, in sim seconds: how long a posted claim
+; keeps the rest of the household from claiming the kitchen.
+(define-macro cook_marker_ttl_seconds () 3600)
+
+; How long a give's `receive-from` and a receive's `receiving` stand on the other's public bb.
+(define-macro give_post_ttl_seconds () 300)
 
 ; What taking up a hail is worth, in-band: from a stranger, an acquaintance, or someone close.
 (define-macro k-hail-stranger-value     () 300.0)

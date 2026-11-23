@@ -1,6 +1,6 @@
 ; A whiffing attacker is easier to slip: a clean miss posts `whiffed` on the
 ; attacker (publicly observable), read by the flee roll as a recent-clumsiness bonus.
-(define-macro whiff_ttl_cycles () 3)
+(define-macro whiff_ttl_seconds () 3600)
 
 ; A sustained kill-assault finally tells: a LANDED-but-non-fatal kill blow succumbs
 ; with this per-blow probability (the bleed-out analogue the dead bleed columns modelled).
