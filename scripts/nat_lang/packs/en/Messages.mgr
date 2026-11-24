@@ -162,7 +162,7 @@ $form(FORM)
 :: realize-only their-words
 .
 
-; A ghost read in a document: the document the question is about.
+; A man reported in a document: the document the question is about.
 "I have read $doc(NP) ++."
 [ doc $doc(NP) ]
 :: realize-only

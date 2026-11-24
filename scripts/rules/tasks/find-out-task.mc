@@ -1,8 +1,8 @@
 ; ----------------------------------------------------------------------------
 ; find-out ?fact - @self learns what he wonders, ?fact - a fact clause ({?home supper-hour ?}), or
-; which one a ghost is - by whatever means he has. Asking: a man here (co-located) he takes to be
+; which one a reported man is - by whatever means he has. Asking: a man here (co-located) he takes to be
 ; able to tell him (could-know: the fact is about him, or he fits its author as the rulebook
-; describes him, or he spoke of the ghost) and does not take not to know it
+; describes him, or he reported the man) and does not take not to know it
 ; is hailed; nobody is sought out to be asked. Once they talk he asks him (tasks/inquire-task.mc),
 ; the question his own next step, so nothing of his own outbids it. A man who turns the hail down
 ; is hailed again only once he is in no talk (hailable), and "I don't know" rules him out;

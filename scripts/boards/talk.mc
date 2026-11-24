@@ -6,7 +6,7 @@
 ; on its message (the reply-to rider). The man a line was said to writes on its record what he
 ; makes of it, and nobody else reads that: reply, owed from the moment he hears a line whose kind
 ; asks for one until he has replied, and waits-on, the then, there, he, she or it its talk has not
-; said yet, or ghost for a man he must first ask which one he is. A record with either set is live: it is
+; said yet, or identity for a man he must first ask which one he is. A record with either set is live: it is
 ; never the one dropped when the log is full. bbk-hail, on a talk's public board, is a hail made in that talk, keyed by the man
 ; hailed: its hailer, the opening he hailed with, and its state - hailed from the instant the hailer's
 ; opening is said, taken or turned-down once the man hailed has answered - until the hailer's hail is

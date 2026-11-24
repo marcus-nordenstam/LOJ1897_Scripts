@@ -765,9 +765,9 @@
   ?last)
 
 ; (inquiry-of ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: a fact clause
-; is searched, (any ?fact) - the rest of a ghost's name, {G name >[n Tom]}, asks for the name alone,
-; "Tom who?"; a ghost is asked after itself, which one it is, (which ?fact @self).
-; When it is about a ghost ?who named to @self in an earlier talk, the question carries the context
+; is searched, (any ?fact) - the rest of a reported man's name, {G name >[n Tom]}, asks for the name
+; alone, "Tom who?"; a reported man is asked after himself, which one he is, (which ?fact @self).
+; When it is about a man ?who reported to @self in an earlier talk, the question carries the context
 ; that tells him which one @self means: the line he said it in, "You told me Tom is ailing. Tom who?",
 ; or the document he wrote it in, "In your letter you wrote that Tom is ailing. Tom who?". A line said
 ; in the talk they are in now needs no quoting: the talk itself says which one.
@@ -814,17 +814,19 @@
         ?line)
   (flip (and (is-belief ?line) (said-in-our-talk ?line ?who)) ?line @fail))
 
-; (found-out ?fact) - @self knows what he wondered, ?fact: a fact clause he holds, or a ghost he no
-; longer wonders about - it is identified.
+; (found-out ?fact) - @self knows what he wondered, ?fact: a fact clause he holds, or a man he no
+; longer wonders about - he is identified.
 (define-func found-out (?fact)
   (cond (case (is-object ?fact) (none {@self wonder ?fact}))
         (else (substantial (any ?fact)))))
 
-; (askable ?who ?fact) - @self may ask ?who for the fact clause ?fact: he could know it, @self does
-; not take him not to know it, and he has not refused to tell @self it.
+; (askable ?who ?fact) - @self may ask ?who for the fact clause ?fact, or which man ?fact is: he could
+; know it, @self does not take him not to know it - of a man, anything but his name - and he has not
+; refused to tell @self it.
 (define-func askable (?who ?fact)
   (and (could-know ?who ?fact)
-       (not (and (is-clause ?fact) (takes-not-to-know ?who (clausify ?fact /strip-interval))))
+       (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact /strip-interval))))
+       (not (and (is-object ?fact) (knows /not ?who {?fact !name ?})))
        (none {?who withhold ?fact @self})))
 
 ; (nobody-to-ask ?fact) - no man here could tell @self ?fact: none he is with is askable for it and
@@ -851,16 +853,6 @@
 ; interval - and each person, with the line it rests on: (knows ?who ?fact) answers as (prob ..)
 ; does, (knows /not ..) whether he is taken NOT to know it, (knows .. /why) the line. A line marks
 ; every fact it carries, for its speaker and for everyone who heard it.
-
-; (takes-to-know ?who ?fact) - @self takes ?who to know the fact clause ?fact.
-(define-func takes-to-know (?who ?fact)
-  (bind (knows ?who ?fact) ?held)
-  (and (neq ?held @unknown) (neq ?held @false)))
-
-; (takes-not-to-know ?who ?fact) - @self takes ?who NOT to know the fact clause ?fact: he said so.
-(define-func takes-not-to-know (?who ?fact)
-  (bind (knows /not ?who ?fact) ?held)
-  (and (neq ?held @unknown) (neq ?held @false)))
 
 ; (mark-fact-told ?fact ?hearer ?SAY) - ?hearer, a person other than @self, knows ?fact by the line ?SAY.
 (define-func mark-fact-told (?fact ?hearer ?SAY)
@@ -925,7 +917,7 @@
   (and (speakable ?belief)
        (not (involved-in ?friend ?belief))
        (disclosable-to ?belief ?friend)
-       (not (takes-to-know ?friend (clausify ?belief /strip-interval)))))
+       (not (knows ?friend (clausify ?belief /strip-interval)))))
 
 ; (worthy-for ?belief ?audience) - @self may tell ?belief to someone in ?audience: the man himself,
 ; or any other participant of the talk ?audience.
@@ -1018,7 +1010,8 @@
 ; said in (bbk-line, boards/talk.mc), written by him as he hears it (note-reply-state, run by the
 ; hear func) and tended at the head of each of his deliberations (tend-replies, the engine's /tend):
 ; reply says he owes it one; waits-on says what it waits on - a then, there, he, she or it its talk
-; leaves unsaid, or, for a statement he owes a reply, a man he must first ask which one he is. He
+; leaves unsaid, or, for a statement he owes a reply, a man he must first ask which one he is,
+; identity. He
 ; wonders what was meant by the first such, which has him ask back (tasks/find-out-task.mc); once
 ; nothing is left unsaid the line is heard again for what waited in it. He replies to a line owed a
 ; reply that waits on nothing (drivers/respond-driver.mc), the oldest first. Presented, every owed
@@ -1047,13 +1040,13 @@
            (and (has-facet ?kind answer-owed-in-talk) (presented-lod) (in-one-talk @self ?speaker)))))
 
 ; (line-wait ?line ?owed) - what the line ?line said to @self waits on: the first then, there, he,
-; she or it its talk leaves unsaid; else ghost, when he owes it a reply (?owed) and it is a
-; statement about a man he must first ask which one he is (awaited-ghost) - that man is his own
+; she or it its talk leaves unsaid; else identity, when he owes it a reply (?owed) and it is a
+; statement about a man he must first ask which one he is (awaited-identity) - that man is his own
 ; notion and no board holds him; else @nothing.
 (define-func line-wait (?line ?owed)
   (bind (tolerate (unresolved-in ?line)) ?references)
   (cond (case (and (is-list ?references) (not (empty ?references))) (head ?references))
-        (case (and ?owed (eq (line-kind ?line) statement) (is-object (awaited-ghost ?line))) ghost)
+        (case (and ?owed (eq (line-kind ?line) statement) (is-object (awaited-identity ?line))) identity)
         (else @nothing)))
 
 ; (note-reply-state ?SAY) - the line ?SAY just said to @self gets, on its record in the talk it was
@@ -1066,17 +1059,27 @@
   (if (substantial ?talk)
       (then
         (bind (and (holds-part @self ?talk) (eq (tolerate (owed-reply ?SAY)) @true)) ?owed)
+        (wonder-told-identities ?SAY)
         (bind (line-wait ?SAY ?owed) ?wait)
         (if ?owed
             (then (bb-public-write-rec ?talk bbk-line ?SAY (/reply owed))))
         (if (substantial ?wait)
             (then (bb-public-write-rec ?talk bbk-line ?SAY (/waits-on ?wait))))
-        (bind (and (substantial ?wait) (neq ?wait ghost)) ?waits)))
+        (bind (and (substantial ?wait) (neq ?wait identity)) ?waits)))
   ?waits)
 
-; (awaited-ghost ?line) - the man the statement ?line told @self about whom he wonders which of
+; (wonder-told-identities ?line) - the men the statement ?line said to @self tells him of, known only
+; from lines, wonder him who they are as he hears it, so the line can wait on his asking.
+(define-func wonder-told-identities (?line)
+  (bind (told-fact ?line) ?fact)
+  (if (is-belief ?fact)
+      (then
+        (wonder-identity ?fact.subject)
+        (wonder-identity ?fact.target))))
+
+; (awaited-identity ?line) - the man the statement ?line told @self about whom he wonders which of
 ; several he is, and could ask its speaker: "Tom is ailing" waits on "Which Tom?"; @nothing for none.
-(define-func awaited-ghost (?line)
+(define-func awaited-identity (?line)
   (bind (told-fact ?line) ?fact)
   (cond (case (not (is-belief ?fact)) @nothing)
         (case (wondered-who ?fact.subject ?line.subject) ?fact.subject)
@@ -1128,7 +1131,7 @@
 (define-func settle-heard-line (?talk ?line ?was)
   (bind (eq (bb-public-read-rec ?talk bbk-line ?line reply) owed) ?owed)
   (bind (line-wait ?line ?owed) ?wait)
-  (if (and (substantial ?was) (neq ?was ghost) (or (unsubstantial ?wait) (eq ?wait ghost)))
+  (if (and (substantial ?was) (neq ?was identity) (or (unsubstantial ?wait) (eq ?wait identity)))
       (then
         (rehear-line ?line)
         (bind (line-wait ?line ?owed) ?wait)))
@@ -1188,9 +1191,9 @@
           (if (eq ?line.auxiliary @self)
               (then
                 (bind (bb-public-read-rec ?talk bbk-line ?line waits-on) ?reference)
-                (if (and (substantial ?reference) (neq ?reference ghost)
+                (if (and (substantial ?reference) (neq ?reference identity)
                          (none {@self wonder {?speaker means ? ?}}))
-                    (then (wonder-meaning ?speaker ?reference)))))))))
+                    (then (begin-belief {@self wonder {?speaker means ?reference ?}})))))))))
 
 ; (reply-to ?line ?speaker) - the response @self gives ?speaker's heard line ?line, or @nothing.
 (define-func reply-to (?line ?speaker)

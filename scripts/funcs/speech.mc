@@ -90,11 +90,12 @@
   ?answered)
 
 ; (adopt-not-knowing ?speaker ?SAY) - ?speaker answered "I don't know" (?SAY) to a question @self
-; inquired of him: the hearer takes him not to know what it asked.
+; inquired of him: the hearer takes him not to know what it asked - of which man one is, anything of
+; him but his name.
 (define-func adopt-not-knowing (?speaker ?SAY)
   (bind (asked-clause ?speaker) ?asked)
-  (if (is-clause ?asked)
-      (then (set-knows /not ?speaker (clausify ?asked /strip-interval) ?SAY))))
+  (cond (case (is-clause ?asked) (set-knows /not ?speaker (clausify ?asked /strip-interval) ?SAY))
+        (case (is-object ?asked) (set-knows /not ?speaker {?asked !name ?} ?SAY))))
 
 ; (adopt-withholding ?speaker ?SAY) - ?speaker answered "none of your business" (?SAY) to a
 ; question @self inquired of him: the hearer takes him to withhold what it asked from @self.
@@ -103,13 +104,13 @@
   (if (is-clause ?asked)
       (then (absorb-heard-fact (begin-belief {?speaker withhold ?asked @self}) ?SAY))))
 
-; (identity-asked ?speaker ?msg) - the ghost @self asked ?speaker which one it is, or the rest of
-; whose name he asked, when his reply ?msg answers that question; @nothing otherwise.
+; (identity-asked ?speaker ?msg) - the man @self asked ?speaker which one he is, or the rest of whose
+; name he asked, when his reply ?msg answers that question; @nothing otherwise.
 (define-func identity-asked (?speaker ?msg)
-  (bind @nothing ?ghost)
+  (bind @nothing ?asked)
   (if (matches ?msg (msg /reply ?..))
-      (then (bind (whom-asked (asked-clause ?speaker)) ?ghost)))
-  ?ghost)
+      (then (bind (whom-asked (asked-clause ?speaker)) ?asked)))
+  ?asked)
 
 ; The engine's hear hook: what the line says is adopted (adopt-heard-content), and a line said to
 ; @self gets what he makes of it on its record (note-reply-state, funcs/talk.mc). A line that waits on what its
@@ -143,13 +144,13 @@
           (then (record-heard ?SAY (shared-talk ?speaker))))
       @nothing)
     (else
-      ; The answer to "which one?" or "Tom who?" tells the ghost asked about apart - it is read as
+      ; The answer to "which one?" or "Tom who?" tells the man asked about apart - it is read as
       ; facts about him, never as a claim of its own: a name answered lands on him, not on whoever
       ; else holds it. @fail binds through: an undecodable message is no facts,
       ; not an abort.
-      (bind (identity-asked ?speaker ?msg) ?ghost)
-      (if (is-object ?ghost)
-          (then (tolerate (adopt-identity ?SAY ?ghost (shared-talk ?speaker))): ?out)
+      (bind (identity-asked ?speaker ?msg) ?asked)
+      (if (is-object ?asked)
+          (then (tolerate (answer-identity ?SAY ?asked (shared-talk ?speaker))): ?out)
           (else (tolerate (adopt-msg ?SAY (shared-talk ?speaker))): ?out))
       (if (is-list ?out)
         (then (for-each ?fact ?out (absorb-heard-fact ?fact ?SAY)))
