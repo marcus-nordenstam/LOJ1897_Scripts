@@ -30,30 +30,6 @@
 ;                (util 70) - the venue kitchen is abstract (no prop consumed).
 ; ----------------------------------------------------------------------------
 
-; ------------------------------------------------------- the mealtime yield
-
-; idle-at-home-driver - the at-home nothing-to-do slot, a DWELL in blocks, one per canonical meal
-; window, each aimed at its ABSOLUTE boundary hour. Intra-day eligibility is only sampled at
-; act completions, so an uncapped multi-hour idle would leap clean over a meal window; ending
-; each block at the next meal boundary gives the meal drivers their deliberation instant (a
-; household's own +-1h mealtime shift just moves who wins the boundary). Each (hours ..) rung
-; ends its bout at its boundary, so a resumed dwell never carries a stale ?until across
-; windows; post-supper the block runs to midnight and the sleep aspect takes over long before.
-(driver idle-at-home-driver
-  (role ?home {@self home ?home}
-              (spatial @self unit ?home)
-    (declare-utility idle fallback)
-    (stable-or
-      (try
-        (when (hours 0 12))
-        (effects (maintain-proposal {@self DWELL ?home 12})))
-      (try
-        (when (hours 12 18))
-        (effects (maintain-proposal {@self DWELL ?home 18})))
-      (try
-        (when (hours 18 0))
-        (effects (maintain-proposal {@self DWELL ?home 24}))))))
-
 ; ============================ the unified eat aspect ==========================
 ; Every routine meal is ONE task {@self eat [k <meal>] <place>}: a desire proposes it in its
 ; window, and the task walks to the <place> and eats there. The ended act-belief IS the meal

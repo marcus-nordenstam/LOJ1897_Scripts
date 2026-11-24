@@ -17,7 +17,8 @@
   level "Theatres/demo_tech_level_v2.grs"
   startup c12-startup)
 
-; The households are primed - everyone under a roof knows the others and that they live there - and
+; The households are primed - everyone under a roof knows the others, that they live there and its
+; meal hours, so no hail is sought to set or ask them - and
 ; everything that would take the cast out of the house, busy them elsewhere or open a talk beside the
 ; one judged (getting acquainted) is inhibited: what is judged is the courtship.
 (define-list gauntlet validate c12-validate deadline 3
@@ -53,6 +54,12 @@
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
+  (talk-knows-mealtimes ?suitor ?home)
+  (talk-knows-mealtimes ?beloved ?home)
+  (talk-knows-mealtimes ?lodger ?home)
+  (talk-knows-mealtimes ?suitor-u ?far-home)
+  (talk-knows-mealtimes ?beloved-u ?far-home)
+  (talk-knows-mealtimes ?lodger-u ?far-home)
   (c12-court ?suitor ?beloved)
   (c12-court ?suitor-u ?beloved-u))
 

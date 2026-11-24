@@ -17,19 +17,23 @@
   level "Theatres/demo_tech_level_v2.grs"
   startup c11-startup)
 
-; The household is primed - everyone under the roof knows the others and that they live there - and
+; The household is primed - everyone under the roof knows the others, that they live there and its
+; meal hours, so no hail is sought to set or ask them - and
 ; everything that would take the cast out of the house, busy them elsewhere or open a talk beside the
 ; one judged (getting acquainted) is inhibited: what is judged is the talk.
 (define-list gauntlet validate c11-validate deadline 3
   inhibit want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-gathering-driver plan-impromptu-supper-driver
-          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver)
+          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver
+          introduce-driver)
 
 ; (c11-lodgers ?home ?lodger ?cook) - the two under ?home's roof know each other and have seen the
 ; day's weather; he counts her a friend.
 (define-func c11-lodgers (?home ?lodger ?cook)
   (talk-household ?home)
+  (talk-knows-mealtimes ?lodger ?home)
+  (talk-knows-mealtimes ?cook ?home)
   (spatial ?home town /env): ?town
   (talk-see-weather ?lodger ?town)
   (talk-see-weather ?cook ?town)
