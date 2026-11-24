@@ -28,6 +28,18 @@
                     -{@self SAY ? ?partner /succ /caused_by ?wed}
           (when (hours (- ?start (attend-prep-lead)) ?end))
           (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self spouse ?partner}) ?partner}}))))
+      ; Both at the venue in different rooms, the one invited goes into the room he knows the other
+      ; is in; the one who organized waits, so the two never cross.
+      (try
+        (belief {@self fiancee ?partner} -{@self spouse ?} -{@self organize ?occ}
+                    (within-place @self ?venue)
+                    (within-place ?partner ?venue)
+                    -{@self SAY ? ?partner /succ /caused_by ?wed}
+          (bind (spatial ?partner space) ?room)
+          (when (and (hours (- ?start (attend-prep-lead)) ?end)
+                     (substantial ?room)
+                     (not (spatial ?partner co-located @self))))
+          (effects (maintain-proposal {@self enter-room ?room}))))
       (try
         (belief {@self fiancee ?partner} -{@self spouse ?}
                     (not (within-place @self ?venue))
