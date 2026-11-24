@@ -60,6 +60,7 @@
     (if (hail-turned-down ?partner)
         (then (note-turned-down ?partner)))
     (clear-hail ?partner)
+    (clear-hail-in (bb-read ?hail talk))
     (unseat-hailed ?partner))
   (and
     ; A hail of his that stands on ?partner is not made again.
@@ -69,6 +70,9 @@
     (try
       (when (and (not (hailing ?partner)) (not (saying-opening ?partner)) (hailed-by ?partner)))
       (effects (set-outcome ?hail /fail)))
+    (try
+      (when (hailing ?partner))
+      (effects (bb-write ?hail talk (hail-talk @self ?partner))))
     ; Two men who hail each other have each taken the other up.
     (try
       (when (and (hailing ?partner) (hailed-by ?partner)))

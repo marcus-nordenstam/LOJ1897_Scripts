@@ -299,6 +299,15 @@
   (if (substantial ?talk)
       (then (bb-public-clear-rec ?talk bbk-hail ?hailed))))
 
+; (clear-hail-in ?talk) - @self's hail in ?talk is over: its record goes, whoever the man it is kept
+; under is to @self now - his body may have left the object @self hailed it as.
+(define-func clear-hail-in (?talk)
+  (if (substantial ?talk)
+      (then
+        (for-each ?hailed (bb-public-members ?talk bbk-hail)
+          (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed hailer) @self)
+              (then (bb-public-clear-rec ?talk bbk-hail ?hailed)))))))
+
 ; (let-go-talk ?talk) - when nobody is on ?talk's board any more its log goes, and with it the board
 ; that keeps the talk.
 (define-func let-go-talk (?talk)
@@ -511,12 +520,14 @@
 (define-func hailer-in (?talk)
   (flip (hailed-in ?talk) (bb-public-read-rec ?talk bbk-hail @self hailer) @nothing))
 
+; (hail-taken ?hailer ?hailed) - ?hailed answered ?hailer's hail, or hails him back in the talk it stands in.
 (define-func hail-taken (?hailer ?hailed)
   (bind (hail-state ?hailer ?hailed) ?state)
   (cond (case (eq ?state taken) @true)
         (case (neq ?state hailed) @false)
         (else (bind (hail-state ?hailed ?hailer) ?back)
-              (or (eq ?back hailed) (eq ?back taken)))))
+              (and (or (eq ?back hailed) (eq ?back taken))
+                   (eq (hail-talk ?hailed ?hailer) (hail-talk ?hailer ?hailed))))))
 
 ; (hail-accepted ?partner) - ?partner took up @self's hail of him - by answering it, or by hailing
 ; @self himself - and the two are in one talk.
