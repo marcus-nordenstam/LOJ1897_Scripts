@@ -60,13 +60,17 @@
             (effects
               (maintain-proposal {@self take-up ?speaker}))))
         ; Decline once task selection has put something else above taking it up (outbids), saying
-        ; what it is: the decision is made once, and the refusal it begins always completes.
+        ; what it is: the decision is made once, and the refusal it begins always completes. What
+        ; he has going toward ?speaker himself - his own hail of him, a line to him - is no reason to
+        ; turn him down: the two are meeting already.
         (try
           (bind (outbids {@self take-up ?speaker}) ?busy-with)
           (when (and (may-turn-down ?speaker)
                      (not (proposed {@self turn-down ? ?}))
                      (not (too-crowded-for ?speaker))
-                     (substantial ?busy-with)))
+                     (substantial ?busy-with)
+                     (cond (case (is-a ?busy-with.target [k human]) (neq ?busy-with.target ?speaker))
+                           (else @true))))
           (declare-utility unbeatable)
           (lock)
           (lint-waive begin-proposal)
