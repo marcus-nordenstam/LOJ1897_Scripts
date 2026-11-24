@@ -18,7 +18,7 @@
 ;    reduce it content-side. Appetite = mask * hunger, held down through his night,
 ;    gates the meal aspect.
 ;
-; ATTRS, the BANDS the mind knows them by, and the body alarm at the next band he will cross.
+; ATTRS and the BANDS the mind knows them by. The engine charges every body hourly, asleep or awake.
 ; The drives are imperceptible scalars: the mind holds only {@self alertness <band>}
 ; and {@self satiety <band>}, minted here with the band dead-band, so a belief is written only
 ; when a drive crosses a threshold.
@@ -155,17 +155,7 @@
   (emit-body-bands ?sleepiness ?appetite)
   (clear-intoxication ?hours)
   (settle-pain ?duration)
-  (run-leisure-drives ?hours ?act)
-  (book-body-alarm))
-
-; THE BODY ALARM: the next instant his body crosses a band he knows it by - tired, sleepy, hungry,
-; famished - as the body-horizon walks the drives forward from the body just charged. His body is
-; charged to it then, so he feels the change when it comes, whatever he is doing.
-(define-func book-body-alarm ()
-  (bind (* (body_clock_search_steps) (body_clock_step_min)) ?max)
-  (body-horizon 0.0 ?max): ?m
-  (if (< ?m ?max)
-      (then (set-body-alarm (+ (time seconds) (seconds ?m min))))))
+  (run-leisure-drives ?hours ?act))
 
 ; True when ?instant lies in any of ?job's working hours.
 (define-func working-at (?job ?instant)

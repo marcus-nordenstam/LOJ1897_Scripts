@@ -1,5 +1,5 @@
-; The leisure drives advance with the body at each charge, by the (construed-act ..) categories
-; of the acts he is running then.
+; The leisure drives advance with the body at each charge, by the minutes his own acts spent in each
+; (construed-act ..) category since the last one (construed-minutes).
 
 (include "../macros/leisure-macros.mc")
 (include "../macros/tunables.mc")
@@ -48,15 +48,6 @@
              [k companionable] (flip {@self company [k crowded]} (companionable-recovered-min) (companionable-min))
              [k crowded] -2))
 
-; (social-span) - the span the body is charged for was spent in company: a social act ran through
-; it, begun before this instant. An act born now did not, and one that ends now did.
-(define-func social-span ()
-  (bind @false ?social)
-  (for-each ?act (every {@self (construed-labels social-act)})
-    (if (> (elapsed /seconds ?act) 0)
-        (then (bind @true ?social) (break))))
-  ?social)
-
 ; (social-appetite) - how keen @self is on company now: his sociability, raised when he is lonely
 ; or isolated. A crowded man pursues nobody (the pursuit drivers' own gate).
 (define-func social-appetite ()
@@ -69,40 +60,47 @@
 
 (define-func run-leisure-drives (?hours ?act)
   (eq ?act SLEEP): ?asleep
-  (substantial (any {@self (construed-labels toil-act)})): ?toil
-  (substantial (any {@self (construed-labels rest-act)})): ?rest
-  (substantial (any {@self (construed-labels play-act)})): ?play
-  (social-span): ?social
-  (substantial (any {@self (construed-labels sensual-act)})): ?sensual
-  (substantial (any {@self (construed-labels devotion-act)})): ?devotion
-  (substantial (any {@self (construed-labels exertion-act)})): ?exertion
+  (min ?hours (/ (construed-minutes [k toil-act]) (minutes_per_hour))): ?toil
+  (min ?hours (/ (construed-minutes [k rest-act]) (minutes_per_hour))): ?rest
+  (min ?hours (/ (construed-minutes [k play-act]) (minutes_per_hour))): ?play
+  (min ?hours (/ (construed-minutes [k social-act]) (minutes_per_hour))): ?social
+  (min ?hours (/ (construed-minutes [k sensual-act]) (minutes_per_hour))): ?sensual
+  (min ?hours (/ (construed-minutes [k devotion-act]) (minutes_per_hour))): ?devotion
+  (min ?hours (/ (construed-minutes [k exertion-act]) (minutes_per_hour))): ?exertion
+  ; Leisure of several kinds at once (a meal is sensual and social) eases him once: never for more
+  ; than the span.
+  (min ?hours (+ ?play ?sensual ?social ?devotion ?exertion)): ?leisure
   (cond (case (none {@self stress ?}) 0.0)
         (else (any {@self stress ?}).target)): ?stress
 
-  (* ?hours (strain-toil-per-hour) (+ 1.0 (* (strain-stress-gain) ?stress))
+  (* ?toil (strain-toil-per-hour) (+ 1.0 (* (strain-stress-gain) ?stress))
      (leisure-mult (* (leisure-trait-swing) (+ (- (attr @self volatility) 0.5) (- (attr @self withdrawal) 0.5))))): ?wear
-  (* ?hours (- 1.0 (* 0.5 ?stress))
-     (+ (flip ?rest (strain-rest-per-hour) 0.0)
-        (flip (or ?play ?sensual ?social ?devotion ?exertion) (strain-ease-per-hour) 0.0))): ?ease
-  (clamp (- (+ (attr @self strain) (flip ?toil ?wear 0.0)) ?ease) 0.0 1.0): ?strain
+  (* (- 1.0 (* 0.5 ?stress))
+     (+ (* ?rest (strain-rest-per-hour))
+        (* ?leisure (strain-ease-per-hour)))): ?ease
+  (clamp (- (+ (attr @self strain) ?wear) ?ease) 0.0 1.0): ?strain
 
   (* ?hours (tedium-per-waking-hour)
      (leisure-mult (* (leisure-trait-swing) (+ (- (attr @self openness) 0.5) (- (attr @self enthusiasm) 0.5)
                                               (- 0.5 (attr @self industriousness)))))): ?dull
-  (* ?hours (+ (flip ?play (tedium-play-relief-per-hour) 0.0)
-               (flip ?social (tedium-social-relief-per-hour) 0.0)
-               (flip ?devotion (tedium-devotion-relief-per-hour) 0.0))): ?stir
+  (+ (* ?play (tedium-play-relief-per-hour))
+     (* ?social (tedium-social-relief-per-hour))
+     (* ?devotion (tedium-devotion-relief-per-hour))): ?stir
   (clamp (+ (attr @self tedium) (flip ?asleep (- 0.0 (* ?hours (tedium-sleep-relief-per-hour))) (- ?dull ?stir))) 0.0 1.0): ?tedium
 
+  ; His hours in company relieve or crowd him, then his hours alone recover him from crowding or
+  ; make him hungrier for company.
   (attr @self social-hunger): ?was
+  (max 0.0 (- ?hours ?social)): ?alone
+  (flip (> ?social 0.0)
+        (company-relief ?was ?social (company-warmth) (sociability (attr @self enthusiasm) (attr @self withdrawal)))
+        ?was): ?in-company
   (cond (case ?asleep ?was)
-        (case ?social (company-relief ?was ?hours (company-warmth)
-                                      (sociability (attr @self enthusiasm) (attr @self withdrawal))))
-        (case (< ?was 0.0) (min 0.0 (+ ?was (* ?hours (solitude-recovery-per-hour)
-                                                (leisure-mult (* (leisure-trait-swing)
-                                                                 (- (attr @self withdrawal) (attr @self enthusiasm))))))))
-        (else (min 1.0 (+ ?was (* ?hours (social-hunger-per-waking-hour)
-                                  (leisure-mult (* (leisure-trait-swing) (- (attr @self enthusiasm) 0.5)))))))): ?social-hunger
+        (case (< ?in-company 0.0) (min 0.0 (+ ?in-company (* ?alone (solitude-recovery-per-hour)
+                                                          (leisure-mult (* (leisure-trait-swing)
+                                                                           (- (attr @self withdrawal) (attr @self enthusiasm))))))))
+        (else (min 1.0 (+ ?in-company (* ?alone (social-hunger-per-waking-hour)
+                                        (leisure-mult (* (leisure-trait-swing) (- (attr @self enthusiasm) 0.5)))))))): ?social-hunger
 
   (set-attr @self strain ?strain)
   (set-attr @self tedium ?tedium)
