@@ -8,8 +8,8 @@
 
 (include "movement.mc")
 
-; ?child is ?mother's and ?father's, born ?years ago: each holds the bond he stands in, and his
-; mother knows his name.
+; ?child is ?mother's and ?father's, born ?years ago: each holds the bond he stands in, and both
+; parents know his name.
 (define-func introductions-make-child (?home ?mother ?father ?years)
   (table-sample-weighted gender_dist value weight): ?gender
   (make-human ?home [k lower] ?gender): ?child
@@ -24,6 +24,11 @@
   (observe ?child): ?known-child
   (begin-belief {@self (kin-label child ?gender) ?known-child})
   (begin-belief {?known-child name (attr ?child name)})
+  (exit-mind)
+  (enter-mind ?father)
+  (observe ?child): ?fathered-child
+  (begin-belief {@self (kin-label child ?gender) ?fathered-child})
+  (begin-belief {?fathered-child name (attr ?child name)})
   (exit-mind)
   ?child)
 

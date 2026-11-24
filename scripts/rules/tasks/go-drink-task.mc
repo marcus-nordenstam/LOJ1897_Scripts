@@ -18,9 +18,6 @@
 (task {@self go-drink}:?go-drink
   (belief-timeout 3 h)
   (running-requirements (stands-in-room-of [k bar-room] [k pub-building]))
-  (cease (if (and (>= (session-drink-count ?go-drink) (session-drinks))
-                  (unsubstantial (held-glass @self)))
-             (then (set-outcome ?go-drink /succ))))
   ; Ending with a glass in hand, he sets it down before anything else takes him.
   (closing
     (sequence
@@ -32,6 +29,11 @@
       (stage
         (effects (done-closing ?go-drink)))))
   (and
+    ; The session's drinks drunk and the last glass set down: he is done.
+    (try
+      (belief {@self put ? ? /succ /caused_by ?go-drink}
+        (when (>= (session-drink-count ?go-drink) (session-drinks)))
+        (effects (set-outcome ?go-drink /succ))))
     ; A full glass in hand: drink it.
     (try
       (role ?fluid [k fluid] (= (drinker-of ?fluid) @self)
