@@ -8,6 +8,22 @@
   (or (substantial (any {?reporter (closeness-labels acquaintance) ?person}))
       (substantial (any {?person (closeness-labels acquaintance) ?reporter}))))
 
+; (aka-excluded ?object ?man) - @self holds what excludes that ?object is ?man: a value both are held to have
+; refutes it; @self sees both at once; or one is held dead and @self sees the other.
+(define-func aka-excluded (?object ?man)
+  (or (identity-refuted ?object ?man)
+      (and (in-sight ?object) (in-sight ?man))
+      (and (substantial (any {?object condition [k dead]})) (in-sight ?man))
+      (and (substantial (any {?man condition [k dead]})) (in-sight ?object))))
+
+; (holds-excluded-aka ?object) - one of the men @self believes ?object may be is excluded.
+(define-func holds-excluded-aka (?object)
+  (bind @false ?excluded)
+  (for-each ?aka (every {?object aka ? /maybe})
+    (if (aka-excluded ?object ?aka.target)
+        (then (bind @true ?excluded) (break))))
+  ?excluded)
+
 ; (reported-as ?object) - the one man @self knows that the man ?object's reporter named could be: the
 ; only one of that name, or a fuller one, in the reporter's circle; of several there, the only one
 ; standing in every bond ?object does. @nothing when that is not clear.
