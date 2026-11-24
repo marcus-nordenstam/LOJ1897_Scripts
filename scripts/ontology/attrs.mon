@@ -62,7 +62,7 @@
 ; Anything but awake is OBLIVIOUS: the mind hears and feels but neither sees nor
 ; thinks. Mirrors like condition, so a witness who observes the body internalizes
 ; {them awareness asleep|unconscious}; @excl (concept-side) supersedes the prior value.
-(.attr awareness (.default awake) (.spec-attr awareness) (.per obs) (.auto-percept) (.belief-timeout 2 h))
+(.attr awareness (.default awake) (.spec-attr awareness) (.per obs) (.auto-percept) (.think-mutable) (.belief-timeout 2 h))
 ; Interment - human-npc only. Default unburied, so anyone who observes a
 ; person holds {them internment unburied}; the burial rite mints buried
 ; belief-side, which @excl-supersedes the unburied percept in every witness.

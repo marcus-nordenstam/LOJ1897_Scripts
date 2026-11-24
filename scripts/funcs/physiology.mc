@@ -18,8 +18,8 @@
 ;    reduce it content-side. Appetite = mask * hunger, held down through his night,
 ;    gates the meal aspect.
 ;
-; ATTRS, the BANDS the mind knows them by, and the one think alarm a waking books for his
-; bedtime. The drives are imperceptible scalars: the mind holds only {@self alertness <band>}
+; ATTRS, the BANDS the mind knows them by, and the body alarm at the next band he will cross.
+; The drives are imperceptible scalars: the mind holds only {@self alertness <band>}
 ; and {@self satiety <band>}, minted here with the band dead-band, so a belief is written only
 ; when a drive crosses a threshold.
 ; ----------------------------------------------------------------------------
@@ -44,18 +44,6 @@
         (case (< ?u (- (hours_per_day) (circadian_ramp_hours)))
               (- 0.0 (circadian_amp)))
         (else (* (circadian_amp) (/ (- ?u (hours_per_day)) (circadian_ramp_hours))))))
-
-; On waking, book the think at which the day's fatigue and his body clock will carry him into
-; the tired band, so he goes to bed within a step of it rather than at the next heartbeat.
-(define-func book-bedtime-alarm (?fatigue ?mask)
-  (bind 0.0 ?k)
-  (repeat (body_clock_search_steps)
-    (bind (+ ?k 1.0) ?k)
-    (bind (* ?k (body_clock_step_min)) ?m)
-    (bind (+ (time seconds) (seconds ?m min)) ?at)
-    (bind (+ ?fatigue (* (/ ?m (minutes_per_hour)) (fatigue_accrue_per_hour))) ?f)
-    (if (>= (* ?mask (+ ?f (circadian-pressure ?at))) (+ (tired_min) (band-dead-band)))
-        (then (set-think-alarm ?at) (break)))))
 
 ; How long a sleep begun now lasts: until the debt left and the body clock together no longer
 ; press, and never shorter than the inertia floor.
@@ -168,7 +156,16 @@
   (clear-intoxication ?hours)
   (settle-pain ?duration)
   (run-leisure-drives ?hours ?act)
-  (if (eq ?act SLEEP) (then (book-bedtime-alarm ?fatigue ?mask))))
+  (book-body-alarm))
+
+; THE BODY ALARM: the next instant his body crosses a band he knows it by - tired, sleepy, hungry,
+; famished - as the body-horizon walks the drives forward from the body just charged. His body is
+; charged to it then, so he feels the change when it comes, whatever he is doing.
+(define-func book-body-alarm ()
+  (bind (* (body_clock_search_steps) (body_clock_step_min)) ?max)
+  (body-horizon 0.0 ?max): ?m
+  (if (< ?m ?max)
+      (then (set-body-alarm (+ (time seconds) (seconds ?m min))))))
 
 ; True when ?instant lies in any of ?job's working hours.
 (define-func working-at (?job ?instant)
