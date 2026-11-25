@@ -27,9 +27,12 @@
 (define-func doorway-validate ()
   (cast resident): ?resident
   (cast watcher): ?watcher
-  (expect (in-mind ?watcher (substantial (spatial ?resident unit)))
+  (enter-mind ?watcher)
+  (bind (debug-to-mind ?resident) ?watched)
+  (expect (substantial (spatial ?watched unit))
           "watcher: saw the resident through the doorway, but not the unit he stands in")
-  (expect (in-mind ?watcher (substantial (movement-right-hand-holds ?resident)))
+  (expect (substantial (movement-right-hand-holds ?watched))
           "watcher: saw the resident through the doorway, but not the almanac in his hand")
-  (expect (in-mind ?watcher (< (distance (movement-right-hand-holds ?resident) (spatial ?resident right-hand)) 1.0))
-          "watcher: saw the almanac in the resident's hand, but not where it is"))
+  (expect (< (distance (movement-right-hand-holds ?watched) (spatial ?watched right-hand)) 1.0)
+          "watcher: saw the almanac in the resident's hand, but not where it is")
+  (exit-mind))

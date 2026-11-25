@@ -190,7 +190,10 @@
 ; (left-talk ?who) - ?who ended his part in a talk himself: he said his goodbye to it, or, drawn
 ; away, gave his account of what drew him.
 (define-func left-talk (?who)
-  (in-mind ?who (substantial (any {@self SAY (formulaic ? leave-taking ?..) ? /past}))))
+  (enter-mind ?who)
+  (bind (substantial (any {@self SAY (formulaic ? leave-taking ?..) ? /past})) ?left)
+  (exit-mind)
+  ?left)
 
 ; (took-in ?hailer) - in a mind: @self answered a hail ?hailer made to her by taking him in -
 ; taking his talk up, or answering it inside her own talk, which a hailer joins before he opens.

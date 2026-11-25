@@ -180,15 +180,19 @@
   (expect (> (acts ?homebody cross succ) 0) "homebody: never came in through a door")
   (expect (> (acts ?homebody SLEEP started) 0) "homebody: never slept")
 
-  (expect (in-mind ?regular (< (distance (movement-right-hand-holds @self) @self) 1.0))
+  (enter-mind ?regular)
+  (expect (< (distance (movement-right-hand-holds @self) @self) 1.0)
           "regular: the almanac in his hand stayed behind in his mind when he walked")
+  (exit-mind)
 
   (cast commuter): ?commuter
   (expect (> (acts ?commuter work started) 0) "commuter: never started work at the workplace he knew by its address")
   (attr (cast workplace) address): ?workplace-address
-  (expect (in-mind ?commuter (substantial (seen-premises-at ?workplace-address)))
+  (enter-mind ?commuter)
+  (expect (substantial (seen-premises-at ?workplace-address))
           "commuter: never saw the premises at his workplace's address")
+  (exit-mind)
 
 
   (if (real-clock)
-      (then (expect (in-mind ?regular (presented-lod)) "regular: not presented under the real clock"))))
+      (then (expect (presented-lod ?regular) "regular: not presented under the real clock"))))

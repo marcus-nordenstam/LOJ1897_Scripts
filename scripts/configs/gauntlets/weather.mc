@@ -80,13 +80,16 @@
   (cast lodger): ?lodger
   (cast cook): ?cook
   (cast walker): ?walker
-  ; Out of doors he saw the fog and held it.
-  (expect (in-mind ?walker (weather-held (k-weather-fog))) "weather: the walker holds no fog")
-  ; The bodies are named inside each mind by their cast role: an outer var would cross in as that
-  ; mind's object for him, and the walker has never seen the cook.
-  (expect (in-mind ?walker (weather-sight-law (cast cook))) "weather: the walker's look at the cook")
-  (expect (in-mind ?cook (weather-sight-law (cast walker))) "weather: the cook's look at the walker")
-  (expect (in-mind ?cook (weather-sight-law (cast lodger))) "weather: the cook's look at the lodger")
+  ; Out of doors he saw the fog and held it. The sight law reads each body as the world holds it:
+  ; the walker has never seen the cook.
+  (enter-mind ?walker)
+  (expect (weather-held (k-weather-fog)) "weather: the walker holds no fog")
+  (expect (weather-sight-law ?cook) "weather: the walker's look at the cook")
+  (exit-mind)
+  (enter-mind ?cook)
+  (expect (weather-sight-law ?walker) "weather: the cook's look at the walker")
+  (expect (weather-sight-law ?lodger) "weather: the cook's look at the lodger")
+  (exit-mind)
   @true)
 
 ; The real clock's laws: those above, and the presented lodgers make their smalltalk on the fog.
@@ -94,5 +97,10 @@
   (weather-validate)
   (cast lodger): ?lodger
   (cast cook): ?cook
-  (expect (or (in-mind ?lodger (weather-remarked ?cook fog)) (in-mind ?cook (weather-remarked ?lodger fog)))
-          "weather: nobody remarked on the fog"))
+  (enter-mind ?lodger)
+  (bind (weather-remarked (debug-to-mind ?cook) fog) ?lodger-remarked)
+  (exit-mind)
+  (enter-mind ?cook)
+  (bind (weather-remarked (debug-to-mind ?lodger) fog) ?cook-remarked)
+  (exit-mind)
+  (expect (or ?lodger-remarked ?cook-remarked) "weather: nobody remarked on the fog"))

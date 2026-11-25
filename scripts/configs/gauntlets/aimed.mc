@@ -43,19 +43,28 @@
 
 ; (aimed-laws ?suitor ?beloved ?lodger) - the laws of one home.
 (define-func aimed-laws (?suitor ?beloved ?lodger)
-  (bind (in-mind ?suitor (substantial (any {@self flirt ? ? /pres}))) ?flirting)
+  (enter-mind ?suitor)
+  (bind (substantial (any {@self flirt ? ? /pres})) ?flirting)
+  (exit-mind)
   (bind (> (acts ?suitor flirt started) 0) ?flirted)
   (bind (> (acts ?suitor flirt succ) 0) ?flirt-done)
   (expect ?flirted "aimed: he never flirted")
   ; The man it is aimed at sees it begin.
-  (expect (in-mind ?beloved (substantial (any {?suitor flirt ?beloved /ever}))) "aimed: she never saw his flirt")
-  (expect (in-mind ?beloved (substantial (any {?suitor fancy ?beloved /likely}))) "aimed: she does not take him to fancy her")
+  (enter-mind ?beloved)
+  (bind (debug-to-mind ?suitor) ?her-suitor)
+  (expect (substantial (any {?her-suitor flirt @self /ever})) "aimed: she never saw his flirt")
+  (expect (substantial (any {?her-suitor fancy @self /likely})) "aimed: she does not take him to fancy her")
   ; Nothing she saw outlives it: running in her mind only while it runs, ended with its outcome.
-  (expect (or ?flirting (in-mind ?beloved (none {?suitor flirt ?beloved /pres}))) "aimed: she still sees a flirt he ended")
-  (expect (or (not ?flirt-done) (in-mind ?beloved (substantial (any {?suitor flirt ?beloved /succ /ever}))))
+  (expect (or ?flirting (none {?her-suitor flirt @self /pres})) "aimed: she still sees a flirt he ended")
+  (expect (or (not ?flirt-done) (substantial (any {?her-suitor flirt @self /succ /ever})))
           "aimed: she did not see his flirt succeed")
+  (exit-mind)
   ; An onlooker is told nothing; what he saw of it, he saw end.
-  (expect (or ?flirting (in-mind ?lodger (none {?suitor flirt ?beloved /pres}))) "aimed: the lodger still sees a flirt he ended"))
+  (enter-mind ?lodger)
+  (bind (debug-to-mind ?suitor) ?lodgers-suitor)
+  (bind (debug-to-mind ?beloved) ?lodgers-beloved)
+  (expect (or ?flirting (none {?lodgers-suitor flirt ?lodgers-beloved /pres})) "aimed: the lodger still sees a flirt he ended")
+  (exit-mind))
 
 (define-func aimed-validate ()
   (aimed-laws (cast suitor) (cast beloved) (cast lodger))

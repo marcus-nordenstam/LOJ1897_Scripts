@@ -63,14 +63,19 @@
   (cast cook): ?cook
   (cast lodger-u): ?lodger-u
   (cast cook-u): ?cook-u
-  (expect (in-mind ?lodger (presented-lod)) "c11: the presented lodger is not presented")
-  (expect (in-mind ?lodger-u (unpresented-lod)) "c11: the far lodger is presented")
+  (expect (presented-lod ?lodger) "c11: the presented lodger is not presented")
+  (expect (unpresented-lod ?lodger-u) "c11: the far lodger is presented")
   ; The presented pair: the talk, her unease in it, the smalltalk it asks for.
   (expect (> (acts ?lodger hail succ) 0) "c11: he never sought her company")
   (expect (> (+ (acts ?lodger smalltalk started) (acts ?cook smalltalk started)) 0) "c11: nobody made smalltalk")
-  (expect (or (in-mind ?lodger (answered-smalltalk ?cook)) (in-mind ?cook (answered-smalltalk ?lodger)))
-          "c11: no remark on the weather was answered")
-  (expect (in-mind ?cook (unsubstantial (any {@self unease ?}))) "c11: she is still ill at ease")
+  (enter-mind ?lodger)
+  (bind (answered-smalltalk (debug-to-mind ?cook)) ?lodger-answered)
+  (exit-mind)
+  (enter-mind ?cook)
+  (bind (answered-smalltalk (debug-to-mind ?lodger)) ?cook-answered)
+  (expect (unsubstantial (any {@self unease ?})) "c11: she is still ill at ease")
+  (exit-mind)
+  (expect (or ?lodger-answered ?cook-answered) "c11: no remark on the weather was answered")
   (expect (unsubstantial (talk-of ?lodger)) "c11: he is still in a talk")
   (expect (unsubstantial (talk-of ?cook)) "c11: she is still in a talk")
   ; The unpresented pair: the same hail on the boards, no lines of it, and no smalltalk.

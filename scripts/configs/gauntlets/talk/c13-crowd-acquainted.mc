@@ -69,8 +69,13 @@
     (if (spatial ?c13-a unit ?home /env)
         (then
           (for-each ?c13-b (env-entities [k human])
-            (if (and (neq ?c13-a ?c13-b) (spatial ?c13-b unit ?home /env) (in-mind ?c13-a (took-in ?c13-b)))
-                (then (bind (+ ?c13-took 1) ?c13-took)))))))
+            (if (and (neq ?c13-a ?c13-b) (spatial ?c13-b unit ?home /env))
+                (then
+                  (enter-mind ?c13-a)
+                  (bind (took-in (debug-to-mind ?c13-b)) ?c13-took-him-in)
+                  (exit-mind)
+                  (if ?c13-took-him-in
+                      (then (bind (+ ?c13-took 1) ?c13-took)))))))))
   ?c13-took)
 
 ; (c13-hails-started ?home) - how many hails anyone under ?home's roof began.
@@ -105,10 +110,16 @@
     (if (spatial ?c13-a unit ?home /env)
         (then
           (for-each ?c13-b (env-entities [k human])
-            (if (and (neq ?c13-a ?c13-b) (spatial ?c13-b unit ?home /env)
-                     (in-mind ?c13-a (got-acquainted-with ?c13-b))
-                     (not (in-mind ?c13-b (holds-disclosure-of ?c13-a))))
-                (then (bind (+ ?c13-untold 1) ?c13-untold)))))))
+            (if (and (neq ?c13-a ?c13-b) (spatial ?c13-b unit ?home /env))
+                (then
+                  (enter-mind ?c13-a)
+                  (bind (got-acquainted-with (debug-to-mind ?c13-b)) ?c13-acquainted)
+                  (exit-mind)
+                  (enter-mind ?c13-b)
+                  (bind (holds-disclosure-of (debug-to-mind ?c13-a)) ?c13-disclosed)
+                  (exit-mind)
+                  (if (and ?c13-acquainted (not ?c13-disclosed))
+                      (then (bind (+ ?c13-untold 1) ?c13-untold)))))))))
   ?c13-untold)
 
 (define-func c13-validate ()
@@ -116,8 +127,8 @@
   (cast crowd-first-u): ?first-u
   (talk-first-home): ?home
   (talk-far-home ?home): ?far-home
-  (expect (in-mind ?first (presented-lod)) "c13: the presented crowd's first man is not presented")
-  (expect (in-mind ?first-u (unpresented-lod)) "c13: the far crowd's first man is presented")
+  (expect (presented-lod ?first) "c13: the presented crowd's first man is not presented")
+  (expect (unpresented-lod ?first-u) "c13: the far crowd's first man is presented")
   ; The presented crowd: the hails, taken in one at a time.
   (expect (> (c13-hails-started ?home) (k-c13-crowd)) "c13: fewer hails were begun than the crowd is many - no crowd got acquainted")
   (expect (> (c13-took-in-count ?home) (/ (k-c13-crowd) 2)) "c13: fewer than half the crowd's hailers were taken in")
