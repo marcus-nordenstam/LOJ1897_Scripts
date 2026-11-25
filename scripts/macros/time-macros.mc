@@ -7,6 +7,8 @@
 ; (work-starts-soon ?hours): NOT in the working hours now, and their next start is
 ; within this lead.
 (define-macro work-lead-hours () 2.0)
+; How far ahead a man's set-out for work is booked, once a day.
+(define-macro shift-booking-hours () 24.0)
 
 ; (service-starts-soon ?hours): NOT at the service now, and it begins within this lead - the
 ; time it takes to get to church.

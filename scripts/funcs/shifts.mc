@@ -42,3 +42,12 @@
 ; ends: nothing else re-tests a shift reader's on-shift gate when the shift ends.
 (define-func set-shift-end-alarm (?hours)
   (set-think-alarm (+ (next-end ?hours (time seconds)) 1)))
+
+; book-shift-alarms - wake @self when it is time to set out for each shift of ?job that starts
+; within the booking horizon: nothing else re-tests the on-shift gate of a man with nothing going on.
+(define-func book-shift-alarms (?job)
+  (bind (+ (time seconds) (seconds (shift-booking-hours) h)) ?bsh-horizon)
+  (for-each ?bsh (every {?job working-hours ?})
+    (bind (- (next-start ?bsh.target (time seconds)) (seconds (work-lead-hours) h)) ?bsh-set-out)
+    (if (and (> ?bsh-set-out (time seconds)) (<= ?bsh-set-out ?bsh-horizon))
+        (then (set-think-alarm ?bsh-set-out)))))
