@@ -1,8 +1,8 @@
 ; ----------------------------------------------------------------------------
-; get ?item - fetch a KNOWN, reachable item into hand: go to where it is, then take
-; it. The general lawful fetch (retrieve an owned instance; the take leg of a steal).
-; go + take are the primitives; get is their composition. Concludes when the take it
-; caused has succeeded.
+; get ?item - fetch a KNOWN item into hand. The item is CLAIMED - another's claim fails the get -
+; and presented he also claims a stance within reach of it, waiting while every stance is taken and
+; failing only when none can be stood at. Presented, he goes to the stance and takes the item;
+; unpresented, he need only be in its space. Concludes when the take it caused has succeeded.
 ; ----------------------------------------------------------------------------
 
 (task {@self get ?item}:?get
@@ -10,13 +10,31 @@
   (tar @excl [k physical-object] @object)
   (and
     (try
-      (when (not (spatial @self can-reach ?item)))
-      (declare-utility fallback)
-      (effects (maintain-proposal {@self go-to ?item})))
+      (when (not (claim ?item)))
+      (effects (set-outcome ?get /fail)))
     (try
-      (when (spatial @self can-reach ?item))
-      (declare-utility (above go-to))
-      (effects (maintain-proposal {@self take ?item})))
+      (lod unpresented)
+      (role ?space (spatial ?item space)
+        (belief (not (within-space @self ?space))
+          (effects (maintain-proposal {@self enter-room ?space})))))
+    (try
+      (lod unpresented)
+      (role ?space (spatial ?item space)
+        (belief (within-space @self ?space)
+          (effects (maintain-proposal {@self take ?item})))))
+    (try
+      (lod presented)
+      (when (poll (not (stand-spot-in-reach-exists ?item))))
+      (effects (set-outcome ?get /fail)))
+    (sequence
+      (lod presented)
+      (stage
+        (bind (claim (stand-spot-in-reach-of ?item)) ?stance)
+        (effects
+          (if (not (overlaps ?stance @self))
+              (then (maintain-proposal {@self go-to ?stance})))))
+      (stage
+        (effects (maintain-proposal {@self take ?item}))))
     (try
       (belief {@self take ?item /succ /caused_by ?get}
         (effects (set-outcome ?get /succ))))))

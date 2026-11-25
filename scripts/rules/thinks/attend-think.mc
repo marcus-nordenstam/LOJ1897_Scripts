@@ -14,13 +14,6 @@
       (mint-pressure-caused [k obligation-strain] ?occ 336.0 ?date)
       (end-belief ?obligation))))
 
-; An occasion whose day has passed is organized no more.
-(think organize-lapsed
-  (role ?occ {@self organize ?occ}
-             {?occ held-on ?held-on}
-    (when (date-before-today ?held-on))
-    (effects (end-belief {@self organize ?occ}))))
-
 (think vow-realized
   (role ?betrothed {@self fiancee ?betrothed}
                    {@self spouse ?betrothed}

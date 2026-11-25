@@ -1,6 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; open-till ?shop - start the shop's till: an empty coin pile counted off the keeper's
-; carrying-cash-pile and set down in the room he stands in. Buyers pay into it.
+; carrying-cash-pile and set down at one end of the counter, the end against the wall. Buyers pay
+; into it.
 ; ----------------------------------------------------------------------------
 
 (task {@self open-till ?shop}:?open-till
@@ -15,9 +16,8 @@
 
       (stage
         (bind (coin-pile-in-hand @self) ?till)
-        (effects
-          (if (substantial ?till)
-              (then (maintain-proposal {@self put ?till (spatial @self space)}))))))
+        (bind (flip (substantial ?till) (claim (till-spot ?till (spatial @self space)) ?till) @fail) ?spot)
+        (effects (maintain-proposal {@self put ?till ?spot}))))
     (try
       (belief {@self /succ put ? ? /caused_by ?open-till}
         (effects (set-outcome ?open-till /succ))))))

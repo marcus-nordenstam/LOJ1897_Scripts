@@ -12,9 +12,8 @@
 ; under the running task's own `letter` key, so a restart re-reads that key rather
 ; than picking up whatever letter happens to be in hand, and never pens a second.
 ;
-; Concluding MINTS the host's own {@self invite ?guest /aux ?occ} record - which is
-; both what he reads back off his own guest list and what takes this friend off the
-; parent round's queue.
+; Its concluded memory, {@self invite-guest ?guest ?occ /succ}, is the record: what takes this
+; friend off the parent round's queue, and what the guest learns reading the letter.
 ; ----------------------------------------------------------------------------
 
 
@@ -22,8 +21,9 @@
   (belief-timeout 15 min)
   (preconditions (knows-thing-in [k outgoing-mail-stack] (home-of @self)))
   (preparatory)
-  ; Ending at home with the letter it penned still in hand, unposted, he sets it down there; on
-  ; his way to the post he keeps it.
+  ; Ending at home with the letter it penned still in hand: a written one he posts into his out
+  ; stack, and that posting is the invitation done; a blank one he sets down on a writing desk.
+  ; On his way to the post he keeps it.
   (closing
     (sequence
       (stage
@@ -31,9 +31,18 @@
           (if (and (bb-any ?invite-guest letter) (within-place @self (home-of @self)))
               (then (bind (bb-read ?invite-guest letter) ?ltr)
                     (if (= (spatial ?ltr held-by) @self)
-                        (then (maintain-proposal {@self put ?ltr (spatial @self space)})))))))
+                        (then (if (substantial (attr ?ltr writing))
+                                  (then (out-stack-in (home-of @self)): ?out
+                                        (if (is-object ?out)
+                                            (then (maintain-proposal {@self send-mail ?ltr ?out}))))
+                                  (else (claim (desk-spot ?ltr (home-of @self)) ?ltr): ?desk-spot
+                                        (if (is-spot ?desk-spot)
+                                            (then (maintain-proposal {@self put ?ltr ?desk-spot})))))))))))
       (stage
-        (effects (done-closing ?invite-guest)))))
+        (effects
+          (if (substantial (any {@self send-mail ? ? /succ /caused_by ?invite-guest}))
+              (then (set-outcome ?invite-guest /succ)))
+          (done-closing ?invite-guest)))))
   (sequence
     (role ?my-home {@self home ?my-home}
       (role ?guest-home {?guest home ?guest-home}
@@ -78,5 +87,4 @@
         (stage
           (effects
             (bb-clear ?invite-guest letter)
-            (begin-belief {@self invite ?guest ?occ})
             (set-outcome ?invite-guest /succ)))))))

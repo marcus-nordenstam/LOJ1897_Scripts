@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; attend drivers - the DESIRES that raise the occasion tasks. Learning of an
-; occasion is ordinary mail: the invitation letter's two sentences ({<host> invite
-; @self /aux <occ>} + {<occ> held-on <date>}) are adopted when @self reads his post. The
+; occasion is ordinary mail: reading the invitation letter he learns the host invited him
+; ({<host> invite-guest @self /aux <occ> /succ}) and the occasion ({<occ> held-on <date>}). The
 ; invitation, or organizing the occasion himself, obliges him to attend
 ; (reflexes/obligation-attend.mc); these drivers read that obligation and fire the DOING when the
 ; day has come, only the held-on date test riding (when). A day gone by unattended lapses
@@ -22,7 +22,7 @@
 (driver want-attend-guest-driver
   (role ?occ {?occ held-on ?held-on}
              {@self obligation {@self attend ?occ} ?}
-             {? invite @self ?occ}
+             {? invite-guest @self ?occ /succ}
     (when (date-is-today ?held-on))
     ; Desirability within the tier: 0 bedridden, a floor for a kill-driven crasher, else
     ; the warmth-scaled guest base.
@@ -34,7 +34,7 @@
     (effects (maintain-proposal {@self attend ?occ}))))
 
 (driver want-attend-host-driver
-  (role ?occ {@self organize ?occ}
+  (role ?occ {?occ host @self}
              {@self obligation {@self attend ?occ} ?}
              {?occ held-on ?held-on}
     (when (date-is-today ?held-on))

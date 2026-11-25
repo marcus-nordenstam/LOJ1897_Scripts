@@ -1201,8 +1201,6 @@ $form(FORM)
 { ?_I /pres calling $value(NP) } .
 " $sub_np(NP) has been buried "
 { $sub_np(NP) /pres condition [k buried ] } .
-" $sub_np(NP) was stolen from $value(NP) "
-{ $sub_np(NP) /past stolen-from $value(NP) } .
 " I leave $thing(NP) to $heir(NP) "
 { $heir(NP) inherit $thing(NP) ?_I } .
 " $heir(NP) inherits $thing(NP) from $benefactor(NP) "

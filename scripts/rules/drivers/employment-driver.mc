@@ -19,13 +19,13 @@
 ; driven by the recruit-staff duty) + recruit_actions.mc (the clerical writes).
 
 ; --- staff review: the boss reviews each worker he has assessed ------------------
-; Whoever holds the org's dismiss_staff / review_staff duty reads his own {?w work-standing}
+; Whoever holds the org's dismiss / promote-staff duty reads his own {?w work-standing}
 ; of each worker: below 0.4 risks the sack (the dismiss task), above 0.7 earns a promotion.
 ; The roll is latched, so the task holds until it concludes.
 (driver sack-review-driver
   (cooldown 1 m try-once)
   (rng-stream employment)
-  (belief ?duty-to {@self duty-to ?org dismiss_staff}:?duty-to
+  (belief ?duty-to {@self duty-to ?org dismiss}:?duty-to
     (role ?w    {?w work-standing ?ws}
       (when (and (!= ?w @self)
                  (> 0.4 ?ws)
@@ -36,7 +36,7 @@
 (driver promote-review-driver
   (cooldown 1 m try-once)
   (rng-stream employment)
-  (belief ?duty-to {@self duty-to ?org review_staff}:?duty-to
+  (belief ?duty-to {@self duty-to ?org promote-staff}:?duty-to
     (role ?w    {?w work-standing ?ws}
       (when (and (!= ?w @self)
                  (> ?ws 0.7)

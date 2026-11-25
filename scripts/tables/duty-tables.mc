@@ -11,20 +11,13 @@
 ; head-ness is a job KIND, weighted separately in the argmax score).
 ; ----------------------------------------------------------------------------
 
-; A duty is identified by the TASK it entails - a plain label symbol, NEVER a kind
-; ([k <duty>] would force the task to be a noun-kind and load before this table). The
-; held-duty belief {@self duty-to ?org <duty>} carries that symbol; behaviour dispatches
-; on it by symbol equality (duties are flat - no sub-duty hierarchy to need is-a).
+; A duty is the TASK it entails, named by that task's label: the held-duty belief
+; {@self duty-to ?org <duty>} carries it, and behaviour dispatches on it by equality.
 (define-table org_duties
   (fields kind duty)
-  (record (kind [k org])           (duty [k dismiss_staff]))
-  (record (kind [k org])           (duty [k review_staff]))
-  (record (kind [k org])           (duty [k keep_records]))
-  (record (kind [k org])           (duty [k recruit-staff]))
-  (record (kind [k household]) (duty [k provide_for]))
-  (record (kind [k household]) (duty [k protect]))
-  (record (kind [k church-org])    (duty [k officiate]))
-  (record (kind [k club-org])      (duty [k admit_member])))
+  (record (kind [k org]) (duty [k dismiss]))
+  (record (kind [k org]) (duty [k promote-staff]))
+  (record (kind [k org]) (duty [k recruit-staff])))
 
 (define-table level_rank
   (fields level rank)

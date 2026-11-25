@@ -81,17 +81,18 @@
   (effects
     (mint-emotion [k distress] ?actor 24)))
 
-; -- suffer-loss-act (patient lost something - theft discovery, ruin). The
-; agent slot is the LOST PROP (the culprit is unknown by design), so anger and
-; distress are FOCUSLESS and the pressure drives acquisitive deliberation, not
-; aggression. No actor row.
-(reflex {?prop suffer-loss-act @self ?suffer-loss-act}
+; -- suffer-loss-act (patient lost something - a theft, ruin). The agent slot is the one who
+; took it, often unknown, so the owner's anger and distress are FOCUSLESS and the pressure drives
+; acquisitive deliberation, not aggression. No actor row. A bystander feels for a patient he
+; knows as a person; the thief's own @unknown victim is no one to feel for.
+(reflex {?taker suffer-loss-act @self ?suffer-loss-act}
   (effects
     (mint-emotion [k anger] @nothing 72)
     (mint-emotion [k distress] @nothing 168)
     (mint-pressure [k resource-scarcity] @nothing 1440)))
 
-(reflex {?prop suffer-loss-act ?patient ?suffer-loss-act}
+(reflex {?taker suffer-loss-act ?patient ?suffer-loss-act}
+  (when (is-a ?patient [k human]))
   (effects (feel-for-misfortune ?patient ?suffer-loss-act)))
 
 ; -- coercion-act (forcible compulsion) --

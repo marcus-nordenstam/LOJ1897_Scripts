@@ -172,8 +172,8 @@
                         (begin-belief {?iocc venue ?ivenue-obj})))
               (if (and (substantial ?ifrom) -{?iocc hours ? ?})
                   (then (begin-belief {?iocc hours ?ifrom ?ito})))
-              ; The appointment itself - what the attend chain's guest rung reads.
-              (begin-belief {?ihost invite @self ?iocc}))))
+              ; The appointment itself: the host invited him, what the attend chain's guest rung reads.
+              (begin-belief {?ihost invite-guest @self ?iocc /succ}))))
       ; A book carries no writing a mind adopts: what reading it does is felt (reflexes/particulars.mc).
       (on [k book] @true)
       (else (adopt-msg (attr ?doc writing) ?doc ?READ)))

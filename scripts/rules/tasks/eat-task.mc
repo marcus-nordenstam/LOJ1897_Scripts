@@ -61,7 +61,7 @@
               (then
                 (if (not (spatial @self space ?room))
                     (then (maintain-proposal {@self enter-room ?room}))
-                    (else (bind (claim (stand-spot-by ?till)) ?spot)
+                    (else (bind (claim (stand-spot-in-reach-of ?till)) ?spot)
                           (if (is-spot ?spot) (then (maintain-proposal {@self go-to ?spot})))))))))
       (stage
         (effects
@@ -83,7 +83,7 @@
                 (then
                   (if (not (spatial @self space ?room))
                       (then (maintain-proposal {@self enter-room ?room}))
-                      (else (bind (claim (stand-spot-by ?larder)) ?spot)
+                      (else (bind (claim (stand-spot-in-reach-of ?larder)) ?spot)
                             (if (is-spot ?spot) (then (maintain-proposal {@self go-to ?spot}))))))))))
       (stage
         (effects

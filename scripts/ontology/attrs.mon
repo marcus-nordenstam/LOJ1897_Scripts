@@ -18,8 +18,8 @@
 ; Provenance marker (diagnostics). 1 = this NPC was created WITHOUT parents - a
 ; founder, or an immigrant minted from a parent-less spec - so it legitimately
 ; holds NO {@self mother/father} belief. 0 = born in-sim with parents (kin
-; seeded by mx_make_human's assert_kin_beliefs). Set once at creation in
-; mx_make_human. Lets diagnostics (msim `kin-census`, the Talkie kin picker)
+; seeded at birth, GIVE-BIRTH). Set once at creation (make-human-founder,
+; GIVE-BIRTH). Lets diagnostics (msim `kin-census`, the Talkie kin picker)
 ; tell "no parent belief because founder/immigrant" (expected) apart from "no
 ; parent belief because the kin belief was lost or never seeded" (a bug).
 (.attr parentless (.type int) (.range 0 1) (.imperceptible))
@@ -53,7 +53,7 @@
 
 ; Conditions & properties. Conceptual: kind-typed; @excl lives on the concept.
 ; condition is perceptible on sight: liveness (alive/dead) is visible, so a
-; hsim mind that observes someone internalizes {them condition alive|dead} - the
+; mind that observes someone internalizes {them condition alive|dead} - the
 ; perception-native replacement for an explicit liveness mint. THE one truth of whether
 ; a person lives: (die) writes it, and the engine reads it by its special id.
 (.attr condition (.default alive) (.spec-attr condition) (.per obs) (.auto-percept))
@@ -89,10 +89,9 @@
 ; Perceptible life-stage (the @excl concept + its 8 band kinds live in
 ; concepts.mon). age-band is what anyone SEES on sight - kind/gender/age-band are
 ; visible even to strangers - so it is (auto-percept): a mind that observes a
-; person internalizes {them age-band <band>} via mx_observe, with NO explicit mint.
+; person internalizes {them age-band <band>} by perceiving him, with NO explicit mint.
 ; OBS-only (like gender): self gets {@self age-band <band>} from the visual
-; self-observe inside update_self_awareness (it mirrors the (auto-percept) set in
-; hsim too). NOT int-feel - a feel+obs split on an @excl attr makes the FEEL and
+; self-observe inside update_self_awareness. NOT int-feel - a feel+obs split on an @excl attr makes the FEEL and
 ; visual passes end each other's belief, churning the self band to /past.
 ; Stamped with age by refresh-age (funcs/age.mc) at creation and on each birthday.
 (.attr age-band (.per obs) (.auto-percept))
@@ -138,7 +137,7 @@
 
 ; Personality & internal. sexual-orient is kind-typed; @excl lives on the
 ; concept in concepts.mon. Interests are NOT physical - they are seeded
-; directly as {@self interest <kind>} self-beliefs in mx_make_human (kinds
+; directly as {@self interest <kind>} self-beliefs at creation (kinds
 ; sampled from the `interest` subtree in concepts.mon) and propagated via the
 ; friend-tier belief mirror.
 (.attr sexual-orient (.per feel))
@@ -192,12 +191,6 @@
 (.attr tedium (.type float) (.range 0 1) (.imperceptible) (.think-mutable) (.state-flags-tar @excl))
 (.attr social-hunger (.type float) (.range -1 1) (.imperceptible) (.think-mutable) (.state-flags-tar @excl))
 
-; Emigration marker (0 / 1). Set by (mark-emigrating @self) in the per-NPC
-; emigration think event; the zero-role (sweep-emigrants) world-act collects
-; every entity carrying it and destroys them (mark-then-sweep, like burial).
-; Imperceptible - leaving is a private decision, not a visible-on-sight trait.
-(.attr emigrating (.type float) (.range 0 1) (.imperceptible))
-
 ; What he has drunk and not yet cleared, 0..1: DRINK adds to it, run_physiology clears it.
 (.attr intoxication (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.think-mutable) (.state-flags-tar @excl) (.continuous) (.belief-timeout 2 h))
 
@@ -212,7 +205,7 @@
 
 ; Big Five personality - the ten aspects of the Big Five Aspect Scale
 ; (DeYoung/Quilty/Peterson 2007), two per OCEAN domain. Genetic and heritable
-; (gaussian + mid-parent blend in mx_make_human), self-known via /feel. Each
+; (gaussian + mid-parent blend at creation, funcs/human-traits.mc), self-known via /feel. Each
 ; is a 0..1 float, population mean 0.5. Mirrored as {@self <aspect> <f>}
 ; self-beliefs; the appraisal pipeline, mood and the F3 classifiers read them.
 (.attr openness        (.type float) (.range 0 1) (.per feel) (.state-flags-tar @excl))
@@ -241,8 +234,8 @@
 
 ; Physical traits (PR-3b 2026-05-25). 0..1 floats with population mean 0.5,
 ; parallel shape to the Big Five aspects. Genetic + heritable (mid-parent
-; gaussian, to be wired in mx_make_human alongside the existing personality
-; synthesis); age-decay over the lifespan lands in a follow-up. Both /feel
+; gaussian, to be wired into the personality synthesis at creation,
+; funcs/human-traits.mc); age-decay over the lifespan lands in a follow-up. Both /feel
 ; (the NPC's own body-awareness) and /obs (others observe build, gait,
 ; stamina from outward signs). Read by perpetration.hsc method rows via
 ; (attr ?actor <trait>) gates - strength for bludgeon/strangle, dexterity
@@ -286,10 +279,8 @@
 ; it is on (SCRIBBLE writes it).
 (.attr scribbles (.type pattern) (.per obs) (.auto-percept) (.state-flags-tar @msg @S))
 ; How hard the entity is being gripped. 0=loose, 1=hard
-(.attr grip-force (.type int) (.range 0 1) (.imperceptible))
 
 ; Stack
-(.attr stack-label (.type str) (.per obs) (.auto-percept) (.state-flags-tar @excl))
 ; Filing membership + order live in the placement index (whereabouts_chains
 ; stack edges: the list head is the exposed item, bury re-links to the tail) -
 ; there are no items/top/in-stack attrs.
@@ -310,12 +301,6 @@
 (.attr fog (.type kind strength-measurement) (.default none) (.per obs) (.auto-percept) (.belief-timeout 1 h))
 (.attr wind (.type kind strength-measurement) (.default none) (.per obs) (.auto-percept) (.belief-timeout 1 h))
 (.attr sky (.type kind sky-condition) (.default clear) (.per obs) (.auto-percept) (.belief-timeout 1 h))
-
-; Region mood - non-sentient archetype, so per Q4 we keep mood state on the
-; region itself as parallel-array attrs. Updated by run_region_mood_pass.
-(.attr mood-kinds (.type kind mood array 8) (.state "mood") (.per obs) (.auto-percept) (.belief-timeout 30 min))
-(.attr mood-intensities (.type int array 8) (.range 0 100) (.per obs) (.belief-timeout 30 min))
-(.attr mood-set-dates (.type date array 8) (.imperceptible))
 
 ; Premises open/closed STATUS (no-telepathy teardown). A perceivable PHYSICAL fact the
 ; owner's closure act sets on the BUILDING via (shutter-building ?wp) (closure_macros.mc),
@@ -347,7 +332,6 @@
 (.attr integrity (.default intact) (.per obs) (.auto-percept) (.nav-gate))
 ; Era bounds - the building physically exists from era-min to era-max.
 (.attr era-min (.type date) (.imperceptible))
-(.attr era-max (.type date) (.imperceptible))
 ; Civic address - a first-class [a number street postfix unit] value, the address twin of
 ; `name`. A ROAD carries the numberless form [a _ compton ave]; a BUILDING or addressed
 ; exterior space composes its number onto its road's: [a 14 compton ave]; a sub-let
@@ -391,17 +375,9 @@
 
 ; Fluid
 (.attr fluid-amount (.type float) (.range 0 1) (.per obs) (.auto-percept) (.state-flags-tar @excl) (.belief-timeout 15 min))
-; Poison taint on a drink fluid (interrogation detail plan): the concrete
-; poison kind (Objects.mon `fluid > poison`) a wine / tea / water fluid was
-; laced with. IMPERCEPTIBLE - poison in a drink is not seen by looking; it
-; is the forensic ground truth a chemical-analysis action reveals, the
-; physical complement to the perpetrator's `add_substance` act-record
-; belief (a fluid can be tainted with one poison at a time). Kind-typed so
-; the value is an ontology term end to end.
-(.attr taint (.type kind substance) (.imperceptible) (.state-flags-tar @excl))
 
 ; The forensic-trace attr. Holds up to 4 leaf kinds of the `blemish` taxonomy
-; (Objects.mon: wound / stain / mark), in any mix - a puncture-wound, a
+; (things.mon: wound / stain / mark), in any mix - a puncture-wound, a
 ; blood-stain and a tool-mark on the same body-part is ONE attr write. The
 ; state-name override makes the singular `blemish` the state label the
 ; transmitter plural-expands into `{?host blemish <atom>}` beliefs. /obs +
@@ -442,6 +418,5 @@
 
 ; Road spline geometry is DECLARED per-archetype via (spatial spline) - there
 ; is no spline attr. Per-entity CVs are written by Game.cc's LoadScene bridge
-; via mx_write_spline_attr; junctions auto-derive at scene load by
-; Environment::resolve_road_network clustering endpoints.
-; See Merlin/Docs/road_network_plan.md.
+; via t_environment::write_spline_attr; junctions auto-derive at scene load by
+; resolve_road_network clustering endpoints.

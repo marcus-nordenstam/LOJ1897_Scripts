@@ -65,7 +65,7 @@
 
 ; Where he stands at a thing: by anything he has a box for, else toward the box he remembers.
 (define-func go-thing-stand-spot (?dest)
-  (cond (case (substantial (tolerate (spatial ?dest bounds))) (stand-spot-by ?dest))
+  (cond (case (substantial (tolerate (spatial ?dest bounds))) (stand-spot-in-reach-of ?dest))
         (else (go-travel-spot ?dest))): ?spot
   ?spot)
 

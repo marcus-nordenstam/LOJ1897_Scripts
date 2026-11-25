@@ -5,9 +5,9 @@
 ; humiliate ?victim} belief IS the deed memory; the crime row records it. A dead
 ; victim -> abandon.
 ;
-; INTERIM content: the SAY carries the class-tagged {@self public-humiliation ?victim}
-; fact (what the victim perceives and construes). The quoted barb-content ladder (the
-; actual words) is the deferred follow-up that replaces this with a (tell-to) barb fact.
+; INTERIM content: the SAY carries the deed itself, {@self humiliate ?victim} (what the victim
+; perceives and construes). The quoted barb-content ladder (the actual words) is the deferred
+; follow-up that replaces this with a (tell-to) barb fact.
 ; ----------------------------------------------------------------------------
 
 (task {@self humiliate ?victim}:?humiliate
@@ -15,6 +15,7 @@
   (obs)
   (tar [k human] @object)
   (construed-act degrade-act wrong-act)
+  (facets gossip-worthy) (tell-rank 4)
   (and
     (try
       (role ?vhome {?victim home ?vhome}
@@ -28,7 +29,7 @@
                  -{@self SAY ? ?victim /succ /caused_by ?humiliate}))
       (declare-utility always-pick)
       (effects (maintain-intent
-                 {@self intent {@self SAY (msg /utterable [] {@self public-humiliation ?victim}) ?victim}})))
+                 {@self intent {@self SAY (msg /utterable [] {@self humiliate ?victim}) ?victim}})))
     (try
       (belief {@self SAY ? ?victim /succ /caused_by ?humiliate}
         (effects

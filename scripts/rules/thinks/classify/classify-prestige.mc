@@ -1,13 +1,13 @@
 ; ----------------------------------------------------------------------------
 ; prestige (classifier). Public standing as the 0..1 {@self prestige} float the
 ; class-situation and social-trajectory role-gates read: the job-rank curve
-; (prestige_by_rank below, headship at the top) plus a capped
-; sporting-victory bonus and a bump for a proficient or virtuoso skill-level in a
+; (prestige_by_rank below, headship at the top) plus a bump for a proficient or
+; virtuoso skill-level in a
 ; publicly-esteemed domain (performance art / academic field / martial).
 ;
 ; A value dim, not a band: prestige is a magnitude its consumers weight, so it is
 ; a plain float self-belief (@excl - a re-assert replaces), not a mint-band.
-; Monthly cooldown: job level, wins and skill bands all drift continuously.
+; Monthly cooldown: job level and skill bands drift continuously.
 ; ----------------------------------------------------------------------------
 
 ; job rank -> the prestige dimension it confers (0..1). rank is the level_rank
@@ -41,7 +41,6 @@
               (else 0)) ?rank)
       (begin-belief {@self prestige
         (clamp (+ (flip (table-match prestige_by_rank rank ?rank prestige ?curve) ?curve 0.15)
-                  (min (* (count (every {@self win ?}) /float) 0.04) 0.20)
                   (* 0.15
                      (min (+ (prob {@self skill-level [k performance-art] [k proficient|virtuoso]})
                              (prob {@self skill-level [k academic-field]  [k proficient|virtuoso]})

@@ -16,19 +16,19 @@
                   -{@self fiancee ?partner}
         (effects (maintain-proposal {@self propose-marriage ?partner}))))
     (try
-      (role ?occ {@self organize [k wedding]:?occ}
-                 -{@self invite ?partner ?occ}
+      (role ?occ [k wedding] {?occ host @self}
+                 -{@self invite-guest ?partner ?occ /succ}
         (effects (maintain-proposal {@self invite-guest ?partner ?occ} /quit-trying-on-fail))))
     (try
-      (role ?occ {@self organize [k wedding]:?occ} {?occ held-on ?held-on}
+      (role ?occ [k wedding] {?occ host @self} {?occ held-on ?held-on}
         (when (date-is-today ?held-on))
         (effects (maintain-proposal {@self wed ?partner}))))
     (try
-      (role ?occ [k wedding] {?partner invite @self ?occ} {?occ held-on ?held-on}
+      (role ?occ [k wedding] {?partner invite-guest @self ?occ /succ} {?occ held-on ?held-on}
         (when (date-is-today ?held-on))
         (effects (maintain-proposal {@self wed ?partner}))))
     (try
       (belief {@self gender [k female]}
                   {@self fiancee ?partner}
-                  (none {@self organize [k wedding]})
-        (effects (maintain-proposal {@self plan-gathering [k wedding] (wedding-date)}))))))
+                  -{@self plan-occasion [k wedding] ? /succ}
+        (effects (maintain-proposal {@self plan-occasion [k wedding] (wedding-date)}))))))

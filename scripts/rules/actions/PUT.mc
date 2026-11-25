@@ -1,15 +1,9 @@
 ; ----------------------------------------------------------------------------
-; PUT ?item ?dest - the unpresented shortcut: the thing is now at ?dest. No reach, no
-; hand travel. It absorbs hsim's LEFT-PUT / RIGHT-PUT and DROP, which were never three
-; deeds: dropping is putting where you stand.
+; PUT ?item ?spot - the unpresented shortcut: the thing is now on ?spot, a spot the proposer
+; chose and claimed. No stance, no reach: he need only be in the spot's space.
 ;
 ; THE HAND IS DERIVED, only so its grip can be cleared, which is why this act is not
-; sided and sits on the body motor. PUT and UNGRASP carrying different motors is not a
-; breach of "a motor is LOD-independent" - that rule binds ONE action across LODs, and
-; these are two actions (action_unification_plan.md 5.3).
-;
-; ?spot IS A CLAIMED SPOT - the task claimed it with (rest-spot ..) and hands it in - so
-; the thing is put down on a table or on the floor of a room, never vaguely in it.
+; sided and sits on the body motor.
 ; ----------------------------------------------------------------------------
 
 (action {@self PUT ?item ?spot}:?PUT

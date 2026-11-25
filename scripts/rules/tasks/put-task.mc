@@ -1,22 +1,48 @@
 ; ----------------------------------------------------------------------------
-; put ?item ?dest - set the held item down at ?dest, a space or a surface. The task
-; CLAIMS the spot the thing will rest on - polling the search until it answers one - and
-; hands it to the act; the claim is the rung's and lapses with it. The outcome try
-; concludes once the put succeeded /caused_by this task.
-;
-; UNPRESENTED ONLY, for as long as PUT is: the presented branch reaches the gripping hand
-; to the spot and opens with UNGRASP (action_unification_plan.md 5.9).
+; put ?item ?spot - set the held item down on ?spot, which the proposer chose and claimed.
+; Unpresented, he need only be in the spot's space: PUT sets the thing there. Presented, he claims
+; a stance within reach of the spot - waiting while every stance is taken, failing only when none can
+; be stood at - goes to it, faces the spot, reaches the gripping hand to it and opens the hand (UNGRASP).
 ; ----------------------------------------------------------------------------
 
-(task {@self put ?item ?dest}:?put
+(task {@self put ?item ?spot}:?put
   (belief-timeout 5 min)
   (tar @excl [k physical-object] @object)
   (and
     (try
       (lod unpresented)
+      (role ?space (spatial ?spot space)
+        (belief (not (within-space @self ?space))
+          (effects (maintain-proposal {@self enter-room ?space})))))
+    (try
+      (lod unpresented)
+      (role ?space (spatial ?spot space)
+        (belief (within-space @self ?space)
+          (when (substantial (spatial ?item gripped-by)))
+          (effects (maintain-proposal {@self PUT ?item ?spot})))))
+    (try
+      (lod presented)
+      (when (poll (not (stand-spot-in-reach-exists ?spot))))
+      (effects (set-outcome ?put /fail)))
+    (sequence
+      (lod presented)
       (when (substantial (spatial ?item gripped-by)))
-      (when (poll (claim (rest-spot ?dest ?item) ?item): ?spot))
-      (effects (maintain-proposal {@self PUT ?item ?spot})))
+      (stage
+        (bind (claim (stand-spot-in-reach-of ?spot)) ?stance)
+        (effects
+          (if (not (overlaps ?stance @self))
+              (then (maintain-proposal {@self go-to ?stance})))))
+      (stage
+        (bind (spatial ?item gripped-by) ?hand)
+        (effects (maintain-proposal {@self TURN-TO ?spot})))
+      (stage
+        (effects (maintain-proposal {@self REACH-FOR ?spot ?hand})))
+      (stage
+        (when (spatial @self can-reach ?spot))
+        (effects (maintain-proposal {@self UNGRASP ?spot ?hand}))))
     (try
       (belief {@self /succ PUT ?item ? /caused_by ?put}
+        (effects (set-outcome ?put /succ))))
+    (try
+      (belief {@self /succ UNGRASP ?spot ? /caused_by ?put}
         (effects (set-outcome ?put /succ))))))

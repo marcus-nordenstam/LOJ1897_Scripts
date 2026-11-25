@@ -11,21 +11,20 @@
 (define-macro session-drinks () 3)
 (define-macro drink-interval-minutes () 60)
 
-; Where he stands to take ?glass off the bar, once ?glass is his: @fail while another holds it.
-(define-func claimed-stand-by (?glass)
-  (if (claim ?glass) (then (claim (stand-spot-by ?glass))) (else @fail)))
-
 (task {@self go-drink}:?go-drink
   (belief-timeout 3 h)
   (running-requirements (stands-in-room-of [k bar-room] [k pub-building]))
-  ; Ending with a glass in hand, he sets it down before anything else takes him.
+  ; Ending with a glass in hand, he sets it down on the nearest free table-top before anything
+  ; else takes him.
   (closing
     (sequence
       (stage
         (effects
           (bind (held-glass @self) ?glass)
           (if (substantial ?glass)
-              (then (maintain-proposal {@self put ?glass (spatial @self space)})))))
+              (then (claim (table-top-spot ?glass (spatial @self space)) ?glass): ?spot
+                    (if (is-spot ?spot)
+                        (then (maintain-proposal {@self put ?glass ?spot})))))))
       (stage
         (effects (done-closing ?go-drink)))))
   (and
@@ -38,11 +37,12 @@
     (try
       (role ?fluid [k fluid] (= (drinker-of ?fluid) @self)
         (effects (maintain-proposal {@self DRINK ?fluid}))))
-    ; An empty glass in hand: set it down.
+    ; An empty glass in hand: set it down on the nearest free table-top.
     (try
       (role ?glass [k drinking-glass] (= (spatial ?glass held-by) @self)
         (when (unsubstantial (glass-drink ?glass)))
-        (effects (maintain-proposal {@self put ?glass (spatial @self space)}))))
+        (when (poll (claim (table-top-spot ?glass (spatial @self space)) ?glass): ?spot))
+        (effects (maintain-proposal {@self put ?glass ?spot}))))
     ; Hand free, the session not done and the hour since the last drink gone: fetch a full
     ; glass off the bar, the drink he is drawn to most likely.
     (sequence
@@ -53,12 +53,10 @@
         (role ?glass [k drinking-glass] (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))
                                         (claimable ?glass)
+                                        -{@self get ?glass /fail /caused_by ?go-drink}
                                         (substantial (glass-drink ?glass))
                                         (select (score (drink-appeal (kind (glass-drink ?glass))))
                                                 (policy roulette)))
-        (when (claimed-stand-by ?glass): ?spot)
-        (effects (maintain-proposal {@self go-to ?spot})))
-      (stage
         (effects (maintain-proposal {@self get ?glass}))))
     ; STAY: he keeps to the bar-room while he is at it; nothing below his outing's band walks him out.
     (try (declare-utility fallback)

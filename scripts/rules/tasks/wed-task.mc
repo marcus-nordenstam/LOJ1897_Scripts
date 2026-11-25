@@ -16,7 +16,7 @@
   (hosts social reply occasion enter-talk)
   (tar [k human] @object)
   (role ?occ [k wedding] {?occ hours ?start ?end} {?occ venue ?venue}
-             (or {@self organize ?occ} {?partner invite @self ?occ})
+             (or {?occ host @self} {?partner invite-guest @self ?occ /succ})
              (select (policy first-match))
     (and
       (try
@@ -29,9 +29,9 @@
           (when (hours (- ?start (attend-prep-lead)) ?end))
           (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self spouse ?partner}) ?partner}}))))
       ; Both at the venue in different rooms, the one invited goes into the room he knows the other
-      ; is in; the one who organized waits, so the two never cross.
+      ; is in; the host waits, so the two never cross.
       (try
-        (belief {@self fiancee ?partner} -{@self spouse ?} -{@self organize ?occ}
+        (belief {@self fiancee ?partner} -{@self spouse ?} -{?occ host @self}
                     (within-place @self ?venue)
                     (within-place ?partner ?venue)
                     -{@self SAY ? ?partner /succ /caused_by ?wed}

@@ -39,4 +39,4 @@
       (role ?shop [k shop] (select (policy first-match))
         (when (> (crime-scale) 0.0))
         (declare-utility fallback)
-        (effects (maintain-proposal {@self steal ?kind}))))))
+        (effects (maintain-proposal {@self steal @unknown ?kind}))))))

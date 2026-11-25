@@ -61,7 +61,7 @@
 "enrolling at school"                   matriculate                 .
 "opening the shop"                      open-till                   .
 "settling a debt"                       pay                         .
-"planning a gathering"                  plan-gathering              .
+"planning a gathering"                  plan-occasion               .
 "putting money away"                    pocket-coins                .
 "posting an advertisement"              post-ad                     .
 "preparing an application"              prepare-application         .
@@ -158,7 +158,7 @@
 "enrolled at school"              matriculate .
 "opened the shop"                 open-till .
 "settled a debt"                  pay .
-"planned a gathering"             plan-gathering .
+"planned a gathering"             plan-occasion .
 "put money away"                  pocket-coins .
 "posted an advertisement"         post-ad .
 "prepared an application"         prepare-application .
@@ -254,7 +254,7 @@
 "enrol at school"                       matriculate                 .
 "open the shop"                         open-till                   .
 "settle a debt"                         pay                         .
-"plan a gathering"                      plan-gathering              .
+"plan a gathering"                      plan-occasion               .
 "put some money away"                   pocket-coins                .
 "post an advertisement"                 post-ad                     .
 "prepare an application"                prepare-application         .

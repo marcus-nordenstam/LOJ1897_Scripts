@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; plan-gathering ?kind ?date - the host STAGES an occasion held on ?date and has an
+; plan-occasion ?kind ?date - the host STAGES an occasion held on ?date and has an
 ; invitation carried to every friend whose home he can place.
 ;
 ; Staging is MENTAL: an occasion is a Mental Object (concepts.mon `occasion`), never an
@@ -12,7 +12,7 @@
 ; re-reads it instead of inventing a second gathering for the same evening.
 ;
 ; Staging is all this task does, and it concludes the moment it is done. INVITING is
-; not part of it: it is a standing condition (I organize an occasion, this friend has
+; not part of it: it is a standing condition (I host an occasion, this friend has
 ; no invitation yet) that raises one invite-guest per guest, so it lives in a driver -
 ; a sibling rung here would die with the task the instant the staging concluded.
 ; ----------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 
 (include "../../macros/occasion-macros.mc")
 
-(task {@self plan-gathering ?kind ?date}:?plan-gathering
+(task {@self plan-occasion ?kind ?date}:?plan-occasion
   (belief-timeout 1 h)
   (preparatory)
   (sequence
@@ -29,11 +29,11 @@
       ; The occasion itself - invented once, then read back from the blackboard.
       (stage
         (effects
-          (if (bb-any ?plan-gathering occasion)
-              (then (bind (bb-read ?plan-gathering occasion) ?occ))
+          (if (bb-any ?plan-occasion occasion)
+              (then (bind (bb-read ?plan-occasion occasion) ?occ))
               (else
                 (o /invent ?kind): ?occ
-                (bb-write ?plan-gathering occasion ?occ)))))
+                (bb-write ?plan-occasion occasion ?occ)))))
 
       ; Its constitutive facts, each gated on what is already there, so a restarted stage adds
       ; nothing twice.
@@ -42,10 +42,9 @@
           (if (none {?occ host ?})         (then (begin-belief {?occ host @self})))
           (if (none {?occ venue ?})        (then (begin-belief {?occ venue ?my-home})))
           (if (none {?occ hours ?})        (then (begin-belief {?occ hours (occasion-start-hour) (occasion-end-hour)})))
-          (if (none {?occ held-on ?})      (then (begin-belief {?occ held-on ?date})))
-          (begin-belief {@self organize ?occ})))
+          (if (none {?occ held-on ?})      (then (begin-belief {?occ held-on ?date})))))
 
       (stage
         (effects
-          (bb-clear ?plan-gathering occasion)
-          (set-outcome ?plan-gathering /succ))))))
+          (bb-clear ?plan-occasion occasion)
+          (set-outcome ?plan-occasion /succ))))))

@@ -6,8 +6,8 @@
 ; motor per belief from the side-bearing value in the aux slot, so one action serves
 ; both hands and the two labels disappear (action_unification_plan.md 5.2 finding 1).
 ;
-; Presented, the task has already looked, turned and reached, so the hand is at the
-; thing; unpresented, co-location is the whole precondition. THE GRIP IS THE SAME
+; Presented, the task has already stood within reach and reached, so the hand is at the
+; thing; unpresented, being in its space is the whole precondition. THE GRIP IS THE SAME
 ; EITHER WAY, which is why this body does not branch - only the picture does.
 ;
 ; Its .act said run = 0 (the presented gesture is instantaneous once the reach has
@@ -27,9 +27,11 @@
     (preroll 0.0) (in 0.05) (out 0.05))
 
   (effects
-    ; The proposer's job, asserted here: a rule that proposes a grasp it cannot reach,
-    ; or with a full hand, is the authoring error and not this act's problem.
-    (check (spatial @self can-reach ?item /env))
+    ; The proposer's job, asserted here: a grasp from beyond reach (unpresented: from outside
+    ; the thing's space), or with a full hand, is the authoring error and not this act's problem.
+    (if (presented-lod)
+        (then (check (spatial @self can-reach ?item /env)))
+        (else (check (overlaps ?item (spatial @self space)))))
     (check (empty (spatial ?hand grip /env)))
     (grip-into-hand ?item ?hand)
     ; A thing in a hand is a thing you can see - which matters when it was STOWED and

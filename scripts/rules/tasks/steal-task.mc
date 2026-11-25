@@ -1,16 +1,17 @@
 ; ----------------------------------------------------------------------------
-; steal ?kind - take an instance of ?kind WITHOUT paying, when unwatched. The crime
+; steal ?victim ?kind - take an instance of ?kind WITHOUT paying, when unwatched. The crime
 ; twin of buy: same source-walk (to a shop that stocks the kind), but the grip is
 ; gated on (nobody-watching) - a snatch waits for the shelf to be unobserved - and no
-; coin changes hands. The wronged party is the source's proprietor; the take concludes
-; the theft and lands the crime row. The ended {@self steal ?kind} belief IS the
-; deed memory (act/state doctrine) - no fiat record. A shop is known: the acquire driver
+; coin changes hands. ?victim is the one robbed as the thief knows him: @unknown for a shop
+; whose owner he does not know. The owner who discovers the loss, is told of it or sees it
+; holds his own copy, {?thief steal @self ?kind}. The ended {@self steal ?victim ?kind} belief
+; IS the deed memory (act/state doctrine) - no fiat record. A shop is known: the acquire driver
 ; searches for one first.
 ; ----------------------------------------------------------------------------
 
 (include "../../macros/acquisition-macros.mc")
 
-(task {@self steal ?kind}:?steal
+(task {@self steal ?victim ?kind}:?steal
   (salient)
   (salient-after 2 h)
   (salient-around 100 1 h)
@@ -18,7 +19,8 @@
   (obs)
   (track-skill-level [k illicit])
   (tar ?)
-  (construed-act appropriation-act wrong-act) (theme thief-to) (contradicts property)
+  (aux ?)
+  (construed-act appropriation-act wrong-act suffer-loss-act) (theme thief-to) (contradicts property)
   (facets reportable_crime blackmailable)
   (and
     ; not at a source -> head to a shop @self KNOWS that stocks the kind.

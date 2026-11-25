@@ -124,11 +124,11 @@
       (then (find-spot ?item [/on_floor_of ?dest]))
       (else (find-spot ?item [/on_top_of ?dest]))))
 
-; Where world-gen sets a new ?kind down in ?bldg: a free spot on a writing-desk or table in
-; any of its rooms, else a room's floor. Mindless: the world is read as it stands and
-; nothing is claimed - each call sees what the calls before it placed.
-(define-func seed-rest-spot (?place ?kind)
-  (spatial ?place room /env): ?found
+; Where world-gen sets a new ?kind down on a table in ?place: a free spot on a writing-desk or
+; table in any of its rooms, @fail when none has room. Mindless: the world is read as it stands
+; and nothing is claimed - each call sees what the calls before it placed.
+(define-func seed-table-spot (?place ?kind)
+  (bind @fail ?found)
   (for-each ?room (spatial ?place rooms /env)
     (if (is-spot ?found) (then (break)))
     (for-each ?surface (spatial ?room contents [k furniture] /env)
@@ -139,6 +139,54 @@
               (bind ?spot ?found)
               (break)))))))
   ?found)
+
+; Where world-gen sets a new ?kind down in ?place: on a table (seed-table-spot), else a room's floor.
+(define-func seed-rest-spot (?place ?kind)
+  (seed-table-spot ?place ?kind): ?found
+  (flip (is-spot ?found) ?found (spatial ?place room /env)))
+
+; The better of ?best and the free spot on top of ?surface where ?item fits: the one nearer @self.
+(define-func nearer-top-spot (?item ?surface ?best)
+  (find-spot ?item [/on_top_of ?surface]): ?spot
+  (cond (case (not (is-spot ?spot)) ?best)
+        (case (not (is-spot ?best)) ?spot)
+        (case (< (distance ?spot @self) (distance ?best @self)) ?spot)
+        (else ?best)))
+
+; The free spot nearest @self on any table-top he knows in ?room - a table, a counter or a desk.
+; @fail when none has room.
+(define-func table-top-spot (?item ?room)
+  (bind @fail ?best)
+  (for-each ?surface (spatial ?room contents [k furniture])
+    (if (or (is-a ?surface [k table]) (is-a ?surface [k counter]) (is-a ?surface [k writing-desk]))
+        (then (bind (nearer-top-spot ?item ?surface ?best) ?best))))
+  ?best)
+
+; The free spot nearest @self on a writing desk he knows in ?place, a building or a unit.
+(define-func desk-spot (?item ?place)
+  (bind @fail ?best)
+  (for-each ?room (spatial ?place rooms)
+    (for-each ?desk (spatial ?room contents [k writing-desk])
+      (bind (nearer-top-spot ?item ?desk ?best) ?best)))
+  ?best)
+
+; The outgoing mail stack @self knows in ?place, a building or a unit; @nothing when he knows none.
+(define-func out-stack-in (?place)
+  (bind @nothing ?found)
+  (for-each ?room (spatial ?place rooms)
+    (for-each ?stack (spatial ?room contents [k outgoing-mail-stack])
+      (bind ?stack ?found)))
+  ?found)
+
+; Where a shopkeeper sets the till in ?room: at one end of a counter, the end against the wall.
+(define-func till-spot (?till ?room)
+  (bind @fail ?spot)
+  (for-each ?counter (spatial ?room contents [k counter])
+    (find-spot ?till [/on_wall_of ?room] [/near ?counter]): ?wall-spot
+    (if (is-spot ?wall-spot)
+        (then (bind (find-spot ?till [/on_top_of ?counter] [/near ?wall-spot]) ?spot)
+              (if (is-spot ?spot) (then (break))))))
+  ?spot)
 
 ; ?barrier bars the way as @self believes it: shut and unbroken. @nothing bars nothing.
 (define-func barred (?barrier)
@@ -168,22 +216,27 @@
   (check (or (not (is-spot ?spot)) (= (spatial ?spot space) ?space)))
   ?spot)
 
-; Where @self stands to be BY a thing: the free floor spot of its space nearest it, within reach
-; of it; @fail while every such stance is taken. Not the spot before its face - a thing set on
-; furniture has the furniture there.
-(define-func stand-spot-by (?ent)
+; Where @self stands within reach of a thing or a spot: the free floor spot of its space nearest
+; it from which he reaches it; @fail while every such stance is taken.
+(define-func stand-spot-in-reach-of (?ent)
   (spatial ?ent space): ?space
   (find-spot @self [/on_floor_of ?space] [/near ?ent] [/at_or_near @self]
                        [/can_reach ?ent]): ?spot
   (check (or (not (is-spot ?spot)) (= (spatial ?spot space) ?space)))
   ?spot)
 
+; There is a stance within reach of ?ent, though others may hold every one: it can be stood at,
+; crowd or no crowd.
+(define-func stand-spot-in-reach-exists (?ent)
+  (is-spot (find-spot @self [/on_floor_of (spatial ?ent space)] [/near ?ent] [/at_or_near @self]
+                      [/can_reach ?ent] /unclaimed)))
+
 ; Where @self stands to face a man: the free floor before his front nearest him, else beside him
 ; when his front is taken - within reach of him either way.
 (define-func stand-spot-before (?person)
   (find-spot @self [/in_front_of ?person] [/near ?person] [/at_or_near @self]
                        [/can_reach ?person]): ?front
-  (if (is-spot ?front) (then ?front) (else (stand-spot-by ?person))))
+  (if (is-spot ?front) (then ?front) (else (stand-spot-in-reach-of ?person))))
 
 ; Where @self stands to talk with a man: before him, face to face, as stand-spot-before stands
 ; him; that taken, the free floor of his space nearest him - within his hearing, not his reach.

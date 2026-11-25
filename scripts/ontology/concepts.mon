@@ -113,7 +113,7 @@
 
   ; Observable locomotion level - the physical-mobility state, mirrored
   ; directly as a belief (like `condition` / `alertness`; no separate
-  ; relation). Derived in hsim_derive::classify-physical-mobility from
+  ; relation). Derived by classify-physical-mobility from
   ; condition + awareness + age. Distinct from `alertness` (sleep / wake),
   ; from `condition` (alive / dead) and from `awareness` (awake / asleep /
   ; unconscious): physical-mobility captures what an NPC can DO physically when
@@ -130,7 +130,7 @@
   ; engineering, soldiering): same musician (calling=music) can hold
   ; life-aim=wealth-aim (mercenary success), life-aim=legacy-aim (be
   ; remembered), or life-aim=belonging-aim (just play in the local pub
-  ; band). Derived annually by hsim_derive::classify-life-aim from
+  ; band). Derived annually by classify-life-aim from
   ; substrate (Big Five + Dark Tetrad + class trajectory + bond counts
   ; + worship). NOT @excl - the classifier explicitly end-dates the
   ; prior dominant life-aim belief on a qualitative shift (PR-aim-
@@ -288,11 +288,6 @@
   (incident
     (.. burglary domestic-violence accident-incident duel illness-complication))
 
-  ; Region mood components (the mood-kinds attr is plural - a region carries
-  ; several at once, so no @excl).
-  (mood
-    (.. anti-aristocratic anti-outsider plague-fear pro-reform war-weariness))
-
   ; Personal emotion - transient affective states, held as the state
   ; {subject emotion <kind>} (states.mon). Its sub is human, so {?other emotion anger} is a
   ; valid held belief (theory of mind for free). Non-@excl: emotions
@@ -340,13 +335,13 @@
   ; 10.3-AFFECT item E). Target of the `justify` attitude
   ; (states.mon): {@self justify they-deserved-it /aux <victim>}. The held
   ; narrative discounts inhibition; a guilty NPC's justify beliefs are
-  ; queryable through interrogation in isim. Different perpetrators hold
+  ; queryable through interrogation. Different perpetrators hold
   ; different narratives; a non-guilty NPC holds none.
   (narrative
     (.. they-deserved-it i-had-no-choice it-was-necessary everyone-does-this i-was-protecting-kin they-are-subhuman the-law-is-unjust self-defense))
 
   ; Role-identities an NPC self-identifies as. Held as {@self identity
-  ; <role>} self-beliefs; derived by hsim_derive::classify_identities from
+  ; <role>} self-beliefs; derived by the identity classifiers from
   ; substrate state (kids -> parent, spouse -> spouse, job -> worker,
   ; church member -> christian, class + gender -> gentleman / lady, job
   ; kind -> merchant / servant / soldier / steward, Dark Tetrad attr ->
@@ -393,12 +388,10 @@
   ; folded into `domain` (PR-skill-life): music/theatre/literature ->
   ; performance-art, history/science -> academic-field, riding -> martial,
   ; sports -> athletics, religion/spiritualism -> devotional, antiques ->
-  ; avocation, suffrage -> civic. Still seeded as hereditary self-beliefs in
-  ; mx_make_human and grown / shed by interest_acquired / interest_lost.
+  ; avocation, suffrage -> civic. Seeded as hereditary self-beliefs at creation
+  ; (make-human-founder).
 
-  ; Competitive sports - the target of the win achievement
-  ; belief (states.mon), written by the sporting_event hsim event. A `sport`
-  ; is the competition discipline; distinct from the `sports` interest above.
+  ; Competitive sports. A `sport` is the competition discipline; distinct from the `sports` interest above.
   (sport
     (.. cricket rowing rugby horse-racing))
 
@@ -427,12 +420,12 @@
     ; each invitee, and any onlooker each mint their OWN occasion object, all
     ; anchored to the SHARED env entities (the host NPC + the venue building) plus
     ; the date, so cross-mind agreement falls out of the shared anchors - there is
-    ; no ground-truth occasion entity, name string, or hsim-side ledger. Decorated
+    ; no ground-truth occasion entity, name string or ledger. Decorated
     ; with {<occ> host <human>} / {<occ> venue <building>} / {<occ> date <date>} /
     ; {<occ> hours <start> /aux <end>} (states.mon). The constitutive identity pair
     ; is {host, date} (a host throws at most one thing per date). The appointment
-    ; beliefs that carry it are {@self organize <occ>} (host) and the told copy
-    ; of the host's own {<host> invite @self /aux <occ>} (guest).
+    ; beliefs that carry it are {@self organize <occ>} (host) and the host's
+    ; concluded {<host> invite-guest @self /aux <occ> /succ} (guest).
     (occasion (.anchors host held-on)
       (.decorations (.states host venue held-on hours))
       (.. dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day))
@@ -520,7 +513,7 @@
     ; hears of one and later learns its name knows it for the org it already knew of.
     (org (.anchors name)
       (.decorations
-        (.states employee-register membership-roll sell duty-holder display-ad founder job owns-building
+        (.states employee-register membership-roll duty-holder display-ad founder job owns-building
                 record workplace))
       (edu
         (.. apprenticeship-org private-school state-school university))
@@ -554,9 +547,8 @@
                     pawnbroker hotel-org restaurant-org bookseller grocer pub-org apothecary-org
                     barbershop-org antiques-shop theatre-org)
           ; A property business. Covers both the landed / agricultural
-          ; estate and the residential-letting company a landlord runs
-          ; (hsim::become_landlord founds one and hires the founder as its
-          ; `landlord`). Owns property, generates revenue, employs people,
+          ; estate and the residential-letting company a landlord runs.
+          ; Owns property, generates revenue, employs people,
           ; and is sold / inherited / dissolved by the ordinary org
           ; lifecycle - being a landlord is therefore not a special case.
           (.. estate)))
@@ -573,17 +565,13 @@
   ; Intoxicants - the abstract substance an NPC can form a `craving` for
   ; (the (drive) block in states.mon) and that the drinking behaviour events
   ; act on. `alcohol` is the abstract substance; the physical `beer` prop
-  ; (Objects.mon) is a separate, concrete layer.
+  ; (things.mon) is a separate, concrete layer.
   (substance
     (.. alcohol)
     ; Cardiac glycoside; the canonical poison in
     ; the case study. Concrete bottles are `prop` entities containing it.
     (.. digitalis))
 
-  (living-arrangement
-    ; home-tenure: the owner-occupier arrangement (renamed from `owner` to free that
-    ; word from legal-ownership `own`). Target is the dwelling's owner (self or org).
-    (.. home-tenure houseguest renting))
 
   (capacity
     (.. pub-patron))
@@ -613,8 +601,8 @@
   ; Derived situations (F3.3) - a category ("what sort of X"), each an @excl
   ; state (states.mon) classified from several dimensions by an F3.5 classifier.
   ; Never authored; computed and cached. F3.6 removed the coarse social_class
-  ; attr: class-situation is now the sole class concept, a belief seeded by
-  ; mx_make_human (upper/middle/lower). Turning it into a fully derived
+  ; attr: class-situation is now the sole class concept, a belief seeded at
+  ; creation (upper/middle/lower). Turning it into a fully derived
   ; belief - the eight-value form, classified from prestige + breeding +
   ; wealth - is future work and needs founder-seeded title/lineage/education
   ; to stand on.
@@ -654,8 +642,6 @@
     (.. upper middle lower))
   (social-trajectory
     (.. rising stable-trajectory declining))
-  (life-satisfaction
-    (.. fulfilled content secure-but-hollow struggling-life loner adrift))
 
   ; Perceptible life-stage. age-band is the single current band (one per
   ; person, @excl - re-minted on a band crossing); a PERCEIVED approximation
@@ -687,10 +673,8 @@
   (prototype
     (.. deserving-poor undeserving-poor self-made-man nouveau-riche drunkard)
     ; fallen-woman: a woman whose sexual misconduct became PUBLICLY
-    ; known - the divorce that answered a discovered affair (hse_engine
-    ; run_generative_betrayal marks directly) or an adulterous liaison
-    ; at least one third mind learned of (hsim_derive
-    ; classify_fallen_woman, annual). Class-modulated consumers:
+    ; known - the divorce that answered a discovered affair, or an adulterous
+    ; liaison at least one third mind learned of (classify-others-fallen-woman). Class-modulated consumers:
     ; betrothal excludes her absolutely, love-match re-admits only a
     ; lower-class pair (working-class pragmatism), respectable service
     ; (households / schools) turns her out; the gossiped divorce
@@ -721,8 +705,6 @@
 
   (message
     (.. declaration property-description article advert chapter))
-  (payment
-    (.. wage annual-wage))
 
   ; Reified act-categories - the context-free "what kind of act" tags
   ; that the appraisal pipeline reads off any anchor belief
@@ -748,9 +730,8 @@
   ;                    categorize()'s structural test.
   ; Outcomes         : suffer-loss-act (patient lost something) and
   ;                    achieve-act (actor succeeded) - outcome-based,
-  ;                    minted directly by hsim events when relevant.
-  ; neutral-act      : legacy "do not appraise" tag - kept so .act files
-  ;                    declaring `nature = neutral-act` keep parsing.
+  ;                    minted directly when relevant.
+  ; neutral-act      : the "do not appraise" tag.
   ;                    New code: just omit (construed-act ...) entirely.
   (construed-act
     (.. wrong-act harm-act slight-act appropriation-act coercion-act abandonment-act betray-act expose-act
@@ -809,8 +790,7 @@
   ; formulaic phrase's.
   (msg-construal
     (insult (.construed-act slight-act))
-    (jilt (.construed-act abandonment-act wrong-act))
-    (urge (.construed-act coercion-act)))
+    (jilt (.construed-act abandonment-act wrong-act)))
 
   ; The phrases a (formulaic <phrase> ..) says, each with the move and construal its lines carry:
   ; its own (msg-class ..) / (msg-construal ..), else its nearest ancestor's.
@@ -1039,8 +1019,6 @@
         scrawl-121 scrawl-122 scrawl-123 scrawl-124 scrawl-125 scrawl-126 scrawl-127 scrawl-128
         scrawl-129 scrawl-130)))
 
-  (blood-type
-    (.. A-blood B-blood AB-blood O-blood))
 
   ; game-role distinguishes the player-vs-NPC dispatch the engine
   ; reads from the social-identity beliefs (the `role` identity
@@ -1074,7 +1052,7 @@
     (.. talk-to)
     ; The per-mind handle for "whoever killed X": {?dead killer ?o},
     ; where ?o is each mind's own imagined unknown-culprit object
-    ; (mx_imagine_or_recall - per-mind identity by design) until
+    ; ((o ..) - per-mind identity by design) until
     ; evidence ever names a real person. Minted into the dead's circle
     ; by the burial-verdict pass when the corpse carries violent
     ; evidence (serial_predation Phase 1).
@@ -1130,7 +1108,7 @@
 
   ; Property holdings: a holder's owned buildings and land are recorded as
   ; repeated singular {holder owns-building <building>} / {holder land <land>}
-  ; beliefs. `land` (Spaces.mon) is a noun and so is already a state; owned
+  ; beliefs. `land` (things.mon) is a noun and so is already a state; owned
   ; buildings need an explicit relation because the `building` label is reserved
   ; for whereabouts ({X building <bldg>} = X is located in the building, for any
   ; subject) - so ownership is a distinct `owns-building` label declared here.

@@ -21,15 +21,22 @@
   (spatial-write ?item gripped-by ?hand /env)
   (observe ?item))
 
-; The hand opens: the grip edge is cleared and the thing is somewhere - ?dest, the spot
-; the task claimed for it at unpresented LOD and the spot under the hand at presented
-; LOD; relocate takes either and files the thing in the space it lands in. BOTH writes
+; The hand opens: the grip edge is cleared and the thing is on ?dest, the spot its proposer
+; chose; relocate files the thing in the space it lands in. BOTH writes
 ; are needed: clearing the grip without setting the thing down leaves it held by nothing
 ; and standing nowhere.
 (define-func release-grip (?item ?dest)
   (spatial-write ?item gripped-by @nothing /env)
   (relocate ?item ?dest)
   (observe ?item))
+
+; The hand @self has free, the right before the left; @nothing with both full.
+(define-func free-hand ()
+  (bind (spatial @self right-hand) ?right)
+  (bind (spatial @self left-hand) ?left)
+  (cond (case (empty (tolerate (spatial ?right grip))) ?right)
+        (case (empty (tolerate (spatial ?left grip))) ?left)
+        (else @nothing)))
 
 ; Where a thing released from ?hand comes to rest: the free spot where the whole thing fits,
 ; on the surface under the hand, nearest it. @fail while no spot there is free, which the

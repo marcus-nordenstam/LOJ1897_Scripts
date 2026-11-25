@@ -209,14 +209,6 @@
        (substantial (any {@self job ?}))
        (unsubstantial (stowed-portion))))
 
-; The hand @self has free, the right before the left; @nothing with both full.
-(define-func free-hand ()
-  (bind (spatial @self right-hand) ?right)
-  (bind (spatial @self left-hand) ?left)
-  (cond (case (empty (tolerate (spatial ?right grip))) ?right)
-        (case (empty (tolerate (spatial ?left grip))) ?left)
-        (else @nothing)))
-
 ; EATING OUT - no food at home (as the diner KNOWS) in the supper window and
 ; the cash he carries pays for it: a pub supper (lower/middle), a restaurant one (upper). The
 ; venue is the eat place; eat-go walks there. It never competes with the home
@@ -441,7 +433,7 @@
 ;         (then (maintain-proposal {@self EAT ?item ?owner})))))
 
 ; ---- the eat TASK's PERFORMANCE rungs ----------------------------------------
-; eat is a TASK (tasks.mon): its desires promote it AT the place (eat-at-place),
+; eat is a TASK: its desires promote it AT the place (eat-at-place),
 ; and these rungs PERFORM it. The physical eating is the EAT action (duration +
 ; hunger); the food to consume is the REASONING
 ; (which loaf, is it a home supper) decided HERE and handed to EAT on its

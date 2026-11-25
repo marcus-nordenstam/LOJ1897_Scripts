@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; report-crime ?focus - the lawful channel: @self files a crime report at a police
-; station over a theft they actually REMEMBER ({? stolen-from @self}, loot = subject).
-; ?focus is the suspected culprit (or @fail - a loss with no known thief). NOT a crime -
+; station over a reportable crime ?focus did to him that he actually REMEMBERS
+; ({?focus <reportable_crime act> @self}). NOT a crime -
 ; no ledger. @self walks to a police station they know and FILES the crime-report-letter
 ; there (a discoverable institutional record no resident reads), plus a {@self suspect
 ; ?focus} belief for a named live culprit. The ended {@self report-crime ?focus} belief
@@ -15,28 +15,28 @@
   (tar ?)
   (and
     (try
-      (role ?station [k police-station] (not (spatial @self building ?station))
-                     (select (score (near @self ?station)) (policy roulette unknown-last))
-        (belief {@self education ?education}
-                    -{@self report-crime ?focus /succ /ever}
-          (when (and {? stolen-from @self}
-                     (>= ?education (literacy-education-min))
-                     (not (is-a (spatial @self building) [k police-station]))))
-          (effects (maintain-proposal {@self enter-building ?station})))))
+      (role ?focus {?focus (facet-labels reportable_crime) @self /ever}
+        (role ?station [k police-station] (not (spatial @self building ?station))
+                       (select (score (near @self ?station)) (policy roulette unknown-last))
+          (belief {@self education ?education}
+                      -{@self report-crime ?focus /succ /ever}
+            (when (and (>= ?education (literacy-education-min))
+                       (not (is-a (spatial @self building) [k police-station]))))
+            (effects (maintain-proposal {@self enter-building ?station}))))))
     ; knows no station -> search the region for one; the search's own /fail is what the
     ; abandon try below reads as "this town has no police station".
     (try
-      (role -?station [k police-station])
-      (belief {@self education ?education}
-                  -{@self report-crime ?focus /succ /ever}
-        (when (and {? stolen-from @self}
-                   (>= ?education (literacy-education-min))
-                   (current-exterior @self): ?rg))
-        (effects (maintain-proposal {@self find-building [k police-station] ?rg}))))
+      (role ?focus {?focus (facet-labels reportable_crime) @self /ever}
+        (role -?station [k police-station])
+        (belief {@self education ?education}
+                    -{@self report-crime ?focus /succ /ever}
+          (when (and (>= ?education (literacy-education-min))
+                     (current-exterior @self): ?rg))
+          (effects (maintain-proposal {@self find-building [k police-station] ?rg})))))
     (sequence
       (belief {@self education ?education}
         (stage
-          (when (and {? stolen-from @self}
+          (when (and {?focus (facet-labels reportable_crime) @self /ever}
                      (>= ?education (literacy-education-min))
                      -{@self report-crime ?focus /succ /ever}
                      (is-a (spatial @self building) [k police-station])))
@@ -49,13 +49,8 @@
         (stage
           (when (spatial @self can-reach ?ltr))
           (effects
-            (any {?loot stolen-from @self})
             (if (unsubstantial (attr ?ltr writing))
-                (then (maintain-proposal
-                        {@self write-doc ?ltr
-                               (flip (alive ?focus)
-                                     (nl-written-msg "I suspect ?focus")
-                                     (nl-written-msg "?loot was stolen from me"))})))))
+                (then (maintain-proposal {@self write-doc ?ltr (nl-written-msg "I suspect ?focus")})))))
         (stage
           (effects
             (if (alive ?focus) (then (begin-belief {@self suspect ?focus})))
@@ -63,7 +58,7 @@
             (spend-grievance ?report-crime)
             (set-outcome ?report-crime /succ)))))
     (try
-      (when (or -{? stolen-from @self}
+      (when (or -{?focus (facet-labels reportable_crime) @self /ever}
                 -{@self education ?}
                 {@self report-crime ?focus /succ /ever}))
       (effects (set-outcome ?report-crime /fail)))
