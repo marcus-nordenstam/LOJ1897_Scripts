@@ -6,8 +6,8 @@
 ; bid on it:
 ;   - stay-want    : the talk itself, a want, while something is left to say in it (talked-out)
 ;                    and he has not had his fill of company;
-;   - stay-obliged : each participant whose hail obliges him (obligation-hail), at what taking that
-;                    participant's hail up is worth (hail-utility) - the keenest of them counts.
+;   - stay-obliged : each participant whose hail obliges him (obligation-hail), at the utility of taking that
+;                    participant's hail up (hail-utility) - the keenest of them counts.
 ; With no reason left his presence is withdrawn, and outbid by something keener it gives way: its
 ; closing says his goodbye, or what draws him away. Walked out of shouting distance he goes without a word
 ; (thinks/talk-out-of-shouting-distance-think.mc); left alone he simply goes

@@ -29,9 +29,9 @@
 ; (join-talk) - @self as he takes the hail up, the hailer once it is taken up. The hail is MADE by
 ; its opening, a (formulaic opening-phrase ..) said to @self to its end: from then the talk's record
 ; of him (bbk-hail) says he is hailed and by whom (hailer-in). He answers on that record - taken as
-; he takes it up, turned-down as he refuses or rebuffs it - and the hailer clears it when his hail is
-; over. It is always answered, and how is his choice: he takes up the talk, declines it for what he
-; is busy with, or rebuffs a man he despises (drivers/answer-hail-driver.mc). A hail that ends
+; he takes it up, turned-down as he refuses it - and the hailer clears it when his hail is over. It
+; is always answered: he takes up the talk, or declines it for what task selection puts above taking
+; it up (drivers/answer-hail-driver.mc). A hail that ends
 ; without being taken up takes off the board whoever is still only hailed there (unseat-hailed).
 ;
 ; The funcs at the foot are the player's side, asked by the host: whom he can hail, his
@@ -94,12 +94,7 @@
 (define-func obligation-hail (?speaker)
   (or (authority-hail ?speaker) (answers-to ?speaker)))
 
-; (too-crowded-for ?speaker) - @self has had his fill of company and ?speaker's hail does not oblige
-; him: he turns it down.
-(define-func too-crowded-for (?speaker)
-  (and (substantial (any {@self company [k crowded]})) (not (obligation-hail ?speaker))))
-
-; (hail-utility ?speaker) - what taking up ?speaker's hail is worth to @self, as a packed
+; (hail-utility ?speaker) - the utility to @self of taking up ?speaker's hail, as a packed
 ; utility: an obligation when it is a law officer's and he has nothing to hide, or when he
 ; answers to ?speaker, else a want that rises with how close they are.
 (define-func hail-utility (?speaker)
@@ -120,10 +115,6 @@
             (formulaic [] response authority ?office))
       (else (bind (nth (k-formulaic-key-field) ?opening) ?key)
             (formulaic [] response ?key))))
-
-; (rebuffs ?speaker) - @self rebuffs ?speaker's hail: he despises him and does not answer to him.
-(define-func rebuffs (?speaker)
-  (and (any {@self despise ?speaker}) (not (answers-to ?speaker))))
 
 ; (taking-up ?hailer) - @self has begun taking up ?hailer's talk.
 (define-func taking-up (?hailer)
@@ -445,7 +436,7 @@
        (or (holds-part ?partner ?talk)
            (eq (hail-state ?partner @self) taken))))
 
-; (pursuit-utility ?partner ?base) - what pursuing ?partner in talk is worth to @self, in the want
+; (pursuit-utility ?partner ?base) - the utility to @self of pursuing ?partner in talk, in the want
 ; band, from ?base: his warmth toward him, less for every other man already holding him
 ; (partner-claims), and held down for a while after they part, so the keenest partner wins and
 ; partners change without thrashing.
@@ -463,8 +454,8 @@
         (else ?appeal)))
 
 ; (partner-claims ?partner) - how many other men already hold ?partner: the other participants of a talk he
-; is in that is not @self's. Hails are not counted: two men hailing one would each be worth less to the
-; other the moment the other hailed, and they would take turns hailing him every second.
+; is in that is not @self's. Hails are not counted: two men hailing one would each lower the other's utility
+; of pursuing him the moment the other hailed, and they would take turns hailing him every second.
 (define-func partner-claims (?partner)
   (bind 0.0 ?claims)
   (bind (talk-of ?partner) ?theirs)

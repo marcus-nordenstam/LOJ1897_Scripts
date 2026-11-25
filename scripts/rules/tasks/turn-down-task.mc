@@ -8,6 +8,7 @@
 
 (task {@self turn-down ?partner ?msg}:?turn-down
   (belief-timeout 15 min)
+  (uninterruptable)
   (category reply)
   (tar @excl [k human] @object)
   (aux ?)

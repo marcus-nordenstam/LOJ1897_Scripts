@@ -3,7 +3,7 @@
 ; father and to each of her other living children: she delivers (GIVE-BIRTH), holds the child hers
 ; and ?father its father, christens it (CHRISTEN) and holds its name, and her pregnancy is over. The
 ; introductions are a decision made for her - one intent for the father and one per other child
-; (drivers/introductions-driver.mc), worth more than anything she has going. The child is kept under the task's own key, so a restart reads it
+; (drivers/introductions-driver.mc), with more utility than anything she has going. The child is kept under the task's own key, so a restart reads it
 ; back instead of delivering a second. Proposed by deliver-driver (drivers/births-driver.mc).
 ; ----------------------------------------------------------------------------
 

@@ -1,6 +1,6 @@
 ; c13 crowd getting acquainted - in each of two homes far apart, eighteen under one roof who know one
 ; another only by name, every one of them wanting to get acquainted. The first home is presented (the
-; bubble forms round its first man): each would hail the one most worth his while, many of them the
+; bubble forms round its first man): each would hail the one whose pursuit has the most utility, many of them the
 ; same one, in the same minute. One man's hail stands on another at a time and the rest wait their
 ; turn (sync, tasks/hail-task.mc), so nobody is hailed by a crowd (audit-hailed-by-many) and no
 ; answer rule is cast once per hailer past what a crowd can hold; and the hails are answered. The

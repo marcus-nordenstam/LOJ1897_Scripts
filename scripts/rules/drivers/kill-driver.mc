@@ -2,7 +2,7 @@
 ; pursue-kill - an intent to kill ({@self intent {@self kill ?victim}}, minted by the homicide
 ; intenders under intenders/) is carried out by the first means @self has: a strong
 ; hand strangles, a man holding a firearm shoots, a man with the fee in his carrying-cash-pile hires it
-; done. With none he resolves to get a gun - a sub-intent, worth what the killing is worth.
+; done. With none he resolves to get a gun - a sub-intent, with the killing's utility.
 ; The killing act concluding ends the intent; the victim dying ends its intenders.
 ; ----------------------------------------------------------------------------
 

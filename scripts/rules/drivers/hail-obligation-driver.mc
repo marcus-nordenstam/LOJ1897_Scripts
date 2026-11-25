@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; hail-obligation - a man who owes another a hail, having turned his down while busy
-; (owe-hail-back, funcs/talk.mc), hails him once nothing he has going outbids it: it is worth what
-; taking his hail up was (hail-utility), so whatever was keener then is keener still while it
+; (owe-hail-back, funcs/talk.mc), hails him once nothing he has going outbids it: its utility is what
+; taking his hail up had (hail-utility), so whatever was keener then is keener still while it
 ; lasts, and the hail waits for its end rather than for a clock.
 ; ----------------------------------------------------------------------------
 

@@ -197,25 +197,25 @@
 ; How long a give's `receive-from` and a receive's `receiving` stand on the other's public bb.
 (define-macro give_post_ttl_seconds () 300)
 
-; What taking up a hail is worth, in-band: from a stranger, an acquaintance, or someone close.
+; The utility of taking up a hail, in-band: from a stranger, an acquaintance, or someone close.
 (define-macro k-hail-stranger-value     () 300.0)
 (define-macro k-hail-acquaintance-value () 500.0)
 (define-macro k-hail-bond-value         () 800.0)
 ; ... and from a law officer, in the obligation band: above a Sunday's church (the band default).
 (define-macro k-hail-authority-value    () 900.0)
-; What staying in a talk is worth, in the want band, while no participant in it obliges him.
+; The utility of staying in a talk, in the want band, while no participant in it obliges him.
 (define-macro k-talk-want-value () 500.0)
 
-; What pursuing a partner in talk is worth, in the want band, before pursuit-utility weighs the
+; The utility of pursuing a partner in talk, in the want band, before pursuit-utility weighs the
 ; partner: getting acquainted, catching up, telling gossip, flirting.
 (define-macro k-get-acquainted-value () 400.0)
 (define-macro k-catch-up-value       () 500.0)
 (define-macro k-tell-gossip-value    () 450.0)
 (define-macro k-flirt-value          () 600.0)
-; Once parted, a partner is worth pursuing again in full only after this long, from this floor.
+; Once parted, pursuing a partner has its full utility again only after this long, from this floor.
 (define-macro k-partner-refresh-minutes () 120.0)
 (define-macro k-partner-fresh-floor     () 0.2)
-; How much less a man is worth pursuing for each other participant of a talk he is in, so a crowd spreads
+; How much less utility pursuing a man has for each other participant of a talk he is in, so a crowd spreads
 ; over the free rather than piling into one circle.
 (define-macro k-partner-busy-weight     () 0.5)
 ; The most talks a man begins with one other within an hour before it is a thrash.

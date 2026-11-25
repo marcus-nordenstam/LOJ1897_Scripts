@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; get-acquainted-driver - an acquaintance of @self's who is not yet a friend is here, and there is
 ; something about himself @self has not told him: @self gets to know him (tasks/
-; get-acquainted-task.mc). One at a time: of all such men he sees, the one most worth pursuing - not
+; get-acquainted-task.mc). One at a time: of all such men he sees, the one whose pursuit has the most utility - not
 ; the nearest, which changes with every step he takes. Only a man he may hail (hailable): one who
 ; turned his hail down is let be while he is in a talk. Seen to start, he need not stay in
 ; sight while @self walks to him.
