@@ -71,7 +71,6 @@
       (declare-utility (meal-utility-band) default)
       (effects
         (maintain-proposal {@self eat [k breakfast] ?home}
-          [/affect (meal-affect ?home)]
           [/cost (meal-cost [k breakfast] ?home)]
           [/feasible (eat-affordable [k breakfast] ?home)])))))
 
@@ -86,7 +85,6 @@
           (declare-utility (meal-utility-band) default)
           (effects
             (maintain-proposal {@self eat [k lunch] ?wp}
-              [/affect (meal-affect ?wp)]
               [/cost (meal-cost [k lunch] ?wp)]
               [/feasible (eat-affordable [k lunch] ?wp)])))))))
 
@@ -100,7 +98,6 @@
       (declare-utility (meal-utility-band) default)
       (effects
         (maintain-proposal {@self eat [k lunch] ?home}
-          [/affect (meal-affect ?home)]
           [/cost (meal-cost [k lunch] ?home)]
           [/feasible (eat-affordable [k lunch] ?home)])))))
 
@@ -114,7 +111,6 @@
       (declare-utility (meal-utility-band) default)
       (effects
         (maintain-proposal {@self eat [k supper] ?home}
-          [/affect (meal-affect ?home)]
           [/cost (meal-cost [k supper] ?home)]
           [/feasible (eat-affordable [k supper] ?home)])))))
 
@@ -127,16 +123,12 @@
   (or (not (eat-dining-out ?place)) (>= ?coins (price ?meal ?place))): ?affordable
   ?affordable)
 
-; PER-MEANS intrinsics: a supper BOUGHT OUT differs from the free table not in the hunger it
-; serves but in its own means-profile - it costs COIN, the sociable relish it (enthusiasm, the
-; affiliative aspect of Extraversion), and a carrying-cash-pile too light cannot buy it (eat-affordable).
-; The cost is the meal's buy-price marked up by the venue ((price ?meal ?place)) through
-; (money-cost-util) to the felt utility of the diner's marginal value of money. Only a
-; BOUGHT-OUT meal is charged; a home / workplace meal is eaten from one's own larder.
-(define-func meal-affect (?place)
-  (any {@self enthusiasm ?enthusiasm=0.0})
-  (flip (eat-dining-out ?place) (* ?enthusiasm 20.0) 0.0))
-
+; PER-MEANS cost: a supper BOUGHT OUT differs from the free table not in the hunger it serves but
+; in its own means-profile - it costs COIN, and a carrying-cash-pile too light cannot buy it
+; (eat-affordable). The cost is the meal's buy-price marked up by the venue ((price ?meal ?place))
+; through (money-cost-util) to the felt utility of the diner's marginal value of money. Only a
+; BOUGHT-OUT meal is charged; a home / workplace meal is eaten from one's own larder. How sociable
+; he is, the meal's company, is the act's own utility (act-utility).
 (define-func meal-cost (?meal ?place)
   (any {@self carrying-cash-pile.count ?coins=0})
   (money-cost-util ?coins (flip (eat-dining-out ?place) (price ?meal ?place) 0)))
@@ -225,7 +217,6 @@
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat [k supper] ?venue}
-            [/affect (meal-affect ?venue)]
             [/cost (meal-cost [k supper] ?venue)]
             [/feasible (eat-affordable [k supper] ?venue)]))))))
 
@@ -242,7 +233,6 @@
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat [k supper] ?venue}
-            [/affect (meal-affect ?venue)]
             [/cost (meal-cost [k supper] ?venue)]
             [/feasible (eat-affordable [k supper] ?venue)]))))))
 

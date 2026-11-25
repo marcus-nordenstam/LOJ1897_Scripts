@@ -1,14 +1,20 @@
 ; ----------------------------------------------------------------------------
 ; answer-hail (driver). A hail - a (formulaic opening-phrase ..) said to @self to its end by a man
-; in a talk (funcs/talk.mc) - is ALWAYS answered: taken up or turned down. Taking it up
-; (tasks/take-up-task.mc) gives him his part in the talk (drivers/stay-in-talk-driver.mc); turning
-; it down is tasks/turn-down-task.mc. Task selection is the one place that weighs taking it up -
-; at what talking with ?speaker is to him - against everything else he has going; once it has put
-; something above taking it up, he turns the hail down and says what that is. Whatever he answers
-; he finishes: a turn-down and a begun take-up both run at (declare-utility unbeatable), above
-; everything he has going. A man in a talk answers as a line of it: taking the
-; hailer up brings him into that talk, and turning him down is said over his shoulder and
-; gives the talk as what he is busy with - neither ends it.
+; in a talk (funcs/talk.mc) - is ALWAYS answered: taken up or turned down. Every answer he could give
+; is proposed while he is hailed, each at the utility its own reasoning gives it, and task selection
+; picks the one he gives: the answers are one (exclusive-group hail-answer), so he gives one of them.
+;   take-up     - taking the talk up (tasks/take-up-task.mc), at the hail's utility (hail-utility),
+;                 what talking with ?speaker is to him on it (act-utility);
+;   busy        - "I can't talk right now because ..": what he has under way, as courteous as he is;
+;   curt        - "I can't stop now": the answer of last resort, at the band's floor - never dropped,
+;                 so there is always an answer to give;
+;   weary       - "I have had my fill of company", when he is crowded;
+;   rebuff      - a retort to a man he despises and does not answer to, above taking him up.
+; Taking it up wins whenever it can run and is worth more than turning him down; when something keener
+; holds him, it casts no vote and the keenest refusal goes. Turning down is tasks/turn-down-task.mc,
+; and once begun either answer finishes (uninterruptable). A man in a talk answers as a line of it:
+; taking the hailer up brings him into that talk, and turning him down is said over his shoulder and
+; neither ends it.
 ; The hail is the record of him on the board of the talk he was hailed in (bbk-hail,
 ; boards/talk.mc), at both levels of detail: he is cast on that talk and on the man its record names
 ; as his hailer, and answers while it says hailed. A man he is hailing himself he does not answer:
@@ -17,58 +23,71 @@
 
 (include "../../macros/tunables.mc")
 
+; What a refusal is worth, in the hail's band: a courteous one by his politeness, up to the first;
+; a weary one when he has had his fill of company; a rebuff to a man he despises, above taking him up.
+(define-macro k-courteous-refusal-value () 200.0)
+(define-macro k-weary-refusal-value ()     300.0)
+(define-macro k-rebuff-value ()            700.0)
+
 ; (turning-down ?speaker) - @self has begun turning down ?speaker's talk.
 (define-func turning-down (?speaker)
   (substantial (any {@self turn-down ?speaker ?})))
 
-; (busy-reason ?busy-with) - what @self gives as keeping him from a hail: the talk he holds a part
-; in, else what he has under way, ?busy-with.
-(define-func busy-reason (?busy-with)
-  (cond (case (holds-part @self (talk-of @self)) in_talk)
-        (else (under-way ?busy-with))))
-
 (define-func may-answer (?speaker)
   (and (not (hailing ?speaker)) (in-shouting-distance ?speaker) (room-with ?speaker)))
 
-(define-func may-turn-down (?speaker)
-  (and (may-answer ?speaker)
-       (not (taking-up ?speaker))
-       (not (turning-down ?speaker))))
+; (busy-with) - the act @self has under way, the top of its chain, other than answering a hail; @nothing.
+(define-func busy-with ()
+  (bind @nothing ?busy)
+  (for-each ?act (every ?running {@self ? ? /pres} (where (and (is-act ?running) (top-act ?running))))
+    (if (not (or (eq ?act.label take-up) (eq ?act.label turn-down)))
+        (then (bind ?act ?busy) (break))))
+  ?busy)
+
+; (busy-reason) - what @self gives as keeping him from a hail: the talk he holds a part in, else what
+; he has under way.
+(define-func busy-reason ()
+  (cond (case (holds-part @self (talk-of @self)) in_talk)
+        (else (under-way (busy-with)))))
+
+(define-func courteous-refusal-value ()
+  (any {@self politeness ?politeness=0.5})
+  (* (k-courteous-refusal-value) ?politeness))
+
+(define-func weary-refusal-value () (k-weary-refusal-value))
+
+(define-func rebuff-value () (k-rebuff-value))
+
+(define-func despises (?speaker)
+  (and (substantial (any {@self despise ?speaker})) (not (answers-to ?speaker))))
 
 (driver answer-hail-driver
   (role ?talk (bb-public-every ?talk bbk-hail @self)
     (role ?speaker (bb-public-read-rec ?talk bbk-hail @self hailer)
-      (when (hailed-in ?talk))
+      (when (and (hailed-in ?talk) (may-answer ?speaker)))
+      (bind (hail-utility ?speaker) ?utility)
       (and
-        ; Engage: taking it up, at the utility to him of talking with ?speaker - task selection weighs
-        ; it against whatever else he has going.
         (try
-          (bind (hail-utility ?speaker) ?utility)
           (declare-utility (utility-band ?utility) (utility-value ?utility))
-          (when (and (may-answer ?speaker)
-                     (not (turning-down ?speaker))))
-          (effects
-            (maintain-proposal {@self take-up ?speaker})))
+          (effects (maintain-proposal {@self take-up ?speaker})))
         ; A take-up he has begun is a yes already being said: he finishes it.
         (try
           (belief {@self take-up ?speaker}
             (declare-utility unbeatable)
-            (effects
-              (maintain-proposal {@self take-up ?speaker}))))
-        ; Decline once task selection has put something else above taking it up (outbids), saying
-        ; what it is: the decision is made once, and the refusal it begins always completes. What
-        ; he has going toward ?speaker himself - his own hail of him, a line to him - is no reason to
-        ; turn him down: the two are meeting already.
+            (effects (maintain-proposal {@self take-up ?speaker}))))
         (try
-          (bind (outbids {@self take-up ?speaker}) ?busy-with)
-          (when (and (may-turn-down ?speaker)
-                     (not (proposed {@self turn-down ? ?}))
-                     (substantial ?busy-with)
-                     (cond (case (is-a ?busy-with.target [k human]) (neq ?busy-with.target ?speaker))
-                           (else @true))))
-          (declare-utility unbeatable)
-          (lock)
-          (lint-waive begin-proposal)
-          (effects
-            (bind (busy-reason ?busy-with) ?reason)
-            (begin-proposal {@self turn-down ?speaker (formulaic [] refusal ?reason)} /uninterruptable)))))))
+          (when (or (holds-part @self (talk-of @self)) (substantial (busy-with))))
+          (bind (busy-reason) ?reason)
+          (declare-utility (utility-band ?utility) (courteous-refusal-value))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal ?reason)})))
+        (try
+          (declare-utility (utility-band ?utility) fallback)
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal busy)})))
+        (try
+          (when (substantial (any {@self company [k crowded]})))
+          (declare-utility (utility-band ?utility) (weary-refusal-value))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal weary)})))
+        (try
+          (when (despises ?speaker))
+          (declare-utility (utility-band ?utility) (rebuff-value))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] rebuff)})))))))

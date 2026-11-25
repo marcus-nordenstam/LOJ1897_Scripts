@@ -53,6 +53,25 @@
       (debug-print "tidings-retold: @self tells ?audience again ?msg")
       (expect @false "talk: tidings told again to one already told them"))))
 
+; A hail is always answered, taken up or turned down (drivers/answer-hail-driver.mc): one he could
+; answer that has stood this long with neither begun is a hail ignored.
+(define-macro unanswered-hail-minutes () 10)
+
+(audit audit-unanswered-hail
+  (role ?talk (bb-public-every ?talk bbk-hail @self)
+    (role ?speaker (bb-public-read-rec ?talk bbk-hail @self hailer)
+      (when (and (hailed-in ?talk)
+                 (may-answer ?speaker)
+                 (not (taking-up ?speaker))
+                 (not (turning-down ?speaker))
+                 (> (elapsed /minutes (bb-public-read-rec ?talk bbk-hail @self line)) (unanswered-hail-minutes))))
+      (effects
+        (bind (proposed {@self take-up ?speaker}) ?take-up-proposed)
+        (bind (outbids {@self take-up ?speaker}) ?outbid-by)
+        (bind (proposed {@self turn-down ? ?}) ?turn-down-proposed)
+        (debug-print "unanswered-hail: @self has not answered ?speaker's hail - take-up proposed ?take-up-proposed, outbid by ?outbid-by, a turn-down proposed ?turn-down-proposed")
+        (expect @false "talk: a hail he could answer stands unanswered")))))
+
 (audit audit-two-smalltalks
   (belief {@self smalltalk ? ?}
     (when (>= (count (every {@self smalltalk ? ? /pres})) 2))

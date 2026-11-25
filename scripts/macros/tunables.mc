@@ -197,21 +197,16 @@
 ; How long a give's `receive-from` and a receive's `receiving` stand on the other's public bb.
 (define-macro give_post_ttl_seconds () 300)
 
-; The utility of taking up a hail, in-band: from a stranger, an acquaintance, or someone close.
-(define-macro k-hail-stranger-value     () 300.0)
-(define-macro k-hail-acquaintance-value () 500.0)
-(define-macro k-hail-bond-value         () 800.0)
-; ... and from a law officer, in the obligation band: above a Sunday's church (the band default).
+; The utility of taking up a hail he is not bound to, in the want band - whom he is answering is the
+; act's own utility (act-utility) - and in the obligation band from a man he answers to and from a law
+; officer: both above a Sunday's church (the band default), the officer the higher.
+(define-macro k-hail-want-value         () 500.0)
+(define-macro k-hail-answers-to-value   () 800.0)
 (define-macro k-hail-authority-value    () 900.0)
-; The utility of staying in a talk, in the want band, while no participant in it obliges him.
-(define-macro k-talk-want-value () 500.0)
 
-; The utility of pursuing a partner in talk, in the want band, before pursuit-utility weighs the
-; partner: getting acquainted, catching up, telling gossip, flirting.
-(define-macro k-get-acquainted-value () 400.0)
-(define-macro k-catch-up-value       () 500.0)
-(define-macro k-tell-gossip-value    () 450.0)
-(define-macro k-flirt-value          () 600.0)
+; What a partner's claims on him and a parting just past cost a pursuit in talk are fractions of
+; (pursuit-cost): the want band's default.
+(define-macro k-pursuit-value () 500.0)
 ; Once parted, pursuing a partner has its full utility again only after this long, from this floor.
 (define-macro k-partner-refresh-minutes () 120.0)
 (define-macro k-partner-fresh-floor     () 0.2)

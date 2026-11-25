@@ -9,6 +9,7 @@
 
 (task {@self flirt ?partner ?talk}:?flirt
   (belief-timeout 30 min)
+  (construed-act social-act)
   (obs)
   (category social (scope ?talk))
   (hosts reply enter-talk)

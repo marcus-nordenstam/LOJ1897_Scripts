@@ -4,10 +4,11 @@
 ; ----------------------------------------------------------------------------
 
 (driver flirt-fancy-driver
-  (role ?talk {?talk participant @self} -{@self company [k crowded]}
+  (role ?talk {?talk participant @self}
     (role ?partner {@self fancy|desire|crave ?partner}:?fancy
       (when (and (in-talk @self ?talk)
                  (in-talk ?partner ?talk)
                  (not (flirted-in ?talk))))
-      (declare-utility want (pursuit-utility ?partner (k-flirt-value)))
-      (effects (maintain-proposal {@self flirt ?partner ?talk} /caused_by ?fancy)))))
+      (declare-utility want (above catch-up))
+      (effects (maintain-proposal {@self flirt ?partner ?talk} /caused_by ?fancy
+                                  [/cost (pursuit-cost ?partner)])))))

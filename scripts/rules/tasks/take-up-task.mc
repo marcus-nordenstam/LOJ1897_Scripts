@@ -16,6 +16,7 @@
 (task {@self take-up ?partner}:?take-up
   (belief-timeout 15 min)
   (construed-act social-act)
+  (exclusive-group hail-answer)
   (category enter-talk (scope (talk-between ?partner)))
   (hosts reply)
   (tar @excl [k human] @object)

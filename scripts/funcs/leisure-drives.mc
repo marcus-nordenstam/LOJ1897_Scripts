@@ -12,11 +12,6 @@
             (delib-ctr ?withdrawal (k-drive-trait-swing)))
          0.0 (sociability-max)))
 
-(define-func company-value (?enthusiasm ?withdrawal)
-  (* (company-want-value)
-     (flip {@self company [k isolated]} (isolated-company-level) (lonely-company-level))
-     (sociability ?enthusiasm ?withdrawal)))
-
 ; His warmth toward the others in his talk through its neutral point, (1 + warmth) / 2.
 (define-func company-warmth ()
   (bind (talk-of @self) ?talk)
@@ -47,16 +42,6 @@
   (mint-band {@self company} ?social-hunger [k isolated] (isolated-min) [k lonely] (lonely-min)
              [k companionable] (flip {@self company [k crowded]} (companionable-recovered-min) (companionable-min))
              [k crowded] -2))
-
-; (social-appetite) - how keen @self is on company now: his sociability, raised when he is lonely
-; or isolated. A crowded man pursues nobody (the pursuit drivers' own gate).
-(define-func social-appetite ()
-  (any {@self enthusiasm ?enthusiasm=0.5})
-  (any {@self withdrawal ?withdrawal=0.5})
-  (* (sociability ?enthusiasm ?withdrawal)
-     (cond (case {@self company [k isolated]} (isolated-appetite))
-           (case {@self company [k lonely]} (lonely-appetite))
-           (else 1.0))))
 
 (define-func run-leisure-drives (?hours ?act)
   (eq ?act SLEEP): ?asleep

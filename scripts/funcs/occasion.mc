@@ -20,10 +20,12 @@
   (next-lived-date (cond (case (> ?month 12) (create-date (+ (time year) 1) (- ?month 12) (occasion-day)))
                          (else (create-date (time year) ?month (occasion-day))))))
 
-; Wake at the window's opening, so an attendee busy elsewhere gets the chance to set out.
+; Wake at the window's opening, so an attendee busy elsewhere gets the chance to set out: on the hour
+; itself, whatever second it is asked, so asking again books the one alarm.
 (define-func set-occasion-alarm (?start)
-  (set-think-alarm (+ (time seconds)
-                      (seconds (minutes-until-hour (- ?start (attend-prep-lead))) min))))
+  (set-think-alarm (- (+ (time seconds)
+                         (seconds (minutes-until-hour (- ?start (attend-prep-lead))) min))
+                      (time second))))
 
 ; A guest's base willingness scaled by warmth toward the host: hostile 0.6x .. warm 1.4x.
 (define-func attend-guest-scaled (?occ)

@@ -41,15 +41,8 @@
 (define-macro leisure-rate-mult-min () 0.25)
 (define-macro leisure-rate-mult-max () 2.0)
 
-; What a company drive bids within the want band: the band's own level times his sociability.
-(define-macro company-want-value () 500.0)
-(define-macro lonely-company-level () 0.6)
-(define-macro isolated-company-level () 1.0)
+; The most sociable a man can be: what his company wears and his solitude recovers scale by.
 (define-macro sociability-max () 2.0)
-
-; How much keener company is to a lonely or an isolated man than to one who has had enough.
-(define-macro lonely-appetite () 1.5)
-(define-macro isolated-appetite () 2.0)
 
 ; What resting bids within the want band, strained and frayed.
 (define-macro strained-rest-value () 250.0)

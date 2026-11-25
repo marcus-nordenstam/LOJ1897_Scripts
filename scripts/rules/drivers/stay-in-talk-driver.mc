@@ -4,8 +4,8 @@
 ; funcs/talk.mc). What he says in it keys off that part. While anyone else is in it his body
 ; stays with them (tasks/maintain-social-presence-task.mc) for every reason he has to, each its own
 ; bid on it:
-;   - stay-want    : the talk itself, a want, while something is left to say in it (talked-out)
-;                    and he has not had his fill of company;
+;   - stay-want    : the talk itself, a want, while something is left to say in it (talked-out) -
+;                    a man who has had his fill of company finds it costs him (act-utility);
 ;   - stay-obliged : each participant whose hail obliges him (obligation-hail), at the utility of taking that
 ;                    participant's hail up (hail-utility) - the keenest of them counts.
 ; With no reason left his presence is withdrawn, and outbid by something keener it gives way: its
@@ -18,10 +18,8 @@
   (role ?talk {?talk participant @self}:?part
     (when (and (in-talk @self ?talk)
                (other-participant-in ?talk)
-               (not (talked-out ?talk ?part))
-               (unsubstantial (any {@self company [k crowded]}))))
-    (bind (utility want (k-talk-want-value)) ?utility)
-    (declare-utility (utility-band ?utility) (utility-value ?utility))
+               (not (talked-out ?talk ?part))))
+    (declare-utility want default)
     (effects (maintain-proposal {@self maintain-social-presence ?talk}))))
 
 (driver stay-obliged-driver

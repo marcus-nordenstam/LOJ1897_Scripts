@@ -94,16 +94,14 @@
 (define-func obligation-hail (?speaker)
   (or (authority-hail ?speaker) (answers-to ?speaker)))
 
-; (hail-utility ?speaker) - the utility to @self of taking up ?speaker's hail, as a packed
-; utility: an obligation when it is a law officer's and he has nothing to hide, or when he
-; answers to ?speaker, else a want that rises with how close they are.
+; (hail-utility ?speaker) - the utility to @self of taking up ?speaker's hail, as a packed utility: an
+; obligation when it is a law officer's and he has nothing to hide, or when he answers to ?speaker -
+; each above a Sunday's church - else a want at its default. What ?speaker is to him is the act's
+; own utility (act-utility).
 (define-func hail-utility (?speaker)
   (cond (case (authority-hail ?speaker) (utility obligation (k-hail-authority-value)))
-        (case (answers-to ?speaker) (utility obligation (k-hail-bond-value)))
-        (case {@self spouse|lover|friend|close-to|mother|father|child|sibling ?speaker}
-              (utility want (k-hail-bond-value)))
-        (case {@self acquaintance ?speaker} (utility want (k-hail-acquaintance-value)))
-        (else (utility want (k-hail-stranger-value)))))
+        (case (answers-to ?speaker) (utility obligation (k-hail-answers-to-value)))
+        (else (utility want (k-hail-want-value)))))
 
 ; (hail-response ?opening) - the response a hail's opening asks for: a man who introduced
 ; himself by his office ((formulaic [] opening-phrase authority <job kind>)) is answered by it, any
@@ -436,13 +434,15 @@
        (or (holds-part ?partner ?talk)
            (eq (hail-state ?partner @self) taken))))
 
-; (pursuit-utility ?partner ?base) - the utility to @self of pursuing ?partner in talk, in the want
-; band, from ?base: his warmth toward him, less for every other man already holding him
-; (partner-claims), and held down for a while after they part, so the keenest partner wins and
-; partners change without thrashing.
-(define-func pursuit-utility (?partner ?base)
-  (bind (/ (* ?base 0.5 (+ 1.0 (stance ?partner warmth)) (social-appetite))
-           (+ 1.0 (* (k-partner-busy-weight) (partner-claims ?partner)))) ?appeal)
+; (pursuit-cost ?partner) - what pursuing ?partner in talk costs @self, out of (k-pursuit-value):
+; more for every other man already holding him (partner-claims), and for a while after they part, so
+; partners spread and change without thrashing. What ?partner is to him, and how keen he is on
+; company, is the act's own utility (act-utility).
+(define-func pursuit-cost (?partner)
+  (- (k-pursuit-value) (pursuit-left ?partner (k-pursuit-value))))
+
+(define-func pursuit-left (?partner ?base)
+  (bind (/ ?base (+ 1.0 (* (k-partner-busy-weight) (partner-claims ?partner)))) ?appeal)
   (bind (any {? participant @self /past /most_recent}) ?left)
   (bind @nothing ?parted)
   (if (is-belief ?left)
