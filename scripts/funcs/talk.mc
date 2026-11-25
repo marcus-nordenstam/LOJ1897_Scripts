@@ -1295,16 +1295,21 @@
   (and (is-belief ?last) (not (replied @self ?last))))
 
 ; (smalltalk-line ?talk) - the SMALLTALK remark @self has for ?talk, or @nothing: the weather he has
-; seen, the first of it that is something, said once a talk: the weather of the town he stands in,
-; which he says as "here".
+; seen, said once a talk - rain, snow, fog or wind that is something before the sky - of the region he
+; stands in, which he says as "here".
 (define-func smalltalk-line (?talk)
   (bind @nothing ?line)
-  (bind (spatial @self town) ?here)
+  (bind @nothing ?remarked)
+  (bind (spatial @self region) ?here)
   (if (and (substantial ?here) (not (remarked-in ?talk)))
       (then
-        (for-each ?weather (every {?here sky|rain|snow|fog|wind ?})
+        (for-each ?weather (every {?here rain|snow|fog|wind ?})
           (if (neq ?weather.target [k none])
-              (then (bind (msg /utterable /smalltalk [] ?weather) ?line) (break))))))
+              (then (bind ?weather ?remarked) (break))))
+        (if (unsubstantial ?remarked)
+            (then (bind (any {?here sky ?}) ?remarked)))
+        (if (is-belief ?remarked)
+            (then (bind (msg /utterable /smalltalk [] ?remarked) ?line)))))
   ?line)
 
 ; (flirted-in ?talk) - @self has made his flirt in ?talk: one a talk.

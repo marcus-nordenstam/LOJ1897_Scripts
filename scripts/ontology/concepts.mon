@@ -840,6 +840,10 @@
   (part-of-day
     (.. dawn morning midday afternoon evening night))
 
+  ; How lit a place is: the levels of tables/daylight.mc and tables/sight-conditions.mc.
+  (light-level
+    (.. lit dim unlit))
+
   (strength-measurement
     (.. none light medium-strength heavy))
 

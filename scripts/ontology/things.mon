@@ -860,15 +860,19 @@
         (.attr name (.auto-percept) (.ext-per obs))
         (.spatials bounds))
       (.population (.cap 4096) (.non-occluder) (.sector-coverage))
-      ; The world's own top rung, and the one that carries weather. A park's parent is
-      ; its town and a town's parent is its country: structures sit inside the space
-      ; that holds them, and spaces inside the wider space that holds THEM, all the
-      ; way up. Towns keep no sector coverage - see things.mon (town).
-      (town
+      ; A REGION carries the weather: a town, or a stretch of countryside, which is a plain
+      ; region. A man's weather is his nearest region up the space chain - in a country inn,
+      ; the countryside's. A park's parent is its town and a town's parent is its country:
+      ; structures sit inside the space that holds them, and spaces inside the wider space
+      ; that holds THEM, all the way up. Regions keep no sector coverage - see (town).
+      (region
         (.decorations
-          (.attrs -variant -birth-date -address rain snow fog wind
-                 sky mood-kinds mood-intensities mood-set-dates))
-        (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage)))
+          (.attrs -variant -birth-date -address rain snow fog wind sky))
+        (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))
+        (town
+          (.decorations
+            (.attrs mood-kinds mood-intensities mood-set-dates))
+          (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))))
       ; THE LAND the whole terrain is, every town within it: the space a body stands in between
       ; towns and out in the country. The engine makes one when a world is first built, named as
       ; the level names it; it spans the world, so like a town it keeps no sector coverage.

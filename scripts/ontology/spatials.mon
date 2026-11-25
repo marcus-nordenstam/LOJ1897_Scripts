@@ -77,6 +77,7 @@
 ; is its OWN relation (a building is-a object, not a space), so it reads the containment
 ; chain separately. `town` is a rung of the SPACE chain now - a town IS an exterior
 ; space - so it names the coarsest space holding you, where `space` names the finest.
+; `region` is the nearest region holding you, the one whose weather is yours.
 ;
 ; QUALIFIER (spec, no consumers yet): /ascend [k K] and /descend [k K] walk a relation
 ; WITHIN its own range - K MUST be is-a that range or the query is a load error. So
@@ -109,6 +110,7 @@
 (.spatial-label enclosure  (.store space) (.rung-role enclosure))
 (.spatial-label unit       (.store space) (.rung-role unit))
 (.spatial-label town       (.store space) (.rung town))
+(.spatial-label region     (.store space) (.rung region))
 (.spatial-label contents   (.store space) (.down))
 (.spatial-label co-located (.store space) (.co))
 (.spatial-label co-located-building (.store space) (.co) (.rung building))
