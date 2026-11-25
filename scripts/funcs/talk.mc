@@ -766,13 +766,17 @@
 
 ; (inquiry-of ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: a fact clause
 ; is searched, (any ?fact) - the rest of a reported man's name, {G name >[n Tom]}, asks for the name
-; alone, "Tom who?"; a reported man is asked after himself, which one he is, (which ?fact @self).
+; alone, "Tom who?"; a reported man is asked after himself: which one he is, (which ?fact @self), of
+; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
+; none could be.
 ; When it is about a man ?who reported to @self in an earlier talk, the question carries the context
 ; that tells him which one @self means: the line he said it in, "You told me Tom is ailing. Tom who?",
 ; or the document he wrote it in, "In your letter you wrote that Tom is ailing. Tom who?". A line said
 ; in the talk they are in now needs no quoting: the talk itself says which one.
 (define-func inquiry-of (?who ?fact)
-  (bind (cond (case (is-object ?fact) (qs /utterable [] (which ?fact @self)))
+  (bind (cond (case (and (is-object ?fact) (substantial (name-of ?fact)) (= (held-namesakes ?fact) 0))
+                    (qs /utterable [] (who-is ?fact @self)))
+              (case (is-object ?fact) (qs /utterable [] (which ?fact @self)))
               (case (is-object (named-whom ?fact)) (qs /utterable [] (any ?fact).target))
               (else (qs /utterable [] (any ?fact))))
         ?qs)

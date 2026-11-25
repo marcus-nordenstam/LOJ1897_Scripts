@@ -39,6 +39,9 @@ verb love  /past = loved
 verb work  /pres = works
 verb work  /past = worked
 
+verb intend  /pres = intends
+verb intend  /past = intended
+
 ; Behavioural interest prose (Statements.mgr behavioural block).
 verb spend    /pres = spends
 verb spend    /past = spent

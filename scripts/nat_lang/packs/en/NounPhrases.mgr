@@ -108,6 +108,22 @@ _
 ( o { $pname(PNAME) /pres $rel(REL) @o } )
 .
 
+; e.g. "someone I am close to"
+"someone $holder(NP) $verb(VERB|be) close to"
+( o { $holder(NP) /pres close-to @o } )
+.
+
+; A man said by what is notable of him, "who is he?" answered: "the person who lives at 3 Mill Lane".
+"the person who lives at $place(NP)"
+( o { @o /pres home $place(NP) } )
+.
+"the person who loves $value(NP)"
+( o { @o /pres love $value(NP) } )
+.
+"the person who fancies $value(NP)"
+( o { @o /pres fancy $value(NP) } )
+.
+
 ; A letter, said by the envelope the speaker holds of it - who wrote it, to whom, and when - as
 ; much of it as he holds.
 "$author(NP) ++'s $kind(KIND) to $addressee(NP) of $date(PNAME)"
@@ -220,7 +236,7 @@ _
 ; Past-tense questions ("who was your mother") have their own /past
 ; forms in Questions.mgr and don't go through this class.
 
-:Q_REG_NP
+:Q_NAMED_NP
 
 "$pname(PNAME)"
 ( o /known $pname(PNAME) )
@@ -229,6 +245,8 @@ _
 "the late $pname(PNAME)"
 ( o /known { @o /past name $pname(PNAME) } )
 .
+
+:Q_REL_NP
 
 "my $rel(REL)"
 ( o /known { ?_I /ever $rel(REL) @o } )
@@ -254,7 +272,13 @@ _
 ( o /known { $pname(PNAME) /ever home @o } )
 .
 
+:Q_REG_NP = Q_NAMED_NP|Q_REL_NP
+
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+
+; A question noun phrase that is not a bare name: "who is your brother" asks his name, while "who is
+; Tom Hale" asks who he is (who-is, Questions.mgr).
+:Q_DESC_NP = VARIABLE|PRONOUN|Q_REL_NP
 
 ; The possessor a question folds its asker into: "your" asks about the one spoken to, "my" about
 ; the speaker, "John's" about a named third party - one question template serves all three.

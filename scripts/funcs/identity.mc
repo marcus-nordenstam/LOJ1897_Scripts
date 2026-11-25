@@ -26,11 +26,12 @@
 
 ; WHAT @self WONDERS OF WHO A MAN IS (R14, R31). Of a man he knows only from lines (reported): his
 ; name when he has none, "what is his name?" - {?man name ?}; the rest of it when it is part of a name
-; and a fuller one would tell apart the men it could be, "Tom who?" - {?man name >[n Tom]}; else, when
-; those men are several and no fuller name tells them apart, or a full name several men answer to,
-; who he is, "which Tom?" - the man himself. A full name at most one man answers to tells him. Of a
-; man he knows by his face whose name another's face contests (R12), his true name. A man wondered
-; about once is not wondered about again: the ended wonder is the memory of it.
+; and a fuller one would tell apart the men it could be, "Tom who?" - {?man name >[n Tom]}; else who he
+; is - the man himself - asked "which Tom?" of a name several men he holds could be, and "who is Tom
+; Hale?" of a full name none answers to, of a man held in no bond and no job (inquiry-of,
+; funcs/talk.mc). A full name exactly one man he holds answers to tells him, as a bond or a job does. Of a man he knows by his face whose name another's face contests (R12),
+; his true name. A man wondered about once is not wondered about again: the ended wonder is the memory
+; of it.
 
 ; (wondered-ever ?man) - @self wonders, or has wondered, who ?man is.
 (define-func wondered-ever (?man)
@@ -77,9 +78,20 @@
         (bind (name-of ?man) ?name)
         (bind (full-named ?man) ?full)
         (bind (rest-of-name ?man) ?rest)
+        (bind (held-namesakes ?man) ?held)
         (cond (case (unsubstantial ?name) (begin-belief {@self wonder {?man name ?}}))
               (case (and (not ?full) (names-tell-apart ?man)) (begin-belief {@self wonder ?rest}))
-              (case (or (not ?full) (> (held-namesakes ?man) 1)) (begin-belief {@self wonder ?man}))))))
+              (case (or (not ?full) (> ?held 1)) (begin-belief {@self wonder ?man}))
+              (case (and (= ?held 0) (not (placed-socially ?man))) (begin-belief {@self wonder ?man}))))))
+
+; (placed-socially ?man) - @self holds ?man in a job, or in a bond beyond the acquaintance hearing of
+; him gave @self (absorb-heard-fact, funcs/speech.mc).
+(define-func placed-socially (?man)
+  (bind (substantial (any {?man job ?})) ?placed)
+  (for-each ?bond (every {? (closeness-labels acquaintance) ?man})
+    (if (not (and (eq ?bond.subject @self) (eq ?bond.label acquaintance)))
+        (then (bind @true ?placed) (break))))
+  (or ?placed (substantial (any {?man (closeness-labels acquaintance) ?}))))
 
 ; (wonder-true-name ?man) - @self, knowing ?man by his face, holds his name only at maybe: another
 ; man's face contests it (R12), and he wonders which name is his.
@@ -104,10 +116,11 @@
         (then (end-belief ?wonder)))))
 
 ; (answer-identity ?SAY ?man ?talk) - the answer ?SAY to what @self asked of who ?man is, taken as
-; what tells him apart (adopt-identity): the question is answered, however that then settles him.
+; what tells him apart or introduces him (adopt-identity; a statement of him was adopted on hearing):
+; the question is answered, however that then settles him, unless the answer was "I don't know".
 (define-func answer-identity (?SAY ?man ?talk)
   (bind (adopt-identity ?SAY ?man ?talk) ?out)
-  (if (or (is-belief ?out) (and (is-list ?out) (not (empty ?out))))
+  (if (not (matches ?SAY.target (msg ? @unknown)))
       (then
         (for-each ?wonder (every {@self wonder ?})
           (if (eq (whom-asked ?wonder.target) ?man)

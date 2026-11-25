@@ -74,6 +74,17 @@
 ( which $who(PNAME) ?_I )
 .
 
+; Who a man is, asked by his name: the answerer introduces him, "My brother", "A clerk at Smithfield's".
+"who is $who(PNAME)"
+( who-is $who(PNAME) ?_I )
+.
+
+; What the answerer may tell of a man: his facts a description says, "He is a shop clerk at Brady
+; Provisions, and he is English".
+"tell me about $np(Q_NP)"
+( tell-about $np(Q_NP) ?_I )
+.
+
 ; What the asker meant by a then, there, he, she or it his line left without one: the time, place or
 ; man it stood for, "Last Sunday".
 "when do you mean"
@@ -214,14 +225,14 @@
 ( any { ?_you /pres class-situation } ).target
 .
 
-"who $np(Q_NP) is"
-( any { $np(Q_NP) /pres name } ).target
+"who $np(Q_DESC_NP) is"
+( any { $np(Q_DESC_NP) /pres name } ).target
 .
 "who $np(Q_NP) was"
 ( any { $np(Q_NP) /past name } ).target
 .
-"who is $np(Q_NP)"
-( any { $np(Q_NP) /pres name } ).target
+"who is $np(Q_DESC_NP)"
+( any { $np(Q_DESC_NP) /pres name } ).target
 .
 "who was $np(Q_NP)"
 ( any { $np(Q_NP) /past name } ).target
