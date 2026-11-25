@@ -26,6 +26,7 @@
 
 (task {@self hail ?partner}:?hail
   (belief-timeout 15 min)
+  (construed-act social-act)
   (category social (scope (talk-between ?partner)))
   (hosts reply)
   (tar @excl [k human] @object)

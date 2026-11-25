@@ -7,6 +7,11 @@
 ; never across it; one it takes to the floor or below is dropped, unless it is an obligation or
 ; above, or it runs uninterruptable. A sub-act rides its activity's utility and is never asked.
 ;
+; WHAT KIND OF ACT IT IS (act-kind-utility): for each (construed-act ..) kind of what it is like to do
+; that the act declares, his disposition to that kind (a trait) and his state now (the leisure bands):
+; the diligent man's toil rewards him and the shirker's costs him, a lonely man's social act rewards
+; him and a crowded man's costs him. A distressed man's enjoyed acts reward him the more.
+;
 ; WHAT AND WHOM IT INVOLVES (act-involves-utility): everyone and everything the act names - its target
 ; and its auxiliary, a talk by the others in it - and the kind each thing is. His warmth toward one
 ; rewards an act with him and his dislike costs it; on an act done AGAINST him (construed as a wrong
@@ -17,8 +22,69 @@
 (define-macro warmth-utility () 300.0)
 (define-macro dread-utility ()  300.0)
 
+; What a trait at either extreme, one leisure band from the comfortable one, a painful act, and
+; mood repair are worth to an act.
+(define-macro kind-disposition-utility () 200.0)
+(define-macro kind-band-utility ()        150.0)
+(define-macro pain-act-utility ()         200.0)
+(define-macro mood-repair-utility ()      100.0)
+
 (define-func /act-utility act-utility (?act)
-  (act-involves-utility ?act))
+  (+ (act-kind-utility ?act) (act-involves-utility ?act)))
+
+(define-func act-kind-utility (?act)
+  (* (kind-band-utility) (strain-bands)): ?strain
+  (+ (cond (case (construed-as ?act [k social-act]) (social-act-utility)) (else 0.0))
+     (cond (case (construed-as ?act [k toil-act]) (toil-act-utility)) (else 0.0))
+     (cond (case (construed-as ?act [k rest-act]) ?strain) (else 0.0))
+     (cond (case (construed-as ?act [k play-act]) (play-act-utility)) (else 0.0))
+     (cond (case (construed-as ?act [k devotion-act]) (devotion-act-utility)) (else 0.0))
+     (cond (case (construed-as ?act [k exertion-act]) (- 0.0 ?strain)) (else 0.0))
+     (cond (case (construed-as ?act [k pain-act]) (- 0.0 (pain-act-utility))) (else 0.0))
+     (cond (case (and (enjoyed-act ?act) (distressed)) (mood-repair-utility)) (else 0.0))))
+
+; A trait's pull, -1 at 0 through 1 at 1 (the population mean is 0.5).
+(define-func trait-pull (?trait)
+  (* 2.0 (- ?trait 0.5)))
+
+; How far his leisure bands are from comfortable: strained 1, frayed 2; bored 1, restless 2;
+; lonely 1, isolated 2, crowded -2 (company wanted, or too much of it).
+(define-func strain-bands ()
+  (cond (case {@self ease [k frayed]} 2.0) (case {@self ease [k strained]} 1.0) (else 0.0)))
+
+(define-func tedium-bands ()
+  (cond (case {@self stimulation [k restless]} 2.0) (case {@self stimulation [k bored]} 1.0) (else 0.0)))
+
+(define-func company-bands ()
+  (cond (case {@self company [k isolated]} 2.0) (case {@self company [k lonely]} 1.0)
+        (case {@self company [k crowded]} -2.0) (else 0.0)))
+
+(define-func social-act-utility ()
+  (any {@self enthusiasm ?enthusiasm=0.5})
+  (any {@self withdrawal ?withdrawal=0.5})
+  (+ (* (kind-disposition-utility) (- ?enthusiasm ?withdrawal))
+     (* (kind-band-utility) (company-bands))))
+
+(define-func toil-act-utility ()
+  (any {@self industriousness ?industriousness=0.5})
+  (- (* (kind-disposition-utility) (trait-pull ?industriousness))
+     (* (kind-band-utility) (strain-bands))))
+
+(define-func play-act-utility ()
+  (any {@self openness ?openness=0.5})
+  (any {@self enthusiasm ?enthusiasm=0.5})
+  (+ (* (kind-disposition-utility) (trait-pull (* 0.5 (+ ?openness ?enthusiasm))))
+     (* (kind-band-utility) (tedium-bands))))
+
+(define-func devotion-act-utility ()
+  (any {@self devoutness ?devoutness=0.5})
+  (* (kind-disposition-utility) (trait-pull ?devoutness)))
+
+(define-func enjoyed-act (?act)
+  (construed-as ?act [k social-act] [k play-act] [k sensual-act] [k rest-act] [k devotion-act]))
+
+(define-func distressed ()
+  (substantial (any {@self emotion [k grief|distress|fear|shame|guilt]})))
 
 (define-func act-involves-utility (?act)
   (bind (flip (act-against ?act) -1.0 1.0) ?sign)
