@@ -21,8 +21,12 @@
 ; an open talk is what his part in it needs - so only a driver proposes it. Taken up when ?partner's
 ; answer accepts it - also when that is what ends it, its proposer having stopped wanting it the
 ; instant it was taken up. Over without being taken up, it takes off the board whom it put there
-; (unseat-hailed).
+; (unseat-hailed). A hail always gets an answer, unless ?partner is in a crisis nothing pauses: so
+; one left unanswered past his patience fails, and he gives up waiting.
 ; ----------------------------------------------------------------------------
+
+; How long he waits on an answer to his hail before he gives it up.
+(define-macro k-hail-patience-minutes () 5)
 
 (task {@self hail ?partner}:?hail
   (belief-timeout 15 min)
@@ -42,7 +46,8 @@
   ; An opening on his mouth is said to its end, and once it is said he waits for the answer however
   ; the hail ends: ?partner may be taking him up. Let go of before he has begun it, it ends at once.
   ; Talking with ?partner already - he took ?partner's own hail up - there is no answer left to wait
-  ; for, and none comes from a man out of shouting distance or one who cannot hear him (hailable).
+  ; for, and none comes from a man out of shouting distance or one who cannot hear him (hailable), nor
+  ; is waited for past his patience.
   (closing
     (sequence
       (stage
@@ -50,7 +55,8 @@
                    (or (neq (hail-state @self ?partner) hailed)
                        (conversing-with ?partner)
                        (not (hailable ?partner))
-                       (not (in-shouting-distance ?partner))))))
+                       (not (in-shouting-distance ?partner))
+                       (>= (elapsed /minutes (hail-line @self ?partner)) (k-hail-patience-minutes))))))
       (stage
         (effects (done-closing ?hail)))))
   (cease
@@ -73,7 +79,14 @@
       (effects (set-outcome ?hail /fail)))
     (try
       (when (hailing ?partner))
-      (effects (bb-write ?hail talk (hail-talk @self ?partner))))
+      (effects
+        (bb-write ?hail talk (hail-talk @self ?partner))
+        (set-think-alarm (+ (time seconds) (seconds (k-hail-patience-minutes) min)))))
+    ; Unanswered past his patience: he gives it up.
+    (try
+      (when (and (eq (hail-state @self ?partner) hailed)
+                 (>= (elapsed /minutes (hail-line @self ?partner)) (k-hail-patience-minutes))))
+      (effects (set-outcome ?hail /fail)))
     ; Two men who hail each other have each taken the other up.
     (try
       (when (and (hailing ?partner) (hailed-by ?partner)))
