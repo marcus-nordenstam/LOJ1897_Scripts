@@ -1,7 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; The talk's boards (funcs/talk.mc). bbk-roster, on a talk's public board, is who is on it, keyed
-; by the man: his standing is hailed while a hail has put him there and he holds no part in the talk,
-; in once he holds one. bbk-line, on a talk's public board, is its LOG: one record per
+; by the man: his standing is in, for he is on it only once he holds his part in the talk. bbk-line, on a talk's public board, is its LOG: one record per
 ; line said in it, keyed by the line (the abs SAY), in the order said; the line it replies to rides
 ; on its message (the reply-to rider). The man a line was said to writes on its record what he
 ; makes of it, and nobody else reads that: reply, owed from the moment he hears a line whose kind

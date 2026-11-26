@@ -49,8 +49,10 @@
   (condition (flip (is-kind ?kind) (substantial (find-building-found ?kind)) @true))
   (achieve (maintain-proposal {@self find-building ?kind (current-exterior @self)})))
 
-; He would be heard shouting to ?audience, a man; a broadcast or a talk is said where he
-; stands. He goes to stand within earshot of him.
-(precondition at-shouting-distance (?audience)
-  (condition (flip (is-a ?audience [k human]) (in-shouting-distance ?audience) @true))
+; ?audience, a man, would hear and see him speak to him where he stands; a broadcast or a talk is
+; said where he stands. He goes to stand within earshot of him.
+(precondition at-earshot-in-sight (?audience)
+  (condition (flip (is-a ?audience [k human])
+                   (and (in-earshot ?audience [k speech]) (visible ?audience))
+                   @true))
   (achieve (maintain-proposal {@self go-to ?audience earshot})))

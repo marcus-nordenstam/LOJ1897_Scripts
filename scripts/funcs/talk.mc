@@ -22,17 +22,15 @@
 ;
 ; A HAIL is a man hailing @self into a talk, the same at both levels of detail and kept on the
 ; boards. It is made IN a talk from its first instant: the one @self is in, else the hailer's
-; own, else a new one the hailer makes, on whose board he puts both of them
-; (hail-into-talk) - so whoever speaks to either of them finds one talk and waits for its turn.
-; A man's STANDING in a talk is on his record on its board (bbk-roster, boards/talk.mc): hailed
-; while a hail has put him there, in once he holds his part in it, which each man writes for himself
-; (join-talk) - @self as he takes the hail up, the hailer once it is taken up. The hail is MADE by
-; its opening, a (formulaic opening-phrase ..) said to @self to its end: from then the talk's record
-; of him (bbk-hail) says he is hailed and by whom (hailer-in). He answers on that record - taken as
-; he takes it up, turned-down as he refuses it - and the hailer clears it when his hail is over. It
-; is always answered: he takes up the talk, or declines it for what task selection puts above taking
-; it up (drivers/answer-hail-driver.mc). A hail that ends
-; without being taken up takes off the board whoever is still only hailed there (unseat-hailed).
+; own, else a new one its opening makes (record-line). Nobody goes on a talk's board by being
+; hailed or by hailing: a man is on it (bbk-roster, boards/talk.mc) only once he holds his part in
+; it, which each man writes for himself (join-talk) - @self as he takes the hail up, the hailer once
+; it is taken up. The hail is MADE by its opening, a (formulaic opening-phrase ..) said to @self to
+; its end: from then the talk's record of him (bbk-hail) says he is hailed and by whom (hailer-in).
+; He answers on that record - taken as he takes it up, turned-down as he refuses it - and the hailer
+; clears it when his hail is over. It is always answered: he takes up the talk, or declines it for
+; what task selection puts above taking it up (drivers/answer-hail-driver.mc). A new talk a hail
+; that was never taken up leaves with nobody on it is let go (let-go-talk).
 ;
 ; The funcs at the foot are the player's side, asked by the host: whom he can hail, his
 ; opening and parting lines, and whether a man has taken him up.
@@ -153,28 +151,18 @@
         (case (substantial (talk-of ?audience)) (talk-participants (talk-of ?audience)))
         (else @nothing)))
 
-; (in-talk ?participant ?talk) - ?talk's board holds ?participant, hailed or in.
+; (in-talk ?participant ?talk) - ?talk's board holds ?participant.
 (define-func in-talk (?participant ?talk)
   (and (substantial ?talk) (substantial (bb-public-any ?talk bbk-roster ?participant))))
 
-; (standing-in ?talk ?participant) - ?participant's standing on ?talk's board: hailed, in, or @fail when he is not
-; on it.
+; (standing-in ?talk ?participant) - ?participant's standing on ?talk's board: in, or @fail when he
+; is not on it.
 (define-func standing-in (?talk ?participant)
   (bb-public-read-rec ?talk bbk-roster ?participant standing))
 
 ; (holds-part ?participant ?talk) - ?participant holds his part in ?talk: his standing there is in.
 (define-func holds-part (?participant ?talk)
   (and (substantial ?talk) (eq (standing-in ?talk ?participant) in)))
-
-; (seat ?talk ?participant) - ?participant is on ?talk's board from now, hailed, unless he is on it already.
-(define-func seat (?talk ?participant)
-  (if (not (in-talk ?participant ?talk))
-      (then (bb-public-write-rec ?talk bbk-roster ?participant (/standing hailed)))))
-
-; (unseat ?talk ?participant) - ?participant comes off ?talk's board when he is only hailed there.
-(define-func unseat (?talk ?participant)
-  (if (eq (standing-in ?talk ?participant) hailed)
-      (then (bb-public-clear-rec ?talk bbk-roster ?participant))))
 
 ; (shared-talk ?participant) - the talk @self and ?participant both take part in, or @nothing: the
 ; discourse a line ?participant says to him belongs to. A line overheard from a talk he is not in has none.
@@ -183,9 +171,9 @@
 
 ; A LINE SAID TO A MAN IN A TALK IS SAID IN THAT TALK, and the talk's log (bbk-line, boards/talk.mc)
 ; records it. The line it replies to rides on its message (the reply-to rider): that is how a reply
-; is told from its line, in either mind. A hail puts the man it hails in a talk before its opening is said, so an opening is logged
-; like any line. A reply goes into the talk of the line it replies to. A line to a man in no talk -
-; nobody has hailed him - is in none and is logged nowhere.
+; is told from its line, in either mind. An opening goes into the talk its hail is made in, and a
+; reply into the talk of the line it replies to. A line to a man in no talk - nobody has hailed him -
+; is in none and is logged nowhere.
 
 ; (logged-in ?talk ?line) - ?talk when its log holds the line ?line, else @nothing.
 (define-func logged-in (?talk ?line)
@@ -193,8 +181,8 @@
       (then ?talk)
       (else @nothing)))
 
-; (said-in ?line) - the talk whose log holds the line ?line, or @nothing: the talk it was said to, or
-; a talk its speaker or its audience is in.
+; (said-in ?line) - the talk whose log holds the line ?line, or @nothing: the talk it was said to, a
+; talk its speaker or its audience is in, or the talk a hail of the speaker's on the audience is made in.
 (define-func said-in (?line)
   (bind ?line.subject ?speaker)
   (bind ?line.auxiliary ?audience)
@@ -204,33 +192,43 @@
   (if (unsubstantial ?found)
       (then (bind (logged-in (talk-of ?speaker) ?line) ?found)))
   (if (and (unsubstantial ?found) (is-object ?audience) (is-a ?audience [k human]))
-      (then (bind (logged-in (talk-of ?audience) ?line) ?found)))
+      (then
+        (bind (logged-in (talk-of ?audience) ?line) ?found)
+        (if (unsubstantial ?found)
+            (then (bind (logged-in (hail-talk ?speaker ?audience) ?line) ?found)))))
   ?found)
 
 ; (line-talk ?audience ?replied) - the talk a line @self says to ?audience goes into: the one the line
-; ?replied it replies to was said in; else ?audience itself when it is a talk; else the one the two
-; would talk in (talk-between); else @nothing - a broadcast, or a line to a man in no talk.
+; ?replied it replies to was said in; else ?audience itself when it is a talk; else the one
+; ?audience's hail of @self stands in; else the one the two would talk in (talk-between); else
+; @nothing - a broadcast, or a line to a man in no talk.
 (define-func line-talk (?audience ?replied)
   (bind @nothing ?talk)
   (if (is-belief ?replied)
       (then (bind (said-in ?replied) ?talk)))
   (if (and (unsubstantial ?talk) (substantial ?audience))
       (then
-        (if (is-a ?audience [k talk])
-            (then (bind ?audience ?talk))
-            (else (bind (talk-between ?audience) ?talk)))))
+        (bind (cond (case (is-a ?audience [k talk]) ?audience)
+                    (case (substantial (hail-talk ?audience @self)) (hail-talk ?audience @self))
+                    (else (talk-between ?audience)))
+              ?talk)))
   ?talk)
 
 ; (record-line ?SAY ?audience) - the line ?SAY @self said to ?audience, logged in the talk it went
-; into (line-talk); that talk, or @nothing when it went into none. An opening said to a man is a hail whoever says it: the talk's record of that man
+; into (line-talk); that talk, or @nothing when it went into none. An opening said to a man is a
+; hail whoever says it, made in a new talk when it goes into none: the talk's record of that man
 ; says he is hailed, by @self (bbk-hail, boards/talk.mc).
 (define-func record-line (?SAY ?audience)
+  (bind (and (is-object ?audience) (is-a ?audience [k human])
+             (matches ?SAY.target (formulaic ? opening-phrase ?..)))
+        ?opening)
   (bind (line-talk ?audience (replied-line ?SAY)) ?talk)
+  (if (and ?opening (unsubstantial ?talk))
+      (then (bind (open-talk) ?talk)))
   (if (substantial ?talk)
       (then
         (bb-public-write-rec ?talk bbk-line ?SAY [])
-        (if (and (is-object ?audience) (is-a ?audience [k human])
-                 (matches ?SAY.target (formulaic ? opening-phrase ?..)))
+        (if ?opening
             (then (bb-public-write-rec ?talk bbk-hail ?audience (/hailer @self /state hailed /line ?SAY))))))
   ?talk)
 
@@ -303,37 +301,7 @@
   (if (and (substantial ?talk) (empty (talk-participants ?talk)))
       (then (bb-public-clear ?talk bbk-line))))
 
-; (hail-into-talk ?partner) - @self's hail of ?partner is made in a talk from now: ?partner's when he
-; is in one, where @self waits for its turn like anyone; else @self's own, or a new one he makes and
-; goes on the board of, which he puts ?partner on the board of, both hailed there. Whoever speaks to ?partner from now finds him in that talk.
-(define-func hail-into-talk (?partner)
-  (if (unsubstantial (talk-of ?partner))
-      (then
-        (bind (talk-of @self) ?talk)
-        (if (unsubstantial ?talk)
-            (then
-              (bind (open-talk) ?talk)
-              (seat ?talk @self)))
-        (seat ?talk ?partner))))
-
-; (leave-seat ?participant) - ?participant comes off the board of the talk he is on when he is only hailed there,
-; and a talk nobody is left on is let go.
-(define-func leave-seat (?participant)
-  (bind (talk-of ?participant) ?talk)
-  (if (substantial ?talk)
-      (then
-        (unseat ?talk ?participant)
-        (let-go-talk ?talk))))
-
-; (unseat-hailed ?partner) - @self's hail of ?partner is over: whichever of the two is still only hailed on
-; the board of the talk he is on comes off it. A man who holds his part in a talk stays. One hail
-; stands on a man at a time (the hail's sync), so a man still only hailed was put there by this one.
-(define-func unseat-hailed (?partner)
-  (leave-seat ?partner)
-  (leave-seat @self))
-
-; (in-one-talk ?participant ?partner) - both are on one talk's board: a talk they share or one of them
-; hailed the other into, not yet a talk between them (conversing-with).
+; (in-one-talk ?participant ?partner) - both are on one talk's board: they talk together.
 (define-func in-one-talk (?participant ?partner)
   (in-talk ?partner (talk-of ?participant)))
 
@@ -347,20 +315,15 @@
 ; spoke goes first. A man spoken to in his talk stays where he is (heed-speaker).
 
 ; (turn-board ?audience) - the talk whose turn a line to ?audience takes: ?audience itself when it is
-; a talk; for a man the talk the two are on the board of, else the one he is on, else the one his
-; hail of @self stands in - @self answering a hailer who stands outside it. @nothing for a
-; broadcast, which takes no turn, and for a man no talk reaches, who cannot be spoken to yet.
+; a talk; for a man the talk he is on the board of, else the one his hail of @self stands in - @self
+; answering a hailer who stands outside it - else the talk @self is in, which a hail's opening to a
+; man in no talk goes into (line-talk). @nothing for a broadcast, and for a man no talk reaches.
 (define-func turn-board (?audience)
   (cond (case (unsubstantial ?audience) @nothing)
         (case (is-a ?audience [k talk]) ?audience)
-        (case (in-one-talk @self ?audience) (talk-of @self))
         (case (substantial (talk-of ?audience)) (talk-of ?audience))
-        (else (hail-talk ?audience @self))))
-
-; (addressable ?audience) - a line to ?audience has a talk to be said in, or is a broadcast and
-; needs none.
-(define-func addressable (?audience)
-  (or (unsubstantial ?audience) (substantial (turn-board ?audience))))
+        (case (substantial (hail-talk ?audience @self)) (hail-talk ?audience @self))
+        (else (talk-between ?audience))))
 
 ; A REPLY SAYS WHAT IT REPLIES TO, ON ITSELF: the rule that wants a reply said puts the line it
 ; replies to on the message as its reply-to rider (as-reply-to), and the line carries it wherever it
@@ -397,12 +360,12 @@
 (define-func line-rank (?msg ?audience)
   (flip (answering-line ?msg ?audience) 1 0))
 
-; (my-turn ?audience) - @self may speak to ?audience now: the line is a broadcast, or he holds the
-; turn of the talk it takes. A man no talk reaches he may not speak to.
+; (my-turn ?audience) - @self may speak to ?audience now: he holds the turn of the talk the line
+; takes, or it takes none - a broadcast, or a hail's opening to a man no talk reaches, the one line
+; such a man is said (drivers/say-driver.mc).
 (define-func my-turn (?audience)
   (bind (turn-board ?audience) ?board)
-  (cond (case (unsubstantial ?audience) @true)
-        (case (unsubstantial ?board) @false)
+  (cond (case (unsubstantial ?board) @true)
         (else (holds-turn ?board))))
 
 ; (line-waits-on ?board) - @self means to say a line that takes the turn of the talk ?board.
@@ -424,15 +387,29 @@
 (define-func speaking ()
   (substantial (any {@self SAY ?})))
 
-; (conversing-with ?partner) - @self and ?partner talk together: @self holds his part in a talk, and
-; ?partner holds his in it too, or is on its board with his hail of @self taken up and his own part
-; his to take as that hail ends. Being on one talk's board with a man is not yet talking to him.
+; (hail-own-intent ?intent) - ?intent is to say one of a hail's own lines: a hail, a take-up or a
+; turn-down of @self's wants it said - an opening, the response to one, the refusal of one. They are
+; how a talk starts, so they are the lines said to a man @self is in no talk with.
+(define-func hail-own-intent (?intent)
+  (or (substantial (caused-by ?intent {@self hail ? /ever}))
+      (substantial (caused-by ?intent {@self take-up ? /ever}))
+      (substantial (caused-by ?intent {@self turn-down ? ? /ever}))))
+
+; (participant-with ?audience) - @self holds his part in the talk ?audience, or talks with the man
+; ?audience.
+(define-func participant-with (?audience)
+  (flip (is-a ?audience [k talk]) (holds-part @self ?audience) (conversing-with ?audience)))
+
+; (line-has-talk ?intent ?audience) - the line @self means to say by ?intent to ?audience may be said:
+; it is a broadcast, he is a participant with ?audience, or it is one of a hail's own lines.
+(define-func line-has-talk (?intent ?audience)
+  (or (unsubstantial ?audience) (participant-with ?audience) (hail-own-intent ?intent)))
+
+; (conversing-with ?partner) - @self and ?partner talk together: each holds his part in one talk.
+; Being on one talk's board with a man, a hail of either standing, is not yet talking to him.
 (define-func conversing-with (?partner)
   (bind (talk-of @self) ?talk)
-  (and (holds-part @self ?talk)
-       (in-talk ?partner ?talk)
-       (or (holds-part ?partner ?talk)
-           (eq (hail-state ?partner @self) taken))))
+  (and (holds-part @self ?talk) (holds-part ?partner ?talk)))
 
 ; (pursuit-cost ?partner) - what pursuing ?partner in talk costs @self, out of (k-pursuit-value):
 ; more for every other man already holding him (partner-claims), and for a while after they part, so
@@ -453,6 +430,33 @@
               (* ?appeal (clamp (/ (+ /float (elapsed /minutes ?parted) 0) (k-partner-refresh-minutes)) (k-partner-fresh-floor) 1.0)))
         (else ?appeal)))
 
+; (left-me ?partner) - ?partner's part in the last talk he was in, ended while @self was still in it:
+; he took leave of @self. His part's belief in @self's own mind, or @nothing.
+(define-func left-me (?partner)
+  (bind (any {? participant ?partner /past /most_recent}) ?his)
+  (bind @nothing ?left)
+  (if (is-belief ?his)
+      (then
+        (bind ?his.subject ?talk)
+        (bind (any {?talk participant @self /ever /most_recent}) ?mine)
+        (if (and (is-belief ?mine)
+                 (or (substantial (any {?talk participant @self}))
+                     (<= (elapsed /seconds ?mine) (elapsed /seconds ?his))))
+            (then (bind ?his ?left)))))
+  ?left)
+
+; (rehail-awkwardness ?since) - what hailing a man costs @self ?since seconds after he took leave of
+; him (left-me): the band's whole value span the moment he left, falling evenly to nothing over the
+; hour after.
+(define-func rehail-awkwardness (?since)
+  (* (k-band-value-span) (clamp (- 1.0 (/ ?since (* 60.0 (k-rehail-awkward-minutes)))) 0.0 1.0)))
+
+; (awkwardness-now ?partner) - what hailing ?partner costs @self now (rehail-awkwardness).
+(define-func awkwardness-now (?partner)
+  (bind (left-me ?partner) ?left)
+  (cond (case (is-belief ?left) (rehail-awkwardness (elapsed /seconds /float ?left)))
+        (else 0.0)))
+
 ; (partner-claims ?partner) - how many other men already hold ?partner: the other participants of a talk he
 ; is in that is not @self's. Hails are not counted: two men hailing one would each lower the other's utility
 ; of pursuing him the moment the other hailed, and they would take turns hailing him every second.
@@ -464,9 +468,9 @@
   ?claims)
 
 ; (take-up-into ?partner ?take-up) - @self takes ?partner's standing hail up by ?take-up: he holds his
-; part in the talk it hailed him in, ?partner is on its board - hailed, until he takes his own part
-; as his hail ends taken up - and a turn-down of his own by ?partner is forgotten. @false when the hail no longer stands - it has
-; ended and taken its record with it - or the talk seats no one more and ?partner is not on it.
+; part in the talk it hailed him in - ?partner takes his own as his hail ends taken up - and a
+; turn-down of his own by ?partner is forgotten. @false when the hail no longer stands - it has ended
+; and taken its record with it - or the talk seats no one more and ?partner is not on it.
 (define-func take-up-into (?partner ?take-up)
   (bind (hail-talk ?partner @self) ?talk)
   (bind (and (substantial ?talk) (hailed-in ?talk)
@@ -475,7 +479,6 @@
   (if ?seated
       (then
         (join-talk ?talk ?take-up)
-        (seat ?talk ?partner)
         (forget-turned-down ?partner)))
   ?seated)
 
@@ -521,9 +524,14 @@
                    (eq (hail-talk ?hailed ?hailer) (hail-talk ?hailer ?hailed))))))
 
 ; (hail-accepted ?partner) - ?partner took up @self's hail of him - by answering it, or by hailing
-; @self himself - and the two are in one talk.
+; @self himself - and holds his part in the talk it is made in.
 (define-func hail-accepted (?partner)
-  (and (in-one-talk ?partner @self) (hail-taken @self ?partner)))
+  (and (hail-taken @self ?partner) (in-talk ?partner (hail-talk @self ?partner))))
+
+; (hail-stands-for ?partner) - @self's hail of ?partner may still be answered: taken up already, or
+; ?partner still hailable.
+(define-func hail-stands-for (?partner)
+  (or (hail-accepted ?partner) (hailable ?partner)))
 
 ; (hail-turned-down ?partner) - ?partner turned down @self's hail of him.
 (define-func hail-turned-down (?partner)
@@ -533,8 +541,14 @@
 ; write as his has-more (said-all) when he comes with something to say, and he knows himself a
 ; participant of it, caused by ?act that joins him, where it is held when he did not yet, and the
 ; occasion it is part of when he holds one for here today. Joining the talk he is in already changes
-; nothing.
+; nothing. A man is in one talk at a time: one he holds part in still, its leave-taking done or never
+; begun, he leaves as he joins.
 (define-func join-talk (?talk ?act)
+  (check (or (eq ?act.label take-up) (eq ?act.label hail))
+         "join-talk: only a take-up, or a hail taken up, brings a man into a talk")
+  (for-each ?old (bb-public-every ? bbk-roster @self)
+    (if (and (neq ?old ?talk) (holds-part @self ?old))
+        (then (leave-talk ?old))))
   (bb-public-write-rec ?talk bbk-roster @self (/standing in))
   (if (agenda-for ?talk)
       (then (bb-public-add-member ?talk has-more @self)))
@@ -590,7 +604,7 @@
   (share-object (o /invent [k talk])): ?talk
   ?talk)
 
-; (talk-participants ?talk) - every participant on ?talk's board, hailed or in.
+; (talk-participants ?talk) - every participant on ?talk's board.
 (define-func talk-participants (?talk)
   (bb-public-members ?talk bbk-roster))
 
@@ -625,6 +639,10 @@
     (if (unsubstantial (any {?talk participant ?participant}))
         (then (begin-belief {?talk participant ?participant})))))
 
+; (talk-crowded ?talk) - ?talk holds k-talk-crowded-size participants or more.
+(define-func talk-crowded (?talk)
+  (>= (count (talk-participants ?talk)) (k-talk-crowded-size)))
+
 ; (talk-full ?talk) - ?talk seats no one more (talk-size-max).
 (define-func talk-full (?talk)
   (>= (count (talk-participants ?talk)) (talk-size-max)))
@@ -639,16 +657,19 @@
   (bind (talk-of @self) ?talk)
   (or (unsubstantial ?talk) (seat-for ?talk ?partner)))
 
-; (hailable ?partner) - @self may hail ?partner, THE gate on every hail: he is awake to hear it, his
-; last word to @self did not turn him down - that man seeks @self out himself - he is in no
-; talk, or in one with a seat for @self, and @self is in none without a seat for him, since
+; (hailable ?partner) - @self may hail ?partner, THE gate on every hail: he is not in a talk with
+; him already, ?partner is awake to hear it, his last word to @self did not turn him down - that man
+; seeks @self out himself - he is in no talk, or in @self's, or in one neither crowded nor full, and
+; @self is in none without a seat for him, since
 ; ?partner taking him up would join it.
 (define-func hailable (?partner)
   (bind (talk-of ?partner) ?theirs)
-  (and (unsubstantial (any {?partner awareness [k asleep]}))
+  (and (not (conversing-with ?partner))
+       (unsubstantial (any {?partner awareness [k asleep]}))
        (unsubstantial (any {?partner awareness [k unconscious]}))
        (not (turned-down-by ?partner))
-       (or (unsubstantial ?theirs) (seat-for ?theirs @self))
+       (or (unsubstantial ?theirs) (in-talk @self ?theirs)
+           (and (not (talk-crowded ?theirs)) (seat-for ?theirs @self)))
        (room-with ?partner)))
 
 ; (talk-between ?partner) - the talk @self and ?partner would talk in: ?partner's when he is
@@ -1324,8 +1345,9 @@
             (then (formulaic [] manners-refusal))
             (else (formulaic [] response flattered))))))
 
-; (agenda-for ?talk) - @self still has something to say in ?talk: a dialogue task of his still runs
-; there, or a dialogue-line of some class is waiting for someone in it - the union over the classes.
+; (agenda-for ?talk) - @self still has something to say in ?talk: a line he means to say to someone
+; in it, a dialogue task of his still runs there, or a dialogue-line of some class is waiting for
+; someone in it - the union over the classes. A line to the talk as a whole is his leave-taking.
 (define-func agenda-for (?talk)
   (bind (or (substantial (any {@self smalltalk|flirt ? ?talk}))
             (and (substantial (any {@self unease ?talk})) (substantial (smalltalk-line ?talk))))
@@ -1334,7 +1356,8 @@
       (then
         (for-each ?participant (talk-participants ?talk)
           (if (and (neq ?participant @self)
-                   (or (substantial (any {@self inquire|respond ?participant ?}))
+                   (or (substantial (any {@self intent {@self SAY ? ?participant}}))
+                       (substantial (any {@self inquire|respond ?participant ?}))
                        (substantial (any {@self catch-up|tell-gossip|get-acquainted ?participant}))
                        (wants-to-ask ?participant)
                        (substantial (news-for ?participant))
@@ -1342,23 +1365,13 @@
               (then (bind @true ?more) (break))))))
   ?more)
 
-; (hailed ?talk) - a participant on ?talk's board is still only hailed there: he has not taken his
-; part, so he has not yet shown whether he has anything to say.
-(define-func hailed (?talk)
-  (bind @false ?hailed)
-  (for-each ?participant (talk-participants ?talk)
-    (if (eq (standing-in ?talk ?participant) hailed)
-        (then (bind @true ?hailed) (break))))
-  ?hailed)
-
 ; (said-all ?talk) - nobody in ?talk has anything left to say, @self included. A man whose hail
-; still stands in it, or who is still only hailed there, has yet to say what he came for.
+; still stands in it, or the man it hails, has yet to say what he came for.
 (define-func said-all (?talk)
   (if (substantial ?talk)
       (then (and (not (agenda-for ?talk))
                  (bb-public-none ?talk has-more)
-                 (unsubstantial (bb-public-any ?talk bbk-hail))
-                 (not (hailed ?talk))))
+                 (unsubstantial (bb-public-any ?talk bbk-hail))))
       (else @false)))
 
 ; (talked-out ?talk ?part) - nobody in ?talk has anything left to say (said-all), and a participant of it
@@ -1499,21 +1512,37 @@
   (and (conversing-with ?npc)
        (in-earshot ?npc [k speech])))
 
-; (player-join ?npc) - the player takes his part in the talk he and ?npc are on the board of once a
-; hail between them stands taken up: he has no mind to take it with, so the host asks this of him.
+; (player-join ?npc) - the player takes his part in the talk a hail between him and ?npc is made in
+; once it stands taken up: he has no mind to take it with, so the host asks this of him. Hailed back
+; by ?npc while his own hail stands, he takes that hail up, as a man's hail does in its opening
+; (tasks/hail-task.mc): two who hail each other have each taken the other up. His own hail is over
+; once he holds his part, and its record goes, as a man's does when his hail ends. Joining by his
+; own hail he comes with something to say, and since nobody can read his agenda he shows it in the
+; talk's has-more set until he leaves (player-leave-taking).
 (define-func player-join (?npc)
-  (bind (talk-of @self) ?talk)
-  (if (and (in-talk ?npc ?talk)
-           (or (hail-taken @self ?npc) (hail-taken ?npc @self))
-           (not (holds-part @self ?talk)))
-      (then (bb-public-write-rec ?talk bbk-roster @self (/standing in)))))
+  (if (and (hailing ?npc) (hailed-by ?npc))
+      (then (set-hail-state ?npc taken)))
+  (bind (cond (case (hail-taken @self ?npc) (hail-talk @self ?npc))
+              (case (hail-taken ?npc @self) (hail-talk ?npc @self))
+              (else @nothing))
+        ?talk)
+  (if (and (substantial ?talk) (not (in-talk @self ?talk)))
+      (then
+        (bb-public-write-rec ?talk bbk-roster @self (/standing in))
+        (if (hail-taken @self ?npc)
+            (then
+              (bb-public-add-member ?talk has-more @self)
+              (clear-hail ?npc))))))
 
-; (player-hailer) - the man hailing the player: the one the record of the talk he is in names
-; (hailer-in), unless the player is hailing that man himself - the two have then taken each other up;
-; or @nothing. The host offers the player to take him up.
+; (player-hailer) - the man hailing the player: the one a talk's record of him names (hailer-in),
+; unless the player is hailing that man himself - the two have then taken each other up; or
+; @nothing. The host offers the player to take him up.
 (define-func player-hailer ()
-  (bind (talk-of @self) ?talk)
-  (bind (flip (substantial ?talk) (hailer-in ?talk) @nothing) ?hailer)
+  (bind @nothing ?hailer)
+  (for-each ?talk (bb-public-every ? bbk-hail @self)
+    (bind (hailer-in ?talk) ?hailer)
+    (if (substantial ?hailer)
+        (then (break))))
   (flip (and (substantial ?hailer) (not (hailing ?hailer))) ?hailer @nothing))
 
 ; (player-take-up ?npc) - the player takes up the hail ?npc made to him, as a man's take-up does
@@ -1521,42 +1550,29 @@
 ; (hail-response) as the reply to it, or @nothing when no opening stands.
 (define-func player-take-up (?npc)
   (bind (hail-line ?npc @self) ?opening)
-  (if (and (is-belief ?opening) (in-one-talk ?npc @self))
+  (if (is-belief ?opening)
       (then
         (set-hail-state ?npc taken)
         (as-reply-to (hail-response ?opening.target) ?opening))
       (else @nothing)))
 
-; (player-unseat-hailed ?npc) - the player's hail of ?npc is over: ?npc, when he is still only hailed there, comes off
-; the board of the talk the player is in, and the player with him when nobody else is on it.
-(define-func player-unseat-hailed (?npc)
+; (player-clear-hail ?npc) - the player's hail of ?npc is over: its record goes, and the talk it was
+; made in is let go when nobody is on it.
+(define-func player-clear-hail (?npc)
+  (bind (hail-talk @self ?npc) ?talk)
   (clear-hail ?npc)
-  (bind (talk-of @self) ?talk)
-  (if (and (substantial ?talk) (eq (standing-in ?talk ?npc) hailed))
-      (then
-        (bb-public-clear-rec ?talk bbk-roster ?npc)
-        (if (not (other-participant-in ?talk))
-            (then (bb-public-clear-rec ?talk bbk-roster @self)))
-        (let-go-talk ?talk))))
+  (let-go-talk ?talk))
 
 ; (player-hail ?npc ?authority) - the player hails ?npc as a man's hail does (tasks/hail-task.mc):
-; whoever else he hailed before and was not taken up by comes off his talk's board, and the hail is
-; made in a talk from its first instant - ?npc's when he is in one, else the player's own or a
-; new one, on whose board the player puts them both - and only ?npc taking it up brings ?npc to
-; hold his part in it. A man already hailing the player has his hail taken by it: two who hail each
-; other have each taken the other up. The answer is the line he hails him with, its opening -
-; plainly, or, when ?authority names the kind of his job, introducing himself by it.
+; the hail is made by its opening in the talk the two would talk in - ?npc's when he is in one, else
+; the player's own, else a new one (record-line) - and only ?npc taking it up brings ?npc to hold his
+; part in it. A man already hailing the player has his hail taken by it: two who hail each other have
+; each taken the other up. The answer is the line he hails him with, its opening - plainly, or, when
+; ?authority names the kind of his job, introducing himself by it.
 (define-func player-hail (?npc ?authority)
-  (bind (talk-of @self) ?standing)
-  (if (substantial ?standing)
-      (then
-        (for-each ?hailed (talk-participants ?standing)
-          (if (and (neq ?hailed @self) (neq ?hailed ?npc))
-              (then (player-unseat-hailed ?hailed))))))
-  (clear-hail ?npc)
+  (player-clear-hail ?npc)
   (if (hailed-by ?npc)
       (then (set-hail-state ?npc taken)))
-  (hail-into-talk ?npc)
   (if (is-kind ?authority)
       (then (formulaic [] opening-phrase authority ?authority))
       (else (formulaic [] opening-phrase player_talk))))
@@ -1587,12 +1603,14 @@
         (else ?line)))
 
 ; (player-leave-taking ?npc) - the player leaves the talk with ?npc, and the answer is
-; the line he takes his leave with. He comes off its board and his hail of ?npc ends.
+; the line he takes his leave with. He comes off its board and its has-more set, and his hail of
+; ?npc ends.
 (define-func player-leave-taking (?npc)
-  (player-unseat-hailed ?npc)
+  (player-clear-hail ?npc)
   (bind (talk-of @self) ?talk)
   (if (substantial ?talk)
       (then
         (bb-public-clear-rec ?talk bbk-roster @self)
+        (bb-public-remove-member ?talk has-more @self)
         (let-go-talk ?talk)))
   (formulaic [] leave-taking player_bye))

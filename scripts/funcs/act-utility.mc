@@ -16,6 +16,11 @@
 ; and its auxiliary, a talk by the others in it - and the kind each thing is. His warmth toward one
 ; rewards an act with him and his dislike costs it; on an act done AGAINST him (construed as a wrong
 ; done him) it counts the other way. Dread costs either way.
+;
+; act-cost (define-func /act-cost) - what doing an act costs @self, whatever proposed it: the engine
+; asks it of every act he proposes, a sub-act too, and takes it off the value the act rides, dropping
+; it as above. HOW SOON AFTER HE LEFT (act-awkwardness): hailing a man who has just taken leave of him
+; is awkward, the more so the sooner.
 ; ----------------------------------------------------------------------------
 
 ; What a full measure of warmth (or dislike), and of dread, is worth to an act.
@@ -31,6 +36,22 @@
 
 (define-func /act-utility act-utility (?act)
   (+ (act-kind-utility ?act) (act-involves-utility ?act)))
+
+(define-func /act-cost act-cost (?act)
+  (act-awkwardness ?act))
+
+; (act-awkwardness ?act) - hailing a man he is not talking with, who has just taken leave of him and
+; is not hailing him, costs what hailing him again so soon does (rehail-awkwardness, funcs/talk.mc).
+(define-func act-awkwardness (?act)
+  (cond (case (eq ?act.label hail) (awkwardness-with ?act.target))
+        (else 0.0)))
+
+(define-func awkwardness-with (?partner)
+  (cond (case (not (is-object ?partner)) 0.0)
+        (case (not (is-a ?partner [k human])) 0.0)
+        (case (conversing-with ?partner) 0.0)
+        (case (hailed-by ?partner) 0.0)
+        (else (awkwardness-now ?partner))))
 
 (define-func act-kind-utility (?act)
   (* (kind-band-utility) (strain-bands)): ?strain

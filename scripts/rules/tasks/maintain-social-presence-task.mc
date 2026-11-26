@@ -7,8 +7,18 @@
 ; (drivers/stay-in-talk-driver.mc).
 ; It is how he leaves: outbid, he says what draws him away (outbids), and withdrawn - the talk
 ; spent, or he wants it no more - he says goodbye; alone he simply goes. Whatever outbid it waits
-; for the line.
+; for the line. Until his leave-taking is on his mouth he has only made to go: wanted here again -
+; supported, nothing outbidding his part and still in the talk - he stays.
 ; ----------------------------------------------------------------------------
+
+; (stays-wanted ?presence ?talk) - @self's part in ?talk is wanted again: his ?presence is supported,
+; nothing outbids it and he is still in the talk.
+(define-func stays-wanted (?presence ?talk)
+  (and (supported ?presence) (unsubstantial (outbids ?presence)) (in-talk @self ?talk)))
+
+; (taking-leave ?talk) - a line of @self's to ?talk is on his mouth.
+(define-func taking-leave (?talk)
+  (substantial (any {@self SAY ? ?talk})))
 
 (task {@self maintain-social-presence ?talk}:?maintain-social-presence
   (belief-timeout 2 h)
@@ -18,9 +28,15 @@
   (tar @excl [k talk] @object)
   (lint-waive try-rungs-not-exclusive)
   (success-cond (not (in-talk @self ?talk)))
-  (closing
+  (closing-transition
+    (give-up 2 min)
     (sequence
       (stage
+        (effects
+          (if (stays-wanted ?maintain-social-presence ?talk)
+              (then (revoke-closing-transition ?maintain-social-presence)))))
+      (stage
+        (when (or (not (stays-wanted ?maintain-social-presence ?talk)) (taking-leave ?talk)))
         (bind (outbids ?maintain-social-presence) ?outbidder)
         (effects
           (if (and (presented-lod) (in-talk @self ?talk) (other-participant-in ?talk))
@@ -30,9 +46,10 @@
                       (formulaic [] leave-taking bye)): ?leave-taking
                 (maintain-intent {@self intent {@self SAY ?leave-taking ?talk}})))))
       (stage
+        (in-transition)
         (effects
           (leave-talk ?talk)
-          (done-closing ?maintain-social-presence)))))
+          (done-closing-transition ?maintain-social-presence)))))
   (and
     (try
       (lint-waive cacheable-read-in-when)

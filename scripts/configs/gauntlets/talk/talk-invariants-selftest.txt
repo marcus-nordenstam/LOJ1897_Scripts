@@ -1,0 +1,26 @@
+eval as world (inv-selftest-i3 (cast tell-first))
+eval as world (inv-selftest-i4 (cast tell-second))
+eval as world (inv-selftest-check (not (inv-crossing-tried (cast tell-first) (cast tell-second))) "I6 exercise check: no crossing tried before the implant")
+eval as world (inv-selftest-i6 (cast tell-first) (cast tell-second))
+eval as world (inv-selftest-check (inv-crossing-tried (cast tell-first) (cast tell-second)) "I6 exercise check: the implanted crossing attempt is seen")
+eval as world (inv-selftest-check (inv-hailed-back-if-owed (cast third-friend-1) (cast third-woman)) "I9 law: nothing owed before the implant")
+eval as world (inv-selftest-i9 (cast third-friend-1) (cast third-woman))
+eval as world (inv-selftest-check (not (inv-hailed-back-if-owed (cast third-friend-1) (cast third-woman))) "I9 law: the implanted unreturned turn-down is seen")
+watch as world (substantial (inv-hailing-now (cast cross-a) (cast cross-b)))
+run
+eval as world (bind (inv-hailing-now (cast cross-a) (cast cross-b)) ?hailer) (inv-selftest-i1 ?hailer (inv-other-of ?hailer (cast cross-a) (cast cross-b)))
+clear-watches
+watch as world (substantial (inv-hailer-of (cast crowd-cook)))
+run
+eval as world (inv-selftest-i8 (inv-hailer-of (cast crowd-cook)) (cast crowd-cook))
+eval as world (inv-selftest-i10 (inv-hailer-of (cast crowd-cook)) (cast crowd-cook))
+clear-watches
+watch as world (or (inv-speaking-in-talk (cast third-woman)) (inv-speaking-in-talk (cast third-asker)))
+run
+eval as world (inv-selftest-i2 (flip (inv-speaking-in-talk (cast third-woman)) (cast third-woman) (cast third-asker)))
+clear-watches
+eval as world (inv-selftest-check (inv-i2-gate-holds) "I2 gate: the implanted line is one the audit counts")
+until 1700-01-19-06:30
+eval as world (inv-selftest-i7 (cast decliner) (cast declined))
+until 1700-01-19-08
+quit

@@ -52,4 +52,4 @@
                  (askable ?who ?fact)
                  (select (policy first-match))
         (when (hailable ?who))
-        (effects (maintain-proposal {@self hail ?who} /keep-trying-on-fail))))))
+        (effects (maintain-proposal {@self hail ?who} /tolerate-fail))))))

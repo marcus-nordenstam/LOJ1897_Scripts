@@ -1,32 +1,32 @@
 ; ----------------------------------------------------------------------------
-; hail ?partner - @self hails ?partner into a talk, within shouting distance of him, while ?partner stays put. It
-; is the same hail at both levels of detail (funcs/talk.mc). From its first instant it is made IN
-; a talk (hail-into-talk): ?partner's when he is in one, where @self waits for its turn like anyone;
-; else @self's own, or a new one he makes, on whose board he puts them both - so whoever speaks to
-; ?partner from then finds him in a talk and waits for its turn. He says the opening, closing in on
-; ?partner to say it as every speaker does, and the opening said to its end IS the hail: that talk's
-; record of ?partner says he is hailed, by @self (bbk-hail, boards/talk.mc). ?partner answers it on
+; hail ?partner - @self hails ?partner into a talk, from where ?partner would hear and see him say
+; it (at-earshot-in-sight: he walks there before the hail begins), while ?partner stays put. It is
+; the same hail at both levels of detail (funcs/talk.mc). It is made IN a talk, the one its opening
+; goes into (line-talk): ?partner's when he is in one, where @self waits for its turn like anyone;
+; else @self's own; else a new one the opening makes, on whose board neither goes. The opening said
+; to its end IS the hail: that talk's record of ?partner says he is hailed, by @self (bbk-hail,
+; boards/talk.mc), and the hail keeps that talk. ?partner answers it on
 ; that record, taken or turned-down, and @self clears it when his hail is over. It happens within the
 ; talk the two would talk in (talk-between, funcs/talk.mc): a talk of his hosts it only when it is
 ; that one, so a hail into another talk competes with his part in his own, and only by outbidding it
-; takes him out of it (tasks/maintain-social-presence-task.mc). Being on the talk's board is not
-; holding a part in it: ?partner holds his once he takes the hail up (tasks/take-up-task.mc), @self
-; his once it is taken up. Nobody hails one who is not hailable, and every proposer gates on it: a
-; man in a talk that seats no one more, from one, or one asleep or senseless, and a hail he stops
-; being hailable for - another man filling his talk first - fails at once. It fails when either talk
-; fills or ?partner sleeps before he answers, or when ?partner turns it down. One man's hail stands
-; on ?partner at a time, and on @self (sync, held from its start to its end). Called by ?partner
-; before he has begun his own opening, he lets his hail go and takes ?partner up; hailed by him once
-; his own hail stands, each has taken the other up, and neither says a response. It is PREPARATION -
-; an open talk is what his part in it needs - so only a driver proposes it. Taken up when ?partner's
-; answer accepts it - also when that is what ends it, its proposer having stopped wanting it the
-; instant it was taken up. Over without being taken up, it takes off the board whom it put there
-; (unseat-hailed). A hail always gets an answer, unless ?partner is in a crisis nothing pauses: so
-; one left unanswered past his patience fails, and he gives up waiting.
+; takes him out of it (tasks/maintain-social-presence-task.mc). ?partner holds his part in it once he
+; takes the hail up (tasks/take-up-task.mc), @self his once it is taken up. Nobody hails one who is not hailable, and every proposer gates on it.
+; One man's hail stands on ?partner at a time, and on @self (sync, held from its start to its end),
+; and a hail is one verbal act with the answers to one (exclusive-group verbal-act): no man hails
+; beside another hail of his, or while he answers one. It is PREPARATION - an open talk is what his
+; part in it needs - so only a driver proposes it.
+; HOW IT OPENS (opening-transition). Hailed by ?partner before he has begun his own opening, he takes
+; ?partner's hail up instead and his own is done: until then he has only made to hail, and his
+; proposer letting go ends it. Else he says his opening and waits for the answer, whatever his
+; proposer does from then: taken up, or ?partner hailing him back in the one talk they are in - two
+; men who hail each other have each taken the other up - and the two talk. Taken up is taken up
+; however it ends: a proposer that let go during the opening withdraws it the moment the opening is
+; done (done-opening-transition), and its (cease ..) says it was taken up, whatever talk he was in.
+; It fails when ?partner turns it down, when he stops being hailable before it is taken up, or when
+; no answer comes within the opening's give-up budget, from the instant he set out to hail - a hail
+; always gets an answer, unless ?partner is in a crisis nothing pauses. Over without being taken up,
+; it lets go of a new talk it made that nobody is on (let-go-talk).
 ; ----------------------------------------------------------------------------
-
-; How long he waits on an answer to his hail before he gives it up.
-(define-macro k-hail-patience-minutes () 5)
 
 (task {@self hail ?partner}:?hail
   (belief-timeout 15 min)
@@ -34,66 +34,53 @@
   (category social (scope (talk-between ?partner)))
   (hosts reply)
   (tar @excl [k human] @object)
+  (exclusive-group verbal-act)
   (preparatory)
-  (preconditions (at-shouting-distance ?partner))
+  (preconditions (at-earshot-in-sight ?partner))
   (failure-cond (or (hail-turned-down ?partner)
-                    (not (hailable ?partner))))
+                    (not (hail-stands-for ?partner))))
   (sync hail @self ?partner)
   (init
     (check (is-a ?partner [k human]))
-    (forget-turned-down ?partner)
-    (hail-into-talk ?partner))
-  ; An opening on his mouth is said to its end, and once it is said he waits for the answer however
-  ; the hail ends: ?partner may be taking him up. Let go of before he has begun it, it ends at once.
-  ; Talking with ?partner already - he took ?partner's own hail up - there is no answer left to wait
-  ; for, and none comes from a man out of shouting distance or one who cannot hear him (hailable), nor
-  ; is waited for past his patience.
-  (closing
-    (sequence
-      (stage
-        (when (and (not (saying-opening ?partner))
-                   (or (neq (hail-state @self ?partner) hailed)
-                       (conversing-with ?partner)
-                       (not (hailable ?partner))
-                       (not (in-shouting-distance ?partner))
-                       (>= (elapsed /minutes (hail-line @self ?partner)) (k-hail-patience-minutes))))))
-      (stage
-        (effects (done-closing ?hail)))))
+    (forget-turned-down ?partner))
   (cease
-    (if (and (not (conversing-with ?partner)) (hail-accepted ?partner))
+    (if (hail-accepted ?partner)
         (then
-          (join-talk (talk-of ?partner) ?hail)
+          (if (not (holds-part @self (hail-talk @self ?partner)))
+              (then (join-talk (hail-talk @self ?partner) ?hail)))
           (set-outcome ?hail /succ)))
     (if (hail-turned-down ?partner)
         (then (note-turned-down ?partner)))
     (clear-hail ?partner)
     (clear-hail-in (bb-read ?hail talk))
-    (unseat-hailed ?partner))
-  (and
-    ; A hail of his that stands on ?partner is not made again.
-    (try
-      (when (not (hailing ?partner)))
-      (effects (maintain-intent {@self intent {@self SAY (formulaic [] opening-phrase greeting) ?partner}})))
-    (try
-      (when (and (not (hailing ?partner)) (not (saying-opening ?partner)) (hailed-by ?partner)))
-      (effects (set-outcome ?hail /fail)))
-    (try
-      (when (hailing ?partner))
-      (effects
-        (bb-write ?hail talk (hail-talk @self ?partner))
-        (set-think-alarm (+ (time seconds) (seconds (k-hail-patience-minutes) min)))))
-    ; Unanswered past his patience: he gives it up.
-    (try
-      (when (and (eq (hail-state @self ?partner) hailed)
-                 (>= (elapsed /minutes (hail-line @self ?partner)) (k-hail-patience-minutes))))
-      (effects (set-outcome ?hail /fail)))
-    ; Two men who hail each other have each taken the other up.
-    (try
-      (when (and (hailing ?partner) (hailed-by ?partner)))
-      (effects (set-hail-state ?partner taken)))
-    (try
-      (lint-waive cacheable-read-in-when)
-      (when (hail-accepted ?partner))
-      (effects
-        (join-talk (talk-of ?partner) ?hail)
-        (set-outcome ?hail /succ)))))
+    (let-go-talk (bb-read ?hail talk)))
+  (opening-transition
+    (give-up 5 min)
+    (sequence
+      (stage
+        (effects
+          (if (and (hailed-by ?partner) (not (hailing ?partner)) (not (saying-opening ?partner)))
+              (then
+                (if (take-up-into ?partner ?hail)
+                    (then
+                      (set-hail-state ?partner taken)
+                      (set-outcome ?hail /succ))
+                    (else (set-outcome ?hail /fail)))))))
+      (stage
+        (in-transition)
+        (when (not (hailing ?partner)))
+        (effects (maintain-intent {@self intent {@self SAY (formulaic [] opening-phrase greeting) ?partner}})))
+      (stage
+        (effects (bb-write ?hail talk (hail-talk @self ?partner))))
+      (stage
+        (when (or (hail-accepted ?partner) (hailed-by ?partner)))
+        (effects
+          (if (hailed-by ?partner)
+              (then (set-hail-state ?partner taken)))
+          (done-opening-transition ?hail)))))
+  (try
+    (lint-waive cacheable-read-in-when)
+    (when (hail-accepted ?partner))
+    (effects
+      (join-talk (hail-talk @self ?partner) ?hail)
+      (set-outcome ?hail /succ))))

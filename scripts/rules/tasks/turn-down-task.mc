@@ -11,10 +11,12 @@
   (belief-timeout 15 min)
   (uninterruptable)
   (pausing)
-  (exclusive-group hail-answer)
+  (exclusive-group verbal-act)
   (category reply)
   (tar @excl [k human] @object)
   (aux ?)
+  ; The hail it answers gone before his refusal is on his mouth, there is nothing left to turn down.
+  (failure-cond (and (unsubstantial (hail-talk ?partner @self)) (unsubstantial (any {@self SAY ? ?partner}))))
   (and
     (sequence
       (stage

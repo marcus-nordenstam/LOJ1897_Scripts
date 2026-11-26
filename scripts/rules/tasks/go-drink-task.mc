@@ -16,7 +16,8 @@
   (running-requirements (stands-in-room-of [k bar-room] [k pub-building]))
   ; Ending with a glass in hand, he sets it down - on the nearest free table-top, else the floor -
   ; before anything else takes him.
-  (closing
+  (closing-transition
+    (give-up 10 min)
     (sequence
       (stage
         (effects
@@ -26,7 +27,7 @@
                     (if (is-spot ?spot)
                         (then (maintain-proposal {@self put ?glass ?spot})))))))
       (stage
-        (effects (done-closing ?go-drink)))))
+        (effects (done-closing-transition ?go-drink)))))
   (and
     ; The session's drinks drunk and the last glass set down: he is done.
     (try

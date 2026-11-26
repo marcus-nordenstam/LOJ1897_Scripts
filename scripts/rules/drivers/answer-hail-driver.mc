@@ -2,7 +2,8 @@
 ; answer-hail (driver). A hail - a (formulaic opening-phrase ..) said to @self to its end by a man
 ; in a talk (funcs/talk.mc) - is ALWAYS answered: taken up or turned down. Every answer he could give
 ; is proposed while he is hailed, each at the utility its own reasoning gives it, and task selection
-; picks the one he gives: the answers are one (exclusive-group hail-answer), so he gives one of them.
+; picks the one he gives: the answers are one verbal act with the hail (exclusive-group verbal-act), so
+; he gives one of them, and never beside a hail of his own.
 ;   take-up     - taking the talk up (tasks/take-up-task.mc), at the hail's utility (hail-utility),
 ;                 what talking with ?speaker is to him on it (act-utility);
 ;   busy        - "I can't talk right now because ..": what he has under way, as courteous as he is;
@@ -79,15 +80,15 @@
           (when (or (holds-part @self (talk-of @self)) (substantial (busy-with))))
           (bind (busy-reason) ?reason)
           (declare-utility (utility-band ?utility) (courteous-refusal-value))
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal ?reason)})))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal ?reason)} /quit-trying-on-fail)))
         (try
           (declare-utility (utility-band ?utility) fallback)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal busy)})))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal busy)} /quit-trying-on-fail)))
         (try
           (when (substantial (any {@self company [k crowded]})))
           (declare-utility (utility-band ?utility) (weary-refusal-value))
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal weary)})))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal weary)} /quit-trying-on-fail)))
         (try
           (when (despises ?speaker))
           (declare-utility (utility-band ?utility) (rebuff-value))
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] rebuff)})))))))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] rebuff)} /quit-trying-on-fail)))))))

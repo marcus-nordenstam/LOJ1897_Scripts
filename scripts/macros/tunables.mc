@@ -210,6 +210,10 @@
 ; Once parted, pursuing a partner has its full utility again only after this long, from this floor.
 (define-macro k-partner-refresh-minutes () 120.0)
 (define-macro k-partner-fresh-floor     () 0.2)
+; The value span of one utility band (the engine's k_utility_value_max): what hailing a man who has just
+; taken leave of him costs at first (rehail-awkwardness), falling to nothing over the hour after.
+(define-macro k-band-value-span () 1000.0)
+(define-macro k-rehail-awkward-minutes () 60.0)
 ; How much less utility pursuing a man has for each other participant of a talk he is in, so a crowd spreads
 ; over the free rather than piling into one circle.
 (define-macro k-partner-busy-weight     () 0.5)

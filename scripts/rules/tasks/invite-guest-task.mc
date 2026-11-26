@@ -24,7 +24,8 @@
   ; Ending at home with the letter it penned still in hand: a written one he posts into his out
   ; stack, and that posting is the invitation done; a blank one he sets down on a writing desk.
   ; On his way to the post he keeps it.
-  (closing
+  (closing-transition
+    (give-up 30 min)
     (sequence
       (stage
         (effects
@@ -42,7 +43,7 @@
         (effects
           (if (substantial (any {@self send-mail ? ? /succ /caused_by ?invite-guest}))
               (then (set-outcome ?invite-guest /succ)))
-          (done-closing ?invite-guest)))))
+          (done-closing-transition ?invite-guest)))))
   (sequence
     (role ?my-home {@self home ?my-home}
       (role ?guest-home {?guest home ?guest-home}
