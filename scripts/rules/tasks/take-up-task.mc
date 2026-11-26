@@ -20,7 +20,6 @@
   (construed-act social-act)
   (exclusive-group verbal-act)
   (category enter-talk (scope (talk-between ?partner)))
-  (hosts reply)
   (tar @excl [k human] @object)
   (preparatory)
   (opening-transition

@@ -6,12 +6,15 @@
 ; received, a statement met with what he knew of it and felt about it. Proposed by the respond
 ; driver (drivers/respond-driver.mc); it succeeds when the line is said, or at
 ; once when the line asks for nothing he can say, and with that he is no longer obliged to respond
-; to it (reply-settled, funcs/talk.mc).
+; to it (reply-settled, funcs/talk.mc). It is one verbal act with a hail and the answers to one
+; (exclusive-group verbal-act), so a line said to a man while he hails is answered once his hail is,
+; whatever hosts the hail.
 ; ----------------------------------------------------------------------------
 
 (task {@self respond ?speaker ?line}:?respond
   (belief-timeout 15 min)
   (category reply)
+  (exclusive-group verbal-act)
   (tar @excl [k human] @object)
   (aux ?)
   (preemptive-or
