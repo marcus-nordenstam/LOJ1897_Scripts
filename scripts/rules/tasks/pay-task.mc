@@ -12,13 +12,16 @@
   (failure-cond (not (alive ?payee)))
   (and
     (try
-      (role ?counted [k pile] {?counted content-kind [k coin]} (= (spatial ?counted held-by) @self)
+      (role ?counted [k pile] {?counted content-kind [k coin]}
+                     (or (= (spatial ?counted held-by) @self)
+                         (substantial (any {@self give ?counted ?payee})))
                      (select (policy first-match))
         (when (alive ?payee))
         (effects (maintain-proposal {@self give ?counted ?payee}))))
     (try
       (role -?coins [k pile] {?coins content-kind [k coin]} (= (spatial ?coins held-by) @self))
-      (when (alive ?payee))
+      (when (and (alive ?payee)
+                 (none {@self give ? ?payee})))
       (effects (maintain-proposal {@self unpocket-coins ?count})))
     (try
       (belief {@self give ? ?payee /succ /caused_by ?pay}

@@ -1,8 +1,8 @@
 ; ----------------------------------------------------------------------------
-; receive ?giver - be given something by ?giver: keep within his reach, facing him, posting
-; `receiving` @self on his public bb while within it, until he holds it out (OFFER-LEFT / OFFER-RIGHT post `take` on @self's public bb), then take it with
-; whichever hand is free. Coins received go into the carrying-cash-pile. Received, @self
-; clears the offer off his public bb.
+; receive ?giver - be given something by ?giver, who holds it out (PRESENT: `receive-from` and
+; `giving` on @self's public bb). @self answers with RECEIVE for as long as he is at it, comes
+; within ?giver's reach, waits facing him and takes the thing; coins taken go into the
+; carrying-cash-pile. Once ?giver's signal is gone before @self got it, the giving was called off.
 ; ----------------------------------------------------------------------------
 
 (task {@self receive ?giver}:?receive
@@ -11,45 +11,39 @@
   (lint-waive try-rungs-not-exclusive)
   (and
     (try
+      (effects (maintain-proposal {@self RECEIVE ?giver})))
+    (try
       (when (and (alive ?giver)
                  (not (spatial @self can-reach ?giver))))
       (effects (maintain-proposal {@self go-to ?giver})))
     (try
       (when (spatial @self can-reach ?giver))
-      (effects (bb-public-maintain ?giver receiving @self (give_post_ttl_seconds))))
-    (try
-      (when (and (spatial @self can-reach ?giver)
-                 (not (bb-public-any @self take))))
       (effects (maintain-proposal {@self AWAIT ?giver})))
-    ; Held out -> taken; coins taken -> pocketed; anything else held -> received.
     (try
       (when (and (spatial @self can-reach ?giver)
-                 (bb-public-read @self take): ?thing
-                 {@self pocket-coins ?thing /succ /caused_by ?receive}))
-      (effects
-        (bb-public-clear @self take)
-        (set-outcome ?receive /succ)))
-    (try
-      (when (and (spatial @self can-reach ?giver)
-                 (bb-public-read @self take): ?thing
-                 -{@self pocket-coins ?thing /succ /caused_by ?receive}
+                 (bb-public-read @self giving): ?thing
                  (!= (spatial ?thing held-by) @self)))
       (effects (maintain-proposal {@self take ?thing})))
     (try
-      (when (and (spatial @self can-reach ?giver)
-                 (bb-public-read @self take): ?thing
-                 -{@self pocket-coins ?thing /succ /caused_by ?receive}
+      (when (and (bb-public-read @self giving): ?thing
                  (= (spatial ?thing held-by) @self)
-                 {?thing content-kind [k coin]}))
+                 {?thing content-kind [k coin]}
+                 -{@self pocket-coins ?thing /succ /caused_by ?receive}))
       (effects (maintain-proposal {@self pocket-coins ?thing})))
     (try
-      (when (and (spatial @self can-reach ?giver)
-                 (bb-public-read @self take): ?thing
+      (belief {@self pocket-coins ? /succ /caused_by ?receive}
+        (effects (set-outcome ?receive /succ))))
+    (try
+      (when (and (bb-public-read @self giving): ?thing
                  (= (spatial ?thing held-by) @self)
                  -{?thing content-kind [k coin]}))
-      (effects
-        (bb-public-clear @self take)
-        (set-outcome ?receive /succ)))
+      (effects (set-outcome ?receive /succ)))
+    (sequence
+      (stage
+        (when (bb-public-any @self receive-from ?giver)))
+      (stage
+        (when (bb-public-none @self receive-from ?giver))
+        (effects (set-outcome ?receive /fail))))
     (try
       (when (not (alive ?giver)))
       (effects (set-outcome ?receive /fail)))))

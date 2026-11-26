@@ -1,0 +1,213 @@
+; ----------------------------------------------------------------------------
+; handling - getting, putting and giving things, at both LODs. Each scenario seeds men into the
+; states the corpus's own drivers key on; nothing here proposes (mlint gauntlet-purity). The funcs
+; are written once here; handling-jump.mc runs them under the jump clock, handling-real.mc under
+; the real clock, presented round the outbid drinker in the first pub.
+;
+;   outbid      - pub A: a drinker holds a full glass; a man he knows for a detective, who owes him a
+;                 hail, comes in from the street and hails him, the answer outbids his go-drink, and its
+;                 closing sets the glass down.
+;   full-hands  - pub A: a drinker with a book in each hand. go-drink ensures a free hand before
+;                 it fetches, so he never gets or takes a glass.
+;   one-glass   - pub B: two drinkers, one full glass left in the bar-room. One drinks it; the
+;                 other never holds it, and neither is left holding a glass.
+;   full-tables - pub C: every table-top of the bar-room is full, and a drinker holds an empty
+;                 glass. He sets it down on the floor.
+;   walk-off    - before pub A: a man who owes another money pays him. The payee, back home, answers
+;                 the give, then leaves for his shift mid-give; his signal gone, that give fails (the
+;                 debt still owed, a later one may pay it).
+;   clean-give  - before pub C: the same debt, the payee at hand and free. The coins change hands.
+; ----------------------------------------------------------------------------
+
+(include "movement.mc")
+(include "../../macros/acquisition-macros.mc")
+
+; ?man stands in ?room, anywhere on its floor.
+(define-func handling-stand-in (?man ?room)
+  (relocate ?man (find-spot ?man [/on_floor_of ?room])))
+
+; ?man stands in ?room, as near ?other as he can.
+(define-func handling-stand-by (?man ?other ?room)
+  (relocate ?man (find-spot ?man [/on_floor_of ?room] [/near ?other])))
+
+; ?thing is in ?man's ?hand, and he knows it.
+(define-func handling-hold (?man ?thing ?hand)
+  (spatial-write ?thing gripped-by ?hand /env)
+  (movement-teach ?man ?thing))
+
+; A new drinking glass in ?man's right hand, holding a drink when ?full.
+(define-func handling-hand-glass (?man ?full)
+  (create-entity [k drinking-glass] (find-spot [k drinking-glass] [/at_or_near ?man])): ?glass
+  (if ?full
+      (then (fill-glass ?glass (table-sample-weighted drink_particulars particular draw))))
+  (handling-hold ?man ?glass (spatial ?man right-hand /env))
+  (for-each ?drink (spatial ?glass grip /env)
+    (movement-teach ?man ?drink))
+  ?glass)
+
+; A new almanac in ?man's ?hand.
+(define-func handling-hand-book (?man ?hand)
+  (create-entity [k almanac] (find-spot [k almanac] [/at_or_near ?man])): ?book
+  (handling-hold ?man ?book ?hand)
+  ?book)
+
+; Every glass in ?bar but one full one goes to ?store, so no restock refills it.
+(define-func handling-leave-one-glass (?bar ?store)
+  (bind @nothing ?kept)
+  (for-each ?glass (spatial ?bar contents [k drinking-glass] /env)
+    (if (and (unsubstantial ?kept) (substantial (spatial ?glass grip /env)))
+        (then (bind ?glass ?kept))
+        (else (relocate ?glass (find-spot ?glass [/on_floor_of ?store])))))
+  (check (substantial ?kept))
+  ?kept)
+
+; Every table-top in ?room is covered with almanacs until no free spot is left on it.
+(define-func handling-cover-tops (?room)
+  (for-each ?surface (spatial ?room contents [k furniture] /env)
+    (if (or (is-a ?surface [k table]) (is-a ?surface [k counter]) (is-a ?surface [k writing-desk]))
+        (then
+          (repeat 400
+            (find-spot [k almanac] [/on_top_of ?surface]): ?spot
+            (if (not (is-spot ?spot)) (then (break)))
+            (create-entity [k almanac] ?spot))))))
+
+; ?payer owes ?payee money: ?payee has threatened him, and he carries the coins to pay.
+(define-func handling-owe (?payer ?payee)
+  (pile-add (attr ?payer carrying-cash-pile) (* 2 (blackmail_coins)))
+  (enter-mind ?payer)
+  (observe ?payee): ?creditor
+  (bind (+ (time seconds) (seconds 7 d)) ?deadline)
+  (begin-belief {?creditor threaten @self (consequence (none {@self pay ?creditor /ever}) {?creditor expose @self} ?deadline)})
+  (exit-mind))
+
+; ?man works at ?premises, known by its address, from 8:05 each day: he sets out at 6:05, minutes
+; after the day begins.
+(define-func handling-employ (?man ?premises)
+  (attr ?premises address): ?address
+  (enter-mind ?man)
+  (o [k org] {@o name [n Handling Works]}): ?org
+  (begin-belief {?org name [n Handling Works]})
+  (begin-belief {?org workplace ?address})
+  (o [k job] {@o org ?org}): ?job
+  (begin-belief {?job org ?org})
+  (begin-belief {@self job ?job})
+  (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #8:05 #23:00)})
+  (exit-mind))
+
+(define-func handling-startup ()
+  (seed_property)
+  (nth 0 (env-entities [k pub-building])): ?pub-a
+  (nth 1 (env-entities [k pub-building])): ?pub-b
+  (nth 2 (env-entities [k pub-building])): ?pub-c
+  (bar-room-of ?pub-a): ?bar-a
+  (bar-room-of ?pub-b): ?bar-b
+  (bar-room-of ?pub-c): ?bar-c
+  (spatial ?pub-a space /env): ?town-a
+  (spatial ?pub-b space /env): ?town-b
+  (spatial ?pub-c space /env): ?town-c
+  (spatial (spatial ?bar-a building /env) space /env): ?street-a
+
+  (movement-nth-home ?town-a 0): ?outbid-home
+  (make-human ?outbid-home [k lower] [k male]): ?outbid
+  (cast outbid ?outbid)
+  (handling-stand-in ?outbid ?bar-a)
+  (cast outbid-glass (handling-hand-glass ?outbid @true))
+  (movement-nth-home ?town-a 1): ?hailer-home
+  (make-human ?hailer-home [k lower] [k male]): ?hailer
+  (cast hailer ?hailer)
+  (handling-stand-in ?hailer ?bar-a)
+
+  (movement-nth-home ?town-a 2): ?full-hands-home
+  (make-human ?full-hands-home [k lower] [k male]): ?full-hands
+  (cast full-hands ?full-hands)
+  (handling-stand-in ?full-hands ?bar-a)
+  (handling-hand-book ?full-hands (spatial ?full-hands right-hand /env))
+  (handling-hand-book ?full-hands (spatial ?full-hands left-hand /env))
+
+  (cast one-glass (handling-leave-one-glass ?bar-b (head (spatial (premises-place ?pub-b) rooms [k back-office] /env))))
+  (movement-nth-home ?town-b 0): ?first-home
+  (make-human ?first-home [k lower] [k male]): ?first-drinker
+  (cast first-drinker ?first-drinker)
+  (handling-stand-in ?first-drinker ?bar-b)
+  (movement-nth-home ?town-b 1): ?second-home
+  (make-human ?second-home [k lower] [k male]): ?second-drinker
+  (cast second-drinker ?second-drinker)
+  (handling-stand-in ?second-drinker ?bar-b)
+
+  (handling-cover-tops ?bar-c)
+  (movement-nth-home ?town-c 0): ?full-tables-home
+  (make-human ?full-tables-home [k lower] [k male]): ?full-tables
+  (cast full-tables ?full-tables)
+  (handling-stand-in ?full-tables ?bar-c)
+  (cast empty-glass (handling-hand-glass ?full-tables @false))
+
+  (spatial (spatial ?bar-c building /env) space /env): ?street-c
+  (movement-nth-home ?town-c 1): ?payer-home
+  (make-human ?payer-home [k lower] [k male]): ?payer
+  (cast payer ?payer)
+  (movement-stand-before-door ?payer ?pub-c ?street-c)
+  (movement-nth-home ?town-c 2): ?payee-home
+  (make-human ?payee-home [k lower] [k male]): ?payee
+  (cast payee ?payee)
+  (handling-stand-by ?payee ?payer ?street-c)
+
+  (movement-nth-home ?town-a 5): ?debtor-home
+  (make-human ?debtor-home [k lower] [k male]): ?debtor
+  (cast debtor ?debtor)
+  (movement-stand-before-door ?debtor ?pub-a ?street-a)
+  (movement-nth-home ?town-b 2): ?creditor-home
+  (make-human ?creditor-home [k lower] [k male]): ?creditor
+  (cast creditor ?creditor)
+  (handling-stand-by ?creditor ?debtor ?street-a)
+  (handling-employ ?creditor ?pub-b)
+
+  (initialize-minds)
+  (enter-mind ?hailer)
+  (observe ?outbid): ?owed
+  (begin-belief {@self friend ?owed})
+  (begin-belief {@self obligation {@self hail ?owed} ?owed})
+  (exit-mind)
+  (enter-mind ?outbid)
+  (observe ?hailer): ?officer
+  (o [k detective]): ?office
+  (begin-belief {?officer job ?office})
+  (exit-mind)
+  (movement-stand-before-door ?hailer ?pub-a ?street-a)
+  (handling-owe ?payer ?payee)
+  (handling-owe ?debtor ?creditor)
+  (movement-teach ?creditor ?debtor)
+  (handling-stand-in ?creditor (head (spatial ?creditor-home rooms /env))))
+
+(define-func handling-validate ()
+  (cast outbid): ?outbid
+  (expect (> (acts ?outbid go-drink interrupted) 0) "outbid: his go-drink was never outbid")
+  (expect (> (acts ?outbid put succ) 0) "outbid: never set the glass down")
+  (expect (unsubstantial (spatial (cast outbid-glass) gripped-by /env)) "outbid: the glass is still in a hand")
+
+  (cast full-hands): ?full-hands
+  (expect (= (acts ?full-hands get started) 0) "full-hands: went to get a glass with both hands full")
+  (expect (= (acts ?full-hands take started) 0) "full-hands: tried to take a glass with both hands full")
+
+  (cast first-drinker): ?first-drinker
+  (cast second-drinker): ?second-drinker
+  (expect (> (+ (acts ?first-drinker DRINK succ) (acts ?second-drinker DRINK succ)) 0) "one-glass: nobody drank the glass")
+  (expect (unsubstantial (spatial (cast one-glass) gripped-by /env)) "one-glass: the glass is still in a hand")
+
+  (cast full-tables): ?full-tables
+  (expect (> (acts ?full-tables put succ) 0) "full-tables: never set the empty glass down")
+  (expect (unsubstantial (spatial (cast empty-glass) gripped-by /env)) "full-tables: the empty glass is still in a hand")
+
+  (cast payer): ?payer
+  (cast payee): ?payee
+  (expect (> (acts ?payer give succ) 0) "clean-give: the give never succeeded")
+  (expect (> (acts ?payee receive succ) 0) "clean-give: the receive never succeeded")
+  (expect (> (attr (attr ?payee carrying-cash-pile) count) 0) "clean-give: the payee carries no coins")
+
+  (cast debtor): ?debtor
+  (cast creditor): ?creditor
+  (expect (> (acts ?creditor RECEIVE started) 0) "walk-off: the creditor never answered the give")
+  (expect (> (acts ?creditor receive interrupted) 0) "walk-off: the creditor never walked off mid-receive")
+  (expect (> (acts ?debtor give fail) 0) "walk-off: the give did not fail when the creditor walked off")
+
+  (if (real-clock)
+      (then (expect (presented-lod ?outbid) "outbid: not presented under the real clock"))))

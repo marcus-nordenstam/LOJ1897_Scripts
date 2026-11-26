@@ -194,9 +194,6 @@
 ; keeps the rest of the household from claiming the kitchen.
 (define-macro cook_marker_ttl_seconds () 3600)
 
-; How long a give's `receive-from` and a receive's `receiving` stand on the other's public bb.
-(define-macro give_post_ttl_seconds () 300)
-
 ; The utility of taking up a hail he is not bound to, in the want band - whom he is answering is the
 ; act's own utility (act-utility) - and in the obligation band from a man he answers to and from a law
 ; officer: both above a Sunday's church (the band default), the officer the higher.

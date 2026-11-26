@@ -1,12 +1,11 @@
 ; ----------------------------------------------------------------------------
-; give ?thing ?recipient - hand a held thing to a person. While it runs it posts
-; `receive-from` @self on the recipient's public bb, so he receives it (tasks/receive-task.mc),
-; coming within reach and facing @self, and posting `receiving` himself on @self's public bb
-; while he is. @self takes the thing if he does not hold it, AWAITs the recipient where he
-; stands until the recipient is receiving, then holds it out with the hand that holds it
-; (OFFER-LEFT / OFFER-RIGHT) until the recipient takes it. The ended
-; {@self give ?thing ?recipient} belief IS the give memory (act/state doctrine). Conclusive
-; outcome: the recipient holds it. Abandon: no live recipient to give to.
+; give ?thing ?recipient - hand a thing to a person. @self takes it if he does not hold it, then
+; holds it out (PRESENT, which says so on the recipient's public bb) and waits facing him (AWAIT),
+; both for as long as he holds it or the recipient is receiving.
+; The recipient answers with RECEIVE, `receiving` on @self's public bb, comes within reach and takes
+; it. The give lasts as long as he is receiving: once that signal is gone, the give is done if the
+; thing has left @self's hand, and called off if it has not. The ended {@self give ?thing ?recipient}
+; belief IS the give memory.
 ; ----------------------------------------------------------------------------
 
 (task {@self give ?thing ?recipient}:?give
@@ -15,28 +14,25 @@
   (aux [k human] @object)
   (and
     (try
-      (effects (bb-public-maintain ?recipient receive-from @self (give_post_ttl_seconds))))
+      (belief -{@self PRESENT ?recipient ? /caused_by ?give /ever}
+        (when (and (!= (spatial ?thing held-by) @self)
+                   (!= (spatial ?thing held-by) ?recipient)))
+        (effects (maintain-proposal {@self take ?thing}))))
     (try
-      (when (and (!= (spatial ?thing held-by) @self)
-                 (!= (spatial ?thing held-by) ?recipient)))
-      (effects (maintain-proposal {@self take ?thing})))
-    (try
-      (when (and (= (spatial ?thing held-by) @self)
-                 (not (bb-public-any @self receiving ?recipient))))
-      (effects (maintain-proposal {@self AWAIT ?recipient})))
-    (try
-      (when (and (= (spatial ?thing gripped-by) (spatial @self right-hand))
-                 (spatial @self can-reach ?recipient)
-                 (bb-public-any @self receiving ?recipient)))
-      (effects (maintain-proposal {@self OFFER-RIGHT ?thing ?recipient})))
-    (try
-      (when (and (= (spatial ?thing gripped-by) (spatial @self left-hand))
-                 (spatial @self can-reach ?recipient)
-                 (bb-public-any @self receiving ?recipient)))
-      (effects (maintain-proposal {@self OFFER-LEFT ?thing ?recipient})))
-    (try
-      (when (= (spatial ?thing held-by) ?recipient))
-      (effects (set-outcome ?give /succ)))
+      (when (or (= (spatial ?thing held-by) @self)
+                (bb-public-any @self receiving ?recipient))
+            (latch-eval (spatial ?thing gripped-by): ?hand))
+      (effects (maintain-proposal {@self PRESENT ?recipient ?hand})
+               (maintain-proposal {@self AWAIT ?recipient})))
+    (sequence
+      (stage
+        (when (bb-public-any @self receiving ?recipient)))
+      (stage
+        (when (bb-public-none @self receiving ?recipient))
+        (effects
+          (if (= (spatial ?thing held-by) @self)
+              (then (set-outcome ?give /fail))
+              (else (set-outcome ?give /succ))))))
     (try
       (when (not (alive ?recipient)))
       (effects (set-outcome ?give /fail)))))
