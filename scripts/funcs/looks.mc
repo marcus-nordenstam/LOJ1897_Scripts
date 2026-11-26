@@ -2,9 +2,10 @@
 ; looks - a man's hair, facial hair, nose, lameness and gait. His hair's colour is inherited
 ; (human-traits.mc); its length and style and his nose are dealt at birth, his facial hair when he
 ; comes of age, and his hair thins with his years (age-looks, at each age stamp); lameness is dealt
-; at birth; his gait is set by the acts that move him (derive-gait in WALK's init), from the causes
-; of each manner. Looks are drawn from a stream of their own and the features from another, so
-; dealing either changes no other draw in the town.
+; at birth; his gait is derived from the causes of each manner at every age stamp, his first among
+; them, and afresh by the acts that move him (derive-gait in WALK's init). Looks are drawn from a
+; stream of their own and the features from another, so dealing either changes no other draw in
+; the town.
 ; ----------------------------------------------------------------------------
 
 (include "../macros/physiology-macros.mc")
@@ -109,8 +110,21 @@
   (if (chance (born_lame_chance))
       (then (set-attr ?h lameness (+ (born_lame_least) (* (- 1.0 (born_lame_least)) (rng-unit)))))))
 
-; At each age stamp: a man's facial hair is chosen when he comes of age, and from middle age his
-; hair thins a year at a time.
+; His manner of moving now, named for its cause: drink, then a lame leg, then age.
+(define-func derive-gait (?h)
+  (bind (cond (case (and (has-attr ?h intoxication) (>= (attr ?h intoxication) (staggering_intoxication)))
+                    [k drunken-stagger])
+              (case (>= (attr ?h lameness) (limping_lameness))
+                    [k limping])
+              (case (>= (attr ?h age) (from-age [k elderly]))
+                    [k shuffling])
+              (else [k steady]))
+        ?gait)
+  (if (not (eq ?gait (attr ?h gait)))
+      (then (set-attr ?h gait ?gait))))
+
+; At each age stamp: a man's facial hair is chosen when he comes of age, from middle age his hair
+; thins a year at a time, and his gait follows his years.
 (define-func age-looks (?h ?years)
   (rng-stream looks)
   (if (and (eq (attr ?h gender) [k male])
@@ -118,17 +132,5 @@
            (unsubstantial (attr ?h facial-hair)))
       (then (set-attr ?h facial-hair (grown-facial-hair ?h (table-sample-weighted facial_hair_dist value weight)))))
   (if (>= ?years (from-age [k middle-aged]))
-      (then (thin-hair ?h 1))))
-
-; His manner of moving now, named for its cause: drink, then a lame leg, then age.
-(define-func derive-gait ()
-  (bind (cond (case (and (has-attr @self intoxication) (>= (attr @self intoxication) (staggering_intoxication)))
-                    [k drunken-stagger])
-              (case (>= (attr @self lameness) (limping_lameness))
-                    [k limping])
-              (case (>= (attr @self age) (from-age [k elderly]))
-                    [k shuffling])
-              (else [k steady]))
-        ?gait)
-  (if (not (eq ?gait (attr @self gait)))
-      (then (set-attr @self gait ?gait))))
+      (then (thin-hair ?h 1)))
+  (derive-gait ?h))
