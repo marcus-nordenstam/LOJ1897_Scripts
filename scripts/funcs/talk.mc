@@ -368,12 +368,13 @@
   (cond (case (unsubstantial ?board) @true)
         (else (holds-turn ?board))))
 
-; (line-waits-on ?board) - @self means to say a line that takes the turn of the talk ?board.
+; (line-waits-on ?board) - @self means to say a line that takes the turn of the talk ?board and may
+; be said there (line-has-talk): a line to a man he must hail first waits on the hail, not the turn.
 (define-func line-waits-on (?board)
   (bind @false ?waits)
   (for-each ?intent (every {@self intent {@self SAY ? ?}})
     (bind ?intent.target ?act)
-    (if (eq (turn-board ?act.auxiliary) ?board)
+    (if (and (eq (turn-board ?act.auxiliary) ?board) (line-has-talk ?intent ?act.auxiliary))
         (then (bind @true ?waits) (break))))
   ?waits)
 
