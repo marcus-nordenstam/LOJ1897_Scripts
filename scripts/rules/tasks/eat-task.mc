@@ -40,8 +40,8 @@
       (declare-utility (meal-utility ?meal))
       (effects (maintain-proposal {@self EAT ?food 0}))
       (when-unsupported-effects
-        (caused-by {@self EAT ? ? /past} ?eat): ?EAT
-        (if ?EAT (then (set-outcome ?eat (outcome ?EAT))))))
+        (any {@self EAT ? ? /past /most_recent /caused_by ?eat}): ?EAT
+        (if (substantial ?EAT) (then (set-outcome ?eat (outcome ?EAT))))))
     ; At breakfast the portion to hand is his lunch to take, stowed.
     (try
       (when (and (at-meal-place ?place)
