@@ -1,9 +1,10 @@
 ; c12 flirt - in each of two homes far apart, a man, a woman and a lodger under one roof, the man and
 ; the woman unmarried. He fancies her and counts her a friend; she does not count him one. The first
-; home is presented (the bubble forms round its suitor): he seeks her company, pays her his
-; compliment in that talk, and she answers it as her motives choose. The second is not: there is no
-; talk, and he pays it to her straight out, once a day. In both, his flirt tells her - and the
-; lodger, when he sees it - that he likely fancies her. Seeds state only; the validate func reads.
+; home is presented (the bubble forms round its suitor); the second is not, and its talk's protocol
+; is held on the boards with no lines of it. In both he comes to be in a talk with her, whichever of
+; them opens it, pays her his compliment in it, and she answers it as her motives choose; his flirt
+; tells her - and the lodger, when he sees it - that he likely fancies her. Seeds state only; the
+; validate func reads.
 
 (include "talk.mc")
 
@@ -83,8 +84,9 @@
   (expect (presented-lod ?suitor) "c12: the presented suitor is not presented")
   (expect (unpresented-lod ?suitor-u) "c12: the far suitor is presented")
   ; The presented courtship: its decorum, then what she came to know.
-  (expect (> (acts ?suitor hail started) 0) "c12: he never sought her company")
   (enter-mind ?suitor)
+  (bind (debug-to-mind ?beloved) ?his-beloved)
+  (expect (knows-talk-with @self ?his-beloved) "c12: he never came to be in a talk with her")
   (expect (substantial (any {@self fancy|desire|crave ?})) "c12: he does not fancy her")
   (exit-mind)
   (expect (> (acts ?suitor flirt started) 0) "c12: he never flirted")
@@ -102,7 +104,10 @@
           "c12: the lodger saw him flirt and does not take him to fancy her")
   (exit-mind)
   ; The unpresented courtship: the same protocol on the boards, no lines of it, the same knowledge.
-  (expect (> (acts ?suitor-u hail started) 0) "c12: the far suitor never hailed")
+  (enter-mind ?suitor-u)
+  (bind (debug-to-mind ?beloved-u) ?his-far-beloved)
+  (expect (knows-talk-with @self ?his-far-beloved) "c12: the far suitor never came to be in a talk with her")
+  (exit-mind)
   (expect (> (acts ?suitor-u flirt started) 0) "c12: the far suitor never flirted")
   (enter-mind ?beloved-u)
   (bind (debug-to-mind ?suitor-u) ?her-far-suitor)

@@ -1,12 +1,12 @@
 ; ----------------------------------------------------------------------------
-; confess-fancy-driver (think) - the deliberation that grounds reciprocal courtship
+; confess-fancy-driver (driver) - the deliberation that grounds reciprocal courtship
 ; WITHOUT telepathy.
 ;
 ; THE PROBLEM: a love match needs MUTUAL fancy, but a suitor cannot read his
 ; beloved's heart. THE FIX: whoever fancies someone TELLS THEM - when they are
-; together. This think casts the pair, composes the message and
-; PROPOSES the confession; the shared say_to act says it directly to ?target,
-; and perception delivers {@self fancy ?target} into ?target's
+; together. This driver casts the pair, composes the message and begins the
+; intent to SAY it to ?target (drivers/say-driver.mc pursues it), and hearing
+; it delivers {@self fancy ?target} into ?target's
 ; mind, sourced to the spoken {@self SAY ...}. Now each suitor reads the OTHER
 ; side's fancy from his OWN belief (love-match / court / lovers gate on (believes
 ; {?beloved fancy @self})) - never a cross-mind read.

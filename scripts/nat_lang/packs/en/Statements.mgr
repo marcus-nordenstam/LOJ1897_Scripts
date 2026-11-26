@@ -1046,6 +1046,15 @@ $form(FORM)
 { $sub_np(NP) /future $act(DUE_TASK) }
 :: realize-only
 .
+; A man talking is said to be talking, never quoted: what he says and to whom stay unsaid.
+" $sub_np(NP) $verb(VERB|be) talking to someone "
+{ $sub_np(NP) /pres SAY ? ? }
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|have) to talk to someone "
+{ $sub_np(NP) /future SAY ? ? }
+:: realize-only
+.
 ; An act done and over: what a man did next. Where he went is said; any other act by its task.
 " $sub_np(NP) went to $dest(NP) "
 { $sub_np(NP) /past go-to $dest(NP) }

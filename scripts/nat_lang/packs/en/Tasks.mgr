@@ -12,6 +12,7 @@
 :ONGOING_TASK
 "letting a property"                    LET                         .
 "taking up a post"                      accept-job-offer            .
+"getting hold of something"             acquire                     .
 "applying for a post"                   apply-for                   .
 "arranging a match"                     arrange-match               .
 "keeping an engagement"                 attend                      .
@@ -22,9 +23,18 @@
 "burying the dead"                      bury                        .
 "doing the shopping"                    buy                         .
 "carrying things home"                  carry-home                  .
+"catching up with someone"              catch-up                    .
 "seeing to some business"               coerce                      .
 "collecting the applications"           collect-applications        .
 "writing a letter"                      confess-letter              .
+"finding something out"                 find-out                    .
+"seeing to a private matter"            flirt                       .
+"getting acquainted with someone"       get-acquainted              .
+"looking for work"                      get-job                     .
+"giving birth"                          give-birth                  .
+"making inquiries"                      inquire                     .
+"making introductions"                  introduce                   .
+"seeing to some business"               kill                        .
 "talking with someone"                  maintain-social-presence    .
 "seeing to the dead"                    convey-corpse               .
 "on the way"                            cross                       .
@@ -78,6 +88,7 @@
 "taking on staff"                       recruit-staff               .
 "taking down an advertisement"          remove-ad                   .
 "going to the police"                   report-crime                .
+"answering someone"                     respond                     .
 "resting"                               rest                        .
 "retiring"                              retire                      .
 "seeing to a private matter"            seduce                      .
@@ -85,10 +96,12 @@
 "posting a letter"                      send-mail                   .
 "seeing to the household"               set-mealtimes               .
 "seeing to some business"               shoot                       .
+"passing the time of day"               smalltalk                   .
 "seeing to a protege"                   sponsor                     .
 "looking through some papers"           stack-browse                .
 "taking some papers"                    stack-take                  .
 "seeing to some business"               steal                       .
+"stocking the larder"                   stock-larder                .
 "seeing to some business"               strangle                    .
 "taking something"                      take                        .
 "taking the applications"               take-applications           .
@@ -96,6 +109,7 @@
 "collecting letters"                    take-my-letters             .
 "taking stock"                          take-stock                  .
 "talking with someone"                  take-up                     .
+"passing on some news"                  tell-gossip                 .
 "speaking with someone"                 turn-down                   .
 "getting money out"                     unpocket-coins              .
 "out walking"                           wander                      .

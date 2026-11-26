@@ -529,12 +529,15 @@
 (define-func hail-turned-down (?partner)
   (eq (hail-state @self ?partner) turned-down))
 
-; (join-talk ?talk ?act) - @self takes part in ?talk: his standing on its board is in, and he knows
-; himself a participant of it, caused by ?act that joins him, where it is held when he did not yet, and the
+; (join-talk ?talk ?act) - @self takes part in ?talk: his standing on its board is in, in the same
+; write as his has-more (said-all) when he comes with something to say, and he knows himself a
+; participant of it, caused by ?act that joins him, where it is held when he did not yet, and the
 ; occasion it is part of when he holds one for here today. Joining the talk he is in already changes
 ; nothing.
 (define-func join-talk (?talk ?act)
   (bb-public-write-rec ?talk bbk-roster @self (/standing in))
+  (if (agenda-for ?talk)
+      (then (bb-public-add-member ?talk has-more @self)))
   (if (unsubstantial (any {?talk participant @self}))
       (then
         (begin-belief {?talk participant @self /caused_by ?act})))

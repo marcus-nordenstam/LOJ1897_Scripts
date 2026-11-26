@@ -6,11 +6,11 @@
 ; Entering a talk is its own category, enter-talk, within the talk the two would talk in
 ; (talk-between): a talk of his hosts it only when it is that one, so taking up a hail into another
 ; talk competes with his part in his own. It is PREPARATION for his part in the talk, proposed by
-; engage-hail (drivers/answer-hail-driver.mc). Until he has taken ?partner in the hail still stands,
-; so a man who finds something keener first declines it instead (decline-hail). Once in it, his part
-; there is what he says and how he leaves (drivers/stay-in-talk-driver.mc). ?partner's hail ended by
-; then leaves nothing to take up, and ?partner's talk full by then has no seat for him: either fails
-; the take-up.
+; answer-hail-driver (drivers/answer-hail-driver.mc) beside the refusals it shares the hail-answer
+; group with, so a man with something keener going turns the hail down instead
+; (tasks/turn-down-task.mc). Once in it, his part there is what he says and how he leaves
+; (drivers/stay-in-talk-driver.mc). ?partner's hail ended by then leaves nothing to take up, and
+; ?partner's talk full by then has no seat for him: either fails the take-up.
 ; ----------------------------------------------------------------------------
 
 (task {@self take-up ?partner}:?take-up
