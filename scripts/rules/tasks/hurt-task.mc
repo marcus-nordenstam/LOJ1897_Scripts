@@ -9,6 +9,8 @@
 ; ----------------------------------------------------------------------------
 
 
+(include "../../funcs/combat.mc")
+
 (task {@self hurt ?victim}:?hurt
   (belief-timeout 10 min)
   (obs)
@@ -17,13 +19,13 @@
     ; REACH: route to the victim's known location, else their home.
     (try
       (when (and (not (spatial ?victim co-located @self))
-                 (not (attr-is ?victim awareness [k unconscious]))
+                 -{?victim awareness [k unconscious]}
                  (spatial ?victim space)))
       (effects (maintain-proposal {@self go-to ?victim})))
     (try
       (role ?vhome {?victim home ?vhome}
         (when (and (not (spatial ?victim co-located @self))
-                   (not (attr-is ?victim awareness [k unconscious]))
+                   -{?victim awareness [k unconscious]}
                    (unknown (spatial ?victim space))))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
 
@@ -31,15 +33,14 @@
     (try
       (when (and (spatial ?victim co-located @self)
                  -{?victim condition [k dead]}
-                 (not (attr-is ?victim awareness [k unconscious]))))
+                 -{?victim awareness [k unconscious]}))
       (declare-utility always-pick)
       (effects (maintain-proposal {@self PUNCH ?victim})))
 
     ; CONCLUDE: the victim is beaten senseless (or already down) - record the assault
     ; (method PUNCH, goal hurt) and end the episode.
     (try
-      (when (or (attr-is ?victim awareness [k unconscious])
-                {?victim condition [k dead]}))
+      (when (beaten-down ?victim))
       (effects
         (record-crime @self ?victim punch hurt @u @u)
         (set-outcome ?hurt /succ)))))

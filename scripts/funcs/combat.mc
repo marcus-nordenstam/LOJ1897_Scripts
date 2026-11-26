@@ -51,3 +51,8 @@
   (record-crime @self ?foe ?method kill @u @u)
   (set-attr ?foe death-cause [k violence])
   (die ?foe))
+
+; ?man is beaten down as the deliberator knows him: senseless or dead.
+(define-func beaten-down (?man)
+  (or (substantial (any {?man awareness [k unconscious]}))
+      (substantial (any {?man condition [k dead]}))))
