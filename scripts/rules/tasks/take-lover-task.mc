@@ -14,7 +14,7 @@
     (belief {@self name ?}
       (stage
         (effects
-          (if -{@self SAY ? ?lover /succ /caused_by ?take-lover}
+          (if -{@self SAY (msg ? {@self lover ?lover}) ?lover /succ /caused_by ?take-lover}
               (then (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self lover ?lover}) ?lover}})))))
       (stage
         (effects

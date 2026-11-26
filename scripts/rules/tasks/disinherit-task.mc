@@ -41,7 +41,7 @@
 
     ; OUTCOME: the disinheritance was announced.
     (try
-      (belief {@self SAY ? ?victim /succ /caused_by ?disinherit}
+      (belief {@self SAY (msg ? {@self disinherit ?victim}) ?victim /succ /caused_by ?disinherit}
         (effects (set-outcome ?disinherit /succ))))
 
     ; ABANDON: the victim died before it could be announced.

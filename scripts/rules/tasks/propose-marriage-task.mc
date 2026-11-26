@@ -10,7 +10,7 @@
   (preparatory)
   (preemptive-or
     (try
-      (belief {@self SAY ? ?partner /succ /caused_by ?propose-marriage}
+      (belief {@self SAY (msg ? {@self fiancee ?partner}) ?partner /succ /caused_by ?propose-marriage}
         (effects
           (begin-belief {@self fiancee ?partner})
           (set-outcome ?propose-marriage /succ))))

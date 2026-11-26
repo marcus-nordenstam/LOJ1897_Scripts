@@ -15,16 +15,16 @@
   (aux ?)
   (and
     (try
-      (belief {@self SAY ? ?partner /succ /caused_by ?inquire}:?SAY
+      (belief {@self SAY (qs ?..) ?partner /succ /caused_by ?inquire}:?SAY
         (when (replied ?partner ?SAY))
         (effects (set-outcome ?inquire /succ))))
     (try
-      (when (and (none {@self SAY ? ?partner /succ /caused_by ?inquire})
+      (when (and (none {@self SAY (qs ?..) ?partner /succ /caused_by ?inquire})
                  (substantial (prompting-line ?partner ?qs))))
       (effects
         (bind (as-reply-to ?qs (prompting-line ?partner ?qs)) ?question)
         (maintain-intent {@self intent {@self SAY ?question ?partner}})))
     (try
-      (when (and (none {@self SAY ? ?partner /succ /caused_by ?inquire})
+      (when (and (none {@self SAY (qs ?..) ?partner /succ /caused_by ?inquire})
                  (unsubstantial (prompting-line ?partner ?qs))))
       (effects (maintain-intent {@self intent {@self SAY ?qs ?partner}})))))

@@ -36,5 +36,5 @@
 
       ; CONCLUDE once the solicitation has been spoken.
       (try
-        (belief {@self SAY ? ?killer /succ /caused_by ?hire-assassin}
+        (belief {@self SAY (msg ? {@self intent {@self kill ?victim}} {?killer kill ?victim}) ?killer /succ /caused_by ?hire-assassin}
           (effects (set-outcome ?hire-assassin /succ)))))))

@@ -24,7 +24,7 @@
     (stage
       (when (spatial ?partner co-located @self))
       (effects
-        (if -{@self SAY ? ?partner /succ /caused_by ?divorce}
+        (if -{@self SAY (msg ? {@self /not spouse ?partner}) ?partner /succ /caused_by ?divorce}
             (then (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self /not spouse ?partner}) ?partner}})))))
     (stage
       (effects

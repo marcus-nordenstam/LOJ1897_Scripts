@@ -20,8 +20,8 @@
         (effects (maintain-proposal {@self BURY ?corpse}))))
     (try
       (belief {@self BURY ?corpse /succ /caused_by ?bury}
-                  -{@self SAY ? /succ /caused_by ?bury}
+                  -{@self SAY (msg ? {?corpse internment [k buried]}) /succ /caused_by ?bury}
         (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {?corpse internment [k buried]}) _}}))))
     (try
-      (belief {@self SAY ? /succ /caused_by ?bury}
+      (belief {@self SAY (msg ? {?corpse internment [k buried]}) /succ /caused_by ?bury}
         (effects (set-outcome ?bury /succ))))))

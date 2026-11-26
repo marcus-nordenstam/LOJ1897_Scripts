@@ -15,7 +15,7 @@
   (aux [k human] @object)
   (and
     (try
-      (when -{@self SAY ? ?daughter /succ /caused_by ?arrange-match})
+      (when -{@self SAY (msg ? {@self threaten ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match})
       (effects
         (if (not (bb-any ?arrange-match told))
             (then (bb-write ?arrange-match told (time seconds))))
@@ -28,12 +28,12 @@
                         {?groom fiancee ?daughter})
                       ?daughter}})))
     (try
-      (belief {@self SAY ? ?daughter /succ /caused_by ?arrange-match}
-                  -{@self SAY ? ?groom /succ /caused_by ?arrange-match}
+      (belief {@self SAY (msg ? {@self threaten ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match}
+                  -{@self SAY (msg ? {?daughter fiancee ?groom}) ?groom /succ /caused_by ?arrange-match}
         (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {?daughter fiancee ?groom}) ?groom}}))))
     (try
-      (belief {@self SAY ? ?daughter /succ /caused_by ?arrange-match}
-                  {@self SAY ? ?groom /succ /caused_by ?arrange-match}
+      (belief {@self SAY (msg ? {@self threaten ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match}
+                  {@self SAY (msg ? {?daughter fiancee ?groom}) ?groom /succ /caused_by ?arrange-match}
         (effects
           (bind (bb-read ?arrange-match told) ?told)
           (bind (+ ?told (seconds (arranged_match_grace_days) d)) ?deadline)

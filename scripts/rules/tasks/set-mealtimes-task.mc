@@ -12,7 +12,7 @@
   (role ?home {@self home ?home}
     (and
       (try
-        (belief -{@self SAY ? _ /succ /caused_by ?set-mealtimes}
+        (belief -{@self SAY (msg ? {?home breakfast-hour ?} {?home lunch-hour ?} {?home supper-hour ?}) _ /succ /caused_by ?set-mealtimes}
           (effects
             (bind (clock (household-breakfast-hour) 0) ?breakfast)
             (bind (clock (household-lunch-hour) 0) ?lunch)
@@ -21,7 +21,7 @@
                                                           {?home lunch-hour ?lunch}
                                                           {?home supper-hour ?supper}) _}}))))
       (try
-        (belief {@self SAY ? _ /succ /caused_by ?set-mealtimes}
+        (belief {@self SAY (msg ? {?home breakfast-hour ?} {?home lunch-hour ?} {?home supper-hour ?}) _ /succ /caused_by ?set-mealtimes}
           (effects
             (begin-belief {?home breakfast-hour (clock (household-breakfast-hour) 0)})
             (begin-belief {?home lunch-hour (clock (household-lunch-hour) 0)})

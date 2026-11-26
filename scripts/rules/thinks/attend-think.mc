@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
-; vow-realized / spouse-reciprocate reconcile the marriage beliefs the vow makes -
-; they gate on fiancee / spouse, not on any attend token, so they stay here.
+; vow-realized reconciles the betrothal with the marriage the exchanged vows make (wed,
+; tasks/wed-task.mc) - it gates on fiancee / spouse, not on any attend token, so it stays here.
 ; ----------------------------------------------------------------------------
 
 ; An occasion's day gone by unattended: the obligation lapses and strains @self over the missed
@@ -18,21 +18,4 @@
   (role ?betrothed {@self fiancee ?betrothed}
                    {@self spouse ?betrothed}
     (effects
-      (end-belief {@self fiancee ?betrothed})
-      ; TELEPATHY - this married both parties by writing the bride's mind. The vow is
-      ; spoken and HEARD; the reciprocal marriage below is her own rule on hearing it.
-      ; Commented out pending that redesign.
-      ; (formalize-marriage ?betrothed)
-      )))
-
-; Reciprocal marriage: learning {?p spouse @self} while betrothed to ?p marries @self
-; back in their own mind - the bride hears the vow at the altar; an absent bride
-; learns by gossip and marries then.
-(think spouse-reciprocate
-  (belief -{@self spouse ?}
-    (role ?p {@self fiancee ?p}
-             {?p spouse @self}:?vow
-      (effects
-        (end-belief {@self fiancee ?p})
-        (bind (kin-label spouse ?p) ?bond)
-        (begin-belief {@self ?bond ?p /caused_by ?vow})))))
+      (end-belief {@self fiancee ?betrothed}))))

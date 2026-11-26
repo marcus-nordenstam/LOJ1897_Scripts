@@ -33,7 +33,7 @@
           (role ?officer [k human] {?officer recruit-staff ?}
                                    (spatial ?officer co-located @self)
             (belief {@self name ?myname}
-                        -{@self SAY ? ?officer /succ /caused_by ?accept-job-offer}
+                        -{@self SAY (msg ? {@self name ?} {@self accept-job-offer ?}) ?officer /succ /caused_by ?accept-job-offer}
               ; The seat travels as its DESCRIPTION - kind, org and line - the way the officer's own
               ; word names it: a seat has no name for the msg to carry.
               (effects
@@ -50,7 +50,7 @@
           (role ?officer [k human] {?officer recruit-staff ?}
                                    (spatial ?officer co-located @self)
                                    -{?officer SAY (msg ? {? job ?}) @self /succ}
-            (belief {@self SAY ? ?officer /succ /caused_by ?accept-job-offer}
+            (belief {@self SAY (msg ? {@self name ?} {@self accept-job-offer ?}) ?officer /succ /caused_by ?accept-job-offer}
               (effects (maintain-proposal {@self DWELL ?wp (+ (time hour) 1)})))))
 
         ; told: this task is successful now, whether or not the job turns out to be mine.
@@ -60,7 +60,7 @@
         (try
           (role ?officer [k human] {?officer recruit-staff ?}
                                    {?officer SAY (msg ? {? job ?}) @self /succ}
-            (belief {@self SAY ? ?officer /succ /caused_by ?accept-job-offer}
+            (belief {@self SAY (msg ? {@self name ?} {@self accept-job-offer ?}) ?officer /succ /caused_by ?accept-job-offer}
                         {@self job ?job}
               (effects
                 (begin-belief {?job since (time year)})
@@ -73,7 +73,7 @@
         ; learned on an earlier visit is not a refusal. The offer is spent.
         (try
           (role ?officer [k human] {?officer recruit-staff ?}
-            (belief {@self SAY ? ?officer /succ /caused_by ?accept-job-offer}
+            (belief {@self SAY (msg ? {@self name ?} {@self accept-job-offer ?}) ?officer /succ /caused_by ?accept-job-offer}
               (role ?holder [k human] {?holder job ?job}:?held
                 (when (and (!= ?holder @self)
                            (not (learned-before ?held ?accept-job-offer))))

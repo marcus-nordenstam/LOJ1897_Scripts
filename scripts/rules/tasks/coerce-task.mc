@@ -38,7 +38,7 @@
                           (consequence -{?victim pay @self /during ?told ?deadline} {@self expose ?victim} ?deadline)})
                       ?victim}})))
     (try
-      (belief {@self SAY ? ?victim /succ /caused_by ?coerce}
+      (belief {@self SAY (msg ? {@self threaten ?victim ?}) ?victim /succ /caused_by ?coerce}
         (effects
           (bind (bb-read ?coerce told) ?told)
           (bind (+ ?told (seconds (threat_grace_days) d)) ?deadline)

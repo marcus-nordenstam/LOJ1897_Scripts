@@ -91,7 +91,7 @@
               (then (maintain-proposal {@self SERVE ?larder (free-hand)}))))))
     (try
       (role ?home {@self home ?home}
-        (belief -{@self SAY ? ? /succ /caused_by ?eat}
+        (belief -{@self SAY (msg ? {?home breakfast-hour ?} {?home lunch-hour ?} {?home supper-hour ?}) ? /succ /caused_by ?eat}
           (when (and (= ?place ?home) (at-meal-place ?place) (latch-eval (chance 0.25))))
           (effects
             (for-each ?breakfast-hour (every {?home breakfast-hour ?})

@@ -26,12 +26,12 @@
     (try
       (when (and (alive ?victim)
                  (or (spatial ?victim co-located @self) (spatial ?victim space))
-                 -{@self SAY ? ?victim /succ /caused_by ?humiliate}))
+                 -{@self SAY (msg ? {@self humiliate ?victim}) ?victim /succ /caused_by ?humiliate}))
       (declare-utility always-pick)
       (effects (maintain-intent
                  {@self intent {@self SAY (msg /utterable [] {@self humiliate ?victim}) ?victim}})))
     (try
-      (belief {@self SAY ? ?victim /succ /caused_by ?humiliate}
+      (belief {@self SAY (msg ? {@self humiliate ?victim}) ?victim /succ /caused_by ?humiliate}
         (effects
           (record-crime @self ?victim public-humiliation humiliate @u @u)
           (set-outcome ?humiliate /succ))))

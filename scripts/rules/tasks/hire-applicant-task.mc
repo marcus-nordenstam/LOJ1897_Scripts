@@ -46,7 +46,7 @@
       (try
         (role ?applicant {@self HIRE ?applicant ? /succ}
                          {@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         -{@self SAY ? ?applicant /succ /caused_by ?hire-applicant}
+                         -{@self SAY (msg ? {?applicant job ?}) ?applicant /succ /caused_by ?hire-applicant}
           (declare-utility always-pick)
           (effects
             (any {?job job-id ?line})
@@ -62,7 +62,7 @@
       (try
         (role ?applicant {@self HIRE ?applicant ? /succ}
                          {@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         {@self SAY ? ?applicant /succ /caused_by ?hire-applicant}
+                         {@self SAY (msg ? {?applicant job ?}) ?applicant /succ /caused_by ?hire-applicant}
           (declare-utility always-pick)
           (effects (set-outcome ?hire-applicant /succ))))
 
@@ -75,7 +75,7 @@
                          {? job ?job}          ; somebody holds the seat he came for
                          -{?applicant job ?}   ; and it is not him
                          -{@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         -{@self SAY ? ?applicant /succ /caused_by ?hire-applicant}
+                         -{@self SAY (msg ? {? job ?}) ?applicant /succ /caused_by ?hire-applicant}
           (declare-utility always-pick)
           (effects
             (any {?job job-id ?line})
@@ -91,6 +91,6 @@
                          {? job ?job}
                          -{?applicant job ?}
                          -{@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         {@self SAY ? ?applicant /succ /caused_by ?hire-applicant}
+                         {@self SAY (msg ? {? job ?}) ?applicant /succ /caused_by ?hire-applicant}
           (declare-utility always-pick)
           (effects (set-outcome ?hire-applicant /fail)))))))

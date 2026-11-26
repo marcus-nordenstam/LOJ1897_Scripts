@@ -17,5 +17,5 @@
       (declare-utility always-pick)
       (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {?agent acquire ?kind}) ?agent}})))
     (try
-      (belief {@self SAY ? ?agent /succ /caused_by ?hire-procure}
+      (belief {@self SAY (msg ? {?agent acquire ?kind}) ?agent /succ /caused_by ?hire-procure}
         (effects (set-outcome ?hire-procure /succ))))))

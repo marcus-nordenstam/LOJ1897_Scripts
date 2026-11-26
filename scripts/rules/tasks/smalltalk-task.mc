@@ -16,7 +16,7 @@
     (try
       (bind (smalltalk-line ?talk) ?remark)
       (when (and (holds-part ?partner ?talk)
-                 (none {@self SAY ? ?partner /succ /caused_by ?smalltalk})
+                 (none {@self SAY (msg /smalltalk ? ?..) ?partner /succ /caused_by ?smalltalk})
                  (substantial ?remark)
                  (not (awaits-answer ?talk ?partner smalltalk))))
       (effects (maintain-intent {@self intent {@self SAY ?remark ?partner}})))

@@ -1,10 +1,10 @@
 ; ----------------------------------------------------------------------------
-; wed ?partner - speak the vow to the betrothed at their wedding: the one physical act - speech -
-; by which the marriage is made ({@self spouse ?partner} said to him). The vower holds it from
-; the moment he has said it; the partner HEARS and adopts it (spouse-reciprocate,
-; thinks/attend-think.mc), no fiat cross-mind write. The wedding is the couple's own - the one
-; @self organizes, or the one ?partner invited him to - and the task gets him to its venue, a
-; building or a unit, and has him speak there.
+; wed ?partner - the marriage is an EXCHANGE of vows at their wedding: each says his own vow,
+; {@self spouse ?partner}, to the other and hears the other's said to him, and holds himself
+; married once he has said his AND heard hers - his own memory of both lines. Getting into the
+; talk (the hail, its opening) is only getting there; no line but the vow is the vow. The
+; wedding is the couple's own - the one @self organizes, or the one ?partner invited him to - and
+; the task gets him to its venue, a building or a unit, and has him speak there.
 ; ----------------------------------------------------------------------------
 
 (include "../../macros/occasion-macros.mc")
@@ -25,7 +25,7 @@
         (belief {@self fiancee ?partner} -{@self spouse ?}
                     (within-place @self ?venue)
                     (spatial ?partner co-located @self)
-                    -{@self SAY ? ?partner /succ /caused_by ?wed}
+                    -{@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
           (when (hours (- ?start (attend-prep-lead)) ?end))
           (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self spouse ?partner}) ?partner}}))))
       ; Both at the venue in different rooms, the one invited goes into the room he knows the other
@@ -34,7 +34,7 @@
         (belief {@self fiancee ?partner} -{@self spouse ?} -{?occ host @self}
                     (within-place @self ?venue)
                     (within-place ?partner ?venue)
-                    -{@self SAY ? ?partner /succ /caused_by ?wed}
+                    -{@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
           (bind (spatial ?partner space) ?room)
           (when (and (hours (- ?start (attend-prep-lead)) ?end)
                      (substantial ?room)
@@ -45,9 +45,12 @@
                     (not (within-place @self ?venue))
           (when (hours (- ?start (attend-prep-lead)) ?end))
           (effects (maintain-proposal {@self enter-building ?venue}))))
+      ; Her vow is remembered as she said it, to him: "I am your spouse".
       (try
-        (belief {@self SAY ? ?partner /succ /caused_by ?wed}
+        (lint-waive say-search)
+        (belief {@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
                     -{@self spouse ?}
-          (effects
-            (bind (kin-label spouse ?partner) ?bond)
-            (begin-belief {@self ?bond ?partner})))))))
+          (role ?partner {?partner SAY (msg ? {@i spouse @you}) @self /past}
+            (effects
+              (bind (kin-label spouse ?partner) ?bond)
+              (begin-belief {@self ?bond ?partner}))))))))

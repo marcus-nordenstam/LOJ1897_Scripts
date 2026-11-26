@@ -11,7 +11,7 @@
   (sequence
     (stage
       (effects
-        (if -{@self SAY ? ?protege /succ /caused_by ?sponsor}
+        (if -{@self SAY (msg ? {?protege backed-by @self}) ?protege /succ /caused_by ?sponsor}
             (then (maintain-intent {@self intent {@self SAY (msg /utterable [] {?protege backed-by @self}) ?protege}})))))
     (stage
       (effects
