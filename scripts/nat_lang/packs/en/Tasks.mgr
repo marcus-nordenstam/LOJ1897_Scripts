@@ -123,6 +123,7 @@
 :DONE_TASK
 "let a property"                  LET .
 "took up a post"                  accept-job-offer .
+"got hold of something"           acquire .
 "applied for a post"              apply-for .
 "arranged a match"                arrange-match .
 "kept an engagement"              attend .
@@ -133,9 +134,18 @@
 "buried the dead"                 bury .
 "did the shopping"                buy .
 "carried things home"             carry-home .
+"caught up with someone"          catch-up .
 "saw to some business"            coerce .
 "collected the applications"      collect-applications .
 "wrote a letter"                  confess-letter .
+"found something out"             find-out .
+"saw to a private matter"         flirt .
+"got acquainted with someone"     get-acquainted .
+"looked for work"                 get-job .
+"gave birth"                      give-birth .
+"made inquiries"                  inquire .
+"made introductions"              introduce .
+"saw to some business"            kill .
 "talked with someone"             maintain-social-presence .
 "saw to the dead"                 convey-corpse .
 "went on"                         cross .
@@ -189,6 +199,7 @@
 "took on staff"                   recruit-staff .
 "took down an advertisement"      remove-ad .
 "went to the police"              report-crime .
+"answered someone"                respond .
 "rested"                          rest .
 "retired"                         retire .
 "saw to a private matter"         seduce .
@@ -196,10 +207,12 @@
 "posted a letter"                 send-mail .
 "saw to the household"            set-mealtimes .
 "saw to some business"            shoot .
+"passed the time of day"          smalltalk .
 "saw to a protege"                sponsor .
 "looked through some papers"      stack-browse .
 "took some papers"                stack-take .
 "saw to some business"            steal .
+"stocked the larder"              stock-larder .
 "saw to some business"            strangle .
 "took something"                  take .
 "took the applications"           take-applications .
@@ -207,6 +220,7 @@
 "collected letters"               take-my-letters .
 "took stock"                      take-stock .
 "talked with someone"             take-up .
+"passed on some news"             tell-gossip .
 "spoke with someone"              turn-down .
 "got money out"                   unpocket-coins .
 "went out walking"                wander .
@@ -219,6 +233,7 @@
 :DUE_TASK
 "let a property"                        LET                         .
 "take up a post"                        accept-job-offer            .
+"get hold of something"                 acquire                     .
 "apply for a post"                      apply-for                   .
 "arrange a match"                       arrange-match               .
 "keep an engagement"                    attend                      .
@@ -229,9 +244,18 @@
 "bury the dead"                         bury                        .
 "do the shopping"                       buy                         .
 "carry things home"                     carry-home                  .
+"catch up with someone"                 catch-up                    .
 "see to some business"                  coerce                      .
 "collect the applications"              collect-applications        .
 "write a letter"                        confess-letter              .
+"find something out"                    find-out                    .
+"see to a private matter"               flirt                       .
+"get acquainted with someone"           get-acquainted              .
+"look for work"                         get-job                     .
+"give birth"                            give-birth                  .
+"make inquiries"                        inquire                     .
+"make introductions"                    introduce                   .
+"see to some business"                  kill                        .
 "speak with someone"                    maintain-social-presence    .
 "see to the dead"                       convey-corpse               .
 "be off"                                cross                       .
@@ -285,6 +309,7 @@
 "take on staff"                         recruit-staff               .
 "take down an advertisement"            remove-ad                   .
 "go to the police"                      report-crime                .
+"answer someone"                        respond                     .
 "rest"                                  rest                        .
 "retire"                                retire                      .
 "see to a private matter"               seduce                      .
@@ -292,10 +317,12 @@
 "post a letter"                         send-mail                   .
 "see to the household"                  set-mealtimes               .
 "see to some business"                  shoot                       .
+"pass the time of day"                  smalltalk                   .
 "see to a protege"                      sponsor                     .
 "look through some papers"              stack-browse                .
 "take some papers"                      stack-take                  .
 "see to some business"                  steal                       .
+"stock the larder"                      stock-larder                .
 "see to some business"                  strangle                    .
 "take something"                        take                        .
 "take the applications"                 take-applications           .
@@ -303,6 +330,7 @@
 "collect some letters"                  take-my-letters             .
 "take stock"                            take-stock                  .
 "speak with someone"                    take-up                     .
+"pass on some news"                     tell-gossip                 .
 "speak with someone"                    turn-down                   .
 "get some money out"                    unpocket-coins              .
 "take a walk"                           wander                      .

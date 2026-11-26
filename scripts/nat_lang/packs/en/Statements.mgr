@@ -907,42 +907,30 @@ $form(FORM)
 ; SAY is the ONE verbal action label - the payload func discriminates the
 ; mood ($msg = statement, $qs = question).
 
-; Said to whoever heard it, to no one he knows of: "she said: supper is at six".
-" $sub_np(NP) said ++:   $msg(MSG)"
-{ $sub_np(NP) /past SAY $msg(MSG) @unknown }
-:: realize-only
-.
-" $sub_np(NP) said ++:   $msg(MSG)"
-{ $sub_np(NP) /past SAY $msg(MSG) }
-:: realize-only
-.
-
-" $sub_np(NP) says ++:   $msg(MSG) to $obj_np(NP)"
-{ $sub_np(NP) /pres SAY $msg(MSG)    $obj_np(NP) }
-.
-" $sub_np(NP) said ++:   $msg(MSG) to $obj_np(NP)"
-{ $sub_np(NP) /past SAY $msg(MSG)    $obj_np(NP) }
-.
-
-" $sub_np(NP) says ++:   $qs(QS) to $obj_np(NP)"
-{ $sub_np(NP) /pres SAY $qs(QS)    $obj_np(NP) }
-.
-" $sub_np(NP) said ++:   $qs(QS) to $obj_np(NP)"
-{ $sub_np(NP) /past SAY $qs(QS)    $obj_np(NP) }
-.
-
-; Heard under way, in a line that tells what was going on: "she was talking".
-" $sub_np(NP) $verb(VERB|be) talking"
+; A man talking is never quoted: heard at it, in a line that tells what was going on, he was talking;
+; at it, or yet to be, he is talking or has to talk to someone.
+" $sub_np(NP) $verb(VERB|talk) "
 { $sub_np(NP) /past SAY ? ? }
 :: realize-only progressive
 .
-
-; SPEECH TASKS
-
-" $sub_np(NP) tells      $obj_np(NP) ++: $msg(MSG)"
-{ $sub_np(NP) /pres SAY $msg(MSG)       $obj_np(NP) }
+" $sub_np(NP) $verb(VERB|talk) to someone "
+{ $sub_np(NP) SAY ? ? }
+:: realize-only progressive
 .
-" $sub_np(NP) told       $obj_np(NP) ++: $msg(MSG)"
+
+; What he said is quoted. Said to whoever heard it, to no one he knows of: "she said: supper is at six".
+" $sub_np(NP) $verb(VERB|say) ++:   $msg(MSG)"
+{ $sub_np(NP) /past SAY $msg(MSG) @unknown }
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|say) ++:   $msg(MSG)"
+{ $sub_np(NP) /past SAY $msg(MSG) }
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|say) ++:   $said(MSG|QS) to $obj_np(NP)"
+{ $sub_np(NP) /past SAY $said(MSG|QS)    $obj_np(NP) }
+.
+" $sub_np(NP) $verb(VERB|tell) $obj_np(NP) ++: $msg(MSG)"
 { $sub_np(NP) /past SAY $msg(MSG)       $obj_np(NP) }
 .
 
@@ -960,22 +948,24 @@ $form(FORM)
 ;{ $speaker(NP) UTTER _ $recipient(NP) /past }
 ;.
 
-; ACTION-SENTENCES
+; ACTION- AND TASK-SENTENCES the player says; what a man says of an act is said below, its verb
+; agreeing with whoever did it.
 
 " $sub_np(NP) $action(TRANS_ACTION) $obj_np(NP)"
 { $sub_np(NP) $action(TRANS_ACTION) $obj_np(NP) }
+:: parse-only
 .
 " $sub_np(NP) $action(INTRANS_ACTION)"
 { $sub_np(NP) $action(INTRANS_ACTION) }
+:: parse-only
 .
-
-; TASK-SENTENCES
-
 " $sub_np(NP) $task(SPECIAL_TASK)"
 { $sub_np(NP) $task(SPECIAL_TASK) }
+:: parse-only
 .
 " $sub_np(NP) $task(TRANS_TASK) $obj(CONJ|ST|QS|MSG|NP)"
 { $sub_np(NP) $task(TRANS_TASK) $obj(CONJ|ST|QS|MSG|NP) }
+:: parse-only
 .
 
 ; ACTS SEEN - what a man saw another do, said as the line asks: "she was drinking claret" in a
@@ -1029,6 +1019,34 @@ $form(FORM)
 { $sub_np(NP) PLAY-GAME }
 :: realize-only
 .
+" $sub_np(NP) $verb(VERB|walk) to $dest(NP) "
+{ $sub_np(NP) WALK $dest(NP) }
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|lie) with $other(NP) "
+{ $sub_np(NP) HAVE-SEX-WITH $other(NP) }
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|give) birth "
+{ $sub_np(NP) GIVE-BIRTH }
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|die) "
+{ $sub_np(NP) DIE }
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|start) a $kind(KIND) "
+{ $sub_np(NP) CREATE-ENTITY $kind(KIND) }
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|admit) a newcomer "
+{ $sub_np(NP) ADMIT-IMMIGRANT }
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|put) something by "
+{ $sub_np(NP) MAKE-CACHE }
+:: realize-only
+.
 
 ; A task he saw under way, in a line that tells what was going on: "she was having a meal".
 " $sub_np(NP) $verb(VERB|be) $act(ONGOING_TASK) "
@@ -1037,22 +1055,14 @@ $form(FORM)
 .
 
 ; ACTS UNDER WAY AND ACTS DUE - what a man is doing (a task begun) or has to do (a task
-; proposed, not begun): said, never read - the reason a refusal gives.
+; proposed, not begun): said, never read - the reason a refusal gives. An action is said so by its
+; own verb above: "she is reading", "she has to read".
 " $sub_np(NP) $verb(VERB|be) $act(ONGOING_TASK) "
 { $sub_np(NP) /pres $act(ONGOING_TASK) }
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|have) to $act(DUE_TASK) "
 { $sub_np(NP) /future $act(DUE_TASK) }
-:: realize-only
-.
-; A man talking is said to be talking, never quoted: what he says and to whom stay unsaid.
-" $sub_np(NP) $verb(VERB|be) talking to someone "
-{ $sub_np(NP) /pres SAY ? ? }
-:: realize-only
-.
-" $sub_np(NP) $verb(VERB|have) to talk to someone "
-{ $sub_np(NP) /future SAY ? ? }
 :: realize-only
 .
 ; An act done and over: what a man did next. Where he went is said; any other act by its task.

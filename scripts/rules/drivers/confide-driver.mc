@@ -1,22 +1,15 @@
 ; ----------------------------------------------------------------------------
-; confide-driver (think). An NPC decides to share a private self-fact - their calling,
-; the life passion they would not broadcast to strangers - with a trusted friend,
-; and PROPOSES saying it aloud; the shared say_to act emits the speech sound so
-; perception delivers the fact to every co-present NPC and the friend hears it like
-; anyone else in the room. Overhearing by another person present is the natural,
-; emergent consequence of speaking aloud - the same model isim uses for the player
-; and NPCs. The rarest of the talk rules - intimacy, not chatter - so the
-; lowest chance.
+; confide-driver (driver). A grown NPC with a calling and a friend comes out with his
+; calling: at most once a month, on a roll weighted by his enthusiasm (a (when) gate, a
+; roll never being a role filter), he forms the intent to SAY "I am called to <calling>",
+; which drivers/say-driver.mc pursues. The line is addressed to nobody (`_`, a broadcast),
+; so it is said where he stands and everyone within its earshot hears it - his friend only
+; if he is there. Each hearer holds the fact sourced to {@self SAY ..} (adopt-heard-msg,
+; funcs/speech.mc), so he knows who told him. The rarest of the talk rules, so the lowest
+; chance.
 ;
-; Fired by the per-NPC emergent pass, MONTHLY: the low extraversion-weighted chance
-; gates the fire in (when) (a roll is a non-belief gate, never a role filter). The
-; shared fact lands in each listener sourced to {@self SAY ...} (the tell-act + the
-; pre-sim hear-tell adoption), so provenance is preserved: the listener knows @self
-; TOLD them.
-;
-; `calling` is kind-valued ({@self calling [k medicine]}); the free ?domain in
-; (any {@self calling ?domain}) binds that kind, carried on the proposal so the
-; say_to msg can carry it.
+; `calling` is kind-valued ({@self calling [k medicine]}); the belief section binds that
+; kind into ?domain, and nl-utterable-msg puts it in the line.
 ; ----------------------------------------------------------------------------
 
 
@@ -25,7 +18,7 @@
   (rng-stream behaviour)
 
   ; @self the discloser: old enough to hold a calling (grown >= 16), actually
-  ; has one (the filter fire-binds the calling KIND into ?domain for the tell),
+  ; has one (the filter fire-binds the calling KIND into ?domain for the line),
   ; and has a friend to confide in.
   (belief {@self enthusiasm ?enthusiasm}
               {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}

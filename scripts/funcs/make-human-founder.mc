@@ -1,7 +1,8 @@
 ; ----------------------------------------------------------------------------
-; make-human - mint ONE fully-specified NPC human housed in ?home, a unit: pick a room,
-; sample appearance / traits / name, create the entity, and seed its self-beliefs
-; (home = ?home). Returns the created human (@fail when the unit has no room).
+; make-human - mint ONE fully-specified NPC human housed in ?home, a unit: stand him on a free
+; standing spot of one of its rooms (stand-room), sample appearance / traits / name, and seed his
+; self-beliefs (home = ?home). Returns the created human; a unit with no spot free in any room is
+; an authoring error.
 ;
 ;   (make-human ?home ?class ?gender)
 ;
@@ -14,8 +15,36 @@
 (include "age.mc")
 (include "money.mc")
 
+; (has-standing-spot ?room) - a body made now could stand somewhere on ?room's floor that no other
+; body stands on.
+(define-func has-standing-spot (?room)
+  (is-spot (find-spot [k human] [/on_floor_of ?room] /env)))
+
+; (first-stand-room ?rooms ?circulation) - the first of ?rooms with a free standing spot that is a
+; circulation-room (a hall, a stair) when ?circulation, and is not one when not; @nothing when none.
+(define-func first-stand-room (?rooms ?circulation)
+  (bind @nothing ?room)
+  (for-each ?home-room ?rooms
+    (if (and (eq (is-a ?home-room [k circulation-room]) ?circulation) (has-standing-spot ?home-room))
+        (then (bind ?home-room ?room) (break))))
+  ?room)
+
+; (stand-room ?home ?first) - the room a body made now stands in: ?first when it has a free standing
+; spot, else the first room of ?home that has one - a room a household stays in before a hall or a
+; stair (circulation-room); @nothing when none has. ?first and ?home may each be @nothing.
+(define-func stand-room (?home ?first)
+  (bind @nothing ?room)
+  (if (and (substantial ?first) (has-standing-spot ?first))
+      (then (bind ?first ?room)))
+  (if (and (unsubstantial ?room) (substantial ?home))
+      (then
+        (spatial ?home rooms /env): ?home-rooms
+        (first-stand-room ?home-rooms @false): ?regular
+        (bind (flip (substantial ?regular) ?regular (first-stand-room ?home-rooms @true)) ?room)))
+  ?room)
+
 (define-func make-human (?home ?class ?gender)
-  (head (spatial ?home rooms /env)): ?room
+  (stand-room ?home @nothing): ?room
   (check ?room)
   (if ?room
     (then
@@ -92,8 +121,8 @@
 ; single: a parish of people living one to a house has no co-presence in it, and
 ; without co-presence nothing social can start - no conception, no introduction,
 ; no affair, since every one of those gates on two people being in the same place.
-; Both are minted into the same unit (make-human seats them in its first
-; room), so they begin life under one roof and in one another's sight.
+; Both are minted into the same unit (make-human stands them in its first
+; room with room for them), so they begin life under one roof.
 ;
 ; They are not WED here: each is pledged to the other by seed-founding-matches
 ; (life-seeds.mc), which the startup func runs once minds are live, and they wed in

@@ -103,14 +103,16 @@ verb haunt    /past = haunted
 verb dabble   /pres = dabbles
 verb dabble   /past = dabbled
 
-; The progressive, said in a line that tells what was going on ("she was drinking"): the aux in
-; the line's tense, then the participle - the base and -ing unless a verb lists its own. A verb
-; English never says that way - a state (be, have, know, love, hear, see, smell) or one whose
-; progressive means "on the way to" (die) - lists `-` and is said simple even there. What kept
-; going on - a run of one act told as what was going on - is the same participle after keep: "she
-; kept drinking".
+; The progressive, said of an act under way ("she is reading") and in a line that tells what was
+; going on ("she was drinking"): the aux in the line's tense, then the participle - the base and
+; -ing unless a verb lists its own. A state English never says that way (be, have, know, love,
+; hear, see, smell) lists `-`; a verb whose progressive in a telling would mean "on the way to"
+; (die) lists `/told = -` and is told simple, though a man at it is dying. What kept going on - a
+; run of one act told as what was going on - is the same participle after keep: "she kept drinking".
+; What is due, an act not begun, is said after "has to": "she has to read".
 aux /prog = be
 aux /iter = keep
+aux /due = have to
 verb *        /prog = *ing
 verb be       /prog = -
 verb have     /prog = -
@@ -119,7 +121,36 @@ verb love     /prog = -
 verb hear     /prog = -
 verb see      /prog = -
 verb smell    /prog = -
-verb die      /prog = -
+
+verb die      /pres = dies
+verb die      /past = died
+verb die      /prog = dying
+verb die      /told = -
+
+verb say      /pres = says
+verb say      /past = said
+verb tell     /pres = tells
+verb tell     /past = told
+verb talk     /pres = talks
+verb talk     /past = talked
+verb walk     /pres = walks
+verb walk     /past = walked
+verb kill     /pres = kills
+verb kill     /past = killed
+verb lie      /pres = lies
+verb lie      /past = lay
+verb lie      /prog = lying
+verb give     /pres = gives
+verb give     /past = gave
+verb give     /prog = giving
+verb start    /pres = starts
+verb start    /past = started
+verb admit    /pres = admits
+verb admit    /past = admitted
+verb admit    /prog = admitting
+verb put      /pres = puts
+verb put      /past = put
+verb put      /prog = putting
 
 verb drink    /pres = drinks
 verb drink    /past = drank

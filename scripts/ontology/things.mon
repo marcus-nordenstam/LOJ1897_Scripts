@@ -828,7 +828,7 @@
       (unit (.composition unit)
         (.decorations (.states breakfast-hour lunch-hour supper-hour)))
       (room
-        (.. kitchen dining-room restaurant-dining-room hallway living-room bedroom staircase nave bar-room)
+        (.. kitchen dining-room restaurant-dining-room living-room bedroom nave bar-room)
         (.. auditorium)
         ; Rooms the crime arcs need.
         ; study: private workroom; canonical Victorian crime-scene
@@ -836,7 +836,9 @@
         ; evening). drawing-room: formal sitting room for receiving
         ; callers. back-office: commercial-building private workspace.
         (.. study drawing-room back-office)
-        (.. foyer))
+        ; A room a household passes through to reach the others, and does not stay in.
+        (circulation-room
+          (.. hallway staircase foyer)))
       ; Concealment caches - the places a household member hides letters and small valuables.
       ; One hiding-spot entity per cache, spawned at the owner's home.
       ; The CACHE SPACE is concealed - created with the engine hidden bit, never the items:

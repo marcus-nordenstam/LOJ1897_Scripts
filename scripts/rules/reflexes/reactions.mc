@@ -44,7 +44,7 @@
     (mint-emotion [k fear] ?actor 48)
     ; 60 days: survives 2 monthly deliberate cycles so a witness keeps their
     ; grievance long enough to act on it.
-    (mint-pressure [k injustice] ?actor (* 1440 (mobilisation-scale ?patient)))))
+    (mint-pressure [k injustice] ?actor (* /float 1440 (mobilisation-scale ?patient)))))
 
 ; -- harm-act (physical / mortal injury) --
 (reflex {?actor harm-act @self ?harm-act}
@@ -59,7 +59,7 @@
 (reflex {?actor harm-act ?patient ?harm-act}
   (effects
     (mint-emotion [k fear] ?actor 48)
-    (mint-pressure [k existential-threat] ?actor (* 720 (mobilisation-scale ?patient)))
+    (mint-pressure [k existential-threat] ?actor (* /float 720 (mobilisation-scale ?patient)))
     (feel-for-misfortune ?patient ?harm-act)))
 
 ; -- misfortune-act (harm befalling a man with no actor - his health failing). The agent slot is
@@ -248,7 +248,7 @@
   (effects
     (mint-emotion [k distress] ?actor 48)
     ; 60 days; shorter decayed before the monthly deliberate could see it.
-    (mint-pressure [k injustice] ?actor (* 1440 (mobilisation-scale ?patient)))))
+    (mint-pressure [k injustice] ?actor (* /float 1440 (mobilisation-scale ?patient)))))
 
 ; -- aid-act / provision-act / help-act (direct assistance / giving). A single
 ; favour is a WARMTH nudge, not an instant friendship: gratitude couples to

@@ -40,12 +40,16 @@
   (duration (seconds (birth_labour_minutes) min))
   (effects
     ; Born where the mother is. A woman with no room under her cannot deliver -
-    ; there would be nowhere to put the child.
+    ; there would be nowhere to put the child. It lies on the free standing spot
+    ; nearest her in her room, else in another room of the home it is born in
+    ; (stand-room); a home with no spot free in any room is an authoring error.
     (spatial @self space /env): ?room
     (check (substantial ?room))
     (attr @self pregnant-by): ?father
     (table-sample-weighted gender_dist value weight): ?gender
-    (create-entity [k human] ?room): ?baby
+    (stand-room (spatial ?room unit /env) ?room): ?born-in
+    (check (substantial ?born-in))
+    (create-entity [k human] (find-spot [k human] [/on_floor_of ?born-in] [/near @self] /env)): ?baby
     (check (substantial ?baby))
     (set-attr ?baby gender ?gender)
     (set-attr ?baby game-role [k nonplayer])
