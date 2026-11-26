@@ -11,8 +11,8 @@
 ; ?act is the top of its chain as the man holds it: no act of its actor's is among its causes - the
 ; drink, not the grasp the drink explains.
 (define-func top-act (?act)
-  (empty (every ?cause {?act.subject ? ? /ever}
-           (where (and (is-act ?cause) (substantial (caused-by ?act ?cause)))))))
+  (and (unsubstantial (caused-by ?act {?act.subject ? ? /task /ever}))
+       (unsubstantial (caused-by ?act {?act.subject ? ? /action /ever}))))
 
 ; The people the man places at ?where during ?when - an episode's actor, and anyone it names whom
 ; the look that saw it showed him - each once, himself left out. @unknown when he cannot say where.
@@ -162,7 +162,8 @@
 ; for - or 1 when he holds no habit of it.
 (define-func habit-times (?act)
   (bind 1 ?most)
-  (for-each ?habit (every ?habit {?act.subject ? ? /ever} (where (and (is-act ?habit) (same-run ?act ?habit))))
+  (bind ?act.label ?label)
+  (for-each ?habit (every ?habit {?act.subject ?label ? /ever} (where (same-run ?act ?habit)))
     (bind (times ?habit) ?times)
     (if (> ?times ?most) (then (bind ?times ?most))))
   ?most)
