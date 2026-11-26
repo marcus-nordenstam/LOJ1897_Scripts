@@ -14,15 +14,15 @@
 (task {@self go-drink}:?go-drink
   (belief-timeout 3 h)
   (running-requirements (stands-in-room-of [k bar-room] [k pub-building]))
-  ; Ending with a glass in hand, he sets it down on the nearest free table-top before anything
-  ; else takes him.
+  ; Ending with a glass in hand, he sets it down - on the nearest free table-top, else the floor -
+  ; before anything else takes him.
   (closing
     (sequence
       (stage
         (effects
           (bind (held-glass @self) ?glass)
           (if (substantial ?glass)
-              (then (claim (table-top-spot ?glass (spatial @self space)) ?glass): ?spot
+              (then (claim (set-down-spot ?glass (spatial @self space)) ?glass): ?spot
                     (if (is-spot ?spot)
                         (then (maintain-proposal {@self put ?glass ?spot})))))))
       (stage
@@ -37,16 +37,19 @@
     (try
       (role ?fluid [k fluid] (= (drinker-of ?fluid) @self)
         (effects (maintain-proposal {@self DRINK ?fluid}))))
-    ; An empty glass in hand: set it down on the nearest free table-top.
+    ; An empty glass in hand: set it down on the nearest free table-top, else the floor.
     (try
       (role ?glass [k drinking-glass] (= (spatial ?glass held-by) @self)
         (when (unsubstantial (glass-drink ?glass)))
-        (when (poll (claim (table-top-spot ?glass (spatial @self space)) ?glass): ?spot))
+        (when (poll (claim (set-down-spot ?glass (spatial @self space)) ?glass): ?spot))
         (effects (maintain-proposal {@self put ?glass ?spot}))))
-    ; Hand free, the session not done and the hour since the last drink gone: fetch a full
-    ; glass off the bar, the drink he is drawn to most likely.
+    ; No glass in hand and a hand free, the session not done and the hour since the last drink
+    ; gone: fetch a full glass off the bar, the drink he is drawn to most likely - presented, one
+    ; he can stand by, since a presented get fails a glass with no stance within reach.
     (sequence
+      (lod unpresented)
       (when (unsubstantial (held-glass @self)))
+      (when (is-object (free-hand)))
       (when (< (session-drink-count ?go-drink) (session-drinks)))
       (when (>= (minutes-since-session-drink ?go-drink) (drink-interval-minutes)))
       (stage
@@ -55,6 +58,22 @@
                                         (claimable ?glass)
                                         -{@self get ?glass /fail /caused_by ?go-drink}
                                         (substantial (glass-drink ?glass))
+                                        (select (score (drink-appeal (kind (glass-drink ?glass))))
+                                                (policy roulette)))
+        (effects (maintain-proposal {@self get ?glass}))))
+    (sequence
+      (lod presented)
+      (when (unsubstantial (held-glass @self)))
+      (when (is-object (free-hand)))
+      (when (< (session-drink-count ?go-drink) (session-drinks)))
+      (when (>= (minutes-since-session-drink ?go-drink) (drink-interval-minutes)))
+      (stage
+        (role ?glass [k drinking-glass] (spatial ?glass space (spatial @self space))
+                                        (unsubstantial (spatial ?glass gripped-by))
+                                        (claimable ?glass)
+                                        -{@self get ?glass /fail /caused_by ?go-drink}
+                                        (substantial (glass-drink ?glass))
+                                        (stand-spot-in-reach-exists ?glass)
                                         (select (score (drink-appeal (kind (glass-drink ?glass))))
                                                 (policy roulette)))
         (effects (maintain-proposal {@self get ?glass}))))

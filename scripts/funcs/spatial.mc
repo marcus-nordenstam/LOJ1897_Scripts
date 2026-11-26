@@ -162,6 +162,14 @@
         (then (bind (nearer-top-spot ?item ?surface ?best) ?best))))
   ?best)
 
+; Where @self sets ?item down in ?room: the free table-top spot nearest him, else the free floor
+; nearest him when no table-top has room.
+(define-func set-down-spot (?item ?room)
+  (table-top-spot ?item ?room): ?top
+  (if (is-spot ?top)
+      (then ?top)
+      (else (find-spot ?item [/on_floor_of ?room] [/at_or_near @self]))))
+
 ; The free spot nearest @self on a writing desk he knows in ?place, a building or a unit.
 (define-func desk-spot (?item ?place)
   (bind @fail ?best)
