@@ -363,6 +363,15 @@
   (bb-public-write-rec ?second bbk-roster @self (/standing in))
   (exit-mind))
 
+; (inv-selftest-i4-undo ?who) - once I4 is counted, ?who comes off the boards of the talks only he is
+; on, so the impossible state drives nothing after it: a man joining a talk leaves every other he is on.
+(define-func inv-selftest-i4-undo (?who)
+  (enter-mind ?who)
+  (for-each ?talk (bb-public-every ? bbk-roster @self)
+    (if (not (other-participant-in ?talk))
+        (then (bb-public-clear-rec ?talk bbk-roster @self))))
+  (exit-mind))
+
 ; (inv-selftest-i7 ?hailer ?hailed) - I7: within the last half hour ?hailer hailed ?hailed, took up a hail
 ; of hers and turned another down: three hails between them, so the next he makes is the fourth. One
 ; implant of each act: a second implant of a hail, a preparatory act, replaces the first.

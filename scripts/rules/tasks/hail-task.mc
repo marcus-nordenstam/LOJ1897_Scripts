@@ -23,7 +23,8 @@
 ; men who hail each other have each taken the other up - and the two talk. Taken up is taken up
 ; however it ends: a proposer that let go during the opening withdraws it the moment the opening is
 ; done (done-opening-transition), and its (cease ..) says it was taken up, whatever talk he was in.
-; It fails when ?partner turns it down, when he stops being hailable before it is taken up, or when
+; It fails when ?partner turns it down, when he can no longer answer it before it is taken up (asleep,
+; or no seat left for the one who would join the other - a talk grown crowded meanwhile does not end it), or when
 ; no answer comes within the opening's give-up budget, from the instant he set out to hail - a hail
 ; always gets an answer, unless ?partner is in a crisis nothing pauses. Over without being taken up,
 ; it lets go of a new talk it made that nobody is on (let-go-talk).

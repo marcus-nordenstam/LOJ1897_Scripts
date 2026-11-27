@@ -19,7 +19,9 @@
 ; The hail is the record of him on the board of the talk he was hailed in (bbk-hail,
 ; boards/talk.mc), at both levels of detail: he is cast on that talk and on the man its record names
 ; as his hailer, and answers while it says hailed. A man he is hailing himself he does not answer:
-; each of two men who hail each other has taken the other up (tasks/hail-task.mc).
+; each of two men who hail each other has taken the other up (tasks/hail-task.mc). A man he only
+; wants to hail - his hail of him proposed, kept from starting while the other's hail stands - he
+; takes up whatever else he has going: his call is taken.
 ; ----------------------------------------------------------------------------
 
 (include "../../macros/tunables.mc")
@@ -76,6 +78,11 @@
           (belief {@self take-up ?speaker}
             (declare-utility unbeatable)
             (effects (maintain-proposal {@self take-up ?speaker}))))
+        ; A hail from the man he wants to hail himself is his own call taken: he takes him up.
+        (try
+          (when (proposed {@self hail ?speaker}))
+          (declare-utility unbeatable)
+          (effects (maintain-proposal {@self take-up ?speaker})))
         (try
           (when (or (holds-part @self (talk-of @self)) (substantial (busy-with))))
           (bind (busy-reason) ?reason)

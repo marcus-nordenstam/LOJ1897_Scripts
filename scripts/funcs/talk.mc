@@ -530,9 +530,9 @@
   (and (hail-taken @self ?partner) (in-talk ?partner (hail-talk @self ?partner))))
 
 ; (hail-stands-for ?partner) - @self's hail of ?partner may still be answered: taken up already, or
-; ?partner still hailable.
+; still answerable. A talk of his that grows crowded while the hail stands does not end it.
 (define-func hail-stands-for (?partner)
-  (or (hail-accepted ?partner) (hailable ?partner)))
+  (or (hail-accepted ?partner) (hail-answerable ?partner)))
 
 ; (hail-turned-down ?partner) - ?partner turned down @self's hail of him.
 (define-func hail-turned-down (?partner)
@@ -658,20 +658,25 @@
   (bind (talk-of @self) ?talk)
   (or (unsubstantial ?talk) (seat-for ?talk ?partner)))
 
-; (hailable ?partner) - @self may hail ?partner, THE gate on every hail: he is not in a talk with
-; him already, ?partner is awake to hear it, his last word to @self did not turn him down - that man
-; seeks @self out himself - he is in no talk, or in @self's, or in one neither crowded nor full, and
-; @self is in none without a seat for him, since
-; ?partner taking him up would join it.
-(define-func hailable (?partner)
+; (hail-answerable ?partner) - a hail of @self's could be answered by ?partner: he is not in a talk
+; with him already, ?partner is awake to hear it, his talk, if @self is not in it, has a seat for
+; @self, and @self is in none without a seat for him, since ?partner taking him up would join it.
+(define-func hail-answerable (?partner)
   (bind (talk-of ?partner) ?theirs)
   (and (not (conversing-with ?partner))
        (unsubstantial (any {?partner awareness [k asleep]}))
        (unsubstantial (any {?partner awareness [k unconscious]}))
-       (not (turned-down-by ?partner))
-       (or (unsubstantial ?theirs) (in-talk @self ?theirs)
-           (and (not (talk-crowded ?theirs)) (seat-for ?theirs @self)))
+       (or (unsubstantial ?theirs) (in-talk @self ?theirs) (seat-for ?theirs @self))
        (room-with ?partner)))
+
+; (hailable ?partner) - @self may hail ?partner, THE gate on every hail: the hail could be answered,
+; his last word to @self did not turn him down - that man seeks @self out himself - and he is in no
+; talk, or in @self's, or in one not crowded.
+(define-func hailable (?partner)
+  (bind (talk-of ?partner) ?theirs)
+  (and (hail-answerable ?partner)
+       (not (turned-down-by ?partner))
+       (or (unsubstantial ?theirs) (in-talk @self ?theirs) (not (talk-crowded ?theirs)))))
 
 ; (talk-between ?partner) - the talk @self and ?partner would talk in: ?partner's when he is
 ; in one with room, else @self's own with room, else @nothing - a new one. It is what every act of
