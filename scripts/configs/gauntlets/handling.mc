@@ -17,6 +17,8 @@
 ;                 the give, then leaves for his shift mid-give; his signal gone, that give fails (the
 ;                 debt still owed, a later one may pay it).
 ;   clean-give  - before pub C: the same debt, the payee at hand and free. The coins change hands.
+;   laden-give  - before pub C: the same debt, the payee a book in each hand. He sets one down to
+;                 take the coins.
 ; ----------------------------------------------------------------------------
 
 (include "movement.mc")
@@ -76,8 +78,9 @@
   (pile-add (attr ?payer carrying-cash-pile) (* 2 (blackmail_coins)))
   (enter-mind ?payer)
   (observe ?payee): ?creditor
-  (bind (+ (time seconds) (seconds 7 d)) ?deadline)
-  (begin-belief {?creditor threaten @self (consequence (none {@self pay ?creditor /ever}) {?creditor expose @self} ?deadline)})
+  (bind (time seconds) ?told)
+  (bind (+ ?told (seconds (threat_grace_days) d)) ?deadline)
+  (begin-belief {?creditor threaten @self (consequence -{@self pay ?creditor /during ?told ?deadline} {?creditor expose @self} ?deadline)})
   (exit-mind))
 
 ; ?man works at ?premises, known by its address, from 8:05 each day: he sets out at 6:05, minutes
@@ -151,6 +154,17 @@
   (cast payee ?payee)
   (handling-stand-by ?payee ?payer ?street-c)
 
+  (movement-nth-home ?town-c 3): ?laden-payer-home
+  (make-human ?laden-payer-home [k lower] [k male]): ?laden-payer
+  (cast laden-payer ?laden-payer)
+  (movement-stand-before-door ?laden-payer ?pub-c ?street-c)
+  (movement-nth-home ?town-c 4): ?laden-payee-home
+  (make-human ?laden-payee-home [k lower] [k male]): ?laden-payee
+  (cast laden-payee ?laden-payee)
+  (handling-stand-by ?laden-payee ?laden-payer ?street-c)
+  (handling-hand-book ?laden-payee (spatial ?laden-payee right-hand /env))
+  (handling-hand-book ?laden-payee (spatial ?laden-payee left-hand /env))
+
   (movement-nth-home ?town-a 5): ?debtor-home
   (make-human ?debtor-home [k lower] [k male]): ?debtor
   (cast debtor ?debtor)
@@ -174,6 +188,7 @@
   (exit-mind)
   (movement-stand-before-door ?hailer ?pub-a ?street-a)
   (handling-owe ?payer ?payee)
+  (handling-owe ?laden-payer ?laden-payee)
   (handling-owe ?debtor ?creditor)
   (movement-teach ?creditor ?debtor)
   (handling-stand-in ?creditor (head (spatial ?creditor-home rooms /env))))
@@ -202,6 +217,12 @@
   (expect (> (acts ?payer give succ) 0) "clean-give: the give never succeeded")
   (expect (> (acts ?payee receive succ) 0) "clean-give: the receive never succeeded")
   (expect (> (attr (attr ?payee carrying-cash-pile) count) 0) "clean-give: the payee carries no coins")
+
+  (cast laden-payee): ?laden-payee
+  (expect (> (acts ?laden-payee put succ) 0) "laden-give: never set a book down")
+  (expect (> (acts ?laden-payee receive succ) 0) "laden-give: the receive never succeeded")
+  (expect (= (acts ?laden-payee take fail) 0) "laden-give: tried to take the coins with both hands full")
+  (expect (> (attr (attr ?laden-payee carrying-cash-pile) count) 0) "laden-give: the payee carries no coins")
 
   (cast debtor): ?debtor
   (cast creditor): ?creditor

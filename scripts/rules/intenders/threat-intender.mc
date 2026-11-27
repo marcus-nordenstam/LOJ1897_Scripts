@@ -23,6 +23,6 @@
 ; to wed him, caused by the threat.
 (intender comply-with-threat-wed
   (role ?father {?father isa [k human], condition [k alive]}
-                {?father threaten @self (consequence (none {@self wed ?groom /ever}) ?outcome ?deadline)}:?threat
+                {?father threaten @self (consequence -{@self wed ?groom /during ?told ?deadline} ?outcome ?deadline)}:?threat
     (declare-utility obligation)
     (effects (maintain-intent {@self intent {@self wed ?groom}} /caused_by ?threat))))

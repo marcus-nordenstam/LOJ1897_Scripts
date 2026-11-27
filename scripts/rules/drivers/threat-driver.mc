@@ -8,8 +8,8 @@
 
 (driver answer-threat-pay-driver
   (role ?coercer {?coercer isa [k human], condition [k alive]}
-                 {?coercer threaten @self (consequence (none {@self pay ?coercer /ever}) ?outcome ?deadline)}:?threat
+                 {?coercer threaten @self (consequence -{@self pay ?coercer /during ?told ?deadline} ?outcome ?deadline)}:?threat
                  -{@self pay ?coercer ? /succ /caused_by ?threat}
     (declare-utility want)
-    (effects (maintain-proposal {@self pay ?coercer (blackmail_coins)}
+    (effects (maintain-proposal {@self pay ?coercer (blackmail_coins)} /caused_by ?threat
                [/feasible (>= (carrying-cash-pile-count @self) (blackmail_coins))]))))
