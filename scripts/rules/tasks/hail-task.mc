@@ -2,7 +2,7 @@
 ; hail ?partner - @self hails ?partner into a talk, from where ?partner would hear and see him say
 ; it (at-earshot-in-sight: he walks there before the hail begins), while ?partner stays put. It is
 ; the same hail at both levels of detail (funcs/talk.mc). It is made IN a talk, the one its opening
-; goes into (line-talk): ?partner's when he is in one, where @self waits for its turn like anyone;
+; goes into (what-talk-has-line): ?partner's when he is in one, where @self waits for its turn like anyone;
 ; else @self's own; else a new one the opening makes, on whose board neither goes. The opening said
 ; to its end IS the hail: that talk's record of ?partner says he is hailed, by @self (bbk-hail,
 ; boards/talk.mc), and the hail keeps that talk. ?partner answers it on

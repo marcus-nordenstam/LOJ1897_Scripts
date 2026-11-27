@@ -194,11 +194,11 @@
             (then (bind (logged-in (hail-talk ?speaker ?audience) ?line) ?found)))))
   ?found)
 
-; (line-talk ?audience ?replied) - the talk a line @self says to ?audience goes into: the one the line
+; (what-talk-has-line ?audience ?replied) - the talk a line @self says to ?audience goes into: the one the line
 ; ?replied it replies to was said in; else ?audience itself when it is a talk; else the one
 ; ?audience's hail of @self stands in; else the one the two would talk in (talk-between); else
 ; @nothing - a broadcast, or a line to a man in no talk.
-(define-func line-talk (?audience ?replied)
+(define-func what-talk-has-line (?audience ?replied)
   (bind @nothing ?talk)
   (if (is-belief ?replied)
       (then (bind (said-in ?replied) ?talk)))
@@ -211,14 +211,14 @@
   ?talk)
 
 ; (record-line ?SAY ?audience) - the line ?SAY @self said to ?audience, logged in the talk it went
-; into (line-talk); that talk, or @nothing when it went into none. An opening said to a man is a
+; into (what-talk-has-line); that talk, or @nothing when it went into none. An opening said to a man is a
 ; hail whoever says it, made in a new talk when it goes into none: the talk's record of that man
 ; says he is hailed, by @self (bbk-hail, boards/talk.mc).
 (define-func record-line (?SAY ?audience)
   (bind (and (is-object ?audience) (is-a ?audience [k human])
              (matches ?SAY.target (formulaic ? opening-phrase ?..)))
         ?opening)
-  (bind (line-talk ?audience (replied-line ?SAY)) ?talk)
+  (bind (what-talk-has-line ?audience (replied-line ?SAY)) ?talk)
   (if (and ?opening (unsubstantial ?talk))
       (then (bind (open-talk) ?talk)))
   (if (substantial ?talk)
@@ -310,7 +310,7 @@
 ; to nobody in particular, takes none. A reply takes its turn like any line and goes first of those waiting (line-rank), so
 ; it is said once the line it replies to is over; of the others the man longest since he last
 ; spoke goes first. A man spoken to in his talk stays where he is (heed-speaker). The turn a line
-; takes is that of the talk it goes into (line-talk).
+; takes is that of the talk it goes into (what-talk-has-line).
 
 ; A REPLY SAYS WHAT IT REPLIES TO, ON ITSELF: the rule that wants a reply said puts the line it
 ; replies to on the message as its reply-to rider (as-reply-to), and the line carries it wherever it
@@ -351,7 +351,7 @@
 ; takes, or it takes none - a broadcast, or a hail's opening to a man no talk reaches, the one line
 ; such a man is said (drivers/say-driver.mc).
 (define-func my-turn (?audience)
-  (bind (line-talk ?audience @nothing) ?board)
+  (bind (what-talk-has-line ?audience @nothing) ?board)
   (cond (case (unsubstantial ?board) @true)
         (else (holds-turn ?board))))
 
@@ -361,7 +361,7 @@
   (bind @false ?waits)
   (for-each ?intent (every {@self intent {@self SAY ? ?}})
     (bind ?intent.target ?act)
-    (if (and (eq (line-talk ?act.auxiliary @nothing) ?board) (line-has-talk ?intent ?act.auxiliary))
+    (if (and (eq (what-talk-has-line ?act.auxiliary @nothing) ?board) (line-has-talk ?intent ?act.auxiliary))
         (then (bind @true ?waits) (break))))
   ?waits)
 

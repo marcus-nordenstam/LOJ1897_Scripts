@@ -63,7 +63,7 @@
       (effects (maintain-proposal {@self go-to ?far earshot} /preparatory)))
     (try
       (lod presented)
-      (bind (line-talk ?audience @nothing) ?board)
+      (bind (what-talk-has-line ?audience @nothing) ?board)
       (when (and (line-has-talk ?intent ?audience) (substantial ?board) (not (holds-turn ?board))))
       (effects (turn-request ?board (line-rank ?msg ?audience))))
     (try
