@@ -28,7 +28,7 @@
                 (latch-eval (chance (* (k-grievance-rate)
                                        (* 0.5 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-proposal {@self report-crime ?target /caused_by ?pressure})))))
+      (effects (maintain-proposal {@self report-crime ?target} /caused_by ?pressure)))))
 
 (driver report-for-relief-driver
   (cooldown 1 m try-once)
@@ -42,7 +42,7 @@
                 (latch-eval (chance (* (k-grievance-rate)
                                        (* 0.3 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-proposal {@self report-crime ?target /caused_by ?pressure})))))
+      (effects (maintain-proposal {@self report-crime ?target} /caused_by ?pressure)))))
 
 ; ---- confess-letter --------------------------------------------------------
 ; Put it in writing. Confessing because the secret is about to break and confessing
@@ -59,7 +59,7 @@
                 (latch-eval (chance (* (k-grievance-rate)
                                        (* 0.2 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-proposal {@self confess-letter ?target /caused_by ?pressure})))))
+      (effects (maintain-proposal {@self confess-letter ?target} /caused_by ?pressure)))))
 
 (driver confess-remorse-driver
   (cooldown 1 m try-once)
@@ -73,4 +73,4 @@
                 (latch-eval (chance (* (k-grievance-rate)
                                        (* 0.5 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-proposal {@self confess-letter ?target /caused_by ?pressure})))))
+      (effects (maintain-proposal {@self confess-letter ?target} /caused_by ?pressure)))))

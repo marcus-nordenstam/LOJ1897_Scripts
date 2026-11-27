@@ -38,4 +38,4 @@
       (declare-utility survival always-pick)
   
       (effects
-        (maintain-proposal {@self fight ?foe /caused_by ?violent-to})))))
+        (maintain-proposal {@self fight ?foe} /caused_by ?violent-to)))))
