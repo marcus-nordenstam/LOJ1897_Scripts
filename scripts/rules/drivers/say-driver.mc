@@ -16,9 +16,10 @@
 ;   every participant of a talk he tells would hear him: he closes on one out of earshot;
 ;   presented, he holds the turn that talk gives: he asks for it and waits until it is handed to
 ;     him, a reply first of those waiting (line-rank).
-; With all of it in hand he says the line, in the register he takes toward ?audience (voice-line,
-; funcs/voice.mc). EVERY LINE TO A MAN OR A TALK TAKES A TURN, whatever it is; only a broadcast (an
-; absent ?audience) and a hail's opening to a man no talk reaches take none (my-turn).
+; With all of it in hand he says the line as what he holds at stake lets him say it, its cost riding
+; the SAY (formulate-utterance, funcs/utterance.mc), in the register he takes toward ?audience
+; (voice-line, funcs/voice.mc). EVERY LINE TO A MAN OR A TALK TAKES A TURN, whatever it is; only a
+; broadcast (an absent ?audience) and a hail's opening to a man no talk reaches take none (my-turn).
 ; Unpresented there are no turns, but the line still needs its talk: one line stands on a speaker
 ; and his listener at a time (sync).
 ; The SAY said ends the intent; what follows from the line being said is the SAY's own, as it
@@ -36,14 +37,16 @@
     (try
       (lod presented)
       (when (and (line-has-talk ?intent ?audience) (in-sight-and-earshot ?audience ?msg) (my-turn ?audience)))
-      (bind (voice-line ?msg ?audience) ?line)
-      (effects (maintain-proposal {@self SAY ?line ?audience})))
+      (bind (formulate-utterance ?msg ?audience) ?vetted)
+      (bind (voice-line (vetted-line ?vetted) ?audience) ?line)
+      (effects (maintain-proposal {@self SAY ?line ?audience} [/cost (vetted-cost ?vetted)])))
     (try
       (lod unpresented)
       (sync talk @self ?audience)
       (when (and (line-has-talk ?intent ?audience) (in-sight-and-earshot ?audience ?msg)))
-      (bind (voice-line ?msg ?audience) ?line)
-      (effects (maintain-proposal {@self SAY ?line ?audience})))
+      (bind (formulate-utterance ?msg ?audience) ?vetted)
+      (bind (voice-line (vetted-line ?vetted) ?audience) ?line)
+      (effects (maintain-proposal {@self SAY ?line ?audience} [/cost (vetted-cost ?vetted)])))
     (try
       (lod presented)
       (when (and (is-a ?audience [k human])
