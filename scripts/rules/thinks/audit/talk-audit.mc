@@ -54,9 +54,8 @@
       (expect @false "talk: tidings told again to one already told them"))))
 
 ; A hail is always answered, taken up or turned down (drivers/answer-hail-driver.mc): one he could
-; answer that has stood this long with neither begun is a hail ignored.
-(define-macro unanswered-hail-minutes () 10)
-
+; answer that has stood half the time a hail waits for its answer, with neither begun, is a hail
+; ignored, and would lapse while he was free to answer it.
 (audit audit-unanswered-hail
   (role ?talk (bb-public-every ?talk bbk-hail @self)
     (role ?speaker (bb-public-read-rec ?talk bbk-hail @self hailer)
@@ -64,7 +63,8 @@
                  (may-answer ?speaker)
                  (not (taking-up ?speaker))
                  (not (turning-down ?speaker))
-                 (> (elapsed /minutes (bb-public-read-rec ?talk bbk-hail @self line)) (unanswered-hail-minutes))))
+                 (> (elapsed /minutes /float (bb-public-read-rec ?talk bbk-hail @self line))
+                    (/ /float (k-hail-answer-minutes) 2))))
       (effects
         (bind (proposed {@self take-up ?speaker}) ?take-up-proposed)
         (bind (outbids {@self take-up ?speaker}) ?outbid-by)
