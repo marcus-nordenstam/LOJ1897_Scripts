@@ -19,14 +19,14 @@
 ; listening - or, said in no talk or to nobody, everyone within its earshot. It is logged in the talk
 ; it went into (log-said), which writes the hail record when it is an opening. And a man with a
 ; mind notes the line in his own record of that talk (record-said) and whom it has told what
-; (mark-told).
+; (set-told).
 (define-func line-said (?xsay ?SAY ?audience)
   (deliver-line ?xsay (voice-sound ?SAY.target) (line-hearers ?audience))
   (bind (log-said ?SAY ?audience) ?talk)
   (if (is-npc)
       (then
         (record-said ?SAY.target ?talk)
-        (mark-told ?SAY ?audience))))
+        (set-told ?SAY ?audience))))
 
 ; ----------------------------------------------------------------------------
 ; adopt-heard-msg - the LISTENER half of a speech act, as content.
@@ -55,7 +55,7 @@
       ; HOW this mind came to know it: the utterance, not its own eyes.
       ; Interrogation and the re-tell cascade both read that link.
       (add-source ?fact ?SAY)
-      (mark-heard ?fact ?SAY)
+      (set-heard ?fact ?SAY)
       (bind ?fact.subject ?subj)
       ; PEOPLE only. A heard fact can subject a BUILDING - the enclosure deixis
       ; carries household facts about the home - and an acquaintance tie to a

@@ -860,48 +860,48 @@
 ; does, (knows /not ..) whether he is taken NOT to know it, (knows .. /why) the line. A line marks
 ; every fact it carries, for its speaker and for everyone who heard it.
 
-; (mark-fact-told ?fact ?hearer ?SAY) - ?hearer, a person other than @self, knows ?fact by the line ?SAY.
-(define-func mark-fact-told (?fact ?hearer ?SAY)
+; (set-fact-told ?fact ?hearer ?SAY) - ?hearer, a person other than @self, knows ?fact by the line ?SAY.
+(define-func set-fact-told (?fact ?hearer ?SAY)
   (if (and (is-object ?hearer) (is-a ?hearer [k human]) (neq ?hearer @self))
       (then (set-knows ?hearer ?fact ?SAY))))
 
-; (mark-fact-heard-by ?fact ?audience ?SAY) - everyone the line ?SAY reached knows ?fact: the man it
+; (set-fact-heard-by ?fact ?audience ?SAY) - everyone the line ?SAY reached knows ?fact: the man it
 ; was said to, the participants of the talk it was said to, and for a line said to nobody everyone @self
 ; holds to be within earshot of it.
-(define-func mark-fact-heard-by (?fact ?audience ?SAY)
+(define-func set-fact-heard-by (?fact ?audience ?SAY)
   (cond (case (unsubstantial ?audience)
               (for-each ?person (spatial (spatial @self space) contents [k human])
                 (if (in-earshot ?person [k speech])
-                    (then (mark-fact-told ?fact ?person ?SAY)))))
+                    (then (set-fact-told ?fact ?person ?SAY)))))
         (case (is-a ?audience [k talk])
               (for-each ?participant (talk-participants ?audience)
-                (mark-fact-told ?fact ?participant ?SAY)))
-        (else (mark-fact-told ?fact ?audience ?SAY))))
+                (set-fact-told ?fact ?participant ?SAY)))
+        (else (set-fact-told ?fact ?audience ?SAY))))
 
-; (mark-item-told ?item ?audience ?SAY) - ?item, a belief or a clause the line ?SAY carried, is known
+; (set-item-told ?item ?audience ?SAY) - ?item, a belief or a clause the line ?SAY carried, is known
 ; by everyone it reached; anything else it carried marks nothing.
-(define-func mark-item-told (?item ?audience ?SAY)
+(define-func set-item-told (?item ?audience ?SAY)
   (if (or (is-belief ?item) (is-clause ?item))
-      (then (mark-fact-heard-by (clausify ?item /strip-interval) ?audience ?SAY))))
+      (then (set-fact-heard-by (clausify ?item /strip-interval) ?audience ?SAY))))
 
-; (mark-told ?SAY ?audience) - the line ?SAY @self said to ?audience told everyone it reached every
+; (set-told ?SAY ?audience) - the line ?SAY @self said to ?audience told everyone it reached every
 ; fact it carries, each one of a bundle of them apart. A question and an "I don't know" carry none.
-(define-func mark-told (?SAY ?audience)
+(define-func set-told (?SAY ?audience)
   (bind ?SAY.target ?msg)
   (if (and (matches ?msg (msg ?..)) (not (matches ?msg (msg ? @unknown))))
       (then
         (for-each ?sentence (msg-sentences ?msg)
           (if (is-list ?sentence)
-              (then (for-each ?item ?sentence (mark-item-told ?item ?audience ?SAY)))
-              (else (mark-item-told ?sentence ?audience ?SAY)))))))
+              (then (for-each ?item ?sentence (set-item-told ?item ?audience ?SAY)))
+              (else (set-item-told ?sentence ?audience ?SAY)))))))
 
-; (mark-heard ?fact ?SAY) - the fact ?fact @self took from the line ?SAY he heard: its speaker knows
+; (set-heard ?fact ?SAY) - the fact ?fact @self took from the line ?SAY he heard: its speaker knows
 ; it, and so does everyone else the line was said to.
-(define-func mark-heard (?fact ?SAY)
+(define-func set-heard (?fact ?SAY)
   (bind (clausify ?fact /strip-interval) ?clause)
-  (mark-fact-told ?clause ?SAY.subject ?SAY)
+  (set-fact-told ?clause ?SAY.subject ?SAY)
   (if (substantial ?SAY.auxiliary)
-      (then (mark-fact-heard-by ?clause ?SAY.auxiliary ?SAY))))
+      (then (set-fact-heard-by ?clause ?SAY.auxiliary ?SAY))))
 
 ; (what-teller ?belief) - the man whose line first told @self ?belief, or @nothing when no line did.
 (define-func what-teller (?belief)
