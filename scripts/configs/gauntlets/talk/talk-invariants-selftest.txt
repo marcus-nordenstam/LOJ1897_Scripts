@@ -12,7 +12,6 @@ eval as world (bind (inv-hailing-now (cast cross-a) (cast cross-b)) ?hailer) (in
 clear-watches
 watch as world (substantial (inv-hailer-of (cast crowd-cook)))
 run
-eval as world (inv-selftest-i8 (inv-hailer-of (cast crowd-cook)) (cast crowd-cook))
 eval as world (inv-selftest-i10 (inv-hailer-of (cast crowd-cook)) (cast crowd-cook))
 clear-watches
 watch as world (or (inv-speaking-in-talk (cast third-woman)) (inv-speaking-in-talk (cast third-asker)))

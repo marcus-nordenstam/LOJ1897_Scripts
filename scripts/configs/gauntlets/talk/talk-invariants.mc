@@ -374,24 +374,6 @@
   (debug-implant-act {@self turn-down ?partner (formulaic [] refusal busy)} (inv-ago 600) /succ)
   (exit-mind))
 
-; (inv-selftest-i8 ?hailer ?hailed) - I8: as ?hailer's hail of ?hailed begins, ?hailed and three of the
-; household hold their parts in the talk it is made in.
-(define-func inv-selftest-i8 (?hailer ?hailed)
-  (enter-mind ?hailer)
-  (bind (debug-to-mind ?hailed) ?partner)
-  (check (substantial (any {@self hail ?partner})))
-  (bind (talk-of ?partner) ?talk)
-  (if (unsubstantial ?talk) (then (bind (open-talk) ?talk)))
-  (bb-public-write-rec ?talk bbk-roster ?partner (/standing in))
-  (bind 0 ?seated)
-  (for-each ?home (every {? home ?})
-    (bind ?home.subject ?housemate)
-    (if (and (< ?seated 3) (neq ?housemate @self) (neq ?housemate ?partner))
-        (then
-          (bb-public-write-rec ?talk bbk-roster ?housemate (/standing in))
-          (bind (+ ?seated 1) ?seated))))
-  (exit-mind))
-
 ; (inv-selftest-i10 ?hailer ?hailed) - I10: ?hailed took leave of ?hailer, in a talk the two were in,
 ; five seconds before ?hailer's hail of him began.
 (define-func inv-selftest-i10 (?hailer ?hailed)

@@ -19,7 +19,7 @@ if ($code -ne 0) {
 }
 $text = Get-Content $out -Raw
 $audits = @("audit-no-hail-within-talk", "audit-only-hail-then-take-up", "audit-one-talk-each",
-            "audit-no-ping-pong", "audit-no-hail-into-crowd", "audit-no-rehail-after-leave")
+            "audit-no-ping-pong", "audit-no-rehail-after-leave")
 $worst = 0
 foreach ($audit in $audits) {
     $count = ([regex]::Matches($text, "expectation failed in $audit")).Count
@@ -30,5 +30,5 @@ $proven = ([regex]::Matches($text, "talk-invariants selftest PROVEN")).Count
 foreach ($m in [regex]::Matches($text, "talk-invariants selftest FAILED: [^\r\n]*")) { Write-Host "FAILED  $($m.Value)"; $worst = 1 }
 Write-Host "proven  $proven law and gate checks"
 if ($proven -ne 5) { Write-Host "FAILED  expected 5 law and gate checks proven, got $proven"; $worst = 1 }
-Write-Host "unproven by implant: audit-no-say-outside-talk (I2, counted at the line's onset) and audit-one-verbal-act (I5) - a running act cannot be implanted"
+Write-Host "unproven by implant: audit-no-say-outside-talk (I2, counted at the line's onset), audit-one-verbal-act (I5) and audit-no-hail-into-crowd (I8, counted in the second a hail begins) - a running act cannot be implanted"
 exit $worst

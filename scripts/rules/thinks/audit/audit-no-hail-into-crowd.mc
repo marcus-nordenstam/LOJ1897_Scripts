@@ -1,8 +1,8 @@
 ; talk-invariant I8 - a man in a crowded talk, four or more holding their part in it, is not hailed from
-; outside it. Counted as the hail begins: a talk that grows while the hail stands is not its fault.
+; outside it. Judged in the second the hail begins, as hailable judged it: a talk that grows while the
+; hail stands is not its fault.
 
 (define-macro k-crowded-talk () 4)
-(define-macro k-hail-onset-seconds () 5)
 
 ; (parts-in ?talk) - how many hold their part in ?talk.
 (define-func parts-in (?talk)
@@ -16,7 +16,7 @@
     (bind (talk-of ?partner) ?theirs)
     (when (and (substantial ?theirs)
                (not (holds-part @self ?theirs))
-               (<= (elapsed /seconds ?hail) (k-hail-onset-seconds))
+               (= (elapsed /seconds ?hail) 0)
                (>= (parts-in ?theirs) (k-crowded-talk))))
     (effects
       (bind (parts-in ?theirs) ?parts)
