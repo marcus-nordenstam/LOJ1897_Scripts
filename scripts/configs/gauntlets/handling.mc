@@ -73,15 +73,30 @@
             (if (not (is-spot ?spot)) (then (break)))
             (create-entity [k almanac] ?spot))))))
 
-; ?payer owes ?payee money: ?payee has threatened him, and he carries the coins to pay.
+; The days a debt's threat gives from bring-up: it outlasts the run, so none falls due inside it.
+(define-macro k-handling-debt-days () 60)
+
+; ?payer owes ?payee money: ?payee has threatened him, both hold the threat, and he carries the
+; coins to pay.
 (define-func handling-owe (?payer ?payee)
   (pile-add (attr ?payer carrying-cash-pile) (* 2 (blackmail_coins)))
+  (bind (time seconds) ?told)
+  (bind (+ ?told (seconds (k-handling-debt-days) d)) ?deadline)
   (enter-mind ?payer)
   (observe ?payee): ?creditor
-  (bind (time seconds) ?told)
-  (bind (+ ?told (seconds (threat_grace_days) d)) ?deadline)
-  (begin-belief {?creditor threaten @self (consequence -{@self pay ?creditor /during ?told ?deadline} {?creditor expose @self} ?deadline)})
+  (begin-belief {?creditor threaten @self (consequence -{@self pay ?creditor /succ /during ?told ?deadline} {?creditor expose @self} ?deadline)})
+  (exit-mind)
+  (enter-mind ?payee)
+  (observe ?payer): ?debtor
+  (begin-belief {@self threaten ?debtor (consequence -{?debtor pay @self /succ /during ?told ?deadline} {@self expose ?debtor} ?deadline)})
   (exit-mind))
+
+; Whether ?man still holds a threat over anyone.
+(define-func handling-threatens (?man)
+  (enter-mind ?man)
+  (substantial (any {@self threaten ? ?})): ?threatens
+  (exit-mind)
+  ?threatens)
 
 ; ?man works at ?premises, known by its address, from 8:05 each day: he sets out at 6:05, minutes
 ; after the day begins.
@@ -217,18 +232,21 @@
   (expect (> (acts ?payer give succ) 0) "clean-give: the give never succeeded")
   (expect (> (acts ?payee receive succ) 0) "clean-give: the receive never succeeded")
   (expect (> (attr (attr ?payee carrying-cash-pile) count) 0) "clean-give: the payee carries no coins")
+  (expect (not (handling-threatens ?payee)) "clean-give: the payee still holds the threat he was paid off")
 
   (cast laden-payee): ?laden-payee
   (expect (> (acts ?laden-payee put succ) 0) "laden-give: never set a book down")
   (expect (> (acts ?laden-payee receive succ) 0) "laden-give: the receive never succeeded")
   (expect (= (acts ?laden-payee take fail) 0) "laden-give: tried to take the coins with both hands full")
   (expect (> (attr (attr ?laden-payee carrying-cash-pile) count) 0) "laden-give: the payee carries no coins")
+  (expect (not (handling-threatens ?laden-payee)) "laden-give: the payee still holds the threat he was paid off")
 
   (cast debtor): ?debtor
   (cast creditor): ?creditor
   (expect (> (acts ?creditor RECEIVE started) 0) "walk-off: the creditor never answered the give")
   (expect (> (acts ?creditor receive interrupted) 0) "walk-off: the creditor never walked off mid-receive")
   (expect (> (acts ?debtor give fail) 0) "walk-off: the give did not fail when the creditor walked off")
+  (expect (or (> (acts ?debtor pay succ) 0) (handling-threatens ?creditor)) "walk-off: the creditor let his threat go unpaid")
 
   (if (real-clock)
       (then (expect (presented-lod ?outbid) "outbid: not presented under the real clock"))))

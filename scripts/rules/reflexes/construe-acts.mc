@@ -74,7 +74,7 @@
 ; labels carry NO static wrong-act tag; blame is earned here unless the blow
 ; traces to prior violence against its own actor.
 (reflex {?attacker (theme-labels violent-to) ?victim /ever}:?violent-to
-  (when (not (has-cause ?violent-to {? (theme-labels violent-to) ?attacker})))
+  (when (not (has-cause ?violent-to {? (theme-labels violent-to) ?attacker /ever})))
   (decl-of ?violent-to contradicts):?v
   (when (or (not (substantial ?v))
             -{?victim value ?}

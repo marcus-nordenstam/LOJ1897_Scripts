@@ -43,7 +43,7 @@
 
 ; threaten: a conditional the subject presses on the target, told to him and held by both -
 ; {?c threaten ?v (consequence <condition> <outcome> <deadline>)}: if the condition still holds
-; at the deadline (-{?v pay ?c /during <told> <deadline>}), the outcome follows ({?c expose
+; at the deadline (-{?v pay ?c /succ /during <told> <deadline>}), the outcome follows ({?c expose
 ; ?v}). The coercer holds it as his commitment, the victim as his dread.
 (.state threaten (.tar [k human] @object) (.aux ?) (.facets blackmailable) (.motivation) (.disclosure intimate+) (.talkable))
 

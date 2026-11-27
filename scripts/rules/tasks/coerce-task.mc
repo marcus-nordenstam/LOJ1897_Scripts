@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; coerce ?victim - press a threat on the victim: reach him and SAY it aloud, a conditional he
 ; adopts and anyone in earshot hears - pay me by the deadline or I expose you:
-; {@self threaten ?victim (consequence -{?victim pay @self /during <told> <deadline>}
+; {@self threaten ?victim (consequence -{?victim pay @self /succ /during <told> <deadline>}
 ; {@self expose ?victim} <deadline>)}. Said, @self holds the same threat as his commitment
 ; (intenders/threat-intender.mc carries it out, thinks/threat-think.mc lets it lapse). The told time rides the
 ; running task, so the threat he holds names the window he spoke. The deed is recorded by
@@ -35,7 +35,7 @@
         (maintain-intent
           {@self intent {@self SAY (msg /utterable []
                         {@self threaten ?victim
-                          (consequence -{?victim pay @self /during ?told ?deadline} {@self expose ?victim} ?deadline)})
+                          (consequence -{?victim pay @self /succ /during ?told ?deadline} {@self expose ?victim} ?deadline)})
                       ?victim}})))
     (try
       (belief {@self SAY (msg ? {@self threaten ?victim ?}) ?victim /succ /caused_by ?coerce}
@@ -43,7 +43,7 @@
           (bind (bb-read ?coerce told) ?told)
           (bind (+ ?told (seconds (threat_grace_days) d)) ?deadline)
           (begin-belief {@self threaten ?victim
-                          (consequence -{?victim pay @self /during ?told ?deadline} {@self expose ?victim} ?deadline)})
+                          (consequence -{?victim pay @self /succ /during ?told ?deadline} {@self expose ?victim} ?deadline)})
           (if (any {?victim lover|HAVE-SEX-WITH|threaten|hire-assassin|kill ? /ever})
               (then (record-crime @self ?victim blackmail coerce @u @u))
               (else (record-crime @self ?victim threaten_violence coerce @u @u)))
