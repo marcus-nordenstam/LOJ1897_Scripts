@@ -1,8 +1,8 @@
 ; ----------------------------------------------------------------------------
 ; denounce ?innocent ?victim - a letter to the police naming ?innocent as ?victim's
-; killer, signed with a made-up name. The alias is drawn once and kept on the task,
-; so every step writes the same letter; the hand is the writer's own, which WRITE
-; stamps on it whatever name it is signed with.
+; killer, signed with a made-up name. The alias is invented once (INVENT-ALIAS) and kept
+; on the task, so every step writes the same letter; the hand is the writer's own, which
+; WRITE stamps on it whatever name it is signed with.
 ; ----------------------------------------------------------------------------
 
 (task {@self denounce ?innocent ?victim}:?denounce
@@ -35,15 +35,17 @@
       (try
         (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr)
                                      (unsubstantial (attr ?ltr writing))
+          (when (not (bb-any ?denounce alias)))
+          (effects
+            (maintain-proposal {@self INVENT-ALIAS [k middle]}:?INVENT-ALIAS
+              [/postlude (bb-write ?denounce alias (bb-read ?INVENT-ALIAS alias))]))))
+      (try
+        (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr)
+                                     (unsubstantial (attr ?ltr writing))
           (role ?station [k police-station] {?station address ?station-address}
             (select (policy first-match))
+            (when (bb-any ?denounce alias))
             (effects
-              (if (not (bb-any ?denounce alias))
-                (then
-                  (bb-write ?denounce alias
-                    (sample-name (attr @self gender)
-                                 (table-sample-weighted nationality_dist value weight)
-                                 [k middle]))))
               (maintain-proposal
                 {@self write-doc ?ltr
                        (set-msg-rider
