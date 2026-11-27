@@ -82,10 +82,11 @@ _
 ; e.g. "the late John Smith" - utterable_msg emits this form when the
 ; speaker's name belief about the referent has been ended (death-
 ; propagation set its interval-end). Matches the listener's ended name
-; belief via /past on the constitutive clause. @o is the placeholder
-; for the object being identified (subject of the name belief).
+; belief via /past on the constitutive clause, and a listener who holds
+; none invents a human of that name. @o is the placeholder for the object
+; being identified (subject of the name belief).
 "the late $pname(PNAME)"
-( o { @o /past name $pname(PNAME) } )
+( o [k human ] { @o /past name $pname(PNAME) } )
 .
 
 ; e.g. "my mother"
@@ -243,7 +244,7 @@ _
 .
 
 "the late $pname(PNAME)"
-( o /known { @o /past name $pname(PNAME) } )
+( o /known [k human ] { @o /past name $pname(PNAME) } )
 .
 
 :Q_REL_NP

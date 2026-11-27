@@ -33,10 +33,10 @@
 ; masculine "el difunto" / "la difunta" split - emits "el difunto" by default
 ; since gender agreement isn't wired. Both parse.
 "el difunto $pname(PNAME)"
-( o { @o /past name $pname(PNAME) } )
+( o [k human ] { @o /past name $pname(PNAME) } )
 .
 "la difunta $pname(PNAME)"
-( o { @o /past name $pname(PNAME) } )
+( o [k human ] { @o /past name $pname(PNAME) } )
 .
 
 ; An un-named object known only by its kind
