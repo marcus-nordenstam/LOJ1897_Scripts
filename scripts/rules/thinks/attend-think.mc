@@ -19,3 +19,10 @@
                    {@self spouse ?betrothed}
     (effects
       (end-belief {@self fiancee ?betrothed}))))
+
+; Married to ?p, @self no longer holds ?p betrothed to @self: a betrothal still held of ?p would
+; remarry the two the moment the marriage ended (fiancee-reciprocate).
+(think betrothal-realized
+  (role ?p {?p fiancee @self}
+           {@self spouse ?p}
+    (effects (end-belief {?p fiancee @self}))))
