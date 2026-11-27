@@ -16,18 +16,18 @@
   (success-cond (unsubstantial (disclosure-for ?other)))
   (stable-or
     (try
-      (when (and (not (conversing-with ?other)) (hailable ?other)))
+      (when (and (not (in-same-talk @self ?other)) (hailable ?other)))
       (effects (maintain-proposal {@self hail ?other})))
     (try
       (lod presented)
       (belief ?aspect {@self (facet-labels self-disclosable) ?}:?aspect
                   (speech-worthy ?aspect ?other)
                   (select (policy first-match))
-        (when (conversing-with ?other))
+        (when (in-same-talk @self ?other))
         (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?aspect) ?other}}))))
     (try
       (lod unpresented)
       (belief-list ?aspects {@self (facet-labels self-disclosable) ?}:?aspect
                    (speech-worthy ?aspect ?other)
-        (when (conversing-with ?other))
+        (when (in-same-talk @self ?other))
         (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?aspects) ?other}}))))))

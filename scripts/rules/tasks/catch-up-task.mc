@@ -20,7 +20,7 @@
       (when (unsubstantial (news-for ?friend)))
       (effects (set-outcome ?catch-up /succ)))
     (try
-      (when (and (not (conversing-with ?friend)) (hailable ?friend)))
+      (when (and (not (in-same-talk @self ?friend)) (hailable ?friend)))
       (effects (maintain-proposal {@self hail ?friend})))
     ; One activation per piece of news, so a piece told, or no longer true, is a withdrawn tell.
     (try
@@ -28,19 +28,19 @@
       (belief ?news {@self news ?told}:?news
                   (speech-worthy ?told ?friend)
                   (select (policy first-match))
-        (when (conversing-with ?friend))
+        (when (in-same-talk @self ?friend))
         (effects
           (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?told) ?friend}}))))
     (try
       (lod unpresented)
       (belief-list ?news-items {@self news ?told}:?news
                    (speech-worthy ?told ?friend)
-        (when (conversing-with ?friend))
+        (when (in-same-talk @self ?friend))
         (effects
           (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?news-items.target) ?friend}}))))
     (try
       (lod presented)
-      (when (and (conversing-with ?friend)
+      (when (and (in-same-talk @self ?friend)
                  (unsubstantial (news-for ?friend))
-                 (not (asked-news ?friend (talk-of @self)))))
+                 (not (asked-news ?friend (what-talk @self)))))
       (effects (maintain-intent {@self intent {@self SAY (qs /utterable [] (news-for @self)) ?friend}})))))

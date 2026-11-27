@@ -59,12 +59,12 @@
     (try
       (lod presented)
       (lint-waive cacheable-read-in-when)
-      (bind (focus-of ?talk) ?focus)
+      (bind (what-focus ?talk) ?focus)
       (when (substantial ?focus))
       (effects (maintain-proposal {@self LOOK-AT ?focus})))
     (try
       (lod presented)
       (lint-waive cacheable-read-in-when)
-      (bind (focus-of ?talk) ?focus)
+      (bind (what-focus ?talk) ?focus)
       (when (and (substantial ?focus) (not (is-facing ?focus))))
       (effects (maintain-proposal {@self TURN-TO ?focus})))))

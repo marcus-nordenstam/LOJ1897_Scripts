@@ -49,7 +49,7 @@
 (define-func awkwardness-with (?partner)
   (cond (case (not (is-object ?partner)) 0.0)
         (case (not (is-a ?partner [k human])) 0.0)
-        (case (conversing-with ?partner) 0.0)
+        (case (in-same-talk @self ?partner) 0.0)
         (case (hailed-by ?partner) 0.0)
         (else (awkwardness-now ?partner))))
 

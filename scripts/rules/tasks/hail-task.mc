@@ -47,7 +47,7 @@
   (cease
     (if (hail-accepted ?partner)
         (then
-          (if (not (holds-part @self (hail-talk @self ?partner)))
+          (if (not (in-talk @self (hail-talk @self ?partner)))
               (then (join-talk (hail-talk @self ?partner) ?hail)))
           (set-outcome ?hail /succ)))
     (if (hail-turned-down ?partner)

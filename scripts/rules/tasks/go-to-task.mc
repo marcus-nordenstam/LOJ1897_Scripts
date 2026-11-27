@@ -65,7 +65,7 @@
 
 ; Where he stands at a thing: by anything he has a box for, else toward the box he remembers.
 (define-func go-thing-stand-spot (?dest)
-  (cond (case (substantial (tolerate (spatial ?dest bounds))) (stand-spot-in-reach-of ?dest))
+  (cond (case (substantial (tolerate (spatial ?dest bounds))) (what-stand-spot-in-reach ?dest))
         (else (go-travel-spot ?dest))): ?spot
   ?spot)
 
@@ -73,7 +73,7 @@
 ; or a unit is a thing he stands by from outside.
 (define-func go-stand-spot (?dest ?go-to)
   (cond (case (is-spot ?dest) ?dest)
-        (case (and (is-a ?dest [k human]) (go-earshot ?go-to)) (earshot-spot-of ?dest))
+        (case (and (is-a ?dest [k human]) (go-earshot ?go-to)) (what-earshot-spot ?dest))
         (case (is-a ?dest [k human]) (stand-spot-before ?dest))
         (else (go-thing-stand-spot ?dest))): ?spot
   ?spot)

@@ -63,7 +63,7 @@
       (effects (maintain-proposal {@self go-to ?far earshot} /preparatory)))
     (try
       (lod presented)
-      (bind (turn-board ?audience) ?board)
+      (bind (line-talk ?audience @nothing) ?board)
       (when (and (line-has-talk ?intent ?audience) (substantial ?board) (not (holds-turn ?board))))
       (effects (turn-request ?board (line-rank ?msg ?audience))))
     (try
@@ -81,13 +81,13 @@
       (effects (maintain-proposal {@self take-up ?audience} /preparatory)))
     (try
       (belief {@self hail ?audience /fail /caused_by ?intent}
-        (when (and (not (conversing-with ?audience))
+        (when (and (not (in-same-talk @self ?audience))
                    (not (turned-down-by ?audience))
-                   (not (holds-part @self (hail-talk ?audience @self)))))
+                   (not (in-talk @self (hail-talk ?audience @self)))))
         (effects (forsake-intent ?intent))))
     (try
       (when (and (is-a ?audience [k talk])
-                 (or (not (holds-part @self ?audience)) (not (other-participant-in ?audience)))))
+                 (or (not (in-talk @self ?audience)) (not (other-participant-in ?audience)))))
       (effects (forsake-intent ?intent)))
     (try
       (belief {@self go-to ? earshot /fail /caused_by ?intent}

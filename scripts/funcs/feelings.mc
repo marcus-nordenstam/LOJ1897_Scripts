@@ -169,7 +169,7 @@
       (then (mint-emotion [k relief] ?victim (* (misfortune-feeling-hours) ?dread))))
   (if (not (or (neq ?care 0.0) ?despised ?feared))
       (then
-        (bind (teller-of ?misfortune) ?teller)
+        (bind (what-teller ?misfortune) ?teller)
         (if (and (is-object ?teller)
                  (or (> (stance-band ?teller care) 0.0) (> (stance-band ?teller esteem) 0.0)))
             (then (mint-emotion [k sympathy] ?victim (told-misfortune-feeling-hours)))))))

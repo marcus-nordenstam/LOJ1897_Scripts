@@ -29,7 +29,7 @@
 
 ; He knows a room of kind ?kind in ?place, a building or a unit. A building kind is no such question.
 (precondition knows-room-of (?kind ?place)
-  (condition (flip (is-object ?place) (known-room-of ?kind ?place) @true))
+  (condition (flip (is-object ?place) (is-room-known ?kind ?place) @true))
   (achieve (maintain-proposal {@self find-room ?kind ?place})))
 
 ; He stands in a room of kind ?kind in ?bldg, a building or a unit, or in a building of the kind ?bldg.

@@ -28,7 +28,7 @@
       (lod presented)
       (when (substantial (spatial ?item gripped-by)))
       (stage
-        (bind (claim (stand-spot-in-reach-of ?spot)) ?stance)
+        (bind (claim (what-stand-spot-in-reach ?spot)) ?stance)
         (effects
           (if (not (overlaps ?stance @self))
               (then (maintain-proposal {@self go-to ?stance})))))

@@ -15,19 +15,19 @@
   (success-cond (unsubstantial (gossip-for ?friend)))
   (stable-or
     (try
-      (when (and (not (conversing-with ?friend)) (hailable ?friend)))
+      (when (and (not (in-same-talk @self ?friend)) (hailable ?friend)))
       (effects (maintain-proposal {@self hail ?friend})))
     (try
       (lod presented)
       (belief ?gossip {@self gossip ?heard}:?gossip
                   (gossip-worthy-for ?heard ?friend)
                   (select (policy first-match))
-        (when (conversing-with ?friend))
+        (when (in-same-talk @self ?friend))
         (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?heard) ?friend}}))))
     (try
       (lod unpresented)
       (belief-list ?gossip-items {@self gossip ?heard}:?gossip
                    (gossip-worthy-for ?heard ?friend)
-        (when (conversing-with ?friend))
+        (when (in-same-talk @self ?friend))
         (effects
           (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?gossip-items.target) ?friend}}))))))

@@ -63,8 +63,8 @@
   (exit-mind)
   (relocate ?ce-man (find-spot ?ce-man [/on_floor_of ?ce-man-room] [/near ?ce-man-room])))
 
-; (holds-engagement-of ?other) - in a mind: @self knows whom ?other is engaged to.
-(define-func holds-engagement-of (?other)
+; (is-engagement-known ?other) - in a mind: @self knows whom ?other is engaged to.
+(define-func is-engagement-known (?other)
   (substantial (any {?other fiancee ?})))
 
 ; (talk-household ?home) - everyone under ?home's roof knows every other one by name, and

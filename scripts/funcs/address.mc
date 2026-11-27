@@ -11,10 +11,10 @@
 ; one a peer's child bears, comes before a child's first name.
 (define-func term-of-reference (?person ?listener)
   (bind (honour-title ?person) ?honour)
-  (cond (case (kin-of ?person) @true)
+  (cond (case (is-kin ?person) @true)
         (case (substantial ?honour) ?honour)
         (case (or (a-child ?person) (shared-friend ?person ?listener)) @true)
-        (else (title-of ?person))))
+        (else (what-title ?person))))
 
 ; (name-after-title ?person ?title) - the word @self says after ?title for ?person: his first name
 ; after Sir, or as a peer's child; his peerage's name, or his husband's, after a peer's title; else
@@ -22,7 +22,7 @@
 (define-func name-after-title (?person ?title)
   (bind (any {?person name ?}) ?named)
   (bind (flip (is-belief ?named) ?named.target @nothing) ?name)
-  (bind (peerage-of ?person) ?peerage)
+  (bind (what-peerage ?person) ?peerage)
   (cond (case (and (eq ?title [k sir-title]) (substantial ?name)) (name-part /first ?name))
         (case (substantial ?peerage) ?peerage)
         (case (and (substantial (ranked-father ?person)) (substantial ?name)) (name-part /first ?name))
@@ -30,14 +30,14 @@
 
 ; The bond that names ?y as ?x's kin, as @self holds them: father or mother when he holds ?y ?x's
 ; parent, son or daughter when he holds ?x ?y's parent, else brother or sister.
-(define-func kin-bond-of (?x ?y)
+(define-func what-kin-bond (?x ?y)
   (kin-label (cond (case (substantial (any {?x parent|mother|father ?y})) parent)
                    (case (substantial (any {?y parent|mother|father ?x})) child)
                    (else sibling))
              ?y))
 
 ; ?person is @self's kin: a tie of blood or marriage.
-(define-func kin-of (?person)
+(define-func is-kin (?person)
   (substantial (any {@self parent|mother|father|brother|sister|sibling|half-sibling|grandmother|grandfather|grandparent|grandchild|aunt|uncle|niece|nephew|cousin|mother-in-law|father-in-law|parent-in-law|sister-in-law|brother-in-law|sibling-in-law|daughter-in-law|son-in-law|child-in-law|stepmother|stepfather|stepchild|child|spouse|fiancee ?person})))
 
 ; ?person is a child, by his age.
@@ -50,7 +50,7 @@
        (substantial (any {?listener friend ?person}))))
 
 ; The honour ?person holds, else her husband's, as @self holds them.
-(define-func honour-of (?person)
+(define-func what-honour (?person)
   (bind (any {?person honour ?}) ?own)
   (bind (any {?person spouse ?}) ?married)
   (bind (flip (is-belief ?married) (any {?married.target honour ?}) @nothing) ?his)
@@ -59,7 +59,7 @@
         (else @nothing)))
 
 ; The name of the peerage ?person holds, else her husband's; @nothing for none.
-(define-func peerage-of (?person)
+(define-func what-peerage (?person)
   (bind (any {?person peerage ?}) ?own)
   (bind (any {?person spouse ?}) ?married)
   (bind (flip (is-belief ?married) (any {?married.target peerage ?}) @nothing) ?his)
@@ -87,7 +87,7 @@
 ; Lord for a peer, the Duke of for a duke; their wives Lady, the Duchess of; a duke's or marquess's
 ; son Lord, and his or an earl's daughter Lady. @nothing for none.
 (define-func honour-title (?person)
-  (bind (honour-of ?person) ?honour)
+  (bind (what-honour ?person) ?honour)
   (bind (female ?person) ?woman)
   (bind (ranked-father ?person) ?father)
   (cond (case (eq ?honour [k duke]) (flip ?woman [k duchess-title] [k duke-title]))
@@ -99,7 +99,7 @@
 ; The title said before ?person's surname: his office's - a physician's Dr, a priest's the Reverend
 ; Mr, a constable's, a professor's, an officer's rank - else his sex's and, for a woman, whether she
 ; is married; @nothing when @self holds neither. A surgeon is Mr, as English surgeons are.
-(define-func title-of (?person)
+(define-func what-title (?person)
   (bind (any {?person job ?}) ?held)
   (bind (flip (is-belief ?held) ?held.target @nothing) ?job)
   (bind (any {?person army-rank ?}) ?ranked)

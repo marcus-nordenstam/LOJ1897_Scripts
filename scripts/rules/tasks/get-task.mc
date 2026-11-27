@@ -29,7 +29,7 @@
     (sequence
       (lod presented)
       (stage
-        (bind (claim (stand-spot-in-reach-of ?item)) ?stance)
+        (bind (claim (what-stand-spot-in-reach ?item)) ?stance)
         (effects
           (if (not (overlaps ?stance @self))
               (then (maintain-proposal {@self go-to ?stance})))))

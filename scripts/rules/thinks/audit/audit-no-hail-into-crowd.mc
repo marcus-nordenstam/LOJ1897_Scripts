@@ -8,14 +8,14 @@
 (define-func parts-in (?talk)
   (bind 0 ?parts)
   (for-each ?participant (talk-participants ?talk)
-    (if (holds-part ?participant ?talk) (then (bind (+ ?parts 1) ?parts))))
+    (if (in-talk ?participant ?talk) (then (bind (+ ?parts 1) ?parts))))
   ?parts)
 
 (audit audit-no-hail-into-crowd
   (belief {@self hail ?partner}:?hail
-    (bind (talk-of ?partner) ?theirs)
+    (bind (what-talk ?partner) ?theirs)
     (when (and (substantial ?theirs)
-               (not (holds-part @self ?theirs))
+               (not (in-talk @self ?theirs))
                (= (elapsed /seconds ?hail) 0)
                (>= (parts-in ?theirs) (k-crowded-talk))))
     (effects

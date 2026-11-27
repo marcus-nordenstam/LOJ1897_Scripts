@@ -29,16 +29,16 @@
       (role ?who {?who isa [k human]}
                  (neq ?who @self)
                  (spatial ?who co-located @self)
-                 (or (conversing-with ?who) (hailable ?who))
+                 (or (in-same-talk @self ?who) (hailable ?who))
                  (askable ?who ?fact)
                  (select (policy first-match))
-        (when (conversing-with ?who))
-        (effects (maintain-proposal {@self inquire ?who (inquiry-of ?who ?fact)}))))
+        (when (in-same-talk @self ?who))
+        (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
     (try
       (role ?who {?who isa [k human]}
                  (neq ?who @self)
                  (spatial ?who co-located @self)
-                 (or (conversing-with ?who) (hailable ?who))
+                 (or (in-same-talk @self ?who) (hailable ?who))
                  (askable ?who ?fact)
                  (select (policy first-match))
         (belief {@self hail ?who /fail /caused_by ?find-out}:?hail
@@ -48,7 +48,7 @@
       (role ?who {?who isa [k human]}
                  (neq ?who @self)
                  (spatial ?who co-located @self)
-                 (or (conversing-with ?who) (hailable ?who))
+                 (or (in-same-talk @self ?who) (hailable ?who))
                  (askable ?who ?fact)
                  (select (policy first-match))
         (when (hailable ?who))

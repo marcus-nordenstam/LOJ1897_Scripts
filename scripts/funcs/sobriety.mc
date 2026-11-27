@@ -39,7 +39,7 @@
 ; 1 for a man who does not drink, falling to 0 at heavy_drinks_per_day. A drunken stagger seen is
 ; the drinks it takes to stagger; drinks and staggers both seen are the one drinking, so the
 ; larger count stands for it.
-(define-func sobriety-of (?drinker)
+(define-func what-sobriety (?drinker)
   (bind (max (alcoholic-drinks-within-lookback ?drinker)
              (* (drunken-staggers-within-lookback ?drinker)
                 (/ (staggering_intoxication) (intoxication-per-drink))))

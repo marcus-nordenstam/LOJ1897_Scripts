@@ -129,14 +129,14 @@
   (talk-wonder-life-aim ?third-friend-1 ?third-woman)
   (talk-wonder-life-aim ?third-friend-2 ?third-woman))
 
-; (holds-life-aim-of ?other) - in a mind: @self knows what ?other wants her life to amount to.
-(define-func holds-life-aim-of (?other)
+; (is-life-aim-known ?other) - in a mind: @self knows what ?other wants her life to amount to.
+(define-func is-life-aim-known (?other)
   (substantial (any {?other life-aim ?})))
 
-; (asked-of ?other) - in a mind: @self had his answer from ?other about what she wants of life - told it,
+; (is-life-aim-answered ?other) - in a mind: @self had his answer from ?other about what she wants of life - told it,
 ; or told it is none of his business.
-(define-func asked-of (?other)
-  (or (holds-life-aim-of ?other) (withheld-from-me ?other)))
+(define-func is-life-aim-answered (?other)
+  (or (is-life-aim-known ?other) (withheld-from-me ?other)))
 
 ; (inv-trying-since ?who ?other) - how many seconds ago ?who began trying to say something to ?other: his
 ; find-out of what ?other wants of life, which is what hails ?other (rules/tasks/find-out-task.mc); -1 when
@@ -203,7 +203,7 @@
 ; (inv-knows-life-aim ?who ?other) - ?who knows what ?other wants her life to amount to.
 (define-func inv-knows-life-aim (?who ?other)
   (enter-mind ?who)
-  (bind (holds-life-aim-of (debug-to-mind ?other)) ?knows)
+  (bind (is-life-aim-known (debug-to-mind ?other)) ?knows)
   (exit-mind)
   ?knows)
 
@@ -245,13 +245,13 @@
   (bind (debug-to-mind ?cross-b) ?a-other)
   (expect (knows-talk-with @self ?a-other) "I6 CROSSING-HAILS-JOIN: cross-a never held her part in one talk with cross-b")
   (expect (not (turned-down ?a-other)) "I6 CROSSING-HAILS-JOIN: cross-a turned cross-b's hail down")
-  (expect (asked-of ?a-other) "I1 NO-HAIL-WITHIN-TALK: cross-a never had her answer from cross-b")
+  (expect (is-life-aim-answered ?a-other) "I1 NO-HAIL-WITHIN-TALK: cross-a never had her answer from cross-b")
   (exit-mind)
   (enter-mind ?cross-b)
   (bind (debug-to-mind ?cross-a) ?b-other)
   (expect (knows-talk-with @self ?b-other) "I6 CROSSING-HAILS-JOIN: cross-b never held her part in one talk with cross-a")
   (expect (not (turned-down ?b-other)) "I6 CROSSING-HAILS-JOIN: cross-b turned cross-a's hail down")
-  (expect (asked-of ?b-other) "I1 NO-HAIL-WITHIN-TALK: cross-b never had her answer from cross-a")
+  (expect (is-life-aim-answered ?b-other) "I1 NO-HAIL-WITHIN-TALK: cross-b never had her answer from cross-a")
   (exit-mind)
   (expect (inv-crossing-tried ?cross-a ?cross-b)
           "I6 CROSSING-HAILS-JOIN: cross-a and cross-b were never both trying to hail each other at once - no crossing was exercised")
@@ -298,8 +298,8 @@
   (exit-mind)
   (cond (case ?a-hails ?a) (case ?b-hails ?b) (else @nothing)))
 
-; (inv-other-of ?who ?a ?b) - whichever of ?a and ?b is not ?who.
-(define-func inv-other-of (?who ?a ?b)
+; (inv-what-other ?who ?a ?b) - whichever of ?a and ?b is not ?who.
+(define-func inv-what-other (?who ?a ?b)
   (flip (eq ?who ?a) ?b ?a))
 
 ; (inv-selftest-i1 ?hailer ?hailed) - I1: ?hailer's hail of ?hailed is under way while the two have held
@@ -308,7 +308,7 @@
   (enter-mind ?hailer)
   (bind (debug-to-mind ?hailed) ?partner)
   (check (substantial (any {@self hail ?partner})))
-  (bind (talk-of @self) ?talk)
+  (bind (what-talk @self) ?talk)
   (if (unsubstantial ?talk) (then (bind (open-talk) ?talk)))
   (bb-public-write-rec ?talk bbk-roster @self (/standing in))
   (bb-public-write-rec ?talk bbk-roster ?partner (/standing in))
@@ -324,9 +324,9 @@
 (define-func inv-speaking-in-talk (?who)
   (enter-mind ?who)
   (bind (any {@self SAY ? ?}) ?SAY)
-  (bind (talk-of @self) ?talk)
+  (bind (what-talk @self) ?talk)
   (bind (and (is-belief ?SAY) (is-object ?SAY.auxiliary) (is-a ?SAY.auxiliary [k human])
-             (not (hail-own-line ?SAY)) (conversing-with ?SAY.auxiliary)
+             (not (hail-own-line ?SAY)) (in-same-talk @self ?SAY.auxiliary)
              (< (start-time (any {?talk participant ?SAY.auxiliary})) (start-time ?SAY)))
         ?speaking)
   (exit-mind)
@@ -340,7 +340,7 @@
   (bind (any {@self SAY ? ?}) ?SAY)
   (check (is-belief ?SAY))
   (bind ?SAY.auxiliary ?listener)
-  (bind (talk-of @self) ?talk)
+  (bind (what-talk @self) ?talk)
   (bind (any {?talk participant ?listener}) ?his-part)
   (check (< (start-time ?his-part) (start-time ?SAY)))
   (bb-public-clear-rec ?talk bbk-roster ?listener)
@@ -416,8 +416,8 @@
   (debug-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic [] refusal busy)} (inv-ago 20) /succ)
   (exit-mind))
 
-; (inv-hailer-of ?hailed) - a man with a hail of ?hailed under way, or @nothing.
-(define-func inv-hailer-of (?hailed)
+; (inv-what-hailer ?hailed) - a man with a hail of ?hailed under way, or @nothing.
+(define-func inv-what-hailer (?hailed)
   (bind @nothing ?hailer)
   (for-each ?who (env-entities [k human])
     (if (neq ?who ?hailed)

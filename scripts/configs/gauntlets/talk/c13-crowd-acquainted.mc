@@ -89,8 +89,8 @@
           (if ?c13-met (then (bind (+ ?c13-acquainted 1) ?c13-acquainted))))))
   ?c13-acquainted)
 
-; (holds-disclosure-of ?other) - in a mind: @self holds a self-disclosable fact of ?other's.
-(define-func holds-disclosure-of (?other)
+; (is-disclosure-held ?other) - in a mind: @self holds a self-disclosable fact of ?other's.
+(define-func is-disclosure-held (?other)
   (substantial (any {?other (facet-labels self-disclosable) ?})))
 
 ; (c13-untold-count ?home) - how many under ?home's roof got acquainted with one who holds no fact
@@ -107,7 +107,7 @@
                   (bind (got-acquainted-with (debug-to-mind ?c13-b)) ?c13-acquainted)
                   (exit-mind)
                   (enter-mind ?c13-b)
-                  (bind (holds-disclosure-of (debug-to-mind ?c13-a)) ?c13-disclosed)
+                  (bind (is-disclosure-held (debug-to-mind ?c13-a)) ?c13-disclosed)
                   (exit-mind)
                   (if (and ?c13-acquainted (not ?c13-disclosed))
                       (then (bind (+ ?c13-untold 1) ?c13-untold)))))))))

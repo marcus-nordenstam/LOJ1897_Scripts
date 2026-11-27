@@ -10,7 +10,7 @@
     (try
       (role ?talk {?talk participant @self} -{@self unease ?talk}
         (role ?other (bb-public-members ?talk bbk-roster)
-                     (holds-part ?other ?talk)
+                     (in-talk ?other ?talk)
                      -{@self (closeness-labels friend) ?other}
                      (neq ?other @self)
           (effects (begin-belief {@self unease ?talk})))))

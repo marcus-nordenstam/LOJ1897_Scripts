@@ -9,7 +9,7 @@
   (role ?talk {?talk participant @self} {@self unease ?talk}:?unease -{@self company [k crowded]}
     (role ?partner (bb-public-members ?talk bbk-roster)
                    (neq ?partner @self)
-                   (holds-part ?partner ?talk)
+                   (in-talk ?partner ?talk)
       (role ?town {?town sky|rain|snow|fog|wind ?}
         (when (and (eq ?town (spatial @self town))
                    (substantial (smalltalk-line ?talk))))

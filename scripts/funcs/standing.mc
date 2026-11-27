@@ -126,7 +126,7 @@
                                                        ?standing))))))))))
 
 ; Everything @self knows of him, felt at once: what meeting him is.
-(define-func judge-standing-of (?other ?cause)
+(define-func judge-standing (?other ?cause)
   (for-each-row conduct_stance [/dim ?dim]
     (feel-conduct ?other ?dim ?cause))
   (feel-class ?other ?cause)

@@ -20,11 +20,11 @@
     (case (not (is-object ?audience))
       (with-regard ?msg @nothing ?subject))
     (case (is-a ?audience [k talk])
-      (with-regard (with-register ?msg (formality-of (talk-deference ?audience)))
+      (with-regard (with-register ?msg (what-formality (talk-deference ?audience)))
                    @nothing ?subject))
     (else
       (with-regard (with-register ?msg
-                     (formality-of (deference-toward ?audience))
+                     (what-formality (deference-toward ?audience))
                      (bond-to ?audience))
                    ?audience ?subject))))
 
@@ -64,7 +64,7 @@
           (bind (flip (unsubstantial ?most) ?deference (max ?most ?deference)) ?most))))
   (flip (unsubstantial ?most) 0 ?most))
 
-(define-func formality-of (?deference)
+(define-func what-formality (?deference)
   (cond
     (case (>= ?deference (deferential-deference)) deferential)
     (case (>= ?deference (formal-deference)) formal)

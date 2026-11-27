@@ -127,7 +127,7 @@
   (spatial-write ?fluid gripped-by ?glass /env))
 
 ; The bar-room of ?pub, or @nothing.
-(define-func bar-room-of (?pub)
+(define-func what-bar-room (?pub)
   (bind @nothing ?bar)
   (for-each ?room (spatial (premises-place ?pub) rooms /env)
     (if (is-a ?room [k bar-room])
@@ -139,7 +139,7 @@
 ; where a glass stands empty.
 (define-func /nightly restock-bars ()
   (for-each ?pub (env-entities [k pub-building])
-    (bar-room-of ?pub): ?bar
+    (what-bar-room ?pub): ?bar
     (if (substantial ?bar)
         (then
           (for-each ?glass (spatial ?bar contents [k drinking-glass] /env)
@@ -154,7 +154,7 @@
 (define-func /nightly restock-venues ()
   (rng-stream venues)
   (for-each ?pub (env-entities [k pub-building])
-    (bar-room-of ?pub): ?bar
+    (what-bar-room ?pub): ?bar
     (if (substantial ?bar)
         (then
           (bind @nothing ?larder)
@@ -181,7 +181,7 @@
   ?drink)
 
 ; The man whose hand holds the glass that grips ?fluid, or @nothing.
-(define-func drinker-of (?fluid)
+(define-func what-drinker (?fluid)
   (bind (tolerate (spatial ?fluid gripped-by)) ?glass)
   (flip (substantial ?glass) (tolerate (spatial ?glass held-by)) @nothing))
 

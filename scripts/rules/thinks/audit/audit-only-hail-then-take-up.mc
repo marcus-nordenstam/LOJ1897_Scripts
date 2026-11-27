@@ -10,7 +10,7 @@
 
 (audit audit-only-hail-then-take-up
   (role ?talk (bb-public-every ?talk bbk-roster @self)
-    (when (and (holds-part @self ?talk) (not (joined-by-hail ?talk))))
+    (when (and (in-talk @self ?talk) (not (joined-by-hail ?talk))))
     (effects
       (debug-print "talk-invariant I3 ONLY-HAIL-THEN-TAKE-UP: @self holds his part in ?talk, begun by no take-up or hail of his")
       (expect @false "talk-invariant I3 ONLY-HAIL-THEN-TAKE-UP: a man is in a talk he entered by no hail and take-up"))))

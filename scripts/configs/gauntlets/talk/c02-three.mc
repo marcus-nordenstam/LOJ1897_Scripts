@@ -79,7 +79,7 @@
   (expect (substantial (any {? participant @self /ever})) "c02: she knows no talk she was in")
   (expect (= (spoken-over) 0) "c02: two men spoke to her at once")
   (exit-mind)
-  (expect (unsubstantial (talk-of ?cook)) "c02: she is still in a talk")
+  (expect (unsubstantial (what-talk ?cook)) "c02: she is still in a talk")
   ; The unpresented three: the same protocol on the boards, no lines of it, the same knowledge.
   (expect (> (+ (acts ?first-u hail started) (acts ?second-u hail started) (acts ?cook-u hail started)) 0)
           "c02: the far three never hailed")

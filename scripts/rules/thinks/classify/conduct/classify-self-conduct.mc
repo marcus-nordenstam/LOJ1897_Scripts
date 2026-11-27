@@ -26,7 +26,7 @@
     (effects
       ; A standing craving for drink caps sobriety at 0.15.
       (prob {@self craving ?}): ?craving
-      (bind (sobriety-of @self) ?sober)
+      (bind (what-sobriety @self) ?sober)
       (mint-band {@self honesty}    (/ (+ ?politeness (- 1.0 ?machiavellianism)) 2.0)
         [k good] 0.66 [k fair] 0.33 [k lax] -1)
       (mint-band {@self diligence}  ?industriousness

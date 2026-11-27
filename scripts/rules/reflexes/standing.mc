@@ -6,7 +6,7 @@
 
 (reflex {@self acquaintance ?other}:?acquaintance
   (when (dirty-born))
-  (effects (judge-standing-of ?other ?acquaintance)))
+  (effects (judge-standing ?other ?acquaintance)))
 
 (reflex {?other honesty ?band}:?honesty
   (when (and (dirty-born) (neq ?other @self) {@self (closeness-labels acquaintance) ?other}))

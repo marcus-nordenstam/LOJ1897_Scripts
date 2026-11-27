@@ -76,7 +76,7 @@
       (substantial (any {@self enter-building ?place /fail /caused_by ?find}))))
 
 ; The home he believes ?who has, or @nothing.
-(define-func home-of (?who)
+(define-func what-home (?who)
   (bind @nothing ?home)
   (if (any {?who home ?}): ?homing
     (then (bind ?homing.target ?home)))
@@ -92,7 +92,7 @@
   ?workplace)
 
 ; He knows a room of kind ?kind in ?place, a building or a unit.
-(define-func known-room-of (?kind ?place)
+(define-func is-room-known (?kind ?place)
   (bind @false ?known)
   (for-each ?room (spatial ?place rooms)
     (if (is-a ?room ?kind)
@@ -103,7 +103,7 @@
 
 ; The house he has seen at ?x's address: its household's unit, else the premises' building, or
 ; @nothing.
-(define-func seen-house-of (?x)
+(define-func what-seen-house (?x)
   (bind @nothing ?house)
   (if (any {?x address}): ?address
     (then (bind (seen-premises-at (address-household ?address.target)) ?house)
@@ -226,7 +226,7 @@
 
 ; Where @self stands within reach of a thing or a spot: the free floor spot of its space nearest
 ; it from which he reaches it; @fail while every such stance is taken.
-(define-func stand-spot-in-reach-of (?ent)
+(define-func what-stand-spot-in-reach (?ent)
   (spatial ?ent space): ?space
   (find-spot @self [/on_floor_of ?space] [/near ?ent] [/at_or_near @self]
                        [/can_reach ?ent]): ?spot
@@ -244,11 +244,11 @@
 (define-func stand-spot-before (?person)
   (find-spot @self [/in_front_of ?person] [/near ?person] [/at_or_near @self]
                        [/can_reach ?person]): ?front
-  (if (is-spot ?front) (then ?front) (else (stand-spot-in-reach-of ?person))))
+  (if (is-spot ?front) (then ?front) (else (what-stand-spot-in-reach ?person))))
 
 ; Where @self stands to talk with a man: before him, face to face, as stand-spot-before stands
 ; him; that taken, the free floor of his space nearest him - within his hearing, not his reach.
-(define-func earshot-spot-of (?person)
+(define-func what-earshot-spot (?person)
   (find-spot @self [/in_front_of ?person] [/near ?person] [/at_or_near @self]
                        [/can_reach ?person]): ?front
   (if (is-spot ?front)
@@ -285,7 +285,7 @@
   ?found)
 
 ; The building ?place is, or stands in: itself for a building, else the building that holds it.
-(define-func building-of (?place)
+(define-func what-building (?place)
   (flip (is-a ?place [k building]) ?place (spatial ?place building)))
 
 ; building-at ?address - the building that stands at that premises address, or @nothing.

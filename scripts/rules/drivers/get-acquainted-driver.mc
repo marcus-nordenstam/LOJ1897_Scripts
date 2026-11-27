@@ -13,7 +13,7 @@
   (belief {@self age ?age}
     (role ?other {@self acquaintance ?other} -{@self (closeness-labels friend) ?other}
                  {?other isa [k human], condition [k alive]}
-                 (or (in-one-talk @self ?other)
+                 (or (in-same-talk @self ?other)
                      (and (or (visible ?other) {@self get-acquainted ?other}) (hailable ?other)))
                  (substantial (disclosure-for ?other))
       (when (>= ?age 12))

@@ -8,12 +8,12 @@ eval as world (inv-selftest-i9 (cast third-friend-1) (cast third-woman))
 eval as world (inv-selftest-check (not (inv-hailed-back-if-owed (cast third-friend-1) (cast third-woman))) "I9 law: the implanted unreturned turn-down is seen")
 watch as world (substantial (inv-hailing-now (cast cross-a) (cast cross-b)))
 run
-eval as world (bind (inv-hailing-now (cast cross-a) (cast cross-b)) ?hailer) (inv-selftest-i1 ?hailer (inv-other-of ?hailer (cast cross-a) (cast cross-b)))
+eval as world (bind (inv-hailing-now (cast cross-a) (cast cross-b)) ?hailer) (inv-selftest-i1 ?hailer (inv-what-other ?hailer (cast cross-a) (cast cross-b)))
 eval as world (inv-selftest-i4-undo (cast tell-second))
 clear-watches
-watch as world (substantial (inv-hailer-of (cast crowd-cook)))
+watch as world (substantial (inv-what-hailer (cast crowd-cook)))
 run
-eval as world (inv-selftest-i10 (inv-hailer-of (cast crowd-cook)) (cast crowd-cook))
+eval as world (inv-selftest-i10 (inv-what-hailer (cast crowd-cook)) (cast crowd-cook))
 clear-watches
 watch as world (or (inv-speaking-in-talk (cast third-woman)) (inv-speaking-in-talk (cast third-asker)))
 run

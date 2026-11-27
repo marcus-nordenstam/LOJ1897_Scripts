@@ -50,7 +50,7 @@
 ; (busy-reason) - what @self gives as keeping him from a hail: the talk he holds a part in, else what
 ; he has under way.
 (define-func busy-reason ()
-  (cond (case (holds-part @self (talk-of @self)) in_talk)
+  (cond (case (in-talk @self (what-talk @self)) in_talk)
         (else (under-way (busy-with)))))
 
 (define-func courteous-refusal-value ()
@@ -84,7 +84,7 @@
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self take-up ?speaker})))
         (try
-          (when (or (holds-part @self (talk-of @self)) (substantial (busy-with))))
+          (when (or (in-talk @self (what-talk @self)) (substantial (busy-with))))
           (bind (busy-reason) ?reason)
           (declare-utility (utility-band ?utility) (courteous-refusal-value))
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal ?reason)} /quit-trying-on-fail)))

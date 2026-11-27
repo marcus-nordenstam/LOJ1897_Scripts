@@ -99,9 +99,9 @@
   (nth 0 (env-entities [k pub-building])): ?pub-a
   (nth 1 (env-entities [k pub-building])): ?pub-b
   (nth 2 (env-entities [k pub-building])): ?pub-c
-  (bar-room-of ?pub-a): ?bar-a
-  (bar-room-of ?pub-b): ?bar-b
-  (bar-room-of ?pub-c): ?bar-c
+  (what-bar-room ?pub-a): ?bar-a
+  (what-bar-room ?pub-b): ?bar-b
+  (what-bar-room ?pub-c): ?bar-c
   (spatial ?pub-a space /env): ?town-a
   (spatial ?pub-b space /env): ?town-b
   (spatial ?pub-c space /env): ?town-c

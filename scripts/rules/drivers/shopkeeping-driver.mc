@@ -12,10 +12,10 @@
     (role ?job {@self job ?job}
       (role ?org {?job org ?org}
         (role ?wp {?org workplace ?wp}
-          (when (and (is-a (building-of ?wp) [k shop])
+          (when (and (is-a (what-building ?wp) [k shop])
                      (>= (days-since-last {@self STOCKTAKE /succ /ever}) 1)))
           (declare-utility duty)
-          (effects (maintain-proposal {@self take-stock (building-of ?wp)})))))))
+          (effects (maintain-proposal {@self take-stock (what-building ?wp)})))))))
 
 ; A shop its keeper stands in with no till he knows of gets one: buyers pay into it.
 (driver plan-open-till-driver
@@ -26,6 +26,6 @@
           (role -?coins [k pile] {?coins content-kind [k coin]}
                             (within-space ?coins ?wp)
                             (unknown (spatial ?coins gripped-by)))
-          (when (is-a (building-of ?wp) [k shop]))
+          (when (is-a (what-building ?wp) [k shop]))
           (declare-utility duty)
-          (effects (maintain-proposal {@self open-till (building-of ?wp)})))))))
+          (effects (maintain-proposal {@self open-till (what-building ?wp)})))))))

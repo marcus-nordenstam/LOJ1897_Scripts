@@ -9,5 +9,5 @@
   (cooldown 1 m try-once)
   (role ?other {?other DRINK ? /ever} (neq ?other @self)
     (effects
-      (mint-band-about {?other sobriety} (sobriety-of ?other)
+      (mint-band-about {?other sobriety} (what-sobriety ?other)
         [k good] 0.66 [k fair] 0.33 [k lax] -1))))

@@ -14,7 +14,7 @@
 
 ; His warmth toward the others in his talk through its neutral point, (1 + warmth) / 2.
 (define-func company-warmth ()
-  (bind (talk-of @self) ?talk)
+  (bind (what-talk @self) ?talk)
   (bind 0.0 ?sum)
   (bind 0.0 ?count)
   (if (substantial ?talk)
