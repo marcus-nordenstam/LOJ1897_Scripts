@@ -6,7 +6,7 @@
 ; promotion; SAY.mc's (xaction ?xsay) hands line-said that ABS twin when the line has been said
 ; to its end.
 ;
-; A DIRECTED say stamps the addressee in the act's /aux (the per-listener "told"
+; A DIRECTED say stamps the addressee in the act's aux (the per-listener "told"
 ; dedup); a BROADCAST leaves it absent. Which voice it is said in is (voice-sound ..)
 ; (funcs/talk.mc), the voice the line rides, which the say driver measures by too.
 ; ----------------------------------------------------------------------------

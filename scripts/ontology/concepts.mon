@@ -222,13 +222,13 @@
     (civic
       (.. suffrage-cause)))
 
-  ; skill-level - the /aux of {@self skill-level <domain> <rung>} beliefs the action
+  ; skill-level - the aux of {@self skill-level <domain> <rung>} beliefs the action
   ; pipeline emits as an act decorated (track-skill-level <domain>) is performed and
   ; its competence in that domain crosses a band (skill_level_pipeline_plan.md).
   (skill-level
     (.. beginner competent proficient virtuoso))
 
-  ; school-grade - the /aux of {@self school-grades <school> <grade>} beliefs,
+  ; school-grade - the aux of {@self school-grades <school> <grade>} beliefs,
   ; minted when an NPC graduates a school. The letter-grade credential earned at
   ; a curriculum level; distinct from skill-level (act-earned competence).
   (school-grade
@@ -333,7 +333,7 @@
   ; Justifying narratives - the cognitive frames an NPC holds to make a
   ; past or planned harmful act acceptable to themselves (plan section
   ; 10.3-AFFECT item E). Target of the `justify` attitude
-  ; (states.mon): {@self justify they-deserved-it /aux <victim>}. The held
+  ; (states.mon): {@self justify they-deserved-it <victim>}. The held
   ; narrative discounts inhibition; a guilty NPC's justify beliefs are
   ; queryable through interrogation. Different perpetrators hold
   ; different narratives; a non-guilty NPC holds none.
@@ -422,10 +422,10 @@
     ; the date, so cross-mind agreement falls out of the shared anchors - there is
     ; no ground-truth occasion entity, name string or ledger. Decorated
     ; with {<occ> host <human>} / {<occ> venue <building>} / {<occ> date <date>} /
-    ; {<occ> hours <start> /aux <end>} (states.mon). The constitutive identity pair
+    ; {<occ> hours <start> <end>} (states.mon). The constitutive identity pair
     ; is {host, date} (a host throws at most one thing per date). The appointment
     ; beliefs that carry it are {@self organize <occ>} (host) and the host's
-    ; concluded {<host> invite-guest @self /aux <occ> /succ} (guest).
+    ; concluded {<host> invite-guest @self <occ> /succ} (guest).
     (occasion (.anchors host held-on)
       (.decorations (.states host venue held-on hours))
       (.. dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day))
@@ -882,8 +882,8 @@
         (.. white grey))
       (.. blue green red))
     ; A man's own colouring, each its own family, never the colour of a thing.
-    ; How each persists: (persistence ..) - a man's gender, eyes and nose never change, he grows only
-    ; taller, balder and older, and his hair colour and girth change seldom; the rest as they will.
+    ; How each persists: (persistence ..) - a man's gender, eyes, nose and height never change, he grows
+    ; only balder and older, and his hair colour and girth change seldom; the rest as they will.
     (hair-color (.persistence rarely)
       (dark-haired (.coarse)
         (.. black-haired brown-haired auburn-haired))
@@ -910,7 +910,7 @@
       (.. ugly plain-looking beautiful))
     (girth (.persistence rarely)
       (.. thin medium-girth fat))
-    (height (.persistence one-way)
+    (height (.persistence fixed)
       (.. short medium-height tall))
     ; How a man moves, each manner named for its cause: limping is a lame leg (born so, or
     ; later a leg injury), shuffling age, drunken-stagger drink.

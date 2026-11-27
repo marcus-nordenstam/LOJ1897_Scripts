@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; The UNLAWFUL grievance outlets - one rule per way of spending a standing
-; {@self pressure <kind> /aux <focus>} belief on a crime against its focus.
+; {@self pressure <kind> <focus>} belief on a crime against its focus.
 ;
 ; Each rule is an INTENDER: a role binds the grievance itself (the durable REASON, read never
 ; re-minted), a latched (chance ...) tip resolves on the crime, and the intent it mints - caused

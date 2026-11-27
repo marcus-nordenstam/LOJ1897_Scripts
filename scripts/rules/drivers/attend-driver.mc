@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; attend drivers - the DESIRES that raise the occasion tasks. Learning of an
 ; occasion is ordinary mail: reading the invitation letter he learns the host invited him
-; ({<host> invite-guest @self /aux <occ> /succ}) and the occasion ({<occ> held-on <date>}). The
+; ({<host> invite-guest @self <occ> /succ}) and the occasion ({<occ> held-on <date>}). The
 ; invitation, or organizing the occasion himself, obliges him to attend
 ; (reflexes/obligation-attend.mc); these drivers read that obligation and fire the DOING when the
 ; day has come, only the held-on date test riding (when). A day gone by unattended lapses

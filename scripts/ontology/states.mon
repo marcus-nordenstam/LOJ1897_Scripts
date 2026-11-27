@@ -38,7 +38,7 @@
 
 ; meet: an arranged meeting between two people; the aux carries the
 ; venue. A tryst-note's writing quotes it ({author meet recipient
-; /aux <hotel>}) - the paper that names the place.
+; <hotel>}) - the paper that names the place.
 (.state meet (.tar [k human] @object) (.aux ?))
 
 ; threaten: a conditional the subject presses on the target, told to him and held by both -
@@ -89,7 +89,7 @@
 ; justify: a held cognitive narrative that frames a past or
 ; planned act as acceptable.
 ; Target is a `narrative` kind ({@self justify they-deserved-it
-; /aux <victim>}). Pre-perpetration deliberation events mint
+; <victim>}). Pre-perpetration deliberation events mint
 ; justify on the chosen harmful branch as the actor commits;
 ; post-perpetration the actor-POV reaction row mints it when
 ; moral-violation pressure crosses threshold. Each held
@@ -122,7 +122,7 @@
 ; contributions (Class II). FOUR orthogonal scalars; the structural tie
 ; (bond) is the separate `relationship` block, NOT part of this vector.
 ; The continuous magnitude lives in the _stance_by_object cache; the
-; belief stores only the crossed BAND in /aux (a *_band kind,
+; belief stores only the crossed BAND in its aux (a *_band kind,
 ; concepts.mon), re-minted on a band crossing like skill-level. The
 ; neutral middle has no belief. appraisal_input so a band change
 ; recontextualizes the target's past acts. Non-@excl: one belief per
@@ -268,9 +268,9 @@
 ; human one. Non-exclusive - a venture may have several backers.
 ; A non-passive rename is an open ruling.
 (.state backed-by (.tar [k human|org] @object) (.disclosure acquaintance+))
-; suspect: {victim suspect culprit /aux <act-clause>} - whom
-; the holder believes wronged them, the aux quoting the act
-; suspected of. Minted when filing a crime report whose
+; suspect: {holder suspect culprit <act-clause>} - whom the
+; holder believes did the act the aux quotes, whoever it
+; wronged. Minted when filing a crime report whose
 ; grievance names its actor; the crime_report letter carries
 ; the same sentence for the player. Non-exclusive - several
 ; suspicions may stand at once.
@@ -282,12 +282,12 @@
 ;      <human>} + {<occ> date <date>} are the CONSTITUTIVE identity pair
 ;      (recall-or-mint keys on them, so two occasions sharing a host OR a
 ;      venue stay distinct); {<occ> venue <building>} + {<occ> hours
-;      <start> /aux <end>} describe it. No env occasion entity exists; the
+;      <start> <end>} describe it. No env occasion entity exists; the
 ;      shared host + venue + date anchors are what make every attendee's
 ;      local occasion object refer to the same gathering.
 ;  (b) the per-holder APPOINTMENT: {@self organize <occ>} = I am throwing
 ;      it (host). A guest's appointment is the host's concluded act,
-;      {<host> invite-guest @self /aux <occ> /succ}, the host's own memory
+;      {<host> invite-guest @self <occ> /succ}, the host's own memory
 ;      of it and the guest's from reading the letter.
 ; ---- occasion_agenda ----
 (.state host (.tar [k human] @object))
@@ -309,12 +309,12 @@
 ; (interest -> skill-level -> calling), emitted by the action pipeline as an
 ; act decorated (track-skill-level <domain>) is performed - skill accrues on
 ; completion, decays over time, and thresholds into a rung
-; (skill_level_pipeline_plan.md). Target is the decoration's domain; /aux is
+; (skill_level_pipeline_plan.md). Target is the decoration's domain; the aux is
 ; the earned rung. Exclusive per domain (a new rung supersedes the prior),
 ; handled by the pipeline's band-emit.
 (.state skill-level (.tar ?) (.aux) (.disclosure stranger+) (.self-known))
 ; school-grades: the credential earned on graduating a school - target
-; is the school/curriculum, /aux the letter grade (A..F), rolled from the
+; is the school/curriculum, the aux the letter grade (A..F), rolled from the
 ; school_grades table on graduating (graduate-from-study).
 (.state school-grades (.tar ?) (.aux [k school-grade]))
 ; serve: military / naval service, a seeded biographical
@@ -380,7 +380,7 @@
 (.state obligation (.tar ?) (.aux ?) (.motivation) (.disclosure acquaintance+) (.talkable))
 (.state duty-holder (.tar [k human] @object) (.aux [k task]))
 ; Education life-cycle. study names the field a pupil reads and the
-; school they read it at ({@self study <field> /aux <school>});
+; school they read it at ({@self study <field> <school>});
 ; schooling is the schooling-level outcome left behind when the
 ; pupil leaves. A graduate's credential is the `diploma` document
 ; noun (things.mon) - already a state, so no diploma relation is

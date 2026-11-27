@@ -2,7 +2,7 @@
 ; grievance-macros - the shared scoring vocabulary the pressure-response rules
 ; (rules/intenders/grievance-*.mc, rules/drivers/grievance-*.mc) compose their drive from.
 ;
-; A standing {@self pressure <kind> /aux <focus>} belief is a grievance: something
+; A standing {@self pressure <kind> <focus>} belief is a grievance: something
 ; happened, it is directed at someone, and it has not been spent. Each response rule
 ; owns ONE outlet for it and reads its drive from here: how hot the grievance is
 ; (pressure-intensity), how far the actor's disposition tilts toward that CLASS of

@@ -106,7 +106,7 @@
       (.. eyebrows))
     ; Meals & food. The leaves double as the OCCASION vocabulary the
     ; evidence layer samples ("the wine, at supper") - a poisoning's
-    ; consume record carries one of these as its /aux occasion, chosen
+    ; consume record carries one of these as its aux occasion, chosen
     ; consistently with the victim's habit beliefs. Victorian table:
     ; breakfast / luncheon / tea / supper alongside the plain lunch /
     ; dinner.
@@ -425,7 +425,7 @@
           ; rendezvous channel.
           (.. love-letter tryst-note)
           ; The repeat-demand coercion pass's physical demand note
-          ; ({blackmailer coerce victim /aux <demand>}), routed down
+          ; ({blackmailer coerce victim <demand>}), routed down
           ; the covert letter channel. Its own kind so the per-kind
           ; cache caps don't share a budget with conspiracy letters.
           (.. blackmail-note)
@@ -486,7 +486,7 @@
         ; spawns at the buyer's home; sales-record spawns at the
         ; selling shop. Both serve as physical evidence a detective
         ; can find later. The shopkeeper additionally holds a
-        ; `{shopkeeper sell <item> /aux <buyer>}` belief; that
+        ; `{shopkeeper sell <item> <buyer>}` belief; that
         ; memory is the richest queryable signal until writings
         ; patterns on these documents are wired.
         (.. receipt sales-record root-npc-knowledge-doc for-sale-listing)

@@ -38,7 +38,7 @@
 ; supper THIS month is not something you write to a man about, so a same-month occasion
 ; posts nothing and reaches only whoever is already there. A guest whose home @self
 ; cannot place gets no letter - there is nowhere to send it. His concluded
-; {@self invite-guest <guest> /aux <occ> /succ} is what takes each friend off this list.
+; {@self invite-guest <guest> <occ> /succ} is what takes each friend off this list.
 ; ONE LETTER AT A TIME. The ?guest role admits every friend still uninvited, so without
 ; the lock the whole list is raised at once - and every one of them wants its own
 ; {@self CREATE-ENTITY [k invitation-letter]}, which is the SAME act for all of them.

@@ -3,7 +3,7 @@
 ; coercion").
 ;
 ; PURE .mc (no C++ generator). An actor holding a standing coercion anchor
-; ({@self extort X /aux <demand>}, the ONGOING verb state the silence_coerce
+; ({@self extort X <demand>}, the ONGOING verb state the silence_coerce
 ; perpetration terminal mints - the `coerce` TASK label commits as a
 ; point-interval act-record and would never read back as standing) re-presses
 ; the demand monthly. The ?victim role has NO reducer, so the rule fires once
