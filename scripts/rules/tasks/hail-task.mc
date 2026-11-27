@@ -55,7 +55,7 @@
     (clear-hail-in (bb-read ?hail talk))
     (let-go-talk (bb-read ?hail talk)))
   (opening-transition
-    (give-up 5 min)
+    (give-up 1 min)
     (sequence
       (stage
         (effects
