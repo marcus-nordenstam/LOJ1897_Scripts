@@ -353,3 +353,15 @@ $person(Q_NP)
 :: realize-only
 .
 
+; Where an act was, said after it: the space by its address, "in" a room and "at" a building.
+:AT_PLACE
+
+"in $where(ADDRESS)"
+[address $where(ADDRESS) room $room(KIND) ]
+:: realize-only
+.
+
+"at $where(ADDRESS)"
+[address $where(ADDRESS) room _ ]
+:: realize-only
+.
