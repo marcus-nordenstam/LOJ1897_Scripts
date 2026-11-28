@@ -96,6 +96,29 @@ $form(FORM)
 
 ; Then non-formulaics:
 
+; Not knowing is a whole message, (msg [] @unknown), never a sentence of one: a bare @unknown is no
+; pattern, so the player could not say it.
+"I don't know"
+( msg [] @unknown )
+.
+
+"I'm not sure"
+( msg [] @unknown% )
+.
+
+" i cannot say "
+( msg [] @unknown )
+:: parse-only
+.
+" i have no way of knowing "
+( msg [] @unknown )
+:: parse-only
+.
+" i couldn't tell you "
+( msg [] @unknown )
+:: parse-only
+.
+
 "$st(ST)"
 ( msg [] $st(ST) )
 .

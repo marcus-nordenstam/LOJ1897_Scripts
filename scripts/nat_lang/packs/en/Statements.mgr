@@ -15,14 +15,6 @@
 :: intro realize-only
 .
 
-"I don't know"
-@unknown
-.
-
-"I'm not sure"
-@unknown%
-.
-
 "I don't know, maybe"
 @maybe
 :: realize-only
