@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
-; provisioning (think) - keeping the household LARDER stocked. The
-; larder is THE KITCHEN (every inhabited home has one - world-gen aborts
-; otherwise), and ONE cook per household owns the errand.
+; provisioning - keeping the household LARDER stocked. The larder is THE
+; KITCHEN (every inhabited home has one - world-gen aborts otherwise), and the
+; one cook its household's board names owns the errand (thinks/household-cook-think.mc).
 ;
 ; THE ERRAND, STOPGAPPED: the shopping errand - to the shop he knows sells provisions
 ; (tasks/provision-task.mc), the basket carried home by provision-rearm (tasks/carry-home-task.mc)
@@ -16,11 +16,12 @@
 ; The kitchen resolves from the cook's own spatial index of the home.
 
 (driver want-provisions-driver
-  (role ?home {@self household-cook ?home}
-              (spatial ?home room [k kitchen]): ?kitchen
-    (when (< (believed-pile-count ?kitchen [k food]) (larder_low_water)))
-    (declare-utility duty)
-    (effects (maintain-proposal {@self stock-larder ?kitchen} /quit-trying-on-fail))))
+  (role ?household [k household] {@self member-of ?household} (cooks-for ?household)
+    (role ?home {@self home ?home}
+                (spatial ?home room [k kitchen]): ?kitchen
+      (when (< (believed-pile-count ?kitchen [k food]) (larder_low_water)))
+      (declare-utility duty)
+      (effects (maintain-proposal {@self stock-larder ?kitchen} /quit-trying-on-fail)))))
 
 ; ---- the delivery drive ------------------------------------------------------
 ; Laden with food: carry it home to the kitchen (tasks/carry-home-task.mc). 900 on the road

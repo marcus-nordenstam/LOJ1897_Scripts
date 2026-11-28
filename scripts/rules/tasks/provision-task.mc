@@ -7,7 +7,8 @@
 (task {@self provision ?shop}:?provision
   (belief-timeout 2 h)
   (tar [k shop] @object)
-  (role ?home {@self household-cook ?home}
+  (role ?household [k household] {@self member-of ?household} (cooks-for ?household)
+  (role ?home {@self home ?home}
               (spatial ?home room [k kitchen]): ?kitchen
     (and
       (try
@@ -21,4 +22,4 @@
           (effects (maintain-proposal {@self PROVISION ?cap}))))
       (try
         (belief {@self PROVISION ? /succ /caused_by ?provision}
-          (effects (set-outcome ?provision /succ)))))))
+          (effects (set-outcome ?provision /succ))))))))

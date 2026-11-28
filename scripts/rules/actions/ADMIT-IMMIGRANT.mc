@@ -12,7 +12,8 @@
 ; what kept this out of the think: the gatekeeper decides to admit someone, the
 ; world decides which house is standing empty. The pick is RANDOM - taking the
 ; first rowhouse on the register lodged every newcomer who ever arrived in the
-; same building.
+; same building. He joins the household of the home he is put in, or founds it
+; when nobody lives there (join-home-household).
 ; ----------------------------------------------------------------------------
 
 (include "../../macros/tunables.mc")
@@ -31,4 +32,8 @@
     (table-sample-weighted gender_dist value weight): ?gender
     (make-human ?imm-home [k lower] ?gender): ?newcomer
     (check (substantial ?newcomer))
+    (enter-mind ?newcomer)
+    (observe ?imm-home): ?known-home
+    (join-home-household ?known-home lodger)
+    (exit-mind)
     (set-outcome ?ADMIT-IMMIGRANT /succ)))

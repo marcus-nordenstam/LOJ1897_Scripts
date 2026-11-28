@@ -35,3 +35,6 @@
 ; uses:
 ;   (belief  ... (believes {@self  age-band ?peer_band}))
 ;   (role ?other ... (believes {?other age-span ?peer_band}))
+
+; The age a child is first his own master: younger, he stays where he is (small-child-driver).
+(define-macro small-child-years () 6)

@@ -67,25 +67,6 @@
                           [[owner ?tuc-name] [is-org @false] [struck @false]]))
   (seat-org-head ?art ?tuc-wp ?tuc-reg ?head-role))
 
-; found-households - every founder's household is an org he holds himself and his co-founders
-; members of. Founders under one roof are seated in its first room (make-human), so at
-; bootstrap the room they stand in is the home they share.
-(define-func found-households ()
-  (for-each ?h (env-entities [k human])
-    (found-household ?h)))
-
-(define-func found-household (?h)
-  (spatial ?h space /env): ?fh-room
-  (enter-mind ?h)
-  (o [k household] {@self member-of @o}): ?fh-household
-  (begin-belief {@self member-of ?fh-household})
-  (for-each ?m (env-entities [k human])
-    (if (and (not (= ?m ?h)) (= (spatial ?m space /env) ?fh-room))
-        (then
-          (observe ?m): ?fh-member
-          (begin-belief {?fh-member member-of ?fh-household}))))
-  (exit-mind))
-
 ; join-parishes - every founder belongs to the parish: he knows the church org by its articles,
 ; as its head does (seat-org-head), and is a member of it.
 (define-func join-parishes ()

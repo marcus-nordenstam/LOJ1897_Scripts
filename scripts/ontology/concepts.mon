@@ -552,14 +552,11 @@
           ; and is sold / inherited / dissolved by the ordinary org
           ; lifecycle - being a landlord is therefore not a special case.
           (.. estate)))
-      ; The staffed domestic establishment of a quality home (manor /
-      ; townhouse). Founded by the staff-household pass with the household
-      ; head as founder, seated at the home itself; employs maid / cook /
-      ; steward / gardener through the ordinary org machinery, so its
-      ; employee-register doubles as the servants' wage-book and the
-      ; establishment is inherited with the rest of the estate
-      ; (propagate_death's inherit_or_dissolve_orgs). The staff are the
-      ; interception / surveillance surface (see Docs/hsim/hsim_social.md).
+      ; Everyone who lives in one home: one shared object per home, its
+      ; members recorded on its public board (bbk-member, boards/household.mc)
+      ; and each in his own {@self member-of ..} (funcs/household.mc). A man
+      ; joins it as he comes to live there and leaves it as he moves out or
+      ; dies; it lives while it has a member.
       (.. household)))
 
   ; Intoxicants - the abstract substance an NPC can form a `craving` for

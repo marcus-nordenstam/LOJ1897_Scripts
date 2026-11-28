@@ -108,6 +108,8 @@
   (talk-wonder-life-aim ?cross-b ?cross-a)
 
   (found-household ?teller)
+  (found-household ?tell-first)
+  (found-household ?tell-second)
   (talk-befriend ?teller ?tell-first)
   (talk-befriend ?teller ?tell-second)
   (talk-wonder-life-aim ?teller ?tell-first)

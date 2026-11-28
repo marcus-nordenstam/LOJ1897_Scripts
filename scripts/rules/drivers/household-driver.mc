@@ -51,8 +51,8 @@
 (driver set-mealtimes-driver
   (cooldown 1 m try-until-succ)
 
-  ; The COOK is the woman of the house - self-identified from @self's OWN gender
-  ; belief (mental, no household-cook scan) - a CACHED self-gate filter. ?home is
+  ; The woman of the house sets them - self-identified from @self's OWN gender
+  ; belief - a CACHED self-gate filter. ?home is
   ; a CACHED role: home + no-supper-hour tested against the SAME candidate, and
   ; the role BINDS ?home for the effects. Whichever adult woman fires first sets
   ; the hours; the (not supper-hour) filter then empties for the whole household.
@@ -64,6 +64,5 @@
         (declare-utility want)
         (effects (maintain-proposal {@self set-mealtimes ?household}))))))
 
-; (plan_provisioning / set_shop_schedule are GONE: provisioning is the
-; pressure-driven cook errand in thinks/provisioning_think.mc - the kitchen
-; larder count IS the schedule.)
+; (Provisioning is the pressure-driven cook errand in drivers/provisioning-driver.mc - the
+; kitchen larder count IS the schedule.)

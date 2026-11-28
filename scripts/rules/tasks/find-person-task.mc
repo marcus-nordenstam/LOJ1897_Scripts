@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; find-person ?person [?place] - come to know where ?person is. Given ?place, a building or a unit,
-; he wanders it; else he wanders, in turn, the places he would find him: the premises he last saw
+; he wanders it until he knows ?person is there, whatever older sight of him says; else he wanders, in turn, the places he would find him: the premises he last saw
 ; him in, his home, his workplace, the house at his address. Knowing his box or his space again
 ; concludes it; a place searched without sight of him, or one he cannot get into, is struck off,
 ; and none left fails it. Preparation: finding the man is never what a pursuit of him was for.
@@ -11,7 +11,8 @@
   (tar [k human] @object)
   (aux ?)
   (preparatory)
-  (success-cond (placed ?person))
+  (success-cond (or (and (substantial ?place) (within-place ?person ?place))
+                    (and (unsubstantial ?place) (placed ?person))))
   (preemptive-or
     (try (belief (substantial ?place) (not (premises-searched ?place ?find-person))
            (effects (maintain-proposal {@self wander ?place} /tolerate-fail))))

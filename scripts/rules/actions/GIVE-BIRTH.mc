@@ -9,9 +9,11 @@
 ; The father is read off her body (pregnant-by), never handed in by her mind: a
 ; body bears its child whoever she takes the father to be, or if she has no idea.
 ;
-; PHYSICAL ONLY. A newborn gets a body, its parents' traits and the knowledge of
-; who bore it. It gets no name - CHRISTEN gives it - and no nationality, class or
-; home: those are beliefs, and an action may not read beliefs (action-purity).
+; PHYSICAL ONLY. A newborn gets a body, its parents' traits, the knowledge of
+; who bore it and her home, ?home, which the give-birth task hands in: the child
+; lives where its mother does, and takes her home and household (take-home). It
+; gets no name - CHRISTEN gives it - and no nationality or class: those are
+; beliefs, and an action may not read beliefs (action-purity).
 ; The mother's own beliefs about the child - her bond, the end of her pregnancy -
 ; are the give-birth task's (tasks/give-birth-task.mc), which reads the child off
 ; this act's `created`.
@@ -31,8 +33,7 @@
 (include "../../funcs/age.mc")
 (include "../../funcs/money.mc")
 
-(action {@self GIVE-BIRTH}:?GIVE-BIRTH
-  (lint-waive action-target)
+(action {@self GIVE-BIRTH ?home}:?GIVE-BIRTH
   (motor all)
   (xaction ?xgive-birth)
   (presentation
@@ -66,6 +67,8 @@
     (enter-mind ?baby)
     (observe ?xgive-birth.subject): ?known-mother
     (begin-belief {@self mother ?known-mother})
+    (observe ?xgive-birth.target): ?known-home
+    (take-home ?known-home child)
     (exit-mind)
     ; She sees the child she bore, and the give-birth task takes it from there.
     (observe ?baby): ?known-baby

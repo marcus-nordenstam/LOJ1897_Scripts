@@ -529,9 +529,6 @@
 ; recalling or imagining it from the articles.
 (.state declares-org (.tar [k org] @excl @object))
 
-; household-cook - @self is THE cook of <home> (one per household,
-; elected via the home's public-bb `cook` marker; provisioning_think).
-(.state household-cook (.tar [k unit] @excl @object))
 
 ; The relations that were once minted for a noun by its declaration (a noun IS
 ; a state) are declared here, one row per noun the corpus uses as a relation,

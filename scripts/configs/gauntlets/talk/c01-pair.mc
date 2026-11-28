@@ -46,7 +46,9 @@
   (talk-wed ?opener ?hailed)
   (talk-wed ?opener-u ?hailed-u)
   (found-household ?hailed)
-  (found-household ?hailed-u))
+  (found-household ?opener)
+  (found-household ?hailed-u)
+  (found-household ?opener-u))
 
 (define-func c01-validate ()
   (cast opener): ?opener

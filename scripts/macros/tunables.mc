@@ -192,7 +192,6 @@
 
 ; The household cook's public-bb claim lifetime, in sim seconds: how long a posted claim
 ; keeps the rest of the household from claiming the kitchen.
-(define-macro cook_marker_ttl_seconds () 3600)
 
 ; The utility of taking up a hail he is not bound to, in the want band - whom he is answering is the
 ; act's own utility (act-utility) - and in the obligation band from a man he answers to and from a law

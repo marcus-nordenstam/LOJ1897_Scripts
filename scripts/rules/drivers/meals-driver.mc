@@ -237,7 +237,7 @@
             [/feasible (eat-affordable [k supper] ?venue)]))))))
 
 ; (PROVISIONING - the cook keeping the kitchen larder stocked - lives in
-; thinks/provisioning_think.mc; the general carry-to-a-place chain in
+; drivers/provisioning-driver.mc; the general carry-to-a-place chain in
 ; thinks/bring_think.mc. Meals only EAT here.)
 
 ; (EATING OUT is folded into the unified eat aspect above: want-eat-out-pub /

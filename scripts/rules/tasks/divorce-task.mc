@@ -4,7 +4,8 @@
 ; puts an unfaithful wife away. He tells her to her face that he is no longer her
 ; husband - a state, so she adopts it as told - and only then repudiates her in his own
 ; mind: his spouse bond ends, she is a fallen woman to him (the gossip channel carries
-; the disgrace; betrothal / love-match exclude her), and his tenancy belief for her ends.
+; the disgrace; betrothal / love-match exclude her). She stays in his household while she lives
+; in his home.
 ; Her half is hers: thinks/put-away-think.mc, on the told repudiation.
 ;
 ; Telling comes first because the proposer is cast on his spouse bond: ending it first
@@ -30,7 +31,4 @@
       (effects
         (end-belief {@self spouse ?partner})
         (begin-belief {?partner prototype [k fallen-woman]})
-        (for-each ?edw-h (every {@self home ?})
-          (bind ?edw-h.target ?edw-home)
-          (end-belief {?edw-home tenant ?partner}))
         (set-outcome ?divorce /succ)))))
