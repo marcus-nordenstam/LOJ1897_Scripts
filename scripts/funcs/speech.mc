@@ -72,20 +72,18 @@
   (bind (nth (k-formulaic-office-field) ?msg) ?kind)
   (absorb-heard-fact (begin-belief {?speaker job (o ?kind {?speaker job @o})}) ?SAY))
 
-; (asked-clause ?speaker) - the fact a line ?speaker says to @self now answers: the question of the
-; inquire @self has made of him and still waits on (awaited-inquire, funcs/talk.mc) - the fact @self
-; wondered about when that caused the asking, else the clause the question searched; @nothing when
-; @self waits on no answer of his.
+; (asked-clause ?speaker) - the fact a line ?speaker says to @self now answers: the clause the question
+; of the inquire @self has made of him and still waits on (awaited-inquire, funcs/talk.mc) asks, what it
+; asks left open (clausify); a question that asks no clause - which man one is, who he is - answers the
+; man @self wondered about when that caused the asking. @nothing when @self waits on no answer of his.
 (define-func asked-clause (?speaker)
   (bind @nothing ?answered)
   (bind (awaited-inquire ?speaker) ?inquire)
   (if (is-belief ?inquire)
       (then
-        (bind ?inquire.auxiliary ?asked-msg)
-        (bind (nth (k-msg-first-content-field) ?asked-msg) ?asked-content)
-        (bind (nth 1 ?asked-content) ?answered)
+        (bind (clausify (nth (k-msg-first-content-field) ?inquire.auxiliary)) ?answered)
         (bind (caused-by ?inquire {@self wonder ?}) ?wonder)
-        (if (is-belief ?wonder)
+        (if (and (not (is-clause ?answered)) (is-belief ?wonder))
             (then (bind ?wonder.target ?answered)))))
   ?answered)
 

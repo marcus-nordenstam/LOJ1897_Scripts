@@ -655,13 +655,13 @@
 ; Where a man was at a time the asker names (Times.mgr): "where were you at nine last night",
 ; "where was John yesterday morning".
 "where $verb(VERB|be) $who(Q_NP) $when(WHEN)"
-( whereabouts-then $who(Q_NP) $when(WHEN) )
+( any <whereabouts $who(Q_NP) $when(WHEN) [/order latest]> )
 .
 "where did $who(Q_NP) [go|spend] $when(WHEN)"
-( whereabouts-then $who(Q_NP) $when(WHEN) )
+( any <whereabouts $who(Q_NP) $when(WHEN) [/order latest]> )
 .
 "[can|could] you account for $who(POSS) whereabouts $when(WHEN)"
-( whereabouts-then $who(POSS) $when(WHEN) )
+( any <whereabouts $who(POSS) $when(WHEN) [/order latest]> )
 .
 
 ; Who was with him, when he left, what he did next: at the time the talk is about (?_then, the last
@@ -679,24 +679,24 @@
 ( every <who-there ?_there ?_then ?_you> )
 .
 ; What he saw there and then, and what a man was doing or did: a line that tells what was going on,
-; or what happened (funcs/witness.mc).
+; or what happened (the forms' answers, funcs/witness.mc).
 "what did you see [there|] $when(WHEN)"
-( seen-there ?_there $when(WHEN) ?_I )
+( every <seen-at ?_there $when(WHEN) [/aspect progressive]> )
 .
 "what did you see [there|]"
-( seen-there ?_there ?_then ?_I )
+( every <seen-at ?_there ?_then [/aspect progressive]> )
 .
 "what was $who(Q_NP) doing $when(WHEN)"
-( doing-then $who(Q_NP) $when(WHEN) ?_I )
+( every <doing $who(Q_NP) $when(WHEN) [/aspect progressive]> )
 .
 "what was $who(Q_NP) doing"
-( doing-then $who(Q_NP) ?_then ?_I )
+( every <doing $who(Q_NP) ?_then [/aspect progressive]> )
 .
 "what did $who(Q_NP) do $when(WHEN)"
-( done-then $who(Q_NP) $when(WHEN) ?_I )
+( every <doing $who(Q_NP) $when(WHEN)> )
 .
 "what did $who(Q_NP) do"
-( done-then $who(Q_NP) ?_then ?_I )
+( every <doing $who(Q_NP) ?_then> )
 .
 ; How he knows what he told: who told him, or that he saw it himself.
 "who told you [that|so|it|]"
