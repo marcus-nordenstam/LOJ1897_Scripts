@@ -475,7 +475,7 @@
         (membership-roll (.anchors name))
         ; job-posting - the notice a recruiting officer pins to the parish board: a
         ; table of job-kind / org-name / apply-at (the address to present oneself at),
-        ; the application form's twin. Read, it yields the reader's own beliefs about a
+        ; the application doc-table's twin. Read, it yields the reader's own beliefs about a
         ; vacancy at a named org - never the org's private bookkeeping.
         (.. job-posting)
         ; A hotel's guest book: the

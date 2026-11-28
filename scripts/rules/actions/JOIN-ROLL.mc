@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; join-roll ?roll - THE one dumb membership-write: file @self's row onto the club roll
 ;; ?roll the proposing task resolved (perceived at the club's premises). Pen changes

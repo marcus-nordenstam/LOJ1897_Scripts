@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; resign-club - the DOING of resigning from my own club: call at a clubhouse, strike
 ;; my row off my club's roll, and give up my membership belief. Focusless - a man

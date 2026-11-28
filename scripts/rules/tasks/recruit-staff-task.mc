@@ -11,12 +11,12 @@
 ;   open, no notice     -> post-ad ?org ?job
 ;   filled, notice up   -> remove-ad ?org ?job
 ;   a notice stands     -> collect-applications ?wp (the office post, once a day)
-;   a form unread       -> read-doc ?app            (reading it is hearing of the man)
+;   a doc-table unread       -> read-doc ?app            (reading it is hearing of the man)
 ;   a man, a seat       -> draft-verdict ?p [k offer-letter]
 ;   a man, no seat      -> draft-verdict ?p [k rejection-letter]
 ;   a man at the counter-> hire-applicant ?man ?job (first through the door)
 ;   the shift over       -> the (cease ..) says so, and nothing else concludes it
-; Every rung reads what he now KNOWS - the beliefs the book and the forms put there -
+; Every rung reads what he now KNOWS - the beliefs the book and the doc-tables put there -
 ; never what this task instance has done, which cannot span a shift.
 ; ----------------------------------------------------------------------------
 
@@ -87,8 +87,8 @@
                 (none {@self collect-applications ?wp /succ /during ?today /maybe-during}))
           (effects (maintain-proposal {@self collect-applications ?wp}))))
 
-      ; BACK FOR THE NEXT FORM: the round brings in one, and once it is read the pile may hold
-      ; more - the read form in hand is the sign, and the round disposes of it.
+      ; BACK FOR THE NEXT DOC-TABLE: the round brings in one, and once it is read the pile may hold
+      ; more - the read doc-table in hand is the sign, and the round disposes of it.
       (try
         (lock)
         (role ?spent [k application] (spatial ?spent held-by @self)
@@ -97,9 +97,9 @@
                     {?org display-ad ?}
             (effects (maintain-proposal {@self collect-applications ?wp})))))
 
-      ; READ each form in hand, ONE AT A TIME. Reading is how the man on it comes to be
-      ; known. The lock matters: this proposes a TASK per form, and every activation's
-      ; proposal sits in the pipeline's task table at once - a stack of forms overflowed it
+      ; READ each doc-table in hand, ONE AT A TIME. Reading is how the man on it comes to be
+      ; known. The lock matters: this proposes a TASK per doc-table, and every activation's
+      ; proposal sits in the pipeline's task table at once - a stack of doc-tables overflowed it
       ; (measured: t_task_util cap 16, August). A man reads one paper at a time anyway.
       (try
         (lock)
@@ -107,7 +107,7 @@
                                    -{@self READ ?app /succ}
           (effects (maintain-proposal {@self read-doc ?app}))))
 
-      ; THE OFFER: an unanswered form, the man who wrote it, an unfilled seat of his kind.
+      ; THE OFFER: an unanswered doc-table, the man who wrote it, an unfilled seat of his kind.
       ; The gate is "am I already drafting a verdict of ANY kind to ANYBODY" - a live pipeline
       ; lookup, true while a draft is proposed OR running - so one letter is begun at a time
       ; and finished before the next; per-man it would begin one draft per applicant and stack
@@ -125,7 +125,7 @@
         ; one, and has not been answered about it: ONE role. The seat is HIS filter's own free
         ; var, never a second role: a filter that names another role's var is a join, and a
         ; join admits nobody here (measured twice, the second role cast first or last, while
-        ; the same filters as one role admit every man as his form is read).
+        ; the same filters as one role admit every man as his doc-table is read).
         (role ?p [k human] {?p apply-for ?job /succ}
                            {?job org ?org}
                            -{? job ?job}

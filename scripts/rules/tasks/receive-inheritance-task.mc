@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; inherit (task) - a kinsman settles a deceased relative's estate by the will.
 ;;

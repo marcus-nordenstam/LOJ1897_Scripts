@@ -1,10 +1,10 @@
 ; ----------------------------------------------------------------------------
-; prepare-application ?job - write and envelope a job application FORM for ONE seat: pen
+; prepare-application ?job - write and envelope a job application DOC-TABLE for ONE seat: pen
 ; the blank, fill the applicant / home / seat fields (the seat's kind, its org's name and
 ; its line - what lets the reader land on the same seat object), address it to the org's
-; door. One sequence: the form it fills is the one it CREATED, kept under the running
+; door. One sequence: the doc-table it fills is the one it CREATED, kept under the running
 ; task's own key, so a restarted errand re-reads that key instead of penning a second
-; form. The form is left for the mail chain.
+; doc-table. The doc-table is left for the mail chain.
 ; ----------------------------------------------------------------------------
 
 (task {@self prepare-application ?job}:?prepare-application
@@ -22,7 +22,7 @@
                                (bb-write ?prepare-application application ?app)])))))
 
     ; The paper must be WITHIN REACH - the very thing WRITE checks - so the stage that
-    ; proposes WRITE is what guarantees it. An errand interrupted mid-form leaves the
+    ; proposes WRITE is what guarantees it. An errand interrupted mid-doc-table leaves the
     ; blank where it lay, and the stage HOLDS until he is back at it.
     (stage
       (when (spatial @self can-reach ?app)
@@ -40,7 +40,7 @@
         (if (unsubstantial (attr ?app writing))
             (then (maintain-proposal
                     {@self write-doc ?app (table-msg [/addressee ?orgName /address ?wpAddress]
-                                                 application_form
+                                                 application_doc_table
                                                  [[applicant ?myName] [home ?myAddress]
                                                   [job-kind ?jk] [org-name ?orgName]
                                                   [job-id ?line] [date ?today]])})))))

@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; record_sale ?dwell - the dumb ENV act of a purchase: transfer the record, nothing else.
 ;; Re-points ?dwell's registry title-deed to name @self (the authoritative transfer that

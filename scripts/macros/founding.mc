@@ -88,7 +88,7 @@
 ; knowledge channel: the founder consults the published listings, claims the first row of
 ; the right kind (table-set the deed's owner + drop the row), and founds. No such row ->
 ; NOTHING is minted (no malformed org, no error).
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(define-macro found-org-seq (?org-kind ?head-role)
 ;  (do
 ;    (free-premises-for ?org-kind): ?wp
@@ -115,7 +115,7 @@
 
 ; List building ?b, by its address, on every for-sale listing - a building the land registry
 ; holds a deed for.
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(define-macro list-for-sale (?b)
 ;  (if (substantial (title-deed-of ?b))
 ;    (then
@@ -124,7 +124,7 @@
 
 
 ; claim-deed ?b - @self's name goes on the land registry's deed for building ?b.
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(define-macro claim-deed (?b)
 ;  (do
 ;    (title-deed-of ?b): ?cd-deed
@@ -146,7 +146,7 @@
 ;     ?club-kind - the rolled club kind value ([k race-club] / [k athletic-club])
 ; ----------------------------------------------------------------------------
 
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(define-macro found-club-seq (?club-kind)
 ;  (do
 ;    (free-premises-for ?club-kind): ?wp
@@ -203,7 +203,7 @@
 ; must already be on the book - every caller matches his row before getting here.
 ; ?reg is handed IN, never re-derived: a man taken on off a NOTICE never read the articles,
 ; so he holds no {?org employee-register ?reg} belief - he found the book by perceiving it.
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(define-macro employ-beliefs (?org ?wp ?job-kind ?level ?reg)
 ;  (do
 ;    (begin-belief {?wp occupant @self})
@@ -222,7 +222,7 @@
 ;          (begin-belief {?job since (time year)})
 ;          (stamp-shift-hours ?job ?job-kind ?eb-shift)))))
 
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(define-macro hire-beliefs (?art ?job-kind ?level)
 ;  (do
 ;    ; --- learn the org off the articles: a new hire READs the incorporation page.
@@ -270,7 +270,7 @@
 ; line, so the line has to exist before they are minted. That ordering is why this does
 ; not go through hire-beliefs - it would derive the org a second time, and the register
 ; has to be in hand before the write, not after.
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(define-macro hire-seq (?art ?job-kind ?level)
 ;  (do
 ;    ; --- the register and premises the articles name, found where they stand: @self is at

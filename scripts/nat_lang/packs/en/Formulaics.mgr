@@ -30,7 +30,7 @@
 "It is over between us"                                                        ( formulaic [] breakup ) .
 
 ; Letter envelope lines. "Signed, <name>" is the AUTHOR rider, "To <name>" the
-; ADDRESSEE rider: the composer (compose_nl_msg) lifts a (/rider ..) form into the
+; ADDRESSEE rider: the composer (compose_nl_msg) lifts a (/rider ..) pattern into the
 ; msg's rider list, never its content, and decode resolves @i / @you from them.
 ; $name(PNAME) takes a proper name ([n ...]) or a ?var bound to a name-symbol.
 ; Case-insensitive via the lowercasing preprocess.

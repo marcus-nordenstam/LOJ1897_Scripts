@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; inherit - the named heir effects the estate (replaces C++ inherit_estate /
 ;; inherit_or_dissolve_orgs). @self reads the public registers - no cross-mind

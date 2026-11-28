@@ -11,7 +11,7 @@
 (define-func count-orgs-isa (?kind)
   (bind 0 ?n)
   (for-each ?art (env-entities [k articles-of-incorporation])
-    (form-match (attr ?art writing) articles_form [/org-kind ?coi-kind])
+    (doc-table-match (attr ?art writing) articles_doc_table [/org-kind ?coi-kind])
     (if (is-a ?coi-kind ?kind) (then (+= ?n 1))))
   ?n)
 
@@ -29,14 +29,14 @@
 ; @nothing when none stands.
 (define-func articles-premises (?art)
   (bind @nothing ?found)
-  (form-match (attr ?art writing) articles_form [/workplace ?ap-addr])
+  (doc-table-match (attr ?art writing) articles_doc_table [/workplace ?ap-addr])
   (building-at (address-premises ?ap-addr)): ?ap-bldg
   (flip (substantial ?ap-bldg) (premises-place ?ap-bldg) @nothing))
 
 (define-func articles-register (?art)
   (bind @nothing ?found)
   (articles-premises ?art): ?ar-wp
-  (form-match (attr ?art writing) articles_form [/org-name ?ar-name] [/register ?ar-kind])
+  (doc-table-match (attr ?art writing) articles_doc_table [/org-name ?ar-name] [/register ?ar-kind])
   (for-each ?book (env-entities ?ar-kind)
     (if (and (= (attr ?book name) ?ar-name)
              (or (spatial ?book building ?ar-wp /env) (spatial ?book unit ?ar-wp /env)))
@@ -56,7 +56,7 @@
 (define-func headless-charter (?kind)
   (bind @nothing ?found)
   (for-each ?art (env-entities [k articles-of-incorporation])
-    (form-match (attr ?art writing) articles_form [/org-kind ?hc-kind] [/owners ?hc-owners])
+    (doc-table-match (attr ?art writing) articles_doc_table [/org-kind ?hc-kind] [/owners ?hc-owners])
     (if (and (is-a ?hc-kind ?kind) (nothing ?hc-owners))
       (then
         (bind ?art ?found)

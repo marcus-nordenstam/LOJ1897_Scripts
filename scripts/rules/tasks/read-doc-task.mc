@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; read-doc ?doc - go to a document and READ it. The one generic "read that paper" task:
-; the wage book in the back office, an application form in hand, a deed on a desk. Getting
+; the wage book in the back office, an application doc-table in hand, a deed on a desk. Getting
 ; there is the task's job (go handles a room in another building as well as the next
 ; room); reading is READ's. Concluded once THIS activation's READ has succeeded.
 ; ----------------------------------------------------------------------------
@@ -16,7 +16,7 @@
              (then (set-outcome ?read-doc /succ))))
   (and
     (try
-      ; AT HAND is held OR in the room: a form in the hand has no space to walk to.
+      ; AT HAND is held OR in the room: a doc-table in the hand has no space to walk to.
       (belief (not (spatial ?doc held-by @self))
                   (not (spatial ?doc co-located @self))
                   (substantial (spatial ?doc space))

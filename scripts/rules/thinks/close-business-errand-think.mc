@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; close_business_errand (think) - the go/dwell think rungs of the
 ;; business-failure split. The winding-up act lives in npc-act/close_business_errand.mc.

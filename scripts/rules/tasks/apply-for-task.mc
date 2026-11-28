@@ -7,7 +7,7 @@
 ; letter in the home post: reading an offer-letter drives accept-job-offer
 ; (job-search-think), a rejection-letter drives nothing.
 ;
-; One sequence: home, form, post, done; each stage reads the world for what is already
+; One sequence: home, doc-table, post, done; each stage reads the world for what is already
 ; done. Its precondition is that he knows the home out-box (knows-thing-in), which find-thing
 ; achieves.
 ; ----------------------------------------------------------------------------
@@ -31,10 +31,10 @@
           (if (empty (spatial @self hold [k application]))
               (then (maintain-proposal {@self prepare-application ?job})))))
 
-      ; THE FORM I WROTE and have not posted - the memory of the WRITE, never a form merely
-      ; near: a housemate's form seen at home months ago still stands co-located in a
+      ; THE DOC-TABLE I WROTE and have not posted - the memory of the WRITE, never a doc-table merely
+      ; near: a housemate's doc-table seen at home months ago still stands co-located in a
       ; stale belief with its env attrs reading true (measured: it was pushed out of the
-      ; officer's hand into this man's out-box). The form is never in hand (measured).
+      ; officer's hand into this man's out-box). The doc-table is never in hand (measured).
       (stage
         (role ?app [k application] (spatial @self can-reach ?app)
                                    {@self WRITE ?app ? /succ}

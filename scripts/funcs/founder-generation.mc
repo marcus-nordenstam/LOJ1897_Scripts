@@ -47,7 +47,7 @@
 
 ; charter-head-pos ?art - the head's job for the org kind ?art charters.
 (define-func charter-head-pos (?art)
-  (form-match (attr ?art writing) articles_form [/org-kind ?chp-kind])
+  (doc-table-match (attr ?art writing) articles_doc_table [/org-kind ?chp-kind])
   (flip (table-match public_orgs kind ?chp-kind head-pos ?chp-hp)
         ?chp-hp
         (flip (table-match cornerstone_businesses kind ?chp-kind head-pos ?chp-cb) ?chp-cb @nothing)))
@@ -63,7 +63,7 @@
   (check (substantial ?tuc-reg))
   (take-premises ?tuc-wp)
   (name @self): ?tuc-name
-  (add-table-entry ?art (table-entry articles_form owners
+  (add-table-entry ?art (table-entry articles_doc_table owners
                           [[owner ?tuc-name] [is-org @false] [struck @false]]))
   (seat-org-head ?art ?tuc-wp ?tuc-reg ?head-role))
 
@@ -91,7 +91,7 @@
 (define-func join-parishes ()
   (bind @nothing ?jp-art)
   (for-each ?art (env-entities [k articles-of-incorporation])
-    (form-match (attr ?art writing) articles_form [/org-kind ?jp-kind])
+    (doc-table-match (attr ?art writing) articles_doc_table [/org-kind ?jp-kind])
     (if (is-a ?jp-kind [k church-org])
         (then
           (bind ?art ?jp-art)

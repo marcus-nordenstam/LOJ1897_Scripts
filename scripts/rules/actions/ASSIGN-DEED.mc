@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; ASSIGN-DEED ?building ?assignee - make the deed of a building @self owns over to
 ;; ?assignee (a person, or an org's articles) and give up his own claim to it.

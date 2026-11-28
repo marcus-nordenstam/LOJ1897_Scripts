@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; LIST-FOR-SALE ?building - put a building @self owns up for sale: its deed goes on every
 ;; for-sale listing, and he knows it is on the market. Whether to sell is the proposer's.

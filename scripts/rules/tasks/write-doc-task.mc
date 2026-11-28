@@ -5,7 +5,7 @@
 ;
 ; A document is written WHERE IT LIES. Co-presence is the room, not the hand - a
 ; letter made on the desk is written at the desk - so a man who has wandered off
-; between making it and penning it walks back, and a form already in his hand has no
+; between making it and penning it walks back, and a doc-table already in his hand has no
 ; room to walk to.
 ;
 ; EVERY task that pens something proposes THIS, never WRITE directly. WRITE asserts
@@ -19,7 +19,7 @@
   (tar [k document] @object)
   (and
     (try
-      ; AT HAND is held OR in the room: a form in the hand has no space to walk to.
+      ; AT HAND is held OR in the room: a doc-table in the hand has no space to walk to.
       (belief (not (spatial ?doc held-by @self))
                   (not (spatial @self can-reach ?doc))
                   (substantial (spatial ?doc space))

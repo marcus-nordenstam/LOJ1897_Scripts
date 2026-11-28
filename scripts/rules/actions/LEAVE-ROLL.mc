@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; leave-roll ?roll - THE one dumb membership-strike: drop @self's row from the club roll
 ;; ?roll the proposing task resolved. The twin of JOIN-ROLL. A membership leaves nothing

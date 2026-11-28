@@ -1,9 +1,9 @@
 ; ----------------------------------------------------------------------------
 ; take-applications ?stack - the office post round: the recruiting officer lifts the next
 ; unread application off ?stack into his hand. He does not read it here - recruit-staff reads
-; the form in hand. A form already read is spent: one in his hand is destroyed before the next
+; the doc-table in hand. A doc-table already read is spent: one in his hand is destroyed before the next
 ; is lifted, one met on the pile is destroyed as he goes round. A man has two hands, so the
-; round brings in one form; recruit-staff sends him back for the next once it is read.
+; round brings in one doc-table; recruit-staff sends him back for the next once it is read.
 ; ----------------------------------------------------------------------------
 
 (task {@self take-applications ?stack}:?take-applications

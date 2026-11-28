@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; Clubs and societies (Phase 7; the join / resign / found cycle moved here
 ;; from Phase 6 - club_joining and club_resignation need clubs to exist, and
@@ -55,7 +55,7 @@
 ;;; blackballed; the matching pool is restricted to the candidate's class
 ;;; band (a working man does not join a gentlemen's club). Permissive when the
 ;;; cached belief is missing - a new adult appraised before december still
-;;; reads @fail and is not excluded by the (not (= ...)) form.
+;;; reads @fail and is not excluded by the (not (= ...)) pattern.
 ;(think club_joining
 ;  (cooldown 1 m try-once)
 ;  (rng-stream behaviour)

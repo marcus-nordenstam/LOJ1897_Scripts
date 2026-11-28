@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; seek-appointment ?art - take up a senior official's post in the org ?art declares: give
 ;; up his present post, go to the org's premises, enter himself on its register at the

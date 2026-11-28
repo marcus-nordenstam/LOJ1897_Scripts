@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; FOUND-ORG ?org-kind ?head-role - found an organisation of ?org-kind, @self at its head
 ;; as ?head-role. The founding sequence is found-org-seq's, as for a business (FOUND) or a

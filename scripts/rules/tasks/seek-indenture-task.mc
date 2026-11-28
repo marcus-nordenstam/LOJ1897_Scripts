@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; seek-indenture ?art - the DOING of taking up an apprenticeship: go to the master's
 ;; premises, ENROL on the wage book as a clerk (trainee entry), then come to know the

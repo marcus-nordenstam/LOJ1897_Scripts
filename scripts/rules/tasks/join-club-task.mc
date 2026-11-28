@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; join-club ?art - the DOING of joining a club: go to the clubhouse, JOIN-ROLL onto its
 ;; roll, and come to know myself a member. The decision (clubs_think club_joining)

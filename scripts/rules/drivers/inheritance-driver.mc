@@ -25,7 +25,7 @@
 
 ; Open the settle task on learning a relative died. Any kinsman may attend the
 ; reading; only the one the will names ends up claiming.
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(think settle_inheritance
 ;  (cooldown 1 m try-until-succ)
 ;  (role ?dead {?dead condition [k dead]}

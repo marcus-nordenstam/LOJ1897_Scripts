@@ -14,7 +14,7 @@
 ; articles doc ?art (a goal focus or a {?org record ?art} bind); these recover the
 ; org OBJECT off the reader's own {?org record ?art} belief, then read the org's
 ; constitutive founder belief.
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(define-macro org-founder (?art ?f)
 ;  (and (any {?art_org record ?art})
 ;       {?art_org founder ?f}))

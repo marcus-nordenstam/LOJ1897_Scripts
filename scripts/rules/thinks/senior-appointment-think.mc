@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; senior_appointment (Phase 9.3). An exemplary, high-prestige adult is
 ;; appointed to a senior public post (church / hospital / agency). The post a

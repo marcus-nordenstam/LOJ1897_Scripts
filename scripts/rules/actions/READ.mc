@@ -6,7 +6,7 @@
 ;
 ; TWO kinds of writing. SENTENCES (a letter, a will) adopt through the writing codec -
 ; the sanctioned cross-mind write-through-paper, the written twin of hearing speech:
-; @self comes away holding whatever the page asserts. A FORM (a table) asserts nothing
+; @self comes away holding whatever the page asserts. A DOC-TABLE (a table) asserts nothing
 ; by itself; what its cells MEAN is content, so READ branches on the document's kind
 ; and reasons the beliefs out here. A job-posting reads as a VACANCY at a named org: a
 ; seat known by its org and line with nobody believed to hold it - the same fact @self
@@ -44,7 +44,7 @@
       ; An OFFER describes the seat whole - level, salary, shift - so the man holds the job
       ; fully decorated before he walks in; the word at the counter has only to make it his.
       (on [k offer-letter]
-        (if (and (form-match (attr ?doc writing) offer_letter_form
+        (if (and (doc-table-match (attr ?doc writing) offer_letter_doc_table
                              [/applicant ?vname] [/job-kind ?vjk] [/org-name ?vorg-name]
                              [/job-id ?vline] [/level ?vlevel] [/salary ?vsalary] [/shift ?vshift])
                  (substantial ?vjk) (substantial ?vorg-name) (substantial ?vline))
@@ -64,7 +64,7 @@
       ; A REJECTION names the seat and nothing more. The same slots as the offer's: one
       ; branch of a switch runs, and the action's slots are counted across all of them.
       (on [k rejection-letter]
-        (if (and (form-match (attr ?doc writing) rejection_letter_form
+        (if (and (doc-table-match (attr ?doc writing) rejection_letter_doc_table
                              [/job-kind ?vjk] [/org-name ?vorg-name] [/job-id ?vline])
                  (substantial ?vjk) (substantial ?vorg-name) (substantial ?vline))
             (then
@@ -73,7 +73,7 @@
               (begin-belief {?vjob org ?vorg})
               (begin-belief {?vjob job-id ?vline}))))
       (on [k job-posting]
-        (if (and (form-match (attr ?doc writing) job_posting_form
+        (if (and (doc-table-match (attr ?doc writing) job_posting_doc_table
                              [/job-kind ?jk] [/org-name ?org-name] [/job-id ?job-id]
                              [/apply-at ?apply-at])
                  (substantial ?jk) (substantial ?org-name) (substantial ?apply-at))
@@ -90,11 +90,11 @@
       ; An APPLICATION names a MAN, so reading one is hearing of him: a name and an
       ; address is a specific someone, realis and UNPERCEIVED - @self has heard of him
       ; and never met him, and the day he walks in the two are reconciled on the name. What the
-      ; form says is then held about HIM, in the ordinary states anybody is described
+      ; doc-table says is then held about HIM, in the ordinary states anybody is described
       ; by, rather than in a private vocabulary of the paper's own.
       ;
-      ; And he APPLIED: a completed apply-for, inferred from the form being on the desk
-      ; at all. A born-ended record of another man's act, dated by the form's own date
+      ; And he APPLIED: a completed apply-for, inferred from the doc-table being on the desk
+      ; at all. A born-ended record of another man's act, dated by the doc-table's own date
       ; line, which is how a deed is remembered - not a state invented to stand in for
       ; one. The paper needs no tie to the man beyond that: the apply-for IS the tie.
       ; The WAGE BOOK: one line per seat. The line IS the seat's identity (org, job-id),
@@ -130,7 +130,7 @@
                     (else (for-each ?display-ad (every {?eorg display-ad ?ejob})
                             (end-belief ?display-ad))))))))
       (on [k application]
-        (if (and (form-match (attr ?doc writing) application_form
+        (if (and (doc-table-match (attr ?doc writing) application_doc_table
                              [/applicant ?aname] [/home ?ahome] [/job-kind ?ajk]
                              [/org-name ?aorg-name] [/job-id ?aline] [/date ?adate])
                  (substantial ?aname) (substantial ?ahome) (substantial ?ajk)
@@ -156,7 +156,7 @@
       ; its identity, so two readings of one invitation land on one occasion and
       ; the host's own copy and the guest's refer to the same evening.
       (on [k invitation-letter]
-        (if (and (form-match (attr ?doc writing) invitation_letter_form
+        (if (and (doc-table-match (attr ?doc writing) invitation_letter_doc_table
                              [/occasion-kind ?iokind] [/host ?ihost-name] [/venue ?ivenue]
                              [/held-on ?idate] [/from-hour ?ifrom] [/to-hour ?ito])
                  (substantial ?iokind) (substantial ?ihost-name)

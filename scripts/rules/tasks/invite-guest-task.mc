@@ -4,7 +4,7 @@
 ; runs for a verdict letter, because it is the same physical job. Its precondition is that he
 ; knows the home out-box (knows-thing-in), which find-thing achieves.
 ;
-; The letter is a FORM, like an application or a job notice: a two-column table the
+; The letter is a DOC-TABLE, like an application or a job notice: a two-column table the
 ; reader looks up by field. READ's invitation branch reasons the occasion back out of
 ; those cells.
 ;
@@ -56,7 +56,7 @@
                         [/postlude (bind (bb-read ?CREATE-ENTITY created) ?ltr)
                                    (bb-write ?invite-guest letter ?ltr)])))))
 
-        ; The FORM. An occasion is a nameless abstract object and cannot be named in a msg as
+        ; The DOC-TABLE. An occasion is a nameless abstract object and cannot be named in a msg as
         ; itself, so the letter carries the facts that CONSTITUTE it - whose it is, when,
         ; where, between which hours - and the reader rebuilds his own occasion from them.
         ; Host by NAME and venue by ADDRESS: the two things a stranger can resolve.
@@ -73,7 +73,7 @@
             (if (unsubstantial (attr ?ltr writing))
                 (then (maintain-proposal
                         {@self write-doc ?ltr (table-msg [/addressee ?guest-name /address ?guest-address]
-                                                     invitation_letter_form
+                                                     invitation_letter_doc_table
                                                      [[occasion-kind ?occ-kind]
                                                       [host ?my-name]
                                                       [venue ?venue-address]

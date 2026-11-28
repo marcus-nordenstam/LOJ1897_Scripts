@@ -85,7 +85,7 @@
 ; SELF-POV (telepathy purge CAT-2): the clerk is the sole deliberator - he weighs
 ; his OWN standing (diligence / repute / wealth, all self-beliefs) and resolves to
 ; buy into a firm. @self, no counterpart mind is read.
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(think business_partnership
 ;  (cooldown 1 m try-once)
 ;  (rng-stream business)
@@ -150,7 +150,7 @@
 ; completion does the real (found-org) commit - so the business is founded at the
 ; bank, by the man himself, leaving the founding documents (the clue trail) and the
 ; co-presence a witness would see, instead of a faceless world-rule edit.
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(think business_founding
 ;  (cooldown 1 m try-once)
 ;  (rng-stream business)
@@ -200,7 +200,7 @@
 ; (orgs-below-population-floor ...) gate is LIVE, so it stops minting once
 ; the town is at floor; a small (chance) throttles the per-month volume so the
 ; goal->commit lag cannot overshoot far. Premises availability self-limits it too.
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(think business_homeostat
 ;  (cooldown 1 m try-once)
 ;  (rng-stream business)

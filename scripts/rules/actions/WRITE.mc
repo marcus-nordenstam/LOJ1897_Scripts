@@ -1,16 +1,16 @@
 ; ----------------------------------------------------------------------------
 ; write ?doc ?sentence - THE one document-writing action: inscribe ?sentence into
 ; ?doc's writing, APPENDING to whatever is already there. Pen changes paper, one
-; sentence at a time. A FORM is written the same way: ?sentence is then a
-; (table-msg <form> [[field value] ..]) - the wrapper is what makes a table legal to carry
+; sentence at a time. A DOC-TABLE is written the same way: ?sentence is then a
+; (table-msg <doc-table> [[field value] ..]) - the wrapper is what makes a table legal to carry
 ; on an act, since a bare LIST may never sit in a belief's subject / target / aux,
-; exactly as (msg ..) wraps a clause. A form fills a BLANK paper, which then holds the
-; (table-msg ..) itself, riders and all; a reader reads it with (form-match ..).
+; exactly as (msg ..) wraps a clause. A doc-table fills a BLANK paper, which then holds the
+; (table-msg ..) itself, riders and all; a reader reads it with (doc-table-match ..).
 ; Composed entirely from general funcs: read the current writing ((attr ?doc writing));
 ; if blank, write the penned message; else append the sentence as a new arg of the
 ; existing (msg ..) with add-func-arg. Reading (READ) adopts every sentence back. A doc is created first (CREATE-ENTITY), then WRITTEN;
 ; the composing + which sentences to write are the task's job. The ENVELOPE rides on
-; the message as riders - (table-msg [/addressee ?name /address ?addr] <form> ..) - and is
+; the message as riders - (table-msg [/addressee ?name /address ?addr] <doc-table> ..) - and is
 ; stamped onto the paper here: addressee for the sorter at the door, destination for
 ; the mail service. Absent riders stamp nothing.
 ;

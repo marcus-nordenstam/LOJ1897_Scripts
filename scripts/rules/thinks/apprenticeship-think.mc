@@ -10,7 +10,7 @@
 ; ----------------------------------------------------------------------------
 
 
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(think apprenticeship_start
 ;  (cooldown 1 m try-once)
 ;  (rng-stream apprenticeship)

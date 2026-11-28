@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; adopt-aoc - read an articles-of-incorporation FORM into @self's org beliefs.
+; adopt-aoc - read an articles-of-incorporation DOC-TABLE into @self's org beliefs.
 ;
 ; A page names, it never points: its owners by name, the workplace by its address, and the
 ; book by its kind - the book carries the org's name - so each resolves to whatever @self
@@ -13,7 +13,7 @@
 
 (define-func adopt-aoc (?art)
   (do
-    (form-match (attr ?art writing) articles_form
+    (doc-table-match (attr ?art writing) articles_doc_table
         [/org-kind ?ok] [/org-name ?onm] [/workplace ?owp] [/register ?oreg] [/owners ?oowners])
     (o ?ok {?art declares-org @o}): ?org
     (begin-belief {?art declares-org ?org})

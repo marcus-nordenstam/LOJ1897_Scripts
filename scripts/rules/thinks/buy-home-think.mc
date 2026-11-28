@@ -1,4 +1,4 @@
-; DORMANT - this lane never ran; revived on the form deeds / articles with its own gauntlet.
+; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;; ----------------------------------------------------------------------------
 ;; buy-home - the DEMAND side of the property market (per-NPC replacement for the
 ;; omniscient world-act/housing_market.mc buy stage). A seeker LEARNS what is for
