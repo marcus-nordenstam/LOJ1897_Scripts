@@ -19,7 +19,7 @@
 
 (action {@self READ ?doc}:?READ
   (motor eyes-motor)
-  (tar @excl)
+  (tar @excl @thing)
   (presentation
     (preroll 0.0) (in 0.4) (out 0.4))
   (track-skill-level [k literacy])

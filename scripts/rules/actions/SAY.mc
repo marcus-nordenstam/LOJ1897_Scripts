@@ -25,11 +25,11 @@
     (proc-anim tell)
     (preroll 0.0) (in 0.1) (out 0.1))
   (xaction ?xsay)
-  (sub @msgAuthor [k human] @object)   
+  (sub [k human] @object)   
   (tar @msg @excl @pattern) 
   ; OPTIONAL by declaration: an absent audience is a BROADCAST, which is a first-class
   ; SAY form (confide / expose / humiliate / the burial announcement all use it).
-  (aux @msgAudience ?)
+  (aux @other ?)
   ; THE LENGTH IS THE WORDS: the seconds the line takes to say as the world holds it - the words
   ; the sound and the subtitle carry - when he is presented, and never under a second for anyone,
   ; so no reply shares a second with what it answers.
