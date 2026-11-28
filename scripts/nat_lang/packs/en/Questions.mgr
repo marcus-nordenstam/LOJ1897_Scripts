@@ -183,12 +183,12 @@
 .
 
 ; whereabouts on the night of a crime - the alibi question. Anchored on the
-; victim: the start of the answerer's {victim condition dead} belief (<dead>); band-interval takes that day's night, past midnight; whereabouts-on
-; returns the PLACE of the answerer's most recent placed episode overlapping it.
+; victim: the start of the answerer's {victim condition dead} belief (<dead>); band-interval takes that day's night, past midnight;
+; <whereabouts> [/order latest] is the space of the answerer's latest begun episode then.
 ; No memory -> @unknown ("I don't know"). The answerer is ?_you (the suspect
 ; being questioned).
 "where were you the night $person(Q_NP) [was #kill-verb|died]"
-( whereabouts-on ?_you ( band-interval ( any <dead $person(Q_NP) [/asks start]> ) [k night] ) )
+( any <whereabouts ?_you ( band-interval ( any <dead $person(Q_NP) [/asks start]> ) [k night] ) [/order latest]> )
 .
 
 ; specific interest (do you like X)
@@ -646,10 +646,10 @@
 ; --- 10. ALIBI (extends the crime-night set already above) -------------------
 
 "can you account for your whereabouts the night $person(Q_NP) died"
-( whereabouts-on ?_you ( band-interval ( any <dead $person(Q_NP) [/asks start]> ) [k night] ) )
+( any <whereabouts ?_you ( band-interval ( any <dead $person(Q_NP) [/asks start]> ) [k night] ) [/order latest]> )
 .
 "where were you the morning $person(Q_NP) was #kill-verb"
-( whereabouts-on ?_you ( band-interval ( any <dead $person(Q_NP) [/asks start]> ) [k morning] ) )
+( any <whereabouts ?_you ( band-interval ( any <dead $person(Q_NP) [/asks start]> ) [k morning] ) [/order latest]> )
 .
 
 ; Where a man was at a time the asker names (Times.mgr): "where were you at nine last night",
@@ -667,16 +667,16 @@
 ; Who was with him, when he left, what he did next: at the time the talk is about (?_then, the last
 ; time a line of it named) unless the question names one.
 "who [saw|was with] you $when(WHEN)"
-( who-was-there ( whereabouts-on ?_you $when(WHEN) ) $when(WHEN) )
+( every <who-there <whereabouts ?_you $when(WHEN)> $when(WHEN) ?_you> )
 .
 "who [saw|was with] you"
-( who-was-there ( whereabouts-on ?_you ?_then ) ?_then )
+( every <who-there <whereabouts ?_you ?_then> ?_then ?_you> )
 .
 "who [else|] was there $when(WHEN)"
-( who-was-there ?_there $when(WHEN) )
+( every <who-there ?_there $when(WHEN) ?_you> )
 .
 "who [else|] was there"
-( who-was-there ?_there ?_then )
+( every <who-there ?_there ?_then ?_you> )
 .
 ; What he saw there and then, and what a man was doing or did: a line that tells what was going on,
 ; or what happened (funcs/witness.mc).
@@ -706,13 +706,13 @@
 ( told-source ?_I how )
 .
 "[when|what time] did you leave [there|]"
-( reckoned-time ( next-episode ?_you ?_then go-to ) )
+( reckoned-time ( next-act ?_you ?_then go-to ) )
 .
 "what did you do [next|after that|then]"
-( next-episode ?_you ?_then )
+( next-act ?_you ?_then @nothing )
 .
 "what happened [next|after that|then]"
-( next-episode ?_you ?_then )
+( next-act ?_you ?_then @nothing )
 .
 
 ; --- 11. WITNESS: what a man had on --------------------------------------------

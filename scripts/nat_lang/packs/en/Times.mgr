@@ -1,7 +1,7 @@
 ; -----------------------------------------------------------------------------
 ; Times.mgr - when a thing was, as the asker puts it: a day, a part of a day, an
 ; hour read off the dial. A WHEN's MC is the absolute interval
-; it stands for, what (whereabouts-on ..) and the other interval readers take.
+; it stands for, what a /during reads.
 ; An hour is read off the dial with its half of the day unsaid ("at nine") unless
 ; a part of the day says it; (dial-interval ..) takes the latest reading that
 ; fits, the quarter-hour each side of it.

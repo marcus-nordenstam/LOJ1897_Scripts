@@ -232,6 +232,9 @@
 ; The most habits a witness gives in one line when nothing he saw answers.
 (define-macro k-told-habits () 2)
 
+; How long after an act a witness looks for what he did next: what he did after it is begun within it.
+(define-macro k-next-act-seconds () 43200.0)
+
 ; How many acts of one run a witness tells as what kept going on, not what was going on: two
 ; glasses are "she was drinking claret", three "she kept drinking claret".
 (define-macro k-kept-times () 3)

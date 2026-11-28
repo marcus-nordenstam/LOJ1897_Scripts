@@ -14,26 +14,33 @@
   (and (unsubstantial (caused-by ?act {?act.subject ? ? /task /ever}))
        (unsubstantial (caused-by ?act {?act.subject ? ? /action /ever}))))
 
-; The people the man places at ?where during ?when - an episode's actor, and anyone it names whom
-; the look that saw it showed him - each once, himself left out. @unknown when he cannot say where.
-(define-func who-was-there (?where ?when)
-  (if (unsubstantial ?where)
-      (then @unknown)
-      (else (every ?who {?who ? ? /during ?when /at ?where}
-                        {? ? ?who /during ?when /at ?where}
-                        {? ? ? ?who /during ?when /at ?where}
-              (where (and (is-object ?who) (is-a ?who [k human]) (!= ?who @self)))))))
-
 ; What ?who was doing during ?when, as the man holds it: the acts of his in that time that are the
 ; top of their chains.
 (define-func doing-during (?who ?when)
-  (every ?act {?who ? ? /during ?when}
+  (every ?act <doing ?who ?when>
     (where (and (is-act ?act) (top-act ?act)))))
 
 ; The acts the man holds done at ?where during ?when by anyone but himself, each the top of its chain.
 (define-func what-was-seen (?where ?when)
-  (every ?act {? ? ? /during ?when /at ?where}
+  (every ?act <seen-at ?where ?when>
     (where (and (is-object ?act.subject) (!= ?act.subject @self) (is-act ?act) (top-act ?act)))))
+
+; The act ?who did next, as the man holds it, after the one he was at during ?when - the latest begun
+; there at the top of its chain: the earliest other act of his at the top of its chain begun once that
+; act ended (once it began, while it goes on) and within (k-next-act-seconds) of it, of ?label unless
+; ?label is @nothing. @unknown when he holds no act then, or none after it.
+(define-func next-act (?who ?when ?label)
+  (bind (every /latest ?act <doing ?who ?when> (where (and (is-act ?act) (top-act ?act)))) ?then)
+  (if (= (count ?then) 0)
+      (then @unknown)
+      (else
+        (bind (head ?then) ?previous)
+        (bind (flip (eq (end-time ?previous) @ongoing) (start-time ?previous) (end-time ?previous)) ?after)
+        (bind (every /earliest ?act <doing ?who (interval ?after (+ ?after (seconds (k-next-act-seconds) s)))>
+                (where (and (is-act ?act) (top-act ?act) (>= (start-time ?act) ?after) (!= ?act ?previous)
+                            (or (nothing ?label) (eq ?act.label ?label)))))
+              ?next)
+        (flip (= (count ?next) 0) @unknown (head ?next)))))
 
 ; TELLING - what he saw done, as a line of beats (W1 rulings 15-20), in the order they began, at
 ; most (k-told-beats). A line that tells what was going on is said progressive ([/aspect
@@ -238,12 +245,12 @@
 ; to do then (or-habit).
 (define-func or-idle (?told ?who ?when)
   (cond (case (substantial ?told) ?told)
-        (case (substantial (any {?who ? ? /during ?when /at ?})) (formulaic [] response idle ?who))
+        (case (substantial (any <doing ?who ?when>)) (formulaic [] response idle ?who))
         (else (or-habit ?who ?when))))
 
 ; Where ?who was during ?when as the man holds it, else what ?who is wont to do then (or-habit).
 (define-func whereabouts-then (?who ?when)
-  (bind (whereabouts-on ?who ?when) ?where)
+  (bind (any <whereabouts ?who ?when [/order latest]>) ?where)
   (if (substantial ?where)
       (then ?where)
       (else (or-habit ?who ?when))))
@@ -254,7 +261,7 @@
 ; was not there - but she is in the Red Lion most evenings. @unknown when no habit answers either.
 (define-func or-habit (?who ?when)
   (bind (every ?habit {?who /pres frequent ? ?} (where (part-during ?habit.auxiliary ?when))) ?habits)
-  (bind (whereabouts-on @self ?when) ?mine)
+  (bind (any <whereabouts @self ?when [/order latest]>) ?mine)
   (bind (substantial ?mine) ?elsewhere)
   (for-each ?habit ?habits
     (if (and ?elsewhere (spatial ?mine building ?habit.target))
