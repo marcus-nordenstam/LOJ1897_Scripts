@@ -13,6 +13,7 @@
 ;     the line up after, as he does a hail that failed otherwise;
 ;   whoever it is said to would hear it (msg-in-earshot): out of earshot the line waits, and within a
 ;     talk his presence brings him back by its venue (tasks/maintain-social-presence-task.mc);
+;   one verbal act at a time: while a hail of his runs he says only its own lines (one-verbal-act);
 ;   presented, he holds the turn that talk gives: he asks for it and waits until it is handed to
 ;     him, a reply first of those waiting (line-rank).
 ; With all of it in hand he says the line as what he holds at stake lets him say it, its cost riding
@@ -30,18 +31,23 @@
 (define-func line-in-earshot (?audience ?msg)
   (or (unsubstantial ?audience) (msg-in-earshot ?audience ?msg)))
 
+; (one-verbal-act ?intent) - the line ?intent wants said is one of a hail's own, or no hail of @self's runs.
+(define-func one-verbal-act (?intent)
+  (or (hail-own-intent ?intent) (not (in-a-hail))))
+
 (driver {@self intent {@self SAY ?msg ?audience}}:?intent
   (and
     (try
       (lod presented)
-      (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (my-turn ?audience)))
+      (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (my-turn ?audience)
+                 (one-verbal-act ?intent)))
       (bind (formulate-utterance ?msg ?audience) ?vetted)
       (bind (voice-line (vetted-line ?vetted) ?audience) ?line)
       (effects (maintain-proposal {@self SAY ?line ?audience} [/cost (vetted-cost ?vetted)])))
     (try
       (lod unpresented)
       (sync talk @self ?audience)
-      (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg)))
+      (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (one-verbal-act ?intent)))
       (bind (formulate-utterance ?msg ?audience) ?vetted)
       (bind (voice-line (vetted-line ?vetted) ?audience) ?line)
       (effects (maintain-proposal {@self SAY ?line ?audience} [/cost (vetted-cost ?vetted)])))

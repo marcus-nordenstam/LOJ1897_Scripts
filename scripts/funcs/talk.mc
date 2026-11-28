@@ -590,6 +590,14 @@
 (define-func talk-participants (?talk)
   (bb-public-members ?talk bbk-roster))
 
+; (obliged-in-talk ?talk) - a participant of ?talk besides @self is one whose hail obliges him.
+(define-func obliged-in-talk (?talk)
+  (bind @false ?obliged)
+  (for-each ?participant (talk-participants ?talk)
+    (if (and (neq ?participant @self) (obligation-hail ?participant))
+        (then (bind @true ?obliged) (break))))
+  ?obliged)
+
 ; (out-of-shouting-distance ?talk) - nobody else on ?talk's board would hear @self shout: he has walked
 ; away from it.
 (define-func out-of-shouting-distance (?talk)
@@ -667,9 +675,13 @@
 ; (claim-hailable ?partner) - @self, open to hailing ?partner, takes the hail on both men unless another
 ; hail stands on either, held by the rule that asks until it lets go: the gate of every rule that
 ; proposes the hail, inside a (poll ..). A man in a talk hails only once he has left it
-; (preconditions.mc, out-of-talk).
+; (preconditions.mc, out-of-talk), and one saying a line only once it is said.
 (define-func claim-hailable (?partner)
-  (and (open-to-hail ?partner) (sync-acquire hail @self ?partner)))
+  (and (not (speaking)) (open-to-hail ?partner) (sync-acquire hail @self ?partner)))
+
+; (in-a-hail) - a hail of @self's runs: one verbal act at a time, he says no line but its own until it ends.
+(define-func in-a-hail ()
+  (substantial (any {@self hail ?})))
 
 ; (talk-between ?partner) - the talk @self and ?partner would talk in: ?partner's when he is
 ; in one with room, else @self's own with room, else @nothing - a new one. It is what every act of
@@ -1384,6 +1396,15 @@
           (if (and (neq ?line.subject @self) (eq ?line.auxiliary @self) (happened-since ?line ?part))
               (then (bind @true ?heard) (break))))))
   ?heard)
+
+; (spoke-in ?talk ?part) - ?talk's log holds a line @self said since he took his part ?part in it: the
+; talk has been had, not only opened.
+(define-func spoke-in (?talk ?part)
+  (bind @false ?spoke)
+  (for-each ?line (bb-public-read-keys ?talk bbk-line)
+    (if (and (eq ?line.subject @self) (happened-since ?line ?part))
+        (then (bind @true ?spoke) (break))))
+  ?spoke)
 
 ; (asked-home) - the question @self is answering searched a home: the address that answers it is
 ; the answer itself, never "at home". The question is the line of the respond he runs.
