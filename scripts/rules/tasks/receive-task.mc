@@ -21,13 +21,13 @@
       (when (spatial @self can-reach ?giver))
       (effects (maintain-proposal {@self AWAIT ?giver})))
     (try
-      (role ?held [k physical-object] (= (spatial ?held gripped-by) (spatial @self right-hand))
-        (when (and (spatial @self can-reach ?giver)
-                   (bb-public-read @self giving): ?thing
-                   (!= (spatial ?thing held-by) @self)
-                   (not (is-object (free-hand)))))
-        (when (poll (claim (set-down-spot ?held (spatial @self space)) ?held): ?spot))
-        (effects (maintain-proposal {@self put ?held ?spot}))))
+      (when (and (spatial @self can-reach ?giver)
+                 (bb-public-read @self giving): ?thing
+                 (!= (spatial ?thing held-by) @self)
+                 (not (is-object (free-hand)))
+                 (nth 0 (spatial (spatial @self right-hand) grip)): ?held))
+      (when (poll (claim (set-down-spot ?held (spatial @self space)) ?held): ?spot))
+      (effects (maintain-proposal {@self put ?held ?spot})))
     (try
       (when (and (spatial @self can-reach ?giver)
                  (bb-public-read @self giving): ?thing
