@@ -14,14 +14,15 @@
   (and (unsubstantial (caused-by ?act {?act.subject ? ? /task /ever}))
        (unsubstantial (caused-by ?act {?act.subject ? ? /action /ever}))))
 
-; The acts among ?beliefs that are the top of their chains.
-(define-func top-acts (?beliefs)
-  (every ?act ?beliefs
+; What ?who was doing during ?when, as the man holds it: the acts of his in that time that are the
+; top of their chains.
+(define-func doing-during (?who ?when)
+  (every ?act <doing ?who ?when>
     (where (and (is-act ?act) (top-act ?act)))))
 
-; The acts among ?episodes done by anyone but himself, each the top of its chain: what he saw done.
-(define-func seen-acts (?episodes)
-  (every ?act ?episodes
+; The acts the man holds done at ?where during ?when by anyone but himself, each the top of its chain.
+(define-func what-was-seen (?where ?when)
+  (every ?act <seen-at ?where ?when>
     (where (and (is-object ?act.subject) (!= ?act.subject @self) (is-act ?act) (top-act ?act)))))
 
 ; The act ?who did next, as the man holds it, after the one he was at during ?when - the latest begun
@@ -226,17 +227,17 @@
         (case ?progressive (set-msg-rider ?said aspect progressive))
         (else ?said)))
 
-; The answer to a question of <seen-at ?where ?when>, ?episodes what it found: what he saw done there
-; then, told to ?asker as ?riders say.
-(define-func told-seen (?episodes ?asker ?riders ?where ?when)
+; The answer to a question of <seen-at ?where ?when>: what he saw done there then, told to ?asker as
+; ?riders say.
+(define-func told-seen (?asker ?riders ?where ?when)
   (if (unsubstantial ?where)
       (then @unknown)
-      (else (telling (seen-acts ?episodes) ?riders ?asker))))
+      (else (telling (what-was-seen ?where ?when) ?riders ?asker))))
 
-; The answer to a question of <doing ?who ?when>, ?beliefs what it found: what ?who was doing or did
-; then, told to ?asker as ?riders say.
-(define-func told-doing (?beliefs ?asker ?riders ?who ?when)
-  (or-idle (telling (top-acts ?beliefs) ?riders ?asker) ?who ?when))
+; The answer to a question of <doing ?who ?when>: what ?who was doing or did then, told to ?asker as
+; ?riders say.
+(define-func told-doing (?asker ?riders ?who ?when)
+  (or-idle (telling (doing-during ?who ?when) ?riders ?asker) ?who ?when))
 
 ; The telling ?told of what ?who was doing during ?when, else, when he holds no act of ?who then but
 ; was where he saw him, that ?who did not seem to be doing much (ruling 4); else what ?who is wont
@@ -246,9 +247,10 @@
         (case (substantial (any <doing ?who ?when>)) (formulaic [] response idle ?who))
         (else (or-habit ?who ?when))))
 
-; The answer to a question of <whereabouts ?who ?when>, ?where what it found: that space, else what
-; ?who is wont to do then (or-habit).
-(define-func told-whereabouts (?where ?asker ?riders ?who ?when)
+; The answer to a question of <whereabouts ?who ?when>: where he was then, the space of the latest
+; begun, else what ?who is wont to do then (or-habit).
+(define-func told-whereabouts (?asker ?riders ?who ?when)
+  (bind (any <whereabouts ?who ?when [/order latest]>) ?where)
   (if (substantial ?where)
       (then ?where)
       (else (or-habit ?who ?when))))

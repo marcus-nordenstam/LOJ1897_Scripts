@@ -74,17 +74,22 @@
 
 ; (asked-clause ?speaker) - the fact a line ?speaker says to @self now answers: the clause the question
 ; of the inquire @self has made of him and still waits on (awaited-inquire, funcs/talk.mc) asks, what it
-; asks left open (clausify); a question that asks no clause - which man one is, who he is - answers the
-; man @self wondered about when that caused the asking. @nothing when @self waits on no answer of his.
+; asks left open (clausify); a question that asks no clause - which man one is, who he is - answers what
+; @self wondered about when that caused the asking, else the man it asks after. @nothing when @self waits
+; on no answer of his.
 (define-func asked-clause (?speaker)
   (bind @nothing ?answered)
   (bind (awaited-inquire ?speaker) ?inquire)
   (if (is-belief ?inquire)
       (then
-        (bind (clausify (nth (k-msg-first-content-field) ?inquire.auxiliary)) ?answered)
-        (bind (caused-by ?inquire {@self wonder ?}) ?wonder)
-        (if (and (not (is-clause ?answered)) (is-belief ?wonder))
-            (then (bind ?wonder.target ?answered)))))
+        (bind (nth (k-msg-first-content-field) ?inquire.auxiliary) ?question)
+        (bind (clausify ?question) ?answered)
+        (if (not (is-clause ?answered))
+            (then
+              (bind (nth 1 ?question) ?answered)
+              (bind (caused-by ?inquire {@self wonder ?}) ?wonder)
+              (if (is-belief ?wonder)
+                  (then (bind ?wonder.target ?answered)))))))
   ?answered)
 
 ; (adopt-not-knowing ?speaker ?SAY) - ?speaker answered "I don't know" (?SAY) to a question @self
