@@ -18,20 +18,20 @@
   (and
     ; REACH: route to the victim's known location, else their home.
     (try
-      (when (and (not (spatial ?victim co-located @self))
+      (when (and (not (near-enough [k reach] ?victim))
                  -{?victim awareness [k unconscious]}
                  (spatial ?victim space)))
-      (effects (maintain-proposal {@self go-to ?victim})))
+      (effects (maintain-proposal {@self go-to ?victim [k reach]})))
     (try
       (role ?vhome {?victim home ?vhome}
-        (when (and (not (spatial ?victim co-located @self))
+        (when (and (not (near-enough [k reach] ?victim))
                    -{?victim awareness [k unconscious]}
                    (unknown (spatial ?victim space))))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
 
-    ; THE BEATING: PUNCH a co-present, conscious victim.
+    ; THE BEATING: PUNCH a conscious victim within reach.
     (try
-      (when (and (spatial ?victim co-located @self)
+      (when (and (near-enough [k reach] ?victim)
                  -{?victim condition [k dead]}
                  -{?victim awareness [k unconscious]}))
       (declare-utility always-pick)

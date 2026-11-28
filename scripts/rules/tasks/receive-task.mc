@@ -15,8 +15,8 @@
       (effects (maintain-proposal {@self RECEIVE ?giver})))
     (try
       (when (and (alive ?giver)
-                 (not (spatial @self can-reach ?giver))))
-      (effects (maintain-proposal {@self go-to ?giver})))
+                 (not (stands [k reach] ?giver))))
+      (effects (maintain-proposal {@self go-to ?giver [k reach]})))
     (try
       (when (spatial @self can-reach ?giver))
       (effects (maintain-proposal {@self AWAIT ?giver})))

@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; stay-in-talk (drivers) - @self is in a talk while he holds his part in it,
-; {?talk participant @self}: hail or take-up begins it and leaving ends it (leave-talk,
+; {?talk participant @self}: hail or take-up begins it and leaving ends it (clear-participant,
 ; funcs/talk.mc). What he says in it keys off that part. While anyone else is in it his body
 ; stays with them (tasks/maintain-social-presence-task.mc) for every reason he has to, each its own
 ; bid on it:

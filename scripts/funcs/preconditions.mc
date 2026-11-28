@@ -49,10 +49,14 @@
   (condition (flip (is-kind ?kind) (substantial (find-building-found ?kind)) @true))
   (achieve (maintain-proposal {@self find-building ?kind (current-exterior @self)})))
 
-; ?audience, a man, would hear and see him speak to him where he stands; a broadcast or a talk is
-; said where he stands. He goes to stand within earshot of him.
-(precondition at-earshot-in-sight (?audience)
-  (condition (flip (is-a ?audience [k human])
-                   (and (in-earshot ?audience [k speech]) (visible ?audience))
-                   @true))
-  (achieve (maintain-proposal {@self go-to ?audience earshot})))
+; He holds no part in a talk: one he is in he leaves first, and one he comes into while the act waits
+; to be chosen he leaves before it begins.
+(precondition out-of-talk ()
+  (condition (poll (unsubstantial (what-talk @self))))
+  (achieve (maintain-proposal {@self leave-talk (what-talk @self)})))
+
+; ?partner would hear him speak: he walks up to him, to the conversational distance, and the act goes
+; once he is in earshot while the walk runs on.
+(precondition at-talk-proximity (?partner)
+  (condition (poll (near-enough [k talk-distance] ?partner)))
+  (achieve (maintain-proposal {@self go-to ?partner [k talk-distance]})))

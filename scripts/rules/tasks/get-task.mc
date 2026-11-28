@@ -31,8 +31,8 @@
       (stage
         (bind (claim (what-stand-spot-in-reach ?item)) ?stance)
         (effects
-          (if (not (overlaps ?stance @self))
-              (then (maintain-proposal {@self go-to ?stance})))))
+          (if (not (stands [k on-spot] ?stance))
+              (then (maintain-proposal {@self go-to ?stance [k on-spot]})))))
       (stage
         (effects (maintain-proposal {@self take ?item}))))
     (try

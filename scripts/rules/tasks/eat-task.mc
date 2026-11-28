@@ -62,7 +62,7 @@
                 (if (not (spatial @self space ?room))
                     (then (maintain-proposal {@self enter-room ?room}))
                     (else (bind (claim (what-stand-spot-in-reach ?till)) ?spot)
-                          (if (is-spot ?spot) (then (maintain-proposal {@self go-to ?spot})))))))))
+                          (if (is-spot ?spot) (then (maintain-proposal {@self go-to ?spot [k on-spot]})))))))))
       (stage
         (effects
           (if (and (meal-unpaid ?meal ?place ?eat) (unsubstantial (coin-pile-in-hand @self)))
@@ -84,7 +84,7 @@
                   (if (not (spatial @self space ?room))
                       (then (maintain-proposal {@self enter-room ?room}))
                       (else (bind (claim (what-stand-spot-in-reach ?larder)) ?spot)
-                            (if (is-spot ?spot) (then (maintain-proposal {@self go-to ?spot}))))))))))
+                            (if (is-spot ?spot) (then (maintain-proposal {@self go-to ?spot [k on-spot]}))))))))))
       (stage
         (effects
           (if (substantial (any {?larder count >0}))

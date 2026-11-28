@@ -1,5 +1,5 @@
 ; talk-invariant I8 - a man in a crowded talk, four or more holding their part in it, is not hailed from
-; outside it. Judged in the second the hail begins, as hailable judged it: a talk that grows while the
+; outside it. Judged in the second the hail begins, as open-to-hail judged it: a talk that grows while the
 ; hail stands is not its fault.
 
 (define-macro k-crowded-talk () 4)

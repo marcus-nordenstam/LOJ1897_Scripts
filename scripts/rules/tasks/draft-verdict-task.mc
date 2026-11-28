@@ -79,8 +79,8 @@
           (belief {?org employee-register ?reg})
           (effects
             (if (and (= ?kind [k offer-letter])
-                     (not (spatial @self can-reach ?reg)))
-                (then (maintain-proposal {@self go-to ?reg})))))
+                     (not (stands [k reach] ?reg)))
+                (then (maintain-proposal {@self go-to ?reg [k reach]})))))
         (stage
           (belief {?org employee-register ?reg})
           (when {?p name ?rname}

@@ -1,16 +1,16 @@
 ; ----------------------------------------------------------------------------
-; hail ?partner - @self hails ?partner into a talk, from where ?partner would hear and see him say
-; it (at-earshot-in-sight: he walks there before the hail begins), while ?partner stays put. It is
+; hail ?partner - @self hails ?partner into a talk, from outside any talk of his own (out-of-talk: he
+; leaves the one he is in first) and from where ?partner would hear him (at-talk-proximity: he walks up
+; to him, and greets him once in earshot while the walk runs on), while ?partner stays put. It is
 ; the same hail at both levels of detail (funcs/talk.mc). It is made IN a talk, the one its opening
 ; goes into (what-talk-has-line): ?partner's when he is in one, where @self waits for its turn like anyone;
-; else @self's own; else a new one the opening makes, on whose board neither goes. The opening said
+; else a new one the opening makes, on whose board neither goes. The opening said
 ; to its end IS the hail: that talk's record of ?partner says he is hailed, by @self (bbk-hail,
 ; boards/talk.mc), and the hail keeps that talk. ?partner answers it on
 ; that record, taken or turned-down, and @self clears it when his hail is over. It happens within the
-; talk the two would talk in (talk-between, funcs/talk.mc): a talk of his hosts it only when it is
-; that one, so a hail into another talk competes with his part in his own, and only by outbidding it
-; takes him out of it (tasks/maintain-social-presence-task.mc). ?partner holds his part in it once he
-; takes the hail up (tasks/take-up-task.mc), @self his once it is taken up. Nobody hails one who is not hailable, and every proposer gates on it.
+; talk the two would talk in (talk-between, funcs/talk.mc). ?partner holds his part in it once he
+; takes the hail up (tasks/take-up-task.mc), @self his once it is taken up. Every proposer gates on
+; (claim-hailable ?partner), which takes the hail on both men from the decision on.
 ; One man's hail stands on ?partner at a time, and on @self (sync, held from its start to its end),
 ; and a hail is one verbal act with the answers to one and with a response (exclusive-group
 ; verbal-act): no man hails beside another hail of his, while he answers one, or while he responds
@@ -37,7 +37,7 @@
   (tar @excl [k human] @object)
   (exclusive-group verbal-act)
   (preparatory)
-  (preconditions (at-earshot-in-sight ?partner))
+  (preconditions (out-of-talk) (at-talk-proximity ?partner))
   (failure-cond (or (hail-turned-down ?partner)
                     (not (hail-stands-for ?partner))))
   (sync hail @self ?partner)
@@ -48,7 +48,7 @@
     (if (hail-accepted ?partner)
         (then
           (if (not (in-talk @self (hail-talk @self ?partner)))
-              (then (join-talk (hail-talk @self ?partner) ?hail)))
+              (then (record-participant (hail-talk @self ?partner) ?hail)))
           (set-outcome ?hail /succ)))
     (if (hail-turned-down ?partner)
         (then (note-turned-down ?partner)))
@@ -83,5 +83,5 @@
     (lint-waive cacheable-read-in-when)
     (when (hail-accepted ?partner))
     (effects
-      (join-talk (hail-talk @self ?partner) ?hail)
+      (record-participant (hail-talk @self ?partner) ?hail)
       (set-outcome ?hail /succ))))

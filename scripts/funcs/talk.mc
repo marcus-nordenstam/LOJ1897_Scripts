@@ -24,7 +24,7 @@
 ; boards. It is made IN a talk from its first instant: the one @self is in, else the hailer's
 ; own, else a new one its opening makes (record-line). Nobody goes on a talk's board by being
 ; hailed or by hailing: a man is on it (bbk-roster, boards/talk.mc) only once he holds his part in
-; it, which each man writes for himself (join-talk) - @self as he takes the hail up, the hailer once
+; it, which each man writes for himself (record-participant) - @self as he takes the hail up, the hailer once
 ; it is taken up. The hail is MADE by its opening, a (formulaic opening-phrase ..) said to @self to
 ; its end: from then the talk's record of him (bbk-hail) says he is hailed and by whom (hailer-in).
 ; He answers on that record - taken as he takes it up, turned-down as he refuses it - and the hailer
@@ -39,6 +39,7 @@
 (include "../macros/tunables.mc")
 (include "../macros/formulaic-macros.mc")
 (include "../macros/leisure-macros.mc")
+(include "../macros/age-macros.mc")
 
 
 ; (voice-sound ?msg) - the sound saying ?msg makes: a [k shout] when it rides a raised voice
@@ -460,7 +461,7 @@
         ?seated)
   (if ?seated
       (then
-        (join-talk ?talk ?take-up)
+        (record-participant ?talk ?take-up)
         (forget-turned-down ?partner)))
   ?seated)
 
@@ -519,18 +520,17 @@
 (define-func hail-turned-down (?partner)
   (eq (hail-state @self ?partner) turned-down))
 
-; (join-talk ?talk ?act) - @self takes part in ?talk: his standing on its board is in, in the same
-; write as his has-more (said-all) when he comes with something to say, and he knows himself a
+; (record-participant ?talk ?act) - @self is a participant of ?talk: his standing on its board is in, in the
+; same write as his has-more (said-all) when he comes with something to say, and he knows himself a
 ; participant of it, caused by ?act that joins him, where it is held when he did not yet, and the
-; occasion it is part of when he holds one for here today. Joining the talk he is in already changes
-; nothing. A man is in one talk at a time: one he holds part in still, its leave-taking done or never
-; begun, he leaves as he joins.
-(define-func join-talk (?talk ?act)
+; occasion it is part of when he holds one for here today. Recording the talk he is in already changes
+; nothing. A man is in one talk at a time, and comes into one only from outside any.
+(define-func record-participant (?talk ?act)
   (check (or (eq ?act.label take-up) (eq ?act.label hail))
-         "join-talk: only a take-up, or a hail taken up, brings a man into a talk")
+         "record-participant: only a take-up, or a hail taken up, brings a man into a talk")
   (for-each ?old (bb-public-every ? bbk-roster @self)
-    (if (and (neq ?old ?talk) (in-talk @self ?old))
-        (then (leave-talk ?old))))
+    (check (or (eq ?old ?talk) (not (in-talk @self ?old)))
+           "record-participant: a man came into a talk while a participant of another"))
   (bb-public-write-rec ?talk bbk-roster @self (/standing in))
   (if (agenda-for ?talk)
       (then (bb-public-add-member ?talk has-more @self)))
@@ -640,30 +640,42 @@
   (or (unsubstantial ?talk) (seat-for ?talk ?partner)))
 
 ; (hail-answerable ?partner) - a hail of @self's could be answered by ?partner: he is not in a talk
-; with him already, ?partner is awake to hear it, his talk, if @self is not in it, has a seat for
-; @self, and @self is in none without a seat for him, since ?partner taking him up would join it.
+; with him already, ?partner is awake to hear it, and his talk, if he is in one, has a seat for @self.
 (define-func hail-answerable (?partner)
   (bind (what-talk ?partner) ?theirs)
   (and (not (in-same-talk @self ?partner))
        (unsubstantial (any {?partner awareness [k asleep]}))
        (unsubstantial (any {?partner awareness [k unconscious]}))
-       (or (unsubstantial ?theirs) (in-talk @self ?theirs) (seat-for ?theirs @self))
-       (room-with ?partner)))
+       (or (unsubstantial ?theirs) (seat-for ?theirs @self))))
 
-; (hailable ?partner) - @self may hail ?partner, THE gate on every hail: the hail could be answered,
-; his last word to @self did not turn him down - that man seeks @self out himself - and he is in no
-; talk, or in @self's, or in one not crowded.
-(define-func hailable (?partner)
+; (small-child ?man) - ?man is younger than small-child-years, as @self knows his age.
+(define-func small-child (?man)
+  (bind (any {?man age ?}) ?age)
+  (and (is-belief ?age) (< ?age.target (small-child-years))))
+
+; (open-to-hail ?partner) - @self could hail ?partner once no other hail stands on either man: the hail
+; could be answered, his last word to @self did not turn him down - that man seeks @self out himself - he
+; is in no talk or in one not crowded, and neither is a small child.
+(define-func open-to-hail (?partner)
   (bind (what-talk ?partner) ?theirs)
   (and (hail-answerable ?partner)
        (not (turned-down-by ?partner))
-       (or (unsubstantial ?theirs) (in-talk @self ?theirs) (not (talk-crowded ?theirs)))))
+       (or (unsubstantial ?theirs) (not (talk-crowded ?theirs)))
+       (not (small-child @self))
+       (not (small-child ?partner))))
+
+; (claim-hailable ?partner) - @self, open to hailing ?partner, takes the hail on both men unless another
+; hail stands on either, held by the rule that asks until it lets go: the gate of every rule that
+; proposes the hail, inside a (poll ..). A man in a talk hails only once he has left it
+; (preconditions.mc, out-of-talk).
+(define-func claim-hailable (?partner)
+  (and (open-to-hail ?partner) (sync-acquire hail @self ?partner)))
 
 ; (talk-between ?partner) - the talk @self and ?partner would talk in: ?partner's when he is
 ; in one with room, else @self's own with room, else @nothing - a new one. It is what every act of
 ; talking with ?partner happens within (scope), so a talk of his hosts it only when it is that one.
 ; While ?partner's seats no one more they cannot talk at all, and the act moves @self nowhere: it is
-; within his own talk, where it waits or fails (hailable).
+; within his own talk, where it waits or fails (open-to-hail).
 (define-func talk-between (?partner)
   (bind (what-talk ?partner) ?theirs)
   (bind (what-talk @self) ?mine)
@@ -672,10 +684,10 @@
         (case (and (substantial ?mine) (not (talk-full ?mine))) ?mine)
         (else @nothing)))
 
-; (leave-talk ?talk) - @self leaves the talk ?talk: he comes off its board and its
-; has-more set, the lines said to him there are owed and wait for nothing more, and his part in
-; it and his knowing where it is held end. The last to leave lets it go (let-go-talk).
-(define-func leave-talk (?talk)
+; (clear-participant ?talk) - @self is a participant of ?talk no more: he comes off its board and its
+; has-more set, the lines said to him there are owed and wait for nothing more, and his part in it and
+; his knowing where it is held end. The last to go lets it go (let-go-talk).
+(define-func clear-participant (?talk)
   (if (substantial ?talk)
       (then
         (if (not (speaking))
@@ -836,14 +848,14 @@
        (none {?who withhold ?fact @self})))
 
 ; (nobody-to-ask ?fact) - no man here could tell @self ?fact: none he is with is askable for it and
-; either talking with him or hailable.
+; either talking with him or open to his hail. One another man is hailing is still to be asked.
 (define-func nobody-to-ask (?fact)
   (bind @true ?nobody)
   (for-each ?who (spatial (spatial @self space) contents [k human])
     (if (and (neq ?who @self)
              (spatial ?who co-located @self)
              (askable ?who ?fact)
-             (or (in-same-talk @self ?who) (hailable ?who)))
+             (or (in-same-talk @self ?who) (open-to-hail ?who)))
         (then (bind @false ?nobody) (break))))
   ?nobody)
 

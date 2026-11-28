@@ -56,6 +56,10 @@
   (discretion
     (.. covert overt))
 
+  ; How near an act needs a man to what it is done to: the aux of every go-to (funcs/proximity.mc).
+  (proximity
+    (.. reach talk-distance on-spot))
+
   (legal-right
     (.. property))
 

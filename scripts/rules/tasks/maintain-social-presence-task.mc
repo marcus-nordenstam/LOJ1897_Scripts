@@ -48,7 +48,7 @@
       (stage
         (in-transition)
         (effects
-          (leave-talk ?talk)
+          (clear-participant ?talk)
           (done-closing-transition ?maintain-social-presence)))))
   (and
     (try

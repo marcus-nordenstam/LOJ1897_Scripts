@@ -20,7 +20,7 @@
       (when (unsubstantial (news-for ?friend)))
       (effects (set-outcome ?catch-up /succ)))
     (try
-      (when (and (not (in-same-talk @self ?friend)) (hailable ?friend)))
+      (when (not (in-same-talk @self ?friend)) (poll (claim-hailable ?friend)))
       (effects (maintain-proposal {@self hail ?friend})))
     ; One activation per piece of news, so a piece told, or no longer true, is a withdrawn tell.
     (try

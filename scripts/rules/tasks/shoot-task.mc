@@ -15,22 +15,22 @@
   (and
     ; REACH (armed only): route to the victim's known location, else their home.
     (try
-      (when (and (not (spatial ?victim co-located @self))
+      (when (and (not (near-enough [k reach] ?victim))
                  (not (empty (spatial @self hold [k firearm])))
                  -{?victim condition [k dead]}
                  (spatial ?victim space)))
-      (effects (maintain-proposal {@self go-to ?victim})))
+      (effects (maintain-proposal {@self go-to ?victim [k reach]})))
     (try
       (role ?vhome {?victim home ?vhome}
                    -{?victim condition [k dead]}
-        (when (and (not (spatial ?victim co-located @self))
+        (when (and (not (near-enough [k reach] ?victim))
                    (not (empty (spatial @self hold [k firearm])))
                    (unknown (spatial ?victim space))))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
 
-    ; THE SHOT: armed, co-present with a living victim - fire.
+    ; THE SHOT: armed, a living victim within reach - fire.
     (try
-      (when (and (spatial ?victim co-located @self)
+      (when (and (near-enough [k reach] ?victim)
                  (not (empty (spatial @self hold [k firearm])))
                  -{?victim condition [k dead]}))
       (declare-utility always-pick)

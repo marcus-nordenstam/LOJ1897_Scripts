@@ -30,8 +30,8 @@
       (stage
         (bind (claim (what-stand-spot-in-reach ?spot)) ?stance)
         (effects
-          (if (not (overlaps ?stance @self))
-              (then (maintain-proposal {@self go-to ?stance})))))
+          (if (not (stands [k on-spot] ?stance))
+              (then (maintain-proposal {@self go-to ?stance [k on-spot]})))))
       (stage
         (bind (spatial ?item gripped-by) ?hand)
         (effects (maintain-proposal {@self TURN-TO ?spot})))

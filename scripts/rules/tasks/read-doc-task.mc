@@ -16,14 +16,14 @@
              (then (set-outcome ?read-doc /succ))))
   (and
     (try
-      ; AT HAND is held OR in the room: a doc-table in the hand has no space to walk to.
+      ; AT HAND is held OR within reach: a doc-table in the hand has no space to walk to.
       (belief (not (spatial ?doc held-by @self))
-                  (not (spatial ?doc co-located @self))
+                  (not (near-enough [k reach] ?doc))
                   (substantial (spatial ?doc space))
-        (effects (maintain-proposal {@self go-to ?doc}))))
+        (effects (maintain-proposal {@self go-to ?doc [k reach]}))))
     (try
       ; The read-yet test is the SPINE's now, so this role states only what is unique to
       ; this rung: the page is within reach.
       (belief (or (spatial ?doc held-by @self)
-                      (spatial ?doc co-located @self))
+                      (near-enough [k reach] ?doc))
         (effects (maintain-proposal {@self READ ?doc}))))))

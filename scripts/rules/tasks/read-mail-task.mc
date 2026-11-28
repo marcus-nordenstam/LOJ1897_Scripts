@@ -14,12 +14,12 @@
   (and
     (try
       (role ?stk [k mail-stack] (within-place ?stk ?prem)
-                                (not (spatial @self can-reach ?stk))
+                                (not (stands [k reach] ?stk))
         (when (spatial ?stk space))
-        (effects (maintain-proposal {@self go-to ?stk}))))
+        (effects (maintain-proposal {@self go-to ?stk [k reach]}))))
     (try
       (role ?stk [k mail-stack] (within-place ?stk ?prem)
-                                (spatial @self can-reach ?stk)
+                                (stands [k reach] ?stk)
                                 -{@self take-my-letters ?stk /succ /caused_by ?read-mail}
         (effects
                  (maintain-proposal {@self take-my-letters ?stk}))))

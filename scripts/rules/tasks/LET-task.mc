@@ -34,8 +34,8 @@
     (stage
       (role ?stk [k for-lease-listing-stack] (select (score (near @self ?stk)) (policy roulette unknown-last)))
       (effects
-        (if (not (spatial @self can-reach ?stk))
-            (then (maintain-proposal {@self go-to ?stk})))))
+        (if (not (stands [k reach] ?stk))
+            (then (maintain-proposal {@self go-to ?stk [k reach]})))))
     (stage
       (belief (spatial @self can-reach ?stk))
       (effects (maintain-proposal {@self STACK-PUT ?listing ?stk})))

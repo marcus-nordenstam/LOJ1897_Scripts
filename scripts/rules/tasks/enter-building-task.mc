@@ -19,7 +19,7 @@
                      -{@self cross ?door /fail /caused_by ?enter-building}
                      (select (score (near @self ?door)) (policy argmax unknown-last))
            (effects (maintain-proposal {@self cross ?door} /tolerate-fail))))
-    (try (belief -{@self go-to ?place /succ /caused_by ?enter-building}
-                     -{@self go-to ?place /fail /caused_by ?enter-building}
-           (effects (maintain-proposal {@self go-to ?place} /tolerate-fail))))
+    (try (belief -{@self go-to ?place [k reach] /succ /caused_by ?enter-building}
+                     -{@self go-to ?place [k reach] /fail /caused_by ?enter-building}
+           (effects (maintain-proposal {@self go-to ?place [k reach]} /tolerate-fail))))
     (try (effects (set-outcome ?enter-building /fail)))))

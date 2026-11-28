@@ -21,9 +21,9 @@
     (try
       ; AT HAND is held OR in the room: a doc-table in the hand has no space to walk to.
       (belief (not (spatial ?doc held-by @self))
-                  (not (spatial @self can-reach ?doc))
+                  (not (stands [k reach] ?doc))
                   (substantial (spatial ?doc space))
-        (effects (maintain-proposal {@self go-to ?doc}))))
+        (effects (maintain-proposal {@self go-to ?doc [k reach]}))))
     (try
       (belief (or (spatial ?doc held-by @self)
                       (spatial @self can-reach ?doc))

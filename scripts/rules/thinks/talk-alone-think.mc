@@ -9,4 +9,4 @@
   (role ?talk {?talk participant @self} {?talk venue ?}
     (when (and (not (other-participant-in ?talk))
                (unsubstantial (bb-public-any ?talk bbk-hail))))
-    (effects (leave-talk ?talk))))
+    (effects (clear-participant ?talk))))

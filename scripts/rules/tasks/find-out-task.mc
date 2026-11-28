@@ -5,7 +5,7 @@
 ; describes him, or he reported the man) and does not take not to know it
 ; is hailed; nobody is sought out to be asked. Once they talk he asks him (tasks/inquire-task.mc),
 ; the question his own next step, so nothing of his own outbids it. A man who turns the hail down
-; is hailed again only once he is in no talk (hailable), and "I don't know" rules him out;
+; is hailed again only once he is in no talk (open-to-hail), and "I don't know" rules him out;
 ; the next is sought; a man who turned it down only because he was busy owes him a hail of his own
 ; (owe-hail-back, funcs/talk.mc). A hail that fails because he could not hear it (he slept, or had
 ; gone) is made again once he can. It is done when he knows it (found-out), and fails once no man
@@ -28,17 +28,15 @@
     (try
       (role ?who {?who isa [k human]}
                  (neq ?who @self)
-                 (spatial ?who co-located @self)
-                 (or (in-same-talk @self ?who) (hailable ?who))
+                 (in-same-talk @self ?who)
                  (askable ?who ?fact)
                  (select (policy first-match))
-        (when (in-same-talk @self ?who))
         (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
     (try
       (role ?who {?who isa [k human]}
                  (neq ?who @self)
                  (spatial ?who co-located @self)
-                 (or (in-same-talk @self ?who) (hailable ?who))
+                 (or (in-same-talk @self ?who) (open-to-hail ?who))
                  (askable ?who ?fact)
                  (select (policy first-match))
         (belief {@self hail ?who /fail /caused_by ?find-out}:?hail
@@ -48,8 +46,8 @@
       (role ?who {?who isa [k human]}
                  (neq ?who @self)
                  (spatial ?who co-located @self)
-                 (or (in-same-talk @self ?who) (hailable ?who))
+                 (or (in-same-talk @self ?who) (open-to-hail ?who))
                  (askable ?who ?fact)
                  (select (policy first-match))
-        (when (hailable ?who))
+        (when (poll (claim-hailable ?who)))
         (effects (maintain-proposal {@self hail ?who} /tolerate-fail))))))

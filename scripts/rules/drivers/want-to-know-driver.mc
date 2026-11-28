@@ -14,7 +14,7 @@
                (neq ?who @self)
                (spatial ?who co-located @self)
                (askable ?who ?fact)
-               (or (in-same-talk @self ?who) (hailable ?who))
+               (or (in-same-talk @self ?who) (open-to-hail ?who))
                (select (policy first-match))
       ; Learning a thing one wonders about beats settling into a leisure hour.
       (declare-utility want (above rest))

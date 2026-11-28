@@ -24,8 +24,8 @@
 
         (stage
           (effects
-            (if (not (spatial @self building ?board))
-                (then (maintain-proposal {@self go-to ?board})))))
+            (if (not (stands [k reach] ?board))
+                (then (maintain-proposal {@self go-to ?board [k reach]})))))
 
         (stage
           (effects
@@ -64,8 +64,8 @@
         (stage
           (belief {?org employee-register ?reg})
           (effects
-            (if (not (spatial @self can-reach ?reg))
-                (then (maintain-proposal {@self go-to ?reg})))))
+            (if (not (stands [k reach] ?reg))
+                (then (maintain-proposal {@self go-to ?reg [k reach]})))))
         (stage
           (belief {?org employee-register ?reg}
                       (spatial @self can-reach ?reg))

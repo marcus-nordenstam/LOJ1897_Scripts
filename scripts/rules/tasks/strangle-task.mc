@@ -15,20 +15,20 @@
   (and
     ; REACH: route to the victim's known location, else their home.
     (try
-      (when (and (not (spatial ?victim co-located @self))
+      (when (and (not (near-enough [k reach] ?victim))
                  -{?victim condition [k dead]}
                  (spatial ?victim space)))
-      (effects (maintain-proposal {@self go-to ?victim})))
+      (effects (maintain-proposal {@self go-to ?victim [k reach]})))
     (try
       (role ?vhome {?victim home ?vhome}
                    -{?victim condition [k dead]}
-        (when (and (not (spatial ?victim co-located @self))
+        (when (and (not (near-enough [k reach] ?victim))
                    (unknown (spatial ?victim space))))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
 
-    ; THE BLOW: co-present with a living victim - CHOKE the life out of them.
+    ; THE BLOW: a living victim within reach - CHOKE the life out of them.
     (try
-      (when (and (spatial ?victim co-located @self)
+      (when (and (near-enough [k reach] ?victim)
                  -{?victim condition [k dead]}))
       (declare-utility always-pick)
       (effects (maintain-proposal {@self STRANGLE ?victim})))

@@ -246,16 +246,6 @@
                        [/can_reach ?person]): ?front
   (if (is-spot ?front) (then ?front) (else (what-stand-spot-in-reach ?person))))
 
-; Where @self stands to talk with a man: before him, face to face, as stand-spot-before stands
-; him; that taken, the free floor of his space nearest him - within his hearing, not his reach.
-(define-func what-earshot-spot (?person)
-  (find-spot @self [/in_front_of ?person] [/near ?person] [/at_or_near @self]
-                       [/can_reach ?person]): ?front
-  (if (is-spot ?front)
-      (then ?front)
-      (else (bind (spatial ?person space) ?space)
-            (find-spot @self [/on_floor_of ?space] [/near ?person] [/at_or_near @self]))))
-
 ; The box @self heads for: the one he sees, else the one he remembers. A structure he never had
 ; a box for is find-building's.
 (define-func known-box (?ent)

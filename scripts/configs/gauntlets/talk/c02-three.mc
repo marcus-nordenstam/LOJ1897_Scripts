@@ -21,12 +21,14 @@
 
 ; The household is primed - everyone under the roof knows the others and that they live there - and
 ; everything that would take the cast out of the house, busy them elsewhere or open a talk beside the
-; one judged (getting acquainted) is inhibited: what is judged is the talk.
+; one judged (getting acquainted, introductions) is inhibited: what is judged is the talk. A man in a
+; talk hails nobody from inside it, so a talk the men open between themselves first keeps them from her.
 (define-list gauntlet validate c02-validate deadline 3
   inhibit want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
-          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver)
+          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver
+          introduce-driver)
 
 (define-func c02-startup ()
   (seed_property)

@@ -18,14 +18,14 @@
     (try
       (when (and (alive ?paramour)
                  -{@self lover ?paramour}
-                 (not (spatial ?paramour co-located @self))
+                 (not (near-enough [k reach] ?paramour))
                  (spatial ?paramour space)))
-      (effects (maintain-proposal {@self go-to ?paramour})))
+      (effects (maintain-proposal {@self go-to ?paramour [k reach]})))
     (try
       (role ?phome {?paramour home ?phome}
                    -{@self lover ?paramour}
         (when (and (alive ?paramour)
-                   (not (spatial ?paramour co-located @self))
+                   (not (near-enough [k reach] ?paramour))
                    (unknown (spatial ?paramour space))))
         (effects (maintain-proposal {@self enter-building ?phome}))))
     (try
@@ -34,7 +34,7 @@
                   -{@self lover ?paramour}
                   -{@self (kin-labels) ?paramour}
                   -{@self HAVE-SEX-WITH ?paramour /succ /caused_by ?seduce}
-                  (spatial ?paramour co-located @self)
+                  (near-enough [k reach] ?paramour)
         (when (and (alive ?paramour)
                    -{?paramour gender ?gender}))
         (declare-utility always-pick)

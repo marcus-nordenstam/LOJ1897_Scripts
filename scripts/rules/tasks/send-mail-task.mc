@@ -15,8 +15,8 @@
     ; The doc goes into the pile from his hand: fetch it first if it lies elsewhere.
     (stage
       (effects
-        (if (not (or (spatial ?doc held-by @self) (spatial @self can-reach ?doc)))
-            (then (maintain-proposal {@self go-to ?doc})))))
+        (if (not (or (spatial ?doc held-by @self) (stands [k reach] ?doc)))
+            (then (maintain-proposal {@self go-to ?doc [k reach]})))))
     (stage
       (effects
         (if (not (spatial ?doc held-by @self))
@@ -25,8 +25,8 @@
     ; go-to, NEVER the raw WALK: reaching a thing, and the doors between, is go-to's whole job.
     (stage
       (effects
-        (if (not (spatial @self can-reach ?out))
-            (then (maintain-proposal {@self go-to ?out})))))
+        (if (not (stands [k reach] ?out))
+            (then (maintain-proposal {@self go-to ?out [k reach]})))))
 
     ; The put is proposed only AT the pile: the walk is the stage before, but a man can be
     ; pulled away between stages, and STACK-PUT asserts the reach it is given. The stage

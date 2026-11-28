@@ -6,4 +6,4 @@
 (think talk-out-of-shouting-distance
   (role ?talk {?talk participant @self} {?talk venue ?}
     (when (and (other-participant-in ?talk) (out-of-shouting-distance ?talk)))
-    (effects (leave-talk ?talk))))
+    (effects (clear-participant ?talk))))

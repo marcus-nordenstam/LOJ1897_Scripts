@@ -23,8 +23,8 @@
     (stage
       (role ?stk [k mail-stack] (within-space ?stk ?wp))
       (effects
-        (if (not (spatial @self can-reach ?stk))
-            (then (maintain-proposal {@self go-to ?stk})))))
+        (if (not (stands [k reach] ?stk))
+            (then (maintain-proposal {@self go-to ?stk [k reach]})))))
 
     (stage
       (effects (maintain-proposal {@self take-applications ?stk})))

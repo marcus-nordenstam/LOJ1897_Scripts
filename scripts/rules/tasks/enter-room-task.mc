@@ -81,9 +81,9 @@
                      -{@self wander (place-holding (spatial @self space)) /succ /caused_by ?enter-room}
            (effects (maintain-proposal {@self wander (place-holding (spatial @self space))} /tolerate-fail))))
     (try (belief (enter-room-outside-its-place ?room)
-                     -{@self go-to (enter-room-premises ?room) /succ /caused_by ?enter-room}
-                     -{@self go-to (enter-room-premises ?room) /fail /caused_by ?enter-room}
-           (effects (maintain-proposal {@self go-to (enter-room-premises ?room)} /tolerate-fail))))
+                     -{@self go-to (enter-room-premises ?room) [k reach] /succ /caused_by ?enter-room}
+                     -{@self go-to (enter-room-premises ?room) [k reach] /fail /caused_by ?enter-room}
+           (effects (maintain-proposal {@self go-to (enter-room-premises ?room) [k reach]} /tolerate-fail))))
     (try (belief (or (enter-room-beyond-my-place ?room)
                          (enter-room-outside-its-place ?room)
                          (substantial (any {@self cross ? /fail /caused_by ?enter-room})))
