@@ -31,4 +31,5 @@
       (belief {@self gender [k female]}
                   {@self fiancee ?partner}
                   -{@self plan-occasion [k wedding] ? /succ}
-        (effects (maintain-proposal {@self plan-occasion [k wedding] (wedding-date)}))))))
+                  -{[k wedding] host @self}
+        (effects (maintain-proposal {@self plan-occasion [k wedding] (occasion-date-ahead (wedding-lead-months))}))))))

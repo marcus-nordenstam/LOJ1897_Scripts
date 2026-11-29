@@ -65,12 +65,6 @@
   (* (attend-guest-base)
      (+ 1.0 (* 0.2 (stance-band ?host warmth)))))
 
-; The day the bride sets for her wedding: the day her family set while it is still to come, else
-; the first lived day the wedding lead allows.
-(define-func wedding-date ()
-  (bind (any {@self wedding-day ?}) ?set-day)
-  (cond (case (and (is-belief ?set-day) (not (date-before-today ?set-day.target))) ?set-day.target)
-        (else (occasion-date-ahead (wedding-lead-months)))))
 
 
 ; (occasion-held-here-today) - an occasion @self knows held today in the building he is in, or

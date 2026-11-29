@@ -589,8 +589,6 @@
 (.state ease (.tar @excl) (.self-known) (.motivation))
 (.state stimulation (.tar @excl) (.self-known) (.motivation))
 (.state company (.tar @excl) (.self-known) (.motivation))
-; wedding-day: {@self wedding-day <date>} - the day his family set for his wedding (a founding match).
-(.state wedding-day (.tar ? @excl) (.self-known))
 (.state sibling (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
 (.state brother (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.refines sibling) (.target-gender male) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
 (.state sister (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.refines sibling) (.target-gender female) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))

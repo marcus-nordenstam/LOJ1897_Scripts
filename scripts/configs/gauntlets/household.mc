@@ -24,13 +24,12 @@
   (begin-belief {?hk-other home ?hk-home})
   (exit-mind))
 
-; ?who is betrothed to ?other, to wed on ?day.
-(define-func household-betroth-half (?who ?other ?day)
+; ?who is betrothed to ?other.
+(define-func household-betroth-half (?who ?other)
   (enter-mind ?who)
   (observe ?other): ?hb-other
   (begin-belief {@self fiancee ?hb-other})
   (begin-belief {@self obligation {@self wed ?hb-other} ?hb-other})
-  (begin-belief {@self wedding-day ?day})
   (exit-mind))
 
 (define-func household-startup ()
@@ -55,8 +54,9 @@
   (household-knows-home ?bride ?groom ?groom-home)
   (household-knows-home ?groom ?bride ?bride-home)
   (founding-wedding-day (next-lived-date (time date)) (founding-wedding-first-day) 1 0): ?day
-  (household-betroth-half ?groom ?bride ?day)
-  (household-betroth-half ?bride ?groom ?day)
+  (household-betroth-half ?groom ?bride)
+  (household-betroth-half ?bride ?groom)
+  (seed-wedding ?bride ?day)
   (initialize-minds)
   (talk-household ?groom-home)
   (talk-household ?bride-home)

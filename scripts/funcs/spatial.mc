@@ -75,13 +75,6 @@
   (or (substantial (any {@self wander ?place /succ /caused_by ?find}))
       (substantial (any {@self enter-building ?place /fail /caused_by ?find}))))
 
-; The home he believes ?who has, or @nothing.
-(define-func what-home (?who)
-  (bind @nothing ?home)
-  (if (any {?who home ?}): ?homing
-    (then (bind ?homing.target ?home)))
-  ?home)
-
 ; The workplace of the org he believes ?job belongs to, or @nothing.
 (define-func job-workplace (?job)
   (bind @nothing ?workplace)

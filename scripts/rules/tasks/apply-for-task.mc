@@ -14,7 +14,7 @@
 
 (task {@self apply-for ?job}:?apply-for
   (belief-timeout 1 h)
-  (preconditions (knows-thing-in [k outgoing-mail-stack] (what-home @self)))
+  (preconditions (knows-thing-in [k outgoing-mail-stack] (any <what-home @self>)))
   (aspect labour)
   (preparatory)
   (tar [k job] @object)

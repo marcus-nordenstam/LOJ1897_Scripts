@@ -9,15 +9,27 @@
 ; seed-founding-match ?groom ?bride ?day - the two are pledged to wed on ?day: each owes the other
 ; the wedding, and knows the other's name and that they share his home.
 (define-func seed-founding-match (?groom ?bride ?day)
-  (seed-match-half ?groom ?bride ?day)
-  (seed-match-half ?bride ?groom ?day))
+  (seed-match-half ?groom ?bride)
+  (seed-match-half ?bride ?groom)
+  (seed-wedding ?bride ?day))
 
-(define-func seed-match-half (?self ?other ?day)
+(define-func seed-match-half (?self ?other)
   (seed-housemate-half ?self ?other)
   (enter-mind ?self)
   (observe ?other): ?smh-other
   (begin-belief {@self obligation {@self wed ?smh-other} ?smh-other})
-  (begin-belief {@self wedding-day ?day})
+  (exit-mind))
+
+; seed-wedding ?bride ?day - the wedding her family set for ?day: an occasion she hosts at her home,
+; held on that day's occasion hours, as she would plan it.
+(define-func seed-wedding (?bride ?day)
+  (enter-mind ?bride)
+  (o /invent [k wedding]): ?sw-wedding
+  (begin-belief {?sw-wedding host @self})
+  (bind (any <what-home @self>) ?sw-home)
+  (if (substantial ?sw-home)
+      (then (begin-belief {?sw-wedding venue ?sw-home})))
+  (begin-belief {?sw-wedding held-on (occasion-held-on ?day (occasion-start-hour) (occasion-end-hour))})
   (exit-mind))
 
 ; seed-housemate-half ?self ?other - ?self knows ?other's name and, when he has a home, that they

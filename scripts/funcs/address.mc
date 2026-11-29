@@ -20,9 +20,8 @@
 ; after Sir, or as a peer's child; his peerage's name, or his husband's, after a peer's title; else
 ; @nothing, and his surname is said.
 (define-func name-after-title (?person ?title)
-  (bind (any {?person name ?}) ?named)
-  (bind (flip (is-belief ?named) ?named.target @nothing) ?name)
-  (bind (what-peerage ?person) ?peerage)
+  (bind (any <what-name ?person>) ?name)
+  (bind (what-rank ?person peerage) ?peerage)
   (cond (case (and (eq ?title [k sir-title]) (substantial ?name)) (name-part /first ?name))
         (case (substantial ?peerage) ?peerage)
         (case (and (substantial (ranked-father ?person)) (substantial ?name)) (name-part /first ?name))
@@ -49,20 +48,12 @@
   (and (substantial (any {@self friend ?person}))
        (substantial (any {?listener friend ?person}))))
 
-; The honour ?person holds, else her husband's, as @self holds them.
-(define-func what-honour (?person)
-  (bind (any {?person honour ?}) ?own)
+; What ?person holds under ?rank - an honour, a peerage's name - else her husband's, as @self holds
+; them; @nothing for none.
+(define-func what-rank (?person ?rank)
+  (bind (any {?person ?rank ?}) ?own)
   (bind (any {?person spouse ?}) ?married)
-  (bind (flip (is-belief ?married) (any {?married.target honour ?}) @nothing) ?his)
-  (cond (case (is-belief ?own) ?own.target)
-        (case (is-belief ?his) ?his.target)
-        (else @nothing)))
-
-; The name of the peerage ?person holds, else her husband's; @nothing for none.
-(define-func what-peerage (?person)
-  (bind (any {?person peerage ?}) ?own)
-  (bind (any {?person spouse ?}) ?married)
-  (bind (flip (is-belief ?married) (any {?married.target peerage ?}) @nothing) ?his)
+  (bind (flip (is-belief ?married) (any {?married.target ?rank ?}) @nothing) ?his)
   (cond (case (is-belief ?own) ?own.target)
         (case (is-belief ?his) ?his.target)
         (else @nothing)))
@@ -87,7 +78,7 @@
 ; Lord for a peer, the Duke of for a duke; their wives Lady, the Duchess of; a duke's or marquess's
 ; son Lord, and his or an earl's daughter Lady. @nothing for none.
 (define-func honour-title (?person)
-  (bind (what-honour ?person) ?honour)
+  (bind (what-rank ?person honour) ?honour)
   (bind (female ?person) ?woman)
   (bind (ranked-father ?person) ?father)
   (cond (case (eq ?honour [k duke]) (flip ?woman [k duchess-title] [k duke-title]))
