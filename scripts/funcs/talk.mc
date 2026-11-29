@@ -81,20 +81,18 @@
 (define-func law-officer (?x)
   (substantial (any {?x job [k law-officer]})))
 
-; (evading-law) - @self has the law to fear: he remembers a crime of his own.
-(define-func evading-law ()
-  (substantial (any {@self kill|shoot|strangle|hurt|steal|coerce|bribe ? /succ /past})))
-
+; (authority-hail ?speaker) - ?speaker hails @self as an officer of the law: an obligation every man
+; takes up, a crime behind him or none - he lies or stalls inside the talk, never refuses it.
 (define-func authority-hail (?speaker)
-  (and (law-officer ?speaker) (not (evading-law))))
+  (law-officer ?speaker))
 
-; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's when he
-; has nothing to hide, or one from a man he answers to.
+; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's, or one
+; from a man he answers to.
 (define-func obligation-hail (?speaker)
   (or (authority-hail ?speaker) (answers-to ?speaker)))
 
 ; (hail-utility ?speaker) - the utility to @self of taking up ?speaker's hail, as a packed utility: an
-; obligation when it is a law officer's and he has nothing to hide, or when he answers to ?speaker -
+; obligation when it is a law officer's, or when he answers to ?speaker -
 ; each above a Sunday's church - else a want at its default. What ?speaker is to him is the act's
 ; own utility (act-utility).
 (define-func hail-utility (?speaker)
