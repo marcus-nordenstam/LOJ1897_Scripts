@@ -288,8 +288,9 @@
 ( any { ?_you /past name } ).target
 .
 
-; FLAG: religion/denomination has no categorical label (piety is a 0..1
-; scalar); worship-venue + {interest religion} are the nearest substrate.
+"$verb(VERB|be) $who(Q_NP) interested in religion"
+( prob { $who(Q_NP) /pres interest [k religion ] } )
+.
 "what $verb(VERB|be) $who(POSS) [religion|faith]"
 ( prob { $who(POSS) /pres interest [k religion ] } )
 .
@@ -486,7 +487,7 @@
 ( prob { ?_you /pres trust $person(Q_NP) } )
 .
 "can $person(Q_NP) be trusted"
-( prob { ?_you /pres trust $person(Q_NP) } )
+( prob { $person(Q_NP) /pres honesty [k good ] } )
 .
 "do you distrust $person(Q_NP)"
 ( prob { ?_you /pres distrust $person(Q_NP) } )
@@ -581,12 +582,8 @@
 ( any { $person(Q_NP) /pres repute } ).target
 .
 "is $person(Q_NP) [respectable|well thought of]"
-( any { $person(Q_NP) /pres repute } ).target
+( prob { $person(Q_NP) /pres repute [k exemplary|respectable ] } )
 .
-
-; FLAG: intrinsic-trait yes/no ("is he honest", "does he drink", "is she
-; violent") map to honesty/sobriety scalar dimensions with no categorical
-; word to utter - needs the planned ms1-authored band-threshold projection.
 
 
 ; --- 13. CRIMINAL HISTORY ----------------------------------------------------
@@ -784,16 +781,8 @@
 .
 
 ; --- Education: the school ENTITY (object) -----------------------------------
-; FLAG: the school as an ENTITY is NOT in the substrate - hsim mints
-; {pupil study <curriculum>} with the SUBJECT as target and leaves study's
-; (aux org) institution slot unset (hse_engine.cc enroll), and there is no
-; `.aux` accessor. So this returns @unknown today. To answer it: (1) hsim must
-; set study's aux org to the school entity at enroll, and (2) add a `.aux`
-; post-eval field accessor (parallel to `.target`/`.label`/`.sub`). The phrasing
-; is staged here so it is ready the moment the substrate lands; for now it
-; best-effort confirms WHAT was studied, not WHERE.
 "#which-det school did you [go to|attend|study at]"
-( any { ?_you /ever study ? } ).target
+( o /known { ?_you /ever study ? @o } )
 .
 
 ; --- More ways to ask the questions above -----------------------------------
