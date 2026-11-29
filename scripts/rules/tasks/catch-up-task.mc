@@ -11,7 +11,7 @@
   (construed-act social-act)
   (tar @excl [k human] @object)
   (lint-waive task-no-preparation)
-  (category social (scope (talk-between ?friend)))
+  (category social (scope (talk-with ?friend)))
   (hosts reply enter-talk)
   (success-cond (caught-up ?friend))
   (stable-or

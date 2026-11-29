@@ -7,8 +7,8 @@
 ; else a new one the opening makes, on whose board neither goes. The opening said
 ; to its end IS the hail: that talk's record of ?partner says he is hailed, by @self (bbk-hail,
 ; boards/talk.mc), and the hail keeps that talk. ?partner answers it on
-; that record, taken or turned-down, and @self clears it when his hail is over. It happens within the
-; talk the two would talk in (talk-between, funcs/talk.mc). ?partner holds his part in it once he
+; that record, taken or turned-down, and @self clears it when his hail is over. It happens within
+; the talk the two talk in (talk-with, funcs/talk.mc). ?partner holds his part in it once he
 ; takes the hail up (tasks/take-up-task.mc), @self his once it is taken up. Every proposer gates on
 ; (claim-hailable ?partner), which takes the hail on both men from the decision on.
 ; One man's hail stands on ?partner at a time, and on @self (sync, held from its start to its end),
@@ -33,7 +33,7 @@
 (task {@self hail ?partner}:?hail
   (belief-timeout 15 min)
   (construed-act social-act)
-  (category social (scope (talk-between ?partner)))
+  (category social (scope (talk-with ?partner)))
   (tar @excl [k human] @object)
   (exclusive-group verbal-act)
   (preparatory)

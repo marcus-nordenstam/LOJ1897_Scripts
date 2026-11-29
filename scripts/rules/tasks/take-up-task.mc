@@ -1,10 +1,10 @@
 ; ----------------------------------------------------------------------------
-; take-up ?partner - @self takes up the hail ?partner made to him from outside any talk @self is
-; in: the two of them are in the talk the hail was made in (funcs/talk.mc), and his answer is on
-; its record of him (take-up-into).
-; Entering a talk is its own category, enter-talk, within the talk the two would talk in
-; (talk-between): a talk of his hosts it only when it is that one, so taking up a hail into another
-; talk competes with his part in his own. It is PREPARATION for his part in the talk, proposed by
+; take-up ?partner - @self takes up the hail ?partner made to him: the two of them are in the talk
+; the hail was made in, @self's own when he was in one (funcs/talk.mc), and his answer is on its
+; record of him (take-up-into).
+; Entering a talk is its own category, enter-talk, within the talk the two talk in (talk-with):
+; a talk of his hosts it only when it is that one, so taking up a hail into another talk competes
+; with his part in his own. It is PREPARATION for his part in the talk, proposed by
 ; answer-hail-driver (drivers/answer-hail-driver.mc) beside the refusals, one verbal act with them
 ; and the hail (exclusive-group verbal-act), so a man with something keener going turns the hail
 ; down instead (tasks/turn-down-task.mc). Once in it, his part there is what he says and how he
@@ -19,7 +19,7 @@
   (belief-timeout 15 min)
   (construed-act social-act)
   (exclusive-group verbal-act)
-  (category enter-talk (scope (talk-between ?partner)))
+  (category enter-talk (scope (talk-with ?partner)))
   (tar @excl [k human] @object)
   (preparatory)
   (opening-transition
