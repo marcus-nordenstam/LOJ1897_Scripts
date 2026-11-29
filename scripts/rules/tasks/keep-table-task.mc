@@ -14,6 +14,6 @@
         (if (not (spatial @self space ?table))
             (then (maintain-proposal {@self enter-room ?table})))))
     (stage
-      (effects (maintain-proposal {@self DWELL ?table (table-rise-hour)})))
+      (effects (maintain-proposal {@self DWELL ?table (table-rise-hour ?home)})))
     (stage
       (effects (set-outcome ?keep-table /succ)))))

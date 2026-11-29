@@ -8,7 +8,7 @@
 (think attendance-lapsed
   (role ?occ {?occ held-on ?held-on}:?date
              {@self obligation {@self attend ?occ} ?}
-    (when (date-before-today ?held-on))
+    (when (held-before-today ?held-on))
     (effects
       (any {@self obligation {@self attend ?occ} ?}): ?obligation
       (mint-pressure-caused [k obligation-strain] ?occ 336.0 ?date)

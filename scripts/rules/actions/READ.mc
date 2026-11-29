@@ -152,26 +152,24 @@
       ; An INVITATION names no occasion - it cannot, an occasion being a nameless
       ; abstract - so it carries what CONSTITUTES one and the reader builds his own
       ; from the cells. Host by name and venue by address are the two referents a
-      ; man who has never been told of this gathering can resolve; host + date are
+      ; man who has never been told of this gathering can resolve; host + held-on are
       ; its identity, so two readings of one invitation land on one occasion and
       ; the host's own copy and the guest's refer to the same evening.
       (on [k invitation-letter]
         (if (and (doc-table-match (attr ?doc writing) invitation_letter_doc_table
                              [/occasion-kind ?iokind] [/host ?ihost-name] [/venue ?ivenue]
-                             [/held-on ?idate] [/from-hour ?ifrom] [/to-hour ?ito])
+                             [/held-on ?iheld-on])
                  (substantial ?iokind) (substantial ?ihost-name)
-                 (substantial ?idate))
+                 (substantial ?iheld-on))
             (then
               (o [k human] {@o name ?ihost-name}): ?ihost
-              (o ?iokind {@o host ?ihost} {@o held-on ?idate}): ?iocc
+              (o ?iokind {@o host ?ihost} {@o held-on ?iheld-on}): ?iocc
               (begin-belief {?iocc host ?ihost})
-              (begin-belief {?iocc held-on ?idate})
+              (begin-belief {?iocc held-on ?iheld-on})
               (if (and (substantial ?ivenue) -{?iocc venue ?})
                   (then (cond (case (eq (address-premises ?ivenue) (address-household ?ivenue)) (o [k building] {@o address ?ivenue}))
                               (else (o [k unit] {@o address ?ivenue}))): ?ivenue-obj
                         (begin-belief {?iocc venue ?ivenue-obj})))
-              (if (and (substantial ?ifrom) -{?iocc hours ? ?})
-                  (then (begin-belief {?iocc hours ?ifrom ?ito})))
               ; The appointment itself: the host invited him, what the attend chain's guest rung reads.
               (begin-belief {?ihost invite-guest @self ?iocc /succ}))))
       ; A book carries no writing a mind adopts: what reading it does is felt (reflexes/particulars.mc).

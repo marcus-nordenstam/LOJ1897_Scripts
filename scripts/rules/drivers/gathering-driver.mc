@@ -53,6 +53,6 @@
     (role ?guest {@self friend ?guest}
                  {?guest home ?}
                  -{@self invite-guest ?guest ?occ /succ}
-      (when (date-after-today ?held-on))
+      (when (held-after-today ?held-on))
       (declare-utility errand)
       (effects (maintain-proposal {@self invite-guest ?guest ?occ} /quit-trying-on-fail)))))

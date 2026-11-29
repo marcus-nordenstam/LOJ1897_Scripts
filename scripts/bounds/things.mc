@@ -7,7 +7,6 @@
 
 ; Food, as it comes to the table.
 (define-bounds food (radii 0.125 0.04 0.125))
-(define-bounds meal (radii 0.15 0.05 0.15))
 (define-bounds bread (radii 0.125 0.06 0.06))
 (define-bounds cheese-food (radii 0.06 0.04 0.06))
 (define-bounds soup (radii 0.125 0.04 0.125))

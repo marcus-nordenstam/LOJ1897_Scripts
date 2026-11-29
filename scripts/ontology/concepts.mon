@@ -425,14 +425,18 @@
     ; anchored to the SHARED env entities (the host NPC + the venue building) plus
     ; the date, so cross-mind agreement falls out of the shared anchors - there is
     ; no ground-truth occasion entity, name string or ledger. Decorated
-    ; with {<occ> host <human>} / {<occ> venue <building>} / {<occ> date <date>} /
-    ; {<occ> hours <start> <end>} (states.mon). The constitutive identity pair
-    ; is {host, date} (a host throws at most one thing per date). The appointment
+    ; with {<occ> host <human>} / {<occ> venue <building>} / {<occ> held-on
+    ; <interval>} (states.mon). The constitutive identity pair is {host, held-on}
+    ; (a host holds at most one thing at a time). A meal is an occasion known by
+    ; where and when it is held: a home's breakfast, lunch and supper, each on a
+    ; weekly interval its cook sets (tables/household-meals.mc). The appointment
     ; beliefs that carry it are {@self organize <occ>} (host) and the host's
     ; concluded {<host> invite-guest @self <occ> /succ} (guest).
     (occasion (.anchors host held-on)
-      (.decorations (.states host venue held-on hours))
-      (.. dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day))
+      (.decorations (.states host venue held-on))
+      (.. dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day)
+      (meal (.anchors venue held-on) (.price 5)
+        (.. breakfast lunch luncheon dinner tea-meal supper)))
 
     ; Talks - a talk between people. ONE bodiless abs object, created when the talk
     ; begins, and every participant holds his own mental talk linked to it. It has no name:
@@ -560,8 +564,9 @@
       ; members recorded on its public board (bbk-member, boards/household.mc)
       ; and each in his own {@self member-of ..} (funcs/household.mc). A man
       ; joins it as he comes to live there and leaves it as he moves out or
-      ; dies; it lives while it has a member.
-      (.. household)))
+      ; dies; it lives while it has a member. Every member knows who cooks
+      ; for it, {<household> cook <member>} (thinks/household-cook-think.mc).
+      (household (.decorations (.states cook)))))
 
   ; Intoxicants - the abstract substance an NPC can form a `craving` for
   ; (the (drive) block in states.mon) and that the drinking behaviour events

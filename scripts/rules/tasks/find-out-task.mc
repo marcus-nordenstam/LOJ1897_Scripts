@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; find-out ?fact - @self learns what he wonders, ?fact - a fact clause ({?home supper-hour ?}), or
+; find-out ?fact - @self learns what he wonders, ?fact - a fact clause ({[k supper] held-on ?}), or
 ; which one a reported man is - by whatever means he has. Asking: a man here (co-located) he takes to be
 ; able to tell him (could-know: the fact is about him, or he fits its author as the rulebook
 ; describes him, or he reported the man) and does not take not to know it

@@ -141,12 +141,12 @@
 ( any { $who(Q_NP) /ever home } ).target
 .
 
-; When a thing happens, as the one asked knows it: an occasion's day, a meal's hour at a home.
+; When an occasion is held, as the one asked knows it: a meal at a home, or one he knows of.
 "when is $what(NP) at $where(Q_NP)"
-( when $what(NP) $where(Q_NP) )
+( any <when <meal-at $what(NP) $where(Q_NP)>> )
 .
 "when is $what(NP)"
-( when $what(NP) _ )
+( any <when $what(NP)> )
 .
 
 ; birth date

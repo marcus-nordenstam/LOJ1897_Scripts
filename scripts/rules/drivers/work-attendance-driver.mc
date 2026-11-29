@@ -46,8 +46,7 @@
         ; into the held duties' tasks and the between-duties post-stay; shift_over concludes it.
         ; MAINTAINED on the shift window alone: arrival is latched at onset, so leaving for an
         ; errand never withdraws the day's work.
-        (effects       (maintain-proposal {@self work ?wp})
-                       (set-shift-end-alarm ?hours)))))))
+        (effects (maintain-proposal {@self work ?wp})))))))
 
 ; The work TASK's performance tries (at_post_morning / at_post_afternoon / shift_over) live
 ; in tasks/work-task.mc. day-go-to-work below stays a DRIVER (no task gate).
@@ -64,5 +63,4 @@
         (when (latch-eval (current-shift ?job): ?hours)
               (on-shift ?hours))
         (declare-utility duty)
-        (effects       (maintain-proposal {@self enter-room ?wp})
-                       (set-shift-end-alarm ?hours))))))
+        (effects (maintain-proposal {@self enter-room ?wp}))))))

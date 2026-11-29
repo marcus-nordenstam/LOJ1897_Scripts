@@ -41,28 +41,21 @@
     (effects (maintain-proposal {@self rest ?home} /quit-trying-on-fail))))
 
 ; ----------------------------------------------------------------------------
-; set-mealtimes-driver - the woman of the house, holding the duty, fixes the household's meal
-; hours while her own mind lacks the home's supper hour: she proposes the set-mealtimes task
+; set-mealtimes-driver - the one who cooks for the household fixes its meal hours while he does
+; not know when the home's supper is held: he proposes the set-mealtimes task
 ; (tasks/set-mealtimes-task.mc), which says the hours aloud to the household and then holds them
-; herself. Any straggler self-heals through the ask-the-cook channel below.
+; himself. A member who does not know them asks the cook (thinks/wonder-mealtimes-think.mc).
 ; ----------------------------------------------------------------------------
 
 
 (driver set-mealtimes-driver
   (cooldown 1 m try-until-succ)
 
-  ; The woman of the house sets them - self-identified from @self's OWN gender
-  ; belief - a CACHED self-gate filter. ?home is
-  ; a CACHED role: home + no-supper-hour tested against the SAME candidate, and
-  ; the role BINDS ?home for the effects. Whichever adult woman fires first sets
-  ; the hours; the (not supper-hour) filter then empties for the whole household.
-  (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-              {@self gender [k female]}
-    (role ?household [k household] {@self duty-to ?household set-mealtimes}
-      (role ?home {@self home ?home}
-        (when -{?home supper-hour ?})
-        (declare-utility want)
-        (effects (maintain-proposal {@self set-mealtimes ?household}))))))
+  (role ?household [k household] {?household cook @self}
+    (role ?home {@self home ?home}
+      (role -?supper [k supper] {?supper venue ?home} {?supper held-on ?})
+      (declare-utility want)
+      (effects (maintain-proposal {@self set-mealtimes ?household})))))
 
 ; (Provisioning is the pressure-driven cook errand in drivers/provisioning-driver.mc - the
 ; kitchen larder count IS the schedule.)

@@ -41,8 +41,7 @@
         (effects
           (if (none {?occ host ?})         (then (begin-belief {?occ host @self})))
           (if (none {?occ venue ?})        (then (begin-belief {?occ venue ?my-home})))
-          (if (none {?occ hours ?})        (then (begin-belief {?occ hours (occasion-start-hour) (occasion-end-hour)})))
-          (if (none {?occ held-on ?})      (then (begin-belief {?occ held-on ?date})))))
+          (if (none {?occ held-on ?})      (then (begin-belief {?occ held-on (occasion-held-on ?date (occasion-start-hour) (occasion-end-hour))})))))
 
       (stage
         (effects

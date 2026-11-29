@@ -1,10 +1,9 @@
 ; ----------------------------------------------------------------------------
-; set-mealtimes ?household - say the household's meal hours aloud at home, so the household
-; hears and adopts them, then hold them herself. Proposed by the set-mealtimes driver
+; set-mealtimes ?household - say when the home's meals are held aloud at home, so the household
+; hears and adopts them, then hold them herself: each meal an occasion held at the home on the
+; hours tables/household-meals.mc gives it. Proposed by the set-mealtimes driver
 ; (drivers/household-driver.mc).
 ; ----------------------------------------------------------------------------
-
-(include "../../macros/home-macros.mc")
 
 (task {@self set-mealtimes ?household}:?set-mealtimes
   (belief-timeout 5 min)
@@ -12,18 +11,23 @@
   (role ?home {@self home ?home}
     (and
       (try
-        (belief -{@self SAY (msg ? {?home breakfast-hour ?} {?home lunch-hour ?} {?home supper-hour ?}) _ /succ /caused_by ?set-mealtimes}
+        (belief -{@self SAY (msg ? {[k breakfast] held-on ?} {[k lunch] held-on ?} {[k supper] held-on ?}) _ /succ /caused_by ?set-mealtimes}
           (effects
-            (bind (clock (household-breakfast-hour) 0) ?breakfast)
-            (bind (clock (household-lunch-hour) 0) ?lunch)
-            (bind (clock (household-supper-hour) 0) ?supper)
-            (maintain-intent {@self intent {@self SAY (msg /utterable [] {?home breakfast-hour ?breakfast}
-                                                          {?home lunch-hour ?lunch}
-                                                          {?home supper-hour ?supper}) _}}))))
+            (o [k breakfast] {@o venue ?home}): ?breakfast
+            (o [k lunch] {@o venue ?home}): ?lunch
+            (o [k supper] {@o venue ?home}): ?supper
+            (bind (meal-hours [k breakfast]) ?breakfast-hours)
+            (bind (meal-hours [k lunch]) ?lunch-hours)
+            (bind (meal-hours [k supper]) ?supper-hours)
+            (maintain-intent {@self intent {@self SAY (msg /utterable [] {?breakfast held-on ?breakfast-hours}
+                                                          {?lunch held-on ?lunch-hours}
+                                                          {?supper held-on ?supper-hours}) _}}))))
       (try
-        (belief {@self SAY (msg ? {?home breakfast-hour ?} {?home lunch-hour ?} {?home supper-hour ?}) _ /succ /caused_by ?set-mealtimes}
-          (effects
-            (begin-belief {?home breakfast-hour (clock (household-breakfast-hour) 0)})
-            (begin-belief {?home lunch-hour (clock (household-lunch-hour) 0)})
-            (begin-belief {?home supper-hour (clock (household-supper-hour) 0)})
-            (set-outcome ?set-mealtimes /succ)))))))
+        (role ?meal [k meal] {?meal venue ?home}
+          (belief {@self SAY (msg ? {[k breakfast] held-on ?} {[k lunch] held-on ?} {[k supper] held-on ?}) _ /succ /caused_by ?set-mealtimes}
+                  -{?meal held-on ?}
+            (effects (begin-belief {?meal held-on (meal-hours (kind ?meal))})))))
+      (try
+        (belief {@self SAY (msg ? {[k breakfast] held-on ?} {[k lunch] held-on ?} {[k supper] held-on ?}) _ /succ /caused_by ?set-mealtimes}
+          (when (meal-known [k supper] ?home))
+          (effects (set-outcome ?set-mealtimes /succ)))))))

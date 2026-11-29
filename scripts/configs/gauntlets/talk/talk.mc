@@ -4,7 +4,6 @@
 ; The first residential building that holds a unit, as its unit: a chapel is a residential
 ; building too, and has none.
 (include "../../../macros/occasion-macros.mc")
-(include "../../../macros/home-macros.mc")
 
 (define-func talk-first-home ()
   (bind @nothing ?home)
@@ -77,6 +76,13 @@
             (if (and (neq ?ch-a ?ch-b) (spatial ?ch-b unit ?home /env))
                 (then (seed-housemate-half ?ch-a ?ch-b))))))))
 
+; (talk-found-households ?home) - everyone under ?home's roof belongs to its household, as the
+; town's bring-up seats them: its cook is the one its members know to ask when supper is.
+(define-func talk-found-households (?home)
+  (for-each ?tfh (env-entities [k human])
+    (if (spatial ?tfh unit ?home /env)
+        (then (found-household ?tfh)))))
+
 ; (talk-wed ?a ?b) - ?a and ?b are married, each in his own mind.
 (define-func talk-wed (?a ?b)
   (enter-mind ?a)
@@ -88,14 +94,14 @@
   (begin-belief {@self spouse ?cw-a})
   (exit-mind))
 
-; (talk-knows-mealtimes ?who ?home) - ?who has long known ?home's meal hours, as the one who
-; set them holds them: she has no need to set them, and those who wonder about them can ask her.
+; (talk-knows-mealtimes ?who ?home) - ?who has long known when ?home's meals are held, as the one
+; who set them holds them: she has no need to set them, and those who wonder about them can ask her.
 (define-func talk-knows-mealtimes (?who ?home)
   (enter-mind ?who)
   (observe ?home): ?ckm-home
-  (begin-belief {?ckm-home breakfast-hour (household-breakfast-hour)})
-  (begin-belief {?ckm-home lunch-hour (household-lunch-hour)})
-  (begin-belief {?ckm-home supper-hour (household-supper-hour)})
+  (for-each-row household_meals [/meal ?ckm-kind] [/held-on ?ckm-held-on]
+    (o ?ckm-kind {@o venue ?ckm-home}): ?ckm-meal
+    (begin-belief {?ckm-meal held-on ?ckm-held-on}))
   (exit-mind))
 
 ; (talk-wonder-life-aim ?asker ?other) - ?other holds what she wants her life to amount
@@ -114,10 +120,10 @@
 (define-func withheld-from-me (?other)
   (substantial (any {?other withhold ? @self})))
 
-; (knows-supper-hour) - in a mind: @self knows his home's supper hour.
+; (knows-supper-hour) - in a mind: @self knows when his home's supper is held.
 (define-func knows-supper-hour ()
   (any {@self home ?ksh-home})
-  (substantial (any {?ksh-home supper-hour ?})))
+  (meal-known [k supper] ?ksh-home))
 
 ; (spoken-over) - in a mind: the lines two different men said to @self at once, each pair counted
 ; from both of its lines. A jump-clock line lasts exactly one second, so two that overlap end in

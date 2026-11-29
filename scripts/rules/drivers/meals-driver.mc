@@ -18,13 +18,13 @@
 ; each (when) so the belief walk only runs on otherwise-eligible NPCs.
 ;
 ; THREE MEALS (ruling 13):
-;   breakfast  - at home, 30 min, come-as-you-wake (3h window). Utility 82 - a
+;   breakfast  - at home, 30 min, come-as-you-wake. Utility 82 - a
 ;                shade over the work aspect so the commuter eats before leaving.
 ;   lunch      - one meal-kind, two places: at the workplace at midday (util 85,
-;                the co-worker channel) OR at home per lunch-hour (util 76).
+;                the co-worker channel) OR at home in the home's lunch (util 76).
 ;   supper     - the FAMILY table, 60 min. Utility 78: under work's 80, over
-;                leisure. The window opens an hour early so eat-go's travel
-;                (30 min) lands the household home by the cook's hour. When the
+;                leisure. A home's meals are occasions held there, each due from its
+;                lead to its tail (funcs/meals.mc, tables/household-meals.mc). When the
 ;                diner KNOWS of no food at home + wealth permits, EATING OUT
 ;                mints the same supper goal at a pub / restaurant instead
 ;                (util 70) - the venue kitchen is abstract (no prop consumed).
@@ -56,23 +56,21 @@
 ; A hungry man wants his meal as a need, a famished one as a crisis.
 (define-macro meal-utility-band () (flip (any {@self satiety [k famished]}) crisis need))
 
-; BREAKFAST - at home, come-as-you-wake (3h window, the one exception to the 2h
-; rule): you breakfast in the house you woke in or not at all.
-(define-macro breakfast-window-hours () 3)
-(define-macro meal-window-hours ()      2)
-(define-macro supper-lead-hours ()      1)
+; The hours since a meal of a kind within which he does not have another.
+(define-macro ate-lately-hours () 3)
 
+; BREAKFAST - at home: you breakfast in the house you woke in or not at all.
 (driver want-breakfast-driver
   (belief {@self satiety [k hungry|famished]}
     (role ?home {@self home ?home}
-                {?home breakfast-hour ?}
                 (spatial @self unit ?home)
-      (when (hours (household-breakfast-hour) (+ (household-breakfast-hour) (breakfast-window-hours))) (not (ate-lately [k breakfast])) (> (believed-home-food-count ?home) 0))
-      (declare-utility (meal-utility-band) default)
-      (effects
-        (maintain-proposal {@self eat [k breakfast] ?home}
-          [/cost (meal-cost [k breakfast] ?home)]
-          [/feasible (eat-affordable [k breakfast] ?home)])))))
+      (role ?breakfast [k breakfast] {?breakfast venue ?home} {?breakfast held-on ?held-on}
+        (when (meal-due ?breakfast ?held-on) (not (ate-lately [k breakfast])) (> (believed-home-food-count ?home) 0))
+        (declare-utility (meal-utility-band) default)
+        (effects
+          (maintain-proposal {@self eat [k breakfast] ?home}
+            [/cost (meal-cost [k breakfast] ?home)]
+            [/feasible (eat-affordable [k breakfast] ?home)]))))))
 
 ; LUNCH at the workplace - the CO-WORKER channel (eat where you stand at midday).
 (driver want-lunch-work-driver
@@ -88,31 +86,31 @@
               [/cost (meal-cost [k lunch] ?wp)]
               [/feasible (eat-affordable [k lunch] ?wp)])))))))
 
-; LUNCH at home - the jobless / housewife / child midday meal, per lunch-hour.
+; LUNCH at home - the jobless / housewife / child midday meal, in the home's lunch.
 (driver want-lunch-home-driver
   (belief {@self satiety [k hungry|famished]}
     (role ?home {@self home ?home}
-                {?home lunch-hour ?}
                 (spatial @self unit ?home)
-      (when (hours (household-lunch-hour) (+ (household-lunch-hour) (meal-window-hours))) (not (ate-lately [k lunch])) (> (believed-home-food-count ?home) 0))
-      (declare-utility (meal-utility-band) default)
-      (effects
-        (maintain-proposal {@self eat [k lunch] ?home}
-          [/cost (meal-cost [k lunch] ?home)]
-          [/feasible (eat-affordable [k lunch] ?home)])))))
+      (role ?lunch [k lunch] {?lunch venue ?home} {?lunch held-on ?held-on}
+        (when (meal-due ?lunch ?held-on) (not (ate-lately [k lunch])) (> (believed-home-food-count ?home) 0))
+        (declare-utility (meal-utility-band) default)
+        (effects
+          (maintain-proposal {@self eat [k lunch] ?home}
+            [/cost (meal-cost [k lunch] ?home)]
+            [/feasible (eat-affordable [k lunch] ?home)]))))))
 
-; SUPPER at home - the FAMILY table. The window opens an hour early so eat-go's
-; travel (30 min) lands the household home by the cook's hour.
+; SUPPER at home - the FAMILY table, due from its lead so eat-go's travel lands the household
+; home by the cook's hour.
 (driver want-supper-driver
   (belief {@self satiety [k hungry|famished]}
     (role ?home {@self home ?home}
-                {?home supper-hour ?}
-      (when (hours (- (household-supper-hour) (supper-lead-hours)) (+ (household-supper-hour) (meal-window-hours))) (not (ate-lately [k supper])) (> (believed-home-food-count ?home) 0))
-      (declare-utility (meal-utility-band) default)
-      (effects
-        (maintain-proposal {@self eat [k supper] ?home}
-          [/cost (meal-cost [k supper] ?home)]
-          [/feasible (eat-affordable [k supper] ?home)])))))
+      (role ?supper [k supper] {?supper venue ?home} {?supper held-on ?held-on}
+        (when (meal-due ?supper ?held-on) (not (ate-lately [k supper])) (> (believed-home-food-count ?home) 0))
+        (declare-utility (meal-utility-band) default)
+        (effects
+          (maintain-proposal {@self eat [k supper] ?home}
+            [/cost (meal-cost [k supper] ?home)]
+            [/feasible (eat-affordable [k supper] ?home)]))))))
 
 (define-func eat-dining-out (?place)
   (tolerate (or (is-a ?place [k pub-building]) (is-a ?place [k restaurant-building]))): ?dining-out
@@ -184,7 +182,7 @@
 (define-func ate-lately (?meal)
   (bind @false ?lately)
   (for-each ?eat (every {@self eat ?meal ? /succ /ever})
-    (if (< (+ /float (elapsed /minutes ?eat) 0.0) (* /float (minutes_per_hour) (breakfast-window-hours)))
+    (if (< (+ /float (elapsed /minutes ?eat) 0.0) (* /float (minutes_per_hour) (ate-lately-hours)))
         (then (bind @true ?lately) (break))))
   ?lately)
 
@@ -210,15 +208,15 @@
   (belief {@self satiety [k hungry|famished]}
               -{@self class-situation [k upper]}
     (role ?home {@self home ?home}
-                {?home supper-hour ?}
-      (role ?venue [k pub-building] (select (score (near @self ?venue)) (policy roulette unknown-last))
-        (when (hours (- (household-supper-hour) (supper-lead-hours)) (+ (household-supper-hour) (meal-window-hours))) (and (not (ate-lately [k supper])) (eat-affordable [k supper] ?venue)
-                   (= (believed-home-food-count ?home) 0)))
-        (declare-utility (meal-utility-band) default)
-        (effects
-          (maintain-proposal {@self eat [k supper] ?venue}
-            [/cost (meal-cost [k supper] ?venue)]
-            [/feasible (eat-affordable [k supper] ?venue)]))))))
+      (role ?supper [k supper] {?supper venue ?home} {?supper held-on ?held-on}
+        (role ?venue [k pub-building] (select (score (near @self ?venue)) (policy roulette unknown-last))
+          (when (meal-due ?supper ?held-on) (and (not (ate-lately [k supper])) (eat-affordable [k supper] ?venue)
+                     (= (believed-home-food-count ?home) 0)))
+          (declare-utility (meal-utility-band) default)
+          (effects
+            (maintain-proposal {@self eat [k supper] ?venue}
+              [/cost (meal-cost [k supper] ?venue)]
+              [/feasible (eat-affordable [k supper] ?venue)])))))))
 
 (driver want-eat-out-restaurant-driver
   ; upper-class only - the CACHED self-gate skips the majority (and the
@@ -226,15 +224,15 @@
   (belief {@self satiety [k hungry|famished]}
               {@self class-situation [k upper]}
     (role ?home {@self home ?home}
-                {?home supper-hour ?}
-      (role ?venue [k restaurant-building] (select (score (near @self ?venue)) (policy roulette unknown-last))
-        (when (hours (- (household-supper-hour) (supper-lead-hours)) (+ (household-supper-hour) (meal-window-hours))) (and (not (ate-lately [k supper])) (eat-affordable [k supper] ?venue)
-                   (= (believed-home-food-count ?home) 0)))
-        (declare-utility (meal-utility-band) default)
-        (effects
-          (maintain-proposal {@self eat [k supper] ?venue}
-            [/cost (meal-cost [k supper] ?venue)]
-            [/feasible (eat-affordable [k supper] ?venue)]))))))
+      (role ?supper [k supper] {?supper venue ?home} {?supper held-on ?held-on}
+        (role ?venue [k restaurant-building] (select (score (near @self ?venue)) (policy roulette unknown-last))
+          (when (meal-due ?supper ?held-on) (and (not (ate-lately [k supper])) (eat-affordable [k supper] ?venue)
+                     (= (believed-home-food-count ?home) 0)))
+          (declare-utility (meal-utility-band) default)
+          (effects
+            (maintain-proposal {@self eat [k supper] ?venue}
+              [/cost (meal-cost [k supper] ?venue)]
+              [/feasible (eat-affordable [k supper] ?venue)])))))))
 
 ; (PROVISIONING - the cook keeping the kitchen larder stocked - lives in
 ; drivers/provisioning-driver.mc; the general carry-to-a-place chain in

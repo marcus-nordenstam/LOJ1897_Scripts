@@ -20,37 +20,37 @@
   (and
     ; ALARM: think again when the window opens.
     (try
-      (role ?occ {?occ hours ?start ?end}
-        (effects (set-occasion-alarm ?start))))
+      (role ?occ {?occ held-on ?held-on}
+        (effects (set-occasion-alarm (held-on-start-hour ?held-on)))))
 
     ; GO: I know the venue and I am not there yet -> head to it (in the window).
     (try
-      (role ?occ {?occ hours ?start ?end}
+      (role ?occ {?occ held-on ?held-on}
         (role ?venue {?occ venue ?venue}
           (belief (not (within-place @self ?venue))
-            (when (hours (- ?start (attend-prep-lead)) ?end))
+            (when (due ?held-on (attend-prep-lead) 0))
             (effects (maintain-proposal {@self enter-building ?venue}))))))
 
     ; STAY: I am at the venue in the window -> dwell to its end. The stay IS the attendance.
     (try
-      (role ?occ {?occ hours ?start ?end}
+      (role ?occ {?occ held-on ?held-on}
         (role ?venue {?occ venue ?venue}
           (belief (within-place @self ?venue)
-            (when (hours (- ?start (attend-prep-lead)) ?end))
-            (effects (maintain-proposal {@self DWELL ?venue ?end}))))))
+            (when (due ?held-on (attend-prep-lead) 0))
+            (effects (maintain-proposal {@self DWELL ?venue (held-on-end-hour ?held-on)}))))))
 
     ; OVER, having stayed: attended.
     (try
-      (role ?occ {?occ hours ?start ?end}
+      (role ?occ {?occ held-on ?held-on}
         (role ?venue {?occ venue ?venue}
                      {@self DWELL ?venue ? /succ /caused_by ?attend /ever}
-          (when (>= (time hour) ?end))
+          (when (held-over ?held-on))
           (effects (set-outcome ?attend /succ)))))
 
     ; OVER, never having stayed: missed it.
     (try
-      (role ?occ {?occ hours ?start ?end}
+      (role ?occ {?occ held-on ?held-on}
         (role ?venue {?occ venue ?venue}
                      -{@self DWELL ?venue ? /succ /caused_by ?attend /ever}
-          (when (>= (time hour) ?end))
+          (when (held-over ?held-on))
           (effects (set-outcome ?attend /fail)))))))

@@ -31,7 +31,7 @@
                     terror seem violent-to thief-to own
                     hold owe inherit
                     member-of participant backed-by suspect host venue
-                    held-on hours skill-level
+                    held-on skill-level
                     school-grades serve close-to
                     since offered-to job-id duty-to duty-holder study schooling
                     outdo interest calling craving
@@ -104,12 +104,6 @@
                    (.noted-within hair-amount 20) (.noted-within hair-color 20) (.coarse-within hair-color 40)
                    (.noted-within hair-length 20) (.noted-within hair-style 10)))
       (.. eyebrows))
-    ; Meals & food. The leaves double as the OCCASION vocabulary the
-    ; evidence layer samples ("the wine, at supper") - a poisoning's
-    ; consume record carries one of these as its aux occasion, chosen
-    ; consistently with the victim's habit beliefs. Victorian table:
-    ; breakfast / luncheon / tea / supper alongside the plain lunch /
-    ; dinner.
     ; Man-made things
     ; Household furniture - scene dressing the detective walks through and searches. Immobile and
     ; never carried: each piece is a part of the space that holds it, and moving or destroying one
@@ -578,9 +572,7 @@
       (.population (.cap 8192) (.blocks-spots) (.non-occluder))
       (.. bread cheese-food soup)
       ; The dishes a larder is stocked with, each a particular an eater comes to like (funcs/particulars.mc).
-      (.. roast-beef mutton pie fish oyster curry pickles pudding)
-      (meal (.price 5)
-        (.. breakfast lunch luncheon dinner tea-meal supper)))
+      (.. roast-beef mutton pie fish oyster curry pickles pudding))
     ; Groupings of things. A prefab that only ARRANGES other Merlin things - a home office
     ; of desk, chair and lamp dropped into a room as one piece - has a kind and a bound so the
     ; Editor and the composition know it, but is never an entity: its members hang on whatever
@@ -598,7 +590,6 @@
     ; IN - an address off a page tells you where a place is, not which place you are in.
     (structure (.anchors address)
       (.decorations
-        (.states breakfast-hour lunch-hour supper-hour)
         (.attrs variant birth-date era-min address nav-mesh blocks-nav-terrain)
         (.spatials bounds))
       (.population (.cap 256) (.children-block-spots))
@@ -825,8 +816,7 @@
       (.population (.cap 4096) (.non-occluder))
       ; One home: the rooms, passages and fixed parts a household holds. Always a building's
       ; part - a house has one, a duplex two, an apartment building one per apartment.
-      (unit (.composition unit)
-        (.decorations (.states breakfast-hour lunch-hour supper-hour)))
+      (unit (.composition unit))
       (room
         (.. kitchen dining-room restaurant-dining-room living-room bedroom nave bar-room)
         (.. auditorium)

@@ -1311,34 +1311,14 @@ $form(FORM)
 { ?_I /past meet $obj_np(NP) $loc(NP) } .
 " I coerced $obj_np(NP) into becoming my lover "
 { ?_I /past coerce $obj_np(NP) { $obj_np(NP) /pres lover ?_I } } .
-" breakfast at $sub_np(NP) is at $hour(NP) "
-{ $sub_np(NP) /pres breakfast-hour $hour(NP) } .
-" lunch at $sub_np(NP) is at $hour(NP) "
-{ $sub_np(NP) /pres lunch-hour $hour(NP) } .
-" supper at $sub_np(NP) is at $hour(NP) "
-{ $sub_np(NP) /pres supper-hour $hour(NP) } .
-" breakfast at home is at $hour(NP) "
-{ [address $place room _ ] /pres breakfast-hour $hour(NP) }
-:: realize-only when:self-home-hour
+" $meal(KIND) at $sub_np(NP) is at $hour(NP) "
+{ ( o $meal(KIND) { @o venue $sub_np(NP) } ) /pres held-on $hour(NP) } .
+" $meal(KIND) at home is at $hour(NP) "
+{ ( o $meal(KIND) { @o venue [address $place room _ ] } ) /pres held-on $hour(NP) }
+:: realize-only when:self-home-meal
 .
-" lunch at home is at $hour(NP) "
-{ [address $place room _ ] /pres lunch-hour $hour(NP) }
-:: realize-only when:self-home-hour
-.
-" supper at home is at $hour(NP) "
-{ [address $place room _ ] /pres supper-hour $hour(NP) }
-:: realize-only when:self-home-hour
-.
-" breakfast at $where(ADDRESS) is at $hour(NP) "
-{ $where(ADDRESS) /pres breakfast-hour $hour(NP) }
-:: realize-only
-.
-" lunch at $where(ADDRESS) is at $hour(NP) "
-{ $where(ADDRESS) /pres lunch-hour $hour(NP) }
-:: realize-only
-.
-" supper at $where(ADDRESS) is at $hour(NP) "
-{ $where(ADDRESS) /pres supper-hour $hour(NP) }
+" $meal(KIND) at $where(ADDRESS) is at $hour(NP) "
+{ ( o $meal(KIND) { @o venue $where(ADDRESS) } ) /pres held-on $hour(NP) }
 :: realize-only
 .
 " $sub_np(NP) killed $value(NP) "

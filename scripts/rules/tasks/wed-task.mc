@@ -16,18 +16,18 @@
   (success-cond (substantial (any {@self spouse ?partner})))
   (hosts social reply occasion enter-talk)
   (tar [k human] @object)
-  (role ?occ [k wedding] {?occ hours ?start ?end} {?occ venue ?venue}
+  (role ?occ [k wedding] {?occ held-on ?held-on} {?occ venue ?venue}
              (or {?occ host @self} {?partner invite-guest @self ?occ /succ})
              (select (policy first-match))
     (and
       (try
-        (effects (set-occasion-alarm ?start)))
+        (effects (set-occasion-alarm (held-on-start-hour ?held-on))))
       (try
         (belief {@self fiancee ?partner} -{@self spouse ?}
                     (within-place @self ?venue)
                     (spatial ?partner co-located @self)
                     -{@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
-          (when (hours (- ?start (attend-prep-lead)) ?end))
+          (when (due ?held-on (attend-prep-lead) 0))
           (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self spouse ?partner}) ?partner}}))))
       ; Both at the venue in different rooms, the one invited goes into the room he knows the other
       ; is in; the host waits, so the two never cross.
@@ -37,7 +37,7 @@
                     (within-place ?partner ?venue)
                     -{@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
           (bind (spatial ?partner space) ?room)
-          (when (and (hours (- ?start (attend-prep-lead)) ?end)
+          (when (and (due ?held-on (attend-prep-lead) 0)
                      (substantial ?room)
                      (not (spatial ?partner co-located @self))))
           (effects (maintain-proposal {@self enter-room ?room}))))
@@ -49,12 +49,12 @@
                     (within-place @self ?venue)
                     (not (within-place ?partner ?venue))
                     -{@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
-          (when (hours (- ?start (attend-prep-lead)) ?end))
+          (when (due ?held-on (attend-prep-lead) 0))
           (effects (maintain-proposal {@self find-person ?partner ?venue}))))
       (try
         (belief {@self fiancee ?partner} -{@self spouse ?}
                     (not (within-place @self ?venue))
-          (when (hours (- ?start (attend-prep-lead)) ?end))
+          (when (due ?held-on (attend-prep-lead) 0))
           (effects (maintain-proposal {@self enter-building ?venue}))))
       ; Her vow is remembered as she said it, to him: "I am your spouse".
       (try

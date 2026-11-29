@@ -101,6 +101,8 @@
   (talk-household ?decline-home)
   (talk-household ?crowd-home)
   (talk-household ?third-home)
+  (talk-found-households ?crowd-home)
+  (talk-found-households ?third-home)
 
   (talk-knows-mealtimes ?cross-a ?cross-home)
   (talk-knows-mealtimes ?cross-b ?cross-home)

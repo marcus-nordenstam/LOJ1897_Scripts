@@ -16,12 +16,11 @@
 ; ----------------------------------------------------------------------------
 ; on-shift - the working hours ?hours are on, or about to be: the condition the work task
 ; and the recruit-staff round each run under, read by their (when ..) and inverted in their
-; (cease ..). The starts-soon lead is part of it because a duty is taken up while the man
-; is still at home.
+; (cease ..). The lead is part of it because a duty is taken up while the man is still at home.
 ; ----------------------------------------------------------------------------
 
 (define-func on-shift (?hours)
-  (or (within (time seconds) ?hours) (work-starts-soon ?hours)))
+  (due ?hours (work-lead-hours) 0))
 
 ; current-shift - the one of ?job's working hours that is on, or about to be; @false when none
 ; is, so a (:) bind of it ends the rung.
@@ -37,17 +36,3 @@
 ; its last minute, the boundary a post-stay DWELL aims at.
 (define-func shift-end-hour (?hours)
   (+ (hour (next-end ?hours (time seconds))) 1))
-
-; set-shift-end-alarm - wake @self the second after the occurrence of ?hours now on, or next,
-; ends: nothing else re-tests a shift reader's on-shift gate when the shift ends.
-(define-func set-shift-end-alarm (?hours)
-  (set-think-alarm (+ (next-end ?hours (time seconds)) 1)))
-
-; book-shift-alarms - wake @self when it is time to set out for each shift of ?job that starts
-; within the booking horizon: nothing else re-tests the on-shift gate of a man with nothing going on.
-(define-func book-shift-alarms (?job)
-  (bind (+ (time seconds) (seconds (shift-booking-hours) h)) ?bsh-horizon)
-  (for-each ?bsh (every {?job working-hours ?})
-    (bind (- (next-start ?bsh.target (time seconds)) (seconds (work-lead-hours) h)) ?bsh-set-out)
-    (if (and (> ?bsh-set-out (time seconds)) (<= ?bsh-set-out ?bsh-horizon))
-        (then (set-think-alarm ?bsh-set-out)))))

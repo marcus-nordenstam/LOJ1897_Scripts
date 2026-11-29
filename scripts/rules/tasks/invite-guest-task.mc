@@ -64,10 +64,9 @@
           (when {@self name ?my-name}
                 {?guest name ?guest-name}
                 {?guest-home address ?guest-address}
-                {?occ held-on ?occ-date}
+                {?occ held-on ?occ-held-on}
                 {?occ venue ?occ-venue}
-                {?occ-venue address ?venue-address}
-                {?occ hours ?occ-from ?occ-to})
+                {?occ-venue address ?venue-address})
           (effects
             (kind ?occ): ?occ-kind
             (if (unsubstantial (attr ?ltr writing))
@@ -77,9 +76,7 @@
                                                      [[occasion-kind ?occ-kind]
                                                       [host ?my-name]
                                                       [venue ?venue-address]
-                                                      [held-on ?occ-date]
-                                                      [from-hour ?occ-from]
-                                                      [to-hour ?occ-to]])})))))
+                                                      [held-on ?occ-held-on]])})))))
 
         (stage
           (role ?out [k outgoing-mail-stack] (within-place ?out ?my-home))

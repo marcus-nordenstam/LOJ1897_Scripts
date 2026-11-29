@@ -24,7 +24,7 @@
 ; one judged (getting acquainted, introductions) is inhibited: what is judged is the talk. A man in a
 ; talk hails nobody from inside it, so a talk the men open between themselves first keeps them from her.
 (define-list gauntlet validate c02-validate deadline 3
-  inhibit want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
+  inhibit household-table-driver want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
           want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver
@@ -49,6 +49,8 @@
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
+  (talk-found-households ?home)
+  (talk-found-households ?far-home)
   (talk-knows-mealtimes ?cook ?home)
   (talk-knows-mealtimes ?cook-u ?far-home)
   (talk-wonder-life-aim ?first ?cook)

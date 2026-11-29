@@ -17,7 +17,7 @@
   (fields applicant job-kind org-name job-id))
 
 (define-table invitation_letter_doc_table
-  (fields occasion-kind host venue held-on from-hour to-hour))
+  (fields occasion-kind host venue held-on))
 
 
 ; A building's TITLE DEED, filed on the land registry's stack. Its owners are entries: a

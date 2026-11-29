@@ -44,13 +44,13 @@
 ; (leave-household ?household) - @self is a member of ?household no more, nor its cook.
 (define-func leave-household (?household)
   (bb-public-clear-rec ?household bbk-member @self)
-  (if (cooks-for ?household)
+  (if (eq (bb-public-read ?household bbk-cook) @self)
       (then (bb-public-clear ?household bbk-cook)))
   (end-belief {@self member-of ?household}))
 
-; (cooks-for ?household) - ?household's board names @self its cook.
+; (cooks-for ?household) - @self knows himself the one who cooks for ?household.
 (define-func cooks-for (?household)
-  (eq (bb-public-read ?household bbk-cook) @self))
+  (substantial (any {?household cook @self})))
 
 ; (cook-claim-of ?role) - @self's claim, as ?role, to cook for his household: what he knows of
 ; himself, written on his record so every member reads the one number.
@@ -105,12 +105,6 @@
         (then (bind spouse ?fh-role) (break))))
   (join-home-household ?fh-home ?fh-role)
   (exit-mind))
-
-; (table-rise-hour) - the hour the household rises from the table it keeps now: an hour past its
-; breakfast hour in the morning, past its supper hour in the evening.
-(define-func table-rise-hour ()
-  (+ (flip (< (time hour) (household-lunch-hour)) (household-breakfast-hour) (household-supper-hour))
-     (household-table-hours)))
 
 ; found-households - every founder joins or founds his home's household.
 (define-func found-households ()

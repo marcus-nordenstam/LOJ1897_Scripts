@@ -540,7 +540,7 @@
   (discharge-hails-owed ?talk ?act.target)
   (if (unsubstantial (any {?talk venue ?}))
       (then (begin-belief {?talk venue (spatial @self space)})))
-  (bind (o /known [k occasion] {@o venue (spatial @self building)} {@o held-on (time date)}) ?occasion)
+  (bind (occasion-held-here-today) ?occasion)
   (if (and (substantial ?occasion) (unsubstantial (any {?talk occasion ?})))
       (then (begin-belief {?talk occasion ?occasion}))))
 
@@ -1436,8 +1436,9 @@
 (define-func self-home-room (?place ?room)
   (self-home ?place))
 
-; (self-home-hour ?place ?hour) - self-home, for the mealtime templates that also say the hour ?hour.
-(define-func self-home-hour (?place ?hour)
+; (self-home-meal ?place ?meal ?hour) - self-home, for the mealtime templates that also say the meal ?meal and its
+; hours ?hour: the place binds first, a literal arg of the meal's (o ..) before its kind's hole.
+(define-func self-home-meal (?place ?meal ?hour)
   (self-home ?place))
 
 ; (self-home-frequented ?who ?place) - self-home, for the habit templates that say ?who at ?place.
