@@ -24,7 +24,7 @@
 (reflex {?actor wrong-act @self ?wrong-act}
   (effects
     (mint-emotion [k anger] ?actor 24)
-    (mint-emotion [k distress] @nothing 72)
+    (mint-emotion [k distress] ?wrong-act 72)
     (mint-pressure [k humiliation] ?actor 720)
     (mint-pressure [k injustice] ?actor 2160)
     ; A wrong ends a friendship but does NOT fabricate a structural enemy tie:
@@ -34,7 +34,7 @@
 (reflex {@self wrong-act ?patient ?wrong-act}
   (effects
     (mint-emotion [k guilt] ?wrong-act 720)
-    (mint-emotion [k fear] @nothing 168)
+    (mint-emotion [k fear] ?wrong-act 168)
     (mint-pressure [k moral-violation] @self 2160)
     (mint-pressure [k exposure-risk] ?patient 1440)))
 
@@ -54,7 +54,7 @@
 
 (reflex {@self harm-act ?patient ?harm-act}
   (effects
-    (mint-emotion [k fear] @nothing 168)))
+    (mint-emotion [k fear] ?harm-act 168)))
 
 (reflex {?actor harm-act ?patient ?harm-act}
   (effects
@@ -82,13 +82,12 @@
     (mint-emotion [k distress] ?actor 24)))
 
 ; -- suffer-loss-act (patient lost something - a theft, ruin). The agent slot is the one who
-; took it, often unknown, so the owner's anger and distress are FOCUSLESS and the pressure drives
-; acquisitive deliberation, not aggression. No actor row. A bystander feels for a patient he
+; took it, often unknown, so the pressure drives acquisitive deliberation, not aggression. No actor row. A bystander feels for a patient he
 ; knows as a person; the thief's own @unknown victim is no one to feel for.
 (reflex {?taker suffer-loss-act @self ?suffer-loss-act}
   (effects
-    (mint-emotion [k anger] @nothing 72)
-    (mint-emotion [k distress] @nothing 168)
+    (mint-emotion [k anger] ?taker 72)
+    (mint-emotion [k distress] ?suffer-loss-act 168)
     (mint-pressure [k resource-scarcity] @nothing 1440)))
 
 (reflex {?taker suffer-loss-act ?patient ?suffer-loss-act}
@@ -157,7 +156,7 @@
 (reflex {?actor betray-act @self ?betray-act}
   (effects
     (mint-emotion [k anger] ?actor 24)
-    (mint-emotion [k grief] @nothing 168)
+    (mint-emotion [k grief] ?actor 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
     (feel-stance ?actor care (forsaken-care-felt) ?betray-act)
     (end-bond {@self friend ?actor})))
@@ -182,14 +181,14 @@
 (reflex {?actor betray-act ?patient ?betray-act}
   (effects
     (mint-construed-emotion betray-act [k contempt] ?actor 48)
-    (mint-construed-emotion betray-act [k joy] @nothing 0)
+    (mint-construed-emotion betray-act [k joy] ?betray-act 0)
     (mint-construed-emotion betray-act [k pride] @self 0)))
 
 ; -- degrade-act (a deliberated PUBLIC put-down): the audience makes the
 ; injury a STATUS event - shame + status-loss plus anger at the mocker.
 (reflex {?actor degrade-act @self ?degrade-act}
   (effects
-    (mint-emotion [k shame] @nothing 720)
+    (mint-emotion [k shame] ?degrade-act 720)
     (mint-emotion [k anger] ?actor 168)
     (mint-pressure [k humiliation] ?actor 1440)
     (mint-pressure [k status-loss] @nothing 1440)))
@@ -205,7 +204,7 @@
 ; -- expose-act (public disclosure of a band-4+ secret) --
 (reflex {?actor expose-act @self ?expose-act}
   (effects
-    (mint-emotion [k shame] @nothing 720)
+    (mint-emotion [k shame] ?expose-act 720)
     (mint-pressure [k humiliation] ?actor 1440)
     (mint-pressure [k status-loss] @nothing 2160)))
 
@@ -218,7 +217,7 @@
 ; contempt targets HER.
 (reflex {?actor repudiation-act @self ?repudiation-act}
   (effects
-    (mint-emotion [k shame] @nothing 2160)
+    (mint-emotion [k shame] ?repudiation-act 2160)
     (mint-emotion [k grief] ?actor 720)
     (mint-pressure [k status-loss] @nothing 4320)
     (mint-pressure [k attachment-loss] ?actor 1440)
@@ -233,7 +232,7 @@
 (reflex {?actor abandonment-act @self ?abandonment-act}
   (effects
     (mint-emotion [k grief] ?actor 720)
-    (mint-emotion [k distress] @nothing 168)
+    (mint-emotion [k distress] ?abandonment-act 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
     (mint-pressure [k status-loss] @nothing 1440)
     (end-bond {@self friend ?actor})
@@ -257,7 +256,7 @@
 (reflex {?actor help-act @self ?help-act}
   (effects
     (mint-emotion [k gratitude] ?actor 168)
-    (mint-emotion [k relief] @nothing 72)))
+    (mint-emotion [k relief] ?help-act 72)))
 
 (reflex {@self help-act ?patient ?help-act}
   (effects

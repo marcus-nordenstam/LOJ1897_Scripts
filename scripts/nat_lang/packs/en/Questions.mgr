@@ -112,7 +112,7 @@
 .
 
 "what $verb(VERB|be) $who(POSS) name"
-( any { $who(POSS) /ever name } ).target
+( any { $who(POSS) /verb-tense name } ).target
 .
 
 "who is $who(POSS) $rel(REL)"
@@ -138,7 +138,7 @@
 .
 
 "where $verb(VERB|do) $who(Q_NP) live"
-( any { $who(Q_NP) /ever home } ).target
+( any { $who(Q_NP) /verb-tense home } ).target
 .
 
 ; When an occasion is held, as the one asked knows it: a meal at a home, or one he knows of.
@@ -273,13 +273,13 @@
 ; --- 1. IDENTITY (extends the name/age/birth set already above) --------------
 
 "what $verb(VERB|be) $who(POSS) full name"
-( any { $who(POSS) /ever name } ).target
+( any { $who(POSS) /verb-tense name } ).target
 .
 "by what name $verb(VERB|be) $who(Q_NP) known"
-( any { $who(Q_NP) /ever name } ).target
+( any { $who(Q_NP) /verb-tense name } ).target
 .
 "what $verb(VERB|be) $who(Q_NP) called"
-( any { $who(Q_NP) /ever name } ).target
+( any { $who(Q_NP) /verb-tense name } ).target
 .
 "have you ever [gone by|used] another name"
 ( any { ?_you /past name } ).target

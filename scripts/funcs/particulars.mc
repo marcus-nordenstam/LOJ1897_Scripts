@@ -101,10 +101,10 @@
   (feel-stance ?kind warmth (particular-felt ?kind) ?act)
   (bind (sensitivity-to fondness ?kind) ?fond)
   (if (substantial ?fond)
-      (then (mint-emotion-through [k joy] @nothing (sensitivity-delight-hours) ?act ?fond)))
+      (then (mint-emotion-through [k joy] ?act (sensitivity-delight-hours) ?act ?fond)))
   (bind (sensitivity-to aversion ?kind) ?averse)
   (if (substantial ?averse)
-      (then (mint-emotion-through [k disgust] @nothing (sensitivity-disgust-hours) ?act ?averse))))
+      (then (mint-emotion-through [k disgust] ?act (sensitivity-disgust-hours) ?act ?averse))))
 
 ; @self sees ?doer at ?act on a thing of ?kind: an aversion he holds toward it angers him at ?doer,
 ; caused by the act and by the aversion - his pet peeve.

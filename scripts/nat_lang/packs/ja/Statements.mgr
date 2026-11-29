@@ -213,7 +213,7 @@
 :: deferential
 .
 " $sub_np(NP) は $value(NP) を $verb(VERB|aisuru) "
-{ $sub_np(NP) /ever love $value(NP) } .
+{ $sub_np(NP) /verb-tense love $value(NP) } .
 
 " $sub_np(NP) は $value(NP) を 愛していました "
 { $sub_np(NP) /past love $value(NP) }

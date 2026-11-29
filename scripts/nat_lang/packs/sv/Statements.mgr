@@ -87,9 +87,9 @@
 ; shares one NL template; the MC pair carries the tense literal.
 
 " $sub_np(NP) ++s mor $verb(VERB|vara) $value(NP) "
-{ $sub_np(NP) /ever mother $value(NP) } .
+{ $sub_np(NP) /verb-tense mother $value(NP) } .
 " $sub_np(NP) ++s far $verb(VERB|vara) $value(NP) "
-{ $sub_np(NP) /ever father $value(NP) } .
+{ $sub_np(NP) /verb-tense father $value(NP) } .
 " $sub_np(NP) ++s förälder är $value(NP) "
 { $sub_np(NP) /pres parent $value(NP) } .
 " $sub_np(NP) ++s syskon är $value(NP) "
@@ -115,7 +115,7 @@
 ; concrete event, parse deconjugates the input. Shared NL surface; the MC
 ; pair carries the right tense literal for committing.
 " $sub_np(NP) $verb(VERB|älska) $value(NP) "
-{ $sub_np(NP) /ever love $value(NP) } .
+{ $sub_np(NP) /verb-tense love $value(NP) } .
 
 ; Emotion : affection (focused)
 " $sub_np(NP) tycker om $value(NP) "
@@ -159,7 +159,7 @@
 ; är/var copula is conjugated via $verb(VERB|vara); the MC pair carries the
 ; tense literal for committing the right /pres or /past belief.
 " $my(PRONOUN) $rel(REL) $verb(VERB|vara) $value(NP) "
-{ $my(PRONOUN) /ever $rel(REL) $value(NP) }
+{ $my(PRONOUN) /verb-tense $rel(REL) $value(NP) }
 .
 
 ; Passive-name form for proper-name targets: "Marias namn är Anna."
