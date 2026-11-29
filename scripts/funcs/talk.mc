@@ -1393,15 +1393,15 @@
         (then (bind @true ?spoke) (break))))
   ?spoke)
 
-; (asked-home) - the question @self is answering searched a home: the address that answers it is
-; the answer itself, never "at home". The question is the line of the respond he runs.
+; (asked-home) - the question @self is answering asks a home: the address that answers it is the
+; answer itself, never "at home". The question is the line of the respond he runs.
 (define-func asked-home ()
   (bind @false ?asked)
   (for-each ?respond (every {@self respond ? ?})
     (bind ?respond.auxiliary ?line)
     (if (and (is-belief ?line) (matches ?line.target (qs ?..)))
         (then
-          (bind (nth 1 (nth (k-msg-first-content-field) ?line.target)) ?searched)
+          (bind (clausify (nth (k-msg-first-content-field) ?line.target)) ?searched)
           (if (and (is-clause ?searched) (eq ?searched.label home))
               (then (bind @true ?asked) (break))))))
   ?asked)

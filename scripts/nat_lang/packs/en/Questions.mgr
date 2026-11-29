@@ -138,7 +138,7 @@
 .
 
 "where $verb(VERB|do) $who(Q_NP) live"
-( any { $who(Q_NP) /verb-tense home } ).target
+( any <what-home $who(Q_NP) [/verb-tense]> )
 .
 
 ; When an occasion is held, as the one asked knows it: a meal at a home, or one he knows of.
@@ -762,7 +762,7 @@
 
 ; --- Residence / birthplace (object) -----------------------------------------
 "#which-det #home-noun do you [live at|reside at|live in]"
-( any { ?_you /pres home } ).target
+( any <what-home ?_you [/pres]> )
 .
 
 ; --- Profession: the employer ENTITY (org) -----------------------------------
@@ -804,7 +804,7 @@
 ( any { ?_you /pres birth-date } ).target
 .
 "[where is your home|where do you reside|what is your address]"
-( any { ?_you /pres home } ).target
+( any <what-home ?_you [/pres]> )
 .
 "what is $who(POSS) #spouse-noun ++'s name"
 ( any { ( o /known { $who(POSS) /pres spouse @o } ) /pres name } ).target
@@ -825,7 +825,7 @@
 ( any { ?_you /pres birth-date } ).target
 .
 "[your address|where you live]"
-( any { ?_you /pres home } ).target
+( any <what-home ?_you [/pres]> )
 .
 "[your nationality|where you are from]"
 ( any { ?_you /pres nationality } ).target
