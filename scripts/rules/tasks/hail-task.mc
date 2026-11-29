@@ -33,7 +33,7 @@
 (task {@self hail ?partner}:?hail
   (belief-timeout 15 min)
   (construed-act social-act)
-  (category social (scope (talk-with ?partner)))
+  (category hail (scope (talk-with ?partner)))
   (tar @excl [k human] @object)
   (exclusive-group verbal-act)
   (preparatory)

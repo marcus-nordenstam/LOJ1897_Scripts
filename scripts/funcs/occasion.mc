@@ -18,19 +18,33 @@
 (define-func occasion-held-on (?date ?from ?to)
   (between (clock-interval ?date (clock ?from 0) 0) (clock-interval ?date (clock (- ?to 1) 59) 0)))
 
-; (held-on-start ?held-on) / (held-on-end ?held-on) - the first and the last second of a one-off
-; occasion's held-on.
+; (held-on-start ?held-on) - the first second of a one-off occasion's held-on.
 (define-func held-on-start (?held-on)
   (next-start ?held-on (day-interval ?held-on)))
-(define-func held-on-end (?held-on)
-  (next-end ?held-on (day-interval ?held-on)))
 
-; (held-on-start-hour ?held-on) / (held-on-end-hour ?held-on) - the hour it begins, and the hour
-; after its last minute.
+; (held-on-start-hour ?held-on) - the hour a one-off occasion begins.
 (define-func held-on-start-hour (?held-on)
   (hour (held-on-start ?held-on)))
-(define-func held-on-end-hour (?held-on)
-  (+ (hour (held-on-end ?held-on)) 1))
+
+; (occurrence-end-hour ?held-on) - the hour after the last minute of the occurrence of ?held-on on now,
+; or next: a one-off occasion's hours, or the meal of a weekly one.
+(define-func occurrence-end-hour (?held-on)
+  (+ (hour (next-end ?held-on (time seconds))) 1))
+
+; (occasion-over ?held-on ?attend) - the occurrence of ?held-on that ?attend, running, was begun for
+; has ended.
+(define-func occasion-over (?held-on ?attend)
+  (> (time seconds) (next-end ?held-on (- (time seconds) (elapsed /seconds ?attend)))))
+
+; (occasion-place ?occ ?venue) - where ?occ, held at ?venue, is held: a meal at its venue's table, the
+; kitchen, when the venue has one; anything else anywhere in the venue.
+(define-func occasion-place (?occ ?venue)
+  (bind (flip (is-a ?occ [k meal]) (spatial ?venue room [k kitchen]) @nothing) ?op-table)
+  (flip (substantial ?op-table) ?op-table ?venue))
+
+; (at-occasion-place ?place) - @self is at ?place: within it, a building or unit, or in it, a room.
+(define-func at-occasion-place (?place)
+  (or (within-place @self ?place) (spatial @self space ?place)))
 
 ; (held-today ?held-on) / (held-before-today ?held-on) / (held-after-today ?held-on) - the day a
 ; one-off occasion is held on, against today.
@@ -40,10 +54,6 @@
   (date-before-today (date (held-on-start ?held-on))))
 (define-func held-after-today (?held-on)
   (date-after-today (date (held-on-start ?held-on))))
-
-; (held-over ?held-on) - a one-off occasion's held-on is past.
-(define-func held-over (?held-on)
-  (> (time seconds) (held-on-end ?held-on)))
 
 ; The day an occasion planned ?months ahead is held: the first day the run lives at or after the
 ; occasion day of that month.

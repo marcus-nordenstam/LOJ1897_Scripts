@@ -14,7 +14,7 @@
   (belief-timeout 3 h)
   (category occasion)
   (success-cond (substantial (any {@self spouse ?partner})))
-  (hosts social reply occasion enter-talk)
+  (hosts social reply occasion enter-talk hail)
   (tar [k human] @object)
   (role ?occ [k wedding] {?occ held-on ?held-on} {?occ venue ?venue}
              (or {?occ host @self} {?partner invite-guest @self ?occ /succ})

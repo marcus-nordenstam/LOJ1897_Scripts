@@ -37,17 +37,6 @@
 (define-func table-due (?meal ?held-on)
   (and (due ?held-on (meal-lead ?meal) 0) (meal-tabled ?meal)))
 
-; (table-rise-hour ?home) - the hour the table @self keeps at ?home rises: the hour after the
-; last minute of the meal it is kept over now.
-(define-func table-rise-hour (?home)
-  (bind @nothing ?tr-rise)
-  (for-each ?tr-venue (every {[k meal] venue ?home})
-    (bind ?tr-venue.subject ?tr-meal)
-    (for-each ?tr-held (every {?tr-meal held-on ?})
-      (if (table-due ?tr-meal ?tr-held.target)
-          (then (bind (+ (hour (next-end ?tr-held.target (time seconds))) 1) ?tr-rise)))))
-  ?tr-rise)
-
 ; (meal-known ?meal ?home) - @self holds when ?meal, a kind of meal, is held at ?home.
 (define-func meal-known (?meal ?home)
   (bind (o /known ?meal {@o venue ?home}) ?mk-meal)
