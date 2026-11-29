@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
-; hail ?partner - @self hails ?partner into a talk, from outside any talk of his own (out-of-talk: he
-; leaves the one he is in first) and from where ?partner would hear him (at-talk-proximity: he walks up
+; hail ?partner - @self hails ?partner into a talk, never from inside a talk of his own (out-of-talk: the
+; hail waits until his part has ended, by its closing), and from where ?partner would hear him (at-talk-proximity: he walks up
 ; to him, and greets him once in earshot while the walk runs on), while ?partner stays put. It is
 ; the same hail at both levels of detail (funcs/talk.mc). It is made IN a talk, the one its opening
 ; goes into (what-talk-has-line): ?partner's when he is in one, where @self waits for its turn like anyone;

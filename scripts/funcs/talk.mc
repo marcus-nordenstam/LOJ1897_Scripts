@@ -681,7 +681,7 @@
 
 ; (claim-hailable ?partner) - @self, open to hailing ?partner, takes the hail on both men unless another
 ; hail stands on either, held by the rule that asks until it lets go: the gate of every rule that
-; proposes the hail, inside a (poll ..). A man in a talk hails only once he has left it
+; proposes the hail, inside a (poll ..). A man in a talk hails only once his part has ended
 ; (preconditions.mc, out-of-talk), and one saying a line only once it is said.
 (define-func claim-hailable (?partner)
   (and (not (speaking)) (open-to-hail ?partner) (sync-acquire hail @self ?partner)))
@@ -1383,15 +1383,6 @@
           (if (and (neq ?line.subject @self) (eq ?line.auxiliary @self) (happened-since ?line ?part))
               (then (bind @true ?heard) (break))))))
   ?heard)
-
-; (spoke-in ?talk ?part) - ?talk's log holds a line @self said since he took his part ?part in it: the
-; talk has been had, not only opened.
-(define-func spoke-in (?talk ?part)
-  (bind @false ?spoke)
-  (for-each ?line (bb-public-read-keys ?talk bbk-line)
-    (if (and (eq ?line.subject @self) (happened-since ?line ?part))
-        (then (bind @true ?spoke) (break))))
-  ?spoke)
 
 ; (asked-home) - the question @self is answering asks a home: the address that answers it is the
 ; answer itself, never "at home". The question is the line of the respond he runs.
