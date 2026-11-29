@@ -48,7 +48,7 @@
     (if (hail-accepted ?partner)
         (then
           (if (not (in-talk @self (hail-talk @self ?partner)))
-              (then (record-participant (hail-talk @self ?partner) ?hail)))
+              (then (add-participant (hail-talk @self ?partner) ?hail)))
           (set-outcome ?hail /succ)))
     (if (hail-turned-down ?partner)
         (then (note-turned-down ?partner)))
@@ -62,7 +62,7 @@
         (effects
           (if (and (hailed-by ?partner) (not (hailing ?partner)) (not (saying-opening ?partner)))
               (then
-                (if (take-up-into ?partner ?hail)
+                (if (add-hailed-participant ?partner ?hail)
                     (then
                       (set-hail-state ?partner taken)
                       (set-outcome ?hail /succ))
@@ -83,5 +83,5 @@
     (lint-waive cacheable-read-in-when)
     (when (hail-accepted ?partner))
     (effects
-      (record-participant (hail-talk @self ?partner) ?hail)
+      (add-participant (hail-talk @self ?partner) ?hail)
       (set-outcome ?hail /succ))))

@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; maintain-social-presence ?talk - @self's BODY in the talk ?talk: he stays where he stands
+; maintain-talk-presence ?talk - @self's BODY in the talk ?talk: he stays where he stands
 ; and faces whom he is talking to. It hosts every line said in the talk, so its stance never
 ; competes with them, and every act within ?talk - talking with a man in it, or taking one into it
 ; (scope) - while an act within another talk competes with it. Whether he is in the talk is his part
@@ -20,7 +20,7 @@
 (define-func taking-leave (?talk)
   (substantial (any {@self SAY ? ?talk})))
 
-(task {@self maintain-social-presence ?talk}:?maintain-social-presence
+(task {@self maintain-talk-presence ?talk}:?maintain-talk-presence
   (belief-timeout 2 h)
   (construed-act social-act)
   (category social (scope ?talk))
@@ -33,11 +33,11 @@
     (sequence
       (stage
         (effects
-          (if (stays-wanted ?maintain-social-presence ?talk)
-              (then (revoke-closing-transition ?maintain-social-presence)))))
+          (if (stays-wanted ?maintain-talk-presence ?talk)
+              (then (revoke-closing-transition ?maintain-talk-presence)))))
       (stage
-        (when (or (not (stays-wanted ?maintain-social-presence ?talk)) (taking-leave ?talk)))
-        (bind (outbids ?maintain-social-presence) ?outbidder)
+        (when (or (not (stays-wanted ?maintain-talk-presence ?talk)) (taking-leave ?talk)))
+        (bind (outbids ?maintain-talk-presence) ?outbidder)
         (effects
           (if (and (presented-lod) (in-talk @self ?talk) (other-participant-in ?talk))
               (then
@@ -49,7 +49,7 @@
         (in-transition)
         (effects
           (clear-participant ?talk)
-          (done-closing-transition ?maintain-social-presence)))))
+          (done-closing-transition ?maintain-talk-presence)))))
   (and
     (try
       (lint-waive cacheable-read-in-when)

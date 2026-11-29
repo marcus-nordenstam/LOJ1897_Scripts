@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; take-up ?partner - @self takes up the hail ?partner made to him: the two of them are in the talk
 ; the hail was made in, @self's own when he was in one (funcs/talk.mc), and his answer is on its
-; record of him (take-up-into).
+; record of him (add-hailed-participant).
 ; Entering a talk is its own category, enter-talk, within the talk the two talk in (talk-with):
 ; a talk of his hosts it only when it is that one, so taking up a hail into another talk competes
 ; with his part in his own. It is PREPARATION for his part in the talk, proposed by
@@ -35,7 +35,7 @@
                 (maintain-intent {@self intent {@self SAY ?response ?partner}})))))
       (stage
         (effects
-          (if (take-up-into ?partner ?take-up)
+          (if (add-hailed-participant ?partner ?take-up)
               (then
                 (set-hail-state ?partner taken)
                 (done-opening-transition ?take-up))

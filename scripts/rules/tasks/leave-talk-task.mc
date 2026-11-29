@@ -4,7 +4,7 @@
 ; (drivers/leave-spent-talk-driver.mc). Within no talk, it competes with his part in ?talk at the bid of
 ; whatever proposed it, so it wins only when that is keener than his reasons to stay
 ; (drivers/stay-in-talk-driver.mc); outbid, his presence's closing says what draws him away and ends his
-; part (tasks/maintain-social-presence-task.mc), which is this task done. With no presence of his in the
+; part (tasks/maintain-talk-presence-task.mc), which is this task done. With no presence of his in the
 ; talk, nothing else says his goodbye: presented and with anyone left to hear it, he says it himself,
 ; and then ends his part.
 ; ----------------------------------------------------------------------------
@@ -28,16 +28,16 @@
         (effects (set-outcome ?leave-talk /succ))))
     (try
       (lod presented)
-      (belief -{@self maintain-social-presence ?talk}
+      (belief -{@self maintain-talk-presence ?talk}
         (when (in-talk @self ?talk) (other-participant-in ?talk) (not (said-leave-taking ?talk)))
         (effects (maintain-intent {@self intent {@self SAY (formulaic [] leave-taking bye) ?talk}}))))
     (try
       (lod presented)
-      (belief -{@self maintain-social-presence ?talk}
+      (belief -{@self maintain-talk-presence ?talk}
         (when (in-talk @self ?talk) (or (not (other-participant-in ?talk)) (said-leave-taking ?talk)))
         (effects (clear-participant ?talk))))
     (try
       (lod unpresented)
-      (belief -{@self maintain-social-presence ?talk}
+      (belief -{@self maintain-talk-presence ?talk}
         (when (in-talk @self ?talk))
         (effects (clear-participant ?talk))))))

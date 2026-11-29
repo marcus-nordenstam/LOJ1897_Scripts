@@ -313,7 +313,7 @@
   (bind (debug-to-mind ?hailed) ?partner)
   (check (substantial (any {@self hail ?partner})))
   (bind (what-talk @self) ?talk)
-  (if (unsubstantial ?talk) (then (bind (open-talk) ?talk)))
+  (if (unsubstantial ?talk) (then (bind (new-talk) ?talk)))
   (bb-public-write-rec ?talk bbk-roster @self (/standing in))
   (bb-public-write-rec ?talk bbk-roster ?partner (/standing in))
   (debug-implant-act {@self take-up ?partner} (inv-ago 60) /succ)
@@ -354,16 +354,16 @@
 ; (inv-selftest-i3 ?who) - I3: ?who holds his part in a talk he entered by no hail or take-up.
 (define-func inv-selftest-i3 (?who)
   (enter-mind ?who)
-  (open-talk): ?talk
+  (new-talk): ?talk
   (bb-public-write-rec ?talk bbk-roster @self (/standing in))
   (exit-mind))
 
 ; (inv-selftest-i4 ?who) - I4: ?who is on two talks' boards at once.
 (define-func inv-selftest-i4 (?who)
   (enter-mind ?who)
-  (open-talk): ?first
+  (new-talk): ?first
   (bb-public-write-rec ?first bbk-roster @self (/standing in))
-  (open-talk): ?second
+  (new-talk): ?second
   (bb-public-write-rec ?second bbk-roster @self (/standing in))
   (exit-mind))
 
@@ -394,7 +394,7 @@
   (bind (debug-to-mind ?hailed) ?partner)
   (bind (any {@self hail ?partner}) ?hail)
   (check (is-belief ?hail))
-  (open-talk): ?talk
+  (new-talk): ?talk
   (debug-as-of (- (start-time ?hail) (seconds 60 s))
     (begin-belief {?talk participant @self})
     (begin-belief {?talk participant ?partner}))

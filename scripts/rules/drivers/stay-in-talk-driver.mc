@@ -2,7 +2,7 @@
 ; stay-in-talk (drivers) - @self is in a talk while he holds his part in it,
 ; {?talk participant @self}: hail or take-up begins it and leaving ends it (clear-participant,
 ; funcs/talk.mc). What he says in it keys off that part. While anyone else is in it his body
-; stays with them (tasks/maintain-social-presence-task.mc) for every reason he has to, each its own
+; stays with them (tasks/maintain-talk-presence-task.mc) for every reason he has to, each its own
 ; bid on it:
 ;   - stay-want    : the talk itself, a want, while something is left to say in it (talked-out) -
 ;                    a man who has had his fill of company finds it costs him (act-utility);
@@ -20,7 +20,7 @@
                (other-participant-in ?talk)
                (not (talked-out ?talk ?part))))
     (declare-utility want default)
-    (effects (maintain-proposal {@self maintain-social-presence ?talk}))))
+    (effects (maintain-proposal {@self maintain-talk-presence ?talk}))))
 
 (driver stay-obliged-driver
   (role ?talk {?talk participant @self}
@@ -30,4 +30,4 @@
       (when (in-talk @self ?talk))
       (bind (hail-utility ?participant) ?utility)
       (declare-utility (utility-band ?utility) (utility-value ?utility))
-      (effects (maintain-proposal {@self maintain-social-presence ?talk})))))
+      (effects (maintain-proposal {@self maintain-talk-presence ?talk})))))

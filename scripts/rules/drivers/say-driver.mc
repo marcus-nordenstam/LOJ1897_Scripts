@@ -12,7 +12,7 @@
 ;     holds him off (turned-down-by) and, the hail back taken up, for the man to join him; he gives
 ;     the line up after, as he does a hail that failed otherwise;
 ;   whoever it is said to would hear it (msg-in-earshot): out of earshot the line waits, and within a
-;     talk his presence brings him back by its venue (tasks/maintain-social-presence-task.mc);
+;     talk his presence brings him back by its venue (tasks/maintain-talk-presence-task.mc);
 ;   one verbal act at a time: while a hail of his runs he says only its own lines (one-verbal-act);
 ;   presented, he holds the turn that talk gives: he asks for it and waits until it is handed to
 ;     him, a reply first of those waiting (line-rank).
