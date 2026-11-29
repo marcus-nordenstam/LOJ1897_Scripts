@@ -547,7 +547,7 @@
 ( prob { ?_you /pres love $person(Q_NP) } )
 .
 "were you jealous of $person(Q_NP)"
-( prob { ?_you /ever emotion [k jealousy ] $person(Q_NP) } )
+( prob <feeling ?_you [k jealousy ] $person(Q_NP) [/ever]> )
 .
 
 
@@ -568,7 +568,7 @@
 ( prob { ?_you /pres friend $person(Q_NP) } )
 .
 "were you afraid of $person(Q_NP)"
-( prob { ?_you /ever emotion [k fear ] $person(Q_NP) } )
+( prob <feeling ?_you [k fear ] $person(Q_NP) [/ever]> )
 .
 
 
@@ -617,25 +617,25 @@
 ; --- 15. EMOTIONAL STATE -----------------------------------------------------
 
 "are you [afraid|scared|frightened]"
-( prob { ?_you /pres emotion [k fear ] } )
+( prob <feeling ?_you [k fear ] ? [/pres]> )
 .
 "are you afraid of $person(Q_NP)"
-( prob { ?_you /pres emotion [k fear ] $person(Q_NP) } )
+( prob <feeling ?_you [k fear ] $person(Q_NP) [/pres]> )
 .
-"are you [angry|cross|upset]"
-( prob { ?_you /pres emotion [k anger ] } )
+"are you [angry|cross]"
+( prob <feeling ?_you [k anger ] ? [/pres]> )
 .
 "are you angry with $person(Q_NP)"
-( prob { ?_you /pres emotion [k anger ] $person(Q_NP) } )
+( prob <feeling ?_you [k anger ] $person(Q_NP) [/pres]> )
 .
 "are you grieving"
-( prob { ?_you /pres emotion [k grief ] } )
+( prob <feeling ?_you [k grief ] ? [/pres]> )
 .
 "do you grieve for $person(Q_NP)"
-( prob { ?_you /pres emotion [k grief ] $person(Q_NP) } )
+( prob <feeling ?_you [k grief ] $person(Q_NP) [/pres]> )
 .
 "do you feel guilty"
-( prob { ?_you /pres emotion [k guilt ] } )
+( prob <feeling ?_you [k guilt ] ? [/pres]> )
 .
 
 ; FLAG: "why are you upset / why were you angry / why did you fear him" needs

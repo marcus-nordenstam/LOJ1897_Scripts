@@ -262,15 +262,15 @@ _
 .
 
 "my #home-noun"
-( o /known { ?_I /ever home @o } )
+( o /known <what-home ?_I [/ever]> )
 .
 
 "your #home-noun"
-( o /known { ?_you /ever home @o } )
+( o /known <what-home ?_you [/ever]> )
 .
 
 "$pname(PNAME) ++'s #home-noun"
-( o /known { $pname(PNAME) /ever home @o } )
+( o /known <what-home $pname(PNAME) [/ever]> )
 .
 
 :Q_REG_NP = Q_NAMED_NP|Q_REL_NP

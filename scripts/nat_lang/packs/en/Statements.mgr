@@ -397,271 +397,271 @@ $form(FORM)
 
 ; --- EMOTION : AFFECTION (object focus) ------------------------------------
 " $sub_np(NP) is fond of $value(REF_NP) "
-{ $sub_np(NP) /pres emotion [k affection ] $value(REF_NP) } .
+<feeling $sub_np(NP) [k affection ] $value(REF_NP) [/pres]> .
 " $sub_np(NP) feels great tenderness toward $value(NP) "
-{ $sub_np(NP) /pres emotion [k affection ] $value(NP) }
+<feeling $sub_np(NP) [k affection ] $value(NP) [/pres]>
 :: warm flowery
 .
 " $sub_np(NP) thinks well enough of $value(NP) "
-{ $sub_np(NP) /pres emotion [k affection ] $value(NP) }
+<feeling $sub_np(NP) [k affection ] $value(NP) [/pres]>
 :: curt
 .
 
 ; --- EMOTION : JOY ---------------------------------------------------------
 " $sub_np(NP) delights in $value(NP) "
-{ $sub_np(NP) /pres emotion [k joy ] $value(NP) } .
+<feeling $sub_np(NP) [k joy ] $value(NP) [/pres]> .
 " $sub_np(NP) takes the greatest joy in $value(NP) "
-{ $sub_np(NP) /pres emotion [k joy ] $value(NP) }
+<feeling $sub_np(NP) [k joy ] $value(NP) [/pres]>
 :: warm flowery
 .
 " $sub_np(NP) likes $value(NP) well enough "
-{ $sub_np(NP) /pres emotion [k joy ] $value(NP) }
+<feeling $sub_np(NP) [k joy ] $value(NP) [/pres]>
 :: curt
 .
 " $sub_np(NP) is glad "
 { $sub_np(NP) /pres emotion [k joy ] } .
 " $sub_np(NP) takes an honest pleasure in $value(NP) "
-{ $sub_np(NP) /pres emotion [k joy ] $value(NP) }
+<feeling $sub_np(NP) [k joy ] $value(NP) [/pres]>
 :: respectful
 .
 " $sub_np(NP) crows over $value(NP) "
-{ $sub_np(NP) /pres emotion [k joy ] $value(NP) }
+<feeling $sub_np(NP) [k joy ] $value(NP) [/pres]>
 :: scornful
 .
 " $sub_np(NP) is so happy with $value(NP) "
-{ $sub_np(NP) /pres emotion [k joy ] $value(NP) }
+<feeling $sub_np(NP) [k joy ] $value(NP) [/pres]>
 :: tender
 .
 " $sub_np(NP) is pleased enough with $value(NP) for the moment "
-{ $sub_np(NP) /pres emotion [k joy ] $value(NP) }
+<feeling $sub_np(NP) [k joy ] $value(NP) [/pres]>
 :: spiteful
 .
 
 ; --- EMOTION : PRIDE -------------------------------------------------------
 " $sub_np(NP) is proud of $value(NP) "
-{ $sub_np(NP) /pres emotion [k pride ] $value(NP) } .
+<feeling $sub_np(NP) [k pride ] $value(NP) [/pres]> .
 " $sub_np(NP) takes a great pride in $value(NP) "
-{ $sub_np(NP) /pres emotion [k pride ] $value(NP) }
+<feeling $sub_np(NP) [k pride ] $value(NP) [/pres]>
 :: warm flowery
 .
 " $sub_np(NP) thinks highly of himself for $value(NP) "
-{ $sub_np(NP) /pres emotion [k pride ] $value(NP) }
+<feeling $sub_np(NP) [k pride ] $value(NP) [/pres]>
 :: blunt
 .
 
 ; --- EMOTION : GRIEF -------------------------------------------------------
 " $sub_np(NP) grieves for $value(NP) "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) } .
+<feeling $sub_np(NP) [k grief ] $value(NP) [/pres]> .
 " $sub_np(NP) is heartbroken over $value(NP) "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) }
+<feeling $sub_np(NP) [k grief ] $value(NP) [/pres]>
 :: flowery
 .
 " $sub_np(NP) bears a great sorrow for $value(NP) "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) }
+<feeling $sub_np(NP) [k grief ] $value(NP) [/pres]>
 :: deferential
 .
 " $sub_np(NP) hasn't gotten over $value(NP) "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) }
+<feeling $sub_np(NP) [k grief ] $value(NP) [/pres]>
 :: curt
 .
 " $sub_np(NP) is sad "
 { $sub_np(NP) /pres emotion [k grief ] } .
 " $sub_np(NP) mourns $value(NP) with great dignity "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) }
+<feeling $sub_np(NP) [k grief ] $value(NP) [/pres]>
 :: respectful
 .
 " $sub_np(NP) makes a great show of mourning $value(NP) "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) }
+<feeling $sub_np(NP) [k grief ] $value(NP) [/pres]>
 :: scornful
 .
 " $sub_np(NP) is quite lost without $value(NP) "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) }
+<feeling $sub_np(NP) [k grief ] $value(NP) [/pres]>
 :: tender
 .
 " $sub_np(NP) will get over $value(NP) soon enough "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) }
+<feeling $sub_np(NP) [k grief ] $value(NP) [/pres]>
 :: spiteful
 .
 
 ; --- EMOTION : ANGER (the "resents" reading) ------------------------------
 " $sub_np(NP) is angry at $value(NP) "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) } .
+<feeling $sub_np(NP) [k anger ] $value(NP) [/pres]> .
 " $sub_np(NP) cannot abide $value(NP) "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) }
+<feeling $sub_np(NP) [k anger ] $value(NP) [/pres]>
 :: blunt
 .
 " $sub_np(NP) has no patience for $value(NP) "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) }
+<feeling $sub_np(NP) [k anger ] $value(NP) [/pres]>
 :: curt
 .
 " $sub_np(NP) bears a long-standing grievance against $value(NP) "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) }
+<feeling $sub_np(NP) [k anger ] $value(NP) [/pres]>
 :: flowery
 .
-" $sub_np(NP) is angry "
-{ $sub_np(NP) /pres emotion [k anger ] } .
 " $sub_np(NP) is justly aggrieved with $value(NP) "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) }
+<feeling $sub_np(NP) [k anger ] $value(NP) [/pres]>
 :: respectful
 .
+" $sub_np(NP) is angry "
+<feeling $sub_np(NP) [k anger ] ? [/pres]> .
 " $sub_np(NP) sulks over $value(NP) "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) }
+<feeling $sub_np(NP) [k anger ] $value(NP) [/pres]>
 :: scornful
 .
 " $sub_np(NP) has been sorely tried by $value(NP) "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) }
+<feeling $sub_np(NP) [k anger ] $value(NP) [/pres]>
 :: tender
 .
 " $sub_np(NP) can stew over $value(NP) for all anyone cares "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) }
+<feeling $sub_np(NP) [k anger ] $value(NP) [/pres]>
 :: spiteful
 .
 
 ; --- EMOTION : FEAR --------------------------------------------------------
 " $sub_np(NP) is afraid of $value(NP) "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) } .
+<feeling $sub_np(NP) [k fear ] $value(NP) [/pres]> .
 " $sub_np(NP) lives in great dread of $value(NP) "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) }
+<feeling $sub_np(NP) [k fear ] $value(NP) [/pres]>
 :: flowery
 .
 " $sub_np(NP) holds $value(NP) in awe and apprehension "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) }
+<feeling $sub_np(NP) [k fear ] $value(NP) [/pres]>
 :: deferential
 .
 " $sub_np(NP) gives $value(NP) a wide berth "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) }
+<feeling $sub_np(NP) [k fear ] $value(NP) [/pres]>
 :: curt
 .
-" $sub_np(NP) is afraid "
-{ $sub_np(NP) /pres emotion [k fear ] } .
 " $sub_np(NP) is rightly wary of $value(NP) "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) }
+<feeling $sub_np(NP) [k fear ] $value(NP) [/pres]>
 :: respectful
 .
+" $sub_np(NP) is afraid "
+<feeling $sub_np(NP) [k fear ] ? [/pres]> .
 " $sub_np(NP) cowers before $value(NP) "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) }
+<feeling $sub_np(NP) [k fear ] $value(NP) [/pres]>
 :: scornful
 .
 " $sub_np(NP) is frightened half to death of $value(NP) "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) }
+<feeling $sub_np(NP) [k fear ] $value(NP) [/pres]>
 :: tender
 .
 " $sub_np(NP) has good reason to fear $value(NP) "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) }
+<feeling $sub_np(NP) [k fear ] $value(NP) [/pres]>
 :: spiteful
 .
 
 ; --- EMOTION : SYMPATHY, RELIEF, CONTEMPT (another's misfortune) ------------
 " $sub_np(NP) $verb(VERB|be) sorry for $value(NP) "
-{ $sub_np(NP) /pres emotion [k sympathy ] $value(NP) } .
+<feeling $sub_np(NP) [k sympathy ] $value(NP) [/pres]> .
 " $sub_np(NP) $verb(VERB|feel) for $value(NP) "
-{ $sub_np(NP) /pres emotion [k sympathy ] $value(NP) }
+<feeling $sub_np(NP) [k sympathy ] $value(NP) [/pres]>
 :: parse-only
 .
 " $sub_np(NP) $verb(VERB|be) relieved about $value(NP) "
-{ $sub_np(NP) /pres emotion [k relief ] $value(NP) } .
-" $sub_np(NP) $verb(VERB|be) relieved "
-{ $sub_np(NP) /pres emotion [k relief ] } .
+<feeling $sub_np(NP) [k relief ] $value(NP) [/pres]> .
 " $sub_np(NP) $verb(VERB|have) nothing but contempt for $value(NP) "
-{ $sub_np(NP) /pres emotion [k contempt ] $value(NP) } .
+<feeling $sub_np(NP) [k contempt ] $value(NP) [/pres]> .
+" $sub_np(NP) $verb(VERB|be) relieved "
+<feeling $sub_np(NP) [k relief ] ? [/pres]> .
 
 ; --- EMOTION : SHAME -------------------------------------------------------
 " $sub_np(NP) is ashamed of $value(NP) "
-{ $sub_np(NP) /pres emotion [k shame ] $value(NP) } .
+<feeling $sub_np(NP) [k shame ] $value(NP) [/pres]> .
 " $sub_np(NP) bears a deep shame over $value(NP) "
-{ $sub_np(NP) /pres emotion [k shame ] $value(NP) }
+<feeling $sub_np(NP) [k shame ] $value(NP) [/pres]>
 :: deferential flowery
 .
 " $sub_np(NP) is not proud of $value(NP) "
-{ $sub_np(NP) /pres emotion [k shame ] $value(NP) }
+<feeling $sub_np(NP) [k shame ] $value(NP) [/pres]>
 :: curt
 .
 
 ; --- EMOTION : GUILT -------------------------------------------------------
 " $sub_np(NP) feels guilty about $value(NP) "
-{ $sub_np(NP) /pres emotion [k guilt ] $value(NP) } .
+<feeling $sub_np(NP) [k guilt ] $value(NP) [/pres]> .
 " $sub_np(NP) cannot forgive himself for $value(NP) "
-{ $sub_np(NP) /pres emotion [k guilt ] $value(NP) }
+<feeling $sub_np(NP) [k guilt ] $value(NP) [/pres]>
 :: flowery deferential
 .
 " $sub_np(NP) carries a weight over $value(NP) "
-{ $sub_np(NP) /pres emotion [k guilt ] $value(NP) }
+<feeling $sub_np(NP) [k guilt ] $value(NP) [/pres]>
 :: warm
 .
 
 ; --- EMOTION : ENVY --------------------------------------------------------
 " $sub_np(NP) envies $value(NP) "
-{ $sub_np(NP) /pres emotion [k envy ] $value(NP) } .
+<feeling $sub_np(NP) [k envy ] $value(NP) [/pres]> .
 " $sub_np(NP) cannot help but envy $value(NP) "
-{ $sub_np(NP) /pres emotion [k envy ] $value(NP) }
+<feeling $sub_np(NP) [k envy ] $value(NP) [/pres]>
 :: blunt
 .
 " $sub_np(NP) covets what $value(NP) has "
-{ $sub_np(NP) /pres emotion [k envy ] $value(NP) }
+<feeling $sub_np(NP) [k envy ] $value(NP) [/pres]>
 :: curt
 .
 
 ; --- EMOTION : JEALOUSY ---------------------------------------------------
 " $sub_np(NP) is jealous of $value(NP) "
-{ $sub_np(NP) /pres emotion [k jealousy ] $value(NP) } .
+<feeling $sub_np(NP) [k jealousy ] $value(NP) [/pres]> .
 " $sub_np(NP) burns with jealousy over $value(NP) "
-{ $sub_np(NP) /pres emotion [k jealousy ] $value(NP) }
+<feeling $sub_np(NP) [k jealousy ] $value(NP) [/pres]>
 :: flowery
 .
 " $sub_np(NP) keeps a jealous eye on $value(NP) "
-{ $sub_np(NP) /pres emotion [k jealousy ] $value(NP) }
+<feeling $sub_np(NP) [k jealousy ] $value(NP) [/pres]>
 :: curt
 .
 
 ; --- EMOTION : CONTEMPT ---------------------------------------------------
 " $sub_np(NP) holds $value(NP) in contempt "
-{ $sub_np(NP) /pres emotion [k contempt ] $value(NP) } .
+<feeling $sub_np(NP) [k contempt ] $value(NP) [/pres]> .
 " $sub_np(NP) has no time at all for $value(NP) "
-{ $sub_np(NP) /pres emotion [k contempt ] $value(NP) }
+<feeling $sub_np(NP) [k contempt ] $value(NP) [/pres]>
 :: blunt curt
 .
 " $sub_np(NP) regards $value(NP) with the deepest scorn "
-{ $sub_np(NP) /pres emotion [k contempt ] $value(NP) }
+<feeling $sub_np(NP) [k contempt ] $value(NP) [/pres]>
 :: flowery
 .
 
 ; --- EMOTION : DISGUST ----------------------------------------------------
 " $sub_np(NP) is disgusted by $value(NP) "
-{ $sub_np(NP) /pres emotion [k disgust ] $value(NP) } .
+<feeling $sub_np(NP) [k disgust ] $value(NP) [/pres]> .
 " $sub_np(NP) cannot stomach $value(NP) "
-{ $sub_np(NP) /pres emotion [k disgust ] $value(NP) }
+<feeling $sub_np(NP) [k disgust ] $value(NP) [/pres]>
 :: blunt curt
 .
 " $sub_np(NP) finds $value(NP) thoroughly repellent "
-{ $sub_np(NP) /pres emotion [k disgust ] $value(NP) }
+<feeling $sub_np(NP) [k disgust ] $value(NP) [/pres]>
 :: flowery
 .
 
 ; --- EMOTION : GRATITUDE --------------------------------------------------
 " $sub_np(NP) is grateful to $value(NP) "
-{ $sub_np(NP) /pres emotion [k gratitude ] $value(NP) } .
+<feeling $sub_np(NP) [k gratitude ] $value(NP) [/pres]> .
 " $sub_np(NP) owes $value(NP) a debt of the heart "
-{ $sub_np(NP) /pres emotion [k gratitude ] $value(NP) }
+<feeling $sub_np(NP) [k gratitude ] $value(NP) [/pres]>
 :: warm flowery
 .
 " $sub_np(NP) is much beholden to $value(NP) "
-{ $sub_np(NP) /pres emotion [k gratitude ] $value(NP) }
+<feeling $sub_np(NP) [k gratitude ] $value(NP) [/pres]>
 :: deferential
 .
 
 ; --- EMOTION : HOPE / RELIEF / DISTRESS (ambient + focused) ---------------
 " $sub_np(NP) hopes for $value(NP) "
-{ $sub_np(NP) /pres emotion [k hope ] $value(NP) } .
-" $sub_np(NP) is hopeful "
-{ $sub_np(NP) /pres emotion [k hope ] } .
+<feeling $sub_np(NP) [k hope ] $value(NP) [/pres]> .
 " $sub_np(NP) is relieved about $value(NP) "
-{ $sub_np(NP) /pres emotion [k relief ] $value(NP) } .
+<feeling $sub_np(NP) [k relief ] $value(NP) [/pres]> .
 " $sub_np(NP) is relieved "
-{ $sub_np(NP) /pres emotion [k relief ] } .
+<feeling $sub_np(NP) [k relief ] ? [/pres]> .
 " $sub_np(NP) is distressed about $value(NP) "
-{ $sub_np(NP) /pres emotion [k distress ] $value(NP) } .
+<feeling $sub_np(NP) [k distress ] $value(NP) [/pres]> .
 " $sub_np(NP) is distressed "
-{ $sub_np(NP) /pres emotion [k distress ] } .
+<feeling $sub_np(NP) [k distress ] ? [/pres]> .
+" $sub_np(NP) is hopeful "
+<feeling $sub_np(NP) [k hope ] ? [/pres]> .
 
 ; ---------------------------------------------------------------------------
 
