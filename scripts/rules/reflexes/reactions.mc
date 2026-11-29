@@ -33,7 +33,7 @@
 
 (reflex {@self wrong-act ?patient ?wrong-act}
   (effects
-    (mint-emotion [k guilt] @self 720)
+    (mint-emotion [k guilt] ?wrong-act 720)
     (mint-emotion [k fear] @nothing 168)
     (mint-pressure [k moral-violation] @self 2160)
     (mint-pressure [k exposure-risk] ?patient 1440)))
@@ -173,7 +173,7 @@
 
 (reflex {@self betray-act ?patient ?betray-act}
   (effects
-    (mint-emotion [k guilt] @self 720)
+    (mint-emotion [k guilt] ?betray-act 720)
     (mint-pressure [k moral-violation] @self 1440)
     (mint-pressure [k exposure-risk] ?patient 1440)))
 
@@ -241,7 +241,7 @@
 
 (reflex {@self abandonment-act ?patient ?abandonment-act}
   (effects
-    (mint-emotion [k guilt] @self 720)
+    (mint-emotion [k guilt] ?abandonment-act 720)
     (mint-pressure [k moral-violation] @self 1440)))
 
 (reflex {?actor abandonment-act ?patient ?abandonment-act}
