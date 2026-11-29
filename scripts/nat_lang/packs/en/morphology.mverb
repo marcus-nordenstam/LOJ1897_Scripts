@@ -58,6 +58,9 @@ verb follow   /past = followed
 verb keep     /pres = keeps
 verb keep     /past = kept
 
+verb owe      /pres = owes
+verb owe      /past = owed
+
 verb collect  /pres = collects
 verb collect  /past = collected
 

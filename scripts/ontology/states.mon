@@ -225,7 +225,7 @@
 ; integer amount for a money debt, a debt mobject for a non-money
 ; obligation. One owe belief per (debtor, creditor) pair; the
 ; amount is updated in place.
-(.state owe (.tar [k human|org] @object) (.self-known) (.motivation))
+(.state owe (.tar [k human|org] @object) (.self-known) (.motivation) (.disclosure friend+))
 ; inherit: {heir inherit <thing> <benefactor>} - the HAVE-state of a
 ; bequest, one relation per inherited object (partial / split
 ; inheritances are expressible per thing). Tense lives in the

@@ -1419,12 +1419,10 @@ $form(FORM)
 .
 
 ; --- OWE (creditor; debt as a standing relation) -----------------------------
-" $sub_np(NP) owes money to $value(NP) "
-{ $sub_np(NP) /pres owe $value(NP) } .
-" $sub_np(NP) owed money to $value(NP) "
-{ $sub_np(NP) /past owe $value(NP) } .
-" $sub_np(NP) is in debt to $value(NP) "
-{ $sub_np(NP) /pres owe $value(NP) }
+" $sub_np(NP) $verb(VERB|owe) money to $value(NP) "
+{ $sub_np(NP) /ever owe $value(NP) } .
+" $sub_np(NP) $verb(VERB|be) in debt to $value(NP) "
+{ $sub_np(NP) /ever owe $value(NP) }
 :: curt
 .
 
