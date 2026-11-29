@@ -40,7 +40,7 @@
 
 (reflex {?actor wrong-act ?patient ?wrong-act}
   (effects
-    (mint-emotion [k distress] ?actor 24)
+    (mint-emotion [k distress] ?wrong-act 24)
     (mint-emotion [k fear] ?actor 48)
     ; 60 days: survives 2 monthly deliberate cycles so a witness keeps their
     ; grievance long enough to act on it.
@@ -79,7 +79,7 @@
 
 (reflex {?actor appropriation-act ?patient ?appropriation-act}
   (effects
-    (mint-emotion [k distress] ?actor 24)))
+    (mint-emotion [k distress] ?appropriation-act 24)))
 
 ; -- suffer-loss-act (patient lost something - a theft, ruin). The agent slot is the one who
 ; took it, often unknown, so the pressure drives acquisitive deliberation, not aggression. No actor row. A bystander feels for a patient he
@@ -245,7 +245,7 @@
 
 (reflex {?actor abandonment-act ?patient ?abandonment-act}
   (effects
-    (mint-emotion [k distress] ?actor 48)
+    (mint-emotion [k distress] ?abandonment-act 48)
     ; 60 days; shorter decayed before the monthly deliberate could see it.
     (mint-pressure [k injustice] ?actor (* /float 1440 (mobilisation-scale ?patient)))))
 

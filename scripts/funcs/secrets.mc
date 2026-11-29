@@ -28,7 +28,7 @@
   ?lc-lowest)
 
 ; (what-exposes ?crime) - every belief of @self's that would expose ?crime, a crime of his: the act
-; itself and the acts of his it was done for, his whereabouts across it, what he holds of its
+; itself and the acts of his it was done for, what he was doing across it (his whereabouts), what he holds of its
 ; victim, and what he intended toward him.
 (define-func what-exposes (?crime)
   (bind ?crime.target ?we-victim)
@@ -38,7 +38,7 @@
   (for-each ?we-act (every {@self (facet-labels reportable_crime) ? /ever})
     (if (and (neq ?we-act ?crime) (has-cause ?crime ?we-act))
         (then (bind (concat ?we-done-for ?we-act) ?we-done-for))))
-  (bind (every {@self ? ? /at ?we-where /during ?we-span}) ?we-there)
+  (bind (every ?we-act {@self ? ? /during ?we-span} (where (is-act ?we-act))) ?we-there)
   (cond
     (case (is-object ?we-victim)
       (concat ?crime ?we-done-for ?we-there (every {@self ? ?we-victim /ever})
