@@ -1042,13 +1042,20 @@
   ; Transaction states.
   (.. price item view)
 
+  ; The kinship groups, one per narrowness a rule reads a man's relations at: each bond label names
+  ; the groups it is in with (in-group ..) (states.mon), and (group-labels [k <group>]..) reads them.
+  ; birth-family his parents and siblings, the step-relations with them; kin his blood relations,
+  ; his children with them, never his spouse; immediate-family his spouse and children; in-laws.
+  (kinship-group
+    (.. birth-family kin immediate-family in-laws))
+
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
   ; human, the bond flags, the kinship groups, the disclosure tier) is declared in states.mon.
   (relationship
     (.. parent mother father brother sister sibling half-sibling grandmother
-              grandfather grandparent grandchild aunt uncle niece nephew cousin
+              grandfather grandparent grandchild pibling aunt uncle nibling niece nephew cousin
               mother-in-law father-in-law parent-in-law sister-in-law brother-in-law sibling-in-law daughter-in-law son-in-law
-              child-in-law stepmother stepfather stepchild child)
+              child-in-law stepparent stepmother stepfather stepchild step-sibling child)
     ; Guardianship. {?guardian ward ?ward_npc} reads
     ; "guardian is the legal guardian of ward". Inclusive bond
     ; (multiple wards possible). The case study's Ashcombe/Clara pair
