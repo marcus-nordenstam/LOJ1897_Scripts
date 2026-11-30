@@ -26,48 +26,48 @@
 
 ; A named object such as "Anna Andersson"
 "$pname(PNAME)"
-( o $pname(PNAME) )
+(o $pname(PNAME))
 .
 
 ; "el difunto Anna Andersson" - the deceased-name form. v1 defaults to the
 ; masculine "el difunto" / "la difunta" split - emits "el difunto" by default
 ; since gender agreement isn't wired. Both parse.
 "el difunto $pname(PNAME)"
-( o [k human ] { @o /past name $pname(PNAME) } )
+(o [k human] {@o /past name $pname(PNAME)})
 .
 "la difunta $pname(PNAME)"
-( o [k human ] { @o /past name $pname(PNAME) } )
+(o [k human] {@o /past name $pname(PNAME)})
 .
 
 ; An un-named object known only by its kind
 "un $kind(KIND)"
-( o $kind(KIND) )
+(o $kind(KIND))
 .
 "una $kind(KIND)"
-( o $kind(KIND) )
+(o $kind(KIND))
 .
 
 ; "mi madre" / "mi padre" - first-person possessive
 "mi $rel(REL)"
-( o { ?_I /pres $rel(REL) @o } )
+(o {?_I /pres $rel(REL) @o})
 .
 
 ; "tu madre" / "su madre" - second-person possessive (tú / usted)
 "tu $rel(REL)"
-( o { ?_you /pres $rel(REL) @o } )
+(o {?_you /pres $rel(REL) @o})
 .
 "su $rel(REL)"
-( o { ?_you /pres $rel(REL) @o } )
+(o {?_you /pres $rel(REL) @o})
 .
 
 ; "la madre de Anna" - genitive name + relation. Spanish uses "de" instead
 ; of the English -'s genitive. Templates emit the masculine "el" article
 ; by default; "la" form parses both.
 "el $rel(REL) de $pname(PNAME)"
-( o { $pname(PNAME) /pres $rel(REL) @o } )
+(o {$pname(PNAME) /pres $rel(REL) @o})
 .
 "la $rel(REL) de $pname(PNAME)"
-( o { $pname(PNAME) /pres $rel(REL) @o } )
+(o {$pname(PNAME) /pres $rel(REL) @o})
 .
 
 
@@ -87,33 +87,33 @@
 :Q_REG_NP
 
 "$pname(PNAME)"
-( o /known $pname(PNAME) )
+(o /known $pname(PNAME))
 .
 
 "el difunto $pname(PNAME)"
-( o /known { @o /past name $pname(PNAME) } )
+(o /known {@o /past name $pname(PNAME)})
 .
 "la difunta $pname(PNAME)"
-( o /known { @o /past name $pname(PNAME) } )
+(o /known {@o /past name $pname(PNAME)})
 .
 
 "mi $rel(REL)"
-( o /known { ?_I /ever $rel(REL) @o } )
+(o /known {?_I /ever $rel(REL) @o})
 .
 
 "tu $rel(REL)"
-( o /known { ?_you /ever $rel(REL) @o } )
+(o /known {?_you /ever $rel(REL) @o})
 .
 
 "su $rel(REL)"
-( o /known { ?_you /ever $rel(REL) @o } )
+(o /known {?_you /ever $rel(REL) @o})
 .
 
 "el $rel(REL) de $pname(PNAME)"
-( o /known { $pname(PNAME) /ever $rel(REL) @o } )
+(o /known {$pname(PNAME) /ever $rel(REL) @o})
 .
 "la $rel(REL) de $pname(PNAME)"
-( o /known { $pname(PNAME) /ever $rel(REL) @o } )
+(o /known {$pname(PNAME) /ever $rel(REL) @o})
 .
 
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME

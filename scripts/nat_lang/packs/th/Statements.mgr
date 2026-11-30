@@ -23,7 +23,7 @@
 
 ; OPENING - vocative-name template.
 "$pname(PNAME)"
-{ $sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) }
+{$sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -70,41 +70,41 @@
 
 ; Age - "Maria อายุ ยี่สิบสี่ ปี" (Maria has-age 24 years)
 "$sub_np(NP) อายุ $num(NUM) ปี"
-{ $sub_np(NP) /pres age $num(NUM) }
+{$sub_np(NP) /pres age $num(NUM)}
 .
 
 "$sub_np(NP) อายุ $num(NUM) ปี ครับ"
-{ $sub_np(NP) /pres age $num(NUM) }
+{$sub_np(NP) /pres age $num(NUM)}
 :: deferential
 .
 
 ; Nationality - "Maria เป็น คน irish" (Maria is person-of irish)
 "$sub_np(NP) เป็น คน $kind(KIND|/isa|nationality)"
-{ $sub_np(NP) /pres nationality $kind(KIND|/isa|nationality) }
+{$sub_np(NP) /pres nationality $kind(KIND|/isa|nationality)}
 .
 
 "$sub_np(NP) เป็น คน $kind(KIND|/isa|nationality) ครับ"
-{ $sub_np(NP) /pres nationality $kind(KIND|/isa|nationality) }
+{$sub_np(NP) /pres nationality $kind(KIND|/isa|nationality)}
 :: deferential
 .
 
 ; Class - "Maria เป็น ชนชั้น lower" (Maria is class lower)
 "$sub_np(NP) เป็น ชนชั้น $kind(KIND|/isa|class-situation)"
-{ $sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation) }
+{$sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation)}
 .
 
 "$sub_np(NP) เป็น ชนชั้น $kind(KIND|/isa|class-situation) ครับ"
-{ $sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation) }
+{$sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation)}
 :: deferential
 .
 
 ; Occupation - "Maria ทำงาน เป็น hatmaker"
 "$sub_np(NP) ทำงาน เป็น $kind(KIND|/isa|job)"
-{ $sub_np(NP) /pres job $kind(KIND|/isa|job) }
+{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
 .
 
 "$sub_np(NP) ทำงาน เป็น $kind(KIND|/isa|job) ครับ"
-{ $sub_np(NP) /pres job $kind(KIND|/isa|job) }
+{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
 :: deferential
 .
 
@@ -117,26 +117,26 @@
 ; verb inflection; the .mverb table abstracts the pair so templates author
 ; once across tenses.
 " แม่ ของ $sub_np(NP) $verb(VERB|khue) $value(NP) "
-{ $sub_np(NP) /verb-tense mother $value(NP) } .
+{$sub_np(NP) /verb-tense mother $value(NP)} .
 " พ่อ ของ $sub_np(NP) $verb(VERB|khue) $value(NP) "
-{ $sub_np(NP) /verb-tense father $value(NP) } .
+{$sub_np(NP) /verb-tense father $value(NP)} .
 " พ่อแม่ ของ $sub_np(NP) คือ $value(NP) "
-{ $sub_np(NP) /pres parent $value(NP) } .
+{$sub_np(NP) /pres parent $value(NP)} .
 " พี่น้อง ของ $sub_np(NP) คือ $value(NP) "
-{ $sub_np(NP) /pres sibling $value(NP) } .
+{$sub_np(NP) /pres sibling $value(NP)} .
 
 ; Birth-order sibling - v1 defaults to the elder forms (พี่ชาย, พี่สาว).
 
 " ลูก ของ $sub_np(NP) คือ $value(NP) "
-{ $sub_np(NP) /pres child $value(NP) } .
+{$sub_np(NP) /pres child $value(NP)} .
 " คู่สมรส ของ $sub_np(NP) คือ $value(NP) "
-{ $sub_np(NP) /pres spouse $value(NP) } .
+{$sub_np(NP) /pres spouse $value(NP)} .
 " เพื่อน ของ $sub_np(NP) คือ $value(NP) "
-{ $sub_np(NP) /pres friend $value(NP) } .
+{$sub_np(NP) /pres friend $value(NP)} .
 
 ; Birthplace / home
 " บ้าน ของ $sub_np(NP) คือ $value(NP) "
-{ $sub_np(NP) /pres home $value(NP) } .
+{$sub_np(NP) /pres home $value(NP)} .
 
 
 ; REGARD-SLOT - love + emotion shapes.
@@ -144,50 +144,50 @@
 ; Love - "Maria รัก Anna" (/pres) / "Maria เคยรัก Anna" (/past)
 ; $verb(VERB|rak) covers both via the .mverb table.
 " $sub_np(NP) $verb(VERB|rak) $value(NP) "
-{ $sub_np(NP) /verb-tense love $value(NP) } .
+{$sub_np(NP) /verb-tense love $value(NP)} .
 
 ; Emotion : affection - "Maria ชอบ Anna" (likes / has affection for)
 " $sub_np(NP) ชอบ $value(NP) "
-{ $sub_np(NP) /pres emotion [k affection ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k affection] $value(NP)} .
 
 ; Emotion : joy (focused + ambient)
 " $sub_np(NP) ดีใจ ที่ มี $value(NP) "
-{ $sub_np(NP) /pres emotion [k joy ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k joy] $value(NP)} .
 " $sub_np(NP) ดีใจ "
-{ $sub_np(NP) /pres emotion [k joy ] } .
+{$sub_np(NP) /pres emotion [k joy]} .
 
 ; Emotion : grief (focused + ambient)
 " $sub_np(NP) เสียใจ เรื่อง $value(NP) "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k grief] $value(NP)} .
 " $sub_np(NP) เสียใจ "
-{ $sub_np(NP) /pres emotion [k grief ] } .
+{$sub_np(NP) /pres emotion [k grief]} .
 
 ; Emotion : anger (focused + ambient)
 " $sub_np(NP) โกรธ $value(NP) "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k anger] $value(NP)} .
 " $sub_np(NP) โกรธ "
-{ $sub_np(NP) /pres emotion [k anger ] } .
+{$sub_np(NP) /pres emotion [k anger]} .
 
 ; Emotion : fear (focused + ambient)
 " $sub_np(NP) กลัว $value(NP) "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k fear] $value(NP)} .
 " $sub_np(NP) กลัว "
-{ $sub_np(NP) /pres emotion [k fear ] } .
+{$sub_np(NP) /pres emotion [k fear]} .
 
 
 ; INTEREST - kind-valued plural attribute, one belief per topic.
 " $sub_np(NP) สนใจ $kind(KIND|/isa|domain) "
-{ $sub_np(NP) /pres interest $kind(KIND|/isa|domain) } .
+{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
 
 
 ; POSSESSIVE RELATIONS - first-person and second-person possessive shapes.
 
 ; "แม่ ของ ฉัน คือ Anna" - first-person possessive
 " $rel(REL) ของ $my(PRONOUN) $verb(VERB|khue) $value(NP) "
-{ $my(PRONOUN) /verb-tense $rel(REL) $value(NP) }
+{$my(PRONOUN) /verb-tense $rel(REL) $value(NP)}
 .
 
 ; Passive-name form for proper-name targets
 " $sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) "
-{ $sub_np(NP)      $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) } .
+{$sub_np(NP)      $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)} .
 

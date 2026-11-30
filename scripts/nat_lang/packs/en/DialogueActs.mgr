@@ -47,47 +47,47 @@
 
 ; Joy (ambient)
 " i am happy "
-{ ?_I /pres emotion [k joy ] } .
+{?_I /pres emotion [k joy]} .
 " i am glad "
-{ ?_I /pres emotion [k joy ] } .
+{?_I /pres emotion [k joy]} .
 
 ; Joy (focused)
 " i am happy about $value(NP) "
-<feeling ?_I [k joy ] $value(NP) [/pres]> .
+<feeling ?_I [k joy] $value(NP) [/pres]> .
 " i rejoice in $value(NP) "
-<feeling ?_I [k joy ] $value(NP) [/pres]> .
+<feeling ?_I [k joy] $value(NP) [/pres]> .
 
 ; Grief (ambient)
 " i am sad "
-{ ?_I /pres emotion [k grief ] } .
+{?_I /pres emotion [k grief]} .
 " i grieve "
-<feeling ?_I [k grief ] ? [/pres]> .
+<feeling ?_I [k grief] ? [/pres]> .
 
 ; Grief (focused)
 " i mourn $value(NP) "
-<feeling ?_I [k grief ] $value(NP) [/pres]> .
+<feeling ?_I [k grief] $value(NP) [/pres]> .
 " i grieve for $value(NP) "
-<feeling ?_I [k grief ] $value(NP) [/pres]> .
+<feeling ?_I [k grief] $value(NP) [/pres]> .
 
 ; Fear (ambient)
 " i am frightened "
-<feeling ?_I [k fear ] ? [/pres]> .
+<feeling ?_I [k fear] ? [/pres]> .
 " i am afraid "
-<feeling ?_I [k fear ] ? [/pres]> .
+<feeling ?_I [k fear] ? [/pres]> .
 
 ; Fear (focused)
 " i fear $value(NP) "
-<feeling ?_I [k fear ] $value(NP) [/pres]> .
+<feeling ?_I [k fear] $value(NP) [/pres]> .
 " i am afraid of $value(NP) "
-<feeling ?_I [k fear ] $value(NP) [/pres]> .
+<feeling ?_I [k fear] $value(NP) [/pres]> .
 
 ; Anger (ambient)
 " i am angry "
-<feeling ?_I [k anger ] ? [/pres]> .
+<feeling ?_I [k anger] ? [/pres]> .
 
 ; Anger (focused)
 " i am angry with $value(NP) "
-<feeling ?_I [k anger ] $value(NP) [/pres]> .
+<feeling ?_I [k anger] $value(NP) [/pres]> .
 
 
 ; === PRESSURE (witness self-disclosure) =====================================
@@ -133,31 +133,31 @@
 ; Past tense is the canonical form - these are recollected events.
 
 " $actor(NP) exposed $patient(NP) "
-{ $actor(NP) /past expose $patient(NP) } .
+{$actor(NP) /past expose $patient(NP)} .
 
 " $actor(NP) slighted $patient(NP) "
-{ $actor(NP) /past slight-act $patient(NP) } .
+{$actor(NP) /past slight-act $patient(NP)} .
 
 " $actor(NP) betrayed $patient(NP) "
-{ $actor(NP) /past betray-act $patient(NP) } .
+{$actor(NP) /past betray-act $patient(NP)} .
 
 " $actor(NP) disinherited $patient(NP) "
-{ $actor(NP) /past disinherit $patient(NP) } .
+{$actor(NP) /past disinherit $patient(NP)} .
 
 " $actor(NP) assaulted $patient(NP) "
-{ $actor(NP) /past harm-act $patient(NP) } .
+{$actor(NP) /past harm-act $patient(NP)} .
 
 " $actor(NP) insulted $patient(NP) "
-{ $actor(NP) /past slight-act $patient(NP) } .
+{$actor(NP) /past slight-act $patient(NP)} .
 
 " $actor(NP) abandoned $patient(NP) "
-{ $actor(NP) /past abandonment-act $patient(NP) } .
+{$actor(NP) /past abandonment-act $patient(NP)} .
 
 " $actor(NP) stole from $patient(NP) "
-{ $actor(NP) /past steal $patient(NP) } .
+{$actor(NP) /past steal $patient(NP)} .
 
 " $actor(NP) killed $patient(NP) "
-{ $actor(NP) /past kill $patient(NP) } .
+{$actor(NP) /past kill $patient(NP)} .
 
 
 
@@ -166,11 +166,11 @@
 ; shape with ?_you as the focus.
 
 " i am sorry for you "
-<feeling ?_I [k sympathy ] ?_you [/pres]> .
+<feeling ?_I [k sympathy] ?_you [/pres]> .
 " i am sorry for your loss "
-<feeling ?_I [k sympathy ] ?_you [/pres]> .
+<feeling ?_I [k sympathy] ?_you [/pres]> .
 " i feel for you "
-<feeling ?_I [k sympathy ] ?_you [/pres]> .
+<feeling ?_I [k sympathy] ?_you [/pres]> .
 
 
 ; === OBSERVE_AFFECT =========================================================
@@ -180,15 +180,15 @@
 ; (?_you) is the subject of an emotion belief held by the speaker.
 
 " you seem upset "
-{ ?_you /pres emotion [k grief ] } .
+{?_you /pres emotion [k grief]} .
 " you seem troubled "
-{ ?_you /pres emotion [k grief ] } .
+{?_you /pres emotion [k grief]} .
 " you seem angry "
-<feeling ?_you [k anger ] ? [/pres]> .
+<feeling ?_you [k anger] ? [/pres]> .
 " you seem happy "
-{ ?_you /pres emotion [k joy ] } .
+{?_you /pres emotion [k joy]} .
 " you seem afraid "
-<feeling ?_you [k fear ] ? [/pres]> .
+<feeling ?_you [k fear] ? [/pres]> .
 
 
 ; === DECLINE ================================================================
@@ -210,20 +210,20 @@
 ; not yet have a specific rule for.
 
 " that is none of your business "
-( formulaic [] refusal answer ) .
+(formulaic [] refusal answer) .
 " i'll not say "
-( formulaic [] refusal answer ) .
+(formulaic [] refusal answer) .
 " i'd rather not say "
-( formulaic [] refusal answer ) .
+(formulaic [] refusal answer) .
 " i prefer not to discuss it "
-( formulaic [] refusal answer ) .
+(formulaic [] refusal answer) .
 " it is not fit to speak of "
-( formulaic [] refusal answer ) .
+(formulaic [] refusal answer) .
 " nil nisi bonum "
-( formulaic [] refusal speak_ill_of_dead ) .
+(formulaic [] refusal speak_ill_of_dead) .
 " i'll not blacken a name "
-( formulaic [] refusal speak_ill_of_dead ) .
+(formulaic [] refusal speak_ill_of_dead) .
 " that is between me and god "
-( formulaic [] refusal religious_matter ) .
+(formulaic [] refusal religious_matter) .
 " such matters are above me "
-( formulaic [] refusal above_my_station ) .
+(formulaic [] refusal above_my_station) .

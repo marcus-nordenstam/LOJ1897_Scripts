@@ -23,7 +23,7 @@
 
 ; OPENING - vocative-name template.
 "$pname(PNAME)"
-{ $sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) }
+{$sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -64,22 +64,22 @@
 ; Age - "Maria tiene veinticuatro años". Spanish doesn't use the "is N
 ; years old" construction; it says "has N years" (tiene N años).
 "$sub_np(NP) tiene $num(NUM) años"
-{ $sub_np(NP) /pres age $num(NUM) }
+{$sub_np(NP) /pres age $num(NUM)}
 .
 
 ; Nationality - "Maria es irlandés" (kind atom emits its ontology hstr).
 "$sub_np(NP) es $kind(KIND|/isa|nationality)"
-{ $sub_np(NP) /pres nationality $kind(KIND|/isa|nationality) }
+{$sub_np(NP) /pres nationality $kind(KIND|/isa|nationality)}
 .
 
 ; Class - "Maria es de clase obrero" (of working class). Two-word phrasing.
 "$sub_np(NP) es de clase $kind(KIND|/isa|class-situation)"
-{ $sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation) }
+{$sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation)}
 .
 
 ; Occupation - "Maria trabaja como sombrerero" (works as a hatmaker).
 "$sub_np(NP) trabaja como $kind(KIND|/isa|job)"
-{ $sub_np(NP) /pres job $kind(KIND|/isa|job) }
+{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
 .
 
 
@@ -90,23 +90,23 @@
 
 ; es/era conjugated via the .mverb engine - $verb(VERB|ser) emits es/era.
 " la madre de $sub_np(NP) $verb(VERB|ser) $value(NP) "
-{ $sub_np(NP) /verb-tense mother $value(NP) } .
+{$sub_np(NP) /verb-tense mother $value(NP)} .
 " el padre de $sub_np(NP) $verb(VERB|ser) $value(NP) "
-{ $sub_np(NP) /verb-tense father $value(NP) } .
+{$sub_np(NP) /verb-tense father $value(NP)} .
 " el progenitor de $sub_np(NP) es $value(NP) "
-{ $sub_np(NP) /pres parent $value(NP) } .
+{$sub_np(NP) /pres parent $value(NP)} .
 " el hermano o la hermana de $sub_np(NP) es $value(NP) "
-{ $sub_np(NP) /pres sibling $value(NP) } .
+{$sub_np(NP) /pres sibling $value(NP)} .
 " el hijo de $sub_np(NP) es $value(NP) "
-{ $sub_np(NP) /pres child $value(NP) } .
+{$sub_np(NP) /pres child $value(NP)} .
 " el esposo de $sub_np(NP) es $value(NP) "
-{ $sub_np(NP) /pres spouse $value(NP) } .
+{$sub_np(NP) /pres spouse $value(NP)} .
 " el amigo de $sub_np(NP) es $value(NP) "
-{ $sub_np(NP) /pres friend $value(NP) } .
+{$sub_np(NP) /pres friend $value(NP)} .
 
 ; Birthplace / home
 " el hogar de $sub_np(NP) es $value(NP) "
-{ $sub_np(NP) /pres home $value(NP) } .
+{$sub_np(NP) /pres home $value(NP)} .
 
 
 ; REGARD-SLOT - love + emotion shapes. Spanish uses estar (está) for
@@ -120,53 +120,53 @@
 ; remain so the matcher dispatches the right tense literal into the
 ; committed belief; the NL side is shared.
 " $sub_np(NP) $verb(VERB|amar) a $value(NP) "
-{ $sub_np(NP) /verb-tense love $value(NP) } .
+{$sub_np(NP) /verb-tense love $value(NP)} .
 
 ; Emotion : affection - "Maria aprecia a Anna" (cares about / has affection for)
 " $sub_np(NP) aprecia a $value(NP) "
-{ $sub_np(NP) /pres emotion [k affection ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k affection] $value(NP)} .
 
 ; Emotion : joy (focused + ambient)
 " $sub_np(NP) se alegra por $value(NP) "
-{ $sub_np(NP) /pres emotion [k joy ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k joy] $value(NP)} .
 " $sub_np(NP) está alegre "
-{ $sub_np(NP) /pres emotion [k joy ] } .
+{$sub_np(NP) /pres emotion [k joy]} .
 
 ; Emotion : grief (focused + ambient)
 " $sub_np(NP) llora por $value(NP) "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k grief] $value(NP)} .
 " $sub_np(NP) está triste "
-{ $sub_np(NP) /pres emotion [k grief ] } .
+{$sub_np(NP) /pres emotion [k grief]} .
 
 ; Emotion : anger (focused + ambient)
 " $sub_np(NP) está enojado con $value(NP) "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k anger] $value(NP)} .
 " $sub_np(NP) está enojado "
-{ $sub_np(NP) /pres emotion [k anger ] } .
+{$sub_np(NP) /pres emotion [k anger]} .
 
 ; Emotion : fear (focused + ambient)
 " $sub_np(NP) tiene miedo de $value(NP) "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k fear] $value(NP)} .
 " $sub_np(NP) tiene miedo "
-{ $sub_np(NP) /pres emotion [k fear ] } .
+{$sub_np(NP) /pres emotion [k fear]} .
 
 
 ; INTEREST - kind-valued plural attribute, one belief per topic.
 " $sub_np(NP) se interesa por $kind(KIND|/isa|domain) "
-{ $sub_np(NP) /pres interest $kind(KIND|/isa|domain) } .
+{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
 
 
 ; POSSESSIVE RELATIONS - first-person and second-person possessive shapes.
 
 ; "mi madre es Anna" - first-person possessive
 " $my(PRONOUN) $rel(REL) $verb(VERB|ser) $value(NP) "
-{ $my(PRONOUN) /verb-tense $rel(REL) $value(NP) }
+{$my(PRONOUN) /verb-tense $rel(REL) $value(NP)}
 .
 
 ; Passive-name form for proper-name targets
 " $sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) "
-{ $sub_np(NP)      $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) } .
+{$sub_np(NP)      $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)} .
 
 ; Passive-num form for numeric targets
 " $sub_np(NP) $num_rel(PASSIVE_NUM_REL) $num(NUM) años "
-{ $sub_np(NP)            $num_rel(PASSIVE_NUM_REL) $num(NUM) } .
+{$sub_np(NP)            $num_rel(PASSIVE_NUM_REL) $num(NUM)} .

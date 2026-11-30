@@ -23,35 +23,35 @@
 ; romaji name segment is the v1 path. Authoring katakana name aliases is
 ; a follow-up that needs ontology-side name registration in katakana.
 "$pname(PNAME)"
-( o $pname(PNAME) )
+(o $pname(PNAME))
 .
 
 ; "the late Anna Andersson" - the deceased-name form. 故 (ko) is the formal
 ; Japanese prefix for the late / deceased.
 "故 $pname(PNAME)"
-( o { @o /past name $pname(PNAME) } )
+(o {@o /past name $pname(PNAME)})
 .
 
 ; An un-named object known only by its kind - Japanese omits articles
 ; entirely, so the bare kind suffices.
 "$kind(KIND)"
-( o $kind(KIND) )
+(o $kind(KIND))
 .
 
 ; "私 の 母" / "私 の 父" - first-person possessive. の is the possessive
 ; particle that links possessor to possessee.
 "私 の $rel(REL)"
-( o { ?_I /pres $rel(REL) @o } )
+(o {?_I /pres $rel(REL) @o})
 .
 
 ; "あなた の 母" / "あなた の 父" - second-person possessive.
 "あなた の $rel(REL)"
-( o { ?_you /pres $rel(REL) @o } )
+(o {?_you /pres $rel(REL) @o})
 .
 
 ; "アンナ の 母" - genitive name + relation. Same の particle.
 "$pname(PNAME) の $rel(REL)"
-( o { $pname(PNAME) /pres $rel(REL) @o } )
+(o {$pname(PNAME) /pres $rel(REL) @o})
 .
 
 
@@ -73,23 +73,23 @@
 :Q_REG_NP
 
 "$pname(PNAME)"
-( o /known $pname(PNAME) )
+(o /known $pname(PNAME))
 .
 
 "故 $pname(PNAME)"
-( o /known { @o /past name $pname(PNAME) } )
+(o /known {@o /past name $pname(PNAME)})
 .
 
 "私 の $rel(REL)"
-( o /known { ?_I /ever $rel(REL) @o } )
+(o /known {?_I /ever $rel(REL) @o})
 .
 
 "あなた の $rel(REL)"
-( o /known { ?_you /ever $rel(REL) @o } )
+(o /known {?_you /ever $rel(REL) @o})
 .
 
 "$pname(PNAME) の $rel(REL)"
-( o /known { $pname(PNAME) /ever $rel(REL) @o } )
+(o /known {$pname(PNAME) /ever $rel(REL) @o})
 .
 
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
