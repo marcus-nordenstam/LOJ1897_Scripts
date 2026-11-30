@@ -2,5 +2,4 @@
 ; of it; asked with [/order latest], the space of the latest begun. A question of it falls back on his
 ; habit (told-whereabouts).
 (define-form <whereabouts ?who ?when>
-  <at ?who @o ?when [/prob?]>
-  (answer told-whereabouts))
+  <at ?who @o ?when [/prob?]>)
