@@ -125,6 +125,9 @@
 (define-bounds tinderbox (radii 0.06 0.025 0.04))
 (define-bounds coin (radii 0.015 0.0015 0.015))
 
+; Poisons, the druggist's bottle or paper they are sold in.
+(define-bounds toxin (radii 0.04 0.075 0.04))
+
 ; Textiles, cordage and floor coverings.
 (define-bounds textile (radii 0.25 0.025 0.25))
 (define-bounds blanket (radii 0.75 0.01 1.0))

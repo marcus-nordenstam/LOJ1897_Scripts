@@ -9,13 +9,13 @@
 ; boards/talk.mc), and the hail keeps that talk. ?partner answers it on
 ; that record, taken or turned-down, and @self clears it when his hail is over. It happens within
 ; the talk the two talk in (talk-with, funcs/talk.mc). ?partner holds his part in it once he
-; takes the hail up (tasks/take-up-task.mc), @self his once it is taken up. Every proposer gates on
-; (claim-hailable ?partner), which takes the hail on both men from the decision on.
-; One man's hail stands on ?partner at a time, and on @self (sync, held from its start to its end),
-; and a hail is one verbal act with the answers to one and with a response (exclusive-group
-; verbal-act): no man hails beside another hail of his, while he answers one, or while he responds
-; to a line (tasks/respond-task.mc). It is PREPARATION - an open talk is what his part in it needs -
-; so only a driver proposes it.
+; takes the hail up (tasks/take-up-task.mc), @self his once it is taken up.
+; One man's hail stands on ?partner at a time, and on @self (sync, held from its start to its end): a
+; hail that wins its selection asks for both men, one is granted in the step, and a hail proposed while
+; another holds either man waits, starting nothing, until that one is over. A hail is one verbal act
+; with the answers to one and with a response (exclusive-group verbal-act): no man hails beside
+; another hail of his, while he answers one, or while he responds to a line (tasks/respond-task.mc).
+; It is PREPARATION - an open talk is what his part in it needs - so only a driver proposes it.
 ; HOW IT OPENS (opening-transition). Hailed by ?partner before he has begun his own opening, he takes
 ; ?partner's hail up instead and his own is done: until then he has only made to hail, and his
 ; proposer letting go ends it. Else he says his opening and waits for the answer, whatever his

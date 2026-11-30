@@ -663,10 +663,12 @@
        (unsubstantial (any {?partner awareness [k unconscious]}))
        (or (unsubstantial ?theirs) (seat-for ?theirs @self))))
 
-; (small-child ?man) - ?man is younger than small-child-years, as @self knows his age.
+; (small-child ?man) - ?man is younger than small-child-years, as @self knows his age, or an infant as he
+; sees him (age-band, seen by anyone).
 (define-func small-child (?man)
   (bind (any {?man age ?}) ?age)
-  (and (is-belief ?age) (< ?age.target (small-child-years))))
+  (or (and (is-belief ?age) (< ?age.target (small-child-years)))
+      (substantial (any {?man age-band [k infant]}))))
 
 ; (open-to-hail ?partner) - @self could hail ?partner once no other hail stands on either man: the hail
 ; could be answered, his last word to @self did not turn him down - that man seeks @self out himself - he
@@ -679,12 +681,11 @@
        (not (small-child @self))
        (not (small-child ?partner))))
 
-; (claim-hailable ?partner) - @self, open to hailing ?partner, takes the hail on both men unless another
-; hail stands on either, held by the rule that asks until it lets go: the gate of every rule that
-; proposes the hail, inside a (poll ..). A man in a talk hails only once his part has ended
-; (preconditions.mc, out-of-talk), and one saying a line only once it is said.
-(define-func claim-hailable (?partner)
-  (and (not (speaking)) (open-to-hail ?partner) (sync-acquire hail @self ?partner)))
+; (free-to-hail ?partner) - @self could hail ?partner now: he is open to hailing him and says no line of
+; his own. The gate, inside a (poll ..), of every rule that proposes the hail. Whether another hail holds
+; either man is the hail's own (sync ..): a hail proposed while one does starts nothing until it is over.
+(define-func free-to-hail (?partner)
+  (and (not (speaking)) (open-to-hail ?partner)))
 
 ; (in-a-hail) - a hail of @self's runs: one verbal act at a time, he says no line but its own until it ends.
 (define-func in-a-hail ()
@@ -1499,10 +1500,9 @@
 
 ; (can-hail ?thing) - the player can hail ?thing: a living man within (k-hail-reach) of him, as
 ; the world has it - the player holds no beliefs - whom his hail can hold with him (sync-takeable),
-; unless ?thing is hailing him himself: a man whose hail of the player is under way is answered first,
-; taken up or turned down, before the player hails anyone, while a man only deciding to hail gives
-; way to him. The man hailed stays where he stands, so the player is the one who walks up. The host
-; shows its Talk hint and lets T hail him on it.
+; unless ?thing is hailing him himself: a man whose hail of the player runs is answered first, taken
+; up or turned down, before the player hails anyone. The man hailed stays where he stands, so the
+; player is the one who walks up. The host shows its Talk hint and lets T hail him on it.
 (define-func can-hail (?thing)
   (and (is-a ?thing [k human])
        (neq (attr ?thing condition) [k dead])
@@ -1587,8 +1587,7 @@
 ; the hail is made by its opening in ?npc's talk when he is in one, else in a new one (record-line),
 ; and only ?npc taking it up brings ?npc to hold his part in it. It holds the hail on the two of them
 ; from then until it is over (sync-take), as a man's hail does, so neither hails nor is hailed by
-; another meanwhile. A man who has only decided to hail either of them gives way to it and waits; a
-; hail under way on either (can-hail) makes it @fail, and no hail. A man already hailing the player has his hail taken by it, his own hold standing for both: two who hail each other have
+; another meanwhile; a hail running on either (can-hail) makes it @fail, and no hail. A man already hailing the player has his hail taken by it, his own hold standing for both: two who hail each other have
 ; each taken the other up. The answer is the line he hails him with, its opening - plainly, or, when
 ; ?authority names the kind of his job, introducing himself by it.
 (define-func player-opening (?npc ?authority)

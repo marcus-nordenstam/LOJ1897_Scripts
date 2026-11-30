@@ -15,7 +15,7 @@
   (success-cond (unsubstantial (gossip-for ?friend)))
   (stable-or
     (try
-      (when (not (in-same-talk @self ?friend)) (poll (claim-hailable ?friend)))
+      (when (not (in-same-talk @self ?friend)) (poll (free-to-hail ?friend)))
       (effects (maintain-proposal {@self hail ?friend})))
     (try
       (lod presented)

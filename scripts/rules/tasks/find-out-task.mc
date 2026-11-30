@@ -49,5 +49,5 @@
                  (or (in-same-talk @self ?who) (open-to-hail ?who))
                  (askable ?who ?fact)
                  (select (policy first-match))
-        (when (poll (claim-hailable ?who)))
+        (when (poll (free-to-hail ?who)))
         (effects (maintain-proposal {@self hail ?who} /tolerate-fail))))))

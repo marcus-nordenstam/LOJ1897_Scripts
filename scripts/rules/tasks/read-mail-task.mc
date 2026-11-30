@@ -21,8 +21,10 @@
       (role ?stk [k mail-stack] (within-place ?stk ?prem)
                                 (stands [k reach] ?stk)
                                 -{@self take-my-letters ?stk /succ /caused_by ?read-mail}
+        ; He stays at the stack while he takes his letters: nothing below his errand walks him off.
         (effects
-                 (maintain-proposal {@self take-my-letters ?stk}))))
+                 (maintain-proposal {@self take-my-letters ?stk})
+                 (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)}))))
     ; The reading and the re-filing are the ROUND's, not this task's: take-my-letters hands
     ; the browse a body that reads each letter of his where it lies and puts it straight
     ; back. Doing it from up here is what broke the round - these rungs saw the letter the

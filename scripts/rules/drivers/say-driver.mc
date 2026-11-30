@@ -61,7 +61,7 @@
             (not (participant-with ?audience))
             (not (hail-own-intent ?intent))
             (not (hailed-by ?audience))
-            (poll (claim-hailable ?audience)))
+            (poll (free-to-hail ?audience)))
       (effects (maintain-proposal {@self hail ?audience} /preparatory)))
     (try
       (when (and (is-a ?audience [k human])

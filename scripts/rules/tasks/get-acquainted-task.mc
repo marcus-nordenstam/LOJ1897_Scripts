@@ -16,7 +16,7 @@
   (success-cond (unsubstantial (disclosure-for ?other)))
   (stable-or
     (try
-      (when (not (in-same-talk @self ?other)) (poll (claim-hailable ?other)))
+      (when (not (in-same-talk @self ?other)) (poll (free-to-hail ?other)))
       (effects (maintain-proposal {@self hail ?other})))
     (try
       (lod presented)

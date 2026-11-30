@@ -23,7 +23,7 @@
 (define-macro k-talk-crowded-size () 4)
 
 ; How long a hail waits for its answer before it is given up (hail-task's opening).
-(define-macro k-hail-answer-minutes () 1)
+(define-macro k-hail-answer-minutes () 2)
 
 ; The warmth @self feels toward a man on learning they share an interest.
 (define-macro shared-interest-warmth () 0.4)

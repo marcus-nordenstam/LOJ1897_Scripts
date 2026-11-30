@@ -11,5 +11,5 @@
   (role ?hailer {@self obligation {@self hail ?hailer} ?hailer}:?owed
     (bind (hail-utility ?hailer) ?utility)
     (declare-utility (utility-band ?utility) (utility-value ?utility))
-    (when (not (in-same-talk @self ?hailer)) (poll (claim-hailable ?hailer)))
+    (when (not (in-same-talk @self ?hailer)) (poll (free-to-hail ?hailer)))
     (effects (maintain-proposal {@self hail ?hailer} /caused_by ?owed /quit-trying-on-fail))))
