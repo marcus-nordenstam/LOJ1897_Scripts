@@ -2,7 +2,7 @@
 ; record-offer ?applicant-name ?job-id - the officer pencils a promise against ONE line of
 ; the wage book: the line of the seat the man applied for carries his NAME in its
 ; `offered` cell and today in `offer-date`. The NAME rides, not the man: he is someone the
-; officer has only heard of - realis, unperceived, no entity behind him - and a physical
+; officer has only heard of - unperceived, no entity behind him - and a physical
 ; act carrying him would be refused at the boundary. A promise is a letter in the post,
 ; and this is the book's own note of it - who was written to, and when - so a second
 ; officer reads the same fact. It RESERVES nothing: first through the door is hired (HIRE

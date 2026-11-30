@@ -88,7 +88,7 @@
               (begin-belief {?job job-id ?job-id})
               (if -{?org workplace ?} (then (begin-belief {?org workplace ?apply-at}))))))
       ; An APPLICATION names a MAN, so reading one is hearing of him: a name and an
-      ; address is a specific someone, realis and UNPERCEIVED - @self has heard of him
+      ; address is a specific someone, UNPERCEIVED - @self has heard of him
       ; and never met him, and the day he walks in the two are reconciled on the name. What the
       ; doc-table says is then held about HIM, in the ordinary states anybody is described
       ; by, rather than in a private vocabulary of the paper's own.
