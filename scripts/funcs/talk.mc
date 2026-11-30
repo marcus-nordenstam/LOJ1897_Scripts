@@ -1450,19 +1450,21 @@
         (then (bind ?eat ?anchor))))
   ?anchor)
 
-; (reckoned-time ?episode) - when @self says ?episode began: the clock he remembers, and, once he no
-; longer knows it exactly, the line that reckons it from the meal before it - the clock and the meal,
-; said "it was after my supper, so maybe ten o'clock?". A start he never saw is not known: the line
-; says so and the clock he surely saw it at, "I don't know, but she had it on at eight".
+; (reckoned-time ?episode) - when @self says ?episode began, as a beat says it, the clock and the episode:
+; the clock he remembers, and, once he no longer knows it exactly, the line that reckons it from the
+; meal before it - the clock, the meal and the episode, said "it was after my supper, so maybe ten
+; o'clock?". A start he never saw is not known: the line says so, and the beat of it going on at the clock
+; he surely saw it at, "I don't know, but she had it on at eight".
 (define-func reckoned-time (?episode)
   (bind (recalled-clock /start ?episode) ?clock)
   (bind (time-anchor-before ?episode) ?anchor)
-  (cond (case (unknown ?clock)
-          (bind (recalled-clock /start /seen ?episode) ?seen)
-          (msg /utterable /reply [] @unknown ?seen ?episode))
-        (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor)) ?clock)
+  (bind (recalled-clock /start /seen ?episode) ?seen)
+  (cond (case (and (unknown ?clock) (unknown ?seen)) (msg /utterable /reply [] @unknown))
+        (case (unknown ?clock) (msg /utterable /reply [] @unknown (msg [] ?seen ?episode)))
+        (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
+          (msg /utterable /reply [] ?clock ?episode))
         (else (bind (recalled-clock /start /told ?episode) ?told)
-              (msg /utterable /reply [] ?told ?anchor))))
+              (msg /utterable /reply [] ?told ?anchor ?episode))))
 
 ; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in
 ; his mind, or "nothing much" when it asked his news and he has none. What a man does is answered

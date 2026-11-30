@@ -71,9 +71,10 @@
 :: realize-only
 .
 
-; When a thing began that he never saw begin: that he does not know, and the clock he surely saw it at.
+; When a thing began that he never saw begin: that he does not know, and a beat of it going on at the
+; clock he surely saw it at.
 "I don't know ++, but $who(NP) had it on at $t(NP)"
-(msg [] @unknown $t(NP) {$who(NP) wear ? ?})
+(msg [] @unknown (msg [] $t(NP) {$who(NP) wear ? ?}))
 :: realize-only
 .
 
