@@ -1,14 +1,14 @@
 ; places - where a man stands to talk (talk part plan, take-talk-spot): within (k-talk-spot-near-m) to
 ; (k-talk-spot-far-m) of whom he talks to, the man hailed staying put and whoever hailed him placing
 ; himself. Each pair owes nothing but a hail, so what is judged is the talk's placing:
-;   doorway - a man stands in a pub's bar-room; a friend who owes him a hail stands in the street before
-;             its door. He comes in to him and hails him; the man hailed never walks for it.
+;   doorway - a man stands in a pub's bar-room, a chair a couple of metres from him; a friend who owes him
+;             a hail stands in the street before its door. He comes in to him and hails him, and presented
+;             he takes the chair, a seat beating standing; the man hailed never walks for it.
 ;   street  - two friends in the street a few metres apart, one owing the other a hail: he walks up,
 ;             hails him and takes his place by him, the other standing where he is.
 ; Each owed hail is paid by the talk (reflexes/obligation-hail.mc). The audits judge the instant a
 ; placing goes wrong: walking over and over to take one (audit-talk-spot-churn) and, presented,
-; speaking from beyond 3 m with a place there to walk to (audit-talk-from-afar). Seating - a table of
-; fewer chairs than diners, a bench, a stool free at the bar - waits on the seat search (plan step 5).
+; speaking from beyond 3 m with a place there to walk to (audit-talk-from-afar).
 ; The funcs are written once here and included by places-jump.mc and places-real.mc.
 
 (include "../movement.mc")
@@ -37,6 +37,7 @@
   (make-human ?sitter-home [k lower] [k male]): ?sitter
   (cast door-sitter ?sitter)
   (relocate ?sitter (find-spot ?sitter [/on_floor_of ?bar]))
+  (create-entity [k chair] (find-spot [k chair] [/on_floor_of ?bar] [/around ?sitter] [/min_m 1.5] [/max_m 2.5]) ?bar)
   (movement-nth-home ?town 1): ?caller-home
   (make-human ?caller-home [k lower] [k male]): ?caller
   (cast door-caller ?caller)
@@ -100,4 +101,5 @@
   (expect (presented-lod ?walker) "places: the street walker is not presented")
   (expect (> (acts ?caller take-talk-spot started) 0) "doorway: the caller never took his place")
   (expect (> (places-walks-for-talk ?caller) 0) "doorway: the caller never came in to him")
+  (expect (> (acts ?caller SIT started) 0) "doorway: the caller never sat")
   (expect (> (acts ?walker take-talk-spot started) 0) "street: the walker never took his place"))

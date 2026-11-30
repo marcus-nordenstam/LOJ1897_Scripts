@@ -1495,17 +1495,42 @@
 ; places himself, so two never walk round each other; the space that man stands in, while @self does not
 ; see him standing in the space @self stands in, since finding a spot by him is looking over the floor
 ; around him (go-in-sight); else the free standing spot on that floor between the two of him, the
-; nearest @self, and @fail when none is free.
+; nearest @self, and @fail when none is free. A seat beats standing: one in that man's space with a spot
+; free between the two (talk-seat-spot) is taken whether he stands in the band already or not, and a man
+; sitting (seat-held) keeps his seat.
 (define-func talk-place-off (?talk)
   (bind (what-focus ?talk) ?tpo-focus)
   (bind (flip (substantial ?tpo-focus) (distance @self ?tpo-focus) 0.0) ?tpo-gap)
   (cond (case (or (unsubstantial ?tpo-focus)
-                  (and (>= ?tpo-gap (k-talk-spot-near-m)) (<= ?tpo-gap (k-talk-spot-far-m)))
+                  (substantial (seat-held))
                   (substantial (caused-by (any {?talk participant @self}) {@self take-up ? /ever})))
               @nothing)
-        (case (not (go-in-sight ?tpo-focus)) (tolerate (spatial ?tpo-focus space)))
-        (else (find-spot @self [/on_floor_of (spatial ?tpo-focus space)] [/at_or_near @self]
-                         [/around ?tpo-focus] [/min_m (k-talk-spot-near-m)] [/max_m (k-talk-spot-far-m)]))))
+        (else
+          (bind (go-in-sight ?tpo-focus) ?tpo-sees)
+          (bind (cond (case ?tpo-sees (talk-seat-spot ?tpo-focus)) (else @nothing)) ?tpo-seat)
+          (cond (case (is-spot ?tpo-seat) ?tpo-seat)
+                (case (and (>= ?tpo-gap (k-talk-spot-near-m)) (<= ?tpo-gap (k-talk-spot-far-m))) @nothing)
+                (case (not ?tpo-sees) (tolerate (spatial ?tpo-focus space)))
+                (else (find-spot @self [/on_floor_of (spatial ?tpo-focus space)] [/at_or_near @self]
+                                 [/around ?tpo-focus] [/min_m (k-talk-spot-near-m)]
+                                 [/max_m (k-talk-spot-far-m)]))))))
+
+; (seat-held) - the seat @self sits or stands on: one in his space his box overlaps; @nothing when none.
+(define-func seat-held ()
+  (bind @nothing ?held)
+  (for-each ?seat (spatial (spatial @self space) contents [k seat])
+    (if (overlaps ?seat @self) (then (bind ?seat ?held) (break))))
+  ?held)
+
+; (talk-seat-spot ?focus) - a free spot on a seat in ?focus's space between (k-talk-spot-near-m) and
+; (k-talk-spot-far-m) of him, box to box; @nothing when no seat there has one.
+(define-func talk-seat-spot (?focus)
+  (bind @nothing ?seat-spot)
+  (for-each ?seat (spatial (spatial ?focus space) contents [k seat])
+    (bind (find-spot @self [/seat_of ?seat] [/at_or_near @self] [/around ?focus]
+                     [/min_m (k-talk-spot-near-m)] [/max_m (k-talk-spot-far-m)]) ?found)
+    (if (is-spot ?found) (then (bind ?found ?seat-spot) (break))))
+  ?seat-spot)
 
 ; (what-focus ?talk) - whom @self faces in ?talk: the participant he means to say a line to, else the first
 ; other participant in it.
