@@ -896,22 +896,15 @@
                 (set-fact-told ?fact ?participant ?SAY)))
         (else (set-fact-told ?fact ?audience ?SAY))))
 
-; (set-item-told ?item ?audience ?SAY) - ?item, a belief or a clause the line ?SAY carried, is known
-; by everyone it reached; anything else it carried marks nothing.
-(define-func set-item-told (?item ?audience ?SAY)
-  (if (or (is-belief ?item) (is-clause ?item))
-      (then (set-fact-heard-by (clausify ?item /strip-interval) ?audience ?SAY))))
-
 ; (set-told ?SAY ?audience) - the line ?SAY @self said to ?audience told everyone it reached every
-; fact it carries, each one of a bundle of them apart. A question and an "I don't know" carry none.
+; fact it says (said-facts), a bare answer the fact it fills into the question it answers. A question
+; and an "I don't know" say none.
 (define-func set-told (?SAY ?audience)
   (bind ?SAY.target ?msg)
   (if (and (matches ?msg (msg ?..)) (not (matches ?msg (msg ? @unknown))))
       (then
-        (for-each ?sentence (msg-sentences ?msg)
-          (if (is-list ?sentence)
-              (then (for-each ?item ?sentence (set-item-told ?item ?audience ?SAY)))
-              (else (set-item-told ?sentence ?audience ?SAY)))))))
+        (for-each ?fact (said-facts ?msg)
+          (set-fact-heard-by (clausify ?fact /strip-interval) ?audience ?SAY)))))
 
 ; (set-heard ?fact ?SAY) - the fact ?fact @self took from the line ?SAY he heard: its speaker knows
 ; it, and so does everyone else the line was said to.
@@ -1473,24 +1466,24 @@
 ; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in
 ; his mind, or "nothing much" when it asked his news and he has none. What a man does is answered
 ; with the whole fact, whose it is as well as what: "I am a superintendent at the Land Registry".
-; An answer he is less than sure of rides how sure he is ([/certainty @likely]).
+; An answer he is less than sure of rides how sure he is of what it says ([/certainty @likely]).
 (define-func answer-to (?qs ?partner)
   (bind (eval-msg /output_unknown_on_fail ?qs ?partner) ?answer)
   (bind (nth 1 (msg-content ?qs ?partner)) ?searched)
-  (bind (answer-certainty ?qs ?partner) ?certainty)
   (cond
     (case (and (matches ?qs (qs ? (news-for ?..))) (unsubstantial ?answer))
       (formulaic [] response no-news))
     (case (and (is-clause ?searched) (eq ?searched.label job) (is-object ?answer))
-      (answer-as-sure (msg /utterable /reply [] {?searched.subject job ?answer}) ?certainty))
+      (answer-as-sure (msg /utterable /reply [] {?searched.subject job ?answer}) ?qs ?partner))
     (case (matches ?answer (msg ?..))
-      (answer-as-sure ?answer ?certainty))
+      (answer-as-sure ?answer ?qs ?partner))
     (case (matches ?answer (formulaic ?..)) ?answer)
-    (else (answer-as-sure (msg /utterable /reply [] ?answer) ?certainty))))
+    (else (answer-as-sure (msg /utterable /reply [] ?answer) ?qs ?partner))))
 
-; (answer-as-sure ?line ?certainty) - ?line as sure as @self is of it: a line he would swear to rides
-; nothing, any other how sure he is.
-(define-func answer-as-sure (?line ?certainty)
+; (answer-as-sure ?line ?qs ?partner) - ?line, the answer to ?partner's question ?qs, as sure as @self
+; is of what it says: a line he would swear to rides nothing, any other how sure he is.
+(define-func answer-as-sure (?line ?qs ?partner)
+  (bind (answer-certainty ?line ?qs ?partner) ?certainty)
   (if (= ?certainty @true)
       (then ?line)
       (else (set-msg-rider ?line certainty ?certainty))))
