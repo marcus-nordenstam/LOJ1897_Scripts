@@ -36,7 +36,20 @@
   (or (hail-own-intent ?intent) (not (in-a-hail))))
 
 (driver {@self intent {@self SAY ?msg ?audience}}:?intent
-  (and
+  (preemptive-or
+    (try
+      (belief {@self hail ?audience /fail /caused_by ?intent}
+        (when (and (not (in-same-talk @self ?audience))
+                   (not (turned-down-by ?audience))
+                   (not (in-talk @self (hail-talk ?audience @self)))))
+        (effects (forsake-intent ?intent))))
+    (try
+      (when (poll (unachievable {@self hail ?audience})))
+      (effects (forsake-intent ?intent)))
+    (try
+      (when (and (is-a ?audience [k talk])
+                 (or (not (in-talk @self ?audience)) (not (other-participant-in ?audience)))))
+      (effects (forsake-intent ?intent)))
     (try
       (lod presented)
       (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (my-turn ?audience)
@@ -68,17 +81,4 @@
                  (not (participant-with ?audience))
                  (not (hail-own-intent ?intent))
                  (hailed-by ?audience)))
-      (effects (maintain-proposal {@self take-up ?audience} /preparatory)))
-    (try
-      (belief {@self hail ?audience /fail /caused_by ?intent}
-        (when (and (not (in-same-talk @self ?audience))
-                   (not (turned-down-by ?audience))
-                   (not (in-talk @self (hail-talk ?audience @self)))))
-        (effects (forsake-intent ?intent))))
-    (try
-      (when (poll (unachievable {@self hail ?audience})))
-      (effects (forsake-intent ?intent)))
-    (try
-      (when (and (is-a ?audience [k talk])
-                 (or (not (in-talk @self ?audience)) (not (other-participant-in ?audience)))))
-      (effects (forsake-intent ?intent)))))
+      (effects (maintain-proposal {@self take-up ?audience} /preparatory)))))
