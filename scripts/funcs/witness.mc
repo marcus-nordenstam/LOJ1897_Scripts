@@ -233,19 +233,30 @@
         (case ?progressive (set-msg-rider ?said aspect progressive))
         (else ?said)))
 
-; The answer to a question of ?description, a <seen-at ?where ?when>: what he saw done there then by
-; anyone but himself, each the top of its chain, the description walked, told to ?asker as ?riders say.
-(define-func told-seen (?asker ?riders ?description)
-  (if (unsubstantial (form-arg ?description where))
+; What he saw done at ?where by anyone but himself, the acts ?seen describes, told to ?asker as what
+; was going on; @unknown when he does not know the place.
+(define-func seen-teller (?asker ?where ?seen)
+  (if (unsubstantial ?where)
       (then @unknown)
-      (else (telling (acts-seen ?description) ?riders ?asker))))
+      (else (telling (acts-seen ?seen) [/aspect progressive] ?asker))))
 
-; The answer to a question of ?description, a <doing ?who ?when>: what ?who was doing or did then, his
-; acts at the top of their chains, the description walked, told to ?asker as ?riders say.
-(define-func told-doing (?asker ?riders ?description)
-  (bind (form-arg ?description who) ?who)
-  (bind (cond (case (unsubstantial ?who) []) (else (top-acts ?description))) ?acts)
-  (or-idle (telling ?acts ?riders ?asker) ?who (form-arg ?description when)))
+; "What did you see there then?"
+(define-func what-seen (?asker ?where ?when)
+  (seen-teller ?asker ?where <seen-at ?where ?when>))
+
+; What ?who was doing or did during ?when, his acts ?doing describes at the top of their chains, told
+; to ?asker as ?riders say.
+(define-func doing-teller (?asker ?riders ?who ?when ?doing)
+  (bind (cond (case (unsubstantial ?who) []) (else (top-acts ?doing))) ?acts)
+  (or-idle (telling ?acts ?riders ?asker) ?who ?when))
+
+; "What was he doing then?"
+(define-func what-doing (?asker ?who ?when)
+  (doing-teller ?asker [/aspect progressive] ?who ?when <doing ?who ?when>))
+
+; "What did he do then?"
+(define-func what-did (?asker ?who ?when)
+  (doing-teller ?asker [] ?who ?when <doing ?who ?when>))
 
 ; The telling ?told of what ?who was doing during ?when, else, when he holds no act of ?who then but
 ; was where he saw him, that ?who did not seem to be doing much (ruling 4); else what ?who is wont
@@ -255,22 +266,28 @@
         (case (substantial (any <doing ?who ?when>)) (formulaic [] response idle ?who))
         (else (or-habit ?who ?when))))
 
-; The answer to a question of ?description, a <whereabouts ?who ?when>: where he was then, the
-; description walked as its riders select, said as ?riders say, else what ?who is wont to do then
+; Where ?who was during ?when, the place ?whereabouts describes, else what ?who is wont to do then
 ; (or-habit).
-(define-func told-whereabouts (?asker ?riders ?description)
-  (bind (form-arg ?description who) ?who)
-  (bind (cond (case (unsubstantial ?who) @unknown) (else (any ?description))) ?where)
-  (cond (case (unsubstantial ?where) (or-habit ?who (form-arg ?description when)))
-        (case (eq ?riders []) ?where)
-        (else (msg ?riders ?where))))
+(define-func place-teller (?who ?when ?whereabouts)
+  (bind (cond (case (unsubstantial ?who) @unknown) (else (any ?whereabouts))) ?where)
+  (cond (case (unsubstantial ?where) (or-habit ?who ?when))
+        (else ?where)))
 
-; The answer to a question of ?description, a <put-on ?who ?article>: when he put it on, as
-; reckoned-time says it.
-(define-func told-put-on (?asker ?riders ?description)
-  (bind (reckoned-time (any <put-on (form-arg ?description who) (form-arg ?description article)>)) ?when)
-  (cond (case (eq ?riders []) ?when)
-        (else (msg ?riders ?when))))
+; "Where was he then?" - the place of the latest episode of his begun then.
+(define-func where-was (?who ?when)
+  (place-teller ?who ?when <whereabouts ?who ?when [/order latest]>))
+
+; The part of the day ?band of the day ?person died, past midnight for the night.
+(define-func death-band (?person ?band)
+  (band-interval (any <dead ?person [/asks start]>) ?band))
+
+; "Where were you the night he died?"
+(define-func where-was-band-of (?who ?person ?band)
+  (where-was ?who (death-band ?person ?band)))
+
+; "When did he put it on?"
+(define-func when-put-on (?who ?article)
+  (reckoned-time (any <put-on ?who ?article>)))
 
 ; HABIT (W1 C3) - when nothing he holds of that time answers: the places ?who frequents in the
 ; parts of the day ?when reaches into, the habit tally's {?who frequent <building> <part of the
