@@ -5,11 +5,10 @@
 ; classify-economic-situation bands it.
 ; ----------------------------------------------------------------------------
 
-(include "../../../macros/money-macros.mc")
 
 (think classify-wealth
   (belief {@self age ?age}
-    (when (>= ?age (wealth_age_min)))
+    (when (>= ?age k-wealth-age-min))
     (and
       (try
         (role ?home {@self home ?home}

@@ -8,4 +8,4 @@
 (reflex {?corpse condition [k dead]}
   (effects
     (pin-episodes-about ?corpse)
-    (pin-episodes-during (- (time seconds) (seconds (k-death-pin-seconds) s)) (time seconds))))
+    (pin-episodes-during (- (time seconds) (seconds k-death-pin-seconds s)) (time seconds))))

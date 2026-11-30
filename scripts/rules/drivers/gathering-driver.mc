@@ -19,7 +19,7 @@
   (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
     (when (latch-eval (chance 0.02)))
     (declare-utility want)
-    (effects (maintain-proposal {@self plan-occasion [k dinner-party] (occasion-date-ahead (dinner-lead-months))}))))
+    (effects (maintain-proposal {@self plan-occasion [k dinner-party] (occasion-date-ahead k-dinner-lead-months)}))))
 
 ; An IMPROMPTU supper: the same staging, set for THIS month. Nobody is written to - the
 ; post could not arrive in time - so it reaches only whoever is already there. Reaching

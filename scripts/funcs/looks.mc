@@ -8,7 +8,6 @@
 ; the town.
 ; ----------------------------------------------------------------------------
 
-(include "../macros/physiology-macros.mc")
 
 (define-table facial_hair_dist
   (fields value weight)
@@ -47,22 +46,22 @@
   (record [k bulbous]      1)
   (record [k crooked-nose] 1))
 
-(define-macro notable_nose_chance () 0.25)
+(define-const k-notable-nose-chance 0.25)
 
 ; Each year from middle age a full head may begin to thin, and thinning hair go.
-(define-macro balding_chance_per_year () 0.03)
-(define-macro bald_chance_per_year () 0.05)
+(define-const k-balding-chance-per-year 0.03)
+(define-const k-bald-chance-per-year 0.05)
 
-(define-macro born_lame_chance () 0.02)
-(define-macro born_lame_least () 0.4)
+(define-const k-born-lame-chance 0.02)
+(define-const k-born-lame-least 0.4)
 
 ; The lameness at which he limps.
-(define-macro limping_lameness () 0.3)
+(define-const k-limping-lameness 0.3)
 
 ; How much hair a year older: full may begin to thin, thinning may go.
 (define-func thinned-hair (?amount)
-  (cond (case (and (eq ?amount [k full-head]) (chance (balding_chance_per_year))) [k balding])
-        (case (and (eq ?amount [k balding]) (chance (bald_chance_per_year))) [k bald])
+  (cond (case (and (eq ?amount [k full-head]) (chance k-balding-chance-per-year)) [k balding])
+        (case (and (eq ?amount [k balding]) (chance k-bald-chance-per-year)) [k bald])
         (else ?amount)))
 
 ; A man's hair after ?years more of thinning; a woman's keeps.
@@ -91,7 +90,7 @@
                                    (table-sample-weighted hair_style_dist value female))))
         ?dressed)
   (set-attr ?h hair (refine-qualities (attr ?h hair) ?dressed))
-  (if (chance (notable_nose_chance))
+  (if (chance k-notable-nose-chance)
       (then (set-attr ?h nose (compose-qualities [k nose] (table-sample-weighted nose_shape_dist value weight))))))
 
 ; Facial hair of ?kind as he grows it: his head hair's colour, trimmed, bushy or waxed.
@@ -107,14 +106,14 @@
   (deal-features ?h ?gender)
   (if (eq ?gender [k female])
       (then (set-attr ?h facial-hair [q clean-shaven])))
-  (if (chance (born_lame_chance))
-      (then (set-attr ?h lameness (+ (born_lame_least) (* (- 1.0 (born_lame_least)) (rng-unit)))))))
+  (if (chance k-born-lame-chance)
+      (then (set-attr ?h lameness (+ k-born-lame-least (* (- 1.0 k-born-lame-least) (rng-unit)))))))
 
 ; His manner of moving now, named for its cause: drink, then a lame leg, then age.
 (define-func derive-gait (?h)
-  (bind (cond (case (and (has-attr ?h intoxication) (>= (attr ?h intoxication) (staggering_intoxication)))
+  (bind (cond (case (and (has-attr ?h intoxication) (>= (attr ?h intoxication) k-staggering-intoxication))
                     [k drunken-stagger])
-              (case (>= (attr ?h lameness) (limping_lameness))
+              (case (>= (attr ?h lameness) k-limping-lameness)
                     [k limping])
               (case (>= (attr ?h age) (from-age [k elderly]))
                     [k shuffling])

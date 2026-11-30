@@ -30,13 +30,13 @@
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
           want-attend-guest-driver want-read-mail-driver want-putter-driver want-work)
 
-(define-macro k-c13-crowd () 18)
+(define-const k-c13-crowd 18)
 
 ; (c13-crowd ?home) - the crowd under ?home's roof, its first a man; returns him.
 (define-func c13-crowd (?home)
   (make-human ?home [k lower] [k male]): ?c13-first
   (bind 1 ?c13-i)
-  (repeat (- (k-c13-crowd) 1)
+  (repeat (- k-c13-crowd 1)
     (make-human ?home [k lower] (flip (eq (modulo ?c13-i 2) 0) [k male] [k female]))
     (bind (+ ?c13-i 1) ?c13-i))
   ?c13-first)
@@ -121,8 +121,8 @@
   (expect (presented-lod ?first) "c13: the presented crowd's first man is not presented")
   (expect (unpresented-lod ?first-u) "c13: the far crowd's first man is presented")
   ; The presented crowd: every hail answered is audit-unanswered-hail's, counted as it stands.
-  (expect (> (c13-acquainted-count ?home) (/ (k-c13-crowd) 2)) "c13: half the presented crowd or fewer got acquainted with anyone")
+  (expect (> (c13-acquainted-count ?home) (/ k-c13-crowd 2)) "c13: half the presented crowd or fewer got acquainted with anyone")
   (expect (= (c13-untold-count ?home) 0) "c13: one the presented crowd got acquainted with holds no fact about him")
   ; The unpresented crowd: the same hails on the boards, no lines of them, the same knowledge.
-  (expect (> (c13-acquainted-count ?far-home) (/ (k-c13-crowd) 2)) "c13: half the far crowd or fewer got acquainted with anyone")
+  (expect (> (c13-acquainted-count ?far-home) (/ k-c13-crowd 2)) "c13: half the far crowd or fewer got acquainted with anyone")
   (expect (= (c13-untold-count ?far-home) 0) "c13: one the far crowd got acquainted with holds no fact about him"))

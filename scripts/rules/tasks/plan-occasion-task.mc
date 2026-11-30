@@ -18,7 +18,6 @@
 ; ----------------------------------------------------------------------------
 
 
-(include "../../macros/occasion-macros.mc")
 
 (task {@self plan-occasion ?kind ?date}:?plan-occasion
   (belief-timeout 1 h)
@@ -41,7 +40,7 @@
         (effects
           (if (none {?occ host ?})         (then (begin-belief {?occ host @self})))
           (if (none {?occ venue ?})        (then (begin-belief {?occ venue ?my-home})))
-          (if (none {?occ held-on ?})      (then (begin-belief {?occ held-on (occasion-held-on ?date (occasion-start-hour) (occasion-end-hour))})))))
+          (if (none {?occ held-on ?})      (then (begin-belief {?occ held-on (occasion-held-on ?date k-occasion-start-hour k-occasion-end-hour)})))))
 
       (stage
         (effects

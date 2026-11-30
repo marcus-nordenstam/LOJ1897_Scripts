@@ -8,7 +8,6 @@
 ; played at this speed reads as a man being dragged, and the speed is the point.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (action {@self SUPER-RUN ?dest}:?SUPER-RUN
   (salient)
@@ -16,7 +15,7 @@
   (presentation
     (proc-anim procedural_locomotion)
     (state running)
-    (movement-speed (super_run_speed_mps))
-    (delib-turn-speed (run_delib_turn_rate))
-    (acceleration (super_run_accel_mps2))
+    (movement-speed k-super-run-speed-mps)
+    (delib-turn-speed k-run-delib-turn-rate)
+    (acceleration k-super-run-accel-mps2)
     (in 0.0) (out 0.0)))

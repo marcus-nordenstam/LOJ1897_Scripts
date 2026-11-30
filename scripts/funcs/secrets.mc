@@ -6,13 +6,13 @@
 ; ----------------------------------------------------------------------------
 
 ; The hours on either side of a crime his whereabouts would place him at it.
-(define-macro exposes-whereabouts-hours ()  1.0)
+(define-const k-exposes-whereabouts-hours 1.0)
 ; The chance a listener bonded to no officer of the law carries a crime to it.
-(define-macro law-reach-unbonded ()         0.5)
+(define-const k-law-reach-unbonded 0.5)
 ; What the whole of a crime's guilt is worth to him unburdened, and the days of carrying it alone
 ; that make the burden whole.
-(define-macro relief-utility ()             300.0)
-(define-macro burden-full-days ()           30.0)
+(define-const k-relief-utility 300.0)
+(define-const k-burden-full-days 30.0)
 
 ; (crime-act ?act) - ?act, a belief, is an act the law punishes.
 (define-func crime-act (?act)
@@ -32,7 +32,7 @@
 ; victim, and what he intended toward him.
 (define-func what-exposes (?crime)
   (bind ?crime.target ?we-victim)
-  (bind (seconds (exposes-whereabouts-hours) h) ?we-margin)
+  (bind (seconds k-exposes-whereabouts-hours h) ?we-margin)
   (bind (interval (- (start-time ?crime) ?we-margin) (+ (end-time ?crime) ?we-margin)) ?we-span)
   (bind [] ?we-done-for)
   (for-each ?we-act (every {@self (facet-labels reportable_crime) ? /ever})
@@ -68,7 +68,7 @@
   (cond
     (case (law-officer ?listener) 1.0)
     (else
-      (bind (flip (bonded-to-law ?listener) 1.0 (law-reach-unbonded)) ?lr-tie)
+      (bind (flip (bonded-to-law ?listener) 1.0 k-law-reach-unbonded) ?lr-tie)
       (* (- 1.0 (clamp (stance-band ?listener trust) 0.0 1.0)) ?lr-tie))))
 
 ; (bonded-to-law ?listener) - @self takes ?listener to be acquainted with an officer of the law.
@@ -99,5 +99,5 @@
       (bind (* /float 1.0 (elapsed /days (start-time ?rl-crime))) ?rl-days)
       (any {@self volatility ?rl-volatility=0.5})
       (any {@self withdrawal ?rl-withdrawal=0.5})
-      (bind (* (clamp (/ ?rl-days (burden-full-days)) 0.0 1.0) (/ (+ ?rl-volatility ?rl-withdrawal) 2.0)) ?rl-burden)
-      (* (relief-utility) (clamp ?rl-felt 0.0 1.0) ?rl-burden (clamp (stance-band ?listener trust) 0.0 1.0)))))
+      (bind (* (clamp (/ ?rl-days k-burden-full-days) 0.0 1.0) (/ (+ ?rl-volatility ?rl-withdrawal) 2.0)) ?rl-burden)
+      (* k-relief-utility (clamp ?rl-felt 0.0 1.0) ?rl-burden (clamp (stance-band ?listener trust) 0.0 1.0)))))

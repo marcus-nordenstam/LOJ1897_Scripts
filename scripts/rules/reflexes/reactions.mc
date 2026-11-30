@@ -18,7 +18,7 @@
 
 ; A betrayal, a repudiation or a desertion by one @self cares for: strong enough to move even a
 ; spouse's care (stiffness 0.2) by a third of the way to hate.
-(define-macro forsaken-care-felt () -5.0)
+(define-const k-forsaken-care-felt -5.0)
 
 ; -- wrong-act (umbrella: any wronging - accumulates with the specific rows) --
 (reflex {?actor wrong-act @self ?wrong-act}
@@ -158,7 +158,7 @@
     (mint-emotion [k anger] ?actor 24)
     (mint-emotion [k grief] ?actor 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
-    (feel-stance ?actor care (forsaken-care-felt) ?betray-act)
+    (feel-stance ?actor care k-forsaken-care-felt ?betray-act)
     (end-bond {@self friend ?actor})))
 
 ; The affair supplement: a betrayal whose construed act is a LOVER belief also
@@ -221,7 +221,7 @@
     (mint-emotion [k grief] ?actor 720)
     (mint-pressure [k status-loss] @nothing 4320)
     (mint-pressure [k attachment-loss] ?actor 1440)
-    (feel-stance ?actor care (forsaken-care-felt) ?repudiation-act)
+    (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)
     (end-bond {@self friend ?actor})))
 
 (reflex {?actor repudiation-act ?patient ?repudiation-act}
@@ -236,7 +236,7 @@
     (mint-pressure [k attachment-loss] ?actor 2160)
     (mint-pressure [k status-loss] @nothing 1440)
     (end-bond {@self friend ?actor})
-    (feel-stance ?actor care (forsaken-care-felt) ?abandonment-act)))
+    (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))
 
 (reflex {@self abandonment-act ?patient ?abandonment-act}
   (effects

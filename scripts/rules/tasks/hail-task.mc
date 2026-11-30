@@ -60,7 +60,7 @@
     (clear-hail-in (bb-read ?hail talk))
     (let-go-talk (bb-read ?hail talk)))
   (opening-transition
-    (give-up (k-hail-answer-minutes) min)
+    (give-up k-hail-answer-minutes min)
     (sequence
       (stage
         (effects

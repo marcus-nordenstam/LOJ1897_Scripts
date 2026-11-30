@@ -28,7 +28,6 @@
 ; every frame and (steer-heading ..) walks it, so key release is what ends him.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (define-func walk-navigates ()
   (and (real-clock) (presented-lod)))
@@ -58,14 +57,14 @@
   (presentation
     (proc-anim procedural_locomotion)
     (state walking)
-    (movement-speed (walk_speed_mps))
-    (delib-turn-speed (walk_delib_turn_rate))
-    (acceleration (walk_accel_mps2))
+    (movement-speed k-walk-speed-mps)
+    (delib-turn-speed k-walk-delib-turn-rate)
+    (acceleration k-walk-accel-mps2)
     (preroll 0.0) (in 0.2) (player-in 0.0) (out 0.4))
   (duration
     (cond (case (and (real-clock) (presented-lod)) procedural)
-          (else (seconds (max (go_travel_floor_min)
-                              (travel-minutes @self ?dest (default_errand_min)))
+          (else (seconds (max k-go-travel-floor-min
+                              (travel-minutes @self ?dest k-default-errand-min))
                          min))))
 
   ; A presented walk starts its search now, so the first effects tick already has a plan to
@@ -98,7 +97,7 @@
             (nav-steer-target @self ?dest):?steer
             (stand-offset @self ?dest): ?offset
             (stand-offset @self ?steer): ?to-steer
-            (if (<= ?offset (walk_arrive_m))
+            (if (<= ?offset k-walk-arrive-m)
                 (then (relocate @self ?dest)
                       (set-outcome ?WALK /succ))
                 (else
@@ -107,12 +106,12 @@
                   ; starts the count again.
                   (if (or (bb-none ?WALK steer)
                           (not (eq (bb-read ?WALK steer) ?steer))
-                          (< ?to-steer (- (bb-read ?WALK closest) (walk_lock_progress_m))))
+                          (< ?to-steer (- (bb-read ?WALK closest) k-walk-lock-progress-m)))
                       (then (bb-write ?WALK steer ?steer)
                             (bb-write ?WALK closest ?to-steer)
                             (bb-write ?WALK stalled 0.0))
                       (else (bb-write ?WALK stalled (+ (bb-read ?WALK stalled) (act-dt)))))
-                  (if (> (bb-read ?WALK stalled) (walk_lock_seconds))
+                  (if (> (bb-read ?WALK stalled) k-walk-lock-seconds)
                       (then (mark-unreachable-spot ?dest)
                             (set-outcome ?WALK /fail))
                       (else (move @self ?steer)

@@ -12,7 +12,6 @@
 ;   table_hours - now and then re-air the house's mealtimes to everyone at the home table.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/collection-macros.mc")
 
 (define-macro meal-utility (?meal)
   (switch (kind ?meal)

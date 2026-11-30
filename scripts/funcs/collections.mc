@@ -6,7 +6,6 @@
 ; the closing expression.
 ; ----------------------------------------------------------------------------
 
-(include "../macros/tunables.mc")
 
 ; (pile-add ?pile ?count): the one write of a pile's count - ?count units onto it, or off it
 ; when negative. A pile never goes below empty.
@@ -76,7 +75,7 @@
 ; (provision-basket ?kitchen): how much food a cook still buys for the larder at ?kitchen - its
 ; shortfall to the larder target, no more than he can carry, less what he already holds.
 (define-func provision-basket (?kitchen)
-  (- (min (carry_cap) (- (larder_target) (believed-pile-count ?kitchen [k food])))
+  (- (min k-carry-cap (- k-larder-target (believed-pile-count ?kitchen [k food])))
      (held-pile-count @self [k food])))
 
 ; (believed-home-food-count ?home): the loaf-count this mind believes is in its home

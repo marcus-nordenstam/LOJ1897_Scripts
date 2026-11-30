@@ -9,14 +9,14 @@
 
 ; The fog's strength and what it leaves of a look in the day, as LOJ tables/sight-conditions.mc
 ; has it.
-(define-macro k-weather-fog () [k heavy])
-(define-macro k-weather-fog-sight () 0.2)
+(define-const k-weather-fog [k heavy])
+(define-const k-weather-fog-sight 0.2)
 
 ; The region ?home's building stands in carries the fog.
 (define-func weather-fog-over (?home)
   (spatial ?home region /env): ?region
   (check (substantial ?region))
-  (set-attr ?region fog (k-weather-fog)))
+  (set-attr ?region fog k-weather-fog))
 
 ; ?man stands in the street ?home's building stands in: out of doors.
 (define-func weather-stand-outside (?man ?home)
@@ -39,8 +39,8 @@
 ; fifth; at a man out of doors a fifth or less, the daylight leaving its own share.
 (define-func weather-sight-law (?body)
   (bind (sight-conditions ?body) ?left)
-  (cond (case (weather-outdoors ?body) (and (> ?left 0.0) (<= ?left (k-weather-fog-sight))))
-        (case (weather-outdoors @self) (= ?left (k-weather-fog-sight)))
+  (cond (case (weather-outdoors ?body) (and (> ?left 0.0) (<= ?left k-weather-fog-sight)))
+        (case (weather-outdoors @self) (= ?left k-weather-fog-sight))
         (else (= ?left 1.0))))
 
 ; (weather-remarked ?speaker ?label) - in a mind: ?speaker made @self a smalltalk remark on the
@@ -48,7 +48,7 @@
 (define-func weather-remarked (?speaker ?label)
   (bind @false ?remarked)
   (for-each ?line (every {?speaker SAY (msg /smalltalk ? ?..) @self /past})
-    (bind (nth (k-msg-first-content-field) ?line.target) ?said)
+    (bind (nth k-msg-first-content-field ?line.target) ?said)
     (if (and (is-clause ?said) (eq ?said.label ?label))
         (then (bind @true ?remarked) (break))))
   ?remarked)
@@ -83,7 +83,7 @@
   ; Out of doors he saw the fog and held it. The sight law reads each body as the world holds it:
   ; the walker has never seen the cook.
   (enter-mind ?walker)
-  (expect (weather-held (k-weather-fog)) "weather: the walker holds no fog")
+  (expect (weather-held k-weather-fog) "weather: the walker holds no fog")
   (expect (weather-sight-law ?cook) "weather: the walker's look at the cook")
   (exit-mind)
   (enter-mind ?cook)

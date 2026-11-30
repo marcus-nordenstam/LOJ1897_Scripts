@@ -6,18 +6,17 @@
 ; of his kind.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/identity-macros.mc")
 
 (think aka-by-comparison
   (cooldown 1 d try-once)
   (role ?object [k human] -{?object face ?}
     (when (neq ?object @self))
     (effects
-      (bind (identity-candidates ?object (aka-agreements-maybe)) ?candidates)
+      (bind (identity-candidates ?object k-aka-agreements-maybe) ?candidates)
       (bind (= (count ?candidates) 1) ?alone)
       (for-each ?man ?candidates
         (if (and (none {?object aka ?man /maybe}) (none {?man aka ?object /maybe}))
             (then
-              (if (and ?alone (>= (identity-test ?object ?man) (aka-agreements-likely)))
+              (if (and ?alone (>= (identity-test ?object ?man) k-aka-agreements-likely))
                   (then (begin-belief {?object aka ?man /likely}))
                   (else (begin-belief {?object aka ?man /maybe})))))))))

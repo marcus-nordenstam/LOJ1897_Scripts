@@ -1,17 +1,17 @@
 ; ----------------------------------------------------------------------------
-; time_macros.mc - clock and shift tunables.
+; time-consts.mc - clock and shift tunables.
 ; ----------------------------------------------------------------------------
 
 
 
 ; (on-shift ?hours): the hours before a shift starts a man sets out for work.
-(define-macro work-lead-hours () 2.0)
+(define-const k-work-lead-hours 2.0)
 
 ; (service-due ?church): the hours before a service begins a man sets out for church.
-(define-macro service-lead-hours () 1.0)
+(define-const k-service-lead-hours 1.0)
 
 ; (time weekday) of a Sunday (1=Sun .. 7=Sat).
-(define-macro sunday_weekday () 1)
+(define-const k-sunday-weekday 1)
 
 
 ; Elapsed days since the most recent ?what. The (none ..) gate answers "never done"

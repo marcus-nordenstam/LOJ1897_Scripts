@@ -4,4 +4,4 @@
 ; parish (immigration territory) sheds almost no one. Replaces the old
 ; homeostat_emigration "emigrate the oldest N by fiat" world valve.
 (define-func population-pressure ()
-  (/ /float (living-npc-count) (homeostat_target_population)))
+  (/ /float (living-npc-count) k-homeostat-target-population))

@@ -27,7 +27,7 @@
       (role ?occ {?occ held-on ?held-on}
         (role ?venue {?occ venue ?venue}
           (bind (occasion-place ?occ ?venue) ?place)
-          (when (due ?held-on (attend-prep-lead) 0)
+          (when (due ?held-on k-attend-prep-lead 0)
                 (not (is-a ?place [k room]))
                 (not (at-occasion-place ?place)))
           (effects (maintain-proposal {@self enter-building ?place})))))
@@ -35,7 +35,7 @@
       (role ?occ {?occ held-on ?held-on}
         (role ?venue {?occ venue ?venue}
           (bind (occasion-place ?occ ?venue) ?place)
-          (when (due ?held-on (attend-prep-lead) 0)
+          (when (due ?held-on k-attend-prep-lead 0)
                 (is-a ?place [k room])
                 (not (at-occasion-place ?place)))
           (effects (maintain-proposal {@self enter-room ?place})))))
@@ -45,7 +45,7 @@
       (role ?occ {?occ held-on ?held-on}
         (role ?venue {?occ venue ?venue}
           (bind (occasion-place ?occ ?venue) ?place)
-          (when (due ?held-on (attend-prep-lead) 0)
+          (when (due ?held-on k-attend-prep-lead 0)
                 (at-occasion-place ?place))
           (effects (maintain-proposal {@self DWELL ?place (occurrence-end-hour ?held-on)})))))
 

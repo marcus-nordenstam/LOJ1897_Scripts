@@ -1,10 +1,9 @@
 ; ----------------------------------------------------------------------------
-; bribe ?victim - buy the victim's silence with cash: pay him (bribe_coins). The ended
+; bribe ?victim - buy the victim's silence with cash: pay him k-bribe-coins. The ended
 ; {@self bribe ?victim} belief IS the deed memory; the crime row records it. A dead victim ->
 ; abandon.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/acquisition-macros.mc")
 
 (task {@self bribe ?victim}:?bribe
   (belief-timeout 30 min)
@@ -16,7 +15,7 @@
     (try
       (when (and (alive ?victim)
                  -{@self bribe ?victim /succ /ever}))
-      (effects (maintain-proposal {@self pay ?victim (bribe_coins)})))
+      (effects (maintain-proposal {@self pay ?victim k-bribe-coins})))
     (try
       (belief {@self pay ?victim ? /succ /caused_by ?bribe}
         (effects

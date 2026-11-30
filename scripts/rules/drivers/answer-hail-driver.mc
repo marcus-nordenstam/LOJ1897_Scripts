@@ -24,13 +24,12 @@
 ; takes up whatever else he has going: his call is taken.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 ; What a refusal is worth, in the hail's band: a courteous one by his politeness, up to the first;
 ; a weary one when he has had his fill of company; a rebuff to a man he despises, above taking him up.
-(define-macro k-courteous-refusal-value () 200.0)
-(define-macro k-weary-refusal-value ()     300.0)
-(define-macro k-rebuff-value ()            700.0)
+(define-const k-courteous-refusal-value 200.0)
+(define-const k-weary-refusal-value 300.0)
+(define-const k-rebuff-value 700.0)
 
 ; (turning-down ?speaker) - @self has begun turning down ?speaker's talk.
 (define-func turning-down (?speaker)
@@ -55,11 +54,11 @@
 
 (define-func courteous-refusal-value ()
   (any {@self politeness ?politeness=0.5})
-  (* (k-courteous-refusal-value) ?politeness))
+  (* k-courteous-refusal-value ?politeness))
 
-(define-func weary-refusal-value () (k-weary-refusal-value))
+(define-func weary-refusal-value () k-weary-refusal-value)
 
-(define-func rebuff-value () (k-rebuff-value))
+(define-func rebuff-value () k-rebuff-value)
 
 (define-func despises (?speaker)
   (and (substantial (any {@self despise ?speaker})) (not (answers-to ?speaker))))

@@ -10,6 +10,6 @@
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief ?pressure {@self pressure [k rivalry-pressure] ?target}:?pressure
-    (when (latch-eval (chance (* (k-grievance-rate)
+    (when (latch-eval (chance (* k-grievance-rate
                                  (* 0.6 (grievance-drive ?pressure ?target 1.0))))))
     (effects (discharge-pressure ?pressure 0.5))))

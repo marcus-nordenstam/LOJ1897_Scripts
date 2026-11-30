@@ -4,7 +4,6 @@
 ; seeds and never proposes.
 ; ----------------------------------------------------------------------------
 
-(include "../macros/occasion-macros.mc")
 
 ; seed-founding-match ?groom ?bride ?day - the two are pledged to wed on ?day: each owes the other
 ; the wedding, and knows the other's name and that they share his home.
@@ -29,7 +28,7 @@
   (bind (any <what-home @self>) ?sw-home)
   (if (substantial ?sw-home)
       (then (begin-belief {?sw-wedding venue ?sw-home})))
-  (begin-belief {?sw-wedding held-on (occasion-held-on ?day (occasion-start-hour) (occasion-end-hour))})
+  (begin-belief {?sw-wedding held-on (occasion-held-on ?day k-occasion-start-hour k-occasion-end-hour)})
   (exit-mind))
 
 ; seed-housemate-half ?self ?other - ?self knows ?other's name and, when he has a home, that they

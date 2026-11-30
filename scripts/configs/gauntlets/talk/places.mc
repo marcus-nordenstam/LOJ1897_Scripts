@@ -1,5 +1,5 @@
-; places - where a man stands to talk (talk part plan, take-talk-spot): within (k-talk-spot-near-m) to
-; (k-talk-spot-far-m) of whom he talks to, the man hailed staying put and whoever hailed him placing
+; places - where a man stands to talk (talk part plan, take-talk-spot): within k-talk-spot-near-m to
+; k-talk-spot-far-m of whom he talks to, the man hailed staying put and whoever hailed him placing
 ; himself. Each pair owes nothing but a hail, so what is judged is the talk's placing:
 ;   doorway - a man stands in a pub's bar-room, a chair a couple of metres from him; a friend who owes him
 ;             a hail stands in the street before its door. He comes in to him and hails him, and presented

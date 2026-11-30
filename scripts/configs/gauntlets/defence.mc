@@ -9,7 +9,6 @@
 ; ----------------------------------------------------------------------------
 
 (include "movement.mc")
-(include "../../macros/acquisition-macros.mc")
 
 ; ?man stands in ?room, as near ?other as he can.
 (define-func defence-stand-by (?man ?other ?room)

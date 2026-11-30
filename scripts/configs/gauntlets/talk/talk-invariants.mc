@@ -22,11 +22,10 @@
 ; The funcs are written once here and included by talk-invariants-jump.mc and talk-invariants-real.mc.
 
 (include "talk.mc")
-(include "../../../macros/formulaic-macros.mc")
 
 ; How far each household's home stands from every other: past the presentation bubble's range (96 m,
 ; t_presentation_bubble::k_present_range_m), so only the crossing pair is presented in the real run.
-(define-macro k-inv-apart-m () 100.0)
+(define-const k-inv-apart-m 100.0)
 
 ; (inv-apart-home) - the residential unit farthest from every man made so far.
 (define-func inv-apart-home ()
@@ -41,7 +40,7 @@
             (distance (spatial ?unit bounds /env) (spatial ?made bounds /env)): ?made-m
             (bind (min ?nearest-m ?made-m) ?nearest-m))
           (if (> ?nearest-m ?apart-m) (then (bind ?unit ?apart) (bind ?nearest-m ?apart-m))))))
-  (check (> ?apart-m (k-inv-apart-m)))
+  (check (> ?apart-m k-inv-apart-m))
   ?apart)
 
 ; (inv-fray ?who) - ?who is worn to the bone: his strain is at its full, and he knows himself frayed.
@@ -184,7 +183,7 @@
 (define-func turned-down-busy (?other)
   (bind @false ?busy)
   (for-each ?turn-down (every {@self turn-down ?other ? /succ /ever})
-    (if (busy-refusal (nth (k-formulaic-key-field) ?turn-down.auxiliary))
+    (if (busy-refusal (nth k-formulaic-key-field ?turn-down.auxiliary))
         (then (bind @true ?busy) (break))))
   ?busy)
 

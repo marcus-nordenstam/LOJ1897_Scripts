@@ -3,7 +3,6 @@
 
 ; The first residential building that holds a unit, as its unit: a chapel is a residential
 ; building too, and has none.
-(include "../../../macros/occasion-macros.mc")
 
 (define-func talk-first-home ()
   (bind @nothing ?home)
@@ -15,7 +14,7 @@
 
 ; How far apart the presented group's home and the unpresented group's must be: past the
 ; presentation bubble's range (96 m, t_presentation_bubble::k_present_range_m) with room to spare.
-(define-macro k-talk-apart-m () 200.0)
+(define-const k-talk-apart-m 200.0)
 
 ; (talk-far-home ?near) - the residential unit farthest from ?near: the unpresented group's
 ; home, out of the presented group's bubble and earshot.
@@ -28,7 +27,7 @@
         (then
           (distance (spatial ?unit bounds /env) (spatial ?near bounds /env)): ?unit-m
           (if (> ?unit-m ?far-m) (then (bind ?unit ?far) (bind ?unit-m ?far-m))))))
-  (check (> ?far-m (k-talk-apart-m)))
+  (check (> ?far-m k-talk-apart-m))
   ?far)
 
 ; (talk-third-home ?a ?b) - the residential unit farthest from both ?a and ?b: a home for
@@ -44,7 +43,7 @@
           (distance (spatial ?unit bounds /env) (spatial ?b bounds /env)): ?unit-b-m
           (min ?unit-a-m ?unit-b-m): ?unit-m
           (if (> ?unit-m ?third-m) (then (bind ?unit ?third) (bind ?unit-m ?third-m))))))
-  (check (> ?third-m (k-talk-apart-m)))
+  (check (> ?third-m k-talk-apart-m))
   ?third)
 
 ; (talk-engage ?woman ?home) - ?woman has just got engaged to a man of ?home: news of her own

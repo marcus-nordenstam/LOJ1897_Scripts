@@ -1,13 +1,12 @@
 ; ----------------------------------------------------------------------------
 ; catch-up-driver - a friend of @self's is here, or in a talk with him, and @self has news he does
-; not know, or @self is lonely and has not caught up with him for (catch-up-interval-days): @self
+; not know, or @self is lonely and has not caught up with him for k-catch-up-interval-days: @self
 ; catches up with him (tasks/catch-up-task.mc). A catch-up under way is held until it concludes:
 ; telling the last of the news is when it asks his. In a talk with him he has not caught up yet -
 ; outbid while he was at it - he still wants to. In a talk with him is talking with him
 ; (in-same-talk): a friend only hailed onto its board holds no part in it yet.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/social-macros.mc")
 
 (driver catch-up-driver
   (belief {@self age ?age}
@@ -34,7 +33,7 @@
     (role ?friend {@self (closeness-labels friend) ?friend} {?friend isa [k human], condition [k alive]}
                   (spatial ?friend co-located @self)
       (when (and (>= ?age 12)
-                 (>= (days-since-last {@self catch-up ?friend /succ /ever}) (catch-up-interval-days))))
+                 (>= (days-since-last {@self catch-up ?friend /succ /ever}) k-catch-up-interval-days)))
       (declare-utility want)
       (effects (maintain-proposal {@self catch-up ?friend} /quit-trying-on-fail
                                   [/cost (pursuit-cost ?friend)])))))

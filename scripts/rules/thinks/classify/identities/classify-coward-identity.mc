@@ -13,9 +13,9 @@
 ; tunables below.
 ; ----------------------------------------------------------------------------
 
-(define-macro coward-assert-max ()     0.35)   ; timid: assertiveness below this ...
-(define-macro coward-withdraw-min ()   0.65)   ; ... AND withdrawal above this
-(define-macro coward-inhibition-min () 0.70)   ; cautious: inhibition above this (0..1)
+(define-const k-coward-assert-max 0.35)   ; timid: assertiveness below this ...
+(define-const k-coward-withdraw-min 0.65)   ; ... AND withdrawal above this
+(define-const k-coward-inhibition-min 0.70)   ; cautious: inhibition above this (0..1)
 
 (think classify-coward-identity
   (rng-stream behaviour)
@@ -27,8 +27,8 @@
 
     (effects
       (mint-band {@self role}
-        (clamp (+ (* (< ?assertiveness (coward-assert-max))
-                     (> ?withdrawal    (coward-withdraw-min)))
-                  (* (> ?inhibition (coward-inhibition-min))
+        (clamp (+ (* (< ?assertiveness k-coward-assert-max)
+                     (> ?withdrawal    k-coward-withdraw-min))
+                  (* (> ?inhibition k-coward-inhibition-min)
                      (- 1.0 (prob {@self repute [k exemplary]})))) 0.0 1.0)
         [k coward-role] 0.5))))

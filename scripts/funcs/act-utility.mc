@@ -25,18 +25,18 @@
 ; ----------------------------------------------------------------------------
 
 ; What a full measure of warmth (or dislike), and of dread, is worth to an act.
-(define-macro warmth-utility () 300.0)
-(define-macro dread-utility ()  300.0)
+(define-const k-warmth-utility 300.0)
+(define-const k-dread-utility 300.0)
 
 ; What a trait at either extreme, one leisure band from the comfortable one, a painful act, and
 ; mood repair are worth to an act.
-(define-macro kind-disposition-utility () 200.0)
-(define-macro kind-band-utility ()        150.0)
-(define-macro pain-act-utility ()         200.0)
-(define-macro mood-repair-utility ()      100.0)
+(define-const k-kind-disposition-utility 200.0)
+(define-const k-kind-band-utility 150.0)
+(define-const k-pain-act-utility 200.0)
+(define-const k-mood-repair-utility 100.0)
 
 ; What each metre of a walk costs him.
-(define-macro walk-cost-per-metre () 0.5)
+(define-const k-walk-cost-per-metre 0.5)
 
 (define-func /act-utility act-utility (?act)
   (+ (act-kind-utility ?act) (act-involves-utility ?act)))
@@ -52,7 +52,7 @@
 
 (define-func walk-cost (?dest)
   (bind (tolerate (distance @self ?dest)) ?metres)
-  (flip (unknown ?metres) 0.0 (* (walk-cost-per-metre) ?metres)))
+  (flip (unknown ?metres) 0.0 (* k-walk-cost-per-metre ?metres)))
 
 ; (act-awkwardness ?act) - hailing a man he is not talking with, who has just taken leave of him and
 ; is not hailing him, costs what hailing him again so soon does (rehail-awkwardness, funcs/talk.mc).
@@ -68,15 +68,15 @@
         (else (awkwardness-now ?partner))))
 
 (define-func act-kind-utility (?act)
-  (* (kind-band-utility) (strain-bands)): ?strain
+  (* k-kind-band-utility (strain-bands)): ?strain
   (+ (cond (case (or (construed-as ?act [k social-act]) (talk-approach ?act)) (social-act-utility)) (else 0.0))
      (cond (case (construed-as ?act [k toil-act]) (toil-act-utility)) (else 0.0))
      (cond (case (construed-as ?act [k rest-act]) ?strain) (else 0.0))
      (cond (case (construed-as ?act [k play-act]) (play-act-utility)) (else 0.0))
      (cond (case (construed-as ?act [k devotion-act]) (devotion-act-utility)) (else 0.0))
      (cond (case (construed-as ?act [k exertion-act]) (- 0.0 ?strain)) (else 0.0))
-     (cond (case (construed-as ?act [k pain-act]) (- 0.0 (pain-act-utility))) (else 0.0))
-     (cond (case (and (enjoyed-act ?act) (distressed)) (mood-repair-utility)) (else 0.0))))
+     (cond (case (construed-as ?act [k pain-act]) (- 0.0 k-pain-act-utility)) (else 0.0))
+     (cond (case (and (enjoyed-act ?act) (distressed)) k-mood-repair-utility) (else 0.0))))
 
 ; (talk-approach ?act) - ?act is a walk up to a man to talk with him: as social as the talk it is for, so
 ; it never outbids the hail it prepares.
@@ -102,23 +102,23 @@
 (define-func social-act-utility ()
   (any {@self enthusiasm ?enthusiasm=0.5})
   (any {@self withdrawal ?withdrawal=0.5})
-  (+ (* (kind-disposition-utility) (- ?enthusiasm ?withdrawal))
-     (* (kind-band-utility) (company-bands))))
+  (+ (* k-kind-disposition-utility (- ?enthusiasm ?withdrawal))
+     (* k-kind-band-utility (company-bands))))
 
 (define-func toil-act-utility ()
   (any {@self industriousness ?industriousness=0.5})
-  (- (* (kind-disposition-utility) (trait-pull ?industriousness))
-     (* (kind-band-utility) (strain-bands))))
+  (- (* k-kind-disposition-utility (trait-pull ?industriousness))
+     (* k-kind-band-utility (strain-bands))))
 
 (define-func play-act-utility ()
   (any {@self openness ?openness=0.5})
   (any {@self enthusiasm ?enthusiasm=0.5})
-  (+ (* (kind-disposition-utility) (trait-pull (* 0.5 (+ ?openness ?enthusiasm))))
-     (* (kind-band-utility) (tedium-bands))))
+  (+ (* k-kind-disposition-utility (trait-pull (* 0.5 (+ ?openness ?enthusiasm))))
+     (* k-kind-band-utility (tedium-bands))))
 
 (define-func devotion-act-utility ()
   (any {@self devoutness ?devoutness=0.5})
-  (* (kind-disposition-utility) (trait-pull ?devoutness)))
+  (* k-kind-disposition-utility (trait-pull ?devoutness)))
 
 (define-func enjoyed-act (?act)
   (construed-as ?act [k social-act] [k play-act] [k sensual-act] [k rest-act] [k devotion-act]))
@@ -162,5 +162,5 @@
   (flip (> ?count 0.0) (/ ?sum ?count) 0.0))
 
 (define-func felt-utility (?x ?sign)
-  (- (* ?sign (stance ?x warmth) (warmth-utility))
-     (* (stance ?x dread) (dread-utility))))
+  (- (* ?sign (stance ?x warmth) k-warmth-utility)
+     (* (stance ?x dread) k-dread-utility)))

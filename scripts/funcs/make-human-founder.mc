@@ -62,7 +62,7 @@
           (seed-human-vitals ?h)
           (seed-npc-habits ?h)
           (set-attr ?h parentless 1)
-          (+ (founder_age_min) (random-int 0 (- (founder_age_max) (founder_age_min)))): ?age
+          (+ k-founder-age-min (random-int 0 (- k-founder-age-max k-founder-age-min))): ?age
           (set-attr ?h birth-date
             (create-date (- (time year) ?age) (random-int 1 12) (random-int 1 28)))
           (set-attr ?h name (sample-name ?gender ?nat ?class))
@@ -143,4 +143,4 @@
 (define-func make-human-founder ()
   (for-each ?b (env-entities [k residential-building])
     (for-each ?unit (spatial ?b parts [k unit] /env)
-      (if (chance (founder_density)) (make-founder-household ?unit (class-for-residence ?b))))))
+      (if (chance k-founder-density) (make-founder-household ?unit (class-for-residence ?b))))))

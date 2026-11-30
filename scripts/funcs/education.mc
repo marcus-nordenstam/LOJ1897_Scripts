@@ -1,6 +1,6 @@
 ; A trait value's band for the school_grades table: 0 low, 1 middle, 2 high.
 (define-func school-band (?value)
-  (flip (< ?value (school-band-low-edge)) 0 (flip (> ?value (school-band-high-edge)) 2 1)))
+  (flip (< ?value k-school-band-low-edge) 0 (flip (> ?value k-school-band-high-edge) 2 1)))
 
 ; The school_grades tier a studied curriculum belongs to: primary, secondary, or a university
 ; discipline (any academic field).

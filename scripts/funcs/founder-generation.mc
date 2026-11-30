@@ -17,7 +17,7 @@
 (define-func seat-founding-head (?h)
   (enter-mind ?h)
   (any {@self age ?age})
-  (if (>= ?age (founding_head_age_min))
+  (if (>= ?age k-founding-head-age-min)
     (then
       (bind (headless-charter-for-self public_orgs) ?sfh-art)
       (if (not (substantial ?sfh-art))

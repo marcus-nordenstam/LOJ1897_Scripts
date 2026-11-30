@@ -11,7 +11,6 @@
 ; (funcs/talk.mc), the voice the line rides, which the say driver measures by too.
 ; ----------------------------------------------------------------------------
 
-(include "../macros/formulaic-macros.mc")
 
 ; (line-said ?xsay ?SAY ?audience) - @self has said the line ?SAY to ?audience to its end, ?xsay its
 ; world record. Whoever it is for hears it (deliver-line): the people on the board of the talk it is
@@ -69,7 +68,7 @@
 ; the kind he introduced himself by: the job he already knows him to hold of that kind, else a
 ; new one.
 (define-func adopt-authority-introduction (?msg ?speaker ?SAY)
-  (bind (nth (k-formulaic-office-field) ?msg) ?kind)
+  (bind (nth k-formulaic-office-field ?msg) ?kind)
   (absorb-heard-fact (begin-belief {?speaker job (o ?kind {?speaker job @o})}) ?SAY))
 
 ; (asked-clause ?speaker) - the fact a line ?speaker says to @self now answers: the clause the question
@@ -81,7 +80,7 @@
   (bind (awaited-inquire ?speaker) ?inquire)
   (if (is-belief ?inquire)
       (then
-        (bind (nth (k-msg-first-content-field) ?inquire.auxiliary) ?question)
+        (bind (nth k-msg-first-content-field ?inquire.auxiliary) ?question)
         (bind (clausify ?question) ?answered)
         (if (not (is-clause ?answered))
             (then (bind (nth 1 ?question) ?answered)))))

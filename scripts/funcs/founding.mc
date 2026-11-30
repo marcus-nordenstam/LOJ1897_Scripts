@@ -116,7 +116,7 @@
         (bind 0 ?ep-line)
         (repeat (flip (table-match public_orgs kind ?org-kind employee-count ?ep-n)
                       ?ep-n
-                      (k-default-staff-posts))
+                      k-default-staff-posts)
           (do
             (bind (+ ?ep-line 1) ?ep-line)
             (table-add ?reg job-id ?ep-line worker @nothing job ?ep-role

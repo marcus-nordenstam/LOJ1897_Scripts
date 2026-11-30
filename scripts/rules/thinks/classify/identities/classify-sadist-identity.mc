@@ -1,4 +1,4 @@
-(define-macro identity-sadist-min ()        0.65)
+(define-const k-identity-sadist-min 0.65)
 
 (think classify-sadist-identity
   (rng-stream behaviour)
@@ -6,5 +6,5 @@
               {@self class-situation ?}
     (effects
       (mint-band {@self role}
-        (>= ?sadism (identity-sadist-min))
+        (>= ?sadism k-identity-sadist-min)
         [k sadist-role] 0.5))))

@@ -1,13 +1,12 @@
 ; The historical town's startup func: the founders, the property seed, the minds' creation
 ; pass, then the founder generation's pledged marriages and heads. Named by every configs/historical*.mc.
 
-(include "../macros/occasion-macros.mc")
 
 (define-func town-startup ()
   (make-human-founder)
   (seed_property)
   (initialize-minds)
-  (seed-founding-matches (founding-wedding-first-day) (founding-wedding-days))
+  (seed-founding-matches k-founding-wedding-first-day k-founding-wedding-days)
   (seat-founding-heads)
   (found-households)
   (join-parishes))

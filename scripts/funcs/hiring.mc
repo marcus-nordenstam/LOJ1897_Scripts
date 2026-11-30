@@ -8,4 +8,4 @@
        (<= ?age 55)
        (!= ?repute [k scandalous])
        (or (any {?w life-aim [k wealth-aim]})
-           (not (and (any {?w wealth ?wl}) (>= ?wl (seek_job_wealth_ceiling)))))))
+           (not (and (any {?w wealth ?wl}) (>= ?wl k-seek-job-wealth-ceiling))))))

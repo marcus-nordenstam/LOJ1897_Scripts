@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
-; take-talk-spot ?talk - where @self stands in the talk ?talk: between (k-talk-spot-near-m) and
-; (k-talk-spot-far-m) of whom he talks to there (what-focus), box to box (talk-place-off), on a seat when
+; take-talk-spot ?talk - where @self stands in the talk ?talk: between k-talk-spot-near-m and
+; k-talk-spot-far-m of whom he talks to there (what-focus), box to box (talk-place-off), on a seat when
 ; one there has a spot free, and on it he sits (SIT). Standing outside that, he walks onto the nearest
 ; free spot in it, first going into the room that man stands in when he
 ; does not see him in his own; standing in it, or with no spot in it free, or unpresented, or having taken
@@ -9,7 +9,6 @@
 ; him whom he talks to (LOOK-AT).
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (task {@self take-talk-spot ?talk}:?take-talk-spot
   (belief-timeout 2 h)

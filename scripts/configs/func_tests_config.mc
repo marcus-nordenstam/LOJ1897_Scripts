@@ -2,12 +2,12 @@
 ; runs in well under a minute. A func test asserts a contract, not a town, and every test fires
 ; daily, so a small town and the January window are enough.
 
-(define-macro func-tests-founder-density () 0.08)
+(define-const k-func-tests-founder-density 0.08)
 
 (define-func func-tests-founders ()
   (for-each ?b (env-entities [k residential-building])
     (for-each ?unit (spatial ?b parts [k unit] /env)
-      (if (chance (func-tests-founder-density))
+      (if (chance k-func-tests-founder-density)
           (make-founder-household ?unit (class-for-residence ?b))))))
 
 (define-func func-tests-startup ()

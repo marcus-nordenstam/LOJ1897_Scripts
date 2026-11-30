@@ -7,7 +7,6 @@
 ; task, so the threat he holds names the window he spoke.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (task {@self arrange-match ?daughter ?groom}:?arrange-match
   (belief-timeout 1 d)
@@ -20,7 +19,7 @@
         (if (not (bb-any ?arrange-match told))
             (then (bb-write ?arrange-match told (time seconds))))
         (bind (bb-read ?arrange-match told) ?told)
-        (bind (+ ?told (seconds (arranged_match_grace_days) d)) ?deadline)
+        (bind (+ ?told (seconds k-arranged-match-grace-days d)) ?deadline)
         (maintain-intent
           {@self intent {@self SAY (msg /utterable []
                         {@self threaten ?daughter
@@ -36,7 +35,7 @@
                   {@self SAY (msg ? {?daughter fiancee ?groom}) ?groom /succ /caused_by ?arrange-match}
         (effects
           (bind (bb-read ?arrange-match told) ?told)
-          (bind (+ ?told (seconds (arranged_match_grace_days) d)) ?deadline)
+          (bind (+ ?told (seconds k-arranged-match-grace-days d)) ?deadline)
           (begin-belief {@self threaten ?daughter
                           (consequence -{?daughter wed ?groom /during ?told ?deadline} {@self disinherit ?daughter} ?deadline)})
           (bb-clear ?arrange-match told)

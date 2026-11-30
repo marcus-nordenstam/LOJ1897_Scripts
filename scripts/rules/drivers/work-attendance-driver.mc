@@ -40,8 +40,8 @@
         (when (latch-eval (current-shift ?job): ?hours)
               (latch-eval (within-space @self ?wp))                  ; onset: the day's work starts on ARRIVAL, then survives every excursion
               (on-shift ?hours))
-        (declare-utility duty (* (k-work-drive-value) (* (clamp (+ 1.0 (delib-ctr ?industriousness (k-drive-trait-swing))) 0.0 2.0)
-                                                   (clamp (+ 1.0 (delib-ctrc (any {@self stress ?=0.5}).target (- 0.0 (k-drive-mood-swing)))) 0.0 2.0))))
+        (declare-utility duty (* k-work-drive-value (* (clamp (+ 1.0 (delib-ctr ?industriousness k-drive-trait-swing)) 0.0 2.0)
+                                                   (clamp (+ 1.0 (delib-ctrc (any {@self stress ?=0.5}).target (- 0.0 k-drive-mood-swing))) 0.0 2.0))))
         ; SPAWN the day's WORK TASK (tasks/work-task.mc): its performance tries fan the shift
         ; into the held duties' tasks and the between-duties post-stay; shift_over concludes it.
         ; MAINTAINED on the shift window alone: arrival is latched at onset, so leaving for an

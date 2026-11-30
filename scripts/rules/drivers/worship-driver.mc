@@ -13,7 +13,6 @@
 ; disreputable man's 15-day itch; the sources sum on the one proposal.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/intensity-macros.mc")
 
 (driver want-worship-driver
   (cooldown 3 d try-until-succ)

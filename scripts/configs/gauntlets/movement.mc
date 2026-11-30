@@ -23,7 +23,6 @@
 ; not what this gauntlet judges.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/physiology-macros.mc")
 
 ; The n-th residential building in ?town that holds a unit, 0-based, as its unit: a chapel is a
 ; residential building too, and has none.
@@ -145,7 +144,7 @@
   (movement-nth-home ?town 2): ?homebody-home
   (make-human ?homebody-home [k lower] [k male]): ?homebody
   (cast homebody ?homebody)
-  (set-attr ?homebody fatigue (fatigue_max))
+  (set-attr ?homebody fatigue k-fatigue-max)
   (spatial ?homebody-home building /env): ?homebody-house
   (spatial ?homebody-house space /env): ?street
   (check (is-a ?street [k exterior-space]))

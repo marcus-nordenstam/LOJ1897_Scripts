@@ -5,9 +5,8 @@
 ; ordered above the church service. An obligation left past its grace strains him.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (think burial-lapsed
   (role ?corpse {@self obligation {@self bury ?corpse} ?corpse}:?obligation
-    (when (>= (elapsed /days ?obligation) (burial_grace_days)))
+    (when (>= (elapsed /days ?obligation) k-burial-grace-days))
     (effects (mint-pressure-caused [k obligation-strain] @nothing 720.0 ?obligation))))

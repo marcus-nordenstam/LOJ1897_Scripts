@@ -12,7 +12,6 @@
 ; a co-present witness abduce the {cheater lover paramour} bond.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 ; ~45 minutes: a real dwell, not an instant. Both lovers run their own copy
 ; (each sees the other as a co-present lover), so both are held for the window.
@@ -32,10 +31,10 @@
     ; against, so it is only ever stamped on someone who can carry.
     (attr @self age): ?her-age
     (tolerate (and (= (attr @self gender) [k female])
-         (>= ?her-age (fertile_age_min))
-         (<= ?her-age (fertile_age_max))
+         (>= ?her-age k-fertile-age-min)
+         (<= ?her-age k-fertile-age-max)
          (unsubstantial (attr @self pregnant-when))
-         (chance (conception_chance)))): ?conceived
+         (chance k-conception-chance))): ?conceived
     (if ?conceived
       (then
         (set-attr @self pregnant-when (time date))

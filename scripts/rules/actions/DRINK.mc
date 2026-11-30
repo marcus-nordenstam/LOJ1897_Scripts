@@ -6,7 +6,6 @@
 ; may come to crave it.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/physiology-macros.mc")
 
 (action {@self DRINK ?fluid}:?DRINK
   (construed-act sensual-act)
@@ -20,7 +19,7 @@
         (then
           (if (is-a ?fluid [k alcoholic-drink])
               (then
-                (set-attr @self intoxication (min 1.0 (+ (attr @self intoxication) (intoxication-per-drink))))
+                (set-attr @self intoxication (min 1.0 (+ (attr @self intoxication) k-intoxication-per-drink)))
                 ; Dependence onset: only a man deep in a binge is at risk, scaled by
                 ; temperament (weak restraint + negative-affect self-medication). Idempotent.
                 (if (and (>= (attr @self intoxication) 0.5)

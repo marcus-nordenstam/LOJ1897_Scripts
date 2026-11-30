@@ -8,8 +8,8 @@
 ; ----------------------------------------------------------------------------
 
 ; How many drinks a session runs to, and the minutes between one and the next.
-(define-macro session-drinks () 3)
-(define-macro drink-interval-minutes () 60)
+(define-const k-session-drinks 3)
+(define-const k-drink-interval-minutes 60)
 
 (task {@self go-drink}:?go-drink
   (belief-timeout 3 h)
@@ -32,7 +32,7 @@
     ; The session's drinks drunk and the last glass set down: he is done.
     (try
       (belief {@self put ? ? /succ /caused_by ?go-drink}
-        (when (>= (session-drink-count ?go-drink) (session-drinks)))
+        (when (>= (session-drink-count ?go-drink) k-session-drinks))
         (effects (set-outcome ?go-drink /succ))))
     ; A full glass in hand: drink it.
     (try
@@ -51,8 +51,8 @@
       (lod unpresented)
       (when (unsubstantial (held-glass @self)))
       (when (is-object (free-hand)))
-      (when (< (session-drink-count ?go-drink) (session-drinks)))
-      (when (>= (minutes-since-session-drink ?go-drink) (drink-interval-minutes)))
+      (when (< (session-drink-count ?go-drink) k-session-drinks))
+      (when (>= (minutes-since-session-drink ?go-drink) k-drink-interval-minutes))
       (stage
         (role ?glass [k drinking-glass] (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))
@@ -66,8 +66,8 @@
       (lod presented)
       (when (unsubstantial (held-glass @self)))
       (when (is-object (free-hand)))
-      (when (< (session-drink-count ?go-drink) (session-drinks)))
-      (when (>= (minutes-since-session-drink ?go-drink) (drink-interval-minutes)))
+      (when (< (session-drink-count ?go-drink) k-session-drinks))
+      (when (>= (minutes-since-session-drink ?go-drink) k-drink-interval-minutes))
       (stage
         (role ?glass [k drinking-glass] (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))

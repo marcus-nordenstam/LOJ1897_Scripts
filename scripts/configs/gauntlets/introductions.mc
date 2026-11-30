@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; introductions - a mother at term with her elder child, just old enough to go about the house on
-; his own (small-child-years), at home with her husband, the three of them one household.
+; his own k-small-child-years, at home with her husband, the three of them one household.
 ; She bears the child and christens it, and the birth makes it her intent to introduce the newborn
 ; to her elder child and to its father: said to both at once, each pointed out to the other, the
 ; elder comes to hold the newborn as a brother or sister and the father as a son or daughter. The
@@ -8,7 +8,6 @@
 ; ----------------------------------------------------------------------------
 
 (include "movement.mc")
-(include "../../macros/age-macros.mc")
 
 ; ?child is ?mother's and ?father's, born ?years ago: each holds the bond he stands in, and both
 ; parents know his name.
@@ -51,7 +50,7 @@
   (observe ?father): ?known-father
   (begin-belief {?known-father name (attr ?father name)})
   (exit-mind)
-  (introductions-make-child ?home ?mother ?father (small-child-years)): ?elder
+  (introductions-make-child ?home ?mother ?father k-small-child-years): ?elder
   (cast elder ?elder)
   (introductions-at-term ?mother ?father)
   (initialize-minds)
