@@ -20,7 +20,7 @@
 ; from the very next sentence. Tagged :: intro so .mph's opening select picks
 ; it ahead of any structurally-identical possessive template.
 "$pname(PNAME)"
-{ $sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) }
+{$sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -52,7 +52,7 @@
 ; "Maria är tjugofyra år gammal." - the additive "år gammal" is the standard
 ; Swedish way to qualify a bare numeral as an age.
 "$sub_np(NP) är $num(NUM) år gammal"
-{ $sub_np(NP) /pres age $num(NUM) }
+{$sub_np(NP) /pres age $num(NUM)}
 .
 
 ; "Maria är irländsk." - nationality is rendered as the adjective form
@@ -61,19 +61,19 @@
 ; kind helper is gated on the active output language and returns false for
 ; Swedish, so the realize layer emits lowercase here.
 "$sub_np(NP) är $kind(KIND|/isa|nationality)"
-{ $sub_np(NP) /pres nationality $kind(KIND|/isa|nationality) }
+{$sub_np(NP) /pres nationality $kind(KIND|/isa|nationality)}
 .
 
 ; Class - the kind's leaf name (arbetar / medel / över) suffixed with "klass".
 ; Same dash-suffix shape English uses; Swedish concatenates without space.
 "$sub_np(NP) är $kind(KIND|/isa|class-situation) ++klass"
-{ $sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation) }
+{$sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation)}
 .
 
 ; Occupation - "Maria arbetar som hattmakare." (Maria works as a hatmaker).
 ; Swedish uses the agentive base form rather than the gendered "-erska".
 "$sub_np(NP) arbetar som $kind(KIND|/isa|job)"
-{ $sub_np(NP) /pres job $kind(KIND|/isa|job) }
+{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
 .
 
 
@@ -87,23 +87,23 @@
 ; shares one NL template; the MC pair carries the tense literal.
 
 " $sub_np(NP) ++s mor $verb(VERB|vara) $value(NP) "
-{ $sub_np(NP) /verb-tense mother $value(NP) } .
+{$sub_np(NP) /verb-tense mother $value(NP)} .
 " $sub_np(NP) ++s far $verb(VERB|vara) $value(NP) "
-{ $sub_np(NP) /verb-tense father $value(NP) } .
+{$sub_np(NP) /verb-tense father $value(NP)} .
 " $sub_np(NP) ++s förälder är $value(NP) "
-{ $sub_np(NP) /pres parent $value(NP) } .
+{$sub_np(NP) /pres parent $value(NP)} .
 " $sub_np(NP) ++s syskon är $value(NP) "
-{ $sub_np(NP) /pres sibling $value(NP) } .
+{$sub_np(NP) /pres sibling $value(NP)} .
 " $sub_np(NP) ++s barn är $value(NP) "
-{ $sub_np(NP) /pres child $value(NP) } .
+{$sub_np(NP) /pres child $value(NP)} .
 " $sub_np(NP) ++s make är $value(NP) "
-{ $sub_np(NP) /pres spouse $value(NP) } .
+{$sub_np(NP) /pres spouse $value(NP)} .
 " $sub_np(NP) ++s vän är $value(NP) "
-{ $sub_np(NP) /pres friend $value(NP) } .
+{$sub_np(NP) /pres friend $value(NP)} .
 
 ; Birthplace / home
 " $sub_np(NP) ++s hemort är $value(NP) "
-{ $sub_np(NP) /pres home $value(NP) } .
+{$sub_np(NP) /pres home $value(NP)} .
 
 
 ; REGARD-SLOT - love + selected emotion shapes. v1 covers the unmarked
@@ -115,41 +115,41 @@
 ; concrete event, parse deconjugates the input. Shared NL surface; the MC
 ; pair carries the right tense literal for committing.
 " $sub_np(NP) $verb(VERB|älska) $value(NP) "
-{ $sub_np(NP) /verb-tense love $value(NP) } .
+{$sub_np(NP) /verb-tense love $value(NP)} .
 
 ; Emotion : affection (focused)
 " $sub_np(NP) tycker om $value(NP) "
-{ $sub_np(NP) /pres emotion [k affection ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k affection] $value(NP)} .
 
 ; Emotion : joy (focused + ambient)
 " $sub_np(NP) gläder sig åt $value(NP) "
-{ $sub_np(NP) /pres emotion [k joy ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k joy] $value(NP)} .
 " $sub_np(NP) är glad "
-{ $sub_np(NP) /pres emotion [k joy ] } .
+{$sub_np(NP) /pres emotion [k joy]} .
 
 ; Emotion : grief (focused + ambient)
 " $sub_np(NP) sörjer $value(NP) "
-{ $sub_np(NP) /pres emotion [k grief ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k grief] $value(NP)} .
 " $sub_np(NP) är ledsen "
-{ $sub_np(NP) /pres emotion [k grief ] } .
+{$sub_np(NP) /pres emotion [k grief]} .
 
 ; Emotion : anger (focused + ambient)
 " $sub_np(NP) är arg på $value(NP) "
-{ $sub_np(NP) /pres emotion [k anger ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k anger] $value(NP)} .
 " $sub_np(NP) är arg "
-{ $sub_np(NP) /pres emotion [k anger ] } .
+{$sub_np(NP) /pres emotion [k anger]} .
 
 ; Emotion : fear (focused + ambient)
 " $sub_np(NP) är rädd för $value(NP) "
-{ $sub_np(NP) /pres emotion [k fear ] $value(NP) } .
+{$sub_np(NP) /pres emotion [k fear] $value(NP)} .
 " $sub_np(NP) är rädd "
-{ $sub_np(NP) /pres emotion [k fear ] } .
+{$sub_np(NP) /pres emotion [k fear]} .
 
 
 ; INTEREST - kind-valued plural attribute, one belief per topic. Same shape
 ; as English; only the surface differs.
 " $sub_np(NP) är intresserad av $kind(KIND|/isa|domain) "
-{ $sub_np(NP) /pres interest $kind(KIND|/isa|domain) } .
+{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
 
 
 ; POSSESSIVE RELATIONS - first-person and second-person possessive shapes,
@@ -159,18 +159,18 @@
 ; är/var copula is conjugated via $verb(VERB|vara); the MC pair carries the
 ; tense literal for committing the right /pres or /past belief.
 " $my(PRONOUN) $rel(REL) $verb(VERB|vara) $value(NP) "
-{ $my(PRONOUN) /verb-tense $rel(REL) $value(NP) }
+{$my(PRONOUN) /verb-tense $rel(REL) $value(NP)}
 .
 
 ; Passive-name form for proper-name targets: "Marias namn är Anna."
 " $sub_np(NP) ++s $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)"
-{ $sub_np(NP)      $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) } .
+{$sub_np(NP)      $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)} .
 
 ; Passive-num form for numeric targets: "Marias ålder var 24."
 " $sub_np(NP) ++s ålder $num_rel(PASSIVE_NUM_REL) $num(NUM)"
-{ $sub_np(NP)            $num_rel(PASSIVE_NUM_REL) $num(NUM) } .
+{$sub_np(NP)            $num_rel(PASSIVE_NUM_REL) $num(NUM)} .
 
 ; Passive-rel form for noun-phrase targets, plural and singular.
 " $sub_np(NP) ++s $passive_rel(PASSIVE_REL) $np(NP) "
-{ $sub_np(NP)      $passive_rel(PASSIVE_REL) $np(NP) }
+{$sub_np(NP)      $passive_rel(PASSIVE_REL) $np(NP)}
 .

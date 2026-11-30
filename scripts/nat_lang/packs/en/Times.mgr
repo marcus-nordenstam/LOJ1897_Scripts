@@ -40,19 +40,19 @@
 :DAY
 
 "yesterday"
-( days-ago 1 )
+(days-ago 1)
 .
 
 "today"
-( days-ago 0 )
+(days-ago 0)
 .
 
 "the day before yesterday"
-( days-ago 2 )
+(days-ago 2)
 .
 
 "[on|last|] $weekday(WEEKDAY)"
-( last-weekday $weekday(WEEKDAY) )
+(last-weekday $weekday(WEEKDAY))
 .
 
 
@@ -60,31 +60,31 @@
 :DIAL
 
 "$hour(NUM) [o'clock|]"
-( clock $hour(NUM) 0 )
+(clock $hour(NUM) 0)
 .
 
 "$hour(NUM) $minutes(NUM)"
-( clock $hour(NUM) $minutes(NUM) )
+(clock $hour(NUM) $minutes(NUM))
 .
 
 "half past $hour(NUM)"
-( clock $hour(NUM) 30 )
+(clock $hour(NUM) 30)
 .
 
 "a quarter past $hour(NUM)"
-( clock $hour(NUM) 15 )
+(clock $hour(NUM) 15)
 .
 
 "a quarter to $hour(NUM)"
-( clock ( - $hour(NUM) 1 ) 45 )
+(clock (- $hour(NUM) 1) 45)
 .
 
 "$minutes(NUM) [minutes|] past $hour(NUM)"
-( clock $hour(NUM) $minutes(NUM) )
+(clock $hour(NUM) $minutes(NUM))
 .
 
 "$minutes(NUM) [minutes|] to $hour(NUM)"
-( clock ( - $hour(NUM) 1 ) ( - 60 $minutes(NUM) ) )
+(clock (- $hour(NUM) 1) (- 60 $minutes(NUM)))
 .
 
 
@@ -108,77 +108,77 @@ $day(DAY)
 .
 
 "last night"
-( band-interval ( days-ago 1 ) [k night] )
+(band-interval (days-ago 1) [k night])
 .
 
 "this $band(BAND)"
-( band-interval ( days-ago 0 ) $band(BAND) )
+(band-interval (days-ago 0) $band(BAND))
 .
 
 "$day(DAY) $band(BAND)"
-( band-interval $day(DAY) $band(BAND) )
+(band-interval $day(DAY) $band(BAND))
 .
 
 "$day(DAY) $part(PART)"
-( band-interval $day(DAY) $part(PART) )
+(band-interval $day(DAY) $part(PART))
 .
 
 "$told(TOLD)"
-( dial-interval $told(TOLD) @unknown @unknown )
+(dial-interval $told(TOLD) @unknown @unknown)
 .
 
 "$told(TOLD) $part(PART)"
-( dial-interval $told(TOLD) $part(PART) @unknown )
+(dial-interval $told(TOLD) $part(PART) @unknown)
 .
 
 "$told(TOLD) $day(DAY)"
-( dial-interval $told(TOLD) @unknown $day(DAY) )
+(dial-interval $told(TOLD) @unknown $day(DAY))
 .
 
 "$day(DAY) $told(TOLD)"
-( dial-interval $told(TOLD) @unknown $day(DAY) )
+(dial-interval $told(TOLD) @unknown $day(DAY))
 .
 
 "$told(TOLD) $part(PART) $day(DAY)"
-( dial-interval $told(TOLD) $part(PART) $day(DAY) )
+(dial-interval $told(TOLD) $part(PART) $day(DAY))
 .
 
 "$day(DAY) $told(TOLD) $part(PART)"
-( dial-interval $told(TOLD) $part(PART) $day(DAY) )
+(dial-interval $told(TOLD) $part(PART) $day(DAY))
 .
 
 "$told(TOLD) last night"
-( dial-interval $told(TOLD) [k night] ( days-ago 1 ) )
+(dial-interval $told(TOLD) [k night] (days-ago 1))
 .
 
 "$told(TOLD) this $band(BAND)"
-( dial-interval $told(TOLD) $band(BAND) ( days-ago 0 ) )
+(dial-interval $told(TOLD) $band(BAND) (days-ago 0))
 .
 
 "$told(TOLD) $day(DAY) $band(BAND)"
-( dial-interval $told(TOLD) $band(BAND) $day(DAY) )
+(dial-interval $told(TOLD) $band(BAND) $day(DAY))
 .
 
 "#at-hour [noon|midday]"
-( dial-interval ( clock 12 0 ) [k midday] @unknown )
+(dial-interval (clock 12 0) [k midday] @unknown)
 .
 
 "$day(DAY) #at-hour [noon|midday]"
-( dial-interval ( clock 12 0 ) [k midday] $day(DAY) )
+(dial-interval (clock 12 0) [k midday] $day(DAY))
 .
 
 "#at-hour [noon|midday] $day(DAY)"
-( dial-interval ( clock 12 0 ) [k midday] $day(DAY) )
+(dial-interval (clock 12 0) [k midday] $day(DAY))
 .
 
 "#at-hour midnight"
-( dial-interval ( clock 12 0 ) [k night] @unknown )
+(dial-interval (clock 12 0) [k night] @unknown)
 .
 
 "$day(DAY) #at-hour midnight"
-( dial-interval ( clock 12 0 ) [k night] $day(DAY) )
+(dial-interval (clock 12 0) [k night] $day(DAY))
 .
 
 "#at-hour midnight $day(DAY)"
-( dial-interval ( clock 12 0 ) [k night] $day(DAY) )
+(dial-interval (clock 12 0) [k night] $day(DAY))
 .

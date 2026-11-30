@@ -26,24 +26,24 @@ _
 
 ; A man's money: the coin pile he carries, his carrying-cash-pile.
 "[my money|the money I own]"
-( o [k pile ] { ?_I carrying-cash-pile @o } )
+(o [k pile] {?_I carrying-cash-pile @o})
 .
 
 "the money of $owner(NP)"
-( o [k pile ] { $owner(NP) carrying-cash-pile @o } )
+(o [k pile] {$owner(NP) carrying-cash-pile @o})
 .
 
 ; A named object such as John Smith, said by its name. Never read: a name alone the player says is
 ; the bare [n ..] (PNAME below), (o ..) being only for an object qualified past its name.
 "$pname(PNAME)"
-( o $pname(PNAME) )
+(o $pname(PNAME))
 :: realize-only
 .
 
 ; A named thing rides with its kind, which tells the hearer what the name names; it is said by its
 ; name alone - "Walker Cooperage".
 "$pname(PNAME)"
-( o $pname(PNAME) $kind(KIND) )
+(o $pname(PNAME) $kind(KIND))
 :: realize-only
 .
 
@@ -58,25 +58,25 @@ _
 ; "a <kind>" via the generic rule since they don't match the literal
 ; [k human ] kind.
 "someone"
-( o [k human ] )
+(o [k human])
 .
 
 "somebody"
-( o [k human ] )
+(o [k human])
 :: flowery
 .
 
 "a woman"
-( o [k human ] { @o /pres gender [k female ] } )
+(o [k human] {@o /pres gender [k female]})
 .
 
 "a man"
-( o [k human ] { @o /pres gender [k male ] } )
+(o [k human] {@o /pres gender [k male]})
 .
 
 ; An un-named object known only by its kind, e.g. an unnamed relative.
 "a $kind(KIND)"
-( o $kind(KIND) )
+(o $kind(KIND))
 .
 
 ; e.g. "the late John Smith" - utterable_msg emits this form when the
@@ -86,69 +86,69 @@ _
 ; none invents a human of that name. @o is the placeholder for the object
 ; being identified (subject of the name belief).
 "the late $pname(PNAME)"
-( o [k human ] { @o /past name $pname(PNAME) } )
+(o [k human] {@o /past name $pname(PNAME)})
 .
 
 ; e.g. "my mother"
 "my $rel(REL)"
-( o { ?_I /pres $rel(REL) @o } )
+(o {?_I /pres $rel(REL) @o})
 .
 
 ; e.g. "your mother"
 "your $rel(REL)"
-( o { ?_you /pres $rel(REL) @o } )
+(o {?_you /pres $rel(REL) @o})
 .
 
 ; A man said by his name and the bond that tells him from his namesakes: "Ada's son Tom", "my son Tom".
 "$holder(NP) ++'s $rel(REL) $pname(PNAME)"
-( o $pname(PNAME) { $holder(NP) /pres $rel(REL) @o } )
+(o $pname(PNAME) {$holder(NP) /pres $rel(REL) @o})
 .
 
 ; e.g. "John's mother"
 "$pname(PNAME) ++'s $rel(REL)"
-( o { $pname(PNAME) /pres $rel(REL) @o } )
+(o {$pname(PNAME) /pres $rel(REL) @o})
 .
 
 ; e.g. "someone I am close to"
 "someone $holder(NP) $verb(VERB|be) close to"
-( o { $holder(NP) /pres close-to @o } )
+(o {$holder(NP) /pres close-to @o})
 .
 
 ; A man said by what is notable of him, "who is he?" answered: "the person who lives at 3 Mill Lane".
 "the person who lives at $place(NP)"
-( o { @o /pres home $place(NP) } )
+(o {@o /pres home $place(NP)})
 .
 "the person who loves $value(NP)"
-( o { @o /pres love $value(NP) } )
+(o {@o /pres love $value(NP)})
 .
 "the person who fancies $value(NP)"
-( o { @o /pres fancy $value(NP) } )
+(o {@o /pres fancy $value(NP)})
 .
 
 ; A letter, said by the envelope the speaker holds of it - who wrote it, to whom, and when - as
 ; much of it as he holds.
 "$author(NP) ++'s $kind(KIND) to $addressee(NP) of $date(PNAME)"
-( o $kind(KIND) { @o author $author(NP) } { @o addressee $addressee(NP) } { @o write-date $date(PNAME) } )
+(o $kind(KIND) {@o author $author(NP)} {@o addressee $addressee(NP)} {@o write-date $date(PNAME)})
 :: realize-only
 .
 "$author(NP) ++'s $kind(KIND) to $addressee(NP)"
-( o $kind(KIND) { @o author $author(NP) } { @o addressee $addressee(NP) } )
+(o $kind(KIND) {@o author $author(NP)} {@o addressee $addressee(NP)})
 :: realize-only
 .
 "$author(NP) ++'s $kind(KIND) of $date(PNAME)"
-( o $kind(KIND) { @o author $author(NP) } { @o write-date $date(PNAME) } )
+(o $kind(KIND) {@o author $author(NP)} {@o write-date $date(PNAME)})
 :: realize-only
 .
 "the $kind(KIND) to $addressee(NP) of $date(PNAME)"
-( o $kind(KIND) { @o addressee $addressee(NP) } { @o write-date $date(PNAME) } )
+(o $kind(KIND) {@o addressee $addressee(NP)} {@o write-date $date(PNAME)})
 :: realize-only
 .
 "$author(NP) ++'s $kind(KIND)"
-( o $kind(KIND) { @o author $author(NP) } )
+(o $kind(KIND) {@o author $author(NP)})
 :: realize-only
 .
 "the $kind(KIND) to $addressee(NP)"
-( o $kind(KIND) { @o addressee $addressee(NP) } )
+(o $kind(KIND) {@o addressee $addressee(NP)})
 :: realize-only
 .
 
@@ -157,19 +157,19 @@ _
 ; submit is episodic (/past). The reader resolves it against his own submitted
 ; application (@you -> the reader).
 "the application you submitted for the $job(NP) position at $org(NP)"
-( o [k application ] { ?_you submit /past @o } { @o job $job(NP) } { @o org $org(NP) } )
+(o [k application] {?_you submit /past @o} {@o job $job(NP)} {@o org $org(NP)})
 .
 
 ; A post, identified by the org that keeps it and the org's own id for the seat - the codec
 ; describes a nameless job by its anchors (org, job-id).
 "the $kind(KIND) position at $org(NP)"
-( o $kind(KIND) { @o org $org(NP) } { @o job-id ? } )
+(o $kind(KIND) {@o org $org(NP)} {@o job-id ?})
 .
 
 ; An occasion, identified by its host and its date - "Sam's dinner party". The kind hole is the
 ; occasion kinds alone, so "Sam's mother" stays a relation.
 "$host(PNAME) ++'s $kind(OCCASION_KIND)"
-( o $kind(OCCASION_KIND) { @o host $host(PNAME) } { @o held-on ? } )
+(o $kind(OCCASION_KIND) {@o host $host(PNAME)} {@o held-on ?})
 .
 
 ; A talk, identified by who took part and where it was held - "the talk with Carol and Mary at
@@ -177,11 +177,11 @@ _
 ; occasion it was part of, that stands for the venue: "the talk with Carol and Mary at Sam's
 ; party". Both are heard as a venue, so the occasion form is said only.
 "the talk with $who(NP) at $where(NP)"
-( o [k talk ] { @o participant $who(NP) } { @o venue $where(NP) } )
+(o [k talk] {@o participant $who(NP)} {@o venue $where(NP)})
 .
 
 "the talk with $who(NP) at $occasion(NP)"
-( o [k talk ] { @o participant $who(NP) } { @o occasion $occasion(NP) } )
+(o [k talk] {@o participant $who(NP)} {@o occasion $occasion(NP)})
 :: realize-only
 .
 
@@ -240,37 +240,37 @@ _
 :Q_NAMED_NP
 
 "$pname(PNAME)"
-( o /known $pname(PNAME) )
+(o /known $pname(PNAME))
 .
 
 "the late $pname(PNAME)"
-( o /known [k human ] { @o /past name $pname(PNAME) } )
+(o /known [k human] {@o /past name $pname(PNAME)})
 .
 
 :Q_REL_NP
 
 "my $rel(REL)"
-( o /known { ?_I /ever $rel(REL) @o } )
+(o /known {?_I /ever $rel(REL) @o})
 .
 
 "your $rel(REL)"
-( o /known { ?_you /ever $rel(REL) @o } )
+(o /known {?_you /ever $rel(REL) @o})
 .
 
 "$pname(PNAME) ++'s $rel(REL)"
-( o /known { $pname(PNAME) /ever $rel(REL) @o } )
+(o /known {$pname(PNAME) /ever $rel(REL) @o})
 .
 
 "my #home-noun"
-( o /known <what-home ?_I [/ever]> )
+(o /known <what-home ?_I [/ever]>)
 .
 
 "your #home-noun"
-( o /known <what-home ?_you [/ever]> )
+(o /known <what-home ?_you [/ever]>)
 .
 
 "$pname(PNAME) ++'s #home-noun"
-( o /known <what-home $pname(PNAME) [/ever]> )
+(o /known <what-home $pname(PNAME) [/ever]>)
 .
 
 :Q_REG_NP = Q_NAMED_NP|Q_REL_NP
@@ -314,42 +314,42 @@ $person(Q_NP)
 :ADDRESS
 
 "the $room(KIND) at $name(PNAME)"
-[address place-name $name(PNAME) room $room(KIND) ]
+[address place-name $name(PNAME) room $room(KIND)]
 :: realize-only
 .
 
 "$name(PNAME)"
-[address place-name $name(PNAME) room _ ]
+[address place-name $name(PNAME) room _]
 :: realize-only
 .
 
 "the $room(KIND) at $number(PNAME) $street(PNAME) ++, apartment $unit(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) apartment $unit(PNAME) room $room(KIND) ]
+[address place-name _ number $number(PNAME) street $street(PNAME) apartment $unit(PNAME) room $room(KIND)]
 :: realize-only
 .
 
 "the $room(KIND) at $number(PNAME) $street(PNAME) ++, floor $floor(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) floor $floor(PNAME) room $room(KIND) ]
+[address place-name _ number $number(PNAME) street $street(PNAME) floor $floor(PNAME) room $room(KIND)]
 :: realize-only
 .
 
 "the $room(KIND) at $number(PNAME) $street(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) apartment _ floor _ room $room(KIND) ]
+[address place-name _ number $number(PNAME) street $street(PNAME) apartment _ floor _ room $room(KIND)]
 :: realize-only
 .
 
 "$number(PNAME) $street(PNAME) ++, apartment $unit(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) apartment $unit(PNAME) room _ ]
+[address place-name _ number $number(PNAME) street $street(PNAME) apartment $unit(PNAME) room _]
 :: realize-only
 .
 
 "$number(PNAME) $street(PNAME) ++, floor $floor(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) floor $floor(PNAME) room _ ]
+[address place-name _ number $number(PNAME) street $street(PNAME) floor $floor(PNAME) room _]
 :: realize-only
 .
 
 "$number(PNAME) $street(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) apartment _ floor _ room _ ]
+[address place-name _ number $number(PNAME) street $street(PNAME) apartment _ floor _ room _]
 :: realize-only
 .
 
@@ -357,11 +357,11 @@ $person(Q_NP)
 :AT_PLACE
 
 "in $where(ADDRESS)"
-[address $where(ADDRESS) room $room(KIND) ]
+[address $where(ADDRESS) room $room(KIND)]
 :: realize-only
 .
 
 "at $where(ADDRESS)"
-[address $where(ADDRESS) room _ ]
+[address $where(ADDRESS) room _]
 :: realize-only
 .

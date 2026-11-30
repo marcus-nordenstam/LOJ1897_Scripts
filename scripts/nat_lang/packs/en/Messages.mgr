@@ -5,75 +5,75 @@
 ; to a plainer template's hole would otherwise be said bare. His own home is "at home", said only
 ; when its func holds in his mind.
 "at home ++, in the $room(KIND)"
-( msg [] [address $place room $room(KIND) ] )
+(msg [] [address $place room $room(KIND)])
 :: realize-only when:self-home-room
 .
 
 "at home"
-( msg [] [address $place room _ ] )
+(msg [] [address $place room _])
 :: realize-only when:self-home
 .
 
 "in $where(ADDRESS)"
-( msg [] [address $where(ADDRESS) room $room(KIND) ] )
+(msg [] [address $where(ADDRESS) room $room(KIND)])
 :: realize-only
 .
 
 "at $where(ADDRESS)"
-( msg [] [address $where(ADDRESS) room _ ] )
+(msg [] [address $where(ADDRESS) room _])
 :: realize-only
 .
 
 ; A post said on its own, an answer to what he does: his trade and where - "a clerk at Meridian Bank".
 "a $kind(KIND) at $org(NP)"
-( msg [] ( o $kind(KIND|/isa|job) { @o org $org(NP) } { @o job-id ? } ) )
+(msg [] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
 
 ; A time reckoned from the meal before it, when he no longer knows the clock exactly: the meal, and the
 ; clock it puts the time at.
 "well ++, it was after my $meal(KIND) ++, so maybe $t(NP) ++?"
-( msg [] $t(NP) { ?_I /past eat $meal(KIND) ? } )
+(msg [] $t(NP) {?_I /past eat $meal(KIND) ?})
 :: realize-only
 .
 
 "it was after my $meal(KIND) ++, so it must have been around $t(NP)"
-( msg [] $t(NP) { ?_I /past eat $meal(KIND) ? } )
+(msg [] $t(NP) {?_I /past eat $meal(KIND) ?})
 :: realize-only terse curt
 .
 
 "let me think ++ - I had had my $meal(KIND) ++, so it would have been around $t(NP) ++, I suppose"
-( msg [] $t(NP) { ?_I /past eat $meal(KIND) ? } )
+(msg [] $t(NP) {?_I /past eat $meal(KIND) ?})
 :: realize-only elaborated flowery
 .
 
 ; A beat that says what a man said: its clock first, the line after it - "At about noon, she said: ..";
 ; a clock told only as a part of the day is said bare - "In the evening, she said: ..".
 "at $t(NP) ++, $sub_np(NP) said ++: $msg(MSG)"
-( msg [] $t(NP) { $sub_np(NP) /past SAY $msg(MSG) ? } )
+(msg [] $t(NP) {$sub_np(NP) /past SAY $msg(MSG) ?})
 :: realize-only when:said-beat-on-dial
 .
 
 "$t(NP) ++, $sub_np(NP) said ++: $msg(MSG)"
-( msg [] $t(NP) { $sub_np(NP) /past SAY $msg(MSG) ? } )
+(msg [] $t(NP) {$sub_np(NP) /past SAY $msg(MSG) ?})
 :: realize-only
 .
 
 ; A beat of what happened, said with the clock it began at: "Mary Le Feuvre drank claret at about ten
 ; to nine at night", "at noon"; a clock told only as a part of the day bare - "in the evening".
 "$st(ST) at $t(NP)"
-( msg [] $t(NP) $st(ST) )
+(msg [] $t(NP) $st(ST))
 :: realize-only when:beat-on-dial
 .
 
 "$st(ST) $t(NP)"
-( msg [] $t(NP) $st(ST) )
+(msg [] $t(NP) $st(ST))
 :: realize-only
 .
 
 ; When a thing began that he never saw begin: that he does not know, and the clock he surely saw it at.
 "I don't know ++, but $who(NP) had it on at $t(NP)"
-( msg [] @unknown $t(NP) { $who(NP) wear ? ? } )
+(msg [] @unknown $t(NP) {$who(NP) wear ? ?})
 :: realize-only
 .
 
@@ -86,11 +86,11 @@ $form(FORM)
 ; Bare kind of thing (e.g. "a beer"); a category ("middle class") is said bare, as a noun phrase.
 
 "$kind(INDEF_KIND|/isa|physical-object)"
-( msg [] $kind(INDEF_KIND|/isa|physical-object) )
+(msg [] $kind(INDEF_KIND|/isa|physical-object))
 .
 
 "$things(THING_PLUR)"
-( msg [] $things(THING_PLUR) )
+(msg [] $things(THING_PLUR))
 :: realize-only
 .
 
@@ -99,65 +99,65 @@ $form(FORM)
 ; Not knowing is a whole message, (msg [] @unknown), never a sentence of one: a bare @unknown is no
 ; pattern, so the player could not say it.
 "I don't know"
-( msg [] @unknown )
+(msg [] @unknown)
 .
 
 "I'm not sure"
-( msg [] @unknown% )
+(msg [] @unknown%)
 .
 
 " i cannot say "
-( msg [] @unknown )
+(msg [] @unknown)
 :: parse-only
 .
 " i have no way of knowing "
-( msg [] @unknown )
+(msg [] @unknown)
 :: parse-only
 .
 " i couldn't tell you "
-( msg [] @unknown )
+(msg [] @unknown)
 :: parse-only
 .
 
 "$st(ST)"
-( msg [] $st(ST) )
+(msg [] $st(ST))
 .
 
 ; A line of several sentences, said as one, in the order said - what a man said, told again.
 "$a(ST) ++, and $b(ST)"
-( msg [] $a(ST) $b(ST) )
+(msg [] $a(ST) $b(ST))
 :: realize-only
 .
 
 "$a(ST) ++, $b(ST) ++, and $c(ST)"
-( msg [] $a(ST) $b(ST) $c(ST) )
+(msg [] $a(ST) $b(ST) $c(ST))
 :: realize-only
 .
 
 "$a(ST) ++, $b(ST) ++, $c(ST) ++, and $d(ST)"
-( msg [] $a(ST) $b(ST) $c(ST) $d(ST) )
+(msg [] $a(ST) $b(ST) $c(ST) $d(ST))
 :: realize-only
 .
 
 ; A place said on its own - an answer to where - is where a man is: "at the Red Lion".
 "at $place(PNAME)"
-( msg [] ( o $place(PNAME) $kind(KIND|/isa|building) ) )
+(msg [] (o $place(PNAME) $kind(KIND|/isa|building)))
 :: realize-only
 .
 
 ; A place he and the asker are both in, said on its own: "here in town", "here".
 "here in town"
-( msg [] ( this $place ) )
+(msg [] (this $place))
 :: realize-only when:town-place
 .
 
 "here"
-( msg [] ( this $place ) )
+(msg [] (this $place))
 :: realize-only
 .
 
 "$np(NP)"
-( msg [] $np(NP) )
+(msg [] $np(NP))
 .
 
 ; Plural answer payloads (lists of relatives / friends / etc.).
@@ -166,7 +166,7 @@ $form(FORM)
 ; List::print under kPrintNatLang emits them Oxford-comma-joined. NP_PLUR
 ; consumes that form; this rule wraps it as a (msg ...) payload.
 "$np_plur(NP_PLUR)"
-( msg [] $np_plur(NP_PLUR) )
+(msg [] $np_plur(NP_PLUR))
 .
 
 :CONTEXT
@@ -174,19 +174,19 @@ $form(FORM)
 ; What frames a question, said before it as a sentence of its own: the line the one asked said
 ; earlier, in another talk, that the question is about.
 "you told me that $fact(ST) ++."
-[ quote @you ( msg [] $fact(ST) ) ]
+[quote @you (msg [] $fact(ST))]
 :: realize-only
 .
 
 ; A reply given out of the order the lines were said in: the question it replies to, in the words
 ; it was asked in.
 "you asked ++, $asked(QSP) ++?"
-[ asked @you ( qs [] $asked(QSP) ) ]
+[asked @you (qs [] $asked(QSP))]
 :: realize-only their-words
 .
 
 ; A man reported in a document: the document the question is about.
 "I have read $doc(NP) ++."
-[ doc $doc(NP) ]
+[doc $doc(NP)]
 :: realize-only
 .

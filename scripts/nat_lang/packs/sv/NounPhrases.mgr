@@ -17,7 +17,7 @@
 
 ; A named object such as "Anna Andersson"
 "$pname(PNAME)"
-( o $pname(PNAME) )
+(o $pname(PNAME))
 .
 
 ; "the late Anna Andersson" - utterable_msg emits this form for a referent
@@ -29,25 +29,25 @@
 ; masculine and feminine subjects (gender-inflected variants are a Phase 7.1
 ; morphology follow-up - see dialogue_nlg_phase7_design.md section 7.5).
 "framlidne $pname(PNAME)"
-( o { @o /past name $pname(PNAME) } )
+(o {@o /past name $pname(PNAME)})
 .
 
 ; An un-named object known only by its kind
 "en $kind(KIND)"
-( o $kind(KIND) )
+(o $kind(KIND))
 .
 "ett $kind(KIND)"
-( o $kind(KIND) )
+(o $kind(KIND))
 .
 
 ; "min mor" / "min far" / etc - first-person possessive
 "min $rel(REL)"
-( o { ?_I /pres $rel(REL) @o } )
+(o {?_I /pres $rel(REL) @o})
 .
 
 ; "din mor" / "din far" / etc - second-person possessive
 "din $rel(REL)"
-( o { ?_you /pres $rel(REL) @o } )
+(o {?_you /pres $rel(REL) @o})
 .
 
 ; "Annas mor" - genitive name + relation. Swedish genitive is the
@@ -56,7 +56,7 @@
 ; tokenizer splits "Annas" into "Anna" + "s" only if a space precedes;
 ; v1 expects authored input as "Annas mor" written exactly.
 "$pname(PNAME) ++s $rel(REL)"
-( o { $pname(PNAME) /pres $rel(REL) @o } )
+(o {$pname(PNAME) /pres $rel(REL) @o})
 .
 
 
@@ -80,24 +80,24 @@
 :Q_REG_NP
 
 "$pname(PNAME)"
-( o /known $pname(PNAME) )
+(o /known $pname(PNAME))
 .
 
 ; "the late Anna Andersson" - question-context dead-name form.
 "framlidne $pname(PNAME)"
-( o /known { @o /past name $pname(PNAME) } )
+(o /known {@o /past name $pname(PNAME)})
 .
 
 "min $rel(REL)"
-( o /known { ?_I /ever $rel(REL) @o } )
+(o /known {?_I /ever $rel(REL) @o})
 .
 
 "din $rel(REL)"
-( o /known { ?_you /ever $rel(REL) @o } )
+(o /known {?_you /ever $rel(REL) @o})
 .
 
 "$pname(PNAME) ++s $rel(REL)"
-( o /known { $pname(PNAME) /ever $rel(REL) @o } )
+(o /known {$pname(PNAME) /ever $rel(REL) @o})
 .
 
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
