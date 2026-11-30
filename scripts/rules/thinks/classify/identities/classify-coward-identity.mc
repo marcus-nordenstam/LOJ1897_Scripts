@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; coward identity (classifier). Toggles {@self identity [k coward-role]} via
+; coward identity (classifier). Toggles {@self role [k coward-role]} via
 ; mint-band: a single band at 0.5 IS a toggle (>= 0.5 begins, < 0.5 ends), and the
 ; held-scan matches only coward-role, so the other identities classify_identities
 ; mints (parent / worker / christian / gentleman / ...) are untouched.
@@ -26,7 +26,7 @@
               {@self repute ?}
 
     (effects
-      (mint-band {@self identity}
+      (mint-band {@self role}
         (clamp (+ (* (< ?assertiveness (coward-assert-max))
                      (> ?withdrawal    (coward-withdraw-min)))
                   (* (> ?inhibition (coward-inhibition-min))

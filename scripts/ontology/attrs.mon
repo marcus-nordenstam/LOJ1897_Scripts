@@ -301,7 +301,7 @@
 (.attr snow (.type kind strength-measurement) (.default none) (.per obs) (.auto-percept) (.belief-timeout 1 h))
 (.attr fog (.type kind strength-measurement) (.default none) (.per obs) (.auto-percept) (.belief-timeout 1 h))
 (.attr wind (.type kind strength-measurement) (.default none) (.per obs) (.auto-percept) (.belief-timeout 1 h))
-(.attr sky (.type kind sky-condition) (.default clear) (.per obs) (.auto-percept) (.belief-timeout 1 h))
+(.attr sky (.default clear) (.per obs) (.auto-percept) (.belief-timeout 1 h))
 
 ; Premises open/closed STATUS (no-telepathy teardown). A perceivable PHYSICAL fact the
 ; owner's closure act sets on the BUILDING via (shutter-building ?wp) (closure_macros.mc),

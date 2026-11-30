@@ -5,6 +5,6 @@
   (belief {@self sadism ?sadism}
               {@self class-situation ?}
     (effects
-      (mint-band {@self identity}
+      (mint-band {@self role}
         (>= ?sadism (identity-sadist-min))
         [k sadist-role] 0.5))))

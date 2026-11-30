@@ -47,7 +47,7 @@
   (record spouse       0.7 _)
   (record lover        0.5 _)
   (record friend       0.3 _)
-  (record identity     1.0 _)
+  (record role         1.0 _)
   (record value        0.8 _)
   (record admire       0.4 _)
   (record revere       0.4 _)

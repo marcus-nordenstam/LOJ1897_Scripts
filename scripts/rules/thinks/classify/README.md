@@ -25,7 +25,7 @@ affair exposure) are minted by their triggering rule, not a classifier here.
 
 ## piety/
 
-Observed piety, banded to the piety-band kinds from recency-weighted worship
+Observed piety, banded to the piety kinds from recency-weighted worship
 evidence: a monthly churchgoer saturates devout, a quarterly attender reads
 observant, a 2-year lapse decays through observant to secular. @self bands its OWN
 worship (his piety as the town sees it), a tracked other is banded from the worship
@@ -41,10 +41,10 @@ a mood recompute daily; the rest fold slow inputs and recompute monthly.
 
 ## identities/
 
-Role identities. Each toggles ONE `{@self identity [k role <X>]}` via mint-band at
+Role identities. Each toggles ONE `{@self role [k role <X>]}` via mint-band at
 0.5 - a single band IS a toggle (>= 0.5 begins, < 0.5 ends) and the held-scan
 matches only the declared kind, so the identities never disturb one another
-(identity is NON-@excl: an NPC holds several at once). Ported from the C++
+(role is NON-@excl: an NPC holds several at once). Ported from the C++
 classify_identities fold.
 
 All but coward gate on `{@self class-situation ?}` - present on every NPC, so each

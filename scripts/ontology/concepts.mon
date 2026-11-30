@@ -4,9 +4,9 @@
   (.. nothing something someone)
 
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
-  ; sky carries a sky-condition.
+  ; the sky is a quality, its own value kind.
   (weather
-    (.. rain snow fog wind sky thunder temperature))
+    (.. rain snow fog wind thunder temperature))
 
   (phrase
     (.. yes no))
@@ -344,48 +344,6 @@
   (narrative
     (.. they-deserved-it i-had-no-choice it-was-necessary everyone-does-this i-was-protecting-kin they-are-subhuman the-law-is-unjust self-defense))
 
-  ; Role-identities an NPC self-identifies as. Held as {@self identity
-  ; <role>} self-beliefs; derived by the identity classifiers from
-  ; substrate state (kids -> parent, spouse -> spouse, job -> worker,
-  ; church member -> christian, class + gender -> gentleman / lady, job
-  ; kind -> merchant / servant / soldier / steward, Dark Tetrad attr ->
-  ; machiavellian / sadist, low assertiveness composite -> coward);
-  ; future PRs add explicit identity-adoption events. Read by the
-  ; deliberate synthesizer to anchor floor branches (more identities ->
-  ; more anchored -> more likely to forgive / do_nothing); by
-  ; categorize() to shift thresholds when an anchor's parties overlap
-  ; the appraiser's identity-relevant relations (a parent identity makes
-  ; child-related construals more salient); by the justify pick to bias
-  ; which narrative an actor reaches for (a parent reaches for
-  ; i-was-protecting-kin, a christian-priest for it-was-necessary); and
-  ; by perpetration.hsc method rows' :id-dampens / :id-boosts to bias
-  ; method selection (a gentleman dampens public_confront, a sadist
-  ; boosts cook_alive).
-  ; Non-@excl - an NPC's composite identity IS the held set.
-  ; Atom names are `<X>_role` to avoid colliding with existing kinds of
-  ; the same bare name (parent / spouse are relationship bonds;
-  ; merchant / steward are job kinds; etc.). The `_role` suffix reads
-  ; naturally when minted: `{@self identity parent-role}` = "I identify
-  ; as a parent."
-  (role
-    (.. parent-role spouse-role worker-role christian-role gentleman-role lady-role merchant-role servant-role
-              soldier-role steward-role)
-    ; Dark Tetrad and trait-composite identities.
-    ; machiavellian / sadist read the homonymous Dark Tetrad attr
-    ; against a tunable threshold in situations.hsc; coward fires on
-    ; EITHER (low assertiveness AND high withdrawal) OR (high
-    ; inhibition AND not-respectable).
-    (.. machiavellian-role sadist-role coward-role)
-    ; Skill-driven trade / talent identities (PR-skill-life S8). Derived by
-    ; classify_identities from a held {@self skill-level <domain>} at >=
-    ; competent: physician <- medicine, lawyer <- law, scholar <- any other
-    ; academic-field, soldier (soldier-role above) <- martial, musician <-
-    ; music, artist <- other performance-art (theatre / literature),
-    ; sportsman <- athletics. The competence (not the job title) confers the
-    ; identity, so a trained-in-medicine apothecary still identifies as a
-    ; physician. Composite (non-@excl): a polymath holds several.
-    (.. physician-role lawyer-role scholar-role musician-role artist-role sportsman-role))
-
   ; Interests are now `{@self interest <domain>}` beliefs (the casual-pull
   ; band of the unified `domain` taxonomy above); `interest` is an explicit
   ; verb-state in states.mon. The former standalone `interest` topic enum was
@@ -631,19 +589,6 @@
   ; per-observer, sharpening with evidence.
   (conduct-level
     (.. lax fair good))
-  ; piety-band - observed piety: how often the observer knows the subject to worship
-  ; (thinks/classify/piety/). A regular churchgoer reads devout, a lapsed one slides through
-  ; observant to secular.
-  (piety-band
-    (.. devout observant secular))
-  ; impression - perceived-CHARACTER kinds abduced from witnessed episodes
-  ; (abduction v2). The (impression <attr> [k impression <leaf>] <weight>)
-  ; rows in definitions/signals.mc map an emitting event's trait-attr gate
-  ; terms to these leaves; a witness then mints {actor seems <leaf>} at the
-  ; authored weight. Targets of the `seems` relation (states.mon), never
-  ; minted as a band; NOT @excl there - the leaves are independent.
-  (impression
-    (.. hot-tempered callous cruel selfish))
   (class-situation
     (.. upper middle lower))
   (social-trajectory
@@ -819,8 +764,6 @@
       (compliment (.msg-class flirtation))
       (return-compliment)))
 
-  (sky-condition
-    (.. clear overcast cloudy))
 
   ; The parts of the day: the rows of tables/day-parts.mc.
   (part-of-day
@@ -921,7 +864,63 @@
     ; How a man moves, each manner named for its cause: limping is a lame leg (born so, or
     ; later a leg injury), shuffling age, drunken-stagger drink.
     (gait
-      (.. steady limping shuffling drunken-stagger)))
+      (.. steady limping shuffling drunken-stagger))
+    ; piety - observed piety: how often the observer knows the subject to worship
+    ; (thinks/classify/piety/). A regular churchgoer reads devout, a lapsed one slides through
+    ; observant to secular.
+    (piety
+      (.. devout observant secular))
+    ; impression - perceived-CHARACTER kinds abduced from witnessed episodes
+    ; (abduction v2). The (impression <attr> [k impression <leaf>] <weight>)
+    ; rows in definitions/signals.mc map an emitting event's trait-attr gate
+    ; terms to these leaves; a witness then mints {actor impression <leaf>} at the
+    ; authored weight. Targets of the `impression` relation (states.mon), never
+    ; minted as a band; NOT @excl there - the leaves are independent.
+    (impression
+      (.. hot-tempered callous cruel selfish))
+    (sky
+      (.. clear overcast cloudy))
+    ; Role-identities an NPC self-identifies as. Held as {@self role
+    ; <role>} self-beliefs; derived by the identity classifiers from
+    ; substrate state (kids -> parent, spouse -> spouse, job -> worker,
+    ; church member -> christian, class + gender -> gentleman / lady, job
+    ; kind -> merchant / servant / soldier / steward, Dark Tetrad attr ->
+    ; machiavellian / sadist, low assertiveness composite -> coward);
+    ; future PRs add explicit identity-adoption events. Read by the
+    ; deliberate synthesizer to anchor floor branches (more identities ->
+    ; more anchored -> more likely to forgive / do_nothing); by
+    ; categorize() to shift thresholds when an anchor's parties overlap
+    ; the appraiser's identity-relevant relations (a parent identity makes
+    ; child-related construals more salient); by the justify pick to bias
+    ; which narrative an actor reaches for (a parent reaches for
+    ; i-was-protecting-kin, a christian-priest for it-was-necessary); and
+    ; by perpetration.hsc method rows' :id-dampens / :id-boosts to bias
+    ; method selection (a gentleman dampens public_confront, a sadist
+    ; boosts cook_alive).
+    ; Non-@excl - an NPC's composite identity IS the held set.
+    ; Atom names are `<X>_role` to avoid colliding with existing kinds of
+    ; the same bare name (parent / spouse are relationship bonds;
+    ; merchant / steward are job kinds; etc.). The `_role` suffix reads
+    ; naturally when minted: `{@self role parent-role}` = "I identify
+    ; as a parent."
+    (role
+      (.. parent-role spouse-role worker-role christian-role gentleman-role lady-role merchant-role servant-role
+                soldier-role steward-role)
+      ; Dark Tetrad and trait-composite identities.
+      ; machiavellian / sadist read the homonymous Dark Tetrad attr
+      ; against a tunable threshold in situations.hsc; coward fires on
+      ; EITHER (low assertiveness AND high withdrawal) OR (high
+      ; inhibition AND not-respectable).
+      (.. machiavellian-role sadist-role coward-role)
+      ; Skill-driven trade / talent identities (PR-skill-life S8). Derived by
+      ; classify_identities from a held {@self skill-level <domain>} at >=
+      ; competent: physician <- medicine, lawyer <- law, scholar <- any other
+      ; academic-field, soldier (soldier-role above) <- martial, musician <-
+      ; music, artist <- other performance-art (theatre / literature),
+      ; sportsman <- athletics. The competence (not the job title) confers the
+      ; identity, so a trained-in-medicine apothecary still identifies as a
+      ; physician. Composite (non-@excl): a polymath holds several.
+      (.. physician-role lawyer-role scholar-role musician-role artist-role sportsman-role)))
 
   ; Handwriting: the SCHOOL a hand was taught in is what a reader names on sight; the
   ; leaf is one person's own hand, dealt so that no two living people share one.
@@ -1153,4 +1152,4 @@
 
   ; States describing an activity-object.
   (activity-state
-    (.. participant todo)))
+    (.. participant)))
