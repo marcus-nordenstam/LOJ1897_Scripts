@@ -53,9 +53,6 @@
 
 ; ---- the meal desires (propose {@self eat [k <meal>] <place>}) -------------
 
-; A hungry man wants his meal as a need, a famished one as a crisis.
-(define-macro meal-utility-band () (flip (any {@self satiety [k famished]}) crisis need))
-
 ; The hours since a meal of a kind within which he does not have another.
 (define-macro ate-lately-hours () 3)
 

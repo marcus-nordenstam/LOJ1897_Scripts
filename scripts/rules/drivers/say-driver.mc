@@ -1,16 +1,20 @@
 ; ----------------------------------------------------------------------------
 ; Saying a line, pursued. An intent to say ?msg to ?audience ({@self intent {@self SAY ?msg
 ; ?audience}}) is held by whatever wants the line said - a task maintains it while it wants it, or
-; begins it to have it said whatever comes after - and this is the one rule that proposes SAY. What must
-; hold before the line is said is PREPARATION, and each rung gets one of them:
+; begins it to have it said whatever comes after - and this is the one rule that proposes SAY, and the
+; one that proposes a hail. What must hold before the line is said is PREPARATION, and each rung gets
+; one of them:
 ;   the line has a talk to be said in (line-has-talk): NOBODY SAYS A LINE TO A MAN OR A TALK HE IS
 ;     NOT IN A TALK WITH, save the hail's own lines - its opening, the response to it, the refusal of
-;     it - which are how a talk starts. A man he is not talking with is hailed first - the hail's own
-;     preconditions take him out of any talk he is in and walk him up to the man - the hail standing
-;     until the two are talking. A man whose hail of him stands unanswered he takes up instead, so the
-;     take-up serves the line: turned down, he waits for the man to hail him back while the turn-down
-;     holds him off (turned-down-by) and, the hail back taken up, for the man to join him; he gives
-;     the line up after, as he does a hail that failed otherwise;
+;     it - which are how a talk starts. A man he is not talking with he walks up to until the man
+;     would hear him (near-enough), finding him first when he does not know where he is (go-to's
+;     placed), and hails him there - the hail's own precondition takes him out of any talk he is in -
+;     the hail standing until the two are talking. A hail that fails is made again once what admitted
+;     it has changed - the man moved off and is walked up to again, or the hail he could not answer is
+;     over - so a man who was not where he was thought to be is sought; one who cannot be found is not
+;     told. A man whose hail of him stands unanswered he takes up instead, so the take-up serves the
+;     line: turned down, he waits for the man to hail him back while the turn-down holds him off
+;     (turned-down-by) and, the hail back taken up, for the man to join him;
 ;   whoever it is said to would hear it (msg-in-earshot): out of earshot the line waits, and within a
 ;     talk his presence brings him back by its venue (tasks/maintain-talk-presence-task.mc);
 ;   one verbal act at a time: while a hail of his runs he says only its own lines (one-verbal-act);
@@ -38,14 +42,8 @@
 (driver {@self intent {@self SAY ?msg ?audience}}:?intent
   (preemptive-or
     (try
-      (belief {@self hail ?audience /fail /caused_by ?intent}
-        (when (and (not (in-same-talk @self ?audience))
-                   (not (turned-down-by ?audience))
-                   (not (in-talk @self (hail-talk ?audience @self)))))
+      (belief {@self go-to ?audience ? /fail /caused_by ?intent}
         (effects (forsake-intent ?intent))))
-    (try
-      (when (poll (unachievable {@self hail ?audience})))
-      (effects (forsake-intent ?intent)))
     (try
       (when (and (is-a ?audience [k talk])
                  (or (not (in-talk @self ?audience)) (not (other-participant-in ?audience)))))
@@ -74,8 +72,17 @@
             (not (participant-with ?audience))
             (not (hail-own-intent ?intent))
             (not (hailed-by ?audience))
+            (poll (not (near-enough [k talk-distance] ?audience)))
+            (poll (open-to-hail ?audience)))
+      (effects (maintain-proposal {@self go-to ?audience [k talk-distance]} /preparatory)))
+    (try
+      (when (is-a ?audience [k human])
+            (not (participant-with ?audience))
+            (not (hail-own-intent ?intent))
+            (not (hailed-by ?audience))
+            (poll (near-enough [k talk-distance] ?audience))
             (poll (free-to-hail ?audience)))
-      (effects (maintain-proposal {@self hail ?audience} /preparatory)))
+      (effects (maintain-proposal {@self hail ?audience} /preparatory /quit-trying-on-fail)))
     (try
       (when (and (is-a ?audience [k human])
                  (not (participant-with ?audience))

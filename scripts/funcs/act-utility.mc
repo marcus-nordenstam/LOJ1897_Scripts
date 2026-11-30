@@ -20,7 +20,8 @@
 ; act-cost (define-func /act-cost) - what doing an act costs @self, whatever proposed it: the engine
 ; asks it of every act he proposes, a sub-act too, and takes it off the value the act rides, dropping
 ; it as above. HOW SOON AFTER HE LEFT (act-awkwardness): hailing a man who has just taken leave of him
-; is awkward, the more so the sooner.
+; is awkward, the more so the sooner. HOW FAR (act-walk-cost): a walk costs him by its length, as far
+; as he knows where it ends, so the further it goes the more it must be worth to him.
 ; ----------------------------------------------------------------------------
 
 ; What a full measure of warmth (or dislike), and of dread, is worth to an act.
@@ -34,11 +35,24 @@
 (define-macro pain-act-utility ()         200.0)
 (define-macro mood-repair-utility ()      100.0)
 
+; What each metre of a walk costs him.
+(define-macro walk-cost-per-metre () 0.5)
+
 (define-func /act-utility act-utility (?act)
   (+ (act-kind-utility ?act) (act-involves-utility ?act)))
 
 (define-func /act-cost act-cost (?act)
-  (act-awkwardness ?act))
+  (+ (act-awkwardness ?act) (act-walk-cost ?act)))
+
+; (act-walk-cost ?act) - a go-to costs what walking from where @self stands to where it ends does,
+; nothing where he does not know where that is.
+(define-func act-walk-cost (?act)
+  (cond (case (eq ?act.label go-to) (walk-cost ?act.target))
+        (else 0.0)))
+
+(define-func walk-cost (?dest)
+  (bind (tolerate (distance @self ?dest)) ?metres)
+  (flip (unknown ?metres) 0.0 (* (walk-cost-per-metre) ?metres)))
 
 ; (act-awkwardness ?act) - hailing a man he is not talking with, who has just taken leave of him and
 ; is not hailing him, costs what hailing him again so soon does (rehail-awkwardness, funcs/talk.mc).
@@ -55,7 +69,7 @@
 
 (define-func act-kind-utility (?act)
   (* (kind-band-utility) (strain-bands)): ?strain
-  (+ (cond (case (construed-as ?act [k social-act]) (social-act-utility)) (else 0.0))
+  (+ (cond (case (or (construed-as ?act [k social-act]) (talk-approach ?act)) (social-act-utility)) (else 0.0))
      (cond (case (construed-as ?act [k toil-act]) (toil-act-utility)) (else 0.0))
      (cond (case (construed-as ?act [k rest-act]) ?strain) (else 0.0))
      (cond (case (construed-as ?act [k play-act]) (play-act-utility)) (else 0.0))
@@ -63,6 +77,11 @@
      (cond (case (construed-as ?act [k exertion-act]) (- 0.0 ?strain)) (else 0.0))
      (cond (case (construed-as ?act [k pain-act]) (- 0.0 (pain-act-utility))) (else 0.0))
      (cond (case (and (enjoyed-act ?act) (distressed)) (mood-repair-utility)) (else 0.0))))
+
+; (talk-approach ?act) - ?act is a walk up to a man to talk with him: as social as the talk it is for, so
+; it never outbids the hail it prepares.
+(define-func talk-approach (?act)
+  (and (eq ?act.label go-to) (eq ?act.auxiliary [k talk-distance])))
 
 ; A trait's pull, -1 at 0 through 1 at 1 (the population mean is 0.5).
 (define-func trait-pull (?trait)

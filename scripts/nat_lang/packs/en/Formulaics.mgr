@@ -28,6 +28,7 @@
 "I must go now because $st(ST)"                                                 ( formulaic [] leave-taking excuse $st(ST) ) .
 "Leave me be"                                                                   ( formulaic [] rebuff ) .
 "It is over between us"                                                        ( formulaic [] breakup ) .
+"You wanted a word with me"                                                     ( formulaic [] wanted-word ) .
 
 ; Letter envelope lines. "Signed, <name>" is the AUTHOR rider, "To <name>" the
 ; ADDRESSEE rider: the composer (compose_nl_msg) lifts a (/rider ..) pattern into the

@@ -53,9 +53,3 @@
 ; waits until his part has ended, by its closing (tasks/maintain-talk-presence-task.mc).
 (precondition out-of-talk ()
   (condition (poll (unsubstantial (what-talk @self)))))
-
-; ?partner would hear him speak: he walks up to him, to the conversational distance, and the act goes
-; once he is in earshot while the walk runs on.
-(precondition at-talk-proximity (?partner)
-  (condition (poll (near-enough [k talk-distance] ?partner)))
-  (achieve (maintain-proposal {@self go-to ?partner [k talk-distance]})))

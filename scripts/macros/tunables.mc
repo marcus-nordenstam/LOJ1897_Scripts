@@ -241,6 +241,16 @@
 ; How close the player stands to a man, box to box, before he can hail him.
 (define-macro k-hail-reach () 2.0)
 
+; How far a man in a talk stands from whom he talks to, box to box: no nearer than the first, no
+; further than the second (tasks/take-talk-spot-task.mc).
+(define-macro k-talk-spot-near-m () 1.0)
+(define-macro k-talk-spot-far-m () 3.0)
+
+; How long a man who places himself in a talk may talk from where he joined it before he stands in his
+; spot, and how many walks one placing in a talk takes at most (thinks/audit/audit-talk-*.mc).
+(define-macro k-talk-spot-grace-s () 60)
+(define-macro k-talk-spot-max-moves () 4)
+
 ; The kitchen-larder doctrine numbers, in PERSON-DAYS of food (1 prop = 1
 ; person-day; only a home supper consumes, so a 4-head household eats 4 per
 ; sim-day). Target 16 = ~4 sim-days; the low-water refill (a basket of 8) puts

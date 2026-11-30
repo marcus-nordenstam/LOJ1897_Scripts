@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; hail ?partner - @self hails ?partner into a talk, never from inside a talk of his own (out-of-talk: the
-; hail waits until his part has ended, by its closing), and from where ?partner would hear him (at-talk-proximity: he walks up
-; to him, and greets him once in earshot while the walk runs on), while ?partner stays put. It is
+; hail waits until his part has ended, by its closing), from where ?partner would hear him (the say driver,
+; its only proposer, walks him up to him first, drivers/say-driver.mc). It is
 ; the same hail at both levels of detail (funcs/talk.mc). It is made IN a talk, the one its opening
 ; goes into (what-talk-has-line): ?partner's when he is in one, where @self waits for its turn like anyone;
 ; else a new one the opening makes, on whose board neither goes. The opening said
@@ -37,7 +37,7 @@
   (tar @excl [k human] @object)
   (exclusive-group verbal-act)
   (preparatory)
-  (preconditions (out-of-talk) (at-talk-proximity ?partner))
+  (preconditions (out-of-talk))
   (failure-cond (or (hail-turned-down ?partner)
                     (not (hail-stands-for ?partner))))
   (sync hail @self ?partner)

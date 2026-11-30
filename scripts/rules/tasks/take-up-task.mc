@@ -7,8 +7,12 @@
 ; with his part in his own. It is PREPARATION for his part in the talk, proposed by
 ; answer-hail-driver (drivers/answer-hail-driver.mc) beside the refusals, one verbal act with them
 ; and the hail (exclusive-group verbal-act), so a man with something keener going turns the hail
-; down instead (tasks/turn-down-task.mc). Once in it, his part there is what he says and how he
-; leaves (drivers/stay-in-talk-driver.mc).
+; down instead (tasks/turn-down-task.mc). IT TAKES HIS LEGS, though it walks nowhere: joining a talk
+; gives his legs to his part in it, which keeps his place there (tasks/take-talk-spot-task.mc), so a take-up
+; competes with whatever runs on his legs and is outbid by anything keener there - a man on an errand
+; keener than the talk turns the hail down, a refusal taking no legs, and never holds a part his
+; conversation cannot keep. A hail is always answered, one way or the other. Once in it, his part there
+; is what he says and how he leaves (drivers/stay-in-talk-driver.mc).
 ; HOW IT OPENS (opening-transition), in transition from its start: begun, it is finished whatever
 ; his proposer does. He gives the response the opening asks for, then takes ?partner in. ?partner's
 ; hail ended by then leaves nothing to take up, and ?partner's talk full by then has no seat for him:
@@ -19,6 +23,7 @@
   (belief-timeout 15 min)
   (construed-act social-act)
   (exclusive-group verbal-act)
+  (motor legs-motor)
   (category enter-talk (scope (talk-with ?partner)))
   (tar @excl [k human] @object)
   (preparatory)

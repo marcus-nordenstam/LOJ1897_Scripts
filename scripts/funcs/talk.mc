@@ -544,7 +544,6 @@
   (if (unsubstantial (any {?talk participant @self}))
       (then
         (begin-belief {?talk participant @self /caused_by ?act})))
-  (discharge-hails-owed ?talk ?act.target)
   (if (unsubstantial (any {?talk venue ?}))
       (then (begin-belief {?talk venue (spatial @self space)})))
   (bind (occasion-held-here-today) ?occasion)
@@ -554,7 +553,8 @@
 ; AN OBLIGATION OF TALK IS BEGUN AND ENDED BY THE TASK WHOSE ACT DOES IT. A man who turns a hail
 ; down because he is busy - in another talk, or at something keener - owes the man who hailed him a
 ; hail of his own once he is free (drivers/hail-obligation-driver.mc); turned down weary of
-; company, or rebuffed, he owes him nothing; talking with him, by either man's hail, discharges it.
+; company, or rebuffed, he owes him nothing; a line he says to him in a talk they share, by either
+; man's hail, discharges it (reflexes/obligation-hail.mc).
 ; A reply he owes is no obligation of this kind: it lives on the line's record in the talk it was
 ; said in, and goes with that talk (bbk-line, boards/talk.mc).
 
@@ -571,14 +571,6 @@
            (busy-refusal (nth (k-formulaic-key-field) ?msg))
            (none {@self obligation {@self hail ?hailer} ?hailer}))
       (then (begin-belief {@self obligation {@self hail ?hailer} ?hailer /caused_by ?turn-down}))))
-
-; (discharge-hails-owed ?talk ?partner) - @self, taking his part in ?talk, no longer owes a hail to
-; ?partner, whose hail or whose taking up brought him into it, nor to any man who holds his part in it.
-(define-func discharge-hails-owed (?talk ?partner)
-  (for-each ?owed (every {@self obligation {@self hail ?} ?})
-    (bind ?owed.auxiliary ?hailer)
-    (if (or (eq ?hailer ?partner) (in-talk ?hailer ?talk))
-        (then (end-belief ?owed)))))
 
 ; (reply-settled ?speaker ?line) - @self has responded to ?speaker's line ?line: its record no longer
 ; says a reply is owed.
@@ -790,18 +782,20 @@
 ; alone, "Tom who?"; a reported man is asked after himself: which one he is, (which ?fact @self), of
 ; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
 ; none could be.
-; When it is about a man ?who reported to @self in an earlier talk, the question carries the context
-; that tells him which one @self means: the line he said it in, "You told me Tom is ailing. Tom who?",
-; or the document he wrote it in, "In your letter you wrote that Tom is ailing. Tom who?". A line said
-; in the talk they are in now needs no quoting: the talk itself says which one.
 (define-func what-inquiry (?who ?fact)
-  (bind (cond (case (and (is-object ?fact) (substantial (what-name ?fact)) (= (held-namesakes ?fact) 0))
-                    (qs /utterable [] (who-is ?fact @self)))
-              (case (is-object ?fact) (qs /utterable [] (which ?fact @self)))
-              (case (is-object (named-whom ?fact)) (qs /utterable [] (any ?fact).target))
-              (else (qs /utterable [] (any ?fact))))
-        ?qs)
-  (bind (naming-line ?who ?fact) ?line)
+  (cond (case (and (is-object ?fact) (substantial (what-name ?fact)) (= (held-namesakes ?fact) 0))
+              (qs /utterable [] (who-is ?fact @self)))
+        (case (is-object ?fact) (qs /utterable [] (which ?fact @self)))
+        (case (is-object (named-whom ?fact)) (qs /utterable [] (any ?fact).target))
+        (else (qs /utterable [] (any ?fact)))))
+
+; (inquiry-in-context ?who ?qs) - the question ?qs as @self puts it to ?who now: about a man ?who reported
+; to @self in an earlier talk, it carries the context that tells him which one @self means - the line he
+; said it in, "You told me Tom is ailing. Tom who?", or the document he wrote it in, "In your letter you
+; wrote that Tom is ailing. Tom who?". A line said in the talk they are in now needs no quoting: the talk
+; itself says which one.
+(define-func inquiry-in-context (?who ?qs)
+  (bind (naming-line ?who (nth 1 (nth (k-msg-first-content-field) ?qs))) ?line)
   (cond (case (and (is-belief ?line) (not (said-in-our-talk ?line ?who)))
               (set-msg-rider ?qs context quote ?who ?line.target))
         (case (is-object ?line) (set-msg-rider ?qs context doc ?line))
@@ -825,6 +819,14 @@
 (define-func said-in-our-talk (?line ?who)
   (bind (shared-talk ?who) ?talk)
   (and (substantial ?talk) (eq (said-in ?line) ?talk)))
+
+; (asked-in-our-talk ?who ?inquire) - the question of the inquiry ?inquire was put to ?who in the talk he
+; and @self are in now: one put in a talk that is over goes unanswered, and is put again in the next.
+(define-func asked-in-our-talk (?who ?inquire)
+  (bind @false ?asked)
+  (for-each ?SAY (every {@self SAY (qs ?..) ?who /succ /caused_by ?inquire})
+    (if (said-in-our-talk ?SAY ?who) (then (bind @true ?asked) (break))))
+  ?asked)
 
 ; (prompting-line ?who ?qs) - the line ?who said to @self in the talk they are in now that named
 ; what the question ?qs asks about: asking it answers that line, "Tom is ailing" - "Which Tom?". What
@@ -854,17 +856,24 @@
        (not (and (is-object ?fact) (knows /not ?who {?fact !name ?})))
        (none {?who withhold ?fact @self})))
 
-; (nobody-to-ask ?fact) - no man here could tell @self ?fact: none he is with is askable for it and
-; either talking with him or open to his hail. One another man is hailing is still to be asked.
-(define-func nobody-to-ask (?fact)
-  (bind @true ?nobody)
-  (for-each ?who (spatial (spatial @self space) contents [k human])
-    (if (and (neq ?who @self)
-             (spatial ?who co-located @self)
-             (askable ?who ?fact)
-             (or (in-same-talk @self ?who) (open-to-hail ?who)))
-        (then (bind @false ?nobody) (break))))
-  ?nobody)
+; (could-ask ?who ?fact) - @self could ask ?who for ?fact now: a man he has met, wherever he is - one
+; known only by report or imagined can be sought out by nobody - whom he is talking with or may hail,
+; and askable for it.
+(define-func could-ask (?who ?fact)
+  (and (neq ?who @self)
+       (perceived ?who)
+       (or (in-same-talk @self ?who) (open-to-hail ?who))
+       (askable ?who ?fact)))
+
+; (sought-in-vain ?who ?find-out) - @self searched for ?who and failed to find him since he set out to
+; find out by ?find-out.
+(define-func sought-in-vain (?who ?find-out)
+  (bind (start-time ?find-out) ?began)
+  (bind @false ?vain)
+  (for-each ?find-person (every {@self find-person ?who ? /fail /ever})
+    (if (>= (start-time ?find-person) ?began)
+        (then (bind @true ?vain) (break))))
+  ?vain)
 
 ; (wants-to-ask ?participant) - @self wonders about something ?participant could tell him.
 (define-func wants-to-ask (?participant)
@@ -1479,6 +1488,24 @@
   (if (= ?certainty @true)
       (then ?line)
       (else (set-msg-rider ?line certainty ?certainty))))
+
+; (talk-place-off ?talk) - where @self goes to talk with whom he talks to in ?talk (what-focus): @nothing
+; while he stands between (k-talk-spot-near-m) and (k-talk-spot-far-m) of him already, talks to nobody
+; there, or took up the hail that brought him into it - the man hailed stays put and whoever hailed him
+; places himself, so two never walk round each other; the space that man stands in, while @self does not
+; see him standing in the space @self stands in, since finding a spot by him is looking over the floor
+; around him (go-in-sight); else the free standing spot on that floor between the two of him, the
+; nearest @self, and @fail when none is free.
+(define-func talk-place-off (?talk)
+  (bind (what-focus ?talk) ?tpo-focus)
+  (bind (flip (substantial ?tpo-focus) (distance @self ?tpo-focus) 0.0) ?tpo-gap)
+  (cond (case (or (unsubstantial ?tpo-focus)
+                  (and (>= ?tpo-gap (k-talk-spot-near-m)) (<= ?tpo-gap (k-talk-spot-far-m)))
+                  (substantial (caused-by (any {?talk participant @self}) {@self take-up ? /ever})))
+              @nothing)
+        (case (not (go-in-sight ?tpo-focus)) (tolerate (spatial ?tpo-focus space)))
+        (else (find-spot @self [/on_floor_of (spatial ?tpo-focus space)] [/at_or_near @self]
+                         [/around ?tpo-focus] [/min_m (k-talk-spot-near-m)] [/max_m (k-talk-spot-far-m)]))))
 
 ; (what-focus ?talk) - whom @self faces in ?talk: the participant he means to say a line to, else the first
 ; other participant in it.

@@ -21,9 +21,9 @@
   (belief-timeout 15 min)
   (preconditions (knows-thing-in [k outgoing-mail-stack] (any <what-home @self>)))
   (preparatory)
-  ; Ending at home with the letter it penned still in hand: a written one he posts into his out
-  ; stack, and that posting is the invitation done; a blank one he sets down on a writing desk.
-  ; On his way to the post he keeps it.
+  ; Ending at home with the letter it penned still in hand, once he is no longer writing it: a written
+  ; one he posts into his out stack, and that posting is the invitation done; a blank one he sets down
+  ; on a writing desk. On his way to the post he keeps it.
   (closing-transition
     (give-up 30 min)
     (sequence
@@ -31,7 +31,7 @@
         (effects
           (if (and (bb-any ?invite-guest letter) (within-place @self (any <what-home @self>)))
               (then (bind (bb-read ?invite-guest letter) ?ltr)
-                    (if (= (spatial ?ltr held-by) @self)
+                    (if (and (= (spatial ?ltr held-by) @self) (none {@self WRITE ?ltr ?}))
                         (then (if (substantial (attr ?ltr writing))
                                   (then (out-stack-in (any <what-home @self>)): ?out
                                         (if (is-object ?out)

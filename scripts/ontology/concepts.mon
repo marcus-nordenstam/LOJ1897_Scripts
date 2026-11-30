@@ -815,6 +815,8 @@
     (yes-its)
     (yes-this-is)
     (no-dont-know)
+    ; Said by a man who turned another's hail down while busy, once he has sought him out.
+    (wanted-word)
     (flirt-phrase
       (compliment (.msg-class flirtation))
       (return-compliment)))

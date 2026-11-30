@@ -3,8 +3,8 @@
 ; needs the fact it searches, and waits for the reply. Asked about what ?partner just said in their
 ; talk, the question answers that line (prompting-line), as a reply does. It succeeds when ?partner has replied to it
 ; - the fact, or "I don't know", which the hearing adopts as ?partner not knowing it
-; (funcs/speech.mc). Proposed by find-out (tasks/find-out-task.mc), once @self is talking with
-; ?partner.
+; (funcs/speech.mc). A question put in a talk that is over before he replies is put again in the next
+; (asked-in-our-talk), the say driver seeking him out for it. Proposed by find-out (tasks/find-out-task.mc).
 ; ----------------------------------------------------------------------------
 
 (task {@self inquire ?partner ?qs}:?inquire
@@ -19,12 +19,14 @@
         (when (replied ?partner ?SAY))
         (effects (set-outcome ?inquire /succ))))
     (try
-      (when (and (none {@self SAY (qs ?..) ?partner /succ /caused_by ?inquire})
-                 (substantial (prompting-line ?partner ?qs))))
+      (when (poll (not (asked-in-our-talk ?partner ?inquire)))
+            (substantial (prompting-line ?partner ?qs)))
       (effects
         (bind (as-reply-to ?qs (prompting-line ?partner ?qs)) ?question)
         (maintain-intent {@self intent {@self SAY ?question ?partner}})))
     (try
-      (when (and (none {@self SAY (qs ?..) ?partner /succ /caused_by ?inquire})
-                 (unsubstantial (prompting-line ?partner ?qs))))
-      (effects (maintain-intent {@self intent {@self SAY ?qs ?partner}})))))
+      (when (poll (not (asked-in-our-talk ?partner ?inquire)))
+            (unsubstantial (prompting-line ?partner ?qs)))
+      (effects
+        (bind (inquiry-in-context ?partner ?qs) ?question)
+        (maintain-intent {@self intent {@self SAY ?question ?partner}})))))

@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
-; maintain-talk-presence ?talk - @self's BODY in the talk ?talk: he stays where he stands
-; and faces whom he is talking to. It hosts every line said in the talk, so its stance never
+; maintain-talk-presence ?talk - @self's part in the talk ?talk: he keeps his place in it
+; (tasks/take-talk-spot-task.mc) and faces whom he is talking to (LOOK-AT). It hosts every line said in the talk, so its stance never
 ; competes with them, and every act within ?talk - talking with a man in it, or taking one into it
 ; (scope) - while an act within another talk competes with it. Whether he is in the talk is his part
 ; in it, {?talk participant @self}, and nothing reads this task for that
@@ -55,16 +55,10 @@
       (lint-waive cacheable-read-in-when)
       (declare-utility fallback)
       (when (in-talk @self ?talk))
-      (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)})))
+      (effects (maintain-proposal {@self take-talk-spot ?talk})))
     (try
       (lod presented)
       (lint-waive cacheable-read-in-when)
       (bind (what-focus ?talk) ?focus)
       (when (substantial ?focus))
-      (effects (maintain-proposal {@self LOOK-AT ?focus})))
-    (try
-      (lod presented)
-      (lint-waive cacheable-read-in-when)
-      (bind (what-focus ?talk) ?focus)
-      (when (and (substantial ?focus) (not (is-facing ?focus))))
-      (effects (maintain-proposal {@self TURN-TO ?focus})))))
+      (effects (maintain-proposal {@self LOOK-AT ?focus})))))

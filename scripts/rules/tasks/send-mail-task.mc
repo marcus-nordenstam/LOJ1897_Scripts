@@ -17,6 +17,14 @@
       (effects
         (if (not (or (spatial ?doc held-by @self) (stands [k reach] ?doc)))
             (then (maintain-proposal {@self go-to ?doc [k reach]})))))
+    ; Both hands full, he sets one thing down to take it.
+    (stage
+      (effects
+        (if (and (not (spatial ?doc held-by @self)) (not (is-object (free-hand))))
+            (then (held-to-set-down): ?held
+                  (claim (set-down-spot ?held (spatial @self space)) ?held): ?spot
+                  (if (is-spot ?spot)
+                      (then (maintain-proposal {@self put ?held ?spot})))))))
     (stage
       (effects
         (if (not (spatial ?doc held-by @self))
