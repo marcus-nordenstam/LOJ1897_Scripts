@@ -236,16 +236,16 @@
 ; The answer to a question of ?description, a <seen-at ?where ?when>: what he saw done there then by
 ; anyone but himself, each the top of its chain, the description walked, told to ?asker as ?riders say.
 (define-func told-seen (?asker ?riders ?description)
-  (if (unsubstantial (eval (place-of (output-clause ?description))))
+  (if (unsubstantial (form-arg ?description where))
       (then @unknown)
       (else (telling (acts-seen ?description) ?riders ?asker))))
 
 ; The answer to a question of ?description, a <doing ?who ?when>: what ?who was doing or did then, his
 ; acts at the top of their chains, the description walked, told to ?asker as ?riders say.
 (define-func told-doing (?asker ?riders ?description)
-  (bind (output-clause ?description) ?asked)
-  (bind (cond (case (unsubstantial ?asked) []) (else (top-acts ?description))) ?acts)
-  (or-idle (telling ?acts ?riders ?asker) (eval ?asked.subject) (eval (start-time ?asked))))
+  (bind (form-arg ?description who) ?who)
+  (bind (cond (case (unsubstantial ?who) []) (else (top-acts ?description))) ?acts)
+  (or-idle (telling ?acts ?riders ?asker) ?who (form-arg ?description when)))
 
 ; The telling ?told of what ?who was doing during ?when, else, when he holds no act of ?who then but
 ; was where he saw him, that ?who did not seem to be doing much (ruling 4); else what ?who is wont
@@ -259,17 +259,16 @@
 ; description walked as its riders select, said as ?riders say, else what ?who is wont to do then
 ; (or-habit).
 (define-func told-whereabouts (?asker ?riders ?description)
-  (bind (output-clause ?description) ?asked)
-  (bind (cond (case (unsubstantial ?asked) @unknown) (else (any ?description))) ?where)
-  (cond (case (unsubstantial ?where) (or-habit (eval ?asked.subject) (eval (start-time ?asked))))
+  (bind (form-arg ?description who) ?who)
+  (bind (cond (case (unsubstantial ?who) @unknown) (else (any ?description))) ?where)
+  (cond (case (unsubstantial ?where) (or-habit ?who (form-arg ?description when)))
         (case (eq ?riders []) ?where)
         (else (msg ?riders ?where))))
 
 ; The answer to a question of ?description, a <put-on ?who ?article>: when he put it on, as
 ; reckoned-time says it.
 (define-func told-put-on (?asker ?riders ?description)
-  (bind (output-clause ?description) ?asked)
-  (bind (reckoned-time (any <put-on (eval ?asked.subject) (eval ?asked.target)>)) ?when)
+  (bind (reckoned-time (any <put-on (form-arg ?description who) (form-arg ?description article)>)) ?when)
   (cond (case (eq ?riders []) ?when)
         (else (msg ?riders ?when))))
 
