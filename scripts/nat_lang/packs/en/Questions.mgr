@@ -696,19 +696,19 @@
 .
 ; How he knows what he told: who told him, or that he saw it himself.
 "who told you [that|so|it|]"
-(told-source ?_I who)
+(source-teller ?_I who)
 .
 "[how do you know|where did you hear] [that|so|it|]"
-(told-source ?_I how)
+(source-teller ?_I how)
 .
 "[when|what time] did you leave [there|]"
-(reckoned-time (next-act ?_you ?_then go-to))
+(when-left ?_you ?_then)
 .
 "what did you do [next|after that|then]"
-(next-act ?_you ?_then @nothing)
+(what-next ?_you ?_then)
 .
 "what happened [next|after that|then]"
-(next-act ?_you ?_then @nothing)
+(what-next ?_you ?_then)
 .
 
 ; --- 11. WITNESS: what a man had on --------------------------------------------

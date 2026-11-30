@@ -27,15 +27,23 @@
 (define-func doing-during (?who ?when)
   (top-acts <doing ?who ?when>))
 
+; "When did you leave?" - when the journey he began next after what he was at during ?when began.
+(define-func when-left (?who ?when)
+  (reckoned-time (next-act ?who ?when <leaving ?who>)))
+
+; "What did you do next?"
+(define-func what-next (?who ?when)
+  (next-act ?who ?when @nothing))
+
 ; What the man holds done at ?where during ?when by anyone but himself.
 (define-func what-was-seen (?where ?when)
   (acts-seen <seen-at ?where ?when>))
 
 ; The act ?who did next, as the man holds it, after the one he was at during ?when - the latest begun
 ; there at the top of its chain: the earliest other act of his at the top of its chain begun once that
-; act ended (once it began, while it goes on) and within (k-next-act-seconds) of it, of ?label unless
-; ?label is @nothing. @unknown when he holds no act then, or none after it.
-(define-func next-act (?who ?when ?label)
+; act ended (once it began, while it goes on) and within (k-next-act-seconds) of it, one the description
+; ?next describes unless ?next is @nothing. @unknown when he holds no act then, or none after it.
+(define-func next-act (?who ?when ?next)
   (bind (every <doing ?who ?when [/order latest] (where (and (is-act @o) (top-act @o)))>) ?then)
   (if (= (count ?then) 0)
       (then @unknown)
@@ -44,7 +52,7 @@
         (bind (flip (eq (end-time ?previous) @ongoing) (start-time ?previous) (end-time ?previous)) ?after)
         (bind (every <doing ?who (interval ?after (+ ?after (seconds (k-next-act-seconds) s))) [/order earliest]
                        (where (and (is-act @o) (top-act @o) (>= (start-time @o) ?after) (!= @o ?previous)
-                                   (or (nothing ?label) (eq @o.label ?label))))>)
+                                   (or (nothing ?next) (matches @o ?next))))>)
               ?next)
         (flip (= (count ?next) 0) @unknown (head ?next)))))
 
@@ -199,7 +207,7 @@
 ; began, the next each time the earliest not yet told. A beat of what happened says when it began,
 ; unless it would say the clock the beat before it said (ruling 18). When ?asker himself told him
 ; every one of them, he has nothing of his own to tell: "Only what you told me: that ..".
-(define-func telling (?acts ?riders ?asker)
+(define-func acts-teller (?acts ?riders ?asker)
   (bind (msg /utterable /reply ?riders) ?told)
   (bind (eq (msg-rider ?told aspect) progressive) ?progressive)
   (bind (formulaic /reply [] response only-told) ?only)
@@ -238,7 +246,7 @@
 (define-func seen-teller (?asker ?where ?seen)
   (if (unsubstantial ?where)
       (then @unknown)
-      (else (telling (acts-seen ?seen) [/aspect progressive] ?asker))))
+      (else (acts-teller (acts-seen ?seen) [/aspect progressive] ?asker))))
 
 ; "What did you see there then?"
 (define-func what-seen (?asker ?where ?when)
@@ -248,7 +256,7 @@
 ; to ?asker as ?riders say.
 (define-func doing-teller (?asker ?riders ?who ?when ?doing)
   (bind (cond (case (unsubstantial ?who) []) (else (top-acts ?doing))) ?acts)
-  (or-idle (telling ?acts ?riders ?asker) ?who ?when))
+  (or-idle (acts-teller ?acts ?riders ?asker) ?who ?when))
 
 ; "What was he doing then?"
 (define-func what-doing (?asker ?who ?when)
@@ -313,7 +321,7 @@
 ; who told him the first of its beats he was told - "You did, just now", "Silas Brennan told me" - or
 ; that nobody did, he saw it himself. @unknown when his last line to ?asker told nothing he saw or
 ; heard.
-(define-func told-source (?asker ?asked)
+(define-func source-teller (?asker ?asked)
   (bind (shared-talk ?asker) ?talk)
   (bind @nothing ?last)
   (if (substantial ?talk)
@@ -326,7 +334,7 @@
   (if (is-belief ?last)
       (then
         (for-each ?beat (msg-sentences /whole ?last.target)
-          (bind (beat-teller ?beat) ?told)
+          (bind (beat-source-line ?beat) ?told)
           (if (is-belief ?told)
               (then (bind ?told ?source) (break))))))
   (if (and (is-belief ?last) (matches ?last.target (formulaic ? response only-told ?..)))
@@ -344,7 +352,7 @@
         (formulaic [] response told-by-you ?asked)))
 
 ; The line that told @self the beat ?beat, or @nothing when he saw it: its [/told <line> ..] rider.
-(define-func beat-teller (?beat)
+(define-func beat-source-line (?beat)
   (bind (msg-rider ?beat told) ?told)
   (flip (is-list ?told) (head ?told) ?told))
 
