@@ -33,7 +33,7 @@
     (role ?friend {@self (closeness-labels friend) ?friend} {?friend isa [k human], condition [k alive]}
                   (spatial ?friend co-located @self)
       (when (and (>= ?age 12)
-                 (>= (days-since-last {@self catch-up ?friend /succ /ever}) k-catch-up-interval-days)))
+                 (>= (days-since-last <{@self catch-up ?friend /succ /ever}>:@o) k-catch-up-interval-days)))
       (declare-utility want)
       (effects (maintain-proposal {@self catch-up ?friend} /quit-trying-on-fail
                                   [/cost (pursuit-cost ?friend)])))))

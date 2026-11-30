@@ -13,7 +13,7 @@
       (role ?org {?job org ?org}
         (role ?wp {?org workplace ?wp}
           (when (and (is-a (what-building ?wp) [k shop])
-                     (>= (days-since-last {@self STOCKTAKE /succ /ever}) 1)))
+                     (>= (days-since-last <{@self STOCKTAKE /succ /ever}>:@o) 1)))
           (declare-utility duty)
           (effects (maintain-proposal {@self take-stock (what-building ?wp)})))))))
 

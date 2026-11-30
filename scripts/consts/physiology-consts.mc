@@ -5,9 +5,6 @@
 ; flag; the model itself lives here.
 ; ----------------------------------------------------------------------------
 
-; A hungry man wants his meal as a need, a famished one as a crisis.
-(define-macro meal-utility-band () (flip (any {@self satiety [k famished]}) crisis need))
-
 ; How much more pressing each hour he has been hungry makes what he wants for his meal.
 (define-const k-hunger-urgency-per-hour 0.5)
 

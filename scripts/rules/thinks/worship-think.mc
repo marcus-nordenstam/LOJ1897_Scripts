@@ -24,7 +24,7 @@
   (role ?church {@self duty-to ?church attend-church-service}:?duty
     (when (and (= (time weekday) k-sunday-weekday)
                (none {@self obligation {@self attend-church-service} ?church})
-               (>= (days-since-last {@self obligation {@self attend-church-service} ?church /past}) 1)))
+               (>= (days-since-last <{@self obligation {@self attend-church-service} ?church /past}>:@o) 1)))
     (effects
       (begin-belief {@self obligation {@self attend-church-service} ?church /caused_by ?duty}))))
 

@@ -27,11 +27,8 @@
 
 ; --- Layer 2: the propensity product -----------------------------------------
 
-; The global crime-rate throttle every aggressive-category (chance ...) multiplies by: the run
-; config's crime-scale key where it names one (a gauntlet sets 1), else this corpus default.
+; The crime-scale where the run config names none (funcs/crime-scale.mc).
 (define-const k-crime-scale-default 0.1)
-(define-macro crime-scale ()
-  (run-crime-scale k-crime-scale-default))
 
 
 
