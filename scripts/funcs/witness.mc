@@ -255,6 +255,10 @@
       (then ?where)
       (else (or-habit ?who ?when))))
 
+; The answer to a question of <put-on ?who ?article>: when he put it on, as reckoned-time says it.
+(define-func told-put-on (?asker ?riders ?who ?article)
+  (reckoned-time (any <put-on ?who ?article>)))
+
 ; HABIT (W1 C3) - when nothing he holds of that time answers: the places ?who frequents in the
 ; parts of the day ?when reaches into, the habit tally's {?who frequent <building> <part of the
 ; day>}, at most (k-told-habits). He does not know - or, placing himself somewhere else then, he

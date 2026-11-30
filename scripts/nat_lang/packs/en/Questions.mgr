@@ -737,10 +737,10 @@
 ( prob { $who(Q_NP) wear $article(KIND|/isa|prop) ? /during ?_then } )
 .
 "when did $who(Q_NP) put [the|a|her|his|their] $article(KIND|/isa|prop) on"
-( reckoned-time ( any { $who(Q_NP) wear $article(KIND|/isa|prop) ? /ever } ) )
+( any <put-on $who(Q_NP) $article(KIND|/isa|prop) [/asks start]> )
 .
 "when did $who(Q_NP) put on [the|a|her|his|their] $article(KIND|/isa|prop)"
-( reckoned-time ( any { $who(Q_NP) wear $article(KIND|/isa|prop) ? /ever } ) )
+( any <put-on $who(Q_NP) $article(KIND|/isa|prop) [/asks start]> )
 .
 
 
