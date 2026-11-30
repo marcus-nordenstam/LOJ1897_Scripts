@@ -44,17 +44,14 @@
 ; act ended (once it began, while it goes on) and within (k-next-act-seconds) of it, one the description
 ; ?next describes unless ?next is @nothing. @unknown when he holds no act then, or none after it.
 (define-func next-act (?who ?when ?next)
-  (bind (every <doing ?who ?when [/order latest] (where (and (is-act @o) (top-act @o)))>) ?then)
-  (if (= (count ?then) 0)
+  (bind (highest /start <doing ?who ?when (where (and (is-act @o) (top-act @o)))>) ?previous)
+  (if (unsubstantial ?previous)
       (then @unknown)
       (else
-        (bind (head ?then) ?previous)
         (bind (flip (eq (end-time ?previous) @ongoing) (start-time ?previous) (end-time ?previous)) ?after)
-        (bind (every <doing ?who (interval ?after (+ ?after (seconds (k-next-act-seconds) s))) [/order earliest]
-                       (where (and (is-act @o) (top-act @o) (>= (start-time @o) ?after) (!= @o ?previous)
-                                   (or (nothing ?next) (matches @o ?next))))>)
-              ?next)
-        (flip (= (count ?next) 0) @unknown (head ?next)))))
+        (lowest /start <doing ?who (interval ?after (+ ?after (seconds (k-next-act-seconds) s)))
+                         (where (and (is-act @o) (top-act @o) (>= (start-time @o) ?after) (!= @o ?previous)
+                                     (or (nothing ?next) (matches @o ?next))))>))))
 
 ; TELLING - what he saw done, as a line of beats (W1 rulings 15-20), in the order they began, at
 ; most (k-told-beats). A line that tells what was going on is said progressive ([/aspect
@@ -277,17 +274,17 @@
 ; Where ?who was during ?when, the place ?whereabouts describes, else what ?who is wont to do then
 ; (or-habit).
 (define-func place-teller (?who ?when ?whereabouts)
-  (bind (cond (case (unsubstantial ?who) @unknown) (else (any ?whereabouts))) ?where)
+  (bind (cond (case (unsubstantial ?who) @unknown) (else (highest /start ?whereabouts))) ?where)
   (cond (case (unsubstantial ?where) (or-habit ?who ?when))
         (else ?where)))
 
 ; "Where was he then?" - the place of the latest episode of his begun then.
 (define-func where-was (?who ?when)
-  (place-teller ?who ?when <whereabouts ?who ?when [/order latest]>))
+  (place-teller ?who ?when <whereabouts ?who ?when>))
 
 ; The part of the day ?band of the day ?person died, past midnight for the night.
 (define-func death-band (?person ?band)
-  (band-interval (any <dead ?person [/asks start]>) ?band))
+  (band-interval (start-time (any <dead ?person>:@o)) ?band))
 
 ; "Where were you the night he died?"
 (define-func where-was-band-of (?who ?person ?band)
@@ -303,7 +300,7 @@
 ; was not there - but she is in the Red Lion most evenings. @unknown when no habit answers either.
 (define-func or-habit (?who ?when)
   (bind (every {?who /pres frequent ? ?} (where (part-during @o.auxiliary ?when))) ?habits)
-  (bind (any <whereabouts @self ?when [/order latest]>) ?mine)
+  (bind (highest /start <whereabouts @self ?when>) ?mine)
   (bind (substantial ?mine) ?elsewhere)
   (for-each ?habit ?habits
     (if (and ?elsewhere (spatial ?mine building ?habit.target))
