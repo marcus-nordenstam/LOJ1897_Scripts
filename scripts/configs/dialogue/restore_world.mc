@@ -37,4 +37,4 @@
   inhibit want-read-mail-driver want-drink-driver idle-go-home-driver want-putter-driver
           feel-charitable-driver want-worship-driver want-attend-guest-driver
           want-eat-out-pub-driver want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
-          bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver)
+          bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver learn-mealtimes-driver)

@@ -11,20 +11,40 @@
 ; (sought-in-vain); the next is asked. A man who turned it down only because he was busy owes him a
 ; hail of his own (owe-hail-back, funcs/talk.mc). It is done when he knows it (found-out), and fails
 ; once no man is left to ask.
-; Proposed by want-to-know (drivers/want-to-know-driver.mc). Like every pursuit carried on in
-; talk it runs beside the talk it asks in, which hosts it (category social).
+; A man in the talk he is in who could tell him is asked there, first. Proposed by want-to-know
+; (drivers/want-to-know-driver.mc). Like every pursuit carried on in talk it runs beside the talk it
+; asks in, which hosts it (category social); asking a man elsewhere, it competes with the talk he is
+; in (asking-talk), which he leaves first when it is outbid.
 ; ----------------------------------------------------------------------------
+
+; (asking-talk ?fact) - the talk @self finds out ?fact in: the one he is in when a man in it could tell
+; him, else none.
+(define-func asking-talk (?fact)
+  (bind (what-talk @self) ?talk)
+  (bind @nothing ?asking)
+  (if (substantial ?talk)
+      (then
+        (for-each ?who (talk-participants ?talk)
+          (if (could-ask ?who ?fact)
+              (then (bind ?talk ?asking) (break))))))
+  ?asking)
 
 (task {@self find-out ?fact}:?find-out
   (belief-timeout 2 h)
   (tar @pattern)
-  (category social)
+  (category social (scope (asking-talk ?fact)))
   (hosts reply enter-talk)
   (lint-waive task-no-preparation)
   (success-cond (found-out ?fact))
   ; The man to ask is cast in each rung, never above them, and the last rung is cast on there being
   ; nobody left to ask. One man at a time.
   (preemptive-or
+    (try
+      (role ?who {?who isa [k human]}
+                 (in-talk ?who (asking-talk ?fact))
+                 (could-ask ?who ?fact)
+                 (select (policy first-match))
+        (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
     (try
       (role ?who {?who isa [k human]}
                  (could-ask ?who ?fact)

@@ -1,9 +1,11 @@
 ; ----------------------------------------------------------------------------
 ; talk-out-of-shouting-distance (think). Walked out of shouting distance of everyone else he knows to be in his
-; talk, @self has left it, and goes without a word.
+; talk, @self has left it, and goes without a word. While a hail stands in it he has not: its hailer is
+; coming into it, as talk-alone waits for him (thinks/talk-alone-think.mc).
 ; ----------------------------------------------------------------------------
 
 (think talk-out-of-shouting-distance
   (role ?talk {?talk participant @self} {?talk venue ?}
-    (when (and (other-participant-in ?talk) (out-of-shouting-distance ?talk)))
+    (when (and (other-participant-in ?talk) (out-of-shouting-distance ?talk)
+               (unsubstantial (bb-public-any ?talk bbk-hail))))
     (effects (clear-participant ?talk))))

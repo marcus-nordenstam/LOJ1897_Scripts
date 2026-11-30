@@ -8,7 +8,7 @@
 ;   pack lunch  - at breakfast a man with a job serves a second portion and stows it, his
 ;                 lunch at work;
 ;   eat         - the portion in his hand, or at lunch away from home the one he carried, is
-;                 eaten (EAT); its outcome is copied onto the eat task (bottom-up conclusion);
+;                 eaten (EAT), portion after portion while he is hungry;
 ;   table_hours - now and then re-air the house's mealtimes to everyone at the home table.
 ; ----------------------------------------------------------------------------
 
@@ -25,6 +25,7 @@
   (construed-act sensual-act social-act)
   (tar [k meal])
   (aux [k structure|space] @object)
+  (success-cond (none {@self satiety [k hungry|famished]}))
   (and
     (try
       (when (and (not (at-meal-place ?place))
@@ -38,10 +39,7 @@
                  (not (packs-lunch ?meal))))
       (bind (meal-portion ?meal ?place) ?food)
       (declare-utility (meal-utility ?meal))
-      (effects (maintain-proposal {@self EAT ?food 0}))
-      (when-unsupported-effects
-        (any {@self EAT ? ? /past /most_recent /caused_by ?eat}): ?EAT
-        (if (substantial ?EAT) (then (set-outcome ?eat (outcome ?EAT))))))
+      (effects (maintain-proposal {@self EAT ?food 0})))
     ; At breakfast the portion to hand is his lunch to take, stowed.
     (try
       (when (and (at-meal-place ?place)
