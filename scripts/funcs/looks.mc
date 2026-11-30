@@ -71,34 +71,34 @@
   (if (eq (attr ?h gender) [k male])
       (then
         (attr ?h hair): ?hair
-        (descr-value ?hair [k hair-amount]): ?was
+        (qualities-value ?hair [k hair-amount]): ?was
         (bind ?was ?amount)
         (repeat (max 0 ?years)
           (bind (thinned-hair ?amount) ?amount))
         (if (not (eq ?amount ?was))
-            (then (set-attr ?h hair (refine-descr ?hair (compose-descr [k head-hair] ?amount))))))))
+            (then (set-attr ?h hair (refine-qualities ?hair (compose-qualities [k head-hair] ?amount))))))))
 
 ; A full head of his hair's colour, cut and dressed as a man's or a woman's, and one nose in four
 ; worth noting.
 (define-func deal-features (?h ?gender)
   (rng-stream features)
   (bind (cond (case (eq ?gender [k male])
-                    (compose-descr [k head-hair] [k full-head]
+                    (compose-qualities [k head-hair] [k full-head]
                                    (table-sample-weighted hair_length_dist value male)
                                    (table-sample-weighted hair_style_dist value male)))
-              (else (compose-descr [k head-hair] [k full-head]
+              (else (compose-qualities [k head-hair] [k full-head]
                                    (table-sample-weighted hair_length_dist value female)
                                    (table-sample-weighted hair_style_dist value female))))
         ?dressed)
-  (set-attr ?h hair (refine-descr (attr ?h hair) ?dressed))
+  (set-attr ?h hair (refine-qualities (attr ?h hair) ?dressed))
   (if (chance (notable_nose_chance))
-      (then (set-attr ?h nose (compose-descr [k nose] (table-sample-weighted nose_shape_dist value weight))))))
+      (then (set-attr ?h nose (compose-qualities [k nose] (table-sample-weighted nose_shape_dist value weight))))))
 
 ; Facial hair of ?kind as he grows it: his head hair's colour, trimmed, bushy or waxed.
 (define-func grown-facial-hair (?h ?kind)
   (rng-stream features)
-  (cond (case (eq ?kind [k clean-shaven]) (compose-descr ?kind))
-        (else (compose-descr ?kind (descr-value (attr ?h hair) [k hair-color])
+  (cond (case (eq ?kind [k clean-shaven]) (compose-qualities ?kind))
+        (else (compose-qualities ?kind (qualities-value (attr ?h hair) [k hair-color])
                              (table-sample-weighted facial_hair_style_dist value weight)))))
 
 ; At birth a woman's face is clean and his features are dealt; a man is dealt a lasting lameness rarely.
@@ -106,7 +106,7 @@
   (rng-stream looks)
   (deal-features ?h ?gender)
   (if (eq ?gender [k female])
-      (then (set-attr ?h facial-hair [d clean-shaven])))
+      (then (set-attr ?h facial-hair [q clean-shaven])))
   (if (chance (born_lame_chance))
       (then (set-attr ?h lameness (+ (born_lame_least) (* (- 1.0 (born_lame_least)) (rng-unit)))))))
 

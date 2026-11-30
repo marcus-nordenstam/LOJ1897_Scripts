@@ -18,5 +18,5 @@
       (when (>= (* 0.5 (+ ?psychopathy ?sadism)) 0.65))
       (effects
         ; Copy the perceived look as the type signature (effect, so (target ...) is fine).
-        (begin-belief {@self hair-fixation (compose-descr [k head-hair] (descr-value ?hair [k hair-color]))})
+        (begin-belief {@self hair-fixation (compose-qualities [k head-hair] (qualities-value ?hair [k hair-color]))})
         (begin-belief {@self eye-fixation ?eyes})))))

@@ -9,7 +9,7 @@
 ; role-casting over the predator's own acquaintance beliefs + belief-matching.
 ;
 ; hair / eyes are (auto-percept) descriptor attrs (attrs.mon), so ANYONE who
-; observes a person mirrors {?them hair [d head-hair ..]} / {?them eyes [d eye ..]}
+; observes a person mirrors {?them hair [q head-hair ..]} / {?them eyes [q eye ..]}
 ; into their OWN beliefs - the physical look is knowable non-telepathically, exactly
 ; like the predator perceives it. No C++ attr backdoor.
 ;

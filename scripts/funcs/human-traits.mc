@@ -134,7 +134,7 @@
 
 ; A parent's value of a trait: the attr itself, or the kind of ?value-kind its descriptor holds.
 (define-func parent-trait (?parent ?trait ?value-kind)
-  (cond (case (substantial ?value-kind) (descr-value (attr ?parent ?trait) ?value-kind))
+  (cond (case (substantial ?value-kind) (qualities-value (attr ?parent ?trait) ?value-kind))
         (else (attr ?parent ?trait))))
 
 ; One SINGULAR kind-typed trait (appearance, girth, height, hair colour, eye colour).
@@ -267,11 +267,11 @@
     (inherit-trait height @nothing (table-sample-weighted height_dist value weight)
                    ?mother ?father))
   (set-attr ?h hair
-    (compose-descr [k head-hair]
+    (compose-qualities [k head-hair]
       (inherit-trait hair [k hair-color] (table-sample-weighted hair_color_dist value weight)
                      ?mother ?father)))
   (set-attr ?h eyes
-    (compose-descr [k eye]
+    (compose-qualities [k eye]
       (inherit-trait eyes [k eye-color] (table-sample-weighted eye_color_dist value weight)
                      ?mother ?father))))
 
