@@ -14,14 +14,22 @@
   (and (unsubstantial (caused-by ?act {?act.subject ? ? /task /ever}))
        (unsubstantial (caused-by ?act {?act.subject ? ? /action /ever}))))
 
-; What ?who was doing during ?when, as the man holds it: the acts of his in that time that are the
-; top of their chains.
-(define-func doing-during (?who ?when)
-  (every <doing ?who ?when (where (and (is-act @o) (top-act @o)))>))
+; The acts the man holds that the description ?acts asks, each the top of its chain.
+(define-func top-acts (?acts)
+  (every ?acts (where (and (is-act @o) (top-act @o)))))
 
-; The acts the man holds done at ?where during ?when by anyone but himself, each the top of its chain.
+; The acts the man holds that the description ?seen asks, done by anyone but himself, each the top of
+; its chain.
+(define-func acts-seen (?seen)
+  (every ?seen (where (and (is-object @o.subject) (!= @o.subject @self) (is-act @o) (top-act @o)))))
+
+; What ?who was doing during ?when, as the man holds it.
+(define-func doing-during (?who ?when)
+  (top-acts <doing ?who ?when>))
+
+; What the man holds done at ?where during ?when by anyone but himself.
 (define-func what-was-seen (?where ?when)
-  (every <seen-at ?where ?when (where (and (is-object @o.subject) (!= @o.subject @self) (is-act @o) (top-act @o)))>))
+  (acts-seen <seen-at ?where ?when>))
 
 ; The act ?who did next, as the man holds it, after the one he was at during ?when - the latest begun
 ; there at the top of its chain: the earliest other act of his at the top of its chain begun once that
@@ -225,22 +233,19 @@
         (case ?progressive (set-msg-rider ?said aspect progressive))
         (else ?said)))
 
-; The answer to a question of ?description, a <seen-at ?where ?when>: what he saw done there then,
-; told to ?asker as ?riders say.
+; The answer to a question of ?description, a <seen-at ?where ?when>: what he saw done there then by
+; anyone but himself, each the top of its chain, the description walked, told to ?asker as ?riders say.
 (define-func told-seen (?asker ?riders ?description)
-  (bind (output-clause ?description) ?asked)
-  (bind (eval (place-of ?asked)) ?where)
-  (if (unsubstantial ?where)
+  (if (unsubstantial (eval (place-of (output-clause ?description))))
       (then @unknown)
-      (else (telling (what-was-seen ?where (eval (start-time ?asked))) ?riders ?asker))))
+      (else (telling (acts-seen ?description) ?riders ?asker))))
 
-; The answer to a question of ?description, a <doing ?who ?when>: what ?who was doing or did then,
-; told to ?asker as ?riders say.
+; The answer to a question of ?description, a <doing ?who ?when>: what ?who was doing or did then, his
+; acts at the top of their chains, the description walked, told to ?asker as ?riders say.
 (define-func told-doing (?asker ?riders ?description)
   (bind (output-clause ?description) ?asked)
-  (bind (eval ?asked.subject) ?who)
-  (bind (eval (start-time ?asked)) ?when)
-  (or-idle (telling (doing-during ?who ?when) ?riders ?asker) ?who ?when))
+  (bind (cond (case (unsubstantial ?asked) []) (else (top-acts ?description))) ?acts)
+  (or-idle (telling ?acts ?riders ?asker) (eval ?asked.subject) (eval (start-time ?asked))))
 
 ; The telling ?told of what ?who was doing during ?when, else, when he holds no act of ?who then but
 ; was where he saw him, that ?who did not seem to be doing much (ruling 4); else what ?who is wont
@@ -250,14 +255,13 @@
         (case (substantial (any <doing ?who ?when>)) (formulaic [] response idle ?who))
         (else (or-habit ?who ?when))))
 
-; The answer to a question of ?description, a <whereabouts ?who ?when>: where he was then, the space
-; of the latest begun, said as ?riders say, else what ?who is wont to do then (or-habit).
+; The answer to a question of ?description, a <whereabouts ?who ?when>: where he was then, the
+; description walked as its riders select, said as ?riders say, else what ?who is wont to do then
+; (or-habit).
 (define-func told-whereabouts (?asker ?riders ?description)
   (bind (output-clause ?description) ?asked)
-  (bind (eval ?asked.subject) ?who)
-  (bind (eval (start-time ?asked)) ?when)
-  (bind (any <whereabouts ?who ?when [/order latest]>) ?where)
-  (cond (case (unsubstantial ?where) (or-habit ?who ?when))
+  (bind (cond (case (unsubstantial ?asked) @unknown) (else (any ?description))) ?where)
+  (cond (case (unsubstantial ?where) (or-habit (eval ?asked.subject) (eval (start-time ?asked))))
         (case (eq ?riders []) ?where)
         (else (msg ?riders ?where))))
 
