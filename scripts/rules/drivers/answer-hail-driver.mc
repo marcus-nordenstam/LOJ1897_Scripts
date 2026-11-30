@@ -42,7 +42,7 @@
 ; (busy-with) - the act @self has under way, the top of its chain, other than answering a hail; @nothing.
 (define-func busy-with ()
   (bind @nothing ?busy)
-  (for-each ?act (every ?running {@self ? ? /pres} (where (and (is-act ?running) (top-act ?running))))
+  (for-each ?act (every {@self ? ? /pres} (where (and (is-act @o) (top-act @o))))
     (if (not (or (eq ?act.label take-up) (eq ?act.label turn-down)))
         (then (bind ?act ?busy) (break))))
   ?busy)

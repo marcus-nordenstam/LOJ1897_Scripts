@@ -17,28 +17,26 @@
 ; What ?who was doing during ?when, as the man holds it: the acts of his in that time that are the
 ; top of their chains.
 (define-func doing-during (?who ?when)
-  (every ?act <doing ?who ?when>
-    (where (and (is-act ?act) (top-act ?act)))))
+  (every <doing ?who ?when (where (and (is-act @o) (top-act @o)))>))
 
 ; The acts the man holds done at ?where during ?when by anyone but himself, each the top of its chain.
 (define-func what-was-seen (?where ?when)
-  (every ?act <seen-at ?where ?when>
-    (where (and (is-object ?act.subject) (!= ?act.subject @self) (is-act ?act) (top-act ?act)))))
+  (every <seen-at ?where ?when (where (and (is-object @o.subject) (!= @o.subject @self) (is-act @o) (top-act @o)))>))
 
 ; The act ?who did next, as the man holds it, after the one he was at during ?when - the latest begun
 ; there at the top of its chain: the earliest other act of his at the top of its chain begun once that
 ; act ended (once it began, while it goes on) and within (k-next-act-seconds) of it, of ?label unless
 ; ?label is @nothing. @unknown when he holds no act then, or none after it.
 (define-func next-act (?who ?when ?label)
-  (bind (every /latest ?act <doing ?who ?when> (where (and (is-act ?act) (top-act ?act)))) ?then)
+  (bind (every <doing ?who ?when [/order latest] (where (and (is-act @o) (top-act @o)))>) ?then)
   (if (= (count ?then) 0)
       (then @unknown)
       (else
         (bind (head ?then) ?previous)
         (bind (flip (eq (end-time ?previous) @ongoing) (start-time ?previous) (end-time ?previous)) ?after)
-        (bind (every /earliest ?act <doing ?who (interval ?after (+ ?after (seconds (k-next-act-seconds) s)))>
-                (where (and (is-act ?act) (top-act ?act) (>= (start-time ?act) ?after) (!= ?act ?previous)
-                            (or (nothing ?label) (eq ?act.label ?label)))))
+        (bind (every <doing ?who (interval ?after (+ ?after (seconds (k-next-act-seconds) s))) [/order earliest]
+                       (where (and (is-act @o) (top-act @o) (>= (start-time @o) ?after) (!= @o ?previous)
+                                   (or (nothing ?label) (eq @o.label ?label))))>)
               ?next)
         (flip (= (count ?next) 0) @unknown (head ?next)))))
 
@@ -170,7 +168,7 @@
 (define-func habit-times (?act)
   (bind 1 ?most)
   (bind ?act.label ?label)
-  (for-each ?habit (every ?habit {?act.subject ?label ? /ever} (where (same-run ?act ?habit)))
+  (for-each ?habit (every {?act.subject ?label ? /ever} (where (same-run ?act @o)))
     (bind (times ?habit) ?times)
     (if (> ?times ?most) (then (bind ?times ?most))))
   ?most)
@@ -264,7 +262,7 @@
 ; day>}, at most (k-told-habits). He does not know - or, placing himself somewhere else then, he
 ; was not there - but she is in the Red Lion most evenings. @unknown when no habit answers either.
 (define-func or-habit (?who ?when)
-  (bind (every ?habit {?who /pres frequent ? ?} (where (part-during ?habit.auxiliary ?when))) ?habits)
+  (bind (every {?who /pres frequent ? ?} (where (part-during @o.auxiliary ?when))) ?habits)
   (bind (any <whereabouts @self ?when [/order latest]>) ?mine)
   (bind (substantial ?mine) ?elsewhere)
   (for-each ?habit ?habits

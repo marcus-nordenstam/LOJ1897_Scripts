@@ -99,7 +99,7 @@
 (define-func found-household (?h)
   (enter-mind ?h)
   (bind lodger ?fh-role)
-  (any ?fh-home {@self home ?fh-home}): ?fh-home
+  (any {@self home @o}): ?fh-home
   (for-each ?fh-lives (every {? home ?fh-home})
     (if (and (neq ?fh-lives.subject @self) (betrothed-to ?fh-lives.subject))
         (then (bind spouse ?fh-role) (break))))
