@@ -228,7 +228,7 @@
 ; The answer to a question of ?description, a <seen-at ?where ?when>: what he saw done there then,
 ; told to ?asker as ?riders say.
 (define-func told-seen (?asker ?riders ?description)
-  (bind (nth 0 ?description) ?asked)
+  (bind (output-clause ?description) ?asked)
   (bind (eval (place-of ?asked)) ?where)
   (if (unsubstantial ?where)
       (then @unknown)
@@ -237,7 +237,7 @@
 ; The answer to a question of ?description, a <doing ?who ?when>: what ?who was doing or did then,
 ; told to ?asker as ?riders say.
 (define-func told-doing (?asker ?riders ?description)
-  (bind (nth 0 ?description) ?asked)
+  (bind (output-clause ?description) ?asked)
   (bind (eval ?asked.subject) ?who)
   (bind (eval (start-time ?asked)) ?when)
   (or-idle (telling (doing-during ?who ?when) ?riders ?asker) ?who ?when))
@@ -251,21 +251,23 @@
         (else (or-habit ?who ?when))))
 
 ; The answer to a question of ?description, a <whereabouts ?who ?when>: where he was then, the space
-; of the latest begun, else what ?who is wont to do then (or-habit).
+; of the latest begun, said as ?riders say, else what ?who is wont to do then (or-habit).
 (define-func told-whereabouts (?asker ?riders ?description)
-  (bind (nth 0 ?description) ?asked)
+  (bind (output-clause ?description) ?asked)
   (bind (eval ?asked.subject) ?who)
   (bind (eval (start-time ?asked)) ?when)
   (bind (any <whereabouts ?who ?when [/order latest]>) ?where)
-  (if (substantial ?where)
-      (then ?where)
-      (else (or-habit ?who ?when))))
+  (cond (case (unsubstantial ?where) (or-habit ?who ?when))
+        (case (eq ?riders []) ?where)
+        (else (msg ?riders ?where))))
 
 ; The answer to a question of ?description, a <put-on ?who ?article>: when he put it on, as
 ; reckoned-time says it.
 (define-func told-put-on (?asker ?riders ?description)
-  (bind (nth 0 ?description) ?asked)
-  (reckoned-time (any <put-on (eval ?asked.subject) (eval ?asked.target)>)))
+  (bind (output-clause ?description) ?asked)
+  (bind (reckoned-time (any <put-on (eval ?asked.subject) (eval ?asked.target)>)) ?when)
+  (cond (case (eq ?riders []) ?when)
+        (else (msg ?riders ?when))))
 
 ; HABIT (W1 C3) - when nothing he holds of that time answers: the places ?who frequents in the
 ; parts of the day ?when reaches into, the habit tally's {?who frequent <building> <part of the
