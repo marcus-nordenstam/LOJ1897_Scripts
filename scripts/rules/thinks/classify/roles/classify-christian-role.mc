@@ -1,4 +1,4 @@
-(think classify-christian-identity
+(think classify-christian-role
   (rng-stream behaviour)
   (belief {@self class-situation ?}
     (effects

@@ -1,5 +1,5 @@
 ; artist: a performance art that is NOT music (a musician is not a generic artist).
-(think classify-artist-identity
+(think classify-artist-role
   (rng-stream behaviour)
   (belief {@self class-situation ?}
     (effects

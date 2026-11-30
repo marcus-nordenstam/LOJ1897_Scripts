@@ -1,10 +1,10 @@
-(think classify-gentleman-identity
+(think classify-lady-role
   (rng-stream behaviour)
   (belief {@self gender ?gender}
               {@self class-situation ?}
     (effects
       (mint-band {@self role}
-        (* (= ?gender [k male])
+        (* (= ?gender [k female])
            (clamp (+ (prob {@self class-situation [k middle]})
                      (prob {@self class-situation [k upper]})) 0.0 1.0))
-        [k gentleman-role] 0.5))))
+        [k lady-role] 0.5))))

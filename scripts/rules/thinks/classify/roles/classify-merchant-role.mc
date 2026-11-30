@@ -1,4 +1,4 @@
-(think classify-merchant-identity
+(think classify-merchant-role
   (rng-stream behaviour)
   (belief {@self class-situation ?}
     (effects

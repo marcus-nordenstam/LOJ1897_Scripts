@@ -1,4 +1,4 @@
-(think classify-physician-identity
+(think classify-physician-role
   (rng-stream behaviour)
   (belief {@self class-situation ?}
     (effects (mint-band {@self role} (competent-in [k medicine])
