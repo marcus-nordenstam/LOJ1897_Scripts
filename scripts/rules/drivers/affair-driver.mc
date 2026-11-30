@@ -50,7 +50,7 @@
                  ; opposite-sex: @self's belief that ?lover's PERCEIVED gender differs
                  ; from his own (visible-on-sight -> cacheable), and non-kin.
                  -{?lover gender (any {@self gender}).target}
-                 (none {@self (kin-labels) ?lover})
+                 (none {@self (kinship-labels kin) ?lover})
                  ; One of them, drawn - the straying is rolled once per NPC per month, not once
                  ; per acquaintance.
                  (select (score 1) (policy roulette))

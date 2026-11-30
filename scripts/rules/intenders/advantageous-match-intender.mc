@@ -47,7 +47,7 @@
                  {?bride age-band [k young-adult|middle-aged|mature|elderly]}
                  -{?bride spouse ?}
                  {?bride age-span ?peer_band}
-                 (none {@self (kin-labels) ?bride})
+                 (none {@self (kinship-labels kin) ?bride})
                  (or -{?bride fiancee ?} {?bride fiancee @self})
                  (or -{@self fiancee ?} {@self fiancee ?bride})
                  {?bride repute [k exemplary]}

@@ -4,8 +4,9 @@
 ;
 ; Whom a mind knows, and how well, is read off its bonds: {@self (closeness-labels <tier>) ?x}
 ; holds for anyone @self holds a bond with at least that close (acquaintance = knows them at
-; all), and {@self (kin-labels) ?x} for blood relations. Both folds are declared on the bond
-; labels in states.mon ((closeness <tier>), (kin)).
+; all), and {@self (kinship-labels <group>..) ?x} for his relations by kinship group - birth-family,
+; kin, family, in-laws. Both folds are declared on the bond labels in states.mon ((closeness <tier>),
+; (kinship <group>..)).
 ; ----------------------------------------------------------------------------
 
 

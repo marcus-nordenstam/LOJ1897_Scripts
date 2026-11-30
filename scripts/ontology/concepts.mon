@@ -1043,7 +1043,7 @@
   (.. price item view)
 
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
-  ; human, the bond and kin flags, the disclosure tier) is declared in states.mon.
+  ; human, the bond flags, the kinship groups, the disclosure tier) is declared in states.mon.
   (relationship
     (.. parent mother father brother sister sibling half-sibling grandmother
               grandfather grandparent grandchild aunt uncle niece nephew cousin

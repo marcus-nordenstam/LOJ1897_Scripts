@@ -9,10 +9,10 @@
     (try
       (role ?other {@self close-to ?other}
                    -{@self confidant ?other}
-                   -{@self (kin-labels spouse) ?other}
+                   -{@self (kinship-labels kin family) ?other}
         (effects (begin-belief {@self confidant ?other}))))
     (try
       (role ?other {@self confidant ?other}:?confidant
         (when (or (none {@self close-to ?other})
-                  (substantial (any {@self (kin-labels spouse) ?other}))))
+                  (substantial (any {@self (kinship-labels kin family) ?other}))))
         (effects (end-belief ?confidant))))))
