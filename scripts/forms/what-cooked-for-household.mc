@@ -1,3 +1,3 @@
 ; The household ?cook cooks for.
-(define-form <cooked-for-by ?cook>
+(define-form <what-cooked-for-household ?cook>
   {cook ?cook})
