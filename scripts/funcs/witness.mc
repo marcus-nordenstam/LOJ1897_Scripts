@@ -225,16 +225,21 @@
         (case ?progressive (set-msg-rider ?said aspect progressive))
         (else ?said)))
 
-; The answer to a question of <seen-at ?where ?when>: what he saw done there then, told to ?asker as
-; ?riders say.
-(define-func told-seen (?asker ?riders ?where ?when)
+; The answer to a question of ?description, a <seen-at ?where ?when>: what he saw done there then,
+; told to ?asker as ?riders say.
+(define-func told-seen (?asker ?riders ?description)
+  (bind (nth 0 ?description) ?asked)
+  (bind (eval (place-of ?asked)) ?where)
   (if (unsubstantial ?where)
       (then @unknown)
-      (else (telling (what-was-seen ?where ?when) ?riders ?asker))))
+      (else (telling (what-was-seen ?where (eval (start-time ?asked))) ?riders ?asker))))
 
-; The answer to a question of <doing ?who ?when>: what ?who was doing or did then, told to ?asker as
-; ?riders say.
-(define-func told-doing (?asker ?riders ?who ?when)
+; The answer to a question of ?description, a <doing ?who ?when>: what ?who was doing or did then,
+; told to ?asker as ?riders say.
+(define-func told-doing (?asker ?riders ?description)
+  (bind (nth 0 ?description) ?asked)
+  (bind (eval ?asked.subject) ?who)
+  (bind (eval (start-time ?asked)) ?when)
   (or-idle (telling (doing-during ?who ?when) ?riders ?asker) ?who ?when))
 
 ; The telling ?told of what ?who was doing during ?when, else, when he holds no act of ?who then but
@@ -245,17 +250,22 @@
         (case (substantial (any <doing ?who ?when>)) (formulaic [] response idle ?who))
         (else (or-habit ?who ?when))))
 
-; The answer to a question of <whereabouts ?who ?when>: where he was then, the space of the latest
-; begun, else what ?who is wont to do then (or-habit).
-(define-func told-whereabouts (?asker ?riders ?who ?when)
+; The answer to a question of ?description, a <whereabouts ?who ?when>: where he was then, the space
+; of the latest begun, else what ?who is wont to do then (or-habit).
+(define-func told-whereabouts (?asker ?riders ?description)
+  (bind (nth 0 ?description) ?asked)
+  (bind (eval ?asked.subject) ?who)
+  (bind (eval (start-time ?asked)) ?when)
   (bind (any <whereabouts ?who ?when [/order latest]>) ?where)
   (if (substantial ?where)
       (then ?where)
       (else (or-habit ?who ?when))))
 
-; The answer to a question of <put-on ?who ?article>: when he put it on, as reckoned-time says it.
-(define-func told-put-on (?asker ?riders ?who ?article)
-  (reckoned-time (any <put-on ?who ?article>)))
+; The answer to a question of ?description, a <put-on ?who ?article>: when he put it on, as
+; reckoned-time says it.
+(define-func told-put-on (?asker ?riders ?description)
+  (bind (nth 0 ?description) ?asked)
+  (reckoned-time (any <put-on (eval ?asked.subject) (eval ?asked.target)>)))
 
 ; HABIT (W1 C3) - when nothing he holds of that time answers: the places ?who frequents in the
 ; parts of the day ?when reaches into, the habit tally's {?who frequent <building> <part of the
