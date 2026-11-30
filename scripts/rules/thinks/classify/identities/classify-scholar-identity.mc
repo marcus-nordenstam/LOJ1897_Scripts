@@ -4,7 +4,7 @@
   (rng-stream behaviour)
   (belief {@self class-situation ?}
     (effects
-      (mint-band {@self identity}
+      (mint-band {@self role}
         (* (competent-in [k academic-field])
            (- 1.0 (competent-in [k primary-school-curriculum]))
            (- 1.0 (competent-in [k secondary-school-curriculum])))

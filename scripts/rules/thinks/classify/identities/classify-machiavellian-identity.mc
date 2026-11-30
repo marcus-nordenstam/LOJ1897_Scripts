@@ -5,6 +5,6 @@
   (belief {@self machiavellianism ?machiavellianism}
               {@self class-situation ?}
     (effects
-      (mint-band {@self identity}
+      (mint-band {@self role}
         (>= ?machiavellianism (identity-machiavellian-min))
         [k machiavellian-role] 0.5))))

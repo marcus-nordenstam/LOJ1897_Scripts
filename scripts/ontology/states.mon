@@ -91,9 +91,9 @@
 ; to fancy/desire/crave verb-state beliefs (the same regulator/
 ; regulated split as warmth/esteem/trust). crush-forms reads the
 ; attraction verb.
-; identity: the salient role(s) an NPC self-identifies as
+; role: the salient role(s) an NPC self-identifies as
 ; (parent / spouse / worker / christian / ...). Each
-; identity is a held belief that biases categorize
+; role is a held belief that biases categorize
 ; thresholds, deliberate affinities, and the
 ; justify-narrative pick. Non-@excl: an NPC may hold
 ; multiple identities simultaneously; their composite is
@@ -101,7 +101,7 @@
 ; state by the identity classifiers (kids -> parent,
 ; job -> worker, ...); explicit identity-adoption events
 ; may extend the set.
-(.state identity (.appraisal_input) (.tar [k role]))
+(.state role (.appraisal_input) (.tar [k role]))
 
 ; Relational stance (see Docs/social/relational_stance.md) - the durable, signed,
 ; per-target orientation toward another person: the slow leaky integral
@@ -159,7 +159,7 @@
 (.state fondness (.tar ?) (.self-known))
 (.state aversion (.tar ?) (.self-known))
 
-; seem - the abduced-IMPRESSION relation (abduction v2): an
+; impression - the abduced-IMPRESSION relation (abduction v2): an
 ; observer's perceived-character conclusion about another person,
 ; minted by abduce_witnessed_episode when a witnessed episode's
 ; emitting gate reads a trait attr mapped by an
@@ -167,7 +167,7 @@
 ; definitions/signals.mc. The target is an impression KIND leaf
 ; (concepts.mon). Non-@excl: a person can seem hot-tempered AND
 ; cruel - each leaf is an independent conclusion.
-(.state seem (.tar [k impression]))
+(.state impression (.tar [k impression]))
 
 ; Construals are tags, not beliefs. Each construal is one of
 ; the construed-act sub-kinds in concepts.mon (wrong-act,
@@ -453,9 +453,9 @@
 ; @self and from witnessed character for a tracked other (thinks/classify/conduct/).
 (.state honesty (.tar [k conduct-level] @excl))
 (.state sobriety (.tar [k conduct-level] @excl))
-; piety - outward observance, a piety-band banded per (observer, subject) from the worship
+; piety - outward observance, a piety banded per (observer, subject) from the worship
 ; the observer holds of the subject; the subject's true faith is his devoutness attr.
-(.state piety (.tar [k piety-band] @excl))
+(.state piety (.tar [k piety] @excl))
 (.state diligence (.tar [k conduct-level] @excl))
 (.state decorum (.tar ? @excl) (.range 0 1))
 (.state generosity (.tar [k conduct-level] @excl))
@@ -629,9 +629,6 @@
 (.state workplace (.tar [k building|space] @object @excl))
 (.state wrong-act (.tar [k wrong-act] @object))
 
-; A task someone means to do; the func-contract fixture kind_value.mc reads it.
-(.state todo (.tar [k task]))
-
 ; A job's working hours, a weekly interval: one relation per distinct interval.
 (.state working-hours (.tar ?))
 ; A church's hours of divine service, a weekly interval: one relation per service.
@@ -665,6 +662,6 @@
 (.state prototype)
 (.state rain (.tar [k strength-measurement] @excl))
 (.state sexual-orient (.tar @excl))
-(.state sky (.tar [k sky-condition] @excl))
+(.state sky (.tar [k sky] @excl))
 (.state snow (.tar [k strength-measurement] @excl))
 (.state wind (.tar [k strength-measurement] @excl))

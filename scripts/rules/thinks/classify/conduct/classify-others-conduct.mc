@@ -16,19 +16,19 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-others-conduct
-  ; Per-observer: re-bands a tracked ?other from the impressions @self holds of them (seem /
+  ; Per-observer: re-bands a tracked ?other from the impressions @self holds of them (impression /
   ; the held-lax bands). The mint-band hysteresis makes a same-band value a no-op.
   (rng-stream behaviour)
 
-  (role ?other (or {?other seem ?}
+  (role ?other (or {?other impression ?}
                    {?other honesty|generosity [k lax]})
 
     (effects
       (mint-band-about {?other honesty}
-        (clamp (+ (prob {?other seem [k callous]})
-                  (prob {?other seem [k selfish]})) 0.0 1.0)
+        (clamp (+ (prob {?other impression [k callous]})
+                  (prob {?other impression [k selfish]})) 0.0 1.0)
         [k lax] 0.5)
       (mint-band-about {?other generosity}
-        (clamp (+ (prob {?other seem [k callous]})
-                  (prob {?other seem [k selfish]})) 0.0 1.0)
+        (clamp (+ (prob {?other impression [k callous]})
+                  (prob {?other impression [k selfish]})) 0.0 1.0)
         [k lax] 0.5))))

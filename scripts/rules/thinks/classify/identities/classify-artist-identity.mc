@@ -3,6 +3,6 @@
   (rng-stream behaviour)
   (belief {@self class-situation ?}
     (effects
-      (mint-band {@self identity}
+      (mint-band {@self role}
         (* (competent-in [k performance-art]) (- 1.0 (competent-in [k music])))
         [k artist-role] 0.5))))

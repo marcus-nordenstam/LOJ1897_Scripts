@@ -21,14 +21,17 @@
         ; the moment both are named the same - a face cannot be said, so the reported man never
         ; holds one. A man is told from others within 30 m; from there to 60 m he is seen only
         ; while salient, and then faceless; beyond 60 m he is not seen.
+        ; A [q human blonde] is a man whose head hair is blonde: hair colour and style are his
+        ; head-hair's, never his beard's.
         (human (.anchors (.prefer face name)) (.recognized-within 30) (.salient-within 60)
+               (.feature head-hair hair-color hair-style)
           (.decorations
-            (.states physical-mobility alertness satiety ease stimulation company obligation todo frequent facing
+            (.states physical-mobility alertness satiety ease stimulation company obligation frequent facing
                     know withhold avoid meet threaten
-                    value justify identity
+                    value justify role
                     adore like dislike detest revere admire disdain despise favourite fondness aversion
                     rely trust distrust mistrust cherish begrudge hate fancy desire crave wary dread
-                    terror seem violent-to thief-to own
+                    terror impression violent-to thief-to own
                     hold owe inherit
                     member-of participant backed-by suspect host venue
                     held-on skill-level
