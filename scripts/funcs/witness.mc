@@ -238,22 +238,18 @@
         (case ?progressive (set-msg-rider ?said aspect progressive))
         (else ?said)))
 
-; What he saw done at ?where by anyone but himself, the acts ?seen describes, told to ?asker as what
-; was going on; @unknown when he does not know the place.
-(define-func seen-teller (?asker ?where ?seen)
-  (if (unsubstantial ?where)
-      (then @unknown)
-      (else (acts-teller (acts-seen ?seen) [/aspect progressive] ?asker))))
+; What he saw done by anyone but himself, the acts ?seen describes, told to ?asker as what was going on.
+(define-func seen-teller (?asker ?seen)
+  (acts-teller (acts-seen ?seen) [/aspect progressive] ?asker))
 
 ; "What did you see there then?"
 (define-func what-seen (?asker ?where ?when)
-  (seen-teller ?asker ?where <seen-at ?where ?when>))
+  (seen-teller ?asker <seen-at ?where ?when>))
 
 ; What ?who was doing or did during ?when, his acts ?doing describes at the top of their chains, told
 ; to ?asker as ?riders say.
 (define-func doing-teller (?asker ?riders ?who ?when ?doing)
-  (bind (cond (case (unsubstantial ?who) []) (else (top-acts ?doing))) ?acts)
-  (or-idle (acts-teller ?acts ?riders ?asker) ?who ?when))
+  (or-idle (acts-teller (top-acts ?doing) ?riders ?asker) ?who ?when))
 
 ; "What was he doing then?"
 (define-func what-doing (?asker ?who ?when)
@@ -274,7 +270,7 @@
 ; Where ?who was during ?when, the place ?whereabouts describes, else what ?who is wont to do then
 ; (or-habit).
 (define-func place-teller (?who ?when ?whereabouts)
-  (bind (cond (case (unsubstantial ?who) @unknown) (else (highest /start ?whereabouts))) ?where)
+  (bind (highest /start ?whereabouts) ?where)
   (cond (case (unsubstantial ?where) (or-habit ?who ?when))
         (else ?where)))
 
