@@ -72,32 +72,19 @@
               (then (bind ?who ?far) (break))))))
   ?far)
 
-; (answers-to ?speaker) - @self is bound to heed ?speaker's hail: his master, his mother or
-; his father.
-(define-func answers-to (?speaker)
-  (any {@self master|mother|father ?speaker}))
-
-; (law-officer ?x) - @self believes ?x holds a job of a law officer's kind.
-(define-func law-officer (?x)
-  (substantial (any {?x job [k law-officer]})))
-
-; (authority-hail ?speaker) - ?speaker hails @self as an officer of the law: an obligation every man
-; takes up, a crime behind him or none - he lies or stalls inside the talk, never refuses it.
-(define-func authority-hail (?speaker)
-  (law-officer ?speaker))
-
-; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's, or one
-; from a man he answers to.
+; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's - an
+; obligation every man takes up, a crime behind him or none: he lies or stalls inside the talk, never
+; refuses it - or one from a man he answers to.
 (define-func obligation-hail (?speaker)
-  (or (authority-hail ?speaker) (answers-to ?speaker)))
+  (or (matches ?speaker <lawman>) (matches ?speaker <answered-to-by @self>)))
 
 ; (hail-utility ?speaker) - the utility to @self of taking up ?speaker's hail, as a packed utility: an
 ; obligation when it is a law officer's, or when he answers to ?speaker -
 ; each above a Sunday's church - else a want at its default. What ?speaker is to him is the act's
 ; own utility (act-utility).
 (define-func hail-utility (?speaker)
-  (cond (case (authority-hail ?speaker) (utility obligation (k-hail-authority-value)))
-        (case (answers-to ?speaker) (utility obligation (k-hail-answers-to-value)))
+  (cond (case (matches ?speaker <lawman>) (utility obligation (k-hail-authority-value)))
+        (case (matches ?speaker <answered-to-by @self>) (utility obligation (k-hail-answers-to-value)))
         (else (utility want (k-hail-want-value)))))
 
 ; (hail-response ?opening) - the response a hail's opening asks for: a man who introduced

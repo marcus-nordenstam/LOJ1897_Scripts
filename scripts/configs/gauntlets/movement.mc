@@ -84,10 +84,10 @@
 (define-func movement-employ-at-address (?man ?premises)
   (attr ?premises address): ?address
   (enter-mind ?man)
-  (o [k org] {@o name [n Movement Works]}): ?org
+  (o [k org] [n Movement Works]): ?org
   (begin-belief {?org name [n Movement Works]})
   (begin-belief {?org workplace ?address})
-  (o [k job] {@o org ?org}): ?job
+  (o [k job] {org ?org}): ?job
   (begin-belief {?job org ?org})
   (begin-belief {@self job ?job})
   (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #22:00)})

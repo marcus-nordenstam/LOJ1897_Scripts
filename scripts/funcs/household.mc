@@ -48,10 +48,6 @@
       (then (bb-public-clear ?household bbk-cook)))
   (end-belief {@self member-of ?household}))
 
-; (cooks-for ?household) - @self knows himself the one who cooks for ?household.
-(define-func cooks-for (?household)
-  (substantial (any {?household cook @self})))
-
 ; (cook-claim-of ?role) - @self's claim, as ?role, to cook for his household: what he knows of
 ; himself, written on his record so every member reads the one number.
 (define-func cook-claim-of (?role)

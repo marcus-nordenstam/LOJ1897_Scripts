@@ -7,7 +7,7 @@
 (task {@self provision ?shop}:?provision
   (belief-timeout 2 h)
   (tar [k shop] @object)
-  (role ?household [k household] {@self member-of ?household} (cooks-for ?household)
+  (role ?household [k household] {@self member-of ?household} <cooked-for-by @self>
   (role ?home {@self home ?home}
               (spatial ?home room [k kitchen]): ?kitchen
     (and

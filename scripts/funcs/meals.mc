@@ -39,7 +39,7 @@
 
 ; (meal-known ?meal ?home) - @self holds when ?meal, a kind of meal, is held at ?home.
 (define-func meal-known (?meal ?home)
-  (bind (o /known ?meal {@o venue ?home}) ?mk-meal)
+  (bind (o /known <meal-at ?meal ?home>) ?mk-meal)
   (and (substantial ?mk-meal) (substantial (any <when ?mk-meal>))))
 
 ; (meal-hours ?meal) - the hours a household's cook sets ?meal, a kind of meal, on.

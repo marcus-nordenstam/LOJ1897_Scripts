@@ -13,7 +13,7 @@
   (bind (honour-title ?person) ?honour)
   (cond (case (is-kin ?person) @true)
         (case (substantial ?honour) ?honour)
-        (case (or (a-child ?person) (shared-friend ?person ?listener)) @true)
+        (case (or (matches ?person <a-child>) (shared-friend ?person ?listener)) @true)
         (else (what-title ?person))))
 
 ; (name-after-title ?person ?title) - the word @self says after ?title for ?person: his first name
@@ -38,10 +38,6 @@
 ; ?person is @self's kin: a tie of blood or marriage.
 (define-func is-kin (?person)
   (substantial (any {@self parent|mother|father|brother|sister|sibling|half-sibling|grandmother|grandfather|grandparent|grandchild|aunt|uncle|niece|nephew|cousin|mother-in-law|father-in-law|parent-in-law|sister-in-law|brother-in-law|sibling-in-law|daughter-in-law|son-in-law|child-in-law|stepmother|stepfather|stepchild|child|spouse|fiancee ?person})))
-
-; ?person is a child, by his age.
-(define-func a-child (?person)
-  (substantial (any {?person age-band infant|juvenile|adolescent})))
 
 ; @self and ?listener are both friends of ?person.
 (define-func shared-friend (?person ?listener)

@@ -96,7 +96,7 @@
     (if (table-match (attr ?reg writing) worker (name @self) job ?head-role job-id ?soh-line
                                           shift ?soh-shift)
         (then
-          (o ?head-role {@o org ?org} {@o job-id ?soh-line}): ?job
+          (o ?head-role <job-seat ?org ?soh-line>): ?job
           (begin-belief {?job org ?org})
           (begin-belief {?job job-id ?soh-line})
           (begin-belief {@self job ?job})

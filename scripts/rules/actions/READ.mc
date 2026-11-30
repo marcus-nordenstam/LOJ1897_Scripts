@@ -49,8 +49,8 @@
                              [/job-id ?vline] [/level ?vlevel] [/salary ?vsalary] [/shift ?vshift])
                  (substantial ?vjk) (substantial ?vorg-name) (substantial ?vline))
             (then
-              (o [k org] {@o name ?vorg-name}): ?vorg
-              (o ?vjk {@o org ?vorg} {@o job-id ?vline}): ?vjob
+              (o [k org] ?vorg-name): ?vorg
+              (o ?vjk <job-seat ?vorg ?vline>): ?vjob
               (begin-belief {?vjob org ?vorg})
               (begin-belief {?vjob job-id ?vline})
               ; The description lands once, on the first offer read about this seat.
@@ -68,8 +68,8 @@
                              [/job-kind ?vjk] [/org-name ?vorg-name] [/job-id ?vline])
                  (substantial ?vjk) (substantial ?vorg-name) (substantial ?vline))
             (then
-              (o [k org] {@o name ?vorg-name}): ?vorg
-              (o ?vjk {@o org ?vorg} {@o job-id ?vline}): ?vjob
+              (o [k org] ?vorg-name): ?vorg
+              (o ?vjk <job-seat ?vorg ?vline>): ?vjob
               (begin-belief {?vjob org ?vorg})
               (begin-belief {?vjob job-id ?vline}))))
       (on [k job-posting]
@@ -78,12 +78,12 @@
                              [/apply-at ?apply-at])
                  (substantial ?jk) (substantial ?org-name) (substantial ?apply-at))
             (then
-              (o [k org] {@o name ?org-name}): ?org
+              (o [k org] ?org-name): ?org
               ; The seat is (org, job-id) - the notice's own reference. Two readings of
               ; ONE vacancy land on one object; two vacancies of the same kind at the
               ; same org stay two. Without the id both collapse into `a clerk's place
               ; there`, which is neither.
-              (o ?jk {@o org ?org} {@o job-id ?job-id}): ?job
+              (o ?jk <job-seat ?org ?job-id>): ?job
               (begin-belief {?job org ?org})
               (begin-belief {?job job-id ?job-id})
               (if -{?org workplace ?} (then (begin-belief {?org workplace ?apply-at}))))))
@@ -114,11 +114,11 @@
               (bind ?employee-register.subject ?eorg)
               (for-each-row (attr ?doc writing) [/job-id ?eline] [/worker ?ewname] [/job ?ejk]
                             [/advertise-date ?ead]
-                (o ?ejk {@o org ?eorg} {@o job-id ?eline}): ?ejob
+                (o ?ejk <job-seat ?eorg ?eline>): ?ejob
                 (begin-belief {?ejob org ?eorg})
                 (begin-belief {?ejob job-id ?eline})
                 (if (substantial ?ewname)
-                    (then (o [k human] {@o name ?ewname}): ?eworker
+                    (then (o [k human] ?ewname): ?eworker
                           (if -{?eworker job ?ejob}
                               (then (for-each ?holder-of-job (every {? job ?ejob})
                                       (end-belief ?holder-of-job))
@@ -136,15 +136,15 @@
                  (substantial ?aname) (substantial ?ahome) (substantial ?ajk)
                  (substantial ?aorg-name) (substantial ?aline) (substantial ?adate))
             (then
-              (o [k human] {@o name ?aname}): ?applicant
+              (o [k human] ?aname): ?applicant
               (begin-belief {?applicant name ?aname})
-              (o [k building] {@o address ?ahome}): ?ahouse
+              (o [k building] ?ahome): ?ahouse
               (begin-belief {?ahouse address ?ahome})
               (begin-belief {?applicant home ?ahouse})
               ; The SEAT he asked for, by the org's name and the line - the same object the
               ; officer's own book read landed on.
-              (o [k org] {@o name ?aorg-name}): ?aorg
-              (o ?ajk {@o org ?aorg} {@o job-id ?aline}): ?ajob
+              (o [k org] ?aorg-name): ?aorg
+              (o ?ajk <job-seat ?aorg ?aline>): ?ajob
               (begin-belief {?ajob org ?aorg})
               (begin-belief {?ajob job-id ?aline})
               (if -{?applicant apply-for ?ajob /ever}
@@ -162,13 +162,13 @@
                  (substantial ?iokind) (substantial ?ihost-name)
                  (substantial ?iheld-on))
             (then
-              (o [k human] {@o name ?ihost-name}): ?ihost
-              (o ?iokind {@o host ?ihost} {@o held-on ?iheld-on}): ?iocc
+              (o [k human] ?ihost-name): ?ihost
+              (o ?iokind {host ?ihost} {held-on ?iheld-on}): ?iocc
               (begin-belief {?iocc host ?ihost})
               (begin-belief {?iocc held-on ?iheld-on})
               (if (and (substantial ?ivenue) -{?iocc venue ?})
-                  (then (cond (case (eq (address-premises ?ivenue) (address-household ?ivenue)) (o [k building] {@o address ?ivenue}))
-                              (else (o [k unit] {@o address ?ivenue}))): ?ivenue-obj
+                  (then (cond (case (eq (address-premises ?ivenue) (address-household ?ivenue)) (o [k building] ?ivenue))
+                              (else (o [k unit] ?ivenue))): ?ivenue-obj
                         (begin-belief {?iocc venue ?ivenue-obj})))
               ; The appointment itself: the host invited him, what the attend chain's guest rung reads.
               (begin-belief {?ihost invite-guest @self ?iocc /succ}))))

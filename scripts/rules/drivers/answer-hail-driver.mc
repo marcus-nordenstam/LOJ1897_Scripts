@@ -62,7 +62,7 @@
 (define-func rebuff-value () (k-rebuff-value))
 
 (define-func despises (?speaker)
-  (and (substantial (any {@self despise ?speaker})) (not (answers-to ?speaker))))
+  (and (substantial (any {@self despise ?speaker})) (not (matches ?speaker <answered-to-by @self>))))
 
 (driver answer-hail-driver
   (role ?talk (bb-public-every ?talk bbk-hail @self)

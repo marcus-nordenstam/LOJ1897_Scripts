@@ -40,7 +40,7 @@
                 (any {?job job-id ?line})
                 (kind ?job): ?jk
                 (msg /utterable [] {@self name ?myname}
-                               {@self accept-job-offer (o ?jk {@o org ?org} {@o job-id ?line})}): ?msg
+                               {@self accept-job-offer (o ?jk <job-seat ?org ?line>)}): ?msg
                 (check ?msg)
                 (maintain-intent {@self intent {@self SAY ?msg ?officer}})))))
 

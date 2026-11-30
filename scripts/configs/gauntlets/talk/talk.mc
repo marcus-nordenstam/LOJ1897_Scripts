@@ -100,7 +100,7 @@
   (enter-mind ?who)
   (observe ?home): ?ckm-home
   (for-each-row household_meals [/meal ?ckm-kind] [/held-on ?ckm-held-on]
-    (o ?ckm-kind {@o venue ?ckm-home}): ?ckm-meal
+    (o <meal-at ?ckm-kind ?ckm-home>): ?ckm-meal
     (begin-belief {?ckm-meal held-on ?ckm-held-on}))
   (exit-mind))
 
