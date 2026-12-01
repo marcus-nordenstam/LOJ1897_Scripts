@@ -30,20 +30,20 @@
 :: realize-only
 .
 
-; A time reckoned from the meal before it, when he no longer knows the clock exactly: the meal, and the
-; clock it puts the time at.
-"well ++, it was after my $meal(KIND) ++, so $t(NP)"
-(msg [] $t(NP) {?_I /past eat $meal(KIND) ?})
+; A time reckoned from the episode before it he knows better, when he no longer knows the clock
+; exactly: the episode it came after, and the clock it puts the time at.
+"well ++, it was after $st(ST) ++, so $t(NP)"
+(msg [] $t(NP) (following $st(ST)))
 :: realize-only
 .
 
-"after my $meal(KIND) ++, $t(NP)"
-(msg [] $t(NP) {?_I /past eat $meal(KIND) ?})
+"after $st(ST) ++, $t(NP)"
+(msg [] $t(NP) (following $st(ST)))
 :: realize-only terse curt
 .
 
-"let me think ++ - I had had my $meal(KIND) ++, so it was $t(NP)"
-(msg [] $t(NP) {?_I /past eat $meal(KIND) ?})
+"let me think ++ - it was after $st(ST) ++, so it was $t(NP)"
+(msg [] $t(NP) (following $st(ST)))
 :: realize-only elaborated flowery
 .
 
@@ -71,10 +71,10 @@
 :: realize-only
 .
 
-; When a thing began that he never saw begin: that he does not know, and a beat of it going on at the
-; clock he surely saw it at.
-"I don't know ++, but $who(NP) had it on at $t(NP)"
-(msg [] @unknown (msg [] $t(NP) {$who(NP) wear ? ?}))
+; When a thing began that he never saw begin: that he does not know, and the beat of it going on at
+; the clock he surely saw it at.
+"I don't know ++, but $beat(MSG)"
+(msg [] @unknown $beat(MSG))
 :: realize-only
 .
 

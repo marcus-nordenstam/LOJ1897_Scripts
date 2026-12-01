@@ -24,7 +24,7 @@
 (define-func where-home (?who ?tense)
   (any <what-home ?who ?tense>))
 
-; When ?occasion is held: an occasion, or a description of one (<meal-at ..>).
+; When ?occasion is held: an occasion, or a description of one (<occasion-at ..>).
 (define-func when-held (?occasion)
   (any <when ?occasion>))
 

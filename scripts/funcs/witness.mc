@@ -277,17 +277,17 @@
 (define-func where-was (?who ?when)
   (place-teller ?who ?when <whereabouts ?who ?when>))
 
-; The part of the day ?band of the day ?person died, past midnight for the night.
-(define-func death-band (?person ?band)
-  (band-interval (start-time (any <dead ?person>:@o)) ?band))
+; The part of the day ?band of the day the event ?event describes began, past midnight for the night.
+(define-func band-of (?event ?band)
+  (band-interval (start-time (any ?event)) ?band))
 
 ; "Where were you the night he died?"
-(define-func where-was-band-of (?who ?person ?band)
-  (where-was ?who (death-band ?person ?band)))
+(define-func where-was-band-of (?who ?event ?band)
+  (where-was ?who (band-of ?event ?band)))
 
-; "When did he put it on?"
-(define-func when-put-on (?who ?article)
-  (reckoned-time (any <put-on ?who ?article>)))
+; "When did it begin?" - the episode ?episode describes, reckoned from memory.
+(define-func when-began (?episode)
+  (reckoned-time (any ?episode)))
 
 ; HABIT (W1 C3) - when nothing he holds of that time answers: the places ?who frequents in the
 ; parts of the day ?when reaches into, the habit tally's {?who frequent <building> <part of the

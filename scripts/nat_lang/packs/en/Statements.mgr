@@ -1234,6 +1234,11 @@ $form(FORM)
 .
 
 ; What a thing is: isa takes a kind and nothing else.
+; What a man wears: "Zelie Dupre wore a bowler".
+" $sub_np(NP) $verb(VERB|wear) $item(INDEF_KIND) "
+{$sub_np(NP) /riders $verb(VERB|wear) wear $item(INDEF_KIND) ?}
+.
+
 " $sub_np(NP) $verb(VERB|be) $kind(INDEF_KIND) "
 {$sub_np(NP) /riders $verb(VERB|be) isa $kind(INDEF_KIND)}
 .

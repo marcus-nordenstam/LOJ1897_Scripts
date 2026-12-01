@@ -1038,35 +1038,43 @@
 ; town" (Messages.mgr :: when:town-place).
 (define-func town-place (?place)
   (is-a ?place [k town]))
-; (time-anchor-before ?episode) - the meal @self remembers ending within k-time-anchor-hours before
-; ?episode began, the latest of them: what he reckons a time he no longer knows exactly from.
-; @nothing when there is none.
+; (time-anchor-before ?episode) - what @self reckons a time he no longer knows exactly from: of the
+; episodes he holds, his own or of ?episode's subject, that ended before ?episode began, within
+; k-reckoning-lookback-hours, and whose end he knows better than ?episode's start, the one that ended
+; last. @nothing when there is none.
 (define-func time-anchor-before (?episode)
-  (bind @nothing ?anchor)
-  (bind (start-time ?episode) ?began)
-  (for-each ?eat (every {@self eat ? ? /past})
-    (bind (end-time ?eat) ?ended)
-    (if (and (< ?ended ?began)
-             (> ?ended (- ?began (seconds k-time-anchor-hours h)))
-             (or (unsubstantial ?anchor) (> ?ended (end-time ?anchor))))
-        (then (bind ?eat ?anchor))))
-  ?anchor)
+  (later-ended (anchor-of @self ?episode) (anchor-of ?episode.subject ?episode)))
+
+; Of ?who's episodes, the one that ended last before ?episode began, its end known better than
+; ?episode's start (time-anchor-before).
+(define-func anchor-of (?who ?episode)
+  (highest /end <{?who ? ? /during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
+                                             (start-time ?episode))}
+                  (where (and (!= @o ?episode) (< (end-time @o) (start-time ?episode))
+                              (< (recall-grade /end @o) (recall-grade /start ?episode))))>:@o))
+
+; Of ?a and ?b, episodes or nothing, the one that ended later.
+(define-func later-ended (?a ?b)
+  (cond (case (unsubstantial ?a) ?b)
+        (case (unsubstantial ?b) ?a)
+        (case (> (end-time ?b) (end-time ?a)) ?b)
+        (else ?a)))
 
 ; (reckoned-time ?episode) - when @self says ?episode began, as a beat says it, the clock and the episode:
-; the clock he remembers, and, once he no longer knows it exactly, the line that reckons it from the
-; meal before it - the clock, the meal and the episode, said "it was after my supper, so maybe ten
-; o'clock?". A start he never saw is not known: the line says so, and the beat of it going on at the clock
-; he surely saw it at, "I don't know, but she had it on at eight".
+; the clock he remembers, and, once he no longer knows it exactly, the clock he reckons from the episode
+; before it he knows better (time-anchor-before), the line saying it after that episode - "it was after the
+; church service, so about noon". A start he never saw is not known: the line says so, and the beat of it
+; going on at the clock he surely saw it at, "I don't know, but she was wearing it at eight".
 (define-func reckoned-time (?episode)
   (bind (recalled-clock /start ?episode) ?clock)
   (bind (time-anchor-before ?episode) ?anchor)
   (bind (recalled-clock /start /seen ?episode) ?seen)
   (cond (case (and (unknown ?clock) (unknown ?seen)) (msg /utterable /reply [] @unknown))
-        (case (unknown ?clock) (msg /utterable /reply [] @unknown (msg [] ?seen ?episode)))
+        (case (unknown ?clock) (msg /utterable /reply [] @unknown (msg [/aspect progressive] ?seen ?episode)))
         (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
           (msg /utterable /reply [] ?clock ?episode))
-        (else (bind (recalled-clock /start /told ?episode) ?told)
-              (msg /utterable /reply [] ?told ?anchor ?episode))))
+        (else (bind (reckoned-clock ?anchor ?episode) ?reckoned)
+              (msg /utterable /reply [] ?reckoned (following ?anchor) ?episode))))
 
 ; (answer-as-sure ?line ?qs ?partner) - ?line, the answer to ?partner's question ?qs, as sure as @self
 ; is of what it says: a line he would swear to rides nothing, any other how sure he is.
@@ -1321,8 +1329,8 @@
 ; further than the second (tasks/take-talk-spot-task.mc).
 (define-const k-talk-spot-near-m 1.0)
 
-; How long after a meal a man still reckons a time from it: "it was after my supper, so ..".
-(define-const k-time-anchor-hours 6)
+; How far back a man looks for an episode to reckon a time he no longer knows from.
+(define-const k-reckoning-lookback-hours 6)
 
 ; The politeness above which a man who feels nothing for a misfortune he is told of shows a
 ; sympathy he does not feel.

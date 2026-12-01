@@ -143,7 +143,7 @@
 
 ; When an occasion is held, as the one asked knows it: a meal at a home, or one he knows of.
 "when is $what(NP) at $where(Q_NP)"
-(when-held <meal-at $what(NP) $where(Q_NP)>)
+(when-held <occasion-at $what(NP) $where(Q_NP)>)
 .
 "when is $what(NP)"
 (when-held $what(NP))
@@ -187,7 +187,7 @@
 ; No memory -> @unknown ("I don't know"). The answerer is ?_you (the suspect
 ; being questioned).
 "where were you the night $person(Q_NP) [was #kill-verb|died]"
-(where-was-band-of ?_you $person(Q_NP) [k night])
+(where-was-band-of ?_you <dead $person(Q_NP)>:@o [k night])
 .
 
 ; specific interest (do you like X)
@@ -642,10 +642,10 @@
 ; --- 10. ALIBI (extends the crime-night set already above) -------------------
 
 "can you account for your whereabouts the night $person(Q_NP) died"
-(where-was-band-of ?_you $person(Q_NP) [k night])
+(where-was-band-of ?_you <dead $person(Q_NP)>:@o [k night])
 .
 "where were you the morning $person(Q_NP) was #kill-verb"
-(where-was-band-of ?_you $person(Q_NP) [k morning])
+(where-was-band-of ?_you <dead $person(Q_NP)>:@o [k morning])
 .
 
 ; Where a man was at a time the asker names (Times.mgr): "where were you at nine last night",
@@ -739,10 +739,10 @@
 (was-wearing $who(Q_NP) $article(KIND|/isa|prop) ?_then)
 .
 "when did $who(Q_NP) put [the|a|her|his|their] $article(KIND|/isa|prop) on"
-(when-put-on $who(Q_NP) $article(KIND|/isa|prop))
+(when-began <put-on $who(Q_NP) $article(KIND|/isa|prop)>)
 .
 "when did $who(Q_NP) put on [the|a|her|his|their] $article(KIND|/isa|prop)"
-(when-put-on $who(Q_NP) $article(KIND|/isa|prop))
+(when-began <put-on $who(Q_NP) $article(KIND|/isa|prop)>)
 .
 
 
