@@ -29,3 +29,7 @@
           (when (is-a (what-building ?wp) [k shop]))
           (declare-utility duty)
           (effects (maintain-proposal {@self open-till (what-building ?wp)})))))))
+
+; The building ?place is, or stands in: itself for a building, else the building that holds it.
+(define-func what-building (?place)
+  (flip (is-a ?place [k building]) ?place (spatial ?place building)))

@@ -36,13 +36,6 @@
         (case (unsubstantial ?here) @false)
         (else (and (is-a ?here [k exterior-space]) (spatial ?x space ?space)))))
 
-; The free floor spot through ?passage from where @self stands, whether or not he knows the
-; space there: in a room the free spot nearest its middle, clear of the way for whoever comes
-; through after him; out of doors at least k_passage_clear_out_m out from the doorway, further out or
-; to either side when that is taken. A search: the rung that stands him there claims it.
-(define-func passage-spot-beyond (?passage)
-  (find-spot @self [/beyond ?passage] [/near ?passage] [/at_or_near @self]))
-
 ; The space on @self's side of ?passage, where he stands to work it.
 (define-func passage-near-side (?passage)
   (spatial ?passage before (spatial @self space)))
@@ -51,18 +44,6 @@
 (define-func in-near-room (?passage)
   (passage-near-side ?passage): ?near
   (and (substantial ?near) (eq ?near (spatial @self space))))
-
-; The free stance on @self's side of ?passage from which he can reach it, to work it. @fail
-; while every such stance is taken. A search: the rung that stands him there claims it.
-(define-func passage-stance (?passage)
-  (find-spot @self [/before ?passage] [/near ?passage] [/at_or_near @self]
-                       [/can_reach ?passage]))
-
-; There is a stance on @self's side of ?passage, though others may hold every one: the door can be
-; reached at all, crowd or no crowd.
-(define-func passage-stance-exists (?passage)
-  (is-spot (find-spot @self [/before ?passage] [/near ?passage] [/at_or_near @self]
-                      [/can_reach ?passage] /unclaimed)))
 
 ; @self stands in a space of kind ?kind, as he believes it.
 (define-func stands-in-room (?kind)
@@ -73,15 +54,6 @@
 (define-func premises-searched (?place ?find)
   (or (substantial (any {@self wander ?place /succ /caused_by ?find}))
       (substantial (any {@self enter-building ?place /fail /caused_by ?find}))))
-
-; The workplace of the org he believes ?job belongs to, or @nothing.
-(define-func job-workplace (?job)
-  (bind @nothing ?workplace)
-  (if (any {?job org ?}): ?of-org
-    (then (bind ?of-org.target ?org)
-          (if (any {?org workplace ?}): ?working
-            (then (bind ?working.target ?workplace)))))
-  ?workplace)
 
 ; He knows a room of kind ?kind in ?place, a building or a unit.
 (define-func is-room-known (?kind ?place)
@@ -103,11 +75,6 @@
             (then (bind (seen-premises-at (address-premises ?address.target)) ?house)))))
   ?house)
 
-; @self stands in a building of kind ?kind, as he believes it.
-(define-func stands-in-building (?kind)
-  (tolerate (spatial @self building)): ?here
-  (and (substantial ?here) (is-a ?here ?kind)))
-
 ; Where a thing set down "at ?dest" comes to rest: a free spot where the whole thing fits, on
 ; the floor of a space or on top of anything else. @fail while no spot is free - the asking rung
 ; polls until one is. A search: the rung that sets the thing down claims it, (claim .. ?item).
@@ -115,27 +82,6 @@
   (if (is-a ?dest [k space])
       (then (find-spot ?item [/on_floor_of ?dest]))
       (else (find-spot ?item [/on_top_of ?dest]))))
-
-; Where world-gen sets a new ?kind down on a table in ?place: a free spot on a writing-desk or
-; table in any of its rooms, @fail when none has room. Mindless: the world is read as it stands
-; and nothing is claimed - each call sees what the calls before it placed.
-(define-func seed-table-spot (?place ?kind)
-  (bind @fail ?found)
-  (for-each ?room (spatial ?place rooms /env)
-    (if (is-spot ?found) (then (break)))
-    (for-each ?surface (spatial ?room contents [k furniture] /env)
-      (if (or (is-a ?surface [k writing-desk]) (is-a ?surface [k table]))
-        (then
-          (if (find-spot ?kind [/on_top_of ?surface]): ?spot
-            (then
-              (bind ?spot ?found)
-              (break)))))))
-  ?found)
-
-; Where world-gen sets a new ?kind down in ?place: on a table (seed-table-spot), else a room's floor.
-(define-func seed-rest-spot (?place ?kind)
-  (seed-table-spot ?place ?kind): ?found
-  (flip (is-spot ?found) ?found (spatial ?place room /env)))
 
 ; The better of ?best and the free spot on top of ?surface where ?item fits: the one nearer @self.
 (define-func nearer-top-spot (?item ?surface ?best)
@@ -162,43 +108,6 @@
       (then ?top)
       (else (find-spot ?item [/on_floor_of ?room] [/at_or_near @self]))))
 
-; The free spot nearest @self on a writing desk he knows in ?place, a building or a unit.
-(define-func desk-spot (?item ?place)
-  (bind @fail ?best)
-  (for-each ?room (spatial ?place rooms)
-    (for-each ?desk (spatial ?room contents [k writing-desk])
-      (bind (nearer-top-spot ?item ?desk ?best) ?best)))
-  ?best)
-
-; The outgoing mail stack @self knows in ?place, a building or a unit; @nothing when he knows none.
-(define-func out-stack-in (?place)
-  (bind @nothing ?found)
-  (for-each ?room (spatial ?place rooms)
-    (for-each ?stack (spatial ?room contents [k outgoing-mail-stack])
-      (bind ?stack ?found)))
-  ?found)
-
-; Where a shopkeeper sets the till in ?room: at one end of a counter, the end against the wall.
-(define-func till-spot (?till ?room)
-  (bind @fail ?spot)
-  (for-each ?counter (spatial ?room contents [k counter])
-    (find-spot ?till [/on_wall_of ?room] [/near ?counter]): ?wall-spot
-    (if (is-spot ?wall-spot)
-        (then (bind (find-spot ?till [/on_top_of ?counter] [/near ?wall-spot]) ?spot)
-              (if (is-spot ?spot) (then (break))))))
-  ?spot)
-
-; ?barrier bars the way as @self believes it: shut and unbroken. @nothing bars nothing.
-(define-func barred (?barrier)
-  (and (substantial ?barrier)
-       (substantial (any {?barrier opening-status [k shut]}))
-       (unsubstantial (any {?barrier integrity [k broken]}))))
-
-; ?barrier bars the way and @self believes it locked: opening it will not do.
-(define-func barred-locked (?barrier)
-  (and (barred ?barrier)
-       (substantial (any {?barrier lock-status [k locked]}))))
-
 ; The place a business or a household holds in ?bldg: its one unit, or the building itself when
 ; it holds none. A building of several units does not say which of them - the caller must.
 (define-func premises-place (?bldg)
@@ -207,14 +116,6 @@
   (cond (case (empty ?units) ?bldg)
         (case (= (count ?units) 1) (head ?units))
         (else @fail)))
-
-; Where @self stands inside a space: a free spot on its floor - in a room the one nearest its
-; middle, out of doors the one nearest him. A search: the rung that stands him there claims it.
-(define-func stand-spot-in (?space)
-  (find-spot @self [/on_floor_of ?space]
-                       [/near (flip (is-a ?space [k exterior-space]) @self ?space)] [/at_or_near @self]): ?spot
-  (check (or (not (is-spot ?spot)) (= (spatial ?spot space) ?space)))
-  ?spot)
 
 ; Where @self stands within reach of a thing or a spot: the free floor spot of its space nearest
 ; it from which he reaches it; @fail while every such stance is taken.
@@ -230,23 +131,6 @@
 (define-func stand-spot-in-reach-exists (?ent)
   (is-spot (find-spot @self [/on_floor_of (spatial ?ent space)] [/near ?ent] [/at_or_near @self]
                       [/can_reach ?ent] /unclaimed)))
-
-; Where @self stands to face a man: the free floor before his front nearest him, else beside him
-; when his front is taken - within reach of him either way.
-(define-func stand-spot-before (?person)
-  (find-spot @self [/in_front_of ?person] [/near ?person] [/at_or_near @self]
-                       [/can_reach ?person]): ?front
-  (if (is-spot ?front) (then ?front) (else (what-stand-spot-in-reach ?person))))
-
-; The box @self heads for: the one he sees, else the one he remembers. A structure he never had
-; a box for is find-building's.
-(define-func known-box (?ent)
-  (tolerate (spatial ?ent bounds)): ?seen
-  (tolerate (spatial ?ent bounds /most-recent-memory)): ?remembered
-  (cond (case (substantial ?seen) ?seen)
-        (case (substantial ?remembered) ?remembered)
-        (else @nothing)): ?known
-  ?known)
 
 ; ----------------------------------------------------------------------------
 ; seen-premises-at ?address - the building or unit @self has PERCEIVED at that address, or
@@ -266,18 +150,18 @@
         (break))))
   ?found)
 
-; The building ?place is, or stands in: itself for a building, else the building that holds it.
-(define-func what-building (?place)
-  (flip (is-a ?place [k building]) ?place (spatial ?place building)))
+; A dest go-to can reach: a spot, a thing he has placed, one he believes in some space, or one
+; whose address he knows.
+(define-func go-reachable (?dest)
+  (cond (case (is-spot ?dest) @true)
+        (else (or (perceived ?dest)
+                  (substantial (tolerate (spatial ?dest space)))
+                  (substantial (any {?dest address}))))))
 
-; building-at ?address - the building that stands at that premises address, or @nothing.
-; The world's answer, not a mind's: for the town's own services and the acts that file and
-; re-point its records.
-(define-func building-at (?address)
-  (bind @nothing ?found)
-  (for-each ?b (env-entities [k building])
-    (if (= (address-premises (attr ?b address)) (address-premises ?address))
-      (then
-        (bind ?b ?found)
-        (break))))
-  ?found)
+; A spot is placed by its own coordinates; anything else only once @self sees it standing in the
+; space he stands in, since finding where to stand by it is looking over the floor around it - a man
+; seen through a doorway stands on a floor @self does not see.
+(define-func go-in-sight (?dest)
+  (flip (is-spot ?dest)
+        @true
+        (and (visible ?dest) (within-space @self (tolerate (spatial ?dest space))))))

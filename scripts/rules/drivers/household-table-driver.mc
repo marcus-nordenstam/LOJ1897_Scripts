@@ -12,3 +12,15 @@
         (when (table-due ?meal ?held-on))
         (declare-utility errand always-pick)
         (effects (maintain-proposal {@self attend ?meal}))))))
+
+; (meal-tabled ?meal) - the household keeps its table over ?meal.
+(define-func meal-tabled (?meal)
+  (bind @false ?mtb-tabled)
+  (for-each-row household_meals [/meal ?mtb-kind] [/table ?mtb-each]
+    (if (is-a ?meal ?mtb-kind)
+        (then (bind ?mtb-each ?mtb-tabled) (break))))
+  ?mtb-tabled)
+
+; (table-due ?meal ?held-on) - the household keeps its table over ?meal, held on ?held-on, now.
+(define-func table-due (?meal ?held-on)
+  (and (due ?held-on (meal-lead ?meal) 0) (meal-tabled ?meal)))

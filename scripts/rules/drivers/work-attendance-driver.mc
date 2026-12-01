@@ -64,3 +64,14 @@
               (on-shift ?hours))
         (declare-utility duty)
         (effects (maintain-proposal {@self enter-room ?wp}))))))
+
+; Routine-drive tilt swings (worship / work). Larger than the crime buckets': a
+; drive aspect carries ONE or TWO trait rows, so each needs a wider spread to give
+; the diligent-vs-shirker / devout-vs-lax spread off a single trait.
+; The in-band VALUE a work shift carries before the disposition tilt. A bare (declare-utility <band>)
+; takes the band's default value, so the shift has to be authored on that same scale or the
+; commute (a bare (declare-utility duty)) permanently outranks being AT work and the work task never
+; promotes.
+(define-const k-work-drive-value 600.0)
+
+(define-const k-drive-mood-swing 0.3)

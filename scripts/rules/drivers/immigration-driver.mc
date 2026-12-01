@@ -64,3 +64,5 @@
 
           (effects
             (maintain-proposal {@self ADMIT-IMMIGRANT ?office})))))))
+
+(define-const k-homeostat-immigration-pressure 0.90)

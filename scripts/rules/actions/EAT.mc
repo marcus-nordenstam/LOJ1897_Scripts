@@ -28,3 +28,9 @@
     (if ?owner
         (then (record-crime @self ?owner steal steal @u @u)))
     (set-outcome ?EAT /succ)))
+
+; A served portion is one meal of bites: each bite takes a bite's minutes and relieves its share
+; of the hunger a meal relieves (half a hunger in all).
+(define-const k-bite-relief 0.16666667)
+
+(define-const k-bite-minutes 10)

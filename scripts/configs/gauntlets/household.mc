@@ -9,7 +9,7 @@
 ; all but the wedding.
 ; ----------------------------------------------------------------------------
 
-(include "introductions.mc")
+(include "gauntlet-helpers.mc")
 (include "talk/talk.mc")
 
 ; ?who knows ?other by name and where he lives, ?home, every room of it, as a man who has called

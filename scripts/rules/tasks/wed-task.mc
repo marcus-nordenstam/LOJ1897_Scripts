@@ -66,3 +66,21 @@
               (begin-belief {@self ?bond ?partner})
               (if (substantial (any {@self gender [k female]}))
                   (then (wed-into-home ?partner))))))))))
+
+; (wed-into-home ?husband) - @self, a bride, comes to live in ?husband's home and household, as
+; spouse, when she knows where he lives and does not live there already.
+(define-func wed-into-home (?husband)
+  (bind (any {?husband home ?}) ?wh-lives)
+  (if (and (substantial ?wh-lives) (unsubstantial (any {@self home ?wh-lives.target})))
+      (then (take-home ?wh-lives.target spouse))))
+
+; (held-on-start-hour ?held-on) - the hour a one-off occasion begins.
+(define-func held-on-start-hour (?held-on)
+  (hour (held-on-start ?held-on)))
+
+; Wake at the window's opening, so an attendee busy elsewhere gets the chance to set out: on the hour
+; itself, whatever second it is asked, so asking again books the one alarm.
+(define-func set-occasion-alarm (?start)
+  (set-think-alarm (- (+ (time seconds)
+                         (seconds (minutes-until-hour (- ?start k-attend-prep-lead)) min))
+                      (time second))))

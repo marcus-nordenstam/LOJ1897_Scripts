@@ -19,22 +19,6 @@
   (and (table-match wound_healing wound ?wound heal-days ?heal-days)
        (>= (elapsed /days (attr ?part wounded-at)) ?heal-days)))
 
-; The soreness an unhealed ?wound on ?part aches with, else 0.
-(define-func wound-soreness (?part ?wound)
-  (bind 0.0 ?aching)
-  (if (and (table-match wound_healing wound ?wound soreness ?soreness)
-           (not (wound-healed ?part ?wound)))
-      (then (bind ?soreness ?aching)))
-  ?aching)
-
-; The ache of ?body's unhealed wounds, the largest soreness among them.
-(define-func wound-ache (?body)
-  (bind 0.0 ?ache)
-  (for-each ?part (spatial ?body parts /env)
-    (for-each ?wound (attr-values ?part blemishes)
-      (bind (max ?ache (wound-soreness ?part ?wound)) ?ache)))
-  ?ache)
-
 (define-func wound-scars (?wound)
   (and (table-match wound_healing wound ?wound scars ?scars) (= ?scars 1)))
 

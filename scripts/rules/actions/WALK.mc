@@ -126,3 +126,32 @@
          (bb-clear ?WALK closest)
          (bb-clear ?WALK stalled)
          (bb-clear ?WALK barred-by)))
+
+; Minimum minutes a `go` act occupies, even for a ~0-distance hop (a venue right next
+; door, or a re-go to where you already stand). Floors the completion cadence so an NPC
+; cannot re-deliberate every simulated minute - defense-in-depth against destination
+; thrash. Small enough not to distort real travel; the real fix for "why re-go at all"
+; is the arriving chain firing its purpose act (see at-place-kind).
+(define-const k-go-travel-floor-min 1.0)
+
+; THE STEERED WALK. The pace a man holds on foot (m/s), the same at both hosts: Merlin's
+; (move ..) steps at it, and Grym's character integrator settles at it. And the NAV-STEERED
+; turn rates (rad/s) - the player's input responsiveness is his own and never read from here.
+(define-const k-walk-speed-mps 1.4)
+
+(define-const k-walk-delib-turn-rate 4.0)
+
+; How fast a steered man gets up to pace (m/s^2): a run's is a sprinter's start, at its pace in
+; about 0.7 s, and the walk and the debug sprint take as long to reach theirs.
+(define-const k-walk-accel-mps2 2.0)
+
+; A presented walker has ARRIVED when his centre stands within this of his spot across the
+; floor, and sets his own /succ.
+(define-const k-walk-arrive-m 0.1)
+
+; A walker who has not drawn this much closer to his spot in walk_lock_seconds cannot get
+; onto it: something stands in the way, so the spot is refused and the walk fails, and
+; whoever wanted him there finds him another.
+(define-const k-walk-lock-progress-m 0.05)
+
+(define-const k-walk-lock-seconds 3.0)

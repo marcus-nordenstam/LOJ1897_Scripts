@@ -75,3 +75,6 @@
     (set-attr @self pregnant-when @unassigned)
     (set-attr @self pregnant-by @unassigned)
     (set-outcome ?GIVE-BIRTH /succ)))
+
+; How long a delivery occupies the mother.
+(define-const k-birth-labour-minutes 240)

@@ -55,3 +55,8 @@
           (when (and (check ?org) (or (spatial @self building ?wp) (spatial @self space ?wp)) (>= (time hour) 12)))
           (declare-utility fallback)
           (effects (maintain-proposal {@self DWELL ?wp (shift-end-hour ?hours)})))))))
+
+; shift-end-hour - the hour the occurrence of ?hours now on, or next, ends at: the hour after
+; its last minute, the boundary a post-stay DWELL aims at.
+(define-func shift-end-hour (?hours)
+  (+ (hour (next-end ?hours (time seconds))) 1))

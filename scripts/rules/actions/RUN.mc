@@ -16,3 +16,7 @@
     (delib-turn-speed k-run-delib-turn-rate)
     (acceleration k-run-accel-mps2)
     (in 0.0) (out 0.0)))
+
+(define-const k-run-speed-mps 5.75)
+
+(define-const k-run-accel-mps2 8.0)

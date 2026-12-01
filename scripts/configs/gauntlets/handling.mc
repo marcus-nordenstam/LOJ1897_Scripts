@@ -21,7 +21,7 @@
 ;                 take the coins.
 ; ----------------------------------------------------------------------------
 
-(include "movement.mc")
+(include "gauntlet-helpers.mc")
 
 ; ?man stands in ?room, anywhere on its floor.
 (define-func handling-stand-in (?man ?room)

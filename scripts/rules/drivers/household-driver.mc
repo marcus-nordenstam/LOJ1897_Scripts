@@ -57,3 +57,8 @@
 
 ; (Provisioning is the pressure-driven cook errand in drivers/provisioning-driver.mc - the
 ; kitchen larder count IS the schedule.)
+
+; What resting bids within the want band, strained and frayed.
+(define-const k-strained-rest-value 250.0)
+
+(define-const k-frayed-rest-value 450.0)

@@ -31,21 +31,6 @@
 (define-const k-weary-refusal-value 300.0)
 (define-const k-rebuff-value 700.0)
 
-; (turning-down ?speaker) - @self has begun turning down ?speaker's talk.
-(define-func turning-down (?speaker)
-  (substantial (any {@self turn-down ?speaker ?})))
-
-(define-func may-answer (?speaker)
-  (and (not (hailing ?speaker)) (in-shouting-distance ?speaker) (room-with ?speaker)))
-
-; (busy-with) - the act @self has under way, the top of its chain, other than answering a hail; @nothing.
-(define-func busy-with ()
-  (bind @nothing ?busy)
-  (for-each ?act (every {@self ? ? /pres} (where (and (is-act @o) (top-act @o))))
-    (if (not (or (eq ?act.label take-up) (eq ?act.label turn-down)))
-        (then (bind ?act ?busy) (break))))
-  ?busy)
-
 ; (busy-reason) - what @self gives as keeping him from a hail: the talk he holds a part in, else what
 ; he has under way.
 (define-func busy-reason ()

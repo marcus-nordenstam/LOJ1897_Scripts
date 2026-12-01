@@ -66,3 +66,7 @@
       (lint-waive begin-proposal)
       (effects
         (begin-proposal {@self give-birth ?father})))))
+
+; Whole weeks of gestation before a pregnancy delivers - the span the deliver rung
+; measures against pregnant-when.
+(define-const k-gestation-weeks 39)

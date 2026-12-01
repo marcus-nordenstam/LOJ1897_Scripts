@@ -86,3 +86,19 @@
           (effects
             (bb-clear ?invite-guest letter)
             (set-outcome ?invite-guest /succ)))))))
+
+; The free spot nearest @self on a writing desk he knows in ?place, a building or a unit.
+(define-func desk-spot (?item ?place)
+  (bind @fail ?best)
+  (for-each ?room (spatial ?place rooms)
+    (for-each ?desk (spatial ?room contents [k writing-desk])
+      (bind (nearer-top-spot ?item ?desk ?best) ?best)))
+  ?best)
+
+; The outgoing mail stack @self knows in ?place, a building or a unit; @nothing when he knows none.
+(define-func out-stack-in (?place)
+  (bind @nothing ?found)
+  (for-each ?room (spatial ?place rooms)
+    (for-each ?stack (spatial ?room contents [k outgoing-mail-stack])
+      (bind ?stack ?found)))
+  ?found)

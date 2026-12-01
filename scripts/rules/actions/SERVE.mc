@@ -25,3 +25,5 @@
           (grip-into-hand ?portion ?hand)
           (observe ?pile)
           (set-outcome ?SERVE /succ)))))
+
+(define-const k-serving-bites 3)

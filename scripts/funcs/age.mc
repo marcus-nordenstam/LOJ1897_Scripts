@@ -83,3 +83,46 @@
   (thin-hair ?h (- (attr ?h age) (from-age [k middle-aged]) 1))
   (attr ?h birth-date): ?bd
   (register-annual-func (month ?bd) (day ?bd) refresh-age ?h))
+
+; Each year from middle age a full head may begin to thin, and thinning hair go.
+(define-const k-balding-chance-per-year 0.03)
+
+(define-const k-bald-chance-per-year 0.05)
+
+; How much hair a year older: full may begin to thin, thinning may go.
+(define-func thinned-hair (?amount)
+  (cond (case (and (eq ?amount [k full-head]) (chance k-balding-chance-per-year)) [k balding])
+        (case (and (eq ?amount [k balding]) (chance k-bald-chance-per-year)) [k bald])
+        (else ?amount)))
+
+; A man's hair after ?years more of thinning; a woman's keeps.
+(define-func thin-hair (?h ?years)
+  (rng-stream looks)
+  (if (eq (attr ?h gender) [k male])
+      (then
+        (attr ?h hair): ?hair
+        (qualities-value ?hair [k hair-amount]): ?was
+        (bind ?was ?amount)
+        (repeat (max 0 ?years)
+          (bind (thinned-hair ?amount) ?amount))
+        (if (not (eq ?amount ?was))
+            (then (set-attr ?h hair (refine-qualities ?hair (compose-qualities [k head-hair] ?amount))))))))
+
+; Facial hair of ?kind as he grows it: his head hair's colour, trimmed, bushy or waxed.
+(define-func grown-facial-hair (?h ?kind)
+  (rng-stream features)
+  (cond (case (eq ?kind [k clean-shaven]) (compose-qualities ?kind))
+        (else (compose-qualities ?kind (qualities-value (attr ?h hair) [k hair-color])
+                             (table-sample-weighted facial_hair_style_dist value weight)))))
+
+; At each age stamp: a man's facial hair is chosen when he comes of age, from middle age his hair
+; thins a year at a time, and his gait follows his years.
+(define-func age-looks (?h ?years)
+  (rng-stream looks)
+  (if (and (eq (attr ?h gender) [k male])
+           (>= ?years (from-age [k young-adult]))
+           (unsubstantial (attr ?h facial-hair)))
+      (then (set-attr ?h facial-hair (grown-facial-hair ?h (table-sample-weighted facial_hair_dist value weight)))))
+  (if (>= ?years (from-age [k middle-aged]))
+      (then (thin-hair ?h 1)))
+  (derive-gait ?h))

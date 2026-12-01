@@ -19,3 +19,10 @@
     (delib-turn-speed k-run-delib-turn-rate)
     (acceleration k-super-run-accel-mps2)
     (in 0.0) (out 0.0)))
+
+; SUPER-RUN is the player debug sprint - five times a run, and nothing an NPC
+; proposes. The turn rate stays the run's: a man who cannot steer at speed is
+; no use for crossing the town to look at something.
+(define-const k-super-run-speed-mps 28.75)
+
+(define-const k-super-run-accel-mps2 40.0)

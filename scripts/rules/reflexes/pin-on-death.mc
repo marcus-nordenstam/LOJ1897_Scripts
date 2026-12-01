@@ -9,3 +9,5 @@
   (effects
     (pin-episodes-about ?corpse)
     (pin-episodes-during (- (time seconds) (seconds k-death-pin-seconds s)) (time seconds))))
+
+(define-const k-death-pin-seconds 604800.0)

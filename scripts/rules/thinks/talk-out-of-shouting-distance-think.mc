@@ -9,3 +9,12 @@
     (when (and (other-participant-in ?talk) (out-of-shouting-distance ?talk)
                (unsubstantial (bb-public-any ?talk bbk-hail))))
     (effects (clear-participant ?talk))))
+
+; (out-of-shouting-distance ?talk) - nobody else on ?talk's board would hear @self shout: he has walked
+; away from it.
+(define-func out-of-shouting-distance (?talk)
+  (bind @true ?away)
+  (for-each ?participant (talk-participants ?talk)
+    (if (and (neq ?participant @self) (in-shouting-distance ?participant))
+        (then (bind @false ?away) (break))))
+  ?away)

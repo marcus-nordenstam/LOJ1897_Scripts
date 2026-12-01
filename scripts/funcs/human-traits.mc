@@ -200,16 +200,6 @@
       (set-attr ?h ?lo-trait
         (clamp (- ?lo-mean k-standout-delta (* (rng-unit) k-standout-jitter)) 0.0 1.0)))))
 
-; The permanent lineage anchor, seeded ONCE from the origin class. class-situation
-; is later re-derived from breeding + prestige + wealth, so breeding must not
-; itself read class-situation - seeding it from the raw origin class keeps that
-; derivation acyclic.
-(define-func breeding-for-class (?class)
-  (switch (kind ?class)
-    (on [k upper]  k-breeding-upper)
-    (on [k middle] k-breeding-middle)
-    (else k-breeding-lower)))
-
 ; The school ?h is taught to write in: a child learns its mother's, anyone else the one
 ; its class buys.
 (define-func handwriting-school (?class ?mother)
@@ -300,3 +290,50 @@
 (define-func seed-npc-habits (?h)
   (set-attr ?h intoxication 0)
   (set-attr ?h gambling-addiction 0))
+
+(define-const k-chronotype-sigma-hours 0.5)
+
+(define-const k-chronotype-max-hours 1.0)
+
+; The genetic model (human-traits.mc's authored knobs). heritability is the weight
+; each PARENT carries in a newborn's continuous traits; what is left over pulls the
+; child toward its own sex-mean, which is what holds population SD steady instead of
+; collapsing generation over generation. The standout figures are the accentuation
+; pass: how far past its mean a human's most extreme trait is pushed (~1.3 SD), and
+; the spread that keeps forced standouts off the threshold.
+(define-const k-trait-heritability 0.3)   ; per parent; 0.6 of the child, 0.4 the mean
+
+(define-const k-standout-delta 0.20)
+
+(define-const k-standout-jitter 0.12)
+
+(define-const k-notable-nose-chance 0.25)
+
+(define-const k-born-lame-chance 0.02)
+
+(define-const k-born-lame-least 0.4)
+
+; A full head of his hair's colour, cut and dressed as a man's or a woman's, and one nose in four
+; worth noting.
+(define-func deal-features (?h ?gender)
+  (rng-stream features)
+  (bind (cond (case (eq ?gender [k male])
+                    (compose-qualities [k head-hair] [k full-head]
+                                   (table-sample-weighted hair_length_dist value male)
+                                   (table-sample-weighted hair_style_dist value male)))
+              (else (compose-qualities [k head-hair] [k full-head]
+                                   (table-sample-weighted hair_length_dist value female)
+                                   (table-sample-weighted hair_style_dist value female))))
+        ?dressed)
+  (set-attr ?h hair (refine-qualities (attr ?h hair) ?dressed))
+  (if (chance k-notable-nose-chance)
+      (then (set-attr ?h nose (compose-qualities [k nose] (table-sample-weighted nose_shape_dist value weight))))))
+
+; At birth a woman's face is clean and his features are dealt; a man is dealt a lasting lameness rarely.
+(define-func seed-looks (?h ?gender)
+  (rng-stream looks)
+  (deal-features ?h ?gender)
+  (if (eq ?gender [k female])
+      (then (set-attr ?h facial-hair [q clean-shaven])))
+  (if (chance k-born-lame-chance)
+      (then (set-attr ?h lameness (+ k-born-lame-least (* (- 1.0 k-born-lame-least) (rng-unit)))))))

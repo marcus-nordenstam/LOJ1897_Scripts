@@ -162,3 +162,11 @@
                              (spatial ?man co-located @self)
           (declare-utility always-pick)
           (effects (maintain-proposal {@self hire-applicant ?man ?job} /tolerate-fail)))))))
+
+; (count-notices-for-kind ?org ?kind): how many notices this mind believes ?org has up for
+; posts of ?kind. Belief-only, so legal in a (when).
+(define-func count-notices-for-kind (?org ?kind)
+  (bind 0 ?n)
+  (for-each ?display-ad (every {?org display-ad ?})
+    (if (= (kind ?display-ad.target) ?kind) (then (+= ?n 1))))
+  ?n)

@@ -66,3 +66,6 @@
       (belief {@self education ?education}
         (when (< ?education k-literacy-education-min))
         (effects (set-outcome ?report-crime /fail))))))
+
+; The education a man must hold to read and write.
+(define-const k-literacy-education-min 0.30)

@@ -5,8 +5,6 @@
 ; reckoned toward a listener when they are needed, never stored.
 ; ----------------------------------------------------------------------------
 
-; The hours on either side of a crime his whereabouts would place him at it.
-(define-const k-exposes-whereabouts-hours 1.0)
 ; The chance a listener bonded to no officer of the law carries a crime to it.
 (define-const k-law-reach-unbonded 0.5)
 ; What the whole of a crime's guilt is worth to him unburdened, and the days of carrying it alone
@@ -17,33 +15,6 @@
 ; (crime-act ?act) - ?act, a belief, is an act the law punishes.
 (define-func crime-act (?act)
   (and (is-belief ?act) (has-facet ?act.label reportable_crime)))
-
-; (lowest-crime ?crime) - no other crime of @self's was done for ?crime: of the acts of one task,
-; the most precise one is the crime (strangle, not the kill it was the means of).
-(define-func lowest-crime (?crime)
-  (bind @true ?lc-lowest)
-  (for-each ?lc-other (every {@self (facet-labels reportable_crime) ? /ever})
-    (if (and (neq ?lc-other ?crime) (has-cause ?lc-other ?crime))
-        (then (bind @false ?lc-lowest) (break))))
-  ?lc-lowest)
-
-; (what-exposes ?crime) - every belief of @self's that would expose ?crime, a crime of his: the act
-; itself and the acts of his it was done for, what he was doing across it (his whereabouts), what he holds of its
-; victim, and what he intended toward him.
-(define-func what-exposes (?crime)
-  (bind ?crime.target ?we-victim)
-  (bind (seconds k-exposes-whereabouts-hours h) ?we-margin)
-  (bind (interval (- (start-time ?crime) ?we-margin) (+ (end-time ?crime) ?we-margin)) ?we-span)
-  (bind [] ?we-done-for)
-  (for-each ?we-act (every {@self (facet-labels reportable_crime) ? /ever})
-    (if (and (neq ?we-act ?crime) (has-cause ?crime ?we-act))
-        (then (bind (concat ?we-done-for ?we-act) ?we-done-for))))
-  (bind (every {@self ? ? /during ?we-span} (where (is-act @o))) ?we-there)
-  (cond
-    (case (is-object ?we-victim)
-      (concat ?crime ?we-done-for ?we-there (every {@self ? ?we-victim /ever})
-              (every {@self intent {@self ? ?we-victim} /ever})))
-    (else (concat ?crime ?we-done-for ?we-there))))
 
 ; (crime-root ?secret) - the crime ?secret, a belief @self keeps secret, is kept for; @nothing when it
 ; is kept for no crime.

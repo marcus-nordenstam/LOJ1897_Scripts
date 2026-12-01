@@ -24,3 +24,6 @@
     (try
       (when (not (alive ?victim)))
       (effects (set-outcome ?bribe /fail)))))
+
+; k-bribe-coins: the coins a briber counts out of his carrying-cash-pile for his victim. Tunable.
+(define-const k-bribe-coins 5)

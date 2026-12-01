@@ -23,3 +23,7 @@
       (try
         (belief -{@self home ?}
           (effects (begin-belief {@self wealth 0.0})))))))
+
+; The 0..1 wealth dimension: the estate a home stands for, normalised
+; off the 0..100 surface (classify-wealth).
+(define-const k-wealth-age-min 15)       ; the age a man's wealth is first reckoned

@@ -62,15 +62,6 @@
         (case (eq ?role head) k-cook-head-claim)
         (else 0)))
 
-; (cook-claim ?household) - @self should cook for ?household: nobody does, or his claim is the
-; stronger; an equal claim leaves the cook it has.
-(define-func cook-claim (?household)
-  (bind (bb-public-read ?household bbk-cook) ?cc-cook)
-  (or (unsubstantial ?cc-cook)
-      (and (neq ?cc-cook @self)
-           (> (bb-public-read-rec ?household bbk-member @self claim)
-              (bb-public-read-rec ?household bbk-member ?cc-cook claim)))))
-
 ; (take-home ?unit ?role) - @self comes to live in ?unit: he leaves his old home and its household,
 ; and joins ?unit's household as ?role (join-home-household). Every way a man comes to live
 ; somewhere after bring-up is this one func.
@@ -81,13 +72,6 @@
   (end-belief {@self home ?})
   (begin-belief {@self home ?unit})
   (join-home-household ?unit ?role))
-
-; (wed-into-home ?husband) - @self, a bride, comes to live in ?husband's home and household, as
-; spouse, when she knows where he lives and does not live there already.
-(define-func wed-into-home (?husband)
-  (bind (any {?husband home ?}) ?wh-lives)
-  (if (and (substantial ?wh-lives) (unsubstantial (any {@self home ?wh-lives.target})))
-      (then (take-home ?wh-lives.target spouse))))
 
 ; (betrothed-to ?other) - @self is wed to ?other, or pledged to wed him.
 (define-func betrothed-to (?other)
@@ -110,3 +94,13 @@
 (define-func found-households ()
   (for-each ?h (env-entities [k human])
     (found-household ?h)))
+
+; A member's claim to cook for his household (cook-claim-of): the wife's over any other woman's
+; over a daughter's over the head's over anyone else's.
+(define-const k-cook-wife-claim 4)
+
+(define-const k-cook-woman-claim 3)
+
+(define-const k-cook-daughter-claim 2)
+
+(define-const k-cook-head-claim 1)

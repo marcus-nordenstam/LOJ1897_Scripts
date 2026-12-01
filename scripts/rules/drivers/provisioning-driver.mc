@@ -32,3 +32,5 @@
     (when (> (held-pile-count @self [k food]) 0))
     (declare-utility duty (flip (spatial @self space ?kitchen) 1000 900))
     (effects (maintain-proposal {@self carry-home [k food] ?kitchen} /quit-trying-on-fail))))
+
+(define-const k-larder-low-water 8)

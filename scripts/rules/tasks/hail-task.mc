@@ -91,3 +91,26 @@
     (effects
       (add-participant (hail-talk @self ?partner) ?hail)
       (set-outcome ?hail /succ))))
+
+; (clear-hail-in ?talk) - @self's hail in ?talk is over: its record goes, whoever the man it is kept
+; under is to @self now - his body may have left the object @self hailed it as.
+(define-func clear-hail-in (?talk)
+  (if (substantial ?talk)
+      (then
+        (for-each ?hailed (bb-public-members ?talk bbk-hail)
+          (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed hailer) @self)
+              (then (bb-public-clear-rec ?talk bbk-hail ?hailed)))))))
+
+; (note-turned-down ?other) - @self remembers that ?other turned his hail down now.
+(define-func note-turned-down (?other)
+  (bb-write-rec @self bbk-turned-down ?other (/at (time seconds))))
+
+; (hail-accepted ?partner) - ?partner took up @self's hail of him - by answering it, or by hailing
+; @self himself - and holds his part in the talk it is made in.
+(define-func hail-accepted (?partner)
+  (and (hail-taken @self ?partner) (in-talk ?partner (hail-talk @self ?partner))))
+
+; (hail-stands-for ?partner) - @self's hail of ?partner may still be answered: taken up already, or
+; still answerable. A talk of his that grows crowded while the hail stands does not end it.
+(define-func hail-stands-for (?partner)
+  (or (hail-accepted ?partner) (hail-answerable ?partner)))

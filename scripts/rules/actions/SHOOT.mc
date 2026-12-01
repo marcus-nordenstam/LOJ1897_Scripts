@@ -20,3 +20,7 @@
                 (inflict-pain ?foe k-shot-graze-pain)
                 (if (chance k-blow-succumb-prob) (then (kill-blow ?foe shoot)))))
     (set-outcome ?SHOOT /succ)))
+
+(define-const k-shot-hit-pain 1.0)
+
+(define-const k-shot-graze-pain 0.8)

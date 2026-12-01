@@ -57,3 +57,12 @@
       (when (and (hours k-business-open-hour k-business-close-hour)
                  -{@self find-building [k church-building] ? /fail}))
       (effects (maintain-proposal {@self find-building [k church-building] (current-exterior @self)})))))
+
+; The hours a place of business keeps: errands to a board, an office or a counter are
+; picked between them.
+(define-const k-business-open-hour 8)
+
+(define-const k-business-close-hour 17)
+
+; Days between a job-seeker's readings of the parish job board.
+(define-const k-board-visit-days 30)
