@@ -76,7 +76,7 @@
 ; him but his name.
 (define-func adopt-not-knowing (?speaker ?SAY)
   (bind (asked-clause ?speaker) ?asked)
-  (cond (case (is-clause ?asked) (set-knows /not ?speaker (clausify ?asked /strip-interval) ?SAY))
+  (cond (case (is-clause ?asked) (set-knows /not ?speaker (clausify ?asked) ?SAY))
         (case (is-object ?asked) (set-knows /not ?speaker {?asked !name ?} ?SAY))))
 
 ; (adopt-withholding ?speaker ?SAY) - ?speaker answered "none of your business" (?SAY) to a
@@ -142,7 +142,7 @@
 ; (set-heard ?fact ?SAY) - the fact ?fact @self took from the line ?SAY he heard: its speaker knows
 ; it, and so does everyone else the line was said to.
 (define-func set-heard (?fact ?SAY)
-  (bind (clausify ?fact /strip-interval) ?clause)
+  (bind (clausify ?fact) ?clause)
   (set-fact-told ?clause ?SAY.subject ?SAY)
   (if (substantial ?SAY.auxiliary)
       (then (set-fact-heard-by ?clause ?SAY.auxiliary ?SAY))))

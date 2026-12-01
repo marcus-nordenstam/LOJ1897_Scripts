@@ -596,7 +596,7 @@
 ; refused to tell @self it.
 (define-func askable (?who ?fact)
   (and (could-know ?who ?fact)
-       (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact /strip-interval))))
+       (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact))))
        (not (and (is-object ?fact) (knows /not ?who {?fact !name ?})))
        (none {?who withhold ?fact @self})))
 
@@ -617,10 +617,11 @@
         (then (bind @true ?asks) (break))))
   ?asks)
 
-; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a clause with no
-; interval - and each person, with the line it rests on: (knows ?who ?fact) answers as (prob ..)
-; does, (knows /not ..) whether he is taken NOT to know it, (knows .. /why) the line. A line marks
-; every fact it carries, for its speaker and for everyone who heard it.
+; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a clause with its
+; interval and its place - and each person, with the line it rests on: (knows ?who ?fact) answers as
+; (prob ..) does for any time that may overlap ?fact's, (knows /not ..) whether he is taken NOT to know
+; it, (knows .. /why) the line. A line marks every fact it carries, for its speaker and for everyone
+; who heard it.
 
 ; (set-fact-told ?fact ?hearer ?SAY) - ?hearer, a person other than @self, knows ?fact by the line ?SAY.
 (define-func set-fact-told (?fact ?hearer ?SAY)
@@ -648,7 +649,7 @@
   (if (and (matches ?msg (msg ?..)) (not (matches ?msg (msg ? @unknown))))
       (then
         (for-each ?fact (said-facts ?msg)
-          (set-fact-heard-by (clausify ?fact /strip-interval) ?audience ?SAY)))))
+          (set-fact-heard-by (clausify ?fact) ?audience ?SAY)))))
 
 ; (what-teller ?belief) - the man whose line first told @self ?belief, or @nothing when no line did.
 (define-func what-teller (?belief)
@@ -670,7 +671,7 @@
   (and (speakable ?belief)
        (not (involved-in ?friend ?belief))
        (disclosable-to ?belief ?friend)
-       (not (knows ?friend (clausify ?belief /strip-interval)))))
+       (not (knows ?friend (clausify ?belief)))))
 
 ; (worthy-for ?belief ?audience) - @self may tell ?belief to someone in ?audience: the man himself,
 ; or any other participant of the talk ?audience.
