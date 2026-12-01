@@ -32,8 +32,6 @@
 ; The share of a crime's whole penalty refusing to speak of it raises: the listener's suspicion of the
 ; act itself, since refusing invites the question of what is hidden (Marcus 2026-12-01).
 (define-const k-refusal-suspects 0.3)
-; What a line nobody asked for is worth to say, for each thing it tells.
-(define-const k-told-item-worth 30.0)
 ; How much less a refusal raises when its reason appeals to a norm both men hold (decorum, the dead).
 (define-const k-norm-reason-suspicion 0.3)
 ; The rebuff's terms (deception plan, "Refusals, rebuffs and reasons"): the warmth lost toward a man
@@ -100,13 +98,11 @@
 (define-func best-utterance (?draft ?listener ?costly)
   (bind (sober-share) ?sober)
   (bind 0.0 ?exposure)
-  (bind 0.0 ?relief)
   (for-each ?belief ?costly
-    (bind (+ ?exposure (* ?sober (disclosure-cost ?belief ?listener))) ?exposure)
-    (bind (+ ?relief (relief ?belief ?listener)) ?relief))
+    (bind (+ ?exposure (* ?sober (disclosure-cost ?belief ?listener))) ?exposure))
   (bind (replied-to ?draft) ?asked)
   (bind (+ (* ?sober (lie-cost ?listener)) (drink-noise ?asked)) ?lie)
-  (bind [?draft (- ?exposure ?relief) []] ?truth)
+  (bind [?draft (- ?exposure (line-worth ?draft ?listener)) []] ?truth)
   (bind (crime-kept-in ?costly) ?unsayable)
   (bind (omit-lie ?draft ?costly) ?omitted)
   (cond
@@ -132,12 +128,20 @@
       (if (said-some ?omitted)
           (then (bind (better ?best [?omitted ?lie ?costly]) ?best))))
     (else
-      (bind (* /float k-told-item-worth (count (msg-sentences ?omitted))) ?worth)
-      (bind [@nothing ?worth []] ?best)
+      (bind [@nothing 0.0 []] ?best)
       (if (not ?unsayable) (then (bind (better ?best ?truth) ?best)))
       (if (said-some ?omitted)
-          (then (bind (better ?best [?omitted (- ?lie ?worth) ?costly]) ?best)))))
+          (then (bind (better ?best [?omitted (- ?lie (line-worth ?omitted ?listener)) ?costly]) ?best)))))
   ?best)
+
+; (line-worth ?line ?audience) - what saying ?line earns @self toward those ?audience reaches, the
+; most it earns toward any of them (told-worth over the beliefs it says).
+(define-func line-worth (?line ?audience)
+  (bind (said-beliefs ?line) ?beliefs)
+  (bind 0.0 ?worth)
+  (for-each ?listener (hearers-of ?audience)
+    (bind (max ?worth (told-worth ?beliefs ?listener)) ?worth))
+  ?worth)
 
 ; (better ?held ?other) - of two [<line> <cost> <lies>], the one that costs less, ?held on a tie.
 (define-func better (?held ?other)

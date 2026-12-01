@@ -708,15 +708,6 @@
         (then (bind ?news.target ?pick) (break))))
   ?pick)
 
-; (disclosure-for ?other) - the first aspect of @self (a self-disclosable belief of his own: his
-; interests, his kin, his work, where he is from) ?other does not know, or @nothing.
-(define-func disclosure-for (?other)
-  (bind @nothing ?pick)
-  (for-each ?aspect (every {@self (facet-labels self-disclosable) ?})
-    (if (speech-worthy ?aspect ?other)
-        (then (bind ?aspect ?pick) (break))))
-  ?pick)
-
 ; (gossip-worthy-for ?heard ?audience) - @self may pass the gossip ?heard on to someone in ?audience (a
 ; man, or a talk) who has not been told it: it is about someone @self can name, and not about @self.
 (define-func gossip-worthy-for (?heard ?audience)
