@@ -95,6 +95,7 @@
 "I don't know ++, but $a(ST) ++, and $b(ST)"                                   (formulaic [] response habit dont-know $a(ST) $b(ST))
 :: realize-only
 .
+"I wasn't there"                                                                (formulaic [] response wasnt-there) .
 "I wasn't there ++, but $a(ST)"                                                 (formulaic [] response habit wasnt-there $a(ST))
 :: realize-only
 .

@@ -142,6 +142,16 @@
 (define-func who-trusted (?who)
   (o /known {?who /pres trust @o}))
 
+; How ?who knew ?whom: the bond he held to him, kin or other (he was my cousin, an acquaintance).
+(define-func how-known (?who ?whom)
+  (flip (substantial (any {?who /ever (group-labels [k kin-group]) ?whom}))
+        (any {?who /ever (group-labels [k kin-group]) ?whom})
+        (any {?who /ever (closeness-labels acquaintance) ?whom})))
+
+; What ?who thought of ?whom: the stance he holds toward him, as its band says it.
+(define-func thought-of (?who ?whom)
+  (any {?who /ever like|adore|dislike|detest|admire|revere|disdain|despise|cherish|love|begrudge|hate ?whom}))
+
 (define-func fancies (?who ?whom)
   (prob {?who /pres fancy ?whom}))
 

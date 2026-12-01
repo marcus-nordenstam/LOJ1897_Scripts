@@ -120,7 +120,7 @@
   (cond
     (case (and (matches ?qs (qs ? (news-for ?..))) (unsubstantial ?answer))
       (formulaic [] response no-news))
-    (case (and (is-clause ?searched) (eq ?searched.label job) (is-object ?answer))
+    (case (and (is-clause ?searched) (matches ?searched.label job) (is-object ?answer))
       (answer-as-sure (msg /utterable /reply [] {?searched.subject job ?answer}) ?qs ?partner))
     (case (matches ?answer (msg ?..))
       (answer-as-sure ?answer ?qs ?partner))

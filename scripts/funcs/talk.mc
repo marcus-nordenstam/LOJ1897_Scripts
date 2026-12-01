@@ -596,7 +596,7 @@
 ; refused to tell @self it.
 (define-func askable (?who ?fact)
   (and (could-know ?who ?fact)
-       (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact /strip-interval))))
+       (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact))))
        (not (and (is-object ?fact) (knows /not ?who {?fact !name ?})))
        (none {?who withhold ?fact @self})))
 
@@ -617,38 +617,51 @@
         (then (bind @true ?asks) (break))))
   ?asks)
 
-; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a clause with no
-; interval - and each person, with the line it rests on: (knows ?who ?fact) answers as (prob ..)
-; does, (knows /not ..) whether he is taken NOT to know it, (knows .. /why) the line. A line marks
-; every fact it carries, for its speaker and for everyone who heard it.
+; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a clause with its
+; interval and its place - and each person, with the line it rests on: (knows ?who ?fact) answers as
+; (prob ..) does for any time that may overlap ?fact's, (knows /not ..) whether he is taken NOT to know
+; it, (knows .. /why) the line. A line marks every fact it carries, for its speaker and for everyone
+; who heard it.
 
 ; (set-fact-told ?fact ?hearer ?SAY) - ?hearer, a person other than @self, knows ?fact by the line ?SAY.
 (define-func set-fact-told (?fact ?hearer ?SAY)
   (if (and (is-object ?hearer) (is-a ?hearer [k human]) (neq ?hearer @self))
       (then (set-knows ?hearer ?fact ?SAY))))
 
-; (set-fact-heard-by ?fact ?audience ?SAY) - everyone the line ?SAY reached knows ?fact: the man it
-; was said to, the participants of the talk it was said to, and for a line said to nobody everyone @self
-; holds to be within earshot of it.
-(define-func set-fact-heard-by (?fact ?audience ?SAY)
+; (reached-by ?audience) - everyone a line @self said to ?audience reached: the man it was said to, the
+; participants of the talk it was said to, and for a line said to nobody everyone @self holds to be
+; within earshot of it.
+(define-func reached-by (?audience)
   (cond (case (unsubstantial ?audience)
+              (bind [] ?heard)
               (for-each ?person (spatial (spatial @self space) contents [k human])
                 (if (in-earshot ?person [k speech])
-                    (then (set-fact-told ?fact ?person ?SAY)))))
-        (case (is-a ?audience [k talk])
-              (for-each ?participant (talk-participants ?audience)
-                (set-fact-told ?fact ?participant ?SAY)))
-        (else (set-fact-told ?fact ?audience ?SAY))))
+                    (then (bind (concat ?heard ?person) ?heard))))
+              ?heard)
+        (case (is-a ?audience [k talk]) (talk-participants ?audience))
+        (else [?audience])))
+
+; (set-fact-heard-by ?fact ?audience ?SAY) - everyone the line ?SAY reached (reached-by) knows ?fact.
+(define-func set-fact-heard-by (?fact ?audience ?SAY)
+  (for-each ?person (reached-by ?audience)
+    (set-fact-told ?fact ?person ?SAY)))
+
+; (set-lies-heard ?SAY ?audience) - every lie the line ?SAY was said with is one @self told everyone it
+; reached (reached-by) but himself.
+(define-func set-lies-heard (?SAY ?audience)
+  (for-each ?person (reached-by ?audience)
+    (if (and (is-object ?person) (is-a ?person [k human]) (neq ?person @self))
+        (then (set-lies-said ?SAY ?person)))))
 
 ; (set-told ?SAY ?audience) - the line ?SAY @self said to ?audience told everyone it reached every
-; fact it says (said-facts), a bare answer the fact it fills into the question it answers. A question
+; fact it says (said-clauses), a bare answer the fact it fills into the question it answers. A question
 ; and an "I don't know" say none.
 (define-func set-told (?SAY ?audience)
   (bind ?SAY.target ?msg)
   (if (and (matches ?msg (msg ?..)) (not (matches ?msg (msg ? @unknown))))
       (then
-        (for-each ?fact (said-facts ?msg)
-          (set-fact-heard-by (clausify ?fact /strip-interval) ?audience ?SAY)))))
+        (for-each ?fact (said-clauses ?msg)
+          (set-fact-heard-by (clausify ?fact) ?audience ?SAY)))))
 
 ; (what-teller ?belief) - the man whose line first told @self ?belief, or @nothing when no line did.
 (define-func what-teller (?belief)
@@ -670,7 +683,7 @@
   (and (speakable ?belief)
        (not (involved-in ?friend ?belief))
        (disclosable-to ?belief ?friend)
-       (not (knows ?friend (clausify ?belief /strip-interval)))))
+       (not (knows ?friend (clausify ?belief)))))
 
 ; (worthy-for ?belief ?audience) - @self may tell ?belief to someone in ?audience: the man himself,
 ; or any other participant of the talk ?audience.
