@@ -1,15 +1,18 @@
-; c13 crowd getting acquainted - in each of two homes far apart, eighteen under one roof who know one
-; another only by name, every one of them wanting to get acquainted. The first home is presented (the
-; bubble forms round its first man): each would hail the one whose pursuit has the most utility, many of them the
-; same one, in the same minute. One man's hail stands on another at a time and the rest wait their
-; turn (sync, tasks/hail-task.mc), so nobody is hailed by a crowd (audit-hailed-by-many) and no
-; answer rule is cast once per hailer past what a crowd can hold; and every hail is answered, taken up
-; or turned down, none left to lapse while the man hailed was free to answer it (audit-unanswered-hail).
-; The second is not, and gets acquainted the same way, its hails and answers on the boards with none
-; of them said. In both, more than half the crowd gets acquainted with someone, and whoever a man got
-; acquainted with holds a fact about him he disclosed. Seeds state only; the validate func reads.
+; c13 crowd getting acquainted - in each of two pubs far apart, eighteen strangers stand in the
+; bar-room, every one of them free to get to know the rest: a pub is where strangers get acquainted
+; (tables/propriety.mc). Getting acquainted is asking - a man's name, then what he does - and never
+; telling. The first pub is presented (the bubble forms round its first man): each would hail the
+; nearest stranger, many of them the same one, in the same minute. One man's hail stands on another
+; at a time and the rest wait their turn (sync, tasks/hail-task.mc), so nobody is hailed by a crowd
+; (audit-hailed-by-many) and no answer rule is cast once per hailer past what a crowd can hold; and
+; every hail is answered, taken up or turned down, none left to lapse while the man hailed was free
+; to answer it (audit-unanswered-hail). The second is not, and gets acquainted the same way, its hails
+; and answers on the boards with none of them said, each question and its answers one line each way.
+; In both, more than half the crowd gets acquainted with someone, and a man holds another an
+; acquaintance only knowing his name and what he does. Seeds state only; the validate func reads.
 
 (include "talk.mc")
+(include "../gauntlet-helpers.mc")
 
 (define-list config
   seeds 4242
@@ -21,123 +24,96 @@
   level "Theatres/demo_tech_level_v2.grs"
   startup c13-startup)
 
-; The household is primed - everyone under the roof knows the others by name, that they live
-; there, and is acquainted with them, so each wants to get to know the rest - and everything that would take the cast out of the house or busy them elsewhere is
-; inhibited: what is judged is a crowd getting acquainted.
-(define-list gauntlet validate c13-validate deadline 17
+; Everything that would take the crowd out of the pub or busy them elsewhere is inhibited: what is
+; judged is a crowd getting acquainted.
+(define-list gauntlet validate c13-validate deadline 5
   inhibit want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
-          want-attend-guest-driver want-read-mail-driver want-putter-driver want-work)
+          want-attend-guest-driver want-read-mail-driver want-putter-driver want-work
+          idle-go-home-driver sleep-driver
+          household-rest-driver household-retreat-driver household-read-driver household-table-driver
+          want-to-know-driver)
 
 (define-const k-c13-crowd 18)
 
-; (c13-crowd ?home) - the crowd under ?home's roof, its first a man; returns him.
-(define-func c13-crowd (?home)
+; (c13-far-pub ?near) - the pub farthest from ?near: the unpresented crowd's, out of the presented
+; crowd's bubble and earshot.
+(define-func c13-far-pub (?near)
+  (bind @nothing ?far)
+  (bind 0.0 ?far-m)
+  (for-each ?pub (env-entities [k pub-building])
+    (distance (spatial ?pub bounds /env) (spatial ?near bounds /env)): ?pub-m
+    (if (> ?pub-m ?far-m) (then (bind ?pub ?far) (bind ?pub-m ?far-m))))
+  (check (> ?far-m k-talk-apart-m))
+  ?far)
+
+; (c13-crowd ?home ?bar) - eighteen strangers who live under ?home's roof, its first a man, stood in
+; the bar-room ?bar; returns the first.
+(define-func c13-crowd (?home ?bar)
   (make-human ?home [k lower] [k male]): ?c13-first
+  (relocate ?c13-first (find-spot ?c13-first [/on_floor_of ?bar]))
   (bind 1 ?c13-i)
   (repeat (- k-c13-crowd 1)
-    (make-human ?home [k lower] (flip (eq (modulo ?c13-i 2) 0) [k male] [k female]))
+    (make-human ?home [k lower] (flip (eq (modulo ?c13-i 2) 0) [k male] [k female])): ?c13-other
+    (relocate ?c13-other (find-spot ?c13-other [/on_floor_of ?bar] [/near ?c13-first]))
     (bind (+ ?c13-i 1) ?c13-i))
   ?c13-first)
 
-; (c13-seat-household ?home) - the first woman under ?home's roof is seated in its household, as the
-; town's bring-up seats one: she holds its meal hours, so its supper hour is known and nobody spends
-; the day asking for it.
-(define-func c13-seat-household (?home)
-  (for-each ?c13-w (env-entities [k human])
-    (if (and (spatial ?c13-w unit ?home /env) (= (attr ?c13-w gender) [k female]))
-        (then (found-household ?c13-w) (break)))))
-
-; (c13-acquaint-household ?home) - everyone under ?home's roof is acquainted with every other one.
-(define-func c13-acquaint-household (?home)
+; (c13-in-pub ?pub) - every man stood in ?pub's bar-room at the start.
+(define-func c13-in-pub (?pub)
+  (bind (concat) ?crowd)
   (for-each ?c13-a (env-entities [k human])
-    (if (spatial ?c13-a unit ?home /env)
-        (then
-          (for-each ?c13-b (env-entities [k human])
-            (if (and (neq ?c13-a ?c13-b) (spatial ?c13-b unit ?home /env))
-                (then
-                  (enter-mind ?c13-a)
-                  (observe ?c13-b): ?c13-other
-                  (begin-belief {@self acquaintance ?c13-other})
-                  (exit-mind))))))))
+    (if (eq (spatial ?c13-a building /env) ?pub)
+        (then (bind (concat ?crowd ?c13-a) ?crowd))))
+  ?crowd)
 
 (define-func c13-startup ()
   (seed_property)
-  (talk-first-home): ?home
-  (c13-crowd ?home): ?first
+  (nth 0 (env-entities [k pub-building])): ?pub
+  (c13-far-pub ?pub): ?far-pub
+  (c13-crowd (movement-nth-home (spatial ?pub space /env) 0) (what-bar-room ?pub)): ?first
   (cast crowd-first ?first)
-  (talk-far-home ?home): ?far-home
-  (c13-crowd ?far-home): ?first-u
+  (c13-crowd (movement-nth-home (spatial ?far-pub space /env) 0) (what-bar-room ?far-pub)): ?first-u
   (cast crowd-first-u ?first-u)
-  (initialize-minds)
-  (talk-household ?home)
-  (talk-household ?far-home)
-  (c13-acquaint-household ?home)
-  (c13-acquaint-household ?far-home)
-  (c13-seat-household ?home)
-  (c13-seat-household ?far-home))
+  (initialize-minds))
 
-; (got-acquainted-with ?other) - in a mind: @self got acquainted with ?other.
-(define-func got-acquainted-with (?other)
-  (substantial (any {@self get-acquainted ?other /succ /ever})))
-
-; (c13-acquainted-count ?home) - how many under ?home's roof got acquainted with someone under it: a
-; get-acquainted of his concluded /succ, or another's with him did.
-(define-func c13-acquainted-count (?home)
+; (c13-acquainted-count ?crowd) - how many of ?crowd hold another of it an acquaintance.
+(define-func c13-acquainted-count (?crowd)
   (bind 0 ?c13-acquainted)
-  (for-each ?c13-a (env-entities [k human])
-    (if (spatial ?c13-a unit ?home /env)
-        (then
-          (bind @false ?c13-met)
-          (for-each ?c13-b (env-entities [k human])
-            (if (and (neq ?c13-a ?c13-b) (spatial ?c13-b unit ?home /env))
-                (then
-                  (enter-mind ?c13-a)
-                  (bind (got-acquainted-with (debug-to-mind ?c13-b)) ?c13-mine)
-                  (exit-mind)
-                  (enter-mind ?c13-b)
-                  (bind (got-acquainted-with (debug-to-mind ?c13-a)) ?c13-theirs)
-                  (exit-mind)
-                  (if (or ?c13-mine ?c13-theirs)
-                      (then (bind @true ?c13-met) (break))))))
-          (if ?c13-met (then (bind (+ ?c13-acquainted 1) ?c13-acquainted))))))
+  (for-each ?c13-a ?crowd
+    (bind @false ?c13-met)
+    (enter-mind ?c13-a)
+    (for-each ?c13-b ?crowd
+      (if (and (neq ?c13-a ?c13-b) (substantial (any {@self acquaintance (debug-to-mind ?c13-b)})))
+          (then (bind @true ?c13-met) (break))))
+    (exit-mind)
+    (if ?c13-met (then (bind (+ ?c13-acquainted 1) ?c13-acquainted))))
   ?c13-acquainted)
 
-; (is-disclosure-held ?other) - in a mind: @self holds a self-disclosable fact of ?other's.
-(define-func is-disclosure-held (?other)
-  (substantial (any {?other (facet-labels self-disclosable) ?})))
-
-; (c13-untold-count ?home) - how many under ?home's roof got acquainted with one who holds no fact
-; about him.
-(define-func c13-untold-count (?home)
-  (bind 0 ?c13-untold)
-  (for-each ?c13-a (env-entities [k human])
-    (if (spatial ?c13-a unit ?home /env)
-        (then
-          (for-each ?c13-b (env-entities [k human])
-            (if (and (neq ?c13-a ?c13-b) (spatial ?c13-b unit ?home /env))
-                (then
-                  (enter-mind ?c13-a)
-                  (bind (got-acquainted-with (debug-to-mind ?c13-b)) ?c13-acquainted)
-                  (exit-mind)
-                  (enter-mind ?c13-b)
-                  (bind (is-disclosure-held (debug-to-mind ?c13-a)) ?c13-disclosed)
-                  (exit-mind)
-                  (if (and ?c13-acquainted (not ?c13-disclosed))
-                      (then (bind (+ ?c13-untold 1) ?c13-untold)))))))))
-  ?c13-untold)
+; (c13-unknown-count ?crowd) - how many acquaintances in ?crowd are held without knowing the man's name
+; or what he does.
+(define-func c13-unknown-count (?crowd)
+  (bind 0 ?c13-unknown)
+  (for-each ?c13-a ?crowd
+    (enter-mind ?c13-a)
+    (for-each ?c13-b ?crowd
+      (if (neq ?c13-a ?c13-b)
+          (then
+            (bind (debug-to-mind ?c13-b) ?c13-other)
+            (if (and (substantial (any {@self acquaintance ?c13-other})) (not (knows-name-and-job ?c13-other)))
+                (then (bind (+ ?c13-unknown 1) ?c13-unknown))))))
+    (exit-mind))
+  ?c13-unknown)
 
 (define-func c13-validate ()
   (cast crowd-first): ?first
   (cast crowd-first-u): ?first-u
-  (talk-first-home): ?home
-  (talk-far-home ?home): ?far-home
+  (bind (c13-in-pub (spatial ?first building /env)) ?crowd)
+  (bind (c13-in-pub (spatial ?first-u building /env)) ?crowd-u)
   (expect (presented-lod ?first) "c13: the presented crowd's first man is not presented")
   (expect (unpresented-lod ?first-u) "c13: the far crowd's first man is presented")
-  ; The presented crowd: every hail answered is audit-unanswered-hail's, counted as it stands.
-  (expect (> (c13-acquainted-count ?home) (/ k-c13-crowd 2)) "c13: half the presented crowd or fewer got acquainted with anyone")
-  (expect (= (c13-untold-count ?home) 0) "c13: one the presented crowd got acquainted with holds no fact about him")
-  ; The unpresented crowd: the same hails on the boards, no lines of them, the same knowledge.
-  (expect (> (c13-acquainted-count ?far-home) (/ k-c13-crowd 2)) "c13: half the far crowd or fewer got acquainted with anyone")
-  (expect (= (c13-untold-count ?far-home) 0) "c13: one the far crowd got acquainted with holds no fact about him"))
+  (expect (> (c13-acquainted-count ?crowd) (/ k-c13-crowd 2)) "c13: half the presented crowd or fewer got acquainted with anyone")
+  (expect (= (c13-unknown-count ?crowd) 0) "c13: an acquaintance in the presented crowd held unknown")
+  (expect (> (c13-acquainted-count ?crowd-u) (/ k-c13-crowd 2)) "c13: half the far crowd or fewer got acquainted with anyone")
+  (expect (= (c13-unknown-count ?crowd-u) 0) "c13: an acquaintance in the far crowd held unknown"))

@@ -1,6 +1,7 @@
 ; ----------------------------------------------------------------------------
-; catch-up ?friend - @self catches up with a friend: tells him each piece of his news he does not
-; know (news-for, funcs/talk.mc), then asks what is new with him - the say driver seeks him out and
+; catch-up ?friend - @self catches up with a friend or an acquaintance: tells him each piece of his news
+; he does not know (news-for, funcs/talk.mc; unpresented, all of it in one line), then asks what is new
+; with him - the say driver seeks him out and
 ; hails him for the first line unless they are talking already (drivers/say-driver.mc). Done when he has told it all and has the friend's reply; a friend who
 ; turns the hail down ends it /fail. The friend's answers and his own news are the general
 ; response's (drivers/respond-driver.mc). Proposed by catch-up-driver (drivers/catch-up-driver.mc).
@@ -15,10 +16,6 @@
   (hosts reply enter-talk)
   (success-cond (caught-up ?friend))
   (stable-or
-    (try
-      (lod unpresented)
-      (when (unsubstantial (news-for ?friend)))
-      (effects (set-outcome ?catch-up /succ)))
     ; One activation per piece of news, so a piece told, or no longer true, is a withdrawn tell.
     (try
       (lod presented)
@@ -34,7 +31,6 @@
         (effects
           (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?news-items.target) ?friend}}))))
     (try
-      (lod presented)
       (when (and (unsubstantial (news-for ?friend))
                  (not (asked-news ?friend (what-talk @self)))))
       (effects (maintain-intent {@self intent {@self SAY (qs /utterable [] (news-for @self)) ?friend}})))))

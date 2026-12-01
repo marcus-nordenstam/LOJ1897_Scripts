@@ -6,11 +6,6 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-close-to
-  ; Monthly: warmth and trust drift, so a friend grows into (or out of) a confidant between
-  ; the bond changes that would otherwise re-test this.
-  (cooldown 1 m try-once)
-  (rng-stream behaviour)
-
   (and
     (try
       (role ?other {@self friend ?other} {@self adore|rely ?other} -{@self close-to ?other}

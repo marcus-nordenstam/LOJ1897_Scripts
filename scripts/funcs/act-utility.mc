@@ -19,8 +19,9 @@
 ;
 ; act-cost (define-func /act-cost) - what doing an act costs @self, whatever proposed it: the engine
 ; asks it of every act he proposes, a sub-act too, and takes it off the value the act rides, dropping
-; it as above. HOW SOON AFTER HE LEFT (act-awkwardness): hailing a man who has just taken leave of him
-; is awkward, the more so the sooner. HOW FAR (act-walk-cost): a walk costs him by its length, as far
+; it as above. HOW AWKWARD IT IS (act-awkwardness): hailing a man who has just taken leave of him is
+; awkward, the more so the sooner, and an act unfitting where he is (tables/propriety.mc) costs him as
+; far as his inhibition holds him back. HOW FAR (act-walk-cost): a walk costs him by its length, as far
 ; as he knows where it ends, so the further it goes the more it must be worth to him.
 ; ----------------------------------------------------------------------------
 
@@ -37,6 +38,13 @@
 
 ; What each metre of a walk costs him.
 (define-const k-walk-cost-per-metre 0.5)
+
+; What an act wholly unfitting where he is costs a man wholly inhibited, in band value spans: twice
+; the band's span, so only a man held back little does it at all.
+(define-const k-propriety-spans 2.0)
+
+; The inhibition of a man not yet judged for it: the population's mean.
+(define-const k-mean-inhibition 0.5)
 
 (define-func /act-utility act-utility (?act)
   (+ (act-kind-utility ?act) (act-involves-utility ?act)))
@@ -55,10 +63,81 @@
   (flip (unknown ?metres) 0.0 (* k-walk-cost-per-metre ?metres)))
 
 ; (act-awkwardness ?act) - hailing a man he is not talking with, who has just taken leave of him and
-; is not hailing him, costs what hailing him again so soon does (rehail-awkwardness, funcs/talk.mc).
+; is not hailing him, costs what hailing him again so soon does (rehail-awkwardness, funcs/talk.mc);
+; any act costs what doing it here is unfitting (impropriety).
 (define-func act-awkwardness (?act)
-  (cond (case (eq ?act.label hail) (awkwardness-with ?act.target))
-        (else 0.0)))
+  (+ (cond (case (eq ?act.label hail) (awkwardness-with ?act.target))
+           (else 0.0))
+     (impropriety ?act.label)))
+
+; (impropriety ?label) - what doing an act of ?label here costs @self: how unfitting it is here
+; (tables/propriety.mc), times how far his inhibition holds him back.
+(define-func impropriety (?label)
+  (cond (case (not (table-match propriety act ?label)) 0.0)
+        (else (any {@self inhibition ?inhibition=k-mean-inhibition})
+              (* k-propriety-spans k-band-value-span (unfitting ?label) ?inhibition))))
+
+; (unfitting ?label) - how unfitting an act of ?label is where @self is now: the worst row a setting
+; here matches, else the act's `_` row.
+(define-func unfitting (?label)
+  (bind (spatial @self building) ?building)
+  (bind (occasion-held-here-today) ?occasion)
+  (bind (max (setting-unfitting ?label (flip (is-object ?building) (kind ?building) @nothing))
+             (setting-unfitting ?label (flip (is-object ?occasion) (kind ?occasion) @nothing))
+             (setting-unfitting ?label (flip (at-work) at-work @nothing))
+             (setting-unfitting ?label (flip (officer-in-talk) [k law-officer] @nothing)))
+        ?worst)
+  (flip (< ?worst 0.0) (default-unfitting ?label) ?worst))
+
+; (setting-unfitting ?label ?setting) - the worst row of ?label naming ?setting, or a kind it is a kind
+; of; -1.0 when none does or ?setting is absent.
+(define-func setting-unfitting (?label ?setting)
+  (bind -1.0 ?worst)
+  (if (substantial ?setting)
+      (then
+        (for-each-row propriety [/act ?row-act] [/setting ?row-setting] [/unfitting ?row-unfitting]
+          (if (and (eq ?row-act ?label) (substantial ?row-setting) (setting-is ?setting ?row-setting))
+              (then (bind (max ?worst ?row-unfitting) ?worst))))))
+  ?worst)
+
+; (setting-is ?setting ?row-setting) - the setting ?setting is the one a row names: a kind of its kind, or
+; the same word.
+(define-func setting-is (?setting ?row-setting)
+  (cond (case (and (is-kind ?setting) (is-kind ?row-setting)) (is-a ?setting ?row-setting))
+        (case (or (is-kind ?setting) (is-kind ?row-setting)) @false)
+        (else (eq ?setting ?row-setting))))
+
+; (default-unfitting ?label) - the `_` row of ?label, 0.0 when it has none.
+(define-func default-unfitting (?label)
+  (bind 0.0 ?default)
+  (for-each-row propriety [/act ?row-act] [/setting ?row-setting] [/unfitting ?row-unfitting]
+    (if (and (eq ?row-act ?label) (unsubstantial ?row-setting))
+        (then (bind ?row-unfitting ?default) (break))))
+  ?default)
+
+; (at-work) - @self stands in the workplace of an org he holds a job at.
+(define-func at-work ()
+  (bind (spatial @self building) ?building)
+  (bind @false ?at)
+  (if (is-object ?building)
+      (then
+        (for-each ?held (every {@self job ?})
+          (bind ?held.target ?job)
+          (for-each ?employer (every {?job org ?})
+            (if (substantial (any {?employer.target workplace ?building}))
+                (then (bind @true ?at) (break)))))))
+  ?at)
+
+; (officer-in-talk) - someone in the talk @self is in holds, as he believes, an officer of the law's job.
+(define-func officer-in-talk ()
+  (bind (what-talk @self) ?talk)
+  (bind @false ?present)
+  (if (substantial ?talk)
+      (then
+        (for-each ?participant (talk-participants ?talk)
+          (if (and (neq ?participant @self) (law-officer ?participant))
+              (then (bind @true ?present) (break))))))
+  ?present)
 
 (define-func awkwardness-with (?partner)
   (cond (case (not (is-object ?partner)) 0.0)

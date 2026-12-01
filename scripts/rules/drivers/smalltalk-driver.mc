@@ -10,6 +10,7 @@
     (role ?partner (bb-public-members ?talk bbk-roster)
                    (neq ?partner @self)
                    (in-talk ?partner ?talk)
+                   (not (averse-to ?partner))
       (role ?town {?town sky|rain|snow|fog|wind ?}
         (when (and (eq ?town (spatial @self town))
                    (substantial (smalltalk-line ?talk))))

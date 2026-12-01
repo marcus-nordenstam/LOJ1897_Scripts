@@ -19,5 +19,5 @@
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
           want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver
-          introduce-driver honour-betrothal decide-wed-for-love borrowing-driver
+          honour-betrothal decide-wed-for-love borrowing-driver
           want-work)

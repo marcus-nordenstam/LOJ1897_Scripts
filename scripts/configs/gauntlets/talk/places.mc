@@ -18,12 +18,12 @@
 (define-func places-owe-hail (?caller ?owed)
   (enter-mind ?caller)
   (observe ?owed): ?known-owed
-  (begin-belief {@self friend ?known-owed})
+  (debug-befriend ?known-owed)
   (begin-belief {@self obligation {@self hail ?known-owed} ?known-owed})
   (exit-mind)
   (enter-mind ?owed)
   (observe ?caller): ?known-caller
-  (begin-belief {@self friend ?known-caller})
+  (debug-befriend ?known-caller)
   (exit-mind))
 
 (define-func places-startup ()

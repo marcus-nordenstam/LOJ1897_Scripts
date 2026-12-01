@@ -110,11 +110,38 @@
             (then (formulaic [] manners-refusal))
             (else (formulaic [] response flattered))))))
 
-; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in
+; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: one line for every question
+; it asks (answer-all), else its one question's answer (answer-one).
+(define-func answer-to (?qs ?partner)
+  (bind (msg-sentences ?qs) ?questions)
+  (if (> (count ?questions) 1)
+      (then (answer-all ?questions ?partner))
+      (else (answer-one ?qs ?partner))))
+
+; (answer-all ?questions ?partner) - one line answering each of ?partner's ?questions with the whole
+; fact it asks; what he cannot answer with a fact is left unsaid, and when no question has one, the
+; first's answer is the line ("I don't know").
+(define-func answer-all (?questions ?partner)
+  (bind (concat) ?facts)
+  (bind @nothing ?first)
+  (for-each ?question ?questions
+    (bind (qs /utterable [] ?question) ?single)
+    (bind (answer-one ?single ?partner) ?answer)
+    (if (unsubstantial ?first) (then (bind ?answer ?first)))
+    (if (and (matches ?answer (msg ?..)) (not (matches ?answer (msg ? @unknown))))
+        (then (bind (concat ?facts (if (whole-facts ?answer)
+                                       (then (msg-sentences ?answer))
+                                       (else (said-facts ?answer ?single ?partner))))
+                    ?facts))))
+  (if (> (count ?facts) 0)
+      (then (msg /utterable /reply [] ?facts))
+      (else ?first)))
+
+; (answer-one ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in
 ; his mind, or "nothing much" when it asked his news and he has none. What a man does is answered
 ; with the whole fact, whose it is as well as what: "I am a superintendent at the Land Registry".
 ; An answer he is less than sure of rides how sure he is of what it says ([/certainty @likely]).
-(define-func answer-to (?qs ?partner)
+(define-func answer-one (?qs ?partner)
   (bind (eval-msg /output_unknown_on_fail ?qs ?partner) ?answer)
   (bind (nth 1 (msg-content ?qs ?partner)) ?searched)
   (cond
