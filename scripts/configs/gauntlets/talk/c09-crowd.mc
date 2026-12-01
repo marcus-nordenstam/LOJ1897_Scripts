@@ -23,8 +23,7 @@
   inhibit household-table-driver want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
-          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver
-          introduce-driver)
+          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver)
 
 (define-func c09-startup ()
   (seed_property)

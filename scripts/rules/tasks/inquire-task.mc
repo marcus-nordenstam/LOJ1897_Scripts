@@ -4,7 +4,8 @@
 ; talk, the question answers that line (prompting-line), as a reply does. It succeeds when ?partner has replied to it
 ; - the fact, or "I don't know", which the hearing adopts as ?partner not knowing it
 ; (funcs/speech.mc). A question put in a talk that is over before he replies is put again in the next
-; (asked-in-our-talk), the say driver seeking him out for it. Proposed by find-out (tasks/find-out-task.mc).
+; (asked-in-our-talk), the say driver seeking him out for it. Proposed by find-out (tasks/find-out-task.mc)
+; and by get-acquainted (tasks/get-acquainted-task.mc), the two pursuits that know whom to ask.
 ; ----------------------------------------------------------------------------
 
 (task {@self inquire ?partner ?qs}:?inquire

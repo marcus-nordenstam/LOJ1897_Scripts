@@ -73,7 +73,7 @@
   (talk-see-weather ?cook ?region)
   (enter-mind ?lodger)
   (observe ?cook): ?weather-friend
-  (begin-belief {@self friend ?weather-friend})
+  (debug-befriend ?weather-friend)
   (exit-mind))
 
 (define-func weather-validate ()

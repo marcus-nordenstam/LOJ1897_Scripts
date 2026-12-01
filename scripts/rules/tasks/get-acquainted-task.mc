@@ -1,9 +1,10 @@
 ; ----------------------------------------------------------------------------
-; get-acquainted ?other - @self tells an acquaintance about himself: each aspect of himself he does
-; not know (disclosure-for, funcs/talk.mc) - the say driver seeks him out and hails him for the
-; first line unless they are talking already (drivers/say-driver.mc). Done when there is none left for him; a man who turns the hail down
-; ends it /fail. What he tells back is his own get-acquainted. Proposed by get-acquainted-driver
-; (drivers/get-acquainted-driver.mc).
+; get-acquainted ?other - @self gets to know a man: he asks his name, then what he does, each only
+; while he does not know it (tasks/inquire-task.mc) - the say driver seeks him out and hails him for
+; the first question unless they are talking already (drivers/say-driver.mc). Unpresented, both
+; are asked in one line. He tells nothing of himself: what ?other learns of him, ?other asks in his own
+; get-acquainted. Done when he knows both; a man who turns the hail down ends it /fail. Proposed by
+; get-acquainted-driver (drivers/get-acquainted-driver.mc).
 ; ----------------------------------------------------------------------------
 
 (task {@self get-acquainted ?other}:?get-acquainted
@@ -13,16 +14,11 @@
   (lint-waive task-no-preparation)
   (category social (scope (talk-with ?other)))
   (hosts reply enter-talk)
-  (success-cond (unsubstantial (disclosure-for ?other)))
+  (success-cond (knows-name-and-job ?other))
   (stable-or
     (try
       (lod presented)
-      (belief ?aspect {@self (facet-labels self-disclosable) ?}:?aspect
-                  (speech-worthy ?aspect ?other)
-                  (select (policy first-match))
-        (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?aspect) ?other}}))))
+      (effects (maintain-proposal {@self inquire ?other (acquaint-inquiry ?other @false)})))
     (try
       (lod unpresented)
-      (belief-list ?aspects {@self (facet-labels self-disclosable) ?}:?aspect
-                   (speech-worthy ?aspect ?other)
-        (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?aspects) ?other}}))))))
+      (effects (maintain-proposal {@self inquire ?other (acquaint-inquiry ?other @true)})))))

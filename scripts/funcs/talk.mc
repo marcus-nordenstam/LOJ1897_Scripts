@@ -500,14 +500,16 @@
   (and (not (speaking)) (open-to-hail ?partner)))
 
 ; (clear-participant ?talk) - @self is a participant of ?talk no more: he comes off its board and its
-; has-more set, the lines said to him there are owed and wait for nothing more, and his part in it and
-; his knowing where it is held end. The last to go lets it go (let-go-talk).
+; has-more set, the lines said to him there are owed and wait for nothing more, what the talk was with
+; each man in it is felt (feel-talk, funcs/friendship.mc), and his part in it and his knowing where it
+; is held end. The last to go lets it go (let-go-talk).
 (define-func clear-participant (?talk)
   (if (substantial ?talk)
       (then
         (if (not (speaking))
             (then (turn-release ?talk)))
         (settle-lines-to-me ?talk)
+        (feel-talk ?talk (any {?talk participant @self}))
         (bb-public-clear-rec ?talk bbk-roster @self)
         (bb-public-remove-member ?talk has-more @self)
         (end-belief {?talk participant @self})

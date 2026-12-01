@@ -1,0 +1,118 @@
+; ----------------------------------------------------------------------------
+; friendship - seating a friendship for a test, as a mind comes to hold one
+; (thinks/classify/classify-friend.mc): warmth, and a talk shared a day ago. The gauntlets, the
+; dialogue scripts and the dialogue harness's seating (seat-bond) use it; a friend bond begun bare
+; would lapse at the man's next think.
+; ----------------------------------------------------------------------------
+
+; What a seated friendship is felt as on warmth: enough for like at once.
+(define-const k-seated-friend-warmth-felt 1.5)
+
+; How long ago a seated friendship's shared talk was.
+(define-const k-seated-friend-talk-days 1)
+
+; (debug-befriend ?other) - @self holds ?other a friend: warm to him, and a talk with him a day ago.
+(define-func debug-befriend (?other)
+  (feel-stance ?other warmth k-seated-friend-warmth-felt)
+  (debug-as-of (- (time seconds) (seconds k-seated-friend-talk-days d))
+    (bind (o /invent [k talk]) ?talk)
+    (begin-belief {?talk participant @self})
+    (begin-belief {?talk participant ?other})
+    (end-belief {?talk participant ?other})
+    (end-belief {?talk participant @self}))
+  (begin-belief {@self friend ?other}))
+
+; (seat-bond ?bond ?person) - @self comes to hold ?person in the bond ?bond, as the dialogue harness
+; seats the player at a closeness: a friend as a friendship is held (debug-befriend), any other bond
+; as itself.
+(define-func seat-bond (?bond ?person)
+  (if (eq ?bond friend)
+      (then (debug-befriend ?person))
+      (else (begin-belief {@self ?bond ?person}))))
+
+; A TALK IS A SHARED EPISODE: as @self leaves it (clear-participant, funcs/talk.mc), each man he
+; exchanged lines with in it - each said one to the other, or to the talk - warms him, the more the
+; better they fit (fit), and to a friend it is care as well. A talk in which that man said a line
+; against him is no pleasant episode with him; what the line was felt as is the reactions'
+; (reflexes/reactions.mc). Read off the talk's log while the talk still holds it.
+
+; What one agreeable talk with a man is felt as on warmth, at a neutral fit.
+(define-const k-talk-warmth-felt 0.5)
+
+; The share of a talk's warmth a friend's welfare gains as care.
+(define-const k-friend-care-share 0.5)
+
+; (feel-talk ?talk ?part) - @self, leaving ?talk, feels it with each man he exchanged lines with in it;
+; his part in it, ?part, is the cause.
+(define-func feel-talk (?talk ?part)
+  (bind (bb-public-read-keys ?talk bbk-line) ?lines)
+  (for-each ?other (talk-participants ?talk)
+    (if (and (neq ?other @self) (said-to-in ?lines ?other @self ?talk) (said-to-in ?lines @self ?other ?talk)
+             (not (slighted-in ?lines ?other)))
+        (then
+          (bind (* k-talk-warmth-felt (/ (+ 1.0 (fit ?other)) 2.0)) ?felt)
+          (feel-stance ?other warmth ?felt ?part)
+          (if (substantial (any {@self friend ?other}))
+              (then (feel-stance ?other care (* k-friend-care-share ?felt) ?part)))))))
+
+; (said-to-in ?lines ?speaker ?listener ?talk) - one of the logged ?lines is ?speaker's, to ?listener or
+; to ?talk.
+(define-func said-to-in (?lines ?speaker ?listener ?talk)
+  (bind @false ?said)
+  (for-each ?line ?lines
+    (if (and (eq ?line.subject ?speaker) (or (eq ?line.auxiliary ?listener) (eq ?line.auxiliary ?talk)))
+        (then (bind @true ?said) (break))))
+  ?said)
+
+; (slighted-in ?lines ?other) - one of the logged ?lines is ?other's, said against @self.
+(define-func slighted-in (?lines ?other)
+  (bind @false ?slighted)
+  (for-each ?line ?lines
+    (if (and (eq ?line.subject ?other) (act-against ?line))
+        (then (bind @true ?slighted) (break))))
+  ?slighted)
+
+; (fit ?other) - how well ?other fits @self, -1..1, from what @self perceives of him: the mean, over
+; what he knows of it, of their class, their interests and values in common, and each conduct of his
+; against @self's own. 0 when he knows none of it.
+(define-func fit (?other)
+  (bind (concat (class-fit ?other) (shared-fit ?other interest) (shared-fit ?other value)
+                (conduct-fits ?other))
+        ?terms)
+  (bind 0.0 ?sum)
+  (for-each ?term ?terms (bind (+ ?sum ?term) ?sum))
+  (if (> (count ?terms) 0)
+      (then (/ ?sum (+ /float (count ?terms) 0)))
+      (else 0.0)))
+
+; (class-fit ?other) - 1 when ?other's class is @self's, -1 when not, @nothing when either is unknown.
+(define-func class-fit (?other)
+  (any {@self class-situation ?mine=@nothing})
+  (any {?other class-situation ?theirs=@nothing})
+  (cond (case (or (unsubstantial ?mine) (unsubstantial ?theirs)) @nothing)
+        (case (= ?mine ?theirs) 1.0)
+        (else -1.0)))
+
+; (shared-fit ?other ?label) - of ?other's known ?label beliefs (interest, value), how many @self
+; shares, from -1 (none) to 1 (all); @nothing when he knows none.
+(define-func shared-fit (?other ?label)
+  (bind 0 ?known)
+  (bind 0 ?shared)
+  (for-each ?his (every {?other ?label ?})
+    (bind (+ ?known 1) ?known)
+    (if (substantial (any {@self ?label ?his.target}))
+        (then (bind (+ ?shared 1) ?shared))))
+  (if (> ?known 0)
+      (then (- (* 2.0 (/ (+ /float ?shared 0) (+ /float ?known 0))) 1.0))
+      (else @nothing)))
+
+; (conduct-fits ?other) - for each conduct of ?other's @self has judged (standing.mc's conduct_stance
+; rows), how near it is to his own, 1 alike to -1 opposite.
+(define-func conduct-fits (?other)
+  (bind (concat) ?fits)
+  (for-each-row conduct_stance [/dim ?dim]
+    (bind (band-virtue ?other ?dim @nothing) ?theirs)
+    (if (substantial ?theirs)
+        (then (bind (concat ?fits (- 1.0 (* 2.0 (difference ?theirs (band-virtue @self ?dim k-unknown-band-virtue)))))
+                    ?fits))))
+  ?fits)
