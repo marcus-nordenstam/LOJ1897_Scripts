@@ -4,8 +4,9 @@
 ; a child born into it {X birth-family <family>}. A mind derives them from the kin and spouse bonds
 ; it holds, as each bond is born (reflexes/family-by-*.mc): a couple are spouses in one family, the
 ; husband's; a child is born into his mother's; brothers and sisters share theirs; a step-parent is
-; a spouse in his step-child's. Two objects the bonds show to be one family merge. A put-away wife
-; leaves her husband's family and stays in her children's (reflexes/family-by-marriage.mc).
+; a spouse in his step-child's. Two objects the bonds show to be one family merge, and a wedding
+; merges two only when each partner has a child born into his own. A put-away wife leaves her
+; husband's family and stays in her children's (reflexes/family-by-marriage.mc).
 ; Learning that a man is dead ends what is held of him (learn-of-death), his places in families
 ; with it.
 ; ----------------------------------------------------------------------------
@@ -86,19 +87,33 @@
         (then (bind @false ?may) (break))))
   ?may)
 
-; (wed-families ?husband ?wife) - the couple are spouses in one family: the husband's, the wife's
-; merged into it when she is a spouse in one too; else hers; else a new one.
+; (parent-in ?family ?person) - @self holds ?person the parent of a child born into ?family.
+(define-func parent-in (?family ?person)
+  (bind @false ?parent)
+  (for-each ?born-in (every {? birth-family ?family})
+    (if (or (substantial (any {?born-in.subject parent|mother|father ?person}))
+            (substantial (any {?person child|son|daughter ?born-in.subject})))
+        (then (bind @true ?parent) (break))))
+  ?parent)
+
+; (wed-families ?husband ?wife) - the couple are spouses in one family: the husband's, or a new one
+; he founds, or hers when a child of his was born into it. Hers merges into his only when each has a
+; child born into his own; a bride who has none in hers leaves it for his, and it stays as it was.
 (define-func wed-families (?husband ?wife)
   (bind (family-of ?husband) ?his)
   (bind (family-of ?wife) ?hers)
-  (bind ?his ?wedded)
-  (if (substantial ?his)
-      (then (merge-families ?his ?hers))
-      (else (bind ?hers ?wedded)))
-  (if (unsubstantial ?wedded)
-      (then (bind (o /invent [k family]) ?wedded)))
-  (enter-family ?husband ?wedded)
-  (enter-family ?wife ?wedded))
+  (bind (flip (substantial ?hers) (parent-in ?hers ?husband) @false) ?hers-is-his)
+  (bind (flip (and (substantial ?his) (substantial ?hers))
+              (and (parent-in ?his ?husband) (parent-in ?hers ?wife))
+              @false)
+        ?both-with-children)
+  (cond (case (substantial ?his) @nothing)
+        (case ?hers-is-his (bind ?hers ?his))
+        (else (bind (o /invent [k family]) ?his)))
+  (if (or ?both-with-children ?hers-is-his)
+      (then (merge-families ?his ?hers)))
+  (enter-family ?husband ?his)
+  (enter-family ?wife ?his))
 
 ; (parent-families ?child ?parent) - ?child is born into ?parent's family. His mother's family is
 ; his whatever was held of him before; his father's is, when no mother of his is held. A parent

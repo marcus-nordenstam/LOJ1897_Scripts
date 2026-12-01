@@ -23,12 +23,3 @@
         (end-belief {?wife family ?left})
         (if (not (parent-in ?left ?wife))
             (then (end-belief {?left member ?wife}))))))
-
-; (parent-in ?family ?person) - @self holds ?person the parent of a child born into ?family.
-(define-func parent-in (?family ?person)
-  (bind @false ?parent)
-  (for-each ?born-in (every {? birth-family ?family})
-    (if (or (substantial (any {?born-in.subject parent|mother|father ?person}))
-            (substantial (any {?person child|son|daughter ?born-in.subject})))
-        (then (bind @true ?parent) (break))))
-  ?parent)

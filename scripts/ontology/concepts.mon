@@ -1049,10 +1049,11 @@
 
   ; The kinship groups, one per narrowness a rule reads a man's relations at: each bond label names
   ; the groups it is in with (in-group ..) (states.mon), and (group-labels [k <group>]..) reads them.
-  ; birth-family his parents and siblings, the step-relations with them; kin his blood relations,
-  ; his children with them, never his spouse; immediate-family his spouse and children; in-laws.
+  ; birth-family-group his parents and siblings, the step-relations with them; kin-group his blood
+  ; relations, his children with them, never his spouse; immediate-family-group his spouse and
+  ; children; in-laws-group. Each is named -group apart from the family object (family, birth-family).
   (kinship-group
-    (.. birth-family kin immediate-family in-laws))
+    (.. birth-family-group kin-group immediate-family-group in-laws-group))
 
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
   ; human, the bond flags, the kinship groups, the disclosure tier) is declared in states.mon.
