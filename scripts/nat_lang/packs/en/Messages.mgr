@@ -132,6 +132,12 @@ $form(FORM)
 (msg [] @unknown%)
 .
 
+; Nothing to tell: what was asked for he holds none of - "what did you see?" asked of a man who was
+; there and saw nothing.
+"Nothing"
+(msg [] @nothing)
+.
+
 " i cannot say "
 (msg [] @unknown)
 :: parse-only

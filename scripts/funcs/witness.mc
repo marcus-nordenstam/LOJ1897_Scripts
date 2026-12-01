@@ -197,7 +197,8 @@
 ; ([/aspect progressive]), else what happened. Its beats are the first of each run, in the order they
 ; began, the next each time the earliest not yet told. A beat of what happened says when it began,
 ; unless it would say the clock the beat before it said (ruling 18). When ?asker himself told him
-; every one of them, he has nothing of his own to tell: "Only what you told me: that ..".
+; every one of them, he has nothing of his own to tell: "Only what you told me: that ..". @nothing when
+; there is nothing to tell.
 (define-func acts-teller (?acts ?riders ?asker)
   (bind (msg /utterable /reply ?riders) ?told)
   (bind (eq (msg-rider ?told aspect) progressive) ?progressive)
@@ -228,17 +229,27 @@
     (bind (flip (eq (start-time ?next) ?after) (+ ?ties 1) 1) ?ties)
     (bind (start-time ?next) ?after))
   (bind (flip (= ?theirs ?beats) ?only ?told) ?said)
-  (cond (case (= ?beats 0) @unknown)
+  (cond (case (= ?beats 0) @nothing)
         (case ?progressive (set-msg-rider ?said aspect progressive))
         (else ?said)))
 
-; What he saw done by anyone but himself, the acts ?seen describes, told to ?asker as what was going on.
-(define-func seen-teller (?asker ?seen)
-  (acts-teller (acts-seen ?seen) [/aspect progressive] ?asker))
+; What he saw done at ?where during ?when by anyone but himself, the acts ?seen describes, told to ?asker
+; as what was going on, else that he was not there (or-absent).
+(define-func seen-teller (?asker ?seen ?where ?when)
+  (or-absent (acts-teller (acts-seen ?seen) [/aspect progressive] ?asker) ?where ?when))
 
 ; "What did you see there then?"
 (define-func what-seen (?asker ?where ?when)
-  (seen-teller ?asker <seen-at ?where ?when>))
+  (seen-teller ?asker <seen-at ?where ?when> ?where ?when))
+
+; The telling ?told of what he saw at ?where during ?when, else the three honest answers of a man who
+; saw nothing: he was there and saw nothing (@nothing), he was somewhere else then ("I wasn't there"),
+; or he holds nothing of where he was (@unknown).
+(define-func or-absent (?told ?where ?when)
+  (cond (case (substantial ?told) ?told)
+        (case (substantial (any <at @self ?where ?when>)) @nothing)
+        (case (substantial (any <whereabouts @self ?when>)) (formulaic [] response wasnt-there))
+        (else @unknown)))
 
 ; What ?who was doing or did during ?when, his acts ?doing describes at the top of their chains, told
 ; to ?asker as ?riders say.
