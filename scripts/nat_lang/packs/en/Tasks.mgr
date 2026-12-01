@@ -129,6 +129,8 @@
 "carried home"                    carry-home .
 "went into"                       enter-room-kind .
 "planned"                         plan-occasion .
+"died of"                         DIE .
+"studied"                         matriculate .
 
 :DONE_TASK
 "let a property"                  LET .
