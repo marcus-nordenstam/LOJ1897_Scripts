@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; want-work - a jobless man of working age who needs a wage (job-seeker, funcs/hiring.mc)
+; want-work - a jobless man of working age who needs a wage (job-seeker, below)
 ; intends to get a job, caused by the life-aim he holds. The intent stands until he is taken
 ; on: pursue-get-job (drivers/job-search-driver.mc) reads the board, applies and takes up
 ; an offer.

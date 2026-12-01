@@ -23,7 +23,7 @@
 ;     him, a reply first of those waiting (line-rank).
 ; With all of it in hand he says the line as what he holds at stake lets him say it, its cost riding
 ; the SAY (formulate-utterance, funcs/utterance.mc), in the register he takes toward ?audience
-; (voice-line, funcs/voice.mc). EVERY LINE TO A MAN OR A TALK TAKES A TURN, whatever it is; only a
+; (voice-line, below). EVERY LINE TO A MAN OR A TALK TAKES A TURN, whatever it is; only a
 ; broadcast (an absent ?audience) and a hail's opening to a man no talk reaches take none (my-turn).
 ; Unpresented there are no turns, but the line still needs its talk: one line stands on a speaker
 ; and his listener at a time (sync).
