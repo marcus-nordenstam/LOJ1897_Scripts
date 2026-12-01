@@ -5,9 +5,9 @@
 ; is said as drafted; one that does is weighed against what he could say instead - the refusal, the
 ; rewordings a lie is made of (funcs/lies.mc), or, for a line nobody asked for, saying nothing - by what
 ; each costs him: E what ?listener knowing a belief brings on him, R the relief of telling, L the lie's
-; own cost, p the chance it is caught, S what refusing raises. The chosen line is then voiced: its men
-; named and its places described as he speaks to ?listener (with-name-forms; with-descriptions,
-; funcs/describe.mc), registered and regarded (voice-line, rules/drivers/say-driver.mc).
+; own cost, p the chance it is caught, S what refusing raises. The chosen line is then voiced: how he
+; names its men and describes its men and places as he speaks to ?listener (with-name-forms;
+; with-descriptions, funcs/describe.mc), registered and regarded (voice-line, rules/drivers/say-driver.mc).
 ; It reads no want: what he wants prices the proposals at selection.
 ; ----------------------------------------------------------------------------
 
