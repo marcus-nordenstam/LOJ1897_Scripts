@@ -92,11 +92,12 @@
   (+ (indecorum-cost ?belief ?listener ?audience) (ill-of-dead-cost ?belief)))
 
 ; (costly-said ?draft ?listener) - the beliefs the line ?draft says that cost @self anything to tell
-; ?listener (disclosure-cost); empty when it costs nothing, the vet's fast path.
+; ?listener (disclosure-cost), and every one kept for a crime, which he tells nobody (crime-kept);
+; empty when it costs nothing, the vet's fast path.
 (define-func costly-said (?draft ?listener)
   (bind [] ?costly)
   (for-each ?belief (said-beliefs ?draft)
-    (if (> (disclosure-cost ?belief ?listener) 0.0)
+    (if (or (crime-kept ?belief) (> (disclosure-cost ?belief ?listener) 0.0))
         (then (bind (concat ?costly ?belief) ?costly))))
   ?costly)
 

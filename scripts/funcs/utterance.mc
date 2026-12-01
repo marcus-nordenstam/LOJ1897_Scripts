@@ -90,7 +90,9 @@
 ; (best-utterance ?draft ?listener ?costly) - of the lines @self could say for ?draft, whose beliefs
 ; ?costly cost him to tell ?listener, the one that costs least, [<line> <cost> <lies>]. A reply weighs
 ; the truth, the refusal, "I don't know" and the rewordings the draft admits; a line nobody asked for,
-; the truth, leaving the costly out, and saying nothing.
+; the truth, leaving the costly out, and saying nothing. The truth is never offered when it tells a
+; belief kept for a crime: nobody tells anyone of a criminal act, however he trusts him (Marcus
+; 2026-12-01); a confession is its own path.
 (define-func best-utterance (?draft ?listener ?costly)
   (bind (sober-share) ?sober)
   (bind 0.0 ?exposure)
@@ -100,12 +102,14 @@
     (bind (+ ?relief (relief ?belief ?listener)) ?relief))
   (bind (replied-to ?draft) ?asked)
   (bind (+ (* ?sober (lie-cost ?listener)) (drink-noise ?asked)) ?lie)
-  (bind [?draft (- ?exposure ?relief) []] ?best)
+  (bind [?draft (- ?exposure ?relief) []] ?truth)
+  (bind (crime-kept-in ?costly) ?unsayable)
   (bind (omit-lie ?draft ?costly) ?omitted)
   (cond
     (case (is-belief ?asked)
       (bind (+ (* ?sober (refusal-cost ?listener)) (* k-refusal-betrays ?exposure)) ?refusal)
-      (bind (better ?best [(as-reply-to (formulaic [] refusal answer) ?asked) ?refusal []]) ?best)
+      (bind [(as-reply-to (formulaic [] refusal answer) ?asked) ?refusal []] ?best)
+      (if (not ?unsayable) (then (bind (better ?best ?truth) ?best)))
       (bind (refused-with-reason ?costly ?listener) ?reasoned)
       (if (substantial ?reasoned)
           (then (bind (better ?best [(as-reply-to ?reasoned ?asked) (* k-norm-reason-suspicion ?refusal) []]) ?best)))
@@ -125,7 +129,8 @@
           (then (bind (better ?best [?omitted ?lie ?costly]) ?best))))
     (else
       (bind (* /float k-told-item-worth (count (msg-sentences ?omitted))) ?worth)
-      (bind (better ?best [@nothing ?worth []]) ?best)
+      (bind [@nothing ?worth []] ?best)
+      (if (not ?unsayable) (then (bind (better ?best ?truth) ?best)))
       (if (said-some ?omitted)
           (then (bind (better ?best [?omitted (- ?lie ?worth) ?costly]) ?best)))))
   ?best)

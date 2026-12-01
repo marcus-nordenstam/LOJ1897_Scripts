@@ -34,6 +34,18 @@
         (then (bind ?cr-each ?cr-root) (break))))
   ?cr-root)
 
+; (crime-kept ?belief) - ?belief is kept secret for a crime of his: the act, where he was then, the
+; weapon, the bond and the debt that make the motive.
+(define-func crime-kept (?belief)
+  (substantial (crime-root ?belief)))
+
+; (crime-kept-in ?beliefs) - one of ?beliefs is kept for a crime (crime-kept).
+(define-func crime-kept-in (?beliefs)
+  (bind @false ?kept)
+  (for-each ?belief ?beliefs
+    (if (crime-kept ?belief) (then (bind @true ?kept) (break))))
+  ?kept)
+
 ; (crime-penalty ?crime) - what the law brings on @self for ?crime, done or only tried.
 (define-func crime-penalty (?crime)
   (bind 0.0 ?cp-penalty)
