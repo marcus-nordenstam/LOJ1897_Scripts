@@ -1,10 +1,44 @@
-; (formulate-utterance ?draft ?listener) - [<line> <cost>]: the line @self says for the draft ?draft
-; to ?listener, and what saying it costs what he holds at stake. Every draft is said at no cost, naming
-; each man in it as @self names him (with-name-forms), describing each place as he describes it to
-; ?listener (with-descriptions, funcs/describe.mc), and in his own words (with-variation,
-; funcs/variation.mc).
+; ----------------------------------------------------------------------------
+; utterance.mc - THE VET (Merlin docs/plans/deception_plan.md, "Choosing what to say", "The answer",
+; "Recording the lie"): every line @self says or writes is drafted by what he wants and passes
+; (formulate-utterance ?draft ?listener) on its way. A draft that tells ?listener nothing that costs him
+; is said as drafted; one that does is weighed against what he could say instead - the refusal, the
+; rewordings a lie is made of (funcs/lies.mc), or, for a line nobody asked for, saying nothing - by what
+; each costs him: E what ?listener knowing a belief brings on him, R the relief of telling, L the lie's
+; own cost, p the chance it is caught, S what refusing raises. The chosen line is then voiced: how he
+; names its men and describes its men and places as he speaks to ?listener (with-name-forms;
+; with-descriptions, funcs/describe.mc), in his own words (with-variation, funcs/variation.mc), registered
+; and regarded (voice-line, rules/drivers/say-driver.mc).
+; It reads no want: what he wants prices the proposals at selection.
+; ----------------------------------------------------------------------------
+
+; The lie's own cost, at its most: a man of every scruple (compassion and politeness, no
+; machiavellianism or psychopathy).
+(define-const k-lie-distaste 60.0)
+; What lying to a man he warms to adds to it, at the warmest.
+(define-const k-lie-warmth 40.0)
+; What being known a liar costs him, on top of what the lie hid.
+(define-const k-known-liar 150.0)
+; The chance a false claim is put to someone who can contradict it: someone he holds was there,
+; anyone else.
+(define-const k-asked-in-matter 0.5)
+(define-const k-asked-anyone 0.1)
+; What refusing to answer raises: suspicion, toward an officer of the law and toward anyone else.
+(define-const k-refusal-suspicion-law 300.0)
+(define-const k-refusal-suspicion 20.0)
+; What a line nobody asked for is worth to say, for each thing it tells.
+(define-const k-told-item-worth 30.0)
+
+; (formulate-utterance ?draft ?listener) - [<line> <cost> <lies>]: the line @self says for the draft
+; ?draft to ?listener (a man, a talk, or @nothing for nobody in particular), voiced as he says it, or
+; @nothing when he had better say nothing; what saying it costs him; and the beliefs it lies about.
 (define-func formulate-utterance (?draft ?listener)
-  [(with-variation (with-descriptions (with-name-forms ?draft) ?listener)) 0])
+  (bind (vetted-choice ?draft ?listener) ?choice)
+  (bind (nth 0 ?choice) ?chosen)
+  (bind (cond (case (substantial ?chosen) (voice-line (with-variation (with-descriptions (with-name-forms ?chosen) ?listener)) ?listener))
+              (else @nothing))
+        ?line)
+  [?line (nth 1 ?choice) (nth 2 ?choice)])
 
 ; (with-name-forms ?draft) - ?draft carrying how @self names each man it names, in its name-forms rider:
 ; the man, his term of reference (term-of-reference, funcs/address.mc), and the word said after a title
@@ -23,3 +57,155 @@
 
 (define-func vetted-cost (?vetted)
   (nth 1 ?vetted))
+
+(define-func vetted-lies (?vetted)
+  (nth 2 ?vetted))
+
+; (vetted-choice ?draft ?listener) - [<line> <cost> <lies>], unvoiced: the draft itself at no cost when
+; it tells ?listener nothing that costs @self (costly-said, the fast path), else the cheapest of what
+; he could say instead (best-utterance).
+(define-func vetted-choice (?draft ?listener)
+  (bind (costly-said ?draft ?listener) ?costly)
+  (cond (case (empty ?costly) [?draft 0.0 []])
+        (else (best-utterance ?draft ?listener ?costly))))
+
+; (best-utterance ?draft ?listener ?costly) - of the lines @self could say for ?draft, whose beliefs
+; ?costly cost him to tell ?listener, the one that costs least, [<line> <cost> <lies>]. A reply weighs
+; the truth, the refusal, "I don't know" and the rewordings the draft admits; a line nobody asked for,
+; the truth, leaving the costly out, and saying nothing.
+(define-func best-utterance (?draft ?listener ?costly)
+  (bind (sober-share) ?sober)
+  (bind 0.0 ?exposure)
+  (bind 0.0 ?relief)
+  (for-each ?belief ?costly
+    (bind (+ ?exposure (* ?sober (disclosure-cost ?belief ?listener))) ?exposure)
+    (bind (+ ?relief (relief ?belief ?listener)) ?relief))
+  (bind (* ?sober (lie-cost ?listener)) ?lie)
+  (bind (replied-to ?draft) ?asked)
+  (bind [?draft (- ?exposure ?relief) []] ?best)
+  (bind (omit-lie ?draft ?costly) ?omitted)
+  (cond
+    (case (is-belief ?asked)
+      (bind (* ?sober (refusal-cost ?listener)) ?refusal)
+      (bind (better ?best [(as-reply-to (formulaic [] refusal answer) ?asked) ?refusal []]) ?best)
+      (bind (better ?best [(ignorance-lie ?draft) (+ ?lie (ignorance-suspicion ?draft ?refusal)) ?costly]) ?best)
+      (if (said-yes ?draft)
+          (then (bind (better ?best (scored-lie (deny-lie ?draft) ?listener ?lie ?exposure ?costly)) ?best)))
+      (bind (whereabouts-said ?draft) ?where)
+      (if (is-clause ?where)
+          (then (for-each ?elsewhere (elsewhere-lies ?where.subject (what-interval ?where))
+                  (bind (better ?best (scored-lie (msg-keeping ?draft [?elsewhere]) ?listener ?lie ?exposure ?costly)) ?best))))
+      (bind (shaded-line ?draft ?costly) ?shaded)
+      (if (substantial ?shaded)
+          (then (bind (better ?best (scored-lie ?shaded ?listener ?lie ?exposure ?costly)) ?best)))
+      (if (said-some ?omitted)
+          (then (bind (better ?best [?omitted ?lie ?costly]) ?best))))
+    (else
+      (bind (* /float k-told-item-worth (count (msg-sentences ?omitted))) ?worth)
+      (bind (better ?best [@nothing ?worth []]) ?best)
+      (if (said-some ?omitted)
+          (then (bind (better ?best [?omitted (- ?lie ?worth) ?costly]) ?best)))))
+  ?best)
+
+; (better ?held ?other) - of two [<line> <cost> <lies>], the one that costs less, ?held on a tie.
+(define-func better (?held ?other)
+  (flip (< (nth 1 ?other) (nth 1 ?held)) ?other ?held))
+
+; (scored-lie ?line ?listener ?lie ?exposure ?costly) - [?line <cost> ?costly]: what saying the false
+; ?line costs @self - the lie's own cost ?lie, and, as likely as any false claim it makes is caught,
+; what it hid ?exposure and being known a liar.
+(define-func scored-lie (?line ?listener ?lie ?exposure ?costly)
+  (bind 0.0 ?caught)
+  (for-each ?claim (said-clauses ?line)
+    (bind (max ?caught (caught-chance ?claim ?listener)) ?caught))
+  [?line (+ ?lie (* ?caught (+ ?exposure k-known-liar))) ?costly])
+
+; (caught-chance ?claim ?audience) - the chance the claim ?claim is found false: certain when a man it
+; is said to can contradict it, likely when someone @self holds was there then can, else slight.
+(define-func caught-chance (?claim ?audience)
+  (bind (hearers-of ?audience) ?hearers)
+  (bind @false ?told-false)
+  (for-each ?listener ?hearers
+    (if (contradicted ?claim ?listener) (then (bind @true ?told-false) (break))))
+  (cond (case ?told-false 1.0)
+        (case (contradicted-there ?claim ?hearers) k-asked-in-matter)
+        (else k-asked-anyone)))
+
+; (contradicted-there ?claim ?hearers) - someone besides @self and the men ?hearers whom @self holds at
+; the claim's place in its time could contradict it.
+(define-func contradicted-there (?claim ?hearers)
+  (bind @false ?there)
+  (if (is-object (place-of ?claim))
+      (then
+        (bind (place-of ?claim) ?place)
+        (bind (what-interval ?claim) ?when)
+        (for-each ?held (every {? ? ? /at ?place /during ?when})
+          (bind ?held.subject ?other)
+          (if (and (is-object ?other) (neq ?other @self) (not (holds-item ?hearers ?other)) (contradicted ?claim ?other))
+              (then (bind @true ?there) (break))))))
+  ?there)
+
+; (lie-cost ?audience) - what lying to those ?audience reaches costs @self himself: his scruple -
+; compassion and politeness raise it, machiavellianism and psychopathy lower it - and his warmth toward
+; the one of them he warms to most.
+(define-func lie-cost (?audience)
+  (any {@self compassion ?compassion=0.5})
+  (any {@self politeness ?politeness=0.5})
+  (any {@self machiavellianism ?machiavellianism=0.5})
+  (any {@self psychopathy ?psychopathy=0.5})
+  (bind (/ (+ ?compassion ?politeness (- 1.0 ?machiavellianism) (- 1.0 ?psychopathy)) 4.0) ?scruple)
+  (bind 0.0 ?warmth)
+  (for-each ?listener (hearers-of ?audience)
+    (bind (max ?warmth (clamp (stance-band ?listener warmth) 0.0 1.0)) ?warmth))
+  (+ (* k-lie-distaste ?scruple) (* k-lie-warmth ?warmth)))
+
+; (refusal-cost ?audience) - the suspicion refusing those ?audience reaches an answer raises: more when
+; an officer of the law is among them.
+(define-func refusal-cost (?audience)
+  (bind k-refusal-suspicion ?suspicion)
+  (for-each ?listener (hearers-of ?audience)
+    (if (law-officer ?listener) (then (bind k-refusal-suspicion-law ?suspicion) (break))))
+  ?suspicion)
+
+; (ignorance-suspicion ?draft ?refusal) - what saying he does not know raises: as much as refusing
+; when what he is asked is his own, which no man forgets (?refusal), else nothing.
+(define-func ignorance-suspicion (?draft ?refusal)
+  (bind @false ?own)
+  (for-each ?clause (said-clauses ?draft)
+    (if (eq ?clause.subject @self) (then (bind @true ?own) (break))))
+  (flip ?own ?refusal 0.0))
+
+; (sober-share) - how much of what lies ahead still weighs with @self: all of it sober, less as drink
+; narrows him to the moment (intoxication).
+(define-func sober-share ()
+  (any {@self intoxication ?intoxication=0.0})
+  (- 1.0 (clamp ?intoxication 0.0 1.0)))
+
+; (said-yes ?line) - the line ?line answers yes.
+(define-func said-yes (?line)
+  (or (matches ?line (msg ? @true)) (matches ?line (msg ? @likely))))
+
+; (said-some ?line) - the line ?line says something: not nothing, and not only nothing.
+(define-func said-some (?line)
+  (not (matches ?line (msg ? @nothing))))
+
+; (whereabouts-said ?line) - the clause ?line says that puts someone at a place, a bare place answering
+; "where was he": {him @unknown @unknown /at <place>}; @nothing when it says none.
+(define-func whereabouts-said (?line)
+  (bind @nothing ?where)
+  (for-each ?clause (said-clauses ?line)
+    (if (and (unknown ?clause.label) (substantial (place-of ?clause)))
+        (then (bind ?clause ?where) (break))))
+  ?where)
+
+; (shaded-line ?line ?costly) - ?line with each stance or bond it says of the beliefs ?costly shaded:
+; the stance stepped toward nothing, the bond to an acquaintance (shade-stance); @nothing when it says
+; none.
+(define-func shaded-line (?line ?costly)
+  (bind [] ?said)
+  (bind @false ?shaded)
+  (for-each ?item (msg-sentences ?line)
+    (bind (cond (case (and (is-belief ?item) (holds-item ?costly ?item)) (shade-stance ?item @false)) (else @nothing)) ?shade)
+    (cond (case (substantial ?shade) (bind @true ?shaded) (bind (concat ?said ?shade) ?said))
+          (else (bind (concat ?said ?item) ?said))))
+  (flip ?shaded (msg-keeping ?line ?said) @nothing))

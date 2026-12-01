@@ -1,0 +1,221 @@
+; ----------------------------------------------------------------------------
+; lies.mc - what a line says that a man believes, what it costs him to say, whether a listener could
+; contradict it, and the rewordings a lie is made of (Merlin docs/plans/deception_plan.md, "The answer",
+; "Keeping the stories straight", "What a listener knows"). The vet (formulate-utterance,
+; funcs/utterance.mc) weighs them; nothing here chooses.
+; ----------------------------------------------------------------------------
+
+; ---------------------------------------------------------------- what a line says, believed
+
+; (beliefs-saying ?clause) - every belief of @self's that says ?clause, a thing said - itself when it is a
+; belief, else what a search of it finds (as-search: a field it holds @unknown any value) - at any
+; probability of its sign.
+(define-func beliefs-saying (?clause)
+  (cond (case (is-belief ?clause) [?clause])
+        (else
+          (bind (says-so ?clause) ?so)
+          (bind [] ?saying)
+          (for-each ?belief (every (as-search ?clause))
+            (if (eq (says-so ?belief) ?so) (then (bind (concat ?saying ?belief) ?saying))))
+          ?saying)))
+
+; (said-beliefs ?line) - the beliefs of @self's the line ?line says: for each clause it says, every belief
+; of his saying it (beliefs-saying); a bare value is read against the question its /reply-to names.
+(define-func said-beliefs (?line)
+  (bind [] ?said)
+  (for-each ?clause (said-clauses ?line)
+    (bind (concat ?said (beliefs-saying ?clause)) ?said))
+  ?said)
+
+; (certainty-rank ?certainty) - how sure the belief certainty ?certainty is, as a number: @maybe 0,
+; @likely 1, @true 2.
+(define-func certainty-rank (?certainty)
+  (cond (case (= ?certainty @true) 2)
+        (case (= ?certainty @likely) 1)
+        (else 0)))
+
+; (answer-certainty ?line ?qs ?asker) - how sure @self is of the reply ?line to ?asker's question ?qs:
+; each clause it says as sure as the surest belief of his that says it, the line as its least sure
+; clause; @true when it says no belief of his.
+(define-func answer-certainty (?line ?qs ?asker)
+  (bind @true ?certainty)
+  (for-each ?clause (said-clauses ?line ?qs ?asker)
+    (bind @nothing ?surest)
+    (for-each ?belief (beliefs-saying ?clause)
+      (bind (belief-certainty ?belief) ?sure)
+      (if (or (unsubstantial ?surest) (> (certainty-rank ?sure) (certainty-rank ?surest))) (then (bind ?sure ?surest))))
+    (if (and (substantial ?surest) (< (certainty-rank ?surest) (certainty-rank ?certainty))) (then (bind ?surest ?certainty))))
+  ?certainty)
+
+; (holds-item ?list ?item) - ?item is an item of the list ?list.
+(define-func holds-item (?list ?item)
+  (bind @false ?held)
+  (for-each ?each ?list
+    (if (eq ?each ?item) (then (bind @true ?held) (break))))
+  ?held)
+
+; ---------------------------------------------------------------- what saying it costs
+
+; (hearers-of ?audience) - the men a line @self says to ?audience - a man, a talk, or nobody in
+; particular - reaches, himself left out.
+(define-func hearers-of (?audience)
+  (bind [] ?hearers)
+  (for-each ?person (reached-by ?audience)
+    (if (and (is-object ?person) (neq ?person @self)) (then (bind (concat ?hearers ?person) ?hearers))))
+  ?hearers)
+
+; (told-already ?belief ?listener) - @self takes ?listener to know ?belief already: telling him it again
+; brings nothing new on him.
+(define-func told-already (?belief ?listener)
+  (bind (knows ?listener (clausify ?belief)) ?known)
+  (and (neq ?known @unknown) (neq ?known @false)))
+
+; (disclosure-cost ?belief ?audience) - what it costs @self that those ?audience reaches believe
+; ?belief, the costliest of them: what exposure brings on him for the crime it is kept secret for
+; (exposure-cost, funcs/secrets.mc), nothing toward a man who knows it already.
+(define-func disclosure-cost (?belief ?audience)
+  (bind 0.0 ?cost)
+  (for-each ?listener (hearers-of ?audience)
+    (if (not (told-already ?belief ?listener))
+        (then (bind (max ?cost (exposure-cost ?belief ?listener)) ?cost))))
+  ?cost)
+
+; (costly-said ?draft ?listener) - the beliefs the line ?draft says that cost @self anything to tell
+; ?listener (disclosure-cost); empty when it costs nothing, the vet's fast path.
+(define-func costly-said (?draft ?listener)
+  (bind [] ?costly)
+  (for-each ?belief (said-beliefs ?draft)
+    (if (> (disclosure-cost ?belief ?listener) 0.0)
+        (then (bind (concat ?costly ?belief) ?costly))))
+  ?costly)
+
+; ---------------------------------------------------------------- whether it would be caught
+
+; (apart-places ?here ?there) - ?here and ?there are two places no one is at at once: neither is the
+; other, nor in the same building.
+(define-func apart-places (?here ?there)
+  (bind (spatial ?here building) ?building)
+  (and (is-object ?here) (is-object ?there) (neq ?here ?there)
+       (or (unsubstantial ?building) (neq ?building (spatial ?there building)))))
+
+; (any-placed-at ?held ?place) - one of the beliefs or clauses ?held is placed at ?place, or ?place is
+; no place.
+(define-func any-placed-at (?held ?place)
+  (bind (not (is-object ?place)) ?placed)
+  (for-each ?each ?held
+    (if (eq (place-of ?each) ?place) (then (bind @true ?placed) (break))))
+  ?placed)
+
+; (any-placed-apart ?held ?place) - one of the beliefs or clauses ?held, saying it is so, is placed apart
+; from ?place (apart-places).
+(define-func any-placed-apart (?held ?place)
+  (bind @false ?apart)
+  (for-each ?each ?held
+    (if (and (says-so ?each) (apart-places ?place (place-of ?each))) (then (bind @true ?apart) (break))))
+  ?apart)
+
+; (contradicted ?claim ?who) - @true when what @self holds, of ?who when ?who is a man (the facts he
+; takes ?who to know, knows-every) else of himself (his beliefs), says the claim ?claim is false;
+; @false otherwise, both when it confirms the claim and when it says nothing of it. A field the claim
+; holds @unknown ("he was at the Lion", doing what nobody said) is any value. Three grounds:
+;   the claim held the other way round, at its time;
+;   one man in one place at a time: its subject held at a place apart from the claim's, then;
+;   COPRESENCE (Marcus 2026-12-01): a man there then would have seen him - ?who held at the claim's
+;   place then, or @self there then holding nothing of its subject there.
+(define-func contradicted (?claim ?who)
+  (bind ? ?any)
+  (bind ?claim.subject ?subject)
+  (bind (flip (unknown ?claim.label) ?any ?claim.label) ?label)
+  (bind (flip (unknown ?claim.target) ?any ?claim.target) ?target)
+  (bind (flip (unknown ?claim.auxiliary) ?any ?claim.auxiliary) ?auxiliary)
+  (bind (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing) ?place)
+  (bind (what-interval ?claim) ?when)
+  (bind (says-so ?claim) ?so)
+  (bind (is-object ?who) ?told)
+  (bind (cond (case (and ?told ?so) (knows-every ?who {?subject ?label ?target ?auxiliary /not /during ?when}))
+              (case ?told (knows-every ?who {?subject ?label ?target ?auxiliary /during ?when}))
+              (case ?so (every {?subject ?label ?target ?auxiliary /not /during ?when}))
+              (else (every {?subject ?label ?target ?auxiliary /during ?when})))
+        ?denied)
+  (bind (and ?so (is-object ?place) (is-object ?subject)) ?placed)
+  (bind (cond (case (not ?placed) @false)
+              (case ?told (knows-every ?who {?subject ?any ?any /during ?when}))
+              (else (every {?subject ?any ?any /during ?when})))
+        ?then)
+  (bind (cond (case (not ?placed) @false)
+              (case ?told (and (neq ?who ?subject) (substantial (any {?who ?any ?any /at ?place /during ?when}))))
+              (else (and (neq ?subject @self)
+                         (substantial (any {@self ?any ?any /at ?place /during ?when}))
+                         (unsubstantial (any {?subject ?any ?any /at ?place /during ?when})))))
+        ?unseen)
+  (or (and (not (empty ?denied)) (any-placed-at ?denied ?place))
+      (and ?placed (any-placed-apart ?then ?place))
+      ?unseen))
+
+; ---------------------------------------------------------------- the rewordings
+
+; (omit-lie ?line ?costly) - ?line with every item that says a belief of ?costly left out; @nothing
+; said when nothing is left. Leaving a thing out asserts nothing false.
+(define-func omit-lie (?line ?costly)
+  (bind [] ?kept)
+  (for-each ?item (msg-sentences ?line)
+    (bind @false ?costs)
+    (for-each ?belief (said-beliefs (msg-keeping ?line [?item]))
+      (if (holds-item ?costly ?belief) (then (bind @true ?costs) (break))))
+    (if (not ?costs) (then (bind (concat ?kept ?item) ?kept))))
+  (msg-keeping ?line ?kept))
+
+; (ignorance-lie ?line) - ?line saying he does not know: "I don't know, sir."
+(define-func ignorance-lie (?line)
+  (msg-keeping ?line [@unknown]))
+
+; (deny-lie ?line) - ?line denying what it says: a yes says no, any other answer nothing - the return an
+; honest man who knows of none gives ("Never, sir.", "I didn't see anything.").
+(define-func deny-lie (?line)
+  (msg-keeping ?line (flip (or (matches ?line (msg ? @true)) (matches ?line (msg ? @likely))) [@false] [])))
+
+; (elsewhere-lies ?subject ?when) - the places ?subject could be said to have been during ?when: each
+; place his habit puts him then, and his home. His own ordinary life with one detail moved, as real lies
+; are; the vet keeps the one no listener can contradict.
+(define-func elsewhere-lies (?subject ?when)
+  (bind [] ?places)
+  (for-each ?habit (every {?subject /pres frequent ? ?} (where (part-during @o.auxiliary ?when)))
+    (bind (concat ?places ?habit.target) ?places))
+  (bind (any {?subject /pres home ?}) ?home)
+  (if (substantial ?home) (then (bind (concat ?places ?home.target) ?places)))
+  ?places)
+
+; (shade-stance ?belief ?reversed) - the stance or bond ?belief holds, shaded: a stance band to the same
+; level of the opposite sign when ?reversed (hate - "Liked him well enough"), else stepped toward
+; nothing ("We had our differences"); a bond to the weakest one, an acquaintance ("To nod to"). A clause
+; of the same subject and target, @nothing when the shading says nothing.
+(define-func shade-stance (?belief ?reversed)
+  (bind ?belief.label ?label)
+  (bind ?belief.subject ?subject)
+  (bind ?belief.target ?target)
+  (bind @nothing ?shaded)
+  (for-each-row signal_verbs [/dim ?dim] [/neg0 ?neg0] [/neg1 ?neg1] [/pos0 ?pos0] [/pos1 ?pos1] [/pos2 ?pos2]
+    (cond (case (eq ?label ?neg0) (bind (flip ?reversed ?pos0 @nothing) ?shaded) (break))
+          (case (eq ?label ?neg1) (bind (flip ?reversed ?pos1 ?neg0) ?shaded) (break))
+          (case (eq ?label ?pos0) (bind (flip ?reversed ?neg0 @nothing) ?shaded) (break))
+          (case (eq ?label ?pos1) (bind (flip ?reversed ?neg1 ?pos0) ?shaded) (break))
+          (case (eq ?label ?pos2) (bind (flip ?reversed ?neg1 ?pos1) ?shaded) (break))))
+  (if (and (unsubstantial ?shaded) (neq ?label acquaintance)
+           (or (matches ?belief {? (closeness-labels acquaintance) ?}) (matches ?belief {? (group-labels [k kin-group]) ?})))
+      (then (bind acquaintance ?shaded)))
+  (flip (unsubstantial ?shaded) @nothing {?subject ?shaded ?target}))
+
+; (excuse-lies ?thing ?before) - the acts @self could say explain away a link to ?thing, a thing of
+; his, each ended before ?before: it was stolen from him, he gave it away, he left it somewhere - the
+; ways excuse_links names. From an innocent man the same line is the truth.
+(define-func excuse-lies (?thing ?before)
+  (bind [] ?excuses)
+  (bind ? ?any)
+  (for-each-row excuse_links [/excuse ?excuse]
+    (bind (cond (case (eq ?excuse stolen) {@unknown steal @self (thing-kind ?thing) /i ?any ?before})
+                (case (eq ?excuse gave) {@self give ?thing @unknown /i ?any ?before})
+                (case (eq ?excuse left) {@self put ?thing @unknown /i ?any ?before})
+                (else @nothing))
+          ?act)
+    (if (substantial ?act) (then (bind (concat ?excuses ?act) ?excuses))))
+  ?excuses)

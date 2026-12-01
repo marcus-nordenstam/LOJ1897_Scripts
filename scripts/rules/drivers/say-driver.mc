@@ -22,8 +22,9 @@
 ;   presented, he holds the turn that talk gives: he asks for it and waits until it is handed to
 ;     him, a reply first of those waiting (line-rank).
 ; With all of it in hand he says the line as what he holds at stake lets him say it, its cost riding
-; the SAY (formulate-utterance, funcs/utterance.mc), in the register he takes toward ?audience
-; (voice-line, below). EVERY LINE TO A MAN OR A TALK TAKES A TURN, whatever it is; only a
+; the SAY and its lies pending on the intent until it is said, voiced in the register he takes toward
+; ?audience (formulate-utterance, funcs/utterance.mc; voice-line, below) - or, when he had better say
+; nothing, he gives the intent up. EVERY LINE TO A MAN OR A TALK TAKES A TURN, whatever it is; only a
 ; broadcast (an absent ?audience) and a hail's opening to a man no talk reaches take none (my-turn).
 ; Unpresented there are no turns, but the line still needs its talk: one line stands on a speaker
 ; and his listener at a time (sync).
@@ -53,16 +54,24 @@
       (lod presented)
       (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (my-turn ?audience)
                  (one-verbal-act ?intent)))
-      (bind (formulate-utterance ?msg ?audience) ?vetted)
-      (bind (voice-line (vetted-line ?vetted) ?audience) ?line)
-      (effects (maintain-proposal {@self SAY ?line ?audience} [/cost (vetted-cost ?vetted)])))
+      (effects
+        (bind (formulate-utterance ?msg ?audience) ?vetted)
+        (bind (vetted-line ?vetted) ?line)
+        (set-lied-to ?intent (vetted-lies ?vetted))
+        (if (substantial ?line)
+            (then (maintain-proposal {@self SAY ?line ?audience} [/cost (vetted-cost ?vetted)]))
+            (else (forsake-intent ?intent)))))
     (try
       (lod unpresented)
       (sync talk @self ?audience)
       (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (one-verbal-act ?intent)))
-      (bind (formulate-utterance ?msg ?audience) ?vetted)
-      (bind (voice-line (vetted-line ?vetted) ?audience) ?line)
-      (effects (maintain-proposal {@self SAY ?line ?audience} [/cost (vetted-cost ?vetted)])))
+      (effects
+        (bind (formulate-utterance ?msg ?audience) ?vetted)
+        (bind (vetted-line ?vetted) ?line)
+        (set-lied-to ?intent (vetted-lies ?vetted))
+        (if (substantial ?line)
+            (then (maintain-proposal {@self SAY ?line ?audience} [/cost (vetted-cost ?vetted)]))
+            (else (forsake-intent ?intent)))))
     (try
       (lod presented)
       (bind (what-talk-has-line ?audience @nothing) ?board)

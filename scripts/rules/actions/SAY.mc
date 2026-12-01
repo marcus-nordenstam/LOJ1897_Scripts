@@ -70,8 +70,9 @@
 ; said in (line-hearers, funcs/talk.mc) who are within its earshot - the rest of the room is not
 ; listening - or, said in no talk or to nobody, everyone within its earshot. It is logged in the talk
 ; it went into (log-said), which writes the hail record when it is an opening. And a man with a
-; mind notes the line in his own record of that talk (record-said) and whom it has told what
-; (set-told), and, presented, where its words are said, spends the phrases they drew (spend-phrases).
+; mind notes the line in his own record of that talk (record-said), whom it has told what
+; (set-told) and whom it lied to (set-lies-heard), and, presented, where its words are said, spends
+; the phrases they drew (spend-phrases).
 (define-func line-said (?xsay ?SAY ?audience)
   (deliver-line ?xsay (voice-sound ?SAY.target) (line-hearers ?audience))
   (bind (log-said ?SAY ?audience) ?talk)
@@ -79,6 +80,7 @@
       (then
         (record-said ?SAY.target ?talk)
         (set-told ?SAY ?audience)
+        (set-lies-heard ?SAY ?audience)
         (if (presented-lod)
             (then (spend-phrases ?xsay))))))
 
