@@ -7,7 +7,8 @@
 ; each costs him: E what ?listener knowing a belief brings on him, R the relief of telling, L the lie's
 ; own cost, p the chance it is caught, S what refusing raises. The chosen line is then voiced: how he
 ; names its men and describes its men and places as he speaks to ?listener (with-name-forms;
-; with-descriptions, funcs/describe.mc), registered and regarded (voice-line, rules/drivers/say-driver.mc).
+; with-descriptions, funcs/describe.mc), in his own words (with-variation, funcs/variation.mc), registered
+; and regarded (voice-line, rules/drivers/say-driver.mc).
 ; It reads no want: what he wants prices the proposals at selection.
 ; ----------------------------------------------------------------------------
 
@@ -56,7 +57,7 @@
 (define-func formulate-utterance (?draft ?listener)
   (bind (vetted-choice ?draft ?listener) ?choice)
   (bind (nth 0 ?choice) ?chosen)
-  (bind (cond (case (substantial ?chosen) (voice-line (with-descriptions (with-name-forms ?chosen) ?listener) ?listener))
+  (bind (cond (case (substantial ?chosen) (voice-line (with-variation (with-descriptions (with-name-forms ?chosen) ?listener)) ?listener))
               (else @nothing))
         ?line)
   [?line (nth 1 ?choice) (nth 2 ?choice)])

@@ -157,6 +157,14 @@
   (life-aim
     (.. legacy-aim wealth-aim piety-aim respectability-aim autonomy-aim power-aim belonging-aim))
 
+  ; How a man thinks and how he takes part in talk: the targets of `cognitive-style` and
+  ; `talk-role` (states.mon), classified once from his traits and read by the voice his lines
+  ; carry (funcs/variation.mc).
+  (cognitive-style
+    (.. abstract-cognition sensory-cognition narrative-cognition affective-cognition logical-cognition associative-cognition))
+  (talk-role
+    (.. explainer-role storyteller-role harmonizer-role challenger-role authority-role))
+
   ; (method / method_means RETIRED: choose_kill_method no longer mints a chosen-MO
   ; belief - it PROPOSES the killing task directly from kill_method_table each cycle,
   ; so the method is re-picked on the fly rather than latched into a belief.)

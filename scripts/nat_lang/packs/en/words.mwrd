@@ -26,3 +26,16 @@ spouse-noun   | wife | husband | spouse
 
 ; Times (Times.mgr): the word an hour is put with - "at about eight".
 at-hour       | at | about | around | towards | toward | near | close on | nigh on | round about | on the stroke of | just after | just before
+
+; Lexical words: classes no phrase names. Wherever a line says the first word, the speaker's voice
+; may say another for it, and parse reads every one as the first. The dialect a word belongs to is
+; its style (the phrasebook's tendency rows weigh it by the speaker's nationality).
+mother-word   | mother | mam :: irish | ma :: irish
+father-word   | father | da :: irish | pa :: irish
+yes-word      | yes | aye :: irish
+no-word       | no | nay :: irish
+child-word    | child | wain :: irish
+small-word    | small | wee :: irish
+girl-word     | girl | lass :: irish
+boy-word      | boy | lad :: irish
+woman-word    | woman | colleen :: irish

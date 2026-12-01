@@ -1,0 +1,12 @@
+; ----------------------------------------------------------------------------
+; schooling (classifier). The furthest a man was schooled: the highest tier of school he holds
+; grades from (school-grades, minted as he graduates). His lines say how schooled he is
+; (schooling-band, funcs/variation.mc).
+; ----------------------------------------------------------------------------
+
+(think classify-schooling
+  (belief ?school-grades {@self school-grades ?curriculum ?}:?school-grades
+    (when (> (schooling-rank (school-tier ?curriculum)) (schooling-rank (any {@self schooling ?}).target)))
+
+    (effects
+      (begin-belief {@self schooling (school-tier ?curriculum)}))))
