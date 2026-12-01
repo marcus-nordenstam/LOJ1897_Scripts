@@ -71,21 +71,33 @@
   (and (neq ?known @unknown) (neq ?known @false)))
 
 ; (disclosure-cost ?belief ?audience) - what it costs @self that those ?audience reaches believe
-; ?belief, the costliest of them: what exposure brings on him for the crime it is kept secret for
-; (exposure-cost, funcs/secrets.mc), nothing toward a man who knows it already.
+; ?belief, the costliest of them: its secret's cost (secret-cost) and the norms telling it breaks
+; (norm-cost), nothing toward a man who knows it already.
 (define-func disclosure-cost (?belief ?audience)
   (bind 0.0 ?cost)
   (for-each ?listener (hearers-of ?audience)
     (if (not (told-already ?belief ?listener))
-        (then (bind (max ?cost (exposure-cost ?belief ?listener)) ?cost))))
+        (then (bind (max ?cost (+ (secret-cost ?belief ?listener) (norm-cost ?belief ?listener ?audience))) ?cost))))
   ?cost)
 
+; (secret-cost ?belief ?listener) - what ?listener knowing ?belief brings on @self: what exposure brings
+; for the crime it is kept for (exposure-cost) and the shame of it reaching those it is kept from
+; (shame-cost, funcs/secrets.mc).
+(define-func secret-cost (?belief ?listener)
+  (+ (exposure-cost ?belief ?listener) (shame-cost ?belief ?listener)))
+
+; (norm-cost ?belief ?listener ?audience) - what saying ?belief breaks and does: decorum
+; (indecorum-cost), the respect owed the dead (ill-of-dead-cost), and what telling it does (telling-cost).
+(define-func norm-cost (?belief ?listener ?audience)
+  (+ (indecorum-cost ?belief ?listener ?audience) (ill-of-dead-cost ?belief) (telling-cost ?belief ?listener)))
+
 ; (costly-said ?draft ?listener) - the beliefs the line ?draft says that cost @self anything to tell
-; ?listener (disclosure-cost); empty when it costs nothing, the vet's fast path.
+; ?listener (disclosure-cost), and every one kept for a crime, which he tells nobody (crime-kept);
+; empty when it costs nothing, the vet's fast path.
 (define-func costly-said (?draft ?listener)
   (bind [] ?costly)
   (for-each ?belief (said-beliefs ?draft)
-    (if (> (disclosure-cost ?belief ?listener) 0.0)
+    (if (or (crime-kept ?belief) (> (disclosure-cost ?belief ?listener) 0.0))
         (then (bind (concat ?costly ?belief) ?costly))))
   ?costly)
 
@@ -201,7 +213,7 @@
           (case (eq ?label ?pos1) (bind (flip ?reversed ?neg1 ?pos0) ?shaded) (break))
           (case (eq ?label ?pos2) (bind (flip ?reversed ?neg1 ?pos1) ?shaded) (break))))
   (if (and (unsubstantial ?shaded) (neq ?label acquaintance)
-           (or (matches ?belief {? (closeness-labels acquaintance) ?}) (matches ?belief {? (group-labels [k kin-group]) ?})))
+           (or (matches ?belief {? (closeness-labels acquaintance-closeness) ?}) (matches ?belief {? (labels-under [k kin-group]) ?})))
       (then (bind acquaintance ?shaded)))
   (flip (unsubstantial ?shaded) @nothing {?subject ?shaded ?target}))
 

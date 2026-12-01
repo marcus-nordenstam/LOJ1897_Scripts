@@ -219,8 +219,6 @@ $form(FORM)
 {$sub_np(NP) /pres lover $value(NP)} .
 " $sub_np(NP) ++'s half sibling is $value(NP) "
 {$sub_np(NP) /pres half-sibling $value(NP)} .
-" $sub_np(NP) ++'s confidant is $value(NP) "
-{$sub_np(NP) /pres confidant $value(NP)} .
 " $sub_np(NP) $verb(VERB|be) close to $value(NP) "
 {$sub_np(NP) /riders $verb(VERB|be) close-to $value(NP)} .
 
@@ -294,10 +292,6 @@ $form(FORM)
 .
 " $value(NP) ++, $sub_np(NP) ++'s half sibling "
 {$sub_np(NP) /pres half-sibling $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub_np(NP) ++'s confidant "
-{$sub_np(NP) /pres confidant $value(NP)}
 :: terse
 .
 " $value(NP) ++, whom $sub_np(NP) $verb(VERB|be) close to "

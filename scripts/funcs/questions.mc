@@ -144,9 +144,9 @@
 
 ; How ?who knew ?whom: the bond he held to him, kin or other (he was my cousin, an acquaintance).
 (define-func how-known (?who ?whom)
-  (flip (substantial (any {?who /ever (group-labels [k kin-group]) ?whom}))
-        (any {?who /ever (group-labels [k kin-group]) ?whom})
-        (any {?who /ever (closeness-labels acquaintance) ?whom})))
+  (flip (substantial (any {?who /ever (labels-under [k kin-group]) ?whom}))
+        (any {?who /ever (labels-under [k kin-group]) ?whom})
+        (any {?who /ever (closeness-labels acquaintance-closeness) ?whom})))
 
 ; What ?who thought of ?whom: the stance he holds toward him, as its band says it.
 (define-func thought-of (?who ?whom)
@@ -263,8 +263,8 @@
           (quote (o {@o /pres ?label ?value})))
         (else @unknown)))
 
-; What @self may tell ?asker of ?asked: every fact of him a description says, his name apart, that he may
-; say to someone as close as ?asker, in the order such facts are told. @unknown when he holds none it
+; What @self may tell ?asker of ?asked: every fact of him a description says, his name apart, in the
+; order such facts are told; what of it he will say is the vet's (formulate-utterance). @unknown when he holds none it
 ; means, or nothing to tell.
 (define-func tell-about (?asked ?asker)
   (bind (asked-man ?asked ?asker) ?man)
@@ -272,7 +272,7 @@
   (if (and (is-object ?man) (is-object ?asker))
       (then
         (for-each ?fact (every {?man ? ? /pres})
-          (if (and (describing-label ?fact.label) (neq ?fact.label name) (disclosable-to ?fact ?asker))
+          (if (and (describing-label ?fact.label) (neq ?fact.label name))
               (then (bind (concat ?told [?fact]) ?told))))))
   (cond (case (empty ?told) @unknown)
         (else (tell-ordered ?told))))

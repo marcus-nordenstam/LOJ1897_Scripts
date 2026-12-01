@@ -16,8 +16,8 @@
 
 ; (is-in-circle ?person ?reporter) - @self holds ?person in a bond to ?reporter, either way round.
 (define-func is-in-circle (?person ?reporter)
-  (or (substantial (any {?reporter (closeness-labels acquaintance) ?person}))
-      (substantial (any {?person (closeness-labels acquaintance) ?reporter}))))
+  (or (substantial (any {?reporter (closeness-labels acquaintance-closeness) ?person}))
+      (substantial (any {?person (closeness-labels acquaintance-closeness) ?reporter}))))
 
 ; (reported-as ?object) - the one man @self knows that the man ?object's reporter named could be: the
 ; only one of that name, or a fuller one, in the reporter's circle; of several there, the only one

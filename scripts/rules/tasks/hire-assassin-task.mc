@@ -25,7 +25,7 @@
   (construed-act harm-act) (theme violent-to) (contradicts life)
   (facets reportable_crime blackmailable)
   (role ?killer {?killer isa [k human], condition [k alive]}
-                {@self (closeness-labels acquaintance) ?killer /ever}
+                {@self (closeness-labels acquaintance-closeness) ?killer /ever}
                 (!= ?killer ?victim)
     (and
       ; SOLICIT: put the contract to the prospective killer (the words are the deed).
