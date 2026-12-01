@@ -405,6 +405,14 @@
     (talk (.anchors participant (.prefer occasion venue))
       (.decorations (.states participant venue occasion)))
 
+    ; Families - a couple and their children, a mental object in each mind that knows of it,
+    ; known by who is in it ({<family> member <person>}). A man holds the family he was born into,
+    ; {@self birth-family <family>}, and the one he is a spouse in, {@self family <family>}; a
+    ; mind derives both from the kin and spouse bonds it holds (funcs/family.mc), and tells
+    ; another of a family by its members.
+    (family (.anchors member)
+      (.decorations (.states member)))
+
     ; ANCHORS. A post is pinned by the org that keeps it and that org's own id for the
     ; seat: (org, job-id). Not by who holds it - a job outlives its holder, and the
     ; next clerk in the chair has the SAME job, not a new one.
@@ -550,9 +558,6 @@
   ; A money-seeker gates on (not (believes {@self job.salary})). Stamped at hire from
   ; the occupation's authored wage (occupations.mc); heads/unpaid roles mint no salary.
   (.. salary)
-  (org-unit
-    (social
-      (.. family)))
   (movement
     (political
       (.. suffrage-movement)))
@@ -1048,7 +1053,7 @@
     (.. parent mother father brother sister sibling half-sibling grandmother
               grandfather grandparent grandchild aunt uncle niece nephew cousin
               mother-in-law father-in-law parent-in-law sister-in-law brother-in-law sibling-in-law daughter-in-law son-in-law
-              child-in-law stepmother stepfather stepchild child)
+              child-in-law stepparent stepmother stepfather stepchild step-sibling child)
     ; Guardianship. {?guardian ward ?ward_npc} reads
     ; "guardian is the legal guardian of ward". Inclusive bond
     ; (multiple wards possible). The case study's Ashcombe/Clara pair

@@ -239,6 +239,12 @@
 ; member-of: club / society membership - distinct from employment
 ; (`employer`). Non-exclusive: an NPC may join several.
 (.state member-of (.tar [k org] @object) (.self-known))
+; member: {<family> member <person>} - a person in a family, as a parent or as a child.
+(.state member (.tar [k human] @object))
+; family / birth-family: {@self family <family>} - the family @self is a spouse in;
+; {@self birth-family <family>} - the family he was born into (funcs/family.mc).
+(.state family (.tar @excl) (.self-known) (.disclosure acquaintance+))
+(.state birth-family (.tar [k family] @object @excl) (.self-known) (.disclosure acquaintance+))
 ; cook: {<household> cook <member>} - the member who cooks for the household, as every member knows
 ; it: the one its board names, the board settling only which member takes it on.
 (.state cook (.tar [k human] @excl @object))
@@ -589,6 +595,13 @@
 (.state ease (.tar @excl) (.self-known) (.motivation))
 (.state stimulation (.tar @excl) (.self-known) (.motivation))
 (.state company (.tar @excl) (.self-known) (.motivation))
+; The step-relations: stepparent <person> - his parent's spouse, not his parent; stepchild
+; <person> - his spouse's child, not his; step-sibling <person> - his stepparent's child.
+(.state stepparent (.tar [k human] @object) (.inclusive_bond) (.converse stepchild) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable))
+(.state stepmother (.tar [k human] @object @excl) (.inclusive_bond) (.converse stepchild) (.refines stepparent) (.target-gender female) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 20))
+(.state stepfather (.tar [k human] @object @excl) (.inclusive_bond) (.converse stepchild) (.refines stepparent) (.target-gender male) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 21))
+(.state stepchild (.tar [k human] @object) (.inclusive_bond) (.converse stepparent) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
+(.state step-sibling (.tar [k human] @object) (.inclusive_bond) (.converse step-sibling) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
 (.state sibling (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
 (.state brother (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.refines sibling) (.target-gender male) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
 (.state sister (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.refines sibling) (.target-gender female) (.kin) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
