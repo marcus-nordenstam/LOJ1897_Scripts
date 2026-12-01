@@ -554,7 +554,7 @@
 ; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
 ; none could be.
 (define-func what-inquiry (?who ?fact)
-  (cond (case (and (is-object ?fact) (substantial (what-name ?fact)) (= (held-namesakes ?fact) 0))
+  (cond (case (and (is-object ?fact) (substantial (held-name ?fact)) (= (held-namesakes ?fact) 0))
               (qs /utterable [] (who-is ?fact @self)))
         (case (is-object ?fact) (qs /utterable [] (which ?fact @self)))
         (case (is-object (named-whom ?fact)) (qs /utterable [] (any ?fact).target))

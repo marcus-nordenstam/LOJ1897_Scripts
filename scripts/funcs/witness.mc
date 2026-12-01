@@ -40,18 +40,20 @@
   (acts-seen <seen-at ?where ?when>))
 
 ; The act ?who did next, as the man holds it, after the one he was at during ?when - the latest begun
-; there at the top of its chain: the earliest other act of his at the top of its chain begun once that
-; act ended (once it began, while it goes on) and within k-next-act-seconds of it, one the description
-; ?next describes unless ?next is @nothing. @unknown when he holds no act then, or none after it.
+; there at the top of its chain (next-after). @unknown when he holds no act then, or none after it.
 (define-func next-act (?who ?when ?next)
-  (bind (highest /start <doing ?who ?when (where (and (is-act @o) (top-act @o)))>) ?previous)
-  (if (unsubstantial ?previous)
-      (then @unknown)
-      (else
-        (bind (flip (eq (end-time ?previous) @ongoing) (start-time ?previous) (end-time ?previous)) ?after)
-        (lowest /start <doing ?who (interval ?after (+ ?after (seconds k-next-act-seconds s)))
-                         (where (and (is-act @o) (top-act @o) (>= (start-time @o) ?after) (!= @o ?previous)
-                                     (or (nothing ?next) (matches @o ?next))))>))))
+  (next-after ?who (highest /start <doing ?who ?when (where (and (is-act @o) (top-act @o)))>) ?next))
+
+; When the act ?act left off: its end, or its start while it goes on.
+(define-func left-off (?act)
+  (flip (eq (end-time ?act) @ongoing) (start-time ?act) (end-time ?act)))
+
+; The earliest other act of ?who's at the top of its chain begun once ?previous left off and within
+; k-next-act-seconds of it, one the description ?next describes unless ?next is @nothing.
+(define-func next-after (?who ?previous ?next)
+  (lowest /start <doing ?who (interval (left-off ?previous) (+ (left-off ?previous) (seconds k-next-act-seconds s)))
+                   (where (and (is-act @o) (top-act @o) (>= (start-time @o) (left-off ?previous)) (!= @o ?previous)
+                               (or (nothing ?next) (matches @o ?next))))>))
 
 ; TELLING - what he saw done, as a line of beats (W1 rulings 15-20), in the order they began, at
 ; most k-told-beats. A line that tells what was going on is said progressive ([/aspect
@@ -251,13 +253,10 @@
 (define-func doing-teller (?asker ?riders ?who ?when ?doing)
   (or-idle (acts-teller (top-acts ?doing) ?riders ?asker) ?who ?when))
 
-; "What was he doing then?"
-(define-func what-doing (?asker ?who ?when)
-  (doing-teller ?asker [/aspect progressive] ?who ?when <doing ?who ?when>))
-
-; "What did he do then?"
-(define-func what-did (?asker ?who ?when)
-  (doing-teller ?asker [] ?who ?when <doing ?who ?when>))
+; "What was he doing then?", told as what was going on ([/aspect progressive]), or "what did he do
+; then?", told as what happened ([]).
+(define-func what-done (?asker ?who ?when ?riders)
+  (doing-teller ?asker ?riders ?who ?when <doing ?who ?when>))
 
 ; The telling ?told of what ?who was doing during ?when, else, when he holds no act of ?who then but
 ; was where he saw him, that ?who did not seem to be doing much (ruling 4); else what ?who is wont
