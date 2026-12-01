@@ -210,7 +210,7 @@
       (then
         (bind (place-of ?claim) ?place)
         (bind (what-interval ?claim) ?when)
-        (for-each ?held (every {? ? ? /at ?place /during ?when})
+        (for-each ?held (every {? ? ? /at ?place /during ?when} [/limit k-memories-weighed])
           (bind ?held.subject ?other)
           (if (and (is-object ?other) (neq ?other @self) (not (holds-item ?hearers ?other)) (contradicted ?claim ?other))
               (then (bind @true ?there) (break))))))
