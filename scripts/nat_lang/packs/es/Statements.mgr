@@ -90,9 +90,9 @@
 
 ; es/era conjugated via the .mverb engine - $verb(VERB|ser) emits es/era.
 " la madre de $sub_np(NP) $verb(VERB|ser) $value(NP) "
-{$sub_np(NP) /verb-tense mother $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|ser) mother $value(NP)} .
 " el padre de $sub_np(NP) $verb(VERB|ser) $value(NP) "
-{$sub_np(NP) /verb-tense father $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|ser) father $value(NP)} .
 " el progenitor de $sub_np(NP) es $value(NP) "
 {$sub_np(NP) /pres parent $value(NP)} .
 " el hermano o la hermana de $sub_np(NP) es $value(NP) "
@@ -120,7 +120,7 @@
 ; remain so the matcher dispatches the right tense literal into the
 ; committed belief; the NL side is shared.
 " $sub_np(NP) $verb(VERB|amar) a $value(NP) "
-{$sub_np(NP) /verb-tense love $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|amar) love $value(NP)} .
 
 ; Emotion : affection - "Maria aprecia a Anna" (cares about / has affection for)
 " $sub_np(NP) aprecia a $value(NP) "
@@ -160,7 +160,7 @@
 
 ; "mi madre es Anna" - first-person possessive
 " $my(PRONOUN) $rel(REL) $verb(VERB|ser) $value(NP) "
-{$my(PRONOUN) /verb-tense $rel(REL) $value(NP)}
+{$my(PRONOUN) /riders $verb(VERB|ser) $rel(REL) $value(NP)}
 .
 
 ; Passive-name form for proper-name targets
