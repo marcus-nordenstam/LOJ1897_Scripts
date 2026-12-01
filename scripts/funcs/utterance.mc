@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; utterance.mc - THE VET (Merlin docs/plans/deception_plan.md, "Choosing what to say", "The answer",
 ; "Recording the lie"): every line @self says or writes is drafted by what he wants and passes
-; (formulate-utterance ?draft ?listener) on its way. A draft that tells ?listener nothing that costs him
+; (formulate-utterance ?draft ?listener ?intent) on its way. A draft that tells ?listener nothing that costs him
 ; is said as drafted; one that does is weighed against what he could say instead - the refusal, the
 ; rewordings a lie is made of (funcs/lies.mc), or, for a line nobody asked for, saying nothing - by what
 ; each costs him: E what ?listener knowing a belief brings on him, R the relief of telling, L the lie's
@@ -51,16 +51,31 @@
 (define-const k-drink-noise 150.0)
 (define-const k-drink-noise-grain 100)
 
-; (formulate-utterance ?draft ?listener) - [<line> <cost> <lies>]: the line @self says for the draft
-; ?draft to ?listener (a man, a talk, or @nothing for nobody in particular), voiced as he says it, or
-; @nothing when he had better say nothing; what saying it costs him; and the beliefs it lies about.
-(define-func formulate-utterance (?draft ?listener)
-  (bind (vetted-choice ?draft ?listener) ?choice)
+; (formulate-utterance ?draft ?listener ?intent) - [<line> <cost> <lies>]: the line @self says for the
+; draft ?draft to ?listener (a man, a talk, or @nothing for nobody in particular), for the intent ?intent
+; (@nothing for a writing), voiced as he says it, or @nothing when he had better say nothing; what saying
+; it costs him; and the beliefs it lies about. A confession (confessing) is said as drafted.
+(define-func formulate-utterance (?draft ?listener ?intent)
+  (bind (cond (case (confessing ?intent ?draft) [?draft 0.0 []])
+              (else (vetted-choice ?draft ?listener)))
+        ?choice)
   (bind (nth 0 ?choice) ?chosen)
   (bind (cond (case (substantial ?chosen) (voice-line (with-variation (with-descriptions (with-name-forms ?chosen) ?listener)) ?listener))
               (else @nothing))
         ?line)
   [?line (nth 1 ?choice) (nth 2 ?choice)])
+
+; (confessing ?intent ?draft) - the line ?draft is said for the intent ?intent his guilt for a crime the
+; line tells of caused (rules/intenders/confess-intender.mc): a confession, a decision already made,
+; passed as drafted - the one line that tells the truth of a crime (RULED Marcus 2026-12-01, 7.1 (a)).
+(define-func confessing (?intent ?draft)
+  (bind @false ?confess)
+  (if (is-belief ?intent)
+      (then (for-each ?belief (said-beliefs ?draft)
+              (bind (crime-root ?belief) ?crime)
+              (if (and (substantial ?crime) (substantial (caused-by ?intent {@self emotion [k guilt] ?crime})))
+                  (then (bind @true ?confess) (break))))))
+  ?confess)
 
 ; (with-name-forms ?draft) - ?draft carrying how @self names each man it names, in its name-forms rider:
 ; the man, his term of reference (term-of-reference, funcs/address.mc), and the word said after a title
