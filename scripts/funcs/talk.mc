@@ -642,13 +642,13 @@
         (else (set-fact-told ?fact ?audience ?SAY))))
 
 ; (set-told ?SAY ?audience) - the line ?SAY @self said to ?audience told everyone it reached every
-; fact it says (said-facts), a bare answer the fact it fills into the question it answers. A question
+; fact it says (said-clauses), a bare answer the fact it fills into the question it answers. A question
 ; and an "I don't know" say none.
 (define-func set-told (?SAY ?audience)
   (bind ?SAY.target ?msg)
   (if (and (matches ?msg (msg ?..)) (not (matches ?msg (msg ? @unknown))))
       (then
-        (for-each ?fact (said-facts ?msg)
+        (for-each ?fact (said-clauses ?msg)
           (set-fact-heard-by (clausify ?fact) ?audience ?SAY)))))
 
 ; (what-teller ?belief) - the man whose line first told @self ?belief, or @nothing when no line did.
