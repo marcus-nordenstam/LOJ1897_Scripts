@@ -147,6 +147,39 @@ _
 :: realize-only
 .
 
+; A room said by its kind within its premises, the premises by whose it is: "the bedroom in my house".
+:ROOM_OF
+
+"the $room(KIND) in my house"
+(o <what-room <what-home ?_I [/pres]> $room(KIND)>)
+:: realize-only
+.
+
+"the $room(KIND) in your house"
+(o <what-room <what-home ?_you [/pres]> $room(KIND)>)
+:: realize-only
+.
+
+"the $room(KIND) in $holder(NP) ++'s house"
+(o <what-room <what-home $holder(NP) [/pres]> $room(KIND)>)
+:: realize-only
+.
+
+"the $room(KIND) at my work"
+(o <what-room <what-workplace ?_I [/pres]> $room(KIND)>)
+:: realize-only
+.
+
+"the $room(KIND) at your work"
+(o <what-room <what-workplace ?_you [/pres]> $room(KIND)>)
+:: realize-only
+.
+
+"the $room(KIND) at $holder(NP) ++'s work"
+(o <what-room <what-workplace $holder(NP) [/pres]> $room(KIND)>)
+:: realize-only
+.
+
 :REG_NP
 
 ; A man said by what is notable of him, "who is he?" answered: "the person who lives at 3 Mill Lane".
@@ -230,7 +263,7 @@ _
 ; KIND (last, lowest precedence) renders a bare kind-valued belief target -
 ; e.g. {X gender [k female]} -> "X's gender is female". Variables, pronouns,
 ; named objects and proper names all win over it.
-:NP = VARIABLE|PRONOUN|REG_NP|PLACE_OF|PNAME|KIND
+:NP = VARIABLE|PRONOUN|REG_NP|PLACE_OF|ROOM_OF|PNAME|KIND
 
 ; A referent and never a bare kind: what an emotion is felt toward, a bare kind being an interest.
 :REF_NP = VARIABLE|PRONOUN|REG_NP|PNAME
@@ -418,6 +451,36 @@ $person(Q_NP)
 
 "at $holder(NP) ++'s work"
 (o {$holder(NP) /pres workplace @o})
+:: realize-only
+.
+
+"in the $room(KIND) in my house"
+(o <what-room <what-home ?_I [/pres]> $room(KIND)>)
+:: realize-only
+.
+
+"in the $room(KIND) in your house"
+(o <what-room <what-home ?_you [/pres]> $room(KIND)>)
+:: realize-only
+.
+
+"in the $room(KIND) in $holder(NP) ++'s house"
+(o <what-room <what-home $holder(NP) [/pres]> $room(KIND)>)
+:: realize-only
+.
+
+"in the $room(KIND) at my work"
+(o <what-room <what-workplace ?_I [/pres]> $room(KIND)>)
+:: realize-only
+.
+
+"in the $room(KIND) at your work"
+(o <what-room <what-workplace ?_you [/pres]> $room(KIND)>)
+:: realize-only
+.
+
+"in the $room(KIND) at $holder(NP) ++'s work"
+(o <what-room <what-workplace $holder(NP) [/pres]> $room(KIND)>)
 :: realize-only
 .
 
