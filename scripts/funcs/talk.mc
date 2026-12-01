@@ -1038,43 +1038,37 @@
 ; town" (Messages.mgr :: when:town-place).
 (define-func town-place (?place)
   (is-a ?place [k town]))
-; (time-anchor-before ?episode) - what @self reckons a time he no longer knows exactly from: of the
-; episodes he holds, his own or of ?episode's subject, that ended before ?episode began, within
-; k-reckoning-lookback-hours, and whose end he knows better than ?episode's start, the one that ended
-; last. @nothing when there is none.
-(define-func time-anchor-before (?episode)
-  (later-ended (anchor-of @self ?episode) (anchor-of ?episode.subject ?episode)))
+; (reckoning-anchor-of ?episode) - what @self reckons a time he no longer knows exactly from: of the
+; episodes he holds, his own or of ?episode's subject, within k-reckoning-lookback-hours of its start on
+; either side, the one the engine's reckoning-anchor says places that start most closely. @nothing when
+; none places it closer than he remembers it.
+(define-func reckoning-anchor-of (?episode)
+  (reckoning-anchor ?episode (episodes-around @self ?episode) (episodes-around ?episode.subject ?episode)))
 
-; Of ?who's episodes, the one that ended last before ?episode began, its end known better than
-; ?episode's start (time-anchor-before).
-(define-func anchor-of (?who ?episode)
-  (highest /end <{?who ? ? /during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
-                                             (start-time ?episode))}
-                  (where (and (!= @o ?episode) (< (end-time @o) (start-time ?episode))
-                              (< (recall-grade /end @o) (recall-grade /start ?episode))))>:@o))
-
-; Of ?a and ?b, episodes or nothing, the one that ended later.
-(define-func later-ended (?a ?b)
-  (cond (case (unsubstantial ?a) ?b)
-        (case (unsubstantial ?b) ?a)
-        (case (> (end-time ?b) (end-time ?a)) ?b)
-        (else ?a)))
+; ?who's episodes within k-reckoning-lookback-hours of ?episode's start, before or after it.
+(define-func episodes-around (?who ?episode)
+  (every {?who ? ? /during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
+                                     (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h)))
+         /maybe-during}))
 
 ; (reckoned-time ?episode) - when @self says ?episode began, as a beat says it, the clock and the episode:
-; the clock he remembers, and, once he no longer knows it exactly, the clock he reckons from the episode
-; before it he knows better (time-anchor-before), the line saying it after that episode - "it was after the
-; church service, so about noon". A start he never saw is not known: the line says so, and the beat of it
+; the clock he remembers, and, once he no longer knows it exactly, the clock he reckons from an episode on
+; either side of it (reckoning-anchor-of), the line saying which side - "it was after the church service,
+; so about noon", "it was just before I went home, so about half past ten". A start he never saw is not known: the line says so, and the beat of it
 ; going on at the clock he surely saw it at, "I don't know, but she was wearing it at eight".
 (define-func reckoned-time (?episode)
   (bind (recalled-clock /start ?episode) ?clock)
-  (bind (time-anchor-before ?episode) ?anchor)
+  (bind (reckoning-anchor-of ?episode) ?anchor)
   (bind (recalled-clock /start /seen ?episode) ?seen)
   (cond (case (and (unknown ?clock) (unknown ?seen)) (msg /utterable /reply [] @unknown))
         (case (unknown ?clock) (msg /utterable /reply [] @unknown (msg [/aspect progressive] ?seen ?episode)))
         (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
           (msg /utterable /reply [] ?clock ?episode))
+        (case (<= (end-time ?anchor) (start-time ?episode))
+          (bind (reckoned-clock ?anchor ?episode) ?reckoned)
+          (msg /utterable /reply [] ?reckoned (following ?anchor) ?episode))
         (else (bind (reckoned-clock ?anchor ?episode) ?reckoned)
-              (msg /utterable /reply [] ?reckoned (following ?anchor) ?episode))))
+              (msg /utterable /reply [] ?reckoned (preceding ?anchor) ?episode))))
 
 ; (answer-as-sure ?line ?qs ?partner) - ?line, the answer to ?partner's question ?qs, as sure as @self
 ; is of what it says: a line he would swear to rides nothing, any other how sure he is.

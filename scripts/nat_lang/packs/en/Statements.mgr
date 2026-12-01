@@ -1143,6 +1143,14 @@ $form(FORM)
 {$sub_np(NP) /past go-to $dest(NP)}
 :: realize-only
 .
+" $sub_np(NP) $act(DONE_KIND_TASK) $what(INDEF_KIND) $where(AT_PLACE) "
+{$sub_np(NP) /past $act(DONE_KIND_TASK) $what(INDEF_KIND) /at $where(AT_PLACE)}
+:: realize-only
+.
+" $sub_np(NP) $act(DONE_KIND_TASK) $what(INDEF_KIND) "
+{$sub_np(NP) /past $act(DONE_KIND_TASK) $what(INDEF_KIND)}
+:: realize-only
+.
 " $sub_np(NP) $act(DONE_TASK) $where(AT_PLACE) "
 {$sub_np(NP) /past $act(DONE_TASK) /at $where(AT_PLACE)}
 :: realize-only

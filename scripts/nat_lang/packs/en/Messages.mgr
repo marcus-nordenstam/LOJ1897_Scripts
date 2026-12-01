@@ -30,8 +30,8 @@
 :: realize-only
 .
 
-; A time reckoned from the episode before it he knows better, when he no longer knows the clock
-; exactly: the episode it came after, and the clock it puts the time at.
+; A time reckoned from an episode he knows better, when he no longer knows the clock exactly: the
+; episode it came after, or just before, and the clock it puts the time at.
 "well ++, it was after $st(ST) ++, so $t(NP)"
 (msg [] $t(NP) (following $st(ST)))
 :: realize-only
@@ -44,6 +44,21 @@
 
 "let me think ++ - it was after $st(ST) ++, so it was $t(NP)"
 (msg [] $t(NP) (following $st(ST)))
+:: realize-only elaborated flowery
+.
+
+"well ++, it was just before $st(ST) ++, so $t(NP)"
+(msg [] $t(NP) (preceding $st(ST)))
+:: realize-only
+.
+
+"just before $st(ST) ++, $t(NP)"
+(msg [] $t(NP) (preceding $st(ST)))
+:: realize-only terse curt
+.
+
+"let me think ++ - it was just before $st(ST) ++, so it was $t(NP)"
+(msg [] $t(NP) (preceding $st(ST)))
 :: realize-only elaborated flowery
 .
 
