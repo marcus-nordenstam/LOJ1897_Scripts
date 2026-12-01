@@ -174,11 +174,16 @@
 (define-func deny-lie (?line)
   (msg-keeping ?line (flip (or (matches ?line (msg ? @true)) (matches ?line (msg ? @likely))) [@false] [])))
 
-; (elsewhere-lie ?subject ?when) - where ?subject is said to have been during ?when: where his habit puts
-; him then, else his home. His own ordinary life with one detail moved, as real lies are.
-(define-func elsewhere-lie (?subject ?when)
-  (bind (any {?subject /pres frequent ? ?} (where (part-during @o.auxiliary ?when))) ?habit)
-  (flip (substantial ?habit) ?habit.target (any {?subject /pres home ?}).target))
+; (elsewhere-lies ?subject ?when) - the places ?subject could be said to have been during ?when: each
+; place his habit puts him then, and his home. His own ordinary life with one detail moved, as real lies
+; are; the vet keeps the one no listener can contradict.
+(define-func elsewhere-lies (?subject ?when)
+  (bind [] ?places)
+  (for-each ?habit (every {?subject /pres frequent ? ?} (where (part-during @o.auxiliary ?when)))
+    (bind (concat ?places ?habit.target) ?places))
+  (bind (any {?subject /pres home ?}) ?home)
+  (if (substantial ?home) (then (bind (concat ?places ?home.target) ?places)))
+  ?places)
 
 ; (shade-stance ?belief ?reversed) - the stance or bond ?belief holds, shaded: a stance band to the same
 ; level of the opposite sign when ?reversed (hate - "Liked him well enough"), else stepped toward
