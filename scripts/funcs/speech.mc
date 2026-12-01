@@ -38,7 +38,28 @@
       ; HOW this mind came to know it: the utterance, not its own eyes.
       ; Interrogation and the re-tell cascade both read that link.
       (add-source ?fact ?SAY)
-      (set-heard ?fact ?SAY))))
+      (set-heard ?fact ?SAY)
+      (if (claim-known-false ?fact) (then (hold-false ?fact))))))
+
+; (hold-false ?fact) - @self holds the claim ?fact told him false: its denial, which stands in its place.
+(define-func hold-false (?fact)
+  (bind ?fact.subject ?subject)
+  (bind ?fact.label ?label)
+  (bind ?fact.target ?target)
+  (bind ?fact.auxiliary ?auxiliary)
+  (bind (place-of ?fact) ?place)
+  (bind (start-time ?fact) ?start)
+  (bind (end-time ?fact) ?end)
+  (begin-belief {?subject ?label ?target ?auxiliary /not /at ?place /i ?start ?end}))
+
+; (claim-known-false ?fact) - ?fact, told @self of himself, is one his own memory says is false
+; (contradicted): "Pirouet saw you throw it in the sea" when he hid it under the gorse. He holds it as
+; false; what the speaker believes is the who-knows entry set-heard wrote, and it ties nothing (Merlin
+; docs/plans/deception_plan.md, step 7, RULED 7.5 (b)). An act of his own is his memory's alone to say: a
+; told act is not a claim of this kind; nor is one told of no time ("on the cove path", timed), which ties
+; him to no hour his memory could test.
+(define-func claim-known-false (?fact)
+  (and (eq ?fact.subject @self) (not (is-act ?fact)) (timed ?fact) (contradicted ?fact @nothing)))
 
 ; (adopt-authority-introduction ?msg ?speaker ?SAY) - the hearer takes ?speaker to hold a job of
 ; the kind he introduced himself by: the job he already knows him to hold of that kind, else a
