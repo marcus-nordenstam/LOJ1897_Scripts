@@ -147,7 +147,7 @@
   (bind (known-age ?other) ?their-age)
   (if (and (substantial ?my-sex) (substantial ?their-sex)
            (drawn-to (= ?my-sex ?their-sex))
-           -{@self (kin-labels) ?other}
+           -{@self (group-labels [k kin]) ?other}
            (or (< ?my-age 0.0) (>= ?my-age k-adult-age))
            (or (< ?their-age 0.0) (>= ?their-age k-adult-age))
            (table-match mate_value_weights gender ?my-sex looks ?w-looks status ?w-status))

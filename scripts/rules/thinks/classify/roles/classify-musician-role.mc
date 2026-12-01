@@ -1,4 +1,4 @@
-(think classify-musician-identity
+(think classify-musician-role
   (rng-stream behaviour)
   (belief {@self class-situation ?}
     (effects (mint-band {@self role} (competent-in [k music])

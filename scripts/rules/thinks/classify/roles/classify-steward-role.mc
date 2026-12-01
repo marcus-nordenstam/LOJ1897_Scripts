@@ -1,4 +1,4 @@
-(think classify-steward-identity
+(think classify-steward-role
   (rng-stream behaviour)
   (belief {@self class-situation ?}
     (effects

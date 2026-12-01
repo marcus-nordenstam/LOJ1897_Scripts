@@ -887,24 +887,24 @@
       (.. hot-tempered callous cruel selfish))
     (sky
       (.. clear overcast cloudy))
-    ; Role-identities an NPC self-identifies as. Held as {@self role
-    ; <role>} self-beliefs; derived by the identity classifiers from
+    ; Roles an NPC self-identifies as. Held as {@self role
+    ; <role>} self-beliefs; derived by the role classifiers from
     ; substrate state (kids -> parent, spouse -> spouse, job -> worker,
     ; church member -> christian, class + gender -> gentleman / lady, job
     ; kind -> merchant / servant / soldier / steward, Dark Tetrad attr ->
     ; machiavellian / sadist, low assertiveness composite -> coward);
-    ; future PRs add explicit identity-adoption events. Read by the
-    ; deliberate synthesizer to anchor floor branches (more identities ->
+    ; future PRs add explicit role-adoption events. Read by the
+    ; deliberate synthesizer to anchor floor branches (more roles ->
     ; more anchored -> more likely to forgive / do_nothing); by
     ; categorize() to shift thresholds when an anchor's parties overlap
-    ; the appraiser's identity-relevant relations (a parent identity makes
+    ; the appraiser's role-relevant relations (a parent role makes
     ; child-related construals more salient); by the justify pick to bias
     ; which narrative an actor reaches for (a parent reaches for
     ; i-was-protecting-kin, a christian-priest for it-was-necessary); and
     ; by perpetration.hsc method rows' :id-dampens / :id-boosts to bias
     ; method selection (a gentleman dampens public_confront, a sadist
     ; boosts cook_alive).
-    ; Non-@excl - an NPC's composite identity IS the held set.
+    ; Non-@excl - an NPC's composite of roles IS the held set.
     ; Atom names are `<X>_role` to avoid colliding with existing kinds of
     ; the same bare name (parent / spouse are relationship bonds;
     ; merchant / steward are job kinds; etc.). The `_role` suffix reads
@@ -913,19 +913,19 @@
     (role
       (.. parent-role spouse-role worker-role christian-role gentleman-role lady-role merchant-role servant-role
                 soldier-role steward-role)
-      ; Dark Tetrad and trait-composite identities.
+      ; Dark Tetrad and trait-composite roles.
       ; machiavellian / sadist read the homonymous Dark Tetrad attr
       ; against a tunable threshold in situations.hsc; coward fires on
       ; EITHER (low assertiveness AND high withdrawal) OR (high
       ; inhibition AND not-respectable).
       (.. machiavellian-role sadist-role coward-role)
-      ; Skill-driven trade / talent identities (PR-skill-life S8). Derived by
-      ; classify_identities from a held {@self skill-level <domain>} at >=
+      ; Skill-driven trade / talent roles (PR-skill-life S8). Derived by
+      ; the role classifiers from a held {@self skill-level <domain>} at >=
       ; competent: physician <- medicine, lawyer <- law, scholar <- any other
       ; academic-field, soldier (soldier-role above) <- martial, musician <-
       ; music, artist <- other performance-art (theatre / literature),
       ; sportsman <- athletics. The competence (not the job title) confers the
-      ; identity, so a trained-in-medicine apothecary still identifies as a
+      ; role, so a trained-in-medicine apothecary still identifies as a
       ; physician. Composite (non-@excl): a polymath holds several.
       (.. physician-role lawyer-role scholar-role musician-role artist-role sportsman-role)))
 
@@ -1033,7 +1033,7 @@
 
 
   ; game-role distinguishes the player-vs-NPC dispatch the engine
-  ; reads from the social-identity beliefs (the `role` identity
+  ; reads from the social-identity beliefs (the `role`
   ; taxonomy above: parent / spouse / worker / christian / ...) that
   ; the appraisal pipeline reads.
   (game-role
@@ -1047,11 +1047,18 @@
   ; Transaction states.
   (.. price item view)
 
+  ; The kinship groups, one per narrowness a rule reads a man's relations at: each bond label names
+  ; the groups it is in with (in-group ..) (states.mon), and (group-labels [k <group>]..) reads them.
+  ; birth-family his parents and siblings, the step-relations with them; kin his blood relations,
+  ; his children with them, never his spouse; immediate-family his spouse and children; in-laws.
+  (kinship-group
+    (.. birth-family kin immediate-family in-laws))
+
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
-  ; human, the bond and kin flags, the disclosure tier) is declared in states.mon.
+  ; human, the bond flags, the kinship groups, the disclosure tier) is declared in states.mon.
   (relationship
     (.. parent mother father brother sister sibling half-sibling grandmother
-              grandfather grandparent grandchild aunt uncle niece nephew cousin
+              grandfather grandparent grandchild pibling aunt uncle nibling niece nephew cousin
               mother-in-law father-in-law parent-in-law sister-in-law brother-in-law sibling-in-law daughter-in-law son-in-law
               child-in-law stepparent stepmother stepfather stepchild step-sibling child)
     ; Guardianship. {?guardian ward ?ward_npc} reads

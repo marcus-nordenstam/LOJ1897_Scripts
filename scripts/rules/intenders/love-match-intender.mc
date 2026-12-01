@@ -60,7 +60,7 @@
                   (or -{?beloved lover ?}
                       {@self lover ?beloved})
                   ; no marrying blood kin (consanguinity backstop) ...
-                  (none {@self (kin-labels) ?beloved})
+                  (none {@self (group-labels [k kin]) ?beloved})
                   ; ... opposite-sex: @self's belief that the beloved's PERCEIVED
                   ; gender differs from his own (gender is visible-on-sight, so this
                   ; dynamic-target belief is object-cacheable; drops same-sex passes).

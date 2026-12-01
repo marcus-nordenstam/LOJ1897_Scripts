@@ -1,19 +1,19 @@
 ; ----------------------------------------------------------------------------
 ; address - how @self speaks of a man by name once the talk has named him and "he" or "she" would not
-; do (ruled 2026-11-19): his first name when he is @self's kin or a child, or when @self and the one
-; he speaks to are both his friends; else his title and surname, "Mr Brennan", "Mrs Cooper", "Dr
-; Dixon". The realizer asks it (the phrasebook's refer: line) and says the answer.
+; do: his first name when he is @self's kin, family or in-law, a child, or one @self holds a friend or
+; closer; else his title and surname, "Mr Brennan", "Mrs Cooper", "Dr Dixon". The realizer asks it
+; (the phrasebook's refer: line) and says the answer.
 ; ----------------------------------------------------------------------------
 
-; (term-of-reference ?person ?listener) - @true for ?person's first name; else the title kind said
-; before his name (name-after-title); @nothing when @self holds nothing to tell which, and his full
-; name is said. Kin are named by their first names whatever they hold; a title the crown gave, or
-; one a peer's child bears, comes before a child's first name.
-(define-func term-of-reference (?person ?listener)
+; (term-of-reference ?person) - @true for ?person's first name; else the title kind said before his
+; name (name-after-title); @nothing when @self holds nothing to tell which, and his full name is said.
+; Kin, family and in-laws are named by their first names whatever they hold; a title the crown gave,
+; or one a peer's child bears, comes before a child's or a friend's first name.
+(define-func term-of-reference (?person)
   (bind (honour-title ?person) ?honour)
-  (cond (case (is-kin ?person) @true)
+  (cond (case (substantial (any {@self (group-labels [k kin] [k immediate-family] [k in-laws]) ?person})) @true)
         (case (substantial ?honour) ?honour)
-        (case (or (a-child ?person) (shared-friend ?person ?listener)) @true)
+        (case (or (a-child ?person) (substantial (any {@self (closeness-labels friend) ?person}))) @true)
         (else (what-title ?person))))
 
 ; (name-after-title ?person ?title) - the word @self says after ?title for ?person: his first name
@@ -27,18 +27,9 @@
         (case (and (substantial (ranked-father ?person)) (substantial ?name)) (name-part /first ?name))
         (else @nothing)))
 
-; ?person is @self's kin: a tie of blood or marriage.
-(define-func is-kin (?person)
-  (substantial (any {@self parent|mother|father|brother|sister|sibling|half-sibling|grandmother|grandfather|grandparent|grandchild|aunt|uncle|niece|nephew|cousin|mother-in-law|father-in-law|parent-in-law|sister-in-law|brother-in-law|sibling-in-law|daughter-in-law|son-in-law|child-in-law|stepmother|stepfather|stepchild|child|spouse|fiancee ?person})))
-
 ; ?person is a child, by his age.
 (define-func a-child (?person)
   (substantial (any {?person age-band infant|juvenile|adolescent})))
-
-; @self and ?listener are both friends of ?person.
-(define-func shared-friend (?person ?listener)
-  (and (substantial (any {@self friend ?person}))
-       (substantial (any {?listener friend ?person}))))
 
 ; What ?person holds under ?rank - an honour, a peerage's name - else her husband's, as @self holds
 ; them; @nothing for none.
