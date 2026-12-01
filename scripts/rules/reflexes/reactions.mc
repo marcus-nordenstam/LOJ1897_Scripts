@@ -343,7 +343,7 @@
           (case {@self dislike ?patient /ever} 0.12)
           (case {@self detest ?patient /ever} 0.05)
           (else 0.30)) ?warmth)
-  (bind (flip {@self (closeness-labels close_friend) ?patient /ever} 2.0 1.0) ?closeness)
+  (bind (flip {@self (closeness-labels close-friend-closeness) ?patient /ever} 2.0 1.0) ?closeness)
   (any {@self compassion ?compassion=0.5})
   (bind (+ 0.35 (* (- 1.0 0.35) ?compassion)) ?justice)
   (flip (is-object ?patient)

@@ -5,7 +5,7 @@
 
 (driver tell-gossip-driver
   (belief {@self age ?age}
-    (role ?friend {@self (closeness-labels friend) ?friend} {?friend isa [k human], condition [k alive]}
+    (role ?friend {@self (closeness-labels friend-closeness) ?friend} {?friend isa [k human], condition [k alive]}
                   (spatial ?friend co-located @self)
       (when (and (>= ?age 12) (substantial (gossip-for ?friend))))
       (declare-utility want (below catch-up))

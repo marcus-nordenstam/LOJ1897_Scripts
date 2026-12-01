@@ -11,7 +11,7 @@
 (driver get-acquainted-driver
   (cooldown 1 d try-until-succ)
   (belief {@self age ?age}
-    (role ?other {@self acquaintance ?other} -{@self (closeness-labels friend) ?other}
+    (role ?other {@self acquaintance ?other} -{@self (closeness-labels friend-closeness) ?other}
                  {?other isa [k human], condition [k alive]}
                  (or (in-same-talk @self ?other)
                      (and (or (visible ?other) {@self get-acquainted ?other}) (open-to-hail ?other)))

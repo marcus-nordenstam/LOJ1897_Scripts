@@ -4,11 +4,11 @@
   (cooldown 1 m try-once)
   (rng-stream behaviour)
   (belief {@self enthusiasm ?enthusiasm}
-              {@self (disclosure-tier-labels stranger self-disclosable) ?}
+              {@self (disclosure-tier-labels stranger-closeness self-disclosable) ?}
     (role ?stranger 
          {?stranger isa [k human], condition [k alive]}
          (spatial ?stranger co-located @self)
-         (none {@self (closeness-labels acquaintance) ?stranger /ever})
+         (none {@self (closeness-labels acquaintance-closeness) ?stranger /ever})
          ; A CONCLUDED greeting is what makes him no stranger. Without /succ this reads the
          ; present tense - only a telling still in progress - so each greeting's end made him a
          ; stranger again and the minute cooldown greeted him afresh: 960 greetings in one
@@ -27,6 +27,6 @@
       (declare-utility want)
   
       (effects
-        (every {@self (disclosure-tier-labels stranger self-disclosable) ?}): ?facts
+        (every {@self (disclosure-tier-labels stranger-closeness self-disclosable) ?}): ?facts
         (begin-intent {@self intent {@self SAY (msg /utterable [] ?facts) ?stranger}})))))
     

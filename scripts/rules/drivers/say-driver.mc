@@ -186,7 +186,7 @@
   (bind (class-rank ?person) ?theirs)
   (+ (flip (and (>= ?own 0) (>= ?theirs 0)) (* k-class-deference (- ?theirs ?own)) 0)
      (+ (flip (any {@self owe ?person}) k-owed-deference 0)
-        (flip (closeness ?person friend+) (- 0 k-closeness-familiarity) 0))))
+        (flip (closeness ?person friend-closeness+) (- 0 k-closeness-familiarity) 0))))
 
 (define-func talk-deference (?talk)
   (bind @nothing ?most)
@@ -207,6 +207,6 @@
 
 (define-func bond-to (?person)
   (cond
-    (case (closeness ?person close_friend+) close)
-    (case (closeness ?person friend+) friend)
+    (case (closeness ?person close-friend-closeness+) close)
+    (case (closeness ?person friend-closeness+) friend)
     (else @nothing)))

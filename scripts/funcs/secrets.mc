@@ -45,7 +45,7 @@
 ; (bonded-to-law ?listener) - @self takes ?listener to be acquainted with an officer of the law.
 (define-func bonded-to-law (?listener)
   (bind @false ?bl-bonded)
-  (for-each ?bl-bond (every {?listener (closeness-labels acquaintance) ?})
+  (for-each ?bl-bond (every {?listener (closeness-labels acquaintance-closeness) ?})
     (if (law-officer ?bl-bond.target)
         (then (bind @true ?bl-bonded) (break))))
   ?bl-bonded)

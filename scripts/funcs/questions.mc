@@ -146,7 +146,7 @@
 (define-func how-known (?who ?whom)
   (flip (substantial (any {?who /ever (group-labels [k kin-group]) ?whom}))
         (any {?who /ever (group-labels [k kin-group]) ?whom})
-        (any {?who /ever (closeness-labels acquaintance) ?whom})))
+        (any {?who /ever (closeness-labels acquaintance-closeness) ?whom})))
 
 ; What ?who thought of ?whom: the stance he holds toward him, as its band says it.
 (define-func thought-of (?who ?whom)

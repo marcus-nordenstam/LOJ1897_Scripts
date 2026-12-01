@@ -86,7 +86,7 @@
 ; friend has not heard, else the receipt of them.
 (define-func tidings-reply (?speaker)
   (bind @nothing ?news)
-  (if (substantial (any {@self (closeness-labels friend) ?speaker}))
+  (if (substantial (any {@self (closeness-labels friend-closeness) ?speaker}))
       (then (bind (news-for ?speaker) ?news)))
   (if (substantial ?news)
       (then (msg /utterable /tidings [] ?news))
