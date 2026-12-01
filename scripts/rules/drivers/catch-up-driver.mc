@@ -37,3 +37,6 @@
       (declare-utility want)
       (effects (maintain-proposal {@self catch-up ?friend} /quit-trying-on-fail
                                   [/cost (pursuit-cost ?friend)])))))
+
+; Days after catching up with a friend before loneliness sends @self to him again.
+(define-const k-catch-up-interval-days 1)

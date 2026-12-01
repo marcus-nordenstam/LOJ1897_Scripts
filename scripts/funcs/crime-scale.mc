@@ -6,3 +6,6 @@
 
 (define-func /inline crime-scale ()
   (run-crime-scale k-crime-scale-default))
+
+; The crime-scale where the run config names none (funcs/crime-scale.mc).
+(define-const k-crime-scale-default 0.1)

@@ -20,3 +20,7 @@
                 (inflict-pain ?foe k-strangle-graze-pain)
                 (if (chance k-blow-succumb-prob) (then (kill-blow ?foe strangle)))))
     (set-outcome ?STRANGLE /succ)))
+
+(define-const k-strangle-hit-pain 1.0)
+
+(define-const k-strangle-graze-pain 0.5)

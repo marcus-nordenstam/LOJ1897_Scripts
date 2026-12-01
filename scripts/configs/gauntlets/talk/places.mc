@@ -11,7 +11,7 @@
 ; speaking from beyond 3 m with a place there to walk to (audit-talk-from-afar).
 ; The funcs are written once here and included by places-jump.mc and places-real.mc.
 
-(include "../movement.mc")
+(include "../gauntlet-helpers.mc")
 
 ; ?caller owes his friend ?owed a hail, and ?owed knows him for a friend: they meet where they see each
 ; other, and the startup parts them after.

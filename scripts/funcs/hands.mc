@@ -38,11 +38,6 @@
         (case (empty (tolerate (spatial ?left grip))) ?left)
         (else @nothing)))
 
-; (held-to-set-down) - what @self sets down to free a hand: what his left hand holds, else his right's.
-(define-func held-to-set-down ()
-  (bind (tolerate (spatial (spatial @self left-hand) grip)) ?left)
-  (flip (empty ?left) (nth 0 (spatial (spatial @self right-hand) grip)) (nth 0 ?left)))
-
 ; Where a thing released from ?hand comes to rest: the free spot where the whole thing fits,
 ; on the surface under the hand, nearest it. @fail while no spot there is free, which the
 ; caller treats as "not yet".

@@ -40,3 +40,6 @@
                           (consequence -{?daughter wed ?groom /during ?told ?deadline} {@self disinherit ?daughter} ?deadline)})
           (bb-clear ?arrange-match told)
           (set-outcome ?arrange-match /succ))))))
+
+; k-arranged-match-grace-days: the days a father gives a daughter to wed the man he chose.
+(define-const k-arranged-match-grace-days 180)

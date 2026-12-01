@@ -20,3 +20,9 @@
               (if (and ?alone (>= (identity-test ?object ?man) k-aka-agreements-likely))
                   (then (begin-belief {?object aka ?man /likely}))
                   (else (begin-belief {?object aka ?man /maybe})))))))))
+
+; Agreements that make it maybe that two objects are one man.
+(define-const k-aka-agreements-maybe 3)
+
+; Agreements that make it likely, when he alone fits.
+(define-const k-aka-agreements-likely 4)

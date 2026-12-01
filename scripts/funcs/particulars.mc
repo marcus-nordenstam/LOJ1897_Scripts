@@ -172,61 +172,15 @@
                     (set-attr ?till content-kind [k coin])
                     (set-attr ?till count 0)))))))
 
-; The drink a glass holds, as @self knows it: the fluid it grips, or @nothing.
-(define-func glass-drink (?glass)
-  (bind @nothing ?drink)
-  (for-each ?held (tolerate (spatial ?glass grip))
-    (if (is-a ?held [k fluid])
-        (then (bind ?held ?drink) (break))))
-  ?drink)
-
-; The man whose hand holds the glass that grips ?fluid, or @nothing.
-(define-func what-drinker (?fluid)
-  (bind (tolerate (spatial ?fluid gripped-by)) ?glass)
-  (flip (substantial ?glass) (tolerate (spatial ?glass held-by)) @nothing))
-
-; The glass ?hand grips, or @nothing.
-(define-func glass-in-hand (?hand)
-  (bind @nothing ?held)
-  (for-each ?thing (tolerate (spatial ?hand grip))
-    (if (is-a ?thing [k drinking-glass])
-        (then (bind ?thing ?held) (break))))
-  ?held)
-
-; The glass ?who holds, or @nothing.
-(define-func held-glass (?who)
-  (bind (glass-in-hand (spatial ?who right-hand)) ?held)
-  (flip (substantial ?held) ?held (glass-in-hand (spatial ?who left-hand))))
-
-; The drinks of a session, and the minutes since the last of them (a day when none yet).
-(define-func session-drink-count (?session)
-  (count (every {@self DRINK ? /succ /caused_by ?session})))
-
-(define-func minutes-since-session-drink (?session)
-  (bind 1440 ?since)
-  (for-each ?DRINK (every {@self DRINK ? /succ /caused_by ?session})
-    (bind (min ?since (elapsed /minutes ?DRINK)) ?since))
-  ?since)
-
 ; How strongly @self is drawn to ?drink-kind at the bar: his warmth toward it, and an alcoholic
 ; drink the more for a craving.
 (define-const k-drink-appeal-floor 0.1)
-(define-const k-craving-drink-pull 3.0)
 
-(define-func drink-appeal (?drink-kind)
-  (* (+ k-drink-appeal-floor (+ 1.0 (stance ?drink-kind warmth)))
-     (flip (and {@self craving [k alcohol]} (is-a ?drink-kind [k alcoholic-drink])) k-craving-drink-pull 1.0)))
+; An emotion over ?cause felt through the standing disposition ?through (a sensitivity), both its
+; causes: "why?" names the disposition as well as the occasion.
+(define-func mint-emotion-through (?kind ?focus ?hours ?cause ?through)
+  (mint-emotion-felt-through ?kind ?focus (feeling-salience ?kind ?hours @nothing) ?cause ?through))
 
-; Every study is shelved with a few books, drawn from the reading particulars.
-(define-const k-study-books 3)
-
-(define-func seed-study-books ()
-  (for-each ?study (env-entities [k study])
-    (repeat k-study-books
-      (bind (table-sample-weighted reading_particulars particular draw) ?genre)
-      (if (find-spot ?genre [/on_floor_of ?study]): ?spot
-          (then (create-entity ?genre ?spot))))))
-
-; How strongly @self is drawn to a book of ?genre on his shelf.
-(define-func book-appeal (?genre)
-  (+ k-drink-appeal-floor (+ 1.0 (stance ?genre warmth))))
+(define-func mint-emotion-felt-through (?kind ?focus ?salience ?cause ?through)
+  (if (>= ?salience 1.0)
+      (then (mint-feeling emotion ?kind ?focus ?salience k-max-emotion-salience @true ?cause ?through))))

@@ -76,3 +76,27 @@
   (belief {@self smalltalk ? ?}
     (when (>= (count (every {@self smalltalk ? ? /pres})) 2))
     (effects (expect @false "talk: making smalltalk with two at once"))))
+
+; The most talks a man begins with one other within an hour before it is a thrash.
+(define-const k-talks-with-one-man-an-hour 2)
+
+; (taking-up ?hailer) - @self has begun taking up ?hailer's talk.
+(define-func taking-up (?hailer)
+  (substantial (any {@self take-up ?hailer})))
+
+; (talks-with-lately ?other) - how many talks @self has begun with ?other within the last hour
+; k-talks-lately-seconds.
+(define-func talks-with-lately (?other)
+  (bind 0 ?count)
+  (bind (time seconds) ?twl-now)
+  (bind (- ?twl-now (seconds k-talks-lately-seconds s)) ?twl-since)
+  (for-each ?mine (every {? participant @self /during ?twl-since ?twl-now})
+    (bind ?mine.subject ?talk)
+    (if (and (<= (seconds-between ?twl-now (start-time ?mine)) k-talks-lately-seconds)
+             (substantial (any {?talk participant ?other /ever})))
+        (then (bind (+ ?count 1) ?count))))
+  ?count)
+
+; (turning-down ?speaker) - @self has begun turning down ?speaker's talk.
+(define-func turning-down (?speaker)
+  (substantial (any {@self turn-down ?speaker ?})))

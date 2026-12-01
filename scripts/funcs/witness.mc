@@ -356,3 +356,18 @@
     (if (matches ?sentence (msg ?..))
         (then (bind @true ?telling) (break))))
   ?telling)
+
+(define-const k-formulaic-payload-field 4)
+
+; The most beats a witness's telling holds: the runs of acts he names in one line.
+(define-const k-told-beats 4)
+
+; The most habits a witness gives in one line when nothing he saw answers.
+(define-const k-told-habits 2)
+
+; How long after an act a witness looks for what he did next: what he did after it is begun within it.
+(define-const k-next-act-seconds 43200.0)
+
+; How many acts of one run a witness tells as what kept going on, not what was going on: two
+; glasses are "she was drinking claret", three "she kept drinking claret".
+(define-const k-kept-times 3)

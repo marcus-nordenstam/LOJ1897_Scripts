@@ -16,3 +16,6 @@
       (declare-utility (meal-utility-band) default)
       (declare-urgency (urgency-overdue (start-time ?satiety) k-hunger-urgency-per-hour))
       (effects (maintain-proposal {@self find-out ?wonder.target} /caused_by ?wonder)))))
+
+; How much more pressing each hour he has been hungry makes what he wants for his meal.
+(define-const k-hunger-urgency-per-hour 0.5)

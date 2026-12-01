@@ -38,3 +38,6 @@
         (when (> (crime-scale) 0.0))
         (declare-utility fallback)
         (effects (maintain-proposal {@self steal @unknown ?kind}))))))
+
+; k-procure-fee: the coins a hired procurer takes on top of the item's price. Tunable.
+(define-const k-procure-fee 20)

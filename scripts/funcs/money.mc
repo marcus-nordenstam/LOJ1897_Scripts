@@ -35,3 +35,17 @@
 (define-func carrying-cash-pile-count (?who)
   (any {?who carrying-cash-pile.count ?coins=0})
   ?coins)
+
+; The money curve tunables (were the C++ money_cost_util constants). money_utility_scale
+; MUST match the engine k_utility_value_scale (utility_bands.h) - the felt cost lands on
+; the same 0-1000 value scale every other (affect)/(cost) adjustment does.
+(define-const k-money-reference-balance 100.0)   ; a comfortable liquid balance
+
+(define-const k-money-reserve-balance 15.0)    ; survival floor the cost diverges toward
+
+(define-const k-money-utility-scale 10.0)    ; = k_utility_value_scale
+
+; The yearly pay day: the calendar pays every worker his year's wage (funcs/money.mc pay-wage).
+(define-const k-wage-payday-month 12)
+
+(define-const k-wage-payday-day 1)

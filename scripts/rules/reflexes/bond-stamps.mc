@@ -20,3 +20,8 @@
 (reflex {@self spouse ?partner /caused_by ?vow}:?spouse
   (when (dirty-born))
   (effects (feel-stance ?partner care k-care-stamp-felt ?vow)))
+
+; A bond's stamp: care lands at 0.9 even under its bond's stiffness (0.2), warmth at 0.6.
+(define-const k-care-stamp-felt 22.5)
+
+(define-const k-warmth-stamp-felt 3.0)

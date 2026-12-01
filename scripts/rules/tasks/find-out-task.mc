@@ -56,3 +56,19 @@
                   (could-ask ?who ?fact)
                   (not (sought-in-vain ?who ?find-out)))
       (effects (set-outcome ?find-out /fail)))))
+
+; (found-out ?fact) - @self knows what he wondered, ?fact: a fact clause he holds, or a man he no
+; longer wonders about - he is identified.
+(define-func found-out (?fact)
+  (cond (case (is-object ?fact) (none {@self wonder ?fact}))
+        (else (substantial (any ?fact)))))
+
+; (sought-in-vain ?who ?find-out) - @self searched for ?who and failed to find him since he set out to
+; find out by ?find-out.
+(define-func sought-in-vain (?who ?find-out)
+  (bind (start-time ?find-out) ?began)
+  (bind @false ?vain)
+  (for-each ?find-person (every {@self find-person ?who ? /fail /ever})
+    (if (>= (start-time ?find-person) ?began)
+        (then (bind @true ?vain) (break))))
+  ?vain)

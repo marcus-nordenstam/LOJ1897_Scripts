@@ -7,7 +7,7 @@
 ; funcs are written once here and included by introductions-jump.mc and introductions-real.mc.
 ; ----------------------------------------------------------------------------
 
-(include "movement.mc")
+(include "gauntlet-helpers.mc")
 
 ; ?child is ?mother's and ?father's, born ?years ago: each holds the bond he stands in, and both
 ; parents know his name.
@@ -32,11 +32,6 @@
   (begin-belief {?fathered-child name (attr ?child name)})
   (exit-mind)
   ?child)
-
-; ?mother has carried ?father's child a full year: the child is due.
-(define-func introductions-at-term (?mother ?father)
-  (set-attr ?mother pregnant-when (create-date (- (time year) 1) (time month) (time day)))
-  (set-attr ?mother pregnant-by ?father))
 
 (define-func introductions-startup ()
   (seed_property)

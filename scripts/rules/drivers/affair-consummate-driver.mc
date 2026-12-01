@@ -62,3 +62,8 @@
       (declare-utility want always-pick)
       (effects
         (maintain-proposal {@self HAVE-SEX-WITH ?paramour})))))
+
+; Is the deliberator's spouse in the room with him? The unmarried have none to be.
+(define-func spouse-co-located ()
+  (any {@self spouse ?spouse=@nothing})
+  (and (substantial ?spouse) (spatial ?spouse co-located @self)))

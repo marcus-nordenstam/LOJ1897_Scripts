@@ -37,3 +37,14 @@
     (effects
       (mint-pressure-caused [k obligation-strain] @nothing 168.0 ?duty)
       (end-belief ?obligation))))
+
+; (time weekday) of a Sunday (1=Sun .. 7=Sat).
+(define-const k-sunday-weekday 1)
+
+; The devoutness that makes attending his parish's services a standing duty.
+(define-const k-devout-min 0.6)
+
+; learn-service-hours - @self knows the hours of divine service ?church keeps.
+(define-func learn-service-hours (?church)
+  (for-each-row church_services [/service-hours ?lsh-hours]
+    (begin-belief {?church service-hours ?lsh-hours})))

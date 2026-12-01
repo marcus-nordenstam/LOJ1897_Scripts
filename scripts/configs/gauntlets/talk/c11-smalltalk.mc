@@ -81,3 +81,12 @@
   ; The unpresented pair: the same hail on the boards, no lines of it, and no smalltalk.
   (expect (> (+ (acts ?lodger-u hail started) (acts ?cook-u hail started)) 0) "c11: the far pair never hailed")
   (expect (= (+ (acts ?lodger-u smalltalk started) (acts ?cook-u smalltalk started)) 0) "c11: the far pair made smalltalk - there is none unpresented"))
+
+; (answered-smalltalk ?other) - in a mind: ?other made a smalltalk remark to @self, and @self
+; responded to it.
+(define-func answered-smalltalk (?other)
+  (bind @false ?answered)
+  (for-each ?line (every {?other SAY (msg /smalltalk ? ?..) @self /past})
+    (if (substantial (any {@self respond ?other ?line /succ}))
+        (then (bind @true ?answered) (break))))
+  ?answered)

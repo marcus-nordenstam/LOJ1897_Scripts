@@ -32,3 +32,5 @@
                   -{@self plan-occasion [k wedding] ? /succ}
                   -{[k wedding] host @self}
         (effects (maintain-proposal {@self plan-occasion [k wedding] (occasion-date-ahead k-wedding-lead-months)}))))))
+
+(define-const k-wedding-lead-months 5)       ; months between planning a wedding and its day

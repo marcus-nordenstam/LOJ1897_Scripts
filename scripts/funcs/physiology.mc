@@ -44,21 +44,6 @@
               (- 0.0 k-circadian-amp))
         (else (* k-circadian-amp (/ (- ?u k-hours-per-day) k-circadian-ramp-hours)))))
 
-; How long a sleep begun now lasts: until the debt left and the body clock together no longer
-; press, and never shorter than the inertia floor.
-(define-func sleep-duration-min ()
-  (attr @self fatigue): ?f
-  (bind 0.0 ?k)
-  (bind (* k-body-clock-search-steps k-body-clock-step-min) ?min)
-  (repeat k-body-clock-search-steps
-    (bind (+ ?k 1.0) ?k)
-    (bind (* ?k k-body-clock-step-min) ?m)
-    (bind (max 0.0 (- ?f (* (/ ?m k-minutes-per-hour) k-fatigue-recover-per-hour))) ?left)
-    (if (and (>= ?m k-sleep-inertia-min)
-             (<= (+ ?left (circadian-pressure (+ (time seconds) (seconds ?m min)))) 0.0))
-        (then (bind ?m ?min) (break))))
-  ?min)
-
 (define-func emit-body-bands (?sleepiness ?appetite)
   (mint-band {@self alertness} ?sleepiness [k sleepy] k-sleepy-min [k tired] k-tired-min [k alert] -1)
   (mint-band {@self satiety} ?appetite [k famished] k-famished-min [k hungry] k-hungry-min [k sated] -1))
@@ -196,3 +181,192 @@
       (then (set-attr @self intoxication 0.0)))
   (settle-pain (elapsed /minutes /float (attr-timestamp @self pain)))
   (morning-leisure-drives))
+
+; STRAIN, 0 fresh .. 1 worn out: a day's toil strains an average man by the afternoon and frays him
+; by a long evening's end; an hour at rest takes off what two hours of toil put on.
+(define-const k-strain-toil-per-hour 0.08)
+
+(define-const k-strain-rest-per-hour 0.15)
+
+(define-const k-strain-ease-per-hour 0.08)
+
+(define-const k-strain-stress-gain 1.0)
+
+; TEDIUM, 0 engaged .. 1 restless: a waking day with nothing new in it bores him by the evening.
+(define-const k-tedium-per-waking-hour 0.05)
+
+(define-const k-tedium-play-relief-per-hour 0.3)
+
+(define-const k-tedium-social-relief-per-hour 0.1)
+
+(define-const k-tedium-devotion-relief-per-hour 0.05)
+
+(define-const k-tedium-sleep-relief-per-hour 0.1)
+
+; SOCIAL-HUNGER, -1 crowded .. 1 isolated: a waking day without a word with anyone leaves an
+; average man lonely; an hour's talk with a friend satisfies a day's hunger, and below zero each
+; social hour wears him toward crowded.
+(define-const k-social-hunger-per-waking-hour 0.03)
+
+(define-const k-social-relief-per-hour 0.5)
+
+(define-const k-solitude-recovery-per-hour 0.25)
+
+; A trait's swing on a drive's rate, and the bounds every rate multiplier is clamped to.
+(define-const k-leisure-trait-swing 0.5)
+
+(define-const k-leisure-rate-mult-min 0.25)
+
+(define-const k-leisure-rate-mult-max 2.0)
+
+; ADRENALINE: a full surge fades over ~1h of non-fight acts (decay per hour).
+(define-const k-adrenaline-decay-per-hour 1.0)
+
+(define-const k-adrenaline-max 1.0)
+
+; FATIGUE: a SLEEP act recovers it (6h clears a full 1.0); any other act accrues
+; waking fatigue (~1.0 over a 16h day).
+(define-const k-fatigue-recover-per-hour 0.16666667)
+
+(define-const k-fatigue-accrue-per-hour 0.0625)
+
+(define-const k-intoxication-clear-per-hour 0.08)
+
+(define-const k-pain-settled-margin 0.005)
+
+(define-const k-hours-per-day 24.0)
+
+(define-const k-circadian-amp 0.25)
+
+(define-const k-circadian-ramp-hours 1.0)
+
+(define-const k-circadian-morning-hour 6.0)
+
+; The hour a man who lives by night wakes at when a window finds him off his shift.
+(define-const k-night-waking-hour 12.0)
+
+(define-const k-body-clock-step-min 10.0)
+
+(define-const k-body-clock-search-steps 144.0)
+
+; HUNGER: every act accrues it, sleep included - you wake hungry. Meal acts
+; reduce it content-side (set-attr @self hunger ...).
+(define-const k-hunger-accrue-per-hour 0.0625)
+
+(define-const k-hunger-max 2.0)
+
+; The fast from supper to waking a window's morning finds him at.
+(define-const k-overnight-fast-hours 10.0)
+
+; THE BANDS the mind knows its body by - run_physiology mints them from the ADRENALINE-MASKED
+; drives, and no rule reads the drives themselves. Alertness over sleepiness: < tired_min alert,
+; < sleepy_min tired, else sleepy. Satiety over appetite: < hungry_min sated, < famished_min
+; hungry, else famished. Tired is set past the day's debt plus the body clock's evening ramp, so a
+; man rested at 06:00 turns tired between 22:10 and 22:40 by his chronotype and sleeps until his
+; morning (05:00 - 07:00); set it under the evening and a day's debt alone turns him tired at
+; dusk, into a nap the day-phase clock ends three hours later.
+(define-const k-sleepy-min 1.0)
+
+(define-const k-tired-min 0.75)
+
+(define-const k-famished-min 1.1)
+
+(define-const k-hungry-min 0.5)
+
+(define-func leisure-mult (?swing-sum)
+  (clamp (+ 1.0 ?swing-sum) k-leisure-rate-mult-min k-leisure-rate-mult-max))
+
+; His warmth toward the others in his talk through its neutral point, (1 + warmth) / 2.
+(define-func company-warmth ()
+  (bind (what-talk @self) ?talk)
+  (bind 0.0 ?sum)
+  (bind 0.0 ?count)
+  (if (substantial ?talk)
+      (then
+        (for-each ?participant (talk-participants ?talk)
+          (if (neq ?participant @self)
+              (then (bind (+ ?sum (* 0.5 (+ 1.0 (stance ?participant warmth)))) ?sum)
+                    (bind (+ ?count 1.0) ?count))))))
+  (cond (case (> ?count 0.0) (/ ?sum ?count))
+        (else 0.5)))
+
+; Above zero company relieves the hunger; below zero each social hour wears him toward crowded.
+(define-func company-relief (?was ?hours ?warmth ?sociability)
+  (bind (* k-social-relief-per-hour ?warmth) ?relief-rate)
+  (bind (* k-social-relief-per-hour (- k-sociability-max ?sociability) (- 1.0 ?warmth)) ?wear-rate)
+  (bind (* ?hours ?relief-rate) ?relief)
+  (clamp (cond (case (<= ?was 0.0) (- ?was (* ?hours ?wear-rate)))
+               (case (< ?relief ?was) (- ?was ?relief))
+               (else (- 0.0 (* (- ?hours (/ ?was ?relief-rate)) ?wear-rate))))
+         -1.0 1.0))
+
+(define-func run-leisure-drives (?hours ?act)
+  (eq ?act SLEEP): ?asleep
+  (min ?hours (/ (construed-minutes [k toil-act]) k-minutes-per-hour)): ?toil
+  (min ?hours (/ (construed-minutes [k rest-act]) k-minutes-per-hour)): ?rest
+  (min ?hours (/ (construed-minutes [k play-act]) k-minutes-per-hour)): ?play
+  (min ?hours (/ (construed-minutes [k social-act]) k-minutes-per-hour)): ?social
+  (min ?hours (/ (construed-minutes [k sensual-act]) k-minutes-per-hour)): ?sensual
+  (min ?hours (/ (construed-minutes [k devotion-act]) k-minutes-per-hour)): ?devotion
+  (min ?hours (/ (construed-minutes [k exertion-act]) k-minutes-per-hour)): ?exertion
+  ; Leisure of several kinds at once (a meal is sensual and social) eases him once: never for more
+  ; than the span.
+  (min ?hours (+ ?play ?sensual ?social ?devotion ?exertion)): ?leisure
+  (cond (case (none {@self stress ?}) 0.0)
+        (else (any {@self stress ?}).target)): ?stress
+
+  (* ?toil k-strain-toil-per-hour (+ 1.0 (* k-strain-stress-gain ?stress))
+     (leisure-mult (* k-leisure-trait-swing (+ (- (attr @self volatility) 0.5) (- (attr @self withdrawal) 0.5))))): ?wear
+  (* (- 1.0 (* 0.5 ?stress))
+     (+ (* ?rest k-strain-rest-per-hour)
+        (* ?leisure k-strain-ease-per-hour))): ?ease
+  (clamp (- (+ (attr @self strain) ?wear) ?ease) 0.0 1.0): ?strain
+
+  (* ?hours k-tedium-per-waking-hour
+     (leisure-mult (* k-leisure-trait-swing (+ (- (attr @self openness) 0.5) (- (attr @self enthusiasm) 0.5)
+                                              (- 0.5 (attr @self industriousness)))))): ?dull
+  (+ (* ?play k-tedium-play-relief-per-hour)
+     (* ?social k-tedium-social-relief-per-hour)
+     (* ?devotion k-tedium-devotion-relief-per-hour)): ?stir
+  (clamp (+ (attr @self tedium) (flip ?asleep (- 0.0 (* ?hours k-tedium-sleep-relief-per-hour)) (- ?dull ?stir))) 0.0 1.0): ?tedium
+
+  ; His hours in company relieve or crowd him, then his hours alone recover him from crowding or
+  ; make him hungrier for company.
+  (attr @self social-hunger): ?was
+  (max 0.0 (- ?hours ?social)): ?alone
+  (flip (> ?social 0.0)
+        (company-relief ?was ?social (company-warmth) (sociability (attr @self enthusiasm) (attr @self withdrawal)))
+        ?was): ?in-company
+  (cond (case ?asleep ?was)
+        (case (< ?in-company 0.0) (min 0.0 (+ ?in-company (* ?alone k-solitude-recovery-per-hour
+                                                          (leisure-mult (* k-leisure-trait-swing
+                                                                           (- (attr @self withdrawal) (attr @self enthusiasm))))))))
+        (else (min 1.0 (+ ?in-company (* ?alone k-social-hunger-per-waking-hour
+                                        (leisure-mult (* k-leisure-trait-swing (- (attr @self enthusiasm) 0.5)))))))): ?social-hunger
+
+  (set-attr @self strain ?strain)
+  (set-attr @self tedium ?tedium)
+  (set-attr @self social-hunger ?social-hunger)
+  (emit-leisure-bands ?strain ?tedium ?social-hunger))
+
+(define-func morning-leisure-drives ()
+  (set-attr @self strain 0.0)
+  (set-attr @self tedium 0.0)
+  (set-attr @self social-hunger 0.0)
+  (emit-leisure-bands 0.0 0.0 0.0))
+
+; The soreness an unhealed ?wound on ?part aches with, else 0.
+(define-func wound-soreness (?part ?wound)
+  (bind 0.0 ?aching)
+  (if (and (table-match wound_healing wound ?wound soreness ?soreness)
+           (not (wound-healed ?part ?wound)))
+      (then (bind ?soreness ?aching)))
+  ?aching)
+
+; The ache of ?body's unhealed wounds, the largest soreness among them.
+(define-func wound-ache (?body)
+  (bind 0.0 ?ache)
+  (for-each ?part (spatial ?body parts /env)
+    (for-each ?wound (attr-values ?part blemishes)
+      (bind (max ?ache (wound-soreness ?part ?wound)) ?ache)))
+  ?ache)

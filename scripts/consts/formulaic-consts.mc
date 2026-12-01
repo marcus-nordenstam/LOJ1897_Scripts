@@ -9,5 +9,4 @@
 ; authority introduction's field 4 the kind of the office it introduces.
 (define-const k-msg-first-content-field 2)
 (define-const k-formulaic-key-field 3)
-(define-const k-formulaic-payload-field 4)
 (define-const k-formulaic-office-field 4)

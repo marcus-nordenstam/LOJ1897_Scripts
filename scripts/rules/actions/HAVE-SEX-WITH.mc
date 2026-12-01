@@ -48,3 +48,11 @@
     ; party's own reflex on the act. Commented out pending that redesign.
     ; (feel-stance ?paramour @self attraction 0.5)
     (set-outcome ?HAVE-SEX-WITH /succ)))
+
+; Odds that one coupling takes, and the years over which a woman can carry.
+; Rolled by HAVE-SEX-WITH, so a marriage and an affair conceive alike.
+(define-const k-conception-chance 0.1)
+
+(define-const k-fertile-age-min 16)
+
+(define-const k-fertile-age-max 49)

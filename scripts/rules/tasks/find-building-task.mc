@@ -6,20 +6,6 @@
 ; is observed without it. Searching STRUCTURES, not the sought kind, keeps it non-telepathic.
 ; ----------------------------------------------------------------------------
 
-; What the search was for, once @self knows where it stands: a building of the sought KIND
-; whose address he holds, or the house he has seen at the sought PLACE's premises. @nothing
-; while it is still out there.
-(define-func find-building-found (?sought)
-  (bind @nothing ?found)
-  (if (is-kind ?sought)
-    (then
-      (if (any {?sought address}): ?kind-address
-        (then (bind ?kind-address.subject ?found))))
-    (else
-      (if (any {?sought address}): ?address
-        (then (bind (seen-premises-at (address-premises ?address.target)) ?found)))))
-  ?found)
-
 (task {@self find-building ?sought ?region}:?find-building
   (belief-timeout 2 h)
   ; The frontier IS the exception: covering unexplored ground means asking the world what

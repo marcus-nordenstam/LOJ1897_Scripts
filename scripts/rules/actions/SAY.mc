@@ -64,3 +64,54 @@
         (then (line-said ?xsay ?SAY ?audience)))
     (if (presented-lod)
         (then (end-speech @self)))))
+
+; (line-said ?xsay ?SAY ?audience) - @self has said the line ?SAY to ?audience to its end, ?xsay its
+; world record. Whoever it is for hears it (deliver-line): the people on the board of the talk it is
+; said in (line-hearers, funcs/talk.mc) who are within its earshot - the rest of the room is not
+; listening - or, said in no talk or to nobody, everyone within its earshot. It is logged in the talk
+; it went into (log-said), which writes the hail record when it is an opening. And a man with a
+; mind notes the line in his own record of that talk (record-said) and whom it has told what
+; (set-told).
+(define-func line-said (?xsay ?SAY ?audience)
+  (deliver-line ?xsay (voice-sound ?SAY.target) (line-hearers ?audience))
+  (bind (log-said ?SAY ?audience) ?talk)
+  (if (is-npc)
+      (then
+        (record-said ?SAY.target ?talk)
+        (set-told ?SAY ?audience))))
+
+; (line-hearers ?audience) - whom a line said to ?audience is for: the people on the board of the
+; talk it is said in - ?audience when its board holds participants, else the talk ?audience is in -
+; or @nothing for
+; a line said in no talk, which everyone in earshot hears. Nobody listens in on a talk he is not
+; in: eavesdropping is a thing a man sets out to do, and no rule has him do it yet.
+(define-func line-hearers (?audience)
+  (cond (case (unsubstantial ?audience) @nothing)
+        (case (not (empty (talk-participants ?audience))) (talk-participants ?audience))
+        (case (substantial (what-talk ?audience)) (talk-participants (what-talk ?audience)))
+        (else @nothing)))
+
+; (record-line ?SAY ?audience) - the line ?SAY @self said to ?audience, logged in the talk it went
+; into (what-talk-has-line); that talk, or @nothing when it went into none. An opening said to a man is a
+; hail whoever says it, made in a new talk when it goes into none: the talk's record of that man
+; says he is hailed, by @self (bbk-hail, boards/talk.mc).
+(define-func record-line (?SAY ?audience)
+  (bind (and (is-object ?audience) (is-a ?audience [k human])
+             (matches ?SAY.target (formulaic ? opening-phrase ?..)))
+        ?opening)
+  (bind (what-talk-has-line ?audience (replied-line ?SAY)) ?talk)
+  (if (and ?opening (unsubstantial ?talk))
+      (then (bind (new-talk) ?talk)))
+  (if (substantial ?talk)
+      (then
+        (bb-public-write-rec ?talk bbk-line ?SAY [])
+        (if ?opening
+            (then (bb-public-write-rec ?talk bbk-hail ?audience (/hailer @self /state hailed /line ?SAY))))))
+  ?talk)
+
+; (log-said ?SAY ?audience) - the line ?SAY, said by @self to ?audience to its end, is logged in the
+; talk it goes into; that talk, or @nothing for a broadcast. A line logged already is not logged again.
+(define-func log-said (?SAY ?audience)
+  (bind (said-in ?SAY) ?logged)
+  (cond (case (substantial ?logged) ?logged)
+        (else (record-line ?SAY ?audience))))

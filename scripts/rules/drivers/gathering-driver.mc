@@ -56,3 +56,11 @@
       (when (held-after-today ?held-on))
       (declare-utility errand)
       (effects (maintain-proposal {@self invite-guest ?guest ?occ} /quit-trying-on-fail)))))
+
+(define-const k-dinner-lead-months 3)       ; months between planning a dinner party and its day
+
+(define-func date-after-today (?d)
+  (not (or (date-is-today ?d) (date-before-today ?d))))
+
+(define-func held-after-today (?held-on)
+  (date-after-today (date (held-on-start ?held-on))))

@@ -18,3 +18,6 @@
   (motor legs-motor)
   (duration (seconds (minutes-until-hour (modulo ?until k-clock-hours)) min))
   (cap-outcome succ))
+
+; The clock hours of a day: (time hour) runs from 0 to one less.
+(define-const k-clock-hours 24)

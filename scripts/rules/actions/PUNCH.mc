@@ -21,3 +21,5 @@
       (on graze (yield-evidence ?foe [k torso] [k bruise])
                 (inflict-pain ?foe k-punch-graze-pain)))
     (set-outcome ?PUNCH /succ)))
+
+(define-const k-punch-graze-pain 0.3)

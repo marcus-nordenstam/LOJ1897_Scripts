@@ -92,3 +92,64 @@
   (enter-mind ?second-u)
   (expect (is-engagement-known (debug-to-mind ?first-u)) "c10: the far second does not hold the far first's news")
   (exit-mind))
+
+; (talk-third-home ?a ?b) - the residential unit farthest from both ?a and ?b: a home for
+; people the groups know of but who live in neither of their homes.
+(define-func talk-third-home (?a ?b)
+  (bind @nothing ?third)
+  (bind 0.0 ?third-m)
+  (for-each ?house (env-entities [k residential-building])
+    (head (spatial ?house parts [k unit] /env)): ?unit
+    (if (substantial ?unit)
+        (then
+          (distance (spatial ?unit bounds /env) (spatial ?a bounds /env)): ?unit-a-m
+          (distance (spatial ?unit bounds /env) (spatial ?b bounds /env)): ?unit-b-m
+          (min ?unit-a-m ?unit-b-m): ?unit-m
+          (if (> ?unit-m ?third-m) (then (bind ?unit ?third) (bind ?unit-m ?third-m))))))
+  (check (> ?third-m k-talk-apart-m))
+  ?third)
+
+; (talk-engage ?woman ?home) - ?woman has just got engaged to a man of ?home: news of her own
+; she has told nobody. He proposed where she stands and has gone home: she knows him by the look she
+; had of him there. A belief seeded before the run is not born in it, so the news the speech-value
+; reflex would mint is seeded with it.
+(define-func talk-engage (?woman ?home)
+  (make-human ?home [k lower] [k male]): ?ce-man
+  (spatial ?ce-man space /env): ?ce-man-room
+  (relocate ?ce-man (find-spot ?ce-man [/on_floor_of (spatial ?woman space /env)] [/near ?woman]))
+  (enter-mind ?woman)
+  (observe ?ce-man): ?ce-fiance
+  (begin-belief {@self fiancee ?ce-fiance}): ?ce-engaged
+  (begin-belief {@self news ?ce-engaged})
+  (exit-mind)
+  (relocate ?ce-man (find-spot ?ce-man [/on_floor_of ?ce-man-room] [/near ?ce-man-room])))
+
+; (is-engagement-known ?other) - in a mind: @self knows whom ?other is engaged to.
+(define-func is-engagement-known (?other)
+  (substantial (any {?other fiancee ?})))
+
+; (asked-whats-new ?other) - in a mind: @self asked ?other what is new, and ?other said something
+; to him after it.
+(define-func asked-whats-new (?other)
+  (bind @false ?asked)
+  (for-each ?ask (every {@self SAY (qs ? (news-for ?..)) ?other /succ})
+    (if (any-happened-since (every {?other SAY ? @self /past}) ?ask)
+        (then (bind @true ?asked) (break))))
+  ?asked)
+
+; (responded-to-tidings ?other) - in a mind: @self responded to every line of tidings ?other told
+; him - with his own tidings when he had some, else its receipt.
+(define-func responded-to-tidings (?other)
+  (bind @true ?responded)
+  (for-each ?line (every {?other SAY (msg /tidings ? ?..) @self /past})
+    (if (unsubstantial (any {@self respond ?other ?line /succ}))
+        (then (bind @false ?responded) (break))))
+  ?responded)
+
+; (has-more-anywhere ?participant) - a talk's has-more set still holds ?participant.
+(define-func has-more-anywhere (?participant)
+  (bind @false ?more)
+  (for-each ?one (bb-public-every ? has-more ?participant)
+    (bind @true ?more)
+    (break))
+  ?more)

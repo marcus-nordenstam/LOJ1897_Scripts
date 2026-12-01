@@ -22,3 +22,5 @@
 (define-func grievance-drive (?pressure ?focus ?tilt)
   (* (pressure-intensity ?pressure)
      (* ?tilt (+ 1.0 (* k-justify-per (prob {@self justify ? ?focus}))))))
+
+(define-const k-justify-per 0.1)

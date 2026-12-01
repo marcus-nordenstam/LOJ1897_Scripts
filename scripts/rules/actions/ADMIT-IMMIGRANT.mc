@@ -36,3 +36,6 @@
     (join-home-household ?known-home lodger)
     (exit-mind)
     (set-outcome ?ADMIT-IMMIGRANT /succ)))
+
+; The minutes the clerical admission of an immigrant takes.
+(define-const k-admission-minutes 30)

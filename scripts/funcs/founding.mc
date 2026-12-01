@@ -34,90 +34,10 @@
       (if (and (= ?ssh-j ?ssh-key) (= ?ssh-sid ?ssh-shift))
           (then (begin-belief {?job working-hours ?ssh-hours}))))))
 
-; name-premises - an org that NAMES its building (businesses names-building = yes: a pub, a
-; hotel, a factory) writes its name into the building's address, and so into the address of
-; every unit and room in it. The name is the BUILDING's from then on - a building already
-; named keeps its name (first namer wins; a later tenant works "at the Laughing Pig").
-(define-func name-premises (?bldg ?org-kind ?org-name)
-  (do
-    (table-match businesses org-kind ?org-kind names-building ?np-names)
-    (if (and (substantial ?org-name)
-             (= ?np-names yes)
-             (nothing (address-place-name (attr ?bldg address))))
-      (then (set-place-name ?bldg ?org-name)))))
-
-; delist ?b - pull building ?b's row off every for-sale register.
-(define-func delist (?b)
-  (for-each ?listings (env-entities [k for-sale-listings])
-    (table-remove ?listings building (attr ?b address))))
-
-; file-articles - write an org's articles and file them at the companies house (the company
-; registry's incorporation stack), not the org's own premises - the town's org record lives
-; there. The page names the founder by his name (@nothing for a charter), the premises by
-; their address and the book by its kind; the book itself is titled with the org's name,
-; which is how a reader of the articles knows it when he sees it.
-(define-func file-articles (?art ?fa-kind ?fa-name ?fa-wp ?fa-book)
-  (do
-    (set-attr ?fa-book name ?fa-name)
-    (attr ?fa-wp address): ?fa-addr
-    (kind ?fa-book): ?fa-book-kind
-    (set-writing ?art (table-msg [] articles_doc_table [[org-kind ?fa-kind] [org-name ?fa-name]
-                                                [workplace ?fa-addr] [register ?fa-book-kind]]))
-    (head (env-entities [k incorporation-stack])): ?fa-ist
-    (check ?fa-ist)
-    (push ?art ?fa-ist)))
-
-; take-premises - the head takes possession of the org's building: he SEES it and its rooms,
-; and seeing a room teaches its whole containment chain - its unit, the building, the exterior.
-; Owning the premises stands in for exploring them.
-(define-func take-premises (?wp)
-  (do
-    (observe ?wp)
-    (for-each ?room (spatial ?wp rooms /env)
-      (observe ?room))))
-
-; seat-org-head - the MENTAL half of founding, shared by every route into a head seat. The
-; head gets his org object the same way anyone else does: he LOOKS AT the articles and READS
-; them through adopt-aoc, the one decoder (ORIENT and hire-beliefs call it too) - no
-; privileged minting. adopt-aoc anchors the org to the articles, so the org is READ BACK off
-; that anchor rather than searched for a second time. Heading is NOT employment - no salary.
-(define-func seat-org-head (?art ?wp ?reg ?head-role)
-  (do
-    (observe ?art): ?soh-art
-    (observe ?reg)
-    (observe ?wp): ?soh-wp
-    (adopt-aoc ?soh-art)
-    (o {?soh-art declares-org @o}): ?org
-    (begin-belief {?org record ?soh-art})
-    (fill-post ?reg ?head-role [k senior])
-    (begin-belief {?soh-wp occupant @self})
-    ; The head's seat is a ledger line like any other - keyed on it, so his own job object
-    ; is the one every later reader of this book lands on.
-    (if (table-match (attr ?reg writing) worker (name @self) job ?head-role job-id ?soh-line
-                                          shift ?soh-shift)
-        (then
-          (o ?head-role {@o org ?org} {@o job-id ?soh-line}): ?job
-          (begin-belief {?job org ?org})
-          (begin-belief {?job job-id ?soh-line})
-          (begin-belief {@self job ?job})
-          (begin-belief {?job level [k senior]})
-          (begin-belief {?job since (time year)})
-          (stamp-shift-hours ?job ?head-role ?soh-shift)))))
-
-; establish-posts - stamp a fresh register with THE schema and file the org's authored
-; staff posts on it, all vacant. The header and the rows that fill it are written
-; together, in one place: spelled per-site, they drifted (`line` against `job-id`) and
-; every business's establishment came out blank.
-(define-func establish-posts (?reg ?org-kind)
-  (do
-    (table-init ?reg job-id job worker level hiring-date offered offer-date advertise-date shift)
-    (if (table-match org_staffing org-kind ?org-kind staff-role ?ep-role)
-      (then
-        (bind 0 ?ep-line)
-        (repeat (flip (table-match public_orgs kind ?org-kind employee-count ?ep-n)
-                      ?ep-n
-                      k-default-staff-posts)
-          (do
-            (bind (+ ?ep-line 1) ?ep-line)
-            (table-add ?reg job-id ?ep-line worker @nothing job ?ep-role
-                            shift (draw-shift ?ep-role))))))))
+(define-func draw-shift (?job-kind)
+  (flip (table-match occupation_shifts job ?job-kind) ?job-kind [k job]): ?key
+  (bind 0 ?top)
+  (for-each-row occupation_shifts [/job ?j] [/shift-id ?sid]
+    (if (and (= ?j ?key) (> ?sid ?top))
+        (then (bind ?sid ?top))))
+  (random-int 0 ?top))

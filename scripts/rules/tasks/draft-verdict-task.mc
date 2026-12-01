@@ -98,3 +98,12 @@
                 (then (begin-belief {?job offered-to ?p})))
             (bb-clear ?draft-verdict letter)
             (set-outcome ?draft-verdict /succ)))))))
+
+; The workplace of the org he believes ?job belongs to, or @nothing.
+(define-func job-workplace (?job)
+  (bind @nothing ?workplace)
+  (if (any {?job org ?}): ?of-org
+    (then (bind ?of-org.target ?org)
+          (if (any {?org workplace ?}): ?working
+            (then (bind ?working.target ?workplace)))))
+  ?workplace)

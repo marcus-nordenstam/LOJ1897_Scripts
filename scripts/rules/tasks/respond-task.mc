@@ -40,3 +40,89 @@
         (effects
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))))
+
+; (reply-settled ?speaker ?line) - @self has responded to ?speaker's line ?line: its record no longer
+; says a reply is owed.
+(define-func reply-settled (?speaker ?line)
+  (bind (said-in ?line) ?talk)
+  (if (and (substantial ?talk) (substantial (bb-public-read-rec ?talk bbk-line ?line reply)))
+      (then (bb-public-write-rec ?talk bbk-line ?line (/reply @nothing)))))
+
+; (replied-out-of-order ?line) - @self has already replied to a line said after ?line in the talk
+; ?line was said in: a reply to ?line now comes out of the order the lines were said in.
+(define-func replied-out-of-order (?line)
+  (bind @false ?past)
+  (bind @false ?out)
+  (bind (said-in ?line) ?talk)
+  (if (substantial ?talk)
+      (then
+        (for-each ?later (bb-public-read-keys ?talk bbk-line)
+          (cond (case (eq ?later ?line) (bind @true ?past))
+                (case (and ?past (neq ?later.subject @self) (replied @self ?later))
+                      (bind @true ?out) (break))))))
+  ?out)
+
+; (prefaced ?reply ?line) - the reply ?reply to the line ?line, as it is said: out of order
+; (replied-out-of-order) it carries, as its context, the line it replies to - the question he was
+; asked or what he was told - said before it as a sentence of its own. The wording is the pack's
+; (:CONTEXT, Messages.mgr).
+(define-func prefaced (?reply ?line)
+  (cond (case (not (replied-out-of-order ?line)) ?reply)
+        (case (matches ?line.target (qs ?..)) (set-msg-rider ?reply context asked ?line.subject ?line.target))
+        (else (set-msg-rider ?reply context quote ?line.subject ?line.target))))
+
+; (reply-to ?line ?speaker) - the response @self gives ?speaker's heard line ?line, or @nothing.
+(define-func reply-to (?line ?speaker)
+  (bind ?line.target ?msg)
+  (switch (line-kind ?line)
+    (on question (answer-to ?msg ?speaker))
+    (on flirtation (flirt-reply ?speaker))
+    (on smalltalk (smalltalk-reply (what-talk @self)))
+    (on tidings (tidings-reply ?speaker))
+    (on statement (statement-reply ?line))
+    (else @nothing)))
+
+; (tidings-reply ?speaker) - what @self answers ?speaker's tidings with: tidings of his own the
+; friend has not heard, else the receipt of them.
+(define-func tidings-reply (?speaker)
+  (bind @nothing ?news)
+  (if (substantial (any {@self (closeness-labels friend) ?speaker}))
+      (then (bind (news-for ?speaker) ?news)))
+  (if (substantial ?news)
+      (then (msg /utterable /tidings [] ?news))
+      (else (formulaic [] response receipt))))
+
+; (smalltalk-reply ?talk) - what @self answers a remark with in ?talk: his own remark, building on
+; it, or having none, agreement.
+(define-func smalltalk-reply (?talk)
+  (bind (smalltalk-line ?talk) ?remark)
+  (if (substantial ?remark)
+      (then ?remark)
+      (else (formulaic [] response agree))))
+
+; (flirt-reply ?partner) - what @self answers a flirt of ?partner's with, his motives choosing: a flirt
+; back to one he fancies, a rebuff - heard as the slight it is - to one he dislikes, else flattered.
+(define-func flirt-reply (?partner)
+  (if (substantial (any {@self fancy|desire|crave ?partner}))
+      (then (formulaic [] return-compliment))
+      (else
+        (if (substantial (any {@self dislike|detest ?partner}))
+            (then (formulaic [] manners-refusal))
+            (else (formulaic [] response flattered))))))
+
+; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in
+; his mind, or "nothing much" when it asked his news and he has none. What a man does is answered
+; with the whole fact, whose it is as well as what: "I am a superintendent at the Land Registry".
+; An answer he is less than sure of rides how sure he is of what it says ([/certainty @likely]).
+(define-func answer-to (?qs ?partner)
+  (bind (eval-msg /output_unknown_on_fail ?qs ?partner) ?answer)
+  (bind (nth 1 (msg-content ?qs ?partner)) ?searched)
+  (cond
+    (case (and (matches ?qs (qs ? (news-for ?..))) (unsubstantial ?answer))
+      (formulaic [] response no-news))
+    (case (and (is-clause ?searched) (eq ?searched.label job) (is-object ?answer))
+      (answer-as-sure (msg /utterable /reply [] {?searched.subject job ?answer}) ?qs ?partner))
+    (case (matches ?answer (msg ?..))
+      (answer-as-sure ?answer ?qs ?partner))
+    (case (matches ?answer (formulaic ?..)) ?answer)
+    (else (answer-as-sure (msg /utterable /reply [] ?answer) ?qs ?partner))))

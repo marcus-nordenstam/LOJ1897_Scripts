@@ -8,7 +8,7 @@
 ;           holds the brawl against the attacker.
 ; ----------------------------------------------------------------------------
 
-(include "movement.mc")
+(include "gauntlet-helpers.mc")
 
 ; ?man stands in ?room, as near ?other as he can.
 (define-func defence-stand-by (?man ?other ?room)

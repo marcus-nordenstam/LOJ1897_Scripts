@@ -27,3 +27,6 @@
         ?decorum
         (- 0.85 (* (>= ?liaisons 1) 0.30)
                 (* (>= ?liaisons 2) 0.30))) 7.0))
+
+; An unknown band reads fair: the benefit of the doubt.
+(define-const k-unknown-band-virtue 0.65)

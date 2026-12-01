@@ -2,17 +2,6 @@
 ; to nobody and needs no talk, and the hail's own lines - its opening, the take-up's response, the
 ; turn-down's refusal - are how a talk starts.
 
-; (hail-own-line ?SAY) - ?SAY says the line a hail, a take-up or a turn-down of @self's wanted said.
-(define-func hail-own-line (?SAY)
-  (bind (caused-by ?SAY {@self intent ? /ever}) ?intent)
-  (cond (case (is-belief ?intent) (hail-own-intent ?intent))
-        (else @false)))
-
-; (left-talk-since ?SAY ?audience) - @self or the man ?audience left a talk after ?SAY began.
-(define-func left-talk-since (?SAY ?audience)
-  (or (any-happened-since (every {? participant @self /past}) ?SAY)
-      (and (is-a ?audience [k human]) (any-happened-since (every {? participant ?audience /past}) ?SAY))))
-
 (audit audit-no-say-outside-talk
   (belief {@self SAY ?msg ?audience}:?SAY
     (when (and (substantial ?audience)

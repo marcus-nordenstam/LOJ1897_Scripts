@@ -25,3 +25,7 @@
       (bind (distance @self ?audience) ?metres)
       (debug-print "talk spot: @self spoke to ?audience from ?metres m in ?talk")
       (expect @false "talk spot: a man spoke from beyond 3 m once he could have taken his place"))))
+
+; How long a man who places himself in a talk may talk from where he joined it before he stands in his
+; spot, and how many walks one placing in a talk takes at most (thinks/audit/audit-talk-*.mc).
+(define-const k-talk-spot-grace-s 60)
