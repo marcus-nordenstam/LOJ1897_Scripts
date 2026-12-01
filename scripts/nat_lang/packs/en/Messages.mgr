@@ -6,72 +6,66 @@
 ; "at home", another's "at Bob's house".
 "at home"
 (msg [] (o {?_I /pres home @o}))
-:: realize-only
+.
+
+"at my house"
+(msg [] (o {?_I /pres home @o}))
 .
 
 "at work"
 (msg [] (o {?_I /pres workplace @o}))
-:: realize-only
+.
+
+"at my work"
+(msg [] (o {?_I /pres workplace @o}))
 .
 
 "at your house"
 (msg [] (o {?_you /pres home @o}))
-:: realize-only
 .
 
 "at $holder(NP) ++'s house"
 (msg [] (o {$holder(NP) /pres home @o}))
-:: realize-only
 .
 
 "at your work"
 (msg [] (o {?_you /pres workplace @o}))
-:: realize-only
 .
 
 "at $holder(NP) ++'s work"
 (msg [] (o {$holder(NP) /pres workplace @o}))
-:: realize-only
 .
 
 "in the $room(KIND) in my house"
 (msg [] (o <what-room <what-home ?_I [/pres]> $room(KIND)>))
-:: realize-only
 .
 
 "in the $room(KIND) in your house"
 (msg [] (o <what-room <what-home ?_you [/pres]> $room(KIND)>))
-:: realize-only
 .
 
 "in the $room(KIND) in $holder(NP) ++'s house"
 (msg [] (o <what-room <what-home $holder(NP) [/pres]> $room(KIND)>))
-:: realize-only
 .
 
 "in the $room(KIND) at my work"
 (msg [] (o <what-room <what-workplace ?_I [/pres]> $room(KIND)>))
-:: realize-only
 .
 
 "in the $room(KIND) at your work"
 (msg [] (o <what-room <what-workplace ?_you [/pres]> $room(KIND)>))
-:: realize-only
 .
 
 "in the $room(KIND) at $holder(NP) ++'s work"
 (msg [] (o <what-room <what-workplace $holder(NP) [/pres]> $room(KIND)>))
-:: realize-only
 .
 
 "in $where(ADDRESS)"
 (msg [] [address $where(ADDRESS) room $room(KIND)])
-:: realize-only
 .
 
 "at $where(ADDRESS)"
 (msg [] [address $where(ADDRESS) room _])
-:: realize-only
 .
 
 ; A post said on its own, an answer to what he does: his trade and where - "a clerk at Meridian Bank".
@@ -218,6 +212,12 @@ $form(FORM)
 "$a(ST) ++, $b(ST) ++, $c(ST) ++, and $d(ST)"
 (msg [] $a(ST) $b(ST) $c(ST) $d(ST))
 :: realize-only
+.
+
+; One there then who never saw another tells the other was not there: "I was at the Red Lion all Sunday
+; evening and never saw you".
+"$who(NP) $verb(VERB|be) $where(AT_PLACE) $when(WHEN) and never saw $other(NP)"
+(msg [] {$who(NP) /riders $verb(VERB|be) @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)} {$other(NP) /riders $verb(VERB|be) /not @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)})
 .
 
 ; A place said on its own - an answer to where - is where a man is: "at the Red Lion".
