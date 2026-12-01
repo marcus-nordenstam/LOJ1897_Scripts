@@ -19,7 +19,7 @@
 (qs [] $emb(EMBQ))
 .
 
-"#ask-wrapper $qs_phrase(QSP)"
+"#ask-wrapper ++, $qs_phrase(QSP) ++?"
 (qs [] $qs_phrase(QSP))
 .
 

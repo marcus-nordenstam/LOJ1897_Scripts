@@ -71,14 +71,16 @@
 ; listening - or, said in no talk or to nobody, everyone within its earshot. It is logged in the talk
 ; it went into (log-said), which writes the hail record when it is an opening. And a man with a
 ; mind notes the line in his own record of that talk (record-said) and whom it has told what
-; (set-told).
+; (set-told), and, presented, where its words are said, spends the phrases they drew (spend-phrases).
 (define-func line-said (?xsay ?SAY ?audience)
   (deliver-line ?xsay (voice-sound ?SAY.target) (line-hearers ?audience))
   (bind (log-said ?SAY ?audience) ?talk)
   (if (is-npc)
       (then
         (record-said ?SAY.target ?talk)
-        (set-told ?SAY ?audience))))
+        (set-told ?SAY ?audience)
+        (if (presented-lod)
+            (then (spend-phrases ?xsay))))))
 
 ; (line-hearers ?audience) - whom a line said to ?audience is for: the people on the board of the
 ; talk it is said in - ?audience when its board holds participants, else the talk ?audience is in -

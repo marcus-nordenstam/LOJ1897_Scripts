@@ -1,0 +1,73 @@
+; How a man's lines vary - who he is rides each line he says ([/voice ..]), and the choices its
+; words are drawn by ([/turn ..], [/spent ..]); realize weighs every way of saying each meaning by
+; the phrasebook's tendency rows for that voice (Merlin docs/plans/variation_plan.md).
+
+; (with-variation ?line) - ?line as @self says it: carrying his voice, and drawn by his turn.
+(define-func with-variation (?line)
+  (with-turn (set-msg-rider ?line voice [(speaker-voice)]) (phrase-recharge)))
+
+; (speaker-voice) - who @self is, as the phrasebook's voice keys read him: key-value pairs, a key he
+; gives no value left out.
+(define-func speaker-voice ()
+  (concat (voice-pair schooling (schooling-band))
+          (voice-pair class (any {@self class-situation ?}).target)
+          (voice-pair nationality (any {@self nationality ?}).target)
+          (voice-pair cog (any {@self cognitive-style ?}).target)
+          (voice-pair role (any {@self talk-role ?}).target)
+          (voice-pair job (job-kind))
+          (voice-pair intoxication (intoxication-band))
+          (voice-pair politeness (trait-band (any {@self politeness ?}).target))
+          (voice-pair openness (trait-band (any {@self openness ?}).target))
+          (voice-pair volatility (trait-band (any {@self volatility ?}).target))
+          (voice-pair assertiveness (trait-band (any {@self assertiveness ?}).target))))
+
+; (voice-pair ?key ?value) - [?key ?value], or [] when ?value is none.
+(define-func voice-pair (?key ?value)
+  (cond (case (unsubstantial ?value) [])
+        (else [?key ?value])))
+
+; (schooling-band) - none, low or high: how far @self was schooled.
+(define-func schooling-band ()
+  (bind (schooling-rank (any {@self schooling ?}).target) ?rank)
+  (cond (case (= ?rank 0) none)
+        (case (= ?rank 1) low)
+        (else high)))
+
+; (schooling-rank ?tier) - how far the school tier ?tier goes, 0 for none.
+(define-func schooling-rank (?tier)
+  (cond (case (= ?tier [k academic-field]) 3)
+        (case (= ?tier [k secondary-school-curriculum]) 2)
+        (case (= ?tier [k primary-school-curriculum]) 1)
+        (else 0)))
+
+; (job-kind) - the kind of the post @self holds; @fail for none. A line carries the kind, never his own
+; job object, which the world does not hold.
+(define-func job-kind ()
+  (bind (any {@self job ?}).target ?job)
+  (cond (case (unsubstantial ?job) @fail)
+        (else (kind ?job))))
+
+; (intoxication-band) - sober, tipsy or drunk.
+(define-func intoxication-band ()
+  (bind (any {@self intoxication ?}).target ?intoxication)
+  (cond (case (unsubstantial ?intoxication) sober)
+        (case (>= ?intoxication k-staggering-intoxication) drunk)
+        (case (>= ?intoxication k-tipsy-intoxication) tipsy)
+        (else sober)))
+
+; (trait-band ?value) - low, mid or high: a trait's band; @fail for none.
+(define-func trait-band (?value)
+  (cond (case (unsubstantial ?value) @fail)
+        (case (<= ?value k-trait-band-low-max) low)
+        (case (>= ?value k-trait-band-high-min) high)
+        (else mid)))
+
+; (trait-deviation ?value) - how far a trait lies from the mean.
+(define-func trait-deviation (?value)
+  (- ?value k-trait-mean))
+
+; (phrase-recharge) - how much of a phrase's energy @self gets back for every line of talk.
+(define-func phrase-recharge ()
+  (bind (any {@self openness ?}).target ?openness)
+  (bind (cond (case (unsubstantial ?openness) k-trait-mean) (else ?openness)) ?open)
+  (* k-phrase-recharge-base (- 1.0 (* k-phrase-recharge-openness-span (trait-deviation ?open)))))

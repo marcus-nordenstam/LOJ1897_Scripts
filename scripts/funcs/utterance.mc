@@ -1,9 +1,10 @@
 ; (formulate-utterance ?draft ?listener) - [<line> <cost>]: the line @self says for the draft ?draft
 ; to ?listener, and what saying it costs what he holds at stake. Every draft is said at no cost, naming
-; each man in it as @self names him (with-name-forms) and describing each place as he describes it to
-; ?listener (with-descriptions, funcs/describe.mc).
+; each man in it as @self names him (with-name-forms), describing each place as he describes it to
+; ?listener (with-descriptions, funcs/describe.mc), and in his own words (with-variation,
+; funcs/variation.mc).
 (define-func formulate-utterance (?draft ?listener)
-  [(with-descriptions (with-name-forms ?draft) ?listener) 0])
+  [(with-variation (with-descriptions (with-name-forms ?draft) ?listener)) 0])
 
 ; (with-name-forms ?draft) - ?draft carrying how @self names each man it names, in its name-forms rider:
 ; the man, his term of reference (term-of-reference, funcs/address.mc), and the word said after a title

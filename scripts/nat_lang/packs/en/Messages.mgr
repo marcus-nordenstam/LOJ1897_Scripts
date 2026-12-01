@@ -89,7 +89,7 @@
 
 "after $st(ST) ++, $t(NP)"
 (msg [] $t(NP) (following $st(ST)))
-:: realize-only terse curt
+:: realize-only terse
 .
 
 "let me think ++ - it was after $st(ST) ++, so it was $t(NP)"
@@ -104,7 +104,7 @@
 
 "just before $st(ST) ++, $t(NP)"
 (msg [] $t(NP) (preceding $st(ST)))
-:: realize-only terse curt
+:: realize-only terse
 .
 
 "let me think ++ - it was just before $st(ST) ++, so it was $t(NP)"

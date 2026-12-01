@@ -449,6 +449,10 @@
 ; queryable as repeated {@self life-aim ?} beliefs with
 ; non-overlapping intervals. See PR-aim-history.
 (.state life-aim (.disclosure friend+) (.motivation) (.facets self-disclosable) (.tell-rank 27))
+; How he thinks and how he takes part in talk, classified once from his traits
+; (classify-cognitive-style, classify-talk-role); his lines carry them in their voice.
+(.state cognitive-style (.tar [k cognitive-style]))
+(.state talk-role (.tar [k talk-role]))
 
 ; Derived dimensions (F3.2) - each a single numeric quality, computed
 ; and cached by an F3.5 classifier, never authored by hand (the same
