@@ -253,7 +253,7 @@
         (bind (bb-read ?asked drink-noise) ?latched)
         (if (unsubstantial ?latched)
             (then
-              (bind (/ (* /float 1.0 (random-int (- 0 k-drink-noise-grain) k-drink-noise-grain)) (* /float 1.0 k-drink-noise-grain)) ?latched)
+              (bind (- (/ (* /float 1.0 (random-int 0 (* 2 k-drink-noise-grain))) (* /float 1.0 k-drink-noise-grain)) 1.0) ?latched)
               (bb-write ?asked drink-noise ?latched)))
         (bind (* k-drink-noise ?past ?latched) ?noise)))
   ?noise)
