@@ -20,6 +20,13 @@
 ; sex, a class apart, company); and speaking ill of the dead.
 (define-const k-indecorum-utility 40.0)
 (define-const k-ill-of-dead-utility 60.0)
+; What telling a thing of his own does, at its most (Merlin docs/plans/relationship_plan.md, "What
+; telling a label does"): a risky one could get back to him; a boast earns the listener's good opinion,
+; a share brings them closer, a trouble may bring help.
+(define-const k-risky-utility 60.0)
+(define-const k-boast-utility 30.0)
+(define-const k-share-utility 30.0)
+(define-const k-trouble-utility 40.0)
 
 ; (crime-act ?act) - ?act, a belief, is an act the law punishes.
 (define-func crime-act (?act)
@@ -125,6 +132,29 @@
       (then
         (any {@self decorum ?decorum=0.5})
         (bind (* k-ill-of-dead-utility ?decorum) ?cost)))
+  ?cost)
+
+; (telling-cost ?belief ?listener) - what telling ?listener ?belief, a thing of his own, does to @self
+; by what its label says telling it does (telling): a risky one costs as he does not trust ?listener
+; (withdrawal); a boast earns as he esteems him (narcissism, assertiveness), a share as he warms to him
+; (enthusiasm), a trouble as he trusts him for help (withdrawal) - earned, so less than nothing. Another
+; man's matters are not his to weigh so: nothing.
+(define-func telling-cost (?belief ?listener)
+  (bind 0.0 ?cost)
+  (if (eq ?belief.subject @self)
+      (then
+        (any {@self withdrawal ?withdrawal=0.5})
+        (any {@self narcissism ?narcissism=0.5})
+        (any {@self assertiveness ?assertiveness=0.5})
+        (any {@self enthusiasm ?enthusiasm=0.5})
+        (bind (clamp (stance-band ?listener trust) 0.0 1.0) ?trust)
+        (bind (+ (flip (telling ?belief [k risky-telling]) (* k-risky-utility (- 1.0 ?trust) ?withdrawal) 0.0)
+                 (flip (telling ?belief [k boast-telling])
+                       (- 0.0 (* k-boast-utility (clamp (stance-band ?listener esteem) 0.0 1.0) (/ (+ ?narcissism ?assertiveness) 2.0))) 0.0)
+                 (flip (telling ?belief [k share-telling])
+                       (- 0.0 (* k-share-utility (clamp (stance-band ?listener warmth) 0.0 1.0) ?enthusiasm)) 0.0)
+                 (flip (telling ?belief [k trouble-telling]) (- 0.0 (* k-trouble-utility ?trust ?withdrawal)) 0.0))
+              ?cost)))
   ?cost)
 
 ; (negative-stance ?label) - ?label is a stance against its target, a negative signal verb.

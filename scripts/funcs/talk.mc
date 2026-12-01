@@ -679,12 +679,11 @@
   (and (is-belief ?belief) (eq (end-time ?belief) @ongoing)))
 
 ; (speech-worthy ?belief ?friend) - @self may tell ?friend the belief ?belief: it is speakable,
-; ?friend is no participant of it, its tier admits him, and @self does not take him to know it - he
-; neither told it to @self, nor was told it by @self, nor heard it said.
+; ?friend is no participant of it, and @self does not take him to know it - he neither told it to
+; @self, nor was told it by @self, nor heard it said. What of it he will say is the vet's.
 (define-func speech-worthy (?belief ?friend)
   (and (speakable ?belief)
        (not (involved-in ?friend ?belief))
-       (disclosable-to ?belief ?friend)
        (not (knows ?friend (clausify ?belief)))))
 
 ; (worthy-for ?belief ?audience) - @self may tell ?belief to someone in ?audience: the man himself,

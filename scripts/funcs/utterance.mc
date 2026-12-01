@@ -22,8 +22,8 @@
 ; anyone else.
 (define-const k-asked-in-matter 0.5)
 (define-const k-asked-anyone 0.1)
-; What refusing to answer raises: suspicion, toward an officer of the law and toward anyone else.
-(define-const k-refusal-suspicion-law 300.0)
+; What refusing to answer raises in itself: the suspicion any refusal draws. What it raises of a crime
+; is refusal-suspects's, toward an officer or anyone.
 (define-const k-refusal-suspicion 20.0)
 ; What refusing a man costs in rapport, at the closest (Marcus 2026-12-01): "I'd rather not say" to a
 ; close friend stings.
@@ -110,7 +110,7 @@
   (bind (omit-lie ?draft ?costly) ?omitted)
   (cond
     (case (is-belief ?asked)
-      (bind (+ (* ?sober (refusal-cost ?listener)) (refusal-rapport ?listener) (refusal-suspects ?costly)) ?refusal)
+      (bind (+ (* ?sober k-refusal-suspicion) (refusal-rapport ?listener) (refusal-suspects ?costly)) ?refusal)
       (bind [(as-reply-to (formulaic [] refusal answer) ?asked) ?refusal []] ?best)
       (if (not ?unsayable) (then (bind (better ?best ?truth) ?best)))
       (bind (refused-with-reason ?costly ?listener) ?reasoned)
@@ -189,14 +189,6 @@
   (for-each ?listener (hearers-of ?audience)
     (bind (max ?warmth (clamp (stance-band ?listener warmth) 0.0 1.0)) ?warmth))
   (+ (* k-lie-distaste ?scruple) (* k-lie-warmth ?warmth)))
-
-; (refusal-cost ?audience) - the suspicion refusing those ?audience reaches an answer raises: more when
-; an officer of the law is among them.
-(define-func refusal-cost (?audience)
-  (bind k-refusal-suspicion ?suspicion)
-  (for-each ?listener (hearers-of ?audience)
-    (if (law-officer ?listener) (then (bind k-refusal-suspicion-law ?suspicion) (break))))
-  ?suspicion)
 
 ; (refusal-rapport ?audience) - the rapport refusing those ?audience reaches costs @self: the warmth
 ; lost toward the closest of them, by how close he is (closeness-share), weighed by his compassion and

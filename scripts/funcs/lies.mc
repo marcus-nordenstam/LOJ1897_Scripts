@@ -86,10 +86,10 @@
 (define-func secret-cost (?belief ?listener)
   (+ (exposure-cost ?belief ?listener) (shame-cost ?belief ?listener)))
 
-; (norm-cost ?belief ?listener ?audience) - what saying ?belief breaks: decorum (indecorum-cost) and
-; the respect owed the dead (ill-of-dead-cost).
+; (norm-cost ?belief ?listener ?audience) - what saying ?belief breaks and does: decorum
+; (indecorum-cost), the respect owed the dead (ill-of-dead-cost), and what telling it does (telling-cost).
 (define-func norm-cost (?belief ?listener ?audience)
-  (+ (indecorum-cost ?belief ?listener ?audience) (ill-of-dead-cost ?belief)))
+  (+ (indecorum-cost ?belief ?listener ?audience) (ill-of-dead-cost ?belief) (telling-cost ?belief ?listener)))
 
 ; (costly-said ?draft ?listener) - the beliefs the line ?draft says that cost @self anything to tell
 ; ?listener (disclosure-cost), and every one kept for a crime, which he tells nobody (crime-kept);

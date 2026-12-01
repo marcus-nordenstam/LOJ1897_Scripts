@@ -13,10 +13,9 @@
 
   ; The bond ladder: how close two people are, shallowest first, no bond at all the first rung. Each
   ; bond label names the rung holding it makes the pair with (closeness ..) (states.mon), the deepest
-  ; bond held deciding; a fact label names the rung it is told at with (disclosure ..).
+  ; bond held deciding.
   (closeness
-    (.. stranger-closeness acquaintance-closeness friend-closeness close-friend-closeness confidant-closeness
-        intimate-closeness))
+    (.. stranger-closeness acquaintance-closeness friend-closeness close-friend-closeness intimate-closeness))
 
   ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label does"): a
   ; label, or the kind of its value, falls under each it does with (under ..), and a label with none is a
@@ -342,12 +341,12 @@
   ; How close a listener must be to hear of a pressure: a grievance or lament is for friends; a
   ; confession (moral-violation) or the fear of one coming out (exposure-risk) only for the
   ; intimate; a rivalry grudge is aired freely.
-  (pressure (.disclosure friend-closeness+) (.under trouble-telling risky-telling)
+  (pressure (.under trouble-telling risky-telling)
     (.. status-loss attachment-loss autonomy-loss resource-scarcity humiliation injustice
               existential-threat obligation-strain)
-    (exposure-risk (.disclosure confidant-closeness+))
-    (moral-violation (.disclosure confidant-closeness+))
-    (rivalry-pressure (.disclosure acquaintance-closeness+)))
+    (exposure-risk)
+    (moral-violation)
+    (rivalry-pressure))
 
   ; Justifying narratives - the cognitive frames an NPC holds to make a
   ; past or planned harmful act acceptable to themselves (plan section

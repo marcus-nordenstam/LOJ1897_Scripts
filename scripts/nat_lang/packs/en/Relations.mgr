@@ -50,7 +50,6 @@
 "friends"               friend                  .
 "acquaintances"         acquaintance            .
 "lovers"                lover                   .
-"confidants"            confidant               .
 
 
 :REL
@@ -72,7 +71,6 @@
 "friend"                friend                  .
 "acquaintance"          acquaintance            .
 "lover"                 lover                   .
-"confidant"             confidant               .
 "game-role"             game-role               .
 
 ; Attribute-style possessive relations - rendered "X's gender is ...".

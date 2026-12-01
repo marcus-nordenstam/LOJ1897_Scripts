@@ -17,7 +17,7 @@
               (then (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self lover ?lover}) ?lover}})))))
       (stage
         (effects
-          (every {@self (disclosure-tier-labels friend-closeness self-disclosable) ?}): ?facts
+          (every {@self (facet-labels self-disclosable) ?}): ?facts
           (if ?facts
               (then (maintain-intent {@self intent {@self SAY (msg /utterable [] ?facts) ?lover}})))))
       (stage
