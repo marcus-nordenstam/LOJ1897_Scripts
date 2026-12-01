@@ -218,3 +218,91 @@
 ; More about ?kind: what the asker probes.
 (define-func probe-about (?kind)
   (formulaic [] probe ?kind))
+
+; THE QUESTIONS OF A MAN, asked by his name or of the man himself: each gives what is true of him, and
+; the line that says it describes whom it names as the speaker voices it (funcs/describe.mc).
+
+; (asked-man ?asked ?asker) - the one ?asked means to @self: the man himself, or the one he holds by the
+; name ?asker said; @fail when he holds none.
+(define-func asked-man (?asked ?asker)
+  (cond (case (is-object ?asked) ?asked)
+        (else (named-held ?asked ?asker))))
+
+; Which one ?asked means: asked by a name, what tells him from the others of it @self holds - a relation
+; he alone of them stands in to a fixed point; asked of one @self holds, his name. @unknown when it means
+; none he holds, or nothing tells him apart.
+(define-func which (?asked ?asker)
+  (bind (asked-man ?asked ?asker) ?one)
+  (cond (case (not (is-object ?one)) @unknown)
+        (case (is-object ?asked) (held-name-or-unknown ?one))
+        (else (told-apart ?one ?asker))))
+
+; (told-apart ?one ?asker) - what tells ?one from the others of his name @self holds, said to ?asker: the
+; relation he alone of them stands in to a fixed point; @unknown when none does.
+(define-func told-apart (?one ?asker)
+  (bind (identifying-belief ?one @nothing ?asker (concat [?one] (unsettled-namesakes ?one))) ?held)
+  (cond (case (substantial ?held) (relation-description ?held))
+        (else @unknown)))
+
+; Who ?asked is, introduced: a bond he stands in to @self, ?asker, or a man ?asker is no stranger to - "my
+; son"; else his job - "a clerk at Smithfield's"; else the state he is best known for. @unknown when @self
+; holds none it means, or nothing of him but the name.
+(define-func who-is (?asked ?asker)
+  (bind (asked-man ?asked ?asker) ?man)
+  (bind (cond (case (is-object ?man) (known-bond-belief ?man ?asker)) (else @nothing)) ?bond)
+  (bind (cond (case (is-object ?man) (any {?man /pres job ?})) (else @nothing)) ?job)
+  (bind (cond (case (is-object ?man) (most-notable ?man)) (else @nothing)) ?notable)
+  (cond (case (not (is-object ?man)) @unknown)
+        (case (substantial ?bond) (relation-description ?bond))
+        (case (and (substantial ?job) (is-object ?job.target))
+          (bind ?job.target ?post)
+          (quote {?man /pres job ?post}))
+        (case (substantial ?notable)
+          (bind ?notable.label ?label)
+          (bind ?notable.target ?value)
+          (quote (o {@o /pres ?label ?value})))
+        (else @unknown)))
+
+; What @self may tell ?asker of ?asked: every fact of him a description says, his name apart, that he may
+; say to someone as close as ?asker, in the order such facts are told. @unknown when he holds none it
+; means, or nothing to tell.
+(define-func tell-about (?asked ?asker)
+  (bind (asked-man ?asked ?asker) ?man)
+  (bind [] ?told)
+  (if (and (is-object ?man) (is-object ?asker))
+      (then
+        (for-each ?fact (every {?man ? ? /pres})
+          (if (and (describing-label ?fact.label) (neq ?fact.label name) (disclosable-to ?fact ?asker))
+              (then (bind (concat ?told [?fact]) ?told))))))
+  (cond (case (empty ?told) @unknown)
+        (else (tell-ordered ?told))))
+
+; (known-bond-belief ?man ?asker) - the bond belief @self holds of one standing to ?man that ?asker knows
+; the holder of: @self first, then ?asker, then a man ?asker is no stranger to. @nothing for none.
+(define-func known-bond-belief (?man ?asker)
+  (bind @nothing ?best)
+  (bind k-no-fixed-point-rank ?best-rank)
+  (for-each ?held (every {? ? ?man /pres})
+    (bind ?held.subject ?holder)
+    (bind (fixed-point-rank ?holder ?asker) ?rank)
+    (if (and (< ?rank ?best-rank)
+             (bond-label ?held.label)
+             (or (< ?rank k-named-fixed-point-rank) (no-strangers ?holder ?asker)))
+        (then (bind ?held ?best) (bind ?rank ?best-rank))))
+  ?best)
+
+; (most-notable ?man) - the news-worthy state of ?man told first, a bond, his job and his name apart; @nothing
+; for none.
+(define-func most-notable (?man)
+  (bind [] ?candidates)
+  (for-each ?fact (every {?man ? ? /pres})
+    (if (and (not (bond-label ?fact.label)) (neq ?fact.label job) (neq ?fact.label name) (news-worthy ?fact))
+        (then (bind (concat ?candidates [?fact]) ?candidates))))
+  (cond (case (empty ?candidates) @nothing)
+        (else (nth 0 (tell-ordered ?candidates)))))
+
+; (held-name-or-unknown ?man) - the name @self holds ?man by now, else @unknown.
+(define-func held-name-or-unknown (?man)
+  (bind (any {?man /pres name ?}) ?named)
+  (cond (case (substantial ?named) ?named.target)
+        (else @unknown)))
