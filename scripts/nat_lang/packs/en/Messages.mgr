@@ -9,6 +9,11 @@
 :: realize-only
 .
 
+"at work"
+(msg [] (o {?_I /pres workplace @o}))
+:: realize-only
+.
+
 "at your house"
 (msg [] (o {?_you /pres home @o}))
 :: realize-only
@@ -16,6 +21,16 @@
 
 "at $holder(NP) ++'s house"
 (msg [] (o {$holder(NP) /pres home @o}))
+:: realize-only
+.
+
+"at your work"
+(msg [] (o {?_you /pres workplace @o}))
+:: realize-only
+.
+
+"at $holder(NP) ++'s work"
+(msg [] (o {$holder(NP) /pres workplace @o}))
 :: realize-only
 .
 

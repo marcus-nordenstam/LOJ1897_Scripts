@@ -626,7 +626,7 @@
 ; confidant <person> - a close friend of @self's who is neither kin nor his spouse: the one he tells
 ; what he keeps from them (thinks/classify/classify-confidant.mc).
 (.state confidant (.tar [k human] @object) (.disclosure close_friend+) (.closeness confidant) (.describe-in bonds))
-(.state workplace (.tar [k building|space] @object @excl))
+(.state workplace (.tar [k building|space] @object @excl) (.identifies))
 (.state wrong-act (.tar [k wrong-act] @object))
 
 ; A job's working hours, a weekly interval: one relation per distinct interval.
