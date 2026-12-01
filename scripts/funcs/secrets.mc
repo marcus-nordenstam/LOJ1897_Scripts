@@ -27,6 +27,8 @@
 (define-const k-boast-utility 30.0)
 (define-const k-share-utility 30.0)
 (define-const k-trouble-utility 40.0)
+; What a piece of news is worth to a listener tied to whom it is about, at the closest.
+(define-const k-interest-utility 30.0)
 
 ; (crime-act ?act) - ?act, a belief, is an act the law punishes.
 (define-func crime-act (?act)
@@ -134,28 +136,68 @@
         (bind (* k-ill-of-dead-utility ?decorum) ?cost)))
   ?cost)
 
-; (telling-cost ?belief ?listener) - what telling ?listener ?belief, a thing of his own, does to @self
-; by what its label says telling it does (telling): a risky one costs as he does not trust ?listener
-; (withdrawal); a boast earns as he esteems him (narcissism, assertiveness), a share as he warms to him
-; (enthusiasm), a trouble as he trusts him for help (withdrawal) - earned, so less than nothing. Another
-; man's matters are not his to weigh so: nothing.
-(define-func telling-cost (?belief ?listener)
+; (telling-risk ?belief ?listener) - what telling ?listener ?belief, a risky thing of his own, costs
+; @self: as he does not trust ?listener, weighed by his withdrawal. Another man's matters are not his
+; to weigh so: nothing.
+(define-func telling-risk (?belief ?listener)
   (bind 0.0 ?cost)
+  (if (and (eq ?belief.subject @self) (telling ?belief [k risky-telling]))
+      (then
+        (any {@self withdrawal ?withdrawal=0.5})
+        (bind (* k-risky-utility (- 1.0 (clamp (stance-band ?listener trust) 0.0 1.0)) ?withdrawal) ?cost)))
+  ?cost)
+
+; (telling-earning ?belief ?listener) - what telling ?listener ?belief, a thing of his own, earns @self
+; by what its label says telling it does (telling): a boast as he esteems him (narcissism,
+; assertiveness), a share as he warms to him (enthusiasm), a trouble as he trusts him for help
+; (withdrawal). Another man's matters earn him nothing so.
+(define-func telling-earning (?belief ?listener)
+  (bind 0.0 ?earned)
   (if (eq ?belief.subject @self)
       (then
         (any {@self withdrawal ?withdrawal=0.5})
         (any {@self narcissism ?narcissism=0.5})
         (any {@self assertiveness ?assertiveness=0.5})
         (any {@self enthusiasm ?enthusiasm=0.5})
-        (bind (clamp (stance-band ?listener trust) 0.0 1.0) ?trust)
-        (bind (+ (flip (telling ?belief [k risky-telling]) (* k-risky-utility (- 1.0 ?trust) ?withdrawal) 0.0)
-                 (flip (telling ?belief [k boast-telling])
-                       (- 0.0 (* k-boast-utility (clamp (stance-band ?listener esteem) 0.0 1.0) (/ (+ ?narcissism ?assertiveness) 2.0))) 0.0)
+        (bind (+ (flip (telling ?belief [k boast-telling])
+                       (* k-boast-utility (clamp (stance-band ?listener esteem) 0.0 1.0) (/ (+ ?narcissism ?assertiveness) 2.0)) 0.0)
                  (flip (telling ?belief [k share-telling])
-                       (- 0.0 (* k-share-utility (clamp (stance-band ?listener warmth) 0.0 1.0) ?enthusiasm)) 0.0)
-                 (flip (telling ?belief [k trouble-telling]) (- 0.0 (* k-trouble-utility ?trust ?withdrawal)) 0.0))
-              ?cost)))
-  ?cost)
+                       (* k-share-utility (clamp (stance-band ?listener warmth) 0.0 1.0) ?enthusiasm) 0.0)
+                 (flip (telling ?belief [k trouble-telling])
+                       (* k-trouble-utility (clamp (stance-band ?listener trust) 0.0 1.0) ?withdrawal) 0.0))
+              ?earned)))
+  ?earned)
+
+; (news-interest ?belief ?listener) - what ?belief is worth to ?listener as news: as he is tied to
+; whom it is about, its subject or the man it is of, by the deepest bond @self holds him to hold toward
+; either (bond-share): kin of the dead man care, a stranger to him does not.
+(define-func news-interest (?belief ?listener)
+  (bind 0.0 ?tied)
+  (for-each ?about [?belief.subject ?belief.target]
+    (if (and (is-object ?about) (neq ?about ?listener))
+        (then (bind (max ?tied (bond-share ?listener ?about)) ?tied))))
+  (* k-interest-utility ?tied))
+
+; (bond-share ?holder ?person) - how close @self holds ?holder to be to ?person, from nothing (no bond)
+; to 1 (intimate): the deepest rung of the bond ladder of the bonds he holds ?holder to hold toward
+; him, a kin bond of no rung as the first.
+(define-func bond-share (?holder ?person)
+  (cond (case (substantial (any {?holder (closeness-labels intimate-closeness) ?person})) 1.0)
+        (case (substantial (any {?holder (closeness-labels close-friend-closeness) ?person})) 0.75)
+        (case (substantial (any {?holder (closeness-labels friend-closeness) ?person})) 0.5)
+        (case (substantial (any {?holder (closeness-labels acquaintance-closeness) ?person})) 0.25)
+        (case (substantial (any {?holder (labels-under [k kinship-group]) ?person})) 0.25)
+        (else 0.0)))
+
+; (told-worth ?beliefs ?listener) - what telling ?listener the beliefs ?beliefs earns @self: what
+; telling each earns (telling-earning), what it is worth to him as news (news-interest), and the relief
+; of telling it (relief).
+(define-func told-worth (?beliefs ?listener)
+  (bind 0.0 ?worth)
+  (for-each ?belief ?beliefs
+    (bind (+ ?worth (telling-earning ?belief ?listener) (news-interest ?belief ?listener) (relief ?belief ?listener))
+          ?worth))
+  ?worth)
 
 ; (negative-stance ?label) - ?label is a stance against its target, a negative signal verb.
 (define-func negative-stance (?label)
@@ -164,17 +206,28 @@
     (if (or (eq ?label ?neg0) (eq ?label ?neg1)) (then (bind @true ?negative) (break))))
   ?negative)
 
-; (relief ?secret ?listener) - R: what telling ?listener ?secret relieves @self of - the guilt he holds
-; for the crime it is kept for, the burden of carrying it (the days, as his nerves bear them),
-; and his trust in ?listener.
-(define-func relief (?secret ?listener)
-  (bind (crime-root ?secret) ?rl-crime)
+; (relief ?belief ?listener) - R: what telling ?listener ?belief relieves @self of - what he feels for
+; it, the burden of carrying it (the days, as his nerves bear them), and his trust in ?listener. What he
+; feels is his guilt for the crime it is kept for, or, for a belief of his own no crime is behind, the
+; moral and exposure pressures he holds on the man it is of, or on himself.
+(define-func relief (?belief ?listener)
+  (bind (crime-root ?belief) ?crime)
+  (bind 0.0 ?felt)
+  (bind ?belief ?carried)
   (cond
-    (case (unsubstantial ?rl-crime) 0.0)
+    (case (substantial ?crime)
+      (bind ?crime ?carried)
+      (bind (sum-over ?guilt {@self emotion [k guilt] ?crime} (emotion-intensity ?guilt)) ?felt))
+    (case (eq ?belief.subject @self)
+      (for-each ?pressure (every {@self pressure [k moral-violation|exposure-risk] ?})
+        (if (or (eq ?pressure.auxiliary ?belief.target) (eq ?pressure.auxiliary @self))
+            (then (bind (max ?felt (pressure-intensity ?pressure)) ?felt))))))
+  (cond
+    (case (<= ?felt 0.0) 0.0)
     (else
-      (bind (sum-over ?rl-guilt {@self emotion [k guilt] ?rl-crime} (emotion-intensity ?rl-guilt)) ?rl-felt)
-      (bind (* /float 1.0 (elapsed /days (start-time ?rl-crime))) ?rl-days)
-      (any {@self volatility ?rl-volatility=0.5})
-      (any {@self withdrawal ?rl-withdrawal=0.5})
-      (bind (* (clamp (/ ?rl-days k-burden-full-days) 0.0 1.0) (/ (+ ?rl-volatility ?rl-withdrawal) 2.0)) ?rl-burden)
-      (* k-relief-utility (clamp ?rl-felt 0.0 1.0) ?rl-burden (clamp (stance-band ?listener trust) 0.0 1.0)))))
+      (bind (* /float 1.0 (elapsed /days (start-time ?carried))) ?days)
+      (any {@self volatility ?volatility=0.5})
+      (any {@self withdrawal ?withdrawal=0.5})
+      (bind (* (clamp (/ ?days k-burden-full-days) 0.0 1.0) (/ (+ ?volatility ?withdrawal) 2.0)) ?burden)
+      (* k-relief-utility (clamp ?felt 0.0 1.0) ?burden (clamp (stance-band ?listener trust) 0.0 1.0)))))
+

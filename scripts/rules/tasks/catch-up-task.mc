@@ -16,12 +16,13 @@
   (hosts reply enter-talk)
   (success-cond (caught-up ?friend))
   (stable-or
-    ; One activation per piece of news, so a piece told, or no longer true, is a withdrawn tell.
+    ; One activation per piece of news, so a piece told, or no longer true, is a withdrawn tell; the
+    ; piece that earns most told first (told-worth, funcs/secrets.mc).
     (try
       (lod presented)
       (belief ?news {@self news ?told}:?news
                   (speech-worthy ?told ?friend)
-                  (select (policy first-match))
+                  (select (score (told-worth [?told] ?friend)) (policy argmax))
         (effects
           (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?told) ?friend}}))))
     (try
