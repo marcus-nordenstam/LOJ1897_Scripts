@@ -468,7 +468,8 @@ $person(Q_NP)
 [address $where(ADDRESS) room _]
 .
 
-; A path or a road is one a man is on: "on the cove path".
+; A place is said with the preposition its kind takes, the address carrying the kind: a path or a road
+; is one a man is on, "on the cove path"; a room one he is in, above; any other place one he is at.
 "on $where(ADDRESS)"
-[address $where(ADDRESS) room _]
+[address $where(ADDRESS) place path room _]
 .
