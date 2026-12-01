@@ -10,12 +10,11 @@
 ; finds out otherwise. The player's input starts nothing on a locked target.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (action {@self OPEN ?thing}:?OPEN
   (motor right-hand-motor)
   (tar [k physical-object] @object @excl)
-  (duration (open_seconds))
+  (duration k-open-seconds)
   (cap-outcome succ)
   (presentation
     (anim right_hand_grip)
@@ -25,7 +24,7 @@
     (check (spatial @self can-reach ?thing /env)))
 
   (effects
-    (bind (min 1.0 (+ (attr ?thing open-amount) (/ (act-dt) (open_seconds)))) ?amount)
+    (bind (min 1.0 (+ (attr ?thing open-amount) (/ (act-dt) k-open-seconds))) ?amount)
     (if (eq (attr ?thing lock-status) [k locked])
         (then (set-outcome ?OPEN /fail))
         (else

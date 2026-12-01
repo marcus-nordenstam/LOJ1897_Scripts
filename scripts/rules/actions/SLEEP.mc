@@ -19,3 +19,23 @@
   (succeed-on-window-exit)
   (duration (seconds (floor (sleep-duration-min)) min))
   (cap-outcome succ))
+
+; SLEEP: a man goes to bed once his alertness band turns tired, and urgently once it turns
+; sleepy; an unslept debt turns it in the day, and that is a nap. A sleep ends once the debt
+; left and the body clock together no longer press, never before the inertia floor.
+(define-const k-sleep-inertia-min 120.0)
+
+; How long a sleep begun now lasts: until the debt left and the body clock together no longer
+; press, and never shorter than the inertia floor.
+(define-func sleep-duration-min ()
+  (attr @self fatigue): ?f
+  (bind 0.0 ?k)
+  (bind (* k-body-clock-search-steps k-body-clock-step-min) ?min)
+  (repeat k-body-clock-search-steps
+    (bind (+ ?k 1.0) ?k)
+    (bind (* ?k k-body-clock-step-min) ?m)
+    (bind (max 0.0 (- ?f (* (/ ?m k-minutes-per-hour) k-fatigue-recover-per-hour))) ?left)
+    (if (and (>= ?m k-sleep-inertia-min)
+             (<= (+ ?left (circadian-pressure (+ (time seconds) (seconds ?m min)))) 0.0))
+        (then (bind ?m ?min) (break))))
+  ?min)

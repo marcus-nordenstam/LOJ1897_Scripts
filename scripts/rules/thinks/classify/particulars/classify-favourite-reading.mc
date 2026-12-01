@@ -6,7 +6,7 @@
 (think classify-favourite-reading
   (belief {@self like|adore|dislike|detest [k sermon-book|romance-novel|adventure-novel|detective-novel|scientific-romance|penny-dreadful|poetry-book|almanac]}
     (effects
-      (mint-argmax {@self favourite} (favourite-warmth-min) @nothing
+      (mint-argmax {@self favourite} k-favourite-warmth-min @nothing
         [k sermon-book]        (stance [k sermon-book] warmth)
         [k romance-novel]      (stance [k romance-novel] warmth)
         [k adventure-novel]    (stance [k adventure-novel] warmth)

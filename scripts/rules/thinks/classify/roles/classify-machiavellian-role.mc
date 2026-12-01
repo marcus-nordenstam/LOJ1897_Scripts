@@ -1,4 +1,4 @@
-(define-macro machiavellian-role-min () 0.65)
+(define-const k-machiavellian-role-min 0.65)
 
 (think classify-machiavellian-role
   (rng-stream behaviour)
@@ -6,5 +6,5 @@
               {@self class-situation ?}
     (effects
       (mint-band {@self role}
-        (>= ?machiavellianism (machiavellian-role-min))
+        (>= ?machiavellianism k-machiavellian-role-min)
         [k machiavellian-role] 0.5))))

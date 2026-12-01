@@ -29,20 +29,6 @@
 ;;   choose_home     : listings learned -> pick nicest affordable UNCLAIMED, promote the buy.
 ;; ----------------------------------------------------------------------------
 
-;(include "../../macros/tunables.mc")
-
-;; dwelling-value - the kind -> tier ranking (nicest first), mirroring the C++
-;; building_value the old market sorted on. CONTENT, so it lives here as a local
-;; macro. is-a resolves the dwelling's kind (mental object, else the env entity),
-;; so a listing read off a [building]-only document still ranks. 0 = not a dwelling.
-;(define-macro dwelling-value (?b)
-;  (switch (kind ?b)
-;    (on [k manor]     5)
-;    (on [k townhouse] 4)
-;    (on [k farmhouse] 3)
-;    (on [k chapel]    2)
-;    (on [k rowhouse]  1)
-;    (else 0)))
 
 ;; CASE B - knows a house agency, register unread, not at its office: travel there.
 ;; Its articles name the office (articles-building). Inherits the acquire drive.

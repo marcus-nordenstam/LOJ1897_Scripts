@@ -122,7 +122,9 @@
         (.. kitchen-table dining-table))
       (counter
         (.. bar-counter))
-      (.. chair stool armchair bed wardrobe chest crate writing-desk
+      (seat
+        (.. chair stool armchair couch bench))
+      (.. bed wardrobe chest crate writing-desk
                 writing-bureau bookshelf sideboard display-cabinet smoking-cabinet hat-stand umbrella-stand bell-pull
                 sewing-machine drying-rack fireplace public-notice-board)
       (piano

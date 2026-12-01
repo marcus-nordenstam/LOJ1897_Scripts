@@ -9,7 +9,7 @@
 (define-func gamble-urge-value (?industriousness ?gambling-addiction)
   (* 10.0 (* (- 1.0 ?industriousness)
              (+ 2.0 (* 22.0 ?gambling-addiction))
-             (min (* (days-since-last-float {@self PLAY-GAME /succ /ever}) 0.04) 1.0))))
+             (min (* (days-since-last-float <{@self PLAY-GAME /succ /ever}>:@o) 0.04) 1.0))))
 
 (driver gamble-urge-driver
   (cooldown 10 d try-once)
@@ -17,7 +17,7 @@
               {@self industriousness ?industriousness}
               {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
     (role ?venue [k pub-building] (select (score (near @self ?venue)) (policy roulette unknown-last))
-      (when (and (>= (days-since-last {@self PLAY-GAME /succ /ever}) 10)
+      (when (and (>= (days-since-last <{@self PLAY-GAME /succ /ever}>:@o) 10)
                  (> ?gambling-addiction 0.0)))
       (declare-utility want (gamble-urge-value ?industriousness ?gambling-addiction))
       (effects (maintain-proposal {@self gamble ?venue})))))
@@ -29,6 +29,6 @@
               {@self industriousness ?industriousness}
               {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
     (role ?venue [k pub-building] (select (score (near @self ?venue)) (policy roulette unknown-last))
-      (when (>= (days-since-last {@self PLAY-GAME /succ /ever}) 10))
+      (when (>= (days-since-last <{@self PLAY-GAME /succ /ever}>:@o) 10))
       (declare-utility want (gamble-urge-value ?industriousness ?gambling-addiction))
       (effects (maintain-proposal {@self gamble ?venue})))))

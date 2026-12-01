@@ -6,17 +6,16 @@
 ; he himself lived.
 ; ----------------------------------------------------------------------------
 
-(include "../macros/physiology-macros.mc")
 
-(define-macro sobriety_lookback_days () 91)
+(define-const k-sobriety-lookback-days 91)
 ; The drinks a day at which sobriety reaches nothing.
-(define-macro heavy_drinks_per_day () 4.0)
+(define-const k-heavy-drinks-per-day 4.0)
 
 ; A drink seen taken without seeing what it was is not known to be alcoholic.
 (define-func alcoholic-drinks-within-lookback (?drinker)
   (bind 0.0 ?drinks)
   (for-each ?DRINK (every {?drinker DRINK ? /ever})
-    (if (and (< (elapsed /days ?DRINK) (sobriety_lookback_days))
+    (if (and (< (elapsed /days ?DRINK) k-sobriety-lookback-days)
              (not (unknown ?DRINK.target))
              (is-a ?DRINK.target [k alcoholic-drink]))
         (then (bind (+ ?drinks 1.0) ?drinks))))
@@ -25,14 +24,14 @@
 (define-func nights-slept-within-lookback ()
   (bind 0.0 ?nights)
   (for-each ?SLEEP (every {@self SLEEP /succ /ever})
-    (if (< (elapsed /days ?SLEEP) (sobriety_lookback_days))
+    (if (< (elapsed /days ?SLEEP) k-sobriety-lookback-days)
         (then (bind (+ ?nights 1.0) ?nights))))
   ?nights)
 
 (define-func drunken-staggers-within-lookback (?drinker)
   (bind 0.0 ?staggers)
   (for-each ?gait (every {?drinker gait [k drunken-stagger] /ever})
-    (if (< (elapsed /days ?gait) (sobriety_lookback_days))
+    (if (< (elapsed /days ?gait) k-sobriety-lookback-days)
         (then (bind (+ ?staggers 1.0) ?staggers))))
   ?staggers)
 
@@ -42,7 +41,7 @@
 (define-func what-sobriety (?drinker)
   (bind (max (alcoholic-drinks-within-lookback ?drinker)
              (* (drunken-staggers-within-lookback ?drinker)
-                (/ (staggering_intoxication) (intoxication-per-drink))))
+                (/ k-staggering-intoxication k-intoxication-per-drink)))
         ?drinks)
   (bind (/ ?drinks (max 1.0 (nights-slept-within-lookback))) ?rate)
-  (clamp (- 1.0 (/ ?rate (heavy_drinks_per_day))) 0.0 1.0))
+  (clamp (- 1.0 (/ ?rate k-heavy-drinks-per-day)) 0.0 1.0))

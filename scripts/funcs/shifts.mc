@@ -5,14 +5,6 @@
 ; A func, not a macro: its rows and bounds live in its own slots, not the caller's.
 ; ----------------------------------------------------------------------------
 
-(define-func draw-shift (?job-kind)
-  (flip (table-match occupation_shifts job ?job-kind) ?job-kind [k job]): ?key
-  (bind 0 ?top)
-  (for-each-row occupation_shifts [/job ?j] [/shift-id ?sid]
-    (if (and (= ?j ?key) (> ?sid ?top))
-        (then (bind ?sid ?top))))
-  (random-int 0 ?top))
-
 ; ----------------------------------------------------------------------------
 ; on-shift - the working hours ?hours are on, or about to be: the condition the work task
 ; and the recruit-staff round each run under, read by their (when ..) and inverted in their
@@ -20,7 +12,7 @@
 ; ----------------------------------------------------------------------------
 
 (define-func on-shift (?hours)
-  (due ?hours (work-lead-hours) 0))
+  (due ?hours k-work-lead-hours 0))
 
 ; current-shift - the one of ?job's working hours that is on, or about to be; @false when none
 ; is, so a (:) bind of it ends the rung.
@@ -32,7 +24,5 @@
         (then (bind ?cs-each ?cs-hours))))
   (flip (substantial ?cs-hours) ?cs-hours @false))
 
-; shift-end-hour - the hour the occurrence of ?hours now on, or next, ends at: the hour after
-; its last minute, the boundary a post-stay DWELL aims at.
-(define-func shift-end-hour (?hours)
-  (+ (hour (next-end ?hours (time seconds))) 1))
+; (on-shift ?hours): the hours before a shift starts a man sets out for work.
+(define-const k-work-lead-hours 2.0)

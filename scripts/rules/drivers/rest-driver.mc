@@ -13,12 +13,10 @@
 ;   - idle-go-home : the mild fallback - when nothing pulls you, drift home.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/intensity-macros.mc")
-(include "../../macros/physiology-macros.mc")
 
 (driver sleep-driver
   (belief {@self alertness [k tired|sleepy]} {@self pain ?pain}
-    (when (< ?pain (rousing_pain)))
+    (when (< ?pain k-rousing-pain))
     (role ?home {@self home ?home}
       (declare-utility (flip {@self alertness [k sleepy]} crisis need) default)
       (effects (maintain-proposal {@self go-to-bed ?home})))))

@@ -3,27 +3,6 @@
 ; (identity plan R17, R30): what it is is read here, and the aka thinks believe it.
 ; ----------------------------------------------------------------------------
 
-; (is-in-circle ?person ?reporter) - @self holds ?person in a bond to ?reporter, either way round.
-(define-func is-in-circle (?person ?reporter)
-  (or (substantial (any {?reporter (closeness-labels acquaintance) ?person}))
-      (substantial (any {?person (closeness-labels acquaintance) ?reporter}))))
-
-; (aka-excluded ?object ?man) - @self holds what excludes that ?object is ?man: a value both are held to have
-; refutes it; @self sees both at once; or one is held dead and @self sees the other.
-(define-func aka-excluded (?object ?man)
-  (or (identity-refuted ?object ?man)
-      (and (in-sight ?object) (in-sight ?man))
-      (and (substantial (any {?object condition [k dead]})) (in-sight ?man))
-      (and (substantial (any {?man condition [k dead]})) (in-sight ?object))))
-
-; (holds-excluded-aka ?object) - one of the men @self believes ?object may be is excluded.
-(define-func holds-excluded-aka (?object)
-  (bind @false ?excluded)
-  (for-each ?aka (every {?object aka ? /maybe})
-    (if (aka-excluded ?object ?aka.target)
-        (then (bind @true ?excluded) (break))))
-  ?excluded)
-
 ; WHAT @self WONDERS OF WHO A MAN IS (R14, R31). Of a man he knows only from lines (reported): his
 ; name when he has none, "what is his name?" - {?man name ?}; the rest of it when it is part of a name
 ; and a fuller one would tell apart the men it could be, "Tom who?" - {?man name >[n Tom]}; else who he
@@ -93,28 +72,6 @@
         (then (bind @true ?placed) (break))))
   (or ?placed (substantial (any {?man (closeness-labels acquaintance) ?}))))
 
-; (wonder-true-name ?man) - @self, knowing ?man by his face, holds his name only at maybe: another
-; man's face contests it (R12), and he wonders which name is his.
-(define-func wonder-true-name (?man)
-  (if (and (not (reported ?man)) (not (wondered-ever ?man)))
-      (then (begin-belief {@self wonder {?man name ?}}))))
-
-; (identity-settled ?wonder) - what ?wonder asked of who a man is needs no answer now: the man himself
-; asked after is known by more than lines - reconciled into one seen - or the name asked for is held.
-(define-func identity-settled (?wonder)
-  (bind ?wonder.target ?asked)
-  (if (is-object ?asked)
-      (then (not (reported ?asked)))
-      (else (substantial (any ?asked)))))
-
-; (end-settled-wonders) - every wonder @self holds of who a man is that needs no answer now ends. The
-; name that answers one may land on the reconciliation-absorbed side, and the wonder then asks of the
-; survivor.
-(define-func end-settled-wonders ()
-  (for-each ?wonder (every {@self wonder ?})
-    (if (and (is-object (whom-asked ?wonder.target)) (identity-settled ?wonder))
-        (then (end-belief ?wonder)))))
-
 ; (answer-identity ?SAY ?man ?talk) - the answer ?SAY to what @self asked of who ?man is, taken as
 ; what tells him apart or introduces him (adopt-identity; a statement of him was adopted on hearing):
 ; the question is answered, however that then settles him, unless the answer was "I don't know".
@@ -126,27 +83,3 @@
           (if (eq (whom-asked ?wonder.target) ?man)
               (then (end-belief ?wonder))))))
   ?out)
-
-; (reported-as ?object) - the one man @self knows that the man ?object's reporter named could be: the
-; only one of that name, or a fuller one, in the reporter's circle; of several there, the only one
-; standing in every bond ?object does. @nothing when that is not clear.
-(define-func reported-as (?object)
-  (bind (reporter ?object) ?reporter)
-  (bind @nothing ?found)
-  (bind 0 ?count)
-  (bind @nothing ?alike)
-  (bind 0 ?alike-count)
-  (if (is-object ?reporter)
-      (then
-        (for-each ?candidate (namesakes ?object)
-          (if (is-in-circle ?candidate ?reporter)
-              (then
-                (bind ?candidate ?found)
-                (bind (+ ?count 1) ?count)
-                (if (bonds-alike ?object ?candidate)
-                    (then
-                      (bind ?candidate ?alike)
-                      (bind (+ ?alike-count 1) ?alike-count))))))))
-  (cond (case (= ?count 1) ?found)
-        (case (= ?alike-count 1) ?alike)
-        (else @nothing)))

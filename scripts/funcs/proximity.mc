@@ -7,8 +7,3 @@
 (define-func stands (?proximity ?dest)
   (cond (case (eq ?proximity [k on-spot]) (overlaps ?dest @self))
         (else (spatial @self can-reach ?dest))))
-
-(define-func proximity-spot (?proximity ?dest)
-  (cond (case (eq ?proximity [k on-spot]) ?dest)
-        (case (is-a ?dest [k human]) (stand-spot-before ?dest))
-        (else (what-stand-spot-in-reach ?dest))))

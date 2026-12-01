@@ -6,8 +6,6 @@
 ; finds it so: he looks at it and the act fails.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/collection-macros.mc")
-(include "../../macros/physiology-macros.mc")
 
 (action {@self SERVE ?pile ?hand}:?SERVE
   (sided aux left-hand-motor right-hand-motor)
@@ -22,8 +20,10 @@
         (else
           (bind (attr ?pile dish) ?dish)
           (create-entity (flip (substantial ?dish) ?dish (attr ?pile content-kind)) (spatial ?hand bounds /env)): ?portion
-          (set-attr ?portion bites (serving_bites))
+          (set-attr ?portion bites k-serving-bites)
           (pile-add ?pile -1)
           (grip-into-hand ?portion ?hand)
           (observe ?pile)
           (set-outcome ?SERVE /succ)))))
+
+(define-const k-serving-bites 3)

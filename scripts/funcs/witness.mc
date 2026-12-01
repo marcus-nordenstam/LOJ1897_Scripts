@@ -25,7 +25,7 @@
 
 ; The act ?who did next, as the man holds it, after the one he was at during ?when - the latest begun
 ; there at the top of its chain: the earliest other act of his at the top of its chain begun once that
-; act ended (once it began, while it goes on) and within (k-next-act-seconds) of it, of ?label unless
+; act ended (once it began, while it goes on) and within k-next-act-seconds of it, of ?label unless
 ; ?label is @nothing. @unknown when he holds no act then, or none after it.
 (define-func next-act (?who ?when ?label)
   (bind (every <doing ?who ?when [/order latest] (where (and (is-act @o) (top-act @o)))>) ?then)
@@ -34,16 +34,16 @@
       (else
         (bind (head ?then) ?previous)
         (bind (flip (eq (end-time ?previous) @ongoing) (start-time ?previous) (end-time ?previous)) ?after)
-        (bind (every <doing ?who (interval ?after (+ ?after (seconds (k-next-act-seconds) s))) [/order earliest]
+        (bind (every <doing ?who (interval ?after (+ ?after (seconds k-next-act-seconds s))) [/order earliest]
                        (where (and (is-act @o) (top-act @o) (>= (start-time @o) ?after) (!= @o ?previous)
                                    (or (nothing ?label) (eq @o.label ?label))))>)
               ?next)
         (flip (= (count ?next) 0) @unknown (head ?next)))))
 
 ; TELLING - what he saw done, as a line of beats (W1 rulings 15-20), in the order they began, at
-; most (k-told-beats). A line that tells what was going on is said progressive ([/aspect
+; most k-told-beats. A line that tells what was going on is said progressive ([/aspect
 ; progressive]), one beat for each run of one act - the same actor doing the same thing to the same
-; kind of thing - and a run of (k-kept-times) or more said as what kept going on ([/aspect
+; kind of thing - and a run of k-kept-times or more said as what kept going on ([/aspect
 ; iterative]: "kept drinking claret"). A line that tells what happened is told blow by blow: one beat for each stretch
 ; of a run whose acts follow one another, its count said ([/times n]: "drank claret twice"), and a
 ; stretch of a run told before, something else between, said again ([/again]). Each beat is a line
@@ -179,7 +179,7 @@
 (define-func counted (?said ?act ?acts ?progressive)
   (bind ?said ?beat)
   (bind (cond (case ?progressive (run-count ?act ?acts)) (else (stretch-count ?act ?acts))) ?run)
-  (if (and ?progressive (>= ?run (k-kept-times))) (then (bind (set-msg-rider ?beat aspect iterative) ?beat)))
+  (if (and ?progressive (>= ?run k-kept-times)) (then (bind (set-msg-rider ?beat aspect iterative) ?beat)))
   (if (and (not ?progressive) (> ?run 1)) (then (bind (set-msg-rider ?beat times ?run) ?beat)))
   (if (and (not ?progressive) (not (run-first ?act ?acts))) (then (bind (set-msg-rider ?beat again @true) ?beat)))
   (bind (habit-times ?act) ?habit)
@@ -200,7 +200,7 @@
   (bind 0 ?beats)
   (bind 0 ?theirs)
   (bind @nothing ?last-clock)
-  (repeat (k-told-beats)
+  (repeat k-told-beats
     (bind @nothing ?next)
     (for-each ?act ?acts
       (if (and (beat-first ?act ?acts ?progressive)
@@ -269,7 +269,7 @@
 
 ; HABIT (W1 C3) - when nothing he holds of that time answers: the places ?who frequents in the
 ; parts of the day ?when reaches into, the habit tally's {?who frequent <building> <part of the
-; day>}, at most (k-told-habits). He does not know - or, placing himself somewhere else then, he
+; day>}, at most k-told-habits. He does not know - or, placing himself somewhere else then, he
 ; was not there - but she is in the Red Lion most evenings. @unknown when no habit answers either.
 (define-func or-habit (?who ?when)
   (bind (every {?who /pres frequent ? ?} (where (part-during @o.auxiliary ?when))) ?habits)
@@ -282,7 +282,7 @@
   (bind (formulaic /reply [] response habit ?opener) ?said)
   (bind 0 ?told)
   (for-each ?habit ?habits
-    (if (< ?told (k-told-habits))
+    (if (< ?told k-told-habits)
         (then (bind (add-func-arg ?said ?habit) ?said)
               (bind (+ ?told 1) ?told))))
   (flip (= ?told 0) @unknown ?said))
@@ -308,7 +308,7 @@
           (if (is-belief ?told)
               (then (bind ?told ?source) (break))))))
   (if (and (is-belief ?last) (matches ?last.target (formulaic ? response only-told ?..)))
-      (then (bind (told-line (nth (k-formulaic-payload-field) ?last.target)) ?source)))
+      (then (bind (told-line (nth k-formulaic-payload-field ?last.target)) ?source)))
   (cond (case (and (is-belief ?source) (eq ?source.subject ?asker)) (told-by-you ?source ?talk ?asked))
         (case (is-belief ?source) (formulaic [] response told-by ?asked ?source.subject))
         (case (is-belief ?last) (formulaic [] response saw-it ?asked))
@@ -333,3 +333,18 @@
     (if (matches ?sentence (msg ?..))
         (then (bind @true ?telling) (break))))
   ?telling)
+
+(define-const k-formulaic-payload-field 4)
+
+; The most beats a witness's telling holds: the runs of acts he names in one line.
+(define-const k-told-beats 4)
+
+; The most habits a witness gives in one line when nothing he saw answers.
+(define-const k-told-habits 2)
+
+; How long after an act a witness looks for what he did next: what he did after it is begun within it.
+(define-const k-next-act-seconds 43200.0)
+
+; How many acts of one run a witness tells as what kept going on, not what was going on: two
+; glasses are "she was drinking claret", three "she kept drinking claret".
+(define-const k-kept-times 3)

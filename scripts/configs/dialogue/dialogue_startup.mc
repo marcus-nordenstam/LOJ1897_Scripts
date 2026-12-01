@@ -1,24 +1,6 @@
 ; The bring-up of the dialogue test world (dialogue_world.mc).
 
-(define-func dialogue-room-in-a-home (?room-kind ?not-in)
-  (bind @nothing ?found)
-  (for-each ?b (env-entities [k residential-building])
-    (if (neq ?b ?not-in)
-        (then
-          (for-each ?unit (spatial ?b parts [k unit] /env)
-            (for-each ?room (spatial ?unit rooms /env)
-              (if (eq (kind ?room) ?room-kind)
-                  (then (bind ?room ?found) (break))))
-            (if (substantial ?found) (then (break))))))
-    (if (substantial ?found) (then (break))))
-  (check (substantial ?found))
-  ?found)
-
-(define-func dialogue-nationality (?h ?nat)
-  (enter-mind ?h)
-  (end-belief (any {@self nationality ?}))
-  (begin-belief {@self nationality ?nat})
-  (exit-mind))
+(include "../gauntlets/gauntlet-helpers.mc")
 
 (define-func dialogue-startup ()
   (seed_property)

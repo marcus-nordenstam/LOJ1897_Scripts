@@ -19,20 +19,19 @@
 ; / stolen / eaten down) is re-seeded. Replaces world-act/grocer_restock.mc.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/collection-macros.mc")
 
 ; The daily shelf cap - one town-day of provisions (a food prop is a
 ; person-day, so the shelf carries roughly the parish between restocks). The
 ; shelf is ONE food pile (Objects.mon `pile`): the count IS the stock, so a
 ; restock is a single top-up write, not ~200 entity spawns, and a co-present
 ; shopper sees one {pile count N} belief instead of 200 loaf beliefs.
-(define-macro grocer_shelf_stock () 200)
+(define-const k-grocer-shelf-stock 200)
 
 ; The weapons shelf cap. Any shop carries a small stock (a firearm + a knife) -
 ; the ONLY way a weapon reaches a home is BUYING or STEALING one off a shop
 ; shelf; nothing is pre-seeded into buildings. Firearms count by the FAMILY kind
 ; (any firearm), spawned as a canonical pistol; knives count/spawn as knife.
-(define-macro shop_weapon_stock () 3)
+(define-const k-shop-weapon-stock 3)
 
 ; The stocktake round itself: the goal, at the counter, is the leaf and promotes
 ; here. The begun-then-ended {@self STOCKTAKE} act-belief IS the round (30 min).
@@ -63,15 +62,15 @@
               (if (not ?food_pile)
                   (then (create-entity [k pile] ?room): ?food_pile
                         (set-attr ?food_pile content-kind [k food])))
-              (set-attr ?food_pile count (grocer_shelf_stock))))
+              (set-attr ?food_pile count k-grocer-shelf-stock)))
           ; Restock the weapons + household-chemicals shelf the same way (one room
           ; carries the stock). Poison counts by the toxin FAMILY, spawns the
           ; household staple (white-arsenic) - just another provision the shop carries.
           (for-each ?room ?rooms [/limit 1]
-            (repeat (- (shop_weapon_stock) (count (spatial ?room contents [k firearm] /env)))
+            (repeat (- k-shop-weapon-stock (count (spatial ?room contents [k firearm] /env)))
               (create-entity [k pistol] ?room): ?gun)
-            (repeat (- (shop_weapon_stock) (count (spatial ?room contents [k knife] /env)))
+            (repeat (- k-shop-weapon-stock (count (spatial ?room contents [k knife] /env)))
               (create-entity [k knife] ?room): ?blade)
-            (repeat (- (shop_weapon_stock) (count (spatial ?room contents [k toxin] /env)))
+            (repeat (- k-shop-weapon-stock (count (spatial ?room contents [k toxin] /env)))
               (create-entity [k white-arsenic] ?room): ?tox))))
     (set-outcome ?STOCKTAKE /succ)))

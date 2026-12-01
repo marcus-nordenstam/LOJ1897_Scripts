@@ -1,13 +1,12 @@
 ; The historical town's startup func: the founders, the property seed, the minds' creation
 ; pass, then the founder generation's pledged marriages and heads. Named by every configs/historical*.mc.
 
-(include "../macros/occasion-macros.mc")
 
 (define-func town-startup ()
   (make-human-founder)
   (seed_property)
   (initialize-minds)
-  (seed-founding-matches (founding-wedding-first-day) (founding-wedding-days))
+  (seed-founding-matches k-founding-wedding-first-day k-founding-wedding-days)
   (seat-founding-heads)
   (found-households)
   (join-parishes))
@@ -17,3 +16,14 @@
 (define-func town-real-startup ()
   (town-startup)
   (cast player (head (env-entities [k human]))))
+
+(define-const k-founding-wedding-days 5)      ; the window days the founding weddings are spread over
+
+; The founder population: what fraction of the town's residential buildings seat a
+; founder at populate, and the adult age band each is minted into.
+(define-const k-founder-density 0.2)
+
+(define-func make-human-founder ()
+  (for-each ?b (env-entities [k residential-building])
+    (for-each ?unit (spatial ?b parts [k unit] /env)
+      (if (chance k-founder-density) (make-founder-household ?unit (class-for-residence ?b))))))

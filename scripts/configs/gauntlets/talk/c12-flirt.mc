@@ -121,3 +121,11 @@
               (c12-takes-to-fancy ?far-lodgers-suitor ?far-lodgers-beloved))
           "c12: the far lodger saw him flirt and does not take him to fancy her")
   (exit-mind))
+
+; (answered-flirt ?other) - in a mind: ?other flirted with @self, and @self responded to it.
+(define-func answered-flirt (?other)
+  (bind @false ?answered)
+  (for-each ?line (every {?other SAY (formulaic ? compliment) @self /past})
+    (if (substantial (any {@self respond ?other ?line /succ}))
+        (then (bind @true ?answered) (break))))
+  ?answered)

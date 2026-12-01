@@ -6,7 +6,6 @@
 ; the closing expression.
 ; ----------------------------------------------------------------------------
 
-(include "../macros/tunables.mc")
 
 ; (pile-add ?pile ?count): the one write of a pile's count - ?count units onto it, or off it
 ; when negative. A pile never goes below empty.
@@ -14,20 +13,6 @@
   (+ (attr ?pile count) ?count): ?total
   (check (>= ?total 0))
   (set-attr ?pile count ?total))
-
-; (split-pile-into-hand ?from ?count ?hand): count ?count units off ?from, within @self's
-; reach, into a new pile of the same content gripped in ?hand, which must be empty. Returns the
-; new pile as @self knows it.
-(define-func split-pile-into-hand (?from ?count ?hand)
-  (check (spatial @self can-reach ?from /env))
-  (check (empty (spatial ?hand grip /env)))
-  (check (>= (attr ?from count) ?count))
-  (create-entity [k pile] (spatial @self space /env)): ?split
-  (set-attr ?split content-kind (attr ?from content-kind))
-  (set-attr ?split count 0)
-  (pile-add ?from (- 0 ?count))
-  (pile-add ?split ?count)
-  (grip-into-hand ?split ?hand))
 
 ; (coin-pile-in-hand ?who): a coin pile ?who BELIEVES he holds in a hand, or @nothing. His
 ; carrying-cash-pile is stowed about him, never in a hand.
@@ -40,18 +25,6 @@
         (then (bind ?cand ?in-hand)
               (break))))
   ?in-hand)
-
-; (held-ware ?who ?ware): a thing ?who BELIEVES it holds that is ?ware - an instance of
-; the kind, or a pile whose content is the kind - or @nothing. What he has stowed is held
-; too, so a ware is never matched by the pile kind alone.
-(define-func held-ware (?who ?ware)
-  (bind @nothing ?held)
-  (for-each ?cand (spatial ?who hold)
-    (if (or (is-a ?cand ?ware)
-            (and (is-a ?cand [k pile]) {?cand content-kind ?ware}))
-        (then (bind ?cand ?held)
-              (break))))
-  ?held)
 
 ; (held-pile-count ?who ?kind): the loaf-count ?who BELIEVES it carries in the ?kind
 ; pile (0 if none) - belief-honest (no /env), so it is legal in a (when). Reading
@@ -76,7 +49,7 @@
 ; (provision-basket ?kitchen): how much food a cook still buys for the larder at ?kitchen - its
 ; shortfall to the larder target, no more than he can carry, less what he already holds.
 (define-func provision-basket (?kitchen)
-  (- (min (carry_cap) (- (larder_target) (believed-pile-count ?kitchen [k food])))
+  (- (min k-carry-cap (- k-larder-target (believed-pile-count ?kitchen [k food])))
      (held-pile-count @self [k food])))
 
 ; (believed-home-food-count ?home): the loaf-count this mind believes is in its home
@@ -86,3 +59,14 @@
   (flip (spatial ?home room [k kitchen])
         (believed-pile-count (spatial ?home room [k kitchen]) [k food])
         0))
+
+; The kitchen-larder doctrine numbers, in PERSON-DAYS of food (1 prop = 1
+; person-day; only a home supper consumes, so a 4-head household eats 4 per
+; sim-day). Target 16 = ~4 sim-days; the low-water refill (a basket of 8) puts
+; the cook at the counter every OTHER sim-day - pure count-driven cadence.
+; larder_target MUST match weapon_seed.h k_home_starter_larder.
+(define-const k-larder-target 16)
+
+; One basket: what the cook carries home in one trip. MUST stay under the
+; hand's grip capacity (single-valued once bag-as-stack lands).
+(define-const k-carry-cap 8)

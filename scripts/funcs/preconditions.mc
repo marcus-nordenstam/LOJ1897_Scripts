@@ -53,3 +53,30 @@
 ; waits until his part has ended, by its closing (tasks/maintain-talk-presence-task.mc).
 (precondition out-of-talk ()
   (condition (poll (unsubstantial (what-talk @self)))))
+
+; @self stands in a building of kind ?kind, as he believes it.
+(define-func stands-in-building (?kind)
+  (tolerate (spatial @self building)): ?here
+  (and (substantial ?here) (is-a ?here ?kind)))
+
+; What the search was for, once @self knows where it stands: a building of the sought KIND
+; whose address he holds, or the house he has seen at the sought PLACE's premises. @nothing
+; while it is still out there.
+(define-func find-building-found (?sought)
+  (bind @nothing ?found)
+  (if (is-kind ?sought)
+    (then
+      (if (any {?sought address}): ?kind-address
+        (then (bind ?kind-address.subject ?found))))
+    (else
+      (if (any {?sought address}): ?address
+        (then (bind (seen-premises-at (address-premises ?address.target)) ?found)))))
+  ?found)
+
+; He knows ?thing - in ?place when one is given. An object must be seen there: one known only by
+; report is still nowhere he can walk to.
+(define-func find-thing-known (?thing ?place)
+  (flip (substantial ?place)
+        (and (flip (is-object ?thing) (perceived ?thing) @true)
+             (within-place ?thing ?place))
+        (placed ?thing)))

@@ -5,9 +5,8 @@
 ; where it was made.
 ; ----------------------------------------------------------------------------
 
-(include "../macros/tunables.mc")
 
-(define-bounds speech (radius (k-speech-earshot)))
+(define-bounds speech (radius k-speech-earshot))
 
 ; A voice raised to shout to someone further off: a hail, and the answers to one.
-(define-bounds shout (radius (k-shouting-distance)))
+(define-bounds shout (radius k-shouting-distance))

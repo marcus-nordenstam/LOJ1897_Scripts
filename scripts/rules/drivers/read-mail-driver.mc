@@ -14,7 +14,7 @@
       (try
         (role ?stk [k mail-stack] (within-place ?stk ?home) (select (policy first-match))
           (belief (spatial @self unit ?home)
-            (when (>= (days-since-last {@self read-mail ?home /succ}) 1))
+            (when (>= (days-since-last <{@self read-mail ?home /succ}>:@o) 1))
             (effects (maintain-proposal {@self read-mail ?home})))))
       (try
         (role -?mail-stack [k mail-stack] (within-place ?mail-stack ?home))

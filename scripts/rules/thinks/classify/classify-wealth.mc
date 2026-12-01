@@ -5,11 +5,10 @@
 ; classify-economic-situation bands it.
 ; ----------------------------------------------------------------------------
 
-(include "../../../macros/money-macros.mc")
 
 (think classify-wealth
   (belief {@self age ?age}
-    (when (>= ?age (wealth_age_min)))
+    (when (>= ?age k-wealth-age-min))
     (and
       (try
         (role ?home {@self home ?home}
@@ -24,3 +23,7 @@
       (try
         (belief -{@self home ?}
           (effects (begin-belief {@self wealth 0.0})))))))
+
+; The 0..1 wealth dimension: the estate a home stands for, normalised
+; off the 0..100 surface (classify-wealth).
+(define-const k-wealth-age-min 15)       ; the age a man's wealth is first reckoned

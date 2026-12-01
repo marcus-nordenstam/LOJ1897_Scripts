@@ -20,7 +20,7 @@
          0.02 0.98): ?p
   (rng-unit): ?u
   (if (>= ?u (+ ?p 0.30))
-      (then (bb-public-maintain @self whiffed @self (whiff_ttl_seconds))))
+      (then (bb-public-maintain @self whiffed @self k-whiff-ttl-seconds)))
   (cond
     (case (< ?u ?p) hit)
     (case (< ?u (+ ?p 0.30)) graze)
@@ -52,7 +52,6 @@
   (set-attr ?foe death-cause [k violence])
   (die ?foe))
 
-; ?man is beaten down as the deliberator knows him: senseless or dead.
-(define-func beaten-down (?man)
-  (or (substantial (any {?man awareness [k unconscious]}))
-      (substantial (any {?man condition [k dead]}))))
+; A whiffing attacker is easier to slip: a clean miss posts `whiffed` on the
+; attacker (publicly observable), read by the flee roll as a recent-clumsiness bonus.
+(define-const k-whiff-ttl-seconds 3600)

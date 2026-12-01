@@ -36,3 +36,33 @@
                          {@self OPEN ?passage /fail /caused_by ?cross}
                          {@self go-to|WALK ? /fail /caused_by ?cross})
            (effects (set-outcome ?cross /fail))))))
+
+; The free floor spot through ?passage from where @self stands, whether or not he knows the
+; space there: in a room the free spot nearest its middle, clear of the way for whoever comes
+; through after him; out of doors at least k_passage_clear_out_m out from the doorway, further out or
+; to either side when that is taken. A search: the rung that stands him there claims it.
+(define-func passage-spot-beyond (?passage)
+  (find-spot @self [/beyond ?passage] [/near ?passage] [/at_or_near @self]))
+
+; The free stance on @self's side of ?passage from which he can reach it, to work it. @fail
+; while every such stance is taken. A search: the rung that stands him there claims it.
+(define-func passage-stance (?passage)
+  (find-spot @self [/before ?passage] [/near ?passage] [/at_or_near @self]
+                       [/can_reach ?passage]))
+
+; There is a stance on @self's side of ?passage, though others may hold every one: the door can be
+; reached at all, crowd or no crowd.
+(define-func passage-stance-exists (?passage)
+  (is-spot (find-spot @self [/before ?passage] [/near ?passage] [/at_or_near @self]
+                      [/can_reach ?passage] /unclaimed)))
+
+; ?barrier bars the way as @self believes it: shut and unbroken. @nothing bars nothing.
+(define-func barred (?barrier)
+  (and (substantial ?barrier)
+       (substantial (any {?barrier opening-status [k shut]}))
+       (unsubstantial (any {?barrier integrity [k broken]}))))
+
+; ?barrier bars the way and @self believes it locked: opening it will not do.
+(define-func barred-locked (?barrier)
+  (and (barred ?barrier)
+       (substantial (any {?barrier lock-status [k locked]}))))

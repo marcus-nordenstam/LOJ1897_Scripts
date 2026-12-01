@@ -2,7 +2,7 @@
 ; outside it. Judged in the second the hail begins, as open-to-hail judged it: a talk that grows while the
 ; hail stands is not its fault.
 
-(define-macro k-crowded-talk () 4)
+(define-const k-crowded-talk 4)
 
 ; (parts-in ?talk) - how many hold their part in ?talk.
 (define-func parts-in (?talk)
@@ -17,7 +17,7 @@
     (when (and (substantial ?theirs)
                (not (in-talk @self ?theirs))
                (= (elapsed /seconds ?hail) 0)
-               (>= (parts-in ?theirs) (k-crowded-talk))))
+               (>= (parts-in ?theirs) k-crowded-talk)))
     (effects
       (bind (parts-in ?theirs) ?parts)
       (debug-print "talk-invariant I8 NO-HAIL-INTO-CROWD: @self hailed ?partner in ?theirs, ?parts holding their part in it")

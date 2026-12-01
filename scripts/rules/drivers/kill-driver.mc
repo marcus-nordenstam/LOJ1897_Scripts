@@ -6,20 +6,20 @@
 ; The killing act concluding ends the intent; the victim dying ends its intenders.
 ; ----------------------------------------------------------------------------
 
-(define-macro strangling_strength () 0.45)
-(define-macro assassin_fee_coins () 80)
+(define-const k-strangling-strength 0.45)
+(define-const k-assassin-fee-coins 80)
 
 (driver {@self intent {@self kill ?victim}}:?intent
   (preemptive-or
     (try
       (belief {@self strength ?strength}
-        (when (>= ?strength (strangling_strength)))
+        (when (>= ?strength k-strangling-strength))
         (effects (maintain-proposal {@self strangle ?victim}))))
     (try
       (when (not (empty (spatial @self hold [k firearm]))))
       (effects (maintain-proposal {@self shoot ?victim})))
     (try
-      (when (>= (carrying-cash-pile-count @self) (assassin_fee_coins)))
+      (when (>= (carrying-cash-pile-count @self) k-assassin-fee-coins))
       (effects (maintain-proposal {@self hire-assassin ?victim})))
     (try
       (when (empty (spatial @self hold [k firearm])))

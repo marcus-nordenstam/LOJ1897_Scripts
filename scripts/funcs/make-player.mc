@@ -31,7 +31,7 @@
       (seed-human-genetics ?p ?gender @nothing @nothing)
       (seed-handwriting ?p ?class @nothing)
       (seed-human-vitals ?p)
-      (+ (founder_age_min) (random-int 0 (- (founder_age_max) (founder_age_min)))): ?age
+      (+ k-founder-age-min (random-int 0 (- k-founder-age-max k-founder-age-min))): ?age
       (set-attr ?p birth-date
         (create-date (- (time year) ?age) (random-int 1 12) (random-int 1 28)))
       (set-attr ?p name (sample-name ?gender ?nat ?class))

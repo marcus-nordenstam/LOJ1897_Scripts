@@ -3,13 +3,13 @@
 ; the refusals too. Counted in each mind from his own acts: his hails of the other, and his answers to
 ; the other's hails of him.
 
-(define-macro k-ping-pong-count () 4)
+(define-const k-ping-pong-count 4)
 
 ; (begun-lately ?acts) - how many of the acts ?acts began within the last hour.
 (define-func begun-lately (?acts)
   (bind 0 ?lately)
   (for-each ?act ?acts
-    (if (<= (seconds-between (time seconds) (start-time ?act)) (k-talks-lately-seconds))
+    (if (<= (seconds-between (time seconds) (start-time ?act)) k-talks-lately-seconds)
         (then (bind (+ ?lately 1) ?lately))))
   ?lately)
 
@@ -21,7 +21,7 @@
 
 (audit audit-no-ping-pong
   (belief {@self hail ?partner}:?hail
-    (when (>= (hails-with-lately ?partner) (k-ping-pong-count)))
+    (when (>= (hails-with-lately ?partner) k-ping-pong-count))
     (effects
       (bind (hails-with-lately ?partner) ?hails)
       (debug-print "talk-invariant I7 NO-PING-PONG: @self hails ?partner, ?hails hails between them within the hour")

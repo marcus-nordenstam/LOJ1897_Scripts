@@ -38,3 +38,7 @@
       (when (and (unsubstantial (news-for ?friend))
                  (not (asked-news ?friend (what-talk @self)))))
       (effects (maintain-intent {@self intent {@self SAY (qs /utterable [] (news-for @self)) ?friend}})))))
+
+; (asked-news ?friend ?talk) - @self has asked ?friend in ?talk what is new.
+(define-func asked-news (?friend ?talk)
+  (is-belief (news-asked ?friend ?talk)))

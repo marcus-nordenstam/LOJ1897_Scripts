@@ -67,3 +67,19 @@
         (declare-utility want)
         (effects
           (maintain-intent {@self intent {@self kill ?victim}} /caused_by ?crave_bond))))))
+
+; Does the deliberator believe ?p keeps a THIRD-PARTY lover: more known lover
+; bonds than the benign ones (@self, and ?p's own spouse - stale courtship
+; gossip can name either) - the surplus IS an interloper.
+(define-func partner-keeps-interloper (?p)
+  (any {?p spouse ?spouse=@nothing})
+  (> (count (every {?p lover ?}))
+     (+ (count (every {?p lover @self}))
+        (flip (substantial ?spouse) (count (every {?p lover ?spouse})) 0))))
+
+; Does the deliberator believe his own spouse or lover keeps an interloper?
+(define-func knows-affair ()
+  (any {@self spouse ?spouse=@nothing})
+  (any {@self lover ?lover=@nothing})
+  (or (and (substantial ?spouse) (partner-keeps-interloper ?spouse))
+      (and (substantial ?lover) (partner-keeps-interloper ?lover))))
