@@ -13,30 +13,6 @@
         (then (bind ?ml-each ?ml-lead) (break))))
   ?ml-lead)
 
-; (meal-tail ?meal) - the hours after ?meal ends a member come late may still eat it.
-(define-func meal-tail (?meal)
-  (bind 0 ?mt-tail)
-  (for-each-row household_meals [/meal ?mt-kind] [/tail ?mt-each]
-    (if (is-a ?meal ?mt-kind)
-        (then (bind ?mt-each ?mt-tail) (break))))
-  ?mt-tail)
-
-; (meal-tabled ?meal) - the household keeps its table over ?meal.
-(define-func meal-tabled (?meal)
-  (bind @false ?mtb-tabled)
-  (for-each-row household_meals [/meal ?mtb-kind] [/table ?mtb-each]
-    (if (is-a ?meal ?mtb-kind)
-        (then (bind ?mtb-each ?mtb-tabled) (break))))
-  ?mtb-tabled)
-
-; (meal-due ?meal ?held-on) - ?meal, held on ?held-on, is to be eaten now.
-(define-func meal-due (?meal ?held-on)
-  (due ?held-on (meal-lead ?meal) (meal-tail ?meal)))
-
-; (table-due ?meal ?held-on) - the household keeps its table over ?meal, held on ?held-on, now.
-(define-func table-due (?meal ?held-on)
-  (and (due ?held-on (meal-lead ?meal) 0) (meal-tabled ?meal)))
-
 ; (meal-known ?meal ?home) - @self holds when ?meal, a kind of meal, is held at ?home.
 (define-func meal-known (?meal ?home)
   (bind (o /known ?meal {@o venue ?home}) ?mk-meal)
@@ -49,3 +25,24 @@
     (if (= ?meal ?mh-kind)
         (then (bind ?mh-each ?mh-hours) (break))))
   ?mh-hours)
+
+; (meal-utility-band) - a hungry man wants his meal as a need, a famished one as a crisis.
+(define-func /inline meal-utility-band ()
+  (flip (any {@self satiety [k famished]}) crisis need))
+
+(define-func eat-dining-out (?place)
+  (tolerate (or (is-a ?place [k pub-building]) (is-a ?place [k restaurant-building]))): ?dining-out
+  ?dining-out)
+
+(define-func eat-affordable (?meal ?place)
+  (any {@self carrying-cash-pile.count ?coins=0})
+  (or (not (eat-dining-out ?place)) (>= ?coins (price ?meal ?place))): ?affordable
+  ?affordable)
+
+; A food item @self carries stowed about him - his lunch - or @nothing.
+(define-func stowed-portion ()
+  (bind @nothing ?portion)
+  (for-each ?held (tolerate (spatial @self grip))
+    (if (and (is-a ?held [k food]) (not (is-a ?held [k pile])))
+        (then (bind ?held ?portion) (break))))
+  ?portion)

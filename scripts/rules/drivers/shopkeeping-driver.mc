@@ -13,7 +13,7 @@
       (role ?org {?job org ?org}
         (role ?wp {?org workplace ?wp}
           (when (and (is-a (what-building ?wp) [k shop])
-                     (>= (days-since-last {@self STOCKTAKE /succ /ever}) 1)))
+                     (>= (days-since-last <{@self STOCKTAKE /succ /ever}>:@o) 1)))
           (declare-utility duty)
           (effects (maintain-proposal {@self take-stock (what-building ?wp)})))))))
 
@@ -29,3 +29,7 @@
           (when (is-a (what-building ?wp) [k shop]))
           (declare-utility duty)
           (effects (maintain-proposal {@self open-till (what-building ?wp)})))))))
+
+; The building ?place is, or stands in: itself for a building, else the building that holds it.
+(define-func what-building (?place)
+  (flip (is-a ?place [k building]) ?place (spatial ?place building)))

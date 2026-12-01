@@ -62,10 +62,10 @@
   (record [k oyster] [k lower] -0.2))
 
 ; The chance a man is born with a fondness, and apart from it an aversion.
-(define-macro sensitivity-chance () 0.3)
+(define-const k-sensitivity-chance 0.3)
 
 ; The least warmth a particular is held at to be a favourite.
-(define-macro favourite-warmth-min () 0.2)
+(define-const k-favourite-warmth-min 0.2)
 
 ; What a man feels on meeting ?kind.
 (define-func particular-felt (?kind)
@@ -83,9 +83,9 @@
   ?felt)
 
 ; How long the feeling a sensitivity sets off is felt, in hours.
-(define-macro sensitivity-delight-hours () 6)
-(define-macro sensitivity-disgust-hours () 12)
-(define-macro sensitivity-anger-hours () 24)
+(define-const k-sensitivity-delight-hours 6)
+(define-const k-sensitivity-disgust-hours 12)
+(define-const k-sensitivity-anger-hours 24)
 
 ; The ?label (fondness or aversion) @self holds toward ?kind or a kind it is a kind of, or @nothing.
 (define-func sensitivity-to (?label ?kind)
@@ -101,17 +101,17 @@
   (feel-stance ?kind warmth (particular-felt ?kind) ?act)
   (bind (sensitivity-to fondness ?kind) ?fond)
   (if (substantial ?fond)
-      (then (mint-emotion-through [k joy] ?act (sensitivity-delight-hours) ?act ?fond)))
+      (then (mint-emotion-through [k joy] ?act k-sensitivity-delight-hours ?act ?fond)))
   (bind (sensitivity-to aversion ?kind) ?averse)
   (if (substantial ?averse)
-      (then (mint-emotion-through [k disgust] ?act (sensitivity-disgust-hours) ?act ?averse))))
+      (then (mint-emotion-through [k disgust] ?act k-sensitivity-disgust-hours ?act ?averse))))
 
 ; @self sees ?doer at ?act on a thing of ?kind: an aversion he holds toward it angers him at ?doer,
 ; caused by the act and by the aversion - his pet peeve.
 (define-func witness-aversion (?doer ?kind ?act)
   (bind (sensitivity-to aversion ?kind) ?averse)
   (if (substantial ?averse)
-      (then (mint-emotion-through [k anger] ?doer (sensitivity-anger-hours) ?act ?averse))))
+      (then (mint-emotion-through [k anger] ?doer k-sensitivity-anger-hours ?act ?averse))))
 
 ; One particular of any category, a category as likely as another.
 (define-func draw-particular ()
@@ -149,7 +149,7 @@
 ; THE VENUE'S KITCHEN: each pub's bar-room keeps a food pile of the day's dish and a till its diners
 ; pay into, in place of a landlord's service - filled with the town, and every night again. Its dishes
 ; are drawn from a stream of their own, so stocking the pubs changes no other draw in the town.
-(define-macro venue_servings () 20)
+(define-const k-venue-servings 20)
 
 (define-func /nightly restock-venues ()
   (rng-stream venues)
@@ -165,68 +165,22 @@
           (if (unsubstantial ?larder)
               (then (create-entity [k pile] ?bar): ?larder
                     (set-attr ?larder content-kind [k food])))
-          (set-attr ?larder count (venue_servings))
+          (set-attr ?larder count k-venue-servings)
           (set-attr ?larder dish (table-sample-weighted food_particulars particular draw))
           (if (unsubstantial ?till)
               (then (create-entity [k pile] ?bar): ?till
                     (set-attr ?till content-kind [k coin])
                     (set-attr ?till count 0)))))))
 
-; The drink a glass holds, as @self knows it: the fluid it grips, or @nothing.
-(define-func glass-drink (?glass)
-  (bind @nothing ?drink)
-  (for-each ?held (tolerate (spatial ?glass grip))
-    (if (is-a ?held [k fluid])
-        (then (bind ?held ?drink) (break))))
-  ?drink)
-
-; The man whose hand holds the glass that grips ?fluid, or @nothing.
-(define-func what-drinker (?fluid)
-  (bind (tolerate (spatial ?fluid gripped-by)) ?glass)
-  (flip (substantial ?glass) (tolerate (spatial ?glass held-by)) @nothing))
-
-; The glass ?hand grips, or @nothing.
-(define-func glass-in-hand (?hand)
-  (bind @nothing ?held)
-  (for-each ?thing (tolerate (spatial ?hand grip))
-    (if (is-a ?thing [k drinking-glass])
-        (then (bind ?thing ?held) (break))))
-  ?held)
-
-; The glass ?who holds, or @nothing.
-(define-func held-glass (?who)
-  (bind (glass-in-hand (spatial ?who right-hand)) ?held)
-  (flip (substantial ?held) ?held (glass-in-hand (spatial ?who left-hand))))
-
-; The drinks of a session, and the minutes since the last of them (a day when none yet).
-(define-func session-drink-count (?session)
-  (count (every {@self DRINK ? /succ /caused_by ?session})))
-
-(define-func minutes-since-session-drink (?session)
-  (bind 1440 ?since)
-  (for-each ?DRINK (every {@self DRINK ? /succ /caused_by ?session})
-    (bind (min ?since (elapsed /minutes ?DRINK)) ?since))
-  ?since)
-
 ; How strongly @self is drawn to ?drink-kind at the bar: his warmth toward it, and an alcoholic
 ; drink the more for a craving.
-(define-macro drink-appeal-floor () 0.1)
-(define-macro craving-drink-pull () 3.0)
+(define-const k-drink-appeal-floor 0.1)
 
-(define-func drink-appeal (?drink-kind)
-  (* (+ (drink-appeal-floor) (+ 1.0 (stance ?drink-kind warmth)))
-     (flip (and {@self craving [k alcohol]} (is-a ?drink-kind [k alcoholic-drink])) (craving-drink-pull) 1.0)))
+; An emotion over ?cause felt through the standing disposition ?through (a sensitivity), both its
+; causes: "why?" names the disposition as well as the occasion.
+(define-func mint-emotion-through (?kind ?focus ?hours ?cause ?through)
+  (mint-emotion-felt-through ?kind ?focus (feeling-salience ?kind ?hours @nothing) ?cause ?through))
 
-; Every study is shelved with a few books, drawn from the reading particulars.
-(define-macro study-books () 3)
-
-(define-func seed-study-books ()
-  (for-each ?study (env-entities [k study])
-    (repeat (study-books)
-      (bind (table-sample-weighted reading_particulars particular draw) ?genre)
-      (if (find-spot ?genre [/on_floor_of ?study]): ?spot
-          (then (create-entity ?genre ?spot))))))
-
-; How strongly @self is drawn to a book of ?genre on his shelf.
-(define-func book-appeal (?genre)
-  (+ (drink-appeal-floor) (+ 1.0 (stance ?genre warmth))))
+(define-func mint-emotion-felt-through (?kind ?focus ?salience ?cause ?through)
+  (if (>= ?salience 1.0)
+      (then (mint-feeling emotion ?kind ?focus ?salience k-max-emotion-salience @true ?cause ?through))))

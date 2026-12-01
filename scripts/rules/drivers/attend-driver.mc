@@ -28,7 +28,7 @@
     ; the warmth-scaled guest base.
     (declare-utility errand (cond
                       (case {@self physical-mobility [k bedridden]} 0)
-                      (case {@self intent {@self kill ?}} (max (attend-crasher-value)
+                      (case {@self intent {@self kill ?}} (max k-attend-crasher-value
                                                              (attend-guest-scaled ?occ)))
                       (else (attend-guest-scaled ?occ))))
     (effects (maintain-proposal {@self attend ?occ}))))
@@ -40,3 +40,13 @@
     (when (held-today ?held-on))
     (declare-utility obligation always-pick)
     (effects (maintain-proposal {@self attend ?occ}))))
+
+(define-const k-attend-crasher-value 500.0)    ; a kill-driven crasher's floor within the guest tier
+
+(define-const k-attend-guest-base 850.0)    ; the willing guest's value within the guest tier
+
+; A guest's base willingness scaled by warmth toward the host: hostile 0.6x .. warm 1.4x.
+(define-func attend-guest-scaled (?occ)
+  (any {?occ host ?host})
+  (* k-attend-guest-base
+     (+ 1.0 (* 0.2 (stance-band ?host warmth)))))

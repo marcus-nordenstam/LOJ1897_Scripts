@@ -62,7 +62,7 @@
           (seed-human-vitals ?h)
           (seed-npc-habits ?h)
           (set-attr ?h parentless 1)
-          (+ (founder_age_min) (random-int 0 (- (founder_age_max) (founder_age_min)))): ?age
+          (+ k-founder-age-min (random-int 0 (- k-founder-age-max k-founder-age-min))): ?age
           (set-attr ?h birth-date
             (create-date (- (time year) ?age) (random-int 1 12) (random-int 1 28)))
           (set-attr ?h name (sample-name ?gender ?nat ?class))
@@ -140,7 +140,20 @@
 ; buildings house nobody, so they are not walked at all. Called ONCE by town-startup.
 ; ----------------------------------------------------------------------------
 
-(define-func make-human-founder ()
-  (for-each ?b (env-entities [k residential-building])
-    (for-each ?unit (spatial ?b parts [k unit] /env)
-      (if (chance (founder_density)) (make-founder-household ?unit (class-for-residence ?b))))))
+; The lineage anchor each origin class seeds. class-situation is re-derived over a
+; life from breeding + prestige + wealth; breeding itself never moves.
+(define-const k-breeding-upper 0.85)
+
+(define-const k-breeding-middle 0.55)
+
+(define-const k-breeding-lower 0.25)
+
+; The permanent lineage anchor, seeded ONCE from the origin class. class-situation
+; is later re-derived from breeding + prestige + wealth, so breeding must not
+; itself read class-situation - seeding it from the raw origin class keeps that
+; derivation acyclic.
+(define-func breeding-for-class (?class)
+  (switch (kind ?class)
+    (on [k upper]  k-breeding-upper)
+    (on [k middle] k-breeding-middle)
+    (else k-breeding-lower)))

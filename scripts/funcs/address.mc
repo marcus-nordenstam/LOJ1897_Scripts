@@ -27,14 +27,6 @@
         (case (and (substantial (ranked-father ?person)) (substantial ?name)) (name-part /first ?name))
         (else @nothing)))
 
-; The bond that names ?y as ?x's kin, as @self holds them: father or mother when he holds ?y ?x's
-; parent, son or daughter when he holds ?x ?y's parent, else brother or sister.
-(define-func what-kin-bond (?x ?y)
-  (kin-label (cond (case (substantial (any {?x parent|mother|father ?y})) parent)
-                   (case (substantial (any {?y parent|mother|father ?x})) child)
-                   (else sibling))
-             ?y))
-
 ; ?person is a child, by his age.
 (define-func a-child (?person)
   (substantial (any {?person age-band infant|juvenile|adolescent})))

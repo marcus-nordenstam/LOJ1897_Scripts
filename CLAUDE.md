@@ -25,10 +25,11 @@ scripts/
                                mind already believes
                     reflexes/  the reflex rules
                     legacy/    dead .evt files, kept for reference only
-    funcs/          authored (define-func ..) bodies - content the engine calls by name
-                    (run_physiology at each act completion, adopt-heard-msg per utterance,
-                    the /nightly town post)
-    macros/         macro expansions shared by the rules
+    funcs/          shared and engine-called funcs: a (define-func ..) two or more files use,
+                    or one the engine calls (run_physiology at each act completion,
+                    adopt-heard-msg per utterance, the /nightly town post). A func or constant
+                    one file uses lives in that file, beside its rule
+    consts/         the shared named constants, (define-const k-<name> <value>), read as the bare word
     tables/         authored data the rules and the engine read by table lookup
     ontology/       the game's ontology (.mon, one s-expr tree language): things.mon the physical
                     tree with its pops, concepts.mon the abstract tree, the name pools, states.mon

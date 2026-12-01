@@ -17,7 +17,6 @@
 ;   otherwise                                   -> WALK to the spot he will stand on
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 ; A destination go-to cannot take: a room or an exterior space, which he goes INTO.
 (define-func go-into-space (?dest)
@@ -34,14 +33,6 @@
            (substantial (any {@self enter-room (tolerate (spatial ?dest space)) /succ /caused_by ?go-to})))
       (go-walked-blind ?dest ?go-to)))
 
-; A dest go-to can reach: a spot, a thing he has placed, one he believes in some space, or one
-; whose address he knows.
-(define-func go-reachable (?dest)
-  (cond (case (is-spot ?dest) @true)
-        (else (or (perceived ?dest)
-                  (substantial (tolerate (spatial ?dest space)))
-                  (substantial (any {?dest address}))))))
-
 ; Where the next WALK heads for a thing with no spot of its own: its box, seen or remembered.
 (define-func go-travel-spot (?dest)
   (tolerate (travel-spot (known-box ?dest))): ?spot
@@ -54,14 +45,6 @@
                                           (go-in-sight ?dest)
                                           (not (is-spot (proximity-spot ?proximity ?dest)))))
         (else @false)))
-
-; A spot is placed by its own coordinates; anything else only once @self sees it standing in the
-; space he stands in, since finding where to stand by it is looking over the floor around it - a man
-; seen through a doorway stands on a floor @self does not see.
-(define-func go-in-sight (?dest)
-  (flip (is-spot ?dest)
-        @true
-        (and (visible ?dest) (within-space @self (tolerate (spatial ?dest space))))))
 
 ; Where he heads for ?dest out of his sight, claiming nothing: the box he holds for a thing, else a
 ; point in the space it is in - a unit has no floor of its own to head for.
@@ -110,3 +93,25 @@
              (effects (set-outcome ?go-to /fail)))))
     (try (when (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot))
          (effects (maintain-proposal {@self WALK ?spot})))))
+
+(define-func proximity-spot (?proximity ?dest)
+  (cond (case (eq ?proximity [k on-spot]) ?dest)
+        (case (is-a ?dest [k human]) (stand-spot-before ?dest))
+        (else (what-stand-spot-in-reach ?dest))))
+
+; Where @self stands to face a man: the free floor before his front nearest him, else beside him
+; when his front is taken - within reach of him either way.
+(define-func stand-spot-before (?person)
+  (find-spot @self [/in_front_of ?person] [/near ?person] [/at_or_near @self]
+                       [/can_reach ?person]): ?front
+  (if (is-spot ?front) (then ?front) (else (what-stand-spot-in-reach ?person))))
+
+; The box @self heads for: the one he sees, else the one he remembers. A structure he never had
+; a box for is find-building's.
+(define-func known-box (?ent)
+  (tolerate (spatial ?ent bounds)): ?seen
+  (tolerate (spatial ?ent bounds /most-recent-memory)): ?remembered
+  (cond (case (substantial ?seen) ?seen)
+        (case (substantial ?remembered) ?remembered)
+        (else @nothing)): ?known
+  ?known)

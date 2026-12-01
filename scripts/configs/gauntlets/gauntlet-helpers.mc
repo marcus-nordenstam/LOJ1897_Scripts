@@ -1,0 +1,67 @@
+(define-func dialogue-room-in-a-home (?room-kind ?not-in)
+  (bind @nothing ?found)
+  (for-each ?b (env-entities [k residential-building])
+    (if (neq ?b ?not-in)
+        (then
+          (for-each ?unit (spatial ?b parts [k unit] /env)
+            (for-each ?room (spatial ?unit rooms /env)
+              (if (eq (kind ?room) ?room-kind)
+                  (then (bind ?room ?found) (break))))
+            (if (substantial ?found) (then (break))))))
+    (if (substantial ?found) (then (break))))
+  (check (substantial ?found))
+  ?found)
+
+(define-func dialogue-nationality (?h ?nat)
+  (enter-mind ?h)
+  (end-belief (any {@self nationality ?}))
+  (begin-belief {@self nationality ?nat})
+  (exit-mind))
+
+; ?mother has carried ?father's child a full year: the child is due.
+(define-func introductions-at-term (?mother ?father)
+  (set-attr ?mother pregnant-when (create-date (- (time year) 1) (time month) (time day)))
+  (set-attr ?mother pregnant-by ?father))
+
+; The n-th residential building in ?town that holds a unit, 0-based, as its unit: a chapel is a
+; residential building too, and has none.
+(define-func movement-nth-home (?town ?n)
+  (bind @nothing ?home)
+  (bind 0 ?seen)
+  (for-each ?house (env-entities [k residential-building])
+    (head (spatial ?house parts [k unit] /env)): ?unit
+    (if (and (substantial ?unit) (eq (spatial ?house space /env) ?town))
+        (then (if (= ?seen ?n) (then (bind ?unit ?home) (break)))
+              (bind (+ ?seen 1) ?seen))))
+  (check (substantial ?home))
+  ?home)
+
+; He has seen ?thing: it is in his mind as a thing of its kind, with its box.
+(define-func movement-teach (?man ?thing)
+  (enter-mind ?man)
+  (observe ?thing)
+  (exit-mind))
+
+; ?man holds an almanac in his right hand, and knows he does.
+(define-func movement-hand-book (?man)
+  (create-entity [k almanac] (find-spot [k almanac] [/at_or_near ?man])): ?book
+  (spatial-write ?book gripped-by (spatial ?man right-hand /env) /env)
+  (movement-teach ?man ?book))
+
+; The door of ?place that opens onto ?street: an exit may be a window.
+(define-func movement-street-door (?place ?street)
+  (bind @nothing ?front)
+  (for-each ?door (spatial ?place exits /env)
+    (if (and (is-a ?door [k door]) (substantial (spatial ?door beyond ?street /env)))
+        (then (bind ?door ?front) (break))))
+  (check (substantial ?front))
+  ?front)
+
+; ?man stands in ?street, as near ?place's front door as he can.
+(define-func movement-stand-before-door (?man ?place ?street)
+  (movement-street-door ?place ?street): ?door
+  (relocate ?man (find-spot ?man [/on_floor_of ?street] [/near ?door])))
+
+; What @self believes ?who holds in his right hand.
+(define-func movement-right-hand-holds (?who)
+  (head (spatial (spatial ?who right-hand) grip)))

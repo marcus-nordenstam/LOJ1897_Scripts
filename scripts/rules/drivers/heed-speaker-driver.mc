@@ -10,3 +10,8 @@
     (when (spoken-to))
     (declare-utility unbeatable)
     (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)}))))
+
+; (spoken-to) - another man holds the turn of the talk @self is in.
+(define-func spoken-to ()
+  (bind (what-talk @self) ?talk)
+  (and (substantial ?talk) (turn-held-by-another ?talk)))

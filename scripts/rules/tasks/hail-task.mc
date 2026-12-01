@@ -30,6 +30,13 @@
 ; it lets go of a new talk it made that nobody is on (let-go-talk).
 ; ----------------------------------------------------------------------------
 
+; (hail-taken-up ?partner ?hail) - @self's hail of ?partner is taken up: he holds his part in the talk
+; it was made in, and the hail is done.
+(define-func hail-taken-up (?partner ?hail)
+  (if (not (in-talk @self (hail-talk @self ?partner)))
+      (then (add-participant (hail-talk @self ?partner) ?hail)))
+  (set-outcome ?hail /succ))
+
 (task {@self hail ?partner}:?hail
   (belief-timeout 15 min)
   (construed-act social-act)
@@ -46,17 +53,14 @@
     (forget-turned-down ?partner))
   (cease
     (if (hail-accepted ?partner)
-        (then
-          (if (not (in-talk @self (hail-talk @self ?partner)))
-              (then (add-participant (hail-talk @self ?partner) ?hail)))
-          (set-outcome ?hail /succ)))
+        (then (hail-taken-up ?partner ?hail)))
     (if (hail-turned-down ?partner)
         (then (note-turned-down ?partner)))
     (clear-hail ?partner)
     (clear-hail-in (bb-read ?hail talk))
     (let-go-talk (bb-read ?hail talk)))
   (opening-transition
-    (give-up (k-hail-answer-minutes) min)
+    (give-up k-hail-answer-minutes min)
     (sequence
       (stage
         (effects
@@ -78,10 +82,35 @@
         (effects
           (if (hailed-by ?partner)
               (then (set-hail-state ?partner taken)))
-          (done-opening-transition ?hail)))))
+          (if (hail-accepted ?partner)
+              (then (hail-taken-up ?partner ?hail))
+              (else (done-opening-transition ?hail)))))))
   (try
     (lint-waive cacheable-read-in-when)
     (when (hail-accepted ?partner))
     (effects
       (add-participant (hail-talk @self ?partner) ?hail)
       (set-outcome ?hail /succ))))
+
+; (clear-hail-in ?talk) - @self's hail in ?talk is over: its record goes, whoever the man it is kept
+; under is to @self now - his body may have left the object @self hailed it as.
+(define-func clear-hail-in (?talk)
+  (if (substantial ?talk)
+      (then
+        (for-each ?hailed (bb-public-members ?talk bbk-hail)
+          (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed hailer) @self)
+              (then (bb-public-clear-rec ?talk bbk-hail ?hailed)))))))
+
+; (note-turned-down ?other) - @self remembers that ?other turned his hail down now.
+(define-func note-turned-down (?other)
+  (bb-write-rec @self bbk-turned-down ?other (/at (time seconds))))
+
+; (hail-accepted ?partner) - ?partner took up @self's hail of him - by answering it, or by hailing
+; @self himself - and holds his part in the talk it is made in.
+(define-func hail-accepted (?partner)
+  (and (hail-taken @self ?partner) (in-talk ?partner (hail-talk @self ?partner))))
+
+; (hail-stands-for ?partner) - @self's hail of ?partner may still be answered: taken up already, or
+; still answerable. A talk of his that grows crowded while the hail stands does not end it.
+(define-func hail-stands-for (?partner)
+  (or (hail-accepted ?partner) (hail-answerable ?partner)))

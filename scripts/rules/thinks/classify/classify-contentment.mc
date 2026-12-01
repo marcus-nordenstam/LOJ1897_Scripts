@@ -8,15 +8,15 @@
 ; adult-derive admission).
 ; ----------------------------------------------------------------------------
 
-(define-macro contentment-neutral ()          0.50)
-(define-macro contentment-affect-weight ()    0.26)   ; enthusiasm up, withdrawal (mirrored) down
-(define-macro contentment-wealth-div ()       3.0)    ; (wealth - 0.5) / this
-(define-macro contentment-belonging-div ()    5.0)    ; (belonging - 0.5) / this
-(define-macro contentment-lax-drink-penalty () -0.125) ; a lax sobriety band's depressor
-(define-macro contentment-craving-penalty () -0.12)   ; standing addiction depressor
-(define-macro contentment-jobless-penalty () -0.08)   ; no job
-(define-macro contentment-frayed-penalty () -0.06)
-(define-macro contentment-isolated-penalty () -0.08)
+(define-const k-contentment-neutral 0.50)
+(define-const k-contentment-affect-weight 0.26)   ; enthusiasm up, withdrawal (mirrored) down
+(define-const k-contentment-wealth-div 3.0)    ; (wealth - 0.5) / this
+(define-const k-contentment-belonging-div 5.0)    ; (belonging - 0.5) / this
+(define-const k-contentment-lax-drink-penalty -0.125) ; a lax sobriety band's depressor
+(define-const k-contentment-craving-penalty -0.12)   ; standing addiction depressor
+(define-const k-contentment-jobless-penalty -0.08)   ; no job
+(define-const k-contentment-frayed-penalty -0.06)
+(define-const k-contentment-isolated-penalty -0.08)
 
 (think classify-contentment
   ; Monthly cooldown: contentment folds the sobriety band and belonging alongside wealth and
@@ -33,16 +33,16 @@
     ; The baseline is summed in two halves - dispositional (personality + wealth) and
     ; circumstantial (belonging, drink, employment) - bound to intermediates so neither the
     ; per-func arg count nor the per-mint pattern count of the whole sum overflows the substrate.
-    (bind (+ (contentment-neutral)
-             (* (- ?enthusiasm 0.5) (contentment-affect-weight))
-             (* (- 0.5 ?withdrawal) (contentment-affect-weight))
-             (/ (- ?wealth 0.5) (contentment-wealth-div))) ?disposition)
-    (bind (+ (/ (- ?belonging 0.5) (contentment-belonging-div))
-             (flip (= ?sobriety [k lax]) (contentment-lax-drink-penalty) 0.0)
-             (* (prob {@self craving ?}) (contentment-craving-penalty))
-             (* (- 1.0 (prob {@self job ?})) (contentment-jobless-penalty))) ?circumstance)
-    (bind (+ (* (prob {@self ease [k frayed]}) (contentment-frayed-penalty))
-             (* (prob {@self company [k isolated]}) (contentment-isolated-penalty))) ?leisure)
+    (bind (+ k-contentment-neutral
+             (* (- ?enthusiasm 0.5) k-contentment-affect-weight)
+             (* (- 0.5 ?withdrawal) k-contentment-affect-weight)
+             (/ (- ?wealth 0.5) k-contentment-wealth-div)) ?disposition)
+    (bind (+ (/ (- ?belonging 0.5) k-contentment-belonging-div)
+             (flip (= ?sobriety [k lax]) k-contentment-lax-drink-penalty 0.0)
+             (* (prob {@self craving ?}) k-contentment-craving-penalty)
+             (* (- 1.0 (prob {@self job ?})) k-contentment-jobless-penalty)) ?circumstance)
+    (bind (+ (* (prob {@self ease [k frayed]}) k-contentment-frayed-penalty)
+             (* (prob {@self company [k isolated]}) k-contentment-isolated-penalty)) ?leisure)
 
     (effects
       (begin-belief {@self contentment (clamp (+ ?disposition ?circumstance ?leisure) 0.0 1.0)}))))

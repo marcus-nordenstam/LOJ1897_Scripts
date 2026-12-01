@@ -5,7 +5,6 @@
 ; and affair (drivers/).
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/affair-macros.mc")
 
 (task {@self take-lover ?lover}:?take-lover
   (belief-timeout 2 h)
@@ -24,5 +23,5 @@
       (stage
         (effects
           (begin-belief {@self lover ?lover})
-          (feel-stance ?lover attraction (lover-attraction-felt))
+          (feel-stance ?lover attraction k-lover-attraction-felt)
           (set-outcome ?take-lover /succ))))))

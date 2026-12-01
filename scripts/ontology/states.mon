@@ -71,7 +71,7 @@
 ; admires, respects, distrusts) are RETIRED - they are now the
 ; continuous stance scalars projecting to infinitive verb-states
 ; (like/admire/distrust/...) in the (stance) block above.
-; value: a held virtue - the identity / values appraisal input.
+; value: a held virtue - the role / values appraisal input.
 (.state value (.appraisal_input) (.tar ?) (.disclosure friend+) (.facets self-disclosable) (.tell-rank 26))
 ; justify: a held cognitive narrative that frames a past or
 ; planned act as acceptable.
@@ -96,10 +96,10 @@
 ; role is a held belief that biases categorize
 ; thresholds, deliberate affinities, and the
 ; justify-narrative pick. Non-@excl: an NPC may hold
-; multiple identities simultaneously; their composite is
+; multiple roles simultaneously; their composite is
 ; the "I am X first" weighting. Derived from substrate
-; state by the identity classifiers (kids -> parent,
-; job -> worker, ...); explicit identity-adoption events
+; state by the role classifiers (kids -> parent,
+; job -> worker, ...); explicit role-adoption events
 ; may extend the set.
 (.state role (.appraisal_input) (.tar [k role]))
 
@@ -315,7 +315,7 @@
 ; background-query path can answer "were you in the army?"
 ; with the rank. Drives the contract-killing pool (a
 ; discharged or serving soldier with the bad-seed or
-; desperation gate is for-hire) and the soldier identity.
+; desperation gate is for-hire) and the soldier role.
 (.state serve (.tar [k military-rank]) (.self-known))
 
 ; Non-kin social bonds (relocated from the concept tree - they are

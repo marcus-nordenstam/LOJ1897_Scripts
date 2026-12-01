@@ -18,7 +18,7 @@
 
 ; A betrayal, a repudiation or a desertion by one @self cares for: strong enough to move even a
 ; spouse's care (stiffness 0.2) by a third of the way to hate.
-(define-macro forsaken-care-felt () -5.0)
+(define-const k-forsaken-care-felt -5.0)
 
 ; -- wrong-act (umbrella: any wronging - accumulates with the specific rows) --
 (reflex {?actor wrong-act @self ?wrong-act}
@@ -158,7 +158,7 @@
     (mint-emotion [k anger] ?actor 24)
     (mint-emotion [k grief] ?actor 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
-    (feel-stance ?actor care (forsaken-care-felt) ?betray-act)
+    (feel-stance ?actor care k-forsaken-care-felt ?betray-act)
     (end-bond {@self friend ?actor})))
 
 ; The affair supplement: a betrayal whose construed act is a LOVER belief also
@@ -221,7 +221,7 @@
     (mint-emotion [k grief] ?actor 720)
     (mint-pressure [k status-loss] @nothing 4320)
     (mint-pressure [k attachment-loss] ?actor 1440)
-    (feel-stance ?actor care (forsaken-care-felt) ?repudiation-act)
+    (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)
     (end-bond {@self friend ?actor})))
 
 (reflex {?actor repudiation-act ?patient ?repudiation-act}
@@ -236,7 +236,7 @@
     (mint-pressure [k attachment-loss] ?actor 2160)
     (mint-pressure [k status-loss] @nothing 1440)
     (end-bond {@self friend ?actor})
-    (feel-stance ?actor care (forsaken-care-felt) ?abandonment-act)))
+    (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))
 
 (reflex {@self abandonment-act ?patient ?abandonment-act}
   (effects
@@ -293,3 +293,59 @@
 (reflex {?actor commitment-act @self ?commitment-act}
   (effects
     (mint-emotion [k gratitude] ?actor 168)))
+
+; An emotion over the act a reflex construes as ?category, which the trait_affect rows of that
+; category bend.
+(define-func mint-construed-emotion (?category ?kind ?focus ?hours)
+  (mint-emotion-felt ?kind ?focus (feeling-salience ?kind ?hours ?category) @nothing))
+
+(define-func mint-pressure (?kind ?focus ?hours)
+  (end-where ?orphan {@self pressure ? ?} (not (has-live-cause ?orphan)))
+  (bind (feeling-salience ?kind ?hours @nothing) ?salience)
+  (if (>= ?salience 1.0)
+      (then (mint-feeling pressure ?kind ?focus ?salience k-max-pressure-salience @false @nothing))))
+
+; How long a feeling about another's misfortune is felt per band of @self's stance toward him, and
+; the sympathy a stranger's misfortune earns when one @self cares for or looks up to tells it.
+(define-const k-misfortune-feeling-hours 24.0)
+
+(define-const k-told-misfortune-feeling-hours 12.0)
+
+; (feel-for-misfortune ?victim ?misfortune) - what @self feels about the misfortune ?misfortune (a
+; belief: an illness, a harm, a loss) befalling ?victim, however he came to know it: as he stands
+; toward ?victim, several feelings at once - sympathy for one he cares for, joy for one he wishes
+; ill, contempt for one he despises, relief for one he fears. A victim he has no stance toward
+; moves him only through the man who told him, when he cares for or looks up to him.
+(define-func feel-for-misfortune (?victim ?misfortune)
+  (bind (stance-band ?victim care) ?care)
+  (bind (stance-band ?victim esteem) ?esteem)
+  (bind (stance-band ?victim dread) ?dread)
+  (bind (and (< ?esteem 0.0) (<= ?care 0.0)) ?despised)
+  (bind (> ?dread 0.0) ?feared)
+  (cond
+    (case (> ?care 0.0) (mint-emotion [k sympathy] ?victim (* k-misfortune-feeling-hours ?care)))
+    (case (< ?care 0.0) (mint-emotion [k joy] ?victim (* k-misfortune-feeling-hours (- 0.0 ?care)))))
+  (if ?despised
+      (then (mint-emotion [k contempt] ?victim (* k-misfortune-feeling-hours (- 0.0 ?esteem)))))
+  (if ?feared
+      (then (mint-emotion [k relief] ?victim (* k-misfortune-feeling-hours ?dread))))
+  (if (not (or (neq ?care 0.0) ?despised ?feared))
+      (then
+        (bind (what-teller ?misfortune) ?teller)
+        (if (and (is-object ?teller)
+                 (or (> (stance-band ?teller care) 0.0) (> (stance-band ?teller esteem) 0.0)))
+            (then (mint-emotion [k sympathy] ?victim k-told-misfortune-feeling-hours))))))
+
+(define-func mobilisation-scale (?patient)
+  (bind (cond
+          (case {@self adore ?patient /ever} 1.0)
+          (case {@self like ?patient /ever} 0.70)
+          (case {@self dislike ?patient /ever} 0.12)
+          (case {@self detest ?patient /ever} 0.05)
+          (else 0.30)) ?warmth)
+  (bind (flip {@self (closeness-labels close_friend) ?patient /ever} 2.0 1.0) ?closeness)
+  (any {@self compassion ?compassion=0.5})
+  (bind (+ 0.35 (* (- 1.0 0.35) ?compassion)) ?justice)
+  (flip (is-object ?patient)
+        (clamp (* (* ?justice ?warmth) ?closeness) 0.0 1.25)
+        1.0))

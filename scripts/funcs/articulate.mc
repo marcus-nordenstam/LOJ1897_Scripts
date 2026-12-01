@@ -16,7 +16,3 @@
                 (swing ?leaf ?amount (attr ?leaf hinge-side) (attr ?leaf swing-angle))))
         (else (swing ?thing ?amount (attr ?thing hinge-side) (attr ?thing swing-angle))))
   (set-attr ?thing open-amount ?amount))
-
-; ?thing swings or slides: a movable barrier or a drawer.
-(define-func articulated (?thing)
-  (or (is-a ?thing [k door]) (is-a ?thing [k window]) (is-a ?thing [k drawer])))

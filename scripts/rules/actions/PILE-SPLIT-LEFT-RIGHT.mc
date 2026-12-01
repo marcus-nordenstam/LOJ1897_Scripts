@@ -17,3 +17,17 @@
   (effects
     (split-pile-into-hand ?from ?count (spatial @self right-hand /env))
     (set-outcome ?PILE-SPLIT-RIGHT /succ)))
+
+; (split-pile-into-hand ?from ?count ?hand): count ?count units off ?from, within @self's
+; reach, into a new pile of the same content gripped in ?hand, which must be empty. Returns the
+; new pile as @self knows it.
+(define-func split-pile-into-hand (?from ?count ?hand)
+  (check (spatial @self can-reach ?from /env))
+  (check (empty (spatial ?hand grip /env)))
+  (check (>= (attr ?from count) ?count))
+  (create-entity [k pile] (spatial @self space /env)): ?split
+  (set-attr ?split content-kind (attr ?from content-kind))
+  (set-attr ?split count 0)
+  (pile-add ?from (- 0 ?count))
+  (pile-add ?split ?count)
+  (grip-into-hand ?split ?hand))

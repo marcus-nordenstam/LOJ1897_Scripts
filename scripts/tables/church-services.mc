@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; church_services.mc - the hours of divine service every church keeps. A member knows them
-; (funcs/worship.mc learn-service-hours): one {<church> service-hours <weekly interval>} per row.
+; (rules/thinks/worship-think.mc learn-service-hours): one {<church> service-hours <weekly interval>} per row.
 ;
 ;   service       - the service's name.
 ;   service-hours - a weekly interval, from its first clock until its second, as long as a

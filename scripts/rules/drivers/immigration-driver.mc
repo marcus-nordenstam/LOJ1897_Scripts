@@ -29,8 +29,8 @@
 
 ; Per-official monthly admission rate at unit sparseness. Sized so a near-empty
 ; parish pulls hard and the rate tapers smoothly to zero as (population-pressure)
-; approaches (homeostat_immigration_pressure).
-(define-macro immigrant_admit_scale () 0.5)
+; approaches k-homeostat-immigration-pressure.
+(define-const k-immigrant-admit-scale 0.5)
 
 (driver admit-immigrant-driver
   (cooldown 1 m try-once)
@@ -56,11 +56,13 @@
           ;; (< ...) guard fires the (and ...) only below the threshold, so the (chance ...)
           ;; argument is strictly positive whenever it is rolled.
           (bind (population-pressure) ?pressure)
-          (when (and (< ?pressure (homeostat_immigration_pressure))
-                     (latch-eval (chance (* (immigrant_admit_scale)
-                                            (- (homeostat_immigration_pressure) ?pressure))))))
+          (when (and (< ?pressure k-homeostat-immigration-pressure)
+                     (latch-eval (chance (* k-immigrant-admit-scale
+                                            (- k-homeostat-immigration-pressure ?pressure))))))
 
           (declare-utility duty)
 
           (effects
             (maintain-proposal {@self ADMIT-IMMIGRANT ?office})))))))
+
+(define-const k-homeostat-immigration-pressure 0.90)

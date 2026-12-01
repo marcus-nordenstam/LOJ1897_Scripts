@@ -8,7 +8,6 @@
 ; method - blackmail when @self holds leverage, else threaten_violence.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (task {@self coerce ?victim}:?coerce
   (belief-timeout 30 min)
@@ -31,7 +30,7 @@
         (if (not (bb-any ?coerce told))
             (then (bb-write ?coerce told (time seconds))))
         (bind (bb-read ?coerce told) ?told)
-        (bind (+ ?told (seconds (threat_grace_days) d)) ?deadline)
+        (bind (+ ?told (seconds k-threat-grace-days d)) ?deadline)
         (maintain-intent
           {@self intent {@self SAY (msg /utterable []
                         {@self threaten ?victim
@@ -41,7 +40,7 @@
       (belief {@self SAY (msg ? {@self threaten ?victim ?}) ?victim /succ /caused_by ?coerce}
         (effects
           (bind (bb-read ?coerce told) ?told)
-          (bind (+ ?told (seconds (threat_grace_days) d)) ?deadline)
+          (bind (+ ?told (seconds k-threat-grace-days d)) ?deadline)
           (begin-belief {@self threaten ?victim
                           (consequence -{?victim pay @self /succ /during ?told ?deadline} {@self expose ?victim} ?deadline)})
           (if (any {?victim lover|HAVE-SEX-WITH|threaten|hire-assassin|kill ? /ever})
@@ -52,3 +51,6 @@
     (try
       (when (not (alive ?victim)))
       (effects (set-outcome ?coerce /fail)))))
+
+; k-threat-grace-days: the days a threat gives its victim before the coercer carries it out.
+(define-const k-threat-grace-days 7)

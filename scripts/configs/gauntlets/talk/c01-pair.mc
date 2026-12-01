@@ -85,3 +85,14 @@
   (enter-mind ?hailed-u)
   (expect (knows-supper-hour) "c01: the far wife does not know the supper hour")
   (exit-mind))
+
+; (talk-wed ?a ?b) - ?a and ?b are married, each in his own mind.
+(define-func talk-wed (?a ?b)
+  (enter-mind ?a)
+  (observe ?b): ?cw-b
+  (begin-belief {@self spouse ?cw-b})
+  (exit-mind)
+  (enter-mind ?b)
+  (observe ?a): ?cw-a
+  (begin-belief {@self spouse ?cw-a})
+  (exit-mind))

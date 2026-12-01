@@ -173,3 +173,7 @@
         (case (eq (attr ?thing lock-status) [k locked]) @false)
         (case (eq (attr ?thing opening-status) [k shut]) "OPEN")
         (else "CLOSE")))
+
+; ?thing swings or slides: a movable barrier or a drawer.
+(define-func articulated (?thing)
+  (or (is-a ?thing [k door]) (is-a ?thing [k window]) (is-a ?thing [k drawer])))

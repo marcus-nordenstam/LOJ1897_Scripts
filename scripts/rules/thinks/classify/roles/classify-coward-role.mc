@@ -1,0 +1,34 @@
+; ----------------------------------------------------------------------------
+; coward role (classifier). Toggles {@self role [k coward-role]} via
+; mint-band: a single band at 0.5 IS a toggle (>= 0.5 begins, < 0.5 ends), and the
+; held-scan matches only coward-role, so the other roles the role classifiers
+; mint (parent / worker / christian / gentleman / ...) are untouched.
+;
+; Fires on EITHER the timid-by-nature trait composite (low assertiveness AND high
+; withdrawal) OR the cautious-by-conscience composite (high inhibition AND not
+; exemplary) - the two routes to the same self-concept, deliberately permissive.
+; Booleans compose as products of 0-or-1 terms; OR = (clamp (+ ...) 0.0 1.0). Gated on
+; respectability_situation being derived (the !exemplary term is meaningful only
+; then, and it is the adult-derive admission gate). Norm thresholds are the
+; tunables below.
+; ----------------------------------------------------------------------------
+
+(define-const k-coward-assert-max 0.35)   ; timid: assertiveness below this ...
+(define-const k-coward-withdraw-min 0.65)   ; ... AND withdrawal above this
+(define-const k-coward-inhibition-min 0.70)   ; cautious: inhibition above this (0..1)
+
+(think classify-coward-role
+  (rng-stream behaviour)
+
+  (belief {@self assertiveness ?assertiveness}
+              {@self withdrawal ?withdrawal}
+              {@self inhibition ?inhibition}
+              {@self repute ?}
+
+    (effects
+      (mint-band {@self role}
+        (clamp (+ (* (< ?assertiveness k-coward-assert-max)
+                     (> ?withdrawal    k-coward-withdraw-min))
+                  (* (> ?inhibition k-coward-inhibition-min)
+                     (- 1.0 (prob {@self repute [k exemplary]})))) 0.0 1.0)
+        [k coward-role] 0.5))))

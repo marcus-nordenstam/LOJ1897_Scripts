@@ -9,7 +9,6 @@
 ; ?until never survives into the next block. Hour 24 is the coming midnight.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 ; STAYING PUT IS NOT IDLING. A dwell is proposed for a reason - manning a post between
 ; duties, waiting out an occasion - so it stays in its proposer's band and competes there
@@ -17,5 +16,8 @@
 (action {@self DWELL ?place ?until}:?DWELL
   (belief-timeout 1 h)
   (motor legs-motor)
-  (duration (seconds (minutes-until-hour (modulo ?until (clock_hours))) min))
+  (duration (seconds (minutes-until-hour (modulo ?until k-clock-hours)) min))
   (cap-outcome succ))
+
+; The clock hours of a day: (time hour) runs from 0 to one less.
+(define-const k-clock-hours 24)

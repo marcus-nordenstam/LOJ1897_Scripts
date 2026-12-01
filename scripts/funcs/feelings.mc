@@ -88,8 +88,8 @@
 (define-func feeling-salience (?kind ?hours ?category)
   (any {@self agitation ?agitation=0.0})
   (bind (trait-bent ?kind ?category (+ /float ?hours 0.0)) ?felt)
-  (bind (+ 1.0 (* (clamp ?agitation 0.0 1.0) (mood-salience-gain))) ?mood)
-  (floor (+ (clamp (* ?felt ?mood) 0.0 (max (max-emotion-salience) (max-pressure-salience))) 0.5)))
+  (bind (+ 1.0 (* (clamp ?agitation 0.0 1.0) k-mood-salience-gain)) ?mood)
+  (floor (+ (clamp (* ?felt ?mood) 0.0 (max k-max-emotion-salience k-max-pressure-salience)) 0.5)))
 
 ; ?felt bent by every trait_affect row for ?kind and ?category, by the trait @self holds.
 (define-func trait-bent (?kind ?category ?felt)
@@ -114,62 +114,18 @@
 (define-func mint-emotion (?kind ?focus ?hours)
   (mint-emotion-caused ?kind ?focus ?hours @nothing))
 
-; An emotion over ?cause felt through the standing disposition ?through (a sensitivity), both its
-; causes: "why?" names the disposition as well as the occasion.
-(define-func mint-emotion-through (?kind ?focus ?hours ?cause ?through)
-  (mint-emotion-felt-through ?kind ?focus (feeling-salience ?kind ?hours @nothing) ?cause ?through))
-
-(define-func mint-emotion-felt-through (?kind ?focus ?salience ?cause ?through)
-  (if (>= ?salience 1.0)
-      (then (mint-feeling emotion ?kind ?focus ?salience (max-emotion-salience) @true ?cause ?through))))
-
-; An emotion over the act a reflex construes as ?category, which the trait_affect rows of that
-; category bend.
-(define-func mint-construed-emotion (?category ?kind ?focus ?hours)
-  (mint-emotion-felt ?kind ?focus (feeling-salience ?kind ?hours ?category) @nothing))
-
 (define-func mint-emotion-felt (?kind ?focus ?salience ?cause)
   (if (>= ?salience 1.0)
-      (then (mint-feeling emotion ?kind ?focus ?salience (max-emotion-salience) @true ?cause))))
+      (then (mint-feeling emotion ?kind ?focus ?salience k-max-emotion-salience @true ?cause))))
 
 ; A pressure over ?cause, a belief that stands while it is felt.
 (define-func mint-pressure-caused (?kind ?focus ?hours ?cause)
   (bind (feeling-salience ?kind ?hours @nothing) ?salience)
   (if (>= ?salience 1.0)
-      (then (mint-feeling pressure ?kind ?focus ?salience (max-pressure-salience) @false ?cause))))
+      (then (mint-feeling pressure ?kind ?focus ?salience k-max-pressure-salience @false ?cause))))
 
-(define-func mint-pressure (?kind ?focus ?hours)
-  (end-where ?orphan {@self pressure ? ?} (not (has-live-cause ?orphan)))
-  (bind (feeling-salience ?kind ?hours @nothing) ?salience)
-  (if (>= ?salience 1.0)
-      (then (mint-feeling pressure ?kind ?focus ?salience (max-pressure-salience) @false @nothing))))
+(define-const k-max-emotion-salience 336.0)
 
-; How long a feeling about another's misfortune is felt per band of @self's stance toward him, and
-; the sympathy a stranger's misfortune earns when one @self cares for or looks up to tells it.
-(define-macro misfortune-feeling-hours () 24.0)
-(define-macro told-misfortune-feeling-hours () 12.0)
+(define-const k-max-pressure-salience 8760.0)
 
-; (feel-for-misfortune ?victim ?misfortune) - what @self feels about the misfortune ?misfortune (a
-; belief: an illness, a harm, a loss) befalling ?victim, however he came to know it: as he stands
-; toward ?victim, several feelings at once - sympathy for one he cares for, joy for one he wishes
-; ill, contempt for one he despises, relief for one he fears. A victim he has no stance toward
-; moves him only through the man who told him, when he cares for or looks up to him.
-(define-func feel-for-misfortune (?victim ?misfortune)
-  (bind (stance-band ?victim care) ?care)
-  (bind (stance-band ?victim esteem) ?esteem)
-  (bind (stance-band ?victim dread) ?dread)
-  (bind (and (< ?esteem 0.0) (<= ?care 0.0)) ?despised)
-  (bind (> ?dread 0.0) ?feared)
-  (cond
-    (case (> ?care 0.0) (mint-emotion [k sympathy] ?victim (* (misfortune-feeling-hours) ?care)))
-    (case (< ?care 0.0) (mint-emotion [k joy] ?victim (* (misfortune-feeling-hours) (- 0.0 ?care)))))
-  (if ?despised
-      (then (mint-emotion [k contempt] ?victim (* (misfortune-feeling-hours) (- 0.0 ?esteem)))))
-  (if ?feared
-      (then (mint-emotion [k relief] ?victim (* (misfortune-feeling-hours) ?dread))))
-  (if (not (or (neq ?care 0.0) ?despised ?feared))
-      (then
-        (bind (what-teller ?misfortune) ?teller)
-        (if (and (is-object ?teller)
-                 (or (> (stance-band ?teller care) 0.0) (> (stance-band ?teller esteem) 0.0)))
-            (then (mint-emotion [k sympathy] ?victim (told-misfortune-feeling-hours)))))))
+(define-const k-mood-salience-gain 0.5)

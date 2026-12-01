@@ -39,23 +39,22 @@ the first-order traits and the derived states beneath it, so a rule reads the va
 off its own role like any other belief. Moods settle nightly, so the dims that fold
 a mood recompute daily; the rest fold slow inputs and recompute monthly.
 
-## identities/
+## roles/
 
-Role identities. Each toggles ONE `{@self role [k role <X>]}` via mint-band at
+Roles. Each toggles ONE `{@self role [k role <X>]}` via mint-band at
 0.5 - a single band IS a toggle (>= 0.5 begins, < 0.5 ends) and the held-scan
-matches only the declared kind, so the identities never disturb one another
-(role is NON-@excl: an NPC holds several at once). Ported from the C++
-classify_identities fold.
+matches only the declared kind, so the roles never disturb one another
+(role is NON-@excl: an NPC holds several at once).
 
 All but coward gate on `{@self class-situation ?}` - present on every NPC, so each
-identity re-evaluates every pass and can flip OFF when its condition lapses.
+role re-evaluates every pass and can flip OFF when its condition lapses.
 
 - gentleman / lady: the gendered standing of a middle-or-upper class NPC. An NPC
   with no gender attr reads as neither.
-- machiavellian / sadist: the two Dark Tetrad identities - the homonymous trait
+- machiavellian / sadist: the two Dark Tetrad roles - the homonymous trait
   attr against a floor. 0.65 sits near the top third of the population (gaussian
   mean 0.5, sigma 0.15).
-- christian / merchant / steward: the identity a membership or a post confers. A
+- christian / merchant / steward: the role a membership or a post confers. A
   kind target matches the OBJECT's kind up the is-a chain, so these read the org /
   job object directly - no walk, no isa hop. `church` is declared twice (the
   building and the org), so the org path is spelled out.

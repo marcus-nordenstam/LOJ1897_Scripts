@@ -15,3 +15,18 @@
     (when (and (is-belief ?line) (in-talk @self ?talk)))
     (declare-utility obligation)
     (effects (maintain-proposal {@self respond ?speaker ?line}))))
+
+; (owed-line ?talk) - the oldest line in ?talk's log said to @self by a man still on its board that
+; he owes a reply and that waits on nothing, or @nothing: the line he replies to next.
+(define-func owed-line (?talk)
+  (bind @nothing ?next)
+  (for-each ?line (bb-public-read-keys ?talk bbk-line (/reply owed))
+    (if (and (eq ?line.auxiliary @self)
+             (in-talk ?line.subject ?talk)
+             (unsubstantial (bb-public-read-rec ?talk bbk-line ?line waits-on)))
+        (then (bind ?line ?next) (break))))
+  ?next)
+
+; (line-speaker ?line) - the man who said the line ?line, or @nothing when ?line is none.
+(define-func line-speaker (?line)
+  (flip (is-belief ?line) ?line.subject @nothing))
