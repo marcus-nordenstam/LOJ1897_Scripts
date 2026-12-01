@@ -585,14 +585,6 @@
 (define-func talk-participants (?talk)
   (bb-public-members ?talk bbk-roster))
 
-; (obliged-in-talk ?talk) - a participant of ?talk besides @self is one whose hail obliges him.
-(define-func obliged-in-talk (?talk)
-  (bind @false ?obliged)
-  (for-each ?participant (talk-participants ?talk)
-    (if (and (neq ?participant @self) (obligation-hail ?participant))
-        (then (bind @true ?obliged) (break))))
-  ?obliged)
-
 ; (out-of-shouting-distance ?talk) - nobody else on ?talk's board would hear @self shout: he has walked
 ; away from it.
 (define-func out-of-shouting-distance (?talk)

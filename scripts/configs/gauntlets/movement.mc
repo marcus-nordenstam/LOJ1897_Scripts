@@ -111,10 +111,6 @@
   (movement-street-door ?place ?street): ?door
   (relocate ?man (find-spot ?man [/on_floor_of (spatial ?door beyond ?street /env)] [/near ?door])))
 
-; The man @self knows by ?name.
-(define-func movement-known-as (?name)
-  (any {? name ?name}).subject)
-
 ; What @self believes ?who holds in his right hand.
 (define-func movement-right-hand-holds (?who)
   (head (spatial (spatial ?who right-hand) grip)))
