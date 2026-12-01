@@ -960,6 +960,33 @@ $form(FORM)
 :: parse-only
 .
 
+; WHEREABOUTS - where a man was, the act he was at there untold: {him @unknown @unknown /at the Red Lion}.
+; Seen there is there.
+" $who(NP) $verb(VERB|be) $where(AT_PLACE) $when(WHEN) "
+{$who(NP) /riders $verb(VERB|be) @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)}
+.
+" $who(NP) $verb(VERB|be) $where(AT_PLACE) "
+{$who(NP) /riders $verb(VERB|be) @unknown @unknown /at $where(AT_PLACE)}
+.
+" $who(NP) $verb(VERB|be) not $where(AT_PLACE) $when(WHEN) "
+{$who(NP) /riders $verb(VERB|be) /not @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)}
+.
+" $who(NP) $verb(VERB|be) not $where(AT_PLACE) "
+{$who(NP) /riders $verb(VERB|be) /not @unknown @unknown /at $where(AT_PLACE)}
+.
+" $who(NP) $verb(VERB|be) seen $where(AT_PLACE) $when(WHEN) "
+{$who(NP) /riders $verb(VERB|be) @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)}
+.
+" $who(NP) $verb(VERB|be) seen $where(AT_PLACE) "
+{$who(NP) /riders $verb(VERB|be) @unknown @unknown /at $where(AT_PLACE)}
+.
+" someone $verb(VERB|see) $who(NP) $where(AT_PLACE) $when(WHEN) "
+{$who(NP) /riders $verb(VERB|see) @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)}
+.
+" someone $verb(VERB|see) $who(NP) $where(AT_PLACE) "
+{$who(NP) /riders $verb(VERB|see) @unknown @unknown /at $where(AT_PLACE)}
+.
+
 ; ACTS SEEN - what a man saw another do, said as the line asks: "she was drinking claret" in a
 ; line that tells what was going on, "she drank claret" in one that tells what happened. What he
 ; did not see of it is not said: "she was drinking". Where it was is said unless the talk is about

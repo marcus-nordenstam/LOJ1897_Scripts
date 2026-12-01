@@ -76,6 +76,9 @@ verb attend   /past = attended
 verb go       /pres = goes
 verb go       /past = went
 
+verb see      /pres = sees
+verb see      /past = saw
+
 verb fence    /pres = fences
 verb fence    /past = fenced
 
