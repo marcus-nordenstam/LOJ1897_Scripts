@@ -1,6 +1,11 @@
 
 :INDEF_KIND
 
+; A meal is said without an article: "had supper", "after lunch".
+"$kind(KIND|/isa|meal)"
+$kind(KIND|/isa|meal)
+.
+
 "a $kind(KIND)"
 $kind(KIND)
 .

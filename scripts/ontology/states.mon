@@ -568,7 +568,7 @@
 (.state health-situation (.tar @excl) (.disclosure acquaintance+) (.talkable))
 (.state help-act (.tar [k help-act] @object))
 (.state hiding-spot (.tar [k interior-space] @object))
-(.state home (.tar [k building|unit] @object @excl) (.disclosure acquaintance+) (.talkable) (.facets news-worthy self-disclosable) (.tell-rank 19))
+(.state home (.tar [k building|unit] @object @excl) (.identifies) (.disclosure acquaintance+) (.talkable) (.facets news-worthy self-disclosable) (.tell-rank 19))
 (.state honour-act (.tar [k honour-act] @object))
 (.state job (.disclosure stranger+) (.talkable) (.self-known) (.motivation) (.describe-in occupation) (.facets news-worthy self-disclosable) (.tell-rank 16))
 (.state level (.tar @excl))
@@ -662,7 +662,7 @@
 ; confidant <person> - a close friend of @self's who is neither kin nor his spouse: the one he tells
 ; what he keeps from them (thinks/classify/classify-confidant.mc).
 (.state confidant (.tar [k human] @object) (.disclosure close_friend+) (.closeness confidant) (.describe-in bonds))
-(.state workplace (.tar [k building|space] @object @excl))
+(.state workplace (.tar [k building|space] @object @excl) (.identifies))
 (.state wrong-act (.tar [k wrong-act] @object))
 
 ; A job's working hours, a weekly interval: one relation per distinct interval.

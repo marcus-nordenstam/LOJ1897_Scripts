@@ -85,9 +85,9 @@
         (belief -{@self SAY (msg ? {[k breakfast] held-on ?} {[k lunch] held-on ?} {[k supper] held-on ?}) ? /succ /caused_by ?eat}
           (when (and (= ?place ?home) (at-meal-place ?place) (latch-eval (chance 0.25))))
           (effects
-            (any <meal-at [k breakfast] ?home>): ?breakfast
-            (any <meal-at [k lunch] ?home>): ?lunch
-            (any <meal-at [k supper] ?home>): ?supper
+            (any <occasion-at [k breakfast] ?home>): ?breakfast
+            (any <occasion-at [k lunch] ?home>): ?lunch
+            (any <occasion-at [k supper] ?home>): ?supper
             (any <when ?breakfast>): ?breakfast-held
             (any <when ?lunch>): ?lunch-held
             (any <when ?supper>): ?supper-held
