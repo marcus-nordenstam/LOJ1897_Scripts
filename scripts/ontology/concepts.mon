@@ -11,6 +11,20 @@
   (phrase
     (.. yes no))
 
+  ; The bond ladder: how close two people are, shallowest first, no bond at all the first rung. Each
+  ; bond label names the rung holding it makes the pair with (closeness ..) (states.mon), the deepest
+  ; bond held deciding.
+  (closeness
+    (.. stranger-closeness acquaintance-closeness friend-closeness close-friend-closeness intimate-closeness))
+
+  ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label does"): a
+  ; label, or the kind of its value, falls under each it does with (under ..), and a label with none is a
+  ; public fact. boast earns the teller the listener's good opinion, share brings them closer, risky could
+  ; get back or be used against him, trouble may bring help, indecorous is improper before the other sex,
+  ; another class or company. Whom a fact is kept from is the label's (conceal-from ..).
+  (telling
+    (.. boast-telling share-telling risky-telling trouble-telling indecorous-telling))
+
   ; Sidedness. Used by sided actions (REACH_FOR, GRASP, ARM_DRINK, ...) to
   ; designate which arm/hand engages. The (side ?x) rule-function evaluates
   ; to one of these by reading /side off the symbol's kind.
@@ -327,12 +341,12 @@
   ; How close a listener must be to hear of a pressure: a grievance or lament is for friends; a
   ; confession (moral-violation) or the fear of one coming out (exposure-risk) only for the
   ; intimate; a rivalry grudge is aired freely.
-  (pressure (.disclosure friend+)
+  (pressure (.under trouble-telling risky-telling)
     (.. status-loss attachment-loss autonomy-loss resource-scarcity humiliation injustice
               existential-threat obligation-strain)
-    (exposure-risk (.disclosure confidant+))
-    (moral-violation (.disclosure confidant+))
-    (rivalry-pressure (.disclosure acquaintance+)))
+    (exposure-risk)
+    (moral-violation)
+    (rivalry-pressure))
 
   ; Justifying narratives - the cognitive frames an NPC holds to make a
   ; past or planned harmful act acceptable to themselves (plan section
@@ -1048,7 +1062,7 @@
   (.. price item view)
 
   ; The kinship groups, one per narrowness a rule reads a man's relations at: each bond label names
-  ; the groups it is in with (in-group ..) (states.mon), and (group-labels [k <group>]..) reads them.
+  ; the groups it is in with (under ..) (states.mon), and (labels-under [k <group>]..) reads them.
   ; birth-family-group his parents and siblings, the step-relations with them; kin-group his blood
   ; relations, his children with them, never his spouse; immediate-family-group his spouse and
   ; children; in-laws-group. Each is named -group apart from the family object (family, birth-family).

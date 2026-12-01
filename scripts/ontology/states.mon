@@ -45,7 +45,7 @@
 ; {?c threaten ?v (consequence <condition> <outcome> <deadline>)}: if the condition still holds
 ; at the deadline (-{?v pay ?c /succ /during <told> <deadline>}), the outcome follows ({?c expose
 ; ?v}). The coercer holds it as his commitment, the victim as his dread.
-(.state threaten (.tar [k human] @object) (.aux ?) (.facets blackmailable) (.motivation) (.disclosure intimate+) (.talkable))
+(.state threaten (.tar [k human] @object) (.aux ?) (.facets blackmailable) (.motivation) (.talkable) (.under trouble-telling risky-telling))
 
 
 ; The cook's personal grocery-run slot (2a staggering, household.mc
@@ -72,7 +72,7 @@
 ; continuous stance scalars projecting to infinitive verb-states
 ; (like/admire/distrust/...) in the (stance) block above.
 ; value: a held virtue - the role / values appraisal input.
-(.state value (.appraisal_input) (.tar ?) (.disclosure friend+) (.facets self-disclosable) (.tell-rank 26))
+(.state value (.appraisal_input) (.tar ?) (.facets self-disclosable) (.tell-rank 26) (.under boast-telling))
 ; justify: a held cognitive narrative that frames a past or
 ; planned act as acceptable.
 ; Target is a `narrative` kind ({@self justify they-deserved-it
@@ -143,7 +143,7 @@
 (.state begrudge (.appraisal_input) (.tar [k physical-object] @object) (.self-known))
 (.state hate (.appraisal_input) (.tar [k physical-object] @object) (.self-known) (.motivation))
 ; attraction (one-sided pull)
-(.state fancy (.appraisal_input) (.tar [k human] @object) (.self-known) (.motivation) (.disclosure friend+) (.facets gossip-worthy news-worthy) (.tell-rank 14))
+(.state fancy (.appraisal_input) (.tar [k human] @object) (.self-known) (.motivation) (.facets gossip-worthy news-worthy) (.tell-rank 14) (.under share-telling risky-telling))
 (.state desire (.appraisal_input) (.tar [k human] @object) (.motivation))
 (.state crave (.appraisal_input) (.tar [k human] @object) (.motivation))
 ; dread (one-sided fear OF a person - the long-tail of the fear
@@ -225,7 +225,7 @@
 ; integer amount for a money debt, a debt mobject for a non-money
 ; obligation. One owe belief per (debtor, creditor) pair; the
 ; amount is updated in place.
-(.state owe (.tar [k human|org] @object) (.self-known) (.motivation) (.disclosure friend+))
+(.state owe (.tar [k human|org] @object) (.self-known) (.motivation) (.under trouble-telling risky-telling) (.conceal-from immediate-family-group kin-group))
 ; inherit: {heir inherit <thing> <benefactor>} - the HAVE-state of a
 ; bequest, one relation per inherited object (partial / split
 ; inheritances are expressible per thing). Tense lives in the
@@ -243,8 +243,8 @@
 (.state member (.tar [k human] @object))
 ; family / birth-family: {@self family <family>} - the family @self is a spouse in;
 ; {@self birth-family <family>} - the family he was born into (funcs/family.mc).
-(.state family (.tar @excl) (.self-known) (.disclosure acquaintance+))
-(.state birth-family (.tar [k family] @object @excl) (.self-known) (.disclosure acquaintance+))
+(.state family (.tar @excl) (.self-known))
+(.state birth-family (.tar [k family] @object @excl) (.self-known))
 ; cook: {<household> cook <member>} - the member who cooks for the household, as every member knows
 ; it: the one its board names, the board settling only which member takes it on.
 (.state cook (.tar [k human] @excl @object))
@@ -263,7 +263,7 @@
 ; firm (org): invest_errand seals an org target, patronage a
 ; human one. Non-exclusive - a venture may have several backers.
 ; A non-passive rename is an open ruling.
-(.state backed-by (.tar [k human|org] @object) (.disclosure acquaintance+))
+(.state backed-by (.tar [k human|org] @object) (.under boast-telling))
 ; suspect: {holder suspect culprit <act-clause>} - whom the
 ; holder believes did the act the aux quotes, whoever it
 ; wronged. Minted when filing a crime report whose
@@ -306,7 +306,7 @@
 ; (skill_level_pipeline_plan.md). Target is the decoration's domain; the aux is
 ; the earned rung. Exclusive per domain (a new rung supersedes the prior),
 ; handled by the pipeline's band-emit.
-(.state skill-level (.tar ?) (.aux) (.disclosure stranger+) (.self-known))
+(.state skill-level (.tar ?) (.aux) (.self-known) (.under boast-telling))
 ; school-grades: the credential earned on graduating a school - target
 ; is the school/curriculum, the aux the letter grade (A..F), rolled from the
 ; school_grades table on graduating (graduate-from-study).
@@ -326,12 +326,12 @@
 
 ; Non-kin social bonds (relocated from the concept tree - they are
 ; relations, not nouns, and nothing queried their old is-a
-; `relationship` position). close-to is the confidant tie the
-; disclosure bands / voice disposition read; relied-on-by /
+; `relationship` position). close-to is the close friend tie the
+; voice disposition reads; relied-on-by /
 ; respected-by are dormant utility bonds (matchable vocabulary, no
 ; current producer); renaming the passive forms is an open ruling.
 ; ---- bond ----
-(.state close-to (.tar [k human] @object) (.disclosure close_friend+) (.closeness close_friend) (.describe-in bonds))
+(.state close-to (.tar [k human] @object) (.closeness close-friend-closeness) (.describe-in bonds) (.under share-telling risky-telling))
 
 ; Vocational / educational states (relocated from the concept tree -
 ; relations, not nouns).
@@ -371,7 +371,7 @@
 ; {@self obligation {@self <act> ..} ?owed-to}: one concrete act @self owes, the act clause
 ; nested, the aux the party it is owed to, /caused_by its ground - a duty meeting its occasion
 ; (a death: the priest buries), an invitation, a promise. duty-to is the standing norm.
-(.state obligation (.tar ?) (.aux ?) (.motivation) (.disclosure acquaintance+) (.talkable))
+(.state obligation (.tar ?) (.aux ?) (.motivation) (.talkable) (.under trouble-telling risky-telling))
 (.state duty-holder (.tar [k human] @object) (.aux [k task]))
 ; Education life-cycle. study names the field a pupil reads and the
 ; school they read it at ({@self study <field> <school>});
@@ -429,8 +429,8 @@
 ;     may crave more than one thing). The target is the craved substance
 ;     kind: {@self craving alcohol}.
 ; ---- drive ----
-(.state interest (.tar [k domain]) (.disclosure acquaintance+) (.talkable) (.motivation) (.describe-in interest) (.facets self-disclosable) (.tell-rank 17))
-(.state calling (.tar [k domain] @excl) (.disclosure friend+) (.motivation) (.facets self-disclosable) (.tell-rank 25))
+(.state interest (.tar [k domain]) (.talkable) (.motivation) (.describe-in interest) (.facets self-disclosable) (.tell-rank 17) (.under share-telling))
+(.state calling (.tar [k domain] @excl) (.motivation) (.facets self-disclosable) (.tell-rank 25) (.under boast-telling))
 (.state craving (.tar ?) (.self-known) (.motivation))
 ; life-aim - the existential-frame drive: what the NPC
 ; wants their LIFE to amount to. Target is a life-aim kind
@@ -448,7 +448,7 @@
 ; qualitative shift, so multi-decade life-aim history is
 ; queryable as repeated {@self life-aim ?} beliefs with
 ; non-overlapping intervals. See PR-aim-history.
-(.state life-aim (.disclosure friend+) (.motivation) (.facets self-disclosable) (.tell-rank 27))
+(.state life-aim (.motivation) (.facets self-disclosable) (.tell-rank 27) (.under boast-telling))
 
 ; Derived dimensions (F3.2) - each a single numeric quality, computed
 ; and cached by an F3.5 classifier, never authored by hand (the same
@@ -534,19 +534,16 @@
 ; Nouns the rules and funcs use as relation labels.
 (.state abandonment-act (.tar [k abandonment-act] @object))
 (.state accomplice (.tar [k human] @object) (.aux ?))
-(.state acquaintance (.tar [k human] @object) (.inclusive_bond) (.converse acquaintance) (.disclosure acquaintance+) (.closeness acquaintance) (.describe-in bonds) (.talkable))
-; defers-to: {@self defers-to officer} - @self, with nothing to hide from the law, owes a law officer
-; the answers a law-abiding man gives one (thinks/defer-to-law-think.mc): the police register.
-(.state defers-to (.tar [k human] @object) (.closeness police))
+(.state acquaintance (.tar [k human] @object) (.inclusive_bond) (.converse acquaintance) (.closeness acquaintance-closeness) (.describe-in bonds) (.talkable) (.under share-telling))
 (.state aid-act (.tar [k aid-act] @object))
 (.state alertness (.tar @excl) (.self-known) (.motivation))
 (.state appropriation-act (.tar [k appropriation-act] @object))
 (.state availability (.tar @excl))
 (.state betray-act (.tar [k betray-act] @object))
-(.state child (.tar [k human] @object) (.inclusive_bond) (.converse parent) (.in-group kin-group immediate-family-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
-(.state son (.tar [k human] @object) (.inclusive_bond) (.converse parent) (.refines child) (.target-gender male) (.in-group kin-group immediate-family-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
-(.state daughter (.tar [k human] @object) (.inclusive_bond) (.converse parent) (.refines child) (.target-gender female) (.in-group kin-group immediate-family-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
-(.state class-situation (.tar @excl) (.disclosure stranger+) (.talkable))
+(.state child (.tar [k human] @object) (.inclusive_bond) (.converse parent) (.under share-telling boast-telling kin-group immediate-family-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
+(.state son (.tar [k human] @object) (.inclusive_bond) (.converse parent) (.refines child) (.target-gender male) (.under share-telling boast-telling kin-group immediate-family-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
+(.state daughter (.tar [k human] @object) (.inclusive_bond) (.converse parent) (.refines child) (.target-gender female) (.under share-telling boast-telling kin-group immediate-family-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
+(.state class-situation (.tar @excl) (.talkable))
 (.state coercion-act (.tar [k coercion-act] @object))
 (.state commitment-act (.tar [k commitment-act] @object))
 (.state degrade-act (.tar [k degrade-act] @object))
@@ -555,37 +552,37 @@
 (.state emotion (.episodic) (.self-known) (.motivation) (.describe-in regard))
 (.state employee-register (.obs))
 (.state expose-act (.tar [k expose-act] @object))
-(.state father (.tar [k human] @object @excl) (.inclusive_bond) (.converse child) (.refines parent) (.target-gender male) (.in-group birth-family-group kin-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 21))
-(.state fiancee (.tar [k human] @object @excl) (.exclusive_bond) (.self-known) (.converse fiancee) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in spouse) (.talkable) (.motivation) (.facets gossip-worthy news-worthy) (.tell-rank 13))
+(.state father (.tar [k human] @object @excl) (.inclusive_bond) (.converse child) (.refines parent) (.target-gender male) (.under share-telling birth-family-group kin-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 21))
+(.state fiancee (.tar [k human] @object @excl) (.exclusive_bond) (.self-known) (.converse fiancee) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in spouse) (.talkable) (.motivation) (.facets gossip-worthy news-worthy) (.tell-rank 13) (.under share-telling))
 ; A predator's victim type, copied once off a man he knows the look of: the hair colour and the eyes
 ; he is drawn to, each a descriptor his victim's own must include.
 (.state hair-fixation (.motivation))
 (.state eye-fixation)
 (.state founder (.tar [k human] @object @excl))
-(.state friend (.tar [k human] @object) (.inclusive_bond) (.converse friend) (.disclosure acquaintance+) (.closeness friend) (.describe-in bonds) (.talkable) (.facets self-disclosable) (.tell-rank 23))
-(.state half-sibling (.tar [k human] @object) (.inclusive_bond) (.converse half-sibling) (.refines sibling) (.in-group birth-family-group kin-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings))
+(.state friend (.tar [k human] @object) (.inclusive_bond) (.converse friend) (.closeness friend-closeness) (.describe-in bonds) (.talkable) (.facets self-disclosable) (.tell-rank 23) (.under share-telling))
+(.state half-sibling (.tar [k human] @object) (.inclusive_bond) (.converse half-sibling) (.refines sibling) (.under share-telling birth-family-group kin-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in siblings))
 (.state harm-act (.tar [k harm-act] @object))
-(.state health-situation (.tar @excl) (.disclosure acquaintance+) (.talkable))
+(.state health-situation (.tar @excl) (.talkable) (.under trouble-telling risky-telling indecorous-telling))
 (.state help-act (.tar [k help-act] @object))
 (.state hiding-spot (.tar [k interior-space] @object))
-(.state home (.tar [k building|unit] @object @excl) (.identifies) (.disclosure acquaintance+) (.talkable) (.facets news-worthy self-disclosable) (.tell-rank 19))
+(.state home (.tar [k building|unit] @object @excl) (.identifies) (.talkable) (.facets news-worthy self-disclosable) (.tell-rank 19) (.under boast-telling))
 (.state honour-act (.tar [k honour-act] @object))
-(.state job (.disclosure stranger+) (.talkable) (.self-known) (.motivation) (.describe-in occupation) (.facets news-worthy self-disclosable) (.tell-rank 16))
+(.state job (.talkable) (.self-known) (.motivation) (.describe-in occupation) (.facets news-worthy self-disclosable) (.tell-rank 16) (.under boast-telling))
 (.state level (.tar @excl))
-(.state love (.appraisal_input) (.tar [k physical-object] @object) (.describe-in regard) (.disclosure friend+) (.facets gossip-worthy news-worthy) (.tell-rank 13))
-(.state lover (.tar [k human] @object) (.inclusive_bond) (.converse lover) (.appraisal_input) (.disclosure confidant) (.closeness intimate) (.construed-act intimacy-act) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 14))
+(.state love (.appraisal_input) (.tar [k physical-object] @object) (.describe-in regard) (.facets gossip-worthy news-worthy) (.tell-rank 13) (.under share-telling risky-telling))
+(.state lover (.tar [k human] @object) (.inclusive_bond) (.converse lover) (.appraisal_input) (.closeness intimate-closeness) (.construed-act intimacy-act) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 14) (.under risky-telling indecorous-telling) (.conceal-from immediate-family-group kin-group))
 (.state master (.tar [k human] @object @excl) (.self-known))
 (.state membership-roll (.obs))
-(.state mother (.tar [k human] @object @excl) (.inclusive_bond) (.converse child) (.refines parent) (.target-gender female) (.in-group birth-family-group kin-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 20))
-(.state nationality (.tar @excl) (.disclosure stranger+) (.talkable) (.facets self-disclosable) (.tell-rank 24))
+(.state mother (.tar [k human] @object @excl) (.inclusive_bond) (.converse child) (.refines parent) (.target-gender female) (.under share-telling birth-family-group kin-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 20))
+(.state nationality (.tar @excl) (.talkable) (.facets self-disclosable) (.tell-rank 24))
 (.state occupant (.tar [k human] @object))
-(.state org (.disclosure stranger+))
+(.state org)
 (.state owns-building (.tar [k building] @object))
-(.state parent (.tar [k human] @object) (.inclusive_bond) (.converse child) (.in-group birth-family-group kin-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable))
+(.state parent (.tar [k human] @object) (.inclusive_bond) (.converse child) (.under share-telling birth-family-group kin-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in parents) (.talkable))
 (.state physical-mobility (.tar @excl))
 (.state pressure (.motivation))
 (.state provision-act (.tar [k provision-act] @object))
-(.state provisions-shop (.tar [k structure] @object @excl) (.disclosure acquaintance+))
+(.state provisions-shop (.tar [k structure] @object @excl))
 (.state record (.tar [k document] @object @excl))
 (.state repudiation-act (.tar [k repudiation-act] @object))
 (.state repute (.tar @excl) (.motivation))
@@ -595,45 +592,45 @@
 (.state ease (.tar @excl) (.self-known) (.motivation))
 (.state stimulation (.tar @excl) (.self-known) (.motivation))
 (.state company (.tar @excl) (.self-known) (.motivation))
-; The kin past the birth family and his children (in-group kin), and the in-laws: declared for the
+; The kin past the birth family and his children (under kin), and the in-laws: declared for the
 ; groups' reads; no life event writes them.
-(.state grandparent (.tar [k human] @object) (.inclusive_bond) (.converse grandchild) (.in-group kin-group))
-(.state grandmother (.tar [k human] @object) (.inclusive_bond) (.converse grandchild) (.refines grandparent) (.target-gender female) (.in-group kin-group))
-(.state grandfather (.tar [k human] @object) (.inclusive_bond) (.converse grandchild) (.refines grandparent) (.target-gender male) (.in-group kin-group))
-(.state grandchild (.tar [k human] @object) (.inclusive_bond) (.converse grandparent) (.in-group kin-group))
+(.state grandparent (.tar [k human] @object) (.inclusive_bond) (.converse grandchild) (.under kin-group))
+(.state grandmother (.tar [k human] @object) (.inclusive_bond) (.converse grandchild) (.refines grandparent) (.target-gender female) (.under kin-group))
+(.state grandfather (.tar [k human] @object) (.inclusive_bond) (.converse grandchild) (.refines grandparent) (.target-gender male) (.under kin-group))
+(.state grandchild (.tar [k human] @object) (.inclusive_bond) (.converse grandparent) (.under kin-group))
 ; pibling <person> - his aunt or uncle; nibling <person> - his niece or nephew.
-(.state pibling (.tar [k human] @object) (.inclusive_bond) (.converse nibling) (.in-group kin-group))
-(.state aunt (.tar [k human] @object) (.inclusive_bond) (.converse nibling) (.refines pibling) (.target-gender female) (.in-group kin-group))
-(.state uncle (.tar [k human] @object) (.inclusive_bond) (.converse nibling) (.refines pibling) (.target-gender male) (.in-group kin-group))
-(.state nibling (.tar [k human] @object) (.inclusive_bond) (.converse pibling) (.in-group kin-group))
-(.state niece (.tar [k human] @object) (.inclusive_bond) (.converse pibling) (.refines nibling) (.target-gender female) (.in-group kin-group))
-(.state nephew (.tar [k human] @object) (.inclusive_bond) (.converse pibling) (.refines nibling) (.target-gender male) (.in-group kin-group))
-(.state cousin (.tar [k human] @object) (.inclusive_bond) (.converse cousin) (.in-group kin-group))
+(.state pibling (.tar [k human] @object) (.inclusive_bond) (.converse nibling) (.under kin-group))
+(.state aunt (.tar [k human] @object) (.inclusive_bond) (.converse nibling) (.refines pibling) (.target-gender female) (.under kin-group))
+(.state uncle (.tar [k human] @object) (.inclusive_bond) (.converse nibling) (.refines pibling) (.target-gender male) (.under kin-group))
+(.state nibling (.tar [k human] @object) (.inclusive_bond) (.converse pibling) (.under kin-group))
+(.state niece (.tar [k human] @object) (.inclusive_bond) (.converse pibling) (.refines nibling) (.target-gender female) (.under kin-group))
+(.state nephew (.tar [k human] @object) (.inclusive_bond) (.converse pibling) (.refines nibling) (.target-gender male) (.under kin-group))
+(.state cousin (.tar [k human] @object) (.inclusive_bond) (.converse cousin) (.under kin-group))
 ; The step-relations, in the birth-family group: stepparent <person> - his parent's spouse, not his
 ; parent; stepchild <person> - his spouse's child, not his; step-sibling <person> - his stepparent's child.
-(.state stepparent (.tar [k human] @object) (.inclusive_bond) (.converse stepchild) (.in-group birth-family-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable))
-(.state stepmother (.tar [k human] @object @excl) (.inclusive_bond) (.converse stepchild) (.refines stepparent) (.target-gender female) (.in-group birth-family-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 20))
-(.state stepfather (.tar [k human] @object @excl) (.inclusive_bond) (.converse stepchild) (.refines stepparent) (.target-gender male) (.in-group birth-family-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 21))
-(.state stepchild (.tar [k human] @object) (.inclusive_bond) (.converse stepparent) (.in-group birth-family-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
-(.state step-sibling (.tar [k human] @object) (.inclusive_bond) (.converse step-sibling) (.in-group birth-family-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
-(.state parent-in-law (.tar [k human] @object) (.inclusive_bond) (.converse child-in-law) (.in-group in-laws-group))
-(.state mother-in-law (.tar [k human] @object) (.inclusive_bond) (.converse child-in-law) (.refines parent-in-law) (.target-gender female) (.in-group in-laws-group))
-(.state father-in-law (.tar [k human] @object) (.inclusive_bond) (.converse child-in-law) (.refines parent-in-law) (.target-gender male) (.in-group in-laws-group))
-(.state child-in-law (.tar [k human] @object) (.inclusive_bond) (.converse parent-in-law) (.in-group in-laws-group))
-(.state daughter-in-law (.tar [k human] @object) (.inclusive_bond) (.converse parent-in-law) (.refines child-in-law) (.target-gender female) (.in-group in-laws-group))
-(.state son-in-law (.tar [k human] @object) (.inclusive_bond) (.converse parent-in-law) (.refines child-in-law) (.target-gender male) (.in-group in-laws-group))
-(.state sibling-in-law (.tar [k human] @object) (.inclusive_bond) (.converse sibling-in-law) (.in-group in-laws-group))
-(.state sister-in-law (.tar [k human] @object) (.inclusive_bond) (.converse sibling-in-law) (.refines sibling-in-law) (.target-gender female) (.in-group in-laws-group))
-(.state brother-in-law (.tar [k human] @object) (.inclusive_bond) (.converse sibling-in-law) (.refines sibling-in-law) (.target-gender male) (.in-group in-laws-group))
-(.state sibling (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.in-group birth-family-group kin-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
-(.state brother (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.refines sibling) (.target-gender male) (.in-group birth-family-group kin-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
-(.state sister (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.refines sibling) (.target-gender female) (.in-group birth-family-group kin-group) (.appraisal_input) (.disclosure acquaintance+) (.closeness close_friend) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
+(.state stepparent (.tar [k human] @object) (.inclusive_bond) (.converse stepchild) (.under birth-family-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in parents) (.talkable))
+(.state stepmother (.tar [k human] @object @excl) (.inclusive_bond) (.converse stepchild) (.refines stepparent) (.target-gender female) (.under birth-family-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 20))
+(.state stepfather (.tar [k human] @object @excl) (.inclusive_bond) (.converse stepchild) (.refines stepparent) (.target-gender male) (.under birth-family-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 21))
+(.state stepchild (.tar [k human] @object) (.inclusive_bond) (.converse stepparent) (.under birth-family-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in children) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 15))
+(.state step-sibling (.tar [k human] @object) (.inclusive_bond) (.converse step-sibling) (.under birth-family-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
+(.state parent-in-law (.tar [k human] @object) (.inclusive_bond) (.converse child-in-law) (.under in-laws-group))
+(.state mother-in-law (.tar [k human] @object) (.inclusive_bond) (.converse child-in-law) (.refines parent-in-law) (.target-gender female) (.under in-laws-group))
+(.state father-in-law (.tar [k human] @object) (.inclusive_bond) (.converse child-in-law) (.refines parent-in-law) (.target-gender male) (.under in-laws-group))
+(.state child-in-law (.tar [k human] @object) (.inclusive_bond) (.converse parent-in-law) (.under in-laws-group))
+(.state daughter-in-law (.tar [k human] @object) (.inclusive_bond) (.converse parent-in-law) (.refines child-in-law) (.target-gender female) (.under in-laws-group))
+(.state son-in-law (.tar [k human] @object) (.inclusive_bond) (.converse parent-in-law) (.refines child-in-law) (.target-gender male) (.under in-laws-group))
+(.state sibling-in-law (.tar [k human] @object) (.inclusive_bond) (.converse sibling-in-law) (.under in-laws-group))
+(.state sister-in-law (.tar [k human] @object) (.inclusive_bond) (.converse sibling-in-law) (.refines sibling-in-law) (.target-gender female) (.under in-laws-group))
+(.state brother-in-law (.tar [k human] @object) (.inclusive_bond) (.converse sibling-in-law) (.refines sibling-in-law) (.target-gender male) (.under in-laws-group))
+(.state sibling (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.under share-telling birth-family-group kin-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
+(.state brother (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.refines sibling) (.target-gender male) (.under share-telling birth-family-group kin-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
+(.state sister (.tar [k human] @object) (.inclusive_bond) (.converse sibling) (.refines sibling) (.target-gender female) (.under share-telling birth-family-group kin-group) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in siblings) (.talkable) (.facets self-disclosable) (.tell-rank 22))
 (.state misfortune-act (.tar [k misfortune-act] @object))
 (.state slight-act (.tar [k slight-act] @object))
 (.state social-trajectory (.tar @excl))
-(.state spouse (.tar [k human] @object @excl) (.exclusive_bond) (.in-group immediate-family-group) (.converse spouse) (.appraisal_input) (.disclosure stranger+) (.closeness close_friend) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 12))
-(.state husband (.tar [k human] @object @excl) (.exclusive_bond) (.in-group immediate-family-group) (.converse spouse) (.refines spouse) (.target-gender male) (.appraisal_input) (.disclosure stranger+) (.closeness close_friend) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 12))
-(.state wife (.tar [k human] @object @excl) (.exclusive_bond) (.in-group immediate-family-group) (.converse spouse) (.refines spouse) (.target-gender female) (.appraisal_input) (.disclosure stranger+) (.closeness close_friend) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 12))
+(.state spouse (.tar [k human] @object @excl) (.exclusive_bond) (.under immediate-family-group) (.converse spouse) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 12))
+(.state husband (.tar [k human] @object @excl) (.exclusive_bond) (.under immediate-family-group) (.converse spouse) (.refines spouse) (.target-gender male) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 12))
+(.state wife (.tar [k human] @object @excl) (.exclusive_bond) (.under immediate-family-group) (.converse spouse) (.refines spouse) (.target-gender female) (.appraisal_input) (.closeness close-friend-closeness) (.describe-in spouse) (.talkable) (.self-known) (.facets gossip-worthy news-worthy) (.tell-rank 12))
 (.state suffer-loss-act (.tar [k suffer-loss-act] @object))
 (.state tenant (.tar [k human|org] @object @excl))
 (.state threaten-act (.tar [k threaten-act] @object))
@@ -659,9 +656,6 @@
 ; gossip-worthy) label, worth passing on (reflexes/speech-value.mc). Each fades as any belief does.
 (.state news (.tar ?) (.self-known) (.motivation))
 (.state gossip (.tar ?) (.self-known) (.motivation))
-; confidant <person> - a close friend of @self's who is neither kin nor his spouse: the one he tells
-; what he keeps from them (thinks/classify/classify-confidant.mc).
-(.state confidant (.tar [k human] @object) (.disclosure close_friend+) (.closeness confidant) (.describe-in bonds))
 (.state workplace (.tar [k building|space] @object @excl) (.identifies))
 (.state wrong-act (.tar [k wrong-act] @object))
 
@@ -687,13 +681,13 @@
 (.state death-cause (.tar @excl))
 (.state fog (.tar [k strength-measurement] @excl))
 (.state game-role (.tar @excl))
-(.state gender (.tar @excl) (.disclosure stranger+) (.talkable))
+(.state gender (.tar @excl) (.talkable))
 (.state girth (.tar @excl))
 (.state height (.tar @excl))
 (.state integrity (.tar @excl))
 (.state internment (.tar @excl))
 (.state lock-status (.tar @excl))
-(.state name (.tar ? @excl) (.disclosure stranger+) (.talkable) (.facets self-disclosable))
+(.state name (.tar ? @excl) (.talkable) (.facets self-disclosable))
 (.state opening-status (.tar @excl))
 (.state prototype)
 (.state rain (.tar [k strength-measurement] @excl))

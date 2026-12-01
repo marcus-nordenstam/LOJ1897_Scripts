@@ -35,7 +35,7 @@
 
 ; (kin-or-family ?other) - @self holds ?other kin, or of his immediate family.
 (define-func kin-or-family (?other)
-  (substantial (any {@self (group-labels [k kin-group] [k immediate-family-group]) ?other})))
+  (substantial (any {@self (labels-under [k kin-group] [k immediate-family-group]) ?other})))
 
 ; (wronged-by ?other) - @self remembers an act of ?other's done against him. A line said against him is
 ; felt, not held against him here: it moves his warmth (reflexes/stance-coupling.mc).

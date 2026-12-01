@@ -11,9 +11,9 @@
 ; or one a peer's child bears, comes before a child's or a friend's first name.
 (define-func term-of-reference (?person)
   (bind (honour-title ?person) ?honour)
-  (cond (case (substantial (any {@self (group-labels [k kin-group] [k immediate-family-group] [k in-laws-group]) ?person})) @true)
+  (cond (case (substantial (any {@self (labels-under [k kin-group] [k immediate-family-group] [k in-laws-group]) ?person})) @true)
         (case (substantial ?honour) ?honour)
-        (case (or (a-child ?person) (substantial (any {@self (closeness-labels friend) ?person}))) @true)
+        (case (or (a-child ?person) (substantial (any {@self (closeness-labels friend-closeness) ?person}))) @true)
         (else (what-title ?person))))
 
 ; (name-after-title ?person ?title) - the word @self says after ?title for ?person: his first name

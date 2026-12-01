@@ -1,8 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; respond ?speaker ?line - the RESPONSE dialogue task: @self says the one line ?speaker's heard
 ; ?line asks for, caused by it (reply-to, funcs/talk.mc): a question answered from his
-; own mind - "I don't know" when he does not know, a refusal when what the answer says is closer
-; than he holds ?speaker (withholds) - a flirt answered, a remark met, tidings met with his own or
+; own mind - "I don't know" when he does not know - a flirt answered, a remark met, tidings met with his own or
 ; received, a statement met with what he knew of it and felt about it. Proposed by the respond
 ; driver (drivers/respond-driver.mc); it succeeds when the line is said, or at
 ; once when the line asks for nothing he can say, and with that he is no longer obliged to respond
@@ -29,11 +28,7 @@
         (bind (reply-to ?line ?speaker) ?reply)
         (when (substantial ?reply))
         (effects
-          (bind (as-reply-to ?reply ?line) ?drafted)
-          (bind (flip (and (matches ?msg (qs ?..)) (withholds ?drafted ?speaker))
-                      (as-reply-to (formulaic [] refusal answer) ?line)
-                      ?drafted) ?vetted)
-          (bind (prefaced ?vetted ?line) ?said)
+          (bind (prefaced (as-reply-to ?reply ?line) ?line) ?said)
           (maintain-intent {@self intent {@self SAY ?said ?speaker}}))))
     (try
       (role ?speaker {?speaker SAY ?msg @self /past}:?line
@@ -86,7 +81,7 @@
 ; friend has not heard, else the receipt of them.
 (define-func tidings-reply (?speaker)
   (bind @nothing ?news)
-  (if (substantial (any {@self (closeness-labels friend) ?speaker}))
+  (if (substantial (any {@self (closeness-labels friend-closeness) ?speaker}))
       (then (bind (news-for ?speaker) ?news)))
   (if (substantial ?news)
       (then (msg /utterable /tidings [] ?news))

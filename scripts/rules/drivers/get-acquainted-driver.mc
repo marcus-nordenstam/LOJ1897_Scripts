@@ -31,7 +31,7 @@
                      {?other isa [k human], condition [k alive]}
                      (neq ?other @self)
                      (in-sight ?other)
-                     -{@self (closeness-labels acquaintance) ?other}
+                     -{@self (closeness-labels acquaintance-closeness) ?other}
                      (not (knows-name-and-job ?other))
                      (not (acquaint-failed-today ?other))
                      (not (averse-to ?other))
