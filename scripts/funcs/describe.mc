@@ -62,21 +62,18 @@
 (define-func identifying-belief (?thing ?line ?listener)
   (bind @nothing ?best)
   (bind k-no-fixed-point-rank ?best-rank)
-  (for-each ?label (identifying-labels)
-    (for-each ?held (held-under ?label ?thing)
-      (bind ?held.subject ?holder)
-      (bind (fixed-point-rank ?holder ?listener) ?rank)
-      (if (and (< ?rank ?best-rank)
-               (not (line-restates ?line ?thing ?holder ?label))
-               (= (held-of-kind ?holder ?label (kind ?thing)) 1))
-          (then (bind ?held ?best) (bind ?rank ?best-rank)))))
+  (for-each ?held (every {? ? ?thing /pres})
+    (bind ?held.subject ?holder)
+    (bind ?held.label ?label)
+    (bind (fixed-point-rank ?holder ?listener) ?rank)
+    (if (and (< ?rank ?best-rank)
+             (identifying ?label)
+             (not (line-restates ?line ?thing ?holder ?label))
+             (= (held-of-kind ?holder ?label (kind ?thing)) 1))
+        (then (bind ?held ?best) (bind ?rank ?best-rank))))
   ?best)
 
 (define-const k-no-fixed-point-rank 3)
-
-; (held-under ?label ?thing) - every belief @self holds now of one standing to ?thing in ?label.
-(define-func held-under (?label ?thing)
-  (every {? ?label ?thing /pres}))
 
 ; (fixed-point-rank ?holder ?listener) - how near a fixed point ?holder is to say a thing by: @self 0,
 ; the listener 1, a man @self names 2, else k-no-fixed-point-rank.
