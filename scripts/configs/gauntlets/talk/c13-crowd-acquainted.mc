@@ -21,8 +21,8 @@
   level "Theatres/demo_tech_level_v2.grs"
   startup c13-startup)
 
-; The household is primed - everyone under the roof knows the others by name and that they live
-; there - and everything that would take the cast out of the house or busy them elsewhere is
+; The household is primed - everyone under the roof knows the others by name, that they live
+; there, and is acquainted with them, so each wants to get to know the rest - and everything that would take the cast out of the house or busy them elsewhere is
 ; inhibited: what is judged is a crowd getting acquainted.
 (define-list gauntlet validate c13-validate deadline 17
   inhibit want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
@@ -49,6 +49,19 @@
     (if (and (spatial ?c13-w unit ?home /env) (= (attr ?c13-w gender) [k female]))
         (then (found-household ?c13-w) (break)))))
 
+; (c13-acquaint-household ?home) - everyone under ?home's roof is acquainted with every other one.
+(define-func c13-acquaint-household (?home)
+  (for-each ?c13-a (env-entities [k human])
+    (if (spatial ?c13-a unit ?home /env)
+        (then
+          (for-each ?c13-b (env-entities [k human])
+            (if (and (neq ?c13-a ?c13-b) (spatial ?c13-b unit ?home /env))
+                (then
+                  (enter-mind ?c13-a)
+                  (observe ?c13-b): ?c13-other
+                  (begin-belief {@self acquaintance ?c13-other})
+                  (exit-mind))))))))
+
 (define-func c13-startup ()
   (seed_property)
   (talk-first-home): ?home
@@ -60,6 +73,8 @@
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
+  (c13-acquaint-household ?home)
+  (c13-acquaint-household ?far-home)
   (c13-seat-household ?home)
   (c13-seat-household ?far-home))
 

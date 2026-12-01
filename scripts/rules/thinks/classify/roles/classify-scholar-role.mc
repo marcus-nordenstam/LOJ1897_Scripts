@@ -1,6 +1,6 @@
 ; scholar: a scholarly academic-field, EXCLUDING the two general-schooling tiers -
 ; a secondary graduate is not a scholar.
-(think classify-scholar-identity
+(think classify-scholar-role
   (rng-stream behaviour)
   (belief {@self class-situation ?}
     (effects

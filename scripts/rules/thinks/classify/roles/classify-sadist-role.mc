@@ -1,10 +1,10 @@
-(define-const k-identity-sadist-min 0.65)
+(define-const k-sadist-role-min 0.65)
 
-(think classify-sadist-identity
+(think classify-sadist-role
   (rng-stream behaviour)
   (belief {@self sadism ?sadism}
               {@self class-situation ?}
     (effects
       (mint-band {@self role}
-        (>= ?sadism k-identity-sadist-min)
+        (>= ?sadism k-sadist-role-min)
         [k sadist-role] 0.5))))

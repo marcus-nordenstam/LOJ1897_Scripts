@@ -1,8 +1,8 @@
 ; ----------------------------------------------------------------------------
-; coward identity (classifier). Toggles {@self role [k coward-role]} via
+; coward role (classifier). Toggles {@self role [k coward-role]} via
 ; mint-band: a single band at 0.5 IS a toggle (>= 0.5 begins, < 0.5 ends), and the
-; held-scan matches only coward-role, so the other identities classify_identities
-; mints (parent / worker / christian / gentleman / ...) are untouched.
+; held-scan matches only coward-role, so the other roles the role classifiers
+; mint (parent / worker / christian / gentleman / ...) are untouched.
 ;
 ; Fires on EITHER the timid-by-nature trait composite (low assertiveness AND high
 ; withdrawal) OR the cautious-by-conscience composite (high inhibition AND not
@@ -17,7 +17,7 @@
 (define-const k-coward-withdraw-min 0.65)   ; ... AND withdrawal above this
 (define-const k-coward-inhibition-min 0.70)   ; cautious: inhibition above this (0..1)
 
-(think classify-coward-identity
+(think classify-coward-role
   (rng-stream behaviour)
 
   (belief {@self assertiveness ?assertiveness}

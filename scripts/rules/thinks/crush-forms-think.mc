@@ -43,7 +43,7 @@
                   ; the crush forms on someone @self has actually met.
                   {@self (closeness-labels acquaintance) ?victim /ever}
                   ; No incestuous crush (kin cross-pair believes-macro).
-                  (none {@self (kin-labels) ?victim})
+                  (none {@self (group-labels [k kin-group]) ?victim})
                   ; Opposite-sex: @self's belief that ?victim's PERCEIVED gender
                   ; differs from his own (visible-on-sight -> cacheable).
                   -{?victim gender (any {@self gender}).target}

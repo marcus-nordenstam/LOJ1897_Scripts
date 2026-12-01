@@ -33,7 +33,7 @@
                     rely trust distrust mistrust cherish begrudge hate fancy desire crave wary dread
                     terror impression violent-to thief-to own
                     hold owe inherit
-                    member-of participant backed-by suspect host venue
+                    member-of participant backed-by suspect host venue family birth-family
                     held-on skill-level
                     school-grades serve close-to
                     since offered-to job-id duty-to duty-holder study schooling
@@ -49,7 +49,8 @@
                     hiding-spot home honour-act
                     husband job level love lover master misfortune-act mother nationality owns-building
                     parent pressure provision-act provisions-shop repudiation-act repute rivalrous-act sibling
-                    sister slight-act social-trajectory son spouse suffer-loss-act threaten-act wife wrong-act age-band age-span prototype)
+                    sister slight-act social-trajectory son spouse suffer-loss-act threaten-act wife wrong-act age-band age-span prototype
+                    stepparent stepmother stepfather stepchild step-sibling)
             (.spatials grip bounds)
             (.attrs physical-motors game-role birth-date death-date death-cause salient-until age age-band age-span
                    chronotype

@@ -15,13 +15,9 @@
 ; The instant until which a man is salient to every look - seen out to his kind's salient range.
 (.attr salient-until (.type instant) (.imperceptible) (.salience))
 
-; Provenance marker (diagnostics). 1 = this NPC was created WITHOUT parents - a
-; founder, or an immigrant minted from a parent-less spec - so it legitimately
-; holds NO {@self mother/father} belief. 0 = born in-sim with parents (kin
-; seeded at birth, GIVE-BIRTH). Set once at creation (make-human-founder,
-; GIVE-BIRTH). Lets diagnostics (msim `kin-census`, the Talkie kin picker)
-; tell "no parent belief because founder/immigrant" (expected) apart from "no
-; parent belief because the kin belief was lost or never seeded" (a bug).
+; parentless - 1 for a human made without parents (a founder, or an immigrant from a parent-less
+; spec), 0 for one born in the run (GIVE-BIRTH); set once as he is made. The household gauntlet
+; tells a newborn by it.
 (.attr parentless (.type int) (.range 0 1) (.imperceptible))
 
 ; Name attr. For humans: cognitively KNOWN, not felt (you don't sense your
