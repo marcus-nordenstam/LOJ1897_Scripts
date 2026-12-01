@@ -53,7 +53,7 @@ $form(FORM)
 ; priority in both directions (first-match-wins, see _translate).
 
 "$sub_np(NP) $verb(VERB|be) $num(NUM)"
-{$sub_np(NP) /verb-tense age $num(NUM)}
+{$sub_np(NP) /riders $verb(VERB|be) age $num(NUM)}
 .
 
 ; Terse age - clipped, comma-attached, no copula. The clerk-ledger voice: a
@@ -75,7 +75,7 @@ $form(FORM)
 .
 
 "$sub_np(NP) $verb(VERB|be) $kind(KIND|/isa|nationality)"
-{$sub_np(NP) /verb-tense nationality $kind(KIND|/isa|nationality)}
+{$sub_np(NP) /riders $verb(VERB|be) nationality $kind(KIND|/isa|nationality)}
 .
 
 ; "Mary is tired": a band of alertness is said as that state, never as what she is.
@@ -89,23 +89,23 @@ $form(FORM)
 .
 
 "$sub_np(NP) $verb(VERB|be) honest"
-{$sub_np(NP) /verb-tense honesty [k good]}
+{$sub_np(NP) /riders $verb(VERB|be) honesty [k good]}
 .
 "$sub_np(NP) $verb(VERB|be) dishonest"
-{$sub_np(NP) /verb-tense honesty [k lax]}
+{$sub_np(NP) /riders $verb(VERB|be) honesty [k lax]}
 .
 
 "$sub_np(NP) $verb(VERB|be) a woman"
-{$sub_np(NP) /verb-tense gender [k female]}
+{$sub_np(NP) /riders $verb(VERB|be) gender [k female]}
 .
 "$sub_np(NP) $verb(VERB|be) a man"
-{$sub_np(NP) /verb-tense gender [k male]}
+{$sub_np(NP) /riders $verb(VERB|be) gender [k male]}
 .
 
 ; class-situation is a kind-valued state ([k lower] / [k middle] / [k upper]), each said with its
 ; "class" (kinds.mkind), so a bare answer reads "Middle class." as well.
 "$sub_np(NP) $verb(VERB|be) $kind(KIND|/isa|class-situation)"
-{$sub_np(NP) /verb-tense class-situation $kind(KIND|/isa|class-situation)}
+{$sub_np(NP) /riders $verb(VERB|be) class-situation $kind(KIND|/isa|class-situation)}
 .
 
 ; Occupation - several phrasings of the same belief shape. "works as a X" is
@@ -114,11 +114,11 @@ $form(FORM)
 ; the speaker holds the subject in regard. All materialize the same belief, so
 ; parsing accepts any of them.
 "$sub_np(NP) $verb(VERB|work) as a $kind(KIND|/isa|job)"
-{$sub_np(NP) /verb-tense job $kind(KIND|/isa|job)}
+{$sub_np(NP) /riders $verb(VERB|work) job $kind(KIND|/isa|job)}
 .
 
 "$sub_np(NP) $verb(VERB|be) a $kind(KIND|/isa|job)"
-{$sub_np(NP) /verb-tense job $kind(KIND|/isa|job)}
+{$sub_np(NP) /riders $verb(VERB|be) job $kind(KIND|/isa|job)}
 :: curt terse
 .
 
@@ -186,9 +186,9 @@ $form(FORM)
 ; matcher deconjugates the input and replaces the MC's /ever placeholder
 ; with the recovered tense before committing.
 " $sub_np(NP) ++'s mother $verb(VERB|be) $value(NP) "
-{$sub_np(NP) /verb-tense mother $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|be) mother $value(NP)} .
 " $sub_np(NP) ++'s father $verb(VERB|be) $value(NP) "
-{$sub_np(NP) /verb-tense father $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|be) father $value(NP)} .
 " $sub_np(NP) ++'s parent is $value(NP) "
 {$sub_np(NP) /pres parent $value(NP)} .
 " $sub_np(NP) ++'s sibling is $value(NP) "
@@ -222,7 +222,7 @@ $form(FORM)
 " $sub_np(NP) ++'s confidant is $value(NP) "
 {$sub_np(NP) /pres confidant $value(NP)} .
 " $sub_np(NP) $verb(VERB|be) close to $value(NP) "
-{$sub_np(NP) /verb-tense close-to $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|be) close-to $value(NP)} .
 
 ; Terse / curt variants - fronted-name, dropped copula. The clerkly form a
 ; brisk speaker reaches for when reciting a kinship roster: "Emily, Charlotte's
@@ -332,7 +332,7 @@ $form(FORM)
 ; Neutral - the unmarked statement of love. The .mph fallback chain always
 ; ends here, so EVERY love belief renders even when no intent matches.
 " $sub_np(NP) $verb(VERB|love) $value(NP) "
-{$sub_np(NP) /verb-tense love $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|love) love $value(NP)} .
 
 ; Warm - the affectionate narrator's gloss. "Loves dearly" tags the love
 ; with the speaker's own approval; the warmest non-flowery reading.
@@ -680,83 +680,83 @@ $form(FORM)
 
 ; academic-field
 " $sub_np(NP) $verb(VERB|spend) long hours with the Greek and Latin authors "
-{$sub_np(NP) /verb-tense interest [k classics]} .
+{$sub_np(NP) /riders $verb(VERB|spend) interest [k classics]} .
 " $sub_np(NP) $verb(VERB|tinker) endlessly with machines and contrivances "
-{$sub_np(NP) /verb-tense interest [k engineering]} .
+{$sub_np(NP) /riders $verb(VERB|tinker) interest [k engineering]} .
 " $sub_np(NP) $verb(VERB|read) every medical tract worth the name "
-{$sub_np(NP) /verb-tense interest [k medicine]} .
+{$sub_np(NP) /riders $verb(VERB|read) interest [k medicine]} .
 " $sub_np(NP) $verb(VERB|follow) the courts closely "
-{$sub_np(NP) /verb-tense interest [k law]} .
+{$sub_np(NP) /riders $verb(VERB|follow) interest [k law]} .
 " $sub_np(NP) $verb(VERB|read) deeply in works of divinity "
-{$sub_np(NP) /verb-tense interest [k theology]} .
+{$sub_np(NP) /riders $verb(VERB|read) interest [k theology]} .
 " $sub_np(NP) $verb(VERB|keep) a close eye on the markets "
-{$sub_np(NP) /verb-tense interest [k commerce]} .
+{$sub_np(NP) /riders $verb(VERB|keep) interest [k commerce]} .
 " $sub_np(NP) $verb(VERB|collect) specimens of every description "
-{$sub_np(NP) /verb-tense interest [k natural-science]} .
+{$sub_np(NP) /riders $verb(VERB|collect) interest [k natural-science]} .
 " $sub_np(NP) $verb(VERB|keep) meticulous ledgers "
-{$sub_np(NP) /verb-tense interest [k accountancy]} .
+{$sub_np(NP) /riders $verb(VERB|keep) interest [k accountancy]} .
 " $sub_np(NP) $verb(VERB|pore) over charts and tide-tables "
-{$sub_np(NP) /verb-tense interest [k navigation]} .
+{$sub_np(NP) /riders $verb(VERB|pore) interest [k navigation]} .
 " $sub_np(NP) $verb(VERB|be) happiest among the livestock "
-{$sub_np(NP) /verb-tense interest [k husbandry]} .
+{$sub_np(NP) /riders $verb(VERB|be) interest [k husbandry]} .
 " $sub_np(NP) $verb(VERB|practise) letters and sums of an evening "
-{$sub_np(NP) /verb-tense interest [k primary-school-curriculum]} .
+{$sub_np(NP) /riders $verb(VERB|practise) interest [k primary-school-curriculum]} .
 " $sub_np(NP) $verb(VERB|keep) up with the schoolbooks "
-{$sub_np(NP) /verb-tense interest [k secondary-school-curriculum]} .
+{$sub_np(NP) /riders $verb(VERB|keep) interest [k secondary-school-curriculum]} .
 " $sub_np(NP) $verb(VERB|be) a great reader of histories "
-{$sub_np(NP) /verb-tense interest [k history]} .
+{$sub_np(NP) /riders $verb(VERB|be) interest [k history]} .
 " $sub_np(NP) $verb(VERB|attend) the public lectures "
-{$sub_np(NP) /verb-tense interest [k science]} .
+{$sub_np(NP) /riders $verb(VERB|attend) interest [k science]} .
 
 ; performance-art
 " $sub_np(NP) $verb(VERB|go) to every concert in town "
-{$sub_np(NP) /verb-tense interest [k music]} .
+{$sub_np(NP) /riders $verb(VERB|go) interest [k music]} .
 " $sub_np(NP) $verb(VERB|go) to the theatre at every opportunity "
-{$sub_np(NP) /verb-tense interest [k theatre-art]} .
+{$sub_np(NP) /riders $verb(VERB|go) interest [k theatre-art]} .
 " $sub_np(NP) $verb(VERB|spend) a great deal of time in the library "
-{$sub_np(NP) /verb-tense interest [k literature]} .
+{$sub_np(NP) /riders $verb(VERB|spend) interest [k literature]} .
 
 ; martial
 " $sub_np(NP) $verb(VERB|practise) with pistol and rifle "
-{$sub_np(NP) /verb-tense interest [k marksmanship]} .
+{$sub_np(NP) /riders $verb(VERB|practise) interest [k marksmanship]} .
 " $sub_np(NP) $verb(VERB|handle) a knife with uncommon familiarity "
-{$sub_np(NP) /verb-tense interest [k knife-fighting]} .
+{$sub_np(NP) /riders $verb(VERB|handle) interest [k knife-fighting]} .
 " $sub_np(NP) $verb(VERB|fence) with anyone willing "
-{$sub_np(NP) /verb-tense interest [k swordsmanship]} .
+{$sub_np(NP) /riders $verb(VERB|fence) interest [k swordsmanship]} .
 " $sub_np(NP) $verb(VERB|follow) the prize-fights "
-{$sub_np(NP) /verb-tense interest [k pugilism]} .
+{$sub_np(NP) /riders $verb(VERB|follow) interest [k pugilism]} .
 " $sub_np(NP) $verb(VERB|miss) no wrestling match "
-{$sub_np(NP) /verb-tense interest [k wrestling]} .
+{$sub_np(NP) /riders $verb(VERB|miss) interest [k wrestling]} .
 " $sub_np(NP) $verb(VERB|spend) every spare hour on horseback "
-{$sub_np(NP) /verb-tense interest [k horsemanship]} .
+{$sub_np(NP) /riders $verb(VERB|spend) interest [k horsemanship]} .
 " $sub_np(NP) $verb(VERB|ride) at every opportunity "
-{$sub_np(NP) /verb-tense interest [k riding]} .
+{$sub_np(NP) /riders $verb(VERB|ride) interest [k riding]} .
 
 ; illicit
 " $sub_np(NP) $verb(VERB|know) a great deal about poisons "
-{$sub_np(NP) /verb-tense interest [k poisoning-knowledge]} .
+{$sub_np(NP) /riders $verb(VERB|know) interest [k poisoning-knowledge]} .
 " $sub_np(NP) $verb(VERB|have) a suspicious talent for imitating another's hand "
-{$sub_np(NP) /verb-tense interest [k forgery]} .
+{$sub_np(NP) /riders $verb(VERB|have) interest [k forgery]} .
 " $sub_np(NP) $verb(VERB|tinker) with locks "
-{$sub_np(NP) /verb-tense interest [k lockpicking]} .
+{$sub_np(NP) /riders $verb(VERB|tinker) interest [k lockpicking]} .
 " $sub_np(NP) $verb(VERB|be) always climbing something "
-{$sub_np(NP) /verb-tense interest [k climbing]} .
+{$sub_np(NP) /riders $verb(VERB|be) interest [k climbing]} .
 " $sub_np(NP) $verb(VERB|have) a way of disappearing at convenient moments "
-{$sub_np(NP) /verb-tense interest [k evading]} .
+{$sub_np(NP) /riders $verb(VERB|have) interest [k evading]} .
 " $sub_np(NP) $verb(VERB|poke) about in other people's business "
-{$sub_np(NP) /verb-tense interest [k detecting]} .
+{$sub_np(NP) /riders $verb(VERB|poke) interest [k detecting]} .
 
 ; athletics / avocation / devotional / civic
 " $sub_np(NP) $verb(VERB|turn) out for every sporting contest "
-{$sub_np(NP) /verb-tense interest [k sports]} .
+{$sub_np(NP) /riders $verb(VERB|turn) interest [k sports]} .
 " $sub_np(NP) $verb(VERB|haunt) the curiosity shops "
-{$sub_np(NP) /verb-tense interest [k antiques]} .
+{$sub_np(NP) /riders $verb(VERB|haunt) interest [k antiques]} .
 " $sub_np(NP) $verb(VERB|be) at church more than most "
-{$sub_np(NP) /verb-tense interest [k religion]} .
+{$sub_np(NP) /riders $verb(VERB|be) interest [k religion]} .
 " $sub_np(NP) $verb(VERB|dabble) in table-rapping and spirit circles "
-{$sub_np(NP) /verb-tense interest [k spiritualism]} .
+{$sub_np(NP) /riders $verb(VERB|dabble) interest [k spiritualism]} .
 " $sub_np(NP) $verb(VERB|go) to the suffrage meetings "
-{$sub_np(NP) /verb-tense interest [k suffrage-cause]} .
+{$sub_np(NP) /riders $verb(VERB|go) interest [k suffrage-cause]} .
 
 ; Interest is a kind-valued plural-attr; one belief per interest topic. KIND
 ; strips the bracket form so [k music] -> "music". The neutral default - kept
@@ -766,7 +766,7 @@ $form(FORM)
 ; unauthored kinds, for the aggregated interest_description list, and for the
 ; parse direction.
 " $sub_np(NP) $verb(VERB|be) interested in $kind(KIND|/isa|domain) "
-{$sub_np(NP) /verb-tense interest $kind(KIND|/isa|domain)} .
+{$sub_np(NP) /riders $verb(VERB|be) interest $kind(KIND|/isa|domain)} .
 
 ; Warm - the speaker holds the subject in regard. "Fond of" softens the bare
 ; fact into approval; the interest becomes something the subject is loved for.
@@ -823,7 +823,7 @@ $form(FORM)
 ; First-person possessive with any attribute (my X is Y)
 ; e.g. my game-role is npc, my mother is $mother
 " $my(PRONOUN) $rel(REL) $verb(VERB|be) $value(NP) "
-{$my(PRONOUN) /verb-tense $rel(REL) $value(NP)}
+{$my(PRONOUN) /riders $verb(VERB|be) $rel(REL) $value(NP)}
 .
 
 ; Affectionate variant - the sentence planner picks this when the speaker's
@@ -861,7 +861,7 @@ $form(FORM)
 ; A post, said by its trade and the org that keeps it: "Wilbur Parker is a superintendent at the Land
 ; Registry".
 "$sub_np(NP) $verb(VERB|be) a $kind(KIND) at $org(NP)"
-{$sub_np(NP) /verb-tense job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?})}
+{$sub_np(NP) /riders $verb(VERB|be) job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?})}
 :: realize-only
 .
 
@@ -1143,6 +1143,14 @@ $form(FORM)
 {$sub_np(NP) /past go-to $dest(NP)}
 :: realize-only
 .
+" $sub_np(NP) $act(DONE_KIND_TASK) $what(INDEF_KIND) $where(AT_PLACE) "
+{$sub_np(NP) /past $act(DONE_KIND_TASK) $what(INDEF_KIND) /at $where(AT_PLACE)}
+:: realize-only
+.
+" $sub_np(NP) $act(DONE_KIND_TASK) $what(INDEF_KIND) "
+{$sub_np(NP) /past $act(DONE_KIND_TASK) $what(INDEF_KIND)}
+:: realize-only
+.
 " $sub_np(NP) $act(DONE_TASK) $where(AT_PLACE) "
 {$sub_np(NP) /past $act(DONE_TASK) /at $where(AT_PLACE)}
 :: realize-only
@@ -1219,10 +1227,10 @@ $form(FORM)
 
 ; An intent to kill names the man meant when the speaker names him, else "someone".
 " $sub_np(NP) $verb(VERB|intend) to kill someone "
-{$sub_np(NP) /verb-tense intent {$sub_np(NP) kill [k human]}}
+{$sub_np(NP) /riders $verb(VERB|intend) intent {$sub_np(NP) kill [k human]}}
 .
 " $sub_np(NP) $verb(VERB|intend) to kill $value(NP) "
-{$sub_np(NP) /verb-tense intent {$sub_np(NP) kill $value(NP)}}
+{$sub_np(NP) /riders $verb(VERB|intend) intent {$sub_np(NP) kill $value(NP)}}
 .
 
 " $sub_np(NP) $state(SPECIAL_STATE) "
@@ -1234,25 +1242,30 @@ $form(FORM)
 .
 
 ; What a thing is: isa takes a kind and nothing else.
+; What a man wears: "Zelie Dupre wore a bowler".
+" $sub_np(NP) $verb(VERB|wear) $item(INDEF_KIND) "
+{$sub_np(NP) /riders $verb(VERB|wear) wear $item(INDEF_KIND) ?}
+.
+
 " $sub_np(NP) $verb(VERB|be) $kind(INDEF_KIND) "
-{$sub_np(NP) /verb-tense isa $kind(INDEF_KIND)}
+{$sub_np(NP) /riders $verb(VERB|be) isa $kind(INDEF_KIND)}
 .
 
 " $sub_np(NP) $verb(VERB|be) pregnant by $value(REF_NP) "
-{$sub_np(NP) /verb-tense pregnant-by $value(REF_NP)}
+{$sub_np(NP) /riders $verb(VERB|be) pregnant-by $value(REF_NP)}
 .
 
 ; A bond said from the related one's side: "Henry is my brother".
 " $value(NP) $verb(VERB|be) my $rel(REL) "
-{?_I /verb-tense $rel(REL) $value(NP)}
+{?_I /riders $verb(VERB|be) $rel(REL) $value(NP)}
 :: parse-only
 .
 " $value(NP) $verb(VERB|be) your $rel(REL) "
-{?_you /verb-tense $rel(REL) $value(NP)}
+{?_you /riders $verb(VERB|be) $rel(REL) $value(NP)}
 :: parse-only
 .
 " $value(NP) $verb(VERB|be) $sub_np(NP) ++'s $rel(REL) "
-{$sub_np(NP) /verb-tense $rel(REL) $value(NP)}
+{$sub_np(NP) /riders $verb(VERB|be) $rel(REL) $value(NP)}
 :: parse-only
 .
 
@@ -1263,7 +1276,7 @@ $form(FORM)
 
 ; A relative of no name: "Darragh has a child".
 " $sub_np(NP) $verb(VERB|have) a $rel(REL) "
-{$sub_np(NP) /verb-tense $rel(REL) [k human]}
+{$sub_np(NP) /riders $verb(VERB|have) $rel(REL) [k human]}
 .
 
 
@@ -1314,8 +1327,8 @@ $form(FORM)
 " $meal(KIND) at $sub_np(NP) is at $hour(NP) "
 {(o $meal(KIND) {@o venue $sub_np(NP)}) /pres held-on $hour(NP)} .
 " $meal(KIND) at home is at $hour(NP) "
-{(o $meal(KIND) {@o venue [address $place room _]}) /pres held-on $hour(NP)}
-:: realize-only when:self-home-meal
+{(o $meal(KIND) {@o venue (o {?_I /pres home @o})}) /pres held-on $hour(NP)}
+:: realize-only
 .
 " $meal(KIND) at $where(ADDRESS) is at $hour(NP) "
 {(o $meal(KIND) {@o venue $where(ADDRESS)}) /pres held-on $hour(NP)}
@@ -1414,15 +1427,15 @@ $form(FORM)
 " $sub_np(NP) ++'s reputation is $kind(KIND|/isa|repute) "
 {$sub_np(NP) /ever repute $kind(KIND|/isa|repute)} .
 " $sub_np(NP) $verb(VERB|be) considered $kind(KIND|/isa|repute) "
-{$sub_np(NP) /verb-tense repute $kind(KIND|/isa|repute)}
+{$sub_np(NP) /riders $verb(VERB|be) repute $kind(KIND|/isa|repute)}
 :: elaborated
 .
 
 ; --- OWE (creditor; debt as a standing relation) -----------------------------
 " $sub_np(NP) $verb(VERB|owe) money to $value(NP) "
-{$sub_np(NP) /verb-tense owe $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|owe) owe $value(NP)} .
 " $sub_np(NP) $verb(VERB|be) in debt to $value(NP) "
-{$sub_np(NP) /verb-tense owe $value(NP)}
+{$sub_np(NP) /riders $verb(VERB|be) owe $value(NP)}
 :: curt
 .
 
@@ -1443,30 +1456,30 @@ $form(FORM)
 {$sub_np(NP) /pres rely $value(NP)} .
 
 ; --- HABITS (where a man is to be found, by the part of the day) ------------
-; A habit of his own home, said as home: "she is at home most evenings".
+; A habit of the speaker's own home, said as home: "she is at home most evenings".
 " $sub_np(NP) $verb(VERB|be) at home at dawn most days "
-{$sub_np(NP) /pres frequent [address $place room _] [k dawn]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k dawn]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most mornings "
-{$sub_np(NP) /pres frequent [address $place room _] [k morning]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k morning]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home at midday most days "
-{$sub_np(NP) /pres frequent [address $place room _] [k midday]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k midday]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most afternoons "
-{$sub_np(NP) /pres frequent [address $place room _] [k afternoon]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k afternoon]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most evenings "
-{$sub_np(NP) /pres frequent [address $place room _] [k evening]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k evening]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most nights "
-{$sub_np(NP) /pres frequent [address $place room _] [k night]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k night]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) in $value(NP) at dawn most days "
 {$sub_np(NP) /pres frequent $value(NP) [k dawn]} .

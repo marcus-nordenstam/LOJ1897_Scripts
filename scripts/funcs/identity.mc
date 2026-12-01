@@ -28,23 +28,23 @@
         (then (bind (+ ?count 1) ?count))))
   ?count)
 
-; (what-name ?man) - the name @self holds ?man by, or @nothing.
-(define-func what-name (?man)
+; (held-name ?man) - the name @self holds ?man by, or @nothing.
+(define-func held-name (?man)
   (bind (any {?man name ?}) ?named)
   (flip (is-belief ?named) ?named.target @nothing))
 
 ; (names-tell-apart ?man) - every man @self holds, not known from lines alone, that ?man's name could
 ; be holds a fuller name of his own, no two the same: completing it tells which he is.
 (define-func names-tell-apart (?man)
-  (bind (what-name ?man) ?name)
+  (bind (held-name ?man) ?name)
   (bind @true ?apart)
   (for-each ?other (namesakes ?man)
     (if (not (reported ?other))
         (then
-          (bind (what-name ?other) ?other-name)
+          (bind (held-name ?other) ?other-name)
           (bind 0 ?alike)
           (for-each ?third (namesakes ?man)
-            (if (and (not (reported ?third)) (eq (what-name ?third) ?other-name))
+            (if (and (not (reported ?third)) (eq (held-name ?third) ?other-name))
                 (then (bind (+ ?alike 1) ?alike))))
           (if (or (unsubstantial ?other-name) (eq ?other-name ?name) (> ?alike 1))
               (then (bind @false ?apart))))))
@@ -54,7 +54,7 @@
 (define-func wonder-identity (?man)
   (if (and (is-object ?man) (reported ?man) (is-a ?man [k human]) (not (wondered-ever ?man)))
       (then
-        (bind (what-name ?man) ?name)
+        (bind (held-name ?man) ?name)
         (bind (full-named ?man) ?full)
         (bind (rest-of-name ?man) ?rest)
         (bind (held-namesakes ?man) ?held)

@@ -45,7 +45,7 @@
 
 (define-func rebuff-value () k-rebuff-value)
 
-(define-func despises (?speaker)
+(define-func despises-hailer (?speaker)
   (and (substantial (any {@self despise ?speaker})) (not (answers-to ?speaker))))
 
 (driver answer-hail-driver
@@ -80,6 +80,6 @@
           (declare-utility (utility-band ?utility) (weary-refusal-value))
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal weary)} /quit-trying-on-fail)))
         (try
-          (when (despises ?speaker))
+          (when (despises-hailer ?speaker))
           (declare-utility (utility-band ?utility) (rebuff-value))
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] rebuff)} /quit-trying-on-fail)))))))

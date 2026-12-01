@@ -155,6 +155,8 @@ verb put      /pres = puts
 verb put      /past = put
 verb put      /prog = putting
 
+verb wear     /pres = wears
+verb wear     /past = wore
 verb drink    /pres = drinks
 verb drink    /past = drank
 verb eat      /pres = eats

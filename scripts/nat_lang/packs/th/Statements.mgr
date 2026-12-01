@@ -117,9 +117,9 @@
 ; verb inflection; the .mverb table abstracts the pair so templates author
 ; once across tenses.
 " แม่ ของ $sub_np(NP) $verb(VERB|khue) $value(NP) "
-{$sub_np(NP) /verb-tense mother $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|khue) mother $value(NP)} .
 " พ่อ ของ $sub_np(NP) $verb(VERB|khue) $value(NP) "
-{$sub_np(NP) /verb-tense father $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|khue) father $value(NP)} .
 " พ่อแม่ ของ $sub_np(NP) คือ $value(NP) "
 {$sub_np(NP) /pres parent $value(NP)} .
 " พี่น้อง ของ $sub_np(NP) คือ $value(NP) "
@@ -144,7 +144,7 @@
 ; Love - "Maria รัก Anna" (/pres) / "Maria เคยรัก Anna" (/past)
 ; $verb(VERB|rak) covers both via the .mverb table.
 " $sub_np(NP) $verb(VERB|rak) $value(NP) "
-{$sub_np(NP) /verb-tense love $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|rak) love $value(NP)} .
 
 ; Emotion : affection - "Maria ชอบ Anna" (likes / has affection for)
 " $sub_np(NP) ชอบ $value(NP) "
@@ -184,7 +184,7 @@
 
 ; "แม่ ของ ฉัน คือ Anna" - first-person possessive
 " $rel(REL) ของ $my(PRONOUN) $verb(VERB|khue) $value(NP) "
-{$my(PRONOUN) /verb-tense $rel(REL) $value(NP)}
+{$my(PRONOUN) /riders $verb(VERB|khue) $rel(REL) $value(NP)}
 .
 
 ; Passive-name form for proper-name targets
