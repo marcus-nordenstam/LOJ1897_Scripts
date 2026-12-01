@@ -628,18 +628,30 @@
   (if (and (is-object ?hearer) (is-a ?hearer [k human]) (neq ?hearer @self))
       (then (set-knows ?hearer ?fact ?SAY))))
 
-; (set-fact-heard-by ?fact ?audience ?SAY) - everyone the line ?SAY reached knows ?fact: the man it
-; was said to, the participants of the talk it was said to, and for a line said to nobody everyone @self
-; holds to be within earshot of it.
-(define-func set-fact-heard-by (?fact ?audience ?SAY)
+; (reached-by ?audience) - everyone a line @self said to ?audience reached: the man it was said to, the
+; participants of the talk it was said to, and for a line said to nobody everyone @self holds to be
+; within earshot of it.
+(define-func reached-by (?audience)
   (cond (case (unsubstantial ?audience)
+              (bind [] ?heard)
               (for-each ?person (spatial (spatial @self space) contents [k human])
                 (if (in-earshot ?person [k speech])
-                    (then (set-fact-told ?fact ?person ?SAY)))))
-        (case (is-a ?audience [k talk])
-              (for-each ?participant (talk-participants ?audience)
-                (set-fact-told ?fact ?participant ?SAY)))
-        (else (set-fact-told ?fact ?audience ?SAY))))
+                    (then (bind (concat ?heard ?person) ?heard))))
+              ?heard)
+        (case (is-a ?audience [k talk]) (talk-participants ?audience))
+        (else [?audience])))
+
+; (set-fact-heard-by ?fact ?audience ?SAY) - everyone the line ?SAY reached (reached-by) knows ?fact.
+(define-func set-fact-heard-by (?fact ?audience ?SAY)
+  (for-each ?person (reached-by ?audience)
+    (set-fact-told ?fact ?person ?SAY)))
+
+; (set-lies-heard ?SAY ?audience) - every lie the line ?SAY was said with is one @self told everyone it
+; reached (reached-by) but himself.
+(define-func set-lies-heard (?SAY ?audience)
+  (for-each ?person (reached-by ?audience)
+    (if (and (is-object ?person) (is-a ?person [k human]) (neq ?person @self))
+        (then (set-lies-said ?SAY ?person)))))
 
 ; (set-told ?SAY ?audience) - the line ?SAY @self said to ?audience told everyone it reached every
 ; fact it says (said-clauses), a bare answer the fact it fills into the question it answers. A question

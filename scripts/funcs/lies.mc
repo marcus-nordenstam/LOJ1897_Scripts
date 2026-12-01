@@ -56,10 +56,29 @@
 
 ; ---------------------------------------------------------------- what saying it costs
 
-; (disclosure-cost ?belief ?listener) - what it costs @self that ?listener believes ?belief: what
-; exposure brings on him for the crime it is kept secret for (exposure-cost, funcs/secrets.mc).
-(define-func disclosure-cost (?belief ?listener)
-  (exposure-cost ?belief ?listener))
+; (hearers-of ?audience) - the men a line @self says to ?audience - a man, a talk, or nobody in
+; particular - reaches, himself left out.
+(define-func hearers-of (?audience)
+  (bind [] ?hearers)
+  (for-each ?person (reached-by ?audience)
+    (if (and (is-object ?person) (neq ?person @self)) (then (bind (concat ?hearers ?person) ?hearers))))
+  ?hearers)
+
+; (told-already ?belief ?listener) - @self takes ?listener to know ?belief already: telling him it again
+; brings nothing new on him.
+(define-func told-already (?belief ?listener)
+  (bind (knows ?listener (clausify ?belief)) ?known)
+  (and (neq ?known @unknown) (neq ?known @false)))
+
+; (disclosure-cost ?belief ?audience) - what it costs @self that those ?audience reaches believe
+; ?belief, the costliest of them: what exposure brings on him for the crime it is kept secret for
+; (exposure-cost, funcs/secrets.mc), nothing toward a man who knows it already.
+(define-func disclosure-cost (?belief ?audience)
+  (bind 0.0 ?cost)
+  (for-each ?listener (hearers-of ?audience)
+    (if (not (told-already ?belief ?listener))
+        (then (bind (max ?cost (exposure-cost ?belief ?listener)) ?cost))))
+  ?cost)
 
 ; (costly-said ?draft ?listener) - the beliefs the line ?draft says that cost @self anything to tell
 ; ?listener (disclosure-cost); empty when it costs nothing, the vet's fast path.
@@ -97,7 +116,8 @@
 
 ; (contradicted ?claim ?who) - @true when what @self holds, of ?who when ?who is a man (the facts he
 ; takes ?who to know, knows-every) else of himself (his beliefs), says the claim ?claim is false;
-; @false otherwise, both when it confirms the claim and when it says nothing of it. Three grounds:
+; @false otherwise, both when it confirms the claim and when it says nothing of it. A field the claim
+; holds @unknown ("he was at the Lion", doing what nobody said) is any value. Three grounds:
 ;   the claim held the other way round, at its time;
 ;   one man in one place at a time: its subject held at a place apart from the claim's, then;
 ;   COPRESENCE (Marcus 2026-12-01): a man there then would have seen him - ?who held at the claim's
@@ -105,9 +125,9 @@
 (define-func contradicted (?claim ?who)
   (bind ? ?any)
   (bind ?claim.subject ?subject)
-  (bind ?claim.label ?label)
-  (bind ?claim.target ?target)
-  (bind ?claim.auxiliary ?auxiliary)
+  (bind (flip (unknown ?claim.label) ?any ?claim.label) ?label)
+  (bind (flip (unknown ?claim.target) ?any ?claim.target) ?target)
+  (bind (flip (unknown ?claim.auxiliary) ?any ?claim.auxiliary) ?auxiliary)
   (bind (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing) ?place)
   (bind (what-interval ?claim) ?when)
   (bind (says-so ?claim) ?so)

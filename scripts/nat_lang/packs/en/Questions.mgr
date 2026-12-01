@@ -426,6 +426,9 @@
 "do you owe $person(Q_NP) money"
 (owes ?_you $person(Q_NP))
 .
+"did you owe $person(Q_NP) money"
+(owes ?_you $person(Q_NP))
+.
 
 "does anyone owe you money"
 (owes ? ?_you)
@@ -491,6 +494,9 @@
 "do you distrust $person(Q_NP)"
 (distrusts ?_you $person(Q_NP))
 .
+"what did you think of $person(Q_NP)"
+(thought-of ?_you $person(Q_NP))
+.
 "do you like $person(Q_NP)"
 (likes ?_you $person(Q_NP))
 .
@@ -553,13 +559,13 @@
 
 ; --- 9. KNOWLEDGE OF THE VICTIM / A THIRD PARTY ------------------------------
 
-; FLAG: a unified "did you know them at all" is the planned acquaintance-test
-; (priority, not built). Until then the bond-specific forms below answer it.
+; "did you know X" asks how he knew him: the bond he held, kin or other (how-known); the
+; bond-specific forms below ask each bond.
 "are you acquainted with the deceased"
 (is-acquainted ?_you $person(Q_NP))
 .
 "did you know $person(Q_NP)"
-(is-acquainted ?_you $person(Q_NP))
+(how-known ?_you $person(Q_NP))
 .
 "were you a friend of $person(Q_NP)"
 (is-friend-of ?_you $person(Q_NP))

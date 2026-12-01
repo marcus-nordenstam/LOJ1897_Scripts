@@ -132,6 +132,25 @@ $form(FORM)
 (msg [] @unknown%)
 .
 
+; An acquaintance he claims, asked whether he knew a man: how slightly he knew him, the man left unsaid
+; (Marcus 2026-12-01). The first is what a man says; the variation by speaker is to come.
+"Not well"
+(msg [] {?_I /pres acquaintance $value(NP)})
+:: realize-only
+.
+"Only by sight"
+(msg [] {?_I /pres acquaintance $value(NP)})
+:: realize-only
+.
+"We'd pass the time of day ++, no more"
+(msg [] {?_I /pres acquaintance $value(NP)})
+:: realize-only
+.
+"Hardly at all"
+(msg [] {?_I /pres acquaintance $value(NP)})
+:: realize-only
+.
+
 ; Nothing to tell: what was asked for he holds none of - "what did you see?" asked of a man who was
 ; there and saw nothing.
 "Nothing"
