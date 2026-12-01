@@ -25,6 +25,9 @@
 ; What refusing to answer raises: suspicion, toward an officer of the law and toward anyone else.
 (define-const k-refusal-suspicion-law 300.0)
 (define-const k-refusal-suspicion 20.0)
+; The chance a refusal is read as hiding what it hides: refusing to say costs that share of what the
+; truth would bring on him.
+(define-const k-refusal-betrays 0.5)
 ; What a line nobody asked for is worth to say, for each thing it tells.
 (define-const k-told-item-worth 30.0)
 ; How much less a refusal raises when its reason appeals to a norm both men hold (decorum, the dead).
@@ -101,7 +104,7 @@
   (bind (omit-lie ?draft ?costly) ?omitted)
   (cond
     (case (is-belief ?asked)
-      (bind (* ?sober (refusal-cost ?listener)) ?refusal)
+      (bind (+ (* ?sober (refusal-cost ?listener)) (* k-refusal-betrays ?exposure)) ?refusal)
       (bind (better ?best [(as-reply-to (formulaic [] refusal answer) ?asked) ?refusal []]) ?best)
       (bind (refused-with-reason ?costly ?listener) ?reasoned)
       (if (substantial ?reasoned)
