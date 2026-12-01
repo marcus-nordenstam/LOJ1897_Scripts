@@ -2,16 +2,21 @@
 :MSG
 
 ; A place said on its own, an answer to where, is where he is. These come first: an address bound
-; to a plainer template's hole would otherwise be said bare. His own home is "at home", said only
-; when its func holds in his mind.
-"at home ++, in the $room(KIND)"
-(msg [] [address $place room $room(KIND)])
-:: realize-only when:self-home-room
+; to a plainer template's hole would otherwise be said bare. A place said by whose it is: his own home
+; "at home", another's "at Bob's house".
+"at home"
+(msg [] (o {?_I /pres home @o}))
+:: realize-only
 .
 
-"at home"
-(msg [] [address $place room _])
-:: realize-only when:self-home
+"at your house"
+(msg [] (o {?_you /pres home @o}))
+:: realize-only
+.
+
+"at $holder(NP) ++'s house"
+(msg [] (o {$holder(NP) /pres home @o}))
+:: realize-only
 .
 
 "in $where(ADDRESS)"
@@ -62,25 +67,15 @@
 :: realize-only elaborated flowery
 .
 
-; A beat that says what a man said: its clock first, the line after it - "At about noon, she said: ..";
-; a clock told only as a part of the day is said bare - "In the evening, she said: ..".
-"at $t(NP) ++, $sub_np(NP) said ++: $msg(MSG)"
-(msg [] $t(NP) {$sub_np(NP) /past SAY $msg(MSG) ?})
-:: realize-only when:said-beat-on-dial
-.
-
+; A beat that says what a man said: its time first, the line after it - "At about noon, she said: ..",
+; "In the evening, she said: ..".
 "$t(NP) ++, $sub_np(NP) said ++: $msg(MSG)"
 (msg [] $t(NP) {$sub_np(NP) /past SAY $msg(MSG) ?})
 :: realize-only
 .
 
-; A beat of what happened, said with the clock it began at: "Mary Le Feuvre drank claret at about ten
-; to nine at night", "at noon"; a clock told only as a part of the day bare - "in the evening".
-"$st(ST) at $t(NP)"
-(msg [] $t(NP) $st(ST))
-:: realize-only when:beat-on-dial
-.
-
+; A beat of what happened, said with the time it began at: "Mary Le Feuvre drank claret at about ten to
+; nine at night", "at noon", "in the evening".
 "$st(ST) $t(NP)"
 (msg [] $t(NP) $st(ST))
 :: realize-only
@@ -163,8 +158,8 @@ $form(FORM)
 
 ; A place he and the asker are both in, said on its own: "here in town", "here".
 "here in town"
-(msg [] (this $place))
-:: realize-only when:town-place
+(msg [] (this $place(/isa|town)))
+:: realize-only
 .
 
 "here"

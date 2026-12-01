@@ -1327,8 +1327,8 @@ $form(FORM)
 " $meal(KIND) at $sub_np(NP) is at $hour(NP) "
 {(o $meal(KIND) {@o venue $sub_np(NP)}) /pres held-on $hour(NP)} .
 " $meal(KIND) at home is at $hour(NP) "
-{(o $meal(KIND) {@o venue [address $place room _]}) /pres held-on $hour(NP)}
-:: realize-only when:self-home-meal
+{(o $meal(KIND) {@o venue (o {?_I /pres home @o})}) /pres held-on $hour(NP)}
+:: realize-only
 .
 " $meal(KIND) at $where(ADDRESS) is at $hour(NP) "
 {(o $meal(KIND) {@o venue $where(ADDRESS)}) /pres held-on $hour(NP)}
@@ -1456,30 +1456,30 @@ $form(FORM)
 {$sub_np(NP) /pres rely $value(NP)} .
 
 ; --- HABITS (where a man is to be found, by the part of the day) ------------
-; A habit of his own home, said as home: "she is at home most evenings".
+; A habit of the speaker's own home, said as home: "she is at home most evenings".
 " $sub_np(NP) $verb(VERB|be) at home at dawn most days "
-{$sub_np(NP) /pres frequent [address $place room _] [k dawn]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k dawn]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most mornings "
-{$sub_np(NP) /pres frequent [address $place room _] [k morning]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k morning]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home at midday most days "
-{$sub_np(NP) /pres frequent [address $place room _] [k midday]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k midday]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most afternoons "
-{$sub_np(NP) /pres frequent [address $place room _] [k afternoon]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k afternoon]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most evenings "
-{$sub_np(NP) /pres frequent [address $place room _] [k evening]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k evening]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most nights "
-{$sub_np(NP) /pres frequent [address $place room _] [k night]}
-:: realize-only when:self-home-frequented
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k night]}
+:: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) in $value(NP) at dawn most days "
 {$sub_np(NP) /pres frequent $value(NP) [k dawn]} .

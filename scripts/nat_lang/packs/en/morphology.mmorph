@@ -45,6 +45,43 @@ clock-name: 12 noon
 clock-about: about {t}
 clock-forgotten: some time that day
 
+; When a thing was, as a told time: its day by how far it lies from today - within a day its own word
+; (`day-word: <offset> <words>`), or the words a part of that day has (`day-part: <offset> <hour> <words>`,
+; the part from that hour as `clock-part:` lists them); within a week its weekday (`weekday: <n> <name>`,
+; Sunday first, said by `weekday-say: past|future`, {w} the weekday); further, its date (`date-say:`, {d}
+; the date). A time on the dial is said `clock-at:` ({t}); with a day-part's words after it (`when-part:`,
+; {p} the words), with any other day's before it (`when-day:`, {d} the day). Its day goes unsaid when the
+; talk is about that day.
+day-word: -1 yesterday
+day-word: 0 today
+day-word: 1 tomorrow
+day-part: -1 5 yesterday morning
+day-part: -1 12 yesterday afternoon
+day-part: -1 17 yesterday evening
+day-part: -1 21 last night
+day-part: 0 0 last night
+day-part: 0 5 this morning
+day-part: 0 12 this afternoon
+day-part: 0 17 this evening
+day-part: 0 21 tonight
+day-part: 1 5 tomorrow morning
+day-part: 1 12 tomorrow afternoon
+day-part: 1 17 tomorrow evening
+day-part: 1 21 tomorrow night
+weekday: 1 Sunday
+weekday: 2 Monday
+weekday: 3 Tuesday
+weekday: 4 Wednesday
+weekday: 5 Thursday
+weekday: 6 Friday
+weekday: 7 Saturday
+weekday-say: past last {w}
+weekday-say: future next {w}
+date-say: on {d}
+clock-at: at {t}
+when-part: {t} {p}
+when-day: {d} {t}
+
 ; The small words a name spelled from the world (a street, a house) keeps lower case after its first
 ; word; every other word of it is said with its capital - "Rue de Valette", "Rue St Francis".
 name-particle: de du des la le les en of the and on upon

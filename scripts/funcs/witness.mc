@@ -154,14 +154,6 @@
         (case (unknown ?began) @true)
         (else (> ?began ?after))))
 
-; A beat's clock ?clock is said "at" it when told off the dial: "at noon", "at about seven", never "at in
-; the evening" (Messages.mgr :: when:beat-on-dial, when:said-beat-on-dial).
-(define-func beat-on-dial (?clock ?act)
-  (clock-on-dial ?clock))
-
-(define-func said-beat-on-dial (?clock ?who ?said)
-  (clock-on-dial ?clock))
-
 ; The line a man told @self ?belief in, or @nothing when he saw it himself.
 (define-func told-line (?belief)
   (bind @nothing ?line)
@@ -214,7 +206,7 @@
   (bind 0 ?ties)
   (bind 0 ?beats)
   (bind 0 ?theirs)
-  (bind @nothing ?last-clock)
+  (bind @nothing ?last-when)
   (repeat k-told-beats
     (bind @nothing ?next)
     (for-each ?act ?acts
@@ -223,11 +215,11 @@
                (cond (case (unsubstantial ?next) @true) (else (began-before ?act ?next))))
           (then (bind ?act ?next))))
     (if (unsubstantial ?next) (then (break)))
-    (bind (recalled-clock /start ?next) ?clock)
-    (bind (recalled-clock /start /told ?next) ?told-clock)
-    (bind (and (not ?progressive) (not (unknown ?clock)) (neq ?told-clock ?last-clock)) ?timed)
-    (bind (flip ?timed (msg [] ?clock ?next) (msg [] ?next)) ?said)
-    (bind ?told-clock ?last-clock)
+    (bind (recalled-when /start ?next) ?when)
+    (bind (recalled-when /start /told ?next) ?told-when)
+    (bind (and (not ?progressive) (not (unknown ?when)) (neq ?told-when ?last-when)) ?timed)
+    (bind (flip ?timed (msg [] ?when ?next) (msg [] ?next)) ?said)
+    (bind ?told-when ?last-when)
     (bind (add-func-arg ?told (counted (hedged ?said ?next ?asker) ?next ?acts ?progressive)) ?told)
     (bind (add-func-arg ?only ?next) ?only)
     (bind (told-line ?next) ?line)

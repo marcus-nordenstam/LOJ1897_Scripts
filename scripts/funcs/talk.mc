@@ -996,48 +996,6 @@
               (then (bind @true ?more) (break))))))
   ?more)
 
-; (asked-home) - the question @self is answering asks a home: the address that answers it is the
-; answer itself, never "at home". The question is the line of the respond he runs.
-(define-func asked-home ()
-  (bind @false ?asked)
-  (for-each ?respond (every {@self respond ? ?})
-    (bind ?respond.auxiliary ?line)
-    (if (and (is-belief ?line) (matches ?line.target (qs ?..)))
-        (then
-          (bind (clausify (nth k-msg-first-content-field ?line.target)) ?searched)
-          (if (and (is-clause ?searched) (eq ?searched.label home))
-              (then (bind @true ?asked) (break))))))
-  ?asked)
-
-; (self-home ?place) - ?place, an address as a line names it, is in the premises of @self's home - the
-; home itself, a room of it, or the building his home unit is in - and the question it answers did not
-; ask his home: the pack says it "at home" (Messages.mgr :: when:self-home).
-(define-func self-home (?place)
-  (bind @false ?own)
-  (if (and (is-address ?place) (not (asked-home)))
-      (then
-        (for-each ?home (every {@self home ?})
-          (if (or (same-premises (any {?home.target address ?}).target ?place)
-                  (same-premises (any {(spatial ?home.target building) address ?}).target ?place))
-              (then (bind @true ?own) (break))))))
-  ?own)
-
-; (self-home-room ?place ?room) - self-home, for the template that also says the room ?room.
-(define-func self-home-room (?place ?room)
-  (self-home ?place))
-
-; (self-home-meal ?place ?meal ?hour) - self-home, for the mealtime templates that also say the meal ?meal and its
-; hours ?hour: the place binds first, a literal arg of the meal's (o ..) before its kind's hole.
-(define-func self-home-meal (?place ?meal ?hour)
-  (self-home ?place))
-
-; (self-home-frequented ?who ?place) - self-home, for the habit templates that say ?who at ?place.
-(define-func self-home-frequented (?who ?place)
-  (self-home ?place))
-; (town-place ?place) - the place he points at as here is the town itself: the pack says it "here in
-; town" (Messages.mgr :: when:town-place).
-(define-func town-place (?place)
-  (is-a ?place [k town]))
 ; (reckoning-anchor-of ?episode) - what @self reckons a time he no longer knows exactly from: of the
 ; episodes he holds, his own or of ?episode's subject, within k-reckoning-lookback-hours of its start on
 ; either side, the one the engine's reckoning-anchor says places that start most closely. @nothing when
@@ -1051,23 +1009,24 @@
                                      (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h)))
          /maybe-during}))
 
-; (reckoned-time ?episode) - when @self says ?episode began, as a beat says it, the clock and the episode:
-; the clock he remembers, and, once he no longer knows it exactly, the clock he reckons from an episode on
+; (reckoned-time ?episode) - when @self says ?episode began, as a beat says it, the time and the episode:
+; the time he remembers, and, once he no longer knows it exactly, the time he reckons from an episode on
 ; either side of it (reckoning-anchor-of), the line saying which side - "it was after the church service,
-; so about noon", "it was just before I went home, so about half past ten". A start he never saw is not known: the line says so, and the beat of it
-; going on at the clock he surely saw it at, "I don't know, but she was wearing it at eight".
+; so at about noon", "it was just before I went home, so at about half past ten". A start he never saw is
+; not known: the line says so, and the beat of it going on at the time he surely saw it at, "I don't know,
+; but she was wearing it at eight".
 (define-func reckoned-time (?episode)
-  (bind (recalled-clock /start ?episode) ?clock)
+  (bind (recalled-when /start ?episode) ?when)
   (bind (reckoning-anchor-of ?episode) ?anchor)
-  (bind (recalled-clock /start /seen ?episode) ?seen)
-  (cond (case (and (unknown ?clock) (unknown ?seen)) (msg /utterable /reply [] @unknown))
-        (case (unknown ?clock) (msg /utterable /reply [] @unknown (msg [/aspect progressive] ?seen ?episode)))
+  (bind (recalled-when /start /seen ?episode) ?seen)
+  (cond (case (and (unknown ?when) (unknown ?seen)) (msg /utterable /reply [] @unknown))
+        (case (unknown ?when) (msg /utterable /reply [] @unknown (msg [/aspect progressive] ?seen ?episode)))
         (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
-          (msg /utterable /reply [] ?clock ?episode))
+          (msg /utterable /reply [] ?when ?episode))
         (case (<= (end-time ?anchor) (start-time ?episode))
-          (bind (reckoned-clock ?anchor ?episode) ?reckoned)
+          (bind (reckoned-when ?anchor ?episode) ?reckoned)
           (msg /utterable /reply [] ?reckoned (following ?anchor) ?episode))
-        (else (bind (reckoned-clock ?anchor ?episode) ?reckoned)
+        (else (bind (reckoned-when ?anchor ?episode) ?reckoned)
               (msg /utterable /reply [] ?reckoned (preceding ?anchor) ?episode))))
 
 ; (answer-as-sure ?line ?qs ?partner) - ?line, the answer to ?partner's question ?qs, as sure as @self

@@ -2,7 +2,7 @@
 ; address - how @self speaks of a man by name once the talk has named him and "he" or "she" would not
 ; do (ruled 2026-11-19): his first name when he is @self's kin or a child, or when @self and the one
 ; he speaks to are both his friends; else his title and surname, "Mr Brennan", "Mrs Cooper", "Dr
-; Dixon". The realizer asks it (the phrasebook's refer: line) and says the answer.
+; Dixon". Every line @self says carries it for each man it names (with-name-forms, funcs/utterance.mc).
 ; ----------------------------------------------------------------------------
 
 ; (term-of-reference ?person ?listener) - @true for ?person's first name; else the title kind said
