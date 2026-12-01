@@ -34,6 +34,36 @@
 :: realize-only
 .
 
+"in the $room(KIND) in my house"
+(msg [] (o <what-room <what-home ?_I [/pres]> $room(KIND)>))
+:: realize-only
+.
+
+"in the $room(KIND) in your house"
+(msg [] (o <what-room <what-home ?_you [/pres]> $room(KIND)>))
+:: realize-only
+.
+
+"in the $room(KIND) in $holder(NP) ++'s house"
+(msg [] (o <what-room <what-home $holder(NP) [/pres]> $room(KIND)>))
+:: realize-only
+.
+
+"in the $room(KIND) at my work"
+(msg [] (o <what-room <what-workplace ?_I [/pres]> $room(KIND)>))
+:: realize-only
+.
+
+"in the $room(KIND) at your work"
+(msg [] (o <what-room <what-workplace ?_you [/pres]> $room(KIND)>))
+:: realize-only
+.
+
+"in the $room(KIND) at $holder(NP) ++'s work"
+(msg [] (o <what-room <what-workplace $holder(NP) [/pres]> $room(KIND)>))
+:: realize-only
+.
+
 "in $where(ADDRESS)"
 (msg [] [address $where(ADDRESS) room $room(KIND)])
 :: realize-only
