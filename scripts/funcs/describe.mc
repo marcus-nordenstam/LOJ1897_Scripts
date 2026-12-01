@@ -1,32 +1,104 @@
-; How @self describes each place a line names, chosen as the line is voiced (formulate-utterance), carried
-; across to the listener in the line's descriptions rider: a place by its own name, which rides in its
-; address; else by a relation from a fixed point - "my house", "your work", "Bob's house"; a room, or any
-; part within a place, by its kind within its premises described so - "the bedroom in my house"; else by
-; its address.
+; How @self describes each man and each place a line names, chosen as the line is voiced
+; (formulate-utterance), carried across to the listener in the line's descriptions rider:
+; - a man by his name - with what tells him from the others of it @self holds, "Tom, Bob's son" - else
+;   the name he was known by, else a relation from a fixed point, "my son", else his kind;
+; - a place by its own name, which rides in its address; else a relation from a fixed point, "my house",
+;   "Bob's work"; a room, or any part within a place, by its kind within its premises described so, "the
+;   bedroom in my house"; else its address.
+; @self and the one the line is said to are the codec's, @i and @you.
 
 ; How far up the spatial memory a part's premises are sought.
 (define-const k-premises-climb 4)
 
-; (with-descriptions ?draft ?listener) - ?draft carrying how @self describes each place it names to
-; ?listener, in its descriptions rider: the place, then its description.
+; How many times the men a description names are described in turn: a fixed point is said by his name.
+(define-const k-description-passes 3)
+
+; (with-descriptions ?draft ?listener) - ?draft carrying how @self describes each man and place it names to
+; ?listener, and each man those descriptions name, in its descriptions rider: the one, then his
+; description.
 (define-func with-descriptions (?draft ?listener)
   (bind [] ?descriptions)
   (for-each ?place (said-places ?draft)
     (bind (concat ?descriptions [[?place (place-description ?place ?draft ?listener)]]) ?descriptions))
+  (bind (said-persons ?draft) ?pending)
+  (repeat k-description-passes
+    (bind [] ?named)
+    (for-each ?man ?pending
+      (if (and (neq ?man @self) (neq ?man ?listener) (not (described-in ?descriptions ?man)))
+          (then
+            (bind (man-description ?man ?draft ?listener) ?description)
+            (bind (concat ?descriptions [[?man ?description]]) ?descriptions)
+            (bind (concat ?named (said-persons ?description)) ?named))))
+    (bind ?named ?pending))
   (cond (case (empty ?descriptions) ?draft)
         (else (set-msg-rider ?draft descriptions ?descriptions))))
+
+; (described-in ?descriptions ?one) - ?one already has a description among the pairs ?descriptions.
+(define-func described-in (?descriptions ?one)
+  (bind @false ?found)
+  (for-each ?pair ?descriptions
+    (if (eq (nth 0 ?pair) ?one) (then (bind @true ?found) (break))))
+  ?found)
+
+; (in-list ?list ?one) - ?one is an item of ?list.
+(define-func in-list (?list ?one)
+  (bind @false ?found)
+  (for-each ?item ?list
+    (if (eq ?item ?one) (then (bind @true ?found) (break))))
+  ?found)
+
+; (man-description ?man ?line ?listener) - the man ?man as @self says him in the line ?line to ?listener.
+(define-func man-description (?man ?line ?listener)
+  (bind (any {?man /pres name ?}) ?named)
+  (bind (cond (case (substantial ?named) @nothing) (else (any {?man /past name ?}))) ?was-named)
+  (bind (cond (case (or (substantial ?named) (substantial ?was-named)) @nothing)
+              (else (identifying-belief ?man ?line ?listener @nothing)))
+        ?held)
+  (cond (case (substantial ?named) (named-description ?man ?named.target ?line ?listener))
+        (case (substantial ?was-named)
+          (bind ?was-named.target ?past)
+          (quote (o [k human] {@o /past name ?past})))
+        (case (substantial ?held) (relation-description ?held))
+        (else (kind ?man))))
+
+; (named-description ?man ?name ?line ?listener) - ?man said by his name ?name: alone when no other @self
+; holds by it could be meant, or he knows ?man only from lines that named him; else with the relation he
+; alone of them stands in to a fixed point, (o [n Tom] {<holder> /pres <label> @o}).
+(define-func named-description (?man ?name ?line ?listener)
+  (bind (unsettled-namesakes ?man) ?others)
+  (bind (cond (case (or (reported ?man) (empty ?others)) @nothing)
+              (else (identifying-belief ?man ?line ?listener (concat [?man] ?others))))
+        ?held)
+  (cond (case (substantial ?held)
+          (bind ?held.subject ?holder)
+          (bind ?held.label ?label)
+          (quote (o ?name {?holder /pres ?label @o})))
+        (else ?name)))
+
+; (unsettled-namesakes ?man) - the others @self holds by ?man's name, a man he knows only from lines
+; apart: one still unsettled is no other man.
+(define-func unsettled-namesakes (?man)
+  (bind [] ?others)
+  (for-each ?other (namesakes ?man)
+    (if (not (reported ?other)) (then (bind (concat ?others [?other]) ?others))))
+  ?others)
+
+; (relation-description ?held) - the one the belief ?held targets, said by it from its holder:
+; (o {<holder> /pres <label> @o}).
+(define-func relation-description (?held)
+  (bind ?held.subject ?holder)
+  (bind ?held.label ?label)
+  (quote (o {?holder /pres ?label @o})))
 
 ; (place-description ?place ?line ?listener) - the place ?place as @self says it in the line ?line to
 ; ?listener: by its address when that carries its name, else by the relation one fixed point holds it in,
 ; else as a room within premises said so, else by its address.
 (define-func place-description (?place ?line ?listener)
-  (bind (cond (case (named-place ?place) @nothing) (else (identifying-belief ?place ?line ?listener))) ?held)
+  (bind (cond (case (named-place ?place) @nothing) (else (identifying-belief ?place ?line ?listener @nothing))) ?held)
   (bind (cond (case (or (named-place ?place) (substantial ?held)) @nothing)
               (else (part-description ?place (spatial ?place parent) ?line ?listener k-premises-climb)))
         ?part)
-  (bind (cond (case (substantial ?held) ?held.subject) (else @nothing)) ?holder)
-  (bind (cond (case (substantial ?held) ?held.label) (else @nothing)) ?label)
-  (cond (case (substantial ?held) (quote (o {?holder /pres ?label @o})))
+  (cond (case (substantial ?held) (relation-description ?held))
         (case (substantial ?part) ?part)
         (else (address ?place))))
 
@@ -41,7 +113,7 @@
 ; when ?part is none of its rooms.
 (define-func part-description (?part ?premises ?line ?listener ?climb)
   (bind (and (is-object ?premises) (> ?climb 0)) ?within)
-  (bind (cond (case (and ?within (not (named-place ?premises))) (identifying-belief ?premises ?line ?listener))
+  (bind (cond (case (and ?within (not (named-place ?premises))) (identifying-belief ?premises ?line ?listener @nothing))
               (else @nothing))
         ?held)
   (bind (kind ?part) ?kind)
@@ -55,11 +127,12 @@
     (case (substantial ?held) @nothing)
     (else (part-description ?part (spatial ?premises parent) ?line ?listener (- ?climb 1)))))
 
-; (identifying-belief ?thing ?line ?listener) - the belief @self holds of a fixed point standing to ?thing in
-; an identifying relation he can say it by in the line ?line to ?listener: @self first, then ?listener, then
-; a man he names; never a relation the line already says of it, nor one the holder stands in to more than
-; one thing of its kind. @nothing when none qualifies.
-(define-func identifying-belief (?thing ?line ?listener)
+; (identifying-belief ?thing ?line ?listener ?among) - the belief @self holds of a fixed point standing to
+; ?thing in an identifying relation he can say it by in the line ?line to ?listener: @self first, then
+; ?listener, then a man he names; never a relation the line already says of it, nor one the holder stands
+; in to more than one thing of its kind - of more than one of the things ?among, when it is a list. @nothing
+; when none qualifies.
+(define-func identifying-belief (?thing ?line ?listener ?among)
   (bind @nothing ?best)
   (bind k-no-fixed-point-rank ?best-rank)
   (for-each ?held (every {? ? ?thing /pres})
@@ -69,24 +142,31 @@
     (if (and (< ?rank ?best-rank)
              (identifying ?label)
              (not (line-restates ?line ?thing ?holder ?label))
-             (= (held-of-kind ?holder ?label (kind ?thing)) 1))
+             (= (held-among ?holder ?label (kind ?thing) ?among) 1))
         (then (bind ?held ?best) (bind ?rank ?best-rank))))
   ?best)
 
 (define-const k-no-fixed-point-rank 3)
+(define-const k-named-fixed-point-rank 2)
 
 ; (fixed-point-rank ?holder ?listener) - how near a fixed point ?holder is to say a thing by: @self 0,
-; the listener 1, a man @self names 2, else k-no-fixed-point-rank.
+; the listener 1, a man @self names k-named-fixed-point-rank, else k-no-fixed-point-rank.
 (define-func fixed-point-rank (?holder ?listener)
   (cond (case (eq ?holder @self) 0)
         (case (and (is-object ?listener) (eq ?holder ?listener)) 1)
-        (case (and (is-a ?holder [k human]) (substantial (any {?holder /pres name ?}))) 2)
+        (case (and (is-a ?holder [k human]) (substantial (any {?holder /pres name ?}))) k-named-fixed-point-rank)
         (else k-no-fixed-point-rank)))
 
-; (held-of-kind ?holder ?label ?kind) - how many things of ?kind ?holder stands to in ?label now.
-(define-func held-of-kind (?holder ?label ?kind)
+; (held-among ?holder ?label ?kind ?among) - how many things of ?kind ?holder stands to in ?label now,
+; counting only those of the list ?among when it is one.
+(define-func held-among (?holder ?label ?kind ?among)
   (bind 0 ?count)
   (for-each ?held (every {?holder ?label ? /pres})
-    (if (and (is-object ?held.target) (is-a ?held.target ?kind))
-        (then (bind (+ ?count 1) ?count))))
+    (bind ?held.target ?thing)
+    (bind (cond (case (not (is-object ?thing)) @false)
+                (case (not (is-a ?thing ?kind)) @false)
+                (case (is-list ?among) (in-list ?among ?thing))
+                (else @true))
+          ?counted)
+    (if ?counted (then (bind (+ ?count 1) ?count))))
   ?count)
