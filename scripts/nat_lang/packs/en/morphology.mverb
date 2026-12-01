@@ -36,6 +36,26 @@ verb have  /past = had
 verb love  /pres = loves
 verb love  /past = loved
 
+; The stances of warmth, esteem and care a man holds toward another, said as states: "I liked him".
+verb like     /pres = likes
+verb like     /past = liked
+verb adore    /pres = adores
+verb adore    /past = adored
+verb dislike  /pres = dislikes
+verb dislike  /past = disliked
+verb detest   /pres = detests
+verb detest   /past = detested
+verb revere   /pres = reveres
+verb revere   /past = revered
+verb disdain  /pres = disdains
+verb disdain  /past = disdained
+verb cherish  /pres = cherishes
+verb cherish  /past = cherished
+verb begrudge /pres = begrudges
+verb begrudge /past = begrudged
+verb hate     /pres = hates
+verb hate     /past = hated
+
 verb work  /pres = works
 verb work  /past = worked
 
@@ -108,8 +128,8 @@ verb dabble   /past = dabbled
 
 ; The progressive, said of an act under way ("she is reading") and in a line that tells what was
 ; going on ("she was drinking"): the aux in the line's tense, then the participle - the base and
-; -ing unless a verb lists its own. A state English never says that way (be, have, know, love,
-; hear, see, smell) lists `-`; a verb whose progressive in a telling would mean "on the way to"
+; -ing unless a verb lists its own. A state English never says that way (be, have, know, love and
+; the other stances, hear, see, smell) lists `-`; a verb whose progressive in a telling would mean "on the way to"
 ; (die) lists `/told = -` and is told simple, though a man at it is dying. What kept going on - a
 ; run of one act told as what was going on - is the same participle after keep: "she kept drinking".
 ; What is due, an act not begun, is said after "has to": "she has to read".
@@ -121,6 +141,15 @@ verb be       /prog = -
 verb have     /prog = -
 verb know     /prog = -
 verb love     /prog = -
+verb like     /prog = -
+verb adore    /prog = -
+verb dislike  /prog = -
+verb detest   /prog = -
+verb revere   /prog = -
+verb disdain  /prog = -
+verb cherish  /prog = -
+verb begrudge /prog = -
+verb hate     /prog = -
 verb hear     /prog = -
 verb see      /prog = -
 verb smell    /prog = -

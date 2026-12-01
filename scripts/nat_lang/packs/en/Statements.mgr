@@ -1439,15 +1439,35 @@ $form(FORM)
 :: curt
 .
 
-; --- STANCE VERBS (trust / distrust / suspect) -------------------------------
+; --- STANCE VERBS (the bands of warmth, esteem, care; trust / distrust / suspect) ---
 ; Yes/No answers render without these; the statement forms are for volunteering
-; ("I suspect Mr Hale") and the parse direction.
+; ("I suspect Mr Hale"), for what a man thought of another ("I liked him") and the parse direction.
 " $sub_np(NP) trusts $value(NP) "
 {$sub_np(NP) /pres trust $value(NP)} .
 " $sub_np(NP) distrusts $value(NP) "
 {$sub_np(NP) /pres distrust $value(NP)} .
 " $sub_np(NP) suspects $value(NP) "
 {$sub_np(NP) /pres suspect $value(NP)} .
+" $sub_np(NP) $verb(VERB|like) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|like) like $value(NP)} .
+" $sub_np(NP) $verb(VERB|adore) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|adore) adore $value(NP)} .
+" $sub_np(NP) $verb(VERB|dislike) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|dislike) dislike $value(NP)} .
+" $sub_np(NP) $verb(VERB|detest) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|detest) detest $value(NP)} .
+" $sub_np(NP) $verb(VERB|revere) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|revere) revere $value(NP)} .
+" $sub_np(NP) $verb(VERB|disdain) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|disdain) disdain $value(NP)} .
+" $sub_np(NP) $verb(VERB|cherish) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|cherish) cherish $value(NP)} .
+" $sub_np(NP) $verb(VERB|love) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|love) love $value(NP)} .
+" $sub_np(NP) $verb(VERB|begrudge) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|begrudge) begrudge $value(NP)} .
+" $sub_np(NP) $verb(VERB|hate) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|hate) hate $value(NP)} .
 " $sub_np(NP) admires $value(NP) "
 {$sub_np(NP) /pres admire $value(NP)} .
 " $sub_np(NP) despises $value(NP) "

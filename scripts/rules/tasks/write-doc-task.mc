@@ -30,6 +30,7 @@
                   -{@self WRITE ?doc ? /succ /caused_by ?write-doc}
         (bind (formulate-utterance ?sentence @nothing) ?vetted)
         (bind (vetted-line ?vetted) ?writing)
+        (when (substantial ?writing))
         (effects (maintain-proposal {@self WRITE ?doc ?writing} [/cost (vetted-cost ?vetted)]))))
     ; The sentence is a composed msg, freshly built at each fire, so the done-test
     ; wildcards it and leans on /caused_by to scope the record to THIS activation.
