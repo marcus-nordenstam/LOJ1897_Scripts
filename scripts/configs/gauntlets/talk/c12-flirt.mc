@@ -32,7 +32,7 @@
 (define-func c12-court (?suitor ?beloved)
   (enter-mind ?suitor)
   (observe ?beloved): ?c12-beloved
-  (begin-belief {@self friend ?c12-beloved})
+  (debug-befriend ?c12-beloved)
   (feel-stance ?c12-beloved attraction 2.5)
   (exit-mind))
 

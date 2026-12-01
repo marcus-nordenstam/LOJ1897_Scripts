@@ -192,7 +192,7 @@
   (initialize-minds)
   (enter-mind ?hailer)
   (observe ?outbid): ?owed
-  (begin-belief {@self friend ?owed})
+  (debug-befriend ?owed)
   (begin-belief {@self obligation {@self hail ?owed} ?owed})
   (exit-mind)
   (enter-mind ?outbid)

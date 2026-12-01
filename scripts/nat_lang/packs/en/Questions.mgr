@@ -1,10 +1,6 @@
 
 :QS
 
-"can you identify $np(Q_NP)"
-(qs [] (what-name $np(Q_NP) [/pres]))
-.
-
 
 ; A question is said bare, "Which Tom?"; the wrapped forms after it are how it may also be heard.
 "$qs_phrase(QSP) ++?"
@@ -234,6 +230,9 @@
 .
 "who was $np(Q_NP)"
 (what-name $np(Q_NP) [/past])
+.
+"can you identify $np(Q_NP)"
+(what-name $np(Q_NP) [/pres])
 .
 
 
@@ -794,7 +793,7 @@
 .
 
 ; --- More ways to ask the questions above -----------------------------------
-"[what do they call you|what do people call you|what name do you go by]"
+"[what is your name|what do they call you|what do people call you|what name do you go by]"
 (what-name ?_you [/pres])
 .
 "[when is your birthday|what is your date of birth]"

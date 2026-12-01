@@ -15,7 +15,7 @@
 (define-func aimed-court (?suitor ?beloved)
   (enter-mind ?suitor)
   (observe ?beloved): ?ac-beloved
-  (begin-belief {@self friend ?ac-beloved})
+  (debug-befriend ?ac-beloved)
   (feel-stance ?ac-beloved attraction 2.5)
   (exit-mind))
 
