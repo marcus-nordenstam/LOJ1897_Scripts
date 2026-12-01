@@ -1,4 +1,3 @@
-(include "../macros/money-macros.mc")
 
 ; (money-cost-util ?balance ?price): the FELT utility of a coin cost, scaled by the
 ; actor's marginal value of money - dear to a pauper (a thin carrying-cash-pile diverges toward the
@@ -6,8 +5,8 @@
 (define-func money-cost-util (?balance ?price)
   (flip (<= ?price 0)
         0.0
-        (* (* /float (/ (money_reference_balance) (max /float (money_reserve_balance) ?balance)) ?price)
-           (money_utility_scale))))
+        (* (* /float (/ k-money-reference-balance (max /float k-money-reserve-balance ?balance)) ?price)
+           k-money-utility-scale)))
 
 ; (seed-carrying-cash-pile ?h): a new human's carrying-cash-pile - an empty coin pile stowed about him,
 ; which he feels - and his yearly pay day. Called by every creation path: the founder pass,
@@ -19,7 +18,7 @@
   (spatial-write ?carrying-cash-pile gripped-by ?h /env)
   (set-hidden ?carrying-cash-pile @true)
   (set-attr ?h carrying-cash-pile ?carrying-cash-pile)
-  (register-annual-func (wage_payday_month) (wage_payday_day) pay-wage ?h))
+  (register-annual-func k-wage-payday-month k-wage-payday-day pay-wage ?h))
 
 ; (pay-wage ?h): the year's wage into ?h's carrying-cash-pile - the income of the level his line
 ; on any wage book carries. Run by the calendar on his pay day; the books are the authority.

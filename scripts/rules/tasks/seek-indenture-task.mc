@@ -10,7 +10,6 @@
 ;; row at trainee - exactly the apprentice's starting rank.
 ;; ----------------------------------------------------------------------------
 
-;(include "../../macros/founding.mc")
 
 ;(task {@self seek-indenture ?art}:?seek-indenture
 ;  (tar [k document] @object)

@@ -35,26 +35,11 @@
 ; window, and the task walks to the <place> and eats there. The ended act-belief IS the meal
 ; memory (target = the meal occasion, aux = the place); there is no separate dine record.
 
-(include "../../macros/intensity-macros.mc")
-(include "../../macros/collection-macros.mc")
-(include "../../macros/money-macros.mc")
-(include "../../macros/physiology-macros.mc")
-
-; THE STARVATION DRIVE - the banded escalation ladder for hunger past its window.
-; The starving tail (below) all gate on appetite > 1.3, so this always sits in the
-; CRISIS band (starving is an acute emergency, above every routine need); the ladder
-; keeps the sub-need shape for any future re-gating. Value climbs convex toward collapse.
-; (define-macro starve-drive ()
-;   (homeostatic-banded appetite 2.0
-;     [/want   0.0  0   500]
-;     [/need   0.45 300 900]
-;     [/crisis 0.9  600 1000]))
-
 
 ; ---- the meal desires (propose {@self eat [k <meal>] <place>}) -------------
 
 ; The hours since a meal of a kind within which he does not have another.
-(define-macro ate-lately-hours () 3)
+(define-const k-ate-lately-hours 3)
 
 ; BREAKFAST - at home: you breakfast in the house you woke in or not at all.
 (driver want-breakfast-driver
@@ -179,7 +164,7 @@
 (define-func ate-lately (?meal)
   (bind @false ?lately)
   (for-each ?eat (every {@self eat ?meal ? /succ /ever})
-    (if (< (+ /float (elapsed /minutes ?eat) 0.0) (* /float (minutes_per_hour) (ate-lately-hours)))
+    (if (< (+ /float (elapsed /minutes ?eat) 0.0) (* /float k-minutes-per-hour k-ate-lately-hours))
         (then (bind @true ?lately) (break))))
   ?lately)
 

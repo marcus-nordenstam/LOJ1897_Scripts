@@ -1,4 +1,4 @@
-(define-macro identity-machiavellian-min () 0.65)
+(define-const k-identity-machiavellian-min 0.65)
 
 (think classify-machiavellian-identity
   (rng-stream behaviour)
@@ -6,5 +6,5 @@
               {@self class-situation ?}
     (effects
       (mint-band {@self role}
-        (>= ?machiavellianism (identity-machiavellian-min))
+        (>= ?machiavellianism k-identity-machiavellian-min)
         [k machiavellian-role] 0.5))))

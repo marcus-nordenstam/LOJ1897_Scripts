@@ -5,7 +5,6 @@
 ; space he lands in. No rule holds a point.
 ; ----------------------------------------------------------------------------
 
-(include "../macros/tunables.mc")
 
 ; ?x is inside ?place, a building or a unit of one.
 (define-func within-place (?x ?place)

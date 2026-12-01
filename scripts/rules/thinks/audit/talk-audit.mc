@@ -38,7 +38,7 @@
 
 (audit audit-talks-with-one-man-an-hour
   (role ?other [k human] {? participant ?other}
-    (when (> (talks-with-lately ?other) (k-talks-with-one-man-an-hour)))
+    (when (> (talks-with-lately ?other) k-talks-with-one-man-an-hour))
     (effects
       (debug-print "talk-limit: @self began (talks-with-lately ?other) talks with ?other within the hour")
       (expect @false "talk: more talks begun with one man within an hour than k-talks-with-one-man-an-hour"))))
@@ -64,7 +64,7 @@
                  (not (taking-up ?speaker))
                  (not (turning-down ?speaker))
                  (> (elapsed /minutes /float (bb-public-read-rec ?talk bbk-hail @self line))
-                    (/ /float (k-hail-answer-minutes) 2))))
+                    (/ /float k-hail-answer-minutes 2))))
       (effects
         (bind (proposed {@self take-up ?speaker}) ?take-up-proposed)
         (bind (outbids {@self take-up ?speaker}) ?outbid-by)

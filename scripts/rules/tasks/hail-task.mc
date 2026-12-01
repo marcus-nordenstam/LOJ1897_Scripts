@@ -30,6 +30,13 @@
 ; it lets go of a new talk it made that nobody is on (let-go-talk).
 ; ----------------------------------------------------------------------------
 
+; (hail-taken-up ?partner ?hail) - @self's hail of ?partner is taken up: he holds his part in the talk
+; it was made in, and the hail is done.
+(define-func hail-taken-up (?partner ?hail)
+  (if (not (in-talk @self (hail-talk @self ?partner)))
+      (then (add-participant (hail-talk @self ?partner) ?hail)))
+  (set-outcome ?hail /succ))
+
 (task {@self hail ?partner}:?hail
   (belief-timeout 15 min)
   (construed-act social-act)
@@ -46,17 +53,14 @@
     (forget-turned-down ?partner))
   (cease
     (if (hail-accepted ?partner)
-        (then
-          (if (not (in-talk @self (hail-talk @self ?partner)))
-              (then (add-participant (hail-talk @self ?partner) ?hail)))
-          (set-outcome ?hail /succ)))
+        (then (hail-taken-up ?partner ?hail)))
     (if (hail-turned-down ?partner)
         (then (note-turned-down ?partner)))
     (clear-hail ?partner)
     (clear-hail-in (bb-read ?hail talk))
     (let-go-talk (bb-read ?hail talk)))
   (opening-transition
-    (give-up (k-hail-answer-minutes) min)
+    (give-up k-hail-answer-minutes min)
     (sequence
       (stage
         (effects
@@ -78,7 +82,9 @@
         (effects
           (if (hailed-by ?partner)
               (then (set-hail-state ?partner taken)))
-          (done-opening-transition ?hail)))))
+          (if (hail-accepted ?partner)
+              (then (hail-taken-up ?partner ?hail))
+              (else (done-opening-transition ?hail)))))))
   (try
     (lint-waive cacheable-read-in-when)
     (when (hail-accepted ?partner))

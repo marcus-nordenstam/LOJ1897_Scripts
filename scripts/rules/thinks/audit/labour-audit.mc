@@ -44,7 +44,7 @@
   (belief ?held {@self job ?job}:?held
     (when (and (/ (seconds-between (time seconds) (start-time ?held)) 86400.0): ?held-days
                (>= ?held-days 30.0)
-               (>= (days-since-last-float {@self work ? /succ}) ?held-days)))
+               (>= (days-since-last-float <{@self work ? /succ}>:@o) ?held-days)))
     (effects
       (debug-print "labour audit: @self has held ?job ?held-days days and concluded no day's work since")
       (expect @false "labour: held a job a month or more and concluded no day's work since the hire"))))

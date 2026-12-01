@@ -28,7 +28,6 @@
 ; Delivering ENDS the pregnancy's physiology - pregnant-when / pregnant-by.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 (include "../../funcs/human-traits.mc")
 (include "../../funcs/age.mc")
 (include "../../funcs/money.mc")
@@ -38,7 +37,7 @@
   (xaction ?xgive-birth)
   (presentation
     (preroll 0.0) (in 0.5) (out 0.5))
-  (duration (seconds (birth_labour_minutes) min))
+  (duration (seconds k-birth-labour-minutes min))
   (effects
     ; Born where the mother is. A woman with no room under her cannot deliver -
     ; there would be nowhere to put the child. It lies on the free standing spot

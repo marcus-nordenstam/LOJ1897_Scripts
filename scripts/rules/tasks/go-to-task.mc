@@ -17,7 +17,6 @@
 ;   otherwise                                   -> WALK to the spot he will stand on
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 ; A destination go-to cannot take: a room or an exterior space, which he goes INTO.
 (define-func go-into-space (?dest)

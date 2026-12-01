@@ -9,7 +9,6 @@
 ; searches for one first.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/acquisition-macros.mc")
 
 (task {@self steal ?victim ?kind}:?steal
   (salient)

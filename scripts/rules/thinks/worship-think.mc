@@ -5,7 +5,6 @@
 ;                      attending discharges (reflexes/obligation-worship.mc).
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 ; A devout man's standing duty to his parish, the church org he is a member of, held while he
 ; is devout.
@@ -13,7 +12,7 @@
   (belief {@self devoutness ?devoutness}
               {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
     (role ?church [k church-org] {@self member-of ?church}
-      (when (>= ?devoutness (k-devout-min)))
+      (when (>= ?devoutness k-devout-min))
       (effects (maintain-belief {@self duty-to ?church attend-church-service})))))
 
 ; Sunday turns the duty into the day's obligation to attend the service, once: an obligation
@@ -23,9 +22,9 @@
     (effects (learn-service-hours ?church))))
 (think sabbath
   (role ?church {@self duty-to ?church attend-church-service}:?duty
-    (when (and (= (time weekday) (sunday_weekday))
+    (when (and (= (time weekday) k-sunday-weekday)
                (none {@self obligation {@self attend-church-service} ?church})
-               (>= (days-since-last {@self obligation {@self attend-church-service} ?church /past}) 1)))
+               (>= (days-since-last <{@self obligation {@self attend-church-service} ?church /past}>:@o) 1)))
     (effects
       (begin-belief {@self obligation {@self attend-church-service} ?church /caused_by ?duty}))))
 
@@ -34,7 +33,7 @@
 (think sabbath-lapsed
   (role ?church {@self duty-to ?church attend-church-service}:?duty
                 {@self obligation {@self attend-church-service} ?church}:?obligation
-    (when (!= (time weekday) (sunday_weekday)))
+    (when (!= (time weekday) k-sunday-weekday))
     (effects
       (mint-pressure-caused [k obligation-strain] @nothing 168.0 ?duty)
       (end-belief ?obligation))))

@@ -10,7 +10,6 @@
 ;                 intent ends; turned away, it stands and he applies elsewhere.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (driver {@self intent {@self get-job}}:?intent
   (aspect labour)
@@ -18,7 +17,7 @@
   (and
     (try
       (role ?job {?job offered-to @self}
-        (when (and (hours (business_open_hour) (business_close_hour))
+        (when (and (hours k-business-open-hour k-business-close-hour)
                    -{@self accept-job-offer ?job /succ}
                    -{@self accept-job-offer ?job /fail}))
         (effects (maintain-proposal {@self accept-job-offer ?job}))))
@@ -32,7 +31,7 @@
                      {?job job-id ?}
                      -{? job ?job}
                      (select (score 1) (policy roulette))
-            (when (and (hours (business_open_hour) (business_close_hour))
+            (when (and (hours k-business-open-hour k-business-close-hour)
                        (kind ?job): ?jk
                        (flip (table-match occupations job ?jk class-floor ?cf0) ?cf0 [k lower]): ?cf
                        (>= (cond
@@ -49,12 +48,12 @@
     (try
       (belief -{@self apply-for ? /pres}
         (role ?board [k church-building] (select (score (near @self ?board)) (policy roulette unknown-last))
-          (when (and (hours (business_open_hour) (business_close_hour))
-                     (>= (days-since-last {@self read-job-board ?board /succ}) (board_visit_days))))
+          (when (and (hours k-business-open-hour k-business-close-hour)
+                     (>= (days-since-last <{@self read-job-board ?board /succ}>:@o) k-board-visit-days)))
           (effects (maintain-proposal {@self read-job-board ?board})))))
 
     (try
       (role -?church [k church-building])
-      (when (and (hours (business_open_hour) (business_close_hour))
+      (when (and (hours k-business-open-hour k-business-close-hour)
                  -{@self find-building [k church-building] ? /fail}))
       (effects (maintain-proposal {@self find-building [k church-building] (current-exterior @self)})))))

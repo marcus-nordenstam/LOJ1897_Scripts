@@ -5,7 +5,7 @@
 ; maintain-proposal that withdraws itself when the reason goes; the act, concluding /succ,
 ; spends the grievance that caused it (spend-grievance), as an unlawful outlet's intent does.
 ;
-; These roll against (k-grievance-rate) rather than (crime-scale): switching crime
+; These roll against k-grievance-rate rather than (crime-scale): switching crime
 ; off must not also switch off the town's lawful answers to a grievance.
 ;
 ; The prosocial disposition tilt is the inverse of the aggressive one - the polite
@@ -25,7 +25,7 @@
       {@self pressure [k injustice] ?target}:?pressure
       -{@self report-crime ?target /succ /caused_by ?pressure}
       (when (or {@self report-crime ?target}
-                (latch-eval (chance (* (k-grievance-rate)
+                (latch-eval (chance (* k-grievance-rate
                                        (* 0.5 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self report-crime ?target} /caused_by ?pressure)))))
@@ -39,7 +39,7 @@
       {@self pressure [k resource-scarcity] ?target}:?pressure
       -{@self report-crime ?target /succ /caused_by ?pressure}
       (when (or {@self report-crime ?target}
-                (latch-eval (chance (* (k-grievance-rate)
+                (latch-eval (chance (* k-grievance-rate
                                        (* 0.3 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self report-crime ?target} /caused_by ?pressure)))))
@@ -56,7 +56,7 @@
       {@self pressure [k exposure-risk] ?target}:?pressure
       -{@self confess-letter ?target /succ /caused_by ?pressure}
       (when (or {@self confess-letter ?target}
-                (latch-eval (chance (* (k-grievance-rate)
+                (latch-eval (chance (* k-grievance-rate
                                        (* 0.2 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self confess-letter ?target} /caused_by ?pressure)))))
@@ -70,7 +70,7 @@
       {@self pressure [k moral-violation] ?target}:?pressure
       -{@self confess-letter ?target /succ /caused_by ?pressure}
       (when (or {@self confess-letter ?target}
-                (latch-eval (chance (* (k-grievance-rate)
+                (latch-eval (chance (* k-grievance-rate
                                        (* 0.5 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self confess-letter ?target} /caused_by ?pressure)))))

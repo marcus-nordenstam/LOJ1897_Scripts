@@ -9,8 +9,6 @@
 ; he would have bought appears (tasks/stock-larder-task.mc, actions/STOCK-LARDER.mc).
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
-(include "../../macros/collection-macros.mc")
 
 ; ---- the pressure: the kitchen larder is low --------------------------------
 ; The kitchen resolves from the cook's own spatial index of the home.
@@ -19,7 +17,7 @@
   (role ?household [k household] {@self member-of ?household} (cooks-for ?household)
     (role ?home {@self home ?home}
                 (spatial ?home room [k kitchen]): ?kitchen
-      (when (< (believed-pile-count ?kitchen [k food]) (larder_low_water)))
+      (when (< (believed-pile-count ?kitchen [k food]) k-larder-low-water))
       (declare-utility duty)
       (effects (maintain-proposal {@self stock-larder ?kitchen} /quit-trying-on-fail)))))
 

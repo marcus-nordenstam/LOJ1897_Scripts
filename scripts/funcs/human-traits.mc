@@ -112,8 +112,6 @@
   (record [k plain-looking] 4)
   (record [k beautiful]     2))
 
-(include "../macros/tunables.mc")
-(include "../macros/physiology-macros.mc")
 
 ; One CONTINUOUS genetic trait (the Big-Five aspects, the dark tetrad,
 ; attractiveness, the physicals). Parentless: N(mean, sigma) about the
@@ -125,9 +123,9 @@
 (define-func trait-value (?trait ?mean ?sigma ?mother ?father)
   (tolerate (and (substantial ?mother) (substantial ?father))): ?has-parents
   (flip ?has-parents
-        (clamp (+ (* (trait_heritability) (attr ?mother ?trait))
-                  (* (trait_heritability) (attr ?father ?trait))
-                  (* (- 1.0 (* 2.0 (trait_heritability))) ?mean)
+        (clamp (+ (* k-trait-heritability (attr ?mother ?trait))
+                  (* k-trait-heritability (attr ?father ?trait))
+                  (* (- 1.0 (* 2.0 k-trait-heritability)) ?mean)
                   (sample-gaussian 0.0 ?sigma))
                0.0 1.0)
         (clamp (sample-gaussian ?mean ?sigma) 0.0 1.0)))
@@ -189,18 +187,18 @@
       (then (bind ?t ?hi-trait) (bind ?mean ?hi-mean) (bind ?dev ?hi-dev)))
     (if (< ?dev ?lo-dev)
       (then (bind ?t ?lo-trait) (bind ?mean ?lo-mean) (bind ?dev ?lo-dev))))
-  (if (and (substantial ?hi-trait) (< ?hi-dev (standout_delta)))
+  (if (and (substantial ?hi-trait) (< ?hi-dev k-standout-delta))
     (then
       (set-attr ?h ?hi-trait
-        (clamp (+ ?hi-mean (standout_delta) (* (rng-unit) (standout_jitter))) 0.0 1.0))))
+        (clamp (+ ?hi-mean k-standout-delta (* (rng-unit) k-standout-jitter)) 0.0 1.0))))
   ; The low pick is only distinct from the high pick when the table has two rows
   ; to choose between; with one it would undo the push just made.
   (if (and (substantial ?lo-trait)
            (not (= ?lo-trait ?hi-trait))
-           (> ?lo-dev (- 0.0 (standout_delta))))
+           (> ?lo-dev (- 0.0 k-standout-delta)))
     (then
       (set-attr ?h ?lo-trait
-        (clamp (- ?lo-mean (standout_delta) (* (rng-unit) (standout_jitter))) 0.0 1.0)))))
+        (clamp (- ?lo-mean k-standout-delta (* (rng-unit) k-standout-jitter)) 0.0 1.0)))))
 
 ; The permanent lineage anchor, seeded ONCE from the origin class. class-situation
 ; is later re-derived from breeding + prestige + wealth, so breeding must not
@@ -208,9 +206,9 @@
 ; derivation acyclic.
 (define-func breeding-for-class (?class)
   (switch (kind ?class)
-    (on [k upper]  (breeding_upper))
-    (on [k middle] (breeding_middle))
-    (else (breeding_lower))))
+    (on [k upper]  k-breeding-upper)
+    (on [k middle] k-breeding-middle)
+    (else k-breeding-lower)))
 
 ; The school ?h is taught to write in: a child learns its mother's, anyone else the one
 ; its class buys.
@@ -283,8 +281,8 @@
   (seed-looks ?h ?gender)
   (seed-continuous-traits ?h ?gender ?mother ?father)
   (accentuate-traits ?h ?gender)
-  (set-attr ?h chronotype (clamp (sample-gaussian 0.0 (chronotype_sigma_hours))
-                                 (- 0.0 (chronotype_max_hours)) (chronotype_max_hours))))
+  (set-attr ?h chronotype (clamp (sample-gaussian 0.0 k-chronotype-sigma-hours)
+                                 (- 0.0 k-chronotype-max-hours) k-chronotype-max-hours)))
 
 ; The body at rest: the drives run_physiology advances from here.
 (define-func seed-human-vitals (?h)

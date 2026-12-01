@@ -47,9 +47,9 @@
 ; Envy of ?other's fortune, over what @self knows of it.
 (define-func feel-envy (?other ?gap)
   (if (any {?other prestige ?}): ?fortune
-      (then (mint-emotion-caused [k envy] ?other (* (standing-envy-hours) ?gap) ?fortune))
+      (then (mint-emotion-caused [k envy] ?other (* k-standing-envy-hours ?gap) ?fortune))
       (else (if (any {?other wealth ?}): ?riches
-                (then (mint-emotion-caused [k envy] ?other (* (standing-envy-hours) ?gap) ?riches))))))
+                (then (mint-emotion-caused [k envy] ?other (* k-standing-envy-hours ?gap) ?riches))))))
 
 ; His conduct on ?dim against @self's own standard, felt on esteem, warmth and trust.
 (define-func feel-conduct (?other ?dim ?cause)
@@ -57,8 +57,8 @@
   (if (and (substantial ?theirs)
            (table-match conduct_stance dim ?dim esteem ?we warmth ?ww trust ?wt))
       (then
-        (bind (+ (caring-base) (band-virtue @self ?dim 0.5)) ?caring)
-        (bind (* (standing-felt-scale) (* ?caring (* (- ?theirs 0.5) 2.0))) ?pull)
+        (bind (+ k-caring-base (band-virtue @self ?dim 0.5)) ?caring)
+        (bind (* k-standing-felt-scale (* ?caring (* (- ?theirs 0.5) 2.0))) ?pull)
         (feel-stance ?other esteem (* ?we ?pull) ?cause)
         (feel-stance ?other warmth (* ?ww ?pull) ?cause)
         (feel-stance ?other trust (* ?wt ?pull) ?cause))))
@@ -69,25 +69,25 @@
   (any {?other class-situation ?their-class=@nothing})
   (if (and (substantial ?my-class) (substantial ?their-class))
       (then (feel-stance ?other warmth
-                         (* (standing-felt-scale)
+                         (* k-standing-felt-scale
                             (flip (= ?my-class ?their-class)
-                                  (class-match-warmth)
-                                  (- 0.0 (class-mismatch-warmth))))
+                                  k-class-match-warmth
+                                  (- 0.0 k-class-mismatch-warmth)))
                          ?cause))))
 
 ; A fortune above @self's own, felt as envy and on esteem.
 (define-func feel-fortune (?other ?cause)
   (bind (fortune-gap ?other) ?gap)
-  (if (> ?gap (envy-gap-min))
+  (if (> ?gap k-envy-gap-min)
       (then
-        (feel-stance ?other esteem (* (standing-felt-scale) (- 0.0 (* (envy-esteem) ?gap))) ?cause)
+        (feel-stance ?other esteem (* k-standing-felt-scale (- 0.0 (* k-envy-esteem ?gap))) ?cause)
         (feel-envy ?other ?gap))))
 
 ; The company he keeps: his friendship with a man @self dislikes, felt on warmth.
 (define-func feel-company (?other ?companion ?cause)
   (bind (min (stance ?companion warmth) 0.0) ?ill)
   (if (< ?ill 0.0)
-      (then (feel-stance ?other warmth (* (standing-felt-scale) (* (transitive-warmth) ?ill)) ?cause))))
+      (then (feel-stance ?other warmth (* k-standing-felt-scale (* k-transitive-warmth ?ill)) ?cause))))
 
 ; Does @self's orientation draw him to ?other's sex? An unknown orientation reads as the common one.
 (define-func drawn-to (?same-sex)
@@ -106,8 +106,8 @@
   (if (and (substantial ?my-sex) (substantial ?their-sex)
            (drawn-to (= ?my-sex ?their-sex))
            -{@self (kin-labels) ?other}
-           (or (< ?my-age 0.0) (>= ?my-age (adult-age)))
-           (or (< ?their-age 0.0) (>= ?their-age (adult-age)))
+           (or (< ?my-age 0.0) (>= ?my-age k-adult-age))
+           (or (< ?their-age 0.0) (>= ?their-age k-adult-age))
            (table-match mate_value_weights gender ?my-sex looks ?w-looks status ?w-status))
       (then
         (any {?other attractiveness ?their-looks=-1.0})
@@ -115,14 +115,14 @@
         (bind (+ (* ?w-looks (max ?their-looks 0.0))
                  (* ?w-status (max ?their-prestige 0.0))) ?value)
         (if (and (>= ?my-age 0.0) (>= ?their-age 0.0))
-            (then (bind (- ?value (* (age-gap-penalty) (/ (difference ?my-age ?their-age) 10.0))) ?value)))
+            (then (bind (- ?value (* k-age-gap-penalty (/ (difference ?my-age ?their-age) 10.0))) ?value)))
         (if (> ?value 0.0)
             (then
-              (feel-stance ?other attraction (* ?value (attraction-felt-scale)) ?cause)
+              (feel-stance ?other attraction (* ?value k-attraction-felt-scale) ?cause)
               (if (any {?other attractiveness ?}): ?looks
-                  (then (mint-emotion-caused [k longing] ?other (* (longing-hours) ?value) ?looks))
+                  (then (mint-emotion-caused [k longing] ?other (* k-longing-hours ?value) ?looks))
                   (else (if (any {?other prestige ?}): ?standing
-                            (then (mint-emotion-caused [k longing] ?other (* (longing-hours) ?value)
+                            (then (mint-emotion-caused [k longing] ?other (* k-longing-hours ?value)
                                                        ?standing))))))))))
 
 ; Everything @self knows of him, felt at once: what meeting him is.

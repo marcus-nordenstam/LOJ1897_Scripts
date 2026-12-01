@@ -14,8 +14,9 @@
 ; conversation cannot keep. A hail is always answered, one way or the other. Once in it, his part there
 ; is what he says and how he leaves (drivers/stay-in-talk-driver.mc).
 ; HOW IT OPENS (opening-transition), in transition from its start: begun, it is finished whatever
-; his proposer does. He gives the response the opening asks for, then takes ?partner in. ?partner's
-; hail ended by then leaves nothing to take up, and ?partner's talk full by then has no seat for him:
+; his proposer does. He gives the response the opening asks for, then takes ?partner in, and the
+; transition holds until ?partner is in the talk with him: a hail taken up is a talk both are in.
+; ?partner's hail ended by then leaves nothing to take up, and ?partner's talk full by then has no seat for him:
 ; either fails the take-up.
 ; ----------------------------------------------------------------------------
 
@@ -27,6 +28,7 @@
   (category enter-talk (scope (talk-with ?partner)))
   (tar @excl [k human] @object)
   (preparatory)
+  (success-cond (in-same-talk @self ?partner))
   (opening-transition
     (give-up 2 min)
     (sequence
@@ -39,12 +41,14 @@
                 (bind (as-reply-to (hail-response ?opening.target) ?opening) ?response)
                 (maintain-intent {@self intent {@self SAY ?response ?partner}})))))
       (stage
+        (bind (hail-talk ?partner @self) ?talk)
         (effects
           (if (add-hailed-participant ?partner ?take-up)
-              (then
-                (set-hail-state ?partner taken)
-                (done-opening-transition ?take-up))
+              (then (set-hail-state ?partner taken))
               (else
                 (set-hail-state ?partner turned-down)
-                (set-outcome ?take-up /fail)))))))
+                (set-outcome ?take-up /fail)))))
+      (stage
+        (when (substantial (bb-public-any ?talk bbk-roster ?partner)))
+        (effects (done-opening-transition ?take-up)))))
   (try (effects (set-outcome ?take-up /succ))))

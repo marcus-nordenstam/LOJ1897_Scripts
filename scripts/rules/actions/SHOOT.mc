@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; SHOOT - one shot at ?foe, LETHAL: a landed shot through the head kills, a graze wounds
-; the hand and may still kill (blow_succumb_prob), and either hurts. Witnesses see it;
+; the hand and may still kill k-blow-succumb-prob, and either hurts. Witnesses see it;
 ; blame is runtime, never on the shot.
 ; ----------------------------------------------------------------------------
 
@@ -14,9 +14,9 @@
   (effects
     (switch (land-blow)
       (on hit   (yield-evidence ?foe [k head] [k puncture-wound])
-                (inflict-pain ?foe (shot_hit_pain))
+                (inflict-pain ?foe k-shot-hit-pain)
                 (kill-blow ?foe shoot))
       (on graze (yield-evidence ?foe [k right-hand] [k puncture-wound])
-                (inflict-pain ?foe (shot_graze_pain))
-                (if (chance (blow_succumb_prob)) (then (kill-blow ?foe shoot)))))
+                (inflict-pain ?foe k-shot-graze-pain)
+                (if (chance k-blow-succumb-prob) (then (kill-blow ?foe shoot)))))
     (set-outcome ?SHOOT /succ)))

@@ -20,7 +20,7 @@
          0.02 0.98): ?p
   (rng-unit): ?u
   (if (>= ?u (+ ?p 0.30))
-      (then (bb-public-maintain @self whiffed @self (whiff_ttl_seconds))))
+      (then (bb-public-maintain @self whiffed @self k-whiff-ttl-seconds)))
   (cond
     (case (< ?u ?p) hit)
     (case (< ?u (+ ?p 0.30)) graze)

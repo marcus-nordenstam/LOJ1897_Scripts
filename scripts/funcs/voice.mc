@@ -5,11 +5,11 @@
 ; not here: the language layer reads that off her own self.
 ; ----------------------------------------------------------------------------
 
-(define-macro class-deference () 1)
-(define-macro owed-deference () 1)
-(define-macro closeness-familiarity () 2)
-(define-macro formal-deference () 1)
-(define-macro deferential-deference () 2)
+(define-const k-class-deference 1)
+(define-const k-owed-deference 1)
+(define-const k-closeness-familiarity 2)
+(define-const k-formal-deference 1)
+(define-const k-deferential-deference 2)
 
 ; (voice-line ?msg ?audience) - ?msg as @self says it to ?audience. A broadcast takes no register
 ; toward a listener; a line to a talk is said as formally as its most deferential participant
@@ -51,9 +51,9 @@
 (define-func deference-toward (?person)
   (bind (class-rank @self) ?own)
   (bind (class-rank ?person) ?theirs)
-  (+ (flip (and (>= ?own 0) (>= ?theirs 0)) (* (class-deference) (- ?theirs ?own)) 0)
-     (+ (flip (any {@self owe ?person}) (owed-deference) 0)
-        (flip (closeness ?person friend+) (- 0 (closeness-familiarity)) 0))))
+  (+ (flip (and (>= ?own 0) (>= ?theirs 0)) (* k-class-deference (- ?theirs ?own)) 0)
+     (+ (flip (any {@self owe ?person}) k-owed-deference 0)
+        (flip (closeness ?person friend+) (- 0 k-closeness-familiarity) 0))))
 
 (define-func talk-deference (?talk)
   (bind @nothing ?most)
@@ -66,10 +66,10 @@
 
 (define-func what-formality (?deference)
   (cond
-    (case (>= ?deference (deferential-deference)) deferential)
-    (case (>= ?deference (formal-deference)) formal)
-    (case (<= ?deference (- 0 (deferential-deference))) intimate)
-    (case (<= ?deference (- 0 (formal-deference))) familiar)
+    (case (>= ?deference k-deferential-deference) deferential)
+    (case (>= ?deference k-formal-deference) formal)
+    (case (<= ?deference (- 0 k-deferential-deference)) intimate)
+    (case (<= ?deference (- 0 k-formal-deference)) familiar)
     (else @nothing)))
 
 (define-func bond-to (?person)

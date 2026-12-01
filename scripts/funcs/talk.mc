@@ -36,10 +36,6 @@
 ; opening and parting lines, and whether a man has taken him up.
 ; ----------------------------------------------------------------------------
 
-(include "../macros/tunables.mc")
-(include "../macros/formulaic-macros.mc")
-(include "../macros/leisure-macros.mc")
-(include "../macros/age-macros.mc")
 
 
 ; (voice-sound ?msg) - the sound saying ?msg makes: a [k shout] when it rides a raised voice
@@ -96,9 +92,9 @@
 ; each above a Sunday's church - else a want at its default. What ?speaker is to him is the act's
 ; own utility (act-utility).
 (define-func hail-utility (?speaker)
-  (cond (case (authority-hail ?speaker) (utility obligation (k-hail-authority-value)))
-        (case (answers-to ?speaker) (utility obligation (k-hail-answers-to-value)))
-        (else (utility want (k-hail-want-value)))))
+  (cond (case (authority-hail ?speaker) (utility obligation k-hail-authority-value))
+        (case (answers-to ?speaker) (utility obligation k-hail-answers-to-value))
+        (else (utility want k-hail-want-value))))
 
 ; (hail-response ?opening) - the response a hail's opening asks for: a man who introduced
 ; himself by his office ((formulaic [] opening-phrase authority <job kind>)) is answered by it, any
@@ -106,9 +102,9 @@
 ; read off the opening first.
 (define-func hail-response (?opening)
   (if (matches ?opening (formulaic ? opening-phrase authority ?..))
-      (then (bind (nth (k-formulaic-office-field) ?opening) ?office)
+      (then (bind (nth k-formulaic-office-field ?opening) ?office)
             (formulaic [] response authority ?office))
-      (else (bind (nth (k-formulaic-key-field) ?opening) ?key)
+      (else (bind (nth k-formulaic-key-field ?opening) ?key)
             (formulaic [] response ?key))))
 
 ; (taking-up ?hailer) - @self has begun taking up ?hailer's talk.
@@ -401,15 +397,15 @@
 (define-func line-has-talk (?intent ?audience)
   (or (unsubstantial ?audience) (participant-with ?audience) (hail-own-intent ?intent)))
 
-; (pursuit-cost ?partner) - what pursuing ?partner in talk costs @self, out of (k-pursuit-value):
+; (pursuit-cost ?partner) - what pursuing ?partner in talk costs @self, out of k-pursuit-value:
 ; more for every other man already holding him (partner-claims), and for a while after they part, so
 ; partners spread and change without thrashing. What ?partner is to him, and how keen he is on
 ; company, is the act's own utility (act-utility).
 (define-func pursuit-cost (?partner)
-  (- (k-pursuit-value) (pursuit-left ?partner (k-pursuit-value))))
+  (- k-pursuit-value (pursuit-left ?partner k-pursuit-value)))
 
 (define-func pursuit-left (?partner ?base)
-  (bind (/ ?base (+ 1.0 (* (k-partner-busy-weight) (partner-claims ?partner)))) ?appeal)
+  (bind (/ ?base (+ 1.0 (* k-partner-busy-weight (partner-claims ?partner)))) ?appeal)
   (bind (any {? participant @self /past /most_recent}) ?left)
   (bind @nothing ?parted)
   (if (is-belief ?left)
@@ -417,7 +413,7 @@
             (if (substantial (any {?left-talk participant ?partner /ever}))
                 (then (bind ?left ?parted)))))
   (cond (case (is-belief ?parted)
-              (* ?appeal (clamp (/ (+ /float (elapsed /minutes ?parted) 0) (k-partner-refresh-minutes)) (k-partner-fresh-floor) 1.0)))
+              (* ?appeal (clamp (/ (+ /float (elapsed /minutes ?parted) 0) k-partner-refresh-minutes) k-partner-fresh-floor 1.0)))
         (else ?appeal)))
 
 ; (left-me ?partner) - ?partner's part in the last talk he was in, ended while @self was still in it:
@@ -439,7 +435,7 @@
 ; him (left-me): the band's whole value span the moment he left, falling evenly to nothing over the
 ; hour after.
 (define-func rehail-awkwardness (?since)
-  (* (k-band-value-span) (clamp (- 1.0 (/ ?since (* 60.0 (k-rehail-awkward-minutes)))) 0.0 1.0)))
+  (* k-band-value-span (clamp (- 1.0 (/ ?since (* 60.0 k-rehail-awkward-minutes))) 0.0 1.0)))
 
 ; (awkwardness-now ?partner) - what hailing ?partner costs @self now (rehail-awkwardness).
 (define-func awkwardness-now (?partner)
@@ -485,17 +481,17 @@
 (define-func turned-down-by (?other)
   (bind (bb-read-rec @self bbk-turned-down ?other at) ?at)
   (cond (case (unsubstantial ?at) @false)
-        (else (< (seconds-between (time seconds) ?at) (k-turned-down-seconds)))))
+        (else (< (seconds-between (time seconds) ?at) k-turned-down-seconds))))
 
 ; (talks-with-lately ?other) - how many talks @self has begun with ?other within the last hour
-; (k-talks-lately-seconds).
+; k-talks-lately-seconds.
 (define-func talks-with-lately (?other)
   (bind 0 ?count)
   (bind (time seconds) ?twl-now)
-  (bind (- ?twl-now (seconds (k-talks-lately-seconds) s)) ?twl-since)
+  (bind (- ?twl-now (seconds k-talks-lately-seconds s)) ?twl-since)
   (for-each ?mine (every {? participant @self /during ?twl-since ?twl-now})
     (bind ?mine.subject ?talk)
-    (if (and (<= (seconds-between ?twl-now (start-time ?mine)) (k-talks-lately-seconds))
+    (if (and (<= (seconds-between ?twl-now (start-time ?mine)) k-talks-lately-seconds)
              (substantial (any {?talk participant ?other /ever})))
         (then (bind (+ ?count 1) ?count))))
   ?count)
@@ -568,7 +564,7 @@
 ; ?turn-down, owes him a hail of his own when ?msg was a busy man's refusal and he owes none yet.
 (define-func owe-hail-back (?hailer ?msg ?turn-down)
   (if (and (matches ?msg (formulaic ? refusal ?..))
-           (busy-refusal (nth (k-formulaic-key-field) ?msg))
+           (busy-refusal (nth k-formulaic-key-field ?msg))
            (none {@self obligation {@self hail ?hailer} ?hailer}))
       (then (begin-belief {@self obligation {@self hail ?hailer} ?hailer /caused_by ?turn-down}))))
 
@@ -630,11 +626,11 @@
 
 ; (talk-crowded ?talk) - ?talk holds k-talk-crowded-size participants or more.
 (define-func talk-crowded (?talk)
-  (>= (count (talk-participants ?talk)) (k-talk-crowded-size)))
+  (>= (count (talk-participants ?talk)) k-talk-crowded-size))
 
-; (talk-full ?talk) - ?talk seats no one more (talk-size-max).
+; (talk-full ?talk) - ?talk seats no one more k-talk-size-max.
 (define-func talk-full (?talk)
-  (>= (count (talk-participants ?talk)) (talk-size-max)))
+  (>= (count (talk-participants ?talk)) k-talk-size-max))
 
 ; (seat-for ?talk ?participant) - ?talk has a seat for ?participant: he is on its board already, a hail having
 ; put him there, or it seats one more.
@@ -659,7 +655,7 @@
 ; sees him (age-band, seen by anyone).
 (define-func small-child (?man)
   (bind (any {?man age ?}) ?age)
-  (or (and (is-belief ?age) (< ?age.target (small-child-years)))
+  (or (and (is-belief ?age) (< ?age.target k-small-child-years))
       (substantial (any {?man age-band [k infant]}))))
 
 ; (open-to-hail ?partner) - @self could hail ?partner once no other hail stands on either man: the hail
@@ -795,7 +791,7 @@
 ; wrote that Tom is ailing. Tom who?". A line said in the talk they are in now needs no quoting: the talk
 ; itself says which one.
 (define-func inquiry-in-context (?who ?qs)
-  (bind (naming-line ?who (nth 1 (nth (k-msg-first-content-field) ?qs))) ?line)
+  (bind (naming-line ?who (nth 1 (nth k-msg-first-content-field ?qs))) ?line)
   (cond (case (and (is-belief ?line) (not (said-in-our-talk ?line ?who)))
               (set-msg-rider ?qs context quote ?who ?line.target))
         (case (is-object ?line) (set-msg-rider ?qs context doc ?line))
@@ -834,7 +830,7 @@
 ; answered the one asked before: "Who was there?" - "Where do you mean?" - "The Red Lion" - "When do
 ; you mean?". @fail when ?who said none here.
 (define-func prompting-line (?who ?qs)
-  (bind (nth 1 (nth (k-msg-first-content-field) ?qs)) ?asked)
+  (bind (nth 1 (nth k-msg-first-content-field ?qs)) ?asked)
   (bind (flip (and (is-clause ?asked) (eq ?asked.label means))
               (last-line-from (shared-talk ?who) ?who)
               (naming-line ?who ?asked))
@@ -1262,7 +1258,7 @@
 ; (courteous) - @self's manners have him show a sympathy he does not feel.
 (define-func courteous ()
   (any {@self politeness ?politeness=0.5})
-  (> ?politeness (k-courtesy-politeness)))
+  (> ?politeness k-courtesy-politeness))
 
 ; (statement-reply ?line) - what @self answers a heard statement ?line with: a courtesy, never a
 ; claim - whether he knew the fact it told before the line (already-knew) or it is news to him
@@ -1402,7 +1398,7 @@
     (bind ?respond.auxiliary ?line)
     (if (and (is-belief ?line) (matches ?line.target (qs ?..)))
         (then
-          (bind (clausify (nth (k-msg-first-content-field) ?line.target)) ?searched)
+          (bind (clausify (nth k-msg-first-content-field ?line.target)) ?searched)
           (if (and (is-clause ?searched) (eq ?searched.label home))
               (then (bind @true ?asked) (break))))))
   ?asked)
@@ -1436,7 +1432,7 @@
 ; town" (Messages.mgr :: when:town-place).
 (define-func town-place (?place)
   (is-a ?place [k town]))
-; (time-anchor-before ?episode) - the meal @self remembers ending within (time_anchor_hours) before
+; (time-anchor-before ?episode) - the meal @self remembers ending within k-time-anchor-hours before
 ; ?episode began, the latest of them: what he reckons a time he no longer knows exactly from.
 ; @nothing when there is none.
 (define-func time-anchor-before (?episode)
@@ -1445,7 +1441,7 @@
   (for-each ?eat (every {@self eat ? ? /past})
     (bind (end-time ?eat) ?ended)
     (if (and (< ?ended ?began)
-             (> ?ended (- ?began (seconds (time_anchor_hours) h)))
+             (> ?ended (- ?began (seconds k-time-anchor-hours h)))
              (or (unsubstantial ?anchor) (> ?ended (end-time ?anchor))))
         (then (bind ?eat ?anchor))))
   ?anchor)
@@ -1492,22 +1488,47 @@
       (else (set-msg-rider ?line certainty ?certainty))))
 
 ; (talk-place-off ?talk) - where @self goes to talk with whom he talks to in ?talk (what-focus): @nothing
-; while he stands between (k-talk-spot-near-m) and (k-talk-spot-far-m) of him already, talks to nobody
+; while he stands between k-talk-spot-near-m and k-talk-spot-far-m of him already, talks to nobody
 ; there, or took up the hail that brought him into it - the man hailed stays put and whoever hailed him
 ; places himself, so two never walk round each other; the space that man stands in, while @self does not
 ; see him standing in the space @self stands in, since finding a spot by him is looking over the floor
 ; around him (go-in-sight); else the free standing spot on that floor between the two of him, the
-; nearest @self, and @fail when none is free.
+; nearest @self, and @fail when none is free. A seat beats standing: one in that man's space with a spot
+; free between the two (talk-seat-spot) is taken whether he stands in the band already or not, and a man
+; sitting (seat-held) keeps his seat.
 (define-func talk-place-off (?talk)
   (bind (what-focus ?talk) ?tpo-focus)
   (bind (flip (substantial ?tpo-focus) (distance @self ?tpo-focus) 0.0) ?tpo-gap)
   (cond (case (or (unsubstantial ?tpo-focus)
-                  (and (>= ?tpo-gap (k-talk-spot-near-m)) (<= ?tpo-gap (k-talk-spot-far-m)))
+                  (substantial (seat-held))
                   (substantial (caused-by (any {?talk participant @self}) {@self take-up ? /ever})))
               @nothing)
-        (case (not (go-in-sight ?tpo-focus)) (tolerate (spatial ?tpo-focus space)))
-        (else (find-spot @self [/on_floor_of (spatial ?tpo-focus space)] [/at_or_near @self]
-                         [/around ?tpo-focus] [/min_m (k-talk-spot-near-m)] [/max_m (k-talk-spot-far-m)]))))
+        (else
+          (bind (go-in-sight ?tpo-focus) ?tpo-sees)
+          (bind (cond (case ?tpo-sees (talk-seat-spot ?tpo-focus)) (else @nothing)) ?tpo-seat)
+          (cond (case (is-spot ?tpo-seat) ?tpo-seat)
+                (case (and (>= ?tpo-gap k-talk-spot-near-m) (<= ?tpo-gap k-talk-spot-far-m)) @nothing)
+                (case (not ?tpo-sees) (tolerate (spatial ?tpo-focus space)))
+                (else (find-spot @self [/on_floor_of (spatial ?tpo-focus space)] [/at_or_near @self]
+                                 [/around ?tpo-focus] [/min_m k-talk-spot-near-m]
+                                 [/max_m k-talk-spot-far-m]))))))
+
+; (seat-held) - the seat @self sits or stands on: one in his space his box overlaps; @nothing when none.
+(define-func seat-held ()
+  (bind @nothing ?held)
+  (for-each ?seat (spatial (spatial @self space) contents [k seat])
+    (if (overlaps ?seat @self) (then (bind ?seat ?held) (break))))
+  ?held)
+
+; (talk-seat-spot ?focus) - a free spot on a seat in ?focus's space between k-talk-spot-near-m and
+; k-talk-spot-far-m of him, box to box; @nothing when no seat there has one.
+(define-func talk-seat-spot (?focus)
+  (bind @nothing ?seat-spot)
+  (for-each ?seat (spatial (spatial ?focus space) contents [k seat])
+    (bind (find-spot @self [/seat_of ?seat] [/at_or_near @self] [/around ?focus]
+                     [/min_m k-talk-spot-near-m] [/max_m k-talk-spot-far-m]) ?found)
+    (if (is-spot ?found) (then (bind ?found ?seat-spot) (break))))
+  ?seat-spot)
 
 ; (what-focus ?talk) - whom @self faces in ?talk: the participant he means to say a line to, else the first
 ; other participant in it.
@@ -1527,7 +1548,7 @@
               (then (bind ?participant ?focus) (break))))))
   ?focus)
 
-; (can-hail ?thing) - the player can hail ?thing: a living man within (k-hail-reach) of him, as
+; (can-hail ?thing) - the player can hail ?thing: a living man within k-hail-reach of him, as
 ; the world has it - the player holds no beliefs - whom his hail can hold with him (sync-takeable),
 ; unless ?thing is hailing him himself: a man whose hail of the player runs is answered first, taken
 ; up or turned down, before the player hails anyone. The man hailed stays where he stands, so the
@@ -1535,7 +1556,7 @@
 (define-func can-hail (?thing)
   (and (is-a ?thing [k human])
        (neq (attr ?thing condition) [k dead])
-       (< (distance (spatial @self bounds /env) (spatial ?thing bounds /env)) (k-hail-reach))
+       (< (distance (spatial @self bounds /env) (spatial ?thing bounds /env)) k-hail-reach)
        (or (hailed-by ?thing) (sync-takeable hail @self ?thing))))
 
 ; (engaged-here ?npc) - the player and ?npc talk together (in-same-talk) and the player is still

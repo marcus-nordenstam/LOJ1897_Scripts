@@ -49,3 +49,14 @@
     (if (= ?meal ?mh-kind)
         (then (bind ?mh-each ?mh-hours) (break))))
   ?mh-hours)
+
+; (meal-utility-band) - a hungry man wants his meal as a need, a famished one as a crisis.
+(define-func /inline meal-utility-band ()
+  (flip (any {@self satiety [k famished]}) crisis need))
+
+; (meal-utility ?meal) - what eating ?meal is worth to him, by its kind.
+(define-func /inline meal-utility (?meal)
+  (switch (kind ?meal)
+    (on [k breakfast] 820)
+    (on [k lunch]     850)
+    (else             780)))

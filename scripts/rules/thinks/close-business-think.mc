@@ -36,27 +36,6 @@
 ;; ----------------------------------------------------------------------------
 
 
-;; --- failure-pressure tunables (rule-local content; see report note (b)) ------
-;; A shared tunables.mc home may be warranted if other aspects come to read the same
-;; base rate - flagged for reconciliation. Held here so the formula is one place.
-;(define-macro business_failure_base         () 0.02)   ; annual base failure rate (was fail-businesses 0.02)
-;(define-macro business_failure_means_weight () 1.5)    ; a penniless owner folds up to (1 + this)x more
-;(define-macro business_failure_merit_weight () 1.0)    ; a slack owner folds up to (1 + this)x more
-
-;; The economic weather multiplier on the base rate, by the historical era bands
-;; (pre-industrial agrarian, early industrial growth, the Hungry Forties, the
-;; mid-Victorian boom, the Long Depression): a downturn wrecks businesses, an
-;; expansion sustains them. (time year) is an ambient scalar read (decision #1 -
-;; allowed in a think).
-;(define-macro business_failure_climate_mult ()
-;  (cond
-;    (case (< (time year) 1820) 1.0)    ; stable
-;    (case (< (time year) 1846) 0.5)    ; expansion
-;    (case (< (time year) 1852) 2.0)    ; downturn
-;    (case (< (time year) 1874) 0.5)    ; expansion
-;    (case (< (time year) 1897) 2.0)    ; downturn
-;    (else 1.0)))                  ; stable
-
 ;; --- the decision -------------------------------------------------------------
 ;(think close_business
 ;  ; ANNUAL: a yearly timer runs the failure roll once per year.

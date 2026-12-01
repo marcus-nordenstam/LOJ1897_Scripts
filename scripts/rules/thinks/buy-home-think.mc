@@ -30,7 +30,6 @@
 ;;   choose_home     : listings learned -> pick nicest affordable UNCLAIMED, promote the buy.
 ;; ----------------------------------------------------------------------------
 
-;(include "../../macros/tunables.mc")
 
 ;(think buy-home
 ;  ; ANNUAL: a yearly timer mints the standing acquire desire once per year (the market

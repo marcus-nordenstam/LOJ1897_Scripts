@@ -20,7 +20,7 @@
                        (select (score (near @self ?station)) (policy roulette unknown-last))
           (belief {@self education ?education}
                       -{@self report-crime ?focus /succ /ever}
-            (when (and (>= ?education (literacy-education-min))
+            (when (and (>= ?education k-literacy-education-min)
                        (not (is-a (spatial @self building) [k police-station]))))
             (effects (maintain-proposal {@self enter-building ?station}))))))
     ; knows no station -> search the region for one; the search's own /fail is what the
@@ -30,14 +30,14 @@
         (role -?station [k police-station])
         (belief {@self education ?education}
                     -{@self report-crime ?focus /succ /ever}
-          (when (and (>= ?education (literacy-education-min))
+          (when (and (>= ?education k-literacy-education-min)
                      (current-exterior @self): ?rg))
           (effects (maintain-proposal {@self find-building [k police-station] ?rg})))))
     (sequence
       (belief {@self education ?education}
         (stage
           (when (and {?focus (facet-labels reportable_crime) @self /ever}
-                     (>= ?education (literacy-education-min))
+                     (>= ?education k-literacy-education-min)
                      -{@self report-crime ?focus /succ /ever}
                      (is-a (spatial @self building) [k police-station])))
           (effects
@@ -64,5 +64,5 @@
       (effects (set-outcome ?report-crime /fail)))
     (try
       (belief {@self education ?education}
-        (when (< ?education (literacy-education-min)))
+        (when (< ?education k-literacy-education-min))
         (effects (set-outcome ?report-crime /fail))))))

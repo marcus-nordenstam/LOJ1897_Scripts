@@ -6,8 +6,6 @@
 ; none. Any means concluding ends the intent.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/money-macros.mc")
-(include "../../macros/acquisition-macros.mc")
 
 (driver {@self intent {@self acquire ?kind}}:?intent
   (and
@@ -33,8 +31,8 @@
         (when (has-cause ?intent {@self intent {@self kill ?}}))
         (effects
           (maintain-proposal {@self hire-procure ?agent ?kind}
-            [/feasible (>= (carrying-cash-pile-count @self) (+ (price ?kind) (procure_fee)))]
-            [/cost (money-cost-util (carrying-cash-pile-count @self) (+ (price ?kind) (procure_fee)))]))))
+            [/feasible (>= (carrying-cash-pile-count @self) (+ (price ?kind) k-procure-fee))]
+            [/cost (money-cost-util (carrying-cash-pile-count @self) (+ (price ?kind) k-procure-fee))]))))
     (try
       (role ?shop [k shop] (select (policy first-match))
         (when (> (crime-scale) 0.0))

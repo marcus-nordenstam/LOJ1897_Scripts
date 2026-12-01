@@ -7,7 +7,7 @@
   (cooldown 200 y try-once)
   (rng-stream behaviour)
   (belief {@self age ?}
-    (when (latch-eval (chance (sensitivity-chance))))
+    (when (latch-eval (chance k-sensitivity-chance)))
     (effects
       (bind (draw-particular) ?loved)
       (begin-belief {@self fondness ?loved}))))

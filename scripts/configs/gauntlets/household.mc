@@ -53,7 +53,7 @@
   (introductions-at-term ?mother ?father)
   (household-knows-home ?bride ?groom ?groom-home)
   (household-knows-home ?groom ?bride ?bride-home)
-  (founding-wedding-day (next-lived-date (time date)) (founding-wedding-first-day) 1 0): ?day
+  (founding-wedding-day (next-lived-date (time date)) k-founding-wedding-first-day 1 0): ?day
   (household-betroth-half ?groom ?bride)
   (household-betroth-half ?bride ?groom)
   (seed-wedding ?bride ?day)

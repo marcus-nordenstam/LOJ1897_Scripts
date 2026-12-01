@@ -56,10 +56,10 @@
 ; himself, written on his record so every member reads the one number.
 (define-func cook-claim-of (?role)
   (bind (substantial (any {@self gender [k female]})) ?cc-woman)
-  (cond (case (and ?cc-woman (eq ?role spouse)) (cook-wife-claim))
-        (case (and ?cc-woman (eq ?role child)) (cook-daughter-claim))
-        (case ?cc-woman (cook-woman-claim))
-        (case (eq ?role head) (cook-head-claim))
+  (cond (case (and ?cc-woman (eq ?role spouse)) k-cook-wife-claim)
+        (case (and ?cc-woman (eq ?role child)) k-cook-daughter-claim)
+        (case ?cc-woman k-cook-woman-claim)
+        (case (eq ?role head) k-cook-head-claim)
         (else 0)))
 
 ; (cook-claim ?household) - @self should cook for ?household: nobody does, or his claim is the

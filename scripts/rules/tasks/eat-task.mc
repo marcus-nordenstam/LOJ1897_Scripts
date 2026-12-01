@@ -12,13 +12,6 @@
 ;   table_hours - now and then re-air the house's mealtimes to everyone at the home table.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/collection-macros.mc")
-
-(define-macro meal-utility (?meal)
-  (switch (kind ?meal)
-    (on [k breakfast] 820)
-    (on [k lunch]     850)
-    (else             780)))
 
 (task {@self eat ?meal ?place}:?eat
   (belief-timeout 1 h)

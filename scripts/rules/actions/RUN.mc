@@ -5,7 +5,6 @@
 ; injected twin (the player's shift-run, no mind, no body) rides the direction steer.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (action {@self RUN ?dest}:?RUN
   (salient)
@@ -13,7 +12,7 @@
   (presentation
     (proc-anim procedural_locomotion)
     (state running)
-    (movement-speed (run_speed_mps))
-    (delib-turn-speed (run_delib_turn_rate))
-    (acceleration (run_accel_mps2))
+    (movement-speed k-run-speed-mps)
+    (delib-turn-speed k-run-delib-turn-rate)
+    (acceleration k-run-accel-mps2)
     (in 0.0) (out 0.0)))

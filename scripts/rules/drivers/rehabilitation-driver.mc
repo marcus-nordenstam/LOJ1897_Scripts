@@ -14,6 +14,6 @@
   (belief {@self isa [k human], condition [k alive]}
               {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
               {@self repute [k disreputable]}
-    (when    (>= (days-since-last {@self WORSHIP /succ /ever}) 15))
-    (declare-utility idle (* 10 (min (* (days-since-last {@self WORSHIP /succ /ever}) 2) 40)))
+    (when    (>= (days-since-last <{@self WORSHIP /succ /ever}>:@o) 15))
+    (declare-utility idle (* 10 (min (* (days-since-last <{@self WORSHIP /succ /ever}>:@o) 2) 40)))
     (effects (maintain-proposal {@self attend-church-service}))))

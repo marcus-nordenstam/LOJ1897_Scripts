@@ -20,7 +20,7 @@
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief ?pressure {@self pressure [k humiliation] ?target}:?pressure
-    (when (and (latch-eval (chance (* (k-grievance-rate)
+    (when (and (latch-eval (chance (* k-grievance-rate
                                       (* 0.01 (grievance-drive ?pressure ?target 1.0)))))
                (despairing @self)))
     (declare-utility survival)
@@ -30,7 +30,7 @@
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief ?pressure {@self pressure [k attachment-loss] ?target}:?pressure
-    (when (and (latch-eval (chance (* (k-grievance-rate)
+    (when (and (latch-eval (chance (* k-grievance-rate
                                       (* 0.03 (grievance-drive ?pressure ?target 1.0)))))
                (despairing @self)))
     (declare-utility survival)

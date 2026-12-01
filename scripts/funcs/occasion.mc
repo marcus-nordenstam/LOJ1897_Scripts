@@ -1,4 +1,3 @@
-(include "../macros/occasion-macros.mc")
 
 (define-func date-is-today (?d)
   (eq ?d (time date)))
@@ -59,20 +58,20 @@
 ; occasion day of that month.
 (define-func occasion-date-ahead (?months)
   (+ (time month) ?months): ?month
-  (next-lived-date (cond (case (> ?month 12) (create-date (+ (time year) 1) (- ?month 12) (occasion-day)))
-                         (else (create-date (time year) ?month (occasion-day))))))
+  (next-lived-date (cond (case (> ?month 12) (create-date (+ (time year) 1) (- ?month 12) k-occasion-day))
+                         (else (create-date (time year) ?month k-occasion-day)))))
 
 ; Wake at the window's opening, so an attendee busy elsewhere gets the chance to set out: on the hour
 ; itself, whatever second it is asked, so asking again books the one alarm.
 (define-func set-occasion-alarm (?start)
   (set-think-alarm (- (+ (time seconds)
-                         (seconds (minutes-until-hour (- ?start (attend-prep-lead))) min))
+                         (seconds (minutes-until-hour (- ?start k-attend-prep-lead)) min))
                       (time second))))
 
 ; A guest's base willingness scaled by warmth toward the host: hostile 0.6x .. warm 1.4x.
 (define-func attend-guest-scaled (?occ)
   (any {?occ host ?host})
-  (* (attend-guest-base)
+  (* k-attend-guest-base
      (+ 1.0 (* 0.2 (stance-band ?host warmth)))))
 
 

@@ -7,7 +7,6 @@
 ; with its intenders.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/occasion-macros.mc")
 
 (driver {@self intent {@self wed ?partner}}:?intent
   (preemptive-or
@@ -32,4 +31,4 @@
                   {@self fiancee ?partner}
                   -{@self plan-occasion [k wedding] ? /succ}
                   -{[k wedding] host @self}
-        (effects (maintain-proposal {@self plan-occasion [k wedding] (occasion-date-ahead (wedding-lead-months))}))))))
+        (effects (maintain-proposal {@self plan-occasion [k wedding] (occasion-date-ahead k-wedding-lead-months)}))))))

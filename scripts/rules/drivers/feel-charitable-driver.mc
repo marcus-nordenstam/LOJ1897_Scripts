@@ -10,7 +10,7 @@
   (belief {@self compassion ?compassion}
               {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
     (role ?venue [k church-building] (select (score (near @self ?venue)) (policy roulette unknown-last))
-      (when (>= (days-since-last {@self GIVE-ALMS /succ /ever}) 20))
+      (when (>= (days-since-last <{@self GIVE-ALMS /succ /ever}>:@o) 20))
       (declare-utility want (* 10.0 (* ?compassion
-                  (min (* (days-since-last-float {@self GIVE-ALMS /succ /ever}) 0.8) 25.0))))
+                  (min (* (days-since-last-float <{@self GIVE-ALMS /succ /ever}>:@o) 0.8) 25.0))))
       (effects (maintain-proposal {@self give-charity ?venue})))))

@@ -4,15 +4,15 @@
 ; ----------------------------------------------------------------------------
 
 ; How strong a trait must be to make its peeve.
-(define-macro peeve-trait-min () 0.75)
+(define-const k-peeve-trait-min 0.75)
 
 (think classify-pet-peeves
   (and
     (try
       (belief {@self devoutness ?devoutness} -{@self aversion [k alcoholic-drink]}
-        (when (>= ?devoutness (peeve-trait-min)))
+        (when (>= ?devoutness k-peeve-trait-min))
         (effects (begin-belief {@self aversion [k alcoholic-drink]}))))
     (try
       (belief {@self politeness ?politeness} -{@self aversion [k slight-act]}
-        (when (>= ?politeness (peeve-trait-min)))
+        (when (>= ?politeness k-peeve-trait-min))
         (effects (begin-belief {@self aversion [k slight-act]}))))))
