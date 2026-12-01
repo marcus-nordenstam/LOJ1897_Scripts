@@ -72,12 +72,13 @@
 
 ; (disclosure-cost ?belief ?audience) - what it costs @self that those ?audience reaches believe
 ; ?belief, the costliest of them: what exposure brings on him for the crime it is kept secret for
-; (exposure-cost, funcs/secrets.mc), nothing toward a man who knows it already.
+; (exposure-cost) and the shame of it reaching those it is kept from (shame-cost, funcs/secrets.mc),
+; nothing toward a man who knows it already.
 (define-func disclosure-cost (?belief ?audience)
   (bind 0.0 ?cost)
   (for-each ?listener (hearers-of ?audience)
     (if (not (told-already ?belief ?listener))
-        (then (bind (max ?cost (exposure-cost ?belief ?listener)) ?cost))))
+        (then (bind (max ?cost (+ (exposure-cost ?belief ?listener) (shame-cost ?belief ?listener))) ?cost))))
   ?cost)
 
 ; (costly-said ?draft ?listener) - the beliefs the line ?draft says that cost @self anything to tell
@@ -201,7 +202,7 @@
           (case (eq ?label ?pos1) (bind (flip ?reversed ?neg1 ?pos0) ?shaded) (break))
           (case (eq ?label ?pos2) (bind (flip ?reversed ?neg1 ?pos1) ?shaded) (break))))
   (if (and (unsubstantial ?shaded) (neq ?label acquaintance)
-           (or (matches ?belief {? (closeness-labels acquaintance-closeness) ?}) (matches ?belief {? (group-labels [k kin-group]) ?})))
+           (or (matches ?belief {? (closeness-labels acquaintance-closeness) ?}) (matches ?belief {? (labels-under [k kin-group]) ?})))
       (then (bind acquaintance ?shaded)))
   (flip (unsubstantial ?shaded) @nothing {?subject ?shaded ?target}))
 

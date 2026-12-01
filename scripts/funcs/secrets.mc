@@ -11,6 +11,11 @@
 ; that make the burden whole.
 (define-const k-relief-utility 300.0)
 (define-const k-burden-full-days 30.0)
+; What a man he holds dearest learning a thing kept from him costs, and the chance a listener carries
+; it to such a man: one who knows him, one who does not.
+(define-const k-shame-utility 200.0)
+(define-const k-shame-passed-known 0.3)
+(define-const k-shame-passed-unknown 0.05)
 
 ; (crime-act ?act) - ?act, a belief, is an act the law punishes.
 (define-func crime-act (?act)
@@ -57,6 +62,22 @@
   (cond
     (case (unsubstantial ?ec-crime) 0.0)
     (else (* (crime-penalty ?ec-crime) (law-reach ?listener)))))
+
+; (shame-cost ?belief ?listener) - E for shame: for each man ?belief is kept from (concealed-from: the
+; wife a lover is kept from), his care and esteem for him, times the chance ?listener tells him -
+; certain when ?listener is he, likelier when @self holds ?listener knows him. Read off the label,
+; whether or not any classifier has made the belief a secret. Only his own: another man's shame is not
+; his to fear.
+(define-func shame-cost (?belief ?listener)
+  (bind 0.0 ?cost)
+  (for-each ?kept (flip (eq ?belief.subject @self) (concealed-from ?belief) [])
+    (bind (cond (case (eq ?kept ?listener) 1.0)
+                (case (substantial (any {?listener (closeness-labels acquaintance-closeness) ?kept})) k-shame-passed-known)
+                (else k-shame-passed-unknown))
+          ?chance)
+    (bind (/ (+ (clamp (stance-band ?kept care) 0.0 1.0) (clamp (stance-band ?kept esteem) 0.0 1.0)) 2.0) ?dear)
+    (bind (+ ?cost (* k-shame-utility ?chance ?dear)) ?cost))
+  ?cost)
 
 ; (relief ?secret ?listener) - R: what telling ?listener ?secret relieves @self of - the guilt he holds
 ; for the crime it is kept for, the burden of carrying it (the days, as his nerves bear them),

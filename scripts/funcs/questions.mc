@@ -144,8 +144,8 @@
 
 ; How ?who knew ?whom: the bond he held to him, kin or other (he was my cousin, an acquaintance).
 (define-func how-known (?who ?whom)
-  (flip (substantial (any {?who /ever (group-labels [k kin-group]) ?whom}))
-        (any {?who /ever (group-labels [k kin-group]) ?whom})
+  (flip (substantial (any {?who /ever (labels-under [k kin-group]) ?whom}))
+        (any {?who /ever (labels-under [k kin-group]) ?whom})
         (any {?who /ever (closeness-labels acquaintance-closeness) ?whom})))
 
 ; What ?who thought of ?whom: the stance he holds toward him, as its band says it.
