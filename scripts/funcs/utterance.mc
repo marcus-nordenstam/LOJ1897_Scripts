@@ -25,9 +25,12 @@
 ; What refusing to answer raises: suspicion, toward an officer of the law and toward anyone else.
 (define-const k-refusal-suspicion-law 300.0)
 (define-const k-refusal-suspicion 20.0)
-; The chance a refusal is read as hiding what it hides: refusing to say costs that share of what the
-; truth would bring on him.
-(define-const k-refusal-betrays 0.5)
+; What refusing a man costs in rapport, at the closest (Marcus 2026-12-01): "I'd rather not say" to a
+; close friend stings.
+(define-const k-refusal-rapport 150.0)
+; The share of a crime's whole penalty refusing to speak of it raises: the listener's suspicion of the
+; act itself, since refusing invites the question of what is hidden (Marcus 2026-12-01).
+(define-const k-refusal-suspects 0.3)
 ; What a line nobody asked for is worth to say, for each thing it tells.
 (define-const k-told-item-worth 30.0)
 ; How much less a refusal raises when its reason appeals to a norm both men hold (decorum, the dead).
@@ -107,7 +110,7 @@
   (bind (omit-lie ?draft ?costly) ?omitted)
   (cond
     (case (is-belief ?asked)
-      (bind (+ (* ?sober (refusal-cost ?listener)) (* k-refusal-betrays ?exposure)) ?refusal)
+      (bind (+ (* ?sober (refusal-cost ?listener)) (refusal-rapport ?listener) (refusal-suspects ?costly)) ?refusal)
       (bind [(as-reply-to (formulaic [] refusal answer) ?asked) ?refusal []] ?best)
       (if (not ?unsayable) (then (bind (better ?best ?truth) ?best)))
       (bind (refused-with-reason ?costly ?listener) ?reasoned)
@@ -194,6 +197,36 @@
   (for-each ?listener (hearers-of ?audience)
     (if (law-officer ?listener) (then (bind k-refusal-suspicion-law ?suspicion) (break))))
   ?suspicion)
+
+; (refusal-rapport ?audience) - the rapport refusing those ?audience reaches costs @self: the warmth
+; lost toward the closest of them, by how close he is (closeness-share), weighed by his compassion and
+; withdrawal.
+(define-func refusal-rapport (?audience)
+  (any {@self compassion ?compassion=0.5})
+  (any {@self withdrawal ?withdrawal=0.5})
+  (bind 0.0 ?close)
+  (for-each ?listener (hearers-of ?audience)
+    (bind (max ?close (closeness-share ?listener)) ?close))
+  (* k-refusal-rapport ?close (/ (+ ?compassion ?withdrawal) 2.0)))
+
+; (closeness-share ?person) - how close @self is to ?person, from nothing (no bond) to 1 (intimate):
+; the deepest rung of the bond ladder he holds toward him.
+(define-func closeness-share (?person)
+  (cond (case (closeness ?person intimate-closeness+) 1.0)
+        (case (closeness ?person close-friend-closeness+) 0.75)
+        (case (closeness ?person friend-closeness+) 0.5)
+        (case (closeness ?person acquaintance-closeness+) 0.25)
+        (else 0.0)))
+
+; (refusal-suspects ?costly) - the suspicion of the act itself refusing to tell the beliefs ?costly
+; raises: a share of the whole penalty of the crime one of them is kept for, the gravest; nothing when
+; none is kept for a crime.
+(define-func refusal-suspects (?costly)
+  (bind 0.0 ?penalty)
+  (for-each ?belief ?costly
+    (bind (crime-root ?belief) ?crime)
+    (if (substantial ?crime) (then (bind (max ?penalty (crime-penalty ?crime)) ?penalty))))
+  (* k-refusal-suspects ?penalty))
 
 ; (refused-with-reason ?costly ?audience) - the refusal that gives its reason, when what decides it is
 ; a norm both men hold: what the beliefs ?costly break before those ?audience reaches outweighing what
