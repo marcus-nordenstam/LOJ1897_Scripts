@@ -131,7 +131,7 @@
     (if (and (matches ?answer (msg ?..)) (not (matches ?answer (msg ? @unknown))))
         (then (bind (concat ?facts (if (whole-facts ?answer)
                                        (then (msg-sentences ?answer))
-                                       (else (said-facts ?answer ?single ?partner))))
+                                       (else (said-clauses ?answer ?single ?partner))))
                     ?facts))))
   (if (> (count ?facts) 0)
       (then (msg /utterable /reply [] ?facts))
