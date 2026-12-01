@@ -16,10 +16,9 @@
 ; adopt-heard-msg - the LISTENER half of a speech act, as content.
 ;
 ; line-said above has a line reach its hearers; this decides what a listener
-; DOES with one he heard, and holds three pieces of world knowledge: that a
-; QUESTION carries no assertable facts, that a heard fact is
-; SOURCED from the utterance that carried it rather than from one's own eyes,
-; and that hearing about someone makes them an acquaintance.
+; DOES with one he heard, and holds two pieces of world knowledge: that a
+; QUESTION carries no assertable facts, and that a heard fact is
+; SOURCED from the utterance that carried it rather than from one's own eyes.
 ;
 ; The engine calls it once per (utterance, listener), with the listener as @self, and passes
 ; ?SAY, this listener's own {<speaker> SAY <msg> <audience>} record: its target is the heard
@@ -39,15 +38,7 @@
       ; HOW this mind came to know it: the utterance, not its own eyes.
       ; Interrogation and the re-tell cascade both read that link.
       (add-source ?fact ?SAY)
-      (set-heard ?fact ?SAY)
-      (bind ?fact.subject ?subj)
-      ; PEOPLE only. A heard fact can subject a BUILDING - the enclosure deixis
-      ; carries household facts about the home - and an acquaintance tie to a
-      ; building would put it in a social circle, where death-propagation would
-      ; try to enter its mind.
-      (if (and (is-a ?subj [k human])
-               (neq ?subj @self))
-        (then (begin-belief {@self acquaintance ?subj}))))))
+      (set-heard ?fact ?SAY))))
 
 ; (adopt-authority-introduction ?msg ?speaker ?SAY) - the hearer takes ?speaker to hold a job of
 ; the kind he introduced himself by: the job he already knows him to hold of that kind, else a
@@ -87,12 +78,18 @@
       (then (absorb-heard-fact (begin-belief {?speaker withhold ?asked @self}) ?SAY))))
 
 ; (identity-asked ?speaker ?msg) - the man @self asked ?speaker which one he is, or the rest of whose
-; name he asked, when his reply ?msg answers that question; @nothing otherwise.
+; name he asked, when his reply ?msg answers that question bare; @nothing otherwise - a reply in whole
+; facts says whom each is about.
 (define-func identity-asked (?speaker ?msg)
   (bind @nothing ?asked)
-  (if (matches ?msg (msg /reply ?..))
+  (if (and (matches ?msg (msg /reply ?..)) (not (whole-facts ?msg)))
       (then (bind (whom-asked (asked-clause ?speaker)) ?asked)))
   ?asked)
+
+; (whole-facts ?msg) - the line ?msg says whole facts, a clause or a list of them, not a bare value.
+(define-func whole-facts (?msg)
+  (bind (head (msg-sentences ?msg)) ?said)
+  (or (is-clause ?said) (is-list ?said)))
 
 ; The engine's hear hook: what the line says is adopted (adopt-heard-content), and a line said to
 ; @self gets what he makes of it on its record (note-reply-state, funcs/talk.mc). A line that waits on what its

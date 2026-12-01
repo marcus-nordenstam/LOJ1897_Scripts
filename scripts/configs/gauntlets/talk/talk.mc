@@ -98,11 +98,11 @@
 (define-func talk-befriend (?a ?b)
   (enter-mind ?a)
   (observe ?b): ?cb-friend
-  (begin-belief {@self friend ?cb-friend})
+  (debug-befriend ?cb-friend)
   (exit-mind)
   (enter-mind ?b)
   (observe ?a): ?cb-friend-back
-  (begin-belief {@self friend ?cb-friend-back})
+  (debug-befriend ?cb-friend-back)
   (exit-mind))
 
 ; (talk-see-weather ?who ?town) - ?who has seen the town's weather: he perceives the town.

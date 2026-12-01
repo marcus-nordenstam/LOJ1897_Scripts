@@ -26,10 +26,7 @@
     (mint-emotion [k anger] ?actor 24)
     (mint-emotion [k distress] ?wrong-act 72)
     (mint-pressure [k humiliation] ?actor 720)
-    (mint-pressure [k injustice] ?actor 2160)
-    ; A wrong ends a friendship but does NOT fabricate a structural enemy tie:
-    ; the durable affective residue is the emotion->stance coupling.
-    (end-bond {@self friend ?actor})))
+    (mint-pressure [k injustice] ?actor 2160)))
 
 (reflex {@self wrong-act ?patient ?wrong-act}
   (effects
@@ -151,15 +148,14 @@
   (effects
     (mint-emotion [k envy] ?actor 24)))
 
-; -- betray-act (broken trust). Betrayal sours care and ends the friend bond; the trust
-; collapse rides the emotion->stance coupling.
+; -- betray-act (broken trust). Betrayal sours care; the remembered wrong ends the friendship
+; (thinks/classify/classify-friend.mc), and the trust collapse rides the emotion->stance coupling.
 (reflex {?actor betray-act @self ?betray-act}
   (effects
     (mint-emotion [k anger] ?actor 24)
     (mint-emotion [k grief] ?actor 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
-    (feel-stance ?actor care k-forsaken-care-felt ?betray-act)
-    (end-bond {@self friend ?actor})))
+    (feel-stance ?actor care k-forsaken-care-felt ?betray-act)))
 
 ; The affair supplement: a betrayal whose construed act is a LOVER belief also
 ; mints contempt at the interloper (the affair's other party) and the
@@ -221,8 +217,7 @@
     (mint-emotion [k grief] ?actor 720)
     (mint-pressure [k status-loss] @nothing 4320)
     (mint-pressure [k attachment-loss] ?actor 1440)
-    (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)
-    (end-bond {@self friend ?actor})))
+    (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)))
 
 (reflex {?actor repudiation-act ?patient ?repudiation-act}
   (effects
@@ -235,7 +230,6 @@
     (mint-emotion [k distress] ?abandonment-act 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
     (mint-pressure [k status-loss] @nothing 1440)
-    (end-bond {@self friend ?actor})
     (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))
 
 (reflex {@self abandonment-act ?patient ?abandonment-act}
@@ -251,8 +245,8 @@
 
 ; -- aid-act / provision-act / help-act (direct assistance / giving). A single
 ; favour is a WARMTH nudge, not an instant friendship: gratitude couples to
-; warmth, repeated kindnesses accumulate into a like band, friendship then
-; forms via the warmth-biased befriend rules.
+; warmth, and repeated kindnesses accumulate into a like band
+; (thinks/classify/classify-friend.mc).
 (reflex {?actor help-act @self ?help-act}
   (effects
     (mint-emotion [k gratitude] ?actor 168)

@@ -13,4 +13,4 @@
 (define-list gauntlet validate doorway-validate deadline 3
   inhibit want-drink-driver idle-go-home-driver want-read-mail-driver sleep-driver
           want-putter-driver feel-charitable-driver want-worship-driver want-attend-guest-driver
-          want-work introduce-driver)
+          want-work)
