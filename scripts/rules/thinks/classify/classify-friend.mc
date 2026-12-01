@@ -1,15 +1,16 @@
 ; ----------------------------------------------------------------------------
 ; classify-friend - a man @self has warmed to (like or adore) and talked with within
 ; k-friend-contact-days is his friend, as long as he holds no wrong of that man's against him and does
-; not repute him scandalous. One-sided: the other may not class him so. Kin and family are no friends
-; of this kind: their closeness is their bond's. When any of it no longer holds the friendship lapses
-; and he stays an acquaintance - drift, when they stop meeting, with the warmth held.
+; not repute him scandalous. One-sided: the other may not class him so. Kin, family and the one he is
+; betrothed to are no friends of this kind: their closeness is their bond's. When any of it no longer
+; holds the friendship lapses and he stays an acquaintance - drift, when they stop meeting, with the
+; warmth held.
 ; ----------------------------------------------------------------------------
 
 (think classify-friend
   (and
     (try
-      (role ?other {@self like|adore ?other}:?warmth -{@self friend ?other} -{?other repute [k scandalous]}
+      (role ?other {@self like|adore ?other}:?warmth -{@self friend|fiancee ?other} -{?other repute [k scandalous]}
         (when (poll (not (kin-or-family ?other)) (in-touch ?other) (not (wronged-by ?other))))
         (effects (begin-belief {@self friend ?other /caused_by ?warmth}))))
     (try
@@ -19,6 +20,9 @@
                         (wronged-by ?other)
                         (substantial (any {?other repute [k scandalous]}))
                         (kin-or-family ?other))))
+        (effects (end-belief ?friend))))
+    (try
+      (role ?other {@self friend ?other}:?friend {@self fiancee ?other}
         (effects (end-belief ?friend))))))
 
 ; How long after their last talk a friendship lasts with no other.

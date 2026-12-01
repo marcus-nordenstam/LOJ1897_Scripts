@@ -6,7 +6,8 @@
 ; nearest - a crowd is met one face after another, and nobody is dropped for one who stepped nearer.
 ; Only a man open to his hail (open-to-hail): one who
 ; turned his hail down is let be while he is in a talk; one another man is hailing waits his turn in
-; the task's own claim. Seen to start, he need not stay in sight while @self walks to him.
+; the task's own claim. Seen to start - in sight on his latest look, which looks at nobody afresh - he
+; need not stay in sight while @self walks to him.
 ; ----------------------------------------------------------------------------
 
 (driver get-acquainted-driver
@@ -15,12 +16,10 @@
     (role ?other (acquaint-candidates)
                  {?other isa [k human], condition [k alive]}
                  (neq ?other @self)
+                 (or (in-sight ?other) {@self get-acquainted ?other})
                  -{@self (closeness-labels acquaintance) ?other}
-                 (or (in-same-talk @self ?other)
-                     (and (or (and (spatial ?other co-located @self) (visible ?other))
-                              {@self get-acquainted ?other})
-                          (open-to-hail ?other)))
                  (not (knows-name-and-job ?other))
+                 (or (in-same-talk @self ?other) (open-to-hail ?other))
                  (select (score (acquaint-pick ?other)) (policy argmax unknown-last))
       (when (may-talk-with ?age ?other))
       (declare-utility want (below tell-gossip))

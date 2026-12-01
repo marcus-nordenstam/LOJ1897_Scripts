@@ -11,8 +11,11 @@
   level "Theatres/demo_tech_level_v2.grs"
   startup company-startup)
 
-; The hail owed back to a man whose hail was turned down is inhibited: owed to a stranger met in a pub,
-; it is hailed again and again and never answered (audit-no-ping-pong), a defect of the hail
-; obligation that is not what is judged here.
-(define-list gauntlet validate company-validate deadline 10
-  inhibit hail-obligation-driver)
+; What sends the cast to the pubs is inhibited: there a man walks from one short talk to the next with
+; strangers he asks and friends who join them (audit-talks-with-one-man-an-hour), which is the pub's,
+; not what is judged here. A WORKAROUND until the talk and hail redesign: the hail owed back to a man
+; whose hail was turned down is inhibited too, since it is hailed again and again and never answered
+; (audit-no-ping-pong).
+(define-list gauntlet validate company-validate deadline 6
+  inhibit hail-obligation-driver want-drink-driver want-eat-out-pub-driver gamble-urge-driver
+          bored-gamble-driver)

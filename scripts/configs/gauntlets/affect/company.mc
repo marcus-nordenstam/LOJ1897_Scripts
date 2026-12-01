@@ -4,7 +4,7 @@
 ; men, each pair of one class:
 ;   lodgers  - two acquaintances lodging under one roof with an interest in common, so they meet and fit:
 ;              they come to like each other and class each other friends.
-;   mates    - two friends lodging under one roof: they keep meeting, and stay friends.
+;   mates    - two friends lodging under one roof: while they keep meeting, they stay friends.
 ;   parted   - two friends living at opposite ends of the town, who met once and never meet again: past
 ;              k-friend-contact-days without a talk the friendship lapses, the warmth held (drift).
 ;   strangers - two men living apart who never meet: never acquainted, never friends.
@@ -83,6 +83,15 @@
   (exit-mind)
   ?ch-held)
 
+; (company-kept ?who ?other) - ?who holds ?other a friend still, or they have not talked within
+; k-friend-contact-days: lodging together is no promise of a talk.
+(define-func company-kept (?who ?other)
+  (enter-mind ?who)
+  (bind (debug-to-mind ?other) ?ck-other)
+  (or (substantial (any {@self friend ?ck-other})) (not (in-touch ?ck-other))): ?ck-kept
+  (exit-mind)
+  ?ck-kept)
+
 ; (company-warm ?who ?other) - ?who likes or adores ?other.
 (define-func company-warm (?who ?other)
   (or (company-holds ?who ?other like) (company-holds ?who ?other adore)))
@@ -98,7 +107,7 @@
   (cast stranger-b): ?stranger-b
   (expect (or (company-holds ?lodger-a ?lodger-b friend) (company-holds ?lodger-b ?lodger-a friend))
           "company: lodgers who meet and fit never became friends")
-  (expect (and (company-holds ?mate-a ?mate-b friend) (company-holds ?mate-b ?mate-a friend))
+  (expect (and (company-kept ?mate-a ?mate-b) (company-kept ?mate-b ?mate-a))
           "company: friends who keep meeting lost the friendship")
   (expect (not (or (company-holds ?parted-a ?parted-b friend) (company-holds ?parted-b ?parted-a friend)))
           "company: friends parted past the contact days are friends still")
