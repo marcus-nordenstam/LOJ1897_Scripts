@@ -116,3 +116,19 @@
         (then (bind (concat ?fits (- 1.0 (* 2.0 (difference ?theirs (band-virtue @self ?dim k-unknown-band-virtue)))))
                     ?fits))))
   ?fits)
+
+; (talked-within ?other ?days) - @self and ?other took part in a talk that ended no more than ?days ago,
+; or that he is in now.
+(define-func talked-within (?other ?days)
+  (bind @false ?talked)
+  (for-each ?his (every {? participant ?other /ever})
+    (bind (any {?his.subject participant @self /ever}) ?mine)
+    (if (and (is-belief ?mine) (<= (elapsed /days ?mine) ?days))
+        (then (bind @true ?talked) (break))))
+  ?talked)
+
+; (averse-to ?other) - @self is angry at ?other or fears him, or dislikes, detests, despises, hates or
+; dreads him: he starts nothing social with him, and turns his hail down (answer-hail-driver.mc).
+(define-func averse-to (?other)
+  (or (substantial (any {@self emotion [k anger|fear] ?other}))
+      (substantial (any {@self dislike|detest|despise|hate|dread|terror ?other}))))

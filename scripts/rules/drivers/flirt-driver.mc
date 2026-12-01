@@ -8,7 +8,8 @@
     (role ?partner {@self fancy|desire|crave ?partner}:?fancy
       (when (and (in-talk @self ?talk)
                  (in-talk ?partner ?talk)
-                 (not (flirted-in ?talk))))
+                 (not (flirted-in ?talk))
+                 (not (averse-to ?partner))))
       (declare-utility want (above catch-up))
       (effects (maintain-proposal {@self flirt ?partner ?talk} /caused_by ?fancy
                                   [/cost (pursuit-cost ?partner)])))))

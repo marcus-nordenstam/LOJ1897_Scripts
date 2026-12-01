@@ -15,7 +15,7 @@
   (category social (scope (talk-with ?other)))
   (hosts reply enter-talk)
   (success-cond (knows-name-and-job ?other))
-  (stable-or
+  (preemptive-or
     (try
       (lod presented)
       (effects (maintain-proposal {@self inquire ?other (acquaint-inquiry ?other @false)})))

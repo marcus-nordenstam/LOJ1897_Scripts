@@ -1,45 +1,59 @@
 ; ----------------------------------------------------------------------------
-; get-acquainted-driver - a man @self holds in no bond is here, or in a talk with him, and @self does
-; not know his name or what he does: @self gets to know him (tasks/get-acquainted-task.mc). Where that
-; is done is the setting's (tables/propriety.mc): in a pub, at a social occasion, at work, and as a
-; breach anywhere else. One at a time: the man he is talking with or already getting to know, else the
-; nearest - a crowd is met one face after another, and nobody is dropped for one who stepped nearer.
-; Only a man open to his hail (open-to-hail): one who
-; turned his hail down is let be while he is in a talk; one another man is hailing waits his turn in
-; the task's own claim. Seen to start - in sight on his latest look, which looks at nobody afresh - he
-; need not stay in sight while @self walks to him.
+; get-acquainted-driver - the nearest stranger @self has seen within k-acquaint-perceived-seconds - a
+; man he holds in no bond, whose name or work he does not know, and has not already tried today - is
+; whom @self gets to know (tasks/get-acquainted-task.mc). Where that is done is the setting's
+; (tables/propriety.mc): in a pub, at a social occasion, at work, and as a breach anywhere else. One at
+; a time: a man he has set out to get to know he goes on getting to know while the man is still here,
+; still a stranger, and talking with him or free of another man's hail; else he sets out to get to know the nearest in his space seen within
+; k-acquaint-perceived-seconds and in sight on his latest look, tested nearest first and no further
+; than the first who will do: not a man he is averse to (averse-to), nor one another man's hail
+; already holds. What he saw is what his own eyes took in; nobody is looked at afresh. Tried today: a
+; man who turned his hail down (open-to-hail), or one a get-acquainted of his failed with; one only
+; outbid is tried again.
 ; ----------------------------------------------------------------------------
 
 (driver get-acquainted-driver
   (cooldown 1 d try-until-succ)
   (belief {@self age ?age}
-    (role ?other (acquaint-candidates)
-                 {?other isa [k human], condition [k alive]}
-                 (neq ?other @self)
-                 (or (in-sight ?other) {@self get-acquainted ?other})
-                 -{@self (closeness-labels acquaintance) ?other}
-                 (not (knows-name-and-job ?other))
-                 (or (in-same-talk @self ?other) (open-to-hail ?other))
-                 (select (score (acquaint-pick ?other)) (policy argmax unknown-last))
-      (when (may-talk-with ?age ?other))
-      (declare-utility want (below tell-gossip))
-      (effects (maintain-proposal {@self get-acquainted ?other} /quit-trying-on-fail
-                                  [/cost (pursuit-cost ?other)])))))
+    (preemptive-or
+      (try
+        (belief {@self get-acquainted ?stranger}:?get-acquainted
+          (when (spatial ?stranger co-located @self) (not (knows-name-and-job ?stranger)) (not (averse-to ?stranger))
+                (or (in-same-talk @self ?stranger)
+                    (and (unsubstantial (sync-read hail ?stranger)) (open-to-hail ?stranger))))
+          (declare-utility want (below tell-gossip))
+          (effects (maintain-proposal {@self get-acquainted ?stranger} /quit-trying-on-fail
+                                      [/cost (pursuit-cost ?stranger)]))))
+      (try
+        (when (unsubstantial (any {@self get-acquainted ?})))
+        (role ?other (spatial (spatial @self space) contents [k human] /nearest
+                              /perceived-within k-acquaint-perceived-seconds)
+                     {?other isa [k human], condition [k alive]}
+                     (neq ?other @self)
+                     (in-sight ?other)
+                     -{@self (closeness-labels acquaintance) ?other}
+                     (not (knows-name-and-job ?other))
+                     (not (acquaint-failed-today ?other))
+                     (not (averse-to ?other))
+                     (unsubstantial (sync-read hail ?other))
+                     (or (in-same-talk @self ?other) (open-to-hail ?other))
+                     (select (policy first-match))
+          (when (may-talk-with ?age ?other))
+          (declare-utility want (below tell-gossip))
+          (effects (maintain-proposal {@self get-acquainted ?other} /quit-trying-on-fail
+                                      [/cost (pursuit-cost ?other)])))))))
 
-; What a man @self is talking with or already getting to know scores, above any proximity weight
-; (near, funcs/venue.mc, tops at 1.1).
-(define-const k-acquaint-pick-held 2.0)
+; How lately a man must have been seen to be one @self may set out to get to know.
+(define-const k-acquaint-perceived-seconds 300)
 
-; (acquaint-pick ?other) - how keen @self is to get to know ?other before the rest.
-(define-func acquaint-pick (?other)
-  (if (or (in-same-talk @self ?other) (substantial (any {@self get-acquainted ?other})))
-      (then k-acquaint-pick-held)
-      (else (near @self ?other))))
+; How long a get-acquainted that failed keeps @self from trying the man again.
+(define-const k-acquaint-retry-days 1)
 
-; (acquaint-candidates) - the men @self might get to know now: those in the space he is in, and any he
-; is already getting to know, wherever they went.
-(define-func acquaint-candidates ()
-  (bind (spatial (spatial @self space) contents [k human]) ?here)
-  (for-each ?get-acquainted (every {@self get-acquainted ?})
-    (bind (concat ?here ?get-acquainted.target) ?here))
-  ?here)
+; (acquaint-failed-today ?other) - a get-acquainted of @self's with ?other failed within
+; k-acquaint-retry-days.
+(define-func acquaint-failed-today (?other)
+  (bind @false ?failed)
+  (for-each ?get-acquainted (every {@self get-acquainted ?other /fail /ever})
+    (if (< (elapsed /days ?get-acquainted) k-acquaint-retry-days)
+        (then (bind @true ?failed) (break))))
+  ?failed)

@@ -10,7 +10,9 @@
 ;   curt        - "I can't stop now": the answer of last resort, at the band's floor - never dropped,
 ;                 so there is always an answer to give;
 ;   weary       - "I have had my fill of company", when he is crowded;
-;   rebuff      - a retort to a man he despises and does not answer to, above taking him up.
+;   averse      - to a man he is averse to (averse-to, funcs/friendship.mc) who neither holds an office
+;                 nor is one he answers to, above taking him up: a retort when he despises him or is
+;                 less polite than k-rebuff-politeness, else the curt refusal.
 ; Taking it up wins whenever it can run and is worth more than turning him down; when something keener
 ; holds him, it casts no vote and the keenest refusal goes. Turning down is tasks/turn-down-task.mc,
 ; and once begun either answer finishes (uninterruptable). A man in a talk answers as a line of it:
@@ -26,10 +28,13 @@
 
 
 ; What a refusal is worth, in the hail's band: a courteous one by his politeness, up to the first;
-; a weary one when he has had his fill of company; a rebuff to a man he despises, above taking him up.
+; a weary one when he has had his fill of company; one to a man he is averse to, above taking him up.
 (define-const k-courteous-refusal-value 200.0)
 (define-const k-weary-refusal-value 300.0)
 (define-const k-rebuff-value 700.0)
+
+; Below this politeness a man retorts to a hailer he is averse to rather than refusing him curtly.
+(define-const k-rebuff-politeness 0.5)
 
 ; (busy-reason) - what @self gives as keeping him from a hail: the talk he holds a part in, else what
 ; he has under way.
@@ -45,8 +50,14 @@
 
 (define-func rebuff-value () k-rebuff-value)
 
-(define-func despises-hailer (?speaker)
-  (and (substantial (any {@self despise ?speaker})) (not (answers-to ?speaker))))
+; (averse-hailer ?speaker) - @self is averse to ?speaker, who holds no office and is not one he answers to.
+(define-func averse-hailer (?speaker)
+  (and (averse-to ?speaker) (not (answers-to ?speaker)) (not (authority-hail ?speaker))))
+
+; (retorts-to ?speaker) - @self answers ?speaker's hail with a retort: he despises him, or is not polite.
+(define-func retorts-to (?speaker)
+  (any {@self politeness ?politeness=0.5})
+  (or (substantial (any {@self despise ?speaker})) (< ?politeness k-rebuff-politeness)))
 
 (driver answer-hail-driver
   (role ?talk (bb-public-every ?talk bbk-hail @self)
@@ -80,6 +91,10 @@
           (declare-utility (utility-band ?utility) (weary-refusal-value))
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal weary)} /quit-trying-on-fail)))
         (try
-          (when (despises-hailer ?speaker))
+          (when (and (averse-hailer ?speaker) (retorts-to ?speaker)))
           (declare-utility (utility-band ?utility) (rebuff-value))
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] rebuff)} /quit-trying-on-fail)))))))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] rebuff)} /quit-trying-on-fail)))
+        (try
+          (when (and (averse-hailer ?speaker) (not (retorts-to ?speaker))))
+          (declare-utility (utility-band ?utility) (rebuff-value))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal busy)} /quit-trying-on-fail)))))))

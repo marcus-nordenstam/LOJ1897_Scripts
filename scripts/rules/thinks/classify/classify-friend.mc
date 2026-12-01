@@ -28,15 +28,10 @@
 ; How long after their last talk a friendship lasts with no other.
 (define-const k-friend-contact-days 120)
 
-; (in-touch ?other) - @self and ?other took part in a talk that ended no more than
-; k-friend-contact-days ago, or one he is in now.
+; (in-touch ?other) - @self and ?other took part in a talk within k-friend-contact-days, or one he is
+; in now.
 (define-func in-touch (?other)
-  (bind @false ?touch)
-  (for-each ?his (every {? participant ?other /ever})
-    (bind (any {?his.subject participant @self /ever}) ?mine)
-    (if (and (is-belief ?mine) (<= (elapsed /days ?mine) k-friend-contact-days))
-        (then (bind @true ?touch) (break))))
-  ?touch)
+  (talked-within ?other k-friend-contact-days))
 
 ; (kin-or-family ?other) - @self holds ?other kin, or of his immediate family.
 (define-func kin-or-family (?other)
