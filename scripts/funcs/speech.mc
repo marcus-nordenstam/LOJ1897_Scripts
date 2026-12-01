@@ -79,8 +79,8 @@
   (cond (case (is-clause ?asked) (set-knows /not ?speaker (clausify ?asked) ?SAY))
         (case (is-object ?asked) (set-knows /not ?speaker {?asked !name ?} ?SAY))))
 
-; (adopt-withholding ?speaker ?SAY) - ?speaker answered "none of your business" (?SAY) to a
-; question @self inquired of him: the hearer takes him to withhold what it asked from @self.
+; (adopt-withholding ?speaker ?SAY) - ?speaker refused or rebuffed (?SAY) a question @self inquired of
+; him: the hearer takes him to withhold what it asked from @self.
 (define-func adopt-withholding (?speaker ?SAY)
   (bind (asked-clause ?speaker) ?asked)
   (if (is-clause ?asked)
@@ -113,7 +113,8 @@
       (then (adopt-authority-introduction ?msg ?speaker ?SAY)))
   (if (matches ?msg (msg ? @unknown))
       (then (adopt-not-knowing ?speaker ?SAY)))
-  (if (matches ?msg (formulaic ? refusal answer))
+  (if (or (matches ?msg (formulaic ? refusal answer)) (matches ?msg (formulaic ? refusal decorum))
+          (matches ?msg (formulaic ? refusal speak_ill_of_dead)) (matches ?msg (formulaic ? rebuff answer)))
       (then (adopt-withholding ?speaker ?SAY)))
   ; A QUESTION is not a claim. The heard {asker SAY (qs ..)} record IS the
   ; deliverable - respond answers it straight off that record - and adopting the

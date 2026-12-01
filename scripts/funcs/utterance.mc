@@ -27,6 +27,22 @@
 (define-const k-refusal-suspicion 20.0)
 ; What a line nobody asked for is worth to say, for each thing it tells.
 (define-const k-told-item-worth 30.0)
+; How much less a refusal raises when its reason appeals to a norm both men hold (decorum, the dead).
+(define-const k-norm-reason-suspicion 0.3)
+; The rebuff's terms (deception plan, "Refusals, rebuffs and reasons"): the warmth lost toward a man
+; whose regard he needs, at most; how far an improper question licenses it; what being pressed again
+; after a refusal costs, which the rebuff saves; how much less suspicion indignation raises over an
+; improper matter; what venting his affront is worth, at most; its rudeness, at most.
+(define-const k-rebuff-warmth 120.0)
+(define-const k-improper-license 0.7)
+(define-const k-pressed-again 30.0)
+(define-const k-indignation-believed 0.5)
+(define-const k-rebuff-expression 80.0)
+(define-const k-rebuff-rudeness 90.0)
+; What drink past staggering can make a lie seem cheaper or dearer than it is, at its most (deception
+; plan, "Drink": the lie is the one candidate that needs a clear head), and the grain of its draw.
+(define-const k-drink-noise 150.0)
+(define-const k-drink-noise-grain 100)
 
 ; (formulate-utterance ?draft ?listener) - [<line> <cost> <lies>]: the line @self says for the draft
 ; ?draft to ?listener (a man, a talk, or @nothing for nobody in particular), voiced as he says it, or
@@ -79,14 +95,19 @@
   (for-each ?belief ?costly
     (bind (+ ?exposure (* ?sober (disclosure-cost ?belief ?listener))) ?exposure)
     (bind (+ ?relief (relief ?belief ?listener)) ?relief))
-  (bind (* ?sober (lie-cost ?listener)) ?lie)
   (bind (replied-to ?draft) ?asked)
+  (bind (+ (* ?sober (lie-cost ?listener)) (drink-noise ?asked)) ?lie)
   (bind [?draft (- ?exposure ?relief) []] ?best)
   (bind (omit-lie ?draft ?costly) ?omitted)
   (cond
     (case (is-belief ?asked)
       (bind (* ?sober (refusal-cost ?listener)) ?refusal)
       (bind (better ?best [(as-reply-to (formulaic [] refusal answer) ?asked) ?refusal []]) ?best)
+      (bind (refused-with-reason ?costly ?listener) ?reasoned)
+      (if (substantial ?reasoned)
+          (then (bind (better ?best [(as-reply-to ?reasoned ?asked) (* k-norm-reason-suspicion ?refusal) []]) ?best)))
+      (bind (better ?best [(as-reply-to (formulaic [] rebuff answer) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []])
+            ?best)
       (bind (better ?best [(ignorance-lie ?draft) (+ ?lie (ignorance-suspicion ?draft ?refusal)) ?costly]) ?best)
       (if (said-yes ?draft)
           (then (bind (better ?best (scored-lie (deny-lie ?draft) ?listener ?lie ?exposure ?costly)) ?best)))
@@ -166,6 +187,51 @@
     (if (law-officer ?listener) (then (bind k-refusal-suspicion-law ?suspicion) (break))))
   ?suspicion)
 
+; (refused-with-reason ?costly ?audience) - the refusal that gives its reason, when what decides it is
+; a norm both men hold: what the beliefs ?costly break before those ?audience reaches outweighing what
+; they bring on @self - "it is not fit to speak of" (decorum), "I'll not blacken a name" (the dead).
+; @nothing when the cost is his own: a guilty man does not say why.
+(define-func refused-with-reason (?costly ?audience)
+  (bind 0.0 ?secret)
+  (bind 0.0 ?improper)
+  (bind 0.0 ?dead)
+  (for-each ?belief ?costly
+    (for-each ?listener (hearers-of ?audience)
+      (bind (max ?secret (secret-cost ?belief ?listener)) ?secret)
+      (bind (max ?improper (indecorum-cost ?belief ?listener ?audience)) ?improper))
+    (bind (max ?dead (ill-of-dead-cost ?belief)) ?dead))
+  (cond (case (and (> ?dead ?secret) (>= ?dead ?improper)) (formulaic [] refusal speak_ill_of_dead))
+        (case (> ?improper ?secret) (formulaic [] refusal decorum))
+        (else @nothing)))
+
+; (rebuff-cost ?costly ?audience ?refusal ?sober) - what denying that he may ask costs @self, the
+; refusal's suspicion ?refusal moved by the rebuff's terms: the warmth lost toward the man whose regard
+; he needs most (compassion, withdrawal), less as the question is improper; the pressing a refusal
+; invites, saved; the suspicion, down when the matter is improper (indignation is believed); his
+; affront vented (aggressive-tilt, assertiveness), the more drink frees it; and its rudeness
+; (politeness, decorum), the less drink restrains it.
+(define-func rebuff-cost (?costly ?audience ?refusal ?sober)
+  (any {@self compassion ?compassion=0.5})
+  (any {@self withdrawal ?withdrawal=0.5})
+  (any {@self aggressive-tilt ?tilt=0.5})
+  (any {@self assertiveness ?assertiveness=0.5})
+  (any {@self politeness ?politeness=0.5})
+  (any {@self decorum ?decorum=0.5})
+  (bind @false ?improper)
+  (for-each ?belief ?costly
+    (if (telling ?belief [k indecorous-telling]) (then (bind @true ?improper) (break))))
+  (bind 0.0 ?regard)
+  (bind 0.0 ?affront)
+  (for-each ?listener (hearers-of ?audience)
+    (bind (max ?regard (clamp (stance-band ?listener esteem) 0.0 1.0)) ?regard)
+    (bind (max ?affront (clamp (- 0.0 (stance-band ?listener warmth)) 0.0 1.0)) ?affront))
+  (bind (flip ?improper 1.0 ?affront) ?affront)
+  (bind (* k-rebuff-warmth ?regard (- 1.0 (flip ?improper k-improper-license 0.0)) (/ (+ ?compassion ?withdrawal) 2.0)) ?warmth)
+  (bind (* ?refusal (flip ?improper k-indignation-believed 1.0)) ?suspicion)
+  (bind (* k-rebuff-expression ?affront (/ (+ ?tilt ?assertiveness) 2.0) (- 2.0 ?sober)) ?expression)
+  (bind (* k-rebuff-rudeness (/ (+ ?politeness ?decorum) 2.0) ?sober) ?rudeness)
+  (- (+ ?warmth ?suspicion ?rudeness) (+ ?expression k-pressed-again)))
+
 ; (ignorance-suspicion ?draft ?refusal) - what saying he does not know raises: as much as refusing
 ; when what he is asked is his own, which no man forgets (?refusal), else nothing.
 (define-func ignorance-suspicion (?draft ?refusal)
@@ -173,6 +239,24 @@
   (for-each ?clause (said-clauses ?draft)
     (if (eq ?clause.subject @self) (then (bind @true ?own) (break))))
   (flip ?own ?refusal 0.0))
+
+; (drink-noise ?asked) - what drink past staggering adds to the cost of every lie @self might tell in
+; answer to ?asked: a draw from the rules' rng, up to k-drink-noise either way as he is drunker past
+; staggering, latched on the question so he weighs it the same way however often he weighs it; nothing
+; sober, nor for a line nobody asked for.
+(define-func drink-noise (?asked)
+  (any {@self intoxication ?intoxication=0.0})
+  (bind (clamp (/ (- ?intoxication k-staggering-intoxication) (- 1.0 k-staggering-intoxication)) 0.0 1.0) ?past)
+  (bind 0.0 ?noise)
+  (if (and (> ?past 0.0) (is-belief ?asked))
+      (then
+        (bind (bb-read ?asked drink-noise) ?latched)
+        (if (unsubstantial ?latched)
+            (then
+              (bind (/ (* /float 1.0 (random-int (- 0 k-drink-noise-grain) k-drink-noise-grain)) (* /float 1.0 k-drink-noise-grain)) ?latched)
+              (bb-write ?asked drink-noise ?latched)))
+        (bind (* k-drink-noise ?past ?latched) ?noise)))
+  ?noise)
 
 ; (sober-share) - how much of what lies ahead still weighs with @self: all of it sober, less as drink
 ; narrows him to the moment (intoxication).

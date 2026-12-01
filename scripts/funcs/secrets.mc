@@ -16,6 +16,10 @@
 (define-const k-shame-utility 200.0)
 (define-const k-shame-passed-known 0.3)
 (define-const k-shame-passed-unknown 0.05)
+; What saying an improper thing costs a man of every decorum, for each way it is improper (the other
+; sex, a class apart, company); and speaking ill of the dead.
+(define-const k-indecorum-utility 40.0)
+(define-const k-ill-of-dead-utility 60.0)
 
 ; (crime-act ?act) - ?act, a belief, is an act the law punishes.
 (define-func crime-act (?act)
@@ -78,6 +82,45 @@
     (bind (/ (+ (clamp (stance-band ?kept care) 0.0 1.0) (clamp (stance-band ?kept esteem) 0.0 1.0)) 2.0) ?dear)
     (bind (+ ?cost (* k-shame-utility ?chance ?dear)) ?cost))
   ?cost)
+
+; (indecorum-cost ?belief ?listener ?audience) - what telling ?belief, a matter improper to speak of
+; (indecorous-telling), costs @self before ?listener, among those ?audience reaches: his decorum and
+; politeness, for each way it is improper - ?listener of the other sex, of a class apart, or others
+; hearing besides.
+(define-func indecorum-cost (?belief ?listener ?audience)
+  (bind 0.0 ?cost)
+  (if (telling ?belief [k indecorous-telling])
+      (then
+        (any {@self decorum ?decorum=0.5})
+        (any {@self politeness ?politeness=0.5})
+        (any {@self gender ?my-gender=@nothing})
+        (any {?listener gender ?their-gender=@nothing})
+        (any {@self class-situation ?my-class=@nothing})
+        (any {?listener class-situation ?their-class=@nothing})
+        (bind (+ (flip (and (substantial ?my-gender) (substantial ?their-gender) (neq ?my-gender ?their-gender)) 1.0 0.0)
+                 (flip (and (substantial ?my-class) (substantial ?their-class) (neq ?my-class ?their-class)) 1.0 0.0)
+                 (flip (> (count (hearers-of ?audience)) 1) 1.0 0.0))
+              ?ways)
+        (bind (* k-indecorum-utility (/ (+ ?decorum ?politeness) 2.0) ?ways) ?cost)))
+  ?cost)
+
+; (ill-of-dead-cost ?belief) - what telling ?belief costs @self when it speaks ill of a man he holds
+; dead: a stance against him (a negative signal verb), weighed by his decorum.
+(define-func ill-of-dead-cost (?belief)
+  (bind 0.0 ?cost)
+  (if (and (negative-stance ?belief.label) (is-object ?belief.target)
+           (substantial (any {?belief.target condition [k dead]})))
+      (then
+        (any {@self decorum ?decorum=0.5})
+        (bind (* k-ill-of-dead-utility ?decorum) ?cost)))
+  ?cost)
+
+; (negative-stance ?label) - ?label is a stance against its target, a negative signal verb.
+(define-func negative-stance (?label)
+  (bind @false ?negative)
+  (for-each-row signal_verbs [/neg0 ?neg0] [/neg1 ?neg1]
+    (if (or (eq ?label ?neg0) (eq ?label ?neg1)) (then (bind @true ?negative) (break))))
+  ?negative)
 
 ; (relief ?secret ?listener) - R: what telling ?listener ?secret relieves @self of - the guilt he holds
 ; for the crime it is kept for, the burden of carrying it (the days, as his nerves bear them),
