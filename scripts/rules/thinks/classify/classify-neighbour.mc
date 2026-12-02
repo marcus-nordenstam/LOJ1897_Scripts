@@ -11,11 +11,11 @@
   (and
     (try
       (role ?other {?other isa [k human]} {?other home ?} -{@self neighbour ?other} (neq ?other @self)
-        (when (poll (neighbour-of ?other)))
+        (when (neighbour-of ?other))
         (effects (begin-belief {@self neighbour ?other}))))
     (try
       (role ?other {@self neighbour ?other}:?neighbour
-        (when (poll (not (neighbour-of ?other))))
+        (when (not (neighbour-of ?other)))
         (effects (end-belief ?neighbour))))))
 
 ; (neighbour-of ?other) - the home @self holds for ?other is not his own and stands within
