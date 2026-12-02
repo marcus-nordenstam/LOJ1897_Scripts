@@ -144,17 +144,20 @@
 (define-func who-trusted (?who)
   (o /known {?who /pres trust @o}))
 
-; How ?who knew ?whom: the bond he held to him, kin or else the closest tie (he was my cousin, a friend).
+; How ?who knew ?whom: the bond he held to him, kin or else the closest tie (he was my cousin, a friend);
+; with none, whether he knew him at all - a man knows his own acquaintance (self-known), so his own "No".
 (define-func how-known (?who ?whom)
   (bind (any {?who /ever (labels-under [k kin-group]) ?whom}) ?hk-kin)
   (bind (any {?who /ever (labels-named-under [k intimate-ties]) ?whom}) ?hk-intimate)
   (bind (any {?who /ever (labels-named-under [k close-ties]) ?whom}) ?hk-close)
   (bind (any {?who /ever (labels-named-under [k friend-ties]) ?whom}) ?hk-friend)
+  (bind (any {?who /ever (labels-named-under [k acquaintance-ties]) ?whom}) ?hk-acquainted)
   (cond (case (substantial ?hk-kin) ?hk-kin)
         (case (substantial ?hk-intimate) ?hk-intimate)
         (case (substantial ?hk-close) ?hk-close)
         (case (substantial ?hk-friend) ?hk-friend)
-        (else (any {?who /ever (labels-named-under [k acquaintance-ties]) ?whom}))))
+        (case (substantial ?hk-acquainted) ?hk-acquainted)
+        (else (prob {?who /ever acquaintance ?whom}))))
 
 ; What ?who thought of ?whom: the stance he holds toward him, as its band says it.
 (define-func thought-of (?who ?whom)
