@@ -20,14 +20,10 @@
 ; tells a newborn by it.
 (.attr parentless (.type int) (.range 0 1) (.imperceptible))
 
-; Name attr. For humans: cognitively KNOWN, not felt (you don't sense your
-; name as a body feeling - you reason about it); externally imperceptible (you
-; can't tell a stranger's name by looking at them). Beliefs land in the
-; REASON pool, no perception loop confirms or disproves them, so the name
-; persists as long as the holder keeps the belief. Structure-style entities
-; (buildings, roads) override (ext-per obs) per-archetype because their names
-; WILL eventually be observable via address signs - for now those archetypes
-; also add (auto-percept).
+; A person's name: KNOWN, not felt (int-per reason), and never seen on him (ext-per
+; imperceptible) - a stranger's name is learned by being told it. Among physical things only a
+; human carries one: an org's name is a belief about it, a place's is in its address and a
+; document's is its title.
 (.attr name (.type name) (.spec-attr name) (.int-per reason) (.ext-per imperceptible) (.describe-in opening))
 
 ; Spatial

@@ -116,8 +116,7 @@
     (furniture
       (.decorations
         (.spatials bounds)
-        (.attrs variant birth-date color condition blemishes)
-        (.attr name (.auto-percept) (.ext-per obs)))
+        (.attrs variant birth-date color condition blemishes))
       (.population (.cap 8192) (.blocks-spots) (.non-occluder))
       (table
         (.. kitchen-table dining-table))
@@ -136,15 +135,13 @@
     (interior-sign
       (.decorations
         (.spatials bounds)
-        (.attrs variant birth-date color condition blemishes)
-        (.attr name (.auto-percept) (.ext-per obs)))
+        (.attrs variant birth-date color condition blemishes))
       (.population (.cap 1024) (.blocks-spots) (.non-occluder)))
     (prop
       (.decorations
         (.spatials gripped-by grip space in-stack bounds)
         (.attrs variant birth-date color condition writing title addressee
-               addressee-duty destination blemishes scribbles worn-on)
-        (.attr name (.auto-percept) (.ext-per obs)))
+               addressee-duty destination blemishes scribbles worn-on))
       (.population (.cap 32768) (.blocks-spots) (.non-occluder))
       (container (+ .facets totable) (.facets totable)
         (.. drinking-glass)
@@ -346,7 +343,7 @@
         (stack (+ .facets totable) (.facets totable)
           (.decorations
             (.spatials -grip -in-stack items)
-            (.attrs -color -condition -name -writing -title -addressee -addressee-duty
+            (.attrs -color -condition -writing -title -addressee -addressee-duty
                    -destination -blemishes -scribbles))
           (.population (.cap 2048))
           (.. root-npc-knowledge-stack for-sale-listing-stack for-lease-listing-stack title-deed-stack)
@@ -377,7 +374,7 @@
         (pile
           (.decorations
             (.spatials -grip -in-stack)
-            (.attrs -color -condition -name -writing -title -addressee -addressee-duty
+            (.attrs -color -condition -writing -title -addressee -addressee-duty
                    -destination -blemishes -scribbles content-kind count dish))
           (.population (.cap 16384))))
       (sporting-gear (+ .facets totable) (.facets totable)
@@ -665,14 +662,12 @@
     (vehicle (.composition enclosure) (+ .facets movable_container) (.facets movable_container)
       (.decorations
         (.attrs variant birth-date struct-status)
-        (.attr name (.auto-percept) (.ext-per obs))
         (.spatials bounds))
       (.population (.cap 256) (.children-block-spots))
       (.. wagon train-car ship))
     (part
       (.decorations
         (.attrs variant birth-date)
-        (.attr name (.auto-percept) (.ext-per obs))
         (.spatials bounds))
       (.population (.cap 2048))
       ; A drawer of a desk or a chest: a furniture part that slides out, and a movable
@@ -695,23 +690,23 @@
       (body-part
         (legs)
         (head
-          (.decorations (.attrs -variant -birth-date -name blemishes wounded-at))
+          (.decorations (.attrs -variant -birth-date blemishes wounded-at))
           (.population (.cap 4096) (.non-occluder)))
         (hand
           (right-hand (.side right)
             (.decorations
-              (.attrs -variant -birth-date -name blemishes wounded-at)
+              (.attrs -variant -birth-date blemishes wounded-at)
               (.spatials grip)
               (.structs right-ring-finger))
             (.population (.cap 4352) (.non-occluder)))
           (left-hand (.side left)
             (.decorations
-              (.attrs -variant -birth-date -name blemishes wounded-at)
+              (.attrs -variant -birth-date blemishes wounded-at)
               (.spatials grip)
               (.structs left-ring-finger))
             (.population (.cap 4352) (.non-occluder))))
         (mouth
-          (.decorations (.attrs -variant -birth-date -name blemishes wounded-at))
+          (.decorations (.attrs -variant -birth-date blemishes wounded-at))
           (.population (.cap 4096) (.non-occluder)))
         (face
           (lower-face
@@ -720,14 +715,14 @@
         (left-arm (.side left))
         (finger
           (.decorations
-            (.attrs -variant -birth-date -name blemishes wounded-at)
+            (.attrs -variant -birth-date blemishes wounded-at)
             (.spatials grip))
           (.population (.cap 8704) (.non-occluder))
           (ring-finger
             (left-ring-finger (.side left))
             (right-ring-finger (.side right))))
         (eye (.describes eye-color)
-          (.decorations (.attrs -variant -birth-date -name blemishes wounded-at))
+          (.decorations (.attrs -variant -birth-date blemishes wounded-at))
           (.population (.cap 8704) (.non-occluder))
           (left-eye (.side left))
           (right-eye (.side right)))
@@ -737,7 +732,7 @@
         ; (neck, arm, leg, lungs) land alongside the method rows
         ; that need them.
         (torso
-          (.decorations (.attrs -variant -birth-date -name blemishes wounded-at))
+          (.decorations (.attrs -variant -birth-date blemishes wounded-at))
           (.population (.cap 4096) (.non-occluder)))
         ; Parts apparel is worn on and nothing acts with: the neck a cravat goes round, the feet
         ; boots go on. Trousers go on the legs above.
