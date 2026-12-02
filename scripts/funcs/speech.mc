@@ -38,7 +38,28 @@
       ; HOW this mind came to know it: the utterance, not its own eyes.
       ; Interrogation and the re-tell cascade both read that link.
       (add-source ?fact ?SAY)
-      (set-heard ?fact ?SAY))))
+      (set-heard ?fact ?SAY)
+      (if (claim-known-false ?fact) (then (hold-false ?fact))))))
+
+; (hold-false ?fact) - @self holds the claim ?fact told him false: its denial, which stands in its place.
+(define-func hold-false (?fact)
+  (bind ?fact.subject ?subject)
+  (bind ?fact.label ?label)
+  (bind ?fact.target ?target)
+  (bind ?fact.auxiliary ?auxiliary)
+  (bind (place-of ?fact) ?place)
+  (bind (start-time ?fact) ?start)
+  (bind (end-time ?fact) ?end)
+  (begin-belief {?subject ?label ?target ?auxiliary /not /at ?place /i ?start ?end}))
+
+; (claim-known-false ?fact) - ?fact, told @self of himself, is one his own memory says is false
+; (contradicted): "Pirouet saw you throw it in the sea" when he hid it under the gorse. He holds it as
+; false; what the speaker believes is the who-knows entry set-heard wrote, and it ties nothing (Merlin
+; docs/plans/deception_plan.md, step 7, RULED 7.5 (b)). An act of his own is his memory's alone to say: a
+; told act is not a claim of this kind. A claim of no time ("you were on the cove path") is false when he
+; was never there.
+(define-func claim-known-false (?fact)
+  (and (eq ?fact.subject @self) (not (is-act ?fact)) (contradicted ?fact @nothing)))
 
 ; (adopt-authority-introduction ?msg ?speaker ?SAY) - the hearer takes ?speaker to hold a job of
 ; the kind he introduced himself by: the job he already knows him to hold of that kind, else a
@@ -47,14 +68,16 @@
   (bind (nth k-formulaic-office-field ?msg) ?kind)
   (absorb-heard-fact (begin-belief {?speaker job (o ?kind {?speaker job @o})}) ?SAY))
 
-; (asked-clause ?speaker) - the fact a line ?speaker says to @self now answers: the clause the question
-; of the inquire @self has made of him and still waits on (awaited-inquire, funcs/talk.mc) asks, what it
-; asks left open (clausify); a question that asks no clause - which man one is, who he is - answers the
-; man it asks after. @nothing when @self waits on no answer of his.
-(define-func asked-clause (?speaker)
+; (asked-clause ?speaker ?msg) - the fact the line ?msg ?speaker says now answers for @self: the clause the
+; question of the inquire @self has made of him and still waits on (awaited-inquire, funcs/talk.mc) asks,
+; what it asks left open (clausify); a question that asks no clause - which man one is, who he is -
+; answers the man it asks after. @nothing when @self waits on no answer of his, or when the line replies
+; to no line of @self's: an answer he overhears to another man's question is no answer to his.
+(define-func asked-clause (?speaker ?msg)
   (bind @nothing ?answered)
   (bind (awaited-inquire ?speaker) ?inquire)
-  (if (is-belief ?inquire)
+  (bind (replied-to ?msg) ?replied)
+  (if (and (is-belief ?inquire) (is-belief ?replied) (eq ?replied.subject @self))
       (then
         (bind (nth k-msg-first-content-field ?inquire.auxiliary) ?question)
         (bind (clausify ?question) ?answered)
@@ -66,14 +89,14 @@
 ; inquired of him: the hearer takes him not to know what it asked - of which man one is, anything of
 ; him but his name.
 (define-func adopt-not-knowing (?speaker ?SAY)
-  (bind (asked-clause ?speaker) ?asked)
+  (bind (asked-clause ?speaker ?SAY.target) ?asked)
   (cond (case (is-clause ?asked) (set-knows /not ?speaker (clausify ?asked) ?SAY))
         (case (is-object ?asked) (set-knows /not ?speaker {?asked !name ?} ?SAY))))
 
 ; (adopt-withholding ?speaker ?SAY) - ?speaker refused or rebuffed (?SAY) a question @self inquired of
 ; him: the hearer takes him to withhold what it asked from @self.
 (define-func adopt-withholding (?speaker ?SAY)
-  (bind (asked-clause ?speaker) ?asked)
+  (bind (asked-clause ?speaker ?SAY.target) ?asked)
   (if (is-clause ?asked)
       (then (absorb-heard-fact (begin-belief {?speaker withhold ?asked @self}) ?SAY))))
 
@@ -83,7 +106,7 @@
 (define-func identity-asked (?speaker ?msg)
   (bind @nothing ?asked)
   (if (and (matches ?msg (msg /reply ?..)) (not (whole-facts ?msg)))
-      (then (bind (whom-asked (asked-clause ?speaker)) ?asked)))
+      (then (bind (whom-asked (asked-clause ?speaker ?msg)) ?asked)))
   ?asked)
 
 ; (whole-facts ?msg) - the line ?msg says whole facts, a clause or a list of them, not a bare value.
@@ -111,6 +134,7 @@
   (if (matches ?msg (msg ? @unknown))
       (then (adopt-not-knowing ?speaker ?SAY)))
   (if (or (matches ?msg (formulaic ? refusal answer)) (matches ?msg (formulaic ? refusal decorum))
+          (matches ?msg (formulaic ? refusal closed))
           (matches ?msg (formulaic ? refusal speak_ill_of_dead)) (matches ?msg (formulaic ? rebuff answer)))
       (then (adopt-withholding ?speaker ?SAY)))
   ; A QUESTION is not a claim. The heard {asker SAY (qs ..)} record IS the

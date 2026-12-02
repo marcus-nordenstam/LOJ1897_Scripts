@@ -28,7 +28,7 @@
       (belief (or (spatial ?doc held-by @self)
                       (spatial @self can-reach ?doc))
                   -{@self WRITE ?doc ? /succ /caused_by ?write-doc}
-        (bind (formulate-utterance ?sentence (letter-reader ?sentence)) ?vetted)
+        (bind (formulate-utterance ?sentence (letter-reader ?sentence) @nothing) ?vetted)
         (bind (vetted-line ?vetted) ?writing)
         (when (substantial ?writing))
         (effects (maintain-proposal {@self WRITE ?doc ?writing} [/cost (vetted-cost ?vetted)]))))

@@ -132,37 +132,53 @@
 ; @false otherwise, both when it confirms the claim and when it says nothing of it. A field the claim
 ; holds @unknown ("he was at the Lion", doing what nobody said) is any value. Three grounds:
 ;   the claim held the other way round, at its time;
-;   one man in one place at a time: its subject held at a place apart from the claim's, then;
+;   one man in one place at a time: its subject held at a place apart from the claim's then, and at
+;   the claim's place never then - a claim of no time ("on the cove path") is false when he was never
+;   there, and only then;
 ;   COPRESENCE (Marcus 2026-12-01): a man there then would have seen him - ?who held at the claim's
 ;   place then, or @self there then holding nothing of its subject there.
+; (held-only-as ?claim ?held) - nothing of ?held but ?claim itself: the claim, adopted as he heard it,
+; is no memory of his that bears it out.
+(define-func held-only-as (?claim ?held)
+  (bind @true ?only)
+  (for-each ?each ?held
+    (if (neq ?each ?claim) (then (bind @false ?only) (break))))
+  ?only)
+
+; How many of his memories a test of a claim weighs at most: enough to settle it, never his whole life.
+(define-const k-memories-weighed 16)
+
 (define-func contradicted (?claim ?who)
-  (bind ? ?any)
   (bind ?claim.subject ?subject)
-  (bind (flip (unknown ?claim.label) ?any ?claim.label) ?label)
-  (bind (flip (unknown ?claim.target) ?any ?claim.target) ?target)
-  (bind (flip (unknown ?claim.auxiliary) ?any ?claim.auxiliary) ?auxiliary)
+  (bind (flip (unknown ?claim.label) ? ?claim.label) ?label)
+  (bind (flip (unknown ?claim.target) ? ?claim.target) ?target)
+  (bind (flip (unknown ?claim.auxiliary) ? ?claim.auxiliary) ?auxiliary)
   (bind (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing) ?place)
   (bind (what-interval ?claim) ?when)
   (bind (says-so ?claim) ?so)
   (bind (is-object ?who) ?told)
   (bind (cond (case (and ?told ?so) (knows-every ?who {?subject ?label ?target ?auxiliary /not /during ?when}))
               (case ?told (knows-every ?who {?subject ?label ?target ?auxiliary /during ?when}))
-              (case ?so (every {?subject ?label ?target ?auxiliary /not /during ?when}))
-              (else (every {?subject ?label ?target ?auxiliary /during ?when})))
+              (case ?so (every {?subject ?label ?target ?auxiliary /not /during ?when} [/limit k-memories-weighed]))
+              (else (every {?subject ?label ?target ?auxiliary /during ?when} [/limit k-memories-weighed])))
         ?denied)
   (bind (and ?so (is-object ?place) (is-object ?subject)) ?placed)
   (bind (cond (case (not ?placed) @false)
-              (case ?told (knows-every ?who {?subject ?any ?any /during ?when}))
-              (else (every {?subject ?any ?any /during ?when})))
+              (case ?told (empty (knows-every ?who {?subject ? ? /at ?place /during ?when})))
+              (else (held-only-as ?claim (every {?subject ? ? /at ?place /during ?when} [/limit 2]))))
+        ?absent)
+  (bind (cond (case (not ?absent) @false)
+              (case ?told (knows-every ?who {?subject ? ? /during ?when}))
+              (else (every {?subject ? ? /during ?when} [/limit k-memories-weighed])))
         ?then)
   (bind (cond (case (not ?placed) @false)
-              (case ?told (and (neq ?who ?subject) (substantial (any {?who ?any ?any /at ?place /during ?when}))))
+              (case ?told (and (neq ?who ?subject) (substantial (any {?who ? ? /at ?place /during ?when}))))
               (else (and (neq ?subject @self)
-                         (substantial (any {@self ?any ?any /at ?place /during ?when}))
-                         (unsubstantial (any {?subject ?any ?any /at ?place /during ?when})))))
+                         (substantial (any {@self ? ? /at ?place /during ?when}))
+                         (unsubstantial (any {?subject ? ? /at ?place /during ?when})))))
         ?unseen)
   (or (and (not (empty ?denied)) (any-placed-at ?denied ?place))
-      (and ?placed (any-placed-apart ?then ?place))
+      (and ?absent (any-placed-apart ?then ?place))
       ?unseen))
 
 ; ---------------------------------------------------------------- the rewordings

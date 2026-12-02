@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; utterance.mc - THE VET (Merlin docs/plans/deception_plan.md, "Choosing what to say", "The answer",
 ; "Recording the lie"): every line @self says or writes is drafted by what he wants and passes
-; (formulate-utterance ?draft ?listener) on its way. A draft that tells ?listener nothing that costs him
+; (formulate-utterance ?draft ?listener ?intent) on its way. A draft that tells ?listener nothing that costs him
 ; is said as drafted; one that does is weighed against what he could say instead - the refusal, the
 ; rewordings a lie is made of (funcs/lies.mc), or, for a line nobody asked for, saying nothing - by what
 ; each costs him: E what ?listener knowing a belief brings on him, R the relief of telling, L the lie's
@@ -19,6 +19,8 @@
 (define-const k-lie-warmth 40.0)
 ; What being known a liar costs him, on top of what the lie hid.
 (define-const k-known-liar 150.0)
+; The links the detective works by (funcs/links.mc): motive, means, opportunity, a broken story.
+(define-const k-crime-links 4.0)
 ; The chance a false claim is put to someone who can contradict it: someone he holds was there,
 ; anyone else.
 (define-const k-asked-in-matter 0.5)
@@ -49,16 +51,31 @@
 (define-const k-drink-noise 150.0)
 (define-const k-drink-noise-grain 100)
 
-; (formulate-utterance ?draft ?listener) - [<line> <cost> <lies>]: the line @self says for the draft
-; ?draft to ?listener (a man, a talk, or @nothing for nobody in particular), voiced as he says it, or
-; @nothing when he had better say nothing; what saying it costs him; and the beliefs it lies about.
-(define-func formulate-utterance (?draft ?listener)
-  (bind (vetted-choice ?draft ?listener) ?choice)
+; (formulate-utterance ?draft ?listener ?intent) - [<line> <cost> <lies>]: the line @self says for the
+; draft ?draft to ?listener (a man, a talk, or @nothing for nobody in particular), for the intent ?intent
+; (@nothing for a writing), voiced as he says it, or @nothing when he had better say nothing; what saying
+; it costs him; and the beliefs it lies about. A confession (confessing) is said as drafted.
+(define-func formulate-utterance (?draft ?listener ?intent)
+  (bind (cond (case (confessing ?intent ?draft) [?draft 0.0 []])
+              (else (vetted-choice ?draft ?listener)))
+        ?choice)
   (bind (nth 0 ?choice) ?chosen)
   (bind (cond (case (substantial ?chosen) (voice-line (with-variation (with-descriptions (with-name-forms ?chosen) ?listener)) ?listener))
               (else @nothing))
         ?line)
   [?line (nth 1 ?choice) (nth 2 ?choice)])
+
+; (confessing ?intent ?draft) - the line ?draft is said for the intent ?intent his guilt for a crime the
+; line tells of caused (rules/intenders/confess-intender.mc): a confession, a decision already made,
+; passed as drafted - the one line that tells the truth of a crime (RULED Marcus 2026-12-01, 7.1 (a)).
+(define-func confessing (?intent ?draft)
+  (bind @false ?confess)
+  (if (is-belief ?intent)
+      (then (for-each ?belief (said-beliefs ?draft)
+              (bind (crime-root ?belief) ?crime)
+              (if (and (substantial ?crime) (substantial (caused-by ?intent {@self emotion [k guilt] ?crime})))
+                  (then (bind @true ?confess) (break))))))
+  ?confess)
 
 ; (with-name-forms ?draft) - ?draft carrying how @self names each man it names, in its name-forms rider:
 ; the man, his term of reference (term-of-reference, funcs/address.mc), and the word said after a title
@@ -108,7 +125,7 @@
   (cond
     (case (is-belief ?asked)
       (bind (+ (* ?sober k-refusal-suspicion) (refusal-rapport ?listener) (refusal-suspects ?costly)) ?refusal)
-      (bind [(as-reply-to (formulaic [] refusal answer) ?asked) ?refusal []] ?best)
+      (bind [(as-reply-to (refusal-line ?asked ?listener) ?asked) ?refusal []] ?best)
       (if (not ?unsayable) (then (bind (better ?best ?truth) ?best)))
       (bind (refused-with-reason ?costly ?listener) ?reasoned)
       (if (substantial ?reasoned)
@@ -122,6 +139,8 @@
       (if (is-clause ?where)
           (then (for-each ?elsewhere (elsewhere-lies ?where.subject (what-interval ?where))
                   (bind (better ?best (scored-lie (msg-keeping ?draft [?elsewhere]) ?listener ?lie ?exposure ?costly)) ?best))))
+      (for-each ?excuse (innocent-explanations ?costly)
+        (bind (better ?best (scored-lie (msg-keeping ?draft [?excuse]) ?listener ?lie ?exposure ?costly)) ?best))
       (bind (shaded-line ?draft ?costly) ?shaded)
       (if (substantial ?shaded)
           (then (bind (better ?best (scored-lie ?shaded ?listener ?lie ?exposure ?costly)) ?best)))
@@ -154,7 +173,23 @@
   (bind 0.0 ?caught)
   (for-each ?claim (said-clauses ?line)
     (bind (max ?caught (caught-chance ?claim ?listener)) ?caught))
+  (bind (cornered-share ?costly ?listener) ?cornered)
+  (bind (- 1.0 (* (- 1.0 ?caught) (- 1.0 ?cornered))) ?caught)
   [?line (+ ?lie (* ?caught (+ ?exposure k-known-liar))) ?costly])
+
+; (cornered-share ?costly ?audience) - how cornered @self is toward those ?audience reaches over the
+; crime the beliefs ?costly are kept for: the share of the four links (links-known, funcs/links.mc) the
+; most cornering of them holds. A man who holds more of them tests every answer harder, so it is the
+; chance any lie to him is caught besides what the claim itself risks (Merlin docs/plans/deception_plan.md,
+; step 7, RULED 7.2 (a)); nothing when no crime is behind them.
+(define-func cornered-share (?costly ?audience)
+  (bind 0.0 ?share)
+  (for-each ?belief ?costly
+    (bind (crime-root ?belief) ?crime)
+    (if (substantial ?crime)
+        (then (for-each ?hearer (hearers-of ?audience)
+                (bind (max ?share (/ (* /float 1.0 (links-known ?hearer ?crime)) k-crime-links)) ?share)))))
+  ?share)
 
 ; (caught-chance ?claim ?audience) - the chance the claim ?claim is found false: certain when a man it
 ; is said to can contradict it, likely when someone @self holds was there then can, else slight.
@@ -175,7 +210,7 @@
       (then
         (bind (place-of ?claim) ?place)
         (bind (what-interval ?claim) ?when)
-        (for-each ?held (every {? ? ? /at ?place /during ?when})
+        (for-each ?held (every {? ? ? /at ?place /during ?when} [/limit k-memories-weighed])
           (bind ?held.subject ?other)
           (if (and (is-object ?other) (neq ?other @self) (not (holds-item ?hearers ?other)) (contradicted ?claim ?other))
               (then (bind @true ?there) (break))))))
@@ -194,6 +229,42 @@
   (for-each ?listener (hearers-of ?audience)
     (bind (max ?warmth (clamp (stance-band ?listener warmth) 0.0 1.0)) ?warmth))
   (+ (* k-lie-distaste ?scruple) (* k-lie-warmth ?warmth)))
+
+; (refusal-line ?asked ?audience) - how @self refuses the question ?asked: "I'd rather not say", or,
+; asked the same again by a man he refused it before, closing it in words (refused-before).
+(define-func refusal-line (?asked ?audience)
+  (flip (refused-before ?asked ?audience) (formulaic [] refusal closed) (formulaic [] refusal answer)))
+
+; (refused-before ?asked ?audience) - @self refused, in the talk he is in, a question that asked what
+; ?asked asks of one of those ?audience reaches.
+(define-func refused-before (?asked ?audience)
+  (bind @false ?refused)
+  (bind ?asked.target ?question)
+  (bind (what-talk @self) ?talk)
+  (bind (hearers-of ?audience) ?hearers)
+  (if (substantial ?talk)
+      (then (for-each ?line (bb-public-read-keys ?talk bbk-line)
+              (if (and (is-belief ?line) (eq ?line.subject @self)
+                       (or (holds-item ?hearers ?line.auxiliary) (eq ?line.auxiliary ?talk))
+                       (matches ?line.target (formulaic ? refusal ?..)))
+                  (then
+                    (bind (replied-to ?line.target) ?before)
+                    (if (and (is-belief ?before) (neq ?before ?asked) (matches ?before.target ?question))
+                        (then (bind @true ?refused) (break))))))))
+  ?refused)
+
+; (innocent-explanations ?costly) - the acts @self could say explain away a thing of his the beliefs
+; ?costly tie him by, each ended before the crime it is kept for (excuse-lies, funcs/lies.mc): "it went
+; missing a week ago", "I lent it to him", "I left it in the boat".
+(define-func innocent-explanations (?costly)
+  (bind [] ?excuses)
+  (for-each ?belief ?costly
+    (bind (crime-root ?belief) ?crime)
+    (if (substantial ?crime)
+        (then (for-each ?owned (every {@self /pres own ?})
+                (if (or (eq ?owned.target ?belief.subject) (eq ?owned.target ?belief.target))
+                    (then (bind (concat ?excuses (excuse-lies ?owned.target (start-time ?crime))) ?excuses)))))))
+  ?excuses)
 
 ; (refusal-rapport ?audience) - the rapport refusing those ?audience reaches costs @self: the warmth
 ; lost toward the closest of them, by how close he is (closeness-share), weighed by his compassion and

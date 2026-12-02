@@ -206,11 +206,16 @@
     (if (or (eq ?label ?neg0) (eq ?label ?neg1)) (then (bind @true ?negative) (break))))
   ?negative)
 
-; (relief ?belief ?listener) - R: what telling ?listener ?belief relieves @self of - what he feels for
-; it, the burden of carrying it (the days, as his nerves bear them), and his trust in ?listener. What he
-; feels is his guilt for the crime it is kept for, or, for a belief of his own no crime is behind, the
-; moral and exposure pressures he holds on the man it is of, or on himself.
+; (relief ?belief ?listener) - R: what telling ?listener ?belief relieves @self of - the burden he carries
+; of it (burden-carried) as he trusts ?listener.
 (define-func relief (?belief ?listener)
+  (* (burden-carried ?belief) (clamp (stance-band ?listener trust) 0.0 1.0)))
+
+; (burden-carried ?belief) - what carrying ?belief weighs on @self, all of it set down when it is told:
+; what he feels for it - his guilt for the crime it is kept for, or, for a belief of his own no crime is
+; behind, the moral and exposure pressures he holds on the man it is of, or on himself - by the days he
+; has carried it, as his nerves bear them.
+(define-func burden-carried (?belief)
   (bind (crime-root ?belief) ?crime)
   (bind 0.0 ?felt)
   (bind ?belief ?carried)
@@ -229,5 +234,5 @@
       (any {@self volatility ?volatility=0.5})
       (any {@self withdrawal ?withdrawal=0.5})
       (bind (* (clamp (/ ?days k-burden-full-days) 0.0 1.0) (/ (+ ?volatility ?withdrawal) 2.0)) ?burden)
-      (* k-relief-utility (clamp ?felt 0.0 1.0) ?burden (clamp (stance-band ?listener trust) 0.0 1.0)))))
+      (* k-relief-utility (clamp ?felt 0.0 1.0) ?burden))))
 

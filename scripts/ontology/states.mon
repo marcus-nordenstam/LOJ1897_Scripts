@@ -1,7 +1,7 @@
 ; NOTE: Words in parenthesis -- such as (attitude) -- are used for GROUPING only.
 ;
 ; Every state relation is declared here (see Merlin/docs/knowledge_design_notes.md):
-; the verb / predicate states (know, owe, like, hate, ...), the historical-sim
+; the verb / predicate states (owe, like, hate, ...), the historical-sim
 ; situation predicates, and the states that share a name with a noun (spouse,
 ; gender, job, ...) - a noun is a kind, and a relation on it is declared as a
 ; relation. Env attrs contribute the physical realization of a state.
@@ -16,9 +16,6 @@
 ; folds into it. Behavioural, not a physical state; unconstrained target, non-excl (many
 ; places over overlapping spans). Must differ from `space` (`space` is @excl).
 (.state frequent (.tar ?) (.aux [k part-of-day]))
-
-; to believe that someone ELSE knows something; theory-of-knowledge
-(.state know (.tar @pattern))
 
 ; avoid: a held aversive state w.r.t. an embedded task pattern,
 ; a substance, a person, a place, or any other symbol. Composes

@@ -55,7 +55,7 @@
       (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (my-turn ?audience)
                  (one-verbal-act ?intent)))
       (effects
-        (bind (formulate-utterance ?msg ?audience) ?vetted)
+        (bind (formulate-utterance ?msg ?audience ?intent) ?vetted)
         (bind (vetted-line ?vetted) ?line)
         (set-lied-to ?intent (vetted-lies ?vetted))
         (if (substantial ?line)
@@ -67,7 +67,7 @@
       (sync talk @self ?audience)
       (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (one-verbal-act ?intent)))
       (effects
-        (bind (formulate-utterance ?msg ?audience) ?vetted)
+        (bind (formulate-utterance ?msg ?audience ?intent) ?vetted)
         (bind (vetted-line ?vetted) ?line)
         (set-lied-to ?intent (vetted-lies ?vetted))
         (if (substantial ?line)

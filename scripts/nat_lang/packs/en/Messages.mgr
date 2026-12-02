@@ -131,6 +131,28 @@
 :: realize-only
 .
 
+; What another man knows: the line means the hearer's (set-knows ..), which he evaluates as he adopts it,
+; and so holds that man to know it - "Joseph Lane knows that you were not at the Red Lion". A line that
+; says how he came to know it names its basis, the perception act the verb says: "Joseph Lane saw you on
+; the cove path on Sunday evening" - he knows it by his OBSERVE of you there then.
+"$who(NP) knows that $fact(ST)"
+(msg [] (set-knows $who(NP) $fact(ST)))
+.
+
+"$who(NP) knows $fact(ST)"
+(msg [] (set-knows $who(NP) $fact(ST)))
+.
+
+"$who(NP) $verb(VERB|see) $seen(NP) $where(AT_PLACE) $when(WHEN)"
+(msg [] (set-knows $who(NP) {$seen(NP) /riders $verb(VERB|see) @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)}
+                   {$who(NP) /riders $verb(VERB|see) OBSERVE $seen(NP) /at $where(AT_PLACE) /during $when(WHEN)}))
+.
+
+"$who(NP) $verb(VERB|see) $seen(NP) $where(AT_PLACE)"
+(msg [] (set-knows $who(NP) {$seen(NP) /riders $verb(VERB|see) @unknown @unknown /at $where(AT_PLACE)}
+                   {$who(NP) /riders $verb(VERB|see) OBSERVE $seen(NP) /at $where(AT_PLACE)}))
+.
+
 ; Formulaic phrases
 
 "$form(FORM)"

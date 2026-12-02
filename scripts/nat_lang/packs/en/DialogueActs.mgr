@@ -202,6 +202,7 @@
 ; the receiver mind reads them to choose its next move:
 ;   answer            - generic refusal of the question, no specific basis
 ;   decorum           - "it is not fit to speak of"
+;   closed            - "i've said all i'll say on that", the same asked again
 ;   speak_ill_of_dead - "nil nisi bonum" / "I'll not blacken a name"
 ;   religious_matter  - "between me and God"
 ;   above_my_station  - "such matters are above me"
@@ -218,6 +219,9 @@
 (formulaic [] refusal answer) .
 " it is not fit to speak of "
 (formulaic [] refusal decorum) .
+; Asked the same again, he closes it (deception plan, Knowers: it does not repeat).
+" i've said all I'll say on that "
+(formulaic [] refusal closed) .
 
 ; A REBUFF of a question denies that the asker may ask it (deception plan, "Refusals, rebuffs and
 ; reasons"): heard as the slight it is, and as withholding what was asked.
