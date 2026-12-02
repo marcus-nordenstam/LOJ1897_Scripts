@@ -82,7 +82,7 @@
         (bind (nth k-msg-first-content-field ?inquire.auxiliary) ?question)
         (bind (clausify ?question) ?answered)
         (if (not (is-clause ?answered))
-            (then (bind (nth 1 ?question) ?answered)))))
+            (then (bind (asked-in ?question) ?answered)))))
   ?answered)
 
 ; (adopt-not-knowing ?speaker ?SAY) - ?speaker answered "I don't know" (?SAY) to a question @self

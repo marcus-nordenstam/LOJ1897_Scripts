@@ -138,7 +138,7 @@
 ; An answer he is less than sure of rides how sure he is of what it says ([/certainty @likely]).
 (define-func answer-one (?qs ?partner)
   (bind (eval-msg /output_unknown_on_fail ?qs ?partner) ?answer)
-  (bind (nth 1 (msg-content ?qs ?partner)) ?searched)
+  (bind (asked-in (msg-content ?qs ?partner)) ?searched)
   (cond
     (case (and (matches ?qs (qs ? (news-for ?..))) (unsubstantial ?answer))
       (formulaic [] response no-news))
