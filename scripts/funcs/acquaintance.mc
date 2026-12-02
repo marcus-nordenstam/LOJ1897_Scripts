@@ -23,9 +23,21 @@
         (case ?name-unknown (qs /utterable [] (any {?other /pres name}).target))
         (else (qs /utterable [] (any {?other /pres job}).target))))
 
-; (may-talk-with ?age ?other) - @self, ?age years old, is of an age to talk with ?other: from
-; k-talk-age with anyone, and from k-child-talk-age with another child.
+; (may-talk-with ?age ?other) - @self, ?age years old, and ?other are each of an age to talk with the
+; other (talk-age-with). ?other's age is the years @self holds for him, else where the band he sees
+; him in starts; a man whose age he knows nothing of is taken to be of age.
 (define-func may-talk-with (?age ?other)
-  (or (>= ?age k-talk-age)
-      (and (>= ?age k-child-talk-age)
-           (substantial (any {?other age-band [k juvenile|adolescent]})))))
+  (bind (any {?other age ?}) ?known-age)
+  (bind (any {?other age-band ?}) ?seen-band)
+  (bind (cond (case (is-belief ?known-age) ?known-age.target)
+              (case (is-belief ?seen-band) (from-age ?seen-band.target))
+              (else k-talk-age))
+        ?other-age)
+  (and (talk-age-with ?age (substantial (any {?other age-band [k juvenile|adolescent]})))
+       (talk-age-with ?other-age (substantial (any {@self age-band [k juvenile|adolescent]})))))
+
+; (talk-age-with ?years ?with-child) - a man ?years old is of an age to talk: from k-talk-age with
+; anyone, and from k-child-talk-age with a child (?with-child).
+(define-func talk-age-with (?years ?with-child)
+  (or (>= ?years k-talk-age)
+      (and (>= ?years k-child-talk-age) ?with-child)))
