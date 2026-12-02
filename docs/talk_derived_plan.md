@@ -368,22 +368,205 @@ doorway, where the follower is a stride out of sight.
 - classify-secret-crime casts one activation per remembered crime and aborts at the sixteenth
   (January seed 4246 on this corpus) [verified the abort; the cause inferred].
 
-## 9. Steps
+## 9. The final design (proposed 12-02, for ruling)
 
-One line of talk work: this plan's worktrees carry it, and the talk-audits worktrees (audits-loj,
-audits-merlin) fold into it at step 0. Each step is scored on the scoreboard (section 10), kept only
-when the score improves and the corpus or the engine shrinks, and lands on main with Marcus's go.
-The constraint and activity vision is built only as far as the talk needs it.
+RULED 12-02 (Marcus): the parts the plan changes are designed whole, built in one go, and only the
+final state is debugged; nothing is fixed in machinery the design replaces. This section replaces the
+stepwise course. The requirements it answers (Marcus, the talk robustness plan):
+- R1 user acts of one conversation share it, never ending and starting it as they outcompete each other;
+- R2 whatever the utilities, well balanced or malformed, no pathological or prohibited talk arises;
+- R3 by construction first; detection, prevention and time-outs second;
+- R4 less corpus surface and engine complexity, never more rules, exceptions or special cases.
 
-STEP 0 - ONE SCOREBOARD, TESTS THAT TEST (F11).
-- One script runs every gate of section 10 and prints one table; a perfect score is every row at zero.
-- The talk audits are inert and see every act, a one-second act included: event audits that never
-  make a mind think. Until they are, a zero proves nothing.
-- From the talk-audits worktrees: their audits, each restated against the derived talk (part without
-  presence becomes in a talk while seeing no other participant awake); the talk-life gauntlet; the
-  outbid-by-loser selection rule (keener_rival_of in action_pipeline.h) [verified, the diff]. Their
-  edits to maintain-talk-presence are dropped with the presence.
-- The worktrees rebased onto main.
+### 9.0 What this changes in the design above, and why it is better
+Sections 1 to 3 stand: the derived talk, the footprint, constraints. Four things change.
+
+1. THE ANSWER (section 1, "a man answers with his mouth"). Above: the take-up and the refusals are
+   proposed together and selection picks, "he refuses only when something keener holds his mouth".
+   Keener is a price comparison, so whether he answers yes is decided by bids - against R2. Measured
+   12-02 in the func town: Gideon Brehault, humiliated by Eliza Walker that instant, angry at her and
+   contemptuous, took her hail up because the take-up bid 698.1 against the averse refusal's 692.8;
+   she rebuffed out, the test's driver hailed again, 125 hails and an abort [verified, REPL]. Now: one
+   answer, chosen by ordered conditions (9.3), proposed alone. Better: the averse man cannot take her
+   up under any prices (R2, by construction), and five priced rungs and six values go (R4).
+
+2. SPACING HAILS (section 1, "an unanswered hail is a turn-down ... spaces a hail to once a day; it
+   does not stop it"; and the corpus's rehail awkwardness price). Both space by time, priced or
+   counted. Measured 12-02: given a way out of a talk (the goodbye achieve), men left and came straight
+   back - talk-cheap aborted on a hail search past 128, seed 4243 gained 46 ping-pongs [verified,
+   scoreboard s1-goodbye]. Now: no re-hail without a new reason (9.2 H2). Better: the loop needs a
+   reason to come back, and the condition removes it whatever any price (R2, R3); the price and the
+   memory both go (R4). Worse in one way, for ruling: a line older than the parting waits until they
+   meet, where today it was retried after a day.
+
+3. LEAVING (open point 5.2, section 8 "goodbye before walking off"). Above: "neither needs an engine
+   rule ... through the precondition machinery that exists". Measured 12-02: wrong - an achieve may
+   stand only a proposal in, an intent is refused [verified, rule_runtime.cc]. Now: the intent stand-in
+   (a few engine lines), the excuse goodbye said by attending's closing when an act takes him away,
+   the rebuffing goodbye (ruled 12-02). Better: N5 and T3 pass (he leaves with a word, he leaves a talk
+   to hail another), with no rule beyond the goodbye kinds.
+
+4. WHERE HIS TASKS TAKE HIM (section 7, "later"). Above: a later addition. Now part of the answer
+   (9.3 case 5): the busy refusal is decided by the place his running task takes him, the place notion
+   constraints read. Needed, because without it "busy" has no condition left but a price.
+
+5. THE COURSE (old section 9, stepwise landings). Replaced by one build of the final state (ruled
+   12-02): steps 1 to 3 rework the same rules, and fixing one step's state was work the next undid -
+   the averse tests, the hail loops and take-talk-spot's churn (516 started, 469 interrupted) all sit
+   in machinery 9.3 and 9.6 replace.
+
+THE PRINCIPLE. Prices choose only among behaviours that are all legal: which line first, whether he
+stays in a talk or walks off with a word. Whether he answers, how he answers, whether he may hail,
+when a talk ends and what holds his body are decided by conditions, never by bids [inferred until
+built: the claim each part below is gated on].
+
+### 9.1 The talk - as built (section 1)
+A talk begins when a hail is answered; a man is in it until he is alone in it, sees no other
+participant awake, or has said a leave-taking in it; talk-over clears his part; no act holds it
+[verified, built]. Unchanged.
+
+### 9.2 Entering - the hail
+ONE PROPOSER. The say driver is the only rule that proposes a hail, for a line he means to say to a man
+he is in no talk with [verified]. Unchanged.
+
+A HAIL IS MADE ONLY BY CONDITION, each a gate on the say driver's hail rung, none a price:
+- H1 he believes the man alive and awake (T6). New, one conjunct.
+- H2 NO RE-HAIL WITHOUT A NEW REASON (F1). A man he has parted from - a talk of theirs ended, or a hail
+  of his turned down or unanswered - he hails again only for a line he came to mean after the parting,
+  or once that man has hailed him. The line's intent is younger than the parting, or it waits until
+  they meet. This one condition REPLACES the rehail awkwardness price (act-awkwardness's hail term,
+  awkwardness-now, rehail-awkwardness, left-me, k-rehail-awkward-minutes, k-band-value-span's use
+  there) and the day-long turn-down memory (bbk-turned-down, note-turned-down, forget-turned-down,
+  turned-down-by, k-turned-down-seconds): what both approximated by time is said by the reason itself.
+  owe-hail-back stays: a busy refusal owes the hailer a hail of his own, a new reason by construction.
+- H3 OUT OF ANY TALK (F3): (out-of-talk) stays the hail's precondition, and its achieve is his goodbye
+  (9.4): a man in a talk who means to hail another leaves his talk by a word first. This needs the
+  engine to accept an intent as an achieve's stand-in (the check took only a proposal; built and
+  reverted 12-02, a few lines in rule_runtime.cc). Tried alone it looped (talk-cheap abort, ping-pong
+  46 on seed 4243); H2 is what closes that loop, so the two land together.
+
+### 9.3 Answering - one answer, by reasons (F8, F9; the robustness plan's D4)
+answer-hail decides which answer he gives and proposes ONLY that one, at (declare-utility unbeatable):
+the answer is a decision already made. In order, the first that holds:
+1. he means to speak to the hailer - a line of his to him intended, or his own hail of him proposed or
+   begun, or a take-up begun: TAKE IT UP (his own call taken; F8 crossing hails, F8a a man never turns
+   down one he is pursuing);
+2. the hailer obliges him - an officer of the law, one he answers to: TAKE IT UP;
+3. he is averse to the hailer: REBUFF - the retort when he despises him or is impolite, else the curt
+   refusal;
+4. he has had his fill of company (company crowded): the WEARY refusal;
+5. a running task of his takes him out of the hailer's sight - its place (9.6) lies outside the room
+   the hailer is in: the BUSY refusal naming it ("I must go now because ..."), owing the hail back;
+6. else: TAKE IT UP. A man on an errand about the room answers as he goes (section 7, case c); the
+   take-up holds only his mouth (9.5), and his attending (9.6) keeps the two together.
+This REPLACES the six priced rungs (take-up at hail-utility, the courteous, curt, weary and two averse
+refusals) and their values (k-courteous-refusal-value, k-weary-refusal-value, k-rebuff-value,
+courteous-refusal-value, weary-refusal-value, rebuff-value), and the say driver's take-up rung (case 1
+covers it). "Something keener holds him" is gone as a reason: an answer is a word, and only where his
+tasks take him decides a decline (section 7, now part of the design).
+
+### 9.4 Leaving - the kinds of goodbye
+A leave-taking said in the talk ends his part (talk-over, one func leave-taking-line naming the kinds):
+- BYE, (formulaic [] leave-taking bye): the talk talked out (take-leave driver) [verified, built];
+- REBUFF, (formulaic [] rebuff-leave-taking), construed an insult: in a talk with one he is averse to,
+  with nothing left to say himself (rebuff-leave driver) [built 12-02, uncommitted];
+- EXCUSE, (formulaic [] leave-taking excuse ?reason) - already in the pack [verified]: said by attending's
+  closing when an act that takes him away has won against it (9.6), and as the achieve of
+  (out-of-talk) before a hail (9.2 H3), the reason being the act that takes him away. N5: he leaves
+  supper's talk with a word.
+An obliging participant is his to dismiss (take-leave's k-obliger-wait-minutes) [verified, built].
+
+### 9.5 The footprint (section 2), engine
+A running task competes on the motors of the acts proposed or running under it now; a fresh proposal
+on its motor union without what it reaches as /preparatory (the walk-up, the hail, the take-up). A
+take-up is the mouth. Every read of a node's motor mask in selection sorted into task-against-task
+(reads the footprint) and action selection (unchanged); an act proposed under a running task owes a
+task selection. Removes F9's family: M1, M5, P4, T7, W3, W8 (section 6).
+
+### 9.6 Constraints (section 3), engine and corpus
+A running task declares what must keep holding while it runs; selection weighs an act that would break
+it against that task, and an act that keeps it does not compete with it. RECOMMENDED rulings for the
+open points, so the design is one thing:
+- 5.1 no exception: a task's own descendants never break its constraint (parent and child never
+  compete) [verified the competition exemption];
+- 5.3 yes: a constraint is a (running-requirements ..) that selection also weighs; its achieve is the
+  restore. One declaration, which exists (go-drink, attend-church-service, go-to-bed, rest, read-at,
+  go-to) [verified the users];
+- 5.5 yes, through 5.3: a mover's place is its running requirement or its pattern's destination; a task
+  that moves him and declares neither breaks every place constraint;
+- 5.4 the premises: a place constraint on a venue holds within the building or unit that holds it
+  (the enclosure label) [verified the declaration; the garden's place on the chain unchecked];
+- 5.6 deferred with activities.
+ATTENDING is take-talk-spot running while he is in a talk with others, its running requirement within
+talk distance of the man he talks to (what-focus), its achieve the walk back. Its price is the keenest
+reason to stay (stay-want, stay-obliged) [verified, built]. An act that would take him out of talk
+distance is weighed against it: losing, it waits; winning, attending's closing says the EXCUSE goodbye
+(9.4) and ends. Either outcome is legal (R2): he stays, or he goes with a word.
+DELETED: category, hosts and scope (14, 10 and 10 rule files) [verified the counts]; the post-stay
+DWELLs of work-task.mc; read-mail's DWELL beside take-my-letters; the co-located gate on wed's vow rung
+(W1 stays N per 5.1: the gate is wed's own condition, kept). T1 the bartender, T9 the two placing men
+(one restores, both satisfied), M4 follow.
+
+### 9.7 Kept as built
+keener_rival_of (a loser casts no vote); the event audits, inert; the scoreboard.
+
+### 9.8 Each pathology, and what stops it
+| | By construction | Second line |
+|---|---|---|
+| F1 re-hail loops | H2: no re-hail without a new reason | audit no-ping-pong |
+| F2 a part with no way out | the derived talk: talk-over, three ways out | audit part-alone |
+| F3 two talks, a hail beside a talk or line | H3 (out-of-talk) achieved by goodbye; verbal-act exclusive group | audits one-talk-each, no-hail-within-talk, one-verbal-act |
+| F4 a hail that never ends | the hail's and take-up's give-up budgets | audit taken-hail-standing |
+| F5 speaking to one who cannot hear | the say driver's earshot gate; attending restores distance | audit line-out-of-earshot |
+| F6 a floor held | unchanged (presented turns) | audit turn-held; worked if it scores |
+| F7 replies | unchanged | audit reply-twice; worked if it scores |
+| F8 crossing hails, self-referential declines | 9.3 case 1: one answer, his own call taken | audits turn-down-wanted, rehail-turned-down |
+| F9 an act outbids its own talk or prerequisite | footprint; a task's own acts never break its constraint | flip-flop detector |
+| F10 flip-flop, fan-out | keener_rival_of; constraints narrow who competes | fan-out abort, flip-flop detector |
+| F11 tests that do not test | event audits, inert; the scoreboard | |
+
+### 9.9 Surface
+Deleted: four of answer-hail's five price rungs and six funcs/consts; the say driver's take-up rung;
+the awkwardness price and the turn-down memory (about 10 funcs and consts); category / hosts / scope
+across 14 rule files; the post-stay DWELLs. Added: H1 and H2 (two conjuncts and one func), the answer's
+order (one rule), the rebuff and excuse goodbyes (one driver, one phrase), the intent stand-in (a few
+engine lines), the footprint and the weighed running requirement (engine, replacing the motor union
+and category's exemption sets) [inferred until built; counted after].
+
+### 9.10 Build and gates
+One build, on the talk-derived branches rebased onto main: 9.2 to 9.6 together. Then the scoreboard
+(section 10) against main; failures traced and fixed in this state only. Out of scope until then:
+activities (section 4), the pursuit rename, F6 and F7 beyond what scores.
+
+### 9.11 For ruling
+- 9.2 H2: a line older than the parting waits until they meet, with no day limit.
+- 9.3: the answer is unbeatable, and "keener" is no reason to decline; the busy refusal is decided by
+  where his running task takes him (case 5), the place notion of 9.6.
+- 9.4 / 9.6: attending's closing says the excuse goodbye when outbid by an act that takes him away.
+- 9.6: the recommended answers to 5.1, 5.3, 5.4, 5.5.
+
+## 10. Gates
+
+The scoreboard. Each step is judged against main LOJ on main Merlin's executables, and against the
+step before:
+- mlint;
+- the func suite;
+- the January week: act counters, every talk audit's hits, unsettled thinks, and the task-outbid
+  counts;
+- every gauntlet, both clocks, talk-life among them; a wall-clock miss on a loaded machine is re-run
+  before it counts;
+- restore and dialogue;
+- the adversarial set: the January week on seeds 4243 to 4246, and six price perturbations of the
+  talk (talk cheap, talk dear, stay in the errand band, stay in the idle band, refusals above any
+  take-up, no rehail spacing).
+
+The derived talk (section 1) passes them all but awkward-want-hail (untraced) and classify-secret-crime
+on seed 4246, where main aborts seeds 4243 and 4245 on men hailing the dead and degenerates under
+talk-cheap and stay-idle [verified].
+
+## 11. Record: step 0 as built, and the step 1 trials (12-02)
+
+Kept from the stepwise course section 9 replaces; the trials are why 9.0 changes what it changes.
 
 STEP 0 IN DETAIL (RULED 12-02: 0.1 rebase first, 0.2 on-begin / on-end, 0.3 state audits as an
 on-begin with a period, 0.4 not folded - work of a rejected design never folds in).
@@ -482,40 +665,3 @@ STEP 1 - THE DERIVED TALK FINISHED (corpus only).
   participant before its (when ..) asked (is-player ..) - on main too (talk-dear). The player filter moved
   into the role, its own commit, for the deception work to take or drop.
 First landing: the derived talk replaces the presence on main.
-
-STEP 2 - THE FOOTPRINT (section 2), an engine step in a Merlin worktree.
-- First: every read of a node's motor mask sorted into those weighing tasks against tasks and those
-  selecting actions; an act proposed under a running task owes a task selection.
-- A running task competes on its live acts, a fresh proposal on its union without its preparation.
-- Carries M1, M5, P4, T7, W3, W8. Second landing.
-
-STEP 3 - CONSTRAINTS (section 3), as (running-requirements ..) selection also weighs (5.3).
-- The same step deletes category, hosts and scope: one way to decide who competes.
-- Attending is the talk-distance requirement, take-talk-spot its achieve; work, attend and wed
-  declare theirs, and their DWELL post-stays and movement rungs go.
-- Carries T1 (the bartender), T9, M4. Third landing.
-
-STEP 4 - THE FAMILIES THIS DESIGN LEAVES ALONE: F6 (a floor held), F7 (replies), F8 (crossing
-hails), worked only where the scoreboard shows hits (the turn-held and reply-twice audits among them).
-
-LATER, OUTSIDE THE SCORE: activities in the ontology (section 4) and the engine's second sense of
-activity renamed a pursuit.
-
-## 10. Gates
-
-The scoreboard. Each step is judged against main LOJ on main Merlin's executables, and against the
-step before:
-- mlint;
-- the func suite;
-- the January week: act counters, every talk audit's hits, unsettled thinks, and the task-outbid
-  counts;
-- every gauntlet, both clocks, talk-life among them; a wall-clock miss on a loaded machine is re-run
-  before it counts;
-- restore and dialogue;
-- the adversarial set: the January week on seeds 4243 to 4246, and six price perturbations of the
-  talk (talk cheap, talk dear, stay in the errand band, stay in the idle band, refusals above any
-  take-up, no rehail spacing).
-
-The derived talk (section 1) passes them all but awkward-want-hail (untraced) and classify-secret-crime
-on seed 4246, where main aborts seeds 4243 and 4245 on men hailing the dead and degenerates under
-talk-cheap and stay-idle [verified].
