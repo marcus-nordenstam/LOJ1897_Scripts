@@ -145,7 +145,7 @@
 (.state crave (.appraisal_input) (.tar [k human] @object) (.motivation))
 ; dread (one-sided fear OF a person - the long-tail of the fear
 ; emotion: durable, slow-decay, so you remember whom you fear for a
-; lifetime. Verbs avoid the `fear` emotion-kind name (taxonomy clash).
+; lifetime.
 (.state wary (.appraisal_input) (.tar [k human] @object))
 (.state dread (.appraisal_input) (.tar [k human] @object))
 (.state terror (.appraisal_input) (.tar [k human] @object))
@@ -376,8 +376,8 @@
 ; pupil leaves. A graduate's credential is the `diploma` document
 ; noun (things.mon) - already a state, so no diploma relation is
 ; declared here. `study` shares its NAME with the `study` room
-; kind (things.mon); kind references disambiguate with the full
-; path (the hiding-spot precedent, concepts.mon).
+; kind (things.mon): a state and a noun kind may share a name, and
+; a kind reference reads the noun.
 (.state study (.tar @excl [k academic-field]) (.aux [k org] @object) (.self-known))
 (.state schooling (.tar ? @excl))
 
