@@ -901,6 +901,10 @@
       (.. hot-tempered callous cruel selfish))
     (sky
       (.. clear overcast cloudy))
+    ; How formally a line is said to its listener, least formal first: what (with-register ..) sets
+    ; and a phrasebook formality: row reads.
+    (formality
+      (.. intimate familiar formal deferential))
     ; Roles an NPC self-identifies as. Held as {@self role
     ; <role>} self-beliefs; derived by the role classifiers from
     ; substrate state (kids -> parent, spouse -> spouse, job -> worker,

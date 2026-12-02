@@ -4,9 +4,9 @@
 ; whom @self gets to know (tasks/get-acquainted-task.mc). Where that is done is the setting's
 ; (tables/propriety.mc): in a pub, at a social occasion, at work, and as a breach anywhere else. One at
 ; a time: a man he has set out to get to know he goes on getting to know while the man is still here,
-; still a stranger, and talking with him or free of another man's hail; else he sets out to get to know the nearest in his space seen within
-; k-acquaint-perceived-seconds and in sight on his latest look, tested nearest first and no further
-; than the first who will do: not a man he is averse to (averse-to), nor one another man's hail
+; still a stranger, and talking with him or free of another man's hail; else he sets out to get to know the nearest here
+; (acquaint-here), tested nearest first and no further than the first who will do: not a man he is
+; averse to (averse-to), nor one another man's hail
 ; already holds. What he saw is what his own eyes took in; nobody is looked at afresh. Tried today: a
 ; man who turned his hail down (open-to-hail), or one a get-acquainted of his failed with; one only
 ; outbid is tried again.
@@ -18,7 +18,7 @@
     (preemptive-or
       (try
         (belief {@self get-acquainted ?stranger}:?get-acquainted
-          (when (spatial ?stranger co-located @self) (not (knows-name-and-job ?stranger)) (not (averse-to ?stranger))
+          (when (acquaint-here ?stranger) (not (knows-name-and-job ?stranger)) (not (averse-to ?stranger))
                 (or (in-same-talk @self ?stranger)
                     (and (unsubstantial (sync-read hail ?stranger)) (open-to-hail ?stranger))))
           (declare-utility want (below tell-gossip))
@@ -30,7 +30,7 @@
                               /perceived-within k-acquaint-perceived-seconds)
                      {?other isa [k human], condition [k alive]}
                      (neq ?other @self)
-                     (in-sight ?other)
+                     (acquaint-here ?other)
                      -{@self (labels-named-under [k acquaintance-ties]) ?other}
                      (not (knows-name-and-job ?other))
                      (not (acquaint-failed-today ?other))
@@ -45,6 +45,16 @@
 
 ; How lately a man must have been seen to be one @self may set out to get to know.
 (define-const k-acquaint-perceived-seconds 300)
+
+; (acquaint-here ?other) - ?other is where @self may get to know him: in @self's space, seen within
+; k-acquaint-perceived-seconds, and in sight on his latest look. Both the setting out and the going on
+; read it, so a man who walks over to a stranger keeps at it until the stranger leaves his sight or space.
+(define-func acquaint-here (?other)
+  (bind @false ?here)
+  (for-each ?seen (spatial (spatial @self space) contents [k human] /perceived-within k-acquaint-perceived-seconds)
+    (if (eq ?seen ?other)
+        (then (bind @true ?here) (break))))
+  (and ?here (in-sight ?other)))
 
 ; How long a get-acquainted that failed keeps @self from trying the man again.
 (define-const k-acquaint-retry-days 1)
