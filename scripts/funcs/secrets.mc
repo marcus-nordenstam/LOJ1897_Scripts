@@ -175,19 +175,18 @@
   (bind 0.0 ?tied)
   (for-each ?about [?belief.subject ?belief.target]
     (if (and (is-object ?about) (neq ?about ?listener))
-        (then (bind (max ?tied (bond-share ?listener ?about k-kin-bond-share)) ?tied))))
+        (then (bind (max ?tied (bond-share ?listener ?about)) ?tied))))
   (* k-interest-utility ?tied))
 
-; (bond-share ?holder ?person ?kin-share) - how close @self holds ?holder to be to ?person, from nothing
-; (no bond) to 1 (intimate): the closest tie group of the bonds he holds ?holder to hold toward him, and
-; ?kin-share for a kin bond in no tie group.
-(define-const k-kin-bond-share 0.25)
-(define-func bond-share (?holder ?person ?kin-share)
+; (bond-share ?holder ?person) - how close @self holds ?holder to be to ?person, from nothing (no bond)
+; to 1 (intimate): the closest tie group of the bonds he holds ?holder to hold toward him, a kin bond
+; in no tie group as the shallowest.
+(define-func bond-share (?holder ?person)
   (cond (case (substantial (any {?holder (labels-named-under [k intimate-ties]) ?person})) 1.0)
         (case (substantial (any {?holder (labels-named-under [k close-ties]) ?person})) 0.75)
         (case (substantial (any {?holder (labels-named-under [k friend-ties]) ?person})) 0.5)
         (case (substantial (any {?holder (labels-named-under [k acquaintance-ties]) ?person})) 0.25)
-        (case (and (> ?kin-share 0.0) (substantial (any {?holder (labels-under [k kinship-group]) ?person}))) ?kin-share)
+        (case (substantial (any {?holder (labels-under [k kinship-group]) ?person})) 0.25)
         (else 0.0)))
 
 ; (told-worth ?beliefs ?listener) - what telling ?listener the beliefs ?beliefs earns @self: what
