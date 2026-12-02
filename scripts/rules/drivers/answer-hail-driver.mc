@@ -11,8 +11,8 @@
 ;                 so there is always an answer to give;
 ;   weary       - "I have had my fill of company", when he is crowded;
 ;   averse      - to a man he is averse to (averse-to, funcs/friendship.mc) who neither holds an office
-;                 nor is one he answers to, above taking him up: a retort when he despises him or is
-;                 less polite than k-rebuff-politeness, else the curt refusal.
+;                 nor is one he answers to, whom he does not take up: a retort when he despises him or
+;                 is less polite than k-rebuff-politeness, else the curt refusal.
 ; Taking it up wins whenever it can run and is worth more than turning him down; when something keener
 ; holds him, it casts no vote and the keenest refusal goes. Turning down is tasks/turn-down-task.mc,
 ; and once begun either answer finishes (uninterruptable). A man in a talk answers as a line of it:
@@ -28,7 +28,7 @@
 
 
 ; What a refusal is worth, in the hail's band: a courteous one by his politeness, up to the first;
-; a weary one when he has had his fill of company; one to a man he is averse to, above taking him up.
+; a weary one when he has had his fill of company; one to a man he is averse to, the keenest refusal.
 (define-const k-courteous-refusal-value 200.0)
 (define-const k-weary-refusal-value 300.0)
 (define-const k-rebuff-value 700.0)
@@ -66,6 +66,7 @@
       (bind (hail-utility ?speaker) ?utility)
       (and
         (try
+          (when (not (averse-hailer ?speaker)))
           (declare-utility (utility-band ?utility) (utility-value ?utility))
           (effects (maintain-proposal {@self take-up ?speaker})))
         ; A take-up he has begun is a yes already being said: he finishes it.

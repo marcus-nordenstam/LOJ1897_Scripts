@@ -115,7 +115,8 @@
 ; away, gave his account of what drew him.
 (define-func left-talk (?who)
   (enter-mind ?who)
-  (bind (substantial (any {@self SAY (formulaic ? leave-taking ?..) ? /past})) ?left)
+  (bind (or (substantial (any {@self SAY (formulaic ? leave-taking ?..) ? /past}))
+            (substantial (any {@self SAY (formulaic ? rebuff-leave-taking ?..) ? /past}))) ?left)
   (exit-mind)
   ?left)
 

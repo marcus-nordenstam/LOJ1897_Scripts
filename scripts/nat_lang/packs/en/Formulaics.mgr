@@ -140,6 +140,7 @@
 ;"Bye"
 "Goodbye"
 (formulaic [] leave-taking bye) .
+"I have nothing more to say to you"                                             (formulaic [] rebuff-leave-taking) .
 
 ; Leavetaking (response)
 ;"Bye"

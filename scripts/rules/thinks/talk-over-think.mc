@@ -23,10 +23,15 @@
   (bind @false ?took)
   (for-each ?line (bb-public-read-keys ?talk bbk-line)
     (if (and (eq ?line.subject @self)
-             (matches ?line.target (formulaic ? leave-taking ?..))
+             (leave-taking-line ?line.target)
              (happened-since ?line ?part))
         (then (bind @true ?took) (break))))
   ?took)
+
+; (leave-taking-line ?msg) - ?msg takes leave of a talk, in any of the ways a man does.
+(define-func leave-taking-line (?msg)
+  (or (matches ?msg (formulaic ? leave-taking ?..))
+      (matches ?msg (formulaic ? rebuff-leave-taking ?..))))
 
 ; (sees-nobody-in ?talk) - @self sees no other participant of ?talk he believes awake.
 (define-func sees-nobody-in (?talk)

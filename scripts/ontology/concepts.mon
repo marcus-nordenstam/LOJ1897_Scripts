@@ -771,7 +771,9 @@
       (manners-refusal (.msg-construal insult)))
     (rebuff (.msg-construal insult))
     (breakup (.msg-construal jilt))
-    (leave-taking)
+    (leave-taking
+      ; A goodbye that turns its back: said to one he is averse to, and taken as the insult it is.
+      (rebuff-leave-taking (.msg-construal insult)))
     (did-not-know)
     (already-knew)
     (introduction)

@@ -368,7 +368,7 @@ doorway, where the follower is a stride out of sight.
 - classify-secret-crime casts one activation per remembered crime and aborts at the sixteenth
   (January seed 4246 on this corpus) [verified the abort; the cause inferred].
 
-## 9. The final design (proposed 12-02, for ruling)
+## 9. The final design (RULED 12-02, Marcus: "ok ... start implementing")
 
 RULED 12-02 (Marcus): the parts the plan changes are designed whole, built in one go, and only the
 final state is debugged; nothing is fixed in machinery the design replaces. This section replaces the
@@ -538,7 +538,7 @@ One build, on the talk-derived branches rebased onto main: 9.2 to 9.6 together. 
 (section 10) against main; failures traced and fixed in this state only. Out of scope until then:
 activities (section 4), the pursuit rename, F6 and F7 beyond what scores.
 
-### 9.11 For ruling
+### 9.11 Ruled 12-02 as written
 - 9.2 H2: a line older than the parting waits until they meet, with no day limit.
 - 9.3: the answer is unbeatable, and "keener" is no reason to decline; the busy refusal is decided by
   where his running task takes him (case 5), the place notion of 9.6.
