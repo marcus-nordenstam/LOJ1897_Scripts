@@ -23,9 +23,11 @@
         (case ?name-unknown (qs /utterable [] (any {?other /pres name}).target))
         (else (qs /utterable [] (any {?other /pres job}).target))))
 
-; (may-talk-with ?age ?other) - @self, ?age years old, is of an age to talk with ?other: from
-; k-talk-age with anyone, and from k-child-talk-age with another child.
+; (may-talk-with ?age ?other) - @self, ?age years old, and ?other are both k-talk-min-age or older:
+; ?other's age is the years @self holds for him, and while he holds none, anyone he does not see as
+; an infant.
 (define-func may-talk-with (?age ?other)
-  (or (>= ?age k-talk-age)
-      (and (>= ?age k-child-talk-age)
-           (substantial (any {?other age-band [k juvenile|adolescent]})))))
+  (bind (any {?other age ?}) ?known-age)
+  (and (>= ?age k-talk-min-age)
+       (or (and (is-belief ?known-age) (>= ?known-age.target k-talk-min-age))
+           (and (not (is-belief ?known-age)) (unsubstantial (any {?other age-band [k infant]}))))))

@@ -14,8 +14,8 @@
 (intender confess
   (belief ?guilt {@self emotion [k guilt] ?crime}:?guilt
     (role ?talk {?talk participant @self}
-      (role ?player {?talk participant ?player}
-        (when (is-player ?player) (crime-act ?crime)
+      (role ?player {?talk participant ?player} (is-player ?player)
+        (when (crime-act ?crime)
               (poll (link-opportunity ?player ?crime))
               (poll (link-means ?player ?crime))
               (poll (> (burden-carried ?crime) (confession-cost ?crime ?player))))

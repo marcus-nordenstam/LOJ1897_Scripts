@@ -178,15 +178,20 @@
         (then (bind (max ?tied (bond-share ?listener ?about)) ?tied))))
   (* k-interest-utility ?tied))
 
-; (bond-share ?holder ?person) - how close @self holds ?holder to be to ?person, from nothing (no bond)
-; to 1 (intimate): the closest tie group of the bonds he holds ?holder to hold toward him, a kin bond
-; in no tie group as the shallowest.
+; (bond-share ?holder ?person) - how close @self holds ?holder and ?person to be, from nothing (no
+; bond) to 1 (intimate): one tie seen from either end - {?holder son ?person} or {?person mother
+; ?holder} - the closer of the two readings (bond-share-from).
 (define-func bond-share (?holder ?person)
-  (cond (case (substantial (any {?holder (labels-named-under [k intimate-ties]) ?person})) 1.0)
-        (case (substantial (any {?holder (labels-named-under [k close-ties]) ?person})) 0.75)
-        (case (substantial (any {?holder (labels-named-under [k friend-ties]) ?person})) 0.5)
-        (case (substantial (any {?holder (labels-named-under [k acquaintance-ties]) ?person})) 0.25)
-        (case (substantial (any {?holder (labels-under [k kinship-group]) ?person})) 0.25)
+  (max (bond-share-from ?holder ?person) (bond-share-from ?person ?holder)))
+
+; (bond-share-from ?from ?to) - the closest tie group of the bonds @self holds ?from to hold toward
+; ?to, from nothing to 1, a kin bond in no tie group as the shallowest.
+(define-func bond-share-from (?from ?to)
+  (cond (case (substantial (any {?from (labels-named-under [k intimate-ties]) ?to})) 1.0)
+        (case (substantial (any {?from (labels-named-under [k close-ties]) ?to})) 0.75)
+        (case (substantial (any {?from (labels-named-under [k friend-ties]) ?to})) 0.5)
+        (case (substantial (any {?from (labels-named-under [k acquaintance-ties]) ?to})) 0.25)
+        (case (substantial (any {?from (labels-under [k kinship-group]) ?to})) 0.25)
         (else 0.0)))
 
 ; (told-worth ?beliefs ?listener) - what telling ?listener the beliefs ?beliefs earns @self: what

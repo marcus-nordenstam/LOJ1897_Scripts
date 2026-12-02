@@ -14,7 +14,5 @@
 (define-const k-hail-answer-minutes 2)
 
 
-; The age from which a man talks with anyone, and the age from which a child talks with other
-; children (may-talk-with, funcs/acquaintance.mc).
-(define-const k-talk-age 12)
-(define-const k-child-talk-age 6)
+; The age from which a man talks, and is talked with (may-talk-with, funcs/acquaintance.mc).
+(define-const k-talk-min-age 6)
