@@ -235,16 +235,11 @@
   (flip (unsubstantial ?shaded) @nothing {?subject ?shaded ?target}))
 
 ; (excuse-lies ?thing ?before) - the acts @self could say explain away a link to ?thing, a thing of
-; his, each ended before ?before: it was stolen from him, he gave it away, he left it somewhere - the
-; ways excuse_links names. From an innocent man the same line is the truth.
+; his, each ended before ?before: the acts excuse_links names. From an innocent man the same line is the
+; truth.
 (define-func excuse-lies (?thing ?before)
+  (bind (thing-kind ?thing) ?kind)
   (bind [] ?excuses)
-  (bind ? ?any)
-  (for-each-row excuse_links [/excuse ?excuse]
-    (bind (cond (case (eq ?excuse stolen) {@unknown steal @self (thing-kind ?thing) /i ?any ?before})
-                (case (eq ?excuse gave) {@self give ?thing @unknown /i ?any ?before})
-                (case (eq ?excuse left) {@self put ?thing @unknown /i ?any ?before})
-                (else @nothing))
-          ?act)
-    (if (substantial ?act) (then (bind (concat ?excuses ?act) ?excuses))))
+  (for-each-row excuse_links [/act ?act]
+    (bind (concat ?excuses ?act) ?excuses))
   ?excuses)

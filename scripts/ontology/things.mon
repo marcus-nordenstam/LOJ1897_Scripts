@@ -802,7 +802,8 @@
   ; reason they ever lived in a separate `world_part` / `region` tree.
   ; ANCHORS. A space is matched by its ADDRESS, exactly as a structure is - the back-office a
   ; notice names and the back-office a man walks into are one place when the address agrees.
-  ; A town carries no address, so it inherits the decl and never uses it.
+  ; A space's name is in its address: the town slot for a town, the country slot for the land,
+  ; the place-name for a premises, the sub-name for a room. No space carries a name attr.
   (space (+ .per obs) (.anchors address)
     (.decorations (.states occupant tenant))
     ; An open part of a room or of an open-air structure - the bar-back, a stage: stood in, its
@@ -817,7 +818,6 @@
     (interior-space (.composition room)
       (.decorations
         (.attrs variant birth-date address)
-        (.attr name (.auto-percept) (.ext-per obs))
         (.spatials bounds))
       (.population (.cap 4096) (.non-occluder))
       ; One home: the rooms, passages and fixed parts a household holds. Always a building's
@@ -851,7 +851,6 @@
     (exterior-space
       (.decorations
         (.attrs variant birth-date address)
-        (.attr name (.auto-percept) (.ext-per obs))
         (.spatials bounds))
       (.population (.cap 4096) (.non-occluder) (.sector-coverage))
       ; A REGION carries the weather: a town, or a stretch of countryside, which is a plain
@@ -861,13 +860,13 @@
       ; that holds THEM, all the way up. Regions keep no sector coverage - see (town).
       (region
         (.decorations
-          (.attrs -variant -birth-date -address rain snow fog wind sky))
+          (.attrs -variant -birth-date rain snow fog wind sky))
         (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))
         (town
           (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))))
       ; THE LAND the whole terrain is, every town within it: the space a body stands in between
-      ; towns and out in the country. The engine makes one when a world is first built, named as
-      ; the level names it; it spans the world, so like a town it keeps no sector coverage.
+      ; towns and out in the country. The engine makes one when a world is first built, its address
+      ; the country the level names; it spans the world, so like a town it keeps no sector coverage.
       (land
         (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))
         (territory
@@ -877,12 +876,12 @@
         (.. district))
       ; Occupiable exterior spaces with OBBs (Section 4.12). Each is a `space`
       ; entity (so it reuses the OBB co-presence machinery) and may carry
-      ; name / address (-> road) / address-number. (street_space deleted: the
+      ; an address (-> road) / address-number. (street_space deleted: the
       ; address lives ON the premise now - a building / exterior-space carries
       ; its own address -> road + address-number, no frontage-box indirection.)
       ; Amenity grounds for larger homes + public open space.
       (.. garden field park)
-      ; Remote named wilds (usually name-only, no road/number).
+      ; Remote named wilds (usually a place-name address alone, no road/number).
       (.. meadow forest moor bluff cliff)))
   ; env-point: nav waypoints / spawnpoints (the things.mon (env-point) archetype). GrymEngine's
   ; runtime nav/spawn instantiates these.

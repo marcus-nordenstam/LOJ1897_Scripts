@@ -72,6 +72,20 @@
 (msg [] [address $where(ADDRESS) place path room _])
 .
 
+"on $street(PNAME)"
+(msg [] [address street $street(PNAME) number _ place-name _ room _])
+:: realize-only
+.
+
+"in $town(TOWN)"
+(msg [] [address town $town(TOWN) street _ place-name _ room _])
+.
+
+"in $country(PNAME)"
+(msg [] [address country $country(PNAME) town _ street _ place-name _ room _])
+:: realize-only
+.
+
 ; A post said on its own, an answer to what he does: his trade and where - "a clerk at Meridian Bank".
 "a $kind(KIND) at $org(NP)"
 (msg [] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
@@ -244,12 +258,6 @@ $form(FORM)
 ; evening and never saw you".
 "$who(NP) $verb(VERB|be) $where(AT_PLACE) $when(WHEN) and never saw $other(NP)"
 (msg [] {$who(NP) /riders $verb(VERB|be) @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)} {$other(NP) /riders $verb(VERB|be) /not @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)})
-.
-
-; A place said on its own - an answer to where - is where a man is: "at the Red Lion".
-"at $place(PNAME)"
-(msg [] (o $place(PNAME) $kind(KIND|/isa|building)))
-:: realize-only
 .
 
 ; A place he and the asker are both in, said on its own: "here in town", "here".

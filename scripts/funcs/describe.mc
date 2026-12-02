@@ -102,10 +102,12 @@
         (case (substantial ?part) ?part)
         (else (address ?place))))
 
-; (named-place ?place) - @self holds the address of ?place, and it gives the place a name.
+; (named-place ?place) - @self holds the address of ?place, and it gives the place a name: a premises'
+; place-name, or the town or the land the address stops at.
 (define-func named-place (?place)
   (bind (any {?place address ?}) ?address)
-  (and (substantial ?address) (substantial (address-place-name ?address.target))))
+  (and (substantial ?address)
+       (or (substantial (address-place-name ?address.target)) (address-names-region ?address.target))))
 
 ; (part-description ?part ?premises ?line ?listener ?climb) - ?part said by its kind within the first of its
 ; premises, ?premises and up, that a fixed point's relation says: (o <what-room <what-held ?holder ?label>

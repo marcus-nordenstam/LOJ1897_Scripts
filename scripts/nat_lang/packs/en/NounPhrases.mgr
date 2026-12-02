@@ -366,8 +366,23 @@ $person(Q_NP)
 .
 
 ; An address, taken apart by its slots (`[address <slot> <$hole | _> ..]`): every address the
-; realizer says is said here.
+; realizer says is said here. A space's name is in its address: a town's in its town slot, the land's
+; in its country slot, a road's in its street slot, a premises' in its place-name.
 :ADDRESS
+
+"$town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+
+"$country(PNAME)"
+[address country $country(PNAME) town _ street _ place-name _ room _]
+:: realize-only
+.
+
+"$street(PNAME)"
+[address street $street(PNAME) number _ place-name _ room _]
+:: realize-only
+.
 
 "the $room(KIND) at $name(PNAME)"
 [address place-name $name(PNAME) room $room(KIND)]
@@ -468,8 +483,23 @@ $person(Q_NP)
 [address $where(ADDRESS) room _]
 .
 
-; A place is said with the preposition its kind takes, the address carrying the kind: a path or a road
-; is one a man is on, "on the cove path"; a room one he is in, above; any other place one he is at.
+; A place is said with the preposition its address's shape takes: a path or a road is one a man is on,
+; "on the cove path", "on Rue de Valette"; a town and the land, and a room, above, ones he is in; any
+; other place one he is at.
 "on $where(ADDRESS)"
 [address $where(ADDRESS) place path room _]
+.
+
+"on $street(PNAME)"
+[address street $street(PNAME) number _ place-name _ room _]
+:: realize-only
+.
+
+"in $town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+
+"in $country(PNAME)"
+[address country $country(PNAME) town _ street _ place-name _ room _]
+:: realize-only
 .

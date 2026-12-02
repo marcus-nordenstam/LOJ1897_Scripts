@@ -141,6 +141,8 @@
                   (bind (better ?best (scored-lie (msg-keeping ?draft [?elsewhere]) ?listener ?lie ?exposure ?costly)) ?best))))
       (for-each ?excuse (innocent-explanations ?costly)
         (bind (better ?best (scored-lie (msg-keeping ?draft [?excuse]) ?listener ?lie ?exposure ?costly)) ?best))
+      (for-each ?alibi (opportunity-explanations ?costly ?listener)
+        (bind (better ?best (scored-lie (msg-keeping ?draft ?alibi) ?listener ?lie ?exposure ?costly)) ?best))
       (bind (shaded-line ?draft ?costly) ?shaded)
       (if (substantial ?shaded)
           (then (bind (better ?best (scored-lie ?shaded ?listener ?lie ?exposure ?costly)) ?best)))
@@ -265,6 +267,38 @@
                 (if (or (eq ?owned.target ?belief.subject) (eq ?owned.target ?belief.target))
                     (then (bind (concat ?excuses (excuse-lies ?owned.target (start-time ?crime))) ?excuses)))))))
   ?excuses)
+
+; (opportunity-explanations ?costly ?listener) - the lines' contents @self could say explain away his presence at the
+; spot of a crime the beliefs ?costly are kept for, in its hour, when ?listener holds it (link-opportunity,
+; funcs/links.mc): that what ?listener holds of him there was at another time, k-elsewhen-days earlier
+; ("On the cove path, aye, but Saturday": the time said, then what he did there), and that a habit of
+; his takes him there in that part of the day - the habit the link discounts. Each a list of the line's
+; sentences. From an innocent man the same line is the truth.
+(define-func opportunity-explanations (?costly ?listener)
+  (bind [] ?excuses)
+  (bind [] ?crimes)
+  (for-each ?belief ?costly
+    (bind (crime-root ?belief) ?crime)
+    (if (and (substantial ?crime) (not (holds-item ?crimes ?crime)) (link-opportunity ?listener ?crime))
+        (then
+          (bind (concat ?crimes ?crime) ?crimes)
+          (bind (place-of ?crime) ?place)
+          (bind (seconds k-elsewhen-days d) ?shift)
+          (bind (interval (start-time ?crime) (end-time ?crime)) ?when)
+          (for-each ?seen (knows-every ?listener {@self ? ? /at ?place /during (crime-span ?crime)})
+            (bind ?seen.label ?label)
+            (bind ?seen.target ?target)
+            (bind ?seen.auxiliary ?auxiliary)
+            (bind (- (start-time ?seen) ?shift) ?start)
+            (bind (- (end-time ?seen) ?shift) ?end)
+            (bind (interval ?start ?end) ?then)
+            (bind (concat ?excuses [[?then {@self ?label ?target ?auxiliary /at ?place /i ?start ?end}]]) ?excuses))
+          (for-each-row day_parts [/part ?band]
+            (if (part-during ?band ?when)
+                (then (bind (concat ?excuses [[{@self frequent ?place ?band}]]) ?excuses)))))))
+  ?excuses)
+
+(define-const k-elsewhen-days 1)
 
 ; (refusal-rapport ?audience) - the rapport refusing those ?audience reaches costs @self: the warmth
 ; lost toward the closest of them, by how close he is (closeness-share), weighed by his compassion and
