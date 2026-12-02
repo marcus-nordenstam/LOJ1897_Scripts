@@ -135,7 +135,7 @@
   (articles-premises ?art): ?ar-wp
   (doc-table-match (attr ?art writing) articles_doc_table [/org-name ?ar-name] [/register ?ar-kind])
   (for-each ?book (env-entities ?ar-kind)
-    (if (and (= (attr ?book name) ?ar-name)
+    (if (and (= (attr ?book title) ?ar-name)
              (or (spatial ?book building ?ar-wp /env) (spatial ?book unit ?ar-wp /env)))
       (then
         (bind ?book ?found)

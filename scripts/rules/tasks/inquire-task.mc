@@ -56,7 +56,7 @@
 ; answered the one asked before: "Who was there?" - "Where do you mean?" - "The Red Lion" - "When do
 ; you mean?". @fail when ?who said none here.
 (define-func prompting-line (?who ?qs)
-  (bind (nth 1 (nth k-msg-first-content-field ?qs)) ?asked)
+  (bind (asked-of ?qs) ?asked)
   (bind (flip (and (is-clause ?asked) (eq ?asked.label means))
               (last-line-from (shared-talk ?who) ?who)
               (naming-line ?who ?asked))

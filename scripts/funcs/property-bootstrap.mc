@@ -17,7 +17,7 @@
   ; The singleton for-sale register, created once in the first building's room.
   (for-each ?b0 (env-entities [k building])
     (tolerate (premises-place ?b0)): ?p0
-    (if (and (substantial ?p0) (spatial ?p0 room /env) (none (env-entities [k for-sale-listings])))
+    (if (and (substantial ?p0) (spatial ?p0 room /env) (= (count (env-entities [k for-sale-listings])) 0))
       (then
         (create-entity [k for-sale-listings] (seed-rest-spot ?p0 [k for-sale-listings])): ?reg0
         (table-init ?reg0 building)
@@ -79,7 +79,7 @@
         (then
           (premises-place ?bldg): ?cplace
           (spatial ?cplace room /env): ?croom
-          (if (none (env-entities [k incorporation-stack]))
+          (if (= (count (env-entities [k incorporation-stack])) 0)
             (then (create-entity [k incorporation-stack] (seed-rest-spot ?cplace [k incorporation-stack]))))
           (create-entity [k articles-of-incorporation] ?croom): ?art
           (create-entity [k employee-register] (seed-rest-spot ?cplace [k employee-register])): ?creg
@@ -146,7 +146,7 @@
 ; which is how a reader of the articles knows it when he sees it.
 (define-func file-articles (?art ?fa-kind ?fa-name ?fa-wp ?fa-book)
   (do
-    (set-attr ?fa-book name ?fa-name)
+    (set-attr ?fa-book title ?fa-name)
     (attr ?fa-wp address): ?fa-addr
     (kind ?fa-book): ?fa-book-kind
     (set-writing ?art (table-msg [] articles_doc_table [[org-kind ?fa-kind] [org-name ?fa-name]

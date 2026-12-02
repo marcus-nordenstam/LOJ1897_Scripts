@@ -20,14 +20,10 @@
 ; tells a newborn by it.
 (.attr parentless (.type int) (.range 0 1) (.imperceptible))
 
-; Name attr. For humans: cognitively KNOWN, not felt (you don't sense your
-; name as a body feeling - you reason about it); externally imperceptible (you
-; can't tell a stranger's name by looking at them). Beliefs land in the
-; REASON pool, no perception loop confirms or disproves them, so the name
-; persists as long as the holder keeps the belief. Structure-style entities
-; (buildings, roads) override (ext-per obs) per-archetype because their names
-; WILL eventually be observable via address signs - for now those archetypes
-; also add (auto-percept).
+; A person's name: KNOWN, not felt (int-per reason), and never seen on him (ext-per
+; imperceptible) - a stranger's name is learned by being told it. Among physical things only a
+; human carries one: an org's name is a belief about it, a place's is in its address and a
+; document's is its title.
 (.attr name (.type name) (.spec-attr name) (.int-per reason) (.ext-per imperceptible) (.describe-in opening))
 
 ; Spatial
@@ -275,6 +271,9 @@
 ; sentence per scribble, seen by whoever looks at the thing - like a blemish, it marks the one copy
 ; it is on (SCRIBBLE writes it).
 (.attr scribbles (.type pattern) (.per obs) (.auto-percept) (.state-flags-tar @msg @S))
+; The words on a book's or a document's cover that say which it is - a firm's register titled with
+; the firm's name. Seen on sight, without reading the writing inside.
+(.attr title (.type name) (.per obs) (.auto-percept) (.state-flags-tar @excl))
 ; How hard the entity is being gripped. 0=loose, 1=hard
 
 ; Stack
