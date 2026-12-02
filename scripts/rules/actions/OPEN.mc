@@ -12,6 +12,7 @@
 
 
 (action {@self OPEN ?thing}:?OPEN
+  (within-reach)
   (motor right-hand-motor)
   (tar [k physical-object] @object @excl)
   (duration k-open-seconds)

@@ -21,7 +21,6 @@
   (belief-timeout 15 min)
   (construed-act social-act)
   (exclusive-group verbal-act)
-  (category enter-talk (scope (talk-with ?partner)))
   (tar @excl [k human] @object)
   (preparatory)
   (success-cond (in-same-talk @self ?partner))

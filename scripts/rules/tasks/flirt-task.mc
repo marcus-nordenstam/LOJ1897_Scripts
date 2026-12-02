@@ -11,8 +11,6 @@
   (belief-timeout 30 min)
   (construed-act social-act)
   (obs)
-  (category social (scope ?talk))
-  (hosts reply enter-talk)
   (tar @excl [k human] @object)
   (aux ?)
   (and

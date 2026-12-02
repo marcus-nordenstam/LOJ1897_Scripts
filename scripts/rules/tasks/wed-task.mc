@@ -11,10 +11,9 @@
 
 (task {@self wed ?partner}:?wed
   (belief-timeout 3 h)
-  (category occasion)
   (success-cond (substantial (any {@self spouse ?partner})))
-  (hosts social reply occasion enter-talk hail)
   (tar [k human] @object)
+  (running-requirements (at-place (wedding-venue ?partner)))
   (role ?occ [k wedding] {?occ held-on ?held-on} {?occ venue ?venue}
              (or {?occ host @self} {?partner invite-guest @self ?occ /succ})
              (select (policy first-match))
@@ -50,11 +49,6 @@
                     -{@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
           (when (due ?held-on k-attend-prep-lead 0))
           (effects (maintain-proposal {@self find-person ?partner ?venue}))))
-      (try
-        (belief {@self fiancee ?partner} -{@self spouse ?}
-                    (not (within-place @self ?venue))
-          (when (due ?held-on k-attend-prep-lead 0))
-          (effects (maintain-proposal {@self enter-building ?venue}))))
       ; Her vow is remembered as she said it, to him: "I am your spouse".
       (try
         (lint-waive say-search)
@@ -73,6 +67,18 @@
   (bind (any {?husband home ?}) ?wh-lives)
   (if (and (substantial ?wh-lives) (unsubstantial (any {@self home ?wh-lives.target})))
       (then (take-home ?wh-lives.target spouse))))
+
+; (wedding-venue ?partner) - where @self weds ?partner: the venue of the wedding he hosts or ?partner
+; invited him to, or @nothing.
+(define-func wedding-venue (?partner)
+  (bind @nothing ?found)
+  (for-each ?held (every {? venue ?})
+    (bind ?held.subject ?occ)
+    (if (and (is-a ?occ [k wedding])
+             (or (substantial (any {?occ host @self}))
+                 (substantial (any {?partner invite-guest @self ?occ /succ /ever}))))
+        (then (bind ?held.target ?found) (break))))
+  ?found)
 
 ; (held-on-start-hour ?held-on) - the hour a one-off occasion begins.
 (define-func held-on-start-hour (?held-on)

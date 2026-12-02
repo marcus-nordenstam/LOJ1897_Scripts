@@ -19,9 +19,8 @@
 ;
 ; act-cost (define-func /act-cost) - what doing an act costs @self, whatever proposed it: the engine
 ; asks it of every act he proposes, a sub-act too, and takes it off the value the act rides, dropping
-; it as above. HOW AWKWARD IT IS (act-awkwardness): hailing a man who has just taken leave of him is
-; awkward, the more so the sooner, and an act unfitting where he is (tables/propriety.mc) costs him as
-; far as his inhibition holds him back. HOW FAR (act-walk-cost): a walk costs him by its length, as far
+; it as above. HOW UNFITTING IT IS (impropriety): an act unfitting where he is (tables/propriety.mc)
+; costs him as far as his inhibition holds him back. HOW FAR (act-walk-cost): a walk costs him by its length, as far
 ; as he knows where it ends, so the further it goes the more it must be worth to him.
 ; ----------------------------------------------------------------------------
 
@@ -50,7 +49,7 @@
   (+ (act-kind-utility ?act) (act-involves-utility ?act)))
 
 (define-func /act-cost act-cost (?act)
-  (+ (act-awkwardness ?act) (act-walk-cost ?act)))
+  (+ (impropriety ?act.label) (act-walk-cost ?act)))
 
 ; (act-walk-cost ?act) - a go-to costs what walking from where @self stands to where it ends does,
 ; nothing where he does not know where that is.
@@ -61,14 +60,6 @@
 (define-func walk-cost (?dest)
   (bind (tolerate (distance @self ?dest)) ?metres)
   (flip (unknown ?metres) 0.0 (* k-walk-cost-per-metre ?metres)))
-
-; (act-awkwardness ?act) - hailing a man he is not talking with, who has just taken leave of him and
-; is not hailing him, costs what hailing him again so soon does (rehail-awkwardness, funcs/talk.mc);
-; any act costs what doing it here is unfitting (impropriety).
-(define-func act-awkwardness (?act)
-  (+ (cond (case (eq ?act.label hail) (awkwardness-with ?act.target))
-           (else 0.0))
-     (impropriety ?act.label)))
 
 ; (impropriety ?label) - what doing an act of ?label here costs @self: how unfitting it is here
 ; (tables/propriety.mc), times how far his inhibition holds him back.
@@ -138,13 +129,6 @@
           (if (and (neq ?participant @self) (matches ?participant <a-lawman>))
               (then (bind @true ?present) (break))))))
   ?present)
-
-(define-func awkwardness-with (?partner)
-  (cond (case (not (is-object ?partner)) 0.0)
-        (case (not (is-a ?partner [k human])) 0.0)
-        (case (in-same-talk @self ?partner) 0.0)
-        (case (hailed-by ?partner) 0.0)
-        (else (awkwardness-now ?partner))))
 
 (define-func act-kind-utility (?act)
   (* k-kind-band-utility (strain-bands)): ?strain

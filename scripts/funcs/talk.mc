@@ -298,33 +298,6 @@
               (* ?appeal (clamp (/ (+ /float (elapsed /minutes ?parted) 0) k-partner-refresh-minutes) k-partner-fresh-floor 1.0)))
         (else ?appeal)))
 
-; (left-me ?partner) - ?partner's part in the last talk he was in, ended while @self was still in it:
-; he took leave of @self. His part's belief in @self's own mind, or @nothing.
-(define-func left-me (?partner)
-  (bind (any {? participant ?partner /past /most_recent}) ?his)
-  (bind @nothing ?left)
-  (if (is-belief ?his)
-      (then
-        (bind ?his.subject ?talk)
-        (bind (any {?talk participant @self /ever /most_recent}) ?mine)
-        (if (and (is-belief ?mine)
-                 (or (substantial (any {?talk participant @self}))
-                     (<= (elapsed /seconds ?mine) (elapsed /seconds ?his))))
-            (then (bind ?his ?left)))))
-  ?left)
-
-; (rehail-awkwardness ?since) - what hailing a man costs @self ?since seconds after he took leave of
-; him (left-me): the band's whole value span the moment he left, falling evenly to nothing over the
-; hour after.
-(define-func rehail-awkwardness (?since)
-  (* k-band-value-span (clamp (- 1.0 (/ ?since (* 60.0 k-rehail-awkward-minutes))) 0.0 1.0)))
-
-; (awkwardness-now ?partner) - what hailing ?partner costs @self now (rehail-awkwardness).
-(define-func awkwardness-now (?partner)
-  (bind (left-me ?partner) ?left)
-  (cond (case (is-belief ?left) (rehail-awkwardness (elapsed /seconds /float ?left)))
-        (else 0.0)))
-
 ; (partner-claims ?partner) - how many other men already hold ?partner: the other participants of a talk he
 ; is in that is not @self's. Hails are not counted: two men hailing one would each lower the other's utility
 ; of pursuing him the moment the other hailed, and they would take turns hailing him every second.
@@ -345,21 +318,8 @@
              (seat-for ?talk ?partner))
         ?seated)
   (if ?seated
-      (then
-        (add-participant ?talk ?take-up)
-        (forget-turned-down ?partner)))
+      (then (add-participant ?talk ?take-up)))
   ?seated)
-
-; (forget-turned-down ?other) - @self no longer holds ?other's turn-down against hailing him.
-(define-func forget-turned-down (?other)
-  (bb-clear-rec @self bbk-turned-down ?other))
-
-; (turned-down-by ?other) - ?other turned a hail of @self's down within the last
-; k-turned-down-seconds: @self does not hail him, and waits for him to hail.
-(define-func turned-down-by (?other)
-  (bind (bb-read-rec @self bbk-turned-down ?other at) ?at)
-  (cond (case (unsubstantial ?at) @false)
-        (else (< (seconds-between (time seconds) ?at) k-turned-down-seconds))))
 
 ; (hailer-in ?talk) - the man hailing @self in ?talk, as its record of him says, or @nothing.
 (define-func hailer-in (?talk)
@@ -456,6 +416,7 @@
 (define-func hail-answerable (?partner)
   (bind (what-talk ?partner) ?theirs)
   (and (not (in-same-talk @self ?partner))
+       (unsubstantial (any {?partner condition [k dead]}))
        (unsubstantial (any {?partner awareness [k asleep]}))
        (unsubstantial (any {?partner awareness [k unconscious]}))
        (or (unsubstantial ?theirs) (seat-for ?theirs @self))))
@@ -467,13 +428,37 @@
   (or (and (is-belief ?age) (< ?age.target k-small-child-years))
       (substantial (any {?man age-band [k infant]}))))
 
+; (parted-ago ?partner) - the seconds since @self last parted from ?partner: since the last talk the two
+; were in together stopped holding them both, or since his last hail of him failed, turned down or never
+; answered; @nothing when they never parted.
+(define-func parted-ago (?partner)
+  (bind @nothing ?ago)
+  (bind (any {@self hail ?partner /fail /past /most_recent}) ?hail)
+  (if (is-belief ?hail) (then (bind (elapsed /seconds /float ?hail) ?ago)))
+  (bind (any {? participant ?partner /past /most_recent}) ?his)
+  (if (is-belief ?his)
+      (then
+        (bind ?his.subject ?talk)
+        (bind (any {?talk participant @self /ever /most_recent}) ?mine)
+        (if (is-belief ?mine)
+            (then
+              (bind (elapsed /seconds /float ?his) ?left)
+              (if (unsubstantial (any {?talk participant @self}))
+                  (then (bind (max ?left (elapsed /seconds /float ?mine)) ?left)))
+              (bind (flip (unsubstantial ?ago) ?left (min ?ago ?left)) ?ago)))))
+  ?ago)
+
+; (new-reason-to-hail ?intent ?partner) - @self has a reason to hail ?partner that their last parting did
+; not leave unanswered: ?intent, the line he means to say to him, came after it, or they never parted.
+(define-func new-reason-to-hail (?intent ?partner)
+  (bind (parted-ago ?partner) ?ago)
+  (or (unsubstantial ?ago) (< (elapsed /seconds /float ?intent) ?ago)))
+
 ; (open-to-hail ?partner) - @self could hail ?partner once no other hail stands on either man: the hail
-; could be answered, his last word to @self did not turn him down - that man seeks @self out himself - he
-; is in no talk or in one not crowded, and neither is a small child.
+; could be answered, he is in no talk or in one not crowded, and neither is a small child.
 (define-func open-to-hail (?partner)
   (bind (what-talk ?partner) ?theirs)
   (and (hail-answerable ?partner)
-       (not (turned-down-by ?partner))
        (or (unsubstantial ?theirs) (not (talk-crowded ?theirs)))
        (not (small-child @self))
        (not (small-child ?partner))))
@@ -1265,8 +1250,7 @@
 
 (define-const k-partner-fresh-floor 0.2)
 
-; The value span of one utility band (the engine's k_utility_value_max): what hailing a man who has just
-; taken leave of him costs at first (rehail-awkwardness), falling to nothing over the hour after.
+; The value span of one utility band (the engine's k_utility_value_max).
 (define-const k-band-value-span 1000.0)
 
 ; How much less utility pursuing a man has for each other participant of a talk he is in, so a crowd spreads
@@ -1274,7 +1258,6 @@
 (define-const k-partner-busy-weight 0.5)
 
 ; How long a man keeps from hailing one who turned his hail down.
-(define-const k-turned-down-seconds 86400.0)
 
 ; How close the player stands to a man, box to box, before he can hail him.
 (define-const k-hail-reach 2.0)

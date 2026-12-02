@@ -12,7 +12,6 @@
   (uninterruptable)
   (pausing)
   (exclusive-group verbal-act)
-  (category reply)
   (tar @excl [k human] @object)
   (aux ?)
   ; The hail it answers gone before his refusal is on his mouth, there is nothing left to turn down.

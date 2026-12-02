@@ -12,6 +12,7 @@
 
 
 (action {@self EAT ?food ?owner}:?EAT
+  (within-reach)
   (construed-act sensual-act)
   (tar [k food] @object @consumed)
   (motor body-motor)

@@ -8,8 +8,6 @@
 (task {@self smalltalk ?partner ?talk}:?smalltalk
   (belief-timeout 30 min)
   (lod presented)
-  (category social (scope ?talk))
-  (hosts reply enter-talk)
   (tar @excl [k human] @object)
   (aux [k talk] @object)
   (and

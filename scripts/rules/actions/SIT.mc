@@ -6,6 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self SIT ?seat}:?SIT
+  (within-reach)
   (belief-timeout 1 h)
   (construed-act rest-act)
   (motor legs-motor)

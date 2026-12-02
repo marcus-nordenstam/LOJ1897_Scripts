@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self FORCE-ENTRY ?door}:?FORCE-ENTRY
+  (within-reach)
   (salient)
   (salient-after 2 h)
   (salient-around 100 1 h)

@@ -1,8 +1,8 @@
 ; talk-invariants - the talk invariants ruled 2026-11-26, each named by its id in every law here and in
 ; its audit (rules/thinks/audit/audit-*.mc): I1 NO-HAIL-WITHIN-TALK, I2 NO-SAY-OUTSIDE-TALK, I3
 ; ONLY-HAIL-THEN-TAKE-UP, I4 ONE-TALK-EACH, I5 ONE-VERBAL-ACT, I6 CROSSING-HAILS-JOIN, I7 NO-PING-PONG,
-; I8 NO-HAIL-INTO-CROWD, I9 DECLINER-HAILS-BACK, I10 NO-REHAIL-AFTER-LEAVE (audit only: a want-band hail
-; of one who just left is dropped while its awkwardness outweighs it). The audits count a violation the instant it happens,
+; I8 NO-HAIL-INTO-CROWD, I9 DECLINER-HAILS-BACK, I10 NO-REHAIL-AFTER-LEAVE (audit only: one he parted
+; from he hails again only for a line meant since). The audits count a violation the instant it happens,
 ; in this run and every other; the laws here judge the outcomes the histories leave. Five households
 ; far apart, each seeded into a state the corpus's own drivers key on:
 ;   cross   - two housemates, no friends of each other, each wondering what the other wants of life and

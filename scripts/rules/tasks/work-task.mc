@@ -1,7 +1,8 @@
 ; ----------------------------------------------------------------------------
 ; work ?wp - the day's WORK task (a bodyless umbrella, never an action), spawned by
-; day-work (work_attendance_think.mc) at shift start. Its tries fan the shift into the held
-; duties' tasks and the between-duties post-stay.
+; day-work (drivers/work-attendance-driver.mc) on the shift. Its running requirement (at-place,
+; funcs/preconditions.mc) takes him to the workplace and holds him within its premises while it runs;
+; its tries fan the shift into the held duties' tasks.
 ;
 ; THE CONDITION THE TASK RUNS UNDER is its own and not any proposer's: while the shift is on
 ; or about to be. The job, its org and the shift window sit on the SPINE, where every rung
@@ -13,14 +14,13 @@
 ;                         org's still stands, begin the held recruit-staff duty performance
 ;                         (one drive at a time). The round concludes every day, so this
 ;                         re-spawns it each workday for as long as either is true.
-;   at_post_morning/afternoon : BE at the post - the pre/post-lunch dwell blocks, each aimed
-;                         at its absolute boundary; the lowest job utility (any duty outbids).
 ; ----------------------------------------------------------------------------
 
 (task {@self work ?wp}:?work
   (belief-timeout 10 h)
   (construed-act toil-act)
   (tar [k structure|org|space] @object)
+  (running-requirements (at-place ?wp))
   (role ?job {@self job ?job}
     (role ?org {?job org ?org}
                {?org workplace ?wp}
@@ -46,17 +46,4 @@
                              {?duty-org display-ad ?}
                              (> (count (every {? accept-job-offer ?})) 0)))
               (effects
-                       (maintain-proposal {@self recruit-staff ?duty-org})))))
-        (try
-          (when (and (check ?org) (or (spatial @self building ?wp) (spatial @self space ?wp)) (< (time hour) 12)))
-          (declare-utility fallback)
-          (effects (maintain-proposal {@self DWELL ?wp (min 12 (shift-end-hour ?hours))})))
-        (try
-          (when (and (check ?org) (or (spatial @self building ?wp) (spatial @self space ?wp)) (>= (time hour) 12)))
-          (declare-utility fallback)
-          (effects (maintain-proposal {@self DWELL ?wp (shift-end-hour ?hours)})))))))
-
-; shift-end-hour - the hour the occurrence of ?hours now on, or next, ends at: the hour after
-; its last minute, the boundary a post-stay DWELL aims at.
-(define-func shift-end-hour (?hours)
-  (+ (hour (next-end ?hours (time seconds))) 1))
+                       (maintain-proposal {@self recruit-staff ?duty-org})))))))))

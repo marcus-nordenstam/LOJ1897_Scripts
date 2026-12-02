@@ -7,6 +7,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self UNGRASP ?spot ?hand}:?UNGRASP
+  (within-reach)
   (lod presented)
   (sided aux left-hand-motor right-hand-motor)
   (tar @excl)

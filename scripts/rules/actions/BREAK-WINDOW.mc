@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self BREAK-WINDOW ?win}:?BREAK-WINDOW
+  (within-reach)
   (salient)
   (salient-after 2 h)
   (salient-around 100 1 h)

@@ -23,6 +23,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self WRITE ?doc ?sentence}:?WRITE
+  (within-reach)
   (belief-timeout 30 min)
   (track-skill-level [k literacy])
   (motor right-hand-motor)

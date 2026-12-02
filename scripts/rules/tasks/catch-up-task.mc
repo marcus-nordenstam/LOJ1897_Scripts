@@ -12,8 +12,6 @@
   (construed-act social-act)
   (tar @excl [k human] @object)
   (lint-waive task-no-preparation)
-  (category social (scope (talk-with ?friend)))
-  (hosts reply enter-talk)
   (success-cond (caught-up ?friend))
   (stable-or
     ; One activation per piece of news, so a piece told, or no longer true, is a withdrawn tell; the

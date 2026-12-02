@@ -5,6 +5,7 @@
 
 
 (action {@self STACK-BURY ?doc ?stack}:?STACK-BURY
+  (within-reach)
   (motor body-motor)
   (duration (seconds 1 min))
   (effects

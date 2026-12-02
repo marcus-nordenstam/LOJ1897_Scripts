@@ -18,6 +18,7 @@
 
 
 (action {@self GRASP ?item ?hand}:?GRASP
+  (within-reach)
   (sided aux left-hand-motor right-hand-motor)
   (tar [k physical-object] @object @excl)
   (duration (seconds 1 min))

@@ -38,7 +38,6 @@
     (role ?org {?job org ?org}           ; PRODUCED-RESTRICTED: ?org threaded off ?job (unified)
       (role ?wp {?org workplace ?wp}
         (when (latch-eval (current-shift ?job): ?hours)
-              (latch-eval (within-space @self ?wp))                  ; onset: the day's work starts on ARRIVAL, then survives every excursion
               (on-shift ?hours))
         (declare-utility duty (* k-work-drive-value (* (clamp (+ 1.0 (delib-ctr ?industriousness k-drive-trait-swing)) 0.0 2.0)
                                                    (clamp (+ 1.0 (delib-ctrc (any {@self stress ?=0.5}).target (- 0.0 k-drive-mood-swing))) 0.0 2.0))))
@@ -47,23 +46,6 @@
         ; MAINTAINED on the shift window alone: arrival is latched at onset, so leaving for an
         ; errand never withdraws the day's work.
         (effects (maintain-proposal {@self work ?wp})))))))
-
-; The work TASK's performance tries (at_post_morning / at_post_afternoon / shift_over) live
-; in tasks/work-task.mc. day-go-to-work below stays a DRIVER (no task gate).
-
-(driver day-go-to-work-driver
-  ; Shift on or imminent and not yet at the workplace: go there. The workplace ?wp may be a
-  ; premises BUILDING (shop / office) or a ROOM (a gentleman's home study / back-office); go-to
-  ; reaches either - the building first, then the room.
-  (role ?job {@self job ?job}
-    (role ?org {?job org ?org}           ; PRODUCED-RESTRICTED: ?org threaded off ?job (unified)
-      (role ?wp {?org workplace ?wp}
-                (not (within-space @self ?wp))             ; RESIDUAL: threaded gate, re-checked at the when-seam (incl. hold)
-                -{@self work ?wp}          ; out on the day's work's own errand is not absent
-        (when (latch-eval (current-shift ?job): ?hours)
-              (on-shift ?hours))
-        (declare-utility duty)
-        (effects (maintain-proposal {@self enter-room ?wp}))))))
 
 ; Routine-drive tilt swings (worship / work). Larger than the crime buckets': a
 ; drive aspect carries ONE or TWO trait rows, so each needs a wider spread to give

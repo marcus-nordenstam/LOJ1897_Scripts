@@ -20,11 +20,11 @@
         (effects (maintain-proposal {@self invite-guest ?partner ?occ} /quit-trying-on-fail))))
     (try
       (role ?occ [k wedding] {?occ host @self} {?occ held-on ?held-on}
-        (when (held-today ?held-on))
+        (when (due ?held-on k-attend-prep-lead 0))
         (effects (maintain-proposal {@self wed ?partner}))))
     (try
       (role ?occ [k wedding] {?partner invite-guest @self ?occ /succ} {?occ held-on ?held-on}
-        (when (held-today ?held-on))
+        (when (due ?held-on k-attend-prep-lead 0))
         (effects (maintain-proposal {@self wed ?partner}))))
     (try
       (belief {@self gender [k female]}

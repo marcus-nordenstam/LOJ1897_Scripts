@@ -12,9 +12,8 @@
 ; hail of his own (owe-hail-back, funcs/talk.mc). It is done when he knows it (found-out), and fails
 ; once no man is left to ask.
 ; A man in the talk he is in who could tell him is asked there, first. Proposed by want-to-know
-; (drivers/want-to-know-driver.mc). Like every pursuit carried on in talk it runs beside the talk it
-; asks in, which hosts it (category social); asking a man elsewhere, it competes with the talk he is
-; in (asking-talk), which he leaves first when it is outbid.
+; (drivers/want-to-know-driver.mc). Like every pursuit carried on in talk it runs on his mouth beside the
+; talk it asks in; asking a man elsewhere, his hail of him leaves his own talk by a goodbye first.
 ; ----------------------------------------------------------------------------
 
 ; (asking-talk ?fact) - the talk @self finds out ?fact in: the one he is in when a man in it could tell
@@ -32,8 +31,6 @@
 (task {@self find-out ?fact}:?find-out
   (belief-timeout 2 h)
   (tar @pattern)
-  (category social (scope (asking-talk ?fact)))
-  (hosts reply enter-talk)
   (lint-waive task-no-preparation)
   (success-cond (found-out ?fact))
   ; The man to ask is cast in each rung, never above them, and the last rung is cast on there being

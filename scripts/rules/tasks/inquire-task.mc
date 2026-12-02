@@ -10,8 +10,6 @@
 
 (task {@self inquire ?partner ?qs}:?inquire
   (belief-timeout 15 min)
-  (category social (scope (talk-with ?partner)))
-  (hosts reply enter-talk)
   (tar @excl [k human] @object)
   (aux ?)
   (and

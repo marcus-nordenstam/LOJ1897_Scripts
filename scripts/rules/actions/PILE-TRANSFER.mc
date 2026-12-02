@@ -4,6 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self PILE-TRANSFER ?held ?into}:?PILE-TRANSFER
+  (within-reach)
   (motor right-hand-motor)
   (duration (seconds 1 min))
   (effects

@@ -13,6 +13,7 @@
 
 
 (action {@self STACK-TAKE ?stack ?hand}:?STACK-TAKE
+  (within-reach)
   (sided aux left-hand-motor right-hand-motor)
   (tar @excl)
   (duration (seconds 1 min))

@@ -22,10 +22,26 @@
                 (maintain-proposal {@self find-room ?x (place-holding ?x)}))
           (else (maintain-proposal {@self find-thing ?x})))))
 
-; He stands inside ?place, a building or a unit.
+; He stands inside ?place, a building or a unit, and is held within it while a task runs on it.
 (precondition inside (?place)
   (condition (within-place @self ?place))
-  (achieve (maintain-proposal {@self enter-building ?place})))
+  (achieve (maintain-proposal {@self enter-building ?place}))
+  (region ?place))
+
+; He is at ?place - in it, a room, or within it, a building or a unit - and is held within the premises
+; that hold it while a task runs on it.
+(precondition at-place (?place)
+  (condition (or (within-place @self ?place) (spatial @self space ?place)))
+  (achieve (cond (case (is-a ?place [k room]) (maintain-proposal {@self enter-room ?place}))
+                 (else (maintain-proposal {@self enter-building ?place}))))
+  (region (place-holding ?place)))
+
+; He is in the room of whom he talks to in ?talk (what-focus), or talks to nobody there: held within
+; that room while he attends the talk, he follows whom he talks to out of it.
+(precondition in-focus-room (?talk)
+  (condition (focus-room-held ?talk))
+  (achieve (maintain-proposal {@self enter-room (spatial (what-focus ?talk) space)}))
+  (region (focus-room ?talk)))
 
 ; He knows a room of kind ?kind in ?place, a building or a unit. A building kind is no such question.
 (precondition knows-room-of (?kind ?place)
@@ -36,7 +52,8 @@
 (precondition stands-in-room-of (?kind ?bldg)
   (condition (and (stands-in-room ?kind)
               (flip (is-kind ?bldg) (stands-in-building ?bldg) (within-place @self ?bldg))))
-  (achieve (maintain-proposal {@self enter-room-kind ?kind ?bldg})))
+  (achieve (maintain-proposal {@self enter-room-kind ?kind ?bldg}))
+  (region (flip (is-kind ?bldg) @nothing ?bldg)))
 
 ; He knows ?thing, an object or any thing of a kind, in ?place, a building or a unit. Nowhere known
 ; to look is no such question.
@@ -49,10 +66,21 @@
   (condition (flip (is-kind ?kind) (substantial (find-building-found ?kind)) @true))
   (achieve (maintain-proposal {@self find-building ?kind (current-exterior @self)})))
 
-; He holds no part in a talk. Nothing achieves it: a man in a talk does not leave it to do the act, he
-; waits until his part has ended (thinks/talk-over-think.mc).
+; He holds no part in a talk. A man in a talk leaves it by saying his goodbye to it, which ends his part
+; (thinks/talk-over-think.mc).
 (precondition out-of-talk ()
-  (condition (poll (unsubstantial (what-talk @self)))))
+  (condition (poll (unsubstantial (what-talk @self))))
+  (achieve (maintain-intent {@self intent {@self SAY (formulaic [] leave-taking bye) (what-talk @self)}})))
+
+; (focus-room ?talk) - the room whom @self talks to in ?talk stands in, or @nothing.
+(define-func focus-room (?talk)
+  (bind (what-focus ?talk) ?focus)
+  (flip (substantial ?focus) (tolerate (spatial ?focus space)) @nothing))
+
+; (focus-room-held ?talk) - @self talks to nobody in ?talk, or stands in the room whom he talks to does.
+(define-func focus-room-held (?talk)
+  (bind (focus-room ?talk) ?room)
+  (or (unsubstantial ?room) (spatial @self space ?room)))
 
 ; @self stands in a building of kind ?kind, as he believes it.
 (define-func stands-in-building (?kind)

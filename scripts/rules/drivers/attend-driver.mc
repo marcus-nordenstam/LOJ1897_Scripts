@@ -23,7 +23,7 @@
   (role ?occ {?occ held-on ?held-on}
              {@self obligation {@self attend ?occ} ?}
              {? invite-guest @self ?occ /succ}
-    (when (held-today ?held-on))
+    (when (due ?held-on k-attend-prep-lead 0))
     ; Desirability within the tier: 0 bedridden, a floor for a kill-driven crasher, else
     ; the warmth-scaled guest base.
     (declare-utility errand (cond
@@ -37,7 +37,7 @@
   (role ?occ {?occ host @self}
              {@self obligation {@self attend ?occ} ?}
              {?occ held-on ?held-on}
-    (when (held-today ?held-on))
+    (when (due ?held-on k-attend-prep-lead 0))
     (declare-utility obligation always-pick)
     (effects (maintain-proposal {@self attend ?occ}))))
 

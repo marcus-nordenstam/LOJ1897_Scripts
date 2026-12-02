@@ -14,6 +14,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self MAKE-DONE-STACK ?working-stack ?where}:?MAKE-DONE-STACK
+  (within-reach)
   (motor eyes-motor)
   (tar @excl)
   (duration 0)

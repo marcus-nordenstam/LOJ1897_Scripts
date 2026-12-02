@@ -6,62 +6,25 @@
 ; organized whose held-on date has come (drivers/attend-driver.mc), or a household's
 ; meal at its table (drivers/household-table-driver.mc) - is its proposer's; a wedding
 ; principal's extra vow duty is its own task (wed-task.mc). A meal is held at its home's
-; table, the kitchen (occasion-place). The physical work routes through go and the DWELL
-; action, and the task concludes once the occurrence it was begun for is over. It is a
-; GATHERING: it holds the body and hosts the talk's acts and the hail beside it.
-;
-; ?occ is read straight off the task head; the venue + presence gate are roles
-; (change-driven), and only the intra-day timing rides (when).
+; table, the kitchen (occasion-place). Its running requirement (at-place, funcs/preconditions.mc) is the
+; attendance: it takes him there, and holds him within the premises while it runs - an act that would
+; take him out of them competes with it. It concludes once the occurrence it was begun for is over.
 ; ----------------------------------------------------------------------------
 
 (task {@self attend ?occ}:?attend
   (belief-timeout 3 h)
-  (category occasion)
-  (hosts social reply occasion enter-talk hail)
   (construed-act social-act)
   (tar [k occasion] @object)
-  (and
-    ; GO: I am not where it is held yet -> head there (in the window): into the venue, or into the
-    ; room a meal is held in, its table.
-    (try
-      (role ?occ {?occ held-on ?held-on}
-        (role ?venue {?occ venue ?venue}
-          (bind (occasion-place ?occ ?venue) ?place)
-          (when (due ?held-on k-attend-prep-lead 0)
-                (not (is-a ?place [k room]))
-                (not (at-occasion-place ?place)))
-          (effects (maintain-proposal {@self enter-building ?place})))))
-    (try
-      (role ?occ {?occ held-on ?held-on}
-        (role ?venue {?occ venue ?venue}
-          (bind (occasion-place ?occ ?venue) ?place)
-          (when (due ?held-on k-attend-prep-lead 0)
-                (is-a ?place [k room])
-                (not (at-occasion-place ?place)))
-          (effects (maintain-proposal {@self enter-room ?place})))))
+  (running-requirements (at-place (occasion-place-of ?occ)))
+  (try
+    (role ?occ {?occ held-on ?held-on}
+      (when (occasion-over ?held-on ?attend))
+      (effects (set-outcome ?attend /succ)))))
 
-    ; STAY: I am where it is held in the window -> dwell to its end. The stay IS the attendance.
-    (try
-      (role ?occ {?occ held-on ?held-on}
-        (role ?venue {?occ venue ?venue}
-          (bind (occasion-place ?occ ?venue) ?place)
-          (when (due ?held-on k-attend-prep-lead 0)
-                (at-occasion-place ?place))
-          (effects (maintain-proposal {@self DWELL ?place (occurrence-end-hour ?held-on)})))))
-
-    ; OVER, having stayed: attended.
-    (try
-      (role ?occ {?occ held-on ?held-on}
-        (role ?place {@self DWELL ?place ? /succ /caused_by ?attend /ever}
-          (when (occasion-over ?held-on ?attend))
-          (effects (set-outcome ?attend /succ)))))
-
-    ; OVER, never having stayed: missed it.
-    (try
-      (role ?occ {?occ held-on ?held-on}
-        (belief -{@self DWELL ? ? /succ /caused_by ?attend /ever}
-          (when (occasion-over ?held-on ?attend))
-          (effects (set-outcome ?attend /fail)))))))
+; (occasion-place-of ?occ) - where ?occ is held (occasion-place), its venue read off it.
+(define-func occasion-place-of (?occ)
+  (bind (any {?occ venue ?}) ?venue)
+  (flip (is-belief ?venue) (occasion-place ?occ ?venue.target) @nothing))
 
 ; (occurrence-end-hour ?held-on) - the hour after the last minute of the occurrence of ?held-on on now,
 ; or next: a one-off occasion's hours, or the meal of a weekly one.

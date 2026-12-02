@@ -6,6 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self STACK-PUT ?doc ?stack}:?STACK-PUT
+  (within-reach)
   (belief-timeout 1 min)
   (motor body-motor)
   (tar @excl)

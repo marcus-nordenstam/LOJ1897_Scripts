@@ -27,8 +27,9 @@
 ; or no seat left for the one who would join the other - a talk grown crowded meanwhile does not end it), or when
 ; no answer comes within the opening's give-up budget, from the instant he set out to hail - a hail
 ; always gets an answer, unless ?partner is in a crisis nothing pauses. Turned down or never answered,
-; @self remembers it as a turn-down and waits for ?partner to hail him back (note-turned-down). Over
-; without being taken up, it lets go of a new talk it made that nobody is on (let-go-talk).
+; it is a parting: @self hails ?partner again only for a line he comes to mean after it
+; (new-reason-to-hail, funcs/talk.mc). Over without being taken up, it lets go of a new talk it made
+; that nobody is on (let-go-talk).
 ; ----------------------------------------------------------------------------
 
 ; (hail-taken-up ?partner ?hail) - @self's hail of ?partner is taken up: he holds his part in the talk
@@ -41,7 +42,6 @@
 (task {@self hail ?partner}:?hail
   (belief-timeout 15 min)
   (construed-act social-act)
-  (category hail (scope (talk-with ?partner)))
   (tar @excl [k human] @object)
   (exclusive-group verbal-act)
   (preparatory)
@@ -50,13 +50,10 @@
                     (not (hail-stands-for ?partner))))
   (sync hail @self ?partner)
   (init
-    (check (is-a ?partner [k human]))
-    (forget-turned-down ?partner))
+    (check (is-a ?partner [k human])))
   (cease
     (if (hail-accepted ?partner)
         (then (hail-taken-up ?partner ?hail)))
-    (if (or (hail-turned-down ?partner) (hail-unanswered ?partner))
-        (then (note-turned-down ?partner)))
     (clear-hail ?partner)
     (clear-hail-in (bb-read ?hail talk))
     (let-go-talk (bb-read ?hail talk)))
@@ -102,18 +99,10 @@
           (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed hailer) @self)
               (then (bb-public-clear-rec ?talk bbk-hail ?hailed)))))))
 
-; (note-turned-down ?other) - @self remembers that ?other turned his hail down now.
-(define-func note-turned-down (?other)
-  (bb-write-rec @self bbk-turned-down ?other (/at (time seconds))))
-
 ; (hail-accepted ?partner) - ?partner took up @self's hail of him - by answering it, or by hailing
 ; @self himself - and holds his part in the talk it is made in.
 (define-func hail-accepted (?partner)
   (and (hail-taken @self ?partner) (in-talk ?partner (hail-talk @self ?partner))))
-
-; (hail-unanswered ?partner) - @self's hail of ?partner stands with no answer from him.
-(define-func hail-unanswered (?partner)
-  (eq (hail-state @self ?partner) hailed))
 
 ; (hail-stands-for ?partner) - @self's hail of ?partner may still be answered: taken up already, or
 ; still answerable. A talk of his that grows crowded while the hail stands does not end it.

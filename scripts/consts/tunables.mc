@@ -30,7 +30,6 @@
 ; The household cook's public-bb claim lifetime, in sim seconds: how long a posted claim
 ; keeps the rest of the household from claiming the kitchen.
 
-(define-const k-rehail-awkward-minutes 60.0)
 (define-const k-talks-lately-seconds 3600.0)
 
 ; How far a voice carries, through walls or not: spoken, and called out - a hail, and the

@@ -9,13 +9,10 @@
 ; never the one dropped when the log is full. bbk-hail, on a talk's public board, is a hail made in that talk, keyed by the man
 ; hailed: its hailer, the opening he hailed with, and its state - hailed from the instant the hailer's
 ; opening is said, taken or turned-down once the man hailed has answered - until the hailer's hail is
-; over and he clears it. bbk-turned-down, on a hailer's own board, is his memory of a man who turned
-; his hail down, keyed by that man: when it happened. He does not hail that man again while it is
-; fresh (turned-down-by), and it goes when he takes up a hail of that man's own.
+; over and he clears it.
 ; ----------------------------------------------------------------------------
 
 (bb-key bbk-roster (/scope public) (/shape map) (/fields standing) (/lifetime host))
 (bb-key bbk-line (/scope public) (/shape sequence) (/fields reply waits-on) (/live reply waits-on) (/bound 32)
         (/lifetime host))
-(bb-key bbk-turned-down (/scope private) (/shape map) (/fields at) (/lifetime host))
 (bb-key bbk-hail (/scope public) (/shape map) (/fields hailer state line) (/lifetime host))

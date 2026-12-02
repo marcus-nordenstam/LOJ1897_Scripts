@@ -7,6 +7,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self RECORD-ADVERT ?reg ?job-id}:?RECORD-ADVERT
+  (within-reach)
   (motor right-hand-motor)
   (track-skill-level [k personnel])
   (tar [k document] @object)
