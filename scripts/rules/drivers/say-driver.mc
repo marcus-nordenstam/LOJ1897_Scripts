@@ -201,14 +201,14 @@
 
 (define-func what-formality (?deference)
   (cond
-    (case (>= ?deference k-deferential-deference) deferential)
-    (case (>= ?deference k-formal-deference) formal)
-    (case (<= ?deference (- 0 k-deferential-deference)) intimate)
-    (case (<= ?deference (- 0 k-formal-deference)) familiar)
+    (case (>= ?deference k-deferential-deference) [k deferential])
+    (case (>= ?deference k-formal-deference) [k formal])
+    (case (<= ?deference (- 0 k-deferential-deference)) [k intimate])
+    (case (<= ?deference (- 0 k-formal-deference)) [k familiar])
     (else @nothing)))
 
 (define-func bond-to (?person)
   (cond
-    (case (substantial (any {@self (labels-named-under [k close-ties]) ?person})) close)
-    (case (substantial (any {@self (labels-named-under [k friend-ties]) ?person})) friend)
+    (case (substantial (any {@self (labels-named-under [k close-ties]) ?person})) [k close-ties])
+    (case (substantial (any {@self (labels-named-under [k friend-ties]) ?person})) [k friend-ties])
     (else @nothing)))
