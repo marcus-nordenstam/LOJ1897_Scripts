@@ -68,14 +68,16 @@
   (bind (nth k-formulaic-office-field ?msg) ?kind)
   (absorb-heard-fact (begin-belief {?speaker job (o ?kind {?speaker job @o})}) ?SAY))
 
-; (asked-clause ?speaker) - the fact a line ?speaker says to @self now answers: the clause the question
-; of the inquire @self has made of him and still waits on (awaited-inquire, funcs/talk.mc) asks, what it
-; asks left open (clausify); a question that asks no clause - which man one is, who he is - answers the
-; man it asks after. @nothing when @self waits on no answer of his.
-(define-func asked-clause (?speaker)
+; (asked-clause ?speaker ?msg) - the fact the line ?msg ?speaker says now answers for @self: the clause the
+; question of the inquire @self has made of him and still waits on (awaited-inquire, funcs/talk.mc) asks,
+; what it asks left open (clausify); a question that asks no clause - which man one is, who he is -
+; answers the man it asks after. @nothing when @self waits on no answer of his, or when the line replies
+; to no line of @self's: an answer he overhears to another man's question is no answer to his.
+(define-func asked-clause (?speaker ?msg)
   (bind @nothing ?answered)
   (bind (awaited-inquire ?speaker) ?inquire)
-  (if (is-belief ?inquire)
+  (bind (replied-to ?msg) ?replied)
+  (if (and (is-belief ?inquire) (is-belief ?replied) (eq ?replied.subject @self))
       (then
         (bind (nth k-msg-first-content-field ?inquire.auxiliary) ?question)
         (bind (clausify ?question) ?answered)
@@ -87,14 +89,14 @@
 ; inquired of him: the hearer takes him not to know what it asked - of which man one is, anything of
 ; him but his name.
 (define-func adopt-not-knowing (?speaker ?SAY)
-  (bind (asked-clause ?speaker) ?asked)
+  (bind (asked-clause ?speaker ?SAY.target) ?asked)
   (cond (case (is-clause ?asked) (set-knows /not ?speaker (clausify ?asked) ?SAY))
         (case (is-object ?asked) (set-knows /not ?speaker {?asked !name ?} ?SAY))))
 
 ; (adopt-withholding ?speaker ?SAY) - ?speaker refused or rebuffed (?SAY) a question @self inquired of
 ; him: the hearer takes him to withhold what it asked from @self.
 (define-func adopt-withholding (?speaker ?SAY)
-  (bind (asked-clause ?speaker) ?asked)
+  (bind (asked-clause ?speaker ?SAY.target) ?asked)
   (if (is-clause ?asked)
       (then (absorb-heard-fact (begin-belief {?speaker withhold ?asked @self}) ?SAY))))
 
@@ -104,7 +106,7 @@
 (define-func identity-asked (?speaker ?msg)
   (bind @nothing ?asked)
   (if (and (matches ?msg (msg /reply ?..)) (not (whole-facts ?msg)))
-      (then (bind (whom-asked (asked-clause ?speaker)) ?asked)))
+      (then (bind (whom-asked (asked-clause ?speaker ?msg)) ?asked)))
   ?asked)
 
 ; (whole-facts ?msg) - the line ?msg says whole facts, a clause or a list of them, not a bare value.
