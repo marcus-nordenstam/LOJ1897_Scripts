@@ -8,7 +8,7 @@
 ;
 ; The WORLD decides where a walk stops, never what he believes: a way that crosses a passage the
 ; world holds shut or locked stops before it, he sees it there, and the walk fails with the
-; passage in its barred-by - his proposer crosses it on the next look.
+; passage seen - his proposer crosses it on the next look.
 ;
 ; ONE body, and the branch sits at the movement write and nowhere else, on the CLOCK first and
 ; the LOD second. Under the jump clock nothing happens between instants: the act's one cap tick
@@ -17,7 +17,7 @@
 ; walk is planned as he sees the world now, the body steers the character at the next unpassed
 ; waypoint every frame, re-plans when he sees a door it crosses shut, and on arrival relocates him
 ; onto the spot and sets its own /succ; when the only way lies through a barrier he sees shut,
-; the walk ends /fail with the barrier in its barred-by. A presented man is never relocated: a
+; the walk ends /fail with the barrier seen. A presented man is never relocated: a
 ; walk the planner cannot plan fails. An unpresented man under the
 ; real clock relocates at the cap tick as under the jump clock. So the duration is clock- and
 ; LOD-aware: the scheduled path needs a cap, since that
@@ -44,7 +44,7 @@
 (define-func walk-relocate (?WALK ?dest)
   (way-barrier-spot @self ?dest (walk-since ?WALK)): ?stop
   (if (is-spot ?stop)
-      (then (bb-write ?WALK barred-by (way-barrier @self ?dest (walk-since ?WALK)))
+      (then (way-barrier @self ?dest (walk-since ?WALK))
             (relocate @self ?stop)
             (set-outcome ?WALK /fail))
       (else (relocate @self ?dest))))
@@ -91,7 +91,7 @@
         (switch (nav-ensure-path @self ?dest (walk-since ?WALK))
           (on failed (set-outcome ?WALK /fail))
           (on blocked
-            (bb-write ?WALK barred-by (nav-barrier @self))
+            (nav-barrier @self)
             (set-outcome ?WALK /fail))
           (on ready
             (nav-steer-target @self ?dest):?steer
@@ -124,8 +124,7 @@
   (cease (nav-cancel @self ?WALK)
          (bb-clear ?WALK steer)
          (bb-clear ?WALK closest)
-         (bb-clear ?WALK stalled)
-         (bb-clear ?WALK barred-by)))
+         (bb-clear ?WALK stalled)))
 
 ; Minimum minutes a `go` act occupies, even for a ~0-distance hop (a venue right next
 ; door, or a re-go to where you already stand). Floors the completion cadence so an NPC

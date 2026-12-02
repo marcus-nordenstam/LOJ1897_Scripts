@@ -483,7 +483,7 @@
 
 ; --- 7. SOCIAL NETWORK -------------------------------------------------------
 
-; (kinship "who are your friends/enemies" already covered by the RELP set.)
+; (kinship "who are your friends" already covered by the RELP set.)
 "do you trust $person(Q_NP)"
 (trusts ?_you $person(Q_NP))
 .

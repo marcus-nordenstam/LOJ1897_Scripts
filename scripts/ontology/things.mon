@@ -290,12 +290,7 @@
       (medical-bag (.facets totable))
       ; Stoppered glass containers - the generic carriable vessel. There
       ; is NO `poison_bottle` kind: a bottle is just a bottle, and the
-      ; POISON it holds is a concrete `poison` fluid (things.mon `fluid`)
-      ; with its own fill level. The apothecary / hospital dispensary
-      ; stocks a `toxin` fluid (the perpetration row gates on
-      ; (control_any toxin)); purchasing it rides mint_purchase_trail
-      ; (receipt + sales-record + shopkeeper memory) - the Victorian
-      ; poison register.
+      ; poison it holds is a `toxin` fluid with its own fill level.
       (bottle (.facets totable))
       ; Clocks and timepieces. Inert household time-keeping props; a stopped
       ; mantel / grandfather clock is the classic time-of-death clue.
@@ -408,11 +403,7 @@
           ; A letter signed with an alias: its message's /handwriting rider
           ; is still the writer's own hand.
           (.. forged-letter)
-          ; Multi-generational revenge channel: a dying ancestor
-          ; writes one embedding {@self enemy ?perp_line} beliefs.
-          ; Descendants reading it internalize the grievance
-          ; (boundary liveness gate prevents fresh-internalization
-          ; of dead ancestors otherwise).
+          ; A dying ancestor's grievance, written for his descendants to read.
           (.. family-history-letter)
           ; Affair correspondence (see Docs/hsim/hsim_social.md).
           ; A love-letter's writing carries the affair fact itself
@@ -508,26 +499,12 @@
       (alcoholic-drink
         (.. beer porter gin whisky claret))
       (.. coffee lemonade)
-      ; Drink fluids - what sits in a table-service vessel. A poisoning
-      ; TAINTS the victim's drink: the chosen drink fluid's `taint` attr
-      ; (attrs.mon) names the concentrated poison kind it was laced with
-      ; (the forensic ground truth a chemical analysis reveals - distinct
-      ; from the perpetrator's `add_substance` act-record belief). The
-      ; occasion picks the drink: supper / luncheon -> wine, tea ->
-      ; tea, breakfast -> water.
+      ; Drink fluids - what sits in a table-service vessel.
       (.. wine tea-drink water)
-      ; Concentrated poison substances - the contents of a poison bottle,
-      ; the trade good behind the perpetration row's (control_any toxin)
-      ; gate. Each is a real Victorian-era poison;
-      ; the `fluid-amount` (things.mon (fluid)) is the bottle's fill level, depleted
-      ; one dose at a time by chronic poisoning - an emptied bottle is
-      ; spent evidence at the killer's home. A dose laces the victim's
-      ; drink (sets that drink fluid's `taint` to this kind). Modelled
-      ; under `fluid` as the deliverable concentrated substance; the
-      ; vermin killers below were physically powders (white arsenic) or
-      ; crystals (oxalic acid) dissolved into food / drink - the dose
-      ; mechanics are identical. Availability per venue lives in
-      ; weapon_seed.cc, not the ontology.
+      ; Concentrated poison substances - the contents of a poison bottle, each a
+      ; real Victorian-era poison; its `fluid-amount` is the bottle's fill level.
+      ; The vermin killers below were physically powders (white arsenic) or
+      ; crystals (oxalic acid) dissolved into food / drink.
       (toxin (.price 8)
         ; Medicinal extracts / draughts - apothecary & hospital
         ; dispensary (purchase / authorized). The line between medicine

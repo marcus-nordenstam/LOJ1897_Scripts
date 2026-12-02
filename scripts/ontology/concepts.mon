@@ -448,7 +448,7 @@
           ; are the specific Victorian head titles, so a bank's banker, a museum's
           ; curator etc. is-a head-of-non-household-org (the social-marker test).
           (head-of-non-household-org
-            ; business owner-heads (may-own in occupations.mc)
+            ; business owner-heads
             (.. proprietor banker industrialist merchant solicitor apothecary-job editor house-agent
                       landlord)
             ; public-institution heads - one per org, distinct from their
@@ -1095,7 +1095,7 @@
     ; "guardian is the legal guardian of ward". Inclusive bond
     ; (multiple wards possible). The case study's Ashcombe/Clara pair
     ; uses this for the pre-perpetration relationship.
-    (.. ward neighbour enemy)
+    (.. ward neighbour)
     ; talk-to: on-speaking-terms social contact (appears in the relationship
     ; ground-alt alongside friend/acquaintance). A human-human bond.
     (.. talk-to)
