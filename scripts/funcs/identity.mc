@@ -67,10 +67,10 @@
 ; him gave @self (absorb-heard-fact, funcs/speech.mc).
 (define-func placed-socially (?man)
   (bind (substantial (any {?man job ?})) ?placed)
-  (for-each ?bond (every {? (closeness-labels acquaintance-closeness) ?man})
+  (for-each ?bond (every {? (labels-named-under [k acquaintance-ties]) ?man})
     (if (not (and (eq ?bond.subject @self) (eq ?bond.label acquaintance)))
         (then (bind @true ?placed) (break))))
-  (or ?placed (substantial (any {?man (closeness-labels acquaintance-closeness) ?}))))
+  (or ?placed (substantial (any {?man (labels-named-under [k acquaintance-ties]) ?}))))
 
 ; (answer-identity ?SAY ?man ?talk) - the answer ?SAY to what @self asked of who ?man is, taken as
 ; what tells him apart or introduces him (adopt-identity; a statement of him was adopted on hearing):

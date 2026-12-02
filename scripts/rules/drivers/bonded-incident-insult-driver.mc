@@ -45,7 +45,7 @@
   (belief {@self politeness ?politeness}
               {@self narcissism ?narcissism} 
     (role ?victim {?victim isa [k human], condition [k alive]}
-                  {@self (closeness-labels acquaintance-closeness) ?victim /ever}
+                  {@self (labels-named-under [k acquaintance-ties]) ?victim /ever}
                   (spatial ?victim co-located @self)
 
       ; Anger load is @self-only and (emotion-load) is not cheap - compute it ONCE and

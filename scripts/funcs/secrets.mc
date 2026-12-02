@@ -75,7 +75,7 @@
 ; (bonded-to-law ?listener) - @self takes ?listener to be acquainted with an officer of the law.
 (define-func bonded-to-law (?listener)
   (bind @false ?bl-bonded)
-  (for-each ?bl-bond (every {?listener (closeness-labels acquaintance-closeness) ?})
+  (for-each ?bl-bond (every {?listener (labels-named-under [k acquaintance-ties]) ?})
     (if (matches ?bl-bond.target <a-lawman>)
         (then (bind @true ?bl-bonded) (break))))
   ?bl-bonded)
@@ -97,7 +97,7 @@
   (bind 0.0 ?cost)
   (for-each ?kept (flip (eq ?belief.subject @self) (concealed-from ?belief) [])
     (bind (cond (case (eq ?kept ?listener) 1.0)
-                (case (substantial (any {?listener (closeness-labels acquaintance-closeness) ?kept})) k-shame-passed-known)
+                (case (substantial (any {?listener (labels-named-under [k acquaintance-ties]) ?kept})) k-shame-passed-known)
                 (else k-shame-passed-unknown))
           ?chance)
     (bind (/ (+ (clamp (stance-band ?kept care) 0.0 1.0) (clamp (stance-band ?kept esteem) 0.0 1.0)) 2.0) ?dear)
@@ -179,13 +179,13 @@
   (* k-interest-utility ?tied))
 
 ; (bond-share ?holder ?person) - how close @self holds ?holder to be to ?person, from nothing (no bond)
-; to 1 (intimate): the deepest rung of the bond ladder of the bonds he holds ?holder to hold toward
-; him, a kin bond of no rung as the first.
+; to 1 (intimate): the closest tie group of the bonds he holds ?holder to hold toward him, a kin bond
+; in no tie group as the shallowest.
 (define-func bond-share (?holder ?person)
-  (cond (case (substantial (any {?holder (closeness-labels intimate) ?person})) 1.0)
-        (case (substantial (any {?holder (closeness-labels close-friend) ?person})) 0.75)
-        (case (substantial (any {?holder (closeness-labels friend-closeness) ?person})) 0.5)
-        (case (substantial (any {?holder (closeness-labels acquaintance-closeness) ?person})) 0.25)
+  (cond (case (substantial (any {?holder (labels-named-under [k intimate-ties]) ?person})) 1.0)
+        (case (substantial (any {?holder (labels-named-under [k close-ties]) ?person})) 0.75)
+        (case (substantial (any {?holder (labels-named-under [k friend-ties]) ?person})) 0.5)
+        (case (substantial (any {?holder (labels-named-under [k acquaintance-ties]) ?person})) 0.25)
         (case (substantial (any {?holder (labels-under [k kinship-group]) ?person})) 0.25)
         (else 0.0)))
 

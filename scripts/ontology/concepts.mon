@@ -940,12 +940,7 @@
       ; sportsman <- athletics. The competence (not the job title) confers the
       ; role, so a trained-in-medicine apothecary still identifies as a
       ; physician. Composite (non-@excl): a polymath holds several.
-      (.. physician-role lawyer-role scholar-role musician-role artist-role sportsman-role))
-    ; The bond ladder: how close two people are, shallowest first, no bond at all the first rung,
-    ; "or closer" the rungs after it in this order. No belief holds a rung: each bond label declares
-    ; the rung holding it makes the pair with (closeness ..) (states.mon), the deepest bond held deciding.
-    (closeness
-      (.. stranger acquaintance-closeness friend-closeness close-friend intimate)))
+      (.. physician-role lawyer-role scholar-role musician-role artist-role sportsman-role)))
 
   ; Handwriting: the SCHOOL a hand was taught in is what a reader names on sight; the
   ; leaf is one person's own hand, dealt so that no two living people share one.
@@ -1074,17 +1069,29 @@
     (.. birth-family-group kin-group immediate-family-group in-laws-group))
 
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
-  ; human, the bond flags, the kinship groups, the disclosure tier) is declared in states.mon.
+  ; human, the bond flags, the kinship groups) is declared in states.mon.
+  ; HOW CLOSE a bond makes two people is the tie group its kind sits in, the groups nested so a closer
+  ; tie is a kind of the shallower group: a friend or closer is a bond under friend-ties, read with
+  ; (labels-named-under [k friend-ties]). A man none of whose bonds toward another is under
+  ; acquaintance-ties is a stranger to him.
   (relationship
-    (.. parent mother father brother sister sibling half-sibling grandmother
-              grandfather grandparent grandchild pibling aunt uncle nibling niece nephew cousin
+    (acquaintance-ties
+      (.. acquaintance)
+      (friend-ties
+        (.. friend)
+        (close-ties
+          (.. parent mother father child son daughter sibling brother sister half-sibling
+                    stepparent stepmother stepfather stepchild step-sibling spouse husband wife fiancee close-to)
+          (intimate-ties
+            (.. lover)))))
+    (.. grandmother grandfather grandparent grandchild pibling aunt uncle nibling niece nephew cousin
               mother-in-law father-in-law parent-in-law sister-in-law brother-in-law sibling-in-law daughter-in-law son-in-law
-              child-in-law stepparent stepmother stepfather stepchild step-sibling child)
+              child-in-law)
     ; Guardianship. {?guardian ward ?ward_npc} reads
     ; "guardian is the legal guardian of ward". Inclusive bond
     ; (multiple wards possible). The case study's Ashcombe/Clara pair
     ; uses this for the pre-perpetration relationship.
-    (.. ward spouse fiancee lover friend acquaintance neighbour enemy)
+    (.. ward neighbour enemy)
     ; talk-to: on-speaking-terms social contact (appears in the relationship
     ; ground-alt alongside friend/acquaintance). A human-human bond.
     (.. talk-to)

@@ -11,7 +11,7 @@
       (role ?talk {?talk participant @self} -{@self unease ?talk}
         (role ?other (bb-public-members ?talk bbk-roster)
                      (in-talk ?other ?talk)
-                     -{@self (closeness-labels friend-closeness) ?other}
+                     -{@self (labels-named-under [k friend-ties]) ?other}
                      (neq ?other @self)
           (effects (begin-belief {@self unease ?talk})))))
     (try

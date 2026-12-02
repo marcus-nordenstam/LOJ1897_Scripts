@@ -42,7 +42,7 @@
                  ; the paramour must NOT be @self's own spouse (a third party).
                  -{@self spouse ?lover}
                  ; the affair ignites with a known third party (social tie).
-                 {@self (closeness-labels acquaintance-closeness) ?lover /ever}
+                 {@self (labels-named-under [k acquaintance-ties]) ?lover /ever}
                  ; @self's band within ?lover's perceived age-span (+/-1). Bound in
                  ; the @self role: an inline (any {@self age-band}).target does not
                  ; resolve against the plural age-span belief.

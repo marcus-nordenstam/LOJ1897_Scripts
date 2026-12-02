@@ -7,7 +7,7 @@
 
 (think classify-acquaintance
   (role ?other {?other isa [k human]} {?other name ?}
-               -{@self (closeness-labels acquaintance-closeness) ?other}
+               -{@self (labels-named-under [k acquaintance-ties]) ?other}
                (neq ?other @self)
                (job-known ?other)
     (role ?talk {?talk participant ?other /ever}:?met {?talk participant @self /ever}
