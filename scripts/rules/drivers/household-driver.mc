@@ -4,10 +4,8 @@
 ; OWN spatial index of the home, (spatial ?home room [k study]).
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/home-macros.mc")
-(include "../../macros/leisure-macros.mc")
 
-(define-macro read-intellect-threshold () 0.5)
+(define-const k-read-intellect-threshold 0.5)
 
 (driver household-read-driver
   (belief {@self stimulation [k bored|restless]}
@@ -20,7 +18,7 @@
         (belief {@self interest [k academic-field|literature]}
           (effects (maintain-proposal {@self read-at ?home} /quit-trying-on-fail))))
       (try
-        (when (>= ?intellect (read-intellect-threshold)))
+        (when (>= ?intellect k-read-intellect-threshold))
         (effects (maintain-proposal {@self read-at ?home} /quit-trying-on-fail))))))
 
 (driver household-retreat-driver
@@ -37,7 +35,7 @@
 (driver household-rest-driver
   (belief {@self ease [k strained|frayed]}
               {@self home ?home}
-    (declare-utility want (flip {@self ease [k frayed]} (frayed-rest-value) (strained-rest-value)))
+    (declare-utility want (flip {@self ease [k frayed]} k-frayed-rest-value k-strained-rest-value))
     (effects (maintain-proposal {@self rest ?home} /quit-trying-on-fail))))
 
 ; ----------------------------------------------------------------------------
@@ -59,3 +57,8 @@
 
 ; (Provisioning is the pressure-driven cook errand in drivers/provisioning-driver.mc - the
 ; kitchen larder count IS the schedule.)
+
+; What resting bids within the want band, strained and frayed.
+(define-const k-strained-rest-value 250.0)
+
+(define-const k-frayed-rest-value 450.0)

@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; STRANGLE - one strangling grip on ?foe, LETHAL: a landed grip kills and leaves a ligature
-; mark, a slipped one bruises the throat and may still kill (blow_succumb_prob), and
+; mark, a slipped one bruises the throat and may still kill k-blow-succumb-prob, and
 ; either hurts. Witnesses see it; blame is runtime, never on the grip.
 ; ----------------------------------------------------------------------------
 
@@ -14,9 +14,13 @@
   (effects
     (switch (land-blow)
       (on hit   (yield-evidence ?foe [k head] [k ligature-mark])
-                (inflict-pain ?foe (strangle_hit_pain))
+                (inflict-pain ?foe k-strangle-hit-pain)
                 (kill-blow ?foe strangle))
       (on graze (yield-evidence ?foe [k head] [k bruise])
-                (inflict-pain ?foe (strangle_graze_pain))
-                (if (chance (blow_succumb_prob)) (then (kill-blow ?foe strangle)))))
+                (inflict-pain ?foe k-strangle-graze-pain)
+                (if (chance k-blow-succumb-prob) (then (kill-blow ?foe strangle)))))
     (set-outcome ?STRANGLE /succ)))
+
+(define-const k-strangle-hit-pain 1.0)
+
+(define-const k-strangle-graze-pain 0.5)

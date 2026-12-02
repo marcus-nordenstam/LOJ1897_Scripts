@@ -24,7 +24,7 @@
                    {?groom class-situation ?class}
                    -{?groom spouse ?}
                    -{?groom fiancee ?}
-                   (none {@self (kin-labels) ?groom})
+                   (none {@self (labels-under [k kin-group]) ?groom})
                    (select (policy first-match))
         (when (latch-eval (chance 0.02)))
         (declare-utility want)

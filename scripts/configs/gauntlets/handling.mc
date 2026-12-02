@@ -21,8 +21,7 @@
 ;                 take the coins.
 ; ----------------------------------------------------------------------------
 
-(include "movement.mc")
-(include "../../macros/acquisition-macros.mc")
+(include "gauntlet-helpers.mc")
 
 ; ?man stands in ?room, anywhere on its floor.
 (define-func handling-stand-in (?man ?room)
@@ -74,14 +73,14 @@
             (create-entity [k almanac] ?spot))))))
 
 ; The days a debt's threat gives from bring-up: it outlasts the run, so none falls due inside it.
-(define-macro k-handling-debt-days () 60)
+(define-const k-handling-debt-days 60)
 
 ; ?payer owes ?payee money: ?payee has threatened him, both hold the threat, and he carries the
 ; coins to pay.
 (define-func handling-owe (?payer ?payee)
-  (pile-add (attr ?payer carrying-cash-pile) (* 2 (blackmail_coins)))
+  (pile-add (attr ?payer carrying-cash-pile) (* 2 k-blackmail-coins))
   (bind (time seconds) ?told)
-  (bind (+ ?told (seconds (k-handling-debt-days) d)) ?deadline)
+  (bind (+ ?told (seconds k-handling-debt-days d)) ?deadline)
   (enter-mind ?payer)
   (observe ?payee): ?creditor
   (begin-belief {?creditor threaten @self (consequence -{@self pay ?creditor /succ /during ?told ?deadline} {?creditor expose @self} ?deadline)})
@@ -193,7 +192,7 @@
   (initialize-minds)
   (enter-mind ?hailer)
   (observe ?outbid): ?owed
-  (begin-belief {@self friend ?owed})
+  (debug-befriend ?owed)
   (begin-belief {@self obligation {@self hail ?owed} ?owed})
   (exit-mind)
   (enter-mind ?outbid)

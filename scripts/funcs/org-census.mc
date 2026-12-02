@@ -15,14 +15,6 @@
     (if (is-a ?coi-kind ?kind) (then (+= ?n 1))))
   ?n)
 
-; (count-notices-for-kind ?org ?kind): how many notices this mind believes ?org has up for
-; posts of ?kind. Belief-only, so legal in a (when).
-(define-func count-notices-for-kind (?org ?kind)
-  (bind 0 ?n)
-  (for-each ?display-ad (every {?org display-ad ?})
-    (if (= (kind ?display-ad.target) ?kind) (then (+= ?n 1))))
-  ?n)
-
 ; articles-premises / articles-register - the premises and the book an org's articles name,
 ; found in the world: the premises by the workplace address - the building at it, or its one unit
 ; when it has one - the book as the one of the register kind carrying the org's name there.
@@ -32,18 +24,6 @@
   (doc-table-match (attr ?art writing) articles_doc_table [/workplace ?ap-addr])
   (building-at (address-premises ?ap-addr)): ?ap-bldg
   (flip (substantial ?ap-bldg) (premises-place ?ap-bldg) @nothing))
-
-(define-func articles-register (?art)
-  (bind @nothing ?found)
-  (articles-premises ?art): ?ar-wp
-  (doc-table-match (attr ?art writing) articles_doc_table [/org-name ?ar-name] [/register ?ar-kind])
-  (for-each ?book (env-entities ?ar-kind)
-    (if (and (= (attr ?book name) ?ar-name)
-             (or (spatial ?book building ?ar-wp /env) (spatial ?book unit ?ar-wp /env)))
-      (then
-        (bind ?book ?found)
-        (break))))
-  ?found)
 
 ; ----------------------------------------------------------------------------
 ; headless-charter - the first charter of ?kind that no owner has been entered on, or @nothing.
@@ -60,5 +40,17 @@
     (if (and (is-a ?hc-kind ?kind) (nothing ?hc-owners))
       (then
         (bind ?art ?found)
+        (break))))
+  ?found)
+
+; building-at ?address - the building that stands at that premises address, or @nothing.
+; The world's answer, not a mind's: for the town's own services and the acts that file and
+; re-point its records.
+(define-func building-at (?address)
+  (bind @nothing ?found)
+  (for-each ?b (env-entities [k building])
+    (if (= (address-premises (attr ?b address)) (address-premises ?address))
+      (then
+        (bind ?b ?found)
         (break))))
   ?found)

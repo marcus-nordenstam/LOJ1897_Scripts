@@ -23,8 +23,7 @@
   inhibit household-table-driver want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
-          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver
-          introduce-driver)
+          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver)
 
 (define-func c09-startup ()
   (seed_property)
@@ -113,3 +112,17 @@
   (expect (= (spoken-over) 0) "c09: two far men spoke to her at once")
   (exit-mind)
   (expect (c09-all-know ?first-u ?second-u ?third-u ?fourth-u) "c09: a far man does not know the supper hour"))
+
+; (took-in ?hailer) - in a mind: @self answered a hail ?hailer made to her by taking him in -
+; taking his talk up, or answering it inside her own talk, which a hailer joins before he opens.
+(define-func took-in (?hailer)
+  (bind (substantial (any {@self take-up ?hailer /succ /ever})) ?took)
+  (for-each ?opening (every {?hailer SAY (formulaic ? opening-phrase ?..) @self /past})
+    (if (substantial (any {@self respond ?hailer ?opening /succ}))
+        (then (bind @true ?took) (break))))
+  ?took)
+
+; (talked-with ?hailer) - in a mind: @self came to talk with ?hailer, whose hail she turned down or
+; took in: she took him in, or he took up the hail she owed him back.
+(define-func talked-with (?hailer)
+  (or (took-in ?hailer) (substantial (any {@self hail ?hailer /succ /ever}))))

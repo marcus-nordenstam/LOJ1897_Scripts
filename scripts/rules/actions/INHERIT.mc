@@ -11,7 +11,6 @@
 ;; ?pile rides in from the {@self inherit ?pile} belief the will-reading adopted.
 ;; ----------------------------------------------------------------------------
 
-;(include "../../macros/collection-macros.mc")
 
 ;(action {@self INHERIT ?dead ?pile}
 ;  (motor body-motor)

@@ -21,7 +21,7 @@
 
 ; Per-month odds that a fertile wife and her husband share a bed at all, and the
 ; odds that a coupling takes. Their product is the monthly conception rate.
-(define-macro marital_coupling_chance () 0.5)
+(define-const k-marital-coupling-chance 0.5)
 
 (driver marital-coupling-driver
   (cooldown 1 m try-once)
@@ -41,7 +41,7 @@
     (role ?husband {@self spouse ?husband}
                    (spatial ?husband co-located-building @self)
 
-      (when (latch-eval (chance (marital_coupling_chance))))
+      (when (latch-eval (chance k-marital-coupling-chance)))
 
       (declare-utility want)
 
@@ -57,7 +57,7 @@
               {@self pregnant-when ?conceived-when}
     (role ?father {@self pregnant-by ?father}
 
-      (when (>= (elapsed /weeks ?conceived-when) (gestation_weeks)))
+      (when (>= (elapsed /weeks ?conceived-when) k-gestation-weeks))
 
       (declare-utility need)
 
@@ -66,3 +66,7 @@
       (lint-waive begin-proposal)
       (effects
         (begin-proposal {@self give-birth ?father})))))
+
+; Whole weeks of gestation before a pregnancy delivers - the span the deliver rung
+; measures against pregnant-when.
+(define-const k-gestation-weeks 39)

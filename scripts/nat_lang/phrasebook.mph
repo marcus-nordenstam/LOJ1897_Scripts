@@ -1,28 +1,28 @@
 ; -----------------------------------------------------------------------------
-; phrasebook.mph - the shared, language-neutral phrasing-selection layer.
+; phrasebook.mph - the shared, language-neutral phrasing-selection layer. No clause text and no
+; belief shapes: those live in packs/<lang>/*.mgr. See Merlin docs/plans/variation_plan.md.
 ;
-; Holds three thing-kinds, NONE of which is clause text or a belief shape
-; (those live once, in packs/<lang>/*.mgr):
-;   intents:  the closed intent-tag vocabulary every pack's .mgr tags against.
-;   schema:   discourse structure - the ordered slots of a description.
-;   select:   voice-conditioned rules mapping (speaker regard / disposition)
-;             to a ranked phrasing-intent preference for a slot.
+;   attitudes: / styles: / positions:  the tags a pack's productions carry (`:: warm elaborated`).
+;              The first attitude is the unmarked one, carried by a production that names none.
+;   unfused:   the attitudes whose clauses are never joined.
+;   voice:     the keys of the [/voice ..] rider the composer writes (funcs/variation.mc); a
+;              condition <key>:<value> holds when the line's voice gives the key that name, or a
+;              kind whose is-a path holds it.
+;   schema:    the ordered slots of a description.
+;   select:    the attitude a line is said with, and a slot's position.
+;   tendency:  how a speaker weighs each style; a surface's weight is its styles' factors
+;              multiplied, a 0 forbids it.
+;   budget:    how many optional slots of a description he volunteers.
 ;
-; Format (Phase 0 spec 0.4.2): block headers (intents:/schema/select) start at
-; column 0; their content lines are indented. ';' starts a comment. A select
-; rule is `<key:value>... -> <intent>...`; the first rule whose conditions all
-; hold wins; '*' matches unconditionally; every list ends in a default.
-;
-; This file is non-interned and hot-reloadable - editing it needs no .msb
-; regen. See Docs/dialogue_nlg_phase4_design.md section 4.5.
+; Block headers start at column 0; content lines are indented. ';' starts a comment. A row is
+; `<key:value>... -> ...`; '*' matches unconditionally.
 ; -----------------------------------------------------------------------------
 
-; How a man named before is spoken of when "he" or "she" would not do: the corpus funcs the
-; realizer asks - how the speaker names him, of him and the one spoken to, and the word he says
-; after a title, of him and the title (funcs/address.mc).
-refer: term-of-reference name-after-title
-
-intents: neutral warm curt blunt deferential flowery scornful respectful tender spiteful terse plain metaphorical anecdotal elaborated intro
+attitudes: neutral warm curt blunt deferential scornful respectful tender spiteful
+styles: terse elaborated flowery metaphorical anecdotal colloquial irish
+positions: intro
+unfused: curt
+voice: schooling class nationality cog role job intoxication politeness openness volatility assertiveness
 
 ; --- Discourse schema for a tell_about person description ---------------------
 ; Slots mirror the proven body-fact order of the legacy descriptions engine,
@@ -63,26 +63,17 @@ schema interest_description:
   slot interest     rep
   slot coda         opt
 
-; --- Voice-conditioned phrasing-intent selection -----------------------------
-; The condition vocabulary: listener:<verb> and subject:<verb> (the speaker's
-; regard for whom he speaks to and of: a stance verb of the signal_verbs table,
-; holding when his band on its dim is at least as strong, on the same side - a
-; dislike holds of a detest), cog:<style>, role:<role>, class / bond / formality.
-; A listener: / subject: verb the signal_verbs table does not declare is a load
-; error at the end of the bring-up.
-;
-; Two axes. A row on the speaker's regard, formality or bond picks the ATTITUDE
-; of a clause; a row on who he is (schooling, cog, role, class) picks its STYLE.
-; Each is the first row of its kind that holds, in the slot's own block, else in
-; the `*` block. With an attitude, its intents are tried in order and the style
-; ranks the templates of each; with none, the style row's intents stand alone.
-; A positional tag (intro) on the slot's style row leads either way.
+; --- The attitude a line is said with ---------------------------------------
+; A row on the speaker's regard (listener:<verb>, subject:<verb>: a stance verb of the signal_verbs
+; table, holding when his band on its dim is at least as strong, on the same side - a dislike holds
+; of a detest), his formality or his bond. A lone statement takes the first holding row of the
+; block of the slot its label is described in, else of `*`; a description's clause the same, led by
+; its slot's position. Trust is said as a hedge (decoration hedge, below).
 
-; The attitudes every slot shares, strongest first: care at its poles, dread,
-; esteem, care, warmth. Trust is said as a hedge (decoration hedge, below).
+; The attitudes every slot shares, strongest first: care at its poles, dread, esteem, care, warmth.
 select *:
   subject:hate      -> spiteful curt neutral
-  subject:love      -> warm flowery neutral
+  subject:love      -> warm neutral
   subject:wary      -> deferential neutral
   subject:despise   -> scornful blunt curt neutral
   subject:revere    -> respectful deferential neutral
@@ -94,126 +85,37 @@ select *:
   subject:dislike   -> curt neutral
   *                 -> neutral
 
+; The opening's vocative template carries `intro`, which no other template does.
 select opening:
-  ; `intro` is the slot-bound tag the opening's vocative-name template
-  ; carries; leading with it guarantees that template wins over the
-  ; generic-possessive template (which has the same MC shape).
-  schooling:high    -> intro flowery elaborated neutral
-  cog:abstract      -> intro terse neutral
-  cog:sensory       -> intro flowery neutral
-  *                 -> intro neutral
+  *                 -> intro
 
-select age:
-  schooling:high    -> elaborated neutral
-  cog:abstract      -> terse neutral
-  *                 -> neutral
+; --- How a speaker weighs each style -----------------------------------------
+; A style's factor is the product of the factors the holding conditioned rows give it, else the
+; `*` row's, else 1. Nobody says a styled surface the `*` row zeroes unless a row of his gives it
+; weight.
+tendency:
+  *                          -> terse 0 elaborated 0 flowery 0 metaphorical 0 anecdotal 0 colloquial 0 irish 0
+  nationality:irish          -> irish 3
+  schooling:high             -> elaborated 4 flowery 2
+  schooling:none             -> colloquial 2
+  class:lower                -> colloquial 2
+  class:upper                -> elaborated 2
+  cog:abstract-cognition     -> terse 3
+  cog:sensory-cognition      -> flowery 2
+  cog:narrative-cognition    -> anecdotal 2
+  role:storyteller-role      -> anecdotal 2
+  intoxication:drunk         -> colloquial 3
+  subject:love               -> flowery 2
+  subject:hate               -> terse 2
 
-select occupation:
-  schooling:high    -> elaborated flowery neutral
-  *                 -> neutral
-
-select relations:
-  schooling:high    -> elaborated flowery neutral
-  cog:abstract      -> terse neutral
-  *                 -> neutral
-
-select interest:
-  schooling:high    -> elaborated flowery neutral
-  *                 -> neutral
-
-select regard:
-  schooling:high    -> elaborated neutral
-  *                 -> neutral
-
-select coda:
-  schooling:high    -> elaborated neutral
-  *                 -> neutral
-
-; --- Decorations ---------------------------------------------------------------
-; Surface fragments bolted onto a whole utterance - a description, a statement or
-; a question - without making .mgr templates enumerate every (decoration,
-; clause-shape) combo. Blocks apply in file order, the first rule of each that
-; holds; the catch-all "* -> "" " is a no-op. A decoration rule takes the same
-; conditions a select rule does. A question vouches for or doubts no one: its
-; subject: conditions never hold.
-
-; Said right after a beat's act, before the clock it began at (`position: act`).
-; Again: a beat of what happened that tells a run told before in the same line, something else
-; between ([/again]): "then she drank claret again about nine".
-decoration again:
-  position: act
-  scope: beat
-  again:yes             -> " again"
-  *                     -> ""
-
-; Count: a beat of what happened that tells a stretch of one act, nothing between ([/times n]):
-; "she drank claret twice about seven".
-decoration times:
-  position: act
-  scope: beat
-  times:2               -> " twice"
-  times:3               -> " three times"
-  times:4+              -> " several times"
-  *                     -> ""
-
-; Habit suffix: a beat whose run the speaker holds a habit of ([/habitual ..], a merged memory).
-decoration habit:
-  position: suffix
-  scope: beat
-  habit:yes gender:f    -> ", as she often does"
-  habit:yes gender:m    -> ", as he often does"
-  habit:yes             -> ", as usual"
-  *                     -> ""
-
-; Hedge suffix: the speaker's trust in whom he speaks of.
-decoration hedge:
-  position: suffix
-  scope: beat
-  subject:distrust      -> ", for what that is worth"
-  subject:rely          -> ", you may depend on it"
-  *                     -> ""
-
-; Certainty suffix: how sure the speaker is of what the line tells - its [/certainty ..] rider, which
-; a line he would swear to carries none.
-decoration certainty:
-  position: suffix
-  scope: beat
-  certainty:likely      -> ", I believe"
-  certainty:maybe       -> ", I think, though I couldn't swear to it"
-  *                     -> ""
-
-; Told suffix: what the line tells, he was told and did not see ([/told ..]). A telling hedges
-; each of its beats on its own, and one hedge at most: told, else how sure.
-decoration told:
-  position: suffix
-  scope: beat
-  told:listener         -> ""
-  told:yes class:lower  -> ", so I've heard"
-  told:yes              -> ", I'm told"
-  *                     -> ""
-
-; Told by the man he says it to: a beat that names who told it, said back to him.
-decoration told-by-you:
-  position: prefix
-  scope: beat
-  told:listener         -> "you told me "
-  *                     -> ""
-
-; Address-form suffix (distillation §3.1). A deferential / formal speaker
-; punctuates with "sir"; one fond of his listener calls him friend, one who
-; detests him says so.
-decoration address_form:
-  position: suffix
-  formality:deferential -> ", sir"
-  formality:formal      -> ", sir"
-  listener:adore        -> ", my friend"
-  listener:detest       -> ", you wretch"
-  *                     -> ""
-
-; Softener prefix (distillation §3.2). Cushions what is said to one the speaker
-; defers to or is wary of.
-decoration softener:
-  position: prefix
-  formality:deferential -> "Forgive me, but "
-  listener:wary         -> "Forgive me, but "
-  *                     -> ""
+; --- How much of a description he volunteers ----------------------------------
+; The optional slots kept, the sum of the holding rows: a compressed style says less, an expansive
+; one more.
+budget:
+  *                          -> 4
+  cog:abstract-cognition     -> -1
+  cog:sensory-cognition      -> 1
+  cog:associative-cognition  -> 1
+  cog:narrative-cognition    -> 2
+  role:storyteller-role      -> 1
+  role:challenger-role       -> -1

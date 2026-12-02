@@ -12,13 +12,6 @@
 ;   table_hours - now and then re-air the house's mealtimes to everyone at the home table.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/collection-macros.mc")
-
-(define-macro meal-utility (?meal)
-  (switch (kind ?meal)
-    (on [k breakfast] 820)
-    (on [k lunch]     850)
-    (else             780)))
 
 (task {@self eat ?meal ?place}:?eat
   (belief-timeout 1 h)
@@ -92,9 +85,9 @@
         (belief -{@self SAY (msg ? {[k breakfast] held-on ?} {[k lunch] held-on ?} {[k supper] held-on ?}) ? /succ /caused_by ?eat}
           (when (and (= ?place ?home) (at-meal-place ?place) (latch-eval (chance 0.25))))
           (effects
-            (any <meal-at [k breakfast] ?home>): ?breakfast
-            (any <meal-at [k lunch] ?home>): ?lunch
-            (any <meal-at [k supper] ?home>): ?supper
+            (any <occasion-at [k breakfast] ?home>): ?breakfast
+            (any <occasion-at [k lunch] ?home>): ?lunch
+            (any <occasion-at [k supper] ?home>): ?supper
             (any <when ?breakfast>): ?breakfast-held
             (any <when ?lunch>): ?lunch-held
             (any <when ?supper>): ?supper-held
@@ -103,3 +96,62 @@
                         {@self intent {@self SAY (msg /utterable [] {?breakfast held-on ?breakfast-held}
                                                   {?lunch held-on ?lunch-held}
                                                   {?supper held-on ?supper-held}) _}})))))))))
+
+; (meal-utility ?meal) - what eating ?meal is worth to him, by its kind.
+(define-func /inline meal-utility (?meal)
+  (switch (kind ?meal)
+    (on [k breakfast] 820)
+    (on [k lunch]     850)
+    (else             780)))
+
+; At the meal's place: in its building, or in its room for a meal taken in one.
+(define-func at-meal-place (?place)
+  (or (spatial @self building ?place) (spatial @self space ?place)))
+
+; The room a meal at ?place is served from: a venue's bar-room, a home's kitchen.
+(define-func meal-larder-room (?place)
+  (flip (eat-dining-out ?place) (spatial ?place room [k bar-room]) (spatial ?place room [k kitchen])))
+
+; The till a meal bought out at ?place is paid into, as @self knows it: the coin pile in its larder
+; room that no hand holds; @nothing.
+(define-func meal-till (?place)
+  (bind @nothing ?till)
+  (for-each ?pile (tolerate (spatial (meal-larder-room ?place) contents [k pile]))
+    (if (and (substantial (any {?pile content-kind [k coin]})) (unknown (spatial ?pile gripped-by)))
+        (then (bind ?pile ?till) (break))))
+  ?till)
+
+; A meal bought out at ?place and not yet paid into its till by the eat task ?eat.
+(define-func meal-unpaid (?meal ?place ?eat)
+  (and (eat-dining-out ?place)
+       (unsubstantial (any {@self PILE-TRANSFER ? ? /succ /caused_by ?eat}))))
+
+; A food item (never a pile) in one of @self's hands, or @nothing.
+(define-func portion-in-hand ()
+  (bind @nothing ?portion)
+  (for-each ?hand [(spatial @self right-hand) (spatial @self left-hand)]
+    (for-each ?held (tolerate (spatial ?hand grip))
+      (if (and (is-a ?held [k food]) (not (is-a ?held [k pile])))
+          (then (bind ?held ?portion) (break)))))
+  ?portion)
+
+; The portion @self has for ?meal at ?place: the one in his hand, or at lunch away from home the one
+; he carried there; @nothing.
+(define-func meal-portion (?meal ?place)
+  (bind (portion-in-hand) ?held)
+  (cond (case (substantial ?held) ?held)
+        (case (and (is-a ?meal [k lunch]) (unsubstantial (any {@self home ?place}))) (stowed-portion))
+        (else @nothing)))
+
+; A meal is to be had at ?place: a portion to hand - his own, or a lunch to take - or a larder room
+; there to serve one from.
+(define-func meal-to-be-had (?meal ?place)
+  (or (substantial (meal-portion ?meal ?place))
+      (packs-lunch ?meal)
+      (substantial (meal-larder-room ?place))))
+
+; At breakfast a man with a job, carrying no lunch, serves himself one to take.
+(define-func packs-lunch (?meal)
+  (and (is-a ?meal [k breakfast])
+       (substantial (any {@self job ?}))
+       (unsubstantial (stowed-portion))))

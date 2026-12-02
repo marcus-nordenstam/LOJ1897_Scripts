@@ -112,8 +112,6 @@
   (record [k plain-looking] 4)
   (record [k beautiful]     2))
 
-(include "../macros/tunables.mc")
-(include "../macros/physiology-macros.mc")
 
 ; One CONTINUOUS genetic trait (the Big-Five aspects, the dark tetrad,
 ; attractiveness, the physicals). Parentless: N(mean, sigma) about the
@@ -125,9 +123,9 @@
 (define-func trait-value (?trait ?mean ?sigma ?mother ?father)
   (tolerate (and (substantial ?mother) (substantial ?father))): ?has-parents
   (flip ?has-parents
-        (clamp (+ (* (trait_heritability) (attr ?mother ?trait))
-                  (* (trait_heritability) (attr ?father ?trait))
-                  (* (- 1.0 (* 2.0 (trait_heritability))) ?mean)
+        (clamp (+ (* k-trait-heritability (attr ?mother ?trait))
+                  (* k-trait-heritability (attr ?father ?trait))
+                  (* (- 1.0 (* 2.0 k-trait-heritability)) ?mean)
                   (sample-gaussian 0.0 ?sigma))
                0.0 1.0)
         (clamp (sample-gaussian ?mean ?sigma) 0.0 1.0)))
@@ -189,28 +187,18 @@
       (then (bind ?t ?hi-trait) (bind ?mean ?hi-mean) (bind ?dev ?hi-dev)))
     (if (< ?dev ?lo-dev)
       (then (bind ?t ?lo-trait) (bind ?mean ?lo-mean) (bind ?dev ?lo-dev))))
-  (if (and (substantial ?hi-trait) (< ?hi-dev (standout_delta)))
+  (if (and (substantial ?hi-trait) (< ?hi-dev k-standout-delta))
     (then
       (set-attr ?h ?hi-trait
-        (clamp (+ ?hi-mean (standout_delta) (* (rng-unit) (standout_jitter))) 0.0 1.0))))
+        (clamp (+ ?hi-mean k-standout-delta (* (rng-unit) k-standout-jitter)) 0.0 1.0))))
   ; The low pick is only distinct from the high pick when the table has two rows
   ; to choose between; with one it would undo the push just made.
   (if (and (substantial ?lo-trait)
            (not (= ?lo-trait ?hi-trait))
-           (> ?lo-dev (- 0.0 (standout_delta))))
+           (> ?lo-dev (- 0.0 k-standout-delta)))
     (then
       (set-attr ?h ?lo-trait
-        (clamp (- ?lo-mean (standout_delta) (* (rng-unit) (standout_jitter))) 0.0 1.0)))))
-
-; The permanent lineage anchor, seeded ONCE from the origin class. class-situation
-; is later re-derived from breeding + prestige + wealth, so breeding must not
-; itself read class-situation - seeding it from the raw origin class keeps that
-; derivation acyclic.
-(define-func breeding-for-class (?class)
-  (switch (kind ?class)
-    (on [k upper]  (breeding_upper))
-    (on [k middle] (breeding_middle))
-    (else (breeding_lower))))
+        (clamp (- ?lo-mean k-standout-delta (* (rng-unit) k-standout-jitter)) 0.0 1.0)))))
 
 ; The school ?h is taught to write in: a child learns its mother's, anyone else the one
 ; its class buys.
@@ -283,8 +271,8 @@
   (seed-looks ?h ?gender)
   (seed-continuous-traits ?h ?gender ?mother ?father)
   (accentuate-traits ?h ?gender)
-  (set-attr ?h chronotype (clamp (sample-gaussian 0.0 (chronotype_sigma_hours))
-                                 (- 0.0 (chronotype_max_hours)) (chronotype_max_hours))))
+  (set-attr ?h chronotype (clamp (sample-gaussian 0.0 k-chronotype-sigma-hours)
+                                 (- 0.0 k-chronotype-max-hours) k-chronotype-max-hours)))
 
 ; The body at rest: the drives run_physiology advances from here.
 (define-func seed-human-vitals (?h)
@@ -302,3 +290,50 @@
 (define-func seed-npc-habits (?h)
   (set-attr ?h intoxication 0)
   (set-attr ?h gambling-addiction 0))
+
+(define-const k-chronotype-sigma-hours 0.5)
+
+(define-const k-chronotype-max-hours 1.0)
+
+; The genetic model (human-traits.mc's authored knobs). heritability is the weight
+; each PARENT carries in a newborn's continuous traits; what is left over pulls the
+; child toward its own sex-mean, which is what holds population SD steady instead of
+; collapsing generation over generation. The standout figures are the accentuation
+; pass: how far past its mean a human's most extreme trait is pushed (~1.3 SD), and
+; the spread that keeps forced standouts off the threshold.
+(define-const k-trait-heritability 0.3)   ; per parent; 0.6 of the child, 0.4 the mean
+
+(define-const k-standout-delta 0.20)
+
+(define-const k-standout-jitter 0.12)
+
+(define-const k-notable-nose-chance 0.25)
+
+(define-const k-born-lame-chance 0.02)
+
+(define-const k-born-lame-least 0.4)
+
+; A full head of his hair's colour, cut and dressed as a man's or a woman's, and one nose in four
+; worth noting.
+(define-func deal-features (?h ?gender)
+  (rng-stream features)
+  (bind (cond (case (eq ?gender [k male])
+                    (compose-qualities [k head-hair] [k full-head]
+                                   (table-sample-weighted hair_length_dist value male)
+                                   (table-sample-weighted hair_style_dist value male)))
+              (else (compose-qualities [k head-hair] [k full-head]
+                                   (table-sample-weighted hair_length_dist value female)
+                                   (table-sample-weighted hair_style_dist value female))))
+        ?dressed)
+  (set-attr ?h hair (refine-qualities (attr ?h hair) ?dressed))
+  (if (chance k-notable-nose-chance)
+      (then (set-attr ?h nose (compose-qualities [k nose] (table-sample-weighted nose_shape_dist value weight))))))
+
+; At birth a woman's face is clean and his features are dealt; a man is dealt a lasting lameness rarely.
+(define-func seed-looks (?h ?gender)
+  (rng-stream looks)
+  (deal-features ?h ?gender)
+  (if (eq ?gender [k female])
+      (then (set-attr ?h facial-hair [q clean-shaven])))
+  (if (chance k-born-lame-chance)
+      (then (set-attr ?h lameness (+ k-born-lame-least (* (- 1.0 k-born-lame-least) (rng-unit)))))))

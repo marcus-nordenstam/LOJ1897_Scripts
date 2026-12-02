@@ -19,7 +19,7 @@
       (lod presented)
       (belief ?gossip {@self gossip ?heard}:?gossip
                   (gossip-worthy-for ?heard ?friend)
-                  (select (policy first-match))
+                  (select (score (told-worth [?heard] ?friend)) (policy argmax))
         (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?heard) ?friend}}))))
     (try
       (lod unpresented)

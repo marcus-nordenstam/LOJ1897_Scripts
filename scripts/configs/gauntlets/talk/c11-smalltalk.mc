@@ -25,8 +25,7 @@
   inhibit want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
-          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver
-          introduce-driver)
+          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver)
 
 ; (c11-lodgers ?home ?lodger ?cook) - the two under ?home's roof know each other and have seen the
 ; day's weather; he counts her a friend.
@@ -39,7 +38,7 @@
   (talk-see-weather ?cook ?town)
   (enter-mind ?lodger)
   (observe ?cook): ?c11-friend
-  (begin-belief {@self friend ?c11-friend})
+  (debug-befriend ?c11-friend)
   (exit-mind))
 
 (define-func c11-startup ()
@@ -81,3 +80,12 @@
   ; The unpresented pair: the same hail on the boards, no lines of it, and no smalltalk.
   (expect (> (+ (acts ?lodger-u hail started) (acts ?cook-u hail started)) 0) "c11: the far pair never hailed")
   (expect (= (+ (acts ?lodger-u smalltalk started) (acts ?cook-u smalltalk started)) 0) "c11: the far pair made smalltalk - there is none unpresented"))
+
+; (answered-smalltalk ?other) - in a mind: ?other made a smalltalk remark to @self, and @self
+; responded to it.
+(define-func answered-smalltalk (?other)
+  (bind @false ?answered)
+  (for-each ?line (every {?other SAY (msg /smalltalk ? ?..) @self /past})
+    (if (substantial (any {@self respond ?other ?line /succ}))
+        (then (bind @true ?answered) (break))))
+  ?answered)

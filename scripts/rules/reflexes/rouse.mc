@@ -4,9 +4,8 @@
 ; (sleep) and wakes it; the deliberation at that same instant decides whether he stays up.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/physiology-macros.mc")
 
 (reflex {@self pain ?p}
   (physiological)
-  (when (>= ?p (rousing_pain)))
+  (when (>= ?p k-rousing-pain))
   (effects (rouse)))

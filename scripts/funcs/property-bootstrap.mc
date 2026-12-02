@@ -35,7 +35,7 @@
   ; (find-thing [k mail-stack] ..) searched a building, found nothing and concluded /fail, and
   ; read-mail could only ever end /fail: 0 successes town-wide over a 2yr run. That dead
   ; channel is what held the recruiting officer's office round to ONE round in two years -
-  ; its gate re-arms on (days-since-last {@self read-mail ?wp /succ}), which never reset.
+  ; its gate re-arms on (days-since-last <{@self read-mail ?wp /succ}>:@o), which never reset.
   ; A building of units has a pair per unit - each household gets its own post - and one without
   ; has a pair of its own.
   (for-each ?mb (env-entities [k building])
@@ -116,3 +116,90 @@
     (create-entity [k title-deed] ?slr-room): ?slr-deed
     (set-writing ?slr-deed (table-msg [] title_deed_doc_table [[building ?slr-addr]]))
     (push ?slr-deed ?slr-stack)))
+
+; Labour market: the staff establishment an org carries when nothing authors one. The
+; public orgs declare their headcount (public_orgs employee-count); a cornerstone or
+; emergent business does not, so it is chartered with this many staff posts.
+(define-const k-default-staff-posts 2)
+
+; name-premises - an org that NAMES its building (businesses names-building = yes: a pub, a
+; hotel, a factory) writes its name into the building's address, and so into the address of
+; every unit and room in it. The name is the BUILDING's from then on - a building already
+; named keeps its name (first namer wins; a later tenant works "at the Laughing Pig").
+(define-func name-premises (?bldg ?org-kind ?org-name)
+  (do
+    (table-match businesses org-kind ?org-kind names-building ?np-names)
+    (if (and (substantial ?org-name)
+             (= ?np-names yes)
+             (nothing (address-place-name (attr ?bldg address))))
+      (then (set-place-name ?bldg ?org-name)))))
+
+; delist ?b - pull building ?b's row off every for-sale register.
+(define-func delist (?b)
+  (for-each ?listings (env-entities [k for-sale-listings])
+    (table-remove ?listings building (attr ?b address))))
+
+; file-articles - write an org's articles and file them at the companies house (the company
+; registry's incorporation stack), not the org's own premises - the town's org record lives
+; there. The page names the founder by his name (@nothing for a charter), the premises by
+; their address and the book by its kind; the book itself is titled with the org's name,
+; which is how a reader of the articles knows it when he sees it.
+(define-func file-articles (?art ?fa-kind ?fa-name ?fa-wp ?fa-book)
+  (do
+    (set-attr ?fa-book name ?fa-name)
+    (attr ?fa-wp address): ?fa-addr
+    (kind ?fa-book): ?fa-book-kind
+    (set-writing ?art (table-msg [] articles_doc_table [[org-kind ?fa-kind] [org-name ?fa-name]
+                                                [workplace ?fa-addr] [register ?fa-book-kind]]))
+    (head (env-entities [k incorporation-stack])): ?fa-ist
+    (check ?fa-ist)
+    (push ?art ?fa-ist)))
+
+; establish-posts - stamp a fresh register with THE schema and file the org's authored
+; staff posts on it, all vacant. The header and the rows that fill it are written
+; together, in one place: spelled per-site, they drifted (`line` against `job-id`) and
+; every business's establishment came out blank.
+(define-func establish-posts (?reg ?org-kind)
+  (do
+    (table-init ?reg job-id job worker level hiring-date offered offer-date advertise-date shift)
+    (if (table-match org_staffing org-kind ?org-kind staff-role ?ep-role)
+      (then
+        (bind 0 ?ep-line)
+        (repeat (flip (table-match public_orgs kind ?org-kind employee-count ?ep-n)
+                      ?ep-n
+                      k-default-staff-posts)
+          (do
+            (bind (+ ?ep-line 1) ?ep-line)
+            (table-add ?reg job-id ?ep-line worker @nothing job ?ep-role
+                            shift (draw-shift ?ep-role))))))))
+
+; Every study is shelved with a few books, drawn from the reading particulars.
+(define-const k-study-books 3)
+
+(define-func seed-study-books ()
+  (for-each ?study (env-entities [k study])
+    (repeat k-study-books
+      (bind (table-sample-weighted reading_particulars particular draw) ?genre)
+      (if (find-spot ?genre [/on_floor_of ?study]): ?spot
+          (then (create-entity ?genre ?spot))))))
+
+; Where world-gen sets a new ?kind down on a table in ?place: a free spot on a writing-desk or
+; table in any of its rooms, @fail when none has room. Mindless: the world is read as it stands
+; and nothing is claimed - each call sees what the calls before it placed.
+(define-func seed-table-spot (?place ?kind)
+  (bind @fail ?found)
+  (for-each ?room (spatial ?place rooms /env)
+    (if (is-spot ?found) (then (break)))
+    (for-each ?surface (spatial ?room contents [k furniture] /env)
+      (if (or (is-a ?surface [k writing-desk]) (is-a ?surface [k table]))
+        (then
+          (if (find-spot ?kind [/on_top_of ?surface]): ?spot
+            (then
+              (bind ?spot ?found)
+              (break)))))))
+  ?found)
+
+; Where world-gen sets a new ?kind down in ?place: on a table (seed-table-spot), else a room's floor.
+(define-func seed-rest-spot (?place ?kind)
+  (seed-table-spot ?place ?kind): ?found
+  (flip (is-spot ?found) ?found (spatial ?place room /env)))

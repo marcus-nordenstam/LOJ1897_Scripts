@@ -15,6 +15,17 @@
     (attr @self hand-letter-spacing) (attr @self hand-line-spacing)
     (attr @self hand-regularity)))
 
+; (letter-reader ?msg) - whom @self writes ?msg for: the man he holds by the name its /addressee rider
+; gives; @nothing for a writing addressed to nobody, or to no man he holds (an org, a notice).
+(define-func letter-reader (?msg)
+  (bind (msg-rider ?msg addressee) ?to)
+  (bind @nothing ?reader)
+  (if (substantial ?to)
+      (then
+        (bind (any {? name ?to}) ?named)
+        (if (is-belief ?named) (then (bind ?named.subject ?reader)))))
+  ?reader)
+
 ; (learn-envelope ?doc ?msg ?date) - @self takes ?doc to be signed, addressed and dated as ?msg's
 ; riders say, and written on ?date. An unsigned or unaddressed document teaches neither.
 (define-func learn-envelope (?doc ?msg ?date)

@@ -42,7 +42,7 @@
                  ; the paramour must NOT be @self's own spouse (a third party).
                  -{@self spouse ?lover}
                  ; the affair ignites with a known third party (social tie).
-                 {@self (closeness-labels acquaintance) ?lover /ever}
+                 {@self (closeness-labels acquaintance-closeness) ?lover /ever}
                  ; @self's band within ?lover's perceived age-span (+/-1). Bound in
                  ; the @self role: an inline (any {@self age-band}).target does not
                  ; resolve against the plural age-span belief.
@@ -50,7 +50,7 @@
                  ; opposite-sex: @self's belief that ?lover's PERCEIVED gender differs
                  ; from his own (visible-on-sight -> cacheable), and non-kin.
                  -{?lover gender (any {@self gender}).target}
-                 (none {@self (kin-labels) ?lover})
+                 (none {@self (labels-under [k kin-group]) ?lover})
                  ; One of them, drawn - the straying is rolled once per NPC per month, not once
                  ; per acquaintance.
                  (select (score 1) (policy roulette))

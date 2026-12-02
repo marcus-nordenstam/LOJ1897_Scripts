@@ -1,14 +1,12 @@
 ; ----------------------------------------------------------------------------
 ; provision (action) - the counter stop of the provisioning errand
 ; (drivers/provisioning-driver.mc). Fires ONLY at the shop the cook KNOWS
-; sells provisions. She grabs up to a basket (carry_cap), never more than the
+; sells provisions. She grabs up to a basket k-carry-cap, never more than the
 ; kitchen larder is short of its target. A laden hand is then a live pressure:
 ; provision-rearm mints the general bring goal that carries the food TO THE
 ; KITCHEN (the larder room), put down only when she stands in it (bring chain).
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
-(include "../../macros/collection-macros.mc")
 
 ; A pure act: the BUY CAP (basket vs larder shortfall vs what is already in
 ; hand) is the proposing think's arithmetic and rides the pattern; the body

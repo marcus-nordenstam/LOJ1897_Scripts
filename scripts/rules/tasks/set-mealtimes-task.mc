@@ -13,9 +13,9 @@
       (try
         (belief -{@self SAY (msg ? {[k breakfast] held-on ?} {[k lunch] held-on ?} {[k supper] held-on ?}) _ /succ /caused_by ?set-mealtimes}
           (effects
-            (o <meal-at [k breakfast] ?home>): ?breakfast
-            (o <meal-at [k lunch] ?home>): ?lunch
-            (o <meal-at [k supper] ?home>): ?supper
+            (o <occasion-at [k breakfast] ?home>): ?breakfast
+            (o <occasion-at [k lunch] ?home>): ?lunch
+            (o <occasion-at [k supper] ?home>): ?supper
             (bind (meal-hours [k breakfast]) ?breakfast-hours)
             (bind (meal-hours [k lunch]) ?lunch-hours)
             (bind (meal-hours [k supper]) ?supper-hours)

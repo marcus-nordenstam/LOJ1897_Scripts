@@ -18,5 +18,5 @@
                   {@self HAVE-SEX-WITH ?paramour /ever}
                   -{@self spouse ?paramour}
                   -{@self lover ?paramour}
-    (when (< (days-since-last {@self HAVE-SEX-WITH ?paramour /ever}) 365))
+    (when (< (days-since-last <{@self HAVE-SEX-WITH ?paramour /ever}>:@o) 365))
     (effects (begin-belief {@self lover ?paramour}))))

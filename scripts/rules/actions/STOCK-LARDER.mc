@@ -11,7 +11,6 @@
 ; want-provisions-driver propose provision again.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/collection-macros.mc")
 
 ; ?spot is the kitchen floor spot the proposing rung holds for a new pile; ?basket is what the
 ; errand would have bought (provision-basket), decided think-side.

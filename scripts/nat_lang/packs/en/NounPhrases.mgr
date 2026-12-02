@@ -114,6 +114,62 @@ _
 (o {$holder(NP) /pres close-to @o})
 .
 
+; A place said by whose it is: "your house", "Bob's house", "your work".
+:PLACE_OF
+
+"my house"
+(o {?_I /pres home @o})
+.
+
+"my work"
+(o {?_I /pres workplace @o})
+.
+
+"your house"
+(o {?_you /pres home @o})
+.
+
+"$holder(NP) ++'s house"
+(o {$holder(NP) /pres home @o})
+.
+
+"your work"
+(o {?_you /pres workplace @o})
+.
+
+"$holder(NP) ++'s work"
+(o {$holder(NP) /pres workplace @o})
+.
+
+; A room said by its kind within its premises, the premises by whose it is: "the bedroom in my house".
+:ROOM_OF
+
+"the $room(KIND) in my house"
+(o <what-room <what-home ?_I [/pres]> $room(KIND)>)
+.
+
+"the $room(KIND) in your house"
+(o <what-room <what-home ?_you [/pres]> $room(KIND)>)
+.
+
+"the $room(KIND) in $holder(NP) ++'s house"
+(o <what-room <what-home $holder(NP) [/pres]> $room(KIND)>)
+.
+
+"the $room(KIND) at my work"
+(o <what-room <what-workplace ?_I [/pres]> $room(KIND)>)
+.
+
+"the $room(KIND) at your work"
+(o <what-room <what-workplace ?_you [/pres]> $room(KIND)>)
+.
+
+"the $room(KIND) at $holder(NP) ++'s work"
+(o <what-room <what-workplace $holder(NP) [/pres]> $room(KIND)>)
+.
+
+:REG_NP
+
 ; A man said by what is notable of him, "who is he?" answered: "the person who lives at 3 Mill Lane".
 "the person who lives at $place(NP)"
 (o {@o /pres home $place(NP)})
@@ -195,7 +251,7 @@ _
 ; KIND (last, lowest precedence) renders a bare kind-valued belief target -
 ; e.g. {X gender [k female]} -> "X's gender is female". Variables, pronouns,
 ; named objects and proper names all win over it.
-:NP = VARIABLE|PRONOUN|REG_NP|PNAME|KIND
+:NP = VARIABLE|PRONOUN|REG_NP|PLACE_OF|ROOM_OF|PNAME|KIND
 
 ; A referent and never a bare kind: what an emotion is felt toward, a bare kind being an interest.
 :REF_NP = VARIABLE|PRONOUN|REG_NP|PNAME
@@ -315,53 +371,105 @@ $person(Q_NP)
 
 "the $room(KIND) at $name(PNAME)"
 [address place-name $name(PNAME) room $room(KIND)]
-:: realize-only
 .
 
 "$name(PNAME)"
 [address place-name $name(PNAME) room _]
-:: realize-only
 .
 
-"the $room(KIND) at $number(PNAME) $street(PNAME) ++, apartment $unit(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) apartment $unit(PNAME) room $room(KIND)]
-:: realize-only
+"the $room(KIND) at $number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
+[address place-name _ number $number(NUM) street $street(PNAME) apartment $unit(PNAME) room $room(KIND)]
 .
 
-"the $room(KIND) at $number(PNAME) $street(PNAME) ++, floor $floor(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) floor $floor(PNAME) room $room(KIND)]
-:: realize-only
+"the $room(KIND) at $number(NUM) $street(PNAME) ++, floor $floor(NUM)"
+[address place-name _ number $number(NUM) street $street(PNAME) floor $floor(NUM) room $room(KIND)]
 .
 
-"the $room(KIND) at $number(PNAME) $street(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) apartment _ floor _ room $room(KIND)]
-:: realize-only
+"the $room(KIND) at $number(NUM) $street(PNAME)"
+[address place-name _ number $number(NUM) street $street(PNAME) apartment _ floor _ room $room(KIND)]
 .
 
-"$number(PNAME) $street(PNAME) ++, apartment $unit(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) apartment $unit(PNAME) room _]
-:: realize-only
+"$number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
+[address place-name _ number $number(NUM) street $street(PNAME) apartment $unit(PNAME) room _]
 .
 
-"$number(PNAME) $street(PNAME) ++, floor $floor(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) floor $floor(PNAME) room _]
-:: realize-only
+"$number(NUM) $street(PNAME) ++, floor $floor(NUM)"
+[address place-name _ number $number(NUM) street $street(PNAME) floor $floor(NUM) room _]
 .
 
-"$number(PNAME) $street(PNAME)"
-[address place-name _ number $number(PNAME) street $street(PNAME) apartment _ floor _ room _]
-:: realize-only
+"$number(NUM) $street(PNAME)"
+[address place-name _ number $number(NUM) street $street(PNAME) apartment _ floor _ room _]
 .
 
 ; Where an act was, said after it: the space by its address, "in" a room and "at" a building.
 :AT_PLACE
 
+"at home"
+(o {?_I /pres home @o})
+.
+
+"at my house"
+(o {?_I /pres home @o})
+.
+
+"at work"
+(o {?_I /pres workplace @o})
+.
+
+"at my work"
+(o {?_I /pres workplace @o})
+.
+
+"at your house"
+(o {?_you /pres home @o})
+.
+
+"at $holder(NP) ++'s house"
+(o {$holder(NP) /pres home @o})
+.
+
+"at your work"
+(o {?_you /pres workplace @o})
+.
+
+"at $holder(NP) ++'s work"
+(o {$holder(NP) /pres workplace @o})
+.
+
+"in the $room(KIND) in my house"
+(o <what-room <what-home ?_I [/pres]> $room(KIND)>)
+.
+
+"in the $room(KIND) in your house"
+(o <what-room <what-home ?_you [/pres]> $room(KIND)>)
+.
+
+"in the $room(KIND) in $holder(NP) ++'s house"
+(o <what-room <what-home $holder(NP) [/pres]> $room(KIND)>)
+.
+
+"in the $room(KIND) at my work"
+(o <what-room <what-workplace ?_I [/pres]> $room(KIND)>)
+.
+
+"in the $room(KIND) at your work"
+(o <what-room <what-workplace ?_you [/pres]> $room(KIND)>)
+.
+
+"in the $room(KIND) at $holder(NP) ++'s work"
+(o <what-room <what-workplace $holder(NP) [/pres]> $room(KIND)>)
+.
+
 "in $where(ADDRESS)"
 [address $where(ADDRESS) room $room(KIND)]
-:: realize-only
 .
 
 "at $where(ADDRESS)"
 [address $where(ADDRESS) room _]
-:: realize-only
+.
+
+; A place is said with the preposition its kind takes, the address carrying the kind: a path or a road
+; is one a man is on, "on the cove path"; a room one he is in, above; any other place one he is at.
+"on $where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
 .

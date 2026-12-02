@@ -15,4 +15,4 @@
 (define-list gauntlet validate defence-validate deadline 3
   inhibit want-drink-driver idle-go-home-driver want-read-mail-driver sleep-driver
           want-putter-driver feel-charitable-driver want-worship-driver want-attend-guest-driver
-          want-work introduce-driver flee-foe-driver plan-occasion-driver stock-larder)
+          want-work flee-foe-driver plan-occasion-driver stock-larder get-acquainted-driver)

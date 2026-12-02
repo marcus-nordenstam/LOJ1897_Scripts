@@ -5,4 +5,7 @@
 
 (reflex {?other interest ?domain /ever}:?interest
   (when (and (dirty-born) (neq ?other @self) {@self interest ?domain}))
-  (effects (feel-stance ?other warmth (shared-interest-warmth) ?interest)))
+  (effects (feel-stance ?other warmth k-shared-interest-warmth ?interest)))
+
+; The warmth @self feels toward a man on learning they share an interest.
+(define-const k-shared-interest-warmth 0.4)

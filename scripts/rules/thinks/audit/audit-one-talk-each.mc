@@ -10,3 +10,8 @@
       (bind (standing-in ?first @self) ?first-standing)
       (debug-print "talk-invariant I4 ONE-TALK-EACH: @self is on the boards of ?talk, ?standing, and of ?first, ?first-standing")
       (expect @false "talk-invariant I4 ONE-TALK-EACH: a man is on two talks' boards"))))
+
+; (standing-in ?talk ?participant) - ?participant's standing on ?talk's board: in, or @fail when he
+; is not on it.
+(define-func standing-in (?talk ?participant)
+  (bb-public-read-rec ?talk bbk-roster ?participant standing))

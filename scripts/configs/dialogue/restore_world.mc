@@ -5,21 +5,20 @@
 ; own restored memory holds and what the player tells him. Three residents are cast, the first three
 ; the founding made. No errand takes anyone out of the house, so each is at home when hailed.
 
-(include "../../macros/occasion-macros.mc")
 
-(define-macro restore-founder-density () 0.08)
+(define-const k-restore-founder-density 0.08)
 
 (define-func restore-founders ()
   (for-each ?b (env-entities [k residential-building])
     (for-each ?unit (spatial ?b parts [k unit] /env)
-      (if (chance (restore-founder-density))
+      (if (chance k-restore-founder-density)
           (make-founder-household ?unit (class-for-residence ?b))))))
 
 (define-func restore-startup ()
   (restore-founders)
   (seed_property)
   (initialize-minds)
-  (seed-founding-matches (founding-wedding-first-day) 1)
+  (seed-founding-matches k-founding-wedding-first-day 1)
   (seat-founding-heads)
   (found-households)
   (join-parishes)

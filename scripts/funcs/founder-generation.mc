@@ -17,7 +17,7 @@
 (define-func seat-founding-head (?h)
   (enter-mind ?h)
   (any {@self age ?age})
-  (if (>= ?age (founding_head_age_min))
+  (if (>= ?age k-founding-head-age-min)
     (then
       (bind (headless-charter-for-self public_orgs) ?sfh-art)
       (if (not (substantial ?sfh-art))
@@ -89,3 +89,55 @@
   (o {?jp-seen-art declares-org @o}): ?jp-church
   (begin-belief {@self member-of ?jp-church})
   (exit-mind))
+
+; The youngest a founder may be and still head one of the town's chartered institutions.
+(define-const k-founding-head-age-min 25)
+
+; take-premises - the head takes possession of the org's building: he SEES it and its rooms,
+; and seeing a room teaches its whole containment chain - its unit, the building, the exterior.
+; Owning the premises stands in for exploring them.
+(define-func take-premises (?wp)
+  (do
+    (observe ?wp)
+    (for-each ?room (spatial ?wp rooms /env)
+      (observe ?room))))
+
+; seat-org-head - the MENTAL half of founding, shared by every route into a head seat. The
+; head gets his org object the same way anyone else does: he LOOKS AT the articles and READS
+; them through adopt-aoc, the one decoder (ORIENT and hire-beliefs call it too) - no
+; privileged minting. adopt-aoc anchors the org to the articles, so the org is READ BACK off
+; that anchor rather than searched for a second time. Heading is NOT employment - no salary.
+(define-func seat-org-head (?art ?wp ?reg ?head-role)
+  (do
+    (observe ?art): ?soh-art
+    (observe ?reg)
+    (observe ?wp): ?soh-wp
+    (adopt-aoc ?soh-art)
+    (o {?soh-art declares-org @o}): ?org
+    (begin-belief {?org record ?soh-art})
+    (fill-post ?reg ?head-role [k senior])
+    (begin-belief {?soh-wp occupant @self})
+    ; The head's seat is a ledger line like any other - keyed on it, so his own job object
+    ; is the one every later reader of this book lands on.
+    (if (table-match (attr ?reg writing) worker (name @self) job ?head-role job-id ?soh-line
+                                          shift ?soh-shift)
+        (then
+          (o ?head-role <job-seat ?org ?soh-line>): ?job
+          (begin-belief {?job org ?org})
+          (begin-belief {?job job-id ?soh-line})
+          (begin-belief {@self job ?job})
+          (begin-belief {?job level [k senior]})
+          (begin-belief {?job since (time year)})
+          (stamp-shift-hours ?job ?head-role ?soh-shift)))))
+
+(define-func articles-register (?art)
+  (bind @nothing ?found)
+  (articles-premises ?art): ?ar-wp
+  (doc-table-match (attr ?art writing) articles_doc_table [/org-name ?ar-name] [/register ?ar-kind])
+  (for-each ?book (env-entities ?ar-kind)
+    (if (and (= (attr ?book name) ?ar-name)
+             (or (spatial ?book building ?ar-wp /env) (spatial ?book unit ?ar-wp /env)))
+      (then
+        (bind ?book ?found)
+        (break))))
+  ?found)

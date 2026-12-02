@@ -28,7 +28,6 @@
 ; every frame and (steer-heading ..) walks it, so key release is what ends him.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (define-func walk-navigates ()
   (and (real-clock) (presented-lod)))
@@ -58,14 +57,14 @@
   (presentation
     (proc-anim procedural_locomotion)
     (state walking)
-    (movement-speed (walk_speed_mps))
-    (delib-turn-speed (walk_delib_turn_rate))
-    (acceleration (walk_accel_mps2))
+    (movement-speed k-walk-speed-mps)
+    (delib-turn-speed k-walk-delib-turn-rate)
+    (acceleration k-walk-accel-mps2)
     (preroll 0.0) (in 0.2) (player-in 0.0) (out 0.4))
   (duration
     (cond (case (and (real-clock) (presented-lod)) procedural)
-          (else (seconds (max (go_travel_floor_min)
-                              (travel-minutes @self ?dest (default_errand_min)))
+          (else (seconds (max k-go-travel-floor-min
+                              (travel-minutes @self ?dest k-default-errand-min))
                          min))))
 
   ; A presented walk starts its search now, so the first effects tick already has a plan to
@@ -98,7 +97,7 @@
             (nav-steer-target @self ?dest):?steer
             (stand-offset @self ?dest): ?offset
             (stand-offset @self ?steer): ?to-steer
-            (if (<= ?offset (walk_arrive_m))
+            (if (<= ?offset k-walk-arrive-m)
                 (then (relocate @self ?dest)
                       (set-outcome ?WALK /succ))
                 (else
@@ -107,12 +106,12 @@
                   ; starts the count again.
                   (if (or (bb-none ?WALK steer)
                           (not (eq (bb-read ?WALK steer) ?steer))
-                          (< ?to-steer (- (bb-read ?WALK closest) (walk_lock_progress_m))))
+                          (< ?to-steer (- (bb-read ?WALK closest) k-walk-lock-progress-m)))
                       (then (bb-write ?WALK steer ?steer)
                             (bb-write ?WALK closest ?to-steer)
                             (bb-write ?WALK stalled 0.0))
                       (else (bb-write ?WALK stalled (+ (bb-read ?WALK stalled) (act-dt)))))
-                  (if (> (bb-read ?WALK stalled) (walk_lock_seconds))
+                  (if (> (bb-read ?WALK stalled) k-walk-lock-seconds)
                       (then (mark-unreachable-spot ?dest)
                             (set-outcome ?WALK /fail))
                       (else (move @self ?steer)
@@ -127,3 +126,32 @@
          (bb-clear ?WALK closest)
          (bb-clear ?WALK stalled)
          (bb-clear ?WALK barred-by)))
+
+; Minimum minutes a `go` act occupies, even for a ~0-distance hop (a venue right next
+; door, or a re-go to where you already stand). Floors the completion cadence so an NPC
+; cannot re-deliberate every simulated minute - defense-in-depth against destination
+; thrash. Small enough not to distort real travel; the real fix for "why re-go at all"
+; is the arriving chain firing its purpose act (see at-place-kind).
+(define-const k-go-travel-floor-min 1.0)
+
+; THE STEERED WALK. The pace a man holds on foot (m/s), the same at both hosts: Merlin's
+; (move ..) steps at it, and Grym's character integrator settles at it. And the NAV-STEERED
+; turn rates (rad/s) - the player's input responsiveness is his own and never read from here.
+(define-const k-walk-speed-mps 1.4)
+
+(define-const k-walk-delib-turn-rate 4.0)
+
+; How fast a steered man gets up to pace (m/s^2): a run's is a sprinter's start, at its pace in
+; about 0.7 s, and the walk and the debug sprint take as long to reach theirs.
+(define-const k-walk-accel-mps2 2.0)
+
+; A presented walker has ARRIVED when his centre stands within this of his spot across the
+; floor, and sets his own /succ.
+(define-const k-walk-arrive-m 0.1)
+
+; A walker who has not drawn this much closer to his spot in walk_lock_seconds cannot get
+; onto it: something stands in the way, so the spot is refused and the walk fails, and
+; whoever wanted him there finds him another.
+(define-const k-walk-lock-progress-m 0.05)
+
+(define-const k-walk-lock-seconds 3.0)

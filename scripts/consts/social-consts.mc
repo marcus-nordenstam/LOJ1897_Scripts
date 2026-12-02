@@ -1,0 +1,20 @@
+; ----------------------------------------------------------------------------
+; social-consts.mc - the social constants.
+;
+; Whom a mind knows, and how well, is read off its bonds: {@self (closeness-labels <tier>) ?x}
+; holds for anyone @self holds a bond with at least that close (acquaintance = knows them at
+; all), and {@self (labels-under [k <group>]..) ?x} for his relations by kinship group (concepts.mon
+; kinship-group). Both folds are declared on the bond labels in states.mon ((closeness <tier>),
+; (under <group>..)).
+; ----------------------------------------------------------------------------
+
+
+
+; How long a hail waits for its answer before it is given up (hail-task's opening).
+(define-const k-hail-answer-minutes 2)
+
+
+; The age from which a man talks with anyone, and the age from which a child talks with other
+; children (may-talk-with, funcs/acquaintance.mc).
+(define-const k-talk-age 12)
+(define-const k-child-talk-age 6)

@@ -5,14 +5,6 @@
 ; searched without it, or one he cannot get into, is struck off, and none left fails it.
 ; ----------------------------------------------------------------------------
 
-; He knows ?thing - in ?place when one is given. An object must be seen there: one known only by
-; report is still nowhere he can walk to.
-(define-func find-thing-known (?thing ?place)
-  (flip (substantial ?place)
-        (and (flip (is-object ?thing) (perceived ?thing) @true)
-             (within-place ?thing ?place))
-        (placed ?thing)))
-
 (task {@self find-thing ?thing ?place}:?find-thing
   (belief-timeout 1 h)
   (tar ?)

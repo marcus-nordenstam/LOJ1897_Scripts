@@ -35,26 +35,11 @@
 ; window, and the task walks to the <place> and eats there. The ended act-belief IS the meal
 ; memory (target = the meal occasion, aux = the place); there is no separate dine record.
 
-(include "../../macros/intensity-macros.mc")
-(include "../../macros/collection-macros.mc")
-(include "../../macros/money-macros.mc")
-(include "../../macros/physiology-macros.mc")
-
-; THE STARVATION DRIVE - the banded escalation ladder for hunger past its window.
-; The starving tail (below) all gate on appetite > 1.3, so this always sits in the
-; CRISIS band (starving is an acute emergency, above every routine need); the ladder
-; keeps the sub-need shape for any future re-gating. Value climbs convex toward collapse.
-; (define-macro starve-drive ()
-;   (homeostatic-banded appetite 2.0
-;     [/want   0.0  0   500]
-;     [/need   0.45 300 900]
-;     [/crisis 0.9  600 1000]))
-
 
 ; ---- the meal desires (propose {@self eat [k <meal>] <place>}) -------------
 
 ; The hours since a meal of a kind within which he does not have another.
-(define-macro ate-lately-hours () 3)
+(define-const k-ate-lately-hours 3)
 
 ; BREAKFAST - at home: you breakfast in the house you woke in or not at all.
 (driver want-breakfast-driver
@@ -109,15 +94,6 @@
             [/cost (meal-cost [k supper] ?home)]
             [/feasible (eat-affordable [k supper] ?home)]))))))
 
-(define-func eat-dining-out (?place)
-  (tolerate (or (is-a ?place [k pub-building]) (is-a ?place [k restaurant-building]))): ?dining-out
-  ?dining-out)
-
-(define-func eat-affordable (?meal ?place)
-  (any {@self carrying-cash-pile.count ?coins=0})
-  (or (not (eat-dining-out ?place)) (>= ?coins (price ?meal ?place))): ?affordable
-  ?affordable)
-
 ; PER-MEANS cost: a supper BOUGHT OUT differs from the free table not in the hunger it serves but
 ; in its own means-profile - it costs COIN, and a carrying-cash-pile too light cannot buy it
 ; (eat-affordable). The cost is the meal's buy-price marked up by the venue ((price ?meal ?place))
@@ -128,73 +104,13 @@
   (any {@self carrying-cash-pile.count ?coins=0})
   (money-cost-util ?coins (flip (eat-dining-out ?place) (price ?meal ?place) 0)))
 
-; At the meal's place: in its building, or in its room for a meal taken in one.
-(define-func at-meal-place (?place)
-  (or (spatial @self building ?place) (spatial @self space ?place)))
-
-; The room a meal at ?place is served from: a venue's bar-room, a home's kitchen.
-(define-func meal-larder-room (?place)
-  (flip (eat-dining-out ?place) (spatial ?place room [k bar-room]) (spatial ?place room [k kitchen])))
-
-; The till a meal bought out at ?place is paid into, as @self knows it: the coin pile in its larder
-; room that no hand holds; @nothing.
-(define-func meal-till (?place)
-  (bind @nothing ?till)
-  (for-each ?pile (tolerate (spatial (meal-larder-room ?place) contents [k pile]))
-    (if (and (substantial (any {?pile content-kind [k coin]})) (unknown (spatial ?pile gripped-by)))
-        (then (bind ?pile ?till) (break))))
-  ?till)
-
-; A meal bought out at ?place and not yet paid into its till by the eat task ?eat.
-(define-func meal-unpaid (?meal ?place ?eat)
-  (and (eat-dining-out ?place)
-       (unsubstantial (any {@self PILE-TRANSFER ? ? /succ /caused_by ?eat}))))
-
-; A food item (never a pile) in one of @self's hands, or @nothing.
-(define-func portion-in-hand ()
-  (bind @nothing ?portion)
-  (for-each ?hand [(spatial @self right-hand) (spatial @self left-hand)]
-    (for-each ?held (tolerate (spatial ?hand grip))
-      (if (and (is-a ?held [k food]) (not (is-a ?held [k pile])))
-          (then (bind ?held ?portion) (break)))))
-  ?portion)
-
-; A food item @self carries stowed about him - his lunch - or @nothing.
-(define-func stowed-portion ()
-  (bind @nothing ?portion)
-  (for-each ?held (tolerate (spatial @self grip))
-    (if (and (is-a ?held [k food]) (not (is-a ?held [k pile])))
-        (then (bind ?held ?portion) (break))))
-  ?portion)
-
-; The portion @self has for ?meal at ?place: the one in his hand, or at lunch away from home the one
-; he carried there; @nothing.
-(define-func meal-portion (?meal ?place)
-  (bind (portion-in-hand) ?held)
-  (cond (case (substantial ?held) ?held)
-        (case (and (is-a ?meal [k lunch]) (unsubstantial (any {@self home ?place}))) (stowed-portion))
-        (else @nothing)))
-
 ; @self ate ?meal within a meal's window: he has had it, whatever his stomach tells him yet.
 (define-func ate-lately (?meal)
   (bind @false ?lately)
   (for-each ?eat (every {@self eat ?meal ? /succ /ever})
-    (if (< (+ /float (elapsed /minutes ?eat) 0.0) (* /float (minutes_per_hour) (ate-lately-hours)))
+    (if (< (+ /float (elapsed /minutes ?eat) 0.0) (* /float k-minutes-per-hour k-ate-lately-hours))
         (then (bind @true ?lately) (break))))
   ?lately)
-
-; A meal is to be had at ?place: a portion to hand - his own, or a lunch to take - or a larder room
-; there to serve one from.
-(define-func meal-to-be-had (?meal ?place)
-  (or (substantial (meal-portion ?meal ?place))
-      (packs-lunch ?meal)
-      (substantial (meal-larder-room ?place))))
-
-; At breakfast a man with a job, carrying no lunch, serves himself one to take.
-(define-func packs-lunch (?meal)
-  (and (is-a ?meal [k breakfast])
-       (substantial (any {@self job ?}))
-       (unsubstantial (stowed-portion))))
 
 ; EATING OUT - no food at home (as the diner KNOWS) in the supper window and
 ; the cash he carries pays for it: a pub supper (lower/middle), a restaurant one (upper). The
@@ -431,3 +347,15 @@
 ; supper eat abstractly (?food = 0, EAT destroys nothing). A stale belief (a loaf
 ; a sibling already ate) reads @fail (falsy) and the supper stays abstract.
 ; The eat TASK (take_meal / table_hours / table_talk) lives in tasks/eat-task.mc.
+
+; (meal-tail ?meal) - the hours after ?meal ends a member come late may still eat it.
+(define-func meal-tail (?meal)
+  (bind 0 ?mt-tail)
+  (for-each-row household_meals [/meal ?mt-kind] [/tail ?mt-each]
+    (if (is-a ?meal ?mt-kind)
+        (then (bind ?mt-each ?mt-tail) (break))))
+  ?mt-tail)
+
+; (meal-due ?meal ?held-on) - ?meal, held on ?held-on, is to be eaten now.
+(define-func meal-due (?meal ?held-on)
+  (due ?held-on (meal-lead ?meal) (meal-tail ?meal)))

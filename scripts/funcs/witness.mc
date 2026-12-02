@@ -14,36 +14,51 @@
   (and (unsubstantial (caused-by ?act {?act.subject ? ? /task /ever}))
        (unsubstantial (caused-by ?act {?act.subject ? ? /action /ever}))))
 
-; What ?who was doing during ?when, as the man holds it: the acts of his in that time that are the
-; top of their chains.
-(define-func doing-during (?who ?when)
-  (every <doing ?who ?when (where (and (is-act @o) (top-act @o)))>))
+; The acts the man holds that the description ?acts asks, each the top of its chain.
+(define-func top-acts (?acts)
+  (every ?acts (where (and (is-act @o) (top-act @o)))))
 
-; The acts the man holds done at ?where during ?when by anyone but himself, each the top of its chain.
+; The acts the man holds that the description ?seen asks, done by anyone but himself, each the top of
+; its chain.
+(define-func acts-seen (?seen)
+  (every ?seen (where (and (is-object @o.subject) (!= @o.subject @self) (is-act @o) (top-act @o)))))
+
+; What ?who was doing during ?when, as the man holds it.
+(define-func doing-during (?who ?when)
+  (top-acts <doing ?who ?when>))
+
+; "When did you leave?" - when the journey he began next after what he was at during ?when began.
+(define-func when-left (?who ?when)
+  (reckoned-time (next-act ?who ?when <leaving ?who>)))
+
+; "What did you do next?"
+(define-func what-next (?who ?when)
+  (next-act ?who ?when @nothing))
+
+; What the man holds done at ?where during ?when by anyone but himself.
 (define-func what-was-seen (?where ?when)
-  (every <seen-at ?where ?when (where (and (is-object @o.subject) (!= @o.subject @self) (is-act @o) (top-act @o)))>))
+  (acts-seen <seen-at ?where ?when>))
 
 ; The act ?who did next, as the man holds it, after the one he was at during ?when - the latest begun
-; there at the top of its chain: the earliest other act of his at the top of its chain begun once that
-; act ended (once it began, while it goes on) and within (k-next-act-seconds) of it, of ?label unless
-; ?label is @nothing. @unknown when he holds no act then, or none after it.
-(define-func next-act (?who ?when ?label)
-  (bind (every <doing ?who ?when [/order latest] (where (and (is-act @o) (top-act @o)))>) ?then)
-  (if (= (count ?then) 0)
-      (then @unknown)
-      (else
-        (bind (head ?then) ?previous)
-        (bind (flip (eq (end-time ?previous) @ongoing) (start-time ?previous) (end-time ?previous)) ?after)
-        (bind (every <doing ?who (interval ?after (+ ?after (seconds (k-next-act-seconds) s))) [/order earliest]
-                       (where (and (is-act @o) (top-act @o) (>= (start-time @o) ?after) (!= @o ?previous)
-                                   (or (nothing ?label) (eq @o.label ?label))))>)
-              ?next)
-        (flip (= (count ?next) 0) @unknown (head ?next)))))
+; there at the top of its chain (next-after). @unknown when he holds no act then, or none after it.
+(define-func next-act (?who ?when ?next)
+  (next-after ?who (highest /start <doing ?who ?when (where (and (is-act @o) (top-act @o)))>) ?next))
+
+; When the act ?act left off: its end, or its start while it goes on.
+(define-func left-off (?act)
+  (flip (eq (end-time ?act) @ongoing) (start-time ?act) (end-time ?act)))
+
+; The earliest other act of ?who's at the top of its chain begun once ?previous left off and within
+; k-next-act-seconds of it, one the description ?next describes unless ?next is @nothing.
+(define-func next-after (?who ?previous ?next)
+  (lowest /start <doing ?who (interval (left-off ?previous) (+ (left-off ?previous) (seconds k-next-act-seconds s)))
+                   (where (and (is-act @o) (top-act @o) (>= (start-time @o) (left-off ?previous)) (!= @o ?previous)
+                               (or (nothing ?next) (matches @o ?next))))>))
 
 ; TELLING - what he saw done, as a line of beats (W1 rulings 15-20), in the order they began, at
-; most (k-told-beats). A line that tells what was going on is said progressive ([/aspect
+; most k-told-beats. A line that tells what was going on is said progressive ([/aspect
 ; progressive]), one beat for each run of one act - the same actor doing the same thing to the same
-; kind of thing - and a run of (k-kept-times) or more said as what kept going on ([/aspect
+; kind of thing - and a run of k-kept-times or more said as what kept going on ([/aspect
 ; iterative]: "kept drinking claret"). A line that tells what happened is told blow by blow: one beat for each stretch
 ; of a run whose acts follow one another, its count said ([/times n]: "drank claret twice"), and a
 ; stretch of a run told before, something else between, said again ([/again]). Each beat is a line
@@ -139,14 +154,6 @@
         (case (unknown ?began) @true)
         (else (> ?began ?after))))
 
-; A beat's clock ?clock is said "at" it when told off the dial: "at noon", "at about seven", never "at in
-; the evening" (Messages.mgr :: when:beat-on-dial, when:said-beat-on-dial).
-(define-func beat-on-dial (?clock ?act)
-  (clock-on-dial ?clock))
-
-(define-func said-beat-on-dial (?clock ?who ?said)
-  (clock-on-dial ?clock))
-
 ; The line a man told @self ?belief in, or @nothing when he saw it himself.
 (define-func told-line (?belief)
   (bind @nothing ?line)
@@ -179,7 +186,7 @@
 (define-func counted (?said ?act ?acts ?progressive)
   (bind ?said ?beat)
   (bind (cond (case ?progressive (run-count ?act ?acts)) (else (stretch-count ?act ?acts))) ?run)
-  (if (and ?progressive (>= ?run (k-kept-times))) (then (bind (set-msg-rider ?beat aspect iterative) ?beat)))
+  (if (and ?progressive (>= ?run k-kept-times)) (then (bind (set-msg-rider ?beat aspect iterative) ?beat)))
   (if (and (not ?progressive) (> ?run 1)) (then (bind (set-msg-rider ?beat times ?run) ?beat)))
   (if (and (not ?progressive) (not (run-first ?act ?acts))) (then (bind (set-msg-rider ?beat again @true) ?beat)))
   (bind (habit-times ?act) ?habit)
@@ -190,8 +197,9 @@
 ; ([/aspect progressive]), else what happened. Its beats are the first of each run, in the order they
 ; began, the next each time the earliest not yet told. A beat of what happened says when it began,
 ; unless it would say the clock the beat before it said (ruling 18). When ?asker himself told him
-; every one of them, he has nothing of his own to tell: "Only what you told me: that ..".
-(define-func telling (?acts ?riders ?asker)
+; every one of them, he has nothing of his own to tell: "Only what you told me: that ..". @nothing when
+; there is nothing to tell.
+(define-func acts-teller (?acts ?riders ?asker)
   (bind (msg /utterable /reply ?riders) ?told)
   (bind (eq (msg-rider ?told aspect) progressive) ?progressive)
   (bind (formulaic /reply [] response only-told) ?only)
@@ -199,8 +207,8 @@
   (bind 0 ?ties)
   (bind 0 ?beats)
   (bind 0 ?theirs)
-  (bind @nothing ?last-clock)
-  (repeat (k-told-beats)
+  (bind @nothing ?last-when)
+  (repeat k-told-beats
     (bind @nothing ?next)
     (for-each ?act ?acts
       (if (and (beat-first ?act ?acts ?progressive)
@@ -208,11 +216,11 @@
                (cond (case (unsubstantial ?next) @true) (else (began-before ?act ?next))))
           (then (bind ?act ?next))))
     (if (unsubstantial ?next) (then (break)))
-    (bind (recalled-clock /start ?next) ?clock)
-    (bind (recalled-clock /start /told ?next) ?told-clock)
-    (bind (and (not ?progressive) (not (unknown ?clock)) (neq ?told-clock ?last-clock)) ?timed)
-    (bind (flip ?timed (msg [] ?clock ?next) (msg [] ?next)) ?said)
-    (bind ?told-clock ?last-clock)
+    (bind (recalled-when /start ?next) ?when)
+    (bind (recalled-when /start /told ?next) ?told-when)
+    (bind (and (not ?progressive) (not (unknown ?when)) (neq ?told-when ?last-when)) ?timed)
+    (bind (flip ?timed (msg [] ?when ?next) (msg [] ?next)) ?said)
+    (bind ?told-when ?last-when)
     (bind (add-func-arg ?told (counted (hedged ?said ?next ?asker) ?next ?acts ?progressive)) ?told)
     (bind (add-func-arg ?only ?next) ?only)
     (bind (told-line ?next) ?line)
@@ -221,26 +229,37 @@
     (bind (flip (eq (start-time ?next) ?after) (+ ?ties 1) 1) ?ties)
     (bind (start-time ?next) ?after))
   (bind (flip (= ?theirs ?beats) ?only ?told) ?said)
-  (cond (case (= ?beats 0) @unknown)
+  (cond (case (= ?beats 0) @nothing)
         (case ?progressive (set-msg-rider ?said aspect progressive))
         (else ?said)))
 
-; The answer to a question of ?description, a <seen-at ?where ?when>: what he saw done there then,
-; told to ?asker as ?riders say.
-(define-func told-seen (?asker ?riders ?description)
-  (bind (nth 0 ?description) ?asked)
-  (bind (eval (place-of ?asked)) ?where)
-  (if (unsubstantial ?where)
-      (then @unknown)
-      (else (telling (what-was-seen ?where (eval (start-time ?asked))) ?riders ?asker))))
+; What he saw done at ?where during ?when by anyone but himself, the acts ?seen describes, told to ?asker
+; as what was going on, else that he was not there (or-absent).
+(define-func seen-teller (?asker ?seen ?where ?when)
+  (or-absent (acts-teller (acts-seen ?seen) [/aspect progressive] ?asker) ?where ?when))
 
-; The answer to a question of ?description, a <doing ?who ?when>: what ?who was doing or did then,
-; told to ?asker as ?riders say.
-(define-func told-doing (?asker ?riders ?description)
-  (bind (nth 0 ?description) ?asked)
-  (bind (eval ?asked.subject) ?who)
-  (bind (eval (start-time ?asked)) ?when)
-  (or-idle (telling (doing-during ?who ?when) ?riders ?asker) ?who ?when))
+; "What did you see there then?"
+(define-func what-seen (?asker ?where ?when)
+  (seen-teller ?asker <seen-at ?where ?when> ?where ?when))
+
+; The telling ?told of what he saw at ?where during ?when, else the three honest answers of a man who
+; saw nothing: he was there and saw nothing (@nothing), he was somewhere else then ("I wasn't there"),
+; or he holds nothing of where he was (@unknown).
+(define-func or-absent (?told ?where ?when)
+  (cond (case (substantial ?told) ?told)
+        (case (substantial (any <at @self ?where ?when>)) @nothing)
+        (case (substantial (any <whereabouts @self ?when>)) (formulaic [] response wasnt-there))
+        (else @unknown)))
+
+; What ?who was doing or did during ?when, his acts ?doing describes at the top of their chains, told
+; to ?asker as ?riders say.
+(define-func doing-teller (?asker ?riders ?who ?when ?doing)
+  (or-idle (acts-teller (top-acts ?doing) ?riders ?asker) ?who ?when))
+
+; "What was he doing then?", told as what was going on ([/aspect progressive]), or "what did he do
+; then?", told as what happened ([]).
+(define-func what-done (?asker ?who ?when ?riders)
+  (doing-teller ?asker ?riders ?who ?when <doing ?who ?when>))
 
 ; The telling ?told of what ?who was doing during ?when, else, when he holds no act of ?who then but
 ; was where he saw him, that ?who did not seem to be doing much (ruling 4); else what ?who is wont
@@ -250,30 +269,36 @@
         (case (substantial (any <doing ?who ?when>)) (formulaic [] response idle ?who))
         (else (or-habit ?who ?when))))
 
-; The answer to a question of ?description, a <whereabouts ?who ?when>: where he was then, the space
-; of the latest begun, else what ?who is wont to do then (or-habit).
-(define-func told-whereabouts (?asker ?riders ?description)
-  (bind (nth 0 ?description) ?asked)
-  (bind (eval ?asked.subject) ?who)
-  (bind (eval (start-time ?asked)) ?when)
-  (bind (any <whereabouts ?who ?when [/order latest]>) ?where)
-  (if (substantial ?where)
-      (then ?where)
-      (else (or-habit ?who ?when))))
+; Where ?who was during ?when, the place ?whereabouts describes, else what ?who is wont to do then
+; (or-habit).
+(define-func place-teller (?who ?when ?whereabouts)
+  (bind (highest /start ?whereabouts) ?where)
+  (cond (case (unsubstantial ?where) (or-habit ?who ?when))
+        (else ?where)))
 
-; The answer to a question of ?description, a <put-on ?who ?article>: when he put it on, as
-; reckoned-time says it.
-(define-func told-put-on (?asker ?riders ?description)
-  (bind (nth 0 ?description) ?asked)
-  (reckoned-time (any <put-on (eval ?asked.subject) (eval ?asked.target)>)))
+; "Where was he then?" - the place of the latest episode of his begun then.
+(define-func where-was (?who ?when)
+  (place-teller ?who ?when <whereabouts ?who ?when>))
+
+; The part of the day ?band of the day the event ?event describes began, past midnight for the night.
+(define-func band-of (?event ?band)
+  (band-interval (start-time (any ?event)) ?band))
+
+; "Where were you the night he died?"
+(define-func where-was-band-of (?who ?event ?band)
+  (where-was ?who (band-of ?event ?band)))
+
+; "When did it begin?" - the episode ?episode describes, reckoned from memory.
+(define-func when-began (?episode)
+  (reckoned-time (any ?episode)))
 
 ; HABIT (W1 C3) - when nothing he holds of that time answers: the places ?who frequents in the
 ; parts of the day ?when reaches into, the habit tally's {?who frequent <building> <part of the
-; day>}, at most (k-told-habits). He does not know - or, placing himself somewhere else then, he
+; day>}, at most k-told-habits. He does not know - or, placing himself somewhere else then, he
 ; was not there - but she is in the Red Lion most evenings. @unknown when no habit answers either.
 (define-func or-habit (?who ?when)
   (bind (every {?who /pres frequent ? ?} (where (part-during @o.auxiliary ?when))) ?habits)
-  (bind (any <whereabouts @self ?when [/order latest]>) ?mine)
+  (bind (highest /start <whereabouts @self ?when>) ?mine)
   (bind (substantial ?mine) ?elsewhere)
   (for-each ?habit ?habits
     (if (and ?elsewhere (spatial ?mine building ?habit.target))
@@ -282,7 +307,7 @@
   (bind (formulaic /reply [] response habit ?opener) ?said)
   (bind 0 ?told)
   (for-each ?habit ?habits
-    (if (< ?told (k-told-habits))
+    (if (< ?told k-told-habits)
         (then (bind (add-func-arg ?said ?habit) ?said)
               (bind (+ ?told 1) ?told))))
   (flip (= ?told 0) @unknown ?said))
@@ -291,7 +316,7 @@
 ; who told him the first of its beats he was told - "You did, just now", "Silas Brennan told me" - or
 ; that nobody did, he saw it himself. @unknown when his last line to ?asker told nothing he saw or
 ; heard.
-(define-func told-source (?asker ?asked)
+(define-func source-teller (?asker ?asked)
   (bind (shared-talk ?asker) ?talk)
   (bind @nothing ?last)
   (if (substantial ?talk)
@@ -304,11 +329,11 @@
   (if (is-belief ?last)
       (then
         (for-each ?beat (msg-sentences /whole ?last.target)
-          (bind (beat-teller ?beat) ?told)
+          (bind (beat-source-line ?beat) ?told)
           (if (is-belief ?told)
               (then (bind ?told ?source) (break))))))
   (if (and (is-belief ?last) (matches ?last.target (formulaic ? response only-told ?..)))
-      (then (bind (told-line (nth (k-formulaic-payload-field) ?last.target)) ?source)))
+      (then (bind (told-line (nth k-formulaic-payload-field ?last.target)) ?source)))
   (cond (case (and (is-belief ?source) (eq ?source.subject ?asker)) (told-by-you ?source ?talk ?asked))
         (case (is-belief ?source) (formulaic [] response told-by ?asked ?source.subject))
         (case (is-belief ?last) (formulaic [] response saw-it ?asked))
@@ -322,7 +347,7 @@
         (formulaic [] response told-by-you ?asked)))
 
 ; The line that told @self the beat ?beat, or @nothing when he saw it: its [/told <line> ..] rider.
-(define-func beat-teller (?beat)
+(define-func beat-source-line (?beat)
   (bind (msg-rider ?beat told) ?told)
   (flip (is-list ?told) (head ?told) ?told))
 
@@ -333,3 +358,18 @@
     (if (matches ?sentence (msg ?..))
         (then (bind @true ?telling) (break))))
   ?telling)
+
+(define-const k-formulaic-payload-field 4)
+
+; The most beats a witness's telling holds: the runs of acts he names in one line.
+(define-const k-told-beats 4)
+
+; The most habits a witness gives in one line when nothing he saw answers.
+(define-const k-told-habits 2)
+
+; How long after an act a witness looks for what he did next: what he did after it is begun within it.
+(define-const k-next-act-seconds 43200.0)
+
+; How many acts of one run a witness tells as what kept going on, not what was going on: two
+; glasses are "she was drinking claret", three "she kept drinking claret".
+(define-const k-kept-times 3)

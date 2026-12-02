@@ -5,8 +5,6 @@
 ; Deleted with actions/STOCK-LARDER.mc when shopping works.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
-(include "../../macros/collection-macros.mc")
 
 (task {@self stock-larder ?kitchen}:?stock-larder
   (belief-timeout 1 h)

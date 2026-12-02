@@ -7,7 +7,6 @@
 ; set is the env-truth hold view, which includes what he has stowed.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/collection-macros.mc")
 
 (action {@self BRING ?ware ?spot}:?BRING
   (motor body-motor)

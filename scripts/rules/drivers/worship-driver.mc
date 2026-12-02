@@ -13,7 +13,6 @@
 ; disreputable man's 15-day itch; the sources sum on the one proposal.
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/intensity-macros.mc")
 
 (driver want-worship-driver
   (cooldown 3 d try-until-succ)
@@ -30,3 +29,15 @@
     (when (service-due ?church))
     (declare-utility obligation)
     (effects (maintain-proposal {@self attend-church-service}))))
+
+; (service-due ?church): the hours before a service begins a man sets out for church.
+(define-const k-service-lead-hours 1.0)
+
+; service-due - a service of ?church is on, or about to begin, as @self knows its hours.
+(define-func service-due (?church)
+  (bind @false ?sd-due)
+  (for-each ?sd (every {?church service-hours ?})
+    (bind ?sd.target ?sd-hours)
+    (if (due ?sd-hours k-service-lead-hours 0)
+        (then (bind @true ?sd-due))))
+  ?sd-due)

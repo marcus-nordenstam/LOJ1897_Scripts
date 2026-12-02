@@ -26,3 +26,6 @@
   (role ?p {?p fiancee @self}
            {@self spouse ?p}
     (effects (end-belief {?p fiancee @self}))))
+
+(define-func held-before-today (?held-on)
+  (date-before-today (date (held-on-start ?held-on))))

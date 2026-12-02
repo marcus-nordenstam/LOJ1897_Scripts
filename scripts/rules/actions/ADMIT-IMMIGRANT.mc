@@ -16,11 +16,10 @@
 ; when nobody lives there (join-home-household).
 ; ----------------------------------------------------------------------------
 
-(include "../../macros/tunables.mc")
 
 (action {@self ADMIT-IMMIGRANT ?office}:?ADMIT-IMMIGRANT
   (motor body-motor)
-  (duration (seconds (admission_minutes) min))
+  (duration (seconds k-admission-minutes min))
   (effects
     (env-entities [k rowhouse]): ?homes
     (count ?homes): ?n
@@ -37,3 +36,6 @@
     (join-home-household ?known-home lodger)
     (exit-mind)
     (set-outcome ?ADMIT-IMMIGRANT /succ)))
+
+; The minutes the clerical admission of an immigrant takes.
+(define-const k-admission-minutes 30)
