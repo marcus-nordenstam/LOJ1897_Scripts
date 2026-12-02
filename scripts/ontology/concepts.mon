@@ -1081,9 +1081,9 @@
         (.. friend)
         (close-ties
           (.. parent mother father child son daughter sibling brother sister half-sibling
-                    stepparent stepmother stepfather stepchild step-sibling spouse husband wife fiancee close-to)
+                    stepparent stepmother stepfather stepchild step-sibling fiancee close-to)
           (intimate-ties
-            (.. lover)))))
+            (.. spouse husband wife lover)))))
     (.. grandmother grandfather grandparent grandchild pibling aunt uncle nibling niece nephew cousin
               mother-in-law father-in-law parent-in-law sister-in-law brother-in-law sibling-in-law daughter-in-law son-in-law
               child-in-law)
