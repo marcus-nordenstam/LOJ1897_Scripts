@@ -146,7 +146,7 @@
 ; which is how a reader of the articles knows it when he sees it.
 (define-func file-articles (?art ?fa-kind ?fa-name ?fa-wp ?fa-book)
   (do
-    (set-attr ?fa-book name ?fa-name)
+    (set-attr ?fa-book title ?fa-name)
     (attr ?fa-wp address): ?fa-addr
     (kind ?fa-book): ?fa-book-kind
     (set-writing ?art (table-msg [] articles_doc_table [[org-kind ?fa-kind] [org-name ?fa-name]
