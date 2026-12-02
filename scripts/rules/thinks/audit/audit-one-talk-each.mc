@@ -1,15 +1,33 @@
-; talk-invariant I4 - nobody is on more than one talk's board, hailed or in. Each board past the first
-; is counted once.
+; talk-invariant I4 - nobody is on more than one talk's board, hailed or in: judged as his part or his
+; hail begins, and every minute while it holds.
+
+(define-func on-two-boards ()
+  (> (count (bb-public-every ? bbk-roster @self)) 1))
+
+(define-func report-two-boards ()
+  (bind (what-talk @self) ?first)
+  (for-each ?talk (bb-public-every ? bbk-roster @self)
+    (if (neq ?talk ?first)
+        (then
+          (bind (standing-in ?talk @self) ?standing)
+          (bind (standing-in ?first @self) ?first-standing)
+          (debug-print "talk-invariant I4 ONE-TALK-EACH: @self is on the boards of ?talk, ?standing, and of ?first, ?first-standing")))))
 
 (audit audit-one-talk-each
-  (role ?talk (bb-public-every ?talk bbk-roster @self)
-    (when (and (> (count (bb-public-every ? bbk-roster @self)) 1) (neq ?talk (what-talk @self))))
-    (effects
-      (bind (what-talk @self) ?first)
-      (bind (standing-in ?talk @self) ?standing)
-      (bind (standing-in ?first @self) ?first-standing)
-      (debug-print "talk-invariant I4 ONE-TALK-EACH: @self is on the boards of ?talk, ?standing, and of ?first, ?first-standing")
-      (expect @false "talk-invariant I4 ONE-TALK-EACH: a man is on two talks' boards"))))
+  (on-begin {? participant @self}:?part)
+  (every-seconds 60)
+  (when (on-two-boards))
+  (effects
+    (report-two-boards)
+    (expect @false "talk-invariant I4 ONE-TALK-EACH: a man is on two talks' boards")))
+
+(audit audit-one-talk-each-hailing
+  (on-begin {@self hail ?partner}:?hail)
+  (every-seconds 60)
+  (when (on-two-boards))
+  (effects
+    (report-two-boards)
+    (expect @false "talk-invariant I4 ONE-TALK-EACH: a man is on two talks' boards")))
 
 ; (standing-in ?talk ?participant) - ?participant's standing on ?talk's board: in, or @fail when he
 ; is not on it.

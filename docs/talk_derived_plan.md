@@ -428,12 +428,44 @@ on-begin with a period, 0.4 not folded - work of a rejected design never folds i
   - The tool fixes (REPL show [k], mxlog multi-word text) ride along as their own commit.
 - THE SCOREBOARD: one script in Merlin tests/ running every gate of section 10 against main and
   against the step before, printing one table of counts where perfect is every row at zero.
+- AS BUILT (12-02, uncommitted; Merlin worktree talk-derived from 7c10f5791, LOJ talk-derived rebased
+  onto 8b26070d):
+  - An (audit ..) is agenda k_audit: never on the think agenda. Its head's label is flagged on the
+    ontology; the born and ended commit sites note the event on the mind; t_rule_runtime::judge_audits
+    judges them serially after the dirt test, in mind-id order, as fire_reflex judges a reflex, under a
+    mint ban, with throwaway claim and board lanes. The judging context is observing: no func memo, no
+    reader filed, and a func that writes the mind or the world or rolls is an error. A held event or
+    due leaves the lists when its belief is deallocated. A belief born or ended while the audits are
+    judged is an error (the tripwire). (cooldown ..), rungs and a second role are load errors on an
+    audit; mlint exempts audits from the think-scheduling checks, as it does reflexes.
+  - Inert, measured: the January week on the same corpus, judged against an exe that never judges -
+    rule firing, acts, detectors, role caches and signatures all unchanged; only the audits' own rows
+    and their funcs' work counters move [verified]. The first attempt moved 47 rule counters: (visible)
+    is a look that teaches the mind where a man is, so an audit calling it made him look. An observing
+    (visible) now answers from the same visibility test and learns nothing.
+  - Every audit on main respelt (12 files); the new audits restated against the derived talk:
+    part-alone (was part-without-presence), taken-hail-standing (on the take-up's end, after the settle
+    grace), line-out-of-earshot, reply-twice, turn-down-wanted and rehail-turned-down, turn-held, and
+    no-part-beside-hail beside no-hail-within-talk (the widened I1). Dropped: the
+    out-of-shouting-distance audit - the derived talk has no such rule. unanswered-hail is judged from
+    the hailer's side now, a minute into his hail.
+  - Known limit: an audit with a period starts from its belief's birth, so a world restored from a .msb
+    runs none of them until the belief is born again.
+  - The scoreboard: Merlin tests/talk/run_scoreboard.ps1 + score.py; the suite runners gained -Apps (a
+    frozen exe folder), and the gauntlet runner -All and an output folder per gauntlet.
 
 STEP 1 - THE DERIVED TALK FINISHED (corpus only).
 - awkward-want-hail traced and fixed at its cause.
 - The hail's precondition that he believes the man he hails alive (T6).
 - (out-of-talk) achieves his goodbye (5.2): a man who would hail another leaves his talk by it (T3).
 - The couples who rejoin with rehail spacing removed traced.
+- A part outlives its talk (found by audit-part-alone, 12-02): Armand Fautrat, January 18, alone in
+  his talk from about 6:25 to past 8:01, seeing nobody, no hail standing; talk-over's sight rung is
+  activated and never fires, because its (poll ..) is re-tested only when he thinks, and nothing that
+  empties a talk around a man makes him think [verified the state in the REPL; the wake inferred]. 106
+  such hits in the January week.
+- Func on the rebased corpus: averse-answer, averse-hail-answered and disguise-mask-hood never fire,
+  awkward-duty-hail fails - the same on the main exe and with no audits, so the derived talk's [verified].
 First landing: the derived talk replaces the presence on main.
 
 STEP 2 - THE FOOTPRINT (section 2), an engine step in a Merlin worktree.

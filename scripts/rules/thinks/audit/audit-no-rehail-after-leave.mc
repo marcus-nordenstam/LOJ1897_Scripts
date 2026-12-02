@@ -15,11 +15,11 @@
 
 (audit audit-no-rehail-after-leave
   (lint-waive utility-analysis)
-  (belief {@self hail ?partner}:?hail
-    (bind (rehail-cost-at-start ?hail ?partner) ?cost)
-    (bind (bid ?hail) ?bid)
-    (bind (+ (utility-value ?bid) (act-cost ?hail)) ?value)
-    (when (and (> ?cost 0.0) (<= (utility-band ?bid) (utility-band want)) (>= ?cost ?value)))
-    (effects
-      (debug-print "talk-invariant I10 NO-REHAIL-AFTER-LEAVE: @self hailed ?partner at want band or below within the hour after his leaving, while the awkwardness cost ?cost exceeded its value ?value")
-      (expect @false "talk-invariant I10 NO-REHAIL-AFTER-LEAVE: a man hailed one who had just left him"))))
+  (on-begin {@self hail ?partner}:?hail)
+  (bind (rehail-cost-at-start ?hail ?partner) ?cost)
+  (bind (bid ?hail) ?bid)
+  (bind (+ (utility-value ?bid) (act-cost ?hail)) ?value)
+  (when (and (> ?cost 0.0) (<= (utility-band ?bid) (utility-band want)) (>= ?cost ?value)))
+  (effects
+    (debug-print "talk-invariant I10 NO-REHAIL-AFTER-LEAVE: @self hailed ?partner at want band or below within the hour after his leaving, while the awkwardness cost ?cost exceeded its value ?value")
+    (expect @false "talk-invariant I10 NO-REHAIL-AFTER-LEAVE: a man hailed one who had just left him")))

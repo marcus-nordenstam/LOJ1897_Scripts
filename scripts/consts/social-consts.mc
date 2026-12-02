@@ -13,7 +13,6 @@
 ; How long a hail waits for its answer before it is given up (hail-task's opening).
 (define-const k-hail-answer-minutes 2)
 
-
 ; The age from which a man talks with anyone, and the age from which a child talks with other
 ; children (may-talk-with, funcs/acquaintance.mc).
 (define-const k-talk-age 12)
@@ -22,4 +21,8 @@
 ; How long a man talked out keeps from his goodbye after a man whose hail obliges him last spoke in
 ; the talk, or joined it (drivers/take-leave-driver.mc).
 (define-const k-obliger-wait-minutes 5.0)
+
+; The seconds two minds in lock-step take to bring the records of a talk in step: what an audit of a
+; talk waits before it judges one (thinks/audit/).
+(define-const k-talk-settle-grace-s 5)
 

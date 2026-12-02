@@ -20,9 +20,9 @@
      (begun-lately (every {@self turn-down ?partner ? /ever}))))
 
 (audit audit-no-ping-pong
-  (belief {@self hail ?partner}:?hail
-    (when (>= (hails-with-lately ?partner) k-ping-pong-count))
-    (effects
-      (bind (hails-with-lately ?partner) ?hails)
-      (debug-print "talk-invariant I7 NO-PING-PONG: @self hails ?partner, ?hails hails between them within the hour")
-      (expect @false "talk-invariant I7 NO-PING-PONG: a pair hailed each other four times within an hour"))))
+  (on-begin {@self hail ?partner}:?hail)
+  (when (>= (hails-with-lately ?partner) k-ping-pong-count))
+  (effects
+    (bind (hails-with-lately ?partner) ?hails)
+    (debug-print "talk-invariant I7 NO-PING-PONG: @self hails ?partner, ?hails hails between them within the hour")
+    (expect @false "talk-invariant I7 NO-PING-PONG: a pair hailed each other four times within an hour")))

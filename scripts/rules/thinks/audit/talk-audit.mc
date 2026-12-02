@@ -7,38 +7,39 @@
 ; ----------------------------------------------------------------------------
 
 (audit audit-two-get-acquainted
-  (belief {@self get-acquainted ?}
-    (when (>= (count (every {@self get-acquainted ? /pres})) 2))
-    (effects (expect @false "talk: getting acquainted with two at once"))))
+  (on-begin {@self get-acquainted ?}:?get-acquainted)
+  (when (>= (count (every {@self get-acquainted ? /pres})) 2))
+  (effects (expect @false "talk: getting acquainted with two at once")))
 
 (audit audit-two-flirts
-  (belief {@self flirt ? ?}
-    (when (>= (count (every {@self flirt ? ? /pres})) 2))
-    (effects (expect @false "talk: flirting with two at once"))))
+  (on-begin {@self flirt ? ?}:?flirt)
+  (when (>= (count (every {@self flirt ? ? /pres})) 2))
+  (effects (expect @false "talk: flirting with two at once")))
 
 (audit audit-two-catch-ups
-  (belief {@self catch-up ?}
-    (when (>= (count (every {@self catch-up ? /pres})) 2))
-    (effects (expect @false "talk: catching up with two at once"))))
+  (on-begin {@self catch-up ?}:?catch-up)
+  (when (>= (count (every {@self catch-up ? /pres})) 2))
+  (effects (expect @false "talk: catching up with two at once")))
 
 (audit audit-two-gossip-tellings
-  (belief {@self tell-gossip ?}
-    (when (>= (count (every {@self tell-gossip ? /pres})) 2))
-    (effects (expect @false "talk: telling gossip to two at once"))))
+  (on-begin {@self tell-gossip ?}:?tell-gossip)
+  (when (>= (count (every {@self tell-gossip ? /pres})) 2))
+  (effects (expect @false "talk: telling gossip to two at once")))
 
 (audit audit-two-find-outs
-  (belief {@self find-out ?}
-    (when (>= (count (every {@self find-out ? /pres})) 2))
-    (effects (expect @false "talk: finding out two things at once"))))
+  (on-begin {@self find-out ?}:?find-out)
+  (when (>= (count (every {@self find-out ? /pres})) 2))
+  (effects (expect @false "talk: finding out two things at once")))
 
 (audit audit-two-inquiries
-  (belief {@self inquire ? ?}
-    (when (>= (count (every {@self inquire ? ? /pres})) 2))
-    (effects (expect @false "talk: inquiring of two at once"))))
+  (on-begin {@self inquire ? ?}:?inquire)
+  (when (>= (count (every {@self inquire ? ? /pres})) 2))
+  (effects (expect @false "talk: inquiring of two at once")))
 
 (audit audit-talks-with-one-man-an-hour
-  (role ?other [k human] {? participant ?other}
-    (when (> (talks-with-lately ?other) k-talks-with-one-man-an-hour))
+  (on-begin {?talk participant @self}:?part)
+  (role ?other {?talk participant ?other}
+    (when (and (neq ?other @self) (> (talks-with-lately ?other) k-talks-with-one-man-an-hour)))
     (effects
       (debug-print "talk-limit: @self began (talks-with-lately ?other) talks with ?other within the hour")
       (expect @false "talk: more talks begun with one man within an hour than k-talks-with-one-man-an-hour"))))
@@ -47,35 +48,33 @@
 ; tidings he has told a man are never told that man again.
 (audit audit-tidings-retold
   (lint-waive say-search)
-  (belief {@self SAY (msg /tidings ? ?..):?msg ?audience}:?SAY
-    (when (substantial (any {@self SAY ?msg ?audience /succ /past})))
-    (effects
-      (debug-print "tidings-retold: @self tells ?audience again ?msg")
-      (expect @false "talk: tidings told again to one already told them"))))
+  (on-begin {@self SAY (msg /tidings ? ?..):?msg ?audience}:?SAY)
+  (when (substantial (any {@self SAY ?msg ?audience /succ /past})))
+  (effects
+    (debug-print "tidings-retold: @self tells ?audience again ?msg")
+    (expect @false "talk: tidings told again to one already told them")))
 
-; A hail is always answered, taken up or turned down (drivers/answer-hail-driver.mc): one he could
-; answer that has stood half the time a hail waits for its answer, with neither begun, is a hail
-; ignored, and would lapse while he was free to answer it.
+; A hail is always answered, taken up or turned down (drivers/answer-hail-driver.mc): judged from the
+; hailer's side, a hail still standing unanswered half the time a hail waits for its answer, while the
+; man hailed could answer it - within shouting distance, in the room, not hailing him back - is a
+; hail ignored, and would lapse while he was free to answer it.
+(define-const k-hail-ignored-s 60)
+
 (audit audit-unanswered-hail
-  (role ?talk (bb-public-every ?talk bbk-hail @self)
-    (role ?speaker (bb-public-read-rec ?talk bbk-hail @self hailer)
-      (when (and (hailed-in ?talk)
-                 (may-answer ?speaker)
-                 (not (taking-up ?speaker))
-                 (not (turning-down ?speaker))
-                 (> (elapsed /minutes /float (bb-public-read-rec ?talk bbk-hail @self line))
-                    (/ /float k-hail-answer-minutes 2))))
-      (effects
-        (bind (proposed {@self take-up ?speaker}) ?take-up-proposed)
-        (bind (outbids {@self take-up ?speaker}) ?outbid-by)
-        (bind (proposed {@self turn-down ? ?}) ?turn-down-proposed)
-        (debug-print "unanswered-hail: @self has not answered ?speaker's hail - take-up proposed ?take-up-proposed, outbid by ?outbid-by, a turn-down proposed ?turn-down-proposed")
-        (expect @false "talk: a hail he could answer stands unanswered")))))
+  (on-begin {@self hail ?partner}:?hail)
+  (after-seconds k-hail-ignored-s)
+  (when (and (eq (hail-state @self ?partner) hailed)
+             (not (hailed-by ?partner))
+             (in-shouting-distance ?partner)
+             (room-with ?partner)))
+  (effects
+    (debug-print "unanswered-hail: ?partner has not answered @self's hail")
+    (expect @false "talk: a hail he could answer stands unanswered")))
 
 (audit audit-two-smalltalks
-  (belief {@self smalltalk ? ?}
-    (when (>= (count (every {@self smalltalk ? ? /pres})) 2))
-    (effects (expect @false "talk: making smalltalk with two at once"))))
+  (on-begin {@self smalltalk ? ?}:?smalltalk)
+  (when (>= (count (every {@self smalltalk ? ? /pres})) 2))
+  (effects (expect @false "talk: making smalltalk with two at once")))
 
 ; The most talks a man begins with one other within an hour before it is a thrash.
 (define-const k-talks-with-one-man-an-hour 2)

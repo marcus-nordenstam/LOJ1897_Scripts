@@ -3,11 +3,11 @@
 ; turn-down's refusal - are how a talk starts.
 
 (audit audit-no-say-outside-talk
-  (belief {@self SAY ?msg ?audience}:?SAY
-    (when (and (substantial ?audience)
-               (not (participant-with ?audience))
-               (not (hail-own-line ?SAY))
-               (not (left-talk-since ?SAY ?audience))))
-    (effects
-      (debug-print "talk-invariant I2 NO-SAY-OUTSIDE-TALK: @self said ?msg to ?audience, not a participant of a talk with it")
-      (expect @false "talk-invariant I2 NO-SAY-OUTSIDE-TALK: a man said a line to a man or a talk he is not a participant of"))))
+  (on-begin {@self SAY ?msg ?audience}:?SAY)
+  (when (and (substantial ?audience)
+             (not (participant-with ?audience))
+             (not (hail-own-line ?SAY))
+             (not (left-talk-since ?SAY ?audience))))
+  (effects
+    (debug-print "talk-invariant I2 NO-SAY-OUTSIDE-TALK: @self said ?msg to ?audience, not a participant of a talk with it")
+    (expect @false "talk-invariant I2 NO-SAY-OUTSIDE-TALK: a man said a line to a man or a talk he is not a participant of")))

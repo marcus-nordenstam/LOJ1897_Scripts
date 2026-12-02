@@ -9,22 +9,22 @@
   (or (is-spot ?place) (is-object ?place)))
 
 (audit audit-talk-from-afar
-  (lod presented)
-  (belief {@self SAY ? ?audience}:?SAY -{@self WALK ?}
-    (bind (what-talk @self) ?talk)
-    (bind (any {?talk participant @self}) ?part)
-    (when (and (= (elapsed /seconds ?SAY) 0)
-               (is-object ?audience)
-               (is-a ?audience [k human])
-               (in-same-talk @self ?audience)
-               (unsubstantial (caused-by ?part {@self take-up ? /ever}))
-               (> (elapsed /seconds ?part) k-talk-spot-grace-s)
-               (> (distance @self ?audience) k-talk-spot-far-m)
-               (place-to-take ?talk)))
-    (effects
-      (bind (distance @self ?audience) ?metres)
-      (debug-print "talk spot: @self spoke to ?audience from ?metres m in ?talk")
-      (expect @false "talk spot: a man spoke from beyond 3 m once he could have taken his place"))))
+  (on-begin {@self SAY ? ?audience}:?SAY)
+  (bind (what-talk @self) ?talk)
+  (bind (any {?talk participant @self}) ?part)
+  (when (and (presented-lod)
+             (none {@self WALK ?})
+             (is-object ?audience)
+             (is-a ?audience [k human])
+             (in-same-talk @self ?audience)
+             (unsubstantial (caused-by ?part {@self take-up ? /ever}))
+             (> (elapsed /seconds ?part) k-talk-spot-grace-s)
+             (> (distance @self ?audience) k-talk-spot-far-m)
+             (place-to-take ?talk)))
+  (effects
+    (bind (distance @self ?audience) ?metres)
+    (debug-print "talk spot: @self spoke to ?audience from ?metres m in ?talk")
+    (expect @false "talk spot: a man spoke from beyond 3 m once he could have taken his place")))
 
 ; How long a man who places himself in a talk may talk from where he joined it before he stands in his
 ; spot, and how many walks one placing in a talk takes at most (thinks/audit/audit-talk-*.mc).
