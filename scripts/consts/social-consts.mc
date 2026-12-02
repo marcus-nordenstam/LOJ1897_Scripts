@@ -18,3 +18,8 @@
 ; children (may-talk-with, funcs/acquaintance.mc).
 (define-const k-talk-age 12)
 (define-const k-child-talk-age 6)
+
+; How long a man talked out keeps from his goodbye after a man whose hail obliges him last spoke in
+; the talk, or joined it (drivers/take-leave-driver.mc).
+(define-const k-obliger-wait-minutes 5.0)
+

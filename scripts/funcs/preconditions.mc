@@ -50,7 +50,7 @@
   (achieve (maintain-proposal {@self find-building ?kind (current-exterior @self)})))
 
 ; He holds no part in a talk. Nothing achieves it: a man in a talk does not leave it to do the act, he
-; waits until his part has ended, by its closing (tasks/maintain-talk-presence-task.mc).
+; waits until his part has ended (thinks/talk-over-think.mc).
 (precondition out-of-talk ()
   (condition (poll (unsubstantial (what-talk @self)))))
 

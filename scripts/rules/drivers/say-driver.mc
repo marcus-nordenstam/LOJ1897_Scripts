@@ -17,7 +17,7 @@
 ;     line: turned down, he waits for the man to hail him back while the turn-down holds him off
 ;     (turned-down-by) and, the hail back taken up, for the man to join him;
 ;   whoever it is said to would hear it (msg-in-earshot): out of earshot the line waits, and within a
-;     talk his presence brings him back by its venue (tasks/maintain-talk-presence-task.mc);
+;     talk his body keeps with the man he says it to while he has a reason to stay (tasks/take-talk-spot-task.mc);
 ;   one verbal act at a time: while a hail of his runs he says only its own lines (one-verbal-act);
 ;   presented, he holds the turn that talk gives: he asks for it and waits until it is handed to
 ;     him, a reply first of those waiting (line-rank).

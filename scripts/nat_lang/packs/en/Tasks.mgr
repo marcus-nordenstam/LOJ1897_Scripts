@@ -35,7 +35,7 @@
 "making inquiries"                      inquire                     .
 "making introductions"                  introduce                   .
 "seeing to some business"               kill                        .
-"talking with someone"                  maintain-talk-presence    .
+"talking with someone"                  take-talk-spot            .
 "seeing to the dead"                    convey-corpse               .
 "on the way"                            cross                       .
 "seeing to some business"               denounce                    .
@@ -158,7 +158,7 @@
 "made inquiries"                  inquire .
 "made introductions"              introduce .
 "saw to some business"            kill .
-"talked with someone"             maintain-talk-presence .
+"talked with someone"             take-talk-spot .
 "saw to the dead"                 convey-corpse .
 "went on"                         cross .
 "saw to some business"            denounce .
@@ -268,7 +268,7 @@
 "make inquiries"                        inquire                     .
 "make introductions"                    introduce                   .
 "see to some business"                  kill                        .
-"speak with someone"                    maintain-talk-presence    .
+"speak with someone"                    take-talk-spot            .
 "see to the dead"                       convey-corpse               .
 "be off"                                cross                       .
 "see to some business"                  denounce                    .

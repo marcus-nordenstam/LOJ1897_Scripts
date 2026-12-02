@@ -4,10 +4,9 @@
 ;
 ; Speech has one rule that proposes SAY: the driver of an intent to say (drivers/say-driver.mc)
 ; says one thing where its audience can hear it. A man is in a talk while he holds
-; {<talk> participant @self}: a hail taken up or a take-up begins it, and leaving ends it
-; (drivers/stay-in-talk-driver.mc).
-; Everything he says in it, and every way he leaves it, keys off that part;
-; maintain-talk-presence only keeps his body with the others.
+; {<talk> participant @self}: a hail taken up or a take-up begins it, and it ends when he is
+; alone in it, sees nobody else in it, or has taken his leave (thinks/talk-over-think.mc). Nothing
+; he does keeps it: take-talk-spot only keeps his body with the others.
 ;
 ; A TALK is ONE object, shared (share-object): the opener invents it, and every participant
 ; holds his own copy of it, linked to the one the world keeps. Its public board is what keeps the

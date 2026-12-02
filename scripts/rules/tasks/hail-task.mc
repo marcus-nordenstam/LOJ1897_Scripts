@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; hail ?partner - @self hails ?partner into a talk, never from inside a talk of his own (out-of-talk: the
-; hail waits until his part has ended, by its closing), from where ?partner would hear him (the say driver,
+; hail waits until his part has ended), from where ?partner would hear him (the say driver,
 ; its only proposer, walks him up to him first, drivers/say-driver.mc). It is
 ; the same hail at both levels of detail (funcs/talk.mc). It is made IN a talk, the one its opening
 ; goes into (what-talk-has-line): ?partner's when he is in one, where @self waits for its turn like anyone;
@@ -26,8 +26,9 @@
 ; It fails when ?partner turns it down, when he can no longer answer it before it is taken up (asleep,
 ; or no seat left for the one who would join the other - a talk grown crowded meanwhile does not end it), or when
 ; no answer comes within the opening's give-up budget, from the instant he set out to hail - a hail
-; always gets an answer, unless ?partner is in a crisis nothing pauses. Over without being taken up,
-; it lets go of a new talk it made that nobody is on (let-go-talk).
+; always gets an answer, unless ?partner is in a crisis nothing pauses. Turned down or never answered,
+; @self remembers it as a turn-down and waits for ?partner to hail him back (note-turned-down). Over
+; without being taken up, it lets go of a new talk it made that nobody is on (let-go-talk).
 ; ----------------------------------------------------------------------------
 
 ; (hail-taken-up ?partner ?hail) - @self's hail of ?partner is taken up: he holds his part in the talk
@@ -54,7 +55,7 @@
   (cease
     (if (hail-accepted ?partner)
         (then (hail-taken-up ?partner ?hail)))
-    (if (hail-turned-down ?partner)
+    (if (or (hail-turned-down ?partner) (hail-unanswered ?partner))
         (then (note-turned-down ?partner)))
     (clear-hail ?partner)
     (clear-hail-in (bb-read ?hail talk))
@@ -109,6 +110,10 @@
 ; @self himself - and holds his part in the talk it is made in.
 (define-func hail-accepted (?partner)
   (and (hail-taken @self ?partner) (in-talk ?partner (hail-talk @self ?partner))))
+
+; (hail-unanswered ?partner) - @self's hail of ?partner stands with no answer from him.
+(define-func hail-unanswered (?partner)
+  (eq (hail-state @self ?partner) hailed))
 
 ; (hail-stands-for ?partner) - @self's hail of ?partner may still be answered: taken up already, or
 ; still answerable. A talk of his that grows crowded while the hail stands does not end it.

@@ -1,17 +1,15 @@
 ; ----------------------------------------------------------------------------
 ; stay-in-talk (drivers) - @self is in a talk while he holds his part in it,
-; {?talk participant @self}: hail or take-up begins it and leaving ends it (clear-participant,
-; funcs/talk.mc). What he says in it keys off that part. While anyone else is in it his body
-; stays with them (tasks/maintain-talk-presence-task.mc) for every reason he has to, each its own
-; bid on it:
+; {?talk participant @self}: hail or take-up begins it, and it ends when he is alone in it, sees
+; nobody else in it, or has taken his leave (thinks/talk-over-think.mc). Nothing he does keeps it.
+; While anyone else is in it his body stays with them (tasks/take-talk-spot-task.mc) for every
+; reason he has to, each its own bid on it:
 ;   - stay-want    : the talk itself, a want, while something is left to say in it (talked-out) -
 ;                    a man who has had his fill of company finds it costs him (act-utility);
 ;   - stay-obliged : each participant whose hail obliges him (obligation-hail), at the utility of taking that
 ;                    participant's hail up (hail-utility) - the keenest of them counts.
-; With no reason left his presence is withdrawn, and outbid by something keener it gives way: its
-; closing says his goodbye, or what draws him away. Walked out of shouting distance he goes without a word
-; (thinks/talk-out-of-shouting-distance-think.mc); left alone he simply goes
-; (thinks/talk-alone-think.mc).
+; Outbid, his body goes; he leaves the talk only by walking out of sight of it or by his goodbye
+; (drivers/take-leave-driver.mc).
 ; ----------------------------------------------------------------------------
 
 (driver stay-want-driver
@@ -20,7 +18,7 @@
                (other-participant-in ?talk)
                (not (talked-out ?talk ?part))))
     (declare-utility want default)
-    (effects (maintain-proposal {@self maintain-talk-presence ?talk}))))
+    (effects (maintain-proposal {@self take-talk-spot ?talk}))))
 
 (driver stay-obliged-driver
   (role ?talk {?talk participant @self}
@@ -30,7 +28,7 @@
       (when (in-talk @self ?talk))
       (bind (hail-utility ?participant) ?utility)
       (declare-utility (utility-band ?utility) (utility-value ?utility))
-      (effects (maintain-proposal {@self maintain-talk-presence ?talk})))))
+      (effects (maintain-proposal {@self take-talk-spot ?talk})))))
 
 ; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's, or one
 ; from a man he answers to.
