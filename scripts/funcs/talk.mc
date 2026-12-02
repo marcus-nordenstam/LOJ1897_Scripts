@@ -711,18 +711,21 @@
 (define-func by-told-worth (?beliefs ?listener)
   (bind [] ?ranked)
   (for-each ?told ?beliefs
-    (bind [?told (told-worth [?told] ?listener)] ?entry)
-    (bind [] ?placed)
-    (bind @false ?inserted)
-    (for-each ?ranked-entry ?ranked
-      (if (and (not ?inserted) (> (nth 1 ?entry) (nth 1 ?ranked-entry)))
-          (then (bind (concat ?placed [?entry]) ?placed) (bind @true ?inserted)))
-      (bind (concat ?placed [?ranked-entry]) ?placed))
-    (if (not ?inserted) (then (bind (concat ?placed [?entry]) ?placed)))
-    (bind ?placed ?ranked))
+    (bind (concat ?ranked [[?told (told-worth [?told] ?listener)]]) ?ranked))
   (bind [] ?ordered)
-  (for-each ?ranked-entry ?ranked
-    (bind (concat ?ordered (head ?ranked-entry)) ?ordered))
+  (bind @nothing ?ceiling)
+  (for-each ?level ?ranked
+    (bind @nothing ?worth)
+    (for-each ?ranked-entry ?ranked
+      (bind (nth 1 ?ranked-entry) ?entry-worth)
+      (if (and (or (unsubstantial ?ceiling) (< ?entry-worth ?ceiling))
+               (or (unsubstantial ?worth) (> ?entry-worth ?worth)))
+          (then (bind ?entry-worth ?worth))))
+    (if (unsubstantial ?worth) (then (break)))
+    (for-each ?ranked-entry ?ranked
+      (if (eq (nth 1 ?ranked-entry) ?worth)
+          (then (bind (concat ?ordered (head ?ranked-entry)) ?ordered))))
+    (bind ?worth ?ceiling))
   ?ordered)
 
 ; (gossip-worthy-for ?heard ?audience) - @self may pass the gossip ?heard on to someone in ?audience (a
