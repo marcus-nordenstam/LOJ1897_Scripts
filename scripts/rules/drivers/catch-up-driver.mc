@@ -17,7 +17,7 @@
       (declare-utility want)
       (preemptive-or
         (try
-          (when (substantial (news-for ?friend)))
+          (when (not (empty (news-for ?friend))))
           (effects (maintain-proposal {@self catch-up ?friend} /quit-trying-on-fail
                                       [/cost (pursuit-cost ?friend)])))
         (try
