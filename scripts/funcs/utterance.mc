@@ -301,24 +301,15 @@
 (define-const k-elsewhen-days 1)
 
 ; (refusal-rapport ?audience) - the rapport refusing those ?audience reaches costs @self: the warmth
-; lost toward the closest of them, by how close he is (closeness-share), weighed by his compassion and
+; lost toward the closest of them, by how close he is (bond-share), weighed by his compassion and
 ; withdrawal.
 (define-func refusal-rapport (?audience)
   (any {@self compassion ?compassion=0.5})
   (any {@self withdrawal ?withdrawal=0.5})
   (bind 0.0 ?close)
   (for-each ?listener (hearers-of ?audience)
-    (bind (max ?close (closeness-share ?listener)) ?close))
+    (bind (max ?close (bond-share @self ?listener 0.0)) ?close))
   (* k-refusal-rapport ?close (/ (+ ?compassion ?withdrawal) 2.0)))
-
-; (closeness-share ?person) - how close @self is to ?person, from nothing (no bond) to 1 (intimate):
-; the closest tie group of the bonds he holds toward him.
-(define-func closeness-share (?person)
-  (cond (case (substantial (any {@self (labels-named-under [k intimate-ties]) ?person})) 1.0)
-        (case (substantial (any {@self (labels-named-under [k close-ties]) ?person})) 0.75)
-        (case (substantial (any {@self (labels-named-under [k friend-ties]) ?person})) 0.5)
-        (case (substantial (any {@self (labels-named-under [k acquaintance-ties]) ?person})) 0.25)
-        (else 0.0)))
 
 ; (refusal-suspects ?costly) - the suspicion of the act itself refusing to tell the beliefs ?costly
 ; raises: a share of the whole penalty of the crime one of them is kept for, the gravest; nothing when
