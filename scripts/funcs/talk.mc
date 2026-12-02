@@ -696,14 +696,28 @@
               (then (bind @true ?worthy) (break))))))
   ?worthy)
 
-; (news-for ?audience) - the first piece of @self's news someone in ?audience (a man, or a talk) has
-; not been told, or @nothing.
-(define-func news-for (?audience)
-  (bind @nothing ?pick)
+; (news-for ?listener) - every piece of @self's news worth telling ?listener (speech-worthy), the
+; piece telling earns most first (told-worth), a piece that earns nothing included: a costless line
+; is still said. Pieces that earn alike keep the order @self holds them in.
+(define-func news-for (?listener)
+  (bind [] ?ranked)
   (for-each ?news (every {@self news ?})
-    (if (worthy-for ?news.target ?audience)
-        (then (bind ?news.target ?pick) (break))))
-  ?pick)
+    (bind ?news.target ?told)
+    (if (speech-worthy ?told ?listener)
+        (then
+          (bind [?told (told-worth [?told] ?listener)] ?entry)
+          (bind [] ?placed)
+          (bind @false ?inserted)
+          (for-each ?ranked-entry ?ranked
+            (if (and (not ?inserted) (> (nth 1 ?entry) (nth 1 ?ranked-entry)))
+                (then (bind (concat ?placed [?entry]) ?placed) (bind @true ?inserted)))
+            (bind (concat ?placed [?ranked-entry]) ?placed))
+          (if (not ?inserted) (then (bind (concat ?placed [?entry]) ?placed)))
+          (bind ?placed ?ranked))))
+  (bind [] ?ordered)
+  (for-each ?ranked-entry ?ranked
+    (bind (concat ?ordered (head ?ranked-entry)) ?ordered))
+  ?ordered)
 
 ; (gossip-worthy-for ?heard ?audience) - @self may pass the gossip ?heard on to someone in ?audience (a
 ; man, or a talk) who has not been told it: it is about someone @self can name, and not about @self.
@@ -731,7 +745,7 @@
 (define-func caught-up (?friend)
   (bind (what-talk @self) ?talk)
   (and (substantial ?talk)
-       (unsubstantial (news-for ?friend))
+       (empty (news-for ?friend))
        (asked-and-answered ?friend ?talk)))
 
 ; (remarked-in ?talk) - @self has made his smalltalk remark in ?talk: one a talk.
@@ -993,7 +1007,7 @@
                        (substantial (any {@self inquire|respond ?participant ?}))
                        (substantial (any {@self catch-up|tell-gossip|get-acquainted ?participant}))
                        (wants-to-ask ?participant)
-                       (substantial (news-for ?participant))
+                       (not (empty (news-for ?participant)))
                        (substantial (gossip-for ?participant))))
               (then (bind @true ?more) (break))))))
   ?more)

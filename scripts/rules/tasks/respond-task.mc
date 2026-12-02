@@ -82,7 +82,7 @@
 (define-func tidings-reply (?speaker)
   (bind @nothing ?news)
   (if (substantial (any {@self (labels-named-under [k friend-ties]) ?speaker}))
-      (then (bind (news-for ?speaker) ?news)))
+      (then (bind (head (news-for ?speaker)) ?news)))
   (if (substantial ?news)
       (then (msg /utterable /tidings [] ?news))
       (else (formulaic [] response receipt))))

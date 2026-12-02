@@ -16,23 +16,20 @@
   (hosts reply enter-talk)
   (success-cond (caught-up ?friend))
   (stable-or
-    ; One activation per piece of news, so a piece told, or no longer true, is a withdrawn tell; the
-    ; piece that earns most told first (told-worth, funcs/secrets.mc).
     (try
       (lod presented)
-      (belief ?news {@self news ?told}:?news
-                  (speech-worthy ?told ?friend)
-                  (select (score (told-worth [?told] ?friend)) (policy argmax))
-        (effects
-          (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?told) ?friend}}))))
+      (when (not (empty (news-for ?friend))))
+      (bind (head (news-for ?friend)) ?told)
+      (effects
+        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?told) ?friend}})))
     (try
       (lod unpresented)
-      (belief-list ?news-items {@self news ?told}:?news
-                   (speech-worthy ?told ?friend)
-        (effects
-          (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?news-items.target) ?friend}}))))
+      (when (not (empty (news-for ?friend))))
+      (bind (news-for ?friend) ?news-items)
+      (effects
+        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?news-items) ?friend}})))
     (try
-      (when (and (unsubstantial (news-for ?friend))
+      (when (and (empty (news-for ?friend))
                  (not (asked-news ?friend (what-talk @self)))))
       (effects (maintain-intent {@self intent {@self SAY (qs /utterable [] (news-for @self)) ?friend}})))))
 
