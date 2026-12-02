@@ -1483,8 +1483,6 @@ $form(FORM)
 {$sub_np(NP) /riders $verb(VERB|disdain) disdain $value(NP)} .
 " $sub_np(NP) $verb(VERB|cherish) $value(NP) "
 {$sub_np(NP) /riders $verb(VERB|cherish) cherish $value(NP)} .
-" $sub_np(NP) $verb(VERB|love) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|love) love $value(NP)} .
 " $sub_np(NP) $verb(VERB|begrudge) $value(NP) "
 {$sub_np(NP) /riders $verb(VERB|begrudge) begrudge $value(NP)} .
 " $sub_np(NP) $verb(VERB|hate) $value(NP) "
