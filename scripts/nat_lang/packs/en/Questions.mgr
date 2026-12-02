@@ -10,13 +10,15 @@
 ; A question put inside a wrapper - "could you tell me what your name is", "do you know who
 ; this is", "tell me, what is your name" - is the bare question: the wrapper is a word class
 ; (#ask-wrapper, words.mwrd) and carries nothing into the MC. "do you know X" is answered as
-; X is: the answer, "I don't know", or a refusal.
+; X is: the answer, "I don't know", or a refusal. Said, a wrapper is the elaborated voice's.
 "#ask-wrapper $emb(EMBQ)"
 (qs [] $emb(EMBQ))
+:: elaborated
 .
 
 "#ask-wrapper ++, $qs_phrase(QSP) ++?"
 (qs [] $qs_phrase(QSP))
+:: elaborated
 .
 
 ; Phase 9.5 - PROBE_FOR_DETAIL. The player asks the NPC to elaborate on a
