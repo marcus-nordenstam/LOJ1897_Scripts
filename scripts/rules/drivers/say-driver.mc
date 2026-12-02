@@ -209,6 +209,6 @@
 
 (define-func bond-to (?person)
   (cond
-    (case (closeness ?person close-friend-closeness+) close)
+    (case (closeness ?person close-friend+) close)
     (case (closeness ?person friend-closeness+) friend)
     (else @nothing)))

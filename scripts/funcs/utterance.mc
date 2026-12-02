@@ -314,8 +314,8 @@
 ; (closeness-share ?person) - how close @self is to ?person, from nothing (no bond) to 1 (intimate):
 ; the deepest rung of the bond ladder he holds toward him.
 (define-func closeness-share (?person)
-  (cond (case (closeness ?person intimate-closeness+) 1.0)
-        (case (closeness ?person close-friend-closeness+) 0.75)
+  (cond (case (closeness ?person intimate+) 1.0)
+        (case (closeness ?person close-friend+) 0.75)
         (case (closeness ?person friend-closeness+) 0.5)
         (case (closeness ?person acquaintance-closeness+) 0.25)
         (else 0.0)))

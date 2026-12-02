@@ -182,8 +182,8 @@
 ; to 1 (intimate): the deepest rung of the bond ladder of the bonds he holds ?holder to hold toward
 ; him, a kin bond of no rung as the first.
 (define-func bond-share (?holder ?person)
-  (cond (case (substantial (any {?holder (closeness-labels intimate-closeness) ?person})) 1.0)
-        (case (substantial (any {?holder (closeness-labels close-friend-closeness) ?person})) 0.75)
+  (cond (case (substantial (any {?holder (closeness-labels intimate) ?person})) 1.0)
+        (case (substantial (any {?holder (closeness-labels close-friend) ?person})) 0.75)
         (case (substantial (any {?holder (closeness-labels friend-closeness) ?person})) 0.5)
         (case (substantial (any {?holder (closeness-labels acquaintance-closeness) ?person})) 0.25)
         (case (substantial (any {?holder (labels-under [k kinship-group]) ?person})) 0.25)

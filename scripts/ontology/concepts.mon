@@ -11,12 +11,6 @@
   (phrase
     (.. yes no))
 
-  ; The bond ladder: how close two people are, shallowest first, no bond at all the first rung. Each
-  ; bond label names the rung holding it makes the pair with (closeness ..) (states.mon), the deepest
-  ; bond held deciding.
-  (closeness
-    (.. stranger-closeness acquaintance-closeness friend-closeness close-friend-closeness intimate-closeness))
-
   ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label does"): a
   ; label, or the kind of its value, falls under each it does with (under ..), and a label with none is a
   ; public fact. boast earns the teller the listener's good opinion, share brings them closer, risky could
@@ -946,7 +940,12 @@
       ; sportsman <- athletics. The competence (not the job title) confers the
       ; role, so a trained-in-medicine apothecary still identifies as a
       ; physician. Composite (non-@excl): a polymath holds several.
-      (.. physician-role lawyer-role scholar-role musician-role artist-role sportsman-role)))
+      (.. physician-role lawyer-role scholar-role musician-role artist-role sportsman-role))
+    ; The bond ladder: how close two people are, shallowest first, no bond at all the first rung,
+    ; "or closer" the rungs after it in this order. No belief holds a rung: each bond label declares
+    ; the rung holding it makes the pair with (closeness ..) (states.mon), the deepest bond held deciding.
+    (closeness
+      (.. stranger acquaintance-closeness friend-closeness close-friend intimate)))
 
   ; Handwriting: the SCHOOL a hand was taught in is what a reader names on sight; the
   ; leaf is one person's own hand, dealt so that no two living people share one.
