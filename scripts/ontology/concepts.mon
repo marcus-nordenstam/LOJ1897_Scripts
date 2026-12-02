@@ -254,7 +254,7 @@
   (school-grade
     (.. A B C D F))
 
-  ; Military rank - (state army-rank): an officer keeps his rank as his title, "Captain Brennan".
+  ; Military rank - (state army-rank): an officer keeps his rank as his honorific, "Captain Brennan".
   ; It scales the martial skill band a
   ; veteran/serving soldier carries (a colonel out-shoots a private) and
   ; the contract-killing fee. The officer tier (ensign+) is gentry-born -
@@ -808,12 +808,12 @@
     (.. hetero bi homo))
 
   (cultural-aspect
-    ; How a man is spoken of who is no kin or intimate of the speaker: the title before his surname
+    ; How a man is spoken of who is no kin or intimate of the speaker: the honorific before his surname
     ; (funcs/address.mc term-of-reference), worded by the pack (kinds.mkind).
-    (title
-      (.. mister-title missus-title miss-title doctor-title reverend-title constable-title
-                professor-title sir-title lady-title lord-title duke-title duchess-title
-                captain-title major-title colonel-title))
+    (honorific
+      (.. mister-honorific missus-honorific miss-honorific doctor-honorific reverend-honorific constable-honorific
+                professor-honorific sir-honorific lady-honorific lord-honorific duke-honorific duchess-honorific
+                captain-honorific major-honorific colonel-honorific))
     ; An honour the crown gave: a knighthood or baronetcy ("Sir Arthur"), or a peerage, held by its
     ; holder's own peerage name ("Lord Ashford", "the Duke of Bedford") - (state honour), (state
     ; peerage).
