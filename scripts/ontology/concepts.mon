@@ -1091,7 +1091,7 @@
     ; "guardian is the legal guardian of ward". Inclusive bond
     ; (multiple wards possible). The case study's Ashcombe/Clara pair
     ; uses this for the pre-perpetration relationship.
-    (.. ward neighbour enemy)
+    (.. ward neighbour)
     ; talk-to: on-speaking-terms social contact (appears in the relationship
     ; ground-alt alongside friend/acquaintance). A human-human bond.
     (.. talk-to)

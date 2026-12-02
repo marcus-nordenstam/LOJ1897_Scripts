@@ -30,7 +30,6 @@
 "conocidos"             [k acquaintance]        .
 "vecinos"               [k neighbour]           .
 "vecinas"               [k neighbour]           .
-"enemigos"              [k enemy]               .
 "amantes"               [k lover]               .
 
 ; Collective concept plurals

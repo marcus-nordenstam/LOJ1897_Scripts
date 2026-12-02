@@ -408,11 +408,7 @@
           ; A letter signed with an alias: its message's /handwriting rider
           ; is still the writer's own hand.
           (.. forged-letter)
-          ; Multi-generational revenge channel: a dying ancestor
-          ; writes one embedding {@self enemy ?perp_line} beliefs.
-          ; Descendants reading it internalize the grievance
-          ; (boundary liveness gate prevents fresh-internalization
-          ; of dead ancestors otherwise).
+          ; A dying ancestor's grievance, written for his descendants to read.
           (.. family-history-letter)
           ; Affair correspondence (see Docs/hsim/hsim_social.md).
           ; A love-letter's writing carries the affair fact itself
