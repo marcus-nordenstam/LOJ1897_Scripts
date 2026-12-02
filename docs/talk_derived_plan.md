@@ -444,7 +444,7 @@ on-begin with a period, 0.4 not folded - work of a rejected design never folds i
     is a look that teaches the mind where a man is, so an audit calling it made him look. An observing
     (visible) now answers from the same visibility test and learns nothing.
   - Every audit on main respelt (12 files); the new audits restated against the derived talk:
-    part-alone (was part-without-presence), taken-hail-standing (on the take-up's end, after the settle
+    part-alone (was part-without-presence; judged the settle grace after another's part ends), taken-hail-standing (on the take-up's end, after the settle
     grace), line-out-of-earshot, reply-twice, turn-down-wanted and rehail-turned-down, turn-held, and
     no-part-beside-hail beside no-hail-within-talk (the widened I1). Dropped: the
     out-of-shouting-distance audit - the derived talk has no such rule. unanswered-hail is judged from
@@ -459,11 +459,11 @@ STEP 1 - THE DERIVED TALK FINISHED (corpus only).
 - The hail's precondition that he believes the man he hails alive (T6).
 - (out-of-talk) achieves his goodbye (5.2): a man who would hail another leaves his talk by it (T3).
 - The couples who rejoin with rehail spacing removed traced.
-- A part outlives its talk (found by audit-part-alone, 12-02): Armand Fautrat, January 18, alone in
-  his talk from about 6:25 to past 8:01, seeing nobody, no hail standing; talk-over's sight rung is
-  activated and never fires, because its (poll ..) is re-tested only when he thinks, and nothing that
-  empties a talk around a man makes him think [verified the state in the REPL; the wake inferred]. 106
-  such hits in the January week.
+- audit-part-alone's first form was wrong (12-02): it judged every minute from the start of his part,
+  so it counted a man in the step his partner left, before his own talk-over had its turn. Traced:
+  Estelle Ahier left Armand Fautrat's talk at 8:01 and his part ended at 8:01 too [verified, REPL]. It
+  is judged now the settle grace after another's part in his talk ends. Not judged: a partner who walks
+  out of sight and keeps his part - no event marks it.
 - Func on the rebased corpus: averse-answer, averse-hail-answered and disguise-mask-hood never fire,
   awkward-duty-hail fails - the same on the main exe and with no audits, so the derived talk's [verified].
 First landing: the derived talk replaces the presence on main.
