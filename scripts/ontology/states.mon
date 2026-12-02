@@ -535,7 +535,7 @@
 ; Nouns the rules and funcs use as relation labels.
 (.state abandonment-act (.tar [k abandonment-act] @object))
 (.state accomplice (.tar [k human] @object) (.aux ?))
-(.state acquaintance (.tar [k human] @object) (.inclusive_bond) (.converse acquaintance) (.describe-in bonds) (.talkable) (.under share-telling))
+(.state acquaintance (.tar [k human] @object) (.inclusive_bond) (.converse acquaintance) (.describe-in bonds) (.talkable) (.self-known) (.under share-telling))
 (.state aid-act (.tar [k aid-act] @object))
 (.state alertness (.tar @excl) (.self-known) (.motivation))
 (.state appropriation-act (.tar [k appropriation-act] @object))
@@ -560,7 +560,7 @@
 (.state hair-fixation (.motivation))
 (.state eye-fixation)
 (.state founder (.tar [k human] @object @excl))
-(.state friend (.tar [k human] @object) (.inclusive_bond) (.converse friend) (.describe-in bonds) (.talkable) (.facets self-disclosable) (.tell-rank 23) (.under share-telling))
+(.state friend (.tar [k human] @object) (.inclusive_bond) (.converse friend) (.describe-in bonds) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 23) (.under share-telling))
 (.state half-sibling (.tar [k human] @object) (.inclusive_bond) (.converse half-sibling) (.refines sibling) (.under share-telling birth-family-group kin-group) (.appraisal_input) (.describe-in siblings))
 (.state harm-act (.tar [k harm-act] @object))
 (.state health-situation (.tar @excl) (.talkable) (.under trouble-telling risky-telling indecorous-telling))
