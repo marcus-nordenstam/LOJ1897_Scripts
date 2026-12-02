@@ -466,6 +466,21 @@ STEP 1 - THE DERIVED TALK FINISHED (corpus only).
   out of sight and keeps his part - no event marks it.
 - Func on the rebased corpus: averse-answer, averse-hail-answered and disguise-mask-hood never fire,
   awkward-duty-hail fails - the same on the main exe and with no audits, so the derived talk's [verified].
+- TRIED AND REJECTED (12-02): (out-of-talk) achieved by the intent to say his goodbye, with an engine
+  change letting a precondition's achieve stand an intent in (the check took only a proposal). Scored
+  against step 0: talk-cheap aborted on a hail search past 128, seed 4243 gained 46 ping-pong hits,
+  defence-jump and talk-invariants-jump began to fail, nothing improved [verified]. Both reverted. A man
+  who leaves a talk by its goodbye to hail another comes round again; that loop is to be traced before
+  this is tried again.
+- The averse func tests (12-02, traced): the test's victim, John Howard, hails Lucienne Carre in the very
+  instant the test has her humiliate him; the hail is taken and the two share a talk from then on, so
+  her hail of him - the act the test judges his answer to - never comes. In the derived talk nothing
+  ends a talk with one a man has just turned averse to; on main the presence, priced by his wants, would
+  have lost [inferred]. Open with Marcus: does aversion end a talk (a goodbye), or does the test exclude
+  a man whose hail of her is in flight.
+- confess (deception step 7) fanned out past 16 activations - every guilt by every talk by every
+  participant before its (when ..) asked (is-player ..) - on main too (talk-dear). The player filter moved
+  into the role, its own commit, for the deception work to take or drop.
 First landing: the derived talk replaces the presence on main.
 
 STEP 2 - THE FOOTPRINT (section 2), an engine step in a Merlin worktree.
