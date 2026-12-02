@@ -548,13 +548,24 @@
         (case (is-object (named-whom ?fact)) (qs /utterable [] (any ?fact).target))
         (else (qs /utterable [] (any ?fact)))))
 
+; (asked-in ?question) - what the question func ?question asks after: the clause of the description its
+; search takes, else its first argument, the man it names.
+(define-func asked-in (?question)
+  (bind (nth 1 ?question) ?asked)
+  (cond (case (is-list ?asked) (head ?asked))
+        (else ?asked)))
+
+; (asked-of ?qs) - what the question ?qs (what-inquiry) asks after (asked-in).
+(define-func asked-of (?qs)
+  (asked-in (nth k-msg-first-content-field ?qs)))
+
 ; (inquiry-in-context ?who ?qs) - the question ?qs as @self puts it to ?who now: about a man ?who reported
 ; to @self in an earlier talk, it carries the context that tells him which one @self means - the line he
 ; said it in, "You told me Tom is ailing. Tom who?", or the document he wrote it in, "In your letter you
 ; wrote that Tom is ailing. Tom who?". A line said in the talk they are in now needs no quoting: the talk
 ; itself says which one.
 (define-func inquiry-in-context (?who ?qs)
-  (bind (naming-line ?who (nth 1 (nth k-msg-first-content-field ?qs))) ?line)
+  (bind (naming-line ?who (asked-of ?qs)) ?line)
   (cond (case (and (is-belief ?line) (not (said-in-our-talk ?line ?who)))
               (set-msg-rider ?qs context quote ?who ?line.target))
         (case (is-object ?line) (set-msg-rider ?qs context doc ?line))
