@@ -576,6 +576,7 @@
 (.state membership-roll (.obs))
 (.state mother (.tar [k human] @object @excl) (.inclusive_bond) (.converse child) (.refines parent) (.target-gender female) (.under share-telling birth-family-group kin-group) (.appraisal_input) (.describe-in parents) (.talkable) (.self-known) (.facets self-disclosable) (.tell-rank 20))
 (.state nationality (.tar @excl) (.talkable) (.facets self-disclosable) (.tell-rank 24))
+(.state neighbour (.tar [k human] @object) (.inclusive_bond) (.converse neighbour) (.describe-in bonds) (.talkable))
 (.state occupant (.tar [k human] @object))
 (.state org)
 (.state owns-building (.tar [k building] @object))

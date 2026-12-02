@@ -16,3 +16,7 @@
 
 ; The age from which a man talks, and is talked with (may-talk-with, funcs/acquaintance.mc).
 (define-const k-talk-min-age 6)
+
+; How near another man's home is to @self's for him to be @self's neighbour, in metres
+; (thinks/classify/classify-neighbour.mc).
+(define-const k-neighbour-metres 50.0)
