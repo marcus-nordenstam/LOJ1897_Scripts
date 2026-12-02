@@ -275,6 +275,9 @@
 ; sentence per scribble, seen by whoever looks at the thing - like a blemish, it marks the one copy
 ; it is on (SCRIBBLE writes it).
 (.attr scribbles (.type pattern) (.per obs) (.auto-percept) (.state-flags-tar @msg @S))
+; The words on a book's or a document's cover that say which it is - a firm's register titled with
+; the firm's name. Seen on sight, without reading the writing inside.
+(.attr title (.type name) (.per obs) (.auto-percept) (.state-flags-tar @excl))
 ; How hard the entity is being gripped. 0=loose, 1=hard
 
 ; Stack

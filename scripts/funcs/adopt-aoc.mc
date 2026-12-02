@@ -2,7 +2,7 @@
 ; adopt-aoc - read an articles-of-incorporation DOC-TABLE into @self's org beliefs.
 ;
 ; A page names, it never points: its owners by name, the workplace by its address, and the
-; book by its kind - the book carries the org's name - so each resolves to whatever @self
+; book by its kind - the book's title is the org's name - so each resolves to whatever @self
 ; already knows by that reference, or to one he imagines until he meets it. The owners are
 ; the entries not struck out; an entry marked is-org names an organisation, any other a
 ; person. The org object is anchored to the articles themselves ({?art declares-org @o}), so
@@ -22,8 +22,8 @@
     (begin-belief {?org workplace ?owp})
     ; WHICH relation the book mints is read off the document itself, never guessed from the
     ; org: a wage register and a membership roll carry different columns.
-    (o ?oreg ?onm): ?aoc-book
-    (begin-belief {?aoc-book name ?onm})
+    (o ?oreg {@o title ?onm}): ?aoc-book
+    (begin-belief {?aoc-book title ?onm})
     (if (is-a ?oreg [k employee-register])
         (then (begin-belief {?org employee-register ?aoc-book})))
     (if (is-a ?oreg [k membership-roll])

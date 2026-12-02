@@ -142,7 +142,7 @@
     (prop
       (.decorations
         (.spatials gripped-by grip space in-stack bounds)
-        (.attrs variant birth-date color condition writing addressee
+        (.attrs variant birth-date color condition writing title addressee
                addressee-duty destination blemishes scribbles worn-on)
         (.attr name (.auto-percept) (.ext-per obs)))
       (.population (.cap 32768) (.blocks-spots) (.non-occluder))
@@ -346,7 +346,7 @@
         (stack (+ .facets totable) (.facets totable)
           (.decorations
             (.spatials -grip -in-stack items)
-            (.attrs -color -condition -name -writing -addressee -addressee-duty
+            (.attrs -color -condition -name -writing -title -addressee -addressee-duty
                    -destination -blemishes -scribbles))
           (.population (.cap 2048))
           (.. root-npc-knowledge-stack for-sale-listing-stack for-lease-listing-stack title-deed-stack)
@@ -377,7 +377,7 @@
         (pile
           (.decorations
             (.spatials -grip -in-stack)
-            (.attrs -color -condition -name -writing -addressee -addressee-duty
+            (.attrs -color -condition -name -writing -title -addressee -addressee-duty
                    -destination -blemishes -scribbles content-kind count dish))
           (.population (.cap 16384))))
       (sporting-gear (+ .facets totable) (.facets totable)
@@ -467,12 +467,12 @@
         ; it stands. Every recruiting fact lives here rather than in an officer's
         ; memory, so the book outlives the man keeping it and a second officer reads
         ; the same picture.
-        (employee-register (.anchors name))
+        (employee-register (.anchors title))
         ; membership-roll - a club's members. A club has MEMBERS, not posts: nothing
         ; stands vacant, nothing is advertised, nobody holds a rank. Its own kind
         ; because sharing the register's was what let three row shapes live under one
         ; schema.
-        (membership-roll (.anchors name))
+        (membership-roll (.anchors title))
         ; job-posting - the notice a recruiting officer pins to the parish board: a
         ; table of job-kind / org-name / apply-at (the address to present oneself at),
         ; the application doc-table's twin. Read, it yields the reader's own beliefs about a
