@@ -4,6 +4,8 @@
 ; a rider list ([/pres], [/past], [/ever]), an emotion, a token, a kind. The pack unwinds each to the
 ; search it makes; in the corpus each runs as a function. The witness questions are in witness.mc.
 
+; A name is asked of a man or a thing, never of a place: a place's name is in its address, and no place
+; bears a name belief either question could find.
 (define-func what-name (?who ?tense)
   (any {?who /riders ?tense name}).target)
 

@@ -665,6 +665,12 @@
 (where-was $who(POSS) $when(WHEN))
 .
 
+; Whether a man was at a place at a time the asker names: "was he in Kilkenny on Sunday", held of any
+; place within it.
+"$verb(VERB|be) $who(Q_NP) $where(AT_PLACE) $when(WHEN)"
+(was-at $who(Q_NP) $where(AT_PLACE) $when(WHEN) ?_I)
+.
+
 ; Who was with him, when he left, what he did next: at the time the talk is about (?_then, the last
 ; time a line of it named) unless the question names one.
 "who [saw|was with] you $when(WHEN)"

@@ -280,6 +280,18 @@
 (define-func where-was (?who ?when)
   (place-teller ?who ?when <whereabouts ?who ?when>))
 
+; "Was he in Kilkenny on Sunday?" - whether the man holds an episode of ?who's during ?when at the place
+; ?where means to him or at one he knows within it.
+(define-func was-at (?who ?where ?when ?asker)
+  (prob <at ?who (held-place ?where ?asker) ?when>))
+
+; The place ?where means to the man: the one he holds, a place said by its address resolved held-only as
+; ?asker said it; @fail when he holds none it can mean.
+(define-func held-place (?where ?asker)
+  (cond (case (is-object ?where) ?where)
+        (case (is-address ?where) (named-held ?where ?asker))
+        (else @fail)))
+
 ; The part of the day ?band of the day the event ?event describes began, past midnight for the night.
 (define-func band-of (?event ?band)
   (band-interval (start-time (any ?event)) ?band))
