@@ -209,6 +209,6 @@
 
 (define-func bond-to (?person)
   (cond
-    (case (substantial (any {@self (labels-named-under [k close-ties]) ?person})) close)
-    (case (substantial (any {@self (labels-named-under [k friend-ties]) ?person})) friend)
+    (case (substantial (any {@self (labels-named-under [k close-ties]) ?person})) [k close-ties])
+    (case (substantial (any {@self (labels-named-under [k friend-ties]) ?person})) [k friend-ties])
     (else @nothing)))
