@@ -14,7 +14,7 @@
 ; The kitchen resolves from the cook's own spatial index of the home.
 
 (driver want-provisions-driver
-  (role ?household [k household] {@self member-of ?household} (cooks-for ?household)
+  (role ?household [k household] {@self member-of ?household} <the-cooked-for-household @self>
     (role ?home {@self home ?home}
                 (spatial ?home room [k kitchen]): ?kitchen
       (when (< (believed-pile-count ?kitchen [k food]) k-larder-low-water))

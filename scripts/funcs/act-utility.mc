@@ -135,7 +135,7 @@
   (if (substantial ?talk)
       (then
         (for-each ?participant (talk-participants ?talk)
-          (if (and (neq ?participant @self) (law-officer ?participant))
+          (if (and (neq ?participant @self) (matches ?participant <a-lawman>))
               (then (bind @true ?present) (break))))))
   ?present)
 

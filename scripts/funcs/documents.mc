@@ -32,7 +32,7 @@
   (bind (msg-rider ?msg author) ?signed)
   (if (substantial ?signed)
       (then
-        (o [k human] {@o name ?signed}): ?author
+        (o [k human] ?signed): ?author
         (begin-belief {?doc author ?author})))
   (bind (msg-rider ?msg addressee) ?to)
   (if (substantial ?to)

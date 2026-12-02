@@ -35,7 +35,7 @@
 ; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's, or one
 ; from a man he answers to.
 (define-func obligation-hail (?speaker)
-  (or (authority-hail ?speaker) (answers-to ?speaker)))
+  (or (matches ?speaker <a-lawman>) (matches ?speaker <an-authority-over @self>)))
 
 ; (said-all ?talk) - nobody in ?talk has anything left to say, @self included. A man whose hail
 ; still stands in it, or the man it hails, has yet to say what he came for.

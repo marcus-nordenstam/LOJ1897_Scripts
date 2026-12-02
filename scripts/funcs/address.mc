@@ -13,7 +13,7 @@
   (bind (honour-title ?person) ?honour)
   (cond (case (substantial (any {@self (labels-under [k kin-group] [k immediate-family-group] [k in-laws-group]) ?person})) @true)
         (case (substantial ?honour) ?honour)
-        (case (or (a-child ?person) (substantial (any {@self (closeness-labels friend-closeness) ?person}))) @true)
+        (case (or (matches ?person <a-child>) (substantial (any {@self (closeness-labels friend-closeness) ?person}))) @true)
         (else (what-title ?person))))
 
 ; (name-after-title ?person ?title) - the word @self says after ?title for ?person: his first name
@@ -26,10 +26,6 @@
         (case (substantial ?peerage) ?peerage)
         (case (and (substantial (ranked-father ?person)) (substantial ?name)) (name-part /first ?name))
         (else @nothing)))
-
-; ?person is a child, by his age.
-(define-func a-child (?person)
-  (substantial (any {?person age-band infant|juvenile|adolescent})))
 
 ; What ?person holds under ?rank - an honour, a peerage's name - else her husband's, as @self holds
 ; them; @nothing for none.

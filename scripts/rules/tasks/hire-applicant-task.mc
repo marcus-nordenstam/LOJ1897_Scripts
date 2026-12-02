@@ -51,7 +51,7 @@
           (effects
             (any {?job job-id ?line})
             (kind ?job): ?jk
-            (msg /utterable [] {?applicant job (o ?jk {@o org ?org} {@o job-id ?line})}): ?msg
+            (msg /utterable [] {?applicant job (o ?jk <job-seat ?org ?line>)}): ?msg
             (check ?msg)
             (maintain-intent {@self intent {@self SAY ?msg ?applicant}})
             (begin-belief {?applicant job ?job})
@@ -81,7 +81,7 @@
             (any {?job job-id ?line})
             (kind ?job): ?jk
             (any {?holder job ?job})
-            (msg /utterable [] {?holder job (o ?jk {@o org ?org} {@o job-id ?line})}): ?msg
+            (msg /utterable [] {?holder job (o ?jk <job-seat ?org ?line>)}): ?msg
             (check ?msg)
             (maintain-intent {@self intent {@self SAY ?msg ?applicant}}))))
 
