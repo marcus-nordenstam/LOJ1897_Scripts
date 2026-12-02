@@ -697,23 +697,29 @@
   ?worthy)
 
 ; (news-for ?listener) - every piece of @self's news worth telling ?listener (speech-worthy), the
-; piece telling earns most first (told-worth), a piece that earns nothing included: a costless line
-; is still said. Pieces that earn alike keep the order @self holds them in.
+; piece telling earns most first (by-told-worth).
 (define-func news-for (?listener)
-  (bind [] ?ranked)
+  (bind [] ?worthy)
   (for-each ?news (every {@self news ?})
-    (bind ?news.target ?told)
-    (if (speech-worthy ?told ?listener)
-        (then
-          (bind [?told (told-worth [?told] ?listener)] ?entry)
-          (bind [] ?placed)
-          (bind @false ?inserted)
-          (for-each ?ranked-entry ?ranked
-            (if (and (not ?inserted) (> (nth 1 ?entry) (nth 1 ?ranked-entry)))
-                (then (bind (concat ?placed [?entry]) ?placed) (bind @true ?inserted)))
-            (bind (concat ?placed [?ranked-entry]) ?placed))
-          (if (not ?inserted) (then (bind (concat ?placed [?entry]) ?placed)))
-          (bind ?placed ?ranked))))
+    (if (speech-worthy ?news.target ?listener)
+        (then (bind (concat ?worthy [?news.target]) ?worthy))))
+  (by-told-worth ?worthy ?listener))
+
+; (by-told-worth ?beliefs ?listener) - the beliefs ?beliefs in the order telling them earns @self
+; most from ?listener first (told-worth), one that earns nothing included: a costless line is still
+; said. Beliefs that earn alike keep their order in ?beliefs.
+(define-func by-told-worth (?beliefs ?listener)
+  (bind [] ?ranked)
+  (for-each ?told ?beliefs
+    (bind [?told (told-worth [?told] ?listener)] ?entry)
+    (bind [] ?placed)
+    (bind @false ?inserted)
+    (for-each ?ranked-entry ?ranked
+      (if (and (not ?inserted) (> (nth 1 ?entry) (nth 1 ?ranked-entry)))
+          (then (bind (concat ?placed [?entry]) ?placed) (bind @true ?inserted)))
+      (bind (concat ?placed [?ranked-entry]) ?placed))
+    (if (not ?inserted) (then (bind (concat ?placed [?entry]) ?placed)))
+    (bind ?placed ?ranked))
   (bind [] ?ordered)
   (for-each ?ranked-entry ?ranked
     (bind (concat ?ordered (head ?ranked-entry)) ?ordered))
@@ -727,14 +733,14 @@
        (substantial (any {?heard.subject name ?}))
        (worthy-for ?heard ?audience)))
 
-; (gossip-for ?audience) - the first piece of gossip @self may pass on to someone in ?audience, or
-; @nothing.
-(define-func gossip-for (?audience)
-  (bind @nothing ?pick)
+; (gossip-for ?listener) - every piece of gossip @self may pass on to ?listener (gossip-worthy-for),
+; the piece telling earns most first (by-told-worth).
+(define-func gossip-for (?listener)
+  (bind [] ?worthy)
   (for-each ?gossip (every {@self gossip ?})
-    (if (gossip-worthy-for ?gossip.target ?audience)
-        (then (bind ?gossip.target ?pick) (break))))
-  ?pick)
+    (if (gossip-worthy-for ?gossip.target ?listener)
+        (then (bind (concat ?worthy [?gossip.target]) ?worthy))))
+  (by-told-worth ?worthy ?listener))
 
 ; (asked-and-answered ?friend ?talk) - @self asked ?friend what is new in ?talk and has his reply.
 (define-func asked-and-answered (?friend ?talk)
@@ -1008,7 +1014,7 @@
                        (substantial (any {@self catch-up|tell-gossip|get-acquainted ?participant}))
                        (wants-to-ask ?participant)
                        (not (empty (news-for ?participant)))
-                       (substantial (gossip-for ?participant))))
+                       (not (empty (gossip-for ?participant)))))
               (then (bind @true ?more) (break))))))
   ?more)
 
