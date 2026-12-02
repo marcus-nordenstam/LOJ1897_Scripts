@@ -102,10 +102,10 @@
 (define-func handling-employ (?man ?premises)
   (attr ?premises address): ?address
   (enter-mind ?man)
-  (o [k org] {@o name [n Handling Works]}): ?org
+  (o [k org] [n Handling Works]): ?org
   (begin-belief {?org name [n Handling Works]})
   (begin-belief {?org workplace ?address})
-  (o [k job] {@o org ?org}): ?job
+  (o [k job] {org ?org}): ?job
   (begin-belief {?job org ?org})
   (begin-belief {@self job ?job})
   (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #8:05 #23:00)})

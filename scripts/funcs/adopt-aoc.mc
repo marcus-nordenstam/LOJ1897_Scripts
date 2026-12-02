@@ -22,7 +22,7 @@
     (begin-belief {?org workplace ?owp})
     ; WHICH relation the book mints is read off the document itself, never guessed from the
     ; org: a wage register and a membership roll carry different columns.
-    (o ?oreg {@o name ?onm}): ?aoc-book
+    (o ?oreg ?onm): ?aoc-book
     (begin-belief {?aoc-book name ?onm})
     (if (is-a ?oreg [k employee-register])
         (then (begin-belief {?org employee-register ?aoc-book})))
@@ -31,8 +31,8 @@
     (for-each-row ?oowners [/owner ?aoc-oname] [/is-org ?aoc-oorg] [/struck ?aoc-ostruck]
       (if (not ?aoc-ostruck)
           (then (bind (flip ?aoc-oorg
-                              (o [k org] {@o name ?aoc-oname})
-                              (o [k human] {@o name ?aoc-oname}))
+                              (o [k org] ?aoc-oname)
+                              (o [k human] ?aoc-oname))
                         ?aoc-owner)
                 (begin-belief {?aoc-owner name ?aoc-oname})
                 (begin-belief {?aoc-owner own ?org}))))))

@@ -67,7 +67,7 @@
 ; officer of it, else what @self does not trust him in, times his tie to the law as @self takes it.
 (define-func law-reach (?listener)
   (cond
-    (case (law-officer ?listener) 1.0)
+    (case (matches ?listener <a-lawman>) 1.0)
     (else
       (bind (flip (bonded-to-law ?listener) 1.0 k-law-reach-unbonded) ?lr-tie)
       (* (- 1.0 (clamp (stance-band ?listener trust) 0.0 1.0)) ?lr-tie))))
@@ -76,7 +76,7 @@
 (define-func bonded-to-law (?listener)
   (bind @false ?bl-bonded)
   (for-each ?bl-bond (every {?listener (closeness-labels acquaintance-closeness) ?})
-    (if (law-officer ?bl-bond.target)
+    (if (matches ?bl-bond.target <a-lawman>)
         (then (bind @true ?bl-bonded) (break))))
   ?bl-bonded)
 

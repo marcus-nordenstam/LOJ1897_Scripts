@@ -52,7 +52,7 @@
 
 ; (averse-hailer ?speaker) - @self is averse to ?speaker, who holds no office and is not one he answers to.
 (define-func averse-hailer (?speaker)
-  (and (averse-to ?speaker) (not (answers-to ?speaker)) (not (authority-hail ?speaker))))
+  (and (averse-to ?speaker) (not (matches ?speaker <an-authority-over @self>)) (not (matches ?speaker <a-lawman>))))
 
 ; (retorts-to ?speaker) - @self answers ?speaker's hail with a retort: he despises him, or is not polite.
 (define-func retorts-to (?speaker)
