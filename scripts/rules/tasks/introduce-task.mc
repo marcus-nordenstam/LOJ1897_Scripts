@@ -1,21 +1,32 @@
 ; ----------------------------------------------------------------------------
-; introduce ?a ?b - @self makes two people with her known to each other: one introduction said to
-; both at once, no turn taken - "Ann, this is your sister Mary, and Mary, this is your brother .." -
-; the bonds told inside it, each pointed out as it is heard ((this ..)), so each holds the one he
-; sees. A child and its parent, or brothers and sisters, the bond each stands in to the other named
-; as @self knows them (what-kin-bond). It succeeds when the line is said.
+; introduce ?a ?b - @self makes ?a known to ?b: she finds ?b when she does not know where he is,
+; goes to him, brings ?a to her there (CONVEY), and says one introduction to both at once, no turn
+; taken - "Ann, this is your sister Mary, and Mary, this is your brother .." - the bonds told inside
+; it, each pointed out as it is heard ((this ..)), so each holds the one he sees. A child and its
+; parent, or brothers and sisters, the bond each stands in to the other named as @self knows them
+; (what-kin-bond). It succeeds when the line is said.
 ; ----------------------------------------------------------------------------
 
 (task {@self introduce ?a ?b}:?introduce
-  (belief-timeout 15 min)
+  (belief-timeout 1 h)
   (tar [k human] @object)
   (aux [k human] @object)
+  (lint-waive task-no-preparation)
   (preemptive-or
     (try
       (belief {@self SAY (formulaic ? introduction ?..) /succ /caused_by ?introduce}
         (effects (set-outcome ?introduce /succ))))
     (try
-      (when (spatial ?a co-located @self) (spatial ?b co-located @self) (visible ?a) (visible ?b))
+      (when (not (placed ?b)))
+      (effects (maintain-proposal {@self find-person ?b @nothing})))
+    (try
+      (when (not (spatial ?b co-located @self)))
+      (effects (maintain-proposal {@self go-to ?b [k talk-distance]})))
+    (try
+      (when (not (spatial ?a co-located @self)))
+      (effects (maintain-proposal {@self CONVEY ?a})))
+    (try
+      (when (visible ?a) (visible ?b))
       (bind (what-kin-bond ?b ?a) ?bond-to-a)
       (bind (what-kin-bond ?a ?b) ?bond-to-b)
       (effects
