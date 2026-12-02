@@ -230,7 +230,7 @@
           (case (eq ?label ?pos1) (bind (flip ?reversed ?neg1 ?pos0) ?shaded) (break))
           (case (eq ?label ?pos2) (bind (flip ?reversed ?neg1 ?pos1) ?shaded) (break))))
   (if (and (unsubstantial ?shaded) (neq ?label acquaintance)
-           (or (matches ?belief {? (closeness-labels acquaintance-closeness) ?}) (matches ?belief {? (labels-under [k kin-group]) ?})))
+           (or (matches ?belief {? (labels-named-under [k acquaintance-ties]) ?}) (matches ?belief {? (labels-under [k kin-group]) ?})))
       (then (bind acquaintance ?shaded)))
   (flip (unsubstantial ?shaded) @nothing {?subject ?shaded ?target}))
 

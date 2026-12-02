@@ -27,7 +27,7 @@
             [/feasible (>= (carrying-cash-pile-count @self) (price ?kind))]
             [/cost (money-cost-util (carrying-cash-pile-count @self) (price ?kind))]))))
     (try
-      (role ?agent {?agent isa [k human], condition [k alive]} {@self (closeness-labels acquaintance-closeness) ?agent /ever}
+      (role ?agent {?agent isa [k human], condition [k alive]} {@self (labels-named-under [k acquaintance-ties]) ?agent /ever}
         (when (has-cause ?intent {@self intent {@self kill ?}}))
         (effects
           (maintain-proposal {@self hire-procure ?agent ?kind}

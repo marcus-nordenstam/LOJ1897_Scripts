@@ -82,22 +82,22 @@ suffrage-cause                suffrage
 ; first letter, so the second word is pre-capitalised here).
 st-revieran                   St Revieran
 
-; === titles (said before a surname: "Mr Brennan", "the Reverend Mr Fisher") ===
-mister-title                  Mr
-missus-title                  Mrs
-miss-title                    Miss
-doctor-title                  Dr
-reverend-title                the Reverend Mr
-constable-title               Constable
-professor-title               Professor
-sir-title                     Sir
-lady-title                    Lady
-lord-title                    Lord
-duke-title                    the Duke of
-duchess-title                 the Duchess of
-captain-title                 Captain
-major-title                   Major
-colonel-title                 Colonel
+; === honorifics (said before a surname: "Mr Brennan", "the Reverend Mr Fisher") ===
+mister-honorific              Mr
+missus-honorific              Mrs
+miss-honorific                Miss
+doctor-honorific              Dr
+reverend-honorific            the Reverend Mr
+constable-honorific           Constable
+professor-honorific           Professor
+sir-honorific                 Sir
+lady-honorific                Lady
+lord-honorific                Lord
+duke-honorific                the Duke of
+duchess-honorific             the Duchess of
+captain-honorific             Captain
+major-honorific               Major
+colonel-honorific             Colonel
 
 ; === namesakes (one English word, several kinds) =============================
 apothecary-job                apothecary

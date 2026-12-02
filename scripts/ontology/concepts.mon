@@ -11,12 +11,6 @@
   (phrase
     (.. yes no))
 
-  ; The bond ladder: how close two people are, shallowest first, no bond at all the first rung. Each
-  ; bond label names the rung holding it makes the pair with (closeness ..) (states.mon), the deepest
-  ; bond held deciding.
-  (closeness
-    (.. stranger-closeness acquaintance-closeness friend-closeness close-friend-closeness intimate-closeness))
-
   ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label does"): a
   ; label, or the kind of its value, falls under each it does with (under ..), and a label with none is a
   ; public fact. boast earns the teller the listener's good opinion, share brings them closer, risky could
@@ -260,7 +254,7 @@
   (school-grade
     (.. A B C D F))
 
-  ; Military rank - (state army-rank): an officer keeps his rank as his title, "Captain Brennan".
+  ; Military rank - (state army-rank): an officer keeps his rank as his honorific, "Captain Brennan".
   ; It scales the martial skill band a
   ; veteran/serving soldier carries (a colonel out-shoots a private) and
   ; the contract-killing fee. The officer tier (ensign+) is gentry-born -
@@ -280,8 +274,7 @@
     ; verdict (serial_predation Phase 1) reads the corpse as natural.
     ; Written by the poison kill terminal; the divergence between this
     ; body-truth and the village's circumstance-of-death story is the
-    ; detective's case. Named `poisoning` (the manner of death), not
-    ; `poison`: the bare term is already the kill TASK relation.
+    ; detective's case. Named `poisoning`, the manner of death.
     (.. poisoning))
 
   ; Specific diseases an NPC can have. Distinct
@@ -330,8 +323,7 @@
     ; longing: the felt pull of attraction - the transient affective surface
     ; of the durable attraction scalar (fancy/desire/crave verb-states).
     ; Minted by the standing attraction driver toward a mate-valued
-    ; target. Named `longing`, not `desire`, to
-    ; avoid colliding with the `desire` attraction verb-state label. No stance
+    ; target. No stance
     ; coupling row: the attraction scalar is already driven by mate-value, so
     ; this is a pure feeling (mood / NLG surface), not a stance re-driver.
     (.. longing)
@@ -629,7 +621,7 @@
   ; 30+, so a "same / adjacent band" peer test stands in for the old numeric
   ; age-diff windows (tight among the young, loose among adults). Each band's
   ; (from-age ..) is where it starts, the one place the ladder's ages live.
-  ; (`juvenile` not `child` - `child` is already the kinship bond kind.)
+  ; (`juvenile` not `child` - `child` is already the relationship noun kind.)
   (age-band (.persistence one-way)
     (infant (.from-age 0))
     (juvenile (.from-age 3))
@@ -816,12 +808,12 @@
     (.. hetero bi homo))
 
   (cultural-aspect
-    ; How a man is spoken of who is no kin or intimate of the speaker: the title before his surname
+    ; How a man is spoken of who is no kin or intimate of the speaker: the honorific before his surname
     ; (funcs/address.mc term-of-reference), worded by the pack (kinds.mkind).
-    (title
-      (.. mister-title missus-title miss-title doctor-title reverend-title constable-title
-                professor-title sir-title lady-title lord-title duke-title duchess-title
-                captain-title major-title colonel-title))
+    (honorific
+      (.. mister-honorific missus-honorific miss-honorific doctor-honorific reverend-honorific constable-honorific
+                professor-honorific sir-honorific lady-honorific lord-honorific duke-honorific duchess-honorific
+                captain-honorific major-honorific colonel-honorific))
     ; An honour the crown gave: a knighthood or baronetcy ("Sir Arthur"), or a peerage, held by its
     ; holder's own peerage name ("Lord Ashford", "the Duke of Bedford") - (state honour), (state
     ; peerage).
@@ -927,9 +919,8 @@
     ; method selection (a gentleman dampens public_confront, a sadist
     ; boosts cook_alive).
     ; Non-@excl - an NPC's composite of roles IS the held set.
-    ; Atom names are `<X>_role` to avoid colliding with existing kinds of
-    ; the same bare name (parent / spouse are relationship bonds;
-    ; merchant / steward are job kinds; etc.). The `_role` suffix reads
+    ; Atom names are `<X>-role` because a noun kind's leaf is unique among the noun kinds
+    ; (parent / spouse are relationship kinds; merchant / steward are job kinds). The `-role` suffix reads
     ; naturally when minted: `{@self role parent-role}` = "I identify
     ; as a parent."
     (role
@@ -1078,17 +1069,29 @@
     (.. birth-family-group kin-group immediate-family-group in-laws-group))
 
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
-  ; human, the bond flags, the kinship groups, the disclosure tier) is declared in states.mon.
+  ; human, the bond flags, the kinship groups) is declared in states.mon.
+  ; HOW CLOSE a bond makes two people is the tie group its kind sits in, the groups nested so a closer
+  ; tie is a kind of the shallower group: a friend or closer is a bond under friend-ties, read with
+  ; (labels-named-under [k friend-ties]). A man none of whose bonds toward another is under
+  ; acquaintance-ties is a stranger to him.
   (relationship
-    (.. parent mother father brother sister sibling half-sibling grandmother
-              grandfather grandparent grandchild pibling aunt uncle nibling niece nephew cousin
+    (acquaintance-ties
+      (.. acquaintance)
+      (friend-ties
+        (.. friend)
+        (close-ties
+          (.. parent mother father child son daughter sibling brother sister half-sibling
+                    stepparent stepmother stepfather stepchild step-sibling spouse husband wife fiancee close-to)
+          (intimate-ties
+            (.. lover)))))
+    (.. grandmother grandfather grandparent grandchild pibling aunt uncle nibling niece nephew cousin
               mother-in-law father-in-law parent-in-law sister-in-law brother-in-law sibling-in-law daughter-in-law son-in-law
-              child-in-law stepparent stepmother stepfather stepchild step-sibling child)
+              child-in-law)
     ; Guardianship. {?guardian ward ?ward_npc} reads
     ; "guardian is the legal guardian of ward". Inclusive bond
     ; (multiple wards possible). The case study's Ashcombe/Clara pair
     ; uses this for the pre-perpetration relationship.
-    (.. ward spouse fiancee lover friend acquaintance neighbour enemy)
+    (.. ward neighbour enemy)
     ; talk-to: on-speaking-terms social contact (appears in the relationship
     ; ground-alt alongside friend/acquaintance). A human-human bond.
     (.. talk-to)

@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; close-to (classifier) - the close friend tie: a friend @self has come to adore, or to rely on.
 ; It forms when the friendship and either feeling hold, and it goes when neither feeling is
-; left or the friendship ends. The tie is what makes a friend close (states.mon closeness).
+; left or the friendship ends. The tie is what makes a friend close (concepts.mon close-ties).
 ; ----------------------------------------------------------------------------
 
 (think classify-close-to

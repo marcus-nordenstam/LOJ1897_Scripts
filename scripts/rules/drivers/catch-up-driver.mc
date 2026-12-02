@@ -11,7 +11,7 @@
 
 (driver catch-up-driver
   (belief {@self age ?age}
-    (role ?friend {@self (closeness-labels friend-closeness) ?friend} {?friend isa [k human], condition [k alive]}
+    (role ?friend {@self (labels-named-under [k friend-ties]) ?friend} {?friend isa [k human], condition [k alive]}
                   (or (spatial ?friend co-located @self) (in-same-talk @self ?friend))
       (when (and (may-talk-with ?age ?friend) (not (averse-to ?friend))))
       (declare-utility want)
@@ -29,7 +29,7 @@
 (driver lonely-catch-up-driver
   (belief {@self company [k lonely|isolated]}
               {@self age ?age}
-    (role ?friend {@self (closeness-labels acquaintance-closeness) ?friend} {?friend isa [k human], condition [k alive]}
+    (role ?friend {@self (labels-named-under [k acquaintance-ties]) ?friend} {?friend isa [k human], condition [k alive]}
                   (spatial ?friend co-located @self)
       (when (and (may-talk-with ?age ?friend) (not (averse-to ?friend))
                  (not (talked-within ?friend k-catch-up-interval-days))))

@@ -23,7 +23,7 @@
   (begin-belief {@self friend ?other}))
 
 ; (seat-bond ?bond ?person) - @self comes to hold ?person in the bond ?bond, as the dialogue harness
-; seats the player at a closeness: a friend as a friendship is held (debug-befriend), any other bond
+; seats the player in a tie group: a friend as a friendship is held (debug-befriend), any other bond
 ; as itself.
 (define-func seat-bond (?bond ?person)
   (if (eq ?bond friend)

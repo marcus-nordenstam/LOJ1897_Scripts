@@ -78,13 +78,13 @@
   ?confess)
 
 ; (with-name-forms ?draft) - ?draft carrying how @self names each man it names, in its name-forms rider:
-; the man, his term of reference (term-of-reference, funcs/address.mc), and the word said after a title
-; (name-after-title), @nothing when the term is no title.
+; the man, his term of reference (term-of-reference, funcs/address.mc), and the word said after an honorific
+; (name-after-honorific), @nothing when the term is no honorific.
 (define-func with-name-forms (?draft)
   (bind [] ?forms)
   (for-each ?person (said-persons ?draft)
     (bind (term-of-reference ?person) ?term)
-    (bind (cond (case (is-kind ?term) (name-after-title ?person ?term)) (else @nothing)) ?after)
+    (bind (cond (case (is-kind ?term) (name-after-honorific ?person ?term)) (else @nothing)) ?after)
     (bind (concat ?forms [[?person ?term ?after]]) ?forms))
   (cond (case (empty ?forms) ?draft)
         (else (set-msg-rider ?draft name-forms ?forms))))
@@ -312,12 +312,12 @@
   (* k-refusal-rapport ?close (/ (+ ?compassion ?withdrawal) 2.0)))
 
 ; (closeness-share ?person) - how close @self is to ?person, from nothing (no bond) to 1 (intimate):
-; the deepest rung of the bond ladder he holds toward him.
+; the closest tie group of the bonds he holds toward him.
 (define-func closeness-share (?person)
-  (cond (case (closeness ?person intimate-closeness+) 1.0)
-        (case (closeness ?person close-friend-closeness+) 0.75)
-        (case (closeness ?person friend-closeness+) 0.5)
-        (case (closeness ?person acquaintance-closeness+) 0.25)
+  (cond (case (substantial (any {@self (labels-named-under [k intimate-ties]) ?person})) 1.0)
+        (case (substantial (any {@self (labels-named-under [k close-ties]) ?person})) 0.75)
+        (case (substantial (any {@self (labels-named-under [k friend-ties]) ?person})) 0.5)
+        (case (substantial (any {@self (labels-named-under [k acquaintance-ties]) ?person})) 0.25)
         (else 0.0)))
 
 ; (refusal-suspects ?costly) - the suspicion of the act itself refusing to tell the beliefs ?costly

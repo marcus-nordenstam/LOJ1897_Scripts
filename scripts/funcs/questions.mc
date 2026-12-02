@@ -148,7 +148,7 @@
 (define-func how-known (?who ?whom)
   (flip (substantial (any {?who /ever (labels-under [k kin-group]) ?whom}))
         (any {?who /ever (labels-under [k kin-group]) ?whom})
-        (any {?who /ever (closeness-labels acquaintance-closeness) ?whom})))
+        (any {?who /ever (labels-named-under [k acquaintance-ties]) ?whom})))
 
 ; What ?who thought of ?whom: the stance he holds toward him, as its band says it.
 (define-func thought-of (?who ?whom)
@@ -289,7 +289,9 @@
     (bind (fixed-point-rank ?holder ?asker) ?rank)
     (if (and (< ?rank ?best-rank)
              (bond-label ?held.label)
-             (or (< ?rank k-named-fixed-point-rank) (no-strangers ?holder ?asker)))
+             (or (< ?rank k-named-fixed-point-rank)
+                 (substantial (any {?holder (labels-named-under [k acquaintance-ties]) ?asker}))
+                 (substantial (any {?asker (labels-named-under [k acquaintance-ties]) ?holder}))))
         (then (bind ?held ?best) (bind ?rank ?best-rank))))
   ?best)
 

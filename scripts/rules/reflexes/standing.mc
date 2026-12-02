@@ -9,38 +9,38 @@
   (effects (judge-standing ?other ?acquaintance)))
 
 (reflex {?other honesty ?band}:?honesty
-  (when (and (dirty-born) (neq ?other @self) {@self (closeness-labels acquaintance-closeness) ?other}))
+  (when (and (dirty-born) (neq ?other @self) {@self (labels-named-under [k acquaintance-ties]) ?other}))
   (effects (feel-conduct ?other honesty ?honesty)))
 
 (reflex {?other piety ?band}:?piety
-  (when (and (dirty-born) (neq ?other @self) {@self (closeness-labels acquaintance-closeness) ?other}))
+  (when (and (dirty-born) (neq ?other @self) {@self (labels-named-under [k acquaintance-ties]) ?other}))
   (effects (feel-conduct ?other piety ?piety)))
 
 (reflex {?other sobriety ?band}:?sobriety
-  (when (and (dirty-born) (neq ?other @self) {@self (closeness-labels acquaintance-closeness) ?other}))
+  (when (and (dirty-born) (neq ?other @self) {@self (labels-named-under [k acquaintance-ties]) ?other}))
   (effects (feel-conduct ?other sobriety ?sobriety)))
 
 (reflex {?other class-situation ?class}:?class-situation
-  (when (and (dirty-born) (neq ?other @self) {@self (closeness-labels acquaintance-closeness) ?other}))
+  (when (and (dirty-born) (neq ?other @self) {@self (labels-named-under [k acquaintance-ties]) ?other}))
   (effects (feel-class ?other ?class-situation)))
 
 (reflex {?other wealth ?}:?wealth
-  (when (and (dirty-born) (neq ?other @self) {@self (closeness-labels acquaintance-closeness) ?other}))
+  (when (and (dirty-born) (neq ?other @self) {@self (labels-named-under [k acquaintance-ties]) ?other}))
   (effects (feel-fortune ?other ?wealth)))
 
 (reflex {?other prestige ?}:?prestige
-  (when (and (dirty-born) (neq ?other @self) {@self (closeness-labels acquaintance-closeness) ?other}))
+  (when (and (dirty-born) (neq ?other @self) {@self (labels-named-under [k acquaintance-ties]) ?other}))
   (effects
     (feel-fortune ?other ?prestige)
     (feel-attraction ?other ?prestige)))
 
 (reflex {?other attractiveness ?}:?attractiveness
-  (when (and (dirty-born) (neq ?other @self) {@self (closeness-labels acquaintance-closeness) ?other}))
+  (when (and (dirty-born) (neq ?other @self) {@self (labels-named-under [k acquaintance-ties]) ?other}))
   (effects (feel-attraction ?other ?attractiveness)))
 
 (reflex {?other friend ?companion}:?friend
   (when (and (dirty-born) (neq ?other @self) (neq ?companion @self)
-             {@self (closeness-labels acquaintance-closeness) ?other}))
+             {@self (labels-named-under [k acquaintance-ties]) ?other}))
   (effects (feel-company ?other ?companion ?friend)))
 
 ; What a man's standing is felt as, per unit of its pull: one judgment lands a feeling about where
