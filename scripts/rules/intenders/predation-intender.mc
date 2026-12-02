@@ -53,7 +53,7 @@
     ; invisibility. ARGMAX (not roulette) so the maintained kill locks onto ONE stable
     ; target instead of re-rolling the victim every deliberation.
     (role ?victim {?victim isa [k human], condition [k alive]}
-                  {@self spouse|fiancee|friend|lover|acquaintance|neighbour|enemy ?victim}
+                  {@self spouse|fiancee|friend|lover|acquaintance|neighbour ?victim}
                   {?victim age-band [k young-adult|middle-aged|mature|elderly]}
                   (none {@self (labels-under [k kin-group]) ?victim})
                   ; TYPE FLOOR (cacheable non-@excl overlap): the victim's hair includes the

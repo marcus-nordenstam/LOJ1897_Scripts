@@ -208,12 +208,11 @@ _
 :: realize-only
 .
 
-; The reified job application, identified by who submitted it + the post + org -
-; "the application you submitted for the clerk position at Lloyd's Bank".
-; submit is episodic (/past). The reader resolves it against his own submitted
-; application (@you -> the reader).
+; The reified job application, identified by who wrote it + the post + org -
+; "the application you submitted for the clerk position at Lloyd's Bank". The reader
+; resolves it against his own WRITE of it (@you -> the reader).
 "the application you submitted for the $job(NP) position at $org(NP)"
-(o [k application] {?_you submit /past @o} {@o job $job(NP)} {@o org $org(NP)})
+(o [k application] {?_you /past WRITE @o ?} {@o job $job(NP)} {@o org $org(NP)})
 .
 
 ; A post, identified by the org that keeps it and the org's own id for the seat - the codec
