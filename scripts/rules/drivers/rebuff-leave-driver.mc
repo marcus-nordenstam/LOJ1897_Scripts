@@ -9,7 +9,7 @@
     (when (and (in-talk @self ?talk) (averse-in ?talk) (not (agenda-for ?talk))
                (unsubstantial (bb-public-any ?talk bbk-hail))))
     (declare-utility want default)
-    (effects (maintain-intent {@self intent {@self SAY (formulaic [] rebuff-leave-taking) ?talk}} /caused_by ?part))))
+    (effects (maintain-proposal {@self say-goodbye ?talk (formulaic [] rebuff-leave-taking)} /caused_by ?part))))
 
 ; (averse-in ?talk) - another participant of ?talk is one @self is averse to.
 (define-func averse-in (?talk)

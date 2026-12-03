@@ -13,7 +13,7 @@
                (talked-out ?talk ?part))
           (poll (not (obliger-waiting ?talk))))
     (declare-utility want default)
-    (effects (maintain-intent {@self intent {@self SAY (formulaic [] leave-taking bye) ?talk}} /caused_by ?part))))
+    (effects (maintain-proposal {@self say-goodbye ?talk (formulaic [] leave-taking bye)} /caused_by ?part))))
 
 ; (obliger-waiting ?talk) - another participant of ?talk whose hail obliges @self spoke in it, or joined
 ; it, less than k-obliger-wait-minutes ago.

@@ -73,12 +73,10 @@
   (* (+ 1.0 (* k-strain-effort-per-band (strain-bands)))
      (- 1.0 (* k-industry-effort-pull (trait-pull ?industriousness)))))
 
-; (act-place ?act) - where ?act takes @self: the region its running requirement holds him within, else
-; what a walk ends at, else its target when that is a building, a unit or a space; @nothing when none.
+; (act-place ?act) - where ?act takes @self: what a walk ends at, else its target when that is a
+; building, a unit or a space; @nothing when none.
 (define-func act-place (?act)
-  (bind (act-region ?act) ?region)
-  (cond (case (is-object ?region) ?region)
-        (case (not (is-object ?act.target)) @nothing)
+  (cond (case (not (is-object ?act.target)) @nothing)
         (case (eq ?act.label go-to) ?act.target)
         (case (or (is-a ?act.target [k building]) (is-a ?act.target [k unit]) (is-a ?act.target [k space]))
               ?act.target)

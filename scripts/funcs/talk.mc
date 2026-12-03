@@ -371,11 +371,11 @@
 ; A reply he owes is no obligation of this kind: it lives on the line's record in the talk it was
 ; said in, and goes with that talk (bbk-line, boards/talk.mc).
 
-; (busy-refusal ?reason) - a refusal's reason says @self was busy: the act that outbid the hail, or
-; the talk he was in - never weariness of company.
+; (busy-refusal ?reason) - a refusal's reason says @self was busy: the act that outbid the hail, the
+; pursuit he was off on (under-way ..), or the talk he was in - never weariness of company.
 (define-func busy-refusal (?reason)
   (cond (case (is-relation ?reason) @true)
-        (else (not (eq ?reason weary)))))
+        (else (not (matches ?reason weary)))))
 
 ; (new-talk) - a new talk, a shared object, for @self to join. Taking up a hail
 ; makes one when neither man is in a talk.
@@ -717,8 +717,17 @@
 (define-func caught-up (?friend)
   (bind (what-talk @self) ?talk)
   (and (substantial ?talk)
-       (unsubstantial (news-for ?friend))
+       (not (news-worth-telling ?friend))
        (asked-and-answered ?friend ?talk)))
+
+; (news-worth-telling ?friend) - @self has news ?friend has not been told that earns something told to him
+; (told-worth): what the presented telling picks from. With none, he asks what is new with him instead.
+(define-func news-worth-telling (?friend)
+  (bind @false ?worth)
+  (for-each ?news (every {@self news ?})
+    (if (and (speech-worthy ?news.target ?friend) (> (told-worth [?news.target] ?friend) 0.0))
+        (then (bind @true ?worth) (break))))
+  ?worth)
 
 ; (remarked-in ?talk) - @self has made his smalltalk remark in ?talk: one a talk.
 (define-func remarked-in (?talk)
@@ -979,7 +988,7 @@
                        (substantial (any {@self inquire|respond ?participant ?}))
                        (substantial (any {@self catch-up|tell-gossip|get-acquainted ?participant}))
                        (wants-to-ask ?participant)
-                       (substantial (news-for ?participant))
+                       (news-worth-telling ?participant)
                        (substantial (gossip-for ?participant))))
               (then (bind @true ?more) (break))))))
   ?more)

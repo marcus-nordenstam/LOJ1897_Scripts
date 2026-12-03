@@ -1,5 +1,6 @@
 ; c11 smalltalk - in each of two homes far apart, two lodgers under one roof who have both seen the
-; day's weather. He counts her a friend and seeks her company with his news; she does not count him
+; day's weather. He counts her a friend and seeks her company with his news - he has just got engaged
+; to a woman of the other home; she does not count him
 ; one. The first home is presented (the bubble forms round the lodger): in that talk she is ill at
 ; ease and makes her remark on the weather, and he answers it - with a remark of his own or by
 ; agreeing. The second is not: there is no talk, so nobody is ill at ease in one, and smalltalk,
@@ -27,9 +28,9 @@
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
           want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver)
 
-; (c11-lodgers ?home ?lodger ?cook) - the two under ?home's roof know each other and have seen the
-; day's weather; he counts her a friend.
-(define-func c11-lodgers (?home ?lodger ?cook)
+; (c11-lodgers ?home ?lodger ?cook ?elsewhere) - the two under ?home's roof know each other and have seen
+; the day's weather; he counts her a friend and has news for her, engaged to a woman of ?elsewhere.
+(define-func c11-lodgers (?home ?lodger ?cook ?elsewhere)
   (talk-household ?home)
   (talk-knows-mealtimes ?lodger ?home)
   (talk-knows-mealtimes ?cook ?home)
@@ -39,7 +40,8 @@
   (enter-mind ?lodger)
   (observe ?cook): ?c11-friend
   (debug-befriend ?c11-friend)
-  (exit-mind))
+  (exit-mind)
+  (talk-engage ?lodger ?elsewhere [k female]))
 
 (define-func c11-startup ()
   (seed_property)
@@ -54,8 +56,8 @@
   (make-human ?far-home [k lower] [k female]): ?cook-u
   (cast cook-u ?cook-u)
   (initialize-minds)
-  (c11-lodgers ?home ?lodger ?cook)
-  (c11-lodgers ?far-home ?lodger-u ?cook-u))
+  (c11-lodgers ?home ?lodger ?cook ?far-home)
+  (c11-lodgers ?far-home ?lodger-u ?cook-u ?home))
 
 (define-func c11-validate ()
   (cast lodger): ?lodger

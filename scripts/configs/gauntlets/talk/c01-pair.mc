@@ -1,5 +1,5 @@
 ; c01 pair - in each of two homes far apart, a husband and wife under one roof, the house's supper
-; hour unknown to him. The first home is presented (the bubble forms round the opener): one hails the
+; hour unknown to him and long known to her, so she has no call to announce it. The first home is presented (the bubble forms round the opener): one hails the
 ; other - whichever hail lands first is taken up - he asks and she answers, and once neither has
 ; anything left to say one of them takes his leave and the other, left alone, leaves too. ONE
 ; talk: each holds his own talk, both in it, with a venue that opens and closes; when it is
@@ -48,7 +48,9 @@
   (found-household ?hailed)
   (found-household ?opener)
   (found-household ?hailed-u)
-  (found-household ?opener-u))
+  (found-household ?opener-u)
+  (talk-knows-mealtimes ?hailed ?home)
+  (talk-knows-mealtimes ?hailed-u ?far-home))
 
 (define-func c01-validate ()
   (cast opener): ?opener

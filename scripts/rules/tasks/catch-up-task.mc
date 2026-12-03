@@ -39,11 +39,3 @@
 (define-func asked-news (?friend ?talk)
   (is-belief (news-asked ?friend ?talk)))
 
-; (news-worth-telling ?friend) - @self has news ?friend has not been told that earns something told to him
-; (told-worth): what the presented telling picks from. With none, he asks what is new with him instead.
-(define-func news-worth-telling (?friend)
-  (bind @false ?worth)
-  (for-each ?news (every {@self news ?})
-    (if (and (speech-worthy ?news.target ?friend) (> (told-worth [?news.target] ?friend) 0.0))
-        (then (bind @true ?worth) (break))))
-  ?worth)

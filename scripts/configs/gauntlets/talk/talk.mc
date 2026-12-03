@@ -111,6 +111,21 @@
   (observe ?town)
   (exit-mind))
 
+; (talk-engage ?who ?home ?gender) - ?who has just got engaged to someone of ?gender from ?home: news
+; of his own he has told nobody. The other proposed or accepted where he stands and has gone home: he
+; knows that one by the look he had there. A belief seeded before the run is not born in it, so the
+; news the speech-value reflex would mint is seeded with it.
+(define-func talk-engage (?who ?home ?gender)
+  (make-human ?home [k lower] ?gender): ?ce-other
+  (spatial ?ce-other space /env): ?ce-other-room
+  (relocate ?ce-other (find-spot ?ce-other [/on_floor_of (spatial ?who space /env)] [/near ?who]))
+  (enter-mind ?who)
+  (observe ?ce-other): ?ce-fiance
+  (begin-belief {@self fiancee ?ce-fiance}): ?ce-engaged
+  (begin-belief {@self news ?ce-engaged})
+  (exit-mind)
+  (relocate ?ce-other (find-spot ?ce-other [/on_floor_of ?ce-other-room] [/near ?ce-other-room])))
+
 ; (left-talk ?who) - ?who ended his part in a talk himself: he said his goodbye to it, or, drawn
 ; away, gave his account of what drew him.
 (define-func left-talk (?who)

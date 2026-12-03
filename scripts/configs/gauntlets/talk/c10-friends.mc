@@ -46,10 +46,10 @@
   (talk-befriend ?first ?second)
   (talk-befriend ?first-u ?second-u)
   (talk-third-home ?home ?far-home): ?third-home
-  (talk-engage ?first ?third-home)
-  (talk-engage ?second ?third-home)
-  (talk-engage ?first-u ?third-home)
-  (talk-engage ?second-u ?third-home))
+  (talk-engage ?first ?third-home [k male])
+  (talk-engage ?second ?third-home [k male])
+  (talk-engage ?first-u ?third-home [k male])
+  (talk-engage ?second-u ?third-home [k male]))
 
 (define-func c10-validate ()
   (cast first): ?first
@@ -108,21 +108,6 @@
           (if (> ?unit-m ?third-m) (then (bind ?unit ?third) (bind ?unit-m ?third-m))))))
   (check (> ?third-m k-talk-apart-m))
   ?third)
-
-; (talk-engage ?woman ?home) - ?woman has just got engaged to a man of ?home: news of her own
-; she has told nobody. He proposed where she stands and has gone home: she knows him by the look she
-; had of him there. A belief seeded before the run is not born in it, so the news the speech-value
-; reflex would mint is seeded with it.
-(define-func talk-engage (?woman ?home)
-  (make-human ?home [k lower] [k male]): ?ce-man
-  (spatial ?ce-man space /env): ?ce-man-room
-  (relocate ?ce-man (find-spot ?ce-man [/on_floor_of (spatial ?woman space /env)] [/near ?woman]))
-  (enter-mind ?woman)
-  (observe ?ce-man): ?ce-fiance
-  (begin-belief {@self fiancee ?ce-fiance}): ?ce-engaged
-  (begin-belief {@self news ?ce-engaged})
-  (exit-mind)
-  (relocate ?ce-man (find-spot ?ce-man [/on_floor_of ?ce-man-room] [/near ?ce-man-room])))
 
 ; (is-engagement-known ?other) - in a mind: @self knows whom ?other is engaged to.
 (define-func is-engagement-known (?other)
