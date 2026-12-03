@@ -5,8 +5,8 @@
 ; ----------------------------------------------------------------------------
 
 
-; seed-founding-match ?groom ?bride ?day - the two are pledged to wed on ?day: each owes the other
-; the wedding, and knows the other's name and that they share his home.
+; seed-founding-match ?groom ?bride ?day - the two are pledged to wed on ?day: each is the other's
+; fiancee and owes him the wedding, and knows the other's name and that they share his home.
 (define-func seed-founding-match (?groom ?bride ?day)
   (seed-match-half ?groom ?bride)
   (seed-match-half ?bride ?groom)
@@ -16,6 +16,7 @@
   (seed-housemate-half ?self ?other)
   (enter-mind ?self)
   (observe ?other): ?smh-other
+  (begin-belief {@self fiancee ?smh-other})
   (begin-belief {@self obligation {@self wed ?smh-other} ?smh-other})
   (exit-mind))
 
