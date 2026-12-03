@@ -534,7 +534,7 @@
         (white-arsenic (.facets conspicuous))
         (strychnine (.facets conspicuous))
         (oxalic-acid (.facets conspicuous)))
-      ; Combustible accelerants. The (facets burn_fuel) flag is what
+      ; Combustible accelerants. The (facets burn-fuel) flag is what
       ; perpetration's immolate / arson methods key on, not the
       ; parent kind.
       (whiskey (.facets burn-fuel))
@@ -593,7 +593,7 @@
             (.. manor townhouse rowhouse farmhouse chapel))
           (commercial-building
             (.. office)
-            ; (facets public_space) flag on open-to-public
+            ; (facets public-space) flag on open-to-public
             ; leaves: any actor is welcome_at without a personal
             ; invitation. Authored per-leaf so private
             ; commercial spaces (office / factory / warehouse /
@@ -618,13 +618,13 @@
             ; staffed at sim start by the govt-bootstrap pass
             ; (public_orgs.hsc), and the venues the interest activity
             ; aspect sends enthusiasts to (activity plan L5). All
-            ; open-to-public, so they carry the public_space facet.
+            ; open-to-public, so they carry the public-space facet.
             (library-building (.facets public-space))
             (museum-building (.facets public-space))
             (meeting-hall-building (.facets public-space))
             (sports-ground-building (.facets public-space))
             ; Private members' club premises (activity plan L8). NOT
-            ; public_space - a club is members-only, so a non-member is
+            ; public-space - a club is members-only, so a non-member is
             ; not welcome_at without invitation. The club aspect convenes
             ; the member-register here (clubhouse co-presence). Split by
             ; club type: athletic (sporting) vs social (gentlemen's).

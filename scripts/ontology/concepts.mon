@@ -63,7 +63,7 @@
 
   ; A barrier's lock state (@excl). The lock-status attr on a door / window / drawer;
   ; a part loads unlocked. Perceived on sight so a thief can case it. A shut barrier
-  ; holding a nav_locked value stops every walk that meets it.
+  ; holding a nav-locked value stops every walk that meets it.
   (lock-status
     (locked (.facets nav-locked))
     (.. unlocked))

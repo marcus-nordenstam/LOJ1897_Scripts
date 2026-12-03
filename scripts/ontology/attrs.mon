@@ -313,7 +313,7 @@
 ; when it concludes, so a part half way through a swing still reads what it was.
 ; (nav-gate): on a movable barrier, the attr whose value decides whether the opening it
 ; closes lets a body through - a nav-passable value (concepts.mon) does. (nav-lock): the one
-; attr whose nav_locked value keeps a shut barrier shut.
+; attr whose nav-locked value keeps a shut barrier shut.
 (.attr opening-status (.default shut) (.per obs) (.auto-percept) (.nav-gate))
 (.attr lock-status (.default unlocked) (.per obs) (.auto-percept) (.nav-lock))
 ; How far open, 0 shut .. 1 fully open: the pose (articulate ..) swings or slides a part to.

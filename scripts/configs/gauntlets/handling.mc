@@ -80,14 +80,15 @@
 (define-func handling-owe (?payer ?payee)
   (pile-add (attr ?payer carrying-cash-pile) (* 2 k-blackmail-coins))
   (bind (time seconds) ?told)
-  (bind (+ ?told (seconds k-handling-debt-days d)) ?deadline)
+  (bind (day-interval (+ ?told (seconds k-handling-debt-days d))) ?deadline)
+  (bind (between ?told ?deadline) ?window)
   (enter-mind ?payer)
   (observe ?payee): ?creditor
-  (begin-belief {?creditor terms @self (consequence -{@self pay ?creditor /succ /during ?told ?deadline} {?creditor expose @self} ?deadline)})
+  (begin-belief {?creditor terms @self (consequence -{@self pay ?creditor /succ /during ?window} {?creditor expose @self} ?deadline)})
   (exit-mind)
   (enter-mind ?payee)
   (observe ?payer): ?debtor
-  (begin-belief {@self terms ?debtor (consequence -{?debtor pay @self /succ /during ?told ?deadline} {@self expose ?debtor} ?deadline)})
+  (begin-belief {@self terms ?debtor (consequence -{?debtor pay @self /succ /during ?window} {@self expose ?debtor} ?deadline)})
   (exit-mind))
 
 ; Whether ?man still holds a threat over anyone.

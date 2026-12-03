@@ -1,11 +1,12 @@
 ; ----------------------------------------------------------------------------
 ; coerce ?victim - press a threat on the victim: reach him and SAY it aloud, a conditional he
 ; adopts and anyone in earshot hears - pay me by the deadline or I expose you:
-; {@self terms ?victim (consequence -{?victim pay @self /succ /during <told> <deadline>}
-; {@self expose ?victim} <deadline>)}. Said, @self holds the same threat as his commitment
-; (intenders/terms-intender.mc carries it out, thinks/terms-think.mc lets it lapse). The told time rides the
-; running task, so the threat he holds names the window he spoke. The deed is recorded by
-; method - blackmail when @self holds leverage, else threaten_violence.
+; {@self terms ?victim (consequence -{?victim pay @self /succ /during <told to deadline>}
+; {@self expose ?victim} <deadline>)}, the deadline the whole day the grace ends on. Said, @self
+; holds the same threat as his commitment (intenders/terms-intender.mc carries it out,
+; thinks/terms-think.mc lets it lapse). The deadline and window ride the running task, so the
+; threat he holds names the window he spoke. The deed is recorded by method - blackmail when
+; @self holds leverage, else threaten_violence.
 ; ----------------------------------------------------------------------------
 
 
@@ -27,26 +28,30 @@
                  -{@self terms ?victim ?}))
       (declare-utility always-pick)
       (effects
-        (if (not (bb-any ?coerce told))
-            (then (bb-write ?coerce told (time seconds))))
-        (bind (bb-read ?coerce told) ?told)
-        (bind (+ ?told (seconds k-threat-grace-days d)) ?deadline)
+        (if (not (bb-any ?coerce deadline))
+            (then (bind (time seconds) ?told)
+                  (bind (day-interval (+ ?told (seconds k-threat-grace-days d))) ?due)
+                  (bb-write ?coerce deadline ?due)
+                  (bb-write ?coerce window (between ?told ?due))))
+        (bind (bb-read ?coerce deadline) ?deadline)
+        (bind (bb-read ?coerce window) ?window)
         (maintain-intent
           {@self intent {@self SAY (msg /utterable []
                         {@self terms ?victim
-                          (consequence -{?victim pay @self /succ /during ?told ?deadline} {@self expose ?victim} ?deadline)})
+                          (consequence -{?victim pay @self /succ /during ?window} {@self expose ?victim} ?deadline)})
                       ?victim}})))
     (try
       (belief {@self SAY (msg ? {@self terms ?victim ?}) ?victim /succ /caused_by ?coerce}
         (effects
-          (bind (bb-read ?coerce told) ?told)
-          (bind (+ ?told (seconds k-threat-grace-days d)) ?deadline)
+          (bind (bb-read ?coerce deadline) ?deadline)
+          (bind (bb-read ?coerce window) ?window)
           (begin-belief {@self terms ?victim
-                          (consequence -{?victim pay @self /succ /during ?told ?deadline} {@self expose ?victim} ?deadline)})
+                          (consequence -{?victim pay @self /succ /during ?window} {@self expose ?victim} ?deadline)})
           (if (any {?victim lover|HAVE-SEX-WITH|terms|hire-assassin|kill ? /ever})
               (then (record-crime @self ?victim blackmail coerce @u @u))
               (else (record-crime @self ?victim threaten_violence coerce @u @u)))
-          (bb-clear ?coerce told)
+          (bb-clear ?coerce deadline)
+          (bb-clear ?coerce window)
           (set-outcome ?coerce /succ))))
     (try
       (when (not (alive ?victim)))
