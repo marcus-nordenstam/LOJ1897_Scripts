@@ -42,7 +42,7 @@
     ; cached set by believed wealth and binds the single richest. The wealth
     ; floor is enforced in (when) on the winner.
     (role ?benefactor {?benefactor isa [k human], condition [k alive]}
-      {@self mother|father|parent|spouse|sibling ?benefactor}
+      {@self parent|spouse|sibling ?benefactor}
       {?benefactor wealth ?benefactor-wealth}:?wealth_bond
       (select (score ?benefactor-wealth) (policy argmax))
       ; The benefactor's HEIR, role-cast via the object-cache JOIN: the cross-role filter
@@ -57,7 +57,7 @@
       ; than the strict eldest. No omniscient (heir-apparent ...) kin-graph read.
       (role ?heir {?heir isa [k human], condition [k alive]}
                   {?heir age-band [k youth|young-adult|middle-aged|mature|elderly]}
-        {?heir mother|father|parent|spouse|sibling ?benefactor}
+        {?heir parent|spouse|sibling ?benefactor}
         (select (policy first-match))
 
         ; The REASON: @self's belief in the benefactor's wealth (the appetitive motive).

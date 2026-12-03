@@ -4,6 +4,6 @@
 ; (funcs/family.mc).
 ; ----------------------------------------------------------------------------
 
-(reflex {?child parent|mother|father ?parent}
+(reflex {?child parent ?parent}
   (when (dirty-born))
   (effects (parent-families ?child ?parent)))

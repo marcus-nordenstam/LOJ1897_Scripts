@@ -5,7 +5,7 @@
 ; child of hers was born into it; a marriage ended by a death changes no family.
 ; ----------------------------------------------------------------------------
 
-(reflex {?partner spouse|husband|wife ?other /ever}:?spouse
+(reflex {?partner spouse ?other /ever}:?spouse
   (when (or (dirty-born) (dirty-ended)))
   (effects
     (cond (case (not (dirty-ended)) (wed-families (husband-in ?spouse) (wife-in ?spouse)))
