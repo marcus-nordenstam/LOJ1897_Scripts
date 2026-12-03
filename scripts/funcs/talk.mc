@@ -1312,9 +1312,17 @@
 ; (player-line ?line ?owed) - ?line as the player says it: when it answers ?owed, the man's question
 ; he owes a reply (owed-question), a reply to it, as a man's own answer is (answer-to).
 (define-func player-line (?line ?owed)
-  (cond (case (and (is-belief ?owed) (matches ?line (msg ?..)))
+  (cond (case (and (is-belief ?owed) (matches ?line (msg ?..)) (answers-question ?line ?owed))
               (as-reply-to (add-func-qual ?line /reply) ?owed))
         (else ?line)))
+
+; (answers-question ?line ?owed) - the line ?line answers the question the line ?owed asked: a bare value,
+; or a fact of what it asks. "This knife is yours", said to "What do people call you?", answers
+; nothing: it is a line of its own.
+(define-func answers-question (?line ?owed)
+  (bind (clausify (nth k-msg-first-content-field ?owed.target)) ?asked)
+  (bind (head (msg-sentences ?line)) ?said)
+  (or (not (is-clause ?asked)) (not (is-clause ?said)) (eq ?said.label ?asked.label)))
 
 ; (player-goodbye ?npc) - the player leaves the talk with ?npc, and the answer is
 ; the line he takes his leave with. He comes off its board and its has-more set, and his hail of
