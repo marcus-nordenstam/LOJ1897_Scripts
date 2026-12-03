@@ -151,10 +151,11 @@
 
 ; True when @self lives by night: his working hours hold last night's midnight or tonight's.
 (define-func lives-by-night ()
-  (flip (none {@self job ?})
+  (any {@self job ?}): ?lbn-job
+  (flip (unsubstantial ?lbn-job)
         @false
-        (or (working-at (any {@self job ?}).target (time date))
-            (working-at (any {@self job ?}).target (+ (next-end (day-interval (time seconds)) (time seconds)) 1)))))
+        (or (working-at ?lbn-job.target (time date))
+            (working-at ?lbn-job.target (+ (next-end (day-interval (time seconds)) (time seconds)) 1)))))
 
 ; A jump window opens at the town's waking hour after a month nobody lived: the body is the one a
 ; night's sleep leaves - rested, calm, sober, as hungry as the night's fast made him, aching only

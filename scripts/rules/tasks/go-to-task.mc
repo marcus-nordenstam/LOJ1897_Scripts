@@ -51,7 +51,7 @@
 (define-func go-sight-spot (?dest)
   (cond (case (and (not (is-a ?dest [k space])) (substantial (tolerate (spatial ?dest bounds))))
               (go-travel-spot ?dest))
-        (case (substantial (tolerate (spatial ?dest space))) (travel-spot (spatial ?dest space)))
+        (case (substantial (tolerate (spatial ?dest space)): ?gss-space) (travel-spot ?gss-space))
         (else @fail)))
 
 ; The spot the next WALK heads for: where he will stand by ?dest once he sees it, else toward the

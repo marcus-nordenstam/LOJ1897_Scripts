@@ -17,7 +17,7 @@
 (define-func place-holding (?space)
   (cond (case (unsubstantial ?space) @nothing)
         (case (or (is-a ?space [k building]) (is-a ?space [k unit])) ?space)
-        (case (substantial (tolerate (spatial ?space unit))) (spatial ?space unit))
+        (case (substantial (tolerate (spatial ?space unit)): ?ph-unit) ?ph-unit)
         (else (tolerate (spatial ?space building)))))
 
 ; ?place is one premises - one home, one shop: a unit, or a building holding no unit he knows.
