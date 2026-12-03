@@ -76,8 +76,7 @@
   ; the proper feel the impropriety of the mismatch most keenly.
   (belief {@self decorum ?decorum} 
                 {@self lover ?}
-                -{@self fiancee ?}
-                -{@self spouse ?}
+                -{@self fiancee|spouse ?}
     ; The lover beneath the jilter's station (at least one class below).
     (role ?jilted {?jilted isa [k human], condition [k alive]}
                   {@self lover ?jilted}

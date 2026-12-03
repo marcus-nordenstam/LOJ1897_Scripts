@@ -16,7 +16,6 @@
   (cooldown 1 m try-once)
   (role ?paramour {?paramour isa [k human], condition [k alive]}
                   {@self HAVE-SEX-WITH ?paramour /ever}
-                  -{@self spouse ?paramour}
-                  -{@self lover ?paramour}
+                  -{@self spouse|lover ?paramour}
     (when (< (days-since-last <{@self HAVE-SEX-WITH ?paramour /ever}>:@o) 365))
     (effects (begin-belief {@self lover ?paramour}))))

@@ -27,13 +27,12 @@
     (role ?bride {?bride isa [k human], condition [k alive]}
                  {?bride gender [k female]}
                  {?bride age-band [k young-adult|middle-aged|mature|elderly]}
-                 -{?bride spouse ?}
+                 -{?bride spouse|lover ?}
                  ;; Not already spoken-for (he avoids a woman he KNOWS is engaged or
                  ;; attached; a secret he has not heard does not stop the match).
                  (or -{?bride fiancee ?} {?bride fiancee @self})
                  (or -{@self fiancee ?} {@self fiancee ?bride})
                  {@self fancy|desire|crave ?bride}:?fancy
-                 -{?bride lover ?}
                  ;; A fallen woman (divorced for adultery) is shut out absolutely.
                  -{?bride prototype [k fallen-woman]}
                  -{?bride repute [k scandalous]}

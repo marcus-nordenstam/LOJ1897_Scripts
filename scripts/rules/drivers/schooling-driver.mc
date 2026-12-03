@@ -50,8 +50,7 @@
   ; primary-school-curriculum]}) the role drops and the goal ends. The act never ends the goal.
   (belief {@self breeding ?breeding}
               {@self age ?age}
-              -{@self school-grades [k primary-school-curriculum] ?}
-              -{@self study [k primary-school-curriculum]}
+              -{@self school-grades|study [k primary-school-curriculum] ?}
 
     ; ONSET: the breeding-squared class-gate (chance) is rolled at the fire and LOCKED once
     ; holding (it re-rolls each month until it lands), routing an upper child (breeding
@@ -77,8 +76,7 @@
   (belief {@self breeding ?breeding}
               {@self age ?age}
               {@self school-grades [k primary-school-curriculum] ?}
-              -{@self school-grades [k secondary-school-curriculum] ?}
-              -{@self study [k secondary-school-curriculum]}
+              -{@self school-grades|study [k secondary-school-curriculum] ?}
               -{@self job.salary ?}
 
     ; ONSET: the middle+ breeding-squared (chance) is rolled at the fire and LOCKED once holding.

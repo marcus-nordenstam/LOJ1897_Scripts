@@ -14,16 +14,14 @@
                     {@self child ?daughter}
                     {?daughter gender [k female]}
                     {?daughter age-band [k young-adult]}
-                    -{?daughter spouse ?}
-                    -{?daughter fiancee ?}
+                    -{?daughter spouse|fiancee ?}
                     (select (policy first-match))
       (role ?groom {?groom isa [k human], condition [k alive]}
                    {?groom gender [k male]}
                    {?groom name ?}
                    {?groom age-band [k young-adult|middle-aged]}
                    {?groom class-situation ?class}
-                   -{?groom spouse ?}
-                   -{?groom fiancee ?}
+                   -{?groom spouse|fiancee ?}
                    (none {@self (labels-under [k kin-group]) ?groom})
                    (select (policy first-match))
         (when (latch-eval (chance 0.02)))
