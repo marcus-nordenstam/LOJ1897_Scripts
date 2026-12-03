@@ -10,7 +10,7 @@
 
 
 (action {@self SUPER-RUN ?dest}:?SUPER-RUN
-  (salient)
+  (flags salient)
   (inherit WALK)
   (presentation
     (proc-anim procedural_locomotion)

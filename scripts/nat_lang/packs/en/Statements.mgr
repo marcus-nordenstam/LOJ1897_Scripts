@@ -1415,7 +1415,7 @@ $form(FORM)
 {$sub_np(NP) /pres skill-level $kind(KIND|/isa|domain) [k competent|proficient|virtuoso]} .
 
 ; --- KNOWN ABSENCE -----------------------------------------------------------
-; What a man knows he lacks: a question about a (self-known) state of his own that comes up
+; What a man knows he lacks: a question about a (flags self-known) state of his own that comes up
 ; short is answered with the searched clause negated, the asked field a wildcard. The asked
 ; rungs pick the wording, so each phrasing of the question gets its own answer.
 " $sub_np(NP) can't do anything "

@@ -27,7 +27,7 @@
   (motor legs-motor)
   (category enter-talk (scope (talk-with ?partner)))
   (tar @excl [k human] @object)
-  (preparatory)
+  (flags preparatory)
   (success-cond (in-same-talk @self ?partner))
   (opening-transition
     (give-up 2 min)

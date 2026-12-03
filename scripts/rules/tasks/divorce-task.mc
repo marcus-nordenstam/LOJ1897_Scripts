@@ -17,7 +17,7 @@
 
 (task {@self divorce ?partner}:?divorce
   (belief-timeout 2 h)
-  (flag news-worthy) (facets gossip-worthy) (tell-rank 8)
+  (flags news-worthy) (facets gossip-worthy) (tell-rank 8)
   (tar [k human] @object)
   (init
     (expect {?partner gender [k female]} "divorce: only a husband puts a wife away"))

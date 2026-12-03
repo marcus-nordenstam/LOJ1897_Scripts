@@ -8,7 +8,7 @@
 ; NOTE: "isa" (kind attr) is auto-created on every population - no need to declare it.
 
 ; Lifecycle dates (used by historical sim; persist into interactive).
-(.attr birth-date (.type date) (.spec-attr date) (.per feel) (.flag talkable) (.describe-in age) (.persistence fixed year))
+(.attr birth-date (.type date) (.spec-attr date) (.per feel) (.flags talkable) (.describe-in age) (.persistence fixed year))
 (.attr death-date (.type date) (.state-flags-tar @excl) (.imperceptible))
 (.attr death-cause (.imperceptible))
 
@@ -77,7 +77,7 @@
 ; Demographics
 (.attr game-role (.per obs) (.auto-percept) (.unaware))
 ; A man's age in whole years, felt by him: stamped on his birthday by refresh-age (funcs/age.mc).
-(.attr age (.type int) (.range 0 120) (.per feel) (.state-flags-tar @excl) (.flag talkable) (.describe-in age))
+(.attr age (.type int) (.range 0 120) (.per feel) (.state-flags-tar @excl) (.flags talkable) (.describe-in age))
 ; Perceptible life-stage (the @excl concept + its 8 band kinds live in
 ; concepts.mon). age-band is what anyone SEES on sight - kind/gender/age-band are
 ; visible even to strangers - so it is (auto-percept): a mind that observes a
@@ -185,7 +185,7 @@
 (.attr social-hunger (.type float) (.range -1 1) (.imperceptible) (.think-mutable) (.state-flags-tar @excl))
 
 ; What he has drunk and not yet cleared, 0..1: DRINK adds to it, run_physiology clears it.
-(.attr intoxication (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.think-mutable) (.state-flags-tar @excl) (.continuous) (.belief-timeout 2 h))
+(.attr intoxication (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.think-mutable) (.state-flags-tar @excl) (.flags continuous) (.belief-timeout 2 h))
 
 ; Gambling addiction, 0..1 (1 = morbidly addicted) - a behavioural addiction,
 ; the standing DISPOSITION to gamble (not an act, not a specific game). The
@@ -312,12 +312,12 @@
 ; A part loads SHUT and UNLOCKED. The act that moves a part writes its opening-status once,
 ; when it concludes, so a part half way through a swing still reads what it was.
 ; (nav-gate): on a movable barrier, the attr whose value decides whether the opening it
-; closes lets a body through - a nav_passable value (concepts.mon) does. (nav-lock): the one
+; closes lets a body through - a nav-passable value (concepts.mon) does. (nav-lock): the one
 ; attr whose nav_locked value keeps a shut barrier shut.
 (.attr opening-status (.default shut) (.per obs) (.auto-percept) (.nav-gate))
 (.attr lock-status (.default unlocked) (.per obs) (.auto-percept) (.nav-lock))
 ; How far open, 0 shut .. 1 fully open: the pose (articulate ..) swings or slides a part to.
-(.attr open-amount (.type float) (.range 0 1) (.default 0) (.per obs) (.auto-percept) (.continuous))
+(.attr open-amount (.type float) (.range 0 1) (.default 0) (.per obs) (.auto-percept) (.flags continuous))
 ; A door's hinge: the side of its own box it swings about, and the signed degrees of a
 ; full swing (negative swings the other way).
 (.attr hinge-side (.type kind side) (.default right) (.imperceptible))

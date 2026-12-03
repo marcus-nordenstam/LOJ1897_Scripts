@@ -143,7 +143,7 @@
         (.attrs variant birth-date color condition writing title addressee
                addressee-duty destination blemishes scribbles worn-on))
       (.population (.cap 32768) (.blocks-spots) (.non-occluder))
-      (container (+ .flag totable) (.flag totable)
+      (container (+ .flags totable) (.flags totable)
         (.. drinking-glass)
         ; Table-service vessels - the poison-delivery layer's concrete
         ; props. The victim's drink (a wine / tea fluid) sits in one of
@@ -153,12 +153,12 @@
         (.. cup decanter)
         (jewelry-box (.price 25)))
       ; Currency - the unit a coin pile counts: cash is a pile whose content-kind is coin.
-      (coin (.price 1) (.flag totable))
+      (coin (.price 1) (.flags totable))
       ; Worn things. A garment binds to a wearable socket of the body (tops, bottoms,
       ; coats, cloaks, belts, neckwear, chestwear, gloves); an accessory is worn or
       ; carried without binding to the body (hats, eyewear, footwear, jewelry). The
       ; garment tools list a thing as wearable when its kind sits under either.
-      (accessory (+ .flag totable) (.flag totable)
+      (accessory (+ .flags totable) (.flags totable)
         (.. cufflink umbrella backpack)
         (ring (.worn-on ring-finger)
           (.. engagement-ring wedding-band))
@@ -172,19 +172,19 @@
         (footwear (.worn-on feet)
           (.. boots shoes))
         ; Worn over the head it hides the hair: a man in a hood is known, his hair is not seen.
-        (hood (.worn-on head) (.flag covers))
+        (hood (.worn-on head) (.flags covers))
         ; Worn to hide who the wearer is, showing what it carries in place of his own - a wig its hair,
         ; a false beard its facial hair - or, a mask, nothing of the lower face beneath it. Two worn on
         ; the face hide it, and so does a mask alone: then he is faceless to every look.
-        (disguise-piece (+ .flag disguise) (.flag disguise)
+        (disguise-piece (+ .flags disguise) (.flags disguise)
           (.decorations (.attrs hair facial-hair nose))
           (.population (.cap 256) (.non-occluder))
-          (wig (.worn-on head) (.flag covers))
+          (wig (.worn-on head) (.flags covers))
           (false-beard (.worn-on face))
           (false-moustache (.worn-on face))
           (putty-nose (.worn-on face))
-          (face-mask (.worn-on lower-face) (.flag covers hides-face))))
-      (garment (+ .flag totable) (.flag totable) (.worn-on torso)
+          (face-mask (.worn-on lower-face) (.flags covers hides-face))))
+      (garment (+ .flags totable) (.flags totable) (.worn-on torso)
         ; Grouped by the body part a garment is worn on: the torso unless a group says otherwise.
         (.. police-uniform)
         (dress
@@ -212,7 +212,7 @@
       ; that CAN be used to harm (a bust, a candlestick, a knife) live
       ; under their natural parent kinds and pick up the relevant
       ; (facets bludgeon / pierce / ...) instead.
-      (weapon (+ .flag totable) (.flag totable)
+      (weapon (+ .flags totable) (.flags totable)
         (dagger (.facets pierce))
         (stiletto (.facets pierce))
         (sword (.facets slash pierce))
@@ -236,22 +236,22 @@
           (dynamite-stick (.facets conspicuous))))
       ; Kitchen / table-service blades. Knife is the canonical sub-kind;
       ; cleaver is the heavy-bladed chopping variant.
-      (cutlery (+ .flag totable) (.flag totable)
+      (cutlery (+ .flags totable) (.flags totable)
         (knife (.facets pierce slash) (.price 2))
         (cleaver (.facets slash chop bludgeon) (.price 3)))
       ; Decorative sculpture (the canonical Victorian crime-novel
       ; improvised bludgeon).
-      (sculpture (+ .flag totable) (.flag totable)
+      (sculpture (+ .flags totable) (.flags totable)
         (bust (.facets bludgeon)))
       ; Cordage. Natural taxonomic parent for rope-like materials. The
       ; strangle facet covers garrotte / hang use.
-      (cordage (+ .flag totable) (.flag totable)
+      (cordage (+ .flags totable) (.flags totable)
         (rope (.facets strangle) (.price 1))
         (twine (.facets strangle))
         (garrotte-wire (.facets strangle)))
       ; Household textiles. Bedding / linen. The smother facet covers
       ; smother / suffocate use.
-      (textile (+ .flag totable) (.flag totable)
+      (textile (+ .flags totable) (.flags totable)
         (pillow (.facets smother))
         (bedsheet (.facets smother strangle))
         (towel (.facets smother))
@@ -260,18 +260,18 @@
       ; (the brass-base variety); an oil-lamp carries fuel as well as
       ; being an ignition source.
       (lighting
-        (candle (.flag totable) (.facets ignite))
-        (candlestick (.flag totable) (.facets bludgeon ignite) (.price 12))
-        (oil-lamp (.flag totable) (.facets ignite burn-fuel) (.price 4))
-        (lantern (.flag totable) (.facets ignite))
+        (candle (.flags totable) (.facets ignite))
+        (candlestick (.flags totable) (.facets bludgeon ignite) (.price 12))
+        (oil-lamp (.flags totable) (.facets ignite burn-fuel) (.price 4))
+        (lantern (.flags totable) (.facets ignite))
         (gas-lamp (.facets ignite))
         (chandelier (.facets ignite)))
       ; Fire-starting implements that aren't themselves a light fixture.
-      (fire-starter (+ .flag totable) (.flag totable)
+      (fire-starter (+ .flags totable) (.flags totable)
         (matches (.facets ignite))
         (tinderbox (.facets ignite)))
       ; Tools - purpose-built craft / labour implements.
-      (tools (+ .flag totable) (.flag totable)
+      (tools (+ .flags totable) (.flags totable)
         (hammer (.facets bludgeon) (.price 2))
         (awl (.facets pierce))
         (.. chisel)
@@ -282,60 +282,60 @@
       ; Surgical instruments - a hospital / surgeon's sharps. They pierce
       ; and slash like any blade, so they satisfy the same perpetration
       ; facet gates (a surgeon killing with a scalpel is the in-period case).
-      (surgical-instrument (+ .flag totable) (.flag totable)
+      (surgical-instrument (+ .flags totable) (.flags totable)
         (scalpel (.facets pierce slash))
         (lancet (.facets pierce))
         (bone-saw (.facets slash chop)))
       ; Physician's carry-bag, holds substance bottles.
-      (medical-bag (.flag totable))
+      (medical-bag (.flags totable))
       ; Stoppered glass containers - the generic carriable vessel. There
       ; is NO `poison_bottle` kind: a bottle is just a bottle, and the
       ; poison it holds is a `toxin` fluid with its own fill level.
-      (bottle (.flag totable))
+      (bottle (.flags totable))
       ; Clocks and timepieces. Inert household time-keeping props; a stopped
       ; mantel / grandfather clock is the classic time-of-death clue.
       (timepiece
         (.. wall-clock)
-        (mantel-clock (.price 12) (.flag totable))
+        (mantel-clock (.price 12) (.flags totable))
         (.. grandfather-clock))
       ; Decorative ornaments - inert scene dressing the detective searches.
-      (ornament (+ .flag totable) (.flag totable)
+      (ornament (+ .flags totable) (.flags totable)
         (figurine (.price 8))
         (.. painting mirror taxidermy photograph vase))
       ; Floor coverings - rugs / carpets (the body-under-the-rug clue).
-      (floor-covering (+ .flag totable) (.flag totable)
+      (floor-covering (+ .flags totable) (.flags totable)
         (rug
           (.. rag-rug persian-rug)))
       ; Scientific / observation instruments - a gentleman's study pieces.
-      (scientific-instrument (+ .flag totable) (.flag totable)
+      (scientific-instrument (+ .flags totable) (.flags totable)
         (.. globe telescope))
       ; Household / kitchen utility goods. Inert (no weapon facet) so they
       ; furnish rooms without flooding the improvised-weapon pool; the
       ; cutting goods that ARE weapons live under `cutlery`.
       (houseware
         (.. stove coal-scuttle wash-basin washtub)
-        (chamber-pot (.flag totable))
-        (broom (.flag totable))
-        (cooking-pot (.flag totable))
-        (pitcher (.flag totable))
-        (sewing-kit (.flag totable))
-        (flatiron (.flag totable))
-        (tin-cup (.flag totable))
-        (tin-plate (.flag totable))
-        (teacup (.flag totable))
-        (inkstand (.flag totable)))
+        (chamber-pot (.flags totable))
+        (broom (.flags totable))
+        (cooking-pot (.flags totable))
+        (pitcher (.flags totable))
+        (sewing-kit (.flags totable))
+        (flatiron (.flags totable))
+        (tin-cup (.flags totable))
+        (tin-plate (.flags totable))
+        (teacup (.flags totable))
+        (inkstand (.flags totable)))
       ; Tea / dinner services - class-signalling tableware (a silver service
       ; marks an upper-class home).
-      (tableware (+ .flag totable) (.flag totable)
+      (tableware (+ .flags totable) (.flags totable)
         (tea-set (.price 10))
         (silver-tea-service (.price 30))
         (china-service (.price 20)))
       ; Parlour games. (`game` proper is a concepts.mon activity object; these
       ; are the physical play sets.)
-      (parlour-game (+ .flag totable) (.flag totable)
+      (parlour-game (+ .flags totable) (.flags totable)
         (.. chess-set playing-cards))
       (collection
-        (stack (+ .flag totable) (.flag totable)
+        (stack (+ .flags totable) (.flags totable)
           (.decorations
             (.spatials -grip -in-stack items)
             (.attrs -color -condition -writing -title -addressee -addressee-duty
@@ -372,7 +372,7 @@
             (.attrs -color -condition -writing -title -addressee -addressee-duty
                    -destination -blemishes -scribbles content-kind count dish))
           (.population (.cap 16384))))
-      (sporting-gear (+ .flag totable) (.flag totable)
+      (sporting-gear (+ .flags totable) (.flags totable)
         (ball
           (.. football))
         (cricket-bat (.facets bludgeon)))
@@ -380,7 +380,7 @@
       ; inherit the prop archetype (writing + obb + in-stack attrs), so
       ; create-entity can create them; the org / property documents the
       ; historical sim builds depend on that.
-      (document (+ .flag totable) (.flag totable)
+      (document (+ .flags totable) (.flags totable)
         (.decorations (.states declares-org author write-date))
         (.. diploma)
         ; A letter is said by its envelope: "your letter to me of the 14th".
@@ -545,7 +545,7 @@
     ; poisoning a food vessel uses the same `add_substance` task as
     ; fluids. Sub-kinds are starter content; extend as authored arcs
     ; demand more variants.
-    (food (+ .flag totable) (.flag totable)
+    (food (+ .flags totable) (.flags totable)
       (.decorations
         (.spatials gripped-by space bounds)
         (.attrs variant bites))
@@ -636,7 +636,7 @@
     ; A vehicle is an enclosure that moves: its composition is a building's - a wagon's one
     ; room, a train-car's compartments and corridor, a ship's cabins, saloon and holds. A
     ; movable container: its spaces and everything loose in them ride it.
-    (vehicle (.composition enclosure) (+ .flag movable_container) (.flag movable_container)
+    (vehicle (.composition enclosure) (+ .flags movable-container) (.flags movable-container)
       (.decorations
         (.attrs variant birth-date struct-status)
         (.spatials bounds))
@@ -651,7 +651,7 @@
       ; container - its compartment space parts (an open one for what it holds, a hidden one
       ; where it has one) and everything loose in them ride it. Never a prop: nothing grips
       ; or carries a drawer, and nothing presents it on its own.
-      (drawer (.flag movable_container)
+      (drawer (.flags movable-container)
         (.decorations
           (.attrs open-amount drawer-travel)
           (.attr opening-status (.auto-percept) (.ext-per obs))
@@ -723,14 +723,14 @@
         (.. wall)
         ; A sign on a structure's face carries no text of its own: an address-sign shows its
         ; building's `address`, its name with it when the building has one.
-        (exterior-sign (+ .flag exterior) (.flag exterior)
+        (exterior-sign (+ .flags exterior) (.flags exterior)
           (.. address-sign))
         ; A passage is a way through a wall and never a space: nothing is filed in one and nobody
         ; stands in one. Every way into a building or between its rooms is one, so a body enters by
         ; crossing it. An opening has nothing in it and never bars the way (an open front, a
         ; breach); a movable barrier - a door or a window - gates its own way: shut and intact it
         ; bars it.
-        (passage (.composition passage) (+ .flag nav_passage)
+        (passage (.composition passage) (+ .flags nav-passage)
           (opening
             (.population (.cap 1024)))
           (movable-barrier
@@ -742,7 +742,7 @@
             (.population (.cap 4096))
             (door
               (.. front-door double-door))
-            (window (.flag nav_last_resort see_through))))))
+            (window (.flags nav-last-resort see-through))))))
     (gm
       (.population (.cap 1) (.imperceptible)))
     (instance
@@ -818,7 +818,7 @@
       ; jewelry-box-lining).
       ; A closed sub-space of a room, a fixture or a prop: never stood in, never a floor.
       (compartment (.composition compartment)
-        (hiding-spot-compartment (+ .flag concealed) (.flag concealed)
+        (hiding-spot-compartment (+ .flags concealed) (.flags concealed)
           (.. floorboard-cache book-cache jewelry-box-lining painting-cache secret-chamber))))
     (exterior-space
       (.decorations

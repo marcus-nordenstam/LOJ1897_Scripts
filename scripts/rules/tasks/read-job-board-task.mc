@@ -7,7 +7,7 @@
 (task {@self read-job-board ?board}:?read-job-board
   (belief-timeout 30 min)
   (aspect labour)
-  (preparatory)
+  (flags preparatory)
   (tar [k church-building] @object)
   (stable-or
     (try

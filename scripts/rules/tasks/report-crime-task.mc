@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; report-crime ?focus - the lawful channel: @self files a crime report at a police
 ; station over a reportable crime ?focus did to him that he actually REMEMBERS
-; ({?focus <reportable_crime act> @self}). NOT a crime -
+; ({?focus <reportable-crime act> @self}). NOT a crime -
 ; no ledger. @self walks to a police station they know and FILES the crime-report-letter
 ; there (a discoverable institutional record no resident reads), plus a {@self suspect
 ; ?focus} belief for a named live culprit. The ended {@self report-crime ?focus} belief
@@ -15,7 +15,7 @@
   (tar ?)
   (and
     (try
-      (role ?focus {?focus (facet-labels reportable_crime) @self /ever}
+      (role ?focus {?focus (facet-labels reportable-crime) @self /ever}
         (role ?station [k police-station] (not (spatial @self building ?station))
                        (select (score (near @self ?station)) (policy roulette unknown-last))
           (belief {@self education ?education}
@@ -26,7 +26,7 @@
     ; knows no station -> search the region for one; the search's own /fail is what the
     ; abandon try below reads as "this town has no police station".
     (try
-      (role ?focus {?focus (facet-labels reportable_crime) @self /ever}
+      (role ?focus {?focus (facet-labels reportable-crime) @self /ever}
         (role -?station [k police-station])
         (belief {@self education ?education}
                     -{@self report-crime ?focus /succ /ever}
@@ -36,7 +36,7 @@
     (sequence
       (belief {@self education ?education}
         (stage
-          (when (and {?focus (facet-labels reportable_crime) @self /ever}
+          (when (and {?focus (facet-labels reportable-crime) @self /ever}
                      (>= ?education k-literacy-education-min)
                      -{@self report-crime ?focus /succ /ever}
                      (is-a (spatial @self building) [k police-station])))
@@ -58,7 +58,7 @@
             (spend-grievance ?report-crime)
             (set-outcome ?report-crime /succ)))))
     (try
-      (when (or -{?focus (facet-labels reportable_crime) @self /ever}
+      (when (or -{?focus (facet-labels reportable-crime) @self /ever}
                 -{@self education ?}
                 {@self report-crime ?focus /succ /ever}))
       (effects (set-outcome ?report-crime /fail)))

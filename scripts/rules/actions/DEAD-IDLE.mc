@@ -5,7 +5,7 @@
 (action {@self DEAD-IDLE ?target}
   (duration procedural)
   (motor legs-motor)
-  (flag internal)
+  (flags internal)
   (tar @excl)
   (presentation
     (anim-male Male_Death_Pose)

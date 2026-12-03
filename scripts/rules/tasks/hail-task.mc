@@ -43,7 +43,7 @@
   (category hail (scope (talk-with ?partner)))
   (tar @excl [k human] @object)
   (exclusive-group verbal-act)
-  (preparatory)
+  (flags preparatory)
   (preconditions (out-of-talk))
   (failure-cond (or (hail-turned-down ?partner)
                     (not (hail-stands-for ?partner))))

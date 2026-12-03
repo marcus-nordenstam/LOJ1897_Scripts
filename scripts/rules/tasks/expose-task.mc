@@ -13,7 +13,7 @@
 
 (task {@self expose ?victim}:?expose
   (belief-timeout 30 min)
-  (flag news-worthy) (facets gossip-worthy) (tell-rank 6)
+  (flags news-worthy) (facets gossip-worthy) (tell-rank 6)
   (tar @pattern)
   (construed-act expose-act betray-act wrong-act) (contradicts privacy)
   (and

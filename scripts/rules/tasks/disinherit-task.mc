@@ -20,7 +20,7 @@
 
 (task {@self disinherit ?victim}:?disinherit
   (belief-timeout 1 h)
-  (flag news-worthy) (facets gossip-worthy) (tell-rank 1)
+  (flags news-worthy) (facets gossip-worthy) (tell-rank 1)
   (tar [k human] @object)
   (construed-act abandonment-act wrong-act) (contradicts kin-loyalty)
   (and

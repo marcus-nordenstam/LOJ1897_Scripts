@@ -9,8 +9,8 @@
 
 (task {@self turn-down ?partner ?msg}:?turn-down
   (belief-timeout 15 min)
-  (flag uninterruptable)
-  (pausing)
+  (flags uninterruptable)
+  (flags pausing)
   (exclusive-group verbal-act)
   (category reply)
   (tar @excl [k human] @object)

@@ -21,7 +21,7 @@
 
 (task {@self plan-occasion ?kind ?date}:?plan-occasion
   (belief-timeout 1 h)
-  (preparatory)
+  (flags preparatory)
   (sequence
     (role ?my-home {@self home ?my-home}
 

@@ -145,7 +145,7 @@
   (o /known {?who /pres trust @o}))
 
 ; How ?who knew ?whom: the bond he held to him, kin or else the closest tie (he was my cousin, a friend);
-; with none, whether he knew him at all - a man knows his own acquaintance (self-known), so his own "No".
+; with none, whether he knew him at all - a man knows his own acquaintance (flags self-known), so his own "No".
 (define-func how-known (?who ?whom)
   (bind (any {?who /ever (labels-under [k kin-group]) ?whom}) ?hk-kin)
   (bind (any {?who /ever (labels-named-under [k intimate-ties]) ?whom}) ?hk-intimate)

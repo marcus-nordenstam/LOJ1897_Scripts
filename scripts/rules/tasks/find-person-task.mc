@@ -10,7 +10,7 @@
   (belief-timeout 2 h)
   (tar [k human] @object)
   (aux ?)
-  (preparatory)
+  (flags preparatory)
   (success-cond (or (and (substantial ?place) (within-place ?person ?place))
                     (and (unsubstantial ?place) (placed ?person))))
   (preemptive-or

@@ -5,7 +5,7 @@
 
   ; The content facets: what a kind can do or be used for, beside what it is, read only by rules
   ; ((facet-labels ..), (worthy ..)) - each a free bit of the kind's facet mask, taken in this order. The
-  ; engine's own facets are (.flag ..) words. Under the engine's core facet kind.
+  ; engine's own facets are (.flags ..) words. Under the engine's core facet kind.
   (facet
     (.. public-space      ; open-to-public premises: a shop, a pub, a church
         precipitous       ; has a lethal drop
@@ -55,10 +55,10 @@
 
   ; A movable barrier's leaf position (@excl - one at a time): ajar = a passable gap,
   ; shut = the leaf drawn to (still openable if unlocked). The opening-status attr
-  ; on a door / window / drawer, perceived on sight. A barrier holding a nav_passable
+  ; on a door / window / drawer, perceived on sight. A barrier holding a nav-passable
   ; value lets a body through the opening it closes.
   (opening-status
-    (ajar (.flag nav_passable))
+    (ajar (.flags nav-passable))
     (.. shut))
 
   ; A barrier's lock state (@excl). The lock-status attr on a door / window / drawer;
@@ -73,7 +73,7 @@
   ; or smashed, then broken - a permanent passable gap however the leaf stands. Perceived.
   (integrity
     (.. intact)
-    (broken (.flag nav_passable)))
+    (broken (.flags nav-passable)))
 
   ; Discretion of an acquisition (@excl): covert = leave no trace to me (steal /
   ; hire someone), overt = the ordinary open purchase. Rides the aux of an acquire
@@ -844,43 +844,43 @@
   ; the motor index: legs-motor is the base layer, and mind-motor - the motor that drives no bone -
   ; must be declared last (init_motor_set checks it).
   (motor
-    (legs-motor (.motor))
-    (head-motor (.motor))
-    (right-hand-motor (.motor))
-    (left-hand-motor (.motor))
-    (mouth-motor (.motor))
-    (eyes-motor (.motor))
-    (eyelid-motor (.motor))
-    (body-motor (.motor))
-    (face-motor (.motor))
-    (right-arm-motor (.motor))
-    (left-arm-motor (.motor))
-    (mind-motor (.motor)))
+    (legs-motor (.flags motor))
+    (head-motor (.flags motor))
+    (right-hand-motor (.flags motor))
+    (left-hand-motor (.flags motor))
+    (mouth-motor (.flags motor))
+    (eyes-motor (.flags motor))
+    (eyelid-motor (.flags motor))
+    (body-motor (.flags motor))
+    (face-motor (.flags motor))
+    (right-arm-motor (.flags motor))
+    (left-arm-motor (.flags motor))
+    (mind-motor (.flags motor)))
 
   ; How a thing is: each child is a value kind a state, an attr or a (describes ..) holds, and its
   ; values are the kinds under it (blonde is-a hair-color).
   (quality
     ; A look too far to tell black from brown takes in only that the colour is dark: dark-color and
-    ; light-color are (coarse).
+    ; light-color are (flags coarse).
     (color
-      (dark-color (.flag coarse)
+      (dark-color (.flags coarse)
         (.. black brown))
-      (light-color (.flag coarse)
+      (light-color (.flags coarse)
         (.. white grey))
       (.. blue green red))
     ; A man's own colouring, each its own family, never the colour of a thing.
     ; How each persists: (persistence ..) - a man's gender, eyes, nose and height never change, he grows
     ; only balder and older, and his hair colour and girth change seldom; the rest as they will.
     (hair-color (.persistence rarely)
-      (dark-haired (.flag coarse)
+      (dark-haired (.flags coarse)
         (.. black-haired brown-haired auburn-haired))
-      (fair-haired (.flag coarse)
+      (fair-haired (.flags coarse)
         (.. blonde grey-haired white-haired))
       (.. red-haired))
     (eye-color (.persistence fixed)
-      (dark-eyed (.flag coarse)
+      (dark-eyed (.flags coarse)
         (.. brown-eyed))
-      (light-eyed (.flag coarse)
+      (light-eyed (.flags coarse)
         (.. grey-eyed))
       (.. blue-eyed green-eyed hazel-eyed))
     (hair-amount (.persistence one-way)

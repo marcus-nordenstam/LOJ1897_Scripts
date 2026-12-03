@@ -19,7 +19,7 @@
 ; third party (a colleague, the boss, a fellow club-goer), bound by the social tie.
 ; Per-NPC emergent MONTHLY. The paramour (?lover) is a known, age-appropriate,
 ; opposite-sex non-relative who is NOT the actor's own spouse. `lover` is an
-; inclusive_bond, so minting it on a married person is well-formed (no @excl
+; inclusive-bond, so minting it on a married person is well-formed (no @excl
 ; collision, no exclusive-bond betray cascade).
 ; ----------------------------------------------------------------------------
 

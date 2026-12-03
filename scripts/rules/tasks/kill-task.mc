@@ -6,7 +6,7 @@
 (task {@self kill ?victim}:?kill
   (belief-timeout 1 d)
   (tar [k human] @object)
-  (flag reportable_crime) (facets blackmailable)
+  (flags reportable-crime) (facets blackmailable)
   (try
     (role ?victim {?victim condition [k dead]}
       (effects (set-outcome ?kill /succ)))))

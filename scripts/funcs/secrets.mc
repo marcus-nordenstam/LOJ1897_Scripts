@@ -32,7 +32,7 @@
 
 ; (crime-act ?act) - ?act, a belief, is an act the law punishes.
 (define-func crime-act (?act)
-  (and (is-belief ?act) (has-facet ?act.label reportable_crime)))
+  (and (is-belief ?act) (has-facet ?act.label reportable-crime)))
 
 ; (crime-root ?secret) - the crime ?secret, a belief @self keeps secret, is kept for; @nothing when it
 ; is kept for no crime.

@@ -29,7 +29,7 @@
 ; an authoring error and says so out loud.
 (action {@self CREATE-ENTITY ?kind}:?CREATE-ENTITY
   (motor body-motor)
-  (one-at-a-time)
+  (flags one-at-a-time)
   (duration (seconds 5 min))
   (effects
     (create-entity ?kind (spatial @self space)): ?made

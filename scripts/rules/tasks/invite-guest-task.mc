@@ -20,7 +20,7 @@
 (task {@self invite-guest ?guest ?occ}:?invite-guest
   (belief-timeout 15 min)
   (preconditions (knows-thing-in [k outgoing-mail-stack] (any <what-home @self>)))
-  (preparatory)
+  (flags preparatory)
   ; Ending at home with the letter it penned still in hand, once he is no longer writing it: a written
   ; one he posts into his out stack, and that posting is the invitation done; a blank one he sets down
   ; on a writing desk. On his way to the post he keeps it.

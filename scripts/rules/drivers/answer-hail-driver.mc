@@ -15,7 +15,7 @@
 ;                 less polite than k-rebuff-politeness, else the curt refusal.
 ; Taking it up wins whenever it can run and is worth more than turning him down; when something keener
 ; holds him, it casts no vote and the keenest refusal goes. Turning down is tasks/turn-down-task.mc,
-; and once begun either answer finishes (uninterruptable). A man in a talk answers as a line of it:
+; and once begun either answer finishes (flags uninterruptable). A man in a talk answers as a line of it:
 ; taking the hailer up brings him into that talk, and turning him down is said over his shoulder and
 ; neither ends it.
 ; The hail is the record of him on the board of the talk he was hailed in (bbk-hail,
