@@ -43,6 +43,13 @@
   (achieve (maintain-proposal {@self enter-room (spatial (what-focus ?talk) space)}))
   (region (focus-room ?talk)))
 
+; He is within earshot of ?who, and held within the room ?who is in while he calls to him: a hail stands
+; only while the man hailed can be heard answering.
+(precondition hearing-of (?who)
+  (condition (in-earshot ?who [k speech]))
+  (achieve (maintain-proposal {@self go-to ?who [k talk-distance]}))
+  (region (room-of ?who)))
+
 ; He knows a room of kind ?kind in ?place, a building or a unit. A building kind is no such question.
 (precondition knows-room-of (?kind ?place)
   (condition (flip (is-object ?place) (is-room-known ?kind ?place) @true))
@@ -76,6 +83,11 @@
 (define-func focus-room (?talk)
   (bind (what-focus ?talk) ?focus)
   (flip (substantial ?focus) (tolerate (spatial ?focus space)) @nothing))
+
+; (room-of ?who) - the room ?who is in, as @self believes it, or @nothing.
+(define-func room-of (?who)
+  (bind (tolerate (spatial ?who space)) ?room)
+  ?room)
 
 ; (focus-room-held ?talk) - @self talks to nobody in ?talk, or stands in the room whom he talks to does.
 (define-func focus-room-held (?talk)

@@ -4,6 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self seek-loan ?creditor}:?seek-loan
+  (exclusive-group pursuit)
   (belief-timeout 2 h)
   (tar [k human] @object)
   (and

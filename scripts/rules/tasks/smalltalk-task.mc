@@ -6,6 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self smalltalk ?partner ?talk}:?smalltalk
+  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (lod presented)
   (tar @excl [k human] @object)

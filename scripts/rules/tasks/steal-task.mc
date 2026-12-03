@@ -11,6 +11,7 @@
 
 
 (task {@self steal ?victim ?kind}:?steal
+  (exclusive-group pursuit)
   (salient)
   (salient-after 2 h)
   (salient-around 100 1 h)

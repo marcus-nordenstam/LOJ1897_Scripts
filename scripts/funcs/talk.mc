@@ -156,11 +156,13 @@
   ?found)
 
 ; (talk-with ?partner) - the talk @self and ?partner talk in: ?partner's when he is in one, else the
-; one a hail between the two stands in, either's of the other, else @nothing. It is what every act of
-; talking with ?partner happens within (scope), so a talk of his hosts it only when it is that one.
+; one a hail between the two stands in, either's of the other, else @nothing; a talk is itself, and
+; nobody (a line said to all in earshot) is in none. It is the activity of every line said
+; (actions/SAY.mc), and so of every act whose lines are said to one of its own args.
 (define-func talk-with (?partner)
-  (bind (what-talk ?partner) ?theirs)
-  (cond (case (substantial ?theirs) ?theirs)
+  (cond (case (unsubstantial ?partner) @nothing)
+        (case (is-a ?partner [k talk]) ?partner)
+        (case (substantial (what-talk ?partner)) (what-talk ?partner))
         (case (substantial (hail-talk @self ?partner)) (hail-talk @self ?partner))
         (else (hail-talk ?partner @self))))
 

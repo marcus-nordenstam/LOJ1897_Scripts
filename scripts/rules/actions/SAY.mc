@@ -15,6 +15,7 @@
 ; that does not reach its end was not said.
 
 (action {@self SAY ?msg ?audience}:?SAY
+  (activity (talk-with ?audience))
   (belief-timeout 1 min)
   (motor mouth-motor)
   (unique)

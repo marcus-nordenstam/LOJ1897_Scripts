@@ -6,6 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self set-mealtimes ?household}:?set-mealtimes
+  (exclusive-group pursuit)
   (belief-timeout 5 min)
   (tar [k household] @object)
   (role ?home {@self home ?home}

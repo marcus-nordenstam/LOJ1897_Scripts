@@ -1,12 +1,13 @@
 ; ----------------------------------------------------------------------------
 ; introduce ?a ?b - @self makes two people with her known to each other: one introduction said to
-; both at once, no turn taken - "Ann, this is your sister Mary, and Mary, this is your brother .." -
+; ?b, whom ?a is introduced to - "Ann, this is your sister Mary, and Mary, this is your brother .." -
 ; the bonds told inside it, each pointed out as it is heard ((this ..)), so each holds the one he
 ; sees. A child and its parent, or brothers and sisters, the bond each stands in to the other named
 ; as @self knows them (what-kin-bond). It succeeds when the line is said.
 ; ----------------------------------------------------------------------------
 
 (task {@self introduce ?a ?b}:?introduce
+  (exclusive-group pursuit)
   (belief-timeout 15 min)
   (tar [k human] @object)
   (aux [k human] @object)
@@ -20,7 +21,8 @@
       (bind (what-kin-bond ?a ?b) ?bond-to-b)
       (effects
         (maintain-intent {@self intent {@self SAY (formulaic [] introduction
-                                          (msg /utterable [] {(this ?b) ?bond-to-a (this ?a)} {(this ?a) ?bond-to-b (this ?b)}))}})))))
+                                          (msg /utterable [] {(this ?b) ?bond-to-a (this ?a)} {(this ?a) ?bond-to-b (this ?b)}))
+                                        ?b}})))))
 
 ; The bond that names ?y as ?x's kin, as @self holds them: father or mother when he holds ?y ?x's
 ; parent, son or daughter when he holds ?x ?y's parent, else brother or sister.

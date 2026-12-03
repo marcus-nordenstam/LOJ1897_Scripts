@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self propose-marriage ?partner}:?propose-marriage
+  (exclusive-group pursuit)
   (belief-timeout 15 min)
   (tar [k human] @object)
   (preparatory)

@@ -4,6 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self retire}:?retire
+  (exclusive-group pursuit)
   (belief-timeout 1 h)
   (and
     (try

@@ -13,6 +13,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self apply-for ?job}:?apply-for
+  (exclusive-group pursuit)
   (belief-timeout 1 h)
   (preconditions (knows-thing-in [k outgoing-mail-stack] (any <what-home @self>)))
   (aspect labour)

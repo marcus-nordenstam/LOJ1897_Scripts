@@ -14,6 +14,11 @@
         (effects (clear-participant ?talk)))
       (try
         (when (unsubstantial (bb-public-any ?talk bbk-hail))
+              (poll (not (other-participant-in ?talk))))
+        (effects (clear-participant ?talk)))
+      (try
+        (when (unsubstantial (bb-public-any ?talk bbk-hail))
+              (poll (>= (elapsed /seconds /float ?part) (* 60.0 k-notice-minutes)))
               (poll (sees-nobody-in ?talk)))
         (effects (clear-participant ?talk))))))
 

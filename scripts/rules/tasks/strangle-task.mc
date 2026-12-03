@@ -7,6 +7,7 @@
 
 
 (task {@self strangle ?victim}:?strangle
+  (exclusive-group pursuit)
   (belief-timeout 10 min)
   (track-skill-level [k garrotting])
   (tar [k human] @object)

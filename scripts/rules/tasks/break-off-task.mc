@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self break-off ?lover}:?break-off
+  (exclusive-group pursuit)
   (belief-timeout 15 min)
   (tar [k human] @object)
   (and

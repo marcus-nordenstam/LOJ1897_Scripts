@@ -8,6 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self catch-up ?friend}:?catch-up
+  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (construed-act social-act)
   (tar @excl [k human] @object)
@@ -30,10 +31,19 @@
         (effects
           (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?news-items.target) ?friend}}))))
     (try
-      (when (and (unsubstantial (news-for ?friend))
+      (when (and (not (news-worth-telling ?friend))
                  (not (asked-news ?friend (what-talk @self)))))
       (effects (maintain-intent {@self intent {@self SAY (qs /utterable [] (news-for @self)) ?friend}})))))
 
 ; (asked-news ?friend ?talk) - @self has asked ?friend in ?talk what is new.
 (define-func asked-news (?friend ?talk)
   (is-belief (news-asked ?friend ?talk)))
+
+; (news-worth-telling ?friend) - @self has news ?friend has not been told that earns something told to him
+; (told-worth): what the presented telling picks from. With none, he asks what is new with him instead.
+(define-func news-worth-telling (?friend)
+  (bind @false ?worth)
+  (for-each ?news (every {@self news ?})
+    (if (and (speech-worthy ?news.target ?friend) (> (told-worth [?news.target] ?friend) 0.0))
+        (then (bind @true ?worth) (break))))
+  ?worth)

@@ -4,6 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self give-charity ?venue}:?give-charity
+  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (tar [k church-building] @object)
   (running-requirements (inside ?venue))

@@ -20,6 +20,7 @@
 
 
 (task {@self plan-occasion ?kind ?date}:?plan-occasion
+  (exclusive-group pursuit)
   (belief-timeout 1 h)
   (preparatory)
   (sequence

@@ -17,11 +17,16 @@
 ; rewards an act with him and his dislike costs it; on an act done AGAINST him (construed as a wrong
 ; done him) it counts the other way. Dread costs either way.
 ;
-; act-cost (define-func /act-cost) - what doing an act costs @self, whatever proposed it: the engine
-; asks it of every act he proposes, a sub-act too, and takes it off the value the act rides, dropping
-; it as above. HOW UNFITTING IT IS (impropriety): an act unfitting where he is (tables/propriety.mc)
-; costs him as far as his inhibition holds him back. HOW FAR (act-walk-cost): a walk costs him by its length, as far
-; as he knows where it ends, so the further it goes the more it must be worth to him.
+; act-cost (define-func /act-cost) - what makes an act unfitting for @self: the engine asks it of the
+; acts it asks act-utility of and takes it off their value, dropping them as above. HOW UNFITTING IT IS
+; (impropriety): an act unfitting where he is (tables/propriety.mc) costs him as far as his inhibition
+; holds him back.
+;
+; act-effort (define-func /act-effort) - what carrying an act out takes @self, 0 or more: the engine
+; asks it of the same acts and divides their value by one more than it, so effort lowers an act within
+; its band and never drops it. HOW FAR (act-place): the walk from where he stands to where the act takes
+; him, as far as he knows where that is; the nearer he gets, the less is left. WHO WALKS IT
+; (effort-weight): a strained man feels a walk the more, an industrious man the less.
 ; ----------------------------------------------------------------------------
 
 ; What a full measure of warmth (or dislike), and of dread, is worth to an act.
@@ -35,8 +40,13 @@
 (define-const k-pain-act-utility 200.0)
 (define-const k-mood-repair-utility 100.0)
 
-; What each metre of a walk costs him.
-(define-const k-walk-cost-per-metre 0.5)
+; The effort of each metre of a walk to the mean man at ease: a kilometre halves what an act is worth to him.
+(define-const k-walk-effort-per-metre 0.001)
+
+; How much more each leisure band of strain weighs an effort, and how far the most industrious man's
+; effort falls below the mean man's, and the idlest man's rises above it.
+(define-const k-strain-effort-per-band 0.5)
+(define-const k-industry-effort-pull 0.5)
 
 ; What an act wholly unfitting where he is costs a man wholly inhibited, in band value spans: twice
 ; the band's span, so only a man held back little does it at all.
@@ -49,17 +59,36 @@
   (+ (act-kind-utility ?act) (act-involves-utility ?act)))
 
 (define-func /act-cost act-cost (?act)
-  (+ (impropriety ?act.label) (act-walk-cost ?act)))
+  (impropriety ?act.label))
 
-; (act-walk-cost ?act) - a go-to costs what walking from where @self stands to where it ends does,
-; nothing where he does not know where that is.
-(define-func act-walk-cost (?act)
-  (cond (case (eq ?act.label go-to) (walk-cost ?act.target))
+(define-func /act-effort act-effort (?act)
+  (bind (act-place ?act) ?place)
+  (cond (case (is-object ?place) (* (walk-effort ?place) (effort-weight)))
         (else 0.0)))
 
-(define-func walk-cost (?dest)
+; (effort-weight) - how heavily an effort weighs on @self now: more for each band of strain, less the
+; more industrious he is.
+(define-func effort-weight ()
+  (any {@self industriousness ?industriousness=0.5})
+  (* (+ 1.0 (* k-strain-effort-per-band (strain-bands)))
+     (- 1.0 (* k-industry-effort-pull (trait-pull ?industriousness)))))
+
+; (act-place ?act) - where ?act takes @self: the region its running requirement holds him within, else
+; what a walk ends at, else its target when that is a building, a unit or a space; @nothing when none.
+(define-func act-place (?act)
+  (bind (act-region ?act) ?region)
+  (cond (case (is-object ?region) ?region)
+        (case (not (is-object ?act.target)) @nothing)
+        (case (eq ?act.label go-to) ?act.target)
+        (case (or (is-a ?act.target [k building]) (is-a ?act.target [k unit]) (is-a ?act.target [k space]))
+              ?act.target)
+        (else @nothing)))
+
+; (walk-effort ?dest) - the effort of walking from where @self stands to ?dest, nothing where he does
+; not know where that is.
+(define-func walk-effort (?dest)
   (bind (tolerate (distance @self ?dest)) ?metres)
-  (flip (unknown ?metres) 0.0 (* k-walk-cost-per-metre ?metres)))
+  (flip (unknown ?metres) 0.0 (* k-walk-effort-per-metre ?metres)))
 
 ; (impropriety ?label) - what doing an act of ?label here costs @self: how unfitting it is here
 ; (tables/propriety.mc), times how far his inhibition holds him back.

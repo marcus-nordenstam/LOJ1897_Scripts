@@ -8,6 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self seduce ?paramour}:?seduce
+  (exclusive-group pursuit)
   (belief-timeout 2 h)
   (facets gossip-worthy news-worthy) (tell-rank 5)
   (track-skill-level [k seduction])

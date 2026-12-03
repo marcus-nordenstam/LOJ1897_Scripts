@@ -22,6 +22,10 @@
 ; the talk, or joined it (drivers/take-leave-driver.mc).
 (define-const k-obliger-wait-minutes 5.0)
 
+; How long a man new to a talk has to notice the others in it before seeing none of them ends his part
+; (thinks/talk-over-think.mc).
+(define-const k-notice-minutes 5.0)
+
 ; The seconds two minds in lock-step take to bring the records of a talk in step: what an audit of a
 ; talk waits before it judges one (thinks/audit/).
 (define-const k-talk-settle-grace-s 5)

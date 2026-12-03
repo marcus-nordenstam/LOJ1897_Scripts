@@ -6,6 +6,7 @@
 
 
 (task {@self bribe ?victim}:?bribe
+  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (track-skill-level [k illicit])
   (tar [k human] @object)

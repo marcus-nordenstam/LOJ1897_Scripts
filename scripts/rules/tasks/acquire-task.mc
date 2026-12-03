@@ -4,6 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self acquire ?kind}:?acquire
+  (exclusive-group pursuit)
   (belief-timeout 1 d)
   (tar ?)
   (try

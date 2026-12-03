@@ -4,6 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self kill ?victim}:?kill
+  (exclusive-group pursuit)
   (belief-timeout 1 d)
   (tar [k human] @object)
   (facets reportable_crime blackmailable)

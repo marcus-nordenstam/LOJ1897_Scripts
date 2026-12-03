@@ -46,6 +46,7 @@
   (exclusive-group verbal-act)
   (preparatory)
   (preconditions (out-of-talk))
+  (running-requirements (hearing-of ?partner))
   (failure-cond (or (hail-turned-down ?partner)
                     (not (hail-stands-for ?partner))))
   (sync hail @self ?partner)

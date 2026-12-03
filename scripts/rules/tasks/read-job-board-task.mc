@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self read-job-board ?board}:?read-job-board
+  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (aspect labour)
   (preparatory)

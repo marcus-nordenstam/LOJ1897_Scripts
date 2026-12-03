@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self open-till ?shop}:?open-till
+  (exclusive-group pursuit)
   (belief-timeout 10 min)
   (tar [k shop] @object)
   (and

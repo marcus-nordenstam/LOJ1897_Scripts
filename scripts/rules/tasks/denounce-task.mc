@@ -6,6 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self denounce ?innocent ?victim}:?denounce
+  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (tar [k human] @object)
   (aux [k human] @object)

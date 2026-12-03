@@ -7,6 +7,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self buy ?kind}:?buy
+  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (tar ?)
   (and

@@ -12,6 +12,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self expose ?victim}:?expose
+  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (facets gossip-worthy news-worthy) (tell-rank 6)
   (tar @pattern)

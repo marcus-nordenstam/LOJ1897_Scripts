@@ -6,6 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self get ?item}:?get
+  (exclusive-group pursuit)
   (belief-timeout 5 min)
   (tar @excl [k physical-object] @object)
   (and
