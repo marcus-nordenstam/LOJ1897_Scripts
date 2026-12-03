@@ -5,7 +5,9 @@
 ; received, a statement met with what he knew of it and felt about it. Proposed by the respond
 ; driver (drivers/respond-driver.mc); it succeeds when the line is said, or at
 ; once when the line asks for nothing he can say, and with that he is no longer obliged to respond
-; to it (reply-settled, funcs/talk.mc). It is one verbal act with a hail and the answers to one
+; to it (reply-settled, funcs/talk.mc). A reply to the line he intends for something else - a
+; decision already made, a confession (rules/intenders/confess-intender.mc) - is his reply: the
+; task drafts none of its own while it stands, and succeeds when it is said. It is one verbal act with a hail and the answers to one
 ; (exclusive-group verbal-act), so a line said to a man while he hails is answered once his hail is,
 ; whatever hosts the hail.
 ; ----------------------------------------------------------------------------
@@ -24,17 +26,45 @@
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))
     (try
+      (when (poll (answered ?line)))
+      (effects
+        (reply-settled ?speaker ?line)
+        (set-outcome ?respond /succ)))
+    (try
       (role ?speaker {?speaker SAY ?msg @self /past}:?line
         (bind (reply-to ?line ?speaker) ?reply)
-        (when (substantial ?reply))
+        (when (substantial ?reply) (poll (not (reply-intended ?line ?respond))))
         (effects
           (bind (prefaced (as-reply-to ?reply ?line) ?line) ?said)
           (maintain-intent {@self intent {@self SAY ?said ?speaker}}))))
     (try
       (role ?speaker {?speaker SAY ?msg @self /past}:?line
+        (when (poll (not (reply-intended ?line ?respond))))
         (effects
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))))
+
+; (answered ?line) - @self has said a line answering ?line, as the log of the talk it was said in has it: a
+; reply to it that asks nothing back.
+(define-func answered (?line)
+  (bind @false ?answered)
+  (bind (said-in ?line) ?talk)
+  (if (substantial ?talk)
+      (then (for-each ?said (bb-public-read-keys ?talk bbk-line)
+              (if (and (eq ?said.subject @self) (eq (replied-line ?said) ?line) (not (matches ?said.target (qs ?..))))
+                  (then (bind @true ?answered) (break))))))
+  ?answered)
+
+; (reply-intended ?line ?respond) - @self intends an answer to the line ?line that the respond ?respond did
+; not draft.
+(define-func reply-intended (?line ?respond)
+  (bind @false ?intended)
+  (for-each ?intent (every {@self intent {@self SAY ? ?line.subject}})
+    (bind ?intent.target ?said)
+    (if (and (eq (replied-to ?said.target) ?line) (not (matches ?said.target (qs ?..)))
+             (not (has-cause ?intent ?respond)))
+        (then (bind @true ?intended) (break))))
+  ?intended)
 
 ; (reply-settled ?speaker ?line) - @self has responded to ?speaker's line ?line: its record no longer
 ; says a reply is owed.
