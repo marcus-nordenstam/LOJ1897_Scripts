@@ -27,8 +27,7 @@
 
 ; (married ?a ?b) - @self holds ?a and ?b married.
 (define-func married (?a ?b)
-  (or (substantial (any {?a spouse ?b}))
-      (substantial (any {?b spouse ?a}))))
+  (substantial (any {?a spouse ?b})))
 
 ; (enter-family ?person ?family) - ?person is a spouse in ?family.
 (define-func enter-family (?person ?family)
@@ -68,14 +67,9 @@
 ; (mother-of ?child) - the mother @self holds ?child to have, or @nothing.
 (define-func mother-of (?child)
   (bind @nothing ?mother)
-  (for-each ?parented (every {?child parent|mother ?})
+  (for-each ?parented (every {?child parent ?})
     (if (or (eq ?parented.label mother) (female ?parented.target))
         (then (bind ?parented.target ?mother) (break))))
-  (if (unsubstantial ?mother)
-      (then
-        (for-each ?bore (every {? child|son|daughter ?child})
-          (if (female ?bore.subject)
-              (then (bind ?bore.subject ?mother) (break))))))
   ?mother)
 
 ; (may-be-spouse-in ?family ?person) - ?person may be a spouse in ?family: nobody is, or only his
@@ -91,8 +85,7 @@
 (define-func parent-in (?family ?person)
   (bind @false ?parent)
   (for-each ?born-in (every {? birth-family ?family})
-    (if (or (substantial (any {?born-in.subject parent|mother|father ?person}))
-            (substantial (any {?person child|son|daughter ?born-in.subject})))
+    (if (substantial (any {?born-in.subject parent ?person}))
         (then (bind @true ?parent) (break))))
   ?parent)
 
