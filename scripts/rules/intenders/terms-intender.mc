@@ -1,9 +1,10 @@
 ; ----------------------------------------------------------------------------
-; Terms, held. {@self terms ?victim (consequence <condition> <outcome> <deadline>)} is the
-; maker's commitment: at the deadline, if its condition still holds in his mind (he has not
-; seen it met), its outcome becomes his intent and the intent's pursuit carries it out
-; (carry-out-terms). Seen met before then, it lapses (lapse-terms). Carried out, it is spent
-; (reflexes/spent-terms.mc).
+; Terms, held. {@self terms ?hearer (consequence <condition> <outcome> <deadline>)} is the
+; maker's commitment: its outcome becomes his intent when its condition holds in his mind. An
+; absence -{..} is judged at the deadline (carry-out-terms); a presence (every {..}), the acts
+; that meet it, as each happens, every one answered once (carry-out-met-terms). Unmet, terms
+; lapse (thinks/terms-think.mc); carried out, they are spent (reflexes/spent-terms.mc), standing
+; terms - an @ongoing deadline - excepted.
 ;
 ; The victim holds the same conditional, told him, and answers it (answer-threat-pay,
 ; comply-with-threat-wed): the demand inside its condition is what he can do to avoid the
@@ -12,12 +13,19 @@
 
 (intender carry-out-terms
   (cooldown 1 d try-until-succ)
-  (role ?victim {?victim isa [k human], condition [k alive]}
-                {@self terms ?victim (consequence ?condition ?outcome ?deadline)}:?threat
+  (role ?hearer {?hearer isa [k human], condition [k alive]}
+                {@self terms ?hearer (consequence (none ?) ?outcome ?deadline)}:?terms
     (when (and (>= (time seconds) ?deadline)
-               (eval ?condition)))
+               (eval (terms-condition ?terms))))
     (declare-utility want)
-    (effects (maintain-intent {@self intent ?outcome} /caused_by ?threat))))
+    (effects (maintain-intent {@self intent ?outcome} /caused_by ?terms))))
+
+(intender carry-out-met-terms
+  (role ?hearer {?hearer isa [k human], condition [k alive]}
+                {@self terms ?hearer (consequence (every ?) ?outcome ?deadline)}:?terms
+    (when (poll (unanswered-met (eval (terms-condition ?terms)) ?outcome):?met))
+    (declare-utility want)
+    (effects (maintain-intent {@self intent ?outcome} /caused_by ?terms ?met))))
 
 ; A daughter told she will be disinherited unless she weds the man her father chose resolves
 ; to wed him, caused by the threat.

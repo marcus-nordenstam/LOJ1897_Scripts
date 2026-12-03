@@ -1,16 +1,22 @@
 ; ----------------------------------------------------------------------------
-; Terms, held. {@self terms ?victim (consequence <condition> <outcome> <deadline>)} is the
-; maker's commitment: at the deadline, if its condition still holds in his mind (he has not
-; seen it met), its outcome becomes his intent and the intent's pursuit carries it out
-; (carry-out-terms). Seen met before then, it lapses (lapse-terms). Carried out, it is spent
-; (reflexes/spent-terms.mc).
+; Terms, held (intenders/terms-intender.mc carries them out). Unmet, they lapse: an absence
+; condition the moment it is false (lapse-terms), a presence one when its deadline passes and
+; nothing has met it (lapse-unmet-terms). Standing terms never lapse by time.
 ; ----------------------------------------------------------------------------
 
 (think lapse-terms
-  (role ?victim {?victim isa [k human]}
-                {@self terms ?victim (consequence ?condition ?outcome ?deadline)}:?threat
-    (when (not (eval ?condition)))
-    (effects (end-belief ?threat))))
+  (role ?hearer {?hearer isa [k human]}
+                {@self terms ?hearer (consequence (none ?) ?outcome ?deadline)}:?terms
+    (when (not (eval (terms-condition ?terms))))
+    (effects (end-belief ?terms))))
+
+(think lapse-unmet-terms
+  (role ?hearer {?hearer isa [k human]}
+                {@self terms ?hearer (consequence (every ?) ?outcome ?deadline)}:?terms
+    (when (neq ?deadline @ongoing)
+          (poll (>= (time seconds) ?deadline)
+                (empty (eval (terms-condition ?terms)))))
+    (effects (end-belief ?terms))))
 
 ; A coercer never sees the victim's pay end: he knows he was paid by the coins he pocketed when
 ; the victim gave, within the threat's window.
