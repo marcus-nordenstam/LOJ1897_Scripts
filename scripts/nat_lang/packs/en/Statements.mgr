@@ -1244,6 +1244,37 @@ $form(FORM)
 :: realize-only
 .
 
+; TERMS - what a man sets the one he speaks to, said by him: the outcome he will bring about and the
+; condition it follows, an act said in the present ("unless you pay me", "whenever you tell me").
+" $out(ST|/mood|/will) unless $cond(ST|/mood|/pres) "
+{?_I /pres terms ?_you (consequence (none $cond(ST|/mood|/pres)) $out(ST|/mood|/will) ?)}
+.
+" $out(ST|/mood|/will) whenever $cond(ST|/mood|/pres) "
+{?_I /pres terms ?_you (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) @ongoing)}
+.
+" $out(ST|/mood|/will) if $cond(ST|/mood|/pres) "
+{?_I /pres terms ?_you (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) ?)}
+.
+; Anyone's terms told back are said the same: the clauses name the maker and the hearer.
+" $out(ST|/mood|/will) unless $cond(ST|/mood|/pres) "
+{? /pres terms ? (consequence (none $cond(ST|/mood|/pres)) $out(ST|/mood|/will) ?)}
+:: realize-only
+.
+" $out(ST|/mood|/will) whenever $cond(ST|/mood|/pres) "
+{? /pres terms ? (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) @ongoing)}
+:: realize-only
+.
+" $out(ST|/mood|/will) if $cond(ST|/mood|/pres) "
+{? /pres terms ? (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) ?)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|pay) $obj(NP) "
+{$sub_np(NP) pay $obj(NP) ?}
+.
+" $sub_np(NP) $verb(VERB|expose) $obj(NP) "
+{$sub_np(NP) expose $obj(NP)}
+.
+
 ; STATE-SENTENCES
 
 ; An intent to kill names the man meant when the speaker names him, else "someone".
