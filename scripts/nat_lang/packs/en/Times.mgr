@@ -182,3 +182,41 @@ $day(DAY)
 "#at-hour midnight $day(DAY)"
 (dial-interval (clock 12 0) [k night] $day(DAY))
 .
+
+
+; A day to come, read forward from today: "tomorrow", "Friday" (the next Friday after today).
+:COMING_DAY
+
+"today"
+(days-hence 0)
+.
+
+"tomorrow"
+(days-hence 1)
+.
+
+"[next|] $weekday(WEEKDAY)"
+(next-weekday $weekday(WEEKDAY))
+.
+
+
+; A DEADLINE: the told time a thing is to be done by, its end the deadline - "by Friday", "by
+; tomorrow evening", "by the end of the week" (its last working day). Said, a held deadline is its
+; told time said bare, the production's own words placing it: $x(DEADLINE|/bare).
+:DEADLINE
+
+"$day(COMING_DAY)"
+$day(COMING_DAY)
+.
+
+"$day(COMING_DAY) $band(BAND)"
+(band-interval $day(COMING_DAY) $band(BAND))
+.
+
+"tonight"
+(band-interval (days-hence 0) [k night])
+.
+
+"the end of the week"
+(next-weekday saturday)
+.
