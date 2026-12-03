@@ -430,7 +430,7 @@
 (define-func shaded-line (?line ?costly)
   (bind [] ?said)
   (bind @false ?shaded)
-  (for-each ?item (msg-sentences ?line)
+  (for-each ?item (msg-sentences /whole ?line)
     (bind (cond (case (and (is-belief ?item) (holds-item ?costly ?item)) (shade-stance ?item @false)) (else @nothing)) ?shade)
     (cond (case (substantial ?shade) (bind @true ?shaded) (bind (concat ?said ?shade) ?said))
           (else (bind (concat ?said ?item) ?said))))
