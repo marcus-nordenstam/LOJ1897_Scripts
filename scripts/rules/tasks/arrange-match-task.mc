@@ -14,7 +14,7 @@
   (aux [k human] @object)
   (and
     (try
-      (when -{@self SAY (msg ? {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match})
+      (when -{@self SAY (msg {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match})
       (effects
         (if (not (bb-any ?arrange-match deadline))
             (then (bind (time seconds) ?told)
@@ -24,18 +24,18 @@
         (bind (bb-read ?arrange-match deadline) ?deadline)
         (bind (bb-read ?arrange-match window) ?window)
         (maintain-intent
-          {@self intent {@self SAY (msg /utterable []
+          {@self intent {@self SAY (msg /utterable
                         {@self terms ?daughter
                           (consequence -{?daughter wed ?groom /during ?window} {@self disinherit ?daughter} ?deadline)}
                         {?groom fiancee ?daughter})
                       ?daughter}})))
     (try
-      (belief {@self SAY (msg ? {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match}
-                  -{@self SAY (msg ? {?daughter fiancee ?groom}) ?groom /succ /caused_by ?arrange-match}
-        (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {?daughter fiancee ?groom}) ?groom}}))))
+      (belief {@self SAY (msg {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match}
+                  -{@self SAY (msg {?daughter fiancee ?groom}) ?groom /succ /caused_by ?arrange-match}
+        (effects (maintain-intent {@self intent {@self SAY (msg /utterable {?daughter fiancee ?groom}) ?groom}}))))
     (try
-      (belief {@self SAY (msg ? {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match}
-                  {@self SAY (msg ? {?daughter fiancee ?groom}) ?groom /succ /caused_by ?arrange-match}
+      (belief {@self SAY (msg {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match}
+                  {@self SAY (msg {?daughter fiancee ?groom}) ?groom /succ /caused_by ?arrange-match}
         (effects
           (bind (bb-read ?arrange-match deadline) ?deadline)
           (bind (bb-read ?arrange-match window) ?window)

@@ -21,17 +21,17 @@
       (when (not (empty (news-for ?friend))))
       (bind (head (news-for ?friend)) ?told)
       (effects
-        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?told) ?friend}})))
+        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings ?told) ?friend}})))
     (try
       (lod unpresented)
       (when (not (empty (news-for ?friend))))
       (bind (news-for ?friend) ?news-items)
       (effects
-        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?news-items) ?friend}})))
+        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings ?news-items) ?friend}})))
     (try
       (when (and (empty (news-for ?friend))
                  (not (asked-news ?friend (what-talk @self)))))
-      (effects (maintain-intent {@self intent {@self SAY (qs /utterable [] (news-for @self)) ?friend}})))))
+      (effects (maintain-intent {@self intent {@self SAY (qs /utterable (news-for @self)) ?friend}})))))
 
 ; (asked-news ?friend ?talk) - @self has asked ?friend in ?talk what is new.
 (define-func asked-news (?friend ?talk)

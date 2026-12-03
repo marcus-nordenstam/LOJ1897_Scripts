@@ -82,19 +82,19 @@
           (when (or (in-talk @self (what-talk @self)) (substantial (busy-with))))
           (bind (busy-reason) ?reason)
           (declare-utility (utility-band ?utility) (courteous-refusal-value))
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal ?reason)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal ?reason)} /quit-trying-on-fail)))
         (try
           (declare-utility (utility-band ?utility) fallback)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal busy)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal busy)} /quit-trying-on-fail)))
         (try
           (when (substantial (any {@self company [k crowded]})))
           (declare-utility (utility-band ?utility) (weary-refusal-value))
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal weary)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal weary)} /quit-trying-on-fail)))
         (try
           (when (and (averse-hailer ?speaker) (retorts-to ?speaker)))
           (declare-utility (utility-band ?utility) (rebuff-value))
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] rebuff)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic rebuff)} /quit-trying-on-fail)))
         (try
           (when (and (averse-hailer ?speaker) (not (retorts-to ?speaker))))
           (declare-utility (utility-band ?utility) (rebuff-value))
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal busy)} /quit-trying-on-fail)))))))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal busy)} /quit-trying-on-fail)))))))

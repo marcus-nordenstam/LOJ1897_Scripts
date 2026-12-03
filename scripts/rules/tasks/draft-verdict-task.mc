@@ -56,17 +56,19 @@
                 (then
                   (if (= ?kind [k offer-letter])
                       (then (maintain-proposal
-                              {@self write-doc ?ltr (table-msg [/addressee ?rname /address ?raddress]
+                              {@self write-doc ?ltr (table-msg
                                                            offer_letter_doc_table
                                                            [[applicant ?rname] [job-kind ?jk]
                                                             [org-name ?org-name] [job-id ?line]
                                                             [level [k trainee]] [salary ?salary]
-                                                            [shift ?shift]])}))
+                                                            [shift ?shift]]
+                                                           [/addressee ?rname /address ?raddress])}))
                       (else (maintain-proposal
-                              {@self write-doc ?ltr (table-msg [/addressee ?rname /address ?raddress]
+                              {@self write-doc ?ltr (table-msg
                                                            rejection_letter_doc_table
                                                            [[applicant ?rname] [job-kind ?jk]
-                                                            [org-name ?org-name] [job-id ?line]])})))))))
+                                                            [org-name ?org-name] [job-id ?line]]
+                                                           [/addressee ?rname /address ?raddress])})))))))
 
         (stage
           (role ?out [k outgoing-mail-stack] (within-space ?out ?wp))

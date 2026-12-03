@@ -19,9 +19,9 @@
   (bind (unsubstantial (any {?other name ?})) ?name-unknown)
   (bind (not (job-known ?other)) ?job-unknown)
   (cond (case (and ?all ?name-unknown ?job-unknown)
-              (qs /utterable [] (any {?other /pres name}).target (any {?other /pres job}).target))
-        (case ?name-unknown (qs /utterable [] (any {?other /pres name}).target))
-        (else (qs /utterable [] (any {?other /pres job}).target))))
+              (qs /utterable (any {?other /pres name}).target (any {?other /pres job}).target))
+        (case ?name-unknown (qs /utterable (any {?other /pres name}).target))
+        (else (qs /utterable (any {?other /pres job}).target))))
 
 ; (may-talk-with ?age ?other) - @self, ?age years old, and ?other are both k-talk-min-age or older:
 ; ?other's age is the years @self holds for him, and while he holds none, anyone he does not see as

@@ -74,7 +74,7 @@
       (stage
         (in-transition)
         (when (not (hailing ?partner)))
-        (effects (maintain-intent {@self intent {@self SAY (formulaic [] opening-phrase greeting) ?partner}})))
+        (effects (maintain-intent {@self intent {@self SAY (formulaic opening-phrase greeting) ?partner}})))
       (stage
         (effects (bb-write ?hail talk (hail-talk @self ?partner))))
       (stage

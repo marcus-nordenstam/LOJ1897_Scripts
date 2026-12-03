@@ -201,7 +201,7 @@
 ; (deny-lie ?line) - ?line denying what it says: a yes says no, any other answer nothing - the return an
 ; honest man who knows of none gives ("Never, sir.", "I didn't see anything.").
 (define-func deny-lie (?line)
-  (msg-keeping ?line (flip (or (matches ?line (msg ? @true)) (matches ?line (msg ? @likely))) [@false] [])))
+  (msg-keeping ?line (flip (or (matches ?line (msg @true)) (matches ?line (msg @likely))) [@false] [])))
 
 ; (elsewhere-lies ?subject ?when) - the places ?subject could be said to have been during ?when: each
 ; place his habit puts him then, and his home. His own ordinary life with one detail moved, as real lies

@@ -39,11 +39,12 @@
         (bind (time date) ?today)
         (if (unsubstantial (attr ?app writing))
             (then (maintain-proposal
-                    {@self write-doc ?app (table-msg [/addressee ?orgName /address ?wpAddress]
+                    {@self write-doc ?app (table-msg
                                                  application_doc_table
                                                  [[applicant ?myName] [home ?myAddress]
                                                   [job-kind ?jk] [org-name ?orgName]
-                                                  [job-id ?line] [date ?today]])})))))
+                                                  [job-id ?line] [date ?today]]
+                                                 [/addressee ?orgName /address ?wpAddress])})))))
 
     (stage
       (effects (bb-clear ?prepare-application application)

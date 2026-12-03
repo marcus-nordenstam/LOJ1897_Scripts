@@ -7,7 +7,7 @@
   (lint-waive say-search)
   (belief {@self gender [k female]}
     (role ?husband {@self spouse ?husband}
-                   {?husband SAY (msg ? {@i /not spouse @you}) @self /past}
+                   {?husband SAY (msg {@i /not spouse @you}) @self /past}
       (effects
         (end-belief {@self spouse ?husband})
         (begin-belief {@self prototype [k fallen-woman]})))))

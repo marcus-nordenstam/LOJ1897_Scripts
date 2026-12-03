@@ -101,7 +101,7 @@
 ; says he is hailed, by @self (bbk-hail, boards/talk.mc).
 (define-func record-line (?SAY ?audience)
   (bind (and (is-object ?audience) (is-a ?audience [k human])
-             (matches ?SAY.target (formulaic ? opening-phrase ?..)))
+             (matches ?SAY.target (formulaic opening-phrase ?..)))
         ?opening)
   (bind (what-talk-has-line ?audience (replied-line ?SAY)) ?talk)
   (if (and ?opening (unsubstantial ?talk))

@@ -18,9 +18,9 @@
     (try
       (lod presented)
       (bind (head (gossip-for ?friend)) ?heard)
-      (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?heard) ?friend}})))
+      (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings ?heard) ?friend}})))
     (try
       (lod unpresented)
       (bind (gossip-for ?friend) ?gossip-items)
       (effects
-        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?gossip-items) ?friend}})))))
+        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings ?gossip-items) ?friend}})))))

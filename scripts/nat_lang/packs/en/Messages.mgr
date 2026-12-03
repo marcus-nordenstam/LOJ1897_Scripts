@@ -5,143 +5,143 @@
 ; to a plainer template's hole would otherwise be said bare. A place said by whose it is: his own home
 ; "at home", another's "at Bob's house".
 "at home"
-(msg [] (o {?_I /pres home @o}))
+(msg (o {?_I /pres home @o}))
 .
 
 "at my house"
-(msg [] (o {?_I /pres home @o}))
+(msg (o {?_I /pres home @o}))
 .
 
 "at work"
-(msg [] (o {?_I /pres workplace @o}))
+(msg (o {?_I /pres workplace @o}))
 .
 
 "at my work"
-(msg [] (o {?_I /pres workplace @o}))
+(msg (o {?_I /pres workplace @o}))
 .
 
 "at your house"
-(msg [] (o {?_you /pres home @o}))
+(msg (o {?_you /pres home @o}))
 .
 
 "at $holder(NP) ++'s house"
-(msg [] (o {$holder(NP) /pres home @o}))
+(msg (o {$holder(NP) /pres home @o}))
 .
 
 "at your work"
-(msg [] (o {?_you /pres workplace @o}))
+(msg (o {?_you /pres workplace @o}))
 .
 
 "at $holder(NP) ++'s work"
-(msg [] (o {$holder(NP) /pres workplace @o}))
+(msg (o {$holder(NP) /pres workplace @o}))
 .
 
 "in the $room(KIND) in my house"
-(msg [] (o <what-room <what-home ?_I [/pres]> $room(KIND)>))
+(msg (o <what-room <what-home ?_I [/pres]> $room(KIND)>))
 .
 
 "in the $room(KIND) in your house"
-(msg [] (o <what-room <what-home ?_you [/pres]> $room(KIND)>))
+(msg (o <what-room <what-home ?_you [/pres]> $room(KIND)>))
 .
 
 "in the $room(KIND) in $holder(NP) ++'s house"
-(msg [] (o <what-room <what-home $holder(NP) [/pres]> $room(KIND)>))
+(msg (o <what-room <what-home $holder(NP) [/pres]> $room(KIND)>))
 .
 
 "in the $room(KIND) at my work"
-(msg [] (o <what-room <what-workplace ?_I [/pres]> $room(KIND)>))
+(msg (o <what-room <what-workplace ?_I [/pres]> $room(KIND)>))
 .
 
 "in the $room(KIND) at your work"
-(msg [] (o <what-room <what-workplace ?_you [/pres]> $room(KIND)>))
+(msg (o <what-room <what-workplace ?_you [/pres]> $room(KIND)>))
 .
 
 "in the $room(KIND) at $holder(NP) ++'s work"
-(msg [] (o <what-room <what-workplace $holder(NP) [/pres]> $room(KIND)>))
+(msg (o <what-room <what-workplace $holder(NP) [/pres]> $room(KIND)>))
 .
 
 "in $where(ADDRESS)"
-(msg [] [address $where(ADDRESS) room $room(KIND)])
+(msg [address $where(ADDRESS) room $room(KIND)])
 .
 
 "at $where(ADDRESS)"
-(msg [] [address $where(ADDRESS) room _])
+(msg [address $where(ADDRESS) room _])
 .
 
 "on $where(ADDRESS)"
-(msg [] [address $where(ADDRESS) place path room _])
+(msg [address $where(ADDRESS) place path room _])
 .
 
 "on $street(PNAME)"
-(msg [] [address street $street(PNAME) number _ place-name _ room _])
+(msg [address street $street(PNAME) number _ place-name _ room _])
 :: realize-only
 .
 
 "in $town(TOWN)"
-(msg [] [address town $town(TOWN) street _ place-name _ room _])
+(msg [address town $town(TOWN) street _ place-name _ room _])
 .
 
 "in $country(PNAME)"
-(msg [] [address country $country(PNAME) town _ street _ place-name _ room _])
+(msg [address country $country(PNAME) town _ street _ place-name _ room _])
 :: realize-only
 .
 
 ; A post said on its own, an answer to what he does: his trade and where - "a clerk at Meridian Bank".
 "a $kind(KIND) at $org(NP)"
-(msg [] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(msg (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
 
 ; A time reckoned from an episode he knows better, when he no longer knows the clock exactly: the
 ; episode it came after, or just before, and the clock it puts the time at.
 "well ++, it was after $st(ST) ++, so $t(NP)"
-(msg [] $t(NP) (following $st(ST)))
+(msg $t(NP) (following $st(ST)))
 :: realize-only
 .
 
 "after $st(ST) ++, $t(NP)"
-(msg [] $t(NP) (following $st(ST)))
+(msg $t(NP) (following $st(ST)))
 :: realize-only terse
 .
 
 "let me think ++ - it was after $st(ST) ++, so it was $t(NP)"
-(msg [] $t(NP) (following $st(ST)))
+(msg $t(NP) (following $st(ST)))
 :: realize-only elaborated flowery
 .
 
 "well ++, it was just before $st(ST) ++, so $t(NP)"
-(msg [] $t(NP) (preceding $st(ST)))
+(msg $t(NP) (preceding $st(ST)))
 :: realize-only
 .
 
 "just before $st(ST) ++, $t(NP)"
-(msg [] $t(NP) (preceding $st(ST)))
+(msg $t(NP) (preceding $st(ST)))
 :: realize-only terse
 .
 
 "let me think ++ - it was just before $st(ST) ++, so it was $t(NP)"
-(msg [] $t(NP) (preceding $st(ST)))
+(msg $t(NP) (preceding $st(ST)))
 :: realize-only elaborated flowery
 .
 
 ; A beat that says what a man said: its time first, the line after it - "At about noon, she said: ..",
 ; "In the evening, she said: ..".
 "$t(NP) ++, $sub_np(NP) said ++: $msg(MSG)"
-(msg [] $t(NP) {$sub_np(NP) /past SAY $msg(MSG) ?})
+(msg $t(NP) {$sub_np(NP) /past SAY $msg(MSG) ?})
 :: realize-only
 .
 
 ; A beat of what happened, said with the time it began at: "Mary Le Feuvre drank claret at about ten to
 ; nine at night", "at noon", "in the evening".
 "$st(ST) $t(NP)"
-(msg [] $t(NP) $st(ST))
+(msg $t(NP) $st(ST))
 :: realize-only
 .
 
 ; When a thing began that he never saw begin: that he does not know, and the beat of it going on at
 ; the clock he surely saw it at.
 "I don't know ++, but $beat(MSG)"
-(msg [] @unknown $beat(MSG))
+(msg @unknown $beat(MSG))
 :: realize-only
 .
 
@@ -150,20 +150,20 @@
 ; says how he came to know it names its basis, the perception act the verb says: "Joseph Lane saw you on
 ; the cove path on Sunday evening" - he knows it by his OBSERVE of you there then.
 "$who(NP) knows that $fact(ST)"
-(msg [] (set-knows $who(NP) $fact(ST)))
+(msg (set-knows $who(NP) $fact(ST)))
 .
 
 "$who(NP) knows $fact(ST)"
-(msg [] (set-knows $who(NP) $fact(ST)))
+(msg (set-knows $who(NP) $fact(ST)))
 .
 
 "$who(NP) $verb(VERB|see) $seen(NP) $where(AT_PLACE) $when(WHEN)"
-(msg [] (set-knows $who(NP) {$seen(NP) /riders $verb(VERB|see) @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)}
+(msg (set-knows $who(NP) {$seen(NP) /riders $verb(VERB|see) @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)}
                    {$who(NP) /riders $verb(VERB|see) OBSERVE $seen(NP) /at $where(AT_PLACE) /during $when(WHEN)}))
 .
 
 "$who(NP) $verb(VERB|see) $seen(NP) $where(AT_PLACE)"
-(msg [] (set-knows $who(NP) {$seen(NP) /riders $verb(VERB|see) @unknown @unknown /at $where(AT_PLACE)}
+(msg (set-knows $who(NP) {$seen(NP) /riders $verb(VERB|see) @unknown @unknown /at $where(AT_PLACE)}
                    {$who(NP) /riders $verb(VERB|see) OBSERVE $seen(NP) /at $where(AT_PLACE)}))
 .
 
@@ -176,103 +176,103 @@ $form(FORM)
 ; Bare kind of thing (e.g. "a beer"); a category ("middle class") is said bare, as a noun phrase.
 
 "$kind(INDEF_KIND|/isa|physical-object)"
-(msg [] $kind(INDEF_KIND|/isa|physical-object))
+(msg $kind(INDEF_KIND|/isa|physical-object))
 .
 
 "$things(THING_PLUR)"
-(msg [] $things(THING_PLUR))
+(msg $things(THING_PLUR))
 :: realize-only
 .
 
 ; Then non-formulaics:
 
-; Not knowing is a whole message, (msg [] @unknown), never a sentence of one: a bare @unknown is no
+; Not knowing is a whole message, (msg @unknown), never a sentence of one: a bare @unknown is no
 ; pattern, so the player could not say it.
 "I don't know"
-(msg [] @unknown)
+(msg @unknown)
 .
 
 "I'm not sure"
-(msg [] @unknown%)
+(msg @unknown%)
 .
 
 ; An acquaintance he claims, asked whether he knew a man: how slightly he knew him, the man left unsaid
 ; (Marcus 2026-12-01). The first is what a man says; the variation by speaker is to come.
 "Not well"
-(msg [] {?_I /pres acquaintance $value(NP)})
+(msg {?_I /pres acquaintance $value(NP)})
 :: realize-only
 .
 "Only by sight"
-(msg [] {?_I /pres acquaintance $value(NP)})
+(msg {?_I /pres acquaintance $value(NP)})
 :: realize-only
 .
 "We'd pass the time of day ++, no more"
-(msg [] {?_I /pres acquaintance $value(NP)})
+(msg {?_I /pres acquaintance $value(NP)})
 :: realize-only
 .
 "Hardly at all"
-(msg [] {?_I /pres acquaintance $value(NP)})
+(msg {?_I /pres acquaintance $value(NP)})
 :: realize-only
 .
 
 ; Nothing to tell: what was asked for he holds none of - "what did you see?" asked of a man who was
 ; there and saw nothing.
 "Nothing"
-(msg [] @nothing)
+(msg @nothing)
 .
 
 " i cannot say "
-(msg [] @unknown)
+(msg @unknown)
 :: parse-only
 .
 " i have no way of knowing "
-(msg [] @unknown)
+(msg @unknown)
 :: parse-only
 .
 " i couldn't tell you "
-(msg [] @unknown)
+(msg @unknown)
 :: parse-only
 .
 
 "$st(ST)"
-(msg [] $st(ST))
+(msg $st(ST))
 .
 
 ; A line of several sentences, said as one, in the order said - what a man said, told again.
 "$a(ST) ++, and $b(ST)"
-(msg [] $a(ST) $b(ST))
+(msg $a(ST) $b(ST))
 :: realize-only
 .
 
 "$a(ST) ++, $b(ST) ++, and $c(ST)"
-(msg [] $a(ST) $b(ST) $c(ST))
+(msg $a(ST) $b(ST) $c(ST))
 :: realize-only
 .
 
 "$a(ST) ++, $b(ST) ++, $c(ST) ++, and $d(ST)"
-(msg [] $a(ST) $b(ST) $c(ST) $d(ST))
+(msg $a(ST) $b(ST) $c(ST) $d(ST))
 :: realize-only
 .
 
 ; One there then who never saw another tells the other was not there: "I was at the Red Lion all Sunday
 ; evening and never saw you".
 "$who(NP) $verb(VERB|be) $where(AT_PLACE) $when(WHEN) and never saw $other(NP)"
-(msg [] {$who(NP) /riders $verb(VERB|be) @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)} {$other(NP) /riders $verb(VERB|be) /not @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)})
+(msg {$who(NP) /riders $verb(VERB|be) @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)} {$other(NP) /riders $verb(VERB|be) /not @unknown @unknown /at $where(AT_PLACE) /during $when(WHEN)})
 .
 
 ; A place he and the asker are both in, said on its own: "here in town", "here".
 "here in town"
-(msg [] (this $place(/isa|town)))
+(msg (this $place(/isa|town)))
 :: realize-only
 .
 
 "here"
-(msg [] (this $place))
+(msg (this $place))
 :: realize-only
 .
 
 "$np(NP)"
-(msg [] $np(NP))
+(msg $np(NP))
 .
 
 ; Plural answer payloads (lists of relatives / friends / etc.).
@@ -281,7 +281,7 @@ $form(FORM)
 ; List::print under kPrintNatLang emits them Oxford-comma-joined. NP_PLUR
 ; consumes that form; this rule wraps it as a (msg ...) payload.
 "$np_plur(NP_PLUR)"
-(msg [] $np_plur(NP_PLUR))
+(msg $np_plur(NP_PLUR))
 .
 
 :CONTEXT
@@ -289,14 +289,14 @@ $form(FORM)
 ; What frames a question, said before it as a sentence of its own: the line the one asked said
 ; earlier, in another talk, that the question is about.
 "you told me earlier that $fact(ST) ++."
-[quote @you (msg [] $fact(ST))]
+[quote @you (msg $fact(ST))]
 :: realize-only
 .
 
 ; A reply given out of the order the lines were said in: the question it replies to, in the words
 ; it was asked in.
 "you asked ++, $asked(QSP) ++?"
-[asked @you (qs [] $asked(QSP))]
+[asked @you (qs $asked(QSP))]
 :: realize-only their-words
 .
 

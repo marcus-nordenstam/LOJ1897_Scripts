@@ -36,12 +36,12 @@
         (bind (bb-read ?coerce deadline) ?deadline)
         (bind (bb-read ?coerce window) ?window)
         (maintain-intent
-          {@self intent {@self SAY (msg /utterable []
+          {@self intent {@self SAY (msg /utterable
                         {@self terms ?victim
                           (consequence -{?victim pay @self /succ /during ?window} {@self expose ?victim} ?deadline)})
                       ?victim}})))
     (try
-      (belief {@self SAY (msg ? {@self terms ?victim ?}) ?victim /succ /caused_by ?coerce}
+      (belief {@self SAY (msg {@self terms ?victim ?}) ?victim /succ /caused_by ?coerce}
         (effects
           (bind (bb-read ?coerce deadline) ?deadline)
           (bind (bb-read ?coerce window) ?window)

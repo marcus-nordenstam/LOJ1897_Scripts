@@ -130,7 +130,7 @@
       (bind (refused-with-reason ?costly ?listener) ?reasoned)
       (if (substantial ?reasoned)
           (then (bind (better ?best [(as-reply-to ?reasoned ?asked) (* k-norm-reason-suspicion ?refusal) []]) ?best)))
-      (bind (better ?best [(as-reply-to (formulaic [] rebuff answer) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []])
+      (bind (better ?best [(as-reply-to (formulaic rebuff answer) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []])
             ?best)
       (bind (better ?best [(ignorance-lie ?draft) (+ ?lie (ignorance-suspicion ?draft ?refusal)) ?costly]) ?best)
       (if (said-yes ?draft)
@@ -235,7 +235,7 @@
 ; (refusal-line ?asked ?audience) - how @self refuses the question ?asked: "I'd rather not say", or,
 ; asked the same again by a man he refused it before, closing it in words (refused-before).
 (define-func refusal-line (?asked ?audience)
-  (flip (refused-before ?asked ?audience) (formulaic [] refusal closed) (formulaic [] refusal answer)))
+  (flip (refused-before ?asked ?audience) (formulaic refusal closed) (formulaic refusal answer)))
 
 ; (refused-before ?asked ?audience) - @self refused, in the talk he is in, a question that asked what
 ; ?asked asks of one of those ?audience reaches.
@@ -248,7 +248,7 @@
       (then (for-each ?line (bb-public-read-keys ?talk bbk-line)
               (if (and (is-belief ?line) (eq ?line.subject @self)
                        (or (holds-item ?hearers ?line.auxiliary) (eq ?line.auxiliary ?talk))
-                       (matches ?line.target (formulaic ? refusal ?..)))
+                       (matches ?line.target (formulaic refusal ?..)))
                   (then
                     (bind (replied-to ?line.target) ?before)
                     (if (and (is-belief ?before) (neq ?before ?asked) (matches ?before.target ?question))
@@ -346,8 +346,8 @@
       (bind (max ?secret (secret-cost ?belief ?listener)) ?secret)
       (bind (max ?improper (indecorum-cost ?belief ?listener ?audience)) ?improper))
     (bind (max ?dead (ill-of-dead-cost ?belief)) ?dead))
-  (cond (case (and (> ?dead ?secret) (>= ?dead ?improper)) (formulaic [] refusal speak_ill_of_dead))
-        (case (> ?improper ?secret) (formulaic [] refusal decorum))
+  (cond (case (and (> ?dead ?secret) (>= ?dead ?improper)) (formulaic refusal speak_ill_of_dead))
+        (case (> ?improper ?secret) (formulaic refusal decorum))
         (else @nothing)))
 
 ; (rebuff-cost ?costly ?audience ?refusal ?sober) - what denying that he may ask costs @self, the
@@ -412,11 +412,11 @@
 
 ; (said-yes ?line) - the line ?line answers yes.
 (define-func said-yes (?line)
-  (or (matches ?line (msg ? @true)) (matches ?line (msg ? @likely))))
+  (or (matches ?line (msg @true)) (matches ?line (msg @likely))))
 
 ; (said-some ?line) - the line ?line says something: not nothing, and not only nothing.
 (define-func said-some (?line)
-  (not (matches ?line (msg ? @nothing))))
+  (not (matches ?line (msg @nothing))))
 
 ; (whereabouts-said ?line) - the clause ?line says that puts someone at a place, a bare place answering
 ; "where was he": {him @unknown @unknown /at <place>}; @nothing when it says none.

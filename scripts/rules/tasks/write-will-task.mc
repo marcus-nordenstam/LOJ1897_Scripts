@@ -38,8 +38,9 @@
       (effects
         (if (unsubstantial (attr ?will writing))
             (then (maintain-proposal {@self write-doc ?will
-                    (msg /written [/author ?my-name]
-                                 {?heir inherit (o [k pile] {@self own @o}) @self})})))))
+                    (msg /written
+                                 {?heir inherit (o [k pile] {@self own @o}) @self}
+                                 [/author ?my-name])})))))
 
     (stage
       (effects

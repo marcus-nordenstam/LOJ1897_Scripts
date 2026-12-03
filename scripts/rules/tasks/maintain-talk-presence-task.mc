@@ -42,8 +42,8 @@
           (if (and (presented-lod) (in-talk @self ?talk) (other-participant-in ?talk))
               (then
                 (flip (substantial ?outbidder)
-                      (formulaic [] leave-taking excuse ?outbidder)
-                      (formulaic [] leave-taking bye)): ?leave-taking
+                      (formulaic leave-taking excuse ?outbidder)
+                      (formulaic leave-taking bye)): ?leave-taking
                 (maintain-intent {@self intent {@self SAY ?leave-taking ?talk}})))))
       (stage
         (in-transition)

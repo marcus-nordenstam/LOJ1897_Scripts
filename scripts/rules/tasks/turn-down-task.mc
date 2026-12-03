@@ -33,7 +33,7 @@
 ; (owe-hail-back ?hailer ?msg ?turn-down) - @self, having turned ?hailer's hail down with ?msg by
 ; ?turn-down, owes him a hail of his own when ?msg was a busy man's refusal and he owes none yet.
 (define-func owe-hail-back (?hailer ?msg ?turn-down)
-  (if (and (matches ?msg (formulaic ? refusal ?..))
+  (if (and (matches ?msg (formulaic refusal ?..))
            (busy-refusal (nth k-formulaic-key-field ?msg))
            (none {@self obligation {@self hail ?hailer} ?hailer}))
       (then (begin-belief {@self obligation {@self hail ?hailer} ?hailer /caused_by ?turn-down}))))

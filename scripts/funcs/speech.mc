@@ -129,18 +129,18 @@
 (define-func adopt-heard-content (?SAY)
   (bind ?SAY.target ?msg)
   (bind ?SAY.subject ?speaker)
-  (if (matches ?msg (formulaic ? opening-phrase authority ?..))
+  (if (matches ?msg (formulaic opening-phrase authority ?..))
       (then (adopt-authority-introduction ?msg ?speaker ?SAY)))
-  (if (matches ?msg (msg ? @unknown))
+  (if (matches ?msg (msg @unknown))
       (then (adopt-not-knowing ?speaker ?SAY)))
-  (if (or (matches ?msg (formulaic ? refusal answer)) (matches ?msg (formulaic ? refusal decorum))
-          (matches ?msg (formulaic ? refusal closed))
-          (matches ?msg (formulaic ? refusal speak_ill_of_dead)) (matches ?msg (formulaic ? rebuff answer)))
+  (if (or (matches ?msg (formulaic refusal answer)) (matches ?msg (formulaic refusal decorum))
+          (matches ?msg (formulaic refusal closed))
+          (matches ?msg (formulaic refusal speak_ill_of_dead)) (matches ?msg (formulaic rebuff answer)))
       (then (adopt-withholding ?speaker ?SAY)))
   ; A QUESTION is not a claim. The heard {asker SAY (qs ..)} record IS the
   ; deliverable - respond answers it straight off that record - and adopting the
   ; asked pattern would turn a man's question into this listener's belief.
-  (if (or (matches ?msg (qs ?..)) (matches ?msg (msg ? @unknown)))
+  (if (or (matches ?msg (qs ?..)) (matches ?msg (msg @unknown)))
     (then
       ; A question names whom it asks about: the talk notes those @self holds, so a pronoun after
       ; it can mean them.

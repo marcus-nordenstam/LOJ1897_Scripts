@@ -202,7 +202,7 @@
 (define-func acts-teller (?acts ?riders ?asker)
   (bind (msg /utterable /reply ?riders) ?told)
   (bind (eq (msg-rider ?told aspect) progressive) ?progressive)
-  (bind (formulaic /reply [] response only-told) ?only)
+  (bind (formulaic /reply response only-told) ?only)
   (bind @nothing ?after)
   (bind 0 ?ties)
   (bind 0 ?beats)
@@ -219,7 +219,7 @@
     (bind (recalled-when /start ?next) ?when)
     (bind (recalled-when /start /told ?next) ?told-when)
     (bind (and (not ?progressive) (not (unknown ?when)) (neq ?told-when ?last-when)) ?timed)
-    (bind (flip ?timed (msg [] ?when ?next) (msg [] ?next)) ?said)
+    (bind (flip ?timed (msg ?when ?next) (msg ?next)) ?said)
     (bind ?told-when ?last-when)
     (bind (add-func-arg ?told (counted (hedged ?said ?next ?asker) ?next ?acts ?progressive)) ?told)
     (bind (add-func-arg ?only ?next) ?only)
@@ -248,7 +248,7 @@
 (define-func or-absent (?told ?where ?when)
   (cond (case (substantial ?told) ?told)
         (case (substantial (any <at @self ?where ?when>)) @nothing)
-        (case (substantial (any <whereabouts @self ?when>)) (formulaic [] response wasnt-there))
+        (case (substantial (any <whereabouts @self ?when>)) (formulaic response wasnt-there))
         (else @unknown)))
 
 ; What ?who was doing or did during ?when, his acts ?doing describes at the top of their chains, told
@@ -266,7 +266,7 @@
 ; to do then (or-habit).
 (define-func or-idle (?told ?who ?when)
   (cond (case (substantial ?told) ?told)
-        (case (substantial (any <doing ?who ?when>)) (formulaic [] response idle ?who))
+        (case (substantial (any <doing ?who ?when>)) (formulaic response idle ?who))
         (else (or-habit ?who ?when))))
 
 ; Where ?who was during ?when, the place ?whereabouts describes, else what ?who is wont to do then
@@ -316,7 +316,7 @@
     (if (and ?elsewhere (spatial ?mine building ?habit.target))
         (then (bind @false ?elsewhere))))
   (bind (flip ?elsewhere wasnt-there dont-know) ?opener)
-  (bind (formulaic /reply [] response habit ?opener) ?said)
+  (bind (formulaic /reply response habit ?opener) ?said)
   (bind 0 ?told)
   (for-each ?habit ?habits
     (if (< ?told k-told-habits)
@@ -335,7 +335,7 @@
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (and (eq ?line.subject @self) (eq ?line.auxiliary ?asker)
-                   (or (is-telling ?line.target) (matches ?line.target (formulaic ? response only-told ?..))))
+                   (or (is-telling ?line.target) (matches ?line.target (formulaic response only-told ?..))))
               (then (bind ?line ?last))))))
   (bind @nothing ?source)
   (if (is-belief ?last)
@@ -344,19 +344,19 @@
           (bind (beat-source-line ?beat) ?told)
           (if (is-belief ?told)
               (then (bind ?told ?source) (break))))))
-  (if (and (is-belief ?last) (matches ?last.target (formulaic ? response only-told ?..)))
+  (if (and (is-belief ?last) (matches ?last.target (formulaic response only-told ?..)))
       (then (bind (told-line (nth k-formulaic-payload-field ?last.target)) ?source)))
   (cond (case (and (is-belief ?source) (eq ?source.subject ?asker)) (told-by-you ?source ?talk ?asked))
-        (case (is-belief ?source) (formulaic [] response told-by ?asked ?source.subject))
-        (case (is-belief ?last) (formulaic [] response saw-it ?asked))
+        (case (is-belief ?source) (formulaic response told-by ?asked ?source.subject))
+        (case (is-belief ?last) (formulaic response saw-it ?asked))
         (else @unknown)))
 
 ; ?asker told it him, said as the answer ?asked asks it: "You did" / "You told me", and "just now"
 ; when the line ?line was said in ?talk.
 (define-func told-by-you (?line ?talk ?asked)
   (flip (eq (said-in ?line) ?talk)
-        (formulaic [] response told-by-you ?asked just-now)
-        (formulaic [] response told-by-you ?asked)))
+        (formulaic response told-by-you ?asked just-now)
+        (formulaic response told-by-you ?asked)))
 
 ; The line that told @self the beat ?beat, or @nothing when he saw it: its [/told <line> ..] rider.
 (define-func beat-source-line (?beat)
@@ -371,7 +371,7 @@
         (then (bind @true ?telling) (break))))
   ?telling)
 
-(define-const k-formulaic-payload-field 4)
+(define-const k-formulaic-payload-field 3)
 
 ; The most beats a witness's telling holds: the runs of acts he names in one line.
 (define-const k-told-beats 4)

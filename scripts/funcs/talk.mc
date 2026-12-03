@@ -59,15 +59,15 @@
         (else (utility want k-hail-want-value))))
 
 ; (hail-response ?opening) - the response a hail's opening asks for: a man who introduced
-; himself by his office ((formulaic [] opening-phrase authority <job kind>)) is answered by it, any
+; himself by his office ((formulaic opening-phrase authority <job kind>)) is answered by it, any
 ; other opening by its own key. A (formulaic ..) quotes its args, so the office and the key are
 ; read off the opening first.
 (define-func hail-response (?opening)
-  (if (matches ?opening (formulaic ? opening-phrase authority ?..))
+  (if (matches ?opening (formulaic opening-phrase authority ?..))
       (then (bind (nth k-formulaic-office-field ?opening) ?office)
-            (formulaic [] response authority ?office))
+            (formulaic response authority ?office))
       (else (bind (nth k-formulaic-key-field ?opening) ?key)
-            (formulaic [] response ?key))))
+            (formulaic response ?key))))
 
 ; (happened-since ?event ?since) - ?event came no earlier than ?since: than its end once it is
 ; over, than its start while it runs.
@@ -202,7 +202,7 @@
 
 ; (saying-opening ?partner) - an opening of @self's to ?partner is on his mouth.
 (define-func saying-opening (?partner)
-  (substantial (any {@self SAY (formulaic ? opening-phrase ?..) ?partner})))
+  (substantial (any {@self SAY (formulaic opening-phrase ?..) ?partner})))
 
 ; (clear-hail ?hailed) - @self's hail of ?hailed is over: its record goes.
 (define-func clear-hail (?hailed)
@@ -516,7 +516,7 @@
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (and (eq ?line.subject @self) (eq ?line.auxiliary ?friend)
-                   (matches ?line.target (qs ? (news-for ?..))))
+                   (matches ?line.target (qs (news-for ?..))))
               (then (bind ?line ?asked))))))
   ?asked)
 
@@ -543,10 +543,10 @@
 ; none could be.
 (define-func what-inquiry (?who ?fact)
   (cond (case (and (is-object ?fact) (substantial (held-name ?fact)) (= (held-namesakes ?fact) 0))
-              (qs /utterable [] (who-is ?fact @self)))
-        (case (is-object ?fact) (qs /utterable [] (which ?fact @self)))
-        (case (is-object (named-whom ?fact)) (qs /utterable [] (any ?fact).target))
-        (else (qs /utterable [] (any ?fact)))))
+              (qs /utterable (who-is ?fact @self)))
+        (case (is-object ?fact) (qs /utterable (which ?fact @self)))
+        (case (is-object (named-whom ?fact)) (qs /utterable (any ?fact).target))
+        (else (qs /utterable (any ?fact)))))
 
 ; (asked-in ?question) - what the question func ?question asks after: the clause of the description its
 ; search takes, else its first argument, the man it names.
@@ -657,7 +657,7 @@
 ; and an "I don't know" say none.
 (define-func set-told (?SAY ?audience)
   (bind ?SAY.target ?msg)
-  (if (and (matches ?msg (msg ?..)) (not (matches ?msg (msg ? @unknown))))
+  (if (and (matches ?msg (msg ?..)) (not (matches ?msg (msg @unknown))))
       (then
         (for-each ?fact (said-clauses ?msg)
           (set-fact-heard-by (clausify ?fact) ?audience ?SAY)))))
@@ -761,7 +761,7 @@
 (define-func remarked-in (?talk)
   (bind @false ?remarked)
   (for-each ?smalltalk (every {@self smalltalk ? ?talk /ever})
-    (if (substantial (any {@self SAY (msg /smalltalk ? ?..) ? /succ /caused_by ?smalltalk}))
+    (if (substantial (any {@self SAY (msg /smalltalk ?..) ? /succ /caused_by ?smalltalk}))
         (then (bind @true ?remarked) (break))))
   ?remarked)
 
@@ -778,7 +778,7 @@
   (bind ?line.target ?msg)
   (bind (msg-class ?msg) ?move)
   (cond (case (or (eq ?move question) (eq ?move opener) (eq ?move flirtation) (eq ?move smalltalk)) ?move)
-        (case (matches ?msg (msg /tidings ? ~[?])) reply)
+        (case (matches ?msg (msg /tidings ~[?])) reply)
         (case (eq ?move tidings) tidings)
         (case (substantial (msg-construal ?msg)) reply)
         (case (substantial ?move) ?move)
@@ -959,11 +959,11 @@
         (case (is-belief ?emotion)
           (bind ?emotion.target ?feeling)
           (bind ?emotion.auxiliary ?whom)
-          (bind (formulaic /reply [] ?knowing ?fact {@self emotion ?feeling ?whom}) ?reply))
+          (bind (formulaic /reply ?knowing ?fact {@self emotion ?feeling ?whom}) ?reply))
         (case (and (misfortune ?fact) (courteous))
-          (bind (formulaic /reply [] ?knowing ?fact condolence) ?reply))
+          (bind (formulaic /reply ?knowing ?fact condolence) ?reply))
         (else
-          (bind (formulaic /reply [] ?knowing ?fact) ?reply)))))
+          (bind (formulaic /reply ?knowing ?fact) ?reply)))))
   ?reply)
 
 ; (pressing-statement ?line) - the statement ?line presses @self on a crime of his (pressed-by,
@@ -990,10 +990,10 @@
     (cond (case (contradicted ?told @nothing) (bind @true ?denied))
           (case (is-belief ?held) (if (crime-kept ?held) (then (bind ?held ?kept))))
           (else (bind @false ?known))))
-  (cond (case ?denied (msg /utterable /reply [] @false))
-        (case (and ?known (is-belief ?kept)) (msg /utterable /reply [] ?kept))
-        (case ?known (msg /utterable /reply [] @true))
-        (else (msg /utterable /reply [] @unknown))))
+  (cond (case ?denied (msg /utterable /reply @false))
+        (case (and ?known (is-belief ?kept)) (msg /utterable /reply ?kept))
+        (case ?known (msg /utterable /reply @true))
+        (else (msg /utterable /reply @unknown))))
 
 ; (held-before ?told ?line) - a belief @self held before the line ?line that bears out ?told, a claim
 ; he took in from it: one saying it (beliefs-saying), or, for a claim of where its subject was and
@@ -1036,14 +1036,14 @@
         (if (unsubstantial ?remarked)
             (then (bind (any {?here sky ?}) ?remarked)))
         (if (is-belief ?remarked)
-            (then (bind (msg /utterable /smalltalk [] ?remarked) ?line)))))
+            (then (bind (msg /utterable /smalltalk ?remarked) ?line)))))
   ?line)
 
 ; (flirted-in ?talk) - @self has made his flirt in ?talk: one a talk.
 (define-func flirted-in (?talk)
   (bind @false ?flirted)
   (for-each ?flirt (every {@self flirt ? ?talk /ever})
-    (if (substantial (any {@self SAY (formulaic ? compliment) ? /succ /caused_by ?flirt}))
+    (if (substantial (any {@self SAY (formulaic compliment) ? /succ /caused_by ?flirt}))
         (then (bind @true ?flirted) (break))))
   ?flirted)
 
@@ -1090,15 +1090,15 @@
   (bind (recalled-when /start ?episode) ?when)
   (bind (reckoning-anchor-of ?episode) ?anchor)
   (bind (recalled-when /start /seen ?episode) ?seen)
-  (cond (case (and (unknown ?when) (unknown ?seen)) (msg /utterable /reply [] @unknown))
-        (case (unknown ?when) (msg /utterable /reply [] @unknown (msg [/aspect progressive] ?seen ?episode)))
+  (cond (case (and (unknown ?when) (unknown ?seen)) (msg /utterable /reply @unknown))
+        (case (unknown ?when) (msg /utterable /reply @unknown (msg ?seen ?episode [/aspect progressive])))
         (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
-          (msg /utterable /reply [] ?when ?episode))
+          (msg /utterable /reply ?when ?episode))
         (case (<= (end-time ?anchor) (start-time ?episode))
           (bind (reckoned-when ?anchor ?episode) ?reckoned)
-          (msg /utterable /reply [] ?reckoned (following ?anchor) ?episode))
+          (msg /utterable /reply ?reckoned (following ?anchor) ?episode))
         (else (bind (reckoned-when ?anchor ?episode) ?reckoned)
-              (msg /utterable /reply [] ?reckoned (preceding ?anchor) ?episode))))
+              (msg /utterable /reply ?reckoned (preceding ?anchor) ?episode))))
 
 ; (answer-as-sure ?line ?qs ?partner) - ?line, the answer to ?partner's question ?qs, as sure as @self
 ; is of what it says: a line he would swear to rides nothing, any other how sure he is.
@@ -1243,7 +1243,7 @@
   (if (is-belief ?opening)
       (then
         (set-hail-state ?npc turned-down)
-        (as-reply-to (formulaic [] refusal busy) ?opening))
+        (as-reply-to (formulaic refusal busy) ?opening))
       (else @nothing)))
 
 ; (player-clear-hail ?npc) - the player's hail of ?npc is over: its record goes, the hail it held on
@@ -1269,8 +1269,8 @@
   (if (or ?hailed-back (sync-take hail @self ?npc))
       (then
         (if (is-kind ?authority)
-            (then (formulaic [] opening-phrase authority ?authority))
-            (else (formulaic [] opening-phrase player_talk))))
+            (then (formulaic opening-phrase authority ?authority))
+            (else (formulaic opening-phrase player_talk))))
       (else @fail)))
 
 ; (owed-question ?participant) - the question @self last put to ?participant, or to the talk they are in now,
@@ -1292,10 +1292,8 @@
 ; (player-line ?line ?owed) - ?line as the player says it: when it answers ?owed, the man's question
 ; he owes a reply (owed-question), a reply to it, as a man's own answer is (answer-to).
 (define-func player-line (?line ?owed)
-  (bind (nth 1 ?line) ?riders)
-  (bind (nth 2 ?line) ?content)
   (cond (case (and (is-belief ?owed) (matches ?line (msg ?..)))
-              (as-reply-to (msg /reply ?riders ?content) ?owed))
+              (as-reply-to (add-func-qual ?line /reply) ?owed))
         (else ?line)))
 
 ; (player-goodbye ?npc) - the player leaves the talk with ?npc, and the answer is
@@ -1309,7 +1307,7 @@
         (bb-public-clear-rec ?talk bbk-roster @self)
         (bb-public-remove-member ?talk has-more @self)
         (let-go-talk ?talk)))
-  (formulaic [] leave-taking player_bye))
+  (formulaic leave-taking player_bye))
 
 ; The most a talk seats: an NPC's hail to a man in a full one is turned down.
 (define-const k-talk-size-max 5)

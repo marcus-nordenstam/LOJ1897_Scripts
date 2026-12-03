@@ -14,7 +14,7 @@
   (lint-waive task-no-preparation)
   (preemptive-or
     (try
-      (belief {@self SAY (formulaic ? introduction ?..) /succ /caused_by ?introduce}
+      (belief {@self SAY (formulaic introduction ?..) /succ /caused_by ?introduce}
         (effects (set-outcome ?introduce /succ))))
     (try
       (when (not (placed ?b)))
@@ -30,8 +30,8 @@
       (bind (what-kin-bond ?b ?a) ?bond-to-a)
       (bind (what-kin-bond ?a ?b) ?bond-to-b)
       (effects
-        (maintain-intent {@self intent {@self SAY (formulaic [] introduction
-                                          (msg /utterable [] {(this ?b) ?bond-to-a (this ?a)} {(this ?a) ?bond-to-b (this ?b)}))}})))))
+        (maintain-intent {@self intent {@self SAY (formulaic introduction
+                                          (msg /utterable {(this ?b) ?bond-to-a (this ?a)} {(this ?a) ?bond-to-b (this ?b)}))}})))))
 
 ; The bond that names ?y as ?x's kin, as @self holds them: father or mother when he holds ?y ?x's
 ; parent, son or daughter when he holds ?x ?y's parent, else brother or sister.

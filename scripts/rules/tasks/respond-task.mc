@@ -114,8 +114,8 @@
   (if (substantial (any {@self (labels-named-under [k friend-ties]) ?speaker}))
       (then (bind (head (news-for ?speaker)) ?news)))
   (if (substantial ?news)
-      (then (msg /utterable /tidings [] ?news))
-      (else (formulaic [] response receipt))))
+      (then (msg /utterable /tidings ?news))
+      (else (formulaic response receipt))))
 
 ; (smalltalk-reply ?talk) - what @self answers a remark with in ?talk: his own remark, building on
 ; it, or having none, agreement.
@@ -123,17 +123,17 @@
   (bind (smalltalk-line ?talk) ?remark)
   (if (substantial ?remark)
       (then ?remark)
-      (else (formulaic [] response agree))))
+      (else (formulaic response agree))))
 
 ; (flirt-reply ?partner) - what @self answers a flirt of ?partner's with, his motives choosing: a flirt
 ; back to one he fancies, a rebuff - heard as the slight it is - to one he dislikes, else flattered.
 (define-func flirt-reply (?partner)
   (if (substantial (any {@self fancy|desire|crave ?partner}))
-      (then (formulaic [] return-compliment))
+      (then (formulaic return-compliment))
       (else
         (if (substantial (any {@self dislike|detest ?partner}))
-            (then (formulaic [] manners-refusal))
-            (else (formulaic [] response flattered))))))
+            (then (formulaic manners-refusal))
+            (else (formulaic response flattered))))))
 
 ; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: one line for every question
 ; it asks (answer-all), else its one question's answer (answer-one).
@@ -150,16 +150,16 @@
   (bind (concat) ?facts)
   (bind @nothing ?first)
   (for-each ?question ?questions
-    (bind (qs /utterable [] ?question) ?single)
+    (bind (qs /utterable ?question) ?single)
     (bind (answer-one ?single ?partner) ?answer)
     (if (unsubstantial ?first) (then (bind ?answer ?first)))
-    (if (and (matches ?answer (msg ?..)) (not (matches ?answer (msg ? @unknown))))
+    (if (and (matches ?answer (msg ?..)) (not (matches ?answer (msg @unknown))))
         (then (bind (concat ?facts (if (whole-facts ?answer)
                                        (then (msg-sentences ?answer))
                                        (else (said-clauses ?answer ?single ?partner))))
                     ?facts))))
   (if (> (count ?facts) 0)
-      (then (msg /utterable /reply [] ?facts))
+      (then (msg /utterable /reply ?facts))
       (else ?first)))
 
 ; (answer-one ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in
@@ -170,11 +170,11 @@
   (bind (eval-msg /output_unknown_on_fail ?qs ?partner) ?answer)
   (bind (asked-in (msg-content ?qs ?partner)) ?searched)
   (cond
-    (case (and (matches ?qs (qs ? (news-for ?..))) (unsubstantial ?answer))
-      (formulaic [] response no-news))
+    (case (and (matches ?qs (qs (news-for ?..))) (unsubstantial ?answer))
+      (formulaic response no-news))
     (case (and (is-clause ?searched) (matches ?searched.label job) (is-object ?answer))
-      (answer-as-sure (msg /utterable /reply [] {?searched.subject job ?answer}) ?qs ?partner))
+      (answer-as-sure (msg /utterable /reply {?searched.subject job ?answer}) ?qs ?partner))
     (case (matches ?answer (msg ?..))
       (answer-as-sure ?answer ?qs ?partner))
     (case (matches ?answer (formulaic ?..)) ?answer)
-    (else (answer-as-sure (msg /utterable /reply [] ?answer) ?qs ?partner))))
+    (else (answer-as-sure (msg /utterable /reply ?answer) ?qs ?partner))))

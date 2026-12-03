@@ -17,7 +17,7 @@
   (lint-waive say-search)
   (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
     (role ?suitor {?suitor isa [k human], condition [k alive]}
-                  {?suitor SAY (msg ? {@i lover @you}) @self /past}
+                  {?suitor SAY (msg {@i lover @you}) @self /past}
                   -{@self lover ?suitor}
       (when (latch-eval (chance (lover-acceptance ?suitor))))
       (effects

@@ -228,7 +228,7 @@
 
 ; More about ?kind: what the asker probes.
 (define-func probe-about (?kind)
-  (formulaic [] probe ?kind))
+  (formulaic probe ?kind))
 
 ; THE QUESTIONS OF A MAN, asked by his name or of the man himself: each gives what is true of him, and
 ; the line that says it describes whom it names as the speaker voices it (funcs/describe.mc).

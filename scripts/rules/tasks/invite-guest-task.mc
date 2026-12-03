@@ -71,12 +71,13 @@
             (kind ?occ): ?occ-kind
             (if (unsubstantial (attr ?ltr writing))
                 (then (maintain-proposal
-                        {@self write-doc ?ltr (table-msg [/addressee ?guest-name /address ?guest-address]
+                        {@self write-doc ?ltr (table-msg
                                                      invitation_letter_doc_table
                                                      [[occasion-kind ?occ-kind]
                                                       [host ?my-name]
                                                       [venue ?venue-address]
-                                                      [held-on ?occ-held-on]])})))))
+                                                      [held-on ?occ-held-on]]
+                                                     [/addressee ?guest-name /address ?guest-address])})))))
 
         (stage
           (role ?out [k outgoing-mail-stack] (within-place ?out ?my-home))

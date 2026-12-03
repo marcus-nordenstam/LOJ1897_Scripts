@@ -3,6 +3,6 @@
   (lint-waive say-search)
   (belief -{@self spouse ?}
               -{@self fiancee ?}
-    (role ?p {?p SAY (msg ? {@i fiancee @you}) @self /past}
+    (role ?p {?p SAY (msg {@i fiancee @you}) @self /past}
              -{@self fiancee ?p /ever}
       (effects (begin-belief {@self fiancee ?p})))))
