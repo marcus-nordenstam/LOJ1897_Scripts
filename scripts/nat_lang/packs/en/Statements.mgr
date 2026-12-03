@@ -1002,12 +1002,12 @@ $form(FORM)
 {$sub_np(NP) made-wound $victim(NP) @unknown}
 .
 
-; Whose a thing is: "this knife is yours", "you own this knife".
-" $obj(NP) is yours "
-{?_you /pres own $obj(NP)}
+; Whose a thing is: "this knife is yours", "these knives are yours", "you own this knife".
+" $obj(NP) $verb(VERB|be) yours "
+{?_you /riders $verb(VERB|be) own $obj(NP)}
 .
-" $obj(NP) is mine "
-{?_I /pres own $obj(NP)}
+" $obj(NP) $verb(VERB|be) mine "
+{?_I /riders $verb(VERB|be) own $obj(NP)}
 .
 " $sub_np(NP) $verb(VERB|own) $obj(NP) "
 {$sub_np(NP) /riders $verb(VERB|own) own $obj(NP)}
