@@ -696,12 +696,12 @@
               (then (bind @true ?worthy) (break))))))
   ?worthy)
 
-; (news-for ?listener) - every piece of @self's news worth telling ?listener (speech-worthy), the
-; piece telling earns most first (by-told-worth).
+; (news-for ?listener) - every piece of @self's news worth telling ?listener (speech-worthy), a bond
+; by one of its ends, the piece telling earns most first (by-told-worth).
 (define-func news-for (?listener)
   (bind [] ?worthy)
   (for-each ?news (every {@self news ?})
-    (if (speech-worthy ?news.target ?listener)
+    (if (and (speech-worthy ?news.target ?listener) (not (in-list ?worthy (twin ?news.target))))
         (then (bind (concat ?worthy [?news.target]) ?worthy))))
   (by-told-worth ?worthy ?listener))
 
@@ -737,11 +737,11 @@
        (worthy-for ?heard ?audience)))
 
 ; (gossip-for ?listener) - every piece of gossip @self may pass on to ?listener (gossip-worthy-for),
-; the piece telling earns most first (by-told-worth).
+; a bond by one of its ends, the piece telling earns most first (by-told-worth).
 (define-func gossip-for (?listener)
   (bind [] ?worthy)
   (for-each ?gossip (every {@self gossip ?})
-    (if (gossip-worthy-for ?gossip.target ?listener)
+    (if (and (gossip-worthy-for ?gossip.target ?listener) (not (in-list ?worthy (twin ?gossip.target))))
         (then (bind (concat ?worthy [?gossip.target]) ?worthy))))
   (by-told-worth ?worthy ?listener))
 

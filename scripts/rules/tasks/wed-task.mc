@@ -2,7 +2,8 @@
 ; wed ?partner - the marriage is an EXCHANGE of vows at their wedding: each says his own vow,
 ; {@self spouse ?partner}, to the other and hears the other's said to him, and holds himself
 ; married once he has said his AND heard hers - his own memory of both lines. Getting into the
-; talk (the hail, its opening) is only getting there; no line but the vow is the vow. The
+; talk (the hail, its opening) is only getting there; no line but the vow is the vow, and the wed
+; act's /succ, never the words, makes the marriage. The
 ; wedding is the couple's own - the one @self organizes, or the one ?partner invited him to - and
 ; the task gets him to its venue, a building or a unit, and has him speak there. Married, the
 ; bride comes to live in her husband's home (wed-into-home).
@@ -12,7 +13,6 @@
 (task {@self wed ?partner}:?wed
   (belief-timeout 3 h)
   (category occasion)
-  (success-cond (substantial (any {@self spouse ?partner})))
   (hosts social reply occasion enter-talk hail)
   (tar [k human] @object)
   (role ?occ [k wedding] {?occ held-on ?held-on} {?occ venue ?venue}
@@ -65,7 +65,8 @@
               (bind (kin-label spouse ?partner) ?bond)
               (begin-belief {@self ?bond ?partner})
               (if (substantial (any {@self gender [k female]}))
-                  (then (wed-into-home ?partner))))))))))
+                  (then (wed-into-home ?partner)))
+              (set-outcome ?wed /succ))))))))
 
 ; (wed-into-home ?husband) - @self, a bride, comes to live in ?husband's home and household, as
 ; spouse, when she knows where he lives and does not live there already.

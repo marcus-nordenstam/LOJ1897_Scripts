@@ -37,6 +37,6 @@
 ; parent, son or daughter when he holds ?x ?y's parent, else brother or sister.
 (define-func what-kin-bond (?x ?y)
   (kin-label (cond (case (substantial (any {?x parent|mother|father ?y})) parent)
-                   (case (substantial (any {?y parent|mother|father ?x})) child)
+                   (case (substantial (any {?x child|son|daughter ?y})) child)
                    (else sibling))
              ?y))
