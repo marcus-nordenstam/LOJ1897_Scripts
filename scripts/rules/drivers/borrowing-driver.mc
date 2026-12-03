@@ -1,5 +1,6 @@
 ; ----------------------------------------------------------------------------
-; borrowing-driver - once in a while an adult borrows from another adult whose home he knows: he
+; borrowing-driver - once in a while an adult borrows from another adult he is acquainted with
+; (RULED Marcus 2026-12-03: nobody is in debt to a man he does not know) and whose home he knows: he
 ; calls on him there (tasks/seek-loan-task.mc). One creditor at a time; the roll is latched,
 ; and TAKE-LOAN's {@self owe ?creditor} drops that creditor from the cast.
 ; ----------------------------------------------------------------------------
@@ -21,6 +22,7 @@
               {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
     (role ?creditor {?creditor isa [k human], condition [k alive]}
                     {?creditor age-band [k youth|young-adult|middle-aged|mature|elderly]}
+                    {@self (labels-named-under [k acquaintance-ties]) ?creditor}
                     {?creditor home ?}
                     (has-reachable-home ?creditor)
                     -{@self owe ?creditor}
