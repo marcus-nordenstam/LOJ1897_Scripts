@@ -183,11 +183,11 @@
 
 ; ---------------------------------------------------------------- the rewordings
 
-; (omit-lie ?line ?costly) - ?line with every item that says a belief of ?costly left out; @nothing
-; said when nothing is left. Leaving a thing out asserts nothing false.
+; (omit-lie ?line ?costly) - ?line with every item that says a belief of ?costly left out, a beat of a
+; telling whole; @nothing said when nothing is left. Leaving a thing out asserts nothing false.
 (define-func omit-lie (?line ?costly)
   (bind [] ?kept)
-  (for-each ?item (msg-sentences ?line)
+  (for-each ?item (msg-sentences /whole ?line)
     (bind @false ?costs)
     (for-each ?belief (said-beliefs (msg-keeping ?line [?item]))
       (if (holds-item ?costly ?belief) (then (bind @true ?costs) (break))))
