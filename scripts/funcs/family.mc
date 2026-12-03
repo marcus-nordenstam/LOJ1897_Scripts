@@ -67,7 +67,7 @@
 ; (mother-of ?child) - the mother @self holds ?child to have, or @nothing.
 (define-func mother-of (?child)
   (bind @nothing ?mother)
-  (for-each ?parented (every {?child parent ?})
+  (for-each ?parented (every {?child parent|mother ?})
     (if (or (eq ?parented.label mother) (female ?parented.target))
         (then (bind ?parented.target ?mother) (break))))
   ?mother)
@@ -85,7 +85,7 @@
 (define-func parent-in (?family ?person)
   (bind @false ?parent)
   (for-each ?born-in (every {? birth-family ?family})
-    (if (substantial (any {?born-in.subject parent ?person}))
+    (if (substantial (any {?born-in.subject parent|mother|father ?person}))
         (then (bind @true ?parent) (break))))
   ?parent)
 

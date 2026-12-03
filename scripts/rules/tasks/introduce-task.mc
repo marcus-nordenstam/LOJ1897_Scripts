@@ -36,7 +36,7 @@
 ; The bond that names ?y as ?x's kin, as @self holds them: father or mother when he holds ?y ?x's
 ; parent, son or daughter when he holds ?x ?y's parent, else brother or sister.
 (define-func what-kin-bond (?x ?y)
-  (kin-label (cond (case (substantial (any {?x parent ?y})) parent)
-                   (case (substantial (any {?x child ?y})) child)
+  (kin-label (cond (case (substantial (any {?x parent|mother|father ?y})) parent)
+                   (case (substantial (any {?x child|son|daughter ?y})) child)
                    (else sibling))
              ?y))

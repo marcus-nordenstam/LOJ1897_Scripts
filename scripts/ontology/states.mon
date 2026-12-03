@@ -556,7 +556,7 @@
 (.state employee-register (.obs))
 (.state expose-act (.tar [k expose-act] @object))
 (.state father (.tar [k human] @object @excl) (.flag inclusive_bond) (.converse child) (.flag mutual pronounceable) (.refines parent) (.target-gender male) (.under share-telling birth-family-group kin-group) (.flag appraisal_input) (.describe-in parents) (.flag talkable self-known) (.facets self-disclosable) (.tell-rank 21))
-(.state fiancee (.tar [k human] @object @excl) (.flag exclusive_bond self-known) (.converse fiancee) (.flag mutual pronounceable) (.flag appraisal_input) (.describe-in spouse) (.flag talkable) (.motivation) (.flag news-worthy) (.facets gossip-worthy) (.tell-rank 13) (.under share-telling))
+(.state fiancee (.tar [k human] @object @excl) (.flag exclusive_bond self-known) (.converse fiancee) (.flag mutual pronounceable appraisal_input) (.describe-in spouse) (.flag talkable) (.motivation) (.flag news-worthy) (.facets gossip-worthy) (.tell-rank 13) (.under share-telling))
 ; A predator's victim type, copied once off a man he knows the look of: the hair colour and the eyes
 ; he is drawn to, each a descriptor his victim's own must include.
 (.state hair-fixation (.motivation))
@@ -632,7 +632,7 @@
 (.state misfortune-act (.tar [k misfortune-act] @object))
 (.state slight-act (.tar [k slight-act] @object))
 (.state social-trajectory (.tar @excl))
-(.state spouse (.tar [k human] @object @excl) (.flag exclusive_bond) (.under immediate-family-group) (.converse spouse) (.flag mutual pronounceable) (.flag appraisal_input) (.describe-in spouse) (.flag talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 12))
+(.state spouse (.tar [k human] @object @excl) (.flag exclusive_bond) (.under immediate-family-group) (.converse spouse) (.flag mutual pronounceable appraisal_input) (.describe-in spouse) (.flag talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 12))
 (.state husband (.tar [k human] @object @excl) (.flag exclusive_bond) (.under immediate-family-group) (.converse spouse) (.flag mutual pronounceable) (.refines spouse) (.target-gender male) (.flag appraisal_input) (.describe-in spouse) (.flag talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 12))
 (.state wife (.tar [k human] @object @excl) (.flag exclusive_bond) (.under immediate-family-group) (.converse spouse) (.flag mutual pronounceable) (.refines spouse) (.target-gender female) (.flag appraisal_input) (.describe-in spouse) (.flag talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 12))
 (.state suffer-loss-act (.tar [k suffer-loss-act] @object))
