@@ -27,11 +27,11 @@
 
     (stage
       (effects
-        (if (bb-any ?write-will will)
-            (then (bind (bb-read ?write-will will) ?will))
+        (if (bb-any ?write-will bbk-will)
+            (then (bind (bb-read ?write-will bbk-will) ?will))
             (else (maintain-proposal {@self CREATE-ENTITY [k will]}:?CREATE-ENTITY
-                    [/postlude (bind (bb-read ?CREATE-ENTITY created) ?will)
-                               (bb-write ?write-will will ?will)])))))
+                    [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?will)
+                               (bb-write ?write-will bbk-will ?will)])))))
 
     (stage
       (when {@self name ?my-name})
@@ -45,5 +45,5 @@
     (stage
       (effects
         (begin-belief {@self own ?will})
-        (bb-clear ?write-will will)
+        (bb-clear ?write-will bbk-will)
         (set-outcome ?write-will /succ)))))

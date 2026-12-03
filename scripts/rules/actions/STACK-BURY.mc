@@ -13,7 +13,7 @@
     (bury ?doc ?stack)
     ; The paper is on a pile again, so it owes none a return: the note STACK-TAKE wrote when
     ; it came off one is discharged here, by the act that put it back.
-    (bb-clear ?doc from-stack)
+    (bb-clear ?doc bbk-from-stack)
     ; He is still standing at the pile he just filed into - the twin of STACK-TAKE's re-look.
     (tolerate (observe (spatial ?stack top /env)))
     (set-outcome ?STACK-BURY /succ)))

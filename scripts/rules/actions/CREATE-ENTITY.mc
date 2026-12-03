@@ -34,5 +34,5 @@
   (effects
     (create-entity ?kind (spatial @self space)): ?made
     (observe ?made): ?known
-    (bb-write ?CREATE-ENTITY created ?known)
+    (bb-write ?CREATE-ENTITY bbk-created ?known)
     (set-outcome ?CREATE-ENTITY /succ)))

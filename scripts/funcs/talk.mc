@@ -392,7 +392,7 @@
            "add-participant: a man came into a talk while a participant of another"))
   (bb-public-write-rec ?talk bbk-roster @self (/standing in))
   (if (agenda-for ?talk)
-      (then (bb-public-add-member ?talk has-more @self)))
+      (then (bb-public-add-member ?talk bbk-has-more @self)))
   (if (unsubstantial (any {?talk participant @self}))
       (then
         (begin-belief {?talk participant @self /caused_by ?act})))
@@ -497,7 +497,7 @@
         (settle-lines-to-me ?talk)
         (feel-talk ?talk (any {?talk participant @self}))
         (bb-public-clear-rec ?talk bbk-roster @self)
-        (bb-public-remove-member ?talk has-more @self)
+        (bb-public-remove-member ?talk bbk-has-more @self)
         (end-belief {?talk participant @self})
         (end-belief {?talk venue ?})
         (let-go-talk ?talk))))
@@ -1209,7 +1209,7 @@
         (bb-public-write-rec ?talk bbk-roster @self (/standing in))
         (if (hail-taken @self ?npc)
             (then
-              (bb-public-add-member ?talk has-more @self)
+              (bb-public-add-member ?talk bbk-has-more @self)
               (clear-hail ?npc))))))
 
 ; (player-hailer) - the man hailing the player: the one a talk's record of him names (hailer-in),
@@ -1305,7 +1305,7 @@
   (if (substantial ?talk)
       (then
         (bb-public-clear-rec ?talk bbk-roster @self)
-        (bb-public-remove-member ?talk has-more @self)
+        (bb-public-remove-member ?talk bbk-has-more @self)
         (let-go-talk ?talk)))
   (formulaic leave-taking player_bye))
 

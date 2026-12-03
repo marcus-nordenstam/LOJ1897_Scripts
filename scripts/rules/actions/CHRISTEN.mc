@@ -15,5 +15,5 @@
     (sample-name (attr ?child gender) ?family-name): ?name
     (check (substantial ?name))
     (set-attr ?child name ?name)
-    (bb-write ?CHRISTEN name ?name)
+    (bb-write ?CHRISTEN bbk-name ?name)
     (set-outcome ?CHRISTEN /succ)))

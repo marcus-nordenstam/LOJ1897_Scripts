@@ -42,7 +42,7 @@
 (define-func said-all (?talk)
   (if (substantial ?talk)
       (then (and (not (agenda-for ?talk))
-                 (bb-public-none ?talk has-more)
+                 (bb-public-none ?talk bbk-has-more)
                  (unsubstantial (bb-public-any ?talk bbk-hail))))
       (else @false)))
 

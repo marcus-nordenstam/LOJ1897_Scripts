@@ -29,8 +29,8 @@
     (sequence
       (stage
         (effects
-          (if (and (bb-any ?invite-guest letter) (within-place @self (any <what-home @self>)))
-              (then (bind (bb-read ?invite-guest letter) ?ltr)
+          (if (and (bb-any ?invite-guest bbk-letter) (within-place @self (any <what-home @self>)))
+              (then (bind (bb-read ?invite-guest bbk-letter) ?ltr)
                     (if (and (= (spatial ?ltr held-by) @self) (none {@self WRITE ?ltr ?}))
                         (then (if (substantial (attr ?ltr writing))
                                   (then (out-stack-in (any <what-home @self>)): ?out
@@ -50,11 +50,11 @@
 
         (stage
           (effects
-            (if (bb-any ?invite-guest letter)
-                (then (bind (bb-read ?invite-guest letter) ?ltr))
+            (if (bb-any ?invite-guest bbk-letter)
+                (then (bind (bb-read ?invite-guest bbk-letter) ?ltr))
                 (else (maintain-proposal {@self CREATE-ENTITY [k invitation-letter]}:?CREATE-ENTITY
-                        [/postlude (bind (bb-read ?CREATE-ENTITY created) ?ltr)
-                                   (bb-write ?invite-guest letter ?ltr)])))))
+                        [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
+                                   (bb-write ?invite-guest bbk-letter ?ltr)])))))
 
         ; The DOC-TABLE. An occasion is a nameless abstract object and cannot be named in a msg as
         ; itself, so the letter carries the facts that CONSTITUTE it - whose it is, when,
@@ -85,7 +85,7 @@
 
         (stage
           (effects
-            (bb-clear ?invite-guest letter)
+            (bb-clear ?invite-guest bbk-letter)
             (set-outcome ?invite-guest /succ)))))))
 
 ; The free spot nearest @self on a writing desk he knows in ?place, a building or a unit.

@@ -57,8 +57,8 @@
     (if (hail-turned-down ?partner)
         (then (note-turned-down ?partner)))
     (clear-hail ?partner)
-    (clear-hail-in (bb-read ?hail talk))
-    (let-go-talk (bb-read ?hail talk)))
+    (clear-hail-in (bb-read ?hail bbk-talk))
+    (let-go-talk (bb-read ?hail bbk-talk)))
   (opening-transition
     (give-up k-hail-answer-minutes min)
     (sequence
@@ -76,7 +76,7 @@
         (when (not (hailing ?partner)))
         (effects (maintain-intent {@self intent {@self SAY (formulaic opening-phrase greeting) ?partner}})))
       (stage
-        (effects (bb-write ?hail talk (hail-talk @self ?partner))))
+        (effects (bb-write ?hail bbk-talk (hail-talk @self ?partner))))
       (stage
         (when (or (hail-accepted ?partner) (hailed-by ?partner)))
         (effects

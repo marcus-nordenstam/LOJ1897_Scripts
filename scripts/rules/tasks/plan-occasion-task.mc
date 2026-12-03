@@ -28,11 +28,11 @@
       ; The occasion itself - invented once, then read back from the blackboard.
       (stage
         (effects
-          (if (bb-any ?plan-occasion occasion)
-              (then (bind (bb-read ?plan-occasion occasion) ?occ))
+          (if (bb-any ?plan-occasion bbk-occasion)
+              (then (bind (bb-read ?plan-occasion bbk-occasion) ?occ))
               (else
                 (o /invent ?kind): ?occ
-                (bb-write ?plan-occasion occasion ?occ)))))
+                (bb-write ?plan-occasion bbk-occasion ?occ)))))
 
       ; Its constitutive facts, each gated on what is already there, so a restarted stage adds
       ; nothing twice.
@@ -44,5 +44,5 @@
 
       (stage
         (effects
-          (bb-clear ?plan-occasion occasion)
+          (bb-clear ?plan-occasion bbk-occasion)
           (set-outcome ?plan-occasion /succ))))))

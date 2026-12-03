@@ -10,5 +10,5 @@
   (effects
     (sample-name (attr @self gender) (table-sample-weighted nationality_dist value weight) ?class): ?alias
     (check (substantial ?alias))
-    (bb-write ?INVENT-ALIAS alias ?alias)
+    (bb-write ?INVENT-ALIAS bbk-alias ?alias)
     (set-outcome ?INVENT-ALIAS /succ)))

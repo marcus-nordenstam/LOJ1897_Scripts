@@ -28,13 +28,13 @@
                  -{@self terms ?victim ?}))
       (declare-utility always-pick)
       (effects
-        (if (not (bb-any ?coerce deadline))
+        (if (not (bb-any ?coerce bbk-deadline))
             (then (bind (time seconds) ?told)
                   (bind (day-interval (+ ?told (seconds k-threat-grace-days d))) ?due)
-                  (bb-write ?coerce deadline ?due)
-                  (bb-write ?coerce window (between ?told ?due))))
-        (bind (bb-read ?coerce deadline) ?deadline)
-        (bind (bb-read ?coerce window) ?window)
+                  (bb-write ?coerce bbk-deadline ?due)
+                  (bb-write ?coerce bbk-window (between ?told ?due))))
+        (bind (bb-read ?coerce bbk-deadline) ?deadline)
+        (bind (bb-read ?coerce bbk-window) ?window)
         (maintain-intent
           {@self intent {@self SAY (msg /utterable
                         {@self terms ?victim
@@ -43,15 +43,15 @@
     (try
       (belief {@self SAY (msg {@self terms ?victim ?}) ?victim /succ /caused_by ?coerce}
         (effects
-          (bind (bb-read ?coerce deadline) ?deadline)
-          (bind (bb-read ?coerce window) ?window)
+          (bind (bb-read ?coerce bbk-deadline) ?deadline)
+          (bind (bb-read ?coerce bbk-window) ?window)
           (begin-belief {@self terms ?victim
                           (consequence -{?victim pay @self /succ /during ?window} {@self expose ?victim} ?deadline)})
           (if (any {?victim lover|HAVE-SEX-WITH|terms|hire-assassin|kill ? /ever})
               (then (record-crime @self ?victim blackmail coerce @u @u))
               (else (record-crime @self ?victim threaten_violence coerce @u @u)))
-          (bb-clear ?coerce deadline)
-          (bb-clear ?coerce window)
+          (bb-clear ?coerce bbk-deadline)
+          (bb-clear ?coerce bbk-window)
           (set-outcome ?coerce /succ))))
     (try
       (when (not (alive ?victim)))

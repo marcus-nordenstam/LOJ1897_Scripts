@@ -16,13 +16,13 @@
     (try
       (when -{@self SAY (msg {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match})
       (effects
-        (if (not (bb-any ?arrange-match deadline))
+        (if (not (bb-any ?arrange-match bbk-deadline))
             (then (bind (time seconds) ?told)
                   (bind (day-interval (+ ?told (seconds k-arranged-match-grace-days d))) ?due)
-                  (bb-write ?arrange-match deadline ?due)
-                  (bb-write ?arrange-match window (between ?told ?due))))
-        (bind (bb-read ?arrange-match deadline) ?deadline)
-        (bind (bb-read ?arrange-match window) ?window)
+                  (bb-write ?arrange-match bbk-deadline ?due)
+                  (bb-write ?arrange-match bbk-window (between ?told ?due))))
+        (bind (bb-read ?arrange-match bbk-deadline) ?deadline)
+        (bind (bb-read ?arrange-match bbk-window) ?window)
         (maintain-intent
           {@self intent {@self SAY (msg /utterable
                         {@self terms ?daughter
@@ -37,12 +37,12 @@
       (belief {@self SAY (msg {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match}
                   {@self SAY (msg {?daughter fiancee ?groom}) ?groom /succ /caused_by ?arrange-match}
         (effects
-          (bind (bb-read ?arrange-match deadline) ?deadline)
-          (bind (bb-read ?arrange-match window) ?window)
+          (bind (bb-read ?arrange-match bbk-deadline) ?deadline)
+          (bind (bb-read ?arrange-match bbk-window) ?window)
           (begin-belief {@self terms ?daughter
                           (consequence -{?daughter wed ?groom /during ?window} {@self disinherit ?daughter} ?deadline)})
-          (bb-clear ?arrange-match deadline)
-          (bb-clear ?arrange-match window)
+          (bb-clear ?arrange-match bbk-deadline)
+          (bb-clear ?arrange-match bbk-window)
           (set-outcome ?arrange-match /succ))))))
 
 ; k-arranged-match-grace-days: the days a father gives a daughter to wed the man he chose.
