@@ -40,7 +40,8 @@
 
 ; terms: a conditional the subject sets the target, told to him and held by both -
 ; {?maker terms ?hearer (consequence <condition> <outcome> <deadline>)}: the outcome follows the
-; condition. A threat or a promise by what the outcome is worth to the hearer, never stored.
+; condition, met by the end of the deadline - a told time (an absolute interval), or @ongoing. A
+; threat or a promise by what the outcome is worth to the hearer, never stored.
 (.state terms (.tar [k human] @object) (.aux ?) (.motivation) (.flag talkable) (.under trouble-telling risky-telling))
 
 
