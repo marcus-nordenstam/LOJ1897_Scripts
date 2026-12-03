@@ -11,8 +11,7 @@
 ; In a room of ?kind in ?bldg, with no enter of this one still running.
 (define-func enter-room-kind-done (?kind ?bldg ?enter-room-kind)
   (and (stands-in-room-of ?kind ?bldg)
-       (unsubstantial (any {@self enter-room ? /caused_by ?enter-room-kind}))
-       (unsubstantial (any {@self enter-room-kind ? ? /caused_by ?enter-room-kind}))))
+       (unsubstantial (any {@self enter-room|enter-room-kind ? ? /caused_by ?enter-room-kind}))))
 
 (task {@self enter-room-kind ?kind ?bldg}:?enter-room-kind
   (belief-timeout 5 min)
