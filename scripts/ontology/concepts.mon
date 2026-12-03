@@ -3,6 +3,23 @@
 (.abstract concept
   (.. nothing something someone)
 
+  ; The content facets: what a kind can do or be used for, beside what it is, read only by rules
+  ; ((facet-labels ..), (worthy ..)) - each a free bit of the kind's facet mask, taken in this order. The
+  ; engine's own facets are (.flag ..) words. Under the engine's core facet kind.
+  (facet
+    (.. public-space      ; open-to-public premises: a shop, a pub, a church
+        precipitous       ; has a lethal drop
+        pierce slash chop bludgeon strangle smother ; can be used to kill this way
+        ignite burn-fuel  ; an ignition source; a combustible fuel
+        gambling          ; a game played for money
+        conspicuous       ; a purchase the seller remembers: firearms, toxins, explosives
+        blackmailable     ; an act whose disclosure would shame the actor
+        nav-locked        ; a nav-gate value that keeps its barrier shut to every body
+        gossip-worthy     ; beliefs about a third party worth passing on
+        self-disclosable  ; beliefs about oneself worth telling one getting to know him
+        answer-owed       ; a line class its hearer owes an answer wherever it is said
+        answer-owed-in-talk)) ; a line class owed an answer only from one in his talk
+
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
   ; the sky is a quality, its own value kind.
   (weather
@@ -41,14 +58,14 @@
   ; on a door / window / drawer, perceived on sight. A barrier holding a nav_passable
   ; value lets a body through the opening it closes.
   (opening-status
-    (ajar (.facets nav_passable))
+    (ajar (.flag nav_passable))
     (.. shut))
 
   ; A barrier's lock state (@excl). The lock-status attr on a door / window / drawer;
   ; a part loads unlocked. Perceived on sight so a thief can case it. A shut barrier
   ; holding a nav_locked value stops every walk that meets it.
   (lock-status
-    (locked (.facets nav_locked))
+    (locked (.facets nav-locked))
     (.. unlocked))
 
   ; Structural integrity of a barrier (@excl - distinct from the life-state
@@ -56,7 +73,7 @@
   ; or smashed, then broken - a permanent passable gap however the leaf stands. Perceived.
   (integrity
     (.. intact)
-    (broken (.facets nav_passable)))
+    (broken (.flag nav_passable)))
 
   ; Discretion of an acquisition (@excl): covert = leave no trace to me (steal /
   ; hire someone), overt = the ordinary open purchase. Rides the aux of an acquire
@@ -846,24 +863,24 @@
     ; A look too far to tell black from brown takes in only that the colour is dark: dark-color and
     ; light-color are (coarse).
     (color
-      (dark-color (.coarse)
+      (dark-color (.flag coarse)
         (.. black brown))
-      (light-color (.coarse)
+      (light-color (.flag coarse)
         (.. white grey))
       (.. blue green red))
     ; A man's own colouring, each its own family, never the colour of a thing.
     ; How each persists: (persistence ..) - a man's gender, eyes, nose and height never change, he grows
     ; only balder and older, and his hair colour and girth change seldom; the rest as they will.
     (hair-color (.persistence rarely)
-      (dark-haired (.coarse)
+      (dark-haired (.flag coarse)
         (.. black-haired brown-haired auburn-haired))
-      (fair-haired (.coarse)
+      (fair-haired (.flag coarse)
         (.. blonde grey-haired white-haired))
       (.. red-haired))
     (eye-color (.persistence fixed)
-      (dark-eyed (.coarse)
+      (dark-eyed (.flag coarse)
         (.. brown-eyed))
-      (light-eyed (.coarse)
+      (light-eyed (.flag coarse)
         (.. grey-eyed))
       (.. blue-eyed green-eyed hazel-eyed))
     (hair-amount (.persistence one-way)
