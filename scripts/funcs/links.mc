@@ -4,7 +4,7 @@
 ; thing of his to a crime of his - the four links the detective works by. Nothing is stored: each link is
 ; read off the who-knows table and the lies he told that man when it is asked.
 ;   MOTIVE      - a state of his toward the victim (the debt, the bond): "you owed Kerrigan eleven pounds".
-;   MEANS       - a thing he owns placed at the crime's spot in its hour.
+;   MEANS       - a thing he owns, held tied both to him and to the crime (Marcus 2026-12-03, F8.3).
 ;   OPPORTUNITY - he himself at the crime's spot in its hour; weak, and no link, where his ordinary life
 ;                 takes him there then (his habit at the spot, Marcus 2026-12-01).
 ;   A BROKEN STORY - a lie he told that man that the man can contradict (contradicted, funcs/lies.mc); a
@@ -40,18 +40,44 @@
               (if (not (is-act ?fact)) (then (bind @true ?held) (break))))))
   ?held)
 
-; (link-means ?who ?crime) - ?who holds a thing @self owns at the crime ?crime's spot in its hour.
+; (link-means ?who ?crime) - ?who holds a thing @self owns tied both to him - a clause of his with the
+; thing its target: he owns it, put it, carried it - and to the crime ?crime (tied-to-crime). Either half
+; alone is nothing: a knife that made the wound is no man's until he is known to own it.
 (define-func link-means (?who ?crime)
+  (bind @false ?held)
+  (for-each ?owned (every {@self /pres own ?})
+    (bind ?owned.target ?thing)
+    (if (and (not (empty (knows-every ?who {@self ? ?thing})))
+             (tied-to-crime ?who ?thing ?crime))
+        (then (bind @true ?held) (break))))
+  ?held)
+
+; (tied-to-crime ?who ?thing ?crime) - ?who holds the thing ?thing tied to the crime ?crime: at its spot
+; in its hour, found at its spot after it where @self left it then (left-there), or the thing that made
+; the wound on its victim.
+(define-func tied-to-crime (?who ?thing ?crime)
   (bind (place-of ?crime) ?place)
   (bind (crime-span ?crime) ?span)
-  (bind @false ?held)
-  (if (is-object ?place)
-      (then (for-each ?owned (every {@self /pres own ?})
-              (bind ?owned.target ?thing)
-              (if (or (not (empty (knows-every ?who {?thing ? ? /at ?place /during ?span})))
-                      (not (empty (knows-every ?who {? ? ?thing /at ?place /during ?span}))))
-                  (then (bind @true ?held) (break))))))
-  ?held)
+  (bind (and (is-object ?place)
+             (or (not (empty (knows-every ?who {?thing ? ? /at ?place /during ?span})))
+                 (not (empty (knows-every ?who {? ? ?thing /at ?place /during ?span})))))
+        ?tied)
+  (if (and (not ?tied) (is-object ?place) (left-there ?thing ?place ?span))
+      (then (for-each ?find (knows-every ?who {? FIND ?thing /at ?place})
+              (if (>= (start-time ?find) (start-time ?crime)) (then (bind @true ?tied) (break))))))
+  (or ?tied
+      (and (is-object ?crime.target) (not (empty (knows-every ?who {?thing made-wound ?crime.target ?}))))))
+
+; (left-there ?thing ?place ?span) - @self's own memory has him put the thing ?thing down at ?place in
+; ?span, and no act of his on it since: where it was found after is where he left it.
+(define-func left-there (?thing ?place ?span)
+  (bind (any {@self put ?thing ? /at ?place /during ?span /ever}) ?put)
+  (bind (is-belief ?put) ?left)
+  (if ?left
+      (then (for-each ?since (every {@self ? ?thing /ever})
+              (if (and (is-act ?since) (> (start-time ?since) (end-time ?put)))
+                  (then (bind @false ?left) (break))))))
+  ?left)
 
 ; (link-broken-story ?who) - a lie @self told ?who that ?who can contradict.
 (define-func link-broken-story (?who)
@@ -84,26 +110,37 @@
             (and (is-object ?place) (holds-item (said-places ?msg) ?place)))
         ?pressed)
   (if (not ?pressed)
-      (then (for-each ?clause (line-clauses ?msg ?speaker)
+      (then (for-each ?clause (line-clauses ?line)
               (if (pressing-clause ?clause ?crime ?speaker) (then (bind @true ?pressed) (break))))))
   ?pressed)
 
-; (line-clauses ?msg ?speaker) - what the line ?msg ?speaker said asks or says, as clauses: a question's
-; search (clausify), else the clause it asks after (asked-in); a statement's clauses (said-clauses).
-(define-func line-clauses (?msg ?speaker)
+; (line-clauses ?line) - what the line ?line asks or says, as clauses: a question's search (clausify),
+; else the clause it asks after (asked-in); a statement's claims as @self took them in (told-claims).
+(define-func line-clauses (?line)
+  (bind ?line.target ?msg)
   (cond
     (case (matches ?msg (qs ?..))
-      (bind (msg-content ?msg ?speaker) ?question)
+      (bind (msg-content ?msg ?line.subject) ?question)
       (bind (clausify ?question) ?asked)
       (if (not (is-clause ?asked)) (then (bind (asked-in ?question) ?asked)))
       (flip (is-clause ?asked) [?asked] []))
-    (else (said-clauses ?msg))))
+    (else (told-claims ?line))))
+
+; (told-claims ?line) - the beliefs @self took in from the statement ?line, its men and things his own.
+(define-func told-claims (?line)
+  (bind [] ?claims)
+  (for-each ?content (msg-sentences ?line.target)
+    (if (is-clause ?content)
+        (then
+          (bind ?content.label ?label)
+          (bind (concat ?claims (every {? ?label ? /ever /sources ?line})) ?claims))))
+  ?claims)
 
 ; (pressing-clause ?clause ?crime ?speaker) - the clause ?clause is of @self at the crime ?crime's spot or
 ; in its hour, of a thing he owns, or at a place a lie he told ?speaker put him.
 (define-func pressing-clause (?clause ?crime ?speaker)
   (bind (flip (is-object (place-of ?clause)) (place-of ?clause) @nothing) ?at)
-  (bind (and (eq ?clause.subject @self)
+  (bind (and (is-object ?clause.subject) (eq ?clause.subject @self)
              (or (and (is-object ?at) (eq ?at (place-of ?crime)))
                  (and (neq (start-time ?clause) ?) (> (within (start-time ?crime) (what-interval ?clause)) 0.0))))
         ?pressing)
