@@ -89,11 +89,24 @@ _
 (o [k human] {@o /past name $pname(PNAME)})
 .
 
-; The thing the player points at as he says it, by its kind: "this knife" (the indicated thing, ?_this).
+; A thing the player points at as he says it, by its kind: "this knife", "that sweater". Each
+; demonstrative of a line takes the next thing pointed at, in the order said (?_this, ?_this2 ..).
 ; What an NPC points at is not said yet.
 "this $kind(KIND|/isa|prop)"
 (this ?_this $kind(KIND|/isa|prop))
-:: parse-only
+.
+
+"that $kind(KIND|/isa|prop)"
+(this ?_this $kind(KIND|/isa|prop))
+.
+
+; A set the player points at as one: "these knives", "those sweaters" (?_this a list of things).
+"these $kind(KIND|/isa|prop)"
+(this ?_this $kind(KIND|/isa|prop))
+.
+
+"those $kind(KIND|/isa|prop)"
+(this ?_this $kind(KIND|/isa|prop))
 .
 
 ; A thing said by whose it is: "your knife", "my sweater".
