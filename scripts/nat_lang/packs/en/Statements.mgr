@@ -993,11 +993,8 @@ $form(FORM)
 {$sub_np(NP) /riders $verb(VERB|find) FIND $obj(NP) /at $where(AT_PLACE)}
 .
 
-; The weapon that made a wound on a body: "this knife made the wound on Silas Brennan", "this knife
-; made Silas Brennan's wound".
-" $sub_np(NP) made the $wound(KIND|/isa|wound) on $victim(NP) "
-{$sub_np(NP) made-wound $victim(NP) $wound(KIND|/isa|wound)}
-.
+; The weapon that made a wound on a body, the wound's kind unsaid: "this knife made the wound on Silas
+; Brennan", "this knife made Silas Brennan's wound".
 " $sub_np(NP) made the wound on $victim(NP) "
 {$sub_np(NP) made-wound $victim(NP) @unknown}
 .
