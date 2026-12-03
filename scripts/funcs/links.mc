@@ -70,3 +70,56 @@
      (flip (link-means ?who ?crime) 1 0)
      (flip (link-opportunity ?who ?crime) 1 0)
      (flip (link-broken-story ?who) 1 0)))
+
+; (pressed-by ?line ?crime) - the line ?line, said to @self, presses him on the crime ?crime: it asks him
+; of the crime or of one of its links, or confronts him with one (RULED Marcus 2026-12-03). It names the
+; victim (the act, or what he holds of him: motive) or the crime's spot, or what it asks or says is of
+; him there or in the crime's hour (opportunity), of a thing of his (means), or of a place a lie he told
+; its speaker put him (a broken story). A greeting, or a question of anything else, presses nothing.
+(define-func pressed-by (?line ?crime)
+  (bind ?line.target ?msg)
+  (bind ?line.subject ?speaker)
+  (bind (place-of ?crime) ?place)
+  (bind (or (holds-item (said-persons ?msg) ?crime.target)
+            (and (is-object ?place) (holds-item (said-places ?msg) ?place)))
+        ?pressed)
+  (if (not ?pressed)
+      (then (for-each ?clause (line-clauses ?msg ?speaker)
+              (if (pressing-clause ?clause ?crime ?speaker) (then (bind @true ?pressed) (break))))))
+  ?pressed)
+
+; (line-clauses ?msg ?speaker) - what the line ?msg ?speaker said asks or says, as clauses: a question's
+; search (clausify), else the clause it asks after (asked-in); a statement's clauses (said-clauses).
+(define-func line-clauses (?msg ?speaker)
+  (cond
+    (case (matches ?msg (qs ?..))
+      (bind (msg-content ?msg ?speaker) ?question)
+      (bind (clausify ?question) ?asked)
+      (if (not (is-clause ?asked)) (then (bind (asked-in ?question) ?asked)))
+      (flip (is-clause ?asked) [?asked] []))
+    (else (said-clauses ?msg))))
+
+; (pressing-clause ?clause ?crime ?speaker) - the clause ?clause is of @self at the crime ?crime's spot or
+; in its hour, of a thing he owns, or at a place a lie he told ?speaker put him.
+(define-func pressing-clause (?clause ?crime ?speaker)
+  (bind (flip (is-object (place-of ?clause)) (place-of ?clause) @nothing) ?at)
+  (bind (and (eq ?clause.subject @self)
+             (or (and (is-object ?at) (eq ?at (place-of ?crime)))
+                 (and (neq (start-time ?clause) ?) (> (within (start-time ?crime) (what-interval ?clause)) 0.0))))
+        ?pressing)
+  (for-each ?thing [?clause.subject ?clause.target]
+    (if (and (is-object ?thing) (substantial (any {@self /pres own ?thing}))) (then (bind @true ?pressing))))
+  (if (and (not ?pressing) (is-object ?at))
+      (then (bind (lied-at ?at ?speaker) ?pressing)))
+  ?pressing)
+
+; (lied-at ?place ?who) - a lie @self told ?who put him at ?place.
+(define-func lied-at (?place ?who)
+  (bind @false ?put)
+  (for-each ?belief (lies-told ?who)
+    (bind (lied-to ?belief ?who) ?told)
+    (if (is-belief ?told)
+        (then (for-each ?claim (said-clauses ?told.target)
+                (if (eq (place-of ?claim) ?place) (then (bind @true ?put) (break))))))
+    (if ?put (then (break))))
+  ?put)

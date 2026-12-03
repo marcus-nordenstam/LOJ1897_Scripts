@@ -69,11 +69,6 @@
   (begin-belief {@self home ?unit})
   (join-home-household ?unit ?role))
 
-; (betrothed-to ?other) - @self is wed to ?other, or pledged to wed him.
-(define-func betrothed-to (?other)
-  (or (substantial (any {@self spouse ?other}))
-      (substantial (any {@self obligation {@self wed ?other} ?other}))))
-
 ; (found-household ?h) - ?h, at bring-up, joins his home's household - as spouse when he is
 ; betrothed to a man he knows lives there, else as lodger - or founds it as its head.
 (define-func found-household (?h)
@@ -81,7 +76,7 @@
   (bind lodger ?fh-role)
   (any {@self home @o}): ?fh-home
   (for-each ?fh-lives (every {? home ?fh-home})
-    (if (and (neq ?fh-lives.subject @self) (betrothed-to ?fh-lives.subject))
+    (if (and (neq ?fh-lives.subject @self) (substantial (any {@self spouse|fiancee ?fh-lives.subject})))
         (then (bind spouse ?fh-role) (break))))
   (join-home-household ?fh-home ?fh-role)
   (exit-mind))
