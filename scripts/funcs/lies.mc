@@ -72,12 +72,15 @@
 
 ; (disclosure-cost ?belief ?audience) - what it costs @self that those ?audience reaches believe
 ; ?belief, the costliest of them: its secret's cost (secret-cost) and the norms telling it breaks
-; (norm-cost), nothing toward a man who knows it already.
+; (norm-cost), nothing toward a man who knows it already; and, said even to a man who claims it, the
+; link to a crime of his it bears out (link-share, funcs/links.mc): a claim conceded is a link
+; established.
 (define-func disclosure-cost (?belief ?audience)
   (bind 0.0 ?cost)
   (for-each ?listener (hearers-of ?audience)
-    (if (not (told-already ?belief ?listener))
-        (then (bind (max ?cost (+ (secret-cost ?belief ?listener) (norm-cost ?belief ?listener ?audience))) ?cost))))
+    (bind (flip (told-already ?belief ?listener) 0.0 (+ (secret-cost ?belief ?listener) (norm-cost ?belief ?listener ?audience)))
+          ?told)
+    (bind (max ?cost (+ ?told (link-share ?belief ?listener))) ?cost))
   ?cost)
 
 ; (secret-cost ?belief ?listener) - what ?listener knowing ?belief brings on @self: what exposure brings

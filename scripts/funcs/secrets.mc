@@ -86,7 +86,12 @@
   (bind (crime-root ?secret) ?ec-crime)
   (cond
     (case (unsubstantial ?ec-crime) 0.0)
-    (else (* (crime-penalty ?ec-crime) (law-reach ?listener)))))
+    (else (crime-exposure ?ec-crime ?listener))))
+
+; (crime-exposure ?crime ?listener) - what the law brings on @self for the crime ?crime, times the chance
+; ?listener carries it there.
+(define-func crime-exposure (?crime ?listener)
+  (* (crime-penalty ?crime) (law-reach ?listener)))
 
 ; (shame-cost ?belief ?listener) - E for shame: for each man ?belief is kept from (concealed-from: the
 ; wife a lover is kept from), his care and esteem for him, times the chance ?listener tells him -

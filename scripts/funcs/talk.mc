@@ -998,23 +998,39 @@
 ; (honest-reply ?line) - the honest reply to the statement ?line that presses @self (Marcus
 ; 2026-12-03, F8.4 (a)), over the claims he took in from it (told-claims, funcs/links.mc): No, when
 ; he holds a claim of it false; when he held every claim before the line, Yes, or the belief of his
-; that bears one out when it is kept for a crime, so the vet weighs what conceding it tells; else he
-; does not know. The vet (formulate-utterance, funcs/utterance.mc) weighs it like any answer, so the
-; denial, the excuse and the refusal are its rewordings; the confession is confess-intender's reply to
-; the same line.
+; that bears one out when it is kept for a crime or completes a link to one for its speaker
+; (link-completed, Marcus 2026-12-03, ruling 4 (i)), so the vet weighs what conceding it tells; when
+; every claim he held nothing of before is one he cannot test - not of himself - and took in on the
+; speaker's word as likely or better, "I dare say", granting it as likely (ruling 4 (ii)); else he does
+; not know, as when he took in nothing. The vet (formulate-utterance, funcs/utterance.mc) weighs it like
+; any answer, so the denial, the excuse and the refusal are its rewordings; the confession is
+; confess-intender's reply to the same line.
 (define-func honest-reply (?line)
-  (bind @true ?known)
+  (bind (told-claims ?line) ?claims)
+  (bind (not (empty ?claims)) ?known)
+  (bind ?known ?granted)
   (bind @false ?denied)
   (bind @nothing ?kept)
-  (for-each ?told (told-claims ?line)
+  (for-each ?told ?claims
     (bind (held-before ?told ?line) ?held)
     (cond (case (contradicted ?told @nothing) (bind @true ?denied))
-          (case (is-belief ?held) (if (crime-kept ?held) (then (bind ?held ?kept))))
-          (else (bind @false ?known))))
+          (case (is-belief ?held)
+                (if (or (crime-kept ?held) (substantial (link-completed ?held ?line.subject)))
+                    (then (bind ?held ?kept))))
+          (else
+            (bind @false ?known)
+            (if (not (grantable ?told)) (then (bind @false ?granted))))))
   (cond (case ?denied (msg /utterable /reply @false))
         (case (and ?known (is-belief ?kept)) (msg /utterable /reply ?kept))
         (case ?known (msg /utterable /reply @true))
+        (case ?granted (msg /utterable /reply @likely))
         (else (msg /utterable /reply @unknown))))
+
+; (grantable ?told) - the claim ?told, one @self took in from a line, is one he cannot test - not of
+; himself, whose own memory would say - and holds on the speaker's word as likely or better.
+(define-func grantable (?told)
+  (and (not (and (is-object ?told.subject) (eq ?told.subject @self)))
+       (>= (certainty-rank (belief-certainty ?told)) 1)))
 
 ; (held-before ?told ?line) - a belief @self held before the line ?line that bears out ?told, a claim
 ; he took in from it: one saying it (beliefs-saying), or, for a claim of where its subject was and
