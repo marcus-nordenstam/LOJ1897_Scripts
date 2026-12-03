@@ -56,6 +56,12 @@ verb begrudge /past = begrudged
 verb hate     /pres = hates
 verb hate     /past = hated
 
+verb find  /pres = finds
+verb find  /past = found
+
+verb own   /pres = owns
+verb own   /past = owned
+
 verb work  /pres = works
 verb work  /past = worked
 

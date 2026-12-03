@@ -89,6 +89,22 @@ _
 (o [k human] {@o /past name $pname(PNAME)})
 .
 
+; The thing the player points at as he says it, by its kind: "this knife" (the indicated thing, ?_this).
+; What an NPC points at is not said yet.
+"this $kind(KIND|/isa|prop)"
+(this ?_this $kind(KIND|/isa|prop))
+:: parse-only
+.
+
+; A thing said by whose it is: "your knife", "my sweater".
+"your $kind(KIND|/isa|prop)"
+(o $kind(KIND|/isa|prop) {?_you /pres own @o})
+.
+
+"my $kind(KIND|/isa|prop)"
+(o $kind(KIND|/isa|prop) {?_I /pres own @o})
+.
+
 ; e.g. "my mother"
 "my $rel(REL)"
 (o {?_I /pres $rel(REL) @o})

@@ -181,12 +181,13 @@
 
 ; (owed-reply ?line) - the line ?line, heard now, is owed a reply by @self: its kind is owed wherever
 ; it is said (a question, a flirt), or, presented, owed from a participant of the talk he is in - but not a
-; statement that answers what he asked.
+; statement that answers what he asked, unless it presses him on a crime of his (pressing-statement,
+; funcs/talk.mc), which he answers whatever he was waiting on.
 (define-func owed-reply (?line)
   (bind ?line.subject ?speaker)
   (bind (line-kind ?line) ?kind)
   (and (neq ?speaker @self)
-       (not (and (eq ?kind statement) (is-belief (awaited-inquire ?speaker))))
+       (not (and (eq ?kind statement) (is-belief (awaited-inquire ?speaker)) (not (pressing-statement ?line))))
        (or (has-facet ?kind answer-owed)
            (and (has-facet ?kind answer-owed-in-talk) (presented-lod) (in-same-talk @self ?speaker)))))
 

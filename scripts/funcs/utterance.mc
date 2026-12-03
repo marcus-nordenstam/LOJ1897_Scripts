@@ -273,7 +273,8 @@
 ; funcs/links.mc): that what ?listener holds of him there was at another time, k-elsewhen-days earlier
 ; ("On the cove path, aye, but Saturday": the time said, then what he did there), and that a habit of
 ; his takes him there in that part of the day - the habit the link discounts. Each a list of the line's
-; sentences. From an innocent man the same line is the truth.
+; sentences; what ?listener holds with no time of its own cannot be moved to another. From an innocent
+; man the same line is the truth.
 (define-func opportunity-explanations (?costly ?listener)
   (bind [] ?excuses)
   (bind [] ?crimes)
@@ -286,13 +287,15 @@
           (bind (seconds k-elsewhen-days d) ?shift)
           (bind (interval (start-time ?crime) (end-time ?crime)) ?when)
           (for-each ?seen (knows-every ?listener {@self ? ? /at ?place /during (crime-span ?crime)})
-            (bind ?seen.label ?label)
-            (bind ?seen.target ?target)
-            (bind ?seen.auxiliary ?auxiliary)
-            (bind (- (start-time ?seen) ?shift) ?start)
-            (bind (- (end-time ?seen) ?shift) ?end)
-            (bind (interval ?start ?end) ?then)
-            (bind (concat ?excuses [[?then {@self ?label ?target ?auxiliary /at ?place /i ?start ?end}]]) ?excuses))
+            (if (and (neq (start-time ?seen) ?) (neq (end-time ?seen) ?))
+                (then
+                  (bind ?seen.label ?label)
+                  (bind ?seen.target ?target)
+                  (bind ?seen.auxiliary ?auxiliary)
+                  (bind (- (start-time ?seen) ?shift) ?start)
+                  (bind (- (end-time ?seen) ?shift) ?end)
+                  (bind (interval ?start ?end) ?then)
+                  (bind (concat ?excuses [[?then {@self ?label ?target ?auxiliary /at ?place /i ?start ?end}]]) ?excuses))))
           (for-each-row day_parts [/part ?band]
             (if (part-during ?band ?when)
                 (then (bind (concat ?excuses [[{@self frequent ?place ?band}]]) ?excuses)))))))

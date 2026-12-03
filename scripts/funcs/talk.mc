@@ -945,24 +945,70 @@
 ; (did-not-know), with what it made him feel, read off the feeling it caused
 ; (reflexes/reactions.mc), or, feeling nothing for a misfortune, the condolence a courteous man
 ; offers. A formulaic, so no hearer takes anything from it. @nothing when he took nothing from
-; the line.
+; the line. A statement that presses him on a crime of his is answered as a claim (honest-reply).
 (define-func statement-reply (?line)
   (bind (told-fact ?line) ?fact)
   (bind @nothing ?reply)
-  (if (is-belief ?fact)
-      (then
-        (bind (flip (learned-before ?fact ?line) already-knew did-not-know) ?knowing)
-        (bind (any {@self emotion ? ? /caused_by ?fact}) ?emotion)
-        (cond
-          (case (is-belief ?emotion)
-            (bind ?emotion.target ?feeling)
-            (bind ?emotion.auxiliary ?whom)
-            (bind (formulaic /reply [] ?knowing ?fact {@self emotion ?feeling ?whom}) ?reply))
-          (case (and (misfortune ?fact) (courteous))
-            (bind (formulaic /reply [] ?knowing ?fact condolence) ?reply))
-          (else
-            (bind (formulaic /reply [] ?knowing ?fact) ?reply)))))
+  (cond
+    (case (pressing-statement ?line)
+      (bind (honest-reply ?line) ?reply))
+    (case (is-belief ?fact)
+      (bind (flip (learned-before ?fact ?line) already-knew did-not-know) ?knowing)
+      (bind (any {@self emotion ? ? /caused_by ?fact}) ?emotion)
+      (cond
+        (case (is-belief ?emotion)
+          (bind ?emotion.target ?feeling)
+          (bind ?emotion.auxiliary ?whom)
+          (bind (formulaic /reply [] ?knowing ?fact {@self emotion ?feeling ?whom}) ?reply))
+        (case (and (misfortune ?fact) (courteous))
+          (bind (formulaic /reply [] ?knowing ?fact condolence) ?reply))
+        (else
+          (bind (formulaic /reply [] ?knowing ?fact) ?reply)))))
   ?reply)
+
+; (pressing-statement ?line) - the statement ?line presses @self on a crime of his (pressed-by,
+; funcs/links.mc): it says what ties him or a thing of his to it.
+(define-func pressing-statement (?line)
+  (bind @false ?pressing)
+  (for-each ?crime (every {@self (facet-labels reportable_crime) ? /ever})
+    (if (pressed-by ?line ?crime) (then (bind @true ?pressing) (break))))
+  ?pressing)
+
+; (honest-reply ?line) - the honest reply to the statement ?line that presses @self (Marcus
+; 2026-12-03, F8.4 (a)), over the claims he took in from it (told-claims, funcs/links.mc): No, when
+; he holds a claim of it false; when he held every claim before the line, Yes, or the belief of his
+; that bears one out when it is kept for a crime, so the vet weighs what conceding it tells; else he
+; does not know. The vet (formulate-utterance, funcs/utterance.mc) weighs it like any answer, so the
+; denial, the excuse and the refusal are its rewordings; the confession is confess-intender's reply to
+; the same line.
+(define-func honest-reply (?line)
+  (bind @true ?known)
+  (bind @false ?denied)
+  (bind @nothing ?kept)
+  (for-each ?told (told-claims ?line)
+    (bind (held-before ?told ?line) ?held)
+    (cond (case (contradicted ?told @nothing) (bind @true ?denied))
+          (case (is-belief ?held) (if (crime-kept ?held) (then (bind ?held ?kept))))
+          (else (bind @false ?known))))
+  (cond (case ?denied (msg /utterable /reply [] @false))
+        (case (and ?known (is-belief ?kept)) (msg /utterable /reply [] ?kept))
+        (case ?known (msg /utterable /reply [] @true))
+        (else (msg /utterable /reply [] @unknown))))
+
+; (held-before ?told ?line) - a belief @self held before the line ?line that bears out ?told, a claim
+; he took in from it: one saying it (beliefs-saying), or, for a claim of where its subject was and
+; nothing more, an act of his there then; @nothing when he held none.
+(define-func held-before (?told ?line)
+  (bind @nothing ?held)
+  (bind ?told.subject ?subject)
+  (bind (place-of ?told) ?place)
+  (bind (beliefs-saying (clausify ?told)) ?bearing)
+  (if (and (unknown ?told.label) (is-object ?place))
+      (then (bind (concat ?bearing (every {?subject ? ? /at ?place /during (what-interval ?told)} [/limit k-memories-weighed]))
+                  ?bearing)))
+  (for-each ?belief ?bearing
+    (if (and (says-so ?belief) (learned-before ?belief ?line)) (then (bind ?belief ?held) (break))))
+  ?held)
 
 ; (awaits-answer ?talk ?partner ?move) - the last line of the move ?move (a msg-class leaf) ?partner
 ; said to @self in ?talk is still unanswered.
