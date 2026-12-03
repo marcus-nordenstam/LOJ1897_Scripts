@@ -55,7 +55,7 @@
 ; own utility (act-utility).
 (define-func hail-utility (?speaker)
   (cond (case (matches ?speaker <a-lawman>) (utility obligation k-hail-authority-value))
-        (case (matches ?speaker <an-authority-over @self>) (utility obligation k-hail-answers-to-value))
+        (case (matches ?speaker <what-authority-over @self>) (utility obligation k-hail-answers-to-value))
         (else (utility want k-hail-want-value))))
 
 ; (hail-response ?opening) - the response a hail's opening asks for: a man who introduced
