@@ -83,17 +83,17 @@
   (bind (+ ?told (seconds k-handling-debt-days d)) ?deadline)
   (enter-mind ?payer)
   (observe ?payee): ?creditor
-  (begin-belief {?creditor threaten @self (consequence -{@self pay ?creditor /succ /during ?told ?deadline} {?creditor expose @self} ?deadline)})
+  (begin-belief {?creditor terms @self (consequence -{@self pay ?creditor /succ /during ?told ?deadline} {?creditor expose @self} ?deadline)})
   (exit-mind)
   (enter-mind ?payee)
   (observe ?payer): ?debtor
-  (begin-belief {@self threaten ?debtor (consequence -{?debtor pay @self /succ /during ?told ?deadline} {@self expose ?debtor} ?deadline)})
+  (begin-belief {@self terms ?debtor (consequence -{?debtor pay @self /succ /during ?told ?deadline} {@self expose ?debtor} ?deadline)})
   (exit-mind))
 
 ; Whether ?man still holds a threat over anyone.
 (define-func handling-threatens (?man)
   (enter-mind ?man)
-  (substantial (any {@self threaten ? ?})): ?threatens
+  (substantial (any {@self terms ? ?})): ?threatens
   (exit-mind)
   ?threatens)
 

@@ -38,11 +38,10 @@
 ; <hotel>}) - the paper that names the place.
 (.state meet (.tar [k human] @object) (.aux ?))
 
-; threaten: a conditional the subject presses on the target, told to him and held by both -
-; {?c threaten ?v (consequence <condition> <outcome> <deadline>)}: if the condition still holds
-; at the deadline (-{?v pay ?c /succ /during <told> <deadline>}), the outcome follows ({?c expose
-; ?v}). The coercer holds it as his commitment, the victim as his dread.
-(.state threaten (.tar [k human] @object) (.aux ?) (.facets blackmailable) (.motivation) (.talkable) (.under trouble-telling risky-telling))
+; terms: a conditional the subject sets the target, told to him and held by both -
+; {?maker terms ?hearer (consequence <condition> <outcome> <deadline>)}: the outcome follows the
+; condition. A threat or a promise by what the outcome is worth to the hearer, never stored.
+(.state terms (.tar [k human] @object) (.aux ?) (.motivation) (.talkable) (.under trouble-telling risky-telling))
 
 
 ; The cook's personal grocery-run slot (2a staggering, household.mc
