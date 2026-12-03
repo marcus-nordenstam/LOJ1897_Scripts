@@ -17,7 +17,7 @@
 (action {@self SAY ?msg ?audience}:?SAY
   (belief-timeout 1 min)
   (motor mouth-motor)
-  (flags unique)
+  (flags unique utterance)
   ; A line once begun is said to its end: nothing outbids it on the mouth.
   (flags uninterruptable)
   (presentation
