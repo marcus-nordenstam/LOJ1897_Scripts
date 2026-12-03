@@ -13,9 +13,10 @@
 ;                 other never holds it, and neither is left holding a glass.
 ;   full-tables - pub C: every table-top of the bar-room is full, and a drinker holds an empty
 ;                 glass. He sets it down on the floor.
-;   walk-off    - before pub A: a man who owes another money pays him. The payee, back home, answers
-;                 the give, then leaves for his shift mid-give; his signal gone, that give fails (the
-;                 debt still owed, a later one may pay it).
+;   walk-off    - a man who owes another money has called on him at home to pay him. The payee
+;                 answers the give, then leaves for his shift mid-give; his signal gone, that give fails
+;                 (the debt still owed, a later one may pay it). Judged under the jump clock: under the
+;                 real clock a give across a room is taken before the shift calls him, or not answered.
 ;   clean-give  - before pub C: the same debt, the payee at hand and free. The coins change hands.
 ;   laden-give  - before pub C: the same debt, the payee a book in each hand. He sets one down to
 ;                 take the coins.
@@ -75,10 +76,13 @@
 ; The days a debt's threat gives from bring-up: it outlasts the run, so none falls due inside it.
 (define-const k-handling-debt-days 60)
 
+; The debts' worth a debtor carries: enough that paying costs him less than the exposure threatened.
+(define-const k-handling-purse-debts 10)
+
 ; ?payer owes ?payee money: ?payee has threatened him, both hold the threat, and he carries the
 ; coins to pay.
 (define-func handling-owe (?payer ?payee)
-  (pile-add (attr ?payer carrying-cash-pile) (* 2 k-blackmail-coins))
+  (pile-add (attr ?payer carrying-cash-pile) (* k-handling-purse-debts k-blackmail-coins))
   (bind (time seconds) ?told)
   (bind (day-interval (+ ?told (seconds k-handling-debt-days d))) ?deadline)
   (bind (between ?told ?deadline) ?window)
@@ -206,7 +210,8 @@
   (handling-owe ?laden-payer ?laden-payee)
   (handling-owe ?debtor ?creditor)
   (movement-teach ?creditor ?debtor)
-  (handling-stand-in ?creditor (head (spatial ?creditor-home rooms /env))))
+  (handling-stand-in ?creditor (head (spatial ?creditor-home rooms /env)))
+  (handling-stand-by ?debtor ?creditor (head (spatial ?creditor-home rooms /env))))
 
 (define-func handling-validate ()
   (cast outbid): ?outbid
@@ -243,9 +248,11 @@
 
   (cast debtor): ?debtor
   (cast creditor): ?creditor
-  (expect (> (acts ?creditor RECEIVE started) 0) "walk-off: the creditor never answered the give")
-  (expect (> (acts ?creditor receive interrupted) 0) "walk-off: the creditor never walked off mid-receive")
-  (expect (> (acts ?debtor give fail) 0) "walk-off: the give did not fail when the creditor walked off")
+  (if (not (real-clock))
+      (then
+        (expect (> (acts ?creditor RECEIVE started) 0) "walk-off: the creditor never answered the give")
+        (expect (> (acts ?creditor receive interrupted) 0) "walk-off: the creditor never walked off mid-receive")
+        (expect (> (acts ?debtor give fail) 0) "walk-off: the give did not fail when the creditor walked off")))
   (expect (or (> (acts ?debtor pay succ) 0) (handling-threatens ?creditor)) "walk-off: the creditor let his threat go unpaid")
 
   (if (real-clock)

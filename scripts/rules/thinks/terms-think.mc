@@ -29,3 +29,39 @@
     (effects
       (bind (time seconds) ?paid)
       (begin-belief {?victim pay @self /succ /i ?paid ?paid}))))
+
+; The hearer judges terms told him by how they came out (judge-terms, funcs/terms.mc): kept when the
+; outcome followed exactly when the condition held - he learned of the outcome when it was called for,
+; or its time passed without it, k-terms-overdue-hours past the deadline, when it was not - else
+; broken. Either way his copy ends. He learns of
+; the outcome outcome by outcome: the maker naming his liaison to his face (learn-terms-exposed), the
+; maker telling him he is cut off (learn-terms-disinherited), a payment made him (learn-terms-repaid). Standing terms are judged by no one deadline.
+(think learn-terms-exposed
+  (lint-waive say-search)
+  (role ?maker {?maker isa [k human]}
+               {?maker terms @self (consequence ? {?maker expose @self} ?deadline)}:?terms
+    (when (neq ?deadline @ongoing)
+          {?maker SAY (msg {@you lover ?}) @self /past})
+    (effects (judge-terms ?terms ?maker (terms-called-for ?terms)))))
+
+(think learn-terms-disinherited
+  (lint-waive say-search)
+  (role ?maker {?maker isa [k human]}
+               {?maker terms @self (consequence ? {?maker disinherit @self} ?deadline)}:?terms
+    (when (neq ?deadline @ongoing)
+          {?maker SAY (msg {@i disinherit @you}) @self /past})
+    (effects (judge-terms ?terms ?maker (terms-called-for ?terms)))))
+
+(think learn-terms-repaid
+  (role ?maker {?maker isa [k human]}
+               {?maker terms @self (consequence ? {?maker pay @self ?} ?deadline)}:?terms
+    (when (neq ?deadline @ongoing)
+          {?maker pay @self ? /succ /ever})
+    (effects (judge-terms ?terms ?maker (terms-called-for ?terms)))))
+
+(think judge-terms-overdue
+  (role ?maker {?maker isa [k human]}
+               {?maker terms @self (consequence ? ? ?deadline)}:?terms
+    (when (neq ?deadline @ongoing)
+          (due (after (terms-judged-at ?deadline)) 0 0))
+    (effects (judge-terms ?terms ?maker (not (terms-called-for ?terms))))))

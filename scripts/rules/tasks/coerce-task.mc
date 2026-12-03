@@ -48,7 +48,7 @@
           (begin-belief {@self terms ?victim
                           (consequence -{?victim pay @self /succ /during ?window} {@self expose ?victim} ?deadline)})
           (record-crime @self ?victim
-                        (flip (any {?victim lover|HAVE-SEX-WITH|terms|hire-assassin|kill ? /ever})
+                        (flip (not (empty (exposable-deeds ?victim)))
                               blackmail threaten_violence)
                         coerce @u @u)
           (bb-clear ?coerce bbk-deadline)

@@ -10,10 +10,4 @@
     (role ?coercer {?coercer isa [k human], condition [k alive]}
                    {?coercer terms @self ?}:?threat
       (effects
-        (mint-pressure-caused [k exposure-risk] ?coercer
-                              (* 1440.0
-                                 (switch (kind ?class)
-                                   (on [k upper]  1.5)
-                                   (on [k middle] 1.2)
-                                   (else 1.0)))
-                              ?threat)))))
+        (mint-pressure-caused [k exposure-risk] ?coercer (* 1440.0 (class-stake ?class)) ?threat)))))
