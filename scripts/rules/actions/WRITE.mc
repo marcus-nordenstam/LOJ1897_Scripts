@@ -26,7 +26,7 @@
   (belief-timeout 30 min)
   (track-skill-level [k literacy])
   (motor right-hand-motor)
-  (uninterruptable)
+  (flag uninterruptable)
   (tar @excl)
   (aux @msg @excl)
   (duration
