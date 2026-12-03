@@ -1,17 +1,15 @@
 ; ----------------------------------------------------------------------------
-; give-charity ?venue - go to the church and give alms there (GIVE-ALMS).
+; give-charity ?venue - give alms at the church (GIVE-ALMS); its running requirement takes him there and
+; holds him within it while it runs.
 ; ----------------------------------------------------------------------------
 
 (task {@self give-charity ?venue}:?give-charity
   (belief-timeout 30 min)
   (tar [k church-building] @object)
+  (running-requirements (inside ?venue))
   (and
     (try
-      (belief (not (spatial @self building ?venue))
-        (effects (maintain-proposal {@self enter-building ?venue}))))
-    (try
-      (belief (spatial @self building ?venue)
-        (effects (maintain-proposal {@self GIVE-ALMS ?venue}))))
+      (effects (maintain-proposal {@self GIVE-ALMS ?venue})))
     (try
       (belief {@self GIVE-ALMS ?venue /succ /caused_by ?give-charity}
         (effects (set-outcome ?give-charity /succ))))))
