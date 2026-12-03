@@ -191,12 +191,11 @@
   (for-each ?room (spatial ?place rooms /env)
     (if (is-spot ?found) (then (break)))
     (for-each ?surface (spatial ?room contents [k furniture] /env)
-      (if (or (is-a ?surface [k writing-desk]) (is-a ?surface [k table]))
+      (if (and (or (is-a ?surface [k writing-desk]) (is-a ?surface [k table]))
+               (find-spot ?kind [/on_top_of ?surface]): ?spot)
         (then
-          (if (find-spot ?kind [/on_top_of ?surface]): ?spot
-            (then
-              (bind ?spot ?found)
-              (break)))))))
+          (bind ?spot ?found)
+          (break)))))
   ?found)
 
 ; Where world-gen sets a new ?kind down in ?place: on a table (seed-table-spot), else a room's floor.

@@ -8,20 +8,19 @@
 ; Signing a man on SPENDS whatever promise stood against the line: the offer has been
 ; taken up, so the pencil goes and the seat is his outright.
 (define-func fill-post (?reg ?job-kind ?level)
-  (if (not (table-match (attr ?reg writing) worker (name @self) job ?job-kind))
+  (if (and (not (table-match (attr ?reg writing) worker (name @self) job ?job-kind))
+           (not (table-set ?reg (where worker @nothing job ?job-kind)
+                               worker (name @self) level ?level
+                               hiring-date (time date)
+                               offered @nothing offer-date @nothing)))
       (then
-        (if (not (table-set ?reg (where worker @nothing job ?job-kind)
-                                 worker (name @self) level ?level
-                                 hiring-date (time date)
-                                 offered @nothing offer-date @nothing))
-            (then
-              (bind 0 ?fp-line)
-              (for-each-row (attr ?reg writing) [/job-id ?fp-seen]
-                (bind ?fp-seen ?fp-line))
-              (table-add ?reg job-id (+ ?fp-line 1)
-                              worker (name @self) job ?job-kind level ?level
-                              hiring-date (time date)
-                              shift (draw-shift ?job-kind)))))))
+        (bind 0 ?fp-line)
+        (for-each-row (attr ?reg writing) [/job-id ?fp-seen]
+          (bind ?fp-seen ?fp-line))
+        (table-add ?reg job-id (+ ?fp-line 1)
+                        worker (name @self) job ?job-kind level ?level
+                        hiring-date (time date)
+                        shift (draw-shift ?job-kind)))))
 
 ; stamp-shift-hours - the working-hours beliefs of ONE authored shift of ?job-kind on ?job
 ; (the [k job] week when the kind has none), one per row: what a reader of the offer letter
