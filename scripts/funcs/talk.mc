@@ -970,7 +970,7 @@
 ; funcs/links.mc): it says what ties him or a thing of his to it.
 (define-func pressing-statement (?line)
   (bind @false ?pressing)
-  (for-each ?crime (every {@self (facet-labels reportable_crime) ? /ever})
+  (for-each ?crime (every {@self (facet-labels reportable-crime) ? /ever})
     (if (pressed-by ?line ?crime) (then (bind @true ?pressing) (break))))
   ?pressing)
 
