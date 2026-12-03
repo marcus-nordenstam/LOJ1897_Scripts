@@ -537,7 +537,8 @@
   (is-belief (what-reply ?speaker ?said)))
 
 ; (what-inquiry ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: a fact clause
-; is searched, (any ?fact) - the rest of a reported man's name, {G name >[n Tom]}, asks for the name
+; is searched, (any ?fact) - an episode with an @unknown start asks when it began, as when-began does;
+; the rest of a reported man's name, {G name >[n Tom]}, asks for the name
 ; alone, "Tom who?"; a reported man is asked after himself: which one he is, (which ?fact @self), of
 ; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
 ; none could be.
@@ -545,14 +546,28 @@
   (cond (case (and (is-object ?fact) (substantial (held-name ?fact)) (= (held-namesakes ?fact) 0))
               (qs /utterable (who-is ?fact @self)))
         (case (is-object ?fact) (qs /utterable (which ?fact @self)))
+        (case (and (is-clause ?fact) (unknown (start-time ?fact)))
+              (bind (episode-asked ?fact) ?episode)
+              (qs /utterable (reckoned-time (any ?episode))))
         (case (is-object (named-whom ?fact)) (qs /utterable (any ?fact).target))
         (else (qs /utterable (any ?fact)))))
 
+; (episode-asked ?fact) - the episode the fact clause ?fact tells, as a when-question asks it: past, at its
+; place, at no time.
+(define-func episode-asked (?fact)
+  (bind ?fact.label ?label)
+  (bind (flip (is-object (place-of ?fact)) (place-of ?fact) @nothing) ?place)
+  {?fact.subject /past ?label ?fact.target /at ?place})
+
 ; (asked-in ?question) - what the question func ?question asks after: the clause of the description its
-; search takes, else its first argument, the man it names.
+; search takes, what the search it is asked of asks after (when-began's (reckoned-time (any {..}))), else
+; its first argument, the man it names.
 (define-func asked-in (?question)
   (bind (nth 1 ?question) ?asked)
+  (bind (clausify ?question) ?searched)
   (cond (case (is-list ?asked) (head ?asked))
+        (case (and (not (is-clause ?asked)) (not (is-object ?asked)) (not (is-kind ?asked)) (is-clause ?searched))
+              ?searched)
         (else ?asked)))
 
 ; (asked-of ?qs) - what the question ?qs (what-inquiry) asks after (asked-in).
@@ -591,13 +606,19 @@
   (and (substantial ?talk) (eq (said-in ?line) ?talk)))
 
 ; (askable ?who ?fact) - @self may ask ?who for the fact clause ?fact, or which man ?fact is: he could
-; know it, @self does not take him not to know it - of a man, anything but his name - and he has not
-; refused to tell @self it.
+; know it, or @self takes him to know of it (a clause he told @self, or heard told), @self does not
+; take him not to know it - of a man, anything but his name - and he has not refused to tell @self it.
 (define-func askable (?who ?fact)
-  (and (could-know ?who ?fact)
+  (and (or (could-know ?who ?fact) (knows-of ?who ?fact))
        (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact))))
        (not (and (is-object ?fact) (knows /not ?who {?fact !name ?})))
        (none {?who withhold ?fact @self})))
+
+; (knows-of ?who ?fact) - @self takes ?who to know of the fact clause ?fact (knows): who told him of it may
+; tell him more of it ("when was that?").
+(define-func knows-of (?who ?fact)
+  (bind (cond (case (is-clause ?fact) (knows ?who ?fact)) (else @unknown)) ?known)
+  (and (neq ?known @unknown) (neq ?known @false)))
 
 ; (could-ask ?who ?fact) - @self could ask ?who for ?fact now: a man he has met, wherever he is - one
 ; known only by report or imagined can be sought out by nobody - whom he is talking with or may hail,

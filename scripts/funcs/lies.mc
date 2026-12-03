@@ -136,7 +136,8 @@
 ;   the claim's place never then - a claim of no time ("on the cove path") is false when he was never
 ;   there, and only then;
 ;   COPRESENCE (Marcus 2026-12-01): a man there then would have seen him - ?who held at the claim's
-;   place then, or @self there then holding nothing of its subject there.
+;   place then, or @self there then holding nothing of its subject there; a claim that says no time
+;   it began, before the line and no more, has no then for anyone to have been there at.
 ; (held-only-as ?claim ?held) - nothing of ?held but ?claim itself: the claim, adopted as he heard it,
 ; is no memory of his that bears it out.
 (define-func held-only-as (?claim ?held)
@@ -163,6 +164,7 @@
               (else (every {?subject ?label ?target ?auxiliary /during ?when} [/limit k-memories-weighed])))
         ?denied)
   (bind (and ?so (is-object ?place) (is-object ?subject)) ?placed)
+  (bind (and ?placed (not (unknown (start-time ?claim)))) ?seeable)
   (bind (cond (case (not ?placed) @false)
               (case ?told (empty (knows-every ?who {?subject ? ? /at ?place /during ?when})))
               (else (held-only-as ?claim (every {?subject ? ? /at ?place /during ?when} [/limit 2]))))
@@ -171,7 +173,7 @@
               (case ?told (knows-every ?who {?subject ? ? /during ?when}))
               (else (every {?subject ? ? /during ?when} [/limit k-memories-weighed])))
         ?then)
-  (bind (cond (case (not ?placed) @false)
+  (bind (cond (case (not ?seeable) @false)
               (case ?told (and (neq ?who ?subject) (substantial (any {?who ? ? /at ?place /during ?when}))))
               (else (and (neq ?subject @self)
                          (substantial (any {@self ? ? /at ?place /during ?when}))

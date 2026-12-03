@@ -57,10 +57,11 @@
                   (not (sought-in-vain ?who ?find-out)))
       (effects (set-outcome ?find-out /fail)))))
 
-; (found-out ?fact) - @self knows what he wondered, ?fact: a fact clause he holds, or a man he no
-; longer wonders about - he is identified.
+; (found-out ?fact) - @self knows what he wondered, ?fact: a fact clause he holds, when it began for an
+; episode asked with an @unknown start, or a man he no longer wonders about - he is identified.
 (define-func found-out (?fact)
   (cond (case (is-object ?fact) (none {@self wonder ?fact}))
+        (case (and (is-clause ?fact) (unknown (start-time ?fact))) (found-when ?fact))
         (else (substantial (any ?fact)))))
 
 ; (sought-in-vain ?who ?find-out) - @self searched for ?who and failed to find him since he set out to

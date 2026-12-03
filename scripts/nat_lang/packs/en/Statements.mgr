@@ -992,6 +992,13 @@ $form(FORM)
 " $sub_np(NP) $verb(VERB|find) $obj(NP) $where(AT_PLACE) "
 {$sub_np(NP) /riders $verb(VERB|find) FIND $obj(NP) /at $where(AT_PLACE)}
 .
+; Where it was found unsaid, as the talk is about the place already: "the knife was found".
+" $obj(NP) $verb(VERB|be) found "
+{(o /invent [k human]) /riders $verb(VERB|be) FIND $obj(NP)}
+.
+" $sub_np(NP) $verb(VERB|find) $obj(NP) "
+{$sub_np(NP) /riders $verb(VERB|find) FIND $obj(NP)}
+.
 
 ; The weapon that made a wound on a body, the wound's kind unsaid: "this knife made the wound on Silas
 ; Brennan", "this knife made Silas Brennan's wound".

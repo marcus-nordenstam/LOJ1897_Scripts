@@ -172,6 +172,12 @@
 (is-in-condition $who(Q_NP) [k dead])
 .
 
+; When an episode he was told began, of no time or of one only before the line: "When was it that
+; someone found that knife on the cove path?"
+"when was it that $episode(ST)"
+(when-began $episode(ST))
+.
+
 ; date of death
 "when did $person(Q_NP) die"
 (when-died $person(Q_NP))

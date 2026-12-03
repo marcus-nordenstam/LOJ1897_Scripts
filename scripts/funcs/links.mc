@@ -53,8 +53,8 @@
   ?held)
 
 ; (tied-to-crime ?who ?thing ?crime) - ?who holds the thing ?thing tied to the crime ?crime: at its spot
-; in its hour, found at its spot after it where @self left it then (left-there), or the thing that made
-; the wound on its victim.
+; in its hour, found at its spot after it where @self left it then (left-there) - a find told with no
+; time, before the line, may be after it - or the thing that made the wound on its victim.
 (define-func tied-to-crime (?who ?thing ?crime)
   (bind (place-of ?crime) ?place)
   (bind (crime-span ?crime) ?span)
@@ -64,7 +64,8 @@
         ?tied)
   (if (and (not ?tied) (is-object ?place) (left-there ?thing ?place ?span))
       (then (for-each ?find (knows-every ?who {? FIND ?thing /at ?place})
-              (if (>= (start-time ?find) (start-time ?crime)) (then (bind @true ?tied) (break))))))
+              (bind (flip (unknown (start-time ?find)) (end-time ?find) (start-time ?find)) ?found)
+              (if (>= ?found (start-time ?crime)) (then (bind @true ?tied) (break))))))
   (or ?tied
       (and (is-object ?crime.target) (not (empty (knows-every ?who {?thing made-wound ?crime.target ?}))))))
 
