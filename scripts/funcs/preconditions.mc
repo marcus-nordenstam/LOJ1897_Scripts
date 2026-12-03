@@ -64,13 +64,11 @@
 ; while it is still out there.
 (define-func find-building-found (?sought)
   (bind @nothing ?found)
-  (if (is-kind ?sought)
-    (then
-      (if (any {?sought address}): ?kind-address
-        (then (bind ?kind-address.subject ?found))))
-    (else
-      (if (any {?sought address}): ?address
-        (then (bind (seen-premises-at (address-premises ?address.target)) ?found)))))
+  (cond (case (is-kind ?sought)
+          (if (any {?sought address}): ?kind-address
+            (then (bind ?kind-address.subject ?found))))
+        (case (any {?sought address}): ?address
+          (bind (seen-premises-at (address-premises ?address.target)) ?found)))
   ?found)
 
 ; He knows ?thing - in ?place when one is given. An object must be seen there: one known only by
