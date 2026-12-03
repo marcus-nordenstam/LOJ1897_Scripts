@@ -46,5 +46,5 @@
 
     ; ABANDON: the victim died before it could be announced.
     (try
-      (when (not (alive ?victim)))
-      (effects (set-outcome ?disinherit /fail)))))
+      (role ?victim {?victim condition [k dead]}
+        (effects (set-outcome ?disinherit /fail))))))

@@ -9,18 +9,18 @@
   (tar [k human] @object)
   (aux ?)
   (obs)
-  (failure-cond (not (alive ?payee)))
+  (failure-cond (substantial (any {?payee condition [k dead]})))
   (and
     (try
       (role ?counted [k pile] {?counted content-kind [k coin]}
                      (or (= (spatial ?counted held-by) @self)
                          (substantial (any {@self give ?counted ?payee})))
                      (select (policy first-match))
-        (when (alive ?payee))
+        (when -{?payee condition [k dead]})
         (effects (maintain-proposal {@self give ?counted ?payee}))))
     (try
       (role -?coins [k pile] {?coins content-kind [k coin]} (= (spatial ?coins held-by) @self))
-      (when (and (alive ?payee)
+      (when (and -{?payee condition [k dead]}
                  (none {@self give ? ?payee})))
       (effects (maintain-proposal {@self unpocket-coins ?count})))
     (try

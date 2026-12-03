@@ -39,7 +39,7 @@
                               (select (policy first-match))
                 (role ?cheater-home {?cheater home ?cheater-home} {?cheater-home address ?cheater-address}
                                     (select (policy first-match))
-                  (when (alive ?betrayed))
+                  (when -{?betrayed condition [k dead]})
                   (effects
                     (maintain-proposal
                       {@self write-doc ?ltr
