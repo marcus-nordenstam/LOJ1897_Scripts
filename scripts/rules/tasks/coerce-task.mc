@@ -47,9 +47,10 @@
           (bind (bb-read ?coerce window) ?window)
           (begin-belief {@self terms ?victim
                           (consequence -{?victim pay @self /succ /during ?window} {@self expose ?victim} ?deadline)})
-          (if (any {?victim lover|HAVE-SEX-WITH|terms|hire-assassin|kill ? /ever})
-              (then (record-crime @self ?victim blackmail coerce @u @u))
-              (else (record-crime @self ?victim threaten_violence coerce @u @u)))
+          (record-crime @self ?victim
+                        (flip (any {?victim lover|HAVE-SEX-WITH|terms|hire-assassin|kill ? /ever})
+                              blackmail threaten_violence)
+                        coerce @u @u)
           (bb-clear ?coerce deadline)
           (bb-clear ?coerce window)
           (set-outcome ?coerce /succ))))

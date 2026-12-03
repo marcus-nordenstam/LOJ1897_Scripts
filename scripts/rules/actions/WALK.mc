@@ -36,8 +36,7 @@
 ; injected walk): a barrier he has seen shut since then bars its route.
 (define-func walk-since (?WALK)
   (caused-by ?WALK {@self go-to|cross ?}): ?ws-mover
-  (cond (case (substantial ?ws-mover) (start-time ?ws-mover))
-        (else (start-time ?WALK))))
+  (start-time (flip (substantial ?ws-mover) ?ws-mover ?WALK)))
 
 ; Where the world stops a walk nobody watches: before the first passage it bars on every way to
 ; ?dest, which he sees there, failing the walk - else on ?dest itself.

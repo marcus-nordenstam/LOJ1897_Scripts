@@ -209,13 +209,12 @@
       (for-each-row handwriting_schools [/school ?s]
         (if (is-a (attr ?mother handwriting) ?s) (then (bind ?s ?school) (break)))))
     (else
-      (switch (kind ?class)
-        (on [k upper]
-          (bind (table-sample-weighted handwriting_upper_dist value weight) ?school))
-        (on [k middle]
-          (bind (table-sample-weighted handwriting_middle_dist value weight) ?school))
-        (else
-          (bind (table-sample-weighted handwriting_lower_dist value weight) ?school)))))
+      (bind (table-sample-weighted (switch (kind ?class)
+                                     (on [k upper] handwriting_upper_dist)
+                                     (on [k middle] handwriting_middle_dist)
+                                     (else handwriting_lower_dist))
+                                   value weight)
+            ?school)))
   ?school)
 
 ; One aspect of a hand: a bell-shaped draw about the middle of [?lo ?hi], clamped to it.

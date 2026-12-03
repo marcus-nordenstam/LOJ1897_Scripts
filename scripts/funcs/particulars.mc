@@ -116,9 +116,10 @@
 ; One particular of any category, a category as likely as another.
 (define-func draw-particular ()
   (random-int 0 2): ?category
-  (cond (case (= ?category 0) (table-sample-weighted drink_particulars particular draw))
-        (case (= ?category 1) (table-sample-weighted reading_particulars particular draw))
-        (else (table-sample-weighted food_particulars particular draw))))
+  (table-sample-weighted (cond (case (= ?category 0) drink_particulars)
+                               (case (= ?category 1) reading_particulars)
+                               (else food_particulars))
+                         particular draw))
 
 ; ?glass is filled with ?drink: a fluid of that kind, the glass's size, that the glass grips
 ; (drink.ms2's control).

@@ -54,21 +54,19 @@
           (effects
             (if (unsubstantial (attr ?ltr writing))
                 (then
-                  (if (= ?kind [k offer-letter])
-                      (then (maintain-proposal
-                              {@self write-doc ?ltr (table-msg
-                                                           offer_letter_doc_table
-                                                           [[applicant ?rname] [job-kind ?jk]
-                                                            [org-name ?org-name] [job-id ?line]
-                                                            [level [k trainee]] [salary ?salary]
-                                                            [shift ?shift]]
-                                                           [/addressee ?rname /address ?raddress])}))
-                      (else (maintain-proposal
-                              {@self write-doc ?ltr (table-msg
-                                                           rejection_letter_doc_table
-                                                           [[applicant ?rname] [job-kind ?jk]
-                                                            [org-name ?org-name] [job-id ?line]]
-                                                           [/addressee ?rname /address ?raddress])})))))))
+                  (bind (flip (= ?kind [k offer-letter])
+                              (table-msg offer_letter_doc_table
+                                         [[applicant ?rname] [job-kind ?jk]
+                                          [org-name ?org-name] [job-id ?line]
+                                          [level [k trainee]] [salary ?salary]
+                                          [shift ?shift]]
+                                         [/addressee ?rname /address ?raddress])
+                              (table-msg rejection_letter_doc_table
+                                         [[applicant ?rname] [job-kind ?jk]
+                                          [org-name ?org-name] [job-id ?line]]
+                                         [/addressee ?rname /address ?raddress]))
+                        ?verdict-msg)
+                  (maintain-proposal {@self write-doc ?ltr ?verdict-msg})))))
 
         (stage
           (role ?out [k outgoing-mail-stack] (within-space ?out ?wp))
