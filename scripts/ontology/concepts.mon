@@ -103,7 +103,7 @@
   ; and never ended, superseding the prop's default alive.
   (condition
     (.. alive)
-    (dead (.facets gossip-worthy))
+    (dead (.flags dead) (.facets gossip-worthy))
     (.. consumed))
 
   ; Consciousness (@excl), HUMAN-NPC only - the awareness attr is listed
@@ -111,7 +111,8 @@
   ; a subdue blow writes unconscious, and waking / recovery writes awake back.
   ; The physical-mobility classifier reads the awareness attr for bedridden.
   (awareness
-    (.. awake asleep unconscious))
+    (awake (.flags awake))
+    (.. asleep unconscious))
 
   ; Interment (@excl), HUMAN-NPC only. Default unburied; the burial rite
   ; mints buried (belief-only - the rite destroys the entity), which supersedes
