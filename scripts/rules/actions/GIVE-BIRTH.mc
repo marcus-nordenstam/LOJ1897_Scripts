@@ -18,12 +18,11 @@
 ; are the give-birth task's (tasks/give-birth-task.mc), which reads the child off
 ; this act's `created`.
 ;
-; Who ELSE learns of the child is not settled here either. The newborn knows the
-; mother it sees bear it; she introduces it to its father and to her other
-; children; every other relative learns the ordinary way, by meeting it or being
+; Its family hold it theirs at birth (bear-kin, a modelling shortcut): the father
+; and every one of the parents' kin holds his bond to it, and it holds theirs and
+; both parents; everyone else learns the ordinary way, by meeting it or being
 ; told. The newborn's mind is seeded the way world-gen seeds a founder's -
-; (enter-mind ?baby), the one seam that writes a mind other than the actor's -
-; before it has ever deliberated.
+; (enter-mind ?baby) - before it has ever deliberated.
 ;
 ; Delivering ENDS the pregnancy's physiology - pregnant-when / pregnant-by.
 ; ----------------------------------------------------------------------------
@@ -61,14 +60,13 @@
     (start-aging ?baby)
     (seed-carrying-cash-pile ?baby)
     (seed-human-vitals ?baby)
-    ; The mother is read off the act's abs twin: inside the baby's mind her own
+    ; Her home is read off the act's abs twin: inside the baby's mind her own
     ; symbols name nothing.
     (enter-mind ?baby)
-    (observe ?xgive-birth.subject): ?known-mother
-    (begin-belief {@self mother ?known-mother})
     (observe ?xgive-birth.target): ?known-home
     (take-home ?known-home child)
     (exit-mind)
+    (bear-kin ?baby @self ?father)
     ; She sees the child she bore, and the give-birth task takes it from there.
     (observe ?baby): ?known-baby
     (bb-write ?GIVE-BIRTH created ?known-baby)
