@@ -149,7 +149,7 @@
 ; (has-more-anywhere ?participant) - a talk's has-more set still holds ?participant.
 (define-func has-more-anywhere (?participant)
   (bind @false ?more)
-  (for-each ?one (bb-public-every ? has-more ?participant)
+  (for-each ?one (bb-public-every ? bbk-has-more ?participant)
     (bind @true ?more)
     (break))
   ?more)

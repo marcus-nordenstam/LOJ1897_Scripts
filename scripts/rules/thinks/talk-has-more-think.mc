@@ -7,8 +7,8 @@
 (think talk-has-more
   (role ?talk {?talk participant @self} {?talk venue ?}
     (bind (tolerate (agenda-for ?talk)) ?more)
-    (when (neq ?more (substantial (bb-public-any ?talk has-more @self))))
+    (when (neq ?more (substantial (bb-public-any ?talk bbk-has-more @self))))
     (effects
       (if ?more
-          (then (bb-public-add-member ?talk has-more @self))
-          (else (bb-public-remove-member ?talk has-more @self))))))
+          (then (bb-public-add-member ?talk bbk-has-more @self))
+          (else (bb-public-remove-member ?talk bbk-has-more @self))))))

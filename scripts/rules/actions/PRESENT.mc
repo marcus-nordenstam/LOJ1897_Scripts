@@ -16,8 +16,8 @@
   (init
     (spatial ?hand grip /env): ?held
     (check (substantial ?held))
-    (bb-public-write ?recipient receive-from @self)
-    (bb-public-write ?recipient giving (head ?held)))
+    (bb-public-write ?recipient bbk-receive-from @self)
+    (bb-public-write ?recipient bbk-giving (head ?held)))
   (cease
-    (bb-public-clear ?recipient receive-from)
-    (bb-public-clear ?recipient giving)))
+    (bb-public-clear ?recipient bbk-receive-from)
+    (bb-public-clear ?recipient bbk-giving)))

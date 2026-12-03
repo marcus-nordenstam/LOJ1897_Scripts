@@ -20,15 +20,15 @@
         (effects (maintain-proposal {@self take ?thing}))))
     (try
       (when (or (= (spatial ?thing held-by) @self)
-                (bb-public-any @self receiving ?recipient))
+                (bb-public-any @self bbk-receiving ?recipient))
             (latch-eval (spatial ?thing gripped-by): ?hand))
       (effects (maintain-proposal {@self PRESENT ?recipient ?hand})
                (maintain-proposal {@self AWAIT ?recipient})))
     (sequence
       (stage
-        (when (bb-public-any @self receiving ?recipient)))
+        (when (bb-public-any @self bbk-receiving ?recipient)))
       (stage
-        (when (bb-public-none @self receiving ?recipient))
+        (when (bb-public-none @self bbk-receiving ?recipient))
         (effects
           (if (= (spatial ?thing held-by) @self)
               (then (set-outcome ?give /fail))

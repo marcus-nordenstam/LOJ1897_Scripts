@@ -4,8 +4,8 @@
 ; ----------------------------------------------------------------------------
 
 (driver receive-given-driver
-  (when (bb-public-any @self receive-from))
+  (when (bb-public-any @self bbk-receive-from))
   (declare-utility want)
   (effects
-    (bind (bb-public-read @self receive-from) ?giver)
+    (bind (bb-public-read @self bbk-receive-from) ?giver)
     (maintain-proposal {@self receive ?giver})))

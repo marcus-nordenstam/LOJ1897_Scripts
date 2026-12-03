@@ -103,14 +103,14 @@
                   ; The closest he has come to the point he steers at, and how long since he last
                   ; came closer: a road winds away from the spot it leads to, and a new steer point
                   ; starts the count again.
-                  (if (or (bb-none ?WALK steer)
-                          (not (eq (bb-read ?WALK steer) ?steer))
-                          (< ?to-steer (- (bb-read ?WALK closest) k-walk-lock-progress-m)))
-                      (then (bb-write ?WALK steer ?steer)
-                            (bb-write ?WALK closest ?to-steer)
-                            (bb-write ?WALK stalled 0.0))
-                      (else (bb-write ?WALK stalled (+ (bb-read ?WALK stalled) (act-dt)))))
-                  (if (> (bb-read ?WALK stalled) k-walk-lock-seconds)
+                  (if (or (bb-none ?WALK bbk-steer)
+                          (not (eq (bb-read ?WALK bbk-steer) ?steer))
+                          (< ?to-steer (- (bb-read ?WALK bbk-closest) k-walk-lock-progress-m)))
+                      (then (bb-write ?WALK bbk-steer ?steer)
+                            (bb-write ?WALK bbk-closest ?to-steer)
+                            (bb-write ?WALK bbk-stalled 0.0))
+                      (else (bb-write ?WALK bbk-stalled (+ (bb-read ?WALK bbk-stalled) (act-dt)))))
+                  (if (> (bb-read ?WALK bbk-stalled) k-walk-lock-seconds)
                       (then (mark-unreachable-spot ?dest)
                             (set-outcome ?WALK /fail))
                       (else (move @self ?steer)
@@ -121,9 +121,9 @@
   ; kept on the act goes with it, so the emptied blackboard is reclaimed instead of living on
   ; with the memory of the walk.
   (cease (nav-cancel @self ?WALK)
-         (bb-clear ?WALK steer)
-         (bb-clear ?WALK closest)
-         (bb-clear ?WALK stalled)))
+         (bb-clear ?WALK bbk-steer)
+         (bb-clear ?WALK bbk-closest)
+         (bb-clear ?WALK bbk-stalled)))
 
 ; Minimum minutes a `go` act occupies, even for a ~0-distance hop (a venue right next
 ; door, or a re-go to where you already stand). Floors the completion cadence so an NPC

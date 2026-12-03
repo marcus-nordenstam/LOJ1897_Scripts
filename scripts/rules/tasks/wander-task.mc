@@ -16,7 +16,7 @@
 (define-func toured-all (?place ?wander)
   (bind @nothing ?untoured)
   (for-each ?room (spatial ?place rooms)
-    (if (bb-none ?room toured ?wander)
+    (if (bb-none ?room bbk-toured ?wander)
       (then
         (bind ?room ?untoured)
         (break))))
@@ -33,7 +33,7 @@
     ; A room he knows and has not toured: he walks into it.
     (try
       (role ?room (spatial ?place rooms)
-                  (bb-none ?room toured ?wander)
+                  (bb-none ?room bbk-toured ?wander)
                   -{@self enter-room ?room /succ /caused_by ?wander}
                   -{@self enter-room ?room /fail /caused_by ?wander}
                   (select (score (near @self ?room)) (policy roulette unknown-first))
@@ -42,14 +42,14 @@
     (try
       (role ?room (spatial ?place rooms)
                   {@self enter-room ?room /succ /caused_by ?wander}
-                  (bb-none ?room toured ?wander)
-        (effects (bb-write ?room toured ?wander))))
+                  (bb-none ?room bbk-toured ?wander)
+        (effects (bb-write ?room bbk-toured ?wander))))
     ; The walk failed: the room is toured as far as it ever will be.
     (try
       (role ?room (spatial ?place rooms)
                   {@self enter-room ?room /fail /caused_by ?wander}
-                  (bb-none ?room toured ?wander)
-        (effects (bb-write ?room toured ?wander))))
+                  (bb-none ?room bbk-toured ?wander)
+        (effects (bb-write ?room bbk-toured ?wander))))
     (try
       (when (toured-all ?place ?wander))
       (effects (set-outcome ?wander /succ)))))

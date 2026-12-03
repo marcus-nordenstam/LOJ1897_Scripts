@@ -30,13 +30,13 @@
         ; letter's kind from then on: a restart reads the kind off the letter already begun.
         (stage
           (effects
-            (if (bb-any ?draft-verdict letter)
-                (then (bind (bb-read ?draft-verdict letter) ?ltr)
+            (if (bb-any ?draft-verdict bbk-letter)
+                (then (bind (bb-read ?draft-verdict bbk-letter) ?ltr)
                       (bind (kind ?ltr) ?kind))
                 (else (bind (flip -{? job ?job} [k offer-letter] [k rejection-letter]) ?kind)
                       (maintain-proposal {@self CREATE-ENTITY ?kind}:?CREATE-ENTITY
-                        [/postlude (bind (bb-read ?CREATE-ENTITY created) ?ltr)
-                                   (bb-write ?draft-verdict letter ?ltr)])))))
+                        [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
+                                   (bb-write ?draft-verdict bbk-letter ?ltr)])))))
 
         ; THE PAGE. Both letters name the seat by its anchors. The offer adds the seat's
         ; description: a new man is taken on at the entry level, at that level's pay, on the
@@ -96,7 +96,7 @@
           (effects
             (if (= ?kind [k offer-letter])
                 (then (begin-belief {?job offered-to ?p})))
-            (bb-clear ?draft-verdict letter)
+            (bb-clear ?draft-verdict bbk-letter)
             (set-outcome ?draft-verdict /succ)))))))
 
 ; The workplace of the org he believes ?job belongs to, or @nothing.

@@ -1,10 +1,10 @@
 ; ----------------------------------------------------------------------------
-; impressions.mc - the abduction v2 impression map: which perceived-character
-; kind a witnessed act's trait-gated (chance (attr @self <trait>) ...) term
-; evidences, and at what authored strength. Read by build_abduction_index (C++)
-; via hse_table_lookup: witnessing an episode whose gate reads (attr @self <trait>)
-; makes the bystander abduce {actor impression <kind>} at <weight>. The gate's own
-; numeric constants are RATE constants, so the evidence strength is authored here.
+; impressions.mc - the abduction v2 impression map: which perceived-character kind a witnessed
+; act's trait-gated (chance (attr @self <trait>) ...) term evidences, and at what authored
+; strength. Read through the /abduce func (funcs/abduction.mc) when the engine builds its
+; abduction index: witnessing an episode whose gate reads (attr @self <trait>) makes the bystander
+; abduce {actor impression <kind>} at <weight>. The gate's own numeric constants are RATE
+; constants, so the evidence strength is authored here.
 ;
 ;   trait   - the personality attr the act's (chance ...) gate reads (the KEY).
 ;   kind    - the [k impression <leaf>] the witness abduces about the actor.

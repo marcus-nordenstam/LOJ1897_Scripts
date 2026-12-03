@@ -41,11 +41,11 @@
                      -{@self report-crime ?focus /succ /ever}
                      (is-a (spatial @self building) [k police-station])))
           (effects
-            (if (bb-any ?report-crime letter)
-                (then (bind (bb-read ?report-crime letter) ?ltr))
+            (if (bb-any ?report-crime bbk-letter)
+                (then (bind (bb-read ?report-crime bbk-letter) ?ltr))
                 (else (maintain-proposal {@self CREATE-ENTITY [k crime-report-letter]}:?CREATE-ENTITY
-                        [/postlude (bind (bb-read ?CREATE-ENTITY created) ?ltr)
-                                   (bb-write ?report-crime letter ?ltr)])))))
+                        [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
+                                   (bb-write ?report-crime bbk-letter ?ltr)])))))
         (stage
           (when (spatial @self can-reach ?ltr))
           (effects
@@ -54,7 +54,7 @@
         (stage
           (effects
             (if (alive ?focus) (then (begin-belief {@self suspect ?focus})))
-            (bb-clear ?report-crime letter)
+            (bb-clear ?report-crime bbk-letter)
             (spend-grievance ?report-crime)
             (set-outcome ?report-crime /succ)))))
     (try
