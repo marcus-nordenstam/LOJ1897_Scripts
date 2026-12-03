@@ -19,7 +19,7 @@
   (motor mouth-motor)
   (unique)
   ; A line once begun is said to its end: nothing outbids it on the mouth.
-  (uninterruptable)
+  (flag uninterruptable)
   (presentation
     (state telling)
     (proc-anim tell)
