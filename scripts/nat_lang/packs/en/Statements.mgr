@@ -814,9 +814,9 @@ $form(FORM)
 ; POSSESSIVE RELATIONS EXPRESSED IN THE PASSIVE FORM
 ; e.g. john's mother is/was...
 
-; First-person possessive with any attribute (my X is Y)
+; A possessor with any attribute, said as one for every person (my X is Y, his X was Y)
 ; e.g. my game-role is npc, my mother is $mother
-" $my(PRONOUN) $rel(REL) $verb(VERB|be) $value(NP) "
+" $my(PRONOUN|/possessive) $rel(REL) $verb(VERB|be) $value(NP) "
 {$my(PRONOUN) /riders $verb(VERB|be) $rel(REL) $value(NP)}
 .
 
@@ -824,7 +824,7 @@ $form(FORM)
 ; regard toward the subject (the $value here) is `loves` or the slot's intent
 ; preference is `warm`. The MC belief shape is identical to the neutral form,
 ; so parsing accepts either; only the generation choice differs.
-" $my(PRONOUN) dear $rel(REL) is $value(NP) "
+" $my(PRONOUN|/possessive) dear $rel(REL) is $value(NP) "
 {$my(PRONOUN) /pres $rel(REL) $value(NP)}
 :: warm
 .
@@ -832,7 +832,7 @@ $form(FORM)
 ; Curt variant - "Mary, my mother" - drops the copula. The literal comma is
 ; tokenised as its own NL token; the bind-tokens ("++,") would only matter for
 ; generation glue, and on parse the matcher walks tokens left-to-right.
-" $value(NP) ++, $my(PRONOUN) $rel(REL) "
+" $value(NP) ++, $my(PRONOUN|/possessive) $rel(REL) "
 {$my(PRONOUN) /pres $rel(REL) $value(NP)}
 :: curt
 .
