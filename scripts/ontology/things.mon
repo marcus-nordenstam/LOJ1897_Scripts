@@ -66,13 +66,13 @@
             (.decorations
               (.spatials space)
               (.attrs visual-sensor sound-sensor parentless intoxication gambling-addiction))
-            (.population (.cap 4096) (.sentient) (.non-occluder) (.blocks-spots)))
+            (.population (.cap 4096) (.flags sentient non-occluder blocks-spots)))
           ; The player stands IN a space like anyone else: reach, co-presence and a room's
           ; contents all read the space edge, and an actor in no space is within reach of nothing.
           (human-player
             (.decorations
               (.spatials space))
-            (.population (.cap 256) (.player) (.non-occluder) (.blocks-spots))))
+            (.population (.cap 256) (.flags player non-occluder blocks-spots))))
         (dog
           (.. whippet german-shepard))
         (cat
@@ -117,7 +117,7 @@
       (.decorations
         (.spatials bounds)
         (.attrs variant birth-date color condition blemishes))
-      (.population (.cap 8192) (.blocks-spots) (.non-occluder))
+      (.population (.cap 8192) (.flags blocks-spots non-occluder))
       (table
         (.. kitchen-table dining-table))
       (counter
@@ -136,13 +136,13 @@
       (.decorations
         (.spatials bounds)
         (.attrs variant birth-date color condition blemishes))
-      (.population (.cap 1024) (.blocks-spots) (.non-occluder)))
+      (.population (.cap 1024) (.flags blocks-spots non-occluder)))
     (prop
       (.decorations
         (.spatials gripped-by grip space in-stack bounds)
         (.attrs variant birth-date color condition writing title addressee
                addressee-duty destination blemishes scribbles worn-on))
-      (.population (.cap 32768) (.blocks-spots) (.non-occluder))
+      (.population (.cap 32768) (.flags blocks-spots non-occluder))
       (container (+ .flags totable) (.flags totable)
         (.. drinking-glass)
         ; Table-service vessels - the poison-delivery layer's concrete
@@ -178,7 +178,7 @@
         ; the face hide it, and so does a mask alone: then he is faceless to every look.
         (disguise-piece (+ .flags disguise) (.flags disguise)
           (.decorations (.attrs hair facial-hair nose))
-          (.population (.cap 256) (.non-occluder))
+          (.population (.cap 256) (.flags non-occluder))
           (wig (.worn-on head) (.flags covers))
           (false-beard (.worn-on face))
           (false-moustache (.worn-on face))
@@ -494,7 +494,7 @@
       (.decorations
         (.spatials gripped-by space bounds)
         (.attrs variant fluid-amount))
-      (.population (.cap 256) (.blocks-spots) (.non-occluder))
+      (.population (.cap 256) (.flags blocks-spots non-occluder))
       ; The drinks a man can take and come to like, each a particular (funcs/particulars.mc).
       (alcoholic-drink
         (.. beer porter gin whisky claret))
@@ -549,7 +549,7 @@
       (.decorations
         (.spatials gripped-by space bounds)
         (.attrs variant bites))
-      (.population (.cap 8192) (.blocks-spots) (.non-occluder))
+      (.population (.cap 8192) (.flags blocks-spots non-occluder))
       (.. bread cheese-food soup)
       ; The dishes a larder is stocked with, each a particular an eater comes to like (funcs/particulars.mc).
       (.. roast-beef mutton pie fish oyster curry pickles pudding))
@@ -561,7 +561,7 @@
       (.decorations
         (.attrs variant)
         (.spatials bounds))
-      (.population (.cap 16) (.non-occluder))
+      (.population (.cap 16) (.flags non-occluder))
       (furniture-arrangement
         (.. home-office-arrangement bedroom-arrangement)))
     ; Man-made structures
@@ -572,14 +572,14 @@
       (.decorations
         (.attrs variant birth-date era-min address nav-mesh blocks-nav-terrain)
         (.spatials bounds))
-      (.population (.cap 256) (.children-block-spots))
+      (.population (.cap 256) (.flags children-block-spots))
       (path
         (road
           (.decorations
             (.spatials -bounds spline)
             (.attrs -birth-date -era-min -blocks-nav-terrain address-even-side address-start address-step
                    address-ascends-forward))
-          (.population (.cap 128) (.-children-block-spots) (.non-occluder)))
+          (.population (.cap 128) (.flags -children-block-spots non-occluder)))
         (.. trail))
       (sporting-grounds
         (.. racing-grounds cricket-grounds))
@@ -640,7 +640,7 @@
       (.decorations
         (.attrs variant birth-date struct-status)
         (.spatials bounds))
-      (.population (.cap 256) (.children-block-spots))
+      (.population (.cap 256) (.flags children-block-spots))
       (.. wagon train-car ship))
     (part
       (.decorations
@@ -654,37 +654,37 @@
       (drawer (.flags movable-container)
         (.decorations
           (.attrs open-amount drawer-travel)
-          (.attr opening-status (.auto-percept) (.ext-per obs))
-          (.attr lock-status (.auto-percept) (.ext-per obs)))
-        (.population (.cap 1024) (.blocks-spots)))
+          (.attr opening-status (.flags auto-percept) (.ext-per obs))
+          (.attr lock-status (.flags auto-percept) (.ext-per obs)))
+        (.population (.cap 1024) (.flags blocks-spots)))
       ; A leaf of a double-door: it swings about its own hinge-side edge as its double-door opens,
       ; and keeps no state of its own.
       (door-leaf
         (.decorations (.attrs hinge-side swing-angle))
-        (.population (.cap 4096) (.blocks-spots)))
+        (.population (.cap 4096) (.flags blocks-spots)))
       ; The parts of a body: what is worn on, wounded, gripped with. The motors an act occupies are
       ; not parts (concepts.mon `motor`); one that drives a part is named for it.
       (body-part
         (legs)
         (head
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
-          (.population (.cap 4096) (.non-occluder)))
+          (.population (.cap 4096) (.flags non-occluder)))
         (hand
           (right-hand (.side right)
             (.decorations
               (.attrs -variant -birth-date blemishes wounded-at)
               (.spatials grip)
               (.structs right-ring-finger))
-            (.population (.cap 4352) (.non-occluder)))
+            (.population (.cap 4352) (.flags non-occluder)))
           (left-hand (.side left)
             (.decorations
               (.attrs -variant -birth-date blemishes wounded-at)
               (.spatials grip)
               (.structs left-ring-finger))
-            (.population (.cap 4352) (.non-occluder))))
+            (.population (.cap 4352) (.flags non-occluder))))
         (mouth
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
-          (.population (.cap 4096) (.non-occluder)))
+          (.population (.cap 4096) (.flags non-occluder)))
         (face
           (lower-face
             (nose (.describes nose-shape))))
@@ -694,13 +694,13 @@
           (.decorations
             (.attrs -variant -birth-date blemishes wounded-at)
             (.spatials grip))
-          (.population (.cap 8704) (.non-occluder))
+          (.population (.cap 8704) (.flags non-occluder))
           (ring-finger
             (left-ring-finger (.side left))
             (right-ring-finger (.side right))))
         (eye (.describes eye-color)
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
-          (.population (.cap 8704) (.non-occluder))
+          (.population (.cap 8704) (.flags non-occluder))
           (left-eye (.side left))
           (right-eye (.side right)))
         ; Central body. Default wound-site when a method-row's
@@ -710,7 +710,7 @@
         ; that need them.
         (torso
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
-          (.population (.cap 4096) (.non-occluder)))
+          (.population (.cap 4096) (.flags non-occluder)))
         ; Parts apparel is worn on and nothing acts with: the neck a cravat goes round, the feet
         ; boots go on. Trousers go on the legs above.
         (neck)
@@ -719,7 +719,7 @@
       ; rooms and in none of them. A door or a window is the rooms' it opens into.
       (structure-part (.composition shell)
         (.decorations (.attrs blemishes))
-        (.population (.cap 4096) (.blocks-spots) (.children-block-spots))
+        (.population (.cap 4096) (.flags blocks-spots children-block-spots))
         (.. wall)
         ; A sign on a structure's face carries no text of its own: an address-sign shows its
         ; building's `address`, its name with it when the building has one.
@@ -736,33 +736,33 @@
           (movable-barrier
             (.decorations
               (.attrs open-amount hinge-side swing-angle)
-              (.attr opening-status (.auto-percept) (.ext-per obs))
-              (.attr lock-status (.auto-percept) (.ext-per obs))
-              (.attr integrity (.auto-percept) (.ext-per obs)))
+              (.attr opening-status (.flags auto-percept) (.ext-per obs))
+              (.attr lock-status (.flags auto-percept) (.ext-per obs))
+              (.attr integrity (.flags auto-percept) (.ext-per obs)))
             (.population (.cap 4096))
             (door
               (.. front-door double-door))
             (window (.flags nav-last-resort see-through))))))
     (gm
-      (.population (.cap 1) (.imperceptible)))
+      (.population (.cap 1) (.flags imperceptible)))
     (instance
       (.decorations
         (.attrs prototype)
         (.spatials bounds))
-      (.population (.cap 1) (.blocks-spots))))
+      (.population (.cap 1) (.flags blocks-spots))))
   ; Kinds of smells
   (smell (+ .per smell) (.per smell)
     (.decorations
       (.attrs create-action)
       (.spatials space bounds))
-    (.population (.cap 512) (.non-occluder))
+    (.population (.cap 512) (.flags non-occluder))
     (.. cheese-smell fart))
   ; Kinds of sounds
   (sound (+ .per hear) (.per hear)
     (.decorations
       (.attrs create-action speaker preroll)
       (.spatials space bounds))
-    (.population (.cap 512) (.non-occluder))
+    (.population (.cap 512) (.flags non-occluder))
     (.. squeak speech shout song scream laugh crash boom))
   ; Kinds of spaces
   ;
@@ -784,14 +784,14 @@
       (.decorations
         (.attrs variant birth-date address)
         (.spatials bounds))
-      (.population (.cap 1024) (.non-occluder))
+      (.population (.cap 1024) (.flags non-occluder))
       (.. bar-back stage))
     ; An interior space is a room of its enclosure unless its kind says otherwise.
     (interior-space (.composition room)
       (.decorations
         (.attrs variant birth-date address)
         (.spatials bounds))
-      (.population (.cap 4096) (.non-occluder))
+      (.population (.cap 4096) (.flags non-occluder))
       ; One home: the rooms, passages and fixed parts a household holds. Always a building's
       ; part - a house has one, a duplex two, an apartment building one per apartment.
       (unit (.composition unit))
@@ -824,7 +824,7 @@
       (.decorations
         (.attrs variant birth-date address)
         (.spatials bounds))
-      (.population (.cap 4096) (.non-occluder) (.sector-coverage))
+      (.population (.cap 4096) (.flags non-occluder sector-coverage))
       ; A REGION carries the weather: a town, or a stretch of countryside, which is a plain
       ; region. A man's weather is his nearest region up the space chain - in a country inn,
       ; the countryside's. A park's parent is its town and a town's parent is its country:
@@ -833,14 +833,14 @@
       (region
         (.decorations
           (.attrs -variant -birth-date rain snow fog wind sky))
-        (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))
+        (.population (.cap 16) (.flags -sector-coverage no-sector-coverage))
         (town
-          (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))))
+          (.population (.cap 16) (.flags -sector-coverage no-sector-coverage))))
       ; THE LAND the whole terrain is, every town within it: the space a body stands in between
       ; towns and out in the country. The engine makes one when a world is first built, its address
       ; the country the level names; it spans the world, so like a town it keeps no sector coverage.
       (land
-        (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))
+        (.population (.cap 16) (.flags -sector-coverage no-sector-coverage))
         (territory
           (.. crown-dependency)
           (nation
@@ -859,5 +859,5 @@
   ; runtime nav/spawn instantiates these.
   (env-point (+ .per obs) (.per obs)
     (.decorations (.spatials bounds))
-    (.population (.cap 256) (.non-occluder) (.sector-coverage))
+    (.population (.cap 256) (.flags non-occluder sector-coverage))
     (.. waypoint spawnpoint)))
