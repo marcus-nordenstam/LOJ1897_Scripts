@@ -12,17 +12,14 @@
   (construed-act social-act)
   (tar @excl [k human] @object)
   (lint-waive task-no-preparation)
-  (success-cond (unsubstantial (gossip-for ?friend)))
+  (success-cond (empty (gossip-for ?friend)))
   (stable-or
     (try
       (lod presented)
-      (belief ?gossip {@self gossip ?heard}:?gossip
-                  (gossip-worthy-for ?heard ?friend)
-                  (select (score (told-worth [?heard] ?friend)) (policy argmax))
-        (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?heard) ?friend}}))))
+      (bind (head (gossip-for ?friend)) ?heard)
+      (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings ?heard) ?friend}})))
     (try
       (lod unpresented)
-      (belief-list ?gossip-items {@self gossip ?heard}:?gossip
-                   (gossip-worthy-for ?heard ?friend)
-        (effects
-          (maintain-intent {@self intent {@self SAY (msg /utterable /tidings [] ?gossip-items.target) ?friend}}))))))
+      (bind (gossip-for ?friend) ?gossip-items)
+      (effects
+        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings ?gossip-items) ?friend}})))))

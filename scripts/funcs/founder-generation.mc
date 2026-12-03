@@ -48,9 +48,9 @@
 ; charter-head-pos ?art - the head's job for the org kind ?art charters.
 (define-func charter-head-pos (?art)
   (doc-table-match (attr ?art writing) articles_doc_table [/org-kind ?chp-kind])
-  (flip (table-match public_orgs kind ?chp-kind head-pos ?chp-hp)
-        ?chp-hp
-        (flip (table-match cornerstone_businesses kind ?chp-kind head-pos ?chp-cb) ?chp-cb @nothing)))
+  (cond (case (table-match public_orgs kind ?chp-kind head-pos ?chp-hp) ?chp-hp)
+        (case (table-match cornerstone_businesses kind ?chp-kind head-pos ?chp-cb) ?chp-cb)
+        (else @nothing)))
 
 ; take-up-charter - @self heads an org the town already chartered: the premises, articles and
 ; staff book exist and only the head seat is open, so heading it is his name entered as the

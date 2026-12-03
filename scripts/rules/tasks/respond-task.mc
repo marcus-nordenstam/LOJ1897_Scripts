@@ -5,7 +5,9 @@
 ; received, a statement met with what he knew of it and felt about it. Proposed by the respond
 ; driver (drivers/respond-driver.mc); it succeeds when the line is said, or at
 ; once when the line asks for nothing he can say, and with that he is no longer obliged to respond
-; to it (reply-settled, funcs/talk.mc). It is one verbal act with a hail and the answers to one
+; to it (reply-settled, funcs/talk.mc). A reply to the line he intends for something else - a
+; decision already made, a confession (rules/intenders/confess-intender.mc) - is his reply: the
+; task drafts none of its own while it stands, and succeeds when it is said. It is one verbal act with a hail and the answers to one
 ; (exclusive-group verbal-act), so a line said to a man while he hails is answered once his hail is,
 ; whatever hosts the hail.
 ; ----------------------------------------------------------------------------
@@ -23,17 +25,45 @@
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))
     (try
+      (when (poll (answered ?line)))
+      (effects
+        (reply-settled ?speaker ?line)
+        (set-outcome ?respond /succ)))
+    (try
       (role ?speaker {?speaker SAY ?msg @self /past}:?line
         (bind (reply-to ?line ?speaker) ?reply)
-        (when (substantial ?reply))
+        (when (substantial ?reply) (poll (not (reply-intended ?line ?respond))))
         (effects
           (bind (prefaced (as-reply-to ?reply ?line) ?line) ?said)
           (maintain-intent {@self intent {@self SAY ?said ?speaker}}))))
     (try
       (role ?speaker {?speaker SAY ?msg @self /past}:?line
+        (when (poll (not (reply-intended ?line ?respond))))
         (effects
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))))
+
+; (answered ?line) - @self has said a line answering ?line, as the log of the talk it was said in has it: a
+; reply to it that asks nothing back.
+(define-func answered (?line)
+  (bind @false ?answered)
+  (bind (said-in ?line) ?talk)
+  (if (substantial ?talk)
+      (then (for-each ?said (bb-public-read-keys ?talk bbk-line)
+              (if (and (eq ?said.subject @self) (eq (replied-line ?said) ?line) (not (matches ?said.target (qs ?..))))
+                  (then (bind @true ?answered) (break))))))
+  ?answered)
+
+; (reply-intended ?line ?respond) - @self intends an answer to the line ?line that the respond ?respond did
+; not draft.
+(define-func reply-intended (?line ?respond)
+  (bind @false ?intended)
+  (for-each ?intent (every {@self intent {@self SAY ? ?line.subject}})
+    (bind ?intent.target ?said)
+    (if (and (eq (replied-to ?said.target) ?line) (not (matches ?said.target (qs ?..)))
+             (not (has-cause ?intent ?respond)))
+        (then (bind @true ?intended) (break))))
+  ?intended)
 
 ; (reply-settled ?speaker ?line) - @self has responded to ?speaker's line ?line: its record no longer
 ; says a reply is owed.
@@ -81,10 +111,10 @@
 (define-func tidings-reply (?speaker)
   (bind @nothing ?news)
   (if (substantial (any {@self (labels-named-under [k friend-ties]) ?speaker}))
-      (then (bind (news-for ?speaker) ?news)))
+      (then (bind (head (news-for ?speaker)) ?news)))
   (if (substantial ?news)
-      (then (msg /utterable /tidings [] ?news))
-      (else (formulaic [] response receipt))))
+      (then (msg /utterable /tidings ?news))
+      (else (formulaic response receipt))))
 
 ; (smalltalk-reply ?talk) - what @self answers a remark with in ?talk: his own remark, building on
 ; it, or having none, agreement.
@@ -92,17 +122,14 @@
   (bind (smalltalk-line ?talk) ?remark)
   (if (substantial ?remark)
       (then ?remark)
-      (else (formulaic [] response agree))))
+      (else (formulaic response agree))))
 
 ; (flirt-reply ?partner) - what @self answers a flirt of ?partner's with, his motives choosing: a flirt
 ; back to one he fancies, a rebuff - heard as the slight it is - to one he dislikes, else flattered.
 (define-func flirt-reply (?partner)
-  (if (substantial (any {@self fancy|desire|crave ?partner}))
-      (then (formulaic [] return-compliment))
-      (else
-        (if (substantial (any {@self dislike|detest ?partner}))
-            (then (formulaic [] manners-refusal))
-            (else (formulaic [] response flattered))))))
+  (cond (case (substantial (any {@self fancy|desire|crave ?partner})) (formulaic return-compliment))
+        (case (substantial (any {@self dislike|detest ?partner})) (formulaic manners-refusal))
+        (else (formulaic response flattered))))
 
 ; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: one line for every question
 ; it asks (answer-all), else its one question's answer (answer-one).
@@ -119,16 +146,16 @@
   (bind (concat) ?facts)
   (bind @nothing ?first)
   (for-each ?question ?questions
-    (bind (qs /utterable [] ?question) ?single)
+    (bind (qs /utterable ?question) ?single)
     (bind (answer-one ?single ?partner) ?answer)
     (if (unsubstantial ?first) (then (bind ?answer ?first)))
-    (if (and (matches ?answer (msg ?..)) (not (matches ?answer (msg ? @unknown))))
+    (if (and (matches ?answer (msg ?..)) (not (matches ?answer (msg @unknown))))
         (then (bind (concat ?facts (if (whole-facts ?answer)
                                        (then (msg-sentences ?answer))
                                        (else (said-clauses ?answer ?single ?partner))))
                     ?facts))))
   (if (> (count ?facts) 0)
-      (then (msg /utterable /reply [] ?facts))
+      (then (msg /utterable /reply ?facts))
       (else ?first)))
 
 ; (answer-one ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in
@@ -139,11 +166,11 @@
   (bind (eval-msg /output_unknown_on_fail ?qs ?partner) ?answer)
   (bind (asked-in (msg-content ?qs ?partner)) ?searched)
   (cond
-    (case (and (matches ?qs (qs ? (news-for ?..))) (unsubstantial ?answer))
-      (formulaic [] response no-news))
+    (case (and (matches ?qs (qs (news-for ?..))) (unsubstantial ?answer))
+      (formulaic response no-news))
     (case (and (is-clause ?searched) (matches ?searched.label job) (is-object ?answer))
-      (answer-as-sure (msg /utterable /reply [] {?searched.subject job ?answer}) ?qs ?partner))
+      (answer-as-sure (msg /utterable /reply {?searched.subject job ?answer}) ?qs ?partner))
     (case (matches ?answer (msg ?..))
       (answer-as-sure ?answer ?qs ?partner))
     (case (matches ?answer (formulaic ?..)) ?answer)
-    (else (answer-as-sure (msg /utterable /reply [] ?answer) ?qs ?partner))))
+    (else (answer-as-sure (msg /utterable /reply ?answer) ?qs ?partner))))

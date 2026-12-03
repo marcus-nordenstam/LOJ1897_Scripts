@@ -15,7 +15,7 @@
                      (unsubstantial (any {@self cross ? /caused_by ?enter-building}))))
   (preemptive-or
     (try (role ?door (spatial ?place exits)
-                     (not (has-facet ?door nav_last_resort))
+                     (not (has-facet ?door nav-last-resort))
                      (in-near-room ?door)
                      -{@self cross ?door /fail /caused_by ?enter-building}
                      (select (score (near @self ?door)) (policy argmax unknown-last))

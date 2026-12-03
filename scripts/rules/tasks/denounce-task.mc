@@ -17,12 +17,12 @@
       (try
         (belief {@self send-mail ? ? /succ /caused_by ?denounce}
           (effects
-            (bb-clear ?denounce alias)
+            (bb-clear ?denounce bbk-alias)
             (set-outcome ?denounce /succ))))
       (try
         (when (not (alive ?innocent)))
         (effects
-          (bb-clear ?denounce alias)
+          (bb-clear ?denounce bbk-alias)
           (set-outcome ?denounce /fail)))
       (try
         (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr)
@@ -36,22 +36,22 @@
       (try
         (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr)
                                      (unsubstantial (attr ?ltr writing))
-          (when (not (bb-any ?denounce alias)))
+          (when (not (bb-any ?denounce bbk-alias)))
           (effects
             (maintain-proposal {@self INVENT-ALIAS [k middle]}:?INVENT-ALIAS
-              [/postlude (bb-write ?denounce alias (bb-read ?INVENT-ALIAS alias))]))))
+              [/postlude (bb-write ?denounce bbk-alias (bb-read ?INVENT-ALIAS bbk-alias))]))))
       (try
         (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr)
                                      (unsubstantial (attr ?ltr writing))
           (role ?station [k police-station] {?station address ?station-address}
             (select (policy first-match))
-            (when (bb-any ?denounce alias))
+            (when (bb-any ?denounce bbk-alias))
             (effects
               (maintain-proposal
                 {@self write-doc ?ltr
                        (set-msg-rider
                          (set-msg-rider (nl-written-msg "?innocent killed ?victim")
                                         address ?station-address)
-                         author (bb-read ?denounce alias))})))))
+                         author (bb-read ?denounce bbk-alias))})))))
       (try
         (effects (maintain-proposal {@self CREATE-ENTITY [k forged-letter]}))))))

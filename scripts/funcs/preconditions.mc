@@ -69,7 +69,7 @@
 ; He holds no part in a talk. A man in a talk leaves it by saying his goodbye to it (tasks/say-goodbye-task.mc).
 (precondition out-of-talk ()
   (condition (poll (unsubstantial (what-talk @self))))
-  (achieve (maintain-proposal {@self say-goodbye (what-talk @self) (formulaic [] leave-taking bye)})))
+  (achieve (maintain-proposal {@self say-goodbye (what-talk @self) (formulaic leave-taking bye)})))
 
 ; (focus-room ?talk) - the room whom @self talks to in ?talk stands in, or @nothing.
 (define-func focus-room (?talk)
@@ -91,13 +91,11 @@
 ; while it is still out there.
 (define-func find-building-found (?sought)
   (bind @nothing ?found)
-  (if (is-kind ?sought)
-    (then
-      (if (any {?sought address}): ?kind-address
-        (then (bind ?kind-address.subject ?found))))
-    (else
-      (if (any {?sought address}): ?address
-        (then (bind (seen-premises-at (address-premises ?address.target)) ?found)))))
+  (cond (case (is-kind ?sought)
+          (if (any {?sought address}): ?kind-address
+            (then (bind ?kind-address.subject ?found))))
+        (case (any {?sought address}): ?address
+          (bind (seen-premises-at (address-premises ?address.target)) ?found)))
   ?found)
 
 ; He knows ?thing - in ?place when one is given. An object must be seen there: one known only by

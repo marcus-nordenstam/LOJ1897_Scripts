@@ -27,8 +27,8 @@
           (cond
             (case (or (not (in-talk @self ?talk)) (unsubstantial ?away)))
             (case (in-exclusive-group ?away pursuit)
-              (maintain-proposal {@self say-goodbye ?talk (formulaic [] leave-taking excuse (under-way ?away))}))
-            (else (maintain-proposal {@self say-goodbye ?talk (formulaic [] leave-taking bye)})))))
+              (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking excuse (under-way ?away))}))
+            (else (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking bye)})))))
       (stage
         (effects (done-closing-transition ?take-talk-spot)))))
   (and

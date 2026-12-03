@@ -27,7 +27,7 @@
                (.feature head-hair hair-color hair-style)
           (.decorations
             (.states physical-mobility alertness satiety ease stimulation company obligation frequent facing
-                    withhold avoid meet threaten
+                    withhold avoid meet terms
                     value justify role
                     adore like dislike detest revere admire disdain despise favourite fondness aversion
                     rely trust distrust mistrust cherish begrudge hate fancy desire crave wary dread
@@ -47,7 +47,7 @@
                     coercion-act commitment-act daughter degrade-act economic-situation emotion expose-act father fiancee
                     hair-fixation eye-fixation friend half-sibling harm-act health-situation help-act
                     hiding-spot home honour-act
-                    husband job level love lover master misfortune-act mother nationality owns-building
+                    husband job level love lover master misfortune-act mother nationality neighbour owns-building
                     parent pressure provision-act provisions-shop repudiation-act repute rivalrous-act sibling
                     sister slight-act social-trajectory son spouse suffer-loss-act threaten-act wife wrong-act age-band age-span prototype
                     stepparent stepmother stepfather stepchild step-sibling)
@@ -66,13 +66,13 @@
             (.decorations
               (.spatials space)
               (.attrs visual-sensor sound-sensor parentless intoxication gambling-addiction))
-            (.population (.cap 4096) (.sentient) (.non-occluder) (.blocks-spots)))
+            (.population (.cap 4096) (.flags sentient non-occluder blocks-spots)))
           ; The player stands IN a space like anyone else: reach, co-presence and a room's
           ; contents all read the space edge, and an actor in no space is within reach of nothing.
           (human-player
             (.decorations
               (.spatials space))
-            (.population (.cap 256) (.player) (.non-occluder) (.blocks-spots))))
+            (.population (.cap 256) (.flags player non-occluder blocks-spots))))
         (dog
           (.. whippet german-shepard))
         (cat
@@ -117,7 +117,7 @@
       (.decorations
         (.spatials bounds)
         (.attrs variant birth-date color condition blemishes))
-      (.population (.cap 8192) (.blocks-spots) (.non-occluder))
+      (.population (.cap 8192) (.flags blocks-spots non-occluder))
       (table
         (.. kitchen-table dining-table))
       (counter
@@ -136,14 +136,14 @@
       (.decorations
         (.spatials bounds)
         (.attrs variant birth-date color condition blemishes))
-      (.population (.cap 1024) (.blocks-spots) (.non-occluder)))
+      (.population (.cap 1024) (.flags blocks-spots non-occluder)))
     (prop
       (.decorations
         (.spatials gripped-by grip space in-stack bounds)
         (.attrs variant birth-date color condition writing title addressee
                addressee-duty destination blemishes scribbles worn-on))
-      (.population (.cap 32768) (.blocks-spots) (.non-occluder))
-      (container (+ .facets totable) (.facets totable)
+      (.population (.cap 32768) (.flags blocks-spots non-occluder))
+      (container (+ .flags totable) (.flags totable)
         (.. drinking-glass)
         ; Table-service vessels - the poison-delivery layer's concrete
         ; props. The victim's drink (a wine / tea fluid) sits in one of
@@ -153,12 +153,12 @@
         (.. cup decanter)
         (jewelry-box (.price 25)))
       ; Currency - the unit a coin pile counts: cash is a pile whose content-kind is coin.
-      (coin (.price 1) (.facets totable))
+      (coin (.price 1) (.flags totable))
       ; Worn things. A garment binds to a wearable socket of the body (tops, bottoms,
       ; coats, cloaks, belts, neckwear, chestwear, gloves); an accessory is worn or
       ; carried without binding to the body (hats, eyewear, footwear, jewelry). The
       ; garment tools list a thing as wearable when its kind sits under either.
-      (accessory (+ .facets totable) (.facets totable)
+      (accessory (+ .flags totable) (.flags totable)
         (.. cufflink umbrella backpack)
         (ring (.worn-on ring-finger)
           (.. engagement-ring wedding-band))
@@ -172,19 +172,19 @@
         (footwear (.worn-on feet)
           (.. boots shoes))
         ; Worn over the head it hides the hair: a man in a hood is known, his hair is not seen.
-        (hood (.worn-on head) (.facets covers))
+        (hood (.worn-on head) (.flags covers))
         ; Worn to hide who the wearer is, showing what it carries in place of his own - a wig its hair,
         ; a false beard its facial hair - or, a mask, nothing of the lower face beneath it. Two worn on
         ; the face hide it, and so does a mask alone: then he is faceless to every look.
-        (disguise-piece (+ .facets disguise) (.facets disguise)
+        (disguise-piece (+ .flags disguise) (.flags disguise)
           (.decorations (.attrs hair facial-hair nose))
-          (.population (.cap 256) (.non-occluder))
-          (wig (.worn-on head) (.facets covers))
+          (.population (.cap 256) (.flags non-occluder))
+          (wig (.worn-on head) (.flags covers))
           (false-beard (.worn-on face))
           (false-moustache (.worn-on face))
           (putty-nose (.worn-on face))
-          (face-mask (.worn-on lower-face) (.facets covers hides-face))))
-      (garment (+ .facets totable) (.facets totable) (.worn-on torso)
+          (face-mask (.worn-on lower-face) (.flags covers hides-face))))
+      (garment (+ .flags totable) (.flags totable) (.worn-on torso)
         ; Grouped by the body part a garment is worn on: the torso unless a group says otherwise.
         (.. police-uniform)
         (dress
@@ -212,7 +212,7 @@
       ; that CAN be used to harm (a bust, a candlestick, a knife) live
       ; under their natural parent kinds and pick up the relevant
       ; (facets bludgeon / pierce / ...) instead.
-      (weapon (+ .facets totable) (.facets totable)
+      (weapon (+ .flags totable) (.flags totable)
         (dagger (.facets pierce))
         (stiletto (.facets pierce))
         (sword (.facets slash pierce))
@@ -236,22 +236,22 @@
           (dynamite-stick (.facets conspicuous))))
       ; Kitchen / table-service blades. Knife is the canonical sub-kind;
       ; cleaver is the heavy-bladed chopping variant.
-      (cutlery (+ .facets totable) (.facets totable)
+      (cutlery (+ .flags totable) (.flags totable)
         (knife (.facets pierce slash) (.price 2))
         (cleaver (.facets slash chop bludgeon) (.price 3)))
       ; Decorative sculpture (the canonical Victorian crime-novel
       ; improvised bludgeon).
-      (sculpture (+ .facets totable) (.facets totable)
+      (sculpture (+ .flags totable) (.flags totable)
         (bust (.facets bludgeon)))
       ; Cordage. Natural taxonomic parent for rope-like materials. The
       ; strangle facet covers garrotte / hang use.
-      (cordage (+ .facets totable) (.facets totable)
+      (cordage (+ .flags totable) (.flags totable)
         (rope (.facets strangle) (.price 1))
         (twine (.facets strangle))
         (garrotte-wire (.facets strangle)))
       ; Household textiles. Bedding / linen. The smother facet covers
       ; smother / suffocate use.
-      (textile (+ .facets totable) (.facets totable)
+      (textile (+ .flags totable) (.flags totable)
         (pillow (.facets smother))
         (bedsheet (.facets smother strangle))
         (towel (.facets smother))
@@ -260,18 +260,18 @@
       ; (the brass-base variety); an oil-lamp carries fuel as well as
       ; being an ignition source.
       (lighting
-        (candle (.facets ignite totable))
-        (candlestick (.facets bludgeon ignite totable) (.price 12))
-        (oil-lamp (.facets ignite burn_fuel totable) (.price 4))
-        (lantern (.facets ignite totable))
+        (candle (.flags totable) (.facets ignite))
+        (candlestick (.flags totable) (.facets bludgeon ignite) (.price 12))
+        (oil-lamp (.flags totable) (.facets ignite burn-fuel) (.price 4))
+        (lantern (.flags totable) (.facets ignite))
         (gas-lamp (.facets ignite))
         (chandelier (.facets ignite)))
       ; Fire-starting implements that aren't themselves a light fixture.
-      (fire-starter (+ .facets totable) (.facets totable)
+      (fire-starter (+ .flags totable) (.flags totable)
         (matches (.facets ignite))
         (tinderbox (.facets ignite)))
       ; Tools - purpose-built craft / labour implements.
-      (tools (+ .facets totable) (.facets totable)
+      (tools (+ .flags totable) (.flags totable)
         (hammer (.facets bludgeon) (.price 2))
         (awl (.facets pierce))
         (.. chisel)
@@ -282,65 +282,60 @@
       ; Surgical instruments - a hospital / surgeon's sharps. They pierce
       ; and slash like any blade, so they satisfy the same perpetration
       ; facet gates (a surgeon killing with a scalpel is the in-period case).
-      (surgical-instrument (+ .facets totable) (.facets totable)
+      (surgical-instrument (+ .flags totable) (.flags totable)
         (scalpel (.facets pierce slash))
         (lancet (.facets pierce))
         (bone-saw (.facets slash chop)))
       ; Physician's carry-bag, holds substance bottles.
-      (medical-bag (.facets totable))
+      (medical-bag (.flags totable))
       ; Stoppered glass containers - the generic carriable vessel. There
       ; is NO `poison_bottle` kind: a bottle is just a bottle, and the
-      ; POISON it holds is a concrete `poison` fluid (things.mon `fluid`)
-      ; with its own fill level. The apothecary / hospital dispensary
-      ; stocks a `toxin` fluid (the perpetration row gates on
-      ; (control_any toxin)); purchasing it rides mint_purchase_trail
-      ; (receipt + sales-record + shopkeeper memory) - the Victorian
-      ; poison register.
-      (bottle (.facets totable))
+      ; poison it holds is a `toxin` fluid with its own fill level.
+      (bottle (.flags totable))
       ; Clocks and timepieces. Inert household time-keeping props; a stopped
       ; mantel / grandfather clock is the classic time-of-death clue.
       (timepiece
         (.. wall-clock)
-        (mantel-clock (.price 12) (.facets totable))
+        (mantel-clock (.price 12) (.flags totable))
         (.. grandfather-clock))
       ; Decorative ornaments - inert scene dressing the detective searches.
-      (ornament (+ .facets totable) (.facets totable)
+      (ornament (+ .flags totable) (.flags totable)
         (figurine (.price 8))
         (.. painting mirror taxidermy photograph vase))
       ; Floor coverings - rugs / carpets (the body-under-the-rug clue).
-      (floor-covering (+ .facets totable) (.facets totable)
+      (floor-covering (+ .flags totable) (.flags totable)
         (rug
           (.. rag-rug persian-rug)))
       ; Scientific / observation instruments - a gentleman's study pieces.
-      (scientific-instrument (+ .facets totable) (.facets totable)
+      (scientific-instrument (+ .flags totable) (.flags totable)
         (.. globe telescope))
       ; Household / kitchen utility goods. Inert (no weapon facet) so they
       ; furnish rooms without flooding the improvised-weapon pool; the
       ; cutting goods that ARE weapons live under `cutlery`.
       (houseware
         (.. stove coal-scuttle wash-basin washtub)
-        (chamber-pot (.facets totable))
-        (broom (.facets totable))
-        (cooking-pot (.facets totable))
-        (pitcher (.facets totable))
-        (sewing-kit (.facets totable))
-        (flatiron (.facets totable))
-        (tin-cup (.facets totable))
-        (tin-plate (.facets totable))
-        (teacup (.facets totable))
-        (inkstand (.facets totable)))
+        (chamber-pot (.flags totable))
+        (broom (.flags totable))
+        (cooking-pot (.flags totable))
+        (pitcher (.flags totable))
+        (sewing-kit (.flags totable))
+        (flatiron (.flags totable))
+        (tin-cup (.flags totable))
+        (tin-plate (.flags totable))
+        (teacup (.flags totable))
+        (inkstand (.flags totable)))
       ; Tea / dinner services - class-signalling tableware (a silver service
       ; marks an upper-class home).
-      (tableware (+ .facets totable) (.facets totable)
+      (tableware (+ .flags totable) (.flags totable)
         (tea-set (.price 10))
         (silver-tea-service (.price 30))
         (china-service (.price 20)))
       ; Parlour games. (`game` proper is a concepts.mon activity object; these
       ; are the physical play sets.)
-      (parlour-game (+ .facets totable) (.facets totable)
+      (parlour-game (+ .flags totable) (.flags totable)
         (.. chess-set playing-cards))
       (collection
-        (stack (+ .facets totable) (.facets totable)
+        (stack (+ .flags totable) (.flags totable)
           (.decorations
             (.spatials -grip -in-stack items)
             (.attrs -color -condition -writing -title -addressee -addressee-duty
@@ -377,7 +372,7 @@
             (.attrs -color -condition -writing -title -addressee -addressee-duty
                    -destination -blemishes -scribbles content-kind count dish))
           (.population (.cap 16384))))
-      (sporting-gear (+ .facets totable) (.facets totable)
+      (sporting-gear (+ .flags totable) (.flags totable)
         (ball
           (.. football))
         (cricket-bat (.facets bludgeon)))
@@ -385,7 +380,7 @@
       ; inherit the prop archetype (writing + obb + in-stack attrs), so
       ; create-entity can create them; the org / property documents the
       ; historical sim builds depend on that.
-      (document (+ .facets totable) (.facets totable)
+      (document (+ .flags totable) (.flags totable)
         (.decorations (.states declares-org author write-date))
         (.. diploma)
         ; A letter is said by its envelope: "your letter to me of the 14th".
@@ -408,11 +403,7 @@
           ; A letter signed with an alias: its message's /handwriting rider
           ; is still the writer's own hand.
           (.. forged-letter)
-          ; Multi-generational revenge channel: a dying ancestor
-          ; writes one embedding {@self enemy ?perp_line} beliefs.
-          ; Descendants reading it internalize the grievance
-          ; (boundary liveness gate prevents fresh-internalization
-          ; of dead ancestors otherwise).
+          ; A dying ancestor's grievance, written for his descendants to read.
           (.. family-history-letter)
           ; Affair correspondence (see Docs/hsim/hsim_social.md).
           ; A love-letter's writing carries the affair fact itself
@@ -503,31 +494,17 @@
       (.decorations
         (.spatials gripped-by space bounds)
         (.attrs variant fluid-amount))
-      (.population (.cap 256) (.blocks-spots) (.non-occluder))
+      (.population (.cap 256) (.flags blocks-spots non-occluder))
       ; The drinks a man can take and come to like, each a particular (funcs/particulars.mc).
       (alcoholic-drink
         (.. beer porter gin whisky claret))
       (.. coffee lemonade)
-      ; Drink fluids - what sits in a table-service vessel. A poisoning
-      ; TAINTS the victim's drink: the chosen drink fluid's `taint` attr
-      ; (attrs.mon) names the concentrated poison kind it was laced with
-      ; (the forensic ground truth a chemical analysis reveals - distinct
-      ; from the perpetrator's `add_substance` act-record belief). The
-      ; occasion picks the drink: supper / luncheon -> wine, tea ->
-      ; tea, breakfast -> water.
+      ; Drink fluids - what sits in a table-service vessel.
       (.. wine tea-drink water)
-      ; Concentrated poison substances - the contents of a poison bottle,
-      ; the trade good behind the perpetration row's (control_any toxin)
-      ; gate. Each is a real Victorian-era poison;
-      ; the `fluid-amount` (things.mon (fluid)) is the bottle's fill level, depleted
-      ; one dose at a time by chronic poisoning - an emptied bottle is
-      ; spent evidence at the killer's home. A dose laces the victim's
-      ; drink (sets that drink fluid's `taint` to this kind). Modelled
-      ; under `fluid` as the deliverable concentrated substance; the
-      ; vermin killers below were physically powders (white arsenic) or
-      ; crystals (oxalic acid) dissolved into food / drink - the dose
-      ; mechanics are identical. Availability per venue lives in
-      ; weapon_seed.cc, not the ontology.
+      ; Concentrated poison substances - the contents of a poison bottle, each a
+      ; real Victorian-era poison; its `fluid-amount` is the bottle's fill level.
+      ; The vermin killers below were physically powders (white arsenic) or
+      ; crystals (oxalic acid) dissolved into food / drink.
       (toxin (.price 8)
         ; Medicinal extracts / draughts - apothecary & hospital
         ; dispensary (purchase / authorized). The line between medicine
@@ -557,22 +534,22 @@
         (white-arsenic (.facets conspicuous))
         (strychnine (.facets conspicuous))
         (oxalic-acid (.facets conspicuous)))
-      ; Combustible accelerants. The (facets burn_fuel) flag is what
+      ; Combustible accelerants. The (facets burn-fuel) flag is what
       ; perpetration's immolate / arson methods key on, not the
       ; parent kind.
-      (whiskey (.facets burn_fuel))
-      (lamp-oil (.facets burn_fuel))
-      (kerosene (.facets burn_fuel))
-      (turpentine (.facets burn_fuel)))
+      (whiskey (.facets burn-fuel))
+      (lamp-oil (.facets burn-fuel))
+      (kerosene (.facets burn-fuel))
+      (turpentine (.facets burn-fuel)))
     ; Food taxonomy for trap-set / trap-fire arcs. Parallel to fluid;
     ; poisoning a food vessel uses the same `add_substance` task as
     ; fluids. Sub-kinds are starter content; extend as authored arcs
     ; demand more variants.
-    (food (+ .facets totable) (.facets totable)
+    (food (+ .flags totable) (.flags totable)
       (.decorations
         (.spatials gripped-by space bounds)
         (.attrs variant bites))
-      (.population (.cap 8192) (.blocks-spots) (.non-occluder))
+      (.population (.cap 8192) (.flags blocks-spots non-occluder))
       (.. bread cheese-food soup)
       ; The dishes a larder is stocked with, each a particular an eater comes to like (funcs/particulars.mc).
       (.. roast-beef mutton pie fish oyster curry pickles pudding))
@@ -584,7 +561,7 @@
       (.decorations
         (.attrs variant)
         (.spatials bounds))
-      (.population (.cap 16) (.non-occluder))
+      (.population (.cap 16) (.flags non-occluder))
       (furniture-arrangement
         (.. home-office-arrangement bedroom-arrangement)))
     ; Man-made structures
@@ -595,14 +572,14 @@
       (.decorations
         (.attrs variant birth-date era-min address nav-mesh blocks-nav-terrain)
         (.spatials bounds))
-      (.population (.cap 256) (.children-block-spots))
+      (.population (.cap 256) (.flags children-block-spots))
       (path
         (road
           (.decorations
             (.spatials -bounds spline)
             (.attrs -birth-date -era-min -blocks-nav-terrain address-even-side address-start address-step
                    address-ascends-forward))
-          (.population (.cap 128) (.-children-block-spots) (.non-occluder)))
+          (.population (.cap 128) (.flags -children-block-spots non-occluder)))
         (.. trail))
       (sporting-grounds
         (.. racing-grounds cricket-grounds))
@@ -616,7 +593,7 @@
             (.. manor townhouse rowhouse farmhouse chapel))
           (commercial-building
             (.. office)
-            ; (facets public_space) flag on open-to-public
+            ; (facets public-space) flag on open-to-public
             ; leaves: any actor is welcome_at without a personal
             ; invitation. Authored per-leaf so private
             ; commercial spaces (office / factory / warehouse /
@@ -624,30 +601,30 @@
             ; shop) do NOT inherit. bank carries the flag for
             ; the lobby; a future refinement can split bank into
             ; bank_lobby / bank_vault.
-            (bank-building (.facets public_space))
-            (newspaper-building (.facets public_space))
-            (shop (.facets public_space))
-            (barbershop-building (.facets public_space))
-            (restaurant-building (.facets public_space) (.markup 3))
-            (pub-building (.facets public_space) (.markup 2))
+            (bank-building (.facets public-space))
+            (newspaper-building (.facets public-space))
+            (shop (.facets public-space))
+            (barbershop-building (.facets public-space))
+            (restaurant-building (.facets public-space) (.markup 3))
+            (pub-building (.facets public-space) (.markup 2))
             (factory-building
               (.. warehouse))
             (.. hotel-building school)
-            (hospital-building (.facets public_space))
+            (hospital-building (.facets public-space))
             (.. police-station)
-            (church-building (.facets public_space))
-            (theatre-building (.facets public_space))
+            (church-building (.facets public-space))
+            (theatre-building (.facets public-space))
             ; Public civic / cultural venues - founded + minimally
             ; staffed at sim start by the govt-bootstrap pass
             ; (public_orgs.hsc), and the venues the interest activity
             ; aspect sends enthusiasts to (activity plan L5). All
-            ; open-to-public, so they carry the public_space facet.
-            (library-building (.facets public_space))
-            (museum-building (.facets public_space))
-            (meeting-hall-building (.facets public_space))
-            (sports-ground-building (.facets public_space))
+            ; open-to-public, so they carry the public-space facet.
+            (library-building (.facets public-space))
+            (museum-building (.facets public-space))
+            (meeting-hall-building (.facets public-space))
+            (sports-ground-building (.facets public-space))
             ; Private members' club premises (activity plan L8). NOT
-            ; public_space - a club is members-only, so a non-member is
+            ; public-space - a club is members-only, so a non-member is
             ; not welcome_at without invitation. The club aspect convenes
             ; the member-register here (clubhouse co-presence). Split by
             ; club type: athletic (sporting) vs social (gentlemen's).
@@ -659,11 +636,11 @@
     ; A vehicle is an enclosure that moves: its composition is a building's - a wagon's one
     ; room, a train-car's compartments and corridor, a ship's cabins, saloon and holds. A
     ; movable container: its spaces and everything loose in them ride it.
-    (vehicle (.composition enclosure) (+ .facets movable_container) (.facets movable_container)
+    (vehicle (.composition enclosure) (+ .flags movable-container) (.flags movable-container)
       (.decorations
         (.attrs variant birth-date struct-status)
         (.spatials bounds))
-      (.population (.cap 256) (.children-block-spots))
+      (.population (.cap 256) (.flags children-block-spots))
       (.. wagon train-car ship))
     (part
       (.decorations
@@ -674,40 +651,40 @@
       ; container - its compartment space parts (an open one for what it holds, a hidden one
       ; where it has one) and everything loose in them ride it. Never a prop: nothing grips
       ; or carries a drawer, and nothing presents it on its own.
-      (drawer (.facets movable_container)
+      (drawer (.flags movable-container)
         (.decorations
           (.attrs open-amount drawer-travel)
-          (.attr opening-status (.auto-percept) (.ext-per obs))
-          (.attr lock-status (.auto-percept) (.ext-per obs)))
-        (.population (.cap 1024) (.blocks-spots)))
+          (.attr opening-status (.flags auto-percept) (.ext-per obs))
+          (.attr lock-status (.flags auto-percept) (.ext-per obs)))
+        (.population (.cap 1024) (.flags blocks-spots)))
       ; A leaf of a double-door: it swings about its own hinge-side edge as its double-door opens,
       ; and keeps no state of its own.
       (door-leaf
         (.decorations (.attrs hinge-side swing-angle))
-        (.population (.cap 4096) (.blocks-spots)))
+        (.population (.cap 4096) (.flags blocks-spots)))
       ; The parts of a body: what is worn on, wounded, gripped with. The motors an act occupies are
       ; not parts (concepts.mon `motor`); one that drives a part is named for it.
       (body-part
         (legs)
         (head
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
-          (.population (.cap 4096) (.non-occluder)))
+          (.population (.cap 4096) (.flags non-occluder)))
         (hand
           (right-hand (.side right)
             (.decorations
               (.attrs -variant -birth-date blemishes wounded-at)
               (.spatials grip)
               (.structs right-ring-finger))
-            (.population (.cap 4352) (.non-occluder)))
+            (.population (.cap 4352) (.flags non-occluder)))
           (left-hand (.side left)
             (.decorations
               (.attrs -variant -birth-date blemishes wounded-at)
               (.spatials grip)
               (.structs left-ring-finger))
-            (.population (.cap 4352) (.non-occluder))))
+            (.population (.cap 4352) (.flags non-occluder))))
         (mouth
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
-          (.population (.cap 4096) (.non-occluder)))
+          (.population (.cap 4096) (.flags non-occluder)))
         (face
           (lower-face
             (nose (.describes nose-shape))))
@@ -717,13 +694,13 @@
           (.decorations
             (.attrs -variant -birth-date blemishes wounded-at)
             (.spatials grip))
-          (.population (.cap 8704) (.non-occluder))
+          (.population (.cap 8704) (.flags non-occluder))
           (ring-finger
             (left-ring-finger (.side left))
             (right-ring-finger (.side right))))
         (eye (.describes eye-color)
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
-          (.population (.cap 8704) (.non-occluder))
+          (.population (.cap 8704) (.flags non-occluder))
           (left-eye (.side left))
           (right-eye (.side right)))
         ; Central body. Default wound-site when a method-row's
@@ -733,7 +710,7 @@
         ; that need them.
         (torso
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
-          (.population (.cap 4096) (.non-occluder)))
+          (.population (.cap 4096) (.flags non-occluder)))
         ; Parts apparel is worn on and nothing acts with: the neck a cravat goes round, the feet
         ; boots go on. Trousers go on the legs above.
         (neck)
@@ -742,50 +719,50 @@
       ; rooms and in none of them. A door or a window is the rooms' it opens into.
       (structure-part (.composition shell)
         (.decorations (.attrs blemishes))
-        (.population (.cap 4096) (.blocks-spots) (.children-block-spots))
+        (.population (.cap 4096) (.flags blocks-spots children-block-spots))
         (.. wall)
         ; A sign on a structure's face carries no text of its own: an address-sign shows its
         ; building's `address`, its name with it when the building has one.
-        (exterior-sign (+ .facets exterior) (.facets exterior)
+        (exterior-sign (+ .flags exterior) (.flags exterior)
           (.. address-sign))
         ; A passage is a way through a wall and never a space: nothing is filed in one and nobody
         ; stands in one. Every way into a building or between its rooms is one, so a body enters by
         ; crossing it. An opening has nothing in it and never bars the way (an open front, a
         ; breach); a movable barrier - a door or a window - gates its own way: shut and intact it
         ; bars it.
-        (passage (.composition passage) (+ .nav_passage)
+        (passage (.composition passage) (+ .flags nav-passage)
           (opening
             (.population (.cap 1024)))
           (movable-barrier
             (.decorations
               (.attrs open-amount hinge-side swing-angle)
-              (.attr opening-status (.auto-percept) (.ext-per obs))
-              (.attr lock-status (.auto-percept) (.ext-per obs))
-              (.attr integrity (.auto-percept) (.ext-per obs)))
+              (.attr opening-status (.flags auto-percept) (.ext-per obs))
+              (.attr lock-status (.flags auto-percept) (.ext-per obs))
+              (.attr integrity (.flags auto-percept) (.ext-per obs)))
             (.population (.cap 4096))
             (door
               (.. front-door double-door))
-            (window (.facets nav_last_resort see_through))))))
+            (window (.flags nav-last-resort see-through))))))
     (gm
-      (.population (.cap 1) (.imperceptible)))
+      (.population (.cap 1) (.flags imperceptible)))
     (instance
       (.decorations
         (.attrs prototype)
         (.spatials bounds))
-      (.population (.cap 1) (.blocks-spots))))
+      (.population (.cap 1) (.flags blocks-spots))))
   ; Kinds of smells
   (smell (+ .per smell) (.per smell)
     (.decorations
       (.attrs create-action)
       (.spatials space bounds))
-    (.population (.cap 512) (.non-occluder))
+    (.population (.cap 512) (.flags non-occluder))
     (.. cheese-smell fart))
   ; Kinds of sounds
   (sound (+ .per hear) (.per hear)
     (.decorations
       (.attrs create-action speaker preroll)
       (.spatials space bounds))
-    (.population (.cap 512) (.non-occluder))
+    (.population (.cap 512) (.flags non-occluder))
     (.. squeak speech shout song scream laugh crash boom))
   ; Kinds of spaces
   ;
@@ -807,14 +784,14 @@
       (.decorations
         (.attrs variant birth-date address)
         (.spatials bounds))
-      (.population (.cap 1024) (.non-occluder))
+      (.population (.cap 1024) (.flags non-occluder))
       (.. bar-back stage))
     ; An interior space is a room of its enclosure unless its kind says otherwise.
     (interior-space (.composition room)
       (.decorations
         (.attrs variant birth-date address)
         (.spatials bounds))
-      (.population (.cap 4096) (.non-occluder))
+      (.population (.cap 4096) (.flags non-occluder))
       ; One home: the rooms, passages and fixed parts a household holds. Always a building's
       ; part - a house has one, a duplex two, an apartment building one per apartment.
       (unit (.composition unit))
@@ -841,13 +818,13 @@
       ; jewelry-box-lining).
       ; A closed sub-space of a room, a fixture or a prop: never stood in, never a floor.
       (compartment (.composition compartment)
-        (hiding-spot-compartment (+ .facets concealed) (.facets concealed)
+        (hiding-spot-compartment (+ .flags concealed) (.flags concealed)
           (.. floorboard-cache book-cache jewelry-box-lining painting-cache secret-chamber))))
     (exterior-space
       (.decorations
         (.attrs variant birth-date address)
         (.spatials bounds))
-      (.population (.cap 4096) (.non-occluder) (.sector-coverage))
+      (.population (.cap 4096) (.flags non-occluder sector-coverage))
       ; A REGION carries the weather: a town, or a stretch of countryside, which is a plain
       ; region. A man's weather is his nearest region up the space chain - in a country inn,
       ; the countryside's. A park's parent is its town and a town's parent is its country:
@@ -856,14 +833,14 @@
       (region
         (.decorations
           (.attrs -variant -birth-date rain snow fog wind sky))
-        (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))
+        (.population (.cap 16) (.flags -sector-coverage no-sector-coverage))
         (town
-          (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))))
+          (.population (.cap 16) (.flags -sector-coverage no-sector-coverage))))
       ; THE LAND the whole terrain is, every town within it: the space a body stands in between
       ; towns and out in the country. The engine makes one when a world is first built, its address
       ; the country the level names; it spans the world, so like a town it keeps no sector coverage.
       (land
-        (.population (.cap 16) (.-sector-coverage) (.no-sector-coverage))
+        (.population (.cap 16) (.flags -sector-coverage no-sector-coverage))
         (territory
           (.. crown-dependency)
           (nation
@@ -882,5 +859,5 @@
   ; runtime nav/spawn instantiates these.
   (env-point (+ .per obs) (.per obs)
     (.decorations (.spatials bounds))
-    (.population (.cap 256) (.non-occluder) (.sector-coverage))
+    (.population (.cap 256) (.flags non-occluder sector-coverage))
     (.. waypoint spawnpoint)))

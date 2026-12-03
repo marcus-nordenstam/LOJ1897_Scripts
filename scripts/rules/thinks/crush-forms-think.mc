@@ -34,9 +34,7 @@
               {@self enthusiasm ?enthusiasm}
               {@self compassion ?compassion}
               {@self age-band [k youth|young-adult|middle-aged]}
-              -{@self desire ?}
-              -{@self lover ?}
-              -{@self spouse ?}
+              -{@self desire|lover|spouse ?}
               {@self age-band ?peer_band}
     (role ?victim {?victim isa [k human], condition [k alive]}
                   {?victim age-band [k youth|young-adult|middle-aged|mature|elderly]}

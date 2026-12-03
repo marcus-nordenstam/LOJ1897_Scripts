@@ -383,7 +383,7 @@
   (bind (debug-to-mind ?hailed) ?partner)
   (debug-implant-act {@self hail ?partner} (inv-ago 1500) /fail)
   (debug-implant-act {@self take-up ?partner} (inv-ago 1000) /fail)
-  (debug-implant-act {@self turn-down ?partner (formulaic [] refusal busy)} (inv-ago 600) /succ)
+  (debug-implant-act {@self turn-down ?partner (formulaic refusal busy)} (inv-ago 600) /succ)
   (exit-mind))
 
 ; (inv-selftest-i10 ?hailer ?hailed) - I10: ?hailed took leave of ?hailer, in a talk the two were in,
@@ -416,7 +416,7 @@
 ; had under way, and has not hailed him since.
 (define-func inv-selftest-i9 (?decliner ?hailer)
   (enter-mind ?decliner)
-  (debug-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic [] refusal busy)} (inv-ago 20) /succ)
+  (debug-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic refusal busy)} (inv-ago 20) /succ)
   (exit-mind))
 
 ; (inv-what-hailer ?hailed) - a man with a hail of ?hailed under way, or @nothing.

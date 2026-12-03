@@ -8,7 +8,6 @@
 
 
 (action {@self SERVE ?pile ?hand}:?SERVE
-  (within-reach)
   (sided aux left-hand-motor right-hand-motor)
   (tar [k pile] @object)
   (duration (seconds 1 min))

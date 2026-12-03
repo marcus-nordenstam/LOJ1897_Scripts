@@ -56,6 +56,12 @@ verb begrudge /past = begrudged
 verb hate     /pres = hates
 verb hate     /past = hated
 
+verb find  /pres = finds
+verb find  /past = found
+
+verb own   /pres = owns
+verb own   /past = owned
+
 verb work  /pres = works
 verb work  /past = worked
 
@@ -139,6 +145,8 @@ verb dabble   /past = dabbled
 aux /prog = be
 aux /iter = keep
 aux /due = have to
+; An act a production says in a mood, $x(ST|/mood|/will), is said after that mood's aux: "will pay".
+aux /will = will
 verb *        /prog = *ing
 verb be       /prog = -
 verb have     /prog = -
@@ -162,6 +170,10 @@ verb die      /past = died
 verb die      /prog = dying
 verb die      /told = -
 
+verb pay      /pres = pays
+verb pay      /past = paid
+verb expose   /pres = exposes
+verb expose   /past = exposed
 verb say      /pres = says
 verb say      /past = said
 verb tell     /pres = tells

@@ -7,7 +7,7 @@
 ;   - love-match / betrothal: the formal `fiancee` commitment.
 ; A lover pair may go on to betroth (love-match reads the same `fancy` supply) or
 ; may not - the bond persists underneath either outcome. `lover` is an
-; inclusive_bond (concepts.mon), so this never trips the exclusive-bond betray
+; inclusive-bond (concepts.mon), so this never trips the exclusive-bond betray
 ; cascade and never collides with an @excl placeholder.
 ;
 ; The driver is "fancy + warmth": ?a is attracted to ?b (the cross-pair `fancy`
@@ -34,17 +34,13 @@
   ; attached. (The per-NPC (chance) that paces pairing lives in (when).)
   (belief 
               {@self age-band [k young-adult|middle-aged|mature|elderly]}
-              -{@self spouse ?}
-              -{@self fiancee ?}
-              -{@self lover ?}
+              -{@self spouse|fiancee|lover ?}
     ;; SELF-POV (telepathy purge CAT-3): @self reads ?b's free/attached state from
     ;; his OWN knowledge (permissive on the unknown), and ?b's reciprocation as SHE
     ;; signalled it (confess-fancy). No cross-mind read.
     (role ?b {?b isa [k human], condition [k alive]}
              {?b age-band [k young-adult|middle-aged|mature|elderly]}
-             -{?b spouse ?}
-             -{?b fiancee ?}
-             -{?b lover ?}
+             -{?b spouse|fiancee|lover ?}
              ; @self is attracted to ?b (attraction at least the `fancy` band,
              ; the explicit band-ladder verb-state belief) ...
              {@self fancy|desire|crave ?b}

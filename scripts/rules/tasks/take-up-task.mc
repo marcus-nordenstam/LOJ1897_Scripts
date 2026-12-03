@@ -22,7 +22,7 @@
   (construed-act social-act)
   (exclusive-group verbal-act)
   (tar @excl [k human] @object)
-  (preparatory)
+  (flags preparatory)
   (success-cond (in-same-talk @self ?partner))
   (opening-transition
     (give-up 2 min)

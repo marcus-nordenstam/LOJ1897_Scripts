@@ -77,7 +77,7 @@
 ; the question is answered, however that then settles him, unless the answer was "I don't know".
 (define-func answer-identity (?SAY ?man ?talk)
   (bind (adopt-identity ?SAY ?man ?talk) ?out)
-  (if (not (matches ?SAY.target (msg ? @unknown)))
+  (if (not (matches ?SAY.target (msg @unknown)))
       (then
         (for-each ?wonder (every {@self wonder ?})
           (if (eq (whom-asked ?wonder.target) ?man)

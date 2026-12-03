@@ -183,11 +183,11 @@
 
 ; ---------------------------------------------------------------- the rewordings
 
-; (omit-lie ?line ?costly) - ?line with every item that says a belief of ?costly left out; @nothing
-; said when nothing is left. Leaving a thing out asserts nothing false.
+; (omit-lie ?line ?costly) - ?line with every item that says a belief of ?costly left out, a beat of a
+; telling whole; @nothing said when nothing is left. Leaving a thing out asserts nothing false.
 (define-func omit-lie (?line ?costly)
   (bind [] ?kept)
-  (for-each ?item (msg-sentences ?line)
+  (for-each ?item (msg-sentences /whole ?line)
     (bind @false ?costs)
     (for-each ?belief (said-beliefs (msg-keeping ?line [?item]))
       (if (holds-item ?costly ?belief) (then (bind @true ?costs) (break))))
@@ -201,7 +201,7 @@
 ; (deny-lie ?line) - ?line denying what it says: a yes says no, any other answer nothing - the return an
 ; honest man who knows of none gives ("Never, sir.", "I didn't see anything.").
 (define-func deny-lie (?line)
-  (msg-keeping ?line (flip (or (matches ?line (msg ? @true)) (matches ?line (msg ? @likely))) [@false] [])))
+  (msg-keeping ?line (flip (or (matches ?line (msg @true)) (matches ?line (msg @likely))) [@false] [])))
 
 ; (elsewhere-lies ?subject ?when) - the places ?subject could be said to have been during ?when: each
 ; place his habit puts him then, and his home. His own ordinary life with one detail moved, as real lies

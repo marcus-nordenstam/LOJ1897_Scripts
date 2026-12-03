@@ -14,7 +14,7 @@
   (lint-waive env-read-outside-action)
   (tar ?)
   (aux ?)
-  (preparatory)
+  (flags preparatory)
   (success-cond (substantial (find-building-found ?sought)))
   (preemptive-or
     (try

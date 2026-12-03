@@ -26,8 +26,7 @@
   ; courtship is the directed pursuit of a specific crush, not a random advance.
   (belief 
               {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-              -{@self spouse ?}
-              -{@self fiancee ?}
+              -{@self spouse|fiancee ?}
               {@self fancy ?}
     ;; SELF-POV (telepathy purge CAT-3): the suitor reads the beloved from his OWN
     ;; knowledge - her marital state / lover / fallen mark as HE knows them
@@ -35,13 +34,11 @@
     ;; him (confess-fancy). No cross-mind read.
     (role ?beloved {?beloved isa [k human], condition [k alive]}
                   {?beloved age-band [k youth|young-adult|middle-aged|mature|elderly]}
-                  -{?beloved spouse ?}
-                  -{?beloved fiancee ?}
+                  -{?beloved spouse|fiancee|lover ?}
                   ; You do not court a TAKEN or FALLEN woman: a lover bond means
                   ; she is spoken-for or compromised, and the fallen-woman mark is
                   ; the ruined maiden a respectable suitor abandons. (As @self knows
                   ; them - he courts on; a secret he has not heard does not stop him.)
-                  -{?beloved lover ?}
                   -{?beloved prototype fallen-woman}
                   ; the specific person @self is attracted to (the attraction
                   ; stance has reached at least the `fancy` band, read as the

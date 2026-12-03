@@ -58,7 +58,6 @@ $kind(KIND)
 "acquaintances"         [k acquaintance]        .
 "neighbours"            [k neighbour]           .
 "neighbors"             [k neighbour]           .
-"enemies"               [k enemy]               .
 "lovers"                [k lover]               .
 
 ; The kinds of occasion, as an occasion is named by its host - "Sam's dinner party".

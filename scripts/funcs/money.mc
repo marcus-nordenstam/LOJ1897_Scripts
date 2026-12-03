@@ -26,10 +26,9 @@
   (if (alive ?h)
       (then
         (for-each ?reg (env-entities [k employee-register])
-          (if (table-match (attr ?reg writing) worker (name ?h) level ?level)
-              (then
-                (if (table-match income_by_level level ?level income ?income)
-                    (then (pile-add (attr ?h carrying-cash-pile) ?income)))))))))
+          (if (and (table-match (attr ?reg writing) worker (name ?h) level ?level)
+                   (table-match income_by_level level ?level income ?income))
+              (then (pile-add (attr ?h carrying-cash-pile) ?income)))))))
 
 ; (carrying-cash-pile-count ?who): the coins ?who carries, 0 when he carries none.
 (define-func carrying-cash-pile-count (?who)

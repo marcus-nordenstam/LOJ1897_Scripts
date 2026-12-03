@@ -46,12 +46,12 @@
       (try
         (role ?applicant {@self HIRE ?applicant ? /succ}
                          {@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         -{@self SAY (msg ? {?applicant job ?}) ?applicant /succ /caused_by ?hire-applicant}
+                         -{@self SAY (msg {?applicant job ?}) ?applicant /succ /caused_by ?hire-applicant}
           (declare-utility always-pick)
           (effects
             (any {?job job-id ?line})
             (kind ?job): ?jk
-            (msg /utterable [] {?applicant job (o ?jk <job-seat ?org ?line>)}): ?msg
+            (msg /utterable {?applicant job (o ?jk <job-seat ?org ?line>)}): ?msg
             (check ?msg)
             (maintain-intent {@self intent {@self SAY ?msg ?applicant}})
             (begin-belief {?applicant job ?job})
@@ -62,7 +62,7 @@
       (try
         (role ?applicant {@self HIRE ?applicant ? /succ}
                          {@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         {@self SAY (msg ? {?applicant job ?}) ?applicant /succ /caused_by ?hire-applicant}
+                         {@self SAY (msg {?applicant job ?}) ?applicant /succ /caused_by ?hire-applicant}
           (declare-utility always-pick)
           (effects (set-outcome ?hire-applicant /succ))))
 
@@ -75,13 +75,13 @@
                          {? job ?job}          ; somebody holds the seat he came for
                          -{?applicant job ?}   ; and it is not him
                          -{@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         -{@self SAY (msg ? {? job ?}) ?applicant /succ /caused_by ?hire-applicant}
+                         -{@self SAY (msg {? job ?}) ?applicant /succ /caused_by ?hire-applicant}
           (declare-utility always-pick)
           (effects
             (any {?job job-id ?line})
             (kind ?job): ?jk
             (any {?holder job ?job})
-            (msg /utterable [] {?holder job (o ?jk <job-seat ?org ?line>)}): ?msg
+            (msg /utterable {?holder job (o ?jk <job-seat ?org ?line>)}): ?msg
             (check ?msg)
             (maintain-intent {@self intent {@self SAY ?msg ?applicant}}))))
 
@@ -91,6 +91,6 @@
                          {? job ?job}
                          -{?applicant job ?}
                          -{@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         {@self SAY (msg ? {? job ?}) ?applicant /succ /caused_by ?hire-applicant}
+                         {@self SAY (msg {? job ?}) ?applicant /succ /caused_by ?hire-applicant}
           (declare-utility always-pick)
           (effects (set-outcome ?hire-applicant /fail)))))))

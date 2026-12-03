@@ -8,7 +8,6 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self PUT-ON ?article ?part}:?PUT-ON
-  (within-reach)
   (motor right-hand-motor)
   (duration 0.6)
   (presentation

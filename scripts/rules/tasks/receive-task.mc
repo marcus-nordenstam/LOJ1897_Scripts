@@ -22,7 +22,7 @@
       (effects (maintain-proposal {@self AWAIT ?giver})))
     (try
       (when (and (spatial @self can-reach ?giver)
-                 (bb-public-read @self giving): ?thing
+                 (bb-public-read @self bbk-giving): ?thing
                  (!= (spatial ?thing held-by) @self)
                  (not (is-object (free-hand)))
                  (nth 0 (spatial (spatial @self right-hand) grip)): ?held))
@@ -30,12 +30,12 @@
       (effects (maintain-proposal {@self put ?held ?spot})))
     (try
       (when (and (spatial @self can-reach ?giver)
-                 (bb-public-read @self giving): ?thing
+                 (bb-public-read @self bbk-giving): ?thing
                  (!= (spatial ?thing held-by) @self)
                  (is-object (free-hand))))
       (effects (maintain-proposal {@self take ?thing})))
     (try
-      (when (and (bb-public-read @self giving): ?thing
+      (when (and (bb-public-read @self bbk-giving): ?thing
                  (= (spatial ?thing held-by) @self)
                  {?thing content-kind [k coin]}
                  -{@self pocket-coins ?thing /succ /caused_by ?receive}))
@@ -44,15 +44,15 @@
       (belief {@self pocket-coins ? /succ /caused_by ?receive}
         (effects (set-outcome ?receive /succ))))
     (try
-      (when (and (bb-public-read @self giving): ?thing
+      (when (and (bb-public-read @self bbk-giving): ?thing
                  (= (spatial ?thing held-by) @self)
                  -{?thing content-kind [k coin]}))
       (effects (set-outcome ?receive /succ)))
     (sequence
       (stage
-        (when (bb-public-any @self receive-from ?giver)))
+        (when (bb-public-any @self bbk-receive-from ?giver)))
       (stage
-        (when (bb-public-none @self receive-from ?giver))
+        (when (bb-public-none @self bbk-receive-from ?giver))
         (effects (set-outcome ?receive /fail))))
     (try
       (when (not (alive ?giver)))

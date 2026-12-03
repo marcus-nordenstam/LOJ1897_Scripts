@@ -62,9 +62,9 @@
   (if {@self class-situation ?band}
       (then (bind ?band ?class)))
   (exit-mind)
-  (flip (table-match npc_default_spawns gender ?g class ?class file ?exact)
-        ?exact
-        (flip (table-match npc_default_spawns gender ?g class any file ?catch-all) ?catch-all @nothing)))
+  (cond (case (table-match npc_default_spawns gender ?g class ?class file ?exact) ?exact)
+        (case (table-match npc_default_spawns gender ?g class any file ?catch-all) ?catch-all)
+        (else @nothing)))
 
 ; ----------------------------------------------------------------------------
 ; THE PRESENTATION WALL - funcs only a presenting host implements.

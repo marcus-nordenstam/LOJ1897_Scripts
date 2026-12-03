@@ -47,8 +47,9 @@
                 (effects
                   (maintain-proposal
                     {@self write-doc ?ltr
-                           (msg /written [/addressee ?kin-name /address ?kin-address]
-                                        {@self lover ?partner})}))))))))
+                           (msg /written
+                                        {@self lover ?partner}
+                                        [/addressee ?kin-name /address ?kin-address])}))))))))
 
     (try
       (belief -{@self send-mail ? ? /succ /caused_by ?confess-letter}

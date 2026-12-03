@@ -32,12 +32,12 @@
                        (select (policy first-match)))
           (when (claim ?goods))
           (effects
-            (if (not (bb-any ?buy goods))
-                (then (bb-write ?buy goods ?goods)))))
+            (if (not (bb-any ?buy bbk-goods))
+                (then (bb-write ?buy bbk-goods ?goods)))))
 
         (stage
-          (when (bb-any ?buy goods))
-          (bind (bb-read ?buy goods) ?goods)
+          (when (bb-any ?buy bbk-goods))
+          (bind (bb-read ?buy bbk-goods) ?goods)
           (effects
             (any {@self carrying-cash-pile.count ?coins=0})
             (if (and -{@self /succ PILE-TRANSFER ? ?till /caused_by ?buy}
@@ -54,7 +54,7 @@
 
         (stage
           (when {@self /succ PILE-TRANSFER ? ?till /caused_by ?buy})
-          (bind (bb-read ?buy goods) ?goods)
+          (bind (bb-read ?buy bbk-goods) ?goods)
           (effects
             (if (spatial @self can-reach ?goods)
                 (then (maintain-proposal {@self GRASP ?goods (spatial @self right-hand)})))))))

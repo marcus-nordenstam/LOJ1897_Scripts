@@ -13,7 +13,6 @@
 
 
 (action {@self STACK-TAKE ?stack ?hand}:?STACK-TAKE
-  (within-reach)
   (sided aux left-hand-motor right-hand-motor)
   (tar @excl)
   (duration (seconds 1 min))
@@ -27,7 +26,7 @@
     (cond
       (case (substantial ?taken)
         (observe ?taken): ?known
-        (bb-write ?known from-stack ?stack)
+        (bb-write ?known bbk-from-stack ?stack)
         ; The pile has a new face, and a man who lifts the top paper sees what lay under
         ; it. Nothing else re-looks - a mind learns a pile's top by observing it and by
         ; no other route - so without this every reader of (spatial ?stack top) steers by

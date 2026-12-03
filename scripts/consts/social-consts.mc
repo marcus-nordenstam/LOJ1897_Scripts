@@ -13,10 +13,13 @@
 ; How long a hail waits for its answer before it is given up (hail-task's opening).
 (define-const k-hail-answer-minutes 2)
 
-; The age from which a man talks with anyone, and the age from which a child talks with other
-; children (may-talk-with, funcs/acquaintance.mc).
-(define-const k-talk-age 12)
-(define-const k-child-talk-age 6)
+
+; The age from which a man talks, and is talked with (may-talk-with, funcs/acquaintance.mc).
+(define-const k-talk-min-age 6)
+
+; How near another man's home is to @self's for him to be @self's neighbour, in metres
+; (thinks/classify/classify-neighbour.mc).
+(define-const k-neighbour-metres 50.0)
 
 ; How long a man talked out keeps from his goodbye after a man whose hail obliges him last spoke in
 ; the talk, or joined it (drivers/take-leave-driver.mc).
@@ -29,4 +32,3 @@
 ; The seconds two minds in lock-step take to bring the records of a talk in step: what an audit of a
 ; talk waits before it judges one (thinks/audit/).
 (define-const k-talk-settle-grace-s 5)
-

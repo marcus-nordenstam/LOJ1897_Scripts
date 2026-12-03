@@ -24,11 +24,8 @@
                    {?other honesty|generosity [k lax]})
 
     (effects
-      (mint-band-about {?other honesty}
-        (clamp (+ (prob {?other impression [k callous]})
-                  (prob {?other impression [k selfish]})) 0.0 1.0)
-        [k lax] 0.5)
-      (mint-band-about {?other generosity}
-        (clamp (+ (prob {?other impression [k callous]})
-                  (prob {?other impression [k selfish]})) 0.0 1.0)
-        [k lax] 0.5))))
+      (bind (clamp (+ (prob {?other impression [k callous]})
+                      (prob {?other impression [k selfish]})) 0.0 1.0)
+            ?laxity)
+      (mint-band-about {?other honesty} ?laxity [k lax] 0.5)
+      (mint-band-about {?other generosity} ?laxity [k lax] 0.5))))

@@ -130,7 +130,7 @@
       (bind (refused-with-reason ?costly ?listener) ?reasoned)
       (if (substantial ?reasoned)
           (then (bind (better ?best [(as-reply-to ?reasoned ?asked) (* k-norm-reason-suspicion ?refusal) []]) ?best)))
-      (bind (better ?best [(as-reply-to (formulaic [] rebuff answer) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []])
+      (bind (better ?best [(as-reply-to (formulaic rebuff answer) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []])
             ?best)
       (bind (better ?best [(ignorance-lie ?draft) (+ ?lie (ignorance-suspicion ?draft ?refusal)) ?costly]) ?best)
       (if (said-yes ?draft)
@@ -235,7 +235,7 @@
 ; (refusal-line ?asked ?audience) - how @self refuses the question ?asked: "I'd rather not say", or,
 ; asked the same again by a man he refused it before, closing it in words (refused-before).
 (define-func refusal-line (?asked ?audience)
-  (flip (refused-before ?asked ?audience) (formulaic [] refusal closed) (formulaic [] refusal answer)))
+  (flip (refused-before ?asked ?audience) (formulaic refusal closed) (formulaic refusal answer)))
 
 ; (refused-before ?asked ?audience) - @self refused, in the talk he is in, a question that asked what
 ; ?asked asks of one of those ?audience reaches.
@@ -248,7 +248,7 @@
       (then (for-each ?line (bb-public-read-keys ?talk bbk-line)
               (if (and (is-belief ?line) (eq ?line.subject @self)
                        (or (holds-item ?hearers ?line.auxiliary) (eq ?line.auxiliary ?talk))
-                       (matches ?line.target (formulaic ? refusal ?..)))
+                       (matches ?line.target (formulaic refusal ?..)))
                   (then
                     (bind (replied-to ?line.target) ?before)
                     (if (and (is-belief ?before) (neq ?before ?asked) (matches ?before.target ?question))
@@ -273,7 +273,8 @@
 ; funcs/links.mc): that what ?listener holds of him there was at another time, k-elsewhen-days earlier
 ; ("On the cove path, aye, but Saturday": the time said, then what he did there), and that a habit of
 ; his takes him there in that part of the day - the habit the link discounts. Each a list of the line's
-; sentences. From an innocent man the same line is the truth.
+; sentences; what ?listener holds with no time of its own cannot be moved to another. From an innocent
+; man the same line is the truth.
 (define-func opportunity-explanations (?costly ?listener)
   (bind [] ?excuses)
   (bind [] ?crimes)
@@ -285,14 +286,16 @@
           (bind (place-of ?crime) ?place)
           (bind (seconds k-elsewhen-days d) ?shift)
           (bind (interval (start-time ?crime) (end-time ?crime)) ?when)
-          (for-each ?seen (knows-every ?listener {@self ? ? /at ?place /during (crime-span ?crime)})
-            (bind ?seen.label ?label)
-            (bind ?seen.target ?target)
-            (bind ?seen.auxiliary ?auxiliary)
-            (bind (- (start-time ?seen) ?shift) ?start)
-            (bind (- (end-time ?seen) ?shift) ?end)
-            (bind (interval ?start ?end) ?then)
-            (bind (concat ?excuses [[?then {@self ?label ?target ?auxiliary /at ?place /i ?start ?end}]]) ?excuses))
+          (for-each ?seen (knows-every ?listener {@self ? ? /at ?place /during (crime-span ?crime) /maybe-during})
+            (if (and (neq (start-time ?seen) ?) (neq (end-time ?seen) ?))
+                (then
+                  (bind ?seen.label ?label)
+                  (bind ?seen.target ?target)
+                  (bind ?seen.auxiliary ?auxiliary)
+                  (bind (- (start-time ?seen) ?shift) ?start)
+                  (bind (- (end-time ?seen) ?shift) ?end)
+                  (bind (interval ?start ?end) ?then)
+                  (bind (concat ?excuses [[?then {@self ?label ?target ?auxiliary /at ?place /i ?start ?end}]]) ?excuses))))
           (for-each-row day_parts [/part ?band]
             (if (part-during ?band ?when)
                 (then (bind (concat ?excuses [[{@self frequent ?place ?band}]]) ?excuses)))))))
@@ -343,8 +346,8 @@
       (bind (max ?secret (secret-cost ?belief ?listener)) ?secret)
       (bind (max ?improper (indecorum-cost ?belief ?listener ?audience)) ?improper))
     (bind (max ?dead (ill-of-dead-cost ?belief)) ?dead))
-  (cond (case (and (> ?dead ?secret) (>= ?dead ?improper)) (formulaic [] refusal speak_ill_of_dead))
-        (case (> ?improper ?secret) (formulaic [] refusal decorum))
+  (cond (case (and (> ?dead ?secret) (>= ?dead ?improper)) (formulaic refusal speak_ill_of_dead))
+        (case (> ?improper ?secret) (formulaic refusal decorum))
         (else @nothing)))
 
 ; (rebuff-cost ?costly ?audience ?refusal ?sober) - what denying that he may ask costs @self, the
@@ -393,11 +396,11 @@
   (bind 0.0 ?noise)
   (if (and (> ?past 0.0) (is-belief ?asked))
       (then
-        (bind (bb-read ?asked drink-noise) ?latched)
+        (bind (bb-read ?asked bbk-drink-noise) ?latched)
         (if (unsubstantial ?latched)
             (then
               (bind (- (/ (* /float 1.0 (random-int 0 (* 2 k-drink-noise-grain))) (* /float 1.0 k-drink-noise-grain)) 1.0) ?latched)
-              (bb-write ?asked drink-noise ?latched)))
+              (bb-write ?asked bbk-drink-noise ?latched)))
         (bind (* k-drink-noise ?past ?latched) ?noise)))
   ?noise)
 
@@ -409,11 +412,11 @@
 
 ; (said-yes ?line) - the line ?line answers yes.
 (define-func said-yes (?line)
-  (or (matches ?line (msg ? @true)) (matches ?line (msg ? @likely))))
+  (or (matches ?line (msg @true)) (matches ?line (msg @likely))))
 
 ; (said-some ?line) - the line ?line says something: not nothing, and not only nothing.
 (define-func said-some (?line)
-  (not (matches ?line (msg ? @nothing))))
+  (not (matches ?line (msg @nothing))))
 
 ; (whereabouts-said ?line) - the clause ?line says that puts someone at a place, a bare place answering
 ; "where was he": {him @unknown @unknown /at <place>}; @nothing when it says none.
@@ -430,7 +433,7 @@
 (define-func shaded-line (?line ?costly)
   (bind [] ?said)
   (bind @false ?shaded)
-  (for-each ?item (msg-sentences ?line)
+  (for-each ?item (msg-sentences /whole ?line)
     (bind (cond (case (and (is-belief ?item) (holds-item ?costly ?item)) (shade-stance ?item @false)) (else @nothing)) ?shade)
     (cond (case (substantial ?shade) (bind @true ?shaded) (bind (concat ?said ?shade) ?said))
           (else (bind (concat ?said ?item) ?said))))

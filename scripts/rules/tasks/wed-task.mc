@@ -2,7 +2,8 @@
 ; wed ?partner - the marriage is an EXCHANGE of vows at their wedding: each says his own vow,
 ; {@self spouse ?partner}, to the other and hears the other's said to him, and holds himself
 ; married once he has said his AND heard hers - his own memory of both lines. Getting into the
-; talk (the hail, its opening) is only getting there; no line but the vow is the vow. The
+; talk (the hail, its opening) is only getting there; no line but the vow is the vow, and the wed
+; act's /succ, never the words, makes the marriage. The
 ; wedding is the couple's own - the one @self organizes, or the one ?partner invited him to - and
 ; the task gets him to its venue, a building or a unit, and has him speak there. Married, the
 ; bride comes to live in her husband's home (wed-into-home).
@@ -24,16 +25,16 @@
         (belief {@self fiancee ?partner} -{@self spouse ?}
                     (within-place @self ?venue)
                     (spatial ?partner co-located @self)
-                    -{@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
+                    -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
           (when (due ?held-on k-attend-prep-lead 0))
-          (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self spouse ?partner}) ?partner}}))))
+          (effects (maintain-intent {@self intent {@self SAY (msg /utterable {@self spouse ?partner}) ?partner}}))))
       ; Both at the venue in different rooms, the one invited goes into the room he knows the other
       ; is in; the host waits, so the two never cross.
       (try
         (belief {@self fiancee ?partner} -{@self spouse ?} -{?occ host @self}
                     (within-place @self ?venue)
                     (within-place ?partner ?venue)
-                    -{@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
+                    -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
           (bind (spatial ?partner space) ?room)
           (when (and (due ?held-on k-attend-prep-lead 0)
                      (substantial ?room)
@@ -46,20 +47,21 @@
         (belief {@self fiancee ?partner} -{@self spouse ?} -{?occ host @self}
                     (within-place @self ?venue)
                     (not (within-place ?partner ?venue))
-                    -{@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
+                    -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
           (when (due ?held-on k-attend-prep-lead 0))
           (effects (maintain-proposal {@self find-person ?partner ?venue}))))
       ; Her vow is remembered as she said it, to him: "I am your spouse".
       (try
         (lint-waive say-search)
-        (belief {@self SAY (msg ? {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
+        (belief {@self SAY (msg {@self spouse ?partner}) ?partner /succ /caused_by ?wed}
                     -{@self spouse ?}
-          (role ?partner {?partner SAY (msg ? {@i spouse @you}) @self /past}
+          (role ?partner {?partner SAY (msg {@i spouse @you}) @self /past}
             (effects
               (bind (kin-label spouse ?partner) ?bond)
               (begin-belief {@self ?bond ?partner})
               (if (substantial (any {@self gender [k female]}))
-                  (then (wed-into-home ?partner))))))))))
+                  (then (wed-into-home ?partner)))
+              (set-outcome ?wed /succ))))))))
 
 ; (wed-into-home ?husband) - @self, a bride, comes to live in ?husband's home and household, as
 ; spouse, when she knows where he lives and does not live there already.

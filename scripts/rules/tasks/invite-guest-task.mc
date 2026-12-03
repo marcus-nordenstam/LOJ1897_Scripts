@@ -21,7 +21,7 @@
   (exclusive-group pursuit)
   (belief-timeout 15 min)
   (preconditions (knows-thing-in [k outgoing-mail-stack] (any <what-home @self>)))
-  (preparatory)
+  (flags preparatory)
   ; Ending at home with the letter it penned still in hand, once he is no longer writing it: a written
   ; one he posts into his out stack, and that posting is the invitation done; a blank one he sets down
   ; on a writing desk. On his way to the post he keeps it.
@@ -30,8 +30,8 @@
     (sequence
       (stage
         (effects
-          (if (and (bb-any ?invite-guest letter) (within-place @self (any <what-home @self>)))
-              (then (bind (bb-read ?invite-guest letter) ?ltr)
+          (if (and (bb-any ?invite-guest bbk-letter) (within-place @self (any <what-home @self>)))
+              (then (bind (bb-read ?invite-guest bbk-letter) ?ltr)
                     (if (and (= (spatial ?ltr held-by) @self) (none {@self WRITE ?ltr ?}))
                         (then (if (substantial (attr ?ltr writing))
                                   (then (out-stack-in (any <what-home @self>)): ?out
@@ -51,11 +51,11 @@
 
         (stage
           (effects
-            (if (bb-any ?invite-guest letter)
-                (then (bind (bb-read ?invite-guest letter) ?ltr))
+            (if (bb-any ?invite-guest bbk-letter)
+                (then (bind (bb-read ?invite-guest bbk-letter) ?ltr))
                 (else (maintain-proposal {@self CREATE-ENTITY [k invitation-letter]}:?CREATE-ENTITY
-                        [/postlude (bind (bb-read ?CREATE-ENTITY created) ?ltr)
-                                   (bb-write ?invite-guest letter ?ltr)])))))
+                        [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
+                                   (bb-write ?invite-guest bbk-letter ?ltr)])))))
 
         ; The DOC-TABLE. An occasion is a nameless abstract object and cannot be named in a msg as
         ; itself, so the letter carries the facts that CONSTITUTE it - whose it is, when,
@@ -72,12 +72,13 @@
             (kind ?occ): ?occ-kind
             (if (unsubstantial (attr ?ltr writing))
                 (then (maintain-proposal
-                        {@self write-doc ?ltr (table-msg [/addressee ?guest-name /address ?guest-address]
+                        {@self write-doc ?ltr (table-msg
                                                      invitation_letter_doc_table
                                                      [[occasion-kind ?occ-kind]
                                                       [host ?my-name]
                                                       [venue ?venue-address]
-                                                      [held-on ?occ-held-on]])})))))
+                                                      [held-on ?occ-held-on]]
+                                                     [/addressee ?guest-name /address ?guest-address])})))))
 
         (stage
           (role ?out [k outgoing-mail-stack] (within-place ?out ?my-home))
@@ -85,7 +86,7 @@
 
         (stage
           (effects
-            (bb-clear ?invite-guest letter)
+            (bb-clear ?invite-guest bbk-letter)
             (set-outcome ?invite-guest /succ)))))))
 
 ; The free spot nearest @self on a writing desk he knows in ?place, a building or a unit.

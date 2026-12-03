@@ -1,6 +1,7 @@
-; Told she is betrothed to him, she holds the betrothal in her own mind.
+; Asked by him, she holds herself betrothed to him, once: the proposal she heard is what she decides on.
 (think fiancee-reciprocate
-  (belief -{@self spouse ?}
-              -{@self fiancee ?}
-    (role ?p {?p fiancee @self}
+  (lint-waive say-search)
+  (belief -{@self spouse|fiancee ?}
+    (role ?p {?p SAY (msg {@i fiancee @you}) @self /past}
+             -{@self fiancee ?p /ever}
       (effects (begin-belief {@self fiancee ?p})))))

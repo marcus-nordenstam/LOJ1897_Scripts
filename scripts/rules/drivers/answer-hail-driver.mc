@@ -59,20 +59,20 @@
         (try
           (when (and (averse-hailer ?speaker) (retorts-to ?speaker)))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] rebuff)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic rebuff)} /quit-trying-on-fail)))
         (try
           (when (averse-hailer ?speaker))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal busy)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal busy)} /quit-trying-on-fail)))
         (try
           (when (substantial (any {@self company [k crowded]})))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal weary)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal weary)} /quit-trying-on-fail)))
         (try
           (bind (taken-away-by) ?away)
           (when (substantial ?away))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [] refusal (under-way ?away))} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal (under-way ?away))} /quit-trying-on-fail)))
         (try
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self take-up ?speaker})))))))

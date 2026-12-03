@@ -19,7 +19,7 @@
 ; -----------------------------------------------------------------------------
 
 attitudes: neutral warm curt blunt deferential scornful respectful tender spiteful
-styles: terse elaborated flowery metaphorical anecdotal colloquial irish
+styles: terse elaborated flowery metaphorical anecdotal colloquial irish wondering
 positions: intro
 unfused: curt
 voice: schooling class nationality cog role job intoxication politeness openness volatility assertiveness
@@ -92,7 +92,8 @@ select opening:
 ; --- How a speaker weighs each style -----------------------------------------
 ; A style's factor is the product of the factors the holding conditioned rows give it, else the
 ; `*` row's, else 1. Nobody says a styled surface the `*` row zeroes unless a row of his gives it
-; weight.
+; weight. A wondering wrapper ("do you know, ..", "I wonder, ..") is never put round a question that asks
+; after the man it is said to himself (asks:listener): "Do you know, where do you mean?".
 tendency:
   *                          -> terse 0 elaborated 0 flowery 0 metaphorical 0 anecdotal 0 colloquial 0 irish 0
   nationality:irish          -> irish 3
@@ -107,6 +108,7 @@ tendency:
   intoxication:drunk         -> colloquial 3
   subject:love               -> flowery 2
   subject:hate               -> terse 2
+  asks:listener              -> wondering 0
 
 ; --- How much of a description he volunteers ----------------------------------
 ; The optional slots kept, the sum of the holding rows: a compressed style says less, an expansive

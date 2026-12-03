@@ -10,8 +10,8 @@
 ;   class-floor    - minimum class allowed (HARD hiring gate).
 ;   business-type  - the org kind that hosts this post, or `none` = generic (a
 ;                    cook / clerk / maid works anywhere).
-;   may-own        - true = a proprietor-grade post. may-own with NO business-type
-;                    (landlord / proprietor) is entered by FOUNDING, never hired.
+;                    A post with NO business-type (landlord / proprietor) is entered
+;                    by FOUNDING, never hired.
 ;   req-repute     - HARD: minimum reputation band, or `none`. Trust-sensitive
 ;                    posts (banking, clerical, the professions) gate on a PROVEN
 ;                    band - an unappraised repute fails the gate.
@@ -35,15 +35,14 @@
 ; ----------------------------------------------------------------------------
 
 (define-table occupations
-  (fields job class-floor business-type may-own req-repute req-skill req-skill-band
+  (fields job class-floor business-type req-repute req-skill req-skill-band
           pref-trait1 pref-w1 pref-trait2 pref-w2)
-  (defaults none none none false none none none none 0 none 0)
+  (defaults none none none none none none none 0 none 0)
 
   ;; --- Upper-class professions ---
   (record (job [k banker])
      (class-floor [k middle])
      (business-type [k bank-org])
-     (may-own true)
      (req-repute [k respectable])
      (req-skill [k accountancy] [k competent])
      (pref-trait1 industriousness 1.0)
@@ -52,17 +51,15 @@
   (record (job [k industrialist])
      (class-floor [k upper])
      (business-type [k factory-org])
-     (may-own true)
      (req-repute [k respectable])
      (req-skill [k engineering] [k competent])
      (pref-trait1 assertiveness 1.0)
      (pref-trait2 industriousness 0.8))
 
-  ; landlord / proprietor: may-own with NO business-type - founding-only posts,
+  ; landlord / proprietor: NO business-type - founding-only posts,
   ; skipped by the hiring match.
   (record (job [k landlord])
      (class-floor [k middle])
-     (may-own true)
      (req-repute [k respectable])
      (pref-trait1 assertiveness 0.8)
      (pref-trait2 industriousness 0.6))
@@ -70,20 +67,17 @@
   (record (job [k merchant])
      (class-floor [k middle])
      (business-type [k shipping-agent])
-     (may-own true)
      (pref-trait1 assertiveness 1.0)
      (pref-trait2 enthusiasm 0.6))
 
   (record (job [k proprietor])
      (class-floor [k middle])
-     (may-own true)
      (pref-trait1 assertiveness 0.8)
      (pref-trait2 industriousness 0.8))
 
   (record (job [k solicitor])
      (class-floor [k middle])
      (business-type [k solicitor-firm])
-     (may-own true)
      (req-repute [k respectable])
      (req-skill [k law] [k competent])
      (pref-trait1 industriousness 1.0)
@@ -105,12 +99,11 @@
      (pref-trait1 industriousness 1.0)
      (pref-trait2 assertiveness 0.5))
 
-  ; apothecary: may-own + business-type, so entered by founding OR hired as a
+  ; apothecary: a business-type, so entered by founding OR hired as a
   ; junior who learns medicine on the counter (no req-skill - the on-ramp).
   (record (job [k apothecary-job])
      (class-floor [k middle])
      (business-type [k apothecary-org])
-     (may-own true)
      (req-repute [k respectable])
      (pref-trait1 industriousness 0.8))
 
@@ -145,7 +138,6 @@
   (record (job [k editor])
      (class-floor [k middle])
      (business-type [k newspaper-org])
-     (may-own true)
      (req-repute [k respectable])
      (req-skill [k literature] [k competent])
      (pref-trait1 openness 0.8)
@@ -194,7 +186,6 @@
   (record (job [k house-agent])
      (class-floor [k middle])
      (business-type [k house-agency])
-     (may-own true)
      (req-repute [k respectable])
      (pref-trait1 assertiveness 1.0)
      (pref-trait2 enthusiasm 0.6))

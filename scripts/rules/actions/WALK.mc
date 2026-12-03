@@ -8,7 +8,7 @@
 ;
 ; The WORLD decides where a walk stops, never what he believes: a way that crosses a passage the
 ; world holds shut or locked stops before it, he sees it there, and the walk fails with the
-; passage in its barred-by - his proposer crosses it on the next look.
+; passage seen - his proposer crosses it on the next look.
 ;
 ; ONE body, and the branch sits at the movement write and nowhere else, on the CLOCK first and
 ; the LOD second. Under the jump clock nothing happens between instants: the act's one cap tick
@@ -17,7 +17,7 @@
 ; walk is planned as he sees the world now, the body steers the character at the next unpassed
 ; waypoint every frame, re-plans when he sees a door it crosses shut, and on arrival relocates him
 ; onto the spot and sets its own /succ; when the only way lies through a barrier he sees shut,
-; the walk ends /fail with the barrier in its barred-by. A presented man is never relocated: a
+; the walk ends /fail with the barrier seen. A presented man is never relocated: a
 ; walk the planner cannot plan fails. An unpresented man under the
 ; real clock relocates at the cap tick as under the jump clock. So the duration is clock- and
 ; LOD-aware: the scheduled path needs a cap, since that
@@ -36,15 +36,14 @@
 ; injected walk): a barrier he has seen shut since then bars its route.
 (define-func walk-since (?WALK)
   (caused-by ?WALK {@self go-to|cross ?}): ?ws-mover
-  (cond (case (substantial ?ws-mover) (start-time ?ws-mover))
-        (else (start-time ?WALK))))
+  (start-time (flip (substantial ?ws-mover) ?ws-mover ?WALK)))
 
 ; Where the world stops a walk nobody watches: before the first passage it bars on every way to
 ; ?dest, which he sees there, failing the walk - else on ?dest itself.
 (define-func walk-relocate (?WALK ?dest)
   (way-barrier-spot @self ?dest (walk-since ?WALK)): ?stop
   (if (is-spot ?stop)
-      (then (bb-write ?WALK barred-by (way-barrier @self ?dest (walk-since ?WALK)))
+      (then (way-barrier @self ?dest (walk-since ?WALK))
             (relocate @self ?stop)
             (set-outcome ?WALK /fail))
       (else (relocate @self ?dest))))
@@ -91,7 +90,7 @@
         (switch (nav-ensure-path @self ?dest (walk-since ?WALK))
           (on failed (set-outcome ?WALK /fail))
           (on blocked
-            (bb-write ?WALK barred-by (nav-barrier @self))
+            (nav-barrier @self)
             (set-outcome ?WALK /fail))
           (on ready
             (nav-steer-target @self ?dest):?steer
@@ -104,14 +103,14 @@
                   ; The closest he has come to the point he steers at, and how long since he last
                   ; came closer: a road winds away from the spot it leads to, and a new steer point
                   ; starts the count again.
-                  (if (or (bb-none ?WALK steer)
-                          (not (eq (bb-read ?WALK steer) ?steer))
-                          (< ?to-steer (- (bb-read ?WALK closest) k-walk-lock-progress-m)))
-                      (then (bb-write ?WALK steer ?steer)
-                            (bb-write ?WALK closest ?to-steer)
-                            (bb-write ?WALK stalled 0.0))
-                      (else (bb-write ?WALK stalled (+ (bb-read ?WALK stalled) (act-dt)))))
-                  (if (> (bb-read ?WALK stalled) k-walk-lock-seconds)
+                  (if (or (bb-none ?WALK bbk-steer)
+                          (not (eq (bb-read ?WALK bbk-steer) ?steer))
+                          (< ?to-steer (- (bb-read ?WALK bbk-closest) k-walk-lock-progress-m)))
+                      (then (bb-write ?WALK bbk-steer ?steer)
+                            (bb-write ?WALK bbk-closest ?to-steer)
+                            (bb-write ?WALK bbk-stalled 0.0))
+                      (else (bb-write ?WALK bbk-stalled (+ (bb-read ?WALK bbk-stalled) (act-dt)))))
+                  (if (> (bb-read ?WALK bbk-stalled) k-walk-lock-seconds)
                       (then (mark-unreachable-spot ?dest)
                             (set-outcome ?WALK /fail))
                       (else (move @self ?steer)
@@ -122,10 +121,9 @@
   ; kept on the act goes with it, so the emptied blackboard is reclaimed instead of living on
   ; with the memory of the walk.
   (cease (nav-cancel @self ?WALK)
-         (bb-clear ?WALK steer)
-         (bb-clear ?WALK closest)
-         (bb-clear ?WALK stalled)
-         (bb-clear ?WALK barred-by)))
+         (bb-clear ?WALK bbk-steer)
+         (bb-clear ?WALK bbk-closest)
+         (bb-clear ?WALK bbk-stalled)))
 
 ; Minimum minutes a `go` act occupies, even for a ~0-distance hop (a venue right next
 ; door, or a re-go to where you already stand). Floors the completion cadence so an NPC

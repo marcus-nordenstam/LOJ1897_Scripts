@@ -7,7 +7,7 @@
 
 (driver answer-threat-pay-driver
   (role ?coercer {?coercer isa [k human], condition [k alive]}
-                 {?coercer threaten @self (consequence -{@self pay ?coercer /succ /during ?told ?deadline} ?outcome ?deadline)}:?threat
+                 {?coercer terms @self (consequence -{@self pay ?coercer /succ /during ?window} ?outcome ?deadline)}:?threat
                  -{@self pay ?coercer ? /succ /caused_by ?threat}
     (declare-utility errand)
     (effects (maintain-proposal {@self pay ?coercer k-blackmail-coins} /caused_by ?threat

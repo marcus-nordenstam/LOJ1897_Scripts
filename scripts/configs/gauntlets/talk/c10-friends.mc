@@ -117,7 +117,7 @@
 ; to him after it.
 (define-func asked-whats-new (?other)
   (bind @false ?asked)
-  (for-each ?ask (every {@self SAY (qs ? (news-for ?..)) ?other /succ})
+  (for-each ?ask (every {@self SAY (qs (news-for ?..)) ?other /succ})
     (if (any-happened-since (every {?other SAY ? @self /past}) ?ask)
         (then (bind @true ?asked) (break))))
   ?asked)
@@ -126,7 +126,7 @@
 ; him - with his own tidings when he had some, else its receipt.
 (define-func responded-to-tidings (?other)
   (bind @true ?responded)
-  (for-each ?line (every {?other SAY (msg /tidings ? ?..) @self /past})
+  (for-each ?line (every {?other SAY (msg /tidings ?..) @self /past})
     (if (unsubstantial (any {@self respond ?other ?line /succ}))
         (then (bind @false ?responded) (break))))
   ?responded)
@@ -134,7 +134,7 @@
 ; (has-more-anywhere ?participant) - a talk's has-more set still holds ?participant.
 (define-func has-more-anywhere (?participant)
   (bind @false ?more)
-  (for-each ?one (bb-public-every ? has-more ?participant)
+  (for-each ?one (bb-public-every ? bbk-has-more ?participant)
     (bind @true ?more)
     (break))
   ?more)

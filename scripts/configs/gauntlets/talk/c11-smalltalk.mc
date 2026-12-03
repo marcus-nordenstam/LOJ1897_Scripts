@@ -87,7 +87,7 @@
 ; responded to it.
 (define-func answered-smalltalk (?other)
   (bind @false ?answered)
-  (for-each ?line (every {?other SAY (msg /smalltalk ? ?..) @self /past})
+  (for-each ?line (every {?other SAY (msg /smalltalk ?..) @self /past})
     (if (substantial (any {@self respond ?other ?line /succ}))
         (then (bind @true ?answered) (break))))
   ?answered)

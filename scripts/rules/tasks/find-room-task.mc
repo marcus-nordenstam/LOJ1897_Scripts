@@ -12,7 +12,7 @@
   (belief-timeout 30 min)
   (tar ?)
   (aux [k building|unit] @object)
-  (preparatory)
+  (flags preparatory)
   (init (check (one-premises ?place)))
   (success-cond (find-room-known ?room ?place))
   (preemptive-or

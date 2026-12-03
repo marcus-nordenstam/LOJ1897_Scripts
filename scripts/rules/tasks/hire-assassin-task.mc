@@ -24,7 +24,7 @@
   (belief-timeout 1 h)
   (tar [k human] @object)
   (construed-act harm-act) (theme violent-to) (contradicts life)
-  (facets reportable_crime blackmailable)
+  (flags reportable-crime) (facets blackmailable)
   (role ?killer {?killer isa [k human], condition [k alive]}
                 {@self (labels-named-under [k acquaintance-ties]) ?killer /ever}
                 (!= ?killer ?victim)
@@ -33,9 +33,9 @@
       (try
         (when (or (spatial ?killer co-located @self) (spatial ?killer space)))
         (declare-utility always-pick)
-        (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self intent {@self kill ?victim}} {?killer kill ?victim}) ?killer}})))
+        (effects (maintain-intent {@self intent {@self SAY (msg /utterable {@self intent {@self kill ?victim}} {?killer kill ?victim}) ?killer}})))
 
       ; CONCLUDE once the solicitation has been spoken.
       (try
-        (belief {@self SAY (msg ? {@self intent {@self kill ?victim}} {?killer kill ?victim}) ?killer /succ /caused_by ?hire-assassin}
+        (belief {@self SAY (msg {@self intent {@self kill ?victim}} {?killer kill ?victim}) ?killer /succ /caused_by ?hire-assassin}
           (effects (set-outcome ?hire-assassin /succ)))))))

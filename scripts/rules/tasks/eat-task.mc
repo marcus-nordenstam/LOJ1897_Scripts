@@ -82,7 +82,7 @@
               (then (maintain-proposal {@self SERVE ?larder (free-hand)}))))))
     (try
       (role ?home {@self home ?home}
-        (belief -{@self SAY (msg ? {[k breakfast] held-on ?} {[k lunch] held-on ?} {[k supper] held-on ?}) ? /succ /caused_by ?eat}
+        (belief -{@self SAY (msg {[k breakfast] held-on ?} {[k lunch] held-on ?} {[k supper] held-on ?}) ? /succ /caused_by ?eat}
           (when (and (= ?place ?home) (at-meal-place ?place) (latch-eval (chance 0.25))))
           (effects
             (any <occasion-at [k breakfast] ?home>): ?breakfast
@@ -93,7 +93,7 @@
             (any <when ?supper>): ?supper-held
             (if (and (substantial ?breakfast-held) (substantial ?lunch-held) (substantial ?supper-held))
                 (then (maintain-intent
-                        {@self intent {@self SAY (msg /utterable [] {?breakfast held-on ?breakfast-held}
+                        {@self intent {@self SAY (msg /utterable {?breakfast held-on ?breakfast-held}
                                                   {?lunch held-on ?lunch-held}
                                                   {?supper held-on ?supper-held}) _}})))))))))
 

@@ -43,8 +43,9 @@
                   (effects
                     (maintain-proposal
                       {@self write-doc ?ltr
-                             (msg /written [/addressee ?betrayed-name /address ?cheater-address /author ?author_name]
-                                          {?cheater lover @self})}))))))
+                             (msg /written
+                                          {?cheater lover @self}
+                                          [/addressee ?betrayed-name /address ?cheater-address /author ?author_name])}))))))
 
           (try
             (when (latch-eval (chance (* 0.3 ?infidelity-disposition))))

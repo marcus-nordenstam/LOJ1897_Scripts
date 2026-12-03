@@ -16,7 +16,7 @@
   (cease (set-attr @self awareness [k awake]))
   (presentation
     (preroll 0.0) (in 0.0) (out 0.0))
-  (succeed-on-window-exit)
+  (flags succeed-on-window-exit)
   (duration (seconds (floor (sleep-duration-min)) min))
   (cap-outcome succ))
 

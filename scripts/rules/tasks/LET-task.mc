@@ -15,17 +15,17 @@
   (sequence
     (stage
       (effects
-        (if (bb-any ?LET listing)
-            (then (bind (bb-read ?LET listing) ?listing))
+        (if (bb-any ?LET bbk-listing)
+            (then (bind (bb-read ?LET bbk-listing) ?listing))
             (else (maintain-proposal {@self CREATE-ENTITY [k for-lease-listing]}:?CREATE-ENTITY
-                    [/postlude (bind (bb-read ?CREATE-ENTITY created) ?listing)
-                               (bb-write ?LET listing ?listing)])))))
+                    [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?listing)
+                               (bb-write ?LET bbk-listing ?listing)])))))
 
     (stage
       (effects
         (if (unsubstantial (attr ?listing writing))
             (then (maintain-proposal
-                    {@self write-doc ?listing (msg /written [] {?prop availability [k for-rent]})})))))
+                    {@self write-doc ?listing (msg /written {?prop availability [k for-rent]})})))))
 
     ; The listing goes on the agency's pile, which is where the agency keeps it - not on
     ; whichever pile @self happens to know of, from wherever he stands. Walk to it; then
@@ -43,5 +43,5 @@
     (stage
       (effects
         (begin-belief {?prop availability [k for-rent]})
-        (bb-clear ?LET listing)
+        (bb-clear ?LET bbk-listing)
         (set-outcome ?LET /succ)))))

@@ -3,7 +3,7 @@
 ; line he means for someone elsewhere keeps no turn here.
 
 (think give-up-turns
-  (role ?board (bb-public-every ?board turn @self)
+  (role ?board (bb-public-every ?board bbk-turn @self)
     (when (and (none {@self SAY ? ?}) (not (line-waits-on ?board))))
     (effects (turn-release ?board))))
 

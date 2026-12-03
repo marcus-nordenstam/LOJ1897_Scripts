@@ -56,9 +56,8 @@
 ; LARDER (the kitchen pile). The larder lives in the kitchen room, so it resolves the
 ; believed kitchen first (0 if the mind knows no kitchen).
 (define-func believed-home-food-count (?home)
-  (flip (spatial ?home room [k kitchen])
-        (believed-pile-count (spatial ?home room [k kitchen]) [k food])
-        0))
+  (spatial ?home room [k kitchen]): ?bhf-kitchen
+  (flip ?bhf-kitchen (believed-pile-count ?bhf-kitchen [k food]) 0))
 
 ; The kitchen-larder doctrine numbers, in PERSON-DAYS of food (1 prop = 1
 ; person-day; only a home supper consumes, so a 4-head household eats 4 per

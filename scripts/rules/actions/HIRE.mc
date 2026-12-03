@@ -8,7 +8,6 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self HIRE ?worker ?job-id}:?HIRE
-  (within-reach)
   (motor right-hand-motor)
   (track-skill-level [k personnel])
   (tar [k human] @object)

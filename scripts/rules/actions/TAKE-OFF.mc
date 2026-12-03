@@ -4,7 +4,6 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self TAKE-OFF ?article ?hand}:?TAKE-OFF
-  (within-reach)
   (sided aux left-hand-motor right-hand-motor)
   (duration 0.6)
   (presentation

@@ -9,7 +9,7 @@
   (motor body-motor)
   (track-skill-level [k gaming])
   (duration (seconds 90 min))
-  (kind_fold)          
+  (flags kind-fold)          
   (effects
     ; gambling-addiction is the standing DISPOSITION (a state) - and the amplifier
     ; gamble-urge feeds back into: accumulating ~0.5 per fire (~2 to morbid), it

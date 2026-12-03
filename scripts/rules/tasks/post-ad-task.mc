@@ -29,11 +29,11 @@
 
         (stage
           (effects
-            (if (bb-any ?post-ad ad)
-                (then (bind (bb-read ?post-ad ad) ?ad))
+            (if (bb-any ?post-ad bbk-ad)
+                (then (bind (bb-read ?post-ad bbk-ad) ?ad))
                 (else (maintain-proposal {@self CREATE-ENTITY [k job-posting]}:?CREATE-ENTITY
-                        [/postlude (bind (bb-read ?CREATE-ENTITY created) ?ad)
-                                   (bb-write ?post-ad ad ?ad)])))))
+                        [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ad)
+                                   (bb-write ?post-ad bbk-ad ?ad)])))))
 
         ; The notice is a DOC-TABLE: the job's kind, the org by name, the org's own reference for
         ; the seat, and where to present oneself - the book's own room, as its civic address
@@ -56,7 +56,7 @@
           (effects
             (if (unsubstantial (attr ?ad writing))
                 (then (maintain-proposal
-                        {@self write-doc ?ad (table-msg [] job_posting_doc_table [[job-kind ?jk] [org-name ?org-name] [job-id ?job-id] [apply-at ?apply-at]])})))))
+                        {@self write-doc ?ad (table-msg job_posting_doc_table [[job-kind ?jk] [org-name ?org-name] [job-id ?job-id] [apply-at ?apply-at]])})))))
 
         ; Back to the book: the notice stands on the board, and the firm's own record of
         ; that is a date on the seat's line. The act that stamps the page concludes into the
@@ -79,7 +79,7 @@
         (stage
           (effects
             (begin-belief {?org display-ad ?job})
-            (bb-clear ?post-ad ad)
+            (bb-clear ?post-ad bbk-ad)
             (set-outcome ?post-ad /succ)))))
 
     (try

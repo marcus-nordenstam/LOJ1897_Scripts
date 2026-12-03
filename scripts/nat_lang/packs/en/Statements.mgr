@@ -814,9 +814,9 @@ $form(FORM)
 ; POSSESSIVE RELATIONS EXPRESSED IN THE PASSIVE FORM
 ; e.g. john's mother is/was...
 
-; First-person possessive with any attribute (my X is Y)
+; A possessor with any attribute, said as one for every person (my X is Y, his X was Y)
 ; e.g. my game-role is npc, my mother is $mother
-" $my(PRONOUN) $rel(REL) $verb(VERB|be) $value(NP) "
+" $my(PRONOUN|/possessive) $rel(REL) $verb(VERB|be) $value(NP) "
 {$my(PRONOUN) /riders $verb(VERB|be) $rel(REL) $value(NP)}
 .
 
@@ -824,7 +824,7 @@ $form(FORM)
 ; regard toward the subject (the $value here) is `loves` or the slot's intent
 ; preference is `warm`. The MC belief shape is identical to the neutral form,
 ; so parsing accepts either; only the generation choice differs.
-" $my(PRONOUN) dear $rel(REL) is $value(NP) "
+" $my(PRONOUN|/possessive) dear $rel(REL) is $value(NP) "
 {$my(PRONOUN) /pres $rel(REL) $value(NP)}
 :: warm
 .
@@ -832,7 +832,7 @@ $form(FORM)
 ; Curt variant - "Mary, my mother" - drops the copula. The literal comma is
 ; tokenised as its own NL token; the bind-tokens ("++,") would only matter for
 ; generation glue, and on parse the matcher walks tokens left-to-right.
-" $value(NP) ++, $my(PRONOUN) $rel(REL) "
+" $value(NP) ++, $my(PRONOUN|/possessive) $rel(REL) "
 {$my(PRONOUN) /pres $rel(REL) $value(NP)}
 :: curt
 .
@@ -979,6 +979,38 @@ $form(FORM)
 .
 " someone $verb(VERB|see) $who(NP) $where(AT_PLACE) "
 {$who(NP) /riders $verb(VERB|see) @unknown @unknown /at $where(AT_PLACE)}
+.
+
+; EVIDENCE - what a thing tells (deception plan, "Evidence in talk"). A find whose finder nobody says
+; was someone's: "this knife was found on the cove path".
+" $obj(NP) $verb(VERB|be) found $where(AT_PLACE) $when(WHEN) "
+{(o /invent [k human]) /riders $verb(VERB|be) FIND $obj(NP) /at $where(AT_PLACE) /during $when(WHEN)}
+.
+" $obj(NP) $verb(VERB|be) found $where(AT_PLACE) "
+{(o /invent [k human]) /riders $verb(VERB|be) FIND $obj(NP) /at $where(AT_PLACE)}
+.
+" $sub_np(NP) $verb(VERB|find) $obj(NP) $where(AT_PLACE) "
+{$sub_np(NP) /riders $verb(VERB|find) FIND $obj(NP) /at $where(AT_PLACE)}
+.
+
+; The weapon that made a wound on a body, the wound's kind unsaid: "this knife made the wound on Silas
+; Brennan", "this knife made Silas Brennan's wound".
+" $sub_np(NP) made the wound on $victim(NP) "
+{$sub_np(NP) made-wound $victim(NP) @unknown}
+.
+" $sub_np(NP) made $victim(NP) ++'s wound "
+{$sub_np(NP) made-wound $victim(NP) @unknown}
+.
+
+; Whose a thing is: "this knife is yours", "these knives are yours", "you own this knife".
+" $obj(NP) $verb(VERB|be) yours "
+{?_you /riders $verb(VERB|be) own $obj(NP)}
+.
+" $obj(NP) $verb(VERB|be) mine "
+{?_I /riders $verb(VERB|be) own $obj(NP)}
+.
+" $sub_np(NP) $verb(VERB|own) $obj(NP) "
+{$sub_np(NP) /riders $verb(VERB|own) own $obj(NP)}
 .
 
 ; ACTS SEEN - what a man saw another do, said as the line asks: "she was drinking claret" in a
@@ -1244,6 +1276,38 @@ $form(FORM)
 :: realize-only
 .
 
+; TERMS - what a man sets the one he speaks to, said by him: the outcome he will bring about and the
+; condition it follows, an act said in the present ("unless you pay me", "whenever you tell me"), met
+; by the deadline's end ("by Friday") unless the terms are standing.
+" $out(ST|/mood|/will) unless $cond(ST|/mood|/pres) by $by(DEADLINE|/bare) "
+{?_I /pres terms ?_you (consequence (none $cond(ST|/mood|/pres)) $out(ST|/mood|/will) $by(DEADLINE|/bare))}
+.
+" $out(ST|/mood|/will) whenever $cond(ST|/mood|/pres) "
+{?_I /pres terms ?_you (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) @ongoing)}
+.
+" $out(ST|/mood|/will) if $cond(ST|/mood|/pres) by $by(DEADLINE|/bare) "
+{?_I /pres terms ?_you (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) $by(DEADLINE|/bare))}
+.
+; Anyone's terms told back are said the same: the clauses name the maker and the hearer.
+" $out(ST|/mood|/will) unless $cond(ST|/mood|/pres) by $by(DEADLINE|/bare) "
+{? /pres terms ? (consequence (none $cond(ST|/mood|/pres)) $out(ST|/mood|/will) $by(DEADLINE|/bare))}
+:: realize-only
+.
+" $out(ST|/mood|/will) whenever $cond(ST|/mood|/pres) "
+{? /pres terms ? (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) @ongoing)}
+:: realize-only
+.
+" $out(ST|/mood|/will) if $cond(ST|/mood|/pres) by $by(DEADLINE|/bare) "
+{? /pres terms ? (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) $by(DEADLINE|/bare))}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|pay) $obj(NP) "
+{$sub_np(NP) pay $obj(NP) ?}
+.
+" $sub_np(NP) $verb(VERB|expose) $obj(NP) "
+{$sub_np(NP) expose $obj(NP)}
+.
+
 ; STATE-SENTENCES
 
 ; An intent to kill names the man meant when the speaker names him, else "someone".
@@ -1384,7 +1448,7 @@ $form(FORM)
 {$sub_np(NP) /pres skill-level $kind(KIND|/isa|domain) [k competent|proficient|virtuoso]} .
 
 ; --- KNOWN ABSENCE -----------------------------------------------------------
-; What a man knows he lacks: a question about a (self-known) state of his own that comes up
+; What a man knows he lacks: a question about a (flags self-known) state of his own that comes up
 ; short is answered with the searched clause negated, the asked field a wildcard. The asked
 ; rungs pick the wording, so each phrasing of the question gets its own answer.
 " $sub_np(NP) can't do anything "

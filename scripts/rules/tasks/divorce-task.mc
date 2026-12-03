@@ -18,7 +18,7 @@
 (task {@self divorce ?partner}:?divorce
   (exclusive-group pursuit)
   (belief-timeout 2 h)
-  (facets gossip-worthy news-worthy) (tell-rank 8)
+  (flags news-worthy) (facets gossip-worthy) (tell-rank 8)
   (tar [k human] @object)
   (init
     (expect {?partner gender [k female]} "divorce: only a husband puts a wife away"))
@@ -26,8 +26,8 @@
     (stage
       (when (spatial ?partner co-located @self))
       (effects
-        (if -{@self SAY (msg ? {@self /not spouse ?partner}) ?partner /succ /caused_by ?divorce}
-            (then (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self /not spouse ?partner}) ?partner}})))))
+        (if -{@self SAY (msg {@self /not spouse ?partner}) ?partner /succ /caused_by ?divorce}
+            (then (maintain-intent {@self intent {@self SAY (msg /utterable {@self /not spouse ?partner}) ?partner}})))))
     (stage
       (effects
         (end-belief {@self spouse ?partner})

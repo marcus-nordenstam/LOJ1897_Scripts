@@ -129,18 +129,18 @@
 (define-func adopt-heard-content (?SAY)
   (bind ?SAY.target ?msg)
   (bind ?SAY.subject ?speaker)
-  (if (matches ?msg (formulaic ? opening-phrase authority ?..))
+  (if (matches ?msg (formulaic opening-phrase authority ?..))
       (then (adopt-authority-introduction ?msg ?speaker ?SAY)))
-  (if (matches ?msg (msg ? @unknown))
+  (if (matches ?msg (msg @unknown))
       (then (adopt-not-knowing ?speaker ?SAY)))
-  (if (or (matches ?msg (formulaic ? refusal answer)) (matches ?msg (formulaic ? refusal decorum))
-          (matches ?msg (formulaic ? refusal closed))
-          (matches ?msg (formulaic ? refusal speak_ill_of_dead)) (matches ?msg (formulaic ? rebuff answer)))
+  (if (or (matches ?msg (formulaic refusal answer)) (matches ?msg (formulaic refusal decorum))
+          (matches ?msg (formulaic refusal closed))
+          (matches ?msg (formulaic refusal speak_ill_of_dead)) (matches ?msg (formulaic rebuff answer)))
       (then (adopt-withholding ?speaker ?SAY)))
   ; A QUESTION is not a claim. The heard {asker SAY (qs ..)} record IS the
   ; deliverable - respond answers it straight off that record - and adopting the
   ; asked pattern would turn a man's question into this listener's belief.
-  (if (or (matches ?msg (qs ?..)) (matches ?msg (msg ? @unknown)))
+  (if (or (matches ?msg (qs ?..)) (matches ?msg (msg @unknown)))
     (then
       ; A question names whom it asks about: the talk notes those @self holds, so a pronoun after
       ; it can mean them.
@@ -181,12 +181,13 @@
 
 ; (owed-reply ?line) - the line ?line, heard now, is owed a reply by @self: its kind is owed wherever
 ; it is said (a question, a flirt), or, presented, owed from a participant of the talk he is in - but not a
-; statement that answers what he asked.
+; statement that answers what he asked, unless it presses him on a crime of his (pressing-statement,
+; funcs/talk.mc), which he answers whatever he was waiting on.
 (define-func owed-reply (?line)
   (bind ?line.subject ?speaker)
   (bind (line-kind ?line) ?kind)
   (and (neq ?speaker @self)
-       (not (and (eq ?kind statement) (is-belief (awaited-inquire ?speaker))))
+       (not (and (eq ?kind statement) (is-belief (awaited-inquire ?speaker)) (not (pressing-statement ?line))))
        (or (has-facet ?kind answer-owed)
            (and (has-facet ?kind answer-owed-in-talk) (presented-lod) (in-same-talk @self ?speaker)))))
 

@@ -4,7 +4,6 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self STRIKE-ADVERT ?reg ?job-id}:?STRIKE-ADVERT
-  (within-reach)
   (motor right-hand-motor)
   (track-skill-level [k personnel])
   (tar [k document] @object)

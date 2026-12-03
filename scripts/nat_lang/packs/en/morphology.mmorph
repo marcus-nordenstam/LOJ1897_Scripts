@@ -48,8 +48,8 @@ clock-forgotten: some time that day
 ; When a thing was, as a told time: its day by how far it lies from today - within a day its own word
 ; (`day-word: <offset> <words>`), or the words a part of that day has (`day-part: <offset> <hour> <words>`,
 ; the part from that hour as `clock-part:` lists them); within a week its weekday (`weekday: <n> <name>`,
-; Sunday first, said by `weekday-say: past|future`, {w} the weekday); further, its date (`date-say:`, {d}
-; the date). A time on the dial is said `clock-at:` ({t}); with a day-part's words after it (`when-part:`,
+; Sunday first, said by `weekday-say: past|future`, {w} the weekday); in the week before that, past, its
+; weekday by `weekday-say: before-last`; further, its date (`date-say:`, {d} the date). A time on the dial is said `clock-at:` ({t}); with a day-part's words after it (`when-part:`,
 ; {p} the words), with any other day's before it (`when-day:`, {d} the day). Its day goes unsaid when the
 ; talk is about that day.
 day-word: -1 yesterday
@@ -77,6 +77,7 @@ weekday: 6 Friday
 weekday: 7 Saturday
 weekday-say: past last {w}
 weekday-say: future next {w}
+weekday-say: before-last the {w} before last
 date-say: on {d}
 clock-at: at {t}
 when-part: {t} {p}

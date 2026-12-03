@@ -15,11 +15,11 @@
 
     (stage
       (effects
-        (if (bb-any ?prepare-application application)
-            (then (bind (bb-read ?prepare-application application) ?app))
+        (if (bb-any ?prepare-application bbk-application)
+            (then (bind (bb-read ?prepare-application bbk-application) ?app))
             (else (maintain-proposal {@self CREATE-ENTITY [k application]}:?CREATE-ENTITY
-                    [/postlude (bind (bb-read ?CREATE-ENTITY created) ?app)
-                               (bb-write ?prepare-application application ?app)])))))
+                    [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?app)
+                               (bb-write ?prepare-application bbk-application ?app)])))))
 
     ; The paper must be WITHIN REACH - the very thing WRITE checks - so the stage that
     ; proposes WRITE is what guarantees it. An errand interrupted mid-doc-table leaves the
@@ -39,12 +39,13 @@
         (bind (time date) ?today)
         (if (unsubstantial (attr ?app writing))
             (then (maintain-proposal
-                    {@self write-doc ?app (table-msg [/addressee ?orgName /address ?wpAddress]
+                    {@self write-doc ?app (table-msg
                                                  application_doc_table
                                                  [[applicant ?myName] [home ?myAddress]
                                                   [job-kind ?jk] [org-name ?orgName]
-                                                  [job-id ?line] [date ?today]])})))))
+                                                  [job-id ?line] [date ?today]]
+                                                 [/addressee ?orgName /address ?wpAddress])})))))
 
     (stage
-      (effects (bb-clear ?prepare-application application)
+      (effects (bb-clear ?prepare-application bbk-application)
                (set-outcome ?prepare-application /succ)))))

@@ -62,9 +62,7 @@
       (tolerate (random-unheld-kind-target ?father interest interest)): ?df
       (cond
         (case (is-kind ?dm)
-          (if (and (is-kind ?df) (chance 0.5))
-              (then (begin-belief {@self interest ?df}))
-              (else (begin-belief {@self interest ?dm}))))
+          (begin-belief {@self interest (flip (and (is-kind ?df) (chance 0.5)) ?df ?dm)}))
         (case (is-kind ?df)
           (begin-belief {@self interest ?df})))
       )))

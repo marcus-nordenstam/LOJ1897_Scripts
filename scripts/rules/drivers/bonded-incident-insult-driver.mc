@@ -93,4 +93,4 @@
       (declare-utility want)
 
       (effects
-        (begin-intent {@self intent {@self SAY (msg /utterable /insult [] ?barb) ?victim}})))))
+        (begin-intent {@self intent {@self SAY (msg /utterable /insult ?barb) ?victim}})))))

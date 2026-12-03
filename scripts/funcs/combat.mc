@@ -9,8 +9,8 @@
 
 
 ; (land-blow): ONE roll of the striker's own body - adrenaline surges, and strength,
-; dexterity and drink decide whether the blow lands (hit), glances (graze) or misses. A
-; miss posts `whiffed` on the striker. Answers hit / graze / miss.
+; dexterity and drink decide whether the blow lands (hit), glances (graze) or misses.
+; Answers hit / graze / miss.
 (define-func land-blow ()
   (set-attr @self adrenaline 1)
   (clamp (+ 0.45
@@ -19,8 +19,6 @@
             (* -1.2 (attr @self intoxication)))
          0.02 0.98): ?p
   (rng-unit): ?u
-  (if (>= ?u (+ ?p 0.30))
-      (then (bb-public-maintain @self whiffed @self k-whiff-ttl-seconds)))
   (cond
     (case (< ?u ?p) hit)
     (case (< ?u (+ ?p 0.30)) graze)
@@ -51,7 +49,3 @@
   (record-crime @self ?foe ?method kill @u @u)
   (set-attr ?foe death-cause [k violence])
   (die ?foe))
-
-; A whiffing attacker is easier to slip: a clean miss posts `whiffed` on the
-; attacker (publicly observable), read by the flee roll as a recent-clumsiness bonus.
-(define-const k-whiff-ttl-seconds 3600)

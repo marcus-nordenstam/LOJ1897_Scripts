@@ -8,7 +8,6 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self POUR ?source ?vessel}:?POUR
-  (within-reach)
   (motor right-hand-motor)
   (tar @excl)
   (duration 0.8)

@@ -14,7 +14,7 @@
 (task {@self expose ?victim}:?expose
   (exclusive-group pursuit)
   (belief-timeout 30 min)
-  (facets gossip-worthy news-worthy) (tell-rank 6)
+  (flags news-worthy) (facets gossip-worthy) (tell-rank 6)
   (tar @pattern)
   (construed-act expose-act betray-act wrong-act) (contradicts privacy)
   (and
@@ -30,16 +30,16 @@
             (effects (maintain-proposal {@self enter-building ?vhome}))))))
     (try
       (belief -{@self spouse ?victim}
-                  -{@self SAY (msg ? {?victim lover ?}) ?victim /succ /caused_by ?expose}
+                  -{@self SAY (msg {?victim lover ?}) ?victim /succ /caused_by ?expose}
         (role ?partner {?victim lover|HAVE-SEX-WITH ?partner /ever}
                        -{?victim spouse ?partner /ever}
                        -{@self spouse ?partner}
                        (select (policy first-match))
           (when (or (spatial ?victim co-located @self) (spatial ?victim space)))
           (declare-utility always-pick)
-          (effects (maintain-intent {@self intent {@self SAY (msg /utterable [] {?victim lover ?partner}) ?victim}})))))
+          (effects (maintain-intent {@self intent {@self SAY (msg /utterable {?victim lover ?partner}) ?victim}})))))
     (try
-      (belief {@self SAY (msg ? {?victim lover ?}) ?victim /succ /caused_by ?expose}
+      (belief {@self SAY (msg {?victim lover ?}) ?victim /succ /caused_by ?expose}
         (effects
           ; TELEPATHY - this pushed the secret into every other mind. The SAY above is
           ; already the honest channel; the spread belongs to the hearers' own adoption.

@@ -5,8 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self BREAK-WINDOW ?win}:?BREAK-WINDOW
-  (within-reach)
-  (salient)
+  (flags salient)
   (salient-after 2 h)
   (salient-around 100 1 h)
   (motor body-motor)

@@ -49,7 +49,7 @@
     ; (a pile's contents are learned by observing them and by no other route), so `nothing
     ; on top` is never a fact he can hold - only the answer a fresh look gives back.
     (try
-      (role -?document [k document] (= (bb-read ?document from-stack) ?stack))
+      (role -?document [k document] (= (bb-read ?document bbk-from-stack) ?stack))
       (when (unknown (spatial ?stack top)))
       (effects
         (tolerate (observe (spatial ?stack top /env)): ?fresh-top)
@@ -59,16 +59,16 @@
     ; FULL CIRCLE: the first doc re-filed is back on top, so every original has been seen.
     (try
       (role ?circled-top (spatial ?stack top)
-            (= ?circled-top (bb-read ?stack-browse cycle-end))
-        (role -?document [k document] (= (bb-read ?document from-stack) ?stack))
+            (= ?circled-top (bb-read ?stack-browse bbk-cycle-end))
+        (role -?document [k document] (= (bb-read ?document bbk-from-stack) ?stack))
         (effects (set-outcome ?stack-browse /succ))))
 
     ; HE IS KEEPING IT: the body claimed the doc and it is in his hand, so the errand is
     ; done and he walks away with it.
     (try
-      (role ?doc [k document] (= (bb-read ?doc from-stack) ?stack)
+      (role ?doc [k document] (= (bb-read ?doc bbk-from-stack) ?stack)
             (spatial ?doc held-by @self)
-            (bb-any ?stack-browse keep)
+            (bb-any ?stack-browse bbk-keep)
         (effects (set-outcome ?stack-browse /succ))))
 
     ; THE LIFT: one paper at a time - the negated role is "I am not already working one off this
@@ -76,10 +76,10 @@
     ; rather than a reach, so without the co-location gate he lifts from across town.
     (try
       (role ?lift-top (spatial ?stack top)
-            (!= ?lift-top (bb-read ?stack-browse cycle-end))
-        (role -?document [k document] (= (bb-read ?document from-stack) ?stack))
+            (!= ?lift-top (bb-read ?stack-browse bbk-cycle-end))
+        (role -?document [k document] (= (bb-read ?document bbk-from-stack) ?stack))
         (belief (spatial @self can-reach ?stack)
-                    (bb-none ?stack-browse keep)
+                    (bb-none ?stack-browse bbk-keep)
           ; A HAND TO LIFT IT WITH. stack-take asserts one is free - a proposer reaching with
           ; full hands is an authoring error, and this is the only rung that proposes it. The
           ; round simply waits: whatever he is holding is something he came here carrying, and
@@ -90,7 +90,7 @@
 
     ; ONE DOC: do the caller's work, then re-file it.
     (sequence
-      (role ?doc [k document] (= (bb-read ?doc from-stack) ?stack)
+      (role ?doc [k document] (= (bb-read ?doc bbk-from-stack) ?stack)
         (belief (spatial @self can-reach ?stack)
 
           ; THE CALLER'S WORK. ?item is what the body's .?item resolves to - it is named here,
@@ -104,7 +104,7 @@
           ; back. A stage that mints nothing falls through, which is how both of those pass.
           (stage
             (effects
-              (if (and (spatial ?doc held-by @self) (bb-none ?stack-browse keep))
+              (if (and (spatial ?doc held-by @self) (bb-none ?stack-browse bbk-keep))
                   (then (maintain-proposal {@self STACK-BURY ?doc ?stack}
-                            [/postlude (if (not (bb-any ?stack-browse cycle-end))
-                                          (then (bb-write ?stack-browse cycle-end ?doc)))]))))))))))
+                            [/postlude (if (not (bb-any ?stack-browse bbk-cycle-end))
+                                          (then (bb-write ?stack-browse bbk-cycle-end ?doc)))]))))))))))

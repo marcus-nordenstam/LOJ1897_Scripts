@@ -3,6 +3,6 @@
 ; half-sibling into his own when both are held (funcs/family.mc).
 ; ----------------------------------------------------------------------------
 
-(reflex {?sibling sibling|brother|sister|half-sibling ?other}
+(reflex {?sibling sibling ?other}
   (when (dirty-born))
   (effects (sibling-families ?sibling ?other @false)))

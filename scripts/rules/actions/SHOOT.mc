@@ -5,7 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self SHOOT ?foe}:?SHOOT
-  (salient)
+  (flags salient)
   (salient-after 2 h)
   (salient-around 100 1 h)
   (motor body-motor)

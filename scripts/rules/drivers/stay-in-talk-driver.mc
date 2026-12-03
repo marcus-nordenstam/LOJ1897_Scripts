@@ -33,14 +33,14 @@
 ; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's, or one
 ; from a man he answers to.
 (define-func obligation-hail (?speaker)
-  (or (matches ?speaker <a-lawman>) (matches ?speaker <an-authority-over @self>)))
+  (or (matches ?speaker <a-lawman>) (matches ?speaker <what-authority-over @self>)))
 
 ; (said-all ?talk) - nobody in ?talk has anything left to say, @self included. A man whose hail
 ; still stands in it, or the man it hails, has yet to say what he came for.
 (define-func said-all (?talk)
   (if (substantial ?talk)
       (then (and (not (agenda-for ?talk))
-                 (bb-public-none ?talk has-more)
+                 (bb-public-none ?talk bbk-has-more)
                  (unsubstantial (bb-public-any ?talk bbk-hail))))
       (else @false)))
 

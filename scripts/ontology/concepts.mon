@@ -3,6 +3,23 @@
 (.abstract concept
   (.. nothing something someone)
 
+  ; The content facets: what a kind can do or be used for, beside what it is, read only by rules
+  ; ((facet-labels ..), (worthy ..)) - each a free bit of the kind's facet mask, taken in this order. The
+  ; engine's own facets are (.flags ..) words. Under the engine's core facet kind.
+  (facet
+    (.. public-space      ; open-to-public premises: a shop, a pub, a church
+        precipitous       ; has a lethal drop
+        pierce slash chop bludgeon strangle smother ; can be used to kill this way
+        ignite burn-fuel  ; an ignition source; a combustible fuel
+        gambling          ; a game played for money
+        conspicuous       ; a purchase the seller remembers: firearms, toxins, explosives
+        blackmailable     ; an act whose disclosure would shame the actor
+        nav-locked        ; a nav-gate value that keeps its barrier shut to every body
+        gossip-worthy     ; beliefs about a third party worth passing on
+        self-disclosable  ; beliefs about oneself worth telling one getting to know him
+        answer-owed       ; a line class its hearer owes an answer wherever it is said
+        answer-owed-in-talk)) ; a line class owed an answer only from one in his talk
+
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
   ; the sky is a quality, its own value kind.
   (weather
@@ -38,17 +55,17 @@
 
   ; A movable barrier's leaf position (@excl - one at a time): ajar = a passable gap,
   ; shut = the leaf drawn to (still openable if unlocked). The opening-status attr
-  ; on a door / window / drawer, perceived on sight. A barrier holding a nav_passable
+  ; on a door / window / drawer, perceived on sight. A barrier holding a nav-passable
   ; value lets a body through the opening it closes.
   (opening-status
-    (ajar (.facets nav_passable))
+    (ajar (.flags nav-passable))
     (.. shut))
 
   ; A barrier's lock state (@excl). The lock-status attr on a door / window / drawer;
   ; a part loads unlocked. Perceived on sight so a thief can case it. A shut barrier
-  ; holding a nav_locked value stops every walk that meets it.
+  ; holding a nav-locked value stops every walk that meets it.
   (lock-status
-    (locked (.facets nav_locked))
+    (locked (.facets nav-locked))
     (.. unlocked))
 
   ; Structural integrity of a barrier (@excl - distinct from the life-state
@@ -56,7 +73,7 @@
   ; or smashed, then broken - a permanent passable gap however the leaf stands. Perceived.
   (integrity
     (.. intact)
-    (broken (.facets nav_passable)))
+    (broken (.flags nav-passable)))
 
   ; Discretion of an acquisition (@excl): covert = leave no trace to me (steal /
   ; hire someone), overt = the ordinary open purchase. Rides the aux of an acquire
@@ -86,7 +103,7 @@
   ; and never ended, superseding the prop's default alive.
   (condition
     (.. alive)
-    (dead (.facets gossip-worthy))
+    (dead (.flags dead) (.facets gossip-worthy))
     (.. consumed))
 
   ; Consciousness (@excl), HUMAN-NPC only - the awareness attr is listed
@@ -94,7 +111,8 @@
   ; a subdue blow writes unconscious, and waking / recovery writes awake back.
   ; The physical-mobility classifier reads the awareness attr for bedridden.
   (awareness
-    (.. awake asleep unconscious))
+    (awake (.flags awake))
+    (.. asleep unconscious))
 
   ; Interment (@excl), HUMAN-NPC only. Default unburied; the burial rite
   ; mints buried (belief-only - the rite destroys the entity), which supersedes
@@ -448,7 +466,7 @@
           ; are the specific Victorian head titles, so a bank's banker, a museum's
           ; curator etc. is-a head-of-non-household-org (the social-marker test).
           (head-of-non-household-org
-            ; business owner-heads (may-own in occupations.mc)
+            ; business owner-heads
             (.. proprietor banker industrialist merchant solicitor apothecary-job editor house-agent
                       landlord)
             ; public-institution heads - one per org, distinct from their
@@ -829,43 +847,43 @@
   ; the motor index: legs-motor is the base layer, and mind-motor - the motor that drives no bone -
   ; must be declared last (init_motor_set checks it).
   (motor
-    (legs-motor (.motor))
-    (head-motor (.motor))
-    (right-hand-motor (.motor))
-    (left-hand-motor (.motor))
-    (mouth-motor (.motor))
-    (eyes-motor (.motor))
-    (eyelid-motor (.motor))
-    (body-motor (.motor))
-    (face-motor (.motor))
-    (right-arm-motor (.motor))
-    (left-arm-motor (.motor))
-    (mind-motor (.motor)))
+    (legs-motor (.flags motor))
+    (head-motor (.flags motor))
+    (right-hand-motor (.flags motor))
+    (left-hand-motor (.flags motor))
+    (mouth-motor (.flags motor))
+    (eyes-motor (.flags motor))
+    (eyelid-motor (.flags motor))
+    (body-motor (.flags motor))
+    (face-motor (.flags motor))
+    (right-arm-motor (.flags motor))
+    (left-arm-motor (.flags motor))
+    (mind-motor (.flags motor)))
 
   ; How a thing is: each child is a value kind a state, an attr or a (describes ..) holds, and its
   ; values are the kinds under it (blonde is-a hair-color).
   (quality
     ; A look too far to tell black from brown takes in only that the colour is dark: dark-color and
-    ; light-color are (coarse).
+    ; light-color are (flags coarse).
     (color
-      (dark-color (.coarse)
+      (dark-color (.flags coarse)
         (.. black brown))
-      (light-color (.coarse)
+      (light-color (.flags coarse)
         (.. white grey))
       (.. blue green red))
     ; A man's own colouring, each its own family, never the colour of a thing.
     ; How each persists: (persistence ..) - a man's gender, eyes, nose and height never change, he grows
     ; only balder and older, and his hair colour and girth change seldom; the rest as they will.
     (hair-color (.persistence rarely)
-      (dark-haired (.coarse)
+      (dark-haired (.flags coarse)
         (.. black-haired brown-haired auburn-haired))
-      (fair-haired (.coarse)
+      (fair-haired (.flags coarse)
         (.. blonde grey-haired white-haired))
       (.. red-haired))
     (eye-color (.persistence fixed)
-      (dark-eyed (.coarse)
+      (dark-eyed (.flags coarse)
         (.. brown-eyed))
-      (light-eyed (.coarse)
+      (light-eyed (.flags coarse)
         (.. grey-eyed))
       (.. blue-eyed green-eyed hazel-eyed))
     (hair-amount (.persistence one-way)
@@ -903,6 +921,10 @@
       (.. hot-tempered callous cruel selfish))
     (sky
       (.. clear overcast cloudy))
+    ; How formally a line is said to its listener, least formal first: what (with-register ..) sets
+    ; and a phrasebook formality: row reads.
+    (formality
+      (.. intimate familiar formal deferential))
     ; Roles an NPC self-identifies as. Held as {@self role
     ; <role>} self-beliefs; derived by the role classifiers from
     ; substrate state (kids -> parent, spouse -> spouse, job -> worker,
@@ -1093,7 +1115,7 @@
     ; "guardian is the legal guardian of ward". Inclusive bond
     ; (multiple wards possible). The case study's Ashcombe/Clara pair
     ; uses this for the pre-perpetration relationship.
-    (.. ward neighbour enemy)
+    (.. ward neighbour)
     ; talk-to: on-speaking-terms social contact (appears in the relationship
     ; ground-alt alongside friend/acquaintance). A human-human bond.
     (.. talk-to)

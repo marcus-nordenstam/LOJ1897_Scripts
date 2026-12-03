@@ -47,7 +47,7 @@
 ; weather under ?label.
 (define-func weather-remarked (?speaker ?label)
   (bind @false ?remarked)
-  (for-each ?line (every {?speaker SAY (msg /smalltalk ? ?..) @self /past})
+  (for-each ?line (every {?speaker SAY (msg /smalltalk ?..) @self /past})
     (bind (nth k-msg-first-content-field ?line.target) ?said)
     (if (and (is-clause ?said) (eq ?said.label ?label))
         (then (bind @true ?remarked) (break))))

@@ -17,7 +17,7 @@
   (belief-timeout 1 h)
   (preconditions (knows-thing-in [k outgoing-mail-stack] (any <what-home @self>)))
   (aspect labour)
-  (preparatory)
+  (flags preparatory)
   (tar [k job] @object)
   (sequence
     (role ?home {@self home ?home}

@@ -12,6 +12,6 @@
   (presentation
     (preroll 0.0) (in 0.2) (out 0.2))
   (init
-    (bb-public-write ?giver receiving @self))
+    (bb-public-write ?giver bbk-receiving @self))
   (cease
-    (bb-public-clear ?giver receiving)))
+    (bb-public-clear ?giver bbk-receiving)))

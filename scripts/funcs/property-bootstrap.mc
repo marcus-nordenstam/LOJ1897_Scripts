@@ -114,7 +114,7 @@
   (for-each ?b (env-entities [k building])
     (attr ?b address): ?slr-addr
     (create-entity [k title-deed] ?slr-room): ?slr-deed
-    (set-writing ?slr-deed (table-msg [] title_deed_doc_table [[building ?slr-addr]]))
+    (set-writing ?slr-deed (table-msg title_deed_doc_table [[building ?slr-addr]]))
     (push ?slr-deed ?slr-stack)))
 
 ; Labour market: the staff establishment an org carries when nothing authors one. The
@@ -149,7 +149,7 @@
     (set-attr ?fa-book title ?fa-name)
     (attr ?fa-wp address): ?fa-addr
     (kind ?fa-book): ?fa-book-kind
-    (set-writing ?art (table-msg [] articles_doc_table [[org-kind ?fa-kind] [org-name ?fa-name]
+    (set-writing ?art (table-msg articles_doc_table [[org-kind ?fa-kind] [org-name ?fa-name]
                                                 [workplace ?fa-addr] [register ?fa-book-kind]]))
     (head (env-entities [k incorporation-stack])): ?fa-ist
     (check ?fa-ist)
@@ -191,12 +191,11 @@
   (for-each ?room (spatial ?place rooms /env)
     (if (is-spot ?found) (then (break)))
     (for-each ?surface (spatial ?room contents [k furniture] /env)
-      (if (or (is-a ?surface [k writing-desk]) (is-a ?surface [k table]))
+      (if (and (or (is-a ?surface [k writing-desk]) (is-a ?surface [k table]))
+               (find-spot ?kind [/on_top_of ?surface]): ?spot)
         (then
-          (if (find-spot ?kind [/on_top_of ?surface]): ?spot
-            (then
-              (bind ?spot ?found)
-              (break)))))))
+          (bind ?spot ?found)
+          (break)))))
   ?found)
 
 ; Where world-gen sets a new ?kind down in ?place: on a table (seed-table-spot), else a room's floor.

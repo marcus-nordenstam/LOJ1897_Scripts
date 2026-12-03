@@ -14,7 +14,7 @@
 
 (define-func turn-held-idle ()
   (bind @nothing ?held)
-  (for-each ?board (bb-public-every ? turn @self)
+  (for-each ?board (bb-public-every ? bbk-turn @self)
     (if (holds-turn-idle ?board) (then (bind ?board ?held) (break))))
   ?held)
 

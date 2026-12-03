@@ -3,10 +3,12 @@
   (eq ?d (time date)))
 
 (define-func date-before-today (?d)
-  (or (< (year ?d) (year (time date)))
-      (and (= (year ?d) (year (time date)))
-           (or (< (month ?d) (month (time date)))
-               (and (= (month ?d) (month (time date)))
+  (year (time date)): ?dbt-year
+  (month (time date)): ?dbt-month
+  (or (< (year ?d) ?dbt-year)
+      (and (= (year ?d) ?dbt-year)
+           (or (< (month ?d) ?dbt-month)
+               (and (= (month ?d) ?dbt-month)
                     (< (day ?d) (day (time date))))))))
 
 ; (occasion-held-on ?date ?from ?to) - the hours of ?date from hour ?from until hour ?to, an

@@ -18,15 +18,15 @@
       (role ?home {@self home ?home})
       (bind (spatial ?home room [k kitchen]) ?kitchen)
       (effects
-        (if (and (not (bb-any ?give-birth child)) (not (spatial @self space ?kitchen)))
+        (if (and (not (bb-any ?give-birth bbk-child)) (not (spatial @self space ?kitchen)))
             (then (maintain-proposal {@self enter-room ?kitchen})))))
     (stage
       (effects
-        (if (bb-any ?give-birth child)
-            (then (bind (bb-read ?give-birth child) ?child))
+        (if (bb-any ?give-birth bbk-child)
+            (then (bind (bb-read ?give-birth bbk-child) ?child))
             (else (maintain-proposal {@self GIVE-BIRTH ?home}:?GIVE-BIRTH
-                    [/postlude (bind (bb-read ?GIVE-BIRTH created) ?child)
-                               (bb-write ?give-birth child ?child)])))))
+                    [/postlude (bind (bb-read ?GIVE-BIRTH bbk-created) ?child)
+                               (bb-write ?give-birth bbk-child ?child)])))))
 
     (stage
       (effects
@@ -41,7 +41,7 @@
       (effects
         (if (unsubstantial (name ?child))
             (then (maintain-proposal {@self CHRISTEN ?child ?family-name}:?CHRISTEN
-                    [/postlude (begin-belief {?child name (bb-read ?CHRISTEN name)})])))))
+                    [/postlude (begin-belief {?child name (bb-read ?CHRISTEN bbk-name)})])))))
 
     (stage
       (effects

@@ -7,7 +7,7 @@
   (exclusive-group pursuit)
   (belief-timeout 1 d)
   (tar [k human] @object)
-  (facets reportable_crime blackmailable)
+  (flags reportable-crime) (facets blackmailable)
   (try
     (role ?victim {?victim condition [k dead]}
       (effects (set-outcome ?kill /succ)))))

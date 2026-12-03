@@ -8,7 +8,7 @@
 ; The begun-then-ended {@self HAVE-SEX-WITH ?paramour} act-belief IS the record on
 ; the actor's side (the engine ends it here at completion, stamping the interval);
 ; this body writes the reciprocal record on the paramour and advances the mutual
-; attraction. HAVE-SEX-WITH carries the (abduct) decoration, so committing it lets
+; attraction. HAVE-SEX-WITH carries the (flags abduct) decoration, so committing it lets
 ; a co-present witness abduce the {cheater lover paramour} bond.
 ; ----------------------------------------------------------------------------
 

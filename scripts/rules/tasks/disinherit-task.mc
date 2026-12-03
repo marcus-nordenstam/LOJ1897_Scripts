@@ -21,7 +21,7 @@
 (task {@self disinherit ?victim}:?disinherit
   (exclusive-group pursuit)
   (belief-timeout 1 h)
-  (facets gossip-worthy news-worthy) (tell-rank 1)
+  (flags news-worthy) (facets gossip-worthy) (tell-rank 1)
   (tar [k human] @object)
   (construed-act abandonment-act wrong-act) (contradicts kin-loyalty)
   (and
@@ -38,11 +38,11 @@
       (when (or (spatial ?victim co-located @self) (spatial ?victim space)))
       (declare-utility always-pick)
       (effects
-        (maintain-intent {@self intent {@self SAY (msg /utterable [] {@self disinherit ?victim}) ?victim}})))
+        (maintain-intent {@self intent {@self SAY (msg /utterable {@self disinherit ?victim}) ?victim}})))
 
     ; OUTCOME: the disinheritance was announced.
     (try
-      (belief {@self SAY (msg ? {@self disinherit ?victim}) ?victim /succ /caused_by ?disinherit}
+      (belief {@self SAY (msg {@self disinherit ?victim}) ?victim /succ /caused_by ?disinherit}
         (effects (set-outcome ?disinherit /succ))))
 
     ; ABANDON: the victim died before it could be announced.

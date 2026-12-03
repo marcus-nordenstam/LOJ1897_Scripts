@@ -212,26 +212,26 @@
 ; not yet have a specific rule for.
 
 " i'd rather not say "
-(formulaic [] refusal answer) .
+(formulaic refusal answer) .
 " i'll not say "
-(formulaic [] refusal answer) .
+(formulaic refusal answer) .
 " i prefer not to discuss it "
-(formulaic [] refusal answer) .
+(formulaic refusal answer) .
 " it is not fit to speak of "
-(formulaic [] refusal decorum) .
+(formulaic refusal decorum) .
 ; Asked the same again, he closes it (deception plan, Knowers: it does not repeat).
 " i've said all I'll say on that "
-(formulaic [] refusal closed) .
+(formulaic refusal closed) .
 
 ; A REBUFF of a question denies that the asker may ask it (deception plan, "Refusals, rebuffs and
 ; reasons"): heard as the slight it is, and as withholding what was asked.
 " that is none of your business "
-(formulaic [] rebuff answer) .
+(formulaic rebuff answer) .
 " i'll not blacken a name "
-(formulaic [] refusal speak_ill_of_dead) .
+(formulaic refusal speak_ill_of_dead) .
 " nil nisi bonum "
-(formulaic [] refusal speak_ill_of_dead) .
+(formulaic refusal speak_ill_of_dead) .
 " that is between me and god "
-(formulaic [] refusal religious_matter) .
+(formulaic refusal religious_matter) .
 " such matters are above me "
-(formulaic [] refusal above_my_station) .
+(formulaic refusal above_my_station) .

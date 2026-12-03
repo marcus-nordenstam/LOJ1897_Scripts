@@ -11,7 +11,7 @@
   (track-skill-level [k marksmanship])
   (tar [k human] @object)
   (construed-act harm-act) (theme violent-to) (contradicts life)
-  (facets reportable_crime blackmailable)
+  (flags reportable-crime) (facets blackmailable)
   (init (check (not (empty (spatial @self hold [k firearm])))))
   (and
     ; REACH (armed only): route to the victim's known location, else their home.

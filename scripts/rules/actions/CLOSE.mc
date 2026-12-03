@@ -5,7 +5,6 @@
 
 
 (action {@self CLOSE ?thing}:?CLOSE
-  (within-reach)
   (motor right-hand-motor)
   (tar [k physical-object] @object @excl)
   (duration k-open-seconds)

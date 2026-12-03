@@ -48,7 +48,7 @@
 ; tidings he has told a man are never told that man again.
 (audit audit-tidings-retold
   (lint-waive say-search)
-  (on-begin {@self SAY (msg /tidings ? ?..):?msg ?audience}:?SAY)
+  (on-begin {@self SAY (msg /tidings ?..):?msg ?audience}:?SAY)
   (when (substantial (any {@self SAY ?msg ?audience /succ /past})))
   (effects
     (debug-print "tidings-retold: @self tells ?audience again ?msg")

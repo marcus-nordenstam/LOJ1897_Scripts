@@ -7,8 +7,9 @@
 ; here, never another line in Questions.mgr.
 ; -----------------------------------------------------------------------------
 
-; The wrappers a question may be put inside: "could you tell me what your name is".
-ask-wrapper   | tell me | could you tell me | can you tell me | would you tell me | will you tell me | may i ask | might i ask | do you know | pray tell me | pray | i should like to know | i want to know | i wonder
+; The wrappers a question may be put inside: "could you tell me what your name is". The wondering
+; ones are never said round a question of the listener himself (phrasebook.mph).
+ask-wrapper   | tell me | could you tell me | can you tell me | would you tell me | will you tell me | may I ask | might I ask | do you know :: wondering | pray tell me | pray | I should like to know | I want to know | I wonder :: wondering
 
 ; Nouns and verbs the questions vary on.
 job-noun      | trade | occupation | profession | line of work | calling | employment | line | business

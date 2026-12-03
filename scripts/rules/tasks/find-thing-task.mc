@@ -10,7 +10,7 @@
   (belief-timeout 1 h)
   (tar ?)
   (aux ?)
-  (preparatory)
+  (flags preparatory)
   (success-cond (find-thing-known ?thing ?place))
   (preemptive-or
     (try (belief (substantial ?place) (not (premises-searched ?place ?find-thing))

@@ -6,7 +6,6 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self STACK-PUT ?doc ?stack}:?STACK-PUT
-  (within-reach)
   (belief-timeout 1 min)
   (motor body-motor)
   (tar @excl)
@@ -23,7 +22,7 @@
     (observe ?doc)
     ; The paper is on a pile again, so it owes none a return: the note STACK-TAKE wrote when
     ; it came off one is discharged here, by the act that put it back.
-    (bb-clear ?doc from-stack)
+    (bb-clear ?doc bbk-from-stack)
     ; A stack is its own destination, so unlike PUT there is nothing for the presented
     ; path to aim at beyond the pile: it reaches first, then files, and the act is one
     ; for both LODs. All the hand owes the scene here is letting go of the picture.

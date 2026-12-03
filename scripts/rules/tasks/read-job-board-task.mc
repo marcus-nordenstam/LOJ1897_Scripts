@@ -8,7 +8,7 @@
   (exclusive-group pursuit)
   (belief-timeout 30 min)
   (aspect labour)
-  (preparatory)
+  (flags preparatory)
   (tar [k church-building] @object)
   (stable-or
     (try
