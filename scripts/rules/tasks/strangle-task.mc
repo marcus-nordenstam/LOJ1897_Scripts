@@ -11,7 +11,7 @@
   (track-skill-level [k garrotting])
   (tar [k human] @object)
   (construed-act harm-act) (theme violent-to) (contradicts life)
-  (facets reportable_crime blackmailable)
+  (flag reportable_crime) (facets blackmailable)
   (and
     ; REACH: route to the victim's known location, else their home.
     (try

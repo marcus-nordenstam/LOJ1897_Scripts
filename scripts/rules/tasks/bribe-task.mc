@@ -10,7 +10,7 @@
   (track-skill-level [k illicit])
   (tar [k human] @object)
   (aux ?)
-  (facets reportable_crime)
+  (flag reportable_crime)
   (and
     (try
       (when (and (alive ?victim)
