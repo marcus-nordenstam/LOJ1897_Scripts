@@ -4,7 +4,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self dismiss ?w}:?dismiss
-  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (tar [k human] @object)
   (and

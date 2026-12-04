@@ -1370,11 +1370,12 @@
 (define-func may-answer (?speaker)
   (and (not (hailing ?speaker)) (in-shouting-distance ?speaker) (room-with ?speaker)))
 
-; (busy-with) - the act @self has under way, the top of its chain, other than answering a hail; @nothing.
-(define-func busy-with ()
+; (busy-with ?talk) - the task @self has under way, the top of its chain, that is neither a verbal act
+; nor part of ?talk - attending it or asking in it, the hailer joins him there; @nothing.
+(define-func busy-with (?talk)
   (bind @nothing ?busy)
-  (for-each ?act (every {@self ? ? /pres} (where (and (is-act @o) (top-act @o))))
-    (if (not (or (eq ?act.label take-up) (eq ?act.label turn-down)))
+  (for-each ?act (every {@self ? ? /pres} (where (and (is-a @o.label [k task]) (top-act @o))))
+    (if (not (or (in-exclusive-group ?act verbal-act) (eq (act-activity ?act) ?talk)))
         (then (bind ?act ?busy) (break))))
   ?busy)
 

@@ -14,6 +14,7 @@
 
 
 (task {@self eat ?meal ?place}:?eat
+  (activity (o /known <occasion-at ?meal ?place>))
   (belief-timeout 1 h)
   (construed-act sensual-act social-act)
   (tar [k meal])

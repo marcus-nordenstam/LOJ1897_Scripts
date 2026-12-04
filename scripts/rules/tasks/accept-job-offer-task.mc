@@ -15,7 +15,6 @@
 ; that minted a DWELL would advance only when the DWELL itself ended.
 
 (task {@self accept-job-offer ?job}:?accept-job-offer
-  (exclusive-group pursuit)
   (belief-timeout 1 h)
   (aspect labour)
   (tar [k job] @object)

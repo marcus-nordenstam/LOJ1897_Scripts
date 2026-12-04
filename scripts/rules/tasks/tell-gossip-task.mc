@@ -7,7 +7,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self tell-gossip ?friend}:?tell-gossip
-  (exclusive-group pursuit)
   (belief-timeout 15 min)
   (construed-act social-act)
   (tar @excl [k human] @object)

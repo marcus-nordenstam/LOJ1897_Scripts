@@ -12,7 +12,6 @@
 (include "../../funcs/combat.mc")
 
 (task {@self hurt ?victim}:?hurt
-  (exclusive-group pursuit)
   (belief-timeout 10 min)
   (obs)
   (tar [k human] @object)

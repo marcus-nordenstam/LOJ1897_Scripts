@@ -7,7 +7,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self promote-staff ?worker}:?promote-staff
-  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (track-skill-level [k personnel])
   (tar [k human] @object)

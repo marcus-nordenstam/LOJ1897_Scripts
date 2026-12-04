@@ -16,7 +16,6 @@
 
 
 (task {@self divorce ?partner}:?divorce
-  (exclusive-group pursuit)
   (belief-timeout 2 h)
   (flags news-worthy) (facets gossip-worthy) (tell-rank 8)
   (tar [k human] @object)

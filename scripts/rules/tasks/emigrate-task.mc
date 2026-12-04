@@ -3,7 +3,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self emigrate}:?emigrate
-  (exclusive-group pursuit)
   (belief-timeout 1 d)
   (preemptive-or
     (try

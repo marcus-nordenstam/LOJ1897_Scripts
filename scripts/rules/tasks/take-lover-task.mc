@@ -7,7 +7,6 @@
 
 
 (task {@self take-lover ?lover}:?take-lover
-  (exclusive-group pursuit)
   (belief-timeout 2 h)
   (tar [k human] @object)
   (sequence

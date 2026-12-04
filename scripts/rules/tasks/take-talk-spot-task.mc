@@ -3,14 +3,13 @@
 ; (drivers/stay-in-talk-driver.mc), proposed at the keenest of them. Its running requirement keeps him
 ; in the room of whom he talks to (in-focus-room, funcs/preconditions.mc): that man walking out of it,
 ; @self follows. When an act outbids it, attending's closing says his goodbye to the talk as he goes -
-; his excuse naming that act when it is a pursuit he is off on, else his bye. Presented, within the room he
+; his excuse naming the act he goes off to do, his bye when it is another talk's verbal act. Presented, within the room he
 ; stands between k-talk-spot-near-m and k-talk-spot-far-m of that man (talk-place-off), on a seat when
 ; one has a spot free, and on it he sits (SIT); he faces him (LOOK-AT). It never holds his part: he is
 ; in the talk while he sees the others (thinks/talk-over-think.mc).
 ; ----------------------------------------------------------------------------
 
 (task {@self take-talk-spot ?talk}:?take-talk-spot
-  (exclusive-group pursuit)
   (activity ?talk)
   (belief-timeout 2 h)
   (construed-act social-act)
@@ -26,9 +25,9 @@
         (effects
           (cond
             (case (or (not (in-talk @self ?talk)) (unsubstantial ?away)))
-            (case (in-exclusive-group ?away pursuit)
-              (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking excuse (under-way ?away))}))
-            (else (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking bye)})))))
+            (case (in-exclusive-group ?away verbal-act)
+              (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking bye)}))
+            (else (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking excuse (under-way ?away))})))))
       (stage
         (effects (done-closing-transition ?take-talk-spot)))))
   (and

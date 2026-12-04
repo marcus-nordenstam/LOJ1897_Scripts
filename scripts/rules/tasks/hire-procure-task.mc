@@ -8,7 +8,6 @@
 
 
 (task {@self hire-procure ?agent ?kind}:?hire-procure
-  (exclusive-group pursuit)
   (belief-timeout 1 h)
   (tar [k human] @object)
   (aux ?)

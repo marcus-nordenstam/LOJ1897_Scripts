@@ -8,7 +8,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self catch-up ?friend}:?catch-up
-  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (construed-act social-act)
   (tar @excl [k human] @object)

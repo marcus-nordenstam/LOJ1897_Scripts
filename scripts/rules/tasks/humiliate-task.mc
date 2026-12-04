@@ -11,7 +11,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self humiliate ?victim}:?humiliate
-  (exclusive-group pursuit)
   (belief-timeout 15 min)
   (obs)
   (tar [k human] @object)

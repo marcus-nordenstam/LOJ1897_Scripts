@@ -8,7 +8,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self get-acquainted ?other}:?get-acquainted
-  (exclusive-group pursuit)
   (belief-timeout 15 min)
   (construed-act social-act)
   (tar @excl [k human] @object)

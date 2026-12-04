@@ -10,7 +10,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self report-crime ?focus}:?report-crime
-  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (lint-waive task-no-preparation)
   (tar ?)

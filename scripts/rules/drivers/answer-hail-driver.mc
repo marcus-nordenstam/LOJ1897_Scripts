@@ -8,8 +8,9 @@
 ;   3. he is averse to him (averse-hailer): he REBUFFS him - the retort when he despises him or is
 ;      less polite than k-rebuff-politeness, else the curt refusal;
 ;   4. he has had his fill of company: the WEARY refusal;
-;   5. he is out on a pursuit, an errand or an agenda of his own (taken-away-by): the BUSY refusal,
-;      naming it, and he owes the hailer a hail of his own (tasks/turn-down-task.mc);
+;   5. he is about something of his own that the talk he is hailed in is no part of (busy-with,
+;      funcs/talk.mc): the BUSY refusal, naming it, and he owes the hailer a hail of his own
+;      (tasks/turn-down-task.mc);
 ;   6. else he TAKES IT UP. A man about something nearby answers as he goes: the take-up is a word,
 ;      and his attending keeps the two together (tasks/take-talk-spot-task.mc).
 ; The answer is a decision made, so it bids unbeatable (CLAUDE.md, the utility bands). Taking up is
@@ -39,14 +40,6 @@
       (proposed {@self hail ?speaker})
       (substantial (any {@self hail|take-up ?speaker}))))
 
-; (taken-away-by) - a running pursuit of @self's, the errand or agenda he is out on; @nothing when none is.
-(define-func taken-away-by ()
-  (bind @nothing ?away)
-  (for-each ?act (every {@self ? ? /pres} (where (and (is-act @o) (top-act @o))))
-    (if (in-exclusive-group ?act pursuit)
-        (then (bind ?act ?away) (break))))
-  ?away)
-
 (driver answer-hail-driver
   (role ?talk (bb-public-every ?talk bbk-hail @self)
     (role ?speaker (bb-public-read-rec ?talk bbk-hail @self hailer)
@@ -69,7 +62,7 @@
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal weary)} /quit-trying-on-fail)))
         (try
-          (bind (taken-away-by) ?away)
+          (bind (busy-with ?talk) ?away)
           (when (substantial ?away))
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal (under-way ?away))} /quit-trying-on-fail)))

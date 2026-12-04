@@ -7,7 +7,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self enter-building ?place}:?enter-building
-  (exclusive-group pursuit)
   (belief-timeout 10 min)
   (tar @excl [k building|unit] @object)
   (preconditions (placed ?place))

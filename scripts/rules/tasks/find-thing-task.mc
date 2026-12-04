@@ -6,7 +6,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self find-thing ?thing ?place}:?find-thing
-  (exclusive-group pursuit)
   (belief-timeout 1 h)
   (tar ?)
   (aux ?)

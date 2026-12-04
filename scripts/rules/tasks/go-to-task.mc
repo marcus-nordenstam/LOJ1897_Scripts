@@ -68,7 +68,6 @@
              (substantial (any {@self WALK (go-sight-spot ?dest) /succ /caused_by ?go-to})))))
 
 (task {@self go-to ?dest ?proximity}:?go-to
-  (exclusive-group pursuit)
   (belief-timeout 1 h)
   (running-requirements (placed ?dest))
   (success-cond (stands ?proximity ?dest))

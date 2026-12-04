@@ -6,7 +6,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self bury ?corpse}:?bury
-  (exclusive-group pursuit)
   (belief-timeout 2 h)
   (tar [k human] @object)
   (and
