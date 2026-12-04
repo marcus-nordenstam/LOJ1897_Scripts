@@ -7,6 +7,7 @@
 
 (task {@self smalltalk ?partner ?talk}:?smalltalk
   (belief-timeout 30 min)
+  (under conversation)
   (lod presented)
   (construed-act chat-act)
   (tar @excl [k human] @object)

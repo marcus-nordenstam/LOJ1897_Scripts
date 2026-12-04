@@ -9,6 +9,7 @@
 
 (task {@self turn-down ?partner ?msg}:?turn-down
   (belief-timeout 15 min)
+  (under conversation)
   (flags uninterruptable)
   (flags pausing)
   (exclusive-group verbal-act)

@@ -8,9 +8,10 @@
 ; else a new one the opening makes, on whose board neither goes. The opening said
 ; to its end IS the hail: that talk's record of ?partner says he is hailed, by @self (bbk-hail,
 ; boards/talk.mc), and the hail keeps that talk. ?partner answers it on
-; that record, taken or turned-down, and @self clears it when his hail is over. It happens within
-; the activity the two take part in, when they do, else the talk they talk in (hail-within), and
-; the talk it opens is started within that activity (note-talk-within, funcs/talk.mc). ?partner
+; that record, taken or turned-down, and @self clears it when his hail is over. A conversation act
+; (under conversation), it is a part of the deepest activity the two take part in that offers
+; conversation (part-of, funcs/activities.mc), and the talk it opens is started within that activity
+; (note-talk-within, funcs/talk.mc). ?partner
 ; holds his part in it once he takes the hail up (tasks/take-up-task.mc), @self his once it is taken
 ; up.
 ; One man's hail stands on ?partner at a time, and on @self (sync, held from its start to its end): a
@@ -42,16 +43,9 @@
       (then (add-participant (hail-talk @self ?partner) ?hail)))
   (set-outcome ?hail /succ))
 
-; (hail-within ?partner) - the activity @self's hail of ?partner is part of: the occasion or shift the
-; two take part in (activity-with), within which the talk it opens is started; else the talk the two talk
-; in (talk-with).
-(define-func hail-within (?partner)
-  (bind (activity-with ?partner) ?within)
-  (flip (substantial ?within) ?within (talk-with ?partner)))
-
 (task {@self hail ?partner}:?hail
-  (activity (hail-within ?partner))
   (belief-timeout 15 min)
+  (under conversation)
   (construed-act social-act)
   (tar @excl [k human] @object)
   (exclusive-group verbal-act)

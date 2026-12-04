@@ -374,7 +374,7 @@
 
 ; (add-participant ?talk ?act) - @self is a participant of ?talk: his standing on its board is in, in the
 ; same write as his has-more (said-all) when he comes with something to say, and he knows himself a
-; participant of it, caused by ?act that joins him, and where it is held when he did not yet.
+; participant of it, caused by ?act that joins him, and its venue when he did not yet (talk-venue).
 ; Recording the talk he is in already changes nothing. A man is in one talk at a time, and comes into
 ; one only from outside any.
 (define-func add-participant (?talk ?act)
@@ -390,7 +390,35 @@
       (then
         (begin-belief {?talk participant @self /caused_by ?act})))
   (if (unsubstantial (any {?talk venue ?}))
-      (then (begin-belief {?talk venue (spatial @self space)}))))
+      (then (begin-belief {?talk venue (talk-venue ?talk ?act.target)}))))
+
+; (talk-venue ?talk ?partner) - where ?talk is held as @self comes into it: the smallest space holding him,
+; the others in it and ?partner, whom he joins it with, as he knows where each is - the room, almost
+; always, indoors; the house when they stand in two of its rooms.
+(define-func talk-venue (?talk ?partner)
+  (bind (spatial @self space) ?tv-space)
+  (repeat k-talk-venue-climb
+    (if (and (substantial ?tv-space) (not (holds-talkers ?tv-space ?talk ?partner)))
+        (then (bind (space-above ?tv-space) ?tv-space))))
+  ?tv-space)
+
+; How many spaces up from his own the venue of a talk he joins is sought: room, unit, building, out of doors.
+(define-const k-talk-venue-climb 3)
+
+; (holds-talkers ?space ?talk ?partner) - ?partner and every participant of ?talk are within ?space.
+(define-func holds-talkers (?space ?talk ?partner)
+  (bind (within-venue ?partner ?space) ?ht-holds)
+  (for-each ?ht-participant (talk-participants ?talk)
+    (if (not (within-venue ?ht-participant ?space))
+        (then (bind @false ?ht-holds) (break))))
+  ?ht-holds)
+
+; (space-above ?space) - the space ?space lies within: a room's unit or building, a unit's building, a
+; building's surroundings; @nothing.
+(define-func space-above (?space)
+  (cond (case (is-a ?space [k room]) (place-holding ?space))
+        (case (is-a ?space [k unit]) (tolerate (spatial ?space building)))
+        (else (tolerate (spatial ?space space)))))
 
 ; (started-within ?activity) - the activity ?activity was started within, as @self holds it: the
 ; occasion or shift a talk was begun in (note-talk-within), the wedding or shift a meal at a table was

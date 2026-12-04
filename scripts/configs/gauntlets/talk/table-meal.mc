@@ -1,7 +1,7 @@
 ; table-meal - SITTING AT A TABLE AND EATING IS A MEAL: two men eating at one table take part in one meal,
 ; and a talk between them there is part of it, so it never interrupts either one's eating (EAT on his
-; body, SAY on his mouth). Three tables, each with a hungry pair who know each other, one of whom wonders
-; what the other wants of life:
+; body, SAY on his mouth). Three tables, each with a hungry pair, one of whom wonders what the other wants
+; of life:
 ;   household - a man and his lodger at their home's table, at the household's own meal;
 ;   feast     - two guests at a wedding held in a house, where its kitchen keeps food: they eat at the
 ;               wedding rather than going home for it, and neither leaves it;
@@ -10,6 +10,12 @@
 ; The laws, at each table: both ate, the one had his answer, and their talk was started within the meal
 ; they ate; the feast's and the pub's meal was started within the wedding and the shift. The funcs are
 ; written once here and included by table-meal-jump.mc and table-meal-real.mc.
+; A talk is started within the meal only when both men eat at it as it begins, so each pair is set up to
+; be eating before anything else can draw them together: the guests stand in the kitchen the feast is
+; laid in, the diners' household keeps its supper at the run's opening hour, so they are at the pub's
+; table at once, and those two pairs are no friends, so the question is the one thing that brings them
+; to talk, and a man eats before he asks it. The level holds no table a man sits at, so a dining table is set where each pair
+; away from home eats: the meal's venue is that table (table-at, funcs/table-meals.mc).
 
 (include "wedding.mc")
 
@@ -59,9 +65,23 @@
   (movement-teach ?man ?pub)
   (movement-teach ?man ?bar))
 
-; (table-meal-guest ?man ?house) - ?man stands in one of ?house's rooms.
+; (table-meal-guest ?man ?house) - ?man stands in ?house's kitchen.
 (define-func table-meal-guest (?man ?house)
-  (relocate ?man (find-spot ?man [/on_floor_of (nth 0 (spatial ?house rooms /env))])))
+  (relocate ?man (find-spot ?man [/on_floor_of (spatial ?house room [k kitchen] /env)])))
+
+; (table-meal-table ?man) - a dining table stands beside ?man, a part of his room.
+(define-func table-meal-table (?man)
+  (create-entity [k dining-table] (find-spot [k dining-table] [/at_or_near ?man]) (spatial ?man space /env)))
+
+; (table-meal-early-supper ?who ?home) - ?who knows his household's meals, its supper kept at the run's
+; opening hour.
+(define-func table-meal-early-supper (?who ?home)
+  (talk-knows-mealtimes ?who ?home)
+  (enter-mind ?who)
+  (o /known <occasion-at [k supper] (observe ?home)>): ?tmes-supper
+  (end-belief {?tmes-supper held-on ?})
+  (begin-belief {?tmes-supper held-on (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #7:00)})
+  (exit-mind))
 
 (define-func table-meal-startup ()
   (seed_property)
@@ -100,18 +120,18 @@
   (talk-wonder-life-aim ?lodger ?householder)
   (table-meal-guest ?guest ?house)
   (table-meal-guest ?friend ?house)
+  (table-meal-table ?guest)
   (wedding-invite ?guest ?host ?house)
   (wedding-invite ?friend ?host ?house)
   (table-meal-larder ?house): ?feast
   (table-meal-diner ?guest ?feast)
   (table-meal-diner ?friend ?feast)
-  (talk-befriend ?guest ?friend)
   (talk-wonder-life-aim ?guest ?friend)
-  (talk-knows-mealtimes ?diner ?diner-home)
-  (talk-knows-mealtimes ?neighbour ?neighbour-home)
+  (table-meal-early-supper ?diner ?diner-home)
+  (table-meal-early-supper ?neighbour ?neighbour-home)
   (table-meal-pub-diner ?diner ?pub)
   (table-meal-pub-diner ?neighbour ?pub)
-  (talk-befriend ?diner ?neighbour)
+  (table-meal-table ?diner)
   (talk-wonder-life-aim ?neighbour ?diner))
 
 ; (table-meal-talk-within-meal ?man ?other) - ?man knows a talk he and ?other took part in that was

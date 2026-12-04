@@ -10,6 +10,7 @@
 
 (task {@self introduce ?a ?b}:?introduce
   (belief-timeout 1 h)
+  (under conversation)
   (tar [k human] @object)
   (aux [k human] @object)
   (lint-waive task-no-preparation)

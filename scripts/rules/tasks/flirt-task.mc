@@ -9,6 +9,7 @@
 
 (task {@self flirt ?partner ?talk}:?flirt
   (belief-timeout 30 min)
+  (under conversation)
   (construed-act social-act chat-act)
   (obs)
   (tar @excl [k human] @object)
