@@ -201,16 +201,20 @@ a congregation to the service, an employment to the shift, an invitation to the 
 agreement in a talk to the night out, the night out to its card game. The job is the membership and
 outlives every shift; it is not an activity.
 
-SIBLINGS, NEVER NESTED. An activity has no parent. Two activities a man takes part in run together
-when their roles' constraints can hold together - the card table inside the pub, near his
-companions - and compete when they cannot, as any two constraints do; whether one is "inside" the
-other plays no part. Each ends by its own record: a man who leaves the card table for the bar is
-still on the night out; one who goes home breaks both and leaves each by its own rule; a stranger at
-the pub can join the game without joining the night out; the girl at the counter talks with the
-barman beside his shift, not inside it. One of a kind at a time - one talk, one card game - stays the
-kind's exclusivity (exclusive_act_label) [verified], unrelated to nesting. What a parent link would
-have given, an episode remembered as part of another, a witness tells by overlap instead: the same
-men, the same place, the same evening.
+STARTED WITHIN. An activity records once, when it begins, the activity it was started within, and
+never changes it: a talk two wedding guests begin at the wedding is started within the wedding, and
+a talk is started within an activity when the hailer and the man hailed both take part in it as the
+hail is made. Each man records it as the talk comes into his mind - the hailer as his hail is made,
+the man hailed as he hears it - by what he takes part in and where he sees the other ({<talk>
+occasion <occasion>}, note-talk-within), so it lives in each mind as that mind's own objects. Two
+top-tasks whose activities share a root - followed up the started-within links (/activity-parent,
+started-within) - do not compete; any other two compete by utility as usual, so news from outside
+can outbid the wedding and everything begun within it. A talk begun outside that walks into the
+wedding stays outside, and an outsider joining a talk begun within it leaves it there. Endings are
+the activity's own: each ends by its own record, the started-within link plays no part in them -
+a man who leaves the card table for the bar is still on the night out; one who goes home breaks both
+and leaves each by its own rule. One of a kind at a time - one talk, one card game - stays the kind's
+exclusivity (exclusive_act_label) [verified], judged on the activity itself, not its root.
 
 Nothing of this section is built; constraints (section 3) come first.
 
@@ -445,25 +449,25 @@ A HAIL IS MADE ONLY BY CONDITION, each a gate on the say driver's hail rung, non
   reverted 12-02, a few lines in rule_runtime.cc). Tried alone it looped (talk-cheap abort, ping-pong
   46 on seed 4243); H2 is what closes that loop, so the two land together.
 
-### 9.3 Answering - one answer, by reasons (F8, F9; the robustness plan's D4)
-answer-hail decides which answer he gives and proposes ONLY that one, at (declare-utility unbeatable):
-the answer is a decision already made. In order, the first that holds:
+### 9.3 Answering - by reasons, else by what it is worth (F8, F9; the robustness plan's D4)
+Where he has a reason, the reason decides, and answer-hail proposes that one answer at (declare-utility
+unbeatable): the answer is a decision already made. In order, the first that holds:
 1. he means to speak to the hailer - a line of his to him intended, or his own hail of him proposed or
    begun, or a take-up begun: TAKE IT UP (his own call taken; F8 crossing hails, F8a a man never turns
    down one he is pursuing);
 2. the hailer obliges him - an officer of the law, one he answers to: TAKE IT UP;
 3. he is averse to the hailer: REBUFF - the retort when he despises him or is impolite, else the curt
    refusal;
-4. he has had his fill of company (company crowded): the WEARY refusal;
-5. a running task of his takes him out of the hailer's sight - its place (9.6) lies outside the room
-   the hailer is in: the BUSY refusal naming it ("I must go now because ..."), owing the hail back;
-6. else: TAKE IT UP. A man on an errand about the room answers as he goes (section 7, case c); the
-   take-up holds only his mouth (9.5), and his attending (9.6) keeps the two together.
-This REPLACES the six priced rungs (take-up at hail-utility, the courteous, curt, weary and two averse
-refusals) and their values (k-courteous-refusal-value, k-weary-refusal-value, k-rebuff-value,
-courteous-refusal-value, weary-refusal-value, rebuff-value), and the say driver's take-up rung (case 1
-covers it). "Something keener holds him" is gone as a reason: an answer is a word, and only where his
-tasks take him decides a decline (section 7, now part of the design).
+4. he has had his fill of company (company crowded): the WEARY refusal.
+Else taking the hail up is a choice between talking and what he is doing, made by task selection: the
+take-up is proposed at what it is worth to him (hail-utility). A hail from within an activity he takes
+part in - a fellow guest's at the wedding, a hail made in his own talk - is part of it and competes with
+nothing of it (section 4, started within). One from outside competes with his running top-task: winning,
+he takes it up and what he was doing waits; outbid, he turns it down at once with the BUSY refusal
+naming the act that outbid the take-up ("I must go now because ..."), owing the hail back
+(busy-decline). The refusal is a few words over his shoulder (flags pausing), so what outbid the
+take-up goes on. Outbid by a word of his own - a line, a hail, an answer - he waits and answers once
+it is said.
 
 ### 9.4 Leaving - the kinds of goodbye
 A leave-taking said in the talk ends his part (talk-over, one func leave-taking-line naming the kinds):
