@@ -8,8 +8,8 @@
 ; to its end IS the hail: that talk's record of ?partner says he is hailed, by @self (bbk-hail,
 ; boards/talk.mc), and the hail keeps that talk. ?partner answers it on
 ; that record, taken or turned-down, and @self clears it when his hail is over. It happens within
-; the occasion the two take part in, when they do, else the talk they talk in (hail-within), and
-; the talk it opens is started within that occasion (note-talk-within, funcs/talk.mc). ?partner
+; the activity the two take part in, when they do, else the talk they talk in (hail-within), and
+; the talk it opens is started within that activity (note-talk-within, funcs/talk.mc). ?partner
 ; holds his part in it once he takes the hail up (tasks/take-up-task.mc), @self his once it is taken
 ; up.
 ; One man's hail stands on ?partner at a time, and on @self (sync, held from its start to its end): a
@@ -41,8 +41,8 @@
       (then (add-participant (hail-talk @self ?partner) ?hail)))
   (set-outcome ?hail /succ))
 
-; (hail-within ?partner) - the activity @self's hail of ?partner is part of: the occasion the two
-; take part in (activity-with), within which the talk it opens is started; else the talk the two talk
+; (hail-within ?partner) - the activity @self's hail of ?partner is part of: the occasion or shift the
+; two take part in (activity-with), within which the talk it opens is started; else the talk the two talk
 ; in (talk-with).
 (define-func hail-within (?partner)
   (bind (activity-with ?partner) ?within)

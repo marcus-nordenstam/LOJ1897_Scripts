@@ -17,15 +17,15 @@
 ; world lets the talk go. What a man knows of a talk
 ; is his own beliefs, kept to the board: {<talk> participant <participant>} for each participant, one
 ; interval per spell (talk-roster-join / -leave), {<talk> venue <space>} while he is in
-; it, {<talk> occasion <occasion>} when it was started within one.
+; it, {<talk> occasion <activity>} when it was started within one.
 ;
 ; A TALK STARTED WITHIN AN ACTIVITY is part of it: two men who both take part in an occasion - a
-; wedding, a supper - when the one hails the other start their talk within it, and it never competes
-; with the occasion, nor with anything else started within it. Each man records it ONCE, as the talk
-; comes into his mind - the hailer as his hail is made, the man hailed as he hears it - by what he
-; himself takes part in and where he sees the other (note-talk-within), and never changes it: a talk
-; begun outside that walks into the wedding stays outside, and a man joining a talk started within it
-; leaves it there. Task selection reads it through started-within.
+; wedding, a supper - or in a shift - a barman's, and his customer at the bar - when the one hails the
+; other start their talk within it, and it never competes with that activity, nor with anything else
+; started within it. Each man records it ONCE, as the talk comes into his mind - the hailer as his
+; hail is made, the man hailed as he hears it - by what he himself takes part in and where he sees the
+; other (note-talk-within), and never changes it: a talk begun outside that walks into the wedding
+; stays outside, and a man joining a talk started within it leaves it there. Task selection reads it through started-within.
 ;
 ; A HAIL is a man hailing @self into a talk, the same at both levels of detail and kept on the
 ; boards. It is made IN a talk from its first instant: the one @self is in, else a new one its
@@ -369,26 +369,39 @@
       (then (begin-belief {?talk venue (spatial @self space)}))))
 
 ; (started-within ?activity) - the activity ?activity was started within, as @self holds it: the
-; occasion a talk was begun at (note-talk-within), or @nothing. Task selection follows it up to the
+; occasion or shift a talk was begun in (note-talk-within), or @nothing. Task selection follows it up to the
 ; activity started within none: two top-tasks whose activities share that root never compete.
 (define-func /activity-parent started-within (?activity)
   (bind (any {?activity occasion ?}) ?within)
   (flip (is-belief ?within) ?within.target @nothing))
 
-; (activity-with ?other) - an occasion @self takes part in - one of his running tasks is part of it -
-; where ?other is too as @self knows it, at the place it is held (occasion-place-of); @nothing when
-; there is none.
+; (activity-with ?other) - an activity @self takes part in - one of his running tasks is part of it -
+; that ?other takes part in too, as @self knows it (present-at); @nothing when there is none.
 (define-func activity-with (?other)
   (bind @nothing ?shared)
   (for-each ?act (every {@self ? ? /pres} (where (is-a @o.label [k task])))
     (bind (act-activity ?act) ?activity)
-    (if (and (is-object ?activity) (is-a ?activity [k occasion])
-             (at-occasion-place ?other (occasion-place-of ?activity)))
+    (if (and (is-object ?activity) (present-at ?other ?activity))
         (then (bind ?activity ?shared) (break))))
   ?shared)
 
+; (present-at ?other ?activity) - ?other takes part in ?activity, one of @self's, by being where it
+; is held, as @self knows it: an occasion at its place (occasion-place-of); @self's shift in the space
+; he works in, when it is open to the public (public-workspace) - the customer at the bar is in the
+; barman's shift, a caller at an office in no clerk's.
+(define-func present-at (?other ?activity)
+  (cond (case (is-a ?activity [k shift]) (and (public-workspace) (spatial ?other space (spatial @self space))))
+        (case (is-a ?activity [k occasion]) (at-occasion-place ?other (occasion-place-of ?activity)))
+        (else @false)))
+
+; (public-workspace) - the space @self stands in is open to the public: premises of a kind the
+; ontology marks public-space - a pub, a shop, a church.
+(define-func public-workspace ()
+  (bind (tolerate (spatial @self building)) ?building)
+  (and (is-object ?building) (has-facet ?building public-space)))
+
 ; (note-talk-within ?talk ?other) - ?talk comes into @self's mind by a hail between him and ?other:
-; when the two take part in one occasion (activity-with), it was started within it. A talk he takes
+; when the two take part in one activity (activity-with), it was started within it. A talk he takes
 ; part in already, or holds as started within one, is as he holds it.
 (define-func note-talk-within (?talk ?other)
   (if (and (substantial ?talk) (not (in-talk @self ?talk)) (unsubstantial (any {?talk occasion ?})))
