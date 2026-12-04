@@ -29,12 +29,14 @@
   (record dread      _        _       wary    dread  terror)
   (record care       begrudge wish-ill cherish love   _))
 
-; A feeling that barely moves while @self holds {@self <relation> target}: an experience on
-; dim moves it by stiffness of its step (the least of the relations held).
+; A feeling that barely moves while @self holds {@self <relation> target}, or a bond refining it: an
+; experience on dim moves it by stiffness of its step (the least of the relations held). Care toward
+; every parent, child, sibling and spouse is stiff, so the level a stamp sets is the level that counts.
 (define-table stance_stiffness (fields relation dim stiffness)
-  (record child  care 0.2)
-  (record mother care 0.2)
-  (record spouse care 0.2))
+  (record parent  care 0.2)
+  (record child   care 0.2)
+  (record sibling care 0.2)
+  (record spouse  care 0.2))
 
 ; A committed {@self <label> [<target>]} belief matching a row adds `weight`
 ; to the identity-anchor accumulator; tar filters the target kind, `_` = any.
