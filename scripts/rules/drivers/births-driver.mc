@@ -59,7 +59,7 @@
 
       (when (>= (elapsed /weeks ?conceived-when) k-gestation-weeks))
 
-      (declare-utility need)
+      (declare-utility crisis)
 
       ; Begun, not maintained: the delivery ends the pregnancy this gate reads, and a birth begun
       ; is seen through - the child named and introduced.
