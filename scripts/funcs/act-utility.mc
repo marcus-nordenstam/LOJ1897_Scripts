@@ -10,7 +10,9 @@
 ; WHAT KIND OF ACT IT IS (act-kind-utility): for each (construed-act ..) kind of what it is like to do
 ; that the act declares, his disposition to that kind (a trait) and his state now (the leisure bands):
 ; the diligent man's toil rewards him and the shirker's costs him, a lonely man's social act rewards
-; him and a crowded man's costs him. A distressed man's enjoyed acts reward him the more.
+; him and a crowded man's costs him. A distressed man's enjoyed acts reward him the more. A grieving
+; man has no taste for talk for its own sake (chat-act): it costs him a whole band, so a chat he wants
+; is dropped, while a line he owes keeps its band.
 ;
 ; WHAT AND WHOM IT INVOLVES (act-involves-utility): everyone and everything the act names - its target
 ; and its auxiliary, a talk by the others in it - and the kind each thing is. His warmth toward one
@@ -166,6 +168,7 @@
      (cond (case (construed-as ?act [k devotion-act]) (devotion-act-utility)) (else 0.0))
      (cond (case (construed-as ?act [k exertion-act]) (- 0.0 ?strain)) (else 0.0))
      (cond (case (construed-as ?act [k pain-act]) (- 0.0 k-pain-act-utility)) (else 0.0))
+     (cond (case (and (construed-as ?act [k chat-act]) (grieving)) (- 0.0 k-band-value-span)) (else 0.0))
      (cond (case (and (enjoyed-act ?act) (distressed)) k-mood-repair-utility) (else 0.0))))
 
 ; (talk-approach ?act) - ?act is a walk up to a man to talk with him: as social as the talk it is for, so
@@ -212,6 +215,10 @@
 
 (define-func enjoyed-act (?act)
   (construed-as ?act [k social-act] [k play-act] [k sensual-act] [k rest-act] [k devotion-act]))
+
+; (grieving) - @self feels grief for someone now.
+(define-func grieving ()
+  (substantial (any {@self emotion [k grief] ?})))
 
 (define-func distressed ()
   (substantial (any {@self emotion [k grief|distress|fear|shame|guilt]})))

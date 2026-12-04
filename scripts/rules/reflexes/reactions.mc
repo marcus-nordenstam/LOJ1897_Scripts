@@ -300,66 +300,53 @@
       (then (mint-feeling pressure ?kind ?focus ?salience k-max-pressure-salience @false @nothing))))
 
 ; How long grief for one lost is felt; how long a feeling about another's misfortune is felt per band
-; of @self's stance toward him, and one about the man who brought it on him; the care band that is
-; loving him deeply.
+; of @self's stance toward him, and one about the man who brought it on him; the band of care or
+; warmth that is deep affection - love, adoration.
 (define-const k-grief-hours 720.0)
 
 (define-const k-misfortune-feeling-hours 24.0)
 
-(define-const k-deep-care-band 2.0)
+(define-const k-deep-affection-band 2.0)
 
-; How long @self is sorry for a friend who told him of a misfortune, when he holds the friend close to
-; the one it befell, or only fond of him.
-(define-const k-friend-close-loss-hours 24.0)
+; How long @self is sorry for a friend who told him of a misfortune, when he holds the friend to love
+; or adore the one it befell, or only to cherish or like him.
+(define-const k-friend-deep-loss-hours 24.0)
 
 (define-const k-friend-loss-hours 12.0)
 
-; (close-tie ?a ?b) - @self holds ?a and ?b close: a bond under close-ties either way between them, or
-; both of one family (funcs/family.mc), a couple and their children.
-(define-func close-tie (?a ?b)
-  (or (substantial (any {?a (labels-named-under [k close-ties]) ?b /ever}))
-      (substantial (any {?b (labels-named-under [k close-ties]) ?a /ever}))
-      (share-family ?a ?b)))
-
-; (share-family ?a ?b) - @self holds ?a and ?b members of one family, now or before a death ended it.
-(define-func share-family (?a ?b)
-  (bind @false ?shared)
-  (for-each ?membership (every {? member ?a /ever})
-    (if (substantial (any {?membership.subject member ?b /ever}))
-        (then (bind @true ?shared) (break))))
-  ?shared)
-
 ; (feel-for-misfortune ?victim ?misfortune ?actor) - what @self feels about the misfortune ?misfortune
 ; (a belief: an illness, a death, a harm, a loss) befalling ?victim, however he came to know it, and
-; about ?actor, who brought it about (@nothing when nobody did), as he himself stands toward ?victim.
-; For ?victim: grief, when it is his death and @self loved him deeply or was close to him bearing him
-; no ill (wishing him none, neither despising nor fearing him); else sympathy for one he holds dear
-; (cares for, or is close to bearing no ill); joy for one he wishes ill, contempt for one he despises,
-; relief for one he fears - several at once. A harm to a man he already holds dead is felt through his
-; death, so ?victim is felt for once. A victim he has no stance toward moves him only through the friend
-; who told him (friend-loss). What he feels for ?victim moves him toward ?actor (feel-toward-actor).
+; about ?actor, who brought it about (@nothing when nobody did) - by his own affect toward ?victim
+; alone, never by a tie: a man who hates his daughter does not grieve her, a woman who still loves the
+; husband who put her away does. For ?victim: grief, when it is his death and @self bore him deep
+; affection (care or warmth at k-deep-affection-band); else sympathy for one he bears any; joy for one
+; he wishes ill, contempt for one he despises, relief for one he fears - several at once. A harm to a
+; man he already holds dead is felt through his death, so ?victim is felt for once. A victim he bears
+; no feeling moves him only through the friend who told him (friend-loss). What he feels for ?victim
+; moves him toward ?actor (feel-toward-actor).
 (define-func feel-for-misfortune (?victim ?misfortune ?actor)
   (bind (stance-band ?victim care) ?care)
+  (bind (stance-band ?victim warmth) ?warmth)
   (bind (stance-band ?victim esteem) ?esteem)
   (bind (stance-band ?victim dread) ?dread)
   (bind (> ?dread 0.0) ?feared)
   (bind (and (< ?esteem 0.0) (<= ?care 0.0)) ?despised)
-  (bind (and (>= ?care 0.0) (not ?despised) (not ?feared) (close-tie @self ?victim)) ?close)
-  (bind (or (> ?care 0.0) ?close) ?dear)
+  (bind (and (>= ?care 0.0) (or (> ?care 0.0) (> ?warmth 0.0))) ?fond)
+  (bind (and ?fond (>= (max ?care ?warmth) k-deep-affection-band)) ?deep)
   (bind (and (is-kind ?misfortune.target) (is-a ?misfortune.target [k dead])) ?death)
-  (bind (and ?death (or (>= ?care k-deep-care-band) ?close)) ?grieves)
-  (bind (flip ?grieves k-grief-hours (* k-misfortune-feeling-hours (max ?care 1.0))) ?dear-hours)
+  (bind (and ?death ?deep) ?grieves)
+  (bind (flip ?grieves k-grief-hours (* k-misfortune-feeling-hours (max ?care ?warmth))) ?fond-hours)
   (if (or ?death (unsubstantial (any {?victim condition [k dead]})))
       (then
         (cond
-          (case ?grieves (mint-emotion [k grief] ?victim ?dear-hours))
-          (case ?dear (mint-emotion [k sympathy] ?victim ?dear-hours))
+          (case ?grieves (mint-emotion [k grief] ?victim ?fond-hours))
+          (case ?fond (mint-emotion [k sympathy] ?victim ?fond-hours))
           (case (< ?care 0.0) (mint-emotion [k joy] ?victim (* k-misfortune-feeling-hours (- 0.0 ?care)))))
         (if ?despised
             (then (mint-emotion [k contempt] ?victim (* k-misfortune-feeling-hours (- 0.0 ?esteem)))))
         (if ?feared
             (then (mint-emotion [k relief] ?victim (* k-misfortune-feeling-hours ?dread))))
-        (if (not (or ?dear ?despised ?feared (neq ?care 0.0)))
+        (if (not (or ?fond ?despised ?feared (neq ?care 0.0)))
             (then (friend-loss ?victim ?misfortune)))))
   (if (is-object ?actor)
       (then (feel-toward-actor ?victim ?actor))))
@@ -375,10 +362,10 @@
     (case (substantial (any {@self emotion [k joy|relief] ?victim}))
       (mint-emotion [k gratitude] ?actor k-misfortune-feeling-hours))))
 
-; (friend-loss ?victim ?misfortune) - @self, a stranger to ?victim, was told of the misfortune by a
-; friend - one he cares for or holds a friend - whom he holds close to ?victim: he is sorry for the
-; friend, the longer the closer he holds the two, as a courtesy to him. Told by anyone else, or by a
-; friend he does not hold close to ?victim, he feels nothing.
+; (friend-loss ?victim ?misfortune) - @self, who bears ?victim no feeling, was told of the misfortune by
+; a friend - one he cares for or holds a friend - whom he holds to have cared for ?victim: he is sorry for
+; the friend, the longer the deeper he holds that affection, as a courtesy to him. Told by anyone else,
+; or by a friend he holds to have felt nothing for ?victim, he feels nothing.
 (define-func friend-loss (?victim ?misfortune)
   (bind (what-teller ?misfortune) ?teller)
   (if (and (is-object ?teller)
@@ -387,8 +374,9 @@
                (substantial (any {@self (labels-named-under [k friend-ties]) ?teller}))))
       (then
         (cond
-          (case (close-tie ?teller ?victim) (mint-emotion [k sympathy] ?teller k-friend-close-loss-hours))
-          (case (substantial (any {?teller like|adore|cherish|love ?victim}))
+          (case (substantial (any {?teller love|adore ?victim}))
+            (mint-emotion [k sympathy] ?teller k-friend-deep-loss-hours))
+          (case (substantial (any {?teller like|cherish ?victim}))
             (mint-emotion [k sympathy] ?teller k-friend-loss-hours))))))
 
 (define-func mobilisation-scale (?patient)
