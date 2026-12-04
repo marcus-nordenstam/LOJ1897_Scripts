@@ -3,7 +3,7 @@
 ; whose hail he turned down, and, breaking off a talk, to each man of it he leaves alone with more to
 ; say or whose line to him he leaves unanswered (owe-hail-back, funcs/talk.mc, pursued by
 ; drivers/hail-obligation-driver.mc). A line he says to him in a talk they share, by either man's hail,
-; discharges it.
+; discharges it, and so does the man turning his hail down: he came back, and what he owed is paid.
 ; ----------------------------------------------------------------------------
 
 (reflex {@self SAY ?msg ?audience /succ}:?SAY
@@ -13,4 +13,9 @@
 (reflex {@self SAY ? ?hailer /succ}
   (lint-waive reflex-duplicate-pattern)
   (when {@self obligation {@self hail ?hailer} ?hailer} (in-same-talk @self ?hailer))
+  (effects (end-belief {@self obligation {@self hail ?hailer} ?hailer})))
+
+(reflex {?hailer SAY ?msg @self /succ}
+  (lint-waive reflex-duplicate-pattern)
+  (when {@self obligation {@self hail ?hailer} ?hailer} (turns-down-hail-of-mine ?msg))
   (effects (end-belief {@self obligation {@self hail ?hailer} ?hailer})))
