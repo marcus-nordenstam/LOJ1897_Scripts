@@ -1,4 +1,4 @@
-; places - where a man stands to talk (talk part plan, take-talk-spot): within k-talk-spot-near-m to
+; places - where a man stands to talk (tasks/take-talk-spot-task.mc): within k-talk-spot-near-m to
 ; k-talk-spot-far-m of whom he talks to, the man hailed staying put and whoever hailed him placing
 ; himself. In each pair two friends, one of whom wonders what the other wants of life: he seeks him out
 ; to ask (find-out), so what is judged is the talk's placing:

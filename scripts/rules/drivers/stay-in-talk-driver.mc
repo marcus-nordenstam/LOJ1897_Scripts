@@ -8,8 +8,8 @@
 ;                    a man who has had his fill of company finds it costs him (act-utility);
 ;   - stay-obliged : each participant whose hail obliges him (obligation-hail), at the utility of taking that
 ;                    participant's hail up (hail-utility) - the keenest of them counts.
-; Outbid, his body goes; he leaves the talk only by walking out of sight of it or by his goodbye
-; (drivers/take-leave-driver.mc).
+; Outbid, attending's closing says his goodbye, naming what outbid it; he leaves the talk only by a
+; goodbye (tasks/say-goodbye-task.mc) or out of sight of the others.
 ; ----------------------------------------------------------------------------
 
 (driver stay-want-driver

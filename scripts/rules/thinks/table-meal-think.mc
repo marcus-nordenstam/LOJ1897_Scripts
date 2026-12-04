@@ -5,7 +5,7 @@
 ; his own copy of the one the others
 ; eating there hold, the same meal by its kind, its table and its day. It is started within the
 ; activity he takes part in that the table is held in - the wedding he attends in that house, the shift
-; held on those premises (activity-holding) - recorded once, as he first holds it.
+; held in that building (activity-holding) - recorded once, as he first holds it.
 ; ----------------------------------------------------------------------------
 
 (think table-meal

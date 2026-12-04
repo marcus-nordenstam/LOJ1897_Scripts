@@ -3,16 +3,16 @@
 ; in a talk (funcs/talk.mc) - is ALWAYS answered. Where he has a reason, the reason decides, and the
 ; answer bids unbeatable (CLAUDE.md, the utility bands); the first that holds:
 ;   1. he means to speak to the hailer - a line of his to him, a take-up begun, a task of his toward him:
-;      he TAKES IT UP, his own call taken;
+;      he TAKES IT UP;
 ;   2. the hailer obliges him - an officer of the law, one he answers to (obligation-hail): he TAKES IT UP;
 ;   3. he is averse to him (averse-hailer): he REBUFFS him - the retort when he despises him or is
 ;      less polite than k-rebuff-politeness, else the curt refusal;
 ;   4. he has had his fill of company: the WEARY refusal.
 ; Else taking the hail up is weighed against what he is doing, at what it is worth to him
 ; (hail-utility). A hail from within an activity he takes part in - a fellow guest's at the wedding,
-; a customer's at the bar he serves, the hail made in his own talk - is part of it and competes with nothing of it (the talk it opens is
-; started within it, note-talk-within, funcs/talk.mc); one from outside competes with his running
-; top-task and with everything started within that one's activity. Outbid, he turns it down at once,
+; a customer's at the bar he serves, the hail made in his own talk - is part of it and never competes
+; with its own acts (the talk it opens is started within it, note-talk-within, funcs/talk.mc); one from
+; outside competes with his running top-task, his whole part in its activity. Outbid, he turns it down at once,
 ; naming what outbid it (drivers/busy-decline-driver.mc), and owes the hailer a hail of his own
 ; (owe-hail-back, funcs/talk.mc). Taking up is tasks/take-up-task.mc, turning down
 ; tasks/turn-down-task.mc, and once begun either finishes. A man in a talk answers as a line of it:

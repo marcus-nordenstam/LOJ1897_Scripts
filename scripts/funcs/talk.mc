@@ -38,8 +38,8 @@
 ; it is taken up. The hail is MADE by its opening, a (formulaic opening-phrase ..) said to @self to
 ; its end: from then the talk's record of him (bbk-hail) says he is hailed and by whom (hailer-in).
 ; He answers on that record - taken as he takes it up, turned-down as he refuses it - and the hailer
-; clears it when his hail is over. It is always answered: he takes up the talk, or declines it for
-; what task selection puts above taking it up (drivers/answer-hail-driver.mc). A new talk a hail
+; clears it when his hail is over. It is always answered: he takes it up or turns it down, for a reason
+; of his or for the act that outbid taking it up (drivers/answer-hail-driver.mc). A new talk a hail
 ; that was never taken up leaves with nobody on it is let go (let-go-talk).
 ;
 ; The funcs at the foot are the player's side, asked by the host: whom he can hail, his
@@ -169,8 +169,7 @@
 ; (talk-with ?partner) - the talk @self and ?partner talk in: the one both are in, else the one a hail
 ; between the two stands in, either's of the other, else @nothing - a talk ?partner holds without @self
 ; is none of his; a talk is itself, and nobody (a line said to all in earshot) is in none. It is the
-; activity of every line said (actions/SAY.mc), and so of every act whose lines are said to one of its
-; own args.
+; activity a line is said in (actions/SAY.mc): every line is its talk's own act.
 (define-func talk-with (?partner)
   (cond (case (unsubstantial ?partner) @nothing)
         (case (is-a ?partner [k talk]) ?partner)
@@ -1600,8 +1599,8 @@
 
 (define-const k-hail-authority-value 900.0)
 
-; What a partner's claims on him and a parting just past cost a pursuit in talk are fractions of
-; (pursuit-cost): the want band's default.
+; What a partner's claims on him and a parting just past cost seeking him out in talk are fractions
+; of (pursuit-cost): the want band's default.
 (define-const k-pursuit-value 500.0)
 
 ; Once parted, pursuing a partner has its full utility again only after this long, from this floor.

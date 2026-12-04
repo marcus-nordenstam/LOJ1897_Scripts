@@ -13,9 +13,9 @@
 ; once no man is left to ask.
 ; A man in the talk he is in who could tell him is asked there, first (asking-talk). A conversation act
 ; whose only arg is what it is about, finding out is a part of the deepest activity he takes part in that
-; offers conversation (part-of, funcs/activities.mc): his talk, else the wedding he attends, so it never
-; competes with attending it. Proposed by want-to-know (drivers/want-to-know-driver.mc). Asking a man
-; elsewhere, his hail of him leaves his own talk by a goodbye first.
+; offers conversation (part-of, funcs/activities.mc): his talk, else the wedding he attends. Asking or
+; seeking a man outside it leaves it: the find-out is then weighed against his whole part there until
+; the man comes into it. Proposed by want-to-know (drivers/want-to-know-driver.mc).
 ; ----------------------------------------------------------------------------
 
 ; (asking-talk ?fact) - the talk @self finds out ?fact in: the one he is in when a man in it could tell
