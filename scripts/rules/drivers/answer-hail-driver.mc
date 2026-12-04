@@ -10,7 +10,7 @@
 ;   4. he has had his fill of company: the WEARY refusal;
 ;   5. he is about something of his own that the talk he is hailed in is no part of (busy-with,
 ;      funcs/talk.mc): the BUSY refusal, naming it, and he owes the hailer a hail of his own
-;      (tasks/turn-down-task.mc);
+;      (owe-hail-back, funcs/talk.mc);
 ;   6. else he TAKES IT UP. A man about something nearby answers as he goes: the take-up is a word,
 ;      and his attending keeps the two together (tasks/take-talk-spot-task.mc).
 ; The answer is a decision made, so it bids unbeatable (CLAUDE.md, the utility bands). Taking up is

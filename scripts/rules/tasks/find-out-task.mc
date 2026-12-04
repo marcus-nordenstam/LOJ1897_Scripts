@@ -6,9 +6,9 @@
 ; (could-ask, funcs/talk.mc), the nearest first, wherever he is, is asked (tasks/inquire-task.mc):
 ; the say driver seeks him out, finding him first when @self does not know where he is, and hails
 ; him for the question (drivers/say-driver.mc).
-; A man who turns the hail down is asked again only once he is in no talk (open-to-hail), "I don't
+; A man who turns the hail down busy is asked again only once he is seen free (open-to-hail), "I don't
 ; know" rules him out, and so does a search for him that failed since @self set out to find out
-; (sought-in-vain); the next is asked. A man who turned it down only because he was busy owes him a
+; (sought-in-vain); the next is asked. A man who turned it down for what he had under way owes him a
 ; hail of his own (owe-hail-back, funcs/talk.mc). It is done when he knows it (found-out), and fails
 ; once no man is left to ask.
 ; A man in the talk he is in who could tell him is asked there, first: finding out is then part of

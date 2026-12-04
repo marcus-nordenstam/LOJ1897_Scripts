@@ -29,6 +29,10 @@
 ; (thinks/talk-over-think.mc).
 (define-const k-notice-minutes 5.0)
 
+; How long a man must be seen at nothing to be seen idle, free again to be hailed by one who holds him
+; busy (seen-free, funcs/talk.mc): a gap between two steps of one errand is no idleness.
+(define-const k-seen-idle-seconds 60)
+
 ; The seconds two minds in lock-step take to bring the records of a talk in step: what an audit of a
 ; talk waits before it judges one (thinks/audit/).
 (define-const k-talk-settle-grace-s 5)

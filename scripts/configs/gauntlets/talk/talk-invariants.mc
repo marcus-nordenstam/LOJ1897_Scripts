@@ -178,12 +178,12 @@
 (define-func turned-down (?other)
   (substantial (any {@self turn-down ?other ? /succ /ever})))
 
-; (turned-down-busy ?other) - in a mind: @self turned a hail of ?other's down for something keener,
-; which leaves him owing ?other a hail of his own.
+; (turned-down-busy ?other) - in a mind: @self turned a hail of ?other's down naming what he had under
+; way, which leaves him owing ?other a hail of his own.
 (define-func turned-down-busy (?other)
   (bind @false ?busy)
   (for-each ?turn-down (every {@self turn-down ?other ? /succ /ever})
-    (if (busy-refusal (nth k-formulaic-key-field ?turn-down.auxiliary))
+    (if (is-clause (named-business ?turn-down.auxiliary))
         (then (bind @true ?busy) (break))))
   ?busy)
 
@@ -412,11 +412,13 @@
   (debug-implant-act {@self find-out {(debug-to-mind ?a) life-aim ?}} (inv-ago 30) /succ)
   (exit-mind))
 
-; (inv-selftest-i9 ?decliner ?hailer) - I9's law: ?decliner remembers turning ?hailer down for what he
-; had under way, and has not hailed him since.
+; (inv-selftest-i9 ?decliner ?hailer) - I9's law: ?decliner remembers turning ?hailer down for the rest
+; he had under way, naming it, and has not hailed him since.
 (define-func inv-selftest-i9 (?decliner ?hailer)
   (enter-mind ?decliner)
-  (debug-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic refusal busy)} (inv-ago 20) /succ)
+  (bind (debug-implant-act {@self rest (spatial @self unit)} (inv-ago 60) /succ) ?rest)
+  (bind (under-way ?rest) ?reason)
+  (debug-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic refusal ?reason)} (inv-ago 20) /succ)
   (exit-mind))
 
 ; (inv-what-hailer ?hailed) - a man with a hail of ?hailed under way, or @nothing.

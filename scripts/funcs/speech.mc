@@ -114,17 +114,31 @@
   (bind (head (msg-sentences ?msg)) ?said)
   (or (is-clause ?said) (is-list ?said)))
 
-; The engine's hear hook: what the line says is adopted (adopt-heard-content), and a line said to
-; @self gets what he makes of it on its record (note-reply-state, funcs/talk.mc). A line that waits on what its
-; speaker meant carries no fact yet by design: @nothing.
+; The engine's hear hook: what the line says is adopted (adopt-heard-content), a line said to him or
+; his talk tells him whether its speaker is busy (note-busy), and a line said to @self gets what he
+; makes of it on its record (note-reply-state, funcs/talk.mc). A line that waits on what its speaker
+; meant carries no fact yet by design: @nothing.
 (define-func /hear adopt-heard-msg (?SAY)
   (bind (tolerate (adopt-heard-content ?SAY)) ?adopted)
+  (note-busy ?SAY)
   (bind @false ?waits)
   (if (eq ?SAY.auxiliary @self)
       (then (bind (tolerate (note-reply-state ?SAY)) ?waits)))
   (if ?waits
       (then @nothing)
       (else ?adopted)))
+
+; (note-busy ?SAY) - the line ?SAY, said to @self or to a talk he is in, leaves him holding its speaker
+; busy when it is a busy line (busy-reason, funcs/talk.mc), and frees him of it when it is any other.
+(define-func note-busy (?SAY)
+  (bind ?SAY.subject ?speaker)
+  (bind ?SAY.auxiliary ?audience)
+  (if (and (is-object ?speaker)
+           (or (eq ?audience @self) (and (is-object ?audience) (is-a ?audience [k talk]) (in-talk @self ?audience))))
+      (then
+        (end-belief {?speaker busy ?})
+        (if (substantial (busy-reason ?SAY.target))
+            (then (begin-belief {?speaker busy ?SAY}))))))
 
 (define-func adopt-heard-content (?SAY)
   (bind ?SAY.target ?msg)
