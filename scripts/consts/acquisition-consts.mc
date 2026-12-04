@@ -5,5 +5,5 @@
 
 
 
-; k-blackmail-coins: the coins a blackmailer demands and his victim counts out to pay him. Tunable.
+; k-blackmail-coins: the coins a blackmailer demands of a victim of the lower class (price-to). Tunable.
 (define-const k-blackmail-coins 20)

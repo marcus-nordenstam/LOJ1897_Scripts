@@ -15,8 +15,10 @@
 ;                 other never holds it, and neither is left holding a glass.
 ;   full-tables - pub C: every table-top of the bar-room is full, and a drinker holds an empty
 ;                 glass. He sets it down on the floor.
-;   clean-give  - before pub C: a man who owes another money pays him, the payee at hand and free.
-;                 The coins change hands.
+;   walk-off    - a man who owes another money has called on him at home to pay him, as the payee's
+;                 shift across the town calls him: the payee answers the give, then walks off for his
+;                 shift, and that give fails (the debt still owed, a later one may pay it).
+;   clean-give  - before pub C: the same debt, the payee at hand and free. The coins change hands.
 ;   laden-give  - before pub C: the same debt, the payee a book in each hand. He sets one down to
 ;                 take the coins.
 ; ----------------------------------------------------------------------------
@@ -76,20 +78,25 @@
 ; The days a debt's threat gives from bring-up: it outlasts the run, so none falls due inside it.
 (define-const k-handling-debt-days 60)
 
+; The coins a debt is, and the debts' worth a debtor carries: enough that paying costs him less than
+; the exposure threatened.
+(define-const k-handling-debt-coins 20)
+(define-const k-handling-purse-debts 10)
+
 ; ?payer owes ?payee money: ?payee has threatened him, both hold the threat, and he carries the
 ; coins to pay.
 (define-func handling-owe (?payer ?payee)
-  (pile-add (attr ?payer carrying-cash-pile) (* 2 k-blackmail-coins))
+  (pile-add (attr ?payer carrying-cash-pile) (* k-handling-purse-debts k-handling-debt-coins))
   (bind (time seconds) ?told)
   (bind (day-interval (+ ?told (seconds k-handling-debt-days d))) ?deadline)
   (bind (between ?told ?deadline) ?window)
   (enter-mind ?payer)
   (observe ?payee): ?creditor
-  (begin-belief {?creditor terms @self (consequence -{@self pay ?creditor /succ /during ?window} {?creditor expose @self} ?deadline)})
+  (begin-belief {?creditor terms @self (consequence -{@self pay ?creditor <a-coin-pile k-handling-debt-coins> /succ /during ?window} {?creditor expose @self} ?deadline)})
   (exit-mind)
   (enter-mind ?payee)
   (observe ?payer): ?debtor
-  (begin-belief {@self terms ?debtor (consequence -{?debtor pay @self /succ /during ?window} {@self expose ?debtor} ?deadline)})
+  (begin-belief {@self terms ?debtor (consequence -{?debtor pay @self <a-coin-pile k-handling-debt-coins> /succ /during ?window} {@self expose ?debtor} ?deadline)})
   (exit-mind))
 
 ; Whether ?man still holds a threat over anyone.
@@ -98,6 +105,19 @@
   (substantial (any {@self terms ? ?})): ?threatens
   (exit-mind)
   ?threatens)
+
+; ?man works at ?premises, known by its address, from the start of each day: he sets out as it begins.
+(define-func handling-employ (?man ?premises)
+  (attr ?premises address): ?address
+  (enter-mind ?man)
+  (o [k org] [n Handling Works]): ?org
+  (begin-belief {?org name [n Handling Works]})
+  (begin-belief {?org workplace ?address})
+  (o [k job] {org ?org}): ?job
+  (begin-belief {?job org ?org})
+  (begin-belief {@self job ?job})
+  (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #23:00)})
+  (exit-mind))
 
 (define-func handling-startup ()
   (seed_property)
@@ -168,6 +188,16 @@
   (handling-hand-book ?laden-payee (spatial ?laden-payee right-hand /env))
   (handling-hand-book ?laden-payee (spatial ?laden-payee left-hand /env))
 
+  (movement-nth-home ?town-a 5): ?debtor-home
+  (make-human ?debtor-home [k lower] [k male]): ?debtor
+  (cast debtor ?debtor)
+  (movement-stand-before-door ?debtor ?pub-a ?street-a)
+  (movement-nth-home ?town-b 2): ?creditor-home
+  (make-human ?creditor-home [k lower] [k male]): ?creditor
+  (cast creditor ?creditor)
+  (handling-stand-by ?creditor ?debtor ?street-a)
+  (handling-employ ?creditor ?pub-a)
+
   (initialize-minds)
   (enter-mind ?hailer)
   (observe ?outbid): ?friend
@@ -181,7 +211,11 @@
   (exit-mind)
   (movement-stand-before-door ?hailer ?pub-a ?street-a)
   (handling-owe ?payer ?payee)
-  (handling-owe ?laden-payer ?laden-payee))
+  (handling-owe ?laden-payer ?laden-payee)
+  (handling-owe ?debtor ?creditor)
+  (movement-teach ?creditor ?debtor)
+  (handling-stand-in ?creditor (head (spatial ?creditor-home rooms /env)))
+  (handling-stand-by ?debtor ?creditor (head (spatial ?creditor-home rooms /env))))
 
 (define-func handling-validate ()
   (cast outbid): ?outbid
@@ -215,6 +249,13 @@
   (expect (= (acts ?laden-payee take fail) 0) "laden-give: tried to take the coins with both hands full")
   (expect (> (attr (attr ?laden-payee carrying-cash-pile) count) 0) "laden-give: the payee carries no coins")
   (expect (not (handling-threatens ?laden-payee)) "laden-give: the payee still holds the threat he was paid off")
+
+  (cast debtor): ?debtor
+  (cast creditor): ?creditor
+  (expect (> (acts ?creditor RECEIVE started) 0) "walk-off: the creditor never answered the give")
+  (expect (> (acts ?creditor enter-room-kind started) 0) "walk-off: the creditor never set out for his shift")
+  (expect (> (acts ?debtor give fail) 0) "walk-off: the give did not fail when the creditor walked off")
+  (expect (or (> (acts ?debtor pay succ) 0) (handling-threatens ?creditor)) "walk-off: the creditor let his threat go unpaid")
 
   (if (real-clock)
       (then (expect (presented-lod ?outbid) "outbid: not presented under the real clock"))))

@@ -13,6 +13,7 @@
 (bb-key bbk-talk (/scope private) (/shape single))
 (bb-key bbk-deadline (/scope private) (/shape single))
 (bb-key bbk-window (/scope private) (/shape single))
+(bb-key bbk-price (/scope private) (/shape single))
 (bb-key bbk-cycle-end (/scope private) (/shape single))
 (bb-key bbk-keep (/scope private) (/shape single))
 (bb-key bbk-toured (/scope private) (/shape single))

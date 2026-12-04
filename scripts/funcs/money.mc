@@ -35,6 +35,25 @@
   (any {?who carrying-cash-pile.count ?coins=0})
   ?coins)
 
+; (described-count ?amount): the count the description ?amount (<a-coin-pile ..>) gives, 0 when none.
+(define-func described-count (?amount)
+  (bind 0 ?count)
+  (if (is-list ?amount)
+      (then
+        (for-each ?item ?amount
+          (if (and (is-clause ?item) (eq ?item.label count))
+              (then (bind ?item.target ?count))))))
+  ?count)
+
+; (price-to ?coins ?who): ?coins, the price asked of a man of the lower class, asked of ?who by the class
+; @self holds him to be of.
+(define-func price-to (?coins ?who)
+  (any {?who class-situation ?class=@nothing})
+  (switch (kind ?class)
+    (on [k upper] (* ?coins 4))
+    (on [k middle] (* ?coins 2))
+    (else ?coins)))
+
 ; The money curve tunables (were the C++ money_cost_util constants). money_utility_scale
 ; MUST match the engine k_utility_value_scale (utility_bands.h) - the felt cost lands on
 ; the same 0-1000 value scale every other (affect)/(cost) adjustment does.
