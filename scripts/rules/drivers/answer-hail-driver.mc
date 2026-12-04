@@ -10,7 +10,7 @@
 ;   4. he has had his fill of company: the WEARY refusal.
 ; Else taking the hail up is weighed against what he is doing, at what it is worth to him
 ; (hail-utility). A hail from within an activity he takes part in - a fellow guest's at the wedding,
-; the hail made in his own talk - is part of it and competes with nothing of it (the talk it opens is
+; a customer's at the bar he serves, the hail made in his own talk - is part of it and competes with nothing of it (the talk it opens is
 ; started within it, note-talk-within, funcs/talk.mc); one from outside competes with his running
 ; top-task and with everything started within that one's activity. Outbid, he turns it down at once,
 ; naming what outbid it (drivers/busy-decline-driver.mc), and owes the hailer a hail of his own
