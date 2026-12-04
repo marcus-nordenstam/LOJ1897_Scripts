@@ -417,12 +417,13 @@
       (.. dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day)
       (meal (.anchors venue held-on) (.price 5)
         (.. breakfast lunch luncheon dinner tea-meal supper))
-      ; A shift is an org's working hours at its workplace, the occasion a man's day of work there is
-      ; part of (tasks/work-task.mc): each worker holds his own of the shift he works, known by the org
-      ; it is worked for and when ({<shift> org <org>} {<shift> held-on <hours>}). Who else takes part
-      ; in it is decided by where he stands (present-at, funcs/talk.mc).
+      ; A shift is an org's working hours at its workplace: ONE activity for every man who works those
+      ; hours there, known by the org it is worked for and when ({<shift> org <org>} {<shift> held-on
+      ; <hours>}). It is held on PREMISES, the workplace building ({<shift> premises <building>}), and
+      ; whoever stands on them takes part in it: a man working his hours there as its worker, anyone
+      ; else as its customer, each by what he himself knows (funcs/activities.mc).
       (shift (.anchors org held-on)
-        (.decorations (.states org))))
+        (.decorations (.states org premises))))
 
     ; Talks - a talk between people. ONE bodiless abs object, created when the talk
     ; begins, and every participant holds his own mental talk linked to it. It has no name:
@@ -575,6 +576,11 @@
 
   (capacity
     (.. pub-patron))
+
+  ; The part a man takes in an activity, {@self take-part <activity> <role>}: how he comes to hold it
+  ; and the acts it offers are declared per activity kind (funcs/activities.mc).
+  (activity-role
+    (.. worker customer))
 
   ; level grades a human, or a job / org-pos - the seniority WITHIN a position,
   ; orthogonal to the job KIND. A trainee clerk is {@self job ?j} + {?j level trainee}.
