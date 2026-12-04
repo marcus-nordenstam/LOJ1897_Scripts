@@ -1,7 +1,8 @@
 ; How @self describes each man and each place a line names, chosen as the line is voiced
 ; (formulate-utterance), carried across to the listener in the line's descriptions rider:
 ; - a man by his name - with what tells him from the others of it @self holds, "Tom, Bob's son" - else
-;   the name he was known by, else a relation from a fixed point, "my son", else his kind;
+;   the name he was known by, "the late Tom", but plain in the line that tells he is dead, else a relation
+;   from a fixed point, "my son", else his kind;
 ; - a place by its own name, which rides in its address; else a relation from a fixed point, "my house",
 ;   "Bob's work"; a room, or any part within a place, by its kind within its premises described so, "the
 ;   bedroom in my house"; else its address.
@@ -55,11 +56,22 @@
               (else (identifying-belief ?man ?line ?listener @nothing)))
         ?held)
   (cond (case (substantial ?named) (named-description ?man ?named.target ?line ?listener))
+        (case (and (substantial ?was-named) (tells-death ?line ?man))
+          (named-description ?man ?was-named.target ?line ?listener))
         (case (substantial ?was-named)
           (bind ?was-named.target ?past)
           (quote (o [k human] {@o /past name ?past})))
         (case (substantial ?held) (relation-description ?held))
         (else (kind ?man))))
+
+; (tells-death ?line ?man) - the line ?line tells that ?man is dead: he is said by the name he had, never
+; as "the late" in the very line that tells it - a man is never described by the fact the line tells.
+(define-func tells-death (?line ?man)
+  (bind @false ?tells)
+  (for-each ?fact (said-clauses ?line)
+    (if (and (eq ?fact.subject ?man) (eq ?fact.label condition) (eq ?fact.target [k dead]))
+        (then (bind @true ?tells) (break))))
+  ?tells)
 
 ; (named-description ?man ?name ?line ?listener) - ?man said by his name ?name: alone when no other @self
 ; holds by it could be meant, or he knows ?man only from lines that named him; else with the relation he
