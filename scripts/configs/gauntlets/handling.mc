@@ -4,9 +4,11 @@
 ; are written once here; handling-jump.mc runs them under the jump clock, handling-real.mc under
 ; the real clock, presented round the outbid drinker in the first pub.
 ;
-;   outbid      - pub A: a drinker holds a full glass; a friend he knows for a detective, who wonders
-;                 what he wants of life, comes in from the street and hails him to ask: an officer's hail
-;                 is taken up, the answer outbids his go-drink, and its closing sets the glass down.
+;   outbid      - pub A: a drinker holds a full glass just inside its open front door; a friend he knows
+;                 for a detective, who wonders what he wants of life, hails him from the street to ask.
+;                 A hail from outside the pub is no part of it: the officer's hail is taken up, outbids
+;                 his go-drink, and its closing sets the glass down. A hail from a fellow customer would
+;                 be part of the pub's shift, and he would talk over his drink.
 ;   full-hands  - pub A: a drinker with a book in each hand. go-drink ensures a free hand before
 ;                 it fetches, so he never gets or takes a glass.
 ;   one-glass   - pub B: two drinkers, one full glass left in the bar-room. One drinks it; the
@@ -113,7 +115,8 @@
   (movement-nth-home ?town-a 0): ?outbid-home
   (make-human ?outbid-home [k lower] [k male]): ?outbid
   (cast outbid ?outbid)
-  (handling-stand-in ?outbid ?bar-a)
+  (movement-open-doors ?pub-a)
+  (movement-stand-inside-door ?outbid ?pub-a ?street-a)
   (cast outbid-glass (handling-hand-glass ?outbid @true))
   (movement-nth-home ?town-a 1): ?hailer-home
   (make-human ?hailer-home [k lower] [k male]): ?hailer
