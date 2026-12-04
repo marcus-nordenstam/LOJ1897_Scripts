@@ -15,10 +15,7 @@
 ;     over - so a man who was not where he was thought to be is sought; one who cannot be found is not
 ;     told. A man he has parted from - a talk of theirs over, a hail of his turned down or unanswered -
 ;     he hails again only for a line he came to mean after it (new-reason-to-hail), or once that man
-;     hails him; a man whose hail of him stands unanswered he takes up instead; ONE TALK AT A TIME
-;     WITHIN AN ACTIVITY: in a talk started within the activity his hail would be part of - the shift,
-;     the wedding - he hails another there only once he is done with that talk and has taken his
-;     leave of it (talking-within);
+;     hails him; a man whose hail of him stands unanswered he takes up instead;
 ;   whoever it is said to would hear it (msg-in-earshot): out of earshot the line waits, and within a
 ;     talk his body keeps with the man he says it to while he has a reason to stay (tasks/take-talk-spot-task.mc);
 ;   one verbal act at a time: while a hail of his runs he says only its own lines (one-verbal-act);
@@ -39,11 +36,6 @@
 ; (line-in-earshot ?audience ?msg) - whoever ?msg is said to would hear it where @self stands.
 (define-func line-in-earshot (?audience ?msg)
   (or (unsubstantial ?audience) (msg-in-earshot ?audience ?msg)))
-
-; (talking-within ?activity) - @self is in a talk started within ?activity.
-(define-func talking-within (?activity)
-  (bind (what-talk @self) ?talk)
-  (and (substantial ?talk) (substantial ?activity) (eq (started-within ?talk) ?activity)))
 
 ; (one-verbal-act ?intent) - the line ?intent wants said is one of a hail's own, or no hail of @self's runs.
 (define-func one-verbal-act (?intent)
@@ -93,8 +85,7 @@
             (not (hail-own-intent ?intent))
             (not (hailed-by ?audience))
             (new-reason-to-hail ?intent ?audience)
-            (poll (free-to-hail ?audience))
-            (poll (not (talking-within (hail-within ?audience)))))
+            (poll (free-to-hail ?audience)))
       (effects (maintain-proposal {@self hail ?audience} /preparatory /quit-trying-on-fail)))))
 
 ; (msg-in-earshot ?listener ?msg) - ?listener would hear @self say ?msg: a person within earshot,
