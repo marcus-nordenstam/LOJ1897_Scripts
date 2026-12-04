@@ -110,9 +110,12 @@
                 (case (substantial (any {?listener (labels-named-under [k acquaintance-ties]) ?kept})) k-shame-passed-known)
                 (else k-shame-passed-unknown))
           ?chance)
-    (bind (/ (+ (clamp (stance-band ?kept care) 0.0 1.0) (clamp (stance-band ?kept esteem) 0.0 1.0)) 2.0) ?dear)
-    (bind (+ ?cost (* k-shame-utility ?chance ?dear)) ?cost))
+    (bind (+ ?cost (* k-shame-utility ?chance (dearness ?kept))) ?cost))
   ?cost)
+
+; (dearness ?person) - how dear @self holds ?person, from nothing to 1: his care and esteem for him.
+(define-func dearness (?person)
+  (/ (+ (clamp (stance-band ?person care) 0.0 1.0) (clamp (stance-band ?person esteem) 0.0 1.0)) 2.0))
 
 ; (indecorum-cost ?belief ?listener ?audience) - what telling ?belief, a matter improper to speak of
 ; (indecorous-telling), costs @self before ?listener, among those ?audience reaches: his decorum and

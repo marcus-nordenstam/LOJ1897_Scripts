@@ -4,9 +4,13 @@
 ; both for as long as he holds it or the recipient is receiving.
 ; The recipient answers with RECEIVE, `receiving` on @self's public bb, comes within reach and takes
 ; it. The give lasts as long as he is receiving: once that signal is gone, the give is done if the
-; thing has left @self's hand, and called off if it has not. The ended {@self give ?thing ?recipient}
-; belief IS the give memory.
+; thing has left @self's hand, and called off if it has not. A thing still in his hand
+; k-give-held-out-minutes after he held it out - the recipient never answered, or never came for it -
+; is not going to be taken: the give is called off. The ended {@self give ?thing ?recipient} belief IS
+; the give memory.
 ; ----------------------------------------------------------------------------
+
+(define-const k-give-held-out-minutes 5)
 
 (task {@self give ?thing ?recipient}:?give
   (belief-timeout 5 min)
@@ -33,6 +37,11 @@
           (if (= (spatial ?thing held-by) @self)
               (then (set-outcome ?give /fail))
               (else (set-outcome ?give /succ))))))
+    (try
+      (belief ?PRESENT {@self PRESENT ?recipient ? /caused_by ?give}:?PRESENT
+        (when (= (spatial ?thing held-by) @self)
+              (due (after (+ (start-time ?PRESENT) (seconds k-give-held-out-minutes min))) 0 0))
+        (effects (set-outcome ?give /fail))))
     (try
       (role ?recipient {?recipient condition [k dead]}
         (effects (set-outcome ?give /fail))))))

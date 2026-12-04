@@ -1338,11 +1338,12 @@
 (define-func reckoning-anchor-of (?episode)
   (reckoning-anchor ?episode (episodes-around @self ?episode) (episodes-around ?episode.subject ?episode)))
 
-; ?who's episodes within k-reckoning-lookback-hours of ?episode's start, before or after it.
+; What ?who was doing within k-reckoning-lookback-hours of ?episode's start, before or after it: his acts
+; there, each the top of its chain.
 (define-func episodes-around (?who ?episode)
-  (every {?who ? ? /during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
-                                     (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h)))
-         /maybe-during}))
+  (top-acts <{?who ? ? /during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
+                                         (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h)))
+             /maybe-during}>:@o))
 
 ; (reckoned-time ?episode) - when @self says ?episode began, as a beat says it, the time and the episode:
 ; the time he remembers, and, once he no longer knows it exactly, the time he reckons from an episode on

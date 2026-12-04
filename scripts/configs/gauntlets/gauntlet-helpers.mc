@@ -77,3 +77,15 @@
 ; What @self believes ?who holds in his right hand.
 (define-func movement-right-hand-holds (?who)
   (head (spatial (spatial ?who right-hand) grip)))
+
+; ?who knows ?other by name and where he lives, ?home, every room of it, as a man who has called
+; on a neighbour knows him.
+(define-func household-knows-home (?who ?other ?home)
+  (enter-mind ?who)
+  (observe ?other): ?hk-other
+  (observe ?home): ?hk-home
+  (for-each ?hk-room (spatial ?home rooms /env)
+    (observe ?hk-room))
+  (begin-belief {?hk-other name (attr ?other name)})
+  (begin-belief {?hk-other home ?hk-home})
+  (exit-mind))
