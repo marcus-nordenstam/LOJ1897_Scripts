@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
-; hail ?partner - @self hails ?partner into a talk, never from inside a talk of his own (out-of-talk: the
-; hail waits until his part has ended), seeing ?partner from where ?partner would hear him
+; hail ?partner - @self hails ?partner into a talk, never from inside a talk of his own (out-of-talk: he
+; leaves it first, his excuse that he goes to hail ?partner, and the hail waits until his part has ended), seeing ?partner from where ?partner would hear him
 ; (sees-within-earshot: the walk up to him stands in for the hail, and so is part of what the hail is
 ; part of - a guest walking over to a fellow guest walks within the wedding). It is
 ; the same hail at both levels of detail (funcs/talk.mc). It is made IN a talk, the one its opening
@@ -56,7 +56,7 @@
   (tar @excl [k human] @object)
   (exclusive-group verbal-act)
   (flags preparatory)
-  (preconditions (out-of-talk) (sees-within-earshot ?partner))
+  (preconditions (out-of-talk ?partner) (sees-within-earshot ?partner))
   (running-requirements (hearing-of ?partner))
   (failure-cond (or (hail-turned-down ?partner)
                     (not (hail-stands-for ?partner))))

@@ -2,7 +2,8 @@
 ; heed-speaker-driver (driver). A man another is speaking to in his talk (another holds its turn)
 ; stays where he is until the line is said or the speaker lets him go: the speaker does the closing
 ; in, never the man spoken to, so two men never walk round each other to talk. The decision is made
-; by the speaking, so it is unbeatable. The stay is part of the talk: it never ends his attending it.
+; by the speaking, so it is unbeatable. Its DWELL is part of the talk's activity, so it never ends his
+; attending the talk.
 ; ----------------------------------------------------------------------------
 
 (driver heed-speaker-driver
