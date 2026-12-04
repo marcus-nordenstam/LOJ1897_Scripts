@@ -11,5 +11,7 @@
   level "Theatres/demo_tech_level_v2.grs"
   startup introductions-startup)
 
+; The three stay home for the birth and the introductions: the errands that would take the father or
+; the elder out at the hour the mother introduces the newborn are inhibited.
 (define-list gauntlet validate introductions-validate deadline 3
-  inhibit want-putter-driver)
+  inhibit want-putter-driver want-work want-read-mail-driver)

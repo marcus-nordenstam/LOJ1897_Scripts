@@ -1,16 +1,18 @@
 ; ----------------------------------------------------------------------------
-; movement - the movement gauntlet: four men, four journeys, each raised by a driver the corpus
+; movement - the movement gauntlet: five men, five journeys, each raised by a driver the corpus
 ; already has and judged by what the run profile counted and what each man came to know. The
 ; funcs are written once here and included by one config per clock: movement-jump.mc (the
 ; windows, several seeds) and movement-real.mc (the real clock, one day, presented round the
-; regular). Seeds state only - nothing here proposes (mlint gauntlet-purity).
+; regular). Seeds state only - nothing here proposes (mlint gauntlet-purity). The three drinkers
+; are seeded no thirst: a man who has never had a drink wants one at once (want-drink-driver reads
+; the days since his last).
 ;
-;   regular    - thirsty, taught his own town's pub by sight: enter-room-kind -> enter-building, out
+;   regular    - wanting a drink, taught his own town's pub by sight: enter-room-kind -> enter-building, out
 ;                of his home by its door, beside the pub, into it by its door -> DRINK. The plain
 ;                journey.
-;   explorer   - thirsty, knows only his home: find-building surveys his town until its pub is
+;   explorer   - wanting a drink, knows only his home: find-building surveys his town until its pub is
 ;                seen, then the regular's journey. Discovery.
-;   locked-out - thirsty, in another town, taught its pub, whose every door is locked: the WALK
+;   locked-out - wanting a drink, in another town, taught its pub, whose every door is locked: the WALK
 ;                stops before the door, the cross fails, entering its bar-room fails, and he never drinks.
 ;                The world barring a believed way.
 ;   homebody   - worn out, stood in the street outside his home: go-to-bed takes him home,

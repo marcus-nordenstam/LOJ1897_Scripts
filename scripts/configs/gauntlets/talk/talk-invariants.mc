@@ -132,15 +132,6 @@
   (talk-wonder-life-aim ?third-friend-1 ?third-woman)
   (talk-wonder-life-aim ?third-friend-2 ?third-woman))
 
-; (is-life-aim-known ?other) - in a mind: @self knows what ?other wants her life to amount to.
-(define-func is-life-aim-known (?other)
-  (substantial (any {?other life-aim ?})))
-
-; (is-life-aim-answered ?other) - in a mind: @self had his answer from ?other about what she wants of life - told it,
-; or told it is none of his business.
-(define-func is-life-aim-answered (?other)
-  (or (is-life-aim-known ?other) (withheld-from-me ?other)))
-
 ; (inv-trying-since ?who ?other) - how many seconds ago ?who began trying to say something to ?other: his
 ; find-out of what ?other wants of life, which is what hails ?other (rules/tasks/find-out-task.mc); -1 when
 ; he never tried.

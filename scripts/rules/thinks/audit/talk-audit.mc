@@ -55,22 +55,21 @@
     (debug-print "tidings-retold: @self tells ?audience again ?msg")
     (expect @false "talk: tidings told again to one already told them")))
 
-; A hail is always answered, taken up or turned down (drivers/answer-hail-driver.mc): judged from the
-; hailer's side, a hail still standing unanswered half the time a hail waits for its answer, while the
-; man hailed could answer it - within shouting distance, in the room, not hailing him back - is a
-; hail ignored, and would lapse while he was free to answer it.
-(define-const k-hail-ignored-s 60)
-
+; A hail is always answered, taken up or turned down (drivers/answer-hail-driver.mc): judged as the
+; hail ends, from the hailer's side, a hail over without being taken up and with no word from the man
+; hailed since it was made, while he could still hear it and answer it - in shouting distance, awake, a
+; seat for him - lapsed ignored. A man finishing a line or a leave-taking of his own answers when he is
+; done, and the hail waits its whole give-up budget for him.
 (audit audit-unanswered-hail
-  (on-begin {@self hail ?partner}:?hail)
-  (after-seconds k-hail-ignored-s)
-  (when (and (eq (hail-state @self ?partner) hailed)
-             (not (hailed-by ?partner))
+  (lint-waive say-search)
+  (on-end {@self hail ?partner /ever}:?hail)
+  (when (and (not (succeeded ?hail))
+             (empty (every {?partner SAY ? @self /ever} (where (>= (start-time @o) (start-time ?hail)))))
              (in-shouting-distance ?partner)
-             (room-with ?partner)))
+             (hail-answerable ?partner)))
   (effects
-    (debug-print "unanswered-hail: ?partner has not answered @self's hail")
-    (expect @false "talk: a hail he could answer stands unanswered")))
+    (debug-print "unanswered-hail: ?partner never answered @self's hail")
+    (expect @false "talk: a hail he could answer lapsed unanswered")))
 
 (audit audit-two-smalltalks
   (on-begin {@self smalltalk ? ?}:?smalltalk)

@@ -57,9 +57,8 @@
     (begin-belief {?ckm-meal held-on ?ckm-held-on}))
   (exit-mind))
 
-; (talk-wonder-life-aim ?asker ?other) - ?other holds what she wants her life to amount
-; to - a fact she tells only a friend (life-aim's disclosure) - and ?asker, no friend of hers,
-; wonders what it is: he will ask her what he has no business asking.
+; (talk-wonder-life-aim ?asker ?other) - ?other holds what she wants her life to amount to, and
+; ?asker wonders what it is: a question he will seek her out to ask.
 (define-func talk-wonder-life-aim (?asker ?other)
   (enter-mind ?other)
   (begin-belief {@self life-aim [k respectability-aim]})
@@ -72,6 +71,22 @@
 ; (withheld-from-me ?other) - in a mind: ?other would not tell @self something @self asked.
 (define-func withheld-from-me (?other)
   (substantial (any {?other withhold ? @self})))
+
+; (is-life-aim-known ?other) - in a mind: @self knows what ?other wants her life to amount to.
+(define-func is-life-aim-known (?other)
+  (substantial (any {?other life-aim ?})))
+
+; (is-life-aim-answered ?other) - in a mind: @self had his answer from ?other about what she wants of
+; life - told it, or told it is none of his business.
+(define-func is-life-aim-answered (?other)
+  (or (is-life-aim-known ?other) (withheld-from-me ?other)))
+
+; (had-life-aim-answer ?asker ?other) - ?asker had his answer from ?other about what ?other wants of life.
+(define-func had-life-aim-answer (?asker ?other)
+  (enter-mind ?asker)
+  (bind (is-life-aim-answered (debug-to-mind ?other)) ?answered)
+  (exit-mind)
+  ?answered)
 
 ; (knows-supper-hour) - in a mind: @self knows when his home's supper is held.
 (define-func knows-supper-hour ()
