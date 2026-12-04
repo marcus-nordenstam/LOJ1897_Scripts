@@ -379,6 +379,15 @@
   (sport
     (.. cricket rowing rugby horse-racing))
 
+  ; What an act or an activity is to an activity a man takes part in: an act whose label falls under
+  ; (under ..) one of these is a PART of an activity that offers it, and so is an activity whose kind
+  ; falls under one (.under ..) while every man taking part in it takes part in that one too
+  ; (tables/activity-roles.mc, funcs/activities.mc). conversation: speaking with whoever takes part -
+  ; hailing, taking up or turning down a hail, a line, a question, a catch-up, a goodbye - and a talk;
+  ; eating: a meal's eating, and a meal.
+  (activity-part
+    (.. conversation eating))
+
   ; An individual with no body, a mental object as a thing is; every other concept is a value.
   (abstract-object
     ; Activities - a shared thing several men take part in: a game, an occasion, a talk. Each is held
@@ -424,7 +433,7 @@
       (occasion (.anchors host held-on)
         (.decorations (.states host venue held-on))
         (.. dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day)
-        (meal (.anchors venue held-on) (.price 5)
+        (meal (.anchors venue held-on) (.price 5) (.under eating)
           (.decorations (.states occasion))
           (.. breakfast lunch luncheon dinner tea-meal supper)))
 
@@ -442,7 +451,7 @@
       ; taking part), where and when ({<conv> venue <space> /i <began> <ended>}) and the
       ; occasion it was part of ({<conv> occasion <occasion>}), said instead of the venue when
       ; held. The live contract between the participants is its public bb (funcs/talk.mc).
-      (talk (.anchors participant (.prefer occasion venue))
+      (talk (.anchors participant (.prefer occasion venue)) (.under conversation)
         (.decorations (.states participant venue occasion))))
 
     ; Families - a couple and their children, a mental object in each mind that knows of it,
@@ -592,13 +601,6 @@
   ; and the acts it offers are declared per activity kind (funcs/activities.mc).
   (activity-role
     (.. worker customer))
-
-  ; What an act is to an activity a man takes part in: an act whose label falls under (under ..) one of
-  ; these is a PART of an activity that offers it (tables/activity-roles.mc, funcs/activities.mc).
-  ; conversation: speaking with whoever takes part - hailing, taking up or turning down a hail, a line,
-  ; a question, a catch-up, a goodbye; eating: a meal's eating.
-  (activity-part
-    (.. conversation eating))
 
   ; level grades a human, or a job / org-pos - the seniority WITHIN a position,
   ; orthogonal to the job KIND. A trainee clerk is {@self job ?j} + {?j level trainee}.

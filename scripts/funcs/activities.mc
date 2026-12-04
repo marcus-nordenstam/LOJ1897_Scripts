@@ -13,9 +13,11 @@
 ; act's label falls under (its (under ..)) - and by label, a row of @false taking one out. An act is a
 ; PART of an activity he takes part in when the activity offers it and every object of it is in the
 ; activity (part-of, asked by task selection for a task that is no activity's own act): a man by taking
-; part in it as @self knows it, a thing by lying within its venue. A part competes with the activity's
-; other parts, never with its own acts or those of what it was started within; an act that is no part
-; of it competes with his whole part in it, and winning ends it.
+; part in it as @self knows it, a thing by lying within its venue. An activity is a part the same way,
+; live: a talk of an activity offering conversation, while every man in it takes part in that one too
+; (within-activity). A part competes with the activity's other parts, never with its own acts or those
+; of what it is part of; an act that is no part of it competes with his whole part in it, and winning
+; ends it.
 ; ----------------------------------------------------------------------------
 
 ; (take-role ?activity ?role) - @self takes part in ?activity in ?role, unless he does already.
@@ -76,9 +78,9 @@
 ; search for him: doing it takes him out; @nothing when none offers it.
 (define-func /part-of part-of (?label ?target ?aux)
   (bind (offered-anywhere ?label) ?po-offered)
-  (bind (flip ?po-offered (activity-among ?label ?target ?aux) @nothing) ?po-part)
+  (bind (flip ?po-offered (activity-among ?label [?target ?aux] @nothing) @nothing) ?po-part)
   (cond (case (substantial ?po-part) ?po-part)
-        (case (and ?po-offered (substantial (activity-among ?label @nothing @nothing))) @false)
+        (case (and ?po-offered (substantial (activity-among ?label [] @nothing))) @false)
         (else @nothing)))
 
 ; (offered-anywhere ?label) - some activity kind offers the act ?label to some role (activity_offers).
@@ -92,42 +94,65 @@
 ; (activity-with ?other) - the deepest activity @self takes part in that offers conversation and that
 ; ?other takes part in too, as @self knows it: a talk the two begin is started within it.
 (define-func activity-with (?other)
-  (activity-among [k conversation] ?other @nothing))
+  (activity-among [k conversation] [?other] @nothing))
 
 ; (activity-holding ?place) - the deepest activity @self takes part in that offers eating and is held
 ; where ?place, a table or a room, lies, as @self knows it: a meal at a table there is started within it.
 (define-func activity-holding (?place)
-  (activity-among [k eating] ?place @nothing))
+  (activity-among [k eating] [?place] @nothing))
 
-; (activity-among ?offer ?target ?aux) - the deepest activity @self takes part in as he knows it - a role
-; he holds, the talk he is in, or one a running task of his is the own act or a part of - that offers
-; ?offer (an act label or an activity-part) and holds ?target and ?aux (objects-in); @nothing when there
-; is none.
-(define-func activity-among (?offer ?target ?aux)
+; (activity-among ?offer ?objects ?besides) - the deepest activity @self takes part in as he knows it - a
+; role he holds, the talk he is in, or one a running task of his is the own act or a part of - that
+; offers ?offer (an act label, an activity-part, or an activity's kind) and holds every one of ?objects
+; (objects-in), and is not ?besides, one of its kind or one started within it; @nothing when there is
+; none.
+(define-func activity-among (?offer ?objects ?besides)
   (bind @nothing ?aa-deepest)
   (for-each ?aa-part (every {@self take-part ? ?})
-    (bind (deeper-fitting ?aa-part.target ?offer ?target ?aux ?aa-deepest) ?aa-deepest))
+    (bind (deeper-fitting ?aa-part.target ?offer ?objects ?besides ?aa-deepest) ?aa-deepest))
   (bind (what-talk @self) ?aa-talk)
   (if (substantial ?aa-talk)
-      (then (bind (deeper-fitting ?aa-talk ?offer ?target ?aux ?aa-deepest) ?aa-deepest)))
+      (then (bind (deeper-fitting ?aa-talk ?offer ?objects ?besides ?aa-deepest) ?aa-deepest)))
   (for-each ?aa-act (every {@self ? ? /pres} (where (is-a @o.label [k task])))
     (bind (act-activity ?aa-act) ?aa-activity)
     (if (is-object ?aa-activity)
-        (then (bind (deeper-fitting ?aa-activity ?offer ?target ?aux ?aa-deepest) ?aa-deepest))))
+        (then (bind (deeper-fitting ?aa-activity ?offer ?objects ?besides ?aa-deepest) ?aa-deepest))))
   ?aa-deepest)
 
-; (deeper-fitting ?activity ?offer ?target ?aux ?than) - ?activity when he is at it (takes-part: a man on
-; his way to his shift is not yet at it), it offers ?offer, holds ?target and ?aux, and is deeper than ?than
-; (deeper-activity); else ?than.
-(define-func deeper-fitting (?activity ?offer ?target ?aux ?than)
-  (bind (and (takes-part @self ?activity) (offers ?activity ?offer) (objects-in ?target ?aux ?activity))
-        ?df-fits)
-  (flip ?df-fits (deeper-activity ?activity ?than) ?than))
+; (deeper-fitting ?activity ?offer ?objects ?besides ?than) - ?activity when he is at it (takes-part: a man
+; on his way to his shift is not yet at it), it offers ?offer, holds ?objects, is not ?besides, one of its
+; kind or one started within it, and is deeper than ?than (deeper-activity); else ?than.
+(define-func deeper-fitting (?activity ?offer ?objects ?besides ?than)
+  (bind ?than ?df-deepest)
+  (if (and (not (one-with ?activity ?besides)) (takes-part @self ?activity) (offers ?activity ?offer)
+           (objects-in ?objects ?activity))
+      (then (bind (deeper-activity ?activity ?than) ?df-deepest)))
+  ?df-deepest)
 
-; (offers ?activity ?offer) - ?activity offers ?offer, an act label or an activity-part, to @self in the
-; role he holds in it: a row of activity_offers for its kind, for every role ([k activity-role]) or his,
-; naming the label or a part it falls under (an activity-part: that part or one above it), and no row of
-; @false naming the label.
+; (one-with ?activity ?other) - ?activity is ?other, one of its kind, or one started within it; never
+; when ?other is @nothing.
+(define-func one-with (?activity ?other)
+  (and (substantial ?other)
+       (or (eq ?activity ?other) (is-a ?activity (kind ?other)) (started-within-of ?activity ?other))))
+
+; (within-activity ?activity) - the activity ?activity is PART OF now, as @self holds it, which task
+; selection follows up to the one part of none, its lineage: two top-tasks never compete when one's
+; activity is the other's or in its lineage; two siblings within one parent do. An activity whose kind
+; falls under an activity-part (a talk, a meal) and whose men taking part he knows is part of the
+; deepest activity he takes part in that offers it and that every one of them takes part in - the supper
+; two men in a talk sit down to eat at - and of none while there is none; any other is part of the one it
+; was started within (started-within).
+(define-func /activity-parent within-activity (?activity)
+  (bind (every <{?activity participant @o /pres}>) ?wa-participants)
+  (bind (started-within ?activity) ?wa-within)
+  (if (and (falls-under (kind ?activity) [k activity-part]) (> (count ?wa-participants) 0))
+      (then (bind (activity-among (kind ?activity) ?wa-participants ?activity) ?wa-within)))
+  ?wa-within)
+
+; (offers ?activity ?offer) - ?activity offers ?offer, an act label, an activity-part or an activity's
+; kind, to @self in the role he holds in it: a row of activity_offers for its kind, for every role
+; ([k activity-role]) or his, naming the label or a part it falls under (an activity-part: that part or
+; one above it), and no row of @false naming the label.
 (define-func offers (?activity ?offer)
   (bind (any {@self take-part ?activity ?}) ?of-held)
   (bind (flip (is-belief ?of-held) ?of-held.auxiliary [k activity-role]) ?of-role)
@@ -141,16 +166,21 @@
   (and ?of-offered (not ?of-excluded)))
 
 ; (offer-names ?row ?offer) - an offer row ?row names ?offer: the same label or part, a part the label
-; ?offer falls under, or a part ?offer, itself a part, lies beneath.
+; ?offer or a kind ?offer falls under, or a part ?offer, itself a part, lies beneath.
 (define-func offer-names (?row ?offer)
-  (cond (case (is-kind ?row) (flip (is-kind ?offer) (is-a ?offer ?row) (falls-under ?offer ?row)))
+  (cond (case (is-kind ?row)
+              (flip (is-kind ?offer) (or (is-a ?offer ?row) (falls-under ?offer ?row)) (falls-under ?offer ?row)))
         (case (is-kind ?offer) @false)
         (else (eq ?row ?offer))))
 
-; (objects-in ?target ?aux ?activity) - every object of an act on ?target and ?aux is in ?activity
-; (object-in).
-(define-func objects-in (?target ?aux ?activity)
-  (and (object-in ?target ?activity) (object-in ?aux ?activity)))
+; (objects-in ?objects ?activity) - every one of ?objects, the args of an act or the men taking part in
+; an activity, is in ?activity (object-in).
+(define-func objects-in (?objects ?activity)
+  (bind @true ?oi-in)
+  (for-each ?oi-object ?objects
+    (if (not (object-in ?oi-object ?activity))
+        (then (bind @false ?oi-in) (break))))
+  ?oi-in)
 
 ; (object-in ?x ?activity) - ?x, an arg of an act, is in ?activity as @self knows it: @self, a man taking
 ; part in it (takes-part), the activity itself or one started within it or named by one of its own
@@ -212,15 +242,15 @@
 (define-func deeper-activity (?activity ?than)
   (flip (or (unsubstantial ?than) (> (activity-depth ?activity) (activity-depth ?than))) ?activity ?than))
 
-; (activity-depth ?activity) - how many activities ?activity was started within, each within the next,
-; as @self holds them (started-within, funcs/talk.mc).
+; (activity-depth ?activity) - how many activities ?activity is part of, each part of the next, as @self
+; holds them (within-activity).
 (define-func activity-depth (?activity)
   (bind 0 ?depth)
-  (bind (started-within ?activity) ?within)
+  (bind (within-activity ?activity) ?within)
   (repeat k-max-activity-depth
     (if (substantial ?within)
         (then (bind (+ ?depth 1) ?depth)
-              (bind (started-within ?within) ?within))))
+              (bind (within-activity ?within) ?within))))
   ?depth)
 
 ; How many activities deep one may be started within another, as task selection follows them.

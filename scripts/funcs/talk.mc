@@ -19,14 +19,16 @@
 ; interval per spell (talk-roster-join / -leave), {<talk> venue <space>} while he is in
 ; it, {<talk> occasion <activity>} when it was started within one.
 ;
-; A TALK STARTED WITHIN AN ACTIVITY is part of it: two men who both take part in an occasion - a
-; wedding, a supper - or in a shift - the barman, his customer at the bar, his co-worker (funcs/activities.mc) -
-; when the one hails the other start their talk within it, and it never competes with that activity;
-; two talks started within one wedding are siblings, and compete as any two of his top-tasks do. Each
-; man records it ONCE, as the talk comes into his mind - the hailer as his
-; hail is made, the man hailed as he hears it - by what he himself takes part in and where he sees the
-; other (note-talk-within), and never changes it: a talk begun outside that walks into the wedding
-; stays outside, and a man joining a talk started within it leaves it there. Task selection reads it through started-within.
+; A TALK STARTED WITHIN AN ACTIVITY: two men who both take part in an occasion - a wedding, a supper -
+; or in a shift - the barman, his customer at the bar, his co-worker (funcs/activities.mc) - when the
+; one hails the other start their talk within it. Each man records it ONCE, as the talk comes into his
+; mind - the hailer as his hail is made, the man hailed as he hears it - by what he himself takes part
+; in and where he sees the other (note-talk-within), and never changes it. What task selection weighs is
+; what the talk is PART OF now (within-activity, funcs/activities.mc): the deepest activity offering
+; conversation that every man in it takes part in - the wedding, then the supper its men sit down to
+; eat together - so it never competes with that activity's own acts; two talks within one wedding are
+; siblings, and compete as any two of his top-tasks do; a talk joined by a man outside the wedding, or
+; walked out of it, is part of it no more.
 ;
 ; A HAIL is a man hailing @self into a talk, the same at both levels of detail and kept on the
 ; boards. It is made IN a talk from its first instant: the one @self is in, else a new one its
@@ -422,10 +424,8 @@
 
 ; (started-within ?activity) - the activity ?activity was started within, as @self holds it: the
 ; occasion or shift a talk was begun in (note-talk-within), the wedding or shift a meal at a table was
-; begun in (thinks/table-meal-think.mc), or @nothing. Task selection follows it up to the
-; activity started within none, the activity's lineage: two top-tasks never compete when one's activity
-; is the other's or in its lineage; two siblings within one parent do.
-(define-func /activity-parent started-within (?activity)
+; begun in (thinks/table-meal-think.mc), or @nothing.
+(define-func started-within (?activity)
   (bind (any {?activity occasion ?}) ?within)
   (flip (is-belief ?within) ?within.target @nothing))
 
