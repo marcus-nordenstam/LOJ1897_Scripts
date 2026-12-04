@@ -2,9 +2,26 @@
 (define-func terms-condition (?terms)
   (nth 1 ?terms.auxiliary))
 
+; Terms that demand an act, an absence condition -{..}, rather than forbid one, a presence (every {..}).
+(define-func terms-demand (?terms)
+  (bind (terms-condition ?terms) ?condition)
+  (eq-func-name ?condition none))
+
 ; Standing terms have no deadline: time never lapses them and carrying them out never spends them.
 (define-func standing-terms (?terms)
   (eq (nth 3 ?terms.auxiliary) @ongoing))
+
+; (terms-condition-act ?terms) - the clause the condition of the terms ?terms searches for: the act
+; it is met by, over the window it is met in.
+(define-func terms-condition-act (?terms)
+  (nth 0 (nth 1 (terms-condition ?terms))))
+
+; (terms-act ?terms) - the act the condition of the terms ?terms names, as @self would do it: what a
+; demand asks of him, or what a prohibition forbids him.
+(define-func terms-act (?terms)
+  (bind (terms-condition-act ?terms) ?condition-act)
+  (bind ?condition-act.label ?label)
+  (quote {@self ?label ?condition-act.target ?condition-act.auxiliary}))
 
 ; (terms-outcome-intent ?intent ?terms) - ?intent is an intent to do the outcome of the terms ?terms.
 (define-func terms-outcome-intent (?intent ?terms)
@@ -89,13 +106,33 @@
 (define-func terms-weight (?maker ?outcome)
   (* (terms-credence ?maker) (terms-loss ?outcome ?maker)))
 
+; What wedding costs a man to give up, when the one he would wed is as dear to him as anyone can be.
+(define-const k-wed-want-utility 400.0)
+
+; (compliance-cost ?act) - what doing ?act costs @self, act by act: the coins a payment counts out;
+; nothing for any other act.
+(define-func compliance-cost (?act)
+  (cond (case (eq ?act.label pay)
+              (money-cost-util (carrying-cash-pile-count @self) (described-count ?act.auxiliary)))
+        (else 0.0)))
+
+; (act-want ?act) - how much @self wants to do ?act, what holding back from it costs him, act by act: a
+; wedding he means, by how dear the one he means to wed is to him; nothing for any other act.
+(define-func act-want (?act)
+  (bind 0.0 ?want)
+  (if (eq ?act.label wed)
+      (then
+        (for-each ?intent (every {@self intent {@self wed ?}})
+          (bind ?intent.target ?wedding)
+          (bind (max ?want (* k-wed-want-utility (dearness ?wedding.target))) ?want))))
+  ?want)
+
 ; (terms-called-for ?terms) - the condition of the terms ?terms holds as their outcome needs: an absence
 ; nobody ended, a presence something met.
 (define-func terms-called-for (?terms)
   (bind (eval (terms-condition ?terms)) ?held)
-  (cond (case (eq ?held @true) @true)
-        (case (eq ?held @false) @false)
-        (else (not (empty ?held)))))
+  (cond (case (is-list ?held) (not (empty ?held)))
+        (else (eq ?held @true))))
 
 ; (deadline-end ?deadline) - the last instant the deadline ?deadline gives.
 (define-func deadline-end (?deadline)

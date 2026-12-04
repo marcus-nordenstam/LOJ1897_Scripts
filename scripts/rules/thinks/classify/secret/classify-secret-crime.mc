@@ -36,7 +36,7 @@
   (for-each ?we-act (every {@self (facet-labels reportable-crime) ? /ever})
     (if (and (neq ?we-act ?crime) (has-cause ?crime ?we-act))
         (then (bind (concat ?we-done-for ?we-act) ?we-done-for))))
-  (bind (every {@self ? ? /during ?we-span} (where (is-act @o))) ?we-there)
+  (bind (doing-during @self ?we-span) ?we-there)
   (cond
     (case (is-object ?we-victim)
       (concat ?crime ?we-done-for ?we-there (every {@self ? ?we-victim /ever})

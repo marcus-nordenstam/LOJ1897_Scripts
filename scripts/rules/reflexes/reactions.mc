@@ -28,12 +28,14 @@
     (mint-pressure [k humiliation] ?actor 720)
     (mint-pressure [k injustice] ?actor 2160)))
 
+; A wrong done openly within the law, a disinheritance, has nothing the man it was done to could expose.
 (reflex {@self wrong-act ?patient ?wrong-act}
   (effects
     (mint-emotion [k guilt] ?wrong-act 720)
     (mint-emotion [k fear] ?wrong-act 168)
     (mint-pressure [k moral-violation] @self 2160)
-    (mint-pressure [k exposure-risk] ?patient 1440)))
+    (if (crime-act ?wrong-act)
+        (then (mint-pressure [k exposure-risk] ?patient 1440)))))
 
 (reflex {?actor wrong-act ?patient ?wrong-act}
   (effects

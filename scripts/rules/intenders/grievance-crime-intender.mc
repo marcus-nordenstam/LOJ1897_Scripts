@@ -119,13 +119,15 @@
 
 ; ---- bribe -----------------------------------------------------------------
 ; Buy the focus's silence. A crime, but not an aggression - no disposition tilt
-; steers it, so the drive is the grievance's heat alone.
+; steers it, so the drive is the grievance's heat alone. A man who has named his price for
+; it is answered by paying it or not (intenders/terms-intender.mc), never by a bribe besides.
 (intender bribe-to-bury
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
     (role ?target {?target isa [k human], condition [k alive]}
       {@self pressure [k exposure-risk] ?target}:?pressure
+      -{?target terms @self ?}
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)

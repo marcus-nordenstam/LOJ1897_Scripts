@@ -32,6 +32,11 @@
 ; state).
 (.state avoid (.tar ?))
 
+; forgo: {actor forgo <act>} - he holds back from an act he would do, for as long as what holds him
+; back stands ({son forgo {son wed ?}}, caused by his father's terms). An intent to do an act it
+; matches is pursued by no driver while he holds it, and stands: once it ends he goes ahead.
+(.state forgo (.tar ?) (.flags restraint))
+
 
 ; meet: an arranged meeting between two people; the aux carries the
 ; venue. A tryst-note's writing quotes it ({author meet recipient
@@ -42,7 +47,7 @@
 ; {?maker terms ?hearer (consequence <condition> <outcome> <deadline>)}: the outcome follows the
 ; condition, met by the end of the deadline - a told time (an absolute interval), or @ongoing. A
 ; threat or a promise by what the outcome is worth to the hearer, never stored.
-(.state terms (.tar [k human] @object) (.aux ?) (.flags motivation talkable) (.under trouble-telling risky-telling))
+(.state terms (.tar [k human] @object) (.aux ?) (.flags motivation talkable performative) (.under trouble-telling risky-telling))
 
 
 ; The cook's personal grocery-run slot (2a staggering, household.mc

@@ -520,7 +520,7 @@
     (org (.anchors name)
       (.decorations
         (.states employee-register membership-roll duty-holder display-ad founder job owns-building
-                record workplace))
+                record workplace inherit))
       (edu
         (.. apprenticeship-org private-school state-school university))
       (gov
