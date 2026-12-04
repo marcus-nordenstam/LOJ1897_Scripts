@@ -20,7 +20,11 @@
         (when (unsubstantial (bb-public-any ?talk bbk-hail))
               (poll (>= (elapsed /seconds ?part) k-notice-s))
               (poll (sees-nobody-in ?talk)))
-        (effects (clear-participant ?talk))))))
+        (effects (clear-participant ?talk)))
+      ; He looks round once he has held his part k-notice-s, whatever else he is about.
+      (try
+        (when (poll (< (elapsed /seconds ?part) k-notice-s)))
+        (effects (set-think-alarm (+ (time seconds) (- k-notice-s (elapsed /seconds ?part)))))))))
 
 ; (took-leave ?talk ?part) - ?talk's log holds a leave-taking @self said in it since he took his part
 ; ?part in it.
