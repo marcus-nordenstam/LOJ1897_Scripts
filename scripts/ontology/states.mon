@@ -295,13 +295,12 @@
 ;      of it and the guest's from reading the letter.
 ; ---- occasion_agenda ----
 (.state host (.tar [k human] @object))
-(.state venue (.tar [k building|unit|space] @object))
-; premises: the building an activity is held on - whoever stands on them takes part in it.
-(.state premises (.tar [k building|unit] @object @excl))
+; venue: where an activity is held - a building, a unit, a room, or a table a meal is eaten at.
+(.state venue (.tar [k building|unit|space|table] @object))
 ; take-part <activity> <role>: the subject takes part in <activity> in <role>, an activity-role.
-(.state take-part (.tar [k occasion] @object) (.aux [k activity-role]))
-; occasion: the activity a talk or a meal was started within - {<talk> occasion <occasion>}.
-(.state occasion)
+(.state take-part (.tar [k activity] @object) (.aux [k activity-role]))
+; occasion: the activity a talk or a meal was started within - {<talk> occasion <activity>}.
+(.state occasion (.tar [k activity] @object))
 ; held-on - when the occasion is held: an absolute interval, its date and its hours (or the day
 ; alone, to one who saw it held), for a one-off occasion; a weekly interval for a repeating one.
 (.state held-on (.tar ? @excl))
