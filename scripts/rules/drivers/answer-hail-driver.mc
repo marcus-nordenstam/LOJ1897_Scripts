@@ -72,7 +72,9 @@
           (bind (taken-away-by) ?away)
           (when (substantial ?away))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal (under-way ?away))} /quit-trying-on-fail)))
+          (effects
+            (bind (under-way ?away) ?reason)
+            (maintain-proposal {@self turn-down ?speaker (formulaic refusal ?reason)} /quit-trying-on-fail)))
         (try
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self take-up ?speaker})))))))

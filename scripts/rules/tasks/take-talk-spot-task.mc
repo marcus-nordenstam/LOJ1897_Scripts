@@ -25,9 +25,10 @@
         (bind (outbids ?take-talk-spot) ?away)
         (effects
           (cond
-            (case (or (not (in-talk @self ?talk)) (unsubstantial ?away)))
+            (case (or (not (in-talk @self ?talk)) (unsubstantial ?away) (matches ?away {@self say-goodbye ?talk ?})))
             (case (in-exclusive-group ?away pursuit)
-              (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking excuse (under-way ?away))}))
+              (bind (under-way ?away) ?reason)
+              (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking excuse ?reason)}))
             (else (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking bye)})))))
       (stage
         (effects (done-closing-transition ?take-talk-spot)))))
