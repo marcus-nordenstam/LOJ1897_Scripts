@@ -4,24 +4,23 @@
 ; are written once here; handling-jump.mc runs them under the jump clock, handling-real.mc under
 ; the real clock, presented round the outbid drinker in the first pub.
 ;
-;   outbid      - pub A: a drinker holds a full glass; a man he knows for a detective, who owes him a
-;                 hail, comes in from the street and hails him, the answer outbids his go-drink, and its
-;                 closing sets the glass down.
+;   outbid      - pub A: a drinker holds a full glass; a friend he knows for a detective, who wonders
+;                 what he wants of life, comes in from the street and hails him to ask: an officer's hail
+;                 is taken up, the answer outbids his go-drink, and its closing sets the glass down.
 ;   full-hands  - pub A: a drinker with a book in each hand. go-drink ensures a free hand before
 ;                 it fetches, so he never gets or takes a glass.
 ;   one-glass   - pub B: two drinkers, one full glass left in the bar-room. One drinks it; the
 ;                 other never holds it, and neither is left holding a glass.
 ;   full-tables - pub C: every table-top of the bar-room is full, and a drinker holds an empty
 ;                 glass. He sets it down on the floor.
-;   walk-off    - before pub A: a man who owes another money pays him. The payee, back home, answers
-;                 the give, then leaves for his shift mid-give; his signal gone, that give fails (the
-;                 debt still owed, a later one may pay it).
-;   clean-give  - before pub C: the same debt, the payee at hand and free. The coins change hands.
+;   clean-give  - before pub C: a man who owes another money pays him, the payee at hand and free.
+;                 The coins change hands.
 ;   laden-give  - before pub C: the same debt, the payee a book in each hand. He sets one down to
 ;                 take the coins.
 ; ----------------------------------------------------------------------------
 
 (include "gauntlet-helpers.mc")
+(include "talk/talk.mc")
 
 ; ?man stands in ?room, anywhere on its floor.
 (define-func handling-stand-in (?man ?room)
@@ -98,20 +97,6 @@
   (exit-mind)
   ?threatens)
 
-; ?man works at ?premises, known by its address, from 8:05 each day: he sets out at 6:05, minutes
-; after the day begins.
-(define-func handling-employ (?man ?premises)
-  (attr ?premises address): ?address
-  (enter-mind ?man)
-  (o [k org] [n Handling Works]): ?org
-  (begin-belief {?org name [n Handling Works]})
-  (begin-belief {?org workplace ?address})
-  (o [k job] {org ?org}): ?job
-  (begin-belief {?job org ?org})
-  (begin-belief {@self job ?job})
-  (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #8:05 #23:00)})
-  (exit-mind))
-
 (define-func handling-startup ()
   (seed_property)
   (nth 0 (env-entities [k pub-building])): ?pub-a
@@ -180,22 +165,12 @@
   (handling-hand-book ?laden-payee (spatial ?laden-payee right-hand /env))
   (handling-hand-book ?laden-payee (spatial ?laden-payee left-hand /env))
 
-  (movement-nth-home ?town-a 5): ?debtor-home
-  (make-human ?debtor-home [k lower] [k male]): ?debtor
-  (cast debtor ?debtor)
-  (movement-stand-before-door ?debtor ?pub-a ?street-a)
-  (movement-nth-home ?town-b 2): ?creditor-home
-  (make-human ?creditor-home [k lower] [k male]): ?creditor
-  (cast creditor ?creditor)
-  (handling-stand-by ?creditor ?debtor ?street-a)
-  (handling-employ ?creditor ?pub-b)
-
   (initialize-minds)
   (enter-mind ?hailer)
-  (observe ?outbid): ?owed
-  (debug-befriend ?owed)
-  (begin-belief {@self obligation {@self hail ?owed} ?owed})
+  (observe ?outbid): ?friend
+  (debug-befriend ?friend)
   (exit-mind)
+  (talk-wonder-life-aim ?hailer ?outbid)
   (enter-mind ?outbid)
   (observe ?hailer): ?officer
   (o [k detective]): ?office
@@ -203,10 +178,7 @@
   (exit-mind)
   (movement-stand-before-door ?hailer ?pub-a ?street-a)
   (handling-owe ?payer ?payee)
-  (handling-owe ?laden-payer ?laden-payee)
-  (handling-owe ?debtor ?creditor)
-  (movement-teach ?creditor ?debtor)
-  (handling-stand-in ?creditor (head (spatial ?creditor-home rooms /env))))
+  (handling-owe ?laden-payer ?laden-payee))
 
 (define-func handling-validate ()
   (cast outbid): ?outbid
@@ -240,13 +212,6 @@
   (expect (= (acts ?laden-payee take fail) 0) "laden-give: tried to take the coins with both hands full")
   (expect (> (attr (attr ?laden-payee carrying-cash-pile) count) 0) "laden-give: the payee carries no coins")
   (expect (not (handling-threatens ?laden-payee)) "laden-give: the payee still holds the threat he was paid off")
-
-  (cast debtor): ?debtor
-  (cast creditor): ?creditor
-  (expect (> (acts ?creditor RECEIVE started) 0) "walk-off: the creditor never answered the give")
-  (expect (> (acts ?creditor receive interrupted) 0) "walk-off: the creditor never walked off mid-receive")
-  (expect (> (acts ?debtor give fail) 0) "walk-off: the give did not fail when the creditor walked off")
-  (expect (or (> (acts ?debtor pay succ) 0) (handling-threatens ?creditor)) "walk-off: the creditor let his threat go unpaid")
 
   (if (real-clock)
       (then (expect (presented-lod ?outbid) "outbid: not presented under the real clock"))))

@@ -3,9 +3,9 @@
 ; other - whichever hail lands first is taken up - he asks and she answers, and once neither has
 ; anything left to say one of them takes his leave and the other, left alone, leaves too. ONE
 ; talk: each holds his own talk, both in it, with a venue that opens and closes; when it is
-; over its participant set is empty. The second home is not presented: there is no hail and no talk,
-; he asks her straight out. In both, the two end knowing the supper hour. Seeds state only; the
-; validate func reads.
+; over its participant set is empty. The second home is not presented: the same hail opens the same
+; talk there, its lines said but never voiced. In both, the two end knowing the supper hour. Seeds
+; state only; the validate func reads.
 
 (define-list config
   seeds 4242

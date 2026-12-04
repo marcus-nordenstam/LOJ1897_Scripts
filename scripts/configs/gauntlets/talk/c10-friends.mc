@@ -2,8 +2,8 @@
 ; the other has not heard: she has just got engaged. The first home is presented (the bubble forms round the first friend): in
 ; the same room, one seeks the other's company: a hail, a talk, and in it each tells her news
 ; and asks the other's, one line at a time, until neither has anything left to say - then they part.
-; The second is not: there is no hail and no talk, each tells the other straight out. In both, each
-; ends holding the other's news. Seeds state only; the validate func reads.
+; The second is not: the same hail opens the same talk there, its lines said but never voiced. In
+; both, each ends holding the other's news. Seeds state only; the validate func reads.
 
 (include "talk.mc")
 

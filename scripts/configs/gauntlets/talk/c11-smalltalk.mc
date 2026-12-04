@@ -3,8 +3,9 @@
 ; to a woman of the other home; she does not count him
 ; one. The first home is presented (the bubble forms round the lodger): in that talk she is ill at
 ; ease and makes her remark on the weather, and he answers it - with a remark of his own or by
-; agreeing. The second is not: there is no talk, so nobody is ill at ease in one, and smalltalk,
-; which only a talk has, never happens. Seeds state only; the validate func reads.
+; agreeing. The second is not: he hails her there too and they talk, its lines never voiced, but
+; unease and the smalltalk it prompts are presented only (classify-unease, smalltalk-unease-driver),
+; so the far pair never makes smalltalk. Seeds state only; the validate func reads.
 
 (include "talk.mc")
 

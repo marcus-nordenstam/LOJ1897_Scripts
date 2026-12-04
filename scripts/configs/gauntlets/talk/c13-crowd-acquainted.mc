@@ -1,5 +1,5 @@
-; c13 crowd getting acquainted - in each of two pubs far apart, eighteen strangers stand in the
-; bar-room, every one of them free to get to know the rest: a pub is where strangers get acquainted
+; c13 crowd getting acquainted - in each of two pubs far apart, eighteen strangers, each from a home of
+; his own, stand in the bar-room, every one of them free to get to know the rest: a pub is where strangers get acquainted
 ; (tables/propriety.mc). Getting acquainted is asking - a man's name, then what he does - and never
 ; telling. The first pub is presented (the bubble forms round its first man): each would hail the
 ; nearest stranger, many of them the same one, in the same minute. One man's hail stands on another
@@ -12,7 +12,6 @@
 ; acquaintance only knowing his name and what he does. Seeds state only; the validate func reads.
 
 (include "talk.mc")
-(include "../gauntlet-helpers.mc")
 
 (define-list config
   seeds 4242
@@ -48,15 +47,31 @@
   (check (> ?far-m k-talk-apart-m))
   ?far)
 
-; (c13-crowd ?home ?bar) - eighteen strangers who live under ?home's roof, its first a man, stood in
-; the bar-room ?bar; returns the first.
-(define-func c13-crowd (?home ?bar)
-  (make-human ?home [k lower] [k male]): ?c13-first
+; (c13-homes ?skip) - k-c13-crowd residential units, past the first ?skip: a chapel is a residential
+; building too, and has none.
+(define-func c13-homes (?skip)
+  (bind (concat) ?homes)
+  (bind 0 ?seen)
+  (for-each ?house (env-entities [k residential-building])
+    (head (spatial ?house parts [k unit] /env)): ?unit
+    (if (substantial ?unit)
+        (then (if (and (>= ?seen ?skip) (< (count ?homes) k-c13-crowd))
+                  (then (bind (concat ?homes ?unit) ?homes)))
+              (bind (+ ?seen 1) ?seen))))
+  (check (= (count ?homes) k-c13-crowd))
+  ?homes)
+
+; (c13-crowd ?homes ?bar) - eighteen strangers, one living in each of ?homes so no two share a roof, its
+; first a man, stood in the bar-room ?bar; returns the first.
+(define-func c13-crowd (?homes ?bar)
+  (make-human (head ?homes) [k lower] [k male]): ?c13-first
   (relocate ?c13-first (find-spot ?c13-first [/on_floor_of ?bar]))
-  (bind 1 ?c13-i)
-  (repeat (- k-c13-crowd 1)
-    (make-human ?home [k lower] (flip (eq (modulo ?c13-i 2) 0) [k male] [k female])): ?c13-other
-    (relocate ?c13-other (find-spot ?c13-other [/on_floor_of ?bar] [/near ?c13-first]))
+  (bind 0 ?c13-i)
+  (for-each ?c13-home ?homes
+    (if (> ?c13-i 0)
+        (then
+          (make-human ?c13-home [k lower] (flip (eq (modulo ?c13-i 2) 0) [k male] [k female])): ?c13-other
+          (relocate ?c13-other (find-spot ?c13-other [/on_floor_of ?bar] [/near ?c13-first]))))
     (bind (+ ?c13-i 1) ?c13-i))
   ?c13-first)
 
@@ -72,9 +87,9 @@
   (seed_property)
   (nth 0 (env-entities [k pub-building])): ?pub
   (c13-far-pub ?pub): ?far-pub
-  (c13-crowd (movement-nth-home (spatial ?pub space /env) 0) (what-bar-room ?pub)): ?first
+  (c13-crowd (c13-homes 0) (what-bar-room ?pub)): ?first
   (cast crowd-first ?first)
-  (c13-crowd (movement-nth-home (spatial ?far-pub space /env) 0) (what-bar-room ?far-pub)): ?first-u
+  (c13-crowd (c13-homes k-c13-crowd) (what-bar-room ?far-pub)): ?first-u
   (cast crowd-first-u ?first-u)
   (initialize-minds))
 

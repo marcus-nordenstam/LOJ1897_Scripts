@@ -1,9 +1,10 @@
 ; ----------------------------------------------------------------------------
 ; doorway - a man seen through an open front door: the watcher stands in the street before his
 ; neighbour's open door, the resident just inside it with an almanac in his hand. Seeing him
-; through the doorway, the watcher knows the unit he stands in and what he holds, and where. Every driver
-; that would walk either man off is inhibited, so what the watcher learned is still what he knows
-; when the run is judged. The funcs are written once here; doorway-jump.mc runs them.
+; through the doorway, the watcher knows the unit he stands in and what he holds, and where. Every
+; errand that would take either man from the door - out of the house or down the street - is inhibited,
+; and getting acquainted, which would bring the watcher in to him: the laws read what the look through
+; the doorway taught him. The funcs are written once here; doorway-jump.mc runs them.
 ; ----------------------------------------------------------------------------
 
 (include "gauntlet-helpers.mc")

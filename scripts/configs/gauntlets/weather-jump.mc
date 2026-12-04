@@ -1,5 +1,6 @@
 ; The weather gauntlet (weather.mc) under the jump clock, the January window: nobody is presented, so
-; there is no talk to make smalltalk in, and the walker sees the fog by the unpresented look.
+; nobody makes smalltalk (it is presented only, smalltalk-unease-driver), and the walker sees the fog
+; by the unpresented look.
 
 (include "weather.mc")
 

@@ -20,13 +20,15 @@
 
 ; The household is primed - everyone under the roof knows the others, that they live there and its
 ; meal hours - and everything that would take the cast out of the house, busy them elsewhere or open a
-; talk beside the one judged (getting acquainted) is inhibited, the household's table too, so the
-; lodger does not sit at it beside her: what is judged is the busy cook.
+; talk beside the one judged (getting acquainted) is inhibited - the job search her seeded life-aim
+; would send her on to the church's board among them - and the household's table too, so the lodger
+; does not sit at it beside her: what is judged is the busy cook.
 (define-list gauntlet validate c14-validate deadline 3
   inhibit household-table-driver want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
-          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver)
+          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver
+          want-work)
 
 ; How hungry the cook wakes: past any meal's eligibility.
 (define-const k-c14-hunger 0.8)
@@ -133,15 +135,6 @@
   (exit-mind)
   ?ended)
 
-; (c14-answered ?asker ?cook) - ?asker had his answer from ?cook about what she wants of life: told it,
-; or told it is none of his business.
-(define-func c14-answered (?asker ?cook)
-  (enter-mind ?asker)
-  (bind (debug-to-mind ?cook) ?his-cook)
-  (bind (or (substantial (any {?his-cook life-aim ?})) (withheld-from-me ?his-cook)) ?answered)
-  (exit-mind)
-  ?answered)
-
 ; (c14-judge ?cook ?lodger) - the laws, for the pair in one home.
 (define-func c14-judge (?cook ?lodger)
   (bind (c14-busy-since ?cook ?lodger) ?since)
@@ -151,7 +144,7 @@
       (then (expect (= (c14-hailed-while-busy ?lodger ?since ?done) 0)
                     "c14: the lodger hailed the cook while he held her busy")))
   (expect (c14-paid-back ?cook ?lodger) "c14: the cook never hailed the lodger back once her meal was done")
-  (expect (c14-answered ?lodger ?cook) "c14: the lodger never had his answer")
+  (expect (had-life-aim-answer ?lodger ?cook) "c14: the lodger never had his answer")
   (expect (= (c14-meals-ended-by-reply ?cook) 0) "c14: a reply ended the cook's meal"))
 
 (define-func c14-validate ()

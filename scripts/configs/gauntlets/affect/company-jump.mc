@@ -11,11 +11,6 @@
   level "Theatres/demo_tech_level_v2.grs"
   startup company-startup)
 
-; WORKAROUNDS until the talk and hail redesign, each a talk defect that is not what is judged here:
-; what sends the cast to the pubs is inhibited (want-drink, eat-out-pub, gamble-urge, bored-gamble),
-; since there a man walks from one short talk to the next with strangers he asks and friends who join
-; them (audit-talks-with-one-man-an-hour); and the hail owed back to a man whose hail was turned down,
-; since it is hailed again and again and never answered (audit-no-ping-pong).
-(define-list gauntlet validate company-validate deadline 6
-  inhibit hail-obligation-driver want-drink-driver want-eat-out-pub-driver gamble-urge-driver
-          bored-gamble-driver)
+; Nothing is inhibited: the four pairs live their six months as the town does, the pubs, the church and
+; the job board included.
+(define-list gauntlet validate company-validate deadline 10)

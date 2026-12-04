@@ -1,11 +1,12 @@
 ; wedding - two guests at a wedding held in a house, each invited and owing his attendance, stand in
-; two of its rooms, out of each other's sight. One owes the other a hail. He walks over to him and hails
-; him WITHIN the wedding: the walk stands in for the hail (sees-within-earshot), part of the wedding as
-; the hail is, so it never competes with his attending, and the hail is taken up while both still
-; attend. Neither leaves the wedding for it. The funcs are written once here and included by
-; wedding-jump.mc and wedding-real.mc.
+; two of its rooms, out of each other's sight. They are friends, and one wonders what the other wants
+; of life. He walks over to him and hails him WITHIN the wedding: the walk stands in for the hail
+; (sees-within-earshot), part of the wedding as the hail is, so it never competes with his attending,
+; and the hail is taken up while both still attend; he has his answer. Neither leaves the wedding for
+; it. The funcs are written once here and included by wedding-jump.mc and wedding-real.mc.
 
 (include "../gauntlet-helpers.mc")
+(include "talk.mc")
 
 (define-const k-wedding-from-hour 6)
 
@@ -25,13 +26,6 @@
   (begin-belief {@self obligation {@self attend ?wi-wedding} ?wi-host})
   (exit-mind))
 
-; ?caller owes ?owed a hail, and has seen where he stands.
-(define-func wedding-owe-hail (?caller ?owed)
-  (enter-mind ?caller)
-  (observe ?owed): ?woh-owed
-  (begin-belief {@self obligation {@self hail ?woh-owed} ?woh-owed})
-  (exit-mind))
-
 (define-func wedding-startup ()
   (seed_property)
   (spatial (head (env-entities [k pub-building])) space /env): ?town
@@ -44,14 +38,15 @@
   (make-human ?caller-home [k lower] [k male]): ?caller
   (cast caller ?caller)
   (relocate ?caller (find-spot ?caller [/on_floor_of (nth 0 ?rooms)]))
-  (movement-nth-home ?town 2): ?owed-home
-  (make-human ?owed-home [k lower] [k male]): ?owed
-  (cast owed ?owed)
-  (relocate ?owed (find-spot ?owed [/on_floor_of (nth 1 ?rooms)]))
+  (movement-nth-home ?town 2): ?asked-home
+  (make-human ?asked-home [k lower] [k male]): ?asked
+  (cast asked ?asked)
+  (relocate ?asked (find-spot ?asked [/on_floor_of (nth 1 ?rooms)]))
   (initialize-minds)
   (wedding-invite ?caller ?host ?house)
-  (wedding-invite ?owed ?host ?house)
-  (wedding-owe-hail ?caller ?owed))
+  (wedding-invite ?asked ?host ?house)
+  (talk-befriend ?caller ?asked)
+  (talk-wonder-life-aim ?caller ?asked))
 
 ; (wedding-stayed ?guest) - ?guest attended the wedding and never left it.
 (define-func wedding-stayed (?guest)
@@ -71,22 +66,15 @@
   (exit-mind)
   ?within)
 
-; (wedding-paid ?caller) - ?caller owes nobody a hail now.
-(define-func wedding-paid (?caller)
-  (enter-mind ?caller)
-  (bind (none {@self obligation {@self hail ?} ?}) ?paid)
-  (exit-mind)
-  ?paid)
-
-; The laws: he walked over, his hail was taken up while he attended and paid what he owed, and
+; The laws: he walked over, his hail was taken up while he attended and he had his answer, and
 ; neither left the wedding.
 (define-func wedding-validate ()
   (cast caller): ?caller
-  (cast owed): ?owed
+  (cast asked): ?asked
   (expect (> (acts ?caller go-to started) 0) "wedding: the caller never walked over to him")
   (expect (> (acts ?caller hail succ) 0) "wedding: the caller's hail was never taken up")
-  (expect (> (acts ?owed take-up succ) 0) "wedding: the man owed never took the hail up")
-  (expect (wedding-paid ?caller) "wedding: the hail owed was never paid")
+  (expect (> (acts ?asked take-up succ) 0) "wedding: the man asked never took the hail up")
+  (expect (had-life-aim-answer ?caller ?asked) "wedding: the caller never had his answer")
   (expect (wedding-hailed-attending ?caller) "wedding: the hail was not taken up while he attended")
   (expect (wedding-stayed ?caller) "wedding: the caller left the wedding")
-  (expect (wedding-stayed ?owed) "wedding: the man owed left the wedding"))
+  (expect (wedding-stayed ?asked) "wedding: the man asked left the wedding"))

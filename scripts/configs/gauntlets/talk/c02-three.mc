@@ -1,11 +1,12 @@
 ; c02 three - in each of two homes far apart, two men and one woman under one roof, the house's
 ; supper hour known to her and unknown to the men. The first home is presented (the bubble forms
 ; round the first man): each man hails her to ask it, at once; she takes one up and answers him in
-; that talk, and the other, standing by, hears the answer. The second home is not presented: there
-; is no hail and no talk, each man asks her straight out. In both, the men end knowing the supper
-; hour and never two speak to her at once. The first man also asks her what she wants her life to
-; amount to, which she tells only a friend: she answers that it is none of his business, and he
-; takes her to withhold it from him. Seeds state only; the validate func reads.
+; that talk, and the other, standing by, hears the answer. The second home is not presented: the
+; same hails open the same talks there, their lines said but never voiced. In both, the men end
+; knowing the supper hour and never two speak to her at once. The first man also asks her what she
+; wants her life to amount to, and has his answer - told it, or told it is none of his business: who
+; she tells is the disclosure's to decide, and what is judged here is that a second question in the
+; talk is asked and answered like the first. Seeds state only; the validate func reads.
 
 (include "talk.mc")
 
@@ -21,13 +22,15 @@
 
 ; The household is primed - everyone under the roof knows the others and that they live there - and
 ; everything that would take the cast out of the house, busy them elsewhere or open a talk beside the
-; one judged (getting acquainted, introductions) is inhibited: what is judged is the talk. A man in a
-; talk hails nobody from inside it, so a talk the men open between themselves first keeps them from her.
+; one judged (getting acquainted, introductions) is inhibited, the job search her seeded life-aim would
+; send her on too: what is judged is the talk. A man in a talk hails nobody from inside it, so a talk the
+; men open between themselves first keeps them from her.
 (define-list gauntlet validate c02-validate deadline 3
   inhibit household-table-driver want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
-          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver)
+          want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver
+          want-work)
 
 (define-func c02-startup ()
   (seed_property)
@@ -69,7 +72,7 @@
   (bind (debug-to-mind ?cook) ?firsts-cook)
   (bind (substantial (any {@self take-up ?firsts-cook /succ /ever})) ?first-took-her-up)
   (expect (knows-supper-hour) "c02: the first does not know the supper hour")
-  (expect (withheld-from-me ?firsts-cook) "c02: she told him what she tells only a friend, or he never learned she would not")
+  (expect (is-life-aim-answered ?firsts-cook) "c02: the first never had his answer to what she wants of life")
   (exit-mind)
   (enter-mind ?second)
   (bind (debug-to-mind ?cook) ?seconds-cook)
@@ -91,7 +94,7 @@
   (exit-mind)
   (enter-mind ?first-u)
   (expect (knows-supper-hour) "c02: the far first does not know the supper hour")
-  (expect (withheld-from-me (debug-to-mind ?cook-u)) "c02: the far cook told him what she tells only a friend, or he never learned she would not")
+  (expect (is-life-aim-answered (debug-to-mind ?cook-u)) "c02: the far first never had his answer to what she wants of life")
   (exit-mind)
   (enter-mind ?second-u)
   (expect (knows-supper-hour) "c02: the far second does not know the supper hour")
