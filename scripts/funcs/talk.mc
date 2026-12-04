@@ -213,6 +213,29 @@
 (define-func saying-opening (?partner)
   (substantial (any {@self SAY (formulaic opening-phrase ?..) ?partner})))
 
+; (hail-opening ?partner) - the line @self opens his hail of ?partner with: urgent news he means to tell
+; him (urgent-line) is said AS the opening, so ?partner hears it the moment he is hailed, before he takes
+; the hail up or turns it down; else a greeting. What the line is decides it, never what it is worth.
+(define-func hail-opening (?partner)
+  (bind (formulaic opening-phrase greeting) ?opening)
+  (for-each ?intent (every {@self intent {@self SAY ? ?partner}})
+    (bind ?intent.target ?act)
+    (bind ?act.target ?line)
+    (if (and (not (hail-own-intent ?intent)) (urgent-line ?line))
+        (then
+          (bind (formulaic opening-phrase urgent_news ?line) ?opening)
+          (break))))
+  ?opening)
+
+; (urgent-line ?msg) - the line ?msg tells a fact whose value is urgent (the urgent facet, ontology
+; concepts.mon): news that those close to whom it befell must hear now - a death.
+(define-func urgent-line (?msg)
+  (bind @false ?urgent)
+  (for-each ?fact (said-clauses ?msg)
+    (if (and (is-kind ?fact.target) (has-facet ?fact.target urgent))
+        (then (bind @true ?urgent) (break))))
+  ?urgent)
+
 ; (clear-hail ?hailed) - @self's hail of ?hailed is over: its record goes.
 (define-func clear-hail (?hailed)
   (bind (hail-talk @self ?hailed) ?talk)
@@ -487,12 +510,14 @@
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
 ; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned
 ; down, and to each man of the talk he leaves whom he leaves alone in it with more to say, or whose line
-; to him still waits on its reply (left-owed) - but one he is averse to, whom it rebuffed. A talk its man
-; had nothing more to say in is over, and leaving it owes him nothing.
+; to him still waits on its reply (left-owed) - but one he is averse to, whom it rebuffed, and one whose
+; hail said what he wanted with its opening (errand-told). A talk its man had nothing more to say in is
+; over, and leaving it owes him nothing.
 (define-func owe-hail-back (?SAY ?audience)
   (bind (flip (is-a ?audience [k talk]) (talk-participants ?audience) [?audience]) ?owed)
   (for-each ?man ?owed
-    (if (and (neq ?man @self) (not (averse-to ?man)) (left-owed ?audience ?man))
+    (if (and (neq ?man @self) (not (averse-to ?man)) (left-owed ?audience ?man)
+             (not (errand-told ?SAY ?man)))
         (then
           (end-belief {@self obligation {@self hail ?man} ?man})
           (begin-belief {@self obligation {@self hail ?man} ?man /caused_by ?SAY})))))
@@ -520,6 +545,21 @@
     (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self))
         (then (bind @true ?owed) (break))))
   ?owed)
+
+; (errand-told ?SAY ?man) - the talk the busy line ?SAY was said in was opened by ?man's hail of @self
+; telling him something - news said as the opening - so what ?man wanted of him is said, and no hail
+; back is owed for it.
+(define-func errand-told (?SAY ?man)
+  (bind (said-in ?SAY) ?talk)
+  (bind @false ?told)
+  (if (substantial ?talk)
+      (then
+        (for-each ?line (bb-public-read-keys ?talk bbk-line)
+          (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self)
+                   (matches ?line.target (formulaic opening-phrase ?..))
+                   (not (empty (said-clauses ?line.target))))
+              (then (bind @true ?told) (break))))))
+  ?told)
 
 ; (new-talk) - a new talk, a shared object, for @self to join. Taking up a hail
 ; makes one when neither man is in a talk.
@@ -791,14 +831,22 @@
         (then (set-lies-said ?SAY ?person)))))
 
 ; (set-told ?SAY ?audience) - the line ?SAY @self said to ?audience told everyone it reached every
-; fact it says (said-clauses), a bare answer the fact it fills into the question it answers. A question
-; and an "I don't know" say none.
+; fact it says (said-clauses), a bare answer the fact it fills into the question it answers, a formulaic
+; what the message it frames says. A question and an "I don't know" say none.
 (define-func set-told (?SAY ?audience)
   (bind ?SAY.target ?msg)
-  (if (and (matches ?msg (msg ?..)) (not (matches ?msg (msg @unknown))))
+  (if (or (matches ?msg (formulaic ?..)) (and (matches ?msg (msg ?..)) (not (matches ?msg (msg @unknown)))))
       (then
         (for-each ?fact (said-clauses ?msg)
           (set-fact-heard-by (clausify ?fact) ?audience ?SAY)))))
+
+; (told-all ?msg ?listener) - @self takes ?listener to know every fact the line ?msg says.
+(define-func told-all (?msg ?listener)
+  (bind @true ?told)
+  (for-each ?fact (said-clauses ?msg)
+    (if (not (knows ?listener (clausify ?fact)))
+        (then (bind @false ?told) (break))))
+  ?told)
 
 ; (what-teller ?belief) - the man whose line first told @self ?belief, or @nothing when no line did.
 (define-func what-teller (?belief)

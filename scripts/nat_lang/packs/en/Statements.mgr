@@ -88,6 +88,11 @@ $form(FORM)
 {$sub_np(NP) /pres health-situation $kind(KIND|/isa|health-situation)}
 .
 
+; "Tom is dead": his condition.
+"$sub_np(NP) $verb(VERB|be) $kind(KIND|/isa|condition)"
+{$sub_np(NP) /pres condition $kind(KIND|/isa|condition)}
+.
+
 "$sub_np(NP) $verb(VERB|be) honest"
 {$sub_np(NP) /riders $verb(VERB|be) honesty [k good]}
 .

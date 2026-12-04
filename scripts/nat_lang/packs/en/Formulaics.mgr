@@ -20,6 +20,10 @@
 "How do you do, $name(PNAME)"       (formulaic opening-phrase how_do $name(PNAME))    .
 "How do you do, $name(PNAME) <r>"   (formulaic response how_do $name(PNAME))  .
 
+; Urgent news said as the opening of a hail: the hailed man hears it before he answers the hail.
+"I must tell you ++: $news(ST)"     (formulaic opening-phrase urgent_news (msg $news(ST))) .
+"Dear God"                          (formulaic response urgent_news) .
+
 ;"A moment, if you please; I am engaged in conversation"                        ( formulaic refusal conv busy ) .
 "I can't talk right now because $st(ST)"                                        (formulaic refusal $st(ST)) .
 "I can't stop now"                                                              (formulaic refusal busy) .

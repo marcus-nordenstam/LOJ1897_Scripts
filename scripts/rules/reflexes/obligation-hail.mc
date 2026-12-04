@@ -11,5 +11,6 @@
   (effects (owe-hail-back ?SAY ?audience)))
 
 (reflex {@self SAY ? ?hailer /succ}
+  (lint-waive reflex-duplicate-pattern)
   (when {@self obligation {@self hail ?hailer} ?hailer} (in-same-talk @self ?hailer))
   (effects (end-belief {@self obligation {@self hail ?hailer} ?hailer})))
