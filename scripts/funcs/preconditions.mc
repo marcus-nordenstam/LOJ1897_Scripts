@@ -46,6 +46,11 @@
   (condition (in-earshot ?who [k speech]))
   (achieve (maintain-proposal {@self go-to ?who [k talk-distance]})))
 
+; He sees ?who within earshot of him: nobody hails a man he cannot see.
+(precondition sees-within-earshot (?who)
+  (condition (poll (and (in-earshot ?who [k speech]) (visible ?who))))
+  (achieve (maintain-proposal {@self go-to ?who [k talk-distance]})))
+
 ; He knows a room of kind ?kind in ?place, a building or a unit. A building kind is no such question.
 (precondition knows-room-of (?kind ?place)
   (condition (flip (is-object ?place) (is-room-known ?kind ?place) @true))
