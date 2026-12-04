@@ -40,7 +40,7 @@
               {@self life-aim [k power-aim]}:?aim
               {@self age-band [k young-adult|middle-aged|mature|elderly]}
               {@self job.level [k senior]}
-              -{@self job [k org-head]}
+              -{@self job ^org-head}
     (belief ?job {@self job.org ?org}:?job
 
     ; The incumbent head I stand behind - a known colleague (learned from the staff
@@ -49,7 +49,7 @@
     ; to my current ?org with a LIVE chain read (a cross-role JOIN on the job.org chain in
     ; a cached role filter is unsupported, so the org match lives in the gate, not the role).
     (role ?victim {?victim isa [k human], condition [k alive]}
-                  {?victim job [k org-head]}
+                  {?victim job ^org-head}
                   (select (policy first-match))
 
       ; Same-org pin + disposition pre-gate. ambition = mean(machiavellianism, narcissism);

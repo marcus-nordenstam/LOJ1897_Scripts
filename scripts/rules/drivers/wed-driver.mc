@@ -30,7 +30,7 @@
       (belief {@self gender [k female]}
                   {@self fiancee ?partner}
                   -{@self plan-occasion [k wedding] ? /succ}
-                  -{[k wedding] host @self}
+                  -{^wedding host @self}
         (effects (maintain-proposal {@self plan-occasion [k wedding] (occasion-date-ahead k-wedding-lead-months)}))))))
 
 (define-const k-wedding-lead-months 5)       ; months between planning a wedding and its day

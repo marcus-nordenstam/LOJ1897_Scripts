@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; wonder-mealtimes - a resident who does not know when his home's supper is held, and does not cook
-; for the household, wonders when supper is, {[k supper] held-on ?} - the supper is the cook's to make,
+; for the household, wonders when supper is, {^supper held-on ?} - the supper is the cook's to make,
 ; his only to learn of - and stops when he learns it, as every answered wonder stops. Mealtime knowledge
 ; can never be permanently lost while the household has a cook: wondering, he finds it out
 ; (drivers/want-to-know-driver.mc), and the rulebook names the one who cooks there as the one who
@@ -13,6 +13,6 @@
       (role -?supper [k supper] {?supper venue ?home} {?supper held-on ?})
       (belief {@self age ?age}
                   -{? cook @self}
-                  -{@self wonder {[k supper] held-on ?}}
+                  -{@self wonder {^supper held-on ?}}
         (when (>= ?age 3))
-        (effects (begin-belief {@self wonder {[k supper] held-on ?}}))))))
+        (effects (begin-belief {@self wonder {^supper held-on ?}}))))))

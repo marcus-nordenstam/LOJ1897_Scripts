@@ -1634,7 +1634,7 @@
 ; @nothing.
 (define-func occasion-held-here-today ()
   (bind @nothing ?ohh-occasion)
-  (for-each ?ohh-venue (every {[k occasion] venue (spatial @self building)})
+  (for-each ?ohh-venue (every {^occasion venue (spatial @self building)})
     (bind ?ohh-venue.subject ?ohh-each)
     (for-each ?ohh-held (every {?ohh-each held-on ?})
       (if (held-today ?ohh-held.target)
