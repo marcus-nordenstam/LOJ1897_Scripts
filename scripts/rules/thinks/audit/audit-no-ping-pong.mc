@@ -15,9 +15,11 @@
 
 ; (hails-with-lately ?partner) - the hails between @self and ?partner begun within the last hour.
 (define-func hails-with-lately (?partner)
-  (+ (begun-lately (every {@self hail ?partner /ever}))
-     (begun-lately (every {@self take-up ?partner /ever}))
-     (begun-lately (every {@self turn-down ?partner ? /ever}))))
+  (bind (time seconds) ?now)
+  (bind (- ?now (seconds k-talks-lately-seconds s)) ?since)
+  (+ (begun-lately (every {@self hail ?partner /during ?since ?now}))
+     (begun-lately (every {@self take-up ?partner /during ?since ?now}))
+     (begun-lately (every {@self turn-down ?partner ? /during ?since ?now}))))
 
 (audit audit-no-ping-pong
   (on-begin {@self hail ?partner}:?hail)
