@@ -9,7 +9,8 @@
 ; averse to (averse-to), nor one another man's hail
 ; already holds - his own hail of @self is no other man's. What he saw is what his own eyes took in; nobody is looked at afresh. Tried today: a
 ; man who turned his hail down (open-to-hail), or one a get-acquainted of his failed with; one only
-; outbid is tried again.
+; outbid is tried again. One who turned him down busy owes him a hail back (owe-hail-back, funcs/talk.mc),
+; and while @self holds him busy he waits for it rather than try the next stranger (awaiting-acquaintance).
 ; ----------------------------------------------------------------------------
 
 (driver get-acquainted-driver
@@ -25,7 +26,7 @@
           (effects (maintain-proposal {@self get-acquainted ?stranger} /quit-trying-on-fail
                                       [/cost (pursuit-cost ?stranger)]))))
       (try
-        (when (unsubstantial (any {@self get-acquainted ?})))
+        (when (unsubstantial (any {@self get-acquainted ?})) (poll (not (awaiting-acquaintance))))
         (role ?other (spatial (spatial @self space) contents [k human] /nearest
                               /perceived-within k-acquaint-perceived-seconds)
                      {?other isa [k human], condition [k alive]}
@@ -55,6 +56,16 @@
     (if (eq ?seen ?other)
         (then (bind @true ?here) (break))))
   (and ?here (in-sight ?other)))
+
+; (awaiting-acquaintance) - a man @self set out to get to know within k-acquaint-retry-days turned
+; him down for what he had going, and @self holds him busy still (holds-busy, funcs/talk.mc).
+(define-func awaiting-acquaintance ()
+  (bind @false ?awaiting)
+  (for-each ?get-acquainted (every {@self get-acquainted ? /past})
+    (if (and (< (elapsed /days ?get-acquainted) k-acquaint-retry-days)
+             (holds-busy ?get-acquainted.target))
+        (then (bind @true ?awaiting) (break))))
+  ?awaiting)
 
 ; How long a get-acquainted that failed keeps @self from trying the man again.
 (define-const k-acquaint-retry-days 1)
