@@ -426,7 +426,13 @@
       (.decorations (.states host venue held-on))
       (.. dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day)
       (meal (.anchors venue held-on) (.price 5)
-        (.. breakfast lunch luncheon dinner tea-meal supper)))
+        (.. breakfast lunch luncheon dinner tea-meal supper))
+      ; A shift is an org's working hours at its workplace, the occasion a man's day of work there is
+      ; part of (tasks/work-task.mc): each worker holds his own of the shift he works, known by the org
+      ; it is worked for and when ({<shift> org <org>} {<shift> held-on <hours>}). Who else takes part
+      ; in it is decided by where he stands (present-at, funcs/talk.mc).
+      (shift (.anchors org held-on)
+        (.decorations (.states org))))
 
     ; Talks - a talk between people. ONE bodiless abs object, created when the talk
     ; begins, and every participant holds his own mental talk linked to it. It has no name:
