@@ -133,14 +133,16 @@
                     ?fits))))
   ?fits)
 
-; (talked-within ?other ?days) - @self and ?other took part in a talk that ended no more than ?days ago,
-; or that he is in now.
+; (talked-within ?other ?days) - the last talk @self knows ?other took part in was one @self took part in
+; too, and it ended no more than ?days ago, or he is in it now. Read off that last talk alone: a man
+; talks with his household many times a day, past what one search may list.
 (define-func talked-within (?other ?days)
   (bind @false ?talked)
-  (for-each ?his (every {? participant ?other /ever})
-    (bind (any {?his.subject participant @self /ever}) ?mine)
-    (if (and (is-belief ?mine) (<= (elapsed /days ?mine) ?days))
-        (then (bind @true ?talked) (break))))
+  (if (substantial (any {? participant ?other /ever}))
+      (then
+        (bind (highest /end <{? participant ?other /ever}>:@o) ?his)
+        (bind (any {?his.subject participant @self /ever}) ?mine)
+        (bind (and (is-belief ?mine) (<= (elapsed /days ?mine) ?days)) ?talked)))
   ?talked)
 
 ; (in-contact-within ?other ?days) - @self has dealt with ?other within ?days: a talk both took part

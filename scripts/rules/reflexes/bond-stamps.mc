@@ -2,9 +2,9 @@
 ; bond-stamps (reflex) - the bonds born with a feeling already in them. A parent, a child or a
 ; sibling born into the bond - the bond begun at the birth, while one of the two is an infant -
 ; holds the strongest care for the other and likes him; a psychopath's own stamp is bent toward
-; cherish. The vow pledges a spouse's care. A stamp is one very strong experience felt on the bond's
-; birth. A kin bond learned later, a step-relation and an adoption get none: their care grows from
-; life.
+; cherish. The vow pledges a spouse's care: a man's own spouse bond is born only at his wedding. A
+; stamp is one very strong experience felt on the bond's birth. A kin bond learned later, a
+; step-relation and an adoption get none: their care grows from life.
 ; ----------------------------------------------------------------------------
 
 (reflex {@self parent|child|sibling ?kin}:?bond
@@ -14,9 +14,10 @@
     (feel-stance ?kin care (kin-care-stamp-felt) ?bond)
     (feel-stance ?kin warmth k-warmth-stamp-felt ?bond)))
 
-(reflex {@self spouse ?partner /caused_by ?vow}:?spouse
+(reflex {@self spouse ?partner}:?spouse
+  (lint-waive reflex-duplicate-pattern)
   (when (dirty-born))
-  (effects (feel-stance ?partner care k-vow-care-stamp-felt ?vow)))
+  (effects (feel-stance ?partner care k-vow-care-stamp-felt ?spouse)))
 
 ; A kin stamp's care lands at the top of care (1.0) under its bond's stiffness (0.2); a vow's at 0.9;
 ; a stamp's warmth at 0.6, like.

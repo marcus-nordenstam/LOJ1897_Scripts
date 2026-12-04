@@ -10,8 +10,9 @@
 ;                                react gate, so the three are disjoint)
 ; Mints ride the construed act as /caused_by; salience is the authored base in
 ; hours (mood x trait scaling inside the mint ops). A feeling minted again for the same act is the
-; same feeling, but a stance step is a new experience each time it is felt, so a row steps a stance
-; only for an act newly learned (dirty-born): a band the step crosses re-appraises the act. What a wrong to another moves in
+; same feeling, but a stance step is a new experience each time it is felt, so a row that steps a
+; stance reacts only to an act newly learned (dirty-born): a band the step crosses re-appraises the
+; act, and the row must not feel it again. What a wrong to another moves in
 ; a witness - the injustice and threat pressure on the wrongdoer, the anger at him - is
 ; scaled by how strongly he feels for the victim (felt-for): by the tie, by his care, a
 ; stranger only through compassion. Whether he does anything about it is decided apart,
@@ -162,15 +163,11 @@
 ; -- betray-act (broken trust). Faith broken is felt on trust, hard, and on care a little; the anger
 ; cools warmth, and a friendship whose liking goes lapses with it (thinks/classify/classify-friend.mc).
 (reflex {?actor betray-act @self ?betray-act}
-  (lint-waive reflex-duplicate-pattern)
+  (when (dirty-born))
   (effects
     (mint-emotion [k anger] ?actor 24)
     (mint-emotion [k grief] ?actor 168)
-    (mint-pressure [k attachment-loss] ?actor 2160)))
-
-(reflex {?actor betray-act @self ?betray-act}
-  (when (dirty-born))
-  (effects
+    (mint-pressure [k attachment-loss] ?actor 2160)
     (feel-stance ?actor trust k-betrayed-trust-felt ?betray-act)
     (feel-stance ?actor care k-betrayed-care-felt ?betray-act)))
 
@@ -229,16 +226,13 @@
 ; lands on the PATIENT; third parties side with the wronged husband, so their
 ; contempt targets HER.
 (reflex {?actor repudiation-act @self ?repudiation-act}
-  (lint-waive reflex-duplicate-pattern)
+  (when (dirty-born))
   (effects
     (mint-emotion [k shame] ?repudiation-act 2160)
     (mint-emotion [k grief] ?actor 720)
     (mint-pressure [k status-loss] @nothing 4320)
-    (mint-pressure [k attachment-loss] ?actor 1440)))
-
-(reflex {?actor repudiation-act @self ?repudiation-act}
-  (when (dirty-born))
-  (effects (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)))
+    (mint-pressure [k attachment-loss] ?actor 1440)
+    (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)))
 
 (reflex {?actor repudiation-act ?patient ?repudiation-act}
   (effects
@@ -246,16 +240,13 @@
 
 ; -- abandonment-act (disinheritance / desertion) --
 (reflex {?actor abandonment-act @self ?abandonment-act}
-  (lint-waive reflex-duplicate-pattern)
+  (when (dirty-born))
   (effects
     (mint-emotion [k grief] ?actor 720)
     (mint-emotion [k distress] ?abandonment-act 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
-    (mint-pressure [k status-loss] @nothing 1440)))
-
-(reflex {?actor abandonment-act @self ?abandonment-act}
-  (when (dirty-born))
-  (effects (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))
+    (mint-pressure [k status-loss] @nothing 1440)
+    (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))
 
 (reflex {@self abandonment-act ?patient ?abandonment-act}
   (effects
