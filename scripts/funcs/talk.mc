@@ -445,13 +445,13 @@
 (define-func business-runs (?business)
   (bind ?business.label ?label)
   (bind ?business.target ?target)
-  (bind (start-time ?business) ?began)
+  (bind (substantial (start-time ?business)) ?begun)
   (or (and (eq ?label hail) (in-same-talk @self ?target))
       (not (empty (every {@self ?label ? ? /pres}
                          (where (and (same-party @o.target ?target)
                                      (same-party @o.auxiliary ?business.auxiliary)
-                                     (or (unsubstantial ?began) (eq (start-time @o) ?began)))))))
-      (and (unsubstantial ?began) (proposed {@self ?label ?target ?}))))
+                                     (or (not ?begun) (eq (start-time @o) (start-time ?business))))))))
+      (and (not ?begun) (proposed {@self ?label ?target ?}))))
 
 ; (same-party ?a ?b) - ?a and ?b fill an act's place alike: one object, or one kind or none, never an
 ; object and a kind.
