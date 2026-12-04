@@ -55,8 +55,8 @@
           (bb-clear ?coerce bbk-window)
           (set-outcome ?coerce /succ))))
     (try
-      (when (not (alive ?victim)))
-      (effects (set-outcome ?coerce /fail)))))
+      (role ?victim {?victim condition [k dead]}
+        (effects (set-outcome ?coerce /fail))))))
 
 ; k-threat-grace-days: the days a threat gives its victim before the coercer carries it out.
 (define-const k-threat-grace-days 7)

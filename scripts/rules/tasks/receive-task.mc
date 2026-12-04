@@ -14,7 +14,7 @@
     (try
       (effects (maintain-proposal {@self RECEIVE ?giver})))
     (try
-      (when (and (alive ?giver)
+      (when (and -{?giver condition [k dead]}
                  (not (stands [k reach] ?giver))))
       (effects (maintain-proposal {@self go-to ?giver [k reach]})))
     (try
@@ -55,5 +55,5 @@
         (when (bb-public-none @self bbk-receive-from ?giver))
         (effects (set-outcome ?receive /fail))))
     (try
-      (when (not (alive ?giver)))
-      (effects (set-outcome ?receive /fail)))))
+      (role ?giver {?giver condition [k dead]}
+        (effects (set-outcome ?receive /fail))))))

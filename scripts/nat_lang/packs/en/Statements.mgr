@@ -25,6 +25,11 @@
 :: realize-only
 .
 
+; Granting as likely what he cannot test, on the speaker's word: "I dare say".
+"I dare say"
+@likely
+.
+
 "Yes"
 @true
 .
@@ -991,6 +996,26 @@ $form(FORM)
 .
 " $sub_np(NP) $verb(VERB|find) $obj(NP) $where(AT_PLACE) "
 {$sub_np(NP) /riders $verb(VERB|find) FIND $obj(NP) /at $where(AT_PLACE)}
+.
+; Where it was found unsaid, as the talk is about the place already: "the knife was found".
+" $obj(NP) $verb(VERB|be) found "
+{(o /invent [k human]) /riders $verb(VERB|be) FIND $obj(NP)}
+.
+" $sub_np(NP) $verb(VERB|find) $obj(NP) "
+{$sub_np(NP) /riders $verb(VERB|find) FIND $obj(NP)}
+.
+
+; How a thing of his left his hands, put where he knows not, given to whom he says not, taken by whom
+; nobody says: "I lost that knife", "I gave that knife away", "someone stole a knife from me" (the
+; excuses a man says to explain a thing of his away, funcs/lies.mc).
+" $sub_np(NP) lost $obj(NP) "
+{$sub_np(NP) /past put $obj(NP) @unknown}
+.
+" $sub_np(NP) gave $obj(NP) away "
+{$sub_np(NP) /past give $obj(NP) @unknown}
+.
+" someone stole $what(INDEF_KIND) from $victim(NP) "
+{@unknown /past steal $victim(NP) $what(INDEF_KIND)}
 .
 
 ; The weapon that made a wound on a body, the wound's kind unsaid: "this knife made the wound on Silas

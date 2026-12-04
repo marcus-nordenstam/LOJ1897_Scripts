@@ -19,10 +19,10 @@
             (bb-clear ?denounce bbk-alias)
             (set-outcome ?denounce /succ))))
       (try
-        (when (not (alive ?innocent)))
-        (effects
-          (bb-clear ?denounce bbk-alias)
-          (set-outcome ?denounce /fail)))
+        (role ?innocent {?innocent condition [k dead]}
+          (effects
+            (bb-clear ?denounce bbk-alias)
+            (set-outcome ?denounce /fail))))
       (try
         (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr)
                                      {@self WRITE ?ltr ? /succ}

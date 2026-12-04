@@ -15,7 +15,7 @@
               {@self age-band [k young-adult|middle-aged|mature|elderly]}
     ; His own overt-method kill: the corpse whose mystery he inserts himself into.
     (role ?victim {@self strangle|shoot ?victim /succ /ever}
-                  (not (alive ?victim))
+                  {?victim condition [k dead]}
       (declare-utility want)
       (stable-or
         (try
