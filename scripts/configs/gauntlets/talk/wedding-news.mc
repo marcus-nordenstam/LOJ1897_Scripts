@@ -1,43 +1,59 @@
-; wedding-news - a father attends a wedding held in a house while his grown daughter lies dead at
-; home. A neighbour who found her owes him the news: he walks to the house and hails him with it, the
-; news his hail's very opening, so the father hears it before he answers the hail. The father grieves
-; and leaves the wedding for her - his grief outbids his attending it - and goes to her. The news is
-; said once. The funcs are written once here and included by wedding-news-jump.mc and
-; wedding-news-real.mc.
+; wedding-news - a father and his elder son attend a wedding held in a house while his daughter lies
+; dead at home, found by his younger son. Nobody is set to carry the news: the younger son, her
+; brother, comes to owe it to the rest of her family as he learns of it (kin tell kin,
+; reflexes/death-news.mc), walks to the house and hails his father with it, the news his hail's very
+; opening, so the father hears it before he answers the hail. The father grieves and leaves the wedding
+; for her - his grief outbids his attending it - and goes to her. The elder son hated her: told of it, he
+; does not grieve her and does not go to her. The funcs are written once here and included by
+; wedding-news-jump.mc and wedding-news-real.mc.
 
 (include "wedding.mc")
 
 (define-const k-wedding-news-daughter-years 19)
 
-; ?daughter, born ?years ago, is ?father's: he holds her his daughter and knows her name.
-(define-func wedding-news-make-daughter (?home ?father ?years)
-  (make-human ?home [k lower] [k female]): ?daughter
-  (set-attr ?daughter parentless 0)
-  (set-attr ?daughter birth-date (create-date (- (time year) ?years) (time month) (time day)))
-  (refresh-age ?daughter)
-  (enter-mind ?daughter)
-  (begin-belief {@self father (observe ?father)})
+(define-const k-wedding-news-finder-years 23)
+
+(define-const k-wedding-news-estranged-years 27)
+
+; The care the elder son holds for his sister: hate.
+(define-const k-wedding-news-estranged-care -10.0)
+
+; A child of ?father's, of ?gender, born ?years ago, living at ?home: he holds him his son or daughter
+; and the child holds him its father, each knowing the other's name.
+(define-func wedding-news-make-child (?home ?father ?gender ?years)
+  (make-human ?home [k lower] ?gender): ?child
+  (set-attr ?child parentless 0)
+  (set-attr ?child birth-date (create-date (- (time year) ?years) (time month) (time day)))
+  (refresh-age ?child)
+  (enter-mind ?child)
+  (observe ?father): ?wnmc-father
+  (begin-belief {@self father ?wnmc-father})
+  (begin-belief {?wnmc-father name (attr ?father name)})
   (exit-mind)
   (enter-mind ?father)
-  (observe ?daughter): ?wnmd-daughter
-  (begin-belief {@self daughter ?wnmd-daughter})
-  (begin-belief {?wnmd-daughter name (attr ?daughter name)})
+  (observe ?child): ?wnmc-child
+  (begin-belief {@self (flip (eq ?gender [k female]) daughter son) ?wnmc-child})
+  (begin-belief {?wnmc-child name (attr ?child name)})
   (exit-mind)
-  ?daughter)
+  ?child)
 
-; ?neighbour found ?daughter dead and owes ?father the news: he has seen her body, knows her by name,
-; knows where her father is, and knows the house the wedding is held in, its rooms and their doors.
-(define-func wedding-news-owe-news (?neighbour ?daughter ?father ?house)
-  (enter-mind ?neighbour)
-  (for-each ?wnon-room (spatial ?house rooms /env)
-    (observe ?wnon-room)
-    (for-each ?wnon-exit (spatial ?wnon-room exits /env)
-      (observe ?wnon-exit)))
-  (observe ?daughter): ?wnon-daughter
-  (begin-belief {?wnon-daughter name (attr ?daughter name)})
-  (observe ?father): ?wnon-father
-  (begin-belief {@self obligation {@self SAY (msg /utterable {?wnon-daughter condition [k dead]}) ?wnon-father}
-                       ?wnon-father})
+; ?child holds ?other his brother or sister and knows his name, having seen him.
+(define-func wedding-news-siblings (?child ?other)
+  (enter-mind ?child)
+  (observe ?other): ?wns-other
+  (begin-belief {@self (flip (eq (attr ?other gender) [k female]) sister brother) ?wns-other})
+  (begin-belief {?wns-other name (attr ?other name)})
+  (exit-mind))
+
+; ?finder knows the house the wedding is held in, its rooms and their doors, and has seen ?guest
+; there.
+(define-func wedding-news-knows-where (?finder ?guest ?house)
+  (enter-mind ?finder)
+  (for-each ?wnkw-room (spatial ?house rooms /env)
+    (observe ?wnkw-room)
+    (for-each ?wnkw-exit (spatial ?wnkw-room exits /env)
+      (observe ?wnkw-exit)))
+  (observe ?guest)
   (exit-mind))
 
 ; The room of ?rooms the wedding is kept in: the front room, whose door opens onto ?town, else the
@@ -61,63 +77,85 @@
   (movement-nth-home ?town 1): ?home
   (make-human ?home [k lower] [k male]): ?father
   (cast father ?father)
-  (wedding-news-make-daughter ?home ?father k-wedding-news-daughter-years): ?daughter
+  (wedding-news-make-child ?home ?father [k female] k-wedding-news-daughter-years): ?daughter
   (cast daughter ?daughter)
-  (make-human ?home [k lower] [k male]): ?neighbour
-  (cast neighbour ?neighbour)
-  (relocate ?father (find-spot ?father [/on_floor_of (wedding-news-parlour ?rooms ?town)]))
+  (wedding-news-make-child ?home ?father [k male] k-wedding-news-finder-years): ?finder
+  (cast finder ?finder)
+  (wedding-news-make-child ?home ?father [k male] k-wedding-news-estranged-years): ?estranged
+  (cast estranged ?estranged)
+  (wedding-news-siblings ?finder ?daughter)
+  (wedding-news-siblings ?finder ?estranged)
+  (wedding-news-siblings ?estranged ?daughter)
+  (wedding-news-siblings ?estranged ?finder)
+  (wedding-news-siblings ?daughter ?finder)
+  (wedding-news-siblings ?daughter ?estranged)
+  (bind (wedding-news-parlour ?rooms ?town) ?parlour)
+  (relocate ?father (find-spot ?father [/on_floor_of ?parlour]))
+  (relocate ?estranged (find-spot ?estranged [/on_floor_of ?parlour]))
+  (relocate ?finder (find-spot ?finder [/on_floor_of (spatial ?daughter space /env)] [/near ?daughter]))
   (initialize-minds)
+  (enter-mind ?estranged)
+  (feel-stance (observe ?daughter) care k-wedding-news-estranged-care)
+  (exit-mind)
   (wedding-invite ?father ?host ?house)
-  (die ?daughter)
-  (wedding-news-owe-news ?neighbour ?daughter ?father ?house))
+  (wedding-invite ?estranged ?host ?house)
+  (wedding-news-knows-where ?finder ?father ?house)
+  (wedding-news-knows-where ?finder ?estranged ?house)
+  (die ?daughter))
 
-; (wedding-news-lines ?neighbour ?father) - how many lines ?neighbour said to ?father that told urgent
-; news.
-(define-func wedding-news-lines (?neighbour ?father)
-  (enter-mind ?neighbour)
+; (wedding-news-lines ?teller ?father) - how many lines ?teller said to ?father that told urgent news.
+(define-func wedding-news-lines (?teller ?father)
+  (enter-mind ?teller)
   (bind (debug-to-mind ?father) ?wnl-father)
   (bind 0 ?told)
-  (for-each ?line (every {@self SAY ? ?wnl-father /succ /ever})
-    (if (urgent-line ?line.target)
+  (for-each ?SAY (every {@self SAY ? ?wnl-father /succ /ever})
+    (if (urgent-line ?SAY.target)
         (then (bind (+ ?told 1) ?told))))
   (exit-mind)
   ?told)
 
-; (wedding-news-opened ?neighbour) - ?neighbour's hail opened with the news.
-(define-func wedding-news-opened (?neighbour)
-  (enter-mind ?neighbour)
-  (bind (substantial (any {@self SAY (formulaic opening-phrase urgent_news ?..) ? /succ /ever})) ?opened)
+; (wedding-news-opened ?father) - a hail of ?father opened with the news.
+(define-func wedding-news-opened (?father)
+  (enter-mind ?father)
+  (bind (substantial (any {? SAY (formulaic opening-phrase urgent_news ?..) @self /succ /ever})) ?opened)
   (exit-mind)
   ?opened)
 
-; (wedding-news-went ?father) - ?father, grieving his dead daughter, went to her.
-(define-func wedding-news-went (?father)
-  (enter-mind ?father)
-  (bind @false ?went)
-  (for-each ?grief (every {@self emotion [k grief] ?})
-    (if (substantial (any {@self go-to ?grief.auxiliary ? /succ /ever}))
-        (then (bind @true ?went) (break))))
+; (wedding-news-went ?man ?dead) - ?man went to ?dead.
+(define-func wedding-news-went (?man ?dead)
+  (enter-mind ?man)
+  (bind (substantial (any {@self go-to (debug-to-mind ?dead) ? /succ /ever})) ?went)
   (exit-mind)
   ?went)
 
-; (wedding-news-grieves ?father) - ?father grieves his daughter, knowing her dead.
-(define-func wedding-news-grieves (?father)
-  (enter-mind ?father)
-  (bind @false ?grieves)
-  (for-each ?grief (every {@self emotion [k grief] ? /ever})
-    (if (substantial (any {?grief.auxiliary condition [k dead]}))
-        (then (bind @true ?grieves) (break))))
+; (wedding-news-grieves ?man ?dead) - ?man grieves ?dead.
+(define-func wedding-news-grieves (?man ?dead)
+  (enter-mind ?man)
+  (bind (substantial (any {@self emotion [k grief] (debug-to-mind ?dead) /ever})) ?grieves)
   (exit-mind)
   ?grieves)
 
-; The laws: the neighbour hailed the father with the news as its opening and said it once; the father
-; grieves, left the wedding and went to her.
+; (wedding-news-knows-dead ?man ?dead) - ?man holds ?dead dead.
+(define-func wedding-news-knows-dead (?man ?dead)
+  (enter-mind ?man)
+  (bind (substantial (any {(debug-to-mind ?dead) condition [k dead]})) ?knows)
+  (exit-mind)
+  ?knows)
+
+; The laws: a hail of the father opened with the news, and his son said it to him at most once; the
+; father grieves, left the wedding and went to her; the elder son, who hated her, knows she is dead
+; and neither grieves her nor went to her.
 (define-func wedding-news-validate ()
-  (cast neighbour): ?neighbour
+  (cast finder): ?finder
   (cast father): ?father
-  (expect (wedding-news-opened ?neighbour) "wedding-news: the neighbour's hail never opened with the news")
-  (expect (= (wedding-news-lines ?neighbour ?father) 1) "wedding-news: the news was not said exactly once")
-  (expect (wedding-news-grieves ?father) "wedding-news: the father does not grieve his daughter")
+  (cast estranged): ?estranged
+  (cast daughter): ?daughter
+  (expect (wedding-news-opened ?father) "wedding-news: no hail of the father opened with the news")
+  (expect (<= (wedding-news-lines ?finder ?father) 1) "wedding-news: the son told his father twice")
+  (expect (wedding-news-grieves ?father ?daughter) "wedding-news: the father does not grieve his daughter")
   (expect (> (acts ?father attend started) 0) "wedding-news: the father never attended the wedding")
   (expect (not (wedding-stayed ?father)) "wedding-news: the father never left the wedding")
-  (expect (wedding-news-went ?father) "wedding-news: the father never went to his daughter"))
+  (expect (wedding-news-went ?father ?daughter) "wedding-news: the father never went to his daughter")
+  (expect (wedding-news-knows-dead ?estranged ?daughter) "wedding-news: nobody told the elder son")
+  (expect (not (wedding-news-grieves ?estranged ?daughter)) "wedding-news: the elder son grieves her")
+  (expect (not (wedding-news-went ?estranged ?daughter)) "wedding-news: the elder son went to her"))

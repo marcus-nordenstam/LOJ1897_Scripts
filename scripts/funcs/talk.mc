@@ -805,22 +805,26 @@
   (if (and (is-object ?hearer) (is-a ?hearer [k human]) (neq ?hearer @self))
       (then (set-knows ?hearer ?fact ?SAY))))
 
+; (in-earshot-here) - everyone in @self's space he holds to be within earshot of him.
+(define-func in-earshot-here ()
+  (bind [] ?heard)
+  (for-each ?person (spatial (spatial @self space) contents [k human])
+    (if (in-earshot ?person [k speech])
+        (then (bind (concat ?heard ?person) ?heard))))
+  ?heard)
+
 ; (reached-by ?audience) - everyone a line @self said to ?audience reached: the man it was said to, the
 ; participants of the talk it was said to, and for a line said to nobody everyone @self holds to be
 ; within earshot of it.
 (define-func reached-by (?audience)
-  (cond (case (unsubstantial ?audience)
-              (bind [] ?heard)
-              (for-each ?person (spatial (spatial @self space) contents [k human])
-                (if (in-earshot ?person [k speech])
-                    (then (bind (concat ?heard ?person) ?heard))))
-              ?heard)
+  (cond (case (unsubstantial ?audience) (in-earshot-here))
         (case (is-a ?audience [k talk]) (talk-participants ?audience))
         (else [?audience])))
 
-; (set-fact-heard-by ?fact ?audience ?SAY) - everyone the line ?SAY reached (reached-by) knows ?fact.
+; (set-fact-heard-by ?fact ?audience ?SAY) - everyone who heard the line ?SAY knows ?fact: everyone it
+; reached (reached-by), and every bystander @self holds to be within earshot of it, as he heard it too.
 (define-func set-fact-heard-by (?fact ?audience ?SAY)
-  (for-each ?person (reached-by ?audience)
+  (for-each ?person (concat (reached-by ?audience) (in-earshot-here))
     (set-fact-told ?fact ?person ?SAY)))
 
 ; (set-lies-heard ?SAY ?audience) - every lie the line ?SAY was said with is one @self told everyone it
@@ -1119,7 +1123,7 @@
               (then (bind ?told ?fact))))))
   ?fact)
 
-; (misfortune ?fact) - ?fact is a misfortune: a state whose value declares one (ailing, invalid).
+; (misfortune ?fact) - ?fact is a misfortune: a state whose value declares one (ailing, invalid, dead).
 (define-func misfortune (?fact)
   (bind ?fact.target ?value)
   (bind @false ?found)
