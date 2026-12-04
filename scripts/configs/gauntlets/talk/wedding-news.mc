@@ -2,10 +2,11 @@
 ; dead at home, found by his younger son. Nobody is set to carry the news: the younger son, her
 ; brother, comes to owe it to the rest of her family as he learns of it (kin tell kin,
 ; reflexes/death-news.mc), walks to the house and hails his father with it, the news his hail's very
-; opening, so the father hears it before he answers the hail. The father grieves and leaves the wedding
-; for her - his grief outbids his attending it - and goes to her. The elder son hated her: told of it, he
-; does not grieve her and does not go to her. The funcs are written once here and included by
-; wedding-news-jump.mc and wedding-news-real.mc.
+; opening, so the father hears it before he answers the hail. The father, who loved her, grieves and
+; leaves the wedding for her - his grief outbids his attending it - and goes to her; the brother who
+; loved her grieves too, and neither makes small talk once the news is said. The elder son hated her:
+; told of it, he does not grieve her and does not go to her. The funcs are written once here and
+; included by wedding-news-jump.mc and wedding-news-real.mc.
 
 (include "wedding.mc")
 
@@ -15,8 +16,16 @@
 
 (define-const k-wedding-news-estranged-years 27)
 
-; The care the elder son holds for his sister: hate.
+; The care the father and the younger son hold for her, love, and the elder son's, hate.
+(define-const k-wedding-news-loving-care 10.0)
+
 (define-const k-wedding-news-estranged-care -10.0)
+
+; ?man's care for ?other is ?care.
+(define-func wedding-news-care (?man ?other ?care)
+  (enter-mind ?man)
+  (feel-stance (observe ?other) care ?care)
+  (exit-mind))
 
 ; A child of ?father's, of ?gender, born ?years ago, living at ?home: he holds him his son or daughter
 ; and the child holds him its father, each knowing the other's name.
@@ -94,9 +103,9 @@
   (relocate ?estranged (find-spot ?estranged [/on_floor_of ?parlour]))
   (relocate ?finder (find-spot ?finder [/on_floor_of (spatial ?daughter space /env)] [/near ?daughter]))
   (initialize-minds)
-  (enter-mind ?estranged)
-  (feel-stance (observe ?daughter) care k-wedding-news-estranged-care)
-  (exit-mind)
+  (wedding-news-care ?father ?daughter k-wedding-news-loving-care)
+  (wedding-news-care ?finder ?daughter k-wedding-news-loving-care)
+  (wedding-news-care ?estranged ?daughter k-wedding-news-estranged-care)
   (wedding-invite ?father ?host ?house)
   (wedding-invite ?estranged ?host ?house)
   (wedding-news-knows-where ?finder ?father ?house)
@@ -142,9 +151,9 @@
   (exit-mind)
   ?knows)
 
-; The laws: a hail of the father opened with the news, and his son said it to him at most once; the
-; father grieves, left the wedding and went to her; the elder son, who hated her, knows she is dead
-; and neither grieves her nor went to her.
+; The laws: a hail of the father opened with the news, and his son said it to him at most once, and
+; made no small talk; the father grieves, left the wedding and went to her; the elder son, who hated
+; her, knows she is dead and neither grieves her nor went to her.
 (define-func wedding-news-validate ()
   (cast finder): ?finder
   (cast father): ?father
@@ -152,6 +161,7 @@
   (cast daughter): ?daughter
   (expect (wedding-news-opened ?father) "wedding-news: no hail of the father opened with the news")
   (expect (<= (wedding-news-lines ?finder ?father) 1) "wedding-news: the son told his father twice")
+  (expect (= (acts ?finder catch-up started) 0) "wedding-news: the grieving son made small talk")
   (expect (wedding-news-grieves ?father ?daughter) "wedding-news: the father does not grieve his daughter")
   (expect (> (acts ?father attend started) 0) "wedding-news: the father never attended the wedding")
   (expect (not (wedding-stayed ?father)) "wedding-news: the father never left the wedding")

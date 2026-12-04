@@ -13,10 +13,25 @@
   (when (close-tie @self ?dead))
   (effects (owe-death-news ?dead ?death ?death)))
 
+; (close-tie ?a ?b) - @self holds ?a and ?b close: a bond under close-ties either way between them, or
+; both of one family (funcs/family.mc), a couple and their children. A tie decides a duty, never a
+; feeling.
+(define-func close-tie (?a ?b)
+  (or (substantial (any {?a (labels-named-under [k close-ties]) ?b /ever}))
+      (substantial (any {?b (labels-named-under [k close-ties]) ?a /ever}))
+      (share-family ?a ?b)))
+
+; (share-family ?a ?b) - @self holds ?a and ?b members of one family, now or before a death ended it.
+(define-func share-family (?a ?b)
+  (bind @false ?shared)
+  (for-each ?membership (every {? member ?a /ever})
+    (if (substantial (any {?membership.subject member ?b /ever}))
+        (then (bind @true ?shared) (break))))
+  ?shared)
+
 ; (owe-death-news ?dead ?death ?cause) - @self owes word of ?death, the belief that ?dead is dead, to
-; each close tie of ?dead he holds (close-tie, reflexes/reactions.mc: a close bond either way round, or
-; one of his family) whom he has seen, holds alive and does not take to know it, unless he owes it him
-; already; ?cause is what obliges him.
+; each close tie of ?dead he holds (close-tie) whom he has seen, holds alive and does not take to know
+; it, unless he owes it him already; ?cause is what obliges him.
 (define-func owe-death-news (?dead ?death ?cause)
   (bind (clausify ?death) ?fact)
   (for-each ?tie-bond (every {?dead (labels-named-under [k close-ties]) ? /ever})

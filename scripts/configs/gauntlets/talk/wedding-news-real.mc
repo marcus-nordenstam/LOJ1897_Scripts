@@ -18,4 +18,4 @@
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
           want-read-mail-driver want-putter-driver idle-go-home-driver
-          get-acquainted-driver want-drink-driver want-work catch-up-driver)
+          get-acquainted-driver want-drink-driver want-work)

@@ -12,7 +12,7 @@
 (task {@self get-acquainted ?other}:?get-acquainted
   (activity (hail-within ?other))
   (belief-timeout 15 min)
-  (construed-act social-act)
+  (construed-act social-act chat-act)
   (tar @excl [k human] @object)
   (lint-waive task-no-preparation)
   (success-cond (knows-name-and-job ?other))
