@@ -149,7 +149,7 @@
 (define-func how-known (?who ?whom)
   (bind (any {?who /ever (labels-under [k kin-group]) ?whom}) ?hk-kin)
   (bind (any {?who /ever (labels-named-under [k intimate-ties]) ?whom}) ?hk-intimate)
-  (bind (any {?who /ever (labels-named-under [k close-ties]) ?whom}) ?hk-close)
+  (bind (any {?who /ever (labels-under [k close-ties]) ?whom}) ?hk-close)
   (bind (any {?who /ever (labels-named-under [k friend-ties]) ?whom}) ?hk-friend)
   (bind (any {?who /ever (labels-named-under [k acquaintance-ties]) ?whom}) ?hk-acquainted)
   (cond (case (substantial ?hk-kin) ?hk-kin)

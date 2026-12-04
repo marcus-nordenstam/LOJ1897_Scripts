@@ -167,13 +167,20 @@
     (else -1)))
 
 ; (deference-toward ?person) - how far @self defers to ?person: the classes he stands above her,
-; and her debt to him, less the familiarity a friend or a closer bond allows.
+; and her debt to him, less the familiarity a friend, a partner or his family allows - a brother he
+; dislikes is still spoken to as family.
 (define-func deference-toward (?person)
   (bind (class-rank @self) ?own)
   (bind (class-rank ?person) ?theirs)
   (+ (flip (and (>= ?own 0) (>= ?theirs 0)) (* k-class-deference (- ?theirs ?own)) 0)
      (+ (flip (any {@self owe ?person}) k-owed-deference 0)
-        (flip (substantial (any {@self (labels-named-under [k friend-ties]) ?person})) (- 0 k-closeness-familiarity) 0))))
+        (flip (familiar-with ?person) (- 0 k-closeness-familiarity) 0))))
+
+; (familiar-with ?person) - @self holds ?person a friend or closer, a partner, his kin or his family.
+(define-func familiar-with (?person)
+  (or (substantial (any {@self (labels-named-under [k friend-ties]) ?person}))
+      (substantial (any {@self (labels-named-under [k intimate-ties]) ?person}))
+      (substantial (any {@self (labels-under [k kin-group] [k immediate-family-group]) ?person}))))
 
 (define-func talk-deference (?talk)
   (bind @nothing ?most)
@@ -192,8 +199,10 @@
     (case (<= ?deference (- 0 k-formal-deference)) [k familiar])
     (else @nothing)))
 
+; (bond-to ?person) - the closest tie @self holds ?person in, of his partners and the friend ladder.
 (define-func bond-to (?person)
   (cond
-    (case (substantial (any {@self (labels-named-under [k close-ties]) ?person})) [k close-ties])
+    (case (substantial (any {@self (labels-named-under [k intimate-ties]) ?person})) [k intimate-ties])
+    (case (substantial (any {@self (labels-named-under [k close-friend-ties]) ?person})) [k close-friend-ties])
     (case (substantial (any {@self (labels-named-under [k friend-ties]) ?person})) [k friend-ties])
     (else @nothing)))

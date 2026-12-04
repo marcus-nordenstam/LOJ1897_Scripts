@@ -34,7 +34,8 @@
     (declare-utility want)
     (effects (maintain-proposal {@self plan-occasion [k dinner-party] (time date)}))))
 
-; ONE invitation per friend, while the day is far enough out for the post to arrive: a
+; ONE invitation per friend outside his own household - a wife or a brother he lives with who is
+; also his friend is no guest at his table - while the day is far enough out for the post to arrive: a
 ; supper THIS month is not something you write to a man about, so a same-month occasion
 ; posts nothing and reaches only whoever is already there. A guest whose home @self
 ; cannot place gets no letter - there is nowhere to send it. His concluded
@@ -53,7 +54,7 @@
     (role ?guest {@self friend ?guest}
                  {?guest home ?}
                  -{@self invite-guest ?guest ?occ /succ}
-      (when (held-after-today ?held-on))
+      (when (held-after-today ?held-on) (not (same-household ?guest)))
       (declare-utility errand)
       (effects (maintain-proposal {@self invite-guest ?guest ?occ} /quit-trying-on-fail)))))
 
@@ -64,3 +65,8 @@
 
 (define-func held-after-today (?held-on)
   (date-after-today (date (held-on-start ?held-on))))
+
+; (same-household ?person) - ?person is of @self's household.
+(define-func same-household (?person)
+  (bind (household-of @self) ?mine)
+  (and (is-object ?mine) (eq (household-of ?person) ?mine)))

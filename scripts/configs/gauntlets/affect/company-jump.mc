@@ -1,5 +1,4 @@
-; The company gauntlet (company.mc) under the jump clock: from the January window to the July window,
-; past k-friend-contact-days.
+; The company gauntlet (company.mc) under the jump clock: from the January window to the July window.
 
 (include "company.mc")
 

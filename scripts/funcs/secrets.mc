@@ -188,7 +188,7 @@
 ; ?to, from nothing to 1, a kin bond in no tie group as the shallowest.
 (define-func bond-share-from (?from ?to)
   (cond (case (substantial (any {?from (labels-named-under [k intimate-ties]) ?to})) 1.0)
-        (case (substantial (any {?from (labels-named-under [k close-ties]) ?to})) 0.75)
+        (case (substantial (any {?from (labels-under [k close-ties]) ?to})) 0.75)
         (case (substantial (any {?from (labels-named-under [k friend-ties]) ?to})) 0.5)
         (case (substantial (any {?from (labels-named-under [k acquaintance-ties]) ?to})) 0.25)
         (case (substantial (any {?from (labels-under [k kinship-group]) ?to})) 0.25)

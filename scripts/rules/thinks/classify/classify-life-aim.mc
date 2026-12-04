@@ -7,7 +7,7 @@
 ;
 ; Reads devoutness, rootedness, the wealth/decorum floats via (any ..).target, the situation bands
 ; + (present ...) via (believes ...), the any-tense worship-at-church act-record via
-; a kind-cast /ever believes, and the friend count via (count (every ..)). Gated on
+; a kind-cast /ever believes, and the friends apart from his spouse and his kin, each once. Gated on
 ; wealth+decorum being derived.
 ; ----------------------------------------------------------------------------
 
@@ -62,4 +62,4 @@
         [k belonging-aim]
           (* ?enthusiasm
              (- 1.0 ?rootedness)
-             (clamp (* (count (every {@self friend ?}) /float) 0.2) 0.0 1.0))))))
+             (clamp (* (+ (count-friends-apart) (count-close-friends-apart)) 0.2) 0.0 1.0))))))

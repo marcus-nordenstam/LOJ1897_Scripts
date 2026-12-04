@@ -1113,23 +1113,31 @@
   ; children; in-laws-group. Each is named -group apart from the family object (family, birth-family).
   (kinship-group
     (.. birth-family-group kin-group immediate-family-group in-laws-group))
+  ; close-ties: the ties that owe each other a death's news - his parents, children and siblings, the
+  ; step-relations with them, his spouse, betrothed and lover, and a close friend - read by the duty,
+  ; never by a feeling.
+  (.. close-ties)
 
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
   ; human, the bond flags, the kinship groups) is declared in states.mon.
-  ; HOW CLOSE a bond makes two people is the tie group its kind sits in, the groups nested so a closer
-  ; tie is a kind of the shallower group: a friend or closer is a bond under friend-ties, read with
-  ; (labels-named-under [k friend-ties]). A man none of whose bonds toward another is under
+  ; THE AFFECT LADDER - acquaintance-ties > friend-ties > close-friend-ties - holds the bonds a man has
+  ; BECAUSE of how he feels (the classifiers derive friend and close-to from his affect), and below them
+  ; knowing: a closer tie is a kind of the shallower group, read with (labels-named-under [k
+  ; friend-ties]). His kin and his partners (intimate-ties: spouse, lover, betrothed) are known to him,
+  ; so they sit under acquaintance-ties, beside the friend ladder and never on it: a brother or a wife is
+  ; also a friend only when he likes him. A man none of whose bonds toward another is under
   ; acquaintance-ties is a stranger to him.
   (relationship
     (acquaintance-ties
       (.. acquaintance)
       (friend-ties
         (.. friend)
-        (close-ties
-          (.. parent mother father child son daughter sibling brother sister half-sibling
-                    stepparent stepmother stepfather stepchild step-sibling fiancee close-to)
-          (intimate-ties
-            (.. spouse husband wife lover)))))
+        (close-friend-ties
+          (.. close-to)))
+      (intimate-ties
+        (.. spouse husband wife lover fiancee))
+      (.. parent mother father child son daughter sibling brother sister half-sibling
+                stepparent stepmother stepfather stepchild step-sibling))
     (.. grandmother grandfather grandparent grandchild pibling aunt uncle nibling niece nephew cousin
               mother-in-law father-in-law parent-in-law sister-in-law brother-in-law sibling-in-law daughter-in-law son-in-law
               child-in-law)

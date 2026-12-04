@@ -314,14 +314,13 @@
     (bind (max ?close (closeness-share ?listener)) ?close))
   (* k-refusal-rapport ?close (/ (+ ?compassion ?withdrawal) 2.0)))
 
-; (closeness-share ?person) - how close @self is to ?person, from nothing (no bond) to 1 (intimate):
-; the closest tie group of the bonds he holds toward him.
+; (closeness-share ?person) - how close @self feels to ?person, from nothing to 1: the stronger of his
+; care for him and his liking of him, a love or an adoration whole, cherishing or liking half; nothing
+; for one he feels neither for.
 (define-func closeness-share (?person)
-  (cond (case (substantial (any {@self (labels-named-under [k intimate-ties]) ?person})) 1.0)
-        (case (substantial (any {@self (labels-named-under [k close-ties]) ?person})) 0.75)
-        (case (substantial (any {@self (labels-named-under [k friend-ties]) ?person})) 0.5)
-        (case (substantial (any {@self (labels-named-under [k acquaintance-ties]) ?person})) 0.25)
-        (else 0.0)))
+  (/ (max 0.0 (max (stance-band ?person care) (stance-band ?person warmth))) k-strong-band))
+
+(define-const k-strong-band 2.0)
 
 ; (refusal-suspects ?costly) - the suspicion of the act itself refusing to tell the beliefs ?costly
 ; raises: a share of the whole penalty of the crime one of them is kept for, the gravest; nothing when

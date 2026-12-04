@@ -1,14 +1,13 @@
 ; ----------------------------------------------------------------------------
-; affect-company - friendship as the affect plan has it (affect_and_reasons_plan.md 2.1, 11): contact
-; -> warmth -> friend, one-sided and held while they keep meeting; drift when they stop. Four pairs of
-; men, each pair of one class:
+; affect-company - friendship as the affect design has it (affect_design.md section 6): contact ->
+; warmth -> friend, one-sided and held while the liking holds; the liking fades only after
+; k-warmth-fade-days with no contact (drift). Four pairs of men, each pair of one class:
 ;   lodgers  - two acquaintances lodging under one roof with an interest in common, so they meet and fit:
 ;              they come to like each other and class each other friends.
 ;   mates    - two friends lodging under one roof: while they keep meeting, they stay friends.
 ;   parted   - two friends living at opposite ends of the town, who met once and need never meet again:
-;              past k-friend-contact-days without a talk the friendship lapses, the warmth held (drift).
-;              The town may bring them together again (a pub, the church), and a talk keeps it. They are
-;              judged once the run has lived to the July window, the first past the contact days.
+;              half a year apart is no drift - the liking, and with it the friendship, holds. They are
+;              judged once the run has lived to the July window.
 ;   strangers - two men living apart, never introduced: whether six months of the town bring them
 ;              together (a pub, the church, the job board) is the town's business, but neither holds the
 ;              other an acquaintance without having met him.
@@ -87,12 +86,12 @@
   (exit-mind)
   ?ch-held)
 
-; (company-kept ?who ?other) - ?who holds ?other a friend still, or they have not talked within
-; k-friend-contact-days: lodging together is no promise of a talk.
+; (company-kept ?who ?other) - ?who holds ?other a friend still, or likes him no longer: a quarrel may
+; cool the liking, and the friendship goes with it.
 (define-func company-kept (?who ?other)
   (enter-mind ?who)
   (bind (debug-to-mind ?other) ?ck-other)
-  (or (substantial (any {@self friend ?ck-other})) (not (in-touch ?ck-other))): ?ck-kept
+  (or (substantial (any {@self friend ?ck-other})) (none {@self like|adore ?ck-other})): ?ck-kept
   (exit-mind)
   ?ck-kept)
 
@@ -104,18 +103,9 @@
   (exit-mind)
   ?cm-met)
 
-; (company-lapsed ?who ?other) - ?who holds ?other a friend no longer, or they have talked within
-; k-friend-contact-days: a friendship lasts only while they keep meeting.
-(define-func company-lapsed (?who ?other)
-  (enter-mind ?who)
-  (bind (debug-to-mind ?other) ?cl-other)
-  (or (unsubstantial (any {@self friend ?cl-other})) (in-touch ?cl-other)): ?cl-lapsed
-  (exit-mind)
-  ?cl-lapsed)
-
-; The month of the first jump window past k-friend-contact-days from the January one the parted pair
-; meet in: July, a window being one week a quarter.
-(define-const k-company-drifted-month 7)
+; The month of the window the parted pair are judged in: July, half a year from the January one they
+; meet in, a window being one week a quarter.
+(define-const k-company-parted-month 7)
 
 ; (company-warm ?who ?other) - ?who likes or adores ?other.
 (define-func company-warm (?who ?other)
@@ -134,11 +124,11 @@
           "company: lodgers who meet and fit never became friends")
   (expect (and (company-kept ?mate-a ?mate-b) (company-kept ?mate-b ?mate-a))
           "company: friends who keep meeting lost the friendship")
-  (expect (>= (time month) k-company-drifted-month) "company: the run never lived past the parted pair's contact days")
-  (expect (and (company-lapsed ?parted-a ?parted-b) (company-lapsed ?parted-b ?parted-a))
-          "company: friends parted past the contact days with no talk are friends still")
+  (expect (>= (time month) k-company-parted-month) "company: the run never lived half a year")
+  (expect (and (company-kept ?parted-a ?parted-b) (company-kept ?parted-b ?parted-a))
+          "company: friends half a year apart lost the friendship while they liked each other")
   (expect (and (company-warm ?parted-a ?parted-b) (company-warm ?parted-b ?parted-a))
-          "company: the parted lost their warmth with the friendship")
+          "company: friends half a year apart lost their warmth")
   (expect (or (not (company-holds ?stranger-a ?stranger-b acquaintance)) (company-met ?stranger-a ?stranger-b))
           "company: a stranger holds the other an acquaintance without having met him")
   (expect (or (not (company-holds ?stranger-b ?stranger-a acquaintance)) (company-met ?stranger-b ?stranger-a))

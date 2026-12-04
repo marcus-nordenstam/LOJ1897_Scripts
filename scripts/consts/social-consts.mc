@@ -2,10 +2,11 @@
 ; social-consts.mc - the social constants.
 ;
 ; Whom a mind knows, and how well, is read off its bonds: {@self (labels-named-under [k <ties>]) ?x}
-; holds for anyone @self holds a bond with at least that close (acquaintance-ties = knows them at
-; all; the tie groups nest under relationship, concepts.mon), and {@self (labels-under [k <group>]..) ?x}
-; for his relations by kinship group (concepts.mon kinship-group, declared on the bond labels in
-; states.mon by (under <group>..)).
+; holds for anyone @self holds a bond with at least that close on the affect ladder (acquaintance-ties
+; = knows them at all, friend-ties and close-friend-ties by his feelings; concepts.mon relationship),
+; and {@self (labels-under [k <group>]..) ?x} for his relations by kinship group and for the close ties
+; that owe each other a death's news (concepts.mon, declared on the bond labels in states.mon by
+; (under <group>..)).
 ; ----------------------------------------------------------------------------
 
 

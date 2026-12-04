@@ -1,17 +1,25 @@
 ; ----------------------------------------------------------------------------
-; friendship - seating a friendship for a test, as a mind comes to hold one
-; (thinks/classify/classify-friend.mc): warmth, and a talk shared a day ago. The gauntlets, the
-; dialogue scripts and the dialogue harness's seating (seat-bond) use it; a friend bond begun bare
-; would lapse at the man's next think.
+; friendship - seating a friendship for a test as a mind comes to hold one: by the feelings, never by
+; the bond. A seated friend is liked, and talked with a day ago; a seated close friend is also adored,
+; cared for and trusted. The friend and close-friend classifiers (thinks/classify/) mint the bonds at
+; his next think. The gauntlets, the dialogue scripts and the dialogue harness's seating (seat-bond)
+; use it.
 ; ----------------------------------------------------------------------------
 
 ; What a seated friendship is felt as on warmth: enough for like at once.
 (define-const k-seated-friend-warmth-felt 1.5)
 
+; What a seated close friendship is felt as besides: adore, cherish and trust at once.
+(define-const k-seated-close-warmth-felt 3.5)
+
+(define-const k-seated-close-care-felt 2.0)
+
+(define-const k-seated-close-trust-felt 2.0)
+
 ; How long ago a seated friendship's shared talk was.
 (define-const k-seated-friend-talk-days 1)
 
-; (debug-befriend ?other) - @self holds ?other a friend: warm to him, and a talk with him a day ago.
+; (debug-befriend ?other) - @self likes ?other, and talked with him a day ago.
 (define-func debug-befriend (?other)
   (feel-stance ?other warmth k-seated-friend-warmth-felt)
   (debug-as-of (- (time seconds) (seconds k-seated-friend-talk-days d))
@@ -19,16 +27,24 @@
     (begin-belief {?talk participant @self})
     (begin-belief {?talk participant ?other})
     (end-belief {?talk participant ?other})
-    (end-belief {?talk participant @self}))
-  (begin-belief {@self friend ?other}))
+    (end-belief {?talk participant @self})))
+
+; (debug-befriend-closely ?other) - @self adores, cherishes and trusts ?other, and talked with him a day
+; ago.
+(define-func debug-befriend-closely (?other)
+  (debug-befriend ?other)
+  (feel-stance ?other warmth k-seated-close-warmth-felt)
+  (feel-stance ?other care k-seated-close-care-felt)
+  (feel-stance ?other trust k-seated-close-trust-felt))
 
 ; (seat-bond ?bond ?person) - @self comes to hold ?person in the bond ?bond, as the dialogue harness
-; seats the player in a tie group: a friend as a friendship is held (debug-befriend), any other bond
-; as itself.
+; seats the player in a tie group: a friend or a close friend by the feelings it is held for, any other
+; bond as itself.
 (define-func seat-bond (?bond ?person)
-  (if (eq ?bond friend)
-      (then (debug-befriend ?person))
-      (else (begin-belief {@self ?bond ?person}))))
+  (cond
+    (case (eq ?bond friend) (debug-befriend ?person))
+    (case (eq ?bond close-to) (debug-befriend-closely ?person))
+    (else (begin-belief {@self ?bond ?person}))))
 
 ; A TALK IS A SHARED EPISODE: as @self leaves it (clear-participant, funcs/talk.mc), each man he
 ; exchanged lines with in it - each said one to the other, or to the talk - warms him, the more the
