@@ -2,7 +2,7 @@
 ; answer-hail (driver). A hail - a (formulaic opening-phrase ..) said to @self to its end by a man
 ; in a talk (funcs/talk.mc) - is ALWAYS answered. Where he has a reason, the reason decides, and the
 ; answer bids unbeatable (CLAUDE.md, the utility bands); the first that holds:
-;   1. he means to speak to the hailer - a line of his to him, his own hail of him, a take-up begun:
+;   1. he means to speak to the hailer - a line of his to him, a take-up begun, a task of his toward him:
 ;      he TAKES IT UP, his own call taken;
 ;   2. the hailer obliges him - an officer of the law, one he answers to (obligation-hail): he TAKES IT UP;
 ;   3. he is averse to him (averse-hailer): he REBUFFS him - the retort when he despises him or is
@@ -41,11 +41,21 @@
 
 ; (means-to-speak-to ?speaker) - @self means to speak to ?speaker himself: a line to him intended that
 ; is none of a hail's own (hail-own-intent, funcs/talk.mc) - his refusal of the hail is his answer, not a
-; reason to take it up - a hail of him proposed or running, or a take-up of his hail begun.
+; reason to take it up - a take-up of his hail begun, or a task of his toward him (pursues).
 (define-func means-to-speak-to (?speaker)
   (or (not (empty (every {@self intent {@self SAY ? ?speaker}} (where (not (hail-own-intent @o))))))
-      (proposed {@self hail ?speaker})
-      (substantial (any {@self hail|take-up ?speaker}))))
+      (substantial (any {@self take-up ?speaker}))
+      (pursues ?speaker)))
+
+; (pursues ?man) - a task of @self's, proposed or running, has ?man for its target or its auxiliary:
+; a hail of him, a loan sought of him, a question put to him. Answering his hail, taking it up or
+; turning it down, is none: it is what the reason decides.
+(define-func pursues (?man)
+  (bind @false ?pursues)
+  (for-each ?act (concat (proposals {@self ? ?man}) (proposals {@self ? ? ?man}))
+    (if (and (is-a ?act.label [k task]) (neq ?act.label take-up) (neq ?act.label turn-down))
+        (then (bind @true ?pursues) (break))))
+  ?pursues)
 
 (driver answer-hail-driver
   (role ?talk (bb-public-every ?talk bbk-hail @self)

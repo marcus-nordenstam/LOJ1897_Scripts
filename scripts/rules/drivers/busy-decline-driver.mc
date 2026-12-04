@@ -17,4 +17,5 @@
                  (not (answers-by-reason ?speaker))))
       (declare-utility unbeatable)
       (effects
-        (maintain-proposal {@self turn-down ?speaker (formulaic refusal (under-way ?away))} /quit-trying-on-fail)))))
+        (bind (under-way ?away) ?reason)
+        (maintain-proposal {@self turn-down ?speaker (formulaic refusal ?reason)} /quit-trying-on-fail)))))

@@ -73,10 +73,11 @@
   (condition (flip (is-kind ?kind) (substantial (find-building-found ?kind)) @true))
   (achieve (maintain-proposal {@self find-building ?kind (current-exterior @self)})))
 
-; He holds no part in a talk. A man in a talk leaves it by saying his goodbye to it (tasks/say-goodbye-task.mc).
-(precondition out-of-talk ()
+; He holds no part in a talk, to hail ?partner from. A man in a talk leaves it by saying his goodbye to it
+; (tasks/say-goodbye-task.mc): his excuse that he goes to hail ?partner, a busy line (funcs/talk.mc).
+(precondition out-of-talk (?partner)
   (condition (poll (unsubstantial (what-talk @self))))
-  (achieve (maintain-proposal {@self say-goodbye (what-talk @self) (formulaic leave-taking bye)})))
+  (achieve (maintain-proposal {@self say-goodbye (what-talk @self) (formulaic leave-taking excuse {@self hail ?partner})})))
 
 ; (focus-room ?talk) - the room whom @self talks to in ?talk stands in, or @nothing.
 (define-func focus-room (?talk)

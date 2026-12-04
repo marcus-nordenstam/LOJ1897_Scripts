@@ -34,9 +34,9 @@
 
 
 ; busy: what a man holds of another who told him he was busy - turned his hail down, or broke off
-; their talk, for something he had under way: {?other busy ?line}, the line that told him. Heard, it
-; stands until the other says him another line; while it stands he hails the other only once he sees
-; him free of it (note-busy, funcs/speech.mc; holds-busy, funcs/talk.mc).
+; their talk, for a top-task of his: {?other busy ?line}, the line that told him. Heard, it stands
+; until the other says him another line; while it stands he hails the other only once he sees him idle
+; or dwelling away from where he said it (note-busy, funcs/speech.mc; holds-busy, funcs/talk.mc).
 (.state busy (.tar ?))
 
 

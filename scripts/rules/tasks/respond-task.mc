@@ -8,11 +8,11 @@
 ; to it (reply-settled, funcs/talk.mc). A reply to the line he intends for something else - a
 ; decision already made, a confession (rules/intenders/confess-intender.mc) - is his reply: the
 ; task drafts none of its own while it stands, and succeeds when it is said. It is one verbal act with a hail and the answers to one
-; (exclusive-group verbal-act), so a line said to a man while he hails is answered once his hail is,
-; whatever hosts the hail. A reply is a few words over his shoulder: it PAUSES what he has going
-; rather than ending it, while it says its line by the talk's rules - in his turn, within earshot. A
-; reply he must first walk up to the man to give, or that has waited long for its turn, is no
-; interjection: it competes as any task does.
+; (exclusive-group verbal-act), so a line said to a man while he hails is answered once his hail is.
+; A reply is a few words over his shoulder (flags pausing): it PAUSES his running top-task rather than
+; ending it, while it says its line by the talk's rules - in his turn, within earshot. A reply he must
+; first walk up to the man to give, or that has waited long for its turn, is no interjection: it
+; competes as any task does.
 ; ----------------------------------------------------------------------------
 
 (task {@self respond ?speaker ?line}:?respond
