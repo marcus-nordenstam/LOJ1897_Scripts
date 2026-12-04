@@ -16,6 +16,10 @@
 ; multiply-by-zero factors in a scorer: an other-directed aggression never aims at
 ; @self, and an expose needs discreditable material about its focus to expose.
 ;
+; An answer aimed at the man who did the wrong - exposing, humiliating, coercing him - weighs who
+; he is (own-answer, funcs/grievance.mc): a man @self cares for, dreads or stands below he is
+; slow to go at himself.
+;
 ; Everything unlawful multiplies by (crime-scale), so setting it to 0 shuts this
 ; whole file off cleanly - the same switch the old deliberate rule carried.
 ; ----------------------------------------------------------------------------
@@ -35,7 +39,8 @@
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.4 (grievance-drive ?pressure ?target ?aggressive-tilt)))))))
+                                    (* 0.4 (* (grievance-drive ?pressure ?target ?aggressive-tilt)
+                                             (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self expose ?target}} /caused_by ?pressure)))))
 
@@ -50,7 +55,8 @@
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.5 (grievance-drive ?pressure ?target ?aggressive-tilt)))))))
+                                    (* 0.5 (* (grievance-drive ?pressure ?target ?aggressive-tilt)
+                                             (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self expose ?target}} /caused_by ?pressure)))))
 
@@ -66,7 +72,8 @@
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.5 (grievance-drive ?pressure ?target ?aggressive-tilt)))))))
+                                    (* 0.5 (* (grievance-drive ?pressure ?target ?aggressive-tilt)
+                                             (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self humiliate ?target}} /caused_by ?pressure)))))
 
@@ -83,7 +90,8 @@
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.10 (grievance-drive ?pressure ?target ?aggressive-tilt)))))))
+                                    (* 0.10 (* (grievance-drive ?pressure ?target ?aggressive-tilt)
+                                             (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self coerce ?target}} /caused_by ?pressure)))))
 
@@ -97,7 +105,8 @@
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.20 (grievance-drive ?pressure ?target ?aggressive-tilt)))))))
+                                    (* 0.20 (* (grievance-drive ?pressure ?target ?aggressive-tilt)
+                                             (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self coerce ?target}} /caused_by ?pressure)))))
 

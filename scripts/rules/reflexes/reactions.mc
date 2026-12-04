@@ -9,16 +9,25 @@
 ;   {?actor CAT ?patient ?act} - third-party row (a free var never binds @self on a
 ;                                react gate, so the three are disjoint)
 ; Mints ride the construed act as /caused_by; salience is the authored base in
-; hours (mood x trait scaling inside the mint ops). Third-party PRESSURE
-; salience additionally scales by (mobilisation-scale <patient>) - kin x warmth
-; x justice; emotions are never scaled (feeling for a stranger is cheap,
-; taking up arms for one is not). The categorize-threshold gate runs in the
-; drain before any of these dispatch.
+; hours (mood x trait scaling inside the mint ops). A feeling minted again for the same act is the
+; same feeling, but a stance step is a new experience each time it is felt, so a row steps a stance
+; only for an act newly learned (dirty-born): a band the step crosses re-appraises the act. What a wrong to another moves in
+; a witness - the injustice and threat pressure on the wrongdoer, the anger at him - is
+; scaled by how strongly he feels for the victim (felt-for): by the tie, by his care, a
+; stranger only through compassion. Whether he does anything about it is decided apart,
+; in the grievance outlets (funcs/grievance.mc). The categorize-threshold gate runs in
+; the drain before any of these dispatch.
 ; ----------------------------------------------------------------------------
 
-; A betrayal, a repudiation or a desertion by one @self cares for: strong enough to move even a
-; spouse's care (stiffness 0.2) by a third of the way to hate.
+; Being cast off - a repudiation or a desertion - by one @self cares for: strong enough to move even a
+; spouse's care (stiffness 0.2) by a third of the way to ill will.
 (define-const k-forsaken-care-felt -5.0)
+
+; Broken faith takes trust down hard, to mistrust at once from neutral, and care only a little: a
+; betrayed wife still cares for the man who wronged her.
+(define-const k-betrayed-trust-felt -3.0)
+
+(define-const k-betrayed-care-felt -1.0)
 
 ; -- wrong-act (umbrella: any wronging - accumulates with the specific rows) --
 (reflex {?actor wrong-act @self ?wrong-act}
@@ -41,7 +50,9 @@
     (mint-emotion [k fear] ?actor 48)
     ; 60 days: survives 2 monthly deliberate cycles so a witness keeps their
     ; grievance long enough to act on it.
-    (mint-pressure [k injustice] ?actor (* /float 1440 (mobilisation-scale ?patient)))))
+    (mint-pressure [k injustice] ?actor (* /float 1440 (felt-for ?patient)))
+    (if (bound-to ?patient)
+        (then (mint-emotion [k anger] ?actor (* k-wronged-anger-hours (felt-for ?patient)))))))
 
 ; -- harm-act (physical / mortal injury) --
 (reflex {?actor harm-act @self ?harm-act}
@@ -56,7 +67,7 @@
 (reflex {?actor harm-act ?patient ?harm-act}
   (effects
     (mint-emotion [k fear] ?actor 48)
-    (mint-pressure [k existential-threat] ?actor (* /float 720 (mobilisation-scale ?patient)))
+    (mint-pressure [k existential-threat] ?actor (* /float 720 (felt-for ?patient)))
     (feel-for-misfortune ?patient ?harm-act ?actor)))
 
 ; -- misfortune-act (something bad befalling a man with no actor - his health failing, his death).
@@ -148,14 +159,20 @@
   (effects
     (mint-emotion [k envy] ?actor 24)))
 
-; -- betray-act (broken trust). Betrayal sours care; the remembered wrong ends the friendship
-; (thinks/classify/classify-friend.mc), and the trust collapse rides the emotion->stance coupling.
+; -- betray-act (broken trust). Faith broken is felt on trust, hard, and on care a little; the anger
+; cools warmth, and a friendship whose liking goes lapses with it (thinks/classify/classify-friend.mc).
 (reflex {?actor betray-act @self ?betray-act}
+  (lint-waive reflex-duplicate-pattern)
   (effects
     (mint-emotion [k anger] ?actor 24)
     (mint-emotion [k grief] ?actor 168)
-    (mint-pressure [k attachment-loss] ?actor 2160)
-    (feel-stance ?actor care k-forsaken-care-felt ?betray-act)))
+    (mint-pressure [k attachment-loss] ?actor 2160)))
+
+(reflex {?actor betray-act @self ?betray-act}
+  (when (dirty-born))
+  (effects
+    (feel-stance ?actor trust k-betrayed-trust-felt ?betray-act)
+    (feel-stance ?actor care k-betrayed-care-felt ?betray-act)))
 
 ; The affair supplement: a betrayal whose construed act is a LOVER belief also
 ; mints contempt at the interloper (the affair's other party) and the
@@ -212,12 +229,16 @@
 ; lands on the PATIENT; third parties side with the wronged husband, so their
 ; contempt targets HER.
 (reflex {?actor repudiation-act @self ?repudiation-act}
+  (lint-waive reflex-duplicate-pattern)
   (effects
     (mint-emotion [k shame] ?repudiation-act 2160)
     (mint-emotion [k grief] ?actor 720)
     (mint-pressure [k status-loss] @nothing 4320)
-    (mint-pressure [k attachment-loss] ?actor 1440)
-    (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)))
+    (mint-pressure [k attachment-loss] ?actor 1440)))
+
+(reflex {?actor repudiation-act @self ?repudiation-act}
+  (when (dirty-born))
+  (effects (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)))
 
 (reflex {?actor repudiation-act ?patient ?repudiation-act}
   (effects
@@ -225,12 +246,16 @@
 
 ; -- abandonment-act (disinheritance / desertion) --
 (reflex {?actor abandonment-act @self ?abandonment-act}
+  (lint-waive reflex-duplicate-pattern)
   (effects
     (mint-emotion [k grief] ?actor 720)
     (mint-emotion [k distress] ?abandonment-act 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
-    (mint-pressure [k status-loss] @nothing 1440)
-    (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))
+    (mint-pressure [k status-loss] @nothing 1440)))
+
+(reflex {?actor abandonment-act @self ?abandonment-act}
+  (when (dirty-born))
+  (effects (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))
 
 (reflex {@self abandonment-act ?patient ?abandonment-act}
   (effects
@@ -241,7 +266,9 @@
   (effects
     (mint-emotion [k distress] ?abandonment-act 48)
     ; 60 days; shorter decayed before the monthly deliberate could see it.
-    (mint-pressure [k injustice] ?actor (* /float 1440 (mobilisation-scale ?patient)))))
+    (mint-pressure [k injustice] ?actor (* /float 1440 (felt-for ?patient)))
+    (if (bound-to ?patient)
+        (then (mint-emotion [k anger] ?actor (* k-wronged-anger-hours (felt-for ?patient)))))))
 
 ; -- aid-act / provision-act / help-act (direct assistance / giving). A single
 ; favour is a WARMTH nudge, not an instant friendship: gratitude couples to
@@ -379,16 +406,37 @@
           (case (substantial (any {?teller cherish ?victim}))
             (mint-emotion [k sympathy] ?teller k-friend-loss-hours))))))
 
-(define-func mobilisation-scale (?patient)
-  (bind (cond
-          (case {@self adore ?patient /ever} 1.0)
-          (case {@self like ?patient /ever} 0.70)
-          (case {@self dislike ?patient /ever} 0.12)
-          (case {@self detest ?patient /ever} 0.05)
-          (else 0.30)) ?warmth)
-  (bind (flip {@self (labels-named-under [k close-ties]) ?patient /ever} 2.0 1.0) ?closeness)
+; How strongly @self feels a wrong done to ?patient, 0..1: at full for his kin - a wrong to his blood,
+; whatever else he feels for him - and for one he loves; at part for one he cherishes; a stranger, or
+; one he only knows, only through his compassion, a little; nothing for one he wishes ill.
+(define-const k-kin-felt-for 1.0)
+
+(define-const k-love-felt-for 1.0)
+
+(define-const k-cherish-felt-for 0.6)
+
+(define-const k-stranger-felt-for 0.4)
+
+; How long a kinsman, or one who cares for the victim, is angry at the man who wronged him, at full
+; feeling.
+(define-const k-wronged-anger-hours 72.0)
+
+; (felt-for ?patient) - how strongly @self feels a wrong done to ?patient; 1 when ?patient is no one.
+(define-func felt-for (?patient)
+  (bind (stance-band ?patient care) ?care)
   (any {@self compassion ?compassion=0.5})
-  (bind (+ 0.35 (* (- 1.0 0.35) ?compassion)) ?justice)
-  (flip (is-object ?patient)
-        (clamp (* (* ?justice ?warmth) ?closeness) 0.0 1.25)
-        1.0))
+  (cond
+    (case (not (is-object ?patient)) 1.0)
+    (case (kin-to ?patient) k-kin-felt-for)
+    (case (>= ?care k-deep-care-band) k-love-felt-for)
+    (case (> ?care 0.0) k-cherish-felt-for)
+    (case (< ?care 0.0) 0.0)
+    (else (* k-stranger-felt-for ?compassion))))
+
+; (bound-to ?patient) - ?patient is @self's kin, or one he cares for.
+(define-func bound-to (?patient)
+  (and (is-object ?patient) (or (kin-to ?patient) (> (stance-band ?patient care) 0.0))))
+
+; (kin-to ?person) - @self holds ?person of his blood.
+(define-func kin-to (?person)
+  (substantial (any {@self (labels-under [k kin-group]) ?person})))

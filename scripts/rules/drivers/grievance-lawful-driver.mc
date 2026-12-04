@@ -10,6 +10,8 @@
 ;
 ; The prosocial disposition tilt is the inverse of the aggressive one - the polite
 ; and compassionate confess and report where the dark and volatile expose and coerce.
+; A report also weighs who did the wrong (lawful-answer, funcs/grievance.mc): a man he cares for
+; he is slow to report, one above his class he takes to the law sooner.
 ; ----------------------------------------------------------------------------
 
 
@@ -26,7 +28,8 @@
       -{@self report-crime ?target /succ /caused_by ?pressure}
       (when (or {@self report-crime ?target}
                 (latch-eval (chance (* k-grievance-rate
-                                       (* 0.5 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
+                                       (* 0.5 (* (grievance-drive ?pressure ?target ?prosocial-tilt)
+                                                (lawful-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self report-crime ?target} /caused_by ?pressure)))))
 
@@ -40,7 +43,8 @@
       -{@self report-crime ?target /succ /caused_by ?pressure}
       (when (or {@self report-crime ?target}
                 (latch-eval (chance (* k-grievance-rate
-                                       (* 0.3 (grievance-drive ?pressure ?target ?prosocial-tilt)))))))
+                                       (* 0.3 (* (grievance-drive ?pressure ?target ?prosocial-tilt)
+                                                (lawful-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self report-crime ?target} /caused_by ?pressure)))))
 
