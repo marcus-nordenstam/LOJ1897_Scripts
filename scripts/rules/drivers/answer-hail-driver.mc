@@ -33,10 +33,11 @@
   (any {@self politeness ?politeness=0.5})
   (or (substantial (any {@self despise ?speaker})) (< ?politeness k-rebuff-politeness)))
 
-; (means-to-speak-to ?speaker) - @self means to speak to ?speaker himself: a line to him intended, a hail
-; of him proposed or running, or a take-up of his hail begun.
+; (means-to-speak-to ?speaker) - @self means to speak to ?speaker himself: a line to him intended that
+; is none of a hail's own (hail-own-intent, funcs/talk.mc) - his refusal of the hail is his answer, not a
+; reason to take it up - a hail of him proposed or running, or a take-up of his hail begun.
 (define-func means-to-speak-to (?speaker)
-  (or (substantial (any {@self intent {@self SAY ? ?speaker}}))
+  (or (not (empty (every {@self intent {@self SAY ? ?speaker}} (where (not (hail-own-intent @o))))))
       (proposed {@self hail ?speaker})
       (substantial (any {@self hail|take-up ?speaker}))))
 
