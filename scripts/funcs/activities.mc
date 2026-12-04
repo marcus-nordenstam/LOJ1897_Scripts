@@ -102,14 +102,20 @@
   (activity-among [k eating] [?place] @nothing))
 
 ; (activity-among ?offer ?objects ?besides) - the deepest activity @self takes part in as he knows it - a
-; role he holds, the talk he is in, or one a running task of his is the own act or a part of - that
-; offers ?offer (an act label, an activity-part, or an activity's kind) and holds every one of ?objects
-; (objects-in), and is not ?besides, one of its kind or one started within it; @nothing when there is
-; none.
+; role he holds (a guest's or host's: his obligation to attend an occasion that is on), the talk he is in,
+; or one a running task of his is the own act or a part of - that offers ?offer (an act label, an
+; activity-part, or an activity's kind) and holds every one of ?objects (objects-in), and is not ?besides,
+; one of its kind or one started within it; @nothing when there is none.
 (define-func activity-among (?offer ?objects ?besides)
   (bind @nothing ?aa-deepest)
   (for-each ?aa-part (every {@self take-part ? ?})
     (bind (deeper-fitting ?aa-part.target ?offer ?objects ?besides ?aa-deepest) ?aa-deepest))
+  (for-each ?aa-bound (every {@self obligation {@self attend ?} ?})
+    (bind ?aa-bound.target ?aa-attend)
+    (bind ?aa-attend.target ?aa-occ)
+    (bind (any {?aa-occ held-on ?}) ?aa-on)
+    (if (and (is-belief ?aa-on) (due ?aa-on.target 0 0))
+        (then (bind (deeper-fitting ?aa-occ ?offer ?objects ?besides ?aa-deepest) ?aa-deepest))))
   (bind (what-talk @self) ?aa-talk)
   (if (substantial ?aa-talk)
       (then (bind (deeper-fitting ?aa-talk ?offer ?objects ?besides ?aa-deepest) ?aa-deepest)))

@@ -11,11 +11,12 @@
 ; they ate; the feast's and the pub's meal was started within the wedding and the shift. The funcs are
 ; written once here and included by table-meal-jump.mc and table-meal-real.mc.
 ; A talk is started within the meal only when both men eat at it as it begins, so each pair is set up to
-; be eating before anything else can draw them together: the guests stand in the kitchen the feast is
-; laid in, the diners' household keeps its supper at the run's opening hour, so they are at the pub's
-; table at once, and those two pairs are no friends, so the question is the one thing that brings them
-; to talk, and a man eats before he asks it. The level holds no table a man sits at, so a dining table is set where each pair
-; away from home eats: the meal's venue is that table (table-at, funcs/table-meals.mc).
+; be eating before anything else can draw them together: each run opens at 06:00, breakfast's hour; the
+; guests stand at a table in the kitchen the feast is laid in; the diners' household keeps its supper at
+; that hour and they stand at a table in the pub's bar-room; and those two pairs are no friends, so the
+; question is the one thing that brings them to talk, and a hungry man eats before he asks it. The level
+; holds no table a man sits at, so a dining table is set where each pair away from home eats: the meal's
+; venue is that table (table-at, funcs/table-meals.mc).
 
 (include "wedding.mc")
 
@@ -69,9 +70,11 @@
 (define-func table-meal-guest (?man ?house)
   (relocate ?man (find-spot ?man [/on_floor_of (spatial ?house room [k kitchen] /env)])))
 
-; (table-meal-table ?man) - a dining table stands beside ?man, a part of his room.
-(define-func table-meal-table (?man)
-  (create-entity [k dining-table] (find-spot [k dining-table] [/at_or_near ?man]) (spatial ?man space /env)))
+; (table-meal-table ?man ?other) - a dining table stands beside ?man, a part of his room, and ?other stands
+; at it too.
+(define-func table-meal-table (?man ?other)
+  (create-entity [k dining-table] (find-spot [k dining-table] [/at_or_near ?man]) (spatial ?man space /env)): ?table
+  (relocate ?other (find-spot ?other [/on_floor_of (spatial ?man space /env)] [/near ?table])))
 
 ; (table-meal-early-supper ?who ?home) - ?who knows his household's meals, its supper kept at the run's
 ; opening hour.
@@ -120,7 +123,7 @@
   (talk-wonder-life-aim ?lodger ?householder)
   (table-meal-guest ?guest ?house)
   (table-meal-guest ?friend ?house)
-  (table-meal-table ?guest)
+  (table-meal-table ?guest ?friend)
   (wedding-invite ?guest ?host ?house)
   (wedding-invite ?friend ?host ?house)
   (table-meal-larder ?house): ?feast
@@ -131,7 +134,7 @@
   (table-meal-early-supper ?neighbour ?neighbour-home)
   (table-meal-pub-diner ?diner ?pub)
   (table-meal-pub-diner ?neighbour ?pub)
-  (table-meal-table ?diner)
+  (table-meal-table ?diner ?neighbour)
   (talk-wonder-life-aim ?neighbour ?diner))
 
 ; (table-meal-talk-within-meal ?man ?other) - ?man knows a talk he and ?other took part in that was
