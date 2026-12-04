@@ -393,7 +393,8 @@
       (then (begin-belief {?talk venue (spatial @self space)}))))
 
 ; (started-within ?activity) - the activity ?activity was started within, as @self holds it: the
-; occasion or shift a talk was begun in (note-talk-within), or @nothing. Task selection follows it up to the
+; occasion or shift a talk was begun in (note-talk-within), the wedding or shift a meal at a table was
+; begun in (thinks/table-meal-think.mc), or @nothing. Task selection follows it up to the
 ; activity started within none, the activity's lineage: two top-tasks never compete when one's activity
 ; is the other's or in its lineage; two siblings within one parent do.
 (define-func /activity-parent started-within (?activity)

@@ -1,0 +1,17 @@
+; The table-meal gauntlet (table-meal.mc) under the jump clock: unpresented, the walks are relocations.
+
+(include "table-meal.mc")
+
+(define-list config
+  seeds 4242 4243
+  start 1700-01-01
+  end 1700-02-28
+  clock jump
+  level "Theatres/demo_tech_level_v2.grs"
+  startup table-meal-startup)
+
+(define-list gauntlet validate table-meal-validate deadline 5
+  inhibit feel-charitable-driver want-worship-driver want-eat-out-restaurant-driver want-provisions-driver
+          gamble-urge-driver bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
+          want-read-mail-driver want-putter-driver idle-go-home-driver get-acquainted-driver
+          want-drink-driver want-work)

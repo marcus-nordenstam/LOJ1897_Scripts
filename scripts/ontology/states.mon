@@ -300,7 +300,7 @@
 (.state premises (.tar [k building|unit] @object @excl))
 ; take-part <activity> <role>: the subject takes part in <activity> in <role>, an activity-role.
 (.state take-part (.tar [k occasion] @object) (.aux [k activity-role]))
-; occasion: the occasion a talk was part of - {<talk> occasion <occasion>}.
+; occasion: the activity a talk or a meal was started within - {<talk> occasion <occasion>}.
 (.state occasion)
 ; held-on - when the occasion is held: an absolute interval, its date and its hours (or the day
 ; alone, to one who saw it held), for a one-off occasion; a weekly interval for a repeating one.
