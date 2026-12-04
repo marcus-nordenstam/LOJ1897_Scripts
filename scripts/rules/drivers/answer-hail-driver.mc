@@ -1,21 +1,21 @@
 ; ----------------------------------------------------------------------------
 ; answer-hail (driver). A hail - a (formulaic opening-phrase ..) said to @self to its end by a man
-; in a talk (funcs/talk.mc) - is ALWAYS answered, and he gives ONE answer, decided by his reasons and
-; proposed alone, never chosen among priced answers. The first that holds:
+; in a talk (funcs/talk.mc) - is ALWAYS answered. Where he has a reason, the reason decides, and the
+; answer bids unbeatable (CLAUDE.md, the utility bands); the first that holds:
 ;   1. he means to speak to the hailer - a line of his to him, his own hail of him, a take-up begun:
 ;      he TAKES IT UP, his own call taken;
 ;   2. the hailer obliges him - an officer of the law, one he answers to (obligation-hail): he TAKES IT UP;
 ;   3. he is averse to him (averse-hailer): he REBUFFS him - the retort when he despises him or is
 ;      less polite than k-rebuff-politeness, else the curt refusal;
-;   4. he has had his fill of company: the WEARY refusal;
-;   5. he is about something of his own that the talk he is hailed in is no part of (busy-with,
-;      funcs/talk.mc): the BUSY refusal, naming it, and he owes the hailer a hail of his own
-;      (tasks/turn-down-task.mc);
-;   6. else he TAKES IT UP. A man about something nearby answers as he goes: the take-up is a word,
-;      and his attending keeps the two together (tasks/take-talk-spot-task.mc).
-; The answer is a decision made, so it bids unbeatable (CLAUDE.md, the utility bands). Taking up is
-; tasks/take-up-task.mc, turning down tasks/turn-down-task.mc, and once begun either finishes. A man
-; in a talk answers as a line of it: the hail was made in his talk, and taking it up brings the hailer in.
+;   4. he has had his fill of company: the WEARY refusal.
+; Else taking the hail up is weighed against what he is doing, at what it is worth to him
+; (hail-utility). A hail from within an activity he takes part in - a fellow guest's at the wedding,
+; the hail made in his own talk - is part of it and competes with nothing of it (the talk it opens is
+; started within it, note-talk-within, funcs/talk.mc); one from outside competes with his running
+; top-task and with everything started within that one's activity. Outbid, he turns it down at once,
+; naming what outbid it (drivers/busy-decline-driver.mc). Taking up is tasks/take-up-task.mc,
+; turning down tasks/turn-down-task.mc, and once begun either finishes. A man in a talk answers as a
+; line of it: the hail was made in his talk, and taking it up brings the hailer in.
 ; The hail is the record of him on the board of the talk he was hailed in (bbk-hail, boards/talk.mc):
 ; he answers while it says hailed. A man he is hailing himself he does not answer: two men who hail
 ; each other have each taken the other up (tasks/hail-task.mc).
@@ -33,6 +33,11 @@
   (any {@self politeness ?politeness=0.5})
   (or (substantial (any {@self despise ?speaker})) (< ?politeness k-rebuff-politeness)))
 
+; (answers-by-reason ?speaker) - @self takes ?speaker's hail up whatever he is doing: he means to speak
+; to him himself, or ?speaker obliges him.
+(define-func answers-by-reason (?speaker)
+  (or (means-to-speak-to ?speaker) (obligation-hail ?speaker)))
+
 ; (means-to-speak-to ?speaker) - @self means to speak to ?speaker himself: a line to him intended that
 ; is none of a hail's own (hail-own-intent, funcs/talk.mc) - his refusal of the hail is his answer, not a
 ; reason to take it up - a hail of him proposed or running, or a take-up of his hail begun.
@@ -47,7 +52,7 @@
       (when (and (hailed-in ?talk) (may-answer ?speaker)))
       (preemptive-or
         (try
-          (when (or (means-to-speak-to ?speaker) (obligation-hail ?speaker)))
+          (when (answers-by-reason ?speaker))
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self take-up ?speaker})))
         (try
@@ -63,12 +68,6 @@
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal weary)} /quit-trying-on-fail)))
         (try
-          (bind (busy-with ?talk) ?away)
-          (when (substantial ?away))
-          (declare-utility unbeatable)
-          (effects
-            (bind (under-way ?away) ?reason)
-            (maintain-proposal {@self turn-down ?speaker (formulaic refusal ?reason)} /quit-trying-on-fail)))
-        (try
-          (declare-utility unbeatable)
+          (bind (hail-utility ?speaker) ?utility)
+          (declare-utility (utility-band ?utility) (utility-value ?utility))
           (effects (maintain-proposal {@self take-up ?speaker})))))))

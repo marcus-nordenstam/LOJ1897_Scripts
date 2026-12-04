@@ -17,7 +17,15 @@
 ; world lets the talk go. What a man knows of a talk
 ; is his own beliefs, kept to the board: {<talk> participant <participant>} for each participant, one
 ; interval per spell (talk-roster-join / -leave), {<talk> venue <space>} while he is in
-; it, {<talk> occasion <occasion>} when it is part of one.
+; it, {<talk> occasion <occasion>} when it was started within one.
+;
+; A TALK STARTED WITHIN AN ACTIVITY is part of it: two men who both take part in an occasion - a
+; wedding, a supper - when the one hails the other start their talk within it, and it never competes
+; with the occasion, nor with anything else started within it. Each man records it ONCE, as the talk
+; comes into his mind - the hailer as his hail is made, the man hailed as he hears it - by what he
+; himself takes part in and where he sees the other (note-talk-within), and never changes it: a talk
+; begun outside that walks into the wedding stays outside, and a man joining a talk started within it
+; leaves it there. Task selection reads it through started-within.
 ;
 ; A HAIL is a man hailing @self into a talk, the same at both levels of detail and kept on the
 ; boards. It is made IN a talk from its first instant: the one @self is in, else a new one its
@@ -342,9 +350,9 @@
 
 ; (add-participant ?talk ?act) - @self is a participant of ?talk: his standing on its board is in, in the
 ; same write as his has-more (said-all) when he comes with something to say, and he knows himself a
-; participant of it, caused by ?act that joins him, where it is held when he did not yet, and the
-; occasion it is part of when he holds one for here today. Recording the talk he is in already changes
-; nothing. A man is in one talk at a time, and comes into one only from outside any.
+; participant of it, caused by ?act that joins him, and where it is held when he did not yet.
+; Recording the talk he is in already changes nothing. A man is in one talk at a time, and comes into
+; one only from outside any.
 (define-func add-participant (?talk ?act)
   (check (or (eq ?act.label take-up) (eq ?act.label hail))
          "add-participant: only a take-up, or a hail taken up, brings a man into a talk")
@@ -358,10 +366,36 @@
       (then
         (begin-belief {?talk participant @self /caused_by ?act})))
   (if (unsubstantial (any {?talk venue ?}))
-      (then (begin-belief {?talk venue (spatial @self space)})))
-  (bind (occasion-held-here-today) ?occasion)
-  (if (and (substantial ?occasion) (unsubstantial (any {?talk occasion ?})))
-      (then (begin-belief {?talk occasion ?occasion}))))
+      (then (begin-belief {?talk venue (spatial @self space)}))))
+
+; (started-within ?activity) - the activity ?activity was started within, as @self holds it: the
+; occasion a talk was begun at (note-talk-within), or @nothing. Task selection follows it up to the
+; activity started within none: two top-tasks whose activities share that root never compete.
+(define-func /activity-parent started-within (?activity)
+  (bind (any {?activity occasion ?}) ?within)
+  (flip (is-belief ?within) ?within.target @nothing))
+
+; (activity-with ?other) - an occasion @self takes part in - one of his running tasks is part of it -
+; where ?other is too as @self knows it, at the place it is held (occasion-place-of); @nothing when
+; there is none.
+(define-func activity-with (?other)
+  (bind @nothing ?shared)
+  (for-each ?act (every {@self ? ? /pres} (where (is-a @o.label [k task])))
+    (bind (act-activity ?act) ?activity)
+    (if (and (is-object ?activity) (is-a ?activity [k occasion])
+             (at-occasion-place ?other (occasion-place-of ?activity)))
+        (then (bind ?activity ?shared) (break))))
+  ?shared)
+
+; (note-talk-within ?talk ?other) - ?talk comes into @self's mind by a hail between him and ?other:
+; when the two take part in one occasion (activity-with), it was started within it. A talk he takes
+; part in already, or holds as started within one, is as he holds it.
+(define-func note-talk-within (?talk ?other)
+  (if (and (substantial ?talk) (not (in-talk @self ?talk)) (unsubstantial (any {?talk occasion ?})))
+      (then
+        (bind (activity-with ?other) ?within)
+        (if (substantial ?within)
+            (then (begin-belief {?talk occasion ?within}))))))
 
 ; AN OBLIGATION OF TALK IS BEGUN AND ENDED BY THE TASK WHOSE ACT DOES IT. A man who turns a hail
 ; down because he is busy - in another talk, or at something keener - owes the man who hailed him a
@@ -1382,15 +1416,6 @@
 
 (define-func may-answer (?speaker)
   (and (not (hailing ?speaker)) (in-shouting-distance ?speaker) (room-with ?speaker)))
-
-; (busy-with ?talk) - the task @self has under way, the top of its chain, that is neither a verbal act
-; nor part of ?talk - attending it or asking in it, the hailer joins him there; @nothing.
-(define-func busy-with (?talk)
-  (bind @nothing ?busy)
-  (for-each ?act (every {@self ? ? /pres} (where (and (is-a @o.label [k task]) (top-act @o))))
-    (if (not (or (in-exclusive-group ?act verbal-act) (eq (act-activity ?act) ?talk)))
-        (then (bind ?act ?busy) (break))))
-  ?busy)
 
 ; (hail-own-line ?SAY) - ?SAY says the line a hail, a take-up or a turn-down of @self's wanted said.
 (define-func hail-own-line (?SAY)

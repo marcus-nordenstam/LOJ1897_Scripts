@@ -115,11 +115,14 @@
   (or (is-clause ?said) (is-list ?said)))
 
 ; The engine's hear hook: what the line says is adopted (adopt-heard-content), and a line said to
-; @self gets what he makes of it on its record (note-reply-state, funcs/talk.mc). A line that waits on what its
-; speaker meant carries no fact yet by design: @nothing.
+; @self gets what he makes of it on its record (note-reply-state, funcs/talk.mc); an opening hailing
+; him brings the talk it is made in into his mind, started within what he and its speaker take part in
+; (note-talk-within). A line that waits on what its speaker meant carries no fact yet by design: @nothing.
 (define-func /hear adopt-heard-msg (?SAY)
   (bind (tolerate (adopt-heard-content ?SAY)) ?adopted)
   (bind @false ?waits)
+  (if (and (eq ?SAY.auxiliary @self) (matches ?SAY.target (formulaic opening-phrase ?..)))
+      (then (note-talk-within (said-in ?SAY) ?SAY.subject)))
   (if (eq ?SAY.auxiliary @self)
       (then (bind (tolerate (note-reply-state ?SAY)) ?waits)))
   (if ?waits

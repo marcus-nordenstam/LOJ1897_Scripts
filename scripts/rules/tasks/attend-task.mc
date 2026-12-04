@@ -43,6 +43,7 @@
   (bind (flip (is-a ?occ [k meal]) (spatial ?venue room [k kitchen]) @nothing) ?op-table)
   (flip (substantial ?op-table) ?op-table ?venue))
 
-; (at-occasion-place ?place) - @self is at ?place: within it, a building or unit, or in it, a room.
-(define-func at-occasion-place (?place)
-  (or (within-place @self ?place) (spatial @self space ?place)))
+; (at-occasion-place ?who ?place) - ?who is at ?place as @self knows: within it, a building or unit, or
+; in it, a room.
+(define-func at-occasion-place (?who ?place)
+  (and (substantial ?place) (or (within-place ?who ?place) (spatial ?who space ?place))))
