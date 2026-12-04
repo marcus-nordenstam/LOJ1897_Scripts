@@ -37,3 +37,7 @@
 ; The seconds two minds in lock-step take to bring the records of a talk in step: what an audit of a
 ; talk waits before it judges one (thinks/audit/).
 (define-const k-talk-settle-grace-s 5)
+
+; How long with no contact before a man's liking or dislike of another eases one band toward neutral
+; (thinks/warmth-fade-think.mc).
+(define-const k-warmth-fade-days 365)

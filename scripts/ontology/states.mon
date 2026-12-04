@@ -156,6 +156,9 @@
 (.state wary (.flags appraisal-input) (.tar [k human] @object))
 (.state dread (.flags appraisal-input) (.tar [k human] @object))
 (.state terror (.flags appraisal-input) (.tar [k human] @object))
+; drift-from: @self's warmth toward a man eased one band with long absence, and they have not dealt
+; with each other since (thinks/warmth-fade-think.mc).
+(.state drift-from (.tar [k human] @object))
 ; favourite: the particular @self holds the warmest within its category (classify-favourite-*).
 (.state favourite (.tar ?) (.flags self-known))
 ; fondness / aversion: a SENSITIVITY - a love or hate of a kind held from the start, born or his

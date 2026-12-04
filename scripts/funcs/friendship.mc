@@ -143,6 +143,20 @@
         (then (bind @true ?talked) (break))))
   ?talked)
 
+; (in-contact-within ?other ?days) - @self has dealt with ?other within ?days: a talk both took part
+; in - every line one says to the other is said in one - or a letter of ?other's he read. Seeing him
+; pass is none.
+(define-func in-contact-within (?other ?days)
+  (or (talked-within ?other ?days) (read-from-within ?other ?days)))
+
+; (read-from-within ?other ?days) - @self read a paper ?other wrote no more than ?days ago.
+(define-func read-from-within (?other ?days)
+  (bind @false ?read)
+  (for-each ?authored (every {? author ?other})
+    (bind (any {@self READ ?authored.subject /succ /ever}) ?reading)
+    (if (and (is-belief ?reading) (<= (elapsed /days ?reading) ?days)) (then (bind @true ?read) (break))))
+  ?read)
+
 ; (averse-to ?other) - @self is angry at ?other or fears him, or dislikes, detests, despises, wishes him
 ; ill or dreads him: he starts nothing social with him, and turns his hail down (answer-hail-driver.mc).
 (define-func averse-to (?other)
