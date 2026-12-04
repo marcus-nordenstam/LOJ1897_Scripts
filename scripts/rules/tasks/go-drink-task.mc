@@ -77,10 +77,7 @@
                                         (stand-spot-in-reach-exists ?glass)
                                         (select (score (drink-appeal (kind (glass-drink ?glass))))
                                                 (policy roulette)))
-        (effects (maintain-proposal {@self get ?glass}))))
-    ; STAY: he keeps to the bar-room while he is at it; nothing below his outing's band walks him out.
-    (try (declare-utility fallback)
-         (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)})))))
+        (effects (maintain-proposal {@self get ?glass}))))))
 
 ; The drink a glass holds, as @self knows it: the fluid it grips, or @nothing.
 (define-func glass-drink (?glass)

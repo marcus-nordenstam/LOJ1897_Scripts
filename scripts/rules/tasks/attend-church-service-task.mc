@@ -12,7 +12,4 @@
   (cease (if {@self WORSHIP /succ /caused_by ?attend-church-service}
              (then (set-outcome ?attend-church-service /succ))))
   (and
-    (try (effects (maintain-proposal {@self WORSHIP})))
-    ; STAY: he keeps to the nave while he is at it; nothing below his outing's band walks him out.
-    (try (declare-utility fallback)
-         (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)})))))
+    (try (effects (maintain-proposal {@self WORSHIP})))))
