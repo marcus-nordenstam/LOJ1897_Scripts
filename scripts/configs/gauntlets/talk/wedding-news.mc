@@ -4,7 +4,7 @@
 ; reflexes/death-news.mc), walks to the house and hails his father with it, the news his hail's very
 ; opening, so the father hears it before he answers the hail. The father, who loved her, grieves and
 ; leaves the wedding for her - his grief outbids his attending it - and goes to her; the brother who
-; loved her grieves too, and neither makes small talk once the news is said. The elder son hated her:
+; loved her grieves too, and neither makes small talk once the news is said. The elder son wished her ill:
 ; told of it, he does not grieve her and does not go to her. The funcs are written once here and
 ; included by wedding-news-jump.mc and wedding-news-real.mc.
 
@@ -16,7 +16,7 @@
 
 (define-const k-wedding-news-estranged-years 27)
 
-; The care the father and the younger son hold for her, love, and the elder son's, hate.
+; The care the father and the younger son hold for her, love, and the elder son's, wish-ill.
 (define-const k-wedding-news-loving-care 10.0)
 
 (define-const k-wedding-news-estranged-care -10.0)
@@ -152,8 +152,8 @@
   ?knows)
 
 ; The laws: a hail of the father opened with the news, and his son said it to him at most once, and
-; made no small talk; the father grieves, left the wedding and went to her; the elder son, who hated
-; her, knows she is dead and neither grieves her nor went to her.
+; made no small talk; the father grieves, left the wedding and went to her; the elder son, who wished her
+; ill, knows she is dead and neither grieves her nor went to her.
 (define-func wedding-news-validate ()
   (cast finder): ?finder
   (cast father): ?father

@@ -55,6 +55,8 @@ verb begrudge /pres = begrudges
 verb begrudge /past = begrudged
 verb hate     /pres = hates
 verb hate     /past = hated
+verb wish     /pres = wishes
+verb wish     /past = wished
 
 verb find  /pres = finds
 verb find  /past = found
@@ -161,6 +163,7 @@ verb disdain  /prog = -
 verb cherish  /prog = -
 verb begrudge /prog = -
 verb hate     /prog = -
+verb wish     /prog = -
 verb hear     /prog = -
 verb see      /prog = -
 verb smell    /prog = -

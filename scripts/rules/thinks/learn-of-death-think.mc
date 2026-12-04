@@ -15,7 +15,7 @@
 ; the standing body-state (condition dead + internment
 ; - the dead-and-unburied pair that drives the convey / bury duty chains) and what @self feels about
 ; them - his emotions (grief is felt for the dead, reflexes/reactions.mc) and his affect, the stance
-; bands (love, hate, like, dread ..), facts about him rather than about the dead man's life. A
+; bands (love, wish-ill, like, dread ..), facts about him rather than about the dead man's life. A
 ; STANDING INVARIANT, not fire-once: hearsay arriving years later flips within a
 ; month (the sim's native resolution). end-beliefs-about is idempotent - an
 ; already-cleaned picture is a no-op walk - so re-firing is cheap. Goal retirement
@@ -36,4 +36,4 @@
   (role ?x {?x condition [k dead]}
 
     (effects
-      (end-beliefs-about ?x [/exclude condition|internment|emotion|like|adore|dislike|detest|admire|revere|disdain|despise|trust|rely|distrust|mistrust|fancy|desire|crave|wary|dread|terror|cherish|love|begrudge|hate]))))
+      (end-beliefs-about ?x [/exclude condition|internment|emotion|like|adore|dislike|detest|admire|revere|disdain|despise|trust|rely|distrust|mistrust|fancy|desire|crave|wary|dread|terror|cherish|love|begrudge|wish-ill]))))

@@ -142,10 +142,10 @@
 (.state trust (.flags appraisal-input) (.tar [k human|org] @object))
 (.state distrust (.flags appraisal-input) (.tar [k human|org] @object))
 (.state mistrust (.flags appraisal-input) (.tar [k human|org] @object))
-; care (does his welfare count as mine): love and hate strong, cherish and begrudge mild
+; care (does his welfare count as mine, or against mine): love and wish-ill strong, cherish and begrudge mild
 (.state cherish (.flags appraisal-input) (.tar [k physical-object] @object))
 (.state begrudge (.flags appraisal-input) (.tar [k physical-object] @object) (.flags self-known))
-(.state hate (.flags appraisal-input) (.tar [k physical-object] @object) (.flags self-known motivation))
+(.state wish-ill (.flags appraisal-input) (.tar [k physical-object] @object) (.flags self-known motivation))
 ; attraction (one-sided pull)
 (.state fancy (.flags appraisal-input) (.tar [k human] @object) (.flags self-known motivation news-worthy) (.facets gossip-worthy) (.tell-rank 14) (.under share-telling risky-telling))
 (.state desire (.flags appraisal-input) (.tar [k human] @object) (.flags motivation))

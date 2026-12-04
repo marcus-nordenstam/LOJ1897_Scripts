@@ -215,7 +215,7 @@
   ?places)
 
 ; (shade-stance ?belief ?reversed) - the stance or bond ?belief holds, shaded: a stance band to the same
-; level of the opposite sign when ?reversed (hate - "Liked him well enough"), else stepped toward
+; level of the opposite sign when ?reversed (wish-ill - "Liked him well enough"), else stepped toward
 ; nothing ("We had our differences"); a bond to the weakest one, an acquaintance ("To nod to"). A clause
 ; of the same subject and target, @nothing when the shading says nothing.
 (define-func shade-stance (?belief ?reversed)

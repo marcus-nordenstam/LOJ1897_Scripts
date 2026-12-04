@@ -27,7 +27,7 @@
   (record trust      distrust mistrust trust  rely   _)
   (record attraction _        _       fancy   desire crave)
   (record dread      _        _       wary    dread  terror)
-  (record care       begrudge hate    cherish love   _))
+  (record care       begrudge wish-ill cherish love   _))
 
 ; A feeling that barely moves while @self holds {@self <relation> target}: an experience on
 ; dim moves it by stiffness of its step (the least of the relations held).

@@ -72,7 +72,7 @@ schema interest_description:
 
 ; The attitudes every slot shares, strongest first: care at its poles, dread, esteem, care, warmth.
 select *:
-  subject:hate      -> spiteful curt neutral
+  subject:wish-ill  -> spiteful curt neutral
   subject:love      -> warm neutral
   subject:wary      -> deferential neutral
   subject:despise   -> scornful blunt curt neutral
@@ -107,7 +107,7 @@ tendency:
   role:storyteller-role      -> anecdotal 2
   intoxication:drunk         -> colloquial 3
   subject:love               -> flowery 2
-  subject:hate               -> terse 2
+  subject:wish-ill           -> terse 2
   asks:listener              -> wondering 0
 
 ; --- How much of a description he volunteers ----------------------------------

@@ -161,7 +161,7 @@
 
 ; What ?who thought of ?whom: the stance he holds toward him, as its band says it.
 (define-func thought-of (?who ?whom)
-  (any {?who /ever like|adore|dislike|detest|admire|revere|disdain|despise|cherish|love|begrudge|hate ?whom}))
+  (any {?who /ever like|adore|dislike|detest|admire|revere|disdain|despise|cherish|love|begrudge|wish-ill ?whom}))
 
 (define-func fancies (?who ?whom)
   (prob {?who /pres fancy ?whom}))

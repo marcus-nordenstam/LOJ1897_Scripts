@@ -1546,6 +1546,8 @@ $form(FORM)
 {$sub_np(NP) /riders $verb(VERB|dislike) dislike $value(NP)} .
 " $sub_np(NP) $verb(VERB|detest) $value(NP) "
 {$sub_np(NP) /riders $verb(VERB|detest) detest $value(NP)} .
+" $sub_np(NP) $verb(VERB|hate) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|hate) detest $value(NP)} .
 " $sub_np(NP) $verb(VERB|revere) $value(NP) "
 {$sub_np(NP) /riders $verb(VERB|revere) revere $value(NP)} .
 " $sub_np(NP) $verb(VERB|disdain) $value(NP) "
@@ -1554,8 +1556,8 @@ $form(FORM)
 {$sub_np(NP) /riders $verb(VERB|cherish) cherish $value(NP)} .
 " $sub_np(NP) $verb(VERB|begrudge) $value(NP) "
 {$sub_np(NP) /riders $verb(VERB|begrudge) begrudge $value(NP)} .
-" $sub_np(NP) $verb(VERB|hate) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|hate) hate $value(NP)} .
+" $sub_np(NP) $verb(VERB|wish) $value(NP) ill "
+{$sub_np(NP) /riders $verb(VERB|wish) wish-ill $value(NP)} .
 " $sub_np(NP) admires $value(NP) "
 {$sub_np(NP) /pres admire $value(NP)} .
 " $sub_np(NP) despises $value(NP) "
