@@ -13,7 +13,8 @@
 ; end @self's stale PRESENT-TENSE beliefs about them (their job, whereabouts,
 ; membership, ...) - the ended beliefs stay as episodic /past history - EXCLUDING
 ; the standing body-state (condition dead + internment
-; - the dead-and-unburied pair that drives the convey / bury duty chains). A
+; - the dead-and-unburied pair that drives the convey / bury duty chains) and what @self feels about
+; them (emotion: grief is felt for the dead, reflexes/bereavement.mc). A
 ; STANDING INVARIANT, not fire-once: hearsay arriving years later flips within a
 ; month (the sim's native resolution). end-beliefs-about is idempotent - an
 ; already-cleaned picture is a no-op walk - so re-firing is cheap. Goal retirement
@@ -34,4 +35,4 @@
   (role ?x {?x condition [k dead]}
 
     (effects
-      (end-beliefs-about ?x [/exclude condition|internment]))))
+      (end-beliefs-about ?x [/exclude condition|internment|emotion]))))

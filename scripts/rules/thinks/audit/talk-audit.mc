@@ -26,9 +26,10 @@
   (when (>= (count (every {@self tell-gossip ? /pres})) 2))
   (effects (expect @false "talk: telling gossip to two at once")))
 
+; Two questions asked in one talk are no thrash: only a find-out in another talk, or in none, counts.
 (audit audit-two-find-outs
   (on-begin {@self find-out ?}:?find-out)
-  (when (>= (count (every {@self find-out ? /pres})) 2))
+  (when (find-out-apart ?find-out))
   (effects (expect @false "talk: finding out two things at once")))
 
 (audit audit-two-inquiries
@@ -78,6 +79,16 @@
 
 ; The most talks a man begins with one other within an hour before it is a thrash.
 (define-const k-talks-with-one-man-an-hour 2)
+
+; (find-out-apart ?begun) - another find-out of @self's runs beside the find-out ?begun in no talk they
+; share.
+(define-func find-out-apart (?begun)
+  (bind (act-activity ?begun) ?talk)
+  (bind @false ?apart)
+  (for-each ?find-out (every {@self find-out ? /pres})
+    (if (and (neq ?find-out ?begun) (or (unsubstantial ?talk) (neq (act-activity ?find-out) ?talk)))
+        (then (bind @true ?apart) (break))))
+  ?apart)
 
 ; (taking-up ?hailer) - @self has begun taking up ?hailer's talk.
 (define-func taking-up (?hailer)

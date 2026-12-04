@@ -213,6 +213,29 @@
 (define-func saying-opening (?partner)
   (substantial (any {@self SAY (formulaic opening-phrase ?..) ?partner})))
 
+; (hail-opening ?partner) - the line @self opens his hail of ?partner with: urgent news he means to tell
+; him (urgent-line) is said AS the opening, so ?partner hears it the moment he is hailed, before he takes
+; the hail up or turns it down; else a greeting. What the line is decides it, never what it is worth.
+(define-func hail-opening (?partner)
+  (bind (formulaic opening-phrase greeting) ?opening)
+  (for-each ?intent (every {@self intent {@self SAY ? ?partner}})
+    (bind ?intent.target ?act)
+    (bind ?act.target ?line)
+    (if (and (not (hail-own-intent ?intent)) (urgent-line ?line))
+        (then
+          (bind (formulaic opening-phrase urgent_news ?line) ?opening)
+          (break))))
+  ?opening)
+
+; (urgent-line ?msg) - the line ?msg tells a fact whose value is urgent (the urgent facet, ontology
+; concepts.mon): news that those close to whom it befell must hear now - a death.
+(define-func urgent-line (?msg)
+  (bind @false ?urgent)
+  (for-each ?fact (said-clauses ?msg)
+    (if (and (is-kind ?fact.target) (has-facet ?fact.target urgent))
+        (then (bind @true ?urgent) (break))))
+  ?urgent)
+
 ; (clear-hail ?hailed) - @self's hail of ?hailed is over: its record goes.
 (define-func clear-hail (?hailed)
   (bind (hail-talk @self ?hailed) ?talk)
@@ -386,13 +409,15 @@
             (then (begin-belief {?talk occasion ?within}))))))
 
 ; A BUSY LINE tells whom it is said to that its speaker is busy: a hail turned down, or a talk
-; broken off, for something he has under way - the busy refusal naming it, the curt refusal naming
-; nothing (drivers/answer-hail-driver.mc), and attending's excuse as he goes (tasks/take-talk-spot-task.mc).
-; Turned down or left, the two men are left the same. The man it was said to holds the speaker BUSY
-; ({?speaker busy ?line}, note-busy, funcs/speech.mc) and hails him only once he sees him free of it,
-; idle or dwelling away from where he said it (holds-busy). The speaker, when the line named his business, OWES him a hail of his own
-; once it is done (owe-hail-back, reflexes/obligation-hail.mc, drivers/hail-obligation-driver.mc); the
-; curt refusal is a rebuff and owes nothing. A line he says to him in a talk they share, by either
+; broken off, for a top-task of his that outbid it - the busy refusal naming it, the curt refusal naming
+; nothing (drivers/answer-hail-driver.mc), and the excuse he goes with, attending's closing
+; (tasks/take-talk-spot-task.mc) or the goodbye before he hails another (out-of-talk,
+; funcs/preconditions.mc). Turned down or left, the two men are left the same. The man it was said to
+; holds the speaker BUSY ({?speaker busy ?line}, note-busy, funcs/speech.mc) until he sees him idle or
+; dwelling away from where he said it (holds-busy), and hails him only then. The speaker, when the line
+; named his business, OWES him a hail of his own once the act he named no longer runs (owe-hail-back,
+; reflexes/obligation-hail.mc, drivers/hail-obligation-driver.mc); the curt refusal is a rebuff and owes
+; nothing. A line he says to him in a talk they share, by either
 ; man's hail, discharges what he owes. A reply he owes is no obligation of this kind: it lives on the
 ; line's record in the talk it was said in, and goes with that talk (bbk-line, boards/talk.mc).
 
@@ -412,14 +437,19 @@
   (flip (is-clause ?business) ?business @nothing))
 
 ; (business-runs ?business) - the business of @self's own that the act clause ?business names is not done:
-; an act of its label and parties runs, or, named before it began, one of its label is still to do.
+; the very act it names runs - of its label and parties, begun when it says - or, named before it began,
+; one of its label and parties runs or is still to do; a hail he named runs on as the talk it opened,
+; while he talks with the man he hailed.
 (define-func business-runs (?business)
   (bind ?business.label ?label)
-  (if (substantial (start-time ?business))
-      (then (not (empty (every {@self ?label ? ? /pres}
-                               (where (and (same-party @o.target ?business.target)
-                                           (same-party @o.auxiliary ?business.auxiliary)))))))
-      (else (or (substantial (any {@self ?label ? ? /pres})) (proposed {@self ?label ? ?})))))
+  (bind ?business.target ?target)
+  (bind (substantial (start-time ?business)) ?begun)
+  (or (and (eq ?label hail) (in-same-talk @self ?target))
+      (not (empty (every {@self ?label ? ? /pres}
+                         (where (and (same-party @o.target ?target)
+                                     (same-party @o.auxiliary ?business.auxiliary)
+                                     (or (not ?begun) (eq (start-time @o) (start-time ?business))))))))
+      (and (not ?begun) (proposed {@self ?label ?target ?}))))
 
 ; (same-party ?a ?b) - ?a and ?b fill an act's place alike: one object, or one kind or none, never an
 ; object and a kind.
@@ -453,15 +483,58 @@
            (empty (every {?man ? ? /during ?since ?now} (where (is-act @o)))))))
 
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
-; a man or a talk: he owes each man it was said to a hail of his own, for the business it names - but
-; one he is averse to, whom it rebuffed.
+; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned
+; down, and to each man of the talk he leaves whom he leaves alone in it with more to say, or whose line
+; to him still waits on its reply (left-owed) - but one he is averse to, whom it rebuffed, and one whose
+; hail said what he wanted with its opening (errand-told). A talk its man had nothing more to say in is
+; over, and leaving it owes him nothing.
 (define-func owe-hail-back (?SAY ?audience)
   (bind (flip (is-a ?audience [k talk]) (talk-participants ?audience) [?audience]) ?owed)
   (for-each ?man ?owed
-    (if (and (neq ?man @self) (not (averse-to ?man)))
+    (if (and (neq ?man @self) (not (averse-to ?man)) (left-owed ?audience ?man)
+             (not (errand-told ?SAY ?man)))
         (then
           (end-belief {@self obligation {@self hail ?man} ?man})
           (begin-belief {@self obligation {@self hail ?man} ?man /caused_by ?SAY})))))
+
+; (left-owed ?audience ?man) - ?man, told by @self's busy line to ?audience that he is busy, is owed a
+; hail back: ?audience is ?man himself, or a talk @self leaves him alone in while he has more to say in
+; it, or one in which a line ?man said to him still waits on its reply.
+(define-func left-owed (?audience ?man)
+  (or (not (is-a ?audience [k talk]))
+      (and (left-alone-in ?audience ?man) (substantial (bb-public-any ?audience bbk-has-more ?man)))
+      (reply-owed-in ?audience ?man)))
+
+; (left-alone-in ?talk ?man) - nobody but ?man is on ?talk's board besides @self.
+(define-func left-alone-in (?talk ?man)
+  (bind @true ?alone)
+  (for-each ?participant (talk-participants ?talk)
+    (if (and (neq ?participant @self) (neq ?participant ?man))
+        (then (bind @false ?alone) (break))))
+  ?alone)
+
+; (reply-owed-in ?talk ?man) - the record of a line ?man said to @self in ?talk says he owes it a reply.
+(define-func reply-owed-in (?talk ?man)
+  (bind @false ?owed)
+  (for-each ?line (bb-public-read-keys ?talk bbk-line (/reply owed))
+    (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self))
+        (then (bind @true ?owed) (break))))
+  ?owed)
+
+; (errand-told ?SAY ?man) - the talk the busy line ?SAY was said in was opened by ?man's hail of @self
+; telling him something - news said as the opening - so what ?man wanted of him is said, and no hail
+; back is owed for it.
+(define-func errand-told (?SAY ?man)
+  (bind (said-in ?SAY) ?talk)
+  (bind @false ?told)
+  (if (substantial ?talk)
+      (then
+        (for-each ?line (bb-public-read-keys ?talk bbk-line)
+          (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self)
+                   (matches ?line.target (formulaic opening-phrase ?..))
+                   (not (empty (said-clauses ?line.target))))
+              (then (bind @true ?told) (break))))))
+  ?told)
 
 ; (new-talk) - a new talk, a shared object, for @self to join. Taking up a hail
 ; makes one when neither man is in a talk.
@@ -733,14 +806,22 @@
         (then (set-lies-said ?SAY ?person)))))
 
 ; (set-told ?SAY ?audience) - the line ?SAY @self said to ?audience told everyone it reached every
-; fact it says (said-clauses), a bare answer the fact it fills into the question it answers. A question
-; and an "I don't know" say none.
+; fact it says (said-clauses), a bare answer the fact it fills into the question it answers, a formulaic
+; what the message it frames says. A question and an "I don't know" say none.
 (define-func set-told (?SAY ?audience)
   (bind ?SAY.target ?msg)
-  (if (and (matches ?msg (msg ?..)) (not (matches ?msg (msg @unknown))))
+  (if (or (matches ?msg (formulaic ?..)) (and (matches ?msg (msg ?..)) (not (matches ?msg (msg @unknown)))))
       (then
         (for-each ?fact (said-clauses ?msg)
           (set-fact-heard-by (clausify ?fact) ?audience ?SAY)))))
+
+; (told-all ?msg ?listener) - @self takes ?listener to know every fact the line ?msg says.
+(define-func told-all (?msg ?listener)
+  (bind @true ?told)
+  (for-each ?fact (said-clauses ?msg)
+    (if (not (knows ?listener (clausify ?fact)))
+        (then (bind @false ?told) (break))))
+  ?told)
 
 ; (what-teller ?belief) - the man whose line first told @self ?belief, or @nothing when no line did.
 (define-func what-teller (?belief)
@@ -1432,8 +1513,6 @@
 ; How much less utility pursuing a man has for each other participant of a talk he is in, so a crowd spreads
 ; over the free rather than piling into one circle.
 (define-const k-partner-busy-weight 0.5)
-
-; How long a man keeps from hailing one who turned his hail down.
 
 ; How close the player stands to a man, box to box, before he can hail him.
 (define-const k-hail-reach 2.0)

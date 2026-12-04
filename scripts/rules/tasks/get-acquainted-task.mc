@@ -4,9 +4,9 @@
 ; the first question unless they are talking already (drivers/say-driver.mc). Unpresented, both
 ; are asked in one line. He tells nothing of himself: what ?other learns of him, ?other asks in his own
 ; get-acquainted. Done when he knows both; a man who turns the hail down ends it /fail. Proposed by
-; get-acquainted-driver (drivers/get-acquainted-driver.mc). Like the hail it leads to, it is part of
-; the activity the two take part in, else of the talk they talk in (hail-within, tasks/hail-task.mc):
-; the barman getting acquainted with a customer is part of his shift.
+; get-acquainted-driver (drivers/get-acquainted-driver.mc). It is part of what its hail would be part of
+; (hail-within, tasks/hail-task.mc): a guest getting to know a fellow guest does it within the wedding,
+; the barman getting to know a customer within his shift.
 ; ----------------------------------------------------------------------------
 
 (task {@self get-acquainted ?other}:?get-acquainted
