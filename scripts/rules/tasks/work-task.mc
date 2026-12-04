@@ -4,11 +4,10 @@
 ; funcs/preconditions.mc) takes him to the workplace and holds him within its premises while it runs;
 ; its tries fan the shift into the held duties' tasks.
 ;
-; IT IS PART OF HIS SHIFT, the activity of the org's working hours there (a [k shift], made the
-; first time he works them, and found again by work-shift, funcs/shifts.mc). Whoever stands in his
-; space at a workplace open to the public - a customer at the bar or the counter - takes part in it
-; by being there (present-at, funcs/talk.mc): a talk begun by a hail between the two is started
-; within it, and never competes with his work.
+; IT IS PART OF HIS SHIFT: the worker's role offers it (tables/activity-roles.mc), and he holds that
+; role while his hours there are on (thinks/shift-worker-think.mc). Whoever is on the shift's premises
+; takes part in it too - a customer at the bar or the counter, a co-worker - so a talk begun by a hail
+; between them is started within it, and never competes with his work (funcs/activities.mc).
 ;
 ; THE CONDITION THE TASK RUNS UNDER is its own and not any proposer's: while the shift is on
 ; or about to be. The job, its org and the shift window sit on the SPINE, where every rung
@@ -25,7 +24,6 @@
 (task {@self work ?wp}:?work
   (belief-timeout 10 h)
   (construed-act toil-act)
-  (activity (work-shift ?wp))
   (tar [k structure|org|space] @object)
   (running-requirements (at-place ?wp))
   (role ?job {@self job ?job}
@@ -36,8 +34,6 @@
       (cease (if (not (on-shift ?hours))
                  (then (set-outcome ?work /succ))))
       (and
-        (try
-          (effects (o [k shift] {@o org ?org} {@o held-on ?hours})))
         (try
           (lock)
           (rng-stream employment)

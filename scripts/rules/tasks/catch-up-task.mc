@@ -5,9 +5,12 @@
 ; hails him for the first line unless they are talking already (drivers/say-driver.mc). Done when he has told it all and has the friend's reply; a friend who
 ; turns the hail down ends it /fail. The friend's answers and his own news are the general
 ; response's (drivers/respond-driver.mc). Proposed by catch-up-driver (drivers/catch-up-driver.mc).
+; Like the hail it leads to, it is part of the activity the two take part in, else of the talk they
+; talk in (hail-within, tasks/hail-task.mc).
 ; ----------------------------------------------------------------------------
 
 (task {@self catch-up ?friend}:?catch-up
+  (activity (hail-within ?friend))
   (belief-timeout 30 min)
   (construed-act social-act)
   (tar @excl [k human] @object)
