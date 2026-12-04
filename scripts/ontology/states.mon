@@ -33,6 +33,13 @@
 (.state avoid (.tar ?))
 
 
+; busy: what a man holds of another who told him he was busy - turned his hail down, or broke off
+; their talk, for something he had under way: {?other busy ?line}, the line that told him. Heard, it
+; stands until the other says him another line; while it stands he hails the other only once he sees
+; him free of it (note-busy, funcs/speech.mc; holds-busy, funcs/talk.mc).
+(.state busy (.tar ?))
+
+
 ; meet: an arranged meeting between two people; the aux carries the
 ; venue. A tryst-note's writing quotes it ({author meet recipient
 ; <hotel>}) - the paper that names the place.

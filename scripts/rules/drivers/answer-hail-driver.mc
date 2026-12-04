@@ -13,9 +13,10 @@
 ; the hail made in his own talk - is part of it and competes with nothing of it (the talk it opens is
 ; started within it, note-talk-within, funcs/talk.mc); one from outside competes with his running
 ; top-task and with everything started within that one's activity. Outbid, he turns it down at once,
-; naming what outbid it (drivers/busy-decline-driver.mc). Taking up is tasks/take-up-task.mc,
-; turning down tasks/turn-down-task.mc, and once begun either finishes. A man in a talk answers as a
-; line of it: the hail was made in his talk, and taking it up brings the hailer in.
+; naming what outbid it (drivers/busy-decline-driver.mc), and owes the hailer a hail of his own
+; (owe-hail-back, funcs/talk.mc). Taking up is tasks/take-up-task.mc, turning down
+; tasks/turn-down-task.mc, and once begun either finishes. A man in a talk answers as a line of it:
+; the hail was made in his talk, and taking it up brings the hailer in.
 ; The hail is the record of him on the board of the talk he was hailed in (bbk-hail, boards/talk.mc):
 ; he answers while it says hailed. A man he is hailing himself he does not answer: two men who hail
 ; each other have each taken the other up (tasks/hail-task.mc).

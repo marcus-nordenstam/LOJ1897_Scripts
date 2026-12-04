@@ -397,32 +397,83 @@
         (if (substantial ?within)
             (then (begin-belief {?talk occasion ?within}))))))
 
-; AN OBLIGATION OF TALK IS BEGUN AND ENDED BY THE TASK WHOSE ACT DOES IT. A man who turns a hail
-; down because he is busy - in another talk, or at something keener - owes the man who hailed him a
-; hail of his own once he is free (drivers/hail-obligation-driver.mc); turned down weary of
-; company, or rebuffed, he owes him nothing; a line he says to him in a talk they share, by either
-; man's hail, discharges it (reflexes/obligation-hail.mc).
-; A reply he owes is no obligation of this kind: it lives on the line's record in the talk it was
-; said in, and goes with that talk (bbk-line, boards/talk.mc).
+; A BUSY LINE tells whom it is said to that its speaker is busy: a hail turned down, or a talk
+; broken off, for something he has under way - the busy refusal naming it, the curt refusal naming
+; nothing (drivers/answer-hail-driver.mc), and attending's excuse as he goes (tasks/take-talk-spot-task.mc).
+; Turned down or left, the two men are left the same. The man it was said to holds the speaker BUSY
+; ({?speaker busy ?line}, note-busy, funcs/speech.mc) and hails him only once he sees him free of it,
+; idle or dwelling away from where he said it (holds-busy). The speaker, when the line named his business, OWES him a hail of his own
+; once it is done (owe-hail-back, reflexes/obligation-hail.mc, drivers/hail-obligation-driver.mc); the
+; curt refusal is a rebuff and owes nothing. A line he says to him in a talk they share, by either
+; man's hail, discharges what he owes. A reply he owes is no obligation of this kind: it lives on the
+; line's record in the talk it was said in, and goes with that talk (bbk-line, boards/talk.mc).
 
-; (busy-refusal ?reason) - a refusal's reason says @self was busy: the act that outbid the hail, the
-; pursuit he was off on (under-way ..), or the talk he was in - never weariness of company.
-(define-func busy-refusal (?reason)
-  (cond (case (is-relation ?reason) @true)
-        (else (not (matches ?reason weary)))))
+; (busy-reason ?msg) - what the line ?msg gives as its speaker's business: the act a refusal or an
+; excuse names, or busy, or in_talk, for a refusal naming none; @nothing for any other line - weary
+; of company, a bye, a question refused.
+(define-func busy-reason (?msg)
+  (cond (case (matches ?msg (formulaic refusal ?..))
+              (bind (nth k-formulaic-key-field ?msg) ?reason)
+              (flip (or (is-clause ?reason) (matches ?reason busy) (matches ?reason in_talk)) ?reason @nothing))
+        (case (matches ?msg (formulaic leave-taking excuse ?..)) (nth k-formulaic-payload-field ?msg))
+        (else @nothing)))
 
-; (refusal-reason ?turn-down) - the act @self named as what he was out on when he turned a hail down
-; by ?turn-down ((formulaic refusal (under-way ?act))), or @nothing when his refusal named none.
-(define-func refusal-reason (?turn-down)
-  (bind @nothing ?reason)
-  (if (matches ?turn-down.auxiliary (formulaic refusal (under-way ?..)))
-      (then (bind (nth 1 (nth k-formulaic-key-field ?turn-down.auxiliary)) ?reason)))
-  ?reason)
+; (named-business ?msg) - the act the busy line ?msg names, or @nothing.
+(define-func named-business (?msg)
+  (bind (busy-reason ?msg) ?business)
+  (flip (is-clause ?business) ?business @nothing))
 
-; (refusal-reason-runs ?turn-down) - the act @self gave as his reason for ?turn-down still runs.
-(define-func refusal-reason-runs (?turn-down)
-  (bind (refusal-reason ?turn-down) ?reason)
-  (and (is-belief ?reason) (eq (end-time ?reason) @ongoing)))
+; (business-runs ?business) - the business of @self's own that the act clause ?business names is not done:
+; an act of its label and parties runs, or, named before it began, one of its label is still to do.
+(define-func business-runs (?business)
+  (bind ?business.label ?label)
+  (if (substantial (start-time ?business))
+      (then (not (empty (every {@self ?label ? ? /pres}
+                               (where (and (same-party @o.target ?business.target)
+                                           (same-party @o.auxiliary ?business.auxiliary)))))))
+      (else (or (substantial (any {@self ?label ? ? /pres})) (proposed {@self ?label ? ?})))))
+
+; (same-party ?a ?b) - ?a and ?b fill an act's place alike: one object, or one kind or none, never an
+; object and a kind.
+(define-func same-party (?a ?b)
+  (if (eq (is-object ?a) (is-object ?b))
+      (then (eq ?a ?b))
+      (else @false)))
+
+; (owed-for-what-runs ?owed) - the hail @self owes by ?owed answers a busy line whose business still runs.
+(define-func owed-for-what-runs (?owed)
+  (bind (caused-by ?owed {@self SAY ? ? /ever}) ?line)
+  (and (is-belief ?line) (business-runs (named-business ?line.target))))
+
+; (holds-busy ?man) - @self holds ?man busy ({?man busy ?line}) and does not see him free (seen-free).
+; Seeing the act ?man named come to an end frees nobody: he may be on to the next.
+(define-func holds-busy (?man)
+  (bind (any {?man busy ?}) ?busy)
+  (and (is-belief ?busy) (not (seen-free ?man ?busy))))
+
+; (seen-free ?man ?busy) - @self sees ?man free of what he said kept him busy by ?busy: away from where
+; he said it, dwelling since, or at nothing at all - no act of his under way or ended within
+; k-seen-idle-seconds. A man idle where he was busy, or at a dwell he was at when he said it, is still
+; about it: the barman standing behind his bar.
+(define-func seen-free (?man ?busy)
+  (bind (any {?man DWELL ? ? /pres}) ?dwell)
+  (bind (time seconds) ?now)
+  (bind (- ?now (seconds k-seen-idle-seconds s)) ?since)
+  (and (visible ?man)
+       (neq (spatial ?man space) (place-of ?busy.target))
+       (or (and (is-belief ?dwell) (< (elapsed /seconds ?dwell) (elapsed /seconds ?busy)))
+           (empty (every {?man ? ? /during ?since ?now} (where (is-act @o)))))))
+
+; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
+; a man or a talk: he owes each man it was said to a hail of his own, for the business it names - but
+; one he is averse to, whom it rebuffed.
+(define-func owe-hail-back (?SAY ?audience)
+  (bind (flip (is-a ?audience [k talk]) (talk-participants ?audience) [?audience]) ?owed)
+  (for-each ?man ?owed
+    (if (and (neq ?man @self) (not (averse-to ?man)))
+        (then
+          (end-belief {@self obligation {@self hail ?man} ?man})
+          (begin-belief {@self obligation {@self hail ?man} ?man /caused_by ?SAY})))))
 
 ; (new-talk) - a new talk, a shared object, for @self to join. Taking up a hail
 ; makes one when neither man is in a talk.
@@ -505,13 +556,20 @@
   (or (unsubstantial ?ago) (<= (elapsed /seconds /float ?intent) ?ago)))
 
 ; (open-to-hail ?partner) - @self could hail ?partner once no other hail stands on either man: the hail
-; could be answered, he is in no talk or in one not crowded, and neither is a small child.
+; could be answered, he is in no talk or in one not crowded, neither is a small child, and @self does
+; not hold him busy (holds-busy) - unless his hail obliges him, which no business declines.
 (define-func open-to-hail (?partner)
   (bind (what-talk ?partner) ?theirs)
   (and (hail-answerable ?partner)
        (or (unsubstantial ?theirs) (not (talk-crowded ?theirs)))
        (not (small-child @self))
-       (not (small-child ?partner))))
+       (not (small-child ?partner))
+       (or (hail-obliges ?partner) (not (holds-busy ?partner)))))
+
+; (hail-obliges ?partner) - a hail of @self's obliges ?partner to take it up (obligation-hail, as
+; ?partner holds it): @self is an officer of the law, or one ?partner answers to.
+(define-func hail-obliges (?partner)
+  (or (matches @self <a-lawman>) (matches @self <what-authority-over ?partner>)))
 
 ; (free-to-hail ?partner) - @self could hail ?partner now: he is open to hailing him and says no line of
 ; his own. The gate, inside a (poll ..), of every rule that proposes the hail. Whether another hail holds

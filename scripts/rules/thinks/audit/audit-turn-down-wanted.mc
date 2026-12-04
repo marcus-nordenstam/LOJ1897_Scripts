@@ -1,8 +1,8 @@
 ; talk-invariant F8 - a man's answers to another agree with what he does about him, whatever anything is
 ; worth: (a) he does not turn down a man while an act of his pursuing a line to that man runs - it won
 ; its selection, so his wish to speak to him outranks whatever he gives as his reason; (b) he does not
-; hail a man he turned down while the act he gave as his reason still runs (refusal-reason-runs,
-; funcs/talk.mc). Each judged as the act it is about begins.
+; hail a man he owes a hail, having turned him down or left him, while the business he named still
+; runs (owed-for-what-runs, funcs/talk.mc). Each judged as the act it is about begins.
 
 (define-func pursuing-line-to (?partner)
   (or (substantial (any {@self hail|go-to ?partner}))
@@ -17,8 +17,8 @@
 
 (audit audit-rehail-turned-down
   (on-begin {@self hail ?partner}:?hail)
-  (bind (any {@self turn-down ?partner ? /past /most_recent}) ?turn-down)
-  (when (and (is-belief ?turn-down) (refusal-reason-runs ?turn-down)))
+  (bind (any {@self obligation {@self hail ?partner} ?partner}) ?owed)
+  (when (and (is-belief ?owed) (owed-for-what-runs ?owed)))
   (effects
-    (debug-print "talk-invariant F8b REHAIL-TURNED-DOWN: @self hails ?partner while what he turned him down for still runs")
+    (debug-print "talk-invariant F8b REHAIL-TURNED-DOWN: @self hails ?partner while what he turned him down or left him for still runs")
     (expect @false "talk-invariant F8b REHAIL-TURNED-DOWN: a man hailed one he turned down for what still holds him")))
