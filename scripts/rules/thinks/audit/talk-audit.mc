@@ -62,7 +62,7 @@
 ; done, and the hail waits its whole give-up budget for him.
 (audit audit-unanswered-hail
   (lint-waive say-search)
-  (on-end {@self hail ?partner /ever}:?hail)
+  (on-end {@self hail ?partner}:?hail)
   (when (and (not (succeeded ?hail))
              (empty (every {?partner SAY ? @self /ever} (where (>= (start-time @o) (start-time ?hail)))))
              (in-shouting-distance ?partner)
