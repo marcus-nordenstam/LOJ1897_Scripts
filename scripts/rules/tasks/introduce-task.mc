@@ -1,6 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; introduce ?a ?b - @self makes ?a known to ?b: she finds ?b when she does not know where he is,
-; goes to him, brings ?a to her there (CONVEY), and says one introduction to ?b, ?a beside her -
+; goes to him until she sees him beside her (a wall between them is not beside), brings ?a to her
+; there (CONVEY), and says one introduction to ?b, ?a beside her -
 ; "Ann, this is your sister Mary, and Mary, this is your brother .." - the bonds told inside it, each
 ; pointed out as it is heard ((this ..)), so each holds the one he sees. A child and its parent, or
 ; brothers and sisters, the bond each stands in to the other named as @self knows them
@@ -21,7 +22,7 @@
       (when (not (placed ?b)))
       (effects (maintain-proposal {@self find-person ?b @nothing})))
     (try
-      (when (not (spatial ?b co-located @self)))
+      (when (or (not (spatial ?b co-located @self)) (not (visible ?b))))
       (effects (maintain-proposal {@self go-to ?b [k talk-distance]})))
     (try
       (when (not (spatial ?a co-located @self)))

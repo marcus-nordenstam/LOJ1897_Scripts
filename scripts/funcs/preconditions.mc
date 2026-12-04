@@ -3,7 +3,9 @@
 ; its (running-requirements ..) - what must hold to start and go on holding while it runs - each
 ; declared once with the act that achieves it. A task proposed while one does not hold is proposed
 ; as that achieve instead, and itself once the achieve has succeeded; a running requirement that
-; stops holding withdraws the running task for its achieve the same way.
+; stops holding withdraws the running task for its achieve the same way. An act of the task's own
+; never breaks one: the clerk's walk to the church board is his work's, and his work's place is
+; judged again once nothing of its own runs, when he walks back to it.
 ; ----------------------------------------------------------------------------
 
 ; He knows where ?x is: a box for it, seen or remembered, or the space it is in. A spot or a kind is
