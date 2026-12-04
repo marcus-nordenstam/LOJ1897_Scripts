@@ -164,14 +164,15 @@
         (then (bind ?talk ?found) (break))))
   ?found)
 
-; (talk-with ?partner) - the talk @self and ?partner talk in: ?partner's when he is in one, else the
-; one a hail between the two stands in, either's of the other, else @nothing; a talk is itself, and
-; nobody (a line said to all in earshot) is in none. It is the activity of every line said
-; (actions/SAY.mc), and so of every act whose lines are said to one of its own args.
+; (talk-with ?partner) - the talk @self and ?partner talk in: the one both are in, else the one a hail
+; between the two stands in, either's of the other, else @nothing - a talk ?partner holds without @self
+; is none of his; a talk is itself, and nobody (a line said to all in earshot) is in none. It is the
+; activity of every line said (actions/SAY.mc), and so of every act whose lines are said to one of its
+; own args.
 (define-func talk-with (?partner)
   (cond (case (unsubstantial ?partner) @nothing)
         (case (is-a ?partner [k talk]) ?partner)
-        (case (substantial (what-talk ?partner)) (what-talk ?partner))
+        (case (in-same-talk @self ?partner) (what-talk @self))
         (case (substantial (hail-talk @self ?partner)) (hail-talk @self ?partner))
         (else (hail-talk ?partner @self))))
 
