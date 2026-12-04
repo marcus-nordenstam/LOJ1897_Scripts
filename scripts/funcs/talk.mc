@@ -21,8 +21,9 @@
 ;
 ; A TALK STARTED WITHIN AN ACTIVITY is part of it: two men who both take part in an occasion - a
 ; wedding, a supper - or in a shift - the barman, his customer at the bar, his co-worker (funcs/activities.mc) -
-; when the one hails the other start their talk within it, and it never competes with that activity,
-; nor with anything else started within it. Each man records it ONCE, as the talk comes into his mind - the hailer as his
+; when the one hails the other start their talk within it, and it never competes with that activity;
+; two talks started within one wedding are siblings, and compete as any two of his top-tasks do. Each
+; man records it ONCE, as the talk comes into his mind - the hailer as his
 ; hail is made, the man hailed as he hears it - by what he himself takes part in and where he sees the
 ; other (note-talk-within), and never changes it: a talk begun outside that walks into the wedding
 ; stays outside, and a man joining a talk started within it leaves it there. Task selection reads it through started-within.
@@ -393,7 +394,8 @@
 
 ; (started-within ?activity) - the activity ?activity was started within, as @self holds it: the
 ; occasion or shift a talk was begun in (note-talk-within), or @nothing. Task selection follows it up to the
-; activity started within none: two top-tasks whose activities share that root never compete.
+; activity started within none, the activity's lineage: two top-tasks never compete when one's activity
+; is the other's or in its lineage; two siblings within one parent do.
 (define-func /activity-parent started-within (?activity)
   (bind (any {?activity occasion ?}) ?within)
   (flip (is-belief ?within) ?within.target @nothing))
