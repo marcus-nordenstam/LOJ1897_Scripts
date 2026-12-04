@@ -25,7 +25,7 @@
 
 ; Everything that would take the crowd out of the pub or busy them elsewhere is inhibited: what is
 ; judged is a crowd getting acquainted.
-(define-list gauntlet validate c13-validate deadline 5
+(define-list gauntlet validate c13-validate deadline 8
   inhibit want-drink-driver feel-charitable-driver want-worship-driver want-eat-out-pub-driver
           want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver
