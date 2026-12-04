@@ -2,13 +2,13 @@
 ; take-up ?partner - @self takes up the hail ?partner made to him: the two of them are in the talk
 ; the hail was made in, @self's own when he was in one (funcs/talk.mc), and his answer is on its
 ; record of him (add-hailed-participant).
-; Entering a talk is its own category, enter-talk, within the talk the two talk in (talk-with):
-; a talk of his hosts it only when it is that one, so taking up a hail into another talk competes
-; with his part in his own. It is PREPARATION for his part in the talk, proposed by
-; answer-hail-driver (drivers/answer-hail-driver.mc) beside the refusals, one verbal act with them
-; and the hail (exclusive-group verbal-act), so a man with something keener going turns the hail
-; down instead (tasks/turn-down-task.mc). It runs on his mouth alone, the response's: a man on an
-; errand answers as he goes, and is in the talk while he sees the others in it (thinks/talk-over-think.mc).
+; Taking up a hail made in his own talk is part of that talk and competes with nothing of it; one
+; from outside competes with what he is doing at what it is worth to him. It is PREPARATION for his
+; part in the talk, proposed by answer-hail-driver (drivers/answer-hail-driver.mc) beside the
+; refusals, one verbal act with them and the hail (exclusive-group verbal-act), so a man with
+; something keener going turns the hail down instead (tasks/turn-down-task.mc). It runs on his mouth
+; alone, the response's, and he is in the talk while he sees the others in it
+; (thinks/talk-over-think.mc).
 ; A hail is always answered, one way or the other.
 ; HOW IT OPENS (opening-transition), in transition from its start: begun, it is finished whatever
 ; his proposer does. He gives the response the opening asks for, then takes ?partner in, and the

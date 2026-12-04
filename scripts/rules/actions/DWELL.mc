@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; dwell (action) - THE shared stay-put primitive: be at ?place UNTIL the
-; hour ?until, for whatever reason the proposing think holds (an occasion
-; window, idling at home, manning a post between duties, waiting on a meal).
+; hour ?until, for whatever reason the proposing rule holds (a church service,
+; a drink at the bar, a rest, heeding a speaker).
 ; The aux is an ABSOLUTE boundary hour, never a duration: an interrupted
 ; dwell's surviving proposal re-aims at the SAME boundary on resumption (the
 ; action recomputes the minutes at each promotion - the stay's physics). The
@@ -10,9 +10,9 @@
 ; ----------------------------------------------------------------------------
 
 
-; STAYING PUT IS NOT IDLING. A dwell is proposed for a reason - manning a post between
-; duties, waiting out an occasion - so it stays in its proposer's band and competes there
-; like any other act; a post-stay sits at the band's floor (fallback), below every duty.
+; STAYING PUT IS NOT IDLING. A dwell is proposed for a reason - waiting out a service, a
+; drink, a speaker's line - so it is part of what its proposer does and rides its utility like
+; any other act. Staying at a post is the post's task's own running requirement, never a dwell.
 (action {@self DWELL ?place ?until}:?DWELL
   (belief-timeout 1 h)
   (motor legs-motor)

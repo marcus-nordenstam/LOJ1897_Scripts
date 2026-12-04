@@ -6,9 +6,9 @@
 ; the host plays that pose on every motor that carries nothing - and it is found by the
 ; (flags idle-action) decoration, never by spelling IDLE in C++.
 ;
-; DWELL is the opposite case and must not carry (flags idle-action) - staying at your post
-; between duties is PURPOSEFUL, and it inherits the duty's utility, which is why a man
-; does not wander off to play billiards halfway through his shift.
+; DWELL is the opposite case and must not carry (flags idle-action) - a stay is PURPOSEFUL,
+; part of the task that proposes it. Staying at a post is the work task's own running
+; requirement, which is why a man does not wander off to play billiards halfway through his shift.
 ; ----------------------------------------------------------------------------
 
 (action {@self IDLE ?motor}
