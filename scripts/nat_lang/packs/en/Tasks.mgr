@@ -91,6 +91,7 @@
 "answering someone"                     respond                     .
 "resting"                               rest                        .
 "retiring"                              retire                      .
+"leaving"                               say-goodbye                 .
 "seeing to a private matter"            seduce                      .
 "seeing about a loan"                   seek-loan                   .
 "posting a letter"                      send-mail                   .
@@ -214,6 +215,7 @@
 "answered someone"                respond .
 "rested"                          rest .
 "retired"                         retire .
+"left"                            say-goodbye .
 "saw to a private matter"         seduce .
 "saw about a loan"                seek-loan .
 "posted a letter"                 send-mail .
@@ -324,6 +326,7 @@
 "answer someone"                        respond                     .
 "rest"                                  rest                        .
 "retire"                                retire                      .
+"leave"                                 say-goodbye                 .
 "see to a private matter"               seduce                      .
 "see about a loan"                      seek-loan                   .
 "post a letter"                         send-mail                   .
