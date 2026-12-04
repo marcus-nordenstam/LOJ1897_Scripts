@@ -53,7 +53,7 @@
                 (then (maintain-proposal {@self write-doc ?ltr (nl-written-msg "I suspect ?focus")})))))
         (stage
           (effects
-            (if (alive ?focus) (then (begin-belief {@self suspect ?focus})))
+            (if (unsubstantial (any {?focus condition [k dead]})) (then (begin-belief {@self suspect ?focus})))
             (bb-clear ?report-crime bbk-letter)
             (spend-grievance ?report-crime)
             (set-outcome ?report-crime /succ)))))

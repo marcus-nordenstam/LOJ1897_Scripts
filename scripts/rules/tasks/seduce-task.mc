@@ -16,7 +16,7 @@
   (facets blackmailable)
   (and
     (try
-      (when (and (alive ?paramour)
+      (when (and -{?paramour condition [k dead]}
                  -{@self lover ?paramour}
                  (not (near-enough [k reach] ?paramour))
                  (spatial ?paramour space)))
@@ -24,7 +24,7 @@
     (try
       (role ?phome {?paramour home ?phome}
                    -{@self lover ?paramour}
-        (when (and (alive ?paramour)
+        (when (and -{?paramour condition [k dead]}
                    (not (near-enough [k reach] ?paramour))
                    (unknown (spatial ?paramour space))))
         (effects (maintain-proposal {@self enter-building ?phome}))))
@@ -35,7 +35,7 @@
                   -{@self (labels-under [k kin-group]) ?paramour}
                   -{@self HAVE-SEX-WITH ?paramour /succ /caused_by ?seduce}
                   (near-enough [k reach] ?paramour)
-        (when (and (alive ?paramour)
+        (when (and -{?paramour condition [k dead]}
                    -{?paramour gender ?gender}))
         (declare-utility always-pick)
         (effects (maintain-proposal {@self HAVE-SEX-WITH ?paramour}))))
@@ -44,7 +44,7 @@
         (effects (set-outcome ?seduce /succ))))
     (try
       (belief {@self gender ?gender}
-        (when (or (not (alive ?paramour))
+        (when (or {?paramour condition [k dead]}
                   {?paramour gender ?gender}
                   {@self (labels-under [k kin-group]) ?paramour}))
         (effects (set-outcome ?seduce /fail))))))

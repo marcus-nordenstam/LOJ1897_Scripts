@@ -19,12 +19,12 @@
   (and
     (try
       (role ?vhome {?victim home ?vhome}
-        (when (and (alive ?victim)
+        (when (and -{?victim condition [k dead]}
                    (not (spatial ?victim co-located @self))
                    (unknown (spatial ?victim space))))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
     (try
-      (when (and (alive ?victim)
+      (when (and -{?victim condition [k dead]}
                  (or (spatial ?victim co-located @self) (spatial ?victim space))
                  -{@self SAY (msg {@self humiliate ?victim}) ?victim /succ /caused_by ?humiliate}))
       (declare-utility always-pick)
@@ -36,5 +36,5 @@
           (record-crime @self ?victim public-humiliation humiliate @u @u)
           (set-outcome ?humiliate /succ))))
     (try
-      (when (not (alive ?victim)))
-      (effects (set-outcome ?humiliate /fail)))))
+      (role ?victim {?victim condition [k dead]}
+        (effects (set-outcome ?humiliate /fail))))))

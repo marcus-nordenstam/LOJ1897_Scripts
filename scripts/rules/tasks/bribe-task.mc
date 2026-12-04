@@ -13,7 +13,7 @@
   (flags reportable-crime)
   (and
     (try
-      (when (and (alive ?victim)
+      (when (and -{?victim condition [k dead]}
                  -{@self bribe ?victim /succ /ever}))
       (effects (maintain-proposal {@self pay ?victim k-bribe-coins})))
     (try
@@ -22,8 +22,8 @@
           (record-crime @self ?victim offer_bribe bribe @u @u)
           (set-outcome ?bribe /succ))))
     (try
-      (when (not (alive ?victim)))
-      (effects (set-outcome ?bribe /fail)))))
+      (role ?victim {?victim condition [k dead]}
+        (effects (set-outcome ?bribe /fail))))))
 
 ; k-bribe-coins: the coins a briber counts out of his carrying-cash-pile for his victim. Tunable.
 (define-const k-bribe-coins 5)

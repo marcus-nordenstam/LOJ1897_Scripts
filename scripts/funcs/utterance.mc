@@ -287,7 +287,7 @@
           (bind (place-of ?crime) ?place)
           (bind (seconds k-elsewhen-days d) ?shift)
           (bind (interval (start-time ?crime) (end-time ?crime)) ?when)
-          (for-each ?seen (knows-every ?listener {@self ? ? /at ?place /during (crime-span ?crime)})
+          (for-each ?seen (knows-every ?listener {@self ? ? /at ?place /during (crime-span ?crime) /maybe-during})
             (if (and (neq (start-time ?seen) ?) (neq (end-time ?seen) ?))
                 (then
                   (bind ?seen.label ?label)
