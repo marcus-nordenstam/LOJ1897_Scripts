@@ -46,47 +46,47 @@
 ; templates in Statements.mgr but with ?_I as the subject.
 
 ; Joy (ambient)
-" i am happy "
+" I am happy "
 {?_I /pres emotion [k joy]} .
-" i am glad "
+" I am glad "
 {?_I /pres emotion [k joy]} .
 
 ; Joy (focused)
-" i am happy about $value(NP) "
+" I am happy about $value(NP) "
 <feeling ?_I [k joy] $value(NP) [/pres]> .
-" i rejoice in $value(NP) "
+" I rejoice in $value(NP) "
 <feeling ?_I [k joy] $value(NP) [/pres]> .
 
 ; Grief (ambient)
-" i am sad "
+" I am sad "
 {?_I /pres emotion [k grief]} .
-" i grieve "
+" I grieve "
 <feeling ?_I [k grief] ? [/pres]> .
 
 ; Grief (focused)
-" i mourn $value(NP) "
+" I mourn $value(NP) "
 <feeling ?_I [k grief] $value(NP) [/pres]> .
-" i grieve for $value(NP) "
+" I grieve for $value(NP) "
 <feeling ?_I [k grief] $value(NP) [/pres]> .
 
 ; Fear (ambient)
-" i am frightened "
+" I am frightened "
 <feeling ?_I [k fear] ? [/pres]> .
-" i am afraid "
+" I am afraid "
 <feeling ?_I [k fear] ? [/pres]> .
 
 ; Fear (focused)
-" i fear $value(NP) "
+" I fear $value(NP) "
 <feeling ?_I [k fear] $value(NP) [/pres]> .
-" i am afraid of $value(NP) "
+" I am afraid of $value(NP) "
 <feeling ?_I [k fear] $value(NP) [/pres]> .
 
 ; Anger (ambient)
-" i am angry "
+" I am angry "
 <feeling ?_I [k anger] ? [/pres]> .
 
 ; Anger (focused)
-" i am angry with $value(NP) "
+" I am angry with $value(NP) "
 <feeling ?_I [k anger] $value(NP) [/pres]> .
 
 
@@ -165,11 +165,11 @@
 ; Speaker's emotion ABOUT the listener. v1 uses the focused-emotion belief
 ; shape with ?_you as the focus.
 
-" i am sorry for you "
+" I am sorry for you "
 <feeling ?_I [k sympathy] ?_you [/pres]> .
-" i am sorry for your loss "
+" I am sorry for your loss "
 <feeling ?_I [k sympathy] ?_you [/pres]> .
-" i feel for you "
+" I feel for you "
 <feeling ?_I [k sympathy] ?_you [/pres]> .
 
 
@@ -215,7 +215,7 @@
 (formulaic refusal answer) .
 " i'll not say "
 (formulaic refusal answer) .
-" i prefer not to discuss it "
+" I prefer not to discuss it "
 (formulaic refusal answer) .
 " it is not fit to speak of "
 (formulaic refusal decorum) .

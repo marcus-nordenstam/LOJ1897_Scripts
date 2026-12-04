@@ -1,11 +1,18 @@
 ; ----------------------------------------------------------------------------
 ; obligation-say - a man who owes another a line (drivers/say-obligation-driver.mc) has discharged it
-; once a line of his has told that man everything it says (told-all, funcs/talk.mc), whether it was the
-; line itself or a hail that opened with it.
+; once he takes that man to know everything it says (told-all, funcs/talk.mc): a line of his told him,
+; whether it was said to him, to a talk he was in or within his earshot, or a hail that opened with it;
+; or a line he heard from that man, or heard said within that man's earshot, said it.
 ; ----------------------------------------------------------------------------
 
-(reflex {@self SAY ? ?listener /succ}
+(reflex {@self SAY ? ? /succ}
   (lint-waive reflex-duplicate-pattern)
-  (role ?msg {@self obligation {@self SAY ?msg ?listener} ?listener}:?owed
+  (role ?listener {@self obligation {@self SAY ?msg ?listener} ?listener}:?owed
+    (when (told-all ?msg ?listener))
+    (effects (end-belief ?owed))))
+
+(reflex {?speaker SAY ? ? /succ}
+  (lint-waive reflex-duplicate-pattern)
+  (role ?listener {@self obligation {@self SAY ?msg ?listener} ?listener}:?owed
     (when (told-all ?msg ?listener))
     (effects (end-belief ?owed))))
