@@ -419,10 +419,19 @@
       (then (bind (nth 1 (nth k-formulaic-key-field ?turn-down.auxiliary)) ?reason)))
   ?reason)
 
-; (refusal-reason-runs ?turn-down) - the act @self gave as his reason for ?turn-down still runs.
+; (refusal-reason-runs ?turn-down) - the act @self gave as his reason for ?turn-down still runs: he is
+; at the act it says, begun when it says.
 (define-func refusal-reason-runs (?turn-down)
   (bind (refusal-reason ?turn-down) ?reason)
-  (and (is-belief ?reason) (eq (end-time ?reason) @ongoing)))
+  (bind @false ?runs)
+  (if (is-clause ?reason)
+      (then
+        (bind ?reason.label ?label)
+        (bind ?reason.target ?target)
+        (for-each ?act (every {@self ?label ?target})
+          (if (and (eq (start-time ?act) (start-time ?reason)) (eq (end-time ?act) @ongoing))
+              (then (bind @true ?runs) (break))))))
+  ?runs)
 
 ; (new-talk) - a new talk, a shared object, for @self to join. Taking up a hail
 ; makes one when neither man is in a talk.
