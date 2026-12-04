@@ -27,7 +27,7 @@
 
 ; How long a man new to a talk has to notice the others in it before seeing none of them ends his part
 ; (thinks/talk-over-think.mc).
-(define-const k-notice-minutes 5.0)
+(define-const k-notice-s 300)
 
 ; How long a man must be seen at nothing to be seen idle, free again to be hailed by one who holds him
 ; busy (seen-free, funcs/talk.mc): a gap between two steps of one errand is no idleness.
