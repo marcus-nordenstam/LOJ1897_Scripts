@@ -56,14 +56,17 @@
     (expect @false "talk: tidings told again to one already told them")))
 
 ; A hail is always answered, taken up or turned down (drivers/answer-hail-driver.mc): judged as the
-; hail ends, from the hailer's side, a hail over without being taken up and with no word from the man
-; hailed since it was made, while he could still hear it and answer it - in shouting distance, awake, a
-; seat for him - lapsed ignored. A man finishing a line or a leave-taking of his own answers when he is
-; done, and the hail waits its whole give-up budget for him.
+; hail ends, from the hailer's side, a hail over without being taken up whose opening he said and with
+; no word from the man hailed since, while he could still hear it and answer it - in shouting distance,
+; awake, a seat for him - lapsed ignored. A man finishing a line or a leave-taking of his own answers
+; when he is done, and the hail waits its whole give-up budget for him. A hail given up before its
+; opening was said was never heard, so nobody could answer it.
 (audit audit-unanswered-hail
   (lint-waive say-search)
   (on-end {@self hail ?partner}:?hail)
+  (bind (bb-any ?hail bbk-talk) ?opened)
   (when (and (not (succeeded ?hail))
+             (substantial ?opened)
              (empty (every {?partner SAY ? @self /ever} (where (>= (start-time @o) (start-time ?hail)))))
              (in-shouting-distance ?partner)
              (hail-answerable ?partner)))

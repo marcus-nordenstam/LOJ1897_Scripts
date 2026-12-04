@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; introduce ?a ?b - @self makes ?a known to ?b: she finds ?b when she does not know where he is,
+; introduce ?a ?b - @self makes ?a known to ?b, whom she knows where to find: she
 ; goes to him until she sees him beside her (a wall between them is not beside), brings ?a to her
 ; there (CONVEY), and says one introduction to ?b, ?a beside her -
 ; "Ann, this is your sister Mary, and Mary, this is your brother .." - the bonds told inside it, each
@@ -13,14 +13,10 @@
   (under conversation)
   (tar [k human] @object)
   (aux [k human] @object)
-  (lint-waive task-no-preparation)
   (preemptive-or
     (try
       (belief {@self SAY (formulaic introduction ?..) /succ /caused_by ?introduce}
         (effects (set-outcome ?introduce /succ))))
-    (try
-      (when (not (placed ?b)))
-      (effects (maintain-proposal {@self find-person ?b @nothing})))
     (try
       (when (or (not (spatial ?b co-located @self)) (not (visible ?b))))
       (effects (maintain-proposal {@self go-to ?b [k talk-distance]})))
