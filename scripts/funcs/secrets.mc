@@ -34,6 +34,11 @@
 (define-func crime-act (?act)
   (and (is-belief ?act) (has-facet ?act.label reportable-crime)))
 
+; (crimes-done) - every crime @self did, tried or is doing: a crime act of his not broken off. One he
+; broke off before it concluded (interrupted), outbid or withdrawn, is no deed.
+(define-func crimes-done ()
+  (every {@self (facet-labels reportable-crime) ? /ever} (where (not (interrupted @o)))))
+
 ; (crime-root ?secret) - the crime ?secret, a belief @self keeps secret, is kept for; @nothing when it
 ; is kept for no crime.
 (define-func crime-root (?secret)

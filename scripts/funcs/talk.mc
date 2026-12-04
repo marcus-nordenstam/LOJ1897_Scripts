@@ -421,7 +421,8 @@
 ; named his business, OWES him a hail of his own once the act he named no longer runs (owe-hail-back,
 ; reflexes/obligation-hail.mc, drivers/hail-obligation-driver.mc); the curt refusal is a rebuff and owes
 ; nothing. A line he says to him in a talk they share, by either
-; man's hail, discharges what he owes. A reply he owes is no obligation of this kind: it lives on the
+; man's hail, discharges what he owes, and so does his hail of him turned down: he came back, and what
+; he owed is paid. A reply he owes is no obligation of this kind: it lives on the
 ; line's record in the talk it was said in, and goes with that talk (bbk-line, boards/talk.mc).
 
 ; (busy-reason ?msg) - what the line ?msg gives as its speaker's business: the act a refusal or an
@@ -488,14 +489,14 @@
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
 ; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned
 ; down, and to each man of the talk he leaves whom he leaves alone in it with more to say, or whose line
-; to him still waits on its reply (left-owed) - but one he is averse to, whom it rebuffed, and one whose
-; hail said what he wanted with its opening (errand-told). A talk its man had nothing more to say in is
-; over, and leaving it owes him nothing.
+; to him still waits on its reply (left-owed) - but one he is averse to, whom it rebuffed, one whose
+; hail said what he wanted with its opening (errand-told), and one whose hail came back to him, owing
+; him (returns-call). A talk its man had nothing more to say in is over, and leaving it owes him nothing.
 (define-func owe-hail-back (?SAY ?audience)
   (bind (flip (is-a ?audience [k talk]) (talk-participants ?audience) [?audience]) ?owed)
   (for-each ?man ?owed
     (if (and (neq ?man @self) (not (averse-to ?man)) (left-owed ?audience ?man)
-             (not (errand-told ?SAY ?man)))
+             (not (errand-told ?SAY ?man)) (not (returns-call ?SAY ?man)))
         (then
           (end-belief {@self obligation {@self hail ?man} ?man})
           (begin-belief {@self obligation {@self hail ?man} ?man /caused_by ?SAY})))))
@@ -538,6 +539,26 @@
                    (not (empty (said-clauses ?line.target))))
               (then (bind @true ?told) (break))))))
   ?told)
+
+; (returns-call ?SAY ?man) - the hail the busy line ?SAY turns down was ?man coming back to @self: the
+; busy hold @self had of him, for a line of his naming his business, ended with that hail's opening. What
+; ?man came for is what @self wanted of him, his own errand, so turning him down owes him nothing.
+(define-func returns-call (?SAY ?man)
+  (bind (replied-line ?SAY) ?opening)
+  (bind (any {?man busy ? /past /most_recent}) ?busy)
+  (if (and (is-belief ?opening) (is-belief ?busy))
+      (then (bind ?busy.target ?line)
+            (and (is-belief ?line) (is-clause (named-business ?line.target))
+                 (>= (end-time ?busy) (start-time ?opening))))
+      (else @false)))
+
+; (turns-down-hail-of-mine ?msg) - the line ?msg turns down a hail of @self's: a refusal or a rebuff
+; said in reply to his opening.
+(define-func turns-down-hail-of-mine (?msg)
+  (bind (replied-to ?msg) ?opening)
+  (and (is-belief ?opening) (eq ?opening.subject @self)
+       (matches ?opening.target (formulaic opening-phrase ?..))
+       (or (matches ?msg (formulaic refusal ?..)) (matches ?msg (formulaic rebuff ?..)))))
 
 ; (new-talk) - a new talk, a shared object, for @self to join. Taking up a hail
 ; makes one when neither man is in a talk.
@@ -1147,7 +1168,7 @@
 ; funcs/links.mc): it says what ties him or a thing of his to it.
 (define-func pressing-statement (?line)
   (bind @false ?pressing)
-  (for-each ?crime (every {@self (facet-labels reportable-crime) ? /ever})
+  (for-each ?crime (crimes-done)
     (if (pressed-by ?line ?crime) (then (bind @true ?pressing) (break))))
   ?pressing)
 
