@@ -14,6 +14,6 @@
   (construed-act social-act)
   (tar [k talk] @object)
   (lint-waive task-no-preparation)
-  (success-cond (substantial (any {@self SAY (formulaic ? leave-taking ?..) ?talk /succ /caused_by ?say-goodbye})))
+  (success-cond (substantial (any {@self SAY (formulaic leave-taking ?..) ?talk /succ /caused_by ?say-goodbye})))
   (try
     (effects (maintain-intent {@self intent {@self SAY ?line ?talk}}))))

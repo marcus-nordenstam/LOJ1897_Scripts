@@ -451,10 +451,11 @@
   ?ago)
 
 ; (new-reason-to-hail ?intent ?partner) - @self has a reason to hail ?partner that their last parting did
-; not leave unanswered: ?intent, the line he means to say to him, came after it, or they never parted.
+; not leave unanswered: ?intent, the line he means to say to him, came after it or in its second, or they
+; never parted.
 (define-func new-reason-to-hail (?intent ?partner)
   (bind (parted-ago ?partner) ?ago)
-  (or (unsubstantial ?ago) (< (elapsed /seconds /float ?intent) ?ago)))
+  (or (unsubstantial ?ago) (<= (elapsed /seconds /float ?intent) ?ago)))
 
 ; (open-to-hail ?partner) - @self could hail ?partner once no other hail stands on either man: the hail
 ; could be answered, he is in no talk or in one not crowded, and neither is a small child.
@@ -1044,7 +1045,8 @@
 
 ; (agenda-for ?talk) - @self still has something to say in ?talk: a line he means to say to someone
 ; in it, a dialogue task of his still runs there, or a dialogue-line of some class is waiting for
-; someone in it - the union over the classes. A line to the talk as a whole is his leave-taking.
+; someone in it - the union over the classes, news only for a friend, the one man catch-up-driver
+; tells it to. A line to the talk as a whole is his leave-taking.
 (define-func agenda-for (?talk)
   (bind (or (substantial (any {@self smalltalk|flirt ? ?talk}))
             (and (substantial (any {@self unease ?talk})) (substantial (smalltalk-line ?talk))))
@@ -1056,7 +1058,8 @@
                    (or (substantial (any {@self intent {@self SAY ? ?participant}}))
                        (substantial (any {@self inquire|respond|catch-up|tell-gossip|get-acquainted ?participant ?}))
                        (wants-to-ask ?participant)
-                       (news-worth-telling ?participant)
+                       (and (substantial (any {@self (labels-named-under [k friend-ties]) ?participant}))
+                            (news-worth-telling ?participant))
                        (not (empty (gossip-for ?participant)))))
               (then (bind @true ?more) (break))))))
   ?more)

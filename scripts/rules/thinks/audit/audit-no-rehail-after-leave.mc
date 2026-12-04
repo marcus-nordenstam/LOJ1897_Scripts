@@ -2,12 +2,12 @@
 ; down or unanswered - only for a line he came to mean after it (new-reason-to-hail, funcs/talk.mc), or
 ; once that man hails him. Judged as the hail begins.
 
-; (line-to-after ?partner ?ago) - @self means to say a line to ?partner that he came to mean less than ?ago
+; (line-to-after ?partner ?ago) - @self means to say a line to ?partner that he came to mean no more than ?ago
 ; seconds ago.
 (define-func line-to-after (?partner ?ago)
   (bind @false ?newer)
   (for-each ?intent (every {@self intent {@self SAY ? ?partner}})
-    (if (< (elapsed /seconds /float ?intent) ?ago)
+    (if (<= (elapsed /seconds /float ?intent) ?ago)
         (then (bind @true ?newer) (break))))
   ?newer)
 

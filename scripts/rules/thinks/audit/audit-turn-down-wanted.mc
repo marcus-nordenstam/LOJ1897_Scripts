@@ -11,7 +11,7 @@
 (define-func refusal-reason-runs (?turn-down)
   (bind ?turn-down.auxiliary ?msg)
   (bind @false ?runs)
-  (if (matches ?msg (formulaic ? refusal ?..))
+  (if (matches ?msg (formulaic refusal ?..))
       (then
         (bind (nth k-formulaic-key-field ?msg) ?reason)
         (if (is-clause ?reason)
