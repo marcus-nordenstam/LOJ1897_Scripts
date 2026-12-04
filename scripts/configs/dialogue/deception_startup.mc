@@ -1,12 +1,14 @@
-; The bring-up of the deception test world (deception_world.mc): the dialogue world's interviewee,
-; Wilbur Parker, and the people the deception arcs (Merlin docs/plans/deception_cases.md) need, cast by
-; role. Each is a stranger to Wilbur until a script implants the bond and the stances its arc needs, and
-; none lives under his roof, setting out to get acquainted with him before a script stands him beside
-; Wilbur (`@as`); his arcs' cast share the other home. The St-Revier arcs (11 to 13) talk to their own
-; interviewee - the quarryman, the housekeeper, the chambermaid - with the rest of their casts beside
-; them. They and the witness each live in a home of their own, since a man asked must have room beside
-; him to stand another in (the landlord too, asked in arc 13); a role two arcs share (brother, witness,
-; victim, landlord) is the bonds each implants.
+; The bring-up of the deception test worlds (deception_world.mc, deception_household_world.mc): the
+; dialogue world's interviewee, Wilbur Parker, and the people the deception arcs (Merlin
+; docs/plans/deception_cases.md) need, cast by role. Each is a stranger to Wilbur until a script implants
+; the bond and the stances its arc needs. In deception_world none lives under his roof, setting out to get
+; acquainted with him before a script stands him beside Wilbur (`@as`), and his arcs' cast share the
+; other home; in deception_household_world his wife and son live in his home, as the arcs of his
+; marriage and his son (2 and 3) need, and the rest share the other home. The St-Revier arcs (11 to 13)
+; talk to their own interviewee - the quarryman, the housekeeper, the chambermaid - with the rest of their
+; casts beside them. They and the witness each live in a home of their own, since a man asked must have
+; room beside him to stand another in (the landlord too, asked in arc 13); a role two arcs share
+; (brother, witness, victim, landlord) is the bonds each implants.
 
 (include "dialogue_startup.mc")
 
@@ -43,6 +45,13 @@
                  ?gender ?name))
 
 (define-func deception-startup ()
+  (deception-bring-up @false))
+
+(define-func deception-household-startup ()
+  (deception-bring-up @true))
+
+; (deception-bring-up ?household) - the cast, Wilbur's wife and son in his home when ?household holds.
+(define-func deception-bring-up (?household)
   (seed_property)
   (dialogue-room-in-a-home [k bedroom] @nothing): ?bedroom
   (spatial ?bedroom unit /env): ?his-home
@@ -54,8 +63,10 @@
   (cast bedroom ?bedroom)
   (dialogue-room-in-a-home [k bedroom] (spatial ?his-home building /env)): ?other-bedroom
   (spatial ?other-bedroom unit /env): ?other-home
-  (cast wife (deception-man ?other-home [k female] [n Annie Parker]))
-  (cast son (deception-man ?other-home [k male] [n Ned Parker]))
+  (bind ?other-home ?family-home)
+  (if ?household (then (bind ?his-home ?family-home)))
+  (cast wife (deception-man ?family-home [k female] [n Annie Parker]))
+  (cast son (deception-man ?family-home [k male] [n Ned Parker]))
   (cast lover (deception-man ?other-home [k female] [n Rose Marsh]))
   (cast friend (deception-man ?other-home [k male] [n Tom Hale]))
   (cast victim (deception-man ?other-home [k male] [n Silas Brennan]))
