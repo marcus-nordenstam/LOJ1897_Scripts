@@ -78,3 +78,11 @@
   (effects
     (feel-stance ?focus warmth 0.2 ?emotion)
     (feel-stance ?focus esteem 0.5 ?emotion)))
+
+; Concern for another, felt again and again, is how caring for him grows.
+(reflex {@self emotion [k sympathy] ?focus}:?emotion
+  (when (or (dirty-born) (dirty-cause)))
+  (when (is-object ?focus))
+  (when (not (eq ?focus @self)))
+  (effects
+    (feel-stance ?focus care 0.1 ?emotion)))
