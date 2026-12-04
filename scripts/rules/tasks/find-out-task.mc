@@ -11,9 +11,10 @@
 ; (sought-in-vain); the next is asked. A man who turned it down for what he had under way owes him a
 ; hail of his own (owe-hail-back, funcs/talk.mc). It is done when he knows it (found-out), and fails
 ; once no man is left to ask.
-; A man in the talk he is in who could tell him is asked there, first: finding out is then part of
-; that talk (asking-talk, its activity), so it runs on his mouth beside his attending it rather than
-; competing with it. Proposed by want-to-know (drivers/want-to-know-driver.mc). Asking a man
+; A man in the talk he is in who could tell him is asked there, first (asking-talk). A conversation act
+; whose only arg is what it is about, finding out is a part of the deepest activity he takes part in that
+; offers conversation (part-of, funcs/activities.mc): his talk, else the wedding he attends, so it never
+; competes with attending it. Proposed by want-to-know (drivers/want-to-know-driver.mc). Asking a man
 ; elsewhere, his hail of him leaves his own talk by a goodbye first.
 ; ----------------------------------------------------------------------------
 
@@ -30,8 +31,8 @@
   ?asking)
 
 (task {@self find-out ?fact}:?find-out
-  (activity (asking-talk ?fact))
   (belief-timeout 2 h)
+  (under conversation)
   (tar @pattern)
   (lint-waive task-no-preparation)
   (success-cond (found-out ?fact))

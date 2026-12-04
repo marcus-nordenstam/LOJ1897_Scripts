@@ -1,8 +1,9 @@
 ; wedding - two guests at a wedding held in a house, each invited and owing his attendance, stand in
 ; two of its rooms, out of each other's sight. They are friends, and one wonders what the other wants
-; of life. He walks over to him and hails him WITHIN the wedding: the walk stands in for the hail
-; (sees-within-earshot), part of the wedding as the hail is, so it never competes with his attending,
-; and the hail is taken up while both still attend; he has his answer. Neither leaves the wedding for
+; of life. The two come together WITHIN the wedding - whichever walks over and hails first, the friend
+; who would catch up with him or the man who wonders: the walk stands in for the hail
+; (sees-within-earshot), and both are parts of the wedding, so neither competes with attending it - and
+; the hail is taken up while both still attend; he has his answer. Neither leaves the wedding for
 ; it. The funcs are written once here and included by wedding-jump.mc and wedding-real.mc.
 
 (include "../gauntlet-helpers.mc")
@@ -66,15 +67,17 @@
   (exit-mind)
   ?within)
 
-; The laws: he walked over, his hail was taken up while he attended and he had his answer, and
-; neither left the wedding.
+; The laws: one walked over to the other, a hail between them was taken up while its hailer attended,
+; the caller had his answer, and neither left the wedding.
 (define-func wedding-validate ()
   (cast caller): ?caller
   (cast asked): ?asked
-  (expect (> (acts ?caller go-to started) 0) "wedding: the caller never walked over to him")
-  (expect (> (acts ?caller hail succ) 0) "wedding: the caller's hail was never taken up")
-  (expect (> (acts ?asked take-up succ) 0) "wedding: the man asked never took the hail up")
+  (expect (> (+ (acts ?caller go-to started) (acts ?asked go-to started)) 0)
+          "wedding: neither walked over to the other")
+  (expect (> (+ (acts ?caller hail succ) (acts ?asked hail succ)) 0)
+          "wedding: no hail between them was taken up")
   (expect (had-life-aim-answer ?caller ?asked) "wedding: the caller never had his answer")
-  (expect (wedding-hailed-attending ?caller) "wedding: the hail was not taken up while he attended")
+  (expect (or (wedding-hailed-attending ?caller) (wedding-hailed-attending ?asked))
+          "wedding: the hail was not taken up while its hailer attended")
   (expect (wedding-stayed ?caller) "wedding: the caller left the wedding")
   (expect (wedding-stayed ?asked) "wedding: the man asked left the wedding"))

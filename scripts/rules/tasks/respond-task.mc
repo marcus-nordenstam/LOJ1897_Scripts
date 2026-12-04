@@ -17,6 +17,7 @@
 
 (task {@self respond ?speaker ?line}:?respond
   (belief-timeout 15 min)
+  (under conversation)
   (flags pausing)
   (exclusive-group verbal-act)
   (tar @excl [k human] @object)
