@@ -5,7 +5,7 @@
 ; The engine asks it at every selection, in @self's own mind, of each act that competes - an act no
 ; task of his stands above - with ?act the proposed act. It moves the act's value within its band and
 ; never across it; one it takes to the floor or below is dropped, unless it is an obligation or
-; above, or it runs uninterruptable. A sub-act rides its activity's utility and is never asked.
+; above, or it runs uninterruptable. A sub-act rides its top-task's utility and is never asked.
 ;
 ; WHAT KIND OF ACT IT IS (act-kind-utility): for each (construed-act ..) kind of what it is like to do
 ; that the act declares, his disposition to that kind (a trait) and his state now (the leisure bands):

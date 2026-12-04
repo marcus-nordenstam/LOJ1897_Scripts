@@ -7,8 +7,9 @@
 ; meal at its table (drivers/household-table-driver.mc) - is its proposer's; a wedding
 ; principal's extra vow duty is its own task (wed-task.mc). A meal is held at its home's
 ; table, the kitchen (occasion-place). Its running requirement (at-place, funcs/preconditions.mc) is the
-; attendance: it takes him there, and holds him within the premises while it runs - an act that would
-; take him out of them competes with it. It concludes once the occurrence it was begun for is over.
+; attendance: it takes him there, and holds him within the premises while it runs; his own acts under
+; it never break it, and any other top-task that would take him away must outbid the attending. It
+; concludes once the occurrence it was begun for is over.
 ; ----------------------------------------------------------------------------
 
 (task {@self attend ?occ}:?attend
