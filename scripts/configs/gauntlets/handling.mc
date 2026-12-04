@@ -106,6 +106,17 @@
   (exit-mind)
   ?threatens)
 
+; ?man failed to take a coin pile: a take of his that failed, of a pile, as he remembers it - not a glass he
+; reached for at the bar after.
+(define-func handling-failed-taking-coins (?man)
+  (enter-mind ?man)
+  (bind @false ?hftc-failed)
+  (for-each ?take (every {@self take ? /fail /ever})
+    (if (is-a ?take.target [k pile])
+        (then (bind @true ?hftc-failed) (break))))
+  (exit-mind)
+  ?hftc-failed)
+
 ; ?man works at ?premises, known by its address, from the start of each day: he sets out as it begins.
 (define-func handling-employ (?man ?premises)
   (attr ?premises address): ?address
@@ -246,7 +257,7 @@
   (cast laden-payee): ?laden-payee
   (expect (> (acts ?laden-payee put succ) 0) "laden-give: never set a book down")
   (expect (> (acts ?laden-payee receive succ) 0) "laden-give: the receive never succeeded")
-  (expect (= (acts ?laden-payee take fail) 0) "laden-give: tried to take the coins with both hands full")
+  (expect (not (handling-failed-taking-coins ?laden-payee)) "laden-give: tried to take the coins with both hands full")
   (expect (> (attr (attr ?laden-payee carrying-cash-pile) count) 0) "laden-give: the payee carries no coins")
   (expect (not (handling-threatens ?laden-payee)) "laden-give: the payee still holds the threat he was paid off")
 
