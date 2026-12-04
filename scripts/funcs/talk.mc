@@ -377,6 +377,19 @@
   (cond (case (is-relation ?reason) @true)
         (else (not (matches ?reason weary)))))
 
+; (refusal-reason ?turn-down) - the act @self named as what he was out on when he turned a hail down
+; by ?turn-down ((formulaic refusal (under-way ?act))), or @nothing when his refusal named none.
+(define-func refusal-reason (?turn-down)
+  (bind @nothing ?reason)
+  (if (matches ?turn-down.auxiliary (formulaic refusal (under-way ?..)))
+      (then (bind (nth 1 (nth k-formulaic-key-field ?turn-down.auxiliary)) ?reason)))
+  ?reason)
+
+; (refusal-reason-runs ?turn-down) - the act @self gave as his reason for ?turn-down still runs.
+(define-func refusal-reason-runs (?turn-down)
+  (bind (refusal-reason ?turn-down) ?reason)
+  (and (is-belief ?reason) (eq (end-time ?reason) @ongoing)))
+
 ; (new-talk) - a new talk, a shared object, for @self to join. Taking up a hail
 ; makes one when neither man is in a talk.
 (define-func new-talk ()
