@@ -236,7 +236,7 @@
 (define-func awaited-inquire (?speaker)
   (bind @nothing ?awaited)
   (for-each ?inquire (every {@self inquire ?speaker ?})
-    (if (substantial (any {@self SAY ? ?speaker /ever /caused_by ?inquire}))
+    (if (substantial (any {@self SAY (qs ?..) ?speaker /ever /caused_by ?inquire}))
         (then (bind ?inquire ?awaited) (break))))
   ?awaited)
 
