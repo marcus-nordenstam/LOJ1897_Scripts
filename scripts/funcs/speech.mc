@@ -39,7 +39,51 @@
       ; Interrogation and the re-tell cascade both read that link.
       (add-source ?fact ?SAY)
       (set-heard ?fact ?SAY)
-      (if (claim-known-false ?fact) (then (hold-false ?fact))))))
+      (if (claim-known-false ?fact)
+          (then (hold-false ?fact))
+          (else (wonder-when ?fact))))))
+
+; (wonder-when ?fact) - the fact ?fact @self took in over an OPEN interval - its start unknown, its end an
+; instant: told with no time, so before the line (Marcus 2026-12-03) - leaves him wondering when it was:
+; the episode with an @unknown start, as a when-question asks it. His own curiosity asks it
+; (want-to-know-driver); the line never waits on it. Not when he already holds when it began.
+(define-func wonder-when (?fact)
+  (bind (clausify ?fact) ?episode)
+  (bind (end-time ?fact) ?end)
+  (if (and (says-so ?fact) (unknown (start-time ?fact)) (not (unknown ?end)) (neq ?end @ongoing)
+           (not (found-when ?episode)) (not (wondered-when ?episode)))
+      (then (begin-belief {@self wonder ?episode}))))
+
+; (found-when ?episode) - @self holds when the episode ?episode, a clause, began: a belief of it, its
+; start known.
+(define-func found-when (?episode)
+  (bind (episode-held ?episode) ?held)
+  (and (is-belief ?held) (not (unknown (start-time ?held)))))
+
+; (episode-held ?episode) - the belief @self holds of the episode the clause ?episode says - its
+; subject, label and target, at any time - the first whose start he holds, else any; @nothing for none.
+(define-func episode-held (?episode)
+  (bind ?episode.label ?label)
+  (bind @nothing ?held)
+  (for-each ?belief (every {?episode.subject ?label ?episode.target /ever})
+    (if (unsubstantial ?held) (then (bind ?belief ?held)))
+    (if (not (unknown (start-time ?belief))) (then (bind ?belief ?held) (break))))
+  ?held)
+
+; (wondered-when ?episode) - @self wonders when the episode ?episode, a clause, was.
+(define-func wondered-when (?episode)
+  (bind @false ?wondered)
+  (for-each ?wonder (every {@self wonder ?})
+    (bind ?wonder.target ?asked)
+    (if (and (is-clause ?asked) (eq ?asked.label ?episode.label) (unknown (start-time ?asked))
+             (same-thing ?asked.subject ?episode.subject) (same-thing ?asked.target ?episode.target))
+        (then (bind @true ?wondered) (break))))
+  ?wondered)
+
+; (same-thing ?one ?other) - ?one and ?other, each a thing or a kind, are the same one.
+(define-func same-thing (?one ?other)
+  (or (and (is-object ?one) (is-object ?other) (eq ?one ?other))
+      (and (is-kind ?one) (is-kind ?other) (eq ?one ?other))))
 
 ; (hold-false ?fact) - @self holds the claim ?fact told him false: its denial, which stands in its place.
 (define-func hold-false (?fact)

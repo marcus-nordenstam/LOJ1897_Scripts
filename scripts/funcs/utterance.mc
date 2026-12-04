@@ -124,7 +124,7 @@
   (bind (omit-lie ?draft ?costly) ?omitted)
   (cond
     (case (is-belief ?asked)
-      (bind (+ (* ?sober k-refusal-suspicion) (refusal-rapport ?listener) (refusal-suspects ?costly)) ?refusal)
+      (bind (+ (* ?sober k-refusal-suspicion) (refusal-rapport ?listener) (refusal-suspects ?costly ?listener)) ?refusal)
       (bind [(as-reply-to (refusal-line ?asked ?listener) ?asked) ?refusal []] ?best)
       (if (not ?unsayable) (then (bind (better ?best ?truth) ?best)))
       (bind (refused-with-reason ?costly ?listener) ?reasoned)
@@ -139,7 +139,7 @@
       (if (is-clause ?where)
           (then (for-each ?elsewhere (elsewhere-lies ?where.subject (what-interval ?where))
                   (bind (better ?best (scored-lie (msg-keeping ?draft [?elsewhere]) ?listener ?lie ?exposure ?costly)) ?best))))
-      (for-each ?excuse (innocent-explanations ?costly)
+      (for-each ?excuse (innocent-explanations ?costly ?listener)
         (bind (better ?best (scored-lie (msg-keeping ?draft [?excuse]) ?listener ?lie ?exposure ?costly)) ?best))
       (for-each ?alibi (opportunity-explanations ?costly ?listener)
         (bind (better ?best (scored-lie (msg-keeping ?draft ?alibi) ?listener ?lie ?exposure ?costly)) ?best))
@@ -183,11 +183,11 @@
 ; crime the beliefs ?costly are kept for: the share of the four links (links-known, funcs/links.mc) the
 ; most cornering of them holds. A man who holds more of them tests every answer harder, so it is the
 ; chance any lie to him is caught besides what the claim itself risks (Merlin docs/plans/deception_plan.md,
-; step 7, RULED 7.2 (a)); nothing when no crime is behind them.
+; step 7, RULED 7.2 (a)); nothing when no crime is behind them (crime-behind, funcs/links.mc).
 (define-func cornered-share (?costly ?audience)
   (bind 0.0 ?share)
   (for-each ?belief ?costly
-    (bind (crime-root ?belief) ?crime)
+    (bind (crime-behind ?belief ?audience) ?crime)
     (if (substantial ?crime)
         (then (for-each ?hearer (hearers-of ?audience)
                 (bind (max ?share (/ (* /float 1.0 (links-known ?hearer ?crime)) k-crime-links)) ?share)))))
@@ -255,13 +255,14 @@
                         (then (bind @true ?refused) (break))))))))
   ?refused)
 
-; (innocent-explanations ?costly) - the acts @self could say explain away a thing of his the beliefs
-; ?costly tie him by, each ended before the crime it is kept for (excuse-lies, funcs/lies.mc): "it went
-; missing a week ago", "I lent it to him", "I left it in the boat".
-(define-func innocent-explanations (?costly)
+; (innocent-explanations ?costly ?audience) - the acts @self could say explain away a thing of his the
+; beliefs ?costly tie him by, each ended before the crime it is kept for, or completes a link to toward
+; those ?audience reaches (crime-behind, funcs/links.mc; excuse-lies, funcs/lies.mc): "it went missing a
+; week ago", "I lent it to him", "I left it in the boat".
+(define-func innocent-explanations (?costly ?audience)
   (bind [] ?excuses)
   (for-each ?belief ?costly
-    (bind (crime-root ?belief) ?crime)
+    (bind (crime-behind ?belief ?audience) ?crime)
     (if (substantial ?crime)
         (then (for-each ?owned (every {@self /pres own ?})
                 (if (or (eq ?owned.target ?belief.subject) (eq ?owned.target ?belief.target))
@@ -323,13 +324,13 @@
         (case (substantial (any {@self (labels-named-under [k acquaintance-ties]) ?person})) 0.25)
         (else 0.0)))
 
-; (refusal-suspects ?costly) - the suspicion of the act itself refusing to tell the beliefs ?costly
-; raises: a share of the whole penalty of the crime one of them is kept for, the gravest; nothing when
-; none is kept for a crime.
-(define-func refusal-suspects (?costly)
+; (refusal-suspects ?costly ?audience) - the suspicion of the act itself refusing to tell the beliefs
+; ?costly raises: a share of the whole penalty of the crime one of them is kept for, or bears out a link
+; to toward those ?audience reaches (crime-behind, funcs/links.mc), the gravest; nothing when none is.
+(define-func refusal-suspects (?costly ?audience)
   (bind 0.0 ?penalty)
   (for-each ?belief ?costly
-    (bind (crime-root ?belief) ?crime)
+    (bind (crime-behind ?belief ?audience) ?crime)
     (if (substantial ?crime) (then (bind (max ?penalty (crime-penalty ?crime)) ?penalty))))
   (* k-refusal-suspects ?penalty))
 

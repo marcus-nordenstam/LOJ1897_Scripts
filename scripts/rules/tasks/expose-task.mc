@@ -51,5 +51,5 @@
                           {?victim lover|HAVE-SEX-WITH ?partner /ever}
                           -{?victim spouse ?partner /ever}
                           -{@self spouse ?partner}))
-                (not (alive ?victim))))
+                {?victim condition [k dead]}))
       (effects (set-outcome ?expose /fail)))))

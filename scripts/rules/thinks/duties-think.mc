@@ -39,7 +39,7 @@
           ; The book NAMES the man; liveness is a fact about the man, so the name is resolved to
           ; whoever @self holds under it (a colleague he reads off this same roster every quarter).
           (when (and (substantial ?senior-name)
-                     (alive (o [k human] ?senior-name))))
+                     (unsubstantial (any {(o [k human] ?senior-name) condition [k dead]}))))
           (score (+ 1 (flip (is-a ?sjk [k org-head]) 100 0)
                       (* 10 (flip (table-match level_rank level ?slvl rank ?lr) ?lr 0))))
           (policy argmax))

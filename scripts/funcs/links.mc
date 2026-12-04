@@ -53,8 +53,8 @@
   ?held)
 
 ; (tied-to-crime ?who ?thing ?crime) - ?who holds the thing ?thing tied to the crime ?crime: at its spot
-; in its hour, found at its spot after it where @self left it then (left-there), or the thing that made
-; the wound on its victim.
+; in its hour, found at its spot after it where @self left it then (left-there) - a find told with no
+; time, before the line, may be after it - or the thing that made the wound on its victim.
 (define-func tied-to-crime (?who ?thing ?crime)
   (bind (place-of ?crime) ?place)
   (bind (crime-span ?crime) ?span)
@@ -64,9 +64,42 @@
         ?tied)
   (if (and (not ?tied) (is-object ?place) (left-there ?thing ?place ?span))
       (then (for-each ?find (knows-every ?who {? FIND ?thing /at ?place})
-              (if (>= (start-time ?find) (start-time ?crime)) (then (bind @true ?tied) (break))))))
+              (bind (flip (unknown (start-time ?find)) (end-time ?find) (start-time ?find)) ?found)
+              (if (>= ?found (start-time ?crime)) (then (bind @true ?tied) (break))))))
   (or ?tied
       (and (is-object ?crime.target) (not (empty (knows-every ?who {?thing made-wound ?crime.target ?}))))))
+
+; (link-completed ?belief ?listener) - the crime of @self's whose means link ?belief, conceded to
+; ?listener, bears out: a clause of his with a thing he owns its target (link-means's first half), to a
+; man who holds that thing tied to the crime - "this knife is yours" after "this knife made the wound"
+; (Marcus 2026-12-03, ruling 4 (i)). His own claim of it is no link until it is conceded. @nothing for
+; none.
+(define-func link-completed (?belief ?listener)
+  (bind ?belief.target ?thing)
+  (bind @nothing ?completed)
+  (if (and (is-object ?listener) (is-object ?belief.subject) (eq ?belief.subject @self) (is-object ?thing)
+           (substantial (any {@self /pres own ?thing})))
+      (then (for-each ?crime (every {@self (facet-labels reportable-crime) ? /ever})
+              (if (tied-to-crime ?listener ?thing ?crime) (then (bind ?crime ?completed) (break))))))
+  ?completed)
+
+; (link-share ?belief ?listener) - what ?listener taking in ?belief costs @self in the link it completes
+; to a crime of his (link-completed): the share of that crime's exposure one of the k-crime-links links
+; carries; nothing when it completes none.
+(define-func link-share (?belief ?listener)
+  (bind (link-completed ?belief ?listener) ?crime)
+  (cond (case (substantial ?crime) (/ (crime-exposure ?crime ?listener) k-crime-links))
+        (else 0.0)))
+
+; (crime-behind ?belief ?audience) - the crime telling the belief ?belief costs @self for: the one it is
+; kept for (crime-root), else one it completes a link to for one of those ?audience reaches.
+(define-func crime-behind (?belief ?audience)
+  (bind (crime-root ?belief) ?crime)
+  (if (unsubstantial ?crime)
+      (then (for-each ?listener (hearers-of ?audience)
+              (bind (link-completed ?belief ?listener) ?crime)
+              (if (substantial ?crime) (then (break))))))
+  ?crime)
 
 ; (left-there ?thing ?place ?span) - @self's own memory has him put the thing ?thing down at ?place in
 ; ?span, and no act of his on it since: where it was found after is where he left it.

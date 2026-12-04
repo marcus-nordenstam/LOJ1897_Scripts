@@ -34,5 +34,5 @@
               (then (set-outcome ?give /fail))
               (else (set-outcome ?give /succ))))))
     (try
-      (when (not (alive ?recipient)))
-      (effects (set-outcome ?give /fail)))))
+      (role ?recipient {?recipient condition [k dead]}
+        (effects (set-outcome ?give /fail))))))

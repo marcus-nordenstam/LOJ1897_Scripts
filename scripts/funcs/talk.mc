@@ -742,7 +742,8 @@
   (is-belief (what-reply ?speaker ?said)))
 
 ; (what-inquiry ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: a fact clause
-; is searched, (any ?fact) - the rest of a reported man's name, {G name >[n Tom]}, asks for the name
+; is searched, (any ?fact) - an episode with an @unknown start asks when it began, as when-began does;
+; the rest of a reported man's name, {G name >[n Tom]}, asks for the name
 ; alone, "Tom who?"; a reported man is asked after himself: which one he is, (which ?fact @self), of
 ; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
 ; none could be.
@@ -750,14 +751,28 @@
   (cond (case (and (is-object ?fact) (substantial (held-name ?fact)) (= (held-namesakes ?fact) 0))
               (qs /utterable (who-is ?fact @self)))
         (case (is-object ?fact) (qs /utterable (which ?fact @self)))
+        (case (and (is-clause ?fact) (unknown (start-time ?fact)))
+              (bind (episode-asked ?fact) ?episode)
+              (qs /utterable (reckoned-time (any ?episode))))
         (case (is-object (named-whom ?fact)) (qs /utterable (any ?fact).target))
         (else (qs /utterable (any ?fact)))))
 
+; (episode-asked ?fact) - the episode the fact clause ?fact tells, as a when-question asks it: past, at its
+; place, at no time.
+(define-func episode-asked (?fact)
+  (bind ?fact.label ?label)
+  (bind (flip (is-object (place-of ?fact)) (place-of ?fact) @nothing) ?place)
+  {?fact.subject /past ?label ?fact.target /at ?place})
+
 ; (asked-in ?question) - what the question func ?question asks after: the clause of the description its
-; search takes, else its first argument, the man it names.
+; search takes, what the search it is asked of asks after (when-began's (reckoned-time (any {..}))), else
+; its first argument, the man it names.
 (define-func asked-in (?question)
   (bind (nth 1 ?question) ?asked)
+  (bind (clausify ?question) ?searched)
   (cond (case (is-list ?asked) (head ?asked))
+        (case (and (not (is-clause ?asked)) (not (is-object ?asked)) (not (is-kind ?asked)) (is-clause ?searched))
+              ?searched)
         (else ?asked)))
 
 ; (asked-of ?qs) - what the question ?qs (what-inquiry) asks after (asked-in).
@@ -796,13 +811,19 @@
   (and (substantial ?talk) (eq (said-in ?line) ?talk)))
 
 ; (askable ?who ?fact) - @self may ask ?who for the fact clause ?fact, or which man ?fact is: he could
-; know it, @self does not take him not to know it - of a man, anything but his name - and he has not
-; refused to tell @self it.
+; know it, or @self takes him to know of it (a clause he told @self, or heard told), @self does not
+; take him not to know it - of a man, anything but his name - and he has not refused to tell @self it.
 (define-func askable (?who ?fact)
-  (and (could-know ?who ?fact)
+  (and (or (could-know ?who ?fact) (knows-of ?who ?fact))
        (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact))))
        (not (and (is-object ?fact) (knows /not ?who {?fact !name ?})))
        (none {?who withhold ?fact @self})))
+
+; (knows-of ?who ?fact) - @self takes ?who to know of the fact clause ?fact (knows): who told him of it may
+; tell him more of it ("when was that?").
+(define-func knows-of (?who ?fact)
+  (bind (cond (case (is-clause ?fact) (knows ?who ?fact)) (else @unknown)) ?known)
+  (and (neq ?known @unknown) (neq ?known @false)))
 
 ; (could-ask ?who ?fact) - @self could ask ?who for ?fact now: a man he has met, wherever he is - one
 ; known only by report or imagined can be sought out by nobody - whom he is talking with or may hail,
@@ -1203,23 +1224,39 @@
 ; (honest-reply ?line) - the honest reply to the statement ?line that presses @self (Marcus
 ; 2026-12-03, F8.4 (a)), over the claims he took in from it (told-claims, funcs/links.mc): No, when
 ; he holds a claim of it false; when he held every claim before the line, Yes, or the belief of his
-; that bears one out when it is kept for a crime, so the vet weighs what conceding it tells; else he
-; does not know. The vet (formulate-utterance, funcs/utterance.mc) weighs it like any answer, so the
-; denial, the excuse and the refusal are its rewordings; the confession is confess-intender's reply to
-; the same line.
+; that bears one out when it is kept for a crime or completes a link to one for its speaker
+; (link-completed, Marcus 2026-12-03, ruling 4 (i)), so the vet weighs what conceding it tells; when
+; every claim he held nothing of before is one he cannot test - not of himself - and took in on the
+; speaker's word as likely or better, "I dare say", granting it as likely (ruling 4 (ii)); else he does
+; not know, as when he took in nothing. The vet (formulate-utterance, funcs/utterance.mc) weighs it like
+; any answer, so the denial, the excuse and the refusal are its rewordings; the confession is
+; confess-intender's reply to the same line.
 (define-func honest-reply (?line)
-  (bind @true ?known)
+  (bind (told-claims ?line) ?claims)
+  (bind (not (empty ?claims)) ?known)
+  (bind ?known ?granted)
   (bind @false ?denied)
   (bind @nothing ?kept)
-  (for-each ?told (told-claims ?line)
+  (for-each ?told ?claims
     (bind (held-before ?told ?line) ?held)
     (cond (case (contradicted ?told @nothing) (bind @true ?denied))
-          (case (is-belief ?held) (if (crime-kept ?held) (then (bind ?held ?kept))))
-          (else (bind @false ?known))))
+          (case (is-belief ?held)
+                (if (or (crime-kept ?held) (substantial (link-completed ?held ?line.subject)))
+                    (then (bind ?held ?kept))))
+          (else
+            (bind @false ?known)
+            (if (not (grantable ?told)) (then (bind @false ?granted))))))
   (cond (case ?denied (msg /utterable /reply @false))
         (case (and ?known (is-belief ?kept)) (msg /utterable /reply ?kept))
         (case ?known (msg /utterable /reply @true))
+        (case ?granted (msg /utterable /reply @likely))
         (else (msg /utterable /reply @unknown))))
+
+; (grantable ?told) - the claim ?told, one @self took in from a line, is one he cannot test - not of
+; himself, whose own memory would say - and holds on the speaker's word as likely or better.
+(define-func grantable (?told)
+  (and (not (and (is-object ?told.subject) (eq ?told.subject @self)))
+       (>= (certainty-rank (belief-certainty ?told)) 1)))
 
 ; (held-before ?told ?line) - a belief @self held before the line ?line that bears out ?told, a claim
 ; he took in from it: one saying it (beliefs-saying), or, for a claim of where its subject was and
@@ -1522,9 +1559,17 @@
 ; (player-line ?line ?owed) - ?line as the player says it: when it answers ?owed, the man's question
 ; he owes a reply (owed-question), a reply to it, as a man's own answer is (answer-to).
 (define-func player-line (?line ?owed)
-  (cond (case (and (is-belief ?owed) (matches ?line (msg ?..)))
+  (cond (case (and (is-belief ?owed) (matches ?line (msg ?..)) (answers-question ?line ?owed))
               (as-reply-to (add-func-qual ?line /reply) ?owed))
         (else ?line)))
+
+; (answers-question ?line ?owed) - the line ?line answers the question the line ?owed asked: a bare value,
+; or a fact of what it asks. "This knife is yours", said to "What do people call you?", answers
+; nothing: it is a line of its own.
+(define-func answers-question (?line ?owed)
+  (bind (clausify (nth k-msg-first-content-field ?owed.target)) ?asked)
+  (bind (head (msg-sentences ?line)) ?said)
+  (or (not (is-clause ?asked)) (not (is-clause ?said)) (eq ?said.label ?asked.label)))
 
 ; (player-goodbye ?npc) - the player leaves the talk with ?npc, and the answer is
 ; the line he takes his leave with. He comes off its board and its has-more set, and his hail of
