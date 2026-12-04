@@ -6,11 +6,11 @@
 ; one of them:
 ;   the line has a talk to be said in (line-has-talk): NOBODY SAYS A LINE TO A MAN OR A TALK HE IS
 ;     NOT IN A TALK WITH, save the hail's own lines - its opening, the response to it, the refusal of
-;     it - which are how a talk starts. A man he is not talking with he walks up to until he sees him
-;     and the man would hear him (visible, near-enough) - NOBODY HAILS A MAN HE CANNOT SEE - finding
-;     him first when he does not know where he is (go-to's placed), and hails him there - the hail's
-;     own precondition takes him out of any talk he is in -
-;     the hail standing until the two are talking. A hail that fails is made again once what admitted
+;     it - which are how a talk starts. A man he is not talking with he hails - the hail's own
+;     preconditions take him out of any talk he is in and walk him up to the man until he sees him
+;     and would be heard (sees-within-earshot, funcs/preconditions.mc) - NOBODY HAILS A MAN HE
+;     CANNOT SEE - finding him first when he does not know where he is (go-to's placed), the hail
+;     standing until the two are talking. A hail that fails is made again once what admitted
 ;     it has changed - the man moved off and is walked up to again, or the hail he could not answer is
 ;     over - so a man who was not where he was thought to be is sought; one who cannot be found is not
 ;     told. A man he has parted from - a talk of theirs over, a hail of his turned down or unanswered -
@@ -85,17 +85,6 @@
             (not (hail-own-intent ?intent))
             (not (hailed-by ?audience))
             (new-reason-to-hail ?intent ?audience)
-            (poll (not (and (near-enough [k talk-distance] ?audience) (visible ?audience))))
-            (poll (open-to-hail ?audience)))
-      (effects (maintain-proposal {@self go-to ?audience [k talk-distance]} /preparatory)))
-    (try
-      (when (is-a ?audience [k human])
-            (not (participant-with ?audience))
-            (not (hail-own-intent ?intent))
-            (not (hailed-by ?audience))
-            (new-reason-to-hail ?intent ?audience)
-            (poll (near-enough [k talk-distance] ?audience))
-            (poll (visible ?audience))
             (poll (free-to-hail ?audience)))
       (effects (maintain-proposal {@self hail ?audience} /preparatory /quit-trying-on-fail)))))
 
