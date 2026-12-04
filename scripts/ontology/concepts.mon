@@ -18,7 +18,8 @@
         gossip-worthy     ; beliefs about a third party worth passing on
         self-disclosable  ; beliefs about oneself worth telling one getting to know him
         answer-owed       ; a line class its hearer owes an answer wherever it is said
-        answer-owed-in-talk)) ; a line class owed an answer only from one in his talk
+        answer-owed-in-talk   ; a line class owed an answer only from one in his talk
+        urgent))              ; a value whose news those close to whom it befell must hear now
 
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
   ; the sky is a quality, its own value kind.
@@ -94,17 +95,6 @@
   ; them; `property` reuses the legal-right kind above.
   (held-value
     (.. life safety trust liberty kin-loyalty privacy))
-
-  ; Life-state (@excl - one value at a time per subject). alive is the
-  ; universal default (the condition attr's default value); a dead-mint
-  ; supersedes it via @excl contradiction resolution at every channel (percept
-  ; mirror, told, read, begin-belief) with no explicit end. consumed is the
-  ; prop twin of dead - an eaten / drunk / used-up consumable - minted ongoing
-  ; and never ended, superseding the prop's default alive.
-  (condition
-    (.. alive)
-    (dead (.flags dead) (.facets gossip-worthy))
-    (.. consumed))
 
   ; Consciousness (@excl), HUMAN-NPC only - the awareness attr is listed
   ; on human-npc alone, so props never carry it. Default awake; sleep writes asleep,
@@ -752,13 +742,28 @@
     (.. sensual-act play-act social-act rest-act exertion-act toil-act devotion-act pain-act)
     ; misfortune-act: harm befalling a man with no actor - his health failing - construed from the
     ; value of the state that holds it ((construed-act misfortune-act) on the value kind).
-    (.. misfortune-act))
+    (.. misfortune-act)
+    ; bereavement-act: a death, which takes the dead man from those close to him - construed from
+    ; the value of his condition.
+    (.. bereavement-act))
 
   ; Declared after construed-act, which its misfortunes name.
   (health-situation
     (.. robust frail)
     (ailing (.construed-act misfortune-act))
     (invalid (.construed-act misfortune-act)))
+
+  ; Life-state (@excl - one value at a time per subject). alive is the
+  ; universal default (the condition attr's default value); a dead-mint
+  ; supersedes it via @excl contradiction resolution at every channel (percept
+  ; mirror, told, read, begin-belief) with no explicit end. consumed is the
+  ; prop twin of dead - an eaten / drunk / used-up consumable - minted ongoing
+  ; and never ended, superseding the prop's default alive. Declared after construed-act, which
+  ; a death names.
+  (condition
+    (.. alive)
+    (dead (.flags dead) (.facets gossip-worthy urgent) (.construed-act bereavement-act))
+    (.. consumed))
 
   ; A line's MOVE - what it does in the talk, (msg-class ?msg). Written as a qualifier of its
   ; wrapper, (msg /utterable /reply ..), else its formulaic phrase's, else its wrapper's
