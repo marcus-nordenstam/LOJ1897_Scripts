@@ -11,6 +11,7 @@
 
 
 (task {@self wed ?partner}:?wed
+  (activity (wed-occasion ?partner))
   (belief-timeout 3 h)
   (success-cond (substantial (any {@self spouse ?partner})))
   (tar [k human] @object)
@@ -70,17 +71,26 @@
   (if (and (substantial ?wh-lives) (unsubstantial (any {@self home ?wh-lives.target})))
       (then (take-home ?wh-lives.target spouse))))
 
-; (wedding-venue ?partner) - where @self weds ?partner: the venue of the wedding he hosts or ?partner
-; invited him to, or @nothing.
-(define-func wedding-venue (?partner)
+; (wed-occasion ?partner) - the wedding @self weds ?partner at: the one he hosts or ?partner invited him
+; to, or @nothing.
+(define-func wed-occasion (?partner)
   (bind @nothing ?found)
   (for-each ?held (every {? venue ?})
     (bind ?held.subject ?occ)
     (if (and (is-a ?occ [k wedding])
              (or (substantial (any {?occ host @self}))
                  (substantial (any {?partner invite-guest @self ?occ /succ /ever}))))
-        (then (bind ?held.target ?found) (break))))
+        (then (bind ?occ ?found) (break))))
   ?found)
+
+; (wedding-venue ?partner) - where @self weds ?partner: the venue of his wedding with her, or @nothing.
+(define-func wedding-venue (?partner)
+  (bind (wed-occasion ?partner) ?occ)
+  (bind @nothing ?venue)
+  (if (substantial ?occ)
+      (then (bind (any {?occ venue ?}) ?held)
+            (bind ?held.target ?venue)))
+  ?venue)
 
 ; (held-on-start-hour ?held-on) - the hour a one-off occasion begins.
 (define-func held-on-start-hour (?held-on)

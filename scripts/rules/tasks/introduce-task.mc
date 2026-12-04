@@ -8,7 +8,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self introduce ?a ?b}:?introduce
-  (exclusive-group pursuit)
   (belief-timeout 1 h)
   (tar [k human] @object)
   (aux [k human] @object)

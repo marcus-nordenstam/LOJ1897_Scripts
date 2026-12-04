@@ -4,7 +4,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self carry-home ?ware ?dest}:?carry-home
-  (exclusive-group pursuit)
   (belief-timeout 1 h)
   (tar ?)
   (aux ?)

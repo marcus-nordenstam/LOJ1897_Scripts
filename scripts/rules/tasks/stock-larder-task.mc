@@ -7,7 +7,6 @@
 
 
 (task {@self stock-larder ?kitchen}:?stock-larder
-  (exclusive-group pursuit)
   (belief-timeout 1 h)
   (tar ?)
   (and

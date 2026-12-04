@@ -11,7 +11,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self matriculate ?curriculum}:?matriculate
-  (exclusive-group pursuit)
   (belief-timeout 2 h)
   (tar [k academic-field])
   (and

@@ -18,7 +18,6 @@
 
 
 (task {@self invite-guest ?guest ?occ}:?invite-guest
-  (exclusive-group pursuit)
   (belief-timeout 15 min)
   (preconditions (knows-thing-in [k outgoing-mail-stack] (any <what-home @self>)))
   (flags preparatory)

@@ -3,7 +3,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self gamble ?venue}:?gamble
-  (exclusive-group pursuit)
   (belief-timeout 3 h)
   (tar [k pub-building] @object)
   (and

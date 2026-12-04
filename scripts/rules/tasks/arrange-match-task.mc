@@ -9,7 +9,6 @@
 
 
 (task {@self arrange-match ?daughter ?groom}:?arrange-match
-  (exclusive-group pursuit)
   (belief-timeout 1 d)
   (tar [k human] @object)
   (aux [k human] @object)

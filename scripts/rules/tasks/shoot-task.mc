@@ -6,7 +6,6 @@
 
 
 (task {@self shoot ?victim}:?shoot
-  (exclusive-group pursuit)
   (belief-timeout 5 min)
   (track-skill-level [k marksmanship])
   (tar [k human] @object)

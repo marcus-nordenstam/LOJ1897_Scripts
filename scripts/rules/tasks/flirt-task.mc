@@ -8,7 +8,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self flirt ?partner ?talk}:?flirt
-  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (construed-act social-act)
   (obs)

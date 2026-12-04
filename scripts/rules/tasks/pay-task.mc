@@ -5,7 +5,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self pay ?payee ?count}:?pay
-  (exclusive-group pursuit)
   (belief-timeout 5 min)
   (tar [k human] @object)
   (aux ?)

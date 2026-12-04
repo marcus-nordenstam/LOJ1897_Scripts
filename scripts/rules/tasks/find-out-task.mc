@@ -29,7 +29,6 @@
   ?asking)
 
 (task {@self find-out ?fact}:?find-out
-  (exclusive-group pursuit)
   (belief-timeout 2 h)
   (tar @pattern)
   (lint-waive task-no-preparation)

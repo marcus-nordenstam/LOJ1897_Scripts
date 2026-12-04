@@ -11,7 +11,6 @@
 
 
 (task {@self coerce ?victim}:?coerce
-  (exclusive-group pursuit)
   (belief-timeout 30 min)
   (track-skill-level [k illicit])
   (tar [k human] @object)
