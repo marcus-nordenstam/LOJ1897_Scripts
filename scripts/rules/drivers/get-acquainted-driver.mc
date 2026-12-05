@@ -4,7 +4,8 @@
 ; whom @self gets to know (tasks/get-acquainted-task.mc). Where that is done is the setting's
 ; (tables/propriety.mc): in a pub, at a social occasion, at work, and as a breach anywhere else. One at
 ; a time: a man he has set out to get to know he goes on getting to know while the man is still here,
-; still a stranger, and talking with him or free of another man's hail; else he sets out to get to know the nearest here
+; still a stranger, and talking with him or open to his hail - another man's hail of him he waits out, as his
+; own hail does (sync, tasks/hail-task.mc); else he sets out to get to know the nearest here
 ; (acquaint-here), tested nearest first and no further than the first who will do: not a man he is
 ; averse to (averse-to), nor one another man's hail
 ; already holds - his own hail of @self is no other man's. What he saw is what his own eyes took in; nobody is looked at afresh. Tried today: a
@@ -19,8 +20,7 @@
       (try
         (belief {@self get-acquainted ?stranger}:?get-acquainted
           (when (acquaint-here ?stranger) (not (knows-name-and-job ?stranger)) (not (averse-to ?stranger))
-                (or (in-same-talk @self ?stranger)
-                    (and (unsubstantial (sync-read hail ?stranger)) (open-to-hail ?stranger))))
+                (or (in-same-talk @self ?stranger) (open-to-hail ?stranger)))
           (declare-utility want (below tell-gossip))
           (effects (maintain-proposal {@self get-acquainted ?stranger} /quit-trying-on-fail
                                       [/cost (pursuit-cost ?stranger)]))))
