@@ -5,9 +5,6 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self FORCE-ENTRY ?door}:?FORCE-ENTRY
-  (flags salient)
-  (salient-after 2 h)
-  (salient-around 100 1 h)
   (motor body-motor)
   (track-skill-level [k illicit])
   (tar [k door] @object) (duration (seconds 2 min))
