@@ -38,7 +38,7 @@
   (telling
     (.. boast-telling share-telling risky-telling trouble-telling indecorous-telling))
 
-  ; Sidedness. Used by sided actions (REACH_FOR, GRASP, ARM_DRINK, ...) to
+  ; Sidedness. Used by sided actions (REACH-FOR, GRASP, SERVE ..) to
   ; designate which arm/hand engages. The (side ?x) rule-function evaluates
   ; to one of these by reading /side off the symbol's kind.
   (side
