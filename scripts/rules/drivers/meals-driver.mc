@@ -149,7 +149,7 @@
 
 ; (PROVISIONING - the cook keeping the kitchen larder stocked - lives in
 ; drivers/provisioning-driver.mc; the general carry-to-a-place chain in
-; thinks/bring_think.mc. Meals only EAT here.)
+; tasks/carry-home-task.mc. Meals only EAT here.)
 
 ; (EATING OUT is folded into the unified eat aspect above: want-eat-out-pub /
 ; want-eat-out-restaurant propose {@self eat [k supper] <venue>}, and the eat task walks
