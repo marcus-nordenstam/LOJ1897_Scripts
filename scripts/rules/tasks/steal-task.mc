@@ -17,7 +17,7 @@
   (tar ?)
   (aux ?)
   (construed-act appropriation-act wrong-act suffer-loss-act) (theme thief-to) (contradicts property)
-  (flags reportable-crime blackmailable)
+  (flags reportable-crime blackmailable other-party)
   (and
     ; not at a source -> head to a shop @self KNOWS that stocks the kind.
     (try

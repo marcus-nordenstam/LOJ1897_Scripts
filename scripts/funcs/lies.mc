@@ -96,7 +96,7 @@
   (+ (indecorum-cost ?belief ?listener ?audience) (ill-of-dead-cost ?belief) (telling-risk ?belief ?listener)))
 
 ; (costly-said ?draft ?listener) - the beliefs the line ?draft says that cost @self anything to tell
-; ?listener (disclosure-cost), and every one kept for a crime, which he tells nobody (crime-kept);
+; ?listener (disclosure-cost), and every one kept for a crime, which the vet always weighs (crime-kept);
 ; empty when it costs nothing, the vet's fast path.
 (define-func costly-said (?draft ?listener)
   (bind [] ?costly)
@@ -229,7 +229,7 @@
 
 ; (elsewhere-lies ?subject ?when) - the places ?subject could be said to have been during ?when: each
 ; place his habit puts him then, and his home. His own ordinary life with one detail moved, as real lies
-; are; the vet keeps the one no listener can contradict.
+; are; the vet keeps the one least likely caught. What else he could say he was doing is activity-lies.
 (define-func elsewhere-lies (?subject ?when)
   (bind [] ?places)
   (for-each ?habit (every {?subject /pres frequent ? ?} (where (part-during @o.auxiliary ?when)))
@@ -237,6 +237,25 @@
   (bind (any {?subject /pres home ?}) ?home)
   (if (substantial ?home) (then (bind (concat ?places ?home.target) ?places)))
   ?places)
+
+; (activity-lies ?where) - the acts @self could say the subject of ?where, a clause that puts him
+; somewhere, was doing in its time instead: each activity alibi_activities names, at each place of its
+; kind @self knows of, or at none. An act he never did, as caught-chance weighs it, invites the question.
+(define-func activity-lies (?where)
+  (bind ?where.subject ?subject)
+  (bind (what-interval ?where) ?when)
+  (bind @nothing ?place)
+  (bind [] ?claims)
+  (bind [] ?venues)
+  (for-each-row alibi_activities [/act ?act] [/venue ?venue]
+    (cond (case (is-kind ?venue)
+                (for-each ?known (every {? address ?} (where (is-a @o.subject ?venue)) [/limit k-memories-weighed])
+                  (bind (concat ?venues ?known.subject) ?venues)))
+          (else (bind (concat ?claims ?act) ?claims))))
+  (for-each ?place ?venues
+    (for-each-row alibi_activities [/act ?act] [/venue ?venue]
+      (if (and (is-kind ?venue) (is-a ?place ?venue)) (then (bind (concat ?claims ?act) ?claims)))))
+  ?claims)
 
 ; (shade-stance ?belief ?reversed) - the stance or bond ?belief holds, shaded: a stance band to the same
 ; level of the opposite sign when ?reversed (hate - "Liked him well enough"), else stepped toward

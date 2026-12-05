@@ -5,7 +5,8 @@
 ;   from a fixed point, "my son", else his kind;
 ; - a place by its own name, which rides in its address; else a relation from a fixed point, "my house",
 ;   "Bob's work"; a room, or any part within a place, by its kind within its premises described so, "the
-;   bedroom in my house"; else its address.
+;   bedroom in my house"; else its address;
+; - a thing by whose it is, the speaker's or the listener's, "my knife", else as the codec says it.
 ; @self and the one the line is said to are the codec's, @i and @you.
 
 ; How far up the spatial memory a part's premises are sought.
@@ -21,6 +22,9 @@
   (bind [] ?descriptions)
   (for-each ?place (said-places ?draft)
     (bind (concat ?descriptions [[?place (place-description ?place ?draft ?listener)]]) ?descriptions))
+  (for-each ?thing (said-things ?draft)
+    (bind (thing-description ?thing ?draft ?listener) ?described)
+    (if (substantial ?described) (then (bind (concat ?descriptions [[?thing ?described]]) ?descriptions))))
   (bind (said-persons ?draft) ?pending)
   (repeat k-description-passes
     (bind [] ?named)
@@ -94,6 +98,25 @@
   (for-each ?other (namesakes ?man)
     (if (not (reported ?other)) (then (bind (concat ?others [?other]) ?others))))
   ?others)
+
+; (thing-description ?thing ?line ?listener) - the thing ?thing as @self says it in the line ?line to
+; ?listener: by its owner, @self or ?listener, when it is the one thing of its kind he owns and no clause
+; of the line says whose it is ("it is mine" is never "my knife is mine"), (o <kind> {<owner> /pres own
+; @o}); @nothing when no owner says it, or when the line is a formulaic, which says a heard fact back as
+; it was heard.
+(define-func thing-description (?thing ?line ?listener)
+  (bind (kind ?thing) ?kind)
+  (bind (matches ?line (formulaic ?..)) ?owner-said)
+  (for-each ?clause (said-clauses ?line)
+    (if (and (eq ?clause.label own) (eq ?clause.target ?thing)) (then (bind @true ?owner-said))))
+  (bind @nothing ?described)
+  (if (not ?owner-said)
+      (then (for-each ?owned (every {? /pres own ?thing})
+              (bind ?owned.subject ?owner)
+              (if (and (< (fixed-point-rank ?owner ?listener) k-named-fixed-point-rank)
+                       (= (held-among ?owner own ?kind @nothing) 1))
+                  (then (bind (quote (o ?kind {?owner /pres own @o})) ?described) (break))))))
+  ?described)
 
 ; (relation-description ?held) - the one the belief ?held targets, said by it from its holder:
 ; (o {<holder> /pres <label> @o}).
