@@ -24,6 +24,16 @@
                 (maintain-proposal {@self find-room ?x (place-holding ?x)}))
           (else (maintain-proposal {@self find-thing ?x})))))
 
+; (sought-in-vain ?who ?since) - @self searched for ?who and failed to find him since ?since, an act or
+; intent of his, began.
+(define-func sought-in-vain (?who ?since)
+  (bind (start-time ?since) ?began)
+  (bind @false ?vain)
+  (for-each ?find-person (every {@self find-person ?who ? /fail /ever})
+    (if (>= (start-time ?find-person) ?began)
+        (then (bind @true ?vain) (break))))
+  ?vain)
+
 ; He stands inside ?place, a building or a unit.
 (precondition inside (?place)
   (condition (within-place @self ?place))

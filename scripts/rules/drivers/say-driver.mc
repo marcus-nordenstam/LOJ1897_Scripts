@@ -10,7 +10,9 @@
 ;     preconditions take him out of any talk he is in and walk him up to the man until he sees him
 ;     and would be heard (sees-within-earshot, funcs/preconditions.mc) - NOBODY HAILS A MAN HE
 ;     CANNOT SEE - finding him first when he does not know where he is (go-to's placed), the hail
-;     standing until the two are talking. A hail that fails is made again once what admitted
+;     standing until the two are talking. Searched for in vain since he meant the line (sought-in-vain,
+;     funcs/preconditions.mc), a man is hailed for it only once @self learns where he is (placed). A hail
+;     that fails is made again once what admitted
 ;     it has changed - the man moved off and is walked up to again, or the hail he could not answer is
 ;     over - so a man who was not where he was thought to be is sought; one who cannot be found is not
 ;     told. A man he has parted from - a talk of theirs over, a hail of his turned down or unanswered -
@@ -89,6 +91,7 @@
             (not (hail-own-intent ?intent))
             (not (hailed-by ?audience))
             (new-reason-to-hail ?intent ?audience)
+            (or (placed ?audience) (not (sought-in-vain ?audience ?intent)))
             (poll (free-to-hail ?audience)))
       (effects (maintain-proposal {@self hail ?audience} /preparatory /quit-trying-on-fail)))))
 
