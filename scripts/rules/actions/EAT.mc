@@ -7,6 +7,8 @@
 ; timestep is the whole act. His body is charged as he eats (charge-body), so he feels the meal as he
 ; eats it, not at the next hour.
 ;
+; It runs on the mouth as well as the body: a man does not talk with his mouth full, so a line waits
+; for the bite.
 ; ?food is @consumed: once eaten the memory holds its kind, {@self EAT [k pie]}, what he ate.
 ; ?owner is the wronged party when the food is STOLEN, 0 when it is his own; a non-zero ?owner
 ; lands on the crime ledger.
@@ -16,7 +18,7 @@
 (action {@self EAT ?food ?owner}:?EAT
   (construed-act sensual-act)
   (tar [k food] @object @consumed)
-  (motor body-motor)
+  (motor body-motor mouth-motor)
   (belief-timeout 30 min)
   (duration (seconds (* k-bite-minutes (attr ?food bites)) min))
   (effects
