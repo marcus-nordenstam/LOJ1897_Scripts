@@ -19,7 +19,8 @@
         self-disclosable  ; beliefs about oneself worth telling one getting to know him
         answer-owed       ; a line class its hearer owes an answer wherever it is said
         answer-owed-in-talk   ; a line class owed an answer only from one in his talk
-        urgent))              ; a value whose news those close to whom it befell must hear now
+        urgent                ; a value whose news those close to whom it befell must hear now
+        private-space))       ; a room only those whose premises it is go into: a back office, a study
 
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
   ; the sky is a quality, its own value kind.

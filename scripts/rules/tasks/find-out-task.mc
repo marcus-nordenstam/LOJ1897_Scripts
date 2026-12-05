@@ -63,13 +63,3 @@
   (cond (case (is-object ?fact) (none {@self wonder ?fact}))
         (case (and (is-clause ?fact) (unknown (start-time ?fact))) (found-when ?fact))
         (else (substantial (any ?fact)))))
-
-; (sought-in-vain ?who ?find-out) - @self searched for ?who and failed to find him since he set out to
-; find out by ?find-out.
-(define-func sought-in-vain (?who ?find-out)
-  (bind (start-time ?find-out) ?began)
-  (bind @false ?vain)
-  (for-each ?find-person (every {@self find-person ?who ? /fail /ever})
-    (if (>= (start-time ?find-person) ?began)
-        (then (bind @true ?vain) (break))))
-  ?vain)

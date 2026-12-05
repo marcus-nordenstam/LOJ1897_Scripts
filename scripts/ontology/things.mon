@@ -803,7 +803,9 @@
         ; room (where a gentleman drinks port and reads in the
         ; evening). drawing-room: formal sitting room for receiving
         ; callers. back-office: commercial-building private workspace.
-        (.. study drawing-room back-office)
+        (study (.facets private-space))
+        (.. drawing-room)
+        (back-office (.facets private-space))
         ; A room a household passes through to reach the others, and does not stay in.
         (circulation-room
           (.. hallway staircase foyer)))
