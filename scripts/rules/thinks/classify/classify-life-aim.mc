@@ -8,11 +8,12 @@
 ; Reads devoutness, rootedness, the wealth/decorum floats via (any ..).target, the situation bands
 ; + (present ...) via (believes ...), whether he remembers ever worshipping (any {@self WORSHIP
 ; /ever}), and the friend count via (count (every ..)). Gated on wealth, decorum and the social
-; trajectory being derived.
+; trajectory being derived, and taken afresh each month.
 ; ----------------------------------------------------------------------------
 
 (think classify-life-aim
   (cooldown 1 m try-once)
+  (cease-after-fire)
   (rng-stream behaviour)
 
   (belief {@self compassion ?compassion}
