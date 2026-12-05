@@ -2,7 +2,7 @@
 ; feast-driver - a hungry man bound to attend an occasion that is on, held where he knows food is kept -
 ; a wedding's feast in the house it is held in - eats there when a meal's hour comes (meal-of-hour)
 ; rather than going home for it, the meal at home never outbidding it: the meal of the hour at the
-; venue (tasks/eat-task.mc), a part of the occasion, which offers eating (tables/activity-roles.mc),
+; venue (tasks/eat-task.mc), a part of the occasion, which allows a meal (ontology/concepts.mon),
 ; until he eats at its table, whose meal is started within it (thinks/table-meal-think.mc). A household's own meal at its home's table is the meal
 ; drivers' (drivers/meals-driver.mc).
 ; ----------------------------------------------------------------------------

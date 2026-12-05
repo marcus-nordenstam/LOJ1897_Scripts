@@ -1,13 +1,12 @@
 ; ----------------------------------------------------------------------------
 ; seek-loan ?creditor - ask the creditor for a loan and strike it (TAKE-LOAN records the debt): there
-; and then when the two are talking, else at the home @self knows for him, called on for it. A
-; conversation act, it is a part of the talk he asks it in (part-of, funcs/activities.mc): a man
+; and then when the two are talking, else at the home @self knows for him, called on for it. An
+; act a talk allows, it is a part of the talk he asks it in (part-of, funcs/activities.mc): a man
 ; talking with his friend asks him there, and never leaves him to call at his home for it.
 ; ----------------------------------------------------------------------------
 
 (task {@self seek-loan ?creditor}:?seek-loan
   (belief-timeout 2 h)
-  (flags conversation)
   (tar [k human] @object)
   (and
     (try

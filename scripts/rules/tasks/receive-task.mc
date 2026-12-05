@@ -13,7 +13,6 @@
 (task {@self receive ?giver}:?receive
   (activity (what-exchange ?giver))
   (belief-timeout 15 min)
-  (flags conversation)
   (tar [k human] @object)
   (success-cond (substantial (tolerate (bb-any ?receive bbk-received))))
   (failure-cond (substantial (any {?giver condition [k dead]})))

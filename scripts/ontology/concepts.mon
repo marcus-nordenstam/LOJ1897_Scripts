@@ -23,6 +23,7 @@
         answer-owed-in-talk   ; a line class owed an answer only from one in his talk
         urgent                ; a value whose news those close to whom it befell must hear now
         private-space         ; a room only those whose premises it is go into: a back office, a study
+        customer-space        ; premises whose shift has customers: a pub, a shop
         ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label
         ; does"), a label's or its value's kind's; a label with none is a public fact. boast earns the
         ; teller the listener's good opinion, share brings them closer, risky could get back or be used
@@ -34,14 +35,7 @@
         ; siblings, the step-relations with them; kin-group his blood relations, his children with
         ; them, never his spouse; immediate-family-group his spouse and children; in-laws-group. Each
         ; is named -group apart from the family object (family, birth-family).
-        birth-family-group kin-group immediate-family-group in-laws-group
-        ; What an act or an activity is to an activity a man takes part in: an act whose label carries
-        ; one is a PART of an activity that offers it, and so is an activity whose kind carries one
-        ; while every man taking part in it takes part in that one too (tables/activity-roles.mc,
-        ; funcs/activities.mc). conversation: a hail and its answers, a reply, a question, a catch-up,
-        ; gossip, small talk, a flirt, getting acquainted, an introduction - and a talk; eating: a
-        ; meal's eating, and a meal.
-        conversation eating))
+        birth-family-group kin-group immediate-family-group in-laws-group))
 
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
   ; the sky is a quality, its own value kind.
@@ -397,8 +391,10 @@
   (abstract-object
     ; Activities - a shared thing several men take part in: a game, an occasion, a talk. Each is held
     ; at its VENUE ({<activity> venue <place>}): an occasion's is prescribed, a talk's is wherever it
-    ; began, the smallest space holding its participants. What each kind offers is declared in the
-    ; corpus (tables/activity-roles.mc, funcs/activities.mc).
+    ; began, the smallest space holding its participants. Each kind declares its own acts, (.primary
+    ; ..), per role where it has roles ({@self take-part <activity> <role>}), and what may be done as
+    ; a part of it, (.allows ..): acts, and child activities with everything they allow and their
+    ; primary acts (funcs/activities.mc). A kind that declares neither takes its nearest ancestor's.
     (activity
       ; Games - the thing one plays (a hand of cards, a frame of billiards). A
       ; game is a group activity OBJECT: each occasion is a per-mind game object
@@ -437,8 +433,16 @@
       ; concluded {<host> invite-guest @self <occ> /succ} (guest).
       (occasion (.anchors host held-on)
         (.decorations (.states host venue held-on))
-        (.. dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day)
-        (meal (.anchors venue held-on) (.price 5) (.flags eating)
+        (wedding (.primary attend) (.allows talk meal))
+        (dinner-party (.primary attend) (.allows talk meal))
+        (engagement-party (.primary attend) (.allows talk meal))
+        (birthday-party (.primary attend) (.allows talk meal))
+        (sporting-occasion (.primary attend))
+        (church-service (.primary attend))
+        (market-day (.primary attend))
+        ; A household's meal is attended at its table (drivers/household-table-driver.mc); any meal
+        ; is eaten.
+        (meal (.anchors venue held-on) (.price 5) (.primary eat attend) (.allows talk)
           (.decorations (.states occasion))
           (.. breakfast lunch luncheon dinner tea-meal supper)))
 
@@ -448,6 +452,8 @@
       ; man working his hours there as its worker, anyone else, where the venue's kind has customers,
       ; as its customer, each by what he himself knows (funcs/activities.mc).
       (shift (.anchors org held-on)
+        (.primary (.worker work) (.customer go-drink buy))
+        (.allows talk (.customer meal))
         (.decorations (.states org venue held-on)))
 
       ; Talks - a talk between people. ONE bodiless abs object, created when the talk
@@ -456,14 +462,17 @@
       ; taking part), where and when ({<conv> venue <space> /i <began> <ended>}) and the
       ; activity it was started within ({<conv> occasion <activity>}), said instead of the venue when
       ; held. The live contract between the participants is its public bb (funcs/talk.mc).
-      (talk (.anchors participant (.prefer occasion venue)) (.flags conversation)
+      (talk (.anchors participant (.prefer occasion venue))
+        (.primary attend-talk)
+        (.allows hail take-up turn-down respond receive catch-up find-out inquire flirt get-acquainted
+                 introduce smalltalk tell-gossip seek-loan bribe pay exchange)
         (.decorations (.states participant venue occasion)))
 
       ; Exchanges - a thing handed from one man to another in a talk they are both in: ONE bodiless
       ; abs object the giver invents as he makes his offer. It is known by its offer record on its
       ; public board, the giver and the man offered (funcs/exchange.mc), and it is done in words in
-      ; the talk, so it is part of it (conversation).
-      (exchange (.flags conversation)))
+      ; the talk, so it is part of it.
+      (exchange (.primary (.giver give) (.receiver receive))))
 
     ; Families - a couple and their children, a mental object in each mind that knows of it,
     ; known by who is in it ({<family> member <person>}). A man holds the family he was born into,
@@ -609,9 +618,9 @@
     (.. pub-patron))
 
   ; The part a man takes in an activity, {@self take-part <activity> <role>}: how he comes to hold it
-  ; and the acts it offers are declared per activity kind (funcs/activities.mc).
+  ; and its own acts are declared on each activity kind (.primary ..), per role.
   (activity-role
-    (.. worker customer))
+    (.. worker customer giver receiver))
 
   ; level grades a human, or a job / org-pos - the seniority WITHIN a position,
   ; orthogonal to the job KIND. A trainee clerk is {@self job ?j} + {?j level trainee}.

@@ -10,7 +10,6 @@
 
 (task {@self pay ?payee ?amount}:?pay
   (belief-timeout 5 min)
-  (flags conversation)
   (tar [k human] @object)
   (aux ?)
   (obs)

@@ -6,7 +6,7 @@
 ; says one thing where its audience can hear it. A man is in a talk while he holds
 ; {<talk> participant @self}: a hail taken up or a take-up begins it, and it ends when he is
 ; alone in it, sees nobody else in it, or has taken his leave (thinks/talk-over-think.mc). Nothing
-; he does keeps it: take-talk-spot only keeps his body with the others.
+; he does keeps it: attend-talk only keeps his body with the others.
 ;
 ; A TALK is ONE object, shared (share-object): the opener invents it, and every participant
 ; holds his own copy of it, linked to the one the world keeps. Its public board is what keeps the
@@ -454,7 +454,7 @@
 ; A BUSY LINE tells whom it is said to that its speaker is busy: a hail turned down, or a talk
 ; broken off, for a top-task of his that outbid it - the busy refusal naming it, the curt refusal naming
 ; nothing (drivers/answer-hail-driver.mc), and the excuse he goes with, attending's closing
-; (tasks/take-talk-spot-task.mc) or the goodbye before he hails another (out-of-talk,
+; (tasks/attend-talk-task.mc) or the goodbye before he hails another (out-of-talk,
 ; funcs/preconditions.mc). Turned down or left, the two men are left the same. The man it was said to
 ; holds the speaker BUSY ({?speaker busy ?line}, note-busy, funcs/speech.mc) until he sees him idle or
 ; dwelling away from where he said it (holds-busy), and hails him only then. The speaker, when the line
@@ -1698,7 +1698,7 @@
 (define-const k-hail-reach 2.0)
 
 ; How far a man in a talk stands from whom he talks to, box to box: no nearer than the first, no
-; further than the second (tasks/take-talk-spot-task.mc).
+; further than the second (tasks/attend-talk-task.mc).
 (define-const k-talk-spot-near-m 1.0)
 
 ; How far back a man looks for an episode to reckon a time he no longer knows from.

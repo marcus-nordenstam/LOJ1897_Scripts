@@ -6,8 +6,8 @@
 ; the day, as the men eating at it know it (thinks/table-meal-think.mc): its venue is the table he eats
 ; at, the one nearest him in the room, or the room itself where it holds none (table-at). A man takes
 ; part in a meal by eating at it (dines-at), so whom he sees eating there takes part in it too. Eating
-; is the meal's own act (tasks/eat-task.mc); the meal offers eating and conversation among its eaters
-; (tables/activity-roles.mc), and a talk two eaters have at it is started within it.
+; is the meal's own act (tasks/eat-task.mc); the meal allows talk among its eaters (its (.allows ..),
+; ontology/concepts.mon), and a talk two eaters have at it is started within it.
 ; ----------------------------------------------------------------------------
 
 ; (meal-at ?meal ?place) - the meal of the kind ?meal @self eats at ?place, as he knows it: the one held

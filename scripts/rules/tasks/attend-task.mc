@@ -13,7 +13,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self attend ?occ}:?attend
-  (activity ?occ)
   (belief-timeout 3 h)
   (construed-act social-act)
   (tar [k occasion] @object)

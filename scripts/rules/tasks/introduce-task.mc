@@ -10,7 +10,6 @@
 
 (task {@self introduce ?a ?b}:?introduce
   (belief-timeout 1 h)
-  (flags conversation)
   (tar [k human] @object)
   (aux [k human] @object)
   (preemptive-or

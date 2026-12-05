@@ -1,24 +1,23 @@
 ; ----------------------------------------------------------------------------
-; activities.mc - the ACTIVITIES a man takes part in: where each is held (its VENUE), the ROLES its kind
-; has and each role's OWN ACT, and what each kind OFFERS.
+; activities.mc - the ACTIVITIES a man takes part in: where each is held (its VENUE), and what its kind
+; declares (ontology/concepts.mon): its PRIMARY acts and what it ALLOWS.
 ;
 ; Every activity is held at a venue, {<activity> venue <place>}: an occasion's is prescribed, a shift's
 ; is the workplace building, a meal's the table it is eaten at (the room, where it holds none), a talk's
 ; the smallest space holding its participants when it began (talk-venue, funcs/talk.mc).
-; An activity kind has ROLES: how each is held (a role's own think, or his own act of it) and its OWN
-; ACT - attending the wedding, attending the talk, eating at the meal, working the shift
-; (tables/activity-roles.mc). An own act is the activity's: its (activity ..) names it, or, for a role
-; held as {@self take-part <activity> <role>}, the roles table does (role-activity, asked by task
-; selection). Each kind OFFERS acts (activity_offers): by their part - the activity-part flags
-; (conversation, eating) an act's label carries (its (flags ..)) - and by label, a row of @false taking
-; one out. An act is a
-; PART of an activity he takes part in when the activity offers it and every object of it is in the
-; activity (part-of, asked by task selection for a task that is no activity's own act): a man by taking
-; part in it as @self knows it, a thing by lying within its venue. An activity is a part the same way,
-; live: a talk of an activity offering conversation, while every man in it takes part in that one too
-; (within-activity). A part competes with the activity's other parts, never with its own acts or those
-; of what it is part of; an act that is no part of it competes with his whole part in it, and winning
-; ends it.
+; An activity kind declares its PRIMARY acts, (.primary ..), per role where it has roles held as
+; {@self take-part <activity> <role>} - attending the wedding, attending the talk, eating at the meal,
+; working the shift - and what it ALLOWS, (.allows ..): acts, and child activities, which allow what
+; they allow and their primary acts too. An own act is the activity's: its (activity ..) names it, or
+; an object of it is an activity whose kind names it primary, or the kind of one he holds a role in
+; does (role-activity, asked by task selection). An act is a PART of an activity he takes part in when
+; the activity allows it and every object of it is in the activity (part-of, asked by task selection
+; for a task that is no activity's own act): a man by taking part in it as @self knows it, a thing by
+; lying within its venue; task selection adds the third test, that it takes no motor from the
+; activity's primary act now. An activity is a part the same way, live: a talk of an activity allowing
+; talk, while every man in it takes part in that one too (within-activity). A part competes with the
+; activity's other parts, never with its own acts or those of what it is part of; an act that is no
+; part of it competes with his whole part in it, and winning ends it.
 ; ----------------------------------------------------------------------------
 
 ; (take-role ?activity ?role) - @self takes part in ?activity in ?role, unless he does already.
@@ -43,70 +42,55 @@
   (bind (any {?activity venue ?}) ?vo-venue)
   (flip (is-belief ?vo-venue) ?vo-venue.target @nothing))
 
-; (role-activity ?label ?target ?aux) - the activity @self holds a role in whose own act is the act ?label
-; on ?target and ?aux, every object of it in the activity; @nothing when none is.
+; (role-activity ?label ?target ?aux) - the activity the act ?label on ?target and ?aux is the own act
+; of: an object of it that is an activity whose kind names it primary (attend ?occ, attend-talk ?talk),
+; else one @self holds a role in whose kind names it primary for that role, every object of it in the
+; activity; @nothing when none is.
 (define-func /role-activity role-activity (?label ?target ?aux)
   (bind @nothing ?ra-own)
-  (for-each ?ra-part (every {@self take-part ? ?})
-    (if (and (role-own-act ?ra-part.target ?ra-part.auxiliary ?label)
-             (objects-in ?target ?aux ?ra-part.target))
-        (then (bind ?ra-part.target ?ra-own) (break))))
+  (for-each ?ra-object [?target ?aux]
+    (if (and (is-object ?ra-object) (is-a ?ra-object [k activity])
+             (activity-primary ?ra-object ?label (role-in ?ra-object)))
+        (then (bind ?ra-object ?ra-own) (break))))
+  (if (unsubstantial ?ra-own)
+      (then
+        (for-each ?ra-part (every {@self take-part ? ?})
+          (if (and (activity-primary ?ra-part.target ?label ?ra-part.auxiliary)
+                   (objects-in [?target ?aux] ?ra-part.target))
+              (then (bind ?ra-part.target ?ra-own) (break))))))
   ?ra-own)
 
-; (role-own-act ?activity ?role ?label) - the act ?label is the own act of ?role in ?activity, as the
-; roles table has it for its kind and the kind of its venue.
-(define-func role-own-act (?activity ?role ?label)
-  (bind (venue-of ?activity) ?roa-venue)
-  (bind @false ?roa-own)
-  (for-each-row activity_roles [/activity ?roa-kind] [/venue ?roa-venue-kind] [/role ?roa-role] [/act ?roa-act]
-    (if (and (eq ?roa-act ?label) (eq ?roa-role ?role) (is-a ?activity ?roa-kind)
-             (is-object ?roa-venue) (is-a ?roa-venue ?roa-venue-kind))
-        (then (bind @true ?roa-own) (break))))
-  ?roa-own)
-
-; (has-role-at ?venue ?role) - an activity held at ?venue has the role ?role: a row of activity_roles
-; for the kind of ?venue.
-(define-func has-role-at (?venue ?role)
-  (bind @false ?hra-has)
-  (for-each-row activity_roles [/venue ?hra-kind] [/role ?hra-role]
-    (if (and (eq ?hra-role ?role) (is-a ?venue ?hra-kind))
-        (then (bind @true ?hra-has) (break))))
-  ?hra-has)
+; (role-in ?activity) - the role @self holds in ?activity, or @nothing.
+(define-func role-in (?activity)
+  (bind (any {@self take-part ?activity ?}) ?ri-held)
+  (flip (is-belief ?ri-held) ?ri-held.auxiliary @nothing))
 
 ; (part-of ?label ?target ?aux) - the deepest activity @self takes part in that the act ?label on ?target
-; and ?aux is a part of: it offers the act, and every object of it is in it. @false when one he takes
-; part in offers the act but its objects are in none of them - a question put to a man at none, the
-; search for him: doing it takes him out; @nothing when none offers it.
+; and ?aux is a part of: it allows the act, and every object of it is in it. @false when one he takes
+; part in allows the act but its objects are in none of them - a question put to a man at none, the
+; search for him: doing it takes him out; @nothing when none allows it.
 (define-func /part-of part-of (?label ?target ?aux)
-  (bind (offered-anywhere ?label) ?po-offered)
-  (bind (flip ?po-offered (activity-among ?label [?target ?aux] @nothing) @nothing) ?po-part)
+  (bind (allowed-anywhere ?label) ?po-allowed)
+  (bind (flip ?po-allowed (activity-among ?label [?target ?aux] @nothing) @nothing) ?po-part)
   (cond (case (substantial ?po-part) ?po-part)
-        (case (and ?po-offered (substantial (activity-among ?label [] @nothing))) @false)
+        (case (and ?po-allowed (substantial (activity-among ?label [] @nothing))) @false)
         (else @nothing)))
 
-; (offered-anywhere ?label) - some activity kind offers the act ?label to some role (activity_offers).
-(define-func offered-anywhere (?label)
-  (bind @false ?oa-offered)
-  (for-each-row activity_offers [/offer ?oa-row] [/part ?oa-part]
-    (if (and ?oa-part (offer-names ?oa-row ?label))
-        (then (bind @true ?oa-offered) (break))))
-  ?oa-offered)
-
-; (activity-with ?other) - the deepest activity @self takes part in that offers conversation and that
-; ?other takes part in too, as @self knows it: a talk the two begin is started within it.
+; (activity-with ?other) - the deepest activity @self takes part in that allows a talk and that ?other
+; takes part in too, as @self knows it: a talk the two begin is started within it.
 (define-func activity-with (?other)
-  (activity-among [k conversation] [?other] @nothing))
+  (activity-among [k talk] [?other] @nothing))
 
-; (activity-holding ?place) - the deepest activity @self takes part in that offers eating and is held
+; (activity-holding ?place) - the deepest activity @self takes part in that allows a meal and is held
 ; where ?place, a table or a room, lies, as @self knows it: a meal at a table there is started within it.
 (define-func activity-holding (?place)
-  (activity-among [k eating] [?place] @nothing))
+  (activity-among [k meal] [?place] @nothing))
 
 ; (activity-among ?offer ?objects ?besides) - the deepest activity @self takes part in as he knows it - a
 ; role he holds (a guest's or host's: his obligation to attend an occasion that is on), the talk he is in,
-; or one a running task of his is the own act or a part of - that offers ?offer (an act label, an
-; activity-part flag, or an activity's kind) and holds every one of ?objects (objects-in), and is not ?besides,
-; one of its kind or one started within it; @nothing when there is none.
+; or one a running task of his is the own act or a part of - that allows ?offer (an act label or an
+; activity's kind) and holds every one of ?objects (objects-in), and is not ?besides, one of its kind or
+; one started within it; @nothing when there is none.
 (define-func activity-among (?offer ?objects ?besides)
   (bind @nothing ?aa-deepest)
   (for-each ?aa-part (every {@self take-part ? ?})
@@ -127,11 +111,12 @@
   ?aa-deepest)
 
 ; (deeper-fitting ?activity ?offer ?objects ?besides ?than) - ?activity when he is at it (takes-part: a man
-; on his way to his shift is not yet at it), it offers ?offer, holds ?objects, is not ?besides, one of its
+; on his way to his shift is not yet at it), it allows ?offer, holds ?objects, is not ?besides, one of its
 ; kind or one started within it, and is deeper than ?than (deeper-activity); else ?than.
 (define-func deeper-fitting (?activity ?offer ?objects ?besides ?than)
   (bind ?than ?df-deepest)
-  (if (and (not (one-with ?activity ?besides)) (takes-part @self ?activity) (offers ?activity ?offer)
+  (if (and (not (one-with ?activity ?besides)) (takes-part @self ?activity)
+           (activity-allows ?activity ?offer (role-in ?activity))
            (objects-in ?objects ?activity))
       (then (bind (deeper-activity ?activity ?than) ?df-deepest)))
   ?df-deepest)
@@ -145,40 +130,16 @@
 ; (within-activity ?activity) - the activity ?activity is PART OF now, as @self holds it, which task
 ; selection follows up to the one part of none, its lineage: two top-tasks never compete when one's
 ; activity is the other's or in its lineage; two siblings within one parent do. An activity whose kind
-; carries an activity-part flag (a talk, a meal, an exchange) and whose men taking part he knows is part
-; of the deepest activity he takes part in that offers it and that every one of them takes part in - the
+; some activity kind allows (a talk, a meal, an exchange) and whose men taking part he knows is part of
+; the deepest activity he takes part in that allows it and that every one of them takes part in - the
 ; supper two men in a talk sit down to eat at, the talk a thing is handed over in - and of none while
 ; there is none; any other is part of the one it was started within (started-within).
 (define-func /activity-parent within-activity (?activity)
   (bind (activity-men ?activity) ?wa-participants)
   (bind (started-within ?activity) ?wa-within)
-  (if (and (has-flag (kind ?activity) conversation eating) (> (count ?wa-participants) 0))
+  (if (and (allowed-anywhere (kind ?activity)) (> (count ?wa-participants) 0))
       (then (bind (activity-among (kind ?activity) ?wa-participants ?activity) ?wa-within)))
   ?wa-within)
-
-; (offers ?activity ?offer) - ?activity offers ?offer, an act label, an activity-part flag or an
-; activity's kind, to @self in the role he holds in it: a row of activity_offers for its kind, for every
-; role ([k activity-role]) or his, naming the label or an activity-part flag it carries, and no row of
-; @false naming the label.
-(define-func offers (?activity ?offer)
-  (bind (any {@self take-part ?activity ?}) ?of-held)
-  (bind (flip (is-belief ?of-held) ?of-held.auxiliary [k activity-role]) ?of-role)
-  (bind @false ?of-offered)
-  (bind @false ?of-excluded)
-  (for-each-row activity_offers [/activity ?of-kind] [/role ?of-row-role] [/offer ?of-row] [/part ?of-part]
-    (if (and (is-a ?activity ?of-kind) (or (eq ?of-row-role [k activity-role]) (eq ?of-row-role ?of-role))
-             (offer-names ?of-row ?offer))
-        (then (bind (or ?of-offered ?of-part) ?of-offered)
-              (bind (or ?of-excluded (not ?of-part)) ?of-excluded))))
-  (and ?of-offered (not ?of-excluded)))
-
-; (offer-names ?row ?offer) - an offer row ?row names ?offer: the same label or part, or an
-; activity-part flag the label or the kind ?offer carries.
-(define-func offer-names (?row ?offer)
-  (cond (case (is-kind ?row)
-              (flip (is-kind ?offer) (or (is-a ?offer ?row) (has-flag ?offer ?row)) (has-flag ?offer ?row)))
-        (case (is-kind ?offer) @false)
-        (else (eq ?row ?offer))))
 
 ; (objects-in ?objects ?activity) - every one of ?objects, the args of an act or the men taking part in
 ; an activity, is in ?activity (object-in).

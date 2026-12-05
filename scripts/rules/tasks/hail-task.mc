@@ -8,9 +8,9 @@
 ; else a new one the opening makes, on whose board neither goes. The opening said
 ; to its end IS the hail: that talk's record of ?partner says he is hailed, by @self (bbk-hail,
 ; boards/talk.mc), and the hail keeps that talk. ?partner answers it on
-; that record, taken or turned-down, and @self clears it when his hail is over. A conversation act
-; (flags conversation), it is a part of the deepest activity the two take part in that offers
-; conversation (part-of, funcs/activities.mc), and the talk it opens is started within that activity
+; that record, taken or turned-down, and @self clears it when his hail is over. An act a talk allows
+; (ontology/concepts.mon), it is a part of the deepest activity the two take part in that allows it
+; (part-of, funcs/activities.mc), and the talk it opens is started within that activity
 ; (note-talk-within, funcs/talk.mc). ?partner
 ; holds his part in it once he takes the hail up (tasks/take-up-task.mc), @self his once it is taken
 ; up.
@@ -45,7 +45,6 @@
 
 (task {@self hail ?partner}:?hail
   (belief-timeout 15 min)
-  (flags conversation)
   (construed-act social-act)
   (tar @excl [k human] @object)
   (exclusive-group verbal-act)

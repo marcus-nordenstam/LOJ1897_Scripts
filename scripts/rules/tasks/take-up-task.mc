@@ -2,7 +2,7 @@
 ; take-up ?partner - @self takes up the hail ?partner made to him: the two of them are in the talk
 ; the hail was made in, @self's own when he was in one (funcs/talk.mc), and his answer is on its
 ; record of him (add-hailed-participant).
-; A conversation act, it is a part of the deepest activity offering conversation that he and ?partner
+; An act a talk allows, it is a part of the deepest activity allowing it that he and ?partner
 ; take part in (part-of, funcs/activities.mc): a hail filed into his own talk makes ?partner one of
 ; its participants, so taking it up is part of that talk; one made within the wedding or his shift is
 ; part of it; a hail from outside competes with what he is doing. It is PREPARATION for his part in the talk, proposed by
@@ -20,7 +20,6 @@
 
 (task {@self take-up ?partner}:?take-up
   (belief-timeout 15 min)
-  (flags conversation)
   (construed-act social-act)
   (exclusive-group verbal-act)
   (tar @excl [k human] @object)
