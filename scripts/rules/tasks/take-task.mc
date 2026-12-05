@@ -24,14 +24,16 @@
     (try
       (lod presented)
       (belief (spatial @self can-reach ?item /env)
+                  -{@self WALK ?}
                   -{@self REACH-FOR ?item ? /succ /caused_by ?take}
-        (when (and (claim ?item) (is-object (free-hand)) (none {@self WALK ?})))
+        (when (and (claim ?item) (is-object (free-hand))))
         (effects (maintain-proposal {@self REACH-FOR ?item (free-hand)}))))
     (try
       (lod presented)
       (belief (spatial @self can-reach ?item /env)
+                  -{@self WALK ?}
                   {@self REACH-FOR ?item ? /succ /caused_by ?take}
-        (when (and (claim ?item) (is-object (free-hand)) (none {@self WALK ?})))
+        (when (and (claim ?item) (is-object (free-hand))))
         (effects (maintain-proposal {@self GRASP ?item (free-hand)}))))
     (try
       (lod unpresented)
