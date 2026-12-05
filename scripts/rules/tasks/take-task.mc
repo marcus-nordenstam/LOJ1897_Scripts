@@ -6,7 +6,8 @@
 ; concludes once a grasp succeeded /caused_by this task.
 ;
 ; THE REACH IS A SELF-ROLE, not a check in the effects: GRASP asserts it, and an act's check
-; ABORTS the run, so the rung HOLDS until the item is at hand.
+; ABORTS the run, so the rung HOLDS until the item is at hand - and until his legs carry him
+; nowhere: a reach read off the world while he walks past is gone by the grasp's end.
 ; ----------------------------------------------------------------------------
 
 (task {@self take ?item}:?take
@@ -24,13 +25,13 @@
       (lod presented)
       (belief (spatial @self can-reach ?item /env)
                   -{@self REACH-FOR ?item ? /succ /caused_by ?take}
-        (when (and (claim ?item) (is-object (free-hand))))
+        (when (and (claim ?item) (is-object (free-hand)) (none {@self WALK ?})))
         (effects (maintain-proposal {@self REACH-FOR ?item (free-hand)}))))
     (try
       (lod presented)
       (belief (spatial @self can-reach ?item /env)
                   {@self REACH-FOR ?item ? /succ /caused_by ?take}
-        (when (and (claim ?item) (is-object (free-hand))))
+        (when (and (claim ?item) (is-object (free-hand)) (none {@self WALK ?})))
         (effects (maintain-proposal {@self GRASP ?item (free-hand)}))))
     (try
       (lod unpresented)
