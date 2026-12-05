@@ -31,7 +31,7 @@
     ; the thing's space), or with a full hand, is the authoring error and not this act's problem.
     (check (flip (presented-lod)
                   (spatial @self can-reach ?item /env)
-                  (overlaps (spatial ?item bounds /env) (spatial (spatial @self space /env) bounds /env))))
+                  (overlaps (spatial ?item bounds /env) (spatial @self space /env))))
     (check (empty (spatial ?hand grip /env)))
     (grip-into-hand ?item ?hand)
     ; A thing in a hand is a thing you can see - which matters when it was STOWED and

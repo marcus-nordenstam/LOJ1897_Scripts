@@ -12,12 +12,12 @@
     (try
       (lod unpresented)
       (role ?space (spatial ?spot space)
-        (belief (not (within-space @self ?space))
+        (belief (not (overlaps ?spot (spatial @self space /env)))
           (effects (maintain-proposal {@self enter-room ?space})))))
     (try
       (lod unpresented)
       (role ?space (spatial ?spot space)
-        (belief (within-space @self ?space)
+        (belief (overlaps ?spot (spatial @self space /env))
           (when (substantial (spatial ?item gripped-by)))
           (effects (maintain-proposal {@self PUT ?item ?spot})))))
     (try

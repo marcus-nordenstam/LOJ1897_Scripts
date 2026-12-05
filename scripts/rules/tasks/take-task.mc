@@ -37,7 +37,7 @@
         (effects (maintain-proposal {@self GRASP ?item (free-hand)}))))
     (try
       (lod unpresented)
-      (when (and (claim ?item) (is-object (free-hand)) (overlaps ?item (spatial @self space))))
+      (when (and (claim ?item) (is-object (free-hand)) (overlaps (spatial ?item bounds /env) (spatial @self space /env))))
       (effects (maintain-proposal {@self GRASP ?item (free-hand)})))
     (try
       (belief {@self /succ GRASP ?item ? /caused_by ?take}
