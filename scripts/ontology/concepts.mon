@@ -15,6 +15,7 @@
         gambling          ; a game played for money
         conspicuous       ; a purchase the seller remembers: firearms, toxins, explosives
         blackmailable     ; an act whose disclosure would shame the actor
+        other-party       ; an act done with another man, who can be asked of it: a give, a theft
         nav-locked        ; a nav-gate value that keeps its barrier shut to every body
         gossip-worthy     ; beliefs about a third party worth passing on
         self-disclosable  ; beliefs about oneself worth telling one getting to know him

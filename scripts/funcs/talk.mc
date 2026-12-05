@@ -1255,7 +1255,9 @@
 ; (honest-reply ?line) - the honest reply to the statement ?line that presses @self (Marcus
 ; 2026-12-03, F8.4 (a)) or tells of him what he holds false, over the claims he took in from it
 ; (told-claims, funcs/links.mc): No, when he holds a claim of it false, with what his memory holds
-; instead ("No, and I went for a drink."); what bears out a claim he held before the line when it is
+; instead ("No, and I went for a drink."), or, for a claim that he was NOT somewhere, which a bare No would
+; seem to grant, where his memory puts him said as a whereabouts ("I was at the Red Lion.", bearing-said);
+; what bears out a claim he held before the line when it is
 ; kept for a crime or completes a link to one for its speaker (link-completed, Marcus 2026-12-03,
 ; ruling 4 (i)), whatever else the line claims, so the vet weighs what conceding it tells; when he
 ; held every claim before the line, Yes; when
@@ -1270,6 +1272,7 @@
   (bind ?known ?granted)
   (bind @false ?denied)
   (bind @nothing ?correction)
+  (bind @nothing ?corrected)
   (bind @nothing ?kept)
   (for-each ?told ?claims
     (bind (contradicting ?told @nothing) ?against)
@@ -1277,14 +1280,19 @@
     (cond (case (not (empty ?against))
                 (bind @true ?denied)
                 (for-each ?memory ?against
-                  (if (and (unsubstantial ?correction) (says-so ?memory)) (then (bind ?memory ?correction)))))
+                  (if (and (unsubstantial ?correction) (says-so ?memory))
+                      (then (bind ?memory ?correction) (bind ?told ?corrected)))))
           (case (is-belief ?held)
                 (if (or (crime-kept ?held) (substantial (link-completed ?held ?line.subject)))
                     (then (bind (bearing-said ?told ?held) ?kept))))
           (else
             (bind @false ?known)
             (if (not (grantable ?told)) (then (bind @false ?granted))))))
-  (cond (case (and ?denied (is-belief ?correction)) (msg /utterable /reply @false ?correction))
+  (bind (cond (case (and ?denied (is-belief ?correction) (not (says-so ?corrected))) (bearing-said ?corrected ?correction))
+              (else @nothing))
+        ?restated)
+  (cond (case (substantial ?restated) (msg /utterable /reply ?restated))
+        (case (and ?denied (is-belief ?correction)) (msg /utterable /reply @false ?correction))
         (case ?denied (msg /utterable /reply @false))
         (case (substantial ?kept) (msg /utterable /reply ?kept))
         (case ?known (msg /utterable /reply @true))

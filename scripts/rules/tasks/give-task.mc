@@ -14,7 +14,7 @@
 (task {@self give ?thing ?recipient}:?give
   (activity (what-exchange ?recipient))
   (belief-timeout 15 min)
-  (flags conversation)
+  (flags conversation other-party)
   (tar @excl [k physical-object] @object)
   (aux [k human] @object)
   (failure-cond (or (eq (offer-state @self ?recipient) turned-down)

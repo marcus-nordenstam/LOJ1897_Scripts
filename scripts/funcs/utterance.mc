@@ -21,10 +21,18 @@
 (define-const k-known-liar 150.0)
 ; The links the detective works by (funcs/links.mc): motive, means, opportunity, a broken story.
 (define-const k-crime-links 4.0)
-; The chance a false claim is put to someone who can contradict it: someone he holds was there,
-; anyone else.
+; The chance a false claim is put to someone who can contradict it: someone he holds was there, or a
+; party to the act it says; anyone else - a story out of his ordinary life invites the question, one
+; his habit tells less than an ordinary one.
 (define-const k-asked-in-matter 0.5)
 (define-const k-asked-anyone 0.1)
+(define-const k-asked-habit 0.05)
+(define-const k-asked-unusual 0.25)
+; The intellect at which a man foresees in full who could be asked of a story; a duller man weighs his
+; stories more alike.
+(define-const k-keen-intellect 0.5)
+; What asking who said a thing costs the most anxious man: calling a bluff takes nerve.
+(define-const k-bluff-call-nerve 450.0)
 ; What refusing to answer raises in itself: the suspicion any refusal draws. What it raises of a crime
 ; is refusal-suspects's, toward an officer or anyone.
 (define-const k-refusal-suspicion 20.0)
@@ -110,8 +118,9 @@
 ; ?costly cost him to tell ?listener, the one that costs least, [<line> <cost> <lies>]. A reply weighs
 ; the truth, the refusal, "I don't know" and the rewordings the draft admits; a line nobody asked for,
 ; the truth, leaving the costly out, and saying nothing. The truth is never offered when it tells a
-; belief kept for a crime: nobody tells anyone of a criminal act, however he trusts him (Marcus
-; 2026-12-01); a confession is its own path.
+; belief kept for a grave crime (grave-crime-kept-in): nobody tells anyone of a killing, however he
+; trusts him; a lesser crime is weighed like any secret; a confession is its own path. A statement
+; that puts him somewhere and names no source (unsourced-sighting) may be answered by asking who said it.
 (define-func best-utterance (?draft ?listener ?costly)
   (bind (sober-share) ?sober)
   (bind 0.0 ?exposure)
@@ -120,7 +129,7 @@
   (bind (replied-to ?draft) ?asked)
   (bind (+ (* ?sober (lie-cost ?listener)) (drink-noise ?asked)) ?lie)
   (bind [?draft (- ?exposure (line-worth ?draft ?listener)) []] ?truth)
-  (bind (crime-kept-in ?costly) ?unsayable)
+  (bind (grave-crime-kept-in ?costly) ?unsayable)
   (bind (omit-lie ?draft ?costly) ?omitted)
   (cond
     (case (is-belief ?asked)
@@ -138,7 +147,11 @@
       (bind (whereabouts-said ?draft) ?where)
       (if (is-clause ?where)
           (then (for-each ?elsewhere (elsewhere-lies ?where.subject (what-interval ?where))
-                  (bind (better ?best (scored-lie (whereabouts-moved ?draft ?where ?elsewhere) ?listener ?lie ?exposure ?costly)) ?best))))
+                  (bind (better ?best (scored-lie (whereabouts-moved ?draft ?where ?elsewhere) ?listener ?lie ?exposure ?costly)) ?best))
+                (for-each ?activity (activity-lies ?where)
+                  (bind (better ?best (scored-lie (msg-keeping ?draft [?activity]) ?listener ?lie ?exposure ?costly)) ?best))))
+      (if (unsourced-sighting ?asked)
+          (then (bind (better ?best [(as-reply-to (qs /utterable (source-teller @self who)) ?asked) (bluff-call-cost) []]) ?best)))
       (for-each ?excuse (innocent-explanations ?costly ?listener)
         (bind (better ?best (scored-lie (msg-keeping ?draft [?excuse]) ?listener ?lie ?exposure ?costly)) ?best))
       (for-each ?alibi (opportunity-explanations ?costly ?listener)
@@ -169,21 +182,22 @@
   (flip (< (nth 1 ?other) (nth 1 ?held)) ?other ?held))
 
 ; (scored-lie ?line ?listener ?lie ?exposure ?costly) - [?line <cost> ?costly]: what saying the false
-; ?line costs @self - the lie's own cost ?lie, and, as likely as any false claim it makes is caught,
-; what it hid ?exposure and being known a liar.
+; ?line costs @self - the lie's own cost ?lie, and, as likely as any false claim it makes is caught
+; (caught-chance, as cornered as he is over the crime behind ?costly), what it hid ?exposure and being
+; known a liar.
 (define-func scored-lie (?line ?listener ?lie ?exposure ?costly)
+  (bind (cornered-share ?costly ?listener) ?cornered)
+  (bind (foresight) ?foresight)
   (bind 0.0 ?caught)
   (for-each ?claim (said-clauses ?line)
-    (bind (max ?caught (caught-chance ?claim ?listener)) ?caught))
-  (bind (cornered-share ?costly ?listener) ?cornered)
-  (bind (- 1.0 (* (- 1.0 ?caught) (- 1.0 ?cornered))) ?caught)
+    (bind (max ?caught (caught-chance ?claim ?listener ?cornered ?foresight)) ?caught))
   [?line (+ ?lie (* ?caught (+ ?exposure k-known-liar))) ?costly])
 
 ; (cornered-share ?costly ?audience) - how cornered @self is toward those ?audience reaches over the
 ; crime the beliefs ?costly are kept for: the share of the four links (links-known, funcs/links.mc) the
 ; most cornering of them holds. A man who holds more of them tests every answer harder, so it is the
-; chance any lie to him is caught besides what the claim itself risks (Merlin docs/plans/deception_plan.md,
-; step 7, RULED 7.2 (a)); nothing when no crime is behind them (crime-behind, funcs/links.mc).
+; chance a lie to him that someone could contradict is caught besides what the claim itself risks
+; (caught-chance); nothing when no crime is behind them (crime-behind, funcs/links.mc).
 (define-func cornered-share (?costly ?audience)
   (bind 0.0 ?share)
   (for-each ?belief ?costly
@@ -193,23 +207,90 @@
                 (bind (max ?share (/ (* /float 1.0 (links-known ?hearer ?crime)) k-crime-links)) ?share)))))
   ?share)
 
-; (caught-chance ?claim ?audience) - the chance the claim ?claim is found false: certain when a man it
-; is said to can contradict it, likely when someone @self holds was there then can, or when it says a
-; crime was done to him, which the law would have heard of (crime-against-me), else slight.
-(define-func caught-chance (?claim ?audience)
+; (caught-chance ?claim ?audience ?cornered ?foresight) - the chance the claim ?claim is found false:
+; certain when a man it is said to can contradict it; likely when someone @self holds was there then
+; can, or when it says an act done with another party (other-party: "I gave it away", "someone stole
+; it"), who can be asked; else as likely as it is looked into (asked-chance). Being cornered, ?cornered,
+; raises it only for a claim someone could contradict - those, one placed at a public venue, whose
+; people could be asked, and one of him and another man, whom or whose people could be (checkable).
+; What he cannot foresee, ?foresight short of all, he weighs as plain.
+(define-func caught-chance (?claim ?audience ?cornered ?foresight)
   (bind (hearers-of ?audience) ?hearers)
   (bind @false ?told-false)
   (for-each ?listener ?hearers
     (if (contradicted ?claim ?listener) (then (bind @true ?told-false) (break))))
+  (bind ?claim.label ?label)
+  (bind (and (says-so ?claim) (is-act ?claim) (has-flag ?label other-party)) ?party)
   (cond (case ?told-false 1.0)
-        (case (or (crime-against-me ?claim) (contradicted-there ?claim ?hearers)) k-asked-in-matter)
+        (case (contradicted-there ?claim ?hearers) (either-chance k-asked-in-matter ?cornered))
+        (case ?party (either-chance (foreseen-chance k-asked-in-matter ?foresight) (* ?cornered ?foresight)))
+        (case (checkable ?claim ?hearers) (either-chance (foreseen-chance (asked-chance ?claim) ?foresight) (* ?cornered ?foresight)))
+        (else (foreseen-chance (asked-chance ?claim) ?foresight))))
+
+; (checkable ?claim ?hearers) - someone @self knows of none of could still put the claim ?claim to the
+; test: it is placed at a public venue, whose people could be asked, or it is of its subject and another
+; man besides ?hearers - a bond, a debt, a stance - whom, or whose people, could be.
+(define-func checkable (?claim ?hearers)
+  (bind (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing) ?place)
+  (bind @false ?checked)
+  (if (is-object ?place) (then (bind (has-flag (kind ?place) public-space) ?checked)))
+  (for-each ?other [(flip (is-object ?claim.target) ?claim.target @nothing) (flip (is-object ?claim.auxiliary) ?claim.auxiliary @nothing)]
+    (if (and (is-object ?other) (neq ?other @self) (neq ?other ?claim.subject) (not (holds-item ?hearers ?other))
+             (is-a ?other [k human]))
+        (then (bind @true ?checked))))
+  ?checked)
+
+; (asked-chance ?claim) - the chance the claim ?claim, which nobody @self knows of could contradict, is
+; looked into: least at a place its subject's habit puts him in that part of the day, most for an act
+; @self holds he never did, else plain.
+(define-func asked-chance (?claim)
+  (bind ?claim.subject ?subject)
+  (bind ?claim.label ?label)
+  (bind (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing) ?place)
+  (bind @false ?habitual)
+  (if (and (is-object ?subject) (is-object ?place))
+      (then (for-each ?habit (every {?subject /pres frequent ?place ?})
+              (if (part-during ?habit.auxiliary (what-interval ?claim)) (then (bind @true ?habitual) (break))))))
+  (cond (case ?habitual k-asked-habit)
+        (case (and (is-act ?claim) (is-object ?subject) (unsubstantial (any {?subject ?label ? /ever}))) k-asked-unusual)
         (else k-asked-anyone)))
 
-; (crime-against-me ?claim) - the claim ?claim says a crime was done to @self - "someone stole a knife
-; from me" - a thing a man reports, so the law can say it never heard of it (Marcus, F8.13
-; (a)).
-(define-func crime-against-me (?claim)
-  (and (has-flag ?claim.label reportable-crime) (is-object ?claim.target) (eq ?claim.target @self)))
+; (foreseen-chance ?chance ?foresight) - the chance ?chance as a man who foresees ?foresight of it weighs
+; it: what it holds beyond the plain k-asked-anyone, in that share.
+(define-func foreseen-chance (?chance ?foresight)
+  (+ k-asked-anyone (* ?foresight (- ?chance k-asked-anyone))))
+
+; (either-chance ?one ?other) - the chance either of two chances comes to pass.
+(define-func either-chance (?one ?other)
+  (- 1.0 (* (- 1.0 ?one) (- 1.0 ?other))))
+
+; (foresight) - how far @self foresees who could be asked of a story: in full at k-keen-intellect, less
+; as he is duller.
+(define-func foresight ()
+  (any {@self intellect ?intellect=0.5})
+  (clamp (/ ?intellect k-keen-intellect) 0.0 1.0))
+
+; (unsourced-sighting ?line) - the statement ?line puts @self at a place, what only a man who saw him
+; there could tell, and names nobody who knows it ("Joseph Lane saw you .." is a (set-knows ..)):
+; "someone saw you on the cove path", "you were on the cove path" - a claim whose source he can ask after.
+(define-func unsourced-sighting (?line)
+  (bind @false ?sighting)
+  (bind @false ?sourced)
+  (if (and (is-belief ?line) (not (matches ?line.target (qs ?..))))
+      (then (for-each ?sentence (msg-sentences ?line.target)
+              (cond (case (eq-func-name ?sentence set-knows) (bind @true ?sourced))
+                    (case (and (is-clause ?sentence) (is-object ?sentence.subject) (eq ?sentence.subject @self)
+                               (says-so ?sentence) (substantial (place-of ?sentence)))
+                          (bind @true ?sighting))))))
+  (and ?sighting (not ?sourced)))
+
+; (bluff-call-cost) - what asking who said it costs @self: his nerves - volatility and withdrawal against
+; the boldness of psychopathy - in k-bluff-call-nerve; a question claims nothing, so nothing else.
+(define-func bluff-call-cost ()
+  (any {@self volatility ?volatility=0.5})
+  (any {@self withdrawal ?withdrawal=0.5})
+  (any {@self psychopathy ?psychopathy=0.5})
+  (* k-bluff-call-nerve (/ (+ (/ (+ ?volatility ?withdrawal) 2.0) (- 1.0 ?psychopathy)) 2.0)))
 
 ; (contradicted-there ?claim ?hearers) - someone besides @self and the men ?hearers whom @self holds at
 ; the claim's place in its time, or where its subject was then (who saw him there), could contradict it.

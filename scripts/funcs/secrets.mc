@@ -53,11 +53,17 @@
 (define-func crime-kept (?belief)
   (substantial (crime-root ?belief)))
 
-; (crime-kept-in ?beliefs) - one of ?beliefs is kept for a crime (crime-kept).
-(define-func crime-kept-in (?beliefs)
+; The penalty a crime brings above which it is grave: never told anyone, however he trusts him. A
+; lesser one is weighed like any secret.
+(define-const k-grave-crime-penalty 500.0)
+
+; (grave-crime-kept-in ?beliefs) - one of ?beliefs is kept for a grave crime: one whose penalty
+; (crime-penalty) is above k-grave-crime-penalty.
+(define-func grave-crime-kept-in (?beliefs)
   (bind @false ?kept)
   (for-each ?belief ?beliefs
-    (if (crime-kept ?belief) (then (bind @true ?kept) (break))))
+    (bind (crime-root ?belief) ?crime)
+    (if (and (substantial ?crime) (> (crime-penalty ?crime) k-grave-crime-penalty)) (then (bind @true ?kept) (break))))
   ?kept)
 
 ; (crime-penalty ?crime) - what the law brings on @self for ?crime, done or only tried.
