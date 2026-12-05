@@ -29,7 +29,7 @@
 
 ; (what-exposes ?crime) - every belief of @self's that would expose ?crime, a crime of his: the act
 ; itself and the acts of his it was done for, what he was doing across it (his whereabouts), what he holds of its
-; victim, and what he intended toward him.
+; victim, what he intended toward him, and what ties a thing of his to him (the weapon that made the wound).
 (define-func what-exposes (?crime)
   (bind ?crime.target ?we-victim)
   (bind (seconds k-exposes-whereabouts-hours h) ?we-margin)
@@ -41,6 +41,10 @@
   (bind (doing-during @self ?we-span) ?we-there)
   (cond
     (case (is-object ?we-victim)
+      (bind [] ?we-weapon)
+      (for-each ?we-tie (every {? ? ?we-victim /ever})
+        (if (and (is-object ?we-tie.subject) (substantial (any {@self /pres own ?we-tie.subject})))
+            (then (bind (concat ?we-weapon ?we-tie) ?we-weapon))))
       (concat ?crime ?we-done-for ?we-there (every {@self ? ?we-victim /ever})
-              (every {@self intent {@self ? ?we-victim} /ever})))
+              (every {@self intent {@self ? ?we-victim} /ever}) ?we-weapon))
     (else (concat ?crime ?we-done-for ?we-there))))

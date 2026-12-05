@@ -853,6 +853,11 @@ $form(FORM)
 " $sub_np(NP) ++'s $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)"
 {$sub_np(NP)      $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)} .
 
+; The same said by a possessive pronoun: "my name is Tom Hale", "his name was John".
+" $my(PRONOUN|/possessive) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) "
+{$my(PRONOUN) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)}
+.
+
 ; any possessive relation that is a number, e.g. john's age is 20
 " $sub_np(NP) ++'s $num_rel(PASSIVE_NUM_REL) $num(NUM)"
 {$sub_np(NP)      $num_rel(PASSIVE_NUM_REL) $num(NUM)} .
@@ -1364,6 +1369,11 @@ $form(FORM)
 
 " $sub_np(NP) $verb(VERB|be) $kind(INDEF_KIND) "
 {$sub_np(NP) /riders $verb(VERB|be) isa $kind(INDEF_KIND)}
+.
+
+; What a thing is not, said of one called by a kind it is not: "that knife is no sweater".
+" $sub_np(NP) $verb(VERB|be) no $kind(KIND|/isa|prop) "
+{$sub_np(NP) /riders $verb(VERB|be) /not isa $kind(KIND|/isa|prop)}
 .
 
 " $sub_np(NP) $verb(VERB|be) pregnant by $value(REF_NP) "
