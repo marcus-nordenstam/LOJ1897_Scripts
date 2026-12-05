@@ -157,11 +157,13 @@
               ?talk)))
   ?talk)
 
-; (hail-talk ?hailer ?hailed) - the talk whose board holds ?hailer's hail of ?hailed (bbk-hail), or
-; @nothing.
+; (hail-talk ?hailer ?hailed) - the talk whose board holds ?hailer's hail of ?hailed (bbk-hail), as
+; @self knows it, or @nothing: a hail of @self by the opening he heard, any other only in a talk he
+; already knows - the one his own hail was made in, or one he is in.
 (define-func hail-talk (?hailer ?hailed)
   (bind @nothing ?found)
-  (for-each ?talk (bb-public-every ? bbk-hail ?hailed)
+  (for-each ?talk (cond (case (eq ?hailed @self) (bb-public-every ? bbk-hail @self))
+                        (else (bb-public-every ? bbk-hail ?hailed /known)))
     (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed hailer) ?hailer)
         (then (bind ?talk ?found) (break))))
   ?found)

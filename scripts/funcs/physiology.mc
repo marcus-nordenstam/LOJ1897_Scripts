@@ -1,10 +1,11 @@
 ; ----------------------------------------------------------------------------
 ; run_physiology (define-func) - the bodily-drive advance, authored as content.
 ;
-; Invoked by the engine (call_hs_func, cached index) at EACH act completion, on
-; the completing actor, with ?duration = the act's elapsed minutes and ?recovers = 1
-; iff it was a SLEEP act (else 0). A plain callable func - no act-belief, no
-; deliberation; C++ only supplies the two per-completion scalars.
+; The engine calls it on a body at each hourly charge, with ?duration = the minutes since his last
+; charge and ?act = the label of the oblivious act holding him (SLEEP), unassigned when none does;
+; with 0 minutes when his mind is brought up; and for an act a window's close cut off, with its
+; label and the minutes it ran. What his waking acts were over the span the leisure drives read
+; from (construed-minutes ..).
 ;
 ; The drives (the ONE seam where the body advances):
 ;  - ADRENALINE decays toward 0 over ~1h of non-fight acts (the fight / flee /
@@ -108,9 +109,6 @@
             (then (set-attr @self pain ?settled))))))
 
 (define-func /physiology run_physiology (?duration ?act)
-  ; WHICH ACT RECOVERS THE BODY IS CONTENT, so it is decided here. The engine used to
-  ; answer this by comparing the concluded act against a hardcoded SLEEP and handing
-  ; down a 0/1; it now hands down the act LABEL and asks nothing.
   (cond (case (eq ?act SLEEP) 1.0)
         (else                 0.0)): ?recovers
   (/ ?duration k-minutes-per-hour): ?hours
