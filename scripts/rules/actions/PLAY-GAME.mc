@@ -1,8 +1,6 @@
-; gamble - the gambling ACT-BODY (action). The pressure think that proposes it is
-; thinks/intra-day/gamble_urge_think.mc. The {@self PLAY-GAME} act-belief - begun at
-; commit, ended by (set-outcome {..} /succ) at completion - IS the episodic memory days-since-last reads.
-; The drive is an abstract {@self PLAY-GAME} goal (gamble-go routes to a pub); the act only
-; accrues the addiction disposition and ends its OWN act-belief, never the goal, like drink_action.
+; PLAY-GAME - a game at a pub, proposed by the gamble task (tasks/gamble-task.mc). Each game played
+; deepens his gambling-addiction, the disposition gamble-urge-driver reads, and its /succ memory is
+; the last game days-since-last reads.
 
 (action {@self PLAY-GAME}:?PLAY-GAME
   (construed-act play-act)
@@ -11,9 +9,6 @@
   (duration (seconds 90 min))
   (flags kind-fold)          
   (effects
-    ; gambling-addiction is the standing DISPOSITION (a state) - and the amplifier
-    ; gamble-urge feeds back into: accumulating ~0.5 per fire (~2 to morbid), it
-    ; deepens the pull.
     (set-attr @self gambling-addiction
               (min 1.0 (+ (attr @self gambling-addiction) 0.5)))
     (set-outcome ?PLAY-GAME /succ)))
