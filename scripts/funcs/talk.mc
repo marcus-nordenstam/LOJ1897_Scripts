@@ -1311,11 +1311,11 @@
   ?flirted)
 
 ; (agenda-for ?talk) - @self still has something to say in ?talk: a line he means to say to someone
-; in it, a dialogue task of his still runs there, or a dialogue-line of some class is waiting for
-; someone in it - the union over the classes, news only for a friend, the one man catch-up-driver
-; tells it to. A line to the talk as a whole is his leave-taking.
+; in it, a dialogue task of his proposed there, running or outbid, or a dialogue-line of some class is
+; waiting for someone in it - the union over the classes, news only for a friend, the one man
+; catch-up-driver tells it to. A line to the talk as a whole is his leave-taking.
 (define-func agenda-for (?talk)
-  (bind (or (substantial (any {@self smalltalk|flirt ? ?talk}))
+  (bind (or (not (empty (proposals {@self smalltalk|flirt ? ?talk})))
             (and (substantial (any {@self unease ?talk})) (substantial (smalltalk-line ?talk))))
         ?more)
   (if (not ?more)
@@ -1323,7 +1323,7 @@
         (for-each ?participant (talk-participants ?talk)
           (if (and (neq ?participant @self)
                    (or (substantial (any {@self intent {@self SAY ? ?participant}}))
-                       (substantial (any {@self inquire|respond|catch-up|tell-gossip|get-acquainted ?participant ?}))
+                       (not (empty (proposals {@self inquire|respond|catch-up|tell-gossip|get-acquainted ?participant ?})))
                        (wants-to-ask ?participant)
                        (and (substantial (any {@self (labels-named-under [k friend-ties]) ?participant}))
                             (news-worth-telling ?participant))
