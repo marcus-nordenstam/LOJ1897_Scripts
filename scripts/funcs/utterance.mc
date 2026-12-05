@@ -244,7 +244,7 @@
   (bind (/ (+ ?compassion ?politeness (- 1.0 ?machiavellianism) (- 1.0 ?psychopathy)) 4.0) ?scruple)
   (bind 0.0 ?warmth)
   (for-each ?listener (hearers-of ?audience)
-    (bind (max ?warmth (clamp (stance-band ?listener warmth) 0.0 1.0)) ?warmth))
+    (bind (max ?warmth (clamp (stance-band ?listener [k warmth]) 0.0 1.0)) ?warmth))
   (+ (* k-lie-distaste ?scruple) (* k-lie-warmth ?warmth)))
 
 ; (refusal-line ?asked ?audience) - how @self refuses the question ?asked: "I'd rather not say", or,
@@ -400,8 +400,8 @@
   (bind 0.0 ?regard)
   (bind 0.0 ?affront)
   (for-each ?listener (hearers-of ?audience)
-    (bind (max ?regard (clamp (stance-band ?listener esteem) 0.0 1.0)) ?regard)
-    (bind (max ?affront (clamp (- 0.0 (stance-band ?listener warmth)) 0.0 1.0)) ?affront))
+    (bind (max ?regard (clamp (stance-band ?listener [k esteem]) 0.0 1.0)) ?regard)
+    (bind (max ?affront (clamp (- 0.0 (stance-band ?listener [k warmth])) 0.0 1.0)) ?affront))
   (bind (flip ?improper 1.0 ?affront) ?affront)
   (bind (* k-rebuff-warmth ?regard (- 1.0 (flip ?improper k-improper-license 0.0)) (/ (+ ?compassion ?withdrawal) 2.0)) ?warmth)
   (bind (* ?refusal (flip ?improper k-indignation-believed 1.0)) ?suspicion)

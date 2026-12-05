@@ -7,8 +7,8 @@
   (bind (hearers-of ?audience) ?hearers)
   (bind (cond (case (empty ?hearers) @nothing) (else (nth 0 ?hearers))) ?listener)
   (bind (matches ?line (qs ?..)) ?asked)
-  (bind (cond (case (is-object ?listener) (floor (* 100.0 (stance-band ?listener warmth)))) (else 0)) ?warmth)
-  (bind (cond (case (is-object ?listener) (floor (* 100.0 (stance-band ?listener trust)))) (else 0)) ?trust)
+  (bind (cond (case (is-object ?listener) (floor (* 100.0 (stance-band ?listener [k warmth])))) (else 0)) ?warmth)
+  (bind (cond (case (is-object ?listener) (floor (* 100.0 (stance-band ?listener [k trust])))) (else 0)) ?trust)
   (bind (said-clauses ?line) ?clauses)
   (if (empty ?clauses)
       (then (write-chronicle told speaker @self listener ?listener said-for ?path told @nothing asked ?asked

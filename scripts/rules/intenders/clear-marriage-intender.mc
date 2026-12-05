@@ -25,7 +25,7 @@
                       -{?paramour spouse ?}
                       (select (policy first-match))
         (when (and (>= (* ?psychopathy ?machiavellianism) 0.36)
-                   (>= (- (stance-band ?paramour attraction) (stance-band ?spouse warmth)): ?drive 2.0)
+                   (>= (- (stance-band ?paramour [k attraction]) (stance-band ?spouse [k warmth])): ?drive 2.0)
                    (latch-eval (chance
                      (* (crime-scale) 0.03
                         (* ?psychopathy

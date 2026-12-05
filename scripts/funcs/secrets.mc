@@ -75,7 +75,7 @@
     (case (matches ?listener <a-lawman>) 1.0)
     (else
       (bind (flip (bonded-to-law ?listener) 1.0 k-law-reach-unbonded) ?lr-tie)
-      (* (- 1.0 (clamp (stance-band ?listener trust) 0.0 1.0)) ?lr-tie))))
+      (* (- 1.0 (clamp (stance-band ?listener [k trust]) 0.0 1.0)) ?lr-tie))))
 
 ; (bonded-to-law ?listener) - @self takes ?listener to be acquainted with an officer of the law.
 (define-func bonded-to-law (?listener)
@@ -115,7 +115,7 @@
 
 ; (dearness ?person) - how dear @self holds ?person, from nothing to 1: his care and esteem for him.
 (define-func dearness (?person)
-  (/ (+ (clamp (stance-band ?person care) 0.0 1.0) (clamp (stance-band ?person esteem) 0.0 1.0)) 2.0))
+  (/ (+ (clamp (stance-band ?person [k care]) 0.0 1.0) (clamp (stance-band ?person [k esteem]) 0.0 1.0)) 2.0))
 
 ; (indecorum-cost ?belief ?listener ?audience) - what telling ?belief, a matter improper to speak of
 ; (indecorous-telling), costs @self before ?listener, among those ?audience reaches: his decorum and
@@ -157,7 +157,7 @@
   (if (and (eq ?belief.subject @self) (telling ?belief [k risky-telling]))
       (then
         (any {@self withdrawal ?withdrawal=0.5})
-        (bind (* k-risky-utility (- 1.0 (clamp (stance-band ?listener trust) 0.0 1.0)) ?withdrawal) ?cost)))
+        (bind (* k-risky-utility (- 1.0 (clamp (stance-band ?listener [k trust]) 0.0 1.0)) ?withdrawal) ?cost)))
   ?cost)
 
 ; (telling-earning ?belief ?listener) - what telling ?listener ?belief, a thing of his own, earns @self
@@ -173,11 +173,11 @@
         (any {@self assertiveness ?assertiveness=0.5})
         (any {@self enthusiasm ?enthusiasm=0.5})
         (bind (+ (flip (telling ?belief [k boast-telling])
-                       (* k-boast-utility (clamp (stance-band ?listener esteem) 0.0 1.0) (/ (+ ?narcissism ?assertiveness) 2.0)) 0.0)
+                       (* k-boast-utility (clamp (stance-band ?listener [k esteem]) 0.0 1.0) (/ (+ ?narcissism ?assertiveness) 2.0)) 0.0)
                  (flip (telling ?belief [k share-telling])
-                       (* k-share-utility (clamp (stance-band ?listener warmth) 0.0 1.0) ?enthusiasm) 0.0)
+                       (* k-share-utility (clamp (stance-band ?listener [k warmth]) 0.0 1.0) ?enthusiasm) 0.0)
                  (flip (telling ?belief [k trouble-telling])
-                       (* k-trouble-utility (clamp (stance-band ?listener trust) 0.0 1.0) ?withdrawal) 0.0))
+                       (* k-trouble-utility (clamp (stance-band ?listener [k trust]) 0.0 1.0) ?withdrawal) 0.0))
               ?earned)))
   ?earned)
 
@@ -227,7 +227,7 @@
 ; (relief ?belief ?listener) - R: what telling ?listener ?belief relieves @self of - the burden he carries
 ; of it (burden-carried) as he trusts ?listener.
 (define-func relief (?belief ?listener)
-  (* (burden-carried ?belief) (clamp (stance-band ?listener trust) 0.0 1.0)))
+  (* (burden-carried ?belief) (clamp (stance-band ?listener [k trust]) 0.0 1.0)))
 
 ; (burden-carried ?belief) - what carrying ?belief weighs on @self, all of it set down when it is told:
 ; what he feels for it - his guilt for the crime it is kept for, or, for a belief of his own no crime is

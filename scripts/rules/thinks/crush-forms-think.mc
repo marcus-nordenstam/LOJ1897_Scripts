@@ -63,5 +63,5 @@
 
       (effects
         ; A crush is a strong directed pull: one fire crosses the `fancy` band courtship reads.
-        (feel-stance ?victim attraction 2.5)
+        (feel-stance ?victim [k attraction] 2.5)
         ))))

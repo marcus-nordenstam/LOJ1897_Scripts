@@ -127,8 +127,8 @@
   (observe ?bride): ?tb-bride
   (begin-belief {@self obligation {@self wed ?tb-bride} ?tb-bride})
   (if (> ?felt 0.0)
-      (then (feel-stance ?tb-bride care ?felt)
-            (feel-stance ?tb-bride esteem ?felt)))
+      (then (feel-stance ?tb-bride [k care] ?felt)
+            (feel-stance ?tb-bride [k esteem] ?felt)))
   (exit-mind))
 
 ; ?father holds ?elder his son, by name, and ?younger too unless he is @nothing; his last will was
@@ -272,7 +272,7 @@
 ; ?man's trust in ?other.
 (define-func terms-trust (?man ?other)
   (enter-mind ?man)
-  (stance (debug-to-mind ?other) trust): ?trust
+  (stance (debug-to-mind ?other) [k trust]): ?trust
   (exit-mind)
   ?trust)
 

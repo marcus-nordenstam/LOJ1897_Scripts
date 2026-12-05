@@ -99,7 +99,7 @@
 ; (terms-credence ?maker) - how surely @self takes ?maker to carry out what he says: wholly, unless he
 ; has come to distrust him.
 (define-func terms-credence (?maker)
-  (clamp (+ 1.0 (stance ?maker trust)) 0.0 1.0))
+  (clamp (+ 1.0 (stance ?maker [k trust])) 0.0 1.0))
 
 ; (terms-weight ?maker ?outcome) - what the outcome ?maker threatens weighs with @self: its loss, as
 ; surely as he believes ?maker.
@@ -146,5 +146,5 @@
 ; (judge-terms ?terms ?maker ?kept) - @self has seen how the terms ?maker set him came out: ?kept when what
 ; followed was what they said, and his trust in ?maker moves as it was; his copy of them ends.
 (define-func judge-terms (?terms ?maker ?kept)
-  (feel-stance ?maker trust (flip ?kept k-terms-kept-felt k-terms-broken-felt) ?terms)
+  (feel-stance ?maker [k trust] (flip ?kept k-terms-kept-felt k-terms-broken-felt) ?terms)
   (end-belief ?terms))

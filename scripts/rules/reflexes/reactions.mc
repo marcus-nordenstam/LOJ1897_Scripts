@@ -157,7 +157,7 @@
     (mint-emotion [k anger] ?actor 24)
     (mint-emotion [k grief] ?actor 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
-    (feel-stance ?actor care k-forsaken-care-felt ?betray-act)))
+    (feel-stance ?actor [k care] k-forsaken-care-felt ?betray-act)))
 
 ; The affair supplement: a betrayal whose construed act is a LOVER belief also
 ; mints contempt at the interloper (the affair's other party) and the
@@ -219,7 +219,7 @@
     (mint-emotion [k grief] ?actor 720)
     (mint-pressure [k status-loss] @nothing 4320)
     (mint-pressure [k attachment-loss] ?actor 1440)
-    (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)))
+    (feel-stance ?actor [k care] k-forsaken-care-felt ?repudiation-act)))
 
 (reflex {?actor repudiation-act ?patient ?repudiation-act}
   (effects
@@ -232,7 +232,7 @@
     (mint-emotion [k distress] ?abandonment-act 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
     (mint-pressure [k status-loss] @nothing 1440)
-    (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))
+    (feel-stance ?actor [k care] k-forsaken-care-felt ?abandonment-act)))
 
 (reflex {@self abandonment-act ?patient ?abandonment-act}
   (effects
@@ -327,10 +327,10 @@
 ; no feeling moves him only through the friend who told him (friend-loss). What he feels for ?victim
 ; moves him toward ?actor (feel-toward-actor).
 (define-func feel-for-misfortune (?victim ?misfortune ?actor)
-  (bind (stance-band ?victim care) ?care)
-  (bind (stance-band ?victim warmth) ?warmth)
-  (bind (stance-band ?victim esteem) ?esteem)
-  (bind (stance-band ?victim dread) ?dread)
+  (bind (stance-band ?victim [k care]) ?care)
+  (bind (stance-band ?victim [k warmth]) ?warmth)
+  (bind (stance-band ?victim [k esteem]) ?esteem)
+  (bind (stance-band ?victim [k dread]) ?dread)
   (bind (> ?dread 0.0) ?feared)
   (bind (and (< ?esteem 0.0) (<= ?care 0.0)) ?despised)
   (bind (and (>= ?care 0.0) (or (> ?care 0.0) (> ?warmth 0.0))) ?fond)
@@ -372,7 +372,7 @@
   (bind (what-teller ?misfortune) ?teller)
   (if (and (is-object ?teller)
            (neq ?teller ?victim)
-           (or (> (stance-band ?teller care) 0.0)
+           (or (> (stance-band ?teller [k care]) 0.0)
                (substantial (any {@self (labels-named-under [k friend-ties]) ?teller}))))
       (then
         (cond

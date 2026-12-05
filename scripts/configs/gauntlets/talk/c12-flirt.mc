@@ -33,7 +33,7 @@
   (enter-mind ?suitor)
   (observe ?beloved): ?c12-beloved
   (debug-befriend ?c12-beloved)
-  (feel-stance ?c12-beloved attraction 2.5)
+  (feel-stance ?c12-beloved [k attraction] 2.5)
   (exit-mind))
 
 (define-func c12-startup ()

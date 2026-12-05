@@ -13,7 +13,7 @@
 
 ; (debug-befriend ?other) - @self holds ?other a friend: warm to him, and a talk with him a day ago.
 (define-func debug-befriend (?other)
-  (feel-stance ?other warmth k-seated-friend-warmth-felt)
+  (feel-stance ?other [k warmth] k-seated-friend-warmth-felt)
   (debug-as-of (- (time seconds) (seconds k-seated-friend-talk-days d))
     (bind (o /invent [k talk]) ?talk)
     (begin-belief {?talk participant @self})
@@ -51,9 +51,9 @@
              (not (slighted-in ?lines ?other)))
         (then
           (bind (* k-talk-warmth-felt (/ (+ 1.0 (fit ?other)) 2.0)) ?felt)
-          (feel-stance ?other warmth ?felt ?part)
+          (feel-stance ?other [k warmth] ?felt ?part)
           (if (substantial (any {@self friend ?other}))
-              (then (feel-stance ?other care (* k-friend-care-share ?felt) ?part)))))))
+              (then (feel-stance ?other [k care] (* k-friend-care-share ?felt) ?part)))))))
 
 ; (said-to-in ?lines ?speaker ?listener ?talk) - one of the logged ?lines is ?speaker's, to ?listener or
 ; to ?talk.

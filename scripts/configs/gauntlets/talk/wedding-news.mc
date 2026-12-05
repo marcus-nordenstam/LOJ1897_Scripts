@@ -24,7 +24,7 @@
 ; ?man's care for ?other is ?care.
 (define-func wedding-news-care (?man ?other ?care)
   (enter-mind ?man)
-  (feel-stance (observe ?other) care ?care)
+  (feel-stance (observe ?other) [k care] ?care)
   (exit-mind))
 
 ; A child of ?father's, of ?gender, born ?years ago, living at ?home: he holds him his son or daughter

@@ -68,7 +68,7 @@
 ;     ; relocate above already puts them in the room, which is what a witness sees.
 ;     ; Commented out pending the register. 
 ;     ; (record-hotel-guest ?venue ?paramour)
-;     (feel-stance ?paramour attraction 0.5)
+;     (feel-stance ?paramour [k attraction] 0.5)
 ;     ; TELEPATHY - a rule cannot move ANOTHER mind's stance. Restore this as the other
 ;     ; party's own reflex on the act. Commented out pending that redesign.
 ;     ; (feel-stance ?paramour @self attraction 0.5)
@@ -116,7 +116,7 @@
 ;   (effects
 ;     (relocate @self ?venue)
 ;     (relocate ?paramour ?venue)
-;     (feel-stance ?paramour attraction 0.5)
+;     (feel-stance ?paramour [k attraction] 0.5)
 ;     ; TELEPATHY - a rule cannot move ANOTHER mind's stance. Restore this as the other
 ;     ; party's own reflex on the act. Commented out pending that redesign.
 ;     ; (feel-stance ?paramour @self attraction 0.5)
@@ -186,7 +186,7 @@
 ;           ; re-authoring as what the spouse can actually notice. Commented out pending that.
 ;           ; (bump-suspicion (spouse-of ?paramour) ?paramour 0.20)
 ;           ))
-;     (feel-stance ?paramour attraction 0.5)
+;     (feel-stance ?paramour [k attraction] 0.5)
 ;     ; TELEPATHY - a rule cannot move ANOTHER mind's stance. Restore this as the other
 ;     ; party's own reflex on the act. Commented out pending that redesign.
 ;     ; (feel-stance ?paramour @self attraction 0.5)

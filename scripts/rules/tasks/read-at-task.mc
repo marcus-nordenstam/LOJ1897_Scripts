@@ -21,4 +21,4 @@
 
 ; How strongly @self is drawn to a book of ?genre on his shelf.
 (define-func book-appeal (?genre)
-  (+ k-drink-appeal-floor (+ 1.0 (stance ?genre warmth))))
+  (+ k-drink-appeal-floor (+ 1.0 (stance ?genre [k warmth]))))

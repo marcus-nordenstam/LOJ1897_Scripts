@@ -98,7 +98,7 @@
 ; @self meets ?kind in his own ?act: his taste for it moves, and a sensitivity he holds toward it is
 ; felt at once - delight or disgust, caused by the act and by the sensitivity.
 (define-func meet-particular (?kind ?act)
-  (feel-stance ?kind warmth (particular-felt ?kind) ?act)
+  (feel-stance ?kind [k warmth] (particular-felt ?kind) ?act)
   (bind (sensitivity-to fondness ?kind) ?fond)
   (if (substantial ?fond)
       (then (mint-emotion-through [k joy] ?act k-sensitivity-delight-hours ?act ?fond)))

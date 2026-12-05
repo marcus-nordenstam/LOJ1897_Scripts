@@ -42,7 +42,7 @@
 ;                 ; @self must KNOW her name to write to her - bind it for the body's
 ;                 ; name value (no live object in the msg).
 ;                 {?target name ?target_name}
-;                 (select (score (stance-band ?target attraction)) (policy argmax)))
+;                 (select (score (stance-band ?target [k attraction])) (policy argmax)))
 ; 
 ;   ; @self knows where she lives.
 ;   (role ?target_home {?target home ?target_home})

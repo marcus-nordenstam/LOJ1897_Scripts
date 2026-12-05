@@ -22,4 +22,4 @@
       (when (latch-eval (chance (lover-acceptance ?suitor))))
       (effects
         (begin-belief {@self lover ?suitor})
-        (feel-stance ?suitor attraction k-lover-attraction-felt)))))
+        (feel-stance ?suitor [k attraction] k-lover-attraction-felt)))))

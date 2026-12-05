@@ -8,18 +8,18 @@
 (reflex {@self child ?baby /caused_by ?give-birth}:?child
   (when (dirty-born))
   (effects
-    (feel-stance ?baby care k-care-stamp-felt ?give-birth)
-    (feel-stance ?baby warmth k-warmth-stamp-felt ?give-birth)))
+    (feel-stance ?baby [k care] k-care-stamp-felt ?give-birth)
+    (feel-stance ?baby [k warmth] k-warmth-stamp-felt ?give-birth)))
 
 (reflex {@self mother ?woman}:?mother
   (when (dirty-born))
   (effects
-    (feel-stance ?woman care k-care-stamp-felt)
-    (feel-stance ?woman warmth k-warmth-stamp-felt)))
+    (feel-stance ?woman [k care] k-care-stamp-felt)
+    (feel-stance ?woman [k warmth] k-warmth-stamp-felt)))
 
 (reflex {@self spouse ?partner /caused_by ?vow}:?spouse
   (when (dirty-born))
-  (effects (feel-stance ?partner care k-care-stamp-felt ?vow)))
+  (effects (feel-stance ?partner [k care] k-care-stamp-felt ?vow)))
 
 ; A bond's stamp: care lands at 0.9 even under its bond's stiffness (0.2), warmth at 0.6.
 (define-const k-care-stamp-felt 22.5)

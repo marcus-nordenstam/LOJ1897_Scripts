@@ -94,7 +94,7 @@
   ; reflex gate compares an act's (contradicts <kind>) declaration against
   ; them; `property` reuses the legal-right kind above.
   (held-value
-    (.. life safety trust liberty kin-loyalty privacy))
+    (.. life safety fidelity liberty kin-loyalty privacy))
 
   ; Consciousness (@excl), HUMAN-NPC only - the awareness attr is listed
   ; on human-npc alone, so props never carry it. Default awake; sleep writes asleep,
@@ -963,6 +963,11 @@
     ; and a phrasebook formality: row reads.
     (formality
       (.. intimate familiar formal deferential))
+    ; The dims of a mind's felt stance toward a man or a kind, one signal_dim row each
+    ; (tables/appraisal.mc): is he pleasant to me, do I look up or down at him, will he keep faith,
+    ; his pull on me, fear of him, does his welfare count as mine.
+    (stance-dim
+      (.. warmth esteem trust attraction dread care))
     ; Roles an NPC self-identifies as. Held as {@self role
     ; <role>} self-beliefs; derived by the role classifiers from
     ; substrate state (kids -> parent, spouse -> spouse, job -> worker,

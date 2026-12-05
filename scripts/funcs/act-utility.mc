@@ -259,5 +259,5 @@
   (flip (> ?count 0.0) (/ ?sum ?count) 0.0))
 
 (define-func felt-utility (?x ?sign)
-  (- (* ?sign (stance ?x warmth) k-warmth-utility)
-     (* (stance ?x dread) k-dread-utility)))
+  (- (* ?sign (stance ?x [k warmth]) k-warmth-utility)
+     (* (stance ?x [k dread]) k-dread-utility)))

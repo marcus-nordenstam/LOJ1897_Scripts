@@ -12,69 +12,69 @@
   (when (is-object ?focus))
   (when (not (eq ?focus @self)))
   (effects
-    (feel-stance ?focus warmth -0.4 ?emotion)
-    (feel-stance ?focus esteem -0.1 ?emotion)
-    (feel-stance ?focus trust -0.2 ?emotion)))
+    (feel-stance ?focus [k warmth] -0.4 ?emotion)
+    (feel-stance ?focus [k esteem] -0.1 ?emotion)
+    (feel-stance ?focus [k trust] -0.2 ?emotion)))
 
 (reflex {@self emotion [k contempt] ?focus}:?emotion
   (when (or (dirty-born) (dirty-cause)))
   (when (is-object ?focus))
   (when (not (eq ?focus @self)))
   (effects
-    (feel-stance ?focus warmth -0.2 ?emotion)
-    (feel-stance ?focus esteem -0.5 ?emotion)))
+    (feel-stance ?focus [k warmth] -0.2 ?emotion)
+    (feel-stance ?focus [k esteem] -0.5 ?emotion)))
 
 (reflex {@self emotion [k disgust] ?focus}:?emotion
   (when (or (dirty-born) (dirty-cause)))
   (when (is-object ?focus))
   (when (not (eq ?focus @self)))
   (effects
-    (feel-stance ?focus warmth -0.3 ?emotion)
-    (feel-stance ?focus esteem -0.4 ?emotion)))
+    (feel-stance ?focus [k warmth] -0.3 ?emotion)
+    (feel-stance ?focus [k esteem] -0.4 ?emotion)))
 
 (reflex {@self emotion [k envy] ?focus}:?emotion
   (when (or (dirty-born) (dirty-cause)))
   (when (is-object ?focus))
   (when (not (eq ?focus @self)))
   (effects
-    (feel-stance ?focus esteem -0.3 ?emotion)))
+    (feel-stance ?focus [k esteem] -0.3 ?emotion)))
 
 (reflex {@self emotion [k jealousy] ?focus}:?emotion
   (when (or (dirty-born) (dirty-cause)))
   (when (is-object ?focus))
   (when (not (eq ?focus @self)))
   (effects
-    (feel-stance ?focus warmth -0.3 ?emotion)
-    (feel-stance ?focus trust -0.2 ?emotion)))
+    (feel-stance ?focus [k warmth] -0.3 ?emotion)
+    (feel-stance ?focus [k trust] -0.2 ?emotion)))
 
 (reflex {@self emotion [k fear] ?focus}:?emotion
   (when (or (dirty-born) (dirty-cause)))
   (when (is-object ?focus))
   (when (not (eq ?focus @self)))
   (effects
-    (feel-stance ?focus warmth -0.2 ?emotion)
-    (feel-stance ?focus trust -0.3 ?emotion)
-    (feel-stance ?focus dread 0.6 ?emotion)))
+    (feel-stance ?focus [k warmth] -0.2 ?emotion)
+    (feel-stance ?focus [k trust] -0.3 ?emotion)
+    (feel-stance ?focus [k dread] 0.6 ?emotion)))
 
 (reflex {@self emotion [k gratitude] ?focus}:?emotion
   (when (or (dirty-born) (dirty-cause)))
   (when (is-object ?focus))
   (when (not (eq ?focus @self)))
   (effects
-    (feel-stance ?focus warmth 0.4 ?emotion)
-    (feel-stance ?focus trust 0.2 ?emotion)))
+    (feel-stance ?focus [k warmth] 0.4 ?emotion)
+    (feel-stance ?focus [k trust] 0.2 ?emotion)))
 
 (reflex {@self emotion [k affection] ?focus}:?emotion
   (when (or (dirty-born) (dirty-cause)))
   (when (is-object ?focus))
   (when (not (eq ?focus @self)))
   (effects
-    (feel-stance ?focus warmth 0.5 ?emotion)))
+    (feel-stance ?focus [k warmth] 0.5 ?emotion)))
 
 (reflex {@self emotion [k admiration] ?focus}:?emotion
   (when (or (dirty-born) (dirty-cause)))
   (when (is-object ?focus))
   (when (not (eq ?focus @self)))
   (effects
-    (feel-stance ?focus warmth 0.2 ?emotion)
-    (feel-stance ?focus esteem 0.5 ?emotion)))
+    (feel-stance ?focus [k warmth] 0.2 ?emotion)
+    (feel-stance ?focus [k esteem] 0.5 ?emotion)))

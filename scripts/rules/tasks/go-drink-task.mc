@@ -118,5 +118,5 @@
 (define-const k-craving-drink-pull 3.0)
 
 (define-func drink-appeal (?drink-kind)
-  (* (+ k-drink-appeal-floor (+ 1.0 (stance ?drink-kind warmth)))
+  (* (+ k-drink-appeal-floor (+ 1.0 (stance ?drink-kind [k warmth])))
      (flip (and {@self craving [k alcohol]} (is-a ?drink-kind [k alcoholic-drink])) k-craving-drink-pull 1.0)))

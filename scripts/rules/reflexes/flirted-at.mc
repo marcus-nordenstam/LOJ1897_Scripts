@@ -6,4 +6,4 @@
 
 (reflex {?speaker SAY (formulaic compliment|return-compliment) @self /ever}:?SAY
   (when (and (neq ?speaker @self) (none {@self dislike|detest ?speaker})))
-  (effects (feel-stance ?speaker attraction 0.25 ?SAY)))
+  (effects (feel-stance ?speaker [k attraction] 0.25 ?SAY)))

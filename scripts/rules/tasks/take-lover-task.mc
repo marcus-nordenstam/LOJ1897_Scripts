@@ -23,5 +23,5 @@
       (stage
         (effects
           (begin-belief {@self lover ?lover})
-          (feel-stance ?lover attraction k-lover-attraction-felt)
+          (feel-stance ?lover [k attraction] k-lover-attraction-felt)
           (set-outcome ?take-lover /succ))))))

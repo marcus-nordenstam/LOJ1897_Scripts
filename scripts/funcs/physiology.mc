@@ -286,7 +286,7 @@
       (then
         (for-each ?participant (talk-participants ?talk)
           (if (neq ?participant @self)
-              (then (bind (+ ?sum (* 0.5 (+ 1.0 (stance ?participant warmth)))) ?sum)
+              (then (bind (+ ?sum (* 0.5 (+ 1.0 (stance ?participant [k warmth])))) ?sum)
                     (bind (+ ?count 1.0) ?count))))))
   (cond (case (> ?count 0.0) (/ ?sum ?count))
         (else 0.5)))
