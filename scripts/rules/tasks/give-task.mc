@@ -1,46 +1,60 @@
 ; ----------------------------------------------------------------------------
-; give ?thing ?recipient - hand a thing to a person. @self takes it if he does not hold it, then
-; holds it out (PRESENT, which says so on the recipient's public bb) and waits facing him (AWAIT),
-; both for as long as he holds it or the recipient is receiving.
-; The recipient answers with RECEIVE, `receiving` on @self's public bb, comes within reach and takes
-; it. The give lasts as long as he is receiving: once that signal is gone, the give is done if the
-; thing has left @self's hand, and called off if it has not. A thing still in his hand
-; k-give-held-out-minutes after he held it out - the recipient never answered, or never came for it -
-; is not going to be taken: the give is called off. The ended {@self give ?thing ?recipient} belief IS
-; the give memory.
+; give ?thing ?recipient - hand a thing to a man, the giver's own act of the exchange it makes
+; (funcs/exchange.mc). @self takes the thing if he does not hold it and means to say ?recipient his
+; offering line, unless the pay it hands over said it already (tasks/pay-task.mc): the say driver says it in the talk the two are in, or hails him with it as the opening
+; when they are in none (hail-opening, funcs/talk.mc) - a briber's line excepted, said only in a talk.
+; The line said and the two talking, he makes the offer, comes within ?recipient's reach - the man
+; offered stays where he is - holds the thing out (PRESENT) and waits facing him (AWAIT). It is done once ?recipient has taken it from his hand, and fails when he turns it
+; down, when the talk is lost after the offer, when the hail made for it fails or ?recipient could not
+; be found, or when ?recipient is dead. A conversation act: before its exchange stands it
+; is a part of the talk the two are in. The ended {@self give ?thing ?recipient} belief IS the give
+; memory.
 ; ----------------------------------------------------------------------------
 
-(define-const k-give-held-out-minutes 5)
-
 (task {@self give ?thing ?recipient}:?give
-  (belief-timeout 5 min)
+  (activity (what-exchange ?recipient))
+  (belief-timeout 15 min)
+  (flags conversation)
   (tar @excl [k physical-object] @object)
   (aux [k human] @object)
+  (failure-cond (or (eq (offer-state @self ?recipient) turned-down)
+                    (and (substantial (offer-of @self ?recipient)) (not (in-same-talk @self ?recipient)))))
+  (cease (clear-offer ?give ?recipient))
   (and
     (try
-      (belief -{@self PRESENT ?recipient ? /caused_by ?give /ever}
-        (when (and (!= (spatial ?thing held-by) @self)
-                   (!= (spatial ?thing held-by) ?recipient)))
-        (effects (maintain-proposal {@self take ?thing}))))
+      (when (and (unsubstantial (offer-of @self ?recipient))
+                 (!= (spatial ?thing held-by) @self)
+                 (!= (spatial ?thing held-by) ?recipient)))
+      (effects (maintain-proposal {@self take ?thing})))
     (try
-      (when (or (= (spatial ?thing held-by) @self)
-                (bb-public-any @self bbk-receiving ?recipient))
-            (latch-eval (spatial ?thing gripped-by): ?hand))
-      (effects (maintain-proposal {@self PRESENT ?recipient ?hand})
+      (when (and (= (spatial ?thing held-by) @self) (unsubstantial (offer-said ?recipient (offer-since ?give)))))
+      (effects
+        (bind (offer-key ?give) ?key)
+        (maintain-intent {@self intent {@self SAY (formulaic offer ?key) ?recipient}})))
+    (try
+      (when (and (unsubstantial (offer-of @self ?recipient))
+                 (= (spatial ?thing held-by) @self)
+                 (in-same-talk @self ?recipient)
+                 (substantial (offer-said ?recipient (offer-since ?give)))))
+      (effects (make-offer ?give ?thing ?recipient (offer-said ?recipient (offer-since ?give)))))
+    (try
+      (when (and (substantial (offer-of @self ?recipient)) (= (spatial ?thing held-by) @self)
+                 (not (spatial @self can-reach ?recipient))))
+      (effects (maintain-proposal {@self go-to ?recipient [k reach]})))
+    (try
+      (when (and (substantial (offer-of @self ?recipient)) (= (spatial ?thing held-by) @self)
+                 (spatial @self can-reach ?recipient)))
+      (effects (bind (spatial ?thing gripped-by) ?hand)
+               (maintain-proposal {@self PRESENT ?recipient ?hand})
                (maintain-proposal {@self AWAIT ?recipient})))
-    (sequence
-      (stage
-        (when (bb-public-any @self bbk-receiving ?recipient)))
-      (stage
-        (when (bb-public-none @self bbk-receiving ?recipient))
-        (effects
-          (if (= (spatial ?thing held-by) @self)
-              (then (set-outcome ?give /fail))
-              (else (set-outcome ?give /succ))))))
     (try
-      (belief ?PRESENT {@self PRESENT ?recipient ? /caused_by ?give}:?PRESENT
-        (when (= (spatial ?thing held-by) @self)
-              (due (after (+ (start-time ?PRESENT) (seconds k-give-held-out-minutes min))) 0 0))
+      (when (and (eq (offer-state @self ?recipient) taken) (!= (spatial ?thing held-by) @self)))
+      (effects (set-outcome ?give /succ)))
+    (try
+      (belief {@self hail ?recipient /fail /caused_by ?give}
+        (effects (set-outcome ?give /fail))))
+    (try
+      (belief {@self go-to ?recipient ? /fail /caused_by ?give}
         (effects (set-outcome ?give /fail))))
     (try
       (role ?recipient {?recipient condition [k dead]}

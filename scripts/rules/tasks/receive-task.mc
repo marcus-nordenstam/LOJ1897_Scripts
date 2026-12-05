@@ -1,59 +1,68 @@
 ; ----------------------------------------------------------------------------
-; receive ?giver - be given something by ?giver, who holds it out (PRESENT: `receive-from` and
-; `giving` on @self's public bb). @self answers with RECEIVE for as long as he is at it, comes
-; within ?giver's reach, waits facing him and takes the thing, setting down what his right hand
-; holds when both are full; coins taken go into the carrying-cash-pile. Once ?giver's signal is
-; gone before @self got it, the giving was called off.
+; receive ?giver - take what ?giver offers @self (funcs/exchange.mc): the man offered's own act of the
+; exchange, proposed as his answer to the offer (drivers/answer-offer-driver.mc), beside turning it
+; down. HOW IT OPENS (opening-transition), in transition from its start: begun, the handover is
+; finished whatever his proposer does. His answer, taken, goes on the offer record; he waits where he
+; stands for ?giver to come within his reach (tasks/give-task.mc), sets down what his right hand holds when both are full, takes the thing, puts coins
+; into his carrying-cash-pile, and gives the response the offer asks for (offer-response):
+; his thanks for a gift, nothing for money he is owed - a reply to the offering line, or, when the hail's
+; opening offered it and his take-up answered that, a line of its own. It fails when the offer is gone before he has the
+; thing - the talk lost, the give called off - or ?giver is dead.
 ; ----------------------------------------------------------------------------
 
 (task {@self receive ?giver}:?receive
-  (belief-timeout 5 min)
+  (activity (what-exchange ?giver))
+  (belief-timeout 15 min)
+  (flags conversation)
   (tar [k human] @object)
-  (lint-waive try-rungs-not-exclusive)
-  (and
-    (try
-      (effects (maintain-proposal {@self RECEIVE ?giver})))
-    (try
-      (when (and -{?giver condition [k dead]}
-                 (not (stands [k reach] ?giver))))
-      (effects (maintain-proposal {@self go-to ?giver [k reach]})))
-    (try
-      (when (spatial @self can-reach ?giver))
-      (effects (maintain-proposal {@self AWAIT ?giver})))
-    (try
-      (when (and (spatial @self can-reach ?giver)
-                 (bb-public-read @self bbk-giving): ?thing
-                 (!= (spatial ?thing held-by) @self)
-                 (not (is-object (free-hand)))
-                 (nth 0 (spatial (spatial @self right-hand) grip)): ?held))
-      (when (poll (claim (set-down-spot ?held (spatial @self space)) ?held): ?spot))
-      (effects (maintain-proposal {@self put ?held ?spot})))
-    (try
-      (when (and (spatial @self can-reach ?giver)
-                 (bb-public-read @self bbk-giving): ?thing
-                 (!= (spatial ?thing held-by) @self)
-                 (is-object (free-hand))))
-      (effects (maintain-proposal {@self take ?thing})))
-    (try
-      (when (and (bb-public-read @self bbk-giving): ?thing
-                 (= (spatial ?thing held-by) @self)
-                 {?thing content-kind [k coin]}
-                 -{@self pocket-coins ?thing /succ /caused_by ?receive}))
-      (effects (maintain-proposal {@self pocket-coins ?thing})))
-    (try
-      (belief {@self pocket-coins ? /succ /caused_by ?receive}
-        (effects (set-outcome ?receive /succ))))
-    (try
-      (when (and (bb-public-read @self bbk-giving): ?thing
-                 (= (spatial ?thing held-by) @self)
-                 -{?thing content-kind [k coin]}))
-      (effects (set-outcome ?receive /succ)))
+  (success-cond (substantial (tolerate (bb-any ?receive bbk-received))))
+  (failure-cond (substantial (any {?giver condition [k dead]})))
+  (opening-transition
+    (give-up k-handover-minutes min)
     (sequence
       (stage
-        (when (bb-public-any @self bbk-receive-from ?giver)))
+        (when (substantial (offered-thing ?giver)))
+        (effects
+          (bb-write ?receive bbk-offered (offered-thing ?giver))
+          (bind (offer-response ?giver) ?response)
+          (bind (offer-line ?giver @self) ?line)
+          (if (and (substantial ?response) (is-belief ?line))
+              (then (bb-write ?receive bbk-reply (flip (gives-opening ?line) ?response (as-reply-to ?response ?line)))))
+          (set-offer-state ?giver taken)))
       (stage
-        (when (bb-public-none @self bbk-receive-from ?giver))
-        (effects (set-outcome ?receive /fail))))
-    (try
-      (role ?giver {?giver condition [k dead]}
-        (effects (set-outcome ?receive /fail))))))
+        (when (spatial @self can-reach ?giver)))
+      (stage
+        (bind (bb-any ?receive bbk-offered) ?thing)
+        (effects
+          (if (and (!= (spatial ?thing held-by) @self) (not (is-object (free-hand))))
+              (then
+                (bind (nth 0 (spatial (spatial @self right-hand) grip)) ?held)
+                (bind (claim (set-down-spot ?held (spatial @self space)) ?held) ?spot)
+                (if (is-spot ?spot)
+                    (then (maintain-proposal {@self put ?held ?spot})))))))
+      (stage
+        (bind (bb-any ?receive bbk-offered) ?thing)
+        (effects
+          (if (!= (spatial ?thing held-by) @self)
+              (then
+                (if (substantial (offer-of ?giver @self))
+                    (then (maintain-proposal {@self take ?thing}))
+                    (else (set-outcome ?receive /fail)))))))
+      (stage
+        (bind (bb-any ?receive bbk-offered) ?thing)
+        (effects
+          (if (and (= (spatial ?thing held-by) @self) (substantial (any {?thing content-kind [k coin]})))
+              (then (maintain-proposal {@self pocket-coins ?thing})))))
+      (stage
+        (effects
+          (if (substantial (tolerate (bb-any ?receive bbk-reply)))
+              (then
+                (bind (bb-any ?receive bbk-reply) ?reply)
+                (maintain-intent {@self intent {@self SAY ?reply ?giver}})))))
+      (stage
+        (when (or (unsubstantial (tolerate (bb-any ?receive bbk-reply)))
+                  (substantial (any {@self SAY (formulaic response ?..) ?giver /succ /caused_by ?receive}))))
+        (effects
+          (bb-write ?receive bbk-received @true)
+          (done-opening-transition ?receive)))))
+  (try (effects (set-outcome ?receive /succ))))

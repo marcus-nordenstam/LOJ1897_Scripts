@@ -4,7 +4,8 @@
 ; answer bids unbeatable (CLAUDE.md, the utility bands); the first that holds:
 ;   1. he means to speak to the hailer - a line of his to him, a take-up begun, a task of his toward him:
 ;      he TAKES IT UP;
-;   2. the hailer obliges him - an officer of the law, one he answers to (obligation-hail): he TAKES IT UP;
+;   2. the hailer obliges him - an officer of the law, one he answers to (obligation-hail) - or his
+;      opening gives him money he holds is owed him (hail-offers-owed, funcs/exchange.mc): he TAKES IT UP;
 ;   3. he is averse to him (averse-hailer): he REBUFFS him - the retort when he despises him or is
 ;      less polite than k-rebuff-politeness, else the curt refusal;
 ;   4. he has had his fill of company: the WEARY refusal.
@@ -35,9 +36,9 @@
   (or (substantial (any {@self despise ?speaker})) (< ?politeness k-rebuff-politeness)))
 
 ; (answers-by-reason ?speaker) - @self takes ?speaker's hail up whatever he is doing: he means to speak
-; to him himself, or ?speaker obliges him.
+; to him himself, ?speaker obliges him, or ?speaker's opening gives him what he is owed.
 (define-func answers-by-reason (?speaker)
-  (or (means-to-speak-to ?speaker) (obligation-hail ?speaker)))
+  (or (means-to-speak-to ?speaker) (obligation-hail ?speaker) (hail-offers-owed ?speaker)))
 
 ; (means-to-speak-to ?speaker) - @self means to speak to ?speaker himself: a line to him intended that
 ; is none of a hail's own (hail-own-intent, funcs/talk.mc) - his refusal of the hail is his answer, not a
