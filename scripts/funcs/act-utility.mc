@@ -144,15 +144,17 @@
 ; (at-work) - @self stands in the workplace of an org he holds a job at.
 (define-func at-work ()
   (bind (spatial @self building) ?building)
-  (bind @false ?at)
-  (if (is-object ?building)
-      (then
-        (for-each ?held (every {@self job ?})
-          (bind ?held.target ?job)
-          (for-each ?employer (every {?job org ?})
-            (if (substantial (any {?employer.target workplace ?building}))
-                (then (bind @true ?at) (break)))))))
-  ?at)
+  (and (is-object ?building) (works-at ?building)))
+
+; (works-at ?place) - ?place, a building or a unit, is the workplace of an org @self holds a job at, or
+; lies in it (a shop's unit in its building).
+(define-func works-at (?place)
+  (bind @false ?works)
+  (for-each ?held (every {@self job ?})
+    (bind (job-workplace ?held.target) ?workplace)
+    (if (and (is-object ?workplace) (or (eq ?workplace ?place) (within-place ?place ?workplace)))
+        (then (bind @true ?works) (break))))
+  ?works)
 
 ; (officer-in-talk) - someone in the talk @self is in holds, as he believes, an officer of the law's job.
 (define-func officer-in-talk ()

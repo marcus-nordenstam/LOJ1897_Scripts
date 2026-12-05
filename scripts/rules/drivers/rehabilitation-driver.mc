@@ -2,7 +2,8 @@
 ; rehabilitation-driver - a DISREPUTABLE man's second pull toward church: not piety but the wish to
 ; restore standing. It raises the same attend-church-service task the worship drives do, on
 ; a 15-day itch; the sources sum on the one proposal, and one service relieves them all,
-; since every drive ramps with days since the last {@self WORSHIP}.
+; since every drive ramps with days since the last {@self WORSHIP}. Like the others it goes to a
+; service of his church, from the hour before it begins.
 ;
 ; The payoff needs no wiring: the services feed classify-self-piety, piety feeds the respectability
 ; band, so the more a disreputable man attends the more respectable he becomes. The scandalous
@@ -14,6 +15,8 @@
   (belief {@self isa [k human], condition [k alive]}
               {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
               {@self repute [k disreputable]}
-    (when    (>= (days-since-last <{@self WORSHIP /succ /ever}>:@o) 15))
-    (declare-utility idle (* 10 (min (* (days-since-last <{@self WORSHIP /succ /ever}>:@o) 2) 40)))
-    (effects (maintain-proposal {@self attend-church-service}))))
+    (role ?church [k church-org] {@self member-of ?church}
+      (when (>= (days-since-last <{@self WORSHIP /succ /ever}>:@o) 15)
+            (substantial (service-due ?church)))
+      (declare-utility idle (* 10 (min (* (days-since-last <{@self WORSHIP /succ /ever}>:@o) 2) 40)))
+      (effects (maintain-proposal {@self attend-church-service})))))

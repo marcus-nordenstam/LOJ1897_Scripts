@@ -20,6 +20,20 @@
         (case (substantial (tolerate (spatial ?space unit)): ?ph-unit) ?ph-unit)
         (else (tolerate (spatial ?space building)))))
 
+; @self may go into ?room: it is no private space (a back office, a study), or it lies where he
+; lives or works.
+(define-func free-to-enter (?room)
+  (or (not (has-facet ?room private-space))
+      (lives-or-works-in (place-holding ?room))))
+
+; ?place, a building or a unit, is @self's home, holds it, or is where he works.
+(define-func lives-or-works-in (?place)
+  (bind @false ?lives)
+  (for-each ?home (every {@self home ?})
+    (if (or (eq ?home.target ?place) (within-place ?home.target ?place))
+        (then (bind @true ?lives) (break))))
+  (or ?lives (works-at ?place)))
+
 ; ?place is one premises - one home, one shop: a unit, or a building holding no unit he knows.
 ; A wander or a search never spans units: each unit is a household of its own.
 (define-func one-premises (?place)
