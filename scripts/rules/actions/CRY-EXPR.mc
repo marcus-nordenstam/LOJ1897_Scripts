@@ -8,5 +8,5 @@
   (motor face-motor)
   (tar @excl)
   (presentation
-    (expression Scene_01_CryingLady_X_008.esp)
+    (expression emo_grief.esp)
     (preroll 0.0) (in 0.2) (out 0.2)))
