@@ -138,7 +138,7 @@
       (bind (whereabouts-said ?draft) ?where)
       (if (is-clause ?where)
           (then (for-each ?elsewhere (elsewhere-lies ?where.subject (what-interval ?where))
-                  (bind (better ?best (scored-lie (msg-keeping ?draft [?elsewhere]) ?listener ?lie ?exposure ?costly)) ?best))))
+                  (bind (better ?best (scored-lie (whereabouts-moved ?draft ?where ?elsewhere) ?listener ?lie ?exposure ?costly)) ?best))))
       (for-each ?excuse (innocent-explanations ?costly ?listener)
         (bind (better ?best (scored-lie (msg-keeping ?draft [?excuse]) ?listener ?lie ?exposure ?costly)) ?best))
       (for-each ?alibi (opportunity-explanations ?costly ?listener)
@@ -194,27 +194,42 @@
   ?share)
 
 ; (caught-chance ?claim ?audience) - the chance the claim ?claim is found false: certain when a man it
-; is said to can contradict it, likely when someone @self holds was there then can, else slight.
+; is said to can contradict it, likely when someone @self holds was there then can, or when it says a
+; crime was done to him, which the law would have heard of (crime-against-me), else slight.
 (define-func caught-chance (?claim ?audience)
   (bind (hearers-of ?audience) ?hearers)
   (bind @false ?told-false)
   (for-each ?listener ?hearers
     (if (contradicted ?claim ?listener) (then (bind @true ?told-false) (break))))
   (cond (case ?told-false 1.0)
-        (case (contradicted-there ?claim ?hearers) k-asked-in-matter)
+        (case (or (crime-against-me ?claim) (contradicted-there ?claim ?hearers)) k-asked-in-matter)
         (else k-asked-anyone)))
 
+; (crime-against-me ?claim) - the claim ?claim says a crime was done to @self - "someone stole a knife
+; from me" - a thing a man reports, so the law can say it never heard of it (Marcus, F8.13
+; (a)).
+(define-func crime-against-me (?claim)
+  (and (has-facet ?claim.label reportable-crime) (is-object ?claim.target) (eq ?claim.target @self)))
+
 ; (contradicted-there ?claim ?hearers) - someone besides @self and the men ?hearers whom @self holds at
-; the claim's place in its time could contradict it.
+; the claim's place in its time, or where its subject was then (who saw him there), could contradict it.
 (define-func contradicted-there (?claim ?hearers)
   (bind @false ?there)
   (if (is-object (place-of ?claim))
       (then
         (bind (place-of ?claim) ?place)
         (bind (what-interval ?claim) ?when)
-        (for-each ?held (every {? ? ? /at ?place /during ?when} [/limit k-memories-weighed])
-          (bind ?held.subject ?other)
-          (if (and (is-object ?other) (neq ?other @self) (not (holds-item ?hearers ?other)) (contradicted ?claim ?other))
+        (bind (every {? ? ? /at ?place /during ?when} [/limit k-memories-weighed]) ?held)
+        (bind ?claim.subject ?subject)
+        (if (is-object ?subject)
+            (then (for-each ?was (every {?subject ? ? /during ?when} [/limit k-memories-weighed])
+                    (bind (place-of ?was) ?where)
+                    (if (is-object ?where)
+                        (then (bind (concat ?held (every {? ? ? /at ?where /during (what-interval ?was)} [/limit k-memories-weighed])) ?held))))))
+        (for-each ?each ?held
+          (bind ?each.subject ?other)
+          (if (and (is-object ?other) (neq ?other @self) (neq ?other ?subject) (not (holds-item ?hearers ?other))
+                   (contradicted ?claim ?other))
               (then (bind @true ?there) (break))))))
   ?there)
 
@@ -271,7 +286,7 @@
 
 ; (opportunity-explanations ?costly ?listener) - the lines' contents @self could say explain away his presence at the
 ; spot of a crime the beliefs ?costly are kept for, in its hour, when ?listener holds it (link-opportunity,
-; funcs/links.mc): that what ?listener holds of him there was at another time, k-elsewhen-days earlier
+; funcs/links.mc) or someone ?listener may ask saw him there (seen-at-crime): that what ?listener holds of him there was at another time, k-elsewhen-days earlier
 ; ("On the cove path, aye, but Saturday": the time said, then what he did there), and that a habit of
 ; his takes him there in that part of the day - the habit the link discounts. Each a list of the line's
 ; sentences; what ?listener holds with no time of its own cannot be moved to another. From an innocent
@@ -281,7 +296,8 @@
   (bind [] ?crimes)
   (for-each ?belief ?costly
     (bind (crime-root ?belief) ?crime)
-    (if (and (substantial ?crime) (not (holds-item ?crimes ?crime)) (link-opportunity ?listener ?crime))
+    (if (and (substantial ?crime) (not (holds-item ?crimes ?crime))
+             (or (link-opportunity ?listener ?crime) (seen-at-crime ?crime ?listener)))
         (then
           (bind (concat ?crimes ?crime) ?crimes)
           (bind (place-of ?crime) ?place)
@@ -303,6 +319,20 @@
   ?excuses)
 
 (define-const k-elsewhen-days 1)
+
+; (seen-at-crime ?crime ?listener) - someone besides @self, ?listener and the crime ?crime's victim saw
+; @self at its spot in its hour, as @self holds them there then (seen-by): a witness ?listener may ask.
+(define-func seen-at-crime (?crime ?listener)
+  (bind (place-of ?crime) ?place)
+  (bind (crime-span ?crime) ?span)
+  (bind @false ?seen)
+  (if (is-object ?place)
+      (then (for-each ?there (every {? ? ? /at ?place /during ?span} [/limit k-memories-weighed])
+              (bind ?there.subject ?witness)
+              (if (and (is-object ?witness) (neq ?witness @self) (neq ?witness ?listener) (neq ?witness ?crime.target)
+                       (not (empty (placed-at (seen-by ?witness @self ?span) ?place))))
+                  (then (bind @true ?seen) (break))))))
+  ?seen)
 
 ; (refusal-rapport ?audience) - the rapport refusing those ?audience reaches costs @self: the warmth
 ; lost toward the closest of them, by how close he is (closeness-share), weighed by his compassion and
@@ -427,6 +457,18 @@
     (if (and (unknown ?clause.label) (substantial (place-of ?clause)))
         (then (bind ?clause ?where) (break))))
   ?where)
+
+; (whereabouts-moved ?line ?where ?place) - ?line, which puts someone at a place (whereabouts-said:
+; ?where), putting him at ?place instead: a bare place answering "where was he" said as the bare
+; place, a whole clause ("I was on the cove path then") as the same clause at ?place.
+(define-func whereabouts-moved (?line ?where ?place)
+  (bind ?where.subject ?subject)
+  (bind ?where.label ?label)
+  (bind ?where.target ?target)
+  (bind ?where.auxiliary ?auxiliary)
+  (bind (start-time ?where) ?start)
+  (bind (end-time ?where) ?end)
+  (msg-keeping ?line (flip (whole-facts ?line) [{?subject ?label ?target ?auxiliary /at ?place /i ?start ?end}] [?place])))
 
 ; (shaded-line ?line ?costly) - ?line with each stance or bond it says of the beliefs ?costly shaded:
 ; the stance stepped toward nothing, the bond to an acquaintance (shade-stance); @nothing when it says

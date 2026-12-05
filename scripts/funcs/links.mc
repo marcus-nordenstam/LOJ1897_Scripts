@@ -30,15 +30,32 @@
   (and (is-object ?place) (not ?habitual)
        (not (empty (knows-every ?who {@self ? ? /at ?place /during ?span /maybe-during})))))
 
-; (link-motive ?who ?crime) - ?who holds a state of @self's toward the crime ?crime's victim: what
-; would make him want it done.
+; (link-motive ?who ?crime) - ?who holds a state of @self's toward the crime ?crime's victim that
+; would make him want it done (motive-state).
 (define-func link-motive (?who ?crime)
   (bind ?crime.target ?victim)
   (bind @false ?held)
   (if (is-object ?victim)
       (then (for-each ?fact (knows-every ?who {@self ? ?victim})
-              (if (not (is-act ?fact)) (then (bind @true ?held) (break))))))
+              (if (motive-state ?fact) (then (bind @true ?held) (break))))))
   ?held)
+
+; (motive-state ?fact) - the clause ?fact, of a man toward another, is a state that could make him want
+; the other harmed: a stance against him, a debt, a bond closer than knowing him. Knowing a man, and a
+; stance toward him that is no stance against him, are no reason to harm him: they are what a shaded
+; answer claims (shade-stance, funcs/lies.mc).
+(define-func motive-state (?fact)
+  (and (not (is-act ?fact))
+       (neq ?fact.label acquaintance)
+       (or (negative-stance ?fact.label) (not (stance-label ?fact.label)))))
+
+; (stance-label ?label) - ?label is a stance, a signal verb of any sign.
+(define-func stance-label (?label)
+  (bind @false ?stance)
+  (for-each-row signal_verbs [/neg0 ?neg0] [/neg1 ?neg1] [/pos0 ?pos0] [/pos1 ?pos1] [/pos2 ?pos2]
+    (if (or (eq ?label ?neg0) (eq ?label ?neg1) (eq ?label ?pos0) (eq ?label ?pos1) (eq ?label ?pos2))
+        (then (bind @true ?stance) (break))))
+  ?stance)
 
 ; (link-means ?who ?crime) - ?who holds a thing @self owns tied both to him - a clause of his with the
 ; thing its target: he owns it, put it, carried it - and to the crime ?crime (tied-to-crime). Either half
@@ -159,15 +176,32 @@
       (flip (is-clause ?asked) [?asked] []))
     (else (told-claims ?line))))
 
-; (told-claims ?line) - the beliefs @self took in from the statement ?line, its men and things his own.
+; (told-claims ?line) - what @self took in from the statement ?line, its men and things his own, of the
+; clauses it says (said-clauses: "Joseph Lane knows you were not at the Red Lion" says that he was not)
+; and its descriptions say of what they name (described-clauses: "your knife" says it is his): the
+; beliefs they were adopted as, else, for a claim he held false and so holds no belief of
+; (hold-false, funcs/speech.mc), the fact as he takes its speaker to know it by the line (set-heard).
 (define-func told-claims (?line)
   (bind [] ?claims)
-  (for-each ?content (msg-sentences ?line.target)
-    (if (is-clause ?content)
+  (bind [] ?labels)
+  (for-each ?clause (concat (said-clauses ?line.target) (described-clauses ?line.target))
+    (bind ?clause.label ?label)
+    (if (not (holds-item ?labels ?label))
         (then
-          (bind ?content.label ?label)
-          (bind (concat ?claims (every {? ?label ? /ever /sources ?line})) ?claims))))
+          (bind (concat ?labels ?label) ?labels)
+          (bind (concat (every {? ?label ? /ever /sources ?line}) (every {? ?label ? /not /ever /sources ?line})) ?adopted)
+          (bind (concat ?claims (flip (empty ?adopted) (known-by-line ?line ?label) ?adopted)) ?claims))))
   ?claims)
+
+; (known-by-line ?line ?label) - the facts under ?label @self takes the speaker of the heard line ?line
+; to know by it.
+(define-func known-by-line (?line ?label)
+  (bind ?line.subject ?speaker)
+  (bind [] ?known)
+  (if (is-object ?speaker)
+      (then (for-each ?fact (concat (knows-every ?speaker {? ?label ? /ever}) (knows-every ?speaker {? ?label ? /not /ever}))
+              (if (eq (knows /why ?speaker ?fact) ?line) (then (bind (concat ?known ?fact) ?known))))))
+  ?known)
 
 ; (pressing-clause ?clause ?crime ?speaker) - the clause ?clause is of @self at the crime ?crime's spot or
 ; in its hour, of a thing he owns, or at a place a lie he told ?speaker put him.

@@ -85,7 +85,8 @@
   (or (and (is-object ?one) (is-object ?other) (eq ?one ?other))
       (and (is-kind ?one) (is-kind ?other) (eq ?one ?other))))
 
-; (hold-false ?fact) - @self holds the claim ?fact told him false: its denial, which stands in its place.
+; (hold-false ?fact) - @self holds the claim ?fact told him false: its denial, which stands in its place
+; (the claim that he was not somewhere, denied, says he was).
 (define-func hold-false (?fact)
   (bind ?fact.subject ?subject)
   (bind ?fact.label ?label)
@@ -94,7 +95,9 @@
   (bind (place-of ?fact) ?place)
   (bind (start-time ?fact) ?start)
   (bind (end-time ?fact) ?end)
-  (begin-belief {?subject ?label ?target ?auxiliary /not /at ?place /i ?start ?end}))
+  (if (says-so ?fact)
+      (then (begin-belief {?subject ?label ?target ?auxiliary /not /at ?place /i ?start ?end}))
+      (else (begin-belief {?subject ?label ?target ?auxiliary /at ?place /i ?start ?end}))))
 
 ; (claim-known-false ?fact) - ?fact, told @self of himself, is one his own memory says is false
 ; (contradicted): "Pirouet saw you throw it in the sea" when he hid it under the gorse. He holds it as
@@ -216,7 +219,7 @@
       (bind (identity-asked ?speaker ?msg) ?asked)
       (if (is-object ?asked)
           (then (tolerate (answer-identity ?SAY ?asked (shared-talk ?speaker))): ?out)
-          (else (tolerate (adopt-msg ?SAY (shared-talk ?speaker))): ?out))
+          (else (tolerate (adopt-msg /described ?SAY (shared-talk ?speaker))): ?out))
       (if (is-list ?out)
         (then (for-each ?fact ?out (absorb-heard-fact ?fact ?SAY)))
         (else (absorb-heard-fact ?out ?SAY)))
@@ -248,9 +251,16 @@
   (bind ?line.subject ?speaker)
   (bind (line-kind ?line) ?kind)
   (and (neq ?speaker @self)
-       (not (and (eq ?kind statement) (is-belief (awaited-inquire ?speaker)) (not (pressing-statement ?line))))
+       (not (and (eq ?kind statement) (answers-awaited ?line) (not (pressing-statement ?line))))
        (or (has-facet ?kind answer-owed)
            (and (has-facet ?kind answer-owed-in-talk) (presented-lod) (in-same-talk @self ?speaker)))))
+
+; (answers-awaited ?line) - the heard line ?line answers what @self asked its speaker and waits on
+; (awaited-inquire, answers-question): a statement of anything else is a line of its own, owed its
+; reply while his question still waits.
+(define-func answers-awaited (?line)
+  (bind (awaited-inquire ?line.subject) ?inquire)
+  (and (is-belief ?inquire) (answers-question ?line.target ?inquire.auxiliary)))
 
 ; (note-reply-state ?SAY) - the line ?SAY just said to @self gets, on its record in the talk it was
 ; said in, what he makes of it: a reply owed, when he holds his part in that talk - a line said to
