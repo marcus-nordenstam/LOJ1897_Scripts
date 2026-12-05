@@ -15,9 +15,9 @@
 ;                 other never holds it, and neither is left holding a glass.
 ;   full-tables - pub C: every table-top of the bar-room is full, and a drinker holds an empty
 ;                 glass. He sets it down on the floor.
-;   walk-off    - a man who owes another money has called on him at home to pay him, as the payee's
-;                 shift across the town calls him: the payee answers the give, then walks off for his
-;                 shift, and that give fails (the debt still owed, a later one may pay it).
+;   on-his-way  - a man who owes another money has called on him at home to pay him, as the creditor's
+;                 shift across the town calls him: "Your money" - the creditor stops for it, takes it,
+;                 and then sets out for his shift (Merlin docs/plans/give_activity_plan.md).
 ;   clean-give  - before pub C: the same debt, the payee at hand and free. The coins change hands.
 ;   laden-give  - before pub C: the same debt, the payee a book in each hand. He sets one down to
 ;                 take the coins.
@@ -25,6 +25,15 @@
 
 (include "gauntlet-helpers.mc")
 (include "talk/talk.mc")
+
+; The first room of the home ?home a man can stand in beside another: no staircase.
+(define-func handling-home-room (?home)
+  (bind @nothing ?found)
+  (for-each ?room (spatial ?home rooms /env)
+    (if (not (is-a ?room [k staircase]))
+        (then (bind ?room ?found) (break))))
+  (check (substantial ?found))
+  ?found)
 
 ; ?man stands in ?room, anywhere on its floor.
 (define-func handling-stand-in (?man ?room)
@@ -83,9 +92,9 @@
 (define-const k-handling-debt-coins 20)
 (define-const k-handling-purse-debts 10)
 
-; ?payer owes ?payee money: ?payee has threatened him, both hold the threat, and he carries the
-; coins to pay.
-(define-func handling-owe (?payer ?payee)
+; ?payer holds he owes ?payee money - ?payee threatened him - and carries the coins to pay. The
+; window and deadline of the threat, for ?payee's own copy.
+(define-func handling-owe-held (?payer ?payee)
   (pile-add (attr ?payer carrying-cash-pile) (* k-handling-purse-debts k-handling-debt-coins))
   (bind (time seconds) ?told)
   (bind (day-interval (+ ?told (seconds k-handling-debt-days d))) ?deadline)
@@ -94,6 +103,14 @@
   (observe ?payee): ?creditor
   (begin-belief {?creditor terms @self (consequence -{@self pay ?creditor <a-coin-pile k-handling-debt-coins> /succ /during ?window} {?creditor expose @self} ?deadline)})
   (exit-mind)
+  [?window ?deadline])
+
+; ?payer owes ?payee money: ?payee has threatened him, both hold the threat, and he carries the
+; coins to pay.
+(define-func handling-owe (?payer ?payee)
+  (handling-owe-held ?payer ?payee): ?terms
+  (nth 0 ?terms): ?window
+  (nth 1 ?terms): ?deadline
   (enter-mind ?payee)
   (observe ?payer): ?debtor
   (begin-belief {@self terms ?debtor (consequence -{?debtor pay @self <a-coin-pile k-handling-debt-coins> /succ /during ?window} {@self expose ?debtor} ?deadline)})
@@ -116,6 +133,19 @@
         (then (bind @true ?hftc-failed) (break))))
   (exit-mind)
   ?hftc-failed)
+
+; ?man set out for his shift once he had taken his money: a set-out of his began after his receive ended.
+(define-func handling-set-out-after-taking (?man)
+  (enter-mind ?man)
+  (any {@self receive ? /succ /ever}): ?receive
+  (bind @false ?went)
+  (if (is-belief ?receive)
+      (then
+        (for-each ?set-out (every {@self enter-room-kind ? ? /ever})
+          (if (>= (start-time ?set-out) (end-time ?receive))
+              (then (bind @true ?went) (break))))))
+  (exit-mind)
+  ?went)
 
 ; ?man works at ?premises, known by its address, from the start of each day: he sets out as it begins.
 (define-func handling-employ (?man ?premises)
@@ -225,8 +255,8 @@
   (handling-owe ?laden-payer ?laden-payee)
   (handling-owe ?debtor ?creditor)
   (movement-teach ?creditor ?debtor)
-  (handling-stand-in ?creditor (head (spatial ?creditor-home rooms /env)))
-  (handling-stand-by ?debtor ?creditor (head (spatial ?creditor-home rooms /env))))
+  (handling-stand-in ?creditor (handling-home-room ?creditor-home))
+  (handling-stand-by ?debtor ?creditor (handling-home-room ?creditor-home)))
 
 (define-func handling-validate ()
   (cast outbid): ?outbid
@@ -263,10 +293,12 @@
 
   (cast debtor): ?debtor
   (cast creditor): ?creditor
-  (expect (> (acts ?creditor RECEIVE started) 0) "walk-off: the creditor never answered the give")
-  (expect (> (acts ?creditor enter-room-kind started) 0) "walk-off: the creditor never set out for his shift")
-  (expect (> (acts ?debtor give fail) 0) "walk-off: the give did not fail when the creditor walked off")
-  (expect (or (> (acts ?debtor pay succ) 0) (handling-threatens ?creditor)) "walk-off: the creditor let his threat go unpaid")
+  (expect (> (acts ?debtor pay succ) 0) "on-his-way: the debtor never paid")
+  (expect (= (acts ?debtor give fail) 0) "on-his-way: the give broke")
+  (expect (> (acts ?creditor receive succ) 0) "on-his-way: the creditor never took his money")
+  (expect (= (acts ?creditor turn-down started) 0) "on-his-way: the creditor turned his own money down")
+  (expect (not (handling-threatens ?creditor)) "on-his-way: the creditor still holds the debt he was paid")
+  (expect (handling-set-out-after-taking ?creditor) "on-his-way: the creditor never went on to his shift once he had his money")
 
   (if (real-clock)
       (then (expect (presented-lod ?outbid) "outbid: not presented under the real clock"))))

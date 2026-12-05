@@ -145,12 +145,12 @@
 ; (within-activity ?activity) - the activity ?activity is PART OF now, as @self holds it, which task
 ; selection follows up to the one part of none, its lineage: two top-tasks never compete when one's
 ; activity is the other's or in its lineage; two siblings within one parent do. An activity whose kind
-; carries an activity-part flag (a talk, a meal) and whose men taking part he knows is part of the
-; deepest activity he takes part in that offers it and that every one of them takes part in - the supper
-; two men in a talk sit down to eat at - and of none while there is none; any other is part of the one it
-; was started within (started-within).
+; carries an activity-part flag (a talk, a meal, an exchange) and whose men taking part he knows is part
+; of the deepest activity he takes part in that offers it and that every one of them takes part in - the
+; supper two men in a talk sit down to eat at, the talk a thing is handed over in - and of none while
+; there is none; any other is part of the one it was started within (started-within).
 (define-func /activity-parent within-activity (?activity)
-  (bind (every <{?activity participant @o /pres}>) ?wa-participants)
+  (bind (activity-men ?activity) ?wa-participants)
   (bind (started-within ?activity) ?wa-within)
   (if (and (has-flag (kind ?activity) conversation eating) (> (count ?wa-participants) 0))
       (then (bind (activity-among (kind ?activity) ?wa-participants ?activity) ?wa-within)))
@@ -191,16 +191,19 @@
 
 ; (object-in ?x ?activity) - ?x, an arg of an act, is in ?activity as @self knows it: @self, a man taking
 ; part in it (takes-part), the activity itself or one started within it or named by one of its own
-; states (its host, its org), or a thing within its place (within-venue). An arg that is no object - a
-; kind, a clause, a number, nothing - is none of the act's objects; task selection passes only the
-; fields that hold objects, never what an act is ABOUT (find-out's fact: a @pattern field).
+; states (its host, its org), a thing held where its holder is, or a thing within its place
+; (within-venue). An arg that is no object - a kind, a clause, a number, nothing - is none of the act's
+; objects; task selection passes only the fields that hold objects, never what an act is ABOUT
+; (find-out's fact: a @pattern field).
 (define-func object-in (?x ?activity)
+  (bind (flip (is-object ?x) (tolerate (spatial ?x held-by)) @nothing) ?oi-holder)
   (cond (case (not (is-object ?x)) @true)
         (case (eq ?x @self) @true)
         (case (is-a ?x [k human]) (takes-part ?x ?activity))
         (case (eq ?x ?activity) @true)
         (case (is-a ?x [k activity]) (started-within-of ?x ?activity))
         (case (substantial (any {?activity ? ?x})) @true)
+        (case (is-object ?oi-holder) (object-in ?oi-holder ?activity))
         (else (within-venue ?x (activity-place ?activity)))))
 
 ; (activity-place ?activity) - where things of ?activity lie: an occasion's place (a household's meal is held
@@ -230,11 +233,17 @@
         (else (within-place ?x ?venue))))
 
 ; (takes-part ?other ?activity) - ?other takes part in ?activity, as @self knows it: a talk's participant,
-; or one whose hail is filed into it, which makes him one while it stands; else by being where it is
-; held (present-at).
+; or one whose hail is filed into it, which makes him one while it stands; an exchange's giver or the man
+; offered; else by being where it is held (present-at).
 (define-func takes-part (?other ?activity)
   (cond (case (is-a ?activity [k talk]) (or (in-talk ?other ?activity) (hailing-into ?other ?activity)))
+        (case (is-a ?activity [k exchange]) (in-list (exchange-men ?activity) ?other))
         (else (present-at ?other ?activity))))
+
+; (activity-men ?activity) - the men taking part in ?activity as @self knows them: an exchange's by its
+; offer record (exchange-men, funcs/exchange.mc), any other's by its participants.
+(define-func activity-men (?activity)
+  (flip (is-a ?activity [k exchange]) (exchange-men ?activity) (every <{?activity participant @o /pres}>)))
 
 ; (hailing-into ?hailer ?talk) - a hail of ?hailer's stands in ?talk.
 (define-func hailing-into (?hailer ?talk)

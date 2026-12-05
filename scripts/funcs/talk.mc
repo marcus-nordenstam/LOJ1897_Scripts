@@ -60,12 +60,15 @@
   (in-earshot ?listener [k shout]))
 
 ; (hail-utility ?speaker) - the utility to @self of taking up ?speaker's hail, as a packed utility: an
-; obligation when it is a law officer's, or when he answers to ?speaker -
-; each above a Sunday's church - else a want at its default. What ?speaker is to him is the act's
+; obligation when it is a law officer's, or when he answers to ?speaker - each above a Sunday's church -
+; else what the hail's opening states it is for, as he holds it: money offered him, what taking it is to
+; him (offer-utility, funcs/exchange.mc); else a want at its default. News said as the opening is told
+; by its saying, so it leaves the take-up the price of who hails. What ?speaker is to him is the act's
 ; own utility (act-utility).
 (define-func hail-utility (?speaker)
   (cond (case (matches ?speaker <a-lawman>) (utility obligation k-hail-authority-value))
         (case (matches ?speaker <what-authority-over @self>) (utility obligation k-hail-answers-to-value))
+        (case (gives-opening (hail-line ?speaker @self)) (offer-utility ?speaker))
         (else (utility want k-hail-want-value))))
 
 ; (hail-response ?opening) - the response a hail's opening asks for: a man who introduced
@@ -220,16 +223,24 @@
 
 ; (hail-opening ?partner) - the line @self opens his hail of ?partner with: urgent news he means to tell
 ; him (urgent-line) is said AS the opening, so ?partner hears it the moment he is hailed, before he takes
-; the hail up or turns it down; else a greeting. What the line is decides it, never what it is worth.
+; the hail up or turns it down; else a thing he means to offer him, said as a give (a payment or a gift,
+; never a bribe), so ?partner hears what the hail is for; else a greeting. What the line is decides it,
+; never what it is worth.
 (define-func hail-opening (?partner)
   (bind (formulaic opening-phrase greeting) ?opening)
+  (bind @nothing ?give)
   (for-each ?intent (every {@self intent {@self SAY ? ?partner}})
     (bind ?intent.target ?act)
     (bind ?act.target ?line)
     (if (and (not (hail-own-intent ?intent)) (urgent-line ?line))
         (then
           (bind (formulaic opening-phrase urgent_news ?line) ?opening)
-          (break))))
+          (bind @nothing ?give)
+          (break)))
+    (if (and (matches ?line (formulaic offer ?..)) (not (matches ?line (formulaic offer hush))))
+        (then (bind (nth k-formulaic-key-field ?line) ?give))))
+  (if (substantial ?give)
+      (then (bind (formulaic opening-phrase give ?give) ?opening)))
   ?opening)
 
 ; (urgent-line ?msg) - the line ?msg tells a fact whose value is urgent (the urgent flag, ontology
@@ -455,11 +466,11 @@
 ; he owed is paid. A reply he owes is no obligation of this kind: it lives on the
 ; line's record in the talk it was said in, and goes with that talk (bbk-line, boards/talk.mc).
 
-; (busy-reason ?msg) - what the line ?msg gives as its speaker's business: the act a refusal or an
-; excuse names, or busy, or in_talk, for a refusal naming none; @nothing for any other line - weary
-; of company, a bye, a question refused.
+; (busy-reason ?msg) - what the line ?msg gives as its speaker's business: the act a refusal, an
+; offer refused or an excuse names, or busy, or in_talk, for a refusal naming none; @nothing for any other
+; line - weary of company, a bye, a question refused, money he will not take.
 (define-func busy-reason (?msg)
-  (cond (case (matches ?msg (formulaic refusal ?..))
+  (cond (case (or (matches ?msg (formulaic refusal ?..)) (matches ?msg (formulaic offer-refusal ?..)))
               (bind (nth k-formulaic-key-field ?msg) ?reason)
               (flip (or (is-clause ?reason) (matches ?reason busy) (matches ?reason in_talk)) ?reason @nothing))
         (case (matches ?msg (formulaic leave-taking excuse ?..)) (nth k-formulaic-payload-field ?msg))
@@ -555,18 +566,19 @@
         (then (bind @true ?owed) (break))))
   ?owed)
 
-; (errand-told ?SAY ?man) - the talk the busy line ?SAY was said in was opened by ?man's hail of @self
-; telling him something - news said as the opening - so what ?man wanted of him is said, and no hail
-; back is owed for it.
+; (errand-told ?SAY ?man) - what ?man wanted of @self was said before the busy line ?SAY turned it
+; down: ?SAY refuses a thing ?man offered him, or the talk it was said in was opened by ?man's hail of
+; @self stating its purpose - news said as the opening, or a give - so no hail back is owed for it.
 (define-func errand-told (?SAY ?man)
   (bind (said-in ?SAY) ?talk)
-  (bind @false ?told)
-  (if (substantial ?talk)
+  (bind (matches ?SAY.target (formulaic offer-refusal ?..)) ?told)
+  (if (and (not ?told) (substantial ?talk))
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self)
                    (matches ?line.target (formulaic opening-phrase ?..))
-                   (not (empty (said-clauses ?line.target))))
+                   (or (not (empty (said-clauses ?line.target)))
+                       (matches ?line.target (formulaic opening-phrase give ?..))))
               (then (bind @true ?told) (break))))))
   ?told)
 
@@ -1377,7 +1389,8 @@
         (for-each ?participant (talk-participants ?talk)
           (if (and (neq ?participant @self)
                    (or (substantial (any {@self intent {@self SAY ? ?participant}}))
-                       (not (empty (proposals {@self inquire|respond|catch-up|tell-gossip|get-acquainted ?participant ?})))
+                       (not (empty (proposals {@self inquire|respond|catch-up|tell-gossip|get-acquainted|pay|receive ?participant ?})))
+                       (not (empty (proposals {@self give ? ?participant})))
                        (wants-to-ask ?participant)
                        (and (substantial (any {@self (labels-named-under [k friend-ties]) ?participant}))
                             (news-worth-telling ?participant))

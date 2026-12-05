@@ -456,7 +456,13 @@
       ; activity it was started within ({<conv> occasion <activity>}), said instead of the venue when
       ; held. The live contract between the participants is its public bb (funcs/talk.mc).
       (talk (.anchors participant (.prefer occasion venue)) (.flags conversation)
-        (.decorations (.states participant venue occasion))))
+        (.decorations (.states participant venue occasion)))
+
+      ; Exchanges - a thing handed from one man to another in a talk they are both in: ONE bodiless
+      ; abs object the giver invents as he makes his offer. It is known by its offer record on its
+      ; public board, the giver and the man offered (funcs/exchange.mc), and it is done in words in
+      ; the talk, so it is part of it (conversation).
+      (exchange (.flags conversation)))
 
     ; Families - a couple and their children, a mental object in each mind that knows of it,
     ; known by who is in it ({<family> member <person>}). A man holds the family he was born into,
@@ -826,9 +832,14 @@
   ; its own (msg-class ..) / (msg-construal ..), else its nearest ancestor's.
   (formulaic-phrase (.msg-class reply)
     (opening-phrase (.msg-class opener))
+    ; A thing held out in a talk, "here is your money": the man offered answers it by taking it or
+    ; turning it down, never by a reply (funcs/exchange.mc).
+    (offer (.msg-class opener))
     (response)
     (refusal
-      (manners-refusal (.msg-construal insult)))
+      (manners-refusal (.msg-construal insult))
+      ; An offer turned down: busy, or the giver's money unwanted.
+      (offer-refusal))
     (rebuff (.msg-construal insult))
     (breakup (.msg-construal jilt))
     (leave-taking
