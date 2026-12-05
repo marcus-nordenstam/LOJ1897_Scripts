@@ -23,11 +23,13 @@
 ; How hungry each man is when the run begins: past any meal's eligibility.
 (define-const k-table-meal-hunger 0.8)
 
+; Each diner's body keeps the town's own hours: a jump window opens on the morning body a night's fast
+; leaves (morning_body, funcs/physiology.mc), and only a man whose clock is not behind the town's wakes
+; to it hungry at breakfast's hour.
+(define-const k-table-meal-chronotype 0.0)
+
 ; The portions laid in a kitchen's larder.
 (define-const k-table-meal-larder 8)
-
-; The coins each pub diner carries: his supper and more.
-(define-const k-table-meal-coins 20)
 
 ; (table-meal-larder ?home) - the food pile in ?home's kitchen, laid in for the run: its own larder, else
 ; a new one.
@@ -52,15 +54,17 @@
 ; (table-meal-diner ?man ?larder) - ?man is hungry and has seen ?larder.
 (define-func table-meal-diner (?man ?larder)
   (set-attr ?man hunger k-table-meal-hunger)
+  (set-attr ?man chronotype k-table-meal-chronotype)
   (enter-mind ?man)
   (observe ?larder)
   (exit-mind))
 
-; (table-meal-pub-diner ?man ?pub) - ?man is hungry, carries his supper's coins and stands in the pub's
-; bar-room, which he knows.
+; (table-meal-pub-diner ?man ?pub) - ?man is hungry, carries a comfortable purse, so his supper's price
+; weighs on him as on any man of means, and stands in the pub's bar-room, which he knows.
 (define-func table-meal-pub-diner (?man ?pub)
   (set-attr ?man hunger k-table-meal-hunger)
-  (set-attr (attr ?man carrying-cash-pile) count k-table-meal-coins)
+  (set-attr ?man chronotype k-table-meal-chronotype)
+  (set-attr (attr ?man carrying-cash-pile) count k-money-reference-balance)
   (what-bar-room ?pub): ?bar
   (relocate ?man (find-spot ?man [/on_floor_of ?bar]))
   (movement-teach ?man ?pub)

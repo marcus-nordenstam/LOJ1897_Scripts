@@ -30,7 +30,7 @@
 ; It fails when ?partner turns it down, when he can no longer answer it before it is taken up (asleep,
 ; or no seat left for the one who would join the other - a talk grown crowded meanwhile does not end it), or when
 ; no answer comes within the opening's give-up budget, from the instant he set out to hail - a hail
-; always gets an answer, unless ?partner is in a crisis nothing pauses. Turned down or never answered,
+; always gets an answer, a refusal pausing whatever he has going. Turned down or never answered,
 ; it is a parting: @self hails ?partner again only for a line he comes to mean after it
 ; (new-reason-to-hail, funcs/talk.mc). Over without being taken up, it lets go of a new talk it made
 ; that nobody is on (let-go-talk).

@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; talk-audit - a man pursues one partner at a time in each kind of talk: he gets acquainted
 ; with one man, flirts with one, catches up with one, and so on, each driver holding its (lock).
-; Two of one kind running at once is the thrash the lock exists to prevent: each pursuit hails its
+; Two of one kind running at once is the thrash the lock exists to prevent: each task hails its
 ; own partner, every hail takes its leave of the talk he is in, and he is passed from talk to talk
 ; without finishing any. Each rule admits that state and counts it.
 ; ----------------------------------------------------------------------------

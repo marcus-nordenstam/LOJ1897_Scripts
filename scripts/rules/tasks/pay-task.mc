@@ -1,10 +1,11 @@
 ; ----------------------------------------------------------------------------
-; pay ?payee ?count - give ?payee ?count coins: the coin pile @self holds, else ?count coins
-; counted out of the carrying-cash-pile (unpocket-coins). Witnessed (obs): a payee who sees it
-; paid holds it, which is what lapses a threat that demanded it.
+; pay ?payee ?amount - give ?payee a coin pile the description ?amount (<a-coin-pile ..>) describes:
+; one @self holds, else one counted out of the carrying-cash-pile (unpocket-coins). The payment is
+; caused by what it settles. Witnessed (obs): the payee sees it paid, never what it counted out; he
+; counts that himself (thinks/terms-think.mc). The give failing fails it (the engine's own bottom-up end).
 ; ----------------------------------------------------------------------------
 
-(task {@self pay ?payee ?count}:?pay
+(task {@self pay ?payee ?amount}:?pay
   (belief-timeout 5 min)
   (tar [k human] @object)
   (aux ?)
@@ -16,13 +17,14 @@
                      (or (= (spatial ?counted held-by) @self)
                          (substantial (any {@self give ?counted ?payee})))
                      (select (policy first-match))
-        (when -{?payee condition [k dead]})
+        (when (and -{?payee condition [k dead]}
+                   (matches ?counted ?amount)))
         (effects (maintain-proposal {@self give ?counted ?payee}))))
     (try
-      (role -?coins [k pile] {?coins content-kind [k coin]} (= (spatial ?coins held-by) @self))
+      (role -?coins [k pile] {?coins content-kind [k coin]} (= (spatial ?coins held-by) @self) (matches ?coins ?amount))
       (when (and -{?payee condition [k dead]}
                  (none {@self give ? ?payee})))
-      (effects (maintain-proposal {@self unpocket-coins ?count})))
+      (effects (maintain-proposal {@self unpocket-coins (described-count ?amount)})))
     (try
       (belief {@self give ? ?payee /succ /caused_by ?pay}
         (effects (set-outcome ?pay /succ))))))

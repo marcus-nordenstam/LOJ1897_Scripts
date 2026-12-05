@@ -243,8 +243,8 @@
         (then (bind @true ?hi-hailing) (break))))
   ?hi-hailing)
 
-; (deeper-activity ?activity ?than) - ?activity when ?than is @nothing or ?activity was started within
-; more activities than ?than, as @self holds them; else ?than.
+; (deeper-activity ?activity ?than) - ?activity when ?than is @nothing or ?activity is part of more
+; activities than ?than (activity-depth), as @self holds them; else ?than.
 (define-func deeper-activity (?activity ?than)
   (flip (or (unsubstantial ?than) (> (activity-depth ?activity) (activity-depth ?than))) ?activity ?than))
 
@@ -259,7 +259,7 @@
               (bind (within-activity ?within) ?within))))
   ?depth)
 
-; How many activities deep one may be started within another, as task selection follows them.
+; How many links of a lineage (within-activity) or a provenance (started-within) are followed.
 (define-const k-max-activity-depth 8)
 
 ; (present-at ?other ?activity) - ?other, a man, takes part in ?activity by being where it is held, as

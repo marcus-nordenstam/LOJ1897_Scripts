@@ -3,14 +3,15 @@
 ; empty (drink.ms2: his hand grips the glass, the glass grips the fluid). go-drink proposes a few,
 ; a session's. The {@self DRINK ?fluid} act-belief is the drinking memory days-since-last and the
 ; sobriety classifier read; an alcoholic drink adds to his intoxication, and a man deep in a binge
-; may come to crave it.
+; may come to crave it. A drink is drunk over minutes from the glass in his hand, sip by sip, and he
+; talks between the sips: it holds the hand, never the mouth his lines are said with.
 ; ----------------------------------------------------------------------------
 
 
 (action {@self DRINK ?fluid}:?DRINK
   (construed-act sensual-act)
   (tar [k fluid] @object @consumed)
-  (motor mouth-motor)
+  (motor right-hand-motor)
   (duration (seconds 10 min))
   (init (check (= (spatial (spatial ?fluid gripped-by) held-by) @self)))
   (cap-outcome succ)

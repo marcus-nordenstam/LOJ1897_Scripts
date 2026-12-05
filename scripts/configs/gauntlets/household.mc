@@ -12,18 +12,6 @@
 (include "gauntlet-helpers.mc")
 (include "talk/talk.mc")
 
-; ?who knows ?other by name and where he lives, ?home, every room of it, as a man who has called
-; on a neighbour knows him.
-(define-func household-knows-home (?who ?other ?home)
-  (enter-mind ?who)
-  (observe ?other): ?hk-other
-  (observe ?home): ?hk-home
-  (for-each ?hk-room (spatial ?home rooms /env)
-    (observe ?hk-room))
-  (begin-belief {?hk-other name (attr ?other name)})
-  (begin-belief {?hk-other home ?hk-home})
-  (exit-mind))
-
 ; ?who is betrothed to ?other.
 (define-func household-betroth-half (?who ?other)
   (enter-mind ?who)

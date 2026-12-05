@@ -3,7 +3,7 @@
 ; he wanders it until he knows ?person is there, whatever older sight of him says; else he wanders, in turn, the places he would find him: the premises he last saw
 ; him in, his home, his workplace, the house at his address. Knowing his box or his space again
 ; concludes it; a place searched without sight of him, or one he cannot get into, is struck off,
-; and none left fails it. Preparation: finding the man is never what a pursuit of him was for.
+; and none left fails it. Preparation: finding the man is never what a task toward him was for.
 ; ----------------------------------------------------------------------------
 
 (task {@self find-person ?person ?place}:?find-person

@@ -3,34 +3,16 @@
 ; The shift itself is tasks/work-task.mc.
 ;
 ; The labour market (employment.mc / business.mc / apprenticeship.mc) mints the
-; job beliefs but never moves anyone; THIS chain is what physically gets
-; an employed NPC to their workplace during their shift and holds them there.
-; Gated on the beliefs the labour market mints, all resolved live as composable
-; belief reads: (any {@self job.org ?org}) (any {?org workplace ?wp}) for the
-; destination, and (current-shift ?job) for the job's working hours that are on or about
-; to be. A missing job / workplace / shift fails the gate (no job, or a day off -> no
-; commute).
-;
-; Two intra-day rules competing by (declare-utility); the intra-day deliberation commits
-; the max-utility eligible act:
-;   - day-work     : already AT the workplace during/just-before the shift -> a
-;                    single (stay) spanning the rest of the shift; its completion
-;                    re-deliberates (-> go home / outing / rest).
-;   - day_go_work  : shift on or imminent and not yet there -> a (go) travel act.
-;
-; Utility is trait-scaled (the ruling-10 disposition factor): base 80 x
-; (0.75 + 0.5 x industriousness) -> 60..100. The shirker's 60 loses the
-; supper crossing early (and even to a long lunch); the driven man's 100
-; works through the meal windows and only night sleep (100) or exhaustion
-; pulls him off the shift. Leisure/vice (~30) and the rest fallback stay
-; dominated for everyone.
+; job beliefs but never moves anyone. day-work proposes the day's work task while
+; the job's working hours are on or about to be (current-shift); the work task's own
+; running requirement takes him to the workplace and keeps him there (tasks/work-task.mc).
+; A missing job / workplace / shift fails the gate (no job, or a day off -> no work).
+; Its duty-band value is scaled by industriousness and stress.
 ; ----------------------------------------------------------------------------
 
-; Both rungs are MAINTENANCE rungs. Each (when) binds ?hours, the working hours on or about
-; to be, as an ONSET step: wrapped in (latch-eval ...) it runs at the fire and is SKIPPED on the
-; held re-check (which restores the fire-time binding). The CONTINUOUS gates (spatial @self
-; building + on-shift, re-read live against the stashed hours) then own the cease: the held
-; re-check ends the goal the cycle a gate drops (shift end, or leaving the workplace).
+; A MAINTENANCE rung. Its (when) binds ?hours, the working hours on or about to be, as an ONSET
+; step: wrapped in (latch-eval ...) it runs at the fire and is SKIPPED on the hold test (which
+; restores the fire-time binding). on-shift, read live against the latched hours, owns the cease.
 
 (driver day-work-driver
   (belief {@self industriousness ?industriousness}
@@ -50,10 +32,7 @@
 ; Routine-drive tilt swings (worship / work). Larger than the crime buckets': a
 ; drive aspect carries ONE or TWO trait rows, so each needs a wider spread to give
 ; the diligent-vs-shirker / devout-vs-lax spread off a single trait.
-; The in-band VALUE a work shift carries before the disposition tilt. A bare (declare-utility <band>)
-; takes the band's default value, so the shift has to be authored on that same scale or the
-; commute (a bare (declare-utility duty)) permanently outranks being AT work and the work task never
-; promotes.
+; The in-band VALUE a work shift carries before the disposition tilt.
 (define-const k-work-drive-value 600.0)
 
 (define-const k-drive-mood-swing 0.3)

@@ -122,9 +122,11 @@
 (define-func talked-within (?other ?days)
   (bind @false ?talked)
   (for-each ?his (every {? participant ?other /ever})
-    (bind (any {?his.subject participant @self /ever}) ?mine)
-    (if (and (is-belief ?mine) (<= (elapsed /days ?mine) ?days))
-        (then (bind @true ?talked) (break))))
+    (bind ?his.subject ?talk)
+    (for-each ?mine (every {?talk participant @self /ever})
+      (if (<= (elapsed /days ?mine) ?days)
+          (then (bind @true ?talked) (break))))
+    (if ?talked (then (break))))
   ?talked)
 
 ; (averse-to ?other) - @self is angry at ?other or fears him, or dislikes, detests, despises, hates or

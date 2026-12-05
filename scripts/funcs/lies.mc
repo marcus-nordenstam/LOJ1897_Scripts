@@ -114,33 +114,22 @@
   (and (is-object ?here) (is-object ?there) (neq ?here ?there)
        (or (unsubstantial ?building) (neq ?building (spatial ?there building)))))
 
-; (any-placed-at ?held ?place) - one of the beliefs or clauses ?held is placed at ?place, or ?place is
-; no place.
-(define-func any-placed-at (?held ?place)
-  (bind (not (is-object ?place)) ?placed)
+; (placed-at ?held ?place) - the beliefs or clauses of ?held placed at ?place; all of them when ?place
+; is no place.
+(define-func placed-at (?held ?place)
+  (bind [] ?at)
   (for-each ?each ?held
-    (if (eq (place-of ?each) ?place) (then (bind @true ?placed) (break))))
-  ?placed)
+    (if (or (not (is-object ?place)) (eq (place-of ?each) ?place)) (then (bind (concat ?at ?each) ?at))))
+  ?at)
 
-; (any-placed-apart ?held ?place) - one of the beliefs or clauses ?held, saying it is so, is placed apart
-; from ?place (apart-places).
-(define-func any-placed-apart (?held ?place)
-  (bind @false ?apart)
+; (placed-apart ?held ?place) - the beliefs or clauses of ?held that, saying they are so, are placed
+; apart from ?place (apart-places).
+(define-func placed-apart (?held ?place)
+  (bind [] ?apart)
   (for-each ?each ?held
-    (if (and (says-so ?each) (apart-places ?place (place-of ?each))) (then (bind @true ?apart) (break))))
+    (if (and (says-so ?each) (apart-places ?place (place-of ?each))) (then (bind (concat ?apart ?each) ?apart))))
   ?apart)
 
-; (contradicted ?claim ?who) - @true when what @self holds, of ?who when ?who is a man (the facts he
-; takes ?who to know, knows-every) else of himself (his beliefs), says the claim ?claim is false;
-; @false otherwise, both when it confirms the claim and when it says nothing of it. A field the claim
-; holds @unknown ("he was at the Lion", doing what nobody said) is any value. Three grounds:
-;   the claim held the other way round, at its time;
-;   one man in one place at a time: its subject held at a place apart from the claim's then, and at
-;   the claim's place never then - a claim of no time ("on the cove path") is false when he was never
-;   there, and only then;
-;   COPRESENCE (Marcus 2026-12-01): a man there then would have seen him - ?who held at the claim's
-;   place then, or @self there then holding nothing of its subject there; a claim that says no time
-;   it began, before the line and no more, has no then for anyone to have been there at.
 ; (held-only-as ?claim ?held) - nothing of ?held but ?claim itself: the claim, adopted as he heard it,
 ; is no memory of his that bears it out.
 (define-func held-only-as (?claim ?held)
@@ -152,7 +141,20 @@
 ; How many of his memories a test of a claim weighs at most: enough to settle it, never his whole life.
 (define-const k-memories-weighed 16)
 
-(define-func contradicted (?claim ?who)
+; (contradicting ?claim ?who) - what @self holds, of ?who when ?who is a man (the facts he takes ?who
+; to know, knows-every) else of himself (his beliefs), that says the claim ?claim is false: the beliefs
+; or clauses of one ground, empty both when it confirms the claim and when it says nothing of it.
+; (contradicted ?claim ?who) is whether any does. A field the claim
+; holds @unknown ("he was at the Lion", doing what nobody said) is any value. Three grounds:
+;   the claim held the other way round, at its time;
+;   one man in one place at a time: its subject held at a place apart from the claim's then, and at
+;   the claim's place never then - a claim of no time ("on the cove path") is false when he was never
+;   there, and only then;
+;   COPRESENCE (Marcus 2026-12-01): a man there then would have seen him - ?who held at the claim's
+;   place then, or @self there then holding nothing of its subject there; a claim that says no time
+;   it began, before the line and no more, has no then for anyone to have been there at. What ?who
+;   saw so is what he knows of where its subject was (seen-by).
+(define-func contradicting (?claim ?who)
   (bind ?claim.subject ?subject)
   (bind (flip (unknown ?claim.label) ? ?claim.label) ?label)
   (bind (flip (unknown ?claim.target) ? ?claim.target) ?target)
@@ -168,23 +170,40 @@
         ?denied)
   (bind (and ?so (is-object ?place) (is-object ?subject)) ?placed)
   (bind (and ?placed (not (unknown (start-time ?claim)))) ?seeable)
+  (bind (flip (and ?placed ?told) (seen-by ?who ?subject ?when) []) ?seen)
   (bind (cond (case (not ?placed) @false)
-              (case ?told (empty (knows-every ?who {?subject ? ? /at ?place /during ?when})))
+              (case ?told (and (empty (knows-every ?who {?subject ? ? /at ?place /during ?when}))
+                               (empty (placed-at ?seen ?place))))
               (else (held-only-as ?claim (every {?subject ? ? /at ?place /during ?when} [/limit 2]))))
         ?absent)
   (bind (cond (case (not ?absent) @false)
-              (case ?told (knows-every ?who {?subject ? ? /during ?when}))
+              (case ?told (concat (knows-every ?who {?subject ? ? /during ?when}) ?seen))
               (else (every {?subject ? ? /during ?when} [/limit k-memories-weighed])))
         ?then)
-  (bind (cond (case (not ?seeable) @false)
-              (case ?told (and (neq ?who ?subject) (substantial (any {?who ? ? /at ?place /during ?when}))))
-              (else (and (neq ?subject @self)
-                         (substantial (any {@self ? ? /at ?place /during ?when}))
-                         (unsubstantial (any {?subject ? ? /at ?place /during ?when})))))
-        ?unseen)
-  (or (and (not (empty ?denied)) (any-placed-at ?denied ?place))
-      (and ?absent (any-placed-apart ?then ?place))
-      ?unseen))
+  (bind (cond (case (not ?seeable) @nothing)
+              (case (or (eq ?who ?subject) (not ?told)) @nothing)
+              (else (any {?who ? ? /at ?place /during ?when})))
+        ?seer)
+  (if (and ?seeable (not ?told) (neq ?subject @self) (unsubstantial (any {?subject ? ? /at ?place /during ?when})))
+      (then (bind (any {@self ? ? /at ?place /during ?when}) ?seer)))
+  (bind (placed-at ?denied ?place) ?against)
+  (if (and (empty ?against) ?absent) (then (bind (placed-apart ?then ?place) ?against)))
+  (if (and (empty ?against) (substantial ?seer)) (then (bind [?seer] ?against)))
+  ?against)
+
+(define-func contradicted (?claim ?who)
+  (not (empty (contradicting ?claim ?who))))
+
+; (seen-by ?who ?subject ?when) - what @self holds of ?subject during ?when that ?who saw: each of it at
+; a place @self holds ?who at then (COPRESENCE, Marcus 2026-12-01).
+(define-func seen-by (?who ?subject ?when)
+  (bind [] ?seen)
+  (if (and (is-object ?who) (is-object ?subject) (neq ?who ?subject))
+      (then (for-each ?there (every {?subject ? ? /during ?when} [/limit k-memories-weighed])
+              (bind (place-of ?there) ?place)
+              (if (and (is-object ?place) (substantial (any {?who ? ? /at ?place /during (what-interval ?there)})))
+                  (then (bind (concat ?seen ?there) ?seen))))))
+  ?seen)
 
 ; ---------------------------------------------------------------- the rewordings
 
