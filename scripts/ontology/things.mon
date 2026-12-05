@@ -24,7 +24,7 @@
         ; known within 10 m in any light.
         ; A [q human blonde] is a man whose head hair is blonde: hair colour and style are his
         ; head-hair's, never his beard's.
-        (human (.anchors (.prefer face name)) (.recognized-within 30) (.salient-within 60) (.face-plain-within 10)
+        (human (.anchors (.prefer face name)) (.recognized-within 30) (.noticeable-within 60) (.face-plain-within 10)
                (.feature head-hair hair-color hair-style)
           (.decorations
             (.states physical-mobility alertness satiety ease stimulation company obligation frequent facing
