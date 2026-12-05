@@ -6,9 +6,8 @@
 ; compression.
 ;
 ; Reads devoutness, rootedness, the wealth/decorum floats via (any ..).target, the situation bands
-; + (present ...) via (believes ...), the any-tense worship-at-church act-record via
-; a kind-cast /ever believes, and the friend count via (count (every ..)). Gated on
-; wealth+decorum being derived.
+; + (present ...) via (believes ...), whether he remembers ever worshipping (any {@self WORSHIP
+; /ever}), and the friend count via (count (every ..)). Gated on wealth+decorum being derived.
 ; ----------------------------------------------------------------------------
 
 (think classify-life-aim
@@ -47,7 +46,7 @@
              (- 1.0 (clamp (+ 0.05
                               (* (+ (count (every {@self (theme-labels violent-to) ? /ever}) /float)
                                     (count (every {@self steal ? /ever}) /float)) 0.25)) 0.0 1.0))
-             (+ 0.4 (* (prob {@self WORSHIP [k church-building] /ever}) 0.6)))
+             (flip (substantial (any {@self WORSHIP /ever})) 1.0 0.4))
         [k respectability-aim]
           (* ?politeness
              ?devoutness
