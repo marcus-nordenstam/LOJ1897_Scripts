@@ -23,7 +23,7 @@
 ; @self may go into ?room: it is no private space (a back office, a study), or it lies where he
 ; lives or works.
 (define-func free-to-enter (?room)
-  (or (not (has-facet ?room private-space))
+  (or (not (has-flag ?room private-space))
       (lives-or-works-in (place-holding ?room))))
 
 ; ?place, a building or a unit, is @self's home, holds it, or is where he works.

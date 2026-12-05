@@ -209,7 +209,7 @@
 ; from me" - a thing a man reports, so the law can say it never heard of it (Marcus, F8.13
 ; (a)).
 (define-func crime-against-me (?claim)
-  (and (has-facet ?claim.label reportable-crime) (is-object ?claim.target) (eq ?claim.target @self)))
+  (and (has-flag ?claim.label reportable-crime) (is-object ?claim.target) (eq ?claim.target @self)))
 
 ; (contradicted-there ?claim ?hearers) - someone besides @self and the men ?hearers whom @self holds at
 ; the claim's place in its time, or where its subject was then (who saw him there), could contradict it.
@@ -396,7 +396,7 @@
   (any {@self decorum ?decorum=0.5})
   (bind @false ?improper)
   (for-each ?belief ?costly
-    (if (telling ?belief [k indecorous-telling]) (then (bind @true ?improper) (break))))
+    (if (has-flag ?belief indecorous-telling) (then (bind @true ?improper) (break))))
   (bind 0.0 ?regard)
   (bind 0.0 ?affront)
   (for-each ?listener (hearers-of ?audience)

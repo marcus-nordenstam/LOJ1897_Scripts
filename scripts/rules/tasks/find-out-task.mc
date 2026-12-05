@@ -32,7 +32,7 @@
 
 (task {@self find-out ?fact}:?find-out
   (belief-timeout 2 h)
-  (under conversation)
+  (flags conversation)
   (tar @pattern)
   (lint-waive task-no-preparation)
   (success-cond (found-out ?fact))

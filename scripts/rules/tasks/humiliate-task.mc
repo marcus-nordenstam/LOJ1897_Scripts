@@ -15,7 +15,7 @@
   (obs)
   (tar [k human] @object)
   (construed-act degrade-act wrong-act)
-  (facets gossip-worthy) (tell-rank 4)
+  (flags gossip-worthy) (tell-rank 4)
   (and
     (try
       (role ?vhome {?victim home ?vhome}

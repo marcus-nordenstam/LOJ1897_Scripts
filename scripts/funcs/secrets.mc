@@ -32,12 +32,12 @@
 
 ; (crime-act ?act) - ?act, a belief, is an act the law punishes.
 (define-func crime-act (?act)
-  (and (is-belief ?act) (has-facet ?act.label reportable-crime)))
+  (and (is-belief ?act) (has-flag ?act.label reportable-crime)))
 
 ; (crimes-done) - every crime @self did, tried or is doing: a crime act of his not broken off. One he
 ; broke off before it concluded (interrupted), outbid or withdrawn, is no deed.
 (define-func crimes-done ()
-  (every {@self (facet-labels reportable-crime) ? /ever} (where (not (interrupted @o)))))
+  (every {@self (flag-labels reportable-crime) ? /ever} (where (not (interrupted @o)))))
 
 ; (crime-root ?secret) - the crime ?secret, a belief @self keeps secret, is kept for; @nothing when it
 ; is kept for no crime.
@@ -123,7 +123,7 @@
 ; hearing besides.
 (define-func indecorum-cost (?belief ?listener ?audience)
   (bind 0.0 ?cost)
-  (if (telling ?belief [k indecorous-telling])
+  (if (has-flag ?belief indecorous-telling)
       (then
         (any {@self decorum ?decorum=0.5})
         (any {@self politeness ?politeness=0.5})
@@ -154,7 +154,7 @@
 ; to weigh so: nothing.
 (define-func telling-risk (?belief ?listener)
   (bind 0.0 ?cost)
-  (if (and (eq ?belief.subject @self) (telling ?belief [k risky-telling]))
+  (if (and (eq ?belief.subject @self) (has-flag ?belief risky-telling))
       (then
         (any {@self withdrawal ?withdrawal=0.5})
         (bind (* k-risky-utility (- 1.0 (clamp (stance-band ?listener [k trust]) 0.0 1.0)) ?withdrawal) ?cost)))
@@ -172,11 +172,11 @@
         (any {@self narcissism ?narcissism=0.5})
         (any {@self assertiveness ?assertiveness=0.5})
         (any {@self enthusiasm ?enthusiasm=0.5})
-        (bind (+ (flip (telling ?belief [k boast-telling])
+        (bind (+ (flip (has-flag ?belief boast-telling)
                        (* k-boast-utility (clamp (stance-band ?listener [k esteem]) 0.0 1.0) (/ (+ ?narcissism ?assertiveness) 2.0)) 0.0)
-                 (flip (telling ?belief [k share-telling])
+                 (flip (has-flag ?belief share-telling)
                        (* k-share-utility (clamp (stance-band ?listener [k warmth]) 0.0 1.0) ?enthusiasm) 0.0)
-                 (flip (telling ?belief [k trouble-telling])
+                 (flip (has-flag ?belief trouble-telling)
                        (* k-trouble-utility (clamp (stance-band ?listener [k trust]) 0.0 1.0) ?withdrawal) 0.0))
               ?earned)))
   ?earned)
@@ -204,7 +204,7 @@
         (case (substantial (any {?from (labels-named-under [k close-ties]) ?to})) 0.75)
         (case (substantial (any {?from (labels-named-under [k friend-ties]) ?to})) 0.5)
         (case (substantial (any {?from (labels-named-under [k acquaintance-ties]) ?to})) 0.25)
-        (case (substantial (any {?from (labels-under [k kinship-group]) ?to})) 0.25)
+        (case (substantial (any {?from (flag-labels birth-family-group kin-group immediate-family-group in-laws-group) ?to})) 0.25)
         (else 0.0)))
 
 ; (told-worth ?beliefs ?listener) - what telling ?listener the beliefs ?beliefs earns @self: what

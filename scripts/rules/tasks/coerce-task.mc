@@ -16,7 +16,7 @@
   (tar [k human] @object)
   (aux ?)
   (construed-act coercion-act wrong-act)
-  (flags reportable-crime) (facets blackmailable)
+  (flags reportable-crime blackmailable)
   (and
     (try
       (role ?vhome {?victim home ?vhome}

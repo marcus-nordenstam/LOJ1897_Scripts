@@ -11,7 +11,7 @@
 
 (task {@self get-acquainted ?other}:?get-acquainted
   (belief-timeout 15 min)
-  (under conversation)
+  (flags conversation)
   (construed-act social-act chat-act)
   (tar @excl [k human] @object)
   (lint-waive task-no-preparation)

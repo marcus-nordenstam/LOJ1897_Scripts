@@ -14,7 +14,7 @@
 ; activity_offers - the acts an activity kind offers, each a PART of it when every object of it is in it:
 ;   activity - the activity kind.
 ;   role     - the role it is offered to, [k activity-role] for every role.
-;   offer    - an activity-part (concepts.mon), every act whose label falls under it, or an act label.
+;   offer    - an activity-part flag (concepts.mon), every act whose label carries it, or an act label.
 ;   part     - @true, or @false to take an act out of what the rows of its kind offer.
 ; An act no row offers is no part of the activity: doing it competes with his whole part in it, and
 ; doing it ends his part (leaving).

@@ -10,7 +10,7 @@
 
 (task {@self inquire ?partner ?qs}:?inquire
   (belief-timeout 15 min)
-  (under conversation)
+  (flags conversation)
   (tar @excl [k human] @object)
   (aux ?)
   (and

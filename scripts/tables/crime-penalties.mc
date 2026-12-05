@@ -3,7 +3,7 @@
 ; value units (funcs/act-utility.mc): the rope, transportation, the stocks, a fine. Read by
 ; exposure-cost (funcs/secrets.mc), what it costs him that a listener knows a secret of his crime.
 ;
-;   crime     - the crime's act label, one carrying the reportable-crime facet.
+;   crime     - the crime's act label, one carrying the reportable-crime flag.
 ;   penalty   - what it brings on him done.
 ;   attempted - what it brings on him tried and failed.
 ; ----------------------------------------------------------------------------

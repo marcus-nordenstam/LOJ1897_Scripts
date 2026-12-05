@@ -252,8 +252,8 @@
   (bind (line-kind ?line) ?kind)
   (and (neq ?speaker @self)
        (not (and (eq ?kind statement) (answers-awaited ?line) (not (pressing-statement ?line))))
-       (or (has-facet ?kind answer-owed)
-           (and (has-facet ?kind answer-owed-in-talk) (presented-lod) (in-same-talk @self ?speaker)))))
+       (or (has-flag ?kind answer-owed)
+           (and (has-flag ?kind answer-owed-in-talk) (presented-lod) (in-same-talk @self ?speaker)))))
 
 ; (answers-awaited ?line) - the heard line ?line answers what @self asked its speaker and waits on
 ; (awaited-inquire, answers-question): a statement of anything else is a line of its own, owed its

@@ -23,7 +23,7 @@
   (belief-timeout 1 h)
   (tar [k human] @object)
   (construed-act harm-act) (theme violent-to) (contradicts life)
-  (flags reportable-crime) (facets blackmailable)
+  (flags reportable-crime blackmailable)
   (role ?killer {?killer isa [k human], condition [k alive]}
                 {@self (labels-named-under [k acquaintance-ties]) ?killer /ever}
                 (!= ?killer ?victim)

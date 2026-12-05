@@ -7,7 +7,7 @@
 
 (task {@self seek-loan ?creditor}:?seek-loan
   (belief-timeout 2 h)
-  (under conversation)
+  (flags conversation)
   (tar [k human] @object)
   (and
     (try

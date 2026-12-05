@@ -9,11 +9,11 @@
 
 (task {@self seduce ?paramour}:?seduce
   (belief-timeout 2 h)
-  (flags news-worthy) (facets gossip-worthy) (tell-rank 5)
+  (flags news-worthy gossip-worthy) (tell-rank 5)
   (track-skill-level [k seduction])
   (tar [k human] @object)
   (construed-act intimacy-act)
-  (facets blackmailable)
+  (flags blackmailable)
   (and
     (try
       (when (and -{?paramour condition [k dead]}
@@ -32,7 +32,7 @@
       (role -?spouse [k human] {@self spouse ?spouse} (spatial ?spouse co-located @self))
       (belief {@self gender ?gender}
                   -{@self lover ?paramour}
-                  -{@self (labels-under [k kin-group]) ?paramour}
+                  -{@self (flag-labels kin-group) ?paramour}
                   -{@self HAVE-SEX-WITH ?paramour /succ /caused_by ?seduce}
                   (near-enough [k reach] ?paramour)
         (when (and -{?paramour condition [k dead]}
@@ -46,5 +46,5 @@
       (belief {@self gender ?gender}
         (when (or {?paramour condition [k dead]}
                   {?paramour gender ?gender}
-                  {@self (labels-under [k kin-group]) ?paramour}))
+                  {@self (flag-labels kin-group) ?paramour}))
         (effects (set-outcome ?seduce /fail))))))

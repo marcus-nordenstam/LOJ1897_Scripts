@@ -17,7 +17,7 @@
 (task {@self eat ?meal ?place}:?eat
   (activity (meal-at ?meal ?place))
   (belief-timeout 1 h)
-  (under eating)
+  (flags eating)
   (construed-act sensual-act social-act)
   (tar [k meal])
   (aux [k structure|space] @object)

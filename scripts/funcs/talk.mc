@@ -230,12 +230,12 @@
           (break))))
   ?opening)
 
-; (urgent-line ?msg) - the line ?msg tells a fact whose value is urgent (the urgent facet, ontology
+; (urgent-line ?msg) - the line ?msg tells a fact whose value is urgent (the urgent flag, ontology
 ; concepts.mon): news that those close to whom it befell must hear now - a death.
 (define-func urgent-line (?msg)
   (bind @false ?urgent)
   (for-each ?fact (said-clauses ?msg)
-    (if (and (is-kind ?fact.target) (has-facet ?fact.target urgent))
+    (if (and (is-kind ?fact.target) (has-flag ?fact.target urgent))
         (then (bind @true ?urgent) (break))))
   ?urgent)
 

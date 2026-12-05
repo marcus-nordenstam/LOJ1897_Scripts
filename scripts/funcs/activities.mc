@@ -9,8 +9,9 @@
 ; ACT - attending the wedding, attending the talk, eating at the meal, working the shift
 ; (tables/activity-roles.mc). An own act is the activity's: its (activity ..) names it, or, for a role
 ; held as {@self take-part <activity> <role>}, the roles table does (role-activity, asked by task
-; selection). Each kind OFFERS acts (activity_offers): by their part - the kinds under activity-part an
-; act's label falls under (its (under ..)) - and by label, a row of @false taking one out. An act is a
+; selection). Each kind OFFERS acts (activity_offers): by their part - the activity-part flags
+; (conversation, eating) an act's label carries (its (flags ..)) - and by label, a row of @false taking
+; one out. An act is a
 ; PART of an activity he takes part in when the activity offers it and every object of it is in the
 ; activity (part-of, asked by task selection for a task that is no activity's own act): a man by taking
 ; part in it as @self knows it, a thing by lying within its venue. An activity is a part the same way,
@@ -104,7 +105,7 @@
 ; (activity-among ?offer ?objects ?besides) - the deepest activity @self takes part in as he knows it - a
 ; role he holds (a guest's or host's: his obligation to attend an occasion that is on), the talk he is in,
 ; or one a running task of his is the own act or a part of - that offers ?offer (an act label, an
-; activity-part, or an activity's kind) and holds every one of ?objects (objects-in), and is not ?besides,
+; activity-part flag, or an activity's kind) and holds every one of ?objects (objects-in), and is not ?besides,
 ; one of its kind or one started within it; @nothing when there is none.
 (define-func activity-among (?offer ?objects ?besides)
   (bind @nothing ?aa-deepest)
@@ -144,21 +145,21 @@
 ; (within-activity ?activity) - the activity ?activity is PART OF now, as @self holds it, which task
 ; selection follows up to the one part of none, its lineage: two top-tasks never compete when one's
 ; activity is the other's or in its lineage; two siblings within one parent do. An activity whose kind
-; falls under an activity-part (a talk, a meal) and whose men taking part he knows is part of the
+; carries an activity-part flag (a talk, a meal) and whose men taking part he knows is part of the
 ; deepest activity he takes part in that offers it and that every one of them takes part in - the supper
 ; two men in a talk sit down to eat at - and of none while there is none; any other is part of the one it
 ; was started within (started-within).
 (define-func /activity-parent within-activity (?activity)
   (bind (every <{?activity participant @o /pres}>) ?wa-participants)
   (bind (started-within ?activity) ?wa-within)
-  (if (and (falls-under (kind ?activity) [k activity-part]) (> (count ?wa-participants) 0))
+  (if (and (has-flag (kind ?activity) conversation eating) (> (count ?wa-participants) 0))
       (then (bind (activity-among (kind ?activity) ?wa-participants ?activity) ?wa-within)))
   ?wa-within)
 
-; (offers ?activity ?offer) - ?activity offers ?offer, an act label, an activity-part or an activity's
-; kind, to @self in the role he holds in it: a row of activity_offers for its kind, for every role
-; ([k activity-role]) or his, naming the label or a part it falls under (an activity-part: that part or
-; one above it), and no row of @false naming the label.
+; (offers ?activity ?offer) - ?activity offers ?offer, an act label, an activity-part flag or an
+; activity's kind, to @self in the role he holds in it: a row of activity_offers for its kind, for every
+; role ([k activity-role]) or his, naming the label or an activity-part flag it carries, and no row of
+; @false naming the label.
 (define-func offers (?activity ?offer)
   (bind (any {@self take-part ?activity ?}) ?of-held)
   (bind (flip (is-belief ?of-held) ?of-held.auxiliary [k activity-role]) ?of-role)
@@ -171,11 +172,11 @@
               (bind (or ?of-excluded (not ?of-part)) ?of-excluded))))
   (and ?of-offered (not ?of-excluded)))
 
-; (offer-names ?row ?offer) - an offer row ?row names ?offer: the same label or part, a part the label
-; ?offer or a kind ?offer falls under, or a part ?offer, itself a part, lies beneath.
+; (offer-names ?row ?offer) - an offer row ?row names ?offer: the same label or part, or an
+; activity-part flag the label or the kind ?offer carries.
 (define-func offer-names (?row ?offer)
   (cond (case (is-kind ?row)
-              (flip (is-kind ?offer) (or (is-a ?offer ?row) (falls-under ?offer ?row)) (falls-under ?offer ?row)))
+              (flip (is-kind ?offer) (or (is-a ?offer ?row) (has-flag ?offer ?row)) (has-flag ?offer ?row)))
         (case (is-kind ?offer) @false)
         (else (eq ?row ?offer))))
 

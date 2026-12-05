@@ -54,7 +54,7 @@
 ; {?maker terms ?hearer (consequence <condition> <outcome> <deadline>)}: the outcome follows the
 ; condition, met by the end of the deadline - a told time (an absolute interval), or @ongoing. A
 ; threat or a promise by what the outcome is worth to the hearer, never stored.
-(.state terms (.tar [k human] @object) (.aux ?) (.flags motivation talkable performative) (.under trouble-telling risky-telling))
+(.state terms (.tar [k human] @object) (.aux ?) (.flags motivation talkable performative) (.flags trouble-telling risky-telling))
 
 
 ; The cook's personal grocery-run slot (2a staggering, household.mc
@@ -81,7 +81,7 @@
 ; continuous stance scalars projecting to infinitive verb-states
 ; (like/admire/distrust/...) in the (stance) block above.
 ; value: a held virtue - the role / values appraisal input.
-(.state value (.flags appraisal-input) (.tar ?) (.facets self-disclosable) (.tell-rank 26) (.under boast-telling))
+(.state value (.flags appraisal-input) (.tar ?) (.flags self-disclosable) (.tell-rank 26) (.flags boast-telling))
 ; justify: a held cognitive narrative that frames a past or
 ; planned act as acceptable.
 ; Target is a `narrative` kind ({@self justify they-deserved-it
@@ -152,7 +152,7 @@
 (.state begrudge (.flags appraisal-input) (.tar [k physical-object] @object) (.flags self-known))
 (.state hate (.flags appraisal-input) (.tar [k physical-object] @object) (.flags self-known motivation))
 ; attraction (one-sided pull)
-(.state fancy (.flags appraisal-input) (.tar [k human] @object) (.flags self-known motivation news-worthy) (.facets gossip-worthy) (.tell-rank 14) (.under share-telling risky-telling))
+(.state fancy (.flags appraisal-input) (.tar [k human] @object) (.flags self-known motivation news-worthy) (.flags gossip-worthy) (.tell-rank 14) (.flags share-telling risky-telling))
 (.state desire (.flags appraisal-input) (.tar [k human] @object) (.flags motivation))
 (.state crave (.flags appraisal-input) (.tar [k human] @object) (.flags motivation))
 ; dread (one-sided fear OF a person - the long-tail of the fear
@@ -238,7 +238,7 @@
 ; integer amount for a money debt, a debt mobject for a non-money
 ; obligation. One owe belief per (debtor, creditor) pair; the
 ; amount is updated in place.
-(.state owe (.tar [k human|org] @object) (.flags self-known motivation) (.under trouble-telling risky-telling) (.conceal-from immediate-family-group kin-group))
+(.state owe (.tar [k human|org] @object) (.flags self-known motivation) (.flags trouble-telling risky-telling) (.conceal-from immediate-family-group kin-group))
 ; inherit: {heir inherit <thing> <benefactor>} - the HAVE-state of a
 ; bequest, one relation per inherited object (partial / split
 ; inheritances are expressible per thing). Tense lives in the
@@ -276,7 +276,7 @@
 ; firm (org): invest_errand seals an org target, patronage a
 ; human one. Non-exclusive - a venture may have several backers.
 ; A non-passive rename is an open ruling.
-(.state backed-by (.tar [k human|org] @object) (.under boast-telling))
+(.state backed-by (.tar [k human|org] @object) (.flags boast-telling))
 ; suspect: {holder suspect culprit <act-clause>} - whom the
 ; holder believes did the act the aux quotes, whoever it
 ; wronged. Minted when filing a crime report whose
@@ -322,7 +322,7 @@
 ; (skill_level_pipeline_plan.md). Target is the decoration's domain; the aux is
 ; the earned rung. Exclusive per domain (a new rung supersedes the prior),
 ; handled by the pipeline's band-emit.
-(.state skill-level (.tar ?) (.aux) (.flags self-known) (.under boast-telling))
+(.state skill-level (.tar ?) (.aux) (.flags self-known) (.flags boast-telling))
 ; school-grades: the credential earned on graduating a school - target
 ; is the school/curriculum, the aux the letter grade (A..F), rolled from the
 ; school_grades table on graduating (graduate-from-study).
@@ -347,7 +347,7 @@
 ; respected-by are dormant utility bonds (matchable vocabulary, no
 ; current producer); renaming the passive forms is an open ruling.
 ; ---- bond ----
-(.state close-to (.tar [k human] @object) (.describe-in bonds) (.under share-telling risky-telling))
+(.state close-to (.tar [k human] @object) (.describe-in bonds) (.flags share-telling risky-telling))
 
 ; Vocational / educational states (relocated from the concept tree -
 ; relations, not nouns).
@@ -387,7 +387,7 @@
 ; {@self obligation {@self <act> ..} ?owed-to}: one concrete act @self owes, the act clause
 ; nested, the aux the party it is owed to, /caused_by its ground - a duty meeting its occasion
 ; (a death: the priest buries), an invitation, a promise. duty-to is the standing norm.
-(.state obligation (.tar ?) (.aux ?) (.flags motivation talkable) (.under trouble-telling risky-telling))
+(.state obligation (.tar ?) (.aux ?) (.flags motivation talkable) (.flags trouble-telling risky-telling))
 (.state duty-holder (.tar [k human] @object) (.aux [k task]))
 ; Education life-cycle. study names the field a pupil reads and the
 ; school they read it at ({@self study <field> <school>});
@@ -410,7 +410,7 @@
 ; outdo: actor positionally outcompetes patient (won a post
 ; the patient applied for; outbid them at auction; married
 ; the partner they courted).
-(.state outdo (.flags appraisal-input) (.tar [k human] @object) (.aux ?) (.construed-act rivalrous-act) (.flags abduct) (.facets gossip-worthy) (.tell-rank 3))
+(.state outdo (.flags appraisal-input) (.tar [k human] @object) (.aux ?) (.construed-act rivalrous-act) (.flags abduct) (.flags gossip-worthy) (.tell-rank 3))
 
 
 ; Loss-outcome records. NOT tasks - act-RECORDS minted by the
@@ -445,8 +445,8 @@
 ;     may crave more than one thing). The target is the craved substance
 ;     kind: {@self craving alcohol}.
 ; ---- drive ----
-(.state interest (.tar [k domain]) (.flags talkable motivation) (.describe-in interest) (.facets self-disclosable) (.tell-rank 17) (.under share-telling))
-(.state calling (.tar [k domain] @excl) (.flags motivation) (.facets self-disclosable) (.tell-rank 25) (.under boast-telling))
+(.state interest (.tar [k domain]) (.flags talkable motivation) (.describe-in interest) (.flags self-disclosable) (.tell-rank 17) (.flags share-telling))
+(.state calling (.tar [k domain] @excl) (.flags motivation) (.flags self-disclosable) (.tell-rank 25) (.flags boast-telling))
 (.state craving (.tar ?) (.flags self-known motivation))
 ; life-aim - the existential-frame drive: what the NPC
 ; wants their LIFE to amount to. Target is a life-aim kind
@@ -464,7 +464,7 @@
 ; qualitative shift, so multi-decade life-aim history is
 ; queryable as repeated {@self life-aim ?} beliefs with
 ; non-overlapping intervals. See PR-aim-history.
-(.state life-aim (.flags motivation) (.facets self-disclosable) (.tell-rank 27) (.under boast-telling))
+(.state life-aim (.flags motivation) (.flags self-disclosable) (.tell-rank 27) (.flags boast-telling))
 ; How he thinks and how he takes part in talk, classified once from his traits
 ; (classify-cognitive-style, classify-talk-role); his lines carry them in their voice.
 (.state cognitive-style (.tar [k cognitive-style]))
@@ -557,15 +557,15 @@
 ; Nouns the rules and funcs use as relation labels.
 (.state abandonment-act (.tar [k abandonment-act] @object))
 (.state accomplice (.tar [k human] @object) (.aux ?))
-(.state acquaintance (.tar [k human] @object) (.flags inclusive-bond) (.converse acquaintance) (.describe-in bonds) (.flags talkable self-known) (.under share-telling))
+(.state acquaintance (.tar [k human] @object) (.flags inclusive-bond) (.converse acquaintance) (.describe-in bonds) (.flags talkable self-known) (.flags share-telling))
 (.state aid-act (.tar [k aid-act] @object))
 (.state alertness (.tar @excl) (.flags self-known motivation))
 (.state appropriation-act (.tar [k appropriation-act] @object))
 (.state availability (.tar @excl))
 (.state betray-act (.tar [k betray-act] @object))
-(.state child (.tar [k human] @object) (.flags inclusive-bond) (.converse parent) (.flags mutual pronounceable) (.under share-telling boast-telling kin-group immediate-family-group) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 15))
-(.state son (.tar [k human] @object) (.flags inclusive-bond) (.converse parent) (.flags mutual pronounceable) (.refines child) (.target-gender male) (.under share-telling boast-telling kin-group immediate-family-group) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 15))
-(.state daughter (.tar [k human] @object) (.flags inclusive-bond) (.converse parent) (.flags mutual pronounceable) (.refines child) (.target-gender female) (.under share-telling boast-telling kin-group immediate-family-group) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 15))
+(.state child (.tar [k human] @object) (.flags inclusive-bond) (.converse parent) (.flags mutual pronounceable) (.flags share-telling boast-telling kin-group immediate-family-group) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 15))
+(.state son (.tar [k human] @object) (.flags inclusive-bond) (.converse parent) (.flags mutual pronounceable) (.refines child) (.target-gender male) (.flags share-telling boast-telling kin-group immediate-family-group) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 15))
+(.state daughter (.tar [k human] @object) (.flags inclusive-bond) (.converse parent) (.flags mutual pronounceable) (.refines child) (.target-gender female) (.flags share-telling boast-telling kin-group immediate-family-group) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 15))
 (.state class-situation (.tar @excl) (.flags talkable))
 (.state coercion-act (.tar [k coercion-act] @object))
 (.state commitment-act (.tar [k commitment-act] @object))
@@ -575,34 +575,34 @@
 (.state emotion (.flags episodic self-known motivation) (.describe-in regard))
 (.state employee-register (.obs))
 (.state expose-act (.tar [k expose-act] @object))
-(.state father (.tar [k human] @object @excl) (.flags inclusive-bond) (.converse child) (.flags mutual pronounceable) (.refines parent) (.target-gender male) (.under share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.facets self-disclosable) (.tell-rank 21))
-(.state fiancee (.tar [k human] @object @excl) (.flags exclusive-bond self-known) (.converse fiancee) (.flags mutual pronounceable appraisal-input) (.describe-in spouse) (.flags talkable motivation news-worthy) (.facets gossip-worthy) (.tell-rank 13) (.under share-telling))
+(.state father (.tar [k human] @object @excl) (.flags inclusive-bond) (.converse child) (.flags mutual pronounceable) (.refines parent) (.target-gender male) (.flags share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 21))
+(.state fiancee (.tar [k human] @object @excl) (.flags exclusive-bond self-known) (.converse fiancee) (.flags mutual pronounceable appraisal-input) (.describe-in spouse) (.flags talkable motivation news-worthy) (.flags gossip-worthy) (.tell-rank 13) (.flags share-telling))
 ; A predator's victim type, copied once off a man he knows the look of: the hair colour and the eyes
 ; he is drawn to, each a descriptor his victim's own must include.
 (.state hair-fixation (.flags motivation))
 (.state eye-fixation)
 (.state founder (.tar [k human] @object @excl))
-(.state friend (.tar [k human] @object) (.flags inclusive-bond) (.converse friend) (.describe-in bonds) (.flags talkable self-known) (.facets self-disclosable) (.tell-rank 23) (.under share-telling))
-(.state half-sibling (.tar [k human] @object) (.flags inclusive-bond) (.converse half-sibling) (.flags mutual pronounceable) (.refines sibling) (.under share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in siblings))
+(.state friend (.tar [k human] @object) (.flags inclusive-bond) (.converse friend) (.describe-in bonds) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 23) (.flags share-telling))
+(.state half-sibling (.tar [k human] @object) (.flags inclusive-bond) (.converse half-sibling) (.flags mutual pronounceable) (.refines sibling) (.flags share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in siblings))
 (.state harm-act (.tar [k harm-act] @object))
-(.state health-situation (.tar @excl) (.flags talkable) (.under trouble-telling risky-telling indecorous-telling))
+(.state health-situation (.tar @excl) (.flags talkable) (.flags trouble-telling risky-telling indecorous-telling))
 (.state help-act (.tar [k help-act] @object))
 (.state hiding-spot (.tar [k interior-space] @object))
-(.state home (.tar [k building|unit] @object @excl) (.flags identifies talkable news-worthy) (.facets self-disclosable) (.tell-rank 19) (.under boast-telling))
+(.state home (.tar [k building|unit] @object @excl) (.flags identifies talkable news-worthy) (.flags self-disclosable) (.tell-rank 19) (.flags boast-telling))
 (.state honour-act (.tar [k honour-act] @object))
-(.state job (.flags talkable self-known motivation) (.describe-in occupation) (.flags news-worthy) (.facets self-disclosable) (.tell-rank 16) (.under boast-telling))
+(.state job (.flags talkable self-known motivation) (.describe-in occupation) (.flags news-worthy) (.flags self-disclosable) (.tell-rank 16) (.flags boast-telling))
 (.state level (.tar @excl))
-(.state love (.flags appraisal-input) (.tar [k physical-object] @object) (.describe-in regard) (.flags news-worthy) (.facets gossip-worthy) (.tell-rank 13) (.under share-telling risky-telling))
-(.state lover (.tar [k human] @object) (.flags inclusive-bond) (.converse lover) (.flags appraisal-input) (.construed-act intimacy-act) (.describe-in spouse) (.flags talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 14) (.under risky-telling indecorous-telling) (.conceal-from immediate-family-group kin-group))
+(.state love (.flags appraisal-input) (.tar [k physical-object] @object) (.describe-in regard) (.flags news-worthy) (.flags gossip-worthy) (.tell-rank 13) (.flags share-telling risky-telling))
+(.state lover (.tar [k human] @object) (.flags inclusive-bond) (.converse lover) (.flags appraisal-input) (.construed-act intimacy-act) (.describe-in spouse) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 14) (.flags risky-telling indecorous-telling) (.conceal-from immediate-family-group kin-group))
 (.state master (.tar [k human] @object @excl) (.flags self-known))
 (.state membership-roll (.obs))
-(.state mother (.tar [k human] @object @excl) (.flags inclusive-bond) (.converse child) (.flags mutual pronounceable) (.refines parent) (.target-gender female) (.under share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.facets self-disclosable) (.tell-rank 20))
-(.state nationality (.tar @excl) (.flags talkable) (.facets self-disclosable) (.tell-rank 24))
+(.state mother (.tar [k human] @object @excl) (.flags inclusive-bond) (.converse child) (.flags mutual pronounceable) (.refines parent) (.target-gender female) (.flags share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 20))
+(.state nationality (.tar @excl) (.flags talkable) (.flags self-disclosable) (.tell-rank 24))
 (.state neighbour (.tar [k human] @object) (.flags inclusive-bond) (.converse neighbour) (.describe-in bonds) (.flags talkable))
 (.state occupant (.tar [k human] @object))
 (.state org)
 (.state owns-building (.tar [k building] @object))
-(.state parent (.tar [k human] @object) (.flags inclusive-bond) (.converse child) (.flags mutual pronounceable) (.under share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable))
+(.state parent (.tar [k human] @object) (.flags inclusive-bond) (.converse child) (.flags mutual pronounceable) (.flags share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable))
 (.state physical-mobility (.tar @excl))
 (.state pressure (.flags motivation))
 (.state provision-act (.tar [k provision-act] @object))
@@ -618,43 +618,43 @@
 (.state company (.tar @excl) (.flags self-known motivation))
 ; The kin past the birth family and his children (under kin), and the in-laws: declared for the
 ; groups' reads; no life event writes them.
-(.state grandparent (.tar [k human] @object) (.flags inclusive-bond) (.converse grandchild) (.flags mutual pronounceable) (.kin-through parent) (.under kin-group))
-(.state grandmother (.tar [k human] @object) (.flags inclusive-bond) (.converse grandchild) (.flags mutual pronounceable) (.refines grandparent) (.target-gender female) (.under kin-group))
-(.state grandfather (.tar [k human] @object) (.flags inclusive-bond) (.converse grandchild) (.flags mutual pronounceable) (.refines grandparent) (.target-gender male) (.under kin-group))
-(.state grandchild (.tar [k human] @object) (.flags inclusive-bond) (.converse grandparent) (.flags mutual pronounceable) (.under kin-group))
+(.state grandparent (.tar [k human] @object) (.flags inclusive-bond) (.converse grandchild) (.flags mutual pronounceable) (.kin-through parent) (.flags kin-group))
+(.state grandmother (.tar [k human] @object) (.flags inclusive-bond) (.converse grandchild) (.flags mutual pronounceable) (.refines grandparent) (.target-gender female) (.flags kin-group))
+(.state grandfather (.tar [k human] @object) (.flags inclusive-bond) (.converse grandchild) (.flags mutual pronounceable) (.refines grandparent) (.target-gender male) (.flags kin-group))
+(.state grandchild (.tar [k human] @object) (.flags inclusive-bond) (.converse grandparent) (.flags mutual pronounceable) (.flags kin-group))
 ; pibling <person> - his aunt or uncle; nibling <person> - his niece or nephew.
-(.state pibling (.tar [k human] @object) (.flags inclusive-bond) (.converse nibling) (.flags mutual pronounceable) (.kin-through sibling) (.under kin-group))
-(.state aunt (.tar [k human] @object) (.flags inclusive-bond) (.converse nibling) (.flags mutual pronounceable) (.refines pibling) (.target-gender female) (.under kin-group))
-(.state uncle (.tar [k human] @object) (.flags inclusive-bond) (.converse nibling) (.flags mutual pronounceable) (.refines pibling) (.target-gender male) (.under kin-group))
-(.state nibling (.tar [k human] @object) (.flags inclusive-bond) (.converse pibling) (.flags mutual pronounceable) (.under kin-group))
-(.state niece (.tar [k human] @object) (.flags inclusive-bond) (.converse pibling) (.flags mutual pronounceable) (.refines nibling) (.target-gender female) (.under kin-group))
-(.state nephew (.tar [k human] @object) (.flags inclusive-bond) (.converse pibling) (.flags mutual pronounceable) (.refines nibling) (.target-gender male) (.under kin-group))
-(.state cousin (.tar [k human] @object) (.flags inclusive-bond) (.converse cousin) (.flags mutual pronounceable) (.kin-through nibling) (.under kin-group))
+(.state pibling (.tar [k human] @object) (.flags inclusive-bond) (.converse nibling) (.flags mutual pronounceable) (.kin-through sibling) (.flags kin-group))
+(.state aunt (.tar [k human] @object) (.flags inclusive-bond) (.converse nibling) (.flags mutual pronounceable) (.refines pibling) (.target-gender female) (.flags kin-group))
+(.state uncle (.tar [k human] @object) (.flags inclusive-bond) (.converse nibling) (.flags mutual pronounceable) (.refines pibling) (.target-gender male) (.flags kin-group))
+(.state nibling (.tar [k human] @object) (.flags inclusive-bond) (.converse pibling) (.flags mutual pronounceable) (.flags kin-group))
+(.state niece (.tar [k human] @object) (.flags inclusive-bond) (.converse pibling) (.flags mutual pronounceable) (.refines nibling) (.target-gender female) (.flags kin-group))
+(.state nephew (.tar [k human] @object) (.flags inclusive-bond) (.converse pibling) (.flags mutual pronounceable) (.refines nibling) (.target-gender male) (.flags kin-group))
+(.state cousin (.tar [k human] @object) (.flags inclusive-bond) (.converse cousin) (.flags mutual pronounceable) (.kin-through nibling) (.flags kin-group))
 ; The step-relations, in the birth-family group: stepparent <person> - his parent's spouse, not his
 ; parent; stepchild <person> - his spouse's child, not his; step-sibling <person> - his stepparent's child.
-(.state stepparent (.tar [k human] @object) (.flags inclusive-bond) (.converse stepchild) (.flags mutual pronounceable) (.kin-through spouse) (.under birth-family-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable))
-(.state stepmother (.tar [k human] @object @excl) (.flags inclusive-bond) (.converse stepchild) (.flags mutual pronounceable) (.refines stepparent) (.target-gender female) (.under birth-family-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.facets self-disclosable) (.tell-rank 20))
-(.state stepfather (.tar [k human] @object @excl) (.flags inclusive-bond) (.converse stepchild) (.flags mutual pronounceable) (.refines stepparent) (.target-gender male) (.under birth-family-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.facets self-disclosable) (.tell-rank 21))
-(.state stepchild (.tar [k human] @object) (.flags inclusive-bond) (.converse stepparent) (.flags mutual pronounceable) (.under birth-family-group) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 15))
-(.state step-sibling (.tar [k human] @object) (.flags inclusive-bond) (.converse step-sibling) (.flags mutual pronounceable) (.kin-through stepchild) (.under birth-family-group) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.facets self-disclosable) (.tell-rank 22))
-(.state parent-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse child-in-law) (.flags mutual pronounceable) (.under in-laws-group))
-(.state mother-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse child-in-law) (.flags mutual pronounceable) (.refines parent-in-law) (.target-gender female) (.under in-laws-group))
-(.state father-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse child-in-law) (.flags mutual pronounceable) (.refines parent-in-law) (.target-gender male) (.under in-laws-group))
-(.state child-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse parent-in-law) (.flags mutual pronounceable) (.under in-laws-group))
-(.state daughter-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse parent-in-law) (.flags mutual pronounceable) (.refines child-in-law) (.target-gender female) (.under in-laws-group))
-(.state son-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse parent-in-law) (.flags mutual pronounceable) (.refines child-in-law) (.target-gender male) (.under in-laws-group))
-(.state sibling-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling-in-law) (.flags mutual pronounceable) (.under in-laws-group))
-(.state sister-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling-in-law) (.flags mutual pronounceable) (.refines sibling-in-law) (.target-gender female) (.under in-laws-group))
-(.state brother-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling-in-law) (.flags mutual pronounceable) (.refines sibling-in-law) (.target-gender male) (.under in-laws-group))
-(.state sibling (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling) (.flags mutual pronounceable) (.kin-through child) (.under share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.facets self-disclosable) (.tell-rank 22))
-(.state brother (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling) (.flags mutual pronounceable) (.refines sibling) (.target-gender male) (.under share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.facets self-disclosable) (.tell-rank 22))
-(.state sister (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling) (.flags mutual pronounceable) (.refines sibling) (.target-gender female) (.under share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.facets self-disclosable) (.tell-rank 22))
+(.state stepparent (.tar [k human] @object) (.flags inclusive-bond) (.converse stepchild) (.flags mutual pronounceable) (.kin-through spouse) (.flags birth-family-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable))
+(.state stepmother (.tar [k human] @object @excl) (.flags inclusive-bond) (.converse stepchild) (.flags mutual pronounceable) (.refines stepparent) (.target-gender female) (.flags birth-family-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 20))
+(.state stepfather (.tar [k human] @object @excl) (.flags inclusive-bond) (.converse stepchild) (.flags mutual pronounceable) (.refines stepparent) (.target-gender male) (.flags birth-family-group) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 21))
+(.state stepchild (.tar [k human] @object) (.flags inclusive-bond) (.converse stepparent) (.flags mutual pronounceable) (.flags birth-family-group) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 15))
+(.state step-sibling (.tar [k human] @object) (.flags inclusive-bond) (.converse step-sibling) (.flags mutual pronounceable) (.kin-through stepchild) (.flags birth-family-group) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.flags self-disclosable) (.tell-rank 22))
+(.state parent-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse child-in-law) (.flags mutual pronounceable) (.flags in-laws-group))
+(.state mother-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse child-in-law) (.flags mutual pronounceable) (.refines parent-in-law) (.target-gender female) (.flags in-laws-group))
+(.state father-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse child-in-law) (.flags mutual pronounceable) (.refines parent-in-law) (.target-gender male) (.flags in-laws-group))
+(.state child-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse parent-in-law) (.flags mutual pronounceable) (.flags in-laws-group))
+(.state daughter-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse parent-in-law) (.flags mutual pronounceable) (.refines child-in-law) (.target-gender female) (.flags in-laws-group))
+(.state son-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse parent-in-law) (.flags mutual pronounceable) (.refines child-in-law) (.target-gender male) (.flags in-laws-group))
+(.state sibling-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling-in-law) (.flags mutual pronounceable) (.flags in-laws-group))
+(.state sister-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling-in-law) (.flags mutual pronounceable) (.refines sibling-in-law) (.target-gender female) (.flags in-laws-group))
+(.state brother-in-law (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling-in-law) (.flags mutual pronounceable) (.refines sibling-in-law) (.target-gender male) (.flags in-laws-group))
+(.state sibling (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling) (.flags mutual pronounceable) (.kin-through child) (.flags share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.flags self-disclosable) (.tell-rank 22))
+(.state brother (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling) (.flags mutual pronounceable) (.refines sibling) (.target-gender male) (.flags share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.flags self-disclosable) (.tell-rank 22))
+(.state sister (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling) (.flags mutual pronounceable) (.refines sibling) (.target-gender female) (.flags share-telling birth-family-group kin-group) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.flags self-disclosable) (.tell-rank 22))
 (.state misfortune-act (.tar [k misfortune-act] @object))
 (.state slight-act (.tar [k slight-act] @object))
 (.state social-trajectory (.tar @excl))
-(.state spouse (.tar [k human] @object @excl) (.flags exclusive-bond) (.under immediate-family-group) (.converse spouse) (.flags mutual pronounceable appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 12))
-(.state husband (.tar [k human] @object @excl) (.flags exclusive-bond) (.under immediate-family-group) (.converse spouse) (.flags mutual pronounceable) (.refines spouse) (.target-gender male) (.flags appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 12))
-(.state wife (.tar [k human] @object @excl) (.flags exclusive-bond) (.under immediate-family-group) (.converse spouse) (.flags mutual pronounceable) (.refines spouse) (.target-gender female) (.flags appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.facets gossip-worthy) (.tell-rank 12))
+(.state spouse (.tar [k human] @object @excl) (.flags exclusive-bond) (.flags immediate-family-group) (.converse spouse) (.flags mutual pronounceable appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 12))
+(.state husband (.tar [k human] @object @excl) (.flags exclusive-bond) (.flags immediate-family-group) (.converse spouse) (.flags mutual pronounceable) (.refines spouse) (.target-gender male) (.flags appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 12))
+(.state wife (.tar [k human] @object @excl) (.flags exclusive-bond) (.flags immediate-family-group) (.converse spouse) (.flags mutual pronounceable) (.refines spouse) (.target-gender female) (.flags appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 12))
 (.state suffer-loss-act (.tar [k suffer-loss-act] @object))
 (.state tenant (.tar [k human|org] @object @excl))
 (.state threaten-act (.tar [k threaten-act] @object))
@@ -675,8 +675,8 @@
 ; <asker>'s question about it "none of your business" (funcs/speech.mc), and <asker> does not ask him
 ; it again until they are closer (reflexes/withhold-lifts.mc).
 (.state withhold (.tar @pattern) (.aux [k human] @object))
-; news <belief> - a belief of @self's about himself, under a (facets news-worthy) label, worth
-; telling those who do not know it; gossip <belief> - one about a third party, under a (facets
+; news <belief> - a belief of @self's about himself, under a (flags news-worthy) label, worth
+; telling those who do not know it; gossip <belief> - one about a third party, under a (flags
 ; gossip-worthy) label, worth passing on (reflexes/speech-value.mc). Each fades as any belief does.
 (.state news (.tar ?) (.flags self-known motivation))
 (.state gossip (.tar ?) (.flags self-known motivation))
@@ -701,7 +701,7 @@
 (.state awareness (.tar @excl))
 (.state blemish (.tar [k blemish]))
 (.state color (.tar @excl))
-(.state condition (.tar @excl) (.flags worthy-by-value) (.facets gossip-worthy) (.tell-rank 10))
+(.state condition (.tar @excl) (.flags worthy-by-value) (.flags gossip-worthy) (.tell-rank 10))
 (.state death-cause (.tar @excl))
 (.state fog (.tar [k strength-measurement] @excl))
 (.state game-role (.tar @excl))
@@ -711,7 +711,7 @@
 (.state integrity (.tar @excl))
 (.state internment (.tar @excl))
 (.state lock-status (.tar @excl))
-(.state name (.tar ? @excl) (.flags talkable) (.facets self-disclosable))
+(.state name (.tar ? @excl) (.flags talkable) (.flags self-disclosable))
 (.state opening-status (.tar @excl))
 (.state prototype)
 (.state rain (.tar [k strength-measurement] @excl))

@@ -96,7 +96,7 @@
   (bind @nothing ?completed)
   (if (and (is-object ?listener) (is-object ?belief.subject) (eq ?belief.subject @self) (is-object ?thing)
            (substantial (any {@self /pres own ?thing})))
-      (then (for-each ?crime (every {@self (facet-labels reportable-crime) ? /ever})
+      (then (for-each ?crime (every {@self (flag-labels reportable-crime) ? /ever})
               (if (tied-to-crime ?listener ?thing ?crime) (then (bind ?crime ?completed) (break))))))
   ?completed)
 

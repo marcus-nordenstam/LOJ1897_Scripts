@@ -191,7 +191,7 @@
 ; the standing DISPOSITION to gamble (not an act, not a specific game). The
 ; gambling seed event bumps it; the sobriety + wealth classifiers read it
 ; (graded). (int-per feel) mirrors it into the NPC's own mind as a self-belief.
-; The addiction is what makes {@self play_game <game>} for a `gambling`-facet
+; The addiction is what makes {@self play_game <game>} for a `gambling`-flagged
 ; game more likely (realised via event chance / the action pipeline's drive
 ; weighting). Supersedes the old `play_game gambling` act-record.
 (.attr gambling-addiction (.type float) (.range 0 1) (.int-per feel) (.ext-per obs) (.state-flags-tar @excl))

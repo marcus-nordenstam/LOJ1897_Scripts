@@ -20,7 +20,7 @@
 
 (task {@self take-up ?partner}:?take-up
   (belief-timeout 15 min)
-  (under conversation)
+  (flags conversation)
   (construed-act social-act)
   (exclusive-group verbal-act)
   (tar @excl [k human] @object)

@@ -3,10 +3,11 @@
 (.abstract concept
   (.. nothing something someone)
 
-  ; The content facets: what a kind can do or be used for, beside what it is, read only by rules
-  ; ((facet-labels ..), (worthy ..)) - each a free bit of the kind's facet mask, taken in this order. The
-  ; engine's own facets are (.flags ..) words. Under the engine's core facet kind.
-  (facet
+  ; The corpus flags: what a kind can do or be used for, or a group it is in, beside what it is, read
+  ; only by rules ((has-flag ..), (flag-labels ..)) - each a free bit of the kind's flags, taken in this
+  ; order, and flat: no flag has a flag under it. A kind names them with (.flags ..), as it names the
+  ; engine's own flag words. Under the engine's core flag kind.
+  (flag
     (.. public-space      ; open-to-public premises: a shop, a pub, a church
         precipitous       ; has a lethal drop
         pierce slash chop bludgeon strangle smother ; can be used to kill this way
@@ -20,7 +21,26 @@
         answer-owed       ; a line class its hearer owes an answer wherever it is said
         answer-owed-in-talk   ; a line class owed an answer only from one in his talk
         urgent                ; a value whose news those close to whom it befell must hear now
-        private-space))       ; a room only those whose premises it is go into: a back office, a study
+        private-space         ; a room only those whose premises it is go into: a back office, a study
+        ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label
+        ; does"), a label's or its value's kind's; a label with none is a public fact. boast earns the
+        ; teller the listener's good opinion, share brings them closer, risky could get back or be used
+        ; against him, trouble may bring help, indecorous is improper before the other sex, another
+        ; class or company. Whom a fact is kept from is the label's (.conceal-from ..).
+        boast-telling share-telling risky-telling trouble-telling indecorous-telling
+        ; The kinship groups, one per narrowness a rule reads a man's relations at, named on each bond
+        ; label (states.mon) and read by (flag-labels <group>..): birth-family-group his parents and
+        ; siblings, the step-relations with them; kin-group his blood relations, his children with
+        ; them, never his spouse; immediate-family-group his spouse and children; in-laws-group. Each
+        ; is named -group apart from the family object (family, birth-family).
+        birth-family-group kin-group immediate-family-group in-laws-group
+        ; What an act or an activity is to an activity a man takes part in: an act whose label carries
+        ; one is a PART of an activity that offers it, and so is an activity whose kind carries one
+        ; while every man taking part in it takes part in that one too (tables/activity-roles.mc,
+        ; funcs/activities.mc). conversation: a hail and its answers, a reply, a question, a catch-up,
+        ; gossip, small talk, a flirt, getting acquainted, an introduction - and a talk; eating: a
+        ; meal's eating, and a meal.
+        conversation eating))
 
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
   ; the sky is a quality, its own value kind.
@@ -29,14 +49,6 @@
 
   (phrase
     (.. yes no))
-
-  ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label does"): a
-  ; label, or the kind of its value, falls under each it does with (under ..), and a label with none is a
-  ; public fact. boast earns the teller the listener's good opinion, share brings them closer, risky could
-  ; get back or be used against him, trouble may bring help, indecorous is improper before the other sex,
-  ; another class or company. Whom a fact is kept from is the label's (conceal-from ..).
-  (telling
-    (.. boast-telling share-telling risky-telling trouble-telling indecorous-telling))
 
   ; Sidedness. Used by sided actions (REACH_FOR, GRASP, ARM_DRINK, ...) to
   ; designate which arm/hand engages. The (side ?x) rule-function evaluates
@@ -67,7 +79,7 @@
   ; a part loads unlocked. Perceived on sight so a thief can case it. A shut barrier
   ; holding a nav-locked value stops every walk that meets it.
   (lock-status
-    (locked (.facets nav-locked))
+    (locked (.flags nav-locked))
     (.. unlocked))
 
   ; Structural integrity of a barrier (@excl - distinct from the life-state
@@ -226,7 +238,7 @@
     ; Practised leisure: recreational competences one measurably gets better
     ; at, unlike the topical `avocation` interests below. `gaming` is skill
     ; at the table - reading opponents, the odds, the bluff - across every
-    ; game kind; the money/non-money split is the (gambling) FACET on the
+    ; game kind; the money/non-money split is the (gambling) flag on the
     ; game, not a branch here.
     (pastime
       (.. gaming))
@@ -350,7 +362,7 @@
   ; How close a listener must be to hear of a pressure: a grievance or lament is for friends; a
   ; confession (moral-violation) or the fear of one coming out (exposure-risk) only for the
   ; intimate; a rivalry grudge is aired freely.
-  (pressure (.under trouble-telling risky-telling)
+  (pressure (.flags trouble-telling risky-telling)
     (.. status-loss attachment-loss autonomy-loss resource-scarcity humiliation injustice
               existential-threat obligation-strain)
     (exposure-risk)
@@ -380,15 +392,6 @@
   (sport
     (.. cricket rowing rugby horse-racing))
 
-  ; What an act or an activity is to an activity a man takes part in: an act whose label falls under
-  ; (under ..) one of these is a PART of an activity that offers it, and so is an activity whose kind
-  ; falls under one (.under ..) while every man taking part in it takes part in that one too
-  ; (tables/activity-roles.mc, funcs/activities.mc). conversation: a hail and its answers, a reply, a
-  ; question, a catch-up, gossip, small talk, a flirt, getting acquainted, an introduction - and a talk;
-  ; eating: a meal's eating, and a meal.
-  (activity-part
-    (.. conversation eating))
-
   ; An individual with no body, a mental object as a thing is; every other concept is a value.
   (abstract-object
     ; Activities - a shared thing several men take part in: a game, an occasion, a talk. Each is held
@@ -400,18 +403,18 @@
       ; game is a group activity OBJECT: each occasion is a per-mind game object
       ; of one of these kinds (a Mental Object per knowledge_design_notes), wired
       ; {@self play_game <game>} + {<game> participant <co-player>}. The
-      ; `(gambling)` FACET (not a kind branch) marks the money games, cross-
+      ; `(gambling)` flag (not a kind branch) marks the money games, cross-
       ; cutting the taxonomy - a card-game may or may not be played for stakes.
       ; The standing DISPOSITION to gamble is the `gambling-addiction` attr
       ; (attrs.mon), not a kind here.
       (game
         (.decorations (.states participant))
         (card-game
-          (poker (.facets gambling))
-          (blackjack (.facets gambling))
+          (poker (.flags gambling))
+          (blackjack (.flags gambling))
           (.. whist bridge-game))
         (.. billiards)
-        (dominoes (.facets gambling)))
+        (dominoes (.flags gambling)))
 
       ; Occasions - a planned social gathering (a wedding, dinner party, church
       ; service, market day, ...). Per the occasion/ceremony model an occasion is a
@@ -434,7 +437,7 @@
       (occasion (.anchors host held-on)
         (.decorations (.states host venue held-on))
         (.. dinner-party wedding engagement-party birthday-party sporting-occasion church-service market-day)
-        (meal (.anchors venue held-on) (.price 5) (.under eating)
+        (meal (.anchors venue held-on) (.price 5) (.flags eating)
           (.decorations (.states occasion))
           (.. breakfast lunch luncheon dinner tea-meal supper)))
 
@@ -452,7 +455,7 @@
       ; taking part), where and when ({<conv> venue <space> /i <began> <ended>}) and the
       ; activity it was started within ({<conv> occasion <activity>}), said instead of the venue when
       ; held. The live contract between the participants is its public bb (funcs/talk.mc).
-      (talk (.anchors participant (.prefer occasion venue)) (.under conversation)
+      (talk (.anchors participant (.prefer occasion venue)) (.flags conversation)
         (.decorations (.states participant venue occasion))))
 
     ; Families - a couple and their children, a mental object in each mind that knows of it,
@@ -796,7 +799,7 @@
   ; a death names.
   (condition
     (.. alive)
-    (dead (.flags dead) (.facets gossip-worthy urgent) (.construed-act misfortune-act))
+    (dead (.flags dead) (.flags gossip-worthy urgent) (.construed-act misfortune-act))
     (.. consumed))
 
   ; A line's MOVE - what it does in the talk, (msg-class ?msg). Written as a qualifier of its
@@ -804,12 +807,12 @@
   ; (default-for ..). A move its hearer owes a reply carries answer-owed (wherever it is said to
   ; him) or answer-owed-in-talk (from a participant of his talk) - owe-reply, funcs/talk.mc.
   (msg-class
-    (question (.facets answer-owed) (.default-for qs))
-    (flirtation (.facets answer-owed))
-    (smalltalk (.facets answer-owed-in-talk))
-    (tidings (.facets answer-owed-in-talk))
+    (question (.flags answer-owed) (.default-for qs))
+    (flirtation (.flags answer-owed))
+    (smalltalk (.flags answer-owed-in-talk))
+    (tidings (.flags answer-owed-in-talk))
     (opener)
-    (statement (.facets answer-owed-in-talk) (.default-for msg))
+    (statement (.flags answer-owed-in-talk) (.default-for msg))
     (reply))
 
   ; A line's CONSTRUAL - how its hearer takes it, (msg-construal ?msg), its (construed-act ..)
@@ -1128,14 +1131,6 @@
   ; Transaction states.
   (.. price item view)
 
-  ; The kinship groups, one per narrowness a rule reads a man's relations at: each bond label names
-  ; the groups it is in with (under ..) (states.mon), and (labels-under [k <group>]..) reads them.
-  ; birth-family-group his parents and siblings, the step-relations with them; kin-group his blood
-  ; relations, his children with them, never his spouse; immediate-family-group his spouse and
-  ; children; in-laws-group. Each is named -group apart from the family object (family, birth-family).
-  (kinship-group
-    (.. birth-family-group kin-group immediate-family-group in-laws-group))
-
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
   ; human, the bond flags, the kinship groups) is declared in states.mon.
   ; HOW CLOSE a bond makes two people is the tie group its kind sits in, the groups nested so a closer
@@ -1193,7 +1188,7 @@
 
   (.. marriage-desirability)
 
-  (birthplace (.facets self-disclosable))
+  (birthplace (.flags self-disclosable))
 
   ; Residential / venue knowledge and the apprenticeship bond (subject is a
   ; human). The verb-shaped vocational relations (retire / carrying-loot /
