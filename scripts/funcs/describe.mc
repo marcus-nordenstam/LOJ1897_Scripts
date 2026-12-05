@@ -102,10 +102,11 @@
 ; (thing-description ?thing ?line ?listener) - the thing ?thing as @self says it in the line ?line to
 ; ?listener: by its owner, @self or ?listener, when it is the one thing of its kind he owns and no clause
 ; of the line says whose it is ("it is mine" is never "my knife is mine"), (o <kind> {<owner> /pres own
-; @o}); @nothing when no owner says it.
+; @o}); @nothing when no owner says it, or when the line is a formulaic, which says a heard fact back as
+; it was heard.
 (define-func thing-description (?thing ?line ?listener)
   (bind (kind ?thing) ?kind)
-  (bind @false ?owner-said)
+  (bind (matches ?line (formulaic ?..)) ?owner-said)
   (for-each ?clause (said-clauses ?line)
     (if (and (eq ?clause.label own) (eq ?clause.target ?thing)) (then (bind @true ?owner-said))))
   (bind @nothing ?described)
