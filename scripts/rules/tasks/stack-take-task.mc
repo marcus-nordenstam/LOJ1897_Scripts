@@ -31,11 +31,11 @@
       (effects (check (or (empty (spatial (spatial @self left-hand) grip))
                           (empty (spatial (spatial @self right-hand) grip))))))
     (try
-      (belief (spatial @self can-reach ?stack)
+      (belief (spatial @self can-reach ?stack /env)
         (when (empty (spatial (spatial @self right-hand) grip)))
         (effects (maintain-proposal {@self STACK-TAKE ?stack (spatial @self right-hand)}))))
     (try
-      (belief (spatial @self can-reach ?stack)
+      (belief (spatial @self can-reach ?stack /env)
         (when (empty (spatial (spatial @self left-hand) grip)))
         (when (not (empty (spatial (spatial @self right-hand) grip))))
         (effects (maintain-proposal {@self STACK-TAKE ?stack (spatial @self left-hand)}))))))

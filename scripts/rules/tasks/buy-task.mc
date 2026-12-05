@@ -21,7 +21,7 @@
     ; till, the goods taken. The goods are taken only once the price is in the till.
     (sequence
       (role ?till [k pile] {?till content-kind [k coin]}
-                  (spatial @self can-reach ?till)
+                  (spatial @self can-reach ?till /env)
                   (unknown (spatial ?till gripped-by))
         (when (and (empty (spatial @self hold ?kind))
                    (is-a (spatial @self building): ?shop [k shop])))
@@ -55,7 +55,7 @@
           (when {@self /succ PILE-TRANSFER ? ?till /caused_by ?buy})
           (bind (bb-read ?buy bbk-goods) ?goods)
           (effects
-            (if (spatial @self can-reach ?goods)
+            (if (spatial @self can-reach ?goods /env)
                 (then (maintain-proposal {@self GRASP ?goods (spatial @self right-hand)})))))))
     ; concluded: an instance of the kind is in hand.
     (try

@@ -10,12 +10,12 @@
   (tar [k human] @object)
   (and
     (try
-      (belief (not (spatial @self can-reach ?corpse))
+      (belief (not (spatial @self can-reach ?corpse /env))
                   -{@self BURY ?corpse /succ /caused_by ?bury}
         (role ?church [k church-building] (select (score (near @self ?church)) (policy roulette unknown-last))
           (effects (maintain-proposal {@self enter-building ?church})))))
     (try
-      (belief (spatial @self can-reach ?corpse)
+      (belief (spatial @self can-reach ?corpse /env)
                   -{@self BURY ?corpse /succ /caused_by ?bury}
         (effects (maintain-proposal {@self BURY ?corpse}))))
     (try

@@ -8,5 +8,5 @@
 (define-func stands (?proximity ?dest)
   (cond (case (eq ?proximity [k on-spot]) (overlaps ?dest @self))
         (case (eq ?proximity [k talk-distance])
-          (and (spatial @self co-located ?dest) (spatial @self can-reach ?dest)))
-        (else (spatial @self can-reach ?dest))))
+          (and (spatial @self co-located ?dest /env) (spatial @self can-reach ?dest /env)))
+        (else (spatial @self can-reach ?dest /env))))

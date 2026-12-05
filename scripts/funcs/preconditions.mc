@@ -56,8 +56,8 @@
   (condition (in-earshot ?who [k speech]))
   (achieve (maintain-proposal {@self go-to ?who [k talk-distance]})))
 
-; He sees ?who within earshot of him: nobody hails a man he cannot see. The look comes first, so
-; earshot is judged where it finds him.
+; He sees ?who within earshot of him: nobody hails a man he cannot see, and earshot is judged where
+; ?who stands.
 (precondition sees-within-earshot (?who)
   (condition (poll (and (visible ?who) (in-earshot ?who [k speech]))))
   (achieve (maintain-proposal {@self go-to ?who [k talk-distance]})))

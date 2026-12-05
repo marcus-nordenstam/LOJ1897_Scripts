@@ -18,10 +18,10 @@
       (belief {@self SAY (formulaic introduction ?..) /succ /caused_by ?introduce}
         (effects (set-outcome ?introduce /succ))))
     (try
-      (when (or (not (spatial ?b co-located @self)) (not (visible ?b))))
+      (when (or (not (spatial ?b co-located @self /env)) (not (visible ?b))))
       (effects (maintain-proposal {@self go-to ?b [k talk-distance]})))
     (try
-      (when (not (spatial ?a co-located @self)))
+      (when (not (spatial ?a co-located @self /env)))
       (effects (maintain-proposal {@self CONVEY ?a})))
     (try
       (when (visible ?a) (visible ?b))

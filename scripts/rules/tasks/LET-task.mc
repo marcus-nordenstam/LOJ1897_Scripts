@@ -37,7 +37,7 @@
         (if (not (stands [k reach] ?stk))
             (then (maintain-proposal {@self go-to ?stk [k reach]})))))
     (stage
-      (belief (spatial @self can-reach ?stk))
+      (belief (spatial @self can-reach ?stk /env))
       (effects (maintain-proposal {@self STACK-PUT ?listing ?stk})))
 
     (stage

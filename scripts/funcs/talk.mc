@@ -54,8 +54,7 @@
 (define-func voice-sound (?msg)
   (flip (eq (msg-rider ?msg voice-mod) shout) [k shout] [k speech]))
 
-; (in-shouting-distance ?listener) - ?listener would hear @self shout, as @self knows where he
-; stands - seen, or heard: a sound places the man it came from.
+; (in-shouting-distance ?listener) - ?listener would hear @self shout, where he stands.
 (define-func in-shouting-distance (?listener)
   (in-earshot ?listener [k shout]))
 
@@ -867,7 +866,7 @@
   (if (and (is-object ?hearer) (is-a ?hearer [k human]) (neq ?hearer @self))
       (then (set-knows ?hearer ?fact ?SAY))))
 
-; (in-earshot-here) - everyone in @self's space he holds to be within earshot of him.
+; (in-earshot-here) - everyone @self holds to be in his space who is within earshot of him.
 (define-func in-earshot-here ()
   (bind [] ?heard)
   (for-each ?person (spatial (spatial @self space) contents [k human])

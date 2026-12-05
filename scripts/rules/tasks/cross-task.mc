@@ -24,7 +24,7 @@
       (stage (bind (flip (barred ?passage) (claim (passage-stance ?passage)) @nothing) ?before)
              (effects (if (and (is-spot ?before) (not (stands [k on-spot] ?before)))
                           (then (maintain-proposal {@self go-to ?before [k on-spot]})))))
-      (stage (when (or (not (barred ?passage)) (spatial @self can-reach ?passage)))
+      (stage (when (or (not (barred ?passage)) (spatial @self can-reach ?passage /env)))
              (effects (if (barred ?passage)
                           (then (maintain-proposal {@self OPEN ?passage})))))
       (stage (bind (claim (passage-spot-beyond ?passage)) ?beyond)

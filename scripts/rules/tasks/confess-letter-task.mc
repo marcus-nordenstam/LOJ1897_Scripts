@@ -19,7 +19,7 @@
     (try
       (belief -{@self send-mail ? ? /succ /caused_by ?confess-letter}
         (role ?my-home {@self home ?my-home}
-          (role ?ltr [k confession-letter] (spatial @self can-reach ?ltr)
+          (role ?ltr [k confession-letter] (spatial @self can-reach ?ltr /env)
                                            {@self WRITE ?ltr ? /succ}
                                            -{@self send-mail ?ltr ? /succ}
             (role ?out [k outgoing-mail-stack] (within-place ?out ?my-home)
@@ -30,7 +30,7 @@
 
     (try
       (belief -{@self send-mail ? ? /succ /caused_by ?confess-letter}
-        (role ?ltr [k confession-letter] (spatial @self can-reach ?ltr)
+        (role ?ltr [k confession-letter] (spatial @self can-reach ?ltr /env)
                                          (unsubstantial (attr ?ltr writing))
           (role ?partner {@self lover|HAVE-SEX-WITH ?partner /ever}
                          -{@self spouse ?partner /ever}

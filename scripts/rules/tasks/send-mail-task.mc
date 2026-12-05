@@ -40,7 +40,7 @@
     ; pulled away between stages, and STACK-PUT asserts the reach it is given. The stage
     ; HOLDS until he is back at it.
     (stage
-      (belief (spatial @self can-reach ?out))
+      (belief (spatial @self can-reach ?out /env))
       (effects (maintain-proposal {@self STACK-PUT ?doc ?out})))
 
     (stage

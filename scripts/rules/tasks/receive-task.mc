@@ -30,7 +30,7 @@
               (then (bb-write ?receive bbk-reply (flip (gives-opening ?line) ?response (as-reply-to ?response ?line)))))
           (set-offer-state ?giver taken)))
       (stage
-        (when (spatial @self can-reach ?giver)))
+        (when (spatial @self can-reach ?giver /env)))
       (stage
         (bind (bb-any ?receive bbk-offered) ?thing)
         (effects

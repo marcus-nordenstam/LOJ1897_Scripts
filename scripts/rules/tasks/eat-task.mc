@@ -51,7 +51,7 @@
         (bind (meal-till ?place) ?till)
         (bind (meal-larder-room ?place) ?room)
         (effects
-          (if (and (meal-unpaid ?meal ?place ?eat) (substantial ?till) (not (spatial @self can-reach ?till)))
+          (if (and (meal-unpaid ?meal ?place ?eat) (substantial ?till) (not (spatial @self can-reach ?till /env)))
               (then
                 (if (not (spatial @self space ?room))
                     (then (maintain-proposal {@self enter-room ?room}))
@@ -73,7 +73,7 @@
                       (select (policy first-match))
           (bind (meal-larder-room ?place) ?room)
           (effects
-            (if (not (spatial @self can-reach ?larder))
+            (if (not (spatial @self can-reach ?larder /env))
                 (then
                   (if (not (spatial @self space ?room))
                       (then (maintain-proposal {@self enter-room ?room}))

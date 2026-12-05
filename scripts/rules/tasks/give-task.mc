@@ -39,11 +39,11 @@
       (effects (make-offer ?give ?thing ?recipient (offer-said ?recipient (offer-since ?give)))))
     (try
       (when (and (substantial (offer-of @self ?recipient)) (= (spatial ?thing held-by) @self)
-                 (not (spatial @self can-reach ?recipient))))
+                 (not (spatial @self can-reach ?recipient /env))))
       (effects (maintain-proposal {@self go-to ?recipient [k reach]})))
     (try
       (when (and (substantial (offer-of @self ?recipient)) (= (spatial ?thing held-by) @self)
-                 (spatial @self can-reach ?recipient)))
+                 (spatial @self can-reach ?recipient /env)))
       (effects (bind (spatial ?thing gripped-by) ?hand)
                (maintain-proposal {@self PRESENT ?recipient ?hand})
                (maintain-proposal {@self AWAIT ?recipient})))

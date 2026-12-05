@@ -9,7 +9,7 @@
   (and
     (try
       (role ?carrying-cash-pile {@self carrying-cash-pile ?carrying-cash-pile}
-                                (spatial @self can-reach ?carrying-cash-pile)
+                                (spatial @self can-reach ?carrying-cash-pile /env)
         (when (= (spatial ?pile held-by) @self))
         (effects (maintain-proposal {@self PILE-TRANSFER ?pile ?carrying-cash-pile}))))
     (try

@@ -38,7 +38,7 @@
       (stage
         (effects (maintain-proposal {@self REACH-FOR ?spot ?hand})))
       (stage
-        (when (spatial @self can-reach ?spot))
+        (when (spatial @self can-reach ?spot /env))
         (effects (maintain-proposal {@self UNGRASP ?spot ?hand}))))
     (try
       (belief {@self /succ PUT ?item ? /caused_by ?put}

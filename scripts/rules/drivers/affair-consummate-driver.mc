@@ -52,7 +52,7 @@
   (cooldown 1 d try-once)
   (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
               {@self lover ?}
-    (role ?paramour (spatial ?paramour co-located @self)
+    (role ?paramour (spatial ?paramour co-located @self /env)
                     {?paramour isa [k human], condition [k alive]}
                     {@self lover ?paramour}
                     -{@self spouse ?paramour}

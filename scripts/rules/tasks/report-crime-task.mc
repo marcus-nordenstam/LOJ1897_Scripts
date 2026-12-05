@@ -47,7 +47,7 @@
                         [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
                                    (bb-write ?report-crime bbk-letter ?ltr)])))))
         (stage
-          (when (spatial @self can-reach ?ltr))
+          (when (spatial @self can-reach ?ltr /env))
           (effects
             (if (unsubstantial (attr ?ltr writing))
                 (then (maintain-proposal {@self write-doc ?ltr (nl-written-msg "I suspect ?focus")})))))
