@@ -243,8 +243,7 @@
 ; kind @self knows of, or at none. An act he never did, as caught-chance weighs it, invites the question.
 (define-func activity-lies (?where)
   (bind ?where.subject ?subject)
-  (bind (start-time ?where) ?start)
-  (bind (end-time ?where) ?end)
+  (bind (what-interval ?where) ?when)
   (bind @nothing ?place)
   (bind [] ?claims)
   (bind [] ?venues)
