@@ -1,9 +1,11 @@
 ; rootedness - how established the NPC is in the community. Local lineage (mother / father),
 ; a spouse, children (each +0.06, capped at 4), a steady occupation, owned property and club
 ; membership each add a partial score; the sum clamps to 1. ANY held post roots. A
-; recently-arrived immigrant with just a job reads low (~0.20); a settled local family high.
+; recently-arrived immigrant with just a job reads low (~0.20); a settled local family high. Taken
+; afresh each month.
 (think classify-rootedness
   (cooldown 1 m try-once)
+  (cease-after-fire)
   (belief {@self age-band ?}
     (effects
       (begin-belief {@self rootedness

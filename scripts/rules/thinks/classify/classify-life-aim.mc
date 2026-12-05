@@ -6,16 +6,14 @@
 ; compression.
 ;
 ; Reads devoutness, rootedness, the wealth/decorum floats via (any ..).target, the situation bands
-; + (present ...) via (believes ...), the any-tense worship-at-church act-record via
-; a kind-cast /ever believes, and the friend count via (count (every ..)). Gated on
-; wealth+decorum being derived.
+; + (present ...) via (believes ...), whether he remembers ever worshipping (any {@self WORSHIP
+; /ever}), and the friend count via (count (every ..)). Gated on wealth, decorum and the social
+; trajectory being derived, and taken afresh each month.
 ; ----------------------------------------------------------------------------
 
 (think classify-life-aim
-  ; Monthly cooldown: the argmax folds the crime and worship tallies and rootedness alongside the wealth/decorum floats and situation bands; the decaying
-  ; reads need a periodic recompute to track. Gated on wealth+decorum being derived; self-primed
-  ; by cold_start_window.
   (cooldown 1 m try-once)
+  (cease-after-fire)
   (rng-stream behaviour)
 
   (belief {@self compassion ?compassion}
@@ -29,6 +27,7 @@
               {@self rootedness ?rootedness}
               {@self wealth ?wealth}
               {@self decorum ?decorum}
+              {@self social-trajectory ?}
 
     (effects
       (mint-argmax {@self life-aim} 0.01 [k belonging-aim]
@@ -47,7 +46,7 @@
              (- 1.0 (clamp (+ 0.05
                               (* (+ (count (every {@self (theme-labels violent-to) ? /ever}) /float)
                                     (count (every {@self steal ? /ever}) /float)) 0.25)) 0.0 1.0))
-             (+ 0.4 (* (prob {@self WORSHIP [k church-building] /ever}) 0.6)))
+             (flip (substantial (any {@self WORSHIP /ever})) 1.0 0.4))
         [k respectability-aim]
           (* ?politeness
              ?devoutness
