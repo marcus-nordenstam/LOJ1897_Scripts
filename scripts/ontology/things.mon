@@ -19,11 +19,12 @@
         ; ANCHORS. A man is matched by his FACE, else by his NAME: two men seen are one or two by
         ; their faces, and the man read of on an application and the man at the counter are one
         ; the moment both are named the same - a face cannot be said, so the reported man never
-        ; holds one. A man is told from others within 30 m; from there to 60 m he is seen only
-        ; while salient, and then faceless; beyond 60 m he is not seen.
+        ; holds one. A man in view within 30 m is known; one noticeable about a crime is seen out
+        ; to 60 m by the light and the looker's eyes, faceless past what they read a face at, and
+        ; known within 10 m in any light.
         ; A [q human blonde] is a man whose head hair is blonde: hair colour and style are his
         ; head-hair's, never his beard's.
-        (human (.anchors (.prefer face name)) (.recognized-within 30) (.salient-within 60)
+        (human (.anchors (.prefer face name)) (.recognized-within 30) (.noticeable-within 60) (.face-plain-within 10)
                (.feature head-hair hair-color hair-style)
           (.decorations
             (.states physical-mobility alertness satiety ease stimulation company obligation frequent facing
@@ -52,7 +53,7 @@
                     sister slight-act social-trajectory son spouse suffer-loss-act threaten-act wife wrong-act age-band age-span prototype
                     stepparent stepmother stepfather stepchild step-sibling)
             (.spatials grip bounds)
-            (.attrs physical-motors game-role birth-date death-date death-cause salient-until age age-band age-span
+            (.attrs physical-motors game-role birth-date death-date death-cause age age-band age-span
                    chronotype
                    face gender appearance height girth hair facial-hair eyes nose gait lameness
                    handwriting hand-slant hand-weight
