@@ -574,6 +574,10 @@
         (.spatials bounds))
       (.population (.cap 256) (.flags children-block-spots))
       (path
+        (sidewalk
+          (.decorations
+            (.attrs -birth-date -era-min -blocks-nav-terrain)
+            (.population (.cap 128) (.flags -children-block-spots non-occluder))))
         (road
           (.decorations
             (.spatials -bounds spline)
