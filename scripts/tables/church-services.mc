@@ -3,8 +3,8 @@
 ; (rules/thinks/worship-think.mc learn-service-hours): one {<church> service-hours <weekly interval>} per row.
 ;
 ;   service       - the service's name.
-;   service-hours - a weekly interval, from its first clock until its second, as long as a
-;                   WORSHIP takes; inside the priest's working hours (occupation_shifts.mc).
+;   service-hours - a weekly interval, from its first clock until its second, which a WORSHIP
+;                   lasts to its end; inside the priest's working hours (occupation_shifts.mc).
 ; ----------------------------------------------------------------------------
 
 (define-table church_services
