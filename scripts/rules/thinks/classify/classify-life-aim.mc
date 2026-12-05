@@ -44,8 +44,8 @@
         [k piety-aim]
           (* ?devoutness
              (- 1.0 (clamp (+ 0.05
-                              (* (+ (count (every {@self (theme-labels violent-to) ? /ever}) /float)
-                                    (count (every {@self steal ? /ever}) /float)) 0.25)) 0.0 1.0))
+                              (* (+ (count (every {@self (theme-labels violent-to) ? /ever} [/limit k-piety-crimes-weighed]) /float)
+                                    (count (every {@self steal ? /ever} [/limit k-piety-crimes-weighed]) /float)) 0.25)) 0.0 1.0))
              (flip (substantial (any {@self WORSHIP /ever})) 1.0 0.4))
         [k respectability-aim]
           (* ?politeness

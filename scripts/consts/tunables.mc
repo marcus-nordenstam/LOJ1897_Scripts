@@ -23,6 +23,10 @@
 ; A destination with no place to walk to - a kind, a thing known nowhere - is a day's errand.
 (define-const k-default-errand-min 480.0)
 
+; The crimes of one kind classify-life-aim weighs against piety: past 0.05 + 4 x 0.25 its discount is
+; whole, so a fifth changes nothing.
+(define-const k-piety-crimes-weighed 4)
+
 (define-const k-run-delib-turn-rate 12.0)
 ; OPEN / CLOSE: how long a door swings or a drawer slides, from shut to fully open.
 (define-const k-open-seconds 1.0)
