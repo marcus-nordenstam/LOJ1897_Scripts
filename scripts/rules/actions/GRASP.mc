@@ -29,9 +29,7 @@
   (effects
     ; The proposer's job, asserted here: a grasp from beyond reach (unpresented: from outside
     ; the thing's space), or with a full hand, is the authoring error and not this act's problem.
-    (check (flip (presented-lod)
-                  (spatial @self can-reach ?item /env)
-                  (overlaps (spatial ?item bounds /env) (spatial (spatial @self space /env) bounds /env))))
+    (check (flip (presented-lod) (spatial @self can-reach ?item /env) (overlaps ?item (spatial @self space))))
     (check (empty (spatial ?hand grip /env)))
     (grip-into-hand ?item ?hand)
     ; A thing in a hand is a thing you can see - which matters when it was STOWED and
