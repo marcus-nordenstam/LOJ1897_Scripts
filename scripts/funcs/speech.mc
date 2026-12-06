@@ -119,18 +119,28 @@
 ; question of the inquire @self has made of him and still waits on (awaited-inquire, funcs/talk.mc) asks,
 ; what it asks left open (clausify); a question that asks no clause - which man one is, who he is -
 ; answers the man it asks after. @nothing when @self waits on no answer of his, or when the line replies
-; to no line of @self's: an answer he overhears to another man's question is no answer to his.
+; to no line that inquire said (its SAY, /caused_by it): an answer he overhears to another man's
+; question is no answer to his, nor is the answer to another question of his own.
 (define-func asked-clause (?speaker ?msg)
   (bind @nothing ?answered)
   (bind (awaited-inquire ?speaker) ?inquire)
   (bind (replied-to ?msg) ?replied)
-  (if (and (is-belief ?inquire) (is-belief ?replied) (eq ?replied.subject @self))
+  (if (and (is-belief ?inquire) (is-belief ?replied) (inquire-line ?replied ?speaker ?inquire))
       (then
         (bind (nth k-msg-first-content-field ?inquire.auxiliary) ?question)
         (bind (clausify ?question) ?answered)
         (if (not (is-clause ?answered))
             (then (bind (asked-in ?question) ?answered)))))
   ?answered)
+
+
+; (inquire-line ?line ?partner ?inquire) - ?line is a line the inquire ?inquire said, its question put to
+; ?partner (its SAY, caused by it), the one a reply to it answers.
+(define-func inquire-line (?line ?partner ?inquire)
+  (bind @false ?il-own)
+  (for-each ?SAY (every {@self SAY (qs ?..) ?partner /ever /caused_by ?inquire})
+    (if (eq ?SAY ?line) (then (bind @true ?il-own) (break))))
+  ?il-own)
 
 ; (adopt-not-knowing ?speaker ?SAY) - ?speaker answered "I don't know" (?SAY) to a question @self
 ; inquired of him: the hearer takes him not to know what it asked - of which man one is, anything of

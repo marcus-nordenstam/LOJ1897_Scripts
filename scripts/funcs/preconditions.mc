@@ -88,8 +88,7 @@
 ; (tasks/say-goodbye-task.mc): his excuse that he goes to hail ?partner, a busy line (funcs/talk.mc).
 (precondition out-of-talk (?partner)
   (condition (poll (unsubstantial (what-talk @self))))
-  (achieve (maintain-proposal {@self say-goodbye (what-talk @self) (formulaic leave-taking excuse {@self hail ?partner})}
-                                [/activity (what-talk @self)])))
+  (achieve (maintain-proposal {@self say-goodbye (what-talk @self) (formulaic leave-taking excuse {@self hail ?partner})})))
 
 ; (focus-room ?talk) - the room whom @self talks to in ?talk stands in, or @nothing.
 (define-func focus-room (?talk)

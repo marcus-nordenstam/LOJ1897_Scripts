@@ -57,27 +57,20 @@
         (case (objects-in [?target ?aux] ?activity) @true)
         (else @false)))
 
-; (held-activity ?index) - the ?index-th activity @self takes part in by a role he holds now, @nothing
-; past the last: a role taken in it (a shift's worker or customer, a meal's diner), or a guest's or a
-; host's in an occasion on now whose place he is at (his obligation to attend it). With the activities
-; his own running acts are in, it is what task selection's test 0 ranges over.
-(define-func /held-activity held-activity (?index)
-  (bind @nothing ?ha-held)
-  (bind 0 ?ha-at)
-  (for-each ?ha-part (every {@self take-part ? ?})
-    (if (eq ?ha-at ?index) (then (bind ?ha-part.target ?ha-held) (break)))
-    (bind (+ ?ha-at 1) ?ha-at))
-  (if (unsubstantial ?ha-held)
-      (then
-        (for-each ?ha-bound (every {@self obligation {@self attend ?} ?})
-          (bind ?ha-bound.target ?ha-attend)
-          (bind ?ha-attend.target ?ha-occ)
-          (bind (any {?ha-occ held-on ?}) ?ha-on)
-          (if (and (is-belief ?ha-on) (due ?ha-on.target 0 0) (takes-part @self ?ha-occ))
-              (then
-                (if (eq ?ha-at ?index) (then (bind ?ha-occ ?ha-held) (break)))
-                (bind (+ ?ha-at 1) ?ha-at))))))
-  ?ha-held)
+; (taking-part) - the activities @self takes part in now, as a list: those he holds a role in
+; ({@self take-part <activity> <role>}: a shift's worker or customer, a meal's diner), the talks he
+; is a participant of, and an occasion on now that he is obliged to attend (its guest or host) and is
+; present at (takes-part). With the activities his running acts are in, it is what task selection's
+; test 0 ranges over.
+(define-func /taking-part taking-part ()
+  (bind (concat (every <{@self take-part @o ?}>) (every <{@o participant @self}>)) ?tp-taken)
+  (for-each ?tp-bound (every {@self obligation {@self attend ?} ?})
+    (bind ?tp-bound.target ?tp-attend)
+    (bind ?tp-attend.target ?tp-occ)
+    (bind (any {?tp-occ held-on ?}) ?tp-on)
+    (if (and (is-belief ?tp-on) (due ?tp-on.target 0 0) (takes-part @self ?tp-occ))
+        (then (bind (concat ?tp-taken [?tp-occ]) ?tp-taken))))
+  ?tp-taken)
 
 ; (held-role ?role) - the activity @self holds the role ?role in, as he holds it, or @nothing: the
 ; shift whose worker or customer he is.
