@@ -92,9 +92,9 @@
 (define-func talk-wed (?a ?b)
   (enter-mind ?a)
   (observe ?b): ?cw-b
-  (begin-belief {@self spouse ?cw-b})
+  (seat-bond spouse ?cw-b)
   (exit-mind)
   (enter-mind ?b)
   (observe ?a): ?cw-a
-  (begin-belief {@self spouse ?cw-a})
+  (seat-bond spouse ?cw-a)
   (exit-mind))

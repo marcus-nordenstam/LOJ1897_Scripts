@@ -38,6 +38,19 @@
   (record sibling [k care] 0.2)
   (record spouse  [k care] 0.2))
 
+; The bonds msim's stance census sorts each man's ties by, closest first: a tie counts under the
+; first bond he holds the other in, or a bond refining it.
+(define-table stance_census_bonds (fields bond)
+  (record spouse)
+  (record fiancee)
+  (record lover)
+  (record parent)
+  (record child)
+  (record sibling)
+  (record close-to)
+  (record friend)
+  (record acquaintance))
+
 ; A committed {@self <label> [<target>]} belief matching a row adds `weight`
 ; to the identity-anchor accumulator; tar filters the target kind, `_` = any.
 (define-table identity_driver (fields label weight tar)

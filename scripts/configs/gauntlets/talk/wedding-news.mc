@@ -36,7 +36,7 @@
   (refresh-age ?child)
   (enter-mind ?child)
   (observe ?father): ?wnmc-father
-  (begin-belief {@self father ?wnmc-father})
+  (seat-bond father ?wnmc-father)
   (begin-belief {?wnmc-father name (attr ?father name)})
   (exit-mind)
   (enter-mind ?father)

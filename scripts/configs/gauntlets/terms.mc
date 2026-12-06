@@ -111,7 +111,7 @@
   (bind (between (time seconds) (deadline-end ?deadline)) ?window)
   (enter-mind ?father)
   (observe ?son): ?tf-son
-  (begin-belief {@self child ?tf-son})
+  (seat-bond child ?tf-son)
   (begin-belief {@self terms ?tf-son (consequence (every {?tf-son wed ? /during ?window}) {@self disinherit ?tf-son} ?deadline)})
   (exit-mind)
   (enter-mind ?son)
@@ -141,9 +141,9 @@
   (if (substantial ?younger)
       (then (observe ?younger): ?tc-younger
             (begin-belief {?tc-younger name (attr ?younger name)})
-            (begin-belief {@self child ?tc-younger})))
+            (seat-bond child ?tc-younger)))
   (begin-belief {?tc-bride name (attr ?bride name)})
-  (begin-belief {@self child ?tc-elder})
+  (seat-bond child ?tc-elder)
   (debug-implant-act {@self write-will ?tc-elder} (- ?now (seconds k-terms-gauntlet-word-days d)) /succ)
   (bind (between (- ?now (seconds k-terms-gauntlet-word-days d)) (+ ?now (seconds k-terms-gauntlet-word-days d))) ?window)
   (begin-belief {@self terms ?tc-elder (consequence (every {?tc-elder wed ? /during ?window}) {@self disinherit ?tc-elder} @ongoing)})

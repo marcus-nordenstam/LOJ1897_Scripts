@@ -136,7 +136,7 @@
   (relocate ?ce-other (find-spot ?ce-other [/on_floor_of (spatial ?who space /env)] [/near ?who]))
   (enter-mind ?who)
   (observe ?ce-other): ?ce-fiance
-  (begin-belief {@self fiancee ?ce-fiance}): ?ce-engaged
+  (seat-bond fiancee ?ce-fiance): ?ce-engaged
   (begin-belief {@self news ?ce-engaged})
   (exit-mind)
   (relocate ?ce-other (find-spot ?ce-other [/on_floor_of ?ce-other-room] [/near ?ce-other-room])))

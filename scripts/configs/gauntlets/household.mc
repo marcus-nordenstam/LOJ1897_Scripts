@@ -16,7 +16,7 @@
 (define-func household-betroth-half (?who ?other)
   (enter-mind ?who)
   (observe ?other): ?hb-other
-  (begin-belief {@self fiancee ?hb-other})
+  (seat-bond fiancee ?hb-other)
   (begin-belief {@self obligation {@self wed ?hb-other} ?hb-other})
   (exit-mind))
 

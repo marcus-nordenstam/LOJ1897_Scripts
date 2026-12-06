@@ -38,13 +38,17 @@
   (feel-stance ?other [k trust] k-seated-close-trust-felt))
 
 ; (seat-bond ?bond ?person) - @self comes to hold ?person in the bond ?bond, as the dialogue harness
-; seats the player in a tie group: a friend or a close friend by the feelings it is held for, any other
-; bond as itself.
+; seats the player in a tie group and a gauntlet seats its cast: a friend or a close friend by the
+; feelings it is held for; any other bond as itself, with what the history behind it left in him
+; (seed-bond-history, funcs/life-seeds.mc). The bond's belief, or nothing for a friend.
 (define-func seat-bond (?bond ?person)
   (cond
     (case (eq ?bond friend) (debug-befriend ?person))
     (case (eq ?bond close-to) (debug-befriend-closely ?person))
-    (else (begin-belief {@self ?bond ?person}))))
+    (else
+      (begin-belief {@self ?bond ?person}): ?sb-seated
+      (seed-bond-history ?person ?sb-seated)
+      ?sb-seated)))
 
 ; A TALK IS A SHARED EPISODE: as @self leaves it (clear-participant, funcs/talk.mc), each man he
 ; exchanged lines with in it - each said one to the other, or to the talk - warms him, the more the
