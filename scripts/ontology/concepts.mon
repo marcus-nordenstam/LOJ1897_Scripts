@@ -23,7 +23,6 @@
         answer-owed-in-talk   ; a line class owed an answer only from one in his talk
         urgent                ; a value whose news those close to whom it befell must hear now
         private-space         ; a room only those whose premises it is go into: a back office, a study
-        customer-space        ; premises whose shift has customers: a pub, a shop
         ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label
         ; does"), a label's or its value's kind's; a label with none is a public fact. boast earns the
         ; teller the listener's good opinion, share brings them closer, risky could get back or be used
@@ -392,9 +391,11 @@
     ; Activities - a shared thing several men take part in: a game, an occasion, a talk. Each is held
     ; at its VENUE ({<activity> venue <place>}): an occasion's is prescribed, a talk's is wherever it
     ; began, the smallest space holding its participants. Each kind declares its own acts, (.primary
-    ; ..), per role where it has roles ({@self take-part <activity> <role>}), and what may be done as
-    ; a part of it, (.allows ..): acts, and child activities with everything they allow and their
-    ; primary acts (funcs/activities.mc). A kind that declares neither takes its nearest ancestor's.
+    ; ..), per role where it has roles ({@self take-part <activity> <role>}), (.role <role> <act> ..),
+    ; and per venue kind where a role exists only at some, (<venue kind> <act> ..) in the role; and
+    ; what may be done as a part of it, (.allows ..): acts, and child activities with everything they
+    ; allow and their primary acts (funcs/activities.mc). A kind that declares neither takes its
+    ; nearest ancestor's.
     (activity
       ; Games - the thing one plays (a hand of cards, a frame of billiards). A
       ; game is a group activity OBJECT: each occasion is a per-mind game object
@@ -452,8 +453,8 @@
       ; man working his hours there as its worker, anyone else, where the venue's kind has customers,
       ; as its customer, each by what he himself knows (funcs/activities.mc).
       (shift (.anchors org held-on)
-        (.primary (.worker work) (.customer go-drink buy))
-        (.allows talk (.customer meal))
+        (.primary (.role worker work) (.role customer (pub-building go-drink) (shop buy)))
+        (.allows talk (.role customer meal))
         (.decorations (.states org venue held-on)))
 
       ; Talks - a talk between people. ONE bodiless abs object, created when the talk
@@ -472,7 +473,7 @@
       ; abs object the giver invents as he makes his offer. It is known by its offer record on its
       ; public board, the giver and the man offered (funcs/exchange.mc), and it is done in words in
       ; the talk, so it is part of it.
-      (exchange (.primary (.giver give) (.receiver receive))))
+      (exchange (.primary (.role giver give) (.role receiver receive))))
 
     ; Families - a couple and their children, a mental object in each mind that knows of it,
     ; known by who is in it ({<family> member <person>}). A man holds the family he was born into,

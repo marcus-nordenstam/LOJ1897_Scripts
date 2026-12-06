@@ -607,10 +607,10 @@
             ; bank_lobby / bank_vault.
             (bank-building (.flags public-space))
             (newspaper-building (.flags public-space))
-            (shop (.flags public-space customer-space))
+            (shop (.flags public-space))
             (barbershop-building (.flags public-space))
             (restaurant-building (.flags public-space) (.markup 3))
-            (pub-building (.flags public-space customer-space) (.markup 2))
+            (pub-building (.flags public-space) (.markup 2))
             (factory-building
               (.. warehouse))
             (.. hotel-building school)

@@ -44,18 +44,19 @@
 
 ; (role-activity ?label ?target ?aux) - the activity the act ?label on ?target and ?aux is the own act
 ; of: an object of it that is an activity whose kind names it primary (attend ?occ, attend-talk ?talk),
-; else one @self holds a role in whose kind names it primary for that role, every object of it in the
-; activity; @nothing when none is.
+; else one @self holds a role in whose kind names it primary for that role at its venue's kind (a
+; customer's go-drink in a pub, his buy in a shop), every object of it in the activity; @nothing when
+; none is.
 (define-func /role-activity role-activity (?label ?target ?aux)
   (bind @nothing ?ra-own)
   (for-each ?ra-object [?target ?aux]
     (if (and (is-object ?ra-object) (is-a ?ra-object [k activity])
-             (activity-primary ?ra-object ?label (role-in ?ra-object)))
+             (activity-primary ?ra-object ?label (role-in ?ra-object) (venue-of ?ra-object)))
         (then (bind ?ra-object ?ra-own) (break))))
   (if (unsubstantial ?ra-own)
       (then
         (for-each ?ra-part (every {@self take-part ? ?})
-          (if (and (activity-primary ?ra-part.target ?label ?ra-part.auxiliary)
+          (if (and (activity-primary ?ra-part.target ?label ?ra-part.auxiliary (venue-of ?ra-part.target))
                    (objects-in [?target ?aux] ?ra-part.target))
               (then (bind ?ra-part.target ?ra-own) (break))))))
   ?ra-own)
@@ -116,7 +117,7 @@
 (define-func deeper-fitting (?activity ?offer ?objects ?besides ?than)
   (bind ?than ?df-deepest)
   (if (and (not (one-with ?activity ?besides)) (takes-part @self ?activity)
-           (activity-allows ?activity ?offer (role-in ?activity))
+           (activity-allows ?activity ?offer (role-in ?activity) (venue-of ?activity))
            (objects-in ?objects ?activity))
       (then (bind (deeper-activity ?activity ?than) ?df-deepest)))
   ?df-deepest)

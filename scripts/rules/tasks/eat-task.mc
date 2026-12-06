@@ -10,7 +10,7 @@
 ;   pack lunch  - at breakfast a man with a job serves a second portion and stows it, his
 ;                 lunch at work;
 ;   eat         - the portion in his hand, or at lunch away from home the one he carried, is
-;                 eaten (EAT), portion after portion while he is hungry;
+;                 eaten bite by bite (EAT), portion after portion while he is hungry;
 ;   table_hours - now and then re-air the house's mealtimes to everyone at the home table.
 ; ----------------------------------------------------------------------------
 
@@ -29,14 +29,14 @@
                  (eat-affordable ?meal ?place)
                  (meal-to-be-had ?meal ?place)))
       (effects (maintain-proposal {@self enter-room ?place})))
-    ; His meal: the portion to hand, eaten.
+    ; His meal: the portion to hand, eaten bite after bite until it is gone (EAT is one bite).
     (try
       (when (and (at-meal-place ?place)
                  (substantial (meal-portion ?meal ?place))
                  (not (packs-lunch ?meal))))
       (bind (meal-portion ?meal ?place) ?food)
       (declare-utility (meal-utility ?meal))
-      (effects (maintain-proposal {@self EAT ?food 0})))
+      (effects (maintain-proposal {@self EAT ?food 0} /repeat)))
     ; At breakfast the portion to hand is his lunch to take, stowed.
     (try
       (when (and (at-meal-place ?place)
