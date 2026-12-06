@@ -16,15 +16,11 @@
 
 (define-const k-wedding-news-estranged-years 27)
 
-; The care the father and the younger son hold for her, love, and the elder son's, wish-ill.
-(define-const k-wedding-news-loving-care 10.0)
-
-(define-const k-wedding-news-estranged-care -10.0)
-
-; ?man's care for ?other is ?care.
-(define-func wedding-news-care (?man ?other ?care)
+; ?man's care for ?other is the band ?verb names, as their history left it: love for the father and the
+; younger son, wish-ill for the elder.
+(define-func wedding-news-care (?man ?other ?verb)
   (enter-mind ?man)
-  (feel-stance (observe ?other) [k care] ?care)
+  (seed-stance (observe ?other) ?verb)
   (exit-mind))
 
 ; A child of ?father's, of ?gender, born ?years ago, living at ?home: he holds him his son or daughter
@@ -41,7 +37,7 @@
   (exit-mind)
   (enter-mind ?father)
   (observe ?child): ?wnmc-child
-  (begin-belief {@self (flip (eq ?gender [k female]) daughter son) ?wnmc-child})
+  (seat-bond (flip (eq ?gender [k female]) daughter son) ?wnmc-child)
   (begin-belief {?wnmc-child name (attr ?child name)})
   (exit-mind)
   ?child)
@@ -50,7 +46,7 @@
 (define-func wedding-news-siblings (?child ?other)
   (enter-mind ?child)
   (observe ?other): ?wns-other
-  (begin-belief {@self (flip (eq (attr ?other gender) [k female]) sister brother) ?wns-other})
+  (seat-bond (flip (eq (attr ?other gender) [k female]) sister brother) ?wns-other)
   (begin-belief {?wns-other name (attr ?other name)})
   (exit-mind))
 
@@ -103,9 +99,9 @@
   (relocate ?estranged (find-spot ?estranged [/on_floor_of ?parlour]))
   (relocate ?finder (find-spot ?finder [/on_floor_of (spatial ?daughter space /env)] [/near ?daughter]))
   (initialize-minds)
-  (wedding-news-care ?father ?daughter k-wedding-news-loving-care)
-  (wedding-news-care ?finder ?daughter k-wedding-news-loving-care)
-  (wedding-news-care ?estranged ?daughter k-wedding-news-estranged-care)
+  (wedding-news-care ?father ?daughter love)
+  (wedding-news-care ?finder ?daughter love)
+  (wedding-news-care ?estranged ?daughter wish-ill)
   (wedding-invite ?father ?host ?house)
   (wedding-invite ?estranged ?host ?house)
   (wedding-news-knows-where ?finder ?father ?house)
