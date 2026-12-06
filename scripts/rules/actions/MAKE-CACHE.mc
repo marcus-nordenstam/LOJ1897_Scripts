@@ -3,7 +3,8 @@
 ; deliberation that proposes it lives in make_secret_cache_think.mc; env writes
 ; (a think must not mutate the world) live here. The act walks the host-quality
 ; ladder and claims/creates the FIRST available host's cache - the belief-guard
-; makes exactly one, in strict priority order:
+; makes exactly one, in strict priority order, on a host that hides none yet (one hidden compartment a
+; host, which the engine holds to at the create):
 ;   1. secret-chamber    - a concealed chamber the manor was built with; CLAIMED,
 ;                          never created.
 ;   2. painting-cache    - a cavity behind a hung painting.
@@ -36,7 +37,7 @@
     ; Tier 2 - a cavity behind a painting.
     (for-each ?room ?rooms
       (for-each ?painting (spatial ?room contents [k painting] /env)
-        (if (= ?made 0)
+        (if (and (= ?made 0) (bare-host ?painting))
             (then
               (create-entity [k painting-cache] @nothing ?painting): ?cache
               (observe /hidden ?painting)
@@ -46,7 +47,7 @@
     ; Tier 3 - a false lining in a jewelry box.
     (for-each ?room ?rooms
       (for-each ?box (spatial ?room contents [k jewelry-box] /env)
-        (if (= ?made 0)
+        (if (and (= ?made 0) (bare-host ?box))
             (then
               (create-entity [k jewelry-box-lining] @nothing ?box): ?cache
               (observe /hidden ?box)
@@ -56,7 +57,7 @@
     ; Tier 4 - a hollowed-out book.
     (for-each ?room ?rooms
       (for-each ?book (spatial ?room contents [k book] /env)
-        (if (= ?made 0)
+        (if (and (= ?made 0) (bare-host ?book))
             (then
               (create-entity [k book-cache] @nothing ?book): ?cache
               (observe /hidden ?book)
@@ -66,7 +67,7 @@
     ; Tier 5 - the always-available loose floorboard in the bedroom. The bedroom
     ; walk plus the hiding-spot guard carves exactly one, same as the tiers above.
     (for-each ?bedroom (spatial ?building rooms [k bedroom] /env)
-        (if (= ?made 0)
+        (if (and (= ?made 0) (bare-host ?bedroom))
             (then
               (create-entity [k floorboard-cache] @nothing ?bedroom): ?cache
               (observe /hidden ?bedroom)
