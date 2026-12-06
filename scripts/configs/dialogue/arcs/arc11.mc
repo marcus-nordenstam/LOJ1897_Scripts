@@ -92,9 +92,16 @@
   (arc11-quarrel (cast quarryman)))
 
 ; (arc11-player-setup) - the arc's morning with the player, a constable as he has already told Silas,
-; come on him where a man is found of an afternoon (stand-in-public).
+; come on him in the pub. The town is out of doors of a Sunday afternoon: Pierre drinks there too, the
+; constable stands in the street before a shop and Matthew before the pub, Jeanne and Ada before their
+; own doors.
 (define-func arc11-player-setup ()
   (arc11-setup)
   (stand-in-public (cast quarryman))
+  (stand-in-public (cast brother))
+  (stand-in-street (cast constable) [k shop])
+  (stand-in-street (cast scapegoat) [k pub-building])
+  (stand-before-home (cast quarryman-wife))
+  (stand-before-home (cast witness))
   (make-player (cast quarryman) [k male]): ?a11p-player
   (introduced-as (cast quarryman) ?a11p-player [k constable]))

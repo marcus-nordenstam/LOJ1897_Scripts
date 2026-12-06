@@ -74,14 +74,26 @@
   (movement-street-door ?place ?street): ?door
   (relocate ?man (find-spot ?man [/on_floor_of (spatial ?door beyond ?street /env)] [/near ?door])))
 
-; (stand-in-public ?man) - ?man stands where a man is found of an afternoon: inside the street door of the
-; world's first pub, else in the street before his own home's door.
+; (stand-before-home ?man) - ?man stands in the street before his own home's door.
+(define-func stand-before-home (?man)
+  (spatial (spatial ?man unit /env) building /env): ?sbh-home
+  (movement-stand-before-door ?man ?sbh-home (spatial ?sbh-home space /env)))
+
+; (stand-in-public ?man) - ?man stands inside the street door of the world's first pub, else before his
+; own home.
 (define-func stand-in-public (?man)
   (head (env-entities [k pub-building])): ?sip-pub
   (if (substantial ?sip-pub)
       (then (movement-stand-inside-door ?man ?sip-pub (spatial ?sip-pub space /env)))
-      (else (spatial (spatial ?man unit /env) building /env): ?sip-home
-            (movement-stand-before-door ?man ?sip-home (spatial ?sip-home space /env)))))
+      (else (stand-before-home ?man))))
+
+; (stand-in-street ?man ?kind) - ?man stands in the street before the door of the world's first building
+; of ?kind, else before his own home.
+(define-func stand-in-street (?man ?kind)
+  (head (env-entities ?kind)): ?sis-place
+  (if (substantial ?sis-place)
+      (then (movement-stand-before-door ?man ?sis-place (spatial ?sis-place space /env)))
+      (else (stand-before-home ?man))))
 
 ; What @self believes ?who holds in his right hand.
 (define-func movement-right-hand-holds (?who)
