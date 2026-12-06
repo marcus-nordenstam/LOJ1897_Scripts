@@ -1,7 +1,7 @@
 ; shift - roles in an activity (funcs/activities.mc): two barmen working the same hours at the town's
 ; pub share ONE shift, and a thirsty customer drinks in its bar-room. Everyone in its venue, the pub,
 ; takes part in the shift, the barmen as its workers (work their own act) and the customer as its
-; customer (go-drink his own act), and the shift offers conversation, so talking there is part of it:
+; customer (go-drink his own act), and the shift allows talk, so talking there is part of it:
 ;   barmen   - co-workers, friends from working together, talk with each other between whatever else
 ;              he does: a talk started within their shift. Under the real clock, a morning with nothing
 ;              else to take them off, neither one's work is ever interrupted; a week of the jump clock

@@ -19,6 +19,15 @@
   (share-object (o /invent [k exchange])): ?exchange
   ?exchange)
 
+; (make-exchange ?give ?within) - the exchange @self's give ?give makes as it starts: a new one, filed on
+; the give's board, where his offer is made in it (make-offer).
+(define-func make-exchange (?give ?within)
+  (bind (bb-any ?give bbk-exchange) ?me-exchange)
+  (if (unsubstantial ?me-exchange)
+      (then (bind (new-exchange) ?me-exchange)
+            (bb-write ?give bbk-exchange ?me-exchange)))
+  ?me-exchange)
+
 ; (offer-of ?giver ?recipient) - the exchange whose board holds ?giver's offer to ?recipient, or
 ; @nothing: an offer to @self by its record, any other only in an exchange he knows.
 (define-func offer-of (?giver ?recipient)
@@ -76,9 +85,8 @@
 ; (make-offer ?give ?thing ?recipient ?line) - @self offers ?recipient ?thing, what his give ?give hands
 ; over, by the line ?line said to him.
 (define-func make-offer (?give ?thing ?recipient ?line)
-  (bind (new-exchange) ?exchange)
-  (bb-public-write-rec ?exchange bbk-offer ?recipient (/giver @self /thing ?thing /state offered /line ?line))
-  (bb-write ?give bbk-exchange ?exchange))
+  (bind (make-exchange ?give @nothing) ?exchange)
+  (bb-public-write-rec ?exchange bbk-offer ?recipient (/giver @self /thing ?thing /state offered /line ?line)))
 
 ; (clear-offer ?give ?recipient) - @self's give ?give to ?recipient is over: its offer record goes.
 (define-func clear-offer (?give ?recipient)

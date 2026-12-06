@@ -1,5 +1,6 @@
 ; ----------------------------------------------------------------------------
-; take-talk-spot ?talk - ATTENDING: @self's body with the talk ?talk while he has a reason to stay
+; attend-talk ?talk - ATTENDING: the talk's primary act (ontology/concepts.mon), @self's body with the
+; talk ?talk while he has a reason to stay
 ; (drivers/stay-in-talk-driver.mc), proposed at the keenest of them. Its running requirement keeps him
 ; in the room of whom he talks to (in-focus-room, funcs/preconditions.mc): that man walking out of it,
 ; @self follows. When an act outbids it, attending's closing says his goodbye to the talk as he goes -
@@ -9,8 +10,7 @@
 ; in the talk while he sees the others (thinks/talk-over-think.mc).
 ; ----------------------------------------------------------------------------
 
-(task {@self take-talk-spot ?talk}:?take-talk-spot
-  (activity ?talk)
+(task {@self attend-talk ?talk}:?attend-talk
   (belief-timeout 2 h)
   (construed-act social-act)
   (tar @excl [k talk] @object)
@@ -21,14 +21,15 @@
     (give-up 1 min)
     (sequence
       (stage
-        (bind (outbids ?take-talk-spot) ?away)
+        (bind (outbids ?attend-talk) ?away)
         (effects
           (if (and (in-talk @self ?talk) (substantial ?away) (not (matches ?away {@self say-goodbye ?talk ?})))
               (then
                 (bind (under-way ?away) ?reason)
-                (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking excuse ?reason)})))))
+                (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking excuse ?reason)}
+                                   [/activity ?talk])))))
       (stage
-        (effects (done-closing-transition ?take-talk-spot)))))
+        (effects (done-closing-transition ?attend-talk)))))
   (and
     (try
       (lod presented)

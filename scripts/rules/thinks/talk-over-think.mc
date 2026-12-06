@@ -3,7 +3,7 @@
 ; alone in it, or, once he has held it k-notice-s, sees nobody else in it awake: out of sight is out
 ; of the talk. While a hail stands in it, its hailer is coming into it, and only his leave-taking ends it.
 ; Nothing he does keeps his part: his body stays with the others for its own reasons
-; (tasks/take-talk-spot-task.mc), and the talk outlasts anything that draws it away within sight.
+; (tasks/attend-talk-task.mc), and the talk outlasts anything that draws it away within sight.
 ; ----------------------------------------------------------------------------
 
 (think talk-over

@@ -3,8 +3,8 @@
 ; holding the worker's role in a shift and standing within its venue when the lunch hours come
 ; (meal-of-hour, drivers/feast-driver.mc), holds the lunch held today at the table he would eat at there
 ; (table-at, funcs/table-meals.mc), started within the shift, recorded once. His eating there is its
-; own act (tasks/eat-task.mc), so it never competes with his work, the shift's; the lunch offers eating
-; and conversation among those lunching at it (tables/activity-roles.mc).
+; own act (tasks/eat-task.mc), so it never competes with his work, the shift's; the lunch allows talk
+; among those lunching at it (ontology/concepts.mon).
 ; ----------------------------------------------------------------------------
 
 (think work-lunch
