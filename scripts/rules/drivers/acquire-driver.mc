@@ -24,6 +24,7 @@
         (when (not (has-cause ?intent {@self intent {@self kill ?}})))
         (effects
           (maintain-proposal {@self buy ?kind}
+            [/activity (held-role [k customer])]
             [/feasible (>= (carrying-cash-pile-count @self) (price ?kind))]
             [/cost (money-cost-util (carrying-cash-pile-count @self) (price ?kind))]))))
     (try

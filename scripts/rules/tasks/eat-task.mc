@@ -1,8 +1,9 @@
 ; ----------------------------------------------------------------------------
 ; eat ?meal ?place - the unified meal task (breakfast / lunch / supper, incl. eating out),
 ; proposed by the meal drivers (drivers/meals-driver.mc). The act-belief
-; {@self eat [k <meal>] <place>} IS the episodic meal memory. It is the own act of the meal he eats at
-; (meal-at, funcs/table-meals.mc): his household's at home, else the one at the table he eats at. It
+; {@self eat [k <meal>] <place>} IS the episodic meal memory. It is the own act of the meal he eats at,
+; which the meal driver names when it proposes it ([/activity (meal-at ..)], funcs/table-meals.mc): his
+; household's at home, else the one at the table he eats at. It
 ; holds his legs while it runs: whatever would walk him off takes him from his meal, and competes with it.
 ; Away from the place he walks there, while he can pay for it; at the place:
 ;   serve       - a portion served off the place's larder (a home's kitchen pile, a pub's
@@ -16,7 +17,6 @@
 
 
 (task {@self eat ?meal ?place}:?eat
-  (activity (meal-at ?meal ?place))
   (belief-timeout 1 h)
   (holds legs-motor)
   (construed-act sensual-act social-act)

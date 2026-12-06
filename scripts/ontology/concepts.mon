@@ -442,8 +442,9 @@
         (church-service (.primary attend))
         (market-day (.primary attend))
         ; A household's meal is attended at its table (drivers/household-table-driver.mc); any meal
-        ; is eaten.
-        (meal (.anchors venue held-on) (.price 5) (.primary eat attend) (.allows talk)
+        ; is eaten, and an eat its driver names no meal for makes or joins the one at the table it is
+        ; eaten at (make-meal, funcs/table-meals.mc).
+        (meal (.anchors venue held-on) (.price 5) (.primary eat attend) (.allows talk) (.make make-meal)
           (.decorations (.states occasion))
           (.. breakfast lunch luncheon dinner tea-meal supper)))
 
@@ -451,8 +452,9 @@
       ; hours there, known by the org it is worked for and when ({<shift> org <org>} {<shift> held-on
       ; <hours>}). Its venue is the workplace building, and whoever stands in it takes part in it: a
       ; man working his hours there as its worker, anyone else, where the venue's kind has customers,
-      ; as its customer, each by what he himself knows (funcs/activities.mc).
-      (shift (.anchors org held-on)
+      ; as its customer, each by what he himself knows (funcs/activities.mc). A customer's own act
+      ; there makes or joins the shift held at the venue he stands in (make-shift).
+      (shift (.anchors org held-on) (.make make-shift)
         (.primary (.role worker work) (.role customer (pub-building go-drink) (shop buy)))
         (.allows talk (.role customer meal))
         (.decorations (.states org venue held-on)))
@@ -472,8 +474,8 @@
       ; Exchanges - a thing handed from one man to another in a talk they are both in: ONE bodiless
       ; abs object the giver invents as he makes his offer. It is known by its offer record on its
       ; public board, the giver and the man offered (funcs/exchange.mc), and it is done in words in
-      ; the talk, so it is part of it.
-      (exchange (.primary (.role giver give) (.role receiver receive))))
+      ; the talk, so it is part of it. The giver's give makes it as it starts (make-exchange).
+      (exchange (.make make-exchange) (.primary (.role giver give) (.role receiver receive))))
 
     ; Families - a couple and their children, a mental object in each mind that knows of it,
     ; known by who is in it ({<family> member <person>}). A man holds the family he was born into,

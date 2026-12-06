@@ -26,7 +26,8 @@
           (if (and (in-talk @self ?talk) (substantial ?away) (not (matches ?away {@self say-goodbye ?talk ?})))
               (then
                 (bind (under-way ?away) ?reason)
-                (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking excuse ?reason)})))))
+                (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking excuse ?reason)}
+                                   [/activity ?talk])))))
       (stage
         (effects (done-closing-transition ?attend-talk)))))
   (and

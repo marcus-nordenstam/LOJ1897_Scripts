@@ -11,7 +11,6 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self receive ?giver}:?receive
-  (activity (what-exchange ?giver))
   (belief-timeout 15 min)
   (tar [k human] @object)
   (success-cond (substantial (tolerate (bb-any ?receive bbk-received))))

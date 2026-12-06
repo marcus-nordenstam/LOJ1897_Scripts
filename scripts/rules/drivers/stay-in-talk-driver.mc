@@ -18,7 +18,7 @@
                (other-participant-in ?talk)
                (not (talked-out ?talk ?part))))
     (declare-utility want default)
-    (effects (maintain-proposal {@self attend-talk ?talk}))))
+    (effects (maintain-proposal {@self attend-talk ?talk} [/activity ?talk]))))
 
 (driver stay-obliged-driver
   (role ?talk {?talk participant @self}
@@ -28,7 +28,7 @@
       (when (in-talk @self ?talk))
       (bind (hail-utility ?participant) ?utility)
       (declare-utility (utility-band ?utility) (utility-value ?utility))
-      (effects (maintain-proposal {@self attend-talk ?talk})))))
+      (effects (maintain-proposal {@self attend-talk ?talk} [/activity ?talk])))))
 
 ; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's, or one
 ; from a man he answers to.

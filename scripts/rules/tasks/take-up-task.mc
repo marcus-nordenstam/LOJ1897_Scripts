@@ -43,6 +43,7 @@
       (stage
         (bind (hail-talk ?partner @self) ?talk)
         (effects
+          (note-talk-within ?talk (act-activity ?take-up))
           (if (add-hailed-participant ?partner ?take-up)
               (then (set-hail-state ?partner taken))
               (else

@@ -82,7 +82,7 @@
       (stage
         (effects
           (bb-write ?hail bbk-talk (hail-talk @self ?partner))
-          (note-talk-within (hail-talk @self ?partner) ?partner)))
+          (note-talk-within (hail-talk @self ?partner) (act-activity ?hail))))
       (stage
         (when (or (hail-accepted ?partner) (hailed-by ?partner)))
         (effects

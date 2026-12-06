@@ -3,12 +3,30 @@
 ; household at its kitchen's, guests at a wedding's, diners in a pub's bar-room - take part in one meal,
 ; an occasion of its kind (concepts.mon) each holds his own copy of. A household's meal is held at its
 ; home's table on hours its members know (funcs/meals.mc); any other is known by its kind, its table and
-; the day, as the men eating at it know it (thinks/table-meal-think.mc): its venue is the table he eats
+; the day, as the men eating at it know it (make-meal): its venue is the table he eats
 ; at, the one nearest him in the room, or the room itself where it holds none (table-at). A man takes
 ; part in a meal by eating at it (dines-at), so whom he sees eating there takes part in it too. Eating
 ; is the meal's own act (tasks/eat-task.mc); the meal allows talk among its eaters (its (.allows ..),
 ; ontology/concepts.mon), and a talk two eaters have at it is started within it.
 ; ----------------------------------------------------------------------------
+
+; (make-meal ?eat ?within) - the meal @self's running eat ?eat is the own act of, which its driver named
+; none for: the one held at ?eat's place on hours he knows (his household's), else, from his first bite
+; (EAT), the meal of its kind held today at the table he eats at (table-at) - he makes it, or holds his
+; own copy of the one the others eating there hold, the same meal by its kind, its table and its day.
+; It is started within ?within, the activity his eating was a part of before it stood - the wedding he
+; attends in that house, the shift held in that building - recorded once, as he first holds it.
+; @nothing before his first bite there.
+(define-func make-meal (?eat ?within)
+  (bind (o /known <occasion-at ?eat.target ?eat.auxiliary>) ?mm-meal)
+  (if (and (unsubstantial ?mm-meal) (substantial (any {@self EAT ? ? /ever /caused_by ?eat})))
+      (then
+        (bind (table-at @self) ?mm-table)
+        (o <occasion-at ?eat.target ?mm-table> {@o held-on (meal-day)}): ?mm-made
+        (if (and (is-object ?within) (unsubstantial (any {?mm-made occasion ?})))
+            (then (begin-belief {?mm-made occasion ?within})))
+        (bind ?mm-made ?mm-meal)))
+  ?mm-meal)
 
 ; (meal-at ?meal ?place) - the meal of the kind ?meal @self eats at ?place, as he knows it: the one held
 ; there on hours he knows (his household's), else the one held today at the table he eats at there

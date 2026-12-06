@@ -436,20 +436,18 @@
 
 ; (started-within ?activity) - the activity ?activity was started within, as @self holds it: the
 ; occasion or shift a talk was begun in (note-talk-within), the wedding or shift a meal at a table was
-; begun in (thinks/table-meal-think.mc), or @nothing.
+; begun in (make-meal, funcs/table-meals.mc), or @nothing.
 (define-func started-within (?activity)
   (bind (any {?activity occasion ?}) ?within)
   (flip (is-belief ?within) ?within.target @nothing))
 
-; (note-talk-within ?talk ?other) - ?talk comes into @self's mind by a hail between him and ?other:
-; when the two take part in one activity (activity-with, funcs/activities.mc), it was started within it. A talk he takes
-; part in already, or holds as started within one, is as he holds it.
-(define-func note-talk-within (?talk ?other)
-  (if (and (substantial ?talk) (not (in-talk @self ?talk)) (unsubstantial (any {?talk occasion ?})))
-      (then
-        (bind (activity-with ?other) ?within)
-        (if (substantial ?within)
-            (then (begin-belief {?talk occasion ?within}))))))
+; (note-talk-within ?talk ?within) - ?talk comes into @self's mind by his hail or his taking one up,
+; an act that is a part of ?within, the activity running as he did it: the talk was started within it.
+; A talk he takes part in already, or holds as started within one, is as he holds it.
+(define-func note-talk-within (?talk ?within)
+  (if (and (substantial ?talk) (is-object ?within) (not (in-talk @self ?talk))
+           (unsubstantial (any {?talk occasion ?})))
+      (then (begin-belief {?talk occasion ?within}))))
 
 ; A BUSY LINE tells whom it is said to that its speaker is busy: a hail turned down, or a talk
 ; broken off, for a top-task of his that outbid it - the busy refusal naming it, the curt refusal naming
