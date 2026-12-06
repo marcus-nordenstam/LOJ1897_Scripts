@@ -2,7 +2,7 @@
 ; shift-worker (think) - @self holds the WORKER's role in a shift while his job's working hours there
 ; are on, or about to be (on-shift, funcs/shifts.mc): the shift of his job's org at its workplace in
 ; those hours, one for every man who works them (concepts.mon), held at the workplace's building or
-; unit, its venue. Its own act is his work (tables/activity-roles.mc, funcs/activities.mc).
+; unit, its venue. Its own act is his work (the shift's (.primary ..), funcs/activities.mc).
 ; ----------------------------------------------------------------------------
 
 (think shift-worker

@@ -20,7 +20,7 @@
         (try
           (when (takes-by-reason ?giver))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail [/activity (what-exchange ?giver)])))
         (try
           (when (and (hush-offer ?giver) (honest)))
           (declare-utility unbeatable)
@@ -32,4 +32,4 @@
         (try
           (bind (offer-utility ?giver) ?utility)
           (declare-utility (utility-band ?utility) (utility-value ?utility))
-          (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail)))))))
+          (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail [/activity (what-exchange ?giver)])))))))

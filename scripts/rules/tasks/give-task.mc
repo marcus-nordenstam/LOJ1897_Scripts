@@ -6,15 +6,16 @@
 ; The line said and the two talking, he makes the offer, comes within ?recipient's reach - the man
 ; offered stays where he is - holds the thing out (PRESENT) and waits facing him (AWAIT). It is done once ?recipient has taken it from his hand, and fails when he turns it
 ; down, when the talk is lost after the offer, when the hail made for it fails or ?recipient could not
-; be found, or when ?recipient is dead. A conversation act: before its exchange stands it
-; is a part of the talk the two are in. The ended {@self give ?thing ?recipient} belief IS the give
-; memory.
+; be found, or when ?recipient is dead. The giver's primary act of an exchange, which it makes as it starts (make-exchange,
+; funcs/exchange.mc); a talk allows exchanges. It holds his legs while it runs: whatever would walk him off
+; (his place in the talk) takes him from the handover, and competes with it. The ended
+; {@self give ?thing ?recipient} belief IS the give memory.
 ; ----------------------------------------------------------------------------
 
 (task {@self give ?thing ?recipient}:?give
-  (activity (what-exchange ?recipient))
   (belief-timeout 15 min)
-  (flags conversation other-party)
+  (holds legs-motor)
+  (flags other-party)
   (tar @excl [k physical-object] @object)
   (aux [k human] @object)
   (failure-cond (or (eq (offer-state @self ?recipient) turned-down)

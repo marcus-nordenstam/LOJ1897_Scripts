@@ -4,7 +4,7 @@
 ; funcs/preconditions.mc) takes him to the workplace and holds him within its premises while it runs;
 ; its tries fan the shift into the held duties' tasks.
 ;
-; IT IS HIS SHIFT'S OWN ACT: the worker's role's (tables/activity-roles.mc), a role he holds while his
+; IT IS HIS SHIFT'S OWN ACT: the worker's primary act (the shift's (.primary ..)), a role he holds while his
 ; hours there are on (thinks/shift-worker-think.mc). A co-worker and a customer in the shift's venue
 ; take part in it too, so a talk begun by a hail between them is started within it, and never competes
 ; with his work (funcs/activities.mc).

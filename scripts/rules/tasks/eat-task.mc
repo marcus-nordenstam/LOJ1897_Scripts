@@ -1,23 +1,24 @@
 ; ----------------------------------------------------------------------------
 ; eat ?meal ?place - the unified meal task (breakfast / lunch / supper, incl. eating out),
 ; proposed by the meal drivers (drivers/meals-driver.mc). The act-belief
-; {@self eat [k <meal>] <place>} IS the episodic meal memory. It is the own act of the meal he eats at
-; (meal-at, funcs/table-meals.mc): his household's at home, else the one at the table he eats at.
+; {@self eat [k <meal>] <place>} IS the episodic meal memory. It is the own act of the meal he eats at,
+; which the meal driver names when it proposes it ([/activity (meal-at ..)], funcs/table-meals.mc): his
+; household's at home, else the one at the table he eats at. It
+; holds his legs while it runs: whatever would walk him off takes him from his meal, and competes with it.
 ; Away from the place he walks there, while he can pay for it; at the place:
 ;   serve       - a portion served off the place's larder (a home's kitchen pile, a pub's
 ;                 bar-room pile), bought first into its till where the meal is bought out;
 ;   pack lunch  - at breakfast a man with a job serves a second portion and stows it, his
 ;                 lunch at work;
 ;   eat         - the portion in his hand, or at lunch away from home the one he carried, is
-;                 eaten (EAT), portion after portion while he is hungry;
+;                 eaten bite by bite (EAT), portion after portion while he is hungry;
 ;   table_hours - now and then re-air the house's mealtimes to everyone at the home table.
 ; ----------------------------------------------------------------------------
 
 
 (task {@self eat ?meal ?place}:?eat
-  (activity (meal-at ?meal ?place))
   (belief-timeout 1 h)
-  (flags eating)
+  (holds legs-motor)
   (construed-act sensual-act social-act)
   (tar [k meal])
   (aux [k structure|space] @object)
@@ -28,14 +29,14 @@
                  (eat-affordable ?meal ?place)
                  (meal-to-be-had ?meal ?place)))
       (effects (maintain-proposal {@self enter-room ?place})))
-    ; His meal: the portion to hand, eaten.
+    ; His meal: the portion to hand, eaten bite after bite until it is gone (EAT is one bite).
     (try
       (when (and (at-meal-place ?place)
                  (substantial (meal-portion ?meal ?place))
                  (not (packs-lunch ?meal))))
       (bind (meal-portion ?meal ?place) ?food)
       (declare-utility (meal-utility ?meal))
-      (effects (maintain-proposal {@self EAT ?food 0})))
+      (effects (maintain-proposal {@self EAT ?food 0} /repeat)))
     ; At breakfast the portion to hand is his lunch to take, stowed.
     (try
       (when (and (at-meal-place ?place)

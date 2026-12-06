@@ -6,7 +6,7 @@
 ; says one thing where its audience can hear it. A man is in a talk while he holds
 ; {<talk> participant @self}: a hail taken up or a take-up begins it, and it ends when he is
 ; alone in it, sees nobody else in it, or has taken his leave (thinks/talk-over-think.mc). Nothing
-; he does keeps it: take-talk-spot only keeps his body with the others.
+; he does keeps it: attend-talk only keeps his body with the others.
 ;
 ; A TALK is ONE object, shared (share-object): the opener invents it, and every participant
 ; holds his own copy of it, linked to the one the world keeps. Its public board is what keeps the
@@ -436,25 +436,23 @@
 
 ; (started-within ?activity) - the activity ?activity was started within, as @self holds it: the
 ; occasion or shift a talk was begun in (note-talk-within), the wedding or shift a meal at a table was
-; begun in (thinks/table-meal-think.mc), or @nothing.
+; begun in (make-meal, funcs/table-meals.mc), or @nothing.
 (define-func started-within (?activity)
   (bind (any {?activity occasion ?}) ?within)
   (flip (is-belief ?within) ?within.target @nothing))
 
-; (note-talk-within ?talk ?other) - ?talk comes into @self's mind by a hail between him and ?other:
-; when the two take part in one activity (activity-with, funcs/activities.mc), it was started within it. A talk he takes
-; part in already, or holds as started within one, is as he holds it.
-(define-func note-talk-within (?talk ?other)
-  (if (and (substantial ?talk) (not (in-talk @self ?talk)) (unsubstantial (any {?talk occasion ?})))
-      (then
-        (bind (activity-with ?other) ?within)
-        (if (substantial ?within)
-            (then (begin-belief {?talk occasion ?within}))))))
+; (note-talk-within ?talk ?within) - ?talk comes into @self's mind by his hail or his taking one up,
+; an act that is a part of ?within, the activity running as he did it: the talk was started within it.
+; A talk he takes part in already, or holds as started within one, is as he holds it.
+(define-func note-talk-within (?talk ?within)
+  (if (and (substantial ?talk) (is-object ?within) (not (in-talk @self ?talk))
+           (unsubstantial (any {?talk occasion ?})))
+      (then (begin-belief {?talk occasion ?within}))))
 
 ; A BUSY LINE tells whom it is said to that its speaker is busy: a hail turned down, or a talk
 ; broken off, for a top-task of his that outbid it - the busy refusal naming it, the curt refusal naming
 ; nothing (drivers/answer-hail-driver.mc), and the excuse he goes with, attending's closing
-; (tasks/take-talk-spot-task.mc) or the goodbye before he hails another (out-of-talk,
+; (tasks/attend-talk-task.mc) or the goodbye before he hails another (out-of-talk,
 ; funcs/preconditions.mc). Turned down or left, the two men are left the same. The man it was said to
 ; holds the speaker BUSY ({?speaker busy ?line}, note-busy, funcs/speech.mc) until he sees him idle or
 ; dwelling away from where he said it (holds-busy), and hails him only then. The speaker, when the line
@@ -1698,7 +1696,7 @@
 (define-const k-hail-reach 2.0)
 
 ; How far a man in a talk stands from whom he talks to, box to box: no nearer than the first, no
-; further than the second (tasks/take-talk-spot-task.mc).
+; further than the second (tasks/attend-talk-task.mc).
 (define-const k-talk-spot-near-m 1.0)
 
 ; How far back a man looks for an episode to reckon a time he no longer knows from.
