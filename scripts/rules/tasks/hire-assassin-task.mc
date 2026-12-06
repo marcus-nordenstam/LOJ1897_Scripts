@@ -22,6 +22,7 @@
 (task {@self hire-assassin ?victim}:?hire-assassin
   (belief-timeout 1 h)
   (tar [k human] @object)
+  (parent-kind kill)
   (construed-act harm-act) (theme violent-to) (contradicts life)
   (flags reportable-crime blackmailable)
   (role ?killer {?killer isa [k human], condition [k alive]}

@@ -9,6 +9,7 @@
   (belief-timeout 5 min)
   (track-skill-level [k marksmanship])
   (tar [k human] @object)
+  (parent-kind kill)
   (construed-act harm-act) (theme violent-to) (contradicts life)
   (flags reportable-crime blackmailable)
   (init (check (not (empty (spatial @self hold [k firearm])))))

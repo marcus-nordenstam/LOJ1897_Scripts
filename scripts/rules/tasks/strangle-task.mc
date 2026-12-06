@@ -10,6 +10,7 @@
   (belief-timeout 10 min)
   (track-skill-level [k garrotting])
   (tar [k human] @object)
+  (parent-kind kill)
   (construed-act harm-act) (theme violent-to) (contradicts life)
   (flags reportable-crime blackmailable)
   (and
