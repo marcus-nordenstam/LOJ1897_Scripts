@@ -16,6 +16,10 @@
 (action {@self DWELL ?place ?until}:?DWELL
   (belief-timeout 1 h)
   (motor legs-motor)
+  (presentation
+    (proc-anim procedural_locomotion)
+    (state standing)
+    (preroll 0.0) (in inherit) (out inherit))
   (duration (seconds (minutes-until-hour (modulo ?until k-clock-hours)) min))
   (cap-outcome succ))
 
