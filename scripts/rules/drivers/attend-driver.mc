@@ -49,4 +49,4 @@
 (define-func attend-guest-scaled (?occ)
   (any {?occ host ?host})
   (* k-attend-guest-base
-     (+ 1.0 (* 0.2 (stance-band ?host warmth)))))
+     (+ 1.0 (* 0.2 (stance-band ?host [k warmth])))))

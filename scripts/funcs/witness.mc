@@ -6,7 +6,7 @@
 
 ; ?belief is an act - a task or an action - rather than a state.
 (define-func is-act (?belief)
-  (or (is-a ?belief.label [k task]) (is-a ?belief.label [k action])))
+  (is-a ?belief.label [k act]))
 
 ; ?act is the top of its chain as the man holds it: no act of its actor's is among its causes - the
 ; drink, not the grasp the drink explains.

@@ -159,7 +159,7 @@
                              {?man name ?}
                              -{@self hire-applicant ?man ? /succ}
                              -{@self hire-applicant ?man ? /fail}
-                             (spatial ?man co-located @self)
+                             (spatial ?man co-located @self /env)
           (declare-utility always-pick)
           (effects (maintain-proposal {@self hire-applicant ?man ?job} /tolerate-fail)))))))
 

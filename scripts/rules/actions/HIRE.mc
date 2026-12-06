@@ -13,7 +13,7 @@
   (tar [k human] @object)
   (duration (seconds 15 min))
   (effects
-    (check (spatial ?worker co-located @self))
+    (check (spatial ?worker co-located @self /env))
     (check (substantial (name ?worker)))
     (tolerate (closest [k employee-register]): ?reg)
     (check (substantial ?reg))

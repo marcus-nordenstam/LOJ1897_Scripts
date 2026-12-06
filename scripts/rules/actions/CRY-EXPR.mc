@@ -3,11 +3,10 @@
 ;   when this action is scripted (docs/plans/action_unification_plan.md).
 
 (action {@self CRY-EXPR ?target}
-  (flags salient)
   (belief-timeout 1 min)
   (duration procedural)
   (motor face-motor)
   (tar @excl)
   (presentation
-    (expression Scene_01_CryingLady_X_008.esp)
+    (expression emo_grief.esp)
     (preroll 0.0) (in 0.2) (out 0.2)))

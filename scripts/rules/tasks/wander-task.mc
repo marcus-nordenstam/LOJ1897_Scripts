@@ -1,6 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; wander ?place - tour every room ?place holds, a unit or a unit-less building, one room at a
 ; time, from inside it: its precondition is that he stands inside ?place, which enter-building achieves.
+; He tours only the rooms he is free to enter: a private room only where he lives or works.
 ; Standing in a room shows him the doorways out of it, so the rooms he knows grow as he goes: he walks into one he has not toured, and the tour is done when every room of ?place he
 ; knows has been toured. Every room is reachable from every other, so a tour that has run out of
 ; known rooms has seen them all.
@@ -12,11 +13,11 @@
 ; wander reads an old mark as untoured and writes over it.
 ; ----------------------------------------------------------------------------
 
-; Every room of ?place that @self knows has been toured by ?wander.
+; Every room of ?place that @self knows and is free to enter has been toured by ?wander.
 (define-func toured-all (?place ?wander)
   (bind @nothing ?untoured)
   (for-each ?room (spatial ?place rooms)
-    (if (bb-none ?room bbk-toured ?wander)
+    (if (and (bb-none ?room bbk-toured ?wander) (free-to-enter ?room))
       (then
         (bind ?room ?untoured)
         (break))))
@@ -36,6 +37,7 @@
                   (bb-none ?room bbk-toured ?wander)
                   -{@self enter-room ?room /succ /caused_by ?wander}
                   -{@self enter-room ?room /fail /caused_by ?wander}
+                  (free-to-enter ?room)
                   (select (score (near @self ?room)) (policy roulette unknown-first))
         (effects (maintain-proposal {@self enter-room ?room} /tolerate-fail))))
     ; The walk arrived: the room is toured.

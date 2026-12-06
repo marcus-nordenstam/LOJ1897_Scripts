@@ -10,7 +10,9 @@
 ;     preconditions take him out of any talk he is in and walk him up to the man until he sees him
 ;     and would be heard (sees-within-earshot, funcs/preconditions.mc) - NOBODY HAILS A MAN HE
 ;     CANNOT SEE - finding him first when he does not know where he is (go-to's placed), the hail
-;     standing until the two are talking. A hail that fails is made again once what admitted
+;     standing until the two are talking. Searched for in vain since he meant the line (sought-in-vain,
+;     funcs/preconditions.mc), a man is hailed for it only once @self learns where he is (placed). A hail
+;     that fails is made again once what admitted
 ;     it has changed - the man moved off and is walked up to again, or the hail he could not answer is
 ;     over - so a man who was not where he was thought to be is sought; one who cannot be found is not
 ;     told. A man he has parted from - a talk of theirs over, a hail of his turned down or unanswered -
@@ -19,8 +21,8 @@
 ;   whoever it is said to would hear it (msg-in-earshot): out of earshot the line waits, and within a
 ;     talk his body keeps with the man he says it to while he has a reason to stay (tasks/take-talk-spot-task.mc);
 ;   one verbal act at a time: while a hail of his runs he says only its own lines (one-verbal-act);
-;   presented, he holds the turn that talk gives: he asks for it and waits until it is handed to
-;     him, a reply first of those waiting (line-rank).
+;   presented, he holds the turn that talk gives: once the line lacks nothing else (line-ready) he
+;     asks for it and waits until it is handed to him, a reply first of those waiting (line-rank).
 ; With all of it in hand he says the line as what he holds at stake lets him say it, its cost riding
 ; the SAY and its lies pending on the intent until it is said, voiced in the register he takes toward
 ; ?audience (formulate-utterance, funcs/utterance.mc; voice-line, below) - or, when he had better say
@@ -41,6 +43,11 @@
 (define-func one-verbal-act (?intent)
   (or (hail-own-intent ?intent) (not (in-a-hail))))
 
+; (line-ready ?intent ?audience ?msg) - the line ?intent wants said to ?audience lacks nothing but its
+; turn: it has a talk to be said in, whoever it is said to would hear it, and it is his one verbal act.
+(define-func line-ready (?intent ?audience ?msg)
+  (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (one-verbal-act ?intent)))
+
 (driver {@self intent {@self SAY ?msg ?audience}}:?intent
   (preemptive-or
     (try
@@ -52,8 +59,7 @@
       (effects (forsake-intent ?intent)))
     (try
       (lod presented)
-      (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (my-turn ?audience)
-                 (one-verbal-act ?intent)))
+      (when (and (line-ready ?intent ?audience ?msg) (my-turn ?audience)))
       (effects
         (bind (formulate-utterance ?msg ?audience ?intent) ?vetted)
         (bind (vetted-line ?vetted) ?line)
@@ -65,7 +71,7 @@
     (try
       (lod unpresented)
       (sync talk @self ?audience)
-      (when (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (one-verbal-act ?intent)))
+      (when (line-ready ?intent ?audience ?msg))
       (effects
         (bind (formulate-utterance ?msg ?audience ?intent) ?vetted)
         (bind (vetted-line ?vetted) ?line)
@@ -77,7 +83,7 @@
     (try
       (lod presented)
       (bind (what-talk-has-line ?audience @nothing) ?board)
-      (when (and (line-has-talk ?intent ?audience) (substantial ?board) (not (holds-turn ?board))))
+      (when (and (line-ready ?intent ?audience ?msg) (substantial ?board) (not (holds-turn ?board))))
       (effects (turn-request ?board (line-rank ?msg ?audience))))
     (try
       (when (is-a ?audience [k human])
@@ -85,6 +91,7 @@
             (not (hail-own-intent ?intent))
             (not (hailed-by ?audience))
             (new-reason-to-hail ?intent ?audience)
+            (or (placed ?audience) (not (sought-in-vain ?audience ?intent)))
             (poll (free-to-hail ?audience)))
       (effects (maintain-proposal {@self hail ?audience} /preparatory /quit-trying-on-fail)))))
 
@@ -180,7 +187,7 @@
 (define-func familiar-with (?person)
   (or (substantial (any {@self (labels-named-under [k friend-ties]) ?person}))
       (substantial (any {@self (labels-named-under [k intimate-ties]) ?person}))
-      (substantial (any {@self (labels-under [k kin-group] [k immediate-family-group]) ?person}))))
+      (substantial (any {@self (flag-labels kin-group immediate-family-group) ?person}))))
 
 (define-func talk-deference (?talk)
   (bind @nothing ?most)

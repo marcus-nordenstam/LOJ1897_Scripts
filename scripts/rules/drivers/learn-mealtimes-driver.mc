@@ -8,7 +8,7 @@
 
 
 (driver learn-mealtimes-driver
-  (belief ?wonder {@self wonder {[k supper] held-on ?}}:?wonder
+  (belief ?wonder {@self wonder {^supper held-on ?}}:?wonder
               {@self satiety [k hungry|famished]}:?satiety
     (role ?who {?who isa [k human]}
                (could-ask ?who ?wonder.target)

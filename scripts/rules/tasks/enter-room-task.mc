@@ -65,13 +65,13 @@
            (effects (set-outcome ?enter-room /fail))))
     ; A ROOM, through its doors.
     (try (role ?door (spatial @self next-door ?room)
-                     (not (has-facet ?door nav-last-resort))
+                     (not (has-flag ?door nav-last-resort))
                      (in-near-room ?door)
                      -{@self cross ?door /fail /caused_by ?enter-room}
                      (select (score (near @self ?door)) (policy argmax unknown-last))
            (effects (maintain-proposal {@self cross ?door} /tolerate-fail))))
     (try (role ?door (spatial @self next-door ?room)
-                     (not (has-facet ?door nav-last-resort))
+                     (not (has-flag ?door nav-last-resort))
                      (substantial (passage-near-side ?door))
                      -{@self enter-room (passage-near-side ?door) /fail /caused_by ?enter-room}
                      -{@self cross ?door /fail /caused_by ?enter-room}

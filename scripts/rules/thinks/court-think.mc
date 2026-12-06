@@ -53,10 +53,10 @@
                   ; opposite-sex: @self's belief that the beloved's PERCEIVED gender
                   ; differs from his own (visible-on-sight -> cacheable). And not kin.
                   -{?beloved gender (any {@self gender}).target}
-                  (none {@self (labels-under [k kin-group]) ?beloved})
+                  (none {@self (flag-labels kin-group) ?beloved})
                   ; Court the ONE the suitor is most drawn to - "the directed pursuit of a
                   ; specific crush", so the fan-out reduces to the strongest attraction.
-                  (select (score (stance-band ?beloved attraction)) (policy argmax))
+                  (select (score (stance-band ?beloved [k attraction])) (policy argmax))
 
       ; The per-suitor (chance) that paces repeated courting is not a belief query,
       ; so it gates the fire here rather than filtering the role.
@@ -70,5 +70,5 @@
         ; party's own reflex on the act. Commented out pending that redesign.
         ; (feel-stance ?beloved @self attraction 1.25)
         ; ... and courting feeds @self's OWN ardour.
-        (feel-stance ?beloved attraction 0.5)
+        (feel-stance ?beloved [k attraction] 0.5)
         ))))

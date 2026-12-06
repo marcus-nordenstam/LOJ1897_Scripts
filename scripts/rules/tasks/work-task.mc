@@ -4,10 +4,10 @@
 ; funcs/preconditions.mc) takes him to the workplace and holds him within its premises while it runs;
 ; its tries fan the shift into the held duties' tasks.
 ;
-; IT IS PART OF HIS SHIFT: the worker's role offers it (tables/activity-roles.mc), and he holds that
-; role while his hours there are on (thinks/shift-worker-think.mc). Whoever is on the shift's premises
-; takes part in it too - a customer at the bar or the counter, a co-worker - so a talk begun by a hail
-; between them is started within it, and never competes with his work (funcs/activities.mc).
+; IT IS HIS SHIFT'S OWN ACT: the worker's role's (tables/activity-roles.mc), a role he holds while his
+; hours there are on (thinks/shift-worker-think.mc). A co-worker and a customer in the shift's venue
+; take part in it too, so a talk begun by a hail between them is started within it, and never competes
+; with his work (funcs/activities.mc).
 ;
 ; THE CONDITION THE TASK RUNS UNDER is its own and not any proposer's: while the shift is on
 ; or about to be. The job, its org and the shift window sit on the SPINE, where every rung

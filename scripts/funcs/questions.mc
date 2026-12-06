@@ -147,9 +147,9 @@
 ; How ?who knew ?whom: the bond he held to him, kin or else the closest tie (he was my cousin, a friend);
 ; with none, whether he knew him at all - a man knows his own acquaintance (flags self-known), so his own "No".
 (define-func how-known (?who ?whom)
-  (bind (any {?who /ever (labels-under [k kin-group]) ?whom}) ?hk-kin)
+  (bind (any {?who /ever (flag-labels kin-group) ?whom}) ?hk-kin)
   (bind (any {?who /ever (labels-named-under [k intimate-ties]) ?whom}) ?hk-intimate)
-  (bind (any {?who /ever (labels-under [k close-ties]) ?whom}) ?hk-close)
+  (bind (any {?who /ever (flag-labels close-ties) ?whom}) ?hk-close)
   (bind (any {?who /ever (labels-named-under [k friend-ties]) ?whom}) ?hk-friend)
   (bind (any {?who /ever (labels-named-under [k acquaintance-ties]) ?whom}) ?hk-acquainted)
   (cond (case (substantial ?hk-kin) ?hk-kin)
@@ -309,7 +309,7 @@
 (define-func most-notable (?man)
   (bind [] ?candidates)
   (for-each ?fact (every {?man ? ? /pres})
-    (if (and (not (bond-label ?fact.label)) (neq ?fact.label job) (neq ?fact.label name) (news-worthy ?fact))
+    (if (and (not (bond-label ?fact.label)) (neq ?fact.label job) (neq ?fact.label name) (has-flag ?fact news-worthy))
         (then (bind (concat ?candidates [?fact]) ?candidates))))
   (cond (case (empty ?candidates) @nothing)
         (else (nth 0 (tell-ordered ?candidates)))))

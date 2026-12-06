@@ -20,6 +20,6 @@
                      -{?visitor gender ?host_gender}
                      (select (policy first-match))
         (effects
-          (feel-stance ?host trust (- 0.0 (* 0.4 (+ 1.0 (flip (< (stance-band ?host warmth) 0.0)
-                                                                (- 0.0 (stance-band ?host warmth))
+          (feel-stance ?host [k trust] (- 0.0 (* 0.4 (+ 1.0 (flip (< (stance-band ?host [k warmth]) 0.0)
+                                                                (- 0.0 (stance-band ?host [k warmth]))
                                                                 0.0))))))))))

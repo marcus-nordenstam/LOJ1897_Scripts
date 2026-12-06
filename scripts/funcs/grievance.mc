@@ -79,11 +79,11 @@
 
 ; (own-answer ?focus) - how far @self's standing with ?focus moves him to answer a wrong himself.
 (define-func own-answer (?focus)
-  (* (* (cared-restraint ?focus) (- 1.0 (* k-dread-restraint (/ (stance-band ?focus dread) 3.0))))
+  (* (* (cared-restraint ?focus) (- 1.0 (* k-dread-restraint (/ (stance-band ?focus [k dread]) 3.0))))
      (* (max 0.0 (- 1.0 (* k-class-above-restraint (class-above ?focus)))) (answered-share ?focus))))
 
 (define-func cared-restraint (?focus)
-  (- 1.0 (* k-care-restraint (/ (max 0.0 (stance-band ?focus care)) 2.0))))
+  (- 1.0 (* k-care-restraint (/ (max 0.0 (stance-band ?focus [k care])) 2.0))))
 
 ; (class-above ?focus) - how many classes ?focus stands above @self, 0 when not above or unknown.
 (define-func class-above (?focus)

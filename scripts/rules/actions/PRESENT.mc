@@ -1,8 +1,7 @@
 ; ----------------------------------------------------------------------------
-; PRESENT ?recipient ?hand - hold out what ?hand grips to ?recipient. While it runs his body says
-; it on ?recipient's public bb: `receive-from` @self and `giving` the thing. Taking it is the
-; recipient's own act; the offer places nothing. It stands until its proposer withdraws it, and
-; however it ends it clears both.
+; PRESENT ?recipient ?hand - hold out what ?hand grips to ?recipient. The offer it shows is on its
+; exchange's board, written by the give (funcs/exchange.mc); taking it is the man offered's own act.
+; It stands until its proposer withdraws it.
 ; ----------------------------------------------------------------------------
 
 (action {@self PRESENT ?recipient ?hand}:?PRESENT
@@ -12,12 +11,4 @@
   (construed-act provision-act)
   (duration procedural)
   (presentation
-    (preroll 0.0) (in 0.3) (out 0.3))
-  (init
-    (spatial ?hand grip /env): ?held
-    (check (substantial ?held))
-    (bb-public-write ?recipient bbk-receive-from @self)
-    (bb-public-write ?recipient bbk-giving (head ?held)))
-  (cease
-    (bb-public-clear ?recipient bbk-receive-from)
-    (bb-public-clear ?recipient bbk-giving)))
+    (preroll 0.0) (in 0.3) (out 0.3)))

@@ -1,0 +1,185 @@
+; ----------------------------------------------------------------------------
+; exchange.mc - a thing handed from one man to another (Merlin docs/plans/give_activity_plan.md).
+; The giver makes his OFFER in a talk the two are in, once his offering line is said - in the talk,
+; or as the opening of the hail that began it: an exchange, its offer record on its board keyed by the
+; man offered (bbk-offer, boards/giving.mc). The man offered always answers it, as a hail is answered:
+; he takes it (tasks/receive-task.mc) or turns it down (tasks/turn-down-task.mc).
+; ----------------------------------------------------------------------------
+
+; The coins of a gift a man not owed them is offered: what taking it is to him, in the band his
+; economic situation puts it in (offer-utility).
+(define-const k-gift-value 500.0)
+
+; The longest a handover takes, from the answer to the coins in the purse: a receive still in its
+; transition after it gives up (tasks/receive-task.mc).
+(define-const k-handover-minutes 10)
+
+; (new-exchange) - a new exchange, a shared object, for @self to make an offer in.
+(define-func new-exchange ()
+  (share-object (o /invent [k exchange])): ?exchange
+  ?exchange)
+
+; (offer-of ?giver ?recipient) - the exchange whose board holds ?giver's offer to ?recipient, or
+; @nothing: an offer to @self by its record, any other only in an exchange he knows.
+(define-func offer-of (?giver ?recipient)
+  (bind @nothing ?found)
+  (for-each ?exchange (cond (case (eq ?recipient @self) (bb-public-every ? bbk-offer @self))
+                            (else (bb-public-every ? bbk-offer ?recipient /known)))
+    (if (eq (bb-public-read-rec ?exchange bbk-offer ?recipient giver) ?giver)
+        (then (bind ?exchange ?found) (break))))
+  ?found)
+
+; (what-exchange ?other) - the exchange of an offer between @self and ?other, either way, or @nothing.
+(define-func what-exchange (?other)
+  (bind (offer-of @self ?other) ?exchange)
+  (if (unsubstantial ?exchange)
+      (then (bind (offer-of ?other @self) ?exchange)))
+  ?exchange)
+
+; (exchange-men ?exchange) - the giver and the man offered of ?exchange's offer.
+(define-func exchange-men (?exchange)
+  (bind [] ?men)
+  (for-each ?recipient (bb-public-members ?exchange bbk-offer)
+    (bind [?recipient (bb-public-read-rec ?exchange bbk-offer ?recipient giver)] ?men)
+    (break))
+  ?men)
+
+; (offer-state ?giver ?recipient) - offered, taken or turned-down; @nothing when no offer stands.
+(define-func offer-state (?giver ?recipient)
+  (bind (offer-of ?giver ?recipient) ?exchange)
+  (flip (substantial ?exchange) (bb-public-read-rec ?exchange bbk-offer ?recipient state) @nothing))
+
+; (offered-by ?giver) - an offer of ?giver's to @self stands unanswered.
+(define-func offered-by (?giver)
+  (eq (offer-state ?giver @self) offered))
+
+; (offer-line ?giver ?recipient) - the line ?giver's offer to ?recipient was made with, as @self holds
+; it, or @nothing.
+(define-func offer-line (?giver ?recipient)
+  (bind (offer-of ?giver ?recipient) ?exchange)
+  (bind @nothing ?line)
+  (if (substantial ?exchange)
+      (then (bind (bb-public-read-rec ?exchange bbk-offer ?recipient line) ?line)))
+  (flip (is-belief ?line) ?line @nothing))
+
+; (offered-thing ?giver) - what ?giver holds out to @self, or @nothing.
+(define-func offered-thing (?giver)
+  (bind (offer-of ?giver @self) ?exchange)
+  (flip (substantial ?exchange) (bb-public-read-rec ?exchange bbk-offer @self thing) @nothing))
+
+; (set-offer-state ?giver ?state) - @self answers ?giver's offer to him: taken or turned-down.
+(define-func set-offer-state (?giver ?state)
+  (bind (offer-of ?giver @self) ?exchange)
+  (if (substantial ?exchange)
+      (then (bb-public-write-rec ?exchange bbk-offer @self (/state ?state)))))
+
+; (make-offer ?give ?thing ?recipient ?line) - @self offers ?recipient ?thing, what his give ?give hands
+; over, by the line ?line said to him.
+(define-func make-offer (?give ?thing ?recipient ?line)
+  (bind (new-exchange) ?exchange)
+  (bb-public-write-rec ?exchange bbk-offer ?recipient (/giver @self /thing ?thing /state offered /line ?line))
+  (bb-write ?give bbk-exchange ?exchange))
+
+; (clear-offer ?give ?recipient) - @self's give ?give to ?recipient is over: its offer record goes.
+(define-func clear-offer (?give ?recipient)
+  (bind (bb-any ?give bbk-exchange) ?exchange)
+  (if (substantial ?exchange)
+      (then (bb-public-clear-rec ?exchange bbk-offer ?recipient))))
+
+; (offer-msg ?msg) - ?msg offers a thing: an offering line, or a hail's opening stating a give.
+(define-func offer-msg (?msg)
+  (or (matches ?msg (formulaic offer ?..)) (matches ?msg (formulaic opening-phrase give ?..))))
+
+; (offer-said ?recipient ?since) - the line @self offered ?recipient a thing with, said since ?since, an
+; act of his, began, as the log of the talk between them holds it, or @nothing.
+(define-func offer-said (?recipient ?since)
+  (bind (talk-with ?recipient) ?talk)
+  (bind @nothing ?said)
+  (if (substantial ?talk)
+      (then
+        (for-each ?line (bb-public-read-keys ?talk bbk-line)
+          (if (and (eq ?line.subject @self) (eq ?line.auxiliary ?recipient) (offer-msg ?line.target)
+                   (happened-since ?line ?since))
+              (then (bind ?line ?said) (break))))))
+  ?said)
+
+; (offer-since ?give) - the act of @self's the offering line of his give ?give is said for: the pay it
+; hands over, which says it from its start, else the give itself.
+(define-func offer-since (?give)
+  (bind (caused-by ?give {@self pay ? ? /ever}) ?pay)
+  (flip (is-belief ?pay) ?pay ?give))
+
+; (offer-key ?act) - what @self says he hands over by ?act, a give or a pay: payment for a pay, hush for a
+; bribe's, gift for a give with no pay among its causes.
+(define-func offer-key (?act)
+  (bind (flip (eq ?act.label pay) ?act (caused-by ?act {@self pay ? ? /ever})) ?pay)
+  (cond (case (not (is-belief ?pay)) gift)
+        (case (is-belief (caused-by ?pay {@self bribe ? /ever})) hush)
+        (else payment)))
+
+; (owed-by ?giver) - @self holds ?giver owes him money: terms of his demand a pay of ?giver's to him,
+; or a debt of ?giver's to him.
+(define-func owed-by (?giver)
+  (bind (substantial (any {?giver owe @self})) ?owed)
+  (for-each ?terms (every {@self terms ?giver ?})
+    (bind (terms-condition-act ?terms) ?demanded)
+    (if (and (terms-demand ?terms) (eq ?demanded.label pay) (eq ?demanded.target @self))
+        (then (bind @true ?owed) (break))))
+  ?owed)
+
+; (gives-opening ?line) - the line ?line is a hail's opening stating a give.
+(define-func gives-opening (?line)
+  (and (is-belief ?line) (matches ?line.target (formulaic opening-phrase give ?..))))
+
+; (hail-offers-owed ?speaker) - ?speaker's hail of @self opened with a give of what @self holds he owes him.
+(define-func hail-offers-owed (?speaker)
+  (and (gives-opening (hail-line ?speaker @self)) (owed-by ?speaker)))
+
+; (takes-by-reason ?giver) - @self takes ?giver's offer whatever he is doing: it came with the hail he
+; took up, which stated it, or he holds ?giver owes him.
+(define-func takes-by-reason (?giver)
+  (or (gives-opening (offer-line ?giver @self)) (owed-by ?giver)))
+
+; (hush-offer ?giver) - ?giver's offer to @self was made with a line buying his silence.
+(define-func hush-offer (?giver)
+  (bind (offer-line ?giver @self) ?line)
+  (and (is-belief ?line) (matches ?line.target (formulaic offer hush))))
+
+; (honest) - @self holds his own honesty good (thinks/classify/conduct/classify-self-conduct.mc).
+(define-func honest ()
+  (substantial (any {@self honesty [k good]})))
+
+; (offer-utility ?giver) - what taking ?giver's offer of money he is not owed is to @self, as a packed
+; utility: a need to the destitute, an errand to the poor or the struggling, else a want.
+(define-func offer-utility (?giver)
+  (bind (any {@self economic-situation ?}) ?situation)
+  (bind (flip (is-belief ?situation) ?situation.target @nothing) ?band)
+  (utility (cond (case (and (is-kind ?band) (is-a ?band [k destitute])) need)
+                 (case (and (is-kind ?band) (or (is-a ?band [k poor]) (is-a ?band [k struggling-finances]))) errand)
+                 (else want))
+           k-gift-value))
+
+; (offer-response ?giver) - the response @self gives ?giver's offer as he takes it: none for money he is
+; owed or one buying his silence, a blessing from the poor, else his thanks.
+(define-func offer-response (?giver)
+  (bind (any {@self economic-situation ?}) ?situation)
+  (bind (flip (is-belief ?situation) ?situation.target @nothing) ?band)
+  (cond (case (or (owed-by ?giver) (hush-offer ?giver)) @nothing)
+        (case (and (is-kind ?band) (or (is-a ?band [k destitute]) (is-a ?band [k poor])))
+              (formulaic response blessing))
+        (else (formulaic response thanks))))
+
+; (answered-line ?partner) - the line ?partner's hail or offer to @self was made with, as he holds it, or
+; @nothing.
+(define-func answered-line (?partner)
+  (bind (hail-line ?partner @self) ?line)
+  (if (not (is-belief ?line))
+      (then (bind (offer-line ?partner @self) ?line)))
+  ?line)
+
+; (set-answer ?partner ?state) - @self answers ?partner's hail of him, else his offer to him.
+(define-func set-answer (?partner ?state)
+  (if (substantial (hail-talk ?partner @self))
+      (then (set-hail-state ?partner ?state))
+      (else (set-offer-state ?partner ?state))))
+

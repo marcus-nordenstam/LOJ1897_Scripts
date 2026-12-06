@@ -43,7 +43,7 @@
     ; begun-then-ended running act-belief, auto-ended at completion).
     (begin-belief {?paramour HAVE-SEX-WITH @self /momentary})
     ; The tryst advances the affair on both sides.
-    (feel-stance ?paramour attraction 0.5)
+    (feel-stance ?paramour [k attraction] 0.5)
     ; TELEPATHY - a rule cannot move ANOTHER mind's stance. Restore this as the other
     ; party's own reflex on the act. Commented out pending that redesign.
     ; (feel-stance ?paramour @self attraction 0.5)

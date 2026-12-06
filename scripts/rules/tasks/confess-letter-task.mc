@@ -19,7 +19,7 @@
     (try
       (belief -{@self send-mail ? ? /succ /caused_by ?confess-letter}
         (role ?my-home {@self home ?my-home}
-          (role ?ltr [k confession-letter] (spatial @self can-reach ?ltr)
+          (role ?ltr [k confession-letter] (spatial @self can-reach ?ltr /env)
                                            {@self WRITE ?ltr ? /succ}
                                            -{@self send-mail ?ltr ? /succ}
             (role ?out [k outgoing-mail-stack] (within-place ?out ?my-home)
@@ -30,7 +30,7 @@
 
     (try
       (belief -{@self send-mail ? ? /succ /caused_by ?confess-letter}
-        (role ?ltr [k confession-letter] (spatial @self can-reach ?ltr)
+        (role ?ltr [k confession-letter] (spatial @self can-reach ?ltr /env)
                                          (unsubstantial (attr ?ltr writing))
           (role ?partner {@self lover|HAVE-SEX-WITH ?partner /ever}
                          -{@self spouse ?partner /ever}
@@ -42,7 +42,7 @@
               (role ?kinhome {?kin home ?kinhome}
                              {?kinhome address ?kin-address}
                              (select (policy first-match))
-                (when (and (alive ?kin) (!= ?kin ?partner)))
+                (when (and -{?kin condition [k dead]} (!= ?kin ?partner)))
                 (effects
                   (maintain-proposal
                     {@self write-doc ?ltr
@@ -58,7 +58,7 @@
           (role ?kin {@self father|mother|fiancee|spouse|sibling ?kin}
                      {?kin home ?}
                      (select (policy first-match))
-            (when (and (alive ?kin) (!= ?kin ?partner)))
+            (when (and -{?kin condition [k dead]} (!= ?kin ?partner)))
             (effects (maintain-proposal {@self CREATE-ENTITY [k confession-letter]}))))))
 
     ; A kin who is dead, who IS the partner, or whose home he cannot name, receives nothing -
@@ -69,7 +69,7 @@
                      (select (policy first-match))
         (role ?kin {@self father|mother|fiancee|spouse|sibling ?kin}
                    (select (policy first-match))
-          (when (or (not (alive ?kin))
+          (when (or {?kin condition [k dead]}
                     (= ?kin ?partner)
                     -{?kin home ?}))
           (effects (set-outcome ?confess-letter /fail)))))

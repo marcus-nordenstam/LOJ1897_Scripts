@@ -4,9 +4,9 @@
 ; Whom a mind knows, and how well, is read off its bonds: {@self (labels-named-under [k <ties>]) ?x}
 ; holds for anyone @self holds a bond with at least that close on the affect ladder (acquaintance-ties
 ; = knows them at all, friend-ties and close-friend-ties by his feelings; concepts.mon relationship),
-; and {@self (labels-under [k <group>]..) ?x} for his relations by kinship group and for the close ties
-; that owe each other a death's news (concepts.mon, declared on the bond labels in states.mon by
-; (under <group>..)).
+; and {@self (flag-labels <group>..) ?x} for his relations by kinship group and for the close ties
+; that owe each other a death's news (the group flags, concepts.mon, named on the bond labels in
+; states.mon by (.flags <group>..)).
 ; ----------------------------------------------------------------------------
 
 
@@ -28,7 +28,7 @@
 
 ; How long a man new to a talk has to notice the others in it before seeing none of them ends his part
 ; (thinks/talk-over-think.mc).
-(define-const k-notice-minutes 5.0)
+(define-const k-notice-s 300)
 
 ; How long a man must be seen at nothing to be seen idle, free again to be hailed by one who holds him
 ; busy (seen-free, funcs/talk.mc): a gap between two steps of one errand is no idleness.

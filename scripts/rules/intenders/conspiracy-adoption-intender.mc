@@ -20,7 +20,7 @@
                     {?instigator intent {?instigator kill ?victim}}:?their-intent
                     -{?victim condition [k dead]}
                     (!= ?victim @self)
-        (when (and (>= (stance-band ?instigator attraction) 2.0)
+        (when (and (>= (stance-band ?instigator [k attraction]) 2.0)
                    (latch-eval (chance ?psychopathy))))
         (declare-utility want)
         (effects

@@ -30,15 +30,32 @@
   (and (is-object ?place) (not ?habitual)
        (not (empty (knows-every ?who {@self ? ? /at ?place /during ?span /maybe-during})))))
 
-; (link-motive ?who ?crime) - ?who holds a state of @self's toward the crime ?crime's victim: what
-; would make him want it done.
+; (link-motive ?who ?crime) - ?who holds a state of @self's toward the crime ?crime's victim that
+; would make him want it done (motive-state).
 (define-func link-motive (?who ?crime)
   (bind ?crime.target ?victim)
   (bind @false ?held)
   (if (is-object ?victim)
       (then (for-each ?fact (knows-every ?who {@self ? ?victim})
-              (if (not (is-act ?fact)) (then (bind @true ?held) (break))))))
+              (if (motive-state ?fact) (then (bind @true ?held) (break))))))
   ?held)
+
+; (motive-state ?fact) - the clause ?fact, of a man toward another, is a state that could make him want
+; the other harmed: a stance against him, a debt, a bond closer than knowing him. Knowing a man, and a
+; stance toward him that is no stance against him, are no reason to harm him: they are what a shaded
+; answer claims (shade-stance, funcs/lies.mc).
+(define-func motive-state (?fact)
+  (and (not (is-act ?fact))
+       (neq ?fact.label acquaintance)
+       (or (negative-stance ?fact.label) (not (stance-label ?fact.label)))))
+
+; (stance-label ?label) - ?label is a stance, a signal verb of any sign.
+(define-func stance-label (?label)
+  (bind @false ?stance)
+  (for-each-row signal_verbs [/neg0 ?neg0] [/neg1 ?neg1] [/pos0 ?pos0] [/pos1 ?pos1] [/pos2 ?pos2]
+    (if (or (eq ?label ?neg0) (eq ?label ?neg1) (eq ?label ?pos0) (eq ?label ?pos1) (eq ?label ?pos2))
+        (then (bind @true ?stance) (break))))
+  ?stance)
 
 ; (link-means ?who ?crime) - ?who holds a thing @self owns tied both to him - a clause of his with the
 ; thing its target: he owns it, put it, carried it - and to the crime ?crime (tied-to-crime). Either half
@@ -53,8 +70,8 @@
   ?held)
 
 ; (tied-to-crime ?who ?thing ?crime) - ?who holds the thing ?thing tied to the crime ?crime: at its spot
-; in its hour, found at its spot after it where @self left it then (left-there), or the thing that made
-; the wound on its victim.
+; in its hour, found at its spot after it where @self left it then (left-there) - a find told with no
+; time, before the line, may be after it - or the thing that made the wound on its victim.
 (define-func tied-to-crime (?who ?thing ?crime)
   (bind (place-of ?crime) ?place)
   (bind (crime-span ?crime) ?span)
@@ -64,9 +81,42 @@
         ?tied)
   (if (and (not ?tied) (is-object ?place) (left-there ?thing ?place ?span))
       (then (for-each ?find (knows-every ?who {? FIND ?thing /at ?place})
-              (if (>= (start-time ?find) (start-time ?crime)) (then (bind @true ?tied) (break))))))
+              (bind (flip (unknown (start-time ?find)) (end-time ?find) (start-time ?find)) ?found)
+              (if (>= ?found (start-time ?crime)) (then (bind @true ?tied) (break))))))
   (or ?tied
       (and (is-object ?crime.target) (not (empty (knows-every ?who {?thing made-wound ?crime.target ?}))))))
+
+; (link-completed ?belief ?listener) - the crime of @self's whose means link ?belief, conceded to
+; ?listener, bears out: a clause of his with a thing he owns its target (link-means's first half), to a
+; man who holds that thing tied to the crime - "this knife is yours" after "this knife made the wound"
+; (Marcus 2026-12-03, ruling 4 (i)). His own claim of it is no link until it is conceded. @nothing for
+; none.
+(define-func link-completed (?belief ?listener)
+  (bind ?belief.target ?thing)
+  (bind @nothing ?completed)
+  (if (and (is-object ?listener) (is-object ?belief.subject) (eq ?belief.subject @self) (is-object ?thing)
+           (substantial (any {@self /pres own ?thing})))
+      (then (for-each ?crime (every {@self (flag-labels reportable-crime) ? /ever})
+              (if (tied-to-crime ?listener ?thing ?crime) (then (bind ?crime ?completed) (break))))))
+  ?completed)
+
+; (link-share ?belief ?listener) - what ?listener taking in ?belief costs @self in the link it completes
+; to a crime of his (link-completed): the share of that crime's exposure one of the k-crime-links links
+; carries; nothing when it completes none.
+(define-func link-share (?belief ?listener)
+  (bind (link-completed ?belief ?listener) ?crime)
+  (cond (case (substantial ?crime) (/ (crime-exposure ?crime ?listener) k-crime-links))
+        (else 0.0)))
+
+; (crime-behind ?belief ?audience) - the crime telling the belief ?belief costs @self for: the one it is
+; kept for (crime-root), else one it completes a link to for one of those ?audience reaches.
+(define-func crime-behind (?belief ?audience)
+  (bind (crime-root ?belief) ?crime)
+  (if (unsubstantial ?crime)
+      (then (for-each ?listener (hearers-of ?audience)
+              (bind (link-completed ?belief ?listener) ?crime)
+              (if (substantial ?crime) (then (break))))))
+  ?crime)
 
 ; (left-there ?thing ?place ?span) - @self's own memory has him put the thing ?thing down at ?place in
 ; ?span, and no act of his on it since: where it was found after is where he left it.
@@ -126,15 +176,32 @@
       (flip (is-clause ?asked) [?asked] []))
     (else (told-claims ?line))))
 
-; (told-claims ?line) - the beliefs @self took in from the statement ?line, its men and things his own.
+; (told-claims ?line) - what @self took in from the statement ?line, its men and things his own, of the
+; clauses it says (said-clauses: "Joseph Lane knows you were not at the Red Lion" says that he was not)
+; and its descriptions say of what they name (described-clauses: "your knife" says it is his): the
+; beliefs they were adopted as, else, for a claim he held false and so holds no belief of
+; (hold-false, funcs/speech.mc), the fact as he takes its speaker to know it by the line (set-heard).
 (define-func told-claims (?line)
   (bind [] ?claims)
-  (for-each ?content (msg-sentences ?line.target)
-    (if (is-clause ?content)
+  (bind [] ?labels)
+  (for-each ?clause (concat (said-clauses ?line.target) (described-clauses ?line.target))
+    (bind ?clause.label ?label)
+    (if (not (holds-item ?labels ?label))
         (then
-          (bind ?content.label ?label)
-          (bind (concat ?claims (every {? ?label ? /ever /sources ?line})) ?claims))))
+          (bind (concat ?labels ?label) ?labels)
+          (bind (concat (every {? ?label ? /ever /sources ?line}) (every {? ?label ? /not /ever /sources ?line})) ?adopted)
+          (bind (concat ?claims (flip (empty ?adopted) (known-by-line ?line ?label) ?adopted)) ?claims))))
   ?claims)
+
+; (known-by-line ?line ?label) - the facts under ?label @self takes the speaker of the heard line ?line
+; to know by it.
+(define-func known-by-line (?line ?label)
+  (bind ?line.subject ?speaker)
+  (bind [] ?known)
+  (if (is-object ?speaker)
+      (then (for-each ?fact (concat (knows-every ?speaker {? ?label ? /ever}) (knows-every ?speaker {? ?label ? /not /ever}))
+              (if (eq (knows /why ?speaker ?fact) ?line) (then (bind (concat ?known ?fact) ?known))))))
+  ?known)
 
 ; (pressing-clause ?clause ?crime ?speaker) - the clause ?clause is of @self at the crime ?crime's spot or
 ; in its hour, of a thing he owns, or at a place a lie he told ?speaker put him.

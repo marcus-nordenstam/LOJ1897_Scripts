@@ -17,6 +17,6 @@
 
   (effects
     ; You must be where the thing is going: the shortcut skips the reach, not the journey.
-    (check (overlaps ?spot (spatial @self space)))
+    (check (overlaps ?spot (spatial @self space /env)))
     (release-grip ?item ?spot)
     (set-outcome ?PUT /succ)))

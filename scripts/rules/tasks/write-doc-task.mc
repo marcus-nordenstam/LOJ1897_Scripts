@@ -26,7 +26,7 @@
         (effects (maintain-proposal {@self go-to ?doc [k reach]}))))
     (try
       (belief (or (spatial ?doc held-by @self)
-                      (spatial @self can-reach ?doc))
+                      (spatial @self can-reach ?doc /env))
                   -{@self WRITE ?doc ? /succ /caused_by ?write-doc}
         (bind (formulate-utterance ?sentence (letter-reader ?sentence) @nothing) ?vetted)
         (bind (vetted-line ?vetted) ?writing)

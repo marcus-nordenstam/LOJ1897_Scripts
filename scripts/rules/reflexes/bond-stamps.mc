@@ -11,13 +11,13 @@
   (when (dirty-born))
   (when (or (infant @self) (infant ?kin)))
   (effects
-    (feel-stance ?kin care (kin-care-stamp-felt) ?bond)
-    (feel-stance ?kin warmth k-warmth-stamp-felt ?bond)))
+    (feel-stance ?kin [k care] (kin-care-stamp-felt) ?bond)
+    (feel-stance ?kin [k warmth] k-warmth-stamp-felt ?bond)))
 
 (reflex {@self spouse ?partner}:?spouse
   (lint-waive reflex-duplicate-pattern)
   (when (dirty-born))
-  (effects (feel-stance ?partner care k-vow-care-stamp-felt ?spouse)))
+  (effects (feel-stance ?partner [k care] k-vow-care-stamp-felt ?spouse)))
 
 ; A kin stamp's care lands at the top of care (1.0) under its bond's stiffness (0.2); a vow's at 0.9;
 ; a stamp's warmth at 0.6, like.

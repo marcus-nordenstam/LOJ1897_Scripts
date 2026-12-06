@@ -11,10 +11,11 @@
 ; (sought-in-vain); the next is asked. A man who turned it down for what he had under way owes him a
 ; hail of his own (owe-hail-back, funcs/talk.mc). It is done when he knows it (found-out), and fails
 ; once no man is left to ask.
-; A man in the talk he is in who could tell him is asked there, first: finding out is then part of
-; that talk (asking-talk, its activity), so it runs on his mouth beside his attending it rather than
-; competing with it. Proposed by want-to-know (drivers/want-to-know-driver.mc). Asking a man
-; elsewhere, his hail of him leaves his own talk by a goodbye first.
+; A man in the talk he is in who could tell him is asked there, first (asking-talk). A conversation act
+; whose only arg is what it is about, finding out is a part of the deepest activity he takes part in that
+; offers conversation (part-of, funcs/activities.mc): his talk, else the wedding he attends. Asking or
+; seeking a man outside it leaves it: the find-out is then weighed against his whole part there until
+; the man comes into it. Proposed by want-to-know (drivers/want-to-know-driver.mc).
 ; ----------------------------------------------------------------------------
 
 ; (asking-talk ?fact) - the talk @self finds out ?fact in: the one he is in when a man in it could tell
@@ -30,8 +31,8 @@
   ?asking)
 
 (task {@self find-out ?fact}:?find-out
-  (activity (asking-talk ?fact))
   (belief-timeout 2 h)
+  (flags conversation)
   (tar @pattern)
   (lint-waive task-no-preparation)
   (success-cond (found-out ?fact))
@@ -56,18 +57,9 @@
                   (not (sought-in-vain ?who ?find-out)))
       (effects (set-outcome ?find-out /fail)))))
 
-; (found-out ?fact) - @self knows what he wondered, ?fact: a fact clause he holds, or a man he no
-; longer wonders about - he is identified.
+; (found-out ?fact) - @self knows what he wondered, ?fact: a fact clause he holds, when it began for an
+; episode asked with an @unknown start, or a man he no longer wonders about - he is identified.
 (define-func found-out (?fact)
   (cond (case (is-object ?fact) (none {@self wonder ?fact}))
+        (case (and (is-clause ?fact) (unknown (start-time ?fact))) (found-when ?fact))
         (else (substantial (any ?fact)))))
-
-; (sought-in-vain ?who ?find-out) - @self searched for ?who and failed to find him since he set out to
-; find out by ?find-out.
-(define-func sought-in-vain (?who ?find-out)
-  (bind (start-time ?find-out) ?began)
-  (bind @false ?vain)
-  (for-each ?find-person (every {@self find-person ?who ? /fail /ever})
-    (if (>= (start-time ?find-person) ?began)
-        (then (bind @true ?vain) (break))))
-  ?vain)

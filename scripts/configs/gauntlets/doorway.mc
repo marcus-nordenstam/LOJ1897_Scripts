@@ -37,14 +37,3 @@
   (expect (< (distance (movement-right-hand-holds ?watched) (spatial ?watched right-hand)) 1.0)
           "watcher: saw the almanac in the resident's hand, but not where it is")
   (exit-mind))
-
-(define-func movement-open-doors (?place)
-  (for-each ?door (spatial ?place exits /env)
-    (if (is-a ?door [k door])
-        (then (set-attr ?door opening-status [k ajar])
-              (set-attr ?door open-amount 1.0)))))
-
-; ?man stands in the room ?place's front door opens into from ?street, as near the door as he can.
-(define-func movement-stand-inside-door (?man ?place ?street)
-  (movement-street-door ?place ?street): ?door
-  (relocate ?man (find-spot ?man [/on_floor_of (spatial ?door beyond ?street /env)] [/near ?door])))

@@ -78,7 +78,7 @@
       (role ?lift-top (spatial ?stack top)
             (!= ?lift-top (bb-read ?stack-browse bbk-cycle-end))
         (role -?document [k document] (= (bb-read ?document bbk-from-stack) ?stack))
-        (belief (spatial @self can-reach ?stack)
+        (belief (spatial @self can-reach ?stack /env)
                     (bb-none ?stack-browse bbk-keep)
           ; A HAND TO LIFT IT WITH. stack-take asserts one is free - a proposer reaching with
           ; full hands is an authoring error, and this is the only rung that proposes it. The
@@ -91,7 +91,7 @@
     ; ONE DOC: do the caller's work, then re-file it.
     (sequence
       (role ?doc [k document] (= (bb-read ?doc bbk-from-stack) ?stack)
-        (belief (spatial @self can-reach ?stack)
+        (belief (spatial @self can-reach ?stack /env)
 
           ; THE CALLER'S WORK. ?item is what the body's .?item resolves to - it is named here,
           ; in the rule that evaluates the body, which is the whole of the late-bound mechanism.

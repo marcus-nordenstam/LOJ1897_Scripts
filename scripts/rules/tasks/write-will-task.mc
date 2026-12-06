@@ -16,13 +16,13 @@
 
 (task {@self write-will ?heir}:?write-will
   (belief-timeout 2 h)
-  (tar @excl [k human] @object)
+  (tar @excl [k human|church-org] @object)
   (sequence
     (stage
       (effects
         (for-each ?own (every {@self own ?})
           (bind ?own.target ?owned)
-          (if (and (is-a ?owned [k will]) (spatial @self can-reach ?owned))
+          (if (and (is-a ?owned [k will]) (spatial @self can-reach ?owned /env))
               (then (maintain-proposal {@self DESTROY-ENTITY ?owned}))))))
 
     (stage

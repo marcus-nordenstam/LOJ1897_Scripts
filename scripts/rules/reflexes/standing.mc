@@ -101,16 +101,16 @@
       (then
         (bind (+ k-caring-base (band-virtue @self ?dim 0.5)) ?caring)
         (bind (* k-standing-felt-scale (* ?caring (* (- ?theirs 0.5) 2.0))) ?pull)
-        (feel-stance ?other esteem (* ?we ?pull) ?cause)
-        (feel-stance ?other warmth (* ?ww ?pull) ?cause)
-        (feel-stance ?other trust (* ?wt ?pull) ?cause))))
+        (feel-stance ?other [k esteem] (* ?we ?pull) ?cause)
+        (feel-stance ?other [k warmth] (* ?ww ?pull) ?cause)
+        (feel-stance ?other [k trust] (* ?wt ?pull) ?cause))))
 
 ; His class against @self's, felt on warmth.
 (define-func feel-class (?other ?cause)
   (any {@self class-situation ?my-class=@nothing})
   (any {?other class-situation ?their-class=@nothing})
   (if (and (substantial ?my-class) (substantial ?their-class))
-      (then (feel-stance ?other warmth
+      (then (feel-stance ?other [k warmth]
                          (* k-standing-felt-scale
                             (flip (= ?my-class ?their-class)
                                   k-class-match-warmth
@@ -122,14 +122,14 @@
   (bind (fortune-gap ?other) ?gap)
   (if (> ?gap k-envy-gap-min)
       (then
-        (feel-stance ?other esteem (* k-standing-felt-scale (- 0.0 (* k-envy-esteem ?gap))) ?cause)
+        (feel-stance ?other [k esteem] (* k-standing-felt-scale (- 0.0 (* k-envy-esteem ?gap))) ?cause)
         (feel-envy ?other ?gap))))
 
 ; The company he keeps: his friendship with a man @self dislikes, felt on warmth.
 (define-func feel-company (?other ?companion ?cause)
-  (bind (min (stance ?companion warmth) 0.0) ?ill)
+  (bind (min (stance ?companion [k warmth]) 0.0) ?ill)
   (if (< ?ill 0.0)
-      (then (feel-stance ?other warmth (* k-standing-felt-scale (* k-transitive-warmth ?ill)) ?cause))))
+      (then (feel-stance ?other [k warmth] (* k-standing-felt-scale (* k-transitive-warmth ?ill)) ?cause))))
 
 ; Does @self's orientation draw him to ?other's sex? An unknown orientation reads as the common one.
 (define-func drawn-to (?same-sex)
@@ -147,7 +147,7 @@
   (bind (known-age ?other) ?their-age)
   (if (and (substantial ?my-sex) (substantial ?their-sex)
            (drawn-to (= ?my-sex ?their-sex))
-           -{@self (labels-under [k kin-group]) ?other}
+           -{@self (flag-labels kin-group) ?other}
            (or (< ?my-age 0.0) (>= ?my-age k-adult-age))
            (or (< ?their-age 0.0) (>= ?their-age k-adult-age))
            (table-match mate_value_weights gender ?my-sex looks ?w-looks status ?w-status))
@@ -160,7 +160,7 @@
             (then (bind (- ?value (* k-age-gap-penalty (/ (difference ?my-age ?their-age) 10.0))) ?value)))
         (if (> ?value 0.0)
             (then
-              (feel-stance ?other attraction (* ?value k-attraction-felt-scale) ?cause)
+              (feel-stance ?other [k attraction] (* ?value k-attraction-felt-scale) ?cause)
               (cond (case (any {?other attractiveness ?}): ?looks
                       (mint-emotion-caused [k longing] ?other (* k-longing-hours ?value) ?looks))
                     (case (any {?other prestige ?}): ?standing

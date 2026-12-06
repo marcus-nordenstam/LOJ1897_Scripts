@@ -7,7 +7,6 @@
 
 
 (action {@self RUN ?dest}:?RUN
-  (flags salient)
   (inherit WALK)
   (presentation
     (proc-anim procedural_locomotion)

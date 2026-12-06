@@ -62,6 +62,30 @@
   (movement-street-door ?place ?street): ?door
   (relocate ?man (find-spot ?man [/on_floor_of ?street] [/near ?door])))
 
+; Every door of ?place stands wide open.
+(define-func movement-open-doors (?place)
+  (for-each ?door (spatial ?place exits /env)
+    (if (is-a ?door [k door])
+        (then (set-attr ?door opening-status [k ajar])
+              (set-attr ?door open-amount 1.0)))))
+
+; ?man stands in the room ?place's front door opens into from ?street, as near the door as he can.
+(define-func movement-stand-inside-door (?man ?place ?street)
+  (movement-street-door ?place ?street): ?door
+  (relocate ?man (find-spot ?man [/on_floor_of (spatial ?door beyond ?street /env)] [/near ?door])))
+
 ; What @self believes ?who holds in his right hand.
 (define-func movement-right-hand-holds (?who)
   (head (spatial (spatial ?who right-hand) grip)))
+
+; ?who knows ?other by name and where he lives, ?home, every room of it, as a man who has called
+; on a neighbour knows him.
+(define-func household-knows-home (?who ?other ?home)
+  (enter-mind ?who)
+  (observe ?other): ?hk-other
+  (observe ?home): ?hk-home
+  (for-each ?hk-room (spatial ?home rooms /env)
+    (observe ?hk-room))
+  (begin-belief {?hk-other name (attr ?other name)})
+  (begin-belief {?hk-other home ?hk-home})
+  (exit-mind))

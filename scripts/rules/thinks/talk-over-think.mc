@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
-; talk-over (think). @self's part in a talk ends when he has said his leave-taking in it, or when he
-; sees nobody else in it awake - left alone in it, or out of sight of the others: out of sight is out
+; talk-over (think). @self's part in a talk ends when he has said his leave-taking in it, is left
+; alone in it, or, once he has held it k-notice-s, sees nobody else in it awake: out of sight is out
 ; of the talk. While a hail stands in it, its hailer is coming into it, and only his leave-taking ends it.
 ; Nothing he does keeps his part: his body stays with the others for its own reasons
 ; (tasks/take-talk-spot-task.mc), and the talk outlasts anything that draws it away within sight.
@@ -18,9 +18,13 @@
         (effects (clear-participant ?talk)))
       (try
         (when (unsubstantial (bb-public-any ?talk bbk-hail))
-              (poll (>= (elapsed /seconds /float ?part) (* 60.0 k-notice-minutes)))
+              (poll (>= (elapsed /seconds ?part) k-notice-s))
               (poll (sees-nobody-in ?talk)))
-        (effects (clear-participant ?talk))))))
+        (effects (clear-participant ?talk)))
+      ; He looks round once he has held his part k-notice-s, whatever else he is about.
+      (try
+        (when (poll (< (elapsed /seconds ?part) k-notice-s)))
+        (effects (set-think-alarm (+ (time seconds) (- k-notice-s (elapsed /seconds ?part)))))))))
 
 ; (took-leave ?talk ?part) - ?talk's log holds a leave-taking @self said in it since he took his part
 ; ?part in it.

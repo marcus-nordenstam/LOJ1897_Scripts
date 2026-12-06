@@ -19,12 +19,12 @@
             (bb-clear ?denounce bbk-alias)
             (set-outcome ?denounce /succ))))
       (try
-        (when (not (alive ?innocent)))
-        (effects
-          (bb-clear ?denounce bbk-alias)
-          (set-outcome ?denounce /fail)))
+        (role ?innocent {?innocent condition [k dead]}
+          (effects
+            (bb-clear ?denounce bbk-alias)
+            (set-outcome ?denounce /fail))))
       (try
-        (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr)
+        (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr /env)
                                      {@self WRITE ?ltr ? /succ}
                                      -{@self send-mail ?ltr ? /succ}
           (role ?out [k outgoing-mail-stack] (within-place ?out ?my-home)
@@ -33,14 +33,14 @@
               (check (substantial (attr ?ltr destination)))
               (maintain-proposal {@self send-mail ?ltr ?out})))))
       (try
-        (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr)
+        (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr /env)
                                      (unsubstantial (attr ?ltr writing))
           (when (not (bb-any ?denounce bbk-alias)))
           (effects
             (maintain-proposal {@self INVENT-ALIAS [k middle]}:?INVENT-ALIAS
               [/postlude (bb-write ?denounce bbk-alias (bb-read ?INVENT-ALIAS bbk-alias))]))))
       (try
-        (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr)
+        (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr /env)
                                      (unsubstantial (attr ?ltr writing))
           (role ?station [k police-station] {?station address ?station-address}
             (select (policy first-match))

@@ -19,14 +19,16 @@
 ; interval per spell (talk-roster-join / -leave), {<talk> venue <space>} while he is in
 ; it, {<talk> occasion <activity>} when it was started within one.
 ;
-; A TALK STARTED WITHIN AN ACTIVITY is part of it: two men who both take part in an occasion - a
-; wedding, a supper - or in a shift - the barman, his customer at the bar, his co-worker (funcs/activities.mc) -
-; when the one hails the other start their talk within it, and it never competes with that activity;
-; two talks started within one wedding are siblings, and compete as any two of his top-tasks do. Each
-; man records it ONCE, as the talk comes into his mind - the hailer as his
-; hail is made, the man hailed as he hears it - by what he himself takes part in and where he sees the
-; other (note-talk-within), and never changes it: a talk begun outside that walks into the wedding
-; stays outside, and a man joining a talk started within it leaves it there. Task selection reads it through started-within.
+; A TALK STARTED WITHIN AN ACTIVITY: two men who both take part in an occasion - a wedding, a supper -
+; or in a shift - the barman, his customer at the bar, his co-worker (funcs/activities.mc) - when the
+; one hails the other start their talk within it. Each man records it ONCE, as the talk comes into his
+; mind - the hailer as his hail is made, the man hailed as he hears it - by what he himself takes part
+; in and where he sees the other (note-talk-within), and never changes it. What task selection weighs is
+; what the talk is PART OF now (within-activity, funcs/activities.mc): the deepest activity offering
+; conversation that every man in it takes part in - the wedding, then the supper its men sit down to
+; eat together - so it never competes with that activity's own acts; two talks within one wedding are
+; siblings, and compete as any two of his top-tasks do; a talk joined by a man outside the wedding, or
+; walked out of it, is part of it no more.
 ;
 ; A HAIL is a man hailing @self into a talk, the same at both levels of detail and kept on the
 ; boards. It is made IN a talk from its first instant: the one @self is in, else a new one its
@@ -36,8 +38,8 @@
 ; it is taken up. The hail is MADE by its opening, a (formulaic opening-phrase ..) said to @self to
 ; its end: from then the talk's record of him (bbk-hail) says he is hailed and by whom (hailer-in).
 ; He answers on that record - taken as he takes it up, turned-down as he refuses it - and the hailer
-; clears it when his hail is over. It is always answered: he takes up the talk, or declines it for
-; what task selection puts above taking it up (drivers/answer-hail-driver.mc). A new talk a hail
+; clears it when his hail is over. It is always answered: he takes it up or turns it down, for a reason
+; of his or for the act that outbid taking it up (drivers/answer-hail-driver.mc). A new talk a hail
 ; that was never taken up leaves with nobody on it is let go (let-go-talk).
 ;
 ; The funcs at the foot are the player's side, asked by the host: whom he can hail, his
@@ -52,18 +54,20 @@
 (define-func voice-sound (?msg)
   (flip (eq (msg-rider ?msg voice-mod) shout) [k shout] [k speech]))
 
-; (in-shouting-distance ?listener) - ?listener would hear @self shout, as @self knows where he
-; stands - seen, or heard: a sound places the man it came from.
+; (in-shouting-distance ?listener) - ?listener would hear @self shout, where he stands.
 (define-func in-shouting-distance (?listener)
   (in-earshot ?listener [k shout]))
 
 ; (hail-utility ?speaker) - the utility to @self of taking up ?speaker's hail, as a packed utility: an
-; obligation when it is a law officer's, or when he answers to ?speaker -
-; each above a Sunday's church - else a want at its default. What ?speaker is to him is the act's
+; obligation when it is a law officer's, or when he answers to ?speaker - each above a Sunday's church -
+; else what the hail's opening states it is for, as he holds it: money offered him, what taking it is to
+; him (offer-utility, funcs/exchange.mc); else a want at its default. News said as the opening is told
+; by its saying, so it leaves the take-up the price of who hails. What ?speaker is to him is the act's
 ; own utility (act-utility).
 (define-func hail-utility (?speaker)
   (cond (case (matches ?speaker <a-lawman>) (utility obligation k-hail-authority-value))
         (case (matches ?speaker <what-authority-over @self>) (utility obligation k-hail-answers-to-value))
+        (case (gives-opening (hail-line ?speaker @self)) (offer-utility ?speaker))
         (else (utility want k-hail-want-value))))
 
 ; (hail-response ?opening) - the response a hail's opening asks for: a man who introduced
@@ -155,23 +159,25 @@
               ?talk)))
   ?talk)
 
-; (hail-talk ?hailer ?hailed) - the talk whose board holds ?hailer's hail of ?hailed (bbk-hail), or
-; @nothing.
+; (hail-talk ?hailer ?hailed) - the talk whose board holds ?hailer's hail of ?hailed (bbk-hail), as
+; @self knows it, or @nothing: a hail of @self by the opening he heard, any other only in a talk he
+; already knows - the one his own hail was made in, or one he is in.
 (define-func hail-talk (?hailer ?hailed)
   (bind @nothing ?found)
-  (for-each ?talk (bb-public-every ? bbk-hail ?hailed)
+  (for-each ?talk (cond (case (eq ?hailed @self) (bb-public-every ? bbk-hail @self))
+                        (else (bb-public-every ? bbk-hail ?hailed /known)))
     (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed hailer) ?hailer)
         (then (bind ?talk ?found) (break))))
   ?found)
 
-; (talk-with ?partner) - the talk @self and ?partner talk in: ?partner's when he is in one, else the
-; one a hail between the two stands in, either's of the other, else @nothing; a talk is itself, and
-; nobody (a line said to all in earshot) is in none. It is the activity of every line said
-; (actions/SAY.mc), and so of every act whose lines are said to one of its own args.
+; (talk-with ?partner) - the talk @self and ?partner talk in: the one both are in, else the one a hail
+; between the two stands in, either's of the other, else @nothing - a talk ?partner holds without @self
+; is none of his; a talk is itself, and nobody (a line said to all in earshot) is in none. It is the
+; activity a line is said in (actions/SAY.mc): every line is its talk's own act.
 (define-func talk-with (?partner)
   (cond (case (unsubstantial ?partner) @nothing)
         (case (is-a ?partner [k talk]) ?partner)
-        (case (substantial (what-talk ?partner)) (what-talk ?partner))
+        (case (in-same-talk @self ?partner) (what-talk @self))
         (case (substantial (hail-talk @self ?partner)) (hail-talk @self ?partner))
         (else (hail-talk ?partner @self))))
 
@@ -216,24 +222,32 @@
 
 ; (hail-opening ?partner) - the line @self opens his hail of ?partner with: urgent news he means to tell
 ; him (urgent-line) is said AS the opening, so ?partner hears it the moment he is hailed, before he takes
-; the hail up or turns it down; else a greeting. What the line is decides it, never what it is worth.
+; the hail up or turns it down; else a thing he means to offer him, said as a give (a payment or a gift,
+; never a bribe), so ?partner hears what the hail is for; else a greeting. What the line is decides it,
+; never what it is worth.
 (define-func hail-opening (?partner)
   (bind (formulaic opening-phrase greeting) ?opening)
+  (bind @nothing ?give)
   (for-each ?intent (every {@self intent {@self SAY ? ?partner}})
     (bind ?intent.target ?act)
     (bind ?act.target ?line)
     (if (and (not (hail-own-intent ?intent)) (urgent-line ?line))
         (then
           (bind (formulaic opening-phrase urgent_news ?line) ?opening)
-          (break))))
+          (bind @nothing ?give)
+          (break)))
+    (if (and (matches ?line (formulaic offer ?..)) (not (matches ?line (formulaic offer hush))))
+        (then (bind (nth k-formulaic-key-field ?line) ?give))))
+  (if (substantial ?give)
+      (then (bind (formulaic opening-phrase give ?give) ?opening)))
   ?opening)
 
-; (urgent-line ?msg) - the line ?msg tells a fact whose value is urgent (the urgent facet, ontology
+; (urgent-line ?msg) - the line ?msg tells a fact whose value is urgent (the urgent flag, ontology
 ; concepts.mon): news that those close to whom it befell must hear now - a death.
 (define-func urgent-line (?msg)
   (bind @false ?urgent)
   (for-each ?fact (said-clauses ?msg)
-    (if (and (is-kind ?fact.target) (has-facet ?fact.target urgent))
+    (if (and (is-kind ?fact.target) (has-flag ?fact.target urgent))
         (then (bind @true ?urgent) (break))))
   ?urgent)
 
@@ -374,7 +388,7 @@
 
 ; (add-participant ?talk ?act) - @self is a participant of ?talk: his standing on its board is in, in the
 ; same write as his has-more (said-all) when he comes with something to say, and he knows himself a
-; participant of it, caused by ?act that joins him, and where it is held when he did not yet.
+; participant of it, caused by ?act that joins him, and its venue when he did not yet (talk-venue).
 ; Recording the talk he is in already changes nothing. A man is in one talk at a time, and comes into
 ; one only from outside any.
 (define-func add-participant (?talk ?act)
@@ -390,14 +404,40 @@
       (then
         (begin-belief {?talk participant @self /caused_by ?act})))
   (if (unsubstantial (any {?talk venue ?}))
-      (then (begin-belief {?talk venue (spatial @self space)}))))
+      (then (begin-belief {?talk venue (talk-venue ?talk ?act.target)}))))
+
+; (talk-venue ?talk ?partner) - where ?talk is held as @self comes into it: the smallest space holding him,
+; the others in it and ?partner, whom he joins it with, as he knows where each is - the room, almost
+; always, indoors; the house when they stand in two of its rooms.
+(define-func talk-venue (?talk ?partner)
+  (bind (spatial @self space) ?tv-space)
+  (repeat k-talk-venue-climb
+    (if (and (substantial ?tv-space) (not (holds-talkers ?tv-space ?talk ?partner)))
+        (then (bind (space-above ?tv-space) ?tv-space))))
+  ?tv-space)
+
+; How many spaces up from his own the venue of a talk he joins is sought: room, unit, building, out of doors.
+(define-const k-talk-venue-climb 3)
+
+; (holds-talkers ?space ?talk ?partner) - ?partner and every participant of ?talk are within ?space.
+(define-func holds-talkers (?space ?talk ?partner)
+  (bind (within-venue ?partner ?space) ?ht-holds)
+  (for-each ?ht-participant (talk-participants ?talk)
+    (if (not (within-venue ?ht-participant ?space))
+        (then (bind @false ?ht-holds) (break))))
+  ?ht-holds)
+
+; (space-above ?space) - the space ?space lies within: a room's unit or building, a unit's building, a
+; building's surroundings; @nothing.
+(define-func space-above (?space)
+  (cond (case (is-a ?space [k room]) (place-holding ?space))
+        (case (is-a ?space [k unit]) (tolerate (spatial ?space building)))
+        (else (tolerate (spatial ?space space)))))
 
 ; (started-within ?activity) - the activity ?activity was started within, as @self holds it: the
 ; occasion or shift a talk was begun in (note-talk-within), the wedding or shift a meal at a table was
-; begun in (thinks/table-meal-think.mc), or @nothing. Task selection follows it up to the
-; activity started within none, the activity's lineage: two top-tasks never compete when one's activity
-; is the other's or in its lineage; two siblings within one parent do.
-(define-func /activity-parent started-within (?activity)
+; begun in (thinks/table-meal-think.mc), or @nothing.
+(define-func started-within (?activity)
   (bind (any {?activity occasion ?}) ?within)
   (flip (is-belief ?within) ?within.target @nothing))
 
@@ -421,14 +461,15 @@
 ; named his business, OWES him a hail of his own once the act he named no longer runs (owe-hail-back,
 ; reflexes/obligation-hail.mc, drivers/hail-obligation-driver.mc); the curt refusal is a rebuff and owes
 ; nothing. A line he says to him in a talk they share, by either
-; man's hail, discharges what he owes. A reply he owes is no obligation of this kind: it lives on the
+; man's hail, discharges what he owes, and so does his hail of him turned down: he came back, and what
+; he owed is paid. A reply he owes is no obligation of this kind: it lives on the
 ; line's record in the talk it was said in, and goes with that talk (bbk-line, boards/talk.mc).
 
-; (busy-reason ?msg) - what the line ?msg gives as its speaker's business: the act a refusal or an
-; excuse names, or busy, or in_talk, for a refusal naming none; @nothing for any other line - weary
-; of company, a bye, a question refused.
+; (busy-reason ?msg) - what the line ?msg gives as its speaker's business: the act a refusal, an
+; offer refused or an excuse names, or busy, or in_talk, for a refusal naming none; @nothing for any other
+; line - weary of company, a bye, a question refused, money he will not take.
 (define-func busy-reason (?msg)
-  (cond (case (matches ?msg (formulaic refusal ?..))
+  (cond (case (or (matches ?msg (formulaic refusal ?..)) (matches ?msg (formulaic offer-refusal ?..)))
               (bind (nth k-formulaic-key-field ?msg) ?reason)
               (flip (or (is-clause ?reason) (matches ?reason busy) (matches ?reason in_talk)) ?reason @nothing))
         (case (matches ?msg (formulaic leave-taking excuse ?..)) (nth k-formulaic-payload-field ?msg))
@@ -488,14 +529,14 @@
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
 ; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned
 ; down, and to each man of the talk he leaves whom he leaves alone in it with more to say, or whose line
-; to him still waits on its reply (left-owed) - but one he is averse to, whom it rebuffed, and one whose
-; hail said what he wanted with its opening (errand-told). A talk its man had nothing more to say in is
-; over, and leaving it owes him nothing.
+; to him still waits on its reply (left-owed) - but one he is averse to, whom it rebuffed, one whose
+; hail said what he wanted with its opening (errand-told), and one whose hail came back to him, owing
+; him (returns-call). A talk its man had nothing more to say in is over, and leaving it owes him nothing.
 (define-func owe-hail-back (?SAY ?audience)
   (bind (flip (is-a ?audience [k talk]) (talk-participants ?audience) [?audience]) ?owed)
   (for-each ?man ?owed
     (if (and (neq ?man @self) (not (averse-to ?man)) (left-owed ?audience ?man)
-             (not (errand-told ?SAY ?man)))
+             (not (errand-told ?SAY ?man)) (not (returns-call ?SAY ?man)))
         (then
           (end-belief {@self obligation {@self hail ?man} ?man})
           (begin-belief {@self obligation {@self hail ?man} ?man /caused_by ?SAY})))))
@@ -524,20 +565,41 @@
         (then (bind @true ?owed) (break))))
   ?owed)
 
-; (errand-told ?SAY ?man) - the talk the busy line ?SAY was said in was opened by ?man's hail of @self
-; telling him something - news said as the opening - so what ?man wanted of him is said, and no hail
-; back is owed for it.
+; (errand-told ?SAY ?man) - what ?man wanted of @self was said before the busy line ?SAY turned it
+; down: ?SAY refuses a thing ?man offered him, or the talk it was said in was opened by ?man's hail of
+; @self stating its purpose - news said as the opening, or a give - so no hail back is owed for it.
 (define-func errand-told (?SAY ?man)
   (bind (said-in ?SAY) ?talk)
-  (bind @false ?told)
-  (if (substantial ?talk)
+  (bind (matches ?SAY.target (formulaic offer-refusal ?..)) ?told)
+  (if (and (not ?told) (substantial ?talk))
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self)
                    (matches ?line.target (formulaic opening-phrase ?..))
-                   (not (empty (said-clauses ?line.target))))
+                   (or (not (empty (said-clauses ?line.target)))
+                       (matches ?line.target (formulaic opening-phrase give ?..))))
               (then (bind @true ?told) (break))))))
   ?told)
+
+; (returns-call ?SAY ?man) - the hail the busy line ?SAY turns down was ?man coming back to @self: the
+; busy hold @self had of him, for a line of his naming his business, ended with that hail's opening. What
+; ?man came for is what @self wanted of him, his own errand, so turning him down owes him nothing.
+(define-func returns-call (?SAY ?man)
+  (bind (replied-line ?SAY) ?opening)
+  (bind (any {?man busy ? /past /most_recent}) ?busy)
+  (if (and (is-belief ?opening) (is-belief ?busy))
+      (then (bind ?busy.target ?line)
+            (and (is-belief ?line) (is-clause (named-business ?line.target))
+                 (>= (end-time ?busy) (start-time ?opening))))
+      (else @false)))
+
+; (turns-down-hail-of-mine ?msg) - the line ?msg turns down a hail of @self's: a refusal or a rebuff
+; said in reply to his opening.
+(define-func turns-down-hail-of-mine (?msg)
+  (bind (replied-to ?msg) ?opening)
+  (and (is-belief ?opening) (eq ?opening.subject @self)
+       (matches ?opening.target (formulaic opening-phrase ?..))
+       (or (matches ?msg (formulaic refusal ?..)) (matches ?msg (formulaic rebuff ?..)))))
 
 ; (new-talk) - a new talk, a shared object, for @self to join. Taking up a hail
 ; makes one when neither man is in a talk.
@@ -693,7 +755,8 @@
   (is-belief (what-reply ?speaker ?said)))
 
 ; (what-inquiry ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: a fact clause
-; is searched, (any ?fact) - the rest of a reported man's name, {G name >[n Tom]}, asks for the name
+; is searched, (any ?fact) - an episode with an @unknown start asks when it began, as when-began does;
+; the rest of a reported man's name, {G name >[n Tom]}, asks for the name
 ; alone, "Tom who?"; a reported man is asked after himself: which one he is, (which ?fact @self), of
 ; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
 ; none could be.
@@ -701,14 +764,28 @@
   (cond (case (and (is-object ?fact) (substantial (held-name ?fact)) (= (held-namesakes ?fact) 0))
               (qs /utterable (who-is ?fact @self)))
         (case (is-object ?fact) (qs /utterable (which ?fact @self)))
+        (case (and (is-clause ?fact) (unknown (start-time ?fact)))
+              (bind (episode-asked ?fact) ?episode)
+              (qs /utterable (reckoned-time (any ?episode))))
         (case (is-object (named-whom ?fact)) (qs /utterable (any ?fact).target))
         (else (qs /utterable (any ?fact)))))
 
+; (episode-asked ?fact) - the episode the fact clause ?fact tells, as a when-question asks it: past, at its
+; place, at no time.
+(define-func episode-asked (?fact)
+  (bind ?fact.label ?label)
+  (bind (flip (is-object (place-of ?fact)) (place-of ?fact) @nothing) ?place)
+  {?fact.subject /past ?label ?fact.target /at ?place})
+
 ; (asked-in ?question) - what the question func ?question asks after: the clause of the description its
-; search takes, else its first argument, the man it names.
+; search takes, what the search it is asked of asks after (when-began's (reckoned-time (any {..}))), else
+; its first argument, the man it names.
 (define-func asked-in (?question)
   (bind (nth 1 ?question) ?asked)
+  (bind (clausify ?question) ?searched)
   (cond (case (is-list ?asked) (head ?asked))
+        (case (and (not (is-clause ?asked)) (not (is-object ?asked)) (not (is-kind ?asked)) (is-clause ?searched))
+              ?searched)
         (else ?asked)))
 
 ; (asked-of ?qs) - what the question ?qs (what-inquiry) asks after (asked-in).
@@ -747,13 +824,19 @@
   (and (substantial ?talk) (eq (said-in ?line) ?talk)))
 
 ; (askable ?who ?fact) - @self may ask ?who for the fact clause ?fact, or which man ?fact is: he could
-; know it, @self does not take him not to know it - of a man, anything but his name - and he has not
-; refused to tell @self it.
+; know it, or @self takes him to know of it (a clause he told @self, or heard told), @self does not
+; take him not to know it - of a man, anything but his name - and he has not refused to tell @self it.
 (define-func askable (?who ?fact)
-  (and (could-know ?who ?fact)
+  (and (or (could-know ?who ?fact) (knows-of ?who ?fact))
        (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact))))
        (not (and (is-object ?fact) (knows /not ?who {?fact !name ?})))
        (none {?who withhold ?fact @self})))
+
+; (knows-of ?who ?fact) - @self takes ?who to know of the fact clause ?fact (knows): who told him of it may
+; tell him more of it ("when was that?").
+(define-func knows-of (?who ?fact)
+  (bind (cond (case (is-clause ?fact) (knows ?who ?fact)) (else @unknown)) ?known)
+  (and (neq ?known @unknown) (neq ?known @false)))
 
 ; (could-ask ?who ?fact) - @self could ask ?who for ?fact now: a man he has met, wherever he is - one
 ; known only by report or imagined can be sought out by nobody - whom he is talking with or may hail,
@@ -783,7 +866,7 @@
   (if (and (is-object ?hearer) (is-a ?hearer [k human]) (neq ?hearer @self))
       (then (set-knows ?hearer ?fact ?SAY))))
 
-; (in-earshot-here) - everyone in @self's space he holds to be within earshot of him.
+; (in-earshot-here) - everyone @self holds to be in his space who is within earshot of him.
 (define-func in-earshot-here ()
   (bind [] ?heard)
   (for-each ?person (spatial (spatial @self space) contents [k human])
@@ -1011,7 +1094,7 @@
   (if (matches ?SAY.target (qs ?..))
       (then (record-heard ?SAY ?talk))
       (else
-        (bind (tolerate (adopt-msg /waited ?SAY ?talk)) ?out)
+        (bind (tolerate (adopt-msg /waited /described ?SAY ?talk)) ?out)
         (if (is-list ?out)
             (then (for-each ?fact ?out (absorb-heard-fact ?fact ?SAY)))
             (else (absorb-heard-fact ?out ?SAY))))))
@@ -1122,12 +1205,19 @@
 ; (did-not-know), with what it made him feel, read off the feeling it caused
 ; (reflexes/reactions.mc), or, feeling nothing for a misfortune, the condolence a courteous man
 ; offers. A formulaic, so no hearer takes anything from it. @nothing when he took nothing from
-; the line. A statement that presses him on a crime of his is answered as a claim (honest-reply).
+; the line. A statement that presses him on a crime of his, or tells of him what his own memory
+; says is false, is answered as a claim (honest-reply); one that calls a thing it points at by a kind
+; it is not is answered by naming it right: "That knife is not a sweater." (Marcus, F8.11 (a)).
 (define-func statement-reply (?line)
   (bind (told-fact ?line) ?fact)
+  (bind (misnamed ?line.target) ?misnamed)
   (bind @nothing ?reply)
   (cond
-    (case (pressing-statement ?line)
+    (case (is-list ?misnamed)
+      (bind (nth 0 ?misnamed) ?thing)
+      (bind (nth 1 ?misnamed) ?kind)
+      (bind (msg /utterable /reply {?thing /not isa ?kind}) ?reply))
+    (case (or (pressing-statement ?line) (told-false-of-me ?line))
       (bind (honest-reply ?line) ?reply))
     (case (is-belief ?fact)
       (bind (flip (learned-before ?fact ?line) already-knew did-not-know) ?knowing)
@@ -1147,42 +1237,111 @@
 ; funcs/links.mc): it says what ties him or a thing of his to it.
 (define-func pressing-statement (?line)
   (bind @false ?pressing)
-  (for-each ?crime (every {@self (facet-labels reportable-crime) ? /ever})
+  (for-each ?crime (crimes-done)
     (if (pressed-by ?line ?crime) (then (bind @true ?pressing) (break))))
   ?pressing)
 
-; (honest-reply ?line) - the honest reply to the statement ?line that presses @self (Marcus
-; 2026-12-03, F8.4 (a)), over the claims he took in from it (told-claims, funcs/links.mc): No, when
-; he holds a claim of it false; when he held every claim before the line, Yes, or the belief of his
-; that bears one out when it is kept for a crime, so the vet weighs what conceding it tells; else he
-; does not know. The vet (formulate-utterance, funcs/utterance.mc) weighs it like any answer, so the
-; denial, the excuse and the refusal are its rewordings; the confession is confess-intender's reply to
-; the same line.
-(define-func honest-reply (?line)
-  (bind @true ?known)
-  (bind @false ?denied)
-  (bind @nothing ?kept)
+; (told-false-of-me ?line) - the statement ?line tells @self something of himself his own memory says
+; is false (contradicting, funcs/lies.mc): "Joseph Lane knows you were not at the Red Lion" to a man
+; who drank there till ten.
+(define-func told-false-of-me (?line)
+  (bind @false ?false)
   (for-each ?told (told-claims ?line)
+    (if (and (is-object ?told.subject) (eq ?told.subject @self) (not (empty (contradicting ?told @nothing))))
+        (then (bind @true ?false) (break))))
+  ?false)
+
+; (honest-reply ?line) - the honest reply to the statement ?line that presses @self (Marcus
+; 2026-12-03, F8.4 (a)) or tells of him what he holds false, over the claims he took in from it
+; (told-claims, funcs/links.mc): No, when he holds a claim of it false, with what his memory holds
+; instead ("No, and I went for a drink."), or, for a claim that he was NOT somewhere, which a bare No would
+; seem to grant, where his memory puts him said as a whereabouts ("I was at the Red Lion.", bearing-said);
+; what bears out a claim he held before the line when it is
+; kept for a crime or completes a link to one for its speaker (link-completed, Marcus 2026-12-03,
+; ruling 4 (i)), whatever else the line claims, so the vet weighs what conceding it tells; when he
+; held every claim before the line, Yes; when
+; every claim he held nothing of before is one he cannot test - not of himself - and took in on the
+; speaker's word as likely or better, "I dare say", granting it as likely (ruling 4 (ii)); else he does
+; not know, as when he took in nothing. The vet (formulate-utterance, funcs/utterance.mc) weighs it like
+; any answer, so the denial, the excuse and the refusal are its rewordings; the confession is
+; confess-intender's reply to the same line.
+(define-func honest-reply (?line)
+  (bind (told-claims ?line) ?claims)
+  (bind (not (empty ?claims)) ?known)
+  (bind ?known ?granted)
+  (bind @false ?denied)
+  (bind @nothing ?correction)
+  (bind @nothing ?corrected)
+  (bind @nothing ?kept)
+  (for-each ?told ?claims
+    (bind (contradicting ?told @nothing) ?against)
     (bind (held-before ?told ?line) ?held)
-    (cond (case (contradicted ?told @nothing) (bind @true ?denied))
-          (case (is-belief ?held) (if (crime-kept ?held) (then (bind ?held ?kept))))
-          (else (bind @false ?known))))
-  (cond (case ?denied (msg /utterable /reply @false))
-        (case (and ?known (is-belief ?kept)) (msg /utterable /reply ?kept))
+    (cond (case (not (empty ?against))
+                (bind @true ?denied)
+                (for-each ?memory ?against
+                  (if (and (unsubstantial ?correction) (says-so ?memory))
+                      (then (bind ?memory ?correction) (bind ?told ?corrected)))))
+          (case (is-belief ?held)
+                (if (or (crime-kept ?held) (substantial (link-completed ?held ?line.subject)))
+                    (then (bind (bearing-said ?told ?held) ?kept))))
+          (else
+            (bind @false ?known)
+            (if (not (grantable ?told)) (then (bind @false ?granted))))))
+  (bind (cond (case (and ?denied (is-belief ?correction) (not (says-so ?corrected))) (bearing-said ?corrected ?correction))
+              (else @nothing))
+        ?restated)
+  (cond (case (substantial ?restated) (msg /utterable /reply ?restated))
+        (case (and ?denied (is-belief ?correction)) (msg /utterable /reply @false ?correction))
+        (case ?denied (msg /utterable /reply @false))
+        (case (substantial ?kept) (msg /utterable /reply ?kept))
         (case ?known (msg /utterable /reply @true))
+        (case ?granted (msg /utterable /reply @likely))
         (else (msg /utterable /reply @unknown))))
 
+; (bearing-said ?told ?held) - what @self says bears out the claim ?told by his belief ?held: for a
+; claim of where its subject was or was not, where ?held puts him, as a whereabouts answer says it (so
+; the vet can move it, elsewhere-lies); else ?held itself.
+(define-func bearing-said (?told ?held)
+  (bind (place-of ?held) ?place)
+  (bind ?held.subject ?subject)
+  (bind @unknown ?unsaid)
+  (bind (start-time ?held) ?start)
+  (bind (end-time ?held) ?end)
+  (flip (and (unknown ?told.label) (is-object ?place))
+        {?subject ?unsaid ?unsaid ?unsaid /at ?place /i ?start ?end}
+        ?held))
+
+; (grantable ?told) - the claim ?told, one @self took in from a line, is one he cannot test - not of
+; himself, whose own memory would say - and holds on the speaker's word as likely or better.
+(define-func grantable (?told)
+  (and (not (and (is-object ?told.subject) (eq ?told.subject @self)))
+       (>= (certainty-rank (belief-certainty ?told)) 1)))
+
 ; (held-before ?told ?line) - a belief @self held before the line ?line that bears out ?told, a claim
-; he took in from it: one saying it (beliefs-saying), or, for a claim of where its subject was and
-; nothing more, an act of his there then; @nothing when he held none.
+; he took in from it: one saying it (beliefs-saying), a state of it holding at any time its claim
+; overlaps ("this knife made the wound" of the knife he stabbed with), or, for a claim of where its
+; subject was and nothing more, an act of his there then - for one of where he was not, an act of his
+; then at a place apart; @nothing when he held none.
 (define-func held-before (?told ?line)
   (bind @nothing ?held)
   (bind ?told.subject ?subject)
   (bind (place-of ?told) ?place)
+  (bind (what-interval ?told) ?when)
   (bind (beliefs-saying (clausify ?told)) ?bearing)
+  (if (and (not (is-act ?told)) (not (unknown ?told.label)) (says-so ?told))
+      (then
+        (bind ?told.label ?label)
+        (bind (flip (unknown ?told.target) ? ?told.target) ?target)
+        (bind (flip (unknown ?told.auxiliary) ? ?told.auxiliary) ?auxiliary)
+        (bind (concat ?bearing (every {?subject ?label ?target ?auxiliary /during ?when /maybe-during} [/limit k-memories-weighed]))
+              ?bearing)))
   (if (and (unknown ?told.label) (is-object ?place))
-      (then (bind (concat ?bearing (every {?subject ? ? /at ?place /during (what-interval ?told)} [/limit k-memories-weighed]))
-                  ?bearing)))
+      (then (cond (case (says-so ?told)
+                        (bind (concat ?bearing (every {?subject ? ? /at ?place /during ?when} [/limit k-memories-weighed]))
+                              ?bearing))
+                  (else
+                    (for-each ?then (every {?subject ? ? /during ?when} [/limit k-memories-weighed])
+                      (if (apart-places ?place (place-of ?then)) (then (bind (concat ?bearing ?then) ?bearing))))))))
   (for-each ?belief ?bearing
     (if (and (says-so ?belief) (learned-before ?belief ?line)) (then (bind ?belief ?held) (break))))
   ?held)
@@ -1225,11 +1384,11 @@
   ?flirted)
 
 ; (agenda-for ?talk) - @self still has something to say in ?talk: a line he means to say to someone
-; in it, a dialogue task of his still runs there, or a dialogue-line of some class is waiting for
-; someone in it - the union over the classes, news only for a friend, the one man catch-up-driver
-; tells it to. A line to the talk as a whole is his leave-taking.
+; in it, a dialogue task of his proposed there, running or outbid, or a dialogue-line of some class is
+; waiting for someone in it - the union over the classes, news only for a friend, the one man
+; catch-up-driver tells it to. A line to the talk as a whole is his leave-taking.
 (define-func agenda-for (?talk)
-  (bind (or (substantial (any {@self smalltalk|flirt ? ?talk}))
+  (bind (or (not (empty (proposals {@self smalltalk|flirt ? ?talk})))
             (and (substantial (any {@self unease ?talk})) (substantial (smalltalk-line ?talk))))
         ?more)
   (if (not ?more)
@@ -1237,7 +1396,8 @@
         (for-each ?participant (talk-participants ?talk)
           (if (and (neq ?participant @self)
                    (or (substantial (any {@self intent {@self SAY ? ?participant}}))
-                       (substantial (any {@self inquire|respond|catch-up|tell-gossip|get-acquainted ?participant ?}))
+                       (not (empty (proposals {@self inquire|respond|catch-up|tell-gossip|get-acquainted|pay|receive ?participant ?})))
+                       (not (empty (proposals {@self give ? ?participant})))
                        (wants-to-ask ?participant)
                        (and (substantial (any {@self (labels-named-under [k friend-ties]) ?participant}))
                             (news-worth-telling ?participant))
@@ -1252,11 +1412,12 @@
 (define-func reckoning-anchor-of (?episode)
   (reckoning-anchor ?episode (episodes-around @self ?episode) (episodes-around ?episode.subject ?episode)))
 
-; ?who's episodes within k-reckoning-lookback-hours of ?episode's start, before or after it.
+; What ?who was doing within k-reckoning-lookback-hours of ?episode's start, before or after it: his acts
+; there, each the top of its chain.
 (define-func episodes-around (?who ?episode)
-  (every {?who ? ? /during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
-                                     (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h)))
-         /maybe-during}))
+  (top-acts <{?who ? ? /during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
+                                         (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h)))
+             /maybe-during}>:@o))
 
 ; (reckoned-time ?episode) - when @self says ?episode began, as a beat says it, the time and the episode:
 ; the time he remembers, and, once he no longer knows it exactly, the time he reckons from an episode on
@@ -1473,9 +1634,21 @@
 ; (player-line ?line ?owed) - ?line as the player says it: when it answers ?owed, the man's question
 ; he owes a reply (owed-question), a reply to it, as a man's own answer is (answer-to).
 (define-func player-line (?line ?owed)
-  (cond (case (and (is-belief ?owed) (matches ?line (msg ?..)))
+  (cond (case (and (is-belief ?owed) (matches ?line (msg ?..)) (answers-question ?line ?owed.target))
               (as-reply-to (add-func-qual ?line /reply) ?owed))
         (else ?line)))
+
+; (answers-question ?line ?qs) - the line ?line answers the question ?qs: a bare value, which says no
+; clause of its own, or a fact of what it asks. "This knife is yours" or "Joseph Lane knows ..", said
+; to "What do people call you?", answers nothing: it is a line of its own.
+(define-func answers-question (?line ?qs)
+  (bind (clausify (nth k-msg-first-content-field ?qs)) ?asked)
+  (bind (said-clauses ?line) ?said)
+  (bind (or (not (is-clause ?asked)) (empty ?said)) ?answers)
+  (if (not ?answers)
+      (then (for-each ?clause ?said
+              (if (eq ?clause.label ?asked.label) (then (bind @true ?answers) (break))))))
+  ?answers)
 
 ; (player-goodbye ?npc) - the player leaves the talk with ?npc, and the answer is
 ; the line he takes his leave with. He comes off its board and its has-more set, and his hail of
@@ -1505,8 +1678,8 @@
 
 (define-const k-hail-authority-value 900.0)
 
-; What a partner's claims on him and a parting just past cost a pursuit in talk are fractions of
-; (pursuit-cost): the want band's default.
+; What a partner's claims on him and a parting just past cost seeking him out in talk are fractions
+; of (pursuit-cost): the want band's default.
 (define-const k-pursuit-value 500.0)
 
 ; Once parted, pursuing a partner has its full utility again only after this long, from this floor.
@@ -1539,7 +1712,7 @@
 ; @nothing.
 (define-func occasion-held-here-today ()
   (bind @nothing ?ohh-occasion)
-  (for-each ?ohh-venue (every {[k occasion] venue (spatial @self building)})
+  (for-each ?ohh-venue (every {^occasion venue (spatial @self building)})
     (bind ?ohh-venue.subject ?ohh-each)
     (for-each ?ohh-held (every {?ohh-each held-on ?})
       (if (held-today ?ohh-held.target)

@@ -1,0 +1,382 @@
+; ----------------------------------------------------------------------------
+; terms - terms told and lived under (relationship plan, the hearer's side). Each scenario seeds the
+; terms both men hold, as a coerce or a father's word would leave them, and the coins a man has to
+; pay with; nothing here proposes (mlint gauntlet-purity). The funcs are written once here;
+; terms-jump.mc runs them under the jump clock; terms-real.mc runs its first minutes under the real
+; clock, where what happens within them is judged: the payment, the meaning to pay, the holding back
+; and the defiance.
+;
+; A DEMAND, pay or be exposed:
+;   pays       - a man carrying coins enough that paying costs him less than his name goes to the
+;                blackmailer and pays him his price in time, and is not exposed. The blackmailer,
+;                handed what he asked, holds his terms met; the payer judges them kept once their time
+;                has passed, trusts him the more, and no longer holds them.
+;   misses     - a man as able to pay means to, but the blackmailer is at his work, where the payer
+;                does not know to look, and the deadline is the morning: he calls at his house, finds
+;                nobody, calls again, and the morning passes unpaid. The blackmailer exposes him.
+;   refuses    - the same threat to a man whose coins are worth more to him than what exposure costs
+;                him: he never pays, and at the deadline the blackmailer names his liaison to his face.
+;                He judges the terms kept - the outcome followed what he did - trusts the blackmailer's
+;                word the more, and no longer holds them.
+; A PROHIBITION, wed and be cut off:
+;   holds-back - a son bound to wed a girl he does not care for holds back while his father's word
+;                stands: he never goes to propose, and his intent to wed stands.
+;   defies     - a son bound to wed a girl dear to him, his father of the lower class: what he would
+;                lose weighs less than she does, and he goes to propose.
+;   goes-ahead - a son like the one who holds back, his father's word given for the morning alone:
+;                once it has passed he goes to propose.
+; DISINHERITANCE:
+;   cut-off    - a widowed father, living alone, holds that his elder son is cut off if he weds; the
+;                son wed, and lives with his bride. The father rewrites his will, which named that son,
+;                for the younger, and goes to tell the elder, who learns it. Disinheriting is lawful:
+;                nothing in it makes him mean to buy the son's silence.
+;   sole-heir  - a father whose only son wed against his word, a friend his one other tie: the will he
+;                rewrites names the friend, never the son.
+; ----------------------------------------------------------------------------
+
+(include "gauntlet-helpers.mc")
+
+; The days past the first lived day a demand gives: the deadline is the Tuesday.
+(define-const k-terms-gauntlet-grace-days 1)
+; The hour of the first lived day by which the man who misses has to pay, and the son who goes ahead
+; holds back.
+(define-const k-terms-gauntlet-morning-hour 10)
+; The coins a demand names.
+(define-const k-terms-gauntlet-price 20)
+
+; The coins each threatened man carries: enough that paying is cheap, and too few to part with.
+(define-const k-terms-gauntlet-rich-coins 200)
+(define-const k-terms-gauntlet-poor-coins 40)
+; How far the father's word and his son's wedding lie in the past, and how long a father's word stands.
+(define-const k-terms-gauntlet-word-days 30)
+(define-const k-terms-gauntlet-wed-days 1)
+; How dear the girl a defiant son is bound to wed is to him, felt on care and on esteem.
+(define-const k-terms-gauntlet-dear-felt 4.0)
+
+; The first lived day's instant at ?hour o'clock.
+(define-func terms-first-day-at (?hour)
+  (- (next-end (day-interval (next-lived-date (time date))) (time seconds)) (seconds (- 24 ?hour) h)))
+
+; The day after the first the run lives, whole: a demand's deadline.
+(define-func terms-day-deadline ()
+  (day-interval (+ (next-end (day-interval (next-lived-date (time date))) (time seconds)) (seconds k-terms-gauntlet-grace-days d))))
+
+; The first lived day's morning, to its hour.
+(define-func terms-morning-deadline ()
+  (bind (terms-first-day-at k-terms-gauntlet-morning-hour) ?morning)
+  (between ?morning ?morning))
+
+; A month hence, whole: a father's word that outlasts the run.
+(define-func terms-month-deadline ()
+  (day-interval (+ (time seconds) (seconds k-terms-gauntlet-word-days d))))
+
+; ?maker has threatened to expose ?victim unless he pays him the gauntlet's price by ?deadline: both
+; hold the threat.
+(define-func terms-threaten (?maker ?victim ?deadline)
+  (bind (between (time seconds) (deadline-end ?deadline)) ?window)
+  (enter-mind ?victim)
+  (observe ?maker): ?tt-maker
+  (begin-belief {?tt-maker terms @self (consequence -{@self pay ?tt-maker <a-coin-pile k-terms-gauntlet-price> /succ /during ?window} {?tt-maker expose @self} ?deadline)})
+  (exit-mind)
+  (enter-mind ?maker)
+  (observe ?victim): ?tt-victim
+  (begin-belief {@self terms ?tt-victim (consequence -{?tt-victim pay @self <a-coin-pile k-terms-gauntlet-price> /succ /during ?window} {@self expose ?tt-victim} ?deadline)})
+  (exit-mind))
+
+; ?maker knows ?victim for the lover of ?lover, whom he knows by name.
+(define-func terms-knows-liaison (?maker ?victim ?lover)
+  (enter-mind ?maker)
+  (observe ?victim): ?tl-victim
+  (observe ?lover): ?tl-lover
+  (begin-belief {?tl-lover name (attr ?lover name)})
+  (begin-belief {?tl-victim lover ?tl-lover})
+  (exit-mind))
+
+; ?man works in ?room the first lived day's morning, and stands there at its start.
+(define-func terms-at-work (?man ?room)
+  (relocate ?man (find-spot ?man [/on_floor_of ?room]))
+  (attr (spatial ?room building /env) address): ?address
+  (enter-mind ?man)
+  (o [k org] [n Terms Works]): ?org
+  (begin-belief {?org name [n Terms Works]})
+  (begin-belief {?org workplace ?address})
+  (o [k job] {org ?org}): ?job
+  (begin-belief {?job org ?org})
+  (begin-belief {@self job ?job})
+  (begin-belief {?job working-hours (weekly [monday] #6:00 #13:00)})
+  (exit-mind))
+
+; ?father holds ?son his son, and has said ?son is cut off if he weds by ?deadline; both hold it.
+(define-func terms-forbid-wedding (?father ?son ?deadline)
+  (bind (between (time seconds) (deadline-end ?deadline)) ?window)
+  (enter-mind ?father)
+  (observe ?son): ?tf-son
+  (begin-belief {@self child ?tf-son})
+  (begin-belief {@self terms ?tf-son (consequence (every {?tf-son wed ? /during ?window}) {@self disinherit ?tf-son} ?deadline)})
+  (exit-mind)
+  (enter-mind ?son)
+  (observe ?father): ?tf-father
+  (begin-belief {?tf-father child @self})
+  (begin-belief {?tf-father terms @self (consequence (every {@self wed ? /during ?window}) {?tf-father disinherit @self} ?deadline)})
+  (exit-mind))
+
+; ?son is bound to wed ?bride, whose home ?home he knows; ?felt is how dear she is to him.
+(define-func terms-bound-to-wed (?son ?bride ?home ?felt)
+  (household-knows-home ?son ?bride ?home)
+  (enter-mind ?son)
+  (observe ?bride): ?tb-bride
+  (begin-belief {@self obligation {@self wed ?tb-bride} ?tb-bride})
+  (if (> ?felt 0.0)
+      (then (feel-stance ?tb-bride [k care] ?felt)
+            (feel-stance ?tb-bride [k esteem] ?felt)))
+  (exit-mind))
+
+; ?father holds ?elder his son, by name, and ?younger too unless he is @nothing; his last will was
+; written for ?elder; he has said ?elder is cut off if he weds, and ?elder wed ?bride a day ago.
+(define-func terms-cut-off (?father ?elder ?younger ?bride)
+  (bind (time seconds) ?now)
+  (enter-mind ?father)
+  (observe ?elder): ?tc-elder
+  (observe ?bride): ?tc-bride
+  (if (substantial ?younger)
+      (then (observe ?younger): ?tc-younger
+            (begin-belief {?tc-younger name (attr ?younger name)})
+            (begin-belief {@self child ?tc-younger})))
+  (begin-belief {?tc-bride name (attr ?bride name)})
+  (begin-belief {@self child ?tc-elder})
+  (debug-implant-act {@self write-will ?tc-elder} (- ?now (seconds k-terms-gauntlet-word-days d)) /succ)
+  (bind (between (- ?now (seconds k-terms-gauntlet-word-days d)) (+ ?now (seconds k-terms-gauntlet-word-days d))) ?window)
+  (begin-belief {@self terms ?tc-elder (consequence (every {?tc-elder wed ? /during ?window}) {@self disinherit ?tc-elder} @ongoing)})
+  (bind (- ?now (seconds k-terms-gauntlet-wed-days d)) ?wed)
+  (begin-belief {?tc-elder wed ?tc-bride /succ /i ?wed ?wed})
+  (exit-mind))
+
+; ?man holds ?friend a friend, by name.
+(define-func terms-befriend (?man ?friend)
+  (enter-mind ?man)
+  (observe ?friend): ?tb-friend
+  (begin-belief {?tb-friend name (attr ?friend name)})
+  (debug-befriend ?tb-friend)
+  (exit-mind))
+
+(define-func terms-startup ()
+  (seed_property)
+  (nth 0 (env-entities [k pub-building])): ?pub-a
+  (nth 1 (env-entities [k pub-building])): ?pub-b
+  (spatial ?pub-a space /env): ?town-a
+  (spatial ?pub-b space /env): ?town-b
+
+  (movement-nth-home ?town-a 0): ?payer-home
+  (make-human ?payer-home [k lower] [k male]): ?payer
+  (cast payer ?payer)
+  (movement-nth-home ?town-a 1): ?payee-home
+  (make-human ?payee-home [k lower] [k male]): ?payee
+  (cast payee ?payee)
+  (pile-add (attr ?payer carrying-cash-pile) k-terms-gauntlet-rich-coins)
+  (household-knows-home ?payer ?payee ?payee-home)
+
+  (movement-nth-home ?town-a 2): ?refuser-home
+  (make-human ?refuser-home [k lower] [k male]): ?refuser
+  (cast refuser ?refuser)
+  (movement-nth-home ?town-a 3): ?exposer-home
+  (make-human ?exposer-home [k lower] [k male]): ?exposer
+  (cast exposer ?exposer)
+  (movement-nth-home ?town-a 4): ?lover-home
+  (make-human ?lover-home [k lower] [k female]): ?lover
+  (cast lover ?lover)
+  (pile-add (attr ?refuser carrying-cash-pile) k-terms-gauntlet-poor-coins)
+  (household-knows-home ?exposer ?refuser ?refuser-home)
+
+  (movement-nth-home ?town-a 5): ?father-home
+  (make-human ?father-home [k middle] [k male]): ?father
+  (cast father ?father)
+  (make-human ?lover-home [k middle] [k male]): ?younger
+  (cast younger ?younger)
+  (movement-nth-home ?town-a 6): ?bride-home
+  (make-human ?bride-home [k middle] [k male]): ?elder
+  (cast elder ?elder)
+  (make-human ?bride-home [k middle] [k female]): ?bride
+  (cast bride ?bride)
+
+  (movement-nth-home ?town-b 0): ?misser-home
+  (make-human ?misser-home [k lower] [k male]): ?misser
+  (cast misser ?misser)
+  (movement-nth-home ?town-b 1): ?dunner-home
+  (make-human ?dunner-home [k lower] [k male]): ?dunner
+  (cast dunner ?dunner)
+  (make-human ?dunner-home [k lower] [k female]): ?misser-lover
+  (pile-add (attr ?misser carrying-cash-pile) k-terms-gauntlet-rich-coins)
+
+  (movement-nth-home ?town-b 2): ?holder-home
+  (make-human ?holder-home [k middle] [k male]): ?holder
+  (cast holder ?holder)
+  (make-human ?holder-home [k middle] [k male]): ?holder-father
+  (movement-nth-home ?town-b 3): ?holder-bride-home
+  (make-human ?holder-bride-home [k middle] [k female]): ?holder-bride
+
+  (movement-nth-home ?town-b 4): ?defier-home
+  (make-human ?defier-home [k lower] [k male]): ?defier
+  (cast defier ?defier)
+  (make-human ?defier-home [k lower] [k male]): ?defier-father
+  (movement-nth-home ?town-b 5): ?defier-bride-home
+  (make-human ?defier-bride-home [k lower] [k female]): ?defier-bride
+
+  (movement-nth-home ?town-b 6): ?waiter-home
+  (make-human ?waiter-home [k middle] [k male]): ?waiter
+  (cast waiter ?waiter)
+  (make-human ?waiter-home [k middle] [k male]): ?waiter-father
+  (movement-nth-home ?town-b 7): ?waiter-bride-home
+  (make-human ?waiter-bride-home [k middle] [k female]): ?waiter-bride
+
+  (movement-nth-home ?town-b 8): ?sole-father-home
+  (make-human ?sole-father-home [k middle] [k male]): ?sole-father
+  (cast sole-father ?sole-father)
+  (make-human ?sole-father-home [k middle] [k male]): ?sole-friend
+  (cast sole-friend ?sole-friend)
+  (movement-nth-home ?town-b 9): ?sole-son-home
+  (make-human ?sole-son-home [k middle] [k male]): ?sole-son
+  (cast sole-son ?sole-son)
+  (make-human ?sole-son-home [k middle] [k female]): ?sole-bride
+
+  (initialize-minds)
+  (household-knows-home ?father ?elder ?bride-home)
+  (terms-threaten ?payee ?payer (terms-day-deadline))
+  (terms-threaten ?exposer ?refuser (terms-day-deadline))
+  (terms-knows-liaison ?exposer ?refuser ?lover)
+  (terms-cut-off ?father ?elder ?younger ?bride)
+
+  (household-knows-home ?misser ?dunner ?dunner-home)
+  (household-knows-home ?dunner ?misser ?misser-home)
+  (terms-threaten ?dunner ?misser (terms-morning-deadline))
+  (terms-knows-liaison ?dunner ?misser ?misser-lover)
+  (terms-at-work ?dunner (what-bar-room ?pub-b))
+
+  (terms-forbid-wedding ?holder-father ?holder (terms-month-deadline))
+  (terms-bound-to-wed ?holder ?holder-bride ?holder-bride-home 0.0)
+  (terms-forbid-wedding ?defier-father ?defier (terms-month-deadline))
+  (terms-bound-to-wed ?defier ?defier-bride ?defier-bride-home k-terms-gauntlet-dear-felt)
+  (terms-forbid-wedding ?waiter-father ?waiter (terms-morning-deadline))
+  (terms-bound-to-wed ?waiter ?waiter-bride ?waiter-bride-home 0.0)
+
+  (household-knows-home ?sole-father ?sole-son ?sole-son-home)
+  (terms-cut-off ?sole-father ?sole-son @nothing ?sole-bride)
+  (terms-befriend ?sole-father ?sole-friend))
+
+; Whether ?man holds terms, set by anyone or set him.
+(define-func terms-held (?man)
+  (enter-mind ?man)
+  (substantial (any {? terms ? ?})): ?held
+  (exit-mind)
+  ?held)
+
+; ?man's trust in ?other.
+(define-func terms-trust (?man ?other)
+  (enter-mind ?man)
+  (stance (debug-to-mind ?other) [k trust]): ?trust
+  (exit-mind)
+  ?trust)
+
+; Whether ?man ever meant to do an act labelled ?label, and whether he means to now.
+(define-func terms-meant (?man ?label)
+  (enter-mind ?man)
+  (bind @false ?meant)
+  (for-each ?intent (every {@self intent ? /ever})
+    (bind ?intent.target ?meant-act)
+    (if (eq ?meant-act.label ?label) (then (bind @true ?meant))))
+  (exit-mind)
+  ?meant)
+(define-func terms-means (?man ?label)
+  (enter-mind ?man)
+  (bind @false ?means)
+  (for-each ?intent (every {@self intent ?})
+    (bind ?intent.target ?means-act)
+    (if (eq ?means-act.label ?label) (then (bind @true ?means))))
+  (exit-mind)
+  ?means)
+
+; Whether ?man holds back from an act now, and whether he ever did.
+(define-func terms-forgoes (?man)
+  (enter-mind ?man)
+  (substantial (any {@self forgo ?})): ?forgoes
+  (exit-mind)
+  ?forgoes)
+(define-func terms-forwent (?man)
+  (enter-mind ?man)
+  (substantial (any {@self forgo ? /ever})): ?forwent
+  (exit-mind)
+  ?forwent)
+
+; Whether ?benefactor told ?man he is cut off.
+(define-func terms-told-disinherited (?man ?benefactor)
+  (enter-mind ?man)
+  (substantial (any {(debug-to-mind ?benefactor) SAY (msg {@i /past disinherit @you}) @self /past})): ?told
+  (exit-mind)
+  ?told)
+
+; Whether ?man holds that ?benefactor cut him off.
+(define-func terms-knows-disinherited (?man ?benefactor)
+  (enter-mind ?man)
+  (substantial (any {(debug-to-mind ?benefactor) disinherit @self /ever})): ?knows
+  (exit-mind)
+  ?knows)
+
+; Whether the last will ?man wrote names ?heir.
+(define-func terms-will-names (?man ?heir)
+  (enter-mind ?man)
+  (eq (will-heir) (debug-to-mind ?heir)): ?names
+  (exit-mind)
+  ?names)
+
+(define-func terms-validate ()
+  (cast payer): ?payer
+  (cast payee): ?payee
+  (expect (> (acts ?payer pay succ) 0) "pays: he never paid the blackmailer")
+  (expect (= (acts ?payee expose started) 0) "pays: he was exposed though he paid")
+  (expect (not (terms-held ?payee)) "pays: the blackmailer still holds the terms he was paid off")
+
+  (cast misser): ?misser
+  (expect (terms-meant ?misser pay) "misses: he never meant to pay")
+  (expect (= (acts ?misser pay succ) 0) "misses: he paid though the blackmailer was never home")
+
+  (cast holder): ?holder
+  (expect (terms-forgoes ?holder) "holds-back: he does not hold back from wedding while his father's word stands")
+  (expect (terms-means ?holder wed) "holds-back: his intent to wed is gone")
+  (expect (= (acts ?holder propose-marriage started) 0) "holds-back: he went to propose against his father's word")
+
+  (cast defier): ?defier
+  (expect (not (terms-forgoes ?defier)) "defies: he holds back from the girl dearer to him than what he would lose")
+  (expect (> (acts ?defier propose-marriage started) 0) "defies: he never went to propose")
+
+  (if (not (real-clock))
+      (then
+        (expect (not (terms-held ?payer)) "pays: the payer still holds the terms, their time long past")
+        (expect (> (terms-trust ?payer ?payee) 0.0) "pays: the payer does not trust the blackmailer who kept his word")
+
+        (expect (not (terms-means ?misser pay)) "misses: he still means to pay, the deadline long past")
+        (expect (> (acts (cast dunner) expose succ) 0) "misses: the blackmailer never exposed the man who failed to pay in time")
+
+        (cast refuser): ?refuser
+        (cast exposer): ?exposer
+        (expect (= (acts ?refuser pay started) 0) "refuses: he paid what was worth more to him than his name")
+        (expect (> (acts ?exposer expose succ) 0) "refuses: the blackmailer never exposed him")
+        (expect (not (terms-held ?refuser)) "refuses: he still holds the terms carried out on him")
+        (expect (> (terms-trust ?refuser ?exposer) 0.0) "refuses: he does not trust the blackmailer who did what he said")
+
+        (cast waiter): ?waiter
+        (expect (terms-forwent ?waiter) "goes-ahead: he never held back while his father's word stood")
+        (expect (not (terms-forgoes ?waiter)) "goes-ahead: he still holds back, his father's word long past")
+        (expect (> (acts ?waiter propose-marriage started) 0) "goes-ahead: he never went to propose once his father's word had passed")
+
+        (cast father): ?father
+        (cast elder): ?elder
+        (expect (> (acts ?father disinherit succ) 0) "cut-off: the father never disinherited the son who wed")
+        (expect (> (acts ?father write-will succ) 0) "cut-off: the father never rewrote his will")
+        (expect (terms-will-names ?father (cast younger)) "cut-off: the father's last will does not name the younger son")
+        (expect (terms-told-disinherited ?elder ?father) "cut-off: the elder son was never told he is cut off")
+        (expect (terms-knows-disinherited ?elder ?father) "cut-off: the elder son, told, does not hold that he is cut off")
+        (expect (not (terms-meant ?father bribe)) "cut-off: the father meant to buy the silence of the son he cut off")
+
+        (cast sole-father): ?sole-father
+        (expect (> (acts ?sole-father write-will succ) 0) "sole-heir: the father never rewrote his will")
+        (expect (not (terms-will-names ?sole-father (cast sole-son))) "sole-heir: the father's last will still names the son he cut off")
+        (expect (terms-will-names ?sole-father (cast sole-friend)) "sole-heir: the father's last will does not name his friend"))))

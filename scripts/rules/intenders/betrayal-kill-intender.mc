@@ -51,13 +51,13 @@
               (maintain-intent {@self intent {@self kill ?partner}} /caused_by ?anger_bond)
               (maintain-intent {@self intent {@self kill ?interloper}} /caused_by ?contempt_bond)))
           (try
-            (when (>= (+ ?narcissism (+ (- 1.0 ?compassion) (+ ?decorum (flip (< (stance-band ?partner warmth) 0.0)
+            (when (>= (+ ?narcissism (+ (- 1.0 ?compassion) (+ ?decorum (flip (< (stance-band ?partner [k warmth]) 0.0)
                                                                             1.0
                                                                             0.0))))
-                      (+ (+ (max 0.0 (stance-band ?partner warmth)) (* 0.5 (stance-band ?partner attraction)))
+                      (+ (+ (max 0.0 (stance-band ?partner [k warmth])) (* 0.5 (stance-band ?partner [k attraction])))
                          (+ ?compassion
-                            (flip (< (stance-band ?interloper warmth) 0.0)
-                                  (- 0.0 (stance-band ?interloper warmth))
+                            (flip (< (stance-band ?interloper [k warmth]) 0.0)
+                                  (- 0.0 (stance-band ?interloper [k warmth]))
                                   0.0)))))
             (effects (maintain-intent {@self intent {@self kill ?partner}} /caused_by ?anger_bond)))
           (try

@@ -68,7 +68,7 @@
                 (then (maintain-proposal {@self go-to ?reg [k reach]})))))
         (stage
           (belief {?org employee-register ?reg}
-                      (spatial @self can-reach ?reg))
+                      (spatial @self can-reach ?reg /env))
           (when {?job job-id ?job-id})
           (effects
             (maintain-proposal {@self RECORD-ADVERT ?reg ?job-id})))

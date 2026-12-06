@@ -29,7 +29,7 @@
       ; book, so his reach is this rung's to assert.
       (try
         (role ?applicant {?applicant isa [k human]}
-                         (spatial ?applicant co-located @self)
+                         (spatial ?applicant co-located @self /env)
                          -{?applicant job ?}  ; he holds no seat I know of
                          -{? job ?job}        ; and nobody holds the one he came for
                          -{@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
@@ -71,7 +71,7 @@
       ; the seat, never as his own verdict.
       (try
         (role ?applicant {?applicant isa [k human]}
-                         (spatial ?applicant co-located @self)
+                         (spatial ?applicant co-located @self /env)
                          {? job ?job}          ; somebody holds the seat he came for
                          -{?applicant job ?}   ; and it is not him
                          -{@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}

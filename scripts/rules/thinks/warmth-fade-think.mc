@@ -16,7 +16,7 @@
         (when (poll (>= (elapsed /days ?warmth) k-warmth-fade-days)
                     (not (in-contact-within ?other k-warmth-fade-days))))
         (effects
-          (ease-stance ?other warmth)
+          (ease-stance ?other [k warmth])
           (begin-belief {@self drift-from ?other}))))
     (try
       (role ?other {@self drift-from ?other}:?drift

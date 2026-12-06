@@ -13,7 +13,7 @@
                      (in-talk ?other ?talk)
                      -{@self (labels-named-under [k friend-ties]) ?other}
                      -{@self (labels-named-under [k intimate-ties]) ?other}
-                     -{@self (labels-under [k kin-group] [k immediate-family-group]) ?other}
+                     -{@self (flag-labels kin-group immediate-family-group) ?other}
                      (neq ?other @self)
           (effects (begin-belief {@self unease ?talk})))))
     (try

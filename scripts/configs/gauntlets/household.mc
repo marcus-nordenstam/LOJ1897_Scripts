@@ -12,18 +12,6 @@
 (include "gauntlet-helpers.mc")
 (include "talk/talk.mc")
 
-; ?who knows ?other by name and where he lives, ?home, every room of it, as a man who has called
-; on a neighbour knows him.
-(define-func household-knows-home (?who ?other ?home)
-  (enter-mind ?who)
-  (observe ?other): ?hk-other
-  (observe ?home): ?hk-home
-  (for-each ?hk-room (spatial ?home rooms /env)
-    (observe ?hk-room))
-  (begin-belief {?hk-other name (attr ?other name)})
-  (begin-belief {?hk-other home ?hk-home})
-  (exit-mind))
-
 ; ?who is betrothed to ?other.
 (define-func household-betroth-half (?who ?other)
   (enter-mind ?who)
@@ -88,20 +76,25 @@
         (then (bind ?h ?hn-baby) (break))))
   ?hn-baby)
 
-; Every home its one household, every resident in it alone, one of them its cook.
+; Whether the household of the home ?who believes he lives in is his own.
+(define-func household-home-is-his (?who)
+  (enter-mind ?who)
+  (bind (any {@self home ?}) ?hhi-lives)
+  (bind (and (is-belief ?hhi-lives) (= (household-at ?hhi-lives.target) (household-of @self))) ?hhi-his)
+  (exit-mind)
+  ?hhi-his)
+
+; Every home its one household, every resident in it alone, one of them its cook. A home names one
+; household, so men who share a home share it, and men who share a household share its home.
 (define-func household-homes-validate ()
   (for-each ?a (env-entities [k human])
     (expect (= (household-memberships ?a) 1) "household: a man holds himself no member, or two")
-    (bind (bb-public-read (household-of ?a) bbk-cook) ?hv-cook)
+    (household-of ?a): ?hv-household
+    (bind (bb-public-read ?hv-household bbk-cook) ?hv-cook)
     (expect (substantial ?hv-cook) "household: a household has no cook")
     (if (substantial ?hv-cook)
-        (then (expect (= (household-of ?hv-cook) (household-of ?a)) "household: its cook is no member")))
-    (for-each ?b (env-entities [k human])
-      (if (neq ?a ?b)
-          (then
-            (if (= (household-home-address ?a) (household-home-address ?b))
-                (then (expect (= (household-of ?a) (household-of ?b)) "household: one home, two households"))
-                (else (expect (neq (household-of ?a) (household-of ?b)) "household: two homes, one household"))))))))
+        (then (expect (= (household-of ?hv-cook) ?hv-household) "household: its cook is no member")))
+    (expect (household-home-is-his ?a) "household: his home's household is not his - one home, two households, or two homes, one")))
 
 ; The mother's child, born in the run, in her household and home.
 (define-func household-birth-validate ()

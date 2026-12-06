@@ -17,6 +17,7 @@
 (task {@self eat ?meal ?place}:?eat
   (activity (meal-at ?meal ?place))
   (belief-timeout 1 h)
+  (flags eating)
   (construed-act sensual-act social-act)
   (tar [k meal])
   (aux [k structure|space] @object)
@@ -50,7 +51,7 @@
         (bind (meal-till ?place) ?till)
         (bind (meal-larder-room ?place) ?room)
         (effects
-          (if (and (meal-unpaid ?meal ?place ?eat) (substantial ?till) (not (spatial @self can-reach ?till)))
+          (if (and (meal-unpaid ?meal ?place ?eat) (substantial ?till) (not (spatial @self can-reach ?till /env)))
               (then
                 (if (not (spatial @self space ?room))
                     (then (maintain-proposal {@self enter-room ?room}))
@@ -72,7 +73,7 @@
                       (select (policy first-match))
           (bind (meal-larder-room ?place) ?room)
           (effects
-            (if (not (spatial @self can-reach ?larder))
+            (if (not (spatial @self can-reach ?larder /env))
                 (then
                   (if (not (spatial @self space ?room))
                       (then (maintain-proposal {@self enter-room ?room}))
@@ -84,7 +85,7 @@
               (then (maintain-proposal {@self SERVE ?larder (free-hand)}))))))
     (try
       (role ?home {@self home ?home}
-        (belief -{@self SAY (msg {[k breakfast] held-on ?} {[k lunch] held-on ?} {[k supper] held-on ?}) ? /succ /caused_by ?eat}
+        (belief -{@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) ? /succ /caused_by ?eat}
           (when (and (= ?place ?home) (at-meal-place ?place) (latch-eval (chance 0.25))))
           (effects
             (any <occasion-at [k breakfast] ?home>): ?breakfast

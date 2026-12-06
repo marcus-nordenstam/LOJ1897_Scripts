@@ -24,6 +24,16 @@
                 (maintain-proposal {@self find-room ?x (place-holding ?x)}))
           (else (maintain-proposal {@self find-thing ?x})))))
 
+; (sought-in-vain ?who ?since) - @self searched for ?who and failed to find him since ?since, an act or
+; intent of his, began.
+(define-func sought-in-vain (?who ?since)
+  (bind (start-time ?since) ?began)
+  (bind @false ?vain)
+  (for-each ?find-person (every {@self find-person ?who ? /fail /ever})
+    (if (>= (start-time ?find-person) ?began)
+        (then (bind @true ?vain) (break))))
+  ?vain)
+
 ; He stands inside ?place, a building or a unit.
 (precondition inside (?place)
   (condition (within-place @self ?place))
@@ -46,9 +56,10 @@
   (condition (in-earshot ?who [k speech]))
   (achieve (maintain-proposal {@self go-to ?who [k talk-distance]})))
 
-; He sees ?who within earshot of him: nobody hails a man he cannot see.
+; He sees ?who within earshot of him: nobody hails a man he cannot see, and earshot is judged where
+; ?who stands.
 (precondition sees-within-earshot (?who)
-  (condition (poll (and (in-earshot ?who [k speech]) (visible ?who))))
+  (condition (poll (and (visible ?who) (in-earshot ?who [k speech]))))
   (achieve (maintain-proposal {@self go-to ?who [k talk-distance]})))
 
 ; He knows a room of kind ?kind in ?place, a building or a unit. A building kind is no such question.

@@ -21,7 +21,7 @@
   (and
     ; THE COUNTER-BLOW: co-present with a conscious, living foe - PUNCH them.
     (try
-      (when (and (spatial ?foe co-located @self)
+      (when (and (spatial ?foe co-located @self /env)
                  -{?foe condition [k dead]}
                  -{?foe awareness [k unconscious]}))
       (declare-utility always-pick)
@@ -32,5 +32,5 @@
     (try
       (when (or {?foe condition [k dead]}
                 {?foe awareness [k unconscious]}
-                (not (spatial ?foe co-located @self))))
+                (not (spatial ?foe co-located @self /env))))
       (effects (set-outcome ?fight /succ)))))

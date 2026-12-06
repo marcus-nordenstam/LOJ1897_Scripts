@@ -11,16 +11,13 @@
 
 
 (task {@self steal ?victim ?kind}:?steal
-  (flags salient)
-  (salient-after 2 h)
-  (salient-around 100 1 h)
   (belief-timeout 15 min)
   (obs)
   (track-skill-level [k illicit])
   (tar ?)
   (aux ?)
   (construed-act appropriation-act wrong-act suffer-loss-act) (theme thief-to) (contradicts property)
-  (flags reportable-crime) (facets blackmailable)
+  (flags reportable-crime blackmailable other-party)
   (and
     ; not at a source -> head to a shop @self KNOWS that stocks the kind.
     (try

@@ -5,6 +5,7 @@
 ; confiding, gossip - and what the cast do on their own happens.
 
 (include "deception_startup.mc")
+(include "setups.mc")
 
 (define-list config
   seeds 4242

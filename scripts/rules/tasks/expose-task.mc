@@ -13,7 +13,7 @@
 
 (task {@self expose ?victim}:?expose
   (belief-timeout 30 min)
-  (flags news-worthy) (facets gossip-worthy) (tell-rank 6)
+  (flags news-worthy gossip-worthy) (tell-rank 6)
   (tar @pattern)
   (construed-act expose-act betray-act wrong-act) (contradicts privacy)
   (and
@@ -51,5 +51,5 @@
                           {?victim lover|HAVE-SEX-WITH ?partner /ever}
                           -{?victim spouse ?partner /ever}
                           -{@self spouse ?partner}))
-                (not (alive ?victim))))
+                {?victim condition [k dead]}))
       (effects (set-outcome ?expose /fail)))))

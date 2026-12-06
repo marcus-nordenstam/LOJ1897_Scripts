@@ -38,12 +38,14 @@
     (mint-pressure [k humiliation] ?actor 720)
     (mint-pressure [k injustice] ?actor 2160)))
 
+; A wrong done openly within the law, a disinheritance, has nothing the man it was done to could expose.
 (reflex {@self wrong-act ?patient ?wrong-act}
   (effects
     (mint-emotion [k guilt] ?wrong-act 720)
     (mint-emotion [k fear] ?wrong-act 168)
     (mint-pressure [k moral-violation] @self 2160)
-    (mint-pressure [k exposure-risk] ?patient 1440)))
+    (if (crime-act ?wrong-act)
+        (then (mint-pressure [k exposure-risk] ?patient 1440)))))
 
 (reflex {?actor wrong-act ?patient ?wrong-act}
   (effects
@@ -168,8 +170,8 @@
     (mint-emotion [k anger] ?actor 24)
     (mint-emotion [k grief] ?actor 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
-    (feel-stance ?actor trust k-betrayed-trust-felt ?betray-act)
-    (feel-stance ?actor care k-betrayed-care-felt ?betray-act)))
+    (feel-stance ?actor [k trust] k-betrayed-trust-felt ?betray-act)
+    (feel-stance ?actor [k care] k-betrayed-care-felt ?betray-act)))
 
 ; The affair supplement: a betrayal whose construed act is a LOVER belief also
 ; mints contempt at the interloper (the affair's other party) and the
@@ -232,7 +234,7 @@
     (mint-emotion [k grief] ?actor 720)
     (mint-pressure [k status-loss] @nothing 4320)
     (mint-pressure [k attachment-loss] ?actor 1440)
-    (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)))
+    (feel-stance ?actor [k care] k-forsaken-care-felt ?repudiation-act)))
 
 (reflex {?actor repudiation-act ?patient ?repudiation-act}
   (effects
@@ -246,7 +248,7 @@
     (mint-emotion [k distress] ?abandonment-act 168)
     (mint-pressure [k attachment-loss] ?actor 2160)
     (mint-pressure [k status-loss] @nothing 1440)
-    (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))
+    (feel-stance ?actor [k care] k-forsaken-care-felt ?abandonment-act)))
 
 (reflex {@self abandonment-act ?patient ?abandonment-act}
   (effects
@@ -344,10 +346,10 @@
 ; no feeling moves him only through the friend who told him (friend-loss). What he feels for ?victim
 ; moves him toward ?actor (feel-toward-actor).
 (define-func feel-for-misfortune (?victim ?misfortune ?actor)
-  (bind (stance-band ?victim care) ?care)
-  (bind (stance-band ?victim warmth) ?warmth)
-  (bind (stance-band ?victim esteem) ?esteem)
-  (bind (stance-band ?victim dread) ?dread)
+  (bind (stance-band ?victim [k care]) ?care)
+  (bind (stance-band ?victim [k warmth]) ?warmth)
+  (bind (stance-band ?victim [k esteem]) ?esteem)
+  (bind (stance-band ?victim [k dread]) ?dread)
   (bind (> ?dread 0.0) ?feared)
   (bind (and (< ?esteem 0.0) (<= ?care 0.0)) ?despised)
   (bind (and (>= ?care 0.0) (or (> ?care 0.0) (> ?warmth 0.0))) ?fond)
@@ -389,7 +391,7 @@
   (bind (what-teller ?misfortune) ?teller)
   (if (and (is-object ?teller)
            (neq ?teller ?victim)
-           (or (> (stance-band ?teller care) 0.0) (> (stance-band ?teller warmth) 0.0)))
+           (or (> (stance-band ?teller [k care]) 0.0) (> (stance-band ?teller [k warmth]) 0.0)))
       (then
         (cond
           (case (substantial (any {?teller love ?victim}))
@@ -414,7 +416,7 @@
 
 ; (felt-for ?patient) - how strongly @self feels a wrong done to ?patient; 1 when ?patient is no one.
 (define-func felt-for (?patient)
-  (bind (stance-band ?patient care) ?care)
+  (bind (stance-band ?patient [k care]) ?care)
   (any {@self compassion ?compassion=0.5})
   (cond
     (case (not (is-object ?patient)) 1.0)
@@ -426,8 +428,8 @@
 
 ; (bound-to ?patient) - ?patient is @self's kin, or one he cares for.
 (define-func bound-to (?patient)
-  (and (is-object ?patient) (or (kin-to ?patient) (> (stance-band ?patient care) 0.0))))
+  (and (is-object ?patient) (or (kin-to ?patient) (> (stance-band ?patient [k care]) 0.0))))
 
 ; (kin-to ?person) - @self holds ?person of his blood.
 (define-func kin-to (?person)
-  (substantial (any {@self (labels-under [k kin-group]) ?person})))
+  (substantial (any {@self (flag-labels kin-group) ?person})))

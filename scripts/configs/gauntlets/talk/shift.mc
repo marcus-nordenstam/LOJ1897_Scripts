@@ -1,16 +1,17 @@
 ; shift - roles in an activity (funcs/activities.mc): two barmen working the same hours at the town's
-; pub share ONE shift, and a thirsty customer drinks in its bar-room. Everyone on the premises takes
-; part in the shift, the barmen as its workers and the customer as its customer, so talking there is
-; part of it:
-;   barmen   - strangers to each other, each gets to know the other between whatever else he does: a
-;              talk started within their shift. Under the real clock, a morning with nothing else to
-;              take them off, neither one's work is ever interrupted; a week of the jump clock sends
-;              each home to bed, so there it is not judged.
+; pub share ONE shift, and a thirsty customer drinks in its bar-room. Everyone in its venue, the pub,
+; takes part in the shift, the barmen as its workers (work their own act) and the customer as its
+; customer (go-drink his own act), and the shift offers conversation, so talking there is part of it:
+;   barmen   - co-workers, friends from working together, talk with each other between whatever else
+;              he does: a talk started within their shift. Under the real clock, a morning with nothing
+;              else to take them off, neither one's work is ever interrupted; a week of the jump clock
+;              sends each home to bed, so there it is not judged.
 ;   customer - a stranger to both, he drinks; the barmen get to know him and he them over his drink, a
 ;              talk started within the shift, and his go-drink is never interrupted for it.
 ; The funcs are written once here and included by shift-jump.mc and shift-real.mc.
 
 (include "../gauntlet-helpers.mc")
+(include "talk.mc")
 
 ; ?man holds a job at ?org, whose workplace is ?pub, on shift all day every day: in his own mind, an org
 ; known by its name and workplace.
@@ -43,6 +44,7 @@
   (initialize-minds)
   (shift-employ ?barman-a ?pub)
   (shift-employ ?barman-b ?pub)
+  (talk-befriend ?barman-a ?barman-b)
   (movement-teach ?customer ?pub)
   (relocate ?barman-a (find-spot ?barman-a [/on_floor_of ?bar]))
   (relocate ?barman-b (find-spot ?barman-b [/on_floor_of ?bar] [/near ?barman-a]))

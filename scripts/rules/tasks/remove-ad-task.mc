@@ -29,7 +29,7 @@
           (for-each ?WRITE (every {@self WRITE ? ? /succ})
             (bind ?WRITE.target ?ad)
             (if (and (is-a ?ad [k job-posting])
-                     (spatial @self can-reach ?ad))
+                     (spatial @self can-reach ?ad /env))
                 (then (maintain-proposal {@self DESTROY-ENTITY ?ad})
                       (break))))))
 
@@ -42,7 +42,7 @@
               (then (maintain-proposal {@self go-to ?reg [k reach]})))))
       (stage
         (belief {?org employee-register ?reg}
-                    (spatial @self can-reach ?reg))
+                    (spatial @self can-reach ?reg /env))
         (when {?job job-id ?job-id})
         (effects
           (maintain-proposal {@self STRIKE-ADVERT ?reg ?job-id})))

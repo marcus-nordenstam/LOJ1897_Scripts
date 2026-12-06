@@ -1,7 +1,7 @@
 ; table-meal - SITTING AT A TABLE AND EATING IS A MEAL: two men eating at one table take part in one meal,
 ; and a talk between them there is part of it, so it never interrupts either one's eating (EAT on his
-; body, SAY on his mouth). Three tables, each with a hungry pair who know each other, one of whom wonders
-; what the other wants of life:
+; body, SAY on his mouth). Three tables, each with a hungry pair, one of whom wonders what the other wants
+; of life:
 ;   household - a man and his lodger at their home's table, at the household's own meal;
 ;   feast     - two guests at a wedding held in a house, where its kitchen keeps food: they eat at the
 ;               wedding rather than going home for it, and neither leaves it;
@@ -10,17 +10,26 @@
 ; The laws, at each table: both ate, the one had his answer, and their talk was started within the meal
 ; they ate; the feast's and the pub's meal was started within the wedding and the shift. The funcs are
 ; written once here and included by table-meal-jump.mc and table-meal-real.mc.
+; A talk is started within the meal only when both men eat at it as it begins, so each pair is set up to
+; be eating before anything else can draw them together: each run opens at 06:00, breakfast's hour; the
+; guests stand at a table in the kitchen the feast is laid in; the diners' household keeps its supper at
+; that hour and they stand at a table in the pub's bar-room; and those two pairs are no friends, so the
+; question is the one thing that brings them to talk, and a hungry man eats before he asks it. The level
+; holds no table a man sits at, so a dining table is set where each pair away from home eats: the meal's
+; venue is that table (table-at, funcs/table-meals.mc).
 
 (include "wedding.mc")
 
 ; How hungry each man is when the run begins: past any meal's eligibility.
 (define-const k-table-meal-hunger 0.8)
 
+; Each diner's body keeps the town's own hours: a jump window opens on the morning body a night's fast
+; leaves (morning_body, funcs/physiology.mc), and only a man whose clock is not behind the town's wakes
+; to it hungry at breakfast's hour.
+(define-const k-table-meal-chronotype 0.0)
+
 ; The portions laid in a kitchen's larder.
 (define-const k-table-meal-larder 8)
-
-; The coins each pub diner carries: his supper and more.
-(define-const k-table-meal-coins 20)
 
 ; (table-meal-larder ?home) - the food pile in ?home's kitchen, laid in for the run: its own larder, else
 ; a new one.
@@ -45,23 +54,41 @@
 ; (table-meal-diner ?man ?larder) - ?man is hungry and has seen ?larder.
 (define-func table-meal-diner (?man ?larder)
   (set-attr ?man hunger k-table-meal-hunger)
+  (set-attr ?man chronotype k-table-meal-chronotype)
   (enter-mind ?man)
   (observe ?larder)
   (exit-mind))
 
-; (table-meal-pub-diner ?man ?pub) - ?man is hungry, carries his supper's coins and stands in the pub's
-; bar-room, which he knows.
+; (table-meal-pub-diner ?man ?pub) - ?man is hungry, carries a comfortable purse, so his supper's price
+; weighs on him as on any man of means, and stands in the pub's bar-room, which he knows.
 (define-func table-meal-pub-diner (?man ?pub)
   (set-attr ?man hunger k-table-meal-hunger)
-  (set-attr (attr ?man carrying-cash-pile) count k-table-meal-coins)
+  (set-attr ?man chronotype k-table-meal-chronotype)
+  (set-attr (attr ?man carrying-cash-pile) count k-money-reference-balance)
   (what-bar-room ?pub): ?bar
   (relocate ?man (find-spot ?man [/on_floor_of ?bar]))
   (movement-teach ?man ?pub)
   (movement-teach ?man ?bar))
 
-; (table-meal-guest ?man ?house) - ?man stands in one of ?house's rooms.
+; (table-meal-guest ?man ?house) - ?man stands in ?house's kitchen.
 (define-func table-meal-guest (?man ?house)
-  (relocate ?man (find-spot ?man [/on_floor_of (nth 0 (spatial ?house rooms /env))])))
+  (relocate ?man (find-spot ?man [/on_floor_of (spatial ?house room [k kitchen] /env)])))
+
+; (table-meal-table ?man ?other) - a dining table stands beside ?man, a part of his room, and ?other stands
+; at it too.
+(define-func table-meal-table (?man ?other)
+  (create-entity [k dining-table] (find-spot [k dining-table] [/at_or_near ?man]) (spatial ?man space /env)): ?table
+  (relocate ?other (find-spot ?other [/on_floor_of (spatial ?man space /env)] [/near ?table])))
+
+; (table-meal-early-supper ?who ?home) - ?who knows his household's meals, its supper kept at the run's
+; opening hour.
+(define-func table-meal-early-supper (?who ?home)
+  (talk-knows-mealtimes ?who ?home)
+  (enter-mind ?who)
+  (o /known <occasion-at [k supper] (observe ?home)>): ?tmes-supper
+  (end-belief {?tmes-supper held-on ?})
+  (begin-belief {?tmes-supper held-on (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #7:00)})
+  (exit-mind))
 
 (define-func table-meal-startup ()
   (seed_property)
@@ -100,18 +127,18 @@
   (talk-wonder-life-aim ?lodger ?householder)
   (table-meal-guest ?guest ?house)
   (table-meal-guest ?friend ?house)
+  (table-meal-table ?guest ?friend)
   (wedding-invite ?guest ?host ?house)
   (wedding-invite ?friend ?host ?house)
   (table-meal-larder ?house): ?feast
   (table-meal-diner ?guest ?feast)
   (table-meal-diner ?friend ?feast)
-  (talk-befriend ?guest ?friend)
   (talk-wonder-life-aim ?guest ?friend)
-  (talk-knows-mealtimes ?diner ?diner-home)
-  (talk-knows-mealtimes ?neighbour ?neighbour-home)
+  (table-meal-early-supper ?diner ?diner-home)
+  (table-meal-early-supper ?neighbour ?neighbour-home)
   (table-meal-pub-diner ?diner ?pub)
   (table-meal-pub-diner ?neighbour ?pub)
-  (talk-befriend ?diner ?neighbour)
+  (table-meal-table ?diner ?neighbour)
   (talk-wonder-life-aim ?neighbour ?diner))
 
 ; (table-meal-talk-within-meal ?man ?other) - ?man knows a talk he and ?other took part in that was

@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; talk-audit - a man pursues one partner at a time in each kind of talk: he gets acquainted
 ; with one man, flirts with one, catches up with one, and so on, each driver holding its (lock).
-; Two of one kind running at once is the thrash the lock exists to prevent: each pursuit hails its
+; Two of one kind running at once is the thrash the lock exists to prevent: each task hails its
 ; own partner, every hail takes its leave of the talk he is in, and he is passed from talk to talk
 ; without finishing any. Each rule admits that state and counts it.
 ; ----------------------------------------------------------------------------
@@ -56,14 +56,17 @@
     (expect @false "talk: tidings told again to one already told them")))
 
 ; A hail is always answered, taken up or turned down (drivers/answer-hail-driver.mc): judged as the
-; hail ends, from the hailer's side, a hail over without being taken up and with no word from the man
-; hailed since it was made, while he could still hear it and answer it - in shouting distance, awake, a
-; seat for him - lapsed ignored. A man finishing a line or a leave-taking of his own answers when he is
-; done, and the hail waits its whole give-up budget for him.
+; hail ends, from the hailer's side, a hail over without being taken up whose opening he said and with
+; no word from the man hailed since, while he could still hear it and answer it - in shouting distance,
+; awake, a seat for him - lapsed ignored. A man finishing a line or a leave-taking of his own answers
+; when he is done, and the hail waits its whole give-up budget for him. A hail given up before its
+; opening was said was never heard, so nobody could answer it.
 (audit audit-unanswered-hail
   (lint-waive say-search)
-  (on-end {@self hail ?partner /ever}:?hail)
+  (on-end {@self hail ?partner}:?hail)
+  (bind (bb-any ?hail bbk-talk) ?opened)
   (when (and (not (succeeded ?hail))
+             (substantial ?opened)
              (empty (every {?partner SAY ? @self /ever} (where (>= (start-time @o) (start-time ?hail)))))
              (in-shouting-distance ?partner)
              (hail-answerable ?partner)))

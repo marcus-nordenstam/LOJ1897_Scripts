@@ -41,7 +41,7 @@
 ; ?dest is a man @self is with and has in sight, and no stance is free by him.
 (define-func go-no-room (?dest ?proximity)
   (cond (case (is-spot ?dest) @false)
-        (case (is-a ?dest [k human]) (and (spatial ?dest co-located @self)
+        (case (is-a ?dest [k human]) (and (spatial ?dest co-located @self /env)
                                           (go-in-sight ?dest)
                                           (not (is-spot (proximity-spot ?proximity ?dest)))))
         (else @false)))

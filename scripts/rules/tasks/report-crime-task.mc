@@ -15,7 +15,7 @@
   (tar ?)
   (and
     (try
-      (role ?focus {?focus (facet-labels reportable-crime) @self /ever}
+      (role ?focus {?focus (flag-labels reportable-crime) @self /ever}
         (role ?station [k police-station] (not (spatial @self building ?station))
                        (select (score (near @self ?station)) (policy roulette unknown-last))
           (belief {@self education ?education}
@@ -26,7 +26,7 @@
     ; knows no station -> search the region for one; the search's own /fail is what the
     ; abandon try below reads as "this town has no police station".
     (try
-      (role ?focus {?focus (facet-labels reportable-crime) @self /ever}
+      (role ?focus {?focus (flag-labels reportable-crime) @self /ever}
         (role -?station [k police-station])
         (belief {@self education ?education}
                     -{@self report-crime ?focus /succ /ever}
@@ -36,7 +36,7 @@
     (sequence
       (belief {@self education ?education}
         (stage
-          (when (and {?focus (facet-labels reportable-crime) @self /ever}
+          (when (and {?focus (flag-labels reportable-crime) @self /ever}
                      (>= ?education k-literacy-education-min)
                      -{@self report-crime ?focus /succ /ever}
                      (is-a (spatial @self building) [k police-station])))
@@ -47,18 +47,18 @@
                         [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
                                    (bb-write ?report-crime bbk-letter ?ltr)])))))
         (stage
-          (when (spatial @self can-reach ?ltr))
+          (when (spatial @self can-reach ?ltr /env))
           (effects
             (if (unsubstantial (attr ?ltr writing))
                 (then (maintain-proposal {@self write-doc ?ltr (nl-written-msg "I suspect ?focus")})))))
         (stage
           (effects
-            (if (alive ?focus) (then (begin-belief {@self suspect ?focus})))
+            (if (unsubstantial (any {?focus condition [k dead]})) (then (begin-belief {@self suspect ?focus})))
             (bb-clear ?report-crime bbk-letter)
             (spend-grievance ?report-crime)
             (set-outcome ?report-crime /succ)))))
     (try
-      (when (or -{?focus (facet-labels reportable-crime) @self /ever}
+      (when (or -{?focus (flag-labels reportable-crime) @self /ever}
                 -{@self education ?}
                 {@self report-crime ?focus /succ /ever}))
       (effects (set-outcome ?report-crime /fail)))

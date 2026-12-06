@@ -3,10 +3,11 @@
 ; household at its kitchen's, guests at a wedding's, diners in a pub's bar-room - take part in one meal,
 ; an occasion of its kind (concepts.mon) each holds his own copy of. A household's meal is held at its
 ; home's table on hours its members know (funcs/meals.mc); any other is known by its kind, its table and
-; the day, as the men eating at it know it (thinks/table-meal-think.mc): the table is the room he eats
-; in. A man takes part in a meal by eating at it (dines-at), so whom he sees eating there takes part in
-; it too. Eating is the meal's own act (tasks/eat-task.mc); a talk two eaters have at it is started
-; within it.
+; the day, as the men eating at it know it (thinks/table-meal-think.mc): its venue is the table he eats
+; at, the one nearest him in the room, or the room itself where it holds none (table-at). A man takes
+; part in a meal by eating at it (dines-at), so whom he sees eating there takes part in it too. Eating
+; is the meal's own act (tasks/eat-task.mc); the meal offers eating and conversation among its eaters
+; (tables/activity-roles.mc), and a talk two eaters have at it is started within it.
 ; ----------------------------------------------------------------------------
 
 ; (meal-at ?meal ?place) - the meal of the kind ?meal @self eats at ?place, as he knows it: the one held
@@ -17,7 +18,7 @@
   (flip (substantial ?ma-held) ?ma-held (table-meal-at ?meal ?place)))
 
 ; (table-meal-at ?meal ?place) - the meal of the kind ?meal held now, today, at a table of ?place - a
-; room of it - as @self knows it; @nothing.
+; table in it, or a room of it - as @self knows it; @nothing.
 (define-func table-meal-at (?meal ?place)
   (bind @nothing ?tma-meal)
   (for-each ?tma-each (every <occasion-at ?meal ?>)
@@ -27,16 +28,33 @@
         (then (bind ?tma-each ?tma-meal) (break))))
   ?tma-meal)
 
-; (is-table-meal ?activity) - ?activity is a meal held at a table, a room, not at a home on its
+; (is-table-meal ?activity) - ?activity is a meal held at a table, or a room, not at a home on its
 ; household's hours.
 (define-func is-table-meal (?activity)
-  (bind (any {?activity venue ?}) ?itm-held)
-  (and (is-belief ?itm-held) (is-a ?activity [k meal]) (is-a ?itm-held.target [k room])))
+  (bind (venue-of ?activity) ?itm-held)
+  (and (is-a ?activity [k meal]) (is-object ?itm-held)
+       (or (is-a ?itm-held [k table]) (is-a ?itm-held [k room]))))
 
-; (dines-at ?other ?meal) - ?other eats at the table of ?meal, as @self sees him: in its room, eating.
+; (dines-at ?other ?meal) - ?other eats at the table of ?meal, as @self sees him: at it (table-at),
+; eating - @self himself while his meal is under way, between bites too.
 (define-func dines-at (?other ?meal)
-  (and (at-occasion-place ?other (occasion-place-of ?meal))
-       (substantial (any {?other EAT ? ?}))))
+  (and (eq (table-at ?other) (venue-of ?meal))
+       (or (substantial (any {?other EAT ? ?}))
+           (and (eq ?other @self) (substantial (any {@self eat ? ?}))))))
+
+; (table-at ?who) - the table ?who eats at, as @self knows where he is: the table nearest him in his
+; room, else the room itself; @nothing.
+(define-func table-at (?who)
+  (bind (tolerate (spatial ?who space)) ?ta-room)
+  (bind ?ta-room ?ta-table)
+  (bind -1.0 ?ta-nearest)
+  (if (substantial ?ta-room)
+      (then
+        (for-each ?ta-each (tolerate (spatial ?ta-room contents [k table]))
+          (bind (distance ?who ?ta-each) ?ta-distance)
+          (if (and (not (unknown ?ta-distance)) (or (< ?ta-nearest 0.0) (< ?ta-distance ?ta-nearest)))
+              (then (bind ?ta-each ?ta-table) (bind ?ta-distance ?ta-nearest))))))
+  ?ta-table)
 
 ; (meal-day) - the day a meal at a table is held on: today, its whole length. Its kind says which meal
 ; of the day it is.

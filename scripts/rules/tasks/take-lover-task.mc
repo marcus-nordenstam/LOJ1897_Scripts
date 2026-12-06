@@ -17,11 +17,11 @@
               (then (maintain-intent {@self intent {@self SAY (msg /utterable {@self lover ?lover}) ?lover}})))))
       (stage
         (effects
-          (every {@self (facet-labels self-disclosable) ?}): ?facts
+          (every {@self (flag-labels self-disclosable) ?}): ?facts
           (if ?facts
               (then (maintain-intent {@self intent {@self SAY (msg /utterable ?facts) ?lover}})))))
       (stage
         (effects
           (begin-belief {@self lover ?lover})
-          (feel-stance ?lover attraction k-lover-attraction-felt)
+          (feel-stance ?lover [k attraction] k-lover-attraction-felt)
           (set-outcome ?take-lover /succ))))))

@@ -16,7 +16,7 @@
   (enter-mind ?suitor)
   (observe ?beloved): ?ac-beloved
   (debug-befriend ?ac-beloved)
-  (feel-stance ?ac-beloved attraction 2.5)
+  (feel-stance ?ac-beloved [k attraction] 2.5)
   (exit-mind))
 
 (define-func aimed-startup ()

@@ -11,8 +11,9 @@
 ; that the act declares, his disposition to that kind (a trait) and his state now (the leisure bands):
 ; the diligent man's toil rewards him and the shirker's costs him, a lonely man's social act rewards
 ; him and a crowded man's costs him. A distressed man's enjoyed acts reward him the more. A grieving
-; man has no taste for talk for its own sake (chat-act): it costs him a whole band, so a chat he wants
-; is dropped, while a line he owes keeps its band.
+; man has no taste for talk for its own sake (chat-act): no reward counts for such a chat and it costs
+; him twice a band's span, more than any want is worth however many reasons bid for it, so a chat he
+; wants is dropped, while a line he owes keeps its band.
 ;
 ; WHAT AND WHOM IT INVOLVES (act-involves-utility): everyone and everything the act names - its target
 ; and its auxiliary, a talk by the others in it - and the kind each thing is. His warmth toward one
@@ -54,11 +55,16 @@
 ; the band's span, so only a man held back little does it at all.
 (define-const k-propriety-spans 2.0)
 
+; What a chat costs a grieving man, in band value spans: twice the span, below the floor of any want.
+(define-const k-grief-chat-spans 2.0)
+
 ; The inhibition of a man not yet judged for it: the population's mean.
 (define-const k-mean-inhibition 0.5)
 
 (define-func /act-utility act-utility (?act)
-  (+ (act-kind-utility ?act) (act-involves-utility ?act)))
+  (if (and (construed-as ?act [k chat-act]) (grieving))
+      (then (- 0.0 (* k-grief-chat-spans k-band-value-span)))
+      (else (+ (act-kind-utility ?act) (act-involves-utility ?act)))))
 
 (define-func /act-cost act-cost (?act)
   (impropriety ?act.label))
@@ -138,15 +144,17 @@
 ; (at-work) - @self stands in the workplace of an org he holds a job at.
 (define-func at-work ()
   (bind (spatial @self building) ?building)
-  (bind @false ?at)
-  (if (is-object ?building)
-      (then
-        (for-each ?held (every {@self job ?})
-          (bind ?held.target ?job)
-          (for-each ?employer (every {?job org ?})
-            (if (substantial (any {?employer.target workplace ?building}))
-                (then (bind @true ?at) (break)))))))
-  ?at)
+  (and (is-object ?building) (works-at ?building)))
+
+; (works-at ?place) - ?place, a building or a unit, is the workplace of an org @self holds a job at, or
+; lies in it (a shop's unit in its building).
+(define-func works-at (?place)
+  (bind @false ?works)
+  (for-each ?held (every {@self job ?})
+    (bind (job-workplace ?held.target) ?workplace)
+    (if (and (is-object ?workplace) (or (eq ?workplace ?place) (within-place ?place ?workplace)))
+        (then (bind @true ?works) (break))))
+  ?works)
 
 ; (officer-in-talk) - someone in the talk @self is in holds, as he believes, an officer of the law's job.
 (define-func officer-in-talk ()
@@ -168,7 +176,6 @@
      (cond (case (construed-as ?act [k devotion-act]) (devotion-act-utility)) (else 0.0))
      (cond (case (construed-as ?act [k exertion-act]) (- 0.0 ?strain)) (else 0.0))
      (cond (case (construed-as ?act [k pain-act]) (- 0.0 k-pain-act-utility)) (else 0.0))
-     (cond (case (and (construed-as ?act [k chat-act]) (grieving)) (- 0.0 k-band-value-span)) (else 0.0))
      (cond (case (and (enjoyed-act ?act) (distressed)) k-mood-repair-utility) (else 0.0))))
 
 ; (talk-approach ?act) - ?act is a walk up to a man to talk with him: as social as the talk it is for, so
@@ -259,5 +266,5 @@
   (flip (> ?count 0.0) (/ ?sum ?count) 0.0))
 
 (define-func felt-utility (?x ?sign)
-  (- (* ?sign (stance ?x warmth) k-warmth-utility)
-     (* (stance ?x dread) k-dread-utility)))
+  (- (* ?sign (stance ?x [k warmth]) k-warmth-utility)
+     (* (stance ?x [k dread]) k-dread-utility)))

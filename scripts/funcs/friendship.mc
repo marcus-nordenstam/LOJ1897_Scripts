@@ -21,7 +21,7 @@
 
 ; (debug-befriend ?other) - @self likes ?other, and talked with him a day ago.
 (define-func debug-befriend (?other)
-  (feel-stance ?other warmth k-seated-friend-warmth-felt)
+  (feel-stance ?other [k warmth] k-seated-friend-warmth-felt)
   (debug-as-of (- (time seconds) (seconds k-seated-friend-talk-days d))
     (bind (o /invent [k talk]) ?talk)
     (begin-belief {?talk participant @self})
@@ -33,9 +33,9 @@
 ; ago.
 (define-func debug-befriend-closely (?other)
   (debug-befriend ?other)
-  (feel-stance ?other warmth k-seated-close-warmth-felt)
-  (feel-stance ?other care k-seated-close-care-felt)
-  (feel-stance ?other trust k-seated-close-trust-felt))
+  (feel-stance ?other [k warmth] k-seated-close-warmth-felt)
+  (feel-stance ?other [k care] k-seated-close-care-felt)
+  (feel-stance ?other [k trust] k-seated-close-trust-felt))
 
 ; (seat-bond ?bond ?person) - @self comes to hold ?person in the bond ?bond, as the dialogue harness
 ; seats the player in a tie group: a friend or a close friend by the feelings it is held for, any other
@@ -67,9 +67,9 @@
              (not (slighted-in ?lines ?other)))
         (then
           (bind (* k-talk-warmth-felt (/ (+ 1.0 (fit ?other)) 2.0)) ?felt)
-          (feel-stance ?other warmth ?felt ?part)
+          (feel-stance ?other [k warmth] ?felt ?part)
           (if (substantial (any {@self friend ?other}))
-              (then (feel-stance ?other care (* k-friend-care-share ?felt) ?part)))))))
+              (then (feel-stance ?other [k care] (* k-friend-care-share ?felt) ?part)))))))
 
 ; (said-to-in ?lines ?speaker ?listener ?talk) - one of the logged ?lines is ?speaker's, to ?listener or
 ; to ?talk.
@@ -141,8 +141,10 @@
   (if (substantial (any {? participant ?other /ever}))
       (then
         (bind (highest /end <{? participant ?other /ever}>:@o) ?his)
-        (bind (any {?his.subject participant @self /ever}) ?mine)
-        (bind (and (is-belief ?mine) (<= (elapsed /days ?mine) ?days)) ?talked)))
+        (bind ?his.subject ?talk)
+        (for-each ?mine (every {?talk participant @self /ever})
+          (if (<= (elapsed /days ?mine) ?days)
+              (then (bind @true ?talked) (break))))))
   ?talked)
 
 ; (in-contact-within ?other ?days) - @self has dealt with ?other within ?days: a talk both took part

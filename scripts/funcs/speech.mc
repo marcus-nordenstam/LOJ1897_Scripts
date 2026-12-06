@@ -39,9 +39,54 @@
       ; Interrogation and the re-tell cascade both read that link.
       (add-source ?fact ?SAY)
       (set-heard ?fact ?SAY)
-      (if (claim-known-false ?fact) (then (hold-false ?fact))))))
+      (if (claim-known-false ?fact)
+          (then (hold-false ?fact))
+          (else (wonder-when ?fact))))))
 
-; (hold-false ?fact) - @self holds the claim ?fact told him false: its denial, which stands in its place.
+; (wonder-when ?fact) - the fact ?fact @self took in over an OPEN interval - its start unknown, its end an
+; instant: told with no time, so before the line (Marcus 2026-12-03) - leaves him wondering when it was:
+; the episode with an @unknown start, as a when-question asks it. His own curiosity asks it
+; (want-to-know-driver); the line never waits on it. Not when he already holds when it began.
+(define-func wonder-when (?fact)
+  (bind (clausify ?fact) ?episode)
+  (bind (end-time ?fact) ?end)
+  (if (and (says-so ?fact) (unknown (start-time ?fact)) (not (unknown ?end)) (neq ?end @ongoing)
+           (not (found-when ?episode)) (not (wondered-when ?episode)))
+      (then (begin-belief {@self wonder ?episode}))))
+
+; (found-when ?episode) - @self holds when the episode ?episode, a clause, began: a belief of it, its
+; start known.
+(define-func found-when (?episode)
+  (bind (episode-held ?episode) ?held)
+  (and (is-belief ?held) (not (unknown (start-time ?held)))))
+
+; (episode-held ?episode) - the belief @self holds of the episode the clause ?episode says - its
+; subject, label and target, at any time - the first whose start he holds, else any; @nothing for none.
+(define-func episode-held (?episode)
+  (bind ?episode.label ?label)
+  (bind @nothing ?held)
+  (for-each ?belief (every {?episode.subject ?label ?episode.target /ever})
+    (if (unsubstantial ?held) (then (bind ?belief ?held)))
+    (if (not (unknown (start-time ?belief))) (then (bind ?belief ?held) (break))))
+  ?held)
+
+; (wondered-when ?episode) - @self wonders when the episode ?episode, a clause, was.
+(define-func wondered-when (?episode)
+  (bind @false ?wondered)
+  (for-each ?wonder (every {@self wonder ?})
+    (bind ?wonder.target ?asked)
+    (if (and (is-clause ?asked) (eq ?asked.label ?episode.label) (unknown (start-time ?asked))
+             (same-thing ?asked.subject ?episode.subject) (same-thing ?asked.target ?episode.target))
+        (then (bind @true ?wondered) (break))))
+  ?wondered)
+
+; (same-thing ?one ?other) - ?one and ?other, each a thing or a kind, are the same one.
+(define-func same-thing (?one ?other)
+  (or (and (is-object ?one) (is-object ?other) (eq ?one ?other))
+      (and (is-kind ?one) (is-kind ?other) (eq ?one ?other))))
+
+; (hold-false ?fact) - @self holds the claim ?fact told him false: its denial, which stands in its place
+; (the claim that he was not somewhere, denied, says he was).
 (define-func hold-false (?fact)
   (bind ?fact.subject ?subject)
   (bind ?fact.label ?label)
@@ -50,7 +95,9 @@
   (bind (place-of ?fact) ?place)
   (bind (start-time ?fact) ?start)
   (bind (end-time ?fact) ?end)
-  (begin-belief {?subject ?label ?target ?auxiliary /not /at ?place /i ?start ?end}))
+  (if (says-so ?fact)
+      (then (begin-belief {?subject ?label ?target ?auxiliary /not /at ?place /i ?start ?end}))
+      (else (begin-belief {?subject ?label ?target ?auxiliary /at ?place /i ?start ?end}))))
 
 ; (claim-known-false ?fact) - ?fact, told @self of himself, is one his own memory says is false
 ; (contradicted): "Pirouet saw you throw it in the sea" when he hid it under the gorse. He holds it as
@@ -172,7 +219,7 @@
       (bind (identity-asked ?speaker ?msg) ?asked)
       (if (is-object ?asked)
           (then (tolerate (answer-identity ?SAY ?asked (shared-talk ?speaker))): ?out)
-          (else (tolerate (adopt-msg ?SAY (shared-talk ?speaker))): ?out))
+          (else (tolerate (adopt-msg /described ?SAY (shared-talk ?speaker))): ?out))
       (if (is-list ?out)
         (then (for-each ?fact ?out (absorb-heard-fact ?fact ?SAY)))
         (else (absorb-heard-fact ?out ?SAY)))
@@ -192,7 +239,7 @@
 (define-func awaited-inquire (?speaker)
   (bind @nothing ?awaited)
   (for-each ?inquire (every {@self inquire ?speaker ?})
-    (if (substantial (any {@self SAY ? ?speaker /ever /caused_by ?inquire}))
+    (if (substantial (any {@self SAY (qs ?..) ?speaker /ever /caused_by ?inquire}))
         (then (bind ?inquire ?awaited) (break))))
   ?awaited)
 
@@ -204,9 +251,16 @@
   (bind ?line.subject ?speaker)
   (bind (line-kind ?line) ?kind)
   (and (neq ?speaker @self)
-       (not (and (eq ?kind statement) (is-belief (awaited-inquire ?speaker)) (not (pressing-statement ?line))))
-       (or (has-facet ?kind answer-owed)
-           (and (has-facet ?kind answer-owed-in-talk) (presented-lod) (in-same-talk @self ?speaker)))))
+       (not (and (eq ?kind statement) (answers-awaited ?line) (not (pressing-statement ?line))))
+       (or (has-flag ?kind answer-owed)
+           (and (has-flag ?kind answer-owed-in-talk) (presented-lod) (in-same-talk @self ?speaker)))))
+
+; (answers-awaited ?line) - the heard line ?line answers what @self asked its speaker and waits on
+; (awaited-inquire, answers-question): a statement of anything else is a line of its own, owed its
+; reply while his question still waits.
+(define-func answers-awaited (?line)
+  (bind (awaited-inquire ?line.subject) ?inquire)
+  (and (is-belief ?inquire) (answers-question ?line.target ?inquire.auxiliary)))
 
 ; (note-reply-state ?SAY) - the line ?SAY just said to @self gets, on its record in the talk it was
 ; said in, what he makes of it: a reply owed, when he holds his part in that talk - a line said to

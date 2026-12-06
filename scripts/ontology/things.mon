@@ -19,15 +19,16 @@
         ; ANCHORS. A man is matched by his FACE, else by his NAME: two men seen are one or two by
         ; their faces, and the man read of on an application and the man at the counter are one
         ; the moment both are named the same - a face cannot be said, so the reported man never
-        ; holds one. A man is told from others within 30 m; from there to 60 m he is seen only
-        ; while salient, and then faceless; beyond 60 m he is not seen.
+        ; holds one. A man in view within 30 m is known; one noticeable about a crime is seen out
+        ; to 60 m by the light and the looker's eyes, faceless past what they read a face at, and
+        ; known within 10 m in any light.
         ; A [q human blonde] is a man whose head hair is blonde: hair colour and style are his
         ; head-hair's, never his beard's.
-        (human (.anchors (.prefer face name)) (.recognized-within 30) (.salient-within 60)
+        (human (.anchors (.prefer face name)) (.recognized-within 30) (.noticeable-within 60) (.face-plain-within 10)
                (.feature head-hair hair-color hair-style)
           (.decorations
             (.states physical-mobility alertness satiety ease stimulation company obligation frequent facing
-                    withhold avoid busy meet terms
+                    withhold avoid busy forgo meet terms
                     value justify role
                     adore like dislike detest revere admire disdain despise favourite fondness aversion
                     rely trust distrust mistrust cherish begrudge wish-ill fancy desire crave wary dread
@@ -52,7 +53,7 @@
                     sister slight-act social-trajectory son spouse suffer-loss-act threaten-act wife wrong-act age-band age-span prototype
                     stepparent stepmother stepfather stepchild step-sibling)
             (.spatials grip bounds)
-            (.attrs physical-motors game-role birth-date death-date death-cause salient-until age age-band age-span
+            (.attrs physical-motors game-role birth-date death-date death-cause age age-band age-span
                    chronotype
                    face gender appearance height girth hair facial-hair eyes nose gait lameness
                    handwriting hand-slant hand-weight
@@ -111,7 +112,7 @@
     ; Man-made things
     ; Household furniture - scene dressing the detective walks through and searches. Immobile and
     ; never carried: each piece is a part of the space that holds it, and moving or destroying one
-    ; is a rare world act that pays when it happens. None carry a weapon facet, so furniture never
+    ; is a rare world act that pays when it happens. None carry a weapon flag, so furniture never
     ; floods the improvised-weapon pool.
     (furniture
       (.decorations
@@ -143,7 +144,7 @@
         (.attrs variant birth-date color condition writing title addressee
                addressee-duty destination blemishes scribbles worn-on))
       (.population (.cap 32768) (.flags blocks-spots non-occluder))
-      (container (+ .flags totable) (.flags totable)
+      (container (.flags totable)
         (.. drinking-glass)
         ; Table-service vessels - the poison-delivery layer's concrete
         ; props. The victim's drink (a wine / tea fluid) sits in one of
@@ -158,7 +159,7 @@
       ; coats, cloaks, belts, neckwear, chestwear, gloves); an accessory is worn or
       ; carried without binding to the body (hats, eyewear, footwear, jewelry). The
       ; garment tools list a thing as wearable when its kind sits under either.
-      (accessory (+ .flags totable) (.flags totable)
+      (accessory (.flags totable)
         (.. cufflink umbrella backpack)
         (ring (.worn-on ring-finger)
           (.. engagement-ring wedding-band))
@@ -176,7 +177,7 @@
         ; Worn to hide who the wearer is, showing what it carries in place of his own - a wig its hair,
         ; a false beard its facial hair - or, a mask, nothing of the lower face beneath it. Two worn on
         ; the face hide it, and so does a mask alone: then he is faceless to every look.
-        (disguise-piece (+ .flags disguise) (.flags disguise)
+        (disguise-piece (.flags disguise)
           (.decorations (.attrs hair facial-hair nose))
           (.population (.cap 256) (.flags non-occluder))
           (wig (.worn-on head) (.flags covers))
@@ -184,7 +185,7 @@
           (false-moustache (.worn-on face))
           (putty-nose (.worn-on face))
           (face-mask (.worn-on lower-face) (.flags covers hides-face))))
-      (garment (+ .flags totable) (.flags totable) (.worn-on torso)
+      (garment (.flags totable) (.worn-on torso)
         ; Grouped by the body part a garment is worn on: the torso unless a group says otherwise.
         (.. police-uniform)
         (dress
@@ -211,81 +212,80 @@
       ; weapon (designed for combat / violence) - non-weapon items
       ; that CAN be used to harm (a bust, a candlestick, a knife) live
       ; under their natural parent kinds and pick up the relevant
-      ; (facets bludgeon / pierce / ...) instead.
-      (weapon (+ .flags totable) (.flags totable)
-        (dagger (.facets pierce))
-        (stiletto (.facets pierce))
-        (sword (.facets slash pierce))
-        (sabre (.facets slash))
-        (cutlass (.facets slash))
-        (club-weapon (.facets bludgeon))
-        (cudgel (.facets bludgeon))
+      ; (flags bludgeon / pierce / ...) instead.
+      (weapon (.flags totable)
+        (dagger (.flags pierce))
+        (stiletto (.flags pierce))
+        (sword (.flags slash pierce))
+        (sabre (.flags slash))
+        (cutlass (.flags slash))
+        (club-weapon (.flags bludgeon))
+        (cudgel (.flags bludgeon))
         ; conspicuous: a gun sale is REMEMBERED (the shopkeeper, the
         ; sales-record); the acquisition calculus has careful buyers
-        ; prefer a safe theft over the paper trail. Per-leaf - facets
-        ; do not cascade.
+        ; prefer a safe theft over the paper trail. Per-leaf.
         (firearm (.price 60)
-          (pistol (.facets conspicuous))
-          (duelling-pistol (.facets conspicuous))
-          (musket (.facets conspicuous))
-          (revolver (.facets conspicuous))
-          (shotgun (.facets conspicuous))
-          (hunting-rifle (.facets conspicuous)))
+          (pistol (.flags conspicuous))
+          (duelling-pistol (.flags conspicuous))
+          (musket (.flags conspicuous))
+          (revolver (.flags conspicuous))
+          (shotgun (.flags conspicuous))
+          (hunting-rifle (.flags conspicuous)))
         (explosive (.price 40)
-          (gunpowder-keg (.facets conspicuous))
-          (dynamite-stick (.facets conspicuous))))
+          (gunpowder-keg (.flags conspicuous))
+          (dynamite-stick (.flags conspicuous))))
       ; Kitchen / table-service blades. Knife is the canonical sub-kind;
       ; cleaver is the heavy-bladed chopping variant.
-      (cutlery (+ .flags totable) (.flags totable)
-        (knife (.facets pierce slash) (.price 2))
-        (cleaver (.facets slash chop bludgeon) (.price 3)))
+      (cutlery (.flags totable)
+        (knife (.flags pierce slash) (.price 2))
+        (cleaver (.flags slash chop bludgeon) (.price 3)))
       ; Decorative sculpture (the canonical Victorian crime-novel
       ; improvised bludgeon).
-      (sculpture (+ .flags totable) (.flags totable)
-        (bust (.facets bludgeon)))
+      (sculpture (.flags totable)
+        (bust (.flags bludgeon)))
       ; Cordage. Natural taxonomic parent for rope-like materials. The
-      ; strangle facet covers garrotte / hang use.
-      (cordage (+ .flags totable) (.flags totable)
-        (rope (.facets strangle) (.price 1))
-        (twine (.facets strangle))
-        (garrotte-wire (.facets strangle)))
-      ; Household textiles. Bedding / linen. The smother facet covers
+      ; strangle flag covers garrotte / hang use.
+      (cordage (.flags totable)
+        (rope (.flags strangle) (.price 1))
+        (twine (.flags strangle))
+        (garrotte-wire (.flags strangle)))
+      ; Household textiles. Bedding / linen. The smother flag covers
       ; smother / suffocate use.
-      (textile (+ .flags totable) (.flags totable)
-        (pillow (.facets smother))
-        (bedsheet (.facets smother strangle))
-        (towel (.facets smother))
-        (blanket (.facets smother)))
+      (textile (.flags totable)
+        (pillow (.flags smother))
+        (bedsheet (.flags smother strangle))
+        (towel (.flags smother))
+        (blanket (.flags smother)))
       ; Lighting fixtures. A candlestick can also be used to bludgeon
       ; (the brass-base variety); an oil-lamp carries fuel as well as
       ; being an ignition source.
       (lighting
-        (candle (.flags totable) (.facets ignite))
-        (candlestick (.flags totable) (.facets bludgeon ignite) (.price 12))
-        (oil-lamp (.flags totable) (.facets ignite burn-fuel) (.price 4))
-        (lantern (.flags totable) (.facets ignite))
-        (gas-lamp (.facets ignite))
-        (chandelier (.facets ignite)))
+        (candle (.flags totable) (.flags ignite))
+        (candlestick (.flags totable) (.flags bludgeon ignite) (.price 12))
+        (oil-lamp (.flags totable) (.flags ignite burn-fuel) (.price 4))
+        (lantern (.flags totable) (.flags ignite))
+        (gas-lamp (.flags ignite))
+        (chandelier (.flags ignite)))
       ; Fire-starting implements that aren't themselves a light fixture.
-      (fire-starter (+ .flags totable) (.flags totable)
-        (matches (.facets ignite))
-        (tinderbox (.facets ignite)))
+      (fire-starter (.flags totable)
+        (matches (.flags ignite))
+        (tinderbox (.flags ignite)))
       ; Tools - purpose-built craft / labour implements.
-      (tools (+ .flags totable) (.flags totable)
-        (hammer (.facets bludgeon) (.price 2))
-        (awl (.facets pierce))
+      (tools (.flags totable)
+        (hammer (.flags bludgeon) (.price 2))
+        (awl (.flags pierce))
         (.. chisel)
-        (scissors (.facets pierce))
+        (scissors (.flags pierce))
         (.. saw)
-        (axe (.facets chop slash bludgeon) (.price 3))
-        (fire-poker (.facets bludgeon)))
+        (axe (.flags chop slash bludgeon) (.price 3))
+        (fire-poker (.flags bludgeon)))
       ; Surgical instruments - a hospital / surgeon's sharps. They pierce
       ; and slash like any blade, so they satisfy the same perpetration
-      ; facet gates (a surgeon killing with a scalpel is the in-period case).
-      (surgical-instrument (+ .flags totable) (.flags totable)
-        (scalpel (.facets pierce slash))
-        (lancet (.facets pierce))
-        (bone-saw (.facets slash chop)))
+      ; flag gates (a surgeon killing with a scalpel is the in-period case).
+      (surgical-instrument (.flags totable)
+        (scalpel (.flags pierce slash))
+        (lancet (.flags pierce))
+        (bone-saw (.flags slash chop)))
       ; Physician's carry-bag, holds substance bottles.
       (medical-bag (.flags totable))
       ; Stoppered glass containers - the generic carriable vessel. There
@@ -299,17 +299,17 @@
         (mantel-clock (.price 12) (.flags totable))
         (.. grandfather-clock))
       ; Decorative ornaments - inert scene dressing the detective searches.
-      (ornament (+ .flags totable) (.flags totable)
+      (ornament (.flags totable)
         (figurine (.price 8))
         (.. painting mirror taxidermy photograph vase))
       ; Floor coverings - rugs / carpets (the body-under-the-rug clue).
-      (floor-covering (+ .flags totable) (.flags totable)
+      (floor-covering (.flags totable)
         (rug
           (.. rag-rug persian-rug)))
       ; Scientific / observation instruments - a gentleman's study pieces.
-      (scientific-instrument (+ .flags totable) (.flags totable)
+      (scientific-instrument (.flags totable)
         (.. globe telescope))
-      ; Household / kitchen utility goods. Inert (no weapon facet) so they
+      ; Household / kitchen utility goods. Inert (no weapon flag) so they
       ; furnish rooms without flooding the improvised-weapon pool; the
       ; cutting goods that ARE weapons live under `cutlery`.
       (houseware
@@ -326,16 +326,16 @@
         (inkstand (.flags totable)))
       ; Tea / dinner services - class-signalling tableware (a silver service
       ; marks an upper-class home).
-      (tableware (+ .flags totable) (.flags totable)
+      (tableware (.flags totable)
         (tea-set (.price 10))
         (silver-tea-service (.price 30))
         (china-service (.price 20)))
       ; Parlour games. (`game` proper is a concepts.mon activity object; these
       ; are the physical play sets.)
-      (parlour-game (+ .flags totable) (.flags totable)
+      (parlour-game (.flags totable)
         (.. chess-set playing-cards))
       (collection
-        (stack (+ .flags totable) (.flags totable)
+        (stack (.flags totable)
           (.decorations
             (.spatials -grip -in-stack items)
             (.attrs -color -condition -writing -title -addressee -addressee-duty
@@ -372,15 +372,15 @@
             (.attrs -color -condition -writing -title -addressee -addressee-duty
                    -destination -blemishes -scribbles content-kind count dish))
           (.population (.cap 16384))))
-      (sporting-gear (+ .flags totable) (.flags totable)
+      (sporting-gear (.flags totable)
         (ball
           (.. football))
-        (cricket-bat (.facets bludgeon)))
+        (cricket-bat (.flags bludgeon)))
       ; Documents are props - loose, carriable items. As prop subkinds they
       ; inherit the prop archetype (writing + obb + in-stack attrs), so
       ; create-entity can create them; the org / property documents the
       ; historical sim builds depend on that.
-      (document (+ .flags totable) (.flags totable)
+      (document (.flags totable)
         (.decorations (.states declares-org author write-date))
         (.. diploma)
         ; A letter is said by its envelope: "your letter to me of the 14th".
@@ -516,36 +516,36 @@
         ; chloride disinfectant.
         ; conspicuous: every toxin sale goes in the poison register -
         ; the canonical paper trail a careful poisoner avoids.
-        (laudanum (.facets conspicuous))
-        (opium (.facets conspicuous))
-        (digitalis-tincture (.facets conspicuous))
-        (prussic-acid (.facets conspicuous))
-        (chloral-draught (.facets conspicuous))
-        (antimony (.facets conspicuous))
-        (aconite (.facets conspicuous))
-        (belladonna (.facets conspicuous))
-        (chloroform (.facets conspicuous))
-        (corrosive-sublimate (.facets conspicuous))
+        (laudanum (.flags conspicuous))
+        (opium (.flags conspicuous))
+        (digitalis-tincture (.flags conspicuous))
+        (prussic-acid (.flags conspicuous))
+        (chloral-draught (.flags conspicuous))
+        (antimony (.flags conspicuous))
+        (aconite (.flags conspicuous))
+        (belladonna (.flags conspicuous))
+        (chloroform (.flags conspicuous))
+        (corrosive-sublimate (.flags conspicuous))
         ; Vermin killers / household chemicals - general shop, grocer,
         ; agricultural supplier (purchase, no profession gate). The
         ; classic over-the-counter poisons. white-arsenic=arsenic trioxide
         ; (tasteless rat poison), strychnine=convulsant vermin killer,
         ; oxalic-acid=rust / stain remover mistaken for sugar.
-        (white-arsenic (.facets conspicuous))
-        (strychnine (.facets conspicuous))
-        (oxalic-acid (.facets conspicuous)))
-      ; Combustible accelerants. The (facets burn-fuel) flag is what
+        (white-arsenic (.flags conspicuous))
+        (strychnine (.flags conspicuous))
+        (oxalic-acid (.flags conspicuous)))
+      ; Combustible accelerants. The (flags burn-fuel) flag is what
       ; perpetration's immolate / arson methods key on, not the
       ; parent kind.
-      (whiskey (.facets burn-fuel))
-      (lamp-oil (.facets burn-fuel))
-      (kerosene (.facets burn-fuel))
-      (turpentine (.facets burn-fuel)))
+      (whiskey (.flags burn-fuel))
+      (lamp-oil (.flags burn-fuel))
+      (kerosene (.flags burn-fuel))
+      (turpentine (.flags burn-fuel)))
     ; Food taxonomy for trap-set / trap-fire arcs. Parallel to fluid;
     ; poisoning a food vessel uses the same `add_substance` task as
     ; fluids. Sub-kinds are starter content; extend as authored arcs
     ; demand more variants.
-    (food (+ .flags totable) (.flags totable)
+    (food (.flags totable)
       (.decorations
         (.spatials gripped-by space bounds)
         (.attrs variant bites))
@@ -574,6 +574,10 @@
         (.spatials bounds))
       (.population (.cap 256) (.flags children-block-spots))
       (path
+        (sidewalk
+          (.decorations
+            (.attrs -birth-date -era-min -blocks-nav-terrain)
+            (.population (.cap 128) (.flags -children-block-spots non-occluder))))
         (road
           (.decorations
             (.spatials -bounds spline)
@@ -593,7 +597,7 @@
             (.. manor townhouse rowhouse farmhouse chapel))
           (commercial-building
             (.. office)
-            ; (facets public-space) flag on open-to-public
+            ; (flags public-space) on open-to-public
             ; leaves: any actor is welcome_at without a personal
             ; invitation. Authored per-leaf so private
             ; commercial spaces (office / factory / warehouse /
@@ -601,28 +605,28 @@
             ; shop) do NOT inherit. bank carries the flag for
             ; the lobby; a future refinement can split bank into
             ; bank_lobby / bank_vault.
-            (bank-building (.facets public-space))
-            (newspaper-building (.facets public-space))
-            (shop (.facets public-space))
-            (barbershop-building (.facets public-space))
-            (restaurant-building (.facets public-space) (.markup 3))
-            (pub-building (.facets public-space) (.markup 2))
+            (bank-building (.flags public-space))
+            (newspaper-building (.flags public-space))
+            (shop (.flags public-space))
+            (barbershop-building (.flags public-space))
+            (restaurant-building (.flags public-space) (.markup 3))
+            (pub-building (.flags public-space) (.markup 2))
             (factory-building
               (.. warehouse))
             (.. hotel-building school)
-            (hospital-building (.facets public-space))
+            (hospital-building (.flags public-space))
             (.. police-station)
-            (church-building (.facets public-space))
-            (theatre-building (.facets public-space))
+            (church-building (.flags public-space))
+            (theatre-building (.flags public-space))
             ; Public civic / cultural venues - founded + minimally
             ; staffed at sim start by the govt-bootstrap pass
             ; (public_orgs.hsc), and the venues the interest activity
             ; aspect sends enthusiasts to (activity plan L5). All
-            ; open-to-public, so they carry the public-space facet.
-            (library-building (.facets public-space))
-            (museum-building (.facets public-space))
-            (meeting-hall-building (.facets public-space))
-            (sports-ground-building (.facets public-space))
+            ; open-to-public, so they carry the public-space flag.
+            (library-building (.flags public-space))
+            (museum-building (.flags public-space))
+            (meeting-hall-building (.flags public-space))
+            (sports-ground-building (.flags public-space))
             ; Private members' club premises (activity plan L8). NOT
             ; public-space - a club is members-only, so a non-member is
             ; not welcome_at without invitation. The club aspect convenes
@@ -636,7 +640,7 @@
     ; A vehicle is an enclosure that moves: its composition is a building's - a wagon's one
     ; room, a train-car's compartments and corridor, a ship's cabins, saloon and holds. A
     ; movable container: its spaces and everything loose in them ride it.
-    (vehicle (.composition enclosure) (+ .flags movable-container) (.flags movable-container)
+    (vehicle (.composition enclosure) (.flags movable-container)
       (.decorations
         (.attrs variant birth-date struct-status)
         (.spatials bounds))
@@ -723,7 +727,7 @@
         (.. wall)
         ; A sign on a structure's face carries no text of its own: an address-sign shows its
         ; building's `address`, its name with it when the building has one.
-        (exterior-sign (+ .flags exterior) (.flags exterior)
+        (exterior-sign (.flags exterior)
           (.. address-sign))
         ; A passage is a way through a wall and never a space: nothing is filed in one and nobody
         ; stands in one. Every way into a building or between its rooms is one, so a body enters by
@@ -803,7 +807,9 @@
         ; room (where a gentleman drinks port and reads in the
         ; evening). drawing-room: formal sitting room for receiving
         ; callers. back-office: commercial-building private workspace.
-        (.. study drawing-room back-office)
+        (study (.flags private-space))
+        (.. drawing-room)
+        (back-office (.flags private-space))
         ; A room a household passes through to reach the others, and does not stay in.
         (circulation-room
           (.. hallway staircase foyer)))
@@ -818,7 +824,7 @@
       ; jewelry-box-lining).
       ; A closed sub-space of a room, a fixture or a prop: never stood in, never a floor.
       (compartment (.composition compartment)
-        (hiding-spot-compartment (+ .flags concealed) (.flags concealed)
+        (hiding-spot-compartment (.flags concealed)
           (.. floorboard-cache book-cache jewelry-box-lining painting-cache secret-chamber))))
     (exterior-space
       (.decorations
