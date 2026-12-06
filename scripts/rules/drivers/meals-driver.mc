@@ -51,6 +51,7 @@
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat [k breakfast] ?home}
+            [/activity (meal-at [k breakfast] ?home)]
             [/cost (meal-cost [k breakfast] ?home)]
             [/feasible (eat-affordable [k breakfast] ?home)]))))))
 
@@ -65,6 +66,7 @@
           (declare-utility (meal-utility-band) default)
           (effects
             (maintain-proposal {@self eat [k lunch] ?wp}
+              [/activity (meal-at [k lunch] ?wp)]
               [/cost (meal-cost [k lunch] ?wp)]
               [/feasible (eat-affordable [k lunch] ?wp)])))))))
 
@@ -78,6 +80,7 @@
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat [k lunch] ?home}
+            [/activity (meal-at [k lunch] ?home)]
             [/cost (meal-cost [k lunch] ?home)]
             [/feasible (eat-affordable [k lunch] ?home)]))))))
 
@@ -91,6 +94,7 @@
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat [k supper] ?home}
+            [/activity (meal-at [k supper] ?home)]
             [/cost (meal-cost [k supper] ?home)]
             [/feasible (eat-affordable [k supper] ?home)]))))))
 
@@ -128,6 +132,7 @@
           (declare-utility (meal-utility-band) default)
           (effects
             (maintain-proposal {@self eat [k supper] ?venue}
+              [/activity (meal-at [k supper] ?venue)]
               [/cost (meal-cost [k supper] ?venue)]
               [/feasible (eat-affordable [k supper] ?venue)])))))))
 
@@ -144,6 +149,7 @@
           (declare-utility (meal-utility-band) default)
           (effects
             (maintain-proposal {@self eat [k supper] ?venue}
+              [/activity (meal-at [k supper] ?venue)]
               [/cost (meal-cost [k supper] ?venue)]
               [/feasible (eat-affordable [k supper] ?venue)])))))))
 

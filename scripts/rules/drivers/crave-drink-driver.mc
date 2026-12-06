@@ -15,4 +15,4 @@
                                     (* 0.9 (- 1.0 ?industriousness))
                                     (* 0.8 ?withdrawal)) 1.5)
                              (min (* (days-since-last-float <{@self go-drink /succ /ever}>:@o) 2.0) 30.0))))
-    (effects (maintain-proposal {@self go-drink}))))
+    (effects (maintain-proposal {@self go-drink} [/activity (held-role [k customer])]))))

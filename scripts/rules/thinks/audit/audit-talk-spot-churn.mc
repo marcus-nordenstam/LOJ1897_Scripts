@@ -3,9 +3,9 @@
 
 
 (audit audit-talk-spot-churn
-  (on-end {@self take-talk-spot ?talk}:?take-talk-spot)
-  (bind (+ (count (every {@self go-to ? ? /ever /caused_by ?take-talk-spot}))
-           (count (every {@self enter-room ? /ever /caused_by ?take-talk-spot})))
+  (on-end {@self attend-talk ?talk}:?attend-talk)
+  (bind (+ (count (every {@self go-to ? ? /ever /caused_by ?attend-talk}))
+           (count (every {@self enter-room ? /ever /caused_by ?attend-talk})))
         ?moves)
   (when (> ?moves k-talk-spot-max-moves))
   (effects

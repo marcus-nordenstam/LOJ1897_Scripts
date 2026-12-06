@@ -19,7 +19,7 @@
 ;     he hails again only for a line he came to mean after it (new-reason-to-hail), or once that man
 ;     hails him; a man whose hail of him stands unanswered he takes up instead;
 ;   whoever it is said to would hear it (msg-in-earshot): out of earshot the line waits, and within a
-;     talk his body keeps with the man he says it to while he has a reason to stay (tasks/take-talk-spot-task.mc);
+;     talk his body keeps with the man he says it to while he has a reason to stay (tasks/attend-talk-task.mc);
 ;   one verbal act at a time: while a hail of his runs he says only its own lines (one-verbal-act);
 ;   presented, he holds the turn that talk gives: once the line lacks nothing else (line-ready) he
 ;     asks for it and waits until it is handed to him, a reply first of those waiting (line-rank).

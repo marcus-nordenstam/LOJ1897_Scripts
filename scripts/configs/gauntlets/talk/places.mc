@@ -1,4 +1,4 @@
-; places - where a man stands to talk (tasks/take-talk-spot-task.mc): within k-talk-spot-near-m to
+; places - where a man stands to talk (tasks/attend-talk-task.mc): within k-talk-spot-near-m to
 ; k-talk-spot-far-m of whom he talks to, the man hailed staying put and whoever hailed him placing
 ; himself. In each pair two friends, one of whom wonders what the other wants of life: he seeks him out
 ; to ask (find-out), so what is judged is the talk's placing:
@@ -57,9 +57,9 @@
   (enter-mind ?man)
   (bind 0 ?walks)
   (for-each ?went (every {@self go-to ? ? /ever})
-    (if (substantial (caused-by ?went {@self take-talk-spot ? /ever})) (then (bind (+ ?walks 1) ?walks))))
+    (if (substantial (caused-by ?went {@self attend-talk ? /ever})) (then (bind (+ ?walks 1) ?walks))))
   (for-each ?went (every {@self enter-room ? /ever})
-    (if (substantial (caused-by ?went {@self take-talk-spot ? /ever})) (then (bind (+ ?walks 1) ?walks))))
+    (if (substantial (caused-by ?went {@self attend-talk ? /ever})) (then (bind (+ ?walks 1) ?walks))))
   (exit-mind)
   ?walks)
 
@@ -92,7 +92,7 @@
   (cast street-walker): ?walker
   (expect (presented-lod ?caller) "places: the doorway caller is not presented")
   (expect (presented-lod ?walker) "places: the street walker is not presented")
-  (expect (> (acts ?caller take-talk-spot started) 0) "doorway: the caller never took his place")
+  (expect (> (acts ?caller attend-talk started) 0) "doorway: the caller never took his place")
   (expect (> (places-walks-for-talk ?caller) 0) "doorway: the caller never came in to him")
-  (expect (> (acts (places-street-hailer ?walker (cast street-stander)) take-talk-spot started) 0)
+  (expect (> (acts (places-street-hailer ?walker (cast street-stander)) attend-talk started) 0)
           "street: the man who hailed never took his place"))

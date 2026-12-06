@@ -2,7 +2,7 @@
 ; receive ?giver - take what ?giver offers @self (funcs/exchange.mc): the man offered's own act of the
 ; exchange, proposed as his answer to the offer (drivers/answer-offer-driver.mc), beside turning it
 ; down. HOW IT OPENS (opening-transition), in transition from its start: begun, the handover is
-; finished whatever his proposer does. His answer, taken, goes on the offer record; he waits where he
+; finished whatever his proposer does. It holds his legs while it runs. His answer, taken, goes on the offer record; he waits where he
 ; stands for ?giver to come within his reach (tasks/give-task.mc), sets down what his right hand holds when both are full, takes the thing, and puts coins
 ; into his carrying-cash-pile. It succeeds when he has the thing: held, or coins in his purse. Having it, he
 ; means to give the response the offer asks for (offer-response) - his thanks for a gift, nothing for money he
@@ -12,9 +12,8 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self receive ?giver}:?receive
-  (activity (what-exchange ?giver))
   (belief-timeout 15 min)
-  (flags conversation)
+  (holds legs-motor)
   (tar [k human] @object)
   (success-cond (substantial (tolerate (bb-any ?receive bbk-received))))
   (failure-cond (substantial (any {?giver condition [k dead]})))

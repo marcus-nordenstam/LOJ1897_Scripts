@@ -8,7 +8,6 @@
 
 (task {@self bribe ?victim}:?bribe
   (belief-timeout 30 min)
-  (flags conversation)
   (track-skill-level [k illicit])
   (tar [k human] @object)
   (aux ?)

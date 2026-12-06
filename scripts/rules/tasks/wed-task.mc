@@ -11,7 +11,6 @@
 
 
 (task {@self wed ?partner}:?wed
-  (activity (wed-occasion ?partner))
   (belief-timeout 3 h)
   (success-cond (substantial (any {@self spouse ?partner})))
   (tar [k human] @object)
