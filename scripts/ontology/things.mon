@@ -10,6 +10,10 @@
       (.. rock))
     ; Living things
     (plant
+      (.decorations
+        (.spatials bounds)
+        (.attrs variant birth-date color condition blemishes))
+      (.population (.cap 4096) (.flags blocks-spots))
       (flower
         (.. rose))
       (.. tree))

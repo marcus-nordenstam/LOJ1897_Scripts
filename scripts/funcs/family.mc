@@ -169,3 +169,15 @@
 ; (wife-in ?bond) - the other of the couple a spouse bond names.
 (define-func wife-in (?bond)
   (flip (eq (husband-in ?bond) ?bond.subject) ?bond.target ?bond.subject))
+
+; (wed-in-minds ?a ?b) - ?a and ?b are married, each in his own mind: a test's or a setup's implant of a
+; marriage made before it.
+(define-func wed-in-minds (?a ?b)
+  (enter-mind ?a)
+  (observe ?b): ?wim-b
+  (begin-belief {@self spouse ?wim-b})
+  (exit-mind)
+  (enter-mind ?b)
+  (observe ?a): ?wim-a
+  (begin-belief {@self spouse ?wim-a})
+  (exit-mind))

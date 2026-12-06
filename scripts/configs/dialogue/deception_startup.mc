@@ -6,17 +6,11 @@
 ; other home; in deception_household_world his wife and son live in his home, as the arcs of his
 ; marriage and his son (2 and 3) need, and the rest share the other home. The St-Revier arcs (11 to 13)
 ; talk to their own interviewee - the quarryman, the housekeeper, the chambermaid - with the rest of their
-; casts beside them. They and the witness each live in a home of their own, since a man asked must have
+; casts beside them; arc 11's own people are its setup's (arcs/arc11.mc). They and the witness each live in a home of their own, since a man asked must have
 ; room beside him to stand another in (the landlord too, asked in arc 13); a role two arcs share
 ; (brother, witness, victim, landlord) is the bonds each implants.
 
 (include "dialogue_startup.mc")
-
-; (deception-man ?home ?gender ?name) - a lower-class man of ?gender named ?name, living in ?home.
-(define-func deception-man (?home ?gender ?name)
-  (make-human ?home [k lower] ?gender): ?dm-man
-  (set-attr ?dm-man name ?name)
-  ?dm-man)
 
 ; (deception-own-home ?skip ?not-in ?nor-in) - the unit of a bedroom in neither building, the (?skip + 1)th
 ; such: a man asked in his own home needs room beside him to stand another in.
@@ -38,10 +32,10 @@
   (check (substantial ?found))
   ?found)
 
-; (deception-man-apart ?skip ?his-home ?other-home ?gender ?name) - deception-man in his own home, the
+; (deception-man-apart ?skip ?his-home ?other-home ?gender ?name) - make-named-human in his own home, the
 ; (?skip + 1)th apart from Wilbur's and the other home's buildings.
 (define-func deception-man-apart (?skip ?his-home ?other-home ?gender ?name)
-  (deception-man (deception-own-home ?skip (spatial ?his-home building /env) (spatial ?other-home building /env))
+  (make-named-human (deception-own-home ?skip (spatial ?his-home building /env) (spatial ?other-home building /env))
                  ?gender ?name))
 
 (define-func deception-startup ()
@@ -65,19 +59,16 @@
   (spatial ?other-bedroom unit /env): ?other-home
   (bind ?other-home ?family-home)
   (if ?household (then (bind ?his-home ?family-home)))
-  (cast wife (deception-man ?family-home [k female] [n Annie Parker]))
-  (cast son (deception-man ?family-home [k male] [n Ned Parker]))
-  (cast lover (deception-man ?other-home [k female] [n Rose Marsh]))
-  (cast friend (deception-man ?other-home [k male] [n Tom Hale]))
-  (cast victim (deception-man ?other-home [k male] [n Silas Brennan]))
+  (cast wife (make-named-human ?family-home [k female] [n Annie Parker]))
+  (cast son (make-named-human ?family-home [k male] [n Ned Parker]))
+  (cast lover (make-named-human ?other-home [k female] [n Rose Marsh]))
+  (cast friend (make-named-human ?other-home [k male] [n Tom Hale]))
+  (cast victim (make-named-human ?other-home [k male] [n Silas Brennan]))
   (cast witness (deception-man-apart 0 ?his-home ?other-home [k female] [n Ada Burton]))
   (cast landlord (deception-man-apart 12 ?his-home ?other-home [k male] [n Joseph Lane]))
-  (cast priest (deception-man ?other-home [k male] [n Matthew Carey]))
-  (cast neighbour (deception-man ?other-home [k male] [n Jack Dixon]))
-  (cast stranger (deception-man ?other-home [k male] [n Henry Marsh]))
-  (cast quarryman (deception-man-apart 1 ?his-home ?other-home [k male] [n Silas Hamon]))
-  (cast quarryman-wife (deception-man-apart 2 ?his-home ?other-home [k female] [n Jeanne Hamon]))
-  (cast scapegoat (deception-man-apart 3 ?his-home ?other-home [k male] [n Matthew Vautrin]))
+  (cast priest (make-named-human ?other-home [k male] [n Matthew Carey]))
+  (cast neighbour (make-named-human ?other-home [k male] [n Jack Dixon]))
+  (cast stranger (make-named-human ?other-home [k male] [n Henry Marsh]))
   (cast brother (deception-man-apart 4 ?his-home ?other-home [k male] [n Pierre Le Maistre]))
   (cast constable (deception-man-apart 5 ?his-home ?other-home [k male] [n Clement Aubin]))
   (cast housekeeper (deception-man-apart 6 ?his-home ?other-home [k female] [n Emilie Renouf]))

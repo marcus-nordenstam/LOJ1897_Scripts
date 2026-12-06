@@ -89,3 +89,39 @@
   (begin-belief {?hk-other name (attr ?other name)})
   (begin-belief {?hk-other home ?hk-home})
   (exit-mind))
+
+; (introduced-as ?hearer ?speaker ?job) - ?speaker introduced himself to ?hearer a moment ago by his
+; job, of the kind ?job, and ?hearer took it as any heard line is taken (adopt-heard-content): what a
+; test or a setup presumes he has already told.
+(define-func introduced-as (?hearer ?speaker ?job)
+  (enter-mind ?hearer)
+  (adopt-heard-content (debug-heard (observe ?speaker) (formulaic opening-phrase authority ?job)))
+  (exit-mind))
+
+; (make-named-human ?home ?gender ?name) - a lower-class man of ?gender named ?name, living in ?home.
+(define-func make-named-human (?home ?gender ?name)
+  (make-human ?home [k lower] ?gender): ?mnh-man
+  (set-attr ?mnh-man name ?name)
+  ?mnh-man)
+
+(define-const k-lane-width-m 6.0)
+
+; (build-terrace ?kind ?count ?near ?clearance ?radius ?street) - ?count houses of ?kind side by side on
+; the free land nearest ?near, ?clearance clear of every structure and road, and a lane named ?street
+; along their fronts. A house made on the land stands as the land is turned, its front to +z.
+(define-func build-terrace (?kind ?count ?near ?clearance ?radius ?street)
+  (kind-size ?kind): ?bt-size
+  (nth 0 ?bt-size): ?bt-width
+  (nth 2 ?bt-size): ?bt-depth
+  (* ?count ?bt-width /float): ?bt-row
+  (free-land ?bt-row (+ ?bt-depth k-lane-width-m) ?near ?clearance ?radius): ?bt-centre
+  (check (substantial ?bt-centre))
+  (head (env-entities [k land])): ?bt-land
+  (bind (/ (- ?bt-width ?bt-row) 2.0) ?bt-x)
+  (repeat ?count
+    (create-entity ?kind (offset-spot ?bt-centre ?bt-x (/ k-lane-width-m -2.0)) ?bt-land)
+    (bind (+ ?bt-x ?bt-width) ?bt-x))
+  (create-entity [k road]
+                 [(offset-spot ?bt-centre (/ ?bt-row -2.0) (/ ?bt-depth 2.0))
+                  (offset-spot ?bt-centre (/ ?bt-row 2.0) (/ ?bt-depth 2.0))]
+                 ?bt-land k-lane-width-m ?street))
