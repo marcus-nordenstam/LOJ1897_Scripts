@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
-; The UNLAWFUL grievance outlets - one rule per way of spending a standing
-; {@self pressure <kind> <focus>} belief on a crime against its focus.
+; The UNLAWFUL grievance outlets - one rule per way of spending a held feeling
+; {@self emotion <kind> <focus>} on a crime against its focus.
 ;
 ; Each rule is an INTENDER: a role binds the grievance itself (the durable REASON, read never
 ; re-minted), a latched (chance ...) tip resolves on the crime, and the intent it mints - caused
@@ -8,9 +8,8 @@
 ; carries it out, and the act concluding /succ ends the intent, which RELEASES the grievance:
 ; acting on a grievance is what spends it.
 ;
-; Release is gradual (0.75 of the remaining salience per spent intent) rather than one-shot:
-; the pressure floors, pressure-intensity reads ~0, decay forgets the belief and the role
-; stops binding.
+; Release is gradual (each spent intent steps the feeling down, spend-grievance) rather than
+; one-shot: a feeling stepped below the felt floor ends and the role stops binding.
 ;
 ; The preconditions each outlet needs are ROLE FILTERS / gate conjuncts here, not
 ; multiply-by-zero factors in a scorer: an other-directed aggression never aims at
@@ -34,15 +33,15 @@
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target {?target isa [k human], condition [k alive]}
-      {@self pressure [k humiliation|status-loss|rivalry-pressure] ?target}:?pressure
+      {@self emotion [k humiliation|envy] ?target}:?grievance
       {?target lover|HAVE-SEX-WITH ? /ever}
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.4 (* (grievance-drive ?pressure ?target ?aggressive-tilt)
+                                    (* 0.4 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                                              (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self expose ?target}} /caused_by ?pressure)))))
+      (effects (maintain-intent {@self intent {@self expose ?target}} /caused_by ?grievance)))))
 
 (intender expose-wrongdoing
   (cooldown 1 m try-once)
@@ -50,15 +49,15 @@
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target {?target isa [k human], condition [k alive]}
-      {@self pressure [k injustice] ?target}:?pressure
+      {@self emotion [k anger] ?target}:?grievance
       {?target lover|HAVE-SEX-WITH ? /ever}
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.5 (* (grievance-drive ?pressure ?target ?aggressive-tilt)
+                                    (* 0.5 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                                              (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self expose ?target}} /caused_by ?pressure)))))
+      (effects (maintain-intent {@self intent {@self expose ?target}} /caused_by ?grievance)))))
 
 ; ---- humiliate -------------------------------------------------------------
 ; Put the focus down in public - the status answer to a status injury.
@@ -68,14 +67,14 @@
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target {?target isa [k human], condition [k alive]}
-      {@self pressure [k humiliation|rivalry-pressure] ?target}:?pressure
+      {@self emotion [k humiliation|envy] ?target}:?grievance
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.5 (* (grievance-drive ?pressure ?target ?aggressive-tilt)
+                                    (* 0.5 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                                              (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self humiliate ?target}} /caused_by ?pressure)))))
+      (effects (maintain-intent {@self intent {@self humiliate ?target}} /caused_by ?grievance)))))
 
 ; ---- coerce ----------------------------------------------------------------
 ; Press a threat on the focus. Silencing the source of a slight and holding on to
@@ -86,14 +85,14 @@
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target {?target isa [k human], condition [k alive]}
-      {@self pressure [k humiliation] ?target}:?pressure
+      {@self emotion [k humiliation] ?target}:?grievance
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.10 (* (grievance-drive ?pressure ?target ?aggressive-tilt)
+                                    (* 0.10 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                                              (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self coerce ?target}} /caused_by ?pressure)))))
+      (effects (maintain-intent {@self intent {@self coerce ?target}} /caused_by ?grievance)))))
 
 (intender coerce-hold
   (cooldown 1 m try-once)
@@ -101,14 +100,14 @@
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target {?target isa [k human], condition [k alive]}
-      {@self pressure [k attachment-loss] ?target}:?pressure
+      {@self emotion [k grief] ?target}:?grievance
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.20 (* (grievance-drive ?pressure ?target ?aggressive-tilt)
+                                    (* 0.20 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                                              (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self coerce ?target}} /caused_by ?pressure)))))
+      (effects (maintain-intent {@self intent {@self coerce ?target}} /caused_by ?grievance)))))
 
 ; ---- seduce ----------------------------------------------------------------
 ; Replace what was lost by taking someone else's attachment.
@@ -118,13 +117,13 @@
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target {?target isa [k human], condition [k alive]}
-      {@self pressure [k attachment-loss] ?target}:?pressure
+      {@self emotion [k grief] ?target}:?grievance
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.2 (grievance-drive ?pressure ?target ?aggressive-tilt)))))))
+                                    (* 0.2 (grievance-drive ?grievance ?target ?aggressive-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self seduce ?target}} /caused_by ?pressure)))))
+      (effects (maintain-intent {@self intent {@self seduce ?target}} /caused_by ?grievance)))))
 
 ; ---- bribe -----------------------------------------------------------------
 ; Buy the focus's silence. A crime, but not an aggression - no disposition tilt
@@ -135,11 +134,11 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
     (role ?target {?target isa [k human], condition [k alive]}
-      {@self pressure [k exposure-risk] ?target}:?pressure
+      {@self emotion [k fear] ?target}:?grievance
       -{?target terms @self ?}
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
-                                    (* 0.4 (grievance-drive ?pressure ?target 1.0)))))))
+                                    (* 0.4 (grievance-drive ?grievance ?target 1.0)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self bribe ?target}} /caused_by ?pressure)))))
+      (effects (maintain-intent {@self intent {@self bribe ?target}} /caused_by ?grievance)))))

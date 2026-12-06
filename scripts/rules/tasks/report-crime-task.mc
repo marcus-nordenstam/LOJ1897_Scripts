@@ -55,7 +55,6 @@
           (effects
             (if (unsubstantial (any {?focus condition [k dead]})) (then (begin-belief {@self suspect ?focus})))
             (bb-clear ?report-crime bbk-letter)
-            (spend-grievance ?report-crime)
             (set-outcome ?report-crime /succ)))))
     (try
       (when (or -{?focus (flag-labels reportable-crime) @self /ever}

@@ -30,14 +30,12 @@
 ;
 ; categorize fires:
 ;   victim (pov=patient):
-;     - abandonment-act -> grief + distress + attachment-loss
-;                          pressure + status-loss pressure +
+;     - abandonment-act -> grief held + distress + shame +
 ;                          end-bonds (love / friend)
-;     - wrong-act -> anger + injustice pressure + humiliation
+;     - wrong-act -> anger held (a grievance) + humiliation
 ;   actor (pov=actor):
-;     - abandonment-act -> guilt + moral-violation pressure
-;     - wrong-act -> guilt + fear + moral-violation +
-;                    exposure-risk pressure
+;     - abandonment-act -> guilt held
+;     - wrong-act -> guilt held + fear
 ;
 ; ----------------------------------------------------------------------------
 

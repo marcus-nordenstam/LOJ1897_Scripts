@@ -65,7 +65,11 @@
 
 (define-const k-age-gap-penalty 0.50)
 
+(define-const k-standing-envy-weight 0.6)
+
 (define-const k-standing-envy-hours 96.0)
+
+(define-const k-longing-weight 0.6)
 
 (define-const k-longing-hours 96.0)
 
@@ -89,9 +93,9 @@
 ; Envy of ?other's fortune, over what @self knows of it.
 (define-func feel-envy (?other ?gap)
   (cond (case (any {?other prestige ?}): ?fortune
-          (mint-emotion-caused [k envy] ?other (* k-standing-envy-hours ?gap) ?fortune))
+          (feel [k envy] ?other (* k-standing-envy-weight ?gap) @false k-standing-envy-hours @nothing ?fortune @nothing))
         (case (any {?other wealth ?}): ?riches
-          (mint-emotion-caused [k envy] ?other (* k-standing-envy-hours ?gap) ?riches))))
+          (feel [k envy] ?other (* k-standing-envy-weight ?gap) @false k-standing-envy-hours @nothing ?riches @nothing))))
 
 ; His conduct on ?dim against @self's own standard, felt on esteem, warmth and trust.
 (define-func feel-conduct (?other ?dim ?cause)
@@ -162,9 +166,9 @@
             (then
               (feel-stance ?other [k attraction] (* ?value k-attraction-felt-scale) ?cause)
               (cond (case (any {?other attractiveness ?}): ?looks
-                      (mint-emotion-caused [k longing] ?other (* k-longing-hours ?value) ?looks))
+                      (feel [k longing] ?other (* k-longing-weight ?value) @false k-longing-hours @nothing ?looks @nothing))
                     (case (any {?other prestige ?}): ?standing
-                      (mint-emotion-caused [k longing] ?other (* k-longing-hours ?value) ?standing))))))))
+                      (feel [k longing] ?other (* k-longing-weight ?value) @false k-longing-hours @nothing ?standing @nothing))))))))
 
 ; Everything @self knows of him, felt at once: what meeting him is.
 (define-func judge-standing (?other ?cause)

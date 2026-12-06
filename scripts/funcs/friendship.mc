@@ -168,5 +168,5 @@
 ; (averse-to ?other) - @self is angry at ?other or fears him, or dislikes, detests, despises, wishes him
 ; ill or dreads him: he starts nothing social with him, and turns his hail down (answer-hail-driver.mc).
 (define-func averse-to (?other)
-  (or (substantial (any {@self emotion [k anger|fear] ?other}))
+  (or (> (sum-over ?e {@self emotion [k anger|fear] ?other} (emotion-intensity ?e)) k-felt-floor)
       (substantial (any {@self dislike|detest|despise|wish-ill|dread|terror ?other}))))

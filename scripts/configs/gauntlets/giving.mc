@@ -7,7 +7,7 @@
 ;
 ;   thanked     - a man who holds he owes another money calls on him at home; the other has no claim
 ;                 on him that he knows of and nothing else going: the money is a gift to him. He takes
-;                 the hail it opens and the coins, and, presented, thanks him.
+;                 the hail it opens and the coins.
 ;   not-now     - the same, the man paid a man of means called by his shift as it begins: taking a gift
 ;                 is worth less to him than his work, and he turns the hail that offers it down naming
 ;                 his work.
@@ -22,17 +22,6 @@
   (handling-home-room ?home): ?room
   (handling-stand-in ?host ?room)
   (handling-stand-by ?guest ?host ?room))
-
-; ?man thanked ?giver, or blessed him, as he remembers it.
-(define-func giving-thanked (?man ?giver)
-  (enter-mind ?man)
-  (debug-to-mind ?giver): ?to
-  (bind @false ?said)
-  (for-each ?SAY (every {@self SAY ? ?to /succ /ever})
-    (if (or (matches ?SAY.target (formulaic response thanks)) (matches ?SAY.target (formulaic response blessing)))
-        (then (bind @true ?said) (break))))
-  (exit-mind)
-  ?said)
 
 (define-func giving-startup ()
   (seed_property)
@@ -74,5 +63,4 @@
   (expect (> (acts ?caller pay fail) 0) "not-now: the payment did not fail on his refusal")
 
   (if (real-clock)
-      (then (expect (giving-thanked ?thanker ?giver) "thanked: he took the gift without a word of thanks")
-            (expect (presented-lod ?thanker) "thanked: not presented under the real clock"))))
+      (then (expect (presented-lod ?thanker) "thanked: not presented under the real clock"))))

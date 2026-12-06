@@ -70,5 +70,4 @@
   (record class-situation 0.6 _)
   (record nationality  0.5 _)
   (record birthplace   0.4 _)
-  (record home         0.4 _)
-  (record pressure     0.3 _))
+  (record home         0.4 _))

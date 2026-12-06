@@ -6,26 +6,22 @@
 (define-func delib-ctrc (?v ?swing)
   (* ?swing (- (* 2.0 (clamp ?v 0.0 1.0)) 1.0)))
 
-; How hard this grievance pushes toward one class of outlet, before that outlet's own
-; base weight: the grievance's heat, the caller's class multiplier (its aggressive-tilt /
-; prosocial-tilt, or 1 for an outlet no disposition steers), and the compounding a held
-; rationalisation about the focus adds (its narrative is the target, the focus the aux).
-(define-const k-grievance-spent-fraction 0.75)
+; (spend-grievance ?act): the act ?act was done on a feeling's behalf and succeeded - an outlet taken
+; on a grievance, a confession made - so every feeling that caused it is stepped down by
+; k-spent-feeling-factor: an outlet relieves, but revenge often does not relieve it all, and a
+; confession sets down part of the burden, not the deed.
+(define-const k-spent-feeling-factor 0.5)
 
-; (spend-grievance ?act): the act ?act was done on a grievance's behalf and succeeded, so every
-; pressure that caused it is released by grievance_spent_fraction of its remaining salience.
 (define-func spend-grievance (?act)
-  (for-each ?pressure (every {@self pressure ? ?})
-    (if (has-cause ?act ?pressure)
-        (then (discharge-pressure ?pressure k-grievance-spent-fraction)))))
+  (step-feelings-causing ?act k-spent-feeling-factor))
 
-; (grievance-drive ?pressure ?focus ?tilt) - how hard the grievance ?pressure pushes @self toward an
-; outlet against ?focus: how strongly he feels it, his tilt, the justifications he holds against ?focus,
-; and the kind of wrong it was.
-(define-func grievance-drive (?pressure ?focus ?tilt)
-  (* (* (pressure-intensity ?pressure)
+; (grievance-drive ?grievance ?focus ?tilt) - how hard the held feeling ?grievance pushes @self toward
+; an outlet against ?focus: how strongly he carries it (a passing feeling drives no outlet), his tilt,
+; the justifications he holds against ?focus, and the kind of wrong it was.
+(define-func grievance-drive (?grievance ?focus ?tilt)
+  (* (* (flip (feeling-held ?grievance) (emotion-strength ?grievance) 0.0)
         (* ?tilt (+ 1.0 (* k-justify-per (prob {@self justify ? ?focus})))))
-     (wrong-severity ?pressure ?focus)))
+     (wrong-severity ?grievance ?focus)))
 
 (define-const k-justify-per 0.1)
 
@@ -46,16 +42,22 @@
 
 (define-const k-ordinary-wrong-severity 1.0)
 
-; (wrong-severity ?pressure ?focus) - the weight of the gravest kind the act of ?focus's that caused
-; ?pressure is construed as; an ordinary wrong's when it caused none.
-(define-func wrong-severity (?pressure ?focus)
-  (bind (caused-by ?pressure {?focus ? ? /ever}) ?wrong)
+(define-const k-gravest-wrong-severity 1.5)
+
+; (act-severity ?act) - the weight of the gravest kind ?act is construed as; an ordinary wrong's when
+; none.
+(define-func act-severity (?act)
   (bind 0.0 ?gravest)
-  (if (is-belief ?wrong)
+  (if (is-belief ?act)
       (then
         (for-each-row wrong_severity [/category ?category] [/severity ?severity]
-          (if (construed-as ?wrong ?category) (then (bind (max ?gravest ?severity) ?gravest))))))
+          (if (construed-as ?act ?category) (then (bind (max ?gravest ?severity) ?gravest))))))
   (flip (> ?gravest 0.0) ?gravest k-ordinary-wrong-severity))
+
+; (wrong-severity ?grievance ?focus) - the severity of the act of ?focus's that caused ?grievance; an
+; ordinary wrong's when it caused none.
+(define-func wrong-severity (?grievance ?focus)
+  (act-severity (caused-by ?grievance {?focus ? ? /ever})))
 
 ; WHO DID IT: what @self holds of the wrongdoer ?focus bends how he answers the wrong. His care for him
 ; (kin wronging kin) holds him back from reporting him and from striking at him; his dread of him from

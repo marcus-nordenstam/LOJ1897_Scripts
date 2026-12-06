@@ -18,7 +18,7 @@
 ;   - a demand-LESS (silence) coercion eventually loses its heat (0.10/month);
 ;   - spent leverage (the victim's other liaisons are already known to him)
 ;     ends the matter;
-;   - otherwise the demand is pressed: refresh the victim's exposure-risk and
+;   - otherwise the demand is pressed: refresh the victim's fear and
 ;     ride the anonymous blackmail note down the covert letter channel.
 ; ----------------------------------------------------------------------------
 
@@ -61,7 +61,7 @@
 ;         (end-belief {@self extort ?victim}))
 ;       (else
 ;         ; Refresh the standing extort anchor in the victim's mind (his renewed demand,
-;         ; perceived); the victim's coercion-pressure rule compounds the pressure off
+;         ; perceived); the victim's threatened think holds his fear off
 ;         ; it. No act-record on a mere refresh - the anchor carries the demand. Half the
 ;         ; months the anonymous blackmail note rides the covert letter channel - a
 ;         ; DEDICATED kind so a campaign cannot exhaust the conspiracy-letter cache cap

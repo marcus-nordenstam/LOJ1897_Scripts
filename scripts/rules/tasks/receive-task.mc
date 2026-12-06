@@ -3,11 +3,12 @@
 ; exchange, proposed as his answer to the offer (drivers/answer-offer-driver.mc), beside turning it
 ; down. HOW IT OPENS (opening-transition), in transition from its start: begun, the handover is
 ; finished whatever his proposer does. His answer, taken, goes on the offer record; he waits where he
-; stands for ?giver to come within his reach (tasks/give-task.mc), sets down what his right hand holds when both are full, takes the thing, puts coins
-; into his carrying-cash-pile, and gives the response the offer asks for (offer-response):
-; his thanks for a gift, nothing for money he is owed - a reply to the offering line, or, when the hail's
-; opening offered it and his take-up answered that, a line of its own. It fails when the offer is gone before he has the
-; thing - the talk lost, the give called off - or ?giver is dead.
+; stands for ?giver to come within his reach (tasks/give-task.mc), sets down what his right hand holds when both are full, takes the thing, and puts coins
+; into his carrying-cash-pile. It succeeds when he has the thing: held, or coins in his purse. Having it, he
+; means to give the response the offer asks for (offer-response) - his thanks for a gift, nothing for money he
+; is owed - a reply to the offering line, or, when the hail's opening offered it and his take-up answered that,
+; a line of its own: an intent of his own, which the receiving does not wait on. It fails when the offer is gone
+; before he has the thing - the talk lost, the give called off - or ?giver is dead.
 ; ----------------------------------------------------------------------------
 
 (task {@self receive ?giver}:?receive
@@ -54,15 +55,14 @@
           (if (and (= (spatial ?thing held-by) @self) (substantial (any {?thing content-kind [k coin]})))
               (then (maintain-proposal {@self pocket-coins ?thing})))))
       (stage
+        (bind (bb-any ?receive bbk-offered) ?thing)
+        (when (or (and (= (spatial ?thing held-by) @self) (unsubstantial (any {?thing content-kind [k coin]})))
+                  (substantial (any {@self pocket-coins ?thing /succ}))))
         (effects
           (if (substantial (tolerate (bb-any ?receive bbk-reply)))
               (then
                 (bind (bb-any ?receive bbk-reply) ?reply)
-                (maintain-intent {@self intent {@self SAY ?reply ?giver}})))))
-      (stage
-        (when (or (unsubstantial (tolerate (bb-any ?receive bbk-reply)))
-                  (substantial (any {@self SAY (formulaic response ?..) ?giver /succ /caused_by ?receive}))))
-        (effects
+                (begin-intent {@self intent {@self SAY ?reply ?giver}})))
           (bb-write ?receive bbk-received @true)
           (done-opening-transition ?receive)))))
   (try (effects (set-outcome ?receive /succ))))

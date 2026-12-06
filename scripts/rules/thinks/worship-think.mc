@@ -28,14 +28,14 @@
     (effects
       (begin-belief {@self obligation {@self attend-church-service} ?church /caused_by ?duty}))))
 
-; A Sunday gone by unattended: the obligation lapses and strains him, the strain caused by the
-; duty he still holds.
+; A Sunday gone by unattended: the obligation lapses, and he feels a light guilt over the duty
+; lapsed, caused by the duty he still holds.
 (think sabbath-lapsed
   (role ?church {@self duty-to ?church attend-church-service}:?duty
                 {@self obligation {@self attend-church-service} ?church}:?obligation
     (when (!= (time weekday) k-sunday-weekday))
     (effects
-      (mint-pressure-caused [k obligation-strain] @nothing 168.0 ?duty)
+      (feel [k guilt] ?obligation k-lapsed-duty-weight @false k-lapsed-duty-hours @nothing ?duty @nothing)
       (end-belief ?obligation))))
 
 ; (time weekday) of a Sunday (1=Sun .. 7=Sat).

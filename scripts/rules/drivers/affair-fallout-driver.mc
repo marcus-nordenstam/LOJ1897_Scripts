@@ -13,16 +13,16 @@
 ;   - SUPPRESS-EXPOSE-ON-KILL: an actor who already holds a kill goal on
 ;     either corner of the triangle keeps the secret - no public fallout, no
 ;     divorce - exposing the affair would advertise the motive;
-;   - the betray-act reflex rows mint anger@partner + contempt@interloper + a
-;     humiliation PRESSURE; the pressure feeds the ordinary deliberation table
-;     (humiliation -> confront_privately / expose / humiliate / withdraw), so
+;   - the betray-act reflex rows leave anger at the partner, contempt for the
+;     interloper and humiliation held, which the grievance outlets read
+;     (expose / humiliate / coerce), so
 ;     the betrayed spouse confronts / exposes / shames the cheat on later
 ;     ticks. No kill goal is minted here;
 ;   - DIVORCE: a betrayed HUSBAND (never a wife - the period gives her no such
 ;     remedy) may put the marriage away at 0.35 x decorum (an unknown decorum
 ;     reads 0.5): both spouse bonds end, and the {husband divorce wife}
 ;     act-record lands in BOTH minds (gossipable - the town learns whom he put
-;     away; the repudiation-act reactions mint her shame / grief / status-loss);
+;     away; the repudiation-act reactions leave her shame and grief);
 ;   - THE FALLEN WOMAN: a divorced wife is marked for life - {@self prototype
 ;     fallen-woman} in her mind and {wife prototype fallen-woman} in his (the
 ;     gossip channel carries her disgrace; betrothal / love-match exclude her).

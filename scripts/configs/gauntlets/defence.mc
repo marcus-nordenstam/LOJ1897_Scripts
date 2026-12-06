@@ -59,20 +59,20 @@
   (exit-mind)
   ?provoked)
 
-; Whether ?man holds a moral violation that traces to violence of his own.
+; Whether ?man holds guilt that traces to violence of his own.
 (define-func defence-self-blamed (?man)
   (enter-mind ?man)
   (bind @false ?blamed)
-  (for-each ?violation (every {@self pressure [k moral-violation] @self})
+  (for-each ?violation (every {@self emotion [k guilt] ?})
     (if (has-cause ?violation {@self (theme-labels violent-to) ? /ever})
         (then (bind @true ?blamed))))
   (exit-mind)
   ?blamed)
 
-; Whether ?man holds a ?kind pressure about another man ?about, in his own mind.
+; Whether ?man holds a ?kind feeling about another man ?about, in his own mind.
 (define-func defence-pressed (?man ?kind ?about)
   (enter-mind ?man)
-  (substantial (any {@self pressure ?kind (debug-to-mind ?about)})): ?pressed
+  (substantial (any {@self emotion ?kind (debug-to-mind ?about)})): ?pressed
   (exit-mind)
   ?pressed)
 
@@ -85,4 +85,4 @@
   (expect (> (acts ?defender PUNCH started) 0) "brawl: the defender never struck back")
   (expect (defence-provoked ?defender) "brawl: the defender's fight and blow do not trace to the blow")
   (expect (not (defence-self-blamed ?defender)) "brawl: the defender holds his own blows against himself")
-  (expect (defence-pressed ?witness [k injustice] ?attacker) "brawl: the witness does not hold it against the attacker"))
+  (expect (defence-pressed ?witness [k anger] ?attacker) "brawl: the witness does not hold it against the attacker"))

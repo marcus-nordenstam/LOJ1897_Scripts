@@ -16,10 +16,9 @@
 ; axiom 0). No new "obsession" state.
 ;
 ; The incident-anchor mints {@self jilt ?jilted} in BOTH minds; the patient
-; cascade (abandonment-act + wrong-act) mints grief +
-; attachment-loss + status-loss + anger + humiliation + injustice in the
-; jilted - the exact pressure stack the new (affinity attachment-loss coerce)
-; deliberation row reads on later ticks. Warmth curdles via feel-stance;
+; cascade (abandonment-act + wrong-act) leaves grief, shame, a grievance
+; and humiliation held in the jilted, which the grievance outlets read on
+; later ticks. Warmth curdles via feel-stance;
 ; attraction is deliberately NOT felt down - longing persists.
 ;
 ; Tuning knobs: the (chance 0.6) jilt-on-betrothal probability. A stance-decay

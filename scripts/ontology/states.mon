@@ -88,7 +88,7 @@
 ; <victim>}). Pre-perpetration deliberation events mint
 ; justify on the chosen harmful branch as the actor commits;
 ; post-perpetration the actor-POV reaction row mints it when
-; moral-violation pressure crosses threshold. Each held
+; guilt over the deed crosses threshold. Each held
 ; justification discounts inhibition so
 ; the second bar is lower than the first - the rationalization
 ; feedback loop that turns a one-off crime into a habit.
@@ -408,7 +408,7 @@
 ; classifiers from base substrate facts (`{actor hired_at ?org}`,
 ; `{actor spouse ?partner}`, `{actor own ?lot_won_at_auction}`)
 ; when the substrate shows a competing patient. The tag drives
-; the patient's rivalry-pressure via the reaction cascade.
+; the patient's envy via the reaction cascade.
 ; ---- rivalrous_outcome ----
 ; outdo: actor positionally outcompetes patient (won a post
 ; the patient applied for; outbid them at auction; married
@@ -422,8 +422,8 @@
 ; the missing PROP, target the wronged discoverer. The thief's
 ; identity is deliberately absent - the owner knows the thing was
 ; taken, never (yet) by whom; knowing would be telepathy. The
-; suffer-loss-act reaction is therefore focusless (anger/distress
-; at no one, resource-scarcity pressure).
+; suffer-loss-act reaction is distress over the loss, held until it
+; is made good.
 ; ---- loss_outcome ----
 
 ; Acquired interior drives (F4.3). A drive is neither an emotion nor a
@@ -517,19 +517,12 @@
 (.state breeding (.tar ? @excl) (.range 0 1))
 ; Mind
 (.state education (.tar ? @excl) (.range 0 1))
-; Felt life - contentment / agitation are the valence / arousal
-; halves of mood; their classifiers read
-; derive_mood. agitation is added by the emotion model.
+; Felt life - mood: contentment and agitation are the valence and arousal of what @self feels,
+; stress the load of his held feelings (settle-mood, funcs/mood.mc).
 (.state belonging (.tar ? @excl) (.range 0 1))
 (.state contentment (.tar ? @excl) (.range 0 1))
 (.state agitation (.tar ? @excl) (.range 0 1))
-; stress: the salience-weighted aggregate of standing `pressure`
-; beliefs (plan section 10.3-AFFECT item F). Sibling to
-; contentment / agitation; written by derive_mood. 0..100. Read by
-; the inhibition classifier (item D) and the stress-biased
-; categorize() threshold (item G) - both produce the runaway
-; feedback loop that turns simmering pressure into paranoid
-; construal and crime-decision motivation.
+; stress: read by the inhibition classifier, so held grievances lower a man's restraint.
 (.state stress (.tar ? @excl) (.range 0 1))
 ; Rootedness in the community - tenure, employer, property, kin,
 ; club memberships. The life-satisfaction band classifier reads
@@ -607,7 +600,6 @@
 (.state owns-building (.tar [k building] @object))
 (.state parent (.tar [k human] @object) (.flags inclusive-bond) (.converse child) (.flags mutual pronounceable) (.flags share-telling birth-family-group kin-group close-ties) (.flags appraisal-input) (.describe-in parents) (.flags talkable))
 (.state physical-mobility (.tar @excl))
-(.state pressure (.flags motivation))
 (.state provision-act (.tar [k provision-act] @object))
 (.state provisions-shop (.tar [k structure] @object @excl))
 (.state record (.tar [k document] @object @excl))

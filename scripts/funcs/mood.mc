@@ -1,47 +1,40 @@
 ; ----------------------------------------------------------------------------
-; mood - felt life, settled once a night from the day's feelings.
+; mood - felt life: contentment, agitation and stress, settled whenever a feeling is felt, stirred,
+; moved or closed, and at sleep.
 ;
-; contentment is the valence and agitation the arousal of the live emotions, each weighted
-; by how strongly it is still felt; stress is the load of the live pressures. A feeling that
-; has faded out ends here, and so does a pressure whose every cause is forgotten. With
-; no live emotion the contentment / agitation pair is left alone (the contentment
-; classifier's circumstantial baseline stands), and with no live pressure so is stress.
+; Each stands at a baseline and is drawn off it by what @self feels now: contentment by the
+; valence and agitation by the arousal of his feelings, each weighted by how strongly it is felt,
+; the more the more he feels; stress is the load of his held feelings, those whose situation is
+; still open. A mood with nothing felt under it is back at its baseline: contentment's is his
+; circumstance (contentment-baseline), agitation's his temperament, stress's none.
 ; ----------------------------------------------------------------------------
 
-; How pleasant (valence -1..1) and how rousing (arousal 0..1) each emotion is.
-(define-table emotion_affect (fields kind valence arousal)
-  (record [k joy]         1.0  0.6)
-  (record [k pride]       1.0  0.5)
-  (record [k hope]        1.0  0.4)
-  (record [k relief]      1.0  0.2)
-  (record [k gratitude]   1.0  0.3)
-  (record [k affection]   1.0  0.3)
-  (record [k grief]      -1.0  0.2)
-  (record [k distress]   -1.0  0.7)
-  (record [k anger]      -1.0  0.9)
-  (record [k fear]       -1.0  0.9)
-  (record [k shame]      -1.0  0.4)
-  (record [k guilt]      -1.0  0.4)
-  (record [k envy]       -1.0  0.6)
-  (record [k jealousy]   -1.0  0.7)
-  (record [k disgust]    -1.0  0.5)
-  (record [k contempt]   -1.0  0.4)
-  (record [k admiration]  1.0  0.4)
-  (record [k longing]     0.7  0.6))
+; How pleasant (valence -1..1) and how rousing (arousal 0..1) each feeling is, and how much a held
+; one loads him (stress 0..1).
+(define-table emotion_affect (fields kind valence arousal stress)
+  (record [k joy]          1.0  0.6  0.0)
+  (record [k pride]        1.0  0.5  0.0)
+  (record [k hope]         1.0  0.4  0.0)
+  (record [k relief]       1.0  0.2  0.0)
+  (record [k gratitude]    1.0  0.3  0.0)
+  (record [k affection]    1.0  0.3  0.0)
+  (record [k admiration]   1.0  0.4  0.0)
+  (record [k longing]      0.7  0.6  0.0)
+  (record [k grief]       -1.0  0.2  0.7)
+  (record [k distress]    -1.0  0.7  0.6)
+  (record [k anger]       -1.0  0.9  0.7)
+  (record [k fear]        -1.0  0.9  0.8)
+  (record [k shame]       -1.0  0.4  0.6)
+  (record [k guilt]       -1.0  0.4  0.6)
+  (record [k humiliation] -1.0  0.6  0.8)
+  (record [k envy]        -1.0  0.6  0.5)
+  (record [k jealousy]    -1.0  0.7  0.5)
+  (record [k disgust]     -1.0  0.5  0.0)
+  (record [k contempt]    -1.0  0.4  0.0))
 
-; How much stress each pressure loads.
-(define-table pressure_affect (fields kind stress)
-  (record [k humiliation]        0.8)
-  (record [k existential-threat] 1.0)
-  (record [k exposure-risk]      0.7)
-  (record [k moral-violation]    0.6)
-  (record [k injustice]          0.7)
-  (record [k status-loss]        0.6)
-  (record [k attachment-loss]    0.7)
-  (record [k autonomy-loss]      0.5)
-  (record [k resource-scarcity]  0.6)
-  (record [k obligation-strain]  0.4)
-  (record [k rivalry-pressure]   0.5))
+; (mood-states) - @self's mood: his contentment, agitation and stress beliefs.
+(define-func mood-states ()
+  (every {@self contentment|agitation|stress ?}))
 
 (define-func emotion-valence (?kind)
   (flip (table-match emotion_affect kind ?kind valence ?v) ?v 0.0))
@@ -49,31 +42,87 @@
 (define-func emotion-arousal (?kind)
   (flip (table-match emotion_affect kind ?kind arousal ?a) ?a 0.0))
 
-(define-func pressure-stress (?kind)
-  (flip (table-match pressure_affect kind ?kind stress ?s) ?s 0.0))
+(define-func emotion-stress (?kind)
+  (flip (table-match emotion_affect kind ?kind stress ?s) ?s 0.0))
 
 ; A mood value is kept to hundredths.
 (define-func mood-grain (?x)
   (* (floor (+ (* ?x 100.0) 0.5)) 0.01))
 
-(define-func /sleep settle-mood ()
-  (end-where ?p {@self pressure ? ?} (not (has-live-cause ?p)))
-  (end-where ?p {@self pressure ? ?} (<= (pressure-intensity ?p) 0.0))
-  (end-where ?e {@self emotion ? ?} (<= (emotion-intensity ?e) 0.0))
-  (bind (sum-over ?p {@self pressure ?kind ?}
-          (flip (has-live-cause ?p) (* (pressure-intensity ?p) (pressure-stress ?kind)) 0.0)) ?stress)
+; Where agitation rests with nothing felt: the mean for a man of middling volatility, higher for a
+; volatile one.
+(define-const k-agitation-rest 0.5)
+
+(define-const k-agitation-volatility-weight 0.4)
+
+(define-func agitation-rest ()
+  (any {@self volatility ?volatility=0.5})
+  (clamp (+ k-agitation-rest (* (- ?volatility 0.5) k-agitation-volatility-weight)) 0.0 1.0))
+
+; (settle-mood) - @self's mood as his feelings leave it now. Each value is written only when it
+; moves by a grain.
+(define-func settle-mood ()
   (bind (sum-over ?e {@self emotion ? ?} (emotion-intensity ?e)) ?felt)
-  (if (> ?stress 0.0)
-      (then (set-self-state stress (mood-grain (clamp ?stress 0.0 1.0)))))
+  (bind (clamp ?felt 0.0 1.0) ?pull)
+  (bind (contentment-baseline) ?content-rest)
+  (bind (agitation-rest) ?agitation-rest)
+  (bind ?content-rest ?content)
+  (bind ?agitation-rest ?agitation)
   (if (> ?felt 0.0)
       (then
-        (set-self-state contentment
-          (mood-grain (* (+ (/ (sum-over ?e {@self emotion ?kind ?}
-                                  (* (emotion-intensity ?e) (emotion-valence ?kind)))
-                               ?felt)
-                            1.0)
-                         0.5)))
-        (set-self-state agitation
-          (mood-grain (/ (sum-over ?e {@self emotion ?kind ?}
-                            (* (emotion-intensity ?e) (emotion-arousal ?kind)))
-                         ?felt))))))
+        (bind (/ (sum-over ?e {@self emotion ?kind ?} (* (emotion-intensity ?e) (emotion-valence ?kind)))
+                 ?felt) ?valence)
+        (bind (/ (sum-over ?e {@self emotion ?kind ?} (* (emotion-intensity ?e) (emotion-arousal ?kind)))
+                 ?felt) ?arousal)
+        (bind (+ ?content-rest (* ?pull (- (* (+ ?valence 1.0) 0.5) ?content-rest))) ?content)
+        (bind (+ ?agitation-rest (* ?pull (- ?arousal ?agitation-rest))) ?agitation)))
+  (bind (sum-over ?e {@self emotion ?kind ?}
+          (flip (feeling-held ?e) (* (emotion-intensity ?e) (emotion-stress ?kind)) 0.0)) ?load)
+  (bind (mood-grain (clamp ?content 0.0 1.0)) ?content)
+  (bind (mood-grain (clamp ?agitation 0.0 1.0)) ?agitation)
+  (bind (mood-grain (clamp ?load 0.0 1.0)) ?stress)
+  (any {@self contentment ?was-content=-1.0})
+  (any {@self agitation ?was-agitation=-1.0})
+  (any {@self stress ?was-stress=-1.0})
+  (if (not (= ?was-content ?content)) (then (set-self-state contentment ?content)))
+  (if (not (= ?was-agitation ?agitation)) (then (set-self-state agitation ?agitation)))
+  (if (not (= ?was-stress ?stress)) (then (set-self-state stress ?stress))))
+
+; At sleep a feeling that has run its course ends, and so does one whose every cause is forgotten;
+; the night settles the mood.
+(define-func /sleep settle-mood-at-night ()
+  (end-where ?e {@self emotion ? ?} (not (has-live-cause ?e)))
+  (end-where ?e {@self emotion ? ?} (< (emotion-strength ?e) k-felt-floor))
+  (settle-mood))
+
+; ---- contentment's baseline -------------------------------------------------
+; Where contentment rests: from personality (enthusiasm up, withdrawal down), material standing
+; (wealth), social embedding (belonging), drinking (a lax sobriety band and craving), employment and a
+; frayed or isolated leisure.
+(define-const k-contentment-neutral 0.50)
+(define-const k-contentment-affect-weight 0.26)
+(define-const k-contentment-wealth-div 3.0)
+(define-const k-contentment-belonging-div 5.0)
+(define-const k-contentment-lax-drink-penalty -0.125)
+(define-const k-contentment-craving-penalty -0.12)
+(define-const k-contentment-jobless-penalty -0.08)
+(define-const k-contentment-frayed-penalty -0.06)
+(define-const k-contentment-isolated-penalty -0.08)
+
+(define-func contentment-baseline ()
+  (any {@self enthusiasm ?enthusiasm=0.5})
+  (any {@self withdrawal ?withdrawal=0.5})
+  (any {@self belonging ?belonging=0.5})
+  (any {@self wealth ?wealth=0.5})
+  (any {@self sobriety ?sobriety=@nothing})
+  (bind (+ k-contentment-neutral
+           (* (- ?enthusiasm 0.5) k-contentment-affect-weight)
+           (* (- 0.5 ?withdrawal) k-contentment-affect-weight)
+           (/ (- ?wealth 0.5) k-contentment-wealth-div)) ?disposition)
+  (bind (+ (/ (- ?belonging 0.5) k-contentment-belonging-div)
+           (flip (eq ?sobriety [k lax]) k-contentment-lax-drink-penalty 0.0)
+           (* (prob {@self craving ?}) k-contentment-craving-penalty)
+           (* (- 1.0 (prob {@self job ?})) k-contentment-jobless-penalty)) ?circumstance)
+  (bind (+ (* (prob {@self ease [k frayed]}) k-contentment-frayed-penalty)
+           (* (prob {@self company [k isolated]}) k-contentment-isolated-penalty)) ?leisure)
+  (clamp (+ ?disposition ?circumstance ?leisure) 0.0 1.0))

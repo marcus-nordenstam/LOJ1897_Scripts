@@ -225,10 +225,10 @@
 
 ; (grieving) - @self feels grief for someone now.
 (define-func grieving ()
-  (substantial (any {@self emotion [k grief] ?})))
+  (> (sum-over ?e {@self emotion [k grief] ?} (emotion-intensity ?e)) k-felt-floor))
 
 (define-func distressed ()
-  (substantial (any {@self emotion [k grief|distress|fear|shame|guilt]})))
+  (> (sum-over ?e {@self emotion [k grief|distress|fear|shame|guilt] ?} (emotion-intensity ?e)) k-felt-floor))
 
 (define-func act-involves-utility (?act)
   (bind (flip (act-against ?act) -1.0 1.0) ?sign)

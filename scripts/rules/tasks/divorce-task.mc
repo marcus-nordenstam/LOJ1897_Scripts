@@ -19,6 +19,7 @@
   (belief-timeout 2 h)
   (flags news-worthy gossip-worthy) (tell-rank 8)
   (tar [k human] @object)
+  (construed-act repudiation-act)
   (init
     (expect {?partner gender [k female]} "divorce: only a husband puts a wife away"))
   (sequence

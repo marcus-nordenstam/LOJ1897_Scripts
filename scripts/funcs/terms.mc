@@ -23,6 +23,14 @@
   (bind ?condition-act.label ?label)
   (quote {@self ?label ?condition-act.target ?condition-act.auxiliary}))
 
+; (spend-terms ?intent) - terms carried out are spent: ?intent, an intent to do their outcome which they
+; caused, ended /succ, so the terms end with it, standing terms excepted. An intent to do anything else
+; they caused on the way - a line said to the man - spends nothing.
+(define-func spend-terms (?intent)
+  (for-each ?terms (every {@self terms ? ?})
+    (if (and (has-cause ?intent ?terms) (terms-outcome-intent ?intent ?terms) (not (standing-terms ?terms)))
+        (then (end-belief ?terms)))))
+
 ; (terms-outcome-intent ?intent ?terms) - ?intent is an intent to do the outcome of the terms ?terms.
 (define-func terms-outcome-intent (?intent ?terms)
   (bind ?intent.target ?act)

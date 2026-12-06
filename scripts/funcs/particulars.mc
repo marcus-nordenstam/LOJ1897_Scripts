@@ -82,7 +82,8 @@
       (then (bind (+ ?felt ?class-felt) ?felt)))
   ?felt)
 
-; How long the feeling a sensitivity sets off is felt, in hours.
+; How strongly the feeling a sensitivity sets off is felt, and for how many hours.
+(define-const k-sensitivity-weight 0.4)
 (define-const k-sensitivity-delight-hours 6)
 (define-const k-sensitivity-disgust-hours 12)
 (define-const k-sensitivity-anger-hours 24)
@@ -101,17 +102,17 @@
   (feel-stance ?kind [k warmth] (particular-felt ?kind) ?act)
   (bind (sensitivity-to fondness ?kind) ?fond)
   (if (substantial ?fond)
-      (then (mint-emotion-through [k joy] ?act k-sensitivity-delight-hours ?act ?fond)))
+      (then (feel [k joy] ?act k-sensitivity-weight @false k-sensitivity-delight-hours @nothing ?act ?fond)))
   (bind (sensitivity-to aversion ?kind) ?averse)
   (if (substantial ?averse)
-      (then (mint-emotion-through [k disgust] ?act k-sensitivity-disgust-hours ?act ?averse))))
+      (then (feel [k disgust] ?act k-sensitivity-weight @false k-sensitivity-disgust-hours @nothing ?act ?averse))))
 
 ; @self sees ?doer at ?act on a thing of ?kind: an aversion he holds toward it angers him at ?doer,
 ; caused by the act and by the aversion - his pet peeve.
 (define-func witness-aversion (?doer ?kind ?act)
   (bind (sensitivity-to aversion ?kind) ?averse)
   (if (substantial ?averse)
-      (then (mint-emotion-through [k anger] ?doer k-sensitivity-anger-hours ?act ?averse))))
+      (then (feel [k anger] ?doer k-sensitivity-weight @false k-sensitivity-anger-hours @nothing ?act ?averse))))
 
 ; One particular of any category, a category as likely as another.
 (define-func draw-particular ()
@@ -176,12 +177,3 @@
 ; How strongly @self is drawn to ?drink-kind at the bar: his warmth toward it, and an alcoholic
 ; drink the more for a craving.
 (define-const k-drink-appeal-floor 0.1)
-
-; An emotion over ?cause felt through the standing disposition ?through (a sensitivity), both its
-; causes: "why?" names the disposition as well as the occasion.
-(define-func mint-emotion-through (?kind ?focus ?hours ?cause ?through)
-  (mint-emotion-felt-through ?kind ?focus (feeling-salience ?kind ?hours @nothing) ?cause ?through))
-
-(define-func mint-emotion-felt-through (?kind ?focus ?salience ?cause ?through)
-  (if (>= ?salience 1.0)
-      (then (mint-feeling emotion ?kind ?focus ?salience k-max-emotion-salience @true ?cause ?through))))

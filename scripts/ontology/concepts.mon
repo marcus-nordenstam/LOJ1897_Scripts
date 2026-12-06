@@ -339,9 +339,18 @@
   ; coexist (joy about one thing, grief about another). The state declares
   ; no /tar, so it holds an emotion kind, its own name's. The directed "about"
   ; focus rides in the belief's aux field. See Docs/emotion/emotion_system.md.
+  ; A grief, a grievance, a guilt, a fear, a disgrace or a humiliation is a trouble a man may tell one
+  ; he trusts, and risky to tell. Humiliation is degradation at another's hands, which drives revenge
+  ; where shame, a judgement of oneself, drives withdrawal.
   (emotion
-    (.. joy pride hope relief gratitude affection grief distress
-              anger fear shame guilt envy jealousy disgust contempt)
+    (.. joy pride hope relief gratitude affection envy jealousy disgust contempt)
+    (grief (.flags trouble-telling risky-telling))
+    (distress (.flags trouble-telling risky-telling))
+    (anger (.flags trouble-telling risky-telling))
+    (fear (.flags trouble-telling risky-telling))
+    (shame (.flags trouble-telling risky-telling))
+    (guilt (.flags trouble-telling risky-telling))
+    (humiliation (.flags trouble-telling risky-telling))
     ; admiration: positive esteem - looking UP at competence / honour /
     ; virtue (the sibling of contempt). Minted by honour-act; the Class I
     ; stance coupling routes it to esteem+.
@@ -355,24 +364,6 @@
     (.. longing)
     ; sympathy: feeling for another's misfortune - felt, never the compassion trait that scales it.
     (.. sympathy))
-
-  ; Personal pressure - second-order standing motivational loads that build
-  ; when beliefs + drives + appraisals + constraints converge (plan section
-  ; 10.3-AFFECT item A). Parallel to emotion in shape - {subject pressure
-  ; <kind>} with the directed focus in aux - but with multi-week to
-  ; multi-year salience windows (vs emotion's hours to days) and a
-  ; different mood contribution (pressures feed the `stress` dimension, not
-  ; contentment / agitation). Non-@excl: pressures stack - the layered
-  ; motive a deliberation event reads IS the stacked pressure set.
-  ; How close a listener must be to hear of a pressure: a grievance or lament is for friends; a
-  ; confession (moral-violation) or the fear of one coming out (exposure-risk) only for the
-  ; intimate; a rivalry grudge is aired freely.
-  (pressure (.flags trouble-telling risky-telling)
-    (.. status-loss attachment-loss autonomy-loss resource-scarcity humiliation injustice
-              existential-threat obligation-strain)
-    (exposure-risk)
-    (moral-violation)
-    (rivalry-pressure))
 
   ; Justifying narratives - the cognitive frames an NPC holds to make a
   ; past or planned harmful act acceptable to themselves (plan section
@@ -764,14 +755,13 @@
               achieve-act neutral-act)
     ; rivalrous-act: actor competes with patient for a shared scarce
     ; resource (post, partner, inheritance). Distinct from slight-act
-    ; (which is unprovoked affront) - rivalry is positional. Mints
-    ; rivalry-pressure on the outcompeted patient via the reaction
-    ; row in appraisal.hsc. Placed at end to keep older taxonomy
-    ; kind ids stable.
+    ; (which is unprovoked affront) - rivalry is positional. The
+    ; outcompeted patient envies the winner (reactions.mc). Placed at
+    ; end to keep older taxonomy kind ids stable.
     (.. rivalrous-act)
     ; repudiation-act: actor formally casts the patient off (a husband
     ; divorcing an adulterous wife). The patient bears the public
-    ; disgrace - shame + status-loss on the patient, third-party
+    ; disgrace - shame and grief in the patient, third-party
     ; contempt at the PATIENT (society sides with the wronged
     ; husband), unlike abandonment-act where third parties fault the
     ; deserter. Appended at end to keep kind ids stable.
@@ -779,7 +769,7 @@
     ; degrade-act: a deliberated PUBLIC put-down - humiliation with an
     ; audience. Distinct from slight-act (the dyadic insult sting):
     ; the audience makes the injury a STATUS event, so the patient
-    ; feels shame + status-loss (the expose-act-shaped cascade)
+    ; feels shame and humiliation (the expose-act-shaped cascade)
     ; without any secret being disclosed. Carried by the
     ; public-humiliation perpetration leaf. Appended at end to keep
     ; kind ids stable.
@@ -1187,7 +1177,7 @@
     (.. killer love)
     ; Directed competitive bond. May be
     ; asymmetric (A fixates on B; B indifferent). Sourced by
-    ; rivalry-pressure-driving events (lost-job-to, outbid-by,
+    ; envy-driving events (lost-job-to, outbid-by,
     ; out-courted-by). Read by deliberation affinity rows and by
     ; appraisal to weight slight-act reactions higher when the
     ; source is a held rival.

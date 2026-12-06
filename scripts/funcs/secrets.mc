@@ -236,21 +236,20 @@
   (* (burden-carried ?belief) (clamp (stance-band ?listener [k trust]) 0.0 1.0)))
 
 ; (burden-carried ?belief) - what carrying ?belief weighs on @self, all of it set down when it is told:
-; what he feels for it - his guilt for the crime it is kept for, or, for a belief of his own no crime is
-; behind, the moral and exposure pressures he holds on the man it is of, or on himself - by the days he
-; has carried it, as his nerves bear them.
+; the strongest feeling he holds over the deed it is kept for - his guilt, his fear of its coming out -
+; or, for a belief of his own no crime is behind, over the belief itself, at the level he carries it,
+; by the days he has carried it, as his nerves bear them.
 (define-func burden-carried (?belief)
   (bind (crime-root ?belief) ?crime)
   (bind 0.0 ?felt)
   (bind ?belief ?carried)
-  (cond
-    (case (substantial ?crime)
-      (bind ?crime ?carried)
-      (bind (sum-over ?guilt {@self emotion [k guilt] ?crime} (emotion-intensity ?guilt)) ?felt))
-    (case (eq ?belief.subject @self)
-      (for-each ?pressure (every {@self pressure [k moral-violation|exposure-risk] ?})
-        (if (or (eq ?pressure.auxiliary ?belief.target) (eq ?pressure.auxiliary @self))
-            (then (bind (max ?felt (pressure-intensity ?pressure)) ?felt))))))
+  (if (substantial ?crime) (then (bind ?crime ?carried)))
+  (if (or (substantial ?crime) (eq ?belief.subject @self))
+      (then
+        (for-each ?feeling (every {@self emotion [k guilt|fear] ?})
+          (if (or (and (is-belief ?feeling.auxiliary) (eq ?feeling.auxiliary ?carried))
+                  (has-cause ?feeling ?carried))
+              (then (bind (max ?felt (emotion-strength ?feeling)) ?felt))))))
   (cond
     (case (<= ?felt 0.0) 0.0)
     (else
