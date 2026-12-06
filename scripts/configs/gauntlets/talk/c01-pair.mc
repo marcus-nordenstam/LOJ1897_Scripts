@@ -43,8 +43,8 @@
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
-  (talk-wed ?opener ?hailed)
-  (talk-wed ?opener-u ?hailed-u)
+  (wed-in-minds ?opener ?hailed)
+  (wed-in-minds ?opener-u ?hailed-u)
   (found-household ?hailed)
   (found-household ?opener)
   (found-household ?hailed-u)
@@ -88,13 +88,3 @@
   (expect (knows-supper-hour) "c01: the far wife does not know the supper hour")
   (exit-mind))
 
-; (talk-wed ?a ?b) - ?a and ?b are married, each in his own mind.
-(define-func talk-wed (?a ?b)
-  (enter-mind ?a)
-  (observe ?b): ?cw-b
-  (seat-bond spouse ?cw-b)
-  (exit-mind)
-  (enter-mind ?b)
-  (observe ?a): ?cw-a
-  (seat-bond spouse ?cw-a)
-  (exit-mind))
