@@ -32,8 +32,8 @@
   ; SAY form (confide / expose / humiliate / the burial announcement all use it).
   (aux @other ?)
   ; THE LENGTH IS THE WORDS: the seconds the line takes to say as the world holds it - the words
-  ; the sound and the subtitle carry - when he is presented, and never under a second for anyone,
-  ; so no reply shares a second with what it answers.
+  ; the sound and the subtitle carry - when he is presented, never under a second; the player's own
+  ; line takes none, and is heard the moment he says it.
   (duration (utterance-seconds ?xsay))
 
   ; A say starts here, ONCE, when presented: the VOICE - the words rendered, the visemes cut, the
