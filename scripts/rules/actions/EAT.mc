@@ -46,4 +46,4 @@
 ; bites).
 (define-const k-bite-relief 0.25)
 
-(define-const k-bite-minutes 10)
+(define-const k-bite-minutes 5)

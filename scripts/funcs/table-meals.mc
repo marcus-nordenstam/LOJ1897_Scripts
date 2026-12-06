@@ -35,12 +35,21 @@
   (and (is-a ?activity [k meal]) (is-object ?itm-held)
        (or (is-a ?itm-held [k table]) (is-a ?itm-held [k room]))))
 
-; (dines-at ?other ?meal) - ?other eats at the table of ?meal, as @self sees him: at it (table-at),
-; eating - @self himself while his meal is under way, between bites too.
+; (dines-at ?other ?meal) - ?other takes part in ?meal at its table, as @self sees him: at it
+; (table-at), eating or lingering after his last bite (thinks/linger-think.mc) - @self himself while
+; his meal is under way, between bites too, or while he lingers at it as its diner.
 (define-func dines-at (?other ?meal)
   (and (eq (table-at ?other) (venue-of ?meal))
        (or (substantial (any {?other EAT ? ?}))
-           (and (eq ?other @self) (substantial (any {@self eat ? ?}))))))
+           (lingers-after-bite ?other)
+           (and (eq ?other @self)
+                (or (substantial (any {@self eat ? ?})) (substantial (any {@self take-part ?meal ?})))))))
+
+; (lingers-after-bite ?other) - ?other's last bite, as @self saw it, ended no longer ago than a diner
+; lingers at the table.
+(define-func lingers-after-bite (?other)
+  (bind (any {?other EAT ? ? /past /most_recent}) ?lab-bite)
+  (and (is-belief ?lab-bite) (< (time seconds) (+ (end-time ?lab-bite) (seconds k-linger-minutes min)))))
 
 ; (table-at ?who) - the table ?who eats at, as @self knows where he is: the table nearest him in his
 ; room, else the room itself; @nothing.

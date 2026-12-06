@@ -621,7 +621,7 @@
   ; The part a man takes in an activity, {@self take-part <activity> <role>}: how he comes to hold it
   ; and its own acts are declared on each activity kind (.primary ..), per role.
   (activity-role
-    (.. worker customer giver receiver))
+    (.. worker customer giver receiver diner))
 
   ; level grades a human, or a job / org-pos - the seniority WITHIN a position,
   ; orthogonal to the job KIND. A trainee clerk is {@self job ?j} + {?j level trainee}.
