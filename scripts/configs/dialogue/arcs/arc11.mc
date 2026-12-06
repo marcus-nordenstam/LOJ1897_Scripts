@@ -91,9 +91,10 @@
   (arc11-control-setup)
   (arc11-quarrel (cast quarryman)))
 
-; (arc11-player-setup) - the arc's morning with the player stood beside Silas, a constable as he has
-; already told him.
+; (arc11-player-setup) - the arc's morning with the player, a constable as he has already told Silas,
+; come on him where a man is found of an afternoon (stand-in-public).
 (define-func arc11-player-setup ()
   (arc11-setup)
+  (stand-in-public (cast quarryman))
   (make-player (cast quarryman) [k male]): ?a11p-player
   (introduced-as (cast quarryman) ?a11p-player [k constable]))

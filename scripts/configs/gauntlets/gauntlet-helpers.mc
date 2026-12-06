@@ -74,6 +74,15 @@
   (movement-street-door ?place ?street): ?door
   (relocate ?man (find-spot ?man [/on_floor_of (spatial ?door beyond ?street /env)] [/near ?door])))
 
+; (stand-in-public ?man) - ?man stands where a man is found of an afternoon: inside the street door of the
+; world's first pub, else in the street before his own home's door.
+(define-func stand-in-public (?man)
+  (head (env-entities [k pub-building])): ?sip-pub
+  (if (substantial ?sip-pub)
+      (then (movement-stand-inside-door ?man ?sip-pub (spatial ?sip-pub space /env)))
+      (else (spatial (spatial ?man unit /env) building /env): ?sip-home
+            (movement-stand-before-door ?man ?sip-home (spatial ?sip-home space /env)))))
+
 ; What @self believes ?who holds in his right hand.
 (define-func movement-right-hand-holds (?who)
   (head (spatial (spatial ?who right-hand) grip)))
