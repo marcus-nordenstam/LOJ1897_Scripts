@@ -12,11 +12,13 @@
 ; A claim his own memory says is false ties nothing: its entry matches none of his own beliefs.
 ; ----------------------------------------------------------------------------
 
-; (crime-span ?crime) - the hour around the crime ?crime the links read: its interval widened by the
-; margin his whereabouts are kept secret for (k-exposes-whereabouts-hours, classify-secret-crime.mc).
+; (crime-span ?crime) - the hour around the crime ?crime the links read: its interval, to now while he
+; is still doing it, widened by the margin his whereabouts are kept secret for
+; (k-exposes-whereabouts-hours, classify-secret-crime.mc).
 (define-func crime-span (?crime)
   (bind (seconds k-exposes-whereabouts-hours h) ?margin)
-  (interval (- (start-time ?crime) ?margin) (+ (end-time ?crime) ?margin)))
+  (bind (flip (eq (end-time ?crime) @ongoing) (time seconds) (end-time ?crime)) ?end)
+  (interval (- (start-time ?crime) ?margin) (+ ?end ?margin)))
 
 ; (link-opportunity ?who ?crime) - ?who holds @self at the crime ?crime's spot in its hour, and no habit
 ; of his takes him there then.

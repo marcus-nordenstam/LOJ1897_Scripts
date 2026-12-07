@@ -85,13 +85,6 @@
   (condition (flip (is-kind ?kind) (substantial (find-building-found ?kind)) @true))
   (achieve {@self find-building ?kind (current-exterior @self)}))
 
-; His hail of ?partner would be made in the talk he is in, or he is in none: a man is in one talk at a
-; time. Leaving his talk for the hail is his goodbye's, proposed as the hail's preparation
-; (tasks/say-goodbye-task.mc); until he has taken his leave, the hail waits.
-(precondition in-one-talk (?partner)
-  (condition (poll (or (unsubstantial (what-talk @self))
-                       (eq (what-talk-has-line ?partner @nothing) (what-talk @self))))))
-
 ; His hail of ?partner would not take him back into a talk he took his leave of for a purpose that still
 ; runs (left-for, funcs/talk.mc): a goodbye holds him to what it named. Until that is done or
 ; has failed, the hail waits.

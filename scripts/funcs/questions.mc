@@ -85,6 +85,9 @@
 (define-func what-job (?who)
   (any {?who /pres job}).target)
 
+(define-func what-interests (?who)
+  (any {?who /pres interest}).target)
+
 (define-func who-employs (?who ?tense)
   (any {?who /riders ?tense job.org}).target)
 

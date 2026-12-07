@@ -10,10 +10,10 @@
 ; and the hail (exclusive-group verbal-act), so a man with something keener going turns the hail
 ; down instead (tasks/turn-down-task.mc). It runs on his mouth alone, the response's, and he is in the
 ; talk while he sees the others in it (thinks/talk-over-think.mc). A hail is always answered, one way
-; or the other. A brief answer said inside an activity he and ?partner take part in, an INTERJECTION
-; (flags interjection), it pauses the activity's primary act rather than waiting on it: he answers
-; mid-bite and his meal goes on (Marcus 2026-12-06). A hail from outside still competes with what he
-; is doing, and a keener act turns it down (drivers/busy-decline-driver.mc).
+; or the other. Inside an activity he and ?partner take part in it is a part of it like any other: a
+; bite running when he answers ends first and his line waits the seconds it has left (the suspend
+; rule, CLAUDE.md). A hail from outside competes with what he is doing, and a keener act turns it
+; down (drivers/busy-decline-driver.mc).
 ; HOW IT OPENS (opening-transition), in transition from its start: begun, it is finished whatever
 ; his proposer does. He gives the response the opening asks for, then takes ?partner in, and the
 ; transition holds until ?partner is in the talk with him: a hail taken up is a talk both are in.
@@ -27,7 +27,6 @@
   (exclusive-group verbal-act)
   (tar @excl [k human] @object)
   (flags preparatory)
-  (flags interjection)
   (success-cond (in-same-talk @self ?partner))
   (opening-transition
     (give-up 2 min)

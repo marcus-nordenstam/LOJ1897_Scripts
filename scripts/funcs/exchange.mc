@@ -19,13 +19,15 @@
   (share-object (o /invent [k exchange])): ?exchange
   ?exchange)
 
-; (make-exchange ?give ?within) - the exchange @self's give ?give makes as it starts: a new one, filed on
-; the give's board, where his offer is made in it (make-offer).
+; (make-exchange ?give ?within) - the exchange @self's give ?give makes as it starts, or joins: the one
+; filed on the board of the act its offering line is said for (offer-since) - the pay it hands over,
+; whose hail may have made it already (offer-by-hail), else the give itself - else a new one filed there.
 (define-func make-exchange (?give ?within)
-  (bind (bb-any ?give bbk-exchange) ?me-exchange)
+  (bind (offer-since ?give) ?me-act)
+  (bind (bb-any ?me-act bbk-exchange) ?me-exchange)
   (if (unsubstantial ?me-exchange)
       (then (bind (new-exchange) ?me-exchange)
-            (bb-write ?give bbk-exchange ?me-exchange)))
+            (bb-write ?me-act bbk-exchange ?me-exchange)))
   ?me-exchange)
 
 ; (offer-of ?giver ?recipient) - the exchange whose board holds ?giver's offer to ?recipient, or
@@ -71,10 +73,15 @@
       (then (bind (bb-public-read-rec ?exchange bbk-offer ?recipient line) ?line)))
   (flip (is-belief ?line) ?line @nothing))
 
+; (offer-thing ?giver ?recipient) - what ?giver's offer to ?recipient holds out, or @nothing: none is
+; on it until his give names it.
+(define-func offer-thing (?giver ?recipient)
+  (bind (offer-of ?giver ?recipient) ?exchange)
+  (flip (substantial ?exchange) (bb-public-read-rec ?exchange bbk-offer ?recipient thing) @nothing))
+
 ; (offered-thing ?giver) - what ?giver holds out to @self, or @nothing.
 (define-func offered-thing (?giver)
-  (bind (offer-of ?giver @self) ?exchange)
-  (flip (substantial ?exchange) (bb-public-read-rec ?exchange bbk-offer @self thing) @nothing))
+  (offer-thing ?giver @self))
 
 ; (set-offer-state ?giver ?state) - @self answers ?giver's offer to him: taken or turned-down.
 (define-func set-offer-state (?giver ?state)
@@ -83,14 +90,30 @@
       (then (bb-public-write-rec ?exchange bbk-offer @self (/state ?state)))))
 
 ; (make-offer ?give ?thing ?recipient ?line) - @self offers ?recipient ?thing, what his give ?give hands
-; over, by the line ?line said to him.
+; over, by the line ?line said to him; an offer his hail made already (offer-by-hail) is given its thing.
 (define-func make-offer (?give ?thing ?recipient ?line)
   (bind (make-exchange ?give @nothing) ?exchange)
-  (bb-public-write-rec ?exchange bbk-offer ?recipient (/giver @self /thing ?thing /state offered /line ?line)))
+  (if (substantial (offer-of @self ?recipient))
+      (then (bb-public-write-rec ?exchange bbk-offer ?recipient (/thing ?thing)))
+      (else (bb-public-write-rec ?exchange bbk-offer ?recipient (/giver @self /thing ?thing /state offered /line ?line)))))
+
+; (offer-by-hail ?partner) - @self's hail of ?partner opened with a give: just as a hail starts a talk, it
+; starts the exchange, from its first line - the offer is made by that opening in the exchange of the act
+; it is said for (make-exchange), a pay or a give to ?partner, and the give hands the thing over within it
+; (tasks/give-task.mc).
+(define-func offer-by-hail (?partner)
+  (bind (hail-line @self ?partner) ?line)
+  (bind (any {@self pay ?partner ?}) ?act)
+  (if (not (is-belief ?act))
+      (then (bind (any {@self give ? ?partner}) ?act)))
+  (if (and (gives-opening ?line) (is-belief ?act) (unsubstantial (offer-of @self ?partner)))
+      (then
+        (bind (make-exchange ?act @nothing) ?exchange)
+        (bb-public-write-rec ?exchange bbk-offer ?partner (/giver @self /state offered /line ?line)))))
 
 ; (clear-offer ?give ?recipient) - @self's give ?give to ?recipient is over: its offer record goes.
 (define-func clear-offer (?give ?recipient)
-  (bind (bb-any ?give bbk-exchange) ?exchange)
+  (bind (bb-any (offer-since ?give) bbk-exchange) ?exchange)
   (if (substantial ?exchange)
       (then (bb-public-clear-rec ?exchange bbk-offer ?recipient))))
 
@@ -141,17 +164,13 @@
 
 ; (hail-offers-owed ?speaker) - ?speaker's hail of @self opened with a give of what @self holds he owes him.
 ; (gift-unanswered-in ?talk) - a line in ?talk's log opened to @self with a give - the hail that brought
-; its speaker into the talk, or a line said in it - and @self has neither taken the gift nor turned it
-; down since: he hears him out before he takes his leave. The hail is answered before the exchange it
-; states is made, so the give is read off the line.
+; its speaker into the talk, or a line said in it - whose offer stands unanswered on its exchange's own
+; record (offered-by): he hears him out before he takes his leave.
 (define-func gift-unanswered-in (?talk)
   (bind @false ?unanswered)
   (for-each ?line (bb-public-read-keys ?talk bbk-line)
-    (if (and (not ?unanswered) (eq ?line.auxiliary @self) (gives-opening ?line))
-        (then
-          (bind (empty (every {@self receive|turn-down ?line.subject /ever}
-                              (where (happened-since @o ?line)) [/limit 1]))
-                ?unanswered))))
+    (if (and (eq ?line.auxiliary @self) (gives-opening ?line) (offered-by ?line.subject))
+        (then (bind @true ?unanswered) (break))))
   ?unanswered)
 
 (define-func hail-offers-owed (?speaker)

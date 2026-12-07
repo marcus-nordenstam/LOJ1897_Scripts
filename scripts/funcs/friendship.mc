@@ -19,13 +19,23 @@
 ; How long ago a seated friendship's shared talk was.
 (define-const k-seated-friend-talk-days 1)
 
-; (debug-befriend ?other) - @self likes ?other, and talked with him a day ago.
+; (debug-seat-talk ?talk ?other ?when) - @self and ?other hold their parts in ?talk from ?when (now, or the
+; instant a debug-as-of around it stands at), entered as any talk is: ?other's hail of him and his taking
+; it up, each a memory of that instant alone - an act implanted open would overlap whatever he has done
+; since - and the part of each begun by them. @self's part.
+(define-func debug-seat-talk (?talk ?other ?when)
+  (bind (begin-belief {?other hail @self /succ /i ?when ?when}) ?hail)
+  (bind (begin-belief {@self take-up ?other /succ /i ?when ?when}) ?take-up)
+  (begin-belief {?talk participant ?other /caused_by ?hail})
+  (begin-belief {?talk participant @self /caused_by ?take-up}))
+
+; (debug-befriend ?other) - @self likes ?other, and talked with him a day ago: the whole past talk.
 (define-func debug-befriend (?other)
   (feel-stance ?other [k warmth] k-seated-friend-warmth-felt)
-  (debug-as-of (- (time seconds) (seconds k-seated-friend-talk-days d))
+  (bind (- (time seconds) (seconds k-seated-friend-talk-days d)) ?talked)
+  (debug-as-of ?talked
     (bind (o /invent [k talk]) ?talk)
-    (begin-belief {?talk participant @self})
-    (begin-belief {?talk participant ?other})
+    (debug-seat-talk ?talk ?other ?talked)
     (end-belief {?talk participant ?other})
     (end-belief {?talk participant @self})))
 
@@ -170,3 +180,53 @@
 (define-func averse-to (?other)
   (or (> (sum-over ?e {@self emotion [k anger|fear] ?other} (emotion-intensity ?e)) k-felt-floor)
       (substantial (any {@self dislike|detest|despise|wish-ill|dread|terror ?other}))))
+
+; (hours-at ?place) - the hours of the last day in which an act of @self's he remembers was placed in
+; ?place, a building or a unit: the time he spent there, read off his own memories.
+(define-func hours-at (?place)
+  (bind 0 ?ha-hours)
+  (bind 0 ?ha-back)
+  (repeat k-hours-per-day
+    (bind (interval (- (time seconds) (seconds (+ ?ha-back 1) h)) (- (time seconds) (seconds ?ha-back h)))
+          ?ha-slot)
+    (if (substantial (any {@self ? ? /at ? /during ?ha-slot} (where (within-place (place-of @o) ?place))))
+        (then (bind (+ ?ha-hours 1) ?ha-hours)))
+    (bind (+ ?ha-back 1) ?ha-back))
+  ?ha-hours)
+
+; (org-of-job ?job) - the org the job ?job is held at, as @self holds it, or @nothing.
+(define-func org-of-job (?job)
+  (bind (any {?job org ?}) ?oj-org)
+  (flip (is-belief ?oj-org) ?oj-org.target @nothing))
+
+; (shared-places) - the places @self shares with men he knows, each with them, as [place men] pairs:
+; his home, with those he holds living there; the workplace of the org he works for, with those he
+; holds working for it; the place of each club or society he belongs to, with those he holds its
+; members.
+(define-func shared-places ()
+  (bind (concat) ?sp-shared)
+  (bind (any {@self home ?}) ?sp-home)
+  (if (is-belief ?sp-home)
+      (then
+        (bind (concat) ?sp-housemates)
+        (for-each ?sp-lives (every {? home ?sp-home.target})
+          (bind (concat ?sp-housemates [?sp-lives.subject]) ?sp-housemates))
+        (bind (concat ?sp-shared [[?sp-home.target ?sp-housemates]]) ?sp-shared)))
+  (bind (org-of-job (any {@self job ?}).target) ?sp-org)
+  (bind (any {?sp-org workplace ?}) ?sp-work)
+  (if (is-belief ?sp-work)
+      (then
+        (bind (concat) ?sp-staff)
+        (for-each ?sp-held (every {? job ?})
+          (if (eq (org-of-job ?sp-held.target) ?sp-org)
+              (then (bind (concat ?sp-staff [?sp-held.subject]) ?sp-staff))))
+        (bind (concat ?sp-shared [[?sp-work.target ?sp-staff]]) ?sp-shared)))
+  (for-each ?sp-member (every {@self member-of ?})
+    (bind (any {?sp-member.target workplace ?}) ?sp-club)
+    (if (is-belief ?sp-club)
+        (then
+          (bind (concat) ?sp-members)
+          (for-each ?sp-belongs (every {? member-of ?sp-member.target})
+            (bind (concat ?sp-members [?sp-belongs.subject]) ?sp-members))
+          (bind (concat ?sp-shared [[?sp-club.target ?sp-members]]) ?sp-shared))))
+  ?sp-shared)

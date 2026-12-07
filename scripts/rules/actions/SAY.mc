@@ -78,7 +78,7 @@
   (bind (log-said ?SAY ?audience) ?talk)
   (if (is-npc)
       (then
-        (record-said ?SAY.target ?talk)
+        (record-said ?SAY ?talk)
         (set-told ?SAY ?audience)
         (set-lies-heard ?SAY ?audience)
         (if (presented-lod)

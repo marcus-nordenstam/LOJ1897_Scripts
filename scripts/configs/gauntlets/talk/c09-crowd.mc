@@ -118,7 +118,7 @@
 (define-func took-in (?hailer)
   (bind (substantial (any {@self take-up ?hailer /succ /ever})) ?took)
   (for-each ?opening (every {?hailer SAY (formulaic opening-phrase ?..) @self /past})
-    (if (substantial (any {@self respond ?hailer ?opening /succ}))
+    (if (replied-by-me ?opening)
         (then (bind @true ?took) (break))))
   ?took)
 

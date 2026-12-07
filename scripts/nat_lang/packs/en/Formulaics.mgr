@@ -64,6 +64,10 @@
 "Mind your manners"                                                            (formulaic manners-refusal) .
 "It is indeed"                                                                  (formulaic response agree) .
 "Nothing much"                                                                  (formulaic response no-news) .
+; Asked his news, a man asks back once he has told his: said as his reply to "What is new?".
+"And you ++?"                                                                   (formulaic response ask-back) .
+"And yourself ++?"                                                              (formulaic response ask-back) .
+"What about you ++?"                                                            (formulaic response ask-back) .
 ; How he knows what he told, asked who told him or how he knows: the man he says it to (just now,
 ; in this talk, or before), another, or nobody - he saw it.
 "Nobody ++, I saw it myself"                                                   (formulaic response saw-it who)
@@ -162,6 +166,6 @@
 (formulaic leave-taking bye) .
 "I have nothing more to say to you"                                             (formulaic rebuff-leave-taking) .
 
-; Leavetaking (response)
-;"Bye"
-;"Goodbye"
+; Leavetaking (response): a goodbye bid back to one who takes his leave.
+"Goodbye"
+(formulaic response farewell) :: realize-only .

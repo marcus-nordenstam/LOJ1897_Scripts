@@ -828,6 +828,8 @@
     (tidings (.flags answer-owed-in-talk))
     (opener)
     (statement (.flags answer-owed-in-talk) (.default-for msg))
+    ; A goodbye: presented, each man it is said to bids him goodbye back while he is still there.
+    (farewell (.flags answer-owed-in-talk))
     (reply))
 
   ; A line's CONSTRUAL - how its hearer takes it, (msg-construal ?msg), its (construed-act ..)
@@ -851,7 +853,7 @@
       (offer-refusal))
     (rebuff (.msg-construal insult))
     (breakup (.msg-construal jilt))
-    (leave-taking
+    (leave-taking (.msg-class farewell)
       ; A goodbye that turns its back: said to one he is averse to, and taken as the insult it is.
       (rebuff-leave-taking (.msg-construal insult)))
     (did-not-know)

@@ -11,7 +11,7 @@
 ; A TALK is ONE object, shared (share-object): the opener invents it, and every participant
 ; holds his own copy of it, linked to the one the world keeps. Its public board is what keeps the
 ; group in step: its bbk-roster records are who is on it (talk-participants), each with his
-; standing, and its has-more set who still has something to say. Joining writes his record and
+; standing, and its bbk-line log what has been said in it, and when. Joining writes his record and
 ; leaving clears it; a change to either wakes every participant reading it, busy or not, and each mirrors it in his own mind
 ; (talk-roster-join / -leave). When the last participant leaves, the board is empty and the
 ; world lets the talk go. What a man knows of a talk
@@ -386,9 +386,8 @@
 (define-func hail-turned-down (?partner)
   (eq (hail-state @self ?partner) turned-down))
 
-; (add-participant ?talk ?act) - @self is a participant of ?talk: his standing on its board is in, in the
-; same write as his has-more (said-all) when he comes with something to say, and he knows himself a
-; participant of it, caused by ?act that joins him, and its venue when he did not yet (talk-venue).
+; (add-participant ?talk ?act) - @self is a participant of ?talk: his standing on its board is in, and he
+; knows himself a participant of it, caused by ?act that joins him, and its venue when he did not yet (talk-venue).
 ; Recording the talk he is in already changes nothing. A man is in one talk at a time, and comes into
 ; one only from outside any.
 (define-func add-participant (?talk ?act)
@@ -398,8 +397,6 @@
     (check (or (eq ?old ?talk) (not (in-talk @self ?old)))
            "add-participant: a man came into a talk while a participant of another"))
   (bb-public-write-rec ?talk bbk-roster @self (/standing in))
-  (if (agenda-for ?talk)
-      (then (bb-public-add-member ?talk bbk-has-more @self)))
   (if (unsubstantial (any {?talk participant @self}))
       (then
         (begin-belief {?talk participant @self /caused_by ?act})))
@@ -464,15 +461,16 @@
 ; line's record in the talk it was said in, and goes with that talk (bbk-line, boards/talk.mc).
 
 ; (leave-due ?talk) - @self has his leave to take of ?talk: he holds his part in it, another in it would
-; hear his goodbye, and he has not taken his leave of it since he took his part.
+; hear his goodbye, and no goodbye of his to it is over since he took his part.
 (define-func leave-due (?talk)
   (and (in-talk @self ?talk) (other-participant-in ?talk) (not (took-leave-of ?talk))))
 
-; (took-leave-of ?talk) - a goodbye of @self's to ?talk succeeded since he took his part in it.
+; (took-leave-of ?talk) - a goodbye of @self's to ?talk is over since he took his part in it, said or
+; not: a goodbye that fails holds nobody in a talk.
 (define-func took-leave-of (?talk)
   (bind (any {?talk participant @self}) ?tl-part)
   (and (is-belief ?tl-part)
-       (not (empty (every {@self say-goodbye ?talk ? /succ /ever}
+       (not (empty (every {@self say-goodbye ?talk ? /past}
                           (where (happened-since @o ?tl-part)) [/limit 1])))))
 
 ; (leave-purpose ?say-goodbye ?for) - what @self leaves a talk by his goodbye ?say-goodbye to do: the act the
@@ -486,16 +484,24 @@
         (else ?for)))
 
 ; (leave-line ?say-goodbye ?for ?talk) - the goodbye @self says to ?talk, chosen as he says it: an excuse naming
-; what he leaves to do (leave-purpose); else a rebuff when one in it is one he is averse to and he has
-; nothing left to say in it; else a plain goodbye.
+; what he leaves to do (leave-purpose); else a rebuff when one in it is one he is averse to (averse-in);
+; else a plain goodbye.
 (define-func leave-line (?say-goodbye ?for ?talk)
   (bind (leave-purpose ?say-goodbye ?for) ?ll-purpose)
   (bind @nothing ?ll-business)
   (if (substantial ?ll-purpose)
       (then (bind (under-way ?ll-purpose) ?ll-business)))
   (cond (case (substantial ?ll-business) (formulaic leave-taking excuse ?ll-business))
-        (case (and (averse-in ?talk) (not (agenda-for ?talk))) (formulaic rebuff-leave-taking))
+        (case (averse-in ?talk) (formulaic rebuff-leave-taking))
         (else (formulaic leave-taking bye))))
+
+; (averse-in ?talk) - another participant of ?talk is one @self is averse to (averse-to, funcs/friendship.mc).
+(define-func averse-in (?talk)
+  (bind @false ?averse)
+  (for-each ?participant (talk-participants ?talk)
+    (if (and (neq ?participant @self) (averse-to ?participant))
+        (then (bind @true ?averse) (break))))
+  ?averse)
 
 ; (left-for ?talk) - the purpose @self took his leave of ?talk for, by a goodbye naming it, while it
 ; still runs, else @nothing: he is held to it, and nothing takes him back into that talk until it is
@@ -597,10 +603,10 @@
 
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
 ; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned
-; down, and to each man of the talk he leaves whom he leaves alone in it with more to say, or whose line
-; to him still waits on its reply (left-owed) - but one he is averse to, whom it rebuffed, one whose
-; hail said what he wanted with its opening (errand-told), and one whose hail came back to him, owing
-; him (returns-call). A talk its man had nothing more to say in is over, and leaving it owes him nothing.
+; down, and to each man of the talk he leaves whose line to him still waits on its reply (left-owed) - but
+; one he is averse to, whom it rebuffed, one whose hail said what he wanted with its opening
+; (errand-told), and one whose hail came back to him, owing him (returns-call). Leaving a talk owes
+; nothing more: whatever else its men had to say, they had the talk to say it in.
 (define-func owe-hail-back (?SAY ?audience)
   (bind (flip (is-a ?audience [k talk]) (talk-participants ?audience) [?audience]) ?owed)
   (for-each ?man ?owed
@@ -622,20 +628,11 @@
   ?bw-with)
 
 ; (left-owed ?audience ?man) - ?man, told by @self's busy line to ?audience that he is busy, is owed a
-; hail back: ?audience is ?man himself, or a talk @self leaves him alone in while he has more to say in
-; it, or one in which a line ?man said to him still waits on its reply.
+; hail back: ?audience is ?man himself, whose hail it turned down, or a talk in which a line ?man said
+; to him still waits on its reply.
 (define-func left-owed (?audience ?man)
   (or (not (is-a ?audience [k talk]))
-      (and (left-alone-in ?audience ?man) (substantial (bb-public-any ?audience bbk-has-more ?man)))
       (reply-owed-in ?audience ?man)))
-
-; (left-alone-in ?talk ?man) - nobody but ?man is on ?talk's board besides @self.
-(define-func left-alone-in (?talk ?man)
-  (bind @true ?alone)
-  (for-each ?participant (talk-participants ?talk)
-    (if (and (neq ?participant @self) (neq ?participant ?man))
-        (then (bind @false ?alone) (break))))
-  ?alone)
 
 ; (reply-owed-in ?talk ?man) - the record of a line ?man said to @self in ?talk says he owes it a reply.
 (define-func reply-owed-in (?talk ?man)
@@ -783,8 +780,7 @@
 (define-func free-to-hail (?partner)
   (and (not (speaking)) (open-to-hail ?partner)))
 
-; (clear-participant ?talk) - @self is a participant of ?talk no more: he comes off its board and its
-; has-more set, the lines said to him there are owed and wait for nothing more, what the talk was with
+; (clear-participant ?talk) - @self is a participant of ?talk no more: he comes off its board, the lines said to him there are owed and wait for nothing more, what the talk was with
 ; each man in it is felt (feel-talk, funcs/friendship.mc), and his part in it and his knowing where it
 ; is held end. The last to go lets it go (let-go-talk).
 (define-func clear-participant (?talk)
@@ -795,28 +791,13 @@
         (settle-lines-to-me ?talk)
         (feel-talk ?talk (any {?talk participant @self}))
         (bb-public-clear-rec ?talk bbk-roster @self)
-        (bb-public-remove-member ?talk bbk-has-more @self)
         (end-belief {?talk participant @self})
         (end-belief {?talk venue ?})
         (let-go-talk ?talk))))
 
-; A talk lasts until its participants have run out of things to say. What a man still has to
-; say in one is his AGENDA, never stored: what his mind yields for it now (agenda-for). While it is
-; not empty he shows it - he is in the talk's has-more set - and comes off it when it is
-; (thinks/talk-has-more-think.mc).
-; He is done with a talk when his agenda is empty and its has-more set is (said-all): the
-; last to run out takes his leave, and his goodbye wakes the rest.
-
-; (news-asked ?friend ?talk) - the last line in ?talk @self asked ?friend what is new with, or @nothing.
-(define-func news-asked (?friend ?talk)
-  (bind @nothing ?asked)
-  (if (substantial ?talk)
-      (then
-        (for-each ?line (bb-public-read-keys ?talk bbk-line)
-          (if (and (eq ?line.subject @self) (eq ?line.auxiliary ?friend)
-                   (matches ?line.target (qs (news-for ?..))))
-              (then (bind ?line ?asked))))))
-  ?asked)
+; A TALK ENDS AFTER A LULL: once nothing has been said in it for k-talk-lull-minutes, the first of
+; its men to think takes his leave of it (talked-out, drivers/take-leave-driver.mc), and his goodbye
+; wakes the rest. A man asleep judges nothing: a talk of sleepers stays open until one wakes.
 
 ; (what-reply ?speaker ?said) - the line ?speaker said in reply to the line ?said: the one in the log of
 ; the talk ?said was said in whose message replies to it, or @nothing.
@@ -833,6 +814,12 @@
 ; (replied ?speaker ?said) - ?speaker has replied to the line ?said.
 (define-func replied (?speaker ?said)
   (is-belief (what-reply ?speaker ?said)))
+
+; (question-answered ?speaker ?asked) - ?speaker has answered the question ?asked: his reply to it, by its rider, is
+; a statement - the fact, or "I don't know". A reply that is a question asks back, and leaves it open.
+(define-func question-answered (?speaker ?asked)
+  (bind (what-reply ?speaker ?asked) ?reply)
+  (and (is-belief ?reply) (not (matches ?reply.target (qs ?..)))))
 
 ; (what-inquiry ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: a fact clause
 ; is searched, (any ?fact) - an episode with an @unknown start asks when it began, as when-began does;
@@ -927,14 +914,6 @@
        (or (in-same-talk @self ?who) (open-to-hail ?who))
        (askable ?who ?fact)))
 
-; (wants-to-ask ?participant) - @self wonders about something ?participant could tell him.
-(define-func wants-to-ask (?participant)
-  (bind @false ?asks)
-  (for-each ?wonder (every {@self wonder ?})
-    (if (askable ?participant ?wonder.target)
-        (then (bind @true ?asks) (break))))
-  ?asks)
-
 ; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a clause with its
 ; interval and its place - and each person, with the line it rests on: (knows ?who ?fact) answers as
 ; (prob ..) does for any time that may overlap ?fact's, (knows /not ..) whether he is taken NOT to know
@@ -1027,14 +1006,70 @@
               (then (bind @true ?worthy) (break))))))
   ?worthy)
 
-; (news-for ?listener) - every piece of @self's news worth telling ?listener (speech-worthy), a bond
-; by one of its ends, the piece telling earns most first (by-told-worth).
+; (news-for ?listener) - @self's news worth telling ?listener (speech-worthy) that he learned since he
+; last told him his news (tell-news, tasks/tell-news-task.mc) - any of it when he never did - a bond by
+; one of its ends, the piece telling earns most first (by-told-worth): what he has to catch up on with
+; him, and what "What is new?" asks; empty when caught up.
 (define-func news-for (?listener)
+  (bind (any {@self tell-news ?listener ? /succ /ever /most_recent}) ?told)
+  (bind @nothing ?ago)
+  (if (is-belief ?told) (then (bind (elapsed /seconds /float ?told) ?ago)))
   (bind [] ?worthy)
   (for-each ?news (every {@self news ?})
-    (if (and (speech-worthy ?news.target ?listener) (not (in-list ?worthy (twin ?news.target))))
+    (if (and (or (unsubstantial ?ago) (<= (elapsed /seconds /float ?news) ?ago))
+             (speech-worthy ?news.target ?listener)
+             (not (in-list ?worthy (twin ?news.target))))
         (then (bind (concat ?worthy [?news.target]) ?worthy))))
   (by-told-worth ?worthy ?listener))
+
+; (news-asked ?msg) - the message ?msg asks a man's news, "What is new?" (news-for).
+(define-func news-asked (?msg)
+  (matches ?msg (qs (news-for ?..))))
+
+; (news-question) - the question @self asks a man his news with, "What is new?".
+(define-func news-question ()
+  (qs /utterable (news-for @self)))
+
+; (ask-back ?asked) - what @self says to ask a man his news back when he has told his own: "And you?",
+; said as his reply to the man's "What is new?", ?asked.
+(define-func ask-back (?asked)
+  (as-reply-to (formulaic response ask-back) ?asked))
+
+; (asks-back ?line) - the line ?line is "And you?" said as the reply to a "What is new?" (ask-back).
+(define-func asks-back (?line)
+  (bind (replied-line ?line) ?asked)
+  (and (matches ?line.target (formulaic response ask-back)) (is-belief ?asked) (news-asked ?asked.target)))
+
+; (asks-news ?line) - the line ?line asks its hearer his news: "What is new?", or "And you?" asked back.
+(define-func asks-news (?line)
+  (or (news-asked ?line.target) (asks-back ?line)))
+
+; (news-heard-in-talk ?friend) - @self has heard ?friend's news in the talk he is in now: a hear-news of
+; him ended /succ after his part in it began.
+(define-func news-heard-in-talk (?friend)
+  (bind (what-talk @self) ?talk)
+  (bind @false ?heard)
+  (if (substantial ?talk)
+      (then
+        (bind (any {?talk participant @self}) ?part)
+        (bind (any {@self hear-news ?friend ? /succ /ever /most_recent}) ?hear)
+        (bind (and (is-belief ?part) (is-belief ?hear) (>= (end-time ?hear) (start-time ?part))) ?heard)))
+  ?heard)
+
+; (asked-back-by ?friend ?heard) - the line ?friend asked @self his news back with, in the talk they are in
+; now, after @self heard his, ?heard: his "And you?" said as the reply to @self's "What is new?"
+; (asks-back), which @self's own news is told in answer to; @fail when he has not asked.
+(define-func asked-back-by (?friend ?heard)
+  (bind @fail ?asked)
+  (bind (shared-talk ?friend) ?talk)
+  (if (substantial ?talk)
+      (then
+        (for-each ?line (bb-public-read-keys ?talk bbk-line)
+          (bind (replied-line ?line) ?mine)
+          (if (and (eq ?line.subject ?friend) (asks-back ?line) (eq ?mine.subject @self)
+                   (>= (start-time ?line) (end-time ?heard)))
+              (then (bind ?line ?asked) (break))))))
+  ?asked)
 
 ; (by-told-worth ?beliefs ?listener) - the beliefs ?beliefs in the order telling them earns @self
 ; most from ?listener first (told-worth), one that earns nothing included: a costless line is still
@@ -1075,27 +1110,6 @@
     (if (and (gossip-worthy-for ?gossip.target ?listener) (not (in-list ?worthy (twin ?gossip.target))))
         (then (bind (concat ?worthy [?gossip.target]) ?worthy))))
   (by-told-worth ?worthy ?listener))
-
-; (asked-and-answered ?friend ?talk) - @self asked ?friend what is new in ?talk and has his reply.
-(define-func asked-and-answered (?friend ?talk)
-  (bind (news-asked ?friend ?talk) ?asked)
-  (and (is-belief ?asked) (replied ?friend ?asked)))
-
-; (caught-up ?friend) - in a talk with ?friend, @self has told him all his news and has asked his.
-(define-func caught-up (?friend)
-  (bind (what-talk @self) ?talk)
-  (and (substantial ?talk)
-       (not (news-worth-telling ?friend))
-       (asked-and-answered ?friend ?talk)))
-
-; (news-worth-telling ?friend) - @self has news ?friend has not been told that earns something told to him
-; (told-worth): what the presented telling picks from. With none, he asks what is new with him instead.
-(define-func news-worth-telling (?friend)
-  (bind @false ?worth)
-  (for-each ?news (every {@self news ?})
-    (if (and (speech-worthy ?news.target ?friend) (> (told-worth [?news.target] ?friend) 0.0))
-        (then (bind @true ?worth) (break))))
-  ?worth)
 
 ; (remarked-in ?talk) - @self has made his smalltalk remark in ?talk: one a talk.
 (define-func remarked-in (?talk)
@@ -1463,28 +1477,6 @@
         (then (bind @true ?flirted) (break))))
   ?flirted)
 
-; (agenda-for ?talk) - @self still has something to say in ?talk: a line he means to say to someone
-; in it, a dialogue task of his proposed there, running or outbid, or a dialogue-line of some class is
-; waiting for someone in it - the union over the classes, news only for a friend, the one man
-; catch-up-driver tells it to. A line to the talk as a whole is his leave-taking.
-(define-func agenda-for (?talk)
-  (bind (or (not (empty (proposals {@self smalltalk|flirt ? ?talk})))
-            (and (substantial (any {@self unease ?talk})) (substantial (smalltalk-line ?talk))))
-        ?more)
-  (if (not ?more)
-      (then
-        (for-each ?participant (talk-participants ?talk)
-          (if (and (neq ?participant @self)
-                   (or (substantial (any {@self intent {@self SAY ? ?participant}}))
-                       (not (empty (proposals {@self inquire|respond|catch-up|tell-gossip|get-acquainted|pay|receive ?participant ?})))
-                       (not (empty (proposals {@self give ? ?participant})))
-                       (wants-to-ask ?participant)
-                       (and (substantial (any {@self (labels-named-under [k friend-ties]) ?participant}))
-                            (news-worth-telling ?participant))
-                       (not (empty (gossip-for ?participant)))))
-              (then (bind @true ?more) (break))))))
-  ?more)
-
 ; (reckoning-anchor-of ?episode) - what @self reckons a time he no longer knows exactly from: of the
 ; episodes he holds, his own or of ?episode's subject, within k-reckoning-lookback-hours of its start on
 ; either side, the one the engine's reckoning-anchor says places that start most closely. @nothing when
@@ -1613,9 +1605,9 @@
 ; by ?npc while his own hail stands, he takes that hail up, as a man's hail does in its opening
 ; (tasks/hail-task.mc): two who hail each other have each taken the other up. His own hail is over
 ; once he holds his part, and its record goes, as a man's does when his hail ends; answered, taken or
-; turned down, it holds the two of them no longer - before its opening is said it has no answer yet. Joining by his own hail he comes with something to say,
-; and since nobody can read his agenda he shows it in the talk's has-more set until he leaves
-; (player-goodbye).
+; turned down, it holds the two of them no longer - before its opening is said it has no answer yet. A
+; talk he is in never falls quiet for the men in it (talked-out): it ends by his goodbye (player-goodbye)
+; or his leaving.
 (define-func player-add-participant (?npc)
   (if (and (hailing ?npc) (hailed-by ?npc))
       (then (set-hail-state ?npc taken)))
@@ -1630,9 +1622,7 @@
       (then
         (bb-public-write-rec ?talk bbk-roster @self (/standing in))
         (if (hail-taken @self ?npc)
-            (then
-              (bb-public-add-member ?talk bbk-has-more @self)
-              (clear-hail ?npc))))))
+            (then (clear-hail ?npc))))))
 
 ; (player-hailer) - the man hailing the player: the one a talk's record of him names (hailer-in),
 ; unless the player is hailing that man himself - the two have then taken each other up; or
@@ -1695,51 +1685,14 @@
             (else (formulaic opening-phrase player_talk))))
       (else @fail)))
 
-; (owed-question ?participant) - the question @self last put to ?participant, or to the talk they are in now,
-; that ?participant has said nothing in reply to: what a line ?participant says to him now answers, or @nothing.
-; The host asks it of the man the player speaks to, and the player's line is caused by it.
-(define-func owed-question (?participant)
-  (bind (shared-talk ?participant) ?talk)
-  (bind @nothing ?owed)
-  (if (substantial ?talk)
-      (then
-        (for-each ?line (bb-public-read-keys ?talk bbk-line)
-          (if (and (eq ?line.subject @self)
-                   (or (eq ?line.auxiliary ?participant) (eq ?line.auxiliary ?talk))
-                   (matches ?line.target (qs ?..))
-                   (not (replied ?participant ?line)))
-              (then (bind ?line ?owed))))))
-  ?owed)
-
-; (player-line ?line ?owed) - ?line as the player says it: when it answers ?owed, the man's question
-; he owes a reply (owed-question), a reply to it, as a man's own answer is (answer-to).
-(define-func player-line (?line ?owed)
-  (cond (case (and (is-belief ?owed) (matches ?line (msg ?..)) (answers-question ?line ?owed.target))
-              (as-reply-to (add-func-qual ?line /reply) ?owed))
-        (else ?line)))
-
-; (answers-question ?line ?qs) - the line ?line answers the question ?qs: a bare value, which says no
-; clause of its own, or a fact of what it asks. "This knife is yours" or "Joseph Lane knows ..", said
-; to "What do people call you?", answers nothing: it is a line of its own.
-(define-func answers-question (?line ?qs)
-  (bind (clausify (nth k-msg-first-content-field ?qs)) ?asked)
-  (bind (said-clauses ?line) ?said)
-  (bind (or (not (is-clause ?asked)) (empty ?said)) ?answers)
-  (if (not ?answers)
-      (then (for-each ?clause ?said
-              (if (eq ?clause.label ?asked.label) (then (bind @true ?answers) (break))))))
-  ?answers)
-
 ; (player-goodbye ?npc) - the player leaves the talk with ?npc, and the answer is
-; the line he takes his leave with. He comes off its board and its has-more set, and his hail of
-; ?npc ends.
+; the line he takes his leave with. He comes off its board, and his hail of ?npc ends.
 (define-func player-goodbye (?npc)
   (player-clear-hail ?npc)
   (bind (what-talk @self) ?talk)
   (if (substantial ?talk)
       (then
         (bb-public-clear-rec ?talk bbk-roster @self)
-        (bb-public-remove-member ?talk bbk-has-more @self)
         (let-go-talk ?talk)))
   (formulaic leave-taking player_bye))
 

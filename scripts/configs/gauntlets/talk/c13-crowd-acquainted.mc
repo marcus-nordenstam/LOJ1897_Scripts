@@ -116,7 +116,7 @@
       (if (neq ?c13-a ?c13-b)
           (then
             (bind (debug-to-mind ?c13-b) ?c13-other)
-            (if (and (substantial (any {@self acquaintance ?c13-other})) (not (knows-name-and-job ?c13-other)))
+            (if (and (substantial (any {@self acquaintance ?c13-other})) (not (and (substantial (any {?c13-other name ?})) (job-known ?c13-other))))
                 (then (bind (+ ?c13-unknown 1) ?c13-unknown))))))
     (exit-mind))
   ?c13-unknown)

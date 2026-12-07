@@ -62,6 +62,8 @@
   (cast stranger-a (company-man ?mates-lodging))
   (cast stranger-b (company-man ?far))
   (initialize-minds)
+  (talk-household ?lodging)
+  (talk-household ?mates-lodging)
   (company-acquaint (cast lodger-a) (cast lodger-b))
   (company-acquaint (cast lodger-b) (cast lodger-a))
   (company-share-interest (cast lodger-a) (cast lodger-b) [k literature])

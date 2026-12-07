@@ -14,6 +14,7 @@
   (aux ?)
   (obs)
   (failure-cond (substantial (any {?payee condition [k dead]})))
+  (cease (clear-offer ?pay ?payee))
   (and
     (try
       (when (and -{?payee condition [k dead]}

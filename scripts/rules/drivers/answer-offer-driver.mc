@@ -1,7 +1,8 @@
 ; ----------------------------------------------------------------------------
 ; answer-offer (driver). An offer - a thing ?giver holds out to @self in a talk they are both in, its
 ; record on the board of the exchange it is made in (funcs/exchange.mc) - is ALWAYS answered, as a hail
-; is (drivers/answer-hail-driver.mc). Taking it is never unbeatable: it competes with what he is doing
+; is (drivers/answer-hail-driver.mc), once the two talk: an offer a hail's opening made is answered after
+; the hail is. Taking it is never unbeatable: it competes with what he is doing
 ; at its real price, which a reason sets high (takes-by-reason: it came with the hail he took up, which
 ; stated it, or he holds ?giver owes him the money; receive-reason-utility). A refusal is a decision made
 ; and bids unbeatable: the line offered it to buy his silence and he is honest, "Keep your money"; he is
@@ -13,7 +14,7 @@
 (driver answer-offer-driver
   (role ?exchange (bb-public-every ?exchange bbk-offer @self)
     (role ?giver (bb-public-read-rec ?exchange bbk-offer @self giver)
-      (when (offered-by ?giver))
+      (when (and (offered-by ?giver) (in-same-talk @self ?giver)))
       (preemptive-or
         (try
           (when (takes-by-reason ?giver))

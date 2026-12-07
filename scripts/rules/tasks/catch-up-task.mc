@@ -1,10 +1,10 @@
 ; ----------------------------------------------------------------------------
-; catch-up ?friend - @self catches up with a friend or an acquaintance: tells him each piece of his news
-; he does not know (news-for, funcs/talk.mc; unpresented, all of it in one line), then asks what is new
-; with him - the say driver seeks him out and
-; hails him for the first line unless they are talking already (drivers/say-driver.mc). Done when he has told it all and has the friend's reply; a friend who
-; turns the hail down ends it /fail. The friend's answers and his own news are the general
-; response's (drivers/respond-driver.mc). Proposed by catch-up-driver (drivers/catch-up-driver.mc).
+; catch-up ?friend - @self catches up with a friend: first he hears his news, asking him "What is new?"
+; (tasks/hear-news-task.mc), then he tells him his own (tasks/tell-news-task.mc) - as his answer when the
+; friend asks him back, never unasked: with no ask-back for k-talk-lull-minutes after he heard his news he
+; gives up, and what he did not tell is still news for him at their next meeting (news-for, funcs/talk.mc).
+; The say driver seeks the friend out and hails him for the question unless they are talking already
+; (drivers/say-driver.mc). Proposed by catch-up-driver (drivers/catch-up-driver.mc).
 ; ----------------------------------------------------------------------------
 
 (task {@self catch-up ?friend}:?catch-up
@@ -12,26 +12,24 @@
   (construed-act social-act chat-act)
   (tar @excl [k human] @object)
   (lint-waive task-no-preparation)
-  (success-cond (caught-up ?friend))
-  (stable-or
+  (and
+    (sequence
+      (stage
+        (effects
+          (if (unsubstantial (any {@self hear-news ?friend ? /succ /caused_by ?catch-up}))
+              (then (maintain-proposal {@self hear-news ?friend @nothing})))))
+      (stage
+        (bind (any {@self hear-news ?friend ? /succ /caused_by ?catch-up}) ?heard)
+        (bind (asked-back-by ?friend ?heard) ?asked)
+        (effects (maintain-proposal {@self tell-news ?friend ?asked}))))
     (try
-      (lod presented)
-      (when (not (empty (news-for ?friend))))
-      (bind (head (news-for ?friend)) ?told)
-      (effects
-        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings ?told) ?friend}})))
+      (belief {@self tell-news ?friend ? /succ /caused_by ?catch-up}
+        (effects (set-outcome ?catch-up /succ))))
     (try
-      (lod unpresented)
-      (when (not (empty (news-for ?friend))))
-      (bind (news-for ?friend) ?news-items)
-      (effects
-        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings ?news-items) ?friend}})))
+      (belief {@self hear-news ?friend ? /fail /caused_by ?catch-up}
+        (effects (set-outcome ?catch-up /fail))))
     (try
-      (when (and (not (news-worth-telling ?friend))
-                 (not (asked-news ?friend (what-talk @self)))))
-      (effects (maintain-intent {@self intent {@self SAY (qs /utterable (news-for @self)) ?friend}})))))
-
-; (asked-news ?friend ?talk) - @self has asked ?friend in ?talk what is new.
-(define-func asked-news (?friend ?talk)
-  (is-belief (news-asked ?friend ?talk)))
-
+      (belief {@self hear-news ?friend ? /succ /caused_by ?catch-up}:?hear-news
+        (when (poll (and (not (is-belief (asked-back-by ?friend ?hear-news)))
+                         (>= (elapsed /seconds /float ?hear-news) (* 60.0 k-talk-lull-minutes)))))
+        (effects (set-outcome ?catch-up /fail))))))
