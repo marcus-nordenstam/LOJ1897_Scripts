@@ -5,13 +5,15 @@
 ; received, a statement met with what he knew of it and felt about it. Proposed by the respond
 ; driver (drivers/respond-driver.mc); it succeeds when the line is said, or at
 ; once when the line asks for nothing he can say, and with that he is no longer obliged to respond
-; to it (reply-settled, funcs/talk.mc). A reply to the line he intends for something else - a
+; to it (reply-settled, funcs/talk.mc). Asked his news, "What is new?", he answers by telling it
+; (tasks/tell-news-task.mc) and then asks back, "And you?" (tasks/hear-news-task.mc), once in a talk: not
+; when he has heard the asker's news in it already. He owes the line its reply until both are done. A reply to the line he intends for something else - a
 ; decision already made, a confession (rules/intenders/confess-intender.mc) - is his reply: the
 ; task drafts none of its own while it stands, and succeeds when it is said. It is one verbal act with a hail and the answers to one
 ; (exclusive-group verbal-act), so a line said to a man while he hails is answered once his hail is.
 ; A reply is a few words over his shoulder (flags pausing): it PAUSES his running top-task rather than
 ; ending it, while it says its line by the talk's rules - in his turn, within earshot. A reply he must
-; first walk up to the man to give, or that has waited long for its turn, is no interjection: it
+; first walk up to the man to give, or that has waited long for its turn, pauses nothing: it
 ; competes as any task does.
 ; ----------------------------------------------------------------------------
 
@@ -22,6 +24,25 @@
   (tar @excl [k human] @object)
   (aux ?)
   (preemptive-or
+    (try
+      (belief {@self hear-news ?speaker ?line /fail /caused_by ?respond}
+        (effects
+          (reply-settled ?speaker ?line)
+          (set-outcome ?respond /succ))))
+    (sequence
+      (when (asks-news ?line))
+      (stage
+        (effects
+          (if (unsubstantial (any {@self tell-news ?speaker ?line /succ /ever}))
+              (then (maintain-proposal {@self tell-news ?speaker ?line})))))
+      (stage
+        (effects
+          (if (not (news-heard-in-talk ?speaker))
+              (then (maintain-proposal {@self hear-news ?speaker ?line})))))
+      (stage
+        (effects
+          (reply-settled ?speaker ?line)
+          (set-outcome ?respond /succ))))
     (try
       (belief {@self SAY ?reply ?speaker /succ /caused_by ?respond}
         (when (eq (replied-to ?reply) ?line))
@@ -34,14 +55,14 @@
         (reply-settled ?speaker ?line)
         (set-outcome ?respond /succ)))
     (try
-      (role ?speaker {?speaker SAY ?msg @self /past}:?line
+      (role ?speaker {?speaker SAY ?msg ? /past}:?line
         (bind (reply-to ?line ?speaker) ?reply)
         (when (substantial ?reply) (poll (not (reply-intended ?line ?respond))))
         (effects
           (bind (prefaced (as-reply-to ?reply ?line) ?line) ?said)
           (maintain-intent {@self intent {@self SAY ?said ?speaker}}))))
     (try
-      (role ?speaker {?speaker SAY ?msg @self /past}:?line
+      (role ?speaker {?speaker SAY ?msg ? /past}:?line
         (when (poll (not (reply-intended ?line ?respond))))
         (effects
           (reply-settled ?speaker ?line)
@@ -107,18 +128,14 @@
     (on flirtation (flirt-reply ?speaker))
     (on smalltalk (smalltalk-reply (what-talk @self)))
     (on tidings (tidings-reply ?speaker))
+    (on farewell (formulaic response farewell))
     (on statement (statement-reply ?line))
     (else @nothing)))
 
-; (tidings-reply ?speaker) - what @self answers ?speaker's tidings with: tidings of his own the
-; friend has not heard, else the receipt of them.
+; (tidings-reply ?speaker) - what @self answers ?speaker's tidings with: their receipt. His own news he
+; tells only when asked (tasks/tell-news-task.mc).
 (define-func tidings-reply (?speaker)
-  (bind @nothing ?news)
-  (if (substantial (any {@self (labels-named-under [k friend-ties]) ?speaker}))
-      (then (bind (head (news-for ?speaker)) ?news)))
-  (if (substantial ?news)
-      (then (msg /utterable /tidings ?news))
-      (else (formulaic response receipt))))
+  (formulaic response receipt))
 
 ; (smalltalk-reply ?talk) - what @self answers a remark with in ?talk: his own remark, building on
 ; it, or having none, agreement.

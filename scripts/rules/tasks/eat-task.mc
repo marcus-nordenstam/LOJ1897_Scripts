@@ -11,7 +11,8 @@
 ;   pack lunch  - at breakfast a man with a job serves a second portion and stows it, his
 ;                 lunch at work;
 ;   eat         - the portion in his hand, or at lunch away from home the one he carried, is
-;                 eaten bite by bite (EAT), portion after portion while he is hungry;
+;                 eaten bite by bite (EAT), the first at once and each next one k-bite-pace-minutes
+;                 after the last ended (bite-due), portion after portion while he is hungry;
 ;   table_hours - now and then re-air the house's mealtimes to everyone at the home table.
 ; ----------------------------------------------------------------------------
 
@@ -33,7 +34,8 @@
     (try
       (when (and (at-meal-place ?place)
                  (substantial (meal-portion ?meal ?place))
-                 (not (packs-lunch ?meal))))
+                 (not (packs-lunch ?meal))
+                 (bite-due ?eat)))
       (bind (meal-portion ?meal ?place) ?food)
       (declare-utility (meal-utility ?meal))
       (effects (maintain-proposal {@self EAT ?food 0} /repeat)))
@@ -159,3 +161,13 @@
   (and (is-a ?meal [k breakfast])
        (substantial (any {@self job ?}))
        (unsubstantial (stowed-portion))))
+
+; How long a man eating leaves between one bite and the next.
+(define-const k-bite-pace-minutes 5.0)
+
+; (bite-due ?eat) - his next bite of the meal ?eat is due: the first at once, each next one
+; k-bite-pace-minutes after the last bite he ate at it ended. A (passed ..), so the bite comes on time.
+(define-func bite-due (?eat)
+  (bind (any {@self EAT ? ? /past /most_recent}) ?bite)
+  (bind (and (is-belief ?bite) (>= (start-time ?bite) (start-time ?eat))) ?bitten)
+  (passed (flip ?bitten (* 60.0 k-bite-pace-minutes) 0.0) (flip ?bitten ?bite ?eat)))

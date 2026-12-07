@@ -153,7 +153,7 @@
                 (for-each ?alibi (opportunity-explanations ?costly ?listener)
                   (bind (better ?best (scored-lie (msg-keeping ?draft ?alibi) ?listener ?lie ?exposure ?costly)) ?best))))
       (if (unsourced-sighting ?asked)
-          (then (bind (better ?best [(as-reply-to (qs /utterable (source-teller @self who)) ?asked) (bluff-call-cost) []]) ?best)))
+          (then (bind (better ?best [(as-reply-to (qs /utterable (source-teller @self who @that)) ?asked) (bluff-call-cost) []]) ?best)))
       (for-each ?excuse (innocent-explanations ?costly ?listener)
         (bind (better ?best (scored-lie (msg-keeping ?draft [?excuse]) ?listener ?lie ?exposure ?costly)) ?best))
       (bind (shaded-line ?draft ?costly) ?shaded)

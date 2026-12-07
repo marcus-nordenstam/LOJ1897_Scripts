@@ -20,7 +20,7 @@
     (preemptive-or
       (try
         (belief {@self get-acquainted ?stranger}:?get-acquainted
-          (when (acquaint-here ?stranger) (not (knows-name-and-job ?stranger)) (not (averse-to ?stranger))
+          (when (acquaint-here ?stranger) (not (knows-name-job-interests ?stranger)) (not (averse-to ?stranger))
                 (or (in-same-talk @self ?stranger) (open-to-hail ?stranger)))
           (declare-utility want (below tell-gossip))
           (effects (maintain-proposal {@self get-acquainted ?stranger} /quit-trying-on-fail
@@ -33,7 +33,7 @@
                      (neq ?other @self)
                      (acquaint-here ?other)
                      -{@self (labels-named-under [k acquaintance-ties]) ?other}
-                     (not (knows-name-and-job ?other))
+                     (not (knows-name-job-interests ?other))
                      (not (acquaint-failed-today ?other))
                      (not (averse-to ?other))
                      (unsubstantial (sync-read hail ?other))

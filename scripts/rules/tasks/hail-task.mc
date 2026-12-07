@@ -1,7 +1,9 @@
 ; ----------------------------------------------------------------------------
-; hail ?partner - @self hails ?partner into a talk, never from inside a talk of his own (out-of-talk: he
-; leaves it first, his excuse that he goes to hail ?partner, and the hail waits until his part has ended), seeing ?partner from where ?partner would hear him
-; (sees-within-earshot: the walk up to him stands in for the hail, and so is part of what the hail is
+; hail ?partner - @self hails ?partner into a talk, never from inside a talk of his own: a hail of a man
+; outside his talk is an act that leaves it (part-of, funcs/activities.mc), and having won its selection
+; it waits while his goodbye to it, its preparation, is said (tasks/say-goodbye-task.mc); nor back into a talk he took his leave of for a purpose that still runs
+; (not-back-into). He hails seeing ?partner from where ?partner would hear him
+; (sees-within-earshot: the walk up to him is the hail's preparation, and so is part of what the hail is
 ; part of - a guest walking over to a fellow guest walks within the wedding). It is
 ; the same hail at both levels of detail (funcs/talk.mc). It is made IN a talk, the one its opening
 ; goes into (what-talk-has-line): ?partner's when he is in one, where @self waits for its turn like anyone;
@@ -49,7 +51,7 @@
   (tar @excl [k human] @object)
   (exclusive-group verbal-act)
   (flags preparatory)
-  (preconditions (out-of-talk ?partner) (sees-within-earshot ?partner))
+  (preconditions (not-back-into ?partner) (sees-within-earshot ?partner))
   (running-requirements (hearing-of ?partner))
   (failure-cond (or (hail-turned-down ?partner)
                     (not (hail-stands-for ?partner))))
@@ -82,7 +84,8 @@
       (stage
         (effects
           (bb-write ?hail bbk-talk (hail-talk @self ?partner))
-          (note-talk-within (hail-talk @self ?partner) (act-activity ?hail))))
+          (note-talk-within (hail-talk @self ?partner) (act-activity ?hail))
+          (offer-by-hail ?partner)))
       (stage
         (when (or (hail-accepted ?partner) (hailed-by ?partner)))
         (effects

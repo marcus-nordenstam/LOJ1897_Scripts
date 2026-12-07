@@ -1,7 +1,8 @@
 ; c10 friends - in each of two homes far apart, two friends under one roof, each with news of her own
 ; the other has not heard: she has just got engaged. The first home is presented (the bubble forms round the first friend): in
-; the same room, one seeks the other's company: a hail, a talk, and in it each tells her news
-; and asks the other's, one line at a time, until neither has anything left to say - then they part.
+; the same room, one seeks the other's company: a hail, a talk, and in it one asks the other "What is
+; new?", hears her news and, asked back, tells her own, until the talk falls quiet - then they part, neither with
+; anything she still meant to tell the other.
 ; The second is not: the same hail opens the same talk there, its lines said but never voiced. In
 ; both, each ends holding the other's news. Seeds state only; the validate func reads.
 
@@ -65,25 +66,23 @@
   (expect (or (left-talk ?first) (left-talk ?second)) "c10: neither took her leave")
   (expect (unsubstantial (what-talk ?first)) "c10: the first is still in a talk")
   (expect (unsubstantial (what-talk ?second)) "c10: the second is still in a talk")
-  (expect (not (has-more-anywhere ?first)) "c10: the first still shows she has more to say")
-  (expect (not (has-more-anywhere ?second)) "c10: the second still shows she has more to say")
   (enter-mind ?first)
   (bind (debug-to-mind ?second) ?firsts-friend)
   (expect (substantial (any {? participant @self /ever})) "c10: the first never held a talk")
-  (expect (asked-whats-new ?firsts-friend) "c10: the first never asked the second's news, or had no answer")
-  (bind (responded-to-tidings ?firsts-friend) ?first-responded)
+  (bind (answered-news-asks ?firsts-friend) ?first-responded)
   (expect (= (spoken-over) 0) "c10: two spoke to the first at once")
   (expect (is-engagement-known ?firsts-friend) "c10: the first does not hold the second's news")
+  (expect (not (means-to-tell ?firsts-friend)) "c10: the first parted with something still to tell the second")
   (exit-mind)
   (enter-mind ?second)
   (bind (debug-to-mind ?first) ?seconds-friend)
   (expect (substantial (any {? participant @self /ever})) "c10: the second never held a talk")
-  (expect (asked-whats-new ?seconds-friend) "c10: the second never asked the first's news, or had no answer")
-  (bind (responded-to-tidings ?seconds-friend) ?second-responded)
+  (bind (answered-news-asks ?seconds-friend) ?second-responded)
   (expect (= (spoken-over) 0) "c10: two spoke to the second at once")
   (expect (is-engagement-known ?seconds-friend) "c10: the second does not hold the first's news")
+  (expect (not (means-to-tell ?seconds-friend)) "c10: the second parted with something still to tell the first")
   (exit-mind)
-  (expect (and ?first-responded ?second-responded) "c10: a friend's tidings went without a response")
+  (expect (and ?first-responded ?second-responded) "c10: a friend's 'What is new?' went unanswered")
   ; The unpresented pair: the same protocol on the boards, no lines of it, the same knowledge.
   (expect (> (+ (acts ?first-u hail started) (acts ?second-u hail started)) 0) "c10: the far pair never hailed")
   (enter-mind ?first-u)
@@ -113,28 +112,14 @@
 (define-func is-engagement-known (?other)
   (substantial (any {?other fiancee ?})))
 
-; (asked-whats-new ?other) - in a mind: @self asked ?other what is new, and ?other said something
-; to him after it.
-(define-func asked-whats-new (?other)
-  (bind @false ?asked)
-  (for-each ?ask (every {@self SAY (qs (news-for ?..)) ?other /succ})
-    (if (any-happened-since (every {?other SAY ? @self /past}) ?ask)
-        (then (bind @true ?asked) (break))))
-  ?asked)
+; (answered-news-asks ?other) - in a mind: @self replied to every "What is new?" ?other asked him.
+(define-func answered-news-asks (?other)
+  (bind @true ?answered)
+  (for-each ?line (every {?other SAY ? @self /past})
+    (if (and (asks-news ?line) (not (replied-by-me ?line)))
+        (then (bind @false ?answered) (break))))
+  ?answered)
 
-; (responded-to-tidings ?other) - in a mind: @self responded to every line of tidings ?other told
-; him - with his own tidings when he had some, else its receipt.
-(define-func responded-to-tidings (?other)
-  (bind @true ?responded)
-  (for-each ?line (every {?other SAY (msg /tidings ?..) @self /past})
-    (if (unsubstantial (any {@self respond ?other ?line /succ}))
-        (then (bind @false ?responded) (break))))
-  ?responded)
-
-; (has-more-anywhere ?participant) - a talk's has-more set still holds ?participant.
-(define-func has-more-anywhere (?participant)
-  (bind @false ?more)
-  (for-each ?one (bb-public-every ? bbk-has-more ?participant)
-    (bind @true ?more)
-    (break))
-  ?more)
+; (means-to-tell ?other) - in a mind: @self still means to say something to ?other.
+(define-func means-to-tell (?other)
+  (substantial (any {@self intent {@self SAY ? ?other}})))

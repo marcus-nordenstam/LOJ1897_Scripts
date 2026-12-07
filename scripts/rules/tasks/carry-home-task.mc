@@ -17,7 +17,7 @@
         (effects (maintain-proposal {@self BRING ?ware ?spot}))))
     (try
       (belief (spatial @self space ?dest)
-        (when (poll (not (claim (rest-spot ?dest (held-ware @self ?ware)) (held-ware @self ?ware)))))
+        (when (poll (unsubstantial (claim (rest-spot ?dest (held-ware @self ?ware)) (held-ware @self ?ware)))))
         (effects (set-outcome ?carry-home /fail))))
     (try
       (belief {@self BRING ?ware ? /succ /caused_by ?carry-home}

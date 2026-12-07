@@ -61,8 +61,8 @@
 ; and the MC says /ever; where the belief's tense is fixed (/pres age, /pres birth-date), the
 ; verb forms are literal and only the asker folds.
 
-; What is new: the answerer's own news the asker has not heard (news-for, its
-; audience the asker), so it is answered from the answerer's mind like any question.
+; What is new: the answerer's own news the asker has not heard since he last told him his news
+; (news-for, its audience the asker), so it is answered from the answerer's mind like any question.
 "what is new [with you|]"
 (news-for ?_I)
 .
@@ -99,6 +99,9 @@
 .
 "what do you mean by it"
 (what-meant ?_you @it)
+.
+"what do you mean [|by that]"
+(what-meant ?_you @that)
 .
 
 ; The rest of a name the asker was given: a name that says more than it, "Tom Walker".
@@ -395,6 +398,12 @@
 .
 "by what #job-noun $verb(VERB|do) $who(Q_NP) #living-verb $who(POSS) living"
 (what-job $who(Q_NP))
+.
+"what do you like to do"
+(what-interests ?_you)
+.
+"what $verb(VERB|do) $who(Q_NP) like to do"
+(what-interests $who(Q_NP))
 .
 
 "who employs $who(Q_NP)"
@@ -713,12 +722,13 @@
 "what did $who(Q_NP) do"
 (what-done ?_I $who(Q_NP) ?_then [])
 .
-; How he knows what he told: who told him, or that he saw it himself.
+; How he knows what "that" states, the line last said in the talk that asserted something: who told
+; him, or that he saw it himself.
 "who told you [that|so|it|]"
-(source-teller ?_I who)
+(source-teller ?_I who @that)
 .
 "[how do you know|where did you hear] [that|so|it|]"
-(source-teller ?_I how)
+(source-teller ?_I how @that)
 .
 "[when|what time] did you leave [there|]"
 (when-left ?_you ?_then)

@@ -179,3 +179,8 @@
   (flip (is-spot ?dest)
         @true
         (and (visible ?dest) (within-space @self (tolerate (spatial ?dest space))))))
+
+; (bare-host ?host) - ?host, in the world, hides no compartment yet: one hidden compartment a host
+; (rules/actions/MAKE-CACHE.mc).
+(define-func bare-host (?host)
+  (empty (spatial ?host parts [k hiding-spot-compartment] /env)))

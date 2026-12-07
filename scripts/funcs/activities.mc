@@ -62,6 +62,14 @@
 ; is a participant of, and an occasion on now that he is obliged to attend (its guest or host) and is
 ; present at (takes-part). With the activities his running acts are in, it is what task selection's
 ; test 0 ranges over.
+; (leave-act ?activity ?act) - the act by which @self takes his leave of the running activity ?activity
+; before he does ?act outside it: his goodbye to a talk he has his leave to take of (leave-due,
+; funcs/talk.mc); @nothing for an activity he leaves by going. Before each selection the engine asks it
+; of each act not yet begun that would end his part in an activity, and proposes what it answers as that
+; act's preparation, the act waiting until he has taken his leave (tasks/say-goodbye-task.mc).
+(define-func /leave-act leave-act (?activity ?act)
+  (flip (and (is-a ?activity [k talk]) (leave-due ?activity)) {@self say-goodbye ?activity ?act} @nothing))
+
 (define-func /taking-part taking-part ()
   (bind (concat (every <{@self take-part @o ?}>) (every <{@o participant @self}>)) ?tp-taken)
   (for-each ?tp-bound (every {@self obligation {@self attend ?} ?})

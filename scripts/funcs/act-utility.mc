@@ -82,12 +82,26 @@
      (- 1.0 (* k-industry-effort-pull (trait-pull ?industriousness)))))
 
 ; (act-place ?act) - where ?act takes @self: what a walk ends at, else its target when that is a
-; building, a unit or a space; @nothing when none.
+; building, a unit or a space, else the whereabouts of the man it is done to or addressed to - its
+; target, else its auxiliary; @nothing when none.
 (define-func act-place (?act)
-  (cond (case (not (is-object ?act.target)) @nothing)
-        (case (eq ?act.label go-to) ?act.target)
-        (case (or (is-a ?act.target [k building]) (is-a ?act.target [k unit]) (is-a ?act.target [k space]))
+  (cond (case (and (eq ?act.label go-to) (is-object ?act.target)) ?act.target)
+        (case (and (is-object ?act.target)
+                   (or (is-a ?act.target [k building]) (is-a ?act.target [k unit]) (is-a ?act.target [k space])))
               ?act.target)
+        (case (and (is-object ?act.target) (is-a ?act.target [k human])) (whereabouts ?act.target))
+        (case (and (is-object ?act.auxiliary) (is-a ?act.auxiliary [k human])) (whereabouts ?act.auxiliary))
+        (else @nothing)))
+
+; (whereabouts ?man) - where @self believes ?man is, as he would look for him (tasks/find-person-task.mc):
+; the man himself where @self can place him, else the premises he last saw him in, else his home;
+; @nothing when he knows none of these.
+(define-func whereabouts (?man)
+  (bind (place-holding (tolerate (spatial ?man space /most-recent-memory))) ?wb-seen)
+  (bind (any {?man home ?}) ?wb-home)
+  (cond (case (substantial (tolerate (spatial ?man space))) ?man)
+        (case (substantial ?wb-seen) ?wb-seen)
+        (case (is-belief ?wb-home) ?wb-home.target)
         (else @nothing)))
 
 ; (walk-effort ?dest) - the effort of walking from where @self stands to ?dest, nothing where he does

@@ -9,19 +9,29 @@
   (or (substantial (any {?other job ?}))
       (substantial (any {?other /not job ?}))))
 
-; (knows-name-and-job ?other) - @self knows ?other's name and what he does.
-(define-func knows-name-and-job (?other)
-  (and (substantial (any {?other name ?})) (job-known ?other)))
+; (interests-asked ?other) - @self has asked ?other what he likes to do and had his answer: an
+; interest of his, or that he does not know (adopt-not-knowing, funcs/speech.mc).
+(define-func interests-asked (?other)
+  (or (substantial (any {?other interest ?}))
+      (knows /not ?other {?other interest ?})))
+
+; (knows-name-job-interests ?other) - @self knows ?other's name and what he does, and has asked what
+; he likes to do.
+(define-func knows-name-job-interests (?other)
+  (and (substantial (any {?other name ?})) (job-known ?other) (interests-asked ?other)))
 
 ; (acquaint-inquiry ?other ?all) - the question @self asks ?other to get to know him: his name while
-; it is unknown, else what he does; with ?all, every one of the two still unknown, in one line.
+; it is unknown, else what he does, else what he likes to do; with ?all, every one of the three still
+; unknown, in one line.
 (define-func acquaint-inquiry (?other ?all)
   (bind (unsubstantial (any {?other name ?})) ?name-unknown)
   (bind (not (job-known ?other)) ?job-unknown)
   (cond (case (and ?all ?name-unknown ?job-unknown)
-              (qs /utterable (any {?other /pres name}).target (any {?other /pres job}).target))
+              (qs /utterable (any {?other /pres name}).target (any {?other /pres job}).target
+                  (any {?other /pres interest}).target))
         (case ?name-unknown (qs /utterable (any {?other /pres name}).target))
-        (else (qs /utterable (any {?other /pres job}).target))))
+        (case ?job-unknown (qs /utterable (any {?other /pres job}).target))
+        (else (qs /utterable (any {?other /pres interest}).target))))
 
 ; (may-talk-with ?age ?other) - @self, ?age years old, and ?other are both k-talk-min-age or older:
 ; ?other's age is the years @self holds for him, and while he holds none, anyone he does not see as

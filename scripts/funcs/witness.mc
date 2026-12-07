@@ -324,33 +324,27 @@
               (bind (+ ?told 1) ?told))))
   (flip (= ?told 0) @unknown ?said))
 
-; How @self knows what he last told ?asker, asked who told him (?asked who) or how he knows (how):
-; who told him the first of its beats he was told - "You did, just now", "Silas Brennan told me" - or
-; that nobody did, he saw it himself. @unknown when his last line to ?asker told nothing he saw or
-; heard.
-(define-func source-teller (?asker ?asked)
+; How @self knows what ?that states, the line "that" means in his talk with ?asker, asked who told
+; him (?asked who) or how he knows (how): a line another said is that man's telling - "You did, just
+; now", "Silas Brennan told me"; a line of his own, who told him the first of its beats he was told -
+; or nobody did, he saw it himself. @unknown when ?that is no line.
+(define-func source-teller (?asker ?asked ?that)
   (bind (shared-talk ?asker) ?talk)
-  (bind @nothing ?last)
-  (if (substantial ?talk)
+  (bind (and (is-belief ?that) (eq ?that.subject @self)) ?own)
+  (bind (flip (and (is-belief ?that) (not ?own)) ?that @nothing) ?source)
+  (if ?own
       (then
-        (for-each ?line (bb-public-read-keys ?talk bbk-line)
-          (if (and (eq ?line.subject @self) (eq ?line.auxiliary ?asker)
-                   (or (is-telling ?line.target) (matches ?line.target (formulaic response only-told ?..))))
-              (then (bind ?line ?last))))))
-  (bind @nothing ?source)
-  (if (is-belief ?last)
-      (then
-        (for-each ?beat (msg-sentences /whole ?last.target)
+        (for-each ?beat (msg-sentences /whole ?that.target)
           (bind (beat-source-line ?beat) ?told)
           (if (is-belief ?told)
               (then (bind ?told ?source) (break))))))
-  (if (and (is-belief ?last) (matches ?last.target (formulaic response only-told ?..)))
-      (then (for-each ?told (beliefs-saying (nth k-formulaic-payload-field ?last.target))
+  (if (and ?own (matches ?that.target (formulaic response only-told ?..)))
+      (then (for-each ?told (beliefs-saying (nth k-formulaic-payload-field ?that.target))
               (bind (told-line ?told) ?source)
               (if (is-belief ?source) (then (break))))))
   (cond (case (and (is-belief ?source) (eq ?source.subject ?asker)) (told-by-you ?source ?talk ?asked))
         (case (is-belief ?source) (formulaic response told-by ?asked ?source.subject))
-        (case (is-belief ?last) (formulaic response saw-it ?asked))
+        (case ?own (formulaic response saw-it ?asked))
         (else @unknown)))
 
 ; ?asker told it him, said as the answer ?asked asks it: "You did" / "You told me", and "just now"
@@ -364,14 +358,6 @@
 (define-func beat-source-line (?beat)
   (bind (msg-rider ?beat told) ?told)
   (flip (is-list ?told) (head ?told) ?told))
-
-; ?msg is a telling: a sentence of it is a beat, a line of its own with its riders.
-(define-func is-telling (?msg)
-  (bind @false ?telling)
-  (for-each ?sentence (msg-sentences /whole ?msg)
-    (if (matches ?sentence (msg ?..))
-        (then (bind @true ?telling) (break))))
-  ?telling)
 
 (define-const k-formulaic-payload-field 3)
 

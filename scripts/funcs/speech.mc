@@ -115,55 +115,43 @@
   (bind (nth k-formulaic-office-field ?msg) ?kind)
   (absorb-heard-fact (begin-belief {?speaker job (o ?kind {?speaker job @o})}) ?SAY))
 
-; (asked-clause ?speaker ?msg) - the fact the line ?msg ?speaker says now answers for @self: the clause the
-; question of the inquire @self has made of him and still waits on (awaited-inquire, funcs/talk.mc) asks,
-; what it asks left open (clausify); a question that asks no clause - which man one is, who he is -
-; answers the man it asks after. @nothing when @self waits on no answer of his, or when the line replies
-; to no line that inquire said (its SAY, /caused_by it): an answer he overhears to another man's
-; question is no answer to his, nor is the answer to another question of his own.
-(define-func asked-clause (?speaker ?msg)
+; (asked-clause ?msg) - the fact the line ?msg answers for @self: what the question of his own that it
+; replies to asks (its reply-to rider, replied-to), left open (clausify); a question that asks no clause -
+; which man one is, who he is - answers the man it asks after. @nothing when the line replies to no
+; question of @self's: an answer he overhears to another man's question names that man's line, not his.
+(define-func asked-clause (?msg)
   (bind @nothing ?answered)
-  (bind (awaited-inquire ?speaker) ?inquire)
   (bind (replied-to ?msg) ?replied)
-  (if (and (is-belief ?inquire) (is-belief ?replied) (inquire-line ?replied ?speaker ?inquire))
+  (if (and (is-belief ?replied) (eq ?replied.subject @self) (matches ?replied.target (qs ?..)))
       (then
-        (bind (nth k-msg-first-content-field ?inquire.auxiliary) ?question)
+        (bind (nth k-msg-first-content-field ?replied.target) ?question)
         (bind (clausify ?question) ?answered)
         (if (not (is-clause ?answered))
             (then (bind (asked-in ?question) ?answered)))))
   ?answered)
 
-
-; (inquire-line ?line ?partner ?inquire) - ?line is a line the inquire ?inquire said, its question put to
-; ?partner (its SAY, caused by it), the one a reply to it answers.
-(define-func inquire-line (?line ?partner ?inquire)
-  (bind @false ?il-own)
-  (for-each ?SAY (every {@self SAY (qs ?..) ?partner /ever /caused_by ?inquire})
-    (if (eq ?SAY ?line) (then (bind @true ?il-own) (break))))
-  ?il-own)
-
 ; (adopt-not-knowing ?speaker ?SAY) - ?speaker answered "I don't know" (?SAY) to a question @self
 ; inquired of him: the hearer takes him not to know what it asked - of which man one is, anything of
 ; him but his name.
 (define-func adopt-not-knowing (?speaker ?SAY)
-  (bind (asked-clause ?speaker ?SAY.target) ?asked)
+  (bind (asked-clause ?SAY.target) ?asked)
   (cond (case (is-clause ?asked) (set-knows /not ?speaker (clausify ?asked) ?SAY))
         (case (is-object ?asked) (set-knows /not ?speaker {?asked !name ?} ?SAY))))
 
 ; (adopt-withholding ?speaker ?SAY) - ?speaker refused or rebuffed (?SAY) a question @self inquired of
 ; him: the hearer takes him to withhold what it asked from @self.
 (define-func adopt-withholding (?speaker ?SAY)
-  (bind (asked-clause ?speaker ?SAY.target) ?asked)
+  (bind (asked-clause ?SAY.target) ?asked)
   (if (is-clause ?asked)
       (then (absorb-heard-fact (begin-belief {?speaker withhold ?asked @self}) ?SAY))))
 
 ; (identity-asked ?speaker ?msg) - the man @self asked ?speaker which one he is, or the rest of whose
-; name he asked, when his reply ?msg answers that question bare; @nothing otherwise - a reply in whole
-; facts says whom each is about.
+; name he asked, when his msg ?msg replies to that question (its reply-to rider) and answers it bare;
+; @nothing otherwise - a reply in whole facts says whom each is about.
 (define-func identity-asked (?speaker ?msg)
   (bind @nothing ?asked)
-  (if (and (matches ?msg (msg /reply ?..)) (not (whole-facts ?msg)))
-      (then (bind (whom-asked (asked-clause ?speaker ?msg)) ?asked)))
+  (if (and (matches ?msg (msg ?..)) (is-belief (replied-to ?msg)) (not (whole-facts ?msg)))
+      (then (bind (whom-asked (asked-clause ?msg)) ?asked)))
   ?asked)
 
 ; (whole-facts ?msg) - the line ?msg says whole facts, a clause or a list of them, not a bare value.
@@ -172,15 +160,16 @@
   (or (is-clause ?said) (is-list ?said)))
 
 ; The engine's hear hook: what the line says is adopted (adopt-heard-content); a line said to him or
-; his talk tells him whether its speaker is busy (note-busy); a line said to @self gets what he makes of
-; it on its record (note-reply-state, funcs/talk.mc). The talk a hail of him is made in he holds as
+; his talk tells him whether its speaker is busy (note-busy); a line said to @self, or to a talk he is in
+; (a goodbye), gets what he makes of it on its record (note-reply-state, funcs/talk.mc). The talk a hail of him is made in he holds as
 ; started within an activity once he takes it up (tasks/take-up-task.mc). A line that waits on what its
 ; speaker meant carries no fact yet by design: @nothing.
 (define-func /hear adopt-heard-msg (?SAY)
   (bind (tolerate (adopt-heard-content ?SAY)) ?adopted)
   (note-busy ?SAY)
   (bind @false ?waits)
-  (if (eq ?SAY.auxiliary @self)
+  (bind ?SAY.auxiliary ?audience)
+  (if (or (eq ?audience @self) (and (is-object ?audience) (is-a ?audience [k talk]) (in-talk @self ?audience)))
       (then (bind (tolerate (note-reply-state ?SAY)) ?waits)))
   (if ?waits
       (then @nothing)
@@ -241,34 +230,19 @@
   (if (substantial ?SAY.auxiliary)
       (then (set-fact-heard-by ?clause ?SAY.auxiliary ?SAY))))
 
-; (awaited-inquire ?speaker) - the inquire @self has made of ?speaker and still waits on: it runs and
-; its question is begun - said, or being said, since a hearer may answer it before its last word;
-; the first such, or @nothing.
-(define-func awaited-inquire (?speaker)
-  (bind @nothing ?awaited)
-  (for-each ?inquire (every {@self inquire ?speaker ?})
-    (if (substantial (any {@self SAY (qs ?..) ?speaker /ever /caused_by ?inquire}))
-        (then (bind ?inquire ?awaited) (break))))
-  ?awaited)
-
 ; (owed-reply ?line) - the line ?line, heard now, is owed a reply by @self: its kind is owed wherever
 ; it is said (a question, a flirt), or, presented, owed from a participant of the talk he is in - but not a
 ; statement that answers what he asked, unless it presses him on a crime of his (pressing-statement,
-; funcs/talk.mc), which he answers whatever he was waiting on.
+; funcs/talk.mc), which he answers whatever he was waiting on, nor a goodbye once he has said his own.
 (define-func owed-reply (?line)
   (bind ?line.subject ?speaker)
   (bind (line-kind ?line) ?kind)
+  (bind (said-in ?line) ?talk)
   (and (neq ?speaker @self)
-       (not (and (eq ?kind statement) (answers-awaited ?line) (not (pressing-statement ?line))))
+       (not (and (eq ?kind statement) (substantial (asked-clause ?line.target)) (not (pressing-statement ?line))))
+       (not (and (eq ?kind farewell) (took-leave ?talk (any {?talk participant @self}))))
        (or (has-flag ?kind answer-owed)
            (and (has-flag ?kind answer-owed-in-talk) (presented-lod) (in-same-talk @self ?speaker)))))
-
-; (answers-awaited ?line) - the heard line ?line answers what @self asked its speaker and waits on
-; (awaited-inquire, answers-question): a statement of anything else is a line of its own, owed its
-; reply while his question still waits.
-(define-func answers-awaited (?line)
-  (bind (awaited-inquire ?line.subject) ?inquire)
-  (and (is-belief ?inquire) (answers-question ?line.target ?inquire.auxiliary)))
 
 ; (note-reply-state ?SAY) - the line ?SAY just said to @self gets, on its record in the talk it was
 ; said in, what he makes of it: a reply owed, when he holds his part in that talk - a line said to

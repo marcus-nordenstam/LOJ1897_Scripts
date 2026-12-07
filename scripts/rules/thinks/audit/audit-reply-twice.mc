@@ -1,5 +1,6 @@
 ; talk-invariant F7 - a line is replied to once: judged as a reply ends, against the log of the talk the
-; line was said in.
+; line was said in. "And you?" said after the answer to "What is new?" (asks-back) is a reply to it too
+; and not counted twice (tasks/respond-task.mc).
 
 (define-func replies-logged (?line)
   (bind 0 ?replies)
@@ -7,7 +8,8 @@
   (if (substantial ?talk)
       (then
         (for-each ?logged (bb-public-read-keys ?talk bbk-line)
-          (if (and (eq ?logged.subject @self) (eq (replied-line ?logged) ?line))
+          (if (and (eq ?logged.subject @self) (eq (replied-line ?logged) ?line)
+                   (not (asks-back ?logged)))
               (then (bind (+ ?replies 1) ?replies))))))
   ?replies)
 

@@ -72,6 +72,14 @@
 (define-func withheld-from-me (?other)
   (substantial (any {?other withhold ? @self})))
 
+; (replied-by-me ?line) - in a mind: @self said a line replying to the line ?line, as his own memory of
+; his lines carries it (its reply-to rider), so it holds after the talk's log is gone.
+(define-func replied-by-me (?line)
+  (bind @false ?replied)
+  (for-each ?said (every {@self SAY ? ? /past})
+    (if (eq (replied-to ?said.target) ?line) (then (bind @true ?replied) (break))))
+  ?replied)
+
 ; (is-life-aim-known ?other) - in a mind: @self knows what ?other wants her life to amount to.
 (define-func is-life-aim-known (?other)
   (substantial (any {?other life-aim ?})))

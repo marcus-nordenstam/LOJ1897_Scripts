@@ -22,6 +22,20 @@
 ; (thinks/classify/classify-neighbour.mc).
 (define-const k-neighbour-metres 50.0)
 
+; How long a talk may fall quiet before it is over: the minutes since its last line after which the
+; first of its men to think takes his leave (talked-out, drivers/stay-in-talk-driver.mc).
+(define-const k-talk-lull-minutes 5.0)
+
+; A NEW TALK IS WORTH MOST: what staying in a talk is worth to a man (stay-want, drivers/stay-in-talk-driver.mc)
+; is the top of its band for his first k-talk-fresh-full-minutes in it, falls back in k-talk-fresh-fade-steps even
+; steps to its settled value by k-talk-fresh-fade-minutes, and stays there - so a man just come into a talk is not drawn out of it by
+; whatever else of the same band catches his eye; a keener band still takes him.
+(define-const k-talk-fresh-value 1000.0)
+(define-const k-talk-settled-value 500.0)
+(define-const k-talk-fresh-full-minutes 2.0)
+(define-const k-talk-fresh-fade-minutes 5.0)
+(define-const k-talk-fresh-fade-steps 3.0)
+
 ; How long a man talked out keeps from his goodbye after a man whose hail obliges him last spoke in
 ; the talk, or joined it (drivers/take-leave-driver.mc).
 (define-const k-obliger-wait-minutes 5.0)
@@ -29,6 +43,10 @@
 ; How long a man new to a talk has to notice the others in it before seeing none of them ends his part
 ; (thinks/talk-over-think.mc).
 (define-const k-notice-s 300)
+
+; How long a man who has said his goodbye, presented, waits in the talk for the others' "Goodbye" before
+; his part ends anyway (thinks/talk-over-think.mc).
+(define-const k-farewell-wait-s 10)
 
 ; How long a man must be seen at nothing to be seen idle, free again to be hailed by one who holds him
 ; busy (seen-free, funcs/talk.mc): a gap between two steps of one errand is no idleness.
@@ -41,3 +59,14 @@
 ; How long with no contact before a man's liking or dislike of another eases one band toward neutral
 ; (thinks/warmth-fade-think.mc).
 (define-const k-warmth-fade-days 365)
+
+; The most friends a man keeps: at the cap no new friendship forms until one is lost
+; (thinks/classify/classify-friend.mc).
+(define-const k-friend-cap 3)
+
+; The hours of a day a man must spend at a place he shares with another - home, work, a club - for
+; being around him to deepen the warmth he feels for him (thinks/copresence-think.mc).
+(define-const k-copresence-hours 4)
+
+; How much a day of such company moves that warmth, toward the pole it already leans to.
+(define-const k-copresence-warmth 0.1)
