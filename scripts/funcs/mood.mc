@@ -30,7 +30,9 @@
   (record [k envy]        -1.0  0.6  0.5)
   (record [k jealousy]    -1.0  0.7  0.5)
   (record [k disgust]     -1.0  0.5  0.0)
-  (record [k contempt]    -1.0  0.4  0.0))
+  (record [k contempt]    -1.0  0.4  0.0)
+  (record [k surprise]     0.0  0.8  0.0)
+  (record [k anxiety]     -0.6  0.6  0.5))
 
 ; (mood-states) - @self's mood: his contentment, agitation and stress beliefs.
 (define-func mood-states ()

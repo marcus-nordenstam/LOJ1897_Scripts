@@ -189,7 +189,10 @@
     (if (not (holds-item ?labels ?label))
         (then
           (bind (concat ?labels ?label) ?labels)
-          (bind (concat (every {? ?label ? /ever /sources ?line}) (every {? ?label ? /not /ever /sources ?line})) ?adopted)
+          (bind [] ?adopted)
+          (if (not (is-chain-label ?label))
+              (then (bind (concat (every {? ?label ? /ever /sources ?line}) (every {? ?label ? /not /ever /sources ?line}))
+                          ?adopted)))
           (bind (concat ?claims (flip (empty ?adopted) (known-by-line ?line ?label) ?adopted)) ?claims))))
   ?claims)
 

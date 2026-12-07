@@ -646,6 +646,8 @@
 (.state sister (.tar [k human] @object) (.flags inclusive-bond) (.converse sibling) (.flags mutual pronounceable) (.refines sibling) (.target-gender female) (.flags share-telling birth-family-group kin-group close-ties) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.flags self-disclosable) (.tell-rank 22))
 (.state misfortune-act (.tar [k misfortune-act] @object))
 (.state slight-act (.tar [k slight-act] @object))
+(.state questioning-act (.tar [k questioning-act] @object))
+(.state telling-act (.tar [k telling-act] @object))
 (.state social-trajectory (.tar @excl))
 (.state spouse (.tar [k human] @object @excl) (.flags exclusive-bond) (.flags immediate-family-group close-ties) (.converse spouse) (.flags mutual pronounceable appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 12))
 (.state husband (.tar [k human] @object @excl) (.flags exclusive-bond) (.flags immediate-family-group close-ties) (.converse spouse) (.flags mutual pronounceable) (.refines spouse) (.target-gender male) (.flags appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 12))

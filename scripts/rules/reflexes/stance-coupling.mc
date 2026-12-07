@@ -54,6 +54,14 @@
     (feel-stance ?focus [k warmth] -0.2 ?emotion)
     (feel-stance ?focus [k dread] 0.6 ?emotion)))
 
+; Anxiety is the dread of what may come from him: a quarter of fear's.
+(reflex {@self emotion [k anxiety] ?focus}:?emotion
+  (when (or (dirty-born) (dirty-cause)))
+  (when (is-object ?focus))
+  (when (not (eq ?focus @self)))
+  (effects
+    (feel-stance ?focus [k dread] 0.15 ?emotion)))
+
 (reflex {@self emotion [k gratitude] ?focus}:?emotion
   (when (or (dirty-born) (dirty-cause)))
   (when (is-object ?focus))

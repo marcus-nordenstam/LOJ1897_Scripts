@@ -555,6 +555,24 @@ $form(FORM)
 :: spiteful
 .
 
+; --- EMOTION : ANXIETY, SURPRISE ------------------------------------------
+" $sub_np(NP) is anxious about $value(NP) "
+<feeling $sub_np(NP) [k anxiety] $value(NP) [/pres]> .
+" $sub_np(NP) is uneasy around $value(NP) "
+<feeling $sub_np(NP) [k anxiety] $value(NP) [/pres]>
+:: curt
+.
+" $sub_np(NP) is anxious "
+<feeling $sub_np(NP) [k anxiety] ? [/pres]> .
+" $sub_np(NP) is surprised by $value(NP) "
+<feeling $sub_np(NP) [k surprise] $value(NP) [/pres]> .
+" $sub_np(NP) is taken aback by $value(NP) "
+<feeling $sub_np(NP) [k surprise] $value(NP) [/pres]>
+:: flowery
+.
+" $sub_np(NP) is surprised "
+<feeling $sub_np(NP) [k surprise] ? [/pres]> .
+
 ; --- EMOTION : SYMPATHY, RELIEF, CONTEMPT (another's misfortune) ------------
 " $sub_np(NP) $verb(VERB|be) sorry for $value(NP) "
 <feeling $sub_np(NP) [k sympathy] $value(NP) [/pres]> .

@@ -52,6 +52,10 @@
     (for-each ?construal (construals-of ?value)
       (construe ?state ?construal ?value ?holder))))
 
+; A man's dying, seen or told, is his misfortune, as his condition dead is.
+(reflex {?dying DIE ? /ever}:?DIE
+  (effects (construe ?DIE misfortune-act [k dead] ?dying)))
+
 ; (No construe rules for help-act / aid-act / provision-act / commitment-act /
 ; repudiation-act / threaten-act / slight-act: NO label carries those tags today (an insult is a
 ; line's class, construed by reflexes/construe-speech.mc) - a (construed-labels

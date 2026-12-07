@@ -53,8 +53,8 @@
                     hair-fixation eye-fixation friend half-sibling harm-act health-situation help-act
                     hiding-spot home honour-act
                     husband job level love lover master misfortune-act mother nationality neighbour owns-building
-                    parent provision-act provisions-shop repudiation-act repute rivalrous-act sibling
-                    sister slight-act social-trajectory son spouse suffer-loss-act threaten-act wife wrong-act age-band age-span prototype
+                    parent provision-act provisions-shop questioning-act repudiation-act repute rivalrous-act sibling
+                    sister slight-act social-trajectory son spouse suffer-loss-act telling-act threaten-act wife wrong-act age-band age-span prototype
                     stepparent stepmother stepfather stepchild step-sibling)
             (.spatials grip bounds)
             (.attrs physical-motors game-role birth-date death-date death-cause age age-band age-span

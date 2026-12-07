@@ -318,7 +318,8 @@
 ; fears - several at once. A man dead is no threat and tells no one: the fear @self held of him ends.
 ; A harm to a man he already holds dead is felt through his death, so ?victim is felt for once. A
 ; victim he bears no feeling moves him only through the friend who told him (friend-loss). What he
-; feels for ?victim moves him toward ?actor (feel-toward-actor).
+; feels for ?victim moves him toward ?actor (feel-toward-actor). A death he brought about himself moves
+; nothing new: he felt it at the deed.
 (define-func feel-for-misfortune (?victim ?misfortune ?actor)
   (bind (stance-band ?victim [k care]) ?care)
   (bind (stance-band ?victim [k warmth]) ?warmth)
@@ -328,11 +329,12 @@
   (bind (and (< ?esteem 0.0) (<= ?care 0.0)) ?despised)
   (bind (and (>= ?care 0.0) (or (> ?care 0.0) (> ?warmth 0.0))) ?fond)
   (bind (and ?fond (>= ?care k-deep-care-band)) ?deep)
-  (bind (and (is-kind ?misfortune.target) (is-a ?misfortune.target [k dead])) ?death)
+  (bind (death-misfortune ?misfortune) ?death)
   (bind (and ?death ?deep) ?grieves)
   (bind (max ?care ?warmth) ?fondness)
+  (bind (and ?death (killed-by-self ?victim)) ?his-deed)
   (if ?death (then (end-where ?fear {@self emotion [k fear] ?victim} (feeling-held ?fear))))
-  (if (or ?death (unsubstantial (any {?victim condition [k dead]})))
+  (if (and (not ?his-deed) (or ?death (unsubstantial (any {?victim condition [k dead]}))))
       (then
         (cond
           (case ?grieves
@@ -351,8 +353,23 @@
                         (* k-misfortune-feeling-hours ?dread) @nothing @nothing @nothing)))
         (if (not (or ?fond ?despised ?feared (neq ?care 0.0)))
             (then (friend-loss ?victim ?misfortune)))))
-  (if (is-object ?actor)
+  (if (and (not ?his-deed) (is-object ?actor))
       (then (feel-toward-actor ?victim ?actor))))
+
+; (killed-by-self ?victim) - @self killed ?victim: a kill of his on him among his crimes.
+(define-func killed-by-self (?victim)
+  (bind @false ?killed)
+  (for-each ?crime (crimes-done)
+    (if (and (is-a ?crime.label [k kill]) (eq ?crime.target ?victim))
+        (then (bind @true ?killed) (break))))
+  ?killed)
+
+; (death-misfortune ?misfortune) - the misfortune ?misfortune is a death: a condition dead, the act of
+; dying or a killing.
+(define-func death-misfortune (?misfortune)
+  (or (and (is-kind ?misfortune.target) (is-a ?misfortune.target [k dead]))
+      (is-a ?misfortune.label [k DIE])
+      (is-a ?misfortune.label [k kill])))
 
 ; (feel-toward-actor ?victim ?actor) - what @self feels for ?victim, whatever it was felt over, moves him
 ; toward ?actor, who brought a misfortune on him: a grievance against the man who harmed one he

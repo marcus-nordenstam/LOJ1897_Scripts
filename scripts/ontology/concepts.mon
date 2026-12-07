@@ -356,7 +356,9 @@
     ; this is a pure feeling (mood / NLG surface), not a stance re-driver.
     (.. longing)
     ; sympathy: feeling for another's misfortune - felt, never the compassion trait that scales it.
-    (.. sympathy))
+    (.. sympathy)
+    ; anxiety: the dread of a threat not yet come, beside fear's present one.
+    (.. surprise anxiety))
 
   ; Justifying narratives - the cognitive frames an NPC holds to make a
   ; past or planned harmful act acceptable to themselves (plan section
@@ -795,7 +797,9 @@
     ; misfortune-act: something bad befalling a man - his health failing, his death - construed from
     ; the value of the state that holds it ((construed-act misfortune-act) on the value kind). It
     ; says only that; what each who learns of it feels is his own (reflexes/reactions.mc).
-    (.. misfortune-act))
+    (.. misfortune-act)
+    ; A line said to a man is a question put to him or a thing told him (reflexes/hearing.mc).
+    (.. questioning-act telling-act))
 
   ; Declared after construed-act, which its misfortunes name.
   (health-situation

@@ -1177,7 +1177,8 @@
     (if (is-clause ?content)
         (then
           (bind ?content.label ?label)
-          (bind (any {? ?label ? /ever /sources ?line}) ?told)
+          (bind @nothing ?told)
+          (if (not (is-chain-label ?label)) (then (bind (any {? ?label ? /ever /sources ?line}) ?told)))
           (if (and (is-belief ?told) (or (unsubstantial ?fact) (learned-before ?fact ?told)))
               (then (bind ?told ?fact))))))
   ?fact)
