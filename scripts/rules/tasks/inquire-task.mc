@@ -49,7 +49,8 @@
   ?asked)
 
 ; (prompting-line ?who ?qs) - the line ?who said to @self in the talk they are in now that named
-; what the question ?qs asks about: asking it answers that line, "Tom is ailing" - "Which Tom?". What
+; what the question ?qs asks about, not yet replied to: asking it answers that line, "Tom is ailing" -
+; "Which Tom?"; once replied to, the question is a line of its own. What
 ; he meant by a then, there, he, she or it is asked of his last line, the one that left it unsaid or
 ; answered the one asked before: "Who was there?" - "Where do you mean?" - "The Red Lion" - "When do
 ; you mean?". @fail when ?who said none here.
@@ -59,4 +60,4 @@
               (last-line-from (shared-talk ?who) ?who)
               (naming-line ?who ?asked))
         ?line)
-  (flip (and (is-belief ?line) (said-in-our-talk ?line ?who)) ?line @fail))
+  (flip (and (is-belief ?line) (said-in-our-talk ?line ?who) (not (replied @self ?line))) ?line @fail))

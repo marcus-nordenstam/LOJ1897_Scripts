@@ -1,13 +1,11 @@
 ; ----------------------------------------------------------------------------
 ; answer-offer (driver). An offer - a thing ?giver holds out to @self in a talk they are both in, its
 ; record on the board of the exchange it is made in (funcs/exchange.mc) - is ALWAYS answered, as a hail
-; is (drivers/answer-hail-driver.mc). Where he has a reason, the reason decides, and the answer bids
-; unbeatable; the first that holds:
-;   1. the offer came with the hail he took up, which stated it, or he holds ?giver owes him the money:
-;      he TAKES it (takes-by-reason);
-;   2. the line offered it to buy his silence and he is honest: he turns it down, "Keep your money";
-;   3. he is averse to ?giver: he turns it down, "Keep it".
-; Else taking it is weighed against what he is doing at what it is to him (offer-utility); outbid, he
+; is (drivers/answer-hail-driver.mc). Taking it is never unbeatable: it competes with what he is doing
+; at its real price, which a reason sets high (takes-by-reason: it came with the hail he took up, which
+; stated it, or he holds ?giver owes him the money; receive-reason-utility). A refusal is a decision made
+; and bids unbeatable: the line offered it to buy his silence and he is honest, "Keep your money"; he is
+; averse to ?giver, "Keep it". Else taking it is weighed at what it is to him (offer-utility); outbid, he
 ; turns it down at once naming what outbid it (drivers/busy-decline-offer-driver.mc). Taking is
 ; tasks/receive-task.mc, turning down tasks/turn-down-task.mc, and once begun either finishes.
 ; ----------------------------------------------------------------------------
@@ -19,7 +17,8 @@
       (preemptive-or
         (try
           (when (takes-by-reason ?giver))
-          (declare-utility unbeatable)
+          (bind (receive-reason-utility ?giver) ?reason)
+          (declare-utility (utility-band ?reason) (utility-value ?reason))
           (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail [/activity (what-exchange ?giver)])))
         (try
           (when (and (hush-offer ?giver) (honest)))

@@ -463,7 +463,9 @@
       (talk (.anchors participant (.prefer occasion venue))
         (.primary attend-talk)
         (.allows hail take-up turn-down respond receive catch-up find-out inquire flirt get-acquainted
-                 introduce smalltalk tell-gossip seek-loan bribe pay exchange)
+                 introduce smalltalk tell-gossip seek-loan bribe pay exchange humiliate
+                 arrange-match propose-marriage take-lover break-off divorce hire-applicant
+                 promote-staff sponsor hire-assassin hire-procure disinherit)
         (.decorations (.states participant venue occasion)))
 
       ; Exchanges - a thing handed from one man to another in a talk they are both in: ONE bodiless

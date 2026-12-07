@@ -144,7 +144,7 @@
   (bind @false ?talked)
   (if (substantial (any {? participant ?other /ever}))
       (then
-        (bind (highest /end <{? participant ?other /ever}>:@o) ?his)
+        (bind (any {? participant ?other /ever /most_recent}) ?his)
         (bind ?his.subject ?talk)
         (for-each ?mine (every {?talk participant @self /ever})
           (if (<= (elapsed /days ?mine) ?days)

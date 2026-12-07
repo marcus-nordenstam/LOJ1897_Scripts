@@ -8,7 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {@self SAY ?msg ?audience /succ}:?SAY
-  (when (is-clause (named-business ?msg)) (business-runs (named-business ?msg)))
+  (when (is-clause (named-business ?msg)) (business-runs (named-business ?msg) ?SAY))
   (effects (owe-hail-back ?SAY ?audience)))
 
 (reflex {@self SAY ? ?hailer /succ}

@@ -25,7 +25,7 @@
         (effects (set-outcome ?stock-larder /succ))))
     (try
       (belief (spatial @self space ?kitchen)
-        (when (poll (not (claim (rest-spot ?kitchen [k pile]) [k pile]))))
+        (when (poll (unsubstantial (claim (rest-spot ?kitchen [k pile]) [k pile]))))
         (effects (set-outcome ?stock-larder /fail))))
     (try
       (belief {@self STOCK-LARDER ? ? /succ /caused_by ?stock-larder}

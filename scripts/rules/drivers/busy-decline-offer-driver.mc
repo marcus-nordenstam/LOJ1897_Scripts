@@ -4,7 +4,8 @@
 ; at once: what outbid taking it is his reason, named in his refusal ("Not now, ..", under-way), as a
 ; hail is turned down (drivers/busy-decline-driver.mc). His giver holds him busy; he owes no hail back,
 ; the offer having said what the giver came for (errand-told, funcs/talk.mc). An offer he takes by a
-; reason is never declined, and one outbid by a word of his own waits for it.
+; reason is declined the same way when something keener outbids even that, and one outbid by a word of
+; his own waits for it.
 ; ----------------------------------------------------------------------------
 
 (driver busy-decline-offer-driver
@@ -12,8 +13,7 @@
     (role ?giver (bb-public-read-rec ?exchange bbk-offer @self giver)
       (bind (outbids {@self receive ?giver}) ?away)
       (when (and (offered-by ?giver) (substantial ?away)
-                 (not (in-exclusive-group ?away verbal-act))
-                 (not (takes-by-reason ?giver))))
+                 (not (in-exclusive-group ?away verbal-act))))
       (declare-utility unbeatable)
       (effects
         (bind (under-way ?away) ?reason)

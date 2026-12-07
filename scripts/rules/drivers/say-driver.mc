@@ -89,6 +89,12 @@
       (when (is-a ?audience [k human])
             (not (participant-with ?audience))
             (not (hail-own-intent ?intent))
+            (hailed-by ?audience))
+      (effects (maintain-proposal {@self take-up ?audience} /preparatory)))
+    (try
+      (when (is-a ?audience [k human])
+            (not (participant-with ?audience))
+            (not (hail-own-intent ?intent))
             (not (hailed-by ?audience))
             (new-reason-to-hail ?intent ?audience)
             (or (placed ?audience) (not (sought-in-vain ?audience ?intent)))

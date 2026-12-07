@@ -1,6 +1,7 @@
 ; ----------------------------------------------------------------------------
-; take-leave (driver) - a talk @self is in with others is talked out (talked-out): nobody in it has
-; anything left to say, and he has heard something in it. He means to say his goodbye to it, and
+; take-leave (driver) - a talk @self has his leave to take of (leave-due, funcs/talk.mc) is talked out
+; (talked-out): nobody in it has anything left to say, and he has heard something in it. He takes his
+; leave of it for nothing in particular (tasks/say-goodbye-task.mc), and
 ; saying it to its end ends his part (thinks/talk-over-think.mc). A man whose hail obliges him in it
 ; (obligation-hail) - an officer of the law, his master, his mother or father - is his to dismiss:
 ; he keeps from his goodbye until that man has been quiet in it for k-obliger-wait-minutes.
@@ -8,12 +9,10 @@
 
 (driver take-leave-driver
   (role ?talk {?talk participant @self}:?part
-    (when (and (in-talk @self ?talk)
-               (other-participant-in ?talk)
-               (talked-out ?talk ?part))
+    (when (and (leave-due ?talk) (talked-out ?talk ?part))
           (poll (not (obliger-waiting ?talk))))
     (declare-utility want default)
-    (effects (maintain-proposal {@self say-goodbye ?talk (formulaic leave-taking bye)} /caused_by ?part
+    (effects (maintain-proposal {@self say-goodbye ?talk @nothing} /caused_by ?part
                                           [/activity ?talk]))))
 
 ; (obliger-waiting ?talk) - another participant of ?talk whose hail obliges @self spoke in it, or joined

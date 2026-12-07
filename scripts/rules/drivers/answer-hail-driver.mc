@@ -1,17 +1,15 @@
 ; ----------------------------------------------------------------------------
 ; answer-hail (driver). A hail - a (formulaic opening-phrase ..) said to @self to its end by a man
-; in a talk (funcs/talk.mc) - is ALWAYS answered. Where he has a reason, the reason decides, and the
-; answer bids unbeatable (CLAUDE.md, the utility bands); the first that holds:
-;   1. he means to speak to the hailer - a line of his to him, a take-up begun, a task of his toward him:
-;      he TAKES IT UP;
-;   2. the hailer obliges him - an officer of the law, one he answers to (obligation-hail) - or his
-;      opening gives him money he holds is owed him (hail-offers-owed, funcs/exchange.mc), or he means to
-;      honour terms the hailer holds over him (honours-terms-of): he TAKES IT UP;
-;   3. he is averse to him (averse-hailer): he REBUFFS him - the retort when he despises him or is
-;      less polite than k-rebuff-politeness, else the curt refusal;
-;   4. he has had his fill of company: the WEARY refusal.
-; Else taking the hail up is weighed against what he is doing, at what it is worth to him
-; (hail-utility). A hail from within an activity he takes part in - a fellow guest's at the wedding,
+; in a talk (funcs/talk.mc) - is ALWAYS answered. Taking it up is never unbeatable: it competes with what
+; he is doing at its real price, which a reason sets high (reason-utility) - he means to speak to the
+; hailer (a line of his to him, a take-up begun, a task of his toward him), the hailer obliges him (an
+; officer of the law, one he answers to), his opening gives him money he holds is owed him
+; (hail-offers-owed, funcs/exchange.mc), or he means to honour terms the hailer holds over him
+; (honours-terms-of). A REFUSAL is a decision made, and bids unbeatable (CLAUDE.md, the utility bands):
+; a hail made in a talk he took his leave of for a purpose still pending (left-for, funcs/talk.mc) he
+; turns down naming that purpose, unless the hailer obliges him; averse to him (averse-hailer), he REBUFFS him - the retort when he despises him or is less polite than
+; k-rebuff-politeness, else the curt refusal; had his fill of company, the WEARY refusal. With no reason,
+; taking the hail up is weighed at what it is worth to him (hail-utility). A hail from within an activity he takes part in - a fellow guest's at the wedding,
 ; a customer's at the bar he serves, the hail made in his own talk - is part of it and never competes
 ; with its own acts (the talk it opens is started within it, note-talk-within, funcs/talk.mc); one from
 ; outside competes with his running top-task, his whole part in its activity. Outbid, he turns it down at once,
@@ -36,11 +34,19 @@
   (any {@self politeness ?politeness=0.5})
   (or (substantial (any {@self despise ?speaker})) (< ?politeness k-rebuff-politeness)))
 
-; (answers-by-reason ?speaker) - @self takes ?speaker's hail up whatever he is doing: he means to speak
-; to him himself, ?speaker obliges him, or ?speaker's opening gives him what he is owed.
+; (answers-by-reason ?speaker) - @self has a reason to take ?speaker's hail up: he means to speak to him
+; himself, ?speaker obliges him, ?speaker's opening gives him what he is owed, or he honours his terms.
 (define-func answers-by-reason (?speaker)
   (or (means-to-speak-to ?speaker) (obligation-hail ?speaker) (hail-offers-owed ?speaker)
       (honours-terms-of ?speaker)))
+
+; (reason-utility ?speaker) - what taking ?speaker's hail up is worth to @self by his reason to: the
+; hail's own worth when it obliges him or offers what he is owed (hail-utility), the obligation band for
+; terms he means to honour, else the need band for a man he means to speak to.
+(define-func reason-utility (?speaker)
+  (cond (case (or (obligation-hail ?speaker) (hail-offers-owed ?speaker)) (hail-utility ?speaker))
+        (case (honours-terms-of ?speaker) (utility obligation k-hail-terms-value))
+        (else (utility need k-hail-means-value))))
 
 ; (honours-terms-of ?maker) - @self means to honour terms ?maker holds over him: an intent of his to do
 ; what they demand, or his forgoing what they forbid, is caused by them. A man who means to pay his
@@ -76,8 +82,15 @@
       (when (and (hailed-in ?talk) (may-answer ?speaker)))
       (preemptive-or
         (try
-          (when (answers-by-reason ?speaker))
+          (when (poll (substantial (left-for ?talk)) (not (obligation-hail ?speaker))))
           (declare-utility unbeatable)
+          (effects
+            (bind (under-way (left-for ?talk)) ?reason)
+            (maintain-proposal {@self turn-down ?speaker (formulaic refusal ?reason)} /quit-trying-on-fail)))
+        (try
+          (when (answers-by-reason ?speaker))
+          (bind (reason-utility ?speaker) ?reason)
+          (declare-utility (utility-band ?reason) (utility-value ?reason))
           (effects (maintain-proposal {@self take-up ?speaker})))
         (try
           (when (and (averse-hailer ?speaker) (retorts-to ?speaker)))

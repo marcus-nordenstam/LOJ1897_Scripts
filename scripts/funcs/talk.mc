@@ -463,6 +463,51 @@
 ; he owed is paid. A reply he owes is no obligation of this kind: it lives on the
 ; line's record in the talk it was said in, and goes with that talk (bbk-line, boards/talk.mc).
 
+; (leave-due ?talk) - @self has his leave to take of ?talk: he holds his part in it, another in it would
+; hear his goodbye, and he has not taken his leave of it since he took his part.
+(define-func leave-due (?talk)
+  (and (in-talk @self ?talk) (other-participant-in ?talk) (not (took-leave-of ?talk))))
+
+; (took-leave-of ?talk) - a goodbye of @self's to ?talk succeeded since he took his part in it.
+(define-func took-leave-of (?talk)
+  (bind (any {?talk participant @self}) ?tl-part)
+  (and (is-belief ?tl-part)
+       (not (empty (every {@self say-goodbye ?talk ? /succ /ever}
+                          (where (happened-since @o ?tl-part)) [/limit 1])))))
+
+; (leave-purpose ?say-goodbye ?for) - what @self leaves a talk by his goodbye ?say-goodbye to do: the act the
+; intent behind it is for, the nearest up its causes - he goes to the Red Lion, never to find the shop
+; on his way there - else ?for, the act it is the first step of; @nothing when he leaves for nothing in
+; particular.
+(define-func leave-purpose (?say-goodbye ?for)
+  (bind (caused-by /recurse ?say-goodbye {@self intent ?}) ?lp-intent)
+  (cond (case (unsubstantial ?for) @nothing)
+        (case (is-belief ?lp-intent) ?lp-intent.target)
+        (else ?for)))
+
+; (leave-line ?say-goodbye ?for ?talk) - the goodbye @self says to ?talk, chosen as he says it: an excuse naming
+; what he leaves to do (leave-purpose); else a rebuff when one in it is one he is averse to and he has
+; nothing left to say in it; else a plain goodbye.
+(define-func leave-line (?say-goodbye ?for ?talk)
+  (bind (leave-purpose ?say-goodbye ?for) ?ll-purpose)
+  (bind @nothing ?ll-business)
+  (if (substantial ?ll-purpose)
+      (then (bind (under-way ?ll-purpose) ?ll-business)))
+  (cond (case (substantial ?ll-business) (formulaic leave-taking excuse ?ll-business))
+        (case (and (averse-in ?talk) (not (agenda-for ?talk))) (formulaic rebuff-leave-taking))
+        (else (formulaic leave-taking bye))))
+
+; (left-for ?talk) - the purpose @self took his leave of ?talk for, by a goodbye naming it, while it
+; still runs, else @nothing: he is held to it, and nothing takes him back into that talk until it is
+; done or has failed.
+(define-func left-for (?talk)
+  (bind @nothing ?lf-pending)
+  (for-each ?say-goodbye (every {@self say-goodbye ?talk ? /succ /ever})
+    (bind (leave-purpose ?say-goodbye ?say-goodbye.auxiliary) ?lf-purpose)
+    (if (and (substantial ?lf-purpose) (business-runs ?lf-purpose ?say-goodbye))
+        (then (bind ?lf-purpose ?lf-pending) (break))))
+  ?lf-pending)
+
 ; (busy-reason ?msg) - what the line ?msg gives as its speaker's business: the act a refusal, an
 ; offer refused or an excuse names, or busy, or in_talk, for a refusal naming none; @nothing for any other
 ; line - weary of company, a bye, a question refused, money he will not take.
@@ -478,20 +523,46 @@
   (bind (busy-reason ?msg) ?business)
   (flip (is-clause ?business) ?business @nothing))
 
-; (business-runs ?business) - the business of @self's own that the act clause ?business names is not done:
-; the very act it names runs - of its label and parties, begun when it says - or, named before it began,
-; one of its label and parties runs or is still to do; a hail he named runs on as the talk it opened,
-; while he talks with the man he hailed.
-(define-func business-runs (?business)
+; (business-runs ?business ?named-by) - the business of @self's own that the act clause ?business, named
+; by his line ?named-by, names is not done: the very act it names runs - of its label and parties, begun
+; when it says - or, named before it began, none of its label and parties has concluded since he named it
+; and one runs or is proposed (an act waiting on its preparation is proposed); a hail or a line he named
+; runs on as the talk it opened, while he talks with the man he went to. Once he has done what he named, the
+; same act wanted again is new business ("I must go home" is done when he is home). An intent is a goal,
+; never business: only an act runs.
+(define-func business-runs (?business ?named-by)
   (bind ?business.label ?label)
-  (bind ?business.target ?target)
+  (bind (act-field ?business.target) ?target)
+  (bind (act-field ?business.auxiliary) ?aux)
   (bind (substantial (start-time ?business)) ?begun)
   (or (and (eq ?label hail) (in-same-talk @self ?target))
-      (not (empty (every {@self ?label ? ? /pres}
-                         (where (and (same-party @o.target ?target)
-                                     (same-party @o.auxiliary ?business.auxiliary)
-                                     (or (not ?begun) (eq (start-time @o) (start-time ?business))))))))
-      (and (not ?begun) (proposed {@self ?label ?target ?}))))
+      (and (eq ?label SAY) (is-object ?aux) (in-same-talk @self ?aux))
+      (and ?begun
+           (not (empty (every {@self ?label ? ? /pres}
+                              (where (and (act-alike @o ?target ?aux)
+                                          (eq (start-time @o) (start-time ?business))))))))
+      (and (not ?begun)
+           (empty (every {@self ?label ? ? /past}
+                         (where (and (act-alike @o ?target ?aux) (not (interrupted @o))
+                                     (happened-since @o ?named-by)))
+                         [/limit 1]))
+           (or (not (empty (every {@self ?label ? ? /pres} (where (act-alike @o ?target ?aux)) [/limit 1])))
+               (proposed {@self ?label ?target ?})))))
+
+; (act-alike ?act ?target ?aux) - the act ?act is done to ?target with ?aux, each filled alike (same-party).
+(define-func act-alike (?act ?target ?aux)
+  (and (same-party (act-field ?act.target) ?target) (same-party (act-field ?act.auxiliary) ?aux)))
+
+; (same-object ?a ?b) - ?a and ?b are one object, or neither is an object.
+(define-func same-object (?a ?b)
+  (if (and (is-object ?a) (is-object ?b))
+      (then (eq ?a ?b))
+      (else (eq (is-object ?a) (is-object ?b)))))
+
+; (act-field ?field) - what fills a field of an act: ?field, or @nothing for one the act leaves empty
+; ({@self go-drink} has no target).
+(define-func act-field (?field)
+  (flip (substantial ?field) ?field @nothing))
 
 ; (same-party ?a ?b) - ?a and ?b fill an act's place alike: one object, or one kind or none, never an
 ; object and a kind.
@@ -503,7 +574,7 @@
 ; (owed-for-what-runs ?owed) - the hail @self owes by ?owed answers a busy line whose business still runs.
 (define-func owed-for-what-runs (?owed)
   (bind (caused-by ?owed {@self SAY ? ? /ever}) ?line)
-  (and (is-belief ?line) (business-runs (named-business ?line.target))))
+  (and (is-belief ?line) (business-runs (named-business ?line.target) ?line)))
 
 ; (holds-busy ?man) - @self holds ?man busy ({?man busy ?line}) and does not see him free (seen-free).
 ; Seeing the act ?man named come to an end frees nobody: he may be on to the next.
@@ -534,10 +605,21 @@
   (bind (flip (is-a ?audience [k talk]) (talk-participants ?audience) [?audience]) ?owed)
   (for-each ?man ?owed
     (if (and (neq ?man @self) (not (averse-to ?man)) (left-owed ?audience ?man)
-             (not (errand-told ?SAY ?man)) (not (returns-call ?SAY ?man)))
+             (not (errand-told ?SAY ?man)) (not (returns-call ?SAY ?man))
+             (not (business-with ?SAY ?man)))
         (then
           (end-belief {@self obligation {@self hail ?man} ?man})
           (begin-belief {@self obligation {@self hail ?man} ?man /caused_by ?SAY})))))
+
+; (business-with ?SAY ?man) - the business the busy line ?SAY names is done to ?man.
+(define-func business-with (?SAY ?man)
+  (bind (named-business ?SAY.target) ?bw-business)
+  (bind @false ?bw-with)
+  (if (is-clause ?bw-business)
+      (then (bind (or (same-object (act-field ?bw-business.target) ?man)
+                      (same-object (act-field ?bw-business.auxiliary) ?man))
+                  ?bw-with)))
+  ?bw-with)
 
 ; (left-owed ?audience ?man) - ?man, told by @self's busy line to ?audience that he is busy, is owed a
 ; hail back: ?audience is ?man himself, or a talk @self leaves him alone in while he has more to say in
@@ -1675,6 +1757,12 @@
 (define-const k-hail-answers-to-value 800.0)
 
 (define-const k-hail-authority-value 900.0)
+
+; The utility of taking up the hail of a man he means to speak to himself, in the need band: as keen as
+; a question he has for him; and of one whose terms he means to honour, in the obligation band.
+(define-const k-hail-means-value 500.0)
+
+(define-const k-hail-terms-value 500.0)
 
 ; What a partner's claims on him and a parting just past cost seeking him out in talk are fractions
 ; of (pursuit-cost): the want band's default.

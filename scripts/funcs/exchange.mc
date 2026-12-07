@@ -140,6 +140,20 @@
   (and (is-belief ?line) (matches ?line.target (formulaic opening-phrase give ?..))))
 
 ; (hail-offers-owed ?speaker) - ?speaker's hail of @self opened with a give of what @self holds he owes him.
+; (gift-unanswered-in ?talk) - a line in ?talk's log opened to @self with a give - the hail that brought
+; its speaker into the talk, or a line said in it - and @self has neither taken the gift nor turned it
+; down since: he hears him out before he takes his leave. The hail is answered before the exchange it
+; states is made, so the give is read off the line.
+(define-func gift-unanswered-in (?talk)
+  (bind @false ?unanswered)
+  (for-each ?line (bb-public-read-keys ?talk bbk-line)
+    (if (and (not ?unanswered) (eq ?line.auxiliary @self) (gives-opening ?line))
+        (then
+          (bind (empty (every {@self receive|turn-down ?line.subject /ever}
+                              (where (happened-since @o ?line)) [/limit 1]))
+                ?unanswered))))
+  ?unanswered)
+
 (define-func hail-offers-owed (?speaker)
   (and (gives-opening (hail-line ?speaker @self)) (owed-by ?speaker)))
 
@@ -147,6 +161,11 @@
 ; took up, which stated it, or he holds ?giver owes him.
 (define-func takes-by-reason (?giver)
   (or (gives-opening (offer-line ?giver @self)) (owed-by ?giver)))
+
+; (receive-reason-utility ?giver) - what taking ?giver's offer is worth to @self by his reason to: money
+; owed him, in the obligation band; an offer the hail he took up stated, in the need band.
+(define-func receive-reason-utility (?giver)
+  (flip (owed-by ?giver) (utility obligation k-hail-terms-value) (utility need k-hail-means-value)))
 
 ; (hush-offer ?giver) - ?giver's offer to @self was made with a line buying his silence.
 (define-func hush-offer (?giver)
