@@ -6,7 +6,8 @@
 ; @self follows. What takes him out of the talk waits while he is in it, his goodbye to it its
 ; preparation (tasks/say-goodbye-task.mc). Presented, within the room he
 ; stands between k-talk-spot-near-m and k-talk-spot-far-m of that man (talk-place-off), on a seat when
-; one has a spot free, and on it he sits (SIT); he faces him (LOOK-AT). It never holds his part: he is
+; one has a spot free, and on it he sits (SIT); he looks at him (LOOK-AT) and, there, turns his body to
+; him (TURN-TO). It never holds his part: he is
 ; in the talk while he sees the others (thinks/talk-over-think.mc).
 ; ----------------------------------------------------------------------------
 
@@ -24,6 +25,12 @@
       (bind (what-focus ?talk) ?focus)
       (when (substantial ?focus))
       (effects (maintain-proposal {@self LOOK-AT ?focus})))
+    (try
+      (lod presented)
+      (lint-waive cacheable-read-in-when)
+      (bind (what-focus ?talk) ?focus)
+      (when (and (substantial ?focus) (not (is-spot (talk-place-off ?talk))) (not (is-facing ?focus))))
+      (effects (maintain-proposal {@self TURN-TO ?focus})))
     (try
       (lod presented)
       (lint-waive cacheable-read-in-when)

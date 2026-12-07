@@ -1594,6 +1594,15 @@
        (< (distance (spatial @self bounds /env) (spatial ?thing bounds /env)) k-hail-reach)
        (or (hailed-by ?thing) (sync-takeable hail @self ?thing))))
 
+; (hail-refusal ?thing) - why (can-hail ?thing) refuses a man within k-hail-reach: the first of its other
+; tests to fail; "" when he can be hailed or is out of reach. For the host's aim indicator and log.
+(define-func hail-refusal (?thing)
+  (cond (case (not (is-a ?thing [k human])) "not a man")
+        (case (eq (attr ?thing condition) [k dead]) "dead")
+        (case (not (< (distance (spatial @self bounds /env) (spatial ?thing bounds /env)) k-hail-reach)) "")
+        (case (not (or (hailed-by ?thing) (sync-takeable hail @self ?thing))) "his hail sync is not takeable")
+        (else "")))
+
 ; (engaged-here ?npc) - the player and ?npc talk together (in-same-talk) and the player is still
 ; within earshot of his speech: the host opens the dialogue on it.
 (define-func engaged-here (?npc)
