@@ -264,6 +264,8 @@
       ; (the brass-base variety); an oil-lamp carries fuel as well as
       ; being an ignition source.
       (lighting
+        (.decorations (.attrs light-status))
+        (.population (.cap 512))
         (candle (.flags totable) (.flags ignite))
         (candlestick (.flags totable) (.flags bludgeon ignite) (.price 12))
         (oil-lamp (.flags totable) (.flags ignite burn-fuel) (.price 4))

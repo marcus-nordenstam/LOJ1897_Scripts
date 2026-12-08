@@ -314,6 +314,8 @@
 ; attr whose nav-locked value keeps a shut barrier shut.
 (.attr opening-status (.default shut) (.per obs) (.flags auto-percept nav-gate))
 (.attr lock-status (.default unlocked) (.per obs) (.flags auto-percept nav-lock))
+; A lamp's flame, alight or extinguished: what LIGHT changes, seen by anyone who looks.
+(.attr light-status (.default extinguished) (.per obs) (.flags auto-percept))
 ; How far open, 0 shut .. 1 fully open: the pose (articulate ..) swings or slides a part to.
 (.attr open-amount (.type float) (.range 0 1) (.default 0) (.per obs) (.flags auto-percept continuous))
 ; A door's hinge: the side of its own box it swings about, and the signed degrees of a

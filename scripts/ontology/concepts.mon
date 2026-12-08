@@ -82,6 +82,10 @@
     (locked (.flags nav-locked))
     (.. unlocked))
 
+  ; A lamp's flame (@excl): alight or extinguished. The light-status attr on lighting, perceived on sight.
+  (light-status
+    (.. alight extinguished))
+
   ; Structural integrity of a barrier (@excl - distinct from the life-state
   ; `condition`). The integrity attr on a door / window: intact until forced
   ; or smashed, then broken - a permanent passable gap however the leaf stands. Perceived.

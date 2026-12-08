@@ -449,6 +449,14 @@ $person(Q_NP)
 [address place-name _ number $number(NUM) street $street(PNAME) apartment _ floor _ room _]
 .
 
+; The way a walk is along: a path or a road by its name, "Bond Street".
+:ROUTE
+
+"$where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
+:: realize-only
+.
+
 ; Where an act was, said after it: the space by its address, "in" a room and "at" a building.
 :AT_PLACE
 

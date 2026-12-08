@@ -8,7 +8,9 @@
 
 (define-const k-lamplighter-walk-began-min 15)
 
-(define-const k-lamplighter-walk-ended-min 9)
+(define-const k-lamplighter-walk-ended-min 10)
+
+(define-const k-lamplighter-lit-min 9)
 
 (define-const k-lamplighter-sighting-min 13)
 
@@ -30,17 +32,18 @@
   (set-attr (cast lamplighter) machiavellianism 0.2)
   (set-attr (cast lamplighter) volatility 0.5))
 
-; (lamplighter-places) - the streets and the landmark as Elias holds them: [Bond Street, Cooper's
-; Passage, Tanner's Row, the old warehouse].
+; (lamplighter-places) - the streets, the landmark and the passage's lamp as Elias holds them: [Bond
+; Street, Cooper's Passage, Tanner's Row, the old warehouse, the lamp].
 (define-func lamplighter-places ()
   [(o /invent [k road] [a _ _ _ _ road _ _ _ Bond Street])
    (o /invent [k passage-road] [a _ _ _ _ passage-road _ _ _ Cooper's Passage])
    (o /invent [k row-road] [a _ _ _ _ row-road _ _ _ Tanner's Row])
-   (o /invent [k warehouse] [a _ _ _ _ warehouse _ _ _ the old warehouse])])
+   (o /invent [k warehouse] [a _ _ _ _ warehouse _ _ _ the old warehouse])
+   (o /invent [k gas-lamp])])
 
 ; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to
 ; the passage, the man he saw come out of it walking off toward Tanner's Row until he lost sight of
-; him, and the dead man he came on in it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
+; him, the passage's lamp he lit, and the dead man he came on in it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
 ; does not know.
 (define-func lamplighter-night (?named)
   (enter-mind (cast lamplighter))
@@ -50,12 +53,14 @@
   (nth 1 ?ln-places): ?ln-passage
   (nth 2 ?ln-places): ?ln-row
   (nth 3 ?ln-places): ?ln-warehouse
+  (nth 4 ?ln-places): ?ln-lamp
   (if ?named
       (then (bind (o /invent [k human] [n Walter Pike]) ?ln-dead)
             (begin-belief {@self acquaintance ?ln-dead})
             (seed-stance ?ln-dead like))
       (else (bind (o /invent [k human]) ?ln-dead)))
   (bind (o /invent [k human]) ?ln-man)
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min) (debug-seen {?ln-man gender [k male]}))
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
     (debug-implant-act {@self go-to ?ln-passage @nothing /at ?ln-bond}
                        (lamplighter-minutes-ago k-lamplighter-walk-began-min) /succ))
@@ -63,6 +68,9 @@
     (debug-seen {?ln-man go-to ?ln-row @nothing /at ?ln-passage})): ?ln-walk
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-man-gone-min)
     (end-belief ?ln-walk))
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-lit-min)
+    (debug-implant-act {@self LIGHT ?ln-lamp /at ?ln-passage}
+                       (lamplighter-minutes-ago k-lamplighter-lit-min) /succ))
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-found-min)
     (debug-seen {?ln-dead condition [k dead]})
     (debug-seen {?ln-dead near ?ln-warehouse})

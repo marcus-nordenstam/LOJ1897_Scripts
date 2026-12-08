@@ -66,14 +66,25 @@
           (bind ?was-named.target ?past)
           (quote (o [k human] {@o /past name ?past})))
         (case (substantial ?held) (relation-description ?held))
+        (else (nameless-description ?man))))
+
+; (nameless-description ?man) - a man @self holds no name or relation of, by what a look takes in of him:
+; his sex, "a man", "a woman"; else his kind, "someone".
+(define-func nameless-description (?man)
+  (bind (any {?man gender ?}) ?sexed)
+  (cond (case (is-belief ?sexed)
+          (bind ?sexed.target ?sex)
+          (quote (o [k human] {@o /pres gender ?sex})))
         (else (kind ?man))))
 
-; (tells-death ?line ?man) - the line ?line tells that ?man is dead: he is said by the name he had, never
-; as "the late" in the very line that tells it - a man is never described by the fact the line tells.
+; (tells-death ?line ?man) - the line ?line tells that ?man is dead, or tells of coming upon him dead (a
+; DISCOVER of him): he is said by the name he had, never as "the late" in the very line that tells it -
+; a man is never described by the fact the line tells.
 (define-func tells-death (?line ?man)
   (bind @false ?tells)
   (for-each ?fact (said-clauses ?line)
-    (if (and (eq ?fact.subject ?man) (eq ?fact.label condition) (eq ?fact.target [k dead]))
+    (if (or (and (eq ?fact.subject ?man) (eq ?fact.label condition) (eq ?fact.target [k dead]))
+            (and (eq ?fact.target ?man) (eq ?fact.label DISCOVER)))
         (then (bind @true ?tells) (break))))
   ?tells)
 

@@ -204,10 +204,21 @@
 (define-func acts-teller (?acts ?riders ?asker)
   (acts-teller-up-to ?acts ?riders ?asker k-told-beats))
 
+; (going-on-through ?act ?acts) - another of ?acts began while ?act was going on: in an account it is
+; the setting the later beat befell in, said as what was going on ("I was coming up Bond Street").
+(define-func going-on-through (?act ?acts)
+  (bind @false ?got)
+  (for-each ?other ?acts
+    (if (and (neq ?other ?act) (> (start-time ?other) (start-time ?act))
+             (< (start-time ?other) (end-time ?act)))
+        (then (bind @true ?got) (break))))
+  ?got)
+
 ; (acts-teller-up-to ?acts ?riders ?asker ?most) - acts-teller telling at most ?most beats.
 (define-func acts-teller-up-to (?acts ?riders ?asker ?most)
   (bind (msg /utterable /reply ?riders) ?told)
   (bind (eq (msg-rider ?told aspect) progressive) ?progressive)
+  (bind (eq (msg-rider ?told aspect) narrative) ?narrative)
   (bind (formulaic /reply response only-told) ?only)
   (bind @nothing ?after)
   (bind 0 ?ties)
@@ -224,8 +235,10 @@
     (if (unsubstantial ?next) (then (break)))
     (bind (recalled-when /start ?next) ?when)
     (bind (recalled-when /start /told ?next) ?told-when)
-    (bind (and (not ?progressive) (not (unknown ?when)) (neq ?told-when ?last-when)) ?timed)
+    (bind (and (not ?progressive) (not ?narrative) (not (unknown ?when)) (neq ?told-when ?last-when)) ?timed)
     (bind (flip ?timed (msg ?when ?next) (msg ?next)) ?said)
+    (if (and ?narrative (going-on-through ?next ?acts))
+        (then (bind (set-msg-rider ?said aspect progressive) ?said)))
     (bind ?told-when ?last-when)
     (bind (add-func-arg ?told (counted (hedged ?said ?next ?asker) ?next ?acts ?progressive)) ?told)
     (bind (add-func-arg ?only ?next) ?only)
@@ -237,6 +250,7 @@
   (bind (flip (= ?theirs ?beats) ?only ?told) ?said)
   (cond (case (= ?beats 0) @nothing)
         (case ?progressive (set-msg-rider ?said aspect progressive))
+        (case ?narrative (set-msg-rider ?said aspect narrative))
         (else ?said)))
 
 ; What he saw done at ?where during ?when by anyone but himself, the acts ?seen describes, told to ?asker
@@ -398,7 +412,29 @@
         (else ?when)))
 
 ; (happened-teller ?asker ?happenings) - the happenings ?happenings describes, each the top of its
-; chain, told to ?asker in the order they began.
+; chain, told to ?asker in the order they began, as his account ([/aspect narrative]): ordered by its
+; beats, no clock said.
 (define-func happened-teller (?asker ?happenings)
   (bind (top-acts ?happenings) ?acts)
-  (acts-teller-up-to ?acts [] ?asker (count ?acts)))
+  (acts-teller-up-to ?acts [/aspect narrative] ?asker (count ?acts)))
+
+; (who-was-around ?asker ?where ?when) - "who was there?" of the matter at hand: every man he holds at
+; ?where from k-what-happened-margin-minutes before ?when to as long after, besides ?asker - never
+; himself, never a man he held dead then (a body is found, it is no one who was there) - told by what
+; he holds each doing there, in the order it began: a man he knows only by sight is told by what he saw
+; him do. Men he holds no act of are named.
+(define-func who-was-around (?asker ?where ?when)
+  (around-teller ?asker <who-there ?where (around ?when k-what-happened-margin-minutes) ?asker>
+                 (around ?when k-what-happened-margin-minutes)))
+
+; (around-teller ?asker ?men ?window) - who-was-around's telling.
+(define-func around-teller (?asker ?men ?window)
+  (bind [] ?at-men)
+  (bind [] ?at-acts)
+  (for-each ?man (every ?men)
+    (if (and (neq ?man @self) (unsubstantial (any {?man condition [k dead] /during ?window})))
+        (then (bind (concat ?at-men [?man]) ?at-men)
+              (bind (concat ?at-acts (top-acts <doing ?man ?window>)) ?at-acts))))
+  (cond (case (not (empty ?at-acts)) (acts-teller-up-to ?at-acts [] ?asker (count ?at-acts)))
+        (case (not (empty ?at-men)) ?at-men)
+        (else @nothing)))

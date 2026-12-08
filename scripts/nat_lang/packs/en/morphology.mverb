@@ -60,6 +60,8 @@ verb wish     /past = wished
 
 verb find  /pres = finds
 verb find  /past = found
+verb light /pres = lights
+verb light /past = lit
 
 verb own   /pres = owns
 verb own   /past = owned
