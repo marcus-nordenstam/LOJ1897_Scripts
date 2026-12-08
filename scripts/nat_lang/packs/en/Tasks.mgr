@@ -357,6 +357,10 @@
 ; What an act was done for, said after "to": "to light Cooper's Passage". Lighting the lamp of a way is
 ; lighting the way.
 :PURPOSE
+"report the crime"
+{$who(NP) report-crime $focus(NP)}
+:: realize-only
+.
 "light $where(OUT_OF)"
 {$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
 :: realize-only

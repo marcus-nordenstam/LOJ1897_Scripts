@@ -263,7 +263,7 @@
 (define-func account-beat (?act ?said)
   (bind (and (neq ?act.subject @self) (saw-it ?act)) ?seen)
   (bind (and (eq ?act.subject @self) (eq ?act.label go-to)) ?own-walk)
-  (bind (cond (case ?own-walk (caused-by ?act {@self ? ? /ever})) (else @fail)) ?purpose)
+  (bind (cond (case ?own-walk (walk-purpose ?act)) (else @fail)) ?purpose)
   (bind (cond (case (and (eq ?act.subject @self) (eq ?act.label DISCOVER)) (scene-of ?act.target))
               (else []))
         ?scene)
@@ -289,6 +289,14 @@
   (for-each ?state ?scene
     (bind (add-func-arg ?with (clausify ?state)) ?with))
   (msg ?with))
+
+; (walk-purpose ?walk) - the act @self's walk ?walk was made for: the act among its causes, else the
+; nearest task up them, past the intents and duties between - his walk up to a man to tell him a crime
+; was made to report it. @fail for none.
+(define-func walk-purpose (?walk)
+  (bind (caused-by ?walk {@self ? ? /ever}) ?wp-cause)
+  (cond (case (and (is-belief ?wp-cause) (is-act ?wp-cause)) ?wp-cause)
+        (else (caused-by ?walk {@self ? ? /task /ever} /recurse))))
 
 ; The beat ?said of @self's walk ?act told with the act ?purpose it was made for: "I was coming up Bond
 ; Street to light Cooper's Passage" - a man going somewhere in order to do something says so.
@@ -484,19 +492,46 @@
 ; (happened-teller ?asker ?happenings) - the happenings ?happenings describes, told to ?asker in the
 ; order they began, as his account ([/aspect narrative]): ordered by its beats, no clock said. A
 ; happening done for another is told too, with what it was for (account-beat): a walk with its purpose,
-; the step that ended it as where he came to. What he did to talk with ?asker is the telling, not the
-; account.
+; the step that ended it as where he came to. What he did to talk with ?asker, or to come and tell him,
+; is the telling, not the account: his walk up to ?asker is told last, as one beat with what it was for
+; - "Then I came to see you, to report the crime" - and nothing he did once he set out on it is.
 (define-func happened-teller (?asker ?happenings)
   (bind (shared-talk ?asker) ?ht-talk)
+  (bind (walk-up ?asker ?happenings) ?ht-walk)
   (bind (every ?happenings
                (where (and (is-act @o) (not (has-flag @o expressive))
-                           (unsubstantial (caused-by @o {@self attend-talk ?ht-talk /ever} /recurse)))))
+                           (unsubstantial (caused-by @o {@self attend-talk ?ht-talk /ever} /recurse))
+                           (unsubstantial (caused-by @o {@self intent {@self SAY ? ?asker} /ever} /recurse))
+                           (or (unsubstantial ?ht-walk) (began-before @o ?ht-walk)))))
         ?acts)
   (bind (acts-teller-up-to ?acts [/aspect narrative] ?asker (count ?acts)) ?told)
   (bind (mourned ?acts) ?ht-dead)
-  (bind (formulaic god-rest ?ht-dead) ?blessing)
-  (cond (case (or (unsubstantial ?told) (unsubstantial ?ht-dead)) ?told)
-        (else (set-msg-rider (add-func-arg ?told (msg ?blessing)) aspect narrative))))
+  (bind (cond (case (unsubstantial ?ht-dead) ?told)
+              (else (add-func-arg ?told (msg (formulaic god-rest ?ht-dead)))))
+        ?ht-told)
+  (bind (came-to-tell ?ht-walk) ?ht-came)
+  (bind (cond (case (or (unsubstantial ?ht-told) (unsubstantial ?ht-came)) ?ht-told)
+              (else (add-func-arg ?ht-told ?ht-came)))
+        ?ht-told)
+  (cond (case (or (unsubstantial ?told) (eq ?ht-told ?told)) ?told)
+        (else (set-msg-rider ?ht-told aspect narrative))))
+
+; (walk-up ?asker ?happenings) - @self's walk up to ?asker among ?happenings, made for an act of his - to
+; tell him something; @nothing when he made none.
+(define-func walk-up (?asker ?happenings)
+  (bind @nothing ?wu-walk)
+  (for-each ?walk (every ?happenings (where (and (eq @o.subject @self) (eq @o.label go-to) (is-object @o.target) (eq @o.target ?asker))))
+    (if (is-belief (walk-purpose ?walk)) (then (bind ?walk ?wu-walk) (break))))
+  ?wu-walk)
+
+; (came-to-tell ?walk) - the beat that tells @self's walk ?walk up to a man, with the act it was for: "Then I
+; came to see you, to report the crime"; @nothing for no walk.
+(define-func came-to-tell (?walk)
+  (cond (case (unsubstantial ?walk) @nothing)
+        (else (bind (clausify ?walk) ?ctt-went)
+              (bind (clausify (walk-purpose ?walk)) ?ctt-done)
+              (bind (formulaic in-order-to ?ctt-went ?ctt-done) ?ctt-came)
+              (msg (formulaic then ?ctt-came)))))
 
 ; The man @self tells of finding dead among ?acts whom he held dear, his death said with a blessing; @nothing
 ; when he found none.

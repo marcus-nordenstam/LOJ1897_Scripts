@@ -885,6 +885,8 @@
     (with-scene)
     ; A blessing on the dead the speaker held dear, said after telling of his death: "God rest him".
     (god-rest)
+    ; What came after what a telling told before it: "Then I came to see you" - (formulaic then <act>).
+    (then)
     ; Who a man the line introduced is, his name and who he is to the speaker: "It's a fellow named
     ; Walter Pike, an acquaintance" - (formulaic identify <name> <who>).
     (identify)

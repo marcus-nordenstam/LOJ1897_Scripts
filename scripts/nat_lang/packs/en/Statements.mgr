@@ -1305,6 +1305,16 @@ $form(FORM)
 (formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
+; A walk up to a man, near enough to talk, made to do something: "I came to see you, to report the crime".
+" $sub_np(NP) $verb(VERB|come) to see $dest(NP) ++, to $purpose(PURPOSE) "
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+:: realize-only
+.
+; What came after what was told before it: "Then I came to see you".
+" then $next(ST) "
+(formulaic then $next(ST))
+:: realize-only
+.
 ; A man walking out of a way he was in onto a street: "a man came out of Cooper's Passage, onto Bond
 ; Street".
 " $sub_np(NP) $verb(VERB|come) out of $from(OUT_OF) ++, onto $dest(ROUTE) "
