@@ -885,6 +885,9 @@
     (with-scene)
     ; A blessing on the dead the speaker held dear, said after telling of his death: "God rest him".
     (god-rest)
+    ; A line said to a man by the title of an office the speaker holds him in, first: "Inspector, I have
+    ; found a body" - (formulaic addressed <title> <line>).
+    (addressed)
     ; What came after what a telling told before it: "Then I came to see you" - (formulaic then <act>).
     (then)
     ; Who a man the line introduced is, his name and who he is to the speaker: "It's a fellow named

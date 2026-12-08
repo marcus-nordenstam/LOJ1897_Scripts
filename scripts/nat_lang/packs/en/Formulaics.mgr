@@ -20,25 +20,35 @@
 "How do you do, $name(PNAME)"       (formulaic opening-phrase how_do $name(PNAME))    .
 "How do you do, $name(PNAME) <r>"   (formulaic response how_do $name(PNAME))  .
 
-; Urgent news said as the opening of a hail: the hailed man hears it before he answers the hail, after
-; the title of an office the speaker holds him in - "Inspector, I have found a body in Cooper's Passage".
+; A hail that calls out, for news that will not wait: "Inspector!", "Sir!" - answered "What is it?".
+"$title(KIND) ++!"
+(formulaic opening-phrase urgent $title(KIND))
+:: realize-only
+.
+"Sir ++!"
+(formulaic opening-phrase urgent sir)
+:: realize-only
+.
+"Madam ++!"
+(formulaic opening-phrase urgent madam)
+:: realize-only
+.
+"Excuse me ++!"
+(formulaic opening-phrase urgent)
+:: realize-only
+.
+"What is it?"                       (formulaic response urgent) .
+
+; A line said to a man by the title of an office the speaker holds him in, first - "Inspector, I have
+; found a body in Cooper's Passage".
 "$title(KIND) ++, $news(ST)"
-(formulaic opening-phrase urgent_news $title(KIND) (msg $news(ST)))
+(formulaic addressed $title(KIND) (msg $news(ST)))
 :: realize-only
 .
 "$title(KIND) ++, $news(ST) ++. $more(ST)"
-(formulaic opening-phrase urgent_news $title(KIND) (msg $news(ST) $more(ST)))
+(formulaic addressed $title(KIND) (msg $news(ST) $more(ST)))
 :: realize-only
 .
-"I must tell you ++: $news(ST)"
-(formulaic opening-phrase urgent_news @nothing (msg $news(ST)))
-:: realize-only
-.
-"I must tell you ++: $news(ST) ++. $more(ST)"
-(formulaic opening-phrase urgent_news @nothing (msg $news(ST) $more(ST)))
-:: realize-only
-.
-"Dear God"                          (formulaic response urgent_news) .
 
 ;"A moment, if you please; I am engaged in conversation"                        ( formulaic refusal conv busy ) .
 "I can't talk right now because $st(ST)"                                        (formulaic refusal $st(ST)) .
@@ -213,11 +223,11 @@
 :: realize-only colloquial
 .
 "it's a man named $name(PNAME)"
-(formulaic identify $name(PNAME) @nothing)
+(formulaic identify $name(PNAME))
 :: realize-only
 .
 "it's a fellow named $name(PNAME)"
-(formulaic identify $name(PNAME) @nothing)
+(formulaic identify $name(PNAME))
 :: realize-only colloquial
 .
 

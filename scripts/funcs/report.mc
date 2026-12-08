@@ -5,13 +5,20 @@
 ; ----------------------------------------------------------------------------
 
 ; (report-of ?focus ?listener) - the report @self makes to ?listener of ?focus: his find of ?focus
-; (find-report), else the crime ?focus did to him. @nothing when he holds neither.
+; (find-report), else the crime ?focus did to him, told as news of what has just been done, said to
+; ?listener by the title of an office @self holds him in, first - "Inspector, I have found a body". @nothing
+; when he holds neither.
 (define-func report-of (?focus ?listener)
   (bind (any {@self DISCOVER ?focus /ever}) ?find)
   (bind (any {?focus (flag-labels reportable-crime) @self /ever}) ?crime)
-  (cond (case (substantial ?find) (find-report ?find ?listener))
-        (case (substantial ?crime) (msg /utterable (clausify ?crime)))
-        (else @nothing)))
+  (bind (cond (case (substantial ?find) (find-report ?find ?listener))
+              (case (substantial ?crime) (msg /utterable (clausify ?crime)))
+              (else @nothing))
+        ?ro-told)
+  (bind (office-title ?listener) ?ro-title)
+  (cond (case (unsubstantial ?ro-told) @nothing)
+        (case (unsubstantial ?ro-title) (set-msg-rider ?ro-told aspect perfect))
+        (else (set-msg-rider (formulaic addressed ?ro-title ?ro-told) aspect perfect))))
 
 ; (find-report ?find ?listener) - what @self tells ?listener of his find ?find of a dead man, by what he
 ; takes ?listener to know (crime_report_plan.md 3.2): a man ?listener knows is named, with the state he
@@ -83,13 +90,11 @@
         (else (any {?focus (flag-labels reportable-crime) @self /ever}))))
 
 ; (report-matter ?talk) - ?talk, a talk @self joins (add-participant, funcs/talk.mc) while he owes the
-; report of a crime, is about what he owes it of: its then and there are when and where
-; that befell him, as a line naming them would make them, unless a line of the talk has named its own.
+; report of a crime, is about when that befell him, as a line naming it would make it, unless a line of
+; the talk has named its own. Where it befell his report names when he tells it, and that makes it the
+; talk's there.
 (define-func report-matter (?talk)
   (bind (any {@self obligation {@self report-crime ?} ?}) ?rm-owed)
   (bind (flip (is-belief ?rm-owed) (report-befell ?rm-owed.auxiliary) @nothing) ?rm-befell)
   (if (and (substantial ?rm-befell) (not (bb-any ?talk bbk-when)))
-      (then (bind (interval (start-time ?rm-befell) (end-time ?rm-befell)) ?rm-when)
-            (bind (place-of ?rm-befell) ?rm-where)
-            (bb-write ?talk bbk-when ?rm-when)
-            (if (substantial ?rm-where) (then (bb-write ?talk bbk-where ?rm-where))))))
+      (then (bb-write ?talk bbk-when (interval (start-time ?rm-befell) (end-time ?rm-befell))))))
