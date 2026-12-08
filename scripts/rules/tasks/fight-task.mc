@@ -14,6 +14,7 @@
 
 
 (task {@self fight ?foe}:?fight
+  (flags happening)
   (belief-timeout 15 min)
   (obs)
   (track-skill-level [k martial])

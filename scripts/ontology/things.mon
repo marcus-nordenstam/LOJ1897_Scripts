@@ -588,6 +588,13 @@
             (.attrs -birth-date -era-min -blocks-nav-terrain address-even-side address-start address-step
                    address-ascends-forward))
           (.population (.cap 128) (.flags -children-block-spots non-occluder)))
+        ; A narrow way between buildings, said "in" where a road is "on": Cooper's Passage.
+        (alley
+          (.decorations
+            (.spatials -bounds spline)
+            (.attrs -birth-date -era-min -blocks-nav-terrain address-even-side address-start address-step
+                   address-ascends-forward))
+          (.population (.cap 128) (.flags -children-block-spots non-occluder)))
         (.. trail))
       (sporting-grounds
         (.. racing-grounds cricket-grounds))

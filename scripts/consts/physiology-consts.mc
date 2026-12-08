@@ -15,7 +15,7 @@
 ; PAIN: a blow's sting fades toward the ache of his unhealed wounds with this half-life, and within
 ; the margin of the ache it is the ache.
 (define-const k-pain-sting-half-life-min 30.0)
-; The least pain that wakes a sleeper (rouse.mc): every wound's ache stays under it (wounds.mc).
+; The least pain that wakes a sleeper (rouse-reflex.mc): every wound's ache stays under it (wounds.mc).
 (define-const k-rousing-pain 0.1)
 
 ; THE BODY CLOCK: a pressure toward sleep in fatigue units, read on the PERSONAL clock (the

@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; break-off ?lover - end an affair: tell the lover it is over, a jilt-class line the jilted
-; construes as abandonment and a wrong (reflexes/construe-speech.mc), then end one's own lover
+; construes as abandonment and a wrong (reflexes/construe-speech-reflex.mc), then end one's own lover
 ; bond. Proposed by jilt and jilt-for-station (drivers/jilt-driver.mc).
 ; ----------------------------------------------------------------------------
 

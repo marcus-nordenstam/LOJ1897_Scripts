@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; standing - how @self comes to regard a man he knows by who he IS, felt when he meets him and
-; whenever what he knows of him changes (rules/reflexes/standing.mc).
+; whenever what he knows of him changes (rules/reflexes/standing-reflex.mc).
 ;
 ; His conduct against @self's own standard, his class against @self's, a fortune above @self's
 ; own (envy), and the company he keeps (the friends of those @self dislikes). Between adults

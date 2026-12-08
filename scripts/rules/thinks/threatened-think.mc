@@ -3,7 +3,7 @@
 ; ({?maker terms @self (consequence <condition> <outcome> <deadline>)}) whose outcome is a loss to
 ; him (terms-loss, funcs/terms.mc). He fears the maker as heavily as he reckons the loss, and is angry
 ; at him for the freedom taken; both are held, caused by the threat, while it stands, and close when
-; it ends (reflexes/threat-ended.mc).
+; it ends (reflexes/threat-ended-reflex.mc).
 ; ----------------------------------------------------------------------------
 
 ; The loss, in utility, a threat must weigh for its fear to be felt at full.

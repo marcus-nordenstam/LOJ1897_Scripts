@@ -671,11 +671,11 @@
 (.state means (.tar ?) (.aux ?) (.flags talkable))
 ; withhold <fact> <asker> - the subject will not tell <asker> the fact clause <fact>: he answered
 ; <asker>'s question about it "none of your business" (funcs/speech.mc), and <asker> does not ask him
-; it again until they are closer (reflexes/withhold-lifts.mc).
+; it again until they are closer (reflexes/withhold-lifts-reflex.mc).
 (.state withhold (.tar @pattern) (.aux [k human] @object))
 ; news <belief> - a belief of @self's about himself, under a (flags news-worthy) label, worth
 ; telling those who do not know it; gossip <belief> - one about a third party, under a (flags
-; gossip-worthy) label, worth passing on (reflexes/speech-value.mc). Each fades as any belief does.
+; gossip-worthy) label, worth passing on (reflexes/speech-value-reflex.mc). Each fades as any belief does.
 (.state news (.tar ?) (.flags self-known motivation))
 (.state gossip (.tar ?) (.flags self-known motivation))
 (.state workplace (.tar [k building|space] @object @excl) (.flags identifies))
@@ -717,3 +717,13 @@
 (.state sky (.tar [k sky] @excl))
 (.state snow (.tar [k strength-measurement] @excl))
 (.state wind (.tar [k strength-measurement] @excl))
+
+; Where a thing lies by a fixed thing anyone there could find, the way a place is told past its name -
+; "just by the old warehouse", "at the foot of the steps": the subject the thing, the target the
+; landmark. (flag-labels landmark) reads them all.
+(.state near (.tar [k physical-object] @object) (.flags landmark))
+(.state beside (.tar [k physical-object] @object) (.flags landmark))
+(.state behind (.tar [k physical-object] @object) (.flags landmark))
+(.state in-front-of (.tar [k physical-object] @object) (.flags landmark))
+(.state foot-of (.tar [k physical-object] @object) (.flags landmark))
+(.state against (.tar [k physical-object] @object) (.flags landmark))

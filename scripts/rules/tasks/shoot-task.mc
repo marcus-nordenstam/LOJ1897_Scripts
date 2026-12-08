@@ -11,7 +11,7 @@
   (tar [k human] @object)
   (parent-kind kill)
   (construed-act harm-act) (theme violent-to) (contradicts life)
-  (flags reportable-crime blackmailable)
+  (flags reportable-crime happening blackmailable)
   (init (check (not (empty (spatial @self hold [k firearm])))))
   (and
     ; REACH (armed only): route to the victim's known location, else their home.

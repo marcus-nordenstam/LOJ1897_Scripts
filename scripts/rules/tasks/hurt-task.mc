@@ -12,6 +12,7 @@
 (include "../../funcs/combat.mc")
 
 (task {@self hurt ?victim}:?hurt
+  (flags happening)
   (belief-timeout 10 min)
   (obs)
   (tar [k human] @object)

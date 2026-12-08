@@ -16,6 +16,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self BURY ?corpse}:?BURY
+  (flags happening)
   (construed-act toil-act)
   (motor body-motor)
   (duration (seconds 60 min))

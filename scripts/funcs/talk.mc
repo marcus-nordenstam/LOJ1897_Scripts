@@ -454,7 +454,7 @@
 ; holds the speaker BUSY ({?speaker busy ?line}, note-busy, funcs/speech.mc) until he sees him idle or
 ; dwelling away from where he said it (holds-busy), and hails him only then. The speaker, when the line
 ; named his business, OWES him a hail of his own once the act he named no longer runs (owe-hail-back,
-; reflexes/obligation-hail.mc, drivers/hail-obligation-driver.mc); the curt refusal is a rebuff and owes
+; reflexes/obligation-hail-reflex.mc, drivers/hail-obligation-driver.mc); the curt refusal is a rebuff and owes
 ; nothing. A line he says to him in a talk they share, by either
 ; man's hail, discharges what he owes, and so does his hail of him turned down: he came back, and what
 ; he owed is paid. A reply he owes is no obligation of this kind: it lives on the
@@ -1127,7 +1127,7 @@
 
 ; (line-kind ?line) - the move @self takes the heard line ?line to make, a msg-class leaf
 ; (ontology/concepts.mon): its own move (msg-class), but a reply when it is tidings of a list or a
-; line he construes (an insult): his answer to that is his reaction (reflexes/construe-speech.mc).
+; line he construes (an insult): his answer to that is his reaction (reflexes/construe-speech-reflex.mc).
 (define-func line-kind (?line)
   (bind ?line.target ?msg)
   (bind (msg-class ?msg) ?move)
@@ -1298,7 +1298,7 @@
 ; (statement-reply ?line) - what @self answers a heard statement ?line with: a courtesy, never a
 ; claim - whether he knew the fact it told before the line (already-knew) or it is news to him
 ; (did-not-know), with what it made him feel, read off the feeling it caused
-; (reflexes/reactions.mc), or, feeling nothing for a misfortune, the condolence a courteous man
+; (reflexes/reactions-reflex.mc), or, feeling nothing for a misfortune, the condolence a courteous man
 ; offers. A formulaic, so no hearer takes anything from it. @nothing when he took nothing from
 ; the line. A statement that presses him on a crime of his, or tells of him what his own memory
 ; says is false, is answered as a claim (honest-reply); one that calls a thing it points at by a kind

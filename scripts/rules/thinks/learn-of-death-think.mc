@@ -14,7 +14,7 @@
 ; membership, ...) - the ended beliefs stay as episodic /past history - EXCLUDING
 ; the standing body-state (condition dead + internment
 ; - the dead-and-unburied pair that drives the convey / bury duty chains) and what @self feels about
-; them - his emotions (grief is felt for the dead, reflexes/reactions.mc) and his affect, the stance
+; them - his emotions (grief is felt for the dead, reflexes/reactions-reflex.mc) and his affect, the stance
 ; bands (love, wish-ill, like, dread ..), facts about him rather than about the dead man's life. A
 ; STANDING INVARIANT, not fire-once: hearsay arriving years later flips within a
 ; month (the sim's native resolution). end-beliefs-about is idempotent - an

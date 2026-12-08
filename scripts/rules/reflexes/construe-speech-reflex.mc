@@ -7,7 +7,7 @@
 ; (ontology/concepts.mon) construes the SAY as that act of the speaker's against the
 ; addressee, so an insult is taken as a slight. Runs in every holder's mind, the speaker's
 ; own included; an unclassified line construes nothing of its class. A line said to @self by
-; another is a questioning-act or a telling-act of the speaker's toward him (reflexes/hearing.mc).
+; another is a questioning-act or a telling-act of the speaker's toward him (reflexes/hearing-reflex.mc).
 ; Every line he says or is said stirs what he feels about what it names (stir-line).
 ; ----------------------------------------------------------------------------
 

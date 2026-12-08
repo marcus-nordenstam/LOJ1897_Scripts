@@ -69,8 +69,9 @@
         (else @nothing)))
 
 ; The honorific said before ?person's surname: his office's - a physician's Dr, a priest's the Reverend
-; Mr, a constable's, a professor's, an officer's rank - else his sex's and, for a woman, whether she
-; is married; @nothing when @self holds neither. A surgeon is Mr, as English surgeons are.
+; Mr, a constable's, a detective's Inspector, a professor's, an officer's rank - else his sex's and, for
+; a woman, whether she is married; @nothing when @self holds neither. A surgeon is Mr, as English
+; surgeons are.
 (define-func what-honorific (?person)
   (bind (any {?person job ?}) ?held)
   (bind (flip (is-belief ?held) ?held.target @nothing) ?job)
@@ -80,6 +81,7 @@
   (cond (case (and (is-object ?job) (is-a ?job [k physician])) [k doctor-honorific])
         (case (and (is-object ?job) (is-a ?job [k priest])) [k reverend-honorific])
         (case (and (is-object ?job) (is-a ?job [k constable])) [k constable-honorific])
+        (case (and (is-object ?job) (is-a ?job [k detective])) [k inspector-honorific])
         (case (and (is-object ?job) (is-a ?job [k professor])) [k professor-honorific])
         (case (eq ?rank [k colonel]) [k colonel-honorific])
         (case (eq ?rank [k major]) [k major-honorific])

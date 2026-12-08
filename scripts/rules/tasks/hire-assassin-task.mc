@@ -24,7 +24,7 @@
   (tar [k human] @object)
   (parent-kind kill)
   (construed-act harm-act) (theme violent-to) (contradicts life)
-  (flags reportable-crime blackmailable)
+  (flags reportable-crime happening blackmailable)
   (role ?killer {?killer isa [k human], condition [k alive]}
                 {@self (labels-named-under [k acquaintance-ties]) ?killer /ever}
                 (!= ?killer ?victim)

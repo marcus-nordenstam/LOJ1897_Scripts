@@ -23,6 +23,7 @@
         answer-owed-in-talk   ; a line class owed an answer only from one in his talk
         urgent                ; a value whose news those close to whom it befell must hear now
         private-space         ; a room only those whose premises it is go into: a back office, a study
+        landmark              ; a state placing a thing by a fixed thing anyone there could find: near, behind
         ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label
         ; does"), a label's or its value's kind's; a label with none is a public fact. boast earns the
         ; teller the listener's good opinion, share brings them closer, risky could get back or be used
@@ -517,7 +518,7 @@
             (.. priest physician principal librarian curator superintendent)))
         ; --- staff / standalone occupations (NOT org heads) ---
         (.. printer journalist clerk teacher engineer surgeon typist barber
-                  gardener cook farmer nurse)
+                  gardener cook farmer nurse lamplighter)
         ; Estate manager - day-to-day authority over an estate org, but a senior
         ; staff MANAGER, not the estate's owner-head.
         (.. steward shop-clerk waiter maid bartender factory-worker)
@@ -773,7 +774,7 @@
     ; rivalrous-act: actor competes with patient for a shared scarce
     ; resource (post, partner, inheritance). Distinct from slight-act
     ; (which is unprovoked affront) - rivalry is positional. The
-    ; outcompeted patient envies the winner (reactions.mc). Placed at
+    ; outcompeted patient envies the winner (reactions-reflex.mc). Placed at
     ; end to keep older taxonomy kind ids stable.
     (.. rivalrous-act)
     ; repudiation-act: actor formally casts the patient off (a husband
@@ -799,9 +800,9 @@
     (.. chat-act)
     ; misfortune-act: something bad befalling a man - his health failing, his death - construed from
     ; the value of the state that holds it ((construed-act misfortune-act) on the value kind). It
-    ; says only that; what each who learns of it feels is his own (reflexes/reactions.mc).
+    ; says only that; what each who learns of it feels is his own (reflexes/reactions-reflex.mc).
     (.. misfortune-act)
-    ; A line said to a man is a question put to him or a thing told him (reflexes/hearing.mc).
+    ; A line said to a man is a question put to him or a thing told him (reflexes/hearing-reflex.mc).
     (.. questioning-act telling-act)
     ; found-dead-act: coming upon a dead man, the finder its agent and the dead man its patient.
     (.. found-dead-act))
@@ -840,7 +841,7 @@
     (reply))
 
   ; A line's CONSTRUAL - how its hearer takes it, (msg-construal ?msg), its (construed-act ..)
-  ; (reflexes/construe-speech.mc). Written as a qualifier, (msg /utterable /insult ..), else its
+  ; (reflexes/construe-speech-reflex.mc). Written as a qualifier, (msg /utterable /insult ..), else its
   ; formulaic phrase's.
   (msg-construal
     (insult (.construed-act slight-act))
@@ -903,6 +904,7 @@
     ; (funcs/address.mc term-of-reference), worded by the pack (kinds.mkind).
     (honorific
       (.. mister-honorific missus-honorific miss-honorific doctor-honorific reverend-honorific constable-honorific
+                inspector-honorific
                 professor-honorific sir-honorific lady-honorific lord-honorific duke-honorific duchess-honorific
                 captain-honorific major-honorific colonel-honorific))
     ; An honour the crown gave: a knighthood or baronetcy ("Sir Arthur"), or a peerage, held by its

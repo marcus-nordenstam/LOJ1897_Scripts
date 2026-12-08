@@ -64,7 +64,7 @@
 ; exchanged lines with in it - each said one to the other, or to the talk - warms him, the more the
 ; better they fit (fit), and to a friend it is care as well. A talk in which that man said a line
 ; against him is no pleasant episode with him; what the line was felt as is the reactions'
-; (reflexes/reactions.mc). Read off the talk's log while the talk still holds it.
+; (reflexes/reactions-reflex.mc). Read off the talk's log while the talk still holds it.
 
 ; What one agreeable talk with a man is felt as on warmth, at a neutral fit.
 (define-const k-talk-warmth-felt 0.5)

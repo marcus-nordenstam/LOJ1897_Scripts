@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; hearing (reflex, react phase) - what a line said to @self makes him feel. construe-speech.mc
+; hearing (reflex, react phase) - what a line said to @self makes him feel. construe-speech-reflex.mc
 ; construes it as the questioning or the telling it is.
 ;
 ; A question an officer of the law puts to him makes him anxious of the asker. A question or a statement

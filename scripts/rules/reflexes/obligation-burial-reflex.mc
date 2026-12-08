@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; obligation-burial - a priest who learns of an unburied death owes the dead man his burial,
 ; owed by his office, and with it word of the death to those close to the dead
-; (reflexes/death-news.mc); learning the body buried, by his own rite or another's, discharges the
+; (reflexes/death-news-reflex.mc); learning the body buried, by his own rite or another's, discharges the
 ; burial.
 ; ----------------------------------------------------------------------------
 
