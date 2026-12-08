@@ -169,3 +169,9 @@
 ; Leavetaking (response): a goodbye bid back to one who takes his leave.
 "Goodbye"
 (formulaic response farewell) :: realize-only .
+
+; A blessing on the dead the speaker held dear, said after telling of his death.
+"God rest $who(NP)"
+(formulaic god-rest $who(NP))
+:: realize-only
+.

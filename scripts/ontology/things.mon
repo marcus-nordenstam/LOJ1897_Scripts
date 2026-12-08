@@ -271,7 +271,8 @@
         (oil-lamp (.flags totable) (.flags ignite burn-fuel) (.price 4))
         (lantern (.flags totable) (.flags ignite))
         (gas-lamp (.flags ignite))
-        (chandelier (.flags ignite)))
+        (chandelier (.flags ignite))
+        (street-light (.flags ignite)))
       ; Fire-starting implements that aren't themselves a light fixture.
       (fire-starter (.flags totable)
         (matches (.flags ignite))
@@ -284,6 +285,7 @@
         (scissors (.flags pierce))
         (.. saw)
         (axe (.flags chop slash bludgeon) (.price 3))
+        (pickaxe (.flags pierce bludgeon) (.price 3))
         (fire-poker (.flags bludgeon)))
       ; Surgical instruments - a hospital / surgeon's sharps. They pierce
       ; and slash like any blade, so they satisfy the same perpetration
@@ -505,6 +507,8 @@
       (alcoholic-drink
         (.. beer porter gin whisky claret))
       (.. coffee lemonade)
+      ; Blood shed: a pool of it where a man lies.
+      (.. blood)
       ; Drink fluids - what sits in a table-service vessel.
       (.. wine tea-drink water)
       ; Concentrated poison substances - the contents of a poison bottle, each a
@@ -725,6 +729,8 @@
         (torso
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
           (.population (.cap 4096) (.flags non-occluder)))
+        ; The back of the torso, where a blow from behind lands.
+        (back)
         ; Parts apparel is worn on and nothing acts with: the neck a cravat goes round, the feet
         ; boots go on. Trousers go on the legs above.
         (neck)

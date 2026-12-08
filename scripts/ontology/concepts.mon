@@ -880,6 +880,11 @@
     ; An act told with what it was done for, "I was coming up Bond Street to light Cooper's Passage":
     ; (formulaic in-order-to <act> <purpose>).
     (in-order-to)
+    ; A find told with what the finder took in of what he found, "and found Walter Pike, in a pool of
+    ; blood, pickaxe in his back": (formulaic with-scene <find> <state> ..).
+    (with-scene)
+    ; A blessing on the dead the speaker held dear, said after telling of his death: "God rest him".
+    (god-rest)
     (introduction)
     (probe)
     (yes-its)

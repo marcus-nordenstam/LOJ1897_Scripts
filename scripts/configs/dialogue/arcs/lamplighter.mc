@@ -118,6 +118,8 @@
     (end-belief ?ln-down))
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-found-min)
     (debug-seen {?ln-dead condition [k dead]})
+    (debug-seen {?ln-dead lie-in (o /invent [k blood])})
+    (debug-seen {(o /invent [k pickaxe]) lodged-in ?ln-dead [k back]})
     (debug-seen {?ln-dead near ?ln-warehouse})
     (debug-implant-act {@self DISCOVER ?ln-dead /at ?ln-passage}
                        (lamplighter-minutes-ago k-lamplighter-found-min) /succ))

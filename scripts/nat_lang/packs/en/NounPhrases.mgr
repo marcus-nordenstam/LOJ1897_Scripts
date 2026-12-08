@@ -698,3 +698,17 @@ $person(Q_NP)
 [address country $country(PNAME) town _ street _ place-name _ room _]
 :: realize-only
 .
+
+; What a finder took in of a body, said after the find as it lay: "in a pool of blood", "pickaxe in his
+; back".
+:SCENE
+
+"in a pool of $fluid(KIND)"
+{$who(NP) /past lie-in $fluid(KIND)}
+:: realize-only
+.
+
+"$weapon(KIND) in $who(NP|/possessive) $part(KIND)"
+{(o $weapon(KIND)) /past lodged-in $who(NP) $part(KIND)}
+:: realize-only
+.

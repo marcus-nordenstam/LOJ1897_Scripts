@@ -1268,6 +1268,16 @@ $form(FORM)
 {$sub_np(NP) /future $act(DUE_TASK)}
 :: realize-only
 .
+; A find said with what the finder took in of what he found: "found Walter Pike, in a pool of blood,
+; pickaxe in his back".
+" $act(ST) ++, $first(SCENE) "
+(formulaic with-scene $act(ST) $first(SCENE))
+:: realize-only
+.
+" $act(ST) ++, $first(SCENE) ++, $second(SCENE) "
+(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
+:: realize-only
+.
 ; A walk made to do something, said with what it was for: "I was coming up Bond Street to light Cooper's
 ; Passage", "I went to the Red Lion to buy beer".
 " $sub_np(NP) $verb(VERB|be) coming up $route(ROUTE) to $purpose(PURPOSE) "

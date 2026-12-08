@@ -264,9 +264,30 @@
   (bind (and (neq ?act.subject @self) (saw-it ?act)) ?seen)
   (bind (and (eq ?act.subject @self) (eq ?act.label go-to)) ?own-walk)
   (bind (cond (case ?own-walk (caused-by ?act {@self ? ? /ever})) (else @fail)) ?purpose)
+  (bind (cond (case (and (eq ?act.subject @self) (eq ?act.label DISCOVER)) (scene-of ?act.target))
+              (else []))
+        ?scene)
   (cond (case ?seen (seen-beat ?said ?act))
         (case (is-belief ?purpose) (purposed-beat ?said ?act ?purpose))
+        (case (not (empty ?scene)) (scene-beat ?said ?act ?scene))
         (else ?said)))
+
+; What @self took in of ?found when he came upon it: the happenings he holds of it that are no acts - he
+; lies in a pool of blood, a pickaxe is lodged in him.
+(define-func scene-of (?found)
+  (bind (concat (every {?found (flag-labels happening) ? /ever})
+                (every {? (flag-labels happening) ?found /ever}))
+        ?held)
+  (every ?held (where (not (is-act @o)))))
+
+; The beat ?said of the find ?act told with ?scene, what he took in of what he found: "and found Walter
+; Pike, in a pool of blood, pickaxe in his back".
+(define-func scene-beat (?said ?act ?scene)
+  (bind (clausify ?act) ?found)
+  (bind (formulaic with-scene ?found) ?with)
+  (for-each ?state ?scene
+    (bind (add-func-arg ?with (clausify ?state)) ?with))
+  (msg ?with))
 
 ; The beat ?said of @self's walk ?act told with the act ?purpose it was made for: "I was coming up Bond
 ; Street to light Cooper's Passage" - a man going somewhere in order to do something says so.
@@ -470,7 +491,23 @@
                (where (and (is-act @o) (not (has-flag @o expressive))
                            (unsubstantial (caused-by @o {@self attend-talk ?ht-talk /ever} /recurse)))))
         ?acts)
-  (acts-teller-up-to ?acts [/aspect narrative] ?asker (count ?acts)))
+  (bind (acts-teller-up-to ?acts [/aspect narrative] ?asker (count ?acts)) ?told)
+  (bind (mourned ?acts) ?ht-dead)
+  (bind (formulaic god-rest ?ht-dead) ?blessing)
+  (cond (case (or (unsubstantial ?told) (unsubstantial ?ht-dead)) ?told)
+        (else (set-msg-rider (add-func-arg ?told (msg ?blessing)) aspect narrative))))
+
+; The man @self tells of finding dead among ?acts whom he held dear, his death said with a blessing; @nothing
+; when he found none.
+(define-func mourned (?acts)
+  (bind @nothing ?dear)
+  (for-each ?act ?acts
+    (bind ?act.target ?found)
+    (if (and (eq ?act.subject @self) (eq ?act.label DISCOVER)
+             (substantial (any {?found condition [k dead] /ever}))
+             (substantial (any {@self like|adore|love|cherish|admire|revere ?found /ever})))
+        (then (bind ?found ?dear) (break))))
+  ?dear)
 
 ; (who-was-around ?asker ?where ?when) - "who was there?" of the matter at hand: every man he holds at
 ; ?where from k-what-happened-margin-minutes before ?when to as long after, besides ?asker - never
