@@ -21,4 +21,6 @@
   feelings-cold-killer-player-setup "Feelings: Wilbur Parker, the cold killer - the player beside him"
   feelings-remorseful-killer-setup "Feelings: Wilbur Parker, a remorseful man, killed his cousin Silas Brennan last Sunday"
   feelings-remorseful-killer-player-setup "Feelings: Wilbur Parker, the remorseful killer - the player beside him"
-  feelings-dislikes-you-player-setup "Feelings: Henry Marsh, a stranger who dislikes and distrusts the player - the player beside him")
+  feelings-dislikes-you-player-setup "Feelings: Henry Marsh, a stranger who dislikes and distrusts the player - the player beside him"
+  feelings-found-dead-setup "Feelings: Jack Dixon found Abel Martin, an acquaintance, dead ten minutes ago"
+  feelings-found-dead-player-setup "Feelings: Jack Dixon found Abel Martin dead ten minutes ago - the player beside him")

@@ -88,3 +88,26 @@
   (seed-stance ?fd-seen dislike)
   (seed-stance ?fd-seen distrust)
   (exit-mind))
+
+; (feelings-found-dead ?man) - ?man walked home and on the way found Abel Martin, an acquaintance he
+; likes, lying dead, ten minutes ago.
+(define-func feelings-found-dead (?man)
+  (enter-mind ?man)
+  (bind (o /invent [k human] [n Abel Martin]) ?ff-dead)
+  (begin-belief {@self acquaintance ?ff-dead})
+  (seed-stance ?ff-dead like)
+  (debug-seen {?ff-dead condition [k dead]})
+  (bind (any {@self home ?}).target ?ff-home)
+  (debug-as-of (- (time seconds) (seconds 15 min))
+    (debug-implant-act {@self go-to ?ff-home @nothing /at ?ff-home} (- (time seconds) (seconds 20 min)) /succ))
+  (debug-as-of (- (time seconds) (seconds 10 min))
+    (debug-implant-act {@self FIND ?ff-dead} (- (time seconds) (seconds 10 min)) /succ))
+  (exit-mind))
+
+; (feelings-found-dead-setup) - Jack Dixon found Abel Martin, an acquaintance, dead ten minutes ago.
+(define-func feelings-found-dead-setup ()
+  (feelings-found-dead (cast neighbour)))
+
+(define-func feelings-found-dead-player-setup ()
+  (feelings-found-dead-setup)
+  (feelings-player-beside (cast neighbour)))
