@@ -1,0 +1,109 @@
+; The lamplighter (Merlin docs/plans/crime_report_plan.md): Elias Pirouet, a lamplighter, came up Bond
+; Street a quarter of an hour ago to light Cooper's Passage, saw a man come out of it far up the street
+; and go off toward Tanner's Row, then went into the passage and came on a dead man lying near the old
+; warehouse. Who the dead man is to him is the setup's: a stranger, Walter Pike his acquaintance, or
+; Walter Pike whom he takes the player to know too. Only the setup knows the scene; every line he says
+; of it is drawn by the corpus's general rules from what is implanted here. Each setup has a -player
+; twin that stands him in the pub with the player, a detective as he has told him, beside him.
+
+(define-const k-lamplighter-walk-began-min 15)
+
+(define-const k-lamplighter-walk-ended-min 9)
+
+(define-const k-lamplighter-sighting-min 13)
+
+(define-const k-lamplighter-man-gone-min 12)
+
+(define-const k-lamplighter-found-min 8)
+
+; (lamplighter-minutes-ago ?minutes) - the instant ?minutes before now.
+(define-func lamplighter-minutes-ago (?minutes)
+  (- (time seconds) (seconds ?minutes min)))
+
+; (lamplighter-cast) - Elias Pirouet, lower class, warm and steady, in the home the world gives him
+; (lamplighter-home).
+(define-func lamplighter-cast ()
+  (cast lamplighter (make-named-human (lamplighter-home) [k male] [n Elias Pirouet]))
+  (initialize-minds)
+  (set-attr (cast lamplighter) compassion 0.75)
+  (set-attr (cast lamplighter) psychopathy 0.1)
+  (set-attr (cast lamplighter) machiavellianism 0.2)
+  (set-attr (cast lamplighter) volatility 0.5))
+
+; (lamplighter-places) - the streets and the landmark as Elias holds them: [Bond Street, Cooper's
+; Passage, Tanner's Row, the old warehouse].
+(define-func lamplighter-places ()
+  [(o /invent [k road] [a _ _ _ _ road _ _ _ Bond Street])
+   (o /invent [k passage-road] [a _ _ _ _ passage-road _ _ _ Cooper's Passage])
+   (o /invent [k row-road] [a _ _ _ _ row-road _ _ _ Tanner's Row])
+   (o /invent [k warehouse] [a _ _ _ _ warehouse _ _ _ the old warehouse])])
+
+; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to
+; the passage, the man he saw leave it and go off toward Tanner's Row, and the dead man he came on in
+; it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
+; does not know.
+(define-func lamplighter-night (?named)
+  (enter-mind (cast lamplighter))
+  (begin-belief {@self job (o [k lamplighter] {job-id 1})})
+  (lamplighter-places): ?ln-places
+  (nth 0 ?ln-places): ?ln-bond
+  (nth 1 ?ln-places): ?ln-passage
+  (nth 2 ?ln-places): ?ln-row
+  (nth 3 ?ln-places): ?ln-warehouse
+  (if ?named
+      (then (bind (o /invent [k human] [n Walter Pike]) ?ln-dead)
+            (begin-belief {@self acquaintance ?ln-dead})
+            (seed-stance ?ln-dead like))
+      (else (bind (o /invent [k human]) ?ln-dead)))
+  (bind (o /invent [k human]) ?ln-man)
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
+    (debug-implant-act {@self go-to ?ln-passage @nothing /at ?ln-bond}
+                       (lamplighter-minutes-ago k-lamplighter-walk-began-min) /succ))
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
+    (debug-seen {?ln-man DEPART /at ?ln-passage}))
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-man-gone-min)
+    (debug-seen {?ln-man go-to ?ln-row @nothing /at ?ln-bond}))
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-found-min)
+    (debug-seen {?ln-dead condition [k dead]})
+    (debug-seen {?ln-dead near ?ln-warehouse})
+    (debug-implant-act {@self DISCOVER ?ln-dead /at ?ln-passage}
+                       (lamplighter-minutes-ago k-lamplighter-found-min) /succ))
+  (exit-mind))
+
+; (lamplighter-player-beside) - Elias stands in the pub and the player, a detective as he has already
+; told him, beside him; the player.
+(define-func lamplighter-player-beside ()
+  (stand-in-public (cast lamplighter))
+  (make-player (cast lamplighter) [k male]): ?lp-player
+  (introduced-as (cast lamplighter) ?lp-player [k detective])
+  ?lp-player)
+
+; (lamplighter-stranger-setup) - the dead man is nobody Elias knows.
+(define-func lamplighter-stranger-setup ()
+  (lamplighter-cast)
+  (lamplighter-night @false))
+
+(define-func lamplighter-stranger-player-setup ()
+  (lamplighter-stranger-setup)
+  (lamplighter-player-beside))
+
+; (lamplighter-acquaintance-setup) - the dead man is Walter Pike, an acquaintance Elias likes; whether
+; the player knows him Elias cannot say.
+(define-func lamplighter-acquaintance-setup ()
+  (lamplighter-cast)
+  (lamplighter-night @true))
+
+(define-func lamplighter-acquaintance-player-setup ()
+  (lamplighter-acquaintance-setup)
+  (lamplighter-player-beside))
+
+; (lamplighter-known-player-setup) - Walter Pike, and Elias takes the player to know him: an
+; acquaintance of the player's, as Elias holds it.
+(define-func lamplighter-known-player-setup ()
+  (lamplighter-acquaintance-setup)
+  (lamplighter-player-beside): ?lk-player
+  (enter-mind (cast lamplighter))
+  (observe ?lk-player): ?lk-seen
+  (bind (any {@self acquaintance ?}).target ?lk-walter)
+  (begin-belief {?lk-seen acquaintance ?lk-walter})
+  (exit-mind))
