@@ -232,7 +232,8 @@
 .
 
 ; A man says who he is: his name - its first part again, said by a man who goes by it - and the job he
-; holds, with whom he holds it - "The name's Elias. Elias Pirouet. Lamplighter, for Port Christie."
+; holds, with whom he holds it - "The name's Elias. Elias Pirouet. Lamplighter, for Port Christie."; said
+; courteously - to one he speaks to formally - he addresses him after his name: "The name's Elias, sir."
 "my name is $name(PNAME) ++. I am a $kind(KIND) for $org(NP)"
 (formulaic self-introduction $first(PNAME) $name(PNAME) (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
@@ -240,6 +241,14 @@
 "the name's $first(PNAME) ++. $name(PNAME) ++. $kind(KIND) ++, for $org(NP)"
 (formulaic self-introduction $first(PNAME) $name(PNAME) (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
+.
+"my name is $name(PNAME) ++, sir. I am a $kind(KIND) for $org(NP)"
+(formulaic self-introduction $first(PNAME) $name(PNAME) (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only courteous
+.
+"the name's $first(PNAME) ++, sir. $name(PNAME) ++. $kind(KIND) ++, for $org(NP)"
+(formulaic self-introduction $first(PNAME) $name(PNAME) (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only colloquial courteous
 .
 "$name(PNAME) ++. $kind(KIND) ++, for $org(NP)"
 (formulaic self-introduction $first(PNAME) $name(PNAME) (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))

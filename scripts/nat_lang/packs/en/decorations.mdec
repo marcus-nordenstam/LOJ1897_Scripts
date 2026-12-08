@@ -103,14 +103,15 @@ decoration told-by-you:
   told:listener         -> "you told me "
   *                     -> ""
 
-; Address-form suffix (distillation §3.1). A deferential / formal speaker
-; punctuates with "sir"; one fond of his listener calls him friend, one who
-; detests him says so.
+; Address-form suffix (distillation §3.1). A deferential speaker punctuates
+; with "sir", a formal one now and then; one fond of his listener calls him
+; friend, one who detests him says so.
 decoration address_form:
   position: suffix
   formality:deferential -> ", sir"
   formality:deferential -> ", if you please, sir" :: elaborated
   formality:formal      -> ", sir"
+  formality:formal      -> ""
   listener:adore        -> ", my friend"
   listener:detest       -> ", you wretch"
   *                     -> ""

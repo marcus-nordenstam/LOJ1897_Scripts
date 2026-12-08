@@ -19,7 +19,7 @@
 ; -----------------------------------------------------------------------------
 
 attitudes: neutral warm curt blunt deferential scornful respectful tender spiteful
-styles: terse elaborated flowery metaphorical anecdotal colloquial irish wondering
+styles: terse elaborated flowery metaphorical anecdotal colloquial irish wondering courteous
 positions: intro
 unfused: curt
 voice: schooling class nationality cog role job intoxication politeness openness volatility assertiveness
@@ -95,8 +95,10 @@ select opening:
 ; weight. A wondering wrapper ("do you know, ..", "I wonder, ..") is never put round a question that asks
 ; after the man it is said to himself (asks:listener): "Do you know, where do you mean?".
 tendency:
-  *                          -> terse 0 elaborated 0 flowery 0 metaphorical 0 anecdotal 0 colloquial 0 irish 0
+  *                          -> terse 0 elaborated 0 flowery 0 metaphorical 0 anecdotal 0 colloquial 0 irish 0 courteous 0
   nationality:irish          -> irish 3
+  formality:formal           -> courteous 3
+  formality:deferential      -> courteous 6
   schooling:high             -> elaborated 4 flowery 2
   schooling:none             -> colloquial 2
   class:lower                -> colloquial 2
