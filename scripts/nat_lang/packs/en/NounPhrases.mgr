@@ -709,6 +709,6 @@ $person(Q_NP)
 .
 
 "$weapon(KIND) in $who(NP|/possessive) $part(KIND)"
-{(o $weapon(KIND)) /past lodged-in $who(NP) $part(KIND)}
+{(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
 :: realize-only
 .

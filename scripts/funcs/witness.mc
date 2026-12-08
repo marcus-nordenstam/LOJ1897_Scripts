@@ -273,12 +273,13 @@
         (else ?said)))
 
 ; What @self took in of ?found when he came upon it: the happenings he holds of it that are no acts - he
-; lies in a pool of blood, a pickaxe is lodged in him.
+; lies in a pool of blood, a pickaxe is stuck in him.
 (define-func scene-of (?found)
-  (bind (concat (every {?found (flag-labels happening) ? /ever})
-                (every {? (flag-labels happening) ?found /ever}))
-        ?held)
-  (every ?held (where (not (is-act @o)))))
+  (bind [] ?scene)
+  (for-each ?held (concat (every {?found (flag-labels happening) ? /ever})
+                          (every {? (flag-labels happening) ?found /ever}))
+    (if (not (is-act ?held)) (then (bind (concat ?scene ?held) ?scene))))
+  ?scene)
 
 ; The beat ?said of the find ?act told with ?scene, what he took in of what he found: "and found Walter
 ; Pike, in a pool of blood, pickaxe in his back".

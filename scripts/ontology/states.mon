@@ -719,10 +719,10 @@
 (.state wind (.tar [k strength-measurement] @excl))
 
 ; What a man who comes upon a body takes in of it, and tells with the find: he lies in a pool of blood
-; ({?body lie-in ?blood}), a weapon is lodged in him at a part of his body ({?pickaxe lodged-in ?body
+; ({?body lie-in ?blood}), a weapon is stuck in him at a part of his body ({?pickaxe stuck-in ?body
 ; [k back]}).
 (.state lie-in (.tar [k fluid] @object) (.flags happening))
-(.state lodged-in (.tar [k human] @object) (.aux [k body-part]) (.flags happening))
+(.state stuck-in (.tar [k human] @object) (.aux [k body-part]) (.flags happening))
 
 ; Where a thing lies by a fixed thing anyone there could find, the way a place is told past its name -
 ; "just by the old warehouse", "at the foot of the steps": the subject the thing, the target the
