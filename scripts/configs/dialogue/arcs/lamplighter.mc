@@ -32,28 +32,61 @@
   (set-attr (cast lamplighter) machiavellianism 0.2)
   (set-attr (cast lamplighter) volatility 0.5))
 
-; (lamplighter-places) - the streets, the landmark and the passage's lamp as Elias holds them: [Bond
-; Street, Cooper's Passage, Tanner's Row, the old warehouse, the lamp].
+; How near Bond Street a thing stands to be along it.
+(define-const k-lamplighter-along-street-m 4.0)
+
+; (lamplighter-way ?kind ?address) - the scene's way of ?kind at ?address.
+(define-func lamplighter-way (?kind ?address)
+  (bind @nothing ?lw-found)
+  (for-each ?lw-way (env-entities ?kind)
+    (if (eq (attr ?lw-way address) ?address) (then (bind ?lw-way ?lw-found))))
+  (check (substantial ?lw-found))
+  ?lw-found)
+
+; (lamplighter-tree ?street ?passage) - the tree Elias stood by when he saw the man: of the trees along
+; ?street, the furthest from ?passage.
+(define-func lamplighter-tree (?street ?passage)
+  (bind @nothing ?lt-tree)
+  (bind 0.0 ?lt-far)
+  (for-each ?lt-each (env-entities [k tree])
+    (bind (distance ?lt-each ?passage) ?lt-off)
+    (if (and (< (distance ?lt-each ?street) k-lamplighter-along-street-m) (> ?lt-off ?lt-far))
+        (then (bind ?lt-each ?lt-tree) (bind ?lt-off ?lt-far))))
+  (check (substantial ?lt-tree))
+  ?lt-tree)
+
+; (lamplighter-lamp ?passage) - the passage's lamp: the street light nearest it.
+(define-func lamplighter-lamp (?passage)
+  (bind @nothing ?ll-lamp)
+  (bind 1000000.0 ?ll-near)
+  (for-each ?ll-each (env-entities [k street-light])
+    (bind (distance ?ll-each ?passage) ?ll-off)
+    (if (< ?ll-off ?ll-near) (then (bind ?ll-each ?ll-lamp) (bind ?ll-off ?ll-near))))
+  (check (substantial ?ll-lamp))
+  ?ll-lamp)
+
+; (lamplighter-places) - the scene's Bond Street, Cooper's Passage and Tanner's Row, the tree on Bond
+; Street Elias stood by, and the passage's lamp: [street, passage, row, tree, lamp], world things.
 (define-func lamplighter-places ()
-  [(o /invent [k road] [a _ _ _ _ road _ _ _ Bond Street])
-   (o /invent [k passage-road] [a _ _ _ _ passage-road _ _ _ Cooper's Passage])
-   (o /invent [k row-road] [a _ _ _ _ row-road _ _ _ Tanner's Row])
-   (o /invent [k warehouse] [a _ _ _ _ warehouse _ _ _ the old warehouse])
-   (o /invent [k gas-lamp])])
+  (lamplighter-way [k road] [a _ _ Bond-Street _ road]): ?lp-street
+  (head (env-entities [k passage-road])): ?lp-passage
+  (head (env-entities [k row-road])): ?lp-row
+  [?lp-street ?lp-passage ?lp-row (lamplighter-tree ?lp-street ?lp-passage) (lamplighter-lamp ?lp-passage)])
 
 ; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to
 ; the passage, the man he saw come out of it walking off toward Tanner's Row until he lost sight of
 ; him, the passage's lamp he lit, and the dead man he came on in it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
 ; does not know.
 (define-func lamplighter-night (?named)
+  (lamplighter-places): ?ln-places
   (enter-mind (cast lamplighter))
   (begin-belief {@self job (o [k lamplighter] {job-id 1})})
-  (lamplighter-places): ?ln-places
-  (nth 0 ?ln-places): ?ln-bond
-  (nth 1 ?ln-places): ?ln-passage
-  (nth 2 ?ln-places): ?ln-row
-  (nth 3 ?ln-places): ?ln-warehouse
-  (nth 4 ?ln-places): ?ln-lamp
+  (observe (nth 0 ?ln-places)): ?ln-bond
+  (observe (nth 1 ?ln-places)): ?ln-passage
+  (observe (nth 2 ?ln-places)): ?ln-row
+  (observe (nth 3 ?ln-places)): ?ln-tree
+  (observe (nth 4 ?ln-places)): ?ln-lamp
+  (bind (o /invent [k warehouse] [a _ _ _ _ warehouse _ _ _ the old warehouse]) ?ln-warehouse)
   (if ?named
       (then (bind (o /invent [k human] [n Walter Pike]) ?ln-dead)
             (begin-belief {@self acquaintance ?ln-dead})
@@ -65,7 +98,7 @@
     (debug-implant-act {@self go-to ?ln-passage @nothing /at ?ln-bond}
                        (lamplighter-minutes-ago k-lamplighter-walk-began-min) /succ))
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
-    (debug-seen {?ln-man go-to ?ln-row @nothing /at ?ln-passage})): ?ln-walk
+    (debug-seen {?ln-man go-to ?ln-row @nothing /at ?ln-passage} ?ln-tree)): ?ln-walk
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-man-gone-min)
     (end-belief ?ln-walk))
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-lit-min)

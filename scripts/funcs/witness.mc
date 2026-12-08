@@ -68,9 +68,12 @@
 ; sure as he is of it; and "as she often does" when he holds a habit of its run ([/habitual
 ; <times>], a merged memory). @unknown when he holds no act to tell.
 
-; The kind of thing ?thing is, or ?thing itself when it is no thing he holds.
+; The kind of thing ?thing is: @nothing for a spot, which is no thing, or ?thing itself when it is no thing he
+; holds.
 (define-func thing-kind (?thing)
-  (flip (is-object ?thing) (kind ?thing) ?thing))
+  (cond (case (is-object ?thing) (kind ?thing))
+        (case (is-spot ?thing) @nothing)
+        (else ?thing)))
 
 ; ?act and ?other are of one run: the same actor doing the same thing to the same kind of thing.
 (define-func same-run (?act ?other)

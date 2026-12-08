@@ -11,12 +11,6 @@
 (include "arcs/arc11.mc")
 (include "arcs/feelings.mc")
 
-; (lamplighter-home) - Elias Pirouet's home: the first of the two the world gives an arc's people.
-(define-func lamplighter-home ()
-  (nth 0 (arc11-homes)))
-
-(include "arcs/lamplighter.mc")
-
 (define-list setups
   arc11-setup "Arc 11: the morning after Silas Hamon killed the foreman in the tool shed"
   arc11-control-setup "Arc 11: the same morning, with no quarrel of Matthew Vautrin's to frame"
@@ -29,9 +23,4 @@
   feelings-remorseful-killer-player-setup "Feelings: Wilbur Parker, the remorseful killer - the player beside him"
   feelings-dislikes-you-player-setup "Feelings: Henry Marsh, a stranger who dislikes and distrusts the player - the player beside him"
   feelings-found-dead-setup "Feelings: Jack Dixon found Abel Martin, an acquaintance, dead ten minutes ago"
-  feelings-found-dead-player-setup "Feelings: Jack Dixon found Abel Martin dead ten minutes ago - the player beside him"
-  lamplighter-stranger-setup "Lamplighter: Elias Pirouet has just found a dead stranger in Cooper's Passage"
-  lamplighter-stranger-player-setup "Lamplighter: Elias Pirouet has just found a dead stranger - the player beside him"
-  lamplighter-acquaintance-setup "Lamplighter: Elias Pirouet has just found Walter Pike, an acquaintance, dead in Cooper's Passage"
-  lamplighter-acquaintance-player-setup "Lamplighter: Elias Pirouet has just found Walter Pike dead - the player beside him"
-  lamplighter-known-player-setup "Lamplighter: Elias Pirouet has just found Walter Pike dead, whom he takes the player to know - the player beside him")
+  feelings-found-dead-player-setup "Feelings: Jack Dixon found Abel Martin dead ten minutes ago - the player beside him")
