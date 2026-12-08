@@ -480,8 +480,8 @@
 
       ; A crime report - a man reporting a crime to the law, the player wherever he is (Merlin
       ; docs/plans/crime_report_plan.md): ONE activity a reporter's report-crime makes as it starts
-      ; (make-crime-report, funcs/report.mc), its men its participants, the reporter and the law.
-      ; His talk with the law is part of it, as is the walking his reporting takes him on.
+      ; (make-crime-report, funcs/report.mc), its men its participants, the reporter and the law. His talk
+      ; with the law is part of it, as is the walking his reporting takes him on.
       (crime-report (.make make-crime-report) (.primary (.role reporter report-crime)) (.allows talk go-to)
         (.decorations (.states participant))))
 

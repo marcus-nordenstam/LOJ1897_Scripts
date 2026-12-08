@@ -34,13 +34,9 @@
         (cond (case (not (report-told ?report ?player))
                 (maintain-intent {@self intent {@self SAY ?report ?player}}))
               (case (unsubstantial (shared-talk ?player))
+                (leave-role (bb-read ?report-crime bbk-crime-report) [k reporter])
                 (bb-clear ?report-crime bbk-report)
                 (set-outcome ?report-crime /succ)))))
-    ; a talk he takes part in with the player while he reports is about what he reports
-    (try
-      (role ?talk [k talk] {?talk participant @self}
-        (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)))
-        (effects (report-matter ?talk ?focus))))
     ; written, for the record
     (try
       (role ?focus {?focus (flag-labels reportable-crime) @self /ever}

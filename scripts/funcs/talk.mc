@@ -387,7 +387,8 @@
   (eq (hail-state @self ?partner) turned-down))
 
 ; (add-participant ?talk ?act) - @self is a participant of ?talk: his standing on its board is in, and he
-; knows himself a participant of it, caused by ?act that joins him, and its venue when he did not yet (talk-venue).
+; knows himself a participant of it, caused by ?act that joins him, and its venue when he did not yet (talk-venue);
+; a man who owes the report of a crime joins it about that crime (report-matter, funcs/report.mc).
 ; Recording the talk he is in already changes nothing. A man is in one talk at a time, and comes into
 ; one only from outside any.
 (define-func add-participant (?talk ?act)
@@ -401,7 +402,8 @@
       (then
         (begin-belief {?talk participant @self /caused_by ?act})))
   (if (unsubstantial (any {?talk venue ?}))
-      (then (begin-belief {?talk venue (talk-venue ?talk ?act.target)}))))
+      (then (begin-belief {?talk venue (talk-venue ?talk ?act.target)})))
+  (report-matter ?talk))
 
 ; (talk-venue ?talk ?partner) - where ?talk is held as @self comes into it: the smallest space holding him,
 ; the others in it and ?partner, whom he joins it with, as he knows where each is - the room, almost

@@ -390,9 +390,12 @@
 (define-func what-happened (?asker ?when)
   (happened-teller ?asker <happenings (around ?when k-what-happened-margin-minutes)>))
 
-; (around ?when ?minutes) - the interval ?when spans, widened by ?minutes on either side.
+; (around ?when ?minutes) - the interval ?when spans, widened by ?minutes on either side; ?when itself
+; when it is no interval (the @then of a talk about no time yet), so the question waits on what is meant.
 (define-func around (?when ?minutes)
-  (interval (- (start-time ?when) (seconds ?minutes min)) (+ (end-time ?when) (seconds ?minutes min))))
+  (cond (case (is-interval ?when)
+          (interval (- (start-time ?when) (seconds ?minutes min)) (+ (end-time ?when) (seconds ?minutes min))))
+        (else ?when)))
 
 ; (happened-teller ?asker ?happenings) - the happenings ?happenings describes, each the top of its
 ; chain, told to ?asker in the order they began.

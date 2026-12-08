@@ -40,13 +40,21 @@
             (bb-write ?report-crime bbk-crime-report ?mcr-report)))
   ?mcr-report)
 
-; (report-matter ?talk ?focus) - ?talk, a talk @self takes part in within his crime report, is about the
-; matter he reports: its then and there are those of his find of ?focus, as a line naming them would
-; make them, unless a line of the talk has named its own.
-(define-func report-matter (?talk ?focus)
-  (bind (any {@self DISCOVER ?focus /ever}) ?rm-find)
-  (if (and (substantial ?rm-find) (not (bb-any ?talk bbk-when)))
-      (then (bind (interval (start-time ?rm-find) (end-time ?rm-find)) ?rm-when)
-            (bind (place-of ?rm-find) ?rm-where)
+; (report-befell ?focus) - the episode the report of ?focus is about: his find of ?focus, else the
+; crime ?focus did to him; @nothing for neither.
+(define-func report-befell (?focus)
+  (bind (any {@self DISCOVER ?focus /ever}) ?rb-find)
+  (cond (case (substantial ?rb-find) ?rb-find)
+        (else (any {?focus (flag-labels reportable-crime) @self /ever}))))
+
+; (report-matter ?talk) - ?talk, a talk @self joins (add-participant, funcs/talk.mc) while he owes the
+; report of a crime, is about what he owes it of: its then and there are when and where
+; that befell him, as a line naming them would make them, unless a line of the talk has named its own.
+(define-func report-matter (?talk)
+  (bind (any {@self obligation {@self report-crime ?} ?}) ?rm-owed)
+  (bind (flip (is-belief ?rm-owed) (report-befell ?rm-owed.auxiliary) @nothing) ?rm-befell)
+  (if (and (substantial ?rm-befell) (not (bb-any ?talk bbk-when)))
+      (then (bind (interval (start-time ?rm-befell) (end-time ?rm-befell)) ?rm-when)
+            (bind (place-of ?rm-befell) ?rm-where)
             (bb-write ?talk bbk-when ?rm-when)
-            (bb-write ?talk bbk-where ?rm-where))))
+            (if (substantial ?rm-where) (then (bb-write ?talk bbk-where ?rm-where))))))
