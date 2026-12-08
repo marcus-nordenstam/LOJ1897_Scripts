@@ -1032,7 +1032,8 @@ $form(FORM)
 " $sub_np(NP) $verb(VERB|find) $obj(NP) "
 {$sub_np(NP) /riders $verb(VERB|find) FIND $obj(NP)}
 .
-; A thing come upon, never sought (DISCOVER), said as a find; FIND's lines are what a find is read as.
+; A thing come upon, never sought (DISCOVER), said as a find - "I found him", "there was Walter",
+; "I came upon him" - as the finder's voice says it; FIND's lines are what a find is read as.
 " $sub_np(NP) $verb(VERB|find) $obj(NP) $where(AT_PLACE) "
 {$sub_np(NP) /riders $verb(VERB|find) DISCOVER $obj(NP) /at $where(AT_PLACE)}
 :: realize-only
@@ -1040,6 +1041,22 @@ $form(FORM)
 " $sub_np(NP) $verb(VERB|find) $obj(NP) "
 {$sub_np(NP) /riders $verb(VERB|find) DISCOVER $obj(NP)}
 :: realize-only
+.
+" there $verb(VERB|be) $obj(NP) $where(AT_PLACE) "
+{$sub_np(NP) /riders $verb(VERB|find) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+:: realize-only colloquial
+.
+" there $verb(VERB|be) $obj(NP) "
+{$sub_np(NP) /riders $verb(VERB|find) DISCOVER $obj(NP)}
+:: realize-only colloquial
+.
+" $sub_np(NP) $verb(VERB|come) upon $obj(NP) $where(AT_PLACE) "
+{$sub_np(NP) /riders $verb(VERB|come) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+:: realize-only elaborated
+.
+" $sub_np(NP) $verb(VERB|come) upon $obj(NP) "
+{$sub_np(NP) /riders $verb(VERB|come) DISCOVER $obj(NP)}
+:: realize-only elaborated
 .
 
 ; How a thing of his left his hands, put where he knows not, given to whom he says not, taken by whom
