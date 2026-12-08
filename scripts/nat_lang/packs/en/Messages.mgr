@@ -83,13 +83,34 @@
 :: realize-only
 .
 
-"in $where(ADDRESS)"
+"on $where(ADDRESS)"
+(msg [address $where(ADDRESS) place path room _])
+:: parse-only
+.
+
+"on $where(ADDRESS)"
+(msg [address $where(ADDRESS) place road room _])
+:: realize-only
+.
+
+"on $where(ADDRESS)"
+(msg [address $where(ADDRESS) place street room _])
+:: realize-only
+.
+
+"on $where(ADDRESS)"
 (msg [address $where(ADDRESS) place row-road room _])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg [address $where(ADDRESS) place path room _])
+(msg [address $where(ADDRESS) place trail room _])
+:: realize-only
+.
+
+"on $where(ADDRESS)"
+(msg [address $where(ADDRESS) place sidewalk room _])
+:: realize-only
 .
 
 "on $street(PNAME)"

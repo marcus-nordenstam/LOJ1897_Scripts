@@ -243,8 +243,8 @@
     (if (and ?narrative (going-on-through ?next ?acts))
         (then (bind (set-msg-rider ?said aspect progressive) ?said)))
     (bind ?told-when ?last-when)
-    (for-each ?beat (flip ?narrative (account-beats ?next ?said) (concat ?said))
-      (bind (add-func-arg ?told (counted (hedged ?beat ?next ?asker) ?next ?acts ?progressive)) ?told))
+    (bind (flip ?narrative (account-beat ?next ?said) ?said) ?beat)
+    (bind (add-func-arg ?told (counted (hedged ?beat ?next ?asker) ?next ?acts ?progressive)) ?told)
     (bind (add-func-arg ?only ?next) ?only)
     (bind (told-line ?next) ?line)
     (if (and (is-belief ?line) (eq ?line.subject ?asker)) (then (bind (+ ?theirs 1) ?theirs)))
@@ -257,18 +257,24 @@
         (case ?narrative (set-msg-rider ?said aspect narrative))
         (else ?said)))
 
-; The beats an account of what happened tells ?act in, ?said its beat as told so far: what @self saw
-; another do is said as his seeing it (seen-beat), and a walk he saw begin from a place is two - the
-; man coming out of it, seen, and where he went.
-(define-func account-beats (?act ?said)
+; The beat an account of what happened tells ?act in, ?said its beat as told so far: what @self saw
+; another do is said as his seeing it (seen-beat), and a walk of his own made to do something with
+; what it was for (purposed-beat).
+(define-func account-beat (?act ?said)
   (bind (and (neq ?act.subject @self) (saw-it ?act)) ?seen)
-  (bind (place-of ?act) ?from)
-  (bind (with-target ?act @nothing) ?leaving)
-  (bind (with-place ?act @nothing) ?going)
-  (cond (case (and ?seen (eq ?act.label go-to) (substantial ?from) (substantial ?act.target))
-              (concat (seen-beat (msg ?leaving) ?act) (msg ?going)))
-        (case ?seen (concat (seen-beat ?said ?act)))
-        (else (concat ?said))))
+  (bind (and (eq ?act.subject @self) (eq ?act.label go-to)) ?own-walk)
+  (bind (cond (case ?own-walk (caused-by ?act {@self ? ? /ever})) (else @fail)) ?purpose)
+  (cond (case ?seen (seen-beat ?said ?act))
+        (case (is-belief ?purpose) (purposed-beat ?said ?act ?purpose))
+        (else ?said)))
+
+; The beat ?said of @self's walk ?act told with the act ?purpose it was made for: "I was coming up Bond
+; Street to light Cooper's Passage" - a man going somewhere in order to do something says so.
+(define-func purposed-beat (?said ?act ?purpose)
+  (bind (clausify ?act) ?walk)
+  (bind (clausify ?purpose) ?for)
+  (bind (msg (formulaic in-order-to ?walk ?for)) ?beat)
+  (flip (eq (msg-rider ?said aspect) progressive) (set-msg-rider ?beat aspect progressive) ?beat))
 
 ; @self saw ?act with his own eyes: one of its sources is his sight.
 (define-func saw-it (?act)
@@ -453,11 +459,18 @@
           (interval (- (start-time ?when) (seconds ?minutes min)) (+ (end-time ?when) (seconds ?minutes min))))
         (else ?when)))
 
-; (happened-teller ?asker ?happenings) - the happenings ?happenings describes, each the top of its
-; chain, told to ?asker in the order they began, as his account ([/aspect narrative]): ordered by its
-; beats, no clock said.
+; (happened-teller ?asker ?happenings) - the happenings ?happenings describes, told to ?asker in the
+; order they began, as his account ([/aspect narrative]): ordered by its beats, no clock said. A
+; happening done for another is told too, with what it was for (account-beat); a movement made as
+; part of another is that movement, and what he did to talk with ?asker is the telling, not the account.
 (define-func happened-teller (?asker ?happenings)
-  (bind (top-acts ?happenings) ?acts)
+  (bind (shared-talk ?asker) ?ht-talk)
+  (bind (every ?happenings
+               (where (and (is-act @o) (not (has-flag @o expressive))
+                           (not (and (has-flag @o movement)
+                                     (substantial (caused-by @o {? (flag-labels movement) ? /ever}))))
+                           (unsubstantial (caused-by @o {@self attend-talk ?ht-talk /ever} /recurse)))))
+        ?acts)
   (acts-teller-up-to ?acts [/aspect narrative] ?asker (count ?acts)))
 
 ; (who-was-around ?asker ?where ?when) - "who was there?" of the matter at hand: every man he holds at

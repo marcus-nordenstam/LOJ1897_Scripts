@@ -457,7 +457,7 @@ $person(Q_NP)
 :: realize-only
 .
 
-; A way a man comes out of: one he is in, a passage, a lane, an alley or a row, by its name.
+; A way a man comes out of: one he is in, a passage, a lane or an alley, by its name.
 :OUT_OF
 
 "$where(ADDRESS)"
@@ -472,11 +472,6 @@ $person(Q_NP)
 
 "$where(ADDRESS)"
 [address $where(ADDRESS) place alley room _]
-:: realize-only
-.
-
-"$where(ADDRESS)"
-[address $where(ADDRESS) place row-road room _]
 :: realize-only
 .
 
@@ -567,17 +562,38 @@ $person(Q_NP)
 :: realize-only
 .
 
-"in $where(ADDRESS)"
+"on $where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
+:: parse-only
+.
+
+"on $where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+
+"on $where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+
+"on $where(ADDRESS)"
 [address $where(ADDRESS) place row-road room _]
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-[address $where(ADDRESS) place path room _]
+[address $where(ADDRESS) place trail room _]
+:: realize-only
+.
+
+"on $where(ADDRESS)"
+[address $where(ADDRESS) place sidewalk room _]
+:: realize-only
 .
 
 "on $street(PNAME)"
-[address street $street(PNAME) number _ place-name _ room _]
+[address street $street(PNAME) number _ place _ place-name _ room _]
 :: realize-only
 .
 

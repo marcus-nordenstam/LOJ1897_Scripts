@@ -1268,6 +1268,35 @@ $form(FORM)
 {$sub_np(NP) /future $act(DUE_TASK)}
 :: realize-only
 .
+; A walk made to do something, said with what it was for: "I was coming up Bond Street to light Cooper's
+; Passage", "I went to the Red Lion to buy beer".
+" $sub_np(NP) $verb(VERB|be) coming up $route(ROUTE) to $purpose(PURPOSE) "
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+:: realize-only progressive
+.
+" $sub_np(NP) $verb(VERB|go) to $dest(NP) to $purpose(PURPOSE) "
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+:: realize-only
+.
+; A man walking out of a way he was in onto a street: "a man came out of Cooper's Passage, onto Bond
+; Street".
+" $sub_np(NP) $verb(VERB|come) out of $from(OUT_OF) ++, onto $dest(ROUTE) "
+{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|step) out of $from(OUT_OF) ++, onto $dest(ROUTE) "
+{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+:: realize-only colloquial
+.
+" $sub_np(NP) $verb(VERB|emerge) from $from(OUT_OF) ++, onto $dest(ROUTE) "
+{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+:: realize-only elaborated
+.
+; A man walking from one way into another: "he turned down Tanner's Row".
+" $sub_np(NP) $verb(VERB|turn) down $dest(ROUTE) "
+{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(ROUTE)}
+:: realize-only
+.
 ; A man leaving a way he was in, where he went left unsaid: "a man came out of Cooper's Passage".
 " $sub_np(NP) $verb(VERB|come) out of $from(OUT_OF) "
 {$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}

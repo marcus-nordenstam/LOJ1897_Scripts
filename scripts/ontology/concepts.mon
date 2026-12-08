@@ -877,6 +877,9 @@
       (rebuff-leave-taking (.msg-construal insult)))
     (did-not-know)
     (already-knew)
+    ; An act told with what it was done for, "I was coming up Bond Street to light Cooper's Passage":
+    ; (formulaic in-order-to <act> <purpose>).
+    (in-order-to)
     (introduction)
     (probe)
     (yes-its)

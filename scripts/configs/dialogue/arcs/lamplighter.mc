@@ -14,6 +14,8 @@
 
 (define-const k-lamplighter-sighting-min 13)
 
+(define-const k-lamplighter-turned-min 12.5)
+
 (define-const k-lamplighter-man-gone-min 12)
 
 (define-const k-lamplighter-found-min 8)
@@ -94,16 +96,20 @@
       (else (bind (o /invent [k human]) ?ln-dead)))
   (bind (o /invent [k human]) ?ln-man)
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min) (debug-seen {?ln-man gender [k male]}))
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
-    (debug-implant-act {@self go-to ?ln-passage @nothing /at ?ln-bond}
-                       (lamplighter-minutes-ago k-lamplighter-walk-began-min) /succ))
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
-    (debug-seen {?ln-man go-to ?ln-row @nothing /at ?ln-passage} ?ln-tree)): ?ln-walk
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-man-gone-min)
-    (end-belief ?ln-walk))
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-lit-min)
     (debug-implant-act {@self LIGHT ?ln-lamp /at ?ln-passage}
-                       (lamplighter-minutes-ago k-lamplighter-lit-min) /succ))
+                       (lamplighter-minutes-ago k-lamplighter-lit-min) /succ)): ?ln-lit
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
+    (debug-implant-act {@self go-to ?ln-passage @nothing /at ?ln-bond}
+                       (lamplighter-minutes-ago k-lamplighter-walk-began-min) /succ)): ?ln-going
+  (add-causes ?ln-going ?ln-lit)
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
+    (debug-seen {?ln-man WALK ?ln-bond /at ?ln-passage} ?ln-tree)): ?ln-out
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-turned-min)
+    (end-belief ?ln-out)
+    (debug-seen {?ln-man WALK ?ln-row /at ?ln-bond} ?ln-tree)): ?ln-down
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-man-gone-min)
+    (end-belief ?ln-down))
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-found-min)
     (debug-seen {?ln-dead condition [k dead]})
     (debug-seen {?ln-dead near ?ln-warehouse})

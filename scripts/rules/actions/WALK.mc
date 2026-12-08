@@ -49,6 +49,7 @@
       (else (relocate @self ?dest))))
 
 (action {@self WALK ?dest}:?WALK
+  (flags happening movement)
   (construed-act exertion-act)
   (motor legs-motor)
   (tar @excl)
