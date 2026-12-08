@@ -4,17 +4,52 @@
 ; Its content is what he holds and nothing else; how it is said is his voice's.
 ; ----------------------------------------------------------------------------
 
-; (report-of ?focus) - the report @self makes of ?focus: his find of ?focus where he came on it, with
-; the state he found it in, else the crime ?focus did to him. @nothing when he holds neither.
-(define-func report-of (?focus)
+; (report-of ?focus ?listener) - the report @self makes to ?listener of ?focus: his find of ?focus
+; (find-report), else the crime ?focus did to him. @nothing when he holds neither.
+(define-func report-of (?focus ?listener)
   (bind (any {@self DISCOVER ?focus /ever}) ?find)
   (bind (any {?focus (flag-labels reportable-crime) @self /ever}) ?crime)
-  (bind (clausify ?find) ?found)
-  (bind (clausify (any {?focus condition ?})) ?state)
-  (bind (clausify ?crime) ?done)
-  (cond (case (substantial ?find) (msg /utterable ?found ?state))
-        (case (substantial ?crime) (msg /utterable ?done))
+  (cond (case (substantial ?find) (find-report ?find ?listener))
+        (case (substantial ?crime) (msg /utterable (clausify ?crime)))
         (else @nothing)))
+
+; (find-report ?find ?listener) - what @self tells ?listener of his find ?find of a dead man, by what he
+; takes ?listener to know (crime_report_plan.md 3.2): a man ?listener knows is named, with the state he
+; was found in; any other is introduced as a body where he found it, then, when @self holds his name,
+; who he is - the bond @self stood in to him, else who-is - "I have found a body in Cooper's Passage.
+; It's a fellow named Walter Pike, an acquaintance."
+(define-func find-report (?find ?listener)
+  (bind ?find.target ?dead)
+  (bind (place-of ?find) ?fr-place)
+  (bind (kind ?dead) ?fr-kind)
+  (bind (any {?dead name ? /ever}) ?fr-named)
+  (bind (held-bond ?dead) ?fr-bond)
+  (bind (cond (case (substantial ?fr-bond) (clausify ?fr-bond)) (else (who-is ?dead ?listener))) ?fr-who)
+  (bind (flip (eq ?fr-who @unknown) @nothing ?fr-who) ?fr-who)
+  (bind (flip (substantial ?fr-place)
+              (quote {@self /past DISCOVER (o ?fr-kind {@o /pres condition [k dead]}) /at ?fr-place})
+              (quote {@self /past DISCOVER (o ?fr-kind {@o /pres condition [k dead]})}))
+        ?fr-body)
+  (cond (case (takes-to-know ?listener ?dead)
+          (msg /utterable (clausify ?find) (clausify (any {?dead condition ?}))))
+        (case (substantial ?fr-named)
+          (msg /utterable ?fr-body (formulaic identify ?fr-named.target ?fr-who)))
+        (else (msg /utterable ?fr-body))))
+
+; (held-bond ?man) - the bond @self stands or stood in to ?man, one his death ended included; @nothing
+; for none.
+(define-func held-bond (?man)
+  (bind @nothing ?hb-bond)
+  (for-each ?held (every {@self ? ?man /ever})
+    (if (bond-label ?held.label) (then (bind ?held ?hb-bond) (break))))
+  ?hb-bond)
+
+; (takes-to-know ?listener ?man) - @self takes ?listener to know ?man: he holds the two acquainted, or
+; ?listener told his name.
+(define-func takes-to-know (?listener ?man)
+  (or (substantial (any {?listener (labels-named-under [k acquaintance-ties]) ?man}))
+      (substantial (any {?man (labels-named-under [k acquaintance-ties]) ?listener}))
+      (knows-of ?listener (clausify (any {?man name ? /ever})))))
 
 ; (report-told ?report ?listener) - @self takes ?listener to know every fact ?report says: a fact he
 ; holds no word of is untold.

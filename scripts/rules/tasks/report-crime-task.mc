@@ -1,11 +1,11 @@
 ; ----------------------------------------------------------------------------
 ; report-crime ?focus - @self reports a crime to the law: one done to him by ?focus that he
 ; REMEMBERS ({?focus <reportable-crime act> @self}), or ?focus, a man he came on dead
-; (reflexes/report-crime-reflex.mc). What he reports is (report-of ?focus) (funcs/report.mc).
+; (reflexes/report-crime-reflex.mc). What he reports is (report-of ?focus ?listener) (funcs/report.mc).
 ; A world with a PLAYER: the law is the player, and the report is told him in person, wherever
 ; he is (Merlin docs/plans/crime_report_plan.md R1), within the crime report it makes
-; (make-crime-report) - he means to say it to him, and the say driver seeks him out and hails him
-; with it; once told, he stays in the report while the two talk, the talk about what he reports
+; (make-crime-report) - he owes it him, and the say driver seeks him out and hails him with it;
+; once told, he stays in the report while the two talk, the talk about what he reports
 ; (report-matter), and it is over when their talk is. A world with NONE (the historical sim):
 ; @self walks to a police station he knows and FILES the crime-report-letter there (a
 ; discoverable record players later read), plus a {@self suspect ?focus} belief for a named live
@@ -19,24 +19,25 @@
   (lint-waive task-no-preparation)
   (tar ?)
   (and
-    ; told in person, to the player: the report is drawn up once, kept on the task's board, and
-    ; meant for him until he knows all it says
+    ; told in person, to the player: the report is drawn up once, kept on the task's board, and owed
+    ; him (drivers/say-obligation-driver.mc) until a line of @self's has told him all it says
     (try
       (when (and (substantial (the-player)) (not (bb-any ?report-crime bbk-report))))
       (effects
-        (bind (report-of ?focus) ?report)
-        (if (substantial ?report) (then (bb-write ?report-crime bbk-report ?report)))))
+        (bind (observe (the-player)) ?player)
+        (bind (report-of ?focus ?player) ?report)
+        (if (substantial ?report)
+            (then (bb-write ?report-crime bbk-report ?report)
+                  (begin-belief {@self obligation {@self SAY ?report ?player} ?player /caused_by ?report-crime})))))
     (try
       (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)))
       (effects
         (bind (observe (the-player)) ?player)
-        (bind (bb-read ?report-crime bbk-report) ?report)
-        (cond (case (not (report-told ?report ?player))
-                (maintain-intent {@self intent {@self SAY ?report ?player}}))
-              (case (unsubstantial (shared-talk ?player))
-                (leave-role (bb-read ?report-crime bbk-crime-report) [k reporter])
-                (bb-clear ?report-crime bbk-report)
-                (set-outcome ?report-crime /succ)))))
+        (if (and (report-told (bb-read ?report-crime bbk-report) ?player) (unsubstantial (shared-talk ?player)))
+            (then
+              (leave-role (bb-read ?report-crime bbk-crime-report) [k reporter])
+              (bb-clear ?report-crime bbk-report)
+              (set-outcome ?report-crime /succ)))))
     ; written, for the record
     (try
       (role ?focus {?focus (flag-labels reportable-crime) @self /ever}

@@ -222,7 +222,8 @@
 
 ; (hail-opening ?partner) - the line @self opens his hail of ?partner with: urgent news he means to tell
 ; him (urgent-line) is said AS the opening, so ?partner hears it the moment he is hailed, before he takes
-; the hail up or turns it down; else a thing he means to offer him, said as a give (a payment or a gift,
+; the hail up or turns it down, the title of an office he holds ?partner in first, and what has just been
+; done told as news, "Inspector, I have found a body"; else a thing he means to offer him, said as a give (a payment or a gift,
 ; never a bribe), so ?partner hears what the hail is for; else a greeting. What the line is decides it,
 ; never what it is worth.
 (define-func hail-opening (?partner)
@@ -233,7 +234,8 @@
     (bind ?act.target ?line)
     (if (and (not (hail-own-intent ?intent)) (urgent-line ?line))
         (then
-          (bind (formulaic opening-phrase urgent_news ?line) ?opening)
+          (bind (office-title ?partner) ?title)
+          (bind (set-msg-rider (formulaic opening-phrase urgent_news ?title ?line) aspect perfect) ?opening)
           (bind @nothing ?give)
           (break)))
     (if (and (matches ?line (formulaic offer ?..)) (not (matches ?line (formulaic offer hush))))
@@ -243,10 +245,11 @@
   ?opening)
 
 ; (urgent-line ?msg) - the line ?msg tells a fact whose value is urgent (the urgent flag, ontology
-; concepts.mon): news that those close to whom it befell must hear now - a death.
+; concepts.mon), or names a man or thing by one, "a body": news that those close to whom it befell must
+; hear now - a death.
 (define-func urgent-line (?msg)
   (bind @false ?urgent)
-  (for-each ?fact (said-clauses ?msg)
+  (for-each ?fact (concat (said-clauses ?msg) (described-clauses ?msg))
     (if (and (is-kind ?fact.target) (has-flag ?fact.target urgent))
         (then (bind @true ?urgent) (break))))
   ?urgent)

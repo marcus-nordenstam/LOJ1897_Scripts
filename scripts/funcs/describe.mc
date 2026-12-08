@@ -78,13 +78,13 @@
         (else (kind ?man))))
 
 ; (tells-death ?line ?man) - the line ?line tells that ?man is dead, or tells of coming upon him dead (a
-; DISCOVER of him): he is said by the name he had, never as "the late" in the very line that tells it -
-; a man is never described by the fact the line tells.
+; DISCOVER of him, he himself its target, never a description of one): he is said by the name he had,
+; never as "the late" in the very line that tells it - a man is never described by the fact the line tells.
 (define-func tells-death (?line ?man)
   (bind @false ?tells)
   (for-each ?fact (said-clauses ?line)
     (if (or (and (eq ?fact.subject ?man) (eq ?fact.label condition) (eq ?fact.target [k dead]))
-            (and (eq ?fact.target ?man) (eq ?fact.label DISCOVER)))
+            (and (is-object ?fact.target) (eq ?fact.target ?man) (eq ?fact.label DISCOVER)))
         (then (bind @true ?tells) (break))))
   ?tells)
 

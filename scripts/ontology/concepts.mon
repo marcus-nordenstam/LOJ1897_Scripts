@@ -885,6 +885,9 @@
     (with-scene)
     ; A blessing on the dead the speaker held dear, said after telling of his death: "God rest him".
     (god-rest)
+    ; Who a man the line introduced is, his name and who he is to the speaker: "It's a fellow named
+    ; Walter Pike, an acquaintance" - (formulaic identify <name> <who>).
+    (identify)
     (introduction)
     (probe)
     (yes-its)
@@ -922,10 +925,12 @@
     ; How a man is spoken of who is no kin or intimate of the speaker: the honorific before his surname
     ; (funcs/address.mc term-of-reference), worded by the pack (kinds.mkind).
     (honorific
-      (.. mister-honorific missus-honorific miss-honorific doctor-honorific reverend-honorific constable-honorific
-                inspector-honorific
-                professor-honorific sir-honorific lady-honorific lord-honorific duke-honorific duchess-honorific
-                captain-honorific major-honorific colonel-honorific))
+      (.. mister-honorific missus-honorific miss-honorific sir-honorific lady-honorific lord-honorific duke-honorific
+                duchess-honorific)
+      ; The honorific of an office, said alone to the man who holds it: "Inspector, I have found a body".
+      (office-honorific
+        (.. doctor-honorific reverend-honorific constable-honorific inspector-honorific professor-honorific
+                  captain-honorific major-honorific colonel-honorific)))
     ; An honour the crown gave: a knighthood or baronetcy ("Sir Arthur"), or a peerage, held by its
     ; holder's own peerage name ("Lord Ashford", "the Duke of Bedford") - (state honour), (state
     ; peerage).

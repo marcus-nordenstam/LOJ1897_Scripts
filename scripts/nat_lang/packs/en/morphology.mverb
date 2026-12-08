@@ -163,6 +163,12 @@ aux /iter = keep
 aux /due = have to
 ; An act a production says in a mood, $x(ST|/mood|/will), is said after that mood's aux: "will pay".
 aux /will = will
+; News of what has just been done ([/aspect perfect]) is said in the perfect, "I have found a body":
+; have, then the participle - the verb's past form unless it lists its own. A verb listing `-` is said
+; in the present instead: "there is a body".
+aux /perf = have
+verb come     /perf = come
+verb be       /perf = -
 verb *        /prog = *ing
 verb come     /prog = coming
 verb step     /prog = stepping

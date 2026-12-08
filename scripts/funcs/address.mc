@@ -68,6 +68,12 @@
         (case (substantial ?father) (flip ?woman [k lady-honorific] [k lord-honorific]))
         (else @nothing)))
 
+; (office-title ?person) - the title @self calls ?person by, said alone before what he tells him: the
+; honorific of an office @self holds him in, "Inspector"; @nothing for none.
+(define-func office-title (?person)
+  (bind (what-honorific ?person) ?title)
+  (flip (and (is-kind ?title) (is-a ?title [k office-honorific])) ?title @nothing))
+
 ; The honorific said before ?person's surname: his office's - a physician's Dr, a priest's the Reverend
 ; Mr, a constable's, a detective's Inspector, a professor's, an officer's rank - else his sex's and, for
 ; a woman, whether she is married; @nothing when @self holds neither. A surgeon is Mr, as English

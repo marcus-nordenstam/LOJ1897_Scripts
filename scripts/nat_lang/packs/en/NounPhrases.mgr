@@ -74,6 +74,12 @@ _
 (o [k human] {@o /pres gender [k male]})
 .
 
+; A man come upon dead, introduced to one not taken to know him: "I have found a body in Cooper's Passage".
+"a body"
+(o [k human] {@o /pres condition [k dead]})
+:: realize-only
+.
+
 ; An un-named object known only by its kind, e.g. an unnamed relative.
 "a $kind(KIND)"
 (o $kind(KIND))
