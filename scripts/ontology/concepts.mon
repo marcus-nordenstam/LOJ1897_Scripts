@@ -476,7 +476,14 @@
       ; abs object the giver invents as he makes his offer. It is known by its offer record on its
       ; public board, the giver and the man offered (funcs/exchange.mc), and it is done in words in
       ; the talk, so it is part of it. The giver's give makes it as it starts (make-exchange).
-      (exchange (.make make-exchange) (.primary (.role giver give) (.role receiver receive))))
+      (exchange (.make make-exchange) (.primary (.role giver give) (.role receiver receive)))
+
+      ; A crime report - a man reporting a crime to the law, the player wherever he is (Merlin
+      ; docs/plans/crime_report_plan.md): ONE activity a reporter's report-crime makes as it starts
+      ; (make-crime-report, funcs/report.mc), its men its participants, the reporter and the law.
+      ; His talk with the law is part of it, as is the walking his reporting takes him on.
+      (crime-report (.make make-crime-report) (.primary (.role reporter report-crime)) (.allows talk go-to)
+        (.decorations (.states participant))))
 
     ; Families - a couple and their children, a mental object in each mind that knows of it,
     ; known by who is in it ({<family> member <person>}). A man holds the family he was born into,
@@ -624,7 +631,7 @@
   ; The part a man takes in an activity, {@self take-part <activity> <role>}: how he comes to hold it
   ; and its own acts are declared on each activity kind (.primary ..), per role.
   (activity-role
-    (.. worker customer giver receiver diner))
+    (.. worker customer giver receiver diner reporter))
 
   ; level grades a human, or a job / org-pos - the seniority WITHIN a position,
   ; orthogonal to the job KIND. A trainee clerk is {@self job ?j} + {?j level trainee}.

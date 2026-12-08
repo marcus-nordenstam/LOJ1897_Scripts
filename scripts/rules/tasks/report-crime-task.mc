@@ -3,12 +3,15 @@
 ; REMEMBERS ({?focus <reportable-crime act> @self}), or ?focus, a man he came on dead
 ; (reflexes/report-crime-reflex.mc). What he reports is (report-of ?focus) (funcs/report.mc).
 ; A world with a PLAYER: the law is the player, and the report is told him in person, wherever
-; he is (Merlin docs/plans/crime_report_plan.md R1) - he means to say it to him, and the say
-; driver seeks him out and hails him with it. A world with NONE (the historical sim): @self walks
-; to a police station he knows and FILES the crime-report-letter there (a discoverable record
-; players later read), plus a {@self suspect ?focus} belief for a named live culprit; literacy
-; required. The ended {@self report-crime ?focus} belief IS the report memory and the re-report
-; dedup. Already reported, nothing stolen, illiterate, or no known station -> abandon.
+; he is (Merlin docs/plans/crime_report_plan.md R1), within the crime report it makes
+; (make-crime-report) - he means to say it to him, and the say driver seeks him out and hails him
+; with it; once told, he stays in the report while the two talk, the talk about what he reports
+; (report-matter), and it is over when their talk is. A world with NONE (the historical sim):
+; @self walks to a police station he knows and FILES the crime-report-letter there (a
+; discoverable record players later read), plus a {@self suspect ?focus} belief for a named live
+; culprit; literacy required. The ended {@self report-crime ?focus} belief IS the report memory
+; and the re-report dedup. Already reported, nothing stolen, illiterate, or no known station ->
+; abandon.
 ; ----------------------------------------------------------------------------
 
 (task {@self report-crime ?focus}:?report-crime
@@ -28,10 +31,16 @@
       (effects
         (bind (observe (the-player)) ?player)
         (bind (bb-read ?report-crime bbk-report) ?report)
-        (if (report-told ?report ?player)
-            (then (bb-clear ?report-crime bbk-report)
-                  (set-outcome ?report-crime /succ))
-            (else (maintain-intent {@self intent {@self SAY ?report ?player}})))))
+        (cond (case (not (report-told ?report ?player))
+                (maintain-intent {@self intent {@self SAY ?report ?player}}))
+              (case (unsubstantial (shared-talk ?player))
+                (bb-clear ?report-crime bbk-report)
+                (set-outcome ?report-crime /succ)))))
+    ; a talk he takes part in with the player while he reports is about what he reports
+    (try
+      (role ?talk [k talk] {?talk participant @self}
+        (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)))
+        (effects (report-matter ?talk ?focus))))
     ; written, for the record
     (try
       (role ?focus {?focus (flag-labels reportable-crime) @self /ever}

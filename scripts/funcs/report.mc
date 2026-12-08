@@ -24,3 +24,29 @@
     (if (not (knows-of ?listener (clausify ?fact)))
         (then (bind @false ?told) (break))))
   ?told)
+
+; (make-crime-report ?report-crime ?within) - the crime report @self's report-crime makes as it starts,
+; made once and kept on its board: he its reporter, the player, the law he reports to, its other
+; participant (R1: the one world read a report makes). With no player there is no report to make: the
+; letter is written alone. @nothing then.
+(define-func make-crime-report (?report-crime ?within)
+  (bind (bb-any ?report-crime bbk-crime-report) ?mcr-report)
+  (if (and (unsubstantial ?mcr-report) (substantial (the-player)))
+      (then (bind (share-object (o /invent [k crime-report])) ?mcr-report)
+            (bind (observe (the-player)) ?mcr-law)
+            (begin-belief {?mcr-report participant @self})
+            (begin-belief {?mcr-report participant ?mcr-law})
+            (take-role ?mcr-report [k reporter])
+            (bb-write ?report-crime bbk-crime-report ?mcr-report)))
+  ?mcr-report)
+
+; (report-matter ?talk ?focus) - ?talk, a talk @self takes part in within his crime report, is about the
+; matter he reports: its then and there are those of his find of ?focus, as a line naming them would
+; make them, unless a line of the talk has named its own.
+(define-func report-matter (?talk ?focus)
+  (bind (any {@self DISCOVER ?focus /ever}) ?rm-find)
+  (if (and (substantial ?rm-find) (not (bb-any ?talk bbk-when)))
+      (then (bind (interval (start-time ?rm-find) (end-time ?rm-find)) ?rm-when)
+            (bind (place-of ?rm-find) ?rm-where)
+            (bb-write ?talk bbk-when ?rm-when)
+            (bb-write ?talk bbk-where ?rm-where))))

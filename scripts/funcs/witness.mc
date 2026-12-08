@@ -202,6 +202,10 @@
 ; every one of them, he has nothing of his own to tell: "Only what you told me: that ..". @nothing when
 ; there is nothing to tell.
 (define-func acts-teller (?acts ?riders ?asker)
+  (acts-teller-up-to ?acts ?riders ?asker k-told-beats))
+
+; (acts-teller-up-to ?acts ?riders ?asker ?most) - acts-teller telling at most ?most beats.
+(define-func acts-teller-up-to (?acts ?riders ?asker ?most)
   (bind (msg /utterable /reply ?riders) ?told)
   (bind (eq (msg-rider ?told aspect) progressive) ?progressive)
   (bind (formulaic /reply response only-told) ?only)
@@ -210,7 +214,7 @@
   (bind 0 ?beats)
   (bind 0 ?theirs)
   (bind @nothing ?last-when)
-  (repeat k-told-beats
+  (repeat ?most
     (bind @nothing ?next)
     (for-each ?act ?acts
       (if (and (beat-first ?act ?acts ?progressive)
@@ -375,3 +379,23 @@
 ; How many acts of one run a witness tells as what kept going on, not what was going on: two
 ; glasses are "she was drinking claret", three "she kept drinking claret".
 (define-const k-kept-times 3)
+
+(define-const k-what-happened-margin-minutes 10)
+
+; (what-happened ?asker ?when) - "what happened?": the account @self gives of the matter at hand, ?when
+; (the talk's then), from k-what-happened-margin-minutes before it to as long after: his own acts and
+; those he saw others do, only the happenings (acts flagged happening: crimes, movement, strong
+; physical acts), told to ?asker in the order they began, every one of them - what is too fine for
+; the account is left out by the flag, never by a count.
+(define-func what-happened (?asker ?when)
+  (happened-teller ?asker <happenings (around ?when k-what-happened-margin-minutes)>))
+
+; (around ?when ?minutes) - the interval ?when spans, widened by ?minutes on either side.
+(define-func around (?when ?minutes)
+  (interval (- (start-time ?when) (seconds ?minutes min)) (+ (end-time ?when) (seconds ?minutes min))))
+
+; (happened-teller ?asker ?happenings) - the happenings ?happenings describes, each the top of its
+; chain, told to ?asker in the order they began.
+(define-func happened-teller (?asker ?happenings)
+  (bind (top-acts ?happenings) ?acts)
+  (acts-teller-up-to ?acts [] ?asker (count ?acts)))

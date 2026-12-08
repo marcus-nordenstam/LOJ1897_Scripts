@@ -151,10 +151,12 @@
 
 ; (takes-part ?other ?activity) - ?other takes part in ?activity, as @self knows it: a talk's participant,
 ; or one whose hail is filed into it, which makes him one while it stands; an exchange's giver or the man
-; offered; else by being where it is held (present-at).
+; offered; a crime report's participant, its reporter or the law; else by being where it is held
+; (present-at).
 (define-func takes-part (?other ?activity)
   (cond (case (is-a ?activity [k talk]) (or (in-talk ?other ?activity) (hailing-into ?other ?activity)))
         (case (is-a ?activity [k exchange]) (in-list (exchange-men ?activity) ?other))
+        (case (is-a ?activity [k crime-report]) (substantial (any {?activity participant ?other})))
         (else (present-at ?other ?activity))))
 
 ; (activity-men ?activity) - the men taking part in ?activity as @self knows them: an exchange's by its

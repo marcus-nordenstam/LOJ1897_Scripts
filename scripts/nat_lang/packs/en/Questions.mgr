@@ -742,6 +742,11 @@
 "what happened [next|after that|then]"
 (what-next ?_you ?_then)
 .
+; What happened about the matter at hand, the talk's then: the happenings he did and saw, in the
+; order they began (funcs/witness.mc what-happened).
+"what happened"
+(what-happened ?_I ?_then)
+.
 
 ; --- 11. WITNESS: what a man had on --------------------------------------------
 ; Whatever the man saw him wearing at the time asked about (?_then when the question names none):
@@ -837,6 +842,9 @@
 ; thing asked for - "tell me your name". The MC is the direct question's.
 "[your name|what your name is]"
 (what-name ?_you [/pres])
+.
+"what happened"
+(what-happened ?_I ?_then)
 .
 "[your age|how old you are]"
 (how-old ?_you)

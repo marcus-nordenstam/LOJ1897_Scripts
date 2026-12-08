@@ -39,8 +39,8 @@
    (o /invent [k warehouse] [a _ _ _ _ warehouse _ _ _ the old warehouse])])
 
 ; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to
-; the passage, the man he saw leave it and go off toward Tanner's Row, and the dead man he came on in
-; it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
+; the passage, the man he saw come out of it walking off toward Tanner's Row until he lost sight of
+; him, and the dead man he came on in it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
 ; does not know.
 (define-func lamplighter-night (?named)
   (enter-mind (cast lamplighter))
@@ -60,9 +60,9 @@
     (debug-implant-act {@self go-to ?ln-passage @nothing /at ?ln-bond}
                        (lamplighter-minutes-ago k-lamplighter-walk-began-min) /succ))
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
-    (debug-seen {?ln-man DEPART /at ?ln-passage}))
+    (debug-seen {?ln-man go-to ?ln-row @nothing /at ?ln-passage})): ?ln-walk
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-man-gone-min)
-    (debug-seen {?ln-man go-to ?ln-row @nothing /at ?ln-bond}))
+    (end-belief ?ln-walk))
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-found-min)
     (debug-seen {?ln-dead condition [k dead]})
     (debug-seen {?ln-dead near ?ln-warehouse})
