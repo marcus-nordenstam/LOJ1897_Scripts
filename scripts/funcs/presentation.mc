@@ -66,6 +66,79 @@
         (case (table-match npc_default_spawns gender ?g class any file ?catch-all) ?catch-all)
         (else @nothing)))
 
+; How far a man's lips and jaw commit to each viseme as he speaks, 1 for an average speaker: the host
+; asks once as it presents him, and whatever he does not hold leaves the dial at an average speaker's.
+(define-table speech_style_by_class
+  (fields class lips jaw)
+  (record [k upper]  1.15 0.9)
+  (record [k middle] 1.0  1.0)
+  (record [k lower]  0.85 1.05))
+
+(define-const k-average-speech-dial 1.0)
+(define-const k-speech-dial-min 0.5)
+(define-const k-speech-dial-max 1.6)
+(define-const k-oratory-speech-lips 0.15)
+(define-const k-oratory-speech-jaw 0.1)
+(define-const k-manual-speech-lips -0.1)
+(define-const k-manual-speech-jaw 0.0)
+(define-const k-temperament-speech-gain 0.4)
+(define-const k-female-speech-jaw 0.9)
+
+(define-func speech-class ()
+  (bind @nothing ?sc-class)
+  (if {@self class-situation ?sc-band}
+      (then (bind ?sc-band ?sc-class)))
+  ?sc-class)
+
+(define-func speech-class-lips ()
+  (bind (speech-class) ?scl-class)
+  (flip (table-match speech_style_by_class class ?scl-class lips ?scl-lips) ?scl-lips k-average-speech-dial))
+
+(define-func speech-class-jaw ()
+  (bind (speech-class) ?scj-class)
+  (flip (table-match speech_style_by_class class ?scj-class jaw ?scj-jaw) ?scj-jaw k-average-speech-dial))
+
+(define-func speech-calling-shift (?oratory ?manual)
+  (bind (any {@self job ?}) ?scs-held)
+  (bind (flip (is-belief ?scs-held) ?scs-held.target @nothing) ?scs-job)
+  (cond (case (not (is-object ?scs-job)) 0.0)
+        (case (or (is-a ?scs-job [k performer]) (is-a ?scs-job [k priest]) (is-a ?scs-job [k preacher])
+                  (is-a ?scs-job [k lecturer]) (is-a ?scs-job [k professor]) (is-a ?scs-job [k teacher])
+                  (is-a ?scs-job [k solicitor]))
+              ?oratory)
+        (case (or (is-a ?scs-job [k factory-worker]) (is-a ?scs-job [k farmer]) (is-a ?scs-job [k gardener])
+                  (is-a ?scs-job [k lamplighter]) (is-a ?scs-job [k vagrant]))
+              ?manual)
+        (else 0.0)))
+
+(define-func /speech-lips speech-lips (?who)
+  (enter-mind ?who)
+  (any {@self orderliness ?sl-order=0.5})
+  (any {@self politeness ?sl-polite=0.5})
+  (any {@self withdrawal ?sl-withdrawn=0.5})
+  (bind (clamp (+ (speech-class-lips)
+                  (speech-calling-shift k-oratory-speech-lips k-manual-speech-lips)
+                  (* k-temperament-speech-gain (+ (- ?sl-order 0.5) (- ?sl-polite 0.5) (- 0.5 ?sl-withdrawn))))
+               k-speech-dial-min k-speech-dial-max)
+        ?sl-dial)
+  (exit-mind)
+  ?sl-dial)
+
+(define-func /speech-jaw speech-jaw (?who)
+  (attr ?who gender): ?sj-sex
+  (enter-mind ?who)
+  (any {@self assertiveness ?sj-assert=0.5})
+  (any {@self enthusiasm ?sj-enthused=0.5})
+  (any {@self withdrawal ?sj-withdrawn=0.5})
+  (bind (clamp (* (flip (eq ?sj-sex [k female]) k-female-speech-jaw 1.0)
+                  (+ (speech-class-jaw)
+                     (speech-calling-shift k-oratory-speech-jaw k-manual-speech-jaw)
+                     (* k-temperament-speech-gain (+ (- ?sj-assert 0.5) (- ?sj-enthused 0.5) (- 0.5 ?sj-withdrawn)))))
+               k-speech-dial-min k-speech-dial-max)
+        ?sj-dial)
+  (exit-mind)
+  ?sj-dial)
+
 ; ----------------------------------------------------------------------------
 ; THE PRESENTATION WALL - funcs only a presenting host implements.
 ;
