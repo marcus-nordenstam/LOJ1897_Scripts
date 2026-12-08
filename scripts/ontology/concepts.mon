@@ -38,7 +38,8 @@
         ; close-ties: the ties that owe each other a death's news - his parents, children and siblings,
         ; the step-relations with them, his spouse, betrothed and lover, and a close friend - read by
         ; the duty, never by a feeling.
-        close-ties))
+        close-ties
+        expressive))          ; an act that shows what he feels, his face, never a deed he recounts
 
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
   ; the sky is a quality, its own value kind.

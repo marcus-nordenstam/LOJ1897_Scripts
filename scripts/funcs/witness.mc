@@ -14,14 +14,16 @@
   (and (unsubstantial (caused-by ?act {?act.subject ? ? /task /ever}))
        (unsubstantial (caused-by ?act {?act.subject ? ? /action /ever}))))
 
-; The acts the man holds that the description ?acts asks, each the top of its chain.
+; The deeds the man holds that the description ?acts asks, each the top of its chain: what shows
+; on his face is no deed he recounts.
 (define-func top-acts (?acts)
-  (every ?acts (where (and (is-act @o) (top-act @o)))))
+  (every ?acts (where (and (is-act @o) (top-act @o) (not (has-flag @o expressive))))))
 
 ; The acts the man holds that the description ?seen asks, done by anyone but himself, each the top of
 ; its chain.
 (define-func acts-seen (?seen)
-  (every ?seen (where (and (is-object @o.subject) (!= @o.subject @self) (is-act @o) (top-act @o)))))
+  (every ?seen (where (and (is-object @o.subject) (!= @o.subject @self) (is-act @o) (top-act @o)
+                            (not (has-flag @o expressive))))))
 
 ; What ?who was doing during ?when, as the man holds it.
 (define-func doing-during (?who ?when)
