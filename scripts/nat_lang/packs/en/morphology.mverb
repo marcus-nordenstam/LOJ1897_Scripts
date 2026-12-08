@@ -115,6 +115,9 @@ verb step     /past = stepped
 verb emerge   /pres = emerges
 verb emerge   /past = emerged
 
+verb enter    /pres = enters
+verb enter    /past = entered
+
 verb see      /pres = sees
 verb see      /past = saw
 

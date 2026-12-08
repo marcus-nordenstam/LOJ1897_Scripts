@@ -1292,10 +1292,19 @@ $form(FORM)
 {$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
 :: realize-only elaborated
 .
-; A man walking from one way into another: "he turned down Tanner's Row".
-" $sub_np(NP) $verb(VERB|turn) down $dest(ROUTE) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(ROUTE)}
+; A man walking from one way onto a road, a street or a row: "he turned down Tanner's Row".
+" $sub_np(NP) $verb(VERB|turn) down $dest(ON_WAY) "
+{$sub_np(NP) /past WALK $dest(ON_WAY) /at $from(ROUTE)}
 :: realize-only
+.
+; A man walking into a way he is in, a passage, a lane or an alley: "I entered the passage".
+" $sub_np(NP) $verb(VERB|enter) $dest(OUT_OF) "
+{$sub_np(NP) /past WALK $dest(OUT_OF) /at $from(ROUTE)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|go) into $dest(OUT_OF) "
+{$sub_np(NP) /past WALK $dest(OUT_OF) /at $from(ROUTE)}
+:: realize-only colloquial
 .
 ; A man leaving a way he was in, where he went left unsaid: "a man came out of Cooper's Passage".
 " $sub_np(NP) $verb(VERB|come) out of $from(OUT_OF) "

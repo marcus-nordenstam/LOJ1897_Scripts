@@ -10,6 +10,8 @@
 
 (define-const k-lamplighter-walk-ended-min 10)
 
+(define-const k-lamplighter-entered-min 10.5)
+
 (define-const k-lamplighter-lit-min 9)
 
 (define-const k-lamplighter-sighting-min 13)
@@ -103,6 +105,10 @@
     (debug-implant-act {@self go-to ?ln-passage @nothing /at ?ln-bond}
                        (lamplighter-minutes-ago k-lamplighter-walk-began-min) /succ)): ?ln-going
   (add-causes ?ln-going ?ln-lit)
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
+    (debug-implant-act {@self WALK ?ln-passage /at ?ln-bond}
+                       (lamplighter-minutes-ago k-lamplighter-entered-min) /succ)): ?ln-entering
+  (add-causes ?ln-entering ?ln-going)
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
     (debug-seen {?ln-man WALK ?ln-bond /at ?ln-passage} ?ln-tree)): ?ln-out
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-turned-min)

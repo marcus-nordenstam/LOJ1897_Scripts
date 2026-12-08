@@ -449,16 +449,102 @@ $person(Q_NP)
 [address place-name _ number $number(NUM) street $street(PNAME) apartment _ floor _ room _]
 .
 
-; The way a walk is along: a path or a road by its name, "Bond Street".
+; The way a walk is along: a path or a road by its name, "Bond Street" - or by its kind, "the road", when
+; the line named it before and no other of its kind.
 :ROUTE
+
+"the $kind(KIND|/isa|road)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+
+"the $kind(KIND|/isa|street)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+
+"the $kind(KIND|/isa|row-road)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+
+"the $kind(KIND|/isa|lane)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+
+"the $kind(KIND|/isa|alley)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+
+"the $kind(KIND|/isa|passage-road)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+
+"the $kind(KIND|/isa|trail)"
+[address place $kind(KIND|/isa|trail) room _]
+:: realize-only named-before
+.
 
 "$where(ADDRESS)"
 [address $where(ADDRESS) place path room _]
 :: realize-only
 .
 
-; A way a man comes out of: one he is in, a passage, a lane or an alley, by its name.
+; A way a man is on: a road, a street or a row, by its name - or by its kind, "the road", when the line
+; named it before and no other of its kind.
+:ON_WAY
+
+"the $kind(KIND|/isa|road)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+
+"the $kind(KIND|/isa|street)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+
+"the $kind(KIND|/isa|row-road)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+
+"$where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+
+"$where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+
+"$where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+
+; A way a man comes out of: one he is in, a passage, a lane or an alley, by its name - or by its kind,
+; "the passage", when the line named it before and no other of its kind.
 :OUT_OF
+
+"the $kind(KIND|/isa|passage-road)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+
+"the $kind(KIND|/isa|lane)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+
+"the $kind(KIND|/isa|alley)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
 
 "$where(ADDRESS)"
 [address $where(ADDRESS) place passage-road room _]

@@ -461,14 +461,13 @@
 
 ; (happened-teller ?asker ?happenings) - the happenings ?happenings describes, told to ?asker in the
 ; order they began, as his account ([/aspect narrative]): ordered by its beats, no clock said. A
-; happening done for another is told too, with what it was for (account-beat); a movement made as
-; part of another is that movement, and what he did to talk with ?asker is the telling, not the account.
+; happening done for another is told too, with what it was for (account-beat): a walk with its purpose,
+; the step that ended it as where he came to. What he did to talk with ?asker is the telling, not the
+; account.
 (define-func happened-teller (?asker ?happenings)
   (bind (shared-talk ?asker) ?ht-talk)
   (bind (every ?happenings
                (where (and (is-act @o) (not (has-flag @o expressive))
-                           (not (and (has-flag @o movement)
-                                     (substantial (caused-by @o {? (flag-labels movement) ? /ever}))))
                            (unsubstantial (caused-by @o {@self attend-talk ?ht-talk /ever} /recurse)))))
         ?acts)
   (acts-teller-up-to ?acts [/aspect narrative] ?asker (count ?acts)))
