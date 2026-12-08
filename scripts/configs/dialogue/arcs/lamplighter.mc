@@ -133,6 +133,11 @@
   (introduced-as (cast lamplighter) ?lp-player [k detective])
   ?lp-player)
 
+; (lamplighter-at-corner) - Elias stands on Bond Street at the mouth of Cooper's Passage, by its lamp.
+(define-func lamplighter-at-corner ()
+  (lamplighter-places): ?lac-places
+  (relocate (cast lamplighter) (find-spot (cast lamplighter) [/near (nth 4 ?lac-places)])))
+
 ; (lamplighter-stranger-setup) - the dead man is nobody Elias knows.
 (define-func lamplighter-stranger-setup ()
   (lamplighter-cast)
@@ -151,6 +156,13 @@
 (define-func lamplighter-acquaintance-player-setup ()
   (lamplighter-acquaintance-setup)
   (lamplighter-player-beside))
+
+; (lamplighter-acquaintance-corner-setup) - Walter Pike, and Elias at the corner of Bond Street and
+; Cooper's Passage, the player in the pub: Elias must go to him to report it.
+(define-func lamplighter-acquaintance-corner-setup ()
+  (lamplighter-acquaintance-setup)
+  (lamplighter-player-beside)
+  (lamplighter-at-corner))
 
 ; (lamplighter-known-player-setup) - Walter Pike, and Elias takes the player to know him: an
 ; acquaintance of the player's, as Elias holds it.
