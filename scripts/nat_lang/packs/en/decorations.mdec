@@ -16,12 +16,12 @@ decoration seen-by:
   seen:yes              -> "I spotted " :: colloquial
   seen:yes              -> "I observed " :: elaborated
   *                     -> ""
-; Then: a beat of an account that goes on with the man the beat before was of - "then he turned down
-; Tanner's Row".
+; Then: a beat of an account that goes on with the man the beat before was of, right after him - "he
+; then turned down Tanner's Row".
 decoration sequel:
-  position: prefix
+  position: subject
   scope: beat
-  sequel:yes            -> "then "
+  sequel:yes            -> " then"
   *                     -> ""
 decoration seen-far:
   position: suffix

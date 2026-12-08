@@ -93,6 +93,7 @@ inspector-honorific           Inspector
 
 ; === the ways a town runs along, named apart from a namesake kind ===
 passage-road                  passage
+street-light                  lamp
 row-road                      row
 professor-honorific           Professor
 sir-honorific                 Sir
