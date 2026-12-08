@@ -1032,6 +1032,15 @@ $form(FORM)
 " $sub_np(NP) $verb(VERB|find) $obj(NP) "
 {$sub_np(NP) /riders $verb(VERB|find) FIND $obj(NP)}
 .
+; A thing come upon, never sought (DISCOVER), said as a find; FIND's lines are what a find is read as.
+" $sub_np(NP) $verb(VERB|find) $obj(NP) $where(AT_PLACE) "
+{$sub_np(NP) /riders $verb(VERB|find) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|find) $obj(NP) "
+{$sub_np(NP) /riders $verb(VERB|find) DISCOVER $obj(NP)}
+:: realize-only
+.
 
 ; How a thing of his left his hands, put where he knows not, given to whom he says not, taken by whom
 ; nobody says: "I lost that knife", "I gave that knife away", "someone stole a knife from me" (the

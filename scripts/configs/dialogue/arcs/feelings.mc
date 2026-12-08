@@ -101,7 +101,7 @@
   (debug-as-of (- (time seconds) (seconds 15 min))
     (debug-implant-act {@self go-to ?ff-home @nothing /at ?ff-home} (- (time seconds) (seconds 20 min)) /succ))
   (debug-as-of (- (time seconds) (seconds 10 min))
-    (debug-implant-act {@self FIND ?ff-dead} (- (time seconds) (seconds 10 min)) /succ))
+    (debug-implant-act {@self DISCOVER ?ff-dead} (- (time seconds) (seconds 10 min)) /succ))
   (exit-mind))
 
 ; (feelings-found-dead-setup) - Jack Dixon found Abel Martin, an acquaintance, dead ten minutes ago.

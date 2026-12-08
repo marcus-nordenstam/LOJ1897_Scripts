@@ -57,9 +57,9 @@
   (effects (construe ?DIE misfortune-act [k dead] ?dying)))
 
 ; Coming upon a man he holds dead, unless he killed him.
-(reflex {@self FIND ?dead /ever}:?FIND
+(reflex {@self DISCOVER ?dead /ever}:?DISCOVER
   (when (and (substantial (any {?dead condition [k dead]})) (not (killed-by-self ?dead))))
-  (effects (construe ?FIND found-dead-act @self ?dead)))
+  (effects (construe ?DISCOVER found-dead-act @self ?dead)))
 
 ; (No construe rules for help-act / aid-act / provision-act / commitment-act /
 ; repudiation-act / threaten-act / slight-act: NO label carries those tags today (an insult is a
