@@ -582,19 +582,15 @@
           (.decorations
             (.attrs -birth-date -era-min -blocks-nav-terrain)
             (.population (.cap 128) (.flags -children-block-spots non-occluder))))
-        (road
+        ; The ways a town runs along, a spline numbered along its length: a road or a street a man
+        ; is on, a lane or an alley one he is in.
+        (thoroughfare
           (.decorations
             (.spatials -bounds spline)
             (.attrs -birth-date -era-min -blocks-nav-terrain address-even-side address-start address-step
                    address-ascends-forward))
-          (.population (.cap 128) (.flags -children-block-spots non-occluder)))
-        ; A narrow way between buildings, said "in" where a road is "on": Cooper's Passage.
-        (alley
-          (.decorations
-            (.spatials -bounds spline)
-            (.attrs -birth-date -era-min -blocks-nav-terrain address-even-side address-start address-step
-                   address-ascends-forward))
-          (.population (.cap 128) (.flags -children-block-spots non-occluder)))
+          (.population (.cap 128) (.flags -children-block-spots non-occluder))
+          (.. road street lane alley))
         (.. trail))
       (sporting-grounds
         (.. racing-grounds cricket-grounds))
