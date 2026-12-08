@@ -1268,6 +1268,24 @@ $form(FORM)
 {$sub_np(NP) /future $act(DUE_TASK)}
 :: realize-only
 .
+; A man leaving a way he was in, where he went left unsaid: "a man came out of Cooper's Passage".
+" $sub_np(NP) $verb(VERB|come) out of $from(OUT_OF) "
+{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|step) out of $from(OUT_OF) "
+{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+:: realize-only colloquial
+.
+" $sub_np(NP) $verb(VERB|emerge) from $from(OUT_OF) "
+{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+:: realize-only elaborated
+.
+; A walk into a way: "he turned down Tanner's Row".
+" $sub_np(NP) $verb(VERB|turn) down $dest(ROUTE) "
+{$sub_np(NP) /past go-to $dest(ROUTE)}
+:: realize-only
+.
 ; An act done and over: what a man did next. Where he went is said; any other act by its task.
 " $sub_np(NP) went to $dest(NP) "
 {$sub_np(NP) /past go-to $dest(NP)}

@@ -106,6 +106,15 @@ verb attend   /past = attended
 verb go       /pres = goes
 verb go       /past = went
 
+verb come     /pres = comes
+verb come     /past = came
+
+verb step     /pres = steps
+verb step     /past = stepped
+
+verb emerge   /pres = emerges
+verb emerge   /past = emerged
+
 verb see      /pres = sees
 verb see      /past = saw
 
@@ -152,6 +161,9 @@ aux /due = have to
 ; An act a production says in a mood, $x(ST|/mood|/will), is said after that mood's aux: "will pay".
 aux /will = will
 verb *        /prog = *ing
+verb come     /prog = coming
+verb step     /prog = stepping
+verb emerge   /prog = emerging
 verb be       /prog = -
 verb have     /prog = -
 verb know     /prog = -

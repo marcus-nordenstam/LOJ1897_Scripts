@@ -7,6 +7,31 @@
 ; A question vouches for or doubts no one: its subject: conditions never hold.
 ; -----------------------------------------------------------------------------
 
+; Seen: a beat of what the speaker saw another do ([/seen ..]) is said as his seeing it, its act in its
+; bare form - "I saw a man come out of Cooper's Passage" - and how far off he was after it.
+decoration seen-by:
+  position: prefix
+  scope: beat
+  seen:yes              -> "I saw "
+  seen:yes              -> "I spotted " :: colloquial
+  seen:yes              -> "I observed " :: elaborated
+  *                     -> ""
+; Then: a beat of an account that goes on with the man the beat before was of - "then he turned down
+; Tanner's Row".
+decoration sequel:
+  position: prefix
+  scope: beat
+  sequel:yes            -> "then "
+  *                     -> ""
+decoration seen-far:
+  position: suffix
+  scope: beat
+  seen:distant          -> ", at a distance"
+  seen:distant          -> ", some way off" :: colloquial
+  seen:far              -> ", far off"
+  seen:near             -> ", close by"
+  *                     -> ""
+
 ; Said right after a beat's act, before the clock it began at (`position: act`).
 ; Again: a beat of what happened that tells a run told before in the same line, something else
 ; between ([/again]): "then she drank claret again about nine".

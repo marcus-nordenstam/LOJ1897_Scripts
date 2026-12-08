@@ -457,6 +457,29 @@ $person(Q_NP)
 :: realize-only
 .
 
+; A way a man comes out of: one he is in, a passage, a lane, an alley or a row, by its name.
+:OUT_OF
+
+"$where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+
+"$where(ADDRESS)"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+
+"$where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+
+"$where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+
 ; Where an act was, said after it: the space by its address, "in" a room and "at" a building.
 :AT_PLACE
 

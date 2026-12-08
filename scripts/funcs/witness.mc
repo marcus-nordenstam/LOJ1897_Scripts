@@ -240,7 +240,8 @@
     (if (and ?narrative (going-on-through ?next ?acts))
         (then (bind (set-msg-rider ?said aspect progressive) ?said)))
     (bind ?told-when ?last-when)
-    (bind (add-func-arg ?told (counted (hedged ?said ?next ?asker) ?next ?acts ?progressive)) ?told)
+    (for-each ?beat (flip ?narrative (account-beats ?next ?said) (concat ?said))
+      (bind (add-func-arg ?told (counted (hedged ?beat ?next ?asker) ?next ?acts ?progressive)) ?told))
     (bind (add-func-arg ?only ?next) ?only)
     (bind (told-line ?next) ?line)
     (if (and (is-belief ?line) (eq ?line.subject ?asker)) (then (bind (+ ?theirs 1) ?theirs)))
@@ -252,6 +253,39 @@
         (case ?progressive (set-msg-rider ?said aspect progressive))
         (case ?narrative (set-msg-rider ?said aspect narrative))
         (else ?said)))
+
+; The beats an account of what happened tells ?act in, ?said its beat as told so far: what @self saw
+; another do is said as his seeing it (seen-beat), and a walk he saw begin from a place is two - the
+; man coming out of it, seen, and where he went.
+(define-func account-beats (?act ?said)
+  (bind (and (neq ?act.subject @self) (saw-it ?act)) ?seen)
+  (bind (place-of ?act) ?from)
+  (bind (with-target ?act @nothing) ?leaving)
+  (bind (with-place ?act @nothing) ?going)
+  (cond (case (and ?seen (eq ?act.label go-to) (substantial ?from) (substantial ?act.target))
+              (concat (seen-beat (msg ?leaving) ?act) (msg ?going)))
+        (case ?seen (concat (seen-beat ?said ?act)))
+        (else (concat ?said))))
+
+; @self saw ?act with his own eyes: one of its sources is his sight.
+(define-func saw-it (?act)
+  (bind @false ?saw)
+  (for-each ?source (sources ?act)
+    (if (eq (sense ?source) observed) (then (bind @true ?saw) (break))))
+  ?saw)
+
+; How far off @self was when he saw ?act - near, distant or far - from where his eyes took it in to
+; where it was; unsure when he cannot say.
+(define-func sight-band (?act)
+  (bind (distance (perceived-from ?act) (place-of ?act)) ?metres)
+  (cond (case (not (substantial ?metres)) unsure)
+        (case (<= ?metres k-near-sight-m) near)
+        (case (<= ?metres k-far-sight-m) distant)
+        (else far)))
+
+; The beat ?said of ?act, said as @self saw another do it, and how far off he was: [/seen <band>].
+(define-func seen-beat (?said ?act)
+  (set-msg-rider ?said seen (sight-band ?act)))
 
 ; What he saw done at ?where during ?when by anyone but himself, the acts ?seen describes, told to ?asker
 ; as what was going on, else that he was not there (or-absent).
@@ -395,6 +429,11 @@
 (define-const k-kept-times 3)
 
 (define-const k-what-happened-margin-minutes 10)
+
+; How far off a man sees another do something, as he would say it: within a few paces near, a street's
+; length off at a distance, beyond that far off.
+(define-const k-near-sight-m 15.0)
+(define-const k-far-sight-m 150.0)
 
 ; (what-happened ?asker ?when) - "what happened?": the account @self gives of the matter at hand, ?when
 ; (the talk's then), from k-what-happened-margin-minutes before it to as long after: his own acts and
