@@ -7,8 +7,8 @@
 ; A question vouches for or doubts no one: its subject: conditions never hold.
 ; -----------------------------------------------------------------------------
 
-; Seen: a beat of what the speaker saw another do ([/seen ..]) is said as his seeing it, its act in its
-; bare form - "I saw a man come out of Cooper's Passage" - and how far off he was after it.
+; Seen: a beat of what the speaker saw another do ([/seen ..]) is said as his seeing it, its act by its
+; participle - "I spotted a man stepping out of Cooper's Passage" - and how far off he was after it.
 decoration seen-by:
   position: prefix
   scope: beat
