@@ -516,9 +516,15 @@ $person(Q_NP)
 [address $where(ADDRESS) room _]
 .
 
-; A place is said with the preposition its address's shape takes: a path or a road is one a man is on,
-; "on the cove path", "on Rue de Valette"; a town and the land, and a room, above, ones he is in; any
-; other place one he is at.
+; A place is said with the preposition its address's shape takes: an alley is one a man is in, "in
+; Cooper's Passage"; any other path or a road one he is on, "on the cove path", "on Rue de Valette"; a
+; town and the land, and a room, above, ones he is in; any other place one he is at. Of two lines that
+; say one address alike, the first written is said, so the narrower kind is written first.
+"in $where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+
 "on $where(ADDRESS)"
 [address $where(ADDRESS) place path room _]
 .

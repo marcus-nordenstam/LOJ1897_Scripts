@@ -23,6 +23,7 @@
         answer-owed-in-talk   ; a line class owed an answer only from one in his talk
         urgent                ; a value whose news those close to whom it befell must hear now
         private-space         ; a room only those whose premises it is go into: a back office, a study
+        landmark              ; a state placing a thing by a fixed thing anyone there could find: near, behind
         ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label
         ; does"), a label's or its value's kind's; a label with none is a public fact. boast earns the
         ; teller the listener's good opinion, share brings them closer, risky could get back or be used
@@ -516,7 +517,7 @@
             (.. priest physician principal librarian curator superintendent)))
         ; --- staff / standalone occupations (NOT org heads) ---
         (.. printer journalist clerk teacher engineer surgeon typist barber
-                  gardener cook farmer nurse)
+                  gardener cook farmer nurse lamplighter)
         ; Estate manager - day-to-day authority over an estate org, but a senior
         ; staff MANAGER, not the estate's owner-head.
         (.. steward shop-clerk waiter maid bartender factory-worker)
@@ -902,6 +903,7 @@
     ; (funcs/address.mc term-of-reference), worded by the pack (kinds.mkind).
     (honorific
       (.. mister-honorific missus-honorific miss-honorific doctor-honorific reverend-honorific constable-honorific
+                inspector-honorific
                 professor-honorific sir-honorific lady-honorific lord-honorific duke-honorific duchess-honorific
                 captain-honorific major-honorific colonel-honorific))
     ; An honour the crown gave: a knighthood or baronetcy ("Sir Arthur"), or a peerage, held by its

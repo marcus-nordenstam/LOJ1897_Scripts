@@ -49,6 +49,7 @@
 ; The packing day: he settles his affairs and leaves - his posts, his home, his marriage,
 ; then the world.
 (action {@self DEPART}:?DEPART
+  (flags happening)
   (motor body-motor legs-motor)
   (duration (seconds 480 min))                     ; ~a day spent packing up and settling affairs
   (effects

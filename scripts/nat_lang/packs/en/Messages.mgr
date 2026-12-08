@@ -68,6 +68,11 @@
 (msg [address $where(ADDRESS) room _])
 .
 
+"in $where(ADDRESS)"
+(msg [address $where(ADDRESS) place alley room _])
+:: realize-only
+.
+
 "on $where(ADDRESS)"
 (msg [address $where(ADDRESS) place path room _])
 .

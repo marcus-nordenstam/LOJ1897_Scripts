@@ -717,3 +717,13 @@
 (.state sky (.tar [k sky] @excl))
 (.state snow (.tar [k strength-measurement] @excl))
 (.state wind (.tar [k strength-measurement] @excl))
+
+; Where a thing lies by a fixed thing anyone there could find, the way a place is told past its name -
+; "just by the old warehouse", "at the foot of the steps": the subject the thing, the target the
+; landmark. (flag-labels landmark) reads them all.
+(.state near (.tar [k physical-object] @object) (.flags landmark))
+(.state beside (.tar [k physical-object] @object) (.flags landmark))
+(.state behind (.tar [k physical-object] @object) (.flags landmark))
+(.state in-front-of (.tar [k physical-object] @object) (.flags landmark))
+(.state foot-of (.tar [k physical-object] @object) (.flags landmark))
+(.state against (.tar [k physical-object] @object) (.flags landmark))
