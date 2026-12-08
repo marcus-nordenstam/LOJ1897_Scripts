@@ -1,7 +1,8 @@
 ; ----------------------------------------------------------------------------
 ; address - how @self speaks of a man by name once the talk has named him and "he" or "she" would not
-; do: his first name when he is @self's kin, family or in-law, a child, his partner, or one @self holds a
-; friend or closer; else his honorific and surname, "Mr Brennan", "Mrs Cooper", "Dr Dixon". Every line @self says
+; do: his first name when he is @self's kin, family or in-law, a child, his partner, one @self holds a
+; friend or closer, or an acquaintance he likes who stands no higher than he does; else his honorific and
+; surname, "Mr Brennan", "Mrs Cooper", "Dr Dixon". Every line @self says
 ; carries it for each man it names (with-name-forms, funcs/utterance.mc).
 ; ----------------------------------------------------------------------------
 
@@ -15,6 +16,10 @@
         (case (substantial ?honour) ?honour)
         (case (or (matches ?person <a-child>) (substantial (any {@self (labels-named-under [k friend-ties]) ?person}))
                   (substantial (any {@self (labels-named-under [k intimate-ties]) ?person})))
+              @true)
+        (case (and (substantial (any {@self acquaintance ?person /ever}))
+                   (substantial (any {@self like|adore|love|cherish|admire|revere ?person}))
+                   (= (class-above ?person) 0.0))
               @true)
         (else (what-honorific ?person))))
 

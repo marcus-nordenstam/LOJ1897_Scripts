@@ -76,6 +76,23 @@
 "who is $who(PNAME)"
 (who-is $who(PNAME) ?_I)
 .
+; How a man looks, as the answerer saw him: "The light was dim, but I could make out that he was tall."
+"[can you|could you|] describe $who(Q_NP)"
+(looks-teller ?_I $who(Q_NP))
+.
+"what did $who(Q_NP) look like"
+(looks-teller ?_I $who(Q_NP))
+.
+
+; Who the answerer is, asked of him: he introduces himself - "The name's Elias. Elias Pirouet.
+; Lamplighter, for Port Christie." "You are?" asks it as a sentence left for him to finish.
+"who are you"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+.
+"you are"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
 
 ; What the answerer may tell of a man: his facts a description says, "He is a shop clerk at Brady
 ; Provisions, and he is English".
@@ -102,6 +119,11 @@
 .
 "what do you mean [|by that]"
 (what-meant ?_you @that)
+.
+; Which of two men the asker meant by a he or she that could be either: "The man? Or Walter?"
+"$one(NP) ++? Or $other(NP)"
+(which-meant {?_you means ? ?} $one(NP) $other(NP))
+:: realize-only
 .
 
 ; The rest of a name the asker was given: a name that says more than it, "Tom Walker".
@@ -700,9 +722,13 @@
 (who-was-there ?_there $when(WHEN) ?_you)
 .
 ; Who was there, asked of the talk's then and there - the matter at hand: who he holds about it, in
-; the window about it, told by what he holds each doing (funcs/witness.mc who-was-around).
-"who [else|] was there"
-(who-was-around ?_you ?_there ?_then)
+; the window about it, told by what he holds each doing (funcs/witness.mc who-was-around); who else, the
+; men the talk has not named yet.
+"who was there"
+(who-was-around ?_I ?_there ?_then @false)
+.
+"who else was there"
+(who-was-around ?_I ?_there ?_then @true)
 .
 ; What he saw there and then, and what a man was doing or did: a line that tells what was going on,
 ; or what happened (the questions, funcs/witness.mc).

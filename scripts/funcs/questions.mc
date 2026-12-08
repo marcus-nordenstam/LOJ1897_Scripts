@@ -16,6 +16,12 @@
 (define-func what-meant (?who ?token)
   (any {?who means ?token ?}))
 
+; Which of ?one and ?other a man meant, asked of a he or she that could be either - ?meant, what he meant
+; by it, {<him> means @he ?}: the two he may have meant.
+(define-func which-meant (?meant ?one ?other)
+  (bind [?one ?other] ?wm-either)
+  ?wm-either)
+
 ; Who ?who holds ?relation to: a bond the REL word class names, kin or not (mother, spouse, fiancee).
 (define-func who-related (?who ?relation ?tense)
   (o /known {?who /riders ?tense ?relation @o}))
@@ -276,6 +282,16 @@
           (bind ?notable.target ?value)
           (quote (o {@o /pres ?label ?value})))
         (else @unknown)))
+
+; (self-introduction ?name ?job) - "who are you?": @self says who he is: his name ?name, its first part
+; with it, and the job ?job he holds - "The name's Elias. Elias Pirouet. Lamplighter, for Port Christie.";
+; @unknown when he holds no name of his own.
+(define-func self-introduction (?name ?job)
+  (bind (name-part /first ?name) ?si-first)
+  (bind (flip (substantial ?job) ?job.target @nothing) ?si-post)
+  (cond (case (unsubstantial ?name) @unknown)
+        (case (unsubstantial ?si-post) (formulaic self-introduction ?si-first ?name))
+        (else (formulaic self-introduction ?si-first ?name ?si-post))))
 
 ; What @self may tell ?asker of ?asked: every fact of him a description says, his name apart, in the
 ; order such facts are told; what of it he will say is the vet's (formulate-utterance). @unknown when he holds none it

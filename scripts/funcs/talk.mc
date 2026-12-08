@@ -835,14 +835,39 @@
   (bind (what-reply ?speaker ?asked) ?reply)
   (and (is-belief ?reply) (not (matches ?reply.target (qs ?..)))))
 
-; (what-inquiry ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: a fact clause
-; is searched, (any ?fact) - an episode with an @unknown start asks when it began, as when-began does;
+; (meant-among ?token) - the men the talk @self is in last named side by side whom ?token, he or she, could
+; mean: those of them he does not hold to be of the other sex, in the order it named them; [] when it last named one man or
+; none.
+(define-func meant-among (?token)
+  (bind (what-talk @self) ?ma-talk)
+  (bind (flip (substantial ?ma-talk) (bb-read ?ma-talk bbk-centre) @nothing) ?ma-centre)
+  (bind (cond (case (eq ?token @he) [k male]) (case (eq ?token @she) [k female]) (else @nothing)) ?ma-sex)
+  (bind [] ?ma-among)
+  (if (is-list ?ma-centre)
+      (then
+        (for-each ?man ?ma-centre
+          (bind (any {?man gender ?}) ?ma-held)
+          (if (or (unsubstantial ?ma-sex) (not (is-belief ?ma-held)) (eq ?ma-held.target ?ma-sex))
+              (then (bind (concat ?ma-among [?man]) ?ma-among))))))
+  ?ma-among)
+
+; (what-inquiry ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: what ?who meant by a
+; he or she the men the talk last named side by side leave open is asked as which of them, the last named
+; first, "The man? Or Walter?"; a fact clause is searched, (any ?fact) - an episode with an @unknown start asks when it began, as when-began does;
 ; the rest of a reported man's name, {G name >[n Tom]}, asks for the name
 ; alone, "Tom who?"; a reported man is asked after himself: which one he is, (which ?fact @self), of
 ; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
 ; none could be.
 (define-func what-inquiry (?who ?fact)
-  (cond (case (and (is-object ?fact) (substantial (held-name ?fact)) (= (held-namesakes ?fact) 0))
+  (bind (flip (and (is-clause ?fact) (eq ?fact.label means)) (meant-among ?fact.target) []) ?wi-among)
+  (bind (count ?wi-among) ?wi-count)
+  (bind @nothing ?wi-last)
+  (bind @nothing ?wi-before)
+  (for-each ?man ?wi-among
+    (bind ?wi-last ?wi-before)
+    (bind ?man ?wi-last))
+  (cond (case (> ?wi-count 1) (qs /utterable (which-meant ?fact ?wi-last ?wi-before)))
+        (case (and (is-object ?fact) (substantial (held-name ?fact)) (= (held-namesakes ?fact) 0))
               (qs /utterable (who-is ?fact @self)))
         (case (is-object ?fact) (qs /utterable (which ?fact @self)))
         (case (and (is-clause ?fact) (unknown (start-time ?fact)))

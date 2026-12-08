@@ -118,6 +118,14 @@ $form(FORM)
 {$sub_np(NP) /riders $verb(VERB|be) class-situation $kind(KIND|/isa|class-situation)}
 .
 
+; How a man looks, as a look took it in: "he was tall", "he was limping".
+"$sub_np(NP) $verb(VERB|be) $height(KIND|/isa|height)"
+{$sub_np(NP) /riders $verb(VERB|be) height $height(KIND|/isa|height)}
+.
+"$sub_np(NP) $verb(VERB|be) $gait(KIND|/isa|gait)"
+{$sub_np(NP) /riders $verb(VERB|be) gait $gait(KIND|/isa|gait)}
+.
+
 ; Occupation - several phrasings of the same belief shape. "works as a X" is
 ; the longer / more conversational default; "is a X" is the curt / terse form;
 ; "makes his living as a X" is the affectionate / approving form, picked when

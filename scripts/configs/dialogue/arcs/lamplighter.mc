@@ -78,13 +78,13 @@
   [?lp-street ?lp-passage ?lp-row (lamplighter-tree ?lp-street ?lp-passage) (lamplighter-lamp ?lp-passage)])
 
 ; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to
-; the passage, the man he saw come out of it walking off toward Tanner's Row until he lost sight of
-; him, the passage's lamp he lit, and the dead man he came on in it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
+; the passage, the man he saw come out of the dim passage - tall, and limping as far as he could tell -
+; walking off toward Tanner's Row until he lost sight of him, the passage's lamp he lit, and the dead man he came on in it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
 ; does not know.
 (define-func lamplighter-night (?named)
   (lamplighter-places): ?ln-places
   (enter-mind (cast lamplighter))
-  (begin-belief {@self job (o [k lamplighter] {job-id 1})})
+  (begin-belief {@self job (o [k lamplighter] {org (o /invent [k town-org] [n Port Christie])} {job-id 1})})
   (observe (nth 0 ?ln-places)): ?ln-bond
   (observe (nth 1 ?ln-places)): ?ln-passage
   (observe (nth 2 ?ln-places)): ?ln-row
@@ -97,7 +97,11 @@
             (seed-stance ?ln-dead like))
       (else (bind (o /invent [k human]) ?ln-dead)))
   (bind (o /invent [k human]) ?ln-man)
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min) (debug-seen {?ln-man gender [k male]}))
+  (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
+    (debug-seen {?ln-passage light-level [k dim]})
+    (debug-seen {?ln-man gender [k male]})
+    (debug-seen {?ln-man height [k tall]})
+    (debug-seen {?ln-man gait [k limping] /likely}))
   (debug-as-of (lamplighter-minutes-ago k-lamplighter-lit-min)
     (debug-implant-act {@self LIGHT ?ln-lamp /at ?ln-passage}
                        (lamplighter-minutes-ago k-lamplighter-lit-min) /succ)): ?ln-lit

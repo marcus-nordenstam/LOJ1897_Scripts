@@ -477,6 +477,9 @@
 ; and cached by an F3.5 classifier, never authored by hand (the same
 ; status as the derived {?thing age ?age}). @excl - one ongoing value
 ; per subject; the value is a number, so /tar stays unconstrained.
+; How lit a space is, as one there saw it: what a look made there could take in.
+(.state light-level (.tar [k light-level] @excl))
+
 ; ---- dimension ----
 ; Conduct bands - a conduct-level per (observer, subject), from his own traits for
 ; @self and from witnessed character for a tracked other (thinks/classify/conduct/).

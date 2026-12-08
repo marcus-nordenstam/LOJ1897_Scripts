@@ -545,23 +545,81 @@
         (then (bind ?found ?dear) (break))))
   ?dear)
 
-; (who-was-around ?asker ?where ?when) - "who was there?" of the matter at hand: every man he holds at
-; ?where from k-what-happened-margin-minutes before ?when to as long after, besides ?asker - never
-; himself, never a man he held dead then (a body is found, it is no one who was there) - told by what
-; he holds each doing there, in the order it began: a man he knows only by sight is told by what he saw
-; him do. Men he holds no act of are named.
-(define-func who-was-around (?asker ?where ?when)
+; (who-was-around ?asker ?where ?when ?else) - "who was there?" of the matter at hand: every man he holds at
+; ?where from k-what-happened-margin-minutes before ?when to as long after, besides ?asker and himself -
+; told by what he holds each living man doing there, in the order it began: a man he knows only
+; by sight is told by what he saw him do. Men he holds no act of are named. "Who else" (?else) leaves out
+; the men the talk with ?asker has named already; when it leaves out every one, he says there was nobody
+; else, and who there was: "Nobody. The only people I saw were Walter and the man."
+(define-func who-was-around (?asker ?where ?when ?else)
   (around-teller ?asker <who-there ?where (around ?when k-what-happened-margin-minutes) ?asker>
-                 (around ?when k-what-happened-margin-minutes)))
+                 (around ?when k-what-happened-margin-minutes) ?else))
 
-; (around-teller ?asker ?men ?window) - who-was-around's telling.
-(define-func around-teller (?asker ?men ?window)
+; (around-teller ?asker ?men ?window ?else) - who-was-around's telling.
+(define-func around-teller (?asker ?men ?window ?else)
+  (bind (flip ?else (bb-read-keys (shared-talk ?asker) bbk-mention) []) ?at-named)
+  (bind [] ?at-all)
   (bind [] ?at-men)
   (bind [] ?at-acts)
   (for-each ?man (every ?men)
-    (if (and (neq ?man @self) (unsubstantial (any {?man condition [k dead] /during ?window})))
+    (bind (and (neq ?man @self) (neq ?man ?asker)) ?at-other)
+    (if ?at-other (then (bind (concat ?at-all [?man]) ?at-all)))
+    (if (and ?at-other (not (in-list ?at-named ?man))
+             (unsubstantial (any {?man condition [k dead] /during ?window})))
         (then (bind (concat ?at-men [?man]) ?at-men)
               (bind (concat ?at-acts (top-acts <doing ?man ?window>)) ?at-acts))))
   (cond (case (not (empty ?at-acts)) (acts-teller-up-to ?at-acts [] ?asker (count ?at-acts)))
         (case (not (empty ?at-men)) ?at-men)
+        (case (and ?else (not (empty ?at-all))) (formulaic none-else ?at-all))
         (else @nothing)))
+
+; (looks-teller ?asker ?asked) - "Can you describe him?": how the man ?asked means to @self looks, as he
+; holds it - each fact a description of his looks tells (describing-label .. looks), said of when he saw
+; him. A look made in poor light is told with the light, what he made out of it sure and what he took
+; less sure apart: "The light was dim, but I could make out that he was tall. And it looked like he was
+; limping." @unknown when he holds nothing of how the man looks.
+(define-func looks-teller (?asker ?asked)
+  (bind (asked-man ?asked ?asker) ?lt-man)
+  (bind [] ?lt-sure)
+  (bind [] ?lt-unsure)
+  (if (is-object ?lt-man)
+      (then
+        (for-each ?fact (every {?lt-man ? ? /ever /prob?})
+          (if (describing-label ?fact.label looks)
+              (then
+                (bind ?fact.label ?lt-label)
+                (bind ?fact.target ?lt-look)
+                (bind (quote {?lt-man /past ?lt-label ?lt-look}) ?lt-said)
+                (if (eq (belief-certainty ?fact) @true)
+                    (then (bind (concat ?lt-sure [?lt-said]) ?lt-sure))
+                    (else (bind (concat ?lt-unsure [?lt-said]) ?lt-unsure))))))))
+  (bind (sighting-light ?lt-man) ?lt-light)
+  (bind (and (substantial ?lt-light) (neq ?lt-light [k lit])) ?lt-poor)
+  (bind (looks-said ?lt-sure) ?lt-made-out)
+  (bind (looks-said ?lt-unsure) ?lt-looked)
+  (bind (not (empty ?lt-sure)) ?lt-some-sure)
+  (bind (not (empty ?lt-unsure)) ?lt-some-unsure)
+  (cond (case (and (not ?lt-some-sure) (not ?lt-some-unsure)) @unknown)
+        (case (and ?lt-poor ?lt-some-sure ?lt-some-unsure) (formulaic made-out ?lt-light ?lt-made-out ?lt-looked))
+        (case (and ?lt-poor ?lt-some-sure) (formulaic made-out ?lt-light ?lt-made-out))
+        (case (not ?lt-some-sure) (formulaic looked-like ?lt-looked))
+        (case (not ?lt-some-unsure) (msg ?lt-made-out))
+        (else (msg ?lt-made-out (formulaic looked-like ?lt-looked)))))
+
+; (looks-said ?looks) - the facts of a man's looks ?looks said as one: the fact alone, else all of them.
+(define-func looks-said (?looks)
+  (flip (= (count ?looks) 1) (head ?looks) ?looks))
+
+; (sighting-light ?man) - how lit @self held the space he saw ?man do something in, at the darkest; @nothing
+; when he holds no light of any.
+(define-func sighting-light (?man)
+  (bind @nothing ?sl-light)
+  (for-each ?seen (every {?man ? ? /ever})
+    (if (and (is-act ?seen) (saw-it ?seen))
+        (then
+          (bind (any {(place-of ?seen) light-level ?}) ?sl-held)
+          (if (is-belief ?sl-held)
+              (then
+                (cond (case (eq ?sl-held.target [k unlit]) (bind [k unlit] ?sl-light))
+                      (case (neq ?sl-light [k unlit]) (bind ?sl-held.target ?sl-light))))))))
+  ?sl-light)

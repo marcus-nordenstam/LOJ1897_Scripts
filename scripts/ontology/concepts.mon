@@ -581,6 +581,8 @@
           (.decorations
             (.states service-hours)))
         (.. hospital-org)
+        ; A town's corporation: its streets and their lamps, and the men it pays to light them.
+        (.. town-org)
         (agency
           (.. land-registry company-registry))
         ; Public civic / cultural institutions. Founded + minimally staffed
@@ -893,6 +895,17 @@
     ; Who a man the line introduced is, his name and who he is to the speaker: "It's a fellow named
     ; Walter Pike, an acquaintance" - (formulaic identify <name> <who>).
     (identify)
+    ; A man says who he is, asked: his name and the job he holds - (formulaic self-introduction <first name>
+    ; <name> [<job>]).
+    (self-introduction)
+    ; Asked who else was there, when the talk has named every man he holds there: nobody, and who there
+    ; was - (formulaic none-else <men>).
+    (none-else)
+    ; How a man looked, seen in poor light: the light, what the speaker made out of him sure and what
+    ; less sure - (formulaic made-out <light> <looks> [<less sure looks>]); and a look taken in less sure
+    ; alone - (formulaic looked-like <looks>).
+    (made-out)
+    (looked-like)
     (introduction)
     (probe)
     (yes-its)

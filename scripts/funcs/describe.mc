@@ -59,20 +59,34 @@
   (bind (cond (case (or (substantial ?named) (substantial ?was-named)) @nothing)
               (else (identifying-belief ?man ?line ?listener @nothing)))
         ?held)
-  (cond (case (substantial ?named) (named-description ?man ?named.target ?line ?listener))
+  (bind (mentioned-to ?man ?listener) ?mentioned)
+  (cond (case (and ?mentioned (substantial ?named)) ?named.target)
+        (case (and ?mentioned (substantial ?was-named)) ?was-named.target)
+        (case ?mentioned (nameless-description ?man @true))
+        (case (substantial ?named) (named-description ?man ?named.target ?line ?listener))
         (case (and (substantial ?was-named) (tells-death ?line ?man))
           (named-description ?man ?was-named.target ?line ?listener))
         (case (substantial ?was-named)
           (bind ?was-named.target ?past)
           (quote (o [k human] {@o /past name ?past})))
         (case (substantial ?held) (relation-description ?held))
-        (else (nameless-description ?man))))
+        (else (nameless-description ?man @false))))
 
-; (nameless-description ?man) - a man @self holds no name or relation of, by what a look takes in of him:
-; his sex, "a man", "a woman"; else his kind, "someone".
-(define-func nameless-description (?man)
+; (mentioned-to ?man ?listener) - the talk @self has with ?listener has named ?man already: he is said again
+; as one ?listener knows from it.
+(define-func mentioned-to (?man ?listener)
+  (bind (shared-talk ?listener) ?talk)
+  (and (is-object ?talk) (in-list (bb-read-keys ?talk bbk-mention) ?man)))
+
+; (nameless-description ?man ?known) - a man @self holds no name or relation of, by what a look takes in of
+; him: his sex, "a man", "a woman"; else his kind, "someone". ?known, he is the one the talk named so
+; before: "the man".
+(define-func nameless-description (?man ?known)
   (bind (any {?man gender ?}) ?sexed)
-  (cond (case (is-belief ?sexed)
+  (cond (case (and (is-belief ?sexed) ?known)
+          (bind ?sexed.target ?sex)
+          (quote (o /known [k human] {@o /pres gender ?sex})))
+        (case (is-belief ?sexed)
           (bind ?sexed.target ?sex)
           (quote (o [k human] {@o /pres gender ?sex})))
         (else (kind ?man))))
