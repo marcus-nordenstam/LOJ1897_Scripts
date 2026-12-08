@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; particulars (reflex) - a particular met (funcs/particulars.mc): the drink @self took, the dish he
 ; ate, the book he read, the act the cause; and another man seen drinking what @self holds an
-; aversion to (a slight witnessed is reactions.mc's).
+; aversion to (a slight witnessed is reactions-reflex.mc's).
 ; ----------------------------------------------------------------------------
 
 (reflex {@self DRINK ?fluid /succ}:?DRINK

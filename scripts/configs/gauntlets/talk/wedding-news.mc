@@ -1,7 +1,7 @@
 ; wedding-news - a father and his elder son attend a wedding held in a house while his daughter lies
 ; dead at home, found by his younger son. Nobody is set to carry the news: the younger son, her
 ; brother, comes to owe it to the rest of her family as he learns of it (kin tell kin,
-; reflexes/death-news.mc), walks to the house and hails his father with it, the news his hail's very
+; reflexes/death-news-reflex.mc), walks to the house and hails his father with it, the news his hail's very
 ; opening, so the father hears it before he answers the hail. The father, who loved her, grieves and
 ; leaves the wedding for her - his grief outbids his attending it - and goes to her; the brother who
 ; loved her grieves too, and neither makes small talk once the news is said. The elder son wished her ill:

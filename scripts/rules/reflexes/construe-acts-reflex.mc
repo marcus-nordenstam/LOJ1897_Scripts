@@ -63,9 +63,9 @@
 
 ; (No construe rules for help-act / aid-act / provision-act / commitment-act /
 ; repudiation-act / threaten-act / slight-act: NO label carries those tags today (an insult is a
-; line's class, construed by reflexes/construe-speech.mc) - a (construed-labels
+; line's class, construed by reflexes/construe-speech-reflex.mc) - a (construed-labels
 ; <tag>) gate over an empty family is a load error, deliberately. Their REACT
-; rows in reactions.mc stay authored: the moment an act declares the tag, the
+; rows in reactions-reflex.mc stay authored: the moment an act declares the tag, the
 ; construe rule here is one line and the reactions are ready.)
 
 ; -- wrong-act, static wrongs (steal / expose /

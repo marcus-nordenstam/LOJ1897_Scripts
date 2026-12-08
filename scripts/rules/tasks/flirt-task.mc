@@ -2,7 +2,7 @@
 ; flirt ?partner ?talk - the FLIRTING dialogue task: @self pays ?partner, whom he fancies, his
 ; compliment in the talk ?talk, once a talk, presented or not. It is spent, a success, when he has
 ; flirted or fancies ?partner no longer. Seen while it runs (obs), it tells whoever sees it - ?partner
-; herself or an onlooker - that he likely fancies her (reflexes/flirt-suggests-fancy.mc). Proposed by
+; herself or an onlooker - that he likely fancies her (reflexes/flirt-suggests-fancy-reflex.mc). Proposed by
 ; the flirt driver (drivers/flirt-driver.mc); a flirt said to him is answered by the respond driver
 ; (drivers/respond-driver.mc).
 ; ----------------------------------------------------------------------------

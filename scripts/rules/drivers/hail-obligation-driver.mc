@@ -5,7 +5,7 @@
 ; am done with this", never while it still runs. The say driver hails him, the hail walking him up to
 ; the man first, finding him when he does not know where he is (drivers/say-driver.mc). Its utility is
 ; what taking his hail up had (hail-utility). Saying it to him discharges what he owes
-; (reflexes/obligation-hail.mc).
+; (reflexes/obligation-hail-reflex.mc).
 ; ----------------------------------------------------------------------------
 
 (driver hail-obligation-driver

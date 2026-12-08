@@ -3,7 +3,7 @@
 ; occasion is ordinary mail: reading the invitation letter he learns the host invited him
 ; ({<host> invite-guest @self <occ> /succ}) and the occasion ({<occ> held-on <date>}). The
 ; invitation, or organizing the occasion himself, obliges him to attend
-; (reflexes/obligation-attend.mc); these drivers read that obligation and fire the DOING when the
+; (reflexes/obligation-attend-reflex.mc); these drivers read that obligation and fire the DOING when the
 ; day has come, only the held-on date test riding (when). A day gone by unattended lapses
 ; the obligation and strains him (attendance-lapsed).
 ;

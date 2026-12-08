@@ -772,7 +772,7 @@
     ; rivalrous-act: actor competes with patient for a shared scarce
     ; resource (post, partner, inheritance). Distinct from slight-act
     ; (which is unprovoked affront) - rivalry is positional. The
-    ; outcompeted patient envies the winner (reactions.mc). Placed at
+    ; outcompeted patient envies the winner (reactions-reflex.mc). Placed at
     ; end to keep older taxonomy kind ids stable.
     (.. rivalrous-act)
     ; repudiation-act: actor formally casts the patient off (a husband
@@ -798,9 +798,9 @@
     (.. chat-act)
     ; misfortune-act: something bad befalling a man - his health failing, his death - construed from
     ; the value of the state that holds it ((construed-act misfortune-act) on the value kind). It
-    ; says only that; what each who learns of it feels is his own (reflexes/reactions.mc).
+    ; says only that; what each who learns of it feels is his own (reflexes/reactions-reflex.mc).
     (.. misfortune-act)
-    ; A line said to a man is a question put to him or a thing told him (reflexes/hearing.mc).
+    ; A line said to a man is a question put to him or a thing told him (reflexes/hearing-reflex.mc).
     (.. questioning-act telling-act)
     ; found-dead-act: coming upon a dead man, the finder its agent and the dead man its patient.
     (.. found-dead-act))
@@ -839,7 +839,7 @@
     (reply))
 
   ; A line's CONSTRUAL - how its hearer takes it, (msg-construal ?msg), its (construed-act ..)
-  ; (reflexes/construe-speech.mc). Written as a qualifier, (msg /utterable /insult ..), else its
+  ; (reflexes/construe-speech-reflex.mc). Written as a qualifier, (msg /utterable /insult ..), else its
   ; formulaic phrase's.
   (msg-construal
     (insult (.construed-act slight-act))

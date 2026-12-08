@@ -6,7 +6,7 @@
 ; husband's; a child is born into his mother's; brothers and sisters share theirs; a step-parent is
 ; a spouse in his step-child's. Two objects the bonds show to be one family merge, and a wedding
 ; merges two only when each partner has a child born into his own. A put-away wife leaves her
-; husband's family and stays in her children's (reflexes/family-by-marriage.mc).
+; husband's family and stays in her children's (reflexes/family-by-marriage-reflex.mc).
 ; Learning that a man is dead ends what is held of him (learn-of-death), his places in families
 ; with it.
 ; ----------------------------------------------------------------------------

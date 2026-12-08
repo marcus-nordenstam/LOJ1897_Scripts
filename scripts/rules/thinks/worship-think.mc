@@ -2,7 +2,7 @@
 ;   sunday-observance: the devout's observance. Devoutness makes worship a standing duty to
 ;                      his parish (worship-duty); each Sunday turns it into the day's
 ;                      obligation (sabbath), which this driver reads at the obligation band and
-;                      attending discharges (reflexes/obligation-worship.mc).
+;                      attending discharges (reflexes/obligation-worship-reflex.mc).
 ; ----------------------------------------------------------------------------
 
 

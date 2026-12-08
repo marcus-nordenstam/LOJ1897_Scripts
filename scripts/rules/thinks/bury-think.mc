@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; burial - a priest discharges the burial an unburied death obliges him to
-; (reflexes/obligation-burial.mc): once the coroner's month has passed, so that a physician could
+; (reflexes/obligation-burial-reflex.mc): once the coroner's month has passed, so that a physician could
 ; examine the body, he buries the most overdue (tasks/bury-task.mc). A solemn office, it is
 ; ordered above the church service. An obligation left past its grace weighs on him: a light guilt
 ; over the duty lapsed.

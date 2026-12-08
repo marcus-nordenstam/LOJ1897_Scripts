@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; death-news - who carries word of a death to those close to the dead. Each of his close ties who
 ; learns of it, however he learns it, owes it to the dead man's other close ties (kin tell kin); the
-; priest the burial falls to owes it to them by his office (reflexes/obligation-burial.mc). Nobody
+; priest the burial falls to owes it to them by his office (reflexes/obligation-burial-reflex.mc). Nobody
 ; else owes it, the man who found the body included. Each owes it only to the ties of the dead he
 ; knows of, as he holds them: a man he has seen, so he can seek him out, holds alive, and does not take
 ; to know it already (owe-death-news). The say driver carries it (drivers/say-obligation-driver.mc),
