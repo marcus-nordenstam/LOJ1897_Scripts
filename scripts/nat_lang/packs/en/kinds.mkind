@@ -90,6 +90,10 @@ doctor-honorific              Dr
 reverend-honorific            the Reverend Mr
 constable-honorific           Constable
 inspector-honorific           Inspector
+
+; === the ways a town runs along, named apart from a namesake kind ===
+passage-road                  passage
+row-road                      row
 professor-honorific           Professor
 sir-honorific                 Sir
 lady-honorific                Lady

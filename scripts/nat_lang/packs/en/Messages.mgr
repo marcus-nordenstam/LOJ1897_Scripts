@@ -78,6 +78,16 @@
 :: realize-only
 .
 
+"in $where(ADDRESS)"
+(msg [address $where(ADDRESS) place passage-road room _])
+:: realize-only
+.
+
+"in $where(ADDRESS)"
+(msg [address $where(ADDRESS) place row-road room _])
+:: realize-only
+.
+
 "on $where(ADDRESS)"
 (msg [address $where(ADDRESS) place path room _])
 .

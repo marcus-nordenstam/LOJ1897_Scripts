@@ -516,11 +516,11 @@ $person(Q_NP)
 [address $where(ADDRESS) room _]
 .
 
-; A place is said with the preposition its address's shape takes: an alley or a lane is one a man is
-; in, "in Cooper's Passage"; any other path - a road, a street, a trail - one he is on, "on the cove
-; path", "on Rue de Valette"; a town and the land, and a room, above, ones he is in; any other place
-; one he is at. Of two lines that say one address alike, the first written is said, so the narrower
-; kind is written first.
+; A place is said with the preposition its address's shape takes: an alley, a lane, a passage or a
+; row is one a man is in, "in Cooper's Passage"; any other path - a road, a street, a trail - one he
+; is on, "on the cove path", "on Rue de Valette"; a town and the land, and a room, above, ones he is
+; in; any other place one he is at. Of two lines that say one address alike, the first written is
+; said, so the narrower kind is written first.
 "in $where(ADDRESS)"
 [address $where(ADDRESS) place alley room _]
 :: realize-only
@@ -528,6 +528,16 @@ $person(Q_NP)
 
 "in $where(ADDRESS)"
 [address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+
+"in $where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+
+"in $where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
 :: realize-only
 .
 
