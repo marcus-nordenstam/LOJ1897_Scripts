@@ -801,7 +801,9 @@
     ; says only that; what each who learns of it feels is his own (reflexes/reactions.mc).
     (.. misfortune-act)
     ; A line said to a man is a question put to him or a thing told him (reflexes/hearing.mc).
-    (.. questioning-act telling-act))
+    (.. questioning-act telling-act)
+    ; found-dead-act: coming upon a dead man, the finder its agent and the dead man its patient.
+    (.. found-dead-act))
 
   ; Declared after construed-act, which its misfortunes name.
   (health-situation

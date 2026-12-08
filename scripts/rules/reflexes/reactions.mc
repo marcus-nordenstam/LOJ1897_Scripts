@@ -102,7 +102,9 @@
   (record honour-act        patient [k gratitude]   actor   0.6 passing 168.0  _)
   (record honour-act        patient [k admiration]  actor   0.6 passing 168.0  _)
   (record honour-act        actor   [k pride]       self    0.4 passing 72.0   _)
-  (record honour-act        witness [k affection]   actor   0.3 passing 48.0   _))
+  (record honour-act        witness [k affection]   actor   0.3 passing 48.0   _)
+  (record found-dead-act    actor   [k surprise]    patient 0.9 passing 1.0    _)
+  (record found-dead-act    actor   [k distress]    patient 0.6 passing 6.0    _))
 
 ; (react ?category ?pov ?actor ?patient ?act) - what @self feels, at ?pov, over the act ?act construed
 ; as ?category: every reactions row of the two.
@@ -274,6 +276,10 @@
 
 (reflex {@self honour-act ?patient ?honour-act}
   (effects (react honour-act actor @self ?patient ?honour-act)))
+
+; Coming upon a dead man shocks him: surprise at its strongest, and distress at what he saw.
+(reflex {@self found-dead-act ?dead ?found-dead-act}
+  (effects (react found-dead-act actor @self ?dead ?found-dead-act)))
 
 (reflex {?actor honour-act ?patient ?honour-act}
   (effects (react honour-act witness ?actor ?patient ?honour-act)))
