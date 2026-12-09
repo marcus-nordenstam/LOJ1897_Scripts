@@ -221,9 +221,9 @@
   (substantial (any {@self SAY (formulaic opening-phrase ?..) ?partner})))
 
 ; (hail-opening ?partner) - the line @self opens his hail of ?partner with: urgent news he means to tell
-; him (urgent-line) makes it a call, by the title of an office he holds ?partner in, else by his sex -
-; "Inspector!", "Sir!"; else a thing he means to offer him, said as a give (a payment or a gift, never a
-; bribe), so ?partner hears what the hail is for; else a greeting. What he means to tell him waits until
+; him (urgent-line) makes it a call, by what he calls ?partner (vocative, funcs/address.mc) - "Inspector!",
+; "Sir!", "Miss!"; else a thing he means to offer him, said as a give (a payment or a gift, never a bribe),
+; so ?partner hears what the hail is for; else a greeting. What he means to tell him waits until
 ; ?partner has taken the hail up: a hail asks for a talk, it never barges into one. What the line is
 ; decides it, never what it is worth.
 (define-func hail-opening (?partner)
@@ -238,20 +238,10 @@
     (if (and (matches ?line (formulaic offer ?..)) (not (matches ?line (formulaic offer hush))))
         (then (bind (nth k-formulaic-key-field ?line) ?give))))
   (cond (case ?urgent
-          (bind (call-name ?partner) ?called)
+          (bind (vocative ?partner) ?called)
           (formulaic opening-phrase urgent ?called))
         (case (substantial ?give) (formulaic opening-phrase give ?give))
         (else ?opening)))
-
-; (call-name ?partner) - what @self calls ?partner by to stop him: the title of an office he holds him in,
-; else sir or madam by his sex as @self holds it; @nothing when he holds neither.
-(define-func call-name (?partner)
-  (bind (office-title ?partner) ?cn-title)
-  (bind (any {?partner gender ?}) ?cn-sexed)
-  (cond (case (substantial ?cn-title) ?cn-title)
-        (case (not (is-belief ?cn-sexed)) @nothing)
-        (case (eq ?cn-sexed.target [k male]) sir)
-        (else madam)))
 
 ; (urgent-line ?msg) - the line ?msg tells a fact whose value is urgent (the urgent flag, ontology
 ; concepts.mon), or names a man or thing by one, "a body": news that those close to whom it befell must

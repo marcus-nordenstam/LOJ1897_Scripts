@@ -287,11 +287,11 @@
 ; with it, and the job ?job he holds - "The name's Elias. Elias Pirouet. Lamplighter, for Port Christie.";
 ; @unknown when he holds no name of his own.
 (define-func self-introduction (?name ?job)
-  (bind (name-part /first ?name) ?si-first)
+  (bind (formulaic own-name (name-part /first ?name) ?name) ?si-named)
   (bind (flip (substantial ?job) ?job.target @nothing) ?si-post)
   (cond (case (unsubstantial ?name) @unknown)
-        (case (unsubstantial ?si-post) (formulaic self-introduction ?si-first ?name))
-        (else (formulaic self-introduction ?si-first ?name ?si-post))))
+        (case (unsubstantial ?si-post) (formulaic self-introduction ?si-named))
+        (else (formulaic self-introduction ?si-named (formulaic own-job ?si-post)))))
 
 ; What @self may tell ?asker of ?asked: every fact of him a description says, his name apart, in the
 ; order such facts are told; what of it he will say is the vet's (formulate-utterance). @unknown when he holds none it

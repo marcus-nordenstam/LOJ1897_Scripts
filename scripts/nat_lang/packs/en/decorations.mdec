@@ -103,14 +103,25 @@ decoration told-by-you:
   told:listener         -> "you told me "
   *                     -> ""
 
-; Address-form suffix (distillation §3.1). A deferential speaker punctuates
-; with "sir", a formal one now and then; one fond of his listener calls him
-; friend, one who detests him says so.
+; The vocative, said at the end of a line's first sentence, a formulaic's too: a deferential speaker
+; calls the man he speaks to by what he calls him ($address, funcs/address.mc vocative) - his title,
+; "my lord", "sir", "miss", "madam" - a formal one now and then, and a lord always; one fond of his
+; listener calls him friend, one who detests him says so. A row whose $address the line does not carry
+; never holds. A duke is called "your grace" at every formal line, as a lord is "my lord".
 decoration address_form:
-  position: suffix
-  formality:deferential -> ", sir"
-  formality:deferential -> ", if you please, sir" :: elaborated
-  formality:formal      -> ", sir"
+  position: vocative
+  formality:deferential address:lord-vocative -> ", my lord"
+  formality:deferential address:lord-vocative -> ", m'lord" :: colloquial
+  formality:deferential address:lady-vocative -> ", my lady"
+  formality:deferential address:lady-vocative -> ", m'lady" :: colloquial
+  formality:deferential -> ", $address"
+  formality:deferential -> ", if you please, $address" :: elaborated
+  formality:formal address:lord-vocative -> ", my lord"
+  formality:formal address:lord-vocative -> ", m'lord" :: colloquial
+  formality:formal address:lady-vocative -> ", my lady"
+  formality:formal address:lady-vocative -> ", m'lady" :: colloquial
+  formality:formal address:grace-vocative -> ", your grace"
+  formality:formal      -> ", $address"
   formality:formal      -> ""
   listener:adore        -> ", my friend"
   listener:detest       -> ", you wretch"

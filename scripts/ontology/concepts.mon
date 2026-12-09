@@ -895,9 +895,12 @@
     ; Who a man the line introduced is, his name and who he is to the speaker: "It's a fellow named
     ; Walter Pike, an acquaintance" - (formulaic identify <name> <who>).
     (identify)
-    ; A man says who he is, asked: his name and the job he holds - (formulaic self-introduction <first name>
-    ; <name> [<job>]).
+    ; A man says who he is, asked: his name and the job he holds - (formulaic self-introduction <own-name>
+    ; [<own-job>]); his name, (formulaic own-name <first name> <name>); the job he holds, (formulaic own-job
+    ; <job>).
     (self-introduction)
+    (own-name)
+    (own-job)
     ; Asked who else was there, when the talk has named every man he holds there: nobody, and who there
     ; was - (formulaic none-else <men>).
     (none-else)
@@ -949,6 +952,12 @@
       (office-honorific
         (.. doctor-honorific reverend-honorific constable-honorific inspector-honorific professor-honorific
                   captain-honorific major-honorific colonel-honorific)))
+    ; How a man is called, said alone to him, where his office's honorific is not: by his sex, a rank the
+    ; crown gave him, or an office whose honorific is said only before a name (funcs/address.mc vocative),
+    ; worded by the pack (kinds.mkind): "sir", "madam", "miss", "my lord", "your grace", "Doctor".
+    (vocative
+      (.. sir-vocative madam-vocative miss-vocative lord-vocative lady-vocative grace-vocative doctor-vocative
+                reverend-vocative))
     ; An honour the crown gave: a knighthood or baronetcy ("Sir Arthur"), or a peerage, held by its
     ; holder's own peerage name ("Lord Ashford", "the Duke of Bedford") - (state honour), (state
     ; peerage).

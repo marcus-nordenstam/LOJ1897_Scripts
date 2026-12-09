@@ -2,9 +2,20 @@
 ; words are drawn by ([/turn ..], [/spent ..]); realize weighs every way of saying each meaning by
 ; the phrasebook's tendency rows for that voice (Merlin docs/plans/variation_plan.md).
 
-; (with-variation ?line) - ?line as @self says it: carrying his voice, and drawn by his turn.
-(define-func with-variation (?line)
-  (with-turn (set-msg-rider ?line voice [(speaker-voice)]) (phrase-recharge)))
+; (with-variation ?line ?listener) - ?line as @self says it to ?listener: carrying his voice and what he
+; calls him, and drawn by his turn.
+(define-func with-variation (?line ?listener)
+  (with-turn (set-msg-rider ?line voice [(concat (speaker-voice) (voice-pair address (line-address ?line ?listener)))])
+             (phrase-recharge)))
+
+; (line-address ?line ?listener) - what @self calls ?listener on ?line, a man he says it to alone
+; (vocative, funcs/address.mc); @nothing when the line calls him in its own words, a hail calling out or
+; a report said to him by his title.
+(define-func line-address (?line ?listener)
+  (cond (case (or (not (is-object ?listener)) (is-a ?listener [k talk])) @nothing)
+        (case (or (matches ?line (formulaic opening-phrase urgent ?..)) (matches ?line (formulaic addressed ?..)))
+              @nothing)
+        (else (vocative ?listener))))
 
 ; (speaker-voice) - who @self is, as the phrasebook's voice keys read him: key-value pairs, a key he
 ; gives no value left out.

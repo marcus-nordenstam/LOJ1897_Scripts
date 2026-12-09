@@ -105,6 +105,16 @@ captain-honorific             Captain
 major-honorific               Major
 colonel-honorific             Colonel
 
+; === vocatives (said alone to whom one speaks: "Elias Pirouet, sir.") ===
+sir-vocative                  sir
+madam-vocative                madam
+miss-vocative                 miss
+lord-vocative                 my lord
+lady-vocative                 my lady
+grace-vocative                your grace
+doctor-vocative               Doctor
+reverend-vocative             Reverend
+
 ; === namesakes (one English word, several kinds) =============================
 apothecary-job                apothecary
 apothecary-org                apothecary

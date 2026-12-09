@@ -68,7 +68,7 @@
               (else (vetted-choice ?draft ?listener)))
         ?choice)
   (bind (nth 0 ?choice) ?chosen)
-  (bind (cond (case (substantial ?chosen) (voice-line (with-variation (with-descriptions (with-name-forms ?chosen) ?listener)) ?listener))
+  (bind (cond (case (substantial ?chosen) (voice-line (with-variation (with-descriptions (with-name-forms ?chosen) ?listener) ?listener) ?listener))
               (else @nothing))
         ?line)
   [?line (nth 1 ?choice) (nth 2 ?choice)])

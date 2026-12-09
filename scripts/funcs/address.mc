@@ -79,6 +79,31 @@
   (bind (what-honorific ?person) ?title)
   (flip (and (is-kind ?title) (is-a ?title [k office-honorific])) ?title @nothing))
 
+; (vocative ?person) - what @self calls ?person, said alone to him: the title of an office he holds him in,
+; "Inspector", "Doctor"; else the rank the crown gave him, "your grace" to a duke or a duchess, "my lord",
+; "my lady"; else sir, or for a woman miss when he takes her for young and unmarried, else madam. @nothing
+; when he holds neither office, rank nor sex.
+(define-func vocative (?person)
+  (bind (office-title ?person) ?title)
+  (bind (honour-honorific ?person) ?honour)
+  (bind (any {?person gender ?}) ?sex)
+  (cond (case (eq ?title [k doctor-honorific]) [k doctor-vocative])
+        (case (eq ?title [k reverend-honorific]) [k reverend-vocative])
+        (case (substantial ?title) ?title)
+        (case (or (eq ?honour [k duke-honorific]) (eq ?honour [k duchess-honorific])) [k grace-vocative])
+        (case (eq ?honour [k lord-honorific]) [k lord-vocative])
+        (case (eq ?honour [k lady-honorific]) [k lady-vocative])
+        (case (not (is-belief ?sex)) @nothing)
+        (case (eq ?sex.target [k male]) [k sir-vocative])
+        (case (and (young-to ?person) (unsubstantial (any {?person spouse ? /ever}))) [k miss-vocative])
+        (else [k madam-vocative])))
+
+; (young-to ?person) - @self takes ?person for a young adult or younger, by the age he sees on her.
+(define-func young-to (?person)
+  (bind (any {?person age-band ?}) ?aged)
+  (cond (case (not (is-belief ?aged)) @false)
+        (else (<= (from-age ?aged.target) (from-age [k young-adult])))))
+
 ; The honorific said before ?person's surname: his office's - a physician's Dr, a priest's the Reverend
 ; Mr, a constable's, a detective's Inspector, a professor's, an officer's rank - else his sex's and, for
 ; a woman, whether she is married; @nothing when @self holds neither. A surgeon is Mr, as English

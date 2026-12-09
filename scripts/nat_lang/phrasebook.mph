@@ -7,7 +7,7 @@
 ;   unfused:   the attitudes whose clauses are never joined.
 ;   voice:     the keys of the [/voice ..] rider the composer writes (funcs/variation.mc); a
 ;              condition <key>:<value> holds when the line's voice gives the key that name, or a
-;              kind whose is-a path holds it.
+;              kind whose is-a path holds it. address is what he calls the man he says it to.
 ;   schema:    the ordered slots of a description.
 ;   select:    the attitude a line is said with, and a slot's position.
 ;   tendency:  how a speaker weighs each style; a surface's weight is its styles' factors
@@ -19,10 +19,10 @@
 ; -----------------------------------------------------------------------------
 
 attitudes: neutral warm curt blunt deferential scornful respectful tender spiteful
-styles: terse elaborated flowery metaphorical anecdotal colloquial irish wondering courteous
+styles: terse elaborated flowery metaphorical anecdotal colloquial irish wondering courteous familiar
 positions: intro
 unfused: curt
-voice: schooling class nationality cog role job intoxication politeness openness volatility assertiveness
+voice: schooling class nationality cog role job intoxication politeness openness volatility assertiveness address
 
 ; --- Discourse schema for a tell_about person description ---------------------
 ; Slots mirror the proven body-fact order of the legacy descriptions engine,
@@ -95,10 +95,12 @@ select opening:
 ; weight. A wondering wrapper ("do you know, ..", "I wonder, ..") is never put round a question that asks
 ; after the man it is said to himself (asks:listener): "Do you know, where do you mean?".
 tendency:
-  *                          -> terse 0 elaborated 0 flowery 0 metaphorical 0 anecdotal 0 colloquial 0 irish 0 courteous 0
+  *                          -> terse 0 elaborated 0 flowery 0 metaphorical 0 anecdotal 0 colloquial 0 irish 0 courteous 0 familiar 0
   nationality:irish          -> irish 3
   formality:formal           -> courteous 3
   formality:deferential      -> courteous 6
+  formality:familiar         -> familiar 3
+  formality:intimate         -> familiar 4
   schooling:high             -> elaborated 4 flowery 2
   schooling:none             -> colloquial 2
   class:lower                -> colloquial 2
