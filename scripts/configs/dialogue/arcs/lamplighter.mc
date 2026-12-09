@@ -181,11 +181,13 @@
   (lamplighter-player-beside))
 
 ; (lamplighter-acquaintance-corner-setup) - Walter Pike, and Elias at the corner of Bond Street and
-; Cooper's Passage, the player by the tree up the street: Elias must go to him to report it.
+; Cooper's Passage, the player by the tree up the street looking down it at him: Elias must go to
+; him to report it.
 (define-func lamplighter-acquaintance-corner-setup ()
   (lamplighter-acquaintance-setup)
-  (lamplighter-player-beside)
-  (lamplighter-at-corner))
+  (lamplighter-player-beside): ?lac-player
+  (lamplighter-at-corner)
+  (face-toward ?lac-player (cast lamplighter)))
 
 ; (lamplighter-known-player-setup) - Walter Pike, and Elias takes the player to know him: an
 ; acquaintance of the player's, as Elias holds it.
