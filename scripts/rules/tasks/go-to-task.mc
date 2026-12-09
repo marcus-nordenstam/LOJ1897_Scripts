@@ -6,7 +6,9 @@
 ; It requires that he knows where ?dest is for as long as it runs (placed): a find achieves that before
 ; go-to is proposed, and again when he loses it on the way.
 ;
-;   he stands as ?proximity has it              -> succeed
+;   he stands as ?proximity has it, facing it   -> succeed; a man he goes up to he stands before,
+;                                                  on the spot his walk took him to
+;   he stands there, not facing it              -> TURN-TO it
 ;   no box for it, believed in a space          -> enter that space, where he will see it;
 ;                                                  there and still unseen -> fail
 ;   with the man he goes to, no stance free by him -> fail
@@ -68,11 +70,26 @@
         (and (is-spot (go-sight-spot ?dest))
              (substantial (any {@self WALK|RUN (go-sight-spot ?dest) /succ /caused_by ?go-to})))))
 
+; He stands by ?dest as ?proximity has it and has come up to it: a man he goes up to he
+; stands before, where a walk of this go-to's ended - within reach of him on the way, beside or
+; behind him, is not yet before him.
+(define-func go-arrived (?dest ?proximity ?go-to)
+  (and (stands ?proximity ?dest)
+       (cond (case (is-spot ?dest) @true)
+             (case (not (is-a ?dest [k human])) @true)
+             (else (substantial (any {@self WALK|RUN ? /succ /caused_by ?go-to}))))))
+
+; He faces ?dest; a spot, or a thing he stands on, has nothing to face.
+(define-func go-faces (?dest ?proximity)
+  (cond (case (is-spot ?dest) @true)
+        (case (eq ?proximity [k on-spot]) @true)
+        (else (is-facing ?dest))))
+
 (task {@self go-to ?dest ?proximity}:?go-to
   (flags happening movement)
   (belief-timeout 1 h)
   (running-requirements (placed ?dest))
-  (success-cond (stands ?proximity ?dest))
+  (success-cond (and (go-arrived ?dest ?proximity ?go-to) (go-faces ?dest ?proximity)))
   (failure-cond (or (go-unplaceable ?dest ?go-to) (go-no-room ?dest ?proximity)))
   (init
     (check (or (is-spot ?dest) (is-a ?dest [k thing])))
@@ -93,6 +110,8 @@
            (belief (not (within-space @self ?space))
                        {@self enter-room ?space /fail /caused_by ?go-to}
              (effects (set-outcome ?go-to /fail)))))
+    (try (when (go-arrived ?dest ?proximity ?go-to))
+         (effects (maintain-proposal {@self TURN-TO ?dest})))
     (try (when (runs-to ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot))
          (effects (maintain-proposal {@self RUN ?spot k-hurried-run-push})))
     (try (when (hurried ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot))

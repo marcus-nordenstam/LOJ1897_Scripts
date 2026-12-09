@@ -1553,7 +1553,8 @@
       (else (set-msg-rider ?line certainty ?certainty))))
 
 ; (talk-place-off ?talk) - where @self goes to talk with whom he talks to in ?talk (what-focus): @nothing
-; while he stands between k-talk-spot-near-m and k-talk-spot-far-m of him already, talks to nobody
+; while he stands within reach of him (stands talk-distance, where a go-to up to him ends) or between
+; k-talk-spot-near-m and k-talk-spot-far-m of him already, talks to nobody
 ; there, or took up the hail that brought him into it - the man hailed stays put and whoever hailed him
 ; places himself, so two never walk round each other; the space that man stands in, while @self does not
 ; see him standing in the space @self stands in, since finding a spot by him is looking over the floor
@@ -1572,7 +1573,9 @@
           (bind (go-in-sight ?tpo-focus) ?tpo-sees)
           (bind (cond (case ?tpo-sees (talk-seat-spot ?tpo-focus)) (else @nothing)) ?tpo-seat)
           (cond (case (is-spot ?tpo-seat) ?tpo-seat)
-                (case (and (>= ?tpo-gap k-talk-spot-near-m) (<= ?tpo-gap k-talk-spot-far-m)) @nothing)
+                (case (or (stands [k talk-distance] ?tpo-focus)
+                          (and (>= ?tpo-gap k-talk-spot-near-m) (<= ?tpo-gap k-talk-spot-far-m)))
+                      @nothing)
                 (case (not ?tpo-sees) (tolerate (spatial ?tpo-focus space)))
                 (else (find-spot @self [/on_floor_of (spatial ?tpo-focus space)] [/at_or_near @self]
                                  [/around ?tpo-focus] [/min_m k-talk-spot-near-m]
