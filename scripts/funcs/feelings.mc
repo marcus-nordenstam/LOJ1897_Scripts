@@ -151,29 +151,19 @@
 
 (define-const k-lapsed-duty-hours 72.0)
 
-; How long a reminder's stir runs before it falls back, and how far it lifts a feeling toward its
-; full height over its level.
-(define-const k-stir-minutes 20.0)
-
-(define-const k-stir-share 0.5)
-
 ; (stir-about ?about) - a reminder of ?about (the deed or the man named, asked about, met) stirs every
-; feeling @self holds about it, or about a deed of his: each lifted toward its full height by
-; k-stir-share of what its level leaves, for k-stir-minutes.
+; feeling @self holds about it, or about a deed of his (stir-feeling).
 (define-func stir-about (?about)
   (bind @false ?stirred)
   (for-each ?feeling (every {@self emotion ? ?})
     (bind ?feeling.auxiliary ?focus)
-    (if (or (and (is-object ?focus) (is-object ?about) (eq ?focus ?about))
-            (and (is-belief ?focus) (is-belief ?about) (eq ?focus ?about))
-            (and (is-belief ?focus) (is-object ?about)
-                 (or (and (is-object ?focus.subject) (eq ?focus.subject ?about))
-                     (and (is-object ?focus.target) (eq ?focus.target ?about)))))
-        (then
-          (bind (emotion-strength ?feeling) ?level)
-          (if (and (>= ?level k-felt-floor)
-                   (stir-feeling ?feeling (* ?level k-stir-share) k-stir-minutes))
-              (then (bind @true ?stirred))))))
+    (if (and (or (and (is-object ?focus) (is-object ?about) (eq ?focus ?about))
+                 (and (is-belief ?focus) (is-belief ?about) (eq ?focus ?about))
+                 (and (is-belief ?focus) (is-object ?about)
+                      (or (and (is-object ?focus.subject) (eq ?focus.subject ?about))
+                          (and (is-object ?focus.target) (eq ?focus.target ?about)))))
+             (stir-feeling ?feeling))
+        (then (bind @true ?stirred))))
   (if ?stirred (then (settle-mood))))
 
 ; (move-feeling ?feeling ?factor) - what happened moves the feeling ?feeling: its strength scaled by

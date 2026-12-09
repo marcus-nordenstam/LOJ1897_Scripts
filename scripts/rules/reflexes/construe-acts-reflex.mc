@@ -56,6 +56,14 @@
 (reflex {?dying DIE ? /ever}:?DIE
   (effects (construe ?DIE misfortune-act [k dead] ?dying)))
 
+; A body lying in its blood, or with a weapon stuck in it, is gore to whoever takes it in.
+(reflex {?body lie-in ?blood /ever}:?lie-in
+  (when (is-a ?blood [k blood]))
+  (effects (construe ?lie-in gore-act ?blood ?body)))
+
+(reflex {?weapon stuck-in ?body ? /ever}:?stuck-in
+  (effects (construe ?stuck-in gore-act ?weapon ?body)))
+
 ; Coming upon a man he holds dead, unless he killed him.
 (reflex {@self DISCOVER ?dead /ever}:?DISCOVER
   (when (and (substantial (any {?dead condition [k dead]})) (not (killed-by-self ?dead))))

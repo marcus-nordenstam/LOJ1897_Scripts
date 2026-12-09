@@ -363,8 +363,10 @@
     (.. longing)
     ; sympathy: feeling for another's misfortune - felt, never the compassion trait that scales it.
     (.. sympathy)
-    ; anxiety: the dread of a threat not yet come, beside fear's present one.
-    (.. surprise anxiety))
+    ; surprise: news, felt once - no reminder stirs it again. anxiety: the dread of a threat not yet
+    ; come, beside fear's present one.
+    (surprise (.flags unstirred))
+    (.. anxiety))
 
   ; Justifying narratives - the cognitive frames an NPC holds to make a
   ; past or planned harmful act acceptable to themselves (plan section
@@ -818,7 +820,10 @@
     ; A line said to a man is a question put to him or a thing told him (reflexes/hearing-reflex.mc).
     (.. questioning-act telling-act)
     ; found-dead-act: coming upon a dead man, the finder its agent and the dead man its patient.
-    (.. found-dead-act))
+    (.. found-dead-act)
+    ; gore-act: a body in its blood or a weapon in it, taken in: the blood or the weapon its agent, the
+    ; body its patient.
+    (.. gore-act))
 
   ; Declared after construed-act, which its misfortunes name.
   (health-situation
@@ -877,7 +882,7 @@
     (leave-taking (.msg-class farewell)
       ; A goodbye that turns its back: said to one he is averse to, and taken as the insult it is.
       (rebuff-leave-taking (.msg-construal insult)))
-    (did-not-know)
+    (did-not-know (.flags shakes-head))
     (already-knew)
     ; An act told with what it was done for, "I was coming up Bond Street to light Cooper's Passage":
     ; (formulaic in-order-to <act> <purpose>).
@@ -903,7 +908,7 @@
     (own-job)
     ; Asked who else was there, when the talk has named every man he holds there: nobody, and who there
     ; was - (formulaic none-else <men>).
-    (none-else)
+    (none-else (.flags shakes-head))
     ; How a man looked, seen in poor light: the light, what the speaker made out of him sure and what
     ; less sure - (formulaic made-out <light> <looks> [<less sure looks>]); and a look taken in less sure
     ; alone - (formulaic looked-like <looks>).
@@ -911,8 +916,8 @@
     (looked-like)
     (introduction)
     (probe)
-    (yes-its)
-    (yes-this-is)
+    (yes-its (.flags nods))
+    (yes-this-is (.flags nods))
     (no-dont-know)
     ; Said by a man who turned another's hail down while busy, once he has sought him out.
     (wanted-word)
