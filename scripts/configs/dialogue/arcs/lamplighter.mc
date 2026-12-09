@@ -150,9 +150,19 @@
   (lamplighter-places): ?lac-places
   (relocate (cast lamplighter) (find-spot (cast lamplighter) [/near (nth 4 ?lac-places)])))
 
+; How hard it rains on the town the night Elias finds the dead man.
+(define-const k-lamplighter-rain [k medium-strength])
+
+; (lamplighter-rain) - it rains on the region Elias's home stands in.
+(define-func lamplighter-rain ()
+  (spatial (cast lamplighter) region /env): ?lr-region
+  (check (substantial ?lr-region))
+  (set-attr ?lr-region rain k-lamplighter-rain))
+
 ; (lamplighter-stranger-setup) - the dead man is nobody Elias knows.
 (define-func lamplighter-stranger-setup ()
   (lamplighter-cast)
+  (lamplighter-rain)
   (lamplighter-night @false))
 
 (define-func lamplighter-stranger-player-setup ()
@@ -163,6 +173,7 @@
 ; the player knows him Elias cannot say.
 (define-func lamplighter-acquaintance-setup ()
   (lamplighter-cast)
+  (lamplighter-rain)
   (lamplighter-night @true))
 
 (define-func lamplighter-acquaintance-player-setup ()

@@ -250,3 +250,20 @@
 ; ?thing swings or slides: a movable barrier or a drawer.
 (define-func articulated (?thing)
   (or (is-a ?thing [k door]) (is-a ?thing [k window]) (is-a ?thing [k drawer])))
+
+; How hard the rain the host shows falls, 0 for none to 1 for the heaviest, by the strength of the
+; rain a region holds. A strength no row names shows none.
+(define-table rain_presented (fields strength amount)
+  (record [k light] 0.3)
+  (record [k medium-strength] 0.6)
+  (record [k heavy] 1.0))
+
+(define-const k-no-rain-presented 0.0)
+
+; (rain-presented ?who) - how hard the rain the host shows falls where ?who stands: his region's, so
+; it rains on a roof over him too and the host leaves the roof to keep it off.
+(define-func /rain rain-presented (?who)
+  (bind (spatial ?who region /env) ?rp-region)
+  (cond (case (not (substantial ?rp-region)) k-no-rain-presented)
+        (case (table-match rain_presented strength (attr ?rp-region rain) amount ?rp-amount) ?rp-amount)
+        (else k-no-rain-presented)))
