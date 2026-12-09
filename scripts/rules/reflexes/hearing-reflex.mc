@@ -9,7 +9,7 @@
 ; not hold surprises him, as it tells a misfortune or a crime or as he is tied to whom it is of.
 ; ----------------------------------------------------------------------------
 
-(define-const k-questioned-anxiety-weight 0.4)
+(define-const k-questioned-anxiety-weight 0.1)
 
 (define-const k-anxiety-hours 1.0)
 
@@ -26,7 +26,7 @@
 
 (define-const k-news-surprise-weight 0.6)
 
-(define-const k-surprise-hours 0.25)
+(define-const k-surprise-hours 0.1)
 
 (reflex {?asker questioning-act @self ?questioning-act}
   (effects (feel-questioned ?asker ?questioning-act)))
@@ -40,13 +40,15 @@
       (and (is-object ?audience) (is-a ?audience [k talk]) (in-talk @self ?audience))))
 
 ; (stir-line ?msg ?own) - the line ?msg stirs what @self feels about each man, place and thing it names,
-; and, said by him (?own), about each belief of his it says.
+; and, said by him (?own), about each belief of his it says and what that belief is of.
 (define-func stir-line (?msg ?own)
   (for-each ?named (concat (said-persons ?msg) (said-places ?msg) (said-things ?msg))
     (stir-about ?named))
   (if ?own
       (then (for-each ?belief (said-beliefs ?msg)
-              (stir-about ?belief)))))
+              (stir-about ?belief)
+              (stir-about ?belief.subject)
+              (stir-about ?belief.target)))))
 
 ; (feel-questioned ?asker ?SAY) - what the question ?asker put to @self in ?SAY makes him feel.
 (define-func feel-questioned (?asker ?SAY)
