@@ -1,0 +1,135 @@
+:QS
+
+"$qs_phrase(QSP) ++?"
+(qs $qs_phrase(QSP))
+.
+"#ask-wrapper ++, $emb(EMBQ)"
+(qs $emb(EMBQ))
+:: elaborated
+.
+"#ask-wrapper $emb(EMBQ)"
+(qs $emb(EMBQ))
+:: parse-only
+.
+"#ask-wrapper ++, $qs_phrase(QSP) ++?"
+(qs $qs_phrase(QSP))
+:: elaborated
+.
+"$qs_phrase(QSP)"
+(qs $qs_phrase(QSP))
+.
+
+:QSP
+
+"[können Sie|könnten Sie|] $who(Q_NP) beschreiben"
+(looks-teller ?_I $who(Q_NP))
+.
+"beschreiben Sie $who(Q_NP)"
+(looks-teller ?_I $who(Q_NP))
+:: parse-only
+.
+"wie sah $who(Q_NP) aus"
+(looks-teller ?_I $who(Q_NP))
+.
+
+"wer sind Sie"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+.
+"Sie sind"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+
+"wen meinen Sie mit er"
+(what-meant ?_you @he)
+.
+"wen meinen Sie mit sie"
+(what-meant ?_you @she)
+.
+"wann meinen Sie"
+(what-meant ?_you @then)
+.
+"wo meinen Sie"
+(what-meant ?_you @there)
+.
+"was meinen Sie [damit|]"
+(what-meant ?_you @that)
+.
+"$one(NP) ++? Oder $other(NP)"
+(which-meant {?_you means ? ?} $one(NP) $other(NP))
+:: realize-only
+.
+
+"wer war [da|dort]"
+(who-was-around ?_I ?_there ?_then @false)
+.
+"wer war [sonst noch|noch|sonst] [da|dort]"
+(who-was-around ?_I ?_there ?_then @true)
+.
+"war [sonst noch|noch|sonst] jemand [da|dort]"
+(who-was-around ?_I ?_there ?_then @true)
+:: parse-only
+.
+"was haben Sie [da|dort|] gesehen"
+(what-seen ?_I ?_there ?_then)
+.
+"was sahen Sie [da|dort|]"
+(what-seen ?_I ?_there ?_then)
+:: parse-only
+.
+"was [haben|hat] $who(Q_NP) $when(WHEN) [gemacht|getan]"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+.
+"was [haben|hat] $who(Q_NP) [gemacht|getan]"
+(what-done ?_I $who(Q_NP) ?_then [])
+.
+"was [machten|taten|machte|tat] $who(Q_NP) $when(WHEN)"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+:: parse-only
+.
+"was ist [dann|danach] passiert"
+(what-next ?_you ?_then)
+.
+"was ist [dann|danach] geschehen"
+(what-next ?_you ?_then)
+:: parse-only
+.
+"was haben Sie [dann|danach] gemacht"
+(what-next ?_you ?_then)
+.
+"was ist passiert"
+(what-happened ?_I ?_then)
+.
+"was ist geschehen"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+"was ist los"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+
+"wie heißen Sie"
+(what-name ?_you [/pres])
+.
+"[wie|was] ist Ihr Name"
+(what-name ?_you [/pres])
+:: parse-only
+.
+
+:EMBQ
+
+"[Ihren Namen|wie Sie heißen]"
+(what-name ?_you [/pres])
+.
+"was passiert ist"
+(what-happened ?_I ?_then)
+.
+"was geschehen ist"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+"was los war"
+(what-happened ?_I ?_then)
+:: parse-only
+.

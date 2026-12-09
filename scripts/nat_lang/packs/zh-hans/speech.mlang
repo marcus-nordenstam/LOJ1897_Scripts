@@ -1,0 +1,16 @@
+; speech.mlang - how the Simplified Chinese pack joins and closes what it says (Merlin speech_config.h).
+; fuse: svo | japanese | thai | none - how two clauses about one subject are said as one.
+
+fuse:          none
+list-two:      "和"
+list-final:    "，然后"
+list-sep:      "，"
+token-space:   ""
+sentence-case: no
+sentence-end:  "。"
+question-end:  "？"
+sequence:      "，然后"
+segmented:     yes
+name-joiner:   "·"
+reader:        pinyin
+name:             "简体中文"

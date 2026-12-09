@@ -1,18 +1,5 @@
-
-; -----------------------------------------------------------------------------
-; Relations.mgr - Thai-pack kinship + attribute relations (Phase 8).
-;
-; Thai kinship distinguishes birth-order: พี่ชาย (elder brother) vs น้องชาย
-; (younger brother), พี่สาว (elder sister) vs น้องสาว. English's brother /
-; sister labels carry no birth-order, so v1 defaults to the elder forms
-; (พี่ชาย, พี่สาว) on generation - same v1 cut as Japanese 兄 / 姉.
-; A future /birth_order aux on kinship beliefs would let the realizer pick
-; correctly.
-;
-; Maternal/paternal grandparent split: ปู่/ตา for grandfather, ย่า/ยาย for
-; grandmother. v1 maps both to one label since the ontology doesn't carry
-; the side; default to the paternal form (ปู่, ย่า).
-; -----------------------------------------------------------------------------
+; Relations.mgr - Thai kinship and attribute relations. A brother or sister is said by the elder
+; form (พี่ชาย, พี่สาว): the ontology holds no birth order.
 
 :PASSIVE_PNAME_REL
 "ชื่อ"                /pres name              .
@@ -31,15 +18,15 @@
 :RELP
 "พี่น้อง"               sibling                 .
 "พ่อแม่"               parent                  .
-"ลูก ๆ"                child                   .
-"เพื่อน ๆ"             friend                  .
+"ลูก"                  child                   .
+"เพื่อน"               friend                  .
 
 
 :REL
 "คู่หมั้น"               fiancee                 .
+"คู่สมรส"              spouse                  .
 "สามี"                spouse                  .
 "ภรรยา"               spouse                  .
-"คู่สมรส"              spouse                  .
 "แม่"                 mother                  .
 "คุณแม่"               mother                  .
 "พ่อ"                 father                  .
@@ -50,6 +37,7 @@
 "ลูกชาย"              child                   .
 "ลูกสาว"              child                   .
 "เพื่อน"               friend                  .
+"คนรู้จัก"             acquaintance            .
 "บ้าน"                home                    .
 "เพศ"                 gender                  .
 "ชนชั้น"              class-situation         .

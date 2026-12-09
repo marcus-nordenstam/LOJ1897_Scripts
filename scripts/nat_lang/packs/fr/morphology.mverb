@@ -1,0 +1,72 @@
+aux /perf = avoir
+verb *      /prog = *
+
+verb avoir  /pres     = a
+verb avoir  /pres/1sg = ai
+verb avoir  /pres/2sg = avez
+verb avoir  /pres/pl  = ont
+verb avoir  /past     = a
+verb avoir  /past/1sg = ai
+verb avoir  /past/2sg = avez
+verb avoir  /past/pl  = ont
+verb avoir  /perf     = -
+
+verb être-pc /pres     = est
+verb être-pc /pres/1sg = suis
+verb être-pc /pres/2sg = êtes
+verb être-pc /pres/pl  = sont
+verb être-pc /past     = est
+verb être-pc /past/1sg = suis
+verb être-pc /past/2sg = êtes
+verb être-pc /past/pl  = sont
+verb être-pc /perf     = -
+verb être-pc /prog     = être
+
+verb être   /pres     = est
+verb être   /pres/1sg = suis
+verb être   /pres/2sg = êtes
+verb être   /pres/pl  = sont
+verb être   /past     = était
+verb être   /past/1sg = étais
+verb être   /past/2sg = étiez
+verb être   /past/pl  = étaient
+verb être   /perf     = -
+
+verb y-avoir /pres    = a
+verb y-avoir /past    = avait
+verb y-avoir /perf    = -
+verb y-avoir /prog    = avoir
+
+verb aimer  /pres     = aime
+verb aimer  /past     = aimait
+verb aimer  /past/1sg = aimais
+verb aimer  /perf     = -
+
+verb travailler /pres     = travaille
+verb travailler /past     = travaillait
+verb travailler /past/1sg = travaillais
+verb travailler /perf     = -
+
+verb remonter /pres     = remonte
+verb remonter /past     = remontait
+verb remonter /past/1sg = remontais
+verb remonter /past/2sg = remontiez
+verb remonter /past/pl  = remontaient
+verb remonter /perf     = -
+
+verb sortir /pres     = sort
+verb sortir /pres/1sg = sors
+verb sortir /past     = sortait
+verb sortir /past/1sg = sortais
+verb sortir /past/pl  = sortaient
+verb sortir /perf     = -
+
+verb surgir /pres     = surgit
+verb surgir /past     = surgissait
+verb surgir /perf     = -
+
+verb marcher /pres     = marche
+verb marcher /past     = marchait
+verb marcher /past/1sg = marchais
+verb marcher /past/pl  = marchaient
+verb marcher /perf     = -

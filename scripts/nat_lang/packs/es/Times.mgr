@@ -1,0 +1,127 @@
+; Times.mgr - Spanish-pack times (format: as en/Times.mgr).
+
+:WEEKDAY
+"lunes"       monday    .
+"martes"      tuesday   .
+"miércoles"   wednesday .
+"miercoles"   wednesday :: parse-only .
+"jueves"      thursday  .
+"viernes"     friday    .
+"sábado"      saturday  .
+"sabado"      saturday  :: parse-only .
+"domingo"     sunday    .
+
+:BAND
+"la mañana"    [k morning]   .
+"la tarde"     [k afternoon] .
+"la noche"     [k night]     .
+
+:PART
+"por la mañana"     [k morning]   .
+"de la mañana"      [k morning]   .
+"por la tarde"      [k afternoon] .
+"de la tarde"       [k afternoon] .
+"por la noche"      [k night]     .
+"de la noche"       [k night]     .
+
+:DAY
+"ayer"
+(days-ago 1)
+.
+"hoy"
+(days-ago 0)
+.
+"anteayer"
+(days-ago 2)
+.
+"[el|] $weekday(WEEKDAY)"
+(last-weekday $weekday(WEEKDAY))
+.
+
+:DIAL
+"las $hour(NUM)"
+(clock $hour(NUM) 0)
+.
+"la una"
+(clock 1 0)
+.
+"las $hour(NUM) y media"
+(clock $hour(NUM) 30)
+.
+"las $hour(NUM) y cuarto"
+(clock $hour(NUM) 15)
+.
+"las $hour(NUM) menos cuarto"
+(clock (- $hour(NUM) 1) 45)
+.
+"las $hour(NUM) y $minutes(NUM) [minutos|]"
+(clock $hour(NUM) $minutes(NUM))
+.
+"las $hour(NUM) menos $minutes(NUM) [minutos|]"
+(clock (- $hour(NUM) 1) (- 60 $minutes(NUM)))
+.
+
+:TOLD
+"#at-hour $dial(DIAL)"
+$dial(DIAL)
+.
+
+:WHEN
+"$day(DAY)"
+$day(DAY)
+.
+"[entonces|en ese momento|a esa hora]"
+?_then
+.
+"anoche"
+(band-interval (days-ago 1) [k night])
+.
+"esta $band(BAND)"
+(band-interval (days-ago 0) $band(BAND))
+.
+"$day(DAY) $part(PART)"
+(band-interval $day(DAY) $part(PART))
+.
+"$told(TOLD)"
+(dial-interval $told(TOLD) @unknown @unknown)
+.
+"$told(TOLD) $part(PART)"
+(dial-interval $told(TOLD) $part(PART) @unknown)
+.
+"$told(TOLD) $day(DAY)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$day(DAY) $told(TOLD)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$told(TOLD) $part(PART) $day(DAY)"
+(dial-interval $told(TOLD) $part(PART) $day(DAY))
+.
+"[a mediodía|al mediodía|a las doce del mediodía]"
+(dial-interval (clock 12 0) [k midday] @unknown)
+.
+"a medianoche"
+(dial-interval (clock 12 0) [k night] @unknown)
+.
+
+:COMING_DAY
+"hoy"
+(days-hence 0)
+.
+"mañana"
+(days-hence 1)
+.
+"[el|el próximo|este] $weekday(WEEKDAY)"
+(next-weekday $weekday(WEEKDAY))
+.
+
+:DEADLINE
+"$day(COMING_DAY)"
+$day(COMING_DAY)
+.
+"esta noche"
+(band-interval (days-hence 0) [k night])
+.
+"el fin de semana"
+(next-weekday saturday)
+.

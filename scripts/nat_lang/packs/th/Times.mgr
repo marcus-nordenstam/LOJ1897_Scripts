@@ -1,0 +1,117 @@
+; Times
+
+:WEEKDAY
+"วัน จันทร์"      monday    .
+"วัน อังคาร"      tuesday   .
+"วัน พุธ"         wednesday .
+"วัน พฤหัสบดี"    thursday  .
+"วัน ศุกร์"       friday    .
+"วัน เสาร์"       saturday  .
+"วัน อาทิตย์"     sunday    .
+
+:BAND
+"ตอน เช้า"       [k morning]   .
+"ตอน บ่าย"       [k afternoon] .
+"ตอน เย็น"       [k evening]   .
+"ตอน กลางคืน"    [k night]     .
+
+:PART
+"ตอน เช้า"       [k morning]   .
+"ช่วง เช้า"      [k morning]   .
+"ตอน บ่าย"       [k afternoon] .
+"ช่วง บ่าย"      [k afternoon] .
+"ตอน เย็น"       [k evening]   .
+"ตอน กลางคืน"    [k night]     .
+
+:DAY
+"เมื่อวาน"
+(days-ago 1)
+.
+"วันนี้"
+(days-ago 0)
+.
+"เมื่อวานซืน"
+(days-ago 2)
+.
+"$weekday(WEEKDAY) [ที่ แล้ว|]"
+(last-weekday $weekday(WEEKDAY))
+.
+
+:DIAL
+"$hour(NUM) โมง"
+(clock $hour(NUM) 0)
+.
+"$hour(NUM) โมง ครึ่ง"
+(clock $hour(NUM) 30)
+.
+"$hour(NUM) โมง $minutes(NUM) [นาที|]"
+(clock $hour(NUM) $minutes(NUM))
+.
+"อีก $minutes(NUM) นาที [จะ|] $hour(NUM) โมง"
+(clock (- $hour(NUM) 1) (- 60 $minutes(NUM)))
+.
+
+:TOLD
+"#at-hour $dial(DIAL)"
+$dial(DIAL)
+.
+
+:WHEN
+"$day(DAY)"
+$day(DAY)
+.
+"[ตอน นั้น|เวลา นั้น]"
+?_then
+.
+"เมื่อ คืน"
+(band-interval (days-ago 1) [k night])
+.
+"$band(BAND)"
+(band-interval (days-ago 0) $band(BAND))
+.
+"$day(DAY) $part(PART)"
+(band-interval $day(DAY) $part(PART))
+.
+"$told(TOLD)"
+(dial-interval $told(TOLD) @unknown @unknown)
+.
+"$told(TOLD) $part(PART)"
+(dial-interval $told(TOLD) $part(PART) @unknown)
+.
+"$told(TOLD) $day(DAY)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$day(DAY) $told(TOLD)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$told(TOLD) $part(PART) $day(DAY)"
+(dial-interval $told(TOLD) $part(PART) $day(DAY))
+.
+"#at-hour เที่ยง [วัน|]"
+(dial-interval (clock 12 0) [k midday] @unknown)
+.
+"#at-hour เที่ยง คืน"
+(dial-interval (clock 12 0) [k night] @unknown)
+.
+
+:COMING_DAY
+"วันนี้"
+(days-hence 0)
+.
+"พรุ่งนี้"
+(days-hence 1)
+.
+"$weekday(WEEKDAY) [หน้า|]"
+(next-weekday $weekday(WEEKDAY))
+.
+
+:DEADLINE
+"$day(COMING_DAY)"
+$day(COMING_DAY)
+.
+"คืน นี้"
+(band-interval (days-hence 0) [k night])
+.
+"สิ้น สัปดาห์"
+(next-weekday saturday)
+.

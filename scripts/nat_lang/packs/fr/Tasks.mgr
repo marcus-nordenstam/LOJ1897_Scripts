@@ -1,0 +1,119 @@
+:DONE_TASK
+"loué un bien"                    LET .
+"accepté une place"               accept-job-offer .
+"acheté quelque chose"            acquire .
+"postulé à une place"             apply-for .
+"arrangé un mariage"              arrange-match .
+"assisté à une réception"         attend .
+"assisté à la messe"              attend-church-service .
+"parié de l'argent"               back .
+"réglé une affaire privée"        break-off .
+"réglé une affaire"               bribe .
+"enterré les morts"               bury .
+"fait des courses"                buy .
+"rapporté des affaires"          carry-home .
+"retrouvé quelqu'un"              catch-up .
+"réglé une affaire"               coerce .
+"rassemblé les candidatures"      collect-applications .
+"écrit une lettre"                confess-letter .
+"cherché à savoir quelque chose"  find-out .
+"réglé une affaire privée"        flirt .
+"fait la connaissance de quelqu'un" get-acquainted .
+"cherché du travail"              get-job .
+"mis un enfant au monde"          give-birth .
+"pris des renseignements"         inquire .
+"fait des présentations"          introduce .
+"réglé une affaire"               kill .
+"parlé avec quelqu'un"            attend-talk .
+"emporté le mort"                 convey-corpse .
+"traversé"                        cross .
+"réglé une affaire"               denounce .
+"réglé une succession"            disinherit .
+"renvoyé un homme"                dismiss .
+"réglé une affaire privée"        divorce .
+"rédigé un verdict"               draft-verdict .
+"mangé"                           eat .
+"quitté le pays"                  emigrate .
+"gagné l'intérieur"               enter-building .
+"franchi la porte"                enter-room .
+"franchi une porte"               enter-room-kind .
+"réglé une affaire"               expose .
+"pris part à une bagarre"         fight .
+"cherché un endroit"              find-building .
+"cherché quelqu'un"               find-person .
+"cherché une pièce"               find-room .
+"cherché quelque chose"           find-thing .
+"joué de l'argent"                gamble .
+"récupéré quelque chose"          get .
+"remis quelque chose"             give .
+"fait l'aumône à l'église"        give-charity .
+"bu un verre"                     go-drink .
+"pris la route"                   go-to .
+"terminé la journée"              go-to-bed .
+"salué quelqu'un"                 hail .
+"embauché un homme"               hire-applicant .
+"réglé une affaire"               hire-assassin .
+"réglé une affaire"               hire-procure .
+"réglé une affaire"               humiliate .
+"réglé une affaire"               hurt .
+"invité quelqu'un"                invite-guest .
+"fait une inscription à l'école"  matriculate .
+"ouvert la boutique"              open-till .
+"payé une dette"                  pay .
+"organisé une réunion"            plan-occasion .
+"mis de l'argent de côté"         pocket-coins .
+"affiché une annonce"             post-ad .
+"rédigé une candidature"          prepare-application .
+"veillé sur le personnel"         promote-staff .
+"réglé une affaire privée"        propose-marriage .
+"approvisionné la boutique"       provision .
+"rangé quelque chose"             put .
+"bricolé à la maison"             putter .
+"lu"                              read-at .
+"lu un papier"                    read-doc .
+"lu le tableau d'affichage"       read-job-board .
+"lu le courrier"                  read-mail .
+"reçu quelqu'un"                  receive .
+"recruté du monde"                recruit-staff .
+"retiré une annonce"              remove-ad .
+"prévenu la police"               report-crime .
+"répondu à quelqu'un"             respond .
+"pris du repos"                   rest .
+"cessé de travailler"             retire .
+"pris congé"                      say-goodbye .
+"réglé une affaire privée"        seduce .
+"demandé un prêt"                 seek-loan .
+"posté une lettre"                send-mail .
+"tenu la maison"                  set-mealtimes .
+"réglé une affaire"               shoot .
+"échangé quelques mots"           smalltalk .
+"pris soin d'un protégé"          sponsor .
+"feuilleté des papiers"           stack-browse .
+"pris des papiers"                stack-take .
+"réglé une affaire"               steal .
+"rempli le garde-manger"          stock-larder .
+"réglé une affaire"               strangle .
+"pris quelque chose"              take .
+"pris les candidatures"           take-applications .
+"réglé une affaire privée"        take-lover .
+"pris le courrier"                take-my-letters .
+"fait l'inventaire"               take-stock .
+"parlé avec quelqu'un"            take-up .
+"fait circuler des nouvelles"     tell-gossip .
+"parlé avec quelqu'un"            turn-down .
+"sorti de l'argent"               unpocket-coins .
+"fait une promenade"              wander .
+
+:PURPOSE
+"signaler le crime"
+{$who(NP) report-crime $focus(NP)}
+:: realize-only
+.
+"allumer le réverbère de $where(OUT_OF)"
+{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+:: realize-only
+.
+"allumer $lamp(NP)"
+{$who(NP) /past LIGHT $lamp(NP)}
+:: realize-only
+.

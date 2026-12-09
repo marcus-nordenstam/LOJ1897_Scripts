@@ -1,37 +1,15 @@
-
-; -----------------------------------------------------------------------------
-; NounPhrases.mgr - Spanish-pack noun phrases (Phase 8).
-;
-; Mirrors packs/en/NounPhrases.mgr structurally - same phrase-class hierarchy
-; (NP = VARIABLE | PRONOUN | REG_NP | PNAME | KIND). Re-declaring the classes
-; here is idempotent so the Spanish pack reuses the global class graph.
-;
-; Spanish articles: el / la (definite masculine / feminine), un / una
-; (indefinite). v1 emits "el" / "un" by default for un-named objects; gender
-; agreement on articles needs the kind's grammatical gender belief, which
-; isn't available v1. Templates that emit "la" / "una" are alternatives that
-; parse in either direction but are not preferred for generation.
-;
-; Genitive: Spanish uses "X de Y" instead of "Y's X" - "the mother of Maria"
-; rather than "Maria's mother". The template shape is "el|la $rel $de $pname"
-; instead of "$pname ++'s $rel".
-; -----------------------------------------------------------------------------
+; NounPhrases.mgr - Spanish-pack noun phrases (format: as en/NounPhrases.mgr).
 
 :REG_NP
 
-; Sentinel atoms
 "desconocido"           @unknown                .
 "no se sabe"            @unknown%               .
 "nada"                  _                       .
 
-; A named object such as "Anna Andersson"
 "$pname(PNAME)"
 (o $pname(PNAME))
 .
 
-; "el difunto Anna Andersson" - the deceased-name form. v1 defaults to the
-; masculine "el difunto" / "la difunta" split - emits "el difunto" by default
-; since gender agreement isn't wired. Both parse.
 "el difunto $pname(PNAME)"
 (o [k human] {@o /past name $pname(PNAME)})
 .
@@ -39,7 +17,6 @@
 (o [k human] {@o /past name $pname(PNAME)})
 .
 
-; An un-named object known only by its kind
 "un $kind(KIND)"
 (o $kind(KIND))
 .
@@ -47,12 +24,10 @@
 (o $kind(KIND))
 .
 
-; "mi madre" / "mi padre" - first-person possessive
 "mi $rel(REL)"
 (o {?_I /pres $rel(REL) @o})
 .
 
-; "tu madre" / "su madre" - second-person possessive (tú / usted)
 "tu $rel(REL)"
 (o {?_you /pres $rel(REL) @o})
 .
@@ -60,9 +35,6 @@
 (o {?_you /pres $rel(REL) @o})
 .
 
-; "la madre de Anna" - genitive name + relation. Spanish uses "de" instead
-; of the English -'s genitive. Templates emit the masculine "el" article
-; by default; "la" form parses both.
 "el $rel(REL) de $pname(PNAME)"
 (o {$pname(PNAME) /pres $rel(REL) @o})
 .
@@ -70,20 +42,13 @@
 (o {$pname(PNAME) /pres $rel(REL) @o})
 .
 
-
-; v1 NP composition: same subclass order as English / Swedish.
 :NP = VARIABLE|PRONOUN|REG_NP|PNAME|KIND
 
-
-; Oxford-comma plural NP-list. Spanish uses "y" (and) before the last
-; element. Spanish doesn't use the Oxford comma.
 :NP_PLUR
 "$np(NP)"                                          $np(NP)                                          .
 "$np(NP) y $np(NP)"                                $np(NP) and $np(NP)                              .
 "$np(NP) ++, $np_plur(NP_PLUR)"                    $np(NP) , $np_plur(NP_PLUR)                      .
 
-
-; Question-context NPs.
 :Q_REG_NP
 
 "$pname(PNAME)"
@@ -117,3 +82,201 @@
 .
 
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+
+:REG_NP
+
+"una mujer"
+(o [k human] {@o /pres gender [k female]})
+.
+"un hombre"
+(o [k human] {@o /pres gender [k male]})
+.
+"la mujer"
+(o /known [k human] {@o /pres gender [k female]})
+.
+"el hombre"
+(o /known [k human] {@o /pres gender [k male]})
+.
+"un cadáver"
+(o [k human] {@o /pres condition [k dead]})
+:: realize-only
+.
+"$pname(PNAME)"
+(o $pname(PNAME) $kind(KIND))
+:: realize-only
+.
+"$kind(KIND|/form|def)"
+$kind(KIND)
+:: realize-only at-hand
+.
+:PLACE_OF
+
+"mi casa"
+(o {?_I /pres home @o})
+.
+"su casa"
+(o {?_you /pres home @o})
+.
+"tu casa"
+(o {?_you /pres home @o})
+:: parse-only
+.
+
+:ADDRESS
+
+"$town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+"$street(PNAME)"
+[address street $street(PNAME) number _ place-name _ room _]
+:: realize-only
+.
+"$name(PNAME)"
+[address place-name $name(PNAME) room _]
+.
+
+:ROUTE
+
+"$kind(KIND|/isa|road|/form|def)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street|/form|def)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road|/form|def)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane|/form|def)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley|/form|def)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|passage-road|/form|def)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
+:: realize-only
+.
+
+:ON_WAY
+
+"$kind(KIND|/isa|road|/form|def)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street|/form|def)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road|/form|def)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+
+:OUT_OF
+
+"$kind(KIND|/isa|passage-road|/form|def)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane|/form|def)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley|/form|def)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+
+:AT_PLACE
+
+"en casa"
+(o {?_I /pres home @o})
+.
+"en el trabajo"
+(o {?_I /pres workplace @o})
+.
+"dentro de $where(ADDRESS)"
+[address $where(ADDRESS) room $room(KIND)]
+.
+"en $where(ADDRESS)"
+[address $where(ADDRESS) room _]
+.
+"en $where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+"en $where(ADDRESS)"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"en $where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"por $where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
+:: parse-only
+.
+"en $where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"en $where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"en $where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+"en $street(PNAME)"
+[address street $street(PNAME) number _ place _ place-name _ room _]
+:: realize-only
+.
+"en $town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+
+:SCENE
+
+"en un charco de $fluid(KIND)"
+{$who(NP) /past lie-in $fluid(KIND)}
+:: realize-only
+.
+"con $weapon(KIND|/form|indef) clavado en $part(KIND|/form|def)"
+{(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
+:: realize-only
+.

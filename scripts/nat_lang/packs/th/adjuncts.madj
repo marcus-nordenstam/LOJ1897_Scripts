@@ -1,0 +1,17 @@
+; adjuncts.madj - Thai-pack edge adjuncts (format: as en/adjuncts.madj).
+
+ครับ                politeness   formality formal
+ค่ะ                 politeness   formality formal
+คะ                  politeness   formality formal
+ขอ โทษ              politeness   formality deferential
+นะ                  discourse
+หน่อย               discourse
+แล้ว                discourse
+เอ่อ                discourse
+คือ                 discourse
+สารวัตร             vocative     formality formal
+หมวด                vocative     formality formal
+คุณ หมอ             vocative     formality formal
+เพื่อน              vocative     listener adore
+ไม่                 protected
+ไม่ เคย             protected

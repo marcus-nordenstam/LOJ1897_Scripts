@@ -1,0 +1,29 @@
+:KIND_PLUR
+
+"frères"                [k brother]             .
+"sœurs"                 [k sister]              .
+"frères et sœurs"       [k sibling]             .
+"demi-frères"           [k half-sibling]        .
+"mères"                 [k mother]              .
+"pères"                 [k father]              .
+"parents"               [k parent]              .
+"enfants"               [k child]               .
+"fils"                  [k child]               .
+"filles"                [k child]               .
+"grands-mères"          [k grandmother]         .
+"grands-pères"          [k grandfather]         .
+"grands-parents"        [k grandparent]         .
+"petits-enfants"        [k grandchild]          .
+"tantes"                [k aunt]                .
+"oncles"                [k uncle]               .
+"nièces"                [k niece]               .
+"neveux"                [k nephew]              .
+"cousins"               [k cousin]              .
+"cousines"              [k cousin]              .
+"amis"                  [k friend]              .
+"connaissances"         [k acquaintance]        .
+"voisins"               [k neighbour]           .
+"amants"                [k lover]               .
+
+"centres d'intérêt"     interest                .
+"relations"             [k relationship]        .

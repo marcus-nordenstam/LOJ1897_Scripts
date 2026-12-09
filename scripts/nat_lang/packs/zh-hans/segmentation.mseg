@@ -1,0 +1,457 @@
+; segmentation.mseg - Simplified Chinese words and their pinyin (tone numbers, 5 neutral): the
+; speech reader's readings and the longest-match dictionary that cuts what the player types.
+
+一 yi1
+一下 yi1 xia4
+一个 yi1 ge4
+一具 yi1 ju4
+一刻 yi1 ke4
+一摊 yi1 tan1
+一阵 yi1 zhen4
+一把 yi1 ba3
+一样 yi1 yang4
+一瘸一拐 yi1 que2 yi1 guai3
+丈夫 zhang4 fu5
+上 shang4
+上午 shang4 wu3
+上上 shang4 shang4
+上尉 shang4 wei4
+上流 shang4 liu2
+下 xia4
+下午 xia4 wu3
+不 bu4
+不过 bu4 guo4
+东西 dong1 xi5
+东倒西歪 dong1 dao3 xi1 wai1
+个 ge4
+个子 ge4 zi5
+中 zhong1
+中午 zhong1 wu3
+中产 zhong1 chan3
+中等 zhong1 deng3
+为 wei4
+为了 wei4 le5
+也 ye3
+书 shu1
+买 mai3
+了 le5
+事 shi4
+些 xie1
+交 jiao1
+亲事 qin1 shi4
+人 ren2
+什么 shen2 me5
+今天 jin1 tian1
+今晚 jin1 wan3
+介绍 jie4 shao4
+从 cong2
+他 ta1
+他们 ta1 men5
+们 men5
+件 jian4
+份 fen4
+休息 xiu1 xi5
+会儿 hui4 er5
+伤心 shang1 xin1
+位 wei4
+你 ni3
+信 xin4
+借 jie4
+债 zhai4
+做 zuo4
+儿子 er2 zi5
+兄弟 xiong1 di4
+兄弟姐妹 xiong1 di4 jie3 mei4
+先生 xian1 sheng5
+光线 guang1 xian4
+兴趣 xing4 qu4
+其他 qi2 ta1
+再见 zai4 jian4
+写 xie3
+准 zhun3
+几 ji3
+出 chu1
+出去 chu1 qu4
+出来 chu1 lai2
+分 fen1
+判决 pan4 jue2
+别人 bie2 ren2
+到 dao4
+前 qian2
+前天 qian2 tian1
+办 ban4
+劳驾 lao2 jia4
+医生 yi1 sheng1
+半 ban4
+半夜 ban4 ye4
+单位 dan1 wei4
+去 qu4
+参加 can1 jia1
+发现 fa1 xian4
+发生 fa1 sheng1
+取 qu3
+叙 xu4
+句 ju4
+只 zhi3
+叫 jiao4
+可以 ke3 yi3
+吃 chi1
+名 ming2
+名字 ming2 zi5
+后来 hou4 lai2
+吗 ma5
+告示 gao4 shi4
+告诉 gao4 su5
+周末 zhou1 mo4
+和 he2
+哪位 na3 wei4
+哪儿 na3 er5
+喜欢 xi3 huan5
+喝 he1
+嗯 en4
+四处 si4 chu4
+回 hui2
+回答 hui2 da2
+回事 hui2 shi4
+国 guo2
+在 zai4
+地方 di4 fang5
+场 chang3
+埋葬 mai2 zang4
+处 chu4
+处理 chu3 li3
+夜里 ye4 li5
+大概 da4 gai4
+大约 da4 yue1
+太 tai4
+女人 nv3 ren2
+女儿 nv3 er2
+她 ta1
+好 hao3
+妈妈 ma1 ma5
+妻子 qi1 zi5
+学校 xue2 xiao4
+孩子 hai2 zi5
+它 ta1
+安息 an1 xi1
+安排 an1 pai2
+客人 ke4 ren5
+害怕 hai4 pa4
+家 jia1
+家务 jia1 wu4
+寄 ji4
+对 dui4
+封 feng1
+就 jiu4
+尸体 shi1 ti3
+屋 wu1
+岁 sui4
+工作 gong1 zuo4
+已故 yi3 gu4
+干 gan4
+干活 gan4 huo2
+年龄 nian2 ling2
+床 chuang2
+店 dian4
+开 kai1
+张 zhang1
+当 dang1
+当时 dang1 shi2
+往 wang3
+很 hen3
+得 de5
+忙 mang2
+怎么 zen3 me5
+怕 pa4
+性别 xing4 bie2
+您 nin2
+想 xiang3
+意思 yi4 si5
+感 gan3
+愿 yuan4
+我 wo3
+房产 fang2 chan3
+房间 fang2 jian1
+手下 shou3 xia4
+打 da3
+打听 da3 ting5
+打扰 da3 rao3
+找 zhao3
+把 ba3
+报 bao4
+拐 guai3
+招 zhao1
+招呼 zhao1 hu5
+招工 zhao1 gong1
+拿 na2
+指 zhi3
+探长 tan4 zhang3
+接受 jie1 shou4
+接待 jie1 dai4
+接着 jie1 zhe5
+描述 miao2 shu4
+插 cha1
+搬 ban1
+撤 che4
+操持 cao1 chi2
+收 shou1
+放 fang4
+教堂 jiao4 tang2
+散 san4
+文件 wen2 jian4
+料理 liao4 li3
+施舍 shi1 she3
+无意 wu2 yi4
+旧 jiu4
+早上 zao3 shang5
+时候 shi2 hou5
+明天 ming2 tian1
+星期一 xing1 qi1 yi1
+星期二 xing1 qi1 er4
+星期三 xing1 qi1 san1
+星期四 xing1 qi1 si4
+星期五 xing1 qi1 wu3
+星期六 xing1 qi1 liu4
+星期天 xing1 qi1 tian1
+昨天 zuo2 tian1
+昨晚 zuo2 wan3
+是 shi4
+晚上 wan3 shang5
+晚辈 wan3 bei4
+曾 ceng2
+有 you3
+朋友 peng2 you5
+未婚妻 wei4 hun1 qi1
+来 lai2
+杯 bei1
+架 jia4
+柜 gui4
+样 yang4
+样子 yang4 zi5
+案 an4
+次 ci4
+正 zheng4
+步 bu4
+死者 si3 zhe3
+母亲 mu3 qin1
+气 qi4
+没 mei2
+沿着 yan2 zhe5
+注 zhu4
+消息 xiao1 xi5
+满 man3
+灯 deng1
+点 dian3
+点亮 dian3 liang4
+然后 ran2 hou4
+照顾 zhao4 gu5
+熟人 shu2 ren2
+爱 ai4
+父亲 fu4 qin1
+父母 fu4 mu3
+爸爸 ba4 ba5
+生 sheng1
+生气 sheng1 qi4
+申请 shen1 qing3
+男人 nan2 ren2
+的 de5
+盘 pan2
+看 kan4
+看到 kan4 dao4
+看见 kan4 jian4
+眼 yan3
+着 zhe5
+睡觉 shui4 jiao4
+知道 zhi1 dao5
+确定 que4 ding4
+礼拜 li3 bai4
+私事 si1 shi4
+租 zu1
+笔 bi3
+筹备 chou2 bei4
+给 gei3
+翻 fan1
+而且 er2 qie3
+聚会 ju4 hui4
+能 neng2
+自己 zi4 ji3
+行 xing2
+装 zhuang1
+要 yao4
+警官 jing3 guan1
+警察局 jing3 cha2 ju2
+认识 ren4 shi5
+讲讲 jiang3 jiang5
+话 hua4
+说 shuo1
+说说 shuo1 shuo5
+请 qing3
+谁 shei2
+谢谢 xie4 xie5
+货 huo4
+贴 tie1
+赌 du3
+走 zou3
+走路 zou3 lu4
+起来 qi3 lai5
+跟 gen1
+躺 tang3
+辞退 ci2 tui4
+过 guo4
+过来 guo4 lai5
+还 hai2
+还是 hai2 shi4
+这 zhe4
+这个 zhe4 ge4
+这样 zhe4 yang4
+这么 zhe4 me5
+进 jin4
+送 song4
+那 na4
+那个 na4 ge4
+那么 na4 me5
+那儿 na4 er5
+那时 na4 shi2
+那里 na4 li5
+那天 na4 tian1
+那条 na4 tiao2
+都 dou1
+配偶 pei4 ou3
+里 li3
+钱 qian2
+钻 zuan1
+长 zhang3
+门 men2
+闲聊 xian2 liao2
+阶层 jie1 ceng2
+雇 gu4
+食品 shi2 pin3
+饭 fan4
+高兴 gao1 xing4
+零 ling2
+二 er4
+两 liang3
+三 san1
+四 si4
+五 wu3
+六 liu4
+七 qi1
+八 ba1
+九 jiu3
+十 shi2
+十二 shi2 er4
+百 bai3
+好几 hao3 ji3
+农民 nong2 min2
+制帽匠 zhi4 mao4 jiang4
+印刷工 yin4 shua1 gong1
+历史 li4 shi3
+厨师 chu2 shi1
+又 you4
+古董 gu3 dong3
+商人 shang1 ren2
+园丁 yuan2 ding1
+圣里维耶 sheng4 li3 wei2 ye1
+外科医生 wai4 ke1 yi1 sheng1
+大人 da4 ren2
+大街 da4 jie1
+太太 tai4 tai5
+夫人 fu1 ren2
+女 nv3
+女仆 nv3 pu2
+妇女选举权 fu4 nv3 xuan3 ju3 quan2
+姐妹 jie3 mei4
+宗教 zong1 jiao4
+官员 guan1 yuan2
+实业家 shi2 ye4 jia1
+小姐 xiao3 jie5
+小巷 xiao3 xiang4
+小路 xiao3 lu4
+工人 gong1 ren2
+工厂工人 gong1 chang3 gong1 ren2
+工程师 gong1 cheng2 shi1
+左右 zuo3 you4
+巷子 xiang4 zi5
+店主 dian4 zhu3
+店员 dian4 yuan2
+高 gao1
+矮 ai3
+稳 wen3
+律师 lv4 shi1
+戏剧 xi4 ju4
+注意 zhu4 yi4
+瞧见 qiao2 jian4
+房东 fang2 dong1
+房产经纪人 fang2 chan3 jing1 ji4 ren2
+打字员 da3 zi4 yuan2
+护士 hu4 shi5
+拖 tuo1
+脚 jiao3
+教师 jiao4 shi1
+教授 jiao4 shou4
+文学 wen2 xue2
+昏暗 hun1 an4
+暗 an4
+亮 liang4
+板球 ban3 qiu2
+校长 xiao4 zhang3
+橄榄球 gan3 lan3 qiu2
+法国 fa3 guo2
+点灯人 dian3 deng1 ren2
+爱尔兰 ai4 er3 lan2
+爵士 jue2 shi4
+牧师 mu4 shi5
+理发师 li3 fa4 shi1
+男 nan2
+科学 ke1 xue2
+窄巷 zhai3 xiang4
+管家 guan3 jia1
+编辑 bian1 ji2
+职员 zhi2 yuan2
+背 bei4
+英格兰 ying1 ge2 lan2
+药剂师 yao4 ji4 shi1
+血 xue4
+街 jie1
+裁缝 cai2 feng5
+警员 jing3 yuan2
+警察 jing3 cha2
+警探 jing3 tan4
+记者 ji4 zhe3
+原谅 yuan2 liang4
+赌博 du3 bo2
+赛艇 sai4 ting3
+赛马 sai4 ma3
+路灯 lu4 deng1
+通灵术 tong1 ling2 shu4
+某个 mou3 ge4
+邻居 lin2 ju1
+酒 jiu3
+酒保 jiu3 bao3
+银行家 yin2 hang2 jia1
+镇 zhen4
+阁下 ge2 xia4
+随后 sui2 hou4
+面包师 mian4 bao1 shi1
+音乐 yin1 yue4
+骑马 qi2 ma3
+鹤嘴锄 he4 zui3 chu2
+体育 ti3 yu4
+侍者 shi4 zhe3
+无赖 wu2 lai4
+由 you2
+挺 ting3
+远 yuan3
+近 jin4
+离 li2
+往常 wang3 chang2
+放心 fang4 xin1
+隔着 ge2 zhe5
+段 duan4
+距离 ju4 li2
+听 ting1
+差 cha4
+撞见 zhuang4 jian4
+年 nian2
+月 yue4
+日 ri4

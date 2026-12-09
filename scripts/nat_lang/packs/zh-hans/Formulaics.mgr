@@ -1,0 +1,153 @@
+; Formulaics
+
+:FORM
+
+"$title(KIND) ++！"
+(formulaic opening-phrase urgent $title(KIND))
+:: realize-only
+.
+"打扰 一下 ++！"
+(formulaic opening-phrase urgent)
+:: realize-only
+.
+"[什么 事|怎么 了]"                 (formulaic response urgent) .
+
+"是 ， $job(KIND) ++？"
+(formulaic response authority $job(KIND))
+:: realize-only
+.
+
+"$title(KIND) ， $news(ST)"
+(formulaic addressed $title(KIND) (msg $news(ST)))
+:: realize-only
+.
+"$title(KIND) ， $news(ST) 。 $more(ST)"
+(formulaic addressed $title(KIND) (msg $news(ST) $more(ST)))
+:: realize-only
+.
+
+"再见"
+(formulaic response farewell) :: realize-only .
+
+"是 $name(PNAME) ， 我 的 一个 $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+:: realize-only
+.
+"是 个 叫 $name(PNAME) 的 ， 我 的 一个 $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+:: realize-only colloquial
+.
+"是 $name(PNAME) ， 我 的 一个 $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+:: realize-only
+.
+"是 个 叫 $name(PNAME) 的 ， 我 的 一个 $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+:: realize-only colloquial
+.
+"是 $name(PNAME) ， $who(NP)"
+(formulaic identify $name(PNAME) $who(NP))
+:: realize-only
+.
+"是 个 叫 $name(PNAME) 的 ， $who(NP)"
+(formulaic identify $name(PNAME) $who(NP))
+:: realize-only colloquial
+.
+"是 $name(PNAME)"
+(formulaic identify $name(PNAME))
+:: realize-only
+.
+"是 个 叫 $name(PNAME) 的 人"
+(formulaic identify $name(PNAME))
+:: realize-only colloquial
+.
+
+"$name(FORM) 。 $job(FORM)"
+(formulaic self-introduction $name(FORM) $job(FORM))
+:: realize-only
+.
+"$name(FORM)"
+(formulaic self-introduction $name(FORM))
+:: realize-only
+.
+
+"我 叫 $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only
+.
+"我 叫 $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only courteous
+.
+"我 的 名字 叫 $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only elaborated
+.
+"叫 我 $first(PNAME) 就 行"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only familiar
+.
+"我 是 $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only colloquial
+.
+"$name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only terse
+.
+
+"我 是 $org(NP) 的 $kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only
+.
+"我 在 $org(NP) 当 $kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only familiar
+.
+"$kind(KIND) ， 给 $org(NP) 干活 的"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only colloquial
+.
+"$kind(KIND) ， $org(NP) 的"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only terse
+.
+"我 在 $org(NP) 做 $kind(KIND) 的 工作"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only elaborated
+.
+"我 是 $kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only
+.
+"$kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only terse
+.
+
+"没 有 别人 了 。 我 只 看见 了 $who(NP)"
+(formulaic none-else $who(NP))
+:: realize-only
+.
+"没 别人 了 。 就 $who(NP)"
+(formulaic none-else $who(NP))
+:: realize-only terse
+.
+
+"光线 很 $light(KIND) ， 不过 我 能 看 出 $look(ST) 。 而且 看 样子 $unsure(ST)"
+(formulaic made-out $light(KIND) $look(ST) $unsure(ST))
+:: realize-only
+.
+"光线 很 $light(KIND) ， 不过 我 能 看 出 $look(ST)"
+(formulaic made-out $light(KIND) $look(ST))
+:: realize-only
+.
+"看 样子 $look(ST)"
+(formulaic looked-like $look(ST))
+:: realize-only
+.
+
+"愿 $who(NP) 安息"
+(formulaic god-rest $who(NP))
+:: realize-only
+.

@@ -1,0 +1,123 @@
+; -----------
+; Tasks
+; -----------
+
+:DONE_TASK
+"hyrde ut en fastighet"           LET .
+"tog en tjänst"                   accept-job-offer .
+"skaffade något"                  acquire .
+"sökte en tjänst"                 apply-for .
+"ordnade ett gifte"               arrange-match .
+"gick på en tillställning"        attend .
+"gick i kyrkan"                   attend-church-service .
+"satsade pengar på något"         back .
+"ordnade en privat sak"           break-off .
+"ordnade en affär"                bribe .
+"begravde de döda"                bury .
+"handlade"                        buy .
+"bar hem saker"                   carry-home .
+"träffade någon"                  catch-up .
+"ordnade en affär"                coerce .
+"samlade in ansökningarna"        collect-applications .
+"skrev ett brev"                  confess-letter .
+"tog reda på något"               find-out .
+"ordnade en privat sak"           flirt .
+"lärde känna någon"               get-acquainted .
+"sökte arbete"                    get-job .
+"födde barn"                      give-birth .
+"hörde sig för"                   inquire .
+"presenterade folk"               introduce .
+"ordnade en affär"                kill .
+"pratade med någon"               attend-talk .
+"tog hand om de döda"             convey-corpse .
+"gick vidare"                     cross .
+"ordnade en affär"                denounce .
+"ordnade sina affärer"            disinherit .
+"avskedade en man"                dismiss .
+"ordnade en privat sak"           divorce .
+"skrev ett utslag"                draft-verdict .
+"åt"                              eat .
+"lämnade landet"                  emigrate .
+"gick inomhus"                    enter-building .
+"gick in"                         enter-room .
+"gick in"                         enter-room-kind .
+"ordnade en affär"                expose .
+"hamnade i bråk"                  fight .
+"letade efter ett ställe"         find-building .
+"letade efter någon"              find-person .
+"letade efter ett rum"            find-room .
+"letade efter något"              find-thing .
+"spelade"                         gamble .
+"hämtade något"                   get .
+"lämnade över något"              give .
+"bar allmosor till kyrkan"        give-charity .
+"gick ut och tog en sup"          go-drink .
+"gav sig av"                      go-to .
+"gick och lade sig"               go-to-bed .
+"hälsade på någon"                hail .
+"anställde en man"                hire-applicant .
+"ordnade en affär"                hire-assassin .
+"ordnade en affär"                hire-procure .
+"ordnade en affär"                humiliate .
+"ordnade en affär"                hurt .
+"bjöd en gäst"                    invite-guest .
+"skrev in sig i skolan"           matriculate .
+"öppnade butiken"                 open-till .
+"betalade en skuld"               pay .
+"planerade en sammankomst"        plan-occasion .
+"lade undan pengar"               pocket-coins .
+"satte upp en annons"             post-ad .
+"skrev en ansökan"                prepare-application .
+"tog hand om personalen"          promote-staff .
+"ordnade en privat sak"           propose-marriage .
+"fyllde på butiken"               provision .
+"lade undan något"                put .
+"pysslade i huset"                putter .
+"läste"                           read-at .
+"läste ett papper"                read-doc .
+"läste anslagstavlan"             read-job-board .
+"läste posten"                    read-mail .
+"tog emot någon"                  receive .
+"anställde folk"                  recruit-staff .
+"tog ner en annons"               remove-ad .
+"gick till polisen"               report-crime .
+"svarade någon"                   respond .
+"vilade"                          rest .
+"drog sig tillbaka"               retire .
+"gick"                            say-goodbye .
+"ordnade en privat sak"           seduce .
+"ordnade med ett lån"             seek-loan .
+"postade ett brev"                send-mail .
+"skötte hushållet"                set-mealtimes .
+"ordnade en affär"                shoot .
+"växlade några ord"               smalltalk .
+"tog hand om en skyddsling"       sponsor .
+"bläddrade i några papper"        stack-browse .
+"tog några papper"                stack-take .
+"ordnade en affär"                steal .
+"fyllde på skafferiet"            stock-larder .
+"ordnade en affär"                strangle .
+"tog något"                       take .
+"tog ansökningarna"               take-applications .
+"ordnade en privat sak"           take-lover .
+"hämtade brev"                    take-my-letters .
+"inventerade"                     take-stock .
+"pratade med någon"               take-up .
+"förde vidare några nyheter"      tell-gossip .
+"talade med någon"                turn-down .
+"tog fram pengar"                 unpocket-coins .
+"tog en promenad"                 wander .
+
+:PURPOSE
+"anmäla brottet"
+{$who(NP) report-crime $focus(NP)}
+:: realize-only
+.
+"tända lyktan i $where(OUT_OF)"
+{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+:: realize-only
+.
+"tända $lamp(NP)"
+{$who(NP) /past LIGHT $lamp(NP)}
+:: realize-only
+.

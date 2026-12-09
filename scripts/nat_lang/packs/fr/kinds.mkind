@@ -1,0 +1,185 @@
+irish.m         irlandais
+irish.f         irlandaise
+irish           irlandais
+english.m       anglais
+english.f       anglaise
+english         anglais
+french.m        français
+french.f        française
+french          français
+st-revieran.m   saint-révérien
+st-revieran.f   saint-révérienne
+st-revieran     saint-révérien
+
+upper           supérieure
+middle          moyenne
+lower           ouvrière
+
+literature      la littérature
+music           la musique
+theatre-art     le théâtre
+riding          l'équitation
+history         l'histoire
+science         les sciences
+spiritualism    le spiritisme
+religion        la religion
+antiques        les antiquités
+sports          le sport
+suffrage-cause  le droit de vote des femmes
+
+cricket         le cricket
+rowing          l'aviron
+rugby           le rugby
+horse-racing    les courses hippiques
+
+editor          rédacteur
+editor.f        rédactrice
+printer         imprimeur
+journalist      journaliste
+banker          banquier
+banker.f        banquière
+landlord        propriétaire
+industrialist   industriel
+industrialist.f industrielle
+principal       directeur d'école
+principal.f     directrice d'école
+merchant        négociant
+merchant.f      négociante
+apothecary-job  apothicaire
+proprietor      propriétaire
+solicitor       avoué
+physician       médecin
+priest          prêtre
+clerk           employé de bureau
+clerk.f         employée de bureau
+teacher         instituteur
+teacher.f       institutrice
+engineer        ingénieur
+surgeon         chirurgien
+surgeon.f       chirurgienne
+typist          dactylo
+barber          barbier
+gardener        jardinier
+gardener.f      jardinière
+cook            cuisinier
+cook.f          cuisinière
+farmer          fermier
+farmer.f        fermière
+nurse           infirmière
+nurse.m         infirmier
+steward         intendant
+steward.f       intendante
+shop-clerk      vendeur
+shop-clerk.f    vendeuse
+waiter          serveur
+waiter.f        serveuse
+maid            bonne
+bartender       barman
+factory-worker  ouvrier d'usine
+factory-worker.f ouvrière d'usine
+house-agent     agent immobilier
+official        fonctionnaire
+hatmaker        chapelier
+hatmaker.f      modiste
+tailor          tailleur
+tailor.f        couturière
+baker           boulanger
+baker.f         boulangère
+lamplighter     allumeur de réverbères
+lamplighter.f   allumeuse de réverbères
+detective       détective
+police          la police
+
+male            homme
+female          femme
+
+gambling        le jeu
+alcohol         l'alcool
+
+mother         mère
+father         père
+parent         parent
+sibling        frère
+brother        frère
+sister         sœur
+child          enfant
+son            fils
+daughter       fille
+spouse         époux
+husband        mari
+wife           femme
+fiancee        fiancée
+friend         ami
+neighbour      voisin
+acquaintance   connaissance
+
+mister-honorific              M.
+missus-honorific              Mme
+miss-honorific                Mlle
+doctor-honorific              le docteur
+reverend-honorific            le révérend
+constable-honorific           l'agent
+inspector-honorific           inspecteur
+professor-honorific           le professeur
+sir-honorific                 sir
+lady-honorific                lady
+lord-honorific                lord
+captain-honorific             le capitaine
+major-honorific               le commandant
+colonel-honorific             le colonel
+sir-vocative                  monsieur
+madam-vocative                madame
+miss-vocative                 mademoiselle
+lord-vocative                 milord
+lady-vocative                 milady
+grace-vocative                votre grâce
+doctor-vocative               docteur
+reverend-vocative             mon père
+
+road                          rue
+road.def                      la rue
+street                        rue
+street.def                    la rue
+row-road                      ruelle
+row-road.def                  la ruelle
+lane                          ruelle
+lane.def                      la ruelle
+alley                         impasse
+alley.def                     l'impasse
+passage-road                  passage
+passage-road.def              le passage
+path                          chemin
+path.def                      le chemin
+street-light                  réverbère
+street-light.def              le réverbère
+street-light.indef            un réverbère
+
+human                         personne
+blood                         sang
+pickaxe                       pioche
+pickaxe.indef                 une pioche
+pickaxe.def                   la pioche
+knife                         couteau
+knife.indef                   un couteau
+knife.def                     le couteau
+back                          dos
+back.def                      le dos
+chest                         poitrine
+chest.def                     la poitrine
+head                          tête
+head.def                      la tête
+
+dim                           faible
+dark                          très faible
+bright                        bonne
+tall.m                        grand
+tall.f                        grande
+tall                          grand
+short.m                       petit
+short.f                       petite
+short                         petit
+medium-height                 de taille moyenne
+steady                        d'un pas assuré
+limping                       en boitant
+shuffling                     en traînant les pieds
+drunken-stagger               en titubant

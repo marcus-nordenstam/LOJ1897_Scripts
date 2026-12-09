@@ -1,0 +1,43 @@
+; morphology.mverb - Korean verb forms (format: Merlin verbs.h, as en/morphology.mverb), the polite
+; 해요체 a working man uses to a police inspector. /prog is the witnessed past (-더라고요), said after
+; the seeing: "보니까 한 남자가 .. 나서더라고요".
+
+verb 있다       /pres = 있어요
+verb 있다       /past = 있었어요
+verb 있다       /prog = 있더라고요
+verb 발견하다   /pres = 발견해요
+verb 발견하다   /past = 발견했어요
+verb 발견하다   /prog = 발견하더라고요
+verb 켜다       /pres = 켜요
+verb 켜다       /past = 켰어요
+verb 켜다       /prog = 켜더라고요
+verb 나서다     /pres = 나서요
+verb 나서다     /past = 나섰어요
+verb 나서다     /prog = 나서더라고요
+verb 나오다     /pres = 나와요
+verb 나오다     /past = 나왔어요
+verb 나오다     /prog = 나오더라고요
+verb 접어들다   /pres = 접어들어요
+verb 접어들다   /past = 접어들었어요
+verb 접어들다   /prog = 접어들더라고요
+verb 들어가다   /pres = 들어가요
+verb 들어가다   /past = 들어갔어요
+verb 들어가다   /prog = 들어가더라고요
+verb 가다       /pres = 가요
+verb 가다       /past = 갔어요
+verb 가다       /prog = 가더라고요
+verb 오다       /pres = 와요
+verb 오다       /past = 왔어요
+verb 오다       /prog = 오더라고요
+verb 걷다       /pres = 걸어요
+verb 걷다       /past = 걸었어요
+verb 걷다       /prog = 걷더라고요
+verb 편이다     /pres = 편이에요
+verb 편이다     /past = 편이었어요
+verb 편이다     /prog = 편이더라고요
+verb 마주치다   /pres = 마주쳐요
+verb 마주치다   /past = 마주쳤어요
+verb 마주치다   /prog = 마주치더라고요
+verb 사랑하다   /pres = 사랑해요
+verb 사랑하다   /past = 사랑했어요
+verb 사랑하다   /prog = 사랑하더라고요

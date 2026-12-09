@@ -1,0 +1,4 @@
+; words.mwrd - Spanish-pack word classes (format: Merlin word_classes.h, as en/words.mwrd).
+
+ask-wrapper   | cuénteme | dígame | cuéntame :: familiar | dime :: familiar | puede decirme | podría decirme | me puede decir | quiero saber | me pregunto :: wondering
+at-hour       | a | hacia | sobre | a eso de | alrededor de | poco después de | poco antes de

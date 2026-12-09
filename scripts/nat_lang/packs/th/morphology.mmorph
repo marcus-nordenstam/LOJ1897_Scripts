@@ -1,19 +1,12 @@
-; -----------------------------------------------------------------------------
-; morphology.mmorph - Thai-pack morphology (Phase 8).
+; morphology.mmorph - Thai-pack morphology (format: Merlin morphology.h, as en/morphology.mmorph).
 ;
-; Thai cardinal numbers: 0..10 verbatim, 11..19 = สิบ + ones (with หนึ่ง
-; rendered as เอ็ด in the 11/21/31... positions in standard Thai - v1 cut,
-; documented), 20..99 = tens-digit + สิบ + ones (with ยี่ instead of สอง
-; in the 20-tens position - authored as table slot 20).
-;
-; v1 covers 0..999. Higher positionals (พัน=1000, หมื่น=10000, แสน=100000)
-; are past the description corpus needs and are a follow-up.
-; -----------------------------------------------------------------------------
+; Numbers compose as thai: สิบ makes the tens, the table gives 11..19, the 20s' ยี่ and
+; the X1 forms in เอ็ด. The clock is the spoken six-hour clock as far as a twelve-hour dial
+; says it: the hour in โมง, the part of the day after it.
 
 style: thai
 hundred: ร้อย
 
-; Ones
 number 0  = ศูนย์
 number 1  = หนึ่ง
 number 2  = สอง
@@ -24,8 +17,6 @@ number 6  = หก
 number 7  = เจ็ด
 number 8  = แปด
 number 9  = เก้า
-
-; Ten + teens. 11 uses เอ็ด (the special X1 form); 12..19 are สิบ + ones.
 number 10 = สิบ
 number 11 = สิบเอ็ด
 number 12 = สิบสอง
@@ -36,13 +27,77 @@ number 16 = สิบหก
 number 17 = สิบเจ็ด
 number 18 = สิบแปด
 number 19 = สิบเก้า
-
-; Tens. 20 is the special ยี่สิบ form (not สองสิบ); 30..90 are regular.
 number 20 = ยี่สิบ
+number 21 = ยี่สิบเอ็ด
 number 30 = สามสิบ
+number 31 = สามสิบเอ็ด
 number 40 = สี่สิบ
+number 41 = สี่สิบเอ็ด
 number 50 = ห้าสิบ
+number 51 = ห้าสิบเอ็ด
 number 60 = หกสิบ
+number 61 = หกสิบเอ็ด
 number 70 = เจ็ดสิบ
+number 71 = เจ็ดสิบเอ็ด
 number 80 = แปดสิบ
+number 81 = แปดสิบเอ็ด
 number 90 = เก้าสิบ
+number 91 = เก้าสิบเอ็ด
+
+clock-say: 0 {h}โมง
+clock-say: 30 {h}โมงครึ่ง
+clock-say: past {h}โมง{m}นาที
+clock-say: to อีก{m}นาทีจะ{n}โมง
+clock-part: 0 กลางดึก
+clock-part: 5 ช่วงเช้า
+clock-part: 12 ช่วงบ่าย
+clock-part: 16 ช่วงเย็น
+clock-part: 19 ช่วงค่ำ
+clock-name: 0 เที่ยงคืน
+clock-name: 12 เที่ยงวัน
+clock-about: ราว{t}
+clock-forgotten: สักตอนหนึ่งของวันนั้น
+day-word: -1 เมื่อวาน
+day-word: 0 วันนี้
+day-word: 1 พรุ่งนี้
+day-part: -1 5 เมื่อวานตอนเช้า
+day-part: -1 12 เมื่อวานตอนบ่าย
+day-part: -1 16 เมื่อวานตอนเย็น
+day-part: -1 19 เมื่อคืน
+day-part: 0 0 เมื่อคืน
+day-part: 0 5 เช้านี้
+day-part: 0 12 บ่ายนี้
+day-part: 0 16 เย็นนี้
+day-part: 0 19 คืนนี้
+day-part: 1 5 พรุ่งนี้เช้า
+day-part: 1 12 พรุ่งนี้บ่าย
+day-part: 1 16 พรุ่งนี้เย็น
+day-part: 1 19 พรุ่งนี้คืน
+weekday: 1 วันอาทิตย์
+weekday: 2 วันจันทร์
+weekday: 3 วันอังคาร
+weekday: 4 วันพุธ
+weekday: 5 วันพฤหัสบดี
+weekday: 6 วันศุกร์
+weekday: 7 วันเสาร์
+weekday-say: past {w}ที่แล้ว
+weekday-say: future {w}หน้า
+weekday-say: before-last {w}ก่อนโน้น
+date-say: วันที่ {d}
+month: 1 มกราคม
+month: 2 กุมภาพันธ์
+month: 3 มีนาคม
+month: 4 เมษายน
+month: 5 พฤษภาคม
+month: 6 มิถุนายน
+month: 7 กรกฎาคม
+month: 8 สิงหาคม
+month: 9 กันยายน
+month: 10 ตุลาคม
+month: 11 พฤศจิกายน
+month: 12 ธันวาคม
+date-words: {d} {m} {y}
+clock-at: ตอน{t}
+when-part: {p}{t}
+when-day: {d} ตอน{t}
+name-particle: de du des la le les en of the and on upon

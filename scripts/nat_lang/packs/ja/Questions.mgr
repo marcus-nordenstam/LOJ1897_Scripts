@@ -1,0 +1,129 @@
+; Questions
+
+:QS
+
+"$qs_phrase(QSP)"
+(qs $qs_phrase(QSP))
+.
+"$qs_phrase(QSP) ？"
+(qs $qs_phrase(QSP))
+:: parse-only
+.
+"$emb(EMBQ) #ask-wrapper"
+(qs $emb(EMBQ))
+:: elaborated
+.
+"$emb(EMBQ) を #ask-wrapper"
+(qs $emb(EMBQ))
+:: parse-only
+.
+
+:QSP
+
+"$who(Q_NP) の 特徴 を 教えて [もらえます|いただけます|くれます|ください] [か|]"
+(looks-teller ?_I $who(Q_NP))
+.
+"$who(Q_NP) を 描写 [できます|して もらえます|して ください] [か|]"
+(looks-teller ?_I $who(Q_NP))
+.
+"$who(Q_NP) は どんな [男|人|様子|見た目] でした か"
+(looks-teller ?_I $who(Q_NP))
+.
+
+"あなた は どなた です か"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+.
+"あなた は 誰 です か"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+"[で|それで|] [、|] あなた は"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+
+"彼 と は 誰 の こと です か"
+(what-meant ?_you @he)
+.
+"彼女 と は 誰 の こと です か"
+(what-meant ?_you @she)
+.
+"いつ の こと です か"
+(what-meant ?_you @then)
+.
+"どこ の こと です か"
+(what-meant ?_you @there)
+.
+"それ は 何 の こと です か"
+(what-meant ?_you @it)
+.
+"どういう 意味 です か"
+(what-meant ?_you @that)
+.
+"$one(NP) です か ++？ それとも $other(NP) です か"
+(which-meant {?_you means ? ?} $one(NP) $other(NP))
+:: realize-only
+.
+
+"誰 が いました か"
+(who-was-around ?_I ?_there ?_then @false)
+.
+"[ほか|他] に 誰 [が|か] いました か"
+(who-was-around ?_I ?_there ?_then @true)
+.
+"何 を 見ました か"
+(what-seen ?_I ?_there ?_then)
+.
+"$who(Q_NP) は $when(WHEN) 何 を しました か"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+.
+"$when(WHEN) [は|] 何 を [しました|して いました] [か|]"
+(what-done ?_I ?_you $when(WHEN) [])
+:: parse-only
+.
+"$who(Q_NP) は 何 を しました か"
+(what-done ?_I $who(Q_NP) ?_then [])
+.
+"それから どう なりました か"
+(what-next ?_you ?_then)
+.
+"それから 何 を しました か"
+(what-next ?_you ?_then)
+:: parse-only
+.
+"何 が あった ん です か"
+(what-happened ?_I ?_then)
+.
+"何 が [あった|起きた|起こった] [ん|の] です か"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+"何 が ありました か"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+
+"お名前 は 何です か"
+(what-name ?_you [/pres])
+.
+"[あなた の|] [お名前|名前] は [何です か|]"
+(what-name ?_you [/pres])
+:: parse-only
+.
+
+:EMBQ
+
+"お名前"
+(what-name ?_you [/pres])
+.
+"[あなた の|] 名前"
+(what-name ?_you [/pres])
+:: parse-only
+.
+"何 が あった の か"
+(what-happened ?_I ?_then)
+.
+"何 が [起きた|起こった] の か"
+(what-happened ?_I ?_then)
+:: parse-only
+.

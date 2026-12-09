@@ -1,0 +1,154 @@
+style: swedish
+hundred: hundert
+
+
+possessive: s
+clock-say: 0 {h} Uhr
+clock-say: 1 eine Minute nach {h}
+clock-say: 15 Viertel nach {h}
+clock-say: 30 halb {n}
+clock-say: 45 Viertel vor {n}
+clock-say: 59 eine Minute vor {n}
+clock-say: past {m} nach {h}
+clock-say: to {m} vor {n}
+clock-part: 0 nachts
+clock-part: 5 morgens
+clock-part: 12 nachmittags
+clock-part: 17 abends
+clock-part: 21 nachts
+clock-name: 0 Mitternacht
+clock-name: 12 zwölf Uhr mittags
+clock-about: gegen {t}
+clock-forgotten: irgendwann an dem Tag
+day-word: -1 gestern
+day-word: 0 heute
+day-word: 1 morgen
+day-part: -1 5 gestern Morgen
+day-part: -1 12 gestern Nachmittag
+day-part: -1 17 gestern Abend
+day-part: -1 21 gestern Nacht
+day-part: 0 0 letzte Nacht
+day-part: 0 5 heute Morgen
+day-part: 0 12 heute Nachmittag
+day-part: 0 17 heute Abend
+day-part: 0 21 heute Nacht
+day-part: 1 5 morgen früh
+day-part: 1 12 morgen Nachmittag
+day-part: 1 17 morgen Abend
+day-part: 1 21 morgen Nacht
+weekday: 1 Sonntag
+weekday: 2 Montag
+weekday: 3 Dienstag
+weekday: 4 Mittwoch
+weekday: 5 Donnerstag
+weekday: 6 Freitag
+weekday: 7 Samstag
+weekday-say: past letzten {w}
+weekday-say: future nächsten {w}
+weekday-say: before-last vorletzten {w}
+date-say: am {d}
+clock-at: um {t}
+when-part: {t} {p}
+when-day: {d} {t}
+name-particle: de du des la le les en of the and on upon von van der
+
+number 0 = null
+number 1 = eins
+number 2 = zwei
+number 3 = drei
+number 4 = vier
+number 5 = fünf
+number 6 = sechs
+number 7 = sieben
+number 8 = acht
+number 9 = neun
+number 10 = zehn
+number 11 = elf
+number 12 = zwölf
+number 13 = dreizehn
+number 14 = vierzehn
+number 15 = fünfzehn
+number 16 = sechzehn
+number 17 = siebzehn
+number 18 = achtzehn
+number 19 = neunzehn
+number 20 = zwanzig
+number 21 = einundzwanzig
+number 22 = zweiundzwanzig
+number 23 = dreiundzwanzig
+number 24 = vierundzwanzig
+number 25 = fünfundzwanzig
+number 26 = sechsundzwanzig
+number 27 = siebenundzwanzig
+number 28 = achtundzwanzig
+number 29 = neunundzwanzig
+number 30 = dreißig
+number 31 = einunddreißig
+number 32 = zweiunddreißig
+number 33 = dreiunddreißig
+number 34 = vierunddreißig
+number 35 = fünfunddreißig
+number 36 = sechsunddreißig
+number 37 = siebenunddreißig
+number 38 = achtunddreißig
+number 39 = neununddreißig
+number 40 = vierzig
+number 41 = einundvierzig
+number 42 = zweiundvierzig
+number 43 = dreiundvierzig
+number 44 = vierundvierzig
+number 45 = fünfundvierzig
+number 46 = sechsundvierzig
+number 47 = siebenundvierzig
+number 48 = achtundvierzig
+number 49 = neunundvierzig
+number 50 = fünfzig
+number 51 = einundfünfzig
+number 52 = zweiundfünfzig
+number 53 = dreiundfünfzig
+number 54 = vierundfünfzig
+number 55 = fünfundfünfzig
+number 56 = sechsundfünfzig
+number 57 = siebenundfünfzig
+number 58 = achtundfünfzig
+number 59 = neunundfünfzig
+number 60 = sechzig
+number 61 = einundsechzig
+number 62 = zweiundsechzig
+number 63 = dreiundsechzig
+number 64 = vierundsechzig
+number 65 = fünfundsechzig
+number 66 = sechsundsechzig
+number 67 = siebenundsechzig
+number 68 = achtundsechzig
+number 69 = neunundsechzig
+number 70 = siebzig
+number 71 = einundsiebzig
+number 72 = zweiundsiebzig
+number 73 = dreiundsiebzig
+number 74 = vierundsiebzig
+number 75 = fünfundsiebzig
+number 76 = sechsundsiebzig
+number 77 = siebenundsiebzig
+number 78 = achtundsiebzig
+number 79 = neunundsiebzig
+number 80 = achtzig
+number 81 = einundachtzig
+number 82 = zweiundachtzig
+number 83 = dreiundachtzig
+number 84 = vierundachtzig
+number 85 = fünfundachtzig
+number 86 = sechsundachtzig
+number 87 = siebenundachtzig
+number 88 = achtundachtzig
+number 89 = neunundachtzig
+number 90 = neunzig
+number 91 = einundneunzig
+number 92 = zweiundneunzig
+number 93 = dreiundneunzig
+number 94 = vierundneunzig
+number 95 = fünfundneunzig
+number 96 = sechsundneunzig
+number 97 = siebenundneunzig
+number 98 = achtundneunzig
+number 99 = neunundneunzig

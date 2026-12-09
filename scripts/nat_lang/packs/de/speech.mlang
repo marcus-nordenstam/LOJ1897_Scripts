@@ -1,0 +1,18 @@
+; speech.mlang - how the German pack joins and closes what it says (Merlin speech_config.h).
+; fuse: svo | japanese | thai | none - how two clauses about one subject are said as one.
+
+fuse:          svo
+fuse-is:       " ist "
+fuse-and:      " und "
+list-two:      " und "
+list-final:    " und "
+list-sep:      ", "
+token-space:   " "
+sentence-case: yes
+sentence-end:  "."
+question-end:  "?"
+sequence:      ", dann "
+sequence-inverts: yes
+segmented:        no
+name:             "Deutsch"
+reader:           german

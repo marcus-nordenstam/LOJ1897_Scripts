@@ -1,44 +1,28 @@
-
 ; -----------------------------------------------------------------------------
-; Pronouns.mgr - Swedish-pack first/second-person pronouns (Phase 7).
-;
-; Possessive forms ("min" / "mitt" / "mina") are gender/number-inflected in
-; Swedish (common / neuter / plural). v1 ships the common-gender form "min" /
-; "din" only - all the kinship nouns the description corpus surfaces (mor /
-; far / syster / bror / man / fru / son / dotter) are common gender, so this
-; covers tell_about. Adding "mitt" / "mina" is a future morphology-engine
-; job once adjective-agreement lands (see phase7_design.md open items).
+; Pronouns.mgr - Swedish-pack pronouns.
 ; -----------------------------------------------------------------------------
 
 :PRONOUN
 
-"jag"    ?_I     .
-"mig"    ?_I     .
-"min"    ?_I     .
+"jag"    ?_I     :: case:subject     .
+"mig"    ?_I     :: case:object      .
+"min"    ?_I     :: case:possessive  .
+"mig själv" ?_I  :: case:reflexive   .
 
-"du"     ?_you   .
-"dig"    ?_you   .
-"din"    ?_you   .
+"du"     ?_you   :: case:subject     .
+"dig"    ?_you   :: case:object      .
+"din"    ?_you   :: case:possessive  .
 
 "den"    ?_this  .
 "det"    ?_this  .
+"den"    ?_it    .
 
-; Third-person pronouns. Same variables as en/Pronouns.mgr - one per gender and
-; case. Swedish has
-; distinct object forms (henne / honom / dem).
-
-"hon"    ?_third_f
-:: agree:f
-.
-"han"    ?_third_m
-:: agree:m
-.
-"de"     ?_third_s  .
-
-"henne"  ?_third_fo
-:: agree:f
-.
-"honom"  ?_third_mo
-:: agree:m
-.
-"dem"    ?_third_o  .
+"hon"    ?_third_f   :: agree:f  .
+"han"    ?_third_m   :: agree:m  .
+"de"     ?_third_s   :: agree:pl .
+"henne"  ?_third_fo  :: agree:f  .
+"honom"  ?_third_mo  :: agree:m  .
+"dem"    ?_third_o   :: agree:pl .
+"hennes" ?_third_f   :: agree:f case:possessive realize-only .
+"hans"   ?_third_m   :: agree:m case:possessive realize-only .
+"deras"  ?_third_s   :: agree:pl case:possessive realize-only .

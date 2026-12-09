@@ -1,0 +1,20 @@
+; morphology.mverb - Simplified Chinese verb forms: a verb does not inflect; the past takes 了.
+; Format: verb <base> <tense> = <form>
+
+verb 是     /pres = 是
+verb 是     /past = 是
+verb 是     /perf = 是
+
+verb 发现   /pres = 发现
+verb 发现   /past = 发现了
+verb 发现   /perf = 发现了
+verb 发现   /prog = 发现
+
+verb 点亮   /pres = 点亮
+verb 点亮   /past = 点亮了
+verb 点亮   /perf = 点亮了
+verb 点亮   /prog = 点亮
+
+verb 爱     /pres = 爱
+verb 爱     /past = 爱过
+verb 爱     /perf = 爱过

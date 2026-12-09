@@ -1,0 +1,151 @@
+; morphology.mmorph - Korean-pack morphology (format: Merlin morphology.h, as en/morphology.mmorph).
+; One table serves both number systems: the native attributive words to twelve (hours, ages, counts:
+; 세 시), the Sino-Korean words above (minutes: 이십 분). A minute below thirteen that a clock says
+; is written whole in its clock-say line.
+
+style: swedish
+
+number 0 = 영
+number 1 = 한
+number 2 = 두
+number 3 = 세
+number 4 = 네
+number 5 = 다섯
+number 6 = 여섯
+number 7 = 일곱
+number 8 = 여덟
+number 9 = 아홉
+number 10 = 열
+number 11 = 열한
+number 12 = 열두
+number 13 = 십삼
+number 14 = 십사
+number 15 = 십오
+number 16 = 십육
+number 17 = 십칠
+number 18 = 십팔
+number 19 = 십구
+number 20 = 이십
+number 21 = 이십일
+number 22 = 이십이
+number 23 = 이십삼
+number 24 = 이십사
+number 25 = 이십오
+number 26 = 이십육
+number 27 = 이십칠
+number 28 = 이십팔
+number 29 = 이십구
+number 30 = 삼십
+number 31 = 삼십일
+number 32 = 삼십이
+number 33 = 삼십삼
+number 34 = 삼십사
+number 35 = 삼십오
+number 36 = 삼십육
+number 37 = 삼십칠
+number 38 = 삼십팔
+number 39 = 삼십구
+number 40 = 사십
+number 41 = 사십일
+number 42 = 사십이
+number 43 = 사십삼
+number 44 = 사십사
+number 45 = 사십오
+number 46 = 사십육
+number 47 = 사십칠
+number 48 = 사십팔
+number 49 = 사십구
+number 50 = 오십
+number 51 = 오십일
+number 52 = 오십이
+number 53 = 오십삼
+number 54 = 오십사
+number 55 = 오십오
+number 56 = 오십육
+number 57 = 오십칠
+number 58 = 오십팔
+number 59 = 오십구
+number 60 = 육십
+number 61 = 육십일
+number 62 = 육십이
+number 63 = 육십삼
+number 64 = 육십사
+number 65 = 육십오
+number 66 = 육십육
+number 67 = 육십칠
+number 68 = 육십팔
+number 69 = 육십구
+number 70 = 칠십
+number 71 = 칠십일
+number 72 = 칠십이
+number 73 = 칠십삼
+number 74 = 칠십사
+number 75 = 칠십오
+number 76 = 칠십육
+number 77 = 칠십칠
+number 78 = 칠십팔
+number 79 = 칠십구
+number 80 = 팔십
+number 81 = 팔십일
+number 82 = 팔십이
+number 83 = 팔십삼
+number 84 = 팔십사
+number 85 = 팔십오
+number 86 = 팔십육
+number 87 = 팔십칠
+number 88 = 팔십팔
+number 89 = 팔십구
+number 90 = 구십
+number 91 = 구십일
+number 92 = 구십이
+number 93 = 구십삼
+number 94 = 구십사
+number 95 = 구십오
+number 96 = 구십육
+number 97 = 구십칠
+number 98 = 구십팔
+number 99 = 구십구
+
+possessive: 의
+clock-say: 0 {h} 시
+clock-say: 1 {h} 시 일 분
+clock-say: 5 {h} 시 오 분
+clock-say: 10 {h} 시 십 분
+clock-say: 50 {n} 시 십 분 전
+clock-say: 55 {n} 시 오 분 전
+clock-say: past {h} 시 {m} 분
+clock-say: to {n} 시 {m} 분 전
+clock-name: 0 자정
+clock-name: 12 정오
+clock-about: {t}쯤
+clock-forgotten: 그날 언젠가
+day-word: -1 어제
+day-word: 0 오늘
+day-word: 1 내일
+weekday: 1 일요일
+weekday: 2 월요일
+weekday: 3 화요일
+weekday: 4 수요일
+weekday: 5 목요일
+weekday: 6 금요일
+weekday: 7 토요일
+weekday-say: past 지난 {w}
+weekday-say: future 이번 {w}
+weekday-say: before-last 지지난 {w}
+date-say: {d}
+month: 1 일월
+month: 2 이월
+month: 3 삼월
+month: 4 사월
+month: 5 오월
+month: 6 유월
+month: 7 칠월
+month: 8 팔월
+month: 9 구월
+month: 10 시월
+month: 11 십일월
+month: 12 십이월
+date-words: {y}년 {m} {d}일
+clock-at: {t}에
+when-part: {p} {t}
+when-day: {d} {t}

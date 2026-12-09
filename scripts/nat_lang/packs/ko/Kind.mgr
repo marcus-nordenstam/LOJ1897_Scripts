@@ -1,0 +1,25 @@
+; Korean KIND_PLUR and THING_PLUR (as en/Kind.mgr): plural surface forms map to the singular kind atom.
+:KIND_PLUR
+
+"형제들"                [k brother]             .
+"자매들"                [k sister]              .
+"형제자매"              [k sibling]             .
+"어머니들"              [k mother]              .
+"아버지들"              [k father]              .
+"부모님"                [k parent]              .
+"자식들"                [k child]               .
+"아들들"                [k child]               .
+"딸들"                  [k child]               .
+"손주들"                [k grandchild]          .
+"사촌들"                [k cousin]              .
+"친구들"                [k friend]              .
+"지인들"                [k acquaintance]        .
+"이웃들"                [k neighbour]           .
+"관심사"                interest                .
+"관계"                  [k relationship]        .
+
+:THING_PLUR
+"$kind(KIND|/isa|prop)"                                         $kind(KIND|/isa|prop)                                  .
+"$kind(KIND|/isa|prop) 그리고 $kind(KIND|/isa|prop)"            $kind(KIND|/isa|prop) and $kind(KIND|/isa|prop)        .
+"$kind(KIND|/isa|prop) ++, 그리고 $kind(KIND|/isa|prop)"        $kind(KIND|/isa|prop) , and $kind(KIND|/isa|prop)      .
+"$kind(KIND|/isa|prop) ++, $things(THING_PLUR)"                 $kind(KIND|/isa|prop) , $things(THING_PLUR)            .

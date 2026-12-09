@@ -1,0 +1,202 @@
+; Questions.mgr - Spanish-pack questions (format: as en/Questions.mgr). The player may open a question with ¿ or not.
+
+:QS
+
+"$qs_phrase(QSP) ++?"
+(qs $qs_phrase(QSP))
+.
+"#ask-wrapper $emb(EMBQ)"
+(qs $emb(EMBQ))
+:: elaborated
+.
+"#ask-wrapper ++, $qs_phrase(QSP) ++?"
+(qs $qs_phrase(QSP))
+:: parse-only
+.
+"[cuenteme|cuentame|digame] $emb(EMBQ)"
+(qs $emb(EMBQ))
+:: parse-only
+.
+"[cuenteme|cuentame|digame] ++, $qs_phrase(QSP)"
+(qs $qs_phrase(QSP))
+:: parse-only
+.
+"$qs_phrase(QSP)"
+(qs $qs_phrase(QSP))
+.
+
+:QSP
+
+"[¿Puede|¿Podría|puede|podría|¿puedes|puedes|¿podrías|podrías|] describir a $who(Q_NP)"
+(looks-teller ?_I $who(Q_NP))
+.
+"[¿puede|puede|¿podría|podría|¿puedes|puedes|¿podrías|podrías|] [describirlo|describirle|describírmelo]"
+(looks-teller ?_I ?_third_mo)
+:: parse-only
+.
+"[¿puede|puede|¿podría|podría|¿puedes|puedes|¿podrías|podrías|] [describirla|describírmela]"
+(looks-teller ?_I ?_third_fo)
+:: parse-only
+.
+"[¿Cómo|cómo|como|¿como] era $who(Q_NP)"
+(looks-teller ?_I $who(Q_NP))
+.
+"[¿cómo|cómo|como|¿como] era"
+(looks-teller ?_I ?_third_m)
+:: parse-only
+.
+
+"[¿Quién|quién|quien|¿quien] es usted"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+.
+"[usted|¿usted] [quién|quien] es"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+"[¿quién|quién|quien|¿quien|tú quién|tu quien|¿tú quién] eres"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+"[y usted|y tú|¿y usted|¿y tú] [¿quién|quién|quien|¿quien] [es|eres]"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+"[y usted|y tú|¿y usted|¿y tú]"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+
+"¿A quién se refiere con él"
+(what-meant ?_you @he)
+.
+"¿A quién se refiere con ella"
+(what-meant ?_you @she)
+.
+"¿A qué hora se refiere"
+(what-meant ?_you @then)
+.
+"¿A qué sitio se refiere"
+(what-meant ?_you @there)
+.
+"¿Qué quiere decir [con eso|]"
+(what-meant ?_you @that)
+.
+"[a quién|a quien|¿a quien] [se refiere|te refieres] con él"
+(what-meant ?_you @he)
+:: parse-only
+.
+"[a quién|a quien|¿a quien] [se refiere|te refieres] con ella"
+(what-meant ?_you @she)
+:: parse-only
+.
+"[a qué hora|a que hora|¿a que hora|cuándo|cuando|¿cuándo|¿cuando] [se refiere|te refieres]"
+(what-meant ?_you @then)
+:: parse-only
+.
+"[qué|que|¿que] [quiere decir|quieres decir] [con eso|]"
+(what-meant ?_you @that)
+:: parse-only
+.
+"¿Cuál de los dos ++, $one(NP) o $other(NP)"
+(which-meant {?_you means ? ?} $one(NP) $other(NP))
+:: realize-only
+.
+
+"[¿Quién|quién|quien|¿quien] estaba allí"
+(who-was-around ?_I ?_there ?_then @false)
+.
+"[¿Quién|quién|quien|¿quien] más estaba allí"
+(who-was-around ?_I ?_there ?_then @true)
+.
+"[¿quién|quién|quien|¿quien] [mas|más] estaba [alli|ahí|ahi|]"
+(who-was-around ?_I ?_there ?_then @true)
+:: parse-only
+.
+"[¿quién|quién|quien|¿quien] [mas|más] [había|habia|vio|viste]"
+(who-was-around ?_I ?_there ?_then @true)
+:: parse-only
+.
+"[¿quién|quién|quien|¿quien] [estaba|había] [alli|ahí|]"
+(who-was-around ?_I ?_there ?_then @false)
+:: parse-only
+.
+"[¿había|había|habia|¿habia] alguien más [allí|alli|ahí|ahi|]"
+(who-was-around ?_I ?_there ?_then @true)
+:: parse-only
+.
+"[¿Qué|qué|que|¿que] vio [usted|] [allí|]"
+(what-seen ?_I ?_there ?_then)
+.
+"[¿qué|qué|que|¿que] viste [allí|alli|ahí|ahi|]"
+(what-seen ?_I ?_there ?_then)
+:: parse-only
+.
+"[¿Qué|qué|que|¿que] hizo $who(Q_NP) $when(WHEN)"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+.
+"[¿Qué|qué|que|¿que] hizo $who(Q_NP)"
+(what-done ?_I $who(Q_NP) ?_then [])
+.
+"[¿qué|qué|que|¿que] [hizo|ha hecho|hiciste|has hecho] $when(WHEN)"
+(what-done ?_I ?_you $when(WHEN) [])
+:: parse-only
+.
+"[¿qué|qué|que|¿que] ha hecho $who(Q_NP) $when(WHEN)"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+:: parse-only
+.
+"[¿Qué|qué|que|¿que] pasó después"
+(what-next ?_you ?_then)
+.
+"[¿qué|qué|que|¿que] [pasó|paso|ocurrió|sucedió] [luego|despues]"
+(what-next ?_you ?_then)
+:: parse-only
+.
+"[¿qué|qué|que|¿que] [hizo|hiciste] [después|despues|luego|entonces]"
+(what-next ?_you ?_then)
+:: parse-only
+.
+"[luego|después|despues|y luego] [qué|que|¿qué] [pasó|hizo]"
+(what-next ?_you ?_then)
+:: parse-only
+.
+"[¿Qué|qué|que|¿que] pasó"
+(what-happened ?_I ?_then)
+.
+"[¿qué|qué|que|¿que] [paso|ha pasado|ocurrió|sucedió|ha ocurrido]"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+
+"[¿Cómo|cómo|como|¿como] se llama"
+(what-name ?_you [/pres])
+.
+"[¿cómo|cómo|como|¿como] [se llama usted|te llamas]"
+(what-name ?_you [/pres])
+:: parse-only
+.
+"[¿cuál|cuál|cual|¿cual] es [su|tu] nombre"
+(what-name ?_you [/pres])
+:: parse-only
+.
+
+:EMBQ
+
+"su nombre"
+(what-name ?_you [/pres])
+.
+"[cómo se llama|como se llama|tu nombre|cómo te llamas|como te llamas]"
+(what-name ?_you [/pres])
+:: parse-only
+.
+"qué pasó"
+(what-happened ?_I ?_then)
+.
+"[que|lo que] [pasó|paso|ha pasado|ocurrió|sucedió]"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+"qué [paso|ha pasado|ocurrió|sucedió]"
+(what-happened ?_I ?_then)
+:: parse-only
+.

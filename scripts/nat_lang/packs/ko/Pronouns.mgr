@@ -1,0 +1,28 @@
+; Pronouns.mgr - Korean-pack pronouns, one word each. The speaker's subject case carries its topic
+; particle ("저는"), so a run of his own beats names him once; every other pronoun takes its particle
+; from the production.
+
+:PRONOUN
+
+"저는"      ?_I     :: case:subject realize-only .
+"저"        ?_I     :: case:object      .
+"제"        ?_I     :: case:possessive  .
+
+"당신"      ?_you   .
+"당신의"    ?_you   :: case:possessive realize-only .
+"그쪽"      ?_you   :: parse-only .
+
+"이것"      ?_this  .
+"그것"      ?_this  .
+"그것"      ?_it    :: case:subject realize-only .
+"거기"      ?_it    :: case:object realize-only .
+
+"그녀"      ?_third_f   :: agree:f realize-only .
+"그"        ?_third_m   :: agree:m realize-only .
+"그들"      ?_third_s   :: agree:pl realize-only .
+"그녀"      ?_third_fo  :: agree:f  .
+"그"        ?_third_mo  :: agree:m  .
+"그들"      ?_third_o   :: agree:pl .
+"그녀의"   ?_third_f   :: agree:f case:possessive realize-only .
+"그의"     ?_third_m   :: agree:m case:possessive realize-only .
+"그들의"   ?_third_s   :: agree:pl case:possessive realize-only .

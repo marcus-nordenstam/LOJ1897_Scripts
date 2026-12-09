@@ -1,0 +1,14 @@
+; Messages
+
+:MSG
+
+"$t(NP) $st(ST)"
+(msg $t(NP) $st(ST))
+:: realize-only
+.
+"$form(FORM)"
+$form(FORM)
+.
+"$st(ST)"
+(msg $st(ST))
+.

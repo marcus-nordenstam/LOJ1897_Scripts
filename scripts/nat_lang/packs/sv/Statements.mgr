@@ -174,3 +174,123 @@
 " $sub_np(NP) ++s $passive_rel(PASSIVE_REL) $np(NP) "
 {$sub_np(NP)      $passive_rel(PASSIVE_REL) $np(NP)}
 .
+
+"$form(FORM)"
+$form(FORM)
+.
+
+" $sub_np(NP) $verb(VERB|hitta) $obj(NP) $where(AT_PLACE) "
+{$sub_np(NP) /riders $verb(VERB|hitta) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|hitta) $obj(NP) "
+{$sub_np(NP) /riders $verb(VERB|hitta) DISCOVER $obj(NP)}
+:: realize-only
+.
+" det $verb(VERB|ligga) $obj(NP) $where(AT_PLACE) "
+{$sub_np(NP) /riders $verb(VERB|ligga) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+:: realize-only colloquial
+.
+" där $verb(VERB|ligga) $obj(NP) "
+{$sub_np(NP) /riders $verb(VERB|ligga) DISCOVER $obj(NP)}
+:: realize-only colloquial
+.
+" $sub_np(NP) $verb(VERB|stöta) på $obj(NP) $where(AT_PLACE) "
+{$sub_np(NP) /riders $verb(VERB|stöta) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+:: realize-only elaborated
+.
+" $sub_np(NP) $verb(VERB|stöta) på $obj(NP) "
+{$sub_np(NP) /riders $verb(VERB|stöta) DISCOVER $obj(NP)}
+:: realize-only elaborated
+.
+
+" $sub_np(NP) $verb(VERB|tända) $obj(NP) $where(AT_PLACE) "
+{$sub_np(NP) LIGHT $obj(NP) /at $where(AT_PLACE)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|tända) $obj(NP) "
+{$sub_np(NP) LIGHT $obj(NP)}
+:: realize-only
+.
+
+"$sub_np(NP) $verb(VERB|vara) $height(KIND|/isa|height)"
+{$sub_np(NP) /riders $verb(VERB|vara) height $height(KIND|/isa|height)}
+:: realize-only
+.
+"$sub_np(NP) $verb(VERB|gå) $gait(KIND|/isa|gait)"
+{$sub_np(NP) /riders $verb(VERB|gå) gait $gait(KIND|/isa|gait)}
+:: realize-only
+.
+
+" $sub_np(NP) $verb(VERB|vara) på väg uppför $route(ROUTE) till $dest(NP) "
+{$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)}
+:: realize-only progressive
+.
+" $act(ST) ++, $first(SCENE) "
+(formulaic with-scene $act(ST) $first(SCENE))
+:: realize-only
+.
+" $act(ST) ++, $first(SCENE) ++, $second(SCENE) "
+(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|vara) på väg uppför $route(ROUTE) för att $purpose(PURPOSE) "
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+:: realize-only progressive
+.
+" $sub_np(NP) $verb(VERB|gå) till $dest(NP) för att $purpose(PURPOSE) "
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|komma) hit till $dest(NP) ++, för att $purpose(PURPOSE) "
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+:: realize-only
+.
+" sedan $next(ST|/v2) "
+(formulaic then $next(ST))
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|komma) ut ur $from(OUT_OF) ++, ut på $dest(ROUTE) "
+{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|kliva) ut ur $from(OUT_OF) ++, ut på $dest(ROUTE) "
+{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+:: realize-only colloquial
+.
+" $sub_np(NP) $verb(VERB|svänga) in på $dest(ON_WAY) "
+{$sub_np(NP) /past WALK $dest(ON_WAY) /at $from(ROUTE)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|gå) in i $dest(OUT_OF) "
+{$sub_np(NP) /past WALK $dest(OUT_OF) /at $from(ROUTE)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|komma) ut ur $from(OUT_OF) "
+{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|kliva) ut ur $from(OUT_OF) "
+{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+:: realize-only colloquial
+.
+" $sub_np(NP) $verb(VERB|svänga) in på $dest(ROUTE) "
+{$sub_np(NP) /past go-to $dest(ROUTE)}
+:: realize-only
+.
+" $sub_np(NP) gick till $dest(NP) "
+{$sub_np(NP) /past go-to $dest(NP)}
+:: realize-only
+.
+" $sub_np(NP) $act(DONE_TASK) $where(AT_PLACE) "
+{$sub_np(NP) /past $act(DONE_TASK) /at $where(AT_PLACE)}
+:: realize-only
+.
+" $sub_np(NP) $act(DONE_TASK) "
+{$sub_np(NP) /past $act(DONE_TASK)}
+:: realize-only
+.
+" $sub_np(NP) $verb(VERB|gå) hem "
+{$sub_np(NP) /past go-to (o {?_I /pres home @o})}
+:: realize-only
+.

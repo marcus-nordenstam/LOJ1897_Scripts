@@ -1,0 +1,18 @@
+; Messages
+
+:MSG
+
+"$st(ST) $t(NP)"
+(msg $t(NP) $st(ST))
+:: realize-only
+.
+"$form(FORM)"
+$form(FORM)
+.
+"$things(THING_PLUR)"
+(msg $things(THING_PLUR))
+:: realize-only
+.
+"$st(ST)"
+(msg $st(ST))
+.

@@ -1,0 +1,146 @@
+verb sein      /pres     = ist
+verb sein      /pres/1sg = bin
+verb sein      /pres/2sg = sind
+verb sein      /pres/pl  = sind
+verb sein      /past     = war
+verb sein      /past/2sg = waren
+verb sein      /past/pl  = waren
+verb sein      /perf     = gewesen
+verb sein      /prog     = war
+
+verb haben     /pres     = hat
+verb haben     /pres/1sg = habe
+verb haben     /pres/2sg = haben
+verb haben     /pres/pl  = haben
+verb haben     /past     = hatte
+verb haben     /past/2sg = hatten
+verb haben     /past/pl  = hatten
+verb haben     /perf     = gehabt
+verb haben     /prog     = hatte
+
+verb lieben    /pres     = liebt
+verb lieben    /pres/1sg = liebe
+verb lieben    /pres/2sg = lieben
+verb lieben    /pres/pl  = lieben
+verb lieben    /past     = liebte
+verb lieben    /past/2sg = liebten
+verb lieben    /past/pl  = liebten
+verb lieben    /prog     = liebte
+
+verb arbeiten  /pres     = arbeitet
+verb arbeiten  /pres/1sg = arbeite
+verb arbeiten  /pres/2sg = arbeiten
+verb arbeiten  /pres/pl  = arbeiten
+verb arbeiten  /past     = arbeitete
+verb arbeiten  /past/2sg = arbeiteten
+verb arbeiten  /past/pl  = arbeiteten
+verb arbeiten  /prog     = arbeitete
+
+verb finden    /pres     = findet
+verb finden    /pres/1sg = finde
+verb finden    /pres/2sg = finden
+verb finden    /pres/pl  = finden
+verb finden    /past     = fand
+verb finden    /past/2sg = fanden
+verb finden    /past/pl  = fanden
+verb finden    /perf     = gefunden
+verb finden    /prog     = fand
+
+verb liegen    /pres     = liegt
+verb liegen    /pres/1sg = liege
+verb liegen    /pres/2sg = liegen
+verb liegen    /pres/pl  = liegen
+verb liegen    /past     = lag
+verb liegen    /past/2sg = lagen
+verb liegen    /past/pl  = lagen
+verb liegen    /perf     = -
+verb liegen    /prog     = lag
+
+verb stoßen    /pres     = stößt
+verb stoßen    /pres/1sg = stoße
+verb stoßen    /pres/2sg = stoßen
+verb stoßen    /pres/pl  = stoßen
+verb stoßen    /past     = stieß
+verb stoßen    /past/2sg = stießen
+verb stoßen    /past/pl  = stießen
+verb stoßen    /perf     = gestoßen
+verb stoßen    /prog     = stieß
+
+verb zünden    /pres     = zündet
+verb zünden    /pres/1sg = zünde
+verb zünden    /pres/2sg = zünden
+verb zünden    /pres/pl  = zünden
+verb zünden    /past     = zündete
+verb zünden    /past/2sg = zündeten
+verb zünden    /past/pl  = zündeten
+verb zünden    /perf     = angezündet
+verb zünden    /prog     = zündete
+
+verb gehen     /pres     = geht
+verb gehen     /pres/1sg = gehe
+verb gehen     /pres/2sg = gehen
+verb gehen     /pres/pl  = gehen
+verb gehen     /past     = ging
+verb gehen     /past/2sg = gingen
+verb gehen     /past/pl  = gingen
+verb gehen     /perf     = gegangen
+verb gehen     /prog     = ging
+
+verb kommen    /pres     = kommt
+verb kommen    /pres/1sg = komme
+verb kommen    /pres/2sg = kommen
+verb kommen    /pres/pl  = kommen
+verb kommen    /past     = kam
+verb kommen    /past/2sg = kamen
+verb kommen    /past/pl  = kamen
+verb kommen    /perf     = gekommen
+verb kommen    /prog     = kam
+
+verb treten    /pres     = tritt
+verb treten    /pres/1sg = trete
+verb treten    /pres/2sg = treten
+verb treten    /pres/pl  = treten
+verb treten    /past     = trat
+verb treten    /past/2sg = traten
+verb treten    /past/pl  = traten
+verb treten    /perf     = getreten
+verb treten    /prog     = trat
+
+verb biegen    /pres     = biegt
+verb biegen    /pres/1sg = biege
+verb biegen    /pres/2sg = biegen
+verb biegen    /pres/pl  = biegen
+verb biegen    /past     = bog
+verb biegen    /past/2sg = bogen
+verb biegen    /past/pl  = bogen
+verb biegen    /perf     = eingebogen
+verb biegen    /prog     = bog
+
+verb hinken    /pres     = hinkt
+verb hinken    /pres/1sg = hinke
+verb hinken    /pres/2sg = hinken
+verb hinken    /pres/pl  = hinken
+verb hinken    /past     = hinkte
+verb hinken    /past/2sg = hinkten
+verb hinken    /past/pl  = hinkten
+verb hinken    /prog     = hinkte
+
+verb schlurfen /pres     = schlurft
+verb schlurfen /pres/1sg = schlurfe
+verb schlurfen /pres/2sg = schlurfen
+verb schlurfen /pres/pl  = schlurfen
+verb schlurfen /past     = schlurfte
+verb schlurfen /past/2sg = schlurften
+verb schlurfen /past/pl  = schlurften
+verb schlurfen /prog     = schlurfte
+
+verb torkeln   /pres     = torkelt
+verb torkeln   /pres/1sg = torkle
+verb torkeln   /pres/2sg = torkeln
+verb torkeln   /pres/pl  = torkeln
+verb torkeln   /past     = torkelte
+verb torkeln   /past/2sg = torkelten
+verb torkeln   /past/pl  = torkelten
+verb torkeln   /prog     = torkelte
+
+aux /perf = haben

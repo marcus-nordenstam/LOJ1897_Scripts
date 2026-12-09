@@ -1,0 +1,16 @@
+; speech.mlang - how the Spanish pack joins and closes what it says (Merlin speech_config.h).
+
+fuse:          svo
+fuse-is:       " es "
+fuse-and:      " y "
+list-two:      " y "
+list-final:    " y "
+list-sep:      ", "
+token-space:   " "
+sentence-case: yes
+sentence-end:  "."
+question-end:  "?"
+sequence:      ", luego "
+segmented:     no
+name:             "Español"
+reader:           spanish

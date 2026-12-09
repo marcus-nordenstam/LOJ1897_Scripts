@@ -1,0 +1,86 @@
+; decorations.mdec - Simplified Chinese pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
+
+decoration account-opener:
+  position: prefix
+  narrative:yes         -> "是这样的，"
+  narrative:yes         -> "嗯，是这么回事，" :: colloquial
+  narrative:yes         -> "" :: terse
+  *                     -> ""
+decoration seen-by:
+  position: prefix
+  scope: beat
+  seen:yes              -> "我看见"
+  seen:yes              -> "我瞧见" :: colloquial
+  seen:yes              -> "我注意到" :: elaborated
+  *                     -> ""
+decoration sequel:
+  position: subject
+  scope: beat
+  sequel:yes            -> "随后"
+  *                     -> ""
+decoration seen-far:
+  position: suffix
+  scope: beat
+  seen:distant          -> "，隔着一段距离"
+  seen:distant          -> "，离得挺远" :: colloquial
+  seen:far              -> "，离得很远"
+  seen:near             -> "，离得很近"
+  *                     -> ""
+decoration again:
+  position: subject
+  scope: beat
+  again:yes             -> "又"
+  *                     -> ""
+decoration times:
+  position: act
+  scope: beat
+  times:2               -> "两次"
+  times:3               -> "三次"
+  times:4+              -> "好几次"
+  *                     -> ""
+decoration habit:
+  position: suffix
+  scope: beat
+  habit:yes             -> "，跟往常一样"
+  *                     -> ""
+decoration hedge:
+  position: suffix
+  scope: beat
+  subject:distrust      -> "，信不信由您"
+  subject:rely          -> "，这一点您可以放心"
+  *                     -> ""
+decoration certainty:
+  position: suffix
+  scope: beat
+  certainty:likely      -> "，我想是这样"
+  certainty:maybe       -> "，我想是这样，不过我也说不准"
+  *                     -> ""
+decoration told:
+  position: suffix
+  scope: beat
+  told:listener         -> ""
+  told:yes              -> "，我是听人说的"
+  *                     -> ""
+decoration told-by-you:
+  position: prefix
+  scope: beat
+  told:listener         -> "您跟我说过，"
+  *                     -> ""
+decoration address_form:
+  position: vocative
+  formality:deferential address:lord-vocative -> "，大人"
+  formality:deferential address:lady-vocative -> "，夫人"
+  formality:deferential -> "，$address"
+  formality:formal address:lord-vocative -> "，大人"
+  formality:formal address:lady-vocative -> "，夫人"
+  formality:formal address:grace-vocative -> "，阁下"
+  formality:formal      -> "，$address"
+  formality:formal      -> ""
+  listener:adore        -> "，我的朋友"
+  listener:detest       -> "，你这个无赖"
+  *                     -> ""
+decoration softener:
+  position: prefix
+  formality:deferential -> "请原谅，"
+  listener:wary         -> "请原谅，"
+  *                     -> ""

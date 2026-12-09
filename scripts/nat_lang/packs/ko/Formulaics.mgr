@@ -1,0 +1,152 @@
+; Formulaics
+
+:FORM
+
+"$title(KIND) ++!"
+(formulaic opening-phrase urgent $title(KIND))
+:: realize-only
+.
+"실례합니다 ++!"
+(formulaic opening-phrase urgent)
+:: realize-only
+.
+"무슨 일이에요?"
+(formulaic response urgent)
+:: realize-only
+.
+
+"네, 무슨 일이시죠 ++?"
+(formulaic response authority $job(KIND))
+:: realize-only
+.
+
+"$title(KIND) ++, $news(ST)"
+(formulaic addressed $title(KIND) (msg $news(ST)))
+:: realize-only
+.
+"$title(KIND) ++, $news(ST) ++. $more(ST)"
+(formulaic addressed $title(KIND) (msg $news(ST) $more(ST)))
+:: realize-only
+.
+
+"안녕히 계세요"
+(formulaic response farewell) :: realize-only .
+
+"$name(PNAME) ++{이라는|라는} 사람인데, 제 $rel(REL) ++{이에요|예요}"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+:: realize-only
+.
+"$name(PNAME) ++{이라는|라는} 양반인데, 제 $rel(REL) ++{이에요|예요}"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+:: realize-only colloquial
+.
+"$name(PNAME) ++{이라는|라는} 사람인데, 제 $rel(REL) ++{이에요|예요}"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+:: realize-only
+.
+"$name(PNAME) ++{이라는|라는} 양반인데, 제 $rel(REL) ++{이에요|예요}"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+:: realize-only colloquial
+.
+"$name(PNAME) ++{이라는|라는} 사람인데, $who(NP) ++{이에요|예요}"
+(formulaic identify $name(PNAME) $who(NP))
+:: realize-only
+.
+"$name(PNAME) ++{이라는|라는} 사람이에요"
+(formulaic identify $name(PNAME))
+:: realize-only
+.
+"$name(PNAME) ++{이라는|라는} 양반이에요"
+(formulaic identify $name(PNAME))
+:: realize-only colloquial
+.
+
+"$name(FORM) ++. $job(FORM)"
+(formulaic self-introduction $name(FORM) $job(FORM))
+:: realize-only
+.
+"$name(FORM)"
+(formulaic self-introduction $name(FORM))
+:: realize-only
+.
+
+"$name(PNAME) ++{이에요|예요}"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only
+.
+"제 이름은 $name(PNAME) ++{이에요|예요}"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only
+.
+"$name(PNAME) ++{이라고|라고} 합니다"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only courteous
+.
+"제 이름은 $name(PNAME) ++입니다"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only elaborated
+.
+"$first(PNAME) ++{이에요|예요}"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only familiar
+.
+"$first(PNAME) ++{이에요|예요} ++. $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only colloquial
+.
+
+"$org(NP) 소속 $kind(KIND|/isa|job) ++{이에요|예요}"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only
+.
+"$org(NP) 소속 $kind(KIND|/isa|job) ++{이에요|예요}"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only familiar
+.
+"$kind(KIND|/isa|job) ++{이에요|예요} ++, $org(NP) 소속이고요"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only colloquial
+.
+"$kind(KIND|/isa|job) ++{이에요|예요} ++, $org(NP) 소속이고요"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only terse
+.
+"$org(NP) ++에서 $kind(KIND|/isa|job) 일을 하고 있어요"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only elaborated
+.
+"$kind(KIND|/isa|job) ++{이에요|예요}"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only
+.
+"$kind(KIND|/isa|job) ++{이요|요}"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only terse
+.
+
+"아무도 없었어요 ++. 제가 본 사람은 $who(NP) ++뿐이에요"
+(formulaic none-else $who(NP))
+:: realize-only
+.
+"아무도요 ++. $who(NP) ++뿐이었어요"
+(formulaic none-else $who(NP))
+:: realize-only terse
+.
+
+"불빛이 $light(KIND) 편이었지만, 이것만은 알아볼 수 있었어요 ++. $look(ST) ++. 그리고 확실하진 않지만, $unsure(ST)"
+(formulaic made-out $light(KIND) $look(ST) $unsure(ST))
+:: realize-only
+.
+"불빛이 $light(KIND) 편이었지만, 이것만은 알아볼 수 있었어요 ++. $look(ST)"
+(formulaic made-out $light(KIND) $look(ST))
+:: realize-only
+.
+"확실하진 않지만, $look(ST)"
+(formulaic looked-like $look(ST))
+:: realize-only
+.
+
+"고인의 명복을 빕니다"
+(formulaic god-rest $who(NP))
+:: realize-only
+.

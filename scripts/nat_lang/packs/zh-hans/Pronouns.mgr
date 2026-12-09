@@ -1,0 +1,28 @@
+:PRONOUN
+
+"我"       ?_I     :: case:subject     .
+"我"       ?_I     :: case:object      .
+"我 的"    ?_I     :: case:possessive  .
+"我 自己"  ?_I     :: case:reflexive   .
+
+"您"       ?_you   :: case:subject     .
+"您"       ?_you   :: case:object      .
+"您 的"    ?_you   :: case:possessive  .
+"您 自己"  ?_you   :: case:reflexive   .
+"你"       ?_you   :: parse-only       .
+"你 的"    ?_you   :: case:possessive parse-only .
+
+"这"       ?_this  .
+"这个"     ?_this  .
+"它"       ?_it    :: case:subject     .
+"那儿"     ?_it    :: case:object realize-only .
+
+"她"       ?_third_f   :: agree:f  .
+"他"       ?_third_m   :: agree:m  .
+"他们"     ?_third_s   :: agree:pl .
+"她"       ?_third_fo  :: agree:f  .
+"他"       ?_third_mo  :: agree:m  .
+"他们"     ?_third_o   :: agree:pl .
+"她 的"    ?_third_f   :: agree:f case:possessive realize-only .
+"他 的"    ?_third_m   :: agree:m case:possessive realize-only .
+"他们 的"  ?_third_s   :: agree:pl case:possessive realize-only .

@@ -1,0 +1,19 @@
+; adjuncts.madj - Spanish-pack edge adjuncts (format: as en/adjuncts.madj).
+
+por favor           politeness   listener like
+gracias             politeness   listener like
+disculpe            politeness   formality deferential
+perdone             politeness   formality deferential
+inspector           vocative     formality formal
+agente              vocative     formality formal
+doctor              vocative     formality formal
+amigo mío           vocative     listener adore
+y                   discourse
+¿y                  discourse
+bueno               discourse
+pues                discourse
+oiga                discourse
+a ver               discourse
+no                  protected
+nunca               protected
+jamás               protected

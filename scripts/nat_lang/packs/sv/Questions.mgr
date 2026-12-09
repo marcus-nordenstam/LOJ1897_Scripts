@@ -1,0 +1,95 @@
+; -----------
+; Questions
+; -----------
+
+:QS
+
+"$qs_phrase(QSP) ++?"
+(qs $qs_phrase(QSP))
+.
+"#ask-wrapper $emb(EMBQ)"
+(qs $emb(EMBQ))
+:: elaborated
+.
+"#ask-wrapper ++, $qs_phrase(QSP) ++?"
+(qs $qs_phrase(QSP))
+:: elaborated
+.
+"$qs_phrase(QSP)"
+(qs $qs_phrase(QSP))
+.
+
+:QSP
+
+"[kan du|skulle du kunna|] beskriva $who(Q_NP)"
+(looks-teller ?_I $who(Q_NP))
+.
+"hur såg $who(Q_NP) ut"
+(looks-teller ?_I $who(Q_NP))
+.
+
+"vem är du"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+.
+"du är"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+
+"vem menar du med han"
+(what-meant ?_you @he)
+.
+"vem menar du med hon"
+(what-meant ?_you @she)
+.
+"när menar du"
+(what-meant ?_you @then)
+.
+"var menar du"
+(what-meant ?_you @there)
+.
+"vad menar du [med det|]"
+(what-meant ?_you @that)
+.
+"$one(NP) ++? Eller $other(NP)"
+(which-meant {?_you means ? ?} $one(NP) $other(NP))
+:: realize-only
+.
+
+"vem var där"
+(who-was-around ?_I ?_there ?_then @false)
+.
+"vem [mer|annars] var där"
+(who-was-around ?_I ?_there ?_then @true)
+.
+"vad såg du [där|]"
+(what-seen ?_I ?_there ?_then)
+.
+"vad gjorde $who(Q_NP) $when(WHEN)"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+.
+"vad gjorde $who(Q_NP)"
+(what-done ?_I $who(Q_NP) ?_then [])
+.
+"vad hände [sedan|sen|därefter]"
+(what-next ?_you ?_then)
+.
+"vad gjorde du [sedan|sen|därefter]"
+(what-next ?_you ?_then)
+.
+"vad hände"
+(what-happened ?_I ?_then)
+.
+
+"[vad heter du|vad är ditt namn]"
+(what-name ?_you [/pres])
+.
+
+:EMBQ
+
+"[ditt namn|vad du heter]"
+(what-name ?_you [/pres])
+.
+"vad som hände"
+(what-happened ?_I ?_then)
+.

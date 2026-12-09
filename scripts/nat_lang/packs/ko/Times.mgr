@@ -1,0 +1,125 @@
+; Times
+
+:WEEKDAY
+"월요일"      monday    .
+"화요일"      tuesday   .
+"수요일"      wednesday .
+"목요일"      thursday  .
+"금요일"      friday    .
+"토요일"      saturday  .
+"일요일"      sunday    .
+
+:BAND
+"아침"        [k morning]   .
+"오후"        [k afternoon] .
+"저녁"        [k evening]   .
+"밤"          [k night]     .
+
+:PART
+"아침"        [k morning]   .
+"오전"        [k morning]   .
+"오후"        [k afternoon] .
+"저녁"        [k evening]   .
+"밤"          [k night]     .
+
+:DAY
+"어제"
+(days-ago 1)
+.
+"오늘"
+(days-ago 0)
+.
+"그저께"
+(days-ago 2)
+.
+"[지난|] $weekday(WEEKDAY) [에|]"
+(last-weekday $weekday(WEEKDAY))
+.
+
+:DIAL
+"$hour(NUM) 시 [정각|]"
+(clock $hour(NUM) 0)
+.
+"$hour(NUM) 시 반"
+(clock $hour(NUM) 30)
+.
+"$hour(NUM) 시 $minutes(NUM) 분"
+(clock $hour(NUM) $minutes(NUM))
+.
+"$hour(NUM) 시 $minutes(NUM) 분 전"
+(clock (- $hour(NUM) 1) (- 60 $minutes(NUM)))
+.
+"$hour(NUM) 시 오 분"
+(clock $hour(NUM) 5)
+.
+"$hour(NUM) 시 십 분"
+(clock $hour(NUM) 10)
+.
+"$hour(NUM) 시 오 분 전"
+(clock (- $hour(NUM) 1) 55)
+.
+"$hour(NUM) 시 십 분 전"
+(clock (- $hour(NUM) 1) 50)
+.
+
+:TOLD
+"$dial(DIAL) #at-hour"
+$dial(DIAL)
+.
+
+:WHEN
+"$day(DAY)"
+$day(DAY)
+.
+"[그때|그 시간 에|그 무렵 에]"
+?_then
+.
+"어젯밤 [에|]"
+(band-interval (days-ago 1) [k night])
+.
+"오늘 $band(BAND) [에|]"
+(band-interval (days-ago 0) $band(BAND))
+.
+"$day(DAY) $part(PART) [에|]"
+(band-interval $day(DAY) $part(PART))
+.
+"$told(TOLD)"
+(dial-interval $told(TOLD) @unknown @unknown)
+.
+"$part(PART) $told(TOLD)"
+(dial-interval $told(TOLD) $part(PART) @unknown)
+.
+"$day(DAY) $told(TOLD)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$day(DAY) $part(PART) $told(TOLD)"
+(dial-interval $told(TOLD) $part(PART) $day(DAY))
+.
+"[정오|낮 열두 시] #at-hour"
+(dial-interval (clock 12 0) [k midday] @unknown)
+.
+"[자정|밤 열두 시] #at-hour"
+(dial-interval (clock 12 0) [k night] @unknown)
+.
+
+:COMING_DAY
+"오늘"
+(days-hence 0)
+.
+"내일"
+(days-hence 1)
+.
+"[다음|이번|] $weekday(WEEKDAY)"
+(next-weekday $weekday(WEEKDAY))
+.
+
+:DEADLINE
+"$day(COMING_DAY) [까지|]"
+$day(COMING_DAY)
+.
+"오늘 밤 [까지|]"
+(band-interval (days-hence 0) [k night])
+.
+"이번 주말 [까지|]"
+(next-weekday saturday)
+.

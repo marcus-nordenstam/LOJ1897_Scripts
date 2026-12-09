@@ -1,0 +1,18 @@
+; speech.mlang - how the English pack joins and closes what it says (Merlin speech_config.h).
+; fuse: svo | japanese | thai | none - how two clauses about one subject are said as one.
+
+fuse:             svo
+fuse-is:          " is "
+fuse-and:         " and "
+list-two:         " and "
+list-final:       ", and "
+list-sep:         ", "
+token-space:      " "
+sentence-case:    yes
+sentence-end:     "."
+question-end:     "?"
+sequence:         ", then "
+segmented:        no
+proper-adjective: nationality
+indefinite:       a an
+name:             "English"

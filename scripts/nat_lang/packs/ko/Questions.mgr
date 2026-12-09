@@ -1,0 +1,197 @@
+; Questions - what the player types is cut into words and particles (segmentation.mseg), so the
+; parse-only productions write a particle as a word of its own; the NPC's own lines are realize-only.
+
+:QS
+
+"$qs_phrase(QSP) ++?"
+(qs $qs_phrase(QSP))
+.
+"$emb(EMBQ) #ask-wrapper"
+(qs $emb(EMBQ))
+:: elaborated
+.
+"$qs_phrase(QSP)"
+(qs $qs_phrase(QSP))
+.
+
+:QSP
+
+"$who(Q_NP) ++{을|를} 묘사해 줄 수 있어요"
+(looks-teller ?_I $who(Q_NP))
+:: realize-only
+.
+"$who(Q_NP) [을|를|] #describe-verb #can-you"
+(looks-teller ?_I $who(Q_NP))
+:: parse-only
+.
+"$who(Q_NP) [의|] #look-noun [을|를|] #describe-verb #can-you"
+(looks-teller ?_I $who(Q_NP))
+:: parse-only
+.
+"$who(Q_NP) [은|는|] 어떻게 [생겼어요|생겼나요|생겼죠|생겼습니까]"
+(looks-teller ?_I $who(Q_NP))
+:: parse-only
+.
+
+"당신은 누구세요"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: realize-only
+.
+"[당신|그쪽] [은|] 누구 [세요|시죠|십니까|예요|죠|인가요|신가요|]"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+"[당신|그쪽] [은|는] 요"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+"누구 [세요|시죠|십니까|예요|신가요]"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+
+"그 사람이라니, 누구 말씀이세요"
+(what-meant ?_you @he)
+:: realize-only
+.
+"그 여자라니, 누구 말씀이세요"
+(what-meant ?_you @she)
+:: realize-only
+.
+"언제 말씀이세요"
+(what-meant ?_you @then)
+:: realize-only
+.
+"[언제|어느 때] [말씀이세요|말이에요]"
+(what-meant ?_you @then)
+:: parse-only
+.
+"어디 말씀이세요"
+(what-meant ?_you @there)
+:: realize-only
+.
+"[어디|어느 곳] [말씀이세요|말이에요]"
+(what-meant ?_you @there)
+:: parse-only
+.
+"무슨 말씀이세요"
+(what-meant ?_you @that)
+:: realize-only
+.
+"무슨 [말씀이세요|말이에요]"
+(what-meant ?_you @that)
+:: parse-only
+.
+"$one(NP) ++{이요|요}? 아니면 $other(NP) ++{이요|요}"
+(which-meant {?_you means ? ?} $one(NP) $other(NP))
+:: realize-only
+.
+
+"거기 누가 있었어요"
+(who-was-around ?_I ?_there ?_then @false)
+:: realize-only
+.
+"[거기|그곳 에|] 누가 #were-there"
+(who-was-around ?_I ?_there ?_then @false)
+:: parse-only
+.
+"그 밖에 누가 있었어요"
+(who-was-around ?_I ?_there ?_then @true)
+:: realize-only
+.
+"[거기|] [그 밖에|그 외에|또|그 밖에 또|그 외에 또|따로] 누가 #were-there"
+(who-was-around ?_I ?_there ?_then @true)
+:: parse-only
+.
+"[거기|] 다른 [사람|누군가] [은|이|는|가|] #were-not-there"
+(who-was-around ?_I ?_there ?_then @true)
+:: parse-only
+.
+
+"뭘 봤어요"
+(what-seen ?_I ?_there ?_then)
+:: realize-only
+.
+"[거기서|거기 에서|] [뭘|뭐|무엇 을] #saw"
+(what-seen ?_I ?_there ?_then)
+:: parse-only
+.
+
+"$who(Q_NP) ++{은|는} $when(WHEN) 뭘 했어요"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+:: realize-only
+.
+"$who(Q_NP) [은|는|] $when(WHEN) [뭘|뭐|무엇 을] #did"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+:: parse-only
+.
+"$when(WHEN) [뭘|뭐|무엇 을] #did"
+(what-done ?_I ?_you $when(WHEN) [])
+:: parse-only
+.
+"$who(Q_NP) ++{은|는} 뭘 했어요"
+(what-done ?_I $who(Q_NP) ?_then [])
+:: realize-only
+.
+"$who(Q_NP) [은|는|] [뭘|뭐|무엇 을] #did"
+(what-done ?_I $who(Q_NP) ?_then [])
+:: parse-only
+.
+
+"그다음에 무슨 일이 있었어요"
+(what-next ?_you ?_then)
+:: realize-only
+.
+"[그다음|그 다음] [에|엔|] [무슨 일 이 있었어요|무슨 일 이 있었나요|어떻게 됐어요|어떻게 됐나요|어떻게 됐죠]"
+(what-next ?_you ?_then)
+:: parse-only
+.
+"[그다음|그 다음] [에|엔|] [뭘|뭐|무엇 을] #did"
+(what-next ?_you ?_then)
+:: parse-only
+.
+
+"무슨 일이 있었어요"
+(what-happened ?_I ?_then)
+:: realize-only
+.
+"무슨 일 [이|] [있었어요|있었나요|있었죠|있었습니까|있었던 거예요|일어났어요|일어났나요|일어났습니까]"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+"무슨 일 [이에요|입니까|이죠|인가요]"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+"어떻게 된 [거예요|겁니까|건가요|거죠|일 이에요|일 입니까]"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+
+"이름이 뭐예요"
+(what-name ?_you [/pres])
+:: realize-only
+.
+"[당신|당신 의|] [이름|성함] [이|은|] #name-ask"
+(what-name ?_you [/pres])
+:: parse-only
+.
+
+:EMBQ
+
+"이름이 뭔지"
+(what-name ?_you [/pres])
+:: realize-only
+.
+"[당신|당신 의|] [이름|성함] [이|] [뭔지|무엇인지]"
+(what-name ?_you [/pres])
+:: parse-only
+.
+"무슨 일이 있었는지"
+(what-happened ?_I ?_then)
+:: realize-only
+.
+"[무슨 일 이 있었는지|무슨 일 이 일어났는지|어떻게 된 건지|어떻게 된 일인지|무슨 일인지]"
+(what-happened ?_I ?_then)
+:: parse-only
+.

@@ -1,0 +1,15 @@
+; adjuncts.madj - Swedish-pack edge adjuncts (format: as en/adjuncts.madj).
+
+snälla              politeness   listener like
+tack                politeness   listener like
+ursäkta             politeness   formality deferential
+kommissarie         vocative     formality formal
+konstapel           vocative     formality formal
+doktor              vocative     formality formal
+min vän             vocative     listener adore
+och                 discourse
+nå                  discourse
+så                  discourse
+jo                  discourse
+inte                protected
+aldrig              protected

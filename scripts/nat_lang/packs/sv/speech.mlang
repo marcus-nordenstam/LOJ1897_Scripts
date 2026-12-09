@@ -1,0 +1,18 @@
+; speech.mlang - how the Swedish pack joins and closes what it says (Merlin speech_config.h).
+; fuse: svo | japanese | thai | none - how two clauses about one subject are said as one.
+
+fuse:          svo
+fuse-is:       " är "
+fuse-and:      " och "
+list-two:      " och "
+list-final:    " och "
+list-sep:      ", "
+token-space:   " "
+sentence-case: yes
+sentence-end:  "."
+question-end:  "?"
+sequence:      ", sedan "
+sequence-inverts: yes
+segmented:        no
+name:             "Svenska"
+reader:           swedish

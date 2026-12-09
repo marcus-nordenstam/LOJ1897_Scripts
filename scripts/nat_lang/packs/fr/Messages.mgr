@@ -1,0 +1,31 @@
+:MSG
+
+"$st(ST) $t(NP)"
+(msg $t(NP) $st(ST))
+:: realize-only
+.
+"$form(FORM)"
+$form(FORM)
+.
+"$things(THING_PLUR)"
+(msg $things(THING_PLUR))
+:: realize-only
+.
+"$st(ST)"
+(msg $st(ST))
+.
+"rien"
+(msg @nothing)
+.
+"chez moi"
+(msg (o {?_I /pres home @o}))
+.
+"au travail"
+(msg (o {?_I /pres workplace @o}))
+.
+"chez vous"
+(msg (o {?_you /pres home @o}))
+.
+"dans $where(ADDRESS)"
+(msg [address $where(ADDRESS) room $room(KIND)])
+.

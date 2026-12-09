@@ -1,0 +1,116 @@
+; Times
+
+:WEEKDAY
+"月曜日"      monday    .
+"火曜日"      tuesday   .
+"水曜日"      wednesday .
+"木曜日"      thursday  .
+"金曜日"      friday    .
+"土曜日"      saturday  .
+"日曜日"      sunday    .
+
+:BAND
+"朝"          [k morning]   .
+"午後"        [k afternoon] .
+"夕方"        [k evening]   .
+"夜"          [k night]     .
+
+:PART
+"朝"          [k morning]   .
+"午前"        [k morning]   .
+"午後"        [k afternoon] .
+"夕方"        [k evening]   .
+"夜"          [k night]     .
+
+:DAY
+"昨日"
+(days-ago 1)
+.
+"今日"
+(days-ago 0)
+.
+"一昨日"
+(days-ago 2)
+.
+"[この 前 の|] $weekday(WEEKDAY)"
+(last-weekday $weekday(WEEKDAY))
+.
+
+:DIAL
+"$hour(NUM) 時"
+(clock $hour(NUM) 0)
+.
+"$hour(NUM) 時 半"
+(clock $hour(NUM) 30)
+.
+"$hour(NUM) 時 $minutes(NUM) 分"
+(clock $hour(NUM) $minutes(NUM))
+.
+"$hour(NUM) 時 $minutes(NUM) 分 前"
+(clock (- $hour(NUM) 1) (- 60 $minutes(NUM)))
+.
+
+:TOLD
+"$dial(DIAL) [#at-hour|]"
+$dial(DIAL)
+.
+
+:WHEN
+"$day(DAY)"
+$day(DAY)
+.
+"[その とき|その 時|あの とき]"
+?_then
+.
+"昨夜"
+(band-interval (days-ago 1) [k night])
+.
+"今朝"
+(band-interval (days-ago 0) [k morning])
+.
+"今日 の $band(BAND)"
+(band-interval (days-ago 0) $band(BAND))
+.
+"$day(DAY) の $part(PART)"
+(band-interval $day(DAY) $part(PART))
+.
+"$told(TOLD) [に|]"
+(dial-interval $told(TOLD) @unknown @unknown)
+.
+"$part(PART) $told(TOLD) [に|]"
+(dial-interval $told(TOLD) $part(PART) @unknown)
+.
+"$day(DAY) [の|] $told(TOLD) [に|]"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$day(DAY) [の|] $part(PART) $told(TOLD) [に|]"
+(dial-interval $told(TOLD) $part(PART) $day(DAY))
+.
+"[正午|昼 の 十二 時] [に|]"
+(dial-interval (clock 12 0) [k midday] @unknown)
+.
+"真夜中 [に|]"
+(dial-interval (clock 12 0) [k night] @unknown)
+.
+
+:COMING_DAY
+"今日"
+(days-hence 0)
+.
+"明日"
+(days-hence 1)
+.
+"[今度 の|次 の|] $weekday(WEEKDAY)"
+(next-weekday $weekday(WEEKDAY))
+.
+
+:DEADLINE
+"$day(COMING_DAY)"
+$day(COMING_DAY)
+.
+"今夜"
+(band-interval (days-hence 0) [k night])
+.
+"週末"
+(next-weekday saturday)
+.

@@ -1,14 +1,102 @@
-; Spanish verb conjugation (Phase 8.2)
-; Format: verb <base> <tense> = <inflected>
+; morphology.mverb - Spanish-pack verbs (format: as en/morphology.mverb). A verb's /past is the past its
+; templates say: ser, venir and andar describe (era, venía, andaba), the rest tell (fue, encontré);
+; estar-imperfecto is estar describing (estaba), haber-impersonal the "hay" of what there is.
 
 verb ser /pres = es
 verb ser /past = era
 
 verb tener /pres = tiene
-verb tener /past = tenia
+verb tener /past = tenía
 
 verb amar /pres = ama
 verb amar /past = amaba
 
 verb trabajar /pres = trabaja
 verb trabajar /past = trabajaba
+
+verb ser       /pres/1sg = soy
+verb ser       /pres/pl  = son
+verb ser       /past/pl  = eran
+verb tener     /pres/1sg = tengo
+verb amar      /pres/1sg = amo
+verb trabajar  /pres/1sg = trabajo
+
+verb haber-impersonal /pres = hay
+verb haber-impersonal /past = había
+verb haber     /pres = ha
+verb haber     /past = había
+verb estar     /pres = está
+verb estar     /pres/1sg = estoy
+verb estar     /pres/pl = están
+verb estar     /past = estuvo
+verb estar     /past/1sg = estuve
+verb estar     /past/pl = estuvieron
+verb estar-imperfecto /pres = está
+verb estar-imperfecto /pres/pl = están
+verb estar-imperfecto /past = estaba
+verb estar-imperfecto /past/pl = estaban
+verb encontrar /pres = encuentra
+verb encontrar /pres/1sg = encuentro
+verb encontrar /past = encontró
+verb encontrar /past/1sg = encontré
+verb encontrar /perf = encontrado
+verb dar       /pres = da
+verb dar       /pres/1sg = doy
+verb dar       /past = dio
+verb dar       /past/1sg = di
+verb dar       /perf = dado
+verb encender  /pres = enciende
+verb encender  /pres/1sg = enciendo
+verb encender  /past = encendió
+verb encender  /past/1sg = encendí
+verb encender  /perf = encendido
+verb andar     /pres = anda
+verb andar     /pres/1sg = ando
+verb andar     /past = andaba
+verb venir     /pres = viene
+verb venir     /pres/1sg = vengo
+verb venir     /past = venía
+verb ir        /pres = va
+verb ir        /pres/1sg = voy
+verb ir        /pres/pl = van
+verb ir        /past = fue
+verb ir        /past/1sg = fui
+verb ir        /past/pl = fueron
+verb ir        /perf = ido
+verb acudir    /pres = acude
+verb acudir    /pres/1sg = acudo
+verb acudir    /past = acudió
+verb acudir    /past/1sg = acudí
+verb acudir    /perf = acudido
+verb salir     /pres = sale
+verb salir     /pres/1sg = salgo
+verb salir     /past = salió
+verb salir     /past/1sg = salí
+verb salir     /perf = salido
+verb doblar    /pres = dobla
+verb doblar    /pres/1sg = doblo
+verb doblar    /past = dobló
+verb doblar    /past/1sg = doblé
+verb doblar    /perf = doblado
+verb torcer    /pres = tuerce
+verb torcer    /pres/1sg = tuerzo
+verb torcer    /past = torció
+verb torcer    /past/1sg = torcí
+verb torcer    /perf = torcido
+verb entrar    /pres = entra
+verb entrar    /pres/1sg = entro
+verb entrar    /past = entró
+verb entrar    /past/1sg = entré
+verb entrar    /perf = entrado
+
+aux /perf = haber
+verb haber     /pres/1sg = he
+verb haber     /pres/pl = han
+verb *         /prog = *
+verb ser       /prog = -
+verb haber     /prog = -
+verb haber-impersonal /prog = -
+verb estar     /prog = -
+verb estar-imperfecto /prog = -
+verb haber-impersonal /perf = -
+verb estar-imperfecto /perf = -

@@ -1,0 +1,176 @@
+irish           irisch
+english         englisch
+french          französisch
+st-revieran     sankt-revierisch
+
+upper           Ober
+middle          Mittel
+lower           Arbeiter
+
+literature      Literatur
+music           Musik
+theatre-art     Theater
+riding          Reiten
+history         Geschichte
+science         Wissenschaft
+spiritualism    Spiritismus
+religion        Religion
+antiques        Antiquitäten
+sports          Sport
+suffrage-cause  Frauenwahlrecht
+
+cricket         Cricket
+rowing          Rudern
+rugby           Rugby
+horse-racing    Pferderennen
+
+editor          Redakteur
+printer         Drucker
+journalist      Journalist
+banker          Bankier
+landlord        Vermieter
+industrialist   Industrieller
+principal       Schulleiter
+merchant        Kaufmann
+apothecary-job  Apotheker
+proprietor      Inhaber
+solicitor       Anwalt
+physician       Arzt
+priest          Pfarrer
+clerk           Büroangestellter
+teacher         Lehrer
+engineer        Ingenieur
+surgeon         Chirurg
+typist          Schreibkraft
+barber          Barbier
+gardener        Gärtner
+cook            Koch
+farmer          Bauer
+nurse           Krankenschwester
+steward         Verwalter
+shop-clerk      Verkäufer
+waiter          Kellner
+maid            Dienstmädchen
+bartender       Barkeeper
+factory-worker  Fabrikarbeiter
+house-agent     Makler
+official        Beamter
+hatmaker        Hutmacher
+tailor          Schneider
+baker           Bäcker
+lamplighter     Laternenanzünder
+detective       Kriminalbeamter
+police          Polizei
+
+male            Mann
+female          Frau
+
+gambling        Glücksspiel
+alcohol         Alkohol
+
+mother.f        Mutter
+father.m        Vater
+parent.m        Elternteil
+sibling.nt      Geschwister
+brother.m       Bruder
+sister.f        Schwester
+child.nt        Kind
+son.m           Sohn
+daughter.f      Tochter
+spouse.m        Ehepartner
+husband.m       Ehemann
+wife.f          Ehefrau
+fiancee.f       Verlobte
+friend.m        Freund
+neighbour.m     Nachbar
+acquaintance.m  Bekannter
+
+mister-honorific              Herr
+missus-honorific              Frau
+miss-honorific                Frau
+doctor-honorific              Doktor
+reverend-honorific            Pfarrer
+constable-honorific           Herr Wachtmeister
+inspector-honorific           Herr Kommissar
+professor-honorific           Professor
+sir-honorific                 Sir
+lady-honorific                Lady
+lord-honorific                Lord
+captain-honorific             Kapitän
+major-honorific               Major
+colonel-honorific             Oberst
+sir-vocative                  mein Herr
+madam-vocative                gnädige Frau
+miss-vocative                 junge Frau
+lord-vocative                 Mylord
+lady-vocative                 Mylady
+grace-vocative                Euer Gnaden
+doctor-vocative               Herr Doktor
+reverend-vocative             Herr Pfarrer
+
+road                          Straße
+road.def                      die Straße
+road.def.acc                  die Straße
+road.def.dat                  der Straße
+road.art.acc                  die
+road.art.dat                  der
+street                        Straße
+street.def                    die Straße
+street.def.acc                die Straße
+street.def.dat                der Straße
+street.art.acc                die
+street.art.dat                der
+row-road                      Straße
+row-road.def                  die Straße
+row-road.def.acc              die Straße
+row-road.def.dat              der Straße
+row-road.art.acc              die
+row-road.art.dat              der
+lane                          Gasse
+lane.def                      die Gasse
+lane.def.acc                  die Gasse
+lane.def.dat                  der Gasse
+lane.art.acc                  die
+lane.art.dat                  der
+alley                         Gasse
+alley.def                     die Gasse
+alley.def.acc                 die Gasse
+alley.def.dat                 der Gasse
+alley.art.acc                 die
+alley.art.dat                 der
+passage-road                  Gasse
+passage-road.def              die Gasse
+passage-road.def.acc          die Gasse
+passage-road.def.dat          der Gasse
+passage-road.art.acc          die
+passage-road.art.dat          der
+path                          Weg
+path.def                      der Weg
+path.def.acc                  den Weg
+path.def.dat                  dem Weg
+path.art.acc                  den
+path.art.dat                  dem
+street-light                  Laterne
+street-light.def              die Laterne
+street-light.def.acc          die Laterne
+street-light.def.dat          der Laterne
+street-light.indef            eine Laterne
+
+human                         Mensch
+blood                         Blut
+pickaxe                       Spitzhacke
+pickaxe.indef                 eine Spitzhacke
+pickaxe.indef.dat             einer Spitzhacke
+back                          Rücken
+back.def.dat                  dem Rücken
+
+dim                           schwach
+dark                          dunkel
+bright                        hell
+tall                          groß
+short                         klein
+medium-height                 mittelgroß
+steady                        festen Schrittes
+limping                       hinkend
+shuffling                     schlurfend
+drunken-stagger               torkelnd

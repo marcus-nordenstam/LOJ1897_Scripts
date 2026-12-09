@@ -1,0 +1,4 @@
+; words.mwrd - Simplified Chinese pack word classes (format: Merlin word_classes.h, as en/words.mwrd).
+
+ask-wrapper   | 告诉 我 | 请 告诉 我 | 跟 我 说说 | 给 我 讲讲 | 您 能 告诉 我 | 你 能 告诉 我 | 我 想 知道 :: wondering
+at-hour       | 在 | 大约 | 大概

@@ -1,6 +1,4 @@
-; -----------------------------------------------------------------------------
-; kinds.mkind - Thai-pack kind-atom localization (Phase 8).
-; -----------------------------------------------------------------------------
+; kinds.mkind - Thai-pack kind words.
 
 ; Nationality
 irish           ไอริช
@@ -75,3 +73,54 @@ female          หญิง
 ; Gambling / substances
 gambling        การพนัน
 alcohol         เหล้า
+
+; Places and things of the street
+road                          ถนน
+street                        ถนน
+row-road                      ถนน
+lane                          ซอย
+alley                         ตรอก
+passage-road                  ตรอก
+path                          ทางเดิน
+street-light                  ตะเกียง
+human                         คน
+blood                         เลือด
+pickaxe                       อีเต้อ
+back                          หลัง
+lamplighter                   คนจุดตะเกียง
+detective                     นักสืบ
+police                        ตำรวจ
+
+; How a man looked, and the light he was seen in
+dim                           สลัว
+dark                          มืด
+bright                        สว่าง
+tall                          สูง
+short                         เตี้ย
+medium-height                 สูงปานกลาง
+steady                        มั่นคง
+limping                       กะเผลก
+shuffling                     ลากเท
+drunken-stagger               โซเซ
+
+; Titles, said before a name, and what a man calls the one he speaks to
+mister-honorific              คุณ
+missus-honorific              คุณนาย
+miss-honorific                คุณ
+doctor-honorific              หมอ
+reverend-honorific            บาทหลวง
+constable-honorific           หมวด
+inspector-honorific           สารวัตร
+professor-honorific           ศาสตราจารย์
+sir-honorific                 เซอร์
+lady-honorific                เลดี้
+lord-honorific                ลอร์ด
+captain-honorific             กัปตัน
+sir-vocative                  ท่าน
+madam-vocative                คุณผู้หญิง
+miss-vocative                 คุณหนู
+lord-vocative                 ใต้เท้า
+lady-vocative                 คุณหญิง
+grace-vocative                ใต้เท้า
+doctor-vocative               คุณหมอ
+reverend-vocative             คุณพ่อ

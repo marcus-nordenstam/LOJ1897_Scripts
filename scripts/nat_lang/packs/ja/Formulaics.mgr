@@ -1,0 +1,154 @@
+; Formulaics
+
+:FORM
+
+"$title(KIND) ++、 大変 です"
+(formulaic opening-phrase urgent $title(KIND))
+:: realize-only
+.
+"すみません ++、 大変 です"
+(formulaic opening-phrase urgent)
+:: realize-only
+.
+"どう しました か"                    (formulaic response urgent) .
+"何でしょう か"                      (formulaic response urgent) :: parse-only .
+
+"はい ++、 何でしょう か"
+(formulaic response authority $job(KIND))
+:: realize-only
+.
+
+"$title(KIND) ++、 $news(ST)"
+(formulaic addressed $title(KIND) (msg $news(ST)))
+:: realize-only
+.
+"$title(KIND) ++、 $news(ST) ++。 $more(ST)"
+(formulaic addressed $title(KIND) (msg $news(ST) $more(ST)))
+:: realize-only
+.
+
+"失礼 します"
+(formulaic response farewell) :: realize-only .
+
+"$name(PNAME) と いう 男 で ++、 私 の $rel(REL) です"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+:: realize-only
+.
+"$name(PNAME) って いう 男 で ++、 私 の $rel(REL) です"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+:: realize-only colloquial
+.
+"$name(PNAME) と いう 男 で ++、 私 の $rel(REL) でした"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+:: realize-only
+.
+"$name(PNAME) って いう 男 で ++、 私 の $rel(REL) でした"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+:: realize-only colloquial
+.
+"$name(PNAME) と いう 男 で ++、 $who(NP) です"
+(formulaic identify $name(PNAME) $who(NP))
+:: realize-only
+.
+"$name(PNAME) って いう 男 で ++、 $who(NP) です"
+(formulaic identify $name(PNAME) $who(NP))
+:: realize-only colloquial
+.
+"$name(PNAME) と いう 男 です"
+(formulaic identify $name(PNAME))
+:: realize-only
+.
+"$name(PNAME) って いう 男 です"
+(formulaic identify $name(PNAME))
+:: realize-only colloquial
+.
+
+"$name(FORM) ++。 $job(FORM)"
+(formulaic self-introduction $name(FORM) $job(FORM))
+:: realize-only
+.
+"$name(FORM)"
+(formulaic self-introduction $name(FORM))
+:: realize-only
+.
+
+"$name(PNAME) と 申します"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only
+.
+"$name(PNAME) です"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only
+.
+"$name(PNAME) と 申します"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only courteous
+.
+"私 は $name(PNAME) と 申します"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only elaborated
+.
+"$first(PNAME) です"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only familiar
+.
+"$first(PNAME) って いいます ++。 $name(PNAME) です"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only colloquial
+.
+
+"$org(NP) の $kind(KIND) です"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only
+.
+"$org(NP) の $kind(KIND) を して います"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only familiar
+.
+"$org(NP) の $kind(KIND) です"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only colloquial
+.
+"$org(NP) の $kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only terse
+.
+"$org(NP) で $kind(KIND) を して おります"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only elaborated
+.
+"$kind(KIND) です"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only
+.
+"$kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only terse
+.
+
+"誰 も いません でした ++。 私 が 見た の は ++、 $who(NP) だけ でした"
+(formulaic none-else $who(NP))
+:: realize-only
+.
+"ほか に は 誰 も ++。 $who(NP) だけ です"
+(formulaic none-else $who(NP))
+:: realize-only terse
+.
+
+"明かり は $light(KIND|/form|past) ん です が ++、 それでも 少し は 見えました ++。 $look(ST) ++。 それ に ++、 見た ところ ++、 $unsure(ST)"
+(formulaic made-out $light(KIND) $look(ST) $unsure(ST))
+:: realize-only
+.
+"明かり は $light(KIND|/form|past) ん です が ++、 それでも 少し は 見えました ++。 $look(ST)"
+(formulaic made-out $light(KIND) $look(ST))
+:: realize-only
+.
+"見た ところ ++、 $look(ST)"
+(formulaic looked-like $look(ST))
+:: realize-only
+.
+
+"$who(NP) の 冥福 を 祈ります"
+(formulaic god-rest $who(NP))
+:: realize-only
+.

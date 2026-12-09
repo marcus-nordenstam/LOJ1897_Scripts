@@ -1,0 +1,86 @@
+; decorations.mdec - Swedish-pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
+
+decoration account-opener:
+  position: prefix
+  narrative:yes         -> "Jo, "
+  narrative:yes         -> "Jo, ser du, " :: colloquial
+  narrative:yes         -> "" :: terse
+  *                     -> ""
+decoration seen-by:
+  position: prefix
+  scope: beat
+  seen:yes              -> "Jag såg "
+  seen:yes              -> "Jag fick syn på " :: colloquial
+  seen:yes              -> "Jag observerade " :: elaborated
+  *                     -> ""
+decoration sequel:
+  position: verb
+  scope: beat
+  sequel:yes            -> " sedan"
+  *                     -> ""
+decoration seen-far:
+  position: suffix
+  scope: beat
+  seen:distant          -> ", på avstånd"
+  seen:distant          -> ", en bit bort" :: colloquial
+  seen:far              -> ", långt bort"
+  seen:near             -> ", alldeles nära"
+  *                     -> ""
+decoration again:
+  position: act
+  scope: beat
+  again:yes             -> " igen"
+  *                     -> ""
+decoration times:
+  position: act
+  scope: beat
+  times:2               -> " två gånger"
+  times:3               -> " tre gånger"
+  times:4+              -> " flera gånger"
+  *                     -> ""
+decoration habit:
+  position: suffix
+  scope: beat
+  habit:yes             -> ", som vanligt"
+  *                     -> ""
+decoration hedge:
+  position: suffix
+  scope: beat
+  subject:distrust      -> ", för vad det är värt"
+  subject:rely          -> ", det kan du lita på"
+  *                     -> ""
+decoration certainty:
+  position: suffix
+  scope: beat
+  certainty:likely      -> ", tror jag"
+  certainty:maybe       -> ", tror jag, men jag kan inte svära på det"
+  *                     -> ""
+decoration told:
+  position: suffix
+  scope: beat
+  told:listener         -> ""
+  told:yes              -> ", har jag hört"
+  *                     -> ""
+decoration told-by-you:
+  position: prefix
+  scope: beat
+  told:listener         -> "du sa till mig att "
+  *                     -> ""
+decoration address_form:
+  position: vocative
+  formality:deferential address:lord-vocative -> ", ers nåd"
+  formality:deferential address:lady-vocative -> ", ers nåd"
+  formality:deferential -> ", $address"
+  formality:formal address:lord-vocative -> ", ers nåd"
+  formality:formal address:lady-vocative -> ", ers nåd"
+  formality:formal address:grace-vocative -> ", ers nåd"
+  formality:formal      -> ", $address"
+  formality:formal      -> ""
+  listener:adore        -> ", min vän"
+  listener:detest       -> ", din usling"
+  *                     -> ""
+decoration softener:
+  position: prefix
+  formality:deferential -> "Förlåt mig, men "
+  listener:wary         -> "Förlåt mig, men "
+  *                     -> ""

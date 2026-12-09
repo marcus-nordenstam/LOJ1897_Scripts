@@ -1,0 +1,130 @@
+style: english
+hundred: cent
+
+singular: aux al
+singular: eaux eau
+singular: x
+singular: s
+
+number 0 = zéro
+number 1 = un
+number 2 = deux
+number 3 = trois
+number 4 = quatre
+number 5 = cinq
+number 6 = six
+number 7 = sept
+number 8 = huit
+number 9 = neuf
+number 10 = dix
+number 11 = onze
+number 12 = douze
+number 13 = treize
+number 14 = quatorze
+number 15 = quinze
+number 16 = seize
+number 17 = dix-sept
+number 18 = dix-huit
+number 19 = dix-neuf
+number 20 = vingt
+number 21 = vingt et un
+number 30 = trente
+number 31 = trente et un
+number 40 = quarante
+number 41 = quarante et un
+number 50 = cinquante
+number 51 = cinquante et un
+number 60 = soixante
+number 61 = soixante et un
+number 70 = soixante-dix
+number 71 = soixante et onze
+number 72 = soixante-douze
+number 73 = soixante-treize
+number 74 = soixante-quatorze
+number 75 = soixante-quinze
+number 76 = soixante-seize
+number 77 = soixante-dix-sept
+number 78 = soixante-dix-huit
+number 79 = soixante-dix-neuf
+number 80 = quatre-vingts
+number 81 = quatre-vingt-un
+number 82 = quatre-vingt-deux
+number 83 = quatre-vingt-trois
+number 84 = quatre-vingt-quatre
+number 85 = quatre-vingt-cinq
+number 86 = quatre-vingt-six
+number 87 = quatre-vingt-sept
+number 88 = quatre-vingt-huit
+number 89 = quatre-vingt-neuf
+number 90 = quatre-vingt-dix
+number 91 = quatre-vingt-onze
+number 92 = quatre-vingt-douze
+number 93 = quatre-vingt-treize
+number 94 = quatre-vingt-quatorze
+number 95 = quatre-vingt-quinze
+number 96 = quatre-vingt-seize
+number 97 = quatre-vingt-dix-sept
+number 98 = quatre-vingt-dix-huit
+number 99 = quatre-vingt-dix-neuf
+
+clock-say: 0 {h} heures
+clock-say: 1 {h} heures et une minute
+clock-say: 15 {h} heures et quart
+clock-say: 30 {h} heures et demie
+clock-say: 45 {n} heures moins le quart
+clock-say: 59 {n} heures moins une
+clock-say: past {h} heures {m}
+clock-say: to {n} heures moins {m}
+clock-part: 0 du matin
+clock-part: 5 du matin
+clock-part: 12 de l'après-midi
+clock-part: 18 du soir
+clock-name: 0 minuit
+clock-name: 12 midi
+clock-name: 1 une heure du matin
+clock-name: 13 une heure de l'après-midi
+clock-about: vers {t}
+clock-forgotten: à un moment ce jour-là
+
+day-word: -1 hier
+day-word: 0 aujourd'hui
+day-word: 1 demain
+day-part: -1 5 hier matin
+day-part: -1 12 hier après-midi
+day-part: -1 18 hier soir
+day-part: 0 0 cette nuit
+day-part: 0 5 ce matin
+day-part: 0 12 cet après-midi
+day-part: 0 18 ce soir
+day-part: 1 5 demain matin
+day-part: 1 12 demain après-midi
+day-part: 1 18 demain soir
+weekday: 1 dimanche
+weekday: 2 lundi
+weekday: 3 mardi
+weekday: 4 mercredi
+weekday: 5 jeudi
+weekday: 6 vendredi
+weekday: 7 samedi
+weekday-say: past {w} dernier
+weekday-say: future {w} prochain
+weekday-say: before-last {w} d'avant
+date-say: le {d}
+month: 1 janvier
+month: 2 février
+month: 3 mars
+month: 4 avril
+month: 5 mai
+month: 6 juin
+month: 7 juillet
+month: 8 août
+month: 9 septembre
+month: 10 octobre
+month: 11 novembre
+month: 12 décembre
+date-words: {d} {m} {y}
+clock-at: à {t}
+when-part: {t} {p}
+when-day: {d} {t}
+
+name-particle: de du des la le les en of the and on upon

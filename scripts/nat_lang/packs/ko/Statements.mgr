@@ -1,0 +1,217 @@
+; Statements.mgr - Korean-pack clause templates. A clause of the speaker is said by its ?_I twin,
+; written first, which names him "저는" as his subject pronoun does, so a run of his own beats can drop
+; it; a clause of anyone else takes its particle after the word ("한 남자가", "그는").
+
+:ST
+
+"$pname(PNAME)"
+{$sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)}
+:: intro realize-only
+.
+"모르겠어요"
+@unknown
+.
+"잘 모르겠어요"
+@unknown%
+.
+"네"
+@true
+.
+"아니요"
+@false
+.
+"$form(FORM)"
+$form(FORM)
+.
+"$act(ST) ++, $first(SCENE)"
+(formulaic with-scene $act(ST) $first(SCENE))
+:: realize-only
+.
+"$act(ST) ++, $first(SCENE) ++, $second(SCENE)"
+(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
+:: realize-only
+.
+"그다음에 $next(ST)"
+(formulaic then $next(ST))
+:: realize-only
+.
+"저는 $kind(KIND|/isa|nationality) 사람이에요"
+{?_I /pres nationality $kind(KIND|/isa|nationality)}
+:: realize-only
+.
+"저는 $kind(KIND|/isa|job) ++{이에요|예요}"
+{?_I /pres job $kind(KIND|/isa|job)}
+:: realize-only
+.
+"저는 $value(NP) ++{을|를} $verb(VERB|사랑하다)"
+{?_I /riders $verb(VERB|사랑하다) love $value(NP)}
+:: realize-only
+.
+"저는 $where(AT_PLACE) ++서 $obj(NP) ++{을|를} $verb(VERB|발견하다)"
+{?_I /riders $verb(VERB|발견하다) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+:: realize-only
+.
+"저는 $obj(NP) ++{을|를} $verb(VERB|발견하다)"
+{?_I /riders $verb(VERB|발견하다) DISCOVER $obj(NP)}
+:: realize-only
+.
+"저는 $where(AT_PLACE) ++서 $obj(NP) ++{과|와} $verb(VERB|마주치다)"
+{?_I /riders $verb(VERB|마주치다) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+:: realize-only elaborated
+.
+"저는 $obj(NP) ++{과|와} $verb(VERB|마주치다)"
+{?_I /riders $verb(VERB|마주치다) DISCOVER $obj(NP)}
+:: realize-only elaborated
+.
+"저는 $where(AT_PLACE) ++서 $obj(NP) ++{을|를} $verb(VERB|켜다)"
+{?_I LIGHT $obj(NP) /at $where(AT_PLACE)}
+:: realize-only
+.
+"저는 $obj(NP) ++{을|를} $verb(VERB|켜다)"
+{?_I LIGHT $obj(NP)}
+:: realize-only
+.
+"저는 키가 $height(KIND|/isa|height) $verb(VERB|편이다)"
+{?_I /riders $verb(VERB|편이다) height $height(KIND|/isa|height)}
+:: realize-only
+.
+"저는 $gait(KIND|/isa|gait) $verb(VERB|걷다)"
+{?_I /riders $verb(VERB|걷다) gait $gait(KIND|/isa|gait)}
+:: realize-only
+.
+"저는 $dest(NP) ++{으로|로|로} 가려고 $route(ROUTE) ++{을|를} 따라 올라가고 있었어요"
+{?_I /past go-to $dest(NP) /at $route(ROUTE)}
+:: realize-only progressive
+.
+"저는 $purpose(PURPOSE) $route(ROUTE) ++{을|를} 따라 올라가고 있었어요"
+(formulaic in-order-to {?_I /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+:: realize-only progressive
+.
+"저는 $purpose(PURPOSE) $dest(NP) ++에 $verb(VERB|가다)"
+(formulaic in-order-to {?_I /past go-to $dest(NP)} $purpose(PURPOSE))
+:: realize-only
+.
+"저는 $purpose(PURPOSE) 이리로 $verb(VERB|오다)"
+(formulaic in-order-to {?_I /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+:: realize-only
+.
+"저는 $fluid(KIND) 웅덩이 속에 쓰러져 있는 $obj(NP) ++{을|를} $verb(VERB|발견하다) ++. $part(KIND) ++에 $weapon(KIND) ++{이|가} 꽂혀 있었어요"
+(formulaic with-scene {?_I /riders $verb(VERB|발견하다) DISCOVER $obj(NP)} {$obj(NP) /past lie-in $fluid(KIND)} {(o $weapon(KIND)) /past stuck-in $obj(NP) $part(KIND)})
+:: realize-only
+.
+"저는 $from(OUT_OF) ++에서 나와 $dest(ROUTE) ++{으로|로|로} $verb(VERB|나서다)"
+{?_I /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+:: realize-only
+.
+"저는 $dest(ON_WAY) 쪽으로 $verb(VERB|접어들다)"
+{?_I /past WALK $dest(ON_WAY) /at $from(ROUTE)}
+:: realize-only
+.
+"저는 $dest(OUT_OF) ++{으로|로|로} $verb(VERB|들어가다)"
+{?_I /past WALK $dest(OUT_OF) /at $from(ROUTE)}
+:: realize-only
+.
+"저는 $from(OUT_OF) ++에서 $verb(VERB|나오다)"
+{?_I /past go-to @nothing /at $from(OUT_OF)}
+:: realize-only
+.
+"저는 집에 $verb(VERB|가다)"
+{?_I /past go-to (o {?_I /pres home @o})}
+:: realize-only
+.
+"저는 $dest(NP) ++에 $verb(VERB|가다)"
+{?_I /past go-to $dest(NP)}
+:: realize-only
+.
+"저는 $where(AT_PLACE) ++서 $act(DONE_TASK)"
+{?_I /past $act(DONE_TASK) /at $where(AT_PLACE)}
+:: realize-only
+.
+"저는 $act(DONE_TASK)"
+{?_I /past $act(DONE_TASK)}
+:: realize-only
+.
+"$sub_np(NP) ++{은|는} $kind(KIND|/isa|nationality) 사람이에요"
+{$sub_np(NP) /pres nationality $kind(KIND|/isa|nationality)}
+:: realize-only
+.
+"$sub_np(NP) ++{은|는} $kind(KIND|/isa|job) ++{이에요|예요}"
+{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+:: realize-only
+.
+"$sub_np(NP) ++{은|는} $kind(KIND|/isa|class-situation) 사람이에요"
+{$sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation)}
+:: realize-only
+.
+"$sub_np(NP) ++{은|는} $value(NP) ++{을|를} $verb(VERB|사랑하다)"
+{$sub_np(NP) /riders $verb(VERB|사랑하다) love $value(NP)}
+:: realize-only
+.
+"$sub_np(NP) ++{이|가} $where(AT_PLACE) ++서 $obj(NP) ++{을|를} $verb(VERB|발견하다)"
+{$sub_np(NP) /riders $verb(VERB|발견하다) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+:: realize-only
+.
+"$sub_np(NP) ++{이|가} $obj(NP) ++{을|를} $verb(VERB|발견하다)"
+{$sub_np(NP) /riders $verb(VERB|발견하다) DISCOVER $obj(NP)}
+:: realize-only
+.
+"$where(AT_PLACE) $obj(NP) ++{이|가} $verb(VERB|있다)"
+{$sub_np(NP) /riders $verb(VERB|있다) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+:: realize-only colloquial
+.
+"$obj(NP) ++{이|가} 쓰러져 $verb(VERB|있다)"
+{$sub_np(NP) /riders $verb(VERB|있다) DISCOVER $obj(NP)}
+:: realize-only colloquial
+.
+"$sub_np(NP) ++{이|가} $obj(NP) ++{을|를} $verb(VERB|켜다)"
+{$sub_np(NP) LIGHT $obj(NP)}
+:: realize-only
+.
+"$sub_np(NP) ++{은|는} 키가 $height(KIND|/isa|height) $verb(VERB|편이다)"
+{$sub_np(NP) /riders $verb(VERB|편이다) height $height(KIND|/isa|height)}
+:: realize-only
+.
+"$sub_np(NP) ++{은|는} $gait(KIND|/isa|gait) $verb(VERB|걷다)"
+{$sub_np(NP) /riders $verb(VERB|걷다) gait $gait(KIND|/isa|gait)}
+:: realize-only
+.
+"$sub_np(NP) ++{은|는} $purpose(PURPOSE) $route(ROUTE) ++{을|를} 따라 올라가고 있었어요"
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+:: realize-only progressive
+.
+"$obj(NP) ++{이|가} $fluid(KIND) 웅덩이 속에 쓰러져 $verb(VERB|있다) ++. $part(KIND) ++에 $weapon(KIND) ++{이|가} 꽂혀 있었어요"
+(formulaic with-scene {$sub_np(NP) /riders $verb(VERB|있다) DISCOVER $obj(NP)} {$obj(NP) /past lie-in $fluid(KIND)} {(o $weapon(KIND)) /past stuck-in $obj(NP) $part(KIND)})
+:: realize-only colloquial
+.
+"$sub_np(NP) ++{이|가} $from(OUT_OF) ++에서 나와 $dest(ROUTE) ++{으로|로|로} $verb(VERB|나서다)"
+{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+:: realize-only
+.
+"$sub_np(NP) ++{이|가} $dest(ON_WAY) 쪽으로 $verb(VERB|접어들다)"
+{$sub_np(NP) /past WALK $dest(ON_WAY) /at $from(ROUTE)}
+:: realize-only
+.
+"$sub_np(NP) ++{이|가} $dest(OUT_OF) ++{으로|로|로} $verb(VERB|들어가다)"
+{$sub_np(NP) /past WALK $dest(OUT_OF) /at $from(ROUTE)}
+:: realize-only
+.
+"$sub_np(NP) ++{이|가} $from(OUT_OF) ++에서 $verb(VERB|나오다)"
+{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+:: realize-only
+.
+"$sub_np(NP) ++{이|가} $dest(ROUTE) 쪽으로 $verb(VERB|접어들다)"
+{$sub_np(NP) /past go-to $dest(ROUTE)}
+:: realize-only
+.
+"$sub_np(NP) ++{이|가} $dest(NP) ++에 $verb(VERB|가다)"
+{$sub_np(NP) /past go-to $dest(NP)}
+:: realize-only
+.
+"$sub_np(NP) ++{이|가} $where(AT_PLACE) ++서 $act(DONE_TASK)"
+{$sub_np(NP) /past $act(DONE_TASK) /at $where(AT_PLACE)}
+:: realize-only
+.
+"$sub_np(NP) ++{이|가} $act(DONE_TASK)"
+{$sub_np(NP) /past $act(DONE_TASK)}
+:: realize-only
+.

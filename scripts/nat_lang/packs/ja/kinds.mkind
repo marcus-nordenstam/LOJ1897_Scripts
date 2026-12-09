@@ -1,11 +1,9 @@
-; -----------------------------------------------------------------------------
 ; kinds.mkind - Japanese-pack kind-atom localization (Phase 8).
 ;
 ; Canonical ontology hstrs (English convention) -> Japanese surface forms.
 ; Used by realize when emitting [k <kind>] atoms inside Japanese templates,
-; e.g. "$sub_np は $kind(KIND|/isa|nationality) ++人です" renders the
+; e.g. "$sub_np は $kind(KIND|/isa|nationality) 人 です" renders the
 ; nationality kind as アイルランド rather than the canonical "irish".
-; -----------------------------------------------------------------------------
 
 ; Nationality
 irish           アイルランド
@@ -80,3 +78,74 @@ female          女
 ; Gambling / substances
 gambling        賭博
 alcohol         酒
+
+constable       巡査
+detective       刑事
+inspector       警部
+police          警察
+lamplighter     点灯夫
+labourer        労働者
+
+mister-honorific              さん
+missus-honorific              夫人
+miss-honorific                嬢
+doctor-honorific              先生
+reverend-honorific            牧師
+constable-honorific           巡査
+inspector-honorific           警部
+professor-honorific           教授
+sir-honorific                 卿
+lady-honorific                夫人
+lord-honorific                卿
+duke-honorific                公爵
+duchess-honorific             公爵夫人
+captain-honorific             大尉
+major-honorific               少佐
+colonel-honorific             大佐
+sir-vocative                  旦那
+madam-vocative                奥さん
+miss-vocative                 お嬢さん
+lord-vocative                 閣下
+lady-vocative                 奥様
+grace-vocative                閣下
+doctor-vocative               先生
+reverend-vocative             牧師様
+
+road                          通り
+road.def                      通り
+street                        通り
+street.def                    通り
+row-road                      通り
+row-road.def                  通り
+lane                          小道
+lane.def                      小道
+alley                         路地
+alley.def                     路地
+passage-road                  路地
+passage-road.def              路地
+path                          小道
+path.def                      小道
+trail                         小道
+trail.def                     小道
+street-light                  街灯
+street-light.def              街灯
+
+human                         人
+blood                         血
+pickaxe                       つるはし
+back                          背中
+town-org                      町
+
+dim                           薄暗い
+dim.past                      薄暗かった
+dark                          暗い
+dark.past                     暗かった
+bright                        明るい
+bright.past                   明るかった
+tall                          長身
+short                         小柄
+medium-height                 中背
+steady                        しっかりした足取りで歩いて
+limping                       足を引きずって
+shuffling                     足を引きずるように歩いて
+drunken-stagger               千鳥足で歩いて

@@ -44,3 +44,53 @@ number 60 = sextio
 number 70 = sjuttio
 number 80 = åttio
 number 90 = nittio
+
+possessive: s
+clock-say: 0 {h}
+clock-say: 1 en minut över {h}
+clock-say: 15 kvart över {h}
+clock-say: 30 halv {n}
+clock-say: 45 kvart i {n}
+clock-say: 59 en minut i {n}
+clock-say: past {m} minuter över {h}
+clock-say: to {m} minuter i {n}
+clock-part: 0 på natten
+clock-part: 5 på morgonen
+clock-part: 12 på eftermiddagen
+clock-part: 17 på kvällen
+clock-part: 21 på natten
+clock-name: 0 midnatt
+clock-name: 12 mitt på dagen
+clock-about: omkring {t}
+clock-forgotten: någon gång den dagen
+day-word: -1 igår
+day-word: 0 idag
+day-word: 1 imorgon
+day-part: -1 5 igår morse
+day-part: -1 12 igår eftermiddag
+day-part: -1 17 igår kväll
+day-part: -1 21 igår natt
+day-part: 0 0 i natt
+day-part: 0 5 i morse
+day-part: 0 12 i eftermiddag
+day-part: 0 17 i kväll
+day-part: 0 21 i natt
+day-part: 1 5 imorgon bitti
+day-part: 1 12 imorgon eftermiddag
+day-part: 1 17 imorgon kväll
+day-part: 1 21 imorgon natt
+weekday: 1 söndag
+weekday: 2 måndag
+weekday: 3 tisdag
+weekday: 4 onsdag
+weekday: 5 torsdag
+weekday: 6 fredag
+weekday: 7 lördag
+weekday-say: past i {w}s
+weekday-say: future på {w}
+weekday-say: before-last {w}en veckan innan
+date-say: den {d}
+clock-at: klockan {t}
+when-part: {t} {p}
+when-day: {d} {t}
+name-particle: de du des la le les en of the and on upon

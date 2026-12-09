@@ -1,0 +1,121 @@
+; Tasks
+
+:DONE_TASK
+"家 を 貸しました"                 LET .
+"仕事 を 引き受けました"           accept-job-offer .
+"物 を 手 に 入れました"           acquire .
+"仕事 に 応募しました"             apply-for .
+"縁談 を まとめました"             arrange-match .
+"集まり に 出ました"               attend .
+"教会 の 礼拝 に 行きました"       attend-church-service .
+"賭け を しました"                 back .
+"個人的 な 用事 を 片付けました"   break-off .
+"ある 取引 を しました"            bribe .
+"死者 を 埋葬しました"             bury .
+"買い物 を しました"               buy .
+"荷物 を 家 に 運びました"         carry-home .
+"人 に 会いました"                 catch-up .
+"ある 取引 を しました"            coerce .
+"応募書類 を 集めました"           collect-applications .
+"手紙 を 書きました"               confess-letter .
+"調べ物 を しました"               find-out .
+"個人的 な 用事 を 片付けました"   flirt .
+"人 と 知り合いました"             get-acquainted .
+"仕事 を 探しました"               get-job .
+"子供 を 産みました"               give-birth .
+"問い合わせ を しました"           inquire .
+"人 を 紹介しました"               introduce .
+"ある 取引 を しました"            kill .
+"誰 か と 話しました"              attend-talk .
+"遺体 の 世話 を しました"         convey-corpse .
+"先 へ 進みました"                 cross .
+"ある 取引 を しました"            denounce .
+"身辺 の 整理 を しました"         disinherit .
+"人 を 解雇しました"               dismiss .
+"個人的 な 用事 を 片付けました"   divorce .
+"判決文 を 書きました"             draft-verdict .
+"食事 を しました"                 eat .
+"国 を 出ました"                   emigrate .
+"建物 に 入りました"               enter-building .
+"中 に 入りました"                 enter-room .
+"中 に 入りました"                 enter-room-kind .
+"ある 取引 を しました"            expose .
+"喧嘩 に なりました"               fight .
+"場所 を 探しました"               find-building .
+"人 を 探しました"                 find-person .
+"部屋 を 探しました"               find-room .
+"物 を 探しました"                 find-thing .
+"賭け事 を しました"               gamble .
+"物 を 取って きました"            get .
+"物 を 渡しました"                 give .
+"教会 に 施し を 届けました"       give-charity .
+"一杯 やり に 行きました"          go-drink .
+"出かけました"                     go-to .
+"寝ました"                         go-to-bed .
+"人 に 声 を かけました"           hail .
+"人 を 雇いました"                 hire-applicant .
+"ある 取引 を しました"            hire-assassin .
+"ある 取引 を しました"            hire-procure .
+"ある 取引 を しました"            humiliate .
+"ある 取引 を しました"            hurt .
+"客 を 招きました"                 invite-guest .
+"学校 に 入学しました"             matriculate .
+"店 を 開けました"                 open-till .
+"借り を 返しました"               pay .
+"集まり を 計画しました"           plan-occasion .
+"金 を しまいました"               pocket-coins .
+"広告 を 出しました"               post-ad .
+"応募書類 を 書きました"           prepare-application .
+"使用人 の 面倒 を 見ました"       promote-staff .
+"個人的 な 用事 を 片付けました"   propose-marriage .
+"店 に 品物 を 仕入れました"       provision .
+"物 を 片付けました"               put .
+"家 の 用事 を しました"           putter .
+"読書 を しました"                 read-at .
+"書類 を 読みました"               read-doc .
+"求人 の 掲示板 を 読みました"     read-job-board .
+"郵便 を 読みました"               read-mail .
+"人 を 迎えました"                 receive .
+"人 を 雇い入れました"             recruit-staff .
+"広告 を 外しました"               remove-ad .
+"警察 に 行きました"               report-crime .
+"人 に 返事 を しました"           respond .
+"休みました"                       rest .
+"引き上げました"                   retire .
+"帰りました"                       say-goodbye .
+"個人的 な 用事 を 片付けました"   seduce .
+"借金 の 相談 を しました"         seek-loan .
+"手紙 を 出しました"               send-mail .
+"家事 を しました"                 set-mealtimes .
+"ある 取引 を しました"            shoot .
+"少し 言葉 を 交わしました"        smalltalk .
+"人 の 世話 を しました"           sponsor .
+"書類 に 目 を 通しました"         stack-browse .
+"書類 を 何枚 か 取りました"       stack-take .
+"ある 取引 を しました"            steal .
+"食料 を 買い込みました"           stock-larder .
+"ある 取引 を しました"            strangle .
+"物 を 取りました"                 take .
+"応募書類 を 受け取りました"       take-applications .
+"個人的 な 用事 を 片付けました"   take-lover .
+"手紙 を 受け取りました"           take-my-letters .
+"在庫 を 調べました"               take-stock .
+"誰 か と 話しました"              take-up .
+"噂話 を 伝えました"               tell-gossip .
+"人 と 話しました"                 turn-down .
+"金 を 出しました"                 unpocket-coins .
+"散歩 を しました"                 wander .
+
+:PURPOSE
+"事件 を 届け出 に"
+{$who(NP) report-crime $focus(NP)}
+:: realize-only
+.
+"$where(OUT_OF) の $lamp(NP) を つけ に"
+{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+:: realize-only
+.
+"$lamp(NP) を つけ に"
+{$who(NP) /past LIGHT $lamp(NP)}
+:: realize-only
+.

@@ -1,75 +1,77 @@
-
-; -----------------------------------------------------------------------------
-; NounPhrases.mgr - Japanese-pack noun phrases (Phase 8).
-;
-; Mirrors packs/en/NounPhrases.mgr structurally - same phrase-class hierarchy
-; (NP = VARIABLE | PRONOUN | REG_NP | PNAME | KIND). Re-declaring the classes
-; here is idempotent (_phrase_classes.add no-ops on duplicates) so the
-; Japanese pack reuses the global class graph.
-;
-; Japanese has no articles (no "the" / "a"), so REG_NP forms for un-named
-; objects are bare-kind. Possessive is compositional - pronoun + の + REL.
-; -----------------------------------------------------------------------------
+; NounPhrases.mgr - Japanese-pack noun phrases. Japanese has no articles, so a
+; thing known only by its kind is the bare kind word; the particle that marks a
+; noun phrase's role is written by the phrase that holds it.
 
 :REG_NP
 
-; Sentinel atoms
 "不明"                   @unknown                .
 "わからない"              @unknown%               .
-"何も"                   _                       .
+"何 も"                  _                       .
 
-; A named object such as "Anna Andersson". v1 expects names in their
-; ontology-registered form (typically Latin script for LOJ1897), so a
-; romaji name segment is the v1 path. Authoring katakana name aliases is
-; a follow-up that needs ontology-side name registration in katakana.
 "$pname(PNAME)"
 (o $pname(PNAME))
 .
 
-; "the late Anna Andersson" - the deceased-name form. 故 (ko) is the formal
-; Japanese prefix for the late / deceased.
 "故 $pname(PNAME)"
 (o {@o /past name $pname(PNAME)})
 .
 
-; An un-named object known only by its kind - Japanese omits articles
-; entirely, so the bare kind suffices.
 "$kind(KIND)"
 (o $kind(KIND))
 .
 
-; "私 の 母" / "私 の 父" - first-person possessive. の is the possessive
-; particle that links possessor to possessee.
 "私 の $rel(REL)"
 (o {?_I /pres $rel(REL) @o})
 .
 
-; "あなた の 母" / "あなた の 父" - second-person possessive.
 "あなた の $rel(REL)"
 (o {?_you /pres $rel(REL) @o})
 .
 
-; "アンナ の 母" - genitive name + relation. Same の particle.
 "$pname(PNAME) の $rel(REL)"
 (o {$pname(PNAME) /pres $rel(REL) @o})
 .
 
+"女"
+(o [k human] {@o /pres gender [k female]})
+.
+"男"
+(o [k human] {@o /pres gender [k male]})
+.
+"その 女"
+(o /known [k human] {@o /pres gender [k female]})
+.
+"その 男"
+(o /known [k human] {@o /pres gender [k male]})
+.
+"[その|] 女 の 方"
+(o /known [k human] {@o /pres gender [k female]})
+:: parse-only
+.
+"[その|] 男 の 方"
+(o /known [k human] {@o /pres gender [k male]})
+:: parse-only
+.
+"死体"
+(o [k human] {@o /pres condition [k dead]})
+:: realize-only
+.
+"$pname(PNAME)"
+(o $pname(PNAME) $kind(KIND))
+:: realize-only
+.
+"$kind(KIND|/form|def)"
+$kind(KIND)
+:: realize-only at-hand
+.
 
-; v1 NP composition: same subclass order as English / Swedish.
-:NP = VARIABLE|PRONOUN|REG_NP|PNAME|KIND
+:NP = VARIABLE|PRONOUN|REG_NP|PLACE_OF|PNAME|KIND
 
-
-; Plural NP-list. Japanese uses と (and) between items. No Oxford comma;
-; Japanese lists typically don't use one. v1 ships the と-joined and the
-; bare single-item form; longer comma-separated lists are a follow-up.
 :NP_PLUR
 "$np(NP)"                          $np(NP)                          .
 "$np(NP) と $np(NP)"               $np(NP) and $np(NP)              .
-"$np(NP) と $np_plur(NP_PLUR)"     $np(NP) , $np_plur(NP_PLUR)      .
+"$np(NP) ++、 $np_plur(NP_PLUR)"   $np(NP) , $np_plur(NP_PLUR)      .
 
-
-; Question-context NPs - identical shape to REG_NP but the (o ...) carries
-; /known so the matcher knows the asker is referring to an existing entity.
 :Q_REG_NP
 
 "$pname(PNAME)"
@@ -92,4 +94,183 @@
 (o /known {$pname(PNAME) /ever $rel(REL) @o})
 .
 
+"その 男"
+(o /known [k human] {@o /pres gender [k male]})
+.
+"その 女"
+(o /known [k human] {@o /pres gender [k female]})
+.
+
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+
+:PLACE_OF
+
+"私 の 家"
+(o {?_I /pres home @o})
+.
+"あなた の 家"
+(o {?_you /pres home @o})
+.
+
+:ADDRESS
+
+"$town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+"$street(PNAME)"
+[address street $street(PNAME) number _ place-name _ room _]
+:: realize-only
+.
+"$name(PNAME)"
+[address place-name $name(PNAME) room _]
+.
+
+:ROUTE
+
+"$kind(KIND|/isa|road|/form|def)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street|/form|def)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road|/form|def)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane|/form|def)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley|/form|def)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|passage-road|/form|def)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|trail|/form|def)"
+[address place $kind(KIND|/isa|trail) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
+:: realize-only
+.
+
+:ON_WAY
+
+"$kind(KIND|/isa|road|/form|def)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street|/form|def)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road|/form|def)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+
+:OUT_OF
+
+"$kind(KIND|/isa|passage-road|/form|def)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane|/form|def)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley|/form|def)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+
+:AT_PLACE
+
+"家"
+(o {?_I /pres home @o})
+.
+"職場"
+(o {?_I /pres workplace @o})
+.
+"$where(ADDRESS) の $room(KIND)"
+[address $where(ADDRESS) room $room(KIND)]
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) room _]
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place trail room _]
+:: realize-only
+.
+"$street(PNAME)"
+[address street $street(PNAME) number _ place _ place-name _ room _]
+:: realize-only
+.
+"$town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+
+:SCENE
+
+"$fluid(KIND) だまり の 中 に 倒れて"
+{$who(NP) /past lie-in $fluid(KIND)}
+:: realize-only
+.
+"$part(KIND) に $weapon(KIND) が 刺さって"
+{(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
+:: realize-only
+.

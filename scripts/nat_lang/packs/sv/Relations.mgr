@@ -45,6 +45,7 @@
 "son"                   child                   .
 "dotter"                child                   .
 "vän"                   friend                  .
+"bekant"                acquaintance            .
 "hemort"                home                    .
 "kön"                   gender                  .
 "klass"                 class-situation         .

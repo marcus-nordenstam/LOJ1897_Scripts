@@ -22,7 +22,7 @@ attitudes: neutral warm curt blunt deferential scornful respectful tender spitef
 styles: terse elaborated flowery metaphorical anecdotal colloquial irish wondering courteous familiar
 positions: intro
 unfused: curt
-voice: schooling class nationality cog role job intoxication politeness openness volatility assertiveness address
+voice: schooling sex class nationality cog role job intoxication politeness openness volatility assertiveness address
 
 ; --- Discourse schema for a tell_about person description ---------------------
 ; Slots mirror the proven body-fact order of the legacy descriptions engine,

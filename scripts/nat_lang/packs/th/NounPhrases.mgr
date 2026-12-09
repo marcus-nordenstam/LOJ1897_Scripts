@@ -1,78 +1,70 @@
-
-; -----------------------------------------------------------------------------
-; NounPhrases.mgr - Thai-pack noun phrases (Phase 8).
+; NounPhrases.mgr - Thai-pack noun phrases.
 ;
-; Thai has no articles, no plural marking on nouns, no grammatical gender.
-; Possessive is purely compositional - "X ของ Y" (X of Y).
-;
-; Mirrors packs/en/NounPhrases.mgr structurally - same phrase-class hierarchy.
-; -----------------------------------------------------------------------------
+; Thai has no articles, no plural marking and no grammatical gender. A man is counted
+; by his classifier (ผู้ชาย คน หนึ่ง "a man", ผู้ชาย คน นั้น "the man"); a possessor
+; follows ของ (บ้าน ของ ผม "my house").
 
 :REG_NP
 
-; Sentinel atoms
-"ไม่ทราบ"             @unknown                .
-"ไม่แน่ใจ"             @unknown%               .
-"ไม่มี"                _                       .
+"ไม่ ทราบ"            @unknown                .
+"ไม่ แน่ ใจ"           @unknown%               .
+"ไม่ มี"               _                       .
 
-; A named object. Thai names typically use the same script forms as English
-; in transliteration; ontology PNAME registration determines what parses.
 "$pname(PNAME)"
 (o $pname(PNAME))
 .
 
-; "ผู้ล่วงลับ $pname" - the deceased-name form. ผู้ล่วงลับ = "the late".
-"ผู้ล่วงลับ $pname(PNAME)"
+"$pname(PNAME) ผู้ ล่วงลับ"
 (o {@o /past name $pname(PNAME)})
 .
 
-; An un-named object known only by its kind - Thai has no articles, so the
-; bare kind suffices.
 "$kind(KIND)"
 (o $kind(KIND))
 .
 
-; "แม่ของฉัน" - first-person possessive. ของ = "of" links the noun to the
-; possessor.
-"$rel(REL) ของ ฉัน"
+"$rel(REL) ของ ผม"
 (o {?_I /pres $rel(REL) @o})
 .
+"$rel(REL) ของ ฉัน"
+(o {?_I /pres $rel(REL) @o})
+:: parse-only
+.
 
-; "แม่ของคุณ" - second-person possessive.
 "$rel(REL) ของ คุณ"
 (o {?_you /pres $rel(REL) @o})
 .
 
-; "แม่ของอันนา" - third-person possessive name.
 "$rel(REL) ของ $pname(PNAME)"
 (o {$pname(PNAME) /pres $rel(REL) @o})
 .
 
 
-; v1 NP composition: same subclass order as English / Swedish / Japanese.
 :NP = VARIABLE|PRONOUN|REG_NP|PNAME|KIND
 
 
-; Plural NP-list. Thai uses และ (and). No Oxford comma in Thai.
 :NP_PLUR
 "$np(NP)"                         $np(NP)                         .
-"$np(NP) และ $np(NP)"             $np(NP) and $np(NP)             .
-"$np(NP) และ $np_plur(NP_PLUR)"   $np(NP) , $np_plur(NP_PLUR)     .
+"$np(NP) กับ $np(NP)"             $np(NP) and $np(NP)             .
+"$np(NP) และ $np(NP)"             $np(NP) and $np(NP)             :: parse-only .
+"$np(NP) $np_plur(NP_PLUR)"       $np(NP) , $np_plur(NP_PLUR)     .
 
 
-; Question-context NPs.
 :Q_REG_NP
 
 "$pname(PNAME)"
 (o /known $pname(PNAME))
 .
 
-"ผู้ล่วงลับ $pname(PNAME)"
+"$pname(PNAME) ผู้ ล่วงลับ"
 (o /known {@o /past name $pname(PNAME)})
 .
 
+"$rel(REL) ของ ผม"
+(o /known {?_I /ever $rel(REL) @o})
+.
 "$rel(REL) ของ ฉัน"
 (o /known {?_I /ever $rel(REL) @o})
+:: parse-only
 .
 
 "$rel(REL) ของ คุณ"
@@ -83,4 +75,205 @@
 (o /known {$pname(PNAME) /ever $rel(REL) @o})
 .
 
+"ผู้ชาย คน นั้น"
+(o /known [k human] {@o /pres gender [k male]})
+.
+"ผู้หญิง คน นั้น"
+(o /known [k human] {@o /pres gender [k female]})
+.
+
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+
+:REG_NP
+
+"ผู้หญิง คน หนึ่ง"
+(o [k human] {@o /pres gender [k female]})
+.
+"ผู้ชาย คน หนึ่ง"
+(o [k human] {@o /pres gender [k male]})
+.
+"ผู้หญิง คน นั้น"
+(o /known [k human] {@o /pres gender [k female]})
+.
+"ผู้ชาย คน นั้น"
+(o /known [k human] {@o /pres gender [k male]})
+.
+"ศพ"
+(o [k human] {@o /pres condition [k dead]})
+:: realize-only
+.
+"$pname(PNAME)"
+(o $pname(PNAME) $kind(KIND))
+:: realize-only
+.
+"$kind(KIND)"
+$kind(KIND)
+:: realize-only at-hand
+.
+:PLACE_OF
+
+"บ้าน ของ ผม"
+(o {?_I /pres home @o})
+.
+"บ้าน ของ คุณ"
+(o {?_you /pres home @o})
+.
+
+:ADDRESS
+
+"$town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+"$street(PNAME)"
+[address street $street(PNAME) number _ place-name _ room _]
+:: realize-only
+.
+"$name(PNAME)"
+[address place-name $name(PNAME) room _]
+.
+
+:ROUTE
+
+"$kind(KIND|/isa|road)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|passage-road)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
+:: realize-only
+.
+
+:ON_WAY
+
+"$kind(KIND|/isa|road)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+
+:OUT_OF
+
+"$kind(KIND|/isa|passage-road)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+
+:AT_PLACE
+
+"ที่ บ้าน"
+(o {?_I /pres home @o})
+.
+"ที่ ทำงาน"
+(o {?_I /pres workplace @o})
+.
+"ใน $where(ADDRESS)"
+[address $where(ADDRESS) room $room(KIND)]
+.
+"ที่ $where(ADDRESS)"
+[address $where(ADDRESS) room _]
+.
+"ใน $where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+"ใน $where(ADDRESS)"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"ใน $where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"บน $where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
+:: parse-only
+.
+"บน $where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"บน $where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"บน $where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+"บน $street(PNAME)"
+[address street $street(PNAME) number _ place _ place-name _ room _]
+:: realize-only
+.
+"ใน $town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+
+:SCENE
+
+"นอน จม กอง $fluid(KIND)"
+{$who(NP) /past lie-in $fluid(KIND)}
+:: realize-only
+.
+"มี $weapon(KIND) ปัก อยู่ กลาง $part(KIND)"
+{(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
+:: realize-only
+.

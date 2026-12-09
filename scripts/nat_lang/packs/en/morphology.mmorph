@@ -30,9 +30,11 @@ elide: a an aeiou uni use eu one
 ; remembered only so well is told about its nearest quarter or hour ({t}), by its part of the day
 ; alone, or, known no closer than the day, as forgotten.
 clock-say: 0 {h} o'clock
+clock-say: 1 a minute past {h}
 clock-say: 15 a quarter past {h}
 clock-say: 30 half past {h}
 clock-say: 45 a quarter to {n}
+clock-say: 59 a minute to {n}
 clock-say: past {m} minutes past {h}
 clock-say: to {m} minutes to {n}
 clock-part: 0 at night

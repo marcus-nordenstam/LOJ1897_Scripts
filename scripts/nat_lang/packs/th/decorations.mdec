@@ -1,0 +1,95 @@
+; decorations.mdec - Thai-pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
+; Thai parts sentences and clauses with a blank; a decoration that opens a clause brings its own.
+
+decoration account-opener:
+  position: prefix
+  narrative:yes         -> "คือว่า "
+  narrative:yes         -> "เอ่อ คือว่า " :: colloquial
+  narrative:yes         -> "" :: terse
+  *                     -> ""
+decoration seen-by:
+  position: prefix
+  scope: beat
+  seen:yes              -> "เห็น"
+  seen:yes              -> "เหลือบไปเห็น" :: colloquial
+  seen:yes              -> "สังเกตเห็น" :: elaborated
+  *                     -> ""
+decoration sequel-lead:
+  position: prefix
+  scope: beat
+  sequel:yes            -> "จากนั้น"
+  *                     -> ""
+decoration sequel:
+  position: subject
+  scope: beat
+  sequel:yes            -> "ก็"
+  *                     -> ""
+decoration seen-far:
+  position: suffix
+  scope: beat
+  seen:distant          -> " อยู่ห่างออกไป"
+  seen:distant          -> " ห่างออกไปพอสมควร" :: colloquial
+  seen:far              -> " อยู่ไกลออกไปมาก"
+  seen:near             -> " อยู่ไม่ไกล"
+  *                     -> ""
+decoration again:
+  position: act
+  scope: beat
+  again:yes             -> "อีกครั้ง"
+  *                     -> ""
+decoration times:
+  position: act
+  scope: beat
+  times:2               -> "สองครั้ง"
+  times:3               -> "สามครั้ง"
+  times:4+              -> "หลายครั้ง"
+  *                     -> ""
+decoration habit:
+  position: suffix
+  scope: beat
+  habit:yes             -> " ตามเคย"
+  *                     -> ""
+decoration hedge:
+  position: suffix
+  scope: beat
+  subject:distrust      -> " แต่ก็ไม่รู้ว่าจะเชื่อได้แค่ไหน"
+  subject:rely          -> " เชื่อได้เลย"
+  *                     -> ""
+decoration certainty:
+  position: suffix
+  scope: beat
+  certainty:likely      -> " คิดว่านะ"
+  certainty:maybe       -> " คิดว่านะ แต่ก็สาบานไม่ได้"
+  *                     -> ""
+decoration told:
+  position: suffix
+  scope: beat
+  told:listener         -> ""
+  told:yes              -> " ได้ยินมาอย่างนั้น"
+  *                     -> ""
+decoration told-by-you:
+  position: prefix
+  scope: beat
+  told:listener         -> "คุณบอกว่า"
+  *                     -> ""
+decoration address_form:
+  position: vocative
+  sex:male formality:deferential -> "ครับ$address"
+  sex:male formality:deferential -> "ครับ"
+  sex:female formality:deferential -> "ค่ะ$address"
+  sex:female formality:deferential -> "ค่ะ"
+  sex:male formality:formal -> "ครับ$address"
+  sex:male formality:formal -> "ครับ"
+  sex:female formality:formal -> "ค่ะ$address"
+  sex:female formality:formal -> "ค่ะ"
+  formality:deferential -> " $address"
+  formality:formal      -> " $address"
+  formality:formal      -> ""
+  listener:adore        -> "นะเพื่อน"
+  listener:detest       -> " ไอ้คนชั่ว"
+  *                     -> ""
+decoration softener:
+  position: prefix
+  formality:deferential -> "ขอโทษนะ แต่"
+  listener:wary         -> "ขอโทษนะ แต่"
+  *                     -> ""

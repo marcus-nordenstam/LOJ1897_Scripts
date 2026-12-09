@@ -1,0 +1,83 @@
+; decorations.mdec - Korean-pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
+; The seeing is said before the beat, its distance with it ("좀 떨어진 데서 보니까 ..").
+
+decoration account-opener:
+  position: prefix
+  narrative:yes         -> "그러니까요, "
+  narrative:yes         -> "그게 말이죠, " :: colloquial
+  narrative:yes         -> "" :: terse
+  *                     -> ""
+decoration seen-by:
+  position: prefix
+  scope: beat
+  seen:distant          -> "좀 떨어진 데서 보니까 "
+  seen:distant          -> "저만치서 보니까 " :: colloquial
+  seen:far              -> "멀리서 보니까 "
+  seen:near             -> "바로 가까이서 보니까 "
+  seen:yes              -> "보니까 "
+  seen:yes              -> "그런데 보니까 " :: colloquial
+  seen:yes              -> "지켜보니까 " :: elaborated
+  *                     -> ""
+decoration sequel:
+  position: prefix
+  scope: beat
+  sequel:yes            -> "그러고 나서 "
+  *                     -> ""
+decoration again:
+  position: prefix
+  scope: beat
+  again:yes             -> "또 "
+  *                     -> ""
+decoration times:
+  position: suffix
+  scope: beat
+  times:2               -> ", 두 번이요"
+  times:3               -> ", 세 번이요"
+  times:4+              -> ", 여러 번이요"
+  *                     -> ""
+decoration habit:
+  position: suffix
+  scope: beat
+  habit:yes             -> ", 늘 그렇듯이요"
+  *                     -> ""
+decoration hedge:
+  position: suffix
+  scope: beat
+  subject:distrust      -> ", 믿을 만한지는 모르겠지만요"
+  subject:rely          -> ", 그건 믿으셔도 돼요"
+  *                     -> ""
+decoration certainty:
+  position: suffix
+  scope: beat
+  certainty:likely      -> ", 아마 그럴 거예요"
+  certainty:maybe       -> ", 아마도요. 장담은 못 하지만요"
+  *                     -> ""
+decoration told:
+  position: suffix
+  scope: beat
+  told:listener         -> ""
+  told:yes              -> ", 그렇게 들었어요"
+  *                     -> ""
+decoration told-by-you:
+  position: prefix
+  scope: beat
+  told:listener         -> "말씀하신 대로 "
+  *                     -> ""
+decoration address_form:
+  position: vocative
+  formality:deferential address:lord-vocative -> ", 나리"
+  formality:deferential address:lady-vocative -> ", 마님"
+  formality:deferential -> ", $address"
+  formality:formal address:lord-vocative -> ", 나리"
+  formality:formal address:lady-vocative -> ", 마님"
+  formality:formal address:grace-vocative -> ", 각하"
+  formality:formal      -> ", $address"
+  formality:formal      -> ""
+  listener:adore        -> ", 이 친구야"
+  listener:detest       -> ", 이 몹쓸 인간아"
+  *                     -> ""
+decoration softener:
+  position: prefix
+  formality:deferential -> "죄송하지만, "
+  listener:wary         -> "죄송하지만, "
+  *                     -> ""

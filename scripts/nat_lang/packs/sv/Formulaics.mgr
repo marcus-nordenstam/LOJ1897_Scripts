@@ -1,0 +1,159 @@
+; -----------
+; Formulaics
+; -----------
+
+:FORM
+
+"$title(KIND) ++!"
+(formulaic opening-phrase urgent $title(KIND))
+:: realize-only
+.
+"Ursäkta ++!"
+(formulaic opening-phrase urgent)
+:: realize-only
+.
+"Vad är det?"                       (formulaic response urgent) .
+
+"Ja, $job(KIND) ++?"
+(formulaic response authority $job(KIND))
+:: realize-only
+.
+
+"$title(KIND) ++, $news(ST)"
+(formulaic addressed $title(KIND) (msg $news(ST)))
+:: realize-only
+.
+"$title(KIND) ++, $news(ST) ++. $more(ST)"
+(formulaic addressed $title(KIND) (msg $news(ST) $more(ST)))
+:: realize-only
+.
+
+"Adjö"
+(formulaic response farewell) :: realize-only .
+
+"det är en man som heter $name(PNAME) ++, en $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+:: realize-only
+.
+"det är en karl som heter $name(PNAME) ++, en $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+:: realize-only colloquial
+.
+"det är en man som heter $name(PNAME) ++, en $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+:: realize-only
+.
+"det är en karl som heter $name(PNAME) ++, en $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+:: realize-only colloquial
+.
+"det är en man som heter $name(PNAME) ++, $who(NP)"
+(formulaic identify $name(PNAME) $who(NP))
+:: realize-only
+.
+"det är en karl som heter $name(PNAME) ++, $who(NP)"
+(formulaic identify $name(PNAME) $who(NP))
+:: realize-only colloquial
+.
+"det är en man som heter $name(PNAME)"
+(formulaic identify $name(PNAME))
+:: realize-only
+.
+"det är en karl som heter $name(PNAME)"
+(formulaic identify $name(PNAME))
+:: realize-only colloquial
+.
+
+"$name(FORM) ++. $job(FORM)"
+(formulaic self-introduction $name(FORM) $job(FORM))
+:: realize-only
+.
+"$name(FORM)"
+(formulaic self-introduction $name(FORM))
+:: realize-only
+.
+
+"$name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only
+.
+"jag heter $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only
+.
+"jag heter $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only courteous
+.
+"mitt namn är $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only elaborated
+.
+"jag heter $first(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only familiar
+.
+"$first(PNAME) heter jag ++. $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only colloquial
+.
+"$first(PNAME) ++. $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only colloquial
+.
+
+"jag är $kind(KIND) åt $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only
+.
+"jag är $kind(KIND) åt $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only familiar
+.
+"$kind(KIND) ++, åt $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only colloquial
+.
+"$kind(KIND) ++, åt $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only terse
+.
+"jag arbetar som $kind(KIND) åt $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only elaborated
+.
+"jag är $kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only
+.
+"$kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only terse
+.
+
+"ingen ++. De enda jag såg var $who(NP)"
+(formulaic none-else $who(NP))
+:: realize-only
+.
+"ingen annan ++. Bara $who(NP)"
+(formulaic none-else $who(NP))
+:: realize-only terse
+.
+
+"ljuset var $light(KIND) ++, men jag kunde se att $look(ST) ++. Och det såg ut som om $unsure(ST)"
+(formulaic made-out $light(KIND) $look(ST) $unsure(ST))
+:: realize-only
+.
+"ljuset var $light(KIND) ++, men jag kunde se att $look(ST)"
+(formulaic made-out $light(KIND) $look(ST))
+:: realize-only
+.
+"det såg ut som om $look(ST)"
+(formulaic looked-like $look(ST))
+:: realize-only
+.
+
+"Gud vile $who(NP|/possessive) själ"
+(formulaic god-rest $who(NP))
+:: realize-only
+.

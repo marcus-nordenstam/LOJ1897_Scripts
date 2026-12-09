@@ -1,0 +1,20 @@
+; adjuncts.madj - Korean-pack edge adjuncts (format: as en/adjuncts.madj).
+
+부탁해요            politeness   listener like
+부탁합니다          politeness   listener like
+고마워요            politeness   listener like
+죄송하지만          politeness   formality deferential
+실례지만            politeness   formality deferential
+요                  politeness   formality formal
+경감님              vocative     formality formal
+순경님              vocative     formality formal
+선생님              vocative     formality formal
+친구                vocative     listener adore
+그런데              discourse
+그리고              discourse
+그럼                discourse
+자                  discourse
+저기                discourse
+안                  protected
+못                  protected
+아니                protected

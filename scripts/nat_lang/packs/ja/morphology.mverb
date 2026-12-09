@@ -1,11 +1,35 @@
-; Japanese verb conjugation (Phase 8.2)
-; Format: verb <base> <tense> = <inflected>
-; v1 ships PLAIN forms only; the polite/deferential variants (です / 愛しています /
-; でした) remain hardcoded in their :: deferential-tagged .mgr templates until
-; the .mverb format grows a register dimension.
+; Japanese verbs (Merlin verbs.h): the base is the dictionary form, said polite (です / ます) in each
+; tense; after a seeing the base itself is said ("出てくるのが見えました").
 
-verb da    /pres = だ
-verb da    /past = だった
 
-verb aisuru /pres = 愛している
-verb aisuru /past = 愛していた
+verb だ       /pres = です
+verb だ       /past = でした
+verb いる     /pres = います
+verb いる     /past = いました
+verb ある     /pres = あります
+verb ある     /past = ありました
+
+verb 見つける /pres = 見つけます
+verb 見つける /past = 見つけました
+verb 見つけたんです /pres = 見つけるんです
+verb 見つけたんです /past = 見つけたんです
+verb 発見する /pres = 発見します
+verb 発見する /past = 発見しました
+verb つける   /pres = つけます
+verb つける   /past = つけました
+verb 入る     /pres = 入ります
+verb 入る     /past = 入りました
+verb 出てくる /pres = 出てきます
+verb 出てくる /past = 出てきました
+verb 曲がっていく /pres = 曲がっていきます
+verb 曲がっていく /past = 曲がっていきました
+verb 行く     /pres = 行きます
+verb 行く     /past = 行きました
+verb 帰る     /pres = 帰ります
+verb 帰る     /past = 帰りました
+verb 愛する   /pres = 愛しています
+verb 愛する   /past = 愛していました
+verb 出る     /pres = 出ます
+verb 出る     /past = 出ました
+verb 曲がる   /pres = 曲がります
+verb 曲がる   /past = 曲がりました

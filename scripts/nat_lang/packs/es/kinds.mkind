@@ -1,20 +1,5 @@
-; -----------------------------------------------------------------------------
-; kinds.mkind - Spanish-pack kind-atom localization (Phase 8).
-;
-; Phase 8.1 - per-referent gender agreement on adjectives. Kinds that vary by
-; gender ship `.m` (masculine) and `.f` (feminine) variants; the realize
-; layer requests the right one based on the clause subject's gender belief.
-; Untagged entries are the default fallback when no gender context is
-; available (or when only one form is authored).
-;
-; Syntax: `<canonical>[.<agree>...] <localized>`.
-; Agreement tokens: m / f / cg / nt / pl. Multiple `.<token>` accumulate on
-; different axes; same-axis last-wins.
-; -----------------------------------------------------------------------------
+; kinds.mkind - Spanish-pack kind words, `<kind>[.<agreement or form>..] <word>` (format: as en/kinds.mkind).
 
-; Nationality - adjective agreement: "Maria es irlandesa" / "Marco es irlandés".
-; Untagged entry left as masculine for back-compat against any caller that
-; bypasses the agreement-aware path.
 irish              irlandés
 irish.m            irlandés
 irish.f            irlandesa
@@ -31,16 +16,10 @@ st-revieran        streveriano
 st-revieran.m      streveriano
 st-revieran.f      streveriana
 
-; Class - "es de clase obrera" / "es de clase obrero". v1 description templates
-; wrap class with "de clase X" so the kind word agrees with the class noun
-; (clase is feminine) - all class kinds therefore stay in their feminine form.
-; Kept as untagged so the realize layer's no-agreement-request path still picks
-; the grammatically correct form.
 upper              alta
 middle             media
 lower              obrera
 
-; Interest (noun, not adjective; no gender agreement needed)
 literature         literatura
 music              música
 theatre-art        teatro
@@ -53,15 +32,11 @@ antiques           antigüedades
 sports             deportes
 suffrage-cause     sufragio
 
-; Sport disciplines
 cricket            cricket
 rowing             remo
 rugby              rugby
 horse-racing       carrera de caballos
 
-; Job - gendered occupation nouns. "Maria es sombrerera" / "Marco es sombrerero".
-; Where Spanish has no productive feminine form (-ista, -ente endings invariant
-; or epicene-by-convention nouns), ship a single untagged entry.
 editor             editor
 editor.m           editor
 editor.f           editora
@@ -70,7 +45,7 @@ printer            impresor
 printer.m          impresor
 printer.f          impresora
 
-journalist         periodista       ; invariant -ista ending
+journalist         periodista
 
 banker             banquero
 banker.m           banquero
@@ -80,13 +55,13 @@ landlord           casero
 landlord.m         casero
 landlord.f         casera
 
-industrialist      industrial       ; invariant
+industrialist      industrial
 
 principal          director
 principal.m        director
 principal.f        directora
 
-merchant           comerciante      ; invariant -ante ending
+merchant           comerciante
 
 apothecary-job     boticario
 apothecary-job.m   boticario
@@ -104,7 +79,7 @@ physician          médico
 physician.m        médico
 physician.f        médica
 
-priest             sacerdote        ; -ote endings rarely feminize productively in 1897 era
+priest             sacerdote
 
 clerk              empleado
 clerk.m            empleado
@@ -150,19 +125,19 @@ steward            administrador
 steward.m          administrador
 steward.f          administradora
 
-shop-clerk         dependiente      ; invariant -ente
+shop-clerk         dependiente
 waiter             camarero
 waiter.m           camarero
 waiter.f           camarera
 
-maid               criada           ; feminine-only profession in 1897
+maid               criada
 
-bartender          barman           ; english loan, invariant
+bartender          barman
 factory-worker     obrero
 factory-worker.m   obrero
 factory-worker.f   obrera
 
-house-agent        agente_inmobiliario     ; invariant -ente
+house-agent        agente inmobiliario
 official           funcionario
 official.m         funcionario
 official.f         funcionaria
@@ -171,16 +146,116 @@ hatmaker           sombrerero
 hatmaker.m         sombrerero
 hatmaker.f         sombrerera
 
-tailor             sastre           ; invariant in 1897 usage
+tailor             sastre
 
 baker              panadero
 baker.m            panadero
 baker.f            panadera
 
-; Gender atoms (these ARE the gender labels themselves)
 male               hombre
 female             mujer
 
-; Gambling / substances
 gambling           juego
 alcohol            alcohol
+
+mother             madre
+father             padre
+parent             progenitor
+sibling            hermano
+brother            hermano
+sister             hermana
+child              hijo
+son                hijo
+daughter           hija
+spouse             esposo
+husband            marido
+wife               esposa
+fiancee            prometida
+friend             amigo
+neighbour          vecino
+acquaintance       conocido
+
+mister-honorific              señor
+missus-honorific              señora
+miss-honorific                señorita
+doctor-honorific              doctor
+reverend-honorific            reverendo
+constable-honorific           agente
+inspector-honorific           inspector
+professor-honorific           profesor
+sir-honorific                 sir
+captain-honorific             capitán
+sir-vocative                  señor
+madam-vocative                señora
+miss-vocative                 señorita
+doctor-vocative               doctor
+reverend-vocative             padre
+mister-honorific.call          ¡Señor
+missus-honorific.call          ¡Señora
+miss-honorific.call            ¡Señorita
+doctor-honorific.call          ¡Doctor
+reverend-honorific.call        ¡Reverendo
+constable-honorific.call       ¡Agente
+inspector-honorific.call       ¡Inspector
+professor-honorific.call       ¡Profesor
+sir-honorific.call             ¡Sir
+captain-honorific.call         ¡Capitán
+sir-vocative.call              ¡Señor
+madam-vocative.call            ¡Señora
+miss-vocative.call             ¡Señorita
+doctor-vocative.call           ¡Doctor
+reverend-vocative.call         ¡Padre
+
+road                          calle
+road.def                      la calle
+road.indef                    una calle
+street                        calle
+street.def                    la calle
+street.indef                  una calle
+row-road                      calle
+row-road.def                  la calle
+row-road.indef                una calle
+lane                          callejuela
+lane.def                      la callejuela
+lane.indef                    una callejuela
+alley                         callejón
+alley.def                     el callejón
+alley.indef                   un callejón
+passage-road                  callejón
+passage-road.def              el callejón
+passage-road.indef            un callejón
+path                          sendero
+path.def                      el sendero
+path.indef                    un sendero
+street-light                  farol
+street-light.def              el farol
+street-light.indef            un farol
+
+human                         persona
+blood                         sangre
+pickaxe                       pico
+pickaxe.def                   el pico
+pickaxe.indef                 un pico
+back                          espalda
+back.def                      la espalda
+lamplighter                   farolero
+lamplighter.m                 farolero
+lamplighter.f                 farolera
+detective                     detective
+police                        policía
+police.def                    la policía
+
+dim                           tenue
+dark                          muy mala
+bright                        buena
+tall                          alto
+tall.m                        alto
+tall.f                        alta
+short                         bajo
+short.m                       bajo
+short.f                       baja
+medium-height                 de estatura mediana
+steady                        con paso firme
+limping                       cojeando
+shuffling                     arrastrando los pies
+drunken-stagger               tambaleándose

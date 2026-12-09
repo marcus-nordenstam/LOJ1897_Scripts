@@ -1,0 +1,121 @@
+; Tasks
+
+:DONE_TASK
+"租 出 了 一 处 房产"             LET .
+"接受 了 一 份 工作"              accept-job-offer .
+"买 了 点 东西"                   acquire .
+"申请 了 一 份 工作"              apply-for .
+"说 了 一 门 亲事"                arrange-match .
+"参加 了 一个 聚会"              attend .
+"去 教堂 做 了 礼拜"              attend-church-service .
+"下 了 一 笔 注"                  back .
+"处理 了 一 件 私事"              break-off .
+"办 了 一 件 事"                  bribe .
+"埋葬 了 死者"                    bury .
+"买 了 东西"                      buy .
+"把 东西 搬 回 了 家"             carry-home .
+"跟 人 叙 了 叙 旧"               catch-up .
+"办 了 一 件 事"                  coerce .
+"收 了 申请 书"                   collect-applications .
+"写 了 一 封 信"                  confess-letter .
+"打听 了 一 件 事"                find-out .
+"处理 了 一 件 私事"              flirt .
+"认识 了 一个 人"                 get-acquainted .
+"找 了 份 工作"                   get-job .
+"生 了 孩子"                      give-birth .
+"四处 打听 了 一下"               inquire .
+"给 人 做 了 介绍"                introduce .
+"办 了 一 件 事"                  kill .
+"跟 人 说 了 话"                  attend-talk .
+"料理 了 死者"                    convey-corpse .
+"接着 往 前 走"                   cross .
+"办 了 一 件 事"                  denounce .
+"安排 了 自己 的 事"              disinherit .
+"辞退 了 一个 人"                 dismiss .
+"处理 了 一 件 私事"              divorce .
+"写 了 一 份 判决"                draft-verdict .
+"吃 了 饭"                        eat .
+"出 了 国"                        emigrate .
+"进 了 屋"                        enter-building .
+"进 了 房间"                      enter-room .
+"进 了 房间"                      enter-room-kind .
+"办 了 一 件 事"                  expose .
+"跟 人 打 了 一 架"               fight .
+"找 了 一个 地方"                find-building .
+"找 了 一个 人"                   find-person .
+"找 了 一个 房间"                find-room .
+"找 了 点 东西"                   find-thing .
+"赌 了 钱"                        gamble .
+"拿 了 点 东西"                   get .
+"把 东西 交 给 了 人"             give .
+"给 教堂 送 了 施舍"              give-charity .
+"出去 喝 了 一 杯"                go-drink .
+"出 了 门"                        go-to .
+"上 床 睡觉 了"                   go-to-bed .
+"跟 人 打 了 招呼"                hail .
+"雇 了 一个 人"                   hire-applicant .
+"办 了 一 件 事"                  hire-assassin .
+"办 了 一 件 事"                  hire-procure .
+"办 了 一 件 事"                  humiliate .
+"办 了 一 件 事"                  hurt .
+"请 了 一 位 客人"                invite-guest .
+"去 学校 报 了 名"                matriculate .
+"开 了 店"                        open-till .
+"还 了 一 笔 债"                  pay .
+"筹备 了 一 次 聚会"              plan-occasion .
+"把 钱 收 了 起来"                pocket-coins .
+"贴 了 一 张 告示"                post-ad .
+"写 了 一 份 申请"                prepare-application .
+"安排 了 手下 的 人"              promote-staff .
+"处理 了 一 件 私事"              propose-marriage .
+"给 店 里 进 了 货"               provision .
+"把 东西 放 好 了"                put .
+"在 家 里 忙 了 一阵"             putter .
+"看 了 会儿 书"                   read-at .
+"看 了 一 份 文件"                read-doc .
+"看 了 招工 告示"                 read-job-board .
+"看 了 信"                        read-mail .
+"接待 了 一个 人"                 receive .
+"招 了 人"                        recruit-staff .
+"撤 下 了 一 张 告示"             remove-ad .
+"去 警察局 报 了 案"              report-crime .
+"回答 了 一个 人"                 respond .
+"休息 了 一下"                    rest .
+"回 去 休息 了"                   retire .
+"走 了"                           say-goodbye .
+"处理 了 一 件 私事"              seduce .
+"借 了 一 笔 钱"                  seek-loan .
+"寄 了 一 封 信"                  send-mail .
+"操持 了 家务"                    set-mealtimes .
+"办 了 一 件 事"                  shoot .
+"跟 人 闲聊 了 几 句"             smalltalk .
+"照顾 了 一个 晚辈"               sponsor .
+"翻 了 翻 文件"                   stack-browse .
+"拿 了 几 份 文件"                stack-take .
+"办 了 一 件 事"                  steal .
+"把 食品 柜 装 满 了"             stock-larder .
+"办 了 一 件 事"                  strangle .
+"拿 了 点 东西"                   take .
+"拿 了 申请 书"                   take-applications .
+"处理 了 一 件 私事"              take-lover .
+"取 了 信"                        take-my-letters .
+"盘 了 货"                        take-stock .
+"跟 人 说 了 话"                  take-up .
+"跟 人 说 了 些 消息"             tell-gossip .
+"跟 人 说 了 话"                  turn-down .
+"拿 出 了 钱"                     unpocket-coins .
+"出去 散 了 散 步"                wander .
+
+:PURPOSE
+"报 案"
+{$who(NP) report-crime $focus(NP)}
+:: realize-only
+.
+"点 $where(OUT_OF) 的 灯"
+{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+:: realize-only
+.
+"点 $lamp(NP)"
+{$who(NP) /past LIGHT $lamp(NP)}
+:: realize-only
+.

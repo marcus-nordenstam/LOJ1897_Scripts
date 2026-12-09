@@ -1,0 +1,280 @@
+:REG_NP
+
+"unbekannt"             @unknown                .
+"unsicher"              @unknown%               .
+"nichts"                _                       .
+
+"$pname(PNAME)"
+(o $pname(PNAME))
+.
+
+"der verstorbene $pname(PNAME)"
+(o {@o /past name $pname(PNAME)})
+.
+
+"ein $kind(KIND)"
+(o $kind(KIND))
+.
+"eine $kind(KIND)"
+(o $kind(KIND))
+:: parse-only
+.
+
+"mein $rel(REL)"
+(o {?_I /pres $rel(REL) @o})
+.
+"meine $rel(REL)"
+(o {?_I /pres $rel(REL) @o})
+:: parse-only
+.
+
+"Ihr $rel(REL)"
+(o {?_you /pres $rel(REL) @o})
+.
+"Ihre $rel(REL)"
+(o {?_you /pres $rel(REL) @o})
+:: parse-only
+.
+
+"$pname(PNAME) ++s $rel(REL)"
+(o {$pname(PNAME) /pres $rel(REL) @o})
+.
+
+
+:NP = VARIABLE|PRONOUN|REG_NP|PNAME|KIND
+
+
+:NP_PLUR
+"$np(NP)"                                          $np(NP)                                          .
+"$np(NP) und $np(NP)"                              $np(NP) and $np(NP)                              .
+"$np(NP) ++, und $np(NP)"                          $np(NP) , and $np(NP)                            .
+"$np(NP) ++, $np_plur(NP_PLUR)"                    $np(NP) , $np_plur(NP_PLUR)                      .
+
+
+:Q_REG_NP
+
+"$pname(PNAME)"
+(o /known $pname(PNAME))
+.
+
+"der verstorbene $pname(PNAME)"
+(o /known {@o /past name $pname(PNAME)})
+.
+
+"mein $rel(REL)"
+(o /known {?_I /ever $rel(REL) @o})
+.
+
+"Ihr $rel(REL)"
+(o /known {?_you /ever $rel(REL) @o})
+.
+
+"$pname(PNAME) ++s $rel(REL)"
+(o /known {$pname(PNAME) /ever $rel(REL) @o})
+.
+
+
+:Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+
+:REG_NP
+
+"eine Frau"
+(o [k human] {@o /pres gender [k female]})
+.
+"ein Mann"
+(o [k human] {@o /pres gender [k male]})
+.
+"die Frau"
+(o /known [k human] {@o /pres gender [k female]})
+.
+"der Mann"
+(o /known [k human] {@o /pres gender [k male]})
+.
+"[den|dem] Mann"
+(o /known [k human] {@o /pres gender [k male]})
+:: parse-only
+.
+"[einen|einem] Mann"
+(o [k human] {@o /pres gender [k male]})
+:: parse-only
+.
+"eine Leiche"
+(o [k human] {@o /pres condition [k dead]})
+:: realize-only
+.
+"$pname(PNAME)"
+(o $pname(PNAME) $kind(KIND))
+:: realize-only
+.
+"$kind(KIND|/form|def)"
+$kind(KIND)
+:: realize-only at-hand
+.
+
+:PLACE_OF
+
+"mein Zuhause"
+(o {?_I /pres home @o})
+.
+"Ihr Zuhause"
+(o {?_you /pres home @o})
+.
+
+:ADDRESS
+
+"$town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+"$street(PNAME)"
+[address street $street(PNAME) number _ place-name _ room _]
+:: realize-only
+.
+"$name(PNAME)"
+[address place-name $name(PNAME) room _]
+.
+
+:ROUTE
+
+"$kind(KIND|/isa|road|/form|def)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street|/form|def)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road|/form|def)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane|/form|def)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley|/form|def)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|passage-road|/form|def)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$art(KIND|/isa|path|/form|art) $where(ADDRESS)"
+[address $where(ADDRESS) place $art(KIND|/isa|path) room _]
+:: realize-only
+.
+
+:ON_WAY
+
+"$kind(KIND|/isa|road|/form|def)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street|/form|def)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road|/form|def)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$art(KIND|/isa|road|/form|art) $where(ADDRESS)"
+[address $where(ADDRESS) place $art(KIND|/isa|road) room _]
+:: realize-only
+.
+"$art(KIND|/isa|street|/form|art) $where(ADDRESS)"
+[address $where(ADDRESS) place $art(KIND|/isa|street) room _]
+:: realize-only
+.
+"$art(KIND|/isa|row-road|/form|art) $where(ADDRESS)"
+[address $where(ADDRESS) place $art(KIND|/isa|row-road) room _]
+:: realize-only
+.
+
+:OUT_OF
+
+"$kind(KIND|/isa|passage-road|/form|def)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane|/form|def)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley|/form|def)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$art(KIND|/isa|passage-road|/form|art) $where(ADDRESS)"
+[address $where(ADDRESS) place $art(KIND|/isa|passage-road) room _]
+:: realize-only
+.
+"$art(KIND|/isa|lane|/form|art) $where(ADDRESS)"
+[address $where(ADDRESS) place $art(KIND|/isa|lane) room _]
+:: realize-only
+.
+"$art(KIND|/isa|alley|/form|art) $where(ADDRESS)"
+[address $where(ADDRESS) place $art(KIND|/isa|alley) room _]
+:: realize-only
+.
+
+:AT_PLACE
+
+"zu Hause"
+(o {?_I /pres home @o})
+.
+"bei der Arbeit"
+(o {?_I /pres workplace @o})
+.
+"in $where(ADDRESS)"
+[address $where(ADDRESS) room $room(KIND)]
+.
+"bei $where(ADDRESS)"
+[address $where(ADDRESS) room _]
+.
+"in der $where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+"in der $where(ADDRESS)"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"in der $where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"auf $where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
+:: parse-only
+.
+"in der $where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"in der $where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"in der $where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+"in der $street(PNAME)"
+[address street $street(PNAME) number _ place _ place-name _ room _]
+:: realize-only
+.
+"in $town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+
+:SCENE
+
+"in einer $fluid(KIND) ++lache"
+{$who(NP) /past lie-in $fluid(KIND)}
+:: realize-only
+.
+"mit $weapon(KIND|/form|indef|/form|dat) im $part(KIND)"
+{(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
+:: realize-only
+.

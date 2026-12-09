@@ -1,0 +1,130 @@
+:WEEKDAY
+"Montag"      monday    .
+"Dienstag"    tuesday   .
+"Mittwoch"    wednesday .
+"Donnerstag"  thursday  .
+"Freitag"     friday    .
+"Samstag"     saturday  .
+"Sonnabend"   saturday  .
+"Sonntag"     sunday    .
+
+:BAND
+"Morgen"      [k morning]   .
+"Vormittag"   [k morning]   .
+"Nachmittag"  [k afternoon] .
+"Abend"       [k evening]   .
+"Nacht"       [k night]     .
+
+:PART
+"morgens"            [k morning]   .
+"am Morgen"          [k morning]   .
+"vormittags"         [k morning]   .
+"am Vormittag"       [k morning]   .
+"nachmittags"        [k afternoon] .
+"am Nachmittag"      [k afternoon] .
+"abends"             [k evening]   .
+"am Abend"           [k evening]   .
+"nachts"             [k night]     .
+"in der Nacht"       [k night]     .
+
+:DAY
+"gestern"
+(days-ago 1)
+.
+"heute"
+(days-ago 0)
+.
+"vorgestern"
+(days-ago 2)
+.
+"[am|letzten|] $weekday(WEEKDAY)"
+(last-weekday $weekday(WEEKDAY))
+.
+
+:DIAL
+"$hour(NUM) [Uhr|]"
+(clock $hour(NUM) 0)
+.
+"halb $hour(NUM)"
+(clock (- $hour(NUM) 1) 30)
+.
+"Viertel nach $hour(NUM)"
+(clock $hour(NUM) 15)
+.
+"Viertel vor $hour(NUM)"
+(clock (- $hour(NUM) 1) 45)
+.
+"$minutes(NUM) [Minuten|] nach $hour(NUM)"
+(clock $hour(NUM) $minutes(NUM))
+.
+"$minutes(NUM) [Minuten|] vor $hour(NUM)"
+(clock (- $hour(NUM) 1) (- 60 $minutes(NUM)))
+.
+
+:TOLD
+"#at-hour $dial(DIAL)"
+$dial(DIAL)
+.
+
+:WHEN
+"$day(DAY)"
+$day(DAY)
+.
+"[da|damals|zu der Zeit|zu dem Zeitpunkt]"
+?_then
+.
+"letzte Nacht"
+(band-interval (days-ago 1) [k night])
+.
+"heute $band(BAND)"
+(band-interval (days-ago 0) $band(BAND))
+.
+"$day(DAY) $part(PART)"
+(band-interval $day(DAY) $part(PART))
+.
+"$told(TOLD)"
+(dial-interval $told(TOLD) @unknown @unknown)
+.
+"$told(TOLD) $part(PART)"
+(dial-interval $told(TOLD) $part(PART) @unknown)
+.
+"$told(TOLD) $day(DAY)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$day(DAY) $told(TOLD)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$day(DAY) $part(PART) $told(TOLD)"
+(dial-interval $told(TOLD) $part(PART) $day(DAY))
+.
+"$told(TOLD) $part(PART) $day(DAY)"
+(dial-interval $told(TOLD) $part(PART) $day(DAY))
+.
+"[mittags|um zwölf Uhr mittags|zu Mittag]"
+(dial-interval (clock 12 0) [k midday] @unknown)
+.
+"um Mitternacht"
+(dial-interval (clock 12 0) [k night] @unknown)
+.
+
+:COMING_DAY
+"heute"
+(days-hence 0)
+.
+"morgen"
+(days-hence 1)
+.
+"[nächsten|am|] $weekday(WEEKDAY)"
+(next-weekday $weekday(WEEKDAY))
+.
+
+:DEADLINE
+"$day(COMING_DAY)"
+$day(COMING_DAY)
+.
+"heute Abend"
+(band-interval (days-hence 0) [k night])
+.
+"Ende der Woche"
+(next-weekday saturday)
+.

@@ -1,0 +1,4 @@
+; words.mwrd - Swedish-pack word classes (format: Merlin word_classes.h, as en/words.mwrd).
+
+ask-wrapper   | berätta | berätta för mig | kan du berätta | skulle du kunna berätta | säg mig | jag undrar :: wondering | jag vill veta
+at-hour       | klockan | vid | omkring | runt | ungefär | strax efter | strax före

@@ -1,37 +1,21 @@
-
-; -----------------------------------------------------------------------------
-; Relations.mgr - Spanish-pack kinship + attribute relations (Phase 8).
-;
-; Spanish kinship is gendered (madre/padre, hermano/hermana, abuelo/abuela,
-; etc.). Each entry maps a Spanish term to the canonical English ontology
-; label - labels are language-neutral; only the surface text differs.
-;
-; Plural forms (hermanos/hermanas, padres) go in RELP. The Spanish masculine
-; plural "hermanos" is canonically used as a mixed-or-unknown-gender plural,
-; which lets it carry the generic `brother` label for v1; same shape as
-; Swedish's "bröder".
-; -----------------------------------------------------------------------------
+; Relations.mgr - Spanish-pack relations (format: as en/Relations.mgr).
 
 :PASSIVE_PNAME_REL
 "se llama"              /pres name              .
 "se llamaba"            /past name              .
 
-
 :PASSIVE_NUM_REL
 "tenía"                 /past age               .
-
 
 :PASSIVE_REL
 "$rel(REL) es"          /pres $rel(REL)         .
 "$rel(REL) era"         /past $rel(REL)         .
-
 
 :RELP
 "hermanos"              sibling                 .
 "padres"                parent                  .
 "hijos"                 child                   .
 "amigos"                friend                  .
-
 
 :REL
 "prometida"             fiancee                 .
@@ -50,6 +34,10 @@
 "hija"                  child                   .
 "amigo"                 friend                  .
 "amiga"                 friend                  .
+"conocido"              acquaintance            .
+"conocida"              acquaintance            .
+"hermano"               sibling                 .
+"hermana"               sibling                 .
 "hogar"                 home                    .
 "género"                gender                  .
 "clase"                 class-situation         .

@@ -1,0 +1,26 @@
+:PRONOUN
+
+"ich"     ?_I     :: case:subject     .
+"mich"    ?_I     :: case:object      .
+"mir"     ?_I     .
+"mein"    ?_I     :: case:possessive  .
+"mich selbst" ?_I :: case:reflexive   .
+
+"Sie"     ?_you   .
+"Ihnen"   ?_you   :: parse-only       .
+"Ihr"     ?_you   :: case:possessive  .
+"sich"    ?_you   :: case:reflexive   .
+
+"das"     ?_this  .
+"dies"    ?_this  .
+"es"      ?_it    :: case:subject     .
+
+"sie"    ?_third_f   :: agree:f  .
+"er"     ?_third_m   :: agree:m  .
+"sie"    ?_third_s   :: agree:pl .
+"sie"    ?_third_fo  :: agree:f  .
+"ihn"    ?_third_mo  :: agree:m  .
+"sie"    ?_third_o   :: agree:pl .
+"ihr"    ?_third_f   :: agree:f case:possessive realize-only .
+"sein"   ?_third_m   :: agree:m case:possessive realize-only .
+"ihr"    ?_third_s   :: agree:pl case:possessive realize-only .

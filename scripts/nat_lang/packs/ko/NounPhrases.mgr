@@ -1,0 +1,298 @@
+; NounPhrases.mgr - Korean-pack noun phrases. Korean has no article: a thing known by its kind is
+; its bare word. A particle after a hole is written `++{이|가}` and spelled by the word before it.
+
+:REG_NP
+
+"모르는 것"             @unknown                :: realize-only .
+"확실하지 않은 것"      @unknown%               :: realize-only .
+"아무것도"              _                       .
+
+"$pname(PNAME)"
+(o $pname(PNAME))
+.
+
+"고 $pname(PNAME)"
+(o {@o /past name $pname(PNAME)})
+.
+
+"$kind(KIND)"
+(o $kind(KIND))
+.
+
+"제 $rel(REL)"
+(o {?_I /pres $rel(REL) @o})
+.
+
+"당신의 $rel(REL)"
+(o {?_you /pres $rel(REL) @o})
+:: realize-only
+.
+"당신 [의|] $rel(REL)"
+(o {?_you /pres $rel(REL) @o})
+:: parse-only
+.
+
+"$pname(PNAME) ++의 $rel(REL)"
+(o {$pname(PNAME) /pres $rel(REL) @o})
+:: realize-only
+.
+"$pname(PNAME) [의|] $rel(REL)"
+(o {$pname(PNAME) /pres $rel(REL) @o})
+:: parse-only
+.
+
+:NP = VARIABLE|PRONOUN|REG_NP|PLACE_OF|ROOM_OF|PNAME|KIND
+
+:NP_PLUR
+"$np(NP)"                                          $np(NP)                                          .
+"$np(NP) 그리고 $np(NP)"                           $np(NP) and $np(NP)                              .
+"$np(NP) ++, 그리고 $np(NP)"                       $np(NP) , and $np(NP)                            .
+"$np(NP) ++, $np_plur(NP_PLUR)"                    $np(NP) , $np_plur(NP_PLUR)                      .
+
+:Q_REG_NP
+
+"$pname(PNAME)"
+(o /known $pname(PNAME))
+.
+
+"고 $pname(PNAME)"
+(o /known {@o /past name $pname(PNAME)})
+.
+
+"제 $rel(REL)"
+(o /known {?_I /ever $rel(REL) @o})
+.
+
+"당신 [의|] $rel(REL)"
+(o /known {?_you /ever $rel(REL) @o})
+:: parse-only
+.
+
+"$pname(PNAME) [의|] $rel(REL)"
+(o /known {$pname(PNAME) /ever $rel(REL) @o})
+:: parse-only
+.
+
+"그 남자"
+(o /known [k human] {@o /pres gender [k male]})
+.
+"그 여자"
+(o /known [k human] {@o /pres gender [k female]})
+.
+
+"그 사람"
+?_third_mo
+:: parse-only
+.
+
+:Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+
+:REG_NP
+
+"한 여자"
+(o [k human] {@o /pres gender [k female]})
+.
+"한 남자"
+(o [k human] {@o /pres gender [k male]})
+.
+"웬 남자"
+(o [k human] {@o /pres gender [k male]})
+:: realize-only colloquial
+.
+"그 여자"
+(o /known [k human] {@o /pres gender [k female]})
+.
+"그 남자"
+(o /known [k human] {@o /pres gender [k male]})
+.
+"시체"
+(o [k human] {@o /pres condition [k dead]})
+:: realize-only
+.
+"$pname(PNAME)"
+(o $pname(PNAME) $kind(KIND))
+:: realize-only
+.
+"$kind(KIND)"
+$kind(KIND)
+:: realize-only at-hand
+.
+
+:PLACE_OF
+
+"우리 집"
+(o {?_I /pres home @o})
+.
+"당신 집"
+(o {?_you /pres home @o})
+.
+
+:ADDRESS
+
+"$town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+"$street(PNAME)"
+[address street $street(PNAME) number _ place-name _ room _]
+:: realize-only
+.
+"$name(PNAME)"
+[address place-name $name(PNAME) room _]
+.
+
+:ROUTE
+
+"$kind(KIND|/isa|road)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|passage-road)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
+:: realize-only
+.
+
+:ON_WAY
+
+"$kind(KIND|/isa|road)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+
+:OUT_OF
+
+"$kind(KIND|/isa|passage-road)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+
+:AT_PLACE
+
+"집에"
+(o {?_I /pres home @o})
+.
+"일터에"
+(o {?_I /pres workplace @o})
+.
+"$where(ADDRESS) ++의 $room(KIND) ++에"
+[address $where(ADDRESS) room $room(KIND)]
+:: realize-only
+.
+"$where(ADDRESS) [의|] $room(KIND) 에"
+[address $where(ADDRESS) room $room(KIND)]
+:: parse-only
+.
+"$where(ADDRESS) ++에"
+[address $where(ADDRESS) room _]
+:: realize-only
+.
+"$where(ADDRESS) 에"
+[address $where(ADDRESS) room _]
+:: parse-only
+.
+"$where(ADDRESS) ++에"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+"$where(ADDRESS) ++에"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"$where(ADDRESS) ++에"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"$where(ADDRESS) ++에"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"$where(ADDRESS) ++에"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"$where(ADDRESS) ++에"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+"$street(PNAME) ++에"
+[address street $street(PNAME) number _ place _ place-name _ room _]
+:: realize-only
+.
+"$town(TOWN) ++에"
+[address town $town(TOWN) street _ place-name _ room _]
+:: realize-only
+.
+"$town(TOWN) 에"
+[address town $town(TOWN) street _ place-name _ room _]
+:: parse-only
+.
+
+:SCENE
+
+"$fluid(KIND) 웅덩이 속에 쓰러진 채"
+{$who(NP) /past lie-in $fluid(KIND)}
+:: realize-only
+.
+"$part(KIND) ++에 $weapon(KIND) ++{이|가} 꽂힌 채"
+{(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
+:: realize-only
+.

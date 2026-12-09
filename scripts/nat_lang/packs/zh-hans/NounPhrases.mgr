@@ -1,0 +1,260 @@
+:REG_NP
+
+"不 知道"               @unknown                .
+"说 不 准"              @unknown%               .
+"什么 也 没 有"         _                       .
+
+"$pname(PNAME)"
+(o $pname(PNAME))
+.
+
+"已故 的 $pname(PNAME)"
+(o {@o /past name $pname(PNAME)})
+.
+
+"一个 $kind(KIND)"
+(o $kind(KIND))
+.
+
+"我 的 $rel(REL)"
+(o {?_I /pres $rel(REL) @o})
+.
+
+"[您|你] 的 $rel(REL)"
+(o {?_you /pres $rel(REL) @o})
+.
+
+"$pname(PNAME) 的 $rel(REL)"
+(o {$pname(PNAME) /pres $rel(REL) @o})
+.
+
+:NP = VARIABLE|PRONOUN|REG_NP|PNAME|KIND
+
+:NP_PLUR
+"$np(NP)"                                          $np(NP)                                          .
+"$np(NP) 和 $np(NP)"                               $np(NP) and $np(NP)                              .
+"$np(NP) 、 $np(NP)"                               $np(NP) , and $np(NP)                            .
+"$np(NP) 、 $np_plur(NP_PLUR)"                     $np(NP) , $np_plur(NP_PLUR)                      .
+
+:Q_REG_NP
+
+"$pname(PNAME)"
+(o /known $pname(PNAME))
+.
+
+"已故 的 $pname(PNAME)"
+(o /known {@o /past name $pname(PNAME)})
+.
+
+"我 的 $rel(REL)"
+(o /known {?_I /ever $rel(REL) @o})
+.
+
+"[您|你] 的 $rel(REL)"
+(o /known {?_you /ever $rel(REL) @o})
+.
+
+"$pname(PNAME) 的 $rel(REL)"
+(o /known {$pname(PNAME) /ever $rel(REL) @o})
+.
+
+:Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+
+:REG_NP
+
+"一个 女人"
+(o [k human] {@o /pres gender [k female]})
+.
+"一个 男人"
+(o [k human] {@o /pres gender [k male]})
+.
+"那个 女人"
+(o /known [k human] {@o /pres gender [k female]})
+.
+"那个 男人"
+(o /known [k human] {@o /pres gender [k male]})
+.
+"一具 尸体"
+(o [k human] {@o /pres condition [k dead]})
+:: realize-only
+.
+"$pname(PNAME) $kind(KIND|/isa|town-org)"
+(o $pname(PNAME) $kind(KIND|/isa|town-org))
+:: realize-only
+.
+"$pname(PNAME)"
+(o $pname(PNAME) $kind(KIND))
+:: realize-only
+.
+"$kind(KIND|/form|def)"
+$kind(KIND)
+:: realize-only at-hand
+.
+
+:PLACE_OF
+
+"我 家"
+(o {?_I /pres home @o})
+.
+"[您|你] 家"
+(o {?_you /pres home @o})
+.
+
+:ADDRESS
+
+"$town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+"$street(PNAME)"
+[address street $street(PNAME) number _ place-name _ room _]
+:: realize-only
+.
+"$name(PNAME)"
+[address place-name $name(PNAME) room _]
+.
+
+:ROUTE
+
+"$kind(KIND|/isa|road|/form|def)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street|/form|def)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road|/form|def)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane|/form|def)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley|/form|def)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|passage-road|/form|def)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place path room _]
+:: realize-only
+.
+
+:ON_WAY
+
+"$kind(KIND|/isa|road|/form|def)"
+[address place $kind(KIND|/isa|road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|street|/form|def)"
+[address place $kind(KIND|/isa|street) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|row-road|/form|def)"
+[address place $kind(KIND|/isa|row-road) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+
+:OUT_OF
+
+"$kind(KIND|/isa|passage-road|/form|def)"
+[address place $kind(KIND|/isa|passage-road) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|lane|/form|def)"
+[address place $kind(KIND|/isa|lane) room _]
+:: realize-only named-before
+.
+"$kind(KIND|/isa|alley|/form|def)"
+[address place $kind(KIND|/isa|alley) room _]
+:: realize-only named-before
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+
+:AT_PLACE
+
+"家 里"
+(o {?_I /pres home @o})
+.
+"单位 里"
+(o {?_I /pres workplace @o})
+.
+"$where(ADDRESS) 的 $room(KIND)"
+[address $where(ADDRESS) room $room(KIND)]
+.
+"$where(ADDRESS)"
+[address $where(ADDRESS) room _]
+.
+"$where(ADDRESS) 里"
+[address $where(ADDRESS) place alley room _]
+:: realize-only
+.
+"$where(ADDRESS) 里"
+[address $where(ADDRESS) place lane room _]
+:: realize-only
+.
+"$where(ADDRESS) 里"
+[address $where(ADDRESS) place passage-road room _]
+:: realize-only
+.
+"$where(ADDRESS) 上"
+[address $where(ADDRESS) place path room _]
+:: parse-only
+.
+"$where(ADDRESS) 上"
+[address $where(ADDRESS) place road room _]
+:: realize-only
+.
+"$where(ADDRESS) 上"
+[address $where(ADDRESS) place street room _]
+:: realize-only
+.
+"$where(ADDRESS) 上"
+[address $where(ADDRESS) place row-road room _]
+:: realize-only
+.
+"$street(PNAME) 上"
+[address street $street(PNAME) number _ place _ place-name _ room _]
+:: realize-only
+.
+"$town(TOWN)"
+[address town $town(TOWN) street _ place-name _ room _]
+.
+
+:SCENE
+
+"躺 在 一摊 $fluid(KIND) 里"
+{$who(NP) /past lie-in $fluid(KIND)}
+:: realize-only
+.
+"$part(KIND|/form|def) 上 插 着 $weapon(KIND|/form|indef)"
+{(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
+:: realize-only
+.

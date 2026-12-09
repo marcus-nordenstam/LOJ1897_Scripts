@@ -1,0 +1,131 @@
+; kinds.mkind - Korean-pack kind words (format: as en/kinds.mkind). A quality is said in its
+; attributive form ("큰", "어두운"), a gait as the manner it walks in ("절뚝거리며").
+
+irish           아일랜드
+english         영국
+french          프랑스
+st-revieran     생르비에르
+
+upper           상류층
+middle          중산층
+lower           노동자
+
+literature      문학
+music           음악
+theatre-art     연극
+riding          승마
+history         역사
+science         과학
+spiritualism    심령술
+religion        종교
+antiques        골동품
+sports          운동
+suffrage-cause  여성 참정권 운동
+
+cricket         크리켓
+rowing          조정
+rugby           럭비
+horse-racing    경마
+
+editor          편집자
+printer         인쇄공
+journalist      기자
+banker          은행가
+landlord        집주인
+industrialist   사업가
+principal       교장
+merchant        상인
+apothecary-job  약제사
+proprietor      주인
+solicitor       변호사
+physician       의사
+priest          신부
+clerk           사무원
+teacher         교사
+engineer        기술자
+surgeon         외과 의사
+typist          타자수
+barber          이발사
+gardener        정원사
+cook            요리사
+farmer          농부
+nurse           간호사
+steward         관리인
+shop-clerk      점원
+waiter          웨이터
+maid            하녀
+bartender       바텐더
+factory-worker  공장 노동자
+house-agent     부동산 중개인
+official        관리
+hatmaker        모자 장인
+tailor          재단사
+baker           제빵사
+lamplighter     점등부
+detective       형사
+
+male            남자
+female          여자
+
+gambling        도박
+alcohol         술
+
+mother          어머니
+father          아버지
+parent          부모
+sibling         형제
+brother         형제
+sister          자매
+child           자식
+son             아들
+daughter        딸
+spouse          배우자
+husband         남편
+wife            아내
+fiancee         약혼녀
+friend          친구
+neighbour       이웃
+acquaintance    지인
+
+mister-honorific              미스터
+missus-honorific              미세스
+miss-honorific                미스
+doctor-honorific              닥터
+reverend-honorific            목사님
+constable-honorific           순경님
+inspector-honorific           경감님
+professor-honorific           교수님
+sir-honorific                 경
+captain-honorific             대위님
+sir-vocative                  선생님
+madam-vocative                부인
+miss-vocative                 아가씨
+doctor-vocative               선생님
+reverend-vocative             목사님
+
+road                          큰길
+street                        거리
+row-road                      골목길
+lane                          골목
+alley                         골목
+passage-road                  골목
+path                          오솔길
+street-light                  가로등
+
+human                         사람
+blood                         피
+pickaxe                       곡괭이
+back                          등
+police                        경찰
+town-org                      시
+
+dim                           어두운
+dark                          캄캄한
+bright                        밝은
+tall                          큰
+short                         작은
+medium-height                 보통인
+steady                        똑바로
+limping                       절뚝거리며
+shuffling                     발을 질질 끌며
+drunken-stagger               비틀거리며

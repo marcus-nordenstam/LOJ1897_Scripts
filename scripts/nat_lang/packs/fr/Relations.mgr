@@ -1,0 +1,57 @@
+:PASSIVE_PNAME_REL
+"s'appelle"             /pres name              .
+"s'appelait"            /past name              .
+
+
+:PASSIVE_NUM_REL
+"avait"                 /past age               .
+
+
+:PASSIVE_REL
+"$rel(REL) est"         /pres $rel(REL)         .
+"$rel(REL) était"       /past $rel(REL)         .
+
+
+:RELP
+"frères et sœurs"       sibling                 .
+"parents"               parent                  .
+"enfants"               child                   .
+"amis"                  friend                  .
+
+
+:REL
+"fiancée"               fiancee                 .
+"époux"                 spouse                  .
+"épouse"                spouse                  .
+"mari"                  spouse                  .
+"femme"                 spouse                  .
+"mère"                  mother                  .
+"maman"                 mother                  .
+"père"                  father                  .
+"papa"                  father                  .
+"parent"                parent                  .
+"frère"                 sibling                 .
+"sœur"                  sibling                 .
+"enfant"                child                   .
+"fils"                  child                   .
+"fille"                 child                   .
+"ami"                   friend                  .
+"amie"                  friend                  .
+"connaissance"          acquaintance            .
+"voisin"                neighbour               .
+"voisine"               neighbour               .
+"domicile"              home                    .
+"sexe"                  gender                  .
+"classe"                class-situation         .
+
+
+:REL_INDEF
+"une fiancée"           fiancee                 .
+"un époux"              spouse                  .
+"un parent"             parent                  .
+"un frère"              sibling                 .
+"un enfant"             child                   .
+"un ami"                friend                  .
+"une connaissance"      acquaintance            .
+"un voisin"             neighbour               .
+"un ami à moi"          friend                  :: parse-only .

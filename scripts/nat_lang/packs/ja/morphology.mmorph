@@ -1,21 +1,9 @@
-; -----------------------------------------------------------------------------
-; morphology.mmorph - Japanese-pack morphology (Phase 8, plan section 8 / Docs/
-; dialogue_nlg_phase8_design.md section 8.1.4).
-;
-; Currently scoped to cardinal-number-to-words. Japanese composition is highly
-; regular: 0..10 verbatim in kanji, 11..99 composed by tens-digit + 十 + ones,
-; 100..999 composed by hundreds-digit + 百 + remainder. 1000+ is a follow-up
-; (千 / 万 positional - past the tell_about corpus needs).
-;
-; Non-interned and hot-reloadable - editing this file needs no .msb regen.
-; -----------------------------------------------------------------------------
+; morphology.mmorph - Japanese-pack morphology (format: as en/morphology.mmorph). Numbers are kanji
+; numerals, composed by the japanese style; a clock is said on the twelve-hour dial.
 
 style: japanese
 hundred: 百
 
-; Ones (0-9) + 10. Composer fills 11..99 from these + 十:
-;   11..19  -> 十 + ones (e.g. 24 reads "二十四" = 二 + 十 + 四)
-;   20..99  -> tens_digit + 十 + optional ones
 number 0  = 零
 number 1  = 一
 number 2  = 二
@@ -27,3 +15,44 @@ number 7  = 七
 number 8  = 八
 number 9  = 九
 number 10 = 十
+
+clock-say: 0 {h}時
+clock-say: 15 {h}時十五分
+clock-say: 30 {h}時半
+clock-say: 45 {n}時十五分前
+clock-say: past {h}時{m}分
+clock-say: to {n}時{m}分前
+clock-name: 0 真夜中
+clock-name: 12 正午
+clock-about: {t}ごろ
+clock-forgotten: その日のいつか
+day-word: -1 昨日
+day-word: 0 今日
+day-word: 1 明日
+weekday: 1 日曜日
+weekday: 2 月曜日
+weekday: 3 火曜日
+weekday: 4 水曜日
+weekday: 5 木曜日
+weekday: 6 金曜日
+weekday: 7 土曜日
+weekday-say: past この前の{w}
+weekday-say: future 今度の{w}
+weekday-say: before-last その前の週の{w}
+date-say: {d}に
+clock-at: {t}に
+when-part: {p}{t}
+when-day: {d}{t}
+date-words: {y}年{m}{d}日
+month: 1 1月
+month: 2 2月
+month: 3 3月
+month: 4 4月
+month: 5 5月
+month: 6 6月
+month: 7 7月
+month: 8 8月
+month: 9 9月
+month: 10 10月
+month: 11 11月
+month: 12 12月

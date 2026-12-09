@@ -1,0 +1,87 @@
+decoration account-opener:
+  position: prefix
+  narrative:yes         -> "Also, "
+  narrative:yes         -> "Tja, also, " :: colloquial
+  narrative:yes         -> "" :: terse
+  *                     -> ""
+decoration seen-by:
+  position: prefix
+  scope: beat
+  seen:yes              -> "Ich sah auf, und "
+  seen:yes              -> "Ich guckte hoch, und " :: colloquial
+  seen:yes              -> "Ich blickte auf, und " :: elaborated
+  *                     -> ""
+decoration sequel:
+  position: verb
+  scope: beat
+  sequel:yes            -> " dann"
+  *                     -> ""
+decoration seen-far:
+  position: suffix
+  scope: beat
+  seen:distant          -> ", in einiger Entfernung"
+  seen:distant          -> ", ein ganzes Stück weg" :: colloquial
+  seen:far              -> ", weit weg"
+  seen:near             -> ", ganz in der Nähe"
+  *                     -> ""
+decoration again:
+  position: act
+  scope: beat
+  again:yes             -> " wieder"
+  *                     -> ""
+decoration times:
+  position: act
+  scope: beat
+  times:2               -> " zweimal"
+  times:3               -> " dreimal"
+  times:4+              -> " mehrmals"
+  *                     -> ""
+decoration habit:
+  position: suffix
+  scope: beat
+  habit:yes gender:f    -> ", wie sie es oft tut"
+  habit:yes gender:m    -> ", wie er es oft tut"
+  habit:yes             -> ", wie üblich"
+  *                     -> ""
+decoration hedge:
+  position: suffix
+  scope: beat
+  subject:distrust      -> ", für das, was es wert ist"
+  subject:rely          -> ", darauf können Sie sich verlassen"
+  *                     -> ""
+decoration certainty:
+  position: suffix
+  scope: beat
+  certainty:likely      -> ", glaube ich"
+  certainty:maybe       -> ", glaube ich, aber beschwören könnte ich es nicht"
+  *                     -> ""
+decoration told:
+  position: suffix
+  scope: beat
+  told:listener         -> ""
+  told:yes class:lower  -> ", hab ich gehört"
+  told:yes              -> ", wie man mir sagte"
+  *                     -> ""
+decoration told-by-you:
+  position: prefix
+  scope: beat
+  told:listener         -> "Sie sagten mir, "
+  *                     -> ""
+decoration address_form:
+  position: vocative
+  formality:deferential address:lord-vocative -> ", Mylord"
+  formality:deferential address:lady-vocative -> ", Mylady"
+  formality:deferential -> ", $address"
+  formality:formal address:lord-vocative -> ", Mylord"
+  formality:formal address:lady-vocative -> ", Mylady"
+  formality:formal address:grace-vocative -> ", Euer Gnaden"
+  formality:formal      -> ", $address"
+  formality:formal      -> ""
+  listener:adore        -> ", mein Freund"
+  listener:detest       -> ", Sie Mistkerl"
+  *                     -> ""
+decoration softener:
+  position: prefix
+  formality:deferential -> "Verzeihen Sie, aber "
+  listener:wary         -> "Verzeihen Sie, aber "
+  *                     -> ""

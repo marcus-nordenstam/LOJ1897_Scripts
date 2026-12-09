@@ -1,0 +1,122 @@
+:WEEKDAY
+"lundi"       monday    .
+"mardi"       tuesday   .
+"mercredi"    wednesday .
+"jeudi"       thursday  .
+"vendredi"    friday    .
+"samedi"      saturday  .
+"dimanche"    sunday    .
+
+:BAND
+"matin"            [k morning]   .
+"après-midi"       [k afternoon] .
+"soir"             [k evening]   .
+"nuit"             [k night]     .
+
+:PART
+"du matin"          [k morning]   .
+"de l'après-midi"   [k afternoon] .
+"du soir"           [k evening]   .
+"de la nuit"        [k night]     .
+
+:DAY
+"hier"
+(days-ago 1)
+.
+"aujourd'hui"
+(days-ago 0)
+.
+"avant-hier"
+(days-ago 2)
+.
+"$weekday(WEEKDAY) [dernier|]"
+(last-weekday $weekday(WEEKDAY))
+.
+
+:DIAL
+"$hour(NUM) heures"
+(clock $hour(NUM) 0)
+.
+"une heure"
+(clock 1 0)
+.
+"$hour(NUM) heures et demie"
+(clock $hour(NUM) 30)
+.
+"$hour(NUM) heures et quart"
+(clock $hour(NUM) 15)
+.
+"$hour(NUM) heures moins le quart"
+(clock (- $hour(NUM) 1) 45)
+.
+"$hour(NUM) heures $minutes(NUM)"
+(clock $hour(NUM) $minutes(NUM))
+.
+"$hour(NUM) heures moins $minutes(NUM)"
+(clock (- $hour(NUM) 1) (- 60 $minutes(NUM)))
+.
+
+:TOLD
+"#at-hour $dial(DIAL)"
+$dial(DIAL)
+.
+
+:WHEN
+"$day(DAY)"
+$day(DAY)
+.
+"[alors|à ce moment-là|à ce moment]"
+?_then
+.
+"cette nuit"
+(band-interval (days-ago 1) [k night])
+.
+"[ce|cet|cette] $band(BAND)"
+(band-interval (days-ago 0) $band(BAND))
+.
+"$day(DAY) $band(BAND)"
+(band-interval $day(DAY) $band(BAND))
+.
+"$told(TOLD)"
+(dial-interval $told(TOLD) @unknown @unknown)
+.
+"$told(TOLD) $part(PART)"
+(dial-interval $told(TOLD) $part(PART) @unknown)
+.
+"$day(DAY) $told(TOLD)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$told(TOLD) $day(DAY)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$day(DAY) $told(TOLD) $part(PART)"
+(dial-interval $told(TOLD) $part(PART) $day(DAY))
+.
+"#at-hour midi"
+(dial-interval (clock 12 0) [k midday] @unknown)
+.
+"#at-hour minuit"
+(dial-interval (clock 12 0) [k night] @unknown)
+.
+
+:COMING_DAY
+"aujourd'hui"
+(days-hence 0)
+.
+"demain"
+(days-hence 1)
+.
+"$weekday(WEEKDAY) [prochain|]"
+(next-weekday $weekday(WEEKDAY))
+.
+
+:DEADLINE
+"$day(COMING_DAY)"
+$day(COMING_DAY)
+.
+"ce soir"
+(band-interval (days-hence 0) [k night])
+.
+"la fin de la semaine"
+(next-weekday saturday)
+.

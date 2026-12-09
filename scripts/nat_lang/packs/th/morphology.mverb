@@ -1,14 +1,40 @@
-; Thai verb conjugation (Phase 8.2)
-; Format: verb <base> <tense> = <inflected>
-;
-; Thai verbs do not inflect for tense; past is signalled with the auxiliary
-; เคย (used to) and similar particles. The .mverb table treats each past
-; auxiliary'd form as a synthetic tense variant of a named base so the
-; template-side authoring matches the other packs' $verb(VERB|<base>)
-; pattern. v1 ships the equational copula (khue) and rak (love).
+; Thai verb forms (format: Merlin verbs.h, as en/morphology.mverb).
+; A Thai verb does not inflect: every tense says the base, and the productions write the
+; particles that tell time and aspect (กำลัง, แล้ว). The equational copula and love keep a
+; past of their own (เคยเป็น, เคยรัก: "used to be", "used to love").
 
-verb khue /pres = คือ
-verb khue /past = เคยเป็น
+verb คือ    /pres = คือ
+verb คือ    /past = เคยเป็น
+verb คือ    /prog = คือ
+verb รัก    /pres = รัก
+verb รัก    /past = เคยรัก
+verb รัก    /prog = รัก
 
-verb rak  /pres = รัก
-verb rak  /past = เคยรัก
+verb มี     /pres = มี
+verb มี     /past = มี
+verb มี     /prog = มี
+verb เจอ    /pres = เจอ
+verb เจอ    /past = เจอ
+verb เจอ    /prog = เจอ
+verb พบ     /pres = พบ
+verb พบ     /past = พบ
+verb พบ     /prog = พบ
+verb จุด    /pres = จุด
+verb จุด    /past = จุด
+verb จุด    /prog = จุด
+verb เดิน   /pres = เดิน
+verb เดิน   /past = เดิน
+verb เดิน   /prog = เดิน
+verb ก้าว   /pres = ก้าว
+verb ก้าว   /past = ก้าว
+verb ก้าว   /prog = ก้าว
+verb เลี้ยว /pres = เลี้ยว
+verb เลี้ยว /past = เลี้ยว
+verb เลี้ยว /prog = เลี้ยว
+verb ตัว    /pres = ตัว
+verb ตัว    /past = ตัว
+verb ตัว    /prog = ตัว
+verb กลับ   /pres = กลับ
+verb กลับ   /past = กลับ
+verb กลับ   /prog = กลับ
+

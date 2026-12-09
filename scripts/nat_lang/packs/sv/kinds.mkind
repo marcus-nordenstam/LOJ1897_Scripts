@@ -21,7 +21,7 @@
 irish           irländsk
 english         engelsk
 french          fransk
-st-revieran     st_reviersk
+st-revieran     sankt-reviersk
 
 ; Class
 upper           över
@@ -115,3 +115,57 @@ wife.cg         fru
 fiancee.cg      fästmö
 friend.cg       vän
 neighbour.cg    granne
+
+mister-honorific              herr
+missus-honorific              fru
+miss-honorific                fröken
+doctor-honorific              doktor
+reverend-honorific            pastor
+constable-honorific           konstapel
+inspector-honorific           kommissarie
+professor-honorific           professor
+sir-honorific                 sir
+captain-honorific             kapten
+sir-vocative                  min herre
+madam-vocative                frun
+miss-vocative                 fröken
+doctor-vocative               doktorn
+reverend-vocative             pastorn
+
+road                          gata
+road.def                      gatan
+street                        gata
+street.def                    gatan
+row-road                      gata
+row-road.def                  gatan
+lane                          gränd
+lane.def                      gränden
+alley                         gränd
+alley.def                     gränden
+passage-road                  gränd
+passage-road.def              gränden
+path                          stig
+path.def                      stigen
+street-light                  lykta
+street-light.def              lyktan
+
+human                         människa
+blood                         blod
+pickaxe                       hacka
+pickaxe.indef                 en hacka
+back                          rygg
+back.def                      ryggen
+lamplighter                   lykttändare
+detective                     detektiv
+police                        polisen
+
+dim                           svagt
+dark                          mörkt
+bright                        ljust
+tall                          lång
+short                         kort
+medium-height                 medellång
+steady                        stadigt
+limping                       haltande
+shuffling                     hasande
+drunken-stagger               vinglande

@@ -1,0 +1,34 @@
+; Messages - a told time leads its clause; a clause of the speaker's own after it drops "저는".
+
+:MSG
+
+"$t(NP) 집에 $verb(VERB|가다)"
+(msg $t(NP) {?_I /past go-to (o {?_I /pres home @o})})
+:: realize-only
+.
+"$t(NP) $dest(NP) ++에 $verb(VERB|가다)"
+(msg $t(NP) {?_I /past go-to $dest(NP)})
+:: realize-only
+.
+"$t(NP) $obj(NP) ++{을|를} $verb(VERB|발견하다)"
+(msg $t(NP) {?_I /riders $verb(VERB|발견하다) DISCOVER $obj(NP)})
+:: realize-only
+.
+"$t(NP) $act(DONE_TASK)"
+(msg $t(NP) {?_I /past $act(DONE_TASK)})
+:: realize-only
+.
+"$t(NP) $st(ST)"
+(msg $t(NP) $st(ST))
+:: realize-only
+.
+"$form(FORM)"
+$form(FORM)
+.
+"$things(THING_PLUR) ++{이에요|예요}"
+(msg $things(THING_PLUR))
+:: realize-only
+.
+"$st(ST)"
+(msg $st(ST))
+.

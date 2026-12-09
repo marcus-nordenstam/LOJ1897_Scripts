@@ -1,0 +1,121 @@
+; Tasks
+
+:DONE_TASK
+"ปล่อย เช่า บ้าน"                  LET .
+"รับ งาน"                          accept-job-offer .
+"ไป หา ของ มา"                    acquire .
+"สมัคร งาน"                        apply-for .
+"จัดการ เรื่อง แต่งงาน"             arrange-match .
+"ไป ร่วม งาน"                      attend .
+"ไป โบสถ์"                         attend-church-service .
+"ลง เงิน พนัน"                     back .
+"จัดการ เรื่อง ส่วนตัว"             break-off .
+"จัดการ ธุระ"                      bribe .
+"ฝัง ศพ"                           bury .
+"ไป ซื้อ ของ"                      buy .
+"ขน ของ กลับ บ้าน"                 carry-home .
+"ไป พบ ใคร คน หนึ่ง"               catch-up .
+"จัดการ ธุระ"                      coerce .
+"รวบรวม ใบ สมัคร"                  collect-applications .
+"เขียน จดหมาย"                     confess-letter .
+"ไป สืบ เรื่อง หนึ่ง"               find-out .
+"จัดการ เรื่อง ส่วนตัว"             flirt .
+"ทำ ความ รู้จัก กับ ใคร คน หนึ่ง"     get-acquainted .
+"หา งาน"                           get-job .
+"คลอด ลูก"                         give-birth .
+"ไป ถาม ไถ่"                       inquire .
+"แนะนำ ให้ รู้จัก กัน"               introduce .
+"จัดการ ธุระ"                      kill .
+"คุย กับ ใคร คน หนึ่ง"             attend-talk .
+"ดูแล ศพ"                          convey-corpse .
+"เดิน ข้าม ไป"                     cross .
+"จัดการ ธุระ"                      denounce .
+"จัดการ เรื่อง มรดก"                disinherit .
+"ไล่ คน ออก"                       dismiss .
+"จัดการ เรื่อง ส่วนตัว"             divorce .
+"เขียน คำ ตัดสิน"                  draft-verdict .
+"กิน ข้าว"                         eat .
+"ย้าย ไป ต่าง ประเทศ"              emigrate .
+"เข้า ไป ใน ตึก"                   enter-building .
+"เข้า ห้อง"                        enter-room .
+"เข้า ห้อง"                        enter-room-kind .
+"จัดการ ธุระ"                      expose .
+"มี เรื่อง ชก ต่อย"                fight .
+"ไป หา สถานที่"                    find-building .
+"ไป ตาม หา คน"                     find-person .
+"ไป หา ห้อง"                       find-room .
+"ไป หา ของ"                        find-thing .
+"เล่น การ พนัน"                     gamble .
+"ไป เอา ของ"                       get .
+"ส่ง ของ ให้"                      give .
+"เอา เงิน ไป ทำบุญ ที่ โบสถ์"      give-charity .
+"ไป ดื่ม เหล้า"                    go-drink .
+"ออก ไป ข้าง นอก"                  go-to .
+"เข้า นอน"                         go-to-bed .
+"ทัก ใคร คน หนึ่ง"                 hail .
+"รับ คน เข้า ทำงาน"                hire-applicant .
+"จัดการ ธุระ"                      hire-assassin .
+"จัดการ ธุระ"                      hire-procure .
+"จัดการ ธุระ"                      humiliate .
+"จัดการ ธุระ"                      hurt .
+"เชิญ แขก"                         invite-guest .
+"เข้า เรียน"                       matriculate .
+"เปิด ร้าน"                        open-till .
+"ใช้ หนี้"                         pay .
+"วาง แผน งาน เลี้ยง"               plan-occasion .
+"เก็บ เงิน"                        pocket-coins .
+"ติด ประกาศ"                       post-ad .
+"เขียน ใบ สมัคร"                   prepare-application .
+"ดูแล ลูกน้อง"                     promote-staff .
+"จัดการ เรื่อง ส่วนตัว"             propose-marriage .
+"เติม ของ ใน ร้าน"                 provision .
+"เก็บ ของ"                         put .
+"ทำงาน บ้าน"                       putter .
+"อ่าน หนังสือ"                     read-at .
+"อ่าน เอกสาร"                      read-doc .
+"อ่าน ประกาศ รับ สมัคร งาน"        read-job-board .
+"อ่าน จดหมาย"                      read-mail .
+"ต้อนรับ ใคร คน หนึ่ง"             receive .
+"หา คน มา ทำงาน"                   recruit-staff .
+"เอา ประกาศ ลง"                    remove-ad .
+"ไป แจ้ง ตำรวจ"                    report-crime .
+"ตอบ ใคร คน หนึ่ง"                 respond .
+"พัก ผ่อน"                         rest .
+"ปลีก ตัว ออก มา"                  retire .
+"ขอ ตัว กลับ"                      say-goodbye .
+"จัดการ เรื่อง ส่วนตัว"             seduce .
+"ไป ขอ กู้ เงิน"                   seek-loan .
+"ส่ง จดหมาย"                       send-mail .
+"ดูแล งาน บ้าน"                    set-mealtimes .
+"จัดการ ธุระ"                      shoot .
+"คุย เล่น"                         smalltalk .
+"ดูแล ลูกศิษย์"                    sponsor .
+"เปิด ดู เอกสาร"                   stack-browse .
+"หยิบ เอกสาร"                      stack-take .
+"จัดการ ธุระ"                      steal .
+"เติม ของ ใน ครัว"                 stock-larder .
+"จัดการ ธุระ"                      strangle .
+"หยิบ ของ"                         take .
+"รับ ใบ สมัคร"                     take-applications .
+"จัดการ เรื่อง ส่วนตัว"             take-lover .
+"ไป รับ จดหมาย"                    take-my-letters .
+"ตรวจ นับ ของ"                     take-stock .
+"คุย กับ ใคร คน หนึ่ง"             take-up .
+"เล่า ข่าว ให้ คน ฟัง"             tell-gossip .
+"คุย กับ ใคร คน หนึ่ง"             turn-down .
+"หยิบ เงิน ออก มา"                 unpocket-coins .
+"ไป เดิน เล่น"                     wander .
+
+:PURPOSE
+"แจ้ง ความ"
+{$who(NP) report-crime $focus(NP)}
+:: realize-only
+.
+"จุด $lamp(NP) ที่ $where(OUT_OF)"
+{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+:: realize-only
+.
+"จุด $lamp(NP)"
+{$who(NP) /past LIGHT $lamp(NP)}
+:: realize-only
+.

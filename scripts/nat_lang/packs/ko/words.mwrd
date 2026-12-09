@@ -1,0 +1,13 @@
+; words.mwrd - Korean-pack word classes (format: Merlin word_classes.h, as en/words.mwrd). A member
+; is written as the segmenter cuts what the player types.
+
+ask-wrapper     | 말해 주세요 | 말해 줘요 | 말해 주시겠어요 | 말해 줄래요 | 말씀해 주세요 | 말씀해 주시겠어요 | 얘기해 주세요 | 얘기해 줘요 | 알려 주세요 | 설명해 주세요 | 알고 싶어요 | 궁금해요 :: wondering
+at-hour         | 에 | 쯤 | 쯤 에 | 경 | 경 에 | 무렵 | 무렵 에 | 정각 에
+describe-verb   | 묘사해 | 설명해 | 말해 | 말씀해 | 얘기해 | 알려
+can-you         | 줄 수 있어요 | 줄 수 있나요 | 줄 수 있습니까 | 줄 수 있을까요 | 주실 수 있어요 | 주실 수 있나요 | 주실 수 있습니까 | 주시겠어요 | 주세요 | 줄래요 | 줘요
+look-noun       | 인상착의 | 생김새 | 모습 | 인상 | 외모 | 용모
+were-there      | 있었어요 | 있었나요 | 있었죠 | 있었습니까 | 있었는데요
+were-not-there  | 없었어요 | 없었나요 | 없었죠 | 없었습니까
+did             | 했어요 | 하셨어요 | 했나요 | 하셨나요 | 했죠 | 하셨죠 | 했습니까 | 하셨습니까 | 했는데요
+name-ask        | 뭐예요 | 뭐죠 | 뭐에요 | 무엇입니까 | 뭡니까 | 어떻게 되세요 | 어떻게 되시죠 | 어떻게 됩니까 | 어떻게 돼요
+saw             | 봤어요 | 봤나요 | 보셨어요 | 보셨나요 | 봤죠 | 보았습니까 | 보셨습니까

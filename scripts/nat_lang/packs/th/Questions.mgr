@@ -1,0 +1,99 @@
+; Questions
+
+:QS
+
+"$qs_phrase(QSP)"
+(qs $qs_phrase(QSP))
+.
+"#ask-wrapper $emb(EMBQ)"
+(qs $emb(EMBQ))
+:: elaborated
+.
+
+:QSP
+
+"[ช่วย|] บรรยาย ลักษณะ $who(Q_NP) [ได้ ไหม|หน่อย|ให้ ฟัง หน่อย|]"
+(looks-teller ?_I $who(Q_NP))
+.
+"$who(Q_NP) [หน้าตา|รูปร่าง|รูปร่าง หน้าตา] เป็น [อย่างไร|ยังไง]"
+(looks-teller ?_I $who(Q_NP))
+.
+
+"[แล้ว|] คุณ เป็น ใคร"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+.
+
+"เขา ที่ ว่า นี่ หมายถึง ใคร"
+(what-meant ?_you @he)
+.
+"เธอ ที่ ว่า นี่ หมายถึง ใคร"
+(what-meant ?_you @she)
+.
+"หมายถึง ตอน ไหน"
+(what-meant ?_you @then)
+.
+"หมายถึง ที่ ไหน"
+(what-meant ?_you @there)
+.
+"หมายถึง อะไร"
+(what-meant ?_you @that)
+.
+"หมายถึง $one(NP) หรือ $other(NP)"
+(which-meant {?_you means ? ?} $one(NP) $other(NP))
+:: realize-only
+.
+
+"ใคร อยู่ ที่นั่น [บ้าง|]"
+(who-was-around ?_I ?_there ?_then @false)
+.
+"มี ใคร อยู่ ที่นั่น [บ้าง|]"
+(who-was-around ?_I ?_there ?_then @false)
+.
+"มี ใคร อยู่ ที่นั่น อีก [บ้าง|ไหม|]"
+(who-was-around ?_I ?_there ?_then @true)
+.
+"ใคร อยู่ ที่นั่น อีก [บ้าง|]"
+(who-was-around ?_I ?_there ?_then @true)
+.
+"[คุณ|] เห็น อะไร [ที่นั่น|] [บ้าง|]"
+(what-seen ?_I ?_there ?_then)
+.
+"$when(WHEN) $who(Q_NP) ทำ อะไร [บ้าง|]"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+.
+"$who(Q_NP) ทำ อะไร [บ้าง|] $when(WHEN)"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+.
+"$who(Q_NP) ทำ อะไร [บ้าง|]"
+(what-done ?_I $who(Q_NP) ?_then [])
+.
+"$when(WHEN) ทำ อะไร [บ้าง|]"
+(what-done ?_I ?_you $when(WHEN) [])
+:: parse-only
+.
+"แล้ว เกิด อะไร ขึ้น [ต่อ|]"
+(what-next ?_you ?_then)
+.
+"[แล้ว|] คุณ ทำ อะไร ต่อ"
+(what-next ?_you ?_then)
+.
+"เกิด อะไร ขึ้น"
+(what-happened ?_I ?_then)
+.
+
+"คุณ ชื่อ อะไร"
+(what-name ?_you [/pres])
+.
+"ชื่อ อะไร"
+(what-name ?_you [/pres])
+:: parse-only
+.
+
+:EMBQ
+
+"คุณ ชื่อ อะไร"
+(what-name ?_you [/pres])
+.
+"เกิด อะไร ขึ้น"
+(what-happened ?_I ?_then)
+.

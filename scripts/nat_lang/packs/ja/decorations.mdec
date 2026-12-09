@@ -1,0 +1,94 @@
+; decorations.mdec - Japanese-pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
+; An act a telling tells takes its subject's particle here: が for a man first seen, は else.
+
+decoration account-opener:
+  position: prefix
+  narrative:yes         -> "ええと、"
+  narrative:yes         -> "それがですね、" :: colloquial
+  narrative:yes         -> "" :: terse
+  *                     -> ""
+decoration seen-far:
+  position: prefix
+  scope: beat
+  seen:distant          -> "少し離れたところで、"
+  seen:distant          -> "ちょっと先のほうで、" :: colloquial
+  seen:far              -> "ずっと遠くで、"
+  seen:near             -> "すぐ近くで、"
+  *                     -> ""
+decoration told-by-you:
+  position: prefix
+  scope: beat
+  told:listener         -> "おっしゃっていたとおり、"
+  *                     -> ""
+decoration sequel:
+  position: prefix
+  scope: beat
+  sequel:yes            -> "それから、"
+  *                     -> ""
+decoration subject-particle:
+  position: subject
+  scope: beat
+  seen:yes              -> "が"
+  *                     -> "は"
+decoration seen-by:
+  position: suffix
+  scope: beat
+  seen:yes              -> "のが見えました"
+  seen:yes              -> "のを見かけました" :: colloquial
+  seen:yes              -> "のを目にしました" :: elaborated
+  *                     -> ""
+decoration again:
+  position: act
+  scope: beat
+  again:yes             -> "、また"
+  *                     -> ""
+decoration times:
+  position: act
+  scope: beat
+  times:2               -> "、二度"
+  times:3               -> "、三度"
+  times:4+              -> "、何度も"
+  *                     -> ""
+decoration habit:
+  position: suffix
+  scope: beat
+  habit:yes             -> "、いつものように"
+  *                     -> ""
+decoration hedge:
+  position: suffix
+  scope: beat
+  subject:distrust      -> "、まあ、当てにはなりませんが"
+  subject:rely          -> "、それは確かです"
+  *                     -> ""
+decoration certainty:
+  position: suffix
+  scope: beat
+  certainty:likely      -> "、と思います"
+  certainty:maybe       -> "、と思いますが、断言はできません"
+  *                     -> ""
+decoration told:
+  position: suffix
+  scope: beat
+  told:listener         -> ""
+  told:yes class:lower  -> "、と聞いています"
+  told:yes class:lower  -> "、って話です" :: colloquial
+  told:yes              -> "、と聞いています"
+  *                     -> ""
+decoration address_form:
+  position: vocative
+  formality:deferential address:lord-vocative -> "、閣下"
+  formality:deferential address:lady-vocative -> "、奥様"
+  formality:deferential -> "、$address"
+  formality:formal address:lord-vocative -> "、閣下"
+  formality:formal address:lady-vocative -> "、奥様"
+  formality:formal address:grace-vocative -> "、閣下"
+  formality:formal      -> "、$address"
+  formality:formal      -> ""
+  listener:adore        -> "、友よ"
+  listener:detest       -> "、この野郎"
+  *                     -> ""
+decoration softener:
+  position: prefix
+  formality:deferential -> "恐れ入りますが、"
+  listener:wary         -> "恐れ入りますが、"
+  *                     -> ""

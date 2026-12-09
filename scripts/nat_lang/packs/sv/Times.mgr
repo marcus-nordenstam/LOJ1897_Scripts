@@ -1,0 +1,124 @@
+; -----------
+; Times
+; -----------
+
+:WEEKDAY
+"måndag"      monday    .
+"tisdag"      tuesday   .
+"onsdag"      wednesday .
+"torsdag"     thursday  .
+"fredag"      friday    .
+"lördag"      saturday  .
+"söndag"      sunday    .
+
+:BAND
+"morgonen"     [k morning]   .
+"eftermiddagen" [k afternoon] .
+"kvällen"      [k evening]   .
+"natten"       [k night]     .
+
+:PART
+"på morgonen"       [k morning]   .
+"på förmiddagen"    [k morning]   .
+"på eftermiddagen"  [k afternoon] .
+"på kvällen"        [k evening]   .
+"på natten"         [k night]     .
+
+:DAY
+"igår"
+(days-ago 1)
+.
+"idag"
+(days-ago 0)
+.
+"i förrgår"
+(days-ago 2)
+.
+"[i|på|] $weekday(WEEKDAY)"
+(last-weekday $weekday(WEEKDAY))
+.
+
+:DIAL
+"$hour(NUM)"
+(clock $hour(NUM) 0)
+.
+"halv $hour(NUM)"
+(clock (- $hour(NUM) 1) 30)
+.
+"kvart över $hour(NUM)"
+(clock $hour(NUM) 15)
+.
+"kvart i $hour(NUM)"
+(clock (- $hour(NUM) 1) 45)
+.
+"$minutes(NUM) [minuter|] över $hour(NUM)"
+(clock $hour(NUM) $minutes(NUM))
+.
+"$minutes(NUM) [minuter|] i $hour(NUM)"
+(clock (- $hour(NUM) 1) (- 60 $minutes(NUM)))
+.
+
+:TOLD
+"#at-hour $dial(DIAL)"
+$dial(DIAL)
+.
+
+:WHEN
+"$day(DAY)"
+$day(DAY)
+.
+"[då|vid den tiden]"
+?_then
+.
+"i natt"
+(band-interval (days-ago 1) [k night])
+.
+"i $band(BAND)"
+(band-interval (days-ago 0) $band(BAND))
+.
+"$day(DAY) $part(PART)"
+(band-interval $day(DAY) $part(PART))
+.
+"$told(TOLD)"
+(dial-interval $told(TOLD) @unknown @unknown)
+.
+"$told(TOLD) $part(PART)"
+(dial-interval $told(TOLD) $part(PART) @unknown)
+.
+"$told(TOLD) $day(DAY)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$day(DAY) $told(TOLD)"
+(dial-interval $told(TOLD) @unknown $day(DAY))
+.
+"$told(TOLD) $part(PART) $day(DAY)"
+(dial-interval $told(TOLD) $part(PART) $day(DAY))
+.
+"#at-hour [tolv på dagen|middag]"
+(dial-interval (clock 12 0) [k midday] @unknown)
+.
+"#at-hour midnatt"
+(dial-interval (clock 12 0) [k night] @unknown)
+.
+
+:COMING_DAY
+"idag"
+(days-hence 0)
+.
+"imorgon"
+(days-hence 1)
+.
+"[nästa|på|] $weekday(WEEKDAY)"
+(next-weekday $weekday(WEEKDAY))
+.
+
+:DEADLINE
+"$day(COMING_DAY)"
+$day(COMING_DAY)
+.
+"i kväll"
+(band-interval (days-hence 0) [k night])
+.
+"slutet av veckan"
+(next-weekday saturday)
+.

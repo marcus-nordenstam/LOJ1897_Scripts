@@ -1,0 +1,78 @@
+; morphology.mmorph - Simplified Chinese pack morphology (format: as en/morphology.mmorph).
+
+style: japanese
+hundred: 百
+possessive: 的
+
+number 0 = 零
+number 1 = 一
+number 2 = 两
+number 3 = 三
+number 4 = 四
+number 5 = 五
+number 6 = 六
+number 7 = 七
+number 8 = 八
+number 9 = 九
+number 10 = 十
+number 12 = 十二
+number 20 = 二十
+number 21 = 二十一
+number 22 = 二十二
+number 23 = 二十三
+number 24 = 二十四
+number 25 = 二十五
+number 26 = 二十六
+number 27 = 二十七
+number 28 = 二十八
+number 29 = 二十九
+number 32 = 三十二
+number 42 = 四十二
+number 52 = 五十二
+number 62 = 六十二
+number 72 = 七十二
+number 82 = 八十二
+number 92 = 九十二
+
+clock-say: 0 {h}点
+clock-say: 1 {h}点零一分
+clock-say: 15 {h}点一刻
+clock-say: 30 {h}点半
+clock-say: 45 差一刻{n}点
+clock-say: 59 差一分{n}点
+clock-say: past {h}点{m}分
+clock-say: to 差{m}分{n}点
+clock-name: 0 半夜十二点
+clock-name: 12 中午十二点
+clock-about: {t}左右
+clock-forgotten: 那天某个时候
+day-word: -1 昨天
+day-word: 0 今天
+day-word: 1 明天
+weekday: 1 星期天
+weekday: 2 星期一
+weekday: 3 星期二
+weekday: 4 星期三
+weekday: 5 星期四
+weekday: 6 星期五
+weekday: 7 星期六
+weekday-say: past 上{w}
+weekday-say: future 这个{w}
+weekday-say: before-last 上上{w}
+date-say: {d}
+month: 1 1月
+month: 2 2月
+month: 3 3月
+month: 4 4月
+month: 5 5月
+month: 6 6月
+month: 7 7月
+month: 8 8月
+month: 9 9月
+month: 10 10月
+month: 11 11月
+month: 12 12月
+date-words: {y}年{m}{d}日
+clock-at: {t}
+when-part: {p}{t}
+when-day: {d}{t}

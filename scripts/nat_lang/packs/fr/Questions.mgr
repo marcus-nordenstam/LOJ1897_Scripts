@@ -1,0 +1,158 @@
+:QS
+
+"$qs_phrase(QSP)"
+(qs $qs_phrase(QSP))
+.
+"#ask-wrapper $emb(EMBQ)"
+(qs $emb(EMBQ))
+:: elaborated
+.
+"#ask-wrapper ++, $qs_phrase(QSP)"
+(qs $qs_phrase(QSP))
+:: elaborated
+.
+
+:QSP
+
+"[pouvez-vous|vous pouvez|pourriez-vous|vous pourriez|] décrire $who(Q_NP)"
+(looks-teller ?_I $who(Q_NP))
+.
+"[pouvez-vous|vous pouvez|pourriez-vous|vous pourriez|] $who(Q_NP) décrire"
+(looks-teller ?_I $who(Q_NP))
+:: parse-only
+.
+"à quoi ressemblait $who(Q_NP)"
+(looks-teller ?_I $who(Q_NP))
+.
+"À quoi ressemblait $who(Q_NP)"
+(looks-teller ?_I $who(Q_NP))
+:: parse-only
+.
+"comment était $who(Q_NP)"
+(looks-teller ?_I $who(Q_NP))
+:: parse-only
+.
+"[décrivez-le|décris-le|à quoi ressemblait-il|À quoi ressemblait-il|à quoi il ressemblait|À quoi il ressemblait|comment était-il|il était comment]"
+(looks-teller ?_I ?_third_mo)
+:: parse-only
+.
+"[décrivez-la|décris-la|à quoi ressemblait-elle|À quoi ressemblait-elle|à quoi elle ressemblait|À quoi elle ressemblait|comment était-elle|elle était comment]"
+(looks-teller ?_I ?_third_fo)
+:: parse-only
+.
+
+"qui êtes-vous"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+.
+"vous êtes"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+"[et|] vous êtes qui"
+(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+:: parse-only
+.
+
+"quand ça"
+(what-meant ?_you @then)
+.
+"où ça"
+(what-meant ?_you @there)
+.
+"de quel homme parlez-vous"
+(what-meant ?_you @he)
+.
+"de quelle femme parlez-vous"
+(what-meant ?_you @she)
+.
+"de quoi parlez-vous"
+(what-meant ?_you @it)
+.
+"que voulez-vous dire [par là|]"
+(what-meant ?_you @that)
+.
+"vous voulez dire $one(NP) ou $other(NP)"
+(which-meant {?_you means ? ?} $one(NP) $other(NP))
+:: realize-only
+.
+
+"qui était là"
+(who-was-around ?_I ?_there ?_then @false)
+.
+"[qui|qui est-ce qui] était [présent|sur place]"
+(who-was-around ?_I ?_there ?_then @false)
+:: parse-only
+.
+"qui d'autre était là"
+(who-was-around ?_I ?_there ?_then @true)
+.
+"[il y avait qui d'autre|qui y avait-il d'autre] [là|]"
+(who-was-around ?_I ?_there ?_then @true)
+:: parse-only
+.
+"qui d'autre était [présent|sur place]"
+(who-was-around ?_I ?_there ?_then @true)
+:: parse-only
+.
+"[il y avait quelqu'un d'autre|y avait-il quelqu'un d'autre] [là|]"
+(who-was-around ?_I ?_there ?_then @true)
+:: parse-only
+.
+"qu'avez-vous vu [là|]"
+(what-seen ?_I ?_there ?_then)
+.
+"qu'avez-vous fait $when(WHEN)"
+(what-done ?_I ?_you $when(WHEN) [])
+.
+"[qu'est-ce que vous avez fait|vous avez fait quoi] $when(WHEN)"
+(what-done ?_I ?_you $when(WHEN) [])
+:: parse-only
+.
+"qu'a fait $who(Q_NP) $when(WHEN)"
+(what-done ?_I $who(Q_NP) $when(WHEN) [])
+.
+"qu'avez-vous fait"
+(what-done ?_I ?_you ?_then [])
+.
+"qu'a fait $who(Q_NP)"
+(what-done ?_I $who(Q_NP) ?_then [])
+.
+"que s'est-il passé ensuite"
+(what-next ?_you ?_then)
+.
+"[et ensuite|et après|qu'est-ce qui s'est passé ensuite|qu'avez-vous fait ensuite]"
+(what-next ?_you ?_then)
+:: parse-only
+.
+"que s'est-il passé"
+(what-happened ?_I ?_then)
+.
+"[qu'est-ce qui s'est passé|qu'est-ce qui est arrivé|que s'est-il passé exactement]"
+(what-happened ?_I ?_then)
+:: parse-only
+.
+
+"comment vous appelez-vous"
+(what-name ?_you [/pres])
+.
+"[quel est votre nom|vous vous appelez comment|votre nom|comment tu t'appelles]"
+(what-name ?_you [/pres])
+:: parse-only
+.
+
+:EMBQ
+
+"votre nom"
+(what-name ?_you [/pres])
+.
+"[comment vous vous appelez|quel est votre nom]"
+(what-name ?_you [/pres])
+:: parse-only
+.
+"ce qui s'est passé"
+(what-happened ?_I ?_then)
+.
+"[ce qui est arrivé|ce qui s'est passé exactement]"
+(what-happened ?_I ?_then)
+:: parse-only
+.

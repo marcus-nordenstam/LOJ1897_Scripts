@@ -27,3 +27,35 @@ verb berätta /past   = berättade
 ; Emotional / cognitive
 verb tycka /pres     = tycker
 verb tycka /past     = tyckte
+
+verb hitta  /pres = hittar
+verb hitta  /past = hittade
+verb hitta  /perf = hittat
+verb ligga  /pres = ligger
+verb ligga  /past = låg
+verb ligga  /perf = -
+verb stöta  /pres = stöter
+verb stöta  /past = stötte
+verb stöta  /perf = stött
+verb tända  /pres = tänder
+verb tända  /past = tände
+verb tända  /perf = tänt
+verb gå     /pres = går
+verb gå     /past = gick
+verb gå     /perf = gått
+verb komma  /pres = kommer
+verb komma  /past = kom
+verb komma  /perf = kommit
+verb kliva  /pres = kliver
+verb kliva  /past = klev
+verb kliva  /perf = klivit
+verb svänga /pres = svänger
+verb svänga /past = svängde
+verb svänga /perf = svängt
+verb vara   /perf = varit
+verb ha     /perf = haft
+
+aux /perf = ha
+verb *      /prog = *
+verb vara   /prog = -
+verb ha     /prog = -

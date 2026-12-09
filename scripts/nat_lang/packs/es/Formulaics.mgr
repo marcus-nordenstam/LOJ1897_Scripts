@@ -1,0 +1,169 @@
+; Formulaics.mgr - Spanish-pack formulaics (format: as en/Formulaics.mgr).
+
+:FORM
+
+"$title(KIND|/form|call) ++!"
+(formulaic opening-phrase urgent $title(KIND))
+:: realize-only
+.
+"¡Disculpe ++!"
+(formulaic opening-phrase urgent)
+:: realize-only
+.
+"¿Qué pasa?"                        (formulaic response urgent) .
+
+"¿Sí, $job(KIND) ++?"
+(formulaic response authority $job(KIND))
+:: realize-only
+.
+
+"$title(KIND) ++, $news(ST)"
+(formulaic addressed $title(KIND) (msg $news(ST)))
+:: realize-only
+.
+"$title(KIND) ++, $news(ST) ++. $more(ST)"
+(formulaic addressed $title(KIND) (msg $news(ST) $more(ST)))
+:: realize-only
+.
+
+"Adiós"
+(formulaic response farewell) :: realize-only .
+
+"es un hombre llamado $name(PNAME) ++, un $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+:: realize-only
+.
+"es un tal $name(PNAME) ++, un $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+:: realize-only colloquial
+.
+"es un hombre llamado $name(PNAME) ++, un $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+:: realize-only
+.
+"es un tal $name(PNAME) ++, un $rel(REL)"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+:: realize-only colloquial
+.
+"es un hombre llamado $name(PNAME) ++, $who(NP)"
+(formulaic identify $name(PNAME) $who(NP))
+:: realize-only
+.
+"es un tal $name(PNAME) ++, $who(NP)"
+(formulaic identify $name(PNAME) $who(NP))
+:: realize-only colloquial
+.
+"es un hombre llamado $name(PNAME)"
+(formulaic identify $name(PNAME))
+:: realize-only
+.
+"es un tal $name(PNAME)"
+(formulaic identify $name(PNAME))
+:: realize-only colloquial
+.
+
+"$name(FORM) ++. $job(FORM)"
+(formulaic self-introduction $name(FORM) $job(FORM))
+:: realize-only
+.
+"$name(FORM)"
+(formulaic self-introduction $name(FORM))
+:: realize-only
+.
+
+"$name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only
+.
+"me llamo $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only
+.
+"me llamo $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only courteous
+.
+"mi nombre es $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only elaborated
+.
+"soy $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only familiar
+.
+"soy $first(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only familiar
+.
+"$name(PNAME) ++, para servirle"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only colloquial
+.
+"$first(PNAME) ++. $name(PNAME)"
+(formulaic own-name $first(PNAME) $name(PNAME))
+:: realize-only colloquial
+.
+
+"soy $kind(KIND) en $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only
+.
+"soy $kind(KIND) aquí en $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only colloquial
+.
+"soy $kind(KIND) en $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only familiar
+.
+"$kind(KIND) ++, aquí en $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only colloquial
+.
+"$kind(KIND) ++, en $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only terse
+.
+"trabajo de $kind(KIND) para $org(NP)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+:: realize-only elaborated
+.
+"soy $kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only
+.
+"soy $kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only familiar
+.
+"$kind(KIND)"
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+:: realize-only terse
+.
+
+"nadie ++. Los únicos que vi fueron $who(NP)"
+(formulaic none-else $who(NP))
+:: realize-only
+.
+"nadie más ++. Solo $who(NP)"
+(formulaic none-else $who(NP))
+:: realize-only terse
+.
+
+"la luz era $light(KIND) ++, pero pude distinguir que $look(ST) ++. Y parecía que $unsure(ST)"
+(formulaic made-out $light(KIND) $look(ST) $unsure(ST))
+:: realize-only
+.
+"la luz era $light(KIND) ++, pero pude distinguir que $look(ST)"
+(formulaic made-out $light(KIND) $look(ST))
+:: realize-only
+.
+"parecía que $look(ST)"
+(formulaic looked-like $look(ST))
+:: realize-only
+.
+
+"que en paz descanse"
+(formulaic god-rest $who(NP))
+:: realize-only
+.

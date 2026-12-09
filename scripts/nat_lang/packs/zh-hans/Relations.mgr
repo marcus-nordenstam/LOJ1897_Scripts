@@ -1,0 +1,40 @@
+:PASSIVE_PNAME_REL
+"名字 叫"               /pres name              .
+"名字 曾 叫"            /past name              .
+
+
+:PASSIVE_NUM_REL
+"是"                    /past age               .
+
+
+:PASSIVE_REL
+"$rel(REL) 是"          /pres $rel(REL)         .
+"$rel(REL) 曾 是"       /past $rel(REL)         .
+
+
+:RELP
+"兄弟姐妹"              sibling                 .
+"父母"                  parent                  .
+"孩子 们"               child                   .
+"朋友 们"               friend                  .
+
+
+:REL
+"未婚妻"                fiancee                 .
+"配偶"                  spouse                  .
+"丈夫"                  spouse                  .
+"妻子"                  spouse                  .
+"母亲"                  mother                  .
+"妈妈"                  mother                  .
+"父亲"                  father                  .
+"爸爸"                  father                  .
+"父母"                  parent                  .
+"兄弟姐妹"              sibling                 .
+"孩子"                  child                   .
+"儿子"                  child                   .
+"女儿"                  child                   .
+"朋友"                  friend                  .
+"熟人"                  acquaintance            .
+"家"                    home                    .
+"性别"                  gender                  .
+"阶层"                  class-situation         .

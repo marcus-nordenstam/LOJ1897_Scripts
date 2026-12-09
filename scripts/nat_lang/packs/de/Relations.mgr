@@ -1,0 +1,40 @@
+:PASSIVE_PNAME_REL
+"heißt"                 /pres name              .
+"hieß"                  /past name              .
+
+
+:PASSIVE_NUM_REL
+"war"                   /past age               .
+
+
+:PASSIVE_REL
+"$rel(REL) ist"         /pres $rel(REL)         .
+"$rel(REL) war"         /past $rel(REL)         .
+
+
+:RELP
+"Geschwister"           sibling                 .
+"Eltern"                parent                  .
+"Kinder"                child                   .
+"Freunde"               friend                  .
+
+
+:REL
+"Verlobte"              fiancee                 .
+"Ehemann"               spouse                  .
+"Ehefrau"               spouse                  .
+"Mann"                  spouse                  .
+"Frau"                  spouse                  .
+"Mutter"                mother                  .
+"Vater"                 father                  .
+"Elternteil"            parent                  .
+"Geschwister"           sibling                 .
+"Kind"                  child                   .
+"Sohn"                  child                   .
+"Tochter"               child                   .
+"Freund"                friend                  .
+"Bekannter"             acquaintance            .
+"Bekannte"              acquaintance            .
+"Heimat"                home                    .
+"Geschlecht"            gender                  .
+"Schicht"               class-situation         .

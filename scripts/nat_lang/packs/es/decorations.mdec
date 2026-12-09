@@ -1,0 +1,86 @@
+; decorations.mdec - Spanish-pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
+
+decoration account-opener:
+  position: prefix
+  narrative:yes         -> "Bueno, "
+  narrative:yes         -> "Pues mire, " :: colloquial
+  narrative:yes         -> "" :: terse
+  *                     -> ""
+decoration seen-by:
+  position: prefix
+  scope: beat
+  seen:yes              -> "Vi a "
+  seen:yes              -> "Alcancé a ver a " :: colloquial
+  seen:yes              -> "Observé a " :: elaborated
+  *                     -> ""
+decoration sequel:
+  position: prefix
+  scope: beat
+  sequel:yes            -> "Luego "
+  *                     -> ""
+decoration seen-far:
+  position: suffix
+  scope: beat
+  seen:distant          -> ", a cierta distancia"
+  seen:distant          -> ", un poco lejos" :: colloquial
+  seen:far              -> ", a lo lejos"
+  seen:near             -> ", muy cerca"
+  *                     -> ""
+decoration again:
+  position: act
+  scope: beat
+  again:yes             -> " otra vez"
+  *                     -> ""
+decoration times:
+  position: act
+  scope: beat
+  times:2               -> " dos veces"
+  times:3               -> " tres veces"
+  times:4+              -> " varias veces"
+  *                     -> ""
+decoration habit:
+  position: suffix
+  scope: beat
+  habit:yes             -> ", como de costumbre"
+  *                     -> ""
+decoration hedge:
+  position: suffix
+  scope: beat
+  subject:distrust      -> ", si es que eso vale de algo"
+  subject:rely          -> ", de eso puede estar seguro"
+  *                     -> ""
+decoration certainty:
+  position: suffix
+  scope: beat
+  certainty:likely      -> ", creo"
+  certainty:maybe       -> ", me parece, aunque no podría jurarlo"
+  *                     -> ""
+decoration told:
+  position: suffix
+  scope: beat
+  told:listener         -> ""
+  told:yes              -> ", según me han dicho"
+  *                     -> ""
+decoration told-by-you:
+  position: prefix
+  scope: beat
+  told:listener         -> "usted me dijo que "
+  *                     -> ""
+decoration address_form:
+  position: vocative
+  formality:deferential address:lord-vocative -> ", mi señor"
+  formality:deferential address:lady-vocative -> ", mi señora"
+  formality:deferential -> ", $address"
+  formality:formal address:lord-vocative -> ", mi señor"
+  formality:formal address:lady-vocative -> ", mi señora"
+  formality:formal address:grace-vocative -> ", excelencia"
+  formality:formal      -> ", $address"
+  formality:formal      -> ""
+  listener:adore        -> ", amigo mío"
+  listener:detest       -> ", miserable"
+  *                     -> ""
+decoration softener:
+  position: prefix
+  formality:deferential -> "Perdone, pero "
+  listener:wary         -> "Perdone, pero "
+  *                     -> ""

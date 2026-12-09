@@ -1,113 +1,430 @@
-; -----------------------------------------------------------------------------
-; segmentation.mseg - Thai-pack segmenter dictionary (Phase 8).
-;
-; Same longest-match scheme as packs/ja/segmentation.mseg - the dictionary
-; IS the bounded vocabulary the player can type in Thai script. v1 covers
-; every token the Thai .mgr files emit, plus a small parser-helper set
-; (question particles, common copulas).
-;
-; v1 known parse limitation: Thai numerals (ยี่สิบสี่) aren't in the
-; dictionary so they over-segment. The matcher's NUM class doesn't accept
-; Thai-digit input in v1 - the player should use ASCII digits for numeric
-; fields. Generation emits Thai numerals freely.
-;
-; Hot-reloadable via Talkie's "Reload .mseg" button.
-; -----------------------------------------------------------------------------
+; segmentation.mseg - the Thai words, each with its IPA reading (Merlin segmentation.h,
+; speech_reading.h): `<word> <IPA>`, syllables apart by `.`, tones as diacritics (mid
+; unmarked, low à, falling â, high á, rising ǎ). It is also the segmenter's dictionary for
+; what the player types: the longest word at each point is cut, so a production writes its
+; words as this list cuts them. Names are in names.mname.
 
-; === Verbal phrases (longest first - longest-match wins) ===
-เกี่ยวกับ
-ทำงาน
-เคยเป็น
-เคยรัก
-เสียใจ
-ดีใจ
-สนใจ
-ครับ
-ค่ะ
+; Pronouns and people
+ผม              pʰǒm
+ดิฉัน            dì.tɕʰǎn
+ฉัน             tɕʰǎn
+คุณ             kʰun
+เขา             kʰǎw
+เธอ             tʰɤː
+พวกเขา          pʰûak.kʰǎw
+มัน             man
+ตัว             tua
+ตัวเอง          tua.ʔeːŋ
+ตัวคุณเอง        tua.kʰun.ʔeːŋ
+นี่             nîː
+นั่น            nân
+นี้             níː
+นั้น            nán
+โน้น            nóːn
+ใคร             kʰraj
+คน              kʰon
+ผู้             pʰûː
+ผู้ชาย           pʰûː.tɕʰaːj
+ผู้หญิง          pʰûː.jǐŋ
+ชาย             tɕʰaːj
+หญิง            jǐŋ
+ศพ              sòp
+สารวัตร          sǎː.ra.wát
+หมวด            mùat
+หมอ             mɔ̌ː
+ท่าน            tʰâːn
+ใต้เท้า          tâj.tʰáːw
+คุณนาย          kʰun.naːj
+คุณหญิง          kʰun.jǐŋ
+คุณหนู           kʰun.nǔː
+คุณพ่อ           kʰun.pʰɔ̂ː
+คุณแม่           kʰun.mɛ̂ː
+บาทหลวง         bàːt.lǔaŋ
+ศาสตราจารย์       sàːt.traː.tɕaːn
+เซอร์            sɤː
+เลดี้            leː.dîː
+ลอร์ด           lɔ̂ːt
+กัปตัน           kàp.tan
+นักสืบ           nák.sɯ̀ːp
+ตำรวจ           tam.rùat
+คนรู้จัก          kʰon.rúː.tɕàk
+เพื่อน           pʰɯ̂an
+แขก             kʰɛ̀ːk
+ลูก             lûːk
+ลูกชาย          lûːk.tɕʰaːj
+ลูกสาว          lûːk.sǎːw
+ลูกน้อง          lûːk.nɔ́ːŋ
+ลูกศิษย์          lûːk.sìt
+แม่             mɛ̂ː
+พ่อ             pʰɔ̂ː
+พ่อแม่           pʰɔ̂ː.mɛ̂ː
+พี่น้อง           pʰîː.nɔ́ːŋ
+สามี            sǎː.miː
+ภรรยา           pʰan.ra.jaː
+คู่สมรส          kʰûː.sǒm.rót
+คู่หมั้น          kʰûː.mân
 
-; === Demonstratives / phrasal openers ===
-ผู้ล่วงลับ
-บอก ฉัน
-เล่า เรื่อง
-ให้ ฉัน ฟัง
-ที่ มี
-เรื่อง
+; Particles, conjunctions and little words
+ครับ            kʰráp
+ค่ะ             kʰâʔ
+คะ              kʰáʔ
+นะ              náʔ
+หน่อย           nɔ̀j
+เอ่อ            ʔɤ̀ː
+คือ             kʰɯː
+ว่า             wâː
+และ             lɛ́ʔ
+กับ             kàp
+หรือ            rɯ̌ː
+แต่             tɛ̀ː
+ก็              kɔ̂ː
+แล้ว            lɛ́ːw
+เลย             lɤːj
+ด้วย            dûaj
+แค่             kʰɛ̂ː
+เท่า            tʰâw
+อีก             ʔìːk
+อื่น            ʔɯ̀ːn
+บ้าง            bâːŋ
+ไหม             mǎj
+ไหน             nǎj
+อะไร            ʔa.raj
+อย่างไร          jàːŋ.raj
+ยังไง           jaŋ.ŋaj
+อย่าง           jàːŋ
+ไม่             mâj
+ใช่             tɕʰâj
+ได้             dâj
+จะ              tɕàʔ
+กำลัง           kam.laŋ
+เคย             kʰɤːj
+เพื่อ           pʰɯ̂a
+ของ             kʰɔ̌ːŋ
+ให้             hâj
+ที่             tʰîː
+ที่นั่น          tʰîː.nân
+ใน              naj
+บน              bon
+จาก             tɕàːk
+ตาม             taːm
+สู่             sùː
+ยัง             jaŋ
+ถึง             tʰɯ̌ŋ
+หมายถึง          mǎːj.tʰɯ̌ŋ
+ข้าง            kʰâːŋ
+นอก             nɔ̂ːk
+ต่อ             tɔ̀ː
+ก่อน            kɔ̀ːn
+หลัง            lǎŋ
+สัก             sàk
+หลาย            lǎːj
+ครั้ง            kʰráŋ
+มาก             mâːk
+พอ              pʰɔː
+พอสมควร         pʰɔː.sǒm.kʰuan
+ห่าง            hàːŋ
+ไกล             klaj
+ใกล้            klâj
+เหมือน          mɯ̌an
+ขอ              kʰɔ̌ː
+โทษ             tʰôːt
+ไอ้             ʔâj
+ชั่ว             tɕʰûa
+กัน             kan
+ราว             raːw
+ประมาณ          pra.maːn
+ประจำ           pra.tɕam
 
-; === Sentinels ===
-ไม่ทราบ
-ไม่แน่ใจ
-ไม่มี
-ใช่
-ไม่
+; Verbs
+เป็น            pen
+เคยเป็น          kʰɤːj.pen
+มี              miː
+อยู่             jùː
+ไป              paj
+มา              maː
+เดิน            dɤːn
+ก้าว            kâːw
+เลี้ยว           líaw
+ออก             ʔɔ̀ːk
+เข้า             kʰâw
+ขึ้น             kʰɯ̂n
+กลับ            klàp
+เจอ             tɕɤː
+พบ              pʰóp
+จุด             tɕùt
+นอน             nɔːn
+จม              tɕom
+ปัก             pàk
+เห็น            hěn
+เหลือบ          lɯ̀ap
+สังเกต          sǎŋ.kèːt
+มอง             mɔːŋ
+ดู              duː
+เกิด            kɤ̀ːt
+เล่า            lâw
+บอก             bɔ̀ːk
+ฟัง             faŋ
+ถาม             tʰǎːm
+ตอบ             tɔ̀ːp
+ช่วย            tɕʰûaj
+บรรยาย          ban.jaːj
+ทราบ            sâːp
+รู้              rúː
+รู้จัก            rúː.tɕàk
+คิด             kʰít
+เชื่อ            tɕʰɯ̂a
+สาบาน          sǎː.baːn
+ได้ยิน           dâj.jin
+อยาก            jàːk
+เรียก           rîak
+ชื่อ             tɕʰɯ̂ː
+ชื่อเดิม          tɕʰɯ̂ː.dɤːm
+ทำ              tʰam
+ทำงาน           tʰam.ŋaːn
+ทำบุญ           tʰam.bun
+คุย             kʰuj
+ทัก             tʰák
+แจ้ง            tɕɛ̂ːŋ
+รัก             rák
+ชอบ             tɕʰɔ̂ːp
+ดีใจ            diː.tɕaj
+เสียใจ          sǐa.tɕaj
+โกรธ            kròːt
+กลัว            klua
+สนใจ            sǒn.tɕaj
+ลา              laː
+กิน             kin
+ซื้อ             sɯ́ː
+ขน              kʰǒn
+เอา             ʔaw
+หยิบ            jìp
+เก็บ            kèp
+ส่ง              sòŋ
+หา              hǎː
+สืบ             sɯ̀ːp
+ไถ่             tʰàj
+รับ             ráp
+ต้อนรับ          tɔ̂ːn.ráp
+เชิญ            tɕʰɤːn
+แนะนำ           nɛ́ʔ.nam
+ร่วม            rûam
+สมัคร           sa.màk
+รวบรวม          rûap.ruam
+เขียน           kʰǐan
+อ่าน            ʔàːn
+ตัดสิน          tàt.sǐn
+ปล่อย           plɔ̀j
+เช่า             tɕʰâw
+ลง              loŋ
+ติด             tìt
+เปิด            pɤ̀ːt
+เติม            tɤːm
+ตรวจ            trùat
+นับ             náp
+พัก             pʰák
+ผ่อน            pʰɔ̀ːn
+ปลีก            plìːk
+ไล่             lâj
+ย้าย            jáːj
+ข้าม            kʰâːm
+ฝัง             fǎŋ
+ดูแล            duː.lɛː
+คลอด            kʰlɔ̂ːt
+ชก              tɕʰók
+ต่อย            tɔ̀j
+ดื่ม             dɯ̀ːm
+เล่น            lên
+เลี้ยง           líaŋ
+วาง             waːŋ
+ใช้             tɕʰáj
+กู้              kûː
+จัดการ          tɕàt.kaːn
+แต่งงาน         tɛ̀ŋ.ŋaːn
 
-; === Pronouns ===
-ดิฉัน
-ฉัน
-ผม
-คุณ
-เธอ
+; Things, places and what they are like
+บ้าน            bâːn
+ร้าน            ráːn
+ห้อง            hɔ̂ŋ
+ตึก             tɯ̀k
+โบสถ์           bòːt
+ถนน             tʰa.nǒn
+ซอย             sɔːj
+ตรอก            trɔ̀ːk
+ทาง             tʰaːŋ
+สถานที่          sa.tʰǎːn.tʰîː
+ประเทศ          pra.tʰêːt
+ต่าง             tàːŋ
+ตะเกียง          ta.kiaŋ
+ไฟ              faj
+เลือด           lɯ̂at
+กอง             kɔːŋ
+อีเต้อ           ʔiː.tɤ̂ː
+สุคติ            sù.kʰa.tìʔ
+งาน             ŋaːn
+เงิน            ŋɤn
+หนี้             nîː
+ข้าว            kʰâːw
+ครัว            kʰrua
+เหล้า           lâw
+จดหมาย          tɕòt.mǎːj
+หนังสือ          nǎŋ.sɯ̌ː
+เอกสาร          ʔèːk.ka.sǎːn
+ประกาศ          pra.kàːt
+ใบ              baj
+คำ              kʰam
+แผน             pʰɛ̌ːn
+ข่าว            kʰàːw
+เรื่อง           rɯ̂aŋ
+ธุระ            tʰú.ráʔ
+ส่วนตัว          sùan.tua
+มรดก            mɔː.ra.dòk
+การ             kaːn
+พนัน            pʰa.nan
+ความ            kʰwaːm
+ความสนใจ        kʰwaːm.sǒn.tɕaj
+ความสัมพันธ์      kʰwaːm.sǎm.pʰan
+ลักษณะ          lák.sa.nàʔ
+หน้าตา          nâː.taː
+รูปร่าง          rûːp.râːŋ
+อายุ             ʔaː.júʔ
+ปี              piː
+เพศ             pʰêːt
+ชนชั้น           tɕʰon.tɕʰán
+ชั้น             tɕʰán
+ล่วงลับ          lûaŋ.láp
+ใจ              tɕaj
+แน่             nɛ̂ː
+สลัว            sa.lǔa
+มืด             mɯ̂ːt
+สว่าง           sa.wàːŋ
+สูง             sǔːŋ
+เตี้ย            tîa
+ปานกลาง         paːn.klaːŋ
+มั่นคง           mân.kʰoŋ
+กะเผลก          ka.pʰlèːk
+ลาก             lâːk
+เท              tʰeː
+โซเซ            soː.seː
+ใหญ่            jàj
+กลาง            klaːŋ
 
-; === Possessive particle ===
-ของ
+; Time
+วัน             wan
+วันนี้           wan.níː
+เมื่อ            mɯ̂a
+เมื่อวาน         mɯ̂a.waːn
+เมื่อวานซืน      mɯ̂a.waːn.sɯːn
+พรุ่งนี้          pʰrûŋ.níː
+คืน             kʰɯːn
+กลางคืน         klaːŋ.kʰɯːn
+กลางดึก         klaːŋ.dɯ̀k
+ค่ำ              kʰâm
+เช้า             tɕʰáːw
+บ่าย            bàːj
+เย็น            jen
+เที่ยง           tʰîaŋ
+ตอน             tɔːn
+ช่วง            tɕʰûaŋ
+เวลา            weː.laː
+โมง             moːŋ
+ครึ่ง            kʰrɯ̂ŋ
+นาที            naː.tʰiː
+สัปดาห์          sàp.daː
+สิ้น             sîn
+หน้า            nâː
+จันทร์           tɕan
+อังคาร          ʔaŋ.kʰaːn
+พุธ             pʰút
+พฤหัสบดี         pʰa.rɯ́.hàt.sa.bɔː.diː
+ศุกร์            sùk
+เสาร์            sǎw
+อาทิตย์          ʔaː.tʰít
 
-; === Copulas / state verbs ===
-คือ
-เป็น
-อยู่
-มี
-รัก
-ชอบ
-โกรธ
-กลัว
+มกราคม          mók.ka.raː.kʰom
+กุมภาพันธ์        kum.pʰaː.pʰan
+มีนาคม          miː.naː.kʰom
+เมษายน          meː.sǎː.jon
+พฤษภาคม         pʰrɯ́t.sa.pʰaː.kʰom
+มิถุนายน         mí.tʰù.naː.jon
+กรกฎาคม         ka.rák.ka.daː.kʰom
+สิงหาคม          sǐŋ.hǎː.kʰom
+กันยายน          kan.jaː.jon
+ตุลาคม           tù.laː.kʰom
+พฤศจิกายน        pʰrɯ́t.sa.tɕì.kaː.jon
+ธันวาคม          tʰan.waː.kʰom
 
-; === Kinship (long forms first so พ่อแม่ beats พ่อ) ===
-คุณแม่
-คุณพ่อ
-พ่อแม่
-พี่ชายและน้องชาย
-พี่สาวและน้องสาว
-ลูกพี่ลูกน้อง
-เพื่อนบ้าน
-เพื่อน ๆ
-ลูก ๆ
-พี่น้อง
-พี่ชาย
-น้องชาย
-พี่สาว
-น้องสาว
-คู่หมั้น
-คู่สมรส
-ภรรยา
-ลูกชาย
-ลูกสาว
-สามี
-เพื่อน
-ศัตรู
-แม่
-พ่อ
-ลูก
-ย่า
-ยาย
-ปู่
-ตา
+; Numbers
+ศูนย์            sǔːn
+หนึ่ง            nɯ̀ŋ
+สอง             sɔ̌ːŋ
+สาม             sǎːm
+สี่              sìː
+ห้า             hâː
+หก              hòk
+เจ็ด             tɕèt
+แปด             pɛ̀ːt
+เก้า             kâw
+สิบ             sìp
+ยี่              jîː
+เอ็ด             ʔèt
+ร้อย            rɔ́ːj
 
-; === Counter / generic nouns ===
-บ้านเกิด
-ชนชั้น
-อายุ
-ชื่อ
-ชื่อเดิม
-บ้าน
-เพศ
-คน
-ปี
-
-; === Plural-marked / collective forms used by KIND_PLUR ===
-ความสัมพันธ์
-ความสนใจ
-
-; === Demonstrative / linking ===
-นี่
-นั่น
-ที่
-และ
+; Kind words: jobs, nations, classes, interests
+คนจุดตะเกียง     kʰon.tɕùt.ta.kiaŋ
+บรรณาธิการ       ban.naː.tʰí.kaːn
+ช่าง             tɕʰâːŋ
+พิมพ์            pʰim
+พิมพ์ดีด          pʰim.dìːt
+นัก             nák
+นาย             naːj
+ธนาคาร          tʰa.naː.kʰaːn
+เจ้าของ          tɕâw.kʰɔ̌ːŋ
+ที่ดิน           tʰîː.din
+อุตสาหกรรม       ʔùt.sǎː.ha.kam
+ครู             kʰruː
+พ่อค้า           pʰɔ̂ː.kʰáː
+เภสัชกร          pʰeː.sàt.tɕʰa.kɔːn
+ทนายความ        tʰa.naːj.kʰwaːm
+แพทย์           pʰɛ̂ːt
+ศัลยแพทย์        sǎn.ja.pʰɛ̂ːt
+เสมียน          sa.mǐan
+วิศวกร          wít.sa.wa.kɔːn
+พนักงาน         pʰa.nák.ŋaːn
+เสิร์ฟ           sɤ̀ːp
+ตัด             tàt
+เสื้อ            sɯ̂a
+หมวก            mùak
+ขนมปัง          kʰa.nǒm.paŋ
+ชาวนา           tɕʰaːw.naː
+ชาวสวน          tɕʰaːw.sǔan
+พยาบาล          pʰa.jaː.baːn
+สาวใช้          sǎːw.tɕʰáj
+บาร์เทนเดอร์     baː.tʰen.dɤ̂ː
+โรงงาน          roːŋ.ŋaːn
+เจ้าหน้าที่       tɕâw.nâː.tʰîː
+ไอริช           ʔaj.rìt
+อังกฤษ          ʔaŋ.krìt
+ฝรั่งเศส         fa.ràŋ.sèːt
+เซนต์เรเวียน     sen.reː.wian
+แรงงาน          rɛːŋ.ŋaːn
+วรรณกรรม        wan.na.kam
+ดนตรี           don.triː
+ละคร            la.kʰɔːn
+ขี่              kʰìː
+ม้า             máː
+ประวัติศาสตร์     pra.wàt.tì.sàːt
+วิทยาศาสตร์       wít.tʰa.jaː.sàːt
+ลัทธิ            lát.tʰíʔ
+จิตวิญญาณ        tɕìt.win.jaːn
+ศาสนา           sàːt.sa.nǎː
+เก่า             kàw
+กีฬา            kiː.laː
+สิทธิ            sìt.tʰíʔ
+เลือกตั้ง         lɯ̂ak.tâŋ
+คริกเก็ต         kʰrík.kèt
+พาย             pʰaːj
+เรือ             rɯa
+รักบี้           rák.bîː
+แข่ง            kʰɛ̀ŋ
+เอง             ʔeːŋ
+เรียน           rian

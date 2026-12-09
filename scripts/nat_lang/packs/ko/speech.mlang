@@ -1,0 +1,17 @@
+; speech.mlang - how the Korean pack joins and closes what it says (Merlin speech_config.h).
+; fuse: svo | japanese | thai | none - how two clauses about one subject are said as one.
+
+fuse:          none
+list-two:      ", 그리고 "
+list-final:    ", 그리고 "
+list-sep:      ", "
+token-space:   " "
+sentence-case: no
+sentence-end:  "."
+question-end:  "?"
+sequence:      ". 그다음에 "
+segmented:     yes
+particles:     hangul
+name-joiner:   " "
+reader:        hangul
+name:             "한국어"

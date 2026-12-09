@@ -1,0 +1,143 @@
+; kinds.mkind - Simplified Chinese pack kind words: `<ontology kind>[.<form>] <word>`.
+
+irish           爱尔兰
+english         英格兰
+french          法国
+st-revieran     圣里维耶
+
+upper           上流
+middle          中产
+lower           工人
+
+literature      文学
+music           音乐
+theatre-art     戏剧
+riding          骑马
+history         历史
+science         科学
+spiritualism    通灵术
+religion        宗教
+antiques        古董
+sports          体育
+suffrage-cause  妇女选举权
+
+cricket         板球
+rowing          赛艇
+rugby           橄榄球
+horse-racing    赛马
+
+editor          编辑
+printer         印刷工
+journalist      记者
+banker          银行家
+landlord        房东
+industrialist   实业家
+principal       校长
+merchant        商人
+apothecary-job  药剂师
+proprietor      店主
+solicitor       律师
+physician       医生
+priest          牧师
+clerk           职员
+teacher         教师
+engineer        工程师
+surgeon         外科医生
+typist          打字员
+barber          理发师
+gardener        园丁
+cook            厨师
+farmer          农民
+nurse           护士
+steward         管家
+shop-clerk      店员
+waiter          侍者
+maid            女仆
+bartender       酒保
+factory-worker  工厂工人
+house-agent     房产经纪人
+official        官员
+hatmaker        制帽匠
+tailor          裁缝
+baker           面包师
+lamplighter     点灯人
+detective       警探
+police          警察
+
+male            男
+female          女
+
+gambling        赌博
+alcohol         酒
+
+mother          母亲
+father          父亲
+parent          父母
+sibling         兄弟姐妹
+brother         兄弟
+sister          姐妹
+child           孩子
+son             儿子
+daughter        女儿
+spouse          配偶
+husband         丈夫
+wife            妻子
+fiancee         未婚妻
+friend          朋友
+neighbour       邻居
+acquaintance    熟人
+
+mister-honorific              先生
+missus-honorific              太太
+miss-honorific                小姐
+doctor-honorific              医生
+reverend-honorific            牧师
+constable-honorific           警员
+inspector-honorific           探长
+professor-honorific           教授
+sir-honorific                 爵士
+captain-honorific             上尉
+sir-vocative                  先生
+madam-vocative                夫人
+miss-vocative                 小姐
+lord-vocative                 大人
+lady-vocative                 夫人
+grace-vocative                阁下
+doctor-vocative               医生
+reverend-vocative             牧师
+
+road                          街
+road.def                      大街
+street                        街
+street.def                    那条街
+row-road                      街
+row-road.def                  那条街
+lane                          小巷
+lane.def                      小巷
+alley                         窄巷
+alley.def                     窄巷
+passage-road                  巷子
+passage-road.def              巷子
+path                          小路
+path.def                      小路
+street-light                  路灯
+street-light.def              路灯
+town-org                      镇
+
+human                         人
+blood                         血
+pickaxe                       鹤嘴锄
+pickaxe.indef                 一把鹤嘴锄
+back                          背
+back.def                      背
+
+dim                           暗
+dark                          昏暗
+bright                        亮
+tall                          很高
+short                         很矮
+medium-height                 中等
+steady                        很稳
+limping                       一瘸一拐的
+shuffling                     拖着脚
+drunken-stagger               东倒西歪的

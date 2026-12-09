@@ -21,6 +21,7 @@
 ; gives no value left out.
 (define-func speaker-voice ()
   (concat (voice-pair schooling (schooling-band))
+          (voice-pair sex (any {@self gender ?}).target)
           (voice-pair class (any {@self class-situation ?}).target)
           (voice-pair nationality (any {@self nationality ?}).target)
           (voice-pair cog (any {@self cognitive-style ?}).target)
