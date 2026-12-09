@@ -340,16 +340,17 @@
   ; focus rides in the belief's aux field. See Docs/emotion/emotion_system.md.
   ; A grief, a grievance, a guilt, a fear, a disgrace or a humiliation is a trouble a man may tell one
   ; he trusts, and risky to tell. Humiliation is degradation at another's hands, which drives revenge
-  ; where shame, a judgement of oneself, drives withdrawal.
+  ; where shame, a judgement of oneself, drives withdrawal. A downcast feeling casts his eyes down as he
+  ; says what stirs it.
   (emotion
     (.. joy pride hope relief gratitude affection envy jealousy disgust contempt)
-    (grief (.flags trouble-telling risky-telling))
-    (distress (.flags trouble-telling risky-telling))
+    (grief (.flags trouble-telling risky-telling downcast))
+    (distress (.flags trouble-telling risky-telling downcast))
     (anger (.flags trouble-telling risky-telling))
     (fear (.flags trouble-telling risky-telling))
-    (shame (.flags trouble-telling risky-telling))
-    (guilt (.flags trouble-telling risky-telling))
-    (humiliation (.flags trouble-telling risky-telling))
+    (shame (.flags trouble-telling risky-telling downcast))
+    (guilt (.flags trouble-telling risky-telling downcast))
+    (humiliation (.flags trouble-telling risky-telling downcast))
     ; admiration: positive esteem - looking UP at competence / honour /
     ; virtue (the sibling of contempt). Minted by honour-act; the Class I
     ; stance coupling routes it to esteem+.
