@@ -15,4 +15,3 @@ sequence:      ", dann "
 sequence-inverts: yes
 segmented:        no
 name:             "Deutsch"
-reader:           german

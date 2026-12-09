@@ -13,5 +13,4 @@ question-end:  "？"
 sequence:      "。それから、"
 segmented:     yes
 name-joiner:   "・"
-reader:        kana
 name:             "日本語"

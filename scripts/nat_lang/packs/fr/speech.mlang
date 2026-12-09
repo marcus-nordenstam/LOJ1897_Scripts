@@ -14,4 +14,3 @@ question-end:  " ?"
 sequence:      ", puis "
 segmented:     no
 name:             "Français"
-reader:           french

@@ -15,4 +15,3 @@ sequence:      ", sedan "
 sequence-inverts: yes
 segmented:        no
 name:             "Svenska"
-reader:           swedish

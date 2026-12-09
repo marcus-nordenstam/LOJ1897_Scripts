@@ -1,0 +1,103 @@
+; reading.mrule - how Korean (each Hangul syllable folded to its initial, medial and final letters) is read aloud (Merlin speech_reading.h): letter classes, where the
+; stress falls, and rules `rule: <letters> [/ <left> _ <right>] [stressed|unstressed] -> <phonemes>`,
+; the longest letters that match in context read first, ties to the rule written first.
+
+fold: hangul
+stress: first
+class V: ᅡ ᅢ ᅣ ᅤ ᅥ ᅦ ᅧ ᅨ ᅩ ᅪ ᅫ ᅬ ᅭ ᅮ ᅯ ᅰ ᅱ ᅲ ᅳ ᅴ ᅵ
+onset: tɕ
+
+rule: ᆨᄋ -> k
+rule: ᆩᄋ -> k
+rule: ᆪᄋ -> s
+rule: ᆫᄋ -> n
+rule: ᆬᄋ -> tɕ
+rule: ᆭᄋ -> n
+rule: ᆮᄋ -> t
+rule: ᆯᄋ -> ɾ
+rule: ᆰᄋ -> k
+rule: ᆱᄋ -> m
+rule: ᆲᄋ -> p
+rule: ᆳᄋ -> s
+rule: ᆴᄋ -> tʰ
+rule: ᆵᄋ -> pʰ
+rule: ᆶᄋ -> ɾ
+rule: ᆷᄋ -> m
+rule: ᆸᄋ -> p
+rule: ᆹᄋ -> s
+rule: ᆺᄋ -> s
+rule: ᆻᄋ -> s
+rule: ᆼᄋ -> ŋ
+rule: ᆽᄋ -> tɕ
+rule: ᆾᄋ -> tɕʰ
+rule: ᆿᄋ -> kʰ
+rule: ᇀᄋ -> tʰ
+rule: ᇁᄋ -> pʰ
+rule: ᇂᄋ -> 
+rule: ᄀ -> k
+rule: ᄁ -> k
+rule: ᄂ -> n
+rule: ᄃ -> t
+rule: ᄄ -> t
+rule: ᄅ -> ɾ
+rule: ᄆ -> m
+rule: ᄇ -> p
+rule: ᄈ -> p
+rule: ᄉ -> s
+rule: ᄊ -> s
+rule: ᄋ -> 
+rule: ᄌ -> tɕ
+rule: ᄍ -> tɕ
+rule: ᄎ -> tɕʰ
+rule: ᄏ -> kʰ
+rule: ᄐ -> tʰ
+rule: ᄑ -> pʰ
+rule: ᄒ -> h
+rule: ᅡ -> a
+rule: ᅢ -> ɛ
+rule: ᅣ -> ja
+rule: ᅤ -> jɛ
+rule: ᅥ -> ʌ
+rule: ᅦ -> e
+rule: ᅧ -> jʌ
+rule: ᅨ -> je
+rule: ᅩ -> o
+rule: ᅪ -> wa
+rule: ᅫ -> wɛ
+rule: ᅬ -> we
+rule: ᅭ -> jo
+rule: ᅮ -> u
+rule: ᅯ -> wʌ
+rule: ᅰ -> we
+rule: ᅱ -> wi
+rule: ᅲ -> ju
+rule: ᅳ -> ɯ
+rule: ᅴ -> ɰi
+rule: ᅵ -> i
+rule: ᆨ -> k
+rule: ᆩ -> k
+rule: ᆪ -> k
+rule: ᆫ -> n
+rule: ᆬ -> n
+rule: ᆭ -> n
+rule: ᆮ -> t
+rule: ᆯ -> l
+rule: ᆰ -> k
+rule: ᆱ -> m
+rule: ᆲ -> l
+rule: ᆳ -> l
+rule: ᆴ -> l
+rule: ᆵ -> p
+rule: ᆶ -> l
+rule: ᆷ -> m
+rule: ᆸ -> p
+rule: ᆹ -> p
+rule: ᆺ -> t
+rule: ᆻ -> t
+rule: ᆼ -> ŋ
+rule: ᆽ -> t
+rule: ᆾ -> t
+rule: ᆿ -> k
+rule: ᇀ -> t
+rule: ᇁ -> p
+rule: ᇂ -> t

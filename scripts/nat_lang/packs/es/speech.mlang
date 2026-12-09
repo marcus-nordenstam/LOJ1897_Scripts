@@ -13,4 +13,3 @@ question-end:  "?"
 sequence:      ", luego "
 segmented:     no
 name:             "Español"
-reader:           spanish

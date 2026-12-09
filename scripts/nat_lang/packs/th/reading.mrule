@@ -1,0 +1,48 @@
+; reading.mrule - how Thai (readings in IPA) is read aloud (Merlin speech_reading.h): letter classes, where the
+; stress falls, and rules `rule: <letters> [/ <left> _ <right>] [stressed|unstressed] -> <phonemes>`,
+; the longest letters that match in context read first, ties to the rule written first.
+
+lexicon: yes
+copy-unruled: yes
+syllable-break: . -
+stress: last
+class V: a e i o u ɔ ɛ ɯ ɤ ə ɑ æ ɪ ʊ ɐ y ø œ à á â ǎ ā è é ê ě ē ì í î ǐ ī ò ó ô ǒ ō ù ú û ǔ ū
+onset: tɕ kr kl kw pr pl tr
+
+rule: à -> a
+rule: á -> a
+rule: â -> a
+rule: ǎ -> a
+rule: ā -> a
+rule: è -> e
+rule: é -> e
+rule: ê -> e
+rule: ě -> e
+rule: ē -> e
+rule: ì -> i
+rule: í -> i
+rule: î -> i
+rule: ǐ -> i
+rule: ī -> i
+rule: ò -> o
+rule: ó -> o
+rule: ô -> o
+rule: ǒ -> o
+rule: ō -> o
+rule: ù -> u
+rule: ú -> u
+rule: û -> u
+rule: ǔ -> u
+rule: ū -> u
+rule: ̀ -> 
+rule: ́ -> 
+rule: ̂ -> 
+rule: ̄ -> 
+rule: ̌ -> 
+rule: ̆ -> 
+rule: ̈ -> 
+rule: ˥ -> 
+rule: ˦ -> 
+rule: ˧ -> 
+rule: ˨ -> 
+rule: ˩ -> 

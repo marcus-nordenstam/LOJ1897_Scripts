@@ -1,0 +1,219 @@
+; reading.mrule - how Spanish is read aloud (Merlin speech_reading.h): letter classes, where the
+; stress falls, and rules `rule: <letters> [/ <left> _ <right>] [stressed|unstressed] -> <phonemes>`,
+; the longest letters that match in context read first, ties to the rule written first.
+
+stress: penult
+stress-last-after: a e i o u n s
+stress-written: á é í ó ú
+stressed-suffix: aa ae ao ea ee eo oa oe oo aas aes aos eas ees eos oas oes oos aan aen aon ean een eon oan oen oon ueo ueos uea ueas
+class V: a e i o u á é í ó ú ü à â ã ä å ā è ê ë ē ì î ï ī ò ô õ ö ø ō ù û ū æ œ
+class F: e i é í è ê ë ē ì î ï ī æ œ
+class C: b c d f g h j k l m n ñ p q r s t v w x z ç ß
+class X: b c d f g h j k l m ñ p q r t v w x y z ç ß
+class L: a e i o u á é í ó ú ü à â ã ä å ā è ê ë ē ì î ï ī ò ô õ ö ø ō ù û ū æ œ b c d f g h j k l m n ñ p q r s t v w x y z ç ß ý ÿ
+class B: b v p m
+class K: k g j q x c
+onset: pl pɾ pr pʁ bl bɾ br bʁ tl tɾ tr tʁ dl dɾ dr dʁ kl kɾ kr kʁ ɡl ɡɾ ɡr ɡʁ fl fɾ fr fʁ vl vɾ vr vʁ βl βɾ βr βʁ ðl ðɾ ðr ðʁ ɣl ɣɾ ɣr ɣʁ tʃ ts dʒ pf
+
+rule: méxico / # _ # -> ˈmexiko
+rule: texas / # _ # -> ˈtexas
+rule: whisky / # _ # -> ˈwiski
+rule: sándwich / # _ # -> ˈsanwitʃ
+
+rule: aa / _ {C} {L} stressed -> a ˈa
+rule: aa / _ {X} # stressed -> a ˈa
+rule: ae / _ {C} {L} stressed -> a ˈe
+rule: ae / _ {X} # stressed -> a ˈe
+rule: ao / _ {C} {L} stressed -> a ˈo
+rule: ao / _ {X} # stressed -> a ˈo
+rule: ea / _ {C} {L} stressed -> e ˈa
+rule: ea / _ {X} # stressed -> e ˈa
+rule: ee / _ {C} {L} stressed -> e ˈe
+rule: ee / _ {X} # stressed -> e ˈe
+rule: eo / _ {C} {L} stressed -> e ˈo
+rule: eo / _ {X} # stressed -> e ˈo
+rule: oa / _ {C} {L} stressed -> o ˈa
+rule: oa / _ {X} # stressed -> o ˈa
+rule: oe / _ {C} {L} stressed -> o ˈe
+rule: oe / _ {X} # stressed -> o ˈe
+rule: oo / _ {C} {L} stressed -> o ˈo
+rule: oo / _ {X} # stressed -> o ˈo
+rule: aá -> a ˈa
+rule: aé -> a ˈe
+rule: aí -> a ˈi
+rule: aó -> a ˈo
+rule: aú -> a ˈu
+rule: eá -> e ˈa
+rule: eé -> e ˈe
+rule: eí -> e ˈi
+rule: eó -> e ˈo
+rule: eú -> e ˈu
+rule: oá -> o ˈa
+rule: oé -> o ˈe
+rule: oí -> o ˈi
+rule: oó -> o ˈo
+rule: oú -> o ˈu
+rule: a -> a
+rule: á -> a
+rule: e -> e
+rule: é -> e
+rule: o -> o
+rule: ó -> o
+rule: í -> i
+rule: ú -> u
+rule: à -> a
+rule: â -> a
+rule: ã -> a
+rule: ä -> a
+rule: å -> a
+rule: ā -> a
+rule: è -> e
+rule: ê -> e
+rule: ë -> e
+rule: ē -> e
+rule: æ -> e
+rule: œ -> e
+rule: ò -> o
+rule: ô -> o
+rule: õ -> o
+rule: ö -> o
+rule: ø -> o
+rule: ō -> o
+rule: i / _ {V} -> j
+rule: i / _ y # -> j
+rule: i / _ y {C} -> j
+rule: i -> i
+rule: ì / _ {V} -> j
+rule: ì / _ y # -> j
+rule: ì / _ y {C} -> j
+rule: ì -> i
+rule: î / _ {V} -> j
+rule: î / _ y # -> j
+rule: î / _ y {C} -> j
+rule: î -> i
+rule: ï / _ {V} -> j
+rule: ï / _ y # -> j
+rule: ï / _ y {C} -> j
+rule: ï -> i
+rule: ī / _ {V} -> j
+rule: ī / _ y # -> j
+rule: ī / _ y {C} -> j
+rule: ī -> i
+rule: u / _ {V} -> w
+rule: u / _ y # -> w
+rule: u / _ y {C} -> w
+rule: u -> u
+rule: ü / _ {V} -> w
+rule: ü / _ y # -> w
+rule: ü / _ y {C} -> w
+rule: ü -> u
+rule: ù / _ {V} -> w
+rule: ù / _ y # -> w
+rule: ù / _ y {C} -> w
+rule: ù -> u
+rule: û / _ {V} -> w
+rule: û / _ y # -> w
+rule: û / _ y {C} -> w
+rule: û -> u
+rule: ū / _ {V} -> w
+rule: ū / _ y # -> w
+rule: ū / _ y {C} -> w
+rule: ū -> u
+rule: y / # _ # -> ˈi
+rule: y / _ {V} -> j
+rule: y -> i
+rule: ý / # _ # -> ˈi
+rule: ý / _ {V} -> j
+rule: ý -> i
+rule: ÿ / # _ # -> ˈi
+rule: ÿ / _ {V} -> j
+rule: ÿ -> i
+
+rule: b / b _ ->
+rule: d / d _ ->
+rule: f / f _ ->
+rule: g / g _ ->
+rule: j / j _ ->
+rule: k / k _ ->
+rule: m / m _ ->
+rule: n / n _ ->
+rule: ñ / ñ _ ->
+rule: p / p _ ->
+rule: s / s _ ->
+rule: t / t _ ->
+rule: v / v _ ->
+rule: w / w _ ->
+rule: x / x _ ->
+rule: z / z _ ->
+rule: b / # _ -> b
+rule: b / m _ -> b
+rule: b / n _ -> b
+rule: b -> β
+rule: v / # _ -> b
+rule: v / m _ -> b
+rule: v / n _ -> b
+rule: v -> β
+rule: ch / _ {V} -> tʃ
+rule: ch / _ y # -> tʃ
+rule: ch / _ y {C} -> tʃ
+rule: ch -> k
+rule: ck -> k
+rule: c / _ {F} -> θ
+rule: c -> k
+rule: ç / _ {F} -> θ
+rule: ç -> k
+rule: d / # _ -> d
+rule: d / m _ -> d
+rule: d / n _ -> d
+rule: d / l _ -> d
+rule: d -> ð
+rule: f -> f
+rule: ngu / _ {F} stressed -> ŋ ˈɡ
+rule: nqu stressed -> ŋ ˈk
+rule: rgu / _ {F} stressed -> ɾ ˈɣ
+rule: rqu stressed -> ɾ ˈk
+rule: lgu / _ {F} stressed -> l ˈɣ
+rule: lqu stressed -> l ˈk
+rule: sgu / _ {F} stressed -> s ˈɣ
+rule: squ stressed -> s ˈk
+rule: xqu stressed -> k s ˈk
+rule: gu / # _ {F} -> ɡ
+rule: gu / m _ {F} -> ɡ
+rule: gu / n _ {F} -> ɡ
+rule: gu / _ {F} -> ɣ
+rule: g / _ {F} -> x
+rule: g / # _ -> ɡ
+rule: g / m _ -> ɡ
+rule: g / n _ -> ɡ
+rule: g -> ɣ
+rule: h ->
+rule: j -> x
+rule: k -> k
+rule: ll -> j
+rule: l -> l
+rule: m -> m
+rule: n / _ {B} -> m
+rule: n / _ c {F} -> n
+rule: n / _ {K} -> ŋ
+rule: n -> n
+rule: ñ -> ɲ
+rule: ph -> f
+rule: p -> p
+rule: qu -> k
+rule: q -> k
+rule: rr -> r
+rule: r / # _ -> r
+rule: r / l _ -> r
+rule: r / n _ -> r
+rule: r / s _ -> r
+rule: r -> ɾ
+rule: s / # _ {C} -> e s
+rule: s -> s
+rule: ß -> s
+rule: t -> t
+rule: w -> w
+rule: x / # _ -> s
+rule: x -> ks
+rule: z -> θ
+rule: ' ->
+rule: ’ ->

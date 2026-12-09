@@ -1,0 +1,107 @@
+; reading.mrule - how Simplified Chinese (readings in pinyin with tone numbers) is read aloud (Merlin speech_reading.h): letter classes, where the
+; stress falls, and rules `rule: <letters> [/ <left> _ <right>] [stressed|unstressed] -> <phonemes>`,
+; the longest letters that match in context read first, ties to the rule written first.
+
+lexicon: yes
+stress: last
+class V: a e i o u ü v
+class T: 1 2 3 4 5
+class F: j q x
+class A: z c s r h
+onset: tɕ ʈʂ ts
+
+rule: 1 -> 
+rule: 2 -> 
+rule: 3 -> 
+rule: 4 -> 
+rule: 5 -> 
+rule: yi / # _ -> i
+rule: ya / # _ -> ja
+rule: ye / # _ -> je
+rule: yao / # _ -> jau
+rule: you / # _ -> jou
+rule: yan / # _ -> jɛn
+rule: yin / # _ -> in
+rule: yang / # _ -> jaŋ
+rule: ying / # _ -> iŋ
+rule: yong / # _ -> jʊŋ
+rule: yu / # _ -> y
+rule: yue / # _ -> ɥe
+rule: yuan / # _ -> ɥɛn
+rule: yun / # _ -> yn
+rule: wu / # _ -> u
+rule: wa / # _ -> wa
+rule: wo / # _ -> wo
+rule: wai / # _ -> wai
+rule: wei / # _ -> wei
+rule: wan / # _ -> wan
+rule: wen / # _ -> wən
+rule: wang / # _ -> waŋ
+rule: weng / # _ -> wəŋ
+rule: er / # _ -> ɚ
+rule: u / {F} _ -> y
+rule: ue / {F} _ -> ɥe
+rule: uan / {F} _ -> ɥɛn
+rule: un / {F} _ -> yn
+rule: i / {A} _ {T} -> ɨ
+rule: i / {A} _ # -> ɨ
+rule: zh -> ʈʂ
+rule: ch -> ʈʂʰ
+rule: sh -> ʂ
+rule: b -> p
+rule: p -> pʰ
+rule: m -> m
+rule: f -> f
+rule: d -> t
+rule: t -> tʰ
+rule: n -> n
+rule: l -> l
+rule: g -> k
+rule: k -> kʰ
+rule: h -> x
+rule: j -> tɕ
+rule: q -> tɕʰ
+rule: x -> ɕ
+rule: r -> ɻ
+rule: z -> ts
+rule: c -> tsʰ
+rule: s -> s
+rule: a -> a
+rule: o -> o
+rule: e -> ɤ
+rule: ai -> ai
+rule: ei -> ei
+rule: ao -> au
+rule: ou -> ou
+rule: an -> an
+rule: en -> ən
+rule: ang -> aŋ
+rule: eng -> əŋ
+rule: ong -> ʊŋ
+rule: i -> i
+rule: ia -> ja
+rule: ie -> je
+rule: iao -> jau
+rule: iu -> jou
+rule: ian -> jɛn
+rule: in -> in
+rule: iang -> jaŋ
+rule: ing -> iŋ
+rule: iong -> jʊŋ
+rule: u -> u
+rule: ua -> wa
+rule: uo -> wo
+rule: uai -> wai
+rule: ui -> wei
+rule: uan -> wan
+rule: un -> wən
+rule: uang -> waŋ
+rule: v -> y
+rule: ve -> ɥe
+rule: ü -> y
+rule: üe -> ɥe
+rule: ue -> ɥe
+rule: van -> ɥɛn
+rule: vn -> yn
+rule: ün -> yn
+rule: üan -> ɥɛn

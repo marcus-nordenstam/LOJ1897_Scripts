@@ -12,5 +12,4 @@ question-end:  "？"
 sequence:      "，然后"
 segmented:     yes
 name-joiner:   "·"
-reader:        pinyin
 name:             "简体中文"

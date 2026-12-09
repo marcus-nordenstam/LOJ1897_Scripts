@@ -13,5 +13,4 @@ sequence:      ". 그다음에 "
 segmented:     yes
 particles:     hangul
 name-joiner:   " "
-reader:        hangul
 name:             "한국어"

@@ -14,5 +14,4 @@ question-end:  " "
 sequence:      " แล้ว"
 segmented:     yes
 name-joiner:   " "
-reader:        ipa
 name:             "ไทย"
