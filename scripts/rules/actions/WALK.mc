@@ -130,7 +130,7 @@
                       (then (mark-unreachable-spot ?dest)
                             (set-outcome ?WALK /fail))
                       (else (move @self ?steer)
-                            (steer-to @self ?steer))))))))))
+                            (steer-to @self ?steer ?dest))))))))))
 
   ; Runs on every end, and cancels only while this act still owns the plan: a cease
   ; that fires after the OUT fade must not clobber a successor's route. The scratch the body

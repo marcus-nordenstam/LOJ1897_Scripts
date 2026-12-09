@@ -187,12 +187,13 @@
 ; the mirror axis would chase the body that carries it.
 (declare-func steer-facing (args ?who ?toward))
 
-; (steer-to ?who ?point) - the picture of (move ?who ?point): turn ?who's character toward
+; (steer-to ?who ?point ?end) - the picture of (move ?who ?point): turn ?who's character toward
 ; ?point at the act's (delib-turn-speed ..) and translate it while it has ground or wall
 ; contact, the speed blended with the previous act's on the motor stack so a WALK into a
-; RUN ramps with the visual blend. Merlin's box is moved by (move ..) beside it. @true iff
-; it translated.
-(declare-func steer-to (args ?who ?point))
+; RUN ramps with the visual blend, no faster than lets him come onto ?point and, when ?point is
+; ?end, the spot his walk ends on, stop there. Merlin's box is moved by (move ..) beside it.
+; @true iff it translated.
+(declare-func steer-to (args ?who ?point ?end))
 
 ; (steer-heading ?who) - the PRESENTED movement write along the heading the host put on
 ; the act - the player's keys, read every frame - at the act's (delib-turn-speed ..),

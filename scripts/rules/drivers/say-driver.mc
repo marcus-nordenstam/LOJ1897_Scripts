@@ -32,8 +32,13 @@
 ; and his listener at a time (sync).
 ; The SAY said ends the intent; what follows from the line being said is the SAY's own, as it
 ; ends (line-said, funcs/speech.mc). A line to a talk he is not in, or one nobody else is in, has
-; no one to hear it, and a man he cannot get to is not told: the intent is given up.
+; no one to hear it, and a man he cannot get to is not told: the intent is given up - save a line he
+; owes him (owed-intent), which stands until it is told (reflexes/obligation-say-reflex.mc).
 ; ----------------------------------------------------------------------------
+
+; (owed-intent ?intent) - ?intent is for a line @self owes (drivers/say-obligation-driver.mc).
+(define-func owed-intent (?intent)
+  (is-belief (caused-by ?intent {@self obligation ? ?})))
 
 ; (line-in-earshot ?audience ?msg) - whoever ?msg is said to would hear it where @self stands.
 (define-func line-in-earshot (?audience ?msg)
@@ -52,6 +57,7 @@
   (preemptive-or
     (try
       (belief {@self go-to ?audience ? /fail /caused_by ?intent}
+        (when (not (owed-intent ?intent)))
         (effects (forsake-intent ?intent))))
     (try
       (when (and (is-a ?audience [k talk])

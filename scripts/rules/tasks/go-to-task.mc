@@ -17,7 +17,9 @@
 ;                                                  space it is in, claiming nothing; walked
 ;                                                  there, still unseen -> fail
 ;   otherwise                                   -> WALK to the spot he will stand on; hurried, RUN
-;                                                  there, or walk fast if he cannot (funcs/pace.mc)
+;                                                  there, or walk fast if he cannot (funcs/pace.mc),
+;                                                  but only while it lies further off than
+;                                                  k-go-walk-within-m
 ; ----------------------------------------------------------------------------
 
 
@@ -79,6 +81,14 @@
              (case (not (is-a ?dest [k human])) @true)
              (else (substantial (any {@self WALK|RUN ? /succ /caused_by ?go-to}))))))
 
+; A spot nearer him than this, across the floor, he walks to however pressed he is: a few strides
+; are no run.
+(define-const k-go-walk-within-m 5.0)
+
+; ?spot lies far enough off that a pressed man hurries to it.
+(define-func go-far (?spot)
+  (> (stand-offset @self ?spot) k-go-walk-within-m))
+
 ; He faces ?dest; a spot, or a thing he stands on, has nothing to face.
 (define-func go-faces (?dest ?proximity)
   (cond (case (is-spot ?dest) @true)
@@ -112,9 +122,9 @@
              (effects (set-outcome ?go-to /fail)))))
     (try (when (go-arrived ?dest ?proximity ?go-to))
          (effects (maintain-proposal {@self TURN-TO ?dest})))
-    (try (when (runs-to ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot))
+    (try (when (runs-to ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot) (go-far ?spot))
          (effects (maintain-proposal {@self RUN ?spot k-hurried-run-push})))
-    (try (when (hurried ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot))
+    (try (when (hurried ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot) (go-far ?spot))
          (effects (maintain-proposal {@self WALK ?spot k-hurried-walk-push})))
     (try (when (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot))
          (effects (maintain-proposal {@self WALK ?spot})))))
