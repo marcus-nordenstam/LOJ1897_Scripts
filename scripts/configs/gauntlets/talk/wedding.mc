@@ -34,14 +34,14 @@
   (spatial ?house rooms /env): ?rooms
   (check (>= (count ?rooms) 2))
   (make-human ?house [k lower] [k female]): ?host
-  (cast host ?host)
+  (setup-cast host ?host)
   (movement-nth-home ?town 1): ?caller-home
   (make-human ?caller-home [k lower] [k male]): ?caller
-  (cast caller ?caller)
+  (setup-cast caller ?caller)
   (relocate ?caller (find-spot ?caller [/on_floor_of (nth 0 ?rooms)]))
   (movement-nth-home ?town 2): ?asked-home
   (make-human ?asked-home [k lower] [k male]): ?asked
-  (cast asked ?asked)
+  (setup-cast asked ?asked)
   (relocate ?asked (find-spot ?asked [/on_floor_of (nth 1 ?rooms)]))
   (initialize-minds)
   (wedding-invite ?caller ?host ?house)
@@ -70,8 +70,8 @@
 ; The laws: one walked over to the other, a hail between them was taken up while its hailer attended,
 ; the caller had his answer, and neither left the wedding.
 (define-func wedding-validate ()
-  (cast caller): ?caller
-  (cast asked): ?asked
+  (setup-cast caller): ?caller
+  (setup-cast asked): ?asked
   (expect (> (+ (acts ?caller go-to started) (acts ?asked go-to started)) 0)
           "wedding: neither walked over to the other")
   (expect (> (+ (acts ?caller hail succ) (acts ?asked hail succ)) 0)

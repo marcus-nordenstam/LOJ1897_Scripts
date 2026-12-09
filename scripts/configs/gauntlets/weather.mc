@@ -57,11 +57,11 @@
   (seed_property)
   (talk-first-home): ?home
   (make-human ?home [k lower] [k male]): ?lodger
-  (cast lodger ?lodger)
+  (setup-cast lodger ?lodger)
   (make-human ?home [k lower] [k female]): ?cook
-  (cast cook ?cook)
+  (setup-cast cook ?cook)
   (make-human ?home [k lower] [k male]): ?walker
-  (cast walker ?walker)
+  (setup-cast walker ?walker)
   (weather-fog-over ?home)
   (weather-stand-outside ?walker ?home)
   (initialize-minds)
@@ -77,9 +77,9 @@
   (exit-mind))
 
 (define-func weather-validate ()
-  (cast lodger): ?lodger
-  (cast cook): ?cook
-  (cast walker): ?walker
+  (setup-cast lodger): ?lodger
+  (setup-cast cook): ?cook
+  (setup-cast walker): ?walker
   ; Out of doors he saw the fog and held it. The sight law reads each body as the world holds it:
   ; the walker has never seen the cook.
   (enter-mind ?walker)
@@ -95,8 +95,8 @@
 ; The real clock's laws: those above, and the presented lodgers make their smalltalk on the fog.
 (define-func weather-real-validate ()
   (weather-validate)
-  (cast lodger): ?lodger
-  (cast cook): ?cook
+  (setup-cast lodger): ?lodger
+  (setup-cast cook): ?cook
   (enter-mind ?lodger)
   (bind (weather-remarked (debug-to-mind ?cook) fog) ?lodger-remarked)
   (exit-mind)

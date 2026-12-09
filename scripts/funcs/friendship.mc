@@ -20,7 +20,7 @@
 (define-const k-seated-friend-talk-days 1)
 
 ; (debug-seat-talk ?talk ?other ?when) - @self and ?other hold their parts in ?talk from ?when (now, or the
-; instant a debug-as-of around it stands at), entered as any talk is: ?other's hail of him and his taking
+; instant a setup-as-of around it stands at), entered as any talk is: ?other's hail of him and his taking
 ; it up, each a memory of that instant alone - an act implanted open would overlap whatever he has done
 ; since - and the part of each begun by them. @self's part.
 (define-func debug-seat-talk (?talk ?other ?when)
@@ -33,7 +33,7 @@
 (define-func debug-befriend (?other)
   (feel-stance ?other [k warmth] k-seated-friend-warmth-felt)
   (bind (- (time seconds) (seconds k-seated-friend-talk-days d)) ?talked)
-  (debug-as-of ?talked
+  (setup-as-of ?talked
     (bind (o /invent [k talk]) ?talk)
     (debug-seat-talk ?talk ?other ?talked)
     (end-belief {?talk participant ?other})

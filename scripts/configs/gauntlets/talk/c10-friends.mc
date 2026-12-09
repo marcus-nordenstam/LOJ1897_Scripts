@@ -33,14 +33,14 @@
   (seed_property)
   (talk-first-home): ?home
   (make-human ?home [k lower] [k female]): ?first
-  (cast first ?first)
+  (setup-cast first ?first)
   (make-human ?home [k lower] [k female]): ?second
-  (cast second ?second)
+  (setup-cast second ?second)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home [k lower] [k female]): ?first-u
-  (cast first-u ?first-u)
+  (setup-cast first-u ?first-u)
   (make-human ?far-home [k lower] [k female]): ?second-u
-  (cast second-u ?second-u)
+  (setup-cast second-u ?second-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -53,10 +53,10 @@
   (talk-engage ?second-u ?third-home [k male]))
 
 (define-func c10-validate ()
-  (cast first): ?first
-  (cast second): ?second
-  (cast first-u): ?first-u
-  (cast second-u): ?second-u
+  (setup-cast first): ?first
+  (setup-cast second): ?second
+  (setup-cast first-u): ?first-u
+  (setup-cast second-u): ?second-u
   (expect (presented-lod ?first) "c10: the presented first friend is not presented")
   (expect (unpresented-lod ?first-u) "c10: the far first friend is presented")
   ; The presented pair: the talk's protocol, then what they came to know.

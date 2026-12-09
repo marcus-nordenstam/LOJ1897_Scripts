@@ -1,26 +1,26 @@
-eval as world (inv-selftest-i3 (cast tell-first))
-eval as world (inv-selftest-i4 (cast tell-second))
-eval as world (inv-selftest-check (not (inv-crossing-tried (cast tell-first) (cast tell-second))) "I6 exercise check: no crossing tried before the implant")
-eval as world (inv-selftest-i6 (cast tell-first) (cast tell-second))
-eval as world (inv-selftest-check (inv-crossing-tried (cast tell-first) (cast tell-second)) "I6 exercise check: the implanted crossing attempt is seen")
-eval as world (inv-selftest-check (inv-hailed-back-if-owed (cast third-friend-1) (cast third-woman)) "I9 law: nothing owed before the implant")
-eval as world (inv-selftest-i9 (cast third-friend-1) (cast third-woman))
-eval as world (inv-selftest-check (not (inv-hailed-back-if-owed (cast third-friend-1) (cast third-woman))) "I9 law: the implanted unreturned turn-down is seen")
-watch as world (substantial (inv-hailing-now (cast cross-a) (cast cross-b)))
+eval as world (inv-selftest-i3 (setup-cast tell-first))
+eval as world (inv-selftest-i4 (setup-cast tell-second))
+eval as world (inv-selftest-check (not (inv-crossing-tried (setup-cast tell-first) (setup-cast tell-second))) "I6 exercise check: no crossing tried before the implant")
+eval as world (inv-selftest-i6 (setup-cast tell-first) (setup-cast tell-second))
+eval as world (inv-selftest-check (inv-crossing-tried (setup-cast tell-first) (setup-cast tell-second)) "I6 exercise check: the implanted crossing attempt is seen")
+eval as world (inv-selftest-check (inv-hailed-back-if-owed (setup-cast third-friend-1) (setup-cast third-woman)) "I9 law: nothing owed before the implant")
+eval as world (inv-selftest-i9 (setup-cast third-friend-1) (setup-cast third-woman))
+eval as world (inv-selftest-check (not (inv-hailed-back-if-owed (setup-cast third-friend-1) (setup-cast third-woman))) "I9 law: the implanted unreturned turn-down is seen")
+watch as world (substantial (inv-hailing-now (setup-cast cross-a) (setup-cast cross-b)))
 run
-eval as world (bind (inv-hailing-now (cast cross-a) (cast cross-b)) ?hailer) (inv-selftest-i1 ?hailer (inv-what-other ?hailer (cast cross-a) (cast cross-b)))
-eval as world (inv-selftest-i4-undo (cast tell-second))
+eval as world (bind (inv-hailing-now (setup-cast cross-a) (setup-cast cross-b)) ?hailer) (inv-selftest-i1 ?hailer (inv-what-other ?hailer (setup-cast cross-a) (setup-cast cross-b)))
+eval as world (inv-selftest-i4-undo (setup-cast tell-second))
 clear-watches
-watch as world (substantial (inv-what-hailer (cast crowd-cook)))
+watch as world (substantial (inv-what-hailer (setup-cast crowd-cook)))
 run
-eval as world (inv-selftest-i10 (inv-what-hailer (cast crowd-cook)) (cast crowd-cook))
+eval as world (inv-selftest-i10 (inv-what-hailer (setup-cast crowd-cook)) (setup-cast crowd-cook))
 clear-watches
-watch as world (or (inv-speaking-in-talk (cast third-woman)) (inv-speaking-in-talk (cast third-asker)))
+watch as world (or (inv-speaking-in-talk (setup-cast third-woman)) (inv-speaking-in-talk (setup-cast third-asker)))
 run
-eval as world (inv-selftest-i2 (flip (inv-speaking-in-talk (cast third-woman)) (cast third-woman) (cast third-asker)))
+eval as world (inv-selftest-i2 (flip (inv-speaking-in-talk (setup-cast third-woman)) (setup-cast third-woman) (setup-cast third-asker)))
 clear-watches
 eval as world (inv-selftest-check (inv-i2-gate-holds) "I2 gate: the implanted line is one the audit counts")
 until 1700-01-19-06:30
-eval as world (inv-selftest-i7 (cast decliner) (cast declined))
+eval as world (inv-selftest-i7 (setup-cast decliner) (setup-cast declined))
 until 1700-01-19-08
 quit

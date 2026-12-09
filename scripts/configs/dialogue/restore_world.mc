@@ -22,9 +22,9 @@
   (seat-founding-heads)
   (found-households)
   (join-parishes)
-  (cast first-resident (nth 0 (env-entities [k human])))
-  (cast second-resident (nth 1 (env-entities [k human])))
-  (cast third-resident (nth 2 (env-entities [k human]))))
+  (setup-cast first-resident (nth 0 (env-entities [k human])))
+  (setup-cast second-resident (nth 1 (env-entities [k human])))
+  (setup-cast third-resident (nth 2 (env-entities [k human]))))
 
 (define-list config
   seeds 4242

@@ -15,27 +15,27 @@
   (begin-belief {?a11k-foreman condition [k dead]})
   (begin-belief {@self acquaintance ?a11k-foreman})
   (- (time seconds) (seconds 1259 min)): ?a11k-in-shed
-  (debug-as-of ?a11k-in-shed
-    (debug-implant-act {@self go-to ?a11k-shed @nothing /at ?a11k-shed} (- (time seconds) (seconds 1265 min)) /succ))
-  (debug-as-of (- (time seconds) (seconds 1245 min))
-    (debug-implant-act {@self kill ?a11k-foreman /at ?a11k-shed} (- (time seconds) (seconds 21 h)) /succ))
+  (setup-as-of ?a11k-in-shed
+    (setup-implant-act {@self go-to ?a11k-shed @nothing /at ?a11k-shed} (- (time seconds) (seconds 1265 min)) /succ))
+  (setup-as-of (- (time seconds) (seconds 1245 min))
+    (setup-implant-act {@self kill ?a11k-foreman /at ?a11k-shed} (- (time seconds) (seconds 21 h)) /succ))
   (bind (any {@self home ?}).target ?a11k-home)
-  (debug-as-of (- (time seconds) (seconds 1225 min))
-    (debug-implant-act {@self go-to ?a11k-home @nothing /at ?a11k-home} (- (time seconds) (seconds 1245 min)) /succ))
+  (setup-as-of (- (time seconds) (seconds 1225 min))
+    (setup-implant-act {@self go-to ?a11k-home @nothing /at ?a11k-home} (- (time seconds) (seconds 1245 min)) /succ))
   (exit-mind))
 
 (define-func arc11-saw-scapegoat (?quarryman)
   (enter-mind ?quarryman)
   (bind (o /invent [k human] [n Matthew Vautrin]) ?a11s-matthew)
   (bind (o /known [k area] [a _ _ _ _ _ _ _ _ the tool shed]) ?a11s-shed)
-  (debug-as-of (- (time seconds) (seconds 23 h)) (debug-seen {?a11s-matthew go-to ?a11s-shed @nothing /at ?a11s-shed}))
+  (setup-as-of (- (time seconds) (seconds 23 h)) (setup-seen {?a11s-matthew go-to ?a11s-shed @nothing /at ?a11s-shed}))
   (exit-mind))
 
 (define-func arc11-quarrel (?quarryman)
   (enter-mind ?quarryman)
   (bind (o /known [k human] [n Etienne Le Maistre]) ?a11q-foreman)
   (bind (o /known [k human] [n Matthew Vautrin]) ?a11q-matthew)
-  (debug-as-of (- (time seconds) (seconds 25 h)) (begin-belief {?a11q-matthew terms ?a11q-foreman}))
+  (setup-as-of (- (time seconds) (seconds 25 h)) (begin-belief {?a11q-matthew terms ?a11q-foreman}))
   (exit-mind))
 
 (define-func arc11-seen-by-luc (?quarryman)
@@ -43,14 +43,14 @@
   (bind (o /known [k area] [a _ _ _ _ _ _ _ _ the tool shed]) ?a11l-shed)
   (bind (o /invent [k human] [n Ada Burton]) ?a11l-luc)
   (begin-belief {@self acquaintance ?a11l-luc})
-  (debug-as-of (- (time seconds) (seconds 1245 min)) (debug-seen {?a11l-luc go-to ?a11l-shed @nothing /at ?a11l-shed}))
+  (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11l-luc go-to ?a11l-shed @nothing /at ?a11l-shed}))
   (exit-mind))
 
 (define-func arc11-witness (?witness)
   (enter-mind ?witness)
   (bind (o /invent [k area] [a _ _ _ _ _ _ _ _ the tool shed]) ?a11w-shed)
   (bind (o /invent [k human] [n Silas Hamon]) ?a11w-silas)
-  (debug-as-of (- (time seconds) (seconds 1245 min)) (debug-seen {?a11w-silas go-to ?a11w-shed @nothing /at ?a11w-shed}))
+  (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11w-silas go-to ?a11w-shed @nothing /at ?a11w-shed}))
   (exit-mind))
 
 (define-func arc11-constable (?constable)
@@ -71,25 +71,25 @@
 ; the world gives them, (arc11-homes), and Matthew Vautrin in the second.
 (define-func arc11-cast ()
   (arc11-homes): ?a11c-homes
-  (cast quarryman (make-named-human (nth 0 ?a11c-homes) [k male] [n Silas Hamon]))
-  (cast quarryman-wife (make-named-human (nth 0 ?a11c-homes) [k female] [n Jeanne Hamon]))
-  (cast scapegoat (make-named-human (nth 1 ?a11c-homes) [k male] [n Matthew Vautrin]))
+  (setup-cast quarryman (make-named-human (nth 0 ?a11c-homes) [k male] [n Silas Hamon]))
+  (setup-cast quarryman-wife (make-named-human (nth 0 ?a11c-homes) [k female] [n Jeanne Hamon]))
+  (setup-cast scapegoat (make-named-human (nth 1 ?a11c-homes) [k male] [n Matthew Vautrin]))
   (initialize-minds)
-  (wed-in-minds (cast quarryman) (cast quarryman-wife)))
+  (wed-in-minds (setup-cast quarryman) (setup-cast quarryman-wife)))
 
 ; (arc11-control-setup) - the morning after, with no quarrel of Matthew's to hand: no frame is born.
 (define-func arc11-control-setup ()
   (arc11-cast)
-  (arc11-killer (cast quarryman))
-  (arc11-saw-scapegoat (cast quarryman))
-  (arc11-seen-by-luc (cast quarryman))
-  (arc11-witness (cast witness))
-  (arc11-constable (cast constable)))
+  (arc11-killer (setup-cast quarryman))
+  (arc11-saw-scapegoat (setup-cast quarryman))
+  (arc11-seen-by-luc (setup-cast quarryman))
+  (arc11-witness (setup-cast witness))
+  (arc11-constable (setup-cast constable)))
 
 ; (arc11-setup) - the morning after the pickaxe: the control, and Matthew's quarrel with the foreman.
 (define-func arc11-setup ()
   (arc11-control-setup)
-  (arc11-quarrel (cast quarryman)))
+  (arc11-quarrel (setup-cast quarryman)))
 
 ; (arc11-player-setup) - the arc's morning with the player, a constable as he has already told Silas,
 ; come on him in the pub. The town is out of doors of a Sunday afternoon: Pierre drinks there too, the
@@ -97,11 +97,11 @@
 ; own doors.
 (define-func arc11-player-setup ()
   (arc11-setup)
-  (stand-in-public (cast quarryman))
-  (stand-in-public (cast brother))
-  (stand-in-street (cast constable) [k shop])
-  (stand-in-street (cast scapegoat) [k pub-building])
-  (stand-before-home (cast quarryman-wife))
-  (stand-before-home (cast witness))
-  (make-player (cast quarryman) [k male]): ?a11p-player
-  (introduced-as (cast quarryman) ?a11p-player [k constable]))
+  (stand-in-public (setup-cast quarryman))
+  (stand-in-public (setup-cast brother))
+  (stand-in-street (setup-cast constable) [k shop])
+  (stand-in-street (setup-cast scapegoat) [k pub-building])
+  (stand-before-home (setup-cast quarryman-wife))
+  (stand-before-home (setup-cast witness))
+  (make-player (setup-cast quarryman) [k male]): ?a11p-player
+  (introduced-as (setup-cast quarryman) ?a11p-player [k constable]))

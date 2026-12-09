@@ -54,45 +54,45 @@
   (seed_property)
   (talk-first-home): ?cross-home
   (make-human ?cross-home [k lower] [k female]): ?cross-a
-  (cast cross-a ?cross-a)
+  (setup-cast cross-a ?cross-a)
   (make-human ?cross-home [k lower] [k female]): ?cross-b
-  (cast cross-b ?cross-b)
+  (setup-cast cross-b ?cross-b)
 
   (inv-apart-home): ?tell-home
   (make-human ?tell-home [k lower] [k female]): ?teller
-  (cast teller ?teller)
+  (setup-cast teller ?teller)
   (make-human ?tell-home [k lower] [k male]): ?tell-first
-  (cast tell-first ?tell-first)
+  (setup-cast tell-first ?tell-first)
   (make-human ?tell-home [k lower] [k male]): ?tell-second
-  (cast tell-second ?tell-second)
+  (setup-cast tell-second ?tell-second)
 
   (inv-apart-home): ?decline-home
   (make-human ?decline-home [k lower] [k male]): ?decliner
-  (cast decliner ?decliner)
+  (setup-cast decliner ?decliner)
   (make-human ?decline-home [k lower] [k female]): ?declined
-  (cast declined ?declined)
+  (setup-cast declined ?declined)
 
   (inv-apart-home): ?crowd-home
   (make-human ?crowd-home [k lower] [k female]): ?crowd-cook
-  (cast crowd-cook ?crowd-cook)
+  (setup-cast crowd-cook ?crowd-cook)
   (make-human ?crowd-home [k lower] [k male]): ?crowd-1
-  (cast crowd-1 ?crowd-1)
+  (setup-cast crowd-1 ?crowd-1)
   (make-human ?crowd-home [k lower] [k male]): ?crowd-2
-  (cast crowd-2 ?crowd-2)
+  (setup-cast crowd-2 ?crowd-2)
   (make-human ?crowd-home [k lower] [k male]): ?crowd-3
-  (cast crowd-3 ?crowd-3)
+  (setup-cast crowd-3 ?crowd-3)
   (make-human ?crowd-home [k lower] [k male]): ?crowd-4
-  (cast crowd-4 ?crowd-4)
+  (setup-cast crowd-4 ?crowd-4)
 
   (inv-apart-home): ?third-home
   (make-human ?third-home [k lower] [k female]): ?third-woman
-  (cast third-woman ?third-woman)
+  (setup-cast third-woman ?third-woman)
   (make-human ?third-home [k lower] [k male]): ?third-asker
-  (cast third-asker ?third-asker)
+  (setup-cast third-asker ?third-asker)
   (make-human ?third-home [k lower] [k male]): ?third-friend-1
-  (cast third-friend-1 ?third-friend-1)
+  (setup-cast third-friend-1 ?third-friend-1)
   (make-human ?third-home [k lower] [k male]): ?third-friend-2
-  (cast third-friend-2 ?third-friend-2)
+  (setup-cast third-friend-2 ?third-friend-2)
 
   (initialize-minds)
   (talk-household ?cross-home)
@@ -217,21 +217,21 @@
   ?doubled)
 
 (define-func inv-validate ()
-  (cast cross-a): ?cross-a
-  (cast cross-b): ?cross-b
-  (cast teller): ?teller
-  (cast tell-first): ?tell-first
-  (cast tell-second): ?tell-second
-  (cast decliner): ?decliner
-  (cast declined): ?declined
-  (cast crowd-1): ?crowd-1
-  (cast crowd-2): ?crowd-2
-  (cast crowd-3): ?crowd-3
-  (cast crowd-4): ?crowd-4
-  (cast third-woman): ?third-woman
-  (cast third-asker): ?third-asker
-  (cast third-friend-1): ?third-friend-1
-  (cast third-friend-2): ?third-friend-2
+  (setup-cast cross-a): ?cross-a
+  (setup-cast cross-b): ?cross-b
+  (setup-cast teller): ?teller
+  (setup-cast tell-first): ?tell-first
+  (setup-cast tell-second): ?tell-second
+  (setup-cast decliner): ?decliner
+  (setup-cast declined): ?declined
+  (setup-cast crowd-1): ?crowd-1
+  (setup-cast crowd-2): ?crowd-2
+  (setup-cast crowd-3): ?crowd-3
+  (setup-cast crowd-4): ?crowd-4
+  (setup-cast third-woman): ?third-woman
+  (setup-cast third-asker): ?third-asker
+  (setup-cast third-friend-1): ?third-friend-1
+  (setup-cast third-friend-2): ?third-friend-2
 
   ; cross: both hails stood at once, both are in one talk and neither turned the other down; the
   ; second question is asked inside it.
@@ -306,9 +306,9 @@
   (if (unsubstantial ?talk) (then (bind (new-talk) ?talk)))
   (bb-public-write-rec ?talk bbk-roster @self (/standing in))
   (bb-public-write-rec ?talk bbk-roster ?partner (/standing in))
-  (debug-implant-act {@self take-up ?partner} (inv-ago 60) /succ)
+  (setup-implant-act {@self take-up ?partner} (inv-ago 60) /succ)
   (bind (any {@self take-up ?partner /succ /ever}) ?take-up)
-  (debug-as-of (inv-ago 50)
+  (setup-as-of (inv-ago 50)
     (begin-belief {?talk participant @self /caused_by ?take-up})
     (begin-belief {?talk participant ?partner}))
   (exit-mind))
@@ -329,7 +329,7 @@
 ; (inv-selftest-i2 ?speaker) - I2: the man ?speaker is saying a line to had left their talk a second
 ; before the line began: he is off its board, and his part in it ended then in ?speaker's mind.
 (define-func inv-selftest-i2 (?speaker)
-  (cast i2-speaker ?speaker)
+  (setup-cast i2-speaker ?speaker)
   (enter-mind ?speaker)
   (bind (any {@self SAY ? ?}) ?SAY)
   (check (is-belief ?SAY))
@@ -338,7 +338,7 @@
   (bind (any {?talk participant ?listener}) ?his-part)
   (check (< (start-time ?his-part) (start-time ?SAY)))
   (bb-public-clear-rec ?talk bbk-roster ?listener)
-  (debug-as-of (- (start-time ?SAY) (seconds 1 s)) (end-belief ?his-part))
+  (setup-as-of (- (start-time ?SAY) (seconds 1 s)) (end-belief ?his-part))
   (exit-mind))
 
 ; (inv-selftest-i3 ?who) - I3: ?who holds his part in a talk he entered by no hail or take-up.
@@ -372,9 +372,9 @@
 (define-func inv-selftest-i7 (?hailer ?hailed)
   (enter-mind ?hailer)
   (bind (debug-to-mind ?hailed) ?partner)
-  (debug-implant-act {@self hail ?partner} (inv-ago 1500) /fail)
-  (debug-implant-act {@self take-up ?partner} (inv-ago 1000) /fail)
-  (debug-implant-act {@self turn-down ?partner (formulaic refusal busy)} (inv-ago 600) /succ)
+  (setup-implant-act {@self hail ?partner} (inv-ago 1500) /fail)
+  (setup-implant-act {@self take-up ?partner} (inv-ago 1000) /fail)
+  (setup-implant-act {@self turn-down ?partner (formulaic refusal busy)} (inv-ago 600) /succ)
   (exit-mind))
 
 ; (inv-selftest-i10 ?hailer ?hailed) - I10: ?hailed took leave of ?hailer, in a talk the two were in,
@@ -385,10 +385,10 @@
   (bind (any {@self hail ?partner}) ?hail)
   (check (is-belief ?hail))
   (new-talk): ?talk
-  (debug-as-of (- (start-time ?hail) (seconds 60 s))
+  (setup-as-of (- (start-time ?hail) (seconds 60 s))
     (begin-belief {?talk participant @self})
     (begin-belief {?talk participant ?partner}))
-  (debug-as-of (- (start-time ?hail) (seconds 5 s))
+  (setup-as-of (- (start-time ?hail) (seconds 5 s))
     (end-belief {?talk participant ?partner}))
   (exit-mind))
 
@@ -396,20 +396,20 @@
 ; when ?a hailed ?b.
 (define-func inv-selftest-i6 (?a ?b)
   (enter-mind ?a)
-  (debug-implant-act {@self find-out {(debug-to-mind ?b) life-aim ?}} (inv-ago 30) /succ)
-  (debug-implant-act {@self hail (debug-to-mind ?b)} (inv-ago 20) /succ)
+  (setup-implant-act {@self find-out {(debug-to-mind ?b) life-aim ?}} (inv-ago 30) /succ)
+  (setup-implant-act {@self hail (debug-to-mind ?b)} (inv-ago 20) /succ)
   (exit-mind)
   (enter-mind ?b)
-  (debug-implant-act {@self find-out {(debug-to-mind ?a) life-aim ?}} (inv-ago 30) /succ)
+  (setup-implant-act {@self find-out {(debug-to-mind ?a) life-aim ?}} (inv-ago 30) /succ)
   (exit-mind))
 
 ; (inv-selftest-i9 ?decliner ?hailer) - I9's law: ?decliner remembers turning ?hailer down for the rest
 ; he had under way, naming it, and has not hailed him since.
 (define-func inv-selftest-i9 (?decliner ?hailer)
   (enter-mind ?decliner)
-  (bind (debug-implant-act {@self rest (spatial @self unit)} (inv-ago 60) /succ) ?rest)
+  (bind (setup-implant-act {@self rest (spatial @self unit)} (inv-ago 60) /succ) ?rest)
   (bind (under-way ?rest) ?reason)
-  (debug-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic refusal ?reason)} (inv-ago 20) /succ)
+  (setup-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic refusal ?reason)} (inv-ago 20) /succ)
   (exit-mind))
 
 ; (inv-what-hailer ?hailed) - a man with a hail of ?hailed under way, or @nothing.
@@ -432,7 +432,7 @@
 
 ; (inv-i2-gate-holds) - in the I2 implant's speaker's mind: the line he is saying is one I2's audit counts.
 (define-func inv-i2-gate-holds ()
-  (enter-mind (cast i2-speaker))
+  (enter-mind (setup-cast i2-speaker))
   (bind (any {@self SAY ? ?}) ?SAY)
   (bind (and (is-belief ?SAY) (substantial ?SAY.auxiliary) (not (participant-with ?SAY.auxiliary))
              (not (hail-own-line ?SAY)) (not (left-talk-since ?SAY ?SAY.auxiliary)))

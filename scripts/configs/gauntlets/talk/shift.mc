@@ -31,16 +31,16 @@
   (nth 0 (env-entities [k pub-building])): ?pub
   (what-bar-room ?pub): ?bar
   (spatial ?pub space /env): ?town
-  (cast pub ?pub)
+  (setup-cast pub ?pub)
   (movement-nth-home ?town 0): ?barman-a-home
   (make-human ?barman-a-home [k lower] [k male]): ?barman-a
-  (cast barman-a ?barman-a)
+  (setup-cast barman-a ?barman-a)
   (movement-nth-home ?town 1): ?barman-b-home
   (make-human ?barman-b-home [k lower] [k male]): ?barman-b
-  (cast barman-b ?barman-b)
+  (setup-cast barman-b ?barman-b)
   (movement-nth-home ?town 2): ?customer-home
   (make-human ?customer-home [k lower] [k male]): ?customer
-  (cast customer ?customer)
+  (setup-cast customer ?customer)
   (initialize-minds)
   (shift-employ ?barman-a ?pub)
   (shift-employ ?barman-b ?pub)
@@ -69,9 +69,9 @@
 
 ; The laws every clock keeps.
 (define-func shift-validate ()
-  (cast barman-a): ?barman-a
-  (cast barman-b): ?barman-b
-  (cast customer): ?customer
+  (setup-cast barman-a): ?barman-a
+  (setup-cast barman-b): ?barman-b
+  (setup-cast customer): ?customer
   (expect (> (acts ?barman-a work started) 0) "barman a: never worked his shift")
   (expect (> (acts ?barman-b work started) 0) "barman b: never worked his shift")
   (expect (or (shift-talk-with ?barman-a ?barman-b) (shift-talk-with ?barman-b ?barman-a))

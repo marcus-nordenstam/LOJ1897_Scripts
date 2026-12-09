@@ -96,24 +96,24 @@
   (nth 0 (env-entities [k pub-building])): ?pub
   (movement-nth-home ?town 0): ?home
   (make-human ?home [k lower] [k male]): ?householder
-  (cast householder ?householder)
+  (setup-cast householder ?householder)
   (make-human ?home [k lower] [k male]): ?lodger
-  (cast lodger ?lodger)
+  (setup-cast lodger ?lodger)
   (movement-nth-home ?town 1): ?house
   (make-human ?house [k lower] [k female]): ?host
-  (cast host ?host)
+  (setup-cast host ?host)
   (movement-nth-home ?town 2): ?guest-home
   (make-human ?guest-home [k lower] [k male]): ?guest
-  (cast guest ?guest)
+  (setup-cast guest ?guest)
   (movement-nth-home ?town 3): ?friend-home
   (make-human ?friend-home [k lower] [k male]): ?friend
-  (cast friend ?friend)
+  (setup-cast friend ?friend)
   (movement-nth-home ?town 4): ?diner-home
   (make-human ?diner-home [k lower] [k male]): ?diner
-  (cast diner ?diner)
+  (setup-cast diner ?diner)
   (movement-nth-home ?town 5): ?neighbour-home
   (make-human ?neighbour-home [k lower] [k male]): ?neighbour
-  (cast neighbour ?neighbour)
+  (setup-cast neighbour ?neighbour)
   (table-meal-empty-larders ?diner-home)
   (table-meal-empty-larders ?neighbour-home)
   (initialize-minds)
@@ -177,12 +177,12 @@
 ; meal; the guests' and the diners' meal was started within the wedding and the shift; neither guest
 ; left the wedding.
 (define-func table-meal-validate ()
-  (cast householder): ?householder
-  (cast lodger): ?lodger
-  (cast guest): ?guest
-  (cast friend): ?friend
-  (cast diner): ?diner
-  (cast neighbour): ?neighbour
+  (setup-cast householder): ?householder
+  (setup-cast lodger): ?lodger
+  (setup-cast guest): ?guest
+  (setup-cast friend): ?friend
+  (setup-cast diner): ?diner
+  (setup-cast neighbour): ?neighbour
   (expect (table-meal-ate ?lodger ?householder) "table-meal household: a man never ate")
   (expect (had-life-aim-answer ?lodger ?householder) "table-meal household: the lodger never had his answer")
   (expect (table-meal-talk-within-meal ?lodger ?householder)

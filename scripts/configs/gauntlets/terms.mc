@@ -144,7 +144,7 @@
             (seat-bond child ?tc-younger)))
   (begin-belief {?tc-bride name (attr ?bride name)})
   (seat-bond child ?tc-elder)
-  (debug-implant-act {@self write-will ?tc-elder} (- ?now (seconds k-terms-gauntlet-word-days d)) /succ)
+  (setup-implant-act {@self write-will ?tc-elder} (- ?now (seconds k-terms-gauntlet-word-days d)) /succ)
   (bind (between (- ?now (seconds k-terms-gauntlet-word-days d)) (+ ?now (seconds k-terms-gauntlet-word-days d))) ?window)
   (begin-belief {@self terms ?tc-elder (consequence (every {?tc-elder wed ? /during ?window}) {@self disinherit ?tc-elder} @ongoing)})
   (bind (- ?now (seconds k-terms-gauntlet-wed-days d)) ?wed)
@@ -168,74 +168,74 @@
 
   (movement-nth-home ?town-a 0): ?payer-home
   (make-human ?payer-home [k lower] [k male]): ?payer
-  (cast payer ?payer)
+  (setup-cast payer ?payer)
   (movement-nth-home ?town-a 1): ?payee-home
   (make-human ?payee-home [k lower] [k male]): ?payee
-  (cast payee ?payee)
+  (setup-cast payee ?payee)
   (pile-add (attr ?payer carrying-cash-pile) k-terms-gauntlet-rich-coins)
   (household-knows-home ?payer ?payee ?payee-home)
 
   (movement-nth-home ?town-a 2): ?refuser-home
   (make-human ?refuser-home [k lower] [k male]): ?refuser
-  (cast refuser ?refuser)
+  (setup-cast refuser ?refuser)
   (movement-nth-home ?town-a 3): ?exposer-home
   (make-human ?exposer-home [k lower] [k male]): ?exposer
-  (cast exposer ?exposer)
+  (setup-cast exposer ?exposer)
   (movement-nth-home ?town-a 4): ?lover-home
   (make-human ?lover-home [k lower] [k female]): ?lover
-  (cast lover ?lover)
+  (setup-cast lover ?lover)
   (pile-add (attr ?refuser carrying-cash-pile) k-terms-gauntlet-poor-coins)
   (household-knows-home ?exposer ?refuser ?refuser-home)
 
   (movement-nth-home ?town-a 5): ?father-home
   (make-human ?father-home [k middle] [k male]): ?father
-  (cast father ?father)
+  (setup-cast father ?father)
   (make-human ?lover-home [k middle] [k male]): ?younger
-  (cast younger ?younger)
+  (setup-cast younger ?younger)
   (movement-nth-home ?town-a 6): ?bride-home
   (make-human ?bride-home [k middle] [k male]): ?elder
-  (cast elder ?elder)
+  (setup-cast elder ?elder)
   (make-human ?bride-home [k middle] [k female]): ?bride
-  (cast bride ?bride)
+  (setup-cast bride ?bride)
 
   (movement-nth-home ?town-b 0): ?misser-home
   (make-human ?misser-home [k lower] [k male]): ?misser
-  (cast misser ?misser)
+  (setup-cast misser ?misser)
   (movement-nth-home ?town-b 1): ?dunner-home
   (make-human ?dunner-home [k lower] [k male]): ?dunner
-  (cast dunner ?dunner)
+  (setup-cast dunner ?dunner)
   (make-human ?dunner-home [k lower] [k female]): ?misser-lover
   (pile-add (attr ?misser carrying-cash-pile) k-terms-gauntlet-rich-coins)
 
   (movement-nth-home ?town-b 2): ?holder-home
   (make-human ?holder-home [k middle] [k male]): ?holder
-  (cast holder ?holder)
+  (setup-cast holder ?holder)
   (make-human ?holder-home [k middle] [k male]): ?holder-father
   (movement-nth-home ?town-b 3): ?holder-bride-home
   (make-human ?holder-bride-home [k middle] [k female]): ?holder-bride
 
   (movement-nth-home ?town-b 4): ?defier-home
   (make-human ?defier-home [k lower] [k male]): ?defier
-  (cast defier ?defier)
+  (setup-cast defier ?defier)
   (make-human ?defier-home [k lower] [k male]): ?defier-father
   (movement-nth-home ?town-b 5): ?defier-bride-home
   (make-human ?defier-bride-home [k lower] [k female]): ?defier-bride
 
   (movement-nth-home ?town-b 6): ?waiter-home
   (make-human ?waiter-home [k middle] [k male]): ?waiter
-  (cast waiter ?waiter)
+  (setup-cast waiter ?waiter)
   (make-human ?waiter-home [k middle] [k male]): ?waiter-father
   (movement-nth-home ?town-b 7): ?waiter-bride-home
   (make-human ?waiter-bride-home [k middle] [k female]): ?waiter-bride
 
   (movement-nth-home ?town-b 8): ?sole-father-home
   (make-human ?sole-father-home [k middle] [k male]): ?sole-father
-  (cast sole-father ?sole-father)
+  (setup-cast sole-father ?sole-father)
   (make-human ?sole-father-home [k middle] [k male]): ?sole-friend
-  (cast sole-friend ?sole-friend)
+  (setup-cast sole-friend ?sole-friend)
   (movement-nth-home ?town-b 9): ?sole-son-home
   (make-human ?sole-son-home [k middle] [k male]): ?sole-son
-  (cast sole-son ?sole-son)
+  (setup-cast sole-son ?sole-son)
   (make-human ?sole-son-home [k middle] [k female]): ?sole-bride
 
   (initialize-minds)
@@ -328,22 +328,22 @@
   ?names)
 
 (define-func terms-validate ()
-  (cast payer): ?payer
-  (cast payee): ?payee
+  (setup-cast payer): ?payer
+  (setup-cast payee): ?payee
   (expect (> (acts ?payer pay succ) 0) "pays: he never paid the blackmailer")
   (expect (= (acts ?payee expose started) 0) "pays: he was exposed though he paid")
   (expect (not (terms-held ?payee)) "pays: the blackmailer still holds the terms he was paid off")
 
-  (cast misser): ?misser
+  (setup-cast misser): ?misser
   (expect (terms-meant ?misser pay) "misses: he never meant to pay")
   (expect (= (acts ?misser pay succ) 0) "misses: he paid though the blackmailer was never home")
 
-  (cast holder): ?holder
+  (setup-cast holder): ?holder
   (expect (terms-forgoes ?holder) "holds-back: he does not hold back from wedding while his father's word stands")
   (expect (terms-means ?holder wed) "holds-back: his intent to wed is gone")
   (expect (= (acts ?holder propose-marriage started) 0) "holds-back: he went to propose against his father's word")
 
-  (cast defier): ?defier
+  (setup-cast defier): ?defier
   (expect (not (terms-forgoes ?defier)) "defies: he holds back from the girl dearer to him than what he would lose")
   (expect (> (acts ?defier propose-marriage started) 0) "defies: he never went to propose")
 
@@ -353,30 +353,30 @@
         (expect (> (terms-trust ?payer ?payee) 0.0) "pays: the payer does not trust the blackmailer who kept his word")
 
         (expect (not (terms-means ?misser pay)) "misses: he still means to pay, the deadline long past")
-        (expect (> (acts (cast dunner) expose succ) 0) "misses: the blackmailer never exposed the man who failed to pay in time")
+        (expect (> (acts (setup-cast dunner) expose succ) 0) "misses: the blackmailer never exposed the man who failed to pay in time")
 
-        (cast refuser): ?refuser
-        (cast exposer): ?exposer
+        (setup-cast refuser): ?refuser
+        (setup-cast exposer): ?exposer
         (expect (= (acts ?refuser pay started) 0) "refuses: he paid what was worth more to him than his name")
         (expect (> (acts ?exposer expose succ) 0) "refuses: the blackmailer never exposed him")
         (expect (not (terms-held ?refuser)) "refuses: he still holds the terms carried out on him")
         (expect (> (terms-trust ?refuser ?exposer) 0.0) "refuses: he does not trust the blackmailer who did what he said")
 
-        (cast waiter): ?waiter
+        (setup-cast waiter): ?waiter
         (expect (terms-forwent ?waiter) "goes-ahead: he never held back while his father's word stood")
         (expect (not (terms-forgoes ?waiter)) "goes-ahead: he still holds back, his father's word long past")
         (expect (> (acts ?waiter propose-marriage started) 0) "goes-ahead: he never went to propose once his father's word had passed")
 
-        (cast father): ?father
-        (cast elder): ?elder
+        (setup-cast father): ?father
+        (setup-cast elder): ?elder
         (expect (> (acts ?father disinherit succ) 0) "cut-off: the father never disinherited the son who wed")
         (expect (> (acts ?father write-will succ) 0) "cut-off: the father never rewrote his will")
-        (expect (terms-will-names ?father (cast younger)) "cut-off: the father's last will does not name the younger son")
+        (expect (terms-will-names ?father (setup-cast younger)) "cut-off: the father's last will does not name the younger son")
         (expect (terms-told-disinherited ?elder ?father) "cut-off: the elder son was never told he is cut off")
         (expect (terms-knows-disinherited ?elder ?father) "cut-off: the elder son, told, does not hold that he is cut off")
         (expect (not (terms-meant ?father bribe)) "cut-off: the father meant to buy the silence of the son he cut off")
 
-        (cast sole-father): ?sole-father
+        (setup-cast sole-father): ?sole-father
         (expect (> (acts ?sole-father write-will succ) 0) "sole-heir: the father never rewrote his will")
-        (expect (not (terms-will-names ?sole-father (cast sole-son))) "sole-heir: the father's last will still names the son he cut off")
-        (expect (terms-will-names ?sole-father (cast sole-friend)) "sole-heir: the father's last will does not name his friend"))))
+        (expect (not (terms-will-names ?sole-father (setup-cast sole-son))) "sole-heir: the father's last will still names the son he cut off")
+        (expect (terms-will-names ?sole-father (setup-cast sole-friend)) "sole-heir: the father's last will does not name his friend"))))

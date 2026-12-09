@@ -30,18 +30,18 @@
 
   (movement-nth-home ?town-a 0): ?thanker-home
   (make-human ?thanker-home [k lower] [k male]): ?thanker
-  (cast thanker ?thanker)
+  (setup-cast thanker ?thanker)
   (movement-nth-home ?town-a 1): ?giver-home
   (make-human ?giver-home [k lower] [k male]): ?giver
-  (cast giver ?giver)
+  (setup-cast giver ?giver)
 
   (movement-nth-home ?town-a 2): ?busy-home
   (make-human ?busy-home [k middle] [k male]): ?busy
-  (cast busy ?busy)
+  (setup-cast busy ?busy)
   (handling-employ ?busy ?pub-a)
   (movement-nth-home ?town-a 3): ?caller-home
   (make-human ?caller-home [k lower] [k male]): ?caller
-  (cast caller ?caller)
+  (setup-cast caller ?caller)
 
   (initialize-minds)
   (handling-owe-held ?giver ?thanker)
@@ -50,14 +50,14 @@
   (giving-call-on ?busy ?caller ?busy-home))
 
 (define-func giving-validate ()
-  (cast thanker): ?thanker
-  (cast giver): ?giver
+  (setup-cast thanker): ?thanker
+  (setup-cast giver): ?giver
   (expect (> (acts ?giver give succ) 0) "thanked: the gift never changed hands")
   (expect (> (acts ?thanker receive succ) 0) "thanked: he never took the gift")
   (expect (= (acts ?thanker turn-down started) 0) "thanked: he turned the gift down")
 
-  (cast busy): ?busy
-  (cast caller): ?caller
+  (setup-cast busy): ?busy
+  (setup-cast caller): ?caller
   (expect (> (acts ?busy turn-down succ) 0) "not-now: he never turned the money down for his work")
   (expect (= (acts ?busy receive started) 0) "not-now: he took the money though his shift called him")
   (expect (> (acts ?caller pay fail) 0) "not-now: the payment did not fail on his refusal")

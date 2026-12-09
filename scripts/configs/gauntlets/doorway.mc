@@ -14,20 +14,20 @@
   (spatial (head (env-entities [k pub-building])) space /env): ?town
   (movement-nth-home ?town 0): ?resident-home
   (make-human ?resident-home [k lower] [k male]): ?resident
-  (cast resident ?resident)
+  (setup-cast resident ?resident)
   (movement-open-doors ?resident-home)
   (spatial (spatial ?resident-home building /env) space /env): ?street
   (movement-stand-inside-door ?resident ?resident-home ?street)
   (movement-hand-book ?resident)
   (movement-nth-home ?town 1): ?watcher-home
   (make-human ?watcher-home [k lower] [k male]): ?watcher
-  (cast watcher ?watcher)
+  (setup-cast watcher ?watcher)
   (movement-stand-before-door ?watcher ?resident-home ?street)
   (initialize-minds))
 
 (define-func doorway-validate ()
-  (cast resident): ?resident
-  (cast watcher): ?watcher
+  (setup-cast resident): ?resident
+  (setup-cast watcher): ?watcher
   (enter-mind ?watcher)
   (bind (debug-to-mind ?resident) ?watched)
   (expect (substantial (spatial ?watched unit))

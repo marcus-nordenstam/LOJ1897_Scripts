@@ -61,14 +61,14 @@
   (seed_property)
   (talk-first-home): ?home
   (make-human ?home [k lower] [k female]): ?cook
-  (cast cook ?cook)
+  (setup-cast cook ?cook)
   (make-human ?home [k lower] [k male]): ?lodger
-  (cast lodger ?lodger)
+  (setup-cast lodger ?lodger)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home [k lower] [k female]): ?cook-u
-  (cast cook-u ?cook-u)
+  (setup-cast cook-u ?cook-u)
   (make-human ?far-home [k lower] [k male]): ?lodger-u
-  (cast lodger-u ?lodger-u)
+  (setup-cast lodger-u ?lodger-u)
   (initialize-minds)
   (c14-household ?home ?cook ?lodger)
   (c14-household ?far-home ?cook-u ?lodger-u))
@@ -148,10 +148,10 @@
   (expect (= (c14-meals-ended-by-reply ?cook) 0) "c14: a reply ended the cook's meal"))
 
 (define-func c14-validate ()
-  (cast cook): ?cook
-  (cast lodger): ?lodger
-  (cast cook-u): ?cook-u
-  (cast lodger-u): ?lodger-u
+  (setup-cast cook): ?cook
+  (setup-cast lodger): ?lodger
+  (setup-cast cook-u): ?cook-u
+  (setup-cast lodger-u): ?lodger-u
   (expect (presented-lod ?cook) "c14: the presented cook is not presented")
   (expect (unpresented-lod ?cook-u) "c14: the far cook is presented")
   (c14-judge ?cook ?lodger)

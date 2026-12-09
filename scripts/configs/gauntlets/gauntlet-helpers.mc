@@ -116,7 +116,7 @@
 ; test or a setup presumes he has already told.
 (define-func introduced-as (?hearer ?speaker ?job)
   (enter-mind ?hearer)
-  (adopt-heard-content (debug-heard (observe ?speaker) (formulaic opening-phrase authority ?job)))
+  (adopt-heard-content (setup-heard (observe ?speaker) (formulaic opening-phrase authority ?job)))
   (exit-mind))
 
 ; (make-named-human ?home ?gender ?name) - a lower-class man of ?gender named ?name, living in ?home.

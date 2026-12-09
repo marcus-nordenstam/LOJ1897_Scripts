@@ -268,3 +268,37 @@
   (cond (case (not (substantial ?rp-region)) k-no-rain-presented)
         (case (table-match rain_presented strength (attr ?rp-region rain) amount ?rp-amount) ?rp-amount)
         (else k-no-rain-presented)))
+
+(define-const k-no-chill 0.0)
+
+; (rain-chill ?region) and (wind-chill ?region) - the degrees ?region's rain and wind take off its air
+; (tables/temperature.mc); none without a region.
+(define-func rain-chill (?region)
+  (cond (case (not (substantial ?region)) k-no-chill)
+        (case (table-match rain_chill strength (attr ?region rain) degrees ?rc-degrees) ?rc-degrees)
+        (else k-no-chill)))
+
+(define-func wind-chill (?region)
+  (cond (case (not (substantial ?region)) k-no-chill)
+        (case (table-match wind_chill strength (attr ?region wind) degrees ?wc-degrees) ?wc-degrees)
+        (else k-no-chill)))
+
+; (hour-warmth) - where this hour stands between the day's low and its high; @fail when no row names it.
+(define-func hour-warmth ()
+  (cond (case (table-match temperature_hour hour (time hour) warmth ?hw-warmth) ?hw-warmth)
+        (else @fail)))
+
+; (month-air ?warmth) - the air ?warmth of the way from this month's mean low to its high; @fail when
+; no row names the month.
+(define-func month-air (?warmth)
+  (cond (case (table-match temperature_month month (time month) low ?ma-low high ?ma-high)
+              (+ ?ma-low (* (- ?ma-high ?ma-low) ?warmth)))
+        (else @fail)))
+
+; (temperature-presented ?who) - the air's temperature where ?who stands, in degrees Celsius, for the
+; host to show: the month's mean low and high, the hour's place between them, less what his region's
+; rain and wind take.
+(define-func /temperature temperature-presented (?who)
+  (bind (spatial ?who region /env) ?tp-region)
+  (bind (month-air (hour-warmth)) ?tp-air)
+  (- (- ?tp-air (rain-chill ?tp-region)) (wind-chill ?tp-region)))

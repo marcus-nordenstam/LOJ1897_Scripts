@@ -78,16 +78,16 @@
   (spatial ?house rooms /env): ?rooms
   (check (>= (count ?rooms) 1))
   (make-human ?house [k lower] [k female]): ?host
-  (cast host ?host)
+  (setup-cast host ?host)
   (movement-nth-home ?town 1): ?home
   (make-human ?home [k lower] [k male]): ?father
-  (cast father ?father)
+  (setup-cast father ?father)
   (wedding-news-make-child ?home ?father [k female] k-wedding-news-daughter-years): ?daughter
-  (cast daughter ?daughter)
+  (setup-cast daughter ?daughter)
   (wedding-news-make-child ?home ?father [k male] k-wedding-news-finder-years): ?finder
-  (cast finder ?finder)
+  (setup-cast finder ?finder)
   (wedding-news-make-child ?home ?father [k male] k-wedding-news-estranged-years): ?estranged
-  (cast estranged ?estranged)
+  (setup-cast estranged ?estranged)
   (wedding-news-siblings ?finder ?daughter)
   (wedding-news-siblings ?finder ?estranged)
   (wedding-news-siblings ?estranged ?daughter)
@@ -151,10 +151,10 @@
 ; made no small talk; the father grieves, left the wedding and went to her; the elder son, who wished her
 ; ill, knows she is dead and neither grieves her nor went to her.
 (define-func wedding-news-validate ()
-  (cast finder): ?finder
-  (cast father): ?father
-  (cast estranged): ?estranged
-  (cast daughter): ?daughter
+  (setup-cast finder): ?finder
+  (setup-cast father): ?father
+  (setup-cast estranged): ?estranged
+  (setup-cast daughter): ?daughter
   (expect (wedding-news-opened ?father) "wedding-news: no hail of the father opened with the news")
   (expect (<= (wedding-news-lines ?finder ?father) 1) "wedding-news: the son told his father twice")
   (expect (= (acts ?finder catch-up started) 0) "wedding-news: the grieving son made small talk")

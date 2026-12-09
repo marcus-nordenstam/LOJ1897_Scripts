@@ -10,5 +10,6 @@
   (duration (seconds 5 min))
   (effects
     (check (spatial @self can-reach ?reg /env))
-    (check (table-set ?reg (where job-id ?job-id) advertise-date @nothing))
+    (bind (table-set ?reg (where job-id ?job-id) advertise-date @nothing) ?strike-written)
+    (check ?strike-written)
     (set-outcome ?STRIKE-ADVERT /succ)))

@@ -4,8 +4,8 @@
 ; (arc11-homes) - the Hamons' home and Matthew Vautrin's, each in a building apart from Wilbur's and the
 ; shared home's.
 (define-func arc11-homes ()
-  (spatial (spatial (cast bedroom) unit /env) building /env): ?a11h-his
-  (spatial (spatial (cast friend) unit /env) building /env): ?a11h-other
+  (spatial (spatial (setup-cast bedroom) unit /env) building /env): ?a11h-his
+  (spatial (spatial (setup-cast friend) unit /env) building /env): ?a11h-other
   [(deception-own-home 1 ?a11h-his ?a11h-other) (deception-own-home 3 ?a11h-his ?a11h-other)])
 
 (include "arcs/arc11.mc")

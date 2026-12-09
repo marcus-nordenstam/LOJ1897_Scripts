@@ -13,5 +13,6 @@
   (duration (seconds 5 min))
   (effects
     (check (spatial @self can-reach ?reg /env))
-    (check (table-set ?reg (where job-id ?job-id) advertise-date (time date)))
+    (bind (table-set ?reg (where job-id ?job-id) advertise-date (time date)) ?advert-written)
+    (check ?advert-written)
     (set-outcome ?RECORD-ADVERT /succ)))

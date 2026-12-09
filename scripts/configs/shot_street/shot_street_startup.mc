@@ -26,7 +26,7 @@
   (build-terrace [k rowhouse] k-shot-street-terrace-houses ?main-street k-shot-street-clearance-m
                  k-shot-street-radius-m "Quarry Lane")
   (number-streets)
-  (cast witness (make-named-human (shot-street-home 0) [k female] [n Ada Burton]))
-  (cast constable (make-named-human (shot-street-home 1) [k male] [n Clement Aubin]))
-  (cast brother (make-named-human (shot-street-home 2) [k male] [n Pierre Le Maistre]))
+  (setup-cast witness (make-named-human (shot-street-home 0) [k female] [n Ada Burton]))
+  (setup-cast constable (make-named-human (shot-street-home 1) [k male] [n Clement Aubin]))
+  (setup-cast brother (make-named-human (shot-street-home 2) [k male] [n Pierre Le Maistre]))
   (initialize-minds))

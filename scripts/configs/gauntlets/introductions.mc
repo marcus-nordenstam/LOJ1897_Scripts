@@ -38,15 +38,15 @@
   (spatial (head (env-entities [k pub-building])) space /env): ?town
   (movement-nth-home ?town 0): ?home
   (make-human ?home [k lower] [k male]): ?father
-  (cast father ?father)
+  (setup-cast father ?father)
   (make-human ?home [k lower] [k female]): ?mother
-  (cast mother ?mother)
+  (setup-cast mother ?mother)
   (enter-mind ?mother)
   (observe ?father): ?known-father
   (begin-belief {?known-father name (attr ?father name)})
   (exit-mind)
   (introductions-make-child ?home ?mother ?father k-small-child-years): ?elder
-  (cast elder ?elder)
+  (setup-cast elder ?elder)
   (introductions-at-term ?mother ?father)
   (initialize-minds)
   (introductions-housemates ?father ?mother ?elder)
@@ -67,9 +67,9 @@
   ?named)
 
 (define-func introductions-validate ()
-  (cast mother): ?mother
-  (cast elder): ?elder
-  (cast father): ?father
+  (setup-cast mother): ?mother
+  (setup-cast elder): ?elder
+  (setup-cast father): ?father
   (expect (> (acts ?mother give-birth succ) 0) "mother: never gave birth")
   (enter-mind ?mother)
   (expect (= (count (every {@self child ?})) 2) "mother: does not hold the newborn hers")

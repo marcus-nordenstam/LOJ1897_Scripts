@@ -24,17 +24,17 @@
   (talk-first-home): ?home
   (talk-far-home ?home): ?far-home
   (make-human ?home [k lower] [k male]): ?suitor
-  (cast suitor ?suitor)
+  (setup-cast suitor ?suitor)
   (make-human ?home [k lower] [k female]): ?beloved
-  (cast beloved ?beloved)
+  (setup-cast beloved ?beloved)
   (make-human ?home [k lower] [k male]): ?lodger
-  (cast lodger ?lodger)
+  (setup-cast lodger ?lodger)
   (make-human ?far-home [k lower] [k male]): ?suitor-u
-  (cast suitor-u ?suitor-u)
+  (setup-cast suitor-u ?suitor-u)
   (make-human ?far-home [k lower] [k female]): ?beloved-u
-  (cast beloved-u ?beloved-u)
+  (setup-cast beloved-u ?beloved-u)
   (make-human ?far-home [k lower] [k male]): ?lodger-u
-  (cast lodger-u ?lodger-u)
+  (setup-cast lodger-u ?lodger-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -67,5 +67,5 @@
   (exit-mind))
 
 (define-func aimed-validate ()
-  (aimed-laws (cast suitor) (cast beloved) (cast lodger))
-  (aimed-laws (cast suitor-u) (cast beloved-u) (cast lodger-u)))
+  (aimed-laws (setup-cast suitor) (setup-cast beloved) (setup-cast lodger))
+  (aimed-laws (setup-cast suitor-u) (setup-cast beloved-u) (setup-cast lodger-u)))

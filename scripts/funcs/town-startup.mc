@@ -15,7 +15,7 @@
 ; world is presented round (historical_1yr_real.mc's `presented player`).
 (define-func town-real-startup ()
   (town-startup)
-  (cast player (head (env-entities [k human]))))
+  (setup-cast player (head (env-entities [k human]))))
 
 (define-const k-founding-wedding-days 5)      ; the window days the founding weddings are spread over
 

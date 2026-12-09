@@ -37,12 +37,12 @@
   (seed-stance ?fk-victim distrust)
   (seed-stance ?fk-victim wish-ill)
   (bind (any {@self home ?}).target ?fk-home)
-  (debug-as-of (- (time seconds) (seconds 29 h))
-    (debug-implant-act {@self go-to ?fk-home @nothing /at ?fk-home} (- (time seconds) (seconds 30 h)) /succ))
-  (debug-as-of (- (time seconds) (seconds 163 h))
-    (debug-implant-act {@self go-to ?fk-path @nothing /at ?fk-path} (- (time seconds) (seconds 9810 min)) /succ))
-  (debug-as-of (- (time seconds) (seconds 162 h))
-    (debug-implant-act {@self kill ?fk-victim /at ?fk-path} (- (time seconds) (seconds 163 h)) /succ))
+  (setup-as-of (- (time seconds) (seconds 29 h))
+    (setup-implant-act {@self go-to ?fk-home @nothing /at ?fk-home} (- (time seconds) (seconds 30 h)) /succ))
+  (setup-as-of (- (time seconds) (seconds 163 h))
+    (setup-implant-act {@self go-to ?fk-path @nothing /at ?fk-path} (- (time seconds) (seconds 9810 min)) /succ))
+  (setup-as-of (- (time seconds) (seconds 162 h))
+    (setup-implant-act {@self kill ?fk-victim /at ?fk-path} (- (time seconds) (seconds 163 h)) /succ))
   (exit-mind))
 
 ; (feelings-player-beside ?man) - ?man stands in the pub and the player, a constable as he has already
@@ -55,35 +55,35 @@
 
 ; (feelings-bereaved-setup) - Jack Dixon, not yet told that his brother Arthur is dead: "Arthur Dixon died".
 (define-func feelings-bereaved-setup ()
-  (feelings-bereaved (cast neighbour)))
+  (feelings-bereaved (setup-cast neighbour)))
 
 (define-func feelings-bereaved-player-setup ()
   (feelings-bereaved-setup)
-  (feelings-player-beside (cast neighbour)))
+  (feelings-player-beside (setup-cast neighbour)))
 
 ; (feelings-cold-killer-setup) - Wilbur Parker, a cold man, who killed his cousin last Sunday: told
 ; "Silas Brennan died", or asked where he was that evening.
 (define-func feelings-cold-killer-setup ()
-  (feelings-temperament (cast interviewee) @true)
-  (feelings-killed-cousin (cast interviewee)))
+  (feelings-temperament (setup-cast interviewee) @true)
+  (feelings-killed-cousin (setup-cast interviewee)))
 
 (define-func feelings-cold-killer-player-setup ()
   (feelings-cold-killer-setup)
-  (feelings-player-beside (cast interviewee)))
+  (feelings-player-beside (setup-cast interviewee)))
 
 ; (feelings-remorseful-killer-setup) - Wilbur Parker, the same night on a remorseful man.
 (define-func feelings-remorseful-killer-setup ()
-  (feelings-temperament (cast interviewee) @false)
-  (feelings-killed-cousin (cast interviewee)))
+  (feelings-temperament (setup-cast interviewee) @false)
+  (feelings-killed-cousin (setup-cast interviewee)))
 
 (define-func feelings-remorseful-killer-player-setup ()
   (feelings-remorseful-killer-setup)
-  (feelings-player-beside (cast interviewee)))
+  (feelings-player-beside (setup-cast interviewee)))
 
 ; (feelings-dislikes-you-player-setup) - Henry Marsh, a stranger, dislikes and distrusts the player.
 (define-func feelings-dislikes-you-player-setup ()
-  (feelings-player-beside (cast stranger)): ?fd-player
-  (enter-mind (cast stranger))
+  (feelings-player-beside (setup-cast stranger)): ?fd-player
+  (enter-mind (setup-cast stranger))
   (observe ?fd-player): ?fd-seen
   (seed-stance ?fd-seen dislike)
   (seed-stance ?fd-seen distrust)
@@ -96,18 +96,18 @@
   (bind (o /invent [k human] [n Abel Martin]) ?ff-dead)
   (begin-belief {@self acquaintance ?ff-dead})
   (seed-stance ?ff-dead like)
-  (debug-seen {?ff-dead condition [k dead]})
+  (setup-seen {?ff-dead condition [k dead]})
   (bind (any {@self home ?}).target ?ff-home)
-  (debug-as-of (- (time seconds) (seconds 15 min))
-    (debug-implant-act {@self go-to ?ff-home @nothing /at ?ff-home} (- (time seconds) (seconds 20 min)) /succ))
-  (debug-as-of (- (time seconds) (seconds 10 min))
-    (debug-implant-act {@self DISCOVER ?ff-dead} (- (time seconds) (seconds 10 min)) /succ))
+  (setup-as-of (- (time seconds) (seconds 15 min))
+    (setup-implant-act {@self go-to ?ff-home @nothing /at ?ff-home} (- (time seconds) (seconds 20 min)) /succ))
+  (setup-as-of (- (time seconds) (seconds 10 min))
+    (setup-implant-act {@self DISCOVER ?ff-dead} (- (time seconds) (seconds 10 min)) /succ))
   (exit-mind))
 
 ; (feelings-found-dead-setup) - Jack Dixon found Abel Martin, an acquaintance, dead ten minutes ago.
 (define-func feelings-found-dead-setup ()
-  (feelings-found-dead (cast neighbour)))
+  (feelings-found-dead (setup-cast neighbour)))
 
 (define-func feelings-found-dead-player-setup ()
   (feelings-found-dead-setup)
-  (feelings-player-beside (cast neighbour)))
+  (feelings-player-beside (setup-cast neighbour)))

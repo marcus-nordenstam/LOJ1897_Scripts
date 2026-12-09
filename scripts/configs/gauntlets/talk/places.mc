@@ -31,20 +31,20 @@
   (movement-street-door ?pub ?street): ?door
   (movement-nth-home ?town 0): ?drinker-home
   (make-human ?drinker-home [k lower] [k male]): ?drinker
-  (cast door-drinker ?drinker)
+  (setup-cast door-drinker ?drinker)
   (relocate ?drinker (find-spot ?drinker [/on_floor_of ?bar]))
   (movement-nth-home ?town 1): ?caller-home
   (make-human ?caller-home [k lower] [k male]): ?caller
-  (cast door-caller ?caller)
+  (setup-cast door-caller ?caller)
   (relocate ?caller (find-spot ?caller [/on_floor_of ?bar] [/near ?drinker]))
   (movement-nth-home ?town 2): ?stander-home
   (make-human ?stander-home [k lower] [k male]): ?stander
-  (cast street-stander ?stander)
+  (setup-cast street-stander ?stander)
   (relocate ?stander (find-spot ?stander [/on_floor_of ?street] [/at_or_near ?door] [/around ?door]
                                 [/min_m 12.0] [/max_m 15.0]))
   (movement-nth-home ?town 3): ?walker-home
   (make-human ?walker-home [k lower] [k male]): ?walker
-  (cast street-walker ?walker)
+  (setup-cast street-walker ?walker)
   (relocate ?walker (find-spot ?walker [/on_floor_of ?street] [/near ?stander]))
   (initialize-minds)
   (places-would-ask ?caller ?drinker)
@@ -78,10 +78,10 @@
 ; The laws every clock keeps: exactly one hail between each pair, whichever man made it, taken up, the man
 ; hailed never walking for his place in the talk, the question answered.
 (define-func places-validate ()
-  (cast door-drinker): ?drinker
-  (cast door-caller): ?caller
-  (cast street-stander): ?stander
-  (cast street-walker): ?walker
+  (setup-cast door-drinker): ?drinker
+  (setup-cast door-caller): ?caller
+  (setup-cast street-stander): ?stander
+  (setup-cast street-walker): ?walker
   (expect (= (+ (acts ?caller hail succ) (acts ?drinker hail succ)) 1)
           "doorway: not exactly one hail between them succeeded")
   (expect (not (and (> (acts ?caller hail started) 0) (> (acts ?drinker hail started) 0)))
@@ -100,12 +100,12 @@
 ; Presented, the man who hailed also takes his place: at the doorway he crosses to the other.
 (define-func places-validate-real ()
   (places-validate)
-  (cast door-caller): ?caller
-  (cast street-walker): ?walker
+  (setup-cast door-caller): ?caller
+  (setup-cast street-walker): ?walker
   (expect (presented-lod ?caller) "places: the doorway caller is not presented")
   (expect (presented-lod ?walker) "places: the street walker is not presented")
-  (bind (places-door-hailer ?caller (cast door-drinker)) ?door-hailer)
+  (bind (places-door-hailer ?caller (setup-cast door-drinker)) ?door-hailer)
   (expect (> (acts ?door-hailer attend-talk started) 0) "doorway: the man who hailed never took his place")
   (expect (> (places-walks-for-talk ?door-hailer) 0) "doorway: the man who hailed never came to him")
-  (expect (> (acts (places-street-hailer ?walker (cast street-stander)) attend-talk started) 0)
+  (expect (> (acts (places-street-hailer ?walker (setup-cast street-stander)) attend-talk started) 0)
           "street: the man who hailed never took his place"))

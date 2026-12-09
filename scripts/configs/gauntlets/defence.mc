@@ -22,7 +22,7 @@
 
   (movement-nth-home ?town 0): ?attacker-home
   (make-human ?attacker-home [k lower] [k male]): ?attacker
-  (cast attacker ?attacker)
+  (setup-cast attacker ?attacker)
   (relocate ?attacker (find-spot ?attacker [/on_floor_of ?bar]))
   (set-attr ?attacker volatility 1.0)
   (set-attr ?attacker psychopathy 1.0)
@@ -31,7 +31,7 @@
 
   (movement-nth-home ?town 1): ?defender-home
   (make-human ?defender-home [k lower] [k male]): ?defender
-  (cast defender ?defender)
+  (setup-cast defender ?defender)
   (defence-stand-by ?defender ?attacker ?bar)
   (set-attr ?defender volatility 1.0)
   (set-attr ?defender sadism 1.0)
@@ -39,7 +39,7 @@
 
   (movement-nth-home ?town 2): ?witness-home
   (make-human ?witness-home [k lower] [k male]): ?witness
-  (cast witness ?witness)
+  (setup-cast witness ?witness)
   (defence-stand-by ?witness ?attacker ?bar)
 
   (initialize-minds)
@@ -77,9 +77,9 @@
   ?pressed)
 
 (define-func defence-validate ()
-  (cast attacker): ?attacker
-  (cast defender): ?defender
-  (cast witness): ?witness
+  (setup-cast attacker): ?attacker
+  (setup-cast defender): ?defender
+  (setup-cast witness): ?witness
   (expect (> (acts ?attacker PUNCH started) 0) "brawl: the attacker never struck")
   (expect (> (acts ?defender fight started) 0) "brawl: the defender never fought back")
   (expect (> (acts ?defender PUNCH started) 0) "brawl: the defender never struck back")

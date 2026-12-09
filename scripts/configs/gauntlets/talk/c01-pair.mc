@@ -32,14 +32,14 @@
   (seed_property)
   (talk-first-home): ?home
   (make-human ?home [k lower] [k male]): ?opener
-  (cast opener ?opener)
+  (setup-cast opener ?opener)
   (make-human ?home [k lower] [k female]): ?hailed
-  (cast hailed ?hailed)
+  (setup-cast hailed ?hailed)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home [k lower] [k male]): ?opener-u
-  (cast opener-u ?opener-u)
+  (setup-cast opener-u ?opener-u)
   (make-human ?far-home [k lower] [k female]): ?hailed-u
-  (cast hailed-u ?hailed-u)
+  (setup-cast hailed-u ?hailed-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -53,10 +53,10 @@
   (talk-knows-mealtimes ?hailed-u ?far-home))
 
 (define-func c01-validate ()
-  (cast opener): ?opener
-  (cast hailed): ?hailed
-  (cast opener-u): ?opener-u
-  (cast hailed-u): ?hailed-u
+  (setup-cast opener): ?opener
+  (setup-cast hailed): ?hailed
+  (setup-cast opener-u): ?opener-u
+  (setup-cast hailed-u): ?hailed-u
   (expect (presented-lod ?opener) "c01: the presented opener is not presented")
   (expect (unpresented-lod ?opener-u) "c01: the far opener is presented")
   ; The presented pair: the talk's protocol, then what they came to know.

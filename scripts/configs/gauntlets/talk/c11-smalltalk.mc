@@ -48,23 +48,23 @@
   (seed_property)
   (talk-first-home): ?home
   (make-human ?home [k lower] [k male]): ?lodger
-  (cast lodger ?lodger)
+  (setup-cast lodger ?lodger)
   (make-human ?home [k lower] [k female]): ?cook
-  (cast cook ?cook)
+  (setup-cast cook ?cook)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home [k lower] [k male]): ?lodger-u
-  (cast lodger-u ?lodger-u)
+  (setup-cast lodger-u ?lodger-u)
   (make-human ?far-home [k lower] [k female]): ?cook-u
-  (cast cook-u ?cook-u)
+  (setup-cast cook-u ?cook-u)
   (initialize-minds)
   (c11-lodgers ?home ?lodger ?cook ?far-home)
   (c11-lodgers ?far-home ?lodger-u ?cook-u ?home))
 
 (define-func c11-validate ()
-  (cast lodger): ?lodger
-  (cast cook): ?cook
-  (cast lodger-u): ?lodger-u
-  (cast cook-u): ?cook-u
+  (setup-cast lodger): ?lodger
+  (setup-cast cook): ?cook
+  (setup-cast lodger-u): ?lodger-u
+  (setup-cast cook-u): ?cook-u
   (expect (presented-lod ?lodger) "c11: the presented lodger is not presented")
   (expect (unpresented-lod ?lodger-u) "c11: the far lodger is presented")
   ; The presented pair: the talk, her unease in it, the smalltalk it asks for.

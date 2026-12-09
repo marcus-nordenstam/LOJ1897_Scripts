@@ -30,12 +30,12 @@
 ; (lamplighter-cast) - Elias Pirouet, lower class, warm and steady, in the home the world gives him
 ; (lamplighter-home).
 (define-func lamplighter-cast ()
-  (cast lamplighter (make-named-human (lamplighter-home) [k male] [n Elias Pirouet]))
+  (setup-cast lamplighter (make-named-human (lamplighter-home) [k male] [n Elias Pirouet]))
   (initialize-minds)
-  (set-attr (cast lamplighter) compassion 0.75)
-  (set-attr (cast lamplighter) psychopathy 0.1)
-  (set-attr (cast lamplighter) machiavellianism 0.2)
-  (set-attr (cast lamplighter) volatility 0.5))
+  (set-attr (setup-cast lamplighter) compassion 0.75)
+  (set-attr (setup-cast lamplighter) psychopathy 0.1)
+  (set-attr (setup-cast lamplighter) machiavellianism 0.2)
+  (set-attr (setup-cast lamplighter) volatility 0.5))
 
 ; How near Bond Street a thing stands to be along it.
 (define-const k-lamplighter-along-street-m 4.0)
@@ -87,7 +87,7 @@
 ; does not know.
 (define-func lamplighter-night (?named)
   (lamplighter-places): ?ln-places
-  (enter-mind (cast lamplighter))
+  (enter-mind (setup-cast lamplighter))
   (begin-belief {@self job (o [k lamplighter] {org (o /invent [k town-org] [n Port Christie])} {job-id 1})})
   (observe (nth 0 ?ln-places)): ?ln-bond
   (observe (nth 1 ?ln-places)): ?ln-passage
@@ -101,35 +101,35 @@
             (seed-stance ?ln-dead like))
       (else (bind (o /invent [k human]) ?ln-dead)))
   (bind (o /invent [k human]) ?ln-man)
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
-    (debug-seen {?ln-passage light-level [k dim]})
-    (debug-seen {?ln-man gender [k male]})
-    (debug-seen {?ln-man height [k tall]})
-    (debug-seen {?ln-man gait [k limping] /likely}))
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-lit-min)
-    (debug-implant-act {@self LIGHT ?ln-lamp /at ?ln-passage}
+  (setup-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
+    (setup-seen {?ln-passage light-level [k dim]})
+    (setup-seen {?ln-man gender [k male]})
+    (setup-seen {?ln-man height [k tall]})
+    (setup-seen {?ln-man gait [k limping] /likely}))
+  (setup-as-of (lamplighter-minutes-ago k-lamplighter-lit-min)
+    (setup-implant-act {@self LIGHT ?ln-lamp /at ?ln-passage}
                        (lamplighter-minutes-ago k-lamplighter-lit-min) /succ)): ?ln-lit
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
-    (debug-implant-act {@self go-to ?ln-passage @nothing /at ?ln-bond}
+  (setup-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
+    (setup-implant-act {@self go-to ?ln-passage @nothing /at ?ln-bond}
                        (lamplighter-minutes-ago k-lamplighter-walk-began-min) /succ)): ?ln-going
   (add-causes ?ln-going ?ln-lit)
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
-    (debug-implant-act {@self WALK ?ln-passage /at ?ln-bond}
+  (setup-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
+    (setup-implant-act {@self WALK ?ln-passage /at ?ln-bond}
                        (lamplighter-minutes-ago k-lamplighter-entered-min) /succ)): ?ln-entering
   (add-causes ?ln-entering ?ln-going)
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
-    (debug-seen {?ln-man WALK ?ln-bond /at ?ln-passage} ?ln-tree)): ?ln-out
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-turned-min)
+  (setup-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
+    (setup-seen {?ln-man WALK ?ln-bond /at ?ln-passage} ?ln-tree)): ?ln-out
+  (setup-as-of (lamplighter-minutes-ago k-lamplighter-turned-min)
     (end-belief ?ln-out)
-    (debug-seen {?ln-man WALK ?ln-row /at ?ln-bond} ?ln-tree)): ?ln-down
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-man-gone-min)
+    (setup-seen {?ln-man WALK ?ln-row /at ?ln-bond} ?ln-tree)): ?ln-down
+  (setup-as-of (lamplighter-minutes-ago k-lamplighter-man-gone-min)
     (end-belief ?ln-down))
-  (debug-as-of (lamplighter-minutes-ago k-lamplighter-found-min)
-    (debug-seen {?ln-dead condition [k dead]})
-    (debug-seen {?ln-dead lie-in (o /invent [k blood])})
-    (debug-seen {(o /invent [k pickaxe]) stuck-in ?ln-dead [k back]})
-    (debug-seen {?ln-dead near ?ln-warehouse})
-    (debug-implant-act {@self DISCOVER ?ln-dead /at ?ln-passage}
+  (setup-as-of (lamplighter-minutes-ago k-lamplighter-found-min)
+    (setup-seen {?ln-dead condition [k dead]})
+    (setup-seen {?ln-dead lie-in (o /invent [k blood])})
+    (setup-seen {(o /invent [k pickaxe]) stuck-in ?ln-dead [k back]})
+    (setup-seen {?ln-dead near ?ln-warehouse})
+    (setup-implant-act {@self DISCOVER ?ln-dead /at ?ln-passage}
                        (lamplighter-minutes-ago k-lamplighter-found-min) /succ))
   (exit-mind))
 
@@ -137,25 +137,25 @@
 ; he has already told him, beside him; the player.
 (define-func lamplighter-player-beside ()
   (lamplighter-places): ?lpb-places
-  (relocate (cast lamplighter) (find-spot (cast lamplighter) [/near (nth 3 ?lpb-places)]
+  (relocate (setup-cast lamplighter) (find-spot (setup-cast lamplighter) [/near (nth 3 ?lpb-places)]
                                           [/around (nth 0 ?lpb-places)]
                                           [/min_m k-lamplighter-on-street-m]
                                           [/max_m k-lamplighter-on-street-m]))
-  (make-player (cast lamplighter) [k male]): ?lp-player
-  (introduced-as (cast lamplighter) ?lp-player [k detective])
+  (make-player (setup-cast lamplighter) [k male]): ?lp-player
+  (introduced-as (setup-cast lamplighter) ?lp-player [k detective])
   ?lp-player)
 
 ; (lamplighter-at-corner) - Elias stands on Bond Street at the mouth of Cooper's Passage, by its lamp.
 (define-func lamplighter-at-corner ()
   (lamplighter-places): ?lac-places
-  (relocate (cast lamplighter) (find-spot (cast lamplighter) [/near (nth 4 ?lac-places)])))
+  (relocate (setup-cast lamplighter) (find-spot (setup-cast lamplighter) [/near (nth 4 ?lac-places)])))
 
 ; How hard it rains on the town the night Elias finds the dead man.
 (define-const k-lamplighter-rain [k medium-strength])
 
 ; (lamplighter-rain) - it rains on the region Elias's home stands in.
 (define-func lamplighter-rain ()
-  (spatial (cast lamplighter) region /env): ?lr-region
+  (spatial (setup-cast lamplighter) region /env): ?lr-region
   (check (substantial ?lr-region))
   (set-attr ?lr-region rain k-lamplighter-rain))
 
@@ -187,14 +187,14 @@
   (lamplighter-acquaintance-setup)
   (lamplighter-player-beside): ?lac-player
   (lamplighter-at-corner)
-  (face-toward ?lac-player (cast lamplighter)))
+  (face-toward ?lac-player (setup-cast lamplighter)))
 
 ; (lamplighter-known-player-setup) - Walter Pike, and Elias takes the player to know him: an
 ; acquaintance of the player's, as Elias holds it.
 (define-func lamplighter-known-player-setup ()
   (lamplighter-acquaintance-setup)
   (lamplighter-player-beside): ?lk-player
-  (enter-mind (cast lamplighter))
+  (enter-mind (setup-cast lamplighter))
   (observe ?lk-player): ?lk-seen
   (bind (any {@self acquaintance ?}).target ?lk-walter)
   (begin-belief {?lk-seen acquaintance ?lk-walter})

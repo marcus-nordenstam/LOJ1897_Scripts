@@ -27,17 +27,17 @@
   (movement-nth-home ?town 1): ?bride-home
   (movement-nth-home ?town 2): ?birth-home
   (make-human ?groom-home [k lower] [k male]): ?groom
-  (cast groom ?groom)
+  (setup-cast groom ?groom)
   (make-human ?groom-home [k lower] [k female]): ?groom-mother
-  (cast groom-mother ?groom-mother)
+  (setup-cast groom-mother ?groom-mother)
   (make-human ?bride-home [k lower] [k female]): ?bride
-  (cast bride ?bride)
+  (setup-cast bride ?bride)
   (make-human ?bride-home [k lower] [k male]): ?bride-father
-  (cast bride-father ?bride-father)
+  (setup-cast bride-father ?bride-father)
   (make-human ?birth-home [k lower] [k male]): ?father
-  (cast father ?father)
+  (setup-cast father ?father)
   (make-human ?birth-home [k lower] [k female]): ?mother
-  (cast mother ?mother)
+  (setup-cast mother ?mother)
   (introductions-at-term ?mother ?father)
   (household-knows-home ?bride ?groom ?groom-home)
   (household-knows-home ?groom ?bride ?bride-home)
@@ -98,7 +98,7 @@
 
 ; The mother's child, born in the run, in her household and home.
 (define-func household-birth-validate ()
-  (cast mother): ?mother
+  (setup-cast mother): ?mother
   (expect (> (acts ?mother give-birth succ) 0) "household: the mother never gave birth")
   (household-newborn ?mother): ?baby
   (expect (substantial ?baby) "household: no child was born")
@@ -112,8 +112,8 @@
   (household-birth-validate))
 
 (define-func household-validate ()
-  (cast groom): ?groom
-  (cast bride): ?bride
+  (setup-cast groom): ?groom
+  (setup-cast bride): ?bride
   (household-homes-validate)
   (household-birth-validate)
   (expect (> (acts ?groom wed succ) 0) "household: the groom never wed")

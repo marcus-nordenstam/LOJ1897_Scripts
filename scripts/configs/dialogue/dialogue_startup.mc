@@ -10,13 +10,13 @@
   (set-attr ?man name [n Wilbur Parker])
   (set-attr ?man birth-date (create-date 1663 7 11))
   (dialogue-nationality ?man [k english])
-  (cast interviewee ?man)
-  (cast bedroom ?bedroom)
+  (setup-cast interviewee ?man)
+  (setup-cast bedroom ?bedroom)
   (head (env-entities [k study])): ?study
   (check (substantial ?study))
-  (cast study ?study)
+  (setup-cast study ?study)
   (dialogue-room-in-a-home [k bedroom] (spatial ?his-home building /env)): ?her-bedroom
   (make-human (spatial ?her-bedroom unit /env) [k lower] [k female]): ?woman
   (set-attr ?woman name [n Zelie Dupre])
-  (cast seen-woman ?woman)
+  (setup-cast seen-woman ?woman)
   (initialize-minds))

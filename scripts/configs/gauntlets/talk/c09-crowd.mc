@@ -29,26 +29,26 @@
   (seed_property)
   (talk-first-home): ?home
   (make-human ?home [k lower] [k male]): ?first
-  (cast first ?first)
+  (setup-cast first ?first)
   (make-human ?home [k lower] [k male]): ?second
-  (cast second ?second)
+  (setup-cast second ?second)
   (make-human ?home [k lower] [k male]): ?third
-  (cast third ?third)
+  (setup-cast third ?third)
   (make-human ?home [k lower] [k male]): ?fourth
-  (cast fourth ?fourth)
+  (setup-cast fourth ?fourth)
   (make-human ?home [k lower] [k female]): ?cook
-  (cast cook ?cook)
+  (setup-cast cook ?cook)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home [k lower] [k male]): ?first-u
-  (cast first-u ?first-u)
+  (setup-cast first-u ?first-u)
   (make-human ?far-home [k lower] [k male]): ?second-u
-  (cast second-u ?second-u)
+  (setup-cast second-u ?second-u)
   (make-human ?far-home [k lower] [k male]): ?third-u
-  (cast third-u ?third-u)
+  (setup-cast third-u ?third-u)
   (make-human ?far-home [k lower] [k male]): ?fourth-u
-  (cast fourth-u ?fourth-u)
+  (setup-cast fourth-u ?fourth-u)
   (make-human ?far-home [k lower] [k female]): ?cook-u
-  (cast cook-u ?cook-u)
+  (setup-cast cook-u ?cook-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -74,16 +74,16 @@
   (and ?a-knows ?b-knows ?c-knows ?d-knows))
 
 (define-func c09-validate ()
-  (cast first): ?first
-  (cast second): ?second
-  (cast third): ?third
-  (cast fourth): ?fourth
-  (cast cook): ?cook
-  (cast first-u): ?first-u
-  (cast second-u): ?second-u
-  (cast third-u): ?third-u
-  (cast fourth-u): ?fourth-u
-  (cast cook-u): ?cook-u
+  (setup-cast first): ?first
+  (setup-cast second): ?second
+  (setup-cast third): ?third
+  (setup-cast fourth): ?fourth
+  (setup-cast cook): ?cook
+  (setup-cast first-u): ?first-u
+  (setup-cast second-u): ?second-u
+  (setup-cast third-u): ?third-u
+  (setup-cast fourth-u): ?fourth-u
+  (setup-cast cook-u): ?cook-u
   (expect (presented-lod ?first) "c09: the presented first man is not presented")
   (expect (unpresented-lod ?first-u) "c09: the far first man is presented")
   ; The presented crowd: the hails, and never two speaking to her at once.

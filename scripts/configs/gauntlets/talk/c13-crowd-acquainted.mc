@@ -88,9 +88,9 @@
   (nth 0 (env-entities [k pub-building])): ?pub
   (c13-far-pub ?pub): ?far-pub
   (c13-crowd (c13-homes 0) (what-bar-room ?pub)): ?first
-  (cast crowd-first ?first)
+  (setup-cast crowd-first ?first)
   (c13-crowd (c13-homes k-c13-crowd) (what-bar-room ?far-pub)): ?first-u
-  (cast crowd-first-u ?first-u)
+  (setup-cast crowd-first-u ?first-u)
   (initialize-minds))
 
 ; (c13-acquainted-count ?crowd) - how many of ?crowd hold another of it an acquaintance.
@@ -122,8 +122,8 @@
   ?c13-unknown)
 
 (define-func c13-validate ()
-  (cast crowd-first): ?first
-  (cast crowd-first-u): ?first-u
+  (setup-cast crowd-first): ?first
+  (setup-cast crowd-first-u): ?first-u
   (bind (c13-in-pub (spatial ?first building /env)) ?crowd)
   (bind (c13-in-pub (spatial ?first-u building /env)) ?crowd-u)
   (expect (presented-lod ?first) "c13: the presented crowd's first man is not presented")

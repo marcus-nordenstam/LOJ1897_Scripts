@@ -41,17 +41,17 @@
   (talk-first-home): ?home
   (talk-far-home ?home): ?far-home
   (make-human ?home [k lower] [k male]): ?suitor
-  (cast suitor ?suitor)
+  (setup-cast suitor ?suitor)
   (make-human ?home [k lower] [k female]): ?beloved
-  (cast beloved ?beloved)
+  (setup-cast beloved ?beloved)
   (make-human ?home [k lower] [k male]): ?lodger
-  (cast lodger ?lodger)
+  (setup-cast lodger ?lodger)
   (make-human ?far-home [k lower] [k male]): ?suitor-u
-  (cast suitor-u ?suitor-u)
+  (setup-cast suitor-u ?suitor-u)
   (make-human ?far-home [k lower] [k female]): ?beloved-u
-  (cast beloved-u ?beloved-u)
+  (setup-cast beloved-u ?beloved-u)
   (make-human ?far-home [k lower] [k male]): ?lodger-u
-  (cast lodger-u ?lodger-u)
+  (setup-cast lodger-u ?lodger-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -75,12 +75,12 @@
   (substantial (any {?suitor flirt ?beloved /ever})))
 
 (define-func c12-validate ()
-  (cast suitor): ?suitor
-  (cast beloved): ?beloved
-  (cast lodger): ?lodger
-  (cast suitor-u): ?suitor-u
-  (cast beloved-u): ?beloved-u
-  (cast lodger-u): ?lodger-u
+  (setup-cast suitor): ?suitor
+  (setup-cast beloved): ?beloved
+  (setup-cast lodger): ?lodger
+  (setup-cast suitor-u): ?suitor-u
+  (setup-cast beloved-u): ?beloved-u
+  (setup-cast lodger-u): ?lodger-u
   (expect (presented-lod ?suitor) "c12: the presented suitor is not presented")
   (expect (unpresented-lod ?suitor-u) "c12: the far suitor is presented")
   ; The presented courtship: its decorum, then what she came to know.
