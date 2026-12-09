@@ -3,7 +3,8 @@
 ; he wanders it until he knows ?person is there, whatever older sight of him says; else he wanders, in turn, the places he would find him: the premises he last saw
 ; him in, his home, his workplace, the house at his address. Knowing his box or his space again
 ; concludes it; a place searched without sight of him, or one he cannot get into, is struck off,
-; and none left fails it. Preparation: finding the man is never what a task toward him was for.
+; and none left fails it. The player is found at once by a man who owes a crime report: he always
+; knows where the player is. Preparation: finding the man is never what a task toward him was for.
 ; ----------------------------------------------------------------------------
 
 (task {@self find-person ?person ?place}:?find-person
@@ -14,6 +15,9 @@
   (success-cond (or (and (substantial ?place) (within-place ?person ?place))
                     (and (unsubstantial ?place) (placed ?person))))
   (preemptive-or
+    (try (when (substantial (any {@self obligation {@self report-crime ?} ?}))
+               (substantial (any {?person game-role [k player]})))
+         (effects (observe /omniscient (the-player))))
     (try (belief (substantial ?place) (not (premises-searched ?place ?find-person))
            (effects (maintain-proposal {@self wander ?place} /tolerate-fail))))
     (try (belief (substantial ?place)

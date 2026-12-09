@@ -4,7 +4,8 @@
 ; warehouse. Who the dead man is to him is the setup's: a stranger, Walter Pike his acquaintance, or
 ; Walter Pike whom he takes the player to know too. Only the setup knows the scene; every line he says
 ; of it is drawn by the corpus's general rules from what is implanted here. Each setup has a -player
-; twin that stands him in the pub with the player, a detective as he has told him, beside him.
+; twin that stands him by the tree on Bond Street with the player, a detective as he has told him,
+; beside him.
 
 (define-const k-lamplighter-walk-began-min 15)
 
@@ -38,6 +39,9 @@
 
 ; How near Bond Street a thing stands to be along it.
 (define-const k-lamplighter-along-street-m 4.0)
+
+; How far off Bond Street's carriageway a man stands to be on it.
+(define-const k-lamplighter-on-street-m 0.0)
 
 ; (lamplighter-way ?kind ?address) - the scene's way of ?kind at ?address.
 (define-func lamplighter-way (?kind ?address)
@@ -129,10 +133,14 @@
                        (lamplighter-minutes-ago k-lamplighter-found-min) /succ))
   (exit-mind))
 
-; (lamplighter-player-beside) - Elias stands in the pub and the player, a detective as he has already
-; told him, beside him; the player.
+; (lamplighter-player-beside) - Elias stands on Bond Street by the tree and the player, a detective as
+; he has already told him, beside him; the player.
 (define-func lamplighter-player-beside ()
-  (stand-in-public (cast lamplighter))
+  (lamplighter-places): ?lpb-places
+  (relocate (cast lamplighter) (find-spot (cast lamplighter) [/near (nth 3 ?lpb-places)]
+                                          [/around (nth 0 ?lpb-places)]
+                                          [/min_m k-lamplighter-on-street-m]
+                                          [/max_m k-lamplighter-on-street-m]))
   (make-player (cast lamplighter) [k male]): ?lp-player
   (introduced-as (cast lamplighter) ?lp-player [k detective])
   ?lp-player)
@@ -162,7 +170,7 @@
   (lamplighter-player-beside))
 
 ; (lamplighter-acquaintance-corner-setup) - Walter Pike, and Elias at the corner of Bond Street and
-; Cooper's Passage, the player in the pub: Elias must go to him to report it.
+; Cooper's Passage, the player by the tree up the street: Elias must go to him to report it.
 (define-func lamplighter-acquaintance-corner-setup ()
   (lamplighter-acquaintance-setup)
   (lamplighter-player-beside)

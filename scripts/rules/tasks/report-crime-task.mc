@@ -24,7 +24,7 @@
     (try
       (when (and (substantial (the-player)) (not (bb-any ?report-crime bbk-report))))
       (effects
-        (bind (observe (the-player)) ?player)
+        (bind (observe /omniscient (the-player)) ?player)
         (bind (report-of ?focus ?player) ?report)
         (if (substantial ?report)
             (then (bb-write ?report-crime bbk-report ?report)
@@ -32,7 +32,7 @@
     (try
       (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)))
       (effects
-        (bind (observe (the-player)) ?player)
+        (bind (observe /omniscient (the-player)) ?player)
         (if (and (report-told (bb-read ?report-crime bbk-report) ?player) (unsubstantial (shared-talk ?player)))
             (then
               (leave-role (bb-read ?report-crime bbk-crime-report) [k reporter])

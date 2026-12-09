@@ -75,7 +75,7 @@
   (bind (bb-any ?report-crime bbk-crime-report) ?mcr-report)
   (if (and (unsubstantial ?mcr-report) (substantial (the-player)))
       (then (bind (share-object (o /invent [k crime-report])) ?mcr-report)
-            (bind (observe (the-player)) ?mcr-law)
+            (bind (observe /omniscient (the-player)) ?mcr-law)
             (begin-belief {?mcr-report participant @self})
             (begin-belief {?mcr-report participant ?mcr-law})
             (take-role ?mcr-report [k reporter])
