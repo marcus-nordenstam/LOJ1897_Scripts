@@ -59,7 +59,7 @@
             (.spatials grip bounds)
             (.attrs physical-motors game-role birth-date death-date death-cause age age-band age-span
                    chronotype
-                   face gender appearance height girth hair facial-hair eyes nose gait lameness
+                   face gender appearance height girth hair facial-hair eyes nose gait lameness stride
                    handwriting hand-slant hand-weight
                    hand-letter-spacing hand-line-spacing hand-regularity attractiveness name
                    condition pregnant-when sexual-orient fatigue hunger adrenaline sleepiness appetite strain tedium social-hunger pain

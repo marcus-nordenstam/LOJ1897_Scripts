@@ -9,7 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 
-(action {@self SUPER-RUN ?dest}:?SUPER-RUN
+(action {@self SUPER-RUN ?dest ?push}:?SUPER-RUN
   (inherit WALK)
   (presentation
     (proc-anim procedural_locomotion)

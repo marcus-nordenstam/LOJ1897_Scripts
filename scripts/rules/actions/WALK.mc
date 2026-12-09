@@ -6,6 +6,11 @@
 ; centre to mistake for a floor. A spot he cannot close in on is refused and the walk fails, so
 ; his proposer finds him another. Every proposer is go-to or cross (mlint walk-proposer).
 ;
+; HOW FAST: his body's own pace (body-pace, looks.mc: his stride at the pace his gait allows) times
+; ?push, how hard his proposer has him push (hurried, funcs/pace.mc) - 1, his own pace, when it
+; names none - times the (movement-speed ..) the act declares; the act sets it at its start
+; (set-movement-pace), and a walk nobody watches takes as long as that speed would.
+;
 ; The WORLD decides where a walk stops, never what he believes: a way that crosses a passage the
 ; world holds shut or locked stops before it, he sees it there, and the walk fails with the
 ; passage seen - his proposer crosses it on the next look.
@@ -48,7 +53,18 @@
             (set-outcome ?WALK /fail))
       (else (relocate @self ?dest))))
 
-(action {@self WALK ?dest}:?WALK
+; (walk-pace ?push) - the pace @self's walk goes at, as a share of the speed it declares: his body's,
+; pushed ?push times.
+(define-func walk-pace (?push)
+  (* (body-pace @self) (flip (substantial ?push) ?push 1.0)))
+
+; (walk-minutes ?WALK ?dest ?push) - the minutes a walk nobody watches takes to ?dest: the town's walk
+; there, at the speed this one goes.
+(define-func walk-minutes (?WALK ?dest ?push)
+  (/ (* (travel-minutes @self ?dest k-default-errand-min) k-walk-speed-mps)
+     (* (declared-speed ?WALK) (walk-pace ?push))))
+
+(action {@self WALK ?dest ?push}:?WALK
   (flags happening movement)
   (construed-act exertion-act)
   (motor legs-motor)
@@ -63,14 +79,13 @@
     (preroll 0.0) (in 0.2) (player-in 0.0) (out 0.4))
   (duration
     (cond (case (and (real-clock) (presented-lod)) procedural)
-          (else (seconds (max k-go-travel-floor-min
-                              (travel-minutes @self ?dest k-default-errand-min))
-                         min))))
+          (else (seconds (max k-go-travel-floor-min (walk-minutes ?WALK ?dest ?push)) min))))
 
   ; A presented walk starts its search now, so the first effects tick already has a plan to
   ; poll. The player walks where his keys point, to no spot at all.
   (init
     (derive-gait @self)
+    (set-movement-pace @self (walk-pace ?push))
     (if (is-npc)
         (then (check (is-spot ?dest))
               (if (walk-navigates)

@@ -111,6 +111,9 @@
 (.attr gait (.per obs) (.flags auto-percept) (.seen-during WALK RUN SUPER-RUN) (.noted-within 60) (.describe-in looks))
 ; A lame leg, 0 none .. 1 crippled: dealt at birth; a leg injury will raise it. It alone limps him.
 (.attr lameness (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.state-flags-tar @excl))
+; His stride, as a share of the town's: dealt at birth (looks.mc deal-stride), how fast his body takes him
+; at a steady gait.
+(.attr stride (.type float) (.range 0.5 1.5) (.flags imperceptible) (.state-flags-tar @excl))
 ; One person's own hand. Not seen by looking at him: it is known from what he writes,
 ; which WRITE stamps with it message by message.
 (.attr handwriting (.flags imperceptible))

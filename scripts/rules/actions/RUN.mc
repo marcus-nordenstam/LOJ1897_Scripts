@@ -6,7 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 
-(action {@self RUN ?dest}:?RUN
+(action {@self RUN ?dest ?push}:?RUN
   (inherit WALK)
   (presentation
     (proc-anim procedural_locomotion)

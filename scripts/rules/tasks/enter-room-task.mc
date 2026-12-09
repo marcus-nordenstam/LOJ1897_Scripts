@@ -44,12 +44,12 @@
 (define-func enter-room-walked-blind (?room ?enter-room)
   (flip (visible ?room)
         @false
-        (substantial (any {@self WALK (travel-spot ?room) /succ /caused_by ?enter-room}))))
+        (substantial (any {@self WALK|RUN (travel-spot ?room) /succ /caused_by ?enter-room}))))
 
 ; In the room, with no cross, walk or enter of this one still running.
 (define-func enter-room-done (?room ?enter-room)
   (and (flip (enter-room-enclosure ?room) (within-place @self ?room) (within-space @self ?room))
-       (unsubstantial (any {@self enter-building|cross|WALK|enter-room ? /caused_by ?enter-room}))))
+       (unsubstantial (any {@self enter-building|cross|WALK|RUN|enter-room ? /caused_by ?enter-room}))))
 
 (task {@self enter-room ?room}:?enter-room
   (flags happening)
@@ -95,6 +95,10 @@
              (set-outcome ?enter-room /fail))))
     (try (belief (enter-room-walked-blind ?room ?enter-room)
            (effects (set-outcome ?enter-room /fail))))
+    (try (when (runs-to ?enter-room) (enter-room-walk-spot ?room): ?spot (is-spot ?spot))
+         (effects (maintain-proposal {@self RUN ?spot k-hurried-run-push})))
+    (try (when (hurried ?enter-room) (enter-room-walk-spot ?room): ?spot (is-spot ?spot))
+         (effects (maintain-proposal {@self WALK ?spot k-hurried-walk-push})))
     (try (when (enter-room-walk-spot ?room): ?spot (is-spot ?spot))
          (effects (maintain-proposal {@self WALK ?spot})))))
 

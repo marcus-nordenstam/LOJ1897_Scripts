@@ -17,7 +17,7 @@
   (belief-timeout 5 min)
   (tar @excl [k passage] @object)
   (init (check (in-near-room ?passage)))
-  (cease (if (substantial (any {@self WALK ? /succ /caused_by ?cross}))
+  (cease (if (substantial (any {@self WALK|RUN ? /succ /caused_by ?cross}))
              (then (set-outcome ?cross /succ))))
   (and
     (sequence
@@ -28,13 +28,15 @@
              (effects (if (barred ?passage)
                           (then (maintain-proposal {@self OPEN ?passage})))))
       (stage (bind (claim (passage-spot-beyond ?passage)) ?beyond)
-             (effects (maintain-proposal {@self WALK ?beyond})))
+             (effects (cond (case (runs-to ?cross) (maintain-proposal {@self RUN ?beyond k-hurried-run-push}))
+                            (case (hurried ?cross) (maintain-proposal {@self WALK ?beyond k-hurried-walk-push}))
+                            (else (maintain-proposal {@self WALK ?beyond})))))
       (stage (effects (set-outcome ?cross /succ))))
     (try (when (and (in-near-room ?passage) (barred ?passage) (not (passage-stance-exists ?passage))))
          (effects (set-outcome ?cross /fail)))
     (try (belief (or (barred-locked ?passage)
                          {@self OPEN ?passage /fail /caused_by ?cross}
-                         {@self go-to|WALK ? /fail /caused_by ?cross})
+                         {@self go-to|WALK|RUN ? /fail /caused_by ?cross})
            (effects (set-outcome ?cross /fail))))))
 
 ; The free floor spot through ?passage from where @self stands, whether or not he knows the

@@ -14,7 +14,8 @@
 ;   out of his sight                            -> WALK toward the box he holds for it, else the
 ;                                                  space it is in, claiming nothing; walked
 ;                                                  there, still unseen -> fail
-;   otherwise                                   -> WALK to the spot he will stand on
+;   otherwise                                   -> WALK to the spot he will stand on; hurried, RUN
+;                                                  there, or walk fast if he cannot (funcs/pace.mc)
 ; ----------------------------------------------------------------------------
 
 
@@ -65,7 +66,7 @@
   (flip (go-in-sight ?dest)
         @false
         (and (is-spot (go-sight-spot ?dest))
-             (substantial (any {@self WALK (go-sight-spot ?dest) /succ /caused_by ?go-to})))))
+             (substantial (any {@self WALK|RUN (go-sight-spot ?dest) /succ /caused_by ?go-to})))))
 
 (task {@self go-to ?dest ?proximity}:?go-to
   (flags happening movement)
@@ -92,6 +93,10 @@
            (belief (not (within-space @self ?space))
                        {@self enter-room ?space /fail /caused_by ?go-to}
              (effects (set-outcome ?go-to /fail)))))
+    (try (when (runs-to ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot))
+         (effects (maintain-proposal {@self RUN ?spot k-hurried-run-push})))
+    (try (when (hurried ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot))
+         (effects (maintain-proposal {@self WALK ?spot k-hurried-walk-push})))
     (try (when (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot))
          (effects (maintain-proposal {@self WALK ?spot})))))
 

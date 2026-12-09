@@ -13,7 +13,7 @@
   (bind (what-talk @self) ?talk)
   (bind (any {?talk participant @self}) ?part)
   (when (and (presented-lod)
-             (none {@self WALK ?})
+             (none {@self WALK|RUN ?})
              (is-object ?audience)
              (is-a ?audience [k human])
              (in-same-talk @self ?audience)

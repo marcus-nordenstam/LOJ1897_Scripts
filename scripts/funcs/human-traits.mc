@@ -328,11 +328,13 @@
   (if (chance k-notable-nose-chance)
       (then (set-attr ?h nose (compose-qualities [k nose] (table-sample-weighted nose_shape_dist value weight))))))
 
-; At birth a woman's face is clean and his features are dealt; a man is dealt a lasting lameness rarely.
+; At birth a woman's face is clean and his features are dealt; a man is dealt a lasting lameness rarely,
+; and every one his stride (looks.mc).
 (define-func seed-looks (?h ?gender)
   (rng-stream looks)
   (deal-features ?h ?gender)
   (if (eq ?gender [k female])
       (then (set-attr ?h facial-hair [q clean-shaven])))
   (if (chance k-born-lame-chance)
-      (then (set-attr ?h lameness (+ k-born-lame-least (* (- 1.0 k-born-lame-least) (rng-unit)))))))
+      (then (set-attr ?h lameness (+ k-born-lame-least (* (- 1.0 k-born-lame-least) (rng-unit))))))
+  (deal-stride ?h ?gender))
