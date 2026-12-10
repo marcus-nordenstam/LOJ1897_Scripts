@@ -224,8 +224,8 @@
 :: realize-only colloquial
 .
 
-; A man says who he is: his name, then the job he holds - "The name's Elias. Elias Pirouet. Lamplighter,
-; for Port Christie." - each said his own way.
+; A man says who he is: his name, then the job he holds - "The name's Elias. Elias Pirouet. Lamplighter
+; at Port Christie." - each said his own way.
 "$name(FORM) ++. $job(FORM)"
 (formulaic self-introduction $name(FORM) $job(FORM))
 :: realize-only
@@ -280,25 +280,24 @@
 :: realize-only colloquial
 .
 
-; The job he holds, with whom he holds it: "I am a lamplighter for Port Christie.", "Lamplighter, for Port
-; Christie.".
-"I am a $kind(KIND) for $org(NP)"
+; The job he holds, and where: "I am a lamplighter at Port Christie.", "Lamplighter at Port Christie.".
+"I am a $kind(KIND) at $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
-"I'm a $kind(KIND) for $org(NP)"
+"I'm a $kind(KIND) at $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
-"I'm a $kind(KIND) for $org(NP)"
+"I'm a $kind(KIND) at $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
-"$kind(KIND) ++, for $org(NP)"
+"$kind(KIND) at $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
-"$kind(KIND) ++, for $org(NP)"
+"$kind(KIND) at $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .

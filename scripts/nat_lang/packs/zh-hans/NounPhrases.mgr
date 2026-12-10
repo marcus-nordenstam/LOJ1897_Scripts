@@ -1,5 +1,11 @@
 :REG_NP
 
+; A post as a label shows it: the job, at the org that keeps it.
+"$org(NP) 的 $kind(KIND)"
+(o $kind(KIND) {@o org $org(NP)} {@o job-id ?})
+:: label realize-only
+.
+
 "不 知道"               @unknown                .
 "说 不 准"              @unknown%               .
 "什么 也 没 有"         _                       .

@@ -1,5 +1,11 @@
 :REG_NP
 
+; A post as a label shows it: the job, at the org that keeps it.
+"$kind(KIND) bei $org(NP)"
+(o $kind(KIND) {@o org $org(NP)} {@o job-id ?})
+:: label realize-only
+.
+
 "unbekannt"             @unknown                .
 "unsicher"              @unknown%               .
 "nichts"                _                       .

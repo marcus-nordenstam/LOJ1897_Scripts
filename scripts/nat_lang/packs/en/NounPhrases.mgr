@@ -277,6 +277,12 @@ $kind(KIND)
 (o $kind(KIND) {@o org $org(NP)} {@o job-id ?})
 .
 
+; A post as a label shows it: the job, at the org that keeps it.
+"$kind(KIND) at $org(NP)"
+(o $kind(KIND) {@o org $org(NP)} {@o job-id ?})
+:: label realize-only
+.
+
 ; An occasion, identified by its host and its date - "Sam's dinner party". The kind hole is the
 ; occasion kinds alone, so "Sam's mother" stays a relation.
 "$host(PNAME) ++'s $kind(OCCASION_KIND)"

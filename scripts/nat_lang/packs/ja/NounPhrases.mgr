@@ -4,6 +4,12 @@
 
 :REG_NP
 
+; A post as a label shows it: the job, at the org that keeps it.
+"$org(NP) の $kind(KIND)"
+(o $kind(KIND) {@o org $org(NP)} {@o job-id ?})
+:: label realize-only
+.
+
 "不明"                   @unknown                .
 "わからない"              @unknown%               .
 "何 も"                  _                       .

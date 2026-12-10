@@ -104,7 +104,7 @@
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
-"$kind(KIND) ， 给 $org(NP) 干活 的"
+"$kind(KIND) ， 在 $org(NP) 干活 的"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .

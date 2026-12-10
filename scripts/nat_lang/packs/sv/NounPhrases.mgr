@@ -10,6 +10,12 @@
 
 :REG_NP
 
+; A post as a label shows it: the job, at the org that keeps it.
+"$kind(KIND) på $org(NP)"
+(o $kind(KIND) {@o org $org(NP)} {@o job-id ?})
+:: label realize-only
+.
+
 ; Sentinel atoms
 "okänd"                 @unknown                .
 "osäker"                @unknown%               .

@@ -3,6 +3,12 @@
 
 :REG_NP
 
+; A post as a label shows it: the job, at the org that keeps it.
+"$org(NP) 소속 $kind(KIND)"
+(o $kind(KIND) {@o org $org(NP)} {@o job-id ?})
+:: label realize-only
+.
+
 "모르는 것"             @unknown                :: realize-only .
 "확실하지 않은 것"      @unknown%               :: realize-only .
 "아무것도"              _                       .

@@ -94,23 +94,23 @@
 :: realize-only colloquial
 .
 
-"ich bin $kind(KIND) für $org(NP)"
+"ich bin $kind(KIND) bei $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
-"ich bin $kind(KIND) für $org(NP)"
+"ich bin $kind(KIND) bei $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
-"$kind(KIND) ++, für $org(NP)"
+"$kind(KIND) ++, bei $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
-"$kind(KIND) ++, für $org(NP)"
+"$kind(KIND) ++, bei $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
-"ich arbeite als $kind(KIND) für $org(NP)"
+"ich arbeite als $kind(KIND) bei $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .

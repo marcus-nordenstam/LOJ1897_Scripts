@@ -284,7 +284,7 @@
         (else @unknown)))
 
 ; (self-introduction ?name ?job) - "who are you?": @self says who he is: his name ?name, its first part
-; with it, and the job ?job he holds - "The name's Elias. Elias Pirouet. Lamplighter, for Port Christie.";
+; with it, and the job ?job he holds - "The name's Elias. Elias Pirouet. Lamplighter at Port Christie.";
 ; @unknown when he holds no name of his own.
 (define-func self-introduction (?name ?job)
   (bind (formulaic own-name (name-part /first ?name) ?name) ?si-named)

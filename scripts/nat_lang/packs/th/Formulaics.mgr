@@ -100,7 +100,7 @@
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
-"ทำงาน เป็น $kind(KIND) ให้ กับ $org(NP)"
+"ทำงาน เป็น $kind(KIND) ที่ $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .

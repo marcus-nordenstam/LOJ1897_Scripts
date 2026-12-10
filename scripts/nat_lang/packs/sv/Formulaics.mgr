@@ -102,23 +102,23 @@
 :: realize-only colloquial
 .
 
-"jag är $kind(KIND) åt $org(NP)"
+"jag är $kind(KIND) på $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
-"jag är $kind(KIND) åt $org(NP)"
+"jag är $kind(KIND) på $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
-"$kind(KIND) ++, åt $org(NP)"
+"$kind(KIND) ++, på $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
-"$kind(KIND) ++, åt $org(NP)"
+"$kind(KIND) ++, på $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
-"jag arbetar som $kind(KIND) åt $org(NP)"
+"jag arbetar som $kind(KIND) på $org(NP)"
 (formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .
