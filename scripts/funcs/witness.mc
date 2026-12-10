@@ -359,7 +359,7 @@
 ; to do then (or-habit).
 (define-func or-idle (?told ?who ?when)
   (cond (case (substantial ?told) ?told)
-        (case (substantial (any <doing ?who ?when>)) (formulaic response idle ?who))
+        (case (substantial (any <doing ?who ?when (where (saw-it @o))>)) (formulaic response idle ?who))
         (else (or-habit ?who ?when))))
 
 ; Where ?who was during ?when, the place ?whereabouts describes, else what ?who is wont to do then

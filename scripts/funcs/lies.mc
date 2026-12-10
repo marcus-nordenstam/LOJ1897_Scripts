@@ -131,11 +131,12 @@
   ?apart)
 
 ; (held-only-as ?claim ?held) - nothing of ?held but ?claim itself: the claim, adopted as he heard it,
-; is no memory of his that bears it out.
+; is no memory of his that bears it out. A claim he did not adopt (a told act of his own) is none of ?held.
 (define-func held-only-as (?claim ?held)
+  (bind (is-belief ?claim) ?adopted)
   (bind @true ?only)
   (for-each ?each ?held
-    (if (neq ?each ?claim) (then (bind @false ?only) (break))))
+    (if (or (not ?adopted) (neq ?each ?claim)) (then (bind @false ?only) (break))))
   ?only)
 
 ; How many of his memories a test of a claim weighs at most: enough to settle it, never his whole life.
@@ -145,8 +146,10 @@
 ; to know, knows-every) else of himself (his beliefs), that says the claim ?claim is false: the beliefs
 ; or clauses of one ground, empty both when it confirms the claim and when it says nothing of it.
 ; (contradicted ?claim ?who) is whether any does. A field the claim
-; holds @unknown ("he was at the Lion", doing what nobody said) is any value. Three grounds:
+; holds @unknown ("he was at the Lion", doing what nobody said) is any value. Four grounds:
 ;   the claim held the other way round, at its time;
+;   HIS OWN ACTS (Marcus 2026-12-10): an act of his own he remembers none of, at a time he remembers
+;   living through - "you killed Walter Pike" to a man who found him (own-acts-against);
 ;   one man in one place at a time: its subject held at a place apart from the claim's then, and at
 ;   the claim's place never then - a claim of no time ("on the cove path") is false when he was never
 ;   there, and only then;
@@ -187,9 +190,29 @@
   (if (and ?seeable (not ?told) (neq ?subject @self) (unsubstantial (any {?subject ? ? /at ?place /during ?when})))
       (then (bind (any {@self ? ? /at ?place /during ?when}) ?seer)))
   (bind (placed-at ?denied ?place) ?against)
+  (if (and (empty ?against) ?so (not ?told) (eq ?subject @self) (is-act ?claim))
+      (then (bind (own-acts-against ?label ?target ?auxiliary ?when) ?against)))
   (if (and (empty ?against) ?absent) (then (bind (placed-apart ?then ?place) ?against)))
   (if (and (empty ?against) (substantial ?seer)) (then (bind [?seer] ?against)))
   ?against)
+
+; (own-acts-against ?label ?target ?auxiliary ?when) - the acts @self lived through during ?when, the
+; first he did to ?target first ("No, I found him"), when he lived through none of ?label on ?target then;
+; empty when he did it, or lived through nothing then.
+(define-func own-acts-against (?label ?target ?auxiliary ?when)
+  (bind [] ?lived)
+  (bind @nothing ?first)
+  (if (unsubstantial (any {@self ?label ?target ?auxiliary /during ?when} (where (saw-it @o))))
+      (then (bind (every {@self ? ? /during ?when} (where (and (is-act @o) (saw-it @o)))
+                         [/limit k-memories-weighed])
+                  ?acts)
+            (for-each ?act ?acts
+              (if (and (is-object ?target) (is-object ?act.target) (eq ?act.target ?target)
+                       (or (unsubstantial ?first) (began-before ?act ?first)))
+                  (then (bind ?act ?first))))
+            (for-each ?act ?acts
+              (if (or (unsubstantial ?first) (neq ?act ?first)) (then (bind (concat ?lived ?act) ?lived))))))
+  (flip (substantial ?first) (concat [?first] ?lived) ?lived))
 
 (define-func contradicted (?claim ?who)
   (not (empty (contradicting ?claim ?who))))

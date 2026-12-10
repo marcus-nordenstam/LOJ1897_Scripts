@@ -76,6 +76,10 @@
 "who is $who(PNAME)"
 (who-is $who(PNAME) ?_I)
 .
+"who is this $who(PNAME) ++, anyway"
+(who-is $who(PNAME) ?_I)
+:: realize-only
+.
 ; How a man looks, as the answerer saw him: "The light was dim, but I could make out that he was tall."
 "[can you|could you|] describe $who(Q_NP)"
 (looks-teller ?_I $who(Q_NP))
@@ -643,8 +647,16 @@
 "did you kill $person(Q_NP)"
 (killed ?_you $person(Q_NP))
 .
-"who do you [suspect|think did it|believe is guilty|think killed him|think killed her|think did the murder]"
+"who do you [suspect|think did it|believe is guilty|think did the murder]"
 (who-suspected ?_you)
+.
+; Who killed a man, as he holds it - asked plainly or of what he thinks, which is the same question.
+"who [killed|murdered] $person(Q_NP)"
+(who-killed ?_I $person(Q_NP))
+.
+"who do you [think|believe|reckon|suppose] [killed|murdered] $person(Q_NP)"
+(who-killed ?_I $person(Q_NP))
+:: parse-only
 .
 "do you suspect $person(Q_NP)"
 (suspects ?_you $person(Q_NP))

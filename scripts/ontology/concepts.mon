@@ -885,6 +885,17 @@
       (rebuff-leave-taking (.msg-construal insult)))
     (did-not-know (.flags shakes-head))
     (already-knew)
+    ; News that shocks him, said back as the question it leaves him with: "What? Thomas Baker killed
+    ; Walter Pike?" - (formulaic shocked <fact>).
+    (shocked (.flags echoes))
+    ; A fact told him otherwise than he holds it, set right: "No, he's dead." - (formulaic corrected
+    ; <what he holds>).
+    (corrected)
+    ; A feeling burst out at whom it is about: "Damn him!" - (formulaic outburst <feeling> <whom>).
+    (outburst)
+    ; A crime he is told he did that he did not, denied: "No! I didn't kill him! I found him." -
+    ; (formulaic accused-denial <the act denied> [<what he did instead>]).
+    (accused-denial)
     ; An act told with what it was done for, "I was coming up Bond Street to light Cooper's Passage":
     ; (formulaic in-order-to <act> <purpose>).
     (in-order-to)

@@ -24,6 +24,11 @@
 
 (define-const k-told-false-anger-hours 2.0)
 
+; Accused of a crime he did not do, a man is angry at his accuser, and stays so the day.
+(define-const k-accused-anger-weight 0.9)
+
+(define-const k-accused-anger-hours 24.0)
+
 (define-const k-news-surprise-weight 0.6)
 
 (define-const k-surprise-hours 0.1)
@@ -86,15 +91,17 @@
 ; (feel-told ?teller ?SAY) - what the statement ?SAY ?teller said to @self makes him feel.
 (define-func feel-told (?teller ?SAY)
   (fear-discovery (pressed-crime ?SAY) ?teller)
-  (if (told-false-of-me ?SAY)
-      (then (feel [k anger] ?teller k-told-false-anger-weight @false k-told-false-anger-hours @nothing @nothing
-                  @nothing)))
+  (cond (case (falsely-accused ?SAY)
+          (feel [k anger] ?teller k-accused-anger-weight @false k-accused-anger-hours @nothing @nothing @nothing))
+        (case (told-false-of-me ?SAY)
+          (feel [k anger] ?teller k-told-false-anger-weight @false k-told-false-anger-hours @nothing @nothing
+                @nothing)))
   (bind (told-fact ?SAY) ?fact)
   (if (and (is-belief ?fact) (not (knew-of ?fact ?SAY)))
       (then (feel [k surprise] ?fact (* k-news-surprise-weight (news-weight ?fact)) @false k-surprise-hours
                   @nothing @nothing @nothing))))
 
-; (knew-of ?fact ?SAY) - @self knew what the fact ?fact tells before the line ?SAY told it: he held it,
+; (knew-of ?fact ?SAY) -@self knew what the fact ?fact tells before the line ?SAY told it: he held it,
 ; or it is the death of a man he killed.
 (define-func knew-of (?fact ?SAY)
   (or (learned-before ?fact ?SAY)

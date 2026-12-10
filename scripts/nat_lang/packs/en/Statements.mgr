@@ -1052,11 +1052,11 @@ $form(FORM)
 .
 " there $verb(VERB|be) $obj(NP) $where(AT_PLACE) "
 {$sub_np(NP) /riders $verb(VERB|find) DISCOVER $obj(NP) /at $where(AT_PLACE)}
-:: realize-only colloquial
+:: realize-only colloquial named
 .
 " there $verb(VERB|be) $obj(NP) "
 {$sub_np(NP) /riders $verb(VERB|find) DISCOVER $obj(NP)}
-:: realize-only colloquial
+:: realize-only colloquial named
 .
 " $sub_np(NP) $verb(VERB|come) upon $obj(NP) $where(AT_PLACE) "
 {$sub_np(NP) /riders $verb(VERB|come) DISCOVER $obj(NP) /at $where(AT_PLACE)}
@@ -1604,6 +1604,8 @@ $form(FORM)
 .
 " $sub_np(NP) killed $value(NP) "
 {$sub_np(NP) /past kill $value(NP)} .
+" $sub_np(NP) $verb(VERB|do) not kill $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|do) /not kill $value(NP)} .
 
 
 ; --- MEMBER_OF (clubs / societies) -------------------------------------------

@@ -206,6 +206,16 @@
 (define-func killed (?who ?whom)
   (prob {?who /ever kill ?whom}))
 
+; (who-killed ?asker ?whom) - "who killed Walter Pike?": the man @self holds killed ?whom, or, when ?asker
+; himself told him, only that: "Only what you told me: that Thomas Baker killed him."
+(define-func who-killed (?asker ?whom)
+  (bind (asked-man ?whom ?asker) ?man)
+  (bind (cond (case (is-object ?man) ?man) (else ?whom)) ?victim)
+  (bind (any {? /ever kill ?victim}) ?kill)
+  (cond (case (not (is-belief ?kill)) @unknown)
+        (case (eq (what-teller ?kill) ?asker) (formulaic /reply response only-told ?kill))
+        (else ?kill.subject)))
+
 (define-func who-suspected (?who)
   (o /known {?who /pres suspect @o}))
 

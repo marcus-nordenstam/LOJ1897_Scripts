@@ -1,14 +1,28 @@
 ; WHICH OBJECT A NAME OR AN ADDRESS MEANS to @self (Merlin docs/plans/resolver_plan.md, section 3): the
 ; engine gathers the objects he holds by it, at the kinds of the field it stands in, and asks here. Neither
 ; the one who says it nor the one it is said to is the third person it means; one known only from lines
-; stands aside while anyone else answers to it. Of several, each tier picks one or none: the one the talk
-; mentioned, else another talk of the speaker's; the one bonded to the speaker; the one standing where
+; stands aside while anyone else answers to it. A name only one man the talk mentioned goes by means him,
+; however many more @self holds by it ("Walter", the talk having named Walter Pike; Marcus 2026-12-10). Of
+; several, each tier picks one or none: the one the talk mentioned, else another talk of the speaker's; the one bonded to the speaker; the one standing where
 ; @self stands; the ones named exactly so; @self himself; the one man several are. None left: a question
 ; means nothing, a statement a new one - the fragment the talk left of the name when it named one.
 
 ; (referent ?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line) - the object the name or
 ; address ?said means of the ?candidates @self holds by it, said in the line ?line (?asserts: a statement).
 (define-func /resolve referent (?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line)
+  (bind @nothing ?named)
+  (bind (cond (case (is-object ?discourse) ?discourse)
+              (case (is-object ?speaker) (shared-talk ?speaker))
+              (else @nothing))
+        ?talk)
+  (if (and (is-object ?talk) (not (is-address ?said)))
+      (then (bind (referent-named-in ?said ?talk ?speaker ?addressee) ?named)))
+  (cond (case (is-object ?named) (referent-bound ?named ?said ?asserts ?speaker ?discourse ?line))
+        (else (referent-held ?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line))))
+
+; (referent-held ?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line) - what ?said means of the
+; ?candidates @self holds by it, tier by tier, when the talk names no one man by it.
+(define-func referent-held (?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line)
   (bind (referent-standing ?candidates ?speaker ?addressee) ?left)
   (bind (> (count ?left) 1) ?contested)
   (bind @nothing ?meant)
@@ -53,6 +67,18 @@
   (for-each ?candidate ?others
     (if (not (reported ?candidate)) (then (bind (concat ?held ?candidate) ?held))))
   (cond (case (empty ?held) ?others) (else ?held)))
+
+; (referent-named-in ?said ?discourse ?speaker ?addressee) - the one man, neither whom the line is said
+; between, the talk ?discourse mentioned who goes by the name ?said, whole or a part of his; @nothing when
+; none or several do.
+(define-func referent-named-in (?said ?discourse ?speaker ?addressee)
+  (bind [] ?found)
+  (for-each ?mention (bb-read-keys ?discourse bbk-mention)
+    (if (and (is-object ?mention) (neq ?mention ?speaker) (neq ?mention ?addressee))
+        (then
+          (bind (name ?mention) ?held)
+          (if (and (substantial ?held) (matches ?held ?said)) (then (bind (concat ?found ?mention) ?found))))))
+  (cond (case (= (count ?found) 1) (head ?found)) (else @nothing)))
 
 ; (referent-mentioned-in ?talk ?candidates) - the ?candidates the talk ?talk has mentioned.
 (define-func referent-mentioned-in (?talk ?candidates)

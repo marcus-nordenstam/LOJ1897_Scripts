@@ -10,7 +10,8 @@
 ; know" rules him out, and so does a search for him that failed since @self set out to find out
 ; (sought-in-vain); the next is asked. A man who turned it down for what he had under way owes him a
 ; hail of his own (owe-hail-back, funcs/talk.mc). It is done when he knows it (found-out), and fails
-; once no man is left to ask.
+; once no man is left to ask. A man he asked in the talk they are in, who passed it over, he does not ask
+; again there (asked-here): "Who's this Thomas Baker?" is asked once, whatever else is said after it.
 ; A man in the talk he is in who could tell him is asked there, first (asking-talk). An act a talk allows,
 ; whose only arg is what it is about, finding out is a part of the deepest activity he takes part in that
 ; allows it (part-of, funcs/activities.mc): his talk, else the wedding he attends. Asking or
@@ -42,12 +43,14 @@
       (role ?who {?who isa [k human]}
                  (in-talk ?who (asking-talk ?fact))
                  (could-ask ?who ?fact)
+                 (not (asked-here ?who ?find-out))
                  (select (policy first-match))
         (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
     (try
       (role ?who {?who isa [k human]}
                  (could-ask ?who ?fact)
                  (not (sought-in-vain ?who ?find-out))
+                 (not (asked-here ?who ?find-out))
                  (select (score (near @self ?who)) (policy argmax unknown-last))
         (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
     (try
@@ -55,6 +58,13 @@
                   (could-ask ?who ?fact)
                   (not (sought-in-vain ?who ?find-out)))
       (effects (set-outcome ?find-out /fail)))))
+
+; (asked-here ?who ?find-out) - @self asked ?who for the find-out ?find-out in the talk they are in now.
+(define-func asked-here (?who ?find-out)
+  (bind @false ?asked)
+  (for-each ?inquire (every {@self inquire ?who ? /ever /caused_by ?find-out})
+    (if (asked-in-our-talk ?who ?inquire) (then (bind @true ?asked) (break))))
+  ?asked)
 
 ; (found-out ?fact) - @self knows what he wondered, ?fact: a fact clause he holds, when it began for an
 ; episode asked with an @unknown start, or a man he no longer wonders about - he is identified.

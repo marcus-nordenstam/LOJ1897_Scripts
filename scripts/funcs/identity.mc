@@ -63,6 +63,11 @@
               (case (or (not ?full) (> ?held 1)) (begin-belief {@self wonder ?man}))
               (case (and (= ?held 0) (not (placed-socially ?man))) (begin-belief {@self wonder ?man}))))))
 
+; (told-of-only ?man) - @self knows the man ?man only from what he was told of him: never seen, and held in
+; no job or bond (placed-socially) - "Thomas Baker", a name a line gave him.
+(define-func told-of-only (?man)
+  (and (is-object ?man) (reported ?man) (not (placed-socially ?man))))
+
 ; (placed-socially ?man) - @self holds ?man in a job, or in a bond beyond the acquaintance hearing of
 ; him gave @self (absorb-heard-fact, funcs/speech.mc).
 (define-func placed-socially (?man)

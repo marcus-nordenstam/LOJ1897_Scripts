@@ -33,15 +33,19 @@
 ; ----------------------------------------------------------------------------
 
 (define-func absorb-heard-fact (?fact ?SAY)
-  (if (is-belief ?fact)
-    (then
+  (cond
+    (case (is-belief ?fact)
       ; HOW this mind came to know it: the utterance, not its own eyes.
       ; Interrogation and the re-tell cascade both read that link.
       (add-source ?fact ?SAY)
       (set-heard ?fact ?SAY)
       (if (claim-known-false ?fact)
           (then (hold-false ?fact))
-          (else (wonder-when ?fact))))))
+          (else (wonder-when ?fact))))
+    ; A told act of his own is no belief of his (a mind knows what it did): only what its speaker
+    ; claims, weighed against his memory whenever it is asked of (contradicting, funcs/lies.mc).
+    (case (is-clause ?fact)
+      (set-heard ?fact ?SAY))))
 
 ; (wonder-when ?fact) - the fact ?fact @self took in over an OPEN interval - its start unknown, its end an
 ; instant: told with no time, so before the line (Marcus 2026-12-03) - leaves him wondering when it was:
@@ -232,17 +236,39 @@
 
 ; (owed-reply ?line) - the line ?line, heard now, is owed a reply by @self: its kind is owed wherever
 ; it is said (a question, a flirt), or, presented, owed from a participant of the talk he is in - but not a
-; statement that answers what he asked, unless it presses him on a crime of his (pressing-statement,
-; funcs/talk.mc), which he answers whatever he was waiting on, nor a goodbye once he has said his own.
+; statement that answers what he asked (answers-asked), unless it presses him on a crime of his (pressing-statement,
+; funcs/talk.mc) or tells of him what his memory holds false (told-false-of-me), which he answers whatever he
+; was waiting on, nor a goodbye once he has said his own.
 (define-func owed-reply (?line)
   (bind ?line.subject ?speaker)
   (bind (line-kind ?line) ?kind)
   (bind (said-in ?line) ?talk)
   (and (neq ?speaker @self)
-       (not (and (eq ?kind statement) (substantial (asked-clause ?line.target)) (not (pressing-statement ?line))))
+       (not (and (eq ?kind statement) (substantial (asked-clause ?line.target)) (answers-asked ?line)
+                 (not (pressing-statement ?line)) (not (told-false-of-me ?line))))
        (not (and (eq ?kind farewell) (took-leave ?talk (any {?talk participant @self}))))
        (or (has-flag ?kind answer-owed)
            (and (has-flag ?kind answer-owed-in-talk) (presented-lod) (in-same-talk @self ?speaker)))))
+
+; (answers-asked ?line) - the statement ?line answers the question of @self's it replies to: a bare
+; answer ("My brother."), or facts of the man or the clause it asked after - any statement, of a question
+; that asks no man or clause ("What's new?"). Told something else - "Walter is alive" after "Who's this
+; Thomas Baker?" - it is a line of its own, owed its own reply.
+(define-func answers-asked (?line)
+  (bind (asked-clause ?line.target) ?asked)
+  (bind @false ?answers)
+  (cond (case (unsubstantial ?asked) (bind @true ?answers))
+        (case (not (whole-facts ?line.target)) (bind @true ?answers))
+        (else
+          (for-each ?told (told-claims ?line)
+            (bind (cond (case (is-object ?asked)
+                          (or (and (is-object ?told.subject) (eq ?told.subject ?asked))
+                              (and (is-object ?told.target) (eq ?told.target ?asked))))
+                        (case (is-clause ?asked) (eq ?told.label ?asked.label))
+                        (else @false))
+                  ?answers)
+            (if ?answers (then (break))))))
+  ?answers)
 
 ; (note-reply-state ?SAY) - the line ?SAY just said to @self gets, on its record in the talk it was
 ; said in, what he makes of it: a reply owed, when he holds his part in that talk - a line said to

@@ -155,6 +155,74 @@
 "Yes, I know that $fact(ST) ++, and $feeling(ST)"                               (formulaic already-knew $fact(ST) $feeling(ST)) .
 "Yes, I know that $fact(ST) ++, and I am sorry for it"                          (formulaic already-knew $fact(ST) condolence) .
 "Yes, I know that $fact(ST)"                                                    (formulaic already-knew $fact(ST)) .
+; News that shocks him, said back as the question it leaves him with.
+"What ++? $fact(ST) ++?"
+(formulaic shocked $fact(ST))
+:: realize-only
+.
+"Good God ++! $fact(ST) ++?"
+(formulaic shocked $fact(ST))
+:: realize-only colloquial
+.
+"What ++?!"
+(formulaic shocked)
+:: realize-only
+.
+"Good God ++!"
+(formulaic shocked)
+:: realize-only colloquial
+.
+; A fact told him otherwise than he holds it, set right.
+"No ++, $fact(ST)"
+(formulaic corrected $fact(ST))
+:: realize-only
+.
+; A feeling burst out at whom it is about.
+"Damn $who(NP) ++!"
+(formulaic outburst [k anger] $who(NP))
+:: realize-only
+.
+"The devil take $who(NP) ++!"
+(formulaic outburst [k anger] $who(NP))
+:: realize-only colloquial
+.
+"Oh no ++. Not $who(NP) ++."
+(formulaic outburst [k grief] $who(NP))
+:: realize-only
+.
+"Poor $who(NP) ++."
+(formulaic outburst [k sympathy] $who(NP))
+:: realize-only
+.
+"God keep us from $who(NP) ++."
+(formulaic outburst [k fear] $who(NP))
+:: realize-only
+.
+"Good riddance to $who(NP) ++."
+(formulaic outburst [k joy] $who(NP))
+:: realize-only
+.
+; A crime he is told he did that he did not, denied, and what he did instead.
+"No ++! $denied(ST) ++! $instead(ST)"
+(formulaic accused-denial $denied(ST) $instead(ST))
+:: realize-only
+.
+"How dare you ++! $denied(ST) ++! $instead(ST)"
+(formulaic accused-denial $denied(ST) $instead(ST))
+:: realize-only
+.
+"Never ++! $denied(ST) ++! $instead(ST)"
+(formulaic accused-denial $denied(ST) $instead(ST))
+:: realize-only colloquial
+.
+"No ++! $denied(ST) ++!"
+(formulaic accused-denial $denied(ST))
+:: realize-only
+.
+"How dare you ++! $denied(ST) ++!"
+(formulaic accused-denial $denied(ST))
+:: realize-only
+.
 
 "No, I don't know"                                                              (formulaic no-dont-know) .
 "Yes, it's $answer(NP)"                                                         (formulaic yes-its $answer(NP)) .

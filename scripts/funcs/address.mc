@@ -9,11 +9,13 @@
 ; (term-of-reference ?person) - @true for ?person's first name; else the honorific kind said before his
 ; name (name-after-honorific); @nothing when @self holds nothing to tell which, and his full name is said.
 ; Kin, family and in-laws are named by their first names whatever they hold; an honorific the crown gave,
-; or one a peer's child bears, comes before a child's or a friend's first name.
+; or one a peer's child bears, comes before a child's or a friend's first name. A man he knows only from
+; what he was told (told-of-only) is said by the name he was told: "this Thomas Baker", never "Mr Baker".
 (define-func term-of-reference (?person)
   (bind (honour-honorific ?person) ?honour)
   (cond (case (substantial (any {@self (flag-labels kin-group immediate-family-group in-laws-group) ?person})) @true)
         (case (substantial ?honour) ?honour)
+        (case (told-of-only ?person) @nothing)
         (case (or (matches ?person <a-child>) (substantial (any {@self (labels-named-under [k friend-ties]) ?person}))
                   (substantial (any {@self (labels-named-under [k intimate-ties]) ?person})))
               @true)

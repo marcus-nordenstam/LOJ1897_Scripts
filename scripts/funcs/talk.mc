@@ -1186,8 +1186,25 @@
 (define-func line-wait (?line ?owed)
   (bind (tolerate (unresolved-in ?line)) ?references)
   (cond (case (and (is-list ?references) (not (empty ?references))) (head ?references))
-        (case (and ?owed (eq (line-kind ?line) statement) (is-object (awaited-identity ?line))) identity)
+        (case (and ?owed (eq (line-kind ?line) statement) (is-object (awaited-identity ?line))
+                   (not (reacts-before-asking ?line)))
+          identity)
         (else @nothing)))
+
+; (reacts-before-asking ?line) - the man the statement ?line leaves @self wondering about is one he knows
+; only from what he was told, none he holds goes by his name, and what it tells of him befell one @self
+; does know: he takes the news as he hears it - "Thomas Baker killed Walter Pike" - "What?! The devil take
+; him!" - and asks who he is after, as a line of his own: "Who's this Thomas Baker?" (Marcus 2026-12-10).
+; News of the stranger alone - "Walter Burton is ailing" - waits on who he is.
+(define-func reacts-before-asking (?line)
+  (bind (awaited-identity ?line) ?man)
+  (bind (told-fact ?line) ?fact)
+  (bind @false ?known-party)
+  (if (and (is-object ?man) (is-belief ?fact))
+      (then (for-each ?party [?fact.subject ?fact.target]
+              (if (and (is-object ?party) (neq ?party ?man) (not (told-of-only ?party)))
+                  (then (bind @true ?known-party))))))
+  (and (is-object ?man) (told-of-only ?man) (= (held-namesakes ?man) 0) ?known-party))
 
 ; (awaited-identity ?line) - the man the statement ?line told @self about whom he wonders which of
 ; several he is, and could ask its speaker: "Tom is ailing" waits on "Which Tom?"; @nothing for none.
@@ -1324,12 +1341,29 @@
   (any {@self politeness ?politeness=0.5})
   (> ?politeness k-courtesy-politeness))
 
+; The surprise at news from which he is shocked: he says it back, "What? Thomas Baker killed Walter?",
+; where milder news is only news to him.
+(define-const k-shocked-surprise 0.4)
+
+; The feelings a man bursts out with at whom they are about: "Damn him!", "Poor Walter."
+(define-table outbursts (fields kind)
+  (record [k anger])
+  (record [k grief])
+  (record [k sympathy])
+  (record [k fear])
+  (record [k joy]))
+
 ; (statement-reply ?line) - what @self answers a heard statement ?line with: a courtesy, never a
-; claim - whether he knew the fact it told before the line (already-knew) or it is news to him
-; (did-not-know), with what it made him feel, read off the feeling it caused
-; (reflexes/reactions-reflex.mc), or, feeling nothing for a misfortune, the condolence a courteous man
-; offers. A formulaic, so no hearer takes anything from it. @nothing when he took nothing from
-; the line. A statement that presses him on a crime of his, or tells of him what his own memory
+; claim. News that shocks him (k-shocked-surprise) he says back as the question it leaves him with - only
+; "What?!" when it is of a man he knows only from what he was told (told-of-only), whom he asks after
+; next - with the feeling it stirred anew burst out at whom it is about (outburst-of); else whether he knew
+; the fact before the line (already-knew) or it is news to him (did-not-know), with the feeling the
+; line stirred anew (new-feeling) - never one he already felt, so a man told who killed the friend he
+; found dead is not sorry for him again - or, feeling nothing for a misfortune that is news to him, the
+; condolence a courteous man offers. A formulaic, so no hearer takes anything from it. @nothing when
+; he took nothing from the line. A value he holds otherwise is corrected (told-otherwise): "No, he's
+; dead." A crime of his own he is told he did and did not is denied
+; (accused-reply); a statement that presses him on a crime of his, or tells of him what his own memory
 ; says is false, is answered as a claim (honest-reply); one that calls a thing it points at by a kind
 ; it is not is answered by naming it right: "That knife is not a sweater." (Marcus, F8.11 (a)).
 (define-func statement-reply (?line)
@@ -1341,20 +1375,98 @@
       (bind (nth 0 ?misnamed) ?thing)
       (bind (nth 1 ?misnamed) ?kind)
       (bind (msg /utterable /reply {?thing /not isa ?kind}) ?reply))
+    (case (falsely-accused ?line)
+      (bind (accused-reply ?line) ?reply))
     (case (or (pressing-statement ?line) (told-false-of-me ?line))
       (bind (honest-reply ?line) ?reply))
+    (case (and (is-belief ?fact) (told-otherwise ?line ?fact))
+      (bind (formulaic /reply corrected ?fact) ?reply))
     (case (is-belief ?fact)
-      (bind (flip (learned-before ?fact ?line) already-knew did-not-know) ?knowing)
-      (bind (any {@self emotion ? ? /caused_by ?fact}) ?emotion)
+      (bind (learned-before ?fact ?line) ?knew)
+      (bind (flip ?knew already-knew did-not-know) ?knowing)
+      (bind (any {@self emotion [k surprise] ?fact}) ?surprise)
+      (bind (new-feeling ?fact ?line) ?emotion)
       (cond
+        (case (and (not ?knew) (is-belief ?surprise) (>= (emotion-intensity ?surprise) k-shocked-surprise))
+          (bind (outburst-of ?emotion) ?outburst)
+          (bind (flip (or (told-of-only ?fact.subject) (told-of-only ?fact.target))
+                      (formulaic shocked)
+                      (formulaic shocked ?fact))
+                ?shock)
+          (bind (flip (substantial ?outburst)
+                      (msg /utterable /reply (msg ?shock) (msg ?outburst))
+                      (msg /utterable /reply ?shock))
+                ?reply))
         (case (is-belief ?emotion)
           (bind ?emotion.target ?feeling)
           (bind ?emotion.auxiliary ?whom)
           (bind (formulaic /reply ?knowing ?fact {@self emotion ?feeling ?whom}) ?reply))
-        (case (and (misfortune ?fact) (courteous))
+        (case (and (not ?knew) (misfortune ?fact) (courteous))
           (bind (formulaic /reply ?knowing ?fact condolence) ?reply))
         (else
           (bind (formulaic /reply ?knowing ?fact) ?reply)))))
+  ?reply)
+
+; (told-otherwise ?line ?fact) - the heard line ?line said of what @self holds in ?fact a value other than
+; the one he holds, which the line did not move: "Walter Pike is alive" to the man who found him dead.
+(define-func told-otherwise (?line ?fact)
+  (bind @false ?otherwise)
+  (for-each ?said (said-clauses ?line.target)
+    (if (and (is-clause ?said) (eq ?said.label ?fact.label) (is-kind ?said.target) (is-kind ?fact.target)
+             (neq ?said.target ?fact.target))
+        (then (bind @true ?otherwise) (break))))
+  ?otherwise)
+
+; (new-feeling ?fact ?line) - the strongest feeling the fact ?fact, told in the heard line ?line, stirred
+; in @self that he did not feel before it: surprise aside, none he held before the line, and none of a kind
+; he already felt for whom ?fact befell (his distress at a killing of the man whose death distressed
+; him is no new feeling). @nothing for none.
+(define-func new-feeling (?fact ?line)
+  (bind @nothing ?strongest)
+  (bind 0.0 ?most)
+  (bind ?fact.target ?befallen)
+  (for-each ?emotion (every {@self emotion ? ? /caused_by ?fact})
+    (bind ?emotion.target ?kind)
+    (if (and (neq ?kind [k surprise])
+             (not (learned-before ?emotion ?line))
+             (not (and (is-object ?befallen)
+                       (substantial (any {@self emotion ?kind ?befallen} (where (learned-before @o ?line))))))
+             (> (emotion-intensity ?emotion) ?most))
+        (then (bind ?emotion ?strongest) (bind (emotion-intensity ?emotion) ?most))))
+  ?strongest)
+
+; (outburst-of ?emotion) - the feeling ?emotion burst out at whom it is about (outbursts): "Damn him!";
+; @nothing when it is about no one, or is no feeling a man bursts out with.
+(define-func outburst-of (?emotion)
+  (bind @nothing ?outburst)
+  (if (and (is-belief ?emotion) (is-object ?emotion.auxiliary))
+      (then (for-each-row outbursts [/kind ?kind]
+              (if (eq ?kind ?emotion.target)
+                  (then (bind (formulaic outburst ?kind ?emotion.auxiliary) ?outburst) (break))))))
+  ?outburst)
+
+; (accused-reply ?line) - @self's answer to the heard statement ?line that tells him he did a crime his
+; memory says he did not (falsely-accused): the act denied, and what he did instead - the first he did
+; to whom the crime was done - "No! I didn't kill him! I found him."
+(define-func accused-reply (?line)
+  (bind @nothing ?reply)
+  (for-each ?told (told-claims ?line)
+    (if (and (unsubstantial ?reply) (eq ?told.subject @self) (has-flag ?told.label reportable-crime))
+        (then
+          (bind (contradicting ?told @nothing) ?against)
+          (if (not (empty ?against))
+              (then
+                (bind (what-interval ?told) ?when)
+                (bind ?told.label ?label)
+                (bind ?told.target ?target)
+                (bind (start-time ?when) ?start)
+                (bind (end-time ?when) ?end)
+                (bind {@self ?label ?target /not /i ?start ?end} ?denied)
+                (bind (head ?against) ?instead)
+                (bind (flip (says-so ?instead)
+                            (msg /utterable /reply (formulaic accused-denial ?denied ?instead))
+                            (msg /utterable /reply (formulaic accused-denial ?denied)))
+                      ?reply))))))
   ?reply)
 
 ; (pressing-statement ?line) - the statement ?line presses @self on a crime of his (pressed-by,
@@ -1374,6 +1486,15 @@
     (if (and (is-object ?told.subject) (eq ?told.subject @self) (not (empty (contradicting ?told @nothing))))
         (then (bind @true ?false) (break))))
   ?false)
+
+; (falsely-accused ?line) - the statement ?line tells @self he did a crime his own memory says he did not.
+(define-func falsely-accused (?line)
+  (bind @false ?accused)
+  (for-each ?told (told-claims ?line)
+    (if (and (eq ?told.subject @self) (has-flag ?told.label reportable-crime)
+             (not (empty (contradicting ?told @nothing))))
+        (then (bind @true ?accused) (break))))
+  ?accused)
 
 ; (honest-reply ?line) - the honest reply to the statement ?line that presses @self (Marcus
 ; 2026-12-03, F8.4 (a)) or tells of him what he holds false, over the claims he took in from it
