@@ -31,6 +31,7 @@
 ; (lamplighter-home).
 (define-func lamplighter-cast ()
   (setup-cast lamplighter (make-named-human (lamplighter-home) [k male] [n Elias Pirouet]))
+  (setup-spawn-file (setup-cast lamplighter) "Lamplighter_3.spawn")
   (initialize-minds)
   (set-attr (setup-cast lamplighter) compassion 0.75)
   (set-attr (setup-cast lamplighter) psychopathy 0.1)

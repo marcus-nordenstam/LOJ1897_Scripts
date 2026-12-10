@@ -45,7 +45,8 @@
   (record [k male]   [k lower]  Male_Medium_WorkingClass_01.spawn)
   (record [k male]   any                        Male_Medium_WorkingClass_01.spawn))
 
-; (npc-spawn-file ?who) - the character .spawn ?who renders as, by gender and
+; (npc-spawn-file ?who) - the character .spawn ?who renders as: the one a setup
+; dressed him in with (setup-spawn-file ?who "<name>.spawn"), else by gender and
 ; class-situation, off the npc_default_spawns table. The rows are tried specific
 ; first and then the per-gender `any` catch-all, which is what a man with no
 ; settled standing falls back to - a newborn, or one the classifiers have not
@@ -62,7 +63,9 @@
   (if {@self class-situation ?band}
       (then (bind ?band ?class)))
   (exit-mind)
-  (cond (case (table-match npc_default_spawns gender ?g class ?class file ?exact) ?exact)
+  (bind (setup-spawn-file ?who) ?pinned)
+  (cond (case (substantial ?pinned) ?pinned)
+        (case (table-match npc_default_spawns gender ?g class ?class file ?exact) ?exact)
         (case (table-match npc_default_spawns gender ?g class any file ?catch-all) ?catch-all)
         (else @nothing)))
 
