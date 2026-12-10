@@ -79,7 +79,7 @@
 .
 
 "in $where(ADDRESS)"
-(msg [address $where(ADDRESS) place passage-road room _])
+(msg [address $where(ADDRESS) place passage-way room _])
 :: realize-only
 .
 
@@ -99,7 +99,7 @@
 .
 
 "on $where(ADDRESS)"
-(msg [address $where(ADDRESS) place row-road room _])
+(msg [address $where(ADDRESS) place row-way room _])
 :: realize-only
 .
 

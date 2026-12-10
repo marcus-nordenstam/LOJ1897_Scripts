@@ -302,3 +302,58 @@
   (bind (spatial ?who region /env) ?tp-region)
   (bind (month-air (hour-warmth)) ?tp-air)
   (- (- ?tp-air (rain-chill ?tp-region)) (wind-chill ?tp-region)))
+
+(define-const k-on-road-m 0.0)
+
+; (road-underfoot ?who) - the road, street, lane or row ?who stands on; @nothing off every one.
+(define-func road-underfoot (?who)
+  (bind @nothing ?ru-road)
+  (for-each ?ru-each (env-entities [k way])
+    (if (<= (distance ?ru-each ?who) k-on-road-m)
+      (then
+        (bind ?ru-each ?ru-road)
+        (break))))
+  ?ru-road)
+
+; (wider-place ?who ?place) - the next place out from ?place that the host names as where ?who is:
+; the town he is in, then the land; @nothing past the land.
+(define-func wider-place (?who ?place)
+  (bind (spatial ?who town /env) ?wd-town)
+  (bind (spatial ?who land /env) ?wd-land)
+  (cond (case (= ?place ?wd-land) @nothing)
+        (case (and (substantial ?wd-town) (not (= ?place ?wd-town))) ?wd-town)
+        (else ?wd-land)))
+
+; (whereabouts-presented ?who ?finer) - where the host shows ?who is, one place at a time from the
+; finest: the road he stands on, the town he is in, the land. ?finer is the place named before,
+; @nothing for the first.
+(define-func /whereabouts whereabouts-presented (?who ?finer)
+  (bind (road-underfoot ?who) ?wp-road)
+  (cond (case (and (not (substantial ?finer)) (substantial ?wp-road)) ?wp-road)
+        (else (wider-place ?who ?finer))))
+
+; (introduced ?msg ?label) - what the self-introduction ?msg tells of its speaker's ?label: his name, or
+; the job he names with it; @nothing for any other label.
+(define-func introduced (?msg ?label)
+  (bind (nth k-introduction-name-field ?msg) ?in-named)
+  (bind (nth k-introduction-job-field ?msg) ?in-job)
+  (cond (case (eq ?label name) (nth k-own-name-whole-field ?in-named))
+        (case (and (eq ?label job) (substantial ?in-job)) (nth k-own-job-post-field ?in-job))
+        (else @nothing)))
+
+; (answered-player ?speaker ?msg ?label) - the ?label of ?speaker the line ?msg tells the player in answer
+; to his own question of it ("what is your name?"); @nothing when it answers no such question.
+(define-func answered-player (?speaker ?msg ?label)
+  (bind (asked-clause ?msg) ?ap-asked)
+  (bind (head (msg-sentences ?msg)) ?ap-said)
+  (cond (case (not (is-clause ?ap-asked)) @nothing)
+        (case (not (and (eq ?ap-asked.subject ?speaker) (eq ?ap-asked.label ?label))) @nothing)
+        (case (is-clause ?ap-said) (flip (eq ?ap-said.label ?label) ?ap-said.target @nothing))
+        (else ?ap-said)))
+
+; (told-player ?speaker ?msg ?label) - what the line ?msg ?speaker said where the player heard it tells
+; him of ?speaker's ?label: his name or job as he introduces himself, or what he answers the player
+; asked of it. The host keeps what the player learns, and shows nothing of a man he has not learned.
+(define-func /told-player told-player (?speaker ?msg ?label)
+  (cond (case (matches ?msg (formulaic self-introduction ?..)) (introduced ?msg ?label))
+        (else (answered-player ?speaker ?msg ?label))))

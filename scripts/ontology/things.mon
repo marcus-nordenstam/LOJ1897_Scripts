@@ -589,15 +589,15 @@
             (.attrs -birth-date -era-min -blocks-nav-terrain)
             (.population (.cap 128) (.flags -children-block-spots non-occluder))))
         ; The ways a town runs along, a spline numbered along its length: a road, a street or a row a
-        ; man is on; a lane, an alley or a passage one he is in. passage-road and row-road are
+        ; man is on; a lane, an alley or a passage one he is in. passage-way and row-way are
         ; named apart from the passage through a wall and the row of things.
-        (thoroughfare
+        (way
           (.decorations
             (.spatials -bounds spline)
             (.attrs -birth-date -era-min -blocks-nav-terrain address-even-side address-start address-step
                    address-ascends-forward))
           (.population (.cap 128) (.flags -children-block-spots non-occluder))
-          (.. road street lane alley passage-road row-road))
+          (.. road street lane alley passage-way row-way))
         (.. trail))
       (sporting-grounds
         (.. racing-grounds cricket-grounds))

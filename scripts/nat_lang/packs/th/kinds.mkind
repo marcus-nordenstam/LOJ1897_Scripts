@@ -77,10 +77,10 @@ alcohol         เหล้า
 ; Places and things of the street
 road                          ถนน
 street                        ถนน
-row-road                      ถนน
+row-way                       ถนน
 lane                          ซอย
 alley                         ตรอก
-passage-road                  ตรอก
+passage-way                   ตรอก
 path                          ทางเดิน
 street-light                  ตะเกียง
 human                         คน

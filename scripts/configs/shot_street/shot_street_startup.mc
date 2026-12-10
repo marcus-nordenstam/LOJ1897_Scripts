@@ -21,8 +21,8 @@
 
 (define-func shot-street-startup ()
   (seed_property)
-  (name-land "St-Revier")
-  (head (env-entities [k road])): ?main-street
+  (name-land "St-Rêvier")
+  (head (env-entities [k street])): ?main-street
   (build-terrace [k rowhouse] k-shot-street-terrace-houses ?main-street k-shot-street-clearance-m
                  k-shot-street-radius-m "Quarry Lane")
   (number-streets)

@@ -111,6 +111,7 @@
 (.spatial-label unit       (.store space) (.rung-role unit))
 (.spatial-label town       (.store space) (.rung town))
 (.spatial-label region     (.store space) (.rung region))
+(.spatial-label land       (.store space) (.rung land))
 (.spatial-label contents   (.store space) (.down))
 (.spatial-label co-located (.store space) (.co))
 (.spatial-label co-located-building (.store space) (.co) (.rung building))

@@ -140,14 +140,14 @@ road                          rue
 road.def                      la rue
 street                        rue
 street.def                    la rue
-row-road                      ruelle
-row-road.def                  la ruelle
+row-way                       ruelle
+row-way.def                   la ruelle
 lane                          ruelle
 lane.def                      la ruelle
 alley                         impasse
 alley.def                     l'impasse
-passage-road                  passage
-passage-road.def              le passage
+passage-way                   passage
+passage-way.def               le passage
 path                          chemin
 path.def                      le chemin
 street-light                  réverbère

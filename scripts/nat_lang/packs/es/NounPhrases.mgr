@@ -145,8 +145,8 @@ $kind(KIND)
 [address place $kind(KIND|/isa|street) room _]
 :: realize-only named-before
 .
-"$kind(KIND|/isa|row-road|/form|def)"
-[address place $kind(KIND|/isa|row-road) room _]
+"$kind(KIND|/isa|row-way|/form|def)"
+[address place $kind(KIND|/isa|row-way) room _]
 :: realize-only named-before
 .
 "$kind(KIND|/isa|lane|/form|def)"
@@ -157,8 +157,8 @@ $kind(KIND)
 [address place $kind(KIND|/isa|alley) room _]
 :: realize-only named-before
 .
-"$kind(KIND|/isa|passage-road|/form|def)"
-[address place $kind(KIND|/isa|passage-road) room _]
+"$kind(KIND|/isa|passage-way|/form|def)"
+[address place $kind(KIND|/isa|passage-way) room _]
 :: realize-only named-before
 .
 "$where(ADDRESS)"
@@ -176,8 +176,8 @@ $kind(KIND)
 [address place $kind(KIND|/isa|street) room _]
 :: realize-only named-before
 .
-"$kind(KIND|/isa|row-road|/form|def)"
-[address place $kind(KIND|/isa|row-road) room _]
+"$kind(KIND|/isa|row-way|/form|def)"
+[address place $kind(KIND|/isa|row-way) room _]
 :: realize-only named-before
 .
 "$where(ADDRESS)"
@@ -189,14 +189,14 @@ $kind(KIND)
 :: realize-only
 .
 "$where(ADDRESS)"
-[address $where(ADDRESS) place row-road room _]
+[address $where(ADDRESS) place row-way room _]
 :: realize-only
 .
 
 :OUT_OF
 
-"$kind(KIND|/isa|passage-road|/form|def)"
-[address place $kind(KIND|/isa|passage-road) room _]
+"$kind(KIND|/isa|passage-way|/form|def)"
+[address place $kind(KIND|/isa|passage-way) room _]
 :: realize-only named-before
 .
 "$kind(KIND|/isa|lane|/form|def)"
@@ -208,7 +208,7 @@ $kind(KIND)
 :: realize-only named-before
 .
 "$where(ADDRESS)"
-[address $where(ADDRESS) place passage-road room _]
+[address $where(ADDRESS) place passage-way room _]
 :: realize-only
 .
 "$where(ADDRESS)"
@@ -243,7 +243,7 @@ $kind(KIND)
 :: realize-only
 .
 "en $where(ADDRESS)"
-[address $where(ADDRESS) place passage-road room _]
+[address $where(ADDRESS) place passage-way room _]
 :: realize-only
 .
 "por $where(ADDRESS)"
@@ -259,7 +259,7 @@ $kind(KIND)
 :: realize-only
 .
 "en $where(ADDRESS)"
-[address $where(ADDRESS) place row-road room _]
+[address $where(ADDRESS) place row-way room _]
 :: realize-only
 .
 "en $street(PNAME)"

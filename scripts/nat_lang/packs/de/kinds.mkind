@@ -120,12 +120,12 @@ street.def.acc                die Straße
 street.def.dat                der Straße
 street.art.acc                die
 street.art.dat                der
-row-road                      Straße
-row-road.def                  die Straße
-row-road.def.acc              die Straße
-row-road.def.dat              der Straße
-row-road.art.acc              die
-row-road.art.dat              der
+row-way                       Straße
+row-way.def                   die Straße
+row-way.def.acc               die Straße
+row-way.def.dat               der Straße
+row-way.art.acc               die
+row-way.art.dat               der
 lane                          Gasse
 lane.def                      die Gasse
 lane.def.acc                  die Gasse
@@ -138,12 +138,12 @@ alley.def.acc                 die Gasse
 alley.def.dat                 der Gasse
 alley.art.acc                 die
 alley.art.dat                 der
-passage-road                  Gasse
-passage-road.def              die Gasse
-passage-road.def.acc          die Gasse
-passage-road.def.dat          der Gasse
-passage-road.art.acc          die
-passage-road.art.dat          der
+passage-way                   Gasse
+passage-way.def               die Gasse
+passage-way.def.acc           die Gasse
+passage-way.def.dat           der Gasse
+passage-way.art.acc           die
+passage-way.art.dat           der
 path                          Weg
 path.def                      der Weg
 path.def.acc                  den Weg

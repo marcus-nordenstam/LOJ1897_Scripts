@@ -76,9 +76,9 @@
 ; (lamplighter-places) - the scene's Bond Street, Cooper's Passage and Tanner's Row, the tree on Bond
 ; Street Elias stood by, and the passage's lamp: [street, passage, row, tree, lamp], world things.
 (define-func lamplighter-places ()
-  (lamplighter-way [k road] [a _ _ Bond-Street _ road]): ?lp-street
-  (head (env-entities [k passage-road])): ?lp-passage
-  (head (env-entities [k row-road])): ?lp-row
+  (lamplighter-way [k street] [a _ _ Bond-Street _ street]): ?lp-street
+  (head (env-entities [k passage-way])): ?lp-passage
+  (head (env-entities [k row-way])): ?lp-row
   [?lp-street ?lp-passage ?lp-row (lamplighter-tree ?lp-street ?lp-passage) (lamplighter-lamp ?lp-passage)])
 
 ; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to

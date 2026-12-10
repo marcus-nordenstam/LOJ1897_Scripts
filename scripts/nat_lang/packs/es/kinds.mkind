@@ -212,18 +212,18 @@ road.indef                    una calle
 street                        calle
 street.def                    la calle
 street.indef                  una calle
-row-road                      calle
-row-road.def                  la calle
-row-road.indef                una calle
+row-way                       calle
+row-way.def                   la calle
+row-way.indef                 una calle
 lane                          callejuela
 lane.def                      la callejuela
 lane.indef                    una callejuela
 alley                         callejón
 alley.def                     el callejón
 alley.indef                   un callejón
-passage-road                  callejón
-passage-road.def              el callejón
-passage-road.indef            un callejón
+passage-way                   callejón
+passage-way.def               el callejón
+passage-way.indef             un callejón
 path                          sendero
 path.def                      el sendero
 path.indef                    un sendero

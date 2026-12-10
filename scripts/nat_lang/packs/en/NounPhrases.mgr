@@ -485,8 +485,8 @@ $person(Q_NP)
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|row-road)"
-[address place $kind(KIND|/isa|row-road) room _]
+"the $kind(KIND|/isa|row-way)"
+[address place $kind(KIND|/isa|row-way) room _]
 :: realize-only named-before
 .
 
@@ -500,8 +500,8 @@ $person(Q_NP)
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|passage-road)"
-[address place $kind(KIND|/isa|passage-road) room _]
+"the $kind(KIND|/isa|passage-way)"
+[address place $kind(KIND|/isa|passage-way) room _]
 :: realize-only named-before
 .
 
@@ -529,8 +529,8 @@ $person(Q_NP)
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|row-road)"
-[address place $kind(KIND|/isa|row-road) room _]
+"the $kind(KIND|/isa|row-way)"
+[address place $kind(KIND|/isa|row-way) room _]
 :: realize-only named-before
 .
 
@@ -545,7 +545,7 @@ $person(Q_NP)
 .
 
 "$where(ADDRESS)"
-[address $where(ADDRESS) place row-road room _]
+[address $where(ADDRESS) place row-way room _]
 :: realize-only
 .
 
@@ -553,8 +553,8 @@ $person(Q_NP)
 ; "the passage", when the line named it before and no other of its kind.
 :OUT_OF
 
-"the $kind(KIND|/isa|passage-road)"
-[address place $kind(KIND|/isa|passage-road) room _]
+"the $kind(KIND|/isa|passage-way)"
+[address place $kind(KIND|/isa|passage-way) room _]
 :: realize-only named-before
 .
 
@@ -569,7 +569,7 @@ $person(Q_NP)
 .
 
 "$where(ADDRESS)"
-[address $where(ADDRESS) place passage-road room _]
+[address $where(ADDRESS) place passage-way room _]
 :: realize-only
 .
 
@@ -666,7 +666,7 @@ $person(Q_NP)
 .
 
 "in $where(ADDRESS)"
-[address $where(ADDRESS) place passage-road room _]
+[address $where(ADDRESS) place passage-way room _]
 :: realize-only
 .
 
@@ -686,7 +686,7 @@ $person(Q_NP)
 .
 
 "on $where(ADDRESS)"
-[address $where(ADDRESS) place row-road room _]
+[address $where(ADDRESS) place row-way room _]
 :: realize-only
 .
 

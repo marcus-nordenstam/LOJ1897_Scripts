@@ -143,8 +143,8 @@ $kind(KIND)
 [address place $kind(KIND|/isa|street) room _]
 :: realize-only named-before
 .
-"$kind(KIND|/isa|row-road|/form|def)"
-[address place $kind(KIND|/isa|row-road) room _]
+"$kind(KIND|/isa|row-way|/form|def)"
+[address place $kind(KIND|/isa|row-way) room _]
 :: realize-only named-before
 .
 "$kind(KIND|/isa|lane|/form|def)"
@@ -155,8 +155,8 @@ $kind(KIND)
 [address place $kind(KIND|/isa|alley) room _]
 :: realize-only named-before
 .
-"$kind(KIND|/isa|passage-road|/form|def)"
-[address place $kind(KIND|/isa|passage-road) room _]
+"$kind(KIND|/isa|passage-way|/form|def)"
+[address place $kind(KIND|/isa|passage-way) room _]
 :: realize-only named-before
 .
 "$art(KIND|/isa|path|/form|art) $where(ADDRESS)"
@@ -174,8 +174,8 @@ $kind(KIND)
 [address place $kind(KIND|/isa|street) room _]
 :: realize-only named-before
 .
-"$kind(KIND|/isa|row-road|/form|def)"
-[address place $kind(KIND|/isa|row-road) room _]
+"$kind(KIND|/isa|row-way|/form|def)"
+[address place $kind(KIND|/isa|row-way) room _]
 :: realize-only named-before
 .
 "$art(KIND|/isa|road|/form|art) $where(ADDRESS)"
@@ -186,15 +186,15 @@ $kind(KIND)
 [address $where(ADDRESS) place $art(KIND|/isa|street) room _]
 :: realize-only
 .
-"$art(KIND|/isa|row-road|/form|art) $where(ADDRESS)"
-[address $where(ADDRESS) place $art(KIND|/isa|row-road) room _]
+"$art(KIND|/isa|row-way|/form|art) $where(ADDRESS)"
+[address $where(ADDRESS) place $art(KIND|/isa|row-way) room _]
 :: realize-only
 .
 
 :OUT_OF
 
-"$kind(KIND|/isa|passage-road|/form|def)"
-[address place $kind(KIND|/isa|passage-road) room _]
+"$kind(KIND|/isa|passage-way|/form|def)"
+[address place $kind(KIND|/isa|passage-way) room _]
 :: realize-only named-before
 .
 "$kind(KIND|/isa|lane|/form|def)"
@@ -205,8 +205,8 @@ $kind(KIND)
 [address place $kind(KIND|/isa|alley) room _]
 :: realize-only named-before
 .
-"$art(KIND|/isa|passage-road|/form|art) $where(ADDRESS)"
-[address $where(ADDRESS) place $art(KIND|/isa|passage-road) room _]
+"$art(KIND|/isa|passage-way|/form|art) $where(ADDRESS)"
+[address $where(ADDRESS) place $art(KIND|/isa|passage-way) room _]
 :: realize-only
 .
 "$art(KIND|/isa|lane|/form|art) $where(ADDRESS)"
@@ -241,7 +241,7 @@ $kind(KIND)
 :: realize-only
 .
 "in der $where(ADDRESS)"
-[address $where(ADDRESS) place passage-road room _]
+[address $where(ADDRESS) place passage-way room _]
 :: realize-only
 .
 "auf $where(ADDRESS)"
@@ -257,7 +257,7 @@ $kind(KIND)
 :: realize-only
 .
 "in der $where(ADDRESS)"
-[address $where(ADDRESS) place row-road room _]
+[address $where(ADDRESS) place row-way room _]
 :: realize-only
 .
 "in der $street(PNAME)"
