@@ -187,6 +187,7 @@
 (define-func lamplighter-acquaintance-corner-setup ()
   (lamplighter-acquaintance-setup)
   (lamplighter-player-beside): ?lac-player
+  (setup-spawn-file ?lac-player "1_NewDetective.spawn")
   (lamplighter-at-corner)
   (face-toward ?lac-player (setup-cast lamplighter)))
 
