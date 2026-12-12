@@ -43,6 +43,21 @@
   (caused-by ?WALK {@self go-to|cross ?}): ?ws-mover
   (start-time (flip (substantial ?ws-mover) ?ws-mover ?WALK)))
 
+; The go-to that sent him on this walk is told, once, when he comes within k-go-walk-within-m of
+; ?dest, so a man it has running or hurrying walks the last of the way.
+(define-func walk-closing (?WALK ?dest ?offset)
+  (caused-by ?WALK {@self go-to ?}): ?go-to
+  (if (and (substantial ?go-to)
+           (<= ?offset k-go-walk-within-m)
+           (bb-none ?go-to bbk-closing ?dest))
+      (then (bb-write ?go-to bbk-closing ?dest))))
+
+; What the walk told the go-to that sent it goes with the walk.
+(define-func walk-closed (?WALK)
+  (caused-by ?WALK {@self go-to ?}): ?go-to
+  (if (substantial ?go-to)
+      (then (bb-clear ?go-to bbk-closing))))
+
 ; Where the world stops a walk nobody watches: before the first passage it bars on every way to
 ; ?dest, which he sees there, failing the walk - else on ?dest itself.
 (define-func walk-relocate (?WALK ?dest)
@@ -116,6 +131,7 @@
                 (then (relocate @self ?dest)
                       (set-outcome ?WALK /succ))
                 (else
+                  (walk-closing ?WALK ?dest ?offset)
                   ; The closest he has come to the point he steers at, and how long since he last
                   ; came closer: a road winds away from the spot it leads to, and a new steer point
                   ; starts the count again.
@@ -139,7 +155,8 @@
   (cease (nav-cancel @self ?WALK)
          (bb-clear ?WALK bbk-steer)
          (bb-clear ?WALK bbk-closest)
-         (bb-clear ?WALK bbk-stalled)))
+         (bb-clear ?WALK bbk-stalled)
+         (walk-closed ?WALK)))
 
 ; Minimum minutes a `go` act occupies, even for a ~0-distance hop (a venue right next
 ; door, or a re-go to where you already stand). Floors the completion cadence so an NPC

@@ -85,9 +85,11 @@
 ; are no run.
 (define-const k-go-walk-within-m 5.0)
 
-; ?spot lies far enough off that a pressed man hurries to it.
-(define-func go-far (?spot)
-  (> (stand-offset @self ?spot) k-go-walk-within-m))
+; ?spot lies far enough off that a pressed man hurries to it, and no walk of ?go-to has told it he
+; is closing on it (walk-closing): a man runs no further once he is that near.
+(define-func go-far (?go-to ?spot)
+  (and (> (stand-offset @self ?spot) k-go-walk-within-m)
+       (bb-none ?go-to bbk-closing ?spot)))
 
 ; He faces ?dest; a spot, or a thing he stands on, has nothing to face.
 (define-func go-faces (?dest ?proximity)
@@ -122,9 +124,11 @@
              (effects (set-outcome ?go-to /fail)))))
     (try (when (go-arrived ?dest ?proximity ?go-to))
          (effects (maintain-proposal {@self TURN-TO ?dest})))
-    (try (when (runs-to ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot) (go-far ?spot))
+    (try (when (runs-to ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot)
+               (go-far ?go-to ?spot))
          (effects (maintain-proposal {@self RUN ?spot k-hurried-run-push})))
-    (try (when (hurried ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot) (go-far ?spot))
+    (try (when (hurried ?go-to) (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot)
+               (go-far ?go-to ?spot))
          (effects (maintain-proposal {@self WALK ?spot k-hurried-walk-push})))
     (try (when (go-walk-spot ?dest ?proximity): ?spot (is-spot ?spot))
          (effects (maintain-proposal {@self WALK ?spot})))))
