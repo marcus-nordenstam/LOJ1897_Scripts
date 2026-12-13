@@ -9,7 +9,7 @@
 ;     violence, RUNTIME blame: violent labels carry no static wrong-act tag;
 ;     a violent act is wrong unless it traces to prior violence against its
 ;     own actor (self-defence exoneration via the cause chain).
-;   intimacy-act - betray-by-diversion: each exclusive-bond partner of the
+;   intimacy-act - betray-by-diversion: each faithful-tie partner of the
 ;     actor OTHER than the act's patient is construed as betrayed.
 ; A STATE may be construed by its VALUE instead of its label: {X health-situation ailing} is a
 ; misfortune because ailing declares it, what befell X sitting in the agent slot.
@@ -99,13 +99,13 @@
   (effects (construe ?violent-to wrong-act ?attacker ?victim)))
 
 ; -- intimacy-act: the standard construal PLUS betray-by-diversion - each
-; exclusive-bond partner of the actor other than the act's patient is a
+; faithful-tie partner of the actor other than the act's patient is a
 ; betrayed party (the appraiser construes on their behalf; for the betrayed
 ; holder themselves ?victim binds @self and the patient-POV reactions fire).
 (reflex {?agent (construed-labels intimacy-act) ?patient /ever}:?intimacy-act
   (effects (construe ?intimacy-act intimacy-act ?agent ?patient)))
 
 (reflex {?agent (construed-labels intimacy-act) ?patient /ever}:?intimacy-act
-  (role ?victim {?agent (exclusive-bond-labels) ?victim}
+  (role ?victim {?agent (faithful-tie-labels) ?victim}
         (not (eq ?victim ?patient))
     (effects (construe ?intimacy-act betray-act ?agent ?victim))))

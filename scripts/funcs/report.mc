@@ -48,7 +48,7 @@
 (define-func held-bond (?man)
   (bind @nothing ?hb-bond)
   (for-each ?held (every {@self ? ?man /ever})
-    (if (bond-label ?held.label) (then (bind ?held ?hb-bond) (break))))
+    (if (tie-label ?held.label) (then (bind ?held ?hb-bond) (break))))
   ?hb-bond)
 
 ; (takes-to-know ?listener ?man) - @self takes ?listener to know ?man: he holds the two acquainted, or

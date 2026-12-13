@@ -106,7 +106,7 @@
   (bind [] ?found)
   (if (is-object ?speaker)
       (then
-        (for-each ?other (bonded ?speaker)
+        (for-each ?other (tied ?speaker)
           (if (in-list ?candidates ?other) (then (bind (concat ?found ?other) ?found))))))
   ?found)
 

@@ -1242,16 +1242,15 @@
     (bond
       (friend
         (.. close-friend))
-      (.. fiancee lover accomplice ward guardian))
+      (.. fiancee lover master accomplice ward guardian))
     (.. acquaintance neighbour))
 
   (.. marriage-desirability)
 
   (birthplace (.flags self-disclosable))
 
-  ; Residential / venue knowledge and the apprenticeship bond (subject is a
-  ; human). The verb-shaped vocational relations (retire / carrying-loot /
-  ; since / duty-to / duty-holder / study / schooling) live in states.mon.
+  ; Residential / venue knowledge (subject is a human). The verb-shaped vocational relations
+  ; (retire / carrying-loot / since / duty-to / duty-holder / study / schooling) live in states.mon.
   (vocational-state
     (.. home)
     ; WHERE the NPC believes provisions are sold - the shop they buy food
@@ -1265,13 +1264,7 @@
     ; PERSISTS - an undefined label mints /obs and self-perception disproves it
     ; every cycle, which re-opens the make-secret-cache gate and floods a bedroom's
     ; sub-spaces. Inclusive.
-    (.. hiding-spot)
-    ; Work life-cycle. The position is the job OBJECT ({@self job ?j}); its org,
-    ; wage, seniority and start-date are decorations ON that object ({?j org ?},
-    ; {?j salary ?}, {?j level ?}, {?j since <year>}) - there is no separate `employer`
-    ; relation. master is the person a youth apprentices under - a mentorship bond
-    ; held on the apprentice ({@self master <person>}), not a job-object decoration.
-    (.. master))
+    (.. hiding-spot))
 
   ; Property holdings: a holder's owned buildings and land are recorded as
   ; repeated singular {holder owns-building <building>} / {holder land <land>}

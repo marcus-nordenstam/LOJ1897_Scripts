@@ -6,8 +6,8 @@
 ;   - crush-forms: one-sided attraction (the `fancy` scalar/verb on one side);
 ;   - love-match / betrothal: the formal `fiancee` commitment.
 ; A lover pair may go on to betroth (love-match reads the same `fancy` supply) or
-; may not - the bond persists underneath either outcome. `lover` is an
-; inclusive-bond (concepts.mon), so this never trips the exclusive-bond betray
+; may not - the bond persists underneath either outcome. `lover` is a
+; tie, not a faithful-tie (states.mon), so this never trips the betray
 ; cascade and never collides with an @excl placeholder.
 ;
 ; The driver is "fancy + warmth": ?a is attracted to ?b (the cross-pair `fancy`

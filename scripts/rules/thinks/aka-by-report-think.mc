@@ -35,7 +35,7 @@
               (then
                 (bind ?candidate ?found)
                 (bind (+ ?count 1) ?count)
-                (if (bonds-alike ?object ?candidate)
+                (if (ties-alike ?object ?candidate)
                     (then
                       (bind ?candidate ?alike)
                       (bind (+ ?alike-count 1) ?alike-count))))))))
