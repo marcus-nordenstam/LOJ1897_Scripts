@@ -4,11 +4,11 @@
 ; asked of him again.
 ; ----------------------------------------------------------------------------
 
-(reflex {@self (labels-named-under [k friend]) ?who}:?bond
+(reflex {@self friend ?who}:?bond
   (when (and (dirty-born) (neq ?who @self)))
   (effects (lift-withheld ?who)))
 
-(reflex {@self (labels-named-under [k kinship]) ?who}:?bond
+(reflex {@self [k kinship] ?who}:?bond
   (when (and (dirty-born) (neq ?who @self)))
   (effects (lift-withheld ?who)))
 

@@ -73,9 +73,9 @@
     (else 1.0)))
 
 ; (exposable-deeds ?who) - what ?who could be exposed for, as @self holds it: a lover, a liaison, terms
-; he set, a killing or the hiring of one.
+; he set, a killing by any means or the hiring of one (each a kind of kill).
 (define-func exposable-deeds (?who)
-  (every {?who lover|HAVE-SEX-WITH|terms|hire-assassin|kill ? /ever}))
+  (every {?who lover|HAVE-SEX-WITH|terms|kill ? /ever}))
 
 ; (exposed-loss ?deed) - what it costs @self that his deed ?deed is known: the law's penalty for a crime,
 ; and the shame of it before everyone it is kept from.

@@ -11,9 +11,8 @@
       (role ?talk {?talk participant @self} -{@self unease ?talk}
         (role ?other (bb-public-members ?talk bbk-roster)
                      (in-talk ?other ?talk)
-                     -{@self (labels-named-under [k friend]) ?other}
+                     -{@self [k kinship]|friend ?other}
                      -{@self (flag-labels intimate-partner) ?other}
-                     -{@self (labels-named-under [k kinship]) ?other}
                      (neq ?other @self)
           (effects (begin-belief {@self unease ?talk})))))
     (try

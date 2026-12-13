@@ -201,9 +201,8 @@
 
 ; (familiar-with ?person) - @self holds ?person a friend, a partner or his kin.
 (define-func familiar-with (?person)
-  (or (substantial (any {@self (labels-named-under [k friend]) ?person}))
-      (substantial (any {@self (flag-labels intimate-partner) ?person}))
-      (substantial (any {@self (labels-named-under [k kinship]) ?person}))))
+  (or (substantial (any {@self [k kinship]|friend ?person}))
+      (substantial (any {@self (flag-labels intimate-partner) ?person}))))
 
 (define-func talk-deference (?talk)
   (bind @nothing ?most)

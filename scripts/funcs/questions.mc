@@ -156,11 +156,11 @@
 ; How ?who knew ?whom: the bond he held to him, kin or else the closest tie (he was my cousin, a friend);
 ; with none, whether he knew him at all - a man knows his own acquaintance (flags self-known), so his own "No".
 (define-func how-known (?who ?whom)
-  (bind (any {?who /ever (labels-named-under [k kinship]) ?whom}) ?hk-kin)
+  (bind (any {?who /ever [k kinship] ?whom}) ?hk-kin)
   (bind (any {?who /ever (flag-labels intimate-partner) ?whom}) ?hk-intimate)
   (bind (any {?who /ever (flag-labels close-to) ?whom}) ?hk-close)
-  (bind (any {?who /ever (labels-named-under [k friend]) ?whom}) ?hk-friend)
-  (bind (any {?who /ever (labels-named-under [k relationship]) ?whom}) ?hk-acquainted)
+  (bind (any {?who /ever friend ?whom}) ?hk-friend)
+  (bind (any {?who /ever [k relationship] ?whom}) ?hk-acquainted)
   (cond (case (substantial ?hk-kin) ?hk-kin)
         (case (substantial ?hk-intimate) ?hk-intimate)
         (case (substantial ?hk-close) ?hk-close)
@@ -328,8 +328,8 @@
     (if (and (< ?rank ?best-rank)
              (tie-label ?held.label)
              (or (< ?rank k-named-fixed-point-rank)
-                 (substantial (any {?holder (labels-named-under [k relationship]) ?asker}))
-                 (substantial (any {?asker (labels-named-under [k relationship]) ?holder}))))
+                 (substantial (any {?holder [k relationship] ?asker}))
+                 (substantial (any {?asker [k relationship] ?holder}))))
         (then (bind ?held ?best) (bind ?rank ?best-rank))))
   ?best)
 

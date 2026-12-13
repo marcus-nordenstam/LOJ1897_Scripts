@@ -296,7 +296,7 @@
           (case (eq ?label ?pos1) (bind (flip ?reversed ?neg1 ?pos0) ?shaded) (break))
           (case (eq ?label ?pos2) (bind (flip ?reversed ?neg1 ?pos1) ?shaded) (break))))
   (if (and (unsubstantial ?shaded) (neq ?label acquaintance)
-           (matches ?belief {? (labels-named-under [k relationship]) ?}))
+           (matches ?belief {? [k relationship] ?}))
       (then (bind acquaintance ?shaded)))
   (flip (unsubstantial ?shaded) @nothing {?subject ?shaded ?target}))
 

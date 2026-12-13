@@ -13,10 +13,10 @@
 ; what he was told (told-of-only) is said by the name he was told: "this Thomas Baker", never "Mr Baker".
 (define-func term-of-reference (?person)
   (bind (honour-honorific ?person) ?honour)
-  (cond (case (substantial (any {@self (labels-named-under [k kinship]) ?person})) @true)
+  (cond (case (substantial (any {@self [k kinship] ?person})) @true)
         (case (substantial ?honour) ?honour)
         (case (told-of-only ?person) @nothing)
-        (case (or (matches ?person <a-child>) (substantial (any {@self (labels-named-under [k friend]) ?person}))
+        (case (or (matches ?person <a-child>) (substantial (any {@self friend ?person}))
                   (substantial (any {@self (flag-labels intimate-partner) ?person})))
               @true)
         (case (and (substantial (any {@self acquaintance ?person /ever}))

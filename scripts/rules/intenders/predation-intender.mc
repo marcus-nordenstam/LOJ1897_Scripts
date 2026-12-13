@@ -55,7 +55,7 @@
     (role ?victim {?victim isa [k human], condition [k alive]}
                   {@self spouse|fiancee|friend|lover|acquaintance|neighbour ?victim}
                   {?victim age-band [k young-adult|middle-aged|mature|elderly]}
-                  (none {@self (labels-named-under [k blood-kin]) ?victim})
+                  (none {@self [k blood-kin] ?victim})
                   ; TYPE FLOOR (cacheable non-@excl overlap): the victim's hair includes the
                   ; predator's hair fixation OR the victim's eyes his eye fixation.
                   (or (overlapping-target {?victim hair} {@self hair-fixation})

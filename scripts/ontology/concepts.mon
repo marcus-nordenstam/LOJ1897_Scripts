@@ -696,7 +696,7 @@
   ; 30+, so a "same / adjacent band" peer test stands in for the old numeric
   ; age-diff windows (tight among the young, loose among adults). Each band's
   ; (from-age ..) is where it starts, the one place the ladder's ages live.
-  ; (`juvenile` not `child` - `child` is already the relationship noun kind.)
+  ; (`juvenile` not `child` - `child` is a tie, a state under blood-kin.)
   (age-band (.persistence one-way)
     (infant (.from-age 0))
     (juvenile (.from-age 3))
@@ -1225,25 +1225,15 @@
   ; Transaction states.
   (.. price item view)
 
-  ; Kinship and social bonds. The relation each role names ({X spouse Y}: both human, the tie flags)
-  ; is declared in states.mon. Knowing a man is acquaintance, the band of how much a man holds of who
-  ; he is (classify-acquaintance), and no tie stands in for it. A closer tie is a kind of the shallower
-  ; one, read with (labels-named-under ..): a close friend is a friend.
-  (relationship
+  ; Kinship and social bonds: the kinds the ties are kinds of. Each tie is a state (states.mon) that
+  ; names its parent with (.is-a ..) - son a child, child a blood-kin - and is a tie by relationship's
+  ; word, so a search under a group, {@self [k kinship] ?x}, reads every tie beneath it. Knowing a man
+  ; is acquaintance (classify-acquaintance), and no tie stands in for it.
+  (relationship (.flags tie)
     (kinship
-      (blood-kin
-        (.. parent mother father child son daughter sibling brother sister half-sibling
-            grandparent grandmother grandfather grandchild pibling aunt uncle nibling niece nephew cousin))
-      (kin-by-marriage
-        (.. parent-in-law mother-in-law father-in-law child-in-law daughter-in-law son-in-law
-            sibling-in-law sister-in-law brother-in-law stepparent stepmother stepfather stepchild step-sibling))
-      (spouse
-        (.. husband wife)))
-    (bond
-      (friend
-        (.. close-friend))
-      (.. fiancee lover master accomplice ward guardian))
-    (.. acquaintance neighbour))
+      (blood-kin)
+      (kin-by-marriage))
+    (bond))
 
   (.. marriage-desirability)
 
