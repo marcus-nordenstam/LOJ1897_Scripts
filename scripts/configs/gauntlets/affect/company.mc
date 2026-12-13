@@ -18,12 +18,12 @@
 (include "../gauntlet-helpers.mc")
 (include "../talk/talk.mc")
 
-; ?a and ?b know each other: each holds the other an acquaintance, by name.
+; ?a and ?b know each other: each holds the other's name and work, so an acquaintance.
 (define-func company-acquaint (?a ?b)
   (enter-mind ?a)
   (observe ?b): ?ca-other
   (begin-belief {?ca-other name (attr ?b name)})
-  (begin-belief {@self acquaintance ?ca-other})
+  (begin-belief {?ca-other job (o /invent [k factory-worker])})
   (exit-mind))
 
 ; ?who holds an interest in ?domain, and knows ?other does too.

@@ -86,7 +86,7 @@
 ; (bonded-to-law ?listener) - @self takes ?listener to be acquainted with an officer of the law.
 (define-func bonded-to-law (?listener)
   (bind @false ?bl-bonded)
-  (for-each ?bl-bond (every {?listener (labels-named-under [k acquaintance-ties]) ?})
+  (for-each ?bl-bond (every {?listener (labels-named-under [k relationship]) ?})
     (if (matches ?bl-bond.target <a-lawman>)
         (then (bind @true ?bl-bonded) (break))))
   ?bl-bonded)
@@ -113,7 +113,7 @@
   (bind 0.0 ?cost)
   (for-each ?kept (flip (eq ?belief.subject @self) (concealed-from ?belief) [])
     (bind (cond (case (eq ?kept ?listener) 1.0)
-                (case (substantial (any {?listener (labels-named-under [k acquaintance-ties]) ?kept})) k-shame-passed-known)
+                (case (substantial (any {?listener (labels-named-under [k relationship]) ?kept})) k-shame-passed-known)
                 (else k-shame-passed-unknown))
           ?chance)
     (bind (+ ?cost (* k-shame-utility ?chance (dearness ?kept))) ?cost))
@@ -209,7 +209,7 @@
   (cond (case (substantial (any {?from (labels-named-under [k intimate-ties]) ?to})) 1.0)
         (case (substantial (any {?from (flag-labels close-ties) ?to})) 0.75)
         (case (substantial (any {?from (labels-named-under [k friend-ties]) ?to})) 0.5)
-        (case (substantial (any {?from (labels-named-under [k acquaintance-ties]) ?to})) 0.25)
+        (case (substantial (any {?from (labels-named-under [k relationship]) ?to})) 0.25)
         (case (substantial (any {?from (flag-labels birth-family-group kin-group immediate-family-group in-laws-group) ?to})) 0.25)
         (else 0.0)))
 

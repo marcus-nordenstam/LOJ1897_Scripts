@@ -13,7 +13,7 @@
   (bind (o /invent [k area] [a _ _ _ _ _ _ _ _ the tool shed]) ?a11k-shed)
   (bind (o /invent [k human] [n Etienne Le Maistre]) ?a11k-foreman)
   (begin-belief {?a11k-foreman condition [k dead]})
-  (begin-belief {@self acquaintance ?a11k-foreman})
+  (begin-belief {?a11k-foreman job (o /invent [k steward])})
   (- (time seconds) (seconds 1259 min)): ?a11k-in-shed
   (setup-as-of ?a11k-in-shed
     (setup-implant-act {@self go-to ?a11k-shed @nothing /at ?a11k-shed} (- (time seconds) (seconds 1265 min)) /succ))
@@ -42,7 +42,7 @@
   (enter-mind ?quarryman)
   (bind (o /known [k area] [a _ _ _ _ _ _ _ _ the tool shed]) ?a11l-shed)
   (bind (o /invent [k human] [n Ada Burton]) ?a11l-luc)
-  (begin-belief {@self acquaintance ?a11l-luc})
+  (begin-belief {?a11l-luc job (o /invent [k shop-clerk])})
   (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11l-luc go-to ?a11l-shed @nothing /at ?a11l-shed}))
   (exit-mind))
 
@@ -58,7 +58,7 @@
   (bind (o /invent [k human] [n Etienne Le Maistre]) ?a11c-foreman)
   (begin-belief {?a11c-foreman condition [k dead]})
   (bind (o /invent [k human] [n Silas Hamon]) ?a11c-silas)
-  (begin-belief {@self acquaintance ?a11c-silas})
+  (begin-belief {?a11c-silas job (o /invent [k factory-worker])})
   (exit-mind))
 
 (define-func arc11-night (?quarryman)

@@ -98,7 +98,7 @@
   (bind (o /invent [k warehouse] [a _ _ _ _ warehouse _ _ _ the old warehouse]) ?ln-warehouse)
   (if ?named
       (then (bind (o /invent [k human] [n Walter Pike]) ?ln-dead)
-            (begin-belief {@self acquaintance ?ln-dead})
+            (begin-belief {?ln-dead job (o /invent [k clerk])})
             (seed-stance ?ln-dead like))
       (else (bind (o /invent [k human]) ?ln-dead)))
   (bind (o /invent [k human]) ?ln-man)
@@ -198,6 +198,6 @@
   (lamplighter-player-beside): ?lk-player
   (enter-mind (setup-cast lamplighter))
   (observe ?lk-player): ?lk-seen
-  (bind (any {@self acquaintance ?}).target ?lk-walter)
+  (bind (any {? name [n Walter Pike]}).subject ?lk-walter)
   (begin-belief {?lk-seen acquaintance ?lk-walter})
   (exit-mind))

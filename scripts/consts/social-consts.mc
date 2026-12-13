@@ -1,11 +1,11 @@
 ; ----------------------------------------------------------------------------
 ; social-consts.mc - the social constants.
 ;
-; Whom a mind knows, and how well, is read off its bonds: {@self (labels-named-under [k <ties>]) ?x}
-; holds for anyone @self holds a bond with at least that close on the affect ladder (acquaintance-ties
-; = knows them at all, friend-ties and close-friend-ties by his feelings; concepts.mon relationship),
-; and {@self (flag-labels <group>..) ?x} for his relations by kinship group and for the close ties
-; that owe each other a death's news (the group flags, concepts.mon, named on the bond labels in
+; Whom a mind knows is {@self acquaintance ?x}, the band of how much he holds of who ?x is (knowing,
+; funcs/acquaintance.mc); how close he stands to him is {@self (labels-named-under [k <ties>]) ?x}
+; (friend-ties and close-friend-ties by his feelings; concepts.mon relationship), and
+; {@self (flag-labels <group>..) ?x} for his relations by kinship group and for the close ties that
+; owe each other a death's news (the group flags, concepts.mon, named on the bond labels in
 ; states.mon by (.flags <group>..)).
 ; ----------------------------------------------------------------------------
 
@@ -14,6 +14,22 @@
 ; How long a hail waits for its answer before it is given up (hail-task's opening).
 (define-const k-hail-answer-minutes 2)
 
+
+; KNOWING (funcs/acquaintance.mc): each self-disclosable fact @self holds of a man weighs
+; k-knowing-disclosed-weight, each other present state of his k-knowing-state-weight. He is an
+; acquaintance from k-acquaintance-knowing - his name and his job pass it, his name and every look at
+; him do not (a seen man carries at most ~24 other states, measured in the January window) - and stays
+; one until forgetting takes the knowing below k-acquaintance-knowing less
+; k-acquaintance-knowing-margin (thinks/classify/classify-acquaintance.mc).
+(define-const k-knowing-disclosed-weight 1.0)
+(define-const k-knowing-state-weight 0.01)
+(define-const k-acquaintance-knowing 2.0)
+(define-const k-acquaintance-knowing-margin 0.5)
+
+; FAMILIARITY (familiar, funcs/acquaintance.mc): a face seen on k-familiar-days distinct days or more
+; is familiar while the last of them is within k-familiar-lapse-days.
+(define-const k-familiar-days 3.0)
+(define-const k-familiar-lapse-days 365)
 
 ; The age from which a man talks, and is talked with (may-talk-with, funcs/acquaintance.mc).
 (define-const k-talk-min-age 6)

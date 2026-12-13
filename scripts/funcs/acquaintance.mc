@@ -1,8 +1,25 @@
 ; ----------------------------------------------------------------------------
 ; acquaintance - what getting to know a man is: asking his name and what he does
-; (tasks/get-acquainted-task.mc), and having talked with him once both are known
-; (thinks/classify/classify-acquaintance.mc).
+; (tasks/get-acquainted-task.mc), and knowing enough of who he is, seen or told
+; (knowing; thinks/classify/classify-acquaintance.mc). A face seen often is familiar, which is not
+; knowing him (familiar).
 ; ----------------------------------------------------------------------------
+
+; (knowing ?other) - how much @self holds of who ?other is: each present state of his that a man
+; tells one getting to know him (self-disclosable) at k-knowing-disclosed-weight, each other present
+; state at k-knowing-state-weight; his acts count for nothing, since seeing what a man does is
+; familiarity's.
+(define-func knowing (?other)
+  (bind 0 ?states)
+  (for-each ?held (every {?other ? ?})
+    (if (not (is-act ?held)) (then (bind (+ ?states 1) ?states))))
+  (bind (count (every {?other (flag-labels self-disclosable) ?})) ?disclosed)
+  (+ (* /float k-knowing-disclosed-weight ?disclosed) (* /float k-knowing-state-weight (- ?states ?disclosed))))
+
+; (familiar ?other) - @self knows ?other's face: he has seen him on k-familiar-days days or more, the
+; last within k-familiar-lapse-days.
+(define-func familiar (?other)
+  (>= (familiarity ?other k-familiar-lapse-days) k-familiar-days))
 
 ; (job-known ?other) - @self knows what ?other does: the job he holds, or that he holds none.
 (define-func job-known (?other)

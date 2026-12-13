@@ -39,7 +39,7 @@
     (role ?victim {?victim isa [k human], condition [k alive]}
                   {?victim age-band [k youth|young-adult|middle-aged|mature|elderly]}
                   ; the crush forms on someone @self has actually met.
-                  {@self (labels-named-under [k acquaintance-ties]) ?victim /ever}
+                  {@self acquaintance ?victim /ever}
                   ; No incestuous crush (kin cross-pair believes-macro).
                   (none {@self (flag-labels kin-group) ?victim})
                   ; Opposite-sex: @self's belief that ?victim's PERCEIVED gender

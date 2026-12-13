@@ -1,15 +1,21 @@
 ; ----------------------------------------------------------------------------
-; classify-acquaintance - a man @self has talked with, whose name and work he knows, is an
-; acquaintance of his: the tie forms when the last of the three holds, and stays - only forgetting
-; the man ends it. Hearing of a man makes him no acquaintance; asking is how a man gets to know
-; another (tasks/get-acquainted-task.mc).
+; classify-acquaintance - a man @self knows enough of is an acquaintance of his: once what he holds
+; of who the man is (knowing, funcs/acquaintance.mc) reaches k-acquaintance-knowing, seen or told,
+; kin or stranger, the tie forms; it goes when forgetting takes the knowing below
+; k-acquaintance-knowing less k-acquaintance-knowing-margin. Seeing a man often makes his face
+; familiar, not the man known (familiar). One man a pass: the write begins the next.
 ; ----------------------------------------------------------------------------
 
 (think classify-acquaintance
-  (role ?other {?other isa [k human]} {?other name ?}
-               -{@self (labels-named-under [k acquaintance-ties]) ?other}
-               (neq ?other @self)
-               (job-known ?other)
-    (role ?talk {?talk participant ?other /ever}:?met {?talk participant @self /ever}
-                (select (policy first-match))
-      (effects (begin-belief {@self acquaintance ?other /caused_by ?met})))))
+  (and
+    (try
+      (role ?other {?other (flag-labels self-disclosable) ?} {?other isa [k human]}
+                   -{@self acquaintance ?other} (neq ?other @self)
+                   (>= (knowing ?other) k-acquaintance-knowing)
+                   (select (policy first-match))
+        (effects (begin-belief {@self acquaintance ?other}))))
+    (try
+      (role ?other {@self acquaintance ?other}:?acquaintance
+                   (< (knowing ?other) (- k-acquaintance-knowing k-acquaintance-knowing-margin))
+                   (select (policy first-match))
+        (effects (end-belief ?acquaintance))))))

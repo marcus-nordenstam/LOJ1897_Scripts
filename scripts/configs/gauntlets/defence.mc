@@ -45,7 +45,8 @@
   (initialize-minds)
   (enter-mind ?attacker)
   (observe ?defender): ?victim
-  (begin-belief {@self acquaintance ?victim})
+  (begin-belief {?victim name (attr ?defender name)})
+  (begin-belief {?victim job (o /invent [k factory-worker])})
   (exit-mind))
 
 ; Whether ?man holds his fight and his blow both as caused by violence done to him.

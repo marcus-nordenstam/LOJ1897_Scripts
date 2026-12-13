@@ -574,7 +574,7 @@
     ; hears of one and later learns its name knows it for the org it already knew of.
     (org (.anchors name)
       (.decorations
-        (.states employee-register membership-roll duty-holder display-ad founder job owns-building
+        (.states employee-register membership-roll duty-holder display-ad founder owns-building
                 record workplace inherit))
       (edu
         (.. apprenticeship-org private-school state-school university))
@@ -1232,24 +1232,22 @@
 
   ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
   ; human, the bond flags, the kinship groups) is declared in states.mon.
-  ; THE AFFECT LADDER - acquaintance-ties > friend-ties > close-friend-ties - holds the bonds a man has
-  ; BECAUSE of how he feels (the classifiers derive friend and close-to from his affect), and below them
-  ; knowing: a closer tie is a kind of the shallower group, read with (labels-named-under [k
-  ; friend-ties]). His kin and his partners (intimate-ties: spouse, lover, betrothed) are known to him,
-  ; so they sit under acquaintance-ties, beside the friend ladder and never on it: a brother or a wife is
-  ; also a friend only when he likes him. A man none of whose bonds toward another is under
-  ; acquaintance-ties is a stranger to him.
+  ; Knowing a man is acquaintance, the band of how much a man holds of who he is (classify-acquaintance),
+  ; and no tie stands in for it: a half-brother never met is not known. THE AFFECT LADDER - friend-ties >
+  ; close-friend-ties - holds the bonds a man has BECAUSE of how he feels (the classifiers derive friend
+  ; and close-to from his affect): a closer tie is a kind of the shallower group, read with
+  ; (labels-named-under [k friend-ties]). His partners (intimate-ties: spouse, lover, betrothed) and
+  ; kin sit beside it, never on it: a brother or a wife is also a friend only when he likes him.
   (relationship
-    (acquaintance-ties
-      (.. acquaintance)
-      (friend-ties
-        (.. friend)
-        (close-friend-ties
-          (.. close-to)))
-      (intimate-ties
-        (.. spouse husband wife lover fiancee))
-      (.. parent mother father child son daughter sibling brother sister half-sibling
-                stepparent stepmother stepfather stepchild step-sibling))
+    (.. acquaintance)
+    (friend-ties
+      (.. friend)
+      (close-friend-ties
+        (.. close-to)))
+    (intimate-ties
+      (.. spouse husband wife lover fiancee))
+    (.. parent mother father child son daughter sibling brother sister half-sibling
+              stepparent stepmother stepfather stepchild step-sibling)
     (.. grandmother grandfather grandparent grandchild pibling aunt uncle nibling niece nephew cousin
               mother-in-law father-in-law parent-in-law sister-in-law brother-in-law sibling-in-law daughter-in-law son-in-law
               child-in-law)

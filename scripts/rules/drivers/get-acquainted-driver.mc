@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; get-acquainted-driver - the nearest stranger @self has seen within k-acquaint-perceived-seconds - a
-; man he holds in no bond, whose name or work he does not know, and has not already tried today - is
+; man he is not acquainted with, whose name or work he does not know, and has not already tried today - is
 ; whom @self gets to know (tasks/get-acquainted-task.mc). Where that is done is the setting's
 ; (tables/propriety.mc): in a pub, at a social occasion, at work, and as a breach anywhere else. One at
 ; a time: a man he has set out to get to know he goes on getting to know while the man is still here,
@@ -32,7 +32,7 @@
                      {?other isa [k human], condition [k alive]}
                      (neq ?other @self)
                      (acquaint-here ?other)
-                     -{@self (labels-named-under [k acquaintance-ties]) ?other}
+                     -{@self acquaintance ?other}
                      (not (knows-name-job-interests ?other))
                      (not (acquaint-failed-today ?other))
                      (not (averse-to ?other))
