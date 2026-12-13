@@ -336,6 +336,79 @@
   (cond (case (and (not (substantial ?finer)) (substantial ?wp-road)) ?wp-road)
         (else (wider-place ?who ?finer))))
 
+; (stowed-presented ?holder ?after) - what the host shows ?holder carrying, one thing at a time: the next
+; ?holder grips after ?after (@nothing for the first), a coin pile aside; @nothing past the last. Asked
+; of a man it is what he has stowed about him, of one of his hands what that hand holds.
+(define-func /stowed stowed-presented (?holder ?after)
+  (bind @nothing ?sp-next)
+  (bind (not (substantial ?after)) ?sp-passed)
+  (for-each ?sp-thing (spatial ?holder grip /env)
+    (if (and ?sp-passed (not (is-a ?sp-thing [k pile])))
+        (then (bind ?sp-thing ?sp-next) (break)))
+    (if (eq ?sp-thing ?after) (then (bind @true ?sp-passed))))
+  ?sp-next)
+
+; ----------------------------------------------------------------------------
+; THE PLAYER'S CARRYING. The host's inventory equips a thing the player carries stowed and unequips
+; one in his hand through the acts an NPC would run, one at a time, asking these which act comes next;
+; it lists his things by asking /stowed of the man and of each hand.
+; ----------------------------------------------------------------------------
+
+; (carry-hand ?thing) - the hand of @self gripping ?thing; @nothing while it is stowed about him or
+; held by anything else.
+(define-func carry-hand (?thing)
+  (bind (spatial ?thing gripped-by /env) ?ch-holder)
+  (flip (or (eq ?ch-holder (spatial @self left-hand /env)) (eq ?ch-holder (spatial @self right-hand /env)))
+        ?ch-holder
+        @nothing))
+
+; (carry-arm-act ?thing) - the arm act that holds ?thing out in its hand: a lantern up and forward,
+; anything else low and forward.
+(define-func carry-arm-act (?thing)
+  (flip (is-a ?thing [k lantern]) "ARM-HIGH-FORWARD" "ARM-LOW-FORWARD"))
+
+; (hand-held ?hand) - the thing ?hand grips, @nothing while it is empty.
+(define-func hand-held (?hand)
+  (bind @nothing ?hh-held)
+  (for-each ?hh-thing (spatial ?hand grip /env)
+    (bind ?hh-thing ?hh-held)
+    (break))
+  ?hh-held)
+
+; (equip-hand) - the hand @self takes a thing into: the right while it is empty, else the left, whose
+; thing he stows first when it has one. World hands, as the host's acts take them.
+(define-func equip-hand ()
+  (bind (spatial @self right-hand /env) ?eh-right)
+  (flip (unsubstantial (hand-held ?eh-right)) ?eh-right (spatial @self left-hand /env)))
+
+; (equip-act ?thing) - the act the host starts next to put ?thing in a hand of @self and hold it out,
+; on equip-target with equip-aux: STOW of what the hand it goes into holds, then GRASP, then its
+; carry-arm-act once it is in the hand.
+(define-func equip-act (?thing)
+  (bind (carry-hand ?thing) ?ea-hand)
+  (bind (hand-held (equip-hand)) ?ea-occupant)
+  (cond (case (substantial ?ea-hand) (carry-arm-act ?thing))
+        (case (substantial ?ea-occupant) "STOW")
+        (else "GRASP")))
+
+(define-func equip-target (?thing)
+  (bind (carry-hand ?thing) ?et-hand)
+  (bind (hand-held (equip-hand)) ?et-occupant)
+  (cond (case (substantial ?et-hand) ?et-hand)
+        (case (substantial ?et-occupant) ?et-occupant)
+        (else ?thing)))
+
+(define-func equip-aux (?thing)
+  (bind (equip-hand) ?ex-hand)
+  (flip (or (substantial (carry-hand ?thing)) (substantial (hand-held ?ex-hand)))
+        @nothing
+        ?ex-hand))
+
+; (unequip-act ?thing) - the act that puts ?thing, in a hand of @self, away about him: STOW; @false
+; while it is in no hand of his. The host ends its carry-arm-act first.
+(define-func unequip-act (?thing)
+  (flip (substantial (carry-hand ?thing)) "STOW" @false))
+
 ; (introduced ?msg ?label) - what the self-introduction ?msg tells of its speaker's ?label: his name, or
 ; the job he names with it; @nothing for any other label.
 (define-func introduced (?msg ?label)

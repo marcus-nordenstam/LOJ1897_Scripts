@@ -6,6 +6,7 @@
   (sided target left-arm-motor right-arm-motor)
   (tar @excl)
   (presentation
+    (anim-left left_arm_out)
     (anim-right right_arm_out)
     (anim-flags loop reset)
     (preroll 0.0) (in 1) (out 1)))

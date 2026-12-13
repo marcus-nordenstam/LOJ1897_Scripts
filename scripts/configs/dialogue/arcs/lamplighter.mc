@@ -144,7 +144,7 @@
   (exit-mind))
 
 ; (lamplighter-player-beside) - Elias stands on Bond Street by the tree and the player, a detective as
-; he has already told him, beside him; the player.
+; he has already told him, beside him with his umbrella, lantern and pistol stowed about him; the player.
 (define-func lamplighter-player-beside ()
   (lamplighter-places): ?lpb-places
   (relocate (setup-cast lamplighter) (find-spot (setup-cast lamplighter) [/near (nth 3 ?lpb-places)]
@@ -153,6 +153,9 @@
                                           [/max_m k-lamplighter-on-street-m]))
   (make-player (setup-cast lamplighter) [k male]): ?lp-player
   (introduced-as (setup-cast lamplighter) ?lp-player [k detective])
+  (stow-new ?lp-player [k umbrella])
+  (stow-new ?lp-player [k lantern])
+  (stow-new ?lp-player [k pistol])
   ?lp-player)
 
 ; (lamplighter-at-corner) - Elias stands on Bond Street at the mouth of Cooper's Passage, by its lamp.

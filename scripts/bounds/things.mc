@@ -32,7 +32,6 @@
 (define-bounds monocle (radii 0.02 0.02 0.005))
 (define-bounds mouth-accessory (radii 0.04 0.015 0.015))
 (define-bounds footwear (radii 0.15 0.075 0.06))
-(define-bounds umbrella (radii 0.03 0.45 0.03))
 (define-bounds disguise-piece (radii 0.075 0.075 0.05))
 (define-bounds hood (radii 0.15 0.175 0.15))
 (define-bounds wig (radii 0.11 0.1 0.11))
