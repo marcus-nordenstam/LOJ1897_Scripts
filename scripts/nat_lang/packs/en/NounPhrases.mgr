@@ -167,7 +167,7 @@ $kind(KIND)
 
 ; e.g. "someone I am close to"
 "someone $holder(NP) $verb(VERB|be) close to"
-(o {$holder(NP) /pres close-to @o})
+(o {$holder(NP) /pres close-friend @o})
 .
 
 ; A place said by whose it is: "your house", "Bob's house", "your work".

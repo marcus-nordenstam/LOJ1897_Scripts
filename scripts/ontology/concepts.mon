@@ -30,16 +30,11 @@
         ; against him, trouble may bring help, indecorous is improper before the other sex, another
         ; class or company. Whom a fact is kept from is the label's (.conceal-from ..).
         boast-telling share-telling risky-telling trouble-telling indecorous-telling
-        ; The kinship groups, one per narrowness a rule reads a man's relations at, named on each bond
-        ; label (states.mon) and read by (flag-labels <group>..): birth-family-group his parents and
-        ; siblings, the step-relations with them; kin-group his blood relations, his children with
-        ; them, never his spouse; immediate-family-group his spouse and children; in-laws-group. Each
-        ; is named -group apart from the family object (family, birth-family).
-        birth-family-group kin-group immediate-family-group in-laws-group
-        ; close-ties: the ties that owe each other a death's news - his parents, children and siblings,
-        ; the step-relations with them, his spouse, betrothed and lover, and a close friend - read by
-        ; the duty, never by a feeling.
-        close-ties
+        ; close-to: the ties that owe each other a death's news - his parents, children and siblings,
+        ; the step-relations with them, his spouse, betrothed and lover, and a close friend.
+        close-to
+        intimate-partner  ; his spouse, betrothed or lover
+        cannot-marry      ; a relation the Table of Kindred and Affinity bars marrying: blood and marriage kin, never a cousin
         expressive))          ; an act that shows what he feels, his face, never a deed he recounts
 
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
@@ -1230,62 +1225,25 @@
   ; Transaction states.
   (.. price item view)
 
-  ; Kinship and social bonds. The relation each role names ({X spouse Y}: both
-  ; human, the bond flags, the kinship groups) is declared in states.mon.
-  ; Knowing a man is acquaintance, the band of how much a man holds of who he is (classify-acquaintance),
-  ; and no tie stands in for it: a half-brother never met is not known. THE AFFECT LADDER - friend-ties >
-  ; close-friend-ties - holds the bonds a man has BECAUSE of how he feels (the classifiers derive friend
-  ; and close-to from his affect): a closer tie is a kind of the shallower group, read with
-  ; (labels-named-under [k friend-ties]). His partners (intimate-ties: spouse, lover, betrothed) and
-  ; kin sit beside it, never on it: a brother or a wife is also a friend only when he likes him.
+  ; Kinship and social bonds. The relation each role names ({X spouse Y}: both human, the tie flags)
+  ; is declared in states.mon. Knowing a man is acquaintance, the band of how much a man holds of who
+  ; he is (classify-acquaintance), and no tie stands in for it. A closer tie is a kind of the shallower
+  ; one, read with (labels-named-under ..): a close friend is a friend.
   (relationship
-    (.. acquaintance)
-    (friend-ties
-      (.. friend)
-      (close-friend-ties
-        (.. close-to)))
-    (intimate-ties
-      (.. spouse husband wife lover fiancee))
-    (.. parent mother father child son daughter sibling brother sister half-sibling
-              stepparent stepmother stepfather stepchild step-sibling)
-    (.. grandmother grandfather grandparent grandchild pibling aunt uncle nibling niece nephew cousin
-              mother-in-law father-in-law parent-in-law sister-in-law brother-in-law sibling-in-law daughter-in-law son-in-law
-              child-in-law)
-    ; Guardianship. {?guardian ward ?ward_npc} reads
-    ; "guardian is the legal guardian of ward". Inclusive bond
-    ; (multiple wards possible). The case study's Ashcombe/Clara pair
-    ; uses this for the pre-perpetration relationship.
-    (.. ward neighbour)
-    ; talk-to: on-speaking-terms social contact (appears in the relationship
-    ; ground-alt alongside friend/acquaintance). A human-human bond.
-    (.. talk-to)
-    ; The per-mind handle for "whoever killed X": {?dead killer ?o},
-    ; where ?o is each mind's own imagined unknown-culprit object
-    ; ((o ..) - per-mind identity by design) until
-    ; evidence ever names a real person. Minted into the dead's circle
-    ; by the burial-verdict pass when the corpse carries violent
-    ; evidence (serial_predation Phase 1).
-    (.. killer love)
-    ; Directed competitive bond. May be
-    ; asymmetric (A fixates on B; B indifferent). Sourced by
-    ; envy-driving events (lost-job-to, outbid-by,
-    ; out-courted-by). Read by deliberation affinity rows and by
-    ; appraisal to weight slight-act reactions higher when the
-    ; source is a held rival.
-    (.. rival)
-    ; Conspiracy bond. Subject = principal
-    ; (recruiter), target = helper. Aux carries the embedded
-    ; goal-fact that `recruit` minted into the helper's mind.
-    ; Closes the loop on the existing `recruit (tar human) (aux ?)`
-    ; behaviour label - recruit is the ACT, accomplice is the
-    ; ongoing BOND.
-    (.. accomplice)
-    ; Co-equity bond in a venture. Symmetric -
-    ; minted on both sides when the partnership is formed. Aux
-    ; carries the org. Distinct from `founder` (one-shot
-    ; constitutive, @excl) and `employer` (subordinate relation).
-    ; Same org may have many partners.
-    (.. business-partner))
+    (kinship
+      (blood-kin
+        (.. parent mother father child son daughter sibling brother sister half-sibling
+            grandparent grandmother grandfather grandchild pibling aunt uncle nibling niece nephew cousin))
+      (kin-by-marriage
+        (.. parent-in-law mother-in-law father-in-law child-in-law daughter-in-law son-in-law
+            sibling-in-law sister-in-law brother-in-law stepparent stepmother stepfather stepchild step-sibling))
+      (spouse
+        (.. husband wife)))
+    (bond
+      (friend
+        (.. close-friend))
+      (.. fiancee lover accomplice ward guardian))
+    (.. acquaintance neighbour))
 
   (.. marriage-desirability)
 

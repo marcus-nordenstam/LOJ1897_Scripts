@@ -144,6 +144,7 @@
         @false))
 
 (define-func feel-attraction (?other ?cause)
+  (bind (birth-family-of @self) ?born-in)
   (any {@self gender ?my-sex=@nothing})
   (any {?other gender ?their-sex=@nothing})
   (any {@self age ?age=-1})
@@ -151,7 +152,8 @@
   (bind (known-age ?other) ?their-age)
   (if (and (substantial ?my-sex) (substantial ?their-sex)
            (drawn-to (= ?my-sex ?their-sex))
-           -{@self (flag-labels kin-group) ?other}
+           -{@self parent|child|stepparent|stepchild ?other}
+           (or (unsubstantial ?born-in) (neq ?born-in (birth-family-of ?other)))
            (or (< ?my-age 0.0) (>= ?my-age k-adult-age))
            (or (< ?their-age 0.0) (>= ?their-age k-adult-age))
            (table-match mate_value_weights gender ?my-sex looks ?w-looks status ?w-status))

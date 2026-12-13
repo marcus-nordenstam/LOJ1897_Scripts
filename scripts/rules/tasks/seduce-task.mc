@@ -32,7 +32,7 @@
       (role -?spouse [k human] {@self spouse ?spouse} (spatial ?spouse co-located @self))
       (belief {@self gender ?gender}
                   -{@self lover ?paramour}
-                  -{@self (flag-labels kin-group) ?paramour}
+                  -{@self (flag-labels cannot-marry) ?paramour}
                   -{@self HAVE-SEX-WITH ?paramour /succ /caused_by ?seduce}
                   (near-enough [k reach] ?paramour)
         (when (and -{?paramour condition [k dead]}
@@ -46,5 +46,5 @@
       (belief {@self gender ?gender}
         (when (or {?paramour condition [k dead]}
                   {?paramour gender ?gender}
-                  {@self (flag-labels kin-group) ?paramour}))
+                  {@self (flag-labels cannot-marry) ?paramour}))
         (effects (set-outcome ?seduce /fail))))))

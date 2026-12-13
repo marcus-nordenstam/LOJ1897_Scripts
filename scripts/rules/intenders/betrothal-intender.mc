@@ -50,7 +50,7 @@
                  ;; role: an inline (any {@self age-band}).target does not resolve against
                  ;; the plural age-span belief.
                  {?bride age-span ?peer_band}
-                 (none {@self (flag-labels kin-group) ?bride})
+                 (none {@self (flag-labels cannot-marry) ?bride})
 
       ;; A lover of his own station keeps him out of the arranged market: such pairs wed
       ;; via love-match.

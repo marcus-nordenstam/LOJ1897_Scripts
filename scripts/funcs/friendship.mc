@@ -54,7 +54,7 @@
 (define-func seat-bond (?bond ?person)
   (cond
     (case (eq ?bond friend) (debug-befriend ?person))
-    (case (eq ?bond close-to) (debug-befriend-closely ?person))
+    (case (eq ?bond close-friend) (debug-befriend-closely ?person))
     (else
       (begin-belief {@self ?bond ?person}): ?sb-seated
       (seed-bond-history ?person ?sb-seated)

@@ -1,14 +1,14 @@
 ; ----------------------------------------------------------------------------
 ; withhold-lifts (reflex) - a man who would not tell @self something did so at how close they were:
-; once @self holds him a friend or closer, or comes to hold him kin or family, what he withheld may be
+; once @self holds him a friend or closer, or comes to hold him kin, what he withheld may be
 ; asked of him again.
 ; ----------------------------------------------------------------------------
 
-(reflex {@self (labels-named-under [k friend-ties]) ?who}:?bond
+(reflex {@self (labels-named-under [k friend]) ?who}:?bond
   (when (and (dirty-born) (neq ?who @self)))
   (effects (lift-withheld ?who)))
 
-(reflex {@self (flag-labels kin-group immediate-family-group) ?who}:?bond
+(reflex {@self (labels-named-under [k kinship]) ?who}:?bond
   (when (and (dirty-born) (neq ?who @self)))
   (effects (lift-withheld ?who)))
 

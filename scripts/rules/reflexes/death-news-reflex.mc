@@ -13,12 +13,12 @@
   (when (close-tie @self ?dead))
   (effects (owe-death-news ?dead ?death ?death)))
 
-; (close-tie ?a ?b) - @self holds ?a and ?b close: a bond under close-ties either way between them, or
+; (close-tie ?a ?b) - @self holds ?a and ?b close: a bond flagged close-to either way between them, or
 ; both of one family (funcs/family.mc), a couple and their children. A tie decides a duty, never a
 ; feeling.
 (define-func close-tie (?a ?b)
-  (or (substantial (any {?a (flag-labels close-ties) ?b /ever}))
-      (substantial (any {?b (flag-labels close-ties) ?a /ever}))
+  (or (substantial (any {?a (flag-labels close-to) ?b /ever}))
+      (substantial (any {?b (flag-labels close-to) ?a /ever}))
       (share-family ?a ?b)))
 
 ; (share-family ?a ?b) - @self holds ?a and ?b members of one family, now or before a death ended it.
@@ -34,9 +34,9 @@
 ; it, unless he owes it him already; ?cause is what obliges him.
 (define-func owe-death-news (?dead ?death ?cause)
   (bind (clausify ?death) ?fact)
-  (for-each ?tie-bond (every {?dead (flag-labels close-ties) ? /ever})
+  (for-each ?tie-bond (every {?dead (flag-labels close-to) ? /ever})
     (owe-death-news-to ?tie-bond.target ?dead ?fact ?cause))
-  (for-each ?tie-bond (every {? (flag-labels close-ties) ?dead /ever})
+  (for-each ?tie-bond (every {? (flag-labels close-to) ?dead /ever})
     (owe-death-news-to ?tie-bond.subject ?dead ?fact ?cause))
   (for-each ?membership (every {? member ?dead /ever})
     (bind ?membership.subject ?family)

@@ -445,4 +445,4 @@
 
 ; (kin-to ?person) - @self holds ?person of his blood.
 (define-func kin-to (?person)
-  (substantial (any {@self (flag-labels kin-group) ?person})))
+  (substantial (any {@self (labels-named-under [k blood-kin]) ?person})))

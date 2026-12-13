@@ -156,10 +156,10 @@
 ; How ?who knew ?whom: the bond he held to him, kin or else the closest tie (he was my cousin, a friend);
 ; with none, whether he knew him at all - a man knows his own acquaintance (flags self-known), so his own "No".
 (define-func how-known (?who ?whom)
-  (bind (any {?who /ever (flag-labels kin-group) ?whom}) ?hk-kin)
-  (bind (any {?who /ever (labels-named-under [k intimate-ties]) ?whom}) ?hk-intimate)
-  (bind (any {?who /ever (flag-labels close-ties) ?whom}) ?hk-close)
-  (bind (any {?who /ever (labels-named-under [k friend-ties]) ?whom}) ?hk-friend)
+  (bind (any {?who /ever (labels-named-under [k kinship]) ?whom}) ?hk-kin)
+  (bind (any {?who /ever (flag-labels intimate-partner) ?whom}) ?hk-intimate)
+  (bind (any {?who /ever (flag-labels close-to) ?whom}) ?hk-close)
+  (bind (any {?who /ever (labels-named-under [k friend]) ?whom}) ?hk-friend)
   (bind (any {?who /ever (labels-named-under [k relationship]) ?whom}) ?hk-acquainted)
   (cond (case (substantial ?hk-kin) ?hk-kin)
         (case (substantial ?hk-intimate) ?hk-intimate)

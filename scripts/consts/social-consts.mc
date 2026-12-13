@@ -2,11 +2,10 @@
 ; social-consts.mc - the social constants.
 ;
 ; Whom a mind knows is {@self acquaintance ?x}, the band of how much he holds of who ?x is (knowing,
-; funcs/acquaintance.mc); how close he stands to him is {@self (labels-named-under [k <ties>]) ?x}
-; (friend-ties and close-friend-ties by his feelings; concepts.mon relationship), and
-; {@self (flag-labels <group>..) ?x} for his relations by kinship group and for the close ties that
-; owe each other a death's news (the group flags, concepts.mon, named on the bond labels in
-; states.mon by (.flags <group>..)).
+; funcs/acquaintance.mc); how he stands to him is a tie of the relationship tree,
+; {@self (labels-named-under [k <tie>]) ?x} (kinship, blood-kin, friend ..; concepts.mon), and
+; {@self (flag-labels <flag>) ?x} for what a tie owes or bars (close-to, intimate-partner,
+; cannot-marry; named on the tie labels in states.mon).
 ; ----------------------------------------------------------------------------
 
 

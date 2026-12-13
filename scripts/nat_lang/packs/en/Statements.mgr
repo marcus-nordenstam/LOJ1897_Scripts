@@ -238,7 +238,7 @@ $form(FORM)
 " $sub_np(NP) ++'s half sibling is $value(NP) "
 {$sub_np(NP) /pres half-sibling $value(NP)} .
 " $sub_np(NP) $verb(VERB|be) close to $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|be) close-to $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|be) close-friend $value(NP)} .
 
 ; Terse / curt variants - fronted-name, dropped copula. The clerkly form a
 ; brisk speaker reaches for when reciting a kinship roster: "Emily, Charlotte's
@@ -313,7 +313,7 @@ $form(FORM)
 :: terse
 .
 " $value(NP) ++, whom $sub_np(NP) $verb(VERB|be) close to "
-{$sub_np(NP) /pres close-to $value(NP)}
+{$sub_np(NP) /pres close-friend $value(NP)}
 :: terse
 .
 

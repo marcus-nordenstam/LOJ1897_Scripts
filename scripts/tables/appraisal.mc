@@ -47,7 +47,7 @@
   (record parent)
   (record child)
   (record sibling)
-  (record close-to)
+  (record close-friend)
   (record friend)
   (record acquaintance))
 

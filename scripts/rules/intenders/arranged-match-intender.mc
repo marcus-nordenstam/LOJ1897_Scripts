@@ -22,7 +22,7 @@
                    {?groom age-band [k young-adult|middle-aged]}
                    {?groom class-situation ?class}
                    -{?groom spouse|fiancee ?}
-                   (none {@self (flag-labels kin-group) ?groom})
+                   (none {@self (flag-labels cannot-marry) ?groom})
                    (select (policy first-match))
         (when (latch-eval (chance 0.02)))
         (declare-utility want)

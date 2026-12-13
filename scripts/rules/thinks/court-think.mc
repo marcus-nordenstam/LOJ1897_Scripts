@@ -53,7 +53,7 @@
                   ; opposite-sex: @self's belief that the beloved's PERCEIVED gender
                   ; differs from his own (visible-on-sight -> cacheable). And not kin.
                   -{?beloved gender (any {@self gender}).target}
-                  (none {@self (flag-labels kin-group) ?beloved})
+                  (none {@self (flag-labels cannot-marry) ?beloved})
                   ; Court the ONE the suitor is most drawn to - "the directed pursuit of a
                   ; specific crush", so the fan-out reduces to the strongest attraction.
                   (select (score (stance-band ?beloved [k attraction])) (policy argmax))

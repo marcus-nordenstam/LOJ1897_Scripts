@@ -199,11 +199,11 @@
         (+ (flip (any {@self owe ?person}) k-owed-deference 0)
            (flip (familiar-with ?person) (- 0 k-closeness-familiarity) 0)))))
 
-; (familiar-with ?person) - @self holds ?person a friend or closer, a partner, his kin or his family.
+; (familiar-with ?person) - @self holds ?person a friend, a partner or his kin.
 (define-func familiar-with (?person)
-  (or (substantial (any {@self (labels-named-under [k friend-ties]) ?person}))
-      (substantial (any {@self (labels-named-under [k intimate-ties]) ?person}))
-      (substantial (any {@self (flag-labels kin-group immediate-family-group) ?person}))))
+  (or (substantial (any {@self (labels-named-under [k friend]) ?person}))
+      (substantial (any {@self (flag-labels intimate-partner) ?person}))
+      (substantial (any {@self (labels-named-under [k kinship]) ?person}))))
 
 (define-func talk-deference (?talk)
   (bind @nothing ?most)
@@ -222,10 +222,12 @@
     (case (<= ?deference (- 0 k-formal-deference)) [k familiar])
     (else @nothing)))
 
-; (bond-to ?person) - the closest tie @self holds ?person in, of his partners and the friend ladder.
+; (bond-to ?person) - the closest tie @self holds ?person in, of his partners and his friends.
 (define-func bond-to (?person)
   (cond
-    (case (substantial (any {@self (labels-named-under [k intimate-ties]) ?person})) [k intimate-ties])
-    (case (substantial (any {@self (labels-named-under [k close-friend-ties]) ?person})) [k close-friend-ties])
-    (case (substantial (any {@self (labels-named-under [k friend-ties]) ?person})) [k friend-ties])
+    (case (substantial (any {@self spouse ?person})) [k spouse])
+    (case (substantial (any {@self fiancee ?person})) [k fiancee])
+    (case (substantial (any {@self lover ?person})) [k lover])
+    (case (substantial (any {@self close-friend ?person})) [k close-friend])
+    (case (substantial (any {@self friend ?person})) [k friend])
     (else @nothing)))

@@ -203,14 +203,13 @@
 (define-func bond-share (?holder ?person)
   (max (bond-share-from ?holder ?person) (bond-share-from ?person ?holder)))
 
-; (bond-share-from ?from ?to) - the closest tie group of the bonds @self holds ?from to hold toward
-; ?to, from nothing to 1, a kin bond in no tie group as the shallowest.
+; (bond-share-from ?from ?to) - the closest of the ties @self holds ?from to hold toward ?to, from
+; nothing to 1, any tie but a partner, a close one or a friend as the shallowest.
 (define-func bond-share-from (?from ?to)
-  (cond (case (substantial (any {?from (labels-named-under [k intimate-ties]) ?to})) 1.0)
-        (case (substantial (any {?from (flag-labels close-ties) ?to})) 0.75)
-        (case (substantial (any {?from (labels-named-under [k friend-ties]) ?to})) 0.5)
+  (cond (case (substantial (any {?from (flag-labels intimate-partner) ?to})) 1.0)
+        (case (substantial (any {?from (flag-labels close-to) ?to})) 0.75)
+        (case (substantial (any {?from (labels-named-under [k friend]) ?to})) 0.5)
         (case (substantial (any {?from (labels-named-under [k relationship]) ?to})) 0.25)
-        (case (substantial (any {?from (flag-labels birth-family-group kin-group immediate-family-group in-laws-group) ?to})) 0.25)
         (else 0.0)))
 
 ; (told-worth ?beliefs ?listener) - what telling ?listener the beliefs ?beliefs earns @self: what
