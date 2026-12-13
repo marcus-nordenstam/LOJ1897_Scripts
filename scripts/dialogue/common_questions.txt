@@ -1,0 +1,7 @@
+# Show Common Detective Questions: what the player can pick instead of typing a line.
+# One line per option, shown in this order; a click puts it in the chat bar to send or finish, a double click says it.
+# Blank lines and lines starting with # are skipped.
+Tell me what happened.
+Where were you on..
+Who are you?
+Did you know the victim?
