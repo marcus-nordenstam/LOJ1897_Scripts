@@ -31,15 +31,14 @@
             (then (bb-write ?report-crime bbk-report ?report)
                   (begin-belief {@self obligation {@self SAY ?report ?player} ?player /caused_by ?report-crime})))))
     (try
-      (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)))
+      (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)
+                 (report-told (bb-read ?report-crime bbk-report) (observe /omniscient (the-player)))
+                 (unsubstantial (shared-talk (observe /omniscient (the-player))))))
       (effects
-        (bind (observe /omniscient (the-player)) ?player)
-        (if (and (report-told (bb-read ?report-crime bbk-report) ?player) (unsubstantial (shared-talk ?player)))
-            (then
-              (leave-role (bb-read ?report-crime bbk-crime-report) [k reporter])
-              (bb-clear ?report-crime bbk-report)
-              (open-report-case ?focus)
-              (set-outcome ?report-crime /succ)))))
+        (leave-role (bb-read ?report-crime bbk-crime-report) [k reporter])
+        (bb-clear ?report-crime bbk-report)
+        (open-report-case ?focus)
+        (set-outcome ?report-crime /succ)))
     ; written, for the record
     (try
       (role ?focus {?focus (flag-labels reportable-crime) @self /ever}
