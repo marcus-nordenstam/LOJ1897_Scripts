@@ -388,7 +388,7 @@
 ; The latent prints on a thing, one item per print, each the man whose finger left it, so a man who
 ; gripped it three times is there three times. Unseen until dusted: the host's fingerprint brush
 ; reveals exactly these.
-(.attr fingerprints (.type entity array 8 overwrite-last) (.flags imperceptible))
+(.attr fingerprints (.type entity array 8 overwrite-last) (.flags imperceptible fingerprints))
 ; The day a body part was last wounded, which its wounds heal from (funcs/wounds.mc).
 (.attr wounded-at (.type date) (.state-flags-tar @excl) (.flags imperceptible))
 
