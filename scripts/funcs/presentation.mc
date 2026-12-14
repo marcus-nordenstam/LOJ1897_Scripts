@@ -356,7 +356,7 @@
 
 ; (carry-hand ?thing) - the hand of @self gripping ?thing; @nothing while it is stowed about him or
 ; held by anything else.
-(define-func carry-hand (?thing)
+(define-func /carry-hand carry-hand (?thing)
   (bind (spatial ?thing gripped-by /env) ?ch-holder)
   (flip (or (eq ?ch-holder (spatial @self left-hand /env)) (eq ?ch-holder (spatial @self right-hand /env)))
         ?ch-holder
@@ -364,7 +364,7 @@
 
 ; (carry-arm-act ?thing) - the arm act that holds ?thing out in its hand: a lantern up and forward,
 ; anything else low and forward.
-(define-func carry-arm-act (?thing)
+(define-func /carry-arm-act carry-arm-act (?thing)
   (flip (is-a ?thing [k lantern]) "ARM-HIGH-FORWARD" "ARM-LOW-FORWARD"))
 
 ; (hand-held ?hand) - the thing ?hand grips, @nothing while it is empty.
@@ -384,21 +384,21 @@
 ; (equip-act ?thing) - the act the host starts next to put ?thing in a hand of @self and hold it out,
 ; on equip-target with equip-aux: STOW of what the hand it goes into holds, then GRASP, then its
 ; carry-arm-act once it is in the hand.
-(define-func equip-act (?thing)
+(define-func /equip-act equip-act (?thing)
   (bind (carry-hand ?thing) ?ea-hand)
   (bind (hand-held (equip-hand)) ?ea-occupant)
   (cond (case (substantial ?ea-hand) (carry-arm-act ?thing))
         (case (substantial ?ea-occupant) "STOW")
         (else "GRASP")))
 
-(define-func equip-target (?thing)
+(define-func /equip-target equip-target (?thing)
   (bind (carry-hand ?thing) ?et-hand)
   (bind (hand-held (equip-hand)) ?et-occupant)
   (cond (case (substantial ?et-hand) ?et-hand)
         (case (substantial ?et-occupant) ?et-occupant)
         (else ?thing)))
 
-(define-func equip-aux (?thing)
+(define-func /equip-aux equip-aux (?thing)
   (bind (equip-hand) ?ex-hand)
   (flip (or (substantial (carry-hand ?thing)) (substantial (hand-held ?ex-hand)))
         @nothing
@@ -406,7 +406,7 @@
 
 ; (unequip-act ?thing) - the act that puts ?thing, in a hand of @self, away about him: STOW; @false
 ; while it is in no hand of his. The host ends its carry-arm-act first.
-(define-func unequip-act (?thing)
+(define-func /unequip-act unequip-act (?thing)
   (flip (substantial (carry-hand ?thing)) "STOW" @false))
 
 ; (introduced ?msg ?label) - what the self-introduction ?msg tells of its speaker's ?label: his name, or
