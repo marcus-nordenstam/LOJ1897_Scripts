@@ -7,7 +7,7 @@
   (motor right-hand-motor)
   (duration (seconds 1 min))
   (effects
-    (check (= (spatial ?held held-by) @self))
+    (check (= (spatial ?held held-by /env) @self))
     (check (spatial @self can-reach ?into /env))
     (check (attr-is ?into content-kind (attr ?held content-kind)))
     (pile-add ?into (attr ?held count))

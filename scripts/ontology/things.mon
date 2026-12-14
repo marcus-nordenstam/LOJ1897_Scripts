@@ -146,7 +146,7 @@
         (.spatials gripped-by grip space in-stack bounds)
         (.attrs variant birth-date color condition writing title addressee
                addressee-duty destination blemishes scribbles worn-on))
-      (.population (.cap 32768) (.flags blocks-spots non-occluder))
+      (.population (.cap 32768) (.flags blocks-spots non-occluder presented))
       (container (.flags totable)
         (.. drinking-glass)
         ; Table-service vessels - the poison-delivery layer's concrete
@@ -506,7 +506,7 @@
       (.decorations
         (.spatials gripped-by space bounds)
         (.attrs variant fluid-amount))
-      (.population (.cap 256) (.flags blocks-spots non-occluder))
+      (.population (.cap 256) (.flags blocks-spots non-occluder presented))
       ; The drinks a man can take and come to like, each a particular (funcs/particulars.mc).
       (alcoholic-drink
         (.. beer porter gin whisky claret))

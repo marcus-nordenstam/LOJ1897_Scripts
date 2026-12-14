@@ -13,7 +13,7 @@
   (tar [k fluid] @object @consumed)
   (motor right-hand-motor)
   (duration (seconds 10 min))
-  (init (check (= (spatial (spatial ?fluid gripped-by) held-by) @self)))
+  (init (check (= (spatial (spatial ?fluid gripped-by /env) held-by /env) @self)))
   (cap-outcome succ)
   (effects
     (if (>= (act-elapsed) (act-length))

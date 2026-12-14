@@ -30,6 +30,14 @@
   (relocate ?item ?dest)
   (observe ?item))
 
+; (stow-new ?who ?kind) - a new ?kind stowed about ?who: made where he stands, gripped by the man himself,
+; not a hand, and out of sight; the thing.
+(define-func stow-new (?who ?kind)
+  (create-entity ?kind (spatial ?who bounds /env)): ?stowed
+  (spatial-write ?stowed gripped-by ?who /env)
+  (set-hidden ?stowed @true)
+  ?stowed)
+
 ; The hand @self has free, the right before the left; @nothing with both full.
 (define-func free-hand ()
   (bind (spatial @self right-hand) ?right)

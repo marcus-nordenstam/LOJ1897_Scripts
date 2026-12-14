@@ -7,5 +7,6 @@
   (tar @excl)
   (presentation
     (anim-left Left_Lantern_Hold)
+    (anim-right Right_Lantern_Hold)
     (anim-flags loop reset)
     (preroll 0.0) (in 1) (out 1)))

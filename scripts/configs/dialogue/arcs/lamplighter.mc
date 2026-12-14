@@ -82,12 +82,20 @@
   (head (env-entities [k row-way])): ?lp-row
   [?lp-street ?lp-passage ?lp-row (lamplighter-tree ?lp-street ?lp-passage) (lamplighter-lamp ?lp-passage)])
 
+; (lamplighter-pickaxe ?passage ?lamp) - the murder weapon, a world thing the player can examine: a
+; pickaxe lying within ?passage, as near its lamp ?lamp as there is room. A way has no box or floor of
+; its own, so the search is on the lamp's ground, banded to the passage.
+(define-func lamplighter-pickaxe (?passage ?lamp)
+  (create-entity [k pickaxe] (find-spot [k pickaxe] [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
+                                        [/around ?passage] [/min_m 0.0] [/max_m 0.0])))
+
 ; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to
 ; the passage, the man he saw come out of the dim passage - tall, and limping as far as he could tell -
 ; walking off toward Tanner's Row until he lost sight of him, the passage's lamp he lit, and the dead man he came on in it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
-; does not know.
+; does not know. The pickaxe he saw in the dead man is the one lying in the passage (lamplighter-pickaxe).
 (define-func lamplighter-night (?named)
   (lamplighter-places): ?ln-places
+  (lamplighter-pickaxe (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-weapon
   (enter-mind (setup-cast lamplighter))
   (begin-belief {@self job (o [k lamplighter] {org (o /invent [k town-org] [n Port Christie])} {job-id 1})})
   (observe (nth 0 ?ln-places)): ?ln-bond
@@ -95,6 +103,7 @@
   (observe (nth 2 ?ln-places)): ?ln-row
   (observe (nth 3 ?ln-places)): ?ln-tree
   (observe (nth 4 ?ln-places)): ?ln-lamp
+  (observe ?ln-weapon): ?ln-pickaxe
   (bind (o /invent [k warehouse] [a _ _ _ _ warehouse _ _ _ the old warehouse]) ?ln-warehouse)
   (if ?named
       (then (bind (o /invent [k human] [n Walter Pike]) ?ln-dead)
@@ -128,14 +137,14 @@
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-found-min)
     (setup-seen {?ln-dead condition [k dead]})
     (setup-seen {?ln-dead lie-in (o /invent [k blood])})
-    (setup-seen {(o /invent [k pickaxe]) stuck-in ?ln-dead [k back]})
+    (setup-seen {?ln-pickaxe stuck-in ?ln-dead [k back]})
     (setup-seen {?ln-dead near ?ln-warehouse})
     (setup-implant-act {@self DISCOVER ?ln-dead /at ?ln-passage}
                        (lamplighter-minutes-ago k-lamplighter-found-min) /succ))
   (exit-mind))
 
 ; (lamplighter-player-beside) - Elias stands on Bond Street by the tree and the player, a detective as
-; he has already told him, beside him; the player.
+; he has already told him, beside him with his umbrella, lantern and pistol stowed about him; the player.
 (define-func lamplighter-player-beside ()
   (lamplighter-places): ?lpb-places
   (relocate (setup-cast lamplighter) (find-spot (setup-cast lamplighter) [/near (nth 3 ?lpb-places)]
@@ -144,6 +153,9 @@
                                           [/max_m k-lamplighter-on-street-m]))
   (make-player (setup-cast lamplighter) [k male]): ?lp-player
   (introduced-as (setup-cast lamplighter) ?lp-player [k detective])
+  (stow-new ?lp-player [k umbrella])
+  (stow-new ?lp-player [k lantern])
+  (stow-new ?lp-player [k pistol])
   ?lp-player)
 
 ; (lamplighter-at-corner) - Elias stands on Bond Street at the mouth of Cooper's Passage, by its lamp.
