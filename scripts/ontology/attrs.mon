@@ -385,6 +385,10 @@
 ; the evidence channel. Wired onto the body-part archetypes, prop and
 ; structure-part; the .mc (yield-evidence ..) macro is the writer.
 (.attr blemishes (.type kind blemish array 8 overwrite-last) (.state "blemish") (.per obs) (.flags auto-percept) (.noted-within 5))
+; The latent prints on a thing, one item per print, each the man whose finger left it, so a man who
+; gripped it three times is there three times. Unseen until dusted: the host's fingerprint brush
+; reveals exactly these.
+(.attr fingerprints (.type entity array 8 overwrite-last) (.flags imperceptible))
 ; The day a body part was last wounded, which its wounds heal from (funcs/wounds.mc).
 (.attr wounded-at (.type date) (.state-flags-tar @excl) (.flags imperceptible))
 

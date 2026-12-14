@@ -145,7 +145,7 @@
       (.decorations
         (.spatials gripped-by grip space in-stack bounds)
         (.attrs variant birth-date color condition writing title addressee
-               addressee-duty destination blemishes scribbles worn-on))
+               addressee-duty destination blemishes fingerprints scribbles worn-on))
       (.population (.cap 32768) (.flags blocks-spots non-occluder presented))
       (container (.flags totable)
         (.. drinking-glass)
