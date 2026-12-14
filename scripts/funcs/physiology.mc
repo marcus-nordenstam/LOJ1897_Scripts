@@ -137,7 +137,34 @@
   (emit-body-bands ?sleepiness ?appetite)
   (clear-intoxication ?hours)
   (settle-pain ?duration)
-  (run-leisure-drives ?hours ?act))
+  (run-leisure-drives ?hours ?act)
+  [(body-sight) (body-noticing)])
+
+; (aged-eyesight) - @self's eyesight as age has left it: whole until k-eyesight-decline-start-years,
+; then falling to k-eyesight-late-life-factor of it by k-eyesight-decline-end-years, so sharp eyes stay
+; the sharper ones to the end.
+(define-func aged-eyesight ()
+  (* (attr @self eyesight)
+     (- 1.0 (* (clamp (/ (- /float (attr @self age) k-eyesight-decline-start-years)
+                         (- k-eyesight-decline-end-years k-eyesight-decline-start-years))
+                      0.0 1.0)
+               (- 1.0 k-eyesight-late-life-factor)))))
+
+; (body-sight) - what multiplies how far @self takes in: his eyes as age has left them, dimmed toward
+; k-drunk-sight-floor by drink and toward k-drowsy-sight-floor by sleepiness past
+; k-sleepiness-dims-sight-from - blind drunk he takes in at half the distance.
+(define-func body-sight ()
+  (* (aged-eyesight)
+     (- 1.0 (* (clamp (attr @self intoxication) 0.0 1.0) (- 1.0 k-drunk-sight-floor)))
+     (- 1.0 (* (clamp (- (attr @self sleepiness) k-sleepiness-dims-sight-from) 0.0 1.0)
+               (- 1.0 k-drowsy-sight-floor)))))
+
+; (body-noticing) - the chance a hidden cache in a room @self walks catches his eye, one attempt: one
+; low chance, grown by his openness and his eyes, each factor 1.0 at the town's mean.
+(define-func body-noticing ()
+  (* k-hiding-spot-noticed-chance
+     (+ k-noticing-trait-floor (attr @self openness))
+     (+ k-noticing-trait-floor (aged-eyesight))))
 
 ; True when ?instant lies in any of ?job's working hours.
 (define-func working-at (?job ?instant)

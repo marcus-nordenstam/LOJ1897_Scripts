@@ -1,13 +1,13 @@
 (.abstract name (.name-kind human)
   (first-name
     (male-name (.name-gender male)
-      (male-st-revieran-name (+ .pname)
+      (male-st-revieran-name (.name-nationality st-revieran) (+ .pname)
         (.. Ambrose Anatole Alphonse Augustus Armand Blaise Clement Cyril
                   Edgar Edmond Francois Ferdinand Gaspard Gideon Henri Isidore
                   Louis Laurent Marcellin Octave Percival Philippe Theophile
                   Urbain Victor)))
     (female-name (.name-gender female)
-      (female-st-revieran-name (+ .pname)
+      (female-st-revieran-name (.name-nationality st-revieran) (+ .pname)
         (.. Adelaide Amelie Annabelle Adele Agnes Aimee Albertine Aline
                   Angelique Antoinette Blanche Clemence Elodie Estelle Felicie Eugenie
                   Flavie Georgina Henriette Hortense Isabelle Josephine Kateline Lucienne
@@ -15,13 +15,13 @@
                   Victorine Wilhelmine Yvonne Zelie))))
   (surname
     (common-surname
-      (common-st-revieran-surname (+ .pname)
+      (common-st-revieran-surname (.name-nationality st-revieran) (+ .pname)
         (.. Ahier Bichard Blampied Bougourd Bree Brehault Briard Cabot
                   Carre Chevalier Collenette Dupre Falle Fautrat Godel Goudie
                   Guille Hacquoil Huelin Jehan Maindonald Ozanne Pipon Queripel
                   Touzel)))
-    (upper-class-surname
-      (upper-class-st-revieran-surname (+ .pname)
+    (upper-class-surname (.name-class upper)
+      (upper-class-st-revieran-surname (.name-nationality st-revieran) (+ .pname)
         (.. Allez Amy Balleine Bisson Botterill Brehaut Corbet De-Gruchy
                   De-La-Haye De-La-Mare De-La-Cour De-Veulle Dumaresq Falla Fallaize Gosselin
                   Hamon Journeaux La-Cloche Laine Le-Brocq Le-Cornu Le-Geyt Le-Gros

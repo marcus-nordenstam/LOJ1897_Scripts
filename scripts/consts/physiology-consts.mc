@@ -24,3 +24,17 @@
 ; the next bedtime and waking back toward the clock instead of carrying them forward. The same
 ; night holds his appetite down, so each man breakfasts on his own morning.
 (define-const k-minutes-per-hour 60.0)
+
+; A man's eyes (funcs/physiology.mc): eyesight whole until the decline starts, falling linearly to the
+; late-life fraction by its end; drink dims it to the drunk floor at full intoxication, sleepiness past
+; the onset to the drowsy floor a whole unit beyond it.
+(define-const k-eyesight-decline-start-years 40.0)
+(define-const k-eyesight-decline-end-years 80.0)
+(define-const k-eyesight-late-life-factor 0.6)
+(define-const k-drunk-sight-floor 0.5)
+(define-const k-drowsy-sight-floor 0.6)
+(define-const k-sleepiness-dims-sight-from 1.0)
+
+; Noticing a hidden cache: one fixed chance per attempt, scaled by (floor + openness) x (floor + eyes).
+(define-const k-hiding-spot-noticed-chance 0.005)
+(define-const k-noticing-trait-floor 0.5)

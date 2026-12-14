@@ -1,6 +1,6 @@
 ; ---- skill-driven trade / talent roles ------------------------------------
 ; The COMPETENCE confers these, not the job title: a domain at `competent` or
-; above on the pipeline-emitted {@self skill-level [k <domain>] [k <rung>]}.
+; above on his {@self skill-level [k <domain>] [k <rung>]} (funcs/skill.mc).
 ; `competent` is the same rung position the retired C++ fold's `trained` held on
 ; the old 3-rung ladder - see thinks/classify/classify-calling.mc for that judgement call.
 ;

@@ -3,7 +3,7 @@
     (male-name (.name-gender male)
       ; A name's (alias ..) are the short forms it goes by: "Tom" is Thomas to every name match,
       ; and no pool ever draws an alias as a man's name.
-      (male-english-name (+ .pname)
+      (male-english-name (.name-nationality english) (+ .pname)
         (.. Arthur Albert Abel Barnaby
                   Bertram Cecil Clarence Cornelius David
                   Donald Edwin Ernest Francis Felix George
@@ -34,7 +34,7 @@
         (Walter (.alias Walt Wally))
         (William (.alias Will Bill Billy))))
     (female-name (.name-gender female)
-      (female-english-name (+ .pname)
+      (female-english-name (.name-nationality english) (+ .pname)
         (.. Alice Arabella Ada Anna Beatrice
                   Sophia Sophie Clara Doris
                   Edith Emmeline Eliza Eleanor Nora Emily Flora
@@ -57,7 +57,7 @@
         (Victoria (.alias Vicky)))))
   (surname
     (common-surname
-      (common-english-surname (+ .pname)
+      (common-english-surname (.name-nationality english) (+ .pname)
         (.. Adams Abbott Archer Baker Barker Bennett Black Blake
                   Bolton Brooks Bond Booth Brown Burton Carter
                   Chapman Clarke Clark Coleman Cook Cooper Cox Dawson
@@ -70,8 +70,8 @@
                   Robinson Roberts Rogers Russell Scott Shaw Simmons Simpson
                   Spencer Stone Taylor Thompson Turner Walker Watson Webb
                   White Williams Wright)))
-    (upper-class-surname
-      (upper-class-english-surname (+ .pname)
+    (upper-class-surname (.name-class upper)
+      (upper-class-english-surname (.name-nationality english) (+ .pname)
         (.. Ainsworth Ashford Barrington Beaumont Bedford Bellingham Blakely Cavendish
                   Chatsworth Chesterfield Chetwynd Clarendon Clifton Compton Cantor Darcy
                   Devereux Fairfax Fitzwilliam Grosvenor Harrington Heathcote Langley Lascelles

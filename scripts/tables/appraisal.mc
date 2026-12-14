@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
-; appraisal.mc - the tables the engine's appraisal and memory read after the
-; corpus load (load_appraisal_tables): the signal dims and their bands, the
+; appraisal.mc - the tables the engine's appraisal and memory read, handed in by
+; funcs/configure.mc: the signal dims and their bands, the
 ; default salience per clock, and the identity-bearing belief labels.
 ; ----------------------------------------------------------------------------
 

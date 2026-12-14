@@ -6,7 +6,7 @@
 ; that produced it persists. Read by confide-think (the private self-fact an NPC
 ; shares with a friend).
 ;
-; COMPETENT means the pipeline-emitted {@self skill-level [k <domain>] [k <rung>]}
+; COMPETENT means his {@self skill-level [k <domain>] [k <rung>]} (funcs/skill.mc)
 ; sits at `competent` or above. That is this port's one judgement call: the C++
 ; fold required `trained`, the middle rung of the retired 3-rung competence_level
 ; ladder (novice/trained/expert); `competent` is the same position on the 4-rung

@@ -58,8 +58,10 @@
       ; guards its pick so a parent with nothing novel just drops out.
       (any {@self mother ?mother=@nothing})
       (any {@self father ?father=@nothing})
-      (tolerate (random-unheld-kind-target ?mother interest interest)): ?dm
-      (tolerate (random-unheld-kind-target ?father interest interest)): ?df
+      (cond (case (substantial (any {?mother condition [k dead]})) @fail)
+            (else (tolerate (random-unheld-kind-target ?mother interest interest)))): ?dm
+      (cond (case (substantial (any {?father condition [k dead]})) @fail)
+            (else (tolerate (random-unheld-kind-target ?father interest interest)))): ?df
       (cond
         (case (is-kind ?dm)
           (begin-belief {@self interest (flip (and (is-kind ?df) (chance 0.5)) ?df ?dm)}))
@@ -88,7 +90,8 @@
                  (latch-eval (chance (* 0.0167 ?openness (+ 0.5 ?enthusiasm))))))
 
       (effects
-        (random-unheld-kind-target ?friend interest interest): ?d
+        (cond (case (substantial (any {?friend condition [k dead]})) @fail)
+              (else (random-unheld-kind-target ?friend interest interest))): ?d
         (if (is-kind ?d)
             (then (begin-belief {@self interest ?d})))
         ))))
@@ -109,7 +112,8 @@
     (effects
       ; The master's craft becomes the apprentice's casual interest (which
       ; interest_deepens can later raise to a skill of its own).
-      (random-unheld-kind-target ?master interest skill-level calling): ?d
+      (cond (case (substantial (any {?master condition [k dead]})) @fail)
+            (else (random-unheld-kind-target ?master interest skill-level calling))): ?d
       (if (is-kind ?d)
           (then (begin-belief {@self interest ?d})))
       )))

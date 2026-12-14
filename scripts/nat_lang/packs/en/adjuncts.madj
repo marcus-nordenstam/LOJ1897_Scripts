@@ -8,8 +8,7 @@
 ;
 ; Format: `<phrase> <role> [<axis> [<value>]]`
 ;   role   discourse | vocative | politeness | protected
-;   axis   tone warm-joy|cold-anger|anxious-fear|heavy-grief|proud|light
-;          listener <stance verb>   (his regard for whom he speaks to: like, detest ..)
+;   axis   listener <stance verb>   (his regard for whom he speaks to: like, detest ..)
 ;          formality intimate|familiar|formal|deferential
 ;          confidentiality          (no value: the speaker asks for discretion)
 ;          authority                (no value: the speaker invokes office or law)

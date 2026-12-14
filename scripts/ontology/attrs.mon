@@ -93,7 +93,7 @@
 ; man is what a description of his looks tells, (describe-in looks).
 ; Dealt by the engine at creation, never shared, the dead included; seen by others only, never said.
 (.attr face (.type int) (.range 1 2147483647) (.ext-per obs) (.flags auto-percept) (.noted-within 30) (.seen-on face) (.state-flags-tar @excl) (.flags face))
-(.attr gender (.per obs) (.flags auto-percept) (.noted-within 60))
+(.attr gender (.per obs) (.flags auto-percept gender) (.noted-within 60))
 (.attr appearance (.per obs) (.flags auto-percept) (.noted-within 20) (.seen-on face) (.describe-in looks))
 (.attr height (.per obs) (.flags auto-percept) (.noted-within 60) (.describe-in looks))
 (.attr girth (.per obs) (.flags auto-percept) (.noted-within 60) (.describe-in looks))

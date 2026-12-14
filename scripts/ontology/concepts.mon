@@ -262,9 +262,9 @@
     (civic
       (.. suffrage-cause)))
 
-  ; skill-level - the aux of {@self skill-level <domain> <rung>} beliefs the action
-  ; pipeline emits as an act decorated (track-skill-level <domain>) is performed and
-  ; its competence in that domain crosses a band (skill_level_pipeline_plan.md).
+  ; skill-level - the aux of {@self skill-level <domain> <rung>} beliefs a man holds as
+  ; acts decorated (track-skill-level <domain>) he carries through build his practice
+  ; in that domain past a rung (funcs/skill.mc), weakest rung first.
   (skill-level
     (.. beginner competent proficient virtuoso))
 
@@ -1031,7 +1031,8 @@
     (nose-shape (.persistence fixed)
       (.. aquiline snub broad-nosed bulbous crooked-nose))
     (gender (.persistence fixed)
-      (.. male female))
+      (male (.flags masculine))
+      (female (.flags feminine)))
     (appearance
       (.. ugly plain-looking beautiful))
     (girth (.persistence rarely)

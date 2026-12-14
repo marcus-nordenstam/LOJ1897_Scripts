@@ -270,7 +270,7 @@
 ; one interval per spell of taking part, so leaving ends it and rejoining
 ; begins a new one. The inverse, player-side belief of a game is {@self
 ; play <game>}; the two are wired symmetrically per-mind.
-(.state participant (.tar [k human] @object))
+(.state participant (.tar [k human] @object) (.flags participant))
 ; dwell / work are ACTS, not states - each is declared by its own rule
 ; ({@self DWELL ..} / {@self work <org>}).
 ; backed-by: an investor who has put up founding capital for this
@@ -319,12 +319,11 @@
 
 ; ---- competence ----
 ; skill-level: the earned-competence band of the unified domain taxonomy
-; (interest -> skill-level -> calling), emitted by the action pipeline as an
-; act decorated (track-skill-level <domain>) is performed - skill accrues on
-; completion, decays over time, and thresholds into a rung
-; (skill_level_pipeline_plan.md). Target is the decoration's domain; the aux is
-; the earned rung. Exclusive per domain (a new rung supersedes the prior),
-; handled by the pipeline's band-emit.
+; (interest -> skill-level -> calling), held as acts decorated
+; (track-skill-level <domain>) are carried through - practice accrues on
+; success, ebbs over time, and thresholds into a rung (funcs/skill.mc).
+; Target is the decoration's domain; the aux is the earned rung. One per
+; domain: a new rung ends the one before.
 (.state skill-level (.tar ?) (.aux) (.flags self-known) (.flags boast-telling))
 ; school-grades: the credential earned on graduating a school - target
 ; is the school/curriculum, the aux the letter grade (A..F), rolled from the
@@ -565,7 +564,7 @@
 (.state degrade-act (.tar [k degrade-act] @object))
 (.state display-ad (.tar [k job] @object))
 (.state economic-situation (.tar @excl))
-(.state emotion (.flags episodic self-known motivation) (.describe-in regard))
+(.state emotion (.flags feeling episodic self-known motivation) (.describe-in regard))
 (.state employee-register (.obs))
 (.state expose-act (.tar [k expose-act] @object))
 (.state father (.is-a parent) (.tar [k human] @object @excl) (.converse child) (.flags mutual pronounceable) (.target-gender male) (.flags share-telling close-to) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 21) (.flags cannot-marry))
@@ -663,12 +662,12 @@
 (.state aka (.tar [k human] @object))
 ; wonder <fact> - @self wants to know the fact clause <fact> ({?home supper-hour ?}), or which man the
 ; one <fact> is (funcs/identity.mc): the motive of finding it out (drivers/want-to-know-driver.mc).
-(.state wonder (.tar @pattern) (.flags self-known motivation))
+(.state wonder (.tar @pattern) (.flags wonder self-known motivation))
 ; means <reference> <meaning> - what the subject meant by a talk reference he said (@then, @there, @he,
 ; @she, @it): the time, place, man or thing it stood for. @self wonders it of a speaker whose line their
 ; talk gives no meaning (tend-replies, funcs/talk.mc, begins and ends that wonder at each think), and
 ; asks him.
-(.state means (.tar ?) (.aux ?) (.flags talkable))
+(.state means (.tar ?) (.aux ?) (.flags means talkable))
 ; withhold <fact> <asker> - the subject will not tell <asker> the fact clause <fact>: he answered
 ; <asker>'s question about it "none of your business" (funcs/speech.mc), and <asker> does not ask him
 ; it again until they are closer (reflexes/withhold-lifts-reflex.mc).

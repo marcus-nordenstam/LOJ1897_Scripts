@@ -66,7 +66,7 @@
     (observe ?xgive-birth.target): ?known-home
     (take-home ?known-home child)
     (exit-mind)
-    (bear-kin ?baby @self ?father)
+    (bear-kin ?baby @self ?father parent)
     ; She sees the child she bore, and the give-birth task takes it from there.
     (observe ?baby): ?known-baby
     (bb-write ?GIVE-BIRTH bbk-created ?known-baby)

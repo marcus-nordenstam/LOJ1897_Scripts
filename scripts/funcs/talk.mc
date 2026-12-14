@@ -109,6 +109,12 @@
 (define-func in-talk (?participant ?talk)
   (and (substantial ?talk) (substantial (bb-public-any ?talk bbk-roster ?participant))))
 
+; said-to (define-func /said-to) - @true when a line said to ?audience is said to ?man: he is the man
+; it is said to, or he takes part in the talk it is said to.
+(define-func /said-to said-to (?audience ?man)
+  (cond (case (or (eq ?audience ?man) (and (is-object ?audience) (in-talk ?man ?audience))) @true)
+        (else @false)))
+
 ; (shared-talk ?participant) - the talk @self and ?participant both take part in, or @nothing: the
 ; discourse a line ?participant says to him belongs to. A line overheard from a talk he is not in has none.
 (define-func shared-talk (?participant)
