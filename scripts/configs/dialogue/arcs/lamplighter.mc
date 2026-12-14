@@ -42,12 +42,18 @@
   (set-attr (setup-cast killer) lameness k-lamplighter-killer-lameness)
   (derive-gait (setup-cast killer)))
 
+; (lamplighter-victim) - the man killed in the passage: a real townsman, at home in
+; (lamplighter-victim-home), whom (lamplighter-dead) lays there dead.
+(define-func lamplighter-victim ()
+  (setup-cast victim (make-human (lamplighter-victim-home) [k lower] [k male])))
+
 ; (lamplighter-cast) - Elias Pirouet, lower class, warm and steady, in the home the world gives him
-; (lamplighter-home), and the killer.
+; (lamplighter-home), the killer and his victim.
 (define-func lamplighter-cast ()
   (setup-cast lamplighter (make-named-human (lamplighter-home) [k male] [n Elias Pirouet]))
   (setup-spawn-file (setup-cast lamplighter) "Lamplighter_3.spawn")
   (lamplighter-killer)
+  (lamplighter-victim)
   (initialize-minds)
   (set-attr (setup-cast lamplighter) compassion 0.75)
   (set-attr (setup-cast lamplighter) psychopathy 0.1)
@@ -108,6 +114,17 @@
     (add-attr-item ?lp-pickaxe fingerprints (setup-cast killer)))
   ?lp-pickaxe)
 
+; (lamplighter-dead ?named ?passage ?lamp) - the victim lies dead in ?passage by its lamp ?lamp, killed by
+; violence: Walter Pike when ?named holds. The search is on the lamp's ground, as the pickaxe's is.
+(define-func lamplighter-dead (?named ?passage ?lamp)
+  (setup-cast victim): ?ld-victim
+  (if ?named (then (set-attr ?ld-victim name [n Walter Pike])))
+  (relocate ?ld-victim (find-spot ?ld-victim [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
+                                  [/around ?passage] [/min_m 0.0] [/max_m 0.0]))
+  (set-attr ?ld-victim death-cause [k violence])
+  (die ?ld-victim)
+  ?ld-victim)
+
 ; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to
 ; the passage, the man he saw come out of the dim passage - tall, and limping as far as he could tell -
 ; walking off toward Tanner's Row until he lost sight of him, the passage's lamp he lit, and the dead man he came on in it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
@@ -115,6 +132,7 @@
 (define-func lamplighter-night (?named)
   (lamplighter-places): ?ln-places
   (lamplighter-pickaxe (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-weapon
+  (lamplighter-dead ?named (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-victim
   (enter-mind (setup-cast lamplighter))
   (begin-belief {@self job (o [k lamplighter] {org (o /invent [k town-org] [n Port Christie])} {job-id 1})})
   (observe (nth 0 ?ln-places)): ?ln-bond
@@ -124,11 +142,11 @@
   (observe (nth 4 ?ln-places)): ?ln-lamp
   (observe ?ln-weapon): ?ln-pickaxe
   (bind (o /invent [k warehouse] [a _ _ _ _ warehouse _ _ _ the old warehouse]) ?ln-warehouse)
+  (observe /omniscient ?ln-victim): ?ln-dead
   (if ?named
-      (then (bind (o /invent [k human] [n Walter Pike]) ?ln-dead)
+      (then (begin-belief {?ln-dead name [n Walter Pike]})
             (begin-belief {?ln-dead job (o /invent [k clerk])})
-            (seed-stance ?ln-dead like))
-      (else (bind (o /invent [k human]) ?ln-dead)))
+            (seed-stance ?ln-dead like)))
   (bind (o /invent [k human]) ?ln-man)
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
     (setup-seen {?ln-passage light-level [k dim]})

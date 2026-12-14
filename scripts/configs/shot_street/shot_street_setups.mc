@@ -17,6 +17,11 @@
 (define-func lamplighter-killer-home ()
   (shot-street-home 4))
 
+; (lamplighter-victim-home) - the home of the man found dead in Cooper's Passage: the Hamons' only in
+; arc 11's setups, never run beside the lamplighter's.
+(define-func lamplighter-victim-home ()
+  (shot-street-home 3))
+
 (include "../dialogue/arcs/lamplighter.mc")
 
 (define-list setups
