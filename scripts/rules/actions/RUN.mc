@@ -8,6 +8,7 @@
 
 (action {@self RUN ?dest ?push}:?RUN
   (inherit WALK)
+  (flags happening movement running)
   (presentation
     (proc-anim procedural_locomotion)
     (state running)

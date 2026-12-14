@@ -224,7 +224,7 @@
 
 ; (openable-target ?thing) - what the player's aim at ?thing opens or closes: a door-leaf's
 ; double-door, else ?thing. The host hands it to openable-hint, openable-act and the act.
-(define-func openable-target (?thing)
+(define-func /openable-target openable-target (?thing)
   (flip (is-a ?thing [k door-leaf]) (spatial ?thing parent /env) ?thing))
 
 ; (openable-in-reach ?thing) - ?thing swings or slides and @self can reach it: the
@@ -237,7 +237,7 @@
 ; locked door or drawer, Open for a shut one, Close for an ajar one; @false for a thing that
 ; neither swings nor slides or that @self cannot reach. The host prints it and knows nothing
 ; of the attrs behind it.
-(define-func openable-hint (?thing)
+(define-func /openable-hint openable-hint (?thing)
   (cond (case (not (openable-in-reach ?thing)) @false)
         (case (eq (attr ?thing lock-status) [k locked]) "Locked")
         (case (eq (attr ?thing opening-status) [k shut]) "Open")
@@ -246,7 +246,7 @@
 ; (openable-act ?thing) - the act the host starts on ?thing when the player asks: OPEN on a
 ; shut door or drawer, CLOSE on an ajar one; @false when it is locked, out of reach or opens
 ; nothing.
-(define-func openable-act (?thing)
+(define-func /openable-act openable-act (?thing)
   (cond (case (not (openable-in-reach ?thing)) @false)
         (case (eq (attr ?thing lock-status) [k locked]) @false)
         (case (eq (attr ?thing opening-status) [k shut]) "OPEN")

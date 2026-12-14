@@ -388,7 +388,7 @@
     (.. cricket rowing rugby horse-racing))
 
   ; An individual with no body, a mental object as a thing is; every other concept is a value.
-  (abstract-object
+  (abstract-object (.flags abstract-object)
     ; Activities - a shared thing several men take part in: a game, an occasion, a talk. Each is held
     ; at its VENUE ({<activity> venue <place>}): an occasion's is prescribed, a talk's is wherever it
     ; began, the smallest space holding its participants. Each kind declares its own acts, (.primary
@@ -466,7 +466,7 @@
       ; taking part), where and when ({<conv> venue <space> /i <began> <ended>}) and the
       ; activity it was started within ({<conv> occasion <activity>}), said instead of the venue when
       ; held. The live contract between the participants is its public bb (funcs/talk.mc).
-      (talk (.anchors participant (.prefer occasion venue))
+      (talk (.flags talk) (.anchors participant (.prefer occasion venue))
         (.primary attend-talk)
         (.allows hail take-up turn-down respond receive catch-up find-out inquire flirt get-acquainted
                  introduce smalltalk tell-gossip seek-loan bribe pay exchange humiliate
@@ -776,12 +776,11 @@
   ; Outcomes         : suffer-loss-act (patient lost something) and
   ;                    achieve-act (actor succeeded) - outcome-based,
   ;                    minted directly when relevant.
-  ; neutral-act      : the "do not appraise" tag.
-  ;                    New code: just omit (construed-act ...) entirely.
-  (construed-act
+  ; An act not to be appraised declares no (construed-act ..).
+  (construed-act (.flags construed-act)
     (.. wrong-act harm-act slight-act appropriation-act coercion-act abandonment-act betray-act expose-act
               threaten-act help-act aid-act provision-act honour-act commitment-act intimacy-act suffer-loss-act
-              achieve-act neutral-act)
+              achieve-act)
     ; rivalrous-act: actor competes with patient for a shared scarce
     ; resource (post, partner, inheritance). Distinct from slight-act
     ; (which is unprovoked affront) - rivalry is positional. The
@@ -843,7 +842,7 @@
   ; wrapper, (msg /utterable /reply ..), else its formulaic phrase's, else its wrapper's
   ; (default-for ..). A move its hearer owes a reply carries answer-owed (wherever it is said to
   ; him) or answer-owed-in-talk (from a participant of his talk) - owe-reply, funcs/talk.mc.
-  (msg-class
+  (msg-class (.flags msg-class)
     (question (.flags answer-owed) (.default-for qs))
     (flirtation (.flags answer-owed))
     (smalltalk (.flags answer-owed-in-talk))
@@ -857,7 +856,7 @@
   ; A line's CONSTRUAL - how its hearer takes it, (msg-construal ?msg), its (construed-act ..)
   ; (reflexes/construe-speech-reflex.mc). Written as a qualifier, (msg /utterable /insult ..), else its
   ; formulaic phrase's.
-  (msg-construal
+  (msg-construal (.flags msg-construal)
     (insult (.construed-act slight-act))
     (jilt (.construed-act abandonment-act wrong-act)))
 

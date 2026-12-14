@@ -1756,7 +1756,7 @@
 
 ; (hail-refusal ?thing) - why (can-hail ?thing) refuses a man within k-hail-reach: the first of its other
 ; tests to fail; "" when he can be hailed or is out of reach. For the host's aim indicator and log.
-(define-func hail-refusal (?thing)
+(define-func /hail-refusal hail-refusal (?thing)
   (cond (case (not (is-a ?thing [k human])) "not a man")
         (case (eq (attr ?thing condition) [k dead]) "dead")
         (case (not (< (distance (spatial @self bounds /env) (spatial ?thing bounds /env)) k-hail-reach)) "")

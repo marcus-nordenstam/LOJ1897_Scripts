@@ -80,7 +80,7 @@
      (* (declared-speed ?WALK) (walk-pace ?push))))
 
 (action {@self WALK ?dest ?push}:?WALK
-  (flags happening movement)
+  (flags happening movement walking)
   (construed-act exertion-act)
   (motor legs-motor)
   (tar @excl)

@@ -6,17 +6,18 @@
 ; he is (Merlin docs/plans/crime_report_plan.md R1), within the crime report it makes
 ; (make-crime-report) - he owes it him, and the say driver seeks him out and hails him with it;
 ; once told, he stays in the report while the two talk, the talk about what he reports
-; (report-matter), and it is over when their talk is. A world with NONE (the historical sim):
-; @self walks to a police station he knows and FILES the crime-report-letter there (a
+; (report-matter), and it is over when their talk is. In any world, a crime done to him may also
+; be FILED: @self walks to a police station he knows and leaves the crime-report-letter there (a
 ; discoverable record players later read), plus a {@self suspect ?focus} belief for a named live
-; culprit; literacy required. The ended {@self report-crime ?focus} belief IS the report memory
-; and the re-report dedup. Already reported, nothing stolen, illiterate, or no known station ->
+; culprit; literacy required. Whichever is done first is the report. A report made opens its case
+; (open-case). The ended {@self report-crime ?focus} belief IS the report memory and the re-report
+; dedup. With no player, already reported, nothing stolen, illiterate, or no known station ->
 ; abandon.
 ; ----------------------------------------------------------------------------
 
 (task {@self report-crime ?focus}:?report-crime
   (belief-timeout 30 min)
-  (lint-waive task-no-preparation)
+  (lint-waive task-no-preparation env-read-outside-action)
   (tar ?)
   (and
     ; told in person, to the player: the report is drawn up once, kept on the task's board, and owed
@@ -37,6 +38,7 @@
             (then
               (leave-role (bb-read ?report-crime bbk-crime-report) [k reporter])
               (bb-clear ?report-crime bbk-report)
+              (open-report-case ?focus)
               (set-outcome ?report-crime /succ)))))
     ; written, for the record
     (try
@@ -45,8 +47,7 @@
                        (select (score (near @self ?station)) (policy roulette unknown-last))
           (belief {@self education ?education}
                       -{@self report-crime ?focus /succ /ever}
-            (when (and (unsubstantial (the-player))
-                       (>= ?education k-literacy-education-min)
+            (when (and (>= ?education k-literacy-education-min)
                        (not (is-a (spatial @self building) [k police-station]))))
             (effects (maintain-proposal {@self enter-building ?station}))))))
     ; knows no station -> search the region for one; the search's own /fail is what the
@@ -56,15 +57,13 @@
         (role -?station [k police-station])
         (belief {@self education ?education}
                     -{@self report-crime ?focus /succ /ever}
-          (when (and (unsubstantial (the-player))
-                     (>= ?education k-literacy-education-min)
+          (when (and (>= ?education k-literacy-education-min)
                      (current-exterior @self): ?rg))
           (effects (maintain-proposal {@self find-building [k police-station] ?rg})))))
     (sequence
       (belief {@self education ?education}
         (stage
-          (when (and (unsubstantial (the-player))
-                     {?focus (flag-labels reportable-crime) @self /ever}
+          (when (and {?focus (flag-labels reportable-crime) @self /ever}
                      (>= ?education k-literacy-education-min)
                      -{@self report-crime ?focus /succ /ever}
                      (is-a (spatial @self building) [k police-station])))
@@ -83,6 +82,7 @@
           (effects
             (if (unsubstantial (any {?focus condition [k dead]})) (then (begin-belief {@self suspect ?focus})))
             (bb-clear ?report-crime bbk-letter)
+            (open-report-case ?focus)
             (set-outcome ?report-crime /succ)))))
     (try
       (when (and (unsubstantial (the-player))

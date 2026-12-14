@@ -128,3 +128,10 @@
   (bind (+ (* (prob {@self ease [k frayed]}) k-contentment-frayed-penalty)
            (* (prob {@self company [k isolated]}) k-contentment-isolated-penalty)) ?leisure)
   (clamp (+ ?disposition ?circumstance ?leisure) 0.0 1.0))
+
+; shown-mood (define-func /mood) - @self's mood as a host colours him, [<valence -1..1> <arousal 0..1>]:
+; his contentment off its neutral middle and his agitation, a mood not yet settled neutral and calm.
+(define-func /mood shown-mood ()
+  (any {@self contentment ?contentment=0.5})
+  (any {@self agitation ?agitation=0.0})
+  [(- (* 2.0 ?contentment) 1.0) ?agitation])

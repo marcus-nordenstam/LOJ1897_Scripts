@@ -1,6 +1,6 @@
 ; The physical tree: every thing the world can hold, and under `pop` nodes the population
 ; that holds it. Paren scope is parentage; a clause on a node holds for every pop beneath it.
-(.physical thing
+(.physical thing (.flags thing)
   ; PHYSICAL objects
   (physical-object (+ .per obs)
     (label
@@ -28,7 +28,7 @@
         ; known within 10 m in any light.
         ; A [q human blonde] is a man whose head hair is blonde: hair colour and style are his
         ; head-hair's, never his beard's.
-        (human (.anchors (.prefer face name)) (.recognized-within 30) (.noticeable-within 60) (.face-plain-within 10)
+        (human (.flags human) (.anchors (.prefer face name)) (.recognized-within 30) (.noticeable-within 60) (.face-plain-within 10)
                (.feature head-hair hair-color hair-style)
           (.decorations
             (.states physical-mobility alertness satiety ease stimulation company obligation frequent facing
@@ -106,13 +106,13 @@
     ; Features of a body that an outfit assembles from catalog meshes: the head-hair,
     ; eyebrow and facial-hair sockets of a modular humanoid.
     (body-feature
-      (hair
-        (facial-hair (.describes hair-color hair-style) (.noted-within hair-style 10)
+      (hair (.socket hair)
+        (facial-hair (.socket facial-hair) (.describes hair-color hair-style) (.noted-within hair-style 10)
           (.. full-beard moustache side-whiskers clean-shaven))
         (head-hair (.describes hair-amount hair-color hair-length hair-style)
                    (.noted-within hair-amount 20) (.noted-within hair-color 20) (.coarse-within hair-color 40)
                    (.noted-within hair-length 20) (.noted-within hair-style 10)))
-      (.. eyebrows))
+      (eyebrows (.socket eyebrows)))
     ; Man-made things
     ; Household furniture - scene dressing the detective walks through and searches. Immobile and
     ; never carried: each piece is a part of the space that holds it, and moving or destroying one
@@ -133,8 +133,7 @@
                 writing-bureau bookshelf sideboard display-cabinet smoking-cabinet hat-stand umbrella-stand bell-pull
                 sewing-machine drying-rack fireplace public-notice-board)
       (piano
-        (.. upright-piano grand-piano))
-      (.. evidence-box))
+        (.. upright-piano grand-piano)))
     ; A sign indoors - over a bar, on a desk: immobile, never carried, a part of the room that holds
     ; it as furniture is.
     (interior-sign
@@ -156,7 +155,12 @@
         ; so the vessel is the recovered delivery object and the tainted
         ; fluid inside it is the forensic proof.
         (.. cup decanter)
-        (jewelry-box (.price 25)))
+        (jewelry-box (.price 25))
+        ; A case's evidence box, kept in the evidence room (funcs/cases.mc): the evidence the player
+        ; keeps for the case is filed in it.
+        (evidence-box
+          (.decorations (.spatials items))
+          (.population (.cap 64))))
       ; Currency - the unit a coin pile counts: cash is a pile whose content-kind is coin.
       (coin (.price 1) (.flags totable))
       ; Worn things. A garment binds to a wearable socket of the body (tops, bottoms,
@@ -167,14 +171,14 @@
         (.. cufflink umbrella backpack)
         (ring (.worn-on ring-finger)
           (.. engagement-ring wedding-band))
-        (hat (.worn-on head)
+        (hat (.worn-on head) (.socket hat)
           (.. bowler))
-        (eyewear (.worn-on head)
+        (eyewear (.worn-on head) (.socket eyewear)
           (.. spectacles monocle))
-        (mouth-accessory
+        (mouth-accessory (.socket mouth-accessory)
           (.. pipe cigar cigarette-holder))
         ; Footwear, the muddy-prints clue class.
-        (footwear (.worn-on feet)
+        (footwear (.worn-on feet) (.socket shoes)
           (.. boots shoes))
         ; Worn over the head it hides the hair: a man in a hood is known, his hair is not seen.
         (hood (.worn-on head) (.flags covers))
@@ -189,28 +193,28 @@
           (false-moustache (.worn-on face))
           (putty-nose (.worn-on face))
           (face-mask (.worn-on lower-face) (.flags covers hides-face))))
-      (garment (.flags totable) (.worn-on torso)
+      (garment (.flags totable) (.worn-on torso) (.socket garment-top-innerwear)
         ; Grouped by the body part a garment is worn on: the torso unless a group says otherwise.
         (.. police-uniform)
         (dress
           (.. summer-dress evening-gown nightgown))
         (upper-garment
           (.. shirt blouse tunic chemise camisole corset bodice undershirt))
-        (outer-garment
+        (outer-garment (.socket garment-top-outerwear)
           (.. waistcoat sweater cardigan jumper))
-        (coat
+        (coat (.socket garment-coat)
           (.. frock-coat tailcoat morning-coat duster trench-coat jacket overcoat))
-        (cloak
+        (cloak (.socket garment-cloak)
           (.. cape shawl))
-        (lower-garment (.worn-on legs)
+        (lower-garment (.worn-on legs) (.socket garment-bottom)
           (.. trousers breeches skirt petticoat bloomers))
-        (belt
+        (belt (.socket garment-belt)
           (.. sash))
-        (neckwear (.worn-on neck)
+        (neckwear (.worn-on neck) (.socket garment-neckwear)
           (.. scarf necktie bowtie cravat collar))
-        (chestwear
+        (chestwear (.socket garment-chestwear)
           (.. suspenders holster gun-strap watch-chain))
-        (gloves (.worn-on hand)
+        (gloves (.worn-on hand) (.socket garment-gloves)
           (.. gauntlets mittens)))
       ; Purpose-built instruments of harm. Each leaf is naturally a
       ; weapon (designed for combat / violence) - non-weapon items
@@ -578,12 +582,12 @@
     ; ANCHORS. A place is matched by its ADDRESS: the room a notice sends a man to and the
     ; room he walks into are one when the address agrees. Perceiving it is still the WALKING
     ; IN - an address off a page tells you where a place is, not which place you are in.
-    (structure (.anchors address)
+    (structure (.flags structure) (.anchors address)
       (.decorations
         (.attrs variant birth-date era-min address nav-mesh blocks-nav-terrain)
         (.spatials bounds))
       (.population (.cap 256) (.flags children-block-spots))
-      (path
+      (path (.flags path)
         (sidewalk
           (.decorations
             (.attrs -birth-date -era-min -blocks-nav-terrain)
@@ -591,7 +595,7 @@
         ; The ways a town runs along, a spline numbered along its length: a road, a street or a row a
         ; man is on; a lane, an alley or a passage one he is in. passage-way and row-way are
         ; named apart from the passage through a wall and the row of things.
-        (way
+        (way (.flags way)
           (.decorations
             (.spatials -bounds spline)
             (.attrs -birth-date -era-min -blocks-nav-terrain address-even-side address-start address-step
@@ -602,7 +606,7 @@
       (sporting-grounds
         (.. racing-grounds cricket-grounds))
       ; The structure a man goes INTO: an enclosure of units, rooms, fixtures and compartments.
-      (building (.composition enclosure)
+      (building (.flags building) (.composition enclosure)
           (.decorations
             (.attrs struct-status)
             (.states availability occupant tenant))
@@ -684,23 +688,23 @@
       ; not parts (concepts.mon `motor`); one that drives a part is named for it.
       (body-part
         (legs)
-        (head
+        (head (.rig-bone cc-base-head)
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
           (.population (.cap 4096) (.flags non-occluder)))
         (hand
-          (right-hand (.side right)
+          (right-hand (.side right) (.rig-bone cc-base-r-hand)
             (.decorations
               (.attrs -variant -birth-date blemishes wounded-at)
               (.spatials grip)
               (.structs right-ring-finger))
             (.population (.cap 4352) (.flags non-occluder)))
-          (left-hand (.side left)
+          (left-hand (.side left) (.rig-bone cc-base-l-hand)
             (.decorations
               (.attrs -variant -birth-date blemishes wounded-at)
               (.spatials grip)
               (.structs left-ring-finger))
             (.population (.cap 4352) (.flags non-occluder))))
-        (mouth
+        (mouth (.rig-bone cc-base-jawroot)
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
           (.population (.cap 4096) (.flags non-occluder)))
         (face
@@ -714,19 +718,19 @@
             (.spatials grip))
           (.population (.cap 8704) (.flags non-occluder))
           (ring-finger
-            (left-ring-finger (.side left))
-            (right-ring-finger (.side right))))
+            (left-ring-finger (.side left) (.rig-bone cc-base-l-ring1))
+            (right-ring-finger (.side right) (.rig-bone cc-base-r-ring1))))
         (eye (.describes eye-color)
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
           (.population (.cap 8704) (.flags non-occluder))
-          (left-eye (.side left))
-          (right-eye (.side right)))
+          (left-eye (.side left) (.rig-bone cc-base-l-eye))
+          (right-eye (.side right) (.rig-bone cc-base-r-eye)))
         ; Central body. Default wound-site when a method-row's
         ; :wound-site slot is omitted; carries generic torso
         ; wounds (stab, gunshot, beating). Additional body-parts
         ; (neck, arm, leg, lungs) land alongside the method rows
         ; that need them.
-        (torso
+        (torso (.rig-bone cc-base-spine01)
           (.decorations (.attrs -variant -birth-date blemishes wounded-at))
           (.population (.cap 4096) (.flags non-occluder)))
         ; The back of the torso, where a blow from behind lands.
@@ -796,7 +800,7 @@
   ; notice names and the back-office a man walks into are one place when the address agrees.
   ; A space's name is in its address: the town slot for a town, the country slot for the land,
   ; the place-name for a premises, the sub-name for a room. No space carries a name attr.
-  (space (+ .per obs) (.anchors address)
+  (space (.flags space) (+ .per obs) (.anchors address)
     (.decorations (.states occupant tenant))
     ; An open part of a room or of an open-air structure - the bar-back, a stage: stood in, its
     ; floor the floor of the space it lies in, never a room of its own.
@@ -807,7 +811,7 @@
       (.population (.cap 1024) (.flags non-occluder))
       (.. bar-back stage))
     ; An interior space is a room of its enclosure unless its kind says otherwise.
-    (interior-space (.composition room)
+    (interior-space (.flags interior-space) (.composition room)
       (.decorations
         (.attrs variant birth-date address)
         (.spatials bounds))
@@ -815,7 +819,7 @@
       ; One home: the rooms, passages and fixed parts a household holds. Always a building's
       ; part - a house has one, a duplex two, an apartment building one per apartment.
       (unit (.composition unit))
-      (room
+      (room (.flags room)
         (.. kitchen dining-room restaurant-dining-room living-room bedroom nave bar-room)
         (.. auditorium)
         ; Rooms the crime arcs need.
@@ -842,7 +846,7 @@
       (compartment (.composition compartment)
         (hiding-spot-compartment (.flags concealed)
           (.. floorboard-cache book-cache jewelry-box-lining painting-cache secret-chamber))))
-    (exterior-space
+    (exterior-space (.flags exterior-space)
       (.decorations
         (.attrs variant birth-date address)
         (.spatials bounds))
@@ -852,7 +856,7 @@
       ; the countryside's. A park's parent is its town and a town's parent is its country:
       ; structures sit inside the space that holds them, and spaces inside the wider space
       ; that holds THEM, all the way up. Regions keep no sector coverage - see (town).
-      (region
+      (region (.flags region)
         (.decorations
           (.attrs -variant -birth-date rain snow fog wind sky))
         (.population (.cap 16) (.flags -sector-coverage no-sector-coverage))
@@ -861,7 +865,7 @@
       ; THE LAND the whole terrain is, every town within it: the space a body stands in between
       ; towns and out in the country. The engine makes one when a world is first built, its address
       ; the country the level names; it spans the world, so like a town it keeps no sector coverage.
-      (land
+      (land (.flags land)
         (.population (.cap 16) (.flags -sector-coverage no-sector-coverage))
         (territory
           (.. crown-dependency)

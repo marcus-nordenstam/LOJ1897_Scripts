@@ -9,6 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self JUMP ?target}:?JUMP
+  (flags jumping)
   (motor legs-motor)
   (tar @excl)
   (duration 1.0)

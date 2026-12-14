@@ -266,7 +266,7 @@
 ; A writing is a Merlin pattern holding a document's content - a (msg ...)
 ; wrapper around one or more belief sentences. /read transmits it to a
 ; reader's mind, where the sentences are evaluated into beliefs.
-(.attr writing (.type pattern) (.per read) (.state-flags-tar @msg @S))
+(.attr writing (.type pattern) (.flags writing) (.per read) (.state-flags-tar @msg @S))
 ; What anyone has written ON a thing, beside a document's own writing: a name in the front of a book,
 ; a child's on his favourite toy, the seller's crossed out and the buyer's under it. A message, one
 ; sentence per scribble, seen by whoever looks at the thing - like a blemish, it marks the one copy
@@ -368,10 +368,10 @@
 ;   address-start:     first house number assigned per side.
 ;   address-step:      increment between consecutive same-side numbers (2 = odd/even).
 ;   address-ascends-forward: 1 = low numbers at the first CV end, 0 = at the last.
-(.attr address-even-side (.type int) (.range 0 1) (.flags imperceptible))
-(.attr address-start (.type int) (.range 1 9999) (.flags imperceptible))
-(.attr address-step (.type int) (.range 1 16) (.flags imperceptible))
-(.attr address-ascends-forward (.type int) (.range 0 1) (.flags imperceptible))
+(.attr address-even-side (.spec-attr address-even-side) (.type int) (.range 0 1) (.flags imperceptible))
+(.attr address-start (.spec-attr address-start) (.type int) (.range 1 9999) (.flags imperceptible))
+(.attr address-step (.spec-attr address-step) (.type int) (.range 1 16) (.flags imperceptible))
+(.attr address-ascends-forward (.spec-attr address-ascends-forward) (.type int) (.range 0 1) (.flags imperceptible))
 
 ; Fluid
 (.attr fluid-amount (.type float) (.range 0 1) (.per obs) (.flags auto-percept) (.state-flags-tar @excl) (.belief-timeout 15 min))
@@ -402,7 +402,7 @@
 ; apply, read by the GRYM presenter to pick the presentation asset. NPCs
 ; reason about kinds, never variants, so it must never transmit into observer
 ; minds. Absent = the kind's default variation.
-(.attr variant (.type str) (.flags imperceptible))
+(.attr variant (.type str) (.flags imperceptible variant))
 
 ; /nav-mesh - Hstr cache key for the structure's baked nav-mesh data;
 ;   written by Player at scene load when an island is registered.

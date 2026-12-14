@@ -8,7 +8,14 @@
 ;   voice:     the keys of the [/voice ..] rider the composer writes (funcs/variation.mc); a
 ;              condition <key>:<value> holds when the line's voice gives the key that name, or a
 ;              kind whose is-a path holds it. address is what he calls the man he says it to.
-;   schema:    the ordered slots of a description.
+;   unvoiced:  the labels a speaker never says a clause of: who he is by class he does not volunteer.
+;   fusing:    the labels whose clauses about one man join with "and": "He's twenty-four and Irish".
+;   aged:      a dated label and the label it is said as, the date counted to years.
+;   schema:    the ordered slots of a description, `schema <name>: <term>` told when every clause
+;              is said by a label under <term>, the first schema otherwise. A slot is req, opt or
+;              rep, then `rest` (where a label with no (describe-in ..) slot of the schema goes),
+;              `list` (a run of its clauses about one man by one label is said as one: "A, B and
+;              C") and `cap <n>` (at most n of its clauses are said).
 ;   select:    the attitude a line is said with, and a slot's position.
 ;   tendency:  how a speaker weighs each style; a surface's weight is its styles' factors
 ;              multiplied, a 0 forbids it.
@@ -23,6 +30,9 @@ styles: terse elaborated flowery metaphorical anecdotal colloquial irish wonderi
 positions: intro label
 unfused: curt
 voice: schooling sex class nationality cog role job intoxication politeness openness volatility assertiveness address
+unvoiced: class-situation
+fusing: age nationality class-situation
+aged: birth-date age
 
 ; --- Discourse schema for a tell_about person description ---------------------
 ; Slots mirror the proven body-fact order of the legacy descriptions engine,
@@ -32,8 +42,8 @@ schema person_description:
   slot opening     req
   slot age         opt
   slot occupation  opt
-  slot relations   rep
-  slot interest    req
+  slot relations   rep rest
+  slot interest    req cap 3
   slot regard      opt
   slot coda        opt
 
@@ -43,7 +53,7 @@ schema person_description:
 ; opening still names the subject (intro template) so the body can pronominalise;
 ; the body groups family kin (parents, spouse, children, siblings, extended)
 ; from non-kin bonds (friends, neighbours).
-schema relationship_description:
+schema relationship_description: relationship
   slot opening      req
   slot parents      opt
   slot spouse       opt
@@ -58,9 +68,9 @@ schema relationship_description:
 ; The kind-quantified interest discourse. Every body fact is a {X interest [k Y]}
 ; belief - the discourse_planner aggregates them into one Oxford-comma plural
 ; clause via the existing interest slot's render path.
-schema interest_description:
+schema interest_description: interest
   slot opening      req
-  slot interest     rep
+  slot interest     rep list
   slot coda         opt
 
 ; --- The attitude a line is said with ---------------------------------------
