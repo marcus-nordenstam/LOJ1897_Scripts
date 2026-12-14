@@ -12,6 +12,11 @@
 (define-func lamplighter-home ()
   (shot-street-home 5))
 
+; (lamplighter-killer-home) - the home of the man who killed in Cooper's Passage: the terrace has six, and
+; this one is Matthew Vautrin's only in arc 11's setups, never run beside the lamplighter's.
+(define-func lamplighter-killer-home ()
+  (shot-street-home 4))
+
 (include "../dialogue/arcs/lamplighter.mc")
 
 (define-list setups

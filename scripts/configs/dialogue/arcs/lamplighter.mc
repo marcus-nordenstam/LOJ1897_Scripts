@@ -27,11 +27,27 @@
 (define-func lamplighter-minutes-ago (?minutes)
   (- (time seconds) (seconds ?minutes min)))
 
+; How lame the killer's leg is: past k-limping-lameness, so he limps as Elias saw him.
+(define-const k-lamplighter-killer-lameness 0.5)
+
+; How many of the killer's prints the pickaxe carries.
+(define-const k-lamplighter-killer-prints 3)
+
+; (lamplighter-killer) - the man Elias saw come out of the passage, who killed there with the pickaxe:
+; a real townsman, tall and limping as Elias saw him, at home in (lamplighter-killer-home). Elias's
+; memory of him stays the stranger he glimpsed in the dim light.
+(define-func lamplighter-killer ()
+  (setup-cast killer (make-human (lamplighter-killer-home) [k lower] [k male]))
+  (set-attr (setup-cast killer) height [k tall])
+  (set-attr (setup-cast killer) lameness k-lamplighter-killer-lameness)
+  (derive-gait (setup-cast killer)))
+
 ; (lamplighter-cast) - Elias Pirouet, lower class, warm and steady, in the home the world gives him
-; (lamplighter-home).
+; (lamplighter-home), and the killer.
 (define-func lamplighter-cast ()
   (setup-cast lamplighter (make-named-human (lamplighter-home) [k male] [n Elias Pirouet]))
   (setup-spawn-file (setup-cast lamplighter) "Lamplighter_3.spawn")
+  (lamplighter-killer)
   (initialize-minds)
   (set-attr (setup-cast lamplighter) compassion 0.75)
   (set-attr (setup-cast lamplighter) psychopathy 0.1)
@@ -83,11 +99,14 @@
   [?lp-street ?lp-passage ?lp-row (lamplighter-tree ?lp-street ?lp-passage) (lamplighter-lamp ?lp-passage)])
 
 ; (lamplighter-pickaxe ?passage ?lamp) - the murder weapon, a world thing the player can examine: a
-; pickaxe lying within ?passage, as near its lamp ?lamp as there is room. A way has no box or floor of
-; its own, so the search is on the lamp's ground, banded to the passage.
+; pickaxe lying within ?passage, as near its lamp ?lamp as there is room, with the killer's prints on it.
+; A way has no box or floor of its own, so the search is on the lamp's ground, banded to the passage.
 (define-func lamplighter-pickaxe (?passage ?lamp)
   (create-entity [k pickaxe] (find-spot [k pickaxe] [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
-                                        [/around ?passage] [/min_m 0.0] [/max_m 0.0])))
+                                        [/around ?passage] [/min_m 0.0] [/max_m 0.0])): ?lp-pickaxe
+  (repeat k-lamplighter-killer-prints
+    (add-attr-item ?lp-pickaxe fingerprints (setup-cast killer)))
+  ?lp-pickaxe)
 
 ; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to
 ; the passage, the man he saw come out of the dim passage - tall, and limping as far as he could tell -
