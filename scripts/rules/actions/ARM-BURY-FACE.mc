@@ -8,7 +8,7 @@
   (sided target left-arm-motor right-arm-motor)
   (tar @excl)
   (presentation
-    (anim-left left-hand-bury-face)
-    (anim-right right-hand-bury-face)
+    (anim-left "left-hand-bury-face")
+    (anim-right "right-hand-bury-face")
     (anim-flags loop reset)
     (preroll 0.0) (in 0.4) (out 0.4)))

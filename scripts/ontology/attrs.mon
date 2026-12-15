@@ -378,13 +378,12 @@
 
 ; The forensic-trace attr. Holds up to 4 leaf kinds of the `blemish` taxonomy
 ; (things.mon: wound / stain / mark), in any mix - a puncture-wound, a
-; blood-stain and a tool-mark on the same body-part is ONE attr write. The
-; state-name override makes the singular `blemish` the state label the
+; blood-stain and a tool-mark on the same body-part is ONE attr write, which the
 ; transmitter plural-expands into `{?host blemish <atom>}` beliefs. /obs +
 ; auto-percept, so anyone who looks at the body or the prop reads it: that IS
 ; the evidence channel. Wired onto the body-part archetypes, prop and
 ; structure-part; the .mc (yield-evidence ..) macro is the writer.
-(.attr blemishes (.type kind blemish array 8 overwrite-last) (.state "blemish") (.per obs) (.flags auto-percept) (.noted-within 5))
+(.attr blemish (.type kind blemish array 8 overwrite-last) (.per obs) (.flags auto-percept) (.noted-within 5))
 ; The latent prints on a thing, one item per print, each the man whose finger left it, so a man who
 ; gripped it three times is there three times. Unseen until dusted: the host's fingerprint brush
 ; reveals exactly these.

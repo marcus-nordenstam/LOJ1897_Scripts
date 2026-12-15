@@ -15,17 +15,17 @@
 ; ----------------------------------------------------------------------------
 
 
-; cold_contempt: voice the REASON he is despised - his moral record first, then
+; cold-contempt: voice the REASON he is despised - his moral record first, then
 ; his drink, his affairs, his want of decorum. Each capture is a whole belief
 ; @self holds about ?victim, captured per victim by the (do ...) block below.
 (define-table contempt_ladder
   (capture ?misdeed ?sobriety ?lover ?decorum)
   (fields context        rank  barb-eval)
 
-  (record cold_contempt  4  ?misdeed)
-  (record cold_contempt  3  (if (= ?sobriety.target [k lax]) (then ?sobriety)))
-  (record cold_contempt  2  ?lover)
-  (record cold_contempt  1  (if (<= ?decorum.target 0.35) (then ?decorum))))
+  (record cold-contempt  4  ?misdeed)
+  (record cold-contempt  3  (if (= ?sobriety.target [k lax]) (then ?sobriety)))
+  (record cold-contempt  2  ?lover)
+  (record cold-contempt  1  (if (<= ?decorum.target 0.35) (then ?decorum))))
 
 (driver express-contempt-driver
   (cooldown 1 m try-once)
@@ -58,7 +58,7 @@
         (bind context ?ctx)
         (bind rank ?rank)
         (bind barb-eval ?barb)
-        (when (= ?ctx cold_contempt))
+        (when (= ?ctx cold-contempt))
         (score (flip (is-belief ?barb) ?rank 0))
         (policy roulette))
 

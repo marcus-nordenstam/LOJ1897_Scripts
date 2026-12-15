@@ -33,7 +33,7 @@
     (try
       (belief {@self SAY (msg {@self humiliate ?victim}) ?victim /succ /caused_by ?humiliate}
         (effects
-          (record-crime @self ?victim public-humiliation humiliate @u @u)
+          (record-crime @self ?victim humiliate humiliate @u @u)
           (set-outcome ?humiliate /succ))))
     (try
       (role ?victim {?victim condition [k dead]}

@@ -23,11 +23,11 @@
   (capture ?girth ?height ?sobriety ?low_aspect ?volatility ?class-situation ?prestige)
   (fields context          rank  barb-eval)
 
-  ; displaced_anger: lashing out grabs what is visible at hand.
-  (record displaced_anger  3    (cond (case (matches ?girth.target [k fat|thin]) ?girth)
+  ; displaced-anger: lashing out grabs what is visible at hand.
+  (record displaced-anger  3    (cond (case (matches ?girth.target [k fat|thin]) ?girth)
                                       (case (= ?height.target [k short])       ?height)))
-  (record displaced_anger  2    (if (= ?sobriety.target [k lax]) (then ?sobriety)))
-  (record displaced_anger  1    (cond (case (<= ?low_aspect.target 0.30) ?low_aspect)
+  (record displaced-anger  2    (if (= ?sobriety.target [k lax]) (then ?sobriety)))
+  (record displaced-anger  1    (cond (case (<= ?low_aspect.target 0.30) ?low_aspect)
                                       (case (>= ?volatility.target 0.70)        ?volatility)))
 
   ; dispositional: the narcissist's put-down is status elevation.
@@ -52,7 +52,7 @@
       ; derive the ladder context from it, so neither the (when) nor the per-row
       ; select-row (when) re-evaluates it.
       (bind (emotion-load [k anger]) ?emo_load)
-      (bind (flip (> ?emo_load 0.5) displaced_anger dispositional) ?emo_ctx)
+      (bind (flip (> ?emo_load 0.5) displaced-anger dispositional) ?emo_ctx)
 
       ; The actor's impulse (dispositional base + displaced anger) and the victim-
       ; stance gate are both non-belief (chance) tests, so they live in (when).

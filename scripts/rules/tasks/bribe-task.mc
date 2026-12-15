@@ -22,7 +22,7 @@
     (try
       (belief {@self pay ?victim ? /succ /caused_by ?bribe}
         (effects
-          (record-crime @self ?victim offer_bribe bribe @u @u)
+          (record-crime @self ?victim bribe bribe @u @u)
           (set-outcome ?bribe /succ))))
     (try
       (belief {@self give ? ?victim /fail /caused_by ?bribe}

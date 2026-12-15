@@ -1,15 +1,15 @@
 ; ----------------------------------------------------------------------------
 ; reactions (reflex, react phase) - what a construed act makes @self feel.
 ;
-; A construal is the transient clause {actor <category> patient <act>} construe made
+; A construal is the transient clause {agent <category> patient <act>} construe made
 ; (construe-acts-reflex.mc, construe-speech-reflex.mc, an act's (construed-act ..)); its aux is the act construed.
 ; POV is WHERE @self SITS in the gate:
 ;   {?actor CAT @self ?act}    - patient row (it was done to me)
-;   {@self CAT ?patient ?act}  - actor row (I did it)
+;   {@self CAT ?patient ?act}  - agent row (I did it)
 ;   {?actor CAT ?patient ?act} - witness row (a free var never binds @self on a react gate, so the
 ;                                three are disjoint)
 ; Every reflex here dispatches into one table, `reactions`, walked by (react ..): each row a feeling
-; the construal brings - its kind, its focus (the actor, the patient, the act, or @self), the
+; the construal brings - its kind, its focus (the agent, the patient, the act, or @self), the
 ; weight of the event, its course and span, and what scales it. The feeling rides the construed act
 ; as /caused_by. A feeling minted again for the same act is the same feeling, but a stance step is a
 ; new experience each time it is felt, so a row that steps a stance reacts only to an act newly
@@ -28,8 +28,8 @@
 
 (define-const k-betrayed-care-felt -1.0)
 
-; What each construed act makes each party feel. pov: patient (done to @self), actor (done by
-; @self), witness. focus: actor, patient, act or self. weight: the strength of the event, 0..1.
+; What each construed act makes each party feel. pov: patient (done to @self), agent (done by
+; @self), witness. focus: agent, patient, act or self. weight: the strength of the event, 0..1.
 ; course: held (kept while its situation is open, moved by what happens) or passing (an episode).
 ; span: hours a passing feeling fades over, or a held one habituates over, 0 for a held one that
 ; never does. by: felt-for (a witness feels as strongly as he feels for the victim), gravity
@@ -43,69 +43,69 @@
 ; harm or a coercion leaves a passing fear: a man stands in fear of another only while that man holds
 ; a threat over him (thinks/threatened-think.mc).
 (define-table reactions (fields category pov kind focus weight course span by)
-  (record wrong-act         patient [k anger]       actor   0.8 held    2160.0 gravity)
+  (record wrong-act         patient [k anger]       agent   0.8 held    2160.0 gravity)
   (record wrong-act         patient [k distress]    act     0.6 passing 72.0   _)
-  (record wrong-act         patient [k humiliation] actor   0.5 held    720.0  _)
-  (record wrong-act         actor   [k guilt]       act     1.0 held    720.0  grave-holds)
-  (record wrong-act         actor   [k fear]        act     0.6 passing 168.0  _)
-  (record wrong-act         actor   [k fear]        patient 0.7 held    0.0    crime)
+  (record wrong-act         patient [k humiliation] agent   0.5 held    720.0  _)
+  (record wrong-act         agent   [k guilt]       act     1.0 held    720.0  grave-holds)
+  (record wrong-act         agent   [k fear]        act     0.6 passing 168.0  _)
+  (record wrong-act         agent   [k fear]        patient 0.7 held    0.0    crime)
   (record wrong-act         witness [k distress]    act     0.4 passing 24.0   _)
-  (record wrong-act         witness [k fear]        actor   0.4 passing 48.0   _)
-  (record wrong-act         witness [k anger]       actor   0.6 held    1440.0 felt-for)
-  (record harm-act          patient [k fear]        actor   1.0 passing 168.0  _)
-  (record harm-act          actor   [k fear]        act     0.6 passing 168.0  _)
-  (record harm-act          witness [k fear]        actor   0.5 passing 48.0   felt-for)
-  (record appropriation-act patient [k anger]       actor   0.7 held    2160.0 gravity)
+  (record wrong-act         witness [k fear]        agent   0.4 passing 48.0   _)
+  (record wrong-act         witness [k anger]       agent   0.6 held    1440.0 felt-for)
+  (record harm-act          patient [k fear]        agent   1.0 passing 168.0  _)
+  (record harm-act          agent   [k fear]        act     0.6 passing 168.0  _)
+  (record harm-act          witness [k fear]        agent   0.5 passing 48.0   felt-for)
+  (record appropriation-act patient [k anger]       agent   0.7 held    2160.0 gravity)
   (record appropriation-act patient [k distress]    act     0.6 held    1440.0 _)
-  (record appropriation-act actor   [k fear]        patient 0.6 held    0.0    crime)
+  (record appropriation-act agent   [k fear]        patient 0.6 held    0.0    crime)
   (record appropriation-act witness [k distress]    act     0.3 passing 24.0   _)
-  (record suffer-loss-act   patient [k anger]       actor   0.5 passing 72.0   _)
+  (record suffer-loss-act   patient [k anger]       agent   0.5 passing 72.0   _)
   (record suffer-loss-act   patient [k distress]    act     0.7 held    1440.0 _)
-  (record coercion-act      patient [k fear]        actor   0.8 passing 168.0  _)
-  (record coercion-act      patient [k anger]       actor   0.7 passing 72.0   _)
-  (record coercion-act      actor   [k guilt]       act     0.8 held    720.0  grave-holds)
-  (record coercion-act      witness [k fear]        actor   0.4 passing 48.0   _)
-  (record slight-act        patient [k anger]       actor   0.4 passing 8.0    _)
-  (record slight-act        patient [k contempt]    actor   0.4 passing 48.0   _)
-  (record slight-act        patient [k humiliation] actor   0.3 held    336.0  _)
-  (record slight-act        actor   [k pride]       self    0.3 passing 24.0   _)
-  (record slight-act        witness [k contempt]    actor   0.3 passing 24.0   _)
-  (record rivalrous-act     patient [k envy]        actor   0.6 held    720.0  _)
-  (record rivalrous-act     patient [k contempt]    actor   0.4 passing 48.0   _)
-  (record rivalrous-act     witness [k envy]        actor   0.3 passing 24.0   _)
-  (record betray-act        patient [k anger]       actor   0.7 passing 24.0   _)
-  (record betray-act        patient [k grief]       actor   0.8 held    8760.0 _)
-  (record betray-act        actor   [k guilt]       act     1.0 held    720.0  grave-holds)
-  (record betray-act        actor   [k fear]        patient 0.7 held    0.0    _)
-  (record betray-act        witness [k contempt]    actor   0.4 passing 48.0   _)
+  (record coercion-act      patient [k fear]        agent   0.8 passing 168.0  _)
+  (record coercion-act      patient [k anger]       agent   0.7 passing 72.0   _)
+  (record coercion-act      agent   [k guilt]       act     0.8 held    720.0  grave-holds)
+  (record coercion-act      witness [k fear]        agent   0.4 passing 48.0   _)
+  (record slight-act        patient [k anger]       agent   0.4 passing 8.0    _)
+  (record slight-act        patient [k contempt]    agent   0.4 passing 48.0   _)
+  (record slight-act        patient [k humiliation] agent   0.3 held    336.0  _)
+  (record slight-act        agent   [k pride]       self    0.3 passing 24.0   _)
+  (record slight-act        witness [k contempt]    agent   0.3 passing 24.0   _)
+  (record rivalrous-act     patient [k envy]        agent   0.6 held    720.0  _)
+  (record rivalrous-act     patient [k contempt]    agent   0.4 passing 48.0   _)
+  (record rivalrous-act     witness [k envy]        agent   0.3 passing 24.0   _)
+  (record betray-act        patient [k anger]       agent   0.7 passing 24.0   _)
+  (record betray-act        patient [k grief]       agent   0.8 held    8760.0 _)
+  (record betray-act        agent   [k guilt]       act     1.0 held    720.0  grave-holds)
+  (record betray-act        agent   [k fear]        patient 0.7 held    0.0    _)
+  (record betray-act        witness [k contempt]    agent   0.4 passing 48.0   _)
   (record betray-act        witness [k joy]         act     0.0 passing 48.0   _)
   (record betray-act        witness [k pride]       self    0.0 passing 48.0   _)
   (record degrade-act       patient [k shame]       act     0.8 held    720.0  _)
-  (record degrade-act       patient [k anger]       actor   0.6 passing 168.0  _)
-  (record degrade-act       patient [k humiliation] actor   0.8 held    720.0  _)
-  (record degrade-act       actor   [k pride]       self    0.3 passing 24.0   _)
-  (record degrade-act       witness [k contempt]    actor   0.3 passing 24.0   _)
+  (record degrade-act       patient [k anger]       agent   0.6 passing 168.0  _)
+  (record degrade-act       patient [k humiliation] agent   0.8 held    720.0  _)
+  (record degrade-act       agent   [k pride]       self    0.3 passing 24.0   _)
+  (record degrade-act       witness [k contempt]    agent   0.3 passing 24.0   _)
   (record expose-act        patient [k shame]       act     0.9 held    1440.0 _)
-  (record expose-act        patient [k humiliation] actor   0.9 held    1440.0 _)
-  (record expose-act        actor   [k fear]        patient 0.5 passing 168.0  _)
+  (record expose-act        patient [k humiliation] agent   0.9 held    1440.0 _)
+  (record expose-act        agent   [k fear]        patient 0.5 passing 168.0  _)
   (record repudiation-act   patient [k shame]       act     1.0 held    2160.0 _)
-  (record repudiation-act   patient [k grief]       actor   0.9 held    8760.0 _)
+  (record repudiation-act   patient [k grief]       agent   0.9 held    8760.0 _)
   (record repudiation-act   witness [k contempt]    patient 0.4 passing 96.0   _)
-  (record abandonment-act   patient [k grief]       actor   0.9 held    8760.0 _)
+  (record abandonment-act   patient [k grief]       agent   0.9 held    8760.0 _)
   (record abandonment-act   patient [k distress]    act     0.6 passing 168.0  _)
   (record abandonment-act   patient [k shame]       act     0.5 held    720.0  _)
-  (record abandonment-act   actor   [k guilt]       act     0.9 held    720.0  grave-holds)
+  (record abandonment-act   agent   [k guilt]       act     0.9 held    720.0  grave-holds)
   (record abandonment-act   witness [k distress]    act     0.3 passing 48.0   _)
-  (record abandonment-act   witness [k anger]       actor   0.6 held    1440.0 felt-for)
-  (record provision-act     patient [k gratitude]   actor   0.6 passing 168.0  _)
+  (record abandonment-act   witness [k anger]       agent   0.6 held    1440.0 felt-for)
+  (record provision-act     patient [k gratitude]   agent   0.6 passing 168.0  _)
   (record honour-act        patient [k pride]       self    0.6 passing 168.0  _)
-  (record honour-act        patient [k gratitude]   actor   0.6 passing 168.0  _)
-  (record honour-act        patient [k admiration]  actor   0.6 passing 168.0  _)
-  (record honour-act        actor   [k pride]       self    0.4 passing 72.0   _)
-  (record honour-act        witness [k affection]   actor   0.3 passing 48.0   _)
-  (record found-dead-act    actor   [k surprise]    patient 0.9 passing 0.1    _)
-  (record found-dead-act    actor   [k distress]    patient 0.6 passing 6.0    _)
-  (record gore-act          witness [k disgust]     actor   0.9 passing 0.1    _))
+  (record honour-act        patient [k gratitude]   agent   0.6 passing 168.0  _)
+  (record honour-act        patient [k admiration]  agent   0.6 passing 168.0  _)
+  (record honour-act        agent   [k pride]       self    0.4 passing 72.0   _)
+  (record honour-act        witness [k affection]   agent   0.3 passing 48.0   _)
+  (record found-dead-act    agent   [k surprise]    patient 0.9 passing 0.1    _)
+  (record found-dead-act    agent   [k distress]    patient 0.6 passing 6.0    _)
+  (record gore-act          witness [k disgust]     agent   0.9 passing 0.1    _))
 
 ; (react ?category ?pov ?actor ?patient ?act) - what @self feels, at ?pov, over the act ?act construed
 ; as ?category: every reactions row of the two.
@@ -115,7 +115,7 @@
                           [/weight ?weight] [/course ?course] [/span ?span] [/by ?by]
     (if (and (eq ?row-category ?category) (eq ?row-pov ?pov))
         (then
-          (bind (cond (case (eq ?role actor) ?actor)
+          (bind (cond (case (eq ?role agent) ?actor)
                       (case (eq ?role patient) ?patient)
                       (case (eq ?role self) @self)
                       (else ?act)) ?focus)
@@ -136,7 +136,7 @@
 
 ; A wrong done openly within the law, a disinheritance, has nothing the man it was done to could expose.
 (reflex {@self wrong-act ?patient ?wrong-act}
-  (effects (react wrong-act actor @self ?patient ?wrong-act)))
+  (effects (react wrong-act agent @self ?patient ?wrong-act)))
 
 (reflex {?actor wrong-act ?patient ?wrong-act}
   (effects (react wrong-act witness ?actor ?patient ?wrong-act)))
@@ -145,7 +145,7 @@
   (effects (react harm-act patient ?actor @self ?harm-act)))
 
 (reflex {@self harm-act ?patient ?harm-act}
-  (effects (react harm-act actor @self ?patient ?harm-act)))
+  (effects (react harm-act agent @self ?patient ?harm-act)))
 
 (reflex {?actor harm-act ?patient ?harm-act}
   (effects
@@ -161,7 +161,7 @@
   (effects (react appropriation-act patient ?actor @self ?appropriation-act)))
 
 (reflex {@self appropriation-act ?patient ?appropriation-act}
-  (effects (react appropriation-act actor @self ?patient ?appropriation-act)))
+  (effects (react appropriation-act agent @self ?patient ?appropriation-act)))
 
 (reflex {?actor appropriation-act ?patient ?appropriation-act}
   (effects (react appropriation-act witness ?actor ?patient ?appropriation-act)))
@@ -180,7 +180,7 @@
   (effects (react coercion-act patient ?actor @self ?coercion-act)))
 
 (reflex {@self coercion-act ?patient ?coercion-act}
-  (effects (react coercion-act actor @self ?patient ?coercion-act)))
+  (effects (react coercion-act agent @self ?patient ?coercion-act)))
 
 (reflex {?actor coercion-act ?patient ?coercion-act}
   (effects (react coercion-act witness ?actor ?patient ?coercion-act)))
@@ -191,7 +191,7 @@
   (effects (react slight-act patient ?actor @self ?slight-act)))
 
 (reflex {@self slight-act ?patient ?slight-act}
-  (effects (react slight-act actor @self ?patient ?slight-act)))
+  (effects (react slight-act agent @self ?patient ?slight-act)))
 
 (reflex {?actor slight-act ?patient ?slight-act}
   (effects
@@ -223,7 +223,7 @@
     (feel [k humiliation] ?partner 0.8 @true 720.0 betray-act @nothing @nothing)))
 
 (reflex {@self betray-act ?patient ?betray-act}
-  (effects (react betray-act actor @self ?patient ?betray-act)))
+  (effects (react betray-act agent @self ?patient ?betray-act)))
 
 ; A witness feels contempt for the betrayer; the sadist's trait_affect rows turn it into
 ; schadenfreude, joy and pride from nothing where the contempt goes.
@@ -235,7 +235,7 @@
   (effects (react degrade-act patient ?actor @self ?degrade-act)))
 
 (reflex {@self degrade-act ?patient ?degrade-act}
-  (effects (react degrade-act actor @self ?patient ?degrade-act)))
+  (effects (react degrade-act agent @self ?patient ?degrade-act)))
 
 (reflex {?actor degrade-act ?patient ?degrade-act}
   (effects (react degrade-act witness ?actor ?patient ?degrade-act)))
@@ -244,7 +244,7 @@
   (effects (react expose-act patient ?actor @self ?expose-act)))
 
 (reflex {@self expose-act ?patient ?expose-act}
-  (effects (react expose-act actor @self ?patient ?expose-act)))
+  (effects (react expose-act agent @self ?patient ?expose-act)))
 
 ; -- repudiation-act (a husband puts an adulterous wife away): the disgrace lands on the PATIENT;
 ; third parties side with the wronged husband, so their contempt targets HER.
@@ -264,7 +264,7 @@
     (feel-stance ?actor [k care] k-forsaken-care-felt ?abandonment-act)))
 
 (reflex {@self abandonment-act ?patient ?abandonment-act}
-  (effects (react abandonment-act actor @self ?patient ?abandonment-act)))
+  (effects (react abandonment-act agent @self ?patient ?abandonment-act)))
 
 (reflex {?actor abandonment-act ?patient ?abandonment-act}
   (effects (react abandonment-act witness ?actor ?patient ?abandonment-act)))
@@ -276,11 +276,11 @@
   (effects (react honour-act patient ?actor @self ?honour-act)))
 
 (reflex {@self honour-act ?patient ?honour-act}
-  (effects (react honour-act actor @self ?patient ?honour-act)))
+  (effects (react honour-act agent @self ?patient ?honour-act)))
 
 ; Coming upon a dead man shocks him: surprise at its strongest, and distress at what he saw.
 (reflex {@self found-dead-act ?dead ?found-dead-act}
-  (effects (react found-dead-act actor @self ?dead ?found-dead-act)))
+  (effects (react found-dead-act agent @self ?dead ?found-dead-act)))
 
 ; Blood and a weapon in a body disgust him, the blood and the weapon what he is disgusted at.
 (reflex {?gore gore-act ?body ?gore-act}

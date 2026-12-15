@@ -5,8 +5,7 @@
 ; {@self expose ?victim} <deadline>)}, the deadline the whole day the grace ends on. Said, @self
 ; holds the same threat as his commitment (intenders/terms-intender.mc carries it out,
 ; thinks/terms-think.mc lets it lapse). The deadline and window ride the running task, so the
-; threat he holds names the window he spoke. The deed is recorded by method - blackmail when
-; @self holds leverage, else threaten_violence.
+; threat he holds names the window he spoke.
 ; ----------------------------------------------------------------------------
 
 
@@ -50,10 +49,7 @@
           (bind (bb-read ?coerce bbk-price) ?price)
           (begin-belief {@self terms ?victim
                           (consequence -{?victim pay @self <a-coin-pile ?price> /succ /during ?window} {@self expose ?victim} ?deadline)})
-          (record-crime @self ?victim
-                        (flip (not (empty (exposable-deeds ?victim)))
-                              blackmail threaten_violence)
-                        coerce @u @u)
+          (record-crime @self ?victim coerce coerce @u @u)
           (bb-clear ?coerce bbk-deadline)
           (bb-clear ?coerce bbk-window)
           (bb-clear ?coerce bbk-price)

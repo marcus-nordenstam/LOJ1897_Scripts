@@ -43,7 +43,7 @@
     (try
       (when (beaten-down ?victim))
       (effects
-        (record-crime @self ?victim punch hurt @u @u)
+        (record-crime @self ?victim hurt hurt @u @u)
         (set-outcome ?hurt /succ)))))
 
 ; ?man is beaten down as the deliberator knows him: senseless or dead.

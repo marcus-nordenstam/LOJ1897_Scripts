@@ -364,6 +364,35 @@
     (surprise (.flags unstirred))
     (.. anxiety))
 
+  ; The part a thing plays in a construed act {agent <category> patient <act>}, as the reactions table
+  ; reads where @self sits and what a feeling is about (rules/reflexes/reactions-reflex.mc): the agent
+  ; who did it, the patient it was done to, a witness to it, or @self; a feeling about the act itself
+  ; names the act.
+  (construal-role
+    (.. agent patient witness self))
+
+  ; How a reaction's feeling lasts: held while its situation is open, or passing, an episode.
+  (feeling-course
+    (.. held passing))
+
+  ; What scales a reaction: the witness's feeling for the victim (felt-for), the wrong's severity
+  ; (gravity, grave-holds), or a crime the patient lives to tell of (crime).
+  (reaction-scaling
+    (.. felt-for gravity grave-holds crime))
+
+  ; taste: what a feeling is felt over when a man meets a particular thing (funcs/particulars.mc), the
+  ; category a trait_affect row names beside the construed acts.
+  (.. taste)
+
+  ; The ground an insult is drawn from (its barb ladder's context): the narcissist's put-down, anger
+  ; lashed out at whoever is at hand, or the contempt of one who despises him.
+  (insult-context
+    (.. dispositional displaced-anger cold-contempt))
+
+  ; How a blow lands (funcs/combat.mc).
+  (blow-outcome
+    (.. hit graze miss))
+
   ; Justifying narratives - the cognitive frames an NPC holds to make a
   ; past or planned harmful act acceptable to themselves (plan section
   ; 10.3-AFFECT item E). Target of the `justify` attitude
@@ -839,6 +868,24 @@
     (dead (.flags dead) (.flags gossip-worthy urgent) (.construed-act misfortune-act))
     (.. consumed))
 
+  ; Where a hail or an offer stands on its board, and the answer to it: hailed or offered, then taken
+  ; up or turned down.
+  (overture-state
+    (.. hailed offered taken turned-down))
+
+  ; What a line's board record says it is owed: a reply (its /reply).
+  (reply-state
+    (.. owed))
+
+  ; What a line said to @self waits on before he answers it (line-wait, funcs/talk.mc): which man it
+  ; means.
+  (line-wait
+    (.. identity))
+
+  ; Where a line's matter came from, its context rider: a question asked, a line quoted, a document.
+  (msg-context
+    (.. asked quote doc))
+
   ; A line's MOVE - what it does in the talk, (msg-class ?msg). Written as a qualifier of its
   ; wrapper, (msg /utterable /reply ..), else its formulaic phrase's, else its wrapper's
   ; (default-for ..). A move its hearer owes a reply carries answer-owed (wherever it is said to
@@ -943,6 +990,18 @@
 
   (month
     (.. january february march april may june july august september october november december))
+
+  ; How far off a man was when he saw what he tells of (sight-band, funcs/witness.mc).
+  (sight-band
+    (.. near distant far unsure))
+
+  ; How drunk a man is, as his voice carries it (funcs/variation.mc).
+  (intoxication-band
+    (.. sober tipsy drunk))
+
+  ; Where a trait's value lies, as a voice carries it (funcs/variation.mc).
+  (trait-band
+    (.. low mid high))
 
   ; How lit a place is: the levels of tables/daylight.mc and tables/sight-conditions.mc.
   (light-level

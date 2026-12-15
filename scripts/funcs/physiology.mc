@@ -393,6 +393,6 @@
 (define-func wound-ache (?body)
   (bind 0.0 ?ache)
   (for-each ?part (spatial ?body parts /env)
-    (for-each ?wound (attr-values ?part blemishes)
+    (for-each ?wound (attr-values ?part blemish)
       (bind (max ?ache (wound-soreness ?part ?wound)) ?ache)))
   ?ache)

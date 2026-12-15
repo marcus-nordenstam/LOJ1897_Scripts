@@ -12,7 +12,7 @@
     (plant
       (.decorations
         (.spatials bounds)
-        (.attrs variant birth-date color condition blemishes))
+        (.attrs variant birth-date color condition blemish))
       (.population (.cap 4096) (.flags blocks-spots))
       (flower
         (.. rose))
@@ -83,7 +83,7 @@
         (cat
           (.. siamese))))
     ; Forensic-trace families. The `blemish` parent unifies three
-    ; sub-trees so the `blemishes` plural-kind attr (attrs.mon) can
+    ; sub-trees so the `blemish` plural-kind attr (attrs.mon) can
     ; hold any mix and the forensic-detective layer reasons over the
     ; union with one attr walk:
     ;   wound  - body-internal injury (puncture-wound, slash-wound,
@@ -106,13 +106,13 @@
     ; Features of a body that an outfit assembles from catalog meshes: the head-hair,
     ; eyebrow and facial-hair sockets of a modular humanoid.
     (body-feature
-      (hair (.socket hair)
-        (facial-hair (.socket facial-hair) (.describes hair-color hair-style) (.noted-within hair-style 10)
+      (hair (.socket "hair")
+        (facial-hair (.socket "facial-hair") (.describes hair-color hair-style) (.noted-within hair-style 10)
           (.. full-beard moustache side-whiskers clean-shaven))
         (head-hair (.describes hair-amount hair-color hair-length hair-style)
                    (.noted-within hair-amount 20) (.noted-within hair-color 20) (.coarse-within hair-color 40)
                    (.noted-within hair-length 20) (.noted-within hair-style 10)))
-      (eyebrows (.socket eyebrows)))
+      (eyebrows (.socket "eyebrows")))
     ; Man-made things
     ; Household furniture - scene dressing the detective walks through and searches. Immobile and
     ; never carried: each piece is a part of the space that holds it, and moving or destroying one
@@ -121,7 +121,7 @@
     (furniture
       (.decorations
         (.spatials bounds)
-        (.attrs variant birth-date color condition blemishes))
+        (.attrs variant birth-date color condition blemish))
       (.population (.cap 8192) (.flags blocks-spots non-occluder))
       (table
         (.. kitchen-table dining-table))
@@ -139,13 +139,13 @@
     (interior-sign
       (.decorations
         (.spatials bounds)
-        (.attrs variant birth-date color condition blemishes))
+        (.attrs variant birth-date color condition blemish))
       (.population (.cap 1024) (.flags blocks-spots non-occluder)))
     (prop
       (.decorations
         (.spatials gripped-by grip space in-stack bounds)
         (.attrs variant birth-date color condition writing title addressee
-               addressee-duty destination blemishes fingerprints scribbles worn-on found-on found-at))
+               addressee-duty destination blemish fingerprints scribbles worn-on found-on found-at))
       (.population (.cap 32768) (.flags blocks-spots non-occluder presented))
       ; A print lifted off a thing and filed in a case's evidence box (funcs/cases.mc).
       (fingerprint-lift
@@ -175,14 +175,14 @@
         (.. cufflink umbrella backpack)
         (ring (.worn-on ring-finger)
           (.. engagement-ring wedding-band))
-        (hat (.worn-on head) (.socket hat)
+        (hat (.worn-on head) (.socket "hat")
           (.. bowler))
-        (eyewear (.worn-on head) (.socket eyewear)
+        (eyewear (.worn-on head) (.socket "eyewear")
           (.. spectacles monocle))
-        (mouth-accessory (.socket mouth-accessory)
+        (mouth-accessory (.socket "mouth-accessory")
           (.. pipe cigar cigarette-holder))
         ; Footwear, the muddy-prints clue class.
-        (footwear (.worn-on feet) (.socket shoes)
+        (footwear (.worn-on feet) (.socket "shoes")
           (.. boots shoes))
         ; Worn over the head it hides the hair: a man in a hood is known, his hair is not seen.
         (hood (.worn-on head) (.flags covers))
@@ -197,28 +197,28 @@
           (false-moustache (.worn-on face))
           (putty-nose (.worn-on face))
           (face-mask (.worn-on lower-face) (.flags covers hides-face))))
-      (garment (.flags totable) (.worn-on torso) (.socket garment-top-innerwear)
+      (garment (.flags totable) (.worn-on torso) (.socket "garment-top-innerwear")
         ; Grouped by the body part a garment is worn on: the torso unless a group says otherwise.
         (.. police-uniform)
         (dress
           (.. summer-dress evening-gown nightgown))
         (upper-garment
           (.. shirt blouse tunic chemise camisole corset bodice undershirt))
-        (outer-garment (.socket garment-top-outerwear)
+        (outer-garment (.socket "garment-top-outerwear")
           (.. waistcoat sweater cardigan jumper))
-        (coat (.socket garment-coat)
+        (coat (.socket "garment-coat")
           (.. frock-coat tailcoat morning-coat duster trench-coat jacket overcoat))
-        (cloak (.socket garment-cloak)
+        (cloak (.socket "garment-cloak")
           (.. cape shawl))
-        (lower-garment (.worn-on legs) (.socket garment-bottom)
+        (lower-garment (.worn-on legs) (.socket "garment-bottom")
           (.. trousers breeches skirt petticoat bloomers))
-        (belt (.socket garment-belt)
+        (belt (.socket "garment-belt")
           (.. sash))
-        (neckwear (.worn-on neck) (.socket garment-neckwear)
+        (neckwear (.worn-on neck) (.socket "garment-neckwear")
           (.. scarf necktie bowtie cravat collar))
-        (chestwear (.socket garment-chestwear)
+        (chestwear (.socket "garment-chestwear")
           (.. suspenders holster gun-strap watch-chain))
-        (gloves (.worn-on hand) (.socket garment-gloves)
+        (gloves (.worn-on hand) (.socket "garment-gloves")
           (.. gauntlets mittens)))
       ; Purpose-built instruments of harm. Each leaf is naturally a
       ; weapon (designed for combat / violence) - non-weapon items
@@ -355,7 +355,7 @@
           (.decorations
             (.spatials -grip -in-stack items)
             (.attrs -color -condition -writing -title -addressee -addressee-duty
-                   -destination -blemishes -scribbles))
+                   -destination -blemish -scribbles))
           (.population (.cap 2048))
           (.. root-npc-knowledge-stack for-sale-listing-stack for-lease-listing-stack title-deed-stack)
           ; The company registry's INCORPORATION stack: every org's
@@ -386,7 +386,7 @@
           (.decorations
             (.spatials -grip -in-stack)
             (.attrs -color -condition -writing -title -addressee -addressee-duty
-                   -destination -blemishes -scribbles content-kind count dish))
+                   -destination -blemish -scribbles content-kind count dish))
           (.population (.cap 16384))))
       (sporting-gear (.flags totable)
         (ball
@@ -692,24 +692,24 @@
       ; not parts (concepts.mon `motor`); one that drives a part is named for it.
       (body-part
         (legs)
-        (head (.rig-bone cc-base-head)
-          (.decorations (.attrs -variant -birth-date blemishes wounded-at))
+        (head (.rig-bone "cc-base-head")
+          (.decorations (.attrs -variant -birth-date blemish wounded-at))
           (.population (.cap 4096) (.flags non-occluder)))
         (hand
-          (right-hand (.side right) (.rig-bone cc-base-r-hand)
+          (right-hand (.side right) (.rig-bone "cc-base-r-hand")
             (.decorations
-              (.attrs -variant -birth-date blemishes wounded-at)
+              (.attrs -variant -birth-date blemish wounded-at)
               (.spatials grip)
               (.structs right-ring-finger))
             (.population (.cap 4352) (.flags non-occluder)))
-          (left-hand (.side left) (.rig-bone cc-base-l-hand)
+          (left-hand (.side left) (.rig-bone "cc-base-l-hand")
             (.decorations
-              (.attrs -variant -birth-date blemishes wounded-at)
+              (.attrs -variant -birth-date blemish wounded-at)
               (.spatials grip)
               (.structs left-ring-finger))
             (.population (.cap 4352) (.flags non-occluder))))
-        (mouth (.rig-bone cc-base-jawroot)
-          (.decorations (.attrs -variant -birth-date blemishes wounded-at))
+        (mouth (.rig-bone "cc-base-jawroot")
+          (.decorations (.attrs -variant -birth-date blemish wounded-at))
           (.population (.cap 4096) (.flags non-occluder)))
         (face
           (lower-face
@@ -718,24 +718,24 @@
         (left-arm (.side left))
         (finger
           (.decorations
-            (.attrs -variant -birth-date blemishes wounded-at)
+            (.attrs -variant -birth-date blemish wounded-at)
             (.spatials grip))
           (.population (.cap 8704) (.flags non-occluder))
           (ring-finger
-            (left-ring-finger (.side left) (.rig-bone cc-base-l-ring1))
-            (right-ring-finger (.side right) (.rig-bone cc-base-r-ring1))))
+            (left-ring-finger (.side left) (.rig-bone "cc-base-l-ring1"))
+            (right-ring-finger (.side right) (.rig-bone "cc-base-r-ring1"))))
         (eye (.describes eye-color)
-          (.decorations (.attrs -variant -birth-date blemishes wounded-at))
+          (.decorations (.attrs -variant -birth-date blemish wounded-at))
           (.population (.cap 8704) (.flags non-occluder))
-          (left-eye (.side left) (.rig-bone cc-base-l-eye))
-          (right-eye (.side right) (.rig-bone cc-base-r-eye)))
+          (left-eye (.side left) (.rig-bone "cc-base-l-eye"))
+          (right-eye (.side right) (.rig-bone "cc-base-r-eye")))
         ; Central body. Default wound-site when a method-row's
         ; :wound-site slot is omitted; carries generic torso
         ; wounds (stab, gunshot, beating). Additional body-parts
         ; (neck, arm, leg, lungs) land alongside the method rows
         ; that need them.
-        (torso (.rig-bone cc-base-spine01)
-          (.decorations (.attrs -variant -birth-date blemishes wounded-at))
+        (torso (.rig-bone "cc-base-spine01")
+          (.decorations (.attrs -variant -birth-date blemish wounded-at))
           (.population (.cap 4096) (.flags non-occluder)))
         ; The back of the torso, where a blow from behind lands.
         (back)
@@ -746,7 +746,7 @@
       ; A structure's own fabric - its walls, its roof, the signs on its face - shared by its
       ; rooms and in none of them. A door or a window is the rooms' it opens into.
       (structure-part (.composition shell)
-        (.decorations (.attrs blemishes))
+        (.decorations (.attrs blemish))
         (.population (.cap 4096) (.flags blocks-spots children-block-spots))
         (.. wall)
         ; A sign on a structure's face carries no text of its own: an address-sign shows its

@@ -8,5 +8,5 @@
   (motor face-motor)
   (tar @excl)
   (presentation
-    (expression smile_neutral.esp)
+    (expression "smile_neutral.esp")
     (preroll 0.0) (in 0.2) (out 0.2)))

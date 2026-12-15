@@ -26,7 +26,7 @@
     ; passes as natural - the divergence the verdicts query measures.
     (bind 0 ?violent)
     (for-each ?part (spatial ?corpse parts /env)
-      (for-each ?blem (attr-values ?part blemishes)
+      (for-each ?blem (attr-values ?part blemish)
         (if (is-a ?blem [k wound]) (then (bind 1 ?violent)))))
     (write-chronicle verdict deceased ?corpse cause (attr ?corpse death-cause) violent ?violent)
     (write-chronicle tombstone name ?corpse born (year (attr ?corpse birth-date))

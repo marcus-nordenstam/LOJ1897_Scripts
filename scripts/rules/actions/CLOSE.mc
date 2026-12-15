@@ -10,7 +10,7 @@
   (duration k-open-seconds)
   (cap-outcome succ)
   (presentation
-    (anim right-hand-grip)
+    (anim "right-hand-grip")
     (preroll 0.0) (in 0.2) (out 0.2))
 
   (init

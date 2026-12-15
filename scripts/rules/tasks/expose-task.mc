@@ -44,7 +44,7 @@
           ; already the honest channel; the spread belongs to the hearers' own adoption.
           ; Commented out pending that redesign.
           ; (publish-secret-about @self ?victim)
-          (record-crime @self ?victim confront-publicly expose @u @u)
+          (record-crime @self ?victim expose expose @u @u)
           (set-outcome ?expose /succ))))
     (try
       (when (or (not (and -{@self spouse ?victim}

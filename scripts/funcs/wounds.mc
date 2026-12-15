@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; wounds - how a wound aches and heals. A blow stamps its part's wounded-at (yield-evidence); each
 ; wound on the part aches at its soreness until its heal-days have passed since, and then it is
-; healed and leaves the part's blemishes at the next midnight, a scar in its place where it scars.
+; healed and leaves the part's blemish at the next midnight, a scar in its place where it scars.
 ; Every soreness is under the pain that rouses a sleeper, so a healing man sleeps the night through.
 ; ----------------------------------------------------------------------------
 
@@ -26,9 +26,9 @@
 (define-func /nightly heal-wounds ()
   (for-each ?body (env-entities [k human])
     (for-each ?part (spatial ?body parts /env)
-      (for-each ?wound (attr-values ?part blemishes)
+      (for-each ?wound (attr-values ?part blemish)
         (if (wound-healed ?part ?wound)
             (then
-              (remove-attr-item ?part blemishes ?wound)
+              (remove-attr-item ?part blemish ?wound)
               (if (wound-scars ?wound)
-                  (then (add-attr-item-unique ?part blemishes [k scar])))))))))
+                  (then (add-attr-item-unique ?part blemish [k scar])))))))))

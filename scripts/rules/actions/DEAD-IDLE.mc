@@ -8,8 +8,8 @@
   (flags internal)
   (tar @excl)
   (presentation
-    (anim-male stabbed-in-back-death)
-    (anim-female female-death)
+    (anim-male "stabbed-in-back-death")
+    (anim-female "female-death")
     (anim-flags reset)
     (state dead)
     (preroll 0.0) (in 0.2) (out 0.0)))

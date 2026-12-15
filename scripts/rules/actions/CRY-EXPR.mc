@@ -8,5 +8,5 @@
   (motor face-motor)
   (tar @excl)
   (presentation
-    (expression emo_grief.esp)
+    (expression "emo_grief.esp")
     (preroll 0.0) (in 0.2) (out 0.2)))

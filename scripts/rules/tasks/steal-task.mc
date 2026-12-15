@@ -41,5 +41,5 @@
                    (is-a (spatial @self building): ?shop [k shop])))
         (effects
           (any {?shopkeeper own ?shop})
-          (record-crime @self ?shopkeeper opportunist_theft steal ?kind @u)
+          (record-crime @self ?shopkeeper steal steal ?kind @u)
           (set-outcome ?steal /succ))))))
