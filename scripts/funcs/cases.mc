@@ -3,11 +3,10 @@
 ; the evidence room.
 ; ----------------------------------------------------------------------------
 
-; (evidence-room) - where the law keeps its evidence boxes: until a level has an evidence room, a room
-; of its first pub.
+; (evidence-room) - where the law keeps its evidence boxes: a room of the level's police station.
 (define-func evidence-room ()
   (bind @nothing ?evr-room)
-  (for-each ?evr-part (spatial (head (env-entities [k pub-building])) rooms /env)
+  (for-each ?evr-part (spatial (head (env-entities [k police-station])) rooms /env)
     (if (is-a ?evr-part [k room]) (then (bind ?evr-part ?evr-room))))
   ?evr-room)
 
