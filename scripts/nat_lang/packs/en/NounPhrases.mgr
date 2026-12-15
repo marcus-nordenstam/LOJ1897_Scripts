@@ -125,6 +125,11 @@ $kind(KIND)
 :: far
 .
 
+"this $kind(KIND|/isa|part)"
+(this ?_this $kind(KIND|/isa|part))
+:: near
+.
+
 ; A set pointed at as one: "these knives", "those sweaters" (?_this a list of things).
 "these $kind(KIND|/isa|prop)"
 (this ?_this $kind(KIND|/isa|prop))
@@ -307,12 +312,33 @@ $kind(KIND)
 ; HACK!
 ; we need to do this in some other way, but for the moment, let's define npc and player as complete NP
 
+; One said by what it is, as the one the talk has named: "the window", "that room". The hearer takes it
+; for the one of that kind the talk has named, and asks which when it has named none or several. A place
+; said as "this" is the one of its kind both stand in: "this room", "this house".
+:DEF_NP
+
+"the $kind(KIND)"
+(o /known $kind(KIND))
+.
+
+"that $kind(KIND)"
+(o /known $kind(KIND))
+.
+
+"this $kind(KIND|/isa|space)"
+(this $kind(KIND|/isa|space))
+.
+
+"this $kind(KIND|/isa|structure)"
+(this $kind(KIND|/isa|structure))
+.
+
 ; A general noun-phrase:
 
 ; KIND (last, lowest precedence) renders a bare kind-valued belief target -
 ; e.g. {X gender [k female]} -> "X's gender is female". Variables, pronouns,
 ; named objects and proper names all win over it.
-:NP = VARIABLE|PRONOUN|REG_NP|PLACE_OF|ROOM_OF|PNAME|KIND
+:NP = VARIABLE|PRONOUN|REG_NP|DEF_NP|PLACE_OF|ROOM_OF|PNAME|KIND
 
 ; A referent and never a bare kind: what an emotion is felt toward, a bare kind being an interest.
 :REF_NP = VARIABLE|PRONOUN|REG_NP|PNAME
@@ -392,7 +418,7 @@ $kind(KIND)
 
 :Q_REG_NP = Q_NAMED_NP|Q_REL_NP
 
-:Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+:Q_NP = VARIABLE|PRONOUN|Q_REG_NP|DEF_NP|PNAME
 
 ; A question noun phrase that is not a bare name: "who is your brother" asks his name, while "who is
 ; Tom Hale" asks who he is (who-is, Questions.mgr).

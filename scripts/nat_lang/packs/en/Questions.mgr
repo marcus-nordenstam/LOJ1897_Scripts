@@ -124,6 +124,11 @@
 "what do you mean [|by that]"
 (what-meant ?_you @that)
 .
+; Which one he meant by what he said it is, the talk having named none or several: "Which window do you
+; mean?".
+"which $kind(KIND) do you mean"
+(what-meant ?_you $kind(KIND))
+.
 ; Which of two men the asker meant by a he or she that could be either: "The man? Or Walter?"
 "$one(NP) ++? Or $other(NP)"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))
@@ -811,6 +816,54 @@
 .
 "was $who(Q_NP) wearing a $article(KIND|/isa|prop)"
 (was-wearing $who(Q_NP) $article(KIND|/isa|prop) ?_then)
+.
+; Whether a door or window stood open: any of the ones out of a place - the one named, else the place
+; the talk is about, its there ("were any windows open in this room", "was a door open at three") - or
+; the one asked of ("was the window open", "is it open").
+"was [a|any] $kind(KIND|/isa|movable-barrier) open in $place(Q_NP) $when(WHEN)"
+(any-open $place(Q_NP) $kind(KIND|/isa|movable-barrier) $when(WHEN))
+.
+"was [a|any] $kind(KIND|/isa|movable-barrier) open in $place(Q_NP)"
+(any-open $place(Q_NP) $kind(KIND|/isa|movable-barrier) ?_then)
+.
+"was [a|any] $kind(KIND|/isa|movable-barrier) open $when(WHEN)"
+(any-open ?_there $kind(KIND|/isa|movable-barrier) $when(WHEN))
+.
+"was [a|any] $kind(KIND|/isa|movable-barrier) open"
+(any-open ?_there $kind(KIND|/isa|movable-barrier) ?_then)
+.
+"were any [of the|] $kind(KIND|/isa|movable-barrier) open in $place(Q_NP) $when(WHEN)"
+(any-open $place(Q_NP) $kind(KIND|/isa|movable-barrier) $when(WHEN))
+.
+"were any [of the|] $kind(KIND|/isa|movable-barrier) open in $place(Q_NP)"
+(any-open $place(Q_NP) $kind(KIND|/isa|movable-barrier) ?_then)
+.
+"were any [of the|] $kind(KIND|/isa|movable-barrier) open $when(WHEN)"
+(any-open ?_there $kind(KIND|/isa|movable-barrier) $when(WHEN))
+.
+"were any [of the|] $kind(KIND|/isa|movable-barrier) open"
+(any-open ?_there $kind(KIND|/isa|movable-barrier) ?_then)
+.
+"is [a|any] $kind(KIND|/isa|movable-barrier) open in $place(Q_NP)"
+(any-open $place(Q_NP) $kind(KIND|/isa|movable-barrier) @nothing)
+.
+"are any [of the|] $kind(KIND|/isa|movable-barrier) open in $place(Q_NP)"
+(any-open $place(Q_NP) $kind(KIND|/isa|movable-barrier) @nothing)
+.
+"is [a|any] $kind(KIND|/isa|movable-barrier) open"
+(any-open ?_there $kind(KIND|/isa|movable-barrier) @nothing)
+.
+"are any [of the|] $kind(KIND|/isa|movable-barrier) open"
+(any-open ?_there $kind(KIND|/isa|movable-barrier) @nothing)
+.
+"was $thing(Q_NP) open $when(WHEN)"
+(was-open $thing(Q_NP) $when(WHEN))
+.
+"was $thing(Q_NP) open"
+(was-open $thing(Q_NP) ?_then)
+.
+"is $thing(Q_NP) open"
+(was-open $thing(Q_NP) @nothing)
 .
 "when did $who(Q_NP) put [the|a|her|his|their] $article(KIND|/isa|prop) on"
 (when-began <put-on $who(Q_NP) $article(KIND|/isa|prop)>)

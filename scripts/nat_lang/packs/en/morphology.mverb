@@ -60,6 +60,10 @@ verb wish     /past = wished
 
 verb find  /pres = finds
 verb find  /past = found
+verb open /pres = opens
+verb open /past = opened
+verb close /pres = closes
+verb close /past = closed
 verb light /pres = lights
 verb light /past = lit
 

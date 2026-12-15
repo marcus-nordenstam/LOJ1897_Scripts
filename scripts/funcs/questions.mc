@@ -245,6 +245,23 @@
 (define-func was-wearing (?who ?article ?when)
   (prob {?who wear ?article ? /during ?when}))
 
+; Whether the door or window ?barrier stood open during ?when, or stands open now when ?when is
+; @nothing.
+(define-func was-open (?barrier ?when)
+  (flip (substantial ?when)
+        (prob {?barrier opening-status [k ajar] /during ?when})
+        (prob {?barrier /pres opening-status [k ajar]})))
+
+; Whether any of the doors or windows of ?kind out of ?place stood open during ?when (now, for
+; @nothing), of the ones @self has met: yes when he saw one open, no when he saw every one shut.
+(define-func any-open (?place ?kind ?when)
+  (bind @false ?open)
+  (for-each ?barrier (spatial ?place exits ?kind)
+    (bind (was-open ?barrier ?when) ?seen)
+    (cond (case (eq ?seen @true) (bind @true ?open) (break))
+          (case (and (neq ?seen @false) (eq ?open @false)) (bind ?seen ?open))))
+  ?open)
+
 ; More about ?kind: what the asker probes.
 (define-func probe-about (?kind)
   (formulaic probe ?kind))

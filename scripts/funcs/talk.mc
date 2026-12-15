@@ -1251,12 +1251,19 @@
 (define-func settle-heard-line (?talk ?line ?was)
   (bind (eq (bb-public-read-rec ?talk bbk-line ?line reply) owed) ?owed)
   (bind (line-wait ?line ?owed) ?wait)
-  (if (and (substantial ?was) (neq ?was identity) (or (unsubstantial ?wait) (eq ?wait identity)))
+  (bind (waits-on-identity ?was) ?was-identity)
+  (if (and (substantial ?was) (not ?was-identity)
+           (or (unsubstantial ?wait) (waits-on-identity ?wait)))
       (then
         (rehear-line ?line)
         (bind (line-wait ?line ?owed) ?wait)))
-  (if (neq ?wait ?was)
+  (if (flip (waits-on-identity ?wait) (not ?was-identity) (or ?was-identity (neq ?wait ?was)))
       (then (bb-public-write-rec ?talk bbk-line ?line (/waits-on ?wait)))))
+
+; (waits-on-identity ?wait) - the wait ?wait a line's record holds is on which man the line told
+; of, not on a reference its talk leaves unsaid.
+(define-func waits-on-identity (?wait)
+  (and (substantial ?wait) (matches ?wait identity)))
 
 ; (settle-line-to-me ?talk ?line) - the line ?line of ?talk, said to @self, is owed and waits for
 ; nothing more.
@@ -1311,7 +1318,7 @@
           (if (eq ?line.auxiliary @self)
               (then
                 (bind (bb-public-read-rec ?talk bbk-line ?line waits-on) ?reference)
-                (if (and (substantial ?reference) (neq ?reference identity)
+                (if (and (substantial ?reference) (not (waits-on-identity ?reference))
                          (none {@self wonder {?speaker means ? ?}}))
                     (then (begin-belief {@self wonder {?speaker means ?reference ?}})))))))))
 

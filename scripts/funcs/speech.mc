@@ -286,7 +286,7 @@
             (then (bb-public-write-rec ?talk bbk-line ?SAY (/reply owed))))
         (if (substantial ?wait)
             (then (bb-public-write-rec ?talk bbk-line ?SAY (/waits-on ?wait))))
-        (bind (and (substantial ?wait) (neq ?wait identity)) ?waits)))
+        (bind (and (substantial ?wait) (not (waits-on-identity ?wait))) ?waits)))
   ?waits)
 
 ; (wonder-told-identities ?line) - the men the statement ?line said to @self tells him of, known only
