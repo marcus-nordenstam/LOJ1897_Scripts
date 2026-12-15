@@ -10,8 +10,8 @@
   (tar [k human] @object)
   (duration procedural)
   (presentation
-    (anim-male Motion_Male_Idle_02)
-    (anim-female Motion_Female_Idle_01)
+    (anim-male male-idle)
+    (anim-female female-idle)
     (anim-flags pingpong reset randomize_start)
     (preroll 0.0) (in 0.2) (out 0.2))
   (init

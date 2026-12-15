@@ -14,7 +14,7 @@
     (cond (case (and (real-clock) (presented-lod)) procedural)
           (else (seconds 60 min))))
   (presentation
-    (anim Motion_Uni_Sitting_Talking_01)
+    (anim sitting-talking)
     (anim-flags loop reset)
     (state sitting)
     (preroll 0.0) (in 0.4) (out 0.4))
