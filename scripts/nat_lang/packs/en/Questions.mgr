@@ -638,6 +638,21 @@
 "[have you ever stolen anything|have you ever stolen from anyone|did you ever steal anything|have you stolen anything]"
 (stole ?_you ?)
 .
+; Who he knows to work at a trade: "do you know a pig farmer?", "do you know any pig farmers?", "who is the
+; lamplighter?".
+"do you know [a|an|any] $job(KIND|/isa|job)"
+(who-works-as ?_you $job(KIND|/isa|job))
+.
+"who is the $job(KIND|/isa|job)"
+(who-works-as ?_you $job(KIND|/isa|job))
+.
+; Whether he wrote a letter, and who did: "did you write this letter?".
+"did you write $doc(NP)"
+(wrote ?_you $doc(NP))
+.
+"who wrote $doc(NP)"
+(who-wrote $doc(NP))
+.
 "did you steal from $person(Q_NP)"
 (stole ?_you $person(Q_NP))
 .

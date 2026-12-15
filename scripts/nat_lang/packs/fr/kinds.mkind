@@ -65,6 +65,8 @@ cook            cuisinier
 cook.f          cuisinière
 farmer          fermier
 farmer.f        fermière
+pig-farmer      éleveur de porcs
+pig-farmer.f    éleveuse de porcs
 nurse           infirmière
 nurse.m         infirmier
 steward         intendant

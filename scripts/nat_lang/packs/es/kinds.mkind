@@ -116,6 +116,9 @@ cook.f             cocinera
 farmer             granjero
 farmer.m           granjero
 farmer.f           granjera
+pig-farmer         porquero
+pig-farmer.m       porquero
+pig-farmer.f       porquera
 
 nurse              enfermero
 nurse.m            enfermero

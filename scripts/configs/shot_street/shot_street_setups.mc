@@ -22,6 +22,16 @@
 (define-func lamplighter-victim-home ()
   (shot-street-home 3))
 
+; (lamplighter-former-fiancee-home) - the home of the woman the killer was engaged to: the first of the level's own
+; homes, past the terrace.
+(define-func lamplighter-former-fiancee-home ()
+  (bind @nothing ?lfh-home)
+  (for-each ?lfh-unit (env-entities [k unit])
+    (if (and (unsubstantial ?lfh-home) (not (is-a (spatial ?lfh-unit building /env) [k rowhouse])))
+        (then (bind ?lfh-unit ?lfh-home))))
+  (check (substantial ?lfh-home))
+  ?lfh-home)
+
 (include "../dialogue/arcs/lamplighter.mc")
 
 (define-list setups

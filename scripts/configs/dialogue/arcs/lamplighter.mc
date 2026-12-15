@@ -33,11 +33,29 @@
 ; How many of the killer's prints the pickaxe carries.
 (define-const k-lamplighter-killer-prints 3)
 
+; (lamplighter-days-ago ?days) - the instant ?days before now.
+(define-func lamplighter-days-ago (?days)
+  (- (time seconds) (seconds ?days d)))
+
+; How far off the passage's middle the threat and the bristle may lie, the pickaxe and the body taking its middle.
+(define-const k-lamplighter-litter-off-m 1.0)
+
+; What the killer demanded of his victim, in coins, and how long before the night he wrote it.
+(define-const k-lamplighter-threat-coins 20)
+(define-const k-lamplighter-threat-written-days 3)
+
+; How long ago the killer wrote the letter to his former fiancee that he never sent.
+(define-const k-lamplighter-unsent-written-days 12)
+
+; How long ago the killer and his fiancee were engaged, and how long ago she broke it off.
+(define-const k-lamplighter-engaged-days 500)
+(define-const k-lamplighter-jilted-days 150)
+
 ; (lamplighter-killer) - the man Elias saw come out of the passage, who killed there with the pickaxe:
-; a real townsman, tall and limping as Elias saw him, at home in (lamplighter-killer-home). Elias's
-; memory of him stays the stranger he glimpsed in the dim light.
+; Edwin Bowden, a real townsman, tall and limping as Elias saw him, at home in (lamplighter-killer-home).
+; Elias's memory of him stays the stranger he glimpsed in the dim light.
 (define-func lamplighter-killer ()
-  (setup-cast killer (make-human (lamplighter-killer-home) [k lower] [k male]))
+  (setup-cast killer (make-named-human (lamplighter-killer-home) [k male] [n Edwin Bowden]))
   (set-attr (setup-cast killer) height [k tall])
   (set-attr (setup-cast killer) lameness k-lamplighter-killer-lameness)
   (derive-gait (setup-cast killer)))
@@ -47,6 +65,103 @@
 (define-func lamplighter-victim ()
   (setup-cast victim (make-human (lamplighter-victim-home) [k lower] [k male])))
 
+; (lamplighter-former-fiancee) - the woman the killer was engaged to until she broke it off, at home in
+; (lamplighter-former-fiancee-home).
+(define-func lamplighter-former-fiancee ()
+  (setup-cast former-fiancee (make-human (lamplighter-former-fiancee-home) [k lower] [k female])))
+
+; (lamplighter-pig-farmer) - the killer keeps pigs for his living, and knows it.
+(define-func lamplighter-pig-farmer ()
+  (enter-mind (setup-cast killer))
+  (begin-belief {@self job (o /invent [k pig-farmer])})
+  (exit-mind))
+
+; (lamplighter-engagement ?who ?other) - in ?who's mind, ?who and ?other became engaged, and ?who knows ?other
+; by name; the bond.
+(define-func lamplighter-engagement (?who ?other)
+  (observe /omniscient ?other): ?le-other
+  (begin-belief {?le-other name (attr ?other name)})
+  (setup-as-of (lamplighter-days-ago k-lamplighter-engaged-days)
+    (seat-bond fiancee ?le-other)))
+
+; (lamplighter-jilted) - the killer and his fiancee were engaged until she broke it off, for she could not
+; stand his pigs: her bond to him ended with it, while his to her holds on, as a jilted man's does
+; (drivers/jilt-driver.mc). Each knows the other by name, and she knows where he lives and that he keeps pigs.
+(define-func lamplighter-jilted ()
+  (setup-cast killer): ?lj-killer
+  (setup-cast former-fiancee): ?lj-her
+  (enter-mind ?lj-killer)
+  (lamplighter-engagement ?lj-killer ?lj-her)
+  (exit-mind)
+  (enter-mind ?lj-her)
+  (lamplighter-engagement ?lj-her ?lj-killer): ?lj-bond
+  (observe /omniscient ?lj-killer): ?lj-him
+  (observe (lamplighter-killer-home)): ?lj-his-home
+  (begin-belief {?lj-him home ?lj-his-home})
+  (begin-belief {?lj-him job (o /invent [k pig-farmer])})
+  (setup-as-of (lamplighter-days-ago k-lamplighter-jilted-days)
+    (setup-implant-act {@self break-off ?lj-him} (lamplighter-days-ago k-lamplighter-jilted-days) /succ)
+    (end-belief ?lj-bond))
+  (exit-mind))
+
+; (lamplighter-wrote ?writer ?letter ?written) - ?writer remembers writing ?letter at ?written.
+(define-func lamplighter-wrote (?writer ?letter ?written)
+  (enter-mind ?writer)
+  (observe /omniscient ?letter): ?lw-letter
+  (setup-as-of ?written
+    (setup-implant-act {@self WRITE ?lw-letter} ?written /succ))
+  (exit-mind))
+
+; (lamplighter-letter ?kind ?spot ?writer ?said ?written) - a letter of ?kind lying at ?spot, ?said written on it in
+; ?writer's hand at ?written and addressed as ?said's riders give; he remembers writing it. The letter.
+(define-func lamplighter-letter (?kind ?spot ?writer ?said ?written)
+  (create-entity ?kind ?spot): ?ll-letter
+  (set-writing ?ll-letter (pen-by ?writer ?said (date ?written)))
+  (tolerate (msg-rider ?said addressee)): ?ll-to
+  (if (substantial ?ll-to) (then (set-attr ?ll-letter addressee ?ll-to)))
+  (lamplighter-wrote ?writer ?ll-letter ?written)
+  ?ll-letter)
+
+; (lamplighter-desk-spot ?kind ?home) - where a thing of ?kind is left lying in ?home: on a table of it, else on
+; the floor of the room he stands in at home.
+(define-func lamplighter-desk-spot (?kind ?home)
+  (bind @nothing ?lds-table)
+  (for-each ?lds-room (spatial ?home rooms /env)
+    (for-each ?lds-each (spatial ?lds-room contents [k table] /env)
+      (if (unsubstantial ?lds-table) (then (bind ?lds-each ?lds-table)))))
+  (cond (case (substantial ?lds-table) (find-spot ?kind [/on_top_of ?lds-table]))
+        (else (find-spot ?kind [/on_floor_of (stand-room ?home @nothing)]))))
+
+; (lamplighter-unsent-letter) - the letter the killer wrote his former fiancee and never sent, lying in his home:
+; "Dear <her>, I still miss you.", signed with his name.
+(define-func lamplighter-unsent-letter ()
+  (setup-cast killer): ?lu-killer
+  (attr (setup-cast former-fiancee) name): ?lu-to
+  (attr ?lu-killer name): ?lu-from
+  (msg /written {@i /pres emotion [k pining] @you} [/addressee ?lu-to /author ?lu-from]): ?lu-said
+  (lamplighter-letter [k letter] (lamplighter-desk-spot [k letter] (lamplighter-killer-home)) ?lu-killer ?lu-said
+                      (lamplighter-days-ago k-lamplighter-unsent-written-days)))
+
+; (lamplighter-threat ?passage ?lamp) - the unsigned, unaddressed letter the killer wrote his victim, lying in ?passage
+; by its lamp ?lamp beside the pickaxe, which holds the spot nearest it: he will kill him unless he pays him by the
+; night he dies.
+(define-func lamplighter-threat (?passage ?lamp)
+  (lamplighter-days-ago k-lamplighter-threat-written-days): ?lth-written
+  (day-interval (time seconds)): ?lth-due
+  (msg /written {@i terms @you (consequence -{@you pay @i <a-coin-pile k-lamplighter-threat-coins> /succ
+                                                      /during (between ?lth-written ?lth-due)}
+                                            {@i kill @you} ?lth-due)}): ?lth-said
+  (lamplighter-letter [k threat-letter]
+                      (find-spot [k threat-letter] [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
+                                 [/around ?passage] [/min_m 0.0] [/max_m k-lamplighter-litter-off-m])
+                      (setup-cast killer) ?lth-said ?lth-written))
+
+; (lamplighter-bristle ?passage ?lamp) - a bristle off the killer's pigs, lying in ?passage by its lamp ?lamp, beside
+; the dead man and the pickaxe.
+(define-func lamplighter-bristle (?passage ?lamp)
+  (create-entity [k pig-bristle] (find-spot [k pig-bristle] [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
+                                            [/around ?passage] [/min_m 0.0] [/max_m k-lamplighter-litter-off-m])))
+
 ; (lamplighter-printed) - the police have the prints of every man in the scene under his own name, the man Elias
 ; saw come out of the passage among them.
 (define-func lamplighter-printed ()
@@ -55,14 +170,19 @@
   (set-attr (setup-cast victim) printed-at (time seconds)))
 
 ; (lamplighter-cast) - Elias Pirouet, lower class, warm and steady, in the home the world gives him
-; (lamplighter-home), the killer and his victim, all printed by the police.
+; (lamplighter-home), the killer and his victim, all printed by the police, and the killer's former fiancee:
+; the killer a pig farmer, with an unsent letter to her in his home.
 (define-func lamplighter-cast ()
   (setup-cast lamplighter (make-named-human (lamplighter-home) [k male] [n Elias Pirouet]))
   (setup-spawn-file (setup-cast lamplighter) "Lamplighter_3.spawn")
   (lamplighter-killer)
   (lamplighter-victim)
+  (lamplighter-former-fiancee)
   (lamplighter-printed)
   (initialize-minds)
+  (lamplighter-pig-farmer)
+  (lamplighter-jilted)
+  (lamplighter-unsent-letter)
   (set-attr (setup-cast lamplighter) compassion 0.75)
   (set-attr (setup-cast lamplighter) psychopathy 0.1)
   (set-attr (setup-cast lamplighter) machiavellianism 0.2)
@@ -141,6 +261,8 @@
   (lamplighter-places): ?ln-places
   (lamplighter-pickaxe (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-weapon
   (lamplighter-dead ?named (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-victim
+  (lamplighter-threat (nth 1 ?ln-places) (nth 4 ?ln-places))
+  (lamplighter-bristle (nth 1 ?ln-places) (nth 4 ?ln-places))
   (enter-mind (setup-cast lamplighter))
   (begin-belief {@self job (o [k lamplighter] {org (o /invent [k town-org] [n Port Christie])} {job-id 1})})
   (observe (nth 0 ?ln-places)): ?ln-bond

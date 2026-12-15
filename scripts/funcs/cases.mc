@@ -29,7 +29,7 @@
   ?fpl-place)
 
 ; (stamp-find ?evidence ?lying) - ?evidence is found now, where ?lying lies, unless it was found before or is no
-; thing a find is kept of.
+; thing a find is kept of. A thing is found where it is picked up: never in a hand or about a man.
 (define-func stamp-find (?sf-evidence ?sf-lying)
   (if (and (has-attr ?sf-evidence found-at) (unsubstantial (attr ?sf-evidence found-at)))
       (then
@@ -37,10 +37,25 @@
         (bind (found-place ?sf-lying) ?sf-place)
         (if (substantial ?sf-place) (then (set-attr ?sf-evidence found-on ?sf-place))))))
 
-; (file-evidence ?thing ?box) - ?thing is found and filed in the case's evidence box ?box.
+; (file-evidence ?thing ?box) - ?thing is filed in the case's evidence box ?box, out of sight: found now if it is taken
+; from where it lies, else let go of by whoever held it, a man who had it stowed about him among them.
 (define-func /file-evidence file-evidence (?fe-thing ?fe-box)
-  (stamp-find ?fe-thing ?fe-thing)
+  (if (substantial (spatial ?fe-thing gripped-by /env))
+      (then (spatial-write ?fe-thing gripped-by @nothing /env))
+      (else (stamp-find ?fe-thing ?fe-thing)))
   (spatial-write ?fe-thing in-stack ?fe-box /env)
+  (set-hidden ?fe-thing @true)
+  @true)
+
+; (picked-up ?thing) - the player picks ?thing up where it lies: it is found now, there, unless it was found before.
+(define-func /picked-up picked-up (?pu-thing)
+  (stamp-find ?pu-thing ?pu-thing)
+  @true)
+
+; (take-evidence ?thing ?taker) - ?thing comes out of its evidence box and is stowed about ?taker, out of sight.
+(define-func /take-evidence take-evidence (?te-thing ?te-taker)
+  (spatial-write ?te-thing gripped-by ?te-taker /env)
+  (set-hidden ?te-thing @true)
   @true)
 
 ; (lift-print ?thing ?index ?box) - print ?index of ?thing's fingerprints is lifted onto a card, found where
@@ -94,3 +109,17 @@
 (define-func /found-at found-at (?fa-thing)
   (cond (case (has-attr ?fa-thing found-at) (attr ?fa-thing found-at))
         (else @nothing)))
+
+; Where a thing pointed at as it is said sits in its (this <thing> <kind>).
+(define-const k-pointed-thing-field 1)
+
+; (told-wrote ?speaker ?msg) - the thing the line ?msg ?speaker said where the player heard it tells him ?speaker
+; wrote: his yes to the player's asking whether he wrote it ("did you write this letter?"); @nothing for any other
+; line.
+(define-func /told-wrote told-wrote (?speaker ?msg)
+  (bind (asked-clause ?msg) ?tw-asked)
+  (cond (case (not (is-clause ?tw-asked)) @nothing)
+        (case (not (and (eq ?tw-asked.subject ?speaker) (eq ?tw-asked.label WRITE))) @nothing)
+        (case (neq (head (msg-sentences ?msg)) @true) @nothing)
+        (case (matches ?tw-asked.target (this ?..)) (nth k-pointed-thing-field ?tw-asked.target))
+        (else ?tw-asked.target)))

@@ -165,6 +165,9 @@
         (evidence-box
           (.decorations (.spatials items))
           (.population (.cap 64))))
+      ; A loose fibre a man leaves where he has been, off his clothes or his trade.
+      (fibre (.flags totable)
+        (.. pig-bristle))
       ; Currency - the unit a coin pile counts: cash is a pile whose content-kind is coin.
       (coin (.price 1) (.flags totable))
       ; Worn things. A garment binds to a wearable socket of the body (tops, bottoms,
@@ -433,6 +436,8 @@
           ; the covert letter channel. Its own kind so the per-kind
           ; cache caps don't share a budget with conspiracy letters.
           (.. blackmail-note)
+          ; What the writer will do to the reader unless he does as it says: a terms sentence.
+          (.. threat-letter)
           ; A victim's report to the police station: sentence 1 the
           ; crime that befell them (the grievance act), sentence 2 -
           ; when the wrongdoer is known - {victim suspect culprit}.
