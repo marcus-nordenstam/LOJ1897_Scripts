@@ -16,6 +16,7 @@
 
 "$pname(PNAME)"
 (o $pname(PNAME))
+:: realize-only
 .
 
 "故 $pname(PNAME)"

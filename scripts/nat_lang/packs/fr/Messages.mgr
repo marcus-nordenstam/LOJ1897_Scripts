@@ -29,3 +29,7 @@ $form(FORM)
 "dans $where(ADDRESS)"
 (msg [address $where(ADDRESS) room $room(KIND)])
 .
+
+"$np(NP)"
+(msg $np(NP))
+.

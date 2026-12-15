@@ -24,6 +24,7 @@
 ; A named object such as "Anna Andersson"
 "$pname(PNAME)"
 (o $pname(PNAME))
+:: realize-only
 .
 
 ; "the late Anna Andersson" - utterable_msg emits this form for a referent
@@ -104,6 +105,14 @@
 
 "$pname(PNAME) ++s $rel(REL)"
 (o /known {$pname(PNAME) /ever $rel(REL) @o})
+.
+
+"kvinnan"
+(o /known [k human] {@o /pres gender [k female]})
+.
+
+"mannen"
+(o /known [k human] {@o /pres gender [k male]})
 .
 
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME

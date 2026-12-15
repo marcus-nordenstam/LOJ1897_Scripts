@@ -82,6 +82,22 @@
 (what-meant ?_you @that)
 :: parse-only
 .
+"누구 말씀이세요"
+(what-meant ?_you [k human])
+:: realize-only
+.
+"누구 [말씀이세요|말이에요]"
+(what-meant ?_you [k human])
+:: parse-only
+.
+"어느 $kind(KIND) 말씀이세요"
+(what-meant ?_you $kind(KIND))
+:: realize-only
+.
+"어느 $kind(KIND) [말씀이세요|말이에요]"
+(what-meant ?_you $kind(KIND))
+:: parse-only
+.
 "$one(NP) ++{이요|요}? 아니면 $other(NP) ++{이요|요}"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))
 :: realize-only

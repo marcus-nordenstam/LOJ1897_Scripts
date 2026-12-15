@@ -12,6 +12,7 @@
 
 "$pname(PNAME)"
 (o $pname(PNAME))
+:: realize-only
 .
 
 "der verstorbene $pname(PNAME)"
@@ -79,6 +80,13 @@
 (o /known {$pname(PNAME) /ever $rel(REL) @o})
 .
 
+"die Frau"
+(o /known [k human] {@o /pres gender [k female]})
+.
+
+"[der|den|dem] Mann"
+(o /known [k human] {@o /pres gender [k male]})
+.
 
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
 

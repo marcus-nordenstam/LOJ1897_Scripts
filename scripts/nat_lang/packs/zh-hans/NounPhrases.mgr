@@ -12,6 +12,7 @@
 
 "$pname(PNAME)"
 (o $pname(PNAME))
+:: realize-only
 .
 
 "已故 的 $pname(PNAME)"
@@ -62,6 +63,14 @@
 
 "$pname(PNAME) 的 $rel(REL)"
 (o /known {$pname(PNAME) /ever $rel(REL) @o})
+.
+
+"那个 女人"
+(o /known [k human] {@o /pres gender [k female]})
+.
+
+"那个 男人"
+(o /known [k human] {@o /pres gender [k male]})
 .
 
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME

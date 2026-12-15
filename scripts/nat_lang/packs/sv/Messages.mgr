@@ -18,3 +18,7 @@ $form(FORM)
 "$st(ST)"
 (msg $st(ST))
 .
+
+"$np(NP)"
+(msg $np(NP))
+.

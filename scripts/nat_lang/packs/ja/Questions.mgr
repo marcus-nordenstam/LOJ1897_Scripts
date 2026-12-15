@@ -60,6 +60,12 @@
 "どういう 意味 です か"
 (what-meant ?_you @that)
 .
+"誰 の こと です か"
+(what-meant ?_you [k human])
+.
+"どの $kind(KIND) の こと です か"
+(what-meant ?_you $kind(KIND))
+.
 "$one(NP) です か ++？ それとも $other(NP) です か"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))
 :: realize-only

@@ -18,6 +18,7 @@
 
 "$pname(PNAME)"
 (o $pname(PNAME))
+:: realize-only
 .
 
 "$pname(PNAME) ผู้ ล่วงลับ"

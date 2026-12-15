@@ -51,6 +51,9 @@
 "vad menar du [med det|]"
 (what-meant ?_you @that)
 .
+"vem menar du"
+(what-meant ?_you [k human])
+.
 "$one(NP) ++? Eller $other(NP)"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))
 :: realize-only

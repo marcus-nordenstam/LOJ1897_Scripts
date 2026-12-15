@@ -74,15 +74,6 @@ _
 (o [k human] {@o /pres gender [k male]})
 .
 
-; One the talk has named already, said again by what was said of him: "the man", "the woman".
-"the woman"
-(o /known [k human] {@o /pres gender [k female]})
-.
-
-"the man"
-(o /known [k human] {@o /pres gender [k male]})
-.
-
 ; A man come upon dead, introduced to one not taken to know him: "I have found a body in Cooper's Passage".
 "a body"
 (o [k human] {@o /pres condition [k dead]})
@@ -316,6 +307,15 @@ $kind(KIND)
 ; for the one of that kind the talk has named, and asks which when it has named none or several. A place
 ; said as "this" is the one of its kind both stand in: "this room", "this house".
 :DEF_NP
+
+; One the talk has named already, said again by what was said of him: "the man", "the woman".
+"the woman"
+(o /known [k human] {@o /pres gender [k female]})
+.
+
+"the man"
+(o /known [k human] {@o /pres gender [k male]})
+.
 
 "the $kind(KIND)"
 (o /known $kind(KIND))

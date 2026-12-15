@@ -55,6 +55,9 @@
 "was meinen Sie [damit|]"
 (what-meant ?_you @that)
 .
+"wen meinen Sie"
+(what-meant ?_you [k human])
+.
 "$one(NP) ++? Oder $other(NP)"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))
 :: realize-only

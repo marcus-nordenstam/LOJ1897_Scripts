@@ -97,6 +97,16 @@
 (what-meant ?_you @that)
 :: parse-only
 .
+"¿A quién se refiere"
+(what-meant ?_you [k human])
+.
+"¿A qué $kind(KIND) se refiere"
+(what-meant ?_you $kind(KIND))
+.
+"[a quién|a quien|¿a quien] [se refiere|te refieres]"
+(what-meant ?_you [k human])
+:: parse-only
+.
 "¿Cuál de los dos ++, $one(NP) o $other(NP)"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))
 :: realize-only

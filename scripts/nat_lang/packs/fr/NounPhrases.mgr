@@ -12,6 +12,7 @@
 
 "$pname(PNAME)"
 (o $pname(PNAME))
+:: realize-only
 .
 
 "feu $pname(PNAME)"

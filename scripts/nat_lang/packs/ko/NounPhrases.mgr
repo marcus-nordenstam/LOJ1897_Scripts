@@ -15,6 +15,7 @@
 
 "$pname(PNAME)"
 (o $pname(PNAME))
+:: realize-only
 .
 
 "고 $pname(PNAME)"

@@ -53,6 +53,12 @@
 "您 是 什么 意思"
 (what-meant ?_you @that)
 .
+"您 是 指 谁"
+(what-meant ?_you [k human])
+.
+"您 是 指 哪个 $kind(KIND)"
+(what-meant ?_you $kind(KIND))
+.
 "您 是 说 $one(NP) ， 还是 $other(NP)"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))
 :: realize-only

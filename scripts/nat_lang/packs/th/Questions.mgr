@@ -38,6 +38,12 @@
 "หมายถึง อะไร"
 (what-meant ?_you @that)
 .
+"หมายถึง ใคร"
+(what-meant ?_you [k human])
+.
+"หมายถึง $kind(KIND) ไหน"
+(what-meant ?_you $kind(KIND))
+.
 "หมายถึง $one(NP) หรือ $other(NP)"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))
 :: realize-only

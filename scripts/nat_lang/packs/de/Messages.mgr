@@ -21,3 +21,7 @@ $form(FORM)
 (msg @unknown)
 :: parse-only
 .
+
+"$np(NP)"
+(msg $np(NP))
+.
