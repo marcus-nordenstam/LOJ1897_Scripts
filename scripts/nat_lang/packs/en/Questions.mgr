@@ -124,8 +124,11 @@
 "what do you mean [|by that]"
 (what-meant ?_you @that)
 .
-; Which one he meant by what he said it is, the talk having named none or several: "Which window do you
-; mean?".
+; Which one he meant by what he said it is, the talk having named none or several: "Who do you mean?",
+; "Which window do you mean?".
+"who do you mean"
+(what-meant ?_you [k human])
+.
 "which $kind(KIND) do you mean"
 (what-meant ?_you $kind(KIND))
 .

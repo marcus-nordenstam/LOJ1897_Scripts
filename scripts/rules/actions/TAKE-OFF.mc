@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; TAKE-OFF - @self takes ?article off into ?hand: it leaves the things he wears, worn on nothing, and he
+; TAKE-OFF - @self takes ?article off into ?hand: it leaves the things he wears, worn on no part, and he
 ; holds it in that hand. PUT-ON undone; what a look reads off him changes with it.
 ; ----------------------------------------------------------------------------
 
@@ -13,7 +13,7 @@
     (check (spatial @self can-reach ?article /env))
     (check (empty (spatial ?hand grip /env)))
     (remove-attr-item @self wear ?article)
-    (set-attr ?article worn-on @nothing)
+    (set-attr ?article worn-on @unassigned)
     (grip-into-hand ?article ?hand)
     (if (presented-lod)
         (then (attach-to-socket ?article @self (side ?hand))))
