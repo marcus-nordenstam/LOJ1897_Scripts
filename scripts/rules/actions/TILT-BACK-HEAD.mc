@@ -8,6 +8,6 @@
   (motor head-motor)
   (tar @excl)
   (presentation
-    (anim right_drink)
+    (anim right-drink)
     (anim-flags loop reset)
     (preroll 0.0) (in 0.3) (out 0.7)))

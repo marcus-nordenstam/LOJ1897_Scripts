@@ -13,8 +13,8 @@
   (tar @excl)
   (duration procedural)
   (presentation
-    (anim-male Motion_Male_Idle_02)
-    (anim-female Motion_Female_Idle_01)
+    (anim-male male-idle)
+    (anim-female female-idle)
     (anim-flags pingpong reset randomize_start)
     (delib-turn-speed 6.0)
     (preroll 0.0) (in 0.0) (out 0.0))

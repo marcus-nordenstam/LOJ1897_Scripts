@@ -8,6 +8,6 @@
   (motor head-motor)
   (tar @excl)
   (presentation
-    (anim hang_head)
+    (anim hang-head)
     (anim-flags loop reset)
     (preroll 0.0) (in 0.2) (out 0.2)))

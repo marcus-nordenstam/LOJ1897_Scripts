@@ -105,7 +105,7 @@
 (define-bounds container (radii 0.125 0.125 0.125))
 (define-bounds cup (radii 0.045 0.05 0.045))
 (define-bounds jewelry-box (radii 0.1 0.05 0.075))
-(define-bounds evidence-box (radii 0.35 0.25 0.25))
+(define-bounds fingerprint-lift (radii 0.05 0.002 0.075))
 (define-bounds broom (radii 0.15 0.7 0.04))
 (define-bounds chamber-pot (radii 0.14 0.1 0.14))
 (define-bounds cooking-pot (radii 0.15 0.125 0.15))
