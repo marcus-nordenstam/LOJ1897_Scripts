@@ -47,13 +47,21 @@
 (define-func lamplighter-victim ()
   (setup-cast victim (make-human (lamplighter-victim-home) [k lower] [k male])))
 
+; (lamplighter-printed) - the police have the prints of every man in the scene under his own name, the man Elias
+; saw come out of the passage among them.
+(define-func lamplighter-printed ()
+  (set-attr (setup-cast lamplighter) printed-at (time seconds))
+  (set-attr (setup-cast killer) printed-at (time seconds))
+  (set-attr (setup-cast victim) printed-at (time seconds)))
+
 ; (lamplighter-cast) - Elias Pirouet, lower class, warm and steady, in the home the world gives him
-; (lamplighter-home), the killer and his victim.
+; (lamplighter-home), the killer and his victim, all printed by the police.
 (define-func lamplighter-cast ()
   (setup-cast lamplighter (make-named-human (lamplighter-home) [k male] [n Elias Pirouet]))
   (setup-spawn-file (setup-cast lamplighter) "Lamplighter_3.spawn")
   (lamplighter-killer)
   (lamplighter-victim)
+  (lamplighter-printed)
   (initialize-minds)
   (set-attr (setup-cast lamplighter) compassion 0.75)
   (set-attr (setup-cast lamplighter) psychopathy 0.1)

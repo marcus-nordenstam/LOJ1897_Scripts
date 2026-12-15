@@ -65,7 +65,7 @@
                    condition pregnant-when sexual-orient fatigue hunger adrenaline sleepiness appetite strain tedium social-hunger pain
                    openness intellect industriousness orderliness enthusiasm assertiveness compassion politeness
                    volatility withdrawal devoutness narcissism machiavellianism psychopathy sadism strength dexterity
-                   agility endurance eyesight pregnant-by awareness internment carrying-cash-pile wear)
+                   agility endurance eyesight pregnant-by awareness internment carrying-cash-pile wear printed-at)
             (.structs left-hand right-hand head left-eye right-eye mouth torso))
           (human-npc
             (.decorations
@@ -145,8 +145,12 @@
       (.decorations
         (.spatials gripped-by grip space in-stack bounds)
         (.attrs variant birth-date color condition writing title addressee
-               addressee-duty destination blemishes fingerprints scribbles worn-on))
+               addressee-duty destination blemishes fingerprints scribbles worn-on found-on found-at))
       (.population (.cap 32768) (.flags blocks-spots non-occluder presented))
+      ; A print lifted off a thing and filed in a case's evidence box (funcs/cases.mc).
+      (fingerprint-lift
+        (.decorations (.attrs lifted-from print-index))
+        (.population (.cap 1024)))
       (container (.flags totable)
         (.. drinking-glass)
         ; Table-service vessels - the poison-delivery layer's concrete

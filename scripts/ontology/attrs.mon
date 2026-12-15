@@ -389,6 +389,15 @@
 ; gripped it three times is there three times. Unseen until dusted: the host's fingerprint brush
 ; reveals exactly these.
 (.attr fingerprints (.type entity array 8 overwrite-last) (.flags imperceptible fingerprints))
+; Where and when a piece of evidence was found, stamped once, when it first went to a case's evidence box
+; or had a print lifted from it (funcs/cases.mc): the road or building it lay on.
+(.attr found-on (.type entity) (.flags imperceptible))
+(.attr found-at (.type seconds) (.flags imperceptible))
+; A lift's print: the thing it was lifted from and its place among that thing's fingerprints.
+(.attr lifted-from (.type entity) (.flags imperceptible))
+(.attr print-index (.type int) (.range 0 7) (.flags imperceptible))
+; When the police took a man's prints; unassigned while they never have.
+(.attr printed-at (.type seconds) (.flags imperceptible))
 ; The day a body part was last wounded, which its wounds heal from (funcs/wounds.mc).
 (.attr wounded-at (.type date) (.state-flags-tar @excl) (.flags imperceptible))
 
