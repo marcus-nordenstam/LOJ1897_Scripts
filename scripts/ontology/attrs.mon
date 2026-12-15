@@ -17,11 +17,11 @@
 ; tells a newborn by it.
 (.attr parentless (.type int) (.range 0 1) (.flags imperceptible))
 
-; A person's name: KNOWN, not felt (int-per reason), and never seen on him (ext-per
+; A person's name: KNOWN, not felt (int-per rsn), and never seen on him (ext-per
 ; imperceptible) - a stranger's name is learned by being told it. Among physical things only a
 ; human carries one: an org's name is a belief about it, a place's is in its address and a
 ; document's is its title.
-(.attr name (.type name) (.spec-attr name) (.int-per reason) (.ext-per imperceptible) (.describe-in opening))
+(.attr name (.type name) (.spec-attr name) (.int-per rsn) (.ext-per imperceptible) (.describe-in opening))
 
 ; Spatial
 ; Bounds are DECLARED per-archetype via (spatial bounds) and live in the env's
