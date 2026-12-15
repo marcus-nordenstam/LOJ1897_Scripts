@@ -128,14 +128,14 @@
     (on flirtation (flirt-reply ?speaker))
     (on smalltalk (smalltalk-reply (what-talk @self)))
     (on tidings (tidings-reply ?speaker))
-    (on farewell (formulaic response farewell))
+    (on farewell (formulaic [k farewell-response]))
     (on statement (statement-reply ?line))
     (else @nothing)))
 
 ; (tidings-reply ?speaker) - what @self answers ?speaker's tidings with: their receipt. His own news he
 ; tells only when asked (tasks/tell-news-task.mc).
 (define-func tidings-reply (?speaker)
-  (formulaic response receipt))
+  (formulaic [k receipt-response]))
 
 ; (smalltalk-reply ?talk) - what @self answers a remark with in ?talk: his own remark, building on
 ; it, or having none, agreement.
@@ -143,14 +143,14 @@
   (bind (smalltalk-line ?talk) ?remark)
   (if (substantial ?remark)
       (then ?remark)
-      (else (formulaic response agree))))
+      (else (formulaic [k agree-response]))))
 
 ; (flirt-reply ?partner) - what @self answers a flirt of ?partner's with, his motives choosing: a flirt
 ; back to one he fancies, a rebuff - heard as the slight it is - to one he dislikes, else flattered.
 (define-func flirt-reply (?partner)
-  (cond (case (substantial (any {@self fancy|desire|crave ?partner})) (formulaic return-compliment))
-        (case (substantial (any {@self dislike|detest ?partner})) (formulaic manners-refusal))
-        (else (formulaic response flattered))))
+  (cond (case (substantial (any {@self fancy|desire|crave ?partner})) (formulaic [k return-compliment]))
+        (case (substantial (any {@self dislike|detest ?partner})) (formulaic [k manners-refusal]))
+        (else (formulaic [k flattered-response]))))
 
 ; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: one line for every question
 ; it asks (answer-all), else its one question's answer (answer-one).
@@ -188,7 +188,7 @@
   (bind (asked-in (msg-content ?qs ?partner)) ?searched)
   (cond
     (case (and (matches ?qs (qs (news-for ?..))) (unsubstantial ?answer))
-      (formulaic response no-news))
+      (formulaic [k no-news-response]))
     (case (and (is-clause ?searched) (matches ?searched.label job) (is-object ?answer))
       (answer-as-sure (msg /utterable /reply {?searched.subject job ?answer}) ?qs ?partner))
     (case (matches ?answer (msg ?..))

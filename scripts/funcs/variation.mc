@@ -13,7 +13,7 @@
 ; a report said to him by his title.
 (define-func line-address (?line ?listener)
   (cond (case (or (not (is-object ?listener)) (is-a ?listener [k talk])) @nothing)
-        (case (or (matches ?line (formulaic opening-phrase urgent ?..)) (matches ?line (formulaic addressed ?..)))
+        (case (or (matches ?line (formulaic [k urgent-opening] ?..)) (matches ?line (formulaic [k addressed] ?..)))
               @nothing)
         (else (vocative ?listener))))
 

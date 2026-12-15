@@ -53,12 +53,11 @@
 
 ; (leave-taking-line ?msg) - ?msg takes leave of a talk, in any of the ways a man does.
 (define-func leave-taking-line (?msg)
-  (or (matches ?msg (formulaic leave-taking ?..))
-      (matches ?msg (formulaic rebuff-leave-taking ?..))))
+  (matches ?msg (formulaic [k leave-taking] ?..)))
 
 ; (farewell-line ?msg) - ?msg is a goodbye: a leave-taking, or a goodbye bid back to one.
 (define-func farewell-line (?msg)
-  (or (leave-taking-line ?msg) (matches ?msg (formulaic response farewell))))
+  (or (leave-taking-line ?msg) (matches ?msg (formulaic [k farewell-response]))))
 
 ; (closing-left-s ?talk) - the seconds left of the closing of ?talk, talked out: k-farewell-wait-s from
 ; the start of his plain goodbye to it, all of them while he has not begun it.

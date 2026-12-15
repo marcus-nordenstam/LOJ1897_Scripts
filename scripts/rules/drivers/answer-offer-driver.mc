@@ -22,13 +22,13 @@
           (declare-utility (utility-band ?reason) (utility-value ?reason))
           (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail [/activity (what-exchange ?giver)])))
         (try
-          (when (and (hush-offer ?giver) (honest)))
+          (when (and (hush-offered ?giver) (honest)))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?giver (formulaic offer-refusal hush)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?giver (formulaic [k hush-offer-refusal])} /quit-trying-on-fail)))
         (try
           (when (averse-hailer ?giver))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?giver (formulaic offer-refusal averse)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?giver (formulaic [k averse-offer-refusal])} /quit-trying-on-fail)))
         (try
           (bind (offer-utility ?giver) ?utility)
           (declare-utility (utility-band ?utility) (utility-value ?utility))

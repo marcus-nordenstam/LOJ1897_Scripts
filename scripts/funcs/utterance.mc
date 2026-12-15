@@ -139,7 +139,7 @@
       (bind (refused-with-reason ?costly ?listener) ?reasoned)
       (if (substantial ?reasoned)
           (then (bind (better ?best [(as-reply-to ?reasoned ?asked) (* k-norm-reason-suspicion ?refusal) []]) ?best)))
-      (bind (better ?best [(as-reply-to (formulaic rebuff answer) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []])
+      (bind (better ?best [(as-reply-to (formulaic [k answer-rebuff]) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []])
             ?best)
       (bind (better ?best [(ignorance-lie ?draft) (+ ?lie (ignorance-suspicion ?draft ?refusal)) ?costly]) ?best)
       (if (said-yes ?draft)
@@ -153,7 +153,7 @@
                 (for-each ?alibi (opportunity-explanations ?costly ?listener)
                   (bind (better ?best (scored-lie (msg-keeping ?draft ?alibi) ?listener ?lie ?exposure ?costly)) ?best))))
       (if (unsourced-sighting ?asked)
-          (then (bind (better ?best [(as-reply-to (qs /utterable (source-teller @self who @that)) ?asked) (bluff-call-cost) []]) ?best)))
+          (then (bind (better ?best [(as-reply-to (qs /utterable (source-teller @self [k who-question] @that)) ?asked) (bluff-call-cost) []]) ?best)))
       (for-each ?excuse (innocent-explanations ?costly ?listener)
         (bind (better ?best (scored-lie (msg-keeping ?draft [?excuse]) ?listener ?lie ?exposure ?costly)) ?best))
       (bind (shaded-line ?draft ?costly) ?shaded)
@@ -331,7 +331,7 @@
 ; (refusal-line ?asked ?audience) - how @self refuses the question ?asked: "I'd rather not say", or,
 ; asked the same again by a man he refused it before, closing it in words (refused-before).
 (define-func refusal-line (?asked ?audience)
-  (flip (refused-before ?asked ?audience) (formulaic refusal closed) (formulaic refusal answer)))
+  (flip (refused-before ?asked ?audience) (formulaic [k closed-refusal]) (formulaic [k answer-refusal])))
 
 ; (refused-before ?asked ?audience) - @self refused, in the talk he is in, a question that asked what
 ; ?asked asks of one of those ?audience reaches.
@@ -344,7 +344,7 @@
       (then (for-each ?line (bb-public-read-keys ?talk bbk-line)
               (if (and (is-belief ?line) (eq ?line.subject @self)
                        (or (holds-item ?hearers ?line.auxiliary) (eq ?line.auxiliary ?talk))
-                       (matches ?line.target (formulaic refusal ?..)))
+                       (matches ?line.target (formulaic [k question-refusal] ?..)))
                   (then
                     (bind (replied-to ?line.target) ?before)
                     (if (and (is-belief ?before) (neq ?before ?asked) (matches ?before.target ?question))
@@ -457,8 +457,8 @@
       (bind (max ?secret (secret-cost ?belief ?listener)) ?secret)
       (bind (max ?improper (indecorum-cost ?belief ?listener ?audience)) ?improper))
     (bind (max ?dead (ill-of-dead-cost ?belief)) ?dead))
-  (cond (case (and (> ?dead ?secret) (>= ?dead ?improper)) (formulaic refusal speak_ill_of_dead))
-        (case (> ?improper ?secret) (formulaic refusal decorum))
+  (cond (case (and (> ?dead ?secret) (>= ?dead ?improper)) (formulaic [k speak-ill-of-dead-refusal]))
+        (case (> ?improper ?secret) (formulaic [k decorum-refusal]))
         (else @nothing)))
 
 ; (rebuff-cost ?costly ?audience ?refusal ?sober) - what denying that he may ask costs @self, the

@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; answer-hail (driver). A hail - a (formulaic opening-phrase ..) said to @self to its end by a man
+; answer-hail (driver). A hail - a (formulaic [k opening-phrase] ..) said to @self to its end by a man
 ; in a talk (funcs/talk.mc) - is ALWAYS answered. Taking it up is never unbeatable: it competes with what
 ; he is doing at its real price, which a reason sets high (reason-utility) - he means to speak to the
 ; hailer (a line of his to him, a take-up begun, a task of his toward him), the hailer obliges him (an
@@ -86,7 +86,7 @@
           (declare-utility unbeatable)
           (effects
             (bind (under-way (left-for ?talk)) ?reason)
-            (maintain-proposal {@self turn-down ?speaker (formulaic refusal ?reason)} /quit-trying-on-fail)))
+            (maintain-proposal {@self turn-down ?speaker (formulaic [k excused-refusal] ?reason)} /quit-trying-on-fail)))
         (try
           (when (answers-by-reason ?speaker))
           (bind (reason-utility ?speaker) ?reason)
@@ -95,15 +95,15 @@
         (try
           (when (and (averse-hailer ?speaker) (retorts-to ?speaker)))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic rebuff)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [k hail-rebuff])} /quit-trying-on-fail)))
         (try
           (when (averse-hailer ?speaker))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal busy)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [k busy-refusal])} /quit-trying-on-fail)))
         (try
           (when (substantial (any {@self company [k crowded]})))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic refusal weary)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [k weary-refusal])} /quit-trying-on-fail)))
         (try
           (bind (hail-utility ?speaker) ?utility)
           (declare-utility (utility-band ?utility) (utility-value ?utility))

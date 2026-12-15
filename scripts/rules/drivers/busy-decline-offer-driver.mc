@@ -17,4 +17,4 @@
       (declare-utility unbeatable)
       (effects
         (bind (under-way ?away) ?reason)
-        (maintain-proposal {@self turn-down ?giver (formulaic offer-refusal ?reason)} /quit-trying-on-fail)))))
+        (maintain-proposal {@self turn-down ?giver (formulaic [k excused-offer-refusal] ?reason)} /quit-trying-on-fail)))))

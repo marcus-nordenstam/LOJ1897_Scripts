@@ -374,7 +374,7 @@
   (bind (debug-to-mind ?hailed) ?partner)
   (setup-implant-act {@self hail ?partner} (inv-ago 1500) /fail)
   (setup-implant-act {@self take-up ?partner} (inv-ago 1000) /fail)
-  (setup-implant-act {@self turn-down ?partner (formulaic refusal busy)} (inv-ago 600) /succ)
+  (setup-implant-act {@self turn-down ?partner (formulaic [k busy-refusal])} (inv-ago 600) /succ)
   (exit-mind))
 
 ; (inv-selftest-i10 ?hailer ?hailed) - I10: ?hailed took leave of ?hailer, in a talk the two were in,
@@ -409,7 +409,7 @@
   (enter-mind ?decliner)
   (bind (setup-implant-act {@self rest (spatial @self unit)} (inv-ago 60) /succ) ?rest)
   (bind (under-way ?rest) ?reason)
-  (setup-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic refusal ?reason)} (inv-ago 20) /succ)
+  (setup-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic [k excused-refusal] ?reason)} (inv-ago 20) /succ)
   (exit-mind))
 
 ; (inv-what-hailer ?hailed) - a man with a hail of ?hailed under way, or @nothing.

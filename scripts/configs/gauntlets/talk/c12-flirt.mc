@@ -125,7 +125,7 @@
 ; (answered-flirt ?other) - in a mind: ?other flirted with @self, and @self responded to it.
 (define-func answered-flirt (?other)
   (bind @false ?answered)
-  (for-each ?line (every {?other SAY (formulaic compliment) @self /past})
+  (for-each ?line (every {?other SAY (formulaic [k compliment]) @self /past})
     (if (replied-by-me ?line)
         (then (bind @true ?answered) (break))))
   ?answered)

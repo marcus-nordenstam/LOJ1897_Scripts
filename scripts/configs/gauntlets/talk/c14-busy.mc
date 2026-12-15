@@ -92,7 +92,7 @@
 (define-func c14-paid-back (?cook ?lodger)
   (enter-mind ?cook)
   (bind (debug-to-mind ?lodger) ?his)
-  (bind (any {@self SAY (formulaic wanted-word ?..) ?his /succ /ever}) ?wanted)
+  (bind (any {@self SAY (formulaic [k wanted-word] ?..) ?his /succ /ever}) ?wanted)
   (bind (any {@self eat ? ? /ever /most_recent}) ?eat)
   (bind (and (is-belief ?wanted) (is-belief ?eat) (neq (end-time ?eat) @ongoing)
              (>= (start-time ?wanted) (end-time ?eat)))

@@ -122,7 +122,7 @@
 ; (wedding-news-opened ?father) - a hail of ?father opened with the news.
 (define-func wedding-news-opened (?father)
   (enter-mind ?father)
-  (bind (substantial (any {? SAY (formulaic opening-phrase urgent_news ?..) @self /succ /ever})) ?opened)
+  (bind (substantial (any {? SAY (formulaic [k urgent-opening] ?..) @self /succ /ever})) ?opened)
   (exit-mind)
   ?opened)
 

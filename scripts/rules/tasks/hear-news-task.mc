@@ -33,7 +33,7 @@
         (effects (set-outcome ?hear-news /fail))))
     (try
       (when (is-belief ?asked)
-            (unsubstantial (any {@self SAY (formulaic response ask-back) ?friend /succ /caused_by ?hear-news})))
+            (unsubstantial (any {@self SAY (formulaic [k ask-back-response]) ?friend /succ /caused_by ?hear-news})))
       (effects
         (bind (ask-back ?asked) ?said)
         (maintain-intent {@self intent {@self SAY ?said ?friend}})))))

@@ -164,11 +164,11 @@ $form(FORM)
 .
 
 " $purpose(PURPOSE) ++、 $route(ROUTE) を 上って いた ところ でした "
-(formulaic in-order-to {?_I /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic [k in-order-to] {?_I /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) $purpose(PURPOSE) ++、 $route(ROUTE) を 上って いた ところ でした "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $route(ROUTE) を 上って いた ところ でした "
@@ -180,32 +180,32 @@ $form(FORM)
 :: realize-only progressive
 .
 " $purpose(PURPOSE) ++、 $dest(NP) に 行きました "
-(formulaic in-order-to {?_I /past go-to $dest(NP)} $purpose(PURPOSE))
+(formulaic [k in-order-to] {?_I /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 " $sub_np(NP) $purpose(PURPOSE) ++、 $dest(NP) に 行きました "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 " $purpose(PURPOSE) ++、 ここ まで 来ました "
-(formulaic in-order-to {?_I /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+(formulaic [k in-order-to] {?_I /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
 :: realize-only
 .
 " $sub_np(NP) $purpose(PURPOSE) ++、 ここ まで 来ました "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
 :: realize-only
 .
 
 " $act(ST) ++。 $first(SCENE) いました "
-(formulaic with-scene $act(ST) $first(SCENE))
+(formulaic [k with-scene] $act(ST) $first(SCENE))
 :: realize-only
 .
 " $act(ST) ++。 $first(SCENE) いて ++、 $second(SCENE) いました "
-(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
+(formulaic [k with-scene] $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
 " それから ++、 $next(ST) "
-(formulaic then $next(ST))
+(formulaic [k then] $next(ST))
 :: realize-only
 .
 

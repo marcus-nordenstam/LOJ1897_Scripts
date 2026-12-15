@@ -213,7 +213,7 @@
   (bind (cond (case (is-object ?man) ?man) (else ?whom)) ?victim)
   (bind (any {? /ever kill ?victim}) ?kill)
   (cond (case (not (is-belief ?kill)) @unknown)
-        (case (eq (what-teller ?kill) ?asker) (formulaic /reply response only-told ?kill))
+        (case (eq (what-teller ?kill) ?asker) (formulaic /reply [k only-told-response] ?kill))
         (else ?kill.subject)))
 
 (define-func who-suspected (?who)
@@ -264,7 +264,7 @@
 
 ; More about ?kind: what the asker probes.
 (define-func probe-about (?kind)
-  (formulaic probe ?kind))
+  (formulaic [k probe] ?kind))
 
 ; THE QUESTIONS OF A MAN, asked by his name or of the man himself: each gives what is true of him, and
 ; the line that says it describes whom it names as the speaker voices it (funcs/describe.mc).
@@ -314,11 +314,11 @@
 ; with it, and the job ?job he holds - "The name's Elias. Elias Pirouet. Lamplighter at Port Christie.";
 ; @unknown when he holds no name of his own.
 (define-func self-introduction (?name ?job)
-  (bind (formulaic own-name (name-part /first ?name) ?name) ?si-named)
+  (bind (formulaic [k own-name] (name-part /first ?name) ?name) ?si-named)
   (bind (flip (substantial ?job) ?job.target @nothing) ?si-post)
   (cond (case (unsubstantial ?name) @unknown)
-        (case (unsubstantial ?si-post) (formulaic self-introduction ?si-named))
-        (else (formulaic self-introduction ?si-named (formulaic own-job ?si-post)))))
+        (case (unsubstantial ?si-post) (formulaic [k self-introduction] ?si-named))
+        (else (formulaic [k self-introduction] ?si-named (formulaic [k own-job] ?si-post)))))
 
 ; What @self may tell ?asker of ?asked: every fact of him a description says, his name apart, in the
 ; order such facts are told; what of it he will say is the vet's (formulate-utterance). @unknown when he holds none it

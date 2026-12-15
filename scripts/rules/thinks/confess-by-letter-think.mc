@@ -55,7 +55,7 @@
 ;   (effects
 ;     ; The confession + signature, authored in natlang: the body names her by the
 ;     ; name @self believes ("I fancy ?target_name") and the "Signed, .." line becomes
-;     ; a (formulaic author ..) the reader resolves @i from (no C++ compose, no baked
+;     ; a (formulaic [k author] ..) the reader resolves @i from (no C++ compose, no baked
 ;     ; signature). Addressed to her, so her morning post read (read_post) adopts it.
 ;     (post-letter [k courtship-letter]
 ;                  (nl-written-msg "I fancy ?target_name. Signed, ?author_name")

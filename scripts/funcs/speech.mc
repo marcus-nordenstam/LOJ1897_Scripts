@@ -194,13 +194,11 @@
 (define-func adopt-heard-content (?SAY)
   (bind ?SAY.target ?msg)
   (bind ?SAY.subject ?speaker)
-  (if (matches ?msg (formulaic opening-phrase authority ?..))
+  (if (matches ?msg (formulaic [k authority-opening] ?..))
       (then (adopt-authority-introduction ?msg ?speaker ?SAY)))
   (if (matches ?msg (msg @unknown))
       (then (adopt-not-knowing ?speaker ?SAY)))
-  (if (or (matches ?msg (formulaic refusal answer)) (matches ?msg (formulaic refusal decorum))
-          (matches ?msg (formulaic refusal closed))
-          (matches ?msg (formulaic refusal speak_ill_of_dead)) (matches ?msg (formulaic rebuff answer)))
+  (if (or (matches ?msg (formulaic [k question-refusal] ?..)) (matches ?msg (formulaic [k answer-rebuff])))
       (then (adopt-withholding ?speaker ?SAY)))
   ; A QUESTION is not a claim. The heard {asker SAY (qs ..)} record IS the
   ; deliverable - respond answers it straight off that record - and adopting the

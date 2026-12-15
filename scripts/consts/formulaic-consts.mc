@@ -4,12 +4,13 @@
 ; ----------------------------------------------------------------------------
 
 ; Fields read out of a message (a test of its shape matches it positionally instead): field 0 is
-; the name, 1 a (msg ..)'s first content, and of a (formulaic <category> ..) field 2 its key
-; (greeting, player_talk, authority ..), field 3 its first payload, and an authority introduction's
-; field 3 the kind of the office it introduces. A rider list, when anything rides, comes last.
+; the name, 1 a (msg ..)'s first content, and of a (formulaic <phrase> ..) field 1 its phrase, field 2
+; its first payload, and an authority introduction's field 2 the kind of the office it introduces. A
+; rider list, when anything rides, comes last.
 (define-const k-msg-first-content-field 1)
-(define-const k-formulaic-key-field 2)
-(define-const k-formulaic-office-field 3)
+(define-const k-formulaic-phrase-field 1)
+(define-const k-formulaic-payload-field 2)
+(define-const k-formulaic-office-field 2)
 
 ; A self-introduction keeps its own-name in field 2 and the own-job it names with it in field 3; an
 ; own-name keeps the whole name in field 3, an own-job the post in field 2.

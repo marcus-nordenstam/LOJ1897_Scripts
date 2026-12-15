@@ -119,7 +119,7 @@
 
 ; (offer-msg ?msg) - ?msg offers a thing: an offering line, or a hail's opening stating a give.
 (define-func offer-msg (?msg)
-  (or (matches ?msg (formulaic offer ?..)) (matches ?msg (formulaic opening-phrase give ?..))))
+  (or (matches ?msg (formulaic [k offer] ?..)) (matches ?msg (formulaic [k give-opening] ?..))))
 
 ; (offer-said ?recipient ?since) - the line @self offered ?recipient a thing with, said since ?since, an
 ; act of his, began, as the log of the talk between them holds it, or @nothing.
@@ -140,13 +140,13 @@
   (bind (caused-by ?give {@self pay ? ? /ever}) ?pay)
   (flip (is-belief ?pay) ?pay ?give))
 
-; (offer-key ?act) - what @self says he hands over by ?act, a give or a pay: payment for a pay, hush for a
-; bribe's, gift for a give with no pay among its causes.
-(define-func offer-key (?act)
+; (offer-phrase ?act) - the phrase @self offers what he hands over by ?act with, a give or a pay: a
+; payment for a pay, hush money for a bribe's, a gift for a give with no pay among its causes.
+(define-func offer-phrase (?act)
   (bind (flip (eq ?act.label pay) ?act (caused-by ?act {@self pay ? ? /ever})) ?pay)
-  (cond (case (not (is-belief ?pay)) gift)
-        (case (is-belief (caused-by ?pay {@self bribe ? /ever})) hush)
-        (else payment)))
+  (cond (case (not (is-belief ?pay)) [k gift-offer])
+        (case (is-belief (caused-by ?pay {@self bribe ? /ever})) [k hush-offer])
+        (else [k payment-offer])))
 
 ; (owed-by ?giver) - @self holds ?giver owes him money: terms of his demand a pay of ?giver's to him,
 ; or a debt of ?giver's to him.
@@ -160,7 +160,7 @@
 
 ; (gives-opening ?line) - the line ?line is a hail's opening stating a give.
 (define-func gives-opening (?line)
-  (and (is-belief ?line) (matches ?line.target (formulaic opening-phrase give ?..))))
+  (and (is-belief ?line) (matches ?line.target (formulaic [k give-opening] ?..))))
 
 ; (hail-offers-owed ?speaker) - ?speaker's hail of @self opened with a give of what @self holds he owes him.
 ; (gift-unanswered-in ?talk) - a line in ?talk's log opened to @self with a give - the hail that brought
@@ -186,10 +186,10 @@
 (define-func receive-reason-utility (?giver)
   (flip (owed-by ?giver) (utility obligation k-hail-terms-value) (utility need k-hail-means-value)))
 
-; (hush-offer ?giver) - ?giver's offer to @self was made with a line buying his silence.
-(define-func hush-offer (?giver)
+; (hush-offered ?giver) - ?giver's offer to @self was made with a line buying his silence.
+(define-func hush-offered (?giver)
   (bind (offer-line ?giver @self) ?line)
-  (and (is-belief ?line) (matches ?line.target (formulaic offer hush))))
+  (and (is-belief ?line) (matches ?line.target (formulaic [k hush-offer]))))
 
 ; (honest) - @self holds his own honesty good (thinks/classify/conduct/classify-self-conduct.mc).
 (define-func honest ()
@@ -210,10 +210,10 @@
 (define-func offer-response (?giver)
   (bind (any {@self economic-situation ?}) ?situation)
   (bind (flip (is-belief ?situation) ?situation.target @nothing) ?band)
-  (cond (case (or (owed-by ?giver) (hush-offer ?giver)) @nothing)
+  (cond (case (or (owed-by ?giver) (hush-offered ?giver)) @nothing)
         (case (and (is-kind ?band) (or (is-a ?band [k destitute]) (is-a ?band [k poor])))
-              (formulaic response blessing))
-        (else (formulaic response thanks))))
+              (formulaic [k blessing-response]))
+        (else (formulaic [k thanks-response]))))
 
 ; (answered-line ?partner) - the line ?partner's hail or offer to @self was made with, as he holds it, or
 ; @nothing.

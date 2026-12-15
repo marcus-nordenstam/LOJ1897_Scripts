@@ -909,20 +909,78 @@
     (jilt (.construed-act abandonment-act wrong-act)))
 
   ; The phrases a (formulaic <phrase> ..) says, each with the move and construal its lines carry:
-  ; its own (msg-class ..) / (msg-construal ..), else its nearest ancestor's.
+  ; its own (msg-class ..) / (msg-construal ..), else its nearest ancestor's. A line names a leaf; a
+  ; group is for the rules that read every line of it.
   (formulaic-phrase (.msg-class reply)
-    (opening-phrase (.msg-class opener))
+    (response
+      (greeting-response)
+      (how-do-you-do-response)
+      (urgent-response)
+      (give-response)
+      (authority-response)
+      (player-hail-response)
+      (thanks-response)
+      (blessing-response)
+      (flattered-response)
+      (agree-response)
+      (no-news-response)
+      (ask-back-response)
+      (receipt-response)
+      (farewell-response)
+      (wasnt-there-response)
+      (idle-response)
+      (only-told-response)
+      (told-by-response)
+      (told-by-you-response)
+      (saw-it-response)
+      (dont-know-habit-response)
+      (wasnt-there-habit-response))
+    ; A hail's opening, each answered, once the hail is taken up, by the response it declares.
+    (opening-phrase (.msg-class opener)
+      (greeting-opening (.answered-by greeting-response))
+      (how-do-you-do-opening (.answered-by how-do-you-do-response))
+      (urgent-opening (.answered-by urgent-response))
+      (authority-opening (.answered-by authority-response))
+      (player-hail-opening (.answered-by player-hail-response))
+      (give-opening (.answered-by give-response)
+        (gift-opening)
+        (payment-opening)))
     ; A thing held out in a talk, "here is your money": the man offered answers it by taking it or
     ; turning it down, never by a reply (funcs/exchange.mc).
-    (offer (.msg-class opener))
-    (response)
+    (offer (.msg-class opener)
+      (gift-offer)
+      (payment-offer)
+      (hush-offer))
     (refusal
+      ; A hail turned down: busy, weary of company, or for the business he names.
+      (opening-refusal
+        (busy-refusal)
+        (in-talk-refusal)
+        (weary-refusal)
+        (excused-refusal))
+      ; A question he will not answer.
+      (question-refusal
+        (answer-refusal)
+        (closed-refusal)
+        (decorum-refusal)
+        (speak-ill-of-dead-refusal)
+        (religious-matter-refusal)
+        (above-my-station-refusal))
       (manners-refusal (.msg-construal insult))
-      ; An offer turned down: busy, or the giver's money unwanted.
-      (offer-refusal))
-    (rebuff (.msg-construal insult))
+      ; An offer turned down: busy, for the business he names, or the giver's money unwanted.
+      (offer-refusal
+        (busy-offer-refusal)
+        (excused-offer-refusal)
+        (hush-offer-refusal)
+        (averse-offer-refusal)))
+    (rebuff (.msg-construal insult)
+      (hail-rebuff)
+      (answer-rebuff))
     (breakup (.msg-construal jilt))
     (leave-taking (.msg-class farewell)
+      (bye-leave-taking)
+      (player-leave-taking)
+      (excused-leave-taking)
       ; A goodbye that turns its back: said to one he is averse to, and taken as the insult it is.
       (rebuff-leave-taking (.msg-construal insult)))
     (did-not-know (.flags shakes-head))
@@ -970,14 +1028,22 @@
     (looked-like)
     (introduction)
     (probe)
-    (yes-its (.flags nods))
-    (yes-this-is (.flags nods))
-    (no-dont-know)
     ; Said by a man who turned another's hail down while busy, once he has sought him out.
     (wanted-word)
     (flirt-phrase
       (compliment (.msg-class flirtation))
       (return-compliment)))
+
+  ; What a man asked how he knows a thing was asked: who told him, or how he knows it (funcs/witness.mc,
+  ; source-teller).
+  (source-question
+    (.. who-question how-question))
+
+  ; Told in the talk the answer is said in: "You did, just now".
+  (just-now)
+
+  ; The sorrow a courteous man says for a misfortune he feels nothing about: "I am sorry to hear it".
+  (condolence)
 
 
   ; The parts of the day: the rows of tables/day-parts.mc.

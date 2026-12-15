@@ -35,7 +35,7 @@
 ; opening makes (record-line). Nobody goes on a talk's board by being
 ; hailed or by hailing: a man is on it (bbk-roster, boards/talk.mc) only once he holds his part in
 ; it, which each man writes for himself (add-participant) - @self as he takes the hail up, the hailer once
-; it is taken up. The hail is MADE by its opening, a (formulaic opening-phrase ..) said to @self to
+; it is taken up. The hail is MADE by its opening, a (formulaic [k opening-phrase] ..) said to @self to
 ; its end: from then the talk's record of him (bbk-hail) says he is hailed and by whom (hailer-in).
 ; He answers on that record - taken as he takes it up, turned-down as he refuses it - and the hailer
 ; clears it when his hail is over. It is always answered: he takes it up or turns it down, for a reason
@@ -70,16 +70,16 @@
         (case (gives-opening (hail-line ?speaker @self)) (offer-utility ?speaker))
         (else (utility want k-hail-want-value))))
 
-; (hail-response ?opening) - the response a hail's opening asks for: a man who introduced
-; himself by his office ((formulaic opening-phrase authority <job kind>)) is answered by it, any
-; other opening by its own key. A (formulaic ..) quotes its args, so the office and the key are
-; read off the opening first.
+; (hail-response ?opening) - the response a hail's opening asks for, the phrase its own phrase is
+; answered by (answered-by): a man who introduced himself by his office ((formulaic [k
+; authority-opening] <job kind>)) is answered by it. A (formulaic ..) quotes its args, so the office
+; is read off the opening first.
 (define-func hail-response (?opening)
-  (if (matches ?opening (formulaic opening-phrase authority ?..))
+  (bind (answered-by ?opening) ?response)
+  (if (matches ?opening (formulaic [k authority-opening] ?..))
       (then (bind (nth k-formulaic-office-field ?opening) ?office)
-            (formulaic response authority ?office))
-      (else (bind (nth k-formulaic-key-field ?opening) ?key)
-            (formulaic response ?key))))
+            (formulaic /reply ?response ?office))
+      (else (formulaic /reply ?response))))
 
 ; (happened-since ?event ?since) - ?event came no earlier than ?since: than its end once it is
 ; over, than its start while it runs.
@@ -224,7 +224,7 @@
 
 ; (saying-opening ?partner) - an opening of @self's to ?partner is on his mouth.
 (define-func saying-opening (?partner)
-  (substantial (any {@self SAY (formulaic opening-phrase ?..) ?partner})))
+  (substantial (any {@self SAY (formulaic [k opening-phrase] ?..) ?partner})))
 
 ; (hail-opening ?partner) - the line @self opens his hail of ?partner with: urgent news he means to tell
 ; him (urgent-line) makes it a call, by what he calls ?partner (vocative, funcs/address.mc) - "Inspector!",
@@ -233,7 +233,7 @@
 ; ?partner has taken the hail up: a hail asks for a talk, it never barges into one. What the line is
 ; decides it, never what it is worth.
 (define-func hail-opening (?partner)
-  (bind (formulaic opening-phrase greeting) ?opening)
+  (bind (formulaic [k greeting-opening]) ?opening)
   (bind @nothing ?give)
   (bind @false ?urgent)
   (for-each ?intent (every {@self intent {@self SAY ? ?partner}})
@@ -241,12 +241,14 @@
     (bind ?act.target ?line)
     (if (and (not (hail-own-intent ?intent)) (urgent-line ?line))
         (then (bind @true ?urgent)))
-    (if (and (matches ?line (formulaic offer ?..)) (not (matches ?line (formulaic offer hush))))
-        (then (bind (nth k-formulaic-key-field ?line) ?give))))
+    (if (matches ?line (formulaic [k gift-offer]))
+        (then (bind [k gift-opening] ?give)))
+    (if (matches ?line (formulaic [k payment-offer]))
+        (then (bind [k payment-opening] ?give))))
   (cond (case ?urgent
           (bind (vocative ?partner) ?called)
-          (formulaic opening-phrase urgent ?called))
-        (case (substantial ?give) (formulaic opening-phrase give ?give))
+          (formulaic [k urgent-opening] ?called))
+        (case (substantial ?give) (formulaic /opener ?give))
         (else ?opening)))
 
 ; (urgent-line ?msg) - the line ?msg tells a fact whose value is urgent (the urgent flag, ontology
@@ -501,9 +503,9 @@
   (bind @nothing ?ll-business)
   (if (substantial ?ll-purpose)
       (then (bind (under-way ?ll-purpose) ?ll-business)))
-  (cond (case (substantial ?ll-business) (formulaic leave-taking excuse ?ll-business))
-        (case (averse-in ?talk) (formulaic rebuff-leave-taking))
-        (else (formulaic leave-taking bye))))
+  (cond (case (substantial ?ll-business) (formulaic [k excused-leave-taking] ?ll-business))
+        (case (averse-in ?talk) (formulaic [k rebuff-leave-taking]))
+        (else (formulaic [k bye-leave-taking]))))
 
 ; (averse-in ?talk) - another participant of ?talk is one @self is averse to (averse-to, funcs/friendship.mc).
 (define-func averse-in (?talk)
@@ -525,13 +527,16 @@
   ?lf-pending)
 
 ; (busy-reason ?msg) - what the line ?msg gives as its speaker's business: the act a refusal, an
-; offer refused or an excuse names, or busy, or in_talk, for a refusal naming none; @nothing for any other
+; offer refused or an excuse names, or the phrase of a busy refusal naming none; @nothing for any other
 ; line - weary of company, a bye, a question refused, money he will not take.
 (define-func busy-reason (?msg)
-  (cond (case (or (matches ?msg (formulaic refusal ?..)) (matches ?msg (formulaic offer-refusal ?..)))
-              (bind (nth k-formulaic-key-field ?msg) ?reason)
-              (flip (or (is-clause ?reason) (matches ?reason busy) (matches ?reason in_talk)) ?reason @nothing))
-        (case (matches ?msg (formulaic leave-taking excuse ?..)) (nth k-formulaic-payload-field ?msg))
+  (cond (case (or (matches ?msg (formulaic [k excused-refusal] ?..))
+                  (matches ?msg (formulaic [k excused-offer-refusal] ?..))
+                  (matches ?msg (formulaic [k excused-leave-taking] ?..)))
+              (nth k-formulaic-payload-field ?msg))
+        (case (or (matches ?msg (formulaic [k busy-refusal])) (matches ?msg (formulaic [k in-talk-refusal]))
+                  (matches ?msg (formulaic [k busy-offer-refusal])))
+              (nth k-formulaic-phrase-field ?msg))
         (else @nothing)))
 
 ; (named-business ?msg) - the act the busy line ?msg names, or @nothing.
@@ -657,14 +662,14 @@
 ; @self stating its purpose - news said as the opening, or a give - so no hail back is owed for it.
 (define-func errand-told (?SAY ?man)
   (bind (said-in ?SAY) ?talk)
-  (bind (matches ?SAY.target (formulaic offer-refusal ?..)) ?told)
+  (bind (matches ?SAY.target (formulaic [k offer-refusal] ?..)) ?told)
   (if (and (not ?told) (substantial ?talk))
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self)
-                   (matches ?line.target (formulaic opening-phrase ?..))
+                   (matches ?line.target (formulaic [k opening-phrase] ?..))
                    (or (not (empty (said-clauses ?line.target)))
-                       (matches ?line.target (formulaic opening-phrase give ?..))))
+                       (matches ?line.target (formulaic [k give-opening] ?..))))
               (then (bind @true ?told) (break))))))
   ?told)
 
@@ -685,8 +690,8 @@
 (define-func turns-down-hail-of-mine (?msg)
   (bind (replied-to ?msg) ?opening)
   (and (is-belief ?opening) (eq ?opening.subject @self)
-       (matches ?opening.target (formulaic opening-phrase ?..))
-       (or (matches ?msg (formulaic refusal ?..)) (matches ?msg (formulaic rebuff ?..)))))
+       (matches ?opening.target (formulaic [k opening-phrase] ?..))
+       (or (matches ?msg (formulaic [k opening-refusal] ?..)) (matches ?msg (formulaic [k rebuff] ?..)))))
 
 ; (new-talk) - a new talk, a shared object, for @self to join. Taking up a hail
 ; makes one when neither man is in a talk.
@@ -1068,12 +1073,12 @@
 ; (ask-back ?asked) - what @self says to ask a man his news back when he has told his own: "And you?",
 ; said as his reply to the man's "What is new?", ?asked.
 (define-func ask-back (?asked)
-  (as-reply-to (formulaic response ask-back) ?asked))
+  (as-reply-to (formulaic [k ask-back-response]) ?asked))
 
 ; (asks-back ?line) - the line ?line is "And you?" said as the reply to a "What is new?" (ask-back).
 (define-func asks-back (?line)
   (bind (replied-line ?line) ?asked)
-  (and (matches ?line.target (formulaic response ask-back)) (is-belief ?asked) (news-asked ?asked.target)))
+  (and (matches ?line.target (formulaic [k ask-back-response])) (is-belief ?asked) (news-asked ?asked.target)))
 
 ; (asks-news ?line) - the line ?line asks its hearer his news: "What is new?", or "And you?" asked back.
 (define-func asks-news (?line)
@@ -1393,18 +1398,18 @@
     (case (or (pressing-statement ?line) (told-false-of-me ?line))
       (bind (honest-reply ?line) ?reply))
     (case (and (is-belief ?fact) (told-otherwise ?line ?fact))
-      (bind (formulaic /reply corrected ?fact) ?reply))
+      (bind (formulaic /reply [k corrected] ?fact) ?reply))
     (case (is-belief ?fact)
       (bind (learned-before ?fact ?line) ?knew)
-      (bind (flip ?knew already-knew did-not-know) ?knowing)
+      (bind (flip ?knew [k already-knew] [k did-not-know]) ?knowing)
       (bind (any {@self emotion [k surprise] ?fact}) ?surprise)
       (bind (new-feeling ?fact ?line) ?emotion)
       (cond
         (case (and (not ?knew) (is-belief ?surprise) (>= (emotion-intensity ?surprise) k-shocked-surprise))
           (bind (outburst-of ?emotion) ?outburst)
           (bind (flip (or (told-of-only ?fact.subject) (told-of-only ?fact.target))
-                      (formulaic shocked)
-                      (formulaic shocked ?fact))
+                      (formulaic [k shocked])
+                      (formulaic [k shocked] ?fact))
                 ?shock)
           (bind (flip (substantial ?outburst)
                       (msg /utterable /reply (msg ?shock) (msg ?outburst))
@@ -1415,7 +1420,7 @@
           (bind ?emotion.auxiliary ?whom)
           (bind (formulaic /reply ?knowing ?fact {@self emotion ?feeling ?whom}) ?reply))
         (case (and (not ?knew) (misfortune ?fact) (courteous))
-          (bind (formulaic /reply ?knowing ?fact condolence) ?reply))
+          (bind (formulaic /reply ?knowing ?fact [k condolence]) ?reply))
         (else
           (bind (formulaic /reply ?knowing ?fact) ?reply)))))
   ?reply)
@@ -1455,7 +1460,7 @@
   (if (and (is-belief ?emotion) (is-object ?emotion.auxiliary))
       (then (for-each-row outbursts [/kind ?kind]
               (if (eq ?kind ?emotion.target)
-                  (then (bind (formulaic outburst ?kind ?emotion.auxiliary) ?outburst) (break))))))
+                  (then (bind (formulaic [k outburst] ?kind ?emotion.auxiliary) ?outburst) (break))))))
   ?outburst)
 
 ; (accused-reply ?line) - @self's answer to the heard statement ?line that tells him he did a crime his
@@ -1477,8 +1482,8 @@
                 (bind {@self ?label ?target /not /i ?start ?end} ?denied)
                 (bind (head ?against) ?instead)
                 (bind (flip (says-so ?instead)
-                            (msg /utterable /reply (formulaic accused-denial ?denied ?instead))
-                            (msg /utterable /reply (formulaic accused-denial ?denied)))
+                            (msg /utterable /reply (formulaic [k accused-denial] ?denied ?instead))
+                            (msg /utterable /reply (formulaic [k accused-denial] ?denied)))
                       ?reply))))))
   ?reply)
 
@@ -1637,7 +1642,7 @@
 (define-func flirted-in (?talk)
   (bind @false ?flirted)
   (for-each ?flirt (every {@self flirt ? ?talk /ever})
-    (if (substantial (any {@self SAY (formulaic compliment) ? /succ /caused_by ?flirt}))
+    (if (substantial (any {@self SAY (formulaic [k compliment]) ? /succ /caused_by ?flirt}))
         (then (bind @true ?flirted) (break))))
   ?flirted)
 
@@ -1831,7 +1836,7 @@
   (if (is-belief ?opening)
       (then
         (set-hail-state ?npc turned-down)
-        (as-reply-to (formulaic refusal busy) ?opening))
+        (as-reply-to (formulaic [k busy-refusal]) ?opening))
       (else @nothing)))
 
 ; (player-clear-hail ?npc) - the player's hail of ?npc is over: its record goes, the hail it held on
@@ -1857,8 +1862,8 @@
   (if (or ?hailed-back (sync-take hail @self ?npc))
       (then
         (if (is-kind ?authority)
-            (then (formulaic opening-phrase authority ?authority))
-            (else (formulaic opening-phrase player_talk))))
+            (then (formulaic [k authority-opening] ?authority))
+            (else (formulaic [k player-hail-opening]))))
       (else @fail)))
 
 ; (player-goodbye ?npc) - the player leaves the talk with ?npc, and the answer is
@@ -1870,7 +1875,7 @@
       (then
         (bb-public-clear-rec ?talk bbk-roster @self)
         (let-go-talk ?talk)))
-  (formulaic leave-taking player_bye))
+  (formulaic [k player-leave-taking]))
 
 ; The most a talk seats: an NPC's hail to a man in a full one is turned down.
 (define-const k-talk-size-max 5)

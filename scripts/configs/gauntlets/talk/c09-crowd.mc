@@ -117,7 +117,7 @@
 ; taking his talk up, or answering it inside her own talk, which a hailer joins before he opens.
 (define-func took-in (?hailer)
   (bind (substantial (any {@self take-up ?hailer /succ /ever})) ?took)
-  (for-each ?opening (every {?hailer SAY (formulaic opening-phrase ?..) @self /past})
+  (for-each ?opening (every {?hailer SAY (formulaic [k opening-phrase] ?..) @self /past})
     (if (replied-by-me ?opening)
         (then (bind @true ?took) (break))))
   ?took)

@@ -432,5 +432,5 @@
 ; him of ?speaker's ?label: his name or job as he introduces himself, or what he answers the player
 ; asked of it. The host keeps what the player learns, and shows nothing of a man he has not learned.
 (define-func /told-player told-player (?speaker ?msg ?label)
-  (cond (case (matches ?msg (formulaic self-introduction ?..)) (introduced ?msg ?label))
+  (cond (case (matches ?msg (formulaic [k self-introduction] ?..)) (introduced ?msg ?label))
         (else (answered-player ?speaker ?msg ?label))))

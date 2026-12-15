@@ -148,27 +148,27 @@ $form(FORM)
 :: realize-only progressive
 .
 " $act(ST) ++, $first(SCENE) "
-(formulaic with-scene $act(ST) $first(SCENE))
+(formulaic [k with-scene] $act(ST) $first(SCENE))
 :: realize-only
 .
 " $act(ST) ++, $first(SCENE) ++, $second(SCENE) "
-(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
+(formulaic [k with-scene] $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|venir) subiendo por $route(ROUTE) para $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) $verb(VERB|ir) a $dest(NP) para $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|acudir) a $dest(NP) ++, para $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
 :: realize-only
 .
 " luego $next(ST) "
-(formulaic then $next(ST))
+(formulaic [k then] $next(ST))
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|salir) de $from(OUT_OF) ++, a $dest(ROUTE) "

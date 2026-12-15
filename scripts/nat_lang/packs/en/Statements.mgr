@@ -1312,31 +1312,31 @@ $form(FORM)
 ; A find said with what the finder took in of what he found: "found Walter Pike, in a pool of blood,
 ; pickaxe in his back".
 " $act(ST) ++, $first(SCENE) "
-(formulaic with-scene $act(ST) $first(SCENE))
+(formulaic [k with-scene] $act(ST) $first(SCENE))
 :: realize-only
 .
 " $act(ST) ++, $first(SCENE) ++, $second(SCENE) "
-(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
+(formulaic [k with-scene] $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
 ; A walk made to do something, said with what it was for: "I was coming up Bond Street to light Cooper's
 ; Passage", "I went to the Red Lion to buy beer".
 " $sub_np(NP) $verb(VERB|be) coming up $route(ROUTE) to $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) $verb(VERB|go) to $dest(NP) to $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 ; A walk up to a man, near enough to talk, made to do something: "I came to see you, to report the crime".
 " $sub_np(NP) $verb(VERB|come) to see $dest(NP) ++, to $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
 :: realize-only
 .
 ; What came after what was told before it: "Then I came to see you".
 " then $next(ST) "
-(formulaic then $next(ST))
+(formulaic [k then] $next(ST))
 :: realize-only
 .
 ; A man walking out of a way he was in onto a street: "a man came out of Cooper's Passage, onto Bond

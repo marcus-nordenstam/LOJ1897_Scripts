@@ -18,4 +18,4 @@
       (declare-utility unbeatable)
       (effects
         (bind (under-way ?away) ?reason)
-        (maintain-proposal {@self turn-down ?speaker (formulaic refusal ?reason)} /quit-trying-on-fail)))))
+        (maintain-proposal {@self turn-down ?speaker (formulaic [k excused-refusal] ?reason)} /quit-trying-on-fail)))))

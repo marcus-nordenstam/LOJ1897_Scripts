@@ -29,7 +29,7 @@
 ; reference at the input layer. v1 ships explicit multi-word triggers
 ; below; the single-word echo lands when the preprocessor learns to keep
 ; terminal '?' as a literal token (TODO in nat_lang.cc::_preprocess_nl_input).
-; All forms route to (formulaic probe <kind>) which the receiver mind's
+; All forms route to (formulaic [k probe] <kind>) which the receiver mind's
 ; .mc rules pattern-match to drive elaboration.
 
 "more about $probe_word(KIND)"
@@ -773,10 +773,10 @@
 ; How he knows what "that" states, the line last said in the talk that asserted something: who told
 ; him, or that he saw it himself.
 "who told you [that|so|it|]"
-(source-teller ?_I who @that)
+(source-teller ?_I [k who-question] @that)
 .
 "[how do you know|where did you hear] [that|so|it|]"
-(source-teller ?_I how @that)
+(source-teller ?_I [k how-question] @that)
 .
 "[when|what time] did you leave [there|]"
 (when-left ?_you ?_then)

@@ -20,8 +20,8 @@
       (when (and -{?payee condition [k dead]}
                  (unsubstantial (offer-said ?payee ?pay))))
       (effects
-        (bind (offer-key ?pay) ?key)
-        (maintain-intent {@self intent {@self SAY (formulaic offer ?key) ?payee}})))
+        (bind (offer-phrase ?pay) ?offer)
+        (maintain-intent {@self intent {@self SAY (formulaic /opener ?offer) ?payee}})))
     (try
       (role ?counted [k pile] {?counted content-kind [k coin]}
                      (or (= (spatial ?counted held-by) @self)

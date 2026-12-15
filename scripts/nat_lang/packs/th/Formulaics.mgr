@@ -3,139 +3,139 @@
 :FORM
 
 "$title(KIND)"
-(formulaic opening-phrase urgent $title(KIND))
+(formulaic [k urgent-opening] $title(KIND))
 :: realize-only
 .
 "ขอ โทษ"
-(formulaic opening-phrase urgent)
+(formulaic [k urgent-opening])
 :: realize-only
 .
-"มี อะไร หรือ"                      (formulaic response urgent) .
+"มี อะไร หรือ"                      (formulaic [k urgent-response]) .
 
 "มี อะไร ให้ ช่วย"
-(formulaic response authority $job(KIND))
+(formulaic [k authority-response] $job(KIND))
 :: realize-only
 .
 
 "$title(KIND) $news(ST)"
-(formulaic addressed $title(KIND) (msg $news(ST)))
+(formulaic [k addressed] $title(KIND) (msg $news(ST)))
 :: realize-only
 .
 "$title(KIND) $news(ST) $more(ST)"
-(formulaic addressed $title(KIND) (msg $news(ST) $more(ST)))
+(formulaic [k addressed] $title(KIND) (msg $news(ST) $more(ST)))
 :: realize-only
 .
 
 "ลา ก่อน"
-(formulaic response farewell) :: realize-only .
+(formulaic [k farewell-response]) :: realize-only .
 
 "เขา ชื่อ $name(PNAME) เป็น $rel(REL) กัน"
-(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+(formulaic [k identify] $name(PNAME) {?_I /pres $rel(REL) ?})
 :: realize-only
 .
 "เขา ชื่อ $name(PNAME) เป็น $rel(REL) กัน เอง"
-(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+(formulaic [k identify] $name(PNAME) {?_I /pres $rel(REL) ?})
 :: realize-only colloquial
 .
 "เขา ชื่อ $name(PNAME) เป็น $rel(REL) กัน"
-(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+(formulaic [k identify] $name(PNAME) {?_I /past $rel(REL) ?})
 :: realize-only
 .
 "เขา ชื่อ $name(PNAME) เป็น $rel(REL) กัน เอง"
-(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+(formulaic [k identify] $name(PNAME) {?_I /past $rel(REL) ?})
 :: realize-only colloquial
 .
 "เขา ชื่อ $name(PNAME) เป็น $who(NP)"
-(formulaic identify $name(PNAME) $who(NP))
+(formulaic [k identify] $name(PNAME) $who(NP))
 :: realize-only
 .
 "เขา ชื่อ $name(PNAME)"
-(formulaic identify $name(PNAME))
+(formulaic [k identify] $name(PNAME))
 :: realize-only
 .
 
 "$name(FORM) $job(FORM)"
-(formulaic self-introduction $name(FORM) $job(FORM))
+(formulaic [k self-introduction] $name(FORM) $job(FORM))
 :: realize-only
 .
 "$name(FORM)"
-(formulaic self-introduction $name(FORM))
+(formulaic [k self-introduction] $name(FORM))
 :: realize-only
 .
 
 "$name(PNAME)"
-(formulaic own-name $first(PNAME) $name(PNAME))
+(formulaic [k own-name] $first(PNAME) $name(PNAME))
 :: realize-only terse
 .
 "ชื่อ $name(PNAME)"
-(formulaic own-name $first(PNAME) $name(PNAME))
+(formulaic [k own-name] $first(PNAME) $name(PNAME))
 :: realize-only
 .
 "ชื่อ $name(PNAME)"
-(formulaic own-name $first(PNAME) $name(PNAME))
+(formulaic [k own-name] $first(PNAME) $name(PNAME))
 :: realize-only courteous
 .
 "ชื่อ ว่า $name(PNAME)"
-(formulaic own-name $first(PNAME) $name(PNAME))
+(formulaic [k own-name] $first(PNAME) $name(PNAME))
 :: realize-only elaborated
 .
 "เรียก $first(PNAME) ก็ ได้"
-(formulaic own-name $first(PNAME) $name(PNAME))
+(formulaic [k own-name] $first(PNAME) $name(PNAME))
 :: realize-only familiar
 .
 
 "เป็น $kind(KIND) ประจำ $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
 "เป็น $kind(KIND) ประจำ $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
 "เป็น $kind(KIND) อยู่ ที่ $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "เป็น $kind(KIND) ประจำ $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
 "ทำงาน เป็น $kind(KIND) ที่ $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .
 "เป็น $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o job-id ?}))
 :: realize-only
 .
 "เป็น $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o job-id ?}))
 :: realize-only terse
 .
 
 "ไม่ มี ใคร เลย นอก จาก $who(NP)"
-(formulaic none-else $who(NP))
+(formulaic [k none-else] $who(NP))
 :: realize-only
 .
 "ไม่ มี ใคร อื่น มี แค่ $who(NP)"
-(formulaic none-else $who(NP))
+(formulaic [k none-else] $who(NP))
 :: realize-only terse
 .
 
 "ไฟ $light(KIND) แต่ ก็ พอ มอง ออก ว่า $look(ST) แล้ว ก็ ดู เหมือน ว่า $unsure(ST) ด้วย"
-(formulaic made-out $light(KIND) $look(ST) $unsure(ST))
+(formulaic [k made-out] $light(KIND) $look(ST) $unsure(ST))
 :: realize-only
 .
 "ไฟ $light(KIND) แต่ ก็ พอ มอง ออก ว่า $look(ST)"
-(formulaic made-out $light(KIND) $look(ST))
+(formulaic [k made-out] $light(KIND) $look(ST))
 :: realize-only
 .
 "ดู เหมือน ว่า $look(ST)"
-(formulaic looked-like $look(ST))
+(formulaic [k looked-like] $look(ST))
 :: realize-only
 .
 
 "ขอ ให้ $who(NP) ไป สู่ สุคติ"
-(formulaic god-rest $who(NP))
+(formulaic [k god-rest] $who(NP))
 :: realize-only
 .

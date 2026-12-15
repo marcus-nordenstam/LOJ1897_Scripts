@@ -32,8 +32,8 @@
     (try
       (when (and (= (spatial ?thing held-by) @self) (unsubstantial (offer-said ?recipient (offer-since ?give)))))
       (effects
-        (bind (offer-key ?give) ?key)
-        (maintain-intent {@self intent {@self SAY (formulaic offer ?key) ?recipient}})))
+        (bind (offer-phrase ?give) ?offer)
+        (maintain-intent {@self intent {@self SAY (formulaic /opener ?offer) ?recipient}})))
     (try
       (when (and (unsubstantial (offer-thing @self ?recipient))
                  (= (spatial ?thing held-by) @self)

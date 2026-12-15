@@ -14,7 +14,7 @@
   (aux [k human] @object)
   (preemptive-or
     (try
-      (belief {@self SAY (formulaic introduction ?..) /succ /caused_by ?introduce}
+      (belief {@self SAY (formulaic [k introduction] ?..) /succ /caused_by ?introduce}
         (effects (set-outcome ?introduce /succ))))
     (try
       (when (or (not (spatial ?b co-located @self /env)) (not (visible ?b))))
@@ -27,7 +27,7 @@
       (bind (what-kin-bond ?b ?a) ?bond-to-a)
       (bind (what-kin-bond ?a ?b) ?bond-to-b)
       (effects
-        (maintain-intent {@self intent {@self SAY (formulaic introduction
+        (maintain-intent {@self intent {@self SAY (formulaic [k introduction]
                                           (msg /utterable {(this ?b) ?bond-to-a (this ?a)} {(this ?a) ?bond-to-b (this ?b)}))
                                         ?b}})))))
 
