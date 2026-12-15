@@ -103,7 +103,7 @@
   (o [k job] {org ?org}): ?job
   (begin-belief {?job org ?org})
   (begin-belief {@self job ?job})
-  (begin-belief {?job working-hours (weekly [monday] #6:00 #13:00)})
+  (begin-belief {?job working-hours (weekly [[k monday]] #6:00 #13:00)})
   (exit-mind))
 
 ; ?father holds ?son his son, and has said ?son is cut off if he weds by ?deadline; both hold it.

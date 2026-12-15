@@ -9,6 +9,6 @@
 
 (define-table church_services
   (fields service service-hours)
-  (record early-communion (weekly [sunday] #8:00 #9:30))
-  (record morning-service (weekly [sunday] #11:00 #12:30))
-  (record midweek-service (weekly [wednesday] #10:30 #12:00)))
+  (record early-communion (weekly [[k sunday]] #8:00 #9:30))
+  (record morning-service (weekly [[k sunday]] #11:00 #12:30))
+  (record midweek-service (weekly [[k wednesday]] #10:30 #12:00)))

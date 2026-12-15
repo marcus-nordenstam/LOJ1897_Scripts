@@ -157,7 +157,7 @@
   (o [k job] {org ?org}): ?job
   (begin-belief {?job org ?org})
   (begin-belief {@self job ?job})
-  (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #23:00)})
+  (begin-belief {?job working-hours (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #6:00 #23:00)})
   (exit-mind))
 
 (define-func handling-startup ()

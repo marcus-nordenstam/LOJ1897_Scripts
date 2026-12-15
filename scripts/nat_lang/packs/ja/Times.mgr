@@ -1,13 +1,13 @@
 ; Times
 
 :WEEKDAY
-"月曜日"      monday    .
-"火曜日"      tuesday   .
-"水曜日"      wednesday .
-"木曜日"      thursday  .
-"金曜日"      friday    .
-"土曜日"      saturday  .
-"日曜日"      sunday    .
+"月曜日"      [k monday]    .
+"火曜日"      [k tuesday]   .
+"水曜日"      [k wednesday] .
+"木曜日"      [k thursday]  .
+"金曜日"      [k friday]    .
+"土曜日"      [k saturday]  .
+"日曜日"      [k sunday]    .
 
 :BAND
 "朝"          [k morning]   .
@@ -112,5 +112,5 @@ $day(COMING_DAY)
 (band-interval (days-hence 0) [k night])
 .
 "週末"
-(next-weekday saturday)
+(next-weekday [k saturday])
 .

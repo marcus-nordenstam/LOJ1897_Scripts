@@ -16,17 +16,17 @@
   (fields job shift-id working-hours)
 
   ;; the default working week (any job without authored rows): Mon-Sat 9-17
-  (record [k job] 0 (weekly [monday tuesday wednesday thursday friday saturday] #9:00 #17:00))
+  (record [k job] 0 (weekly [[k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #9:00 #17:00))
 
   ;; priest: irregular week - Sunday IS the working day; omitted days are off
-  (record [k priest] 0 (weekly [sunday] #8:00 #13:00))
-  (record [k priest] 0 (weekly [wednesday] #10:00 #12:00))
-  (record [k priest] 0 (weekly [saturday] #16:00 #18:00))
+  (record [k priest] 0 (weekly [[k sunday]] #8:00 #13:00))
+  (record [k priest] 0 (weekly [[k wednesday]] #10:00 #12:00))
+  (record [k priest] 0 (weekly [[k saturday]] #16:00 #18:00))
 
   ;; nurse: the hospital runs round the clock - a day shift and a night shift
-  (record [k nurse] 0 (weekly [sunday monday tuesday wednesday thursday friday saturday] #7:00 #19:00))
-  (record [k nurse] 1 (weekly [sunday monday tuesday wednesday thursday friday saturday] #19:00 #7:00))
+  (record [k nurse] 0 (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #7:00 #19:00))
+  (record [k nurse] 1 (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #19:00 #7:00))
 
   ;; factory-worker: day AND night shifts; a hand is assigned one at hire
-  (record [k factory-worker] 0 (weekly [monday tuesday wednesday thursday friday saturday] #6:00 #18:00))
-  (record [k factory-worker] 1 (weekly [monday tuesday wednesday thursday friday saturday] #18:00 #6:00)))
+  (record [k factory-worker] 0 (weekly [[k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #6:00 #18:00))
+  (record [k factory-worker] 1 (weekly [[k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #18:00 #6:00)))

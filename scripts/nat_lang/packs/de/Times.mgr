@@ -1,12 +1,12 @@
 :WEEKDAY
-"Montag"      monday    .
-"Dienstag"    tuesday   .
-"Mittwoch"    wednesday .
-"Donnerstag"  thursday  .
-"Freitag"     friday    .
-"Samstag"     saturday  .
-"Sonnabend"   saturday  .
-"Sonntag"     sunday    .
+"Montag"      [k monday]    .
+"Dienstag"    [k tuesday]   .
+"Mittwoch"    [k wednesday] .
+"Donnerstag"  [k thursday]  .
+"Freitag"     [k friday]    .
+"Samstag"     [k saturday]  .
+"Sonnabend"   [k saturday]  .
+"Sonntag"     [k sunday]    .
 
 :BAND
 "Morgen"      [k morning]   .
@@ -126,5 +126,5 @@ $day(COMING_DAY)
 (band-interval (days-hence 0) [k night])
 .
 "Ende der Woche"
-(next-weekday saturday)
+(next-weekday [k saturday])
 .

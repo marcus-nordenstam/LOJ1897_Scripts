@@ -937,6 +937,13 @@
   (part-of-day
     (.. dawn morning midday afternoon evening night))
 
+  ; The days of the week and the months of the year, in calendar order in tables/calendar.mc.
+  (weekday
+    (.. sunday monday tuesday wednesday thursday friday saturday))
+
+  (month
+    (.. january february march april may june july august september october november december))
+
   ; How lit a place is: the levels of tables/daylight.mc and tables/sight-conditions.mc.
   (light-level
     (.. lit dim unlit))

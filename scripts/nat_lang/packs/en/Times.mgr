@@ -9,13 +9,13 @@
 
 :WEEKDAY
 
-"monday"      monday    .
-"tuesday"     tuesday   .
-"wednesday"   wednesday .
-"thursday"    thursday  .
-"friday"      friday    .
-"saturday"    saturday  .
-"sunday"      sunday    .
+"monday"      [k monday]    .
+"tuesday"     [k tuesday]   .
+"wednesday"   [k wednesday] .
+"thursday"    [k thursday]  .
+"friday"      [k friday]    .
+"saturday"    [k saturday]  .
+"sunday"      [k sunday]    .
 
 
 :BAND
@@ -218,5 +218,5 @@ $day(COMING_DAY)
 .
 
 "the end of the week"
-(next-weekday saturday)
+(next-weekday [k saturday])
 .

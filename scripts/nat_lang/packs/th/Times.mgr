@@ -1,13 +1,13 @@
 ; Times
 
 :WEEKDAY
-"วัน จันทร์"      monday    .
-"วัน อังคาร"      tuesday   .
-"วัน พุธ"         wednesday .
-"วัน พฤหัสบดี"    thursday  .
-"วัน ศุกร์"       friday    .
-"วัน เสาร์"       saturday  .
-"วัน อาทิตย์"     sunday    .
+"วัน จันทร์"      [k monday]    .
+"วัน อังคาร"      [k tuesday]   .
+"วัน พุธ"         [k wednesday] .
+"วัน พฤหัสบดี"    [k thursday]  .
+"วัน ศุกร์"       [k friday]    .
+"วัน เสาร์"       [k saturday]  .
+"วัน อาทิตย์"     [k sunday]    .
 
 :BAND
 "ตอน เช้า"       [k morning]   .
@@ -113,5 +113,5 @@ $day(COMING_DAY)
 (band-interval (days-hence 0) [k night])
 .
 "สิ้น สัปดาห์"
-(next-weekday saturday)
+(next-weekday [k saturday])
 .

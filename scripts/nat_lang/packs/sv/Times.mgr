@@ -3,13 +3,13 @@
 ; -----------
 
 :WEEKDAY
-"måndag"      monday    .
-"tisdag"      tuesday   .
-"onsdag"      wednesday .
-"torsdag"     thursday  .
-"fredag"      friday    .
-"lördag"      saturday  .
-"söndag"      sunday    .
+"måndag"      [k monday]    .
+"tisdag"      [k tuesday]   .
+"onsdag"      [k wednesday] .
+"torsdag"     [k thursday]  .
+"fredag"      [k friday]    .
+"lördag"      [k saturday]  .
+"söndag"      [k sunday]    .
 
 :BAND
 "morgonen"     [k morning]   .
@@ -120,5 +120,5 @@ $day(COMING_DAY)
 (band-interval (days-hence 0) [k night])
 .
 "slutet av veckan"
-(next-weekday saturday)
+(next-weekday [k saturday])
 .

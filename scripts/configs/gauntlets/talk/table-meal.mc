@@ -87,7 +87,7 @@
   (enter-mind ?who)
   (o /known <occasion-at [k supper] (observe ?home)>): ?tmes-supper
   (end-belief {?tmes-supper held-on ?})
-  (begin-belief {?tmes-supper held-on (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #7:00)})
+  (begin-belief {?tmes-supper held-on (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #6:00 #7:00)})
   (exit-mind))
 
 (define-func table-meal-startup ()

@@ -1,15 +1,15 @@
 ; Times.mgr - Spanish-pack times (format: as en/Times.mgr).
 
 :WEEKDAY
-"lunes"       monday    .
-"martes"      tuesday   .
-"miércoles"   wednesday .
-"miercoles"   wednesday :: parse-only .
-"jueves"      thursday  .
-"viernes"     friday    .
-"sábado"      saturday  .
-"sabado"      saturday  :: parse-only .
-"domingo"     sunday    .
+"lunes"       [k monday]    .
+"martes"      [k tuesday]   .
+"miércoles"   [k wednesday] .
+"miercoles"   [k wednesday] :: parse-only .
+"jueves"      [k thursday]  .
+"viernes"     [k friday]    .
+"sábado"      [k saturday]  .
+"sabado"      [k saturday]  :: parse-only .
+"domingo"     [k sunday]    .
 
 :BAND
 "la mañana"    [k morning]   .
@@ -123,5 +123,5 @@ $day(COMING_DAY)
 (band-interval (days-hence 0) [k night])
 .
 "el fin de semana"
-(next-weekday saturday)
+(next-weekday [k saturday])
 .
