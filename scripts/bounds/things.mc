@@ -124,6 +124,7 @@
 (define-bounds matches (radii 0.025 0.01 0.02))
 (define-bounds tinderbox (radii 0.06 0.025 0.04))
 (define-bounds coin (radii 0.015 0.0015 0.015))
+(define-bounds fibre (radii 0.03 0.001 0.001))
 
 ; Poisons, the druggist's bottle or paper they are sold in.
 (define-bounds toxin (radii 0.04 0.075 0.04))

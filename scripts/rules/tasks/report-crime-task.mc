@@ -17,6 +17,7 @@
 
 (task {@self report-crime ?focus}:?report-crime
   (belief-timeout 30 min)
+  (music the-crime-report)
   (lint-waive task-no-preparation env-read-outside-action)
   (tar ?)
   (and

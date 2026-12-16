@@ -26,6 +26,7 @@
 ; academic-field
 factory-worker                factory worker
 shop-clerk                    shop clerk
+pig-farmer                    pig farmer
 literacy                      reading and writing
 upper                         upper class
 middle                        middle class
@@ -208,3 +209,5 @@ right-hand                    right hand
 love-letter                   love letter
 tryst-note                    note
 denunciation-letter           letter of denunciation
+threat-letter                 threatening letter
+pig-bristle                   pig bristle

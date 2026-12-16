@@ -495,6 +495,10 @@ $form(FORM)
 :: spiteful
 .
 
+; --- EMOTION : PINING (a longing outliving the bond) ---------------------
+" $sub_np(NP) still $verb(VERB|miss) $value(NP) "
+{$sub_np(NP) /riders $verb(VERB|miss) emotion [k pining] $value(NP)} .
+
 ; --- EMOTION : ANGER (the "resents" reading) ------------------------------
 " $sub_np(NP) is angry at $value(NP) "
 <feeling $sub_np(NP) [k anger] $value(NP) [/pres]> .
@@ -1500,6 +1504,10 @@ $form(FORM)
 .
 " $sub_np(NP) $verb(VERB|expose) $obj(NP) "
 {$sub_np(NP) expose $obj(NP)}
+.
+" $sub_np(NP) $verb(VERB|kill) $obj(NP) "
+{$sub_np(NP) kill $obj(NP)}
+:: realize-only
 .
 
 ; STATE-SENTENCES

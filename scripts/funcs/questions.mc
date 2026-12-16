@@ -203,6 +203,15 @@
 (define-func stole (?who ?whom)
   (prob {?who /ever steal ?whom}))
 
+(define-func who-works-as (?who ?job)
+  (o /known [k human] {@o /pres job (o ?job)}))
+
+(define-func wrote (?who ?doc)
+  (prob {?who /ever WRITE ?doc}))
+
+(define-func who-wrote (?doc)
+  (o /known {@o /ever WRITE ?doc}))
+
 (define-func killed (?who ?whom)
   (prob {?who /ever kill ?whom}))
 

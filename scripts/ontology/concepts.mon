@@ -356,7 +356,9 @@
     ; target. No stance
     ; coupling row: the attraction scalar is already driven by mate-value, so
     ; this is a pure feeling (mood / NLG surface), not a stance re-driver.
-    (.. longing)
+    (longing
+      ; pining: the longing a man keeps for one who has left him, said as missing her still.
+      (.. pining))
     ; sympathy: feeling for another's misfortune - felt, never the compassion trait that scales it.
     (.. sympathy)
     ; surprise: news, felt once - no reminder stirs it again. anxiety: the dread of a threat not yet
@@ -556,7 +558,9 @@
             (.. priest physician principal librarian curator superintendent)))
         ; --- staff / standalone occupations (NOT org heads) ---
         (.. printer journalist clerk teacher engineer surgeon typist barber
-                  gardener cook farmer nurse lamplighter)
+                  gardener cook nurse lamplighter)
+        (farmer
+          (.. pig-farmer))
         ; Estate manager - day-to-day authority over an estate org, but a senior
         ; staff MANAGER, not the estate's owner-head.
         (.. steward shop-clerk waiter maid bartender factory-worker)

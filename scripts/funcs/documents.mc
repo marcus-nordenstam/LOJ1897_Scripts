@@ -6,14 +6,19 @@
 ; writing it (thinks/know-own-writing-think.mc).
 ; ----------------------------------------------------------------------------
 
-; (pen ?sentence) - ?sentence as @self's hand puts it on paper or on a thing: dated today and in his
-; handwriting - the hand's kind and the aspects it is written with. WRITE and SCRIBBLE pen alike.
+; (pen ?sentence) - ?sentence as @self's hand puts it on paper or on a thing today. WRITE and SCRIBBLE pen
+; alike.
 (define-func pen (?sentence)
-  (set-msg-rider (set-msg-rider ?sentence dated (time date)) handwriting
-    (attr @self handwriting)
-    (attr @self hand-slant) (attr @self hand-weight)
-    (attr @self hand-letter-spacing) (attr @self hand-line-spacing)
-    (attr @self hand-regularity)))
+  (pen-by @self ?sentence (time date)))
+
+; (pen-by ?writer ?sentence ?date) - ?sentence as ?writer's hand put it on paper on ?date: dated so and in his
+; handwriting - the hand's kind and the aspects it is written with.
+(define-func pen-by (?writer ?sentence ?date)
+  (set-msg-rider (set-msg-rider ?sentence dated ?date) handwriting
+    (attr ?writer handwriting)
+    (attr ?writer hand-slant) (attr ?writer hand-weight)
+    (attr ?writer hand-letter-spacing) (attr ?writer hand-line-spacing)
+    (attr ?writer hand-regularity)))
 
 ; (letter-reader ?msg) - whom @self writes ?msg for: the man he holds by the name its /addressee rider
 ; gives; @nothing for a writing addressed to nobody, or to no man he holds (an org, a notice).
