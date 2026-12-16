@@ -182,11 +182,20 @@
 ; (answer-one ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in
 ; his mind, or "nothing much" when it asked his news and he has none. What a man does is answered
 ; with the whole fact, whose it is as well as what: "I am a superintendent at the Land Registry".
-; An answer he is less than sure of rides how sure he is of what it says ([/certainty @likely]).
+; An answer he is less than sure of rides how sure he is of what it says ([/certainty @likely]). A name
+; given for the man asked whose name it is - "What is your name?", "Who is this?" over him pointed at -
+; tells who he is: the line carries (/identifies <him> <the name>).
 (define-func answer-one (?qs ?partner)
   (bind (eval-msg /output_unknown_on_fail ?qs ?partner) ?answer)
   (bind (asked-in (msg-content ?qs ?partner)) ?searched)
+  (bind (cond (case (and (matches ?qs (qs (what-name ?..))) (is-object ?searched)) ?searched)
+              (case (and (is-clause ?searched) (matches ?searched.label name) (is-object ?searched.subject))
+                    ?searched.subject)
+              (else @nothing))
+        ?ao-named)
   (cond
+    (case (and (is-object ?ao-named) (is-name ?answer))
+      (answer-as-sure (set-msg-rider (msg /utterable /reply ?answer) identifies ?ao-named ?answer) ?qs ?partner))
     (case (and (matches ?qs (qs (news-for ?..))) (unsubstantial ?answer))
       (formulaic response no-news))
     (case (and (is-clause ?searched) (matches ?searched.label job) (is-object ?answer))
