@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self AWAIT ?target}:?AWAIT
+  (flags pingpong-anim reset-anim randomize-start-anim)
   (belief-timeout 1 h)
   (motor legs-motor)
   (tar [k human] @object)
@@ -12,7 +13,6 @@
   (presentation
     (anim-male "male-idle")
     (anim-female "female-idle")
-    (anim-flags pingpong reset randomize_start)
     (preroll 0.0) (in 0.2) (out 0.2))
   (init
     (if (unpresented-lod)

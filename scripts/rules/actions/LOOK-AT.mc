@@ -14,12 +14,12 @@
 
 
 (action {@self LOOK-AT ?target}:?LOOK-AT
+  (flags lookat-proc)
   (belief-timeout 1 min)
   (motor head-motor)
   (tar @excl)
   (duration procedural)
   (presentation
-    (proc-anim lookat)
     (preroll 0.0) (in 2) (out 2))
 
   ; BOTH EFFECTS ARE IN THE PRELUDE, where the handler had them - its init_func held the
@@ -29,8 +29,8 @@
   ; install in both.
   (init
     (push-attention ?target)
-    ; The head only. Presented, the gaze solver aims it every frame off the
-    ; proc-anim, so a write here would fight it - which is why the handler did
+    ; The head only. Presented, the gaze solver aims it every frame off its
+    ; lookat-proc, so a write here would fight it - which is why the handler did
     ; this for UNPRESENTED actors alone.
     (if (unpresented-lod)
         (then (tolerate (face-toward (spatial @self head /env) ?target))))))

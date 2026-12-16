@@ -18,12 +18,12 @@
 
 
 (action {@self GRASP ?item ?hand}:?GRASP
+  (flags loop-anim reset-anim)
   (sided aux left-hand-motor right-hand-motor)
   (tar [k physical-object] @object @excl)
   (duration (seconds 1 min))
   (presentation
     (anim-right "right-hand-grip")
-    (anim-flags loop reset)
     (preroll 0.0) (in 0.05) (out 0.05))
 
   (effects

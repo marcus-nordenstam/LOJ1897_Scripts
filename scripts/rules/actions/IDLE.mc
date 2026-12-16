@@ -14,7 +14,5 @@
 (action {@self IDLE ?motor}
   (duration procedural)
   (presentation
-    (proc-anim procedural_locomotion)
-    (state standing)
     (preroll 0.0) (in inherit) (out inherit))
-  (flags idle-action))
+  (flags idle-action procedural-locomotion-proc standing-posture))

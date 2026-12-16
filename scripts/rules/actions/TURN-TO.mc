@@ -9,12 +9,12 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self TURN-TO ?target}:?TURN-TO
+  (flags procedural-locomotion-proc)
   (belief-timeout 1 min)
   (motor legs-motor)
   (tar @excl)
   (duration procedural)
   (presentation
-    (proc-anim procedural_locomotion)
     (delib-turn-speed 6.0)
     (preroll 0.0) (in 0) (out 0))
 

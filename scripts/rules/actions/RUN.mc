@@ -8,10 +8,8 @@
 
 (action {@self RUN ?dest ?push}:?RUN
   (inherit WALK)
-  (flags happening movement running)
+  (flags happening movement running procedural-locomotion-proc)
   (presentation
-    (proc-anim procedural_locomotion)
-    (state running)
     (movement-speed k-run-speed-mps)
     (delib-turn-speed k-run-delib-turn-rate)
     (acceleration k-run-accel-mps2)

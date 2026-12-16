@@ -14,11 +14,10 @@
 ; drink, a speaker's line - so it is part of what its proposer does and rides its utility like
 ; any other act. Staying at a post is the post's task's own running requirement, never a dwell.
 (action {@self DWELL ?place ?until}:?DWELL
+  (flags procedural-locomotion-proc standing-posture)
   (belief-timeout 1 h)
   (motor legs-motor)
   (presentation
-    (proc-anim procedural_locomotion)
-    (state standing)
     (preroll 0.0) (in inherit) (out inherit))
   (duration (seconds (minutes-until-hour (modulo ?until k-clock-hours)) min))
   (cap-outcome succ))

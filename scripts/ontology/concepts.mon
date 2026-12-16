@@ -52,6 +52,11 @@
     (left (.side left))
     (right (.side right)))
 
+  ; The posture an animation clip holds a body in (tables/animation-clips.mc); a clip that names none holds
+  ; it standing.
+  (posture
+    (.. lying))
+
   (availability
     (.. for-sale for-rent off-the-market))
 

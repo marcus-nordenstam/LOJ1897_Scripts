@@ -3,9 +3,9 @@
 ;   when this action is scripted (docs/plans/action_unification_plan.md).
 
 (action {@self OPEN-JAW ?target}
+  (flags open-jaw-proc)
   (duration 1.0)
   (motor mouth-motor)
   (tar @excl)
   (presentation
-    (proc-anim open_jaw)
     (preroll 0.0) (in 0.6) (out 0.9)))

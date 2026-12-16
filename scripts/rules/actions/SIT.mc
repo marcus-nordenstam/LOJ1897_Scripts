@@ -6,6 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self SIT ?seat}:?SIT
+  (flags loop-anim reset-anim sitting-posture)
   (belief-timeout 1 h)
   (construed-act rest-act)
   (motor legs-motor)
@@ -15,8 +16,6 @@
           (else (seconds 60 min))))
   (presentation
     (anim "sitting-talking")
-    (anim-flags loop reset)
-    (state sitting)
     (preroll 0.0) (in 0.4) (out 0.4))
   (init
     (check (spatial @self can-reach ?seat /env))

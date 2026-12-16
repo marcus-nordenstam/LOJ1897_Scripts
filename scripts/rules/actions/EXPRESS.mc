@@ -6,10 +6,9 @@
 
 (action {@self EXPRESS ?shown}:?EXPRESS
   (belief-timeout 1 h)
-  (flags expressive)
+  (flags expressive express-proc)
   (motor face-motor)
   (presentation
-    (proc-anim express)
     (preroll 0.0) (in 0.5) (out 0.5))
   (duration (seconds 1 h))
   (cap-outcome succ))

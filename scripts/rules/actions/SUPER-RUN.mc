@@ -11,10 +11,8 @@
 
 (action {@self SUPER-RUN ?dest ?push}:?SUPER-RUN
   (inherit WALK)
-  (flags happening movement sprinting)
+  (flags happening movement sprinting procedural-locomotion-proc)
   (presentation
-    (proc-anim procedural_locomotion)
-    (state running)
     (movement-speed k-super-run-speed-mps)
     (delib-turn-speed k-run-delib-turn-rate)
     (acceleration k-super-run-accel-mps2)

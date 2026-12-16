@@ -80,14 +80,12 @@
      (* (declared-speed ?WALK) (walk-pace ?push))))
 
 (action {@self WALK ?dest ?push}:?WALK
-  (flags happening movement walking)
+  (flags happening movement walking procedural-locomotion-proc)
   (construed-act exertion-act)
   (motor legs-motor)
   (tar @excl)
   (belief-timeout 600)
   (presentation
-    (proc-anim procedural_locomotion)
-    (state walking)
     (movement-speed k-walk-speed-mps)
     (delib-turn-speed k-walk-delib-turn-rate)
     (acceleration k-walk-accel-mps2)

@@ -17,12 +17,10 @@
 (action {@self SAY ?msg ?audience}:?SAY
   (belief-timeout 1 min)
   (motor mouth-motor)
-  (flags unique utterance)
+  (flags unique utterance telling-posture tell-proc)
   ; A line once begun is said to its end: nothing outbids it on the mouth.
   (flags uninterruptable)
   (presentation
-    (state telling)
-    (proc-anim tell)
     (preroll 0.0) (in 0.1) (out 0.1))
   (xaction ?xsay)
   (sub [k human] @object)   

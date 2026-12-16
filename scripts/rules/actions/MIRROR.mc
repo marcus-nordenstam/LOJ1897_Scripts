@@ -8,6 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self MIRROR ?other}:?MIRROR
+  (flags pingpong-anim reset-anim randomize-start-anim)
   (belief-timeout 1 min)
   (motor legs-motor)
   (tar @excl)
@@ -15,7 +16,6 @@
   (presentation
     (anim-male "male-idle")
     (anim-female "female-idle")
-    (anim-flags pingpong reset randomize_start)
     (delib-turn-speed 6.0)
     (preroll 0.0) (in 0.0) (out 0.0))
 

@@ -3,9 +3,9 @@
 ;   when this action is scripted (docs/plans/action_unification_plan.md).
 
 (action {@self STAND-UP ?target}
+  (flags backwards-anim)
   (duration 1.0)
   (motor legs-motor)
   (tar @excl)
   (presentation
-    (anim-flags backwards)
     (preroll 0.0) (in 0.4) (out 0.4)))

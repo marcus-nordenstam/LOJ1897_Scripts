@@ -9,11 +9,11 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self REACH-FOR ?target ?arm}:?REACH-FOR
+  (flags reachfor-proc)
   (lod presented)
   (sided aux left-arm-motor right-arm-motor)
   (tar @excl)
   (duration 0.1)
   (cap-outcome succ)
   (presentation
-    (proc-anim reachfor)
     (preroll 0.0) (in 1) (out 1)))
