@@ -263,8 +263,9 @@
   (lamplighter-places): ?ln-places
   (lamplighter-pickaxe (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-weapon
   (lamplighter-dead ?named (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-victim
-  (lamplighter-threat (nth 1 ?ln-places) (nth 4 ?ln-places))
-  (lamplighter-bristle (nth 1 ?ln-places) (nth 4 ?ln-places))
+  (lamplighter-threat (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-threat
+  (lamplighter-bristle (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-bristle
+  (for-each ?ln-piece [?ln-weapon ?ln-threat ?ln-bristle] (add-attr-item ?ln-victim crime-evidence ?ln-piece))
   (enter-mind (setup-cast lamplighter))
   (begin-belief {@self job (o [k lamplighter] {org (o /invent [k town-org] [n Port Christie])} {job-id 1})})
   (observe (nth 0 ?ln-places)): ?ln-bond

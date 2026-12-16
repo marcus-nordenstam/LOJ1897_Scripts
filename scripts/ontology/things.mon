@@ -57,7 +57,7 @@
                     sister slight-act social-trajectory son spouse suffer-loss-act telling-act threaten-act wife wrong-act age-band age-span prototype
                     stepparent stepmother stepfather stepchild step-sibling)
             (.spatials grip bounds)
-            (.attrs physical-motors game-role birth-date death-date death-cause age age-band age-span
+            (.attrs physical-motors game-role birth-date death-date death-cause crime-evidence age age-band age-span
                    chronotype
                    face gender appearance height girth hair facial-hair eyes nose gait lameness stride
                    handwriting hand-slant hand-weight

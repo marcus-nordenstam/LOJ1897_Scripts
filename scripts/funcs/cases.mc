@@ -11,10 +11,52 @@
   ?evr-room)
 
 ; (open-report-case ?focus) - a report of the crime ?focus names is made, and with a player in the
-; world the law opens its case.
+; world the law opens its case: its victim the dead man ?focus, else @self, whom the culprit ?focus wronged.
 (define-func /inline open-report-case (?focus)
   (if (substantial (the-player))
-      (then (open-case ?focus [k evidence-box] (evidence-room)))))
+      (then (open-case ?focus (flip (alive ?focus) @self ?focus) [k evidence-box] (evidence-room)))))
+
+; ----------------------------------------------------------------------------
+; CRIME SCENES. The host gives the player a crime's scene the first time he enters it: the room it takes to hold
+; the dead man and the evidence the crime left (crime-evidence), or the building he lies in.
+; ----------------------------------------------------------------------------
+
+; (murdered-body ?man) - ?man lies dead by violence.
+(define-func murdered-body (?mb-man)
+  (and (not (alive ?mb-man)) (is-a (attr ?mb-man death-cause) [k violence])))
+
+; (crime-victim ?after) - the next man murdered after ?after (@nothing for the first), whose scene the player may
+; come upon; @nothing past the last.
+(define-func /crime-victim crime-victim (?cv-after)
+  (bind @nothing ?cv-next)
+  (bind (not (substantial ?cv-after)) ?cv-passed)
+  (for-each ?cv-man (env-entities [k human])
+    (if (and ?cv-passed (murdered-body ?cv-man))
+        (then (bind ?cv-man ?cv-next) (break)))
+    (if (eq ?cv-man ?cv-after) (then (bind @true ?cv-passed))))
+  ?cv-next)
+
+; (crime-scene ?victim ?after) - the next thing the scene of the crime against ?victim must hold after ?after
+; (@nothing for the first): the building he lies in, alone; out of doors his body, then each piece of its evidence.
+; @nothing past the last.
+(define-func /crime-scene crime-scene (?cs-victim ?cs-after)
+  (bind (spatial ?cs-victim building /env) ?cs-building)
+  (bind (unsubstantial ?cs-after) ?cs-first)
+  (bind @nothing ?cs-next)
+  (cond (case (and (substantial ?cs-building) ?cs-first) (bind ?cs-building ?cs-next))
+        (case (substantial ?cs-building) (bind @nothing ?cs-next))
+        (case ?cs-first (bind ?cs-victim ?cs-next))
+        (else
+          (bind (eq ?cs-after ?cs-victim) ?cs-passed)
+          (for-each ?cs-thing (attr-values ?cs-victim crime-evidence)
+            (if ?cs-passed (then (bind ?cs-thing ?cs-next) (break)))
+            (if (eq ?cs-thing ?cs-after) (then (bind @true ?cs-passed))))))
+  ?cs-next)
+
+; (discover-crime ?victim) - the player comes upon the scene of the crime against ?victim: a case is opened of it,
+; @self, the player, its reporter, unless the law has one.
+(define-func /discover-crime discover-crime (?dc-victim)
+  (open-case ?dc-victim ?dc-victim [k evidence-box] (evidence-room)))
 
 ; ----------------------------------------------------------------------------
 ; THE PLAYER'S EVIDENCE. The host files what the player sends to a case's evidence box and lifts the
@@ -136,6 +178,18 @@
 (define-func /coroner-place coroner-place (?cp-body)
   (cond (case (alive ?cp-body) @nothing)
         (else (found-place ?cp-body))))
+
+; (coroner-weapon ?body) - the weapon left in ?body: the first thing a part of him grips that can have caused
+; his death; @nothing for a living man, or when no such thing is in him.
+(define-func /coroner-weapon coroner-weapon (?cw-body)
+  (bind @nothing ?cw-weapon)
+  (bind (coroner-cause ?cw-body) ?cw-cause)
+  (if (substantial ?cw-cause)
+      (then
+        (for-each ?cw-thing (spatial ?cw-body hold /env)
+          (if (means-fits ?cw-cause ?cw-thing)
+              (then (bind ?cw-thing ?cw-weapon) (break))))))
+  ?cw-weapon)
 
 ; (means-fits ?cause ?thing) - ?thing, a thing or a man, can have caused a death of the kind ?cause by a row of
 ; cause_means.
