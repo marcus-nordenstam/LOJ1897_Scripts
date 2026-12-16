@@ -332,17 +332,17 @@
 (.attr integrity (.default intact) (.per obs) (.flags auto-percept keeps-history nav-gate))
 ; Era bounds - the building physically exists from era-min to era-max.
 (.attr era-min (.type date) (.flags imperceptible))
-; Civic address - a first-class [a number street postfix unit] value, the address twin of
-; `name`. A ROAD carries the numberless form [a _ compton ave]; a BUILDING or addressed
-; exterior space composes its number onto its road's: [a 14 compton ave]; a sub-let
-; interior space (a floor, an apartment) extends its building's with a unit:
-; [a 14 compton ave 2] / [a 14 compton ave b]. A named premises carries its name in its address,
-; and so do its rooms. The value IS the place's identity - what a notice writes, what a reader
-; imagines, what the address-sign shows; a place has no `name` of its own.
-; Perceptible on sight: observing a premise mirrors {premise address [a ...]}, and the same
+; Civic address - a first-class (addr ..) value, the address twin of `name`. A ROAD carries the
+; numberless form (addr [/street "compton ave"]); a BUILDING or addressed exterior space composes
+; its number onto its road's: (addr [/street "compton ave"] [/number 14]); a sub-let interior space
+; (a floor, an apartment) extends its building's with a unit: [/floor 2] / [/apartment "b"]. A named
+; premises carries its name in its address, and so do its rooms. The value IS the place's identity -
+; what a notice writes, what a reader imagines, what the address-sign shows; a place has no `name`
+; of its own.
+; Perceptible on sight: observing a premise mirrors {premise address (addr ..)}, and the same
 ; value rides the written / spoken wire as a bare symbol, like a name.
 ; (spec-attr address) marks this as THE canonical address relation - the addressed-objects
-; index and the bare-[a ..] shorthand in (o ..). Being address-VALUED does not confer that:
+; index and the bare-address shorthand in (o ..). Being address-VALUED does not confer that:
 ; `destination` below holds an address too and is an ordinary relation.
 ; @excl because a place stands at exactly ONE address at a time. Without it two address
 ; beliefs about one place merge into a PLURAL target and the mind holds both at once; with

@@ -107,7 +107,7 @@
 ; (lamplighter-places) - the scene's Bond Street, Cooper's Passage and Tanner's Row, the tree on Bond
 ; Street Elias stood by, and the passage's lamp: [street, passage, row, tree, lamp], world things.
 (define-func lamplighter-places ()
-  (lamplighter-way [k street] [a _ _ Bond-Street _ street]): ?lp-street
+  (lamplighter-way [k street] (addr [/street "Bond Street"] [/place [k street]])): ?lp-street
   (head (env-entities [k passage-way])): ?lp-passage
   (head (env-entities [k row-way])): ?lp-row
   [?lp-street ?lp-passage ?lp-row (lamplighter-tree ?lp-street ?lp-passage) (lamplighter-lamp ?lp-passage)])
@@ -149,7 +149,7 @@
   (observe (nth 3 ?ln-places)): ?ln-tree
   (observe (nth 4 ?ln-places)): ?ln-lamp
   (observe ?ln-weapon): ?ln-pickaxe
-  (bind (o /invent [k warehouse] [a _ _ _ _ warehouse _ _ _ the old warehouse]) ?ln-warehouse)
+  (bind (o /invent [k warehouse] (addr [/place [k warehouse]] [/place-name [n the old warehouse]])) ?ln-warehouse)
   (observe /omniscient ?ln-victim): ?ln-dead
   (if ?named
       (then (begin-belief {?ln-dead name [n Walter Pike]})

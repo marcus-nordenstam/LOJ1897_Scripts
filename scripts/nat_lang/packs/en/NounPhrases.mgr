@@ -452,55 +452,55 @@ $person(Q_NP)
 ?_third_s
 .
 
-; An address, taken apart by its slots (`[address <slot> <$hole | _> ..]`): every address the
+; An address, taken apart by its parts (`(addr [$whole] [/<part> <$hole | @nothing>] ..)`): every address the
 ; realizer says is said here. A space's name is in its address: a town's in its town slot, the land's
 ; in its country slot, a road's in its street slot, a premises' in its place-name.
 :ADDRESS
 
 "$town(TOWN)"
-[address town $town(TOWN) street _ place-name _ room _]
+(addr [/town $town(TOWN)] [/street @nothing] [/place-name @nothing] [/room @nothing])
 .
 
 "$country(PNAME)"
-[address country $country(PNAME) town _ street _ place-name _ room _]
+(addr [/country $country(PNAME)] [/town @nothing] [/street @nothing] [/place-name @nothing] [/room @nothing])
 :: realize-only
 .
 
 "$street(PNAME)"
-[address street $street(PNAME) number _ place-name _ room _]
+(addr [/street $street(PNAME)] [/number @nothing] [/place-name @nothing] [/room @nothing])
 :: realize-only
 .
 
 "the $room(KIND) at $name(PNAME)"
-[address place-name $name(PNAME) room $room(KIND)]
+(addr [/place-name $name(PNAME)] [/room $room(KIND)])
 .
 
 "$name(PNAME)"
-[address place-name $name(PNAME) room _]
+(addr [/place-name $name(PNAME)] [/room @nothing])
 .
 
 "the $room(KIND) at $number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
-[address place-name _ number $number(NUM) street $street(PNAME) apartment $unit(PNAME) room $room(KIND)]
+(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/apartment $unit(PNAME)] [/room $room(KIND)])
 .
 
 "the $room(KIND) at $number(NUM) $street(PNAME) ++, floor $floor(NUM)"
-[address place-name _ number $number(NUM) street $street(PNAME) floor $floor(NUM) room $room(KIND)]
+(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/floor $floor(NUM)] [/room $room(KIND)])
 .
 
 "the $room(KIND) at $number(NUM) $street(PNAME)"
-[address place-name _ number $number(NUM) street $street(PNAME) apartment _ floor _ room $room(KIND)]
+(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/apartment @nothing] [/floor @nothing] [/room $room(KIND)])
 .
 
 "$number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
-[address place-name _ number $number(NUM) street $street(PNAME) apartment $unit(PNAME) room _]
+(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/apartment $unit(PNAME)] [/room @nothing])
 .
 
 "$number(NUM) $street(PNAME) ++, floor $floor(NUM)"
-[address place-name _ number $number(NUM) street $street(PNAME) floor $floor(NUM) room _]
+(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/floor $floor(NUM)] [/room @nothing])
 .
 
 "$number(NUM) $street(PNAME)"
-[address place-name _ number $number(NUM) street $street(PNAME) apartment _ floor _ room _]
+(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/apartment @nothing] [/floor @nothing] [/room @nothing])
 .
 
 ; The way a walk is along: a path or a road by its name, "Bond Street" - or by its kind, "the road", when
@@ -508,42 +508,42 @@ $person(Q_NP)
 :ROUTE
 
 "the $kind(KIND|/isa|road)"
-[address place $kind(KIND|/isa|road) room _]
+(addr [/place $kind(KIND|/isa|road)] [/room @nothing])
 :: realize-only named-before
 .
 
 "the $kind(KIND|/isa|street)"
-[address place $kind(KIND|/isa|street) room _]
+(addr [/place $kind(KIND|/isa|street)] [/room @nothing])
 :: realize-only named-before
 .
 
 "the $kind(KIND|/isa|row-way)"
-[address place $kind(KIND|/isa|row-way) room _]
+(addr [/place $kind(KIND|/isa|row-way)] [/room @nothing])
 :: realize-only named-before
 .
 
 "the $kind(KIND|/isa|lane)"
-[address place $kind(KIND|/isa|lane) room _]
+(addr [/place $kind(KIND|/isa|lane)] [/room @nothing])
 :: realize-only named-before
 .
 
 "the $kind(KIND|/isa|alley)"
-[address place $kind(KIND|/isa|alley) room _]
+(addr [/place $kind(KIND|/isa|alley)] [/room @nothing])
 :: realize-only named-before
 .
 
 "the $kind(KIND|/isa|passage-way)"
-[address place $kind(KIND|/isa|passage-way) room _]
+(addr [/place $kind(KIND|/isa|passage-way)] [/room @nothing])
 :: realize-only named-before
 .
 
 "the $kind(KIND|/isa|trail)"
-[address place $kind(KIND|/isa|trail) room _]
+(addr [/place $kind(KIND|/isa|trail)] [/room @nothing])
 :: realize-only named-before
 .
 
 "$where(ADDRESS)"
-[address $where(ADDRESS) place path room _]
+(addr $where(ADDRESS) [/place [k path]] [/room @nothing])
 :: realize-only
 .
 
@@ -552,32 +552,32 @@ $person(Q_NP)
 :ON_WAY
 
 "the $kind(KIND|/isa|road)"
-[address place $kind(KIND|/isa|road) room _]
+(addr [/place $kind(KIND|/isa|road)] [/room @nothing])
 :: realize-only named-before
 .
 
 "the $kind(KIND|/isa|street)"
-[address place $kind(KIND|/isa|street) room _]
+(addr [/place $kind(KIND|/isa|street)] [/room @nothing])
 :: realize-only named-before
 .
 
 "the $kind(KIND|/isa|row-way)"
-[address place $kind(KIND|/isa|row-way) room _]
+(addr [/place $kind(KIND|/isa|row-way)] [/room @nothing])
 :: realize-only named-before
 .
 
 "$where(ADDRESS)"
-[address $where(ADDRESS) place road room _]
+(addr $where(ADDRESS) [/place [k road]] [/room @nothing])
 :: realize-only
 .
 
 "$where(ADDRESS)"
-[address $where(ADDRESS) place street room _]
+(addr $where(ADDRESS) [/place [k street]] [/room @nothing])
 :: realize-only
 .
 
 "$where(ADDRESS)"
-[address $where(ADDRESS) place row-way room _]
+(addr $where(ADDRESS) [/place [k row-way]] [/room @nothing])
 :: realize-only
 .
 
@@ -586,32 +586,32 @@ $person(Q_NP)
 :OUT_OF
 
 "the $kind(KIND|/isa|passage-way)"
-[address place $kind(KIND|/isa|passage-way) room _]
+(addr [/place $kind(KIND|/isa|passage-way)] [/room @nothing])
 :: realize-only named-before
 .
 
 "the $kind(KIND|/isa|lane)"
-[address place $kind(KIND|/isa|lane) room _]
+(addr [/place $kind(KIND|/isa|lane)] [/room @nothing])
 :: realize-only named-before
 .
 
 "the $kind(KIND|/isa|alley)"
-[address place $kind(KIND|/isa|alley) room _]
+(addr [/place $kind(KIND|/isa|alley)] [/room @nothing])
 :: realize-only named-before
 .
 
 "$where(ADDRESS)"
-[address $where(ADDRESS) place passage-way room _]
+(addr $where(ADDRESS) [/place [k passage-way]] [/room @nothing])
 :: realize-only
 .
 
 "$where(ADDRESS)"
-[address $where(ADDRESS) place lane room _]
+(addr $where(ADDRESS) [/place [k lane]] [/room @nothing])
 :: realize-only
 .
 
 "$where(ADDRESS)"
-[address $where(ADDRESS) place alley room _]
+(addr $where(ADDRESS) [/place [k alley]] [/room @nothing])
 :: realize-only
 .
 
@@ -675,11 +675,11 @@ $person(Q_NP)
 .
 
 "in $where(ADDRESS)"
-[address $where(ADDRESS) room $room(KIND)]
+(addr $where(ADDRESS) [/room $room(KIND)])
 .
 
 "at $where(ADDRESS)"
-[address $where(ADDRESS) room _]
+(addr $where(ADDRESS) [/room @nothing])
 .
 
 ; A place is said with the preposition its address's shape takes: an alley, a lane, a passage or a
@@ -688,61 +688,61 @@ $person(Q_NP)
 ; in; any other place one he is at. Of two lines that say one address alike, the first written is
 ; said, so the narrower kind is written first.
 "in $where(ADDRESS)"
-[address $where(ADDRESS) place alley room _]
+(addr $where(ADDRESS) [/place [k alley]] [/room @nothing])
 :: realize-only
 .
 
 "in $where(ADDRESS)"
-[address $where(ADDRESS) place lane room _]
+(addr $where(ADDRESS) [/place [k lane]] [/room @nothing])
 :: realize-only
 .
 
 "in $where(ADDRESS)"
-[address $where(ADDRESS) place passage-way room _]
+(addr $where(ADDRESS) [/place [k passage-way]] [/room @nothing])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-[address $where(ADDRESS) place path room _]
+(addr $where(ADDRESS) [/place [k path]] [/room @nothing])
 :: parse-only
 .
 
 "on $where(ADDRESS)"
-[address $where(ADDRESS) place road room _]
+(addr $where(ADDRESS) [/place [k road]] [/room @nothing])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-[address $where(ADDRESS) place street room _]
+(addr $where(ADDRESS) [/place [k street]] [/room @nothing])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-[address $where(ADDRESS) place row-way room _]
+(addr $where(ADDRESS) [/place [k row-way]] [/room @nothing])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-[address $where(ADDRESS) place trail room _]
+(addr $where(ADDRESS) [/place [k trail]] [/room @nothing])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-[address $where(ADDRESS) place sidewalk room _]
+(addr $where(ADDRESS) [/place [k sidewalk]] [/room @nothing])
 :: realize-only
 .
 
 "on $street(PNAME)"
-[address street $street(PNAME) number _ place _ place-name _ room _]
+(addr [/street $street(PNAME)] [/number @nothing] [/place @nothing] [/place-name @nothing] [/room @nothing])
 :: realize-only
 .
 
 "in $town(TOWN)"
-[address town $town(TOWN) street _ place-name _ room _]
+(addr [/town $town(TOWN)] [/street @nothing] [/place-name @nothing] [/room @nothing])
 .
 
 "in $country(PNAME)"
-[address country $country(PNAME) town _ street _ place-name _ room _]
+(addr [/country $country(PNAME)] [/town @nothing] [/street @nothing] [/place-name @nothing] [/room @nothing])
 :: realize-only
 .
 

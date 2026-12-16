@@ -28,7 +28,7 @@
 ; tests/talkie/dialogue/63-arc1-killer-remorseful.txt). Nobody has told him the body is found.
 (define-func feelings-killed-cousin (?man)
   (enter-mind ?man)
-  (bind (o /invent [k trail] [a _ _ _ _ trail _ _ _ the cove path]) ?fk-path)
+  (bind (o /invent [k trail] (addr [/place [k trail]] [/place-name [n the cove path]])) ?fk-path)
   (bind (o /invent [k human] [n Silas Brennan]) ?fk-victim)
   (begin-belief {@self owe ?fk-victim})
   (begin-belief {?fk-victim job (o /invent [k merchant])})

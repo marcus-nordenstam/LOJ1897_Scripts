@@ -10,7 +10,7 @@
   (set-attr ?quarryman machiavellianism 0.85)
   (set-attr ?quarryman compassion 0.1)
   (enter-mind ?quarryman)
-  (bind (o /invent [k area] [a _ _ _ _ _ _ _ _ the tool shed]) ?a11k-shed)
+  (bind (o /invent [k area] (addr [/place-name [n the tool shed]])) ?a11k-shed)
   (bind (o /invent [k human] [n Etienne Le Maistre]) ?a11k-foreman)
   (begin-belief {?a11k-foreman condition [k dead]})
   (begin-belief {?a11k-foreman job (o /invent [k steward])})
@@ -27,7 +27,7 @@
 (define-func arc11-saw-scapegoat (?quarryman)
   (enter-mind ?quarryman)
   (bind (o /invent [k human] [n Matthew Vautrin]) ?a11s-matthew)
-  (bind (o /known [k area] [a _ _ _ _ _ _ _ _ the tool shed]) ?a11s-shed)
+  (bind (o /known [k area] (addr [/place-name [n the tool shed]])) ?a11s-shed)
   (setup-as-of (- (time seconds) (seconds 23 h)) (setup-seen {?a11s-matthew go-to ?a11s-shed @nothing /at ?a11s-shed}))
   (exit-mind))
 
@@ -40,7 +40,7 @@
 
 (define-func arc11-seen-by-luc (?quarryman)
   (enter-mind ?quarryman)
-  (bind (o /known [k area] [a _ _ _ _ _ _ _ _ the tool shed]) ?a11l-shed)
+  (bind (o /known [k area] (addr [/place-name [n the tool shed]])) ?a11l-shed)
   (bind (o /invent [k human] [n Ada Burton]) ?a11l-luc)
   (begin-belief {?a11l-luc job (o /invent [k shop-clerk])})
   (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11l-luc go-to ?a11l-shed @nothing /at ?a11l-shed}))
@@ -48,7 +48,7 @@
 
 (define-func arc11-witness (?witness)
   (enter-mind ?witness)
-  (bind (o /invent [k area] [a _ _ _ _ _ _ _ _ the tool shed]) ?a11w-shed)
+  (bind (o /invent [k area] (addr [/place-name [n the tool shed]])) ?a11w-shed)
   (bind (o /invent [k human] [n Silas Hamon]) ?a11w-silas)
   (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11w-silas go-to ?a11w-shed @nothing /at ?a11w-shed}))
   (exit-mind))

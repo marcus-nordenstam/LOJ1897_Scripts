@@ -61,69 +61,69 @@
 .
 
 "in $where(ADDRESS)"
-(msg [address $where(ADDRESS) room $room(KIND)])
+(msg (addr $where(ADDRESS) [/room $room(KIND)]))
 .
 
 "at $where(ADDRESS)"
-(msg [address $where(ADDRESS) room _])
+(msg (addr $where(ADDRESS) [/room @nothing]))
 .
 
 "in $where(ADDRESS)"
-(msg [address $where(ADDRESS) place alley room _])
+(msg (addr $where(ADDRESS) [/place [k alley]] [/room @nothing]))
 :: realize-only
 .
 
 "in $where(ADDRESS)"
-(msg [address $where(ADDRESS) place lane room _])
+(msg (addr $where(ADDRESS) [/place [k lane]] [/room @nothing]))
 :: realize-only
 .
 
 "in $where(ADDRESS)"
-(msg [address $where(ADDRESS) place passage-way room _])
+(msg (addr $where(ADDRESS) [/place [k passage-way]] [/room @nothing]))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg [address $where(ADDRESS) place path room _])
+(msg (addr $where(ADDRESS) [/place [k path]] [/room @nothing]))
 :: parse-only
 .
 
 "on $where(ADDRESS)"
-(msg [address $where(ADDRESS) place road room _])
+(msg (addr $where(ADDRESS) [/place [k road]] [/room @nothing]))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg [address $where(ADDRESS) place street room _])
+(msg (addr $where(ADDRESS) [/place [k street]] [/room @nothing]))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg [address $where(ADDRESS) place row-way room _])
+(msg (addr $where(ADDRESS) [/place [k row-way]] [/room @nothing]))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg [address $where(ADDRESS) place trail room _])
+(msg (addr $where(ADDRESS) [/place [k trail]] [/room @nothing]))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg [address $where(ADDRESS) place sidewalk room _])
+(msg (addr $where(ADDRESS) [/place [k sidewalk]] [/room @nothing]))
 :: realize-only
 .
 
 "on $street(PNAME)"
-(msg [address street $street(PNAME) number _ place-name _ room _])
+(msg (addr [/street $street(PNAME)] [/number @nothing] [/place-name @nothing] [/room @nothing]))
 :: realize-only
 .
 
 "in $town(TOWN)"
-(msg [address town $town(TOWN) street _ place-name _ room _])
+(msg (addr [/town $town(TOWN)] [/street @nothing] [/place-name @nothing] [/room @nothing]))
 .
 
 "in $country(PNAME)"
-(msg [address country $country(PNAME) town _ street _ place-name _ room _])
+(msg (addr [/country $country(PNAME)] [/town @nothing] [/street @nothing] [/place-name @nothing] [/room @nothing]))
 :: realize-only
 .
 
