@@ -3,8 +3,8 @@
 ; mirror of emigration.mc's crowded-side per-NPC outflow).
 ;
 ; Admitting a newcomer is not a world concern any more than emigration is: it is
-; an act of a SPECIFIC official - the town's senior civic gatekeeper (the [k job
-; official] a senior_appointment installs at a public gov org). So @self is bound
+; an act of a SPECIFIC official - the town's senior civic gatekeeper (the
+; official a senior_appointment installs at a public gov org). So @self is bound
 ; to each living NPC; the age-band template + the {@self job ^official}
 ; gate cast @self down to a holder of a senior public post, reading his OWN job
 ; belief (no scan, no telepathy). While the parish is sparse he quietly admits
@@ -40,7 +40,7 @@
   ; nothing @self has not perceived; the waive is for the read, not for a peek.
   (lint-waive env-read-outside-action)
 
-  ;; The gatekeeper: an adult holding a senior public post ([k official],
+  ;; The gatekeeper: an adult holding a senior public post (official,
   ;; installed by senior_appointment). His job belief is his own - a CACHED
   ;; self-gate filter, so every non-official empty-set-skips the rule.
   (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}

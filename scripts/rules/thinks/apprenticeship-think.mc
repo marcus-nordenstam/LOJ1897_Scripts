@@ -39,10 +39,10 @@
 ;    ;; pure + cached. The master gate (the org's founder, whom the youth avoids if
 ;    ;; KNOWN to be scandalous - permissive on the unknown) is a residual filter on
 ;    ;; ?master, produced off {?org founder ?master} and re-checked in the role.
-;    (role ?org {?org isa [k org]}
-;               -{?org isa [k household]}
+;    (role ?org {?org isa org}
+;               -{?org isa household}
 ;               {?org founder ?master}
-;               -{?master repute [k scandalous]}
+;               -{?master repute scandalous}
 ;               {?org record ?org_record}
 
 ;      ;; Live exclusivity re-check (see employment.mc): the youth's "unemployed"
@@ -57,7 +57,7 @@
 ;      ;; non-belief @self reads, so they gate here, not as @self role filters; (chance) leads
 ;      ;; the (and ...) to short-circuit cheaply.
 ;      (when (and (chance (* 0.0125 (+ 0.5 ?breeding)))
-;                 (!= (any {(any {@self job ?}).target level ?}).target [k trainee])
+;                 (!= (any {(any {@self job ?}).target level ?}).target trainee)
 ;                 (>= (years-old @self) 12)
 ;                 (<= (years-old @self) 16)))
 

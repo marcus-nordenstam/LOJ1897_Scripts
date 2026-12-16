@@ -72,7 +72,7 @@
 (what-meant ?_you @that)
 .
 "de qui parlez-vous"
-(what-meant ?_you [k human])
+(what-meant ?_you human)
 .
 "vous voulez dire $one(NP) ou $other(NP)"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))

@@ -9,7 +9,7 @@
 ;; ----------------------------------------------------------------------------
 
 ;(task {@self join-club ?art}:?join-club
-;  (tar [k document] @object)
+;  (tar document @object)
 ;  (and
 ;    ; GO: not at the clubhouse -> travel to it.
 ;    (try

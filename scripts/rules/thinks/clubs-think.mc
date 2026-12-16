@@ -64,14 +64,14 @@
 ;  ; (telepathy purge CAT-2): @self reads his OWN repute (belief-pure). The
 ;  ; age + club-count + chance gates are non-belief ops -> (when).
 ;  (belief (old_human @self)
-;              -{@self repute [k scandalous]}
-;              -{@self repute [k disreputable]}
+;              -{@self repute scandalous}
+;              -{@self repute disreputable}
 ;    ; A KNOWN club (@self learned it at new_job_orientation). Belief-pure + cached:
 ;    ; the omniscient org-kind-is-a doc read is gone. The founder is produced-restricted
 ;    ; off {?club_org founder ?founder} in the role; the own-class match (below) reads
 ;    ; it live in (when).
-;    (role ?club_org {?club_org isa [k org]}
-;                    [k club-org]
+;    (role ?club_org {?club_org isa org}
+;                    club-org
 ;                    -{@self member-of ?club_org}
 ;                    {?club_org founder ?founder}   ; produced-restricted: ?founder off the club
 

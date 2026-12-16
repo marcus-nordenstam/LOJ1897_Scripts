@@ -1,4 +1,4 @@
-; ?target only names the side: (side ?x), or [k left] / [k right].
+; ?target only names the side: (side ?x), or left / right.
 
 (action {@self ARM-LOW-FORWARD ?target}
   (flags loop-anim reset-anim)

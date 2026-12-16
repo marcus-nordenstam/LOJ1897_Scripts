@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; fallen-woman (per-observer). Each mind marks {?other prototype [k fallen-woman]}
+; fallen-woman (per-observer). Each mind marks {?other prototype fallen-woman}
 ; in its OWN pool for a married woman it believes has taken a lover - i.e. an
 ; adulterous liaison THIS observer has heard of. The mark is per-observer: only
 ; those who know of the affair treat her as fallen, and it fades if they forget it.

@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; Conduct bands (per-observer repute layer, SELF side). Bands @self's own conduct
-; dimensions into {@self <dim> [k conduct-level ...]} beliefs so the per-observer
+; dimensions into {@self <dim> ...} beliefs so the per-observer
 ; repute fuse can read a uniform banded belief for @self AND for a tracked other.
 ; @self reads its OWN dims (honest self-image, no telepathy); the OTHER side
 ; (conduct_bands_others.mc) abduces {?other <dim> <level>} from what it witnessed.

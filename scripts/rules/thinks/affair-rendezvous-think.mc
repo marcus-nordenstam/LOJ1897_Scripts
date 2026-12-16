@@ -27,18 +27,18 @@
 ;   (cooldown 1 m)
 ;   (rng-stream incidents)
 ; 
-;   (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
+;   (belief {@self age-band young-adult|middle-aged|mature|elderly}
 ;               {@self lover ?}
 ;               {@self spouse @something}
-;               -{@self class-situation [k lower]}
+;               -{@self class-situation lower}
 ;               {@self name ?author_name})
-;   (role ?paramour {?paramour isa [k human], condition [k alive]}
+;   (role ?paramour {?paramour isa human, condition alive}
 ;     {@self lover ?paramour}
 ;     -{@self spouse ?paramour}
 ;     (covert-affair-motive ?paramour)
 ;     (select (policy first-match)))
 ;   ; The venue is a hotel @self KNOWS - knowing none, there is no assignation to plan.
-;   (role ?venue [k hotel-building]
+;   (role ?venue hotel-building
 ;     (select (score (near @self ?venue)) (policy roulette)))
 ; 
 ;   (when (and (chance 0.10)
@@ -50,7 +50,7 @@
 ;   (declare-utility want)
 ; 
 ;   (role ?my-home {@self home ?my-home})
-;   (role ?my-out-box [k outgoing-mail-stack] (spatial ?my-out-box building ?my-home))
+;   (role ?my-out-box outgoing-mail-stack (spatial ?my-out-box building ?my-home))
 ;   (effects
 ;     (spouse-of @self): ?spouse
 ;     (relocate @self ?venue)
@@ -68,7 +68,7 @@
 ;     ; relocate above already puts them in the room, which is what a witness sees.
 ;     ; Commented out pending the register. 
 ;     ; (record-hotel-guest ?venue ?paramour)
-;     (feel-stance ?paramour [k attraction] 0.5)
+;     (feel-stance ?paramour attraction 0.5)
 ;     ; TELEPATHY - a rule cannot move ANOTHER mind's stance. Restore this as the other
 ;     ; party's own reflex on the act. Commented out pending that redesign.
 ;     ; (feel-stance ?paramour @self attraction 0.5)
@@ -78,7 +78,7 @@
 ;              (bind ?workplace.subject ?org)
 ;              {?org name ?venue_name})
 ;         (then
-;           (post-letter [k tryst-note]
+;           (post-letter tryst-note
 ;                 (nl-written-msg "I met you at ?venue_name. Signed, ?author_name")
 ;                 ?paramour_home ?paramour ?my-out-box)))
 ;     ; TELEPATHY - this raised the SPOUSE's suspicion by writing their mind. Wants
@@ -97,10 +97,10 @@
 ;   (cooldown 1 m)
 ;   (rng-stream incidents)
 ; 
-;   (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
+;   (belief {@self age-band young-adult|middle-aged|mature|elderly}
 ;               {@self lover ?}
 ;               {@self name ?author_name})
-;   (role ?paramour {?paramour isa [k human], condition [k alive]}
+;   (role ?paramour {?paramour isa human, condition alive}
 ;     {@self lover ?paramour}
 ;     -{@self spouse ?paramour}
 ;     (covert-affair-motive ?paramour)
@@ -112,11 +112,11 @@
 ;   (declare-utility want)
 ; 
 ;   (role ?my-home {@self home ?my-home})
-;   (role ?my-out-box [k outgoing-mail-stack] (spatial ?my-out-box building ?my-home))
+;   (role ?my-out-box outgoing-mail-stack (spatial ?my-out-box building ?my-home))
 ;   (effects
 ;     (relocate @self ?venue)
 ;     (relocate ?paramour ?venue)
-;     (feel-stance ?paramour [k attraction] 0.5)
+;     (feel-stance ?paramour attraction 0.5)
 ;     ; TELEPATHY - a rule cannot move ANOTHER mind's stance. Restore this as the other
 ;     ; party's own reflex on the act. Commented out pending that redesign.
 ;     ; (feel-stance ?paramour @self attraction 0.5)
@@ -125,7 +125,7 @@
 ;     (if (and (chance 0.30) {?paramour home ?paramour_home} {?venue name ?})
 ;         (then
 ;           (any {?venue name ?venue_name})
-;           (post-letter [k tryst-note]
+;           (post-letter tryst-note
 ;                 (nl-written-msg "I met you at ?venue_name. Signed, ?author_name")
 ;                 ?paramour_home ?paramour ?my-out-box)))
 ;     ; TELEPATHY - this raised the SPOUSE's suspicion by writing their mind. Wants
@@ -148,10 +148,10 @@
 ;   (cooldown 1 m)
 ;   (rng-stream incidents)
 ; 
-;   (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
+;   (belief {@self age-band young-adult|middle-aged|mature|elderly}
 ;               {@self lover ?}
 ;               {@self name ?author_name})
-;   (role ?paramour {?paramour isa [k human], condition [k alive]}
+;   (role ?paramour {?paramour isa human, condition alive}
 ;     {@self lover ?paramour}
 ;     -{@self spouse ?paramour}
 ;     (covert-affair-motive ?paramour)
@@ -159,20 +159,20 @@
 ;   ; The outing venue is a commercial building @self KNOWS; the score keeps the old
 ;   ; theatre-before-pub preference (either outranks any other known premises), and the
 ;   ; (when) below bars the rest.
-;   (role ?venue [k commercial-building]
+;   (role ?venue commercial-building
 ;     (select (score (+ (near @self ?venue)
-;                       (* 10 (is-a ?venue [k theatre-building]))
-;                       (* 5  (is-a ?venue [k pub-building]))))
+;                       (* 10 (is-a ?venue theatre-building))
+;                       (* 5  (is-a ?venue pub-building))))
 ;             (policy argmax)))
 ; 
 ;   (when (and (chance 0.11)
-;              (or (is-a ?venue [k theatre-building])
-;                  (is-a ?venue [k pub-building]))))
+;              (or (is-a ?venue theatre-building)
+;                  (is-a ?venue pub-building))))
 ; 
 ;   (declare-utility want)
 ; 
 ;   (role ?my-home {@self home ?my-home})
-;   (role ?my-out-box [k outgoing-mail-stack] (spatial ?my-out-box building ?my-home))
+;   (role ?my-out-box outgoing-mail-stack (spatial ?my-out-box building ?my-home))
 ;   (effects
 ;     (relocate @self ?venue)
 ;     (relocate ?paramour ?venue)
@@ -186,7 +186,7 @@
 ;           ; re-authoring as what the spouse can actually notice. Commented out pending that.
 ;           ; (bump-suspicion (spouse-of ?paramour) ?paramour 0.20)
 ;           ))
-;     (feel-stance ?paramour [k attraction] 0.5)
+;     (feel-stance ?paramour attraction 0.5)
 ;     ; TELEPATHY - a rule cannot move ANOTHER mind's stance. Restore this as the other
 ;     ; party's own reflex on the act. Commented out pending that redesign.
 ;     ; (feel-stance ?paramour @self attraction 0.5)
@@ -196,7 +196,7 @@
 ;              (bind ?workplace.subject ?org)
 ;              {?org name ?venue_name})
 ;         (then
-;           (post-letter [k tryst-note]
+;           (post-letter tryst-note
 ;                 (nl-written-msg "I met you at ?venue_name. Signed, ?author_name")
 ;                 ?paramour_home ?paramour ?my-out-box)))
 ;     ; TELEPATHY - this raised the SPOUSE's suspicion by writing their mind. Wants

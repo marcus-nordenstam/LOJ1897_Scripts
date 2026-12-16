@@ -1,26 +1,26 @@
 ; Times
 
 :WEEKDAY
-"月曜日"      [k monday]    .
-"火曜日"      [k tuesday]   .
-"水曜日"      [k wednesday] .
-"木曜日"      [k thursday]  .
-"金曜日"      [k friday]    .
-"土曜日"      [k saturday]  .
-"日曜日"      [k sunday]    .
+"月曜日"      monday    .
+"火曜日"      tuesday   .
+"水曜日"      wednesday .
+"木曜日"      thursday  .
+"金曜日"      friday    .
+"土曜日"      saturday  .
+"日曜日"      sunday    .
 
 :BAND
-"朝"          [k morning]   .
-"午後"        [k afternoon] .
-"夕方"        [k evening]   .
-"夜"          [k night]     .
+"朝"          morning   .
+"午後"        afternoon .
+"夕方"        evening   .
+"夜"          night     .
 
 :PART
-"朝"          [k morning]   .
-"午前"        [k morning]   .
-"午後"        [k afternoon] .
-"夕方"        [k evening]   .
-"夜"          [k night]     .
+"朝"          morning   .
+"午前"        morning   .
+"午後"        afternoon .
+"夕方"        evening   .
+"夜"          night     .
 
 :DAY
 "昨日"
@@ -63,10 +63,10 @@ $day(DAY)
 ?_then
 .
 "昨夜"
-(band-interval (days-ago 1) [k night])
+(band-interval (days-ago 1) night)
 .
 "今朝"
-(band-interval (days-ago 0) [k morning])
+(band-interval (days-ago 0) morning)
 .
 "今日 の $band(BAND)"
 (band-interval (days-ago 0) $band(BAND))
@@ -87,10 +87,10 @@ $day(DAY)
 (dial-interval $told(TOLD) $part(PART) $day(DAY))
 .
 "[正午|昼 の 十二 時] [に|]"
-(dial-interval (clock 12 0) [k midday] @unknown)
+(dial-interval (clock 12 0) midday @unknown)
 .
 "真夜中 [に|]"
-(dial-interval (clock 12 0) [k night] @unknown)
+(dial-interval (clock 12 0) night @unknown)
 .
 
 :COMING_DAY
@@ -109,8 +109,8 @@ $day(DAY)
 $day(COMING_DAY)
 .
 "今夜"
-(band-interval (days-hence 0) [k night])
+(band-interval (days-hence 0) night)
 .
 "週末"
-(next-weekday [k saturday])
+(next-weekday saturday)
 .

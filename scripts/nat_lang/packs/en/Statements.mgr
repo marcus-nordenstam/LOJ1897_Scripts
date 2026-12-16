@@ -99,20 +99,20 @@ $form(FORM)
 .
 
 "$sub_np(NP) $verb(VERB|be) honest"
-{$sub_np(NP) /riders $verb(VERB|be) honesty [k good]}
+{$sub_np(NP) /riders $verb(VERB|be) honesty good}
 .
 "$sub_np(NP) $verb(VERB|be) dishonest"
-{$sub_np(NP) /riders $verb(VERB|be) honesty [k lax]}
+{$sub_np(NP) /riders $verb(VERB|be) honesty lax}
 .
 
 "$sub_np(NP) $verb(VERB|be) a woman"
-{$sub_np(NP) /riders $verb(VERB|be) gender [k female]}
+{$sub_np(NP) /riders $verb(VERB|be) gender female}
 .
 "$sub_np(NP) $verb(VERB|be) a man"
-{$sub_np(NP) /riders $verb(VERB|be) gender [k male]}
+{$sub_np(NP) /riders $verb(VERB|be) gender male}
 .
 
-; class-situation is a kind-valued state ([k lower] / [k middle] / [k upper]), each said with its
+; class-situation is a kind-valued state (lower / middle / upper), each said with its
 ; "class" (kinds.mkind), so a bare answer reads "Middle class." as well.
 "$sub_np(NP) $verb(VERB|be) $kind(KIND|/isa|class-situation)"
 {$sub_np(NP) /riders $verb(VERB|be) class-situation $kind(KIND|/isa|class-situation)}
@@ -188,6 +188,12 @@ $form(FORM)
 :: spiteful
 .
 
+
+; A relative of no name: "Darragh has a child". Written before the per-label forms below, which
+; would say the kind as the relative ("his child is human").
+" $sub_np(NP) $verb(VERB|have) a $rel(REL) "
+{$sub_np(NP) /riders $verb(VERB|have) $rel(REL) human}
+.
 
 ; THIRD-PARTY KINSHIP / RELATION STATEMENTS.
 ; e.g. "John's father is Maurice", "John's spouse is Mary".
@@ -332,8 +338,8 @@ $form(FORM)
 ;
 ; Belief shapes:
 ;   { X /pres love Y }                     - 3 args, Y is a human object.
-;   { X /pres emotion [k <kind>] }         - 3 args, ambient (no focus, aux=_).
-;   { X /pres emotion [k <kind>] Y }       - 4 args, Y is what the feeling is
+;   { X /pres emotion <kind> }         - 3 args, ambient (no focus, aux=_).
+;   { X /pres emotion <kind> Y }       - 4 args, Y is what the feeling is
 ;                                            about (the focus, in aux slot).
 ;
 ; All variants share their belief shape with the neutral fallback - parsing
@@ -409,293 +415,293 @@ $form(FORM)
 
 ; --- EMOTION : AFFECTION (object focus) ------------------------------------
 " $sub_np(NP) is fond of $value(REF_NP) "
-<feeling $sub_np(NP) [k affection] $value(REF_NP) [/pres]> .
+<feeling $sub_np(NP) affection $value(REF_NP) [/pres]> .
 " $sub_np(NP) feels great tenderness toward $value(NP) "
-<feeling $sub_np(NP) [k affection] $value(NP) [/pres]>
+<feeling $sub_np(NP) affection $value(NP) [/pres]>
 :: warm flowery
 .
 " $sub_np(NP) thinks well enough of $value(NP) "
-<feeling $sub_np(NP) [k affection] $value(NP) [/pres]>
+<feeling $sub_np(NP) affection $value(NP) [/pres]>
 :: curt
 .
 
 ; --- EMOTION : JOY ---------------------------------------------------------
 " $sub_np(NP) delights in $value(NP) "
-<feeling $sub_np(NP) [k joy] $value(NP) [/pres]> .
+<feeling $sub_np(NP) joy $value(NP) [/pres]> .
 " $sub_np(NP) takes the greatest joy in $value(NP) "
-<feeling $sub_np(NP) [k joy] $value(NP) [/pres]>
+<feeling $sub_np(NP) joy $value(NP) [/pres]>
 :: warm flowery
 .
 " $sub_np(NP) likes $value(NP) well enough "
-<feeling $sub_np(NP) [k joy] $value(NP) [/pres]>
+<feeling $sub_np(NP) joy $value(NP) [/pres]>
 :: curt
 .
 " $sub_np(NP) is glad "
-{$sub_np(NP) /pres emotion [k joy]} .
+{$sub_np(NP) /pres emotion joy} .
 " $sub_np(NP) takes an honest pleasure in $value(NP) "
-<feeling $sub_np(NP) [k joy] $value(NP) [/pres]>
+<feeling $sub_np(NP) joy $value(NP) [/pres]>
 :: respectful
 .
 " $sub_np(NP) crows over $value(NP) "
-<feeling $sub_np(NP) [k joy] $value(NP) [/pres]>
+<feeling $sub_np(NP) joy $value(NP) [/pres]>
 :: scornful
 .
 " $sub_np(NP) is so happy with $value(NP) "
-<feeling $sub_np(NP) [k joy] $value(NP) [/pres]>
+<feeling $sub_np(NP) joy $value(NP) [/pres]>
 :: tender
 .
 " $sub_np(NP) is pleased enough with $value(NP) for the moment "
-<feeling $sub_np(NP) [k joy] $value(NP) [/pres]>
+<feeling $sub_np(NP) joy $value(NP) [/pres]>
 :: spiteful
 .
 
 ; --- EMOTION : PRIDE -------------------------------------------------------
 " $sub_np(NP) is proud of $value(NP) "
-<feeling $sub_np(NP) [k pride] $value(NP) [/pres]> .
+<feeling $sub_np(NP) pride $value(NP) [/pres]> .
 " $sub_np(NP) takes a great pride in $value(NP) "
-<feeling $sub_np(NP) [k pride] $value(NP) [/pres]>
+<feeling $sub_np(NP) pride $value(NP) [/pres]>
 :: warm flowery
 .
 " $sub_np(NP) thinks highly of himself for $value(NP) "
-<feeling $sub_np(NP) [k pride] $value(NP) [/pres]>
+<feeling $sub_np(NP) pride $value(NP) [/pres]>
 :: blunt
 .
 
 ; --- EMOTION : GRIEF -------------------------------------------------------
 " $sub_np(NP) grieves for $value(NP) "
-<feeling $sub_np(NP) [k grief] $value(NP) [/pres]> .
+<feeling $sub_np(NP) grief $value(NP) [/pres]> .
 " $sub_np(NP) is heartbroken over $value(NP) "
-<feeling $sub_np(NP) [k grief] $value(NP) [/pres]>
+<feeling $sub_np(NP) grief $value(NP) [/pres]>
 :: flowery
 .
 " $sub_np(NP) bears a great sorrow for $value(NP) "
-<feeling $sub_np(NP) [k grief] $value(NP) [/pres]>
+<feeling $sub_np(NP) grief $value(NP) [/pres]>
 :: deferential
 .
 " $sub_np(NP) hasn't gotten over $value(NP) "
-<feeling $sub_np(NP) [k grief] $value(NP) [/pres]>
+<feeling $sub_np(NP) grief $value(NP) [/pres]>
 :: curt
 .
 " $sub_np(NP) is sad "
-{$sub_np(NP) /pres emotion [k grief]} .
+{$sub_np(NP) /pres emotion grief} .
 " $sub_np(NP) mourns $value(NP) with great dignity "
-<feeling $sub_np(NP) [k grief] $value(NP) [/pres]>
+<feeling $sub_np(NP) grief $value(NP) [/pres]>
 :: respectful
 .
 " $sub_np(NP) makes a great show of mourning $value(NP) "
-<feeling $sub_np(NP) [k grief] $value(NP) [/pres]>
+<feeling $sub_np(NP) grief $value(NP) [/pres]>
 :: scornful
 .
 " $sub_np(NP) is quite lost without $value(NP) "
-<feeling $sub_np(NP) [k grief] $value(NP) [/pres]>
+<feeling $sub_np(NP) grief $value(NP) [/pres]>
 :: tender
 .
 " $sub_np(NP) will get over $value(NP) soon enough "
-<feeling $sub_np(NP) [k grief] $value(NP) [/pres]>
+<feeling $sub_np(NP) grief $value(NP) [/pres]>
 :: spiteful
 .
 
 ; --- EMOTION : PINING (a longing outliving the bond) ---------------------
 " $sub_np(NP) still $verb(VERB|miss) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|miss) emotion [k pining] $value(NP)} .
+{$sub_np(NP) /riders $verb(VERB|miss) emotion pining $value(NP)} .
 
 ; --- EMOTION : ANGER (the "resents" reading) ------------------------------
 " $sub_np(NP) is angry at $value(NP) "
-<feeling $sub_np(NP) [k anger] $value(NP) [/pres]> .
+<feeling $sub_np(NP) anger $value(NP) [/pres]> .
 " $sub_np(NP) cannot abide $value(NP) "
-<feeling $sub_np(NP) [k anger] $value(NP) [/pres]>
+<feeling $sub_np(NP) anger $value(NP) [/pres]>
 :: blunt
 .
 " $sub_np(NP) has no patience for $value(NP) "
-<feeling $sub_np(NP) [k anger] $value(NP) [/pres]>
+<feeling $sub_np(NP) anger $value(NP) [/pres]>
 :: curt
 .
 " $sub_np(NP) bears a long-standing grievance against $value(NP) "
-<feeling $sub_np(NP) [k anger] $value(NP) [/pres]>
+<feeling $sub_np(NP) anger $value(NP) [/pres]>
 :: flowery
 .
 " $sub_np(NP) is justly aggrieved with $value(NP) "
-<feeling $sub_np(NP) [k anger] $value(NP) [/pres]>
+<feeling $sub_np(NP) anger $value(NP) [/pres]>
 :: respectful
 .
 " $sub_np(NP) is angry "
-<feeling $sub_np(NP) [k anger] ? [/pres]> .
+<feeling $sub_np(NP) anger ? [/pres]> .
 " $sub_np(NP) sulks over $value(NP) "
-<feeling $sub_np(NP) [k anger] $value(NP) [/pres]>
+<feeling $sub_np(NP) anger $value(NP) [/pres]>
 :: scornful
 .
 " $sub_np(NP) has been sorely tried by $value(NP) "
-<feeling $sub_np(NP) [k anger] $value(NP) [/pres]>
+<feeling $sub_np(NP) anger $value(NP) [/pres]>
 :: tender
 .
 " $sub_np(NP) can stew over $value(NP) for all anyone cares "
-<feeling $sub_np(NP) [k anger] $value(NP) [/pres]>
+<feeling $sub_np(NP) anger $value(NP) [/pres]>
 :: spiteful
 .
 
 ; --- EMOTION : FEAR --------------------------------------------------------
 " $sub_np(NP) is afraid of $value(NP) "
-<feeling $sub_np(NP) [k fear] $value(NP) [/pres]> .
+<feeling $sub_np(NP) fear $value(NP) [/pres]> .
 " $sub_np(NP) lives in great dread of $value(NP) "
-<feeling $sub_np(NP) [k fear] $value(NP) [/pres]>
+<feeling $sub_np(NP) fear $value(NP) [/pres]>
 :: flowery
 .
 " $sub_np(NP) holds $value(NP) in awe and apprehension "
-<feeling $sub_np(NP) [k fear] $value(NP) [/pres]>
+<feeling $sub_np(NP) fear $value(NP) [/pres]>
 :: deferential
 .
 " $sub_np(NP) gives $value(NP) a wide berth "
-<feeling $sub_np(NP) [k fear] $value(NP) [/pres]>
+<feeling $sub_np(NP) fear $value(NP) [/pres]>
 :: curt
 .
 " $sub_np(NP) is rightly wary of $value(NP) "
-<feeling $sub_np(NP) [k fear] $value(NP) [/pres]>
+<feeling $sub_np(NP) fear $value(NP) [/pres]>
 :: respectful
 .
 " $sub_np(NP) is afraid "
-<feeling $sub_np(NP) [k fear] ? [/pres]> .
+<feeling $sub_np(NP) fear ? [/pres]> .
 " $sub_np(NP) cowers before $value(NP) "
-<feeling $sub_np(NP) [k fear] $value(NP) [/pres]>
+<feeling $sub_np(NP) fear $value(NP) [/pres]>
 :: scornful
 .
 " $sub_np(NP) is frightened half to death of $value(NP) "
-<feeling $sub_np(NP) [k fear] $value(NP) [/pres]>
+<feeling $sub_np(NP) fear $value(NP) [/pres]>
 :: tender
 .
 " $sub_np(NP) has good reason to fear $value(NP) "
-<feeling $sub_np(NP) [k fear] $value(NP) [/pres]>
+<feeling $sub_np(NP) fear $value(NP) [/pres]>
 :: spiteful
 .
 
 ; --- EMOTION : ANXIETY, SURPRISE ------------------------------------------
 " $sub_np(NP) is anxious about $value(NP) "
-<feeling $sub_np(NP) [k anxiety] $value(NP) [/pres]> .
+<feeling $sub_np(NP) anxiety $value(NP) [/pres]> .
 " $sub_np(NP) is uneasy around $value(NP) "
-<feeling $sub_np(NP) [k anxiety] $value(NP) [/pres]>
+<feeling $sub_np(NP) anxiety $value(NP) [/pres]>
 :: curt
 .
 " $sub_np(NP) is anxious "
-<feeling $sub_np(NP) [k anxiety] ? [/pres]> .
+<feeling $sub_np(NP) anxiety ? [/pres]> .
 " $sub_np(NP) is surprised by $value(NP) "
-<feeling $sub_np(NP) [k surprise] $value(NP) [/pres]> .
+<feeling $sub_np(NP) surprise $value(NP) [/pres]> .
 " $sub_np(NP) is taken aback by $value(NP) "
-<feeling $sub_np(NP) [k surprise] $value(NP) [/pres]>
+<feeling $sub_np(NP) surprise $value(NP) [/pres]>
 :: flowery
 .
 " $sub_np(NP) is surprised "
-<feeling $sub_np(NP) [k surprise] ? [/pres]> .
+<feeling $sub_np(NP) surprise ? [/pres]> .
 
 ; --- EMOTION : SYMPATHY, RELIEF, CONTEMPT (another's misfortune) ------------
 " $sub_np(NP) $verb(VERB|be) sorry for $value(NP) "
-<feeling $sub_np(NP) [k sympathy] $value(NP) [/pres]> .
+<feeling $sub_np(NP) sympathy $value(NP) [/pres]> .
 " $sub_np(NP) $verb(VERB|feel) for $value(NP) "
-<feeling $sub_np(NP) [k sympathy] $value(NP) [/pres]>
+<feeling $sub_np(NP) sympathy $value(NP) [/pres]>
 :: parse-only
 .
 " $sub_np(NP) $verb(VERB|be) relieved about $value(NP) "
-<feeling $sub_np(NP) [k relief] $value(NP) [/pres]> .
+<feeling $sub_np(NP) relief $value(NP) [/pres]> .
 " $sub_np(NP) $verb(VERB|have) nothing but contempt for $value(NP) "
-<feeling $sub_np(NP) [k contempt] $value(NP) [/pres]> .
+<feeling $sub_np(NP) contempt $value(NP) [/pres]> .
 " $sub_np(NP) $verb(VERB|be) relieved "
-<feeling $sub_np(NP) [k relief] ? [/pres]> .
+<feeling $sub_np(NP) relief ? [/pres]> .
 
 ; --- EMOTION : SHAME -------------------------------------------------------
 " $sub_np(NP) is ashamed of $value(NP) "
-<feeling $sub_np(NP) [k shame] $value(NP) [/pres]> .
+<feeling $sub_np(NP) shame $value(NP) [/pres]> .
 " $sub_np(NP) bears a deep shame over $value(NP) "
-<feeling $sub_np(NP) [k shame] $value(NP) [/pres]>
+<feeling $sub_np(NP) shame $value(NP) [/pres]>
 :: deferential flowery
 .
 " $sub_np(NP) is not proud of $value(NP) "
-<feeling $sub_np(NP) [k shame] $value(NP) [/pres]>
+<feeling $sub_np(NP) shame $value(NP) [/pres]>
 :: curt
 .
 
 ; --- EMOTION : GUILT -------------------------------------------------------
 " $sub_np(NP) feels guilty about $value(NP) "
-<feeling $sub_np(NP) [k guilt] $value(NP) [/pres]> .
+<feeling $sub_np(NP) guilt $value(NP) [/pres]> .
 " $sub_np(NP) cannot forgive himself for $value(NP) "
-<feeling $sub_np(NP) [k guilt] $value(NP) [/pres]>
+<feeling $sub_np(NP) guilt $value(NP) [/pres]>
 :: flowery deferential
 .
 " $sub_np(NP) carries a weight over $value(NP) "
-<feeling $sub_np(NP) [k guilt] $value(NP) [/pres]>
+<feeling $sub_np(NP) guilt $value(NP) [/pres]>
 :: warm
 .
 
 ; --- EMOTION : ENVY --------------------------------------------------------
 " $sub_np(NP) envies $value(NP) "
-<feeling $sub_np(NP) [k envy] $value(NP) [/pres]> .
+<feeling $sub_np(NP) envy $value(NP) [/pres]> .
 " $sub_np(NP) cannot help but envy $value(NP) "
-<feeling $sub_np(NP) [k envy] $value(NP) [/pres]>
+<feeling $sub_np(NP) envy $value(NP) [/pres]>
 :: blunt
 .
 " $sub_np(NP) covets what $value(NP) has "
-<feeling $sub_np(NP) [k envy] $value(NP) [/pres]>
+<feeling $sub_np(NP) envy $value(NP) [/pres]>
 :: curt
 .
 
 ; --- EMOTION : JEALOUSY ---------------------------------------------------
 " $sub_np(NP) is jealous of $value(NP) "
-<feeling $sub_np(NP) [k jealousy] $value(NP) [/pres]> .
+<feeling $sub_np(NP) jealousy $value(NP) [/pres]> .
 " $sub_np(NP) burns with jealousy over $value(NP) "
-<feeling $sub_np(NP) [k jealousy] $value(NP) [/pres]>
+<feeling $sub_np(NP) jealousy $value(NP) [/pres]>
 :: flowery
 .
 " $sub_np(NP) keeps a jealous eye on $value(NP) "
-<feeling $sub_np(NP) [k jealousy] $value(NP) [/pres]>
+<feeling $sub_np(NP) jealousy $value(NP) [/pres]>
 :: curt
 .
 
 ; --- EMOTION : CONTEMPT ---------------------------------------------------
 " $sub_np(NP) holds $value(NP) in contempt "
-<feeling $sub_np(NP) [k contempt] $value(NP) [/pres]> .
+<feeling $sub_np(NP) contempt $value(NP) [/pres]> .
 " $sub_np(NP) has no time at all for $value(NP) "
-<feeling $sub_np(NP) [k contempt] $value(NP) [/pres]>
+<feeling $sub_np(NP) contempt $value(NP) [/pres]>
 :: blunt curt
 .
 " $sub_np(NP) regards $value(NP) with the deepest scorn "
-<feeling $sub_np(NP) [k contempt] $value(NP) [/pres]>
+<feeling $sub_np(NP) contempt $value(NP) [/pres]>
 :: flowery
 .
 
 ; --- EMOTION : DISGUST ----------------------------------------------------
 " $sub_np(NP) is disgusted by $value(NP) "
-<feeling $sub_np(NP) [k disgust] $value(NP) [/pres]> .
+<feeling $sub_np(NP) disgust $value(NP) [/pres]> .
 " $sub_np(NP) cannot stomach $value(NP) "
-<feeling $sub_np(NP) [k disgust] $value(NP) [/pres]>
+<feeling $sub_np(NP) disgust $value(NP) [/pres]>
 :: blunt curt
 .
 " $sub_np(NP) finds $value(NP) thoroughly repellent "
-<feeling $sub_np(NP) [k disgust] $value(NP) [/pres]>
+<feeling $sub_np(NP) disgust $value(NP) [/pres]>
 :: flowery
 .
 
 ; --- EMOTION : GRATITUDE --------------------------------------------------
 " $sub_np(NP) is grateful to $value(NP) "
-<feeling $sub_np(NP) [k gratitude] $value(NP) [/pres]> .
+<feeling $sub_np(NP) gratitude $value(NP) [/pres]> .
 " $sub_np(NP) owes $value(NP) a debt of the heart "
-<feeling $sub_np(NP) [k gratitude] $value(NP) [/pres]>
+<feeling $sub_np(NP) gratitude $value(NP) [/pres]>
 :: warm flowery
 .
 " $sub_np(NP) is much beholden to $value(NP) "
-<feeling $sub_np(NP) [k gratitude] $value(NP) [/pres]>
+<feeling $sub_np(NP) gratitude $value(NP) [/pres]>
 :: deferential
 .
 
 ; --- EMOTION : HOPE / RELIEF / DISTRESS (ambient + focused) ---------------
 " $sub_np(NP) hopes for $value(NP) "
-<feeling $sub_np(NP) [k hope] $value(NP) [/pres]> .
+<feeling $sub_np(NP) hope $value(NP) [/pres]> .
 " $sub_np(NP) is relieved about $value(NP) "
-<feeling $sub_np(NP) [k relief] $value(NP) [/pres]> .
+<feeling $sub_np(NP) relief $value(NP) [/pres]> .
 " $sub_np(NP) is relieved "
-<feeling $sub_np(NP) [k relief] ? [/pres]> .
+<feeling $sub_np(NP) relief ? [/pres]> .
 " $sub_np(NP) is distressed about $value(NP) "
-<feeling $sub_np(NP) [k distress] $value(NP) [/pres]> .
+<feeling $sub_np(NP) distress $value(NP) [/pres]> .
 " $sub_np(NP) is distressed "
-<feeling $sub_np(NP) [k distress] ? [/pres]> .
+<feeling $sub_np(NP) distress ? [/pres]> .
 " $sub_np(NP) is hopeful "
-<feeling $sub_np(NP) [k hope] ? [/pres]> .
+<feeling $sub_np(NP) hope ? [/pres]> .
 
 ; ---------------------------------------------------------------------------
 
@@ -714,86 +720,86 @@ $form(FORM)
 
 ; academic-field
 " $sub_np(NP) $verb(VERB|spend) long hours with the Greek and Latin authors "
-{$sub_np(NP) /riders $verb(VERB|spend) interest [k classics]} .
+{$sub_np(NP) /riders $verb(VERB|spend) interest classics} .
 " $sub_np(NP) $verb(VERB|tinker) endlessly with machines and contrivances "
-{$sub_np(NP) /riders $verb(VERB|tinker) interest [k engineering]} .
+{$sub_np(NP) /riders $verb(VERB|tinker) interest engineering} .
 " $sub_np(NP) $verb(VERB|read) every medical tract worth the name "
-{$sub_np(NP) /riders $verb(VERB|read) interest [k medicine]} .
+{$sub_np(NP) /riders $verb(VERB|read) interest medicine} .
 " $sub_np(NP) $verb(VERB|follow) the courts closely "
-{$sub_np(NP) /riders $verb(VERB|follow) interest [k law]} .
+{$sub_np(NP) /riders $verb(VERB|follow) interest law} .
 " $sub_np(NP) $verb(VERB|read) deeply in works of divinity "
-{$sub_np(NP) /riders $verb(VERB|read) interest [k theology]} .
+{$sub_np(NP) /riders $verb(VERB|read) interest theology} .
 " $sub_np(NP) $verb(VERB|keep) a close eye on the markets "
-{$sub_np(NP) /riders $verb(VERB|keep) interest [k commerce]} .
+{$sub_np(NP) /riders $verb(VERB|keep) interest commerce} .
 " $sub_np(NP) $verb(VERB|collect) specimens of every description "
-{$sub_np(NP) /riders $verb(VERB|collect) interest [k natural-science]} .
+{$sub_np(NP) /riders $verb(VERB|collect) interest natural-science} .
 " $sub_np(NP) $verb(VERB|keep) meticulous ledgers "
-{$sub_np(NP) /riders $verb(VERB|keep) interest [k accountancy]} .
+{$sub_np(NP) /riders $verb(VERB|keep) interest accountancy} .
 " $sub_np(NP) $verb(VERB|pore) over charts and tide-tables "
-{$sub_np(NP) /riders $verb(VERB|pore) interest [k navigation]} .
+{$sub_np(NP) /riders $verb(VERB|pore) interest navigation} .
 " $sub_np(NP) $verb(VERB|be) happiest among the livestock "
-{$sub_np(NP) /riders $verb(VERB|be) interest [k husbandry]} .
+{$sub_np(NP) /riders $verb(VERB|be) interest husbandry} .
 " $sub_np(NP) $verb(VERB|practise) letters and sums of an evening "
-{$sub_np(NP) /riders $verb(VERB|practise) interest [k primary-school-curriculum]} .
+{$sub_np(NP) /riders $verb(VERB|practise) interest primary-school-curriculum} .
 " $sub_np(NP) $verb(VERB|keep) up with the schoolbooks "
-{$sub_np(NP) /riders $verb(VERB|keep) interest [k secondary-school-curriculum]} .
+{$sub_np(NP) /riders $verb(VERB|keep) interest secondary-school-curriculum} .
 " $sub_np(NP) $verb(VERB|be) a great reader of histories "
-{$sub_np(NP) /riders $verb(VERB|be) interest [k history]} .
+{$sub_np(NP) /riders $verb(VERB|be) interest history} .
 " $sub_np(NP) $verb(VERB|attend) the public lectures "
-{$sub_np(NP) /riders $verb(VERB|attend) interest [k science]} .
+{$sub_np(NP) /riders $verb(VERB|attend) interest science} .
 
 ; performance-art
 " $sub_np(NP) $verb(VERB|go) to every concert in town "
-{$sub_np(NP) /riders $verb(VERB|go) interest [k music]} .
+{$sub_np(NP) /riders $verb(VERB|go) interest music} .
 " $sub_np(NP) $verb(VERB|go) to the theatre at every opportunity "
-{$sub_np(NP) /riders $verb(VERB|go) interest [k theatre-art]} .
+{$sub_np(NP) /riders $verb(VERB|go) interest theatre-art} .
 " $sub_np(NP) $verb(VERB|spend) a great deal of time in the library "
-{$sub_np(NP) /riders $verb(VERB|spend) interest [k literature]} .
+{$sub_np(NP) /riders $verb(VERB|spend) interest literature} .
 
 ; martial
 " $sub_np(NP) $verb(VERB|practise) with pistol and rifle "
-{$sub_np(NP) /riders $verb(VERB|practise) interest [k marksmanship]} .
+{$sub_np(NP) /riders $verb(VERB|practise) interest marksmanship} .
 " $sub_np(NP) $verb(VERB|handle) a knife with uncommon familiarity "
-{$sub_np(NP) /riders $verb(VERB|handle) interest [k knife-fighting]} .
+{$sub_np(NP) /riders $verb(VERB|handle) interest knife-fighting} .
 " $sub_np(NP) $verb(VERB|fence) with anyone willing "
-{$sub_np(NP) /riders $verb(VERB|fence) interest [k swordsmanship]} .
+{$sub_np(NP) /riders $verb(VERB|fence) interest swordsmanship} .
 " $sub_np(NP) $verb(VERB|follow) the prize-fights "
-{$sub_np(NP) /riders $verb(VERB|follow) interest [k pugilism]} .
+{$sub_np(NP) /riders $verb(VERB|follow) interest pugilism} .
 " $sub_np(NP) $verb(VERB|miss) no wrestling match "
-{$sub_np(NP) /riders $verb(VERB|miss) interest [k wrestling]} .
+{$sub_np(NP) /riders $verb(VERB|miss) interest wrestling} .
 " $sub_np(NP) $verb(VERB|spend) every spare hour on horseback "
-{$sub_np(NP) /riders $verb(VERB|spend) interest [k horsemanship]} .
+{$sub_np(NP) /riders $verb(VERB|spend) interest horsemanship} .
 " $sub_np(NP) $verb(VERB|ride) at every opportunity "
-{$sub_np(NP) /riders $verb(VERB|ride) interest [k riding]} .
+{$sub_np(NP) /riders $verb(VERB|ride) interest riding} .
 
 ; illicit
 " $sub_np(NP) $verb(VERB|know) a great deal about poisons "
-{$sub_np(NP) /riders $verb(VERB|know) interest [k poisoning-knowledge]} .
+{$sub_np(NP) /riders $verb(VERB|know) interest poisoning-knowledge} .
 " $sub_np(NP) $verb(VERB|have) a suspicious talent for imitating another's hand "
-{$sub_np(NP) /riders $verb(VERB|have) interest [k forgery]} .
+{$sub_np(NP) /riders $verb(VERB|have) interest forgery} .
 " $sub_np(NP) $verb(VERB|tinker) with locks "
-{$sub_np(NP) /riders $verb(VERB|tinker) interest [k lockpicking]} .
+{$sub_np(NP) /riders $verb(VERB|tinker) interest lockpicking} .
 " $sub_np(NP) $verb(VERB|be) always climbing something "
-{$sub_np(NP) /riders $verb(VERB|be) interest [k climbing]} .
+{$sub_np(NP) /riders $verb(VERB|be) interest climbing} .
 " $sub_np(NP) $verb(VERB|have) a way of disappearing at convenient moments "
-{$sub_np(NP) /riders $verb(VERB|have) interest [k evading]} .
+{$sub_np(NP) /riders $verb(VERB|have) interest evading} .
 " $sub_np(NP) $verb(VERB|poke) about in other people's business "
-{$sub_np(NP) /riders $verb(VERB|poke) interest [k detecting]} .
+{$sub_np(NP) /riders $verb(VERB|poke) interest detecting} .
 
 ; athletics / avocation / devotional / civic
 " $sub_np(NP) $verb(VERB|turn) out for every sporting contest "
-{$sub_np(NP) /riders $verb(VERB|turn) interest [k sports]} .
+{$sub_np(NP) /riders $verb(VERB|turn) interest sports} .
 " $sub_np(NP) $verb(VERB|haunt) the curiosity shops "
-{$sub_np(NP) /riders $verb(VERB|haunt) interest [k antiques]} .
+{$sub_np(NP) /riders $verb(VERB|haunt) interest antiques} .
 " $sub_np(NP) $verb(VERB|be) at church more than most "
-{$sub_np(NP) /riders $verb(VERB|be) interest [k religion]} .
+{$sub_np(NP) /riders $verb(VERB|be) interest religion} .
 " $sub_np(NP) $verb(VERB|dabble) in table-rapping and spirit circles "
-{$sub_np(NP) /riders $verb(VERB|dabble) interest [k spiritualism]} .
+{$sub_np(NP) /riders $verb(VERB|dabble) interest spiritualism} .
 " $sub_np(NP) $verb(VERB|go) to the suffrage meetings "
-{$sub_np(NP) /riders $verb(VERB|go) interest [k suffrage-cause]} .
+{$sub_np(NP) /riders $verb(VERB|go) interest suffrage-cause} .
 
 ; Interest is a kind-valued plural-attr; one belief per interest topic. KIND
-; strips the bracket form so [k music] -> "music". The neutral default - kept
+; strips the bracket form so music -> "music". The neutral default - kept
 ; as the fallback the .mph select chain always lands on. $verb(VERB|be) carries
 ; both tenses (is / was interested in) so a deceased subject's interests render.
 ; With the behavioural templates above, this generic form fires only for
@@ -1029,17 +1035,17 @@ $form(FORM)
 ; EVIDENCE - what a thing tells (deception plan, "Evidence in talk"). A find whose finder nobody says
 ; was someone's: "this knife was found on the cove path".
 " $obj(NP) $verb(VERB|be) found $where(AT_PLACE) $when(WHEN) "
-{(o /invent [k human]) /riders $verb(VERB|be) FIND $obj(NP) /at $where(AT_PLACE) /during $when(WHEN)}
+{(o /invent human) /riders $verb(VERB|be) FIND $obj(NP) /at $where(AT_PLACE) /during $when(WHEN)}
 .
 " $obj(NP) $verb(VERB|be) found $where(AT_PLACE) "
-{(o /invent [k human]) /riders $verb(VERB|be) FIND $obj(NP) /at $where(AT_PLACE)}
+{(o /invent human) /riders $verb(VERB|be) FIND $obj(NP) /at $where(AT_PLACE)}
 .
 " $sub_np(NP) $verb(VERB|find) $obj(NP) $where(AT_PLACE) "
 {$sub_np(NP) /riders $verb(VERB|find) FIND $obj(NP) /at $where(AT_PLACE)}
 .
 ; Where it was found unsaid, as the talk is about the place already: "the knife was found".
 " $obj(NP) $verb(VERB|be) found "
-{(o /invent [k human]) /riders $verb(VERB|be) FIND $obj(NP)}
+{(o /invent human) /riders $verb(VERB|be) FIND $obj(NP)}
 .
 " $sub_np(NP) $verb(VERB|find) $obj(NP) "
 {$sub_np(NP) /riders $verb(VERB|find) FIND $obj(NP)}
@@ -1316,31 +1322,31 @@ $form(FORM)
 ; A find said with what the finder took in of what he found: "found Walter Pike, in a pool of blood,
 ; pickaxe in his back".
 " $act(ST) ++, $first(SCENE) "
-(formulaic [k with-scene] $act(ST) $first(SCENE))
+(formulaic with-scene $act(ST) $first(SCENE))
 :: realize-only
 .
 " $act(ST) ++, $first(SCENE) ++, $second(SCENE) "
-(formulaic [k with-scene] $act(ST) $first(SCENE) $second(SCENE))
+(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
 ; A walk made to do something, said with what it was for: "I was coming up Bond Street to light Cooper's
 ; Passage", "I went to the Red Lion to buy beer".
 " $sub_np(NP) $verb(VERB|be) coming up $route(ROUTE) to $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) $verb(VERB|go) to $dest(NP) to $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 ; A walk up to a man, near enough to talk, made to do something: "I came to see you, to report the crime".
 " $sub_np(NP) $verb(VERB|come) to see $dest(NP) ++, to $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
 ; What came after what was told before it: "Then I came to see you".
 " then $next(ST) "
-(formulaic [k then] $next(ST))
+(formulaic then $next(ST))
 :: realize-only
 .
 ; A man walking out of a way he was in onto a street: "a man came out of Cooper's Passage, onto Bond
@@ -1414,63 +1420,63 @@ $form(FORM)
 ; WEATHER - a smalltalk remark on the weather the speaker has seen, whatever carries it: said,
 ; never read.
 "Clear skies today"
-{? /pres sky [k clear]}
+{? /pres sky clear}
 :: realize-only
 .
 "Overcast today"
-{? /pres sky [k overcast]}
+{? /pres sky overcast}
 :: realize-only
 .
 "Cloudy today"
-{? /pres sky [k cloudy]}
+{? /pres sky cloudy}
 :: realize-only
 .
 "A light rain out"
-{? /pres rain [k light]}
+{? /pres rain light}
 :: realize-only
 .
 "Raining out"
-{? /pres rain [k medium-strength]}
+{? /pres rain medium-strength}
 :: realize-only
 .
 "Pouring out there"
-{? /pres rain [k heavy]}
+{? /pres rain heavy}
 :: realize-only
 .
 "A little snow out"
-{? /pres snow [k light]}
+{? /pres snow light}
 :: realize-only
 .
 "Snowing out"
-{? /pres snow [k medium-strength]}
+{? /pres snow medium-strength}
 :: realize-only
 .
 "Heavy snow out there"
-{? /pres snow [k heavy]}
+{? /pres snow heavy}
 :: realize-only
 .
 "A thin fog out"
-{? /pres fog [k light]}
+{? /pres fog light}
 :: realize-only
 .
 "Foggy out"
-{? /pres fog [k medium-strength]}
+{? /pres fog medium-strength}
 :: realize-only
 .
 "Thick fog out there"
-{? /pres fog [k heavy]}
+{? /pres fog heavy}
 :: realize-only
 .
 "A light breeze out"
-{? /pres wind [k light]}
+{? /pres wind light}
 :: realize-only
 .
 "Windy out"
-{? /pres wind [k medium-strength]}
+{? /pres wind medium-strength}
 :: realize-only
 .
 "Blowing a gale out there"
-{? /pres wind [k heavy]}
+{? /pres wind heavy}
 :: realize-only
 .
 
@@ -1514,7 +1520,7 @@ $form(FORM)
 
 ; An intent to kill names the man meant when the speaker names him, else "someone".
 " $sub_np(NP) $verb(VERB|intend) to kill someone "
-{$sub_np(NP) /riders $verb(VERB|intend) intent {$sub_np(NP) kill [k human]}}
+{$sub_np(NP) /riders $verb(VERB|intend) intent {$sub_np(NP) kill human}}
 .
 " $sub_np(NP) $verb(VERB|intend) to kill $value(NP) "
 {$sub_np(NP) /riders $verb(VERB|intend) intent {$sub_np(NP) kill $value(NP)}}
@@ -1566,11 +1572,6 @@ $form(FORM)
 :: parse-only
 .
 
-; A relative of no name: "Darragh has a child".
-" $sub_np(NP) $verb(VERB|have) a $rel(REL) "
-{$sub_np(NP) /riders $verb(VERB|have) $rel(REL) [k human]}
-.
-
 
 ; =============================================================================
 ; DETECTIVE-INTERROGATION RESPONSE GRAMMAR (questionnaire.txt)
@@ -1601,7 +1602,7 @@ $form(FORM)
 " I am called to $value(NP) "
 {?_I /pres calling $value(NP)} .
 " $sub_np(NP) has been buried "
-{$sub_np(NP) /pres condition [k buried]} .
+{$sub_np(NP) /pres condition buried} .
 " I leave $thing(NP) to $heir(NP) "
 {$heir(NP) inherit $thing(NP) ?_I} .
 " $heir(NP) inherits $thing(NP) from $benefactor(NP) "
@@ -1654,7 +1655,7 @@ $form(FORM)
 
 ; --- SKILL_LEVEL (domain) ----------------------------------------------------
 " $sub_np(NP) $verb(VERB|be) skilled in $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres skill-level $kind(KIND|/isa|domain) [k competent|proficient|virtuoso]} .
+{$sub_np(NP) /pres skill-level $kind(KIND|/isa|domain) competent|proficient|virtuoso} .
 
 ; --- KNOWN ABSENCE -----------------------------------------------------------
 ; What a man knows he lacks: a question about a (flags self-known) state of his own that comes up
@@ -1665,11 +1666,11 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|dont) have any skills "
-{$sub_np(NP) /pres /not skill-level ? [k competent|proficient|virtuoso]}
+{$sub_np(NP) /pres /not skill-level ? competent|proficient|virtuoso}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) not good at anything "
-{$sub_np(NP) /pres /not skill-level ? [k proficient|virtuoso]}
+{$sub_np(NP) /pres /not skill-level ? proficient|virtuoso}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|dont) have a job "
@@ -1772,38 +1773,38 @@ $form(FORM)
 ; --- HABITS (where a man is to be found, by the part of the day) ------------
 ; A habit of the speaker's own home, said as home: "she is at home most evenings".
 " $sub_np(NP) $verb(VERB|be) at home at dawn most days "
-{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k dawn]}
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) dawn}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most mornings "
-{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k morning]}
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) morning}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home at midday most days "
-{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k midday]}
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) midday}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most afternoons "
-{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k afternoon]}
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) afternoon}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most evenings "
-{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k evening]}
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) evening}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) at home most nights "
-{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) [k night]}
+{$sub_np(NP) /pres frequent (o {?_I /pres home @o}) night}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|be) in $value(NP) at dawn most days "
-{$sub_np(NP) /pres frequent $value(NP) [k dawn]} .
+{$sub_np(NP) /pres frequent $value(NP) dawn} .
 " $sub_np(NP) $verb(VERB|be) in $value(NP) most mornings "
-{$sub_np(NP) /pres frequent $value(NP) [k morning]} .
+{$sub_np(NP) /pres frequent $value(NP) morning} .
 " $sub_np(NP) $verb(VERB|be) in $value(NP) at midday most days "
-{$sub_np(NP) /pres frequent $value(NP) [k midday]} .
+{$sub_np(NP) /pres frequent $value(NP) midday} .
 " $sub_np(NP) $verb(VERB|be) in $value(NP) most afternoons "
-{$sub_np(NP) /pres frequent $value(NP) [k afternoon]} .
+{$sub_np(NP) /pres frequent $value(NP) afternoon} .
 " $sub_np(NP) $verb(VERB|be) in $value(NP) most evenings "
-{$sub_np(NP) /pres frequent $value(NP) [k evening]} .
+{$sub_np(NP) /pres frequent $value(NP) evening} .
 " $sub_np(NP) $verb(VERB|be) in $value(NP) most nights "
-{$sub_np(NP) /pres frequent $value(NP) [k night]} .
+{$sub_np(NP) /pres frequent $value(NP) night} .

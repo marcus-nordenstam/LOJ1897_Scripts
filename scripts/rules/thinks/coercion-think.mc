@@ -33,16 +33,16 @@
 ; 
 ;   (belief )
 ;   ; One firing per standing anchor: no (select ...) / (select (policy first-match)).
-;   (role ?victim {?victim isa [k human], condition [k alive]}
+;   (role ?victim {?victim isa human, condition alive}
 ;     {@self extort ?victim})
 ; 
 ;   (role ?my-home {@self home ?my-home})
-;   (role ?my-out-box [k outgoing-mail-stack] (spatial ?my-out-box building ?my-home))
+;   (role ?my-out-box outgoing-mail-stack (spatial ?my-out-box building ?my-home))
 ;   (effects
 ;     ; The anchor's demand rides its AUX clause; no clause = a silence coercion.
 ;     (tolerate (is-clause (any {@self extort ?victim}).auxiliary)): ?demand
 ;     (cond
-;       (case {?victim condition [k dead]}
+;       (case {?victim condition dead}
 ;         (end-belief {@self extort ?victim}))
 ;       ; Either bond satisfies a relationship demand. @self reads his OWN belief
 ;       ; about the bond - formed by courting, consummation or being told - never
@@ -70,4 +70,4 @@
 ;         (if (chance 0.5)
 ;             (then (send-covert-letter ?victim
 ;                                       (nl-written-msg "I coerced ?victim into becoming my lover")
-;                                       [k blackmail-note] ?my-out-box)))))))
+;                                       blackmail-note ?my-out-box)))))))

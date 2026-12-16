@@ -6,8 +6,8 @@
 ;; ----------------------------------------------------------------------------
 
 ;(action {@self FOUND-ORG ?org-kind ?head-role}:?FOUND-ORG
-;  (tar [k org])
-;  (aux [k job])
+;  (tar org)
+;  (aux job)
 ;  (motor body-motor)
 ;  (duration (seconds 90 min))
 ;  (effects

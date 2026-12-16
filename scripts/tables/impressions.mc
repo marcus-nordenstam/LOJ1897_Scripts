@@ -7,7 +7,7 @@
 ; constants, so the evidence strength is authored here.
 ;
 ;   trait   - the personality attr the act's (chance ...) gate reads (the KEY).
-;   kind    - the [k impression <leaf>] the witness abduces about the actor.
+;   kind    - the <leaf> the witness abduces about the actor.
 ;   weight  - the authored evidence strength (0..1).
 ; ----------------------------------------------------------------------------
 

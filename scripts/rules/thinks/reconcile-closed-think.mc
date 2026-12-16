@@ -15,7 +15,7 @@
 ; KNOWLEDGE-HONEST BY PERCEPTION. The worker's daily commute (work_attendance.mc) now
 ; FRONT-PARKS his workplace building (the Stage-5 two-arm always front-parks a building on
 ; arrival), so exterior perception RE-OBSERVES it every commute and internalizes {?wp
-; struct-status [k closed]} fresh. The rule reads that PERCEIVED belief (not an env attr).
+; struct-status closed} fresh. The rule reads that PERCEIVED belief (not an env attr).
 ; He is not told; he sees the doors shut from the street. No mind but his own is written.
 ;
 ; GENERAL: no org, job, or NPC is baked in. The job / org / workplace chain

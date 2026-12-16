@@ -1,27 +1,27 @@
 ; Times
 
 :WEEKDAY
-"วัน จันทร์"      [k monday]    .
-"วัน อังคาร"      [k tuesday]   .
-"วัน พุธ"         [k wednesday] .
-"วัน พฤหัสบดี"    [k thursday]  .
-"วัน ศุกร์"       [k friday]    .
-"วัน เสาร์"       [k saturday]  .
-"วัน อาทิตย์"     [k sunday]    .
+"วัน จันทร์"      monday    .
+"วัน อังคาร"      tuesday   .
+"วัน พุธ"         wednesday .
+"วัน พฤหัสบดี"    thursday  .
+"วัน ศุกร์"       friday    .
+"วัน เสาร์"       saturday  .
+"วัน อาทิตย์"     sunday    .
 
 :BAND
-"ตอน เช้า"       [k morning]   .
-"ตอน บ่าย"       [k afternoon] .
-"ตอน เย็น"       [k evening]   .
-"ตอน กลางคืน"    [k night]     .
+"ตอน เช้า"       morning   .
+"ตอน บ่าย"       afternoon .
+"ตอน เย็น"       evening   .
+"ตอน กลางคืน"    night     .
 
 :PART
-"ตอน เช้า"       [k morning]   .
-"ช่วง เช้า"      [k morning]   .
-"ตอน บ่าย"       [k afternoon] .
-"ช่วง บ่าย"      [k afternoon] .
-"ตอน เย็น"       [k evening]   .
-"ตอน กลางคืน"    [k night]     .
+"ตอน เช้า"       morning   .
+"ช่วง เช้า"      morning   .
+"ตอน บ่าย"       afternoon .
+"ช่วง บ่าย"      afternoon .
+"ตอน เย็น"       evening   .
+"ตอน กลางคืน"    night     .
 
 :DAY
 "เมื่อวาน"
@@ -64,7 +64,7 @@ $day(DAY)
 ?_then
 .
 "เมื่อ คืน"
-(band-interval (days-ago 1) [k night])
+(band-interval (days-ago 1) night)
 .
 "$band(BAND)"
 (band-interval (days-ago 0) $band(BAND))
@@ -88,10 +88,10 @@ $day(DAY)
 (dial-interval $told(TOLD) $part(PART) $day(DAY))
 .
 "#at-hour เที่ยง [วัน|]"
-(dial-interval (clock 12 0) [k midday] @unknown)
+(dial-interval (clock 12 0) midday @unknown)
 .
 "#at-hour เที่ยง คืน"
-(dial-interval (clock 12 0) [k night] @unknown)
+(dial-interval (clock 12 0) night @unknown)
 .
 
 :COMING_DAY
@@ -110,8 +110,8 @@ $day(DAY)
 $day(COMING_DAY)
 .
 "คืน นี้"
-(band-interval (days-hence 0) [k night])
+(band-interval (days-hence 0) night)
 .
 "สิ้น สัปดาห์"
-(next-weekday [k saturday])
+(next-weekday saturday)
 .

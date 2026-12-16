@@ -20,8 +20,8 @@
 ;;   AT a known agency's office   -> buy_home_read (promote the register read).
 ;;   KNOWS an agency, not there   -> buy_home_go   (travel to its office).
 ;;   KNOWS no agency at all       -> buy_home_find (route to the incorporations
-;;     register via the orient chain; reading it mints his {?agency isa [k org
-;;     house-agency]} beliefs so buy_home_go can then fire).
+;;     register via the orient chain; reading it mints his {?agency isa
+;;     house-agency} beliefs so buy_home_go can then fire).
 ;;
 ;;   buy-home        : yearly timer - seeker gate -> mint the {@self acquire} desire.
 ;;   buy_home_go     : hold the desire, register unread, knows an agency, not there -> travel.
@@ -43,7 +43,7 @@
 ;  ; unmarried gate is a self-gate filter, and ?h is a cached role whose filters
 ;  ; all test the SAME candidate (his home, unowned, unleased) - a non-seeker
 ;  ; carries an empty set and skips without any live belief scan.
-;  (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
+;  (belief {@self age-band young-adult|middle-aged|mature|elderly}
 ;              -{@self spouse ?}
 ;    (role ?h {@self home ?h}
 ;             -{@self own ?h}

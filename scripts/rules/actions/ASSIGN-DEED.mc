@@ -5,7 +5,7 @@
 ;; ----------------------------------------------------------------------------
 
 ;(action {@self ASSIGN-DEED ?building ?assignee}:?ASSIGN-DEED
-;  (tar [k building] @object)
+;  (tar building @object)
 ;  (aux @object)
 ;  (motor body-motor)
 ;  (duration (seconds 30 min))

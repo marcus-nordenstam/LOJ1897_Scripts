@@ -29,7 +29,7 @@
 ; reference at the input layer. v1 ships explicit multi-word triggers
 ; below; the single-word echo lands when the preprocessor learns to keep
 ; terminal '?' as a literal token (TODO in nat_lang.cc::_preprocess_nl_input).
-; All forms route to (formulaic [k probe] <kind>) which the receiver mind's
+; All forms route to (formulaic probe <kind>) which the receiver mind's
 ; .mc rules pattern-match to drive elaboration.
 
 "more about $probe_word(KIND)"
@@ -127,7 +127,7 @@
 ; Which one he meant by what he said it is, the talk having named none or several: "Who do you mean?",
 ; "Which window do you mean?".
 "who do you mean"
-(what-meant ?_you [k human])
+(what-meant ?_you human)
 .
 "which $kind(KIND) do you mean"
 (what-meant ?_you $kind(KIND))
@@ -203,10 +203,10 @@
 
 ; alive / dead
 "$verb(VERB|be) $who(Q_NP) alive"
-(is-in-condition $who(Q_NP) [k alive])
+(is-in-condition $who(Q_NP) alive)
 .
 "$verb(VERB|be) $who(Q_NP) dead"
-(is-in-condition $who(Q_NP) [k dead])
+(is-in-condition $who(Q_NP) dead)
 .
 
 ; When an episode he was told began, of no time or of one only before the line: "When was it that
@@ -228,7 +228,7 @@
 ; No memory -> @unknown ("I don't know"). The answerer is ?_you (the suspect
 ; being questioned).
 "where were you the night $person(Q_NP) [was #kill-verb|died]"
-(where-was-band-of ?_you <dead $person(Q_NP)>:@o [k night])
+(where-was-band-of ?_you <dead $person(Q_NP)>:@o night)
 .
 
 ; specific interest (do you like X)
@@ -332,13 +332,13 @@
 .
 
 "$verb(VERB|be) $who(Q_NP) interested in religion"
-(is-interested-in $who(Q_NP) [k religion])
+(is-interested-in $who(Q_NP) religion)
 .
 "what $verb(VERB|be) $who(POSS) [religion|faith]"
-(is-interested-in $who(POSS) [k religion])
+(is-interested-in $who(POSS) religion)
 .
 "what faith $verb(VERB|be) $who(Q_NP)"
-(is-interested-in $who(Q_NP) [k religion])
+(is-interested-in $who(Q_NP) religion)
 .
 
 
@@ -372,7 +372,7 @@
 
 ; "are they alive" - per-named-person; mirrors the existing alive/dead set.
 "is $who(POSS) $rel(REL) [alive|still alive|living]"
-(is-in-condition (who-related $who(POSS) $rel(REL) [/ever]) [k alive])
+(is-in-condition (who-related $who(POSS) $rel(REL) [/ever]) alive)
 .
 
 
@@ -396,16 +396,16 @@
 .
 
 "[what are you skilled in|what is your training|what are your skills|do you have any skills]"
-(what-skills ?_you [k competent|proficient|virtuoso])
+(what-skills ?_you competent|proficient|virtuoso)
 .
 "[what can you do|what are you able to do]"
 (what-skills ?_you ?)
 .
 "[what are you good at|what are you best at]"
-(what-skills ?_you [k proficient|virtuoso])
+(what-skills ?_you proficient|virtuoso)
 .
 "are you skilled in $thing(KIND)"
-(is-skilled-in ?_you $thing(KIND) [k competent|proficient|virtuoso])
+(is-skilled-in ?_you $thing(KIND) competent|proficient|virtuoso)
 .
 
 "[did you serve in the army|have you a military record]"
@@ -500,19 +500,19 @@
 ; Habits, read off what the man frequents ({X frequent <building> <part-of-day>}, minted by
 ; his habit tally) - never off one memory.
 "[where do you worship|where do you go to worship|where do you go to church|where do you attend church]"
-(where-frequents ?_you [k church-building] ?)
+(where-frequents ?_you church-building ?)
 .
 "#which-det #church-noun do you #attend-verb"
-(where-frequents ?_you [k church-building] ?)
+(where-frequents ?_you church-building ?)
 .
 "[where do you drink|where do you go to drink|where do you do your drinking|where do you take a drink]"
-(where-frequents ?_you [k pub-building] ?)
+(where-frequents ?_you pub-building ?)
 .
 "#which-det #pub-noun do you #frequent-verb"
-(where-frequents ?_you [k pub-building] ?)
+(where-frequents ?_you pub-building ?)
 .
 "[where do you spend your evenings|what do you do in the evenings]"
-(where-frequents ?_you ? [k evening])
+(where-frequents ?_you ? evening)
 .
 "[where do you take your leisure|where do you go]"
 (where-frequents ?_you ? ?)
@@ -603,7 +603,7 @@
 (loves ?_you $person(Q_NP) [/pres])
 .
 "were you jealous of $person(Q_NP)"
-(feels ?_you [k jealousy] $person(Q_NP) [/ever])
+(feels ?_you jealousy $person(Q_NP) [/ever])
 .
 
 
@@ -624,7 +624,7 @@
 (is-friend-of ?_you $person(Q_NP))
 .
 "were you afraid of $person(Q_NP)"
-(feels ?_you [k fear] $person(Q_NP) [/ever])
+(feels ?_you fear $person(Q_NP) [/ever])
 .
 
 
@@ -692,25 +692,25 @@
 ; --- 15. EMOTIONAL STATE -----------------------------------------------------
 
 "are you [afraid|scared|frightened]"
-(feels ?_you [k fear] ? [/pres])
+(feels ?_you fear ? [/pres])
 .
 "are you afraid of $person(Q_NP)"
-(feels ?_you [k fear] $person(Q_NP) [/pres])
+(feels ?_you fear $person(Q_NP) [/pres])
 .
 "are you [angry|cross]"
-(feels ?_you [k anger] ? [/pres])
+(feels ?_you anger ? [/pres])
 .
 "are you angry with $person(Q_NP)"
-(feels ?_you [k anger] $person(Q_NP) [/pres])
+(feels ?_you anger $person(Q_NP) [/pres])
 .
 "are you grieving"
-(feels ?_you [k grief] ? [/pres])
+(feels ?_you grief ? [/pres])
 .
 "do you grieve for $person(Q_NP)"
-(feels ?_you [k grief] $person(Q_NP) [/pres])
+(feels ?_you grief $person(Q_NP) [/pres])
 .
 "do you feel guilty"
-(feels ?_you [k guilt] ? [/pres])
+(feels ?_you guilt ? [/pres])
 .
 
 ; FLAG: "why are you upset / why were you angry / why did you fear him" needs
@@ -721,10 +721,10 @@
 ; --- 10. ALIBI (extends the crime-night set already above) -------------------
 
 "can you account for your whereabouts the night $person(Q_NP) died"
-(where-was-band-of ?_you <dead $person(Q_NP)>:@o [k night])
+(where-was-band-of ?_you <dead $person(Q_NP)>:@o night)
 .
 "where were you the morning $person(Q_NP) was #kill-verb"
-(where-was-band-of ?_you <dead $person(Q_NP)>:@o [k morning])
+(where-was-band-of ?_you <dead $person(Q_NP)>:@o morning)
 .
 
 ; Where a man was at a time the asker names (Times.mgr): "where were you at nine last night",
@@ -788,10 +788,10 @@
 ; How he knows what "that" states, the line last said in the talk that asserted something: who told
 ; him, or that he saw it himself.
 "who told you [that|so|it|]"
-(source-teller ?_I [k who-question] @that)
+(source-teller ?_I who-question @that)
 .
 "[how do you know|where did you hear] [that|so|it|]"
-(source-teller ?_I [k how-question] @that)
+(source-teller ?_I how-question @that)
 .
 "[when|what time] did you leave [there|]"
 (when-left ?_you ?_then)
@@ -973,7 +973,7 @@
 (what-class ?_you)
 .
 "your religion"
-(is-interested-in ?_you [k religion])
+(is-interested-in ?_you religion)
 .
 "[whether|if] you are married"
 (is-married ?_you [/pres])
@@ -988,13 +988,13 @@
 (who-related ?_you $rel(REL) [/ever])
 .
 "[whether|if] your $rel(REL) is alive"
-(is-in-condition (who-related ?_you $rel(REL) [/ever]) [k alive])
+(is-in-condition (who-related ?_you $rel(REL) [/ever]) alive)
 .
 "what you studied"
 (what-studied ?_you)
 .
 "what you are skilled in"
-(what-skills ?_you [k competent|proficient|virtuoso])
+(what-skills ?_you competent|proficient|virtuoso)
 .
 "[what you do|what your #job-noun is]"
 (what-job ?_you)
@@ -1012,19 +1012,19 @@
 (who-friends ?_you)
 .
 "[where you drink|where you take a drink]"
-(where-frequents ?_you [k pub-building] ?)
+(where-frequents ?_you pub-building ?)
 .
 "#which-det #pub-noun you #frequent-verb"
-(where-frequents ?_you [k pub-building] ?)
+(where-frequents ?_you pub-building ?)
 .
 "[where you worship|where you go to church]"
-(where-frequents ?_you [k church-building] ?)
+(where-frequents ?_you church-building ?)
 .
 "#which-det #church-noun you #attend-verb"
-(where-frequents ?_you [k church-building] ?)
+(where-frequents ?_you church-building ?)
 .
 "where you spend your evenings"
-(where-frequents ?_you ? [k evening])
+(where-frequents ?_you ? evening)
 .
 ; The identity of the one indicated or named: "do you know who this is", "who John is".
 "who this is"

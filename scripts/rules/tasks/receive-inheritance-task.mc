@@ -12,9 +12,9 @@
 
 
 ;(task {@self receive-inheritance ?dead}:?receive-inheritance
-;  (tar [k human] @object)
+;  (tar human @object)
 ;  (role ?dhome {?dead home ?dhome}
-;    (role ?will [k will] (spatial ?will building ?dhome)
+;    (role ?will will (spatial ?will building ?dhome)
 ;      (and
 ;        ; REACH the deceased's home, where the will is kept.
 ;        (try

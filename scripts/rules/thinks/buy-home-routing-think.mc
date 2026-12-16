@@ -19,8 +19,8 @@
 ;;   AT a known agency's office   -> buy_home_read (promote the register read).
 ;;   KNOWS an agency, not there   -> buy_home_go   (travel to its office).
 ;;   KNOWS no agency at all       -> buy_home_find (route to the incorporations
-;;     register via the orient chain; reading it mints his {?agency isa [k org
-;;     house-agency]} beliefs so buy_home_go can then fire).
+;;     register via the orient chain; reading it mints his {?agency isa
+;;     house-agency} beliefs so buy_home_go can then fire).
 ;;
 ;;   buy-home        : yearly timer - seeker gate -> mint the {@self acquire} desire.
 ;;   buy_home_go     : hold the desire, register unread, knows an agency, not there -> travel.
@@ -34,11 +34,11 @@
 ;; Its articles name the office (articles-building). Inherits the acquire drive.
 ;(think buy_home_go
 ;  (goal {@self acquire})
-;  (belief -{? availability [k for-sale]}   ; no listing read yet - cached
+;  (belief -{? availability for-sale}   ; no listing read yet - cached
 ;    ; The office is the agency's OWN workplace belief. The old spelling bound ?art off
 ;    ; {?agency record ?art} and then had (articles-building ?art ?venue) walk BACK from the
 ;    ; articles to the org that records them - which is ?agency - purely to read its workplace.
-;    (role ?agency {?agency isa [k house-agency]}
+;    (role ?agency {?agency isa house-agency}
 ;                  {?agency workplace ?venue}
 ;                  (not (spatial @self building ?venue))
 ;      (effects (maintain-proposal {@self go ?venue})))))
@@ -51,11 +51,11 @@
 ;; rung stops.
 ;(think buy_home_read
 ;  (goal {@self acquire})
-;  (belief -{? availability [k for-sale]}   ; no listing read yet - cached
-;    (role ?agency {?agency isa [k house-agency]}
+;  (belief -{? availability for-sale}   ; no listing read yet - cached
+;    (role ?agency {?agency isa house-agency}
 ;                  {?agency workplace ?venue}
 ;                  (spatial @self building ?venue)
-;      (role ?reg [k for-sale-listings]
+;      (role ?reg for-sale-listings
 ;        (effects (maintain-proposal {@self read-listings ?reg}))))))
 
 ;; CASE C - register unread and @self knows NO house agency at all: consult the
@@ -64,12 +64,12 @@
 ;; honest channel by which an org's identity is learned (co-presence at an office
 ;; teaches acquaintances, not that the office IS a house agency). The instant a
 ;; house-agency is learned the (role -?agency ...) fills, this stops, and buy_home_go
-;; takes over. (role -?agency [k house-agency]) reads the SAME per-mind object cache
-;; buy_home_go's positive role populates ([k <kind>] is sugar for {isa [k <kind>]}).
+;; takes over. (role -?agency house-agency) reads the SAME per-mind object cache
+;; buy_home_go's positive role populates (<kind> is sugar for {isa <kind>}).
 ;(think buy_home_find
 ;  (goal {@self acquire})
-;  (role -?agency [k house-agency])
-;  (belief -{? availability [k for-sale]}   ; no listing read yet - cached
+;  (role -?agency house-agency)
+;  (belief -{? availability for-sale}   ; no listing read yet - cached
 ;    (declare-utility errand)
 ;    (effects       (begin-goal {@self ORIENT}))
 ;    (when-unsupported-effects (set-outcome {@self goal {@self ORIENT}} /succ))))
@@ -85,7 +85,7 @@
 ;(think choose_home
 ;  (goal {@self acquire})
 ;  (belief {@self wealth ?wealth}
-;    (role ?dwell {?dwell availability [k for-sale]}
+;    (role ?dwell {?dwell availability for-sale}
 ;                 (select (score (* (dwelling-value ?dwell)
 ;                                   (if (bb-public-none ?dwell claimed) (then 1) (else 0))))
 ;                         (policy roulette))

@@ -46,8 +46,8 @@
   ; who does not yet hold the basic-schooling credential; the -{school-grades} guard
   ; keeps a once-schooled child from re-enrolling on a later month of the 5-7 window.
   ; CONTINUOUS completion gate as a CACHED role filter: while the child is not yet studying
-  ; primary the goal stands; the moment enrol_primary_act matriculates him ({@self study [k
-  ; primary-school-curriculum]}) the role drops and the goal ends. The act never ends the goal.
+  ; primary the goal stands; the moment enrol_primary_act matriculates him ({@self study 
+  ; primary-school-curriculum}) the role drops and the goal ends. The act never ends the goal.
   (belief {@self breeding ?breeding}
               {@self age ?age}
               -{@self school-grades|study primary-school-curriculum ?}
@@ -72,7 +72,7 @@
   ; apprenticeship (the working-class child who finished primary has a low chance and
   ; instead falls to apprenticeship_start, which excludes pupils).
   ; CONTINUOUS completion gate as a CACHED role filter: the role drops (and the goal ends) when
-  ; enrol_secondary_act matriculates him ({@self study [k secondary-school-curriculum]}).
+  ; enrol_secondary_act matriculates him ({@self study secondary-school-curriculum}).
   (belief {@self breeding ?breeding}
               {@self age ?age}
               {@self school-grades primary-school-curriculum ?}

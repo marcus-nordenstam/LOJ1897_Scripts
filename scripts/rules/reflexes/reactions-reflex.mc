@@ -445,4 +445,4 @@
 
 ; (kin-to ?person) - @self holds ?person of his blood.
 (define-func kin-to (?person)
-  (substantial (any {@self [k blood-kin] ?person})))
+  (substantial (any {@self blood-kin ?person})))

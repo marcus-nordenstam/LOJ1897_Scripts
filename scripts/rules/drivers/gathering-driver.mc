@@ -42,7 +42,7 @@
 ; {@self invite-guest <guest> <occ> /succ} is what takes each friend off this list.
 ; ONE LETTER AT A TIME. The ?guest role admits every friend still uninvited, so without
 ; the lock the whole list is raised at once - and every one of them wants its own
-; {@self CREATE-ENTITY [k invitation-letter]}, which is the SAME act for all of them.
+; {@self CREATE-ENTITY invitation-letter}, which is the SAME act for all of them.
 ; They would share one letter and all but one would wait for ever on a postlude that
 ; ran for somebody else. A man pens one invitation, posts it, and then writes the next.
 ; The lock rather than a (proposed ..) gate: a rule may not gate on the absence of the

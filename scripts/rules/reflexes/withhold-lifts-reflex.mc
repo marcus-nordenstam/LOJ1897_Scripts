@@ -8,7 +8,7 @@
   (when (and (dirty-born) (neq ?who @self)))
   (effects (lift-withheld ?who)))
 
-(reflex {@self [k kinship] ?who}:?bond
+(reflex {@self kinship ?who}:?bond
   (when (and (dirty-born) (neq ?who @self)))
   (effects (lift-withheld ?who)))
 

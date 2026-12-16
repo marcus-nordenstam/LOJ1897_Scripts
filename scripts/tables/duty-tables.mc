@@ -3,8 +3,8 @@
 ;
 ; org_duties: which duties an org KIND requires held. duty-review (duties_think.mc)
 ; walks these rows and applies every row whose kind the org is-a - so the base
-; [k org] rows cover every org, and specific rows add per-kind duties on top.
-; Behaviour dispatches on the HELD duty ({@self duty-to ?org [k <duty>]}), never
+; org rows cover every org, and specific rows add per-kind duties on top.
+; Behaviour dispatches on the HELD duty ({@self duty-to ?org <duty>}), never
 ; on job kind or rank.
 ;
 ; level_rank: the level-rung ladder as a scalar (the seniority score component;

@@ -9,9 +9,9 @@
 ;   GREETING / CLOSING, AFFIRM/DENY (formulaic)       - Formulaics.mgr
 ;
 ; This file adds:
-;   EXPRESS_EMOTION    - { ?_I /pres emotion [k <kind>] [?focus] }
+;   EXPRESS_EMOTION    - { ?_I /pres emotion <kind> [?focus] }
 ;   EMPATHIZE          - speaker's emotion ABOUT the listener
-;   OBSERVE_AFFECT     - { ?_you /pres emotion [k <kind>] } - inspector names
+;   OBSERVE_AFFECT     - { ?_you /pres emotion <kind> } - inspector names
 ;                        the listener's apparent state
 ;   NEGATIVE_KNOWLEDGE - sentinel @unknown with broader surface vocabulary
 ;   DECLINE            - sentinel @unknown with refusal surface (shares MC
@@ -47,47 +47,47 @@
 
 ; Joy (ambient)
 " I am happy "
-{?_I /pres emotion [k joy]} .
+{?_I /pres emotion joy} .
 " I am glad "
-{?_I /pres emotion [k joy]} .
+{?_I /pres emotion joy} .
 
 ; Joy (focused)
 " I am happy about $value(NP) "
-<feeling ?_I [k joy] $value(NP) [/pres]> .
+<feeling ?_I joy $value(NP) [/pres]> .
 " I rejoice in $value(NP) "
-<feeling ?_I [k joy] $value(NP) [/pres]> .
+<feeling ?_I joy $value(NP) [/pres]> .
 
 ; Grief (ambient)
 " I am sad "
-{?_I /pres emotion [k grief]} .
+{?_I /pres emotion grief} .
 " I grieve "
-<feeling ?_I [k grief] ? [/pres]> .
+<feeling ?_I grief ? [/pres]> .
 
 ; Grief (focused)
 " I mourn $value(NP) "
-<feeling ?_I [k grief] $value(NP) [/pres]> .
+<feeling ?_I grief $value(NP) [/pres]> .
 " I grieve for $value(NP) "
-<feeling ?_I [k grief] $value(NP) [/pres]> .
+<feeling ?_I grief $value(NP) [/pres]> .
 
 ; Fear (ambient)
 " I am frightened "
-<feeling ?_I [k fear] ? [/pres]> .
+<feeling ?_I fear ? [/pres]> .
 " I am afraid "
-<feeling ?_I [k fear] ? [/pres]> .
+<feeling ?_I fear ? [/pres]> .
 
 ; Fear (focused)
 " I fear $value(NP) "
-<feeling ?_I [k fear] $value(NP) [/pres]> .
+<feeling ?_I fear $value(NP) [/pres]> .
 " I am afraid of $value(NP) "
-<feeling ?_I [k fear] $value(NP) [/pres]> .
+<feeling ?_I fear $value(NP) [/pres]> .
 
 ; Anger (ambient)
 " I am angry "
-<feeling ?_I [k anger] ? [/pres]> .
+<feeling ?_I anger ? [/pres]> .
 
 ; Anger (focused)
 " I am angry with $value(NP) "
-<feeling ?_I [k anger] $value(NP) [/pres]> .
+<feeling ?_I anger $value(NP) [/pres]> .
 
 
 ; === PRESSURE (witness self-disclosure) =====================================
@@ -166,11 +166,11 @@
 ; shape with ?_you as the focus.
 
 " I am sorry for you "
-<feeling ?_I [k sympathy] ?_you [/pres]> .
+<feeling ?_I sympathy ?_you [/pres]> .
 " I am sorry for your loss "
-<feeling ?_I [k sympathy] ?_you [/pres]> .
+<feeling ?_I sympathy ?_you [/pres]> .
 " I feel for you "
-<feeling ?_I [k sympathy] ?_you [/pres]> .
+<feeling ?_I sympathy ?_you [/pres]> .
 
 
 ; === OBSERVE_AFFECT =========================================================
@@ -180,15 +180,15 @@
 ; (?_you) is the subject of an emotion belief held by the speaker.
 
 " you seem upset "
-{?_you /pres emotion [k grief]} .
+{?_you /pres emotion grief} .
 " you seem troubled "
-{?_you /pres emotion [k grief]} .
+{?_you /pres emotion grief} .
 " you seem angry "
-<feeling ?_you [k anger] ? [/pres]> .
+<feeling ?_you anger ? [/pres]> .
 " you seem happy "
-{?_you /pres emotion [k joy]} .
+{?_you /pres emotion joy} .
 " you seem afraid "
-<feeling ?_you [k fear] ? [/pres]> .
+<feeling ?_you fear ? [/pres]> .
 
 
 ; === DECLINE ================================================================
@@ -202,26 +202,26 @@
 ;   above-my-station-refusal  - "such matters are above me"
 
 " i'd rather not say "
-(formulaic [k answer-refusal]) .
+(formulaic answer-refusal) .
 " i'll not say "
-(formulaic [k answer-refusal]) .
+(formulaic answer-refusal) .
 " I prefer not to discuss it "
-(formulaic [k answer-refusal]) .
+(formulaic answer-refusal) .
 " it is not fit to speak of "
-(formulaic [k decorum-refusal]) .
+(formulaic decorum-refusal) .
 ; Asked the same again, he closes it (deception plan, Knowers: it does not repeat).
 " i've said all I'll say on that "
-(formulaic [k closed-refusal]) .
+(formulaic closed-refusal) .
 
 ; A REBUFF of a question denies that the asker may ask it (deception plan, "Refusals, rebuffs and
 ; reasons"): heard as the slight it is, and as withholding what was asked.
 " that is none of your business "
-(formulaic [k answer-rebuff]) .
+(formulaic answer-rebuff) .
 " i'll not blacken a name "
-(formulaic [k speak-ill-of-dead-refusal]) .
+(formulaic speak-ill-of-dead-refusal) .
 " nil nisi bonum "
-(formulaic [k speak-ill-of-dead-refusal]) .
+(formulaic speak-ill-of-dead-refusal) .
 " that is between me and god "
-(formulaic [k religious-matter-refusal]) .
+(formulaic religious-matter-refusal) .
 " such matters are above me "
-(formulaic [k above-my-station-refusal]) .
+(formulaic above-my-station-refusal) .

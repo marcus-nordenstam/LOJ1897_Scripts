@@ -3,26 +3,26 @@
 ; -----------
 
 :WEEKDAY
-"måndag"      [k monday]    .
-"tisdag"      [k tuesday]   .
-"onsdag"      [k wednesday] .
-"torsdag"     [k thursday]  .
-"fredag"      [k friday]    .
-"lördag"      [k saturday]  .
-"söndag"      [k sunday]    .
+"måndag"      monday    .
+"tisdag"      tuesday   .
+"onsdag"      wednesday .
+"torsdag"     thursday  .
+"fredag"      friday    .
+"lördag"      saturday  .
+"söndag"      sunday    .
 
 :BAND
-"morgonen"     [k morning]   .
-"eftermiddagen" [k afternoon] .
-"kvällen"      [k evening]   .
-"natten"       [k night]     .
+"morgonen"     morning   .
+"eftermiddagen" afternoon .
+"kvällen"      evening   .
+"natten"       night     .
 
 :PART
-"på morgonen"       [k morning]   .
-"på förmiddagen"    [k morning]   .
-"på eftermiddagen"  [k afternoon] .
-"på kvällen"        [k evening]   .
-"på natten"         [k night]     .
+"på morgonen"       morning   .
+"på förmiddagen"    morning   .
+"på eftermiddagen"  afternoon .
+"på kvällen"        evening   .
+"på natten"         night     .
 
 :DAY
 "igår"
@@ -71,7 +71,7 @@ $day(DAY)
 ?_then
 .
 "i natt"
-(band-interval (days-ago 1) [k night])
+(band-interval (days-ago 1) night)
 .
 "i $band(BAND)"
 (band-interval (days-ago 0) $band(BAND))
@@ -95,10 +95,10 @@ $day(DAY)
 (dial-interval $told(TOLD) $part(PART) $day(DAY))
 .
 "#at-hour [tolv på dagen|middag]"
-(dial-interval (clock 12 0) [k midday] @unknown)
+(dial-interval (clock 12 0) midday @unknown)
 .
 "#at-hour midnatt"
-(dial-interval (clock 12 0) [k night] @unknown)
+(dial-interval (clock 12 0) night @unknown)
 .
 
 :COMING_DAY
@@ -117,8 +117,8 @@ $day(DAY)
 $day(COMING_DAY)
 .
 "i kväll"
-(band-interval (days-hence 0) [k night])
+(band-interval (days-hence 0) night)
 .
 "slutet av veckan"
-(next-weekday [k saturday])
+(next-weekday saturday)
 .

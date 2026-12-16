@@ -2,10 +2,10 @@
 ; an org files its staff establishment. An org advertises the occupation it NEEDS
 ; and ONLY that: each org discloses its staff role here, and there is no fallback.
 ;
-;   org-kind    - the org kind, [k org <leaf>] (the KEY, matching the org kind the
+;   org-kind    - the org kind, <leaf> (the KEY, matching the org kind the
 ;                 founding path resolves).
 ;   staff-role  - the occupation this org hires (the HEAD/owner is founded, never
-;                 hired, so it is not listed): a scoped job kind [k job <leaf>]
+;                 hired, so it is not listed): a scoped job kind <leaf>
 ;                 matching an occupations.mc row. One primary staff role per org
 ;                 (headcount lives in public_orgs employee-count); an org needing a
 ;                 second distinct role (restaurant cook, newspaper printer) is a

@@ -14,8 +14,8 @@
 ;; so a kind with no free building simply produces nothing that trip.
 ;(define-table foundable_clubs
 ;  (fields kind weight)
-;  (record [k race-club]     1)
-;  (record [k athletic-club] 1))
+;  (record race-club     1)
+;  (record athletic-club 1))
 
 ;(action {@self FOUND-CLUB}
 ;  (motor body-motor)

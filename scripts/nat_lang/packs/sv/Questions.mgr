@@ -52,7 +52,7 @@
 (what-meant ?_you @that)
 .
 "vem menar du"
-(what-meant ?_you [k human])
+(what-meant ?_you human)
 .
 "$one(NP) ++? Eller $other(NP)"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))

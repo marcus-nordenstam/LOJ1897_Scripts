@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; The home-leisure drivers: a bored bookish man reads in his study (read-at), a crowded man
 ; withdraws there or rests, and a strained man rests at home (rest). The study gate reads his
-; OWN spatial index of the home, (spatial ?home room [k study]).
+; OWN spatial index of the home, (spatial ?home room study).
 ; ----------------------------------------------------------------------------
 
 

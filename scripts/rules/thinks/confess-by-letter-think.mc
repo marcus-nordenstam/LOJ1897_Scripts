@@ -22,7 +22,7 @@
 ;   (cooldown 1 m)
 ;   (rng-stream marriages)
 ; 
-;   (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
+;   (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
 ;               -{@self spouse ?}
 ;               -{@self fiancee ?}
 ;               {@self fancy ?}
@@ -32,8 +32,8 @@
 ;   ; already knows she cares - the one who has LEARNED she is fancied is exactly who
 ;   ; should now declare back, so this must NOT gate on {?target fancy @self}. Writing
 ;   ; stops when @self betroths / weds (the @self role gates above).
-;   (role ?target {?target isa [k human], condition [k alive]}
-;                 {?target age-band [k youth|young-adult|middle-aged|mature|elderly]}
+;   (role ?target {?target isa human, condition alive}
+;                 {?target age-band youth|young-adult|middle-aged|mature|elderly}
 ;                 -{?target spouse ?}
 ;                 (is-attracted-to @self ?target)
 ;                 ; APART: a co-present suitor uses the spoken confess-fancy. Role-side so a
@@ -42,7 +42,7 @@
 ;                 ; @self must KNOW her name to write to her - bind it for the body's
 ;                 ; name value (no live object in the msg).
 ;                 {?target name ?target_name}
-;                 (select (score (stance-band ?target [k attraction])) (policy argmax)))
+;                 (select (score (stance-band ?target attraction)) (policy argmax)))
 ; 
 ;   ; @self knows where she lives.
 ;   (role ?target_home {?target home ?target_home})
@@ -51,12 +51,12 @@
 ;   (declare-utility want)
 ; 
 ;   (role ?my-home {@self home ?my-home})
-;   (role ?my-out-box [k outgoing-mail-stack] (spatial ?my-out-box building ?my-home))
+;   (role ?my-out-box outgoing-mail-stack (spatial ?my-out-box building ?my-home))
 ;   (effects
 ;     ; The confession + signature, authored in natlang: the body names her by the
 ;     ; name @self believes ("I fancy ?target_name") and the "Signed, .." line becomes
-;     ; a (formulaic [k author] ..) the reader resolves @i from (no C++ compose, no baked
+;     ; a (formulaic author ..) the reader resolves @i from (no C++ compose, no baked
 ;     ; signature). Addressed to her, so her morning post read (read_post) adopts it.
-;     (post-letter [k courtship-letter]
+;     (post-letter courtship-letter
 ;                  (nl-written-msg "I fancy ?target_name. Signed, ?author_name")
 ;                  ?target_home ?target ?my-out-box)))

@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; find-building - the venue-discovery search. A seek rule PROPOSES (maintain-proposal)
-; the {@self find-building [k building <kind>] ?region} task; its rungs cover the region one
+; the {@self find-building <kind> ?region} task; its rungs cover the region one
 ; structure at a time: go to the closest structure he has not observed, and look at it there.
 ; It succeeds once he knows the sought building - a kind's, one whose address he holds; a place's,
 ; where it stands (placed) - and fails ONLY once every structure in the region is observed without it.

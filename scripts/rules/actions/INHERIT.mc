@@ -17,7 +17,7 @@
 ;  (duration (seconds 240 min))
 ;  (effects
 ;    ; Buildings: every deed the deceased owned passes to @self.
-;    (for-each ?deed (env-entities [k title-deed])
+;    (for-each ?deed (env-entities title-deed)
 ;      (do
 ;        (table-match (attr ?deed writing) owner ?o building ?baddr)
 ;        (if (= ?o (name ?dead))

@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; answer-hail (driver). A hail - a (formulaic [k opening-phrase] ..) said to @self to its end by a man
+; answer-hail (driver). A hail - a (formulaic opening-phrase ..) said to @self to its end by a man
 ; in a talk (funcs/talk.mc) - is ALWAYS answered. Taking it up is never unbeatable: it competes with what
 ; he is doing at its real price, which a reason sets high (reason-utility) - he means to speak to the
 ; hailer (a line of his to him, a take-up begun, a task of his toward him), the hailer obliges him (an

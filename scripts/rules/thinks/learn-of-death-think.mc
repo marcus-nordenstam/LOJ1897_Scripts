@@ -7,7 +7,7 @@
 ; each mind learns of a death only through a REAL channel - perceiving the corpse
 ; (condition is (per obs)(auto-percept), so a co-present witness internalizes
 ; {?x condition dead} on sight), being told, or reading it. Every channel mints
-; the same {?x condition [k dead]}, so this rung is channel-agnostic.
+; the same {?x condition dead}, so this rung is channel-agnostic.
 ;
 ; It owns the BELIEFS consequence ONLY: for every person @self now believes dead,
 ; end @self's stale PRESENT-TENSE beliefs about them (their job, whereabouts,

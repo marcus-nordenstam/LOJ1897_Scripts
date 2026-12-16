@@ -1,31 +1,31 @@
 :WEEKDAY
-"Montag"      [k monday]    .
-"Dienstag"    [k tuesday]   .
-"Mittwoch"    [k wednesday] .
-"Donnerstag"  [k thursday]  .
-"Freitag"     [k friday]    .
-"Samstag"     [k saturday]  .
-"Sonnabend"   [k saturday]  .
-"Sonntag"     [k sunday]    .
+"Montag"      monday    .
+"Dienstag"    tuesday   .
+"Mittwoch"    wednesday .
+"Donnerstag"  thursday  .
+"Freitag"     friday    .
+"Samstag"     saturday  .
+"Sonnabend"   saturday  .
+"Sonntag"     sunday    .
 
 :BAND
-"Morgen"      [k morning]   .
-"Vormittag"   [k morning]   .
-"Nachmittag"  [k afternoon] .
-"Abend"       [k evening]   .
-"Nacht"       [k night]     .
+"Morgen"      morning   .
+"Vormittag"   morning   .
+"Nachmittag"  afternoon .
+"Abend"       evening   .
+"Nacht"       night     .
 
 :PART
-"morgens"            [k morning]   .
-"am Morgen"          [k morning]   .
-"vormittags"         [k morning]   .
-"am Vormittag"       [k morning]   .
-"nachmittags"        [k afternoon] .
-"am Nachmittag"      [k afternoon] .
-"abends"             [k evening]   .
-"am Abend"           [k evening]   .
-"nachts"             [k night]     .
-"in der Nacht"       [k night]     .
+"morgens"            morning   .
+"am Morgen"          morning   .
+"vormittags"         morning   .
+"am Vormittag"       morning   .
+"nachmittags"        afternoon .
+"am Nachmittag"      afternoon .
+"abends"             evening   .
+"am Abend"           evening   .
+"nachts"             night     .
+"in der Nacht"       night     .
 
 :DAY
 "gestern"
@@ -74,7 +74,7 @@ $day(DAY)
 ?_then
 .
 "letzte Nacht"
-(band-interval (days-ago 1) [k night])
+(band-interval (days-ago 1) night)
 .
 "heute $band(BAND)"
 (band-interval (days-ago 0) $band(BAND))
@@ -101,10 +101,10 @@ $day(DAY)
 (dial-interval $told(TOLD) $part(PART) $day(DAY))
 .
 "[mittags|um zwölf Uhr mittags|zu Mittag]"
-(dial-interval (clock 12 0) [k midday] @unknown)
+(dial-interval (clock 12 0) midday @unknown)
 .
 "um Mitternacht"
-(dial-interval (clock 12 0) [k night] @unknown)
+(dial-interval (clock 12 0) night @unknown)
 .
 
 :COMING_DAY
@@ -123,8 +123,8 @@ $day(DAY)
 $day(COMING_DAY)
 .
 "heute Abend"
-(band-interval (days-hence 0) [k night])
+(band-interval (days-hence 0) night)
 .
 "Ende der Woche"
-(next-weekday [k saturday])
+(next-weekday saturday)
 .

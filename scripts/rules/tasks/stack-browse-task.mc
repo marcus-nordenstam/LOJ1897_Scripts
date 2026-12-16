@@ -10,7 +10,7 @@
 ;
 ;   '(if (and (mine .?item) -{@self READ .?item /succ})       - read my post as I go
 ;        (then (maintain-proposal {@self READ .?item})))
-;   '(if (is-a .?item [k application])                        - take the one I came for
+;   '(if (is-a .?item application)                        - take the one I came for
 ;        (then (bb-write .?stack-browse keep @true)))
 ;
 ; WHAT HAPPENS TO THE DOC after the body has run is decided by where the doc IS:

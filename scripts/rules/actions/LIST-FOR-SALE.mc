@@ -5,10 +5,10 @@
 ;; ----------------------------------------------------------------------------
 
 ;(action {@self LIST-FOR-SALE ?building}:?LIST-FOR-SALE
-;  (tar [k building] @object)
+;  (tar building @object)
 ;  (motor body-motor)
 ;  (duration (seconds 30 min))
 ;  (effects
 ;    (list-for-sale ?building)
-;    (begin-belief {?building availability [k for-sale]})
+;    (begin-belief {?building availability for-sale})
 ;    (set-outcome ?LIST-FOR-SALE /succ)))

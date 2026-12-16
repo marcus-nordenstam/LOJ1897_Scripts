@@ -12,7 +12,7 @@
 ; seats a founder of the right class at its head.
 ; ----------------------------------------------------------------------------
 
-; head-pos is the founder's job as a SCOPED job kind ([k job <role>]): the founding
+; head-pos is the founder's job as a SCOPED job kind (<role>): the founding
 ; macro mints the head's job mental object + roster entry + work-hours from it
 ; directly. employee-role stays a bare atom (staff-org -> hire resolves it).
 ; head-pos MUST be a HEAD kind (is-a head-of-non-household-org) - the one-org

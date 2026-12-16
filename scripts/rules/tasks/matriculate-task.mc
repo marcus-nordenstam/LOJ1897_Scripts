@@ -5,7 +5,7 @@
 ; for every tier - the decisions (schooling_think enroll-primary / _secondary /
 ; _university) propose it and own its life (the role-completion drops when {@self study}
 ; is minted). A school TIER (primary / secondary curriculum) is recorded as-is; a
-; UNIVERSITY reading (the broad [k academic-field] intent) picks a specific interest-led
+; UNIVERSITY reading (the broad academic-field intent) picks a specific interest-led
 ; discipline at matriculation, falling back to any discipline. Minting the study belief
 ; is the doing; no env write, so no act - a simple thinking task mints the belief.
 ; ----------------------------------------------------------------------------

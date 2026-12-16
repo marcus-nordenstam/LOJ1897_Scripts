@@ -59,27 +59,27 @@
 {$sub_np(NP) /riders $verb(VERB|爱) love $value(NP)} .
 
 " $sub_np(NP) 喜欢 $value(NP) "
-{$sub_np(NP) /pres emotion [k affection] $value(NP)} .
+{$sub_np(NP) /pres emotion affection $value(NP)} .
 
 " $sub_np(NP) 为 $value(NP) 高兴 "
-{$sub_np(NP) /pres emotion [k joy] $value(NP)} .
+{$sub_np(NP) /pres emotion joy $value(NP)} .
 " $sub_np(NP) 很 高兴 "
-{$sub_np(NP) /pres emotion [k joy]} .
+{$sub_np(NP) /pres emotion joy} .
 
 " $sub_np(NP) 为 $value(NP) 伤心 "
-{$sub_np(NP) /pres emotion [k grief] $value(NP)} .
+{$sub_np(NP) /pres emotion grief $value(NP)} .
 " $sub_np(NP) 很 伤心 "
-{$sub_np(NP) /pres emotion [k grief]} .
+{$sub_np(NP) /pres emotion grief} .
 
 " $sub_np(NP) 生 $value(NP) 的 气 "
-{$sub_np(NP) /pres emotion [k anger] $value(NP)} .
+{$sub_np(NP) /pres emotion anger $value(NP)} .
 " $sub_np(NP) 很 生气 "
-{$sub_np(NP) /pres emotion [k anger]} .
+{$sub_np(NP) /pres emotion anger} .
 
 " $sub_np(NP) 怕 $value(NP) "
-{$sub_np(NP) /pres emotion [k fear] $value(NP)} .
+{$sub_np(NP) /pres emotion fear $value(NP)} .
 " $sub_np(NP) 很 害怕 "
-{$sub_np(NP) /pres emotion [k fear]} .
+{$sub_np(NP) /pres emotion fear} .
 
 " $sub_np(NP) 对 $kind(KIND|/isa|domain) 感 兴趣 "
 {$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
@@ -146,27 +146,27 @@ $form(FORM)
 :: realize-only progressive
 .
 " $act(ST) ， $first(SCENE) "
-(formulaic [k with-scene] $act(ST) $first(SCENE))
+(formulaic with-scene $act(ST) $first(SCENE))
 :: realize-only
 .
 " $act(ST) ， $first(SCENE) ， $second(SCENE) "
-(formulaic [k with-scene] $act(ST) $first(SCENE) $second(SCENE))
+(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
 " $sub_np(NP) 当时 正 沿着 $route(ROUTE) 往 前 走 ， 要 去 $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) 到 $dest(NP) 去 $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 " $sub_np(NP) 来 找 $dest(NP) ， 是 为了 $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
 " 然后 $next(ST) "
-(formulaic [k then] $next(ST))
+(formulaic then $next(ST))
 :: realize-only
 .
 " $sub_np(NP) 从 $from(OUT_OF) 走 了 出来 ， 上 了 $dest(ROUTE) "

@@ -175,7 +175,7 @@
 ; observer's perceived-character conclusion about another person,
 ; minted by abduce_witnessed_episode when a witnessed episode's
 ; emitting gate reads a trait attr mapped by an
-; (impression <attr> [k impression <leaf>] <w>) row in
+; (impression <attr> <leaf> <w>) row in
 ; definitions/signals.mc. The target is an impression KIND leaf
 ; (concepts.mon). Non-@excl: a person can seem hot-tempered AND
 ; cruel - each leaf is an independent conclusion.
@@ -217,7 +217,7 @@
 ; own: legal ownership. Subject is the owner; target is the
 ; owned thing (movable prop, building, space, OR an org - you can
 ; legally own a business/household yet hold no job in it, a state
-; distinct from heading it ({@self job [k org-head]}) or being
+; distinct from heading it ({@self job org-head}) or being
 ; employed by it ({@self job ?j} + {?j salary ?})). Authored by
 ; `.mc` transactions (BuyBuilding, founding, inheritance) and by
 ; reading documents (title-deed) whose writings encode the legal fact.
@@ -373,7 +373,7 @@
 ; given kind; its aux is the TASK the holder is obliged to perform, named by its
 ; label. duty-to is the FULFILLMENT belief (behaviour
 ; role-casts on it and fire-binds the party): (role @self (believes {@self duty-to
-; ?org [k <duty-task>]})). duty-holder is the org-side MIRROR (the assigner's
+; ?org <duty-task>})). duty-holder is the org-side MIRROR (the assigner's
 ; ledger-derived knowledge of who holds each duty). Both non-exclusive. Assignment
 ; (which job-holder gets which duty) is authored in .mc over the org's
 ; employee-register document + its `duties` list; behaviour NEVER dispatches on job
@@ -719,7 +719,7 @@
 
 ; What a man who comes upon a body takes in of it, and tells with the find: he lies in a pool of blood
 ; ({?body lie-in ?blood}), a weapon is stuck in him at a part of his body ({?pickaxe stuck-in ?body
-; [k back]}).
+; back}).
 (.state lie-in (.tar ^fluid) (.flags happening))
 (.state stuck-in (.tar ^human) (.aux body-part) (.flags happening))
 

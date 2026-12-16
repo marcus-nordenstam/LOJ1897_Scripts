@@ -171,7 +171,7 @@
 
 ; (part-description ?part ?premises ?line ?listener ?climb) - ?part said by its kind within the first of its
 ; premises, ?premises and up, that a fixed point's relation says: (o <what-room <what-held ?holder ?label>
-; [k <kind>]>); @nothing when a named premises comes first, when none within ?climb steps is said so, or
+; <kind>>); @nothing when a named premises comes first, when none within ?climb steps is said so, or
 ; when ?part is none of its rooms.
 (define-func part-description (?part ?premises ?line ?listener ?climb)
   (bind (and (is-object ?premises) (> ?climb 0)) ?within)

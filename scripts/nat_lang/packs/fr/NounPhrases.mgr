@@ -78,11 +78,11 @@
 .
 
 "[l'homme|cet homme]"
-(o /known [k human] {@o /pres gender [k male]})
+(o /known human {@o /pres gender male})
 .
 
 "[la femme|cette femme]"
-(o /known [k human] {@o /pres gender [k female]})
+(o /known human {@o /pres gender female})
 .
 
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
@@ -90,30 +90,30 @@
 :REG_NP
 
 "quelqu'un"
-(o [k human])
+(o human)
 .
 "une femme"
-(o [k human] {@o /pres gender [k female]})
+(o human {@o /pres gender female})
 .
 "un homme"
-(o [k human] {@o /pres gender [k male]})
+(o human {@o /pres gender male})
 .
 "la femme"
-(o /known [k human] {@o /pres gender [k female]})
+(o /known human {@o /pres gender female})
 .
 "l'homme"
-(o /known [k human] {@o /pres gender [k male]})
+(o /known human {@o /pres gender male})
 .
 "cet homme"
-(o /known [k human] {@o /pres gender [k male]})
+(o /known human {@o /pres gender male})
 :: parse-only
 .
 "cette femme"
-(o /known [k human] {@o /pres gender [k female]})
+(o /known human {@o /pres gender female})
 :: parse-only
 .
 "un corps"
-(o [k human] {@o /pres condition [k dead]})
+(o human {@o /pres condition dead})
 :: realize-only
 .
 "$pname(PNAME)"
@@ -173,7 +173,7 @@ $kind(KIND)
 :: realize-only named-before
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k path]] [/room @nothing])
+(addr $where(ADDRESS) [/place path] [/room @nothing])
 :: realize-only
 .
 
@@ -192,15 +192,15 @@ $kind(KIND)
 :: realize-only named-before
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k road]] [/room @nothing])
+(addr $where(ADDRESS) [/place road] [/room @nothing])
 :: realize-only
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k street]] [/room @nothing])
+(addr $where(ADDRESS) [/place street] [/room @nothing])
 :: realize-only
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k row-way]] [/room @nothing])
+(addr $where(ADDRESS) [/place row-way] [/room @nothing])
 :: realize-only
 .
 
@@ -219,15 +219,15 @@ $kind(KIND)
 :: realize-only named-before
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k passage-way]] [/room @nothing])
+(addr $where(ADDRESS) [/place passage-way] [/room @nothing])
 :: realize-only
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k lane]] [/room @nothing])
+(addr $where(ADDRESS) [/place lane] [/room @nothing])
 :: realize-only
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k alley]] [/room @nothing])
+(addr $where(ADDRESS) [/place alley] [/room @nothing])
 :: realize-only
 .
 
@@ -246,31 +246,31 @@ $kind(KIND)
 (addr $where(ADDRESS) [/room @nothing])
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k alley]] [/room @nothing])
+(addr $where(ADDRESS) [/place alley] [/room @nothing])
 :: realize-only
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k lane]] [/room @nothing])
+(addr $where(ADDRESS) [/place lane] [/room @nothing])
 :: realize-only
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k passage-way]] [/room @nothing])
+(addr $where(ADDRESS) [/place passage-way] [/room @nothing])
 :: realize-only
 .
 "sur $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k path]] [/room @nothing])
+(addr $where(ADDRESS) [/place path] [/room @nothing])
 :: parse-only
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k road]] [/room @nothing])
+(addr $where(ADDRESS) [/place road] [/room @nothing])
 :: realize-only
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k street]] [/room @nothing])
+(addr $where(ADDRESS) [/place street] [/room @nothing])
 :: realize-only
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k row-way]] [/room @nothing])
+(addr $where(ADDRESS) [/place row-way] [/room @nothing])
 :: realize-only
 .
 "dans $street(PNAME)"

@@ -13,30 +13,30 @@
 ; rate x stiffness x |felt|, times negativity when the experience is negative. th0..th2: band
 ; thresholds, 0 = absent.
 (define-table signal_dim (fields dim range rate negativity th0 th1 th2)
-  (record [k warmth]     signed   0.2 1.5 0.20 0.60 0)
-  (record [k esteem]     signed   0.2 1.5 0.20 0.60 0)
-  (record [k trust]      signed   0.2 1.5 0.20 0.60 0)
-  (record [k attraction] unsigned 0.2 1.5 0.20 0.60 0.85)
-  (record [k dread]      unsigned 0.2 1.5 0.20 0.60 0.85)
-  (record [k care]       signed   0.2 1.5 0.20 0.60 0))
+  (record warmth     signed   0.2 1.5 0.20 0.60 0)
+  (record esteem     signed   0.2 1.5 0.20 0.60 0)
+  (record trust      signed   0.2 1.5 0.20 0.60 0)
+  (record attraction unsigned 0.2 1.5 0.20 0.60 0.85)
+  (record dread      unsigned 0.2 1.5 0.20 0.60 0.85)
+  (record care       signed   0.2 1.5 0.20 0.60 0))
 
 ; Per-dim band verbs: neg level -1,-2; pos level +1..+3; `_` = absent.
 (define-table signal_verbs (fields dim neg0 neg1 pos0 pos1 pos2)
-  (record [k warmth]     dislike  detest  like    adore  _)
-  (record [k esteem]     disdain  despise admire  revere _)
-  (record [k trust]      distrust mistrust trust  rely   _)
-  (record [k attraction] _        _       fancy   desire crave)
-  (record [k dread]      _        _       wary    dread  terror)
-  (record [k care]       begrudge wish-ill cherish love   _))
+  (record warmth     dislike  detest  like    adore  _)
+  (record esteem     disdain  despise admire  revere _)
+  (record trust      distrust mistrust trust  rely   _)
+  (record attraction _        _       fancy   desire crave)
+  (record dread      _        _       wary    dread  terror)
+  (record care       begrudge wish-ill cherish love   _))
 
 ; A feeling that barely moves while @self holds {@self <relation> target}, or a bond refining it: an
 ; experience on dim moves it by stiffness of its step (the least of the relations held). Care toward
 ; every parent, child, sibling and spouse is stiff, so the level a stamp sets is the level that counts.
 (define-table stance_stiffness (fields relation dim stiffness)
-  (record parent  [k care] 0.2)
-  (record child   [k care] 0.2)
-  (record sibling [k care] 0.2)
-  (record spouse  [k care] 0.2))
+  (record parent  care 0.2)
+  (record child   care 0.2)
+  (record sibling care 0.2)
+  (record spouse  care 0.2))
 
 ; The bonds msim's stance census sorts each man's ties by, closest first: a tie counts under the
 ; first bond he holds the other in, or a bond refining it.

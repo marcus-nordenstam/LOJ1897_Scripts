@@ -16,7 +16,7 @@
 ; member computes the same answer from the same ledger, so each SELF-assigns
 ; exactly the duties he wins and drops the ones he no longer does - no
 ; cross-mind writes anywhere. The org-side mirror ({?org duty-holder <who>
-; [k <duty>]}) is each member's own ledger-derived knowledge of who holds what.
+; <duty>}) is each member's own ledger-derived knowledge of who holds what.
 ; ----------------------------------------------------------------------------
 
 

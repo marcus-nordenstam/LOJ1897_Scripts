@@ -86,7 +86,7 @@
 ; (bonded-to-law ?listener) - @self takes ?listener to be acquainted with an officer of the law.
 (define-func bonded-to-law (?listener)
   (bind @false ?bl-bonded)
-  (for-each ?bl-bond (every {?listener [k relationship] ?})
+  (for-each ?bl-bond (every {?listener relationship ?})
     (if (matches ?bl-bond.target <a-lawman>)
         (then (bind @true ?bl-bonded) (break))))
   ?bl-bonded)
@@ -113,7 +113,7 @@
   (bind 0.0 ?cost)
   (for-each ?kept (flip (eq ?belief.subject @self) (concealed-from ?belief) [])
     (bind (cond (case (eq ?kept ?listener) 1.0)
-                (case (substantial (any {?listener [k relationship] ?kept})) k-shame-passed-known)
+                (case (substantial (any {?listener relationship ?kept})) k-shame-passed-known)
                 (else k-shame-passed-unknown))
           ?chance)
     (bind (+ ?cost (* k-shame-utility ?chance (dearness ?kept))) ?cost))
@@ -209,7 +209,7 @@
   (cond (case (substantial (any {?from (flag-labels intimate-partner) ?to})) 1.0)
         (case (substantial (any {?from (flag-labels close-to) ?to})) 0.75)
         (case (substantial (any {?from friend ?to})) 0.5)
-        (case (substantial (any {?from [k relationship] ?to})) 0.25)
+        (case (substantial (any {?from relationship ?to})) 0.25)
         (else 0.0)))
 
 ; (told-worth ?beliefs ?listener) - what telling ?listener the beliefs ?beliefs earns @self: what

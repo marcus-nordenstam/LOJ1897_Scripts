@@ -11,7 +11,7 @@
 ;;
 ;; ACTOR = the proprietor, identified from his OWN beliefs, NO world scan. ?org is
 ;; a produced-restricted role threaded off ?job ({@self job ?job}):
-;;   {?job org [k business]:?org} - he is seated at ?org AND ?org is-a
+;;   {?job org business:?org} - he is seated at ?org AND ?org is-a
 ;;                            trading firm, so churches / clubs / hospitals (public
 ;;                            orgs, never "fail" this way) are excluded. The
 ;;                            kind-cast matches the org OBJECT's permanent kind -
@@ -44,9 +44,9 @@
 
 ;  ; Light @self gate; the owner + business-kind identification is the cached
 ;  ; ?org role; the articles filter caches as EXISTENCE and binds ?art at fire.
-;  (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
+;  (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
 ;    (role ?job {@self job ?job}
-;      (role ?org {?job org [k business]:?org}    ; produced-restricted: ?org threaded off ?job
+;      (role ?org {?job org business:?org}    ; produced-restricted: ?org threaded off ?job
 ;                 {@self wealth ?wealth}
 ;                 {?org founder @self}
 ;                 {?org record ?art}
@@ -55,8 +55,8 @@
 ;        ; wealth / diligence are his OWN derived dims, read as the founding rules do), an
 ;        ; ONSET: (latch-eval) rolls it at the fire and LOCKS it once the goal holds (it
 ;        ; re-rolls each year until it lands). MAINTENANCE - the decision OWNS the winding-up
-;        ; goal focused on his OWN articles end to end. The ?org role's {?job org [k org
-;        ; business]:?org} filter is the CONTINUOUS completion gate: while he is still the seated
+;        ; goal focused on his OWN articles end to end. The ?org role's {?job org
+;        ; business:?org} filter is the CONTINUOUS completion gate: while he is still the seated
 ;        ; proprietor the goal stands; once close_business_act shutters the premises and
 ;        ; reconcile-closed (perceiving the closed doors) ends his {@self job ?job}, the
 ;        ; ?job role drops (and ?org with it) and the when-unsupported-effects retract the goal.

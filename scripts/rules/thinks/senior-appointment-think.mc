@@ -37,11 +37,11 @@
 ;  ;; product: assertiveness + ?prestige above the floor amplifies
 ;  ;; the rate, so a high-prestige assertive candidate fires far more often.
 ;  (belief (old_human @self)
-;              {@self repute [k exemplary], prestige ?prestige}
+;              {@self repute exemplary, prestige ?prestige}
 ;    ;; A public organisation - any gov-subkind: church, hospital, agency. A KNOWN
 ;    ;; org of gov kind (@self learned it at new_job_orientation). Belief-pure + cached.
-;    (role ?org {?org isa [k org]}
-;               [k gov]
+;    (role ?org {?org isa org}
+;               gov
 ;               {?org record ?articles}
 
 ;      ;; (chance) FIRST (cheap, short-circuits), then the live exclusivity re-check
@@ -52,7 +52,7 @@
 ;      (when (and (chance (* 0.0083
 ;                             (any {@self assertiveness ?=0.0}).target
 ;                             ?prestige))
-;                 (!= (any {(any {@self job ?}).target level ?}).target [k senior])
+;                 (!= (any {(any {@self job ?}).target level ?}).target senior)
 ;                 (>= (years-old @self) 30)
 ;                 (<= (years-old @self) 65)
 ;                 (>= ?prestige 0.65)))

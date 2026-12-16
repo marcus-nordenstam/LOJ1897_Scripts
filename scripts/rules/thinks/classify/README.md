@@ -41,7 +41,7 @@ a mood recompute daily; the rest fold slow inputs and recompute monthly.
 
 ## roles/
 
-Roles. Each toggles ONE `{@self role [k role <X>]}` via mint-band at
+Roles. Each toggles ONE `{@self role <X>}` via mint-band at
 0.5 - a single band IS a toggle (>= 0.5 begins, < 0.5 ends) and the held-scan
 matches only the declared kind, so the roles never disturb one another
 (role is NON-@excl: an NPC holds several at once).
@@ -61,8 +61,8 @@ role re-evaluates every pass and can flip OFF when its condition lapses.
 
 ## prototypes/
 
-Shape B toggles. Each is a `(mint-band {@self prototype} <bool> [k prototype
-<proto>] 0.5)`: a single band at 0.5 IS a toggle (bool >= 0.5 begins the kind,
+Shape B toggles. Each is a `(mint-band {@self prototype} <bool>
+<proto> 0.5)`: a single band at 0.5 IS a toggle (bool >= 0.5 begins the kind,
 < 0.5 ends it), and mint-band's held-scan only matches the ONE declared kind, so a
 toggle never disturbs the other (non-@excl) prototype beliefs. Booleans compose as
 products of (believes)/(>=)/(<=) 0-or-1 terms; OR = (clamp (+ ...) 0.0 1.0). Gated
@@ -78,7 +78,7 @@ the subject cleanly to the brute path. "disinhibition" is the externalizing fold
 as in classify-go-between.
 
 The skill-level reads are shape-correct: the action pipeline emits
-`{@self skill-level [k <domain>] [k <rung>]}`, a DOMAIN-kind target, which is what
+`{@self skill-level <domain> <rung>}`, a DOMAIN-kind target, which is what
 these clauses match. They stay quiet only while no act accruing martial /
 garrotting skill is being performed.
 
@@ -93,7 +93,7 @@ belief when it holds none.
 ## repute/
 
 Per-observer repute. Each mind bands a person's public respectability into
-`{X repute [k repute ...]}` from (repute-fold X) - the seven-term mean over that
+`{X repute ...}` from (repute-fold X) - the seven-term mean over that
 person's conduct bands + piety + decorum + per-observer chastity
 (dimensions.mc). ONE fold, ONE belief, serving both cases; the only difference is
 which mind's inputs it reads, never the algorithm:

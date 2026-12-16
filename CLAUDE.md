@@ -60,7 +60,7 @@ Run it on every rule change, before committing. Exit 0 clean, 1 ISSUE findings, 
 load error; never commit NEW findings.
 
 ROLE-IFY BY DEFAULT. Belief conditions on @self or on a candidate belong in cached
-(role ..) filters (shared-witness joins, [k K]:?x kind-cast identity, chain labels), NOT in
+(role ..) filters (shared-witness joins, K:?x kind-cast identity, chain labels), NOT in
 live (when ..) gates; (when) keeps only the non-belief tests (age / date / no-goal / chance)
 and binds that thread to the effects. Never write the 2-arg (believes @self {..}) - the
 1-arg form is identical and cache-eligible.

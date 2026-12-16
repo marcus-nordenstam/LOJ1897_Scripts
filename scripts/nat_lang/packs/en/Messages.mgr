@@ -69,47 +69,47 @@
 .
 
 "in $where(ADDRESS)"
-(msg (addr $where(ADDRESS) [/place [k alley]] [/room @nothing]))
+(msg (addr $where(ADDRESS) [/place alley] [/room @nothing]))
 :: realize-only
 .
 
 "in $where(ADDRESS)"
-(msg (addr $where(ADDRESS) [/place [k lane]] [/room @nothing]))
+(msg (addr $where(ADDRESS) [/place lane] [/room @nothing]))
 :: realize-only
 .
 
 "in $where(ADDRESS)"
-(msg (addr $where(ADDRESS) [/place [k passage-way]] [/room @nothing]))
+(msg (addr $where(ADDRESS) [/place passage-way] [/room @nothing]))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) [/place [k path]] [/room @nothing]))
+(msg (addr $where(ADDRESS) [/place path] [/room @nothing]))
 :: parse-only
 .
 
 "on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) [/place [k road]] [/room @nothing]))
+(msg (addr $where(ADDRESS) [/place road] [/room @nothing]))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) [/place [k street]] [/room @nothing]))
+(msg (addr $where(ADDRESS) [/place street] [/room @nothing]))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) [/place [k row-way]] [/room @nothing]))
+(msg (addr $where(ADDRESS) [/place row-way] [/room @nothing]))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) [/place [k trail]] [/room @nothing]))
+(msg (addr $where(ADDRESS) [/place trail] [/room @nothing]))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) [/place [k sidewalk]] [/room @nothing]))
+(msg (addr $where(ADDRESS) [/place sidewalk] [/room @nothing]))
 :: realize-only
 .
 
@@ -318,7 +318,7 @@ $form(FORM)
 
 ; Plural answer payloads (lists of relatives / friends / etc.).
 ; utterable_msg's list-recurse rephrases each item to descriptor form
-; ((o [n X]) for living, (o [k human] {@o /past name [n X]}) for deceased), and
+; ((o [n X]) for living, (o human {@o /past name [n X]}) for deceased), and
 ; List::print under kPrintNatLang emits them Oxford-comma-joined. NP_PLUR
 ; consumes that form; this rule wraps it as a (msg ...) payload.
 "$np_plur(NP_PLUR)"

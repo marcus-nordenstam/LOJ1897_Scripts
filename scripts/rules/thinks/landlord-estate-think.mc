@@ -14,7 +14,7 @@
 ;; The rental is recognised purely from @self's OWN beliefs (object-cache role,
 ;; no entity scan):
 ;;   {@self own ?rental}                  the deed knowledge (register_ownership)
-;;   {?rental availability [k for-rent]}  advertised to let    (list_for_lease)
+;;   {?rental availability for-rent}  advertised to let    (list_for_lease)
 ;;   {?rental tenant ?}                   rented out (execute_lease, lessor side)
 ;; listed OR leased = the DURABLE rental signal across the listed<->leased cycle;
 ;; an owner-occupied home matches neither. The (when) re-checks per candidate, so
@@ -23,7 +23,7 @@
 ;;
 ;;   when : @self runs no estate yet (runs-org; self-terminating - founding mints
 ;;          the {@self job.org <estate>} belief runs-org reads).
-;;   then : found-org-seq [k estate] [k landlord] (the landlord is its head)
+;;   then : found-org-seq estate landlord (the landlord is its head)
 ;;          + reassign-rentals-to-estate (vest the rentals into it).
 ;; ----------------------------------------------------------------------------
 
@@ -32,20 +32,20 @@
 ;  (cooldown 1 m try-once)
 ;  (rng-stream business)
 ;  (belief (old_human @self)
-;              -{@self job [k head-of-non-household-org]}
-;              -{@self FOUND-ORG [k estate] ? /succ /ever}
+;              -{@self job head-of-non-household-org}
+;              -{@self FOUND-ORG estate ? /succ /ever}
 ;    (role ?rental {@self own ?rental}
-;                  (or {?rental availability [k for-rent]}
+;                  (or {?rental availability for-rent}
 ;                      {?rental tenant ?})
 ;      (declare-utility errand)
-;      (effects (maintain-proposal {@self FOUND-ORG [k estate] [k landlord]})))))
+;      (effects (maintain-proposal {@self FOUND-ORG estate landlord})))))
 
 ;; Once the estate stands, each let property's deed is made over to it.
 ;(think estate_deeds
-;  (role ?estate {?estate isa [k estate]}
+;  (role ?estate {?estate isa estate}
 ;                {?estate founder @self}
 ;    (role ?rental {@self own ?rental}
-;                  (or {?rental availability [k for-rent]}
+;                  (or {?rental availability for-rent}
 ;                      {?rental tenant ?})
 ;      (declare-utility errand)
 ;      (effects (maintain-proposal {@self ASSIGN-DEED ?rental ?estate})))))

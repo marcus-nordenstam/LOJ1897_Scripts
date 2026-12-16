@@ -95,7 +95,7 @@
 
   ; Discretion of an acquisition (@excl): covert = leave no trace to me (steal /
   ; hire someone), overt = the ordinary open purchase. Rides the aux of an acquire
-  ; task; rules test only [k covert], anything else is overt by default.
+  ; task; rules test only covert, anything else is overt by default.
   (discretion
     (.. covert overt))
 
@@ -539,10 +539,10 @@
         (.states org since offered-to job-id level salary working-hours))
       (.. apprenticeship-pos membership)
       (job
-        ; org-head groups every "head of an org" position, so {@self job [k org-head]}
+        ; org-head groups every "head of an org" position, so {@self job org-head}
         ; matches ANY head via is-a. It is a SOCIAL marker (status / ambition's "take
         ; the seat"); OPERATIONAL behaviour dispatches on duties ({@self duty-to ?org
-        ; [k <duty>]}), never on job kind. Head-ness is a KIND, not a rank, and a head
+        ; <duty>}), never on job kind. Head-ness is a KIND, not a rank, and a head
         ; job carries NO salary (heading an org != being employed - employment = a
         ; salaried job; a head who also draws a wage holds a second, staff job too).
         (org-head
@@ -1195,7 +1195,7 @@
     (piety
       (.. devout observant secular))
     ; impression - perceived-CHARACTER kinds abduced from witnessed episodes
-    ; (abduction v2). The (impression <attr> [k impression <leaf>] <weight>)
+    ; (abduction v2). The (impression <attr> <leaf> <weight>)
     ; rows in definitions/signals.mc map an emitting event's trait-attr gate
     ; terms to these leaves; a witness then mints {actor impression <leaf>} at the
     ; authored weight. Targets of the `impression` relation (states.mon), never
@@ -1374,7 +1374,7 @@
 
   ; Kinship and social bonds: the kinds the ties are kinds of. Each tie is a state (states.mon) that
   ; names its parent with (.is-a ..) - son a child, child a blood-kin - and is a tie by relationship's
-  ; word, so a search under a group, {@self [k kinship] ?x}, reads every tie beneath it. Knowing a man
+  ; word, so a search under a group, {@self kinship ?x}, reads every tie beneath it. Knowing a man
   ; is acquaintance (classify-acquaintance), and no tie stands in for it.
   (relationship (.flags tie)
     (kinship

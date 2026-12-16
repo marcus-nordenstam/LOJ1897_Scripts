@@ -61,27 +61,27 @@
 {$sub_np(NP) /riders $verb(VERB|amar) love $value(NP)} .
 
 " $sub_np(NP) aprecia a $value(NP) "
-{$sub_np(NP) /pres emotion [k affection] $value(NP)} .
+{$sub_np(NP) /pres emotion affection $value(NP)} .
 
 " $sub_np(NP) se alegra por $value(NP) "
-{$sub_np(NP) /pres emotion [k joy] $value(NP)} .
+{$sub_np(NP) /pres emotion joy $value(NP)} .
 " $sub_np(NP) está alegre "
-{$sub_np(NP) /pres emotion [k joy]} .
+{$sub_np(NP) /pres emotion joy} .
 
 " $sub_np(NP) llora por $value(NP) "
-{$sub_np(NP) /pres emotion [k grief] $value(NP)} .
+{$sub_np(NP) /pres emotion grief $value(NP)} .
 " $sub_np(NP) está triste "
-{$sub_np(NP) /pres emotion [k grief]} .
+{$sub_np(NP) /pres emotion grief} .
 
 " $sub_np(NP) está enojado con $value(NP) "
-{$sub_np(NP) /pres emotion [k anger] $value(NP)} .
+{$sub_np(NP) /pres emotion anger $value(NP)} .
 " $sub_np(NP) está enojado "
-{$sub_np(NP) /pres emotion [k anger]} .
+{$sub_np(NP) /pres emotion anger} .
 
 " $sub_np(NP) tiene miedo de $value(NP) "
-{$sub_np(NP) /pres emotion [k fear] $value(NP)} .
+{$sub_np(NP) /pres emotion fear $value(NP)} .
 " $sub_np(NP) tiene miedo "
-{$sub_np(NP) /pres emotion [k fear]} .
+{$sub_np(NP) /pres emotion fear} .
 
 " $sub_np(NP) se interesa por $kind(KIND|/isa|domain) "
 {$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
@@ -148,27 +148,27 @@ $form(FORM)
 :: realize-only progressive
 .
 " $act(ST) ++, $first(SCENE) "
-(formulaic [k with-scene] $act(ST) $first(SCENE))
+(formulaic with-scene $act(ST) $first(SCENE))
 :: realize-only
 .
 " $act(ST) ++, $first(SCENE) ++, $second(SCENE) "
-(formulaic [k with-scene] $act(ST) $first(SCENE) $second(SCENE))
+(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|venir) subiendo por $route(ROUTE) para $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) $verb(VERB|ir) a $dest(NP) para $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|acudir) a $dest(NP) ++, para $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
 " luego $next(ST) "
-(formulaic [k then] $next(ST))
+(formulaic then $next(ST))
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|salir) de $from(OUT_OF) ++, a $dest(ROUTE) "

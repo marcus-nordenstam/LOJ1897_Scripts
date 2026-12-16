@@ -63,7 +63,7 @@
 ;                                beyond his enclosure, its doors out; from outdoors, the doors into
 ;                                the enclosure he enters next; else the door he believes shut on
 ;                                every way there. Empty when nothing stands between
-;   (first)                      single first-known child match: (spatial ?whole room [k K])
+;   (first)                      single first-known child match: (spatial ?whole room K)
 ;                                yields one perceived child of ?whole is-a the label's (rung
 ;                                <kind>) range, further narrowed by K when given
 ;
@@ -79,10 +79,10 @@
 ; space - so it names the coarsest space holding you, where `space` names the finest.
 ; `region` is the nearest region holding you, the one whose weather is yours.
 ;
-; QUALIFIER (spec, no consumers yet): /ascend [k K] and /descend [k K] walk a relation
+; QUALIFIER (spec, no consumers yet): /ascend K and /descend K walk a relation
 ; WITHIN its own range - K MUST be is-a that range or the query is a load error. So
-; (spatial ?x space /ascend [k district]) is legal (district is-a space) and climbs nested
-; exterior spaces district -> ...; (spatial ?x space /ascend [k building])
+; (spatial ?x space /ascend district) is legal (district is-a space) and climbs nested
+; exterior spaces district -> ...; (spatial ?x space /ascend building)
 ; is rejected (building is not a space). Use `building` / `town` for those levels.
 ;
 ; STORES: the physical edge types + their behavior. The store id is declaration
@@ -135,12 +135,12 @@
 
 ; The struct children a pop's (structs ..) names: the slot and its kind. An (authored-offset) slot is
 ; created with its owner, at the offset its owner's composition gives that kind.
-(.struct left-hand (.child) [k left-hand] (.authored-offset))
-(.struct right-hand (.child) [k right-hand] (.authored-offset))
-(.struct head (.child) [k head] (.authored-offset))
-(.struct left-eye (.child) [k left-eye] (.authored-offset))
-(.struct right-eye (.child) [k right-eye] (.authored-offset))
-(.struct mouth (.child) [k mouth] (.authored-offset))
-(.struct torso (.child) [k torso] (.authored-offset))
-(.struct left-ring-finger (.child) [k left-ring-finger] (.authored-offset))
-(.struct right-ring-finger (.child) [k right-ring-finger] (.authored-offset))
+(.struct left-hand (.child) left-hand (.authored-offset))
+(.struct right-hand (.child) right-hand (.authored-offset))
+(.struct head (.child) head (.authored-offset))
+(.struct left-eye (.child) left-eye (.authored-offset))
+(.struct right-eye (.child) right-eye (.authored-offset))
+(.struct mouth (.child) mouth (.authored-offset))
+(.struct torso (.child) torso (.authored-offset))
+(.struct left-ring-finger (.child) left-ring-finger (.authored-offset))
+(.struct right-ring-finger (.child) right-ring-finger (.authored-offset))

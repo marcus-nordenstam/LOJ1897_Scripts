@@ -28,7 +28,7 @@
 ; DORMANT - this lane never ran; revived on the doc-table deeds / articles with its own gauntlet.
 ;(think settle_inheritance
 ;  (cooldown 1 m try-until-succ)
-;  (role ?dead {?dead condition [k dead]}
+;  (role ?dead {?dead condition dead}
 ;              -{@self receive-inheritance ?dead /succ}
 ;    (when {@self spouse|child|sibling ?dead})
 ;    (declare-utility duty)

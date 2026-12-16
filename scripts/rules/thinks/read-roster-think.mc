@@ -13,7 +13,7 @@
 ; The colleague job objects mirror @self's own job-object shape (imagine-or-recall
 ; over the roster `job` kind + {?cojob org ?org} + {?cojob level ?lvl}), so
 ; workplace-social rules (ambition, ...) role-cast colleagues off {?cw job.org
-; ?org} and read rank / head-ness ({?cw job [k org-head]}) with no telepathy.
+; ?org} and read rank / head-ness ({?cw job org-head}) with no telepathy.
 ;
 ; hsim deliberates at MONTHLY resolution, so the "read the sign at work" habit
 ; renders as a monthly roster-refresh - the cadence at which hires / departures

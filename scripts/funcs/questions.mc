@@ -124,7 +124,7 @@
   (prob {?who /pres trust ?whom}))
 
 (define-func is-honest (?who)
-  (prob {?who /pres honesty [k good]}))
+  (prob {?who /pres honesty good}))
 
 (define-func distrusts (?who ?whom)
   (prob {?who /pres distrust ?whom}))
@@ -156,11 +156,11 @@
 ; How ?who knew ?whom: the bond he held to him, kin or else the closest tie (he was my cousin, a friend);
 ; with none, whether he knew him at all - a man knows his own acquaintance (flags self-known), so his own "No".
 (define-func how-known (?who ?whom)
-  (bind (any {?who /ever [k kinship] ?whom}) ?hk-kin)
+  (bind (any {?who /ever kinship ?whom}) ?hk-kin)
   (bind (any {?who /ever (flag-labels intimate-partner) ?whom}) ?hk-intimate)
   (bind (any {?who /ever (flag-labels close-to) ?whom}) ?hk-close)
   (bind (any {?who /ever friend ?whom}) ?hk-friend)
-  (bind (any {?who /ever [k relationship] ?whom}) ?hk-acquainted)
+  (bind (any {?who /ever relationship ?whom}) ?hk-acquainted)
   (cond (case (substantial ?hk-kin) ?hk-kin)
         (case (substantial ?hk-intimate) ?hk-intimate)
         (case (substantial ?hk-close) ?hk-close)
@@ -198,13 +198,13 @@
   (any {?who /pres repute}).target)
 
 (define-func is-respectable (?who)
-  (prob {?who /pres repute [k exemplary|respectable]}))
+  (prob {?who /pres repute exemplary|respectable}))
 
 (define-func stole (?who ?whom)
   (prob {?who /ever steal ?whom}))
 
 (define-func who-works-as (?who ?job)
-  (o /known [k human] {@o /pres job (o ?job)}))
+  (o /known human {@o /pres job (o ?job)}))
 
 (define-func wrote (?who ?doc)
   (prob {?who /ever WRITE ?doc}))
@@ -258,8 +258,8 @@
 ; @nothing.
 (define-func was-open (?barrier ?when)
   (flip (substantial ?when)
-        (prob {?barrier opening-status [k ajar] /during ?when})
-        (prob {?barrier /pres opening-status [k ajar]})))
+        (prob {?barrier opening-status ajar /during ?when})
+        (prob {?barrier /pres opening-status ajar})))
 
 ; Whether any of the doors or windows of ?kind out of ?place stood open during ?when (now, for
 ; @nothing), of the ones @self has met: yes when he saw one open, no when he saw every one shut.
@@ -273,7 +273,7 @@
 
 ; More about ?kind: what the asker probes.
 (define-func probe-about (?kind)
-  (formulaic [k probe] ?kind))
+  (formulaic probe ?kind))
 
 ; THE QUESTIONS OF A MAN, asked by his name or of the man himself: each gives what is true of him, and
 ; the line that says it describes whom it names as the speaker voices it (funcs/describe.mc).
@@ -354,8 +354,8 @@
     (if (and (< ?rank ?best-rank)
              (tie-label ?held.label)
              (or (< ?rank k-named-fixed-point-rank)
-                 (substantial (any {?holder [k relationship] ?asker}))
-                 (substantial (any {?asker [k relationship] ?holder}))))
+                 (substantial (any {?holder relationship ?asker}))
+                 (substantial (any {?asker relationship ?holder}))))
         (then (bind ?held ?best) (bind ?rank ?best-rank))))
   ?best)
 

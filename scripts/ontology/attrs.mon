@@ -28,7 +28,7 @@
 ; t_bounds_store - there is no obb attr and no bounds state: (spatial ?x bounds) reads them.
 ; Structural topology (parent/parts) lives in the struct skeleton (engine substrate),
 ; not in attrs - see spatial_mind_index_plan.md; the skeleton is fed by set_parent at
-; creation and read via the fused (spatial ?ent parts [k K]? /env?) op + the C++
+; creation and read via the fused (spatial ?ent parts K? /env?) op + the C++
 ; struct_children_of helpers.
 
 ; The person a document (letter) is addressed to. Perceptible on sight: the envelope
@@ -283,7 +283,7 @@
 ; there are no items/top/in-stack attrs.
 
 ; Pile (fungible-item collection). A co-present observer mints exactly two
-; beliefs regardless of count: {pile content-kind [k <kind>]} + {pile count N}. A man
+; beliefs regardless of count: {pile content-kind <kind>} + {pile count N}. A man
 ; FEELS both on a pile he has stowed about him (his carrying-cash-pile).
 (.attr content-kind (.type kind thing) (.int-per feel) (.ext-per obs) (.flags auto-percept))
 ; The dish a food pile holds (STOCK-LARDER), seen by whoever sees the pile: what eating from it meets.
@@ -302,9 +302,9 @@
 
 ; Premises open/closed STATUS (no-telepathy teardown). A perceivable PHYSICAL fact the
 ; owner's closure act sets on the BUILDING via (shutter-building ?wp) (closure_macros.mc),
-; writing [k closed] (from [k open]). (flags auto-percept): since NPCs ALWAYS front-park a
+; writing closed (from open). (flags auto-percept): since NPCs ALWAYS front-park a
 ; building on arrival (Stage-5 two-arm), a worker RE-OBSERVES his workplace every commute
-; via exterior perception and INTERNALIZES {building struct-status [k closed]} fresh;
+; via exterior perception and INTERNALIZES {building struct-status closed} fresh;
 ; reconcile-closed drops his own stale employment beliefs off that PERCEIVED belief - no
 ; mind but his own is written. Kind-valued (open|closed under `status`, concepts.mon), so
 ; it mirrors as a clean belief like `condition`. Lives on buildings and vehicles.

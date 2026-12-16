@@ -2,7 +2,7 @@
 ; collective compound; a single kinship noun parses as a noun phrase.
 :KIND_PLUR
 
-"พี่น้อง"               [k sibling]             .
-"พ่อแม่"                [k parent]              .
+"พี่น้อง"               sibling             .
+"พ่อแม่"                parent              .
 "ความสนใจ"              interest                .
-"ความสัมพันธ์"          [k relationship]        .
+"ความสัมพันธ์"          relationship        .

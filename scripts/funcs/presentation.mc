@@ -25,7 +25,7 @@
 ; `any` is a CONVENTION, not a matcher wildcard: (table-match ..) compares cells
 ; literally, so a row's `any` matches only a filter that asks for `any`, which is
 ; what the catch-all query in (npc-spawn-file ?who) does after the exact query
-; misses. A `[k ..]` filter never matches an `any` cell. Rows are tried
+; misses. A kind filter never matches an `any` cell. Rows are tried
 ; top-to-bottom; the FIRST whose every filter matches wins.
 ;
 ; (Age / role refinement can be added later as extra fields; a reader that does
@@ -159,8 +159,8 @@
 ; ----------------------------------------------------------------------------
 
 ; (attach-to-socket ?thing ?holder ?socket) - hang ?thing on ?holder's socket and
-; make it visible and non-colliding. ?socket is a side-bearing kind ([k left] /
-; [k right]) or @nothing for a root attach, which is what stowing wants.
+; make it visible and non-colliding. ?socket is a side-bearing kind (left /
+; right) or @nothing for a root attach, which is what stowing wants.
 (declare-func attach-to-socket (args ?thing ?holder ?socket))
 
 ; (detach-entity ?thing) - take ?thing off whatever socket or parent holds it and

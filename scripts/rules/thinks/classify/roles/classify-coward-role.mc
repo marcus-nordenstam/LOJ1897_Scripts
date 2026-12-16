@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; coward role (classifier). Toggles {@self role [k coward-role]} via
+; coward role (classifier). Toggles {@self role coward-role} via
 ; mint-band: a single band at 0.5 IS a toggle (>= 0.5 begins, < 0.5 ends), and the
 ; held-scan matches only coward-role, so the other roles the role classifiers
 ; mint (parent / worker / christian / gentleman / ...) are untouched.

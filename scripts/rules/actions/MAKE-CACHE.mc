@@ -13,7 +13,7 @@
 ;   5. floorboard-cache  - the always-available loose floorboard in the bedroom.
 ; {@self hiding-spot ?cache} is the durable self-knowledge the search routine
 ; (read_secret_letters_think.mc) casts. The cache-kind is a static literal per
-; tier because create-entity takes only a syntactic [k <kind>], so the ladder
+; tier because create-entity takes only a syntactic <kind>, so the ladder
 ; stays here rather than a runtime kind threaded through the proposal.
 ; ----------------------------------------------------------------------------
 

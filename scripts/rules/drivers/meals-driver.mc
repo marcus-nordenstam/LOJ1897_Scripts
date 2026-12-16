@@ -2,7 +2,7 @@
 ; meals - the drivers of the UNIFIED eat aspect: the meal desires, the at-home idle yield,
 ; and the starvation-tail desires.
 ;
-; ONE task serves every routine meal: {@self eat [k <meal>] <place>} (tasks/eat-task.mc) - a
+; ONE task serves every routine meal: {@self eat <meal> <place>} (tasks/eat-task.mc) - a
 ; desire proposes it in its window, and the task walks to the <place> and eats there.
 ;
 ; UTILITY IS PROXIMITY TO THE MEALTIME, NEVER HUNGER (ruling 10): each desire is
@@ -31,12 +31,12 @@
 ; ----------------------------------------------------------------------------
 
 ; ============================ the unified eat aspect ==========================
-; Every routine meal is ONE task {@self eat [k <meal>] <place>}: a desire proposes it in its
+; Every routine meal is ONE task {@self eat <meal> <place>}: a desire proposes it in its
 ; window, and the task walks to the <place> and eats there. The ended act-belief IS the meal
 ; memory (target = the meal occasion, aux = the place); there is no separate dine record.
 
 
-; ---- the meal desires (propose {@self eat [k <meal>] <place>}) -------------
+; ---- the meal desires (propose {@self eat <meal> <place>}) -------------
 
 ; The hours since a meal of a kind within which he does not have another.
 (define-const k-ate-lately-hours 3)
@@ -158,7 +158,7 @@
 ; tasks/carry-home-task.mc. Meals only EAT here.)
 
 ; (EATING OUT is folded into the unified eat aspect above: want-eat-out-pub /
-; want-eat-out-restaurant propose {@self eat [k supper] <venue>}, and the eat task walks
+; want-eat-out-restaurant propose {@self eat supper <venue>}, and the eat task walks
 ; there and runs the meal - no venue prop consumed.)
 
 ; (meal-tail ?meal) - the hours after ?meal ends a member come late may still eat it.

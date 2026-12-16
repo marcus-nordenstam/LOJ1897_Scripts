@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; Conduct bands (per-observer repute layer, OTHER side). Bands a tracked person's
-; conduct dimensions into {?other <dim> [k conduct-level ...]} beliefs in @self's OWN
+; conduct dimensions into {?other <dim> ...} beliefs in @self's OWN
 ; pool (via mint-band-about - never entering ?other's mind), abduced from the character
 ; impressions @self has formed by witnessing ?other's acts (abduction v2). Only NEGATIVE
 ; evidence exists (the dark-tetrad impressions), so a dim @self has heard ill of drops to

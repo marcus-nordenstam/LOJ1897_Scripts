@@ -9,9 +9,9 @@
 ; charter, seat-founding-heads seats a founder of the right class at its head) -
 ; the labour market staffs it over subsequent ticks.
 ;
-;   kind        - the business org kind ([k org <leaf>], a `business` sub-kind)
-;   head-pos    - the founder's job, a scoped job kind ([k job <role>])
-;   class-floor - the founder's minimum class ([k lower|middle|upper])
+;   kind        - the business org kind (<leaf>, a `business` sub-kind)
+;   head-pos    - the founder's job, a scoped job kind (<role>)
+;   class-floor - the founder's minimum class (lower|middle|upper)
 ; ----------------------------------------------------------------------------
 
 (define-table cornerstone_businesses

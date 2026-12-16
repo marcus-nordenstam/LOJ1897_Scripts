@@ -1,28 +1,28 @@
 ; Times.mgr - Spanish-pack times (format: as en/Times.mgr).
 
 :WEEKDAY
-"lunes"       [k monday]    .
-"martes"      [k tuesday]   .
-"miércoles"   [k wednesday] .
-"miercoles"   [k wednesday] :: parse-only .
-"jueves"      [k thursday]  .
-"viernes"     [k friday]    .
-"sábado"      [k saturday]  .
-"sabado"      [k saturday]  :: parse-only .
-"domingo"     [k sunday]    .
+"lunes"       monday    .
+"martes"      tuesday   .
+"miércoles"   wednesday .
+"miercoles"   wednesday :: parse-only .
+"jueves"      thursday  .
+"viernes"     friday    .
+"sábado"      saturday  .
+"sabado"      saturday  :: parse-only .
+"domingo"     sunday    .
 
 :BAND
-"la mañana"    [k morning]   .
-"la tarde"     [k afternoon] .
-"la noche"     [k night]     .
+"la mañana"    morning   .
+"la tarde"     afternoon .
+"la noche"     night     .
 
 :PART
-"por la mañana"     [k morning]   .
-"de la mañana"      [k morning]   .
-"por la tarde"      [k afternoon] .
-"de la tarde"       [k afternoon] .
-"por la noche"      [k night]     .
-"de la noche"       [k night]     .
+"por la mañana"     morning   .
+"de la mañana"      morning   .
+"por la tarde"      afternoon .
+"de la tarde"       afternoon .
+"por la noche"      night     .
+"de la noche"       night     .
 
 :DAY
 "ayer"
@@ -74,7 +74,7 @@ $day(DAY)
 ?_then
 .
 "anoche"
-(band-interval (days-ago 1) [k night])
+(band-interval (days-ago 1) night)
 .
 "esta $band(BAND)"
 (band-interval (days-ago 0) $band(BAND))
@@ -98,10 +98,10 @@ $day(DAY)
 (dial-interval $told(TOLD) $part(PART) $day(DAY))
 .
 "[a mediodía|al mediodía|a las doce del mediodía]"
-(dial-interval (clock 12 0) [k midday] @unknown)
+(dial-interval (clock 12 0) midday @unknown)
 .
 "a medianoche"
-(dial-interval (clock 12 0) [k night] @unknown)
+(dial-interval (clock 12 0) night @unknown)
 .
 
 :COMING_DAY
@@ -120,8 +120,8 @@ $day(DAY)
 $day(COMING_DAY)
 .
 "esta noche"
-(band-interval (days-hence 0) [k night])
+(band-interval (days-hence 0) night)
 .
 "el fin de semana"
-(next-weekday [k saturday])
+(next-weekday saturday)
 .

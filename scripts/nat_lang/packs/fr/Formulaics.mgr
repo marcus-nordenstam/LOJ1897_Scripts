@@ -1,164 +1,164 @@
 :FORM
 
 "$title(KIND) !"
-(formulaic [k urgent-opening] $title(KIND))
+(formulaic urgent-opening $title(KIND))
 :: realize-only
 .
 "Excusez-moi !"
-(formulaic [k urgent-opening])
+(formulaic urgent-opening)
 :: realize-only
 .
 "oui ++, je vous écoute"
-(formulaic [k urgent-response])
+(formulaic urgent-response)
 :: realize-only
 .
 "qu'y a-t-il"
-(formulaic [k urgent-response])
+(formulaic urgent-response)
 :: parse-only
 .
 
 "oui ++, je vous écoute"
-(formulaic [k authority-response] $job(KIND))
+(formulaic authority-response $job(KIND))
 :: realize-only
 .
 
 "$title(KIND) ++, $news(ST)"
-(formulaic [k addressed] $title(KIND) (msg $news(ST)))
+(formulaic addressed $title(KIND) (msg $news(ST)))
 :: realize-only
 .
 "$title(KIND) ++, $news(ST) ++. $more(ST)"
-(formulaic [k addressed] $title(KIND) (msg $news(ST) $more(ST)))
+(formulaic addressed $title(KIND) (msg $news(ST) $more(ST)))
 :: realize-only
 .
 
 "Au revoir"
-(formulaic [k farewell-response]) :: realize-only .
+(formulaic farewell-response) :: realize-only .
 "Au revoir"
-(formulaic [k bye-leave-taking]) .
+(formulaic bye-leave-taking) .
 
 "c'est un certain $name(PNAME) ++, $rel(REL_INDEF)"
-(formulaic [k identify] $name(PNAME) {?_I /pres $rel(REL_INDEF) ?})
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL_INDEF) ?})
 :: realize-only
 .
 "c'est un type qui s'appelle $name(PNAME) ++, $rel(REL_INDEF)"
-(formulaic [k identify] $name(PNAME) {?_I /pres $rel(REL_INDEF) ?})
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL_INDEF) ?})
 :: realize-only colloquial
 .
 "c'est un certain $name(PNAME) ++, $rel(REL_INDEF)"
-(formulaic [k identify] $name(PNAME) {?_I /past $rel(REL_INDEF) ?})
+(formulaic identify $name(PNAME) {?_I /past $rel(REL_INDEF) ?})
 :: realize-only
 .
 "c'est un type qui s'appelle $name(PNAME) ++, $rel(REL_INDEF)"
-(formulaic [k identify] $name(PNAME) {?_I /past $rel(REL_INDEF) ?})
+(formulaic identify $name(PNAME) {?_I /past $rel(REL_INDEF) ?})
 :: realize-only colloquial
 .
 "c'est un certain $name(PNAME) ++, $who(NP)"
-(formulaic [k identify] $name(PNAME) $who(NP))
+(formulaic identify $name(PNAME) $who(NP))
 :: realize-only
 .
 "c'est un type qui s'appelle $name(PNAME) ++, $who(NP)"
-(formulaic [k identify] $name(PNAME) $who(NP))
+(formulaic identify $name(PNAME) $who(NP))
 :: realize-only colloquial
 .
 "c'est un certain $name(PNAME)"
-(formulaic [k identify] $name(PNAME))
+(formulaic identify $name(PNAME))
 :: realize-only
 .
 "c'est un type qui s'appelle $name(PNAME)"
-(formulaic [k identify] $name(PNAME))
+(formulaic identify $name(PNAME))
 :: realize-only colloquial
 .
 
 "$name(FORM) ++. $job(FORM)"
-(formulaic [k self-introduction] $name(FORM) $job(FORM))
+(formulaic self-introduction $name(FORM) $job(FORM))
 :: realize-only
 .
 "$name(FORM)"
-(formulaic [k self-introduction] $name(FORM))
+(formulaic self-introduction $name(FORM))
 :: realize-only
 .
 
 "$name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only
 .
 "je m'appelle $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only
 .
 "je m'appelle $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only courteous
 .
 "$name(PNAME) ++, pour vous servir"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only elaborated
 .
 "moi, c'est $first(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only familiar
 .
 "moi, c'est $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only colloquial
 .
 "$first(PNAME) ++. $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only colloquial
 .
 
 "je suis $kind(KIND) à $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
 "je suis $kind(KIND) à $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
 "$kind(KIND) ++, à $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "$kind(KIND) ++, à $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
 "je travaille comme $kind(KIND) à $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .
 "je suis $kind(KIND)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
 :: realize-only
 .
 "$kind(KIND)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
 :: realize-only terse
 .
 
 "personne ++. Je n'ai vu que $who(NP)"
-(formulaic [k none-else] $who(NP))
+(formulaic none-else $who(NP))
 :: realize-only
 .
 "personne d'autre ++. Seulement $who(NP)"
-(formulaic [k none-else] $who(NP))
+(formulaic none-else $who(NP))
 :: realize-only terse
 .
 
 "la lumière était $light(KIND) ++, mais je l'ai bien vu : $look(ST) ++. Et $unsure(ST) ++, il me semble"
-(formulaic [k made-out] $light(KIND) $look(ST) $unsure(ST))
+(formulaic made-out $light(KIND) $look(ST) $unsure(ST))
 :: realize-only
 .
 "la lumière était $light(KIND) ++, mais je l'ai bien vu : $look(ST)"
-(formulaic [k made-out] $light(KIND) $look(ST))
+(formulaic made-out $light(KIND) $look(ST))
 :: realize-only
 .
 "$look(ST) ++, il me semble"
-(formulaic [k looked-like] $look(ST))
+(formulaic looked-like $look(ST))
 :: realize-only
 .
 
 "Dieu ait son âme"
-(formulaic [k god-rest] $who(NP))
+(formulaic god-rest $who(NP))
 :: realize-only
 .

@@ -35,7 +35,7 @@
 ; opening makes (record-line). Nobody goes on a talk's board by being
 ; hailed or by hailing: a man is on it (bbk-roster, boards/talk.mc) only once he holds his part in
 ; it, which each man writes for himself (add-participant) - @self as he takes the hail up, the hailer once
-; it is taken up. The hail is MADE by its opening, a (formulaic [k opening-phrase] ..) said to @self to
+; it is taken up. The hail is MADE by its opening, a (formulaic opening-phrase ..) said to @self to
 ; its end: from then the talk's record of him (bbk-hail) says he is hailed and by whom (hailer-in).
 ; He answers on that record - taken as he takes it up, turned-down as he refuses it - and the hailer
 ; clears it when his hail is over. It is always answered: he takes it up or turns it down, for a reason
@@ -48,8 +48,8 @@
 
 
 
-; (voice-sound ?msg) - the sound saying ?msg makes: a [k shout] when it rides a raised voice
-; ([/voice-mod shout]), else [k speech]. Only a behaviour that shouts writes the rider; any other
+; (voice-sound ?msg) - the sound saying ?msg makes: a shout when it rides a raised voice
+; ([/voice-mod shout]), else speech. Only a behaviour that shouts writes the rider; any other
 ; speaker closes on his listener and speaks.
 (define-func voice-sound (?msg)
   (flip (eq (msg-rider ?msg voice-mod) shout) shout speech))
@@ -71,8 +71,8 @@
         (else (utility want k-hail-want-value))))
 
 ; (hail-response ?opening) - the response a hail's opening asks for, the phrase its own phrase is
-; answered by (answered-by): a man who introduced himself by his office ((formulaic [k
-; authority-opening] <job kind>)) is answered by it. A (formulaic ..) quotes its args, so the office
+; answered by (answered-by): a man who introduced himself by his office ((formulaic 
+; authority-opening <job kind>)) is answered by it. A (formulaic ..) quotes its args, so the office
 ; is read off the opening first.
 (define-func hail-response (?opening)
   (bind (answered-by ?opening) ?response)

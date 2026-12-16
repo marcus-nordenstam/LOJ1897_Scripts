@@ -23,7 +23,7 @@
                         shift (draw-shift ?job-kind)))))
 
 ; stamp-shift-hours - the working-hours beliefs of ONE authored shift of ?job-kind on ?job
-; (the [k job] week when the kind has none), one per row: what a reader of the offer letter
+; (the job week when the kind has none), one per row: what a reader of the offer letter
 ; mints from its shift line, and what the officer holds of the seat he keeps.
 (define-func stamp-shift-hours (?job ?job-kind ?ssh-shift)
   (do

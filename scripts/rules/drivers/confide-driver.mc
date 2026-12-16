@@ -8,7 +8,7 @@
 ; funcs/speech.mc), so he knows who told him. The rarest of the talk rules, so the lowest
 ; chance.
 ;
-; `calling` is kind-valued ({@self calling [k medicine]}); the belief section binds that
+; `calling` is kind-valued ({@self calling medicine}); the belief section binds that
 ; kind into ?domain, and nl-utterable-msg puts it in the line.
 ; ----------------------------------------------------------------------------
 

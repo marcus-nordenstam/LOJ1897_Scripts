@@ -39,7 +39,7 @@
 (what-meant ?_you @that)
 .
 "หมายถึง ใคร"
-(what-meant ?_you [k human])
+(what-meant ?_you human)
 .
 "หมายถึง $kind(KIND) ไหน"
 (what-meant ?_you $kind(KIND))

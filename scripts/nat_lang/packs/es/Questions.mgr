@@ -98,13 +98,13 @@
 :: parse-only
 .
 "¿A quién se refiere"
-(what-meant ?_you [k human])
+(what-meant ?_you human)
 .
 "¿A qué $kind(KIND) se refiere"
 (what-meant ?_you $kind(KIND))
 .
 "[a quién|a quien|¿a quien] [se refiere|te refieres]"
-(what-meant ?_you [k human])
+(what-meant ?_you human)
 :: parse-only
 .
 "¿Cuál de los dos ++, $one(NP) o $other(NP)"

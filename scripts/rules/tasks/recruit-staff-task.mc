@@ -12,8 +12,8 @@
 ;   filled, notice up   -> remove-ad ?org ?job
 ;   a notice stands     -> collect-applications ?wp (the office post, once a day)
 ;   a doc-table unread       -> read-doc ?app            (reading it is hearing of the man)
-;   a man, a seat       -> draft-verdict ?p [k offer-letter]
-;   a man, no seat      -> draft-verdict ?p [k rejection-letter]
+;   a man, a seat       -> draft-verdict ?p offer-letter
+;   a man, no seat      -> draft-verdict ?p rejection-letter
 ;   a man at the counter-> hire-applicant ?man ?job (first through the door)
 ;   the shift over       -> the (cease ..) says so, and nothing else concludes it
 ; Every rung reads what he now KNOWS - the beliefs the book and the doc-tables put there -

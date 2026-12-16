@@ -8,62 +8,62 @@
 ; A formulaic carries the class a man's rules give it (/reply, /flirtation, /insult ..), so the
 ; player's line reads as the same line from anyone.
 
-"Good day"                          (formulaic [k greeting-opening])              .
-"Good day to you"                   (formulaic [k greeting-response])             .
+"Good day"                          (formulaic greeting-opening)              .
+"Good day to you"                   (formulaic greeting-response)             .
 
-"How do you do"                     (formulaic [k how-do-you-do-opening] @unknown)       .
-"How do you do <r>"                 (formulaic [k how-do-you-do-response] @unknown)      .
+"How do you do"                     (formulaic how-do-you-do-opening @unknown)       .
+"How do you do <r>"                 (formulaic how-do-you-do-response @unknown)      .
 
-"How do you do, $name(PNAME)"       (formulaic [k how-do-you-do-opening] $name(PNAME))    .
-"How do you do, $name(PNAME) <r>"   (formulaic [k how-do-you-do-response] $name(PNAME))  .
+"How do you do, $name(PNAME)"       (formulaic how-do-you-do-opening $name(PNAME))    .
+"How do you do, $name(PNAME) <r>"   (formulaic how-do-you-do-response $name(PNAME))  .
 
 ; A hail that calls out, for news that will not wait, by what the hailer calls him: "Inspector!", "Sir!",
 ; "Miss!" - answered "What is it?".
 "$title(KIND) ++!"
-(formulaic [k urgent-opening] $title(KIND))
+(formulaic urgent-opening $title(KIND))
 :: realize-only
 .
 "Excuse me ++!"
-(formulaic [k urgent-opening])
+(formulaic urgent-opening)
 :: realize-only
 .
-"What is it?"                       (formulaic [k urgent-response]) .
+"What is it?"                       (formulaic urgent-response) .
 
 ; A line said to a man by the title of an office the speaker holds him in, first - "Inspector, I have
 ; found a body in Cooper's Passage".
 "$title(KIND) ++, $news(ST)"
-(formulaic [k addressed] $title(KIND) (msg $news(ST)))
+(formulaic addressed $title(KIND) (msg $news(ST)))
 :: realize-only
 .
 "$title(KIND) ++, $news(ST) ++. $more(ST)"
-(formulaic [k addressed] $title(KIND) (msg $news(ST) $more(ST)))
+(formulaic addressed $title(KIND) (msg $news(ST) $more(ST)))
 :: realize-only
 .
 
-"I can't talk right now because $st(ST)"                                        (formulaic [k excused-refusal] $st(ST)) .
-"I can't stop now"                                                              (formulaic [k busy-refusal]) .
-"I can't talk right now because I am talking with someone"                     (formulaic [k in-talk-refusal]) .
-"I have had my fill of company"                                                 (formulaic [k weary-refusal]) .
-"I must go now because $st(ST)"                                                 (formulaic [k excused-leave-taking] $st(ST)) .
-"Leave me be"                                                                   (formulaic [k hail-rebuff]) .
+"I can't talk right now because $st(ST)"                                        (formulaic excused-refusal $st(ST)) .
+"I can't stop now"                                                              (formulaic busy-refusal) .
+"I can't talk right now because I am talking with someone"                     (formulaic in-talk-refusal) .
+"I have had my fill of company"                                                 (formulaic weary-refusal) .
+"I must go now because $st(ST)"                                                 (formulaic excused-leave-taking $st(ST)) .
+"Leave me be"                                                                   (formulaic hail-rebuff) .
 
 ; A thing held out in a talk, and a hail that opens with it: payment, a gift, or money for a man's
 ; silence (never a hail's opening). Taken, a gift draws thanks, or a blessing from the poor; turned
 ; down, the man offered says why.
-"Here is your money"                                                            (formulaic [k payment-offer]) .
-"This is for you"                                                               (formulaic [k gift-offer]) .
-"Something for your trouble ++, and you saw nothing"                            (formulaic [k hush-offer]) .
-"Your money"                                                                    (formulaic [k payment-opening]) .
-"I have something for you"                                                      (formulaic [k gift-opening]) .
-"Ah"                                                                            (formulaic [k give-response]) .
-"Thank you"                                                                     (formulaic [k thanks-response]) :: realize-only .
-"God bless you"                                                                 (formulaic [k blessing-response]) .
-"Not now ++, $st(ST)"                                                           (formulaic [k excused-offer-refusal] $st(ST)) .
-"Not now"                                                                       (formulaic [k busy-offer-refusal]) .
-"Keep your money"                                                               (formulaic [k hush-offer-refusal]) .
-"Keep it"                                                                       (formulaic [k averse-offer-refusal]) .
-"It is over between us"                                                        (formulaic [k breakup]) .
-"You wanted a word with me"                                                     (formulaic [k wanted-word]) .
+"Here is your money"                                                            (formulaic payment-offer) .
+"This is for you"                                                               (formulaic gift-offer) .
+"Something for your trouble ++, and you saw nothing"                            (formulaic hush-offer) .
+"Your money"                                                                    (formulaic payment-opening) .
+"I have something for you"                                                      (formulaic gift-opening) .
+"Ah"                                                                            (formulaic give-response) .
+"Thank you"                                                                     (formulaic thanks-response) :: realize-only .
+"God bless you"                                                                 (formulaic blessing-response) .
+"Not now ++, $st(ST)"                                                           (formulaic excused-offer-refusal $st(ST)) .
+"Not now"                                                                       (formulaic busy-offer-refusal) .
+"Keep your money"                                                               (formulaic hush-offer-refusal) .
+"Keep it"                                                                       (formulaic averse-offer-refusal) .
+"It is over between us"                                                        (formulaic breakup) .
+"You wanted a word with me"                                                     (formulaic wanted-word) .
 
 ; Letter envelope lines. "Signed, <name>" is the AUTHOR rider, "To <name>" the
 ; ADDRESSEE rider: the composer (compose_nl_msg) lifts a (/rider ..) pattern into the
@@ -73,168 +73,168 @@
 "Signed, $name(PNAME)"                                                          (/author $name(PNAME)) .
 "To $name(PNAME)"                                                               (/addressee $name(PNAME)) .
 
-"You look lovely today"                                                        (formulaic [k compliment]) .
-"You are rather charming yourself"                                             (formulaic [k return-compliment]) .
-"You flatter me"                                                               (formulaic [k flattered-response]) .
-"Mind your manners"                                                            (formulaic [k manners-refusal]) .
-"It is indeed"                                                                  (formulaic [k agree-response]) .
-"Nothing much"                                                                  (formulaic [k no-news-response]) .
+"You look lovely today"                                                        (formulaic compliment) .
+"You are rather charming yourself"                                             (formulaic return-compliment) .
+"You flatter me"                                                               (formulaic flattered-response) .
+"Mind your manners"                                                            (formulaic manners-refusal) .
+"It is indeed"                                                                  (formulaic agree-response) .
+"Nothing much"                                                                  (formulaic no-news-response) .
 ; Asked his news, a man asks back once he has told his: said as his reply to "What is new?".
-"And you ++?"                                                                   (formulaic [k ask-back-response]) .
-"And yourself ++?"                                                              (formulaic [k ask-back-response]) .
-"What about you ++?"                                                            (formulaic [k ask-back-response]) .
+"And you ++?"                                                                   (formulaic ask-back-response) .
+"And yourself ++?"                                                              (formulaic ask-back-response) .
+"What about you ++?"                                                            (formulaic ask-back-response) .
 ; How he knows what he told, asked who told him or how he knows: the man he says it to (just now,
 ; in this talk, or before), another, or nobody - he saw it.
-"Nobody ++, I saw it myself"                                                   (formulaic [k saw-it-response] [k who-question])
+"Nobody ++, I saw it myself"                                                   (formulaic saw-it-response who-question)
 :: realize-only
 .
-"I saw it myself"                                                               (formulaic [k saw-it-response] [k how-question])
+"I saw it myself"                                                               (formulaic saw-it-response how-question)
 :: realize-only
 .
-"You did ++, just now"                                                          (formulaic [k told-by-you-response] [k who-question] [k just-now])
+"You did ++, just now"                                                          (formulaic told-by-you-response who-question just-now)
 :: realize-only
 .
-"You did"                                                                       (formulaic [k told-by-you-response] [k who-question])
+"You did"                                                                       (formulaic told-by-you-response who-question)
 :: realize-only
 .
-"You told me ++, just now"                                                      (formulaic [k told-by-you-response] [k how-question] [k just-now])
+"You told me ++, just now"                                                      (formulaic told-by-you-response how-question just-now)
 :: realize-only
 .
-"You told me"                                                                   (formulaic [k told-by-you-response] [k how-question])
+"You told me"                                                                   (formulaic told-by-you-response how-question)
 :: realize-only
 .
-"$who(NP) did"                                                                  (formulaic [k told-by-response] [k who-question] $who(NP))
+"$who(NP) did"                                                                  (formulaic told-by-response who-question $who(NP))
 :: realize-only
 .
-"$who(NP) told me"                                                              (formulaic [k told-by-response] [k how-question] $who(NP))
+"$who(NP) told me"                                                              (formulaic told-by-response how-question $who(NP))
 :: realize-only
 .
 ; A man he saw there then doing nothing he could see (W1 ruling 4).
-"I don't know ++, $who(NP) didn't seem to be doing much"                         (formulaic [k idle-response] $who(NP))
+"I don't know ++, $who(NP) didn't seem to be doing much"                         (formulaic idle-response $who(NP))
 :: realize-only
 .
 ; What he knows of it is only what the man he says it to told him.
-"Only what you told me ++: that $a(ST)"                                        (formulaic [k only-told-response] $a(ST))
+"Only what you told me ++: that $a(ST)"                                        (formulaic only-told-response $a(ST))
 :: realize-only
 .
-"Only what you told me ++: that $a(ST) ++, and that $b(ST)"                    (formulaic [k only-told-response] $a(ST) $b(ST))
+"Only what you told me ++: that $a(ST) ++, and that $b(ST)"                    (formulaic only-told-response $a(ST) $b(ST))
 :: realize-only
 .
-"Only what you told me ++: that $a(ST) ++, that $b(ST) ++, and that $c(ST)"   (formulaic [k only-told-response] $a(ST) $b(ST) $c(ST))
+"Only what you told me ++: that $a(ST) ++, that $b(ST) ++, and that $c(ST)"   (formulaic only-told-response $a(ST) $b(ST) $c(ST))
 :: realize-only
 .
-"Only what you told me ++: that $a(ST) ++, that $b(ST) ++, that $c(ST) ++, and that $d(ST)"   (formulaic [k only-told-response] $a(ST) $b(ST) $c(ST) $d(ST))
+"Only what you told me ++: that $a(ST) ++, that $b(ST) ++, that $c(ST) ++, and that $d(ST)"   (formulaic only-told-response $a(ST) $b(ST) $c(ST) $d(ST))
 :: realize-only
 .
 ; Nothing he holds of that time answers, but what the man is wont to do there and then does (W1
 ; C3): he does not know, or he was not there, but she is in there most evenings.
-"I don't know ++, but $a(ST)"                                                   (formulaic [k dont-know-habit-response] $a(ST))
+"I don't know ++, but $a(ST)"                                                   (formulaic dont-know-habit-response $a(ST))
 :: realize-only
 .
-"I don't know ++, but $a(ST) ++, and $b(ST)"                                   (formulaic [k dont-know-habit-response] $a(ST) $b(ST))
+"I don't know ++, but $a(ST) ++, and $b(ST)"                                   (formulaic dont-know-habit-response $a(ST) $b(ST))
 :: realize-only
 .
-"I wasn't there"                                                                (formulaic [k wasnt-there-response]) .
-"I wasn't there ++, but $a(ST)"                                                 (formulaic [k wasnt-there-habit-response] $a(ST))
+"I wasn't there"                                                                (formulaic wasnt-there-response) .
+"I wasn't there ++, but $a(ST)"                                                 (formulaic wasnt-there-habit-response $a(ST))
 :: realize-only
 .
-"I wasn't there ++, but $a(ST) ++, and $b(ST)"                                 (formulaic [k wasnt-there-habit-response] $a(ST) $b(ST))
+"I wasn't there ++, but $a(ST) ++, and $b(ST)"                                 (formulaic wasnt-there-habit-response $a(ST) $b(ST))
 :: realize-only
 .
-"How interesting"                                                               (formulaic [k receipt-response]) .
+"How interesting"                                                               (formulaic receipt-response) .
 ; A statement answered as a courtesy, never a claim: the fact was news to him or he knew it, then
 ; what it made him feel, or the condolence a courteous man offers for a misfortune he feels nothing
 ; for.
-"I did not know that $fact(ST) ++, and $feeling(ST)"                            (formulaic [k did-not-know] $fact(ST) $feeling(ST)) .
-"I did not know that $fact(ST) ++, and I am sorry to hear it"                   (formulaic [k did-not-know] $fact(ST) [k condolence]) .
-"I did not know that $fact(ST)"                                                 (formulaic [k did-not-know] $fact(ST)) .
-"Yes, I know that $fact(ST) ++, and $feeling(ST)"                               (formulaic [k already-knew] $fact(ST) $feeling(ST)) .
-"Yes, I know that $fact(ST) ++, and I am sorry for it"                          (formulaic [k already-knew] $fact(ST) [k condolence]) .
-"Yes, I know that $fact(ST)"                                                    (formulaic [k already-knew] $fact(ST)) .
+"I did not know that $fact(ST) ++, and $feeling(ST)"                            (formulaic did-not-know $fact(ST) $feeling(ST)) .
+"I did not know that $fact(ST) ++, and I am sorry to hear it"                   (formulaic did-not-know $fact(ST) condolence) .
+"I did not know that $fact(ST)"                                                 (formulaic did-not-know $fact(ST)) .
+"Yes, I know that $fact(ST) ++, and $feeling(ST)"                               (formulaic already-knew $fact(ST) $feeling(ST)) .
+"Yes, I know that $fact(ST) ++, and I am sorry for it"                          (formulaic already-knew $fact(ST) condolence) .
+"Yes, I know that $fact(ST)"                                                    (formulaic already-knew $fact(ST)) .
 ; News that shocks him, said back as the question it leaves him with.
 "What ++? $fact(ST) ++?"
-(formulaic [k shocked] $fact(ST))
+(formulaic shocked $fact(ST))
 :: realize-only
 .
 "Good God ++! $fact(ST) ++?"
-(formulaic [k shocked] $fact(ST))
+(formulaic shocked $fact(ST))
 :: realize-only colloquial
 .
 "What ++?!"
-(formulaic [k shocked])
+(formulaic shocked)
 :: realize-only
 .
 "Good God ++!"
-(formulaic [k shocked])
+(formulaic shocked)
 :: realize-only colloquial
 .
 ; A fact told him otherwise than he holds it, set right.
 "No ++, $fact(ST)"
-(formulaic [k corrected] $fact(ST))
+(formulaic corrected $fact(ST))
 :: realize-only
 .
 ; A feeling burst out at whom it is about.
 "Damn $who(NP) ++!"
-(formulaic [k outburst] [k anger] $who(NP))
+(formulaic outburst anger $who(NP))
 :: realize-only
 .
 "The devil take $who(NP) ++!"
-(formulaic [k outburst] [k anger] $who(NP))
+(formulaic outburst anger $who(NP))
 :: realize-only colloquial
 .
 "Oh no ++. Not $who(NP) ++."
-(formulaic [k outburst] [k grief] $who(NP))
+(formulaic outburst grief $who(NP))
 :: realize-only
 .
 "Poor $who(NP) ++."
-(formulaic [k outburst] [k sympathy] $who(NP))
+(formulaic outburst sympathy $who(NP))
 :: realize-only
 .
 "God keep us from $who(NP) ++."
-(formulaic [k outburst] [k fear] $who(NP))
+(formulaic outburst fear $who(NP))
 :: realize-only
 .
 "Good riddance to $who(NP) ++."
-(formulaic [k outburst] [k joy] $who(NP))
+(formulaic outburst joy $who(NP))
 :: realize-only
 .
 ; A crime he is told he did that he did not, denied, and what he did instead.
 "No ++! $denied(ST) ++! $instead(ST)"
-(formulaic [k accused-denial] $denied(ST) $instead(ST))
+(formulaic accused-denial $denied(ST) $instead(ST))
 :: realize-only
 .
 "How dare you ++! $denied(ST) ++! $instead(ST)"
-(formulaic [k accused-denial] $denied(ST) $instead(ST))
+(formulaic accused-denial $denied(ST) $instead(ST))
 :: realize-only
 .
 "Never ++! $denied(ST) ++! $instead(ST)"
-(formulaic [k accused-denial] $denied(ST) $instead(ST))
+(formulaic accused-denial $denied(ST) $instead(ST))
 :: realize-only colloquial
 .
 "No ++! $denied(ST) ++!"
-(formulaic [k accused-denial] $denied(ST))
+(formulaic accused-denial $denied(ST))
 :: realize-only
 .
 "How dare you ++! $denied(ST) ++!"
-(formulaic [k accused-denial] $denied(ST))
+(formulaic accused-denial $denied(ST))
 :: realize-only
 .
 
 ; An introduction: two people made known to each other at once, each told who the other is to him.
 ; The told message rides inside it, and a hearer adopts it as he would the message alone.
 "$first(NP) ++, this is your $rel(REL) $second(NP) ++, and $second(NP) ++, this is your $converse(REL) $first(NP)"
-(formulaic [k introduction] (msg {$first(NP) /ever $rel(REL) $second(NP)} {$second(NP) /ever $converse(REL) $first(NP)}))
+(formulaic introduction (msg {$first(NP) /ever $rel(REL) $second(NP)} {$second(NP) /ever $converse(REL) $first(NP)}))
 :: realize-only
 .
 
-"..."                                                                           (formulaic [k player-hail-opening]) .
-"Excuse me, I am a $job(KIND|/isa|job)"                                         (formulaic [k authority-opening] $job(KIND|/isa|job)) .
-"Yes?"                                                                          (formulaic [k player-hail-response]) .
-"Yes, $job(KIND|/isa|job) ++?"                                                  (formulaic [k authority-response] $job(KIND|/isa|job)) .
+"..."                                                                           (formulaic player-hail-opening) .
+"Excuse me, I am a $job(KIND|/isa|job)"                                         (formulaic authority-opening $job(KIND|/isa|job)) .
+"Yes?"                                                                          (formulaic player-hail-response) .
+"Yes, $job(KIND|/isa|job) ++?"                                                  (formulaic authority-response $job(KIND|/isa|job)) .
 
 ; The player's leave-taking shows the same three dots as his hail; the hail is what "..."
 ; reads as, so this one is said and never read.
-"..."                                                                           (formulaic [k player-leave-taking]) :: realize-only .
+"..."                                                                           (formulaic player-leave-taking) :: realize-only .
 
 
 
@@ -242,56 +242,56 @@
 ; Leavetaking (initiating)
 ;"Bye"
 "Goodbye"
-(formulaic [k bye-leave-taking]) .
-"I have nothing more to say to you"                                             (formulaic [k rebuff-leave-taking]) .
+(formulaic bye-leave-taking) .
+"I have nothing more to say to you"                                             (formulaic rebuff-leave-taking) .
 
 ; Leavetaking (response): a goodbye bid back to one who takes his leave.
 "Goodbye"
-(formulaic [k farewell-response]) :: realize-only .
+(formulaic farewell-response) :: realize-only .
 
 ; Who a man the line introduced is: his name, and the bond he stands in to the speaker or what else tells
 ; who he is - "It's a fellow named Walter Pike, an acquaintance".
 "it's a man named $name(PNAME) ++, a $rel(REL)"
-(formulaic [k identify] $name(PNAME) {?_I /pres $rel(REL) ?})
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
 :: realize-only
 .
 "it's a fellow named $name(PNAME) ++, a $rel(REL)"
-(formulaic [k identify] $name(PNAME) {?_I /pres $rel(REL) ?})
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
 :: realize-only colloquial
 .
 "it's a man named $name(PNAME) ++, a $rel(REL)"
-(formulaic [k identify] $name(PNAME) {?_I /past $rel(REL) ?})
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
 :: realize-only
 .
 "it's a fellow named $name(PNAME) ++, a $rel(REL)"
-(formulaic [k identify] $name(PNAME) {?_I /past $rel(REL) ?})
+(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
 :: realize-only colloquial
 .
 "it's a man named $name(PNAME) ++, $who(NP)"
-(formulaic [k identify] $name(PNAME) $who(NP))
+(formulaic identify $name(PNAME) $who(NP))
 :: realize-only
 .
 "it's a fellow named $name(PNAME) ++, $who(NP)"
-(formulaic [k identify] $name(PNAME) $who(NP))
+(formulaic identify $name(PNAME) $who(NP))
 :: realize-only colloquial
 .
 "it's a man named $name(PNAME)"
-(formulaic [k identify] $name(PNAME))
+(formulaic identify $name(PNAME))
 :: realize-only
 .
 "it's a fellow named $name(PNAME)"
-(formulaic [k identify] $name(PNAME))
+(formulaic identify $name(PNAME))
 :: realize-only colloquial
 .
 
 ; A man says who he is: his name, then the job he holds - "The name's Elias. Elias Pirouet. Lamplighter
 ; at Port Christie." - each said his own way.
 "$name(FORM) ++. $job(FORM)"
-(formulaic [k self-introduction] $name(FORM) $job(FORM))
+(formulaic self-introduction $name(FORM) $job(FORM))
 :: realize-only
 .
 "$name(FORM)"
-(formulaic [k self-introduction] $name(FORM))
+(formulaic self-introduction $name(FORM))
 :: realize-only
 .
 
@@ -300,116 +300,116 @@
 ; Elias.", "Elias. Elias Pirouet." - its first part first, said by a man who goes by it; or to one he is
 ; familiar with, "I'm Elias.".
 "$name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only
 .
 "my name is $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only
 .
 "my name is $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only courteous
 .
 "my name is $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only elaborated
 .
 "I'm $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only familiar
 .
 "I'm $first(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only familiar
 .
 "name's $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only colloquial
 .
 "the name's $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only colloquial
 .
 "$first(PNAME) ++. $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only colloquial
 .
 "the name's $first(PNAME) ++. $name(PNAME)"
-(formulaic [k own-name] $first(PNAME) $name(PNAME))
+(formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only colloquial
 .
 
 ; The job he holds, and where: "I am a lamplighter at Port Christie.", "Lamplighter at Port Christie.".
 "I am a $kind(KIND) at $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
 "I'm a $kind(KIND) at $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "I'm a $kind(KIND) at $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
 "$kind(KIND) at $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "$kind(KIND) at $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
 "I am employed as a $kind(KIND) by $org(NP)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .
 "I am a $kind(KIND)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
 :: realize-only
 .
 "I'm a $kind(KIND)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
 :: realize-only colloquial
 .
 "I'm a $kind(KIND)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
 :: realize-only familiar
 .
 "$kind(KIND)"
-(formulaic [k own-job] (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
 :: realize-only terse
 .
 
 ; Asked who else was there, of men he has all named already: nobody, and the men there were - "Nobody. The
 ; only people I saw were Walter and the man."
 "nobody ++. The only people I saw were $who(NP)"
-(formulaic [k none-else] $who(NP))
+(formulaic none-else $who(NP))
 :: realize-only
 .
 "nobody else ++. Just $who(NP)"
-(formulaic [k none-else] $who(NP))
+(formulaic none-else $who(NP))
 :: realize-only terse
 .
 
 ; How a man looked, as the speaker made him out in poor light: "The light was dim, but I could make out
 ; that he was tall. And it looked like he was limping."
 "the light was $light(KIND) ++, but I could make out that $look(ST) ++. And it looked like $unsure(ST)"
-(formulaic [k made-out] $light(KIND) $look(ST) $unsure(ST))
+(formulaic made-out $light(KIND) $look(ST) $unsure(ST))
 :: realize-only
 .
 "the light was $light(KIND) ++, but I could make out that $look(ST)"
-(formulaic [k made-out] $light(KIND) $look(ST))
+(formulaic made-out $light(KIND) $look(ST))
 :: realize-only
 .
 "it looked like $look(ST)"
-(formulaic [k looked-like] $look(ST))
+(formulaic looked-like $look(ST))
 :: realize-only
 .
 
 ; A blessing on the dead the speaker held dear, said after telling of his death.
 "God rest $who(NP)"
-(formulaic [k god-rest] $who(NP))
+(formulaic god-rest $who(NP))
 :: realize-only
 .

@@ -2,7 +2,7 @@
 ; occupation_shifts.mc - authored working hours per job. At hire, one
 ; {<job_obj> working-hours <weekly interval>} belief is minted per row of the assigned shift.
 ;
-;   job           - the job kind [k job <leaf>], or [k job] itself: the
+;   job           - the job kind <leaf>, or job itself: the
 ;                   schedule for every job with NO authored rows (Mon-Sat 9-17).
 ;   shift-id      - groups a shift's rows. A job with rows under MORE than one
 ;                   shift-id (nurse / factory-worker: day AND night) has the worker

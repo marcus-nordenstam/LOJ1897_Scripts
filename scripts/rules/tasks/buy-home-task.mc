@@ -17,10 +17,10 @@
 ;; ----------------------------------------------------------------------------
 
 ;(task {@self buy-home ?dwell}:?buy-home
-;  (tar @excl [k building] @object)
+;  (tar @excl building @object)
 ;  (and
 ;    (try
-;      (when (and {?dwell availability [k for-sale]}
+;      (when (and {?dwell availability for-sale}
 ;                 -{@self RECORD-SALE ?dwell /succ}))
 ;      (declare-utility errand)
 ;      (effects
@@ -31,9 +31,9 @@
 ;        (begin-belief {@self own ?dwell})
 ;        (begin-belief {@self home ?dwell})
 ;        (begin-belief {?dwell occupant @self})
-;        (end-belief {?dwell availability [k for-sale]})
+;        (end-belief {?dwell availability for-sale})
 ;        (set-outcome ?buy-home /succ)))
 ;    (try
-;      (when (and -{?dwell availability [k for-sale]}
+;      (when (and -{?dwell availability for-sale}
 ;                 -{@self RECORD-SALE ?dwell /succ}))
 ;      (effects (set-outcome ?buy-home /fail)))))

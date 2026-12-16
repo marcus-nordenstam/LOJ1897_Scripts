@@ -83,11 +83,11 @@
 :: parse-only
 .
 "누구 말씀이세요"
-(what-meant ?_you [k human])
+(what-meant ?_you human)
 :: realize-only
 .
 "누구 [말씀이세요|말이에요]"
-(what-meant ?_you [k human])
+(what-meant ?_you human)
 :: parse-only
 .
 "어느 $kind(KIND) 말씀이세요"

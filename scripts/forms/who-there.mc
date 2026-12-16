@@ -2,4 +2,4 @@
 ; whatever part he played in it, each once.
 (define-form <who-there ?where ?when ?besides>
   <at ? ?where ?when>:@o
-  .[subject target auxiliary /unique [k human] !?besides])
+  .[subject target auxiliary /unique human !?besides])

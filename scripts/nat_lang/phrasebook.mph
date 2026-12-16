@@ -49,7 +49,7 @@ schema person_description:
 
 ; --- Discourse schema for "tell me about X's relationship" --------------------
 ; The kind-quantified relationship discourse. Every body fact is a kin / social
-; bond clause - the (msg ...) wire's labels are all is_a [k relationship]. The
+; bond clause - the (msg ...) wire's labels are all is_a relationship. The
 ; opening still names the subject (intro template) so the body can pronominalise;
 ; the body groups family kin (parents, spouse, children, siblings, extended)
 ; from non-kin bonds (friends, neighbours).
@@ -65,7 +65,7 @@ schema relationship_description: relationship
   slot coda         opt
 
 ; --- Discourse schema for "tell me about X's interests" -----------------------
-; The kind-quantified interest discourse. Every body fact is a {X interest [k Y]}
+; The kind-quantified interest discourse. Every body fact is a {X interest Y}
 ; belief - the discourse_planner aggregates them into one Oxford-comma plural
 ; clause via the existing interest slot's render path.
 schema interest_description: interest

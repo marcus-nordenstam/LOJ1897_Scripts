@@ -81,11 +81,11 @@
 .
 
 "die Frau"
-(o /known [k human] {@o /pres gender [k female]})
+(o /known human {@o /pres gender female})
 .
 
 "[der|den|dem] Mann"
-(o /known [k human] {@o /pres gender [k male]})
+(o /known human {@o /pres gender male})
 .
 
 :Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
@@ -93,27 +93,27 @@
 :REG_NP
 
 "eine Frau"
-(o [k human] {@o /pres gender [k female]})
+(o human {@o /pres gender female})
 .
 "ein Mann"
-(o [k human] {@o /pres gender [k male]})
+(o human {@o /pres gender male})
 .
 "die Frau"
-(o /known [k human] {@o /pres gender [k female]})
+(o /known human {@o /pres gender female})
 .
 "der Mann"
-(o /known [k human] {@o /pres gender [k male]})
+(o /known human {@o /pres gender male})
 .
 "[den|dem] Mann"
-(o /known [k human] {@o /pres gender [k male]})
+(o /known human {@o /pres gender male})
 :: parse-only
 .
 "[einen|einem] Mann"
-(o [k human] {@o /pres gender [k male]})
+(o human {@o /pres gender male})
 :: parse-only
 .
 "eine Leiche"
-(o [k human] {@o /pres condition [k dead]})
+(o human {@o /pres condition dead})
 :: realize-only
 .
 "$pname(PNAME)"
@@ -247,31 +247,31 @@ $kind(KIND)
 (addr $where(ADDRESS) [/room @nothing])
 .
 "in der $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k alley]] [/room @nothing])
+(addr $where(ADDRESS) [/place alley] [/room @nothing])
 :: realize-only
 .
 "in der $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k lane]] [/room @nothing])
+(addr $where(ADDRESS) [/place lane] [/room @nothing])
 :: realize-only
 .
 "in der $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k passage-way]] [/room @nothing])
+(addr $where(ADDRESS) [/place passage-way] [/room @nothing])
 :: realize-only
 .
 "auf $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k path]] [/room @nothing])
+(addr $where(ADDRESS) [/place path] [/room @nothing])
 :: parse-only
 .
 "in der $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k road]] [/room @nothing])
+(addr $where(ADDRESS) [/place road] [/room @nothing])
 :: realize-only
 .
 "in der $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k street]] [/room @nothing])
+(addr $where(ADDRESS) [/place street] [/room @nothing])
 :: realize-only
 .
 "in der $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k row-way]] [/room @nothing])
+(addr $where(ADDRESS) [/place row-way] [/room @nothing])
 :: realize-only
 .
 "in der $street(PNAME)"

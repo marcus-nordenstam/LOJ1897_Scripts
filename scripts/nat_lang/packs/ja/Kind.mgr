@@ -2,14 +2,14 @@
 ; collective word (兄弟, 両親) - so these are the few plural forms a player may type.
 :KIND_PLUR
 
-"兄弟"                  [k brother]             .
-"姉妹"                  [k sister]              .
-"兄弟姉妹"              [k sibling]             .
-"両親"                  [k parent]              .
-"子供 たち"             [k child]               .
-"友達 たち"             [k friend]              .
-"知り合い たち"         [k acquaintance]        .
-"近所 の 人 たち"       [k neighbour]           .
+"兄弟"                  brother             .
+"姉妹"                  sister              .
+"兄弟姉妹"              sibling             .
+"両親"                  parent              .
+"子供 たち"             child               .
+"友達 たち"             friend              .
+"知り合い たち"         acquaintance        .
+"近所 の 人 たち"       neighbour           .
 
 "興味"                  interest                .
-"関係"                  [k relationship]        .
+"関係"                  relationship        .

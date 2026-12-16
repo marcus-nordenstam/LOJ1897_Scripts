@@ -65,23 +65,23 @@
 {$sub_np(NP) /riders $verb(VERB|รัก) love $value(NP)} .
 
 " $sub_np(NP) ชอบ $value(NP) "
-{$sub_np(NP) /pres emotion [k affection] $value(NP)} .
+{$sub_np(NP) /pres emotion affection $value(NP)} .
 " $sub_np(NP) ดีใจ ที่ มี $value(NP) "
-{$sub_np(NP) /pres emotion [k joy] $value(NP)} .
+{$sub_np(NP) /pres emotion joy $value(NP)} .
 " $sub_np(NP) ดีใจ "
-{$sub_np(NP) /pres emotion [k joy]} .
+{$sub_np(NP) /pres emotion joy} .
 " $sub_np(NP) เสียใจ เรื่อง $value(NP) "
-{$sub_np(NP) /pres emotion [k grief] $value(NP)} .
+{$sub_np(NP) /pres emotion grief $value(NP)} .
 " $sub_np(NP) เสียใจ "
-{$sub_np(NP) /pres emotion [k grief]} .
+{$sub_np(NP) /pres emotion grief} .
 " $sub_np(NP) โกรธ $value(NP) "
-{$sub_np(NP) /pres emotion [k anger] $value(NP)} .
+{$sub_np(NP) /pres emotion anger $value(NP)} .
 " $sub_np(NP) โกรธ "
-{$sub_np(NP) /pres emotion [k anger]} .
+{$sub_np(NP) /pres emotion anger} .
 " $sub_np(NP) กลัว $value(NP) "
-{$sub_np(NP) /pres emotion [k fear] $value(NP)} .
+{$sub_np(NP) /pres emotion fear $value(NP)} .
 " $sub_np(NP) กลัว "
-{$sub_np(NP) /pres emotion [k fear]} .
+{$sub_np(NP) /pres emotion fear} .
 
 " $sub_np(NP) สนใจ $kind(KIND|/isa|domain) "
 {$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
@@ -145,27 +145,27 @@ $form(FORM)
 :: realize-only progressive
 .
 " $act(ST) $first(SCENE) "
-(formulaic [k with-scene] $act(ST) $first(SCENE))
+(formulaic with-scene $act(ST) $first(SCENE))
 :: realize-only
 .
 " $act(ST) $first(SCENE) $second(SCENE) "
-(formulaic [k with-scene] $act(ST) $first(SCENE) $second(SCENE))
+(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
 " $sub_np(NP) กำลัง เดิน ขึ้น ไป ตาม $route(ROUTE) เพื่อ ไป $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) ไป ที่ $dest(NP) เพื่อ $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 " $sub_np(NP) มา ที่ นี่ ที่ $dest(NP) เพื่อ $purpose(PURPOSE) "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
 " จาก นั้น $next(ST) "
-(formulaic [k then] $next(ST))
+(formulaic then $next(ST))
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|เดิน) ออก มา จาก $from(OUT_OF) มา ยัง $dest(ROUTE) "

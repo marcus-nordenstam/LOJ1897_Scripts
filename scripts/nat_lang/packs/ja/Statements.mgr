@@ -60,31 +60,31 @@
 {$sub_np(NP) /riders $verb(VERB|愛する) love $value(NP)}
 .
 " $sub_np(NP) は $value(NP) を 気に入って います "
-{$sub_np(NP) /pres emotion [k affection] $value(NP)}
+{$sub_np(NP) /pres emotion affection $value(NP)}
 .
 " $sub_np(NP) は $value(NP) の こと を 喜んで います "
-{$sub_np(NP) /pres emotion [k joy] $value(NP)}
+{$sub_np(NP) /pres emotion joy $value(NP)}
 .
 " $sub_np(NP) は 喜んで います "
-{$sub_np(NP) /pres emotion [k joy]}
+{$sub_np(NP) /pres emotion joy}
 .
 " $sub_np(NP) は $value(NP) の こと を 悲しんで います "
-{$sub_np(NP) /pres emotion [k grief] $value(NP)}
+{$sub_np(NP) /pres emotion grief $value(NP)}
 .
 " $sub_np(NP) は 悲しんで います "
-{$sub_np(NP) /pres emotion [k grief]}
+{$sub_np(NP) /pres emotion grief}
 .
 " $sub_np(NP) は $value(NP) に 怒って います "
-{$sub_np(NP) /pres emotion [k anger] $value(NP)}
+{$sub_np(NP) /pres emotion anger $value(NP)}
 .
 " $sub_np(NP) は 怒って います "
-{$sub_np(NP) /pres emotion [k anger]}
+{$sub_np(NP) /pres emotion anger}
 .
 " $sub_np(NP) は $value(NP) を 恐れて います "
-{$sub_np(NP) /pres emotion [k fear] $value(NP)}
+{$sub_np(NP) /pres emotion fear $value(NP)}
 .
 " $sub_np(NP) は 怖がって います "
-{$sub_np(NP) /pres emotion [k fear]}
+{$sub_np(NP) /pres emotion fear}
 .
 " $sub_np(NP) は $kind(KIND|/isa|domain) に 興味 が あります "
 {$sub_np(NP) /pres interest $kind(KIND|/isa|domain)}
@@ -164,11 +164,11 @@ $form(FORM)
 .
 
 " $purpose(PURPOSE) ++、 $route(ROUTE) を 上って いた ところ でした "
-(formulaic [k in-order-to] {?_I /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic in-order-to {?_I /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) $purpose(PURPOSE) ++、 $route(ROUTE) を 上って いた ところ でした "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $route(ROUTE) を 上って いた ところ でした "
@@ -180,32 +180,32 @@ $form(FORM)
 :: realize-only progressive
 .
 " $purpose(PURPOSE) ++、 $dest(NP) に 行きました "
-(formulaic [k in-order-to] {?_I /past go-to $dest(NP)} $purpose(PURPOSE))
+(formulaic in-order-to {?_I /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 " $sub_np(NP) $purpose(PURPOSE) ++、 $dest(NP) に 行きました "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 " $purpose(PURPOSE) ++、 ここ まで 来ました "
-(formulaic [k in-order-to] {?_I /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+(formulaic in-order-to {?_I /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
 " $sub_np(NP) $purpose(PURPOSE) ++、 ここ まで 来ました "
-(formulaic [k in-order-to] {$sub_np(NP) /past go-to $dest(NP) [k talk-distance]} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
 
 " $act(ST) ++。 $first(SCENE) いました "
-(formulaic [k with-scene] $act(ST) $first(SCENE))
+(formulaic with-scene $act(ST) $first(SCENE))
 :: realize-only
 .
 " $act(ST) ++。 $first(SCENE) いて ++、 $second(SCENE) いました "
-(formulaic [k with-scene] $act(ST) $first(SCENE) $second(SCENE))
+(formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
 " それから ++、 $next(ST) "
-(formulaic [k then] $next(ST))
+(formulaic then $next(ST))
 :: realize-only
 .
 

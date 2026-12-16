@@ -9,7 +9,7 @@
 ;
 ; It runs on the mouth as well as the body: a man does not talk with his mouth full, so a line waits
 ; the seconds the bite has left, and is said between two (bites are paced, tasks/eat-task.mc).
-; ?food is @consumed: once eaten the memory holds its kind, {@self EAT [k pie]}, what he ate.
+; ?food is @consumed: once eaten the memory holds its kind, {@self EAT pie}, what he ate.
 ; ?owner is the wronged party when the food is STOLEN, 0 when it is his own; a non-zero ?owner
 ; lands on the crime ledger.
 ; ----------------------------------------------------------------------------

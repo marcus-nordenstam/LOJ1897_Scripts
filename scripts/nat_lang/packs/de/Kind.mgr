@@ -1,28 +1,28 @@
 :KIND_PLUR
 
-"Brüder"                [k brother]             .
-"Schwestern"            [k sister]              .
-"Geschwister"           [k sibling]             .
-"Halbgeschwister"       [k half-sibling]        .
-"Mütter"                [k mother]              .
-"Väter"                 [k father]              .
-"Eltern"                [k parent]              .
-"Kinder"                [k child]               .
-"Söhne"                 [k child]               .
-"Töchter"               [k child]               .
-"Großmütter"            [k grandmother]         .
-"Großväter"             [k grandfather]         .
-"Großeltern"            [k grandparent]         .
-"Enkel"                 [k grandchild]          .
-"Tanten"                [k aunt]                .
-"Onkel"                 [k uncle]               .
-"Nichten"               [k niece]               .
-"Neffen"                [k nephew]              .
-"Cousins"               [k cousin]              .
-"Freunde"               [k friend]              .
-"Bekannte"              [k acquaintance]        .
-"Nachbarn"              [k neighbour]           .
-"Liebhaber"             [k lover]               .
+"Brüder"                brother             .
+"Schwestern"            sister              .
+"Geschwister"           sibling             .
+"Halbgeschwister"       half-sibling        .
+"Mütter"                mother              .
+"Väter"                 father              .
+"Eltern"                parent              .
+"Kinder"                child               .
+"Söhne"                 child               .
+"Töchter"               child               .
+"Großmütter"            grandmother         .
+"Großväter"             grandfather         .
+"Großeltern"            grandparent         .
+"Enkel"                 grandchild          .
+"Tanten"                aunt                .
+"Onkel"                 uncle               .
+"Nichten"               niece               .
+"Neffen"                nephew              .
+"Cousins"               cousin              .
+"Freunde"               friend              .
+"Bekannte"              acquaintance        .
+"Nachbarn"              neighbour           .
+"Liebhaber"             lover               .
 
 "Interessen"            interest                .
-"Beziehungen"           [k relationship]        .
+"Beziehungen"           relationship        .

@@ -2,29 +2,29 @@
 
 :KIND_PLUR
 
-"hermanos"              [k brother]             .
-"hermanas"              [k sister]              .
-"hermanos y hermanas"   [k sibling]             .
-"madres"                [k mother]              .
-"padres"                [k parent]              .
-"papás"                 [k father]              .
-"hijos"                 [k child]               .
-"hijas"                 [k child]               .
-"abuelos"               [k grandparent]         .
-"abuelas"               [k grandmother]         .
-"nietos"                [k grandchild]          .
-"tíos"                  [k uncle]               .
-"tías"                  [k aunt]                .
-"sobrinos"              [k nephew]              .
-"sobrinas"              [k niece]               .
-"primos"                [k cousin]              .
-"primas"                [k cousin]              .
-"amigos"                [k friend]              .
-"amigas"                [k friend]              .
-"conocidos"             [k acquaintance]        .
-"vecinos"               [k neighbour]           .
-"vecinas"               [k neighbour]           .
-"amantes"               [k lover]               .
+"hermanos"              brother             .
+"hermanas"              sister              .
+"hermanos y hermanas"   sibling             .
+"madres"                mother              .
+"padres"                parent              .
+"papás"                 father              .
+"hijos"                 child               .
+"hijas"                 child               .
+"abuelos"               grandparent         .
+"abuelas"               grandmother         .
+"nietos"                grandchild          .
+"tíos"                  uncle               .
+"tías"                  aunt                .
+"sobrinos"              nephew              .
+"sobrinas"              niece               .
+"primos"                cousin              .
+"primas"                cousin              .
+"amigos"                friend              .
+"amigas"                friend              .
+"conocidos"             acquaintance        .
+"vecinos"               neighbour           .
+"vecinas"               neighbour           .
+"amantes"               lover               .
 
 "intereses"             interest                .
-"relaciones"            [k relationship]        .
+"relaciones"            relationship        .

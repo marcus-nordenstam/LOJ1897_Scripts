@@ -10,14 +10,14 @@
 
 ;(define-table foundable_businesses
 ;  (fields kind weight)
-;  (record [k grocer]        1)
-;  (record [k bookseller]    1)
-;  (record [k barbershop-org]    1)
-;  (record [k restaurant-org]    1)
-;  (record [k pawnbroker]    1)
-;  (record [k apothecary-org]    1)
-;  (record [k antiques-shop] 1)
-;  (record [k hotel-org]         1))
+;  (record grocer        1)
+;  (record bookseller    1)
+;  (record barbershop-org    1)
+;  (record restaurant-org    1)
+;  (record pawnbroker    1)
+;  (record apothecary-org    1)
+;  (record antiques-shop 1)
+;  (record hotel-org         1))
 
 ;(action {@self FOUND}
 ;  (motor body-motor)
@@ -31,7 +31,7 @@
 ;      (then
 ;        (fire-self)
 ;        ; mint the founding via the atomic-op sequence (proprietor head).
-;        (found-org-seq ?bizkind [k proprietor])))
+;        (found-org-seq ?bizkind proprietor)))
 ;    ; Clear the goal regardless of the premises outcome. A dry-premises resolution
 ;    ; LAPSES rather than persisting: were the goal kept on a dry roll, the founder
 ;    ; would re-run found_dwell -> found_commit (and found_go) every intra-day cycle

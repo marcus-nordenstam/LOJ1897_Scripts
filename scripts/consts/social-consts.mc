@@ -3,7 +3,7 @@
 ;
 ; Whom a mind knows is {@self acquaintance ?x}, the band of how much he holds of who ?x is (knowing,
 ; funcs/acquaintance.mc); how he stands to him is a tie of the relationship tree, {@self friend ?x}
-; or {@self [k <group>] ?x} (kinship, blood-kin ..; concepts.mon), each reading every tie beneath it, and
+; or {@self <group> ?x} (kinship, blood-kin ..; concepts.mon), each reading every tie beneath it, and
 ; {@self (flag-labels <flag>) ?x} for what a tie owes or bars (close-to, intimate-partner,
 ; cannot-marry; named on the tie labels in states.mon).
 ; ----------------------------------------------------------------------------

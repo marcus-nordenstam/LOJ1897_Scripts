@@ -54,8 +54,8 @@
 ; (takes-to-know ?listener ?man) - @self takes ?listener to know ?man: he holds the two acquainted, or
 ; ?listener told his name.
 (define-func takes-to-know (?listener ?man)
-  (or (substantial (any {?listener [k relationship] ?man}))
-      (substantial (any {?man [k relationship] ?listener}))
+  (or (substantial (any {?listener relationship ?man}))
+      (substantial (any {?man relationship ?listener}))
       (knows-of ?listener (clausify (any {?man name ? /ever})))))
 
 ; (report-told ?report ?listener) - @self takes ?listener to know every fact ?report says: a fact he

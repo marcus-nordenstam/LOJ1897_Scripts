@@ -1,7 +1,7 @@
 ; kinds.mkind - Japanese-pack kind-atom localization (Phase 8).
 ;
 ; Canonical ontology hstrs (English convention) -> Japanese surface forms.
-; Used by realize when emitting [k <kind>] atoms inside Japanese templates,
+; Used by realize when emitting <kind> atoms inside Japanese templates,
 ; e.g. "$sub_np は $kind(KIND|/isa|nationality) 人 です" renders the
 ; nationality kind as アイルランド rather than the canonical "irish".
 

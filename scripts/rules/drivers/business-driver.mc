@@ -96,8 +96,8 @@
 ;  ; (when ...) below.
 ;  (belief (old_human @self)
 ;              {@self wealth ?wealth}
-;              (or {@self repute [k respectable]}
-;                  {@self repute [k exemplary]})
+;              (or {@self repute respectable}
+;                  {@self repute exemplary})
 ;              -{@self backed-by ?}
 ;              -{@self job ^head-of-non-household-org}
 ;    (role ?job {@self job ?job}
@@ -107,8 +107,8 @@
 ;      ; principal and candidate by a prior bond - friend / former master / club
 ;      ; co-member; v1 gates on the candidate's merit alone, as the relationship layer
 ;      ; is not yet rich enough to gate on without starving the rule.)
-;      (role ?principal_org {?principal_org isa [k org]}
-;                           [k business]
+;      (role ?principal_org {?principal_org isa org}
+;                           business
 
 ;        ;; Live exclusivity re-check (see betrothal.mc): the candidate's "not
 ;        ;; org-head" eligibility is evaluated at enumeration time, so within one
@@ -163,8 +163,8 @@
 ;  (belief (old_human @self)
 ;              {@self wealth ?wealth}
 ;              -{@self job ^head-of-non-household-org}
-;              (or {@self repute [k respectable]}
-;                  {@self repute [k exemplary]})
+;              (or {@self repute respectable}
+;                  {@self repute exemplary})
 ;    (role ?job {@self job ?job}
 ;               {?job org ?}             ; threaded job.org existence
 
@@ -225,7 +225,7 @@
 ;               (<= (years-old @self) 55)
 ;               (latch-eval (chance 0.05)
 ;                                -{@self goal {@self FOUND}}
-;                                (< (* (count-orgs-isa [k business]) 12)
+;                                (< (* (count-orgs-isa business) 12)
 ;                                   (living-npc-count)))))
 
 ;    (declare-utility errand)

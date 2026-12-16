@@ -1,26 +1,26 @@
 ; Times
 
 :WEEKDAY
-"星期一"      [k monday]    .
-"星期二"      [k tuesday]   .
-"星期三"      [k wednesday] .
-"星期四"      [k thursday]  .
-"星期五"      [k friday]    .
-"星期六"      [k saturday]  .
-"星期天"      [k sunday]    .
+"星期一"      monday    .
+"星期二"      tuesday   .
+"星期三"      wednesday .
+"星期四"      thursday  .
+"星期五"      friday    .
+"星期六"      saturday  .
+"星期天"      sunday    .
 
 :BAND
-"早上"        [k morning]   .
-"下午"        [k afternoon] .
-"晚上"        [k evening]   .
-"夜里"        [k night]     .
+"早上"        morning   .
+"下午"        afternoon .
+"晚上"        evening   .
+"夜里"        night     .
 
 :PART
-"早上"        [k morning]   .
-"上午"        [k morning]   .
-"下午"        [k afternoon] .
-"晚上"        [k evening]   .
-"夜里"        [k night]     .
+"早上"        morning   .
+"上午"        morning   .
+"下午"        afternoon .
+"晚上"        evening   .
+"夜里"        night     .
 
 :DAY
 "昨天"
@@ -66,7 +66,7 @@ $day(DAY)
 ?_then
 .
 "昨晚"
-(band-interval (days-ago 1) [k night])
+(band-interval (days-ago 1) night)
 .
 "今天 $band(BAND)"
 (band-interval (days-ago 0) $band(BAND))
@@ -87,10 +87,10 @@ $day(DAY)
 (dial-interval $told(TOLD) $part(PART) $day(DAY))
 .
 "中午 十二 点"
-(dial-interval (clock 12 0) [k midday] @unknown)
+(dial-interval (clock 12 0) midday @unknown)
 .
 "半夜 十二 点"
-(dial-interval (clock 12 0) [k night] @unknown)
+(dial-interval (clock 12 0) night @unknown)
 .
 
 :COMING_DAY
@@ -109,8 +109,8 @@ $day(DAY)
 $day(COMING_DAY)
 .
 "今晚"
-(band-interval (days-hence 0) [k night])
+(band-interval (days-hence 0) night)
 .
 "这个 周末"
-(next-weekday [k saturday])
+(next-weekday saturday)
 .

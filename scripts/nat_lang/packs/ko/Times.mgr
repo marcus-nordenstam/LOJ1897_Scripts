@@ -1,26 +1,26 @@
 ; Times
 
 :WEEKDAY
-"월요일"      [k monday]    .
-"화요일"      [k tuesday]   .
-"수요일"      [k wednesday] .
-"목요일"      [k thursday]  .
-"금요일"      [k friday]    .
-"토요일"      [k saturday]  .
-"일요일"      [k sunday]    .
+"월요일"      monday    .
+"화요일"      tuesday   .
+"수요일"      wednesday .
+"목요일"      thursday  .
+"금요일"      friday    .
+"토요일"      saturday  .
+"일요일"      sunday    .
 
 :BAND
-"아침"        [k morning]   .
-"오후"        [k afternoon] .
-"저녁"        [k evening]   .
-"밤"          [k night]     .
+"아침"        morning   .
+"오후"        afternoon .
+"저녁"        evening   .
+"밤"          night     .
 
 :PART
-"아침"        [k morning]   .
-"오전"        [k morning]   .
-"오후"        [k afternoon] .
-"저녁"        [k evening]   .
-"밤"          [k night]     .
+"아침"        morning   .
+"오전"        morning   .
+"오후"        afternoon .
+"저녁"        evening   .
+"밤"          night     .
 
 :DAY
 "어제"
@@ -75,7 +75,7 @@ $day(DAY)
 ?_then
 .
 "어젯밤 [에|]"
-(band-interval (days-ago 1) [k night])
+(band-interval (days-ago 1) night)
 .
 "오늘 $band(BAND) [에|]"
 (band-interval (days-ago 0) $band(BAND))
@@ -96,10 +96,10 @@ $day(DAY)
 (dial-interval $told(TOLD) $part(PART) $day(DAY))
 .
 "[정오|낮 열두 시] #at-hour"
-(dial-interval (clock 12 0) [k midday] @unknown)
+(dial-interval (clock 12 0) midday @unknown)
 .
 "[자정|밤 열두 시] #at-hour"
-(dial-interval (clock 12 0) [k night] @unknown)
+(dial-interval (clock 12 0) night @unknown)
 .
 
 :COMING_DAY
@@ -118,8 +118,8 @@ $day(DAY)
 $day(COMING_DAY)
 .
 "오늘 밤 [까지|]"
-(band-interval (days-hence 0) [k night])
+(band-interval (days-hence 0) night)
 .
 "이번 주말 [까지|]"
-(next-weekday [k saturday])
+(next-weekday saturday)
 .

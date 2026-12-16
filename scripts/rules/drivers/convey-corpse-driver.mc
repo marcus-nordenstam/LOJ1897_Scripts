@@ -7,7 +7,7 @@
 ; ----------------------------------------------------------------------------
 
 ; The corpse is cast off the ongoing {?corpse condition dead} belief alone: learning a death
-; end-dates the observer's {?corpse isa [k human]} belief.
+; end-dates the observer's {?corpse isa human} belief.
 (driver want-convey-driver
   (belief {@self politeness ?politeness}
               {@self age-band youth|young-adult|middle-aged|mature|elderly}

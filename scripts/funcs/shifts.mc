@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; draw-shift - one of the authored shifts of ?job-kind (the [k job] week when the kind
+; draw-shift - one of the authored shifts of ?job-kind (the job week when the kind
 ; has none), drawn at random. A ledger line is established with its shift, and the offer
 ; letter quotes it; stamp-shift-hours (funcs/founding.mc) turns it into working-hours beliefs.
 ; A func, not a macro: its rows and bounds live in its own slots, not the caller's.

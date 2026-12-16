@@ -5,7 +5,7 @@
 ; destroyed at wind-up, so the scan is self-pruning: it counts only live orgs.
 ;
 ;
-;   (count-orgs-isa [k org K])  - how many live orgs is-a K.
+;   (count-orgs-isa K)  - how many live orgs is-a K.
 ; ----------------------------------------------------------------------------
 
 (define-func count-orgs-isa (?kind)

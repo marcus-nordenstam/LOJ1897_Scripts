@@ -26,11 +26,11 @@ _
 
 ; A man's money: the coin pile he carries, his carrying-cash-pile.
 "[my money|the money I own]"
-(o [k pile] {?_I carrying-cash-pile @o})
+(o pile {?_I carrying-cash-pile @o})
 .
 
 "the money of $owner(NP)"
-(o [k pile] {$owner(NP) carrying-cash-pile @o})
+(o pile {$owner(NP) carrying-cash-pile @o})
 .
 
 ; A named object such as John Smith, said by its name. Never read: a name alone the player says is
@@ -56,27 +56,27 @@ _
 ; earlier. "Somebody" is a flowery variant; .mph schooling=high preference
 ; picks it. Gendered / role-typed human variants still fall through to
 ; "a <kind>" via the generic rule since they don't match the literal
-; [k human ] kind.
+; human kind.
 "someone"
-(o [k human])
+(o human)
 .
 
 "somebody"
-(o [k human])
+(o human)
 :: flowery
 .
 
 "a woman"
-(o [k human] {@o /pres gender [k female]})
+(o human {@o /pres gender female})
 .
 
 "a man"
-(o [k human] {@o /pres gender [k male]})
+(o human {@o /pres gender male})
 .
 
 ; A man come upon dead, introduced to one not taken to know him: "I have found a body in Cooper's Passage".
 "a body"
-(o [k human] {@o /pres condition [k dead]})
+(o human {@o /pres condition dead})
 :: realize-only
 .
 
@@ -99,7 +99,7 @@ $kind(KIND)
 ; none invents a human of that name. @o is the placeholder for the object
 ; being identified (subject of the name belief).
 "the late $pname(PNAME)"
-(o [k human] {@o /past name $pname(PNAME)})
+(o human {@o /past name $pname(PNAME)})
 .
 
 ; A thing pointed at as it is said, by its kind: "this knife", "that sweater". Each demonstrative of
@@ -264,7 +264,7 @@ $kind(KIND)
 ; "the application you submitted for the clerk position at Lloyd's Bank". The reader
 ; resolves it against his own WRITE of it (@you -> the reader).
 "the application you submitted for the $job(NP) position at $org(NP)"
-(o [k application] {?_you /past WRITE @o ?} {@o job $job(NP)} {@o org $org(NP)})
+(o application {?_you /past WRITE @o ?} {@o job $job(NP)} {@o org $org(NP)})
 .
 
 ; A post, identified by the org that keeps it and the org's own id for the seat - the codec
@@ -290,11 +290,11 @@ $kind(KIND)
 ; occasion it was part of, that stands for the venue: "the talk with Carol and Mary at Sam's
 ; party". Both are heard as a venue, so the occasion form is said only.
 "the talk with $who(NP) at $where(NP)"
-(o [k talk] {@o participant $who(NP)} {@o venue $where(NP)})
+(o talk {@o participant $who(NP)} {@o venue $where(NP)})
 .
 
 "the talk with $who(NP) at $occasion(NP)"
-(o [k talk] {@o participant $who(NP)} {@o occasion $occasion(NP)})
+(o talk {@o participant $who(NP)} {@o occasion $occasion(NP)})
 :: realize-only
 .
 
@@ -310,11 +310,11 @@ $kind(KIND)
 
 ; One the talk has named already, said again by what was said of him: "the man", "the woman".
 "the woman"
-(o /known [k human] {@o /pres gender [k female]})
+(o /known human {@o /pres gender female})
 .
 
 "the man"
-(o /known [k human] {@o /pres gender [k male]})
+(o /known human {@o /pres gender male})
 .
 
 "the $kind(KIND)"
@@ -336,7 +336,7 @@ $kind(KIND)
 ; A general noun-phrase:
 
 ; KIND (last, lowest precedence) renders a bare kind-valued belief target -
-; e.g. {X gender [k female]} -> "X's gender is female". Variables, pronouns,
+; e.g. {X gender female} -> "X's gender is female". Variables, pronouns,
 ; named objects and proper names all win over it.
 :NP = VARIABLE|PRONOUN|REG_NP|DEF_NP|PLACE_OF|ROOM_OF|PNAME|KIND
 
@@ -387,7 +387,7 @@ $kind(KIND)
 .
 
 "the late $pname(PNAME)"
-(o /known [k human] {@o /past name $pname(PNAME)})
+(o /known human {@o /past name $pname(PNAME)})
 .
 
 :Q_REL_NP
@@ -543,7 +543,7 @@ $person(Q_NP)
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k path]] [/room @nothing])
+(addr $where(ADDRESS) [/place path] [/room @nothing])
 :: realize-only
 .
 
@@ -567,17 +567,17 @@ $person(Q_NP)
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k road]] [/room @nothing])
+(addr $where(ADDRESS) [/place road] [/room @nothing])
 :: realize-only
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k street]] [/room @nothing])
+(addr $where(ADDRESS) [/place street] [/room @nothing])
 :: realize-only
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k row-way]] [/room @nothing])
+(addr $where(ADDRESS) [/place row-way] [/room @nothing])
 :: realize-only
 .
 
@@ -601,17 +601,17 @@ $person(Q_NP)
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k passage-way]] [/room @nothing])
+(addr $where(ADDRESS) [/place passage-way] [/room @nothing])
 :: realize-only
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k lane]] [/room @nothing])
+(addr $where(ADDRESS) [/place lane] [/room @nothing])
 :: realize-only
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k alley]] [/room @nothing])
+(addr $where(ADDRESS) [/place alley] [/room @nothing])
 :: realize-only
 .
 
@@ -688,47 +688,47 @@ $person(Q_NP)
 ; in; any other place one he is at. Of two lines that say one address alike, the first written is
 ; said, so the narrower kind is written first.
 "in $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k alley]] [/room @nothing])
+(addr $where(ADDRESS) [/place alley] [/room @nothing])
 :: realize-only
 .
 
 "in $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k lane]] [/room @nothing])
+(addr $where(ADDRESS) [/place lane] [/room @nothing])
 :: realize-only
 .
 
 "in $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k passage-way]] [/room @nothing])
+(addr $where(ADDRESS) [/place passage-way] [/room @nothing])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k path]] [/room @nothing])
+(addr $where(ADDRESS) [/place path] [/room @nothing])
 :: parse-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k road]] [/room @nothing])
+(addr $where(ADDRESS) [/place road] [/room @nothing])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k street]] [/room @nothing])
+(addr $where(ADDRESS) [/place street] [/room @nothing])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k row-way]] [/room @nothing])
+(addr $where(ADDRESS) [/place row-way] [/room @nothing])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k trail]] [/room @nothing])
+(addr $where(ADDRESS) [/place trail] [/room @nothing])
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place [k sidewalk]] [/room @nothing])
+(addr $where(ADDRESS) [/place sidewalk] [/room @nothing])
 :: realize-only
 .
 

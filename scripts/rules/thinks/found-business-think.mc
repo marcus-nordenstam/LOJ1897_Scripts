@@ -21,17 +21,17 @@
 ;; bank). Mirrors the drinking aspect's (can-drink) at-a-pub gate.
 ;(think found_go
 ;  (goal {@self FOUND})
-;  ; The bank is role-cast from the banks the NPC KNOWS (naked [k ..] = (believes
-;  ; {?this isa [k ..]})); the nearest is preferred, weighted so the town spreads.
+;  ; The bank is role-cast from the banks the NPC KNOWS (a naked kind = (believes
+;  ; {?this isa ..})); the nearest is preferred, weighted so the town spreads.
 ;  ; No known bank -> the role binds nothing and found_go does not fire (the goal
 ;  ; waits). Replaces the omniscient (venue ...) pick.
-;  (role ?go_dest [k bank-building] (select (score (near @self ?go_dest)) (policy roulette unknown-last))
-;    (when (not (is-a (spatial @self building) [k bank-building])))
+;  (role ?go_dest bank-building (select (score (near @self ?go_dest)) (policy roulette unknown-last))
+;    (when (not (is-a (spatial @self building) bank-building)))
 ;    (effects (maintain-proposal {@self go ?go_dest}))))
 
 ;; AT a bank: PROPOSE the founding act (goals never propose themselves). found_business_act reads
 ;; its capital / articles off the standing {@self FOUND} goal focus, so the propose is label-only.
 ;(think found_at_bank
 ;  (goal    {@self FOUND})
-;  (when    (is-a (spatial @self building) [k bank-building]))
+;  (when    (is-a (spatial @self building) bank-building))
 ;  (effects (maintain-proposal {@self FOUND})))
