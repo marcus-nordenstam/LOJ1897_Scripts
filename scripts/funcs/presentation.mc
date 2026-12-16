@@ -428,6 +428,35 @@
         (case (is-clause ?ap-said) (flip (eq ?ap-said.label ?label) ?ap-said.target @nothing))
         (else ?ap-said)))
 
+; (said-facts ?said) - the facts ?said, a line or a part of one, asserts, in the order said: a clause itself,
+; each item of a list, each part a message or a frame says, a message within it read the same way; a
+; question none, and a yes the clause the question it answers asked.
+(define-func said-facts (?sf-said)
+  (bind [] ?sf-facts)
+  (bind @false ?sf-yes)
+  (if (matches ?sf-said (msg ?..))
+      (then
+        (bind (asked-clause ?sf-said) ?sf-asked)
+        (if (is-clause ?sf-asked) (then (bind (matches (head (msg-sentences ?sf-said)) @true) ?sf-yes)))))
+  (cond (case (is-clause ?sf-said) (bind (concat ?sf-said) ?sf-facts))
+        (case (is-list ?sf-said)
+              (for-each ?sf-item ?sf-said (bind (concat ?sf-facts (said-facts ?sf-item)) ?sf-facts)))
+        (case ?sf-yes (bind (concat ?sf-asked) ?sf-facts))
+        (case (or (matches ?sf-said (msg ?..)) (matches ?sf-said (formulaic ?..)))
+              (for-each ?sf-part (msg-payload ?sf-said)
+                (bind (concat ?sf-facts (said-facts ?sf-part)) ?sf-facts))))
+  ?sf-facts)
+
+; (line-facts ?msg ?after) - the next fact the line ?msg, said where the player heard it, asserts after the
+; fact ?after, the first for ?after @nothing; @nothing past the last. The host keeps what each tells him.
+(define-func /line-facts line-facts (?lf-msg ?lf-after)
+  (bind @nothing ?lf-next)
+  (bind (not (substantial ?lf-after)) ?lf-passed)
+  (for-each ?lf-fact (said-facts ?lf-msg)
+    (if ?lf-passed (then (bind ?lf-fact ?lf-next) (break)))
+    (if (eq ?lf-fact ?lf-after) (then (bind @true ?lf-passed))))
+  ?lf-next)
+
 ; (told-player ?speaker ?msg ?label) - what the line ?msg ?speaker said where the player heard it tells
 ; him of ?speaker's ?label: his name or job as he introduces himself, or what he answers the player
 ; asked of it. The host keeps what the player learns, and shows nothing of a man he has not learned.
