@@ -9,15 +9,15 @@
   (tar ?)
   (and
     (try
-      (role ?church [k church-building] (select (score (near @self ?church)) (policy roulette unknown-last))
-        (when (not (is-a (spatial @self building) [k church-building])))
+      (role ?church ^church-building (select (score (near @self ?church)) (policy roulette unknown-last))
+        (when (not (is-a (spatial @self building) church-building)))
         (effects (maintain-proposal {@self enter-building ?church}))))
     (try
-      (when (is-a (spatial @self building) [k church-building]))
+      (when (is-a (spatial @self building) church-building))
       (effects (maintain-proposal {@self CONVEY ?corpse})))
     (try
       (belief {@self CONVEY ?corpse /succ /caused_by ?convey-corpse}
         (effects (set-outcome ?convey-corpse /succ))))
     (try
-      (role ?corpse {?corpse internment [k buried]}
+      (role ?corpse {?corpse internment buried}
         (effects (set-outcome ?convey-corpse /fail))))))

@@ -26,7 +26,7 @@
               {@self sadism ?sadism}
               {@self compassion ?compassion}
     (role ?foe {?foe (theme-labels violent-to) @self /ever}:?violent-to
-               -{?foe condition [k dead]}
+               -{?foe condition dead}
                -{@self fight ?foe /succ /caused_by ?violent-to}
                -{@self fight ?foe /fail /caused_by ?violent-to}
   

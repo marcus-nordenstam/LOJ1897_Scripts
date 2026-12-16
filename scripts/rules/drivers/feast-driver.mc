@@ -8,11 +8,11 @@
 ; ----------------------------------------------------------------------------
 
 (driver want-feast-driver
-  (belief {@self satiety [k hungry|famished]}
+  (belief {@self satiety hungry|famished}
     (role ?occ {?occ held-on ?held-on} {@self obligation {@self attend ?occ} ?}
-      (when (poll (due ?held-on 0 0)) (not (is-a ?occ [k meal])) (poll (substantial (meal-of-hour)))
+      (when (poll (due ?held-on 0 0)) (not (is-a ?occ meal)) (poll (substantial (meal-of-hour)))
             (poll (not (ate-lately (meal-of-hour))))
-            (> (believed-pile-count (meal-larder-room (occasion-place-of ?occ)) [k food]) 0))
+            (> (believed-pile-count (meal-larder-room (occasion-place-of ?occ)) food) 0))
       (declare-utility (meal-utility-band) always-pick)
       (effects (maintain-proposal {@self eat (meal-of-hour) (occasion-place-of ?occ)}
                                    [/activity (meal-at (meal-of-hour) (occasion-place-of ?occ))])))))

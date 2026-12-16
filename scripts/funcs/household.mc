@@ -31,7 +31,7 @@
   (bind ?role ?jh-role)
   (if (unsubstantial ?jh-household)
       (then
-        (bind (share-object (o /invent [k household])) ?jh-household)
+        (bind (share-object (o /invent household)) ?jh-household)
         (bb-public-write ?jh-household bbk-home ?unit)
         (bind household-head ?jh-role)))
   (join-household ?jh-household ?jh-role))
@@ -51,7 +51,7 @@
 ; (cook-claim-of ?role) - @self's claim, as ?role, to cook for his household: what he knows of
 ; himself, written on his record so every member reads the one number.
 (define-func cook-claim-of (?role)
-  (bind (substantial (any {@self gender [k female]})) ?cc-woman)
+  (bind (substantial (any {@self gender female})) ?cc-woman)
   (cond (case (and ?cc-woman (eq ?role spouse)) k-cook-wife-claim)
         (case (and ?cc-woman (eq ?role child)) k-cook-daughter-claim)
         (case ?cc-woman k-cook-woman-claim)
@@ -83,7 +83,7 @@
 
 ; found-households - every founder joins or founds his home's household.
 (define-func found-households ()
-  (for-each ?h (env-entities [k human])
+  (for-each ?h (env-entities human)
     (found-household ?h)))
 
 ; A member's claim to cook for his household (cook-claim-of): the wife's over any other woman's

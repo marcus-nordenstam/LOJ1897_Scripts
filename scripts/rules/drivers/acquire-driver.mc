@@ -16,26 +16,26 @@
         (declare-utility always-pick)
         (effects (maintain-proposal {@self get ?mine}))))
     (try
-      (role -?shop [k shop])
-      (when -{@self find-building [k shop] ? /fail})
-      (effects (maintain-proposal {@self find-building [k shop] (current-exterior @self)})))
+      (role -?shop ^shop)
+      (when -{@self find-building shop ? /fail})
+      (effects (maintain-proposal {@self find-building shop (current-exterior @self)})))
     (try
-      (role ?shop [k shop] (select (policy first-match))
+      (role ?shop ^shop (select (policy first-match))
         (when (not (has-cause ?intent {@self intent {@self kill ?}})))
         (effects
           (maintain-proposal {@self buy ?kind}
-            [/activity (held-role [k customer])]
+            [/activity (held-role customer)]
             [/feasible (>= (carrying-cash-pile-count @self) (price ?kind))]
             [/cost (money-cost-util (carrying-cash-pile-count @self) (price ?kind))]))))
     (try
-      (role ?agent {?agent isa [k human], condition [k alive]} {@self acquaintance ?agent /ever}
+      (role ?agent {?agent isa human, condition alive} {@self acquaintance ?agent /ever}
         (when (has-cause ?intent {@self intent {@self kill ?}}))
         (effects
           (maintain-proposal {@self hire-procure ?agent ?kind}
             [/feasible (>= (carrying-cash-pile-count @self) (+ (price ?kind) k-procure-fee))]
             [/cost (money-cost-util (carrying-cash-pile-count @self) (+ (price ?kind) k-procure-fee))]))))
     (try
-      (role ?shop [k shop] (select (policy first-match))
+      (role ?shop ^shop (select (policy first-match))
         (when (> (crime-scale) 0.0))
         (declare-utility fallback)
         (effects (maintain-proposal {@self steal @unknown ?kind}))))))

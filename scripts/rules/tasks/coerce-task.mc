@@ -11,8 +11,8 @@
 
 (task {@self coerce ?victim}:?coerce
   (belief-timeout 30 min)
-  (track-skill-level [k illicit])
-  (tar [k human] @object)
+  (track-skill-level illicit)
+  (tar ^human)
   (aux ?)
   (construed-act coercion-act wrong-act)
   (flags reportable-crime happening blackmailable)
@@ -55,7 +55,7 @@
           (bb-clear ?coerce bbk-price)
           (set-outcome ?coerce /succ))))
     (try
-      (role ?victim {?victim condition [k dead]}
+      (role ?victim {?victim condition dead}
         (effects (set-outcome ?coerce /fail))))))
 
 ; k-threat-grace-days: the days a threat gives its victim before the coercer carries it out.

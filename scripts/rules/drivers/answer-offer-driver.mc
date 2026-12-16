@@ -24,11 +24,11 @@
         (try
           (when (and (hush-offered ?giver) (honest)))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?giver (formulaic [k hush-offer-refusal])} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?giver (formulaic hush-offer-refusal)} /quit-trying-on-fail)))
         (try
           (when (averse-hailer ?giver))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?giver (formulaic [k averse-offer-refusal])} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?giver (formulaic averse-offer-refusal)} /quit-trying-on-fail)))
         (try
           (bind (offer-utility ?giver) ?utility)
           (declare-utility (utility-band ?utility) (utility-value ?utility))

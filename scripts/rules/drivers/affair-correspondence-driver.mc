@@ -28,12 +28,12 @@
   (rng-stream incidents)
   (declare-utility want)
 
-  (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
+  (belief {@self age-band young-adult|middle-aged|mature|elderly}
               {@self lover ?}
                    ; @self signs the love letter - bind his OWN name for "Signed, ..".
               {@self name ?author_name}
     ; The paramour: a lover who is not also a spouse (the covert third party).
-    (role ?paramour {?paramour isa [k human], condition [k alive]}
+    (role ?paramour {?paramour isa human, condition alive}
       {@self lover ?paramour}
       -{@self spouse ?paramour}
       (or {@self spouse|fiancee @something} {?paramour spouse|fiancee @something}
@@ -52,10 +52,10 @@
         (stable-or
           ; Getting to the pile is send-mail's own business.
           (try
-            (role ?ltr [k love-letter] (spatial @self can-reach ?ltr /env)
+            (role ?ltr ^love-letter (spatial @self can-reach ?ltr /env)
                                        {@self WRITE ?ltr ? /succ}
                                        -{@self send-mail ?ltr ? /succ}
-              (role ?out [k outgoing-mail-stack] (within-place ?out ?my-home)
+              (role ?out ^outgoing-mail-stack (within-place ?out ?my-home)
                 (effects
                   ; A written letter must carry what the mail service routes by; a filter would leave an
                   ; unstamped paper on the desk in silence.
@@ -68,7 +68,7 @@
           ; addressee and address off the riders, so there is no addressing deed. Not knowing where
           ; she lives is a gate, not a check: he simply cannot post to her yet.
           (try
-            (role ?ltr [k love-letter] (spatial @self can-reach ?ltr /env)
+            (role ?ltr ^love-letter (spatial @self can-reach ?ltr /env)
                                        (unsubstantial (attr ?ltr writing))
               (role ?her-home {?paramour home ?her-home} {?her-home address ?her-address}
                               (select (policy first-match))
@@ -83,4 +83,4 @@
           ; whatever the roll says, or a half-written affair sits on the desk for ever.
           (try
             (when (latch-eval (chance 0.5)))
-            (effects (maintain-proposal {@self CREATE-ENTITY [k love-letter]}))))))))
+            (effects (maintain-proposal {@self CREATE-ENTITY love-letter}))))))))

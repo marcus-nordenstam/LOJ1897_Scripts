@@ -17,11 +17,11 @@
                    (substantial (tolerate (spatial ?x space))))
                @true))
   (achieve
-    (cond (case (is-a ?x [k human])
+    (cond (case (is-a ?x human)
                 {@self find-person ?x})
-          (case (or (is-a ?x [k building]) (is-a ?x [k unit]))
+          (case (or (is-a ?x building) (is-a ?x unit))
                 {@self find-building ?x (current-exterior @self)})
-          (case (is-a ?x [k space])
+          (case (is-a ?x space)
                 {@self find-room ?x (place-holding ?x)})
           (else {@self find-thing ?x}))))
 
@@ -43,7 +43,7 @@
 ; He is at ?place - in it, a room, or within it, a building or a unit.
 (precondition at-place (?place)
   (condition (or (within-place @self ?place) (spatial @self space ?place)))
-  (achieve (cond (case (is-a ?place [k room]) {@self enter-room ?place})
+  (achieve (cond (case (is-a ?place room) {@self enter-room ?place})
                  (else {@self enter-building ?place}))))
 
 ; He is in the room of whom he talks to in ?talk (what-focus), or talks to nobody there: he follows
@@ -54,14 +54,14 @@
 
 ; He is within earshot of ?who: a hail stands only while the man hailed can be heard answering.
 (precondition hearing-of (?who)
-  (condition (in-earshot ?who [k speech]))
-  (achieve {@self go-to ?who [k talk-distance]}))
+  (condition (in-earshot ?who speech))
+  (achieve {@self go-to ?who talk-distance}))
 
 ; He sees ?who within earshot of him: nobody hails a man he cannot see, and earshot is judged where
 ; ?who stands.
 (precondition sees-within-earshot (?who)
-  (condition (poll (and (visible ?who) (in-earshot ?who [k speech]))))
-  (achieve {@self go-to ?who [k talk-distance]}))
+  (condition (poll (and (visible ?who) (in-earshot ?who speech))))
+  (achieve {@self go-to ?who talk-distance}))
 
 ; He knows a room of kind ?kind in ?place, a building or a unit. A building kind is no such question.
 (precondition knows-room-of (?kind ?place)

@@ -8,7 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (define-func /nightly magic-mail-service ()
-  (for-each ?out (env-entities [k outgoing-mail-stack])
+  (for-each ?out (env-entities outgoing-mail-stack)
     (for-each ?ltr (spatial ?out items /env)
       (attr ?ltr destination): ?dest
       (if (substantial ?dest)
@@ -16,7 +16,7 @@
           ; A letter is delivered to the HOUSEHOLD: an address naming a room in it still names
           ; it, so the match is below the unit rung, against the room the pile stands in.
           (address-household ?dest): ?to
-          (for-each ?in (env-entities [k mail-stack])
+          (for-each ?in (env-entities mail-stack)
             (if (= (address-household (attr (spatial ?in space /env) address)) ?to)
               (then
                 (push ?ltr ?in)

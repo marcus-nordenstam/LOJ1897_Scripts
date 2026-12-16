@@ -5,7 +5,7 @@
 
 (task {@self pocket-coins ?pile}:?pocket-coins
   (belief-timeout 5 min)
-  (tar [k pile] @object)
+  (tar ^pile)
   (and
     (try
       (role ?carrying-cash-pile {@self carrying-cash-pile ?carrying-cash-pile}

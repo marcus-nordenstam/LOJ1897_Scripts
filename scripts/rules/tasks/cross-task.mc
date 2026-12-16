@@ -15,15 +15,15 @@
 
 (task {@self cross ?passage}:?cross
   (belief-timeout 5 min)
-  (tar @excl [k passage] @object)
+  (tar @excl ^passage)
   (init (check (in-near-room ?passage)))
   (cease (if (substantial (any {@self WALK|RUN ? /succ /caused_by ?cross}))
              (then (set-outcome ?cross /succ))))
   (and
     (sequence
       (stage (bind (flip (barred ?passage) (claim (passage-stance ?passage)) @nothing) ?before)
-             (effects (if (and (is-spot ?before) (not (stands [k on-spot] ?before)))
-                          (then (maintain-proposal {@self go-to ?before [k on-spot]})))))
+             (effects (if (and (is-spot ?before) (not (stands on-spot ?before)))
+                          (then (maintain-proposal {@self go-to ?before on-spot})))))
       (stage (when (or (not (barred ?passage)) (spatial @self can-reach ?passage /env)))
              (effects (if (barred ?passage)
                           (then (maintain-proposal {@self OPEN ?passage})))))
@@ -61,10 +61,10 @@
 ; ?barrier bars the way as @self believes it: shut and unbroken. @nothing bars nothing.
 (define-func barred (?barrier)
   (and (substantial ?barrier)
-       (substantial (any {?barrier opening-status [k shut]}))
-       (unsubstantial (any {?barrier integrity [k broken]}))))
+       (substantial (any {?barrier opening-status shut}))
+       (unsubstantial (any {?barrier integrity broken}))))
 
 ; ?barrier bars the way and @self believes it locked: opening it will not do.
 (define-func barred-locked (?barrier)
   (and (barred ?barrier)
-       (substantial (any {?barrier lock-status [k locked]}))))
+       (substantial (any {?barrier lock-status locked}))))

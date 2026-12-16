@@ -6,11 +6,11 @@
 (action {@self LIGHT ?lamp}:?LIGHT
   (flags happening)
   (motor right-hand-motor)
-  (tar @excl [k lighting] @object)
+  (tar @excl ^lighting)
   (duration 3)
   (belief-timeout 1 min)
   (init
     (check (spatial @self can-reach ?lamp /env)))
   (effects
-    (set-attr ?lamp light-status [k alight])
+    (set-attr ?lamp light-status alight)
     (set-outcome ?LIGHT /succ)))

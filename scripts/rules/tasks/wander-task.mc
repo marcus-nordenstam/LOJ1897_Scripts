@@ -25,7 +25,7 @@
 
 (task {@self wander ?place}:?wander
   (belief-timeout 1 h)
-  (tar @excl [k building|unit] @object)
+  (tar @excl ^building|^unit)
   (preconditions (inside ?place))
   (init
     (check (one-premises ?place))

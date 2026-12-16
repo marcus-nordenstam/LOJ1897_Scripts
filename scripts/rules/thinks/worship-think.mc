@@ -10,15 +10,15 @@
 ; is devout.
 (think worship-duty
   (belief {@self devoutness ?devoutness}
-              {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-    (role ?church [k church-org] {@self member-of ?church}
+              {@self age-band youth|young-adult|middle-aged|mature|elderly}
+    (role ?church ^church-org {@self member-of ?church}
       (when (>= ?devoutness k-devout-min))
       (effects (maintain-belief {@self duty-to ?church attend-church-service})))))
 
 ; Sunday turns the duty into the day's obligation to attend the service, once: an obligation
 ; discharged today is the day's.
 (think service-hours-known
-  (role ?church [k church-org] {@self member-of ?church}
+  (role ?church ^church-org {@self member-of ?church}
     (effects (learn-service-hours ?church))))
 (think sabbath
   (role ?church {@self duty-to ?church attend-church-service}:?duty
@@ -35,7 +35,7 @@
                 {@self obligation {@self attend-church-service} ?church}:?obligation
     (when (!= (time weekday) k-sunday-weekday))
     (effects
-      (feel [k guilt] ?obligation k-lapsed-duty-weight @false k-lapsed-duty-hours @nothing ?duty @nothing)
+      (feel guilt ?obligation k-lapsed-duty-weight @false k-lapsed-duty-hours @nothing ?duty @nothing)
       (end-belief ?obligation))))
 
 ; (time weekday) of a Sunday (1=Sun .. 7=Sat).

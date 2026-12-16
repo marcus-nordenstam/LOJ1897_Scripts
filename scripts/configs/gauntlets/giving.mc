@@ -25,22 +25,22 @@
 
 (define-func giving-startup ()
   (seed_property)
-  (nth 0 (env-entities [k pub-building])): ?pub-a
+  (nth 0 (env-entities pub-building)): ?pub-a
   (spatial ?pub-a space /env): ?town-a
 
   (movement-nth-home ?town-a 0): ?thanker-home
-  (make-human ?thanker-home [k lower] [k male]): ?thanker
+  (make-human ?thanker-home lower male): ?thanker
   (setup-cast thanker ?thanker)
   (movement-nth-home ?town-a 1): ?giver-home
-  (make-human ?giver-home [k lower] [k male]): ?giver
+  (make-human ?giver-home lower male): ?giver
   (setup-cast giver ?giver)
 
   (movement-nth-home ?town-a 2): ?busy-home
-  (make-human ?busy-home [k middle] [k male]): ?busy
+  (make-human ?busy-home middle male): ?busy
   (setup-cast busy ?busy)
   (handling-employ ?busy ?pub-a)
   (movement-nth-home ?town-a 3): ?caller-home
-  (make-human ?caller-home [k lower] [k male]): ?caller
+  (make-human ?caller-home lower male): ?caller
   (setup-cast caller ?caller)
 
   (initialize-minds)

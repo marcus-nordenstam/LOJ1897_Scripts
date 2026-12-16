@@ -5,7 +5,7 @@
 ; on the same gate: that one is a priest's duty, this one is memory.
 ; ----------------------------------------------------------------------------
 
-(reflex {?corpse condition [k dead]}
+(reflex {?corpse condition dead}
   (effects
     (pin-episodes-about ?corpse)
     (pin-episodes-during (- (time seconds) (seconds k-death-pin-seconds s)) (time seconds))))

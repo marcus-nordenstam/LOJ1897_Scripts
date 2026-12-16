@@ -12,9 +12,9 @@
         (when (latch-eval (current-shift ?job): ?hours)
               (poll (on-shift ?hours)))
         (effects
-          (o [k shift] {@o org ?org} {@o held-on ?hours}): ?shift
-          (take-role ?shift [k worker])
+          (o shift {@o org ?org} {@o held-on ?hours}): ?shift
+          (take-role ?shift worker)
           (bind (place-holding ?wp) ?venue)
           (if (and (substantial ?venue) (unsubstantial (venue-of ?shift)))
               (then (begin-belief {?shift venue ?venue}))))
-        (cease (leave-role (tolerate (o /known [k shift] {@o org ?org} {@o held-on ?hours})) [k worker]))))))
+        (cease (leave-role (tolerate (o /known shift {@o org ?org} {@o held-on ?hours})) worker))))))

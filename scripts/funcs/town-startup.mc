@@ -15,7 +15,7 @@
 ; world is presented round (historical_1yr_real.mc's `presented player`).
 (define-func town-real-startup ()
   (town-startup)
-  (setup-cast player (head (env-entities [k human]))))
+  (setup-cast player (head (env-entities human))))
 
 (define-const k-founding-wedding-days 5)      ; the window days the founding weddings are spread over
 
@@ -24,6 +24,6 @@
 (define-const k-founder-density 0.2)
 
 (define-func make-human-founder ()
-  (for-each ?b (env-entities [k residential-building])
-    (for-each ?unit (spatial ?b parts [k unit] /env)
+  (for-each ?b (env-entities residential-building)
+    (for-each ?unit (spatial ?b parts unit /env)
       (if (chance k-founder-density) (make-founder-household ?unit (class-for-residence ?b))))))

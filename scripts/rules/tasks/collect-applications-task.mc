@@ -9,7 +9,7 @@
 
 (task {@self collect-applications ?wp}:?collect-applications
   (belief-timeout 2 h)
-  (preconditions (knows-thing-in [k mail-stack] ?wp))
+  (preconditions (knows-thing-in mail-stack ?wp))
   (aspect labour)
   ; OBSERVABLE: the office round is done in the open, so anyone in the room reads it off
   ; him - which is how an applicant tells WHO the recruiting officer is, the way you tell
@@ -17,14 +17,14 @@
   ; unit or a room: a task can only be published to onlookers if its fields externalize, and an
   ; ORG cannot.
   (obs)
-  (tar @excl [k structure|space] @object)
+  (tar @excl ^structure|^space)
   (sequence
 
     (stage
-      (role ?stk [k mail-stack] (within-space ?stk ?wp))
+      (role ?stk ^mail-stack (within-space ?stk ?wp))
       (effects
-        (if (not (stands [k reach] ?stk))
-            (then (maintain-proposal {@self go-to ?stk [k reach]})))))
+        (if (not (stands reach ?stk))
+            (then (maintain-proposal {@self go-to ?stk reach})))))
 
     (stage
       (effects (maintain-proposal {@self take-applications ?stk})))

@@ -12,8 +12,8 @@
 ; which he feels - and his yearly pay day. Called by every creation path: the founder pass,
 ; the immigrant arrival, and a birth.
 (define-func seed-carrying-cash-pile (?h)
-  (create-entity [k pile] (spatial ?h space /env)): ?carrying-cash-pile
-  (set-attr ?carrying-cash-pile content-kind [k coin])
+  (create-entity pile (spatial ?h space /env)): ?carrying-cash-pile
+  (set-attr ?carrying-cash-pile content-kind coin)
   (set-attr ?carrying-cash-pile count 0)
   (spatial-write ?carrying-cash-pile gripped-by ?h /env)
   (set-hidden ?carrying-cash-pile @true)
@@ -25,7 +25,7 @@
 (define-func pay-wage (?h)
   (if (alive ?h)
       (then
-        (for-each ?reg (env-entities [k employee-register])
+        (for-each ?reg (env-entities employee-register)
           (if (and (table-match (attr ?reg writing) worker (name ?h) level ?level)
                    (table-match income_by_level level ?level income ?income))
               (then (pile-add (attr ?h carrying-cash-pile) ?income)))))))
@@ -50,8 +50,8 @@
 (define-func price-to (?coins ?who)
   (any {?who class-situation ?class=@nothing})
   (switch (kind ?class)
-    (on [k upper] (* ?coins 4))
-    (on [k middle] (* ?coins 2))
+    (on upper (* ?coins 4))
+    (on middle (* ?coins 2))
     (else ?coins)))
 
 ; The money curve tunables (were the C++ money_cost_util constants). money_utility_scale

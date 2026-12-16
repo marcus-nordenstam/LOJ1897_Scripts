@@ -14,52 +14,52 @@
 ; Each category's particulars, how a man of average traits takes to each, and its weight when one
 ; is drawn: a birth's arbitrary love or hate, a study's shelf.
 (define-table drink_particulars (fields particular base draw)
-  (record [k beer]      0.4 1)
-  (record [k porter]    0.2 1)
-  (record [k gin]       0.1 1)
-  (record [k whisky]    0.2 1)
-  (record [k claret]    0.3 1)
-  (record [k tea-drink] 0.4 1)
-  (record [k coffee]    0.2 1)
-  (record [k lemonade]  0.2 1))
+  (record beer      0.4 1)
+  (record porter    0.2 1)
+  (record gin       0.1 1)
+  (record whisky    0.2 1)
+  (record claret    0.3 1)
+  (record tea-drink 0.4 1)
+  (record coffee    0.2 1)
+  (record lemonade  0.2 1))
 
 (define-table food_particulars (fields particular base draw)
-  (record [k roast-beef] 0.5 1)
-  (record [k mutton] 0.3 1)
-  (record [k pie] 0.4 1)
-  (record [k fish] 0.2 1)
-  (record [k oyster] 0.1 1)
-  (record [k curry] 0.0 1)
-  (record [k pickles] 0.1 1)
-  (record [k pudding] 0.4 1)
-  (record [k bread] 0.3 1)
-  (record [k cheese-food] 0.3 1))
+  (record roast-beef 0.5 1)
+  (record mutton 0.3 1)
+  (record pie 0.4 1)
+  (record fish 0.2 1)
+  (record oyster 0.1 1)
+  (record curry 0.0 1)
+  (record pickles 0.1 1)
+  (record pudding 0.4 1)
+  (record bread 0.3 1)
+  (record cheese-food 0.3 1))
 
 (define-table reading_particulars (fields particular base draw)
-  (record [k sermon-book] 0.2 1)
-  (record [k romance-novel] 0.2 1)
-  (record [k adventure-novel] 0.2 1)
-  (record [k detective-novel] 0.2 1)
-  (record [k scientific-romance] 0.2 1)
-  (record [k penny-dreadful] 0.2 1)
-  (record [k poetry-book] 0.2 1)
-  (record [k almanac] 0.2 1))
+  (record sermon-book 0.2 1)
+  (record romance-novel 0.2 1)
+  (record adventure-novel 0.2 1)
+  (record detective-novel 0.2 1)
+  (record scientific-romance 0.2 1)
+  (record penny-dreadful 0.2 1)
+  (record poetry-book 0.2 1)
+  (record almanac 0.2 1))
 
 ; What his class adds to meeting a particular.
 (define-table particular_class (fields particular class felt)
-  (record [k claret]    [k upper]   0.8)
-  (record [k claret]    [k middle]  0.3)
-  (record [k claret]    [k lower]  -0.3)
-  (record [k gin]       [k lower]   0.4)
-  (record [k gin]       [k upper]  -0.4)
-  (record [k beer]      [k lower]   0.2)
-  (record [k tea-drink] [k upper]   0.2)
-  (record [k tea-drink] [k middle]  0.2)
-  (record [k penny-dreadful] [k lower] 0.3)
-  (record [k penny-dreadful] [k upper] -0.4)
-  (record [k poetry-book] [k upper] 0.2)
-  (record [k oyster] [k upper] 0.4)
-  (record [k oyster] [k lower] -0.2))
+  (record claret    upper   0.8)
+  (record claret    middle  0.3)
+  (record claret    lower  -0.3)
+  (record gin       lower   0.4)
+  (record gin       upper  -0.4)
+  (record beer      lower   0.2)
+  (record tea-drink upper   0.2)
+  (record tea-drink middle  0.2)
+  (record penny-dreadful lower 0.3)
+  (record penny-dreadful upper -0.4)
+  (record poetry-book upper 0.2)
+  (record oyster upper 0.4)
+  (record oyster lower -0.2))
 
 ; The chance a man is born with a fondness, and apart from it an aversion.
 (define-const k-sensitivity-chance 0.3)
@@ -99,20 +99,20 @@
 ; @self meets ?kind in his own ?act: his taste for it moves, and a sensitivity he holds toward it is
 ; felt at once - delight or disgust, caused by the act and by the sensitivity.
 (define-func meet-particular (?kind ?act)
-  (feel-stance ?kind [k warmth] (particular-felt ?kind) ?act)
+  (feel-stance ?kind warmth (particular-felt ?kind) ?act)
   (bind (sensitivity-to fondness ?kind) ?fond)
   (if (substantial ?fond)
-      (then (feel [k joy] ?act k-sensitivity-weight @false k-sensitivity-delight-hours @nothing ?act ?fond)))
+      (then (feel joy ?act k-sensitivity-weight @false k-sensitivity-delight-hours @nothing ?act ?fond)))
   (bind (sensitivity-to aversion ?kind) ?averse)
   (if (substantial ?averse)
-      (then (feel [k disgust] ?act k-sensitivity-weight @false k-sensitivity-disgust-hours @nothing ?act ?averse))))
+      (then (feel disgust ?act k-sensitivity-weight @false k-sensitivity-disgust-hours @nothing ?act ?averse))))
 
 ; @self sees ?doer at ?act on a thing of ?kind: an aversion he holds toward it angers him at ?doer,
 ; caused by the act and by the aversion - his pet peeve.
 (define-func witness-aversion (?doer ?kind ?act)
   (bind (sensitivity-to aversion ?kind) ?averse)
   (if (substantial ?averse)
-      (then (feel [k anger] ?doer k-sensitivity-weight @false k-sensitivity-anger-hours @nothing ?act ?averse))))
+      (then (feel anger ?doer k-sensitivity-weight @false k-sensitivity-anger-hours @nothing ?act ?averse))))
 
 ; One particular of any category, a category as likely as another.
 (define-func draw-particular ()
@@ -132,7 +132,7 @@
 (define-func what-bar-room (?pub)
   (bind @nothing ?bar)
   (for-each ?room (spatial (premises-place ?pub) rooms /env)
-    (if (is-a ?room [k bar-room])
+    (if (is-a ?room bar-room)
         (then (bind ?room ?bar) (break))))
   ?bar)
 
@@ -140,11 +140,11 @@
 ; bartender's service - a man takes one and drinks it. Filled with the town, and every night again
 ; where a glass stands empty.
 (define-func /nightly restock-bars ()
-  (for-each ?pub (env-entities [k pub-building])
+  (for-each ?pub (env-entities pub-building)
     (what-bar-room ?pub): ?bar
     (if (substantial ?bar)
         (then
-          (for-each ?glass (spatial ?bar contents [k drinking-glass] /env)
+          (for-each ?glass (spatial ?bar contents drinking-glass /env)
             (if (and (empty (spatial ?glass grip /env)) (unsubstantial (spatial ?glass gripped-by /env)))
                 (then (fill-glass ?glass (table-sample-weighted drink_particulars particular draw)))))))))
 
@@ -155,23 +155,23 @@
 
 (define-func /nightly restock-venues ()
   (rng-stream venues)
-  (for-each ?pub (env-entities [k pub-building])
+  (for-each ?pub (env-entities pub-building)
     (what-bar-room ?pub): ?bar
     (if (substantial ?bar)
         (then
           (bind @nothing ?larder)
           (bind @nothing ?till)
-          (for-each ?pile (spatial ?bar contents [k pile] /env)
-            (if (attr-is ?pile content-kind [k food]) (then (bind ?pile ?larder)))
-            (if (attr-is ?pile content-kind [k coin]) (then (bind ?pile ?till))))
+          (for-each ?pile (spatial ?bar contents pile /env)
+            (if (attr-is ?pile content-kind food) (then (bind ?pile ?larder)))
+            (if (attr-is ?pile content-kind coin) (then (bind ?pile ?till))))
           (if (unsubstantial ?larder)
-              (then (create-entity [k pile] ?bar): ?larder
-                    (set-attr ?larder content-kind [k food])))
+              (then (create-entity pile ?bar): ?larder
+                    (set-attr ?larder content-kind food)))
           (set-attr ?larder count k-venue-servings)
           (set-attr ?larder dish (table-sample-weighted food_particulars particular draw))
           (if (unsubstantial ?till)
-              (then (create-entity [k pile] ?bar): ?till
-                    (set-attr ?till content-kind [k coin])
+              (then (create-entity pile ?bar): ?till
+                    (set-attr ?till content-kind coin)
                     (set-attr ?till count 0)))))))
 
 ; How strongly @self is drawn to ?drink-kind at the bar: his warmth toward it, and an alcoholic

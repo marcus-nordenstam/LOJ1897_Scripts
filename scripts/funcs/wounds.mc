@@ -6,13 +6,13 @@
 ; ----------------------------------------------------------------------------
 
 (define-table wound_healing (fields wound soreness heal-days scars)
-  (record [k bruise]         0.04 14 0)
-  (record [k ligature-mark]  0.05 10 0)
-  (record [k bite-wound]     0.05 14 0)
-  (record [k blunt-wound]    0.06 21 0)
-  (record [k slash-wound]    0.07 28 1)
-  (record [k puncture-wound] 0.08 42 1)
-  (record [k burn-wound]     0.08 42 1))
+  (record bruise         0.04 14 0)
+  (record ligature-mark  0.05 10 0)
+  (record bite-wound     0.05 14 0)
+  (record blunt-wound    0.06 21 0)
+  (record slash-wound    0.07 28 1)
+  (record puncture-wound 0.08 42 1)
+  (record burn-wound     0.08 42 1))
 
 ; True when ?wound on ?part has healed: its heal-days have passed since the part was wounded.
 (define-func wound-healed (?part ?wound)
@@ -24,11 +24,11 @@
 
 ; A healed wound leaves its part, and a scar where it scars.
 (define-func /nightly heal-wounds ()
-  (for-each ?body (env-entities [k human])
+  (for-each ?body (env-entities human)
     (for-each ?part (spatial ?body parts /env)
       (for-each ?wound (attr-values ?part blemish)
         (if (wound-healed ?part ?wound)
             (then
               (remove-attr-item ?part blemish ?wound)
               (if (wound-scars ?wound)
-                  (then (add-attr-item-unique ?part blemish [k scar])))))))))
+                  (then (add-attr-item-unique ?part blemish scar)))))))))

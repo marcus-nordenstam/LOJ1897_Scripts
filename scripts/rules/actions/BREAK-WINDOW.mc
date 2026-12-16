@@ -7,9 +7,9 @@
 (action {@self BREAK-WINDOW ?win}:?BREAK-WINDOW
   (flags happening)
   (motor body-motor)
-  (track-skill-level [k illicit])
-  (tar [k window] @object) (duration (seconds 1 min))
+  (track-skill-level illicit)
+  (tar ^window) (duration (seconds 1 min))
   (effects
     (check (spatial @self can-reach ?win /env))
-    (set-attr ?win integrity [k broken])
+    (set-attr ?win integrity broken)
     (set-outcome ?BREAK-WINDOW /succ)))

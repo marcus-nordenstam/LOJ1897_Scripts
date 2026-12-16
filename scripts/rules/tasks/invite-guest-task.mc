@@ -19,7 +19,7 @@
 
 (task {@self invite-guest ?guest ?occ}:?invite-guest
   (belief-timeout 15 min)
-  (preconditions (knows-thing-in [k outgoing-mail-stack] (any <what-home @self>)))
+  (preconditions (knows-thing-in outgoing-mail-stack (any <what-home @self>)))
   (flags preparatory)
   ; Ending at home with the letter it penned still in hand, once he is no longer writing it: a written
   ; one he posts into his out stack, and that posting is the invitation done; a blank one he sets down
@@ -52,7 +52,7 @@
           (effects
             (if (bb-any ?invite-guest bbk-letter)
                 (then (bind (bb-read ?invite-guest bbk-letter) ?ltr))
-                (else (maintain-proposal {@self CREATE-ENTITY [k invitation-letter]}:?CREATE-ENTITY
+                (else (maintain-proposal {@self CREATE-ENTITY invitation-letter}:?CREATE-ENTITY
                         [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
                                    (bb-write ?invite-guest bbk-letter ?ltr)])))))
 
@@ -80,7 +80,7 @@
                                                      [/addressee ?guest-name /address ?guest-address])})))))
 
         (stage
-          (role ?out [k outgoing-mail-stack] (within-place ?out ?my-home))
+          (role ?out ^outgoing-mail-stack (within-place ?out ?my-home))
           (effects (maintain-proposal {@self send-mail ?ltr ?out})))
 
         (stage
@@ -92,7 +92,7 @@
 (define-func desk-spot (?item ?place)
   (bind @fail ?best)
   (for-each ?room (spatial ?place rooms)
-    (for-each ?desk (spatial ?room contents [k writing-desk])
+    (for-each ?desk (spatial ?room contents writing-desk)
       (bind (nearer-top-spot ?item ?desk ?best) ?best)))
   ?best)
 
@@ -100,6 +100,6 @@
 (define-func out-stack-in (?place)
   (bind @nothing ?found)
   (for-each ?room (spatial ?place rooms)
-    (for-each ?stack (spatial ?room contents [k outgoing-mail-stack])
+    (for-each ?stack (spatial ?room contents outgoing-mail-stack)
       (bind ?stack ?found)))
   ?found)

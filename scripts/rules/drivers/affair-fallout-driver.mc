@@ -41,14 +41,14 @@
   (declare-utility want)
 
   ; The unfaithful partner: a spouse or lover of the actor's.
-  (role ?partner {?partner isa [k human], condition [k alive]}
+  (role ?partner {?partner isa human, condition alive}
     {@self spouse|lover ?partner}
     (select (policy first-match))
     ; The interloper: the third-party lover the actor believes ?partner keeps -
     ; a JOIN role over the actor's OWN beliefs (no mind peek). Excludes
     ; ?partner's known spouse; the role machinery never casts @self. No known
     ; affair -> no activation, and the fallout never rolls.
-    (role ?interloper {?interloper isa [k human], condition [k alive]}
+    (role ?interloper {?interloper isa human, condition alive}
       {?partner lover ?interloper}
       -{?partner spouse ?interloper}
       (select (policy first-match))
@@ -58,9 +58,9 @@
       ; since exposing the affair would advertise the motive.
       ; Divorce: the husband's remedy alone; the proper / high-decorum are likeliest to cut
       ; the tie. Once put away there is no spouse left to divorce.
-      (belief {@self emotion [k anger] ?partner}
+      (belief {@self emotion anger ?partner}
                   {@self spouse ?partner}
-                  {@self gender [k male]}
+                  {@self gender male}
                   {@self decorum ?decorum}
                   -{@self intent {@self kill ?partner}}
                   -{@self intent {@self kill ?interloper}}

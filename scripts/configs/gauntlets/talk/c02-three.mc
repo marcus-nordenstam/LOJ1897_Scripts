@@ -35,18 +35,18 @@
 (define-func c02-startup ()
   (seed_property)
   (talk-first-home): ?home
-  (make-human ?home [k lower] [k male]): ?first
+  (make-human ?home lower male): ?first
   (setup-cast first ?first)
-  (make-human ?home [k lower] [k male]): ?second
+  (make-human ?home lower male): ?second
   (setup-cast second ?second)
-  (make-human ?home [k lower] [k female]): ?cook
+  (make-human ?home lower female): ?cook
   (setup-cast cook ?cook)
   (talk-far-home ?home): ?far-home
-  (make-human ?far-home [k lower] [k male]): ?first-u
+  (make-human ?far-home lower male): ?first-u
   (setup-cast first-u ?first-u)
-  (make-human ?far-home [k lower] [k male]): ?second-u
+  (make-human ?far-home lower male): ?second-u
   (setup-cast second-u ?second-u)
-  (make-human ?far-home [k lower] [k female]): ?cook-u
+  (make-human ?far-home lower female): ?cook-u
   (setup-cast cook-u ?cook-u)
   (initialize-minds)
   (talk-household ?home)

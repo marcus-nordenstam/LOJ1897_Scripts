@@ -9,6 +9,6 @@
   (belief-timeout 1 min)
   (duration 0.5)
   (motor eyes-motor)
-  (tar @excl [k physical-object] @object)
+  (tar @excl ^physical-object)
   (effects
     (set-outcome ?FIND /succ)))

@@ -46,8 +46,8 @@
         (else (* k-circadian-amp (/ (- ?u k-hours-per-day) k-circadian-ramp-hours)))))
 
 (define-func emit-body-bands (?sleepiness ?appetite)
-  (mint-band {@self alertness} ?sleepiness [k sleepy] k-sleepy-min [k tired] k-tired-min [k alert] -1)
-  (mint-band {@self satiety} ?appetite [k famished] k-famished-min [k hungry] k-hungry-min [k sated] -1))
+  (mint-band {@self alertness} ?sleepiness sleepy k-sleepy-min tired k-tired-min alert -1)
+  (mint-band {@self satiety} ?appetite famished k-famished-min hungry k-hungry-min sated -1))
 
 ; The band a drive ?v stands in - 0 below ?low, 1 below ?high, 2 above - as mint-band settles
 ; it: within the dead band of a threshold it keeps the band ?was.
@@ -311,7 +311,7 @@
       (then
         (for-each ?participant (talk-participants ?talk)
           (if (neq ?participant @self)
-              (then (bind (+ ?sum (* 0.5 (+ 1.0 (stance ?participant [k warmth])))) ?sum)
+              (then (bind (+ ?sum (* 0.5 (+ 1.0 (stance ?participant warmth)))) ?sum)
                     (bind (+ ?count 1.0) ?count))))))
   (cond (case (> ?count 0.0) (/ ?sum ?count))
         (else 0.5)))
@@ -328,13 +328,13 @@
 
 (define-func run-leisure-drives (?hours ?act)
   (eq ?act SLEEP): ?asleep
-  (min ?hours (/ (construed-minutes [k toil-act]) k-minutes-per-hour)): ?toil
-  (min ?hours (/ (construed-minutes [k rest-act]) k-minutes-per-hour)): ?rest
-  (min ?hours (/ (construed-minutes [k play-act]) k-minutes-per-hour)): ?play
-  (min ?hours (/ (construed-minutes [k social-act]) k-minutes-per-hour)): ?social
-  (min ?hours (/ (construed-minutes [k sensual-act]) k-minutes-per-hour)): ?sensual
-  (min ?hours (/ (construed-minutes [k devotion-act]) k-minutes-per-hour)): ?devotion
-  (min ?hours (/ (construed-minutes [k exertion-act]) k-minutes-per-hour)): ?exertion
+  (min ?hours (/ (construed-minutes toil-act) k-minutes-per-hour)): ?toil
+  (min ?hours (/ (construed-minutes rest-act) k-minutes-per-hour)): ?rest
+  (min ?hours (/ (construed-minutes play-act) k-minutes-per-hour)): ?play
+  (min ?hours (/ (construed-minutes social-act) k-minutes-per-hour)): ?social
+  (min ?hours (/ (construed-minutes sensual-act) k-minutes-per-hour)): ?sensual
+  (min ?hours (/ (construed-minutes devotion-act) k-minutes-per-hour)): ?devotion
+  (min ?hours (/ (construed-minutes exertion-act) k-minutes-per-hour)): ?exertion
   ; Leisure of several kinds at once (a meal is sensual and social) eases him once: never for more
   ; than the span.
   (min ?hours (+ ?play ?sensual ?social ?devotion ?exertion)): ?leisure

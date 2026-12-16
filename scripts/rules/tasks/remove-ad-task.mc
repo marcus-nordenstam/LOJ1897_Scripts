@@ -14,21 +14,21 @@
 (task {@self remove-ad ?org ?job}:?remove-ad
   (belief-timeout 15 min)
   (aspect labour)
-  (tar [k org] @object)
-  (aux [k job] @object)
+  (tar ^org)
+  (aux ^job)
   (sequence
-    (role ?board [k church-building] (select (score (near @self ?board)) (policy roulette unknown-last))
+    (role ?board ^church-building (select (score (near @self ?board)) (policy roulette unknown-last))
 
       (stage
         (effects
-          (if (not (stands [k reach] ?board))
-              (then (maintain-proposal {@self go-to ?board [k reach]})))))
+          (if (not (stands reach ?board))
+              (then (maintain-proposal {@self go-to ?board reach})))))
 
       (stage
         (effects
           (for-each ?WRITE (every {@self WRITE ? ? /succ})
             (bind ?WRITE.target ?ad)
-            (if (and (is-a ?ad [k job-posting])
+            (if (and (is-a ?ad job-posting)
                      (spatial @self can-reach ?ad /env))
                 (then (maintain-proposal {@self DESTROY-ENTITY ?ad})
                       (break))))))
@@ -38,8 +38,8 @@
       (stage
         (role ?reg {?org employee-register ?reg})
         (effects
-          (if (not (stands [k reach] ?reg))
-              (then (maintain-proposal {@self go-to ?reg [k reach]})))))
+          (if (not (stands reach ?reg))
+              (then (maintain-proposal {@self go-to ?reg reach})))))
       (stage
         (belief {?org employee-register ?reg}
                     (spatial @self can-reach ?reg /env))

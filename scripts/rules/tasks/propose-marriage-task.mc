@@ -6,7 +6,7 @@
 
 (task {@self propose-marriage ?partner}:?propose-marriage
   (belief-timeout 15 min)
-  (tar [k human] @object)
+  (tar ^human)
   (flags preparatory)
   (preemptive-or
     (try

@@ -5,7 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (driver linger-driver
-  (belief {@self satiety [k sated]}:?satiety
-    (belief ?part {@self take-part ? [k diner]}:?part
+  (belief {@self satiety sated}:?satiety
+    (belief ?part {@self take-part ? diner}:?part
       (declare-utility want fallback)
       (effects (maintain-proposal {@self attend ?part.target} /quit-trying-on-fail [/activity ?part.target])))))

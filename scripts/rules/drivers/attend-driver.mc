@@ -27,7 +27,7 @@
     ; Desirability within the tier: 0 bedridden, a floor for a kill-driven crasher, else
     ; the warmth-scaled guest base.
     (declare-utility errand (cond
-                      (case {@self physical-mobility [k bedridden]} 0)
+                      (case {@self physical-mobility bedridden} 0)
                       (case {@self intent {@self kill ?}} (max k-attend-crasher-value
                                                              (attend-guest-scaled ?occ)))
                       (else (attend-guest-scaled ?occ))))
@@ -49,4 +49,4 @@
 (define-func attend-guest-scaled (?occ)
   (any {?occ host ?host})
   (* k-attend-guest-base
-     (+ 1.0 (* 0.2 (stance-band ?host [k warmth])))))
+     (+ 1.0 (* 0.2 (stance-band ?host warmth)))))

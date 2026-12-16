@@ -26,10 +26,10 @@
 ; the spouse in the room (the cue to peel away). Needs somewhere private to go.
 (driver tryst-slip-driver
   (cooldown 1 d try-once)
-  (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
+  (belief {@self age-band young-adult|middle-aged|mature|elderly}
               {@self lover ?}
     (role ?paramour (spatial ?paramour co-located-building @self)
-                    {?paramour isa [k human], condition [k alive]}
+                    {?paramour isa human, condition alive}
                     {@self lover ?paramour}
                     -{@self spouse ?paramour}
       ; A room in @self's building @self BELIEVES holds no third party - only @self and the
@@ -37,7 +37,7 @@
       ; truth), but who is IN one is a belief read: a cheater slips into a room he THINKS is
       ; empty, and walking in on someone is the story. No private room -> no slip.
       (role ?room (spatial (spatial @self building) rooms /env)
-                  (not (spatial ?room contents [k human] @self ?paramour))
+                  (not (spatial ?room contents human @self ?paramour))
                   (select (policy first-match))
         (when (or (not (spatial ?paramour co-located @self))
                   (spouse-co-located)))
@@ -50,10 +50,10 @@
 ; lover @self BELIEVES shares his room (the location co-location role filter).
 (driver affair-consummate-driver
   (cooldown 1 d try-once)
-  (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
+  (belief {@self age-band young-adult|middle-aged|mature|elderly}
               {@self lover ?}
     (role ?paramour (spatial ?paramour co-located @self /env)
-                    {?paramour isa [k human], condition [k alive]}
+                    {?paramour isa human, condition alive}
                     {@self lover ?paramour}
                     -{@self spouse ?paramour}
       ; Discretion: not in the same ROOM as the wronged spouse; an unmarried cheater has

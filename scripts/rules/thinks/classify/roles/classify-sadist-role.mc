@@ -7,4 +7,4 @@
     (effects
       (mint-band {@self role}
         (>= ?sadism k-sadist-role-min)
-        [k sadist-role] 0.5))))
+        sadist-role 0.5))))

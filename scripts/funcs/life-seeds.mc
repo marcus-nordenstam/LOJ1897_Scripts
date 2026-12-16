@@ -35,9 +35,9 @@
 ; How often a match is a love match, by class: the middling and labouring sort chose, the propertied
 ; matched more by family arrangement.
 (define-table match_love_chance (fields class chance)
-  (record [k upper]  0.35)
-  (record [k middle] 0.6)
-  (record [k lower]  0.7))
+  (record upper  0.35)
+  (record middle 0.6)
+  (record lower  0.7))
 
 (define-const k-match-love-chance-unknown 0.6)
 
@@ -125,13 +125,13 @@
       (seed-kin-history ?person ?bond))
     (case (substantial (any {@self spouse|fiancee|lover ?person}))
       (seed-courtship ?person (match-love-drawn) ?bond))
-    (else (feel-stance ?person [k warmth] (* k-seated-fit-warmth-felt (fit ?person)) ?bond))))
+    (else (feel-stance ?person warmth (* k-seated-fit-warmth-felt (fit ?person)) ?bond))))
 
 ; seed-wedding ?bride ?day - the wedding her family set for ?day: an occasion she hosts at her home,
 ; held on that day's occasion hours, as she would plan it.
 (define-func seed-wedding (?bride ?day)
   (enter-mind ?bride)
-  (o /invent [k wedding]): ?sw-wedding
+  (o /invent wedding): ?sw-wedding
   (begin-belief {?sw-wedding host @self})
   (bind (any <what-home @self>) ?sw-home)
   (if (substantial ?sw-home)
@@ -156,15 +156,15 @@
 (define-func seed-founding-matches (?first-day ?days)
   (next-lived-date (time date)): ?sfm-first
   (bind 0 ?sfm-n)
-  (for-each ?unit (env-entities [k unit])
+  (for-each ?unit (env-entities unit)
     (bind @nothing ?sfm-groom)
     (bind @nothing ?sfm-bride)
-    (for-each ?h (env-entities [k human])
+    (for-each ?h (env-entities human)
       (if (spatial ?h unit ?unit /env)
           (then
-            (if (and (unsubstantial ?sfm-groom) (= (attr ?h gender) [k male]))
+            (if (and (unsubstantial ?sfm-groom) (= (attr ?h gender) male))
                 (then (bind ?h ?sfm-groom)))
-            (if (and (unsubstantial ?sfm-bride) (= (attr ?h gender) [k female]))
+            (if (and (unsubstantial ?sfm-bride) (= (attr ?h gender) female))
                 (then (bind ?h ?sfm-bride))))))
     (if (and (substantial ?sfm-groom) (substantial ?sfm-bride))
         (then

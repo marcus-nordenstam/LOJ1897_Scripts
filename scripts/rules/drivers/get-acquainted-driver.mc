@@ -27,9 +27,9 @@
                                       [/cost (pursuit-cost ?stranger)]))))
       (try
         (when (unsubstantial (any {@self get-acquainted ?})) (poll (not (awaiting-acquaintance))))
-        (role ?other (spatial (spatial @self space) contents [k human] /nearest
+        (role ?other (spatial (spatial @self space) contents human /nearest
                               /perceived-within k-acquaint-perceived-seconds)
-                     {?other isa [k human], condition [k alive]}
+                     {?other isa human, condition alive}
                      (neq ?other @self)
                      (acquaint-here ?other)
                      -{@self acquaintance ?other}
@@ -52,7 +52,7 @@
 ; read it, so a man who walks over to a stranger keeps at it until the stranger leaves his sight or space.
 (define-func acquaint-here (?other)
   (bind @false ?here)
-  (for-each ?seen (spatial (spatial @self space) contents [k human] /perceived-within k-acquaint-perceived-seconds)
+  (for-each ?seen (spatial (spatial @self space) contents human /perceived-within k-acquaint-perceived-seconds)
     (if (eq ?seen ?other)
         (then (bind @true ?here) (break))))
   (and ?here (in-sight ?other)))

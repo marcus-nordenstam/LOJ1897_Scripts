@@ -12,8 +12,8 @@
   ; (population-pressure) is an AMBIENT SCALAR, as in admit-immigrant-driver: it names no object.
   (lint-waive env-read-outside-action)
   (belief {@self openness ?openness}
-              {@self isa [k human], condition [k alive]}
-              {@self age-band [k youth|young-adult|middle-aged]}
+              {@self isa human, condition alive}
+              {@self age-band youth|young-adult|middle-aged}
               -{@self own ?}
     (when (latch-eval (chance (* 0.00125 (+ 0.5 ?openness) (population-pressure)))))
     (declare-utility errand)

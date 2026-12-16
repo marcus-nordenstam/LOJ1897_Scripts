@@ -20,11 +20,11 @@
   ; lover / prototype role filters). The mint-band hysteresis makes a same-band value a no-op.
   (rng-stream behaviour)
 
-  (role ?other {?other gender [k female]}
+  (role ?other {?other gender female}
                {?other spouse ?}
                (or {?other lover ? /ever}
-                   {?other prototype [k fallen-woman]})
+                   {?other prototype fallen-woman})
 
     (effects
       (mint-band-about {?other prototype} (prob {?other lover ? /ever})
-        [k fallen-woman] 0.5))))
+        fallen-woman 0.5))))

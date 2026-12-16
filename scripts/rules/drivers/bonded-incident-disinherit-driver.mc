@@ -46,8 +46,8 @@
 
   (belief  {@self compassion ?compassion}
               {@self narcissism ?narcissism}
-              {@self isa [k human], condition [k alive]}
-    (role ?victim {?victim isa [k human], condition [k alive]}
+              {@self isa human, condition alive}
+    (role ?victim {?victim isa human, condition alive}
                   {@self child ?victim}
 
       ; Grounds, not a floor: mild standing disregard (dislike / disdain) admits the cut

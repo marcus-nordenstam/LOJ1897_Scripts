@@ -31,10 +31,10 @@
 
 ; (debug-befriend ?other) - @self likes ?other, and talked with him a day ago: the whole past talk.
 (define-func debug-befriend (?other)
-  (feel-stance ?other [k warmth] k-seated-friend-warmth-felt)
+  (feel-stance ?other warmth k-seated-friend-warmth-felt)
   (bind (- (time seconds) (seconds k-seated-friend-talk-days d)) ?talked)
   (setup-as-of ?talked
-    (bind (o /invent [k talk]) ?talk)
+    (bind (o /invent talk) ?talk)
     (debug-seat-talk ?talk ?other ?talked)
     (end-belief {?talk participant ?other})
     (end-belief {?talk participant @self})))
@@ -43,9 +43,9 @@
 ; ago.
 (define-func debug-befriend-closely (?other)
   (debug-befriend ?other)
-  (feel-stance ?other [k warmth] k-seated-close-warmth-felt)
-  (feel-stance ?other [k care] k-seated-close-care-felt)
-  (feel-stance ?other [k trust] k-seated-close-trust-felt))
+  (feel-stance ?other warmth k-seated-close-warmth-felt)
+  (feel-stance ?other care k-seated-close-care-felt)
+  (feel-stance ?other trust k-seated-close-trust-felt))
 
 ; (seat-bond ?bond ?person) - @self comes to hold ?person in the bond ?bond, as the dialogue harness
 ; seats the player in a tie group and a gauntlet seats its cast: a friend or a close friend by the
@@ -81,9 +81,9 @@
              (not (slighted-in ?lines ?other)))
         (then
           (bind (* k-talk-warmth-felt (/ (+ 1.0 (fit ?other)) 2.0)) ?felt)
-          (feel-stance ?other [k warmth] ?felt ?part)
+          (feel-stance ?other warmth ?felt ?part)
           (if (substantial (any {@self friend ?other}))
-              (then (feel-stance ?other [k care] (* k-friend-care-share ?felt) ?part)))))))
+              (then (feel-stance ?other care (* k-friend-care-share ?felt) ?part)))))))
 
 ; (said-to-in ?lines ?speaker ?listener ?talk) - one of the logged ?lines is ?speaker's, to ?listener or
 ; to ?talk.
@@ -178,7 +178,7 @@
 ; (averse-to ?other) - @self is angry at ?other or fears him, or dislikes, detests, despises, wishes him
 ; ill or dreads him: he starts nothing social with him, and turns his hail down (answer-hail-driver.mc).
 (define-func averse-to (?other)
-  (or (> (sum-over ?e {@self emotion [k anger|fear] ?other} (emotion-intensity ?e)) k-felt-floor)
+  (or (> (sum-over ?e {@self emotion anger|fear ?other} (emotion-intensity ?e)) k-felt-floor)
       (substantial (any {@self dislike|detest|despise|wish-ill|dread|terror ?other}))))
 
 ; (hours-at ?place) - the hours of the last day in which an act of @self's he remembers was placed in

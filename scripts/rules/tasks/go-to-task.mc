@@ -25,7 +25,7 @@
 
 ; A destination go-to cannot take: a room or an exterior space, which he goes INTO.
 (define-func go-into-space (?dest)
-  (flip (is-spot ?dest) @false (and (is-a ?dest [k space]) (not (is-a ?dest [k unit])))))
+  (flip (is-spot ?dest) @false (and (is-a ?dest space) (not (is-a ?dest unit)))))
 
 ; No box for it, seen or remembered: unseen, or a placed thing out of his sight.
 (define-func go-boxless (?dest)
@@ -46,7 +46,7 @@
 ; ?dest is a man @self is with and has in sight, and no stance is free by him.
 (define-func go-no-room (?dest ?proximity)
   (cond (case (is-spot ?dest) @false)
-        (case (is-a ?dest [k human]) (and (spatial ?dest co-located @self /env)
+        (case (is-a ?dest human) (and (spatial ?dest co-located @self /env)
                                           (go-in-sight ?dest)
                                           (not (is-spot (proximity-spot ?proximity ?dest)))))
         (else @false)))
@@ -54,7 +54,7 @@
 ; Where he heads for ?dest out of his sight, claiming nothing: the box he holds for a thing, else a
 ; point in the space it is in - a unit has no floor of its own to head for.
 (define-func go-sight-spot (?dest)
-  (cond (case (and (not (is-a ?dest [k space])) (substantial (tolerate (spatial ?dest bounds))))
+  (cond (case (and (not (is-a ?dest space)) (substantial (tolerate (spatial ?dest bounds))))
               (go-travel-spot ?dest))
         (case (substantial (tolerate (spatial ?dest space)): ?gss-space) (travel-spot ?gss-space))
         (else @fail)))
@@ -78,7 +78,7 @@
 (define-func go-arrived (?dest ?proximity ?go-to)
   (and (stands ?proximity ?dest)
        (cond (case (is-spot ?dest) @true)
-             (case (not (is-a ?dest [k human])) @true)
+             (case (not (is-a ?dest human)) @true)
              (else (substantial (any {@self WALK|RUN ? /succ /caused_by ?go-to}))))))
 
 ; A spot nearer him than this, across the floor, he walks to however pressed he is: a few strides
@@ -94,7 +94,7 @@
 ; He faces ?dest; a spot, or a thing he stands on, has nothing to face.
 (define-func go-faces (?dest ?proximity)
   (cond (case (is-spot ?dest) @true)
-        (case (eq ?proximity [k on-spot]) @true)
+        (case (eq ?proximity on-spot) @true)
         (else (is-facing ?dest))))
 
 (task {@self go-to ?dest ?proximity}:?go-to
@@ -104,8 +104,8 @@
   (success-cond (and (go-arrived ?dest ?proximity ?go-to) (go-faces ?dest ?proximity)))
   (failure-cond (or (go-unplaceable ?dest ?go-to) (go-no-room ?dest ?proximity)))
   (init
-    (check (or (is-spot ?dest) (is-a ?dest [k thing])))
-    (check (is-a ?proximity [k proximity]))
+    (check (or (is-spot ?dest) (is-a ?dest thing)))
+    (check (is-a ?proximity proximity))
     (check (not (go-into-space ?dest))))
   (preemptive-or
     (try (role ?space (spatial ?dest space)
@@ -134,8 +134,8 @@
          (effects (maintain-proposal {@self WALK ?spot})))))
 
 (define-func proximity-spot (?proximity ?dest)
-  (cond (case (eq ?proximity [k on-spot]) ?dest)
-        (case (is-a ?dest [k human]) (stand-spot-before ?dest))
+  (cond (case (eq ?proximity on-spot) ?dest)
+        (case (is-a ?dest human) (stand-spot-before ?dest))
         (else (what-stand-spot-in-reach ?dest))))
 
 ; Where @self stands to face a man: the free floor before his front nearest him, else beside him

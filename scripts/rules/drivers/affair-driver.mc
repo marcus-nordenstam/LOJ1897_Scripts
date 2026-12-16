@@ -33,12 +33,12 @@
   ;; non-belief filter and lives in the (when ...) clause below.
   (belief {@self compassion ?compassion}
               {@self infidelity-disposition ?infidelity-disposition}
-              {@self age-band [k young-adult|middle-aged|mature|elderly]}
+              {@self age-band young-adult|middle-aged|mature|elderly}
               {@self spouse ?}
               -{@self lover ?}
               {@self age-band ?peer_band}
-    (role ?lover {?lover isa [k human], condition [k alive]}
-                 {?lover age-band [k young-adult|middle-aged|mature|elderly]}
+    (role ?lover {?lover isa human, condition alive}
+                 {?lover age-band young-adult|middle-aged|mature|elderly}
                  ; the paramour must NOT be @self's own spouse (a third party).
                  -{@self spouse ?lover}
                  ; the affair ignites with a known third party (social tie).

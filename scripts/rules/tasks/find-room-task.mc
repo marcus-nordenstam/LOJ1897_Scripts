@@ -11,7 +11,7 @@
 (task {@self find-room ?room ?place}:?find-room
   (belief-timeout 30 min)
   (tar ?)
-  (aux [k building|unit] @object)
+  (aux ^building|^unit)
   (flags preparatory)
   (init (check (one-premises ?place)))
   (success-cond (find-room-known ?room ?place))

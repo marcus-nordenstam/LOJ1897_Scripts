@@ -9,7 +9,7 @@
 (task {@self tell-gossip ?friend}:?tell-gossip
   (belief-timeout 15 min)
   (construed-act social-act chat-act)
-  (tar @excl [k human] @object)
+  (tar @excl ^human)
   (lint-waive task-no-preparation)
   (success-cond (empty (gossip-for ?friend)))
   (stable-or

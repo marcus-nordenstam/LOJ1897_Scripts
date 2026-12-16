@@ -27,14 +27,14 @@
 ; mints from its shift line, and what the officer holds of the seat he keeps.
 (define-func stamp-shift-hours (?job ?job-kind ?ssh-shift)
   (do
-    (flip (table-match occupation_shifts job ?job-kind) ?job-kind [k job]): ?ssh-key
+    (flip (table-match occupation_shifts job ?job-kind) ?job-kind job): ?ssh-key
     (for-each-row occupation_shifts
         [/job ?ssh-j] [/shift-id ?ssh-sid] [/working-hours ?ssh-hours]
       (if (and (= ?ssh-j ?ssh-key) (= ?ssh-sid ?ssh-shift))
           (then (begin-belief {?job working-hours ?ssh-hours}))))))
 
 (define-func draw-shift (?job-kind)
-  (flip (table-match occupation_shifts job ?job-kind) ?job-kind [k job]): ?key
+  (flip (table-match occupation_shifts job ?job-kind) ?job-kind job): ?key
   (bind 0 ?top)
   (for-each-row occupation_shifts [/job ?j] [/shift-id ?sid]
     (if (and (= ?j ?key) (> ?sid ?top))

@@ -9,14 +9,14 @@
 
 (task {@self find-person ?person ?place}:?find-person
   (belief-timeout 2 h)
-  (tar [k human] @object)
+  (tar ^human)
   (aux ?)
   (flags preparatory)
   (success-cond (or (and (substantial ?place) (within-place ?person ?place))
                     (and (unsubstantial ?place) (placed ?person))))
   (preemptive-or
     (try (when (substantial (any {@self obligation {@self report-crime ?} ?}))
-               (substantial (any {?person game-role [k player]})))
+               (substantial (any {?person game-role player})))
          (effects (observe /omniscient (the-player))))
     (try (belief (substantial ?place) (not (premises-searched ?place ?find-person))
            (effects (maintain-proposal {@self wander ?place} /tolerate-fail))))

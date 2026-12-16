@@ -42,13 +42,13 @@
     ; The craved beloved - the durable REASON; capture the crave belief as the
     ; /caused_by anchor (read, never re-minted, so the drive fades when the crave does).
     ; (policy first-match) binds ONE, so a multi-crave actor pursues a single victim.
-    (role ?beloved {?beloved isa [k human], condition [k alive]}
+    (role ?beloved {?beloved isa human, condition alive}
       {@self crave ?beloved}:?crave_bond
       (select (policy first-match))
 
       ; The victim: the beloved's spouse, else lover (read in @self's own mind), else the
       ; beloved themselves - a living one.
-      (role ?victim {?victim isa [k human], condition [k alive]}
+      (role ?victim {?victim isa human, condition alive}
                     (or {?beloved spouse|lover ?victim} {@self crave ?victim})
                     (select (score (cond (case (any {?beloved spouse ?victim}) 3)
                                          (case (any {?beloved lover ?victim}) 2)

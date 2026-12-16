@@ -30,31 +30,31 @@
   ;; perceived age-peer + blood-kin predicates (belief macros).
   (belief ?aim {@self enthusiasm ?enthusiasm}
               {@self openness ?openness}
-              {@self age-band [k young-adult|middle-aged|mature|elderly]}
-              {@self gender [k male]}
+              {@self age-band young-adult|middle-aged|mature|elderly}
+              {@self gender male}
               -{@self spouse ?}
-              {@self life-aim [k respectability-aim|wealth-aim]}:?aim
-              -{@self repute [k scandalous]}
-              -{@self repute [k disreputable]}
+              {@self life-aim respectability-aim|wealth-aim}:?aim
+              -{@self repute scandalous}
+              -{@self repute disreputable}
               {@self age-band ?peer_band}
     ;; An exemplary bride one class BELOW the groom (spotless reputation lifts her).
     ;; class-situation values are upper / middle / lower; the explicit kind literals
     ;; dodge the ambiguous bare-atom path. The (or ...) encodes the two valid lifts.
     ;; age-peers / blood-kin are belief-pure perceived predicates, so they stay role
     ;; filters (cacheable), gating the bride candidate set directly.
-    (role ?bride {?bride isa [k human], condition [k alive]}
-                 {?bride gender [k female]}
-                 {?bride age-band [k young-adult|middle-aged|mature|elderly]}
+    (role ?bride {?bride isa human, condition alive}
+                 {?bride gender female}
+                 {?bride age-band young-adult|middle-aged|mature|elderly}
                  -{?bride spouse ?}
                  {?bride age-span ?peer_band}
                  (none {@self (flag-labels cannot-marry) ?bride})
                  (or -{?bride fiancee ?} {?bride fiancee @self})
                  (or -{@self fiancee ?} {@self fiancee ?bride})
-                 {?bride repute [k exemplary]}
-                 (or (and {@self class-situation [k middle]}
-                          {?bride class-situation [k lower]})
-                     (and {@self class-situation [k upper]}
-                          {?bride class-situation [k middle]}))
+                 {?bride repute exemplary}
+                 (or (and {@self class-situation middle}
+                          {?bride class-situation lower})
+                     (and {@self class-situation upper}
+                          {?bride class-situation middle}))
 
       ;; Only the trait-graded pacing stays live: the exclusivity conditions ARE the
       ;; role/self-gate filters (the cache reconciles at belief-write, so a live

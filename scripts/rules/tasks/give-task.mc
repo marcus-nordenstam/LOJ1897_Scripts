@@ -17,8 +17,8 @@
   (belief-timeout 15 min)
   (holds legs-motor)
   (flags other-party)
-  (tar @excl [k physical-object] @object)
-  (aux [k human] @object)
+  (tar @excl ^physical-object)
+  (aux ^human)
   (failure-cond (or (eq (offer-state @self ?recipient) turned-down)
                     (and (substantial (offer-of @self ?recipient)) (not (in-same-talk @self ?recipient))
                          (not (hailing ?recipient)))))
@@ -44,7 +44,7 @@
     (try
       (when (and (substantial (offer-thing @self ?recipient)) (= (spatial ?thing held-by) @self)
                  (not (spatial @self can-reach ?recipient /env))))
-      (effects (maintain-proposal {@self go-to ?recipient [k reach]})))
+      (effects (maintain-proposal {@self go-to ?recipient reach})))
     (try
       (when (and (substantial (offer-thing @self ?recipient)) (= (spatial ?thing held-by) @self)
                  (spatial @self can-reach ?recipient /env)))
@@ -61,5 +61,5 @@
       (belief {@self go-to ?recipient ? /fail /caused_by ?give}
         (effects (set-outcome ?give /fail))))
     (try
-      (role ?recipient {?recipient condition [k dead]}
+      (role ?recipient {?recipient condition dead}
         (effects (set-outcome ?give /fail))))))

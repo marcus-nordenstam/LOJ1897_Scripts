@@ -16,20 +16,20 @@
 
 (task {@self write-will ?heir}:?write-will
   (belief-timeout 2 h)
-  (tar @excl [k human|church-org] @object)
+  (tar @excl ^human|^church-org)
   (sequence
     (stage
       (effects
         (for-each ?own (every {@self own ?})
           (bind ?own.target ?owned)
-          (if (and (is-a ?owned [k will]) (spatial @self can-reach ?owned /env))
+          (if (and (is-a ?owned will) (spatial @self can-reach ?owned /env))
               (then (maintain-proposal {@self DESTROY-ENTITY ?owned}))))))
 
     (stage
       (effects
         (if (bb-any ?write-will bbk-will)
             (then (bind (bb-read ?write-will bbk-will) ?will))
-            (else (maintain-proposal {@self CREATE-ENTITY [k will]}:?CREATE-ENTITY
+            (else (maintain-proposal {@self CREATE-ENTITY will}:?CREATE-ENTITY
                     [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?will)
                                (bb-write ?write-will bbk-will ?will)])))))
 
@@ -39,7 +39,7 @@
         (if (unsubstantial (attr ?will writing))
             (then (maintain-proposal {@self write-doc ?will
                     (msg /written
-                                 {?heir inherit (o [k pile] {@self own @o}) @self}
+                                 {?heir inherit (o pile {@self own @o}) @self}
                                  [/author ?my-name])})))))
 
     (stage

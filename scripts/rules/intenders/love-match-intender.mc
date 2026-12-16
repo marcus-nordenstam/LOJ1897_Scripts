@@ -13,34 +13,34 @@
   ; @self the suitor: an unmarried, un-betrothed adult who is not socially shut
   ; out. The per-suitor (chance) gate lives in (when ...) (role-belief purity).
   (belief
-              {@self age-band [k young-adult|middle-aged|mature|elderly]}
+              {@self age-band young-adult|middle-aged|mature|elderly}
               {@self age-band ?peer_band}
               -{@self spouse ?}
-              -{@self repute [k scandalous]}
+              -{@self repute scandalous}
               ;; Fallen-woman gate, class-modulated (late-Victorian model): the
               ;; respectable classes shut her out of courtship entirely, but
               ;; working-class communities are pragmatic - a lower-class fall may
               ;; still wed (the beloved role completes the pair check).
               (or -{@self prototype fallen-woman}
-                  {@self class-situation [k lower]})
+                  {@self class-situation lower})
     ;; SELF-POV (telepathy purge CAT-3): @self judges the beloved from his OWN
     ;; knowledge - her marital state / lover / fallen mark as HE knows them (banded
     ;; in via gossip/believe_about; permissive on the unknown), her repute as HE
     ;; sees it (3-arg situation), and crucially her RECIPROCAL fancy as SHE TOLD
     ;; HIM (confess-fancy minted {?beloved fancy @self} in his mind). No mind peek.
-    (role ?beloved {?beloved isa [k human], condition [k alive]}
-                  {?beloved age-band [k young-adult|middle-aged|mature|elderly]}
+    (role ?beloved {?beloved isa human, condition alive}
+                  {?beloved age-band young-adult|middle-aged|mature|elderly}
                   (or -{?beloved fiancee ?} {?beloved fiancee @self})
                   (or -{@self fiancee ?} {@self fiancee ?beloved})
                   -{?beloved spouse ?}
-                  -{?beloved repute [k scandalous]}
+                  -{?beloved repute scandalous}
                   ;; Pair half of the fallen-woman gate: a fallen party (either
                   ;; side) weds only when BOTH sides are lower class.
                   (or -{?beloved prototype fallen-woman}
-                      (and {?beloved class-situation [k lower]}
-                           {@self    class-situation [k lower]}))
+                      (and {?beloved class-situation lower}
+                           {@self    class-situation lower}))
                   (or -{@self prototype fallen-woman}
-                      {?beloved class-situation [k lower]})
+                      {?beloved class-situation lower})
                   ; the heart of it: @self is attracted to this person (attraction
                   ; at least the `fancy` band, the explicit band-ladder belief) ...
                   {@self fancy|desire|crave ?beloved}:?fancy

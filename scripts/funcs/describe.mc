@@ -68,7 +68,7 @@
           (named-description ?man ?was-named.target ?line ?listener))
         (case (substantial ?was-named)
           (bind ?was-named.target ?past)
-          (quote (o [k human] {@o /past name ?past})))
+          (quote (o human {@o /past name ?past})))
         (case (substantial ?held) (relation-description ?held))
         (else (nameless-description ?man @false))))
 
@@ -85,10 +85,10 @@
   (bind (any {?man gender ?}) ?sexed)
   (cond (case (and (is-belief ?sexed) ?known)
           (bind ?sexed.target ?sex)
-          (quote (o /known [k human] {@o /pres gender ?sex})))
+          (quote (o /known human {@o /pres gender ?sex})))
         (case (is-belief ?sexed)
           (bind ?sexed.target ?sex)
-          (quote (o [k human] {@o /pres gender ?sex})))
+          (quote (o human {@o /pres gender ?sex})))
         (else (kind ?man))))
 
 ; (tells-death ?line ?man) - the line ?line tells that ?man is dead, or tells of coming upon him dead (a
@@ -97,7 +97,7 @@
 (define-func tells-death (?line ?man)
   (bind @false ?tells)
   (for-each ?fact (said-clauses ?line)
-    (if (or (and (eq ?fact.subject ?man) (eq ?fact.label condition) (eq ?fact.target [k dead]))
+    (if (or (and (eq ?fact.subject ?man) (eq ?fact.label condition) (eq ?fact.target dead))
             (and (is-object ?fact.target) (eq ?fact.target ?man) (eq ?fact.label DISCOVER)))
         (then (bind @true ?tells) (break))))
   ?tells)
@@ -216,7 +216,7 @@
 (define-func fixed-point-rank (?holder ?listener)
   (cond (case (eq ?holder @self) 0)
         (case (and (is-object ?listener) (eq ?holder ?listener)) 1)
-        (case (and (is-a ?holder [k human]) (substantial (any {?holder /pres name ?}))) k-named-fixed-point-rank)
+        (case (and (is-a ?holder human) (substantial (any {?holder /pres name ?}))) k-named-fixed-point-rank)
         (else k-no-fixed-point-rank)))
 
 ; (held-among ?holder ?label ?kind ?among) - how many things of ?kind ?holder stands to in ?label now,

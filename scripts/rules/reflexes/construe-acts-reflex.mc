@@ -54,11 +54,11 @@
 
 ; A man's dying, seen or told, is his misfortune, as his condition dead is.
 (reflex {?dying DIE ? /ever}:?DIE
-  (effects (construe ?DIE misfortune-act [k dead] ?dying)))
+  (effects (construe ?DIE misfortune-act dead ?dying)))
 
 ; A body lying in its blood, or with a weapon stuck in it, is gore to whoever takes it in.
 (reflex {?body lie-in ?blood /ever}:?lie-in
-  (when (is-a ?blood [k blood]))
+  (when (is-a ?blood blood))
   (effects (construe ?lie-in gore-act ?blood ?body)))
 
 (reflex {?weapon stuck-in ?body ? /ever}:?stuck-in
@@ -66,7 +66,7 @@
 
 ; Coming upon a man he holds dead, unless he killed him.
 (reflex {@self DISCOVER ?dead /ever}:?DISCOVER
-  (when (and (substantial (any {?dead condition [k dead]})) (not (killed-by-self ?dead))))
+  (when (and (substantial (any {?dead condition dead})) (not (killed-by-self ?dead))))
   (effects (construe ?DISCOVER found-dead-act @self ?dead)))
 
 ; (No construe rules for help-act / aid-act / provision-act / commitment-act /

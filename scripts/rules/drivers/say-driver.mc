@@ -60,7 +60,7 @@
         (when (not (owed-intent ?intent)))
         (effects (forsake-intent ?intent))))
     (try
-      (when (and (is-a ?audience [k talk])
+      (when (and (is-a ?audience talk)
                  (or (not (in-talk @self ?audience)) (not (other-participant-in ?audience)))))
       (effects (forsake-intent ?intent)))
     (try
@@ -92,13 +92,13 @@
       (when (and (line-ready ?intent ?audience ?msg) (substantial ?board) (not (holds-turn ?board))))
       (effects (turn-request ?board (line-rank ?msg ?audience))))
     (try
-      (when (is-a ?audience [k human])
+      (when (is-a ?audience human)
             (not (participant-with ?audience))
             (not (hail-own-intent ?intent))
             (hailed-by ?audience))
       (effects (maintain-proposal {@self take-up ?audience} /preparatory)))
     (try
-      (when (is-a ?audience [k human])
+      (when (is-a ?audience human)
             (not (participant-with ?audience))
             (not (hail-own-intent ?intent))
             (not (hailed-by ?audience))
@@ -111,7 +111,7 @@
 ; a talk when every participant @self knows to be in it is. tell closes on its audience until
 ; this holds.
 (define-func msg-in-earshot (?listener ?msg)
-  (if (and (is-object ?listener) (is-a ?listener [k talk]))
+  (if (and (is-object ?listener) (is-a ?listener talk))
       (then (unsubstantial (participant-out-of-earshot ?listener ?msg)))
       (else (in-earshot ?listener (voice-sound ?msg)))))
 
@@ -119,7 +119,7 @@
 ; say ?msg where he stands, or @nothing - as for an audience that is no talk.
 (define-func participant-out-of-earshot (?talk ?msg)
   (bind @nothing ?far)
-  (if (and (is-object ?talk) (is-a ?talk [k talk]))
+  (if (and (is-object ?talk) (is-a ?talk talk))
       (then
         (for-each ?who (talk-participants ?talk)
           (if (and (neq ?who @self) (not (in-earshot ?who (voice-sound ?msg))))
@@ -161,7 +161,7 @@
   (cond
     (case (not (is-object ?audience))
       (with-regard ?msg @nothing ?subject))
-    (case (is-a ?audience [k talk])
+    (case (is-a ?audience talk)
       (with-regard (with-register ?msg (what-formality (talk-deference ?audience)))
                    @nothing ?subject))
     (else
@@ -183,9 +183,9 @@
 
 (define-func class-rank (?person)
   (cond
-    (case {?person class-situation [k upper]} 2)
-    (case {?person class-situation [k middle]} 1)
-    (case {?person class-situation [k lower]} 0)
+    (case {?person class-situation upper} 2)
+    (case {?person class-situation middle} 1)
+    (case {?person class-situation lower} 0)
     (else -1)))
 
 ; (deference-toward ?person) - how far @self defers to ?person: the classes she stands above him, an
@@ -215,18 +215,18 @@
 
 (define-func what-formality (?deference)
   (cond
-    (case (>= ?deference k-deferential-deference) [k deferential])
-    (case (>= ?deference k-formal-deference) [k formal])
-    (case (<= ?deference (- 0 k-deferential-deference)) [k intimate])
-    (case (<= ?deference (- 0 k-formal-deference)) [k familiar])
+    (case (>= ?deference k-deferential-deference) deferential)
+    (case (>= ?deference k-formal-deference) formal)
+    (case (<= ?deference (- 0 k-deferential-deference)) intimate)
+    (case (<= ?deference (- 0 k-formal-deference)) familiar)
     (else @nothing)))
 
 ; (bond-to ?person) - the closest tie @self holds ?person in, of his partners and his friends.
 (define-func bond-to (?person)
   (cond
-    (case (substantial (any {@self spouse ?person})) [k spouse])
-    (case (substantial (any {@self fiancee ?person})) [k fiancee])
-    (case (substantial (any {@self lover ?person})) [k lover])
-    (case (substantial (any {@self close-friend ?person})) [k close-friend])
-    (case (substantial (any {@self friend ?person})) [k friend])
+    (case (substantial (any {@self spouse ?person})) spouse)
+    (case (substantial (any {@self fiancee ?person})) fiancee)
+    (case (substantial (any {@self lover ?person})) lover)
+    (case (substantial (any {@self close-friend ?person})) close-friend)
+    (case (substantial (any {@self friend ?person})) friend)
     (else @nothing)))

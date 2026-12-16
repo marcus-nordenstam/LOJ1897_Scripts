@@ -6,9 +6,9 @@
 ; ----------------------------------------------------------------------------
 
 (driver bereaved-driver
-  (role ?dead {?dead condition [k dead]}:?death -{?dead internment [k buried]}
-    (belief ?grief {@self emotion [k grief] ?dead /caused_by ?death}:?grief
+  (role ?dead {?dead condition dead}:?death -{?dead internment buried}
+    (belief ?grief {@self emotion grief ?dead /caused_by ?death}:?grief
             -{@self go-to ?dead ? /succ /ever /caused_by ?grief}
             -{@self go-to ?dead ? /fail /ever /caused_by ?grief}
       (declare-utility crisis)
-      (effects (maintain-proposal {@self go-to ?dead [k reach]} /caused_by ?grief)))))
+      (effects (maintain-proposal {@self go-to ?dead reach} /caused_by ?grief)))))

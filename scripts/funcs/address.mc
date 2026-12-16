@@ -31,7 +31,7 @@
 (define-func name-after-honorific (?person ?honorific)
   (bind (any <what-name ?person>) ?name)
   (bind (what-rank ?person peerage) ?peerage)
-  (cond (case (and (eq ?honorific [k sir-honorific]) (substantial ?name)) (name-part /first ?name))
+  (cond (case (and (eq ?honorific sir-honorific) (substantial ?name)) (name-part /first ?name))
         (case (substantial ?peerage) ?peerage)
         (case (and (substantial (ranked-father ?person)) (substantial ?name)) (name-part /first ?name))
         (else @nothing)))
@@ -53,14 +53,14 @@
   (bind (flip (is-belief ?fathered) (any {?fathered.target honour ?}) @nothing) ?his)
   (bind (flip (is-belief ?his) ?his.target @nothing) ?honour)
   (bind (female ?person) ?daughter)
-  (cond (case (or (eq ?honour [k duke]) (eq ?honour [k marquess])) ?honour)
-        (case (and ?daughter (eq ?honour [k earl])) ?honour)
+  (cond (case (or (eq ?honour duke) (eq ?honour marquess)) ?honour)
+        (case (and ?daughter (eq ?honour earl)) ?honour)
         (else @nothing)))
 
 ; ?person is held a woman.
 (define-func female (?person)
   (bind (any {?person gender ?}) ?sex)
-  (and (is-belief ?sex) (eq ?sex.target [k female])))
+  (and (is-belief ?sex) (eq ?sex.target female)))
 
 ; The honorific the crown's honour gives ?person, or a peer's child bears: Sir for a knight or baronet,
 ; Lord for a peer, the Duke of for a duke; their wives Lady, the Duchess of; a duke's or marquess's
@@ -69,17 +69,17 @@
   (bind (what-rank ?person honour) ?honour)
   (bind (female ?person) ?woman)
   (bind (ranked-father ?person) ?father)
-  (cond (case (eq ?honour [k duke]) (flip ?woman [k duchess-honorific] [k duke-honorific]))
-        (case (or (eq ?honour [k knight]) (eq ?honour [k baronet])) (flip ?woman [k lady-honorific] [k sir-honorific]))
-        (case (substantial ?honour) (flip ?woman [k lady-honorific] [k lord-honorific]))
-        (case (substantial ?father) (flip ?woman [k lady-honorific] [k lord-honorific]))
+  (cond (case (eq ?honour duke) (flip ?woman duchess-honorific duke-honorific))
+        (case (or (eq ?honour knight) (eq ?honour baronet)) (flip ?woman lady-honorific sir-honorific))
+        (case (substantial ?honour) (flip ?woman lady-honorific lord-honorific))
+        (case (substantial ?father) (flip ?woman lady-honorific lord-honorific))
         (else @nothing)))
 
 ; (office-title ?person) - the title @self calls ?person by, said alone before what he tells him: the
 ; honorific of an office @self holds him in, "Inspector"; @nothing for none.
 (define-func office-title (?person)
   (bind (what-honorific ?person) ?title)
-  (flip (and (is-kind ?title) (is-a ?title [k office-honorific])) ?title @nothing))
+  (flip (and (is-kind ?title) (is-a ?title office-honorific)) ?title @nothing))
 
 ; (vocative ?person) - what @self calls ?person, said alone to him: the title of an office he holds him in,
 ; "Inspector", "Doctor"; else the rank the crown gave him, "your grace" to a duke or a duchess, "my lord",
@@ -89,22 +89,22 @@
   (bind (office-title ?person) ?title)
   (bind (honour-honorific ?person) ?honour)
   (bind (any {?person gender ?}) ?sex)
-  (cond (case (eq ?title [k doctor-honorific]) [k doctor-vocative])
-        (case (eq ?title [k reverend-honorific]) [k reverend-vocative])
+  (cond (case (eq ?title doctor-honorific) doctor-vocative)
+        (case (eq ?title reverend-honorific) reverend-vocative)
         (case (substantial ?title) ?title)
-        (case (or (eq ?honour [k duke-honorific]) (eq ?honour [k duchess-honorific])) [k grace-vocative])
-        (case (eq ?honour [k lord-honorific]) [k lord-vocative])
-        (case (eq ?honour [k lady-honorific]) [k lady-vocative])
+        (case (or (eq ?honour duke-honorific) (eq ?honour duchess-honorific)) grace-vocative)
+        (case (eq ?honour lord-honorific) lord-vocative)
+        (case (eq ?honour lady-honorific) lady-vocative)
         (case (not (is-belief ?sex)) @nothing)
-        (case (eq ?sex.target [k male]) [k sir-vocative])
-        (case (and (young-to ?person) (unsubstantial (any {?person spouse ? /ever}))) [k miss-vocative])
-        (else [k madam-vocative])))
+        (case (eq ?sex.target male) sir-vocative)
+        (case (and (young-to ?person) (unsubstantial (any {?person spouse ? /ever}))) miss-vocative)
+        (else madam-vocative)))
 
 ; (young-to ?person) - @self takes ?person for a young adult or younger, by the age he sees on her.
 (define-func young-to (?person)
   (bind (any {?person age-band ?}) ?aged)
   (cond (case (not (is-belief ?aged)) @false)
-        (else (<= (from-age ?aged.target) (from-age [k young-adult])))))
+        (else (<= (from-age ?aged.target) (from-age young-adult)))))
 
 ; The honorific said before ?person's surname: his office's - a physician's Dr, a priest's the Reverend
 ; Mr, a constable's, a detective's Inspector, a professor's, an officer's rank - else his sex's and, for
@@ -116,15 +116,15 @@
   (bind (any {?person army-rank ?}) ?ranked)
   (bind (flip (is-belief ?ranked) ?ranked.target @nothing) ?rank)
   (bind (any {?person gender ?}) ?sex)
-  (cond (case (and (is-object ?job) (is-a ?job [k physician])) [k doctor-honorific])
-        (case (and (is-object ?job) (is-a ?job [k priest])) [k reverend-honorific])
-        (case (and (is-object ?job) (is-a ?job [k constable])) [k constable-honorific])
-        (case (and (is-object ?job) (is-a ?job [k detective])) [k inspector-honorific])
-        (case (and (is-object ?job) (is-a ?job [k professor])) [k professor-honorific])
-        (case (eq ?rank [k colonel]) [k colonel-honorific])
-        (case (eq ?rank [k major]) [k major-honorific])
-        (case (eq ?rank [k captain]) [k captain-honorific])
+  (cond (case (and (is-object ?job) (is-a ?job physician)) doctor-honorific)
+        (case (and (is-object ?job) (is-a ?job priest)) reverend-honorific)
+        (case (and (is-object ?job) (is-a ?job constable)) constable-honorific)
+        (case (and (is-object ?job) (is-a ?job detective)) inspector-honorific)
+        (case (and (is-object ?job) (is-a ?job professor)) professor-honorific)
+        (case (eq ?rank colonel) colonel-honorific)
+        (case (eq ?rank major) major-honorific)
+        (case (eq ?rank captain) captain-honorific)
         (case (not (is-belief ?sex)) @nothing)
-        (case (eq ?sex.target [k male]) [k mister-honorific])
-        (case (substantial (any {?person spouse ? /ever})) [k missus-honorific])
-        (else [k miss-honorific])))
+        (case (eq ?sex.target male) mister-honorific)
+        (case (substantial (any {?person spouse ? /ever})) missus-honorific)
+        (else miss-honorific)))

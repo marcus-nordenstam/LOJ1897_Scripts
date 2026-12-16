@@ -28,26 +28,26 @@
 (define-func c09-startup ()
   (seed_property)
   (talk-first-home): ?home
-  (make-human ?home [k lower] [k male]): ?first
+  (make-human ?home lower male): ?first
   (setup-cast first ?first)
-  (make-human ?home [k lower] [k male]): ?second
+  (make-human ?home lower male): ?second
   (setup-cast second ?second)
-  (make-human ?home [k lower] [k male]): ?third
+  (make-human ?home lower male): ?third
   (setup-cast third ?third)
-  (make-human ?home [k lower] [k male]): ?fourth
+  (make-human ?home lower male): ?fourth
   (setup-cast fourth ?fourth)
-  (make-human ?home [k lower] [k female]): ?cook
+  (make-human ?home lower female): ?cook
   (setup-cast cook ?cook)
   (talk-far-home ?home): ?far-home
-  (make-human ?far-home [k lower] [k male]): ?first-u
+  (make-human ?far-home lower male): ?first-u
   (setup-cast first-u ?first-u)
-  (make-human ?far-home [k lower] [k male]): ?second-u
+  (make-human ?far-home lower male): ?second-u
   (setup-cast second-u ?second-u)
-  (make-human ?far-home [k lower] [k male]): ?third-u
+  (make-human ?far-home lower male): ?third-u
   (setup-cast third-u ?third-u)
-  (make-human ?far-home [k lower] [k male]): ?fourth-u
+  (make-human ?far-home lower male): ?fourth-u
   (setup-cast fourth-u ?fourth-u)
-  (make-human ?far-home [k lower] [k female]): ?cook-u
+  (make-human ?far-home lower female): ?cook-u
   (setup-cast cook-u ?cook-u)
   (initialize-minds)
   (talk-household ?home)
@@ -117,7 +117,7 @@
 ; taking his talk up, or answering it inside her own talk, which a hailer joins before he opens.
 (define-func took-in (?hailer)
   (bind (substantial (any {@self take-up ?hailer /succ /ever})) ?took)
-  (for-each ?opening (every {?hailer SAY (formulaic [k opening-phrase] ?..) @self /past})
+  (for-each ?opening (every {?hailer SAY (formulaic opening-phrase ?..) @self /past})
     (if (replied-by-me ?opening)
         (then (bind @true ?took) (break))))
   ?took)

@@ -16,7 +16,7 @@
 ; building: the rooms of a rowhouse's other units are reached only through the street.
 (define-func place-holding (?space)
   (cond (case (unsubstantial ?space) @nothing)
-        (case (or (is-a ?space [k building]) (is-a ?space [k unit])) ?space)
+        (case (or (is-a ?space building) (is-a ?space unit)) ?space)
         (case (substantial (tolerate (spatial ?space unit)): ?ph-unit) ?ph-unit)
         (else (tolerate (spatial ?space building)))))
 
@@ -37,18 +37,18 @@
 ; ?place is one premises - one home, one shop: a unit, or a building holding no unit he knows.
 ; A wander or a search never spans units: each unit is a household of its own.
 (define-func one-premises (?place)
-  (or (is-a ?place [k unit])
-      (and (is-a ?place [k building])
-           (empty (spatial ?place parts [k unit])))))
+  (or (is-a ?place unit)
+      (and (is-a ?place building)
+           (empty (spatial ?place parts unit)))))
 
 ; ?x is inside ?space: a room, or a building or a unit of one; for an exterior space, out of
 ; doors in it - a man in a house in the town stands in the house, not in the town's open ground.
 (define-func within-space (?x ?space)
   (tolerate (spatial ?x space)): ?here
-  (cond (case (not (is-a ?space [k exterior-space]))
+  (cond (case (not (is-a ?space exterior-space))
               (or (spatial ?x space ?space) (within-place ?x ?space)))
         (case (unsubstantial ?here) @false)
-        (else (and (is-a ?here [k exterior-space]) (spatial ?x space ?space)))))
+        (else (and (is-a ?here exterior-space) (spatial ?x space ?space)))))
 
 ; The space on @self's side of ?passage, where he stands to work it.
 (define-func passage-near-side (?passage)
@@ -93,7 +93,7 @@
 ; the floor of a space or on top of anything else. @fail while no spot is free - the asking rung
 ; polls until one is. A search: the rung that sets the thing down claims it, (claim .. ?item).
 (define-func rest-spot (?dest ?item)
-  (if (is-a ?dest [k space])
+  (if (is-a ?dest space)
       (then (find-spot ?item [/on_floor_of ?dest]))
       (else (find-spot ?item [/on_top_of ?dest]))))
 
@@ -109,8 +109,8 @@
 ; @fail when none has room.
 (define-func table-top-spot (?item ?room)
   (bind @fail ?best)
-  (for-each ?surface (spatial ?room contents [k furniture])
-    (if (or (is-a ?surface [k table]) (is-a ?surface [k counter]) (is-a ?surface [k writing-desk]))
+  (for-each ?surface (spatial ?room contents furniture)
+    (if (or (is-a ?surface table) (is-a ?surface counter) (is-a ?surface writing-desk))
         (then (bind (nearer-top-spot ?item ?surface ?best) ?best))))
   ?best)
 
@@ -125,7 +125,7 @@
 ; The place a business or a household holds in ?bldg: its one unit, or the building itself when
 ; it holds none. A building of several units does not say which of them - the caller must.
 (define-func premises-place (?bldg)
-  (spatial ?bldg parts [k unit] /env): ?units
+  (spatial ?bldg parts unit /env): ?units
   (expect (<= (count ?units) 1) "premises-place: a building of several units names no one premises")
   (cond (case (empty ?units) ?bldg)
         (case (= (count ?units) 1) (head ?units))
@@ -157,7 +157,7 @@
   (bind @nothing ?found)
   (for-each ?address-of-premises (every {? address ?address})
     (bind ?address-of-premises.subject ?p)
-    (if (and (or (is-a ?p [k building]) (is-a ?p [k unit]))
+    (if (and (or (is-a ?p building) (is-a ?p unit))
              (observed ?p))
       (then
         (bind ?p ?found)
@@ -183,4 +183,4 @@
 ; (bare-host ?host) - ?host, in the world, hides no compartment yet: one hidden compartment a host
 ; (rules/actions/MAKE-CACHE.mc).
 (define-func bare-host (?host)
-  (empty (spatial ?host parts [k hiding-spot-compartment] /env)))
+  (empty (spatial ?host parts hiding-spot-compartment /env)))

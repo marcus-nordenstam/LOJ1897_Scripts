@@ -16,8 +16,8 @@
   (cooldown 10 d try-once)
   (belief {@self gambling-addiction ?gambling-addiction}
               {@self industriousness ?industriousness}
-              {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-    (role ?venue [k pub-building] (select (score (near @self ?venue)) (policy roulette unknown-last))
+              {@self age-band youth|young-adult|middle-aged|mature|elderly}
+    (role ?venue ^pub-building (select (score (near @self ?venue)) (policy roulette unknown-last))
       (when (and (>= (days-since-last <{@self PLAY-GAME /succ /ever}>:@o) 10)
                  (> ?gambling-addiction 0.0)))
       (declare-utility want (gamble-urge-value ?industriousness ?gambling-addiction))
@@ -27,8 +27,8 @@
   (cooldown 10 d try-once)
   (belief {@self gambling-addiction ?gambling-addiction}
               {@self industriousness ?industriousness}
-              {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-    (role ?venue [k pub-building] (or {@self stimulation [k bored|restless]} {@self gamble ?venue})
+              {@self age-band youth|young-adult|middle-aged|mature|elderly}
+    (role ?venue ^pub-building (or {@self stimulation bored|restless} {@self gamble ?venue})
                  (select (score (near @self ?venue)) (policy roulette unknown-last))
       (when (>= (days-since-last <{@self PLAY-GAME /succ /ever}>:@o) 10))
       (declare-utility want (gamble-urge-value ?industriousness ?gambling-addiction))

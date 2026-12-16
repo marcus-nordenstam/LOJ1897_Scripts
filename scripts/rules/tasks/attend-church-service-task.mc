@@ -9,11 +9,11 @@
 (task {@self attend-church-service}:?attend-church-service
   (belief-timeout 2 h)
   (construed-act social-act)
-  (running-requirements (stands-in-room-of [k nave] [k church-building]))
+  (running-requirements (stands-in-room-of nave church-building))
   (cease (if {@self WORSHIP /succ /caused_by ?attend-church-service}
              (then (set-outcome ?attend-church-service /succ))))
   (try
-    (role ?church [k church-org] {@self member-of ?church}
+    (role ?church ^church-org {@self member-of ?church}
       (when (service-due ?church): ?hours
             (substantial ?hours))
       (effects (maintain-proposal {@self WORSHIP ?hours})))))

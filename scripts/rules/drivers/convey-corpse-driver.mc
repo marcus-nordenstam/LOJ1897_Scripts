@@ -10,9 +10,9 @@
 ; end-dates the observer's {?corpse isa [k human]} belief.
 (driver want-convey-driver
   (belief {@self politeness ?politeness}
-              {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-    (role ?corpse {?corpse condition [k dead]}
-                  {?corpse internment [k unburied]}
+              {@self age-band youth|young-adult|middle-aged|mature|elderly}
+    (role ?corpse {?corpse condition dead}
+                  {?corpse internment unburied}
                   -{@self CONVEY ?corpse /past}
                   (select (score (months-since-death ?corpse)) (policy argmax))
       (when (and (observed ?corpse)
@@ -21,9 +21,9 @@
       (declare-utility want (* 10.0 ?politeness 85.0))
       (stable-or
         (try
-          (role -?church [k church-building])
-          (when -{@self find-building [k church-building] ? /fail})
-          (effects (maintain-proposal {@self find-building [k church-building] (current-exterior @self)})))
+          (role -?church ^church-building)
+          (when -{@self find-building church-building ? /fail})
+          (effects (maintain-proposal {@self find-building church-building (current-exterior @self)})))
         (try
-          (role ?church [k church-building] (select (policy first-match))
+          (role ?church ^church-building (select (policy first-match))
             (effects (maintain-proposal {@self convey-corpse ?corpse}))))))))

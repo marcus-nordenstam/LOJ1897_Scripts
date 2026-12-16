@@ -102,7 +102,7 @@
         ?both-with-children)
   (cond (case (substantial ?his) @nothing)
         (case ?hers-is-his (bind ?hers ?his))
-        (else (bind (o /invent [k family]) ?his)))
+        (else (bind (o /invent family) ?his)))
   (if (or ?both-with-children ?hers-is-his)
       (then (merge-families ?his ?hers)))
   (enter-family ?husband ?his)
@@ -118,7 +118,7 @@
   (bind (family-of ?parent) ?parents)
   (cond (case (substantial ?parents) @nothing)
         (case (and (substantial ?born-in) (may-be-spouse-in ?born-in ?parent)) (bind ?born-in ?parents))
-        (case ?decides (bind (o /invent [k family]) ?parents))
+        (case ?decides (bind (o /invent family) ?parents))
         (else @nothing))
   (if (substantial ?parents)
       (then (enter-family ?parent ?parents)))
@@ -136,7 +136,7 @@
   (bind (birth-family-of ?b) ?b-born-in)
   (if (and (unsubstantial ?a-born-in) (unsubstantial ?b-born-in))
       (then
-        (bind (o /invent [k family]) ?a-born-in)
+        (bind (o /invent family) ?a-born-in)
         (bear-into ?a ?a-born-in)))
   (cond (case (unsubstantial ?a-born-in) (bear-into ?a ?b-born-in))
         (case (unsubstantial ?b-born-in) (bear-into ?b ?a-born-in))
@@ -151,7 +151,7 @@
   (bind (birth-family-of ?child) ?born-in)
   (if (unsubstantial ?born-in)
       (then
-        (bind (o /invent [k family]) ?born-in)
+        (bind (o /invent family) ?born-in)
         (bear-into ?child ?born-in)))
   (bind (family-of ?step) ?steps)
   (if (unsubstantial ?steps)
@@ -163,7 +163,7 @@
 (define-func husband-in (?bond)
   (cond (case (eq ?bond.label husband) ?bond.target)
         (case (eq ?bond.label wife) ?bond.subject)
-        (case (substantial (any {?bond.target gender [k male]})) ?bond.target)
+        (case (substantial (any {?bond.target gender male})) ?bond.target)
         (else ?bond.subject)))
 
 ; (wife-in ?bond) - the other of the couple a spouse bond names.

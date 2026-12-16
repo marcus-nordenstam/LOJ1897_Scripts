@@ -24,26 +24,26 @@
 
 (define-func places-startup ()
   (seed_property)
-  (nth 0 (env-entities [k pub-building])): ?pub
+  (nth 0 (env-entities pub-building)): ?pub
   (what-bar-room ?pub): ?bar
   (spatial ?pub space /env): ?town
   (spatial (spatial ?bar building /env) space /env): ?street
   (movement-street-door ?pub ?street): ?door
   (movement-nth-home ?town 0): ?drinker-home
-  (make-human ?drinker-home [k lower] [k male]): ?drinker
+  (make-human ?drinker-home lower male): ?drinker
   (setup-cast door-drinker ?drinker)
   (relocate ?drinker (find-spot ?drinker [/on_floor_of ?bar]))
   (movement-nth-home ?town 1): ?caller-home
-  (make-human ?caller-home [k lower] [k male]): ?caller
+  (make-human ?caller-home lower male): ?caller
   (setup-cast door-caller ?caller)
   (relocate ?caller (find-spot ?caller [/on_floor_of ?bar] [/near ?drinker]))
   (movement-nth-home ?town 2): ?stander-home
-  (make-human ?stander-home [k lower] [k male]): ?stander
+  (make-human ?stander-home lower male): ?stander
   (setup-cast street-stander ?stander)
   (relocate ?stander (find-spot ?stander [/on_floor_of ?street] [/at_or_near ?door] [/around ?door]
                                 [/min_m 12.0] [/max_m 15.0]))
   (movement-nth-home ?town 3): ?walker-home
-  (make-human ?walker-home [k lower] [k male]): ?walker
+  (make-human ?walker-home lower male): ?walker
   (setup-cast street-walker ?walker)
   (relocate ?walker (find-spot ?walker [/on_floor_of ?street] [/near ?stander]))
   (initialize-minds)

@@ -22,7 +22,7 @@
   (tar @excl @thing)
   (presentation
     (preroll 0.0) (in 0.4) (out 0.4))
-  (track-skill-level [k literacy])
+  (track-skill-level literacy)
   (duration (seconds 10 min))
   ; The isim handler validated the document and let the dispatcher roll the act back;
   ; that is the whole of what it did, and it is this. Everything else was already
@@ -43,13 +43,13 @@
       ; letter first and both walked to the counter on it).
       ; An OFFER describes the seat whole - level, salary, shift - so the man holds the job
       ; fully decorated before he walks in; the word at the counter has only to make it his.
-      (on [k offer-letter]
+      (on offer-letter
         (if (and (doc-table-match (attr ?doc writing) offer_letter_doc_table
                              [/applicant ?vname] [/job-kind ?vjk] [/org-name ?vorg-name]
                              [/job-id ?vline] [/level ?vlevel] [/salary ?vsalary] [/shift ?vshift])
                  (substantial ?vjk) (substantial ?vorg-name) (substantial ?vline))
             (then
-              (o [k org] ?vorg-name): ?vorg
+              (o org ?vorg-name): ?vorg
               (o ?vjk <job-seat ?vorg ?vline>): ?vjob
               (begin-belief {?vjob org ?vorg})
               (begin-belief {?vjob job-id ?vline})
@@ -63,22 +63,22 @@
                   (then (begin-belief {?vjob offered-to @self}))))))
       ; A REJECTION names the seat and nothing more. The same slots as the offer's: one
       ; branch of a switch runs, and the action's slots are counted across all of them.
-      (on [k rejection-letter]
+      (on rejection-letter
         (if (and (doc-table-match (attr ?doc writing) rejection_letter_doc_table
                              [/job-kind ?vjk] [/org-name ?vorg-name] [/job-id ?vline])
                  (substantial ?vjk) (substantial ?vorg-name) (substantial ?vline))
             (then
-              (o [k org] ?vorg-name): ?vorg
+              (o org ?vorg-name): ?vorg
               (o ?vjk <job-seat ?vorg ?vline>): ?vjob
               (begin-belief {?vjob org ?vorg})
               (begin-belief {?vjob job-id ?vline}))))
-      (on [k job-posting]
+      (on job-posting
         (if (and (doc-table-match (attr ?doc writing) job_posting_doc_table
                              [/job-kind ?jk] [/org-name ?org-name] [/job-id ?job-id]
                              [/apply-at ?apply-at])
                  (substantial ?jk) (substantial ?org-name) (substantial ?apply-at))
             (then
-              (o [k org] ?org-name): ?org
+              (o org ?org-name): ?org
               ; The seat is (org, job-id) - the notice's own reference. Two readings of
               ; ONE vacancy land on one object; two vacancies of the same kind at the
               ; same org stay two. Without the id both collapse into `a clerk's place
@@ -105,9 +105,9 @@
       ; reads them off the page when a man presents himself. The org is whichever one
       ; @self knows keeps this book; a stranger reading it learns nothing of seats.
       ; ARTICLES: the org they declare, its workplace, its book and its current owners.
-      (on [k articles-of-incorporation]
+      (on articles-of-incorporation
         (adopt-aoc ?doc))
-      (on [k employee-register]
+      (on employee-register
         (any {? employee-register ?doc}): ?employee-register
         (if (substantial ?employee-register)
             (then
@@ -118,7 +118,7 @@
                 (begin-belief {?ejob org ?eorg})
                 (begin-belief {?ejob job-id ?eline})
                 (if (substantial ?ewname)
-                    (then (o [k human] ?ewname): ?eworker
+                    (then (o human ?ewname): ?eworker
                           (if -{?eworker job ?ejob}
                               (then (for-each ?holder-of-job (every {? job ?ejob})
                                       (end-belief ?holder-of-job))
@@ -129,21 +129,21 @@
                     (then (begin-belief {?eorg display-ad ?ejob}))
                     (else (for-each ?display-ad (every {?eorg display-ad ?ejob})
                             (end-belief ?display-ad))))))))
-      (on [k application]
+      (on application
         (if (and (doc-table-match (attr ?doc writing) application_doc_table
                              [/applicant ?aname] [/home ?ahome] [/job-kind ?ajk]
                              [/org-name ?aorg-name] [/job-id ?aline] [/date ?adate])
                  (substantial ?aname) (substantial ?ahome) (substantial ?ajk)
                  (substantial ?aorg-name) (substantial ?aline) (substantial ?adate))
             (then
-              (o [k human] ?aname): ?applicant
+              (o human ?aname): ?applicant
               (begin-belief {?applicant name ?aname})
-              (o [k building] ?ahome): ?ahouse
+              (o building ?ahome): ?ahouse
               (begin-belief {?ahouse address ?ahome})
               (begin-belief {?applicant home ?ahouse})
               ; The SEAT he asked for, by the org's name and the line - the same object the
               ; officer's own book read landed on.
-              (o [k org] ?aorg-name): ?aorg
+              (o org ?aorg-name): ?aorg
               (o ?ajk <job-seat ?aorg ?aline>): ?ajob
               (begin-belief {?ajob org ?aorg})
               (begin-belief {?ajob job-id ?aline})
@@ -155,24 +155,24 @@
       ; man who has never been told of this gathering can resolve; host + held-on are
       ; its identity, so two readings of one invitation land on one occasion and
       ; the host's own copy and the guest's refer to the same evening.
-      (on [k invitation-letter]
+      (on invitation-letter
         (if (and (doc-table-match (attr ?doc writing) invitation_letter_doc_table
                              [/occasion-kind ?iokind] [/host ?ihost-name] [/venue ?ivenue]
                              [/held-on ?iheld-on])
                  (substantial ?iokind) (substantial ?ihost-name)
                  (substantial ?iheld-on))
             (then
-              (o [k human] ?ihost-name): ?ihost
+              (o human ?ihost-name): ?ihost
               (o ?iokind {host ?ihost} {held-on ?iheld-on}): ?iocc
               (begin-belief {?iocc host ?ihost})
               (begin-belief {?iocc held-on ?iheld-on})
               (if (and (substantial ?ivenue) -{?iocc venue ?})
-                  (then (cond (case (eq (address-premises ?ivenue) (address-household ?ivenue)) (o [k building] ?ivenue))
-                              (else (o [k unit] ?ivenue))): ?ivenue-obj
+                  (then (cond (case (eq (address-premises ?ivenue) (address-household ?ivenue)) (o building ?ivenue))
+                              (else (o unit ?ivenue))): ?ivenue-obj
                         (begin-belief {?iocc venue ?ivenue-obj})))
               ; The appointment itself: the host invited him, what the attend chain's guest rung reads.
               (begin-belief {?ihost invite-guest @self ?iocc /succ}))))
       ; A book carries no writing a mind adopts: what reading it does is felt (reflexes/particulars-reflex.mc).
-      (on [k book] @true)
+      (on book @true)
       (else (adopt-msg (attr ?doc writing) ?doc ?READ)))
     (set-outcome ?READ /succ)))

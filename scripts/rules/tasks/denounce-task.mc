@@ -7,8 +7,8 @@
 
 (task {@self denounce ?innocent ?victim}:?denounce
   (belief-timeout 30 min)
-  (tar [k human] @object)
-  (aux [k human] @object)
+  (tar ^human)
+  (aux ^human)
   (role ?my-home {@self home ?my-home}
     ; Ordered: a posted letter ends it, a dead innocent voids it, and a letter in hand is
     ; finished before another is made.
@@ -19,30 +19,30 @@
             (bb-clear ?denounce bbk-alias)
             (set-outcome ?denounce /succ))))
       (try
-        (role ?innocent {?innocent condition [k dead]}
+        (role ?innocent {?innocent condition dead}
           (effects
             (bb-clear ?denounce bbk-alias)
             (set-outcome ?denounce /fail))))
       (try
-        (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr /env)
+        (role ?ltr ^forged-letter (spatial @self can-reach ?ltr /env)
                                      {@self WRITE ?ltr ? /succ}
                                      -{@self send-mail ?ltr ? /succ}
-          (role ?out [k outgoing-mail-stack] (within-place ?out ?my-home)
+          (role ?out ^outgoing-mail-stack (within-place ?out ?my-home)
             (effects
               (check (substantial (attr ?ltr writing)))
               (check (substantial (attr ?ltr destination)))
               (maintain-proposal {@self send-mail ?ltr ?out})))))
       (try
-        (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr /env)
+        (role ?ltr ^forged-letter (spatial @self can-reach ?ltr /env)
                                      (unsubstantial (attr ?ltr writing))
           (when (not (bb-any ?denounce bbk-alias)))
           (effects
-            (maintain-proposal {@self INVENT-ALIAS [k middle]}:?INVENT-ALIAS
+            (maintain-proposal {@self INVENT-ALIAS middle}:?INVENT-ALIAS
               [/postlude (bb-write ?denounce bbk-alias (bb-read ?INVENT-ALIAS bbk-alias))]))))
       (try
-        (role ?ltr [k forged-letter] (spatial @self can-reach ?ltr /env)
+        (role ?ltr ^forged-letter (spatial @self can-reach ?ltr /env)
                                      (unsubstantial (attr ?ltr writing))
-          (role ?station [k police-station] {?station address ?station-address}
+          (role ?station ^police-station {?station address ?station-address}
             (select (policy first-match))
             (when (bb-any ?denounce bbk-alias))
             (effects
@@ -53,4 +53,4 @@
                                         address ?station-address)
                          author (bb-read ?denounce bbk-alias))})))))
       (try
-        (effects (maintain-proposal {@self CREATE-ENTITY [k forged-letter]}))))))
+        (effects (maintain-proposal {@self CREATE-ENTITY forged-letter}))))))

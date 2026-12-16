@@ -10,7 +10,7 @@
 (think classify-neighbour
   (and
     (try
-      (role ?other {?other isa [k human]} {?other home ?} -{@self neighbour ?other} (neq ?other @self)
+      (role ?other {?other isa human} {?other home ?} -{@self neighbour ?other} (neq ?other @self)
         (when (neighbour-of ?other))
         (effects (begin-belief {@self neighbour ?other}))))
     (try

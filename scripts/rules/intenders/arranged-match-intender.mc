@@ -8,18 +8,18 @@
 (intender arranged-match
   (cooldown 1 m try-once)
   (rng-stream marriages)
-  (belief ?aim {@self life-aim [k respectability-aim|wealth-aim]}:?aim
+  (belief ?aim {@self life-aim respectability-aim|wealth-aim}:?aim
               {@self class-situation ?class}
-    (role ?daughter {?daughter isa [k human], condition [k alive]}
+    (role ?daughter {?daughter isa human, condition alive}
                     {@self child ?daughter}
-                    {?daughter gender [k female]}
-                    {?daughter age-band [k young-adult]}
+                    {?daughter gender female}
+                    {?daughter age-band young-adult}
                     -{?daughter spouse|fiancee ?}
                     (select (policy first-match))
-      (role ?groom {?groom isa [k human], condition [k alive]}
-                   {?groom gender [k male]}
+      (role ?groom {?groom isa human, condition alive}
+                   {?groom gender male}
                    {?groom name ?}
-                   {?groom age-band [k young-adult|middle-aged]}
+                   {?groom age-band young-adult|middle-aged}
                    {?groom class-situation ?class}
                    -{?groom spouse|fiancee ?}
                    (none {@self (flag-labels cannot-marry) ?groom})

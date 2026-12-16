@@ -13,7 +13,7 @@
 ; parents know his name.
 (define-func introductions-make-child (?home ?mother ?father ?years)
   (table-sample-weighted gender_dist value weight): ?gender
-  (make-human ?home [k lower] ?gender): ?child
+  (make-human ?home lower ?gender): ?child
   (set-attr ?child parentless 0)
   (set-attr ?child birth-date (create-date (- (time year) ?years) (time month) (time day)))
   (refresh-age ?child)
@@ -35,11 +35,11 @@
 
 (define-func introductions-startup ()
   (seed_property)
-  (spatial (head (env-entities [k pub-building])) space /env): ?town
+  (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?home
-  (make-human ?home [k lower] [k male]): ?father
+  (make-human ?home lower male): ?father
   (setup-cast father ?father)
-  (make-human ?home [k lower] [k female]): ?mother
+  (make-human ?home lower female): ?mother
   (setup-cast mother ?mother)
   (enter-mind ?mother)
   (observe ?father): ?known-father

@@ -27,7 +27,7 @@
                        (select (score (near @self ?room)) (policy roulette unknown-last))
              (effects (maintain-proposal {@self enter-room ?room} /tolerate-fail)))))
     (try (belief (is-kind ?bldg)
-           (role ?building [k building] (is-a ?building ?bldg)
+           (role ?building ^building (is-a ?building ?bldg)
                            -{@self enter-room-kind ?kind ?building /fail /caused_by ?enter-room-kind}
                            (select (score (near @self ?building)) (policy argmax unknown-last))
              (effects (maintain-proposal {@self enter-room-kind ?kind ?building} /tolerate-fail)))))

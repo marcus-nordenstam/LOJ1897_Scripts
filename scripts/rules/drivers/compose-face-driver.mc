@@ -6,7 +6,7 @@
 
 (driver compose-face-driver
   (lod presented)
-  (belief {@self isa [k human]}
+  (belief {@self isa human}
     (bind (shown-feelings) ?shown)
     ; A fired driver keeps the face it bound, so the gate falls once that face is out of date.
     (when (and (substantial ?shown) (eq ?shown (shown-feelings))))

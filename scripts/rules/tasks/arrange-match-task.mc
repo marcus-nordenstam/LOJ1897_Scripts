@@ -10,8 +10,8 @@
 
 (task {@self arrange-match ?daughter ?groom}:?arrange-match
   (belief-timeout 1 d)
-  (tar [k human] @object)
-  (aux [k human] @object)
+  (tar ^human)
+  (aux ^human)
   (and
     (try
       (when -{@self SAY (msg {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /caused_by ?arrange-match})

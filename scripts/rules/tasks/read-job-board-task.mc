@@ -8,11 +8,11 @@
   (belief-timeout 30 min)
   (aspect labour)
   (flags preparatory)
-  (tar [k church-building] @object)
+  (tar ^church-building)
   (stable-or
     (try
       (lock)
-      (role ?ad [k job-posting] (spatial ?ad building ?board)
+      (role ?ad ^job-posting (spatial ?ad building ?board)
                                 -{@self READ ?ad /succ}
                                 (select (score (near @self ?ad)) (policy first-match))
         (effects (maintain-proposal {@self read-doc ?ad}))))
@@ -20,5 +20,5 @@
       (when (not (spatial @self building ?board)))
       (effects (maintain-proposal {@self enter-building ?board})))
     (try
-      (role -?posting [k job-posting] (spatial ?posting building ?board) -{@self READ ?posting /succ})
+      (role -?posting ^job-posting (spatial ?posting building ?board) -{@self READ ?posting /succ})
       (effects (set-outcome ?read-job-board /succ)))))

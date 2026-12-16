@@ -23,8 +23,8 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k anger] ?target}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion anger ?target}:?grievance
       -{@self report-crime ?target /succ /caused_by ?grievance}
       (when (or {@self report-crime ?target}
                 (latch-eval (chance (* k-grievance-rate
@@ -38,8 +38,8 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k distress] {?target ? ? /ever}}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion distress {?target ? ? /ever}}:?grievance
       -{@self report-crime ?target /succ /caused_by ?grievance}
       (when (or {@self report-crime ?target}
                 (latch-eval (chance (* k-grievance-rate
@@ -58,8 +58,8 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k fear] ?target}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion fear ?target}:?grievance
       -{@self confess-letter ?target /succ /caused_by ?grievance}
       (when (poll (substantial (caused-by ?grievance {@self lover|HAVE-SEX-WITH ? /ever}))))
       (when (or {@self confess-letter ?target}
@@ -73,8 +73,8 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k guilt] {@self lover|HAVE-SEX-WITH ?target /ever}}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion guilt {@self lover|HAVE-SEX-WITH ?target /ever}}:?grievance
       -{@self confess-letter ?target /succ /caused_by ?grievance}
       (when (or {@self confess-letter ?target}
                 (latch-eval (chance (* k-grievance-rate

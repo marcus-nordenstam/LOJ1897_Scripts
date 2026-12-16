@@ -16,10 +16,10 @@
 (driver plan-occasion-driver
   (cooldown 1 m try-once)
   (rng-stream behaviour)
-  (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
+  (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
     (when (latch-eval (chance 0.02)))
     (declare-utility want)
-    (effects (maintain-proposal {@self plan-occasion [k dinner-party] (occasion-date-ahead k-dinner-lead-months)}))))
+    (effects (maintain-proposal {@self plan-occasion dinner-party (occasion-date-ahead k-dinner-lead-months)}))))
 
 ; An IMPROMPTU supper: the same staging, set for THIS month. Nobody is written to - the
 ; post could not arrive in time - so it reaches only whoever is already there. Reaching
@@ -29,10 +29,10 @@
 (driver plan-impromptu-supper-driver
   (cooldown 1 m try-once)
   (rng-stream behaviour)
-  (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
+  (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
     (when (latch-eval (chance 0.015)))
     (declare-utility want)
-    (effects (maintain-proposal {@self plan-occasion [k dinner-party] (time date)}))))
+    (effects (maintain-proposal {@self plan-occasion dinner-party (time date)}))))
 
 ; ONE invitation per friend outside his own household - a wife or a brother he lives with who is
 ; also his friend is no guest at his table - while the day is far enough out for the post to arrive: a

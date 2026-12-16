@@ -72,7 +72,7 @@
 (define-func pursues (?man)
   (bind @false ?pursues)
   (for-each ?act (concat (proposals {@self ? ?man}) (proposals {@self ? ? ?man}))
-    (if (and (is-a ?act.label [k task]) (neq ?act.label take-up) (neq ?act.label turn-down))
+    (if (and (is-a ?act.label task) (neq ?act.label take-up) (neq ?act.label turn-down))
         (then (bind @true ?pursues) (break))))
   ?pursues)
 
@@ -86,7 +86,7 @@
           (declare-utility unbeatable)
           (effects
             (bind (under-way (left-for ?talk)) ?reason)
-            (maintain-proposal {@self turn-down ?speaker (formulaic [k excused-refusal] ?reason)} /quit-trying-on-fail)))
+            (maintain-proposal {@self turn-down ?speaker (formulaic excused-refusal ?reason)} /quit-trying-on-fail)))
         (try
           (when (answers-by-reason ?speaker))
           (bind (reason-utility ?speaker) ?reason)
@@ -95,15 +95,15 @@
         (try
           (when (and (averse-hailer ?speaker) (retorts-to ?speaker)))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [k hail-rebuff])} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic hail-rebuff)} /quit-trying-on-fail)))
         (try
           (when (averse-hailer ?speaker))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [k busy-refusal])} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic busy-refusal)} /quit-trying-on-fail)))
         (try
-          (when (substantial (any {@self company [k crowded]})))
+          (when (substantial (any {@self company crowded})))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic [k weary-refusal])} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic weary-refusal)} /quit-trying-on-fail)))
         (try
           (bind (hail-utility ?speaker) ?utility)
           (declare-utility (utility-band ?utility) (utility-value ?utility))

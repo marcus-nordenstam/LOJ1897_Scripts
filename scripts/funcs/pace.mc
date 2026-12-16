@@ -27,7 +27,7 @@
 ; staggering drunk - what gives his body a gait other than steady (body-gait, looks.mc).
 (define-func can-run ()
   (not (or (at-least (any {@self lameness ?}).target k-limping-lameness)
-           (at-least (any {@self age ?}).target (from-age [k elderly]))
+           (at-least (any {@self age ?}).target (from-age elderly))
            (at-least (any {@self intoxication ?}).target k-staggering-intoxication))))
 
 ; (runs-to ?act) - @self runs on his way to ?act: it is pressing, and he can.

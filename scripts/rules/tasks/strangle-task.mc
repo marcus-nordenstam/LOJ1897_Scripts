@@ -8,33 +8,33 @@
 
 (task {@self strangle ?victim}:?strangle
   (belief-timeout 10 min)
-  (track-skill-level [k garrotting])
-  (tar [k human] @object)
+  (track-skill-level garrotting)
+  (tar ^human)
   (is-a kill)
   (construed-act harm-act) (theme violent-to) (contradicts life)
   (flags reportable-crime happening blackmailable)
   (and
     ; REACH: route to the victim's known location, else their home.
     (try
-      (when (and (not (near-enough [k reach] ?victim))
-                 -{?victim condition [k dead]}
+      (when (and (not (near-enough reach ?victim))
+                 -{?victim condition dead}
                  (spatial ?victim space)))
-      (effects (maintain-proposal {@self go-to ?victim [k reach]})))
+      (effects (maintain-proposal {@self go-to ?victim reach})))
     (try
       (role ?vhome {?victim home ?vhome}
-                   -{?victim condition [k dead]}
-        (when (and (not (near-enough [k reach] ?victim))
+                   -{?victim condition dead}
+        (when (and (not (near-enough reach ?victim))
                    (unknown (spatial ?victim space))))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
 
     ; THE BLOW: a living victim within reach - CHOKE the life out of them.
     (try
-      (when (and (near-enough [k reach] ?victim)
-                 -{?victim condition [k dead]}))
+      (when (and (near-enough reach ?victim)
+                 -{?victim condition dead}))
       (declare-utility always-pick)
       (effects (maintain-proposal {@self STRANGLE ?victim})))
 
     ; CONCLUDE: the victim is dead - the method is spent.
     (try
-      (role ?victim {?victim condition [k dead]}
+      (role ?victim {?victim condition dead}
         (effects (set-outcome ?strangle /succ))))))

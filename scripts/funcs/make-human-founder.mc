@@ -18,14 +18,14 @@
 ; (has-standing-spot ?room) - a body made now could stand somewhere on ?room's floor that no other
 ; body stands on.
 (define-func has-standing-spot (?room)
-  (is-spot (find-spot [k human] [/on_floor_of ?room] /env)))
+  (is-spot (find-spot human [/on_floor_of ?room] /env)))
 
 ; (first-stand-room ?rooms ?circulation) - the first of ?rooms with a free standing spot that is a
 ; circulation-room (a hall, a stair) when ?circulation, and is not one when not; @nothing when none.
 (define-func first-stand-room (?rooms ?circulation)
   (bind @nothing ?room)
   (for-each ?home-room ?rooms
-    (if (and (eq (is-a ?home-room [k circulation-room]) ?circulation) (has-standing-spot ?home-room))
+    (if (and (eq (is-a ?home-room circulation-room) ?circulation) (has-standing-spot ?home-room))
         (then (bind ?home-room ?room) (break))))
   ?room)
 
@@ -49,12 +49,12 @@
   (if ?room
     (then
       (table-sample-weighted nationality_dist value weight): ?nat
-      (create-entity [k human] ?room): ?h
+      (create-entity human ?room): ?h
       (check ?h)
       (if ?h
         (then
           (set-attr ?h gender ?gender)
-          (set-attr ?h game-role [k nonplayer])
+          (set-attr ?h game-role nonplayer)
           ; Parentless: both lineage args unsubstantial, so every trait is a fresh
           ; draw on the population distribution (see human-traits.mc).
           (seed-human-genetics ?h ?gender @nothing @nothing)
@@ -96,9 +96,9 @@
   ; an address is a value, not an object. A home is a UNIT, so every reader that
   ; asks the home for its rooms, or mints a belief about it, needs the object.
   (begin-belief {@self home ?known-home})
-  (begin-belief {@self interest (random-subkind [k domain])})
-  (begin-belief {@self interest (random-subkind [k domain])})
-  (begin-belief {@self interest (random-subkind [k domain])})
+  (begin-belief {@self interest (random-subkind domain)})
+  (begin-belief {@self interest (random-subkind domain)})
+  (begin-belief {@self interest (random-subkind domain)})
   (exit-mind))
 
 ; ----------------------------------------------------------------------------
@@ -112,9 +112,9 @@
 
 (define-func class-for-residence (?b)
   (switch (kind ?b)
-    (on [k manor]     [k upper])
-    (on [k townhouse] [k middle])
-    (else [k lower])))
+    (on manor     upper)
+    (on townhouse middle)
+    (else lower)))
 
 ; ----------------------------------------------------------------------------
 ; make-founder-household - one COUPLE per unit, man and woman. Never a
@@ -130,8 +130,8 @@
 ; ----------------------------------------------------------------------------
 
 (define-func make-founder-household (?home ?class)
-  (make-human ?home ?class [k male]): ?husband
-  (make-human ?home ?class [k female]): ?wife
+  (make-human ?home ?class male): ?husband
+  (make-human ?home ?class female): ?wife
   ?husband)
 
 ; ----------------------------------------------------------------------------
@@ -154,6 +154,6 @@
 ; derivation acyclic.
 (define-func breeding-for-class (?class)
   (switch (kind ?class)
-    (on [k upper]  k-breeding-upper)
-    (on [k middle] k-breeding-middle)
+    (on upper  k-breeding-upper)
+    (on middle k-breeding-middle)
     (else k-breeding-lower)))

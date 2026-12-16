@@ -8,6 +8,6 @@
   (aspect labour)
   (cooldown 1 d try-once)
   (belief ?duty-to {@self duty-to ?org recruit-staff}:?duty-to
-    (role ?p [k human] {? offered-to ?p}
+    (role ?p ^human {? offered-to ?p}
                        -{?p job ?}
       (effects (set-reconcilable ?p @true)))))

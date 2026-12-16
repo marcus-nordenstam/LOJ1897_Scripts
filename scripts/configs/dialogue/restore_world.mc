@@ -9,8 +9,8 @@
 (define-const k-restore-founder-density 0.08)
 
 (define-func restore-founders ()
-  (for-each ?b (env-entities [k residential-building])
-    (for-each ?unit (spatial ?b parts [k unit] /env)
+  (for-each ?b (env-entities residential-building)
+    (for-each ?unit (spatial ?b parts unit /env)
       (if (chance k-restore-founder-density)
           (make-founder-household ?unit (class-for-residence ?b))))))
 
@@ -22,9 +22,9 @@
   (seat-founding-heads)
   (found-households)
   (join-parishes)
-  (setup-cast first-resident (nth 0 (env-entities [k human])))
-  (setup-cast second-resident (nth 1 (env-entities [k human])))
-  (setup-cast third-resident (nth 2 (env-entities [k human]))))
+  (setup-cast first-resident (nth 0 (env-entities human)))
+  (setup-cast second-resident (nth 1 (env-entities human)))
+  (setup-cast third-resident (nth 2 (env-entities human))))
 
 (define-list config
   seeds 4242

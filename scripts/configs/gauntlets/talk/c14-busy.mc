@@ -47,9 +47,9 @@
   (talk-knows-mealtimes ?lodger ?home)
   (set-attr ?cook hunger k-c14-hunger)
   (set-attr ?lodger hunger 0.0)
-  (spatial ?home room [k kitchen] /env): ?kitchen
-  (create-entity [k pile] ?kitchen): ?larder
-  (set-attr ?larder content-kind [k food])
+  (spatial ?home room kitchen /env): ?kitchen
+  (create-entity pile ?kitchen): ?larder
+  (set-attr ?larder content-kind food)
   (set-attr ?larder count k-c14-larder)
   (set-attr ?larder dish (table-sample-weighted food_particulars particular draw))
   (enter-mind ?cook)
@@ -60,14 +60,14 @@
 (define-func c14-startup ()
   (seed_property)
   (talk-first-home): ?home
-  (make-human ?home [k lower] [k female]): ?cook
+  (make-human ?home lower female): ?cook
   (setup-cast cook ?cook)
-  (make-human ?home [k lower] [k male]): ?lodger
+  (make-human ?home lower male): ?lodger
   (setup-cast lodger ?lodger)
   (talk-far-home ?home): ?far-home
-  (make-human ?far-home [k lower] [k female]): ?cook-u
+  (make-human ?far-home lower female): ?cook-u
   (setup-cast cook-u ?cook-u)
-  (make-human ?far-home [k lower] [k male]): ?lodger-u
+  (make-human ?far-home lower male): ?lodger-u
   (setup-cast lodger-u ?lodger-u)
   (initialize-minds)
   (c14-household ?home ?cook ?lodger)
@@ -92,7 +92,7 @@
 (define-func c14-paid-back (?cook ?lodger)
   (enter-mind ?cook)
   (bind (debug-to-mind ?lodger) ?his)
-  (bind (any {@self SAY (formulaic [k wanted-word] ?..) ?his /succ /ever}) ?wanted)
+  (bind (any {@self SAY (formulaic wanted-word ?..) ?his /succ /ever}) ?wanted)
   (bind (any {@self eat ? ? /ever /most_recent}) ?eat)
   (bind (and (is-belief ?wanted) (is-belief ?eat) (neq (end-time ?eat) @ongoing)
              (>= (start-time ?wanted) (end-time ?eat)))

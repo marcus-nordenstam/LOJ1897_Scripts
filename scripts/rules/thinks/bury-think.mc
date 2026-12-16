@@ -10,7 +10,7 @@
 (think burial-lapsed
   (role ?corpse {@self obligation {@self bury ?corpse} ?corpse}:?obligation
     (when (>= (elapsed /days ?obligation) k-burial-grace-days))
-    (effects (feel [k guilt] ?obligation k-lapsed-duty-weight @false k-lapsed-duty-hours @nothing
+    (effects (feel guilt ?obligation k-lapsed-duty-weight @false k-lapsed-duty-hours @nothing
                    ?obligation @nothing))))
 
 ; Days a priest may leave a body he knows of unburied, the coroner's month included, before

@@ -13,7 +13,7 @@
 (task {@self take ?item}:?take
   (belief-timeout 5 min)
   (holds legs-motor)
-  (tar @excl [k physical-object] @object)
+  (tar @excl ^physical-object)
   (and
     (try
       (when (not (claim ?item)))

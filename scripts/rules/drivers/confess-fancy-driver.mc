@@ -27,13 +27,13 @@
   ; specific pair is the ?target stance gate below).
   ; grown = marriageable-age; @self's own isa/condition (from any_human) are
   ; no-ops for the deliberating self, so drop them from the cached self-gate.
-  (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
+  (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
               -{@self spouse ?}
               {@self fancy ?}
     ; ?target is the specific person @self is attracted to (attraction at least
     ; the `fancy` band - the same gate court / love-match read).
-    (role ?target {?target isa [k human], condition [k alive]}
-                  {?target age-band [k youth|young-adult|middle-aged|mature|elderly]}
+    (role ?target {?target isa human, condition alive}
+                  {?target age-band youth|young-adult|middle-aged|mature|elderly}
                   {@self fancy|desire|crave ?target}
                   (spatial ?target co-located @self)
 

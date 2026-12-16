@@ -43,69 +43,69 @@
 ; harm or a coercion leaves a passing fear: a man stands in fear of another only while that man holds
 ; a threat over him (thinks/threatened-think.mc).
 (define-table reactions (fields category pov kind focus weight course span by)
-  (record wrong-act         patient [k anger]       agent   0.8 held    2160.0 gravity)
-  (record wrong-act         patient [k distress]    act     0.6 passing 72.0   _)
-  (record wrong-act         patient [k humiliation] agent   0.5 held    720.0  _)
-  (record wrong-act         agent   [k guilt]       act     1.0 held    720.0  grave-holds)
-  (record wrong-act         agent   [k fear]        act     0.6 passing 168.0  _)
-  (record wrong-act         agent   [k fear]        patient 0.7 held    0.0    crime)
-  (record wrong-act         witness [k distress]    act     0.4 passing 24.0   _)
-  (record wrong-act         witness [k fear]        agent   0.4 passing 48.0   _)
-  (record wrong-act         witness [k anger]       agent   0.6 held    1440.0 felt-for)
-  (record harm-act          patient [k fear]        agent   1.0 passing 168.0  _)
-  (record harm-act          agent   [k fear]        act     0.6 passing 168.0  _)
-  (record harm-act          witness [k fear]        agent   0.5 passing 48.0   felt-for)
-  (record appropriation-act patient [k anger]       agent   0.7 held    2160.0 gravity)
-  (record appropriation-act patient [k distress]    act     0.6 held    1440.0 _)
-  (record appropriation-act agent   [k fear]        patient 0.6 held    0.0    crime)
-  (record appropriation-act witness [k distress]    act     0.3 passing 24.0   _)
-  (record suffer-loss-act   patient [k anger]       agent   0.5 passing 72.0   _)
-  (record suffer-loss-act   patient [k distress]    act     0.7 held    1440.0 _)
-  (record coercion-act      patient [k fear]        agent   0.8 passing 168.0  _)
-  (record coercion-act      patient [k anger]       agent   0.7 passing 72.0   _)
-  (record coercion-act      agent   [k guilt]       act     0.8 held    720.0  grave-holds)
-  (record coercion-act      witness [k fear]        agent   0.4 passing 48.0   _)
-  (record slight-act        patient [k anger]       agent   0.4 passing 8.0    _)
-  (record slight-act        patient [k contempt]    agent   0.4 passing 48.0   _)
-  (record slight-act        patient [k humiliation] agent   0.3 held    336.0  _)
-  (record slight-act        agent   [k pride]       self    0.3 passing 24.0   _)
-  (record slight-act        witness [k contempt]    agent   0.3 passing 24.0   _)
-  (record rivalrous-act     patient [k envy]        agent   0.6 held    720.0  _)
-  (record rivalrous-act     patient [k contempt]    agent   0.4 passing 48.0   _)
-  (record rivalrous-act     witness [k envy]        agent   0.3 passing 24.0   _)
-  (record betray-act        patient [k anger]       agent   0.7 passing 24.0   _)
-  (record betray-act        patient [k grief]       agent   0.8 held    8760.0 _)
-  (record betray-act        agent   [k guilt]       act     1.0 held    720.0  grave-holds)
-  (record betray-act        agent   [k fear]        patient 0.7 held    0.0    _)
-  (record betray-act        witness [k contempt]    agent   0.4 passing 48.0   _)
-  (record betray-act        witness [k joy]         act     0.0 passing 48.0   _)
-  (record betray-act        witness [k pride]       self    0.0 passing 48.0   _)
-  (record degrade-act       patient [k shame]       act     0.8 held    720.0  _)
-  (record degrade-act       patient [k anger]       agent   0.6 passing 168.0  _)
-  (record degrade-act       patient [k humiliation] agent   0.8 held    720.0  _)
-  (record degrade-act       agent   [k pride]       self    0.3 passing 24.0   _)
-  (record degrade-act       witness [k contempt]    agent   0.3 passing 24.0   _)
-  (record expose-act        patient [k shame]       act     0.9 held    1440.0 _)
-  (record expose-act        patient [k humiliation] agent   0.9 held    1440.0 _)
-  (record expose-act        agent   [k fear]        patient 0.5 passing 168.0  _)
-  (record repudiation-act   patient [k shame]       act     1.0 held    2160.0 _)
-  (record repudiation-act   patient [k grief]       agent   0.9 held    8760.0 _)
-  (record repudiation-act   witness [k contempt]    patient 0.4 passing 96.0   _)
-  (record abandonment-act   patient [k grief]       agent   0.9 held    8760.0 _)
-  (record abandonment-act   patient [k distress]    act     0.6 passing 168.0  _)
-  (record abandonment-act   patient [k shame]       act     0.5 held    720.0  _)
-  (record abandonment-act   agent   [k guilt]       act     0.9 held    720.0  grave-holds)
-  (record abandonment-act   witness [k distress]    act     0.3 passing 48.0   _)
-  (record abandonment-act   witness [k anger]       agent   0.6 held    1440.0 felt-for)
-  (record provision-act     patient [k gratitude]   agent   0.6 passing 168.0  _)
-  (record honour-act        patient [k pride]       self    0.6 passing 168.0  _)
-  (record honour-act        patient [k gratitude]   agent   0.6 passing 168.0  _)
-  (record honour-act        patient [k admiration]  agent   0.6 passing 168.0  _)
-  (record honour-act        agent   [k pride]       self    0.4 passing 72.0   _)
-  (record honour-act        witness [k affection]   agent   0.3 passing 48.0   _)
-  (record found-dead-act    agent   [k surprise]    patient 0.9 passing 0.1    _)
-  (record found-dead-act    agent   [k distress]    patient 0.6 passing 6.0    _)
-  (record gore-act          witness [k disgust]     agent   0.9 passing 0.1    _))
+  (record wrong-act         patient anger       agent   0.8 held    2160.0 gravity)
+  (record wrong-act         patient distress    act     0.6 passing 72.0   _)
+  (record wrong-act         patient humiliation agent   0.5 held    720.0  _)
+  (record wrong-act         agent   guilt       act     1.0 held    720.0  grave-holds)
+  (record wrong-act         agent   fear        act     0.6 passing 168.0  _)
+  (record wrong-act         agent   fear        patient 0.7 held    0.0    crime)
+  (record wrong-act         witness distress    act     0.4 passing 24.0   _)
+  (record wrong-act         witness fear        agent   0.4 passing 48.0   _)
+  (record wrong-act         witness anger       agent   0.6 held    1440.0 felt-for)
+  (record harm-act          patient fear        agent   1.0 passing 168.0  _)
+  (record harm-act          agent   fear        act     0.6 passing 168.0  _)
+  (record harm-act          witness fear        agent   0.5 passing 48.0   felt-for)
+  (record appropriation-act patient anger       agent   0.7 held    2160.0 gravity)
+  (record appropriation-act patient distress    act     0.6 held    1440.0 _)
+  (record appropriation-act agent   fear        patient 0.6 held    0.0    crime)
+  (record appropriation-act witness distress    act     0.3 passing 24.0   _)
+  (record suffer-loss-act   patient anger       agent   0.5 passing 72.0   _)
+  (record suffer-loss-act   patient distress    act     0.7 held    1440.0 _)
+  (record coercion-act      patient fear        agent   0.8 passing 168.0  _)
+  (record coercion-act      patient anger       agent   0.7 passing 72.0   _)
+  (record coercion-act      agent   guilt       act     0.8 held    720.0  grave-holds)
+  (record coercion-act      witness fear        agent   0.4 passing 48.0   _)
+  (record slight-act        patient anger       agent   0.4 passing 8.0    _)
+  (record slight-act        patient contempt    agent   0.4 passing 48.0   _)
+  (record slight-act        patient humiliation agent   0.3 held    336.0  _)
+  (record slight-act        agent   pride       self    0.3 passing 24.0   _)
+  (record slight-act        witness contempt    agent   0.3 passing 24.0   _)
+  (record rivalrous-act     patient envy        agent   0.6 held    720.0  _)
+  (record rivalrous-act     patient contempt    agent   0.4 passing 48.0   _)
+  (record rivalrous-act     witness envy        agent   0.3 passing 24.0   _)
+  (record betray-act        patient anger       agent   0.7 passing 24.0   _)
+  (record betray-act        patient grief       agent   0.8 held    8760.0 _)
+  (record betray-act        agent   guilt       act     1.0 held    720.0  grave-holds)
+  (record betray-act        agent   fear        patient 0.7 held    0.0    _)
+  (record betray-act        witness contempt    agent   0.4 passing 48.0   _)
+  (record betray-act        witness joy         act     0.0 passing 48.0   _)
+  (record betray-act        witness pride       self    0.0 passing 48.0   _)
+  (record degrade-act       patient shame       act     0.8 held    720.0  _)
+  (record degrade-act       patient anger       agent   0.6 passing 168.0  _)
+  (record degrade-act       patient humiliation agent   0.8 held    720.0  _)
+  (record degrade-act       agent   pride       self    0.3 passing 24.0   _)
+  (record degrade-act       witness contempt    agent   0.3 passing 24.0   _)
+  (record expose-act        patient shame       act     0.9 held    1440.0 _)
+  (record expose-act        patient humiliation agent   0.9 held    1440.0 _)
+  (record expose-act        agent   fear        patient 0.5 passing 168.0  _)
+  (record repudiation-act   patient shame       act     1.0 held    2160.0 _)
+  (record repudiation-act   patient grief       agent   0.9 held    8760.0 _)
+  (record repudiation-act   witness contempt    patient 0.4 passing 96.0   _)
+  (record abandonment-act   patient grief       agent   0.9 held    8760.0 _)
+  (record abandonment-act   patient distress    act     0.6 passing 168.0  _)
+  (record abandonment-act   patient shame       act     0.5 held    720.0  _)
+  (record abandonment-act   agent   guilt       act     0.9 held    720.0  grave-holds)
+  (record abandonment-act   witness distress    act     0.3 passing 48.0   _)
+  (record abandonment-act   witness anger       agent   0.6 held    1440.0 felt-for)
+  (record provision-act     patient gratitude   agent   0.6 passing 168.0  _)
+  (record honour-act        patient pride       self    0.6 passing 168.0  _)
+  (record honour-act        patient gratitude   agent   0.6 passing 168.0  _)
+  (record honour-act        patient admiration  agent   0.6 passing 168.0  _)
+  (record honour-act        agent   pride       self    0.4 passing 72.0   _)
+  (record honour-act        witness affection   agent   0.3 passing 48.0   _)
+  (record found-dead-act    agent   surprise    patient 0.9 passing 0.1    _)
+  (record found-dead-act    agent   distress    patient 0.6 passing 6.0    _)
+  (record gore-act          witness disgust     agent   0.9 passing 0.1    _))
 
 ; (react ?category ?pov ?actor ?patient ?act) - what @self feels, at ?pov, over the act ?act construed
 ; as ?category: every reactions row of the two.
@@ -173,7 +173,7 @@
   (effects (react suffer-loss-act patient ?taker @self ?suffer-loss-act)))
 
 (reflex {?taker suffer-loss-act ?patient ?suffer-loss-act}
-  (when (is-a ?patient [k human]))
+  (when (is-a ?patient human))
   (effects (feel-for-misfortune ?patient ?suffer-loss-act ?taker)))
 
 (reflex {?actor coercion-act @self ?coercion-act}
@@ -196,7 +196,7 @@
 (reflex {?actor slight-act ?patient ?slight-act}
   (effects
     (react slight-act witness ?actor ?patient ?slight-act)
-    (witness-aversion ?actor [k slight-act] ?slight-act)))
+    (witness-aversion ?actor slight-act ?slight-act)))
 
 ; -- rivalrous-act (actor positionally outcompetes patient): the loser feels the loss; the winner
 ; takes the prize, not the emotional payoff.
@@ -212,15 +212,15 @@
   (when (dirty-born))
   (effects
     (react betray-act patient ?actor @self ?betray-act)
-    (feel-stance ?actor [k trust] k-betrayed-trust-felt ?betray-act)
-    (feel-stance ?actor [k care] k-betrayed-care-felt ?betray-act)))
+    (feel-stance ?actor trust k-betrayed-trust-felt ?betray-act)
+    (feel-stance ?actor care k-betrayed-care-felt ?betray-act)))
 
 ; A betrayal whose construed act is a LOVER belief, an affair, also leaves contempt for the interloper
 ; and humiliation at the partner's hands, which the non-lethal recourse rules (affair-fallout) read.
 (reflex {?partner betray-act @self {?partner lover ?interloper}}
   (effects
-    (feel [k contempt] ?interloper 0.6 @false 120.0 betray-act @nothing @nothing)
-    (feel [k humiliation] ?partner 0.8 @true 720.0 betray-act @nothing @nothing)))
+    (feel contempt ?interloper 0.6 @false 120.0 betray-act @nothing @nothing)
+    (feel humiliation ?partner 0.8 @true 720.0 betray-act @nothing @nothing)))
 
 (reflex {@self betray-act ?patient ?betray-act}
   (effects (react betray-act agent @self ?patient ?betray-act)))
@@ -252,7 +252,7 @@
   (when (dirty-born))
   (effects
     (react repudiation-act patient ?actor @self ?repudiation-act)
-    (feel-stance ?actor [k care] k-forsaken-care-felt ?repudiation-act)))
+    (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)))
 
 (reflex {?actor repudiation-act ?patient ?repudiation-act}
   (effects (react repudiation-act witness ?actor ?patient ?repudiation-act)))
@@ -261,7 +261,7 @@
   (when (dirty-born))
   (effects
     (react abandonment-act patient ?actor @self ?abandonment-act)
-    (feel-stance ?actor [k care] k-forsaken-care-felt ?abandonment-act)))
+    (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))
 
 (reflex {@self abandonment-act ?patient ?abandonment-act}
   (effects (react abandonment-act agent @self ?patient ?abandonment-act)))
@@ -332,10 +332,10 @@
 ; feels for ?victim moves him toward ?actor (feel-toward-actor). A death he brought about himself moves
 ; nothing new: he felt it at the deed.
 (define-func feel-for-misfortune (?victim ?misfortune ?actor)
-  (bind (stance-band ?victim [k care]) ?care)
-  (bind (stance-band ?victim [k warmth]) ?warmth)
-  (bind (stance-band ?victim [k esteem]) ?esteem)
-  (bind (stance-band ?victim [k dread]) ?dread)
+  (bind (stance-band ?victim care) ?care)
+  (bind (stance-band ?victim warmth) ?warmth)
+  (bind (stance-band ?victim esteem) ?esteem)
+  (bind (stance-band ?victim dread) ?dread)
   (bind (> ?dread 0.0) ?feared)
   (bind (and (< ?esteem 0.0) (<= ?care 0.0)) ?despised)
   (bind (and (>= ?care 0.0) (or (> ?care 0.0) (> ?warmth 0.0))) ?fond)
@@ -344,23 +344,23 @@
   (bind (and ?death ?deep) ?grieves)
   (bind (max ?care ?warmth) ?fondness)
   (bind (and ?death (killed-by-self ?victim)) ?his-deed)
-  (if ?death (then (end-where ?fear {@self emotion [k fear] ?victim} (feeling-held ?fear))))
-  (if (and (not ?his-deed) (or ?death (unsubstantial (any {?victim condition [k dead]}))))
+  (if ?death (then (end-where ?fear {@self emotion fear ?victim} (feeling-held ?fear))))
+  (if (and (not ?his-deed) (or ?death (unsubstantial (any {?victim condition dead}))))
       (then
         (cond
           (case ?grieves
-            (feel [k grief] ?victim k-grief-weight @true k-grief-habituation-hours @nothing @nothing @nothing))
+            (feel grief ?victim k-grief-weight @true k-grief-habituation-hours @nothing @nothing @nothing))
           (case ?fond
-            (feel [k sympathy] ?victim (* k-misfortune-weight ?fondness) @false
+            (feel sympathy ?victim (* k-misfortune-weight ?fondness) @false
                   (* k-misfortune-feeling-hours ?fondness) @nothing @nothing @nothing))
           (case (< ?care 0.0)
-            (feel [k joy] ?victim (* k-misfortune-weight (- 0.0 ?care)) @false
+            (feel joy ?victim (* k-misfortune-weight (- 0.0 ?care)) @false
                   (* k-misfortune-feeling-hours (- 0.0 ?care)) @nothing @nothing @nothing)))
         (if ?despised
-            (then (feel [k contempt] ?victim (* k-misfortune-weight (- 0.0 ?esteem)) @false
+            (then (feel contempt ?victim (* k-misfortune-weight (- 0.0 ?esteem)) @false
                         (* k-misfortune-feeling-hours (- 0.0 ?esteem)) @nothing @nothing @nothing)))
         (if ?feared
-            (then (feel [k relief] ?victim (* k-misfortune-weight ?dread) @false
+            (then (feel relief ?victim (* k-misfortune-weight ?dread) @false
                         (* k-misfortune-feeling-hours ?dread) @nothing @nothing @nothing)))
         (if (not (or ?fond ?despised ?feared (neq ?care 0.0)))
             (then (friend-loss ?victim ?misfortune)))))
@@ -371,16 +371,16 @@
 (define-func killed-by-self (?victim)
   (bind @false ?killed)
   (for-each ?crime (crimes-done)
-    (if (and (is-a ?crime.label [k kill]) (eq ?crime.target ?victim))
+    (if (and (is-a ?crime.label kill) (eq ?crime.target ?victim))
         (then (bind @true ?killed) (break))))
   ?killed)
 
 ; (death-misfortune ?misfortune) - the misfortune ?misfortune is a death: a condition dead, the act of
 ; dying or a killing.
 (define-func death-misfortune (?misfortune)
-  (or (and (is-kind ?misfortune.target) (is-a ?misfortune.target [k dead]))
-      (is-a ?misfortune.label [k DIE])
-      (is-a ?misfortune.label [k kill])))
+  (or (and (is-kind ?misfortune.target) (is-a ?misfortune.target dead))
+      (is-a ?misfortune.label DIE)
+      (is-a ?misfortune.label kill)))
 
 ; (feel-toward-actor ?victim ?actor) - what @self feels for ?victim, whatever it was felt over, moves him
 ; toward ?actor, who brought a misfortune on him: a grievance against the man who harmed one he
@@ -388,12 +388,12 @@
 ; misfortune gladdened or relieved him.
 (define-func feel-toward-actor (?victim ?actor)
   (cond
-    (case (substantial (any {@self emotion [k grief] ?victim}))
-      (feel [k anger] ?actor k-grieved-anger-weight @true k-grieved-anger-hours @nothing @nothing @nothing))
-    (case (substantial (any {@self emotion [k sympathy] ?victim}))
-      (feel [k anger] ?actor k-sorry-anger-weight @false k-misfortune-feeling-hours @nothing @nothing @nothing))
-    (case (substantial (any {@self emotion [k joy|relief] ?victim}))
-      (feel [k gratitude] ?actor k-sorry-anger-weight @false k-misfortune-feeling-hours @nothing @nothing @nothing))))
+    (case (substantial (any {@self emotion grief ?victim}))
+      (feel anger ?actor k-grieved-anger-weight @true k-grieved-anger-hours @nothing @nothing @nothing))
+    (case (substantial (any {@self emotion sympathy ?victim}))
+      (feel anger ?actor k-sorry-anger-weight @false k-misfortune-feeling-hours @nothing @nothing @nothing))
+    (case (substantial (any {@self emotion joy|relief ?victim}))
+      (feel gratitude ?actor k-sorry-anger-weight @false k-misfortune-feeling-hours @nothing @nothing @nothing))))
 
 ; (friend-loss ?victim ?misfortune) - @self, who bears ?victim no feeling, was told of the misfortune by
 ; one he cares for or likes, whom he holds to have cared for ?victim: he is sorry for the friend, the
@@ -403,14 +403,14 @@
   (bind (what-teller ?misfortune) ?teller)
   (if (and (is-object ?teller)
            (neq ?teller ?victim)
-           (or (> (stance-band ?teller [k care]) 0.0) (> (stance-band ?teller [k warmth]) 0.0)))
+           (or (> (stance-band ?teller care) 0.0) (> (stance-band ?teller warmth) 0.0)))
       (then
         (cond
           (case (substantial (any {?teller love ?victim}))
-            (feel [k sympathy] ?teller k-friend-deep-loss-weight @false k-friend-deep-loss-hours
+            (feel sympathy ?teller k-friend-deep-loss-weight @false k-friend-deep-loss-hours
                   @nothing @nothing @nothing))
           (case (substantial (any {?teller cherish ?victim}))
-            (feel [k sympathy] ?teller k-friend-loss-weight @false k-friend-loss-hours
+            (feel sympathy ?teller k-friend-loss-weight @false k-friend-loss-hours
                   @nothing @nothing @nothing))))))
 
 ; How strongly @self feels a wrong done to ?patient, 0..1: at full for his kin - a wrong to his blood,
@@ -428,12 +428,12 @@
 ; not dead, and ?act did not kill him.
 (define-func could-tell (?patient ?act)
   (and (is-object ?patient)
-       (unsubstantial (any {?patient condition [k dead]}))
-       (not (is-a ?act.label [k kill]))))
+       (unsubstantial (any {?patient condition dead}))
+       (not (is-a ?act.label kill))))
 
 ; (felt-for ?patient) - how strongly @self feels a wrong done to ?patient; 1 when ?patient is no one.
 (define-func felt-for (?patient)
-  (bind (stance-band ?patient [k care]) ?care)
+  (bind (stance-band ?patient care) ?care)
   (any {@self compassion ?compassion=0.5})
   (cond
     (case (not (is-object ?patient)) 1.0)

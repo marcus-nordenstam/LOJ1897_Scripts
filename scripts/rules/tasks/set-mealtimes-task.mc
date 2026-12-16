@@ -7,27 +7,27 @@
 
 (task {@self set-mealtimes ?household}:?set-mealtimes
   (belief-timeout 5 min)
-  (tar [k household] @object)
+  (tar ^household)
   (role ?home {@self home ?home}
     (and
       (try
         (belief -{@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /caused_by ?set-mealtimes}
           (effects
-            (o <occasion-at [k breakfast] ?home>): ?breakfast
-            (o <occasion-at [k lunch] ?home>): ?lunch
-            (o <occasion-at [k supper] ?home>): ?supper
-            (bind (meal-hours [k breakfast]) ?breakfast-hours)
-            (bind (meal-hours [k lunch]) ?lunch-hours)
-            (bind (meal-hours [k supper]) ?supper-hours)
+            (o <occasion-at breakfast ?home>): ?breakfast
+            (o <occasion-at lunch ?home>): ?lunch
+            (o <occasion-at supper ?home>): ?supper
+            (bind (meal-hours breakfast) ?breakfast-hours)
+            (bind (meal-hours lunch) ?lunch-hours)
+            (bind (meal-hours supper) ?supper-hours)
             (maintain-intent {@self intent {@self SAY (msg /utterable {?breakfast held-on ?breakfast-hours}
                                                           {?lunch held-on ?lunch-hours}
                                                           {?supper held-on ?supper-hours}) _}}))))
       (try
-        (role ?meal [k meal] {?meal venue ?home}
+        (role ?meal ^meal {?meal venue ?home}
           (belief {@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /caused_by ?set-mealtimes}
                   -{?meal held-on ?}
             (effects (begin-belief {?meal held-on (meal-hours (kind ?meal))})))))
       (try
         (belief {@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /caused_by ?set-mealtimes}
-          (when (meal-known [k supper] ?home))
+          (when (meal-known supper ?home))
           (effects (set-outcome ?set-mealtimes /succ)))))))

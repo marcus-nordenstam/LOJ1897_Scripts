@@ -31,14 +31,14 @@
 (define-func c01-startup ()
   (seed_property)
   (talk-first-home): ?home
-  (make-human ?home [k lower] [k male]): ?opener
+  (make-human ?home lower male): ?opener
   (setup-cast opener ?opener)
-  (make-human ?home [k lower] [k female]): ?hailed
+  (make-human ?home lower female): ?hailed
   (setup-cast hailed ?hailed)
   (talk-far-home ?home): ?far-home
-  (make-human ?far-home [k lower] [k male]): ?opener-u
+  (make-human ?far-home lower male): ?opener-u
   (setup-cast opener-u ?opener-u)
-  (make-human ?far-home [k lower] [k female]): ?hailed-u
+  (make-human ?far-home lower female): ?hailed-u
   (setup-cast hailed-u ?hailed-u)
   (initialize-minds)
   (talk-household ?home)

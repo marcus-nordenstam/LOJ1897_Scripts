@@ -7,7 +7,7 @@
 
 (task {@self get ?item}:?get
   (belief-timeout 5 min)
-  (tar @excl [k physical-object] @object)
+  (tar @excl ^physical-object)
   (and
     (try
       (when (not (claim ?item)))
@@ -31,8 +31,8 @@
       (stage
         (bind (claim (what-stand-spot-in-reach ?item)) ?stance)
         (effects
-          (if (not (stands [k on-spot] ?stance))
-              (then (maintain-proposal {@self go-to ?stance [k on-spot]})))))
+          (if (not (stands on-spot ?stance))
+              (then (maintain-proposal {@self go-to ?stance on-spot})))))
       (stage
         (effects (maintain-proposal {@self take ?item}))))
     (try

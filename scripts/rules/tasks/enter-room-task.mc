@@ -32,7 +32,7 @@
 
 ; ?room is a building or a unit: enter-building's to enter.
 (define-func enter-room-enclosure (?room)
-  (and (is-object ?room) (or (is-a ?room [k building]) (is-a ?room [k unit]))))
+  (and (is-object ?room) (or (is-a ?room building) (is-a ?room unit))))
 
 ; Where the walk in heads: the free spot nearest its middle once he sees it, else toward it,
 ; claiming nothing.
@@ -82,9 +82,9 @@
                      -{@self wander (place-holding (spatial @self space)) /succ /caused_by ?enter-room}
            (effects (maintain-proposal {@self wander (place-holding (spatial @self space))} /tolerate-fail))))
     (try (belief (enter-room-outside-its-place ?room)
-                     -{@self go-to (enter-room-premises ?room) [k reach] /succ /caused_by ?enter-room}
-                     -{@self go-to (enter-room-premises ?room) [k reach] /fail /caused_by ?enter-room}
-           (effects (maintain-proposal {@self go-to (enter-room-premises ?room) [k reach]} /tolerate-fail))))
+                     -{@self go-to (enter-room-premises ?room) reach /succ /caused_by ?enter-room}
+                     -{@self go-to (enter-room-premises ?room) reach /fail /caused_by ?enter-room}
+           (effects (maintain-proposal {@self go-to (enter-room-premises ?room) reach} /tolerate-fail))))
     (try (belief (or (enter-room-beyond-my-place ?room)
                          (enter-room-outside-its-place ?room)
                          (substantial (any {@self cross ? /fail /caused_by ?enter-room})))
@@ -106,6 +106,6 @@
 ; middle, out of doors the one nearest him. A search: the rung that stands him there claims it.
 (define-func stand-spot-in (?space)
   (find-spot @self [/on_floor_of ?space]
-                       [/near (flip (is-a ?space [k exterior-space]) @self ?space)] [/at_or_near @self]): ?spot
+                       [/near (flip (is-a ?space exterior-space) @self ?space)] [/at_or_near @self]): ?spot
   (check (or (not (is-spot ?spot)) (= (spatial ?spot space) ?space)))
   ?spot)

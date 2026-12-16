@@ -15,7 +15,7 @@
 
 (task {@self stack-take ?stack}:?stack-take
   (belief-timeout 5 min)
-  (tar @excl [k stack] @object)
+  (tar @excl ^stack)
   ; THE CONDITION THE TASK RUNS UNDER: nothing off this pile is in hand yet. Its own,
   ; not any proposer's - the moment the lift lands this stops holding and the task
   ; stops firing, whoever was asking for it.

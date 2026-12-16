@@ -34,8 +34,8 @@
   (belief {@self compassion ?compassion}
               {@self psychopathy ?psychopathy}
               {@self inhibition ?inhibition} 
-              {@self age-band [k young-adult|middle-aged|mature|elderly]}
-    (role ?spouse {?spouse isa [k human], condition [k alive]} {@self spouse ?spouse} {?spouse wealth ?spouse-wealth}
+              {@self age-band young-adult|middle-aged|mature|elderly}
+    (role ?spouse {?spouse isa human, condition alive} {@self spouse ?spouse} {?spouse wealth ?spouse-wealth}
                   {@self detest|dislike ?spouse}:?spouse_bond
                   (select (policy first-match))
 
@@ -43,11 +43,11 @@
       ; hated = warmth band toward the spouse <= -2 (the detest band); abused = the
       ; spouse holds an assault record against the actor. propensity = misery *
       ; (0.5 + psychopathy) * (1 - inhibition) * (1 - compassion) * (1 + spouse-wealth).
-      (when (and (or (<= (stance-band ?spouse [k warmth]) k-detest-warmth-max)
+      (when (and (or (<= (stance-band ?spouse warmth) k-detest-warmth-max)
                      {?spouse (theme-labels violent-to) @self /ever})
                  (latch-eval (chance
                        (* (crime-scale) 0.02
-                          (* (+ (flip (<= (stance-band ?spouse [k warmth]) k-detest-warmth-max) 1.0 0.0)
+                          (* (+ (flip (<= (stance-band ?spouse warmth) k-detest-warmth-max) 1.0 0.0)
                                 (flip {?spouse (theme-labels violent-to) @self /ever} 1.0 0.0))
                              (* (+ 0.5 ?psychopathy)
                                 (* (- 1.0 ?inhibition)

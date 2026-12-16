@@ -37,7 +37,7 @@
 
 (task {@self stack-browse ?stack ?do-this}:?stack-browse
   (belief-timeout 15 min)
-  (tar [k stack] @object)
+  (tar ^stack)
   (aux ?)
   ; THE OPENING LOOK, once, when the rule-rung rises. It only looks: the empty pile is
   ; concluded by the first rung below, which also asks that nothing of the pile is held.
@@ -49,7 +49,7 @@
     ; (a pile's contents are learned by observing them and by no other route), so `nothing
     ; on top` is never a fact he can hold - only the answer a fresh look gives back.
     (try
-      (role -?document [k document] (= (bb-read ?document bbk-from-stack) ?stack))
+      (role -?document ^document (= (bb-read ?document bbk-from-stack) ?stack))
       (when (unknown (spatial ?stack top)))
       (effects
         (tolerate (observe (spatial ?stack top /env)): ?fresh-top)
@@ -60,13 +60,13 @@
     (try
       (role ?circled-top (spatial ?stack top)
             (= ?circled-top (bb-read ?stack-browse bbk-cycle-end))
-        (role -?document [k document] (= (bb-read ?document bbk-from-stack) ?stack))
+        (role -?document ^document (= (bb-read ?document bbk-from-stack) ?stack))
         (effects (set-outcome ?stack-browse /succ))))
 
     ; HE IS KEEPING IT: the body claimed the doc and it is in his hand, so the errand is
     ; done and he walks away with it.
     (try
-      (role ?doc [k document] (= (bb-read ?doc bbk-from-stack) ?stack)
+      (role ?doc ^document (= (bb-read ?doc bbk-from-stack) ?stack)
             (spatial ?doc held-by @self)
             (bb-any ?stack-browse bbk-keep)
         (effects (set-outcome ?stack-browse /succ))))
@@ -77,7 +77,7 @@
     (try
       (role ?lift-top (spatial ?stack top)
             (!= ?lift-top (bb-read ?stack-browse bbk-cycle-end))
-        (role -?document [k document] (= (bb-read ?document bbk-from-stack) ?stack))
+        (role -?document ^document (= (bb-read ?document bbk-from-stack) ?stack))
         (belief (spatial @self can-reach ?stack /env)
                     (bb-none ?stack-browse bbk-keep)
           ; A HAND TO LIFT IT WITH. stack-take asserts one is free - a proposer reaching with
@@ -90,7 +90,7 @@
 
     ; ONE DOC: do the caller's work, then re-file it.
     (sequence
-      (role ?doc [k document] (= (bb-read ?doc bbk-from-stack) ?stack)
+      (role ?doc ^document (= (bb-read ?doc bbk-from-stack) ?stack)
         (belief (spatial @self can-reach ?stack /env)
 
           ; THE CALLER'S WORK. ?item is what the body's .?item resolves to - it is named here,

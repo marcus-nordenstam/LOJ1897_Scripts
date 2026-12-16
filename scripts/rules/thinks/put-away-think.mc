@@ -5,9 +5,9 @@
 
 (think put-away
   (lint-waive say-search)
-  (belief {@self gender [k female]}
+  (belief {@self gender female}
     (role ?husband {@self spouse ?husband}
                    {?husband SAY (msg {@i /not spouse @you}) @self /past}
       (effects
         (end-belief {@self spouse ?husband})
-        (begin-belief {@self prototype [k fallen-woman]})))))
+        (begin-belief {@self prototype fallen-woman})))))

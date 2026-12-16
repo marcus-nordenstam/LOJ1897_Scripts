@@ -24,7 +24,7 @@
 (intender carry-out-terms
   (cooldown 1 d try-until-succ)
   (role ?hearer {@self terms ?hearer (consequence (none ?) ?outcome ?deadline)}:?terms
-                -{?hearer condition [k dead]}
+                -{?hearer condition dead}
     (when (due (after ?deadline) 0 0)
           (eval (terms-condition ?terms)))
     (declare-utility errand)
@@ -32,7 +32,7 @@
 
 (intender carry-out-met-terms
   (role ?hearer {@self terms ?hearer (consequence (every ?) ?outcome ?deadline)}:?terms
-                -{?hearer condition [k dead]}
+                -{?hearer condition dead}
     (when (poll (unanswered-met (eval (terms-condition ?terms)) ?outcome):?met))
     (declare-utility errand)
     (effects (maintain-intent {@self intent ?outcome} /caused_by ?terms ?met))))
@@ -41,7 +41,7 @@
   (cooldown 1 d try-once)
   (role ?maker {?maker terms @self ?}
                {?maker terms @self (consequence ? ?outcome ?deadline)}:?terms
-               -{?maker condition [k dead]}
+               -{?maker condition dead}
     (and
       (try
         (when (> (terms-weight ?maker ?outcome) (compliance-cost (terms-act ?terms)))

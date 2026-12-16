@@ -41,7 +41,7 @@
 (define-func c13-far-pub (?near)
   (bind @nothing ?far)
   (bind 0.0 ?far-m)
-  (for-each ?pub (env-entities [k pub-building])
+  (for-each ?pub (env-entities pub-building)
     (distance (spatial ?pub bounds /env) (spatial ?near bounds /env)): ?pub-m
     (if (> ?pub-m ?far-m) (then (bind ?pub ?far) (bind ?pub-m ?far-m))))
   (check (> ?far-m k-talk-apart-m))
@@ -52,8 +52,8 @@
 (define-func c13-homes (?skip)
   (bind (concat) ?homes)
   (bind 0 ?seen)
-  (for-each ?house (env-entities [k residential-building])
-    (head (spatial ?house parts [k unit] /env)): ?unit
+  (for-each ?house (env-entities residential-building)
+    (head (spatial ?house parts unit /env)): ?unit
     (if (substantial ?unit)
         (then (if (and (>= ?seen ?skip) (< (count ?homes) k-c13-crowd))
                   (then (bind (concat ?homes ?unit) ?homes)))
@@ -64,13 +64,13 @@
 ; (c13-crowd ?homes ?bar) - eighteen strangers, one living in each of ?homes so no two share a roof, its
 ; first a man, stood in the bar-room ?bar; returns the first.
 (define-func c13-crowd (?homes ?bar)
-  (make-human (head ?homes) [k lower] [k male]): ?c13-first
+  (make-human (head ?homes) lower male): ?c13-first
   (relocate ?c13-first (find-spot ?c13-first [/on_floor_of ?bar]))
   (bind 0 ?c13-i)
   (for-each ?c13-home ?homes
     (if (> ?c13-i 0)
         (then
-          (make-human ?c13-home [k lower] (flip (eq (modulo ?c13-i 2) 0) [k male] [k female])): ?c13-other
+          (make-human ?c13-home lower (flip (eq (modulo ?c13-i 2) 0) male female)): ?c13-other
           (relocate ?c13-other (find-spot ?c13-other [/on_floor_of ?bar] [/near ?c13-first]))))
     (bind (+ ?c13-i 1) ?c13-i))
   ?c13-first)
@@ -78,14 +78,14 @@
 ; (c13-in-pub ?pub) - every man stood in ?pub's bar-room at the start.
 (define-func c13-in-pub (?pub)
   (bind (concat) ?crowd)
-  (for-each ?c13-a (env-entities [k human])
+  (for-each ?c13-a (env-entities human)
     (if (eq (spatial ?c13-a building /env) ?pub)
         (then (bind (concat ?crowd ?c13-a) ?crowd))))
   ?crowd)
 
 (define-func c13-startup ()
   (seed_property)
-  (nth 0 (env-entities [k pub-building])): ?pub
+  (nth 0 (env-entities pub-building)): ?pub
   (c13-far-pub ?pub): ?far-pub
   (c13-crowd (c13-homes 0) (what-bar-room ?pub)): ?first
   (setup-cast crowd-first ?first)

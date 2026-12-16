@@ -3,8 +3,8 @@
 ; post's req-repute gate fails a worker with NO proven band.
 (define-table repute_rank
   (fields band rank)
-  (record [k scandalous]   0)
-  (record [k disreputable] 1)
-  (record [k questionable] 2)
-  (record [k respectable]  3)
-  (record [k exemplary]    4))
+  (record scandalous   0)
+  (record disreputable 1)
+  (record questionable 2)
+  (record respectable  3)
+  (record exemplary    4))

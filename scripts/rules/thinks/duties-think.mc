@@ -39,8 +39,8 @@
           ; The book NAMES the man; liveness is a fact about the man, so the name is resolved to
           ; whoever @self holds under it (a colleague he reads off this same roster every quarter).
           (when (and (substantial ?senior-name)
-                     (unsubstantial (any {(o [k human] ?senior-name) condition [k dead]}))))
-          (score (+ 1 (flip (is-a ?sjk [k org-head]) 100 0)
+                     (unsubstantial (any {(o human ?senior-name) condition dead}))))
+          (score (+ 1 (flip (is-a ?sjk org-head) 100 0)
                       (* 10 (flip (table-match level_rank level ?slvl rank ?lr) ?lr 0))))
           (policy argmax))
 
@@ -62,7 +62,7 @@
           ; The mirror: retire stale holders, record the current one.
           (try
             (effects
-              (o [k human] ?senior-name): ?senior
+              (o human ?senior-name): ?senior
               (for-each-row org_duties [/kind ?dk] [/duty ?duty]
                 (if (is-a ?ok ?dk)
                     (then

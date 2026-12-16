@@ -51,13 +51,13 @@
   ; chance live in (when ...) below.
   (belief {@self industriousness ?industriousness}
               {@self assertiveness ?assertiveness}
-              {@self age ?age} {@self isa [k human], condition [k alive]}
-                               {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
+              {@self age ?age} {@self isa human, condition alive}
+                               {@self age-band youth|young-adult|middle-aged|mature|elderly}
               {@self wealth ?wealth}
               -{@self backed-by ?}
               -{@self job ^head-of-non-household-org}
-              (or {@self repute [k respectable]}
-                  {@self repute [k exemplary]})
+              (or {@self repute respectable}
+                  {@self repute exemplary})
     (role ?job {@self job ?job}
       (role ?org {?job org ?org}          ; produced-restricted: ?org threaded off ?job
 

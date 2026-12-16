@@ -11,13 +11,13 @@
   (belief-timeout 30 min)
   (construed-act social-act chat-act)
   (obs)
-  (tar @excl [k human] @object)
+  (tar @excl ^human)
   (aux ?)
   (and
     (try
       (role ?partner {@self fancy|desire|crave ?partner}
         (when (and (not (flirted-in ?talk)) (not (awaits-answer ?talk ?partner flirtation))))
-        (effects (maintain-intent {@self intent {@self SAY (formulaic [k compliment]) ?partner}}))))
+        (effects (maintain-intent {@self intent {@self SAY (formulaic compliment) ?partner}}))))
     (try
       (lint-waive cacheable-read-in-when)
       (when (and (or (flirted-in ?talk) (none {@self fancy|desire|crave ?partner}))

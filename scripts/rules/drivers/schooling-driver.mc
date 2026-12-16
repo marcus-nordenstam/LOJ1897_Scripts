@@ -50,7 +50,7 @@
   ; primary-school-curriculum]}) the role drops and the goal ends. The act never ends the goal.
   (belief {@self breeding ?breeding}
               {@self age ?age}
-              -{@self school-grades|study [k primary-school-curriculum] ?}
+              -{@self school-grades|study primary-school-curriculum ?}
 
     ; ONSET: the breeding-squared class-gate (chance) is rolled at the fire and LOCKED once
     ; holding (it re-rolls each month until it lands), routing an upper child (breeding
@@ -60,7 +60,7 @@
                (latch-eval (chance (* 0.0833 ?breeding ?breeding)))))
 
     (declare-utility errand)
-    (effects (maintain-proposal {@self matriculate [k primary-school-curriculum]}))))
+    (effects (maintain-proposal {@self matriculate primary-school-curriculum}))))
 
 ; --- enroll-secondary: a middle+ youth goes on to secondary ------------------
 (driver enroll-secondary-driver
@@ -75,8 +75,8 @@
   ; enrol_secondary_act matriculates him ({@self study [k secondary-school-curriculum]}).
   (belief {@self breeding ?breeding}
               {@self age ?age}
-              {@self school-grades [k primary-school-curriculum] ?}
-              -{@self school-grades|study [k secondary-school-curriculum] ?}
+              {@self school-grades primary-school-curriculum ?}
+              -{@self school-grades|study secondary-school-curriculum ?}
               -{@self job.salary ?}
 
     ; ONSET: the middle+ breeding-squared (chance) is rolled at the fire and LOCKED once holding.
@@ -85,7 +85,7 @@
                (latch-eval (chance (* 0.0833 ?breeding ?breeding)))))
 
     (declare-utility errand)
-    (effects (maintain-proposal {@self matriculate [k secondary-school-curriculum]}))))
+    (effects (maintain-proposal {@self matriculate secondary-school-curriculum}))))
 
 ; --- enroll-university: an upper / wealthy youth goes up to university --------
 (driver enroll-university-driver
@@ -100,7 +100,7 @@
   ; study, so the role drops (and the goal ends) exactly when he matriculates.
   (belief {@self breeding ?breeding}
               {@self age ?age}
-              {@self school-grades [k secondary-school-curriculum] ?}
+              {@self school-grades secondary-school-curriculum ?}
               -{@self study ?}
               -{@self job.salary ?}
 
@@ -111,4 +111,4 @@
                (latch-eval (chance (* 0.0833 ?breeding (* ?breeding ?breeding))))))
 
     (declare-utility errand)
-    (effects (maintain-proposal {@self matriculate [k academic-field]}))))
+    (effects (maintain-proposal {@self matriculate academic-field}))))

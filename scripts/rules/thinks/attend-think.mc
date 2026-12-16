@@ -11,7 +11,7 @@
     (when (held-before-today ?held-on))
     (effects
       (any {@self obligation {@self attend ?occ} ?}): ?obligation
-      (feel [k guilt] ?occ k-lapsed-duty-weight @false k-lapsed-duty-hours @nothing ?date @nothing)
+      (feel guilt ?occ k-lapsed-duty-weight @false k-lapsed-duty-hours @nothing ?date @nothing)
       (end-belief ?obligation))))
 
 (think vow-realized

@@ -35,5 +35,5 @@
                (latch-eval (chance ?per_month))))
 
     (declare-utility survival)
-    (effects (maintain-proposal {@self DIE [k old-age]}))
+    (effects (maintain-proposal {@self DIE old-age}))
 ))

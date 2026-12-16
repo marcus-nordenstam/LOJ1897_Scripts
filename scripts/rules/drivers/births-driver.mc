@@ -31,9 +31,9 @@
   ; SEPARATE role filters, not as the fertile_wife macro: that macro expands to one
   ; (and ..), and a single op filter never joins the alpha - the role would carry no
   ; membership at all and the rule would never be admitted.
-  (belief {@self isa [k human], condition [k alive]}
-              {@self gender [k female]}
-              {@self age-band [k youth|young-adult|middle-aged]}
+  (belief {@self isa human, condition alive}
+              {@self gender female}
+              {@self age-band youth|young-adult|middle-aged}
               {@self spouse ?}
               -{@self pregnant-by ?}
 

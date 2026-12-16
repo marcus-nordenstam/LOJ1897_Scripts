@@ -5,8 +5,8 @@
 
 (action {@self STRIKE-ADVERT ?reg ?job-id}:?STRIKE-ADVERT
   (motor right-hand-motor)
-  (track-skill-level [k personnel])
-  (tar [k document] @object)
+  (track-skill-level personnel)
+  (tar ^document)
   (duration (seconds 5 min))
   (effects
     (check (spatial @self can-reach ?reg /env))

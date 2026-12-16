@@ -52,7 +52,7 @@
 
 ; (wonder-identity ?man) - @self, knowing ?man only from lines, wonders what tells who he is.
 (define-func wonder-identity (?man)
-  (if (and (is-object ?man) (reported ?man) (is-a ?man [k human]) (not (wondered-ever ?man)))
+  (if (and (is-object ?man) (reported ?man) (is-a ?man human) (not (wondered-ever ?man)))
       (then
         (bind (held-name ?man) ?name)
         (bind (full-named ?man) ?full)

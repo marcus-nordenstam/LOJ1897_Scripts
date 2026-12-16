@@ -6,7 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (action {@self SCRIBBLE ?thing ?sentence}:?SCRIBBLE
-  (track-skill-level [k literacy])
+  (track-skill-level literacy)
   (motor right-hand-motor)
   (tar @excl)
   (aux @msg @excl)

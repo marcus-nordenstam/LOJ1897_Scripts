@@ -10,7 +10,7 @@
 
 (action {@self DRINK ?fluid}:?DRINK
   (construed-act sensual-act)
-  (tar [k fluid] @object @consumed)
+  (tar ^fluid @consumed)
   (motor right-hand-motor)
   (duration (seconds 10 min))
   (init (check (= (spatial (spatial ?fluid gripped-by /env) held-by /env) @self)))
@@ -18,7 +18,7 @@
   (effects
     (if (>= (act-elapsed) (act-length))
         (then
-          (if (is-a ?fluid [k alcoholic-drink])
+          (if (is-a ?fluid alcoholic-drink)
               (then
                 (set-attr @self intoxication (min 1.0 (+ (attr @self intoxication) k-intoxication-per-drink)))
                 ; Dependence onset: only a man deep in a binge is at risk, scaled by
@@ -27,5 +27,5 @@
                          (chance (* 0.02
                                     (+ 0.4 (* 1.6 (- 1.0 (attr @self industriousness))))
                                     (+ 0.6 (* 0.8 (attr @self withdrawal))))))
-                    (then (begin-belief {@self craving [k alcohol]})))))
+                    (then (begin-belief {@self craving alcohol})))))
           (destroy-entity ?fluid)))))

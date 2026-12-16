@@ -17,7 +17,7 @@
   (for-each ?DRINK (every {?drinker DRINK ? /ever})
     (if (and (< (elapsed /days ?DRINK) k-sobriety-lookback-days)
              (not (unknown ?DRINK.target))
-             (is-a ?DRINK.target [k alcoholic-drink]))
+             (is-a ?DRINK.target alcoholic-drink))
         (then (bind (+ ?drinks 1.0) ?drinks))))
   ?drinks)
 
@@ -30,7 +30,7 @@
 
 (define-func drunken-staggers-within-lookback (?drinker)
   (bind 0.0 ?staggers)
-  (for-each ?gait (every {?drinker gait [k drunken-stagger] /ever})
+  (for-each ?gait (every {?drinker gait drunken-stagger /ever})
     (if (< (elapsed /days ?gait) k-sobriety-lookback-days)
         (then (bind (+ ?staggers 1.0) ?staggers))))
   ?staggers)

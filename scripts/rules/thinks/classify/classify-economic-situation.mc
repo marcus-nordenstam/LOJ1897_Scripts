@@ -20,10 +20,10 @@
 
     (effects
       (mint-band {@self economic-situation} ?wealth
-        [k wealthy]     0.90
-        [k prosperous]  0.75
-        [k comfortable] 0.60
-        [k stable-finances]      0.45
-        [k struggling-finances]  0.30
-        [k poor]        0.15
-        [k destitute]  -1))))
+        wealthy     0.90
+        prosperous  0.75
+        comfortable 0.60
+        stable-finances      0.45
+        struggling-finances  0.30
+        poor        0.15
+        destitute  -1))))

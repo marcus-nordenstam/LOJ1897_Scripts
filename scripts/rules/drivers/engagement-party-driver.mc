@@ -22,13 +22,13 @@
   ;; belief (no mind peek). The male-gender / spouse / fiancee gates are belief
   ;; filters here; the first-year re-fire guard is a date read that gates the
   ;; fire in (when ...) below.
-  (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
-              {@self gender [k male]}
+  (belief {@self age-band young-adult|middle-aged|mature|elderly}
+              {@self gender male}
               -{@self spouse ?}
               {@self fiancee ?}
-    (role ?bride {?bride isa [k human], condition [k alive]}
-                 {?bride gender [k female]}
-                 {?bride age-band [k young-adult|middle-aged|mature|elderly]}
+    (role ?bride {?bride isa human, condition alive}
+                 {?bride gender female}
+                 {?bride age-band young-adult|middle-aged|mature|elderly}
                  -{?bride spouse ?}
                  {@self fiancee ?bride}
                  {?bride name ?bride_name}

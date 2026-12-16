@@ -7,7 +7,7 @@
 
 (task {@self read-doc ?doc}:?read-doc
   (belief-timeout 30 min)
-  (tar [k document] @object)
+  (tar ^document)
   ; THE CONDITION THE TASK RUNS UNDER: he has not read it yet. Stated once here rather
   ; than on the rung that proposes the READ, because it is true of the whole errand -
   ; walking to the room is equally pointless once the page has been read.
@@ -18,12 +18,12 @@
     (try
       ; AT HAND is held OR within reach: a doc-table in the hand has no space to walk to.
       (belief (not (spatial ?doc held-by @self))
-                  (not (near-enough [k reach] ?doc))
+                  (not (near-enough reach ?doc))
                   (substantial (spatial ?doc space))
-        (effects (maintain-proposal {@self go-to ?doc [k reach]}))))
+        (effects (maintain-proposal {@self go-to ?doc reach}))))
     (try
       ; The read-yet test is the SPINE's now, so this role states only what is unique to
       ; this rung: the page is within reach.
       (belief (or (spatial ?doc held-by @self)
-                      (near-enough [k reach] ?doc))
+                      (near-enough reach ?doc))
         (effects (maintain-proposal {@self READ ?doc}))))))

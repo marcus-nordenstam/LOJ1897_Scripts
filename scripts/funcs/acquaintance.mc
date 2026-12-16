@@ -57,4 +57,4 @@
   (bind (any {?other age ?}) ?known-age)
   (and (>= ?age k-talk-min-age)
        (or (and (is-belief ?known-age) (>= ?known-age.target k-talk-min-age))
-           (and (not (is-belief ?known-age)) (unsubstantial (any {?other age-band [k infant]}))))))
+           (and (not (is-belief ?known-age)) (unsubstantial (any {?other age-band infant}))))))

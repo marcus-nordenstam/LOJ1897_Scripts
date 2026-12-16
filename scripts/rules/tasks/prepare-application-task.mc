@@ -10,14 +10,14 @@
 (task {@self prepare-application ?job}:?prepare-application
   (belief-timeout 1 h)
   (aspect labour)
-  (tar [k job] @object)
+  (tar ^job)
   (sequence
 
     (stage
       (effects
         (if (bb-any ?prepare-application bbk-application)
             (then (bind (bb-read ?prepare-application bbk-application) ?app))
-            (else (maintain-proposal {@self CREATE-ENTITY [k application]}:?CREATE-ENTITY
+            (else (maintain-proposal {@self CREATE-ENTITY application}:?CREATE-ENTITY
                     [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?app)
                                (bb-write ?prepare-application bbk-application ?app)])))))
 

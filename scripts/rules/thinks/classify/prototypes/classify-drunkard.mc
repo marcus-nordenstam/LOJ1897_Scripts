@@ -5,7 +5,7 @@
   ; removing fire.
   (rng-stream behaviour)
   (belief (or {@self craving ?}
-                  {@self prototype [k drunkard]})
+                  {@self prototype drunkard})
     (effects
       (mint-band {@self prototype} (prob {@self craving ?})
-        [k drunkard] 0.5))))
+        drunkard 0.5))))

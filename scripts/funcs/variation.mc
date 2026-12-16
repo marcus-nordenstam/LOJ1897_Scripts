@@ -12,8 +12,8 @@
 ; (vocative, funcs/address.mc); @nothing when the line calls him in its own words, a hail calling out or
 ; a report said to him by his title.
 (define-func line-address (?line ?listener)
-  (cond (case (or (not (is-object ?listener)) (is-a ?listener [k talk])) @nothing)
-        (case (or (matches ?line (formulaic [k urgent-opening] ?..)) (matches ?line (formulaic [k addressed] ?..)))
+  (cond (case (or (not (is-object ?listener)) (is-a ?listener talk)) @nothing)
+        (case (or (matches ?line (formulaic urgent-opening ?..)) (matches ?line (formulaic addressed ?..)))
               @nothing)
         (else (vocative ?listener))))
 
@@ -47,9 +47,9 @@
 
 ; (schooling-rank ?tier) - how far the school tier ?tier goes, 0 for none.
 (define-func schooling-rank (?tier)
-  (cond (case (= ?tier [k academic-field]) 3)
-        (case (= ?tier [k secondary-school-curriculum]) 2)
-        (case (= ?tier [k primary-school-curriculum]) 1)
+  (cond (case (= ?tier academic-field) 3)
+        (case (= ?tier secondary-school-curriculum) 2)
+        (case (= ?tier primary-school-curriculum) 1)
         (else 0)))
 
 ; (job-kind) - the kind of the post @self holds; @fail for none. A line carries the kind, never his own

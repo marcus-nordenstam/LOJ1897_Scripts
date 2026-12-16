@@ -17,17 +17,17 @@
     ; landing (the larder absorbs it), else it becomes that space's pile.
     (for-each ?item (spatial @self hold /env)
       (if (or (is-a ?item ?ware)
-              (and (is-a ?item [k pile]) (attr-is ?item content-kind ?ware)))
+              (and (is-a ?item pile) (attr-is ?item content-kind ?ware)))
         (then
           (relocate ?item ?spot)
           ; A put-down PILE folds into a co-located same-content pile (the larder
           ; absorbs the basket, basket destroyed); with none, it BECOMES the pile.
-          (if (is-a ?item [k pile])
+          (if (is-a ?item pile)
               (then
                 (attr ?item content-kind): ?deposited_kind
                 (spatial ?item space /env): ?deposited_space
                 (bind 0 ?larder)
-                (for-each ?other (spatial ?deposited_space contents [k pile] /env)
+                (for-each ?other (spatial ?deposited_space contents pile /env)
                   (if (and (!= ?other ?item) (attr-is ?other content-kind ?deposited_kind))
                       (then (bind ?other ?larder))))
                 (if ?larder

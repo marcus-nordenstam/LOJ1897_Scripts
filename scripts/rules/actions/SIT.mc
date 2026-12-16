@@ -10,7 +10,7 @@
   (belief-timeout 1 h)
   (construed-act rest-act)
   (motor legs-motor)
-  (tar @excl [k seat] @object)
+  (tar @excl ^seat)
   (duration
     (cond (case (and (real-clock) (presented-lod)) procedural)
           (else (seconds 60 min))))

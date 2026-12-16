@@ -26,8 +26,8 @@
 ; homes, past the terrace.
 (define-func lamplighter-former-fiancee-home ()
   (bind @nothing ?lfh-home)
-  (for-each ?lfh-unit (env-entities [k unit])
-    (if (and (unsubstantial ?lfh-home) (not (is-a (spatial ?lfh-unit building /env) [k rowhouse])))
+  (for-each ?lfh-unit (env-entities unit)
+    (if (and (unsubstantial ?lfh-home) (not (is-a (spatial ?lfh-unit building /env) rowhouse)))
         (then (bind ?lfh-unit ?lfh-home))))
   (check (substantial ?lfh-home))
   ?lfh-home)

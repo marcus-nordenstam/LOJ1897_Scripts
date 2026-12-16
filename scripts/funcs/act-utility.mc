@@ -62,7 +62,7 @@
 (define-const k-mean-inhibition 0.5)
 
 (define-func /act-utility act-utility (?act)
-  (if (and (construed-as ?act [k chat-act]) (grieving))
+  (if (and (construed-as ?act chat-act) (grieving))
       (then (- 0.0 (* k-grief-chat-spans k-band-value-span)))
       (else (+ (act-kind-utility ?act) (act-involves-utility ?act)))))
 
@@ -87,10 +87,10 @@
 (define-func act-place (?act)
   (cond (case (and (eq ?act.label go-to) (is-object ?act.target)) ?act.target)
         (case (and (is-object ?act.target)
-                   (or (is-a ?act.target [k building]) (is-a ?act.target [k unit]) (is-a ?act.target [k space])))
+                   (or (is-a ?act.target building) (is-a ?act.target unit) (is-a ?act.target space)))
               ?act.target)
-        (case (and (is-object ?act.target) (is-a ?act.target [k human])) (whereabouts ?act.target))
-        (case (and (is-object ?act.auxiliary) (is-a ?act.auxiliary [k human])) (whereabouts ?act.auxiliary))
+        (case (and (is-object ?act.target) (is-a ?act.target human)) (whereabouts ?act.target))
+        (case (and (is-object ?act.auxiliary) (is-a ?act.auxiliary human)) (whereabouts ?act.auxiliary))
         (else @nothing)))
 
 ; (whereabouts ?man) - where @self believes ?man is, as he would look for him (tasks/find-person-task.mc):
@@ -125,7 +125,7 @@
   (bind (max (setting-unfitting ?label (flip (is-object ?building) (kind ?building) @nothing))
              (setting-unfitting ?label (flip (is-object ?occasion) (kind ?occasion) @nothing))
              (setting-unfitting ?label (flip (at-work) at-work @nothing))
-             (setting-unfitting ?label (flip (officer-in-talk) [k law-officer] @nothing)))
+             (setting-unfitting ?label (flip (officer-in-talk) law-officer @nothing)))
         ?worst)
   (flip (< ?worst 0.0) (default-unfitting ?label) ?worst))
 
@@ -183,19 +183,19 @@
 
 (define-func act-kind-utility (?act)
   (* k-kind-band-utility (strain-bands)): ?strain
-  (+ (cond (case (or (construed-as ?act [k social-act]) (talk-approach ?act)) (social-act-utility)) (else 0.0))
-     (cond (case (construed-as ?act [k toil-act]) (toil-act-utility)) (else 0.0))
-     (cond (case (construed-as ?act [k rest-act]) ?strain) (else 0.0))
-     (cond (case (construed-as ?act [k play-act]) (play-act-utility)) (else 0.0))
-     (cond (case (construed-as ?act [k devotion-act]) (devotion-act-utility)) (else 0.0))
-     (cond (case (construed-as ?act [k exertion-act]) (- 0.0 ?strain)) (else 0.0))
-     (cond (case (construed-as ?act [k pain-act]) (- 0.0 k-pain-act-utility)) (else 0.0))
+  (+ (cond (case (or (construed-as ?act social-act) (talk-approach ?act)) (social-act-utility)) (else 0.0))
+     (cond (case (construed-as ?act toil-act) (toil-act-utility)) (else 0.0))
+     (cond (case (construed-as ?act rest-act) ?strain) (else 0.0))
+     (cond (case (construed-as ?act play-act) (play-act-utility)) (else 0.0))
+     (cond (case (construed-as ?act devotion-act) (devotion-act-utility)) (else 0.0))
+     (cond (case (construed-as ?act exertion-act) (- 0.0 ?strain)) (else 0.0))
+     (cond (case (construed-as ?act pain-act) (- 0.0 k-pain-act-utility)) (else 0.0))
      (cond (case (and (enjoyed-act ?act) (distressed)) k-mood-repair-utility) (else 0.0))))
 
 ; (talk-approach ?act) - ?act is a walk up to a man to talk with him: as social as the talk it is for, so
 ; it never outbids the hail it prepares.
 (define-func talk-approach (?act)
-  (and (eq ?act.label go-to) (eq ?act.auxiliary [k talk-distance])))
+  (and (eq ?act.label go-to) (eq ?act.auxiliary talk-distance)))
 
 ; A trait's pull, -1 at 0 through 1 at 1 (the population mean is 0.5).
 (define-func trait-pull (?trait)
@@ -204,14 +204,14 @@
 ; How far his leisure bands are from comfortable: strained 1, frayed 2; bored 1, restless 2;
 ; lonely 1, isolated 2, crowded -2 (company wanted, or too much of it).
 (define-func strain-bands ()
-  (cond (case {@self ease [k frayed]} 2.0) (case {@self ease [k strained]} 1.0) (else 0.0)))
+  (cond (case {@self ease frayed} 2.0) (case {@self ease strained} 1.0) (else 0.0)))
 
 (define-func tedium-bands ()
-  (cond (case {@self stimulation [k restless]} 2.0) (case {@self stimulation [k bored]} 1.0) (else 0.0)))
+  (cond (case {@self stimulation restless} 2.0) (case {@self stimulation bored} 1.0) (else 0.0)))
 
 (define-func company-bands ()
-  (cond (case {@self company [k isolated]} 2.0) (case {@self company [k lonely]} 1.0)
-        (case {@self company [k crowded]} -2.0) (else 0.0)))
+  (cond (case {@self company isolated} 2.0) (case {@self company lonely} 1.0)
+        (case {@self company crowded} -2.0) (else 0.0)))
 
 (define-func social-act-utility ()
   (any {@self enthusiasm ?enthusiasm=0.5})
@@ -235,14 +235,14 @@
   (* k-kind-disposition-utility (trait-pull ?devoutness)))
 
 (define-func enjoyed-act (?act)
-  (construed-as ?act [k social-act] [k play-act] [k sensual-act] [k rest-act] [k devotion-act]))
+  (construed-as ?act social-act play-act sensual-act rest-act devotion-act))
 
 ; (grieving) - @self feels grief for someone now.
 (define-func grieving ()
-  (> (sum-over ?e {@self emotion [k grief] ?} (emotion-intensity ?e)) k-felt-floor))
+  (> (sum-over ?e {@self emotion grief ?} (emotion-intensity ?e)) k-felt-floor))
 
 (define-func distressed ()
-  (> (sum-over ?e {@self emotion [k grief|distress|fear|shame|guilt] ?} (emotion-intensity ?e)) k-felt-floor))
+  (> (sum-over ?e {@self emotion grief|distress|fear|shame|guilt ?} (emotion-intensity ?e)) k-felt-floor))
 
 (define-func act-involves-utility (?act)
   (bind (flip (act-against ?act) -1.0 1.0) ?sign)
@@ -256,9 +256,9 @@
       (and (is-kind ?line) (construed-against ?line))))
 
 (define-func construed-against (?x)
-  (construed-as ?x [k wrong-act] [k harm-act] [k slight-act] [k appropriation-act] [k coercion-act]
-                   [k abandonment-act] [k betray-act] [k expose-act] [k threaten-act] [k rivalrous-act]
-                   [k repudiation-act] [k degrade-act]))
+  (construed-as ?x wrong-act harm-act slight-act appropriation-act coercion-act
+                   abandonment-act betray-act expose-act threaten-act rivalrous-act
+                   repudiation-act degrade-act))
 
 ; (named-utility ?named ?sign) - what one thing an act names is to @self: a person, a thing and the
 ; kind it is, a kind, or a talk by the others in it; nothing for himself or for a value.
@@ -266,7 +266,7 @@
   (cond (case (is-kind ?named) (felt-utility ?named ?sign))
         (case (not (is-object ?named)) 0.0)
         (case (eq ?named @self) 0.0)
-        (case (is-a ?named [k talk]) (talk-utility ?named ?sign))
+        (case (is-a ?named talk) (talk-utility ?named ?sign))
         (else (+ (felt-utility ?named ?sign) (felt-utility (kind ?named) ?sign)))))
 
 ; The mean of what the others in ?talk are to @self.
@@ -280,5 +280,5 @@
   (flip (> ?count 0.0) (/ ?sum ?count) 0.0))
 
 (define-func felt-utility (?x ?sign)
-  (- (* ?sign (stance ?x [k warmth]) k-warmth-utility)
-     (* (stance ?x [k dread]) k-dread-utility)))
+  (- (* ?sign (stance ?x warmth) k-warmth-utility)
+     (* (stance ?x dread) k-dread-utility)))

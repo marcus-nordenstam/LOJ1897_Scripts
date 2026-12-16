@@ -11,13 +11,13 @@
 
 (task {@self LET ?prop}:?LET
   (belief-timeout 5 min)
-  (tar @excl [k building] @object)
+  (tar @excl ^building)
   (sequence
     (stage
       (effects
         (if (bb-any ?LET bbk-listing)
             (then (bind (bb-read ?LET bbk-listing) ?listing))
-            (else (maintain-proposal {@self CREATE-ENTITY [k for-lease-listing]}:?CREATE-ENTITY
+            (else (maintain-proposal {@self CREATE-ENTITY for-lease-listing}:?CREATE-ENTITY
                     [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?listing)
                                (bb-write ?LET bbk-listing ?listing)])))))
 
@@ -25,23 +25,23 @@
       (effects
         (if (unsubstantial (attr ?listing writing))
             (then (maintain-proposal
-                    {@self write-doc ?listing (msg /written {?prop availability [k for-rent]})})))))
+                    {@self write-doc ?listing (msg /written {?prop availability for-rent})})))))
 
     ; The listing goes on the agency's pile, which is where the agency keeps it - not on
     ; whichever pile @self happens to know of, from wherever he stands. Walk to it; then
     ; the put is proposed only AT it (STACK-PUT asserts the reach it is given, and a man
     ; can be pulled away between stages), so the stage HOLDS until he is there.
     (stage
-      (role ?stk [k for-lease-listing-stack] (select (score (near @self ?stk)) (policy roulette unknown-last)))
+      (role ?stk ^for-lease-listing-stack (select (score (near @self ?stk)) (policy roulette unknown-last)))
       (effects
-        (if (not (stands [k reach] ?stk))
-            (then (maintain-proposal {@self go-to ?stk [k reach]})))))
+        (if (not (stands reach ?stk))
+            (then (maintain-proposal {@self go-to ?stk reach})))))
     (stage
       (belief (spatial @self can-reach ?stk /env))
       (effects (maintain-proposal {@self STACK-PUT ?listing ?stk})))
 
     (stage
       (effects
-        (begin-belief {?prop availability [k for-rent]})
+        (begin-belief {?prop availability for-rent})
         (bb-clear ?LET bbk-listing)
         (set-outcome ?LET /succ)))))

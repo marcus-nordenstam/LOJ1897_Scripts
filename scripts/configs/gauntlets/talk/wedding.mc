@@ -18,7 +18,7 @@
 (define-func wedding-invite (?guest ?host ?house)
   (enter-mind ?guest)
   (observe ?host): ?wi-host
-  (o /invent [k wedding]): ?wi-wedding
+  (o /invent wedding): ?wi-wedding
   (begin-belief {?wi-wedding host ?wi-host})
   (begin-belief {?wi-wedding venue (observe ?house)})
   (begin-belief {?wi-wedding held-on (occasion-held-on (next-lived-date (time date)) k-wedding-from-hour
@@ -29,18 +29,18 @@
 
 (define-func wedding-startup ()
   (seed_property)
-  (spatial (head (env-entities [k pub-building])) space /env): ?town
+  (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?house
   (spatial ?house rooms /env): ?rooms
   (check (>= (count ?rooms) 2))
-  (make-human ?house [k lower] [k female]): ?host
+  (make-human ?house lower female): ?host
   (setup-cast host ?host)
   (movement-nth-home ?town 1): ?caller-home
-  (make-human ?caller-home [k lower] [k male]): ?caller
+  (make-human ?caller-home lower male): ?caller
   (setup-cast caller ?caller)
   (relocate ?caller (find-spot ?caller [/on_floor_of (nth 0 ?rooms)]))
   (movement-nth-home ?town 2): ?asked-home
-  (make-human ?asked-home [k lower] [k male]): ?asked
+  (make-human ?asked-home lower male): ?asked
   (setup-cast asked ?asked)
   (relocate ?asked (find-spot ?asked [/on_floor_of (nth 1 ?rooms)]))
   (initialize-minds)

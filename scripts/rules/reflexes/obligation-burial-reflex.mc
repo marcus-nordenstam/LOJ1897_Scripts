@@ -5,15 +5,15 @@
 ; burial.
 ; ----------------------------------------------------------------------------
 
-(reflex {?corpse condition [k dead]}:?death
+(reflex {?corpse condition dead}:?death
   (lint-waive reflex-duplicate-pattern)
-  (role ?office [k priest] {@self job ?office}:?job
-    (when (and {?corpse internment [k unburied]}
+  (role ?office ^priest {@self job ?office}:?job
+    (when (and {?corpse internment unburied}
                (none {@self obligation {@self bury ?corpse} ?corpse})))
     (effects
       (begin-belief {@self obligation {@self bury ?corpse} ?corpse /caused_by ?job})
       (owe-death-news ?corpse ?death ?job))))
 
-(reflex {?corpse internment [k buried]}
+(reflex {?corpse internment buried}
   (when {@self obligation {@self bury ?corpse} ?corpse})
   (effects (end-belief {@self obligation {@self bury ?corpse} ?corpse})))

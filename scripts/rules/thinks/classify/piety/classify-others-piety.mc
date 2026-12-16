@@ -10,4 +10,4 @@
 
     (effects
       (mint-band-about {?other piety} (evidence ?other WORSHIP 6 6)
-        [k devout] 0.55 [k observant] 0.15 [k secular] -1))))
+        devout 0.55 observant 0.15 secular -1))))

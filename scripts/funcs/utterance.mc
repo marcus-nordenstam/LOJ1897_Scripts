@@ -81,7 +81,7 @@
   (if (is-belief ?intent)
       (then (for-each ?belief (said-beliefs ?draft)
               (bind (crime-root ?belief) ?crime)
-              (if (and (substantial ?crime) (substantial (caused-by ?intent {@self emotion [k guilt] ?crime})))
+              (if (and (substantial ?crime) (substantial (caused-by ?intent {@self emotion guilt ?crime})))
                   (then (bind @true ?confess) (break))))))
   ?confess)
 
@@ -139,7 +139,7 @@
       (bind (refused-with-reason ?costly ?listener) ?reasoned)
       (if (substantial ?reasoned)
           (then (bind (better ?best [(as-reply-to ?reasoned ?asked) (* k-norm-reason-suspicion ?refusal) []]) ?best)))
-      (bind (better ?best [(as-reply-to (formulaic [k answer-rebuff]) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []])
+      (bind (better ?best [(as-reply-to (formulaic answer-rebuff) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []])
             ?best)
       (bind (better ?best [(ignorance-lie ?draft) (+ ?lie (ignorance-suspicion ?draft ?refusal)) ?costly]) ?best)
       (if (said-yes ?draft)
@@ -153,7 +153,7 @@
                 (for-each ?alibi (opportunity-explanations ?costly ?listener)
                   (bind (better ?best (scored-lie (msg-keeping ?draft ?alibi) ?listener ?lie ?exposure ?costly)) ?best))))
       (if (unsourced-sighting ?asked)
-          (then (bind (better ?best [(as-reply-to (qs /utterable (source-teller @self [k who-question] @that)) ?asked) (bluff-call-cost) []]) ?best)))
+          (then (bind (better ?best [(as-reply-to (qs /utterable (source-teller @self who-question @that)) ?asked) (bluff-call-cost) []]) ?best)))
       (for-each ?excuse (innocent-explanations ?costly ?listener)
         (bind (better ?best (scored-lie (msg-keeping ?draft [?excuse]) ?listener ?lie ?exposure ?costly)) ?best))
       (bind (shaded-line ?draft ?costly) ?shaded)
@@ -236,7 +236,7 @@
   (if (is-object ?place) (then (bind (has-flag (kind ?place) public-space) ?checked)))
   (for-each ?other [(flip (is-object ?claim.target) ?claim.target @nothing) (flip (is-object ?claim.auxiliary) ?claim.auxiliary @nothing)]
     (if (and (is-object ?other) (neq ?other @self) (neq ?other ?claim.subject) (not (holds-item ?hearers ?other))
-             (is-a ?other [k human]))
+             (is-a ?other human))
         (then (bind @true ?checked))))
   ?checked)
 
@@ -325,13 +325,13 @@
   (bind (/ (+ ?compassion ?politeness (- 1.0 ?machiavellianism) (- 1.0 ?psychopathy)) 4.0) ?scruple)
   (bind 0.0 ?warmth)
   (for-each ?listener (hearers-of ?audience)
-    (bind (max ?warmth (clamp (stance-band ?listener [k warmth]) 0.0 1.0)) ?warmth))
+    (bind (max ?warmth (clamp (stance-band ?listener warmth) 0.0 1.0)) ?warmth))
   (+ (* k-lie-distaste ?scruple) (* k-lie-warmth ?warmth)))
 
 ; (refusal-line ?asked ?audience) - how @self refuses the question ?asked: "I'd rather not say", or,
 ; asked the same again by a man he refused it before, closing it in words (refused-before).
 (define-func refusal-line (?asked ?audience)
-  (flip (refused-before ?asked ?audience) (formulaic [k closed-refusal]) (formulaic [k answer-refusal])))
+  (flip (refused-before ?asked ?audience) (formulaic closed-refusal) (formulaic answer-refusal)))
 
 ; (refused-before ?asked ?audience) - @self refused, in the talk he is in, a question that asked what
 ; ?asked asks of one of those ?audience reaches.
@@ -344,7 +344,7 @@
       (then (for-each ?line (bb-public-read-keys ?talk bbk-line)
               (if (and (is-belief ?line) (eq ?line.subject @self)
                        (or (holds-item ?hearers ?line.auxiliary) (eq ?line.auxiliary ?talk))
-                       (matches ?line.target (formulaic [k question-refusal] ?..)))
+                       (matches ?line.target (formulaic question-refusal ?..)))
                   (then
                     (bind (replied-to ?line.target) ?before)
                     (if (and (is-belief ?before) (neq ?before ?asked) (matches ?before.target ?question))
@@ -430,7 +430,7 @@
 ; care for him and his liking of him, a love or an adoration whole, cherishing or liking half; nothing
 ; for one he feels neither for.
 (define-func closeness-share (?person)
-  (/ (max 0.0 (max (stance-band ?person [k care]) (stance-band ?person [k warmth]))) k-strong-band))
+  (/ (max 0.0 (max (stance-band ?person care) (stance-band ?person warmth))) k-strong-band))
 
 (define-const k-strong-band 2.0)
 
@@ -457,8 +457,8 @@
       (bind (max ?secret (secret-cost ?belief ?listener)) ?secret)
       (bind (max ?improper (indecorum-cost ?belief ?listener ?audience)) ?improper))
     (bind (max ?dead (ill-of-dead-cost ?belief)) ?dead))
-  (cond (case (and (> ?dead ?secret) (>= ?dead ?improper)) (formulaic [k speak-ill-of-dead-refusal]))
-        (case (> ?improper ?secret) (formulaic [k decorum-refusal]))
+  (cond (case (and (> ?dead ?secret) (>= ?dead ?improper)) (formulaic speak-ill-of-dead-refusal))
+        (case (> ?improper ?secret) (formulaic decorum-refusal))
         (else @nothing)))
 
 ; (rebuff-cost ?costly ?audience ?refusal ?sober) - what denying that he may ask costs @self, the
@@ -480,8 +480,8 @@
   (bind 0.0 ?regard)
   (bind 0.0 ?affront)
   (for-each ?listener (hearers-of ?audience)
-    (bind (max ?regard (clamp (stance-band ?listener [k esteem]) 0.0 1.0)) ?regard)
-    (bind (max ?affront (clamp (- 0.0 (stance-band ?listener [k warmth])) 0.0 1.0)) ?affront))
+    (bind (max ?regard (clamp (stance-band ?listener esteem) 0.0 1.0)) ?regard)
+    (bind (max ?affront (clamp (- 0.0 (stance-band ?listener warmth)) 0.0 1.0)) ?affront))
   (bind (flip ?improper 1.0 ?affront) ?affront)
   (bind (* k-rebuff-warmth ?regard (- 1.0 (flip ?improper k-improper-license 0.0)) (/ (+ ?compassion ?withdrawal) 2.0)) ?warmth)
   (bind (* ?refusal (flip ?improper k-indignation-believed 1.0)) ?suspicion)

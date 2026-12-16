@@ -19,8 +19,8 @@
 (define-func coin-pile-in-hand (?who)
   (bind @nothing ?in-hand)
   (for-each ?cand (spatial ?who hold)
-    (if (and (is-a ?cand [k pile])
-             {?cand content-kind [k coin]}
+    (if (and (is-a ?cand pile)
+             {?cand content-kind coin}
              (= (spatial ?cand held-by) ?who))
         (then (bind ?cand ?in-hand)
               (break))))
@@ -31,7 +31,7 @@
 ; one's OWN hand is not telepathy; the perceived {pile count N} is it.
 (define-func held-pile-count (?who ?kind)
   (bind 0 ?pile)
-  (for-each ?cand (spatial ?who hold [k pile])
+  (for-each ?cand (spatial ?who hold pile)
     (if {?cand content-kind ?kind}
         (then (bind ?cand ?pile))))
   (flip {?pile count ?count} ?count 0))
@@ -41,7 +41,7 @@
 ; the believed contents (never /env) + the perceived {pile count N}.
 (define-func believed-pile-count (?place ?kind)
   (bind 0 ?pile)
-  (for-each ?cand (spatial ?place contents [k pile])
+  (for-each ?cand (spatial ?place contents pile)
     (if {?cand content-kind ?kind}
         (then (bind ?cand ?pile))))
   (flip {?pile count ?count} ?count 0))
@@ -49,15 +49,15 @@
 ; (provision-basket ?kitchen): how much food a cook still buys for the larder at ?kitchen - its
 ; shortfall to the larder target, no more than he can carry, less what he already holds.
 (define-func provision-basket (?kitchen)
-  (- (min k-carry-cap (- k-larder-target (believed-pile-count ?kitchen [k food])))
-     (held-pile-count @self [k food])))
+  (- (min k-carry-cap (- k-larder-target (believed-pile-count ?kitchen food)))
+     (held-pile-count @self food)))
 
 ; (believed-home-food-count ?home): the loaf-count this mind believes is in its home
 ; LARDER (the kitchen pile). The larder lives in the kitchen room, so it resolves the
 ; believed kitchen first (0 if the mind knows no kitchen).
 (define-func believed-home-food-count (?home)
-  (spatial ?home room [k kitchen]): ?bhf-kitchen
-  (flip ?bhf-kitchen (believed-pile-count ?bhf-kitchen [k food]) 0))
+  (spatial ?home room kitchen): ?bhf-kitchen
+  (flip ?bhf-kitchen (believed-pile-count ?bhf-kitchen food) 0))
 
 ; The kitchen-larder doctrine numbers, in PERSON-DAYS of food (1 prop = 1
 ; person-day; only a home supper consumes, so a 4-head household eats 4 per

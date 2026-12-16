@@ -24,7 +24,7 @@
 
 (action {@self WRITE ?doc ?sentence}:?WRITE
   (belief-timeout 30 min)
-  (track-skill-level [k literacy])
+  (track-skill-level literacy)
   (motor right-hand-motor)
   (flags uninterruptable)
   (tar @excl)

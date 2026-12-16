@@ -11,13 +11,13 @@
 
 (action {@self RECORD-OFFER ?applicant-name ?job-id}:?RECORD-OFFER
   (motor right-hand-motor)
-  (track-skill-level [k personnel])
+  (track-skill-level personnel)
   (tar ?)
   (aux ?)
   (duration (seconds 5 min))
   (effects
     (check (substantial ?applicant-name))
-    (tolerate (closest [k employee-register]): ?reg)
+    (tolerate (closest employee-register): ?reg)
     (check (substantial ?reg))
     (check (spatial @self can-reach ?reg /env))
     (bind (table-set ?reg (where job-id ?job-id)

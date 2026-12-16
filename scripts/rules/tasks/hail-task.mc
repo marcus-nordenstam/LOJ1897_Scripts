@@ -48,7 +48,7 @@
 (task {@self hail ?partner}:?hail
   (belief-timeout 15 min)
   (construed-act social-act)
-  (tar @excl [k human] @object)
+  (tar @excl ^human)
   (exclusive-group verbal-act)
   (flags preparatory)
   (preconditions (not-back-into ?partner) (sees-within-earshot ?partner))
@@ -57,7 +57,7 @@
                     (not (hail-stands-for ?partner))))
   (sync hail @self ?partner)
   (init
-    (check (is-a ?partner [k human])))
+    (check (is-a ?partner human)))
   (cease
     (if (hail-accepted ?partner)
         (then (hail-taken-up ?partner ?hail)))

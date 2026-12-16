@@ -55,25 +55,25 @@
 ; Edwin Bowden, a real townsman, tall and limping as Elias saw him, at home in (lamplighter-killer-home).
 ; Elias's memory of him stays the stranger he glimpsed in the dim light.
 (define-func lamplighter-killer ()
-  (setup-cast killer (make-named-human (lamplighter-killer-home) [k male] [n Edwin Bowden]))
-  (set-attr (setup-cast killer) height [k tall])
+  (setup-cast killer (make-named-human (lamplighter-killer-home) male [n Edwin Bowden]))
+  (set-attr (setup-cast killer) height tall)
   (set-attr (setup-cast killer) lameness k-lamplighter-killer-lameness)
   (derive-gait (setup-cast killer)))
 
 ; (lamplighter-victim) - the man killed in the passage: a real townsman, at home in
 ; (lamplighter-victim-home), whom (lamplighter-dead) lays there dead.
 (define-func lamplighter-victim ()
-  (setup-cast victim (make-human (lamplighter-victim-home) [k lower] [k male])))
+  (setup-cast victim (make-human (lamplighter-victim-home) lower male)))
 
 ; (lamplighter-former-fiancee) - the woman the killer was engaged to until she broke it off, at home in
 ; (lamplighter-former-fiancee-home).
 (define-func lamplighter-former-fiancee ()
-  (setup-cast former-fiancee (make-human (lamplighter-former-fiancee-home) [k lower] [k female])))
+  (setup-cast former-fiancee (make-human (lamplighter-former-fiancee-home) lower female)))
 
 ; (lamplighter-pig-farmer) - the killer keeps pigs for his living, and knows it.
 (define-func lamplighter-pig-farmer ()
   (enter-mind (setup-cast killer))
-  (begin-belief {@self job (o /invent [k pig-farmer])})
+  (begin-belief {@self job (o /invent pig-farmer)})
   (exit-mind))
 
 ; (lamplighter-engagement ?who ?other) - in ?who's mind, ?who and ?other became engaged, and ?who knows ?other
@@ -98,7 +98,7 @@
   (observe /omniscient ?lj-killer): ?lj-him
   (observe (lamplighter-killer-home)): ?lj-his-home
   (begin-belief {?lj-him home ?lj-his-home})
-  (begin-belief {?lj-him job (o /invent [k pig-farmer])})
+  (begin-belief {?lj-him job (o /invent pig-farmer)})
   (setup-as-of (lamplighter-days-ago k-lamplighter-jilted-days)
     (setup-implant-act {@self break-off ?lj-him} (lamplighter-days-ago k-lamplighter-jilted-days) /succ)
     (end-belief ?lj-bond))
@@ -127,7 +127,7 @@
 (define-func lamplighter-desk-spot (?kind ?home)
   (bind @nothing ?lds-table)
   (for-each ?lds-room (spatial ?home rooms /env)
-    (for-each ?lds-each (spatial ?lds-room contents [k table] /env)
+    (for-each ?lds-each (spatial ?lds-room contents table /env)
       (if (unsubstantial ?lds-table) (then (bind ?lds-each ?lds-table)))))
   (cond (case (substantial ?lds-table) (find-spot ?kind [/on_top_of ?lds-table]))
         (else (find-spot ?kind [/on_floor_of (stand-room ?home @nothing)]))))
@@ -138,8 +138,8 @@
   (setup-cast killer): ?lu-killer
   (attr (setup-cast former-fiancee) name): ?lu-to
   (attr ?lu-killer name): ?lu-from
-  (msg /written {@i /pres emotion [k pining] @you} [/addressee ?lu-to /author ?lu-from]): ?lu-said
-  (lamplighter-letter [k letter] (lamplighter-desk-spot [k letter] (lamplighter-killer-home)) ?lu-killer ?lu-said
+  (msg /written {@i /pres emotion pining @you} [/addressee ?lu-to /author ?lu-from]): ?lu-said
+  (lamplighter-letter letter (lamplighter-desk-spot letter (lamplighter-killer-home)) ?lu-killer ?lu-said
                       (lamplighter-days-ago k-lamplighter-unsent-written-days)))
 
 ; (lamplighter-threat ?passage ?lamp) - the unsigned, unaddressed letter the killer wrote his victim, lying in ?passage
@@ -151,15 +151,15 @@
   (msg /written {@i terms @you (consequence -{@you pay @i <a-coin-pile k-lamplighter-threat-coins> /succ
                                                       /during (between ?lth-written ?lth-due)}
                                             {@i kill @you} ?lth-due)}): ?lth-said
-  (lamplighter-letter [k threat-letter]
-                      (find-spot [k threat-letter] [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
+  (lamplighter-letter threat-letter
+                      (find-spot threat-letter [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
                                  [/around ?passage] [/min_m 0.0] [/max_m k-lamplighter-litter-off-m])
                       (setup-cast killer) ?lth-said ?lth-written))
 
 ; (lamplighter-bristle ?passage ?lamp) - a bristle off the killer's pigs, lying in ?passage by its lamp ?lamp, beside
 ; the dead man and the pickaxe.
 (define-func lamplighter-bristle (?passage ?lamp)
-  (create-entity [k pig-bristle] (find-spot [k pig-bristle] [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
+  (create-entity pig-bristle (find-spot pig-bristle [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
                                             [/around ?passage] [/min_m 0.0] [/max_m k-lamplighter-litter-off-m])))
 
 ; (lamplighter-printed) - the police have the prints of every man in the scene under his own name, the man Elias
@@ -173,7 +173,7 @@
 ; (lamplighter-home), the killer and his victim, all printed by the police, and the killer's former fiancee:
 ; the killer a pig farmer, with an unsent letter to her in his home.
 (define-func lamplighter-cast ()
-  (setup-cast lamplighter (make-named-human (lamplighter-home) [k male] [n Elias Pirouet]))
+  (setup-cast lamplighter (make-named-human (lamplighter-home) male [n Elias Pirouet]))
   (setup-spawn-file (setup-cast lamplighter) "Lamplighter_3.spawn")
   (lamplighter-killer)
   (lamplighter-victim)
@@ -207,7 +207,7 @@
 (define-func lamplighter-tree (?street ?passage)
   (bind @nothing ?lt-tree)
   (bind 0.0 ?lt-far)
-  (for-each ?lt-each (env-entities [k tree])
+  (for-each ?lt-each (env-entities tree)
     (bind (distance ?lt-each ?passage) ?lt-off)
     (if (and (< (distance ?lt-each ?street) k-lamplighter-along-street-m) (> ?lt-off ?lt-far))
         (then (bind ?lt-each ?lt-tree) (bind ?lt-off ?lt-far))))
@@ -218,7 +218,7 @@
 (define-func lamplighter-lamp (?passage)
   (bind @nothing ?ll-lamp)
   (bind 1000000.0 ?ll-near)
-  (for-each ?ll-each (env-entities [k street-light])
+  (for-each ?ll-each (env-entities street-light)
     (bind (distance ?ll-each ?passage) ?ll-off)
     (if (< ?ll-off ?ll-near) (then (bind ?ll-each ?ll-lamp) (bind ?ll-off ?ll-near))))
   (check (substantial ?ll-lamp))
@@ -227,16 +227,16 @@
 ; (lamplighter-places) - the scene's Bond Street, Cooper's Passage and Tanner's Row, the tree on Bond
 ; Street Elias stood by, and the passage's lamp: [street, passage, row, tree, lamp], world things.
 (define-func lamplighter-places ()
-  (lamplighter-way [k street] (addr [/street "Bond Street"] [/place [k street]])): ?lp-street
-  (head (env-entities [k passage-way])): ?lp-passage
-  (head (env-entities [k row-way])): ?lp-row
+  (lamplighter-way street (addr [/street "Bond Street"] [/place street])): ?lp-street
+  (head (env-entities passage-way)): ?lp-passage
+  (head (env-entities row-way)): ?lp-row
   [?lp-street ?lp-passage ?lp-row (lamplighter-tree ?lp-street ?lp-passage) (lamplighter-lamp ?lp-passage)])
 
 ; (lamplighter-pickaxe ?passage ?lamp) - the murder weapon, a world thing the player can examine: a
 ; pickaxe lying within ?passage, as near its lamp ?lamp as there is room, with the killer's prints on it.
 ; A way has no box or floor of its own, so the search is on the lamp's ground, banded to the passage.
 (define-func lamplighter-pickaxe (?passage ?lamp)
-  (create-entity [k pickaxe] (find-spot [k pickaxe] [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
+  (create-entity pickaxe (find-spot pickaxe [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
                                         [/around ?passage] [/min_m 0.0] [/max_m 0.0])): ?lp-pickaxe
   (repeat k-lamplighter-killer-prints
     (add-attr-item ?lp-pickaxe fingerprints (setup-cast killer)))
@@ -249,7 +249,7 @@
   (if ?named (then (set-attr ?ld-victim name [n Walter Pike])))
   (relocate ?ld-victim (find-spot ?ld-victim [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
                                   [/around ?passage] [/min_m 0.0] [/max_m 0.0]))
-  (set-attr ?ld-victim death-cause [k violence])
+  (set-attr ?ld-victim death-cause violence)
   (die ?ld-victim)
   ?ld-victim)
 
@@ -264,25 +264,25 @@
   (lamplighter-threat (nth 1 ?ln-places) (nth 4 ?ln-places))
   (lamplighter-bristle (nth 1 ?ln-places) (nth 4 ?ln-places))
   (enter-mind (setup-cast lamplighter))
-  (begin-belief {@self job (o [k lamplighter] {org (o /invent [k town-org] [n Port Christie])} {job-id 1})})
+  (begin-belief {@self job (o lamplighter {org (o /invent town-org [n Port Christie])} {job-id 1})})
   (observe (nth 0 ?ln-places)): ?ln-bond
   (observe (nth 1 ?ln-places)): ?ln-passage
   (observe (nth 2 ?ln-places)): ?ln-row
   (observe (nth 3 ?ln-places)): ?ln-tree
   (observe (nth 4 ?ln-places)): ?ln-lamp
   (observe ?ln-weapon): ?ln-pickaxe
-  (bind (o /invent [k warehouse] (addr [/place [k warehouse]] [/place-name [n the old warehouse]])) ?ln-warehouse)
+  (bind (o /invent warehouse (addr [/place warehouse] [/place-name [n the old warehouse]])) ?ln-warehouse)
   (observe /omniscient ?ln-victim): ?ln-dead
   (if ?named
       (then (begin-belief {?ln-dead name [n Walter Pike]})
-            (begin-belief {?ln-dead job (o /invent [k clerk])})
+            (begin-belief {?ln-dead job (o /invent clerk)})
             (seed-stance ?ln-dead like)))
-  (bind (o /invent [k human]) ?ln-man)
+  (bind (o /invent human) ?ln-man)
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
-    (setup-seen {?ln-passage light-level [k dim]})
-    (setup-seen {?ln-man gender [k male]})
-    (setup-seen {?ln-man height [k tall]})
-    (setup-seen {?ln-man gait [k limping] /likely}))
+    (setup-seen {?ln-passage light-level dim})
+    (setup-seen {?ln-man gender male})
+    (setup-seen {?ln-man height tall})
+    (setup-seen {?ln-man gait limping /likely}))
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-lit-min)
     (setup-implant-act {@self LIGHT ?ln-lamp /at ?ln-passage}
                        (lamplighter-minutes-ago k-lamplighter-lit-min) /succ)): ?ln-lit
@@ -302,9 +302,9 @@
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-man-gone-min)
     (end-belief ?ln-down))
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-found-min)
-    (setup-seen {?ln-dead condition [k dead]})
-    (setup-seen {?ln-dead lie-in (o /invent [k blood])})
-    (setup-seen {?ln-pickaxe stuck-in ?ln-dead [k back]})
+    (setup-seen {?ln-dead condition dead})
+    (setup-seen {?ln-dead lie-in (o /invent blood)})
+    (setup-seen {?ln-pickaxe stuck-in ?ln-dead back})
     (setup-seen {?ln-dead near ?ln-warehouse})
     (setup-implant-act {@self DISCOVER ?ln-dead /at ?ln-passage}
                        (lamplighter-minutes-ago k-lamplighter-found-min) /succ))
@@ -318,11 +318,11 @@
                                           [/around (nth 0 ?lpb-places)]
                                           [/min_m k-lamplighter-on-street-m]
                                           [/max_m k-lamplighter-on-street-m]))
-  (make-player (setup-cast lamplighter) [k male]): ?lp-player
-  (introduced-as (setup-cast lamplighter) ?lp-player [k detective])
-  (stow-new ?lp-player [k umbrella])
-  (stow-new ?lp-player [k lantern])
-  (stow-new ?lp-player [k pistol])
+  (make-player (setup-cast lamplighter) male): ?lp-player
+  (introduced-as (setup-cast lamplighter) ?lp-player detective)
+  (stow-new ?lp-player umbrella)
+  (stow-new ?lp-player lantern)
+  (stow-new ?lp-player pistol)
   ?lp-player)
 
 ; (lamplighter-at-corner) - Elias stands on Bond Street at the mouth of Cooper's Passage, by its lamp.
@@ -331,7 +331,7 @@
   (relocate (setup-cast lamplighter) (find-spot (setup-cast lamplighter) [/near (nth 4 ?lac-places)])))
 
 ; How hard it rains on the town the night Elias finds the dead man.
-(define-const k-lamplighter-rain [k medium-strength])
+(define-const k-lamplighter-rain medium-strength)
 
 ; (lamplighter-rain) - it rains on the region Elias's home stands in.
 (define-func lamplighter-rain ()

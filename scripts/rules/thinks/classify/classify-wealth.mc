@@ -14,10 +14,10 @@
         (role ?home {@self home ?home}
           (effects
             (begin-belief {@self wealth (/ /float (switch (kind ?home)
-                                                    (on [k manor]                40)
-                                                    (on [k townhouse]            30)
-                                                    (on [k farmhouse]            18)
-                                                    (on [k residential-building]  0)
+                                                    (on manor                40)
+                                                    (on townhouse            30)
+                                                    (on farmhouse            18)
+                                                    (on residential-building  0)
                                                     (else                        25))
                                                   100.0)}))))
       (try

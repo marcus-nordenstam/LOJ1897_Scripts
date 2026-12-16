@@ -7,4 +7,4 @@
     (effects
       (mint-band {@self role}
         (>= ?machiavellianism k-machiavellian-role-min)
-        [k machiavellian-role] 0.5))))
+        machiavellian-role 0.5))))

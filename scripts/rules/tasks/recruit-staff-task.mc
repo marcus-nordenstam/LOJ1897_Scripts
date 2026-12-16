@@ -27,8 +27,8 @@
   ; so anyone in the room reads the duty off him - that is how an applicant identifies the
   ; officer, the way you identify the bartender by the bartending.
   (obs)
-  (track-skill-level [k personnel])
-  (tar [k org] @object)
+  (track-skill-level personnel)
+  (tar ^org)
   (lint-waive unused-role)
   ; The verdict rungs BEGIN their draft: see THE OFFER below.
   (lint-waive begin-proposal)
@@ -91,7 +91,7 @@
       ; more - the read doc-table in hand is the sign, and the round disposes of it.
       (try
         (lock)
-        (role ?spent [k application] (spatial ?spent held-by @self)
+        (role ?spent ^application (spatial ?spent held-by @self)
                                      {@self READ ?spent /succ}
           (role ?wp {?org workplace ?wp}
                     {?org display-ad ?}
@@ -103,7 +103,7 @@
       ; (measured: t_task_util cap 16, August). A man reads one paper at a time anyway.
       (try
         (lock)
-        (role ?app [k application] (spatial ?app held-by @self)
+        (role ?app ^application (spatial ?app held-by @self)
                                    -{@self READ ?app /succ}
           (effects (maintain-proposal {@self read-doc ?app}))))
 
@@ -126,7 +126,7 @@
         ; var, never a second role: a filter that names another role's var is a join, and a
         ; join admits nobody here (measured twice, the second role cast first or last, while
         ; the same filters as one role admit every man as his doc-table is read).
-        (role ?p [k human] {?p apply-for ?job /succ}
+        (role ?p ^human {?p apply-for ?job /succ}
                            {?job org ?org}
                            -{? job ?job}
                            -{?job offered-to ?}
@@ -137,7 +137,7 @@
       ; THE REJECTION: the seat he asked for is held, and he was never answered about it.
       (try
         (lock)
-        (role ?p [k human] {?p apply-for ?job /succ}
+        (role ?p ^human {?p apply-for ?job /succ}
                            {?job org ?org}
                            {? job ?job}
                            -{@self draft-verdict ?p ?job /succ}
@@ -155,7 +155,7 @@
       ; task still runs, and a role that stops admitting him withdraws it before the word.
       (try
         (lock)
-        (role ?man [k human] {?man accept-job-offer ?job /ever}
+        (role ?man ^human {?man accept-job-offer ?job /ever}
                              {?man name ?}
                              -{@self hire-applicant ?man ? /succ}
                              -{@self hire-applicant ?man ? /fail}

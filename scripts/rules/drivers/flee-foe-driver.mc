@@ -24,7 +24,7 @@
               {@self compassion ?compassion}
               {@self home ?myhome}
     (role ?foe {?foe (theme-labels violent-to) @self /ever}:?violent-to
-               -{?foe condition [k dead]}
+               -{?foe condition dead}
                -{@self enter-building ?myhome /succ /caused_by ?violent-to}
                -{@self enter-building ?myhome /fail /caused_by ?violent-to}
 

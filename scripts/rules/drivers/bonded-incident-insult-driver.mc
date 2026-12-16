@@ -24,9 +24,9 @@
   (fields context          rank  barb-eval)
 
   ; displaced-anger: lashing out grabs what is visible at hand.
-  (record displaced-anger  3    (cond (case (matches ?girth.target [k fat|thin]) ?girth)
-                                      (case (= ?height.target [k short])       ?height)))
-  (record displaced-anger  2    (if (= ?sobriety.target [k lax]) (then ?sobriety)))
+  (record displaced-anger  3    (cond (case (matches ?girth.target fat|thin) ?girth)
+                                      (case (= ?height.target short)       ?height)))
+  (record displaced-anger  2    (if (= ?sobriety.target lax) (then ?sobriety)))
   (record displaced-anger  1    (cond (case (<= ?low_aspect.target 0.30) ?low_aspect)
                                       (case (>= ?volatility.target 0.70)        ?volatility)))
 
@@ -35,8 +35,8 @@
   (record dispositional    3    (if (<= ?prestige.target 0.35) (then ?prestige)))
   (record dispositional    2    (cond (case (<= ?low_aspect.target 0.30) ?low_aspect)
                                       (case (>= ?volatility.target 0.70)        ?volatility)))
-  (record dispositional    1    (cond (case (matches ?girth.target [k fat|thin]) ?girth)
-                                      (case (= ?height.target [k short])       ?height))))
+  (record dispositional    1    (cond (case (matches ?girth.target fat|thin) ?girth)
+                                      (case (= ?height.target short)       ?height))))
 
 (driver bonded-incident-insult-driver
   (cooldown 1 m try-once)
@@ -44,14 +44,14 @@
 
   (belief {@self politeness ?politeness}
               {@self narcissism ?narcissism} 
-    (role ?victim {?victim isa [k human], condition [k alive]}
+    (role ?victim {?victim isa human, condition alive}
                   {@self acquaintance ?victim /ever}
                   (spatial ?victim co-located @self)
 
       ; Anger load is @self-only and (emotion-load) is not cheap - compute it ONCE and
       ; derive the ladder context from it, so neither the (when) nor the per-row
       ; select-row (when) re-evaluates it.
-      (bind (emotion-load [k anger]) ?emo_load)
+      (bind (emotion-load anger) ?emo_load)
       (bind (flip (> ?emo_load 0.5) displaced-anger dispositional) ?emo_ctx)
 
       ; The actor's impulse (dispositional base + displaced anger) and the victim-
@@ -74,7 +74,7 @@
         (any {?victim sobriety ?}):?sobriety
         (lowest /target {?victim politeness|industriousness|orderliness|compassion ?}):?low_aspect
         (any {?victim volatility ?}):?volatility
-        (any {?victim class-situation [k lower]}):?class-situation
+        (any {?victim class-situation lower}):?class-situation
         (any {?victim prestige ?}):?prestige)
 
       ; Compose the barb: context is the anger-driven ladder choice; ?barb the

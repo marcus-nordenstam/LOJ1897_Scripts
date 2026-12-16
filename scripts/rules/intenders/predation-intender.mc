@@ -43,7 +43,7 @@
   (belief ?fixation_bond {@self psychopathy ?psychopathy}
               {@self sadism ?sadism}
               {@self inhibition ?inhibition}
-              {@self age-band [k young-adult|middle-aged|mature|elderly]}
+              {@self age-band young-adult|middle-aged|mature|elderly}
               {@self hair-fixation ?}:?fixation_bond
 
     ; The victim: cast from the predator's OWN non-kin acquaintance ties (his
@@ -52,9 +52,9 @@
     ; picked by social
     ; invisibility. ARGMAX (not roulette) so the maintained kill locks onto ONE stable
     ; target instead of re-rolling the victim every deliberation.
-    (role ?victim {?victim isa [k human], condition [k alive]}
+    (role ?victim {?victim isa human, condition alive}
                   {@self spouse|fiancee|friend|lover|acquaintance|neighbour ?victim}
-                  {?victim age-band [k young-adult|middle-aged|mature|elderly]}
+                  {?victim age-band young-adult|middle-aged|mature|elderly}
                   (none {@self [k blood-kin] ?victim})
                   ; TYPE FLOOR (cacheable non-@excl overlap): the victim's hair includes the
                   ; predator's hair fixation OR the victim's eyes his eye fixation.
@@ -62,9 +62,9 @@
                       (overlapping-target {?victim eyes} {@self eye-fixation}))
                   ; Invisibility score. Low class / stained repute = safer.
                   (select (score (+ 0.1
-                                    (flip {?victim class-situation [k lower]} 1.0 0.0)
-                                    (flip {?victim repute [k disreputable]} 1.0 0.0)
-                                    (flip {?victim repute [k scandalous]} 1.0 0.0)))
+                                    (flip {?victim class-situation lower} 1.0 0.0)
+                                    (flip {?victim repute disreputable} 1.0 0.0)
+                                    (flip {?victim repute scandalous} 1.0 0.0)))
                           (policy argmax))
 
       ; Disposition floor + rate. lethal = mean(psychopathy, sadism); propensity =
@@ -73,7 +73,7 @@
       (when (and (>= (* 0.5 (+ ?psychopathy ?sadism)) 0.65)
                  (latch-eval (chance (* (crime-scale) 0.005
                                 (* (* (- 1.0 ?inhibition) (* 0.5 (+ ?psychopathy ?sadism)))
-                                   (flip {@self life-aim [k power-aim]} 2.0 1.0)))))))
+                                   (flip {@self life-aim power-aim} 2.0 1.0)))))))
       (declare-utility want)
       (effects
         (maintain-intent {@self intent {@self kill ?victim}} /caused_by ?fixation_bond)))))

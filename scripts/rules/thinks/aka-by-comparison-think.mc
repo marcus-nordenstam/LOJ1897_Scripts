@@ -9,7 +9,7 @@
 
 (think aka-by-comparison
   (cooldown 1 d try-once)
-  (role ?object [k human] -{?object face ?}
+  (role ?object ^human -{?object face ?}
     (when (neq ?object @self))
     (effects
       (bind (identity-candidates ?object k-aka-agreements-maybe) ?candidates)

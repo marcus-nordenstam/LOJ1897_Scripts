@@ -23,7 +23,7 @@
   (presentation
     (preroll 0.0) (in 0.1) (out 0.1))
   (xaction ?xsay)
-  (sub [k human] @object)   
+  (sub ^human)   
   (tar @msg @excl @pattern) 
   ; OPTIONAL by declaration: an absent audience is a BROADCAST, which is a first-class
   ; SAY form (confide / expose / humiliate / the burial announcement all use it).
@@ -98,8 +98,8 @@
 ; hail whoever says it, made in a new talk when it goes into none: the talk's record of that man
 ; says he is hailed, by @self (bbk-hail, boards/talk.mc).
 (define-func record-line (?SAY ?audience)
-  (bind (and (is-object ?audience) (is-a ?audience [k human])
-             (matches ?SAY.target (formulaic [k opening-phrase] ?..)))
+  (bind (and (is-object ?audience) (is-a ?audience human)
+             (matches ?SAY.target (formulaic opening-phrase ?..)))
         ?opening)
   (bind (what-talk-has-line ?audience (replied-line ?SAY)) ?talk)
   (if (and ?opening (unsubstantial ?talk))

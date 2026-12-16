@@ -6,7 +6,7 @@
 
 (action {@self CLOSE ?thing}:?CLOSE
   (motor right-hand-motor)
-  (tar [k physical-object] @object @excl)
+  (tar ^physical-object @excl)
   (duration k-open-seconds)
   (cap-outcome succ)
   (presentation
@@ -21,5 +21,5 @@
     (articulate ?thing ?amount)
     (if (<= ?amount 0.0)
         (then
-          (set-attr ?thing opening-status [k shut])
+          (set-attr ?thing opening-status shut)
           (set-outcome ?CLOSE /succ)))))

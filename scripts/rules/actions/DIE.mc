@@ -5,7 +5,7 @@
   (flags happening)
   (duration 1.5)
   (motor legs-motor)
-  (tar [k death-cause] @excl)
+  (tar death-cause @excl)
   (presentation
     (preroll 0.0) (in 0.2) (out 0.0))
   (effects

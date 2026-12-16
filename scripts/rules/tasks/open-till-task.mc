@@ -6,7 +6,7 @@
 
 (task {@self open-till ?shop}:?open-till
   (belief-timeout 10 min)
-  (tar [k shop] @object)
+  (tar ^shop)
   (and
     (sequence
       (stage
@@ -25,7 +25,7 @@
 ; Where a shopkeeper sets the till in ?room: at one end of a counter, the end against the wall.
 (define-func till-spot (?till ?room)
   (bind @fail ?spot)
-  (for-each ?counter (spatial ?room contents [k counter])
+  (for-each ?counter (spatial ?room contents counter)
     (find-spot ?till [/on_wall_of ?room] [/near ?counter]): ?wall-spot
     (if (is-spot ?wall-spot)
         (then (bind (find-spot ?till [/on_top_of ?counter] [/near ?wall-spot]) ?spot)

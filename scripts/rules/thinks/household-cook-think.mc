@@ -2,11 +2,11 @@
 ; is the stronger (cook-claim): the board settles which member takes it on. Every member knows who
 ; cooks for his household, the member the board names. An upper-class household hires its cook.
 (think household-cook
-  (role ?household [k household] {@self member-of ?household}
+  (role ?household ^household {@self member-of ?household}
     (and
       (try
-        (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-                    -{@self class-situation [k upper]}
+        (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
+                    -{@self class-situation upper}
           (when (cook-claim ?household))
           (effects (bb-public-write ?household bbk-cook @self))))
       (try

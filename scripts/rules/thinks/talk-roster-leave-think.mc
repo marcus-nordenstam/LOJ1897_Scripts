@@ -6,7 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (think talk-roster-leave
-  (role ?talk [k talk] {?talk participant ?}
+  (role ?talk ^talk {?talk participant ?}
     (role ?participant {?talk participant ?participant}
                  (neq ?participant @self)
       (when (not (in-talk ?participant ?talk)))

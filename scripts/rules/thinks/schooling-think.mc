@@ -9,7 +9,7 @@
   ; enrollment; a non-continuer becomes apprenticeship-eligible. Monthly firing is
   ; idempotent - the first fire ends the study, so later months no-op. age -> (when).
   (belief {@self age ?age}
-              {@self study [k primary-school-curriculum]}
+              {@self study primary-school-curriculum}
 
     (when (>= ?age 11))
 
@@ -23,7 +23,7 @@
   (rng-stream behaviour)
 
   (belief {@self age ?age}
-              {@self study [k secondary-school-curriculum]}
+              {@self study secondary-school-curriculum}
 
     (when (>= ?age 17))
 
@@ -61,9 +61,9 @@
 ; The school_grades tier a studied curriculum belongs to: primary, secondary, or a university
 ; discipline (any academic field).
 (define-func school-tier (?curriculum)
-  (cond (case (is-a ?curriculum [k primary-school-curriculum]) [k primary-school-curriculum])
-        (case (is-a ?curriculum [k secondary-school-curriculum]) [k secondary-school-curriculum])
-        (else [k academic-field])))
+  (cond (case (is-a ?curriculum primary-school-curriculum) primary-school-curriculum)
+        (case (is-a ?curriculum secondary-school-curriculum) secondary-school-curriculum)
+        (else academic-field)))
 
 ; The letter grade @self leaves ?curriculum with, rolled against the school_grades row for its
 ; tier and his industriousness and intellect bands.
@@ -73,11 +73,11 @@
   (table-match school_grades tier (school-tier ?curriculum) industry ?sg-industry intellect ?sg-intellect
                a ?sg-a b ?sg-b c ?sg-c d ?sg-d f ?sg-f)
   (bind (random-int 1 (+ ?sg-a ?sg-b ?sg-c ?sg-d ?sg-f)) ?sg-roll)
-  (cond (case (<= ?sg-roll ?sg-a) [k A])
-        (case (<= ?sg-roll (+ ?sg-a ?sg-b)) [k B])
-        (case (<= ?sg-roll (+ ?sg-a ?sg-b ?sg-c)) [k C])
-        (case (<= ?sg-roll (+ ?sg-a ?sg-b ?sg-c ?sg-d)) [k D])
-        (else [k F])))
+  (cond (case (<= ?sg-roll ?sg-a) A)
+        (case (<= ?sg-roll (+ ?sg-a ?sg-b)) B)
+        (case (<= ?sg-roll (+ ?sg-a ?sg-b ?sg-c)) C)
+        (case (<= ?sg-roll (+ ?sg-a ?sg-b ?sg-c ?sg-d)) D)
+        (else F)))
 
 ; graduate-from-study - end each ongoing {@self study <curriculum>} (unforgettable, so the
 ; schooling years survive as history) and mint the {@self school-grades <curriculum> <grade>}
@@ -89,5 +89,5 @@
         (then
           (end-belief {@self study ?curriculum} [/salience unforgettable])
           (begin-belief {@self school-grades ?curriculum (school-grade ?curriculum)})
-          (if (= (school-tier ?curriculum) [k academic-field])
+          (if (= (school-tier ?curriculum) academic-field)
               (then (begin-belief {@self interest ?curriculum})))))))

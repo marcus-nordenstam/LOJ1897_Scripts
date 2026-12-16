@@ -58,9 +58,9 @@
       ; guards its pick so a parent with nothing novel just drops out.
       (any {@self mother ?mother=@nothing})
       (any {@self father ?father=@nothing})
-      (cond (case (substantial (any {?mother condition [k dead]})) @fail)
+      (cond (case (substantial (any {?mother condition dead})) @fail)
             (else (tolerate (random-unheld-kind-target ?mother interest interest)))): ?dm
-      (cond (case (substantial (any {?father condition [k dead]})) @fail)
+      (cond (case (substantial (any {?father condition dead})) @fail)
             (else (tolerate (random-unheld-kind-target ?father interest interest)))): ?df
       (cond
         (case (is-kind ?dm)
@@ -82,7 +82,7 @@
               {@self age ?age}
               {@self friend ?}
     ; The friend whose enthusiasm rubs off - a uniform pick over the circle.
-    (role ?friend {?friend isa [k human], condition [k alive]}
+    (role ?friend {?friend isa human, condition alive}
       {@self friend ?friend}
       (select (score 1) (policy roulette))
 
@@ -90,7 +90,7 @@
                  (latch-eval (chance (* 0.0167 ?openness (+ 0.5 ?enthusiasm))))))
 
       (effects
-        (cond (case (substantial (any {?friend condition [k dead]})) @fail)
+        (cond (case (substantial (any {?friend condition dead})) @fail)
               (else (random-unheld-kind-target ?friend interest interest))): ?d
         (if (is-kind ?d)
             (then (begin-belief {@self interest ?d})))
@@ -112,7 +112,7 @@
     (effects
       ; The master's craft becomes the apprentice's casual interest (which
       ; interest_deepens can later raise to a skill of its own).
-      (cond (case (substantial (any {?master condition [k dead]})) @fail)
+      (cond (case (substantial (any {?master condition dead})) @fail)
             (else (random-unheld-kind-target ?master interest skill-level calling))): ?d
       (if (is-kind ?d)
           (then (begin-belief {@self interest ?d})))
@@ -136,7 +136,7 @@
     (effects
       ; A brand-new interest sampled off the whole domain value kind (leaf-only, so a
       ; category node is never picked); idempotent per domain at commit.
-      (random-subkind [k domain]): ?d
+      (random-subkind domain): ?d
       (if (is-kind ?d)
           (then (begin-belief {@self interest ?d})))
       )))

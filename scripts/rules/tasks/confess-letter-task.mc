@@ -12,17 +12,17 @@
 
 (task {@self confess-letter ?focus}:?confess-letter
   (belief-timeout 1 h)
-  (tar [k human] @object)
+  (tar ^human)
   (construed-act honour-act)
   (and
     ; Make the paper, pen it, post it - three deeds, each reading the world for what is done.
     (try
       (belief -{@self send-mail ? ? /succ /caused_by ?confess-letter}
         (role ?my-home {@self home ?my-home}
-          (role ?ltr [k confession-letter] (spatial @self can-reach ?ltr /env)
+          (role ?ltr ^confession-letter (spatial @self can-reach ?ltr /env)
                                            {@self WRITE ?ltr ? /succ}
                                            -{@self send-mail ?ltr ? /succ}
-            (role ?out [k outgoing-mail-stack] (within-place ?out ?my-home)
+            (role ?out ^outgoing-mail-stack (within-place ?out ?my-home)
               (effects
                 (check (substantial (attr ?ltr writing)))
                 (check (substantial (attr ?ltr destination)))
@@ -30,7 +30,7 @@
 
     (try
       (belief -{@self send-mail ? ? /succ /caused_by ?confess-letter}
-        (role ?ltr [k confession-letter] (spatial @self can-reach ?ltr /env)
+        (role ?ltr ^confession-letter (spatial @self can-reach ?ltr /env)
                                          (unsubstantial (attr ?ltr writing))
           (role ?partner {@self lover|HAVE-SEX-WITH ?partner /ever}
                          -{@self spouse ?partner /ever}
@@ -42,7 +42,7 @@
               (role ?kinhome {?kin home ?kinhome}
                              {?kinhome address ?kin-address}
                              (select (policy first-match))
-                (when (and -{?kin condition [k dead]} (!= ?kin ?partner)))
+                (when (and -{?kin condition dead} (!= ?kin ?partner)))
                 (effects
                   (maintain-proposal
                     {@self write-doc ?ltr
@@ -58,8 +58,8 @@
           (role ?kin {@self father|mother|fiancee|spouse|sibling ?kin}
                      {?kin home ?}
                      (select (policy first-match))
-            (when (and -{?kin condition [k dead]} (!= ?kin ?partner)))
-            (effects (maintain-proposal {@self CREATE-ENTITY [k confession-letter]}))))))
+            (when (and -{?kin condition dead} (!= ?kin ?partner)))
+            (effects (maintain-proposal {@self CREATE-ENTITY confession-letter}))))))
 
     ; A kin who is dead, who IS the partner, or whose home he cannot name, receives nothing -
     ; the impulse is spent either way, exactly as the single compose try used to spend it.
@@ -69,7 +69,7 @@
                      (select (policy first-match))
         (role ?kin {@self father|mother|fiancee|spouse|sibling ?kin}
                    (select (policy first-match))
-          (when (or {?kin condition [k dead]}
+          (when (or {?kin condition dead}
                     (= ?kin ?partner)
                     -{?kin home ?}))
           (effects (set-outcome ?confess-letter /fail)))))

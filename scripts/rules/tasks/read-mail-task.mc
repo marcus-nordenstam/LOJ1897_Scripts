@@ -10,16 +10,16 @@
 
 (task {@self read-mail ?prem}:?read-mail
   (belief-timeout 30 min)
-  (tar @excl [k building|unit] @object)
+  (tar @excl ^building|^unit)
   (and
     (try
-      (role ?stk [k mail-stack] (within-place ?stk ?prem)
-                                (not (stands [k reach] ?stk))
+      (role ?stk ^mail-stack (within-place ?stk ?prem)
+                                (not (stands reach ?stk))
         (when (spatial ?stk space))
-        (effects (maintain-proposal {@self go-to ?stk [k reach]}))))
+        (effects (maintain-proposal {@self go-to ?stk reach}))))
     (try
-      (role ?stk [k mail-stack] (within-place ?stk ?prem)
-                                (stands [k reach] ?stk)
+      (role ?stk ^mail-stack (within-place ?stk ?prem)
+                                (stands reach ?stk)
                                 -{@self take-my-letters ?stk /succ /caused_by ?read-mail}
         ; He stays at the stack while he takes his letters: nothing below his errand walks him off.
         (effects
@@ -31,7 +31,7 @@
     ; browse was holding in flight, read it, and filed it away underneath the browse, which
     ; then waited for ever to re-file a letter no longer in his hand.
     (try
-      (role ?stk [k mail-stack] (within-place ?stk ?prem)
+      (role ?stk ^mail-stack (within-place ?stk ?prem)
         (when (and {@self take-my-letters ?stk /succ /caused_by ?read-mail}
-                   (empty (spatial @self hold [k letter]))))
+                   (empty (spatial @self hold letter))))
         (effects (set-outcome ?read-mail /succ))))))

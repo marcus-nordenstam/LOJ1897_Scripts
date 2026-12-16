@@ -13,7 +13,7 @@
   (effects (meet-particular ?food ?EAT)))
 
 (reflex {@self READ ?doc /succ}:?READ
-  (when (and (dirty-ended) (is-a ?doc [k book])))
+  (when (and (dirty-ended) (is-a ?doc book)))
   (effects (meet-particular (kind ?doc) ?READ)))
 
 (reflex {?drinker DRINK ?fluid /ever}:?DRINK

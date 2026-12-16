@@ -1,9 +1,9 @@
 (define-func dialogue-room-in-a-home (?room-kind ?not-in)
   (bind @nothing ?found)
-  (for-each ?b (env-entities [k residential-building])
+  (for-each ?b (env-entities residential-building)
     (if (neq ?b ?not-in)
         (then
-          (for-each ?unit (spatial ?b parts [k unit] /env)
+          (for-each ?unit (spatial ?b parts unit /env)
             (for-each ?room (spatial ?unit rooms /env)
               (if (eq (kind ?room) ?room-kind)
                   (then (bind ?room ?found) (break))))
@@ -28,8 +28,8 @@
 (define-func movement-nth-home (?town ?n)
   (bind @nothing ?home)
   (bind 0 ?seen)
-  (for-each ?house (env-entities [k residential-building])
-    (head (spatial ?house parts [k unit] /env)): ?unit
+  (for-each ?house (env-entities residential-building)
+    (head (spatial ?house parts unit /env)): ?unit
     (if (and (substantial ?unit) (eq (spatial ?house space /env) ?town))
         (then (if (= ?seen ?n) (then (bind ?unit ?home) (break)))
               (bind (+ ?seen 1) ?seen))))
@@ -44,7 +44,7 @@
 
 ; ?man holds an almanac in his right hand, and knows he does.
 (define-func movement-hand-book (?man)
-  (create-entity [k almanac] (find-spot [k almanac] [/at_or_near ?man])): ?book
+  (create-entity almanac (find-spot almanac [/at_or_near ?man])): ?book
   (spatial-write ?book gripped-by (spatial ?man right-hand /env) /env)
   (movement-teach ?man ?book))
 
@@ -52,7 +52,7 @@
 (define-func movement-street-door (?place ?street)
   (bind @nothing ?front)
   (for-each ?door (spatial ?place exits /env)
-    (if (and (is-a ?door [k door]) (substantial (spatial ?door beyond ?street /env)))
+    (if (and (is-a ?door door) (substantial (spatial ?door beyond ?street /env)))
         (then (bind ?door ?front) (break))))
   (check (substantial ?front))
   ?front)
@@ -65,8 +65,8 @@
 ; Every door of ?place stands wide open.
 (define-func movement-open-doors (?place)
   (for-each ?door (spatial ?place exits /env)
-    (if (is-a ?door [k door])
-        (then (set-attr ?door opening-status [k ajar])
+    (if (is-a ?door door)
+        (then (set-attr ?door opening-status ajar)
               (set-attr ?door open-amount 1.0)))))
 
 ; ?man stands in the room ?place's front door opens into from ?street, as near the door as he can.
@@ -82,7 +82,7 @@
 ; (stand-in-public ?man) - ?man stands inside the street door of the world's first pub, else before his
 ; own home.
 (define-func stand-in-public (?man)
-  (head (env-entities [k pub-building])): ?sip-pub
+  (head (env-entities pub-building)): ?sip-pub
   (if (substantial ?sip-pub)
       (then (movement-stand-inside-door ?man ?sip-pub (spatial ?sip-pub space /env)))
       (else (stand-before-home ?man))))
@@ -116,12 +116,12 @@
 ; test or a setup presumes he has already told.
 (define-func introduced-as (?hearer ?speaker ?job)
   (enter-mind ?hearer)
-  (adopt-heard-content (setup-heard (observe ?speaker) (formulaic [k authority-opening] ?job)))
+  (adopt-heard-content (setup-heard (observe ?speaker) (formulaic authority-opening ?job)))
   (exit-mind))
 
 ; (make-named-human ?home ?gender ?name) - a lower-class man of ?gender named ?name, living in ?home.
 (define-func make-named-human (?home ?gender ?name)
-  (make-human ?home [k lower] ?gender): ?mnh-man
+  (make-human ?home lower ?gender): ?mnh-man
   (set-attr ?mnh-man name ?name)
   ?mnh-man)
 
@@ -137,12 +137,12 @@
   (* ?count ?bt-width /float): ?bt-row
   (free-land ?bt-row (+ ?bt-depth k-lane-width-m) ?near ?clearance ?radius): ?bt-centre
   (check (substantial ?bt-centre))
-  (head (env-entities [k land])): ?bt-land
+  (head (env-entities land)): ?bt-land
   (bind (/ (- ?bt-width ?bt-row) 2.0) ?bt-x)
   (repeat ?count
     (create-entity ?kind (offset-spot ?bt-centre ?bt-x (/ k-lane-width-m -2.0)) ?bt-land)
     (bind (+ ?bt-x ?bt-width) ?bt-x))
-  (create-entity [k road]
+  (create-entity road
                  [(offset-spot ?bt-centre (/ ?bt-row -2.0) (/ ?bt-depth 2.0))
                   (offset-spot ?bt-centre (/ ?bt-row 2.0) (/ ?bt-depth 2.0))]
                  ?bt-land k-lane-width-m ?street))

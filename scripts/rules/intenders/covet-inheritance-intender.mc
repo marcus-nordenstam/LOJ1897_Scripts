@@ -36,12 +36,12 @@
   (belief {@self machiavellianism ?machiavellianism}
               {@self psychopathy ?psychopathy}
               {@self inhibition ?inhibition}
-              {@self life-aim [k wealth-aim]}
+              {@self life-aim wealth-aim}
     ; The wealthiest co-heir benefactor the actor KNOWS. The kin edge is the
     ; object-cache filter (Shape-1 {@self <label> ?cand}); (select (score ...)) ranks the
     ; cached set by believed wealth and binds the single richest. The wealth
     ; floor is enforced in (when) on the winner.
-    (role ?benefactor {?benefactor isa [k human], condition [k alive]}
+    (role ?benefactor {?benefactor isa human, condition alive}
       {@self parent|spouse|sibling ?benefactor}
       {?benefactor wealth ?benefactor-wealth}:?wealth_bond
       (select (score ?benefactor-wealth) (policy argmax))
@@ -55,8 +55,8 @@
       ; friends-and-closer disclosure, and without parish records the actor cannot rank
       ; co-heirs by exact age, so first-match binds one perceived co-heir obstacle rather
       ; than the strict eldest. No omniscient (heir-apparent ...) kin-graph read.
-      (role ?heir {?heir isa [k human], condition [k alive]}
-                  {?heir age-band [k youth|young-adult|middle-aged|mature|elderly]}
+      (role ?heir {?heir isa human, condition alive}
+                  {?heir age-band youth|young-adult|middle-aged|mature|elderly}
         {?heir parent|spouse|sibling ?benefactor}
         (select (policy first-match))
 

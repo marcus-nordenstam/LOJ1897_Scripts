@@ -8,7 +8,7 @@
 ; the news the very opening of his hail.
 ; ----------------------------------------------------------------------------
 
-(reflex {?dead condition [k dead]}:?death
+(reflex {?dead condition dead}:?death
   (lint-waive reflex-duplicate-pattern)
   (when (close-tie @self ?dead))
   (effects (owe-death-news ?dead ?death ?death)))
@@ -49,8 +49,8 @@
            (neq ?tie @self)
            (neq ?tie ?dead)
            (perceived ?tie)
-           (unsubstantial (any {?tie condition [k dead]}))
+           (unsubstantial (any {?tie condition dead}))
            (not (knows ?tie ?fact))
            (none {@self obligation {@self SAY ? ?tie} ?tie}))
-      (then (begin-belief {@self obligation {@self SAY (msg /utterable {?dead condition [k dead]}) ?tie} ?tie
+      (then (begin-belief {@self obligation {@self SAY (msg /utterable {?dead condition dead}) ?tie} ?tie
                            /caused_by ?cause}))))

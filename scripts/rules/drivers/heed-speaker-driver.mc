@@ -7,7 +7,7 @@
 ; ----------------------------------------------------------------------------
 
 (driver heed-speaker-driver
-  (belief {@self isa [k human]}
+  (belief {@self isa human}
     (bind (what-talk @self) ?talk)
     (when (and (substantial ?talk) (turn-held-by-another ?talk)))
     (declare-utility unbeatable)

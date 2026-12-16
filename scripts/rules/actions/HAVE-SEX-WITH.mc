@@ -30,7 +30,7 @@
     ; falls straight through: pregnant-when is what the gestation clock is read
     ; against, so it is only ever stamped on someone who can carry.
     (attr @self age): ?her-age
-    (tolerate (and (= (attr @self gender) [k female])
+    (tolerate (and (= (attr @self gender) female)
          (>= ?her-age k-fertile-age-min)
          (<= ?her-age k-fertile-age-max)
          (unsubstantial (attr @self pregnant-when))
@@ -43,7 +43,7 @@
     ; begun-then-ended running act-belief, auto-ended at completion).
     (begin-belief {?paramour HAVE-SEX-WITH @self /momentary})
     ; The tryst advances the affair on both sides.
-    (feel-stance ?paramour [k attraction] 0.5)
+    (feel-stance ?paramour attraction 0.5)
     ; TELEPATHY - a rule cannot move ANOTHER mind's stance. Restore this as the other
     ; party's own reflex on the act. Commented out pending that redesign.
     ; (feel-stance ?paramour @self attraction 0.5)

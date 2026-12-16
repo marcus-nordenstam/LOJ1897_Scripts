@@ -1,11 +1,11 @@
 ; What a band is worth as virtue, on every banded dimension.
 (define-table band_virtue (fields band virtue)
-  (record [k good]      0.85)
-  (record [k fair]      0.65)
-  (record [k lax]       0.25)
-  (record [k devout]    0.85)
-  (record [k observant] 0.65)
-  (record [k secular]   0.25))
+  (record good      0.85)
+  (record fair      0.65)
+  (record lax       0.25)
+  (record devout    0.85)
+  (record observant 0.65)
+  (record secular   0.25))
 
 ; The virtue of the band ?who holds on ?dim, ?unknown when he holds none.
 (define-func band-virtue (?who ?dim ?unknown)

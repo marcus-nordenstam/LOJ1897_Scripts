@@ -37,9 +37,9 @@
   (belief ?aim {@self machiavellianism ?machiavellianism}
               {@self narcissism ?narcissism}
               {@self inhibition ?inhibition}
-              {@self life-aim [k power-aim]}:?aim
-              {@self age-band [k young-adult|middle-aged|mature|elderly]}
-              {@self job.level [k senior]}
+              {@self life-aim power-aim}:?aim
+              {@self age-band young-adult|middle-aged|mature|elderly}
+              {@self job.level senior}
               -{@self job ^org-head}
     (belief ?job {@self job.org ?org}:?job
 
@@ -48,7 +48,7 @@
     ; from MY own register, so a known org-head IS my org's head; the (when) below pins it
     ; to my current ?org with a LIVE chain read (a cross-role JOIN on the job.org chain in
     ; a cached role filter is unsupported, so the org match lives in the gate, not the role).
-    (role ?victim {?victim isa [k human], condition [k alive]}
+    (role ?victim {?victim isa human, condition alive}
                   {?victim job ^org-head}
                   (select (policy first-match))
 

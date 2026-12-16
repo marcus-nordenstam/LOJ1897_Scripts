@@ -173,7 +173,7 @@
   (note-busy ?SAY)
   (bind @false ?waits)
   (bind ?SAY.auxiliary ?audience)
-  (if (or (eq ?audience @self) (and (is-object ?audience) (is-a ?audience [k talk]) (in-talk @self ?audience)))
+  (if (or (eq ?audience @self) (and (is-object ?audience) (is-a ?audience talk) (in-talk @self ?audience)))
       (then (bind (tolerate (note-reply-state ?SAY)) ?waits)))
   (if ?waits
       (then @nothing)
@@ -185,7 +185,7 @@
   (bind ?SAY.subject ?speaker)
   (bind ?SAY.auxiliary ?audience)
   (if (and (is-object ?speaker)
-           (or (eq ?audience @self) (and (is-object ?audience) (is-a ?audience [k talk]) (in-talk @self ?audience))))
+           (or (eq ?audience @self) (and (is-object ?audience) (is-a ?audience talk) (in-talk @self ?audience))))
       (then
         (end-belief {?speaker busy ?})
         (if (substantial (busy-reason ?SAY.target))
@@ -194,11 +194,11 @@
 (define-func adopt-heard-content (?SAY)
   (bind ?SAY.target ?msg)
   (bind ?SAY.subject ?speaker)
-  (if (matches ?msg (formulaic [k authority-opening] ?..))
+  (if (matches ?msg (formulaic authority-opening ?..))
       (then (adopt-authority-introduction ?msg ?speaker ?SAY)))
   (if (matches ?msg (msg @unknown))
       (then (adopt-not-knowing ?speaker ?SAY)))
-  (if (or (matches ?msg (formulaic [k question-refusal] ?..)) (matches ?msg (formulaic [k answer-rebuff])))
+  (if (or (matches ?msg (formulaic question-refusal ?..)) (matches ?msg (formulaic answer-rebuff)))
       (then (adopt-withholding ?speaker ?SAY)))
   ; A QUESTION is not a claim. The heard {asker SAY (qs ..)} record IS the
   ; deliverable - respond answers it straight off that record - and adopting the

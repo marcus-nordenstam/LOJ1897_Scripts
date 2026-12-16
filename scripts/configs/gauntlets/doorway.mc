@@ -11,16 +11,16 @@
 
 (define-func doorway-startup ()
   (seed_property)
-  (spatial (head (env-entities [k pub-building])) space /env): ?town
+  (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?resident-home
-  (make-human ?resident-home [k lower] [k male]): ?resident
+  (make-human ?resident-home lower male): ?resident
   (setup-cast resident ?resident)
   (movement-open-doors ?resident-home)
   (spatial (spatial ?resident-home building /env) space /env): ?street
   (movement-stand-inside-door ?resident ?resident-home ?street)
   (movement-hand-book ?resident)
   (movement-nth-home ?town 1): ?watcher-home
-  (make-human ?watcher-home [k lower] [k male]): ?watcher
+  (make-human ?watcher-home lower male): ?watcher
   (setup-cast watcher ?watcher)
   (movement-stand-before-door ?watcher ?resident-home ?street)
   (initialize-minds))

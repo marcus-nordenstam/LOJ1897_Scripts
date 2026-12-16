@@ -38,7 +38,7 @@
 (define-func /inline yield-evidence (?ye-target ?ye-site ?ye-blemish)
   (for-each ?ye-part (spatial ?ye-target parts ?ye-site /env) [/limit 1]
     (add-attr-item ?ye-part blemish ?ye-blemish)
-    (if (is-a ?ye-blemish [k wound])
+    (if (is-a ?ye-blemish wound)
         (then (set-attr ?ye-part wounded-at (time date))))))
 
 ; (kill-blow ?foe ?method): the fatal physics - the crime row (goal kill, task the
@@ -47,5 +47,5 @@
 ; ?method is the striking verb literal.
 (define-func kill-blow (?foe ?method)
   (record-crime @self ?foe ?method kill @u @u)
-  (set-attr ?foe death-cause [k violence])
+  (set-attr ?foe death-cause violence)
   (die ?foe))

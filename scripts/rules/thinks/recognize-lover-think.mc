@@ -14,7 +14,7 @@
 
 (think recognize-lover
   (cooldown 1 m try-once)
-  (role ?paramour {?paramour isa [k human], condition [k alive]}
+  (role ?paramour {?paramour isa human, condition alive}
                   {@self HAVE-SEX-WITH ?paramour /ever}
                   -{@self spouse|lover ?paramour}
     (when (< (days-since-last <{@self HAVE-SEX-WITH ?paramour /ever}>:@o) 365))

@@ -33,30 +33,30 @@
                      (select (score 1) (policy roulette))
             (when (and (hours k-business-open-hour k-business-close-hour)
                        (kind ?job): ?jk
-                       (flip (table-match occupations job ?jk class-floor ?cf0) ?cf0 [k lower]): ?cf
+                       (flip (table-match occupations job ?jk class-floor ?cf0) ?cf0 lower): ?cf
                        (>= (cond
-                             (case {@self class-situation [k upper]}  2)
-                             (case {@self class-situation [k middle]} 1)
-                             (case {@self class-situation [k lower]}  0)
+                             (case {@self class-situation upper}  2)
+                             (case {@self class-situation middle} 1)
+                             (case {@self class-situation lower}  0)
                              (else -1)) (switch (kind ?cf)
-                                          (on [k upper]  2)
-                                          (on [k middle] 1)
+                                          (on upper  2)
+                                          (on middle 1)
                                           (else 0)))
                        -{@self apply-for ?job /succ}))
             (effects (maintain-proposal {@self apply-for ?job} /quit-trying-on-fail))))))
 
     (try
       (belief -{@self apply-for ? /pres}
-        (role ?board [k church-building] (select (score (near @self ?board)) (policy roulette unknown-last))
+        (role ?board ^church-building (select (score (near @self ?board)) (policy roulette unknown-last))
           (when (and (hours k-business-open-hour k-business-close-hour)
                      (>= (days-since-last <{@self read-job-board ?board /succ}>:@o) k-board-visit-days)))
           (effects (maintain-proposal {@self read-job-board ?board})))))
 
     (try
-      (role -?church [k church-building])
+      (role -?church ^church-building)
       (when (and (hours k-business-open-hour k-business-close-hour)
-                 -{@self find-building [k church-building] ? /fail}))
-      (effects (maintain-proposal {@self find-building [k church-building] (current-exterior @self)})))))
+                 -{@self find-building church-building ? /fail}))
+      (effects (maintain-proposal {@self find-building church-building (current-exterior @self)})))))
 
 ; The hours a place of business keeps: errands to a board, an office or a counter are
 ; picked between them.

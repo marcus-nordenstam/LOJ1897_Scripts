@@ -33,7 +33,7 @@
   (cooldown 1 m try-once)
 
   ; Enumerating role: every person @self believes dead, however @self learned it.
-  (role ?x {?x condition [k dead]}
+  (role ?x {?x condition dead}
 
     (effects
       (end-beliefs-about ?x [/exclude condition|internment|emotion|like|adore|dislike|detest|admire|revere|disdain|despise|trust|rely|distrust|mistrust|fancy|desire|crave|wary|dread|terror|cherish|love|begrudge|wish-ill]))))

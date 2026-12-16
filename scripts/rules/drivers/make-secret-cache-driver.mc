@@ -17,7 +17,7 @@
     ; The home is a CACHED role and the proposal's target; a bedroom must exist so
     ; make_cache's guaranteed floorboard fallback lands.
     (role ?building {@self home ?building}
-                    (spatial ?building room [k bedroom])
+                    (spatial ?building room bedroom)
 
       (declare-utility want)
       (effects (maintain-proposal {@self MAKE-CACHE ?building})))))

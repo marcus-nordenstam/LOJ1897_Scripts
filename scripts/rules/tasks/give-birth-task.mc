@@ -10,13 +10,13 @@
 
 (task {@self give-birth ?father}:?give-birth
   (belief-timeout 12 h)
-  (tar [k human] @object)
+  (tar ^human)
   (sequence
     ; She is brought to bed in her home's kitchen, where the household keeps its table, so the
     ; child is born where they will be together.
     (stage
       (role ?home {@self home ?home})
-      (bind (spatial ?home room [k kitchen]) ?kitchen)
+      (bind (spatial ?home room kitchen) ?kitchen)
       (effects
         (if (and (not (bb-any ?give-birth bbk-child)) (not (spatial @self space ?kitchen)))
             (then (maintain-proposal {@self enter-room ?kitchen})))))
@@ -47,10 +47,10 @@
       (effects
         (for-each ?bore (every {@self child ?})
           (bind ?bore.target ?sibling)
-          (if (and (neq ?sibling ?child) (unsubstantial (any {?sibling condition [k dead]})))
+          (if (and (neq ?sibling ?child) (unsubstantial (any {?sibling condition dead})))
               (then (begin-intent {@self intent {@self introduce ?child ?sibling}}
                                   [/utility crisis 1000]))))
-        (if (unsubstantial (any {?father condition [k dead]}))
+        (if (unsubstantial (any {?father condition dead}))
             (then (begin-intent {@self intent {@self introduce ?child ?father}}
                                 [/utility crisis 1000])))
         (set-outcome ?give-birth /succ)))))

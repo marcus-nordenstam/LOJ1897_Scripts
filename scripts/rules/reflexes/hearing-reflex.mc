@@ -42,7 +42,7 @@
 ; (said-to-me ?audience) - a line said to ?audience is said to @self: to him, or to a talk he is in.
 (define-func said-to-me (?audience)
   (or (eq ?audience @self)
-      (and (is-object ?audience) (is-a ?audience [k talk]) (in-talk @self ?audience))))
+      (and (is-object ?audience) (is-a ?audience talk) (in-talk @self ?audience))))
 
 ; (stir-line ?msg ?own) - the line ?msg stirs what @self feels about each man, place and thing it names,
 ; and, said by him (?own), about each belief of his it says and what that belief is of.
@@ -58,7 +58,7 @@
 ; (feel-questioned ?asker ?SAY) - what the question ?asker put to @self in ?SAY makes him feel.
 (define-func feel-questioned (?asker ?SAY)
   (if (matches ?asker <a-lawman>)
-      (then (feel [k anxiety] ?asker k-questioned-anxiety-weight @false k-anxiety-hours @nothing @nothing @nothing)))
+      (then (feel anxiety ?asker k-questioned-anxiety-weight @false k-anxiety-hours @nothing @nothing @nothing)))
   (fear-discovery (pressed-crime ?SAY) ?asker))
 
 ; (graver-crime ?crime ?other) - the graver of the crimes ?crime and ?other, either @nothing for none.
@@ -77,7 +77,7 @@
         (bind (min (/ (act-severity ?crime) k-gravest-wrong-severity) 1.0) ?gravity)
         (bind (cornered-share [?crime] ?audience) ?cornered)
         (bind (+ k-uncornered-fear-share (* (- 1.0 k-uncornered-fear-share) ?cornered)) ?cornering)
-        (feel [k fear] ?crime (* k-discovery-fear-weight ?gravity ?cornering) @false k-discovery-fear-hours
+        (feel fear ?crime (* k-discovery-fear-weight ?gravity ?cornering) @false k-discovery-fear-hours
               @nothing @nothing @nothing))))
 
 ; (pressed-crime ?line) - the gravest crime of @self's the line ?line presses him on (pressed-by,
@@ -92,13 +92,13 @@
 (define-func feel-told (?teller ?SAY)
   (fear-discovery (pressed-crime ?SAY) ?teller)
   (cond (case (falsely-accused ?SAY)
-          (feel [k anger] ?teller k-accused-anger-weight @false k-accused-anger-hours @nothing @nothing @nothing))
+          (feel anger ?teller k-accused-anger-weight @false k-accused-anger-hours @nothing @nothing @nothing))
         (case (told-false-of-me ?SAY)
-          (feel [k anger] ?teller k-told-false-anger-weight @false k-told-false-anger-hours @nothing @nothing
+          (feel anger ?teller k-told-false-anger-weight @false k-told-false-anger-hours @nothing @nothing
                 @nothing)))
   (bind (told-fact ?SAY) ?fact)
   (if (and (is-belief ?fact) (not (knew-of ?fact ?SAY)))
-      (then (feel [k surprise] ?fact (* k-news-surprise-weight (news-weight ?fact)) @false k-surprise-hours
+      (then (feel surprise ?fact (* k-news-surprise-weight (news-weight ?fact)) @false k-surprise-hours
                   @nothing @nothing @nothing))))
 
 ; (knew-of ?fact ?SAY) -@self knew what the fact ?fact tells before the line ?SAY told it: he held it,

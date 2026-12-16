@@ -10,7 +10,7 @@
 
 (action {@self SERVE ?pile ?hand}:?SERVE
   (sided aux left-hand-motor right-hand-motor)
-  (tar [k pile] @object)
+  (tar ^pile)
   (duration (seconds 1 min))
   (effects
     (check (spatial @self can-reach ?pile /env))

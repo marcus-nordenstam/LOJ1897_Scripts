@@ -19,22 +19,22 @@
 (intender suicide-disgrace
   (cooldown 1 m try-once)
   (rng-stream deliberation)
-  (belief ?grievance {@self emotion [k humiliation] ?target}:?grievance
+  (belief ?grievance {@self emotion humiliation ?target}:?grievance
     (when (and (latch-eval (chance (* k-grievance-rate
                                       (* 0.01 (grievance-drive ?grievance ?target 1.0)))))
                (despairing @self)))
     (declare-utility survival)
-    (effects (maintain-intent {@self intent {@self DIE [k suicide]}} /caused_by ?grievance))))
+    (effects (maintain-intent {@self intent {@self DIE suicide}} /caused_by ?grievance))))
 
 (intender suicide-grief
   (cooldown 1 m try-once)
   (rng-stream deliberation)
-  (belief ?grievance {@self emotion [k grief] ?target}:?grievance
+  (belief ?grievance {@self emotion grief ?target}:?grievance
     (when (and (latch-eval (chance (* k-grievance-rate
                                       (* 0.03 (grievance-drive ?grievance ?target 1.0)))))
                (despairing @self)))
     (declare-utility survival)
-    (effects (maintain-intent {@self intent {@self DIE [k suicide]}} /caused_by ?grievance))))
+    (effects (maintain-intent {@self intent {@self DIE suicide}} /caused_by ?grievance))))
 
 ; Suicide despair gate: the act fires only when despair (= stress x (1 - contentment))
 ; and withdrawal both clear these floors; the witnessed ideation is minted regardless.

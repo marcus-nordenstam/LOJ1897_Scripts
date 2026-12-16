@@ -16,11 +16,11 @@
 (task {@self say-goodbye ?talk ?for}:?say-goodbye
   (belief-timeout 5 min)
   (construed-act social-act)
-  (tar [k talk] @object)
+  (tar ^talk)
   (aux @pattern)
   (lint-waive task-no-preparation)
   (cease (if (took-leave ?talk (any {?talk participant @self})) (then (settle-goodbyes-owed ?talk))))
-  (success-cond (or (substantial (any {@self SAY (formulaic [k leave-taking] ?..) ?talk /succ /caused_by ?say-goodbye}))
+  (success-cond (or (substantial (any {@self SAY (formulaic leave-taking ?..) ?talk /succ /caused_by ?say-goodbye}))
                     (not (leave-due ?talk))
                     (and (unsubstantial ?for) (goodbye-heard-in ?talk))))
   (try

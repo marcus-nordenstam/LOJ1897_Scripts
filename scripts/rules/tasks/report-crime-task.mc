@@ -36,41 +36,41 @@
                  (report-told (bb-read ?report-crime bbk-report) (observe /omniscient (the-player)))
                  (unsubstantial (shared-talk (observe /omniscient (the-player))))))
       (effects
-        (leave-role (bb-read ?report-crime bbk-crime-report) [k reporter])
+        (leave-role (bb-read ?report-crime bbk-crime-report) reporter)
         (bb-clear ?report-crime bbk-report)
         (open-report-case ?focus)
         (set-outcome ?report-crime /succ)))
     ; written, for the record
     (try
       (role ?focus {?focus (flag-labels reportable-crime) @self /ever}
-        (role ?station [k police-station] (not (spatial @self building ?station))
+        (role ?station ^police-station (not (spatial @self building ?station))
                        (select (score (near @self ?station)) (policy roulette unknown-last))
           (belief {@self education ?education}
                       -{@self report-crime ?focus /succ /ever}
             (when (and (>= ?education k-literacy-education-min)
-                       (not (is-a (spatial @self building) [k police-station]))))
+                       (not (is-a (spatial @self building) police-station))))
             (effects (maintain-proposal {@self enter-building ?station}))))))
     ; knows no station -> search the region for one; the search's own /fail is what the
     ; abandon try below reads as "this town has no police station".
     (try
       (role ?focus {?focus (flag-labels reportable-crime) @self /ever}
-        (role -?station [k police-station])
+        (role -?station ^police-station)
         (belief {@self education ?education}
                     -{@self report-crime ?focus /succ /ever}
           (when (and (>= ?education k-literacy-education-min)
                      (current-exterior @self): ?rg))
-          (effects (maintain-proposal {@self find-building [k police-station] ?rg})))))
+          (effects (maintain-proposal {@self find-building police-station ?rg})))))
     (sequence
       (belief {@self education ?education}
         (stage
           (when (and {?focus (flag-labels reportable-crime) @self /ever}
                      (>= ?education k-literacy-education-min)
                      -{@self report-crime ?focus /succ /ever}
-                     (is-a (spatial @self building) [k police-station])))
+                     (is-a (spatial @self building) police-station)))
           (effects
             (if (bb-any ?report-crime bbk-letter)
                 (then (bind (bb-read ?report-crime bbk-letter) ?ltr))
-                (else (maintain-proposal {@self CREATE-ENTITY [k crime-report-letter]}:?CREATE-ENTITY
+                (else (maintain-proposal {@self CREATE-ENTITY crime-report-letter}:?CREATE-ENTITY
                         [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
                                    (bb-write ?report-crime bbk-letter ?ltr)])))))
         (stage
@@ -80,7 +80,7 @@
                 (then (maintain-proposal {@self write-doc ?ltr (nl-written-msg "I suspect ?focus")})))))
         (stage
           (effects
-            (if (unsubstantial (any {?focus condition [k dead]})) (then (begin-belief {@self suspect ?focus})))
+            (if (unsubstantial (any {?focus condition dead})) (then (begin-belief {@self suspect ?focus})))
             (bb-clear ?report-crime bbk-letter)
             (open-report-case ?focus)
             (set-outcome ?report-crime /succ)))))

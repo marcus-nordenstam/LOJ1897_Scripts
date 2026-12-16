@@ -9,8 +9,8 @@
   (belief-timeout 30 min)
   (lod presented)
   (construed-act chat-act)
-  (tar @excl [k human] @object)
-  (aux [k talk] @object)
+  (tar @excl ^human)
+  (aux ^talk)
   (and
     (try
       (bind (smalltalk-line ?talk) ?remark)

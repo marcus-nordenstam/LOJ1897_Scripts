@@ -3,4 +3,4 @@
   (belief {@self class-situation ?}
     (effects
       (mint-band {@self role} (prob {@self job ^steward})
-        [k steward-role] 0.5))))
+        steward-role 0.5))))

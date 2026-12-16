@@ -15,7 +15,7 @@
 (reflex {@self spouse ?partner}:?spouse
   (lint-waive reflex-duplicate-pattern)
   (when (dirty-born))
-  (effects (feel-stance ?partner [k care] k-vow-care-stamp-felt ?spouse)))
+  (effects (feel-stance ?partner care k-vow-care-stamp-felt ?spouse)))
 
 ; A kin stamp's care lands at the top of care (1.0) under its bond's stiffness (0.2); a vow's at 0.9;
 ; a stamp's warmth at 0.6, like.
@@ -33,14 +33,14 @@
 
 ; (infant ?person) - @self sees ?person, or knows himself, an infant.
 (define-func infant (?person)
-  (substantial (any {?person age-band [k infant]})))
+  (substantial (any {?person age-band infant})))
 
 ; (stamp-kin ?kin ?bond) - the birth's stamp on @self's kin bond ?bond toward ?kin: the strongest care,
 ; bent by his psychopathy, and liking. Kin seated with no birth lived are stamped as if born with it
 ; (seed-kin-history, funcs/life-seeds.mc).
 (define-func stamp-kin (?kin ?bond)
-  (feel-stance ?kin [k care] (kin-care-stamp-felt) ?bond)
-  (feel-stance ?kin [k warmth] k-warmth-stamp-felt ?bond))
+  (feel-stance ?kin care (kin-care-stamp-felt) ?bond)
+  (feel-stance ?kin warmth k-warmth-stamp-felt ?bond))
 
 ; (kin-care-stamp-felt) - how strongly @self's care is stamped on a kin bond born with a birth: at its
 ; strongest, bent by his psychopathy past the onset.

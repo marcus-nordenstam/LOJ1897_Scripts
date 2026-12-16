@@ -10,7 +10,7 @@
 (task {@self catch-up ?friend}:?catch-up
   (belief-timeout 30 min)
   (construed-act social-act chat-act)
-  (tar @excl [k human] @object)
+  (tar @excl ^human)
   (lint-waive task-no-preparation)
   (and
     (sequence

@@ -28,6 +28,6 @@
   (any {?w repute ?repute=@nothing})
   (and (>= ?age 16)
        (<= ?age 55)
-       (!= ?repute [k scandalous])
-       (or (any {?w life-aim [k wealth-aim]})
+       (!= ?repute scandalous)
+       (or (any {?w life-aim wealth-aim})
            (not (and (any {?w wealth ?wl}) (>= ?wl k-seek-job-wealth-ceiling))))))

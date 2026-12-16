@@ -36,14 +36,14 @@
       (any {?job level ?level=@nothing})
       (bind (cond
               (case (unsubstantial ?job) -1)
-              (case (is-a ?job [k head-of-non-household-org]) 5)
+              (case (is-a ?job head-of-non-household-org) 5)
               (case (table-match level_rank level ?level rank ?rung) ?rung)
               (else 0)) ?rank)
       (begin-belief {@self prestige
         (clamp (+ (flip (table-match prestige_by_rank rank ?rank prestige ?curve) ?curve 0.15)
                   (* 0.15
-                     (min (+ (prob {@self skill-level [k performance-art] [k proficient|virtuoso]})
-                             (prob {@self skill-level [k academic-field]  [k proficient|virtuoso]})
-                             (prob {@self skill-level [k martial]         [k proficient|virtuoso]}))
+                     (min (+ (prob {@self skill-level performance-art proficient|virtuoso})
+                             (prob {@self skill-level academic-field  proficient|virtuoso})
+                             (prob {@self skill-level martial         proficient|virtuoso}))
                           1.0)))
                0.0 1.0)}))))

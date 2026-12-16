@@ -29,16 +29,16 @@
 ; kind of act pushes toward doing something about it - harm and coercion more than a theft, a theft
 ; more than a slight. A grievance whose wrong is none of these weighs as an ordinary one.
 (define-table wrong_severity (fields category severity)
-  (record [k harm-act]          1.5)
-  (record [k coercion-act]      1.5)
-  (record [k threaten-act]      1.2)
-  (record [k abandonment-act]   1.0)
-  (record [k betray-act]        1.0)
-  (record [k appropriation-act] 1.0)
-  (record [k repudiation-act]   0.8)
-  (record [k expose-act]        0.8)
-  (record [k degrade-act]       0.7)
-  (record [k slight-act]        0.5))
+  (record harm-act          1.5)
+  (record coercion-act      1.5)
+  (record threaten-act      1.2)
+  (record abandonment-act   1.0)
+  (record betray-act        1.0)
+  (record appropriation-act 1.0)
+  (record repudiation-act   0.8)
+  (record expose-act        0.8)
+  (record degrade-act       0.7)
+  (record slight-act        0.5))
 
 (define-const k-ordinary-wrong-severity 1.0)
 
@@ -81,11 +81,11 @@
 
 ; (own-answer ?focus) - how far @self's standing with ?focus moves him to answer a wrong himself.
 (define-func own-answer (?focus)
-  (* (* (cared-restraint ?focus) (- 1.0 (* k-dread-restraint (/ (stance-band ?focus [k dread]) 3.0))))
+  (* (* (cared-restraint ?focus) (- 1.0 (* k-dread-restraint (/ (stance-band ?focus dread) 3.0))))
      (* (max 0.0 (- 1.0 (* k-class-above-restraint (class-above ?focus)))) (answered-share ?focus))))
 
 (define-func cared-restraint (?focus)
-  (- 1.0 (* k-care-restraint (/ (max 0.0 (stance-band ?focus [k care])) 2.0))))
+  (- 1.0 (* k-care-restraint (/ (max 0.0 (stance-band ?focus care)) 2.0))))
 
 ; (class-above ?focus) - how many classes ?focus stands above @self, 0 when not above or unknown.
 (define-func class-above (?focus)

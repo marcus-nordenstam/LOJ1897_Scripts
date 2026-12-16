@@ -8,7 +8,7 @@
   (flags pingpong-anim reset-anim randomize-start-anim)
   (belief-timeout 1 h)
   (motor legs-motor)
-  (tar [k human] @object)
+  (tar ^human)
   (duration procedural)
   (presentation
     (anim-male "male-idle")

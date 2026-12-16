@@ -6,7 +6,7 @@
 
 (reflex {?person name ?name}
   (when (and (dirty-born)
-             (is-a ?person [k human])
+             (is-a ?person human)
              (unsubstantial (any {?person gender ?}))))
   (effects
     (bind (name-gender ?name) ?gender)

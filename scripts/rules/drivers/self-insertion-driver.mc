@@ -12,17 +12,17 @@
   (cooldown 1 m try-once)
   (rng-stream perpetration)
   (belief {@self narcissism ?narcissism}
-              {@self age-band [k young-adult|middle-aged|mature|elderly]}
+              {@self age-band young-adult|middle-aged|mature|elderly}
     ; His own overt-method kill: the corpse whose mystery he inserts himself into.
     (role ?victim {@self strangle|shoot ?victim /succ /ever}
-                  {?victim condition [k dead]}
+                  {?victim condition dead}
       (declare-utility want)
       (stable-or
         (try
           (role ?innocent {@self denounce ?innocent ?victim}
             (effects (maintain-proposal {@self denounce ?innocent ?victim}))))
         (try
-          (role ?innocent {?innocent isa [k human], condition [k alive]}
+          (role ?innocent {?innocent isa human, condition alive}
                           -{@self denounce ? ?victim /past}
                           (select (score 1) (policy roulette))
             (when (and (!= ?innocent ?victim)

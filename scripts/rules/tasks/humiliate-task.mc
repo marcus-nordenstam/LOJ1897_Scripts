@@ -13,18 +13,18 @@
 (task {@self humiliate ?victim}:?humiliate
   (belief-timeout 15 min)
   (obs)
-  (tar [k human] @object)
+  (tar ^human)
   (construed-act degrade-act wrong-act)
   (flags gossip-worthy) (tell-rank 4)
   (and
     (try
       (role ?vhome {?victim home ?vhome}
-        (when (and -{?victim condition [k dead]}
+        (when (and -{?victim condition dead}
                    (not (spatial ?victim co-located @self))
                    (unknown (spatial ?victim space))))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
     (try
-      (when (and -{?victim condition [k dead]}
+      (when (and -{?victim condition dead}
                  (or (spatial ?victim co-located @self) (spatial ?victim space))
                  -{@self SAY (msg {@self humiliate ?victim}) ?victim /succ /caused_by ?humiliate}))
       (declare-utility always-pick)
@@ -36,5 +36,5 @@
           (record-crime @self ?victim humiliate humiliate @u @u)
           (set-outcome ?humiliate /succ))))
     (try
-      (role ?victim {?victim condition [k dead]}
+      (role ?victim {?victim condition dead}
         (effects (set-outcome ?humiliate /fail))))))

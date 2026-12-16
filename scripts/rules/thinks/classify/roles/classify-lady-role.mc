@@ -4,7 +4,7 @@
               {@self class-situation ?}
     (effects
       (mint-band {@self role}
-        (* (= ?gender [k female])
-           (clamp (+ (prob {@self class-situation [k middle]})
-                     (prob {@self class-situation [k upper]})) 0.0 1.0))
-        [k lady-role] 0.5))))
+        (* (= ?gender female)
+           (clamp (+ (prob {@self class-situation middle})
+                     (prob {@self class-situation upper})) 0.0 1.0))
+        lady-role 0.5))))

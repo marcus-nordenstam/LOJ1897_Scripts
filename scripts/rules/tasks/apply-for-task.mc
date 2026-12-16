@@ -14,10 +14,10 @@
 
 (task {@self apply-for ?job}:?apply-for
   (belief-timeout 1 h)
-  (preconditions (knows-thing-in [k outgoing-mail-stack] (any <what-home @self>)))
+  (preconditions (knows-thing-in outgoing-mail-stack (any <what-home @self>)))
   (aspect labour)
   (flags preparatory)
-  (tar [k job] @object)
+  (tar ^job)
   (sequence
     (role ?home {@self home ?home}
 
@@ -28,7 +28,7 @@
 
       (stage
         (effects
-          (if (empty (spatial @self hold [k application]))
+          (if (empty (spatial @self hold application))
               (then (maintain-proposal {@self prepare-application ?job})))))
 
       ; THE DOC-TABLE I WROTE and have not posted - the memory of the WRITE, never a doc-table merely
@@ -36,12 +36,12 @@
       ; stale belief with its env attrs reading true (measured: it was pushed out of the
       ; officer's hand into this man's out-box). The doc-table is never in hand (measured).
       (stage
-        (role ?app [k application] (spatial @self can-reach ?app /env)
+        (role ?app ^application (spatial @self can-reach ?app /env)
                                    {@self WRITE ?app ? /succ}
                                    -{@self send-mail ?app ? /succ}
                                    (substantial (attr ?app writing))
                                    (substantial (attr ?app destination)))
-        (role ?out [k outgoing-mail-stack] (within-place ?out ?home))
+        (role ?out ^outgoing-mail-stack (within-place ?out ?home))
         (effects (maintain-proposal {@self send-mail ?app ?out})))
 
       (stage

@@ -8,7 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (think linger
-  (belief {@self satiety [k sated]}:?satiety
+  (belief {@self satiety sated}:?satiety
     (belief ?eat {@self eat ? ? /succ /past /most_recent}:?eat
       (bind (meal-at ?eat.target ?eat.auxiliary) ?meal)
       (when (is-object ?meal)
@@ -16,8 +16,8 @@
             (poll (lingers-after ?eat)))
       (effects
         (set-think-alarm (linger-end ?eat))
-        (take-role ?meal [k diner]))
-      (cease (leave-role ?meal [k diner])))))
+        (take-role ?meal diner))
+      (cease (leave-role ?meal diner)))))
 
 ; (linger-end ?eat) - the instant @self's lingering at the meal his ended ?eat was ends.
 (define-func linger-end (?eat)

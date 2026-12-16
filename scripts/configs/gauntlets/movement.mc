@@ -30,7 +30,7 @@
 ; The pub standing in ?town.
 (define-func movement-town-pub (?town)
   (bind @nothing ?pub)
-  (for-each ?candidate (env-entities [k pub-building])
+  (for-each ?candidate (env-entities pub-building)
     (if (eq (spatial ?candidate space /env) ?town)
         (then (bind ?candidate ?pub) (break))))
   (check (substantial ?pub))
@@ -39,7 +39,7 @@
 ; A town with a pub other than ?town.
 (define-func movement-other-pub-town (?town)
   (bind @nothing ?other)
-  (for-each ?pub (env-entities [k pub-building])
+  (for-each ?pub (env-entities pub-building)
     (spatial ?pub space /env): ?pub-town
     (if (not (eq ?pub-town ?town))
         (then (bind ?pub-town ?other) (break))))
@@ -48,55 +48,55 @@
 
 (define-func movement-lock-doors (?building)
   (for-each ?door (spatial ?building exits /env)
-    (set-attr ?door lock-status [k locked])))
+    (set-attr ?door lock-status locked)))
 
 ; He holds a job, on shift all day every day, at an org whose workplace is ?premises's address: the
 ; premises is in his mind by that address alone.
 (define-func movement-employ-at-address (?man ?premises)
   (attr ?premises address): ?address
   (enter-mind ?man)
-  (o [k org] [n Movement Works]): ?org
+  (o org [n Movement Works]): ?org
   (begin-belief {?org name [n Movement Works]})
   (begin-belief {?org workplace ?address})
-  (o [k job] {org ?org}): ?job
+  (o job {org ?org}): ?job
   (begin-belief {?job org ?org})
   (begin-belief {@self job ?job})
-  (begin-belief {?job working-hours (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #6:00 #22:00)})
+  (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #22:00)})
   (exit-mind))
 
 (define-func movement-startup ()
   (seed_property)
-  (spatial (head (env-entities [k pub-building])) space /env): ?town
+  (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-other-pub-town ?town): ?locked-town
 
   (movement-nth-home ?town 0): ?regular-home
-  (make-human ?regular-home [k lower] [k male]): ?regular
+  (make-human ?regular-home lower male): ?regular
   (setup-cast regular ?regular)
   (movement-teach ?regular (movement-town-pub ?town))
   (movement-hand-book ?regular)
 
   (movement-nth-home ?town 1): ?explorer-home
-  (make-human ?explorer-home [k lower] [k male]): ?explorer
+  (make-human ?explorer-home lower male): ?explorer
   (setup-cast explorer ?explorer)
 
   (movement-nth-home ?locked-town 0): ?locked-out-home
-  (make-human ?locked-out-home [k lower] [k male]): ?locked-out
+  (make-human ?locked-out-home lower male): ?locked-out
   (setup-cast locked-out ?locked-out)
   (movement-town-pub ?locked-town): ?locked-pub
   (movement-teach ?locked-out ?locked-pub)
   (movement-lock-doors ?locked-pub)
 
   (movement-nth-home ?town 2): ?homebody-home
-  (make-human ?homebody-home [k lower] [k male]): ?homebody
+  (make-human ?homebody-home lower male): ?homebody
   (setup-cast homebody ?homebody)
   (set-attr ?homebody fatigue k-fatigue-max)
   (spatial ?homebody-home building /env): ?homebody-house
   (spatial ?homebody-house space /env): ?street
-  (check (is-a ?street [k exterior-space]))
+  (check (is-a ?street exterior-space))
   (relocate ?homebody (travel-spot ?street))
 
   (movement-nth-home ?town 3): ?commuter-home
-  (make-human ?commuter-home [k lower] [k male]): ?commuter
+  (make-human ?commuter-home lower male): ?commuter
   (setup-cast commuter ?commuter)
   (setup-cast workplace (movement-town-pub ?town))
   (movement-employ-at-address ?commuter (movement-town-pub ?town))

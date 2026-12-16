@@ -17,11 +17,11 @@
 
 ; What draws a man or a woman in another: looks and standing.
 (define-table mate_value_weights (fields gender looks status)
-  (record [k male]   0.70 0.20)
-  (record [k female] 0.35 0.55))
+  (record male   0.70 0.20)
+  (record female 0.35 0.55))
 
 ; Which sex an orientation is drawn to.
 (define-table orientation_draw (fields orient same-sex opposite-sex)
-  (record [k hetero] 0 1)
-  (record [k homo]   1 0)
-  (record [k bi]     1 1))
+  (record hetero 0 1)
+  (record homo   1 0)
+  (record bi     1 1))

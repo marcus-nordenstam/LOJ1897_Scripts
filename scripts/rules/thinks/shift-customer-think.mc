@@ -7,8 +7,8 @@
 ; ----------------------------------------------------------------------------
 
 (think shift-customer
-  (role ?venue [k commercial-building] (spatial @self building ?venue)
-                                       (activity-role-at [k shift] [k customer] ?venue)
+  (role ?venue ^commercial-building (spatial @self building ?venue)
+                                       (activity-role-at shift customer ?venue)
     (when (poll (not (works-on ?venue))))
-    (effects (take-role (o [k shift] {@o venue ?venue}) [k customer]))
-    (cease (leave-role-at ?venue [k customer]))))
+    (effects (take-role (o shift {@o venue ?venue}) customer))
+    (cease (leave-role-at ?venue customer))))

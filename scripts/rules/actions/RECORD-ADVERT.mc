@@ -8,8 +8,8 @@
 
 (action {@self RECORD-ADVERT ?reg ?job-id}:?RECORD-ADVERT
   (motor right-hand-motor)
-  (track-skill-level [k personnel])
-  (tar [k document] @object)
+  (track-skill-level personnel)
+  (tar ^document)
   (duration (seconds 5 min))
   (effects
     (check (spatial @self can-reach ?reg /env))

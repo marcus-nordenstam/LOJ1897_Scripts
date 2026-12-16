@@ -7,11 +7,11 @@
 (task {@self read-at ?home}:?read-at
   (belief-timeout 30 min)
   (construed-act play-act)
-  (tar [k structure|space] @object)
-  (running-requirements (stands-in-room-of [k study] ?home))
+  (tar ^structure|^space)
+  (running-requirements (stands-in-room-of study ?home))
   (sequence
     (stage
-      (role ?book [k book] (= (spatial ?book space) (spatial ?home room [k study]))
+      (role ?book ^book (= (spatial ?book space) (spatial ?home room study))
                            (select (score (book-appeal (kind ?book))) (policy roulette)))
       (effects (maintain-proposal {@self read-doc ?book})))
     (stage
@@ -21,4 +21,4 @@
 
 ; How strongly @self is drawn to a book of ?genre on his shelf.
 (define-func book-appeal (?genre)
-  (+ k-drink-appeal-floor (+ 1.0 (stance ?genre [k warmth]))))
+  (+ k-drink-appeal-floor (+ 1.0 (stance ?genre warmth))))

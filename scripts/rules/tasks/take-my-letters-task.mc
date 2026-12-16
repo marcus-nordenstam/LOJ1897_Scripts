@@ -10,7 +10,7 @@
 
 (task {@self take-my-letters ?stack}:?take-my-letters
   (belief-timeout 15 min)
-  (tar @excl [k stack] @object)
+  (tar @excl ^stack)
   (and
     (try
       (belief {@self name ?name}

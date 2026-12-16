@@ -27,13 +27,13 @@
     (bind 0 ?violent)
     (for-each ?part (spatial ?corpse parts /env)
       (for-each ?blem (attr-values ?part blemish)
-        (if (is-a ?blem [k wound]) (then (bind 1 ?violent)))))
+        (if (is-a ?blem wound) (then (bind 1 ?violent)))))
     (write-chronicle verdict deceased ?corpse cause (attr ?corpse death-cause) violent ?violent)
     (write-chronicle tombstone name ?corpse born (year (attr ?corpse birth-date))
                      cause (attr ?corpse death-cause))
     (do
       (end-beliefs-about ?corpse [/exclude condition|internment|BURY])
-      (begin-belief {?corpse internment [k buried]}))
+      (begin-belief {?corpse internment buried}))
     (destroy-entity ?corpse)
     (set-outcome ?BURY /succ)))
 ; go_action (the shared travel act) lives in actions/go_action.mc.

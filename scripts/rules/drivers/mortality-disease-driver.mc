@@ -24,4 +24,4 @@
                (latch-eval (chance 0.0008))))   ; ~1% per year background disease rate
 
     (declare-utility survival)
-    (effects (maintain-proposal {@self DIE [k disease-death]}))))
+    (effects (maintain-proposal {@self DIE disease-death}))))

@@ -23,7 +23,7 @@
   (enter-mind ?a)
   (observe ?b): ?ca-other
   (begin-belief {?ca-other name (attr ?b name)})
-  (begin-belief {?ca-other job (o /invent [k factory-worker])})
+  (begin-belief {?ca-other job (o /invent factory-worker)})
   (exit-mind))
 
 ; ?who holds an interest in ?domain, and knows ?other does too.
@@ -44,11 +44,11 @@
 
 ; (company-man ?home) - a lower-class man living in ?home.
 (define-func company-man (?home)
-  (make-human ?home [k lower] [k male]))
+  (make-human ?home lower male))
 
 (define-func company-startup ()
   (seed_property)
-  (spatial (head (env-entities [k pub-building])) space /env): ?town
+  (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?lodging
   (movement-nth-home ?town 1): ?mates-lodging
   (talk-far-home ?lodging): ?far
@@ -66,8 +66,8 @@
   (talk-household ?mates-lodging)
   (company-acquaint (setup-cast lodger-a) (setup-cast lodger-b))
   (company-acquaint (setup-cast lodger-b) (setup-cast lodger-a))
-  (company-share-interest (setup-cast lodger-a) (setup-cast lodger-b) [k literature])
-  (company-share-interest (setup-cast lodger-b) (setup-cast lodger-a) [k literature])
+  (company-share-interest (setup-cast lodger-a) (setup-cast lodger-b) literature)
+  (company-share-interest (setup-cast lodger-b) (setup-cast lodger-a) literature)
   (company-befriend (setup-cast mate-a) (setup-cast mate-b))
   (company-befriend (setup-cast mate-b) (setup-cast mate-a))
   (company-part (setup-cast parted-a) (setup-cast parted-b)))

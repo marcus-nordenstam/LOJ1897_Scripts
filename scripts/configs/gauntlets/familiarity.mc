@@ -10,10 +10,10 @@
 
 (define-func familiarity-startup ()
   (seed_property)
-  (spatial (head (env-entities [k pub-building])) space /env): ?town
+  (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?lodging
-  (setup-cast lodger-a (make-human ?lodging [k lower] [k male]))
-  (setup-cast lodger-b (make-human ?lodging [k lower] [k male]))
+  (setup-cast lodger-a (make-human ?lodging lower male))
+  (setup-cast lodger-b (make-human ?lodging lower male))
   (initialize-minds)
   (talk-household ?lodging))
 

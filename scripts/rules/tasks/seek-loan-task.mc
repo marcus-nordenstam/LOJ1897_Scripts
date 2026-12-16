@@ -7,7 +7,7 @@
 
 (task {@self seek-loan ?creditor}:?seek-loan
   (belief-timeout 2 h)
-  (tar [k human] @object)
+  (tar ^human)
   (and
     (try
       (when (in-same-talk @self ?creditor))
@@ -27,5 +27,5 @@
       (belief {@self TAKE-LOAN ?creditor /succ /caused_by ?seek-loan}
         (effects (set-outcome ?seek-loan /succ))))
     (try
-      (role ?creditor {?creditor condition [k dead]}
+      (role ?creditor {?creditor condition dead}
         (effects (set-outcome ?seek-loan /fail))))))

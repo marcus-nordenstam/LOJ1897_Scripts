@@ -13,14 +13,14 @@
   (cooldown 1 m try-once)
   (rng-stream perpetration)
   (belief {@self psychopathy ?psychopathy}
-    (role ?instigator {?instigator isa [k human], condition [k alive]}
+    (role ?instigator {?instigator isa human, condition alive}
                       {@self desire|crave ?instigator}
                       (!= ?instigator @self)
-      (role ?victim {?victim isa [k human], condition [k alive]}
+      (role ?victim {?victim isa human, condition alive}
                     {?instigator intent {?instigator kill ?victim}}:?their-intent
-                    -{?victim condition [k dead]}
+                    -{?victim condition dead}
                     (!= ?victim @self)
-        (when (and (>= (stance-band ?instigator [k attraction]) 2.0)
+        (when (and (>= (stance-band ?instigator attraction) 2.0)
                    (latch-eval (chance ?psychopathy))))
         (declare-utility want)
         (effects

@@ -9,7 +9,7 @@
 (think classify-acquaintance
   (and
     (try
-      (role ?other {?other (flag-labels self-disclosable) ?} {?other isa [k human]}
+      (role ?other {?other (flag-labels self-disclosable) ?} {?other isa human}
                    -{@self acquaintance ?other} (neq ?other @self)
                    (>= (knowing ?other) k-acquaintance-knowing)
                    (select (policy first-match))

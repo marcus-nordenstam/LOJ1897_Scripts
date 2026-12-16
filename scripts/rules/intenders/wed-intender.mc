@@ -17,7 +17,7 @@
 ; A betrothal obliges: whoever holds one resolves to wed, whatever brought it about (an arranged
 ; groom may not fancy his bride).
 (intender founding-match
-  (role ?partner {?partner isa [k human], condition [k alive]}
+  (role ?partner {?partner isa human, condition alive}
                  {@self obligation {@self wed ?partner} ?}:?obligation
                  -{@self spouse ?partner}
     (declare-utility obligation)

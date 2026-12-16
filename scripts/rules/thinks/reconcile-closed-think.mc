@@ -39,6 +39,6 @@
   (role ?job {@self job ?job}
     (role ?org {?job org ?org}           ; produced-restricted: ?org threaded off ?job
       (role ?wp {?org workplace ?wp}
-                {?wp struct-status [k closed]}
+                {?wp struct-status closed}
         (effects
           (end-belief {@self job ?job}))))))

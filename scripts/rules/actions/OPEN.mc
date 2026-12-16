@@ -13,7 +13,7 @@
 
 (action {@self OPEN ?thing}:?OPEN
   (motor right-hand-motor)
-  (tar [k physical-object] @object @excl)
+  (tar ^physical-object @excl)
   (duration k-open-seconds)
   (cap-outcome succ)
   (presentation
@@ -25,11 +25,11 @@
 
   (effects
     (bind (min 1.0 (+ (attr ?thing open-amount) (/ (act-dt) k-open-seconds))) ?amount)
-    (if (eq (attr ?thing lock-status) [k locked])
+    (if (eq (attr ?thing lock-status) locked)
         (then (set-outcome ?OPEN /fail))
         (else
           (articulate ?thing ?amount)
           (if (>= ?amount 1.0)
               (then
-                (set-attr ?thing opening-status [k ajar])
+                (set-attr ?thing opening-status ajar)
                 (set-outcome ?OPEN /succ)))))))

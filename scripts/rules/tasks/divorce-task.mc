@@ -18,10 +18,10 @@
 (task {@self divorce ?partner}:?divorce
   (belief-timeout 2 h)
   (flags news-worthy gossip-worthy) (tell-rank 8)
-  (tar [k human] @object)
+  (tar ^human)
   (construed-act repudiation-act)
   (init
-    (expect {?partner gender [k female]} "divorce: only a husband puts a wife away"))
+    (expect {?partner gender female} "divorce: only a husband puts a wife away"))
   (sequence
     (stage
       (when (spatial ?partner co-located @self))
@@ -31,5 +31,5 @@
     (stage
       (effects
         (end-belief {@self spouse ?partner})
-        (begin-belief {?partner prototype [k fallen-woman]})
+        (begin-belief {?partner prototype fallen-woman})
         (set-outcome ?divorce /succ)))))

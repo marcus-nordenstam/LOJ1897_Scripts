@@ -25,7 +25,7 @@
   (check (spatial @self can-reach ?from /env))
   (check (empty (spatial ?hand grip /env)))
   (check (>= (attr ?from count) ?count))
-  (create-entity [k pile] (spatial @self space /env)): ?split
+  (create-entity pile (spatial @self space /env)): ?split
   (set-attr ?split content-kind (attr ?from content-kind))
   (set-attr ?split count 0)
   (pile-add ?from (- 0 ?count))

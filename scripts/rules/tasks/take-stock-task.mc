@@ -5,7 +5,7 @@
 (task {@self take-stock ?shop}:?take-stock
   (belief-timeout 1 h)
   (construed-act toil-act)
-  (tar [k shop] @object)
+  (tar ^shop)
   (and
     (try
       (belief (not (spatial @self building ?shop))

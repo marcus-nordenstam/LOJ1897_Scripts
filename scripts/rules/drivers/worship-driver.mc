@@ -18,10 +18,10 @@
 
 (driver want-worship-driver
   (cooldown 3 d try-until-succ)
-  (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-    (role ?church [k church-org] {@self member-of ?church}
+  (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
+    (role ?church ^church-org {@self member-of ?church}
       (when (substantial (service-due ?church))
-            (latch-eval (substantial (any {@self company [k lonely|isolated]}))))
+            (latch-eval (substantial (any {@self company lonely|isolated}))))
       (declare-utility want default)
       (effects (maintain-proposal {@self attend-church-service})))))
 

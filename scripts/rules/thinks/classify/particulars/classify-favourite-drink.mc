@@ -4,14 +4,14 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-favourite-drink
-  (belief {@self like|adore|dislike|detest [k beer|porter|gin|whisky|claret|tea-drink|coffee|lemonade]}
+  (belief {@self like|adore|dislike|detest beer|porter|gin|whisky|claret|tea-drink|coffee|lemonade}
     (effects
       (mint-argmax {@self favourite} k-favourite-warmth-min @nothing
-        [k beer]      (stance [k beer] [k warmth])
-        [k porter]    (stance [k porter] [k warmth])
-        [k gin]       (stance [k gin] [k warmth])
-        [k whisky]    (stance [k whisky] [k warmth])
-        [k claret]    (stance [k claret] [k warmth])
-        [k tea-drink] (stance [k tea-drink] [k warmth])
-        [k coffee]    (stance [k coffee] [k warmth])
-        [k lemonade]  (stance [k lemonade] [k warmth])))))
+        beer      (stance beer warmth)
+        porter    (stance porter warmth)
+        gin       (stance gin warmth)
+        whisky    (stance whisky warmth)
+        claret    (stance claret warmth)
+        tea-drink (stance tea-drink warmth)
+        coffee    (stance coffee warmth)
+        lemonade  (stance lemonade warmth)))))

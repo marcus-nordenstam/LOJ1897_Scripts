@@ -18,10 +18,10 @@
   (cooldown 1 m try-once)
   (rng-stream behaviour)
   (belief {@self industriousness ?industriousness}
-              {@self isa [k human], condition [k alive]}
-              {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-    (role ?creditor {?creditor isa [k human], condition [k alive]}
-                    {?creditor age-band [k youth|young-adult|middle-aged|mature|elderly]}
+              {@self isa human, condition alive}
+              {@self age-band youth|young-adult|middle-aged|mature|elderly}
+    (role ?creditor {?creditor isa human, condition alive}
+                    {?creditor age-band youth|young-adult|middle-aged|mature|elderly}
                     {@self acquaintance ?creditor}
                     {?creditor home ?}
                     (has-reachable-home ?creditor)

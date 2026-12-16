@@ -33,11 +33,11 @@
   (belief {@self openness ?openness}
               {@self enthusiasm ?enthusiasm}
               {@self compassion ?compassion}
-              {@self age-band [k youth|young-adult|middle-aged]}
+              {@self age-band youth|young-adult|middle-aged}
               -{@self desire|lover|spouse ?}
               {@self age-band ?peer_band}
-    (role ?victim {?victim isa [k human], condition [k alive]}
-                  {?victim age-band [k youth|young-adult|middle-aged|mature|elderly]}
+    (role ?victim {?victim isa human, condition alive}
+                  {?victim age-band youth|young-adult|middle-aged|mature|elderly}
                   ; the crush forms on someone @self has actually met.
                   {@self acquaintance ?victim /ever}
                   ; No incestuous crush (kin cross-pair believes-macro).
@@ -63,5 +63,5 @@
 
       (effects
         ; A crush is a strong directed pull: one fire crosses the `fancy` band courtship reads.
-        (feel-stance ?victim [k attraction] 2.5)
+        (feel-stance ?victim attraction 2.5)
         ))))

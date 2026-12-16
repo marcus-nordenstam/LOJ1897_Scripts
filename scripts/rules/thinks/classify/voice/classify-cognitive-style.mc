@@ -20,16 +20,16 @@
     (bind (trait-deviation ?volatility) ?volatility-deviation)
 
     (effects
-      (mint-argmax {@self cognitive-style} k-voice-argmax-floor [k abstract-cognition]
-        [k abstract-cognition]
+      (mint-argmax {@self cognitive-style} k-voice-argmax-floor abstract-cognition
+        abstract-cognition
           (- (* 2.0 ?intellect-deviation) ?volatility-deviation)
-        [k logical-cognition]
+        logical-cognition
           (- (+ (* 2.0 ?intellect-deviation) ?orderliness-deviation) ?enthusiasm-deviation)
-        [k sensory-cognition]
+        sensory-cognition
           (+ (* 2.0 ?openness-deviation) ?volatility-deviation)
-        [k affective-cognition]
+        affective-cognition
           (- (+ (* 2.0 ?volatility-deviation) (trait-deviation ?compassion)) ?intellect-deviation)
-        [k narrative-cognition]
+        narrative-cognition
           (+ (* 2.0 ?enthusiasm-deviation) (trait-deviation ?assertiveness))
-        [k associative-cognition]
+        associative-cognition
           (- (+ ?openness-deviation ?enthusiasm-deviation) ?orderliness-deviation)))))

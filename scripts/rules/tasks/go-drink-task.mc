@@ -13,7 +13,7 @@
 
 (task {@self go-drink}:?go-drink
   (belief-timeout 3 h)
-  (running-requirements (stands-in-room-of [k bar-room] [k pub-building]))
+  (running-requirements (stands-in-room-of bar-room pub-building))
   ; Ending with a glass in hand, he sets it down - on the nearest free table-top, else the floor -
   ; before anything else takes him.
   (closing-transition
@@ -36,11 +36,11 @@
         (effects (set-outcome ?go-drink /succ))))
     ; A full glass in hand: drink it.
     (try
-      (role ?fluid [k fluid] (= (what-drinker ?fluid) @self)
+      (role ?fluid ^fluid (= (what-drinker ?fluid) @self)
         (effects (maintain-proposal {@self DRINK ?fluid}))))
     ; An empty glass in hand: set it down on the nearest free table-top, else the floor.
     (try
-      (role ?glass [k drinking-glass] (= (spatial ?glass held-by) @self)
+      (role ?glass ^drinking-glass (= (spatial ?glass held-by) @self)
         (when (unsubstantial (glass-drink ?glass)))
         (when (poll (claim (set-down-spot ?glass (spatial @self space)) ?glass): ?spot))
         (effects (maintain-proposal {@self put ?glass ?spot}))))
@@ -54,7 +54,7 @@
       (when (< (session-drink-count ?go-drink) k-session-drinks))
       (when (>= (minutes-since-session-drink ?go-drink) k-drink-interval-minutes))
       (stage
-        (role ?glass [k drinking-glass] (spatial ?glass space (spatial @self space))
+        (role ?glass ^drinking-glass (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))
                                         (claimable ?glass)
                                         -{@self get ?glass /fail /caused_by ?go-drink}
@@ -69,7 +69,7 @@
       (when (< (session-drink-count ?go-drink) k-session-drinks))
       (when (>= (minutes-since-session-drink ?go-drink) k-drink-interval-minutes))
       (stage
-        (role ?glass [k drinking-glass] (spatial ?glass space (spatial @self space))
+        (role ?glass ^drinking-glass (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))
                                         (claimable ?glass)
                                         -{@self get ?glass /fail /caused_by ?go-drink}
@@ -83,7 +83,7 @@
 (define-func glass-drink (?glass)
   (bind @nothing ?drink)
   (for-each ?held (tolerate (spatial ?glass grip))
-    (if (is-a ?held [k fluid])
+    (if (is-a ?held fluid)
         (then (bind ?held ?drink) (break))))
   ?drink)
 
@@ -96,7 +96,7 @@
 (define-func glass-in-hand (?hand)
   (bind @nothing ?held)
   (for-each ?thing (tolerate (spatial ?hand grip))
-    (if (is-a ?thing [k drinking-glass])
+    (if (is-a ?thing drinking-glass)
         (then (bind ?thing ?held) (break))))
   ?held)
 
@@ -118,5 +118,5 @@
 (define-const k-craving-drink-pull 3.0)
 
 (define-func drink-appeal (?drink-kind)
-  (* (+ k-drink-appeal-floor (+ 1.0 (stance ?drink-kind [k warmth])))
-     (flip (and {@self craving [k alcohol]} (is-a ?drink-kind [k alcoholic-drink])) k-craving-drink-pull 1.0)))
+  (* (+ k-drink-appeal-floor (+ 1.0 (stance ?drink-kind warmth)))
+     (flip (and {@self craving alcohol} (is-a ?drink-kind alcoholic-drink)) k-craving-drink-pull 1.0)))

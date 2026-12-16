@@ -1,5 +1,5 @@
 (define-func months-since-death (?c)
-  (bind (learned-at {?c condition [k dead]}) ?learned)
+  (bind (learned-at {?c condition dead}) ?learned)
   (flip (substantial ?learned)
         (max 0 (+ (* 12 (- (year (time date)) (year ?learned)))
                   (- (month (time date)) (month ?learned))))

@@ -23,11 +23,11 @@
   (check ?p)
   (if ?p
     (then
-      (flip (= ?female 1) [k female] [k male]): ?gender
-      (bind [k middle] ?class)
+      (flip (= ?female 1) female male): ?gender
+      (bind middle ?class)
       (table-sample-weighted nationality_dist value weight): ?nat
       (set-attr ?p gender ?gender)
-      (set-attr ?p game-role [k player])
+      (set-attr ?p game-role player)
       (seed-human-genetics ?p ?gender @nothing @nothing)
       (seed-handwriting ?p ?class @nothing)
       (seed-human-vitals ?p)

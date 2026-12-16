@@ -24,15 +24,15 @@
     ; org: a wage register and a membership roll carry different columns.
     (o ?oreg {@o title ?onm}): ?aoc-book
     (begin-belief {?aoc-book title ?onm})
-    (if (is-a ?oreg [k employee-register])
+    (if (is-a ?oreg employee-register)
         (then (begin-belief {?org employee-register ?aoc-book})))
-    (if (is-a ?oreg [k membership-roll])
+    (if (is-a ?oreg membership-roll)
         (then (begin-belief {?org membership-roll ?aoc-book})))
     (for-each-row ?oowners [/owner ?aoc-oname] [/is-org ?aoc-oorg] [/struck ?aoc-ostruck]
       (if (not ?aoc-ostruck)
           (then (bind (flip ?aoc-oorg
-                              (o [k org] ?aoc-oname)
-                              (o [k human] ?aoc-oname))
+                              (o org ?aoc-oname)
+                              (o human ?aoc-oname))
                         ?aoc-owner)
                 (begin-belief {?aoc-owner name ?aoc-oname})
                 (begin-belief {?aoc-owner own ?org}))))))

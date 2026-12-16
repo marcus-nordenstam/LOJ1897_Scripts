@@ -16,7 +16,7 @@
 
 ; (new-exchange) - a new exchange, a shared object, for @self to make an offer in.
 (define-func new-exchange ()
-  (share-object (o /invent [k exchange])): ?exchange
+  (share-object (o /invent exchange)): ?exchange
   ?exchange)
 
 ; (make-exchange ?give ?within) - the exchange @self's give ?give makes as it starts, or joins: the one
@@ -119,7 +119,7 @@
 
 ; (offer-msg ?msg) - ?msg offers a thing: an offering line, or a hail's opening stating a give.
 (define-func offer-msg (?msg)
-  (or (matches ?msg (formulaic [k offer] ?..)) (matches ?msg (formulaic [k give-opening] ?..))))
+  (or (matches ?msg (formulaic offer ?..)) (matches ?msg (formulaic give-opening ?..))))
 
 ; (offer-said ?recipient ?since) - the line @self offered ?recipient a thing with, said since ?since, an
 ; act of his, began, as the log of the talk between them holds it, or @nothing.
@@ -144,9 +144,9 @@
 ; payment for a pay, hush money for a bribe's, a gift for a give with no pay among its causes.
 (define-func offer-phrase (?act)
   (bind (flip (eq ?act.label pay) ?act (caused-by ?act {@self pay ? ? /ever})) ?pay)
-  (cond (case (not (is-belief ?pay)) [k gift-offer])
-        (case (is-belief (caused-by ?pay {@self bribe ? /ever})) [k hush-offer])
-        (else [k payment-offer])))
+  (cond (case (not (is-belief ?pay)) gift-offer)
+        (case (is-belief (caused-by ?pay {@self bribe ? /ever})) hush-offer)
+        (else payment-offer)))
 
 ; (owed-by ?giver) - @self holds ?giver owes him money: terms of his demand a pay of ?giver's to him,
 ; or a debt of ?giver's to him.
@@ -160,7 +160,7 @@
 
 ; (gives-opening ?line) - the line ?line is a hail's opening stating a give.
 (define-func gives-opening (?line)
-  (and (is-belief ?line) (matches ?line.target (formulaic [k give-opening] ?..))))
+  (and (is-belief ?line) (matches ?line.target (formulaic give-opening ?..))))
 
 ; (hail-offers-owed ?speaker) - ?speaker's hail of @self opened with a give of what @self holds he owes him.
 ; (gift-unanswered-in ?talk) - a line in ?talk's log opened to @self with a give - the hail that brought
@@ -189,19 +189,19 @@
 ; (hush-offered ?giver) - ?giver's offer to @self was made with a line buying his silence.
 (define-func hush-offered (?giver)
   (bind (offer-line ?giver @self) ?line)
-  (and (is-belief ?line) (matches ?line.target (formulaic [k hush-offer]))))
+  (and (is-belief ?line) (matches ?line.target (formulaic hush-offer))))
 
 ; (honest) - @self holds his own honesty good (thinks/classify/conduct/classify-self-conduct.mc).
 (define-func honest ()
-  (substantial (any {@self honesty [k good]})))
+  (substantial (any {@self honesty good})))
 
 ; (offer-utility ?giver) - what taking ?giver's offer of money he is not owed is to @self, as a packed
 ; utility: a need to the destitute, an errand to the poor or the struggling, else a want.
 (define-func offer-utility (?giver)
   (bind (any {@self economic-situation ?}) ?situation)
   (bind (flip (is-belief ?situation) ?situation.target @nothing) ?band)
-  (utility (cond (case (and (is-kind ?band) (is-a ?band [k destitute])) need)
-                 (case (and (is-kind ?band) (or (is-a ?band [k poor]) (is-a ?band [k struggling-finances]))) errand)
+  (utility (cond (case (and (is-kind ?band) (is-a ?band destitute)) need)
+                 (case (and (is-kind ?band) (or (is-a ?band poor) (is-a ?band struggling-finances))) errand)
                  (else want))
            k-gift-value))
 
@@ -211,9 +211,9 @@
   (bind (any {@self economic-situation ?}) ?situation)
   (bind (flip (is-belief ?situation) ?situation.target @nothing) ?band)
   (cond (case (or (owed-by ?giver) (hush-offered ?giver)) @nothing)
-        (case (and (is-kind ?band) (or (is-a ?band [k destitute]) (is-a ?band [k poor])))
-              (formulaic [k blessing-response]))
-        (else (formulaic [k thanks-response]))))
+        (case (and (is-kind ?band) (or (is-a ?band destitute) (is-a ?band poor)))
+              (formulaic blessing-response))
+        (else (formulaic thanks-response))))
 
 ; (answered-line ?partner) - the line ?partner's hail or offer to @self was made with, as he holds it, or
 ; @nothing.

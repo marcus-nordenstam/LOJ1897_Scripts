@@ -15,7 +15,7 @@
 ; ----------------------------------------------------------------------------
 
 (intender confess
-  (belief ?guilt {@self emotion [k guilt] ?crime}:?guilt
+  (belief ?guilt {@self emotion guilt ?crime}:?guilt
     (role ?talk {?talk participant @self}
       (role ?player {?talk participant ?player} (is-player ?player)
         (when (crime-act ?crime)

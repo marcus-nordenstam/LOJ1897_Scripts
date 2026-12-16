@@ -8,11 +8,11 @@
          0.0 k-sociability-max))
 
 (define-func emit-leisure-bands (?strain ?tedium ?social-hunger)
-  (mint-band {@self ease} ?strain [k frayed] k-frayed-min [k strained] k-strained-min [k at-ease] -1)
-  (mint-band {@self stimulation} ?tedium [k restless] k-restless-min [k bored] k-bored-min [k engaged] -1)
-  (mint-band {@self company} ?social-hunger [k isolated] k-isolated-min [k lonely] k-lonely-min
-             [k companionable] (flip {@self company [k crowded]} k-companionable-recovered-min k-companionable-min)
-             [k crowded] -2))
+  (mint-band {@self ease} ?strain frayed k-frayed-min strained k-strained-min at-ease -1)
+  (mint-band {@self stimulation} ?tedium restless k-restless-min bored k-bored-min engaged -1)
+  (mint-band {@self company} ?social-hunger isolated k-isolated-min lonely k-lonely-min
+             companionable (flip {@self company crowded} k-companionable-recovered-min k-companionable-min)
+             crowded -2))
 
 ; A night's sleep takes most of his crowding away: an introvert wakes still carrying more of it.
 (define-func /sleep restore-company ()

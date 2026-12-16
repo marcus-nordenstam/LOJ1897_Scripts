@@ -16,11 +16,11 @@
         (when (>= ?strength k-strangling-strength))
         (effects (maintain-proposal {@self strangle ?victim}))))
     (try
-      (when (not (empty (spatial @self hold [k firearm]))))
+      (when (not (empty (spatial @self hold firearm))))
       (effects (maintain-proposal {@self shoot ?victim})))
     (try
       (when (>= (carrying-cash-pile-count @self) k-assassin-fee-coins))
       (effects (maintain-proposal {@self hire-assassin ?victim})))
     (try
-      (when (empty (spatial @self hold [k firearm])))
-      (effects (maintain-intent {@self intent {@self acquire [k firearm]}})))))
+      (when (empty (spatial @self hold firearm)))
+      (effects (maintain-intent {@self intent {@self acquire firearm}})))))

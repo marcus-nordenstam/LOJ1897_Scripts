@@ -10,12 +10,12 @@
 
 (define-table gender_dist
   (fields value weight)
-  (record [k male]   49)
-  (record [k female] 51))
+  (record male   49)
+  (record female 51))
 
 (define-table nationality_dist
   (fields value weight)
-  (record [k st-revieran] 3)
-  (record [k english]     2)
-  (record [k irish]       1))
+  (record st-revieran 3)
+  (record english     2)
+  (record irish       1))
 

@@ -10,7 +10,7 @@
 (think wonder-mealtimes
   (role ?home {@self home ?home}
     (try
-      (role -?supper [k supper] {?supper venue ?home} {?supper held-on ?})
+      (role -?supper ^supper {?supper venue ?home} {?supper held-on ?})
       (belief {@self age ?age}
                   -{? cook @self}
                   -{@self wonder {^supper held-on ?}}

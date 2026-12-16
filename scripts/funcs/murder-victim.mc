@@ -10,7 +10,7 @@
   (bind @nothing ?mv-dead)
   (bind @nothing ?mv-living)
   (bind -1 ?mv-days-since)
-  (for-each ?mv-man (env-entities [k human])
+  (for-each ?mv-man (env-entities human)
     (cond (case (alive ?mv-man)
                 (if (unsubstantial ?mv-living) (then (bind ?mv-man ?mv-living))))
           (else
@@ -28,4 +28,4 @@
 
 ; (murdered ?body) - ?body died by another's hand: of violence or of poison.
 (define-func murdered (?body)
-  (or (attr-is ?body death-cause [k violence]) (attr-is ?body death-cause [k poisoning])))
+  (or (attr-is ?body death-cause violence) (attr-is ?body death-cause poisoning)))

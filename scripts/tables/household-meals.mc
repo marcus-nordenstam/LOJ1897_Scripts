@@ -12,6 +12,6 @@
 
 (define-table household_meals
   (fields meal held-on lead tail table)
-  (record [k breakfast] (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #6:00 #7:00) 0 2 @true)
-  (record [k lunch] (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #12:00 #13:00) 0 1 @false)
-  (record [k supper] (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #18:00 #19:00) 1 1 @true))
+  (record breakfast (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #7:00) 0 2 @true)
+  (record lunch (weekly [sunday monday tuesday wednesday thursday friday saturday] #12:00 #13:00) 0 1 @false)
+  (record supper (weekly [sunday monday tuesday wednesday thursday friday saturday] #18:00 #19:00) 1 1 @true))

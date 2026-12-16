@@ -12,7 +12,7 @@
   (and
     ; not at a shop -> head to a shop @self KNOWS (any shop carries the stock).
     (try
-      (role ?shop [k shop] (not (spatial @self building ?shop))
+      (role ?shop ^shop (not (spatial @self building ?shop))
                     (select (score (near @self ?shop)) (policy roulette unknown-last))
         (when (empty (spatial @self hold ?kind)))
         (declare-utility fallback)
@@ -20,11 +20,11 @@
     ; at a shop with a till -> the goods, the price counted into the hand, paid into the
     ; till, the goods taken. The goods are taken only once the price is in the till.
     (sequence
-      (role ?till [k pile] {?till content-kind [k coin]}
+      (role ?till ^pile {?till content-kind coin}
                   (spatial @self can-reach ?till /env)
                   (unknown (spatial ?till gripped-by))
         (when (and (empty (spatial @self hold ?kind))
-                   (is-a (spatial @self building): ?shop [k shop])))
+                   (is-a (spatial @self building): ?shop shop)))
 
         (stage
           (role ?goods (spatial (spatial @self space) contents) (is-a ?goods ?kind) (claimable ?goods)

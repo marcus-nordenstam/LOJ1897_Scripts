@@ -8,34 +8,34 @@
 (define-const k-read-intellect-threshold 0.5)
 
 (driver household-read-driver
-  (belief {@self stimulation [k bored|restless]}
+  (belief {@self stimulation bored|restless}
               {@self intellect ?intellect}
               {@self home ?home}
-              (spatial ?home room [k study])
+              (spatial ?home room study)
     (declare-utility want)
     (preemptive-or
       (try
-        (belief {@self interest [k academic-field|literature]}
+        (belief {@self interest academic-field|literature}
           (effects (maintain-proposal {@self read-at ?home} /quit-trying-on-fail))))
       (try
         (when (>= ?intellect k-read-intellect-threshold))
         (effects (maintain-proposal {@self read-at ?home} /quit-trying-on-fail))))))
 
 (driver household-retreat-driver
-  (belief {@self company [k crowded]}
+  (belief {@self company crowded}
               {@self home ?home}
     (declare-utility want)
     (preemptive-or
       (try
-        (belief (spatial ?home room [k study])
+        (belief (spatial ?home room study)
           (effects (maintain-proposal {@self read-at ?home} /quit-trying-on-fail))))
       (try
         (effects (maintain-proposal {@self rest ?home} /quit-trying-on-fail))))))
 
 (driver household-rest-driver
-  (belief {@self ease [k strained|frayed]}
+  (belief {@self ease strained|frayed}
               {@self home ?home}
-    (declare-utility want (flip {@self ease [k frayed]} k-frayed-rest-value k-strained-rest-value))
+    (declare-utility want (flip {@self ease frayed} k-frayed-rest-value k-strained-rest-value))
     (effects (maintain-proposal {@self rest ?home} /quit-trying-on-fail))))
 
 ; ----------------------------------------------------------------------------
@@ -49,9 +49,9 @@
 (driver set-mealtimes-driver
   (cooldown 1 m try-until-succ)
 
-  (role ?household [k household] {?household cook @self}
+  (role ?household ^household {?household cook @self}
     (role ?home {@self home ?home}
-      (role -?supper [k supper] {?supper venue ?home} {?supper held-on ?})
+      (role -?supper ^supper {?supper venue ?home} {?supper held-on ?})
       (declare-utility want)
       (effects (maintain-proposal {@self set-mealtimes ?household})))))
 

@@ -14,7 +14,7 @@
 (task {@self attend-talk ?talk}:?attend-talk
   (belief-timeout 2 h)
   (construed-act social-act)
-  (tar @excl [k talk] @object)
+  (tar @excl ^talk)
   (lint-waive try-rungs-not-exclusive)
   (success-cond (not (in-talk @self ?talk)))
   (running-requirements (in-focus-room ?talk))
@@ -42,4 +42,4 @@
       (lint-waive cacheable-read-in-when)
       (bind (talk-place-off ?talk) ?place)
       (when (is-spot ?place))
-      (effects (maintain-proposal {@self go-to ?place [k on-spot]})))))
+      (effects (maintain-proposal {@self go-to ?place on-spot})))))

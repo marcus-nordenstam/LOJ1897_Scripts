@@ -15,26 +15,26 @@
   (flags happening)
   (belief-timeout 10 min)
   (obs)
-  (tar [k human] @object)
+  (tar ^human)
   (and
     ; REACH: route to the victim's known location, else their home.
     (try
-      (when (and (not (near-enough [k reach] ?victim))
-                 -{?victim awareness [k unconscious]}
+      (when (and (not (near-enough reach ?victim))
+                 -{?victim awareness unconscious}
                  (spatial ?victim space)))
-      (effects (maintain-proposal {@self go-to ?victim [k reach]})))
+      (effects (maintain-proposal {@self go-to ?victim reach})))
     (try
       (role ?vhome {?victim home ?vhome}
-        (when (and (not (near-enough [k reach] ?victim))
-                   -{?victim awareness [k unconscious]}
+        (when (and (not (near-enough reach ?victim))
+                   -{?victim awareness unconscious}
                    (unknown (spatial ?victim space))))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
 
     ; THE BEATING: PUNCH a conscious victim within reach.
     (try
-      (when (and (near-enough [k reach] ?victim)
-                 -{?victim condition [k dead]}
-                 -{?victim awareness [k unconscious]}))
+      (when (and (near-enough reach ?victim)
+                 -{?victim condition dead}
+                 -{?victim awareness unconscious}))
       (declare-utility always-pick)
       (effects (maintain-proposal {@self PUNCH ?victim})))
 
@@ -48,5 +48,5 @@
 
 ; ?man is beaten down as the deliberator knows him: senseless or dead.
 (define-func beaten-down (?man)
-  (or (substantial (any {?man awareness [k unconscious]}))
-      (substantial (any {?man condition [k dead]}))))
+  (or (substantial (any {?man awareness unconscious}))
+      (substantial (any {?man condition dead}))))

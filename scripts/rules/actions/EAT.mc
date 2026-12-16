@@ -17,7 +17,7 @@
 
 (action {@self EAT ?food ?owner}:?EAT
   (construed-act sensual-act)
-  (tar [k food] @object @consumed)
+  (tar ^food @consumed)
   (motor body-motor mouth-motor)
   (belief-timeout 30 min)
   (duration (seconds k-bite-seconds s))
@@ -33,7 +33,7 @@
               (then (set-attr ?food bites (- ?left 1)))
               (else
                 (end-beliefs-about ?food [/exclude condition|internment|EAT])
-                (begin-belief {?food condition [k consumed]})
+                (begin-belief {?food condition consumed})
                 (destroy-entity ?food)
                 (if ?owner
                     (then (record-crime @self ?owner steal steal @u @u)))))

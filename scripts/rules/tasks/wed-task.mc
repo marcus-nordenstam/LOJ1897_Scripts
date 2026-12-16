@@ -13,9 +13,9 @@
 (task {@self wed ?partner}:?wed
   (belief-timeout 3 h)
   (success-cond (substantial (any {@self spouse ?partner})))
-  (tar [k human] @object)
+  (tar ^human)
   (running-requirements (at-place (wedding-venue ?partner)))
-  (role ?occ [k wedding] {?occ held-on ?held-on} {?occ venue ?venue}
+  (role ?occ ^wedding {?occ held-on ?held-on} {?occ venue ?venue}
              (or {?occ host @self} {?partner invite-guest @self ?occ /succ})
              (select (policy first-match))
     (and
@@ -59,7 +59,7 @@
             (effects
               (bind (kin-label spouse ?partner) ?bond)
               (begin-belief {@self ?bond ?partner})
-              (if (substantial (any {@self gender [k female]}))
+              (if (substantial (any {@self gender female}))
                   (then (wed-into-home ?partner)))
               (set-outcome ?wed /succ))))))))
 
@@ -76,7 +76,7 @@
   (bind @nothing ?found)
   (for-each ?held (every {? venue ?})
     (bind ?held.subject ?occ)
-    (if (and (is-a ?occ [k wedding])
+    (if (and (is-a ?occ wedding)
              (or (substantial (any {?occ host @self}))
                  (substantial (any {?partner invite-guest @self ?occ /succ /ever}))))
         (then (bind ?occ ?found) (break))))

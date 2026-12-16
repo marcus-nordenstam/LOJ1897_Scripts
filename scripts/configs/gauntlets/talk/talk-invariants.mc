@@ -31,12 +31,12 @@
 (define-func inv-apart-home ()
   (bind @nothing ?apart)
   (bind 0.0 ?apart-m)
-  (for-each ?house (env-entities [k residential-building])
-    (head (spatial ?house parts [k unit] /env)): ?unit
+  (for-each ?house (env-entities residential-building)
+    (head (spatial ?house parts unit /env)): ?unit
     (if (substantial ?unit)
         (then
           (bind 1000000.0 ?nearest-m)
-          (for-each ?made (env-entities [k human])
+          (for-each ?made (env-entities human)
             (distance (spatial ?unit bounds /env) (spatial ?made bounds /env)): ?made-m
             (bind (min ?nearest-m ?made-m) ?nearest-m))
           (if (> ?nearest-m ?apart-m) (then (bind ?unit ?apart) (bind ?nearest-m ?apart-m))))))
@@ -53,45 +53,45 @@
 (define-func inv-startup ()
   (seed_property)
   (talk-first-home): ?cross-home
-  (make-human ?cross-home [k lower] [k female]): ?cross-a
+  (make-human ?cross-home lower female): ?cross-a
   (setup-cast cross-a ?cross-a)
-  (make-human ?cross-home [k lower] [k female]): ?cross-b
+  (make-human ?cross-home lower female): ?cross-b
   (setup-cast cross-b ?cross-b)
 
   (inv-apart-home): ?tell-home
-  (make-human ?tell-home [k lower] [k female]): ?teller
+  (make-human ?tell-home lower female): ?teller
   (setup-cast teller ?teller)
-  (make-human ?tell-home [k lower] [k male]): ?tell-first
+  (make-human ?tell-home lower male): ?tell-first
   (setup-cast tell-first ?tell-first)
-  (make-human ?tell-home [k lower] [k male]): ?tell-second
+  (make-human ?tell-home lower male): ?tell-second
   (setup-cast tell-second ?tell-second)
 
   (inv-apart-home): ?decline-home
-  (make-human ?decline-home [k lower] [k male]): ?decliner
+  (make-human ?decline-home lower male): ?decliner
   (setup-cast decliner ?decliner)
-  (make-human ?decline-home [k lower] [k female]): ?declined
+  (make-human ?decline-home lower female): ?declined
   (setup-cast declined ?declined)
 
   (inv-apart-home): ?crowd-home
-  (make-human ?crowd-home [k lower] [k female]): ?crowd-cook
+  (make-human ?crowd-home lower female): ?crowd-cook
   (setup-cast crowd-cook ?crowd-cook)
-  (make-human ?crowd-home [k lower] [k male]): ?crowd-1
+  (make-human ?crowd-home lower male): ?crowd-1
   (setup-cast crowd-1 ?crowd-1)
-  (make-human ?crowd-home [k lower] [k male]): ?crowd-2
+  (make-human ?crowd-home lower male): ?crowd-2
   (setup-cast crowd-2 ?crowd-2)
-  (make-human ?crowd-home [k lower] [k male]): ?crowd-3
+  (make-human ?crowd-home lower male): ?crowd-3
   (setup-cast crowd-3 ?crowd-3)
-  (make-human ?crowd-home [k lower] [k male]): ?crowd-4
+  (make-human ?crowd-home lower male): ?crowd-4
   (setup-cast crowd-4 ?crowd-4)
 
   (inv-apart-home): ?third-home
-  (make-human ?third-home [k lower] [k female]): ?third-woman
+  (make-human ?third-home lower female): ?third-woman
   (setup-cast third-woman ?third-woman)
-  (make-human ?third-home [k lower] [k male]): ?third-asker
+  (make-human ?third-home lower male): ?third-asker
   (setup-cast third-asker ?third-asker)
-  (make-human ?third-home [k lower] [k male]): ?third-friend-1
+  (make-human ?third-home lower male): ?third-friend-1
   (setup-cast third-friend-1 ?third-friend-1)
-  (make-human ?third-home [k lower] [k male]): ?third-friend-2
+  (make-human ?third-home lower male): ?third-friend-2
   (setup-cast third-friend-2 ?third-friend-2)
 
   (initialize-minds)
@@ -211,7 +211,7 @@
 ; (inv-on-two-boards) - how many men are on more than one talk's board now.
 (define-func inv-on-two-boards ()
   (bind 0 ?doubled)
-  (for-each ?who (env-entities [k human])
+  (for-each ?who (env-entities human)
     (if (> (count (bb-public-every ? bbk-roster ?who)) 1)
         (then (bind (+ ?doubled 1) ?doubled))))
   ?doubled)
@@ -319,7 +319,7 @@
   (enter-mind ?who)
   (bind (any {@self SAY ? ?}) ?SAY)
   (bind (what-talk @self) ?talk)
-  (bind (and (is-belief ?SAY) (is-object ?SAY.auxiliary) (is-a ?SAY.auxiliary [k human])
+  (bind (and (is-belief ?SAY) (is-object ?SAY.auxiliary) (is-a ?SAY.auxiliary human)
              (not (hail-own-line ?SAY)) (in-same-talk @self ?SAY.auxiliary)
              (< (start-time (any {?talk participant ?SAY.auxiliary})) (start-time ?SAY)))
         ?speaking)
@@ -374,7 +374,7 @@
   (bind (debug-to-mind ?hailed) ?partner)
   (setup-implant-act {@self hail ?partner} (inv-ago 1500) /fail)
   (setup-implant-act {@self take-up ?partner} (inv-ago 1000) /fail)
-  (setup-implant-act {@self turn-down ?partner (formulaic [k busy-refusal])} (inv-ago 600) /succ)
+  (setup-implant-act {@self turn-down ?partner (formulaic busy-refusal)} (inv-ago 600) /succ)
   (exit-mind))
 
 ; (inv-selftest-i10 ?hailer ?hailed) - I10: ?hailed took leave of ?hailer, in a talk the two were in,
@@ -409,13 +409,13 @@
   (enter-mind ?decliner)
   (bind (setup-implant-act {@self rest (spatial @self unit)} (inv-ago 60) /succ) ?rest)
   (bind (under-way ?rest) ?reason)
-  (setup-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic [k excused-refusal] ?reason)} (inv-ago 20) /succ)
+  (setup-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic excused-refusal ?reason)} (inv-ago 20) /succ)
   (exit-mind))
 
 ; (inv-what-hailer ?hailed) - a man with a hail of ?hailed under way, or @nothing.
 (define-func inv-what-hailer (?hailed)
   (bind @nothing ?hailer)
-  (for-each ?who (env-entities [k human])
+  (for-each ?who (env-entities human)
     (if (neq ?who ?hailed)
         (then
           (enter-mind ?who)

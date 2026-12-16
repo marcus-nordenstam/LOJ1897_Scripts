@@ -50,8 +50,8 @@
 ; household's hours.
 (define-func is-table-meal (?activity)
   (bind (venue-of ?activity) ?itm-held)
-  (and (is-a ?activity [k meal]) (is-object ?itm-held)
-       (or (is-a ?itm-held [k table]) (is-a ?itm-held [k room]))))
+  (and (is-a ?activity meal) (is-object ?itm-held)
+       (or (is-a ?itm-held table) (is-a ?itm-held room))))
 
 ; (dines-at ?other ?meal) - ?other takes part in ?meal at its table, as @self sees him: at it
 ; (table-at), eating or lingering after his last bite (thinks/linger-think.mc) - @self himself while
@@ -77,7 +77,7 @@
   (bind -1.0 ?ta-nearest)
   (if (substantial ?ta-room)
       (then
-        (for-each ?ta-each (tolerate (spatial ?ta-room contents [k table]))
+        (for-each ?ta-each (tolerate (spatial ?ta-room contents table))
           (bind (distance ?who ?ta-each) ?ta-distance)
           (if (and (not (unknown ?ta-distance)) (or (< ?ta-nearest 0.0) (< ?ta-distance ?ta-nearest)))
               (then (bind ?ta-each ?ta-table) (bind ?ta-distance ?ta-nearest))))))

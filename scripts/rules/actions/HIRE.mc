@@ -9,17 +9,17 @@
 
 (action {@self HIRE ?worker ?job-id}:?HIRE
   (motor right-hand-motor)
-  (track-skill-level [k personnel])
-  (tar [k human] @object)
+  (track-skill-level personnel)
+  (tar ^human)
   (duration (seconds 15 min))
   (effects
     (check (spatial ?worker co-located @self /env))
     (check (substantial (name ?worker)))
-    (tolerate (closest [k employee-register]): ?reg)
+    (tolerate (closest employee-register): ?reg)
     (check (substantial ?reg))
     (check (spatial @self can-reach ?reg /env))
     (bind (table-set ?reg (where job-id ?job-id worker @nothing)
-                          worker (name ?worker) level [k trainee]
+                          worker (name ?worker) level trainee
                           hiring-date (time date)
                           offered @nothing offer-date @nothing) ?hire-written)
     (check ?hire-written)

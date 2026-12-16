@@ -2,7 +2,7 @@
 ; stand in the world, against the reach of the voice it was said in.
 
 (define-func voice-reach (?msg)
-  (flip (eq (voice-sound ?msg) [k shout]) k-shouting-distance k-speech-earshot))
+  (flip (eq (voice-sound ?msg) shout) k-shouting-distance k-speech-earshot))
 
 (define-func world-gap (?other)
   (distance (spatial @self bounds /env) (spatial ?other bounds /env)))
@@ -12,7 +12,7 @@
   (lint-waive env-read-outside-action)
   (on-end {@self SAY ?msg ?audience}:?SAY)
   (when (and (is-object ?audience)
-             (is-a ?audience [k human])
+             (is-a ?audience human)
              (> (world-gap ?audience) (voice-reach ?msg))))
   (effects
     (bind (world-gap ?audience) ?metres)

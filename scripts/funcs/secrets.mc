@@ -81,7 +81,7 @@
     (case (matches ?listener <a-lawman>) 1.0)
     (else
       (bind (flip (bonded-to-law ?listener) 1.0 k-law-reach-unbonded) ?lr-tie)
-      (* (- 1.0 (clamp (stance-band ?listener [k trust]) 0.0 1.0)) ?lr-tie))))
+      (* (- 1.0 (clamp (stance-band ?listener trust) 0.0 1.0)) ?lr-tie))))
 
 ; (bonded-to-law ?listener) - @self takes ?listener to be acquainted with an officer of the law.
 (define-func bonded-to-law (?listener)
@@ -121,7 +121,7 @@
 
 ; (dearness ?person) - how dear @self holds ?person, from nothing to 1: his care and esteem for him.
 (define-func dearness (?person)
-  (/ (+ (clamp (stance-band ?person [k care]) 0.0 1.0) (clamp (stance-band ?person [k esteem]) 0.0 1.0)) 2.0))
+  (/ (+ (clamp (stance-band ?person care) 0.0 1.0) (clamp (stance-band ?person esteem) 0.0 1.0)) 2.0))
 
 ; (indecorum-cost ?belief ?listener ?audience) - what telling ?belief, a matter improper to speak of
 ; (indecorous-telling), costs @self before ?listener, among those ?audience reaches: his decorum and
@@ -149,7 +149,7 @@
 (define-func ill-of-dead-cost (?belief)
   (bind 0.0 ?cost)
   (if (and (negative-stance ?belief.label) (is-object ?belief.target)
-           (substantial (any {?belief.target condition [k dead]})))
+           (substantial (any {?belief.target condition dead})))
       (then
         (any {@self decorum ?decorum=0.5})
         (bind (* k-ill-of-dead-utility ?decorum) ?cost)))
@@ -163,7 +163,7 @@
   (if (and (eq ?belief.subject @self) (has-flag ?belief risky-telling))
       (then
         (any {@self withdrawal ?withdrawal=0.5})
-        (bind (* k-risky-utility (- 1.0 (clamp (stance-band ?listener [k trust]) 0.0 1.0)) ?withdrawal) ?cost)))
+        (bind (* k-risky-utility (- 1.0 (clamp (stance-band ?listener trust) 0.0 1.0)) ?withdrawal) ?cost)))
   ?cost)
 
 ; (telling-earning ?belief ?listener) - what telling ?listener ?belief, a thing of his own, earns @self
@@ -179,11 +179,11 @@
         (any {@self assertiveness ?assertiveness=0.5})
         (any {@self enthusiasm ?enthusiasm=0.5})
         (bind (+ (flip (has-flag ?belief boast-telling)
-                       (* k-boast-utility (clamp (stance-band ?listener [k esteem]) 0.0 1.0) (/ (+ ?narcissism ?assertiveness) 2.0)) 0.0)
+                       (* k-boast-utility (clamp (stance-band ?listener esteem) 0.0 1.0) (/ (+ ?narcissism ?assertiveness) 2.0)) 0.0)
                  (flip (has-flag ?belief share-telling)
-                       (* k-share-utility (clamp (stance-band ?listener [k warmth]) 0.0 1.0) ?enthusiasm) 0.0)
+                       (* k-share-utility (clamp (stance-band ?listener warmth) 0.0 1.0) ?enthusiasm) 0.0)
                  (flip (has-flag ?belief trouble-telling)
-                       (* k-trouble-utility (clamp (stance-band ?listener [k trust]) 0.0 1.0) ?withdrawal) 0.0))
+                       (* k-trouble-utility (clamp (stance-band ?listener trust) 0.0 1.0) ?withdrawal) 0.0))
               ?earned)))
   ?earned)
 
@@ -232,7 +232,7 @@
 ; (relief ?belief ?listener) - R: what telling ?listener ?belief relieves @self of - the burden he carries
 ; of it (burden-carried) as he trusts ?listener.
 (define-func relief (?belief ?listener)
-  (* (burden-carried ?belief) (clamp (stance-band ?listener [k trust]) 0.0 1.0)))
+  (* (burden-carried ?belief) (clamp (stance-band ?listener trust) 0.0 1.0)))
 
 ; (burden-carried ?belief) - what carrying ?belief weighs on @self, all of it set down when it is told:
 ; the strongest feeling he holds over the deed it is kept for - his guilt, his fear of its coming out -
@@ -245,7 +245,7 @@
   (if (substantial ?crime) (then (bind ?crime ?carried)))
   (if (or (substantial ?crime) (eq ?belief.subject @self))
       (then
-        (for-each ?feeling (every {@self emotion [k guilt|fear] ?})
+        (for-each ?feeling (every {@self emotion guilt|fear ?})
           (if (or (and (is-belief ?feeling.auxiliary) (eq ?feeling.auxiliary ?carried))
                   (has-cause ?feeling ?carried))
               (then (bind (max ?felt (emotion-strength ?feeling)) ?felt))))))

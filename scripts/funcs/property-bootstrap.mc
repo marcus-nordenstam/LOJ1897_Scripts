@@ -15,18 +15,18 @@
 
 (define-func seed_property ()
   ; The singleton for-sale register, created once in the first building's room.
-  (for-each ?b0 (env-entities [k building])
+  (for-each ?b0 (env-entities building)
     (tolerate (premises-place ?b0)): ?p0
-    (if (and (substantial ?p0) (spatial ?p0 room /env) (= (count (env-entities [k for-sale-listings])) 0))
+    (if (and (substantial ?p0) (spatial ?p0 room /env) (= (count (env-entities for-sale-listings)) 0))
       (then
-        (create-entity [k for-sale-listings] (seed-rest-spot ?p0 [k for-sale-listings])): ?reg0
+        (create-entity for-sale-listings (seed-rest-spot ?p0 for-sale-listings)): ?reg0
         (table-init ?reg0 building)
         (break))))
   ; Every premises is on the market at seed: a building with rooms of its own or units to let.
-  (for-each ?b (env-entities [k building])
-    (if (or (spatial ?b room /env) (not (empty (spatial ?b parts [k unit] /env))))
+  (for-each ?b (env-entities building)
+    (if (or (spatial ?b room /env) (not (empty (spatial ?b parts unit /env))))
       (then
-        (for-each ?reg (env-entities [k for-sale-listings])
+        (for-each ?reg (env-entities for-sale-listings)
           (table-add ?reg building (attr ?b address))))))
   ; Per-building MAIL PILES: the INCOMING pile letters are delivered to, and the OUTGOING
   ; pile a sender deposits into (the mail service drains it each morning and teleports each
@@ -38,25 +38,25 @@
   ; its gate re-arms on (days-since-last <{@self read-mail ?wp /succ}>:@o), which never reset.
   ; A building of units has a pair per unit - each household gets its own post - and one without
   ; has a pair of its own.
-  (for-each ?mb (env-entities [k building])
-    (spatial ?mb parts [k unit] /env): ?units
+  (for-each ?mb (env-entities building)
+    (spatial ?mb parts unit /env): ?units
     (for-each ?household (flip (empty ?units) ?mb ?units)
       (spatial ?household room /env): ?mroom
       (if ?mroom
         (then
-          (create-entity [k mail-stack] (seed-rest-spot ?household [k mail-stack]))
-          (create-entity [k outgoing-mail-stack] (seed-rest-spot ?household [k outgoing-mail-stack]))))))
+          (create-entity mail-stack (seed-rest-spot ?household mail-stack))
+          (create-entity outgoing-mail-stack (seed-rest-spot ?household outgoing-mail-stack))))))
   ; ADDRESS-SIGNS: a fixture of every addressed building; the sign carries no text of its
   ; own - it shows its building's address.
-  (for-each ?ab (env-entities [k building])
+  (for-each ?ab (env-entities building)
     (if (substantial (attr ?ab address))
-      (then (create-entity [k address-sign] @nothing ?ab))))
+      (then (create-entity address-sign @nothing ?ab))))
   ; Every org the town OPENS WITH is CHARTERED here: premises claimed off the register,
   ; articles filed on the incorporation stack, staff book created - and no owner entry. A
   ; founder steps into one at world-gen once minds are live (seat-founding-heads).
   ; company-registry is chartered FIRST - its premises seat the incorporation stack every
   ; other charter is filed on.
-  (charter-org [k company-registry])
+  (charter-org company-registry)
   (for-each-row public_orgs [/kind ?pk]
     (charter-org ?pk))
   (for-each-row cornerstone_businesses [/kind ?ck]
@@ -79,10 +79,10 @@
         (then
           (premises-place ?bldg): ?cplace
           (spatial ?cplace room /env): ?croom
-          (if (= (count (env-entities [k incorporation-stack])) 0)
-            (then (create-entity [k incorporation-stack] (seed-rest-spot ?cplace [k incorporation-stack]))))
-          (create-entity [k articles-of-incorporation] ?croom): ?art
-          (create-entity [k employee-register] (seed-rest-spot ?cplace [k employee-register])): ?creg
+          (if (= (count (env-entities incorporation-stack)) 0)
+            (then (create-entity incorporation-stack (seed-rest-spot ?cplace incorporation-stack))))
+          (create-entity articles-of-incorporation ?croom): ?art
+          (create-entity employee-register (seed-rest-spot ?cplace employee-register)): ?creg
           (establish-posts ?creg ?kind)
           (delist ?bldg)
           (table-match businesses org-kind ?kind name ?cname)
@@ -92,9 +92,9 @@
 ; free-premises-for ?org-kind - the first building on the for-sale register of the premises
 ; kind the businesses table gives ?org-kind (an office when it names none), or @nothing.
 (define-func free-premises-for (?org-kind)
-  (flip (table-match businesses org-kind ?org-kind building ?fp-bk) ?fp-bk [k office]): ?fp-kind
+  (flip (table-match businesses org-kind ?org-kind building ?fp-bk) ?fp-bk office): ?fp-kind
   (bind @nothing ?found)
-  (for-each ?fp-reg (env-entities [k for-sale-listings])
+  (for-each ?fp-reg (env-entities for-sale-listings)
     (for-each ?fp-b (env-entities ?fp-kind)
       (if (table-match (attr ?fp-reg writing) building (attr ?fp-b address))
         (then
@@ -105,15 +105,15 @@
 ; seed-land-registry - a title deed per building, owned by nobody, filed on a title-deed stack
 ; in the land registry's premises.
 (define-func seed-land-registry ()
-  (headless-charter [k land-registry]): ?slr-art
+  (headless-charter land-registry): ?slr-art
   (check (substantial ?slr-art))
   (articles-premises ?slr-art): ?slr-bldg
   (premises-place ?slr-bldg): ?slr-place
   (spatial ?slr-place room /env): ?slr-room
-  (create-entity [k title-deed-stack] (seed-rest-spot ?slr-place [k title-deed-stack])): ?slr-stack
-  (for-each ?b (env-entities [k building])
+  (create-entity title-deed-stack (seed-rest-spot ?slr-place title-deed-stack)): ?slr-stack
+  (for-each ?b (env-entities building)
     (attr ?b address): ?slr-addr
-    (create-entity [k title-deed] ?slr-room): ?slr-deed
+    (create-entity title-deed ?slr-room): ?slr-deed
     (set-writing ?slr-deed (table-msg title_deed_doc_table [[building ?slr-addr]]))
     (push ?slr-deed ?slr-stack)))
 
@@ -136,7 +136,7 @@
 
 ; delist ?b - pull building ?b's row off every for-sale register.
 (define-func delist (?b)
-  (for-each ?listings (env-entities [k for-sale-listings])
+  (for-each ?listings (env-entities for-sale-listings)
     (table-remove ?listings building (attr ?b address))))
 
 ; file-articles - write an org's articles and file them at the companies house (the company
@@ -151,7 +151,7 @@
     (kind ?fa-book): ?fa-book-kind
     (set-writing ?art (table-msg articles_doc_table [[org-kind ?fa-kind] [org-name ?fa-name]
                                                 [workplace ?fa-addr] [register ?fa-book-kind]]))
-    (head (env-entities [k incorporation-stack])): ?fa-ist
+    (head (env-entities incorporation-stack)): ?fa-ist
     (check ?fa-ist)
     (push ?art ?fa-ist)))
 
@@ -177,7 +177,7 @@
 (define-const k-study-books 3)
 
 (define-func seed-study-books ()
-  (for-each ?study (env-entities [k study])
+  (for-each ?study (env-entities study)
     (repeat k-study-books
       (bind (table-sample-weighted reading_particulars particular draw) ?genre)
       (if (find-spot ?genre [/on_floor_of ?study]): ?spot
@@ -190,8 +190,8 @@
   (bind @fail ?found)
   (for-each ?room (spatial ?place rooms /env)
     (if (is-spot ?found) (then (break)))
-    (for-each ?surface (spatial ?room contents [k furniture] /env)
-      (if (and (or (is-a ?surface [k writing-desk]) (is-a ?surface [k table]))
+    (for-each ?surface (spatial ?room contents furniture /env)
+      (if (and (or (is-a ?surface writing-desk) (is-a ?surface table))
                (find-spot ?kind [/on_top_of ?surface]): ?spot)
         (then
           (bind ?spot ?found)

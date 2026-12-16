@@ -33,13 +33,13 @@
   ; to resolve. An available adult who fancies someone and is not already
   ; attached. (The per-NPC (chance) that paces pairing lives in (when).)
   (belief 
-              {@self age-band [k young-adult|middle-aged|mature|elderly]}
+              {@self age-band young-adult|middle-aged|mature|elderly}
               -{@self spouse|fiancee|lover ?}
     ;; SELF-POV (telepathy purge CAT-3): @self reads ?b's free/attached state from
     ;; his OWN knowledge (permissive on the unknown), and ?b's reciprocation as SHE
     ;; signalled it (confess-fancy). No cross-mind read.
-    (role ?b {?b isa [k human], condition [k alive]}
-             {?b age-band [k young-adult|middle-aged|mature|elderly]}
+    (role ?b {?b isa human, condition alive}
+             {?b age-band young-adult|middle-aged|mature|elderly}
              -{?b spouse|fiancee|lover ?}
              ; @self is attracted to ?b (attraction at least the `fancy` band,
              ; the explicit band-ladder verb-state belief) ...

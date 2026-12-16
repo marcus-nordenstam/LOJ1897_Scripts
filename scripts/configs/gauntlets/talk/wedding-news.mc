@@ -26,7 +26,7 @@
 ; A child of ?father's, of ?gender, born ?years ago, living at ?home: he holds him his son or daughter
 ; and the child holds him its father, each knowing the other's name.
 (define-func wedding-news-make-child (?home ?father ?gender ?years)
-  (make-human ?home [k lower] ?gender): ?child
+  (make-human ?home lower ?gender): ?child
   (set-attr ?child parentless 0)
   (set-attr ?child birth-date (create-date (- (time year) ?years) (time month) (time day)))
   (refresh-age ?child)
@@ -37,7 +37,7 @@
   (exit-mind)
   (enter-mind ?father)
   (observe ?child): ?wnmc-child
-  (seat-bond (flip (eq ?gender [k female]) daughter son) ?wnmc-child)
+  (seat-bond (flip (eq ?gender female) daughter son) ?wnmc-child)
   (begin-belief {?wnmc-child name (attr ?child name)})
   (exit-mind)
   ?child)
@@ -46,7 +46,7 @@
 (define-func wedding-news-siblings (?child ?other)
   (enter-mind ?child)
   (observe ?other): ?wns-other
-  (seat-bond (flip (eq (attr ?other gender) [k female]) sister brother) ?wns-other)
+  (seat-bond (flip (eq (attr ?other gender) female) sister brother) ?wns-other)
   (begin-belief {?wns-other name (attr ?other name)})
   (exit-mind))
 
@@ -67,26 +67,26 @@
   (bind (nth 0 ?rooms) ?parlour)
   (for-each ?wnp-room ?rooms
     (for-each ?wnp-door (spatial ?wnp-room exits /env)
-      (if (and (is-a ?wnp-door [k door]) (substantial (spatial ?wnp-door beyond ?town /env)))
+      (if (and (is-a ?wnp-door door) (substantial (spatial ?wnp-door beyond ?town /env)))
           (then (bind ?wnp-room ?parlour) (break)))))
   ?parlour)
 
 (define-func wedding-news-startup ()
   (seed_property)
-  (spatial (head (env-entities [k pub-building])) space /env): ?town
+  (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?house
   (spatial ?house rooms /env): ?rooms
   (check (>= (count ?rooms) 1))
-  (make-human ?house [k lower] [k female]): ?host
+  (make-human ?house lower female): ?host
   (setup-cast host ?host)
   (movement-nth-home ?town 1): ?home
-  (make-human ?home [k lower] [k male]): ?father
+  (make-human ?home lower male): ?father
   (setup-cast father ?father)
-  (wedding-news-make-child ?home ?father [k female] k-wedding-news-daughter-years): ?daughter
+  (wedding-news-make-child ?home ?father female k-wedding-news-daughter-years): ?daughter
   (setup-cast daughter ?daughter)
-  (wedding-news-make-child ?home ?father [k male] k-wedding-news-finder-years): ?finder
+  (wedding-news-make-child ?home ?father male k-wedding-news-finder-years): ?finder
   (setup-cast finder ?finder)
-  (wedding-news-make-child ?home ?father [k male] k-wedding-news-estranged-years): ?estranged
+  (wedding-news-make-child ?home ?father male k-wedding-news-estranged-years): ?estranged
   (setup-cast estranged ?estranged)
   (wedding-news-siblings ?finder ?daughter)
   (wedding-news-siblings ?finder ?estranged)
@@ -122,7 +122,7 @@
 ; (wedding-news-opened ?father) - a hail of ?father opened with the news.
 (define-func wedding-news-opened (?father)
   (enter-mind ?father)
-  (bind (substantial (any {? SAY (formulaic [k urgent-opening] ?..) @self /succ /ever})) ?opened)
+  (bind (substantial (any {? SAY (formulaic urgent-opening ?..) @self /succ /ever})) ?opened)
   (exit-mind)
   ?opened)
 
@@ -136,14 +136,14 @@
 ; (wedding-news-grieves ?man ?dead) - ?man grieves ?dead.
 (define-func wedding-news-grieves (?man ?dead)
   (enter-mind ?man)
-  (bind (substantial (any {@self emotion [k grief] (debug-to-mind ?dead) /ever})) ?grieves)
+  (bind (substantial (any {@self emotion grief (debug-to-mind ?dead) /ever})) ?grieves)
   (exit-mind)
   ?grieves)
 
 ; (wedding-news-knows-dead ?man ?dead) - ?man holds ?dead dead.
 (define-func wedding-news-knows-dead (?man ?dead)
   (enter-mind ?man)
-  (bind (substantial (any {(debug-to-mind ?dead) condition [k dead]})) ?knows)
+  (bind (substantial (any {(debug-to-mind ?dead) condition dead})) ?knows)
   (exit-mind)
   ?knows)
 

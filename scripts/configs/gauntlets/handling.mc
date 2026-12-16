@@ -30,7 +30,7 @@
 (define-func handling-home-room (?home)
   (bind @nothing ?found)
   (for-each ?room (spatial ?home rooms /env)
-    (if (not (is-a ?room [k staircase]))
+    (if (not (is-a ?room staircase))
         (then (bind ?room ?found) (break))))
   (check (substantial ?found))
   ?found)
@@ -50,7 +50,7 @@
 
 ; A new drinking glass in ?man's right hand, holding a drink when ?full.
 (define-func handling-hand-glass (?man ?full)
-  (create-entity [k drinking-glass] (find-spot [k drinking-glass] [/at_or_near ?man])): ?glass
+  (create-entity drinking-glass (find-spot drinking-glass [/at_or_near ?man])): ?glass
   (if ?full
       (then (fill-glass ?glass (table-sample-weighted drink_particulars particular draw))))
   (handling-hold ?man ?glass (spatial ?man right-hand /env))
@@ -60,14 +60,14 @@
 
 ; A new almanac in ?man's ?hand.
 (define-func handling-hand-book (?man ?hand)
-  (create-entity [k almanac] (find-spot [k almanac] [/at_or_near ?man])): ?book
+  (create-entity almanac (find-spot almanac [/at_or_near ?man])): ?book
   (handling-hold ?man ?book ?hand)
   ?book)
 
 ; Every glass in ?bar but one full one goes to ?store, so no restock refills it.
 (define-func handling-leave-one-glass (?bar ?store)
   (bind @nothing ?kept)
-  (for-each ?glass (spatial ?bar contents [k drinking-glass] /env)
+  (for-each ?glass (spatial ?bar contents drinking-glass /env)
     (if (and (unsubstantial ?kept) (substantial (spatial ?glass grip /env)))
         (then (bind ?glass ?kept))
         (else (relocate ?glass (find-spot ?glass [/on_floor_of ?store])))))
@@ -76,13 +76,13 @@
 
 ; Every table-top in ?room is covered with almanacs until no free spot is left on it.
 (define-func handling-cover-tops (?room)
-  (for-each ?surface (spatial ?room contents [k furniture] /env)
-    (if (or (is-a ?surface [k table]) (is-a ?surface [k counter]) (is-a ?surface [k writing-desk]))
+  (for-each ?surface (spatial ?room contents furniture /env)
+    (if (or (is-a ?surface table) (is-a ?surface counter) (is-a ?surface writing-desk))
         (then
           (repeat 400
-            (find-spot [k almanac] [/on_top_of ?surface]): ?spot
+            (find-spot almanac [/on_top_of ?surface]): ?spot
             (if (not (is-spot ?spot)) (then (break)))
-            (create-entity [k almanac] ?spot))))))
+            (create-entity almanac ?spot))))))
 
 ; The days a debt's threat gives from bring-up: it outlasts the run, so none falls due inside it.
 (define-const k-handling-debt-days 60)
@@ -129,7 +129,7 @@
   (enter-mind ?man)
   (bind @false ?hftc-failed)
   (for-each ?take (every {@self take ? /fail /ever})
-    (if (is-a ?take.target [k pile])
+    (if (is-a ?take.target pile)
         (then (bind @true ?hftc-failed) (break))))
   (exit-mind)
   ?hftc-failed)
@@ -151,20 +151,20 @@
 (define-func handling-employ (?man ?premises)
   (attr ?premises address): ?address
   (enter-mind ?man)
-  (o [k org] [n Handling Works]): ?org
+  (o org [n Handling Works]): ?org
   (begin-belief {?org name [n Handling Works]})
   (begin-belief {?org workplace ?address})
-  (o [k job] {org ?org}): ?job
+  (o job {org ?org}): ?job
   (begin-belief {?job org ?org})
   (begin-belief {@self job ?job})
-  (begin-belief {?job working-hours (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #6:00 #23:00)})
+  (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #23:00)})
   (exit-mind))
 
 (define-func handling-startup ()
   (seed_property)
-  (nth 0 (env-entities [k pub-building])): ?pub-a
-  (nth 1 (env-entities [k pub-building])): ?pub-b
-  (nth 2 (env-entities [k pub-building])): ?pub-c
+  (nth 0 (env-entities pub-building)): ?pub-a
+  (nth 1 (env-entities pub-building)): ?pub-b
+  (nth 2 (env-entities pub-building)): ?pub-c
   (what-bar-room ?pub-a): ?bar-a
   (what-bar-room ?pub-b): ?bar-b
   (what-bar-room ?pub-c): ?bar-c
@@ -174,67 +174,67 @@
   (spatial (spatial ?bar-a building /env) space /env): ?street-a
 
   (movement-nth-home ?town-a 0): ?outbid-home
-  (make-human ?outbid-home [k lower] [k male]): ?outbid
+  (make-human ?outbid-home lower male): ?outbid
   (setup-cast outbid ?outbid)
   (movement-open-doors ?pub-a)
   (movement-stand-inside-door ?outbid ?pub-a ?street-a)
   (setup-cast outbid-glass (handling-hand-glass ?outbid @true))
   (movement-nth-home ?town-a 1): ?hailer-home
-  (make-human ?hailer-home [k lower] [k male]): ?hailer
+  (make-human ?hailer-home lower male): ?hailer
   (setup-cast hailer ?hailer)
   (handling-stand-in ?hailer ?bar-a)
 
   (movement-nth-home ?town-a 2): ?full-hands-home
-  (make-human ?full-hands-home [k lower] [k male]): ?full-hands
+  (make-human ?full-hands-home lower male): ?full-hands
   (setup-cast full-hands ?full-hands)
   (handling-stand-in ?full-hands ?bar-a)
   (handling-hand-book ?full-hands (spatial ?full-hands right-hand /env))
   (handling-hand-book ?full-hands (spatial ?full-hands left-hand /env))
 
-  (setup-cast one-glass (handling-leave-one-glass ?bar-b (head (spatial (premises-place ?pub-b) rooms [k back-office] /env))))
+  (setup-cast one-glass (handling-leave-one-glass ?bar-b (head (spatial (premises-place ?pub-b) rooms back-office /env))))
   (movement-nth-home ?town-b 0): ?first-home
-  (make-human ?first-home [k lower] [k male]): ?first-drinker
+  (make-human ?first-home lower male): ?first-drinker
   (setup-cast first-drinker ?first-drinker)
   (handling-stand-in ?first-drinker ?bar-b)
   (movement-nth-home ?town-b 1): ?second-home
-  (make-human ?second-home [k lower] [k male]): ?second-drinker
+  (make-human ?second-home lower male): ?second-drinker
   (setup-cast second-drinker ?second-drinker)
   (handling-stand-in ?second-drinker ?bar-b)
 
   (handling-cover-tops ?bar-c)
   (movement-nth-home ?town-c 0): ?full-tables-home
-  (make-human ?full-tables-home [k lower] [k male]): ?full-tables
+  (make-human ?full-tables-home lower male): ?full-tables
   (setup-cast full-tables ?full-tables)
   (handling-stand-in ?full-tables ?bar-c)
   (setup-cast empty-glass (handling-hand-glass ?full-tables @false))
 
   (spatial (spatial ?bar-c building /env) space /env): ?street-c
   (movement-nth-home ?town-c 1): ?payer-home
-  (make-human ?payer-home [k lower] [k male]): ?payer
+  (make-human ?payer-home lower male): ?payer
   (setup-cast payer ?payer)
   (movement-stand-before-door ?payer ?pub-c ?street-c)
   (movement-nth-home ?town-c 2): ?payee-home
-  (make-human ?payee-home [k lower] [k male]): ?payee
+  (make-human ?payee-home lower male): ?payee
   (setup-cast payee ?payee)
   (handling-stand-by ?payee ?payer ?street-c)
 
   (movement-nth-home ?town-c 3): ?laden-payer-home
-  (make-human ?laden-payer-home [k lower] [k male]): ?laden-payer
+  (make-human ?laden-payer-home lower male): ?laden-payer
   (setup-cast laden-payer ?laden-payer)
   (movement-stand-before-door ?laden-payer ?pub-c ?street-c)
   (movement-nth-home ?town-c 4): ?laden-payee-home
-  (make-human ?laden-payee-home [k lower] [k male]): ?laden-payee
+  (make-human ?laden-payee-home lower male): ?laden-payee
   (setup-cast laden-payee ?laden-payee)
   (handling-stand-by ?laden-payee ?laden-payer ?street-c)
   (handling-hand-book ?laden-payee (spatial ?laden-payee right-hand /env))
   (handling-hand-book ?laden-payee (spatial ?laden-payee left-hand /env))
 
   (movement-nth-home ?town-a 5): ?debtor-home
-  (make-human ?debtor-home [k lower] [k male]): ?debtor
+  (make-human ?debtor-home lower male): ?debtor
   (setup-cast debtor ?debtor)
   (movement-stand-before-door ?debtor ?pub-a ?street-a)
   (movement-nth-home ?town-b 2): ?creditor-home
-  (make-human ?creditor-home [k lower] [k male]): ?creditor
+  (make-human ?creditor-home lower male): ?creditor
   (setup-cast creditor ?creditor)
   (handling-stand-by ?creditor ?debtor ?street-a)
   (handling-employ ?creditor ?pub-a)
@@ -247,7 +247,7 @@
   (talk-wonder-life-aim ?hailer ?outbid)
   (enter-mind ?outbid)
   (observe ?hailer): ?officer
-  (o [k detective]): ?office
+  (o detective): ?office
   (begin-belief {?officer job ?office})
   (exit-mind)
   (movement-stand-before-door ?hailer ?pub-a ?street-a)

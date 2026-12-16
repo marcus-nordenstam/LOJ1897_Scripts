@@ -30,7 +30,7 @@
               {@self psychopathy ?psychopathy}
               {@self sadism ?sadism}
               {@self politeness ?politeness}
-    (role ?victim {?victim isa [k human], condition [k alive]}
+    (role ?victim {?victim isa human, condition alive}
                   {@self acquaintance ?victim /ever}
                   (select (score 1) (policy roulette))
 

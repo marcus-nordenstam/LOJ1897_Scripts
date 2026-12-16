@@ -97,13 +97,13 @@
   (relocate ?man (find-spot ?man [/on_floor_of ?room]))
   (attr (spatial ?room building /env) address): ?address
   (enter-mind ?man)
-  (o [k org] [n Terms Works]): ?org
+  (o org [n Terms Works]): ?org
   (begin-belief {?org name [n Terms Works]})
   (begin-belief {?org workplace ?address})
-  (o [k job] {org ?org}): ?job
+  (o job {org ?org}): ?job
   (begin-belief {?job org ?org})
   (begin-belief {@self job ?job})
-  (begin-belief {?job working-hours (weekly [[k monday]] #6:00 #13:00)})
+  (begin-belief {?job working-hours (weekly [monday] #6:00 #13:00)})
   (exit-mind))
 
 ; ?father holds ?son his son, and has said ?son is cut off if he weds by ?deadline; both hold it.
@@ -127,8 +127,8 @@
   (observe ?bride): ?tb-bride
   (begin-belief {@self obligation {@self wed ?tb-bride} ?tb-bride})
   (if (> ?felt 0.0)
-      (then (feel-stance ?tb-bride [k care] ?felt)
-            (feel-stance ?tb-bride [k esteem] ?felt)))
+      (then (feel-stance ?tb-bride care ?felt)
+            (feel-stance ?tb-bride esteem ?felt)))
   (exit-mind))
 
 ; ?father holds ?elder his son, by name, and ?younger too unless he is @nothing; his last will was
@@ -161,82 +161,82 @@
 
 (define-func terms-startup ()
   (seed_property)
-  (nth 0 (env-entities [k pub-building])): ?pub-a
-  (nth 1 (env-entities [k pub-building])): ?pub-b
+  (nth 0 (env-entities pub-building)): ?pub-a
+  (nth 1 (env-entities pub-building)): ?pub-b
   (spatial ?pub-a space /env): ?town-a
   (spatial ?pub-b space /env): ?town-b
 
   (movement-nth-home ?town-a 0): ?payer-home
-  (make-human ?payer-home [k lower] [k male]): ?payer
+  (make-human ?payer-home lower male): ?payer
   (setup-cast payer ?payer)
   (movement-nth-home ?town-a 1): ?payee-home
-  (make-human ?payee-home [k lower] [k male]): ?payee
+  (make-human ?payee-home lower male): ?payee
   (setup-cast payee ?payee)
   (pile-add (attr ?payer carrying-cash-pile) k-terms-gauntlet-rich-coins)
   (household-knows-home ?payer ?payee ?payee-home)
 
   (movement-nth-home ?town-a 2): ?refuser-home
-  (make-human ?refuser-home [k lower] [k male]): ?refuser
+  (make-human ?refuser-home lower male): ?refuser
   (setup-cast refuser ?refuser)
   (movement-nth-home ?town-a 3): ?exposer-home
-  (make-human ?exposer-home [k lower] [k male]): ?exposer
+  (make-human ?exposer-home lower male): ?exposer
   (setup-cast exposer ?exposer)
   (movement-nth-home ?town-a 4): ?lover-home
-  (make-human ?lover-home [k lower] [k female]): ?lover
+  (make-human ?lover-home lower female): ?lover
   (setup-cast lover ?lover)
   (pile-add (attr ?refuser carrying-cash-pile) k-terms-gauntlet-poor-coins)
   (household-knows-home ?exposer ?refuser ?refuser-home)
 
   (movement-nth-home ?town-a 5): ?father-home
-  (make-human ?father-home [k middle] [k male]): ?father
+  (make-human ?father-home middle male): ?father
   (setup-cast father ?father)
-  (make-human ?lover-home [k middle] [k male]): ?younger
+  (make-human ?lover-home middle male): ?younger
   (setup-cast younger ?younger)
   (movement-nth-home ?town-a 6): ?bride-home
-  (make-human ?bride-home [k middle] [k male]): ?elder
+  (make-human ?bride-home middle male): ?elder
   (setup-cast elder ?elder)
-  (make-human ?bride-home [k middle] [k female]): ?bride
+  (make-human ?bride-home middle female): ?bride
   (setup-cast bride ?bride)
 
   (movement-nth-home ?town-b 0): ?misser-home
-  (make-human ?misser-home [k lower] [k male]): ?misser
+  (make-human ?misser-home lower male): ?misser
   (setup-cast misser ?misser)
   (movement-nth-home ?town-b 1): ?dunner-home
-  (make-human ?dunner-home [k lower] [k male]): ?dunner
+  (make-human ?dunner-home lower male): ?dunner
   (setup-cast dunner ?dunner)
-  (make-human ?dunner-home [k lower] [k female]): ?misser-lover
+  (make-human ?dunner-home lower female): ?misser-lover
   (pile-add (attr ?misser carrying-cash-pile) k-terms-gauntlet-rich-coins)
 
   (movement-nth-home ?town-b 2): ?holder-home
-  (make-human ?holder-home [k middle] [k male]): ?holder
+  (make-human ?holder-home middle male): ?holder
   (setup-cast holder ?holder)
-  (make-human ?holder-home [k middle] [k male]): ?holder-father
+  (make-human ?holder-home middle male): ?holder-father
   (movement-nth-home ?town-b 3): ?holder-bride-home
-  (make-human ?holder-bride-home [k middle] [k female]): ?holder-bride
+  (make-human ?holder-bride-home middle female): ?holder-bride
 
   (movement-nth-home ?town-b 4): ?defier-home
-  (make-human ?defier-home [k lower] [k male]): ?defier
+  (make-human ?defier-home lower male): ?defier
   (setup-cast defier ?defier)
-  (make-human ?defier-home [k lower] [k male]): ?defier-father
+  (make-human ?defier-home lower male): ?defier-father
   (movement-nth-home ?town-b 5): ?defier-bride-home
-  (make-human ?defier-bride-home [k lower] [k female]): ?defier-bride
+  (make-human ?defier-bride-home lower female): ?defier-bride
 
   (movement-nth-home ?town-b 6): ?waiter-home
-  (make-human ?waiter-home [k middle] [k male]): ?waiter
+  (make-human ?waiter-home middle male): ?waiter
   (setup-cast waiter ?waiter)
-  (make-human ?waiter-home [k middle] [k male]): ?waiter-father
+  (make-human ?waiter-home middle male): ?waiter-father
   (movement-nth-home ?town-b 7): ?waiter-bride-home
-  (make-human ?waiter-bride-home [k middle] [k female]): ?waiter-bride
+  (make-human ?waiter-bride-home middle female): ?waiter-bride
 
   (movement-nth-home ?town-b 8): ?sole-father-home
-  (make-human ?sole-father-home [k middle] [k male]): ?sole-father
+  (make-human ?sole-father-home middle male): ?sole-father
   (setup-cast sole-father ?sole-father)
-  (make-human ?sole-father-home [k middle] [k male]): ?sole-friend
+  (make-human ?sole-father-home middle male): ?sole-friend
   (setup-cast sole-friend ?sole-friend)
   (movement-nth-home ?town-b 9): ?sole-son-home
-  (make-human ?sole-son-home [k middle] [k male]): ?sole-son
+  (make-human ?sole-son-home middle male): ?sole-son
   (setup-cast sole-son ?sole-son)
-  (make-human ?sole-son-home [k middle] [k female]): ?sole-bride
+  (make-human ?sole-son-home middle female): ?sole-bride
 
   (initialize-minds)
   (household-knows-home ?father ?elder ?bride-home)
@@ -272,7 +272,7 @@
 ; ?man's trust in ?other.
 (define-func terms-trust (?man ?other)
   (enter-mind ?man)
-  (stance (debug-to-mind ?other) [k trust]): ?trust
+  (stance (debug-to-mind ?other) trust): ?trust
   (exit-mind)
   ?trust)
 

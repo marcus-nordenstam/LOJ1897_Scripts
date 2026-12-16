@@ -7,4 +7,4 @@
 (action {@self DISCOVER ?thing}:?DISCOVER
   (flags unproposed happening)
   (belief-timeout 1 min)
-  (tar @excl [k physical-object] @object))
+  (tar @excl ^physical-object))

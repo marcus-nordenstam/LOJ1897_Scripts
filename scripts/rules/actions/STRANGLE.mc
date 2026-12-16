@@ -6,14 +6,14 @@
 
 (action {@self STRANGLE ?foe}:?STRANGLE
   (motor body-motor)
-  (track-skill-level [k martial])
+  (track-skill-level martial)
   (theme violent-to) (construed-act harm-act) (contradicts safety) (duration (seconds 1 min))
   (effects
     (switch (land-blow)
-      (on hit   (yield-evidence ?foe [k head] [k ligature-mark])
+      (on hit   (yield-evidence ?foe head ligature-mark)
                 (inflict-pain ?foe k-strangle-hit-pain)
                 (kill-blow ?foe strangle))
-      (on graze (yield-evidence ?foe [k head] [k bruise])
+      (on graze (yield-evidence ?foe head bruise)
                 (inflict-pain ?foe k-strangle-graze-pain)
                 (if (chance k-blow-succumb-prob) (then (kill-blow ?foe strangle)))))
     (set-outcome ?STRANGLE /succ)))

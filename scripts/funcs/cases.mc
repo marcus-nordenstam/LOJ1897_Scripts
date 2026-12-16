@@ -6,15 +6,15 @@
 ; (evidence-room) - where the law keeps its evidence boxes: a room of the level's police station.
 (define-func evidence-room ()
   (bind @nothing ?evr-room)
-  (for-each ?evr-part (spatial (head (env-entities [k police-station])) rooms /env)
-    (if (is-a ?evr-part [k room]) (then (bind ?evr-part ?evr-room))))
+  (for-each ?evr-part (spatial (head (env-entities police-station)) rooms /env)
+    (if (is-a ?evr-part room) (then (bind ?evr-part ?evr-room))))
   ?evr-room)
 
 ; (open-report-case ?focus) - a report of the crime ?focus names is made, and with a player in the
 ; world the law opens its case.
 (define-func /inline open-report-case (?focus)
   (if (substantial (the-player))
-      (then (open-case ?focus [k evidence-box] (evidence-room)))))
+      (then (open-case ?focus evidence-box (evidence-room)))))
 
 ; ----------------------------------------------------------------------------
 ; THE PLAYER'S EVIDENCE. The host files what the player sends to a case's evidence box and lifts the
@@ -61,7 +61,7 @@
 ; (lift-print ?thing ?index ?box) - print ?index of ?thing's fingerprints is lifted onto a card, found where
 ; ?thing lies, and filed in the case's evidence box ?box, ?thing found with it; the lift.
 (define-func /lift-print lift-print (?lp-thing ?lp-index ?lp-box)
-  (create-entity [k fingerprint-lift] (spatial ?lp-box space /env)): ?lp-lift
+  (create-entity fingerprint-lift (spatial ?lp-box space /env)): ?lp-lift
   (add-attr-item ?lp-lift fingerprints (nth ?lp-index (attr-values ?lp-thing fingerprints)))
   (set-attr ?lp-lift lifted-from ?lp-thing)
   (set-attr ?lp-lift print-index ?lp-index)
@@ -85,7 +85,7 @@
 (define-func /printed printed-man (?pm-after)
   (bind @nothing ?pm-next)
   (bind (not (substantial ?pm-after)) ?pm-passed)
-  (for-each ?pm-man (env-entities [k human])
+  (for-each ?pm-man (env-entities human)
     (if (and ?pm-passed (substantial (attr ?pm-man printed-at))) (then (bind ?pm-man ?pm-next) (break)))
     (if (eq ?pm-man ?pm-after) (then (bind @true ?pm-passed))))
   ?pm-next)
@@ -93,11 +93,11 @@
 ; (lift-source ?thing) and (lift-index ?thing) - the thing a lift's print was lifted from and its place among
 ; that thing's prints; @nothing for anything but a lift.
 (define-func /lift-source lift-source (?ls-thing)
-  (cond (case (is-a ?ls-thing [k fingerprint-lift]) (attr ?ls-thing lifted-from))
+  (cond (case (is-a ?ls-thing fingerprint-lift) (attr ?ls-thing lifted-from))
         (else @nothing)))
 
 (define-func /lift-index lift-index (?li-thing)
-  (cond (case (is-a ?li-thing [k fingerprint-lift]) (attr ?li-thing print-index))
+  (cond (case (is-a ?li-thing fingerprint-lift) (attr ?li-thing print-index))
         (else @nothing)))
 
 ; (found-on ?thing) and (found-at ?thing) - where and when a piece of evidence was found; @nothing for a thing no

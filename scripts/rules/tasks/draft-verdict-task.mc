@@ -17,11 +17,11 @@
 
 (task {@self draft-verdict ?p ?job}:?draft-verdict
   (belief-timeout 2 h)
-  (preconditions (knows-thing-in [k outgoing-mail-stack] (job-workplace ?job)))
+  (preconditions (knows-thing-in outgoing-mail-stack (job-workplace ?job)))
   (aspect labour)
-  (track-skill-level [k law])
-  (tar [k human] @object)
-  (aux [k job])
+  (track-skill-level law)
+  (tar ^human)
+  (aux job)
   (sequence
     (role ?org {@self duty-to ?org recruit-staff}
       (role ?wp {?org workplace ?wp}
@@ -33,7 +33,7 @@
             (if (bb-any ?draft-verdict bbk-letter)
                 (then (bind (bb-read ?draft-verdict bbk-letter) ?ltr)
                       (bind (kind ?ltr) ?kind))
-                (else (bind (flip -{? job ?job} [k offer-letter] [k rejection-letter]) ?kind)
+                (else (bind (flip -{? job ?job} offer-letter rejection-letter) ?kind)
                       (maintain-proposal {@self CREATE-ENTITY ?kind}:?CREATE-ENTITY
                         [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
                                    (bb-write ?draft-verdict bbk-letter ?ltr)])))))
@@ -50,15 +50,15 @@
                 {?org name ?org-name}
                 (kind ?job): ?jk
                 (table-match (attr ?reg writing) job-id ?line shift ?shift)
-                (table-match income_by_level level [k trainee] income ?salary))
+                (table-match income_by_level level trainee income ?salary))
           (effects
             (if (unsubstantial (attr ?ltr writing))
                 (then
-                  (bind (flip (= ?kind [k offer-letter])
+                  (bind (flip (= ?kind offer-letter)
                               (table-msg offer_letter_doc_table
                                          [[applicant ?rname] [job-kind ?jk]
                                           [org-name ?org-name] [job-id ?line]
-                                          [level [k trainee]] [salary ?salary]
+                                          [level trainee] [salary ?salary]
                                           [shift ?shift]]
                                          [/addressee ?rname /address ?raddress])
                               (table-msg rejection_letter_doc_table
@@ -69,7 +69,7 @@
                   (maintain-proposal {@self write-doc ?ltr ?verdict-msg})))))
 
         (stage
-          (role ?out [k outgoing-mail-stack] (within-space ?out ?wp))
+          (role ?out ^outgoing-mail-stack (within-space ?out ?wp))
           (effects (maintain-proposal {@self send-mail ?ltr ?out})))
 
         ; An OFFER goes in the book as well as the post: the officer walks to the wage book
@@ -78,15 +78,15 @@
         (stage
           (belief {?org employee-register ?reg})
           (effects
-            (if (and (= ?kind [k offer-letter])
-                     (not (stands [k reach] ?reg)))
-                (then (maintain-proposal {@self go-to ?reg [k reach]})))))
+            (if (and (= ?kind offer-letter)
+                     (not (stands reach ?reg)))
+                (then (maintain-proposal {@self go-to ?reg reach})))))
         (stage
           (belief {?org employee-register ?reg})
           (when {?p name ?rname}
                 {?job job-id ?line})
           (effects
-            (if (= ?kind [k offer-letter])
+            (if (= ?kind offer-letter)
                 (then (maintain-proposal {@self RECORD-OFFER ?rname ?line})))))
 
         ; The promise is a state of the SEAT, held at both ends: the man learns it off the
@@ -94,7 +94,7 @@
         ; it; until then the seat is offered to nobody else.
         (stage
           (effects
-            (if (= ?kind [k offer-letter])
+            (if (= ?kind offer-letter)
                 (then (begin-belief {?job offered-to ?p})))
             (bb-clear ?draft-verdict bbk-letter)
             (set-outcome ?draft-verdict /succ)))))))

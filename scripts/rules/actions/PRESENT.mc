@@ -7,7 +7,7 @@
 (action {@self PRESENT ?recipient ?hand}:?PRESENT
   (belief-timeout 1 min)
   (sided aux left-hand-motor right-hand-motor)
-  (tar [k human] @object)
+  (tar ^human)
   (construed-act provision-act)
   (duration procedural)
   (presentation

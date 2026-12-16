@@ -16,14 +16,14 @@
 
 (task {@self write-doc ?doc ?sentence}:?write-doc
   (belief-timeout 1 h)
-  (tar [k document] @object)
+  (tar ^document)
   (and
     (try
       ; AT HAND is held OR in the room: a doc-table in the hand has no space to walk to.
       (belief (not (spatial ?doc held-by @self))
-                  (not (stands [k reach] ?doc))
+                  (not (stands reach ?doc))
                   (substantial (spatial ?doc space))
-        (effects (maintain-proposal {@self go-to ?doc [k reach]}))))
+        (effects (maintain-proposal {@self go-to ?doc reach}))))
     (try
       (belief (or (spatial ?doc held-by @self)
                       (spatial @self can-reach ?doc /env))

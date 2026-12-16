@@ -9,14 +9,14 @@
 
 (task {@self send-mail ?doc ?out}:?send-mail
   (belief-timeout 30 min)
-  (tar [k document] @object)
-  (aux [k stack] @object)
+  (tar ^document)
+  (aux ^stack)
   (sequence
     ; The doc goes into the pile from his hand: fetch it first if it lies elsewhere.
     (stage
       (effects
-        (if (not (or (spatial ?doc held-by @self) (stands [k reach] ?doc)))
-            (then (maintain-proposal {@self go-to ?doc [k reach]})))))
+        (if (not (or (spatial ?doc held-by @self) (stands reach ?doc)))
+            (then (maintain-proposal {@self go-to ?doc reach})))))
     ; Both hands full, he sets one thing down to take it.
     (stage
       (effects
@@ -33,8 +33,8 @@
     ; go-to, NEVER the raw WALK: reaching a thing, and the doors between, is go-to's whole job.
     (stage
       (effects
-        (if (not (stands [k reach] ?out))
-            (then (maintain-proposal {@self go-to ?out [k reach]})))))
+        (if (not (stands reach ?out))
+            (then (maintain-proposal {@self go-to ?out reach})))))
 
     ; The put is proposed only AT the pile: the walk is the stage before, but a man can be
     ; pulled away between stages, and STACK-PUT asserts the reach it is given. The stage

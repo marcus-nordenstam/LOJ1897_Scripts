@@ -8,11 +8,11 @@
   (cooldown 3 d try-once)
   (belief {@self industriousness ?industriousness}
               {@self withdrawal ?withdrawal}
-              {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-              -{@self craving [k alcohol]}
+              {@self age-band youth|young-adult|middle-aged|mature|elderly}
+              -{@self craving alcohol}
     (when    (>= (days-since-last <{@self go-drink /succ /ever}>:@o) 3))
     (declare-utility want (* 10.0 (* (min (+ 0.35
                                     (* 0.9 (- 1.0 ?industriousness))
                                     (* 0.8 ?withdrawal)) 1.5)
                              (min (* (days-since-last-float <{@self go-drink /succ /ever}>:@o) 2.0) 30.0))))
-    (effects (maintain-proposal {@self go-drink} [/activity (held-role [k customer])]))))
+    (effects (maintain-proposal {@self go-drink} [/activity (held-role customer)]))))

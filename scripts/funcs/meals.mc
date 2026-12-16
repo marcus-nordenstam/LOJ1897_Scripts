@@ -28,10 +28,10 @@
 
 ; (meal-utility-band) - a hungry man wants his meal as a need, a famished one as a crisis.
 (define-func /inline meal-utility-band ()
-  (flip (any {@self satiety [k famished]}) crisis need))
+  (flip (any {@self satiety famished}) crisis need))
 
 (define-func eat-dining-out (?place)
-  (tolerate (or (is-a ?place [k pub-building]) (is-a ?place [k restaurant-building]))): ?dining-out
+  (tolerate (or (is-a ?place pub-building) (is-a ?place restaurant-building))): ?dining-out
   ?dining-out)
 
 (define-func eat-affordable (?meal ?place)
@@ -43,6 +43,6 @@
 (define-func stowed-portion ()
   (bind @nothing ?portion)
   (for-each ?held (tolerate (spatial @self grip))
-    (if (and (is-a ?held [k food]) (not (is-a ?held [k pile])))
+    (if (and (is-a ?held food) (not (is-a ?held pile)))
         (then (bind ?held ?portion) (break))))
   ?portion)

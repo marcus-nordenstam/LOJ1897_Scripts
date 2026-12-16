@@ -17,21 +17,21 @@
   (flags happening)
   (belief-timeout 15 min)
   (obs)
-  (track-skill-level [k martial])
-  (tar [k human] @object)
+  (track-skill-level martial)
+  (tar ^human)
   (and
     ; THE COUNTER-BLOW: co-present with a conscious, living foe - PUNCH them.
     (try
       (when (and (spatial ?foe co-located @self /env)
-                 -{?foe condition [k dead]}
-                 -{?foe awareness [k unconscious]}))
+                 -{?foe condition dead}
+                 -{?foe awareness unconscious}))
       (declare-utility always-pick)
       (effects (maintain-proposal {@self PUNCH ?foe})))
 
     ; CONCLUDE: the threat is neutralized (foe dead or knocked out) or gone (fled /
     ; no longer co-present) - the brawl is over.
     (try
-      (when (or {?foe condition [k dead]}
-                {?foe awareness [k unconscious]}
+      (when (or {?foe condition dead}
+                {?foe awareness unconscious}
                 (not (spatial ?foe co-located @self /env))))
       (effects (set-outcome ?fight /succ)))))

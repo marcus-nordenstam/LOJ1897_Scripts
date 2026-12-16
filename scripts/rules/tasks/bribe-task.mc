@@ -8,13 +8,13 @@
 
 (task {@self bribe ?victim}:?bribe
   (belief-timeout 30 min)
-  (track-skill-level [k illicit])
-  (tar [k human] @object)
+  (track-skill-level illicit)
+  (tar ^human)
   (aux ?)
   (flags reportable-crime happening)
   (and
     (try
-      (when (and -{?victim condition [k dead]}
+      (when (and -{?victim condition dead}
                  -{@self bribe ?victim /succ /ever}))
       (effects
         (bind (price-to k-bribe-coins ?victim) ?price)
@@ -28,7 +28,7 @@
       (belief {@self give ? ?victim /fail /caused_by ?bribe}
         (effects (set-outcome ?bribe /fail))))
     (try
-      (role ?victim {?victim condition [k dead]}
+      (role ?victim {?victim condition dead}
         (effects (set-outcome ?bribe /fail))))))
 
 ; k-bribe-coins: the coins a briber offers a victim of the lower class. Tunable.

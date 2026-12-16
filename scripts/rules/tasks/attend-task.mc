@@ -16,7 +16,7 @@
 (task {@self attend ?occ}:?attend
   (belief-timeout 3 h)
   (construed-act social-act)
-  (tar [k occasion] @object)
+  (tar ^occasion)
   (success-cond (lingered-out ?occ))
   (running-requirements (at-place (occasion-place-of ?occ)))
   (try
@@ -27,7 +27,7 @@
 ; (lingered-out ?occ) - ?occ is a meal at a table @self lingered at (thinks/linger-think.mc) and lingers
 ; at no more: his time at it is up, so attending it is done.
 (define-func lingered-out (?occ)
-  (and (is-table-meal ?occ) (unsubstantial (any {@self take-part ?occ [k diner]}))))
+  (and (is-table-meal ?occ) (unsubstantial (any {@self take-part ?occ diner}))))
 
 ; (occasion-place-of ?occ) - where ?occ is held (occasion-place), its venue read off it.
 (define-func occasion-place-of (?occ)
@@ -48,9 +48,9 @@
 ; kitchen, when the venue has one; a meal held at a table, the room the table stands in; anything else
 ; anywhere in the venue.
 (define-func occasion-place (?occ ?venue)
-  (bind (flip (is-a ?occ [k meal]) (spatial ?venue room [k kitchen]) @nothing) ?op-table)
+  (bind (flip (is-a ?occ meal) (spatial ?venue room kitchen) @nothing) ?op-table)
   (cond (case (substantial ?op-table) ?op-table)
-        (case (is-a ?venue [k table]) (tolerate (spatial ?venue space)))
+        (case (is-a ?venue table) (tolerate (spatial ?venue space)))
         (else ?venue)))
 
 ; (at-occasion-place ?who ?place) - ?who is at ?place as @self knows: within it, a building or unit, or

@@ -3,4 +3,4 @@
   (belief {@self class-situation ?}
     (effects
       (mint-band {@self role} (prob {@self member-of ^church-org})
-        [k christian-role] 0.5))))
+        christian-role 0.5))))

@@ -24,7 +24,7 @@
 ; The homes of ?house whose address @self has not read.
 (define-func unread-homes (?house)
   (bind [] ?unread)
-  (for-each ?unit (spatial ?house parts [k unit])
+  (for-each ?unit (spatial ?house parts unit)
     (if (not (is-address (address ?unit)))
         (then (bind (concat ?unread [?unit]) ?unread))))
   ?unread)
@@ -42,33 +42,33 @@
     (try
       (when (find-building-house ?sought): ?house
             (substantial ?house)
-            {@self go-to ?house [k reach] /succ /caused_by ?find-building}
+            {@self go-to ?house reach /succ /caused_by ?find-building}
             (not (empty (unread-homes ?house))))
       (effects (for-each ?unit (unread-homes ?house) (observe ?unit))))
     (try
       (when (find-building-house ?sought): ?house
             (substantial ?house)
-            {@self go-to ?house [k reach] /succ /caused_by ?find-building})
+            {@self go-to ?house reach /succ /caused_by ?find-building})
       (effects (set-outcome ?find-building /fail)))
     (try
       (when (find-building-house ?sought): ?house
             (substantial ?house))
-      (effects (maintain-proposal {@self go-to ?house [k reach]})))
+      (effects (maintain-proposal {@self go-to ?house reach})))
     (try
-      (when (and (latch-eval (closest-unobserved [k building] ?region): ?dest)
+      (when (and (latch-eval (closest-unobserved building ?region): ?dest)
                  (substantial ?dest)
                  (observed ?dest /not)
                  (travel-spot (spatial ?dest bounds /env)): ?spot
-                 {@self go-to ?spot [k on-spot] /succ /caused_by ?find-building}))
+                 {@self go-to ?spot on-spot /succ /caused_by ?find-building}))
       (effects (observe ?dest)))
     (try
-      (when (and (latch-eval (closest-unobserved [k building] ?region): ?dest)
+      (when (and (latch-eval (closest-unobserved building ?region): ?dest)
                  (substantial ?dest)
                  (observed ?dest /not)
                  (travel-spot (spatial ?dest bounds /env)): ?spot))
       (effects
         (check (is-spot ?spot))
-        (maintain-proposal {@self go-to ?spot [k on-spot]})))
+        (maintain-proposal {@self go-to ?spot on-spot})))
     (try
-      (when (unsubstantial (closest-unobserved [k building] ?region)))
+      (when (unsubstantial (closest-unobserved building ?region)))
       (effects (set-outcome ?find-building /fail)))))

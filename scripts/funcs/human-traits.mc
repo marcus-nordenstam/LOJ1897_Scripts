@@ -43,74 +43,74 @@
 
 (define-table eye_color_dist
   (fields value weight)
-  (record [k brown-eyed] 4)
-  (record [k blue-eyed]  4)
-  (record [k green-eyed] 2)
-  (record [k hazel-eyed] 2)
-  (record [k grey-eyed]  1))
+  (record brown-eyed 4)
+  (record blue-eyed  4)
+  (record green-eyed 2)
+  (record hazel-eyed 2)
+  (record grey-eyed  1))
 
 (define-table hair_color_dist
   (fields value weight)
-  (record [k brown-haired]  5)
-  (record [k black-haired]  3)
-  (record [k blonde]        2)
-  (record [k auburn-haired] 1)
-  (record [k red-haired]    1))
+  (record brown-haired  5)
+  (record black-haired  3)
+  (record blonde        2)
+  (record auburn-haired 1)
+  (record red-haired    1))
 
 (define-table height_dist
   (fields value weight)
-  (record [k short]  1)
-  (record [k medium-height] 4)
-  (record [k tall]   1))
+  (record short  1)
+  (record medium-height 4)
+  (record tall   1))
 
 (define-table girth_dist
   (fields value weight)
-  (record [k thin]   1)
-  (record [k medium-girth] 4)
-  (record [k fat]    2))
+  (record thin   1)
+  (record medium-girth 4)
+  (record fat    2))
 
 ; The school a hand is taught in follows the schooling a class buys.
 (define-table handwriting_upper_dist
   (fields value weight)
-  (record [k copperplate] 4)
-  (record [k spencerian]  2)
-  (record [k italic]      2))
+  (record copperplate 4)
+  (record spencerian  2)
+  (record italic      2))
 (define-table handwriting_middle_dist
   (fields value weight)
-  (record [k commercial] 4)
-  (record [k round-hand] 2)
-  (record [k copperplate] 1))
+  (record commercial 4)
+  (record round-hand 2)
+  (record copperplate 1))
 (define-table handwriting_lower_dist
   (fields value weight)
-  (record [k schoolroom] 3)
-  (record [k scrawl]     3))
+  (record schoolroom 3)
+  (record scrawl     3))
 (define-table handwriting_schools
   (fields school)
-  (record [k copperplate])
-  (record [k spencerian])
-  (record [k round-hand])
-  (record [k commercial])
-  (record [k italic])
-  (record [k schoolroom])
-  (record [k scrawl]))
+  (record copperplate)
+  (record spencerian)
+  (record round-hand)
+  (record commercial)
+  (record italic)
+  (record schoolroom)
+  (record scrawl))
 ; What a school's hands range over: slant in degrees, weight as stroke thickening, letter and
 ; line spacing in points added, regularity 0 (shaky) to 1 (even). A hand is dealt from the
 ; middle of each range, bell-shaped, and never outside it.
 (define-table handwriting_aspect_bounds
   (fields school slant-lo slant-hi weight-lo weight-hi
           letter-lo letter-hi line-lo line-hi regularity-lo regularity-hi)
-  (record [k copperplate]  15.0 30.0 -0.05 0.10 -0.5 1.0  0.0 2.0 0.80 0.95)
-  (record [k spencerian]   20.0 40.0 -0.10 0.05  0.0 1.5  0.0 3.0 0.75 0.95)
-  (record [k round-hand]    5.0 20.0  0.00 0.15 -0.5 1.0  0.0 2.0 0.80 0.95)
-  (record [k commercial]   10.0 35.0  0.00 0.20 -1.0 2.0 -1.0 3.0 0.55 0.80)
-  (record [k italic]        0.0 10.0 -0.05 0.10 -0.5 1.5  0.0 3.0 0.70 0.90)
-  (record [k schoolroom]   -5.0 15.0  0.05 0.25  0.0 2.0  0.0 4.0 0.45 0.70)
-  (record [k scrawl]      -15.0 45.0  0.00 0.30 -1.0 4.0 -2.0 6.0 0.15 0.45))
+  (record copperplate  15.0 30.0 -0.05 0.10 -0.5 1.0  0.0 2.0 0.80 0.95)
+  (record spencerian   20.0 40.0 -0.10 0.05  0.0 1.5  0.0 3.0 0.75 0.95)
+  (record round-hand    5.0 20.0  0.00 0.15 -0.5 1.0  0.0 2.0 0.80 0.95)
+  (record commercial   10.0 35.0  0.00 0.20 -1.0 2.0 -1.0 3.0 0.55 0.80)
+  (record italic        0.0 10.0 -0.05 0.10 -0.5 1.5  0.0 3.0 0.70 0.90)
+  (record schoolroom   -5.0 15.0  0.05 0.25  0.0 2.0  0.0 4.0 0.45 0.70)
+  (record scrawl      -15.0 45.0  0.00 0.30 -1.0 4.0 -2.0 6.0 0.15 0.45))
 (define-table appearance_dist
   (fields value weight)
-  (record [k ugly]          1)
-  (record [k plain-looking] 4)
-  (record [k beautiful]     2))
+  (record ugly          1)
+  (record plain-looking 4)
+  (record beautiful     2))
 
 
 ; One CONTINUOUS genetic trait (the Big-Five aspects, the dark tetrad,
@@ -155,7 +155,7 @@
 ; The sex-conditioned population centre for one continuous trait, off its row.
 ; Most traits are not dimorphic and carry the same figure in both columns.
 (define-func sex-trait-mean (?gender ?mean-male ?mean-female)
-  (flip (= ?gender [k male]) ?mean-male ?mean-female))
+  (flip (= ?gender male) ?mean-male ?mean-female))
 
 ; Write every continuous genetic trait onto ?h.
 (define-func seed-continuous-traits (?h ?gender ?mother ?father)
@@ -210,8 +210,8 @@
         (if (is-a (attr ?mother handwriting) ?s) (then (bind ?s ?school) (break)))))
     (else
       (bind (table-sample-weighted (switch (kind ?class)
-                                     (on [k upper] handwriting_upper_dist)
-                                     (on [k middle] handwriting_middle_dist)
+                                     (on upper handwriting_upper_dist)
+                                     (on middle handwriting_middle_dist)
                                      (else handwriting_lower_dist))
                                    value weight)
             ?school)))
@@ -225,7 +225,7 @@
 ; with, dealt within the school's bounds.
 (define-func seed-handwriting (?h ?class ?mother)
   (handwriting-school ?class ?mother): ?school
-  (set-attr ?h handwriting (random-unheld-subkind ?school [k human] handwriting))
+  (set-attr ?h handwriting (random-unheld-subkind ?school human handwriting))
   (for-each-row handwriting_aspect_bounds
       [/school ?s] [/slant-lo ?slant-lo] [/slant-hi ?slant-hi]
       [/weight-lo ?weight-lo] [/weight-hi ?weight-hi]
@@ -254,12 +254,12 @@
     (inherit-trait height @nothing (table-sample-weighted height_dist value weight)
                    ?mother ?father))
   (set-attr ?h hair
-    (compose-qualities [k head-hair]
-      (inherit-trait hair [k hair-color] (table-sample-weighted hair_color_dist value weight)
+    (compose-qualities head-hair
+      (inherit-trait hair hair-color (table-sample-weighted hair_color_dist value weight)
                      ?mother ?father)))
   (set-attr ?h eyes
-    (compose-qualities [k eye]
-      (inherit-trait eyes [k eye-color] (table-sample-weighted eye_color_dist value weight)
+    (compose-qualities eye
+      (inherit-trait eyes eye-color (table-sample-weighted eye_color_dist value weight)
                      ?mother ?father))))
 
 ; THE genetic layer: everything a human inherits or is dealt at the moment it
@@ -316,24 +316,24 @@
 ; worth noting.
 (define-func deal-features (?h ?gender)
   (rng-stream features)
-  (bind (cond (case (eq ?gender [k male])
-                    (compose-qualities [k head-hair] [k full-head]
+  (bind (cond (case (eq ?gender male)
+                    (compose-qualities head-hair full-head
                                    (table-sample-weighted hair_length_dist value male)
                                    (table-sample-weighted hair_style_dist value male)))
-              (else (compose-qualities [k head-hair] [k full-head]
+              (else (compose-qualities head-hair full-head
                                    (table-sample-weighted hair_length_dist value female)
                                    (table-sample-weighted hair_style_dist value female))))
         ?dressed)
   (set-attr ?h hair (refine-qualities (attr ?h hair) ?dressed))
   (if (chance k-notable-nose-chance)
-      (then (set-attr ?h nose (compose-qualities [k nose] (table-sample-weighted nose_shape_dist value weight))))))
+      (then (set-attr ?h nose (compose-qualities nose (table-sample-weighted nose_shape_dist value weight))))))
 
 ; At birth a woman's face is clean and his features are dealt; a man is dealt a lasting lameness rarely,
 ; and every one his stride (looks.mc).
 (define-func seed-looks (?h ?gender)
   (rng-stream looks)
   (deal-features ?h ?gender)
-  (if (eq ?gender [k female])
+  (if (eq ?gender female)
       (then (set-attr ?h facial-hair [q clean-shaven])))
   (if (chance k-born-lame-chance)
       (then (set-attr ?h lameness (+ k-born-lame-least (* (- 1.0 k-born-lame-least) (rng-unit))))))

@@ -25,7 +25,7 @@
   (belief-timeout 15 min)
   (construed-act social-act)
   (exclusive-group verbal-act)
-  (tar @excl [k human] @object)
+  (tar @excl ^human)
   (flags preparatory)
   (success-cond (in-same-talk @self ?partner))
   (opening-transition

@@ -93,9 +93,9 @@
 ; Envy of ?other's fortune, over what @self knows of it.
 (define-func feel-envy (?other ?gap)
   (cond (case (any {?other prestige ?}): ?fortune
-          (feel [k envy] ?other (* k-standing-envy-weight ?gap) @false k-standing-envy-hours @nothing ?fortune @nothing))
+          (feel envy ?other (* k-standing-envy-weight ?gap) @false k-standing-envy-hours @nothing ?fortune @nothing))
         (case (any {?other wealth ?}): ?riches
-          (feel [k envy] ?other (* k-standing-envy-weight ?gap) @false k-standing-envy-hours @nothing ?riches @nothing))))
+          (feel envy ?other (* k-standing-envy-weight ?gap) @false k-standing-envy-hours @nothing ?riches @nothing))))
 
 ; His conduct on ?dim against @self's own standard, felt on esteem, warmth and trust.
 (define-func feel-conduct (?other ?dim ?cause)
@@ -105,16 +105,16 @@
       (then
         (bind (+ k-caring-base (band-virtue @self ?dim 0.5)) ?caring)
         (bind (* k-standing-felt-scale (* ?caring (* (- ?theirs 0.5) 2.0))) ?pull)
-        (feel-stance ?other [k esteem] (* ?we ?pull) ?cause)
-        (feel-stance ?other [k warmth] (* ?ww ?pull) ?cause)
-        (feel-stance ?other [k trust] (* ?wt ?pull) ?cause))))
+        (feel-stance ?other esteem (* ?we ?pull) ?cause)
+        (feel-stance ?other warmth (* ?ww ?pull) ?cause)
+        (feel-stance ?other trust (* ?wt ?pull) ?cause))))
 
 ; His class against @self's, felt on warmth.
 (define-func feel-class (?other ?cause)
   (any {@self class-situation ?my-class=@nothing})
   (any {?other class-situation ?their-class=@nothing})
   (if (and (substantial ?my-class) (substantial ?their-class))
-      (then (feel-stance ?other [k warmth]
+      (then (feel-stance ?other warmth
                          (* k-standing-felt-scale
                             (flip (= ?my-class ?their-class)
                                   k-class-match-warmth
@@ -126,19 +126,19 @@
   (bind (fortune-gap ?other) ?gap)
   (if (> ?gap k-envy-gap-min)
       (then
-        (feel-stance ?other [k esteem] (* k-standing-felt-scale (- 0.0 (* k-envy-esteem ?gap))) ?cause)
+        (feel-stance ?other esteem (* k-standing-felt-scale (- 0.0 (* k-envy-esteem ?gap))) ?cause)
         (feel-envy ?other ?gap))))
 
 ; The company he keeps: his friendship with a man @self dislikes, felt on warmth.
 (define-func feel-company (?other ?companion ?cause)
-  (bind (min (stance ?companion [k warmth]) 0.0) ?ill)
+  (bind (min (stance ?companion warmth) 0.0) ?ill)
   (if (< ?ill 0.0)
-      (then (feel-stance ?other [k warmth] (* k-standing-felt-scale (* k-transitive-warmth ?ill)) ?cause))))
+      (then (feel-stance ?other warmth (* k-standing-felt-scale (* k-transitive-warmth ?ill)) ?cause))))
 
 ; Does @self's orientation draw him to ?other's sex? An unknown orientation reads as the common one.
 (define-func drawn-to (?same-sex)
   (any {@self sexual-orient ?orient=@nothing})
-  (bind (flip (substantial ?orient) ?orient [k hetero]) ?orient)
+  (bind (flip (substantial ?orient) ?orient hetero) ?orient)
   (flip (table-match orientation_draw orient ?orient same-sex ?same opposite-sex ?opposite)
         (= (flip ?same-sex ?same ?opposite) 1)
         @false))
@@ -166,11 +166,11 @@
             (then (bind (- ?value (* k-age-gap-penalty (/ (difference ?my-age ?their-age) 10.0))) ?value)))
         (if (> ?value 0.0)
             (then
-              (feel-stance ?other [k attraction] (* ?value k-attraction-felt-scale) ?cause)
+              (feel-stance ?other attraction (* ?value k-attraction-felt-scale) ?cause)
               (cond (case (any {?other attractiveness ?}): ?looks
-                      (feel [k longing] ?other (* k-longing-weight ?value) @false k-longing-hours @nothing ?looks @nothing))
+                      (feel longing ?other (* k-longing-weight ?value) @false k-longing-hours @nothing ?looks @nothing))
                     (case (any {?other prestige ?}): ?standing
-                      (feel [k longing] ?other (* k-longing-weight ?value) @false k-longing-hours @nothing ?standing @nothing))))))))
+                      (feel longing ?other (* k-longing-weight ?value) @false k-longing-hours @nothing ?standing @nothing))))))))
 
 ; Everything @self knows of him, felt at once: what meeting him is.
 (define-func judge-standing (?other ?cause)

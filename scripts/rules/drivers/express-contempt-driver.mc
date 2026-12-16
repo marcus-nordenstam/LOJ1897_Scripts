@@ -23,7 +23,7 @@
   (fields context        rank  barb-eval)
 
   (record cold-contempt  4  ?misdeed)
-  (record cold-contempt  3  (if (= ?sobriety.target [k lax]) (then ?sobriety)))
+  (record cold-contempt  3  (if (= ?sobriety.target lax) (then ?sobriety)))
   (record cold-contempt  2  ?lover)
   (record cold-contempt  1  (if (<= ?decorum.target 0.35) (then ?decorum))))
 
@@ -33,8 +33,8 @@
 
   ; Open contempt is a considered, adult act - minors do not deliver it.
   (belief {@self compassion ?compassion}
-              {@self age-band [k young-adult|middle-aged|mature|elderly]}
-    (role ?victim {?victim isa [k human], condition [k alive]}
+              {@self age-band young-adult|middle-aged|mature|elderly}
+    (role ?victim {?victim isa human, condition alive}
                   ; @self holds ?victim in deep contempt (esteem `despise`, the
                   ; floor esteem band - so the exact-band belief IS "esteem at
                   ; least despise"), read as an EXPLICIT verb-state belief.

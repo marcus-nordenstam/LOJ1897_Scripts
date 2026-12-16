@@ -24,7 +24,7 @@
 (task {@self work ?wp}:?work
   (belief-timeout 10 h)
   (construed-act toil-act)
-  (tar [k structure|org|space] @object)
+  (tar ^structure|^org|^space)
   (running-requirements (at-place ?wp))
   (role ?job {@self job ?job}
     (role ?org {?job org ?org}
@@ -38,7 +38,7 @@
           (lock)
           (rng-stream employment)
           (role ?duty-org {@self duty-to ?duty-org recruit-staff}
-                     -{?duty-org isa [k household]}
+                     -{?duty-org isa household}
                      {?duty-org record ?}
             ; The BOOK is the headcount - an empty worker cell is an open post - so nothing here
             ; consults a config table the officer has no way of knowing. The standing-notice leg

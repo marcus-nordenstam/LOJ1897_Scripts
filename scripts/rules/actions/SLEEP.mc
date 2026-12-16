@@ -12,8 +12,8 @@
   (belief-timeout 10 h)
   (construed-act rest-act)
   (motor all)
-  (init (set-attr @self awareness [k asleep]) (lose-sight))
-  (cease (set-attr @self awareness [k awake]))
+  (init (set-attr @self awareness asleep) (lose-sight))
+  (cease (set-attr @self awareness awake))
   (presentation
     (preroll 0.0) (in 0.0) (out 0.0))
   (flags succeed-on-window-exit)

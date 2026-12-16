@@ -8,7 +8,7 @@
 
 (task {@self tell-news ?friend ?asked}:?tell-news
   (belief-timeout 15 min)
-  (tar @excl [k human] @object)
+  (tar @excl ^human)
   (aux ?)
   (and
     (try

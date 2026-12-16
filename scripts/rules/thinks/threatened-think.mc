@@ -12,10 +12,10 @@
 (define-const k-coerced-anger-weight 0.6)
 
 (think threatened
-  (role ?maker {?maker isa [k human], condition [k alive]}
+  (role ?maker {?maker isa human, condition alive}
                {?maker terms @self ?}:?threat
     (when (> (terms-loss (nth 2 ?threat.auxiliary) ?maker) 0.0))
     (effects
-      (feel [k fear] ?maker (/ (terms-weight ?maker (nth 2 ?threat.auxiliary)) k-threat-full-fear-utility)
+      (feel fear ?maker (/ (terms-weight ?maker (nth 2 ?threat.auxiliary)) k-threat-full-fear-utility)
             @true 0.0 @nothing ?threat @nothing)
-      (feel [k anger] ?maker k-coerced-anger-weight @true 0.0 @nothing ?threat @nothing))))
+      (feel anger ?maker k-coerced-anger-weight @true 0.0 @nothing ?threat @nothing))))

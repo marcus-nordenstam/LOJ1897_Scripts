@@ -26,7 +26,7 @@
     (spatial ?building rooms /env): ?rooms
     ; Tier 1 - claim the home's built-in secret chamber.
     (for-each ?room ?rooms
-      (for-each ?chamber (spatial ?room parts [k secret-chamber] /env)
+      (for-each ?chamber (spatial ?room parts secret-chamber /env)
         (if (= ?made 0)
             (then
               ; The chamber is hidden: he sees it only by looking for it on the room it is in.
@@ -36,40 +36,40 @@
               (bind 1 ?made)))))
     ; Tier 2 - a cavity behind a painting.
     (for-each ?room ?rooms
-      (for-each ?painting (spatial ?room contents [k painting] /env)
+      (for-each ?painting (spatial ?room contents painting /env)
         (if (and (= ?made 0) (bare-host ?painting))
             (then
-              (create-entity [k painting-cache] @nothing ?painting): ?cache
+              (create-entity painting-cache @nothing ?painting): ?cache
               (observe /hidden ?painting)
               (observe ?cache): ?known
               (begin-belief {@self hiding-spot ?known})
               (bind 1 ?made)))))
     ; Tier 3 - a false lining in a jewelry box.
     (for-each ?room ?rooms
-      (for-each ?box (spatial ?room contents [k jewelry-box] /env)
+      (for-each ?box (spatial ?room contents jewelry-box /env)
         (if (and (= ?made 0) (bare-host ?box))
             (then
-              (create-entity [k jewelry-box-lining] @nothing ?box): ?cache
+              (create-entity jewelry-box-lining @nothing ?box): ?cache
               (observe /hidden ?box)
               (observe ?cache): ?known
               (begin-belief {@self hiding-spot ?known})
               (bind 1 ?made)))))
     ; Tier 4 - a hollowed-out book.
     (for-each ?room ?rooms
-      (for-each ?book (spatial ?room contents [k book] /env)
+      (for-each ?book (spatial ?room contents book /env)
         (if (and (= ?made 0) (bare-host ?book))
             (then
-              (create-entity [k book-cache] @nothing ?book): ?cache
+              (create-entity book-cache @nothing ?book): ?cache
               (observe /hidden ?book)
               (observe ?cache): ?known
               (begin-belief {@self hiding-spot ?known})
               (bind 1 ?made)))))
     ; Tier 5 - the always-available loose floorboard in the bedroom. The bedroom
     ; walk plus the hiding-spot guard carves exactly one, same as the tiers above.
-    (for-each ?bedroom (spatial ?building rooms [k bedroom] /env)
+    (for-each ?bedroom (spatial ?building rooms bedroom /env)
         (if (and (= ?made 0) (bare-host ?bedroom))
             (then
-              (create-entity [k floorboard-cache] @nothing ?bedroom): ?cache
+              (create-entity floorboard-cache @nothing ?bedroom): ?cache
               (observe /hidden ?bedroom)
               (observe ?cache): ?known
               (begin-belief {@self hiding-spot ?known})

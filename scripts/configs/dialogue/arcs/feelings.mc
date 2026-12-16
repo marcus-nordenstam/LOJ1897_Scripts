@@ -8,7 +8,7 @@
 ; (feelings-bereaved ?man) - ?man loves his brother Arthur Dixon, whose death nobody has told him.
 (define-func feelings-bereaved (?man)
   (enter-mind ?man)
-  (bind (o /invent [k human] [n Arthur Dixon]) ?fb-brother)
+  (bind (o /invent human [n Arthur Dixon]) ?fb-brother)
   (seat-bond brother ?fb-brother)
   (seed-stance ?fb-brother love)
   (seed-stance ?fb-brother like)
@@ -28,10 +28,10 @@
 ; tests/talkie/dialogue/63-arc1-killer-remorseful.txt). Nobody has told him the body is found.
 (define-func feelings-killed-cousin (?man)
   (enter-mind ?man)
-  (bind (o /invent [k trail] (addr [/place [k trail]] [/place-name [n the cove path]])) ?fk-path)
-  (bind (o /invent [k human] [n Silas Brennan]) ?fk-victim)
+  (bind (o /invent trail (addr [/place trail] [/place-name [n the cove path]])) ?fk-path)
+  (bind (o /invent human [n Silas Brennan]) ?fk-victim)
   (begin-belief {@self owe ?fk-victim})
-  (begin-belief {?fk-victim job (o /invent [k merchant])})
+  (begin-belief {?fk-victim job (o /invent merchant)})
   (seat-bond cousin ?fk-victim)
   (seed-stance ?fk-victim detest)
   (seed-stance ?fk-victim distrust)
@@ -49,8 +49,8 @@
 ; told him, beside him.
 (define-func feelings-player-beside (?man)
   (stand-in-public ?man)
-  (make-player ?man [k male]): ?fp-player
-  (introduced-as ?man ?fp-player [k constable])
+  (make-player ?man male): ?fp-player
+  (introduced-as ?man ?fp-player constable)
   ?fp-player)
 
 ; (feelings-bereaved-setup) - Jack Dixon, not yet told that his brother Arthur is dead: "Arthur Dixon died".
@@ -93,10 +93,10 @@
 ; likes, lying dead, ten minutes ago.
 (define-func feelings-found-dead (?man)
   (enter-mind ?man)
-  (bind (o /invent [k human] [n Abel Martin]) ?ff-dead)
-  (begin-belief {?ff-dead job (o /invent [k barber])})
+  (bind (o /invent human [n Abel Martin]) ?ff-dead)
+  (begin-belief {?ff-dead job (o /invent barber)})
   (seed-stance ?ff-dead like)
-  (setup-seen {?ff-dead condition [k dead]})
+  (setup-seen {?ff-dead condition dead})
   (bind (any {@self home ?}).target ?ff-home)
   (setup-as-of (- (time seconds) (seconds 15 min))
     (setup-implant-act {@self go-to ?ff-home @nothing /at ?ff-home} (- (time seconds) (seconds 20 min)) /succ))

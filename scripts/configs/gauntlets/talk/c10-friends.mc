@@ -32,14 +32,14 @@
 (define-func c10-startup ()
   (seed_property)
   (talk-first-home): ?home
-  (make-human ?home [k lower] [k female]): ?first
+  (make-human ?home lower female): ?first
   (setup-cast first ?first)
-  (make-human ?home [k lower] [k female]): ?second
+  (make-human ?home lower female): ?second
   (setup-cast second ?second)
   (talk-far-home ?home): ?far-home
-  (make-human ?far-home [k lower] [k female]): ?first-u
+  (make-human ?far-home lower female): ?first-u
   (setup-cast first-u ?first-u)
-  (make-human ?far-home [k lower] [k female]): ?second-u
+  (make-human ?far-home lower female): ?second-u
   (setup-cast second-u ?second-u)
   (initialize-minds)
   (talk-household ?home)
@@ -47,10 +47,10 @@
   (talk-befriend ?first ?second)
   (talk-befriend ?first-u ?second-u)
   (talk-third-home ?home ?far-home): ?third-home
-  (talk-engage ?first ?third-home [k male])
-  (talk-engage ?second ?third-home [k male])
-  (talk-engage ?first-u ?third-home [k male])
-  (talk-engage ?second-u ?third-home [k male]))
+  (talk-engage ?first ?third-home male)
+  (talk-engage ?second ?third-home male)
+  (talk-engage ?first-u ?third-home male)
+  (talk-engage ?second-u ?third-home male))
 
 (define-func c10-validate ()
   (setup-cast first): ?first
@@ -97,8 +97,8 @@
 (define-func talk-third-home (?a ?b)
   (bind @nothing ?third)
   (bind 0.0 ?third-m)
-  (for-each ?house (env-entities [k residential-building])
-    (head (spatial ?house parts [k unit] /env)): ?unit
+  (for-each ?house (env-entities residential-building)
+    (head (spatial ?house parts unit /env)): ?unit
     (if (substantial ?unit)
         (then
           (distance (spatial ?unit bounds /env) (spatial ?a bounds /env)): ?unit-a-m

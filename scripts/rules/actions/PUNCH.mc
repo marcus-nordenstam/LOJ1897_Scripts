@@ -9,14 +9,14 @@
 (action {@self PUNCH ?foe}:?PUNCH
   (flags happening)
   (motor body-motor)
-  (track-skill-level [k martial])
+  (track-skill-level martial)
   (theme violent-to) (construed-act harm-act) (contradicts safety) (duration (seconds 1 min))
   (effects
     (switch (land-blow)
-      (on hit   (yield-evidence ?foe [k head] [k bruise])
+      (on hit   (yield-evidence ?foe head bruise)
                 (inflict-pain ?foe k-punch-hit-pain)
-                (set-attr ?foe awareness [k unconscious]))
-      (on graze (yield-evidence ?foe [k torso] [k bruise])
+                (set-attr ?foe awareness unconscious))
+      (on graze (yield-evidence ?foe torso bruise)
                 (inflict-pain ?foe k-punch-graze-pain)))
     (set-outcome ?PUNCH /succ)))
 

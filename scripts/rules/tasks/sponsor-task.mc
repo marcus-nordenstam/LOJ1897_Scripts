@@ -7,7 +7,7 @@
 
 (task {@self sponsor ?protege}:?sponsor
   (belief-timeout 1 h)
-  (tar [k human] @object)
+  (tar ^human)
   (sequence
     (stage
       (effects

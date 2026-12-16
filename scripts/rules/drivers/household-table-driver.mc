@@ -6,9 +6,9 @@
 ; ----------------------------------------------------------------------------
 
 (driver household-table-driver
-  (role ?household [k household] {@self duty-to ?household attend}
+  (role ?household ^household {@self duty-to ?household attend}
     (role ?home {@self home ?home}
-      (role ?meal [k meal] {?meal venue ?home} {?meal held-on ?held-on}
+      (role ?meal ^meal {?meal venue ?home} {?meal held-on ?held-on}
         (when (table-due ?meal ?held-on))
         (declare-utility errand always-pick)
         (effects (maintain-proposal {@self attend ?meal} [/activity ?meal]))))))

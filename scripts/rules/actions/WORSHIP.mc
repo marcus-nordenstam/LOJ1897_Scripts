@@ -11,6 +11,6 @@
   (motor body-motor)
   (belief-timeout 2 h)
   (duration (until /seconds (next-end ?hours (time seconds))))
-  (init (check (stands-in-room [k nave])))
+  (init (check (stands-in-room nave)))
   (effects
     (set-outcome ?WORSHIP /succ)))

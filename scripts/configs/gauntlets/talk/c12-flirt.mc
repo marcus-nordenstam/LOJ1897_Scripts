@@ -33,24 +33,24 @@
   (enter-mind ?suitor)
   (observe ?beloved): ?c12-beloved
   (debug-befriend ?c12-beloved)
-  (feel-stance ?c12-beloved [k attraction] 2.5)
+  (feel-stance ?c12-beloved attraction 2.5)
   (exit-mind))
 
 (define-func c12-startup ()
   (seed_property)
   (talk-first-home): ?home
   (talk-far-home ?home): ?far-home
-  (make-human ?home [k lower] [k male]): ?suitor
+  (make-human ?home lower male): ?suitor
   (setup-cast suitor ?suitor)
-  (make-human ?home [k lower] [k female]): ?beloved
+  (make-human ?home lower female): ?beloved
   (setup-cast beloved ?beloved)
-  (make-human ?home [k lower] [k male]): ?lodger
+  (make-human ?home lower male): ?lodger
   (setup-cast lodger ?lodger)
-  (make-human ?far-home [k lower] [k male]): ?suitor-u
+  (make-human ?far-home lower male): ?suitor-u
   (setup-cast suitor-u ?suitor-u)
-  (make-human ?far-home [k lower] [k female]): ?beloved-u
+  (make-human ?far-home lower female): ?beloved-u
   (setup-cast beloved-u ?beloved-u)
-  (make-human ?far-home [k lower] [k male]): ?lodger-u
+  (make-human ?far-home lower male): ?lodger-u
   (setup-cast lodger-u ?lodger-u)
   (initialize-minds)
   (talk-household ?home)
@@ -125,7 +125,7 @@
 ; (answered-flirt ?other) - in a mind: ?other flirted with @self, and @self responded to it.
 (define-func answered-flirt (?other)
   (bind @false ?answered)
-  (for-each ?line (every {?other SAY (formulaic [k compliment]) @self /past})
+  (for-each ?line (every {?other SAY (formulaic compliment) @self /past})
     (if (replied-by-me ?line)
         (then (bind @true ?answered) (break))))
   ?answered)

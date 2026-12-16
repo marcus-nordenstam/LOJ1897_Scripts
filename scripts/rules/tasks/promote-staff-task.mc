@@ -8,8 +8,8 @@
 
 (task {@self promote-staff ?worker}:?promote-staff
   (belief-timeout 30 min)
-  (track-skill-level [k personnel])
-  (tar [k human] @object)
+  (track-skill-level personnel)
+  (tar ^human)
   (and
     ; GO: not at the workplace -> travel to it.
     (try

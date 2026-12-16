@@ -14,6 +14,6 @@
 ; reads as physician AND scholar (the C++ gave only physician). Revisit once real
 ; skill distributions exist - the fix wants a per-domain reduction, not more terms.
 (define-func competent-in (?domain)
-  (clamp (+ (prob {@self skill-level ?domain [k competent]})
-            (prob {@self skill-level ?domain [k proficient]})
-            (prob {@self skill-level ?domain [k virtuoso]})) 0.0 1.0))
+  (clamp (+ (prob {@self skill-level ?domain competent})
+            (prob {@self skill-level ?domain proficient})
+            (prob {@self skill-level ?domain virtuoso})) 0.0 1.0))

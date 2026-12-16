@@ -8,10 +8,10 @@
 ; ----------------------------------------------------------------------------
 
 (think work-lunch
-  (role ?shift {@self take-part ?shift [k worker]}
-    (when (poll (and (eq (meal-of-hour) [k lunch]) (within-venue @self (venue-of ?shift)))))
+  (role ?shift {@self take-part ?shift worker}
+    (when (poll (and (eq (meal-of-hour) lunch) (within-venue @self (venue-of ?shift)))))
     (effects
       (bind (table-at @self) ?table)
-      (o <occasion-at [k lunch] ?table> {@o held-on (meal-day)}): ?lunch
+      (o <occasion-at lunch ?table> {@o held-on (meal-day)}): ?lunch
       (if (unsubstantial (any {?lunch occasion ?}))
           (then (begin-belief {?lunch occasion ?shift}))))))

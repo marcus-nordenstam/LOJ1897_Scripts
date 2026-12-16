@@ -8,6 +8,6 @@
 
 (define-table church_services
   (fields service-hours)
-  (record (service-hours (weekly [[k sunday]] #8:00 #9:30)))
-  (record (service-hours (weekly [[k sunday]] #11:00 #12:30)))
-  (record (service-hours (weekly [[k wednesday]] #10:30 #12:00))))
+  (record (service-hours (weekly [sunday] #8:00 #9:30)))
+  (record (service-hours (weekly [sunday] #11:00 #12:30)))
+  (record (service-hours (weekly [wednesday] #10:30 #12:00))))

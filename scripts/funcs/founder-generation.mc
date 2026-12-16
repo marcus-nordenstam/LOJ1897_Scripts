@@ -11,7 +11,7 @@
 ; seat-founding-heads - every founder old enough to head an institution takes up the first
 ; headless charter his class qualifies for, public orgs before businesses, one each.
 (define-func seat-founding-heads ()
-  (for-each ?h (env-entities [k human])
+  (for-each ?h (env-entities human)
     (seat-founding-head ?h)))
 
 (define-func seat-founding-head (?h)
@@ -33,12 +33,12 @@
   (for-each-row ?table [/kind ?hcs-kind] [/class-floor ?hcs-cf]
     (headless-charter ?hcs-kind): ?hcs-art
     (if (and (substantial ?hcs-art) (>= (cond
-                                          (case {@self class-situation [k upper]}  2)
-                                          (case {@self class-situation [k middle]} 1)
-                                          (case {@self class-situation [k lower]}  0)
+                                          (case {@self class-situation upper}  2)
+                                          (case {@self class-situation middle} 1)
+                                          (case {@self class-situation lower}  0)
                                           (else -1)) (switch (kind ?hcs-cf)
-                                                       (on [k upper]  2)
-                                                       (on [k middle] 1)
+                                                       (on upper  2)
+                                                       (on middle 1)
                                                        (else 0))))
       (then
         (bind ?hcs-art ?found)
@@ -71,15 +71,15 @@
 ; as its head does (seat-org-head), and is a member of it.
 (define-func join-parishes ()
   (bind @nothing ?jp-art)
-  (for-each ?art (env-entities [k articles-of-incorporation])
+  (for-each ?art (env-entities articles-of-incorporation)
     (doc-table-match (attr ?art writing) articles_doc_table [/org-kind ?jp-kind])
-    (if (is-a ?jp-kind [k church-org])
+    (if (is-a ?jp-kind church-org)
         (then
           (bind ?art ?jp-art)
           (break))))
   (if (substantial ?jp-art)
       (then
-        (for-each ?h (env-entities [k human])
+        (for-each ?h (env-entities human)
           (join-parish ?h ?jp-art)))))
 
 (define-func join-parish (?h ?art)
@@ -115,7 +115,7 @@
     (adopt-aoc ?soh-art)
     (o {?soh-art declares-org @o}): ?org
     (begin-belief {?org record ?soh-art})
-    (fill-post ?reg ?head-role [k senior])
+    (fill-post ?reg ?head-role senior)
     (begin-belief {?soh-wp occupant @self})
     ; The head's seat is a ledger line like any other - keyed on it, so his own job object
     ; is the one every later reader of this book lands on.
@@ -126,7 +126,7 @@
           (begin-belief {?job org ?org})
           (begin-belief {?job job-id ?soh-line})
           (begin-belief {@self job ?job})
-          (begin-belief {?job level [k senior]})
+          (begin-belief {?job level senior})
           (begin-belief {?job since (time year)})
           (stamp-shift-hours ?job ?head-role ?soh-shift)))))
 

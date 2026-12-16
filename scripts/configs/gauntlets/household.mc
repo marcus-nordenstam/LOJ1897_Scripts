@@ -22,21 +22,21 @@
 
 (define-func household-startup ()
   (seed_property)
-  (spatial (head (env-entities [k pub-building])) space /env): ?town
+  (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?groom-home
   (movement-nth-home ?town 1): ?bride-home
   (movement-nth-home ?town 2): ?birth-home
-  (make-human ?groom-home [k lower] [k male]): ?groom
+  (make-human ?groom-home lower male): ?groom
   (setup-cast groom ?groom)
-  (make-human ?groom-home [k lower] [k female]): ?groom-mother
+  (make-human ?groom-home lower female): ?groom-mother
   (setup-cast groom-mother ?groom-mother)
-  (make-human ?bride-home [k lower] [k female]): ?bride
+  (make-human ?bride-home lower female): ?bride
   (setup-cast bride ?bride)
-  (make-human ?bride-home [k lower] [k male]): ?bride-father
+  (make-human ?bride-home lower male): ?bride-father
   (setup-cast bride-father ?bride-father)
-  (make-human ?birth-home [k lower] [k male]): ?father
+  (make-human ?birth-home lower male): ?father
   (setup-cast father ?father)
-  (make-human ?birth-home [k lower] [k female]): ?mother
+  (make-human ?birth-home lower female): ?mother
   (setup-cast mother ?mother)
   (introductions-at-term ?mother ?father)
   (household-knows-home ?bride ?groom ?groom-home)
@@ -64,14 +64,14 @@
   (enter-mind ?who)
   (bind 0 ?hm-n)
   (for-each ?hm-member (every {@self member-of ?})
-    (if (is-a (kind ?hm-member.target) [k household]) (then (+ ?hm-n 1): ?hm-n)))
+    (if (is-a (kind ?hm-member.target) household) (then (+ ?hm-n 1): ?hm-n)))
   (exit-mind)
   ?hm-n)
 
 ; The child ?mother bore in the run, or @nothing.
 (define-func household-newborn (?mother)
   (bind @nothing ?hn-baby)
-  (for-each ?h (env-entities [k human])
+  (for-each ?h (env-entities human)
     (if (and (= (attr ?h parentless) 0) (neq ?h ?mother))
         (then (bind ?h ?hn-baby) (break))))
   ?hn-baby)
@@ -87,7 +87,7 @@
 ; Every home its one household, every resident in it alone, one of them its cook. A home names one
 ; household, so men who share a home share it, and men who share a household share its home.
 (define-func household-homes-validate ()
-  (for-each ?a (env-entities [k human])
+  (for-each ?a (env-entities human)
     (expect (= (household-memberships ?a) 1) "household: a man holds himself no member, or two")
     (household-of ?a): ?hv-household
     (bind (bb-public-read ?hv-household bbk-cook) ?hv-cook)

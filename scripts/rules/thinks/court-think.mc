@@ -25,15 +25,15 @@
   ; @self the suitor must ALREADY fancy someone and be a marriageable single -
   ; courtship is the directed pursuit of a specific crush, not a random advance.
   (belief 
-              {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
+              {@self age-band youth|young-adult|middle-aged|mature|elderly}
               -{@self spouse|fiancee ?}
               {@self fancy ?}
     ;; SELF-POV (telepathy purge CAT-3): the suitor reads the beloved from his OWN
     ;; knowledge - her marital state / lover / fallen mark as HE knows them
     ;; (permissive on the unknown), and her receptivity as SHE has signalled it to
     ;; him (confess-fancy). No cross-mind read.
-    (role ?beloved {?beloved isa [k human], condition [k alive]}
-                  {?beloved age-band [k youth|young-adult|middle-aged|mature|elderly]}
+    (role ?beloved {?beloved isa human, condition alive}
+                  {?beloved age-band youth|young-adult|middle-aged|mature|elderly}
                   -{?beloved spouse|fiancee|lover ?}
                   ; You do not court a TAKEN or FALLEN woman: a lover bond means
                   ; she is spoken-for or compromised, and the fallen-woman mark is
@@ -56,7 +56,7 @@
                   (none {@self (flag-labels cannot-marry) ?beloved})
                   ; Court the ONE the suitor is most drawn to - "the directed pursuit of a
                   ; specific crush", so the fan-out reduces to the strongest attraction.
-                  (select (score (stance-band ?beloved [k attraction])) (policy argmax))
+                  (select (score (stance-band ?beloved attraction)) (policy argmax))
 
       ; The per-suitor (chance) that paces repeated courting is not a belief query,
       ; so it gates the fire here rather than filtering the role.
@@ -70,5 +70,5 @@
         ; party's own reflex on the act. Commented out pending that redesign.
         ; (feel-stance ?beloved @self attraction 1.25)
         ; ... and courting feeds @self's OWN ardour.
-        (feel-stance ?beloved [k attraction] 0.5)
+        (feel-stance ?beloved attraction 0.5)
         ))))

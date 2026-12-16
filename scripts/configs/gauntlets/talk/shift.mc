@@ -17,29 +17,29 @@
 ; known by its name and workplace.
 (define-func shift-employ (?man ?pub)
   (enter-mind ?man)
-  (o [k org] [n Shift Taverners]): ?org
+  (o org [n Shift Taverners]): ?org
   (begin-belief {?org name [n Shift Taverners]})
   (begin-belief {?org workplace (observe ?pub)})
-  (o [k job] {org ?org}): ?job
+  (o job {org ?org}): ?job
   (begin-belief {?job org ?org})
   (begin-belief {@self job ?job})
-  (begin-belief {?job working-hours (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #6:00 #22:00)})
+  (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #22:00)})
   (exit-mind))
 
 (define-func shift-startup ()
   (seed_property)
-  (nth 0 (env-entities [k pub-building])): ?pub
+  (nth 0 (env-entities pub-building)): ?pub
   (what-bar-room ?pub): ?bar
   (spatial ?pub space /env): ?town
   (setup-cast pub ?pub)
   (movement-nth-home ?town 0): ?barman-a-home
-  (make-human ?barman-a-home [k lower] [k male]): ?barman-a
+  (make-human ?barman-a-home lower male): ?barman-a
   (setup-cast barman-a ?barman-a)
   (movement-nth-home ?town 1): ?barman-b-home
-  (make-human ?barman-b-home [k lower] [k male]): ?barman-b
+  (make-human ?barman-b-home lower male): ?barman-b
   (setup-cast barman-b ?barman-b)
   (movement-nth-home ?town 2): ?customer-home
-  (make-human ?customer-home [k lower] [k male]): ?customer
+  (make-human ?customer-home lower male): ?customer
   (setup-cast customer ?customer)
   (initialize-minds)
   (shift-employ ?barman-a ?pub)
@@ -62,7 +62,7 @@
           (bind ?part.subject ?talk)
           (bind (any {?talk occasion ?}) ?within)
           (if (and (substantial (any {?talk participant ?known /ever}))
-                   (is-belief ?within) (is-a ?within.target [k shift]))
+                   (is-belief ?within) (is-a ?within.target shift))
               (then (bind @true ?found) (break))))))
   (exit-mind)
   ?found)

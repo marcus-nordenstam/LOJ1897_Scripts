@@ -10,32 +10,32 @@
 (task {@self seduce ?paramour}:?seduce
   (belief-timeout 2 h)
   (flags news-worthy gossip-worthy) (tell-rank 5)
-  (track-skill-level [k seduction])
-  (tar [k human] @object)
+  (track-skill-level seduction)
+  (tar ^human)
   (construed-act intimacy-act)
   (flags blackmailable)
   (and
     (try
-      (when (and -{?paramour condition [k dead]}
+      (when (and -{?paramour condition dead}
                  -{@self lover ?paramour}
-                 (not (near-enough [k reach] ?paramour))
+                 (not (near-enough reach ?paramour))
                  (spatial ?paramour space)))
-      (effects (maintain-proposal {@self go-to ?paramour [k reach]})))
+      (effects (maintain-proposal {@self go-to ?paramour reach})))
     (try
       (role ?phome {?paramour home ?phome}
                    -{@self lover ?paramour}
-        (when (and -{?paramour condition [k dead]}
-                   (not (near-enough [k reach] ?paramour))
+        (when (and -{?paramour condition dead}
+                   (not (near-enough reach ?paramour))
                    (unknown (spatial ?paramour space))))
         (effects (maintain-proposal {@self enter-building ?phome}))))
     (try
-      (role -?spouse [k human] {@self spouse ?spouse} (spatial ?spouse co-located @self))
+      (role -?spouse ^human {@self spouse ?spouse} (spatial ?spouse co-located @self))
       (belief {@self gender ?gender}
                   -{@self lover ?paramour}
                   -{@self (flag-labels cannot-marry) ?paramour}
                   -{@self HAVE-SEX-WITH ?paramour /succ /caused_by ?seduce}
-                  (near-enough [k reach] ?paramour)
-        (when (and -{?paramour condition [k dead]}
+                  (near-enough reach ?paramour)
+        (when (and -{?paramour condition dead}
                    -{?paramour gender ?gender}))
         (declare-utility always-pick)
         (effects (maintain-proposal {@self HAVE-SEX-WITH ?paramour}))))
@@ -44,7 +44,7 @@
         (effects (set-outcome ?seduce /succ))))
     (try
       (belief {@self gender ?gender}
-        (when (or {?paramour condition [k dead]}
+        (when (or {?paramour condition dead}
                   {?paramour gender ?gender}
                   {@self (flag-labels cannot-marry) ?paramour}))
         (effects (set-outcome ?seduce /fail))))))

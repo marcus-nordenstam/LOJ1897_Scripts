@@ -19,23 +19,23 @@
   (cooldown 1 m try-once)
   (rng-stream business)
 
-  (belief {@self age ?age} {@self isa [k human], condition [k alive]}
-              {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-              {@self repute [k exemplary]}:?repute
+  (belief {@self age ?age} {@self isa human, condition alive}
+              {@self age-band youth|young-adult|middle-aged|mature|elderly}
+              {@self repute exemplary}:?repute
               {@self prestige ?prestige}
     ;; A protege one or more class steps below the patron, of sound character (not KNOWN
     ;; scandalous), a working-age adult, whom the patron does not know to be backed - all
     ;; judged from the patron's own beliefs.
-    (role ?protege {?protege isa [k human], condition [k alive]}
-                   {?protege age-band [k youth|young-adult|middle-aged]}
-                   -{?protege repute [k scandalous]}
+    (role ?protege {?protege isa human, condition alive}
+                   {?protege age-band youth|young-adult|middle-aged}
+                   -{?protege repute scandalous}
                    -{?protege backed-by ?}
-                   (or (and {@self    class-situation [k upper]}
-                            {?protege class-situation [k middle]})
-                       (and {@self    class-situation [k upper]}
-                            {?protege class-situation [k lower]})
-                       (and {@self    class-situation [k middle]}
-                            {?protege class-situation [k lower]}))
+                   (or (and {@self    class-situation upper}
+                            {?protege class-situation middle})
+                       (and {@self    class-situation upper}
+                            {?protege class-situation lower})
+                       (and {@self    class-situation middle}
+                            {?protege class-situation lower}))
 
       (when (and (latch-eval (chance 0.005))
                  (>= ?age 35)

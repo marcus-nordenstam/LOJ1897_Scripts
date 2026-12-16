@@ -5,7 +5,7 @@
 (action {@self PLAY-GAME}:?PLAY-GAME
   (construed-act play-act)
   (motor body-motor)
-  (track-skill-level [k gaming])
+  (track-skill-level gaming)
   (duration (seconds 90 min))
   (flags kind-fold)          
   (effects

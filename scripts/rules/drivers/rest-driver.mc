@@ -15,10 +15,10 @@
 
 
 (driver sleep-driver
-  (belief {@self alertness [k tired|sleepy]} {@self pain ?pain}
+  (belief {@self alertness tired|sleepy} {@self pain ?pain}
     (when (< ?pain k-rousing-pain))
     (role ?home {@self home ?home}
-      (declare-utility (flip {@self alertness [k sleepy]} crisis need) default)
+      (declare-utility (flip {@self alertness sleepy} crisis need) default)
       (effects (maintain-proposal {@self go-to-bed ?home})))))
 
 ; the mild fallback: anywhere but home with nothing else eligible -> drift home.

@@ -12,8 +12,8 @@
 (define-func shot-street-home (?n)
   (bind @nothing ?ssh-found)
   (bind 0 ?ssh-seen)
-  (for-each ?ssh-house (env-entities [k rowhouse])
-    (for-each ?ssh-unit (spatial ?ssh-house parts [k unit] /env)
+  (for-each ?ssh-house (env-entities rowhouse)
+    (for-each ?ssh-unit (spatial ?ssh-house parts unit /env)
       (if (eq ?ssh-seen ?n) (then (bind ?ssh-unit ?ssh-found)))
       (bind (+ ?ssh-seen 1) ?ssh-seen)))
   (check (substantial ?ssh-found))
@@ -22,11 +22,11 @@
 (define-func shot-street-startup ()
   (seed_property)
   (name-land "St-Rêvier")
-  (head (env-entities [k street])): ?main-street
-  (build-terrace [k rowhouse] k-shot-street-terrace-houses ?main-street k-shot-street-clearance-m
+  (head (env-entities street)): ?main-street
+  (build-terrace rowhouse k-shot-street-terrace-houses ?main-street k-shot-street-clearance-m
                  k-shot-street-radius-m "Quarry Lane")
   (number-streets)
-  (setup-cast witness (make-named-human (shot-street-home 0) [k female] [n Ada Burton]))
-  (setup-cast constable (make-named-human (shot-street-home 1) [k male] [n Clement Aubin]))
-  (setup-cast brother (make-named-human (shot-street-home 2) [k male] [n Pierre Le Maistre]))
+  (setup-cast witness (make-named-human (shot-street-home 0) female [n Ada Burton]))
+  (setup-cast constable (make-named-human (shot-street-home 1) male [n Clement Aubin]))
+  (setup-cast brother (make-named-human (shot-street-home 2) male [n Pierre Le Maistre]))
   (initialize-minds))

@@ -20,14 +20,14 @@
   (duration (seconds 5 min))
   (effects
     (spatial @self space /env): ?kitchen
-    (check (is-a ?kitchen [k kitchen]))
+    (check (is-a ?kitchen kitchen))
     (bind 0 ?pile)
-    (for-each ?pile_cand (spatial ?kitchen contents [k pile] /env)
-      (if (attr-is ?pile_cand content-kind [k food])
+    (for-each ?pile_cand (spatial ?kitchen contents pile /env)
+      (if (attr-is ?pile_cand content-kind food)
           (then (bind ?pile_cand ?pile))))
     (if (not ?pile)
-        (then (create-entity [k pile] ?spot): ?pile
-              (set-attr ?pile content-kind [k food])
+        (then (create-entity pile ?spot): ?pile
+              (set-attr ?pile content-kind food)
               (set-attr ?pile count 0)))
     (set-attr ?pile count (+ (attr ?pile count) ?basket))
     ; What the household eats until the next basket: one dish, drawn afresh each time it is filled.

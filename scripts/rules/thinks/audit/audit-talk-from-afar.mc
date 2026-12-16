@@ -15,7 +15,7 @@
   (when (and (presented-lod)
              (none {@self WALK|RUN ?})
              (is-object ?audience)
-             (is-a ?audience [k human])
+             (is-a ?audience human)
              (in-same-talk @self ?audience)
              (unsubstantial (caused-by ?part {@self take-up ? /ever}))
              (> (elapsed /seconds ?part) k-talk-spot-grace-s)

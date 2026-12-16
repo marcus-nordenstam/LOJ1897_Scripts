@@ -18,7 +18,7 @@
 
   (effects
     (check (spatial @self can-reach ?working-stack /env))
-    (create-entity [k stack] ?where): ?done
+    (create-entity stack ?where): ?done
     (cond
       (case (substantial ?done)
         (observe ?done)

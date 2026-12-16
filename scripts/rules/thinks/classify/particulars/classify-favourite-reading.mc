@@ -4,14 +4,14 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-favourite-reading
-  (belief {@self like|adore|dislike|detest [k sermon-book|romance-novel|adventure-novel|detective-novel|scientific-romance|penny-dreadful|poetry-book|almanac]}
+  (belief {@self like|adore|dislike|detest sermon-book|romance-novel|adventure-novel|detective-novel|scientific-romance|penny-dreadful|poetry-book|almanac}
     (effects
       (mint-argmax {@self favourite} k-favourite-warmth-min @nothing
-        [k sermon-book]        (stance [k sermon-book] [k warmth])
-        [k romance-novel]      (stance [k romance-novel] [k warmth])
-        [k adventure-novel]    (stance [k adventure-novel] [k warmth])
-        [k detective-novel]    (stance [k detective-novel] [k warmth])
-        [k scientific-romance] (stance [k scientific-romance] [k warmth])
-        [k penny-dreadful]     (stance [k penny-dreadful] [k warmth])
-        [k poetry-book]        (stance [k poetry-book] [k warmth])
-        [k almanac]            (stance [k almanac] [k warmth])))))
+        sermon-book        (stance sermon-book warmth)
+        romance-novel      (stance romance-novel warmth)
+        adventure-novel    (stance adventure-novel warmth)
+        detective-novel    (stance detective-novel warmth)
+        scientific-romance (stance scientific-romance warmth)
+        penny-dreadful     (stance penny-dreadful warmth)
+        poetry-book        (stance poetry-book warmth)
+        almanac            (stance almanac warmth)))))

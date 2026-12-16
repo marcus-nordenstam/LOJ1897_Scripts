@@ -9,7 +9,7 @@
 
 ; The fog's strength and what it leaves of a look in the day, as LOJ tables/sight-conditions.mc
 ; has it.
-(define-const k-weather-fog [k heavy])
+(define-const k-weather-fog heavy)
 (define-const k-weather-fog-sight 0.2)
 
 ; The region ?home's building stands in carries the fog.
@@ -22,7 +22,7 @@
 (define-func weather-stand-outside (?man ?home)
   (spatial ?home building /env): ?house
   (spatial ?house space /env): ?street
-  (check (is-a ?street [k exterior-space]))
+  (check (is-a ?street exterior-space))
   (relocate ?man (travel-spot ?street)))
 
 ; (weather-held ?strength) - in a mind: @self has held that his region's fog is ?strength.
@@ -32,7 +32,7 @@
 
 ; (weather-outdoors ?body) - ?body stands out of doors.
 (define-func weather-outdoors (?body)
-  (not (is-a (spatial ?body space /env) [k interior-space])))
+  (not (is-a (spatial ?body space /env) interior-space)))
 
 ; (weather-sight-law ?body) - in a mind: what the fog and the light leave of @self's look at ?body,
 ; where both stand now. Between two men indoors all of it; at a man in a lit room from out of doors a
@@ -56,11 +56,11 @@
 (define-func weather-startup ()
   (seed_property)
   (talk-first-home): ?home
-  (make-human ?home [k lower] [k male]): ?lodger
+  (make-human ?home lower male): ?lodger
   (setup-cast lodger ?lodger)
-  (make-human ?home [k lower] [k female]): ?cook
+  (make-human ?home lower female): ?cook
   (setup-cast cook ?cook)
-  (make-human ?home [k lower] [k male]): ?walker
+  (make-human ?home lower male): ?walker
   (setup-cast walker ?walker)
   (weather-fog-over ?home)
   (weather-stand-outside ?walker ?home)

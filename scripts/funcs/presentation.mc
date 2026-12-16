@@ -34,16 +34,16 @@
   (fields gender class file)
 
   ; -- female (only FM_LowClass / FM_MidClass spawns exist; upper borrows MidClass) --
-  (record [k female] [k upper]  "FM_MidClass_01.spawn")
-  (record [k female] [k middle] "FM_MidClass_02.spawn")
-  (record [k female] [k lower]  "FM_LowClass_01.spawn")
-  (record [k female] any                        "FM_LowClass_01.spawn")
+  (record female upper  "FM_MidClass_01.spawn")
+  (record female middle "FM_MidClass_02.spawn")
+  (record female lower  "FM_LowClass_01.spawn")
+  (record female any                        "FM_LowClass_01.spawn")
 
   ; -- male --
-  (record [k male]   [k upper]  "Male_Medium_UpperClass_01.spawn")
-  (record [k male]   [k middle] "Male_Medium_MiddleClass_01.spawn")
-  (record [k male]   [k lower]  "Male_Medium_WorkingClass_01.spawn")
-  (record [k male]   any                        "Male_Medium_WorkingClass_01.spawn"))
+  (record male   upper  "Male_Medium_UpperClass_01.spawn")
+  (record male   middle "Male_Medium_MiddleClass_01.spawn")
+  (record male   lower  "Male_Medium_WorkingClass_01.spawn")
+  (record male   any                        "Male_Medium_WorkingClass_01.spawn"))
 
 ; (npc-spawn-file ?who) - the character .spawn ?who renders as: the one a setup
 ; dressed him in with (setup-spawn-file ?who "<name>.spawn"), else by gender and
@@ -73,9 +73,9 @@
 ; asks once as it presents him, and whatever he does not hold leaves the dial at an average speaker's.
 (define-table speech_style_by_class
   (fields class lips jaw)
-  (record [k upper]  1.15 0.9)
-  (record [k middle] 1.0  1.0)
-  (record [k lower]  0.85 1.05))
+  (record upper  1.15 0.9)
+  (record middle 1.0  1.0)
+  (record lower  0.85 1.05))
 
 (define-const k-average-speech-dial 1.0)
 (define-const k-speech-dial-min 0.5)
@@ -105,12 +105,12 @@
   (bind (any {@self job ?}) ?scs-held)
   (bind (flip (is-belief ?scs-held) ?scs-held.target @nothing) ?scs-job)
   (cond (case (not (is-object ?scs-job)) 0.0)
-        (case (or (is-a ?scs-job [k performer]) (is-a ?scs-job [k priest]) (is-a ?scs-job [k preacher])
-                  (is-a ?scs-job [k lecturer]) (is-a ?scs-job [k professor]) (is-a ?scs-job [k teacher])
-                  (is-a ?scs-job [k solicitor]))
+        (case (or (is-a ?scs-job performer) (is-a ?scs-job priest) (is-a ?scs-job preacher)
+                  (is-a ?scs-job lecturer) (is-a ?scs-job professor) (is-a ?scs-job teacher)
+                  (is-a ?scs-job solicitor))
               ?oratory)
-        (case (or (is-a ?scs-job [k factory-worker]) (is-a ?scs-job [k farmer]) (is-a ?scs-job [k gardener])
-                  (is-a ?scs-job [k lamplighter]) (is-a ?scs-job [k vagrant]))
+        (case (or (is-a ?scs-job factory-worker) (is-a ?scs-job farmer) (is-a ?scs-job gardener)
+                  (is-a ?scs-job lamplighter) (is-a ?scs-job vagrant))
               ?manual)
         (else 0.0)))
 
@@ -133,7 +133,7 @@
   (any {@self assertiveness ?sj-assert=0.5})
   (any {@self enthusiasm ?sj-enthused=0.5})
   (any {@self withdrawal ?sj-withdrawn=0.5})
-  (bind (clamp (* (flip (eq ?sj-sex [k female]) k-female-speech-jaw 1.0)
+  (bind (clamp (* (flip (eq ?sj-sex female) k-female-speech-jaw 1.0)
                   (+ (speech-class-jaw)
                      (speech-calling-shift k-oratory-speech-jaw k-manual-speech-jaw)
                      (* k-temperament-speech-gain (+ (- ?sj-assert 0.5) (- ?sj-enthused 0.5) (- 0.5 ?sj-withdrawn)))))
@@ -225,7 +225,7 @@
 ; (openable-target ?thing) - what the player's aim at ?thing opens or closes: a door-leaf's
 ; double-door, else ?thing. The host hands it to openable-hint, openable-act and the act.
 (define-func /openable-target openable-target (?thing)
-  (flip (is-a ?thing [k door-leaf]) (spatial ?thing parent /env) ?thing))
+  (flip (is-a ?thing door-leaf) (spatial ?thing parent /env) ?thing))
 
 ; (openable-in-reach ?thing) - ?thing swings or slides and @self can reach it: the
 ; precondition OPEN and CLOSE check, asserted here by their proposer, the player's aim.
@@ -239,8 +239,8 @@
 ; of the attrs behind it.
 (define-func /openable-hint openable-hint (?thing)
   (cond (case (not (openable-in-reach ?thing)) @false)
-        (case (eq (attr ?thing lock-status) [k locked]) "Locked")
-        (case (eq (attr ?thing opening-status) [k shut]) "Open")
+        (case (eq (attr ?thing lock-status) locked) "Locked")
+        (case (eq (attr ?thing opening-status) shut) "Open")
         (else "Close")))
 
 ; (openable-act ?thing) - the act the host starts on ?thing when the player asks: OPEN on a
@@ -248,20 +248,20 @@
 ; nothing.
 (define-func /openable-act openable-act (?thing)
   (cond (case (not (openable-in-reach ?thing)) @false)
-        (case (eq (attr ?thing lock-status) [k locked]) @false)
-        (case (eq (attr ?thing opening-status) [k shut]) "OPEN")
+        (case (eq (attr ?thing lock-status) locked) @false)
+        (case (eq (attr ?thing opening-status) shut) "OPEN")
         (else "CLOSE")))
 
 ; ?thing swings or slides: a movable barrier or a drawer.
 (define-func articulated (?thing)
-  (or (is-a ?thing [k door]) (is-a ?thing [k window]) (is-a ?thing [k drawer])))
+  (or (is-a ?thing door) (is-a ?thing window) (is-a ?thing drawer)))
 
 ; How hard the rain the host shows falls, 0 for none to 1 for the heaviest, by the strength of the
 ; rain a region holds. A strength no row names shows none.
 (define-table rain_presented (fields strength amount)
-  (record [k light] 0.3)
-  (record [k medium-strength] 0.6)
-  (record [k heavy] 1.0))
+  (record light 0.3)
+  (record medium-strength 0.6)
+  (record heavy 1.0))
 
 (define-const k-no-rain-presented 0.0)
 
@@ -312,7 +312,7 @@
 ; (road-underfoot ?who) - the road, street, lane or row ?who stands on; @nothing off every one.
 (define-func road-underfoot (?who)
   (bind @nothing ?ru-road)
-  (for-each ?ru-each (env-entities [k way])
+  (for-each ?ru-each (env-entities way)
     (if (<= (distance ?ru-each ?who) k-on-road-m)
       (then
         (bind ?ru-each ?ru-road)
@@ -343,7 +343,7 @@
   (bind @nothing ?sp-next)
   (bind (not (substantial ?after)) ?sp-passed)
   (for-each ?sp-thing (spatial ?holder grip /env)
-    (if (and ?sp-passed (not (is-a ?sp-thing [k pile])))
+    (if (and ?sp-passed (not (is-a ?sp-thing pile)))
         (then (bind ?sp-thing ?sp-next) (break)))
     (if (eq ?sp-thing ?after) (then (bind @true ?sp-passed))))
   ?sp-next)
@@ -365,7 +365,7 @@
 ; (carry-arm-act ?thing) - the arm act that holds ?thing out in its hand: a lantern up and forward,
 ; anything else low and forward.
 (define-func /carry-arm-act carry-arm-act (?thing)
-  (flip (is-a ?thing [k lantern]) "ARM-HIGH-FORWARD" "ARM-LOW-FORWARD"))
+  (flip (is-a ?thing lantern) "ARM-HIGH-FORWARD" "ARM-LOW-FORWARD"))
 
 ; (hand-held ?hand) - the thing ?hand grips, @nothing while it is empty.
 (define-func hand-held (?hand)
@@ -432,5 +432,5 @@
 ; him of ?speaker's ?label: his name or job as he introduces himself, or what he answers the player
 ; asked of it. The host keeps what the player learns, and shows nothing of a man he has not learned.
 (define-func /told-player told-player (?speaker ?msg ?label)
-  (cond (case (matches ?msg (formulaic [k self-introduction] ?..)) (introduced ?msg ?label))
+  (cond (case (matches ?msg (formulaic self-introduction ?..)) (introduced ?msg ?label))
         (else (answered-player ?speaker ?msg ?label))))

@@ -6,8 +6,8 @@
 
 (define-func talk-first-home ()
   (bind @nothing ?home)
-  (for-each ?house (env-entities [k residential-building])
-    (head (spatial ?house parts [k unit] /env)): ?unit
+  (for-each ?house (env-entities residential-building)
+    (head (spatial ?house parts unit /env)): ?unit
     (if (substantial ?unit) (then (bind ?unit ?home) (break))))
   (check (substantial ?home))
   ?home)
@@ -21,8 +21,8 @@
 (define-func talk-far-home (?near)
   (bind @nothing ?far)
   (bind 0.0 ?far-m)
-  (for-each ?house (env-entities [k residential-building])
-    (head (spatial ?house parts [k unit] /env)): ?unit
+  (for-each ?house (env-entities residential-building)
+    (head (spatial ?house parts unit /env)): ?unit
     (if (substantial ?unit)
         (then
           (distance (spatial ?unit bounds /env) (spatial ?near bounds /env)): ?unit-m
@@ -33,17 +33,17 @@
 ; (talk-household ?home) - everyone under ?home's roof knows every other one by name, and
 ; that they share the home.
 (define-func talk-household (?home)
-  (for-each ?ch-a (env-entities [k human])
+  (for-each ?ch-a (env-entities human)
     (if (spatial ?ch-a unit ?home /env)
         (then
-          (for-each ?ch-b (env-entities [k human])
+          (for-each ?ch-b (env-entities human)
             (if (and (neq ?ch-a ?ch-b) (spatial ?ch-b unit ?home /env))
                 (then (seed-housemate-half ?ch-a ?ch-b))))))))
 
 ; (talk-found-households ?home) - everyone under ?home's roof belongs to its household, as the
 ; town's bring-up seats them: its cook is the one its members know to ask when supper is.
 (define-func talk-found-households (?home)
-  (for-each ?tfh (env-entities [k human])
+  (for-each ?tfh (env-entities human)
     (if (spatial ?tfh unit ?home /env)
         (then (found-household ?tfh)))))
 
@@ -61,7 +61,7 @@
 ; ?asker wonders what it is: a question he will seek her out to ask.
 (define-func talk-wonder-life-aim (?asker ?other)
   (enter-mind ?other)
-  (begin-belief {@self life-aim [k respectability-aim]})
+  (begin-belief {@self life-aim respectability-aim})
   (exit-mind)
   (enter-mind ?asker)
   (observe ?other): ?cwl-other
@@ -99,7 +99,7 @@
 ; (knows-supper-hour) - in a mind: @self knows when his home's supper is held.
 (define-func knows-supper-hour ()
   (any {@self home ?ksh-home})
-  (meal-known [k supper] ?ksh-home))
+  (meal-known supper ?ksh-home))
 
 ; (spoken-over) - in a mind: the lines two different men said to @self at once, each pair counted
 ; from both of its lines. A jump-clock line lasts exactly one second, so two that overlap end in
@@ -139,7 +139,7 @@
 ; knows that one by the look he had there. A belief seeded before the run is not born in it, so the
 ; news the speech-value reflex would mint is seeded with it.
 (define-func talk-engage (?who ?home ?gender)
-  (make-human ?home [k lower] ?gender): ?ce-other
+  (make-human ?home lower ?gender): ?ce-other
   (spatial ?ce-other space /env): ?ce-other-room
   (relocate ?ce-other (find-spot ?ce-other [/on_floor_of (spatial ?who space /env)] [/near ?who]))
   (enter-mind ?who)
@@ -153,7 +153,7 @@
 ; away, gave his account of what drew him.
 (define-func left-talk (?who)
   (enter-mind ?who)
-  (bind (substantial (any {@self SAY (formulaic [k leave-taking] ?..) ? /past})) ?left)
+  (bind (substantial (any {@self SAY (formulaic leave-taking ?..) ? /past})) ?left)
   (exit-mind)
   ?left)
 

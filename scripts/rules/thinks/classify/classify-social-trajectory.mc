@@ -17,6 +17,6 @@
         (+ (* 0.5 ?prestige)
            (* 0.5 ?wealth)
            (* -1.0  ?breeding))
-        [k rising]    0.15
-        [k stable-trajectory]    -0.15
-        [k declining] -2))))
+        rising    0.15
+        stable-trajectory    -0.15
+        declining -2))))

@@ -18,14 +18,14 @@
     (bind (trait-deviation ?politeness) ?politeness-deviation)
 
     (effects
-      (mint-argmax {@self talk-role} k-voice-argmax-floor [k explainer-role]
-        [k explainer-role]
+      (mint-argmax {@self talk-role} k-voice-argmax-floor explainer-role
+        explainer-role
           (* 2.0 ?intellect-deviation)
-        [k storyteller-role]
+        storyteller-role
           (+ (* 2.0 (trait-deviation ?enthusiasm)) ?assertiveness-deviation)
-        [k harmonizer-role]
+        harmonizer-role
           (+ (* 2.0 ?compassion-deviation) ?politeness-deviation)
-        [k challenger-role]
+        challenger-role
           (- (- ?intellect-deviation (* 2.0 ?compassion-deviation)) ?politeness-deviation)
-        [k authority-role]
+        authority-role
           (+ (* 2.0 (trait-deviation ?narcissism)) ?assertiveness-deviation)))))

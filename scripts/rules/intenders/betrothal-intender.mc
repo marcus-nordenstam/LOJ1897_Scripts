@@ -18,15 +18,15 @@
   ;; omniscient public reading), her availability as his own belief
   ;; ((any {?bride <label> ?}), permissive on the unknown).
   (belief {@self class-situation ?my-class}
-              {@self age-band [k young-adult|middle-aged|mature|elderly]}
-              {@self gender [k male]}
+              {@self age-band young-adult|middle-aged|mature|elderly}
+              {@self gender male}
               -{@self spouse ?}
-              -{@self repute [k scandalous]}
-              -{@self repute [k disreputable]}
+              -{@self repute scandalous}
+              -{@self repute disreputable}
               {@self age-band ?peer_band}
-    (role ?bride {?bride isa [k human], condition [k alive]}
-                 {?bride gender [k female]}
-                 {?bride age-band [k young-adult|middle-aged|mature|elderly]}
+    (role ?bride {?bride isa human, condition alive}
+                 {?bride gender female}
+                 {?bride age-band young-adult|middle-aged|mature|elderly}
                  -{?bride spouse|lover ?}
                  ;; Not already spoken-for (he avoids a woman he KNOWS is engaged or
                  ;; attached; a secret he has not heard does not stop the match).
@@ -34,9 +34,9 @@
                  (or -{@self fiancee ?} {@self fiancee ?bride})
                  {@self fancy|desire|crave ?bride}:?fancy
                  ;; A fallen woman (divorced for adultery) is shut out absolutely.
-                 -{?bride prototype [k fallen-woman]}
-                 -{?bride repute [k scandalous]}
-                 -{?bride repute [k disreputable]}
+                 -{?bride prototype fallen-woman}
+                 -{?bride repute scandalous}
+                 -{?bride repute disreputable}
                  ;; (The chastity gate lives in (when) - per-observer, a count of the
                  ;; liaisons the groom himself has heard of; the (not (believes
                  ;; {?bride lover ?})) filter above already bars a known ONGOING lover.)
@@ -54,7 +54,7 @@
 
       ;; A lover of his own station keeps him out of the arranged market: such pairs wed
       ;; via love-match.
-      (role -?lover [k human] {@self lover ?lover} {?lover class-situation ?my-class})
+      (role -?lover ^human {@self lover ?lover} {?lover class-situation ?my-class})
 
       ;; Only the non-cacheable gates stay live: the per-groom (chance) pacing and the
       ;; per-observer chastity count.

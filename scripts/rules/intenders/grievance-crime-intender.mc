@@ -32,8 +32,8 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k humiliation|envy] ?target}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion humiliation|envy ?target}:?grievance
       {?target lover|HAVE-SEX-WITH ? /ever}
       (when (and (not (= ?target @self))
                      (latch-eval
@@ -48,8 +48,8 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k anger] ?target}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion anger ?target}:?grievance
       {?target lover|HAVE-SEX-WITH ? /ever}
       (when (and (not (= ?target @self))
                      (latch-eval
@@ -66,8 +66,8 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k humiliation|envy] ?target}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion humiliation|envy ?target}:?grievance
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
@@ -84,8 +84,8 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k humiliation] ?target}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion humiliation ?target}:?grievance
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
@@ -99,8 +99,8 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k grief] ?target}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion grief ?target}:?grievance
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
@@ -116,8 +116,8 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self aggressive-tilt ?aggressive-tilt}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k grief] ?target}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion grief ?target}:?grievance
       (when (and (not (= ?target @self))
                      (latch-eval
                          (chance (* (crime-scale)
@@ -133,8 +133,8 @@
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
-    (role ?target {?target isa [k human], condition [k alive]}
-      {@self emotion [k fear] ?target}:?grievance
+    (role ?target {?target isa human, condition alive}
+      {@self emotion fear ?target}:?grievance
       -{?target terms @self ?}
       (when (and (not (= ?target @self))
                      (latch-eval

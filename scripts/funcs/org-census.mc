@@ -10,7 +10,7 @@
 
 (define-func count-orgs-isa (?kind)
   (bind 0 ?n)
-  (for-each ?art (env-entities [k articles-of-incorporation])
+  (for-each ?art (env-entities articles-of-incorporation)
     (doc-table-match (attr ?art writing) articles_doc_table [/org-kind ?coi-kind])
     (if (is-a ?coi-kind ?kind) (then (+= ?n 1))))
   ?n)
@@ -35,7 +35,7 @@
 
 (define-func headless-charter (?kind)
   (bind @nothing ?found)
-  (for-each ?art (env-entities [k articles-of-incorporation])
+  (for-each ?art (env-entities articles-of-incorporation)
     (doc-table-match (attr ?art writing) articles_doc_table [/org-kind ?hc-kind] [/owners ?hc-owners])
     (if (and (is-a ?hc-kind ?kind) (nothing ?hc-owners))
       (then
@@ -48,7 +48,7 @@
 ; re-point its records.
 (define-func building-at (?address)
   (bind @nothing ?found)
-  (for-each ?b (env-entities [k building])
+  (for-each ?b (env-entities building)
     (if (= (address-premises (attr ?b address)) (address-premises ?address))
       (then
         (bind ?b ?found)

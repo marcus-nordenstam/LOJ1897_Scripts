@@ -6,7 +6,7 @@
 
 ; ?belief is an act - a task or an action - rather than a state.
 (define-func is-act (?belief)
-  (is-a ?belief.label [k act]))
+  (is-a ?belief.label act))
 
 ; ?act is the top of its chain as the man holds it: no act of its actor's is among its causes - the
 ; drink, not the grasp the drink explains.
@@ -222,7 +222,7 @@
   (bind (msg /utterable /reply ?riders) ?told)
   (bind (eq (msg-rider ?told aspect) progressive) ?progressive)
   (bind (eq (msg-rider ?told aspect) narrative) ?narrative)
-  (bind (formulaic /reply [k only-told-response]) ?only)
+  (bind (formulaic /reply only-told-response) ?only)
   (bind @nothing ?after)
   (bind 0 ?ties)
   (bind 0 ?beats)
@@ -285,7 +285,7 @@
 ; Pike, in a pool of blood, pickaxe in his back".
 (define-func scene-beat (?said ?act ?scene)
   (bind (clausify ?act) ?found)
-  (bind (formulaic [k with-scene] ?found) ?with)
+  (bind (formulaic with-scene ?found) ?with)
   (for-each ?state ?scene
     (bind (add-func-arg ?with (clausify ?state)) ?with))
   (msg ?with))
@@ -303,7 +303,7 @@
 (define-func purposed-beat (?said ?act ?purpose)
   (bind (clausify ?act) ?walk)
   (bind (clausify ?purpose) ?for)
-  (bind (msg (formulaic [k in-order-to] ?walk ?for)) ?beat)
+  (bind (msg (formulaic in-order-to ?walk ?for)) ?beat)
   (flip (eq (msg-rider ?said aspect) progressive) (set-msg-rider ?beat aspect progressive) ?beat))
 
 ; @self saw ?act with his own eyes: one of its sources is his sight.
@@ -341,7 +341,7 @@
 (define-func or-absent (?told ?where ?when)
   (cond (case (substantial ?told) ?told)
         (case (substantial (any <at @self ?where ?when>)) @nothing)
-        (case (substantial (any <whereabouts @self ?when>)) (formulaic [k wasnt-there-response]))
+        (case (substantial (any <whereabouts @self ?when>)) (formulaic wasnt-there-response))
         (else @unknown)))
 
 ; What ?who was doing or did during ?when, his acts ?doing describes at the top of their chains, told
@@ -359,7 +359,7 @@
 ; to do then (or-habit).
 (define-func or-idle (?told ?who ?when)
   (cond (case (substantial ?told) ?told)
-        (case (substantial (any <doing ?who ?when (where (saw-it @o))>)) (formulaic [k idle-response] ?who))
+        (case (substantial (any <doing ?who ?when (where (saw-it @o))>)) (formulaic idle-response ?who))
         (else (or-habit ?who ?when))))
 
 ; Where ?who was during ?when, the place ?whereabouts describes, else what ?who is wont to do then
@@ -408,7 +408,7 @@
   (for-each ?habit ?habits
     (if (and ?elsewhere (spatial ?mine building ?habit.target))
         (then (bind @false ?elsewhere))))
-  (bind (flip ?elsewhere [k wasnt-there-habit-response] [k dont-know-habit-response]) ?opener)
+  (bind (flip ?elsewhere wasnt-there-habit-response dont-know-habit-response) ?opener)
   (bind (formulaic /reply ?opener) ?said)
   (bind 0 ?told)
   (for-each ?habit ?habits
@@ -431,21 +431,21 @@
           (bind (beat-source-line ?beat) ?told)
           (if (is-belief ?told)
               (then (bind ?told ?source) (break))))))
-  (if (and ?own (matches ?that.target (formulaic [k only-told-response] ?..)))
+  (if (and ?own (matches ?that.target (formulaic only-told-response ?..)))
       (then (for-each ?told (beliefs-saying (nth k-formulaic-payload-field ?that.target))
               (bind (told-line ?told) ?source)
               (if (is-belief ?source) (then (break))))))
   (cond (case (and (is-belief ?source) (eq ?source.subject ?asker)) (told-by-you ?source ?talk ?asked))
-        (case (is-belief ?source) (formulaic [k told-by-response] ?asked ?source.subject))
-        (case ?own (formulaic [k saw-it-response] ?asked))
+        (case (is-belief ?source) (formulaic told-by-response ?asked ?source.subject))
+        (case ?own (formulaic saw-it-response ?asked))
         (else @unknown)))
 
 ; ?asker told it him, said as the answer ?asked asks it: "You did" / "You told me", and "just now"
 ; when the line ?line was said in ?talk.
 (define-func told-by-you (?line ?talk ?asked)
   (flip (eq (said-in ?line) ?talk)
-        (formulaic [k told-by-you-response] ?asked [k just-now])
-        (formulaic [k told-by-you-response] ?asked)))
+        (formulaic told-by-you-response ?asked just-now)
+        (formulaic told-by-you-response ?asked)))
 
 ; The line that told @self the beat ?beat, or @nothing when he saw it: its [/told <line> ..] rider.
 (define-func beat-source-line (?beat)
@@ -506,7 +506,7 @@
   (bind (acts-teller-up-to ?acts [/aspect narrative] ?asker (count ?acts)) ?told)
   (bind (mourned ?acts) ?ht-dead)
   (bind (cond (case (unsubstantial ?ht-dead) ?told)
-              (else (add-func-arg ?told (msg (formulaic [k god-rest] ?ht-dead)))))
+              (else (add-func-arg ?told (msg (formulaic god-rest ?ht-dead)))))
         ?ht-told)
   (bind (came-to-tell ?ht-walk) ?ht-came)
   (bind (cond (case (or (unsubstantial ?ht-told) (unsubstantial ?ht-came)) ?ht-told)
@@ -529,8 +529,8 @@
   (cond (case (unsubstantial ?walk) @nothing)
         (else (bind (clausify ?walk) ?ctt-went)
               (bind (clausify (walk-purpose ?walk)) ?ctt-done)
-              (bind (formulaic [k in-order-to] ?ctt-went ?ctt-done) ?ctt-came)
-              (msg (formulaic [k then] ?ctt-came)))))
+              (bind (formulaic in-order-to ?ctt-went ?ctt-done) ?ctt-came)
+              (msg (formulaic then ?ctt-came)))))
 
 ; The man @self tells of finding dead among ?acts whom he held dear, his death said with a blessing; @nothing
 ; when he found none.
@@ -539,7 +539,7 @@
   (for-each ?act ?acts
     (bind ?act.target ?found)
     (if (and (eq ?act.subject @self) (eq ?act.label DISCOVER)
-             (substantial (any {?found condition [k dead] /ever}))
+             (substantial (any {?found condition dead /ever}))
              (substantial (any {@self like|adore|love|cherish|admire|revere ?found /ever})))
         (then (bind ?found ?dear) (break))))
   ?dear)
@@ -564,12 +564,12 @@
     (bind (and (neq ?man @self) (neq ?man ?asker)) ?at-other)
     (if ?at-other (then (bind (concat ?at-all [?man]) ?at-all)))
     (if (and ?at-other (not (in-list ?at-named ?man))
-             (unsubstantial (any {?man condition [k dead] /during ?window})))
+             (unsubstantial (any {?man condition dead /during ?window})))
         (then (bind (concat ?at-men [?man]) ?at-men)
               (bind (concat ?at-acts (top-acts <doing ?man ?window>)) ?at-acts))))
   (cond (case (not (empty ?at-acts)) (acts-teller-up-to ?at-acts [] ?asker (count ?at-acts)))
         (case (not (empty ?at-men)) ?at-men)
-        (case (and ?else (not (empty ?at-all))) (formulaic [k none-else] ?at-all))
+        (case (and ?else (not (empty ?at-all))) (formulaic none-else ?at-all))
         (else @nothing)))
 
 ; (looks-teller ?asker ?asked) - "Can you describe him?": how the man ?asked means to @self looks, as he
@@ -593,17 +593,17 @@
                     (then (bind (concat ?lt-sure [?lt-said]) ?lt-sure))
                     (else (bind (concat ?lt-unsure [?lt-said]) ?lt-unsure))))))))
   (bind (sighting-light ?lt-man) ?lt-light)
-  (bind (and (substantial ?lt-light) (neq ?lt-light [k lit])) ?lt-poor)
+  (bind (and (substantial ?lt-light) (neq ?lt-light lit)) ?lt-poor)
   (bind (looks-said ?lt-sure) ?lt-made-out)
   (bind (looks-said ?lt-unsure) ?lt-looked)
   (bind (not (empty ?lt-sure)) ?lt-some-sure)
   (bind (not (empty ?lt-unsure)) ?lt-some-unsure)
   (cond (case (and (not ?lt-some-sure) (not ?lt-some-unsure)) @unknown)
-        (case (and ?lt-poor ?lt-some-sure ?lt-some-unsure) (formulaic [k made-out] ?lt-light ?lt-made-out ?lt-looked))
-        (case (and ?lt-poor ?lt-some-sure) (formulaic [k made-out] ?lt-light ?lt-made-out))
-        (case (not ?lt-some-sure) (formulaic [k looked-like] ?lt-looked))
+        (case (and ?lt-poor ?lt-some-sure ?lt-some-unsure) (formulaic made-out ?lt-light ?lt-made-out ?lt-looked))
+        (case (and ?lt-poor ?lt-some-sure) (formulaic made-out ?lt-light ?lt-made-out))
+        (case (not ?lt-some-sure) (formulaic looked-like ?lt-looked))
         (case (not ?lt-some-unsure) (msg ?lt-made-out))
-        (else (msg ?lt-made-out (formulaic [k looked-like] ?lt-looked)))))
+        (else (msg ?lt-made-out (formulaic looked-like ?lt-looked)))))
 
 ; (looks-said ?looks) - the facts of a man's looks ?looks said as one: the fact alone, else all of them.
 (define-func looks-said (?looks)
@@ -619,6 +619,6 @@
           (bind (any {(place-of ?seen) light-level ?}) ?sl-held)
           (if (is-belief ?sl-held)
               (then
-                (cond (case (eq ?sl-held.target [k unlit]) (bind [k unlit] ?sl-light))
-                      (case (neq ?sl-light [k unlit]) (bind ?sl-held.target ?sl-light))))))))
+                (cond (case (eq ?sl-held.target unlit) (bind unlit ?sl-light))
+                      (case (neq ?sl-light unlit) (bind ?sl-held.target ?sl-light))))))))
   ?sl-light)

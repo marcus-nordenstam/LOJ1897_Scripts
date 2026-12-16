@@ -17,6 +17,6 @@
   (effects
     (do
       (end-beliefs-about ?thing [/exclude condition|internment|DESTROY-ENTITY])
-      (begin-belief {?thing condition [k consumed]}))
+      (begin-belief {?thing condition consumed}))
     (destroy-entity ?thing)
     (set-outcome ?DESTROY-ENTITY /succ)))

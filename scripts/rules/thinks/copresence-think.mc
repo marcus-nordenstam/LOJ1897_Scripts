@@ -18,9 +18,9 @@
         (if (>= (hours-at (nth 0 ?shared)) k-copresence-hours)
             (then
               (for-each ?other (nth 1 ?shared)
-                (bind (stance ?other [k warmth]) ?lean)
+                (bind (stance ?other warmth) ?lean)
                 (if (and (neq ?other @self) (not (in-list ?felt ?other)) (neq ?lean 0.0)
                          (familiar ?other))
                     (then
-                      (feel-stance ?other [k warmth] (flip (> ?lean 0.0) k-copresence-warmth (- 0.0 k-copresence-warmth)))
+                      (feel-stance ?other warmth (flip (> ?lean 0.0) k-copresence-warmth (- 0.0 k-copresence-warmth)))
                       (bind (concat ?felt [?other]) ?felt))))))))))

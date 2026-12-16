@@ -34,22 +34,22 @@
 ; (table-meal-larder ?home) - the food pile in ?home's kitchen, laid in for the run: its own larder, else
 ; a new one.
 (define-func table-meal-larder (?home)
-  (spatial ?home room [k kitchen] /env): ?kitchen
+  (spatial ?home room kitchen /env): ?kitchen
   (bind @nothing ?larder)
-  (for-each ?pile (spatial ?kitchen contents [k pile] /env)
-    (if (attr-is ?pile content-kind [k food]) (then (bind ?pile ?larder))))
+  (for-each ?pile (spatial ?kitchen contents pile /env)
+    (if (attr-is ?pile content-kind food) (then (bind ?pile ?larder))))
   (if (unsubstantial ?larder)
-      (then (create-entity [k pile] ?kitchen): ?larder
-            (set-attr ?larder content-kind [k food])
+      (then (create-entity pile ?kitchen): ?larder
+            (set-attr ?larder content-kind food)
             (set-attr ?larder dish (table-sample-weighted food_particulars particular draw))))
   (set-attr ?larder count k-table-meal-larder)
   ?larder)
 
 ; (table-meal-empty-larders ?home) - every food pile in ?home's kitchen is empty.
 (define-func table-meal-empty-larders (?home)
-  (spatial ?home room [k kitchen] /env): ?kitchen
-  (for-each ?pile (spatial ?kitchen contents [k pile] /env)
-    (if (attr-is ?pile content-kind [k food]) (then (set-attr ?pile count 0)))))
+  (spatial ?home room kitchen /env): ?kitchen
+  (for-each ?pile (spatial ?kitchen contents pile /env)
+    (if (attr-is ?pile content-kind food) (then (set-attr ?pile count 0)))))
 
 ; (table-meal-diner ?man ?larder) - ?man is hungry and has seen ?larder.
 (define-func table-meal-diner (?man ?larder)
@@ -72,12 +72,12 @@
 
 ; (table-meal-guest ?man ?house) - ?man stands in ?house's kitchen.
 (define-func table-meal-guest (?man ?house)
-  (relocate ?man (find-spot ?man [/on_floor_of (spatial ?house room [k kitchen] /env)])))
+  (relocate ?man (find-spot ?man [/on_floor_of (spatial ?house room kitchen /env)])))
 
 ; (table-meal-table ?man ?other) - a dining table stands beside ?man, a part of his room, and ?other stands
 ; at it too.
 (define-func table-meal-table (?man ?other)
-  (create-entity [k dining-table] (find-spot [k dining-table] [/at_or_near ?man]) (spatial ?man space /env)): ?table
+  (create-entity dining-table (find-spot dining-table [/at_or_near ?man]) (spatial ?man space /env)): ?table
   (relocate ?other (find-spot ?other [/on_floor_of (spatial ?man space /env)] [/near ?table])))
 
 ; (table-meal-early-supper ?who ?home) - ?who knows his household's meals, its supper kept at the run's
@@ -85,34 +85,34 @@
 (define-func table-meal-early-supper (?who ?home)
   (talk-knows-mealtimes ?who ?home)
   (enter-mind ?who)
-  (o /known <occasion-at [k supper] (observe ?home)>): ?tmes-supper
+  (o /known <occasion-at supper (observe ?home)>): ?tmes-supper
   (end-belief {?tmes-supper held-on ?})
-  (begin-belief {?tmes-supper held-on (weekly [[k sunday] [k monday] [k tuesday] [k wednesday] [k thursday] [k friday] [k saturday]] #6:00 #7:00)})
+  (begin-belief {?tmes-supper held-on (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #7:00)})
   (exit-mind))
 
 (define-func table-meal-startup ()
   (seed_property)
-  (spatial (head (env-entities [k pub-building])) space /env): ?town
-  (nth 0 (env-entities [k pub-building])): ?pub
+  (spatial (head (env-entities pub-building)) space /env): ?town
+  (nth 0 (env-entities pub-building)): ?pub
   (movement-nth-home ?town 0): ?home
-  (make-human ?home [k lower] [k male]): ?householder
+  (make-human ?home lower male): ?householder
   (setup-cast householder ?householder)
-  (make-human ?home [k lower] [k male]): ?lodger
+  (make-human ?home lower male): ?lodger
   (setup-cast lodger ?lodger)
   (movement-nth-home ?town 1): ?house
-  (make-human ?house [k lower] [k female]): ?host
+  (make-human ?house lower female): ?host
   (setup-cast host ?host)
   (movement-nth-home ?town 2): ?guest-home
-  (make-human ?guest-home [k lower] [k male]): ?guest
+  (make-human ?guest-home lower male): ?guest
   (setup-cast guest ?guest)
   (movement-nth-home ?town 3): ?friend-home
-  (make-human ?friend-home [k lower] [k male]): ?friend
+  (make-human ?friend-home lower male): ?friend
   (setup-cast friend ?friend)
   (movement-nth-home ?town 4): ?diner-home
-  (make-human ?diner-home [k lower] [k male]): ?diner
+  (make-human ?diner-home lower male): ?diner
   (setup-cast diner ?diner)
   (movement-nth-home ?town 5): ?neighbour-home
-  (make-human ?neighbour-home [k lower] [k male]): ?neighbour
+  (make-human ?neighbour-home lower male): ?neighbour
   (setup-cast neighbour ?neighbour)
   (table-meal-empty-larders ?diner-home)
   (table-meal-empty-larders ?neighbour-home)
@@ -153,7 +153,7 @@
           (bind ?part.subject ?talk)
           (bind (any {?talk occasion ?}) ?within)
           (if (and (substantial (any {?talk participant ?known /ever}))
-                   (is-belief ?within) (is-a ?within.target [k meal]))
+                   (is-belief ?within) (is-a ?within.target meal))
               (then (bind @true ?found) (break))))))
   (exit-mind)
   ?found)
@@ -168,7 +168,7 @@
   (enter-mind ?man)
   (bind @false ?found)
   (for-each ?within (every {? occasion ? /ever})
-    (if (and (is-a ?within.subject [k meal]) (is-a ?within.target ?kind))
+    (if (and (is-a ?within.subject meal) (is-a ?within.target ?kind))
         (then (bind @true ?found) (break))))
   (exit-mind)
   ?found)
@@ -188,14 +188,14 @@
   (expect (table-meal-talk-within-meal ?lodger ?householder)
           "table-meal household: their talk was not started within their meal")
   (expect (table-meal-ate ?guest ?friend) "table-meal feast: a guest never ate")
-  (expect (and (table-meal-within ?guest [k wedding]) (table-meal-within ?friend [k wedding]))
+  (expect (and (table-meal-within ?guest wedding) (table-meal-within ?friend wedding))
           "table-meal feast: a guest's meal was not started within the wedding")
   (expect (had-life-aim-answer ?guest ?friend) "table-meal feast: the guest never had his answer")
   (expect (table-meal-talk-within-meal ?guest ?friend)
           "table-meal feast: their talk was not started within their meal")
   (expect (and (wedding-stayed ?guest) (wedding-stayed ?friend)) "table-meal feast: a guest left the wedding")
   (expect (table-meal-ate ?neighbour ?diner) "table-meal pub: a diner never ate")
-  (expect (and (table-meal-within ?neighbour [k shift]) (table-meal-within ?diner [k shift]))
+  (expect (and (table-meal-within ?neighbour shift) (table-meal-within ?diner shift))
           "table-meal pub: a diner's meal was not started within the shift")
   (expect (had-life-aim-answer ?neighbour ?diner) "table-meal pub: the neighbour never had his answer")
   (expect (table-meal-talk-within-meal ?neighbour ?diner)

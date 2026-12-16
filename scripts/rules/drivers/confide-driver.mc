@@ -21,7 +21,7 @@
   ; has one (the filter fire-binds the calling KIND into ?domain for the line),
   ; and has a friend to confide in.
   (belief {@self enthusiasm ?enthusiasm}
-              {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
+              {@self age-band youth|young-adult|middle-aged|mature|elderly}
               {@self calling ?domain}
               {@self friend ?}
 

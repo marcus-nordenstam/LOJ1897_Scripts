@@ -42,19 +42,19 @@
   (observe ?cook): ?c11-friend
   (debug-befriend ?c11-friend)
   (exit-mind)
-  (talk-engage ?lodger ?elsewhere [k female]))
+  (talk-engage ?lodger ?elsewhere female))
 
 (define-func c11-startup ()
   (seed_property)
   (talk-first-home): ?home
-  (make-human ?home [k lower] [k male]): ?lodger
+  (make-human ?home lower male): ?lodger
   (setup-cast lodger ?lodger)
-  (make-human ?home [k lower] [k female]): ?cook
+  (make-human ?home lower female): ?cook
   (setup-cast cook ?cook)
   (talk-far-home ?home): ?far-home
-  (make-human ?far-home [k lower] [k male]): ?lodger-u
+  (make-human ?far-home lower male): ?lodger-u
   (setup-cast lodger-u ?lodger-u)
-  (make-human ?far-home [k lower] [k female]): ?cook-u
+  (make-human ?far-home lower female): ?cook-u
   (setup-cast cook-u ?cook-u)
   (initialize-minds)
   (c11-lodgers ?home ?lodger ?cook ?far-home)

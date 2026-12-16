@@ -43,60 +43,60 @@
 
 ; BREAKFAST - at home: you breakfast in the house you woke in or not at all.
 (driver want-breakfast-driver
-  (belief {@self satiety [k hungry|famished]}
+  (belief {@self satiety hungry|famished}
     (role ?home {@self home ?home}
                 (spatial @self unit ?home)
-      (role ?breakfast [k breakfast] {?breakfast venue ?home} {?breakfast held-on ?held-on}
-        (when (meal-due ?breakfast ?held-on) (not (ate-lately [k breakfast])) (> (believed-home-food-count ?home) 0))
+      (role ?breakfast ^breakfast {?breakfast venue ?home} {?breakfast held-on ?held-on}
+        (when (meal-due ?breakfast ?held-on) (not (ate-lately breakfast)) (> (believed-home-food-count ?home) 0))
         (declare-utility (meal-utility-band) default)
         (effects
-          (maintain-proposal {@self eat [k breakfast] ?home}
-            [/activity (meal-at [k breakfast] ?home)]
-            [/cost (meal-cost [k breakfast] ?home)]
-            [/feasible (eat-affordable [k breakfast] ?home)]))))))
+          (maintain-proposal {@self eat breakfast ?home}
+            [/activity (meal-at breakfast ?home)]
+            [/cost (meal-cost breakfast ?home)]
+            [/feasible (eat-affordable breakfast ?home)]))))))
 
 ; LUNCH at the workplace - the CO-WORKER channel (eat where you stand at midday).
 (driver want-lunch-work-driver
-  (belief {@self satiety [k hungry|famished]}
+  (belief {@self satiety hungry|famished}
     (role ?job {@self job ?job}
       (role ?org {?job org ?org}           ; produced-restricted: ?org threaded off ?job
         (role ?wp {?org workplace ?wp}
                   (within-space @self ?wp)                        ; residual gate, re-checked at the when-seam
-          (when (and (hours 12 14) (not (ate-lately [k lunch])) (substantial (stowed-portion))))
+          (when (and (hours 12 14) (not (ate-lately lunch)) (substantial (stowed-portion))))
           (declare-utility (meal-utility-band) default)
           (effects
-            (maintain-proposal {@self eat [k lunch] ?wp}
-              [/activity (meal-at [k lunch] ?wp)]
-              [/cost (meal-cost [k lunch] ?wp)]
-              [/feasible (eat-affordable [k lunch] ?wp)])))))))
+            (maintain-proposal {@self eat lunch ?wp}
+              [/activity (meal-at lunch ?wp)]
+              [/cost (meal-cost lunch ?wp)]
+              [/feasible (eat-affordable lunch ?wp)])))))))
 
 ; LUNCH at home - the jobless / housewife / child midday meal, in the home's lunch.
 (driver want-lunch-home-driver
-  (belief {@self satiety [k hungry|famished]}
+  (belief {@self satiety hungry|famished}
     (role ?home {@self home ?home}
                 (spatial @self unit ?home)
-      (role ?lunch [k lunch] {?lunch venue ?home} {?lunch held-on ?held-on}
-        (when (meal-due ?lunch ?held-on) (not (ate-lately [k lunch])) (> (believed-home-food-count ?home) 0))
+      (role ?lunch ^lunch {?lunch venue ?home} {?lunch held-on ?held-on}
+        (when (meal-due ?lunch ?held-on) (not (ate-lately lunch)) (> (believed-home-food-count ?home) 0))
         (declare-utility (meal-utility-band) default)
         (effects
-          (maintain-proposal {@self eat [k lunch] ?home}
-            [/activity (meal-at [k lunch] ?home)]
-            [/cost (meal-cost [k lunch] ?home)]
-            [/feasible (eat-affordable [k lunch] ?home)]))))))
+          (maintain-proposal {@self eat lunch ?home}
+            [/activity (meal-at lunch ?home)]
+            [/cost (meal-cost lunch ?home)]
+            [/feasible (eat-affordable lunch ?home)]))))))
 
 ; SUPPER at home - the FAMILY table, due from its lead so eat-go's travel lands the household
 ; home by the cook's hour.
 (driver want-supper-driver
-  (belief {@self satiety [k hungry|famished]}
+  (belief {@self satiety hungry|famished}
     (role ?home {@self home ?home}
-      (role ?supper [k supper] {?supper venue ?home} {?supper held-on ?held-on}
-        (when (meal-due ?supper ?held-on) (not (ate-lately [k supper])) (> (believed-home-food-count ?home) 0))
+      (role ?supper ^supper {?supper venue ?home} {?supper held-on ?held-on}
+        (when (meal-due ?supper ?held-on) (not (ate-lately supper)) (> (believed-home-food-count ?home) 0))
         (declare-utility (meal-utility-band) default)
         (effects
-          (maintain-proposal {@self eat [k supper] ?home}
-            [/activity (meal-at [k supper] ?home)]
-            [/cost (meal-cost [k supper] ?home)]
-            [/feasible (eat-affordable [k supper] ?home)]))))))
+          (maintain-proposal {@self eat supper ?home}
+            [/activity (meal-at supper ?home)]
+            [/cost (meal-cost supper ?home)]
+            [/feasible (eat-affordable supper ?home)]))))))
 
 ; PER-MEANS cost: a supper BOUGHT OUT differs from the free table not in the hunger it serves but
 ; in its own means-profile - it costs COIN, and a carrying-cash-pile too light cannot buy it
@@ -122,36 +122,36 @@
 ; supper, whose stock gate is this one's negation.
 (driver want-eat-out-pub-driver
   ; class gate = CACHED self-gate filter (the belief form, not the live conjunct).
-  (belief {@self satiety [k hungry|famished]}
-              -{@self class-situation [k upper]}
+  (belief {@self satiety hungry|famished}
+              -{@self class-situation upper}
     (role ?home {@self home ?home}
-      (role ?supper [k supper] {?supper venue ?home} {?supper held-on ?held-on}
-        (role ?venue [k pub-building] (select (score (near @self ?venue)) (policy roulette unknown-last))
-          (when (meal-due ?supper ?held-on) (and (not (ate-lately [k supper])) (eat-affordable [k supper] ?venue)
+      (role ?supper ^supper {?supper venue ?home} {?supper held-on ?held-on}
+        (role ?venue ^pub-building (select (score (near @self ?venue)) (policy roulette unknown-last))
+          (when (meal-due ?supper ?held-on) (and (not (ate-lately supper)) (eat-affordable supper ?venue)
                      (= (believed-home-food-count ?home) 0)))
           (declare-utility (meal-utility-band) default)
           (effects
-            (maintain-proposal {@self eat [k supper] ?venue}
-              [/activity (meal-at [k supper] ?venue)]
-              [/cost (meal-cost [k supper] ?venue)]
-              [/feasible (eat-affordable [k supper] ?venue)])))))))
+            (maintain-proposal {@self eat supper ?venue}
+              [/activity (meal-at supper ?venue)]
+              [/cost (meal-cost supper ?venue)]
+              [/feasible (eat-affordable supper ?venue)])))))))
 
 (driver want-eat-out-restaurant-driver
   ; upper-class only - the CACHED self-gate skips the majority (and the
   ; larder belief-fold below) with zero eval.
-  (belief {@self satiety [k hungry|famished]}
-              {@self class-situation [k upper]}
+  (belief {@self satiety hungry|famished}
+              {@self class-situation upper}
     (role ?home {@self home ?home}
-      (role ?supper [k supper] {?supper venue ?home} {?supper held-on ?held-on}
-        (role ?venue [k restaurant-building] (select (score (near @self ?venue)) (policy roulette unknown-last))
-          (when (meal-due ?supper ?held-on) (and (not (ate-lately [k supper])) (eat-affordable [k supper] ?venue)
+      (role ?supper ^supper {?supper venue ?home} {?supper held-on ?held-on}
+        (role ?venue ^restaurant-building (select (score (near @self ?venue)) (policy roulette unknown-last))
+          (when (meal-due ?supper ?held-on) (and (not (ate-lately supper)) (eat-affordable supper ?venue)
                      (= (believed-home-food-count ?home) 0)))
           (declare-utility (meal-utility-band) default)
           (effects
-            (maintain-proposal {@self eat [k supper] ?venue}
-              [/activity (meal-at [k supper] ?venue)]
-              [/cost (meal-cost [k supper] ?venue)]
-              [/feasible (eat-affordable [k supper] ?venue)])))))))
+            (maintain-proposal {@self eat supper ?venue}
+              [/activity (meal-at supper ?venue)]
+              [/cost (meal-cost supper ?venue)]
+              [/feasible (eat-affordable supper ?venue)])))))))
 
 ; (PROVISIONING - the cook keeping the kitchen larder stocked - lives in
 ; drivers/provisioning-driver.mc; the general carry-to-a-place chain in

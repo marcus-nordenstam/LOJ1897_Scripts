@@ -9,7 +9,7 @@
 
 (think aka-by-report
   (cooldown 1 d try-once)
-  (role ?object [k human] -{?object face|aka ? /maybe}
+  (role ?object ^human -{?object face|aka ? /maybe}
     (when (is-object (reported-as ?object)))
     (bind (reported-as ?object) ?man)
     (effects (begin-belief {?object aka ?man /likely}))))

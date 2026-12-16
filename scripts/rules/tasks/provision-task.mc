@@ -6,10 +6,10 @@
 
 (task {@self provision ?shop}:?provision
   (belief-timeout 2 h)
-  (tar [k shop] @object)
-  (role ?household [k household] {@self member-of ?household} <the-cooked-for-household @self>
+  (tar ^shop)
+  (role ?household ^household {@self member-of ?household} <the-cooked-for-household @self>
   (role ?home {@self home ?home}
-              (spatial ?home room [k kitchen]): ?kitchen
+              (spatial ?home room kitchen): ?kitchen
     (and
       (try
         (belief (not (spatial @self building ?shop))

@@ -21,15 +21,15 @@
   (motor body-motor)
   (duration (seconds k-admission-minutes min))
   (effects
-    (env-entities [k rowhouse]): ?homes
+    (env-entities rowhouse): ?homes
     (count ?homes): ?n
     (check (> ?n 0))
     (nth ?homes (random-int 0 (- ?n 1))): ?imm-house
-    (spatial ?imm-house parts [k unit] /env): ?imm-units
+    (spatial ?imm-house parts unit /env): ?imm-units
     (check (not (empty ?imm-units)))
     (nth ?imm-units (random-int 0 (- (count ?imm-units) 1))): ?imm-home
     (table-sample-weighted gender_dist value weight): ?gender
-    (make-human ?imm-home [k lower] ?gender): ?newcomer
+    (make-human ?imm-home lower ?gender): ?newcomer
     (check (substantial ?newcomer))
     (enter-mind ?newcomer)
     (observe ?imm-home): ?known-home

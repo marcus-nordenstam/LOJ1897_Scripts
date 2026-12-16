@@ -13,4 +13,4 @@
   (capture ?subject ?place ?when)
   (fields act venue)
   (record {?subject wander /during ?when} @nothing)
-  (record {?subject go-drink /at ?place /during ?when} [k pub-building]))
+  (record {?subject go-drink /at ?place /during ?when} pub-building))

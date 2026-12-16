@@ -40,21 +40,21 @@
   ; nobody left to ask. One man at a time.
   (preemptive-or
     (try
-      (role ?who {?who isa [k human]}
+      (role ?who {?who isa human}
                  (in-talk ?who (asking-talk ?fact))
                  (could-ask ?who ?fact)
                  (not (asked-here ?who ?find-out))
                  (select (policy first-match))
         (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
     (try
-      (role ?who {?who isa [k human]}
+      (role ?who {?who isa human}
                  (could-ask ?who ?fact)
                  (not (sought-in-vain ?who ?find-out))
                  (not (asked-here ?who ?find-out))
                  (select (score (near @self ?who)) (policy argmax unknown-last))
         (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
     (try
-      (role -?who {?who isa [k human]}
+      (role -?who {?who isa human}
                   (could-ask ?who ?fact)
                   (not (sought-in-vain ?who ?find-out)))
       (effects (set-outcome ?find-out /fail)))))

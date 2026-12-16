@@ -15,14 +15,14 @@
 ; {@self duty-to ?org <duty>} carries it, and behaviour dispatches on it by equality.
 (define-table org_duties
   (fields kind duty)
-  (record (kind [k org]) (duty [k dismiss]))
-  (record (kind [k org]) (duty [k promote-staff]))
-  (record (kind [k org]) (duty [k recruit-staff])))
+  (record (kind org) (duty dismiss))
+  (record (kind org) (duty promote-staff))
+  (record (kind org) (duty recruit-staff)))
 
 (define-table level_rank
   (fields level rank)
-  (record (level [k trainee])    (rank 0))
-  (record (level [k apprentice]) (rank 1))
-  (record (level [k junior])     (rank 2))
-  (record (level [k regular])    (rank 3))
-  (record (level [k senior])     (rank 4)))
+  (record (level trainee)    (rank 0))
+  (record (level apprentice) (rank 1))
+  (record (level junior)     (rank 2))
+  (record (level regular)    (rank 3))
+  (record (level senior)     (rank 4)))

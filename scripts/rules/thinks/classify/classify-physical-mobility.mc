@@ -19,10 +19,10 @@
 
   (and
     (try
-      (belief {@self condition [k dead]} {@self physical-mobility ?}
+      (belief {@self condition dead} {@self physical-mobility ?}
         (effects (end-belief {@self physical-mobility ?}))))
     (try
-      (belief {@self condition ?} -{@self condition [k dead]}
+      (belief {@self condition ?} -{@self condition dead}
         (effects
           (begin-belief {@self physical-mobility
-            (flip {@self awareness [k unconscious]} [k bedridden] [k mobile])}))))))
+            (flip {@self awareness unconscious} bedridden mobile)}))))))

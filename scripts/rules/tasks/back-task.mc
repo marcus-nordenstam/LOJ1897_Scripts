@@ -5,7 +5,7 @@
 
 (task {@self back ?org}:?back
   (belief-timeout 15 min)
-  (tar [k org] @object)
+  (tar ^org)
   (role ?wp {?org workplace ?wp}
     (and
       (try

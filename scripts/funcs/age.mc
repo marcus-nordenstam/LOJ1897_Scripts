@@ -32,14 +32,14 @@
 ; a loose one among adults, and that asymmetry is the whole point of the ladder.
 (define-table age_bands
   (fields band span-lo span-mid span-hi)
-  (record [k infant]       [k infant]       [k infant]       [k juvenile])
-  (record [k juvenile]     [k infant]       [k juvenile]     [k adolescent])
-  (record [k adolescent]   [k juvenile]     [k adolescent]   [k youth])
-  (record [k youth]        [k adolescent]   [k youth]        [k young-adult])
-  (record [k young-adult]  [k youth]        [k young-adult]  [k middle-aged])
-  (record [k middle-aged]  [k young-adult]  [k middle-aged]  [k mature])
-  (record [k mature]       [k middle-aged]  [k mature]       [k elderly])
-  (record [k elderly]      [k mature]       [k elderly]      [k elderly]))
+  (record infant       infant       infant       juvenile)
+  (record juvenile     infant       juvenile     adolescent)
+  (record adolescent   juvenile     adolescent   youth)
+  (record youth        adolescent   youth        young-adult)
+  (record young-adult  youth        young-adult  middle-aged)
+  (record middle-aged  young-adult  middle-aged  mature)
+  (record mature       middle-aged  mature       elderly)
+  (record elderly      mature       elderly      elderly))
 
 (define-func refresh-age (?h)
   (age (attr ?h birth-date)): ?yrs
@@ -80,7 +80,7 @@
 (define-func start-aging (?h)
   (refresh-age ?h)
   ; A man first stamped past middle age has thinned through the years before this one.
-  (thin-hair ?h (- (attr ?h age) (from-age [k middle-aged]) 1))
+  (thin-hair ?h (- (attr ?h age) (from-age middle-aged) 1))
   (attr ?h birth-date): ?bd
   (register-annual-func (month ?bd) (day ?bd) refresh-age ?h))
 
@@ -91,38 +91,38 @@
 
 ; How much hair a year older: full may begin to thin, thinning may go.
 (define-func thinned-hair (?amount)
-  (cond (case (and (eq ?amount [k full-head]) (chance k-balding-chance-per-year)) [k balding])
-        (case (and (eq ?amount [k balding]) (chance k-bald-chance-per-year)) [k bald])
+  (cond (case (and (eq ?amount full-head) (chance k-balding-chance-per-year)) balding)
+        (case (and (eq ?amount balding) (chance k-bald-chance-per-year)) bald)
         (else ?amount)))
 
 ; A man's hair after ?years more of thinning; a woman's keeps.
 (define-func thin-hair (?h ?years)
   (rng-stream looks)
-  (if (eq (attr ?h gender) [k male])
+  (if (eq (attr ?h gender) male)
       (then
         (attr ?h hair): ?hair
-        (qualities-value ?hair [k hair-amount]): ?was
+        (qualities-value ?hair hair-amount): ?was
         (bind ?was ?amount)
         (repeat (max 0 ?years)
           (bind (thinned-hair ?amount) ?amount))
         (if (not (eq ?amount ?was))
-            (then (set-attr ?h hair (refine-qualities ?hair (compose-qualities [k head-hair] ?amount))))))))
+            (then (set-attr ?h hair (refine-qualities ?hair (compose-qualities head-hair ?amount))))))))
 
 ; Facial hair of ?kind as he grows it: his head hair's colour, trimmed, bushy or waxed.
 (define-func grown-facial-hair (?h ?kind)
   (rng-stream features)
-  (cond (case (eq ?kind [k clean-shaven]) (compose-qualities ?kind))
-        (else (compose-qualities ?kind (qualities-value (attr ?h hair) [k hair-color])
+  (cond (case (eq ?kind clean-shaven) (compose-qualities ?kind))
+        (else (compose-qualities ?kind (qualities-value (attr ?h hair) hair-color)
                              (table-sample-weighted facial_hair_style_dist value weight)))))
 
 ; At each age stamp: a man's facial hair is chosen when he comes of age, from middle age his hair
 ; thins a year at a time, and his gait follows his years.
 (define-func age-looks (?h ?years)
   (rng-stream looks)
-  (if (and (eq (attr ?h gender) [k male])
-           (>= ?years (from-age [k young-adult]))
+  (if (and (eq (attr ?h gender) male)
+           (>= ?years (from-age young-adult))
            (unsubstantial (attr ?h facial-hair)))
       (then (set-attr ?h facial-hair (grown-facial-hair ?h (table-sample-weighted facial_hair_dist value weight)))))
-  (if (>= ?years (from-age [k middle-aged]))
+  (if (>= ?years (from-age middle-aged))
       (then (thin-hair ?h 1)))
   (derive-gait ?h))

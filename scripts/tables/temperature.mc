@@ -16,11 +16,11 @@
 ; The degrees the rain and the wind a region holds take off its air, by their strength. A strength no
 ; row names takes none.
 (define-table rain_chill (fields strength degrees)
-  (record [k light] 0.5)
-  (record [k medium-strength] 1.5)
-  (record [k heavy] 2.5))
+  (record light 0.5)
+  (record medium-strength 1.5)
+  (record heavy 2.5))
 
 (define-table wind_chill (fields strength degrees)
-  (record [k light] 0.5)
-  (record [k medium-strength] 1.5)
-  (record [k heavy] 3.0))
+  (record light 0.5)
+  (record medium-strength 1.5)
+  (record heavy 3.0))

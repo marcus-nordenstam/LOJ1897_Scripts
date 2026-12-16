@@ -10,8 +10,8 @@
               {@self industriousness ?industriousness}
               {@self devoutness ?devoutness}
               {@self belonging ?belonging}
-              {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
-              {@self craving [k alcohol]}
+              {@self age-band youth|young-adult|middle-aged|mature|elderly}
+              {@self craving alcohol}
     (when (>= (days-since-last <{@self go-drink /succ /ever}>:@o) 1))
     ; Withdrawal is a drive, not a trait, so escalating the band on it is legitimate.
     (declare-utility (flip (>= ?withdrawal 0.7) crisis need)
@@ -20,4 +20,4 @@
                                 (- 1.3 (* 0.6 ?devoutness))
                                 (- 1.3 (* 0.6 ?belonging))) 1.6)
                         (min (* (days-since-last-float <{@self go-drink /succ /ever}>:@o) 5.0) 45.0))))
-    (effects (maintain-proposal {@self go-drink} [/activity (held-role [k customer])]))))
+    (effects (maintain-proposal {@self go-drink} [/activity (held-role customer)]))))

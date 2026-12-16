@@ -9,19 +9,19 @@
 (task {@self take-applications ?stack}:?take-applications
   (belief-timeout 2 h)
   (aspect labour)
-  (tar @excl [k stack] @object)
+  (tar @excl ^stack)
   (and
     (try
-      (role ?spent [k application] (spatial ?spent held-by @self)
+      (role ?spent ^application (spatial ?spent held-by @self)
                                    {@self READ ?spent /succ}
         (effects (maintain-proposal {@self DESTROY-ENTITY ?spent}))))
     (try
-      (role -?application [k application] (spatial ?application held-by @self) {@self READ ?application /succ})
+      (role -?application ^application (spatial ?application held-by @self) {@self READ ?application /succ})
       (belief -{@self stack-browse ?stack ? /succ /caused_by ?take-applications}
         (effects
           (maintain-proposal
             {@self stack-browse ?stack
-              '(if (is-a .?item [k application])
+              '(if (is-a .?item application)
                    (then (if -{@self READ .?item /succ}
                              (then (bb-write .?stack-browse bbk-keep @true))
                              (else (maintain-proposal {@self DESTROY-ENTITY .?item})))))}))))

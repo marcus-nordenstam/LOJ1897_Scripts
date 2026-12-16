@@ -19,13 +19,13 @@
 
 (driver list-to-let-driver
   (cooldown 1 y try-until-succ)
-  (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
+  (belief {@self age-band young-adult|middle-aged|mature|elderly}
     ; His OWN vacant residential holdings (object-cache role over his beliefs).
     (role ?prop {@self own ?prop}
-                {?prop isa [k residential-building]}
+                {?prop isa residential-building}
                 -{@self home ?prop}            ; not where he lives
                 -{?prop tenant ?}              ; no sitting tenant
-                -{?prop availability [k for-rent]}  ; not already listed
-      (role ?stk [k for-lease-listing-stack] (select (policy first-match))
+                -{?prop availability for-rent}  ; not already listed
+      (role ?stk ^for-lease-listing-stack (select (policy first-match))
         (declare-utility errand)
         (effects (maintain-proposal {@self LET ?prop}))))))

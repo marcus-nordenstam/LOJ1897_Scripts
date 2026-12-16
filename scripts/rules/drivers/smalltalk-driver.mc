@@ -6,7 +6,7 @@
 
 (driver smalltalk-unease-driver
   (lod presented)
-  (role ?talk {?talk participant @self} {@self unease ?talk}:?unease -{@self company [k crowded]}
+  (role ?talk {?talk participant @self} {@self unease ?talk}:?unease -{@self company crowded}
     (role ?partner (bb-public-members ?talk bbk-roster)
                    (neq ?partner @self)
                    (in-talk ?partner ?talk)

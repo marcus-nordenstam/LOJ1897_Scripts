@@ -8,18 +8,18 @@
 (think pry
   (cooldown 1 m try-once)
   (rng-stream incidents)
-  (belief {@self age-band [k young-adult|middle-aged|mature|elderly]}
-    (role ?host {?host isa [k human], condition [k alive]} (spatial ?host co-located-building @self)
+  (belief {@self age-band young-adult|middle-aged|mature|elderly}
+    (role ?host {?host isa human, condition alive} (spatial ?host co-located-building @self)
                 {?host spouse ?host_spouse, gender ?host_gender}
                 (!= ?host @self)
                 (not (spatial ?host_spouse co-located-building @self))
-      (role ?visitor {?visitor isa [k human], condition [k alive]} (spatial ?visitor co-located-building @self)
+      (role ?visitor {?visitor isa human, condition alive} (spatial ?visitor co-located-building @self)
                      (!= ?visitor ?host)
                      (!= ?visitor @self)
                      (!= ?visitor ?host_spouse)
                      -{?visitor gender ?host_gender}
                      (select (policy first-match))
         (effects
-          (feel-stance ?host [k trust] (- 0.0 (* 0.4 (+ 1.0 (flip (< (stance-band ?host [k warmth]) 0.0)
-                                                                (- 0.0 (stance-band ?host [k warmth]))
+          (feel-stance ?host trust (- 0.0 (* 0.4 (+ 1.0 (flip (< (stance-band ?host warmth) 0.0)
+                                                                (- 0.0 (stance-band ?host warmth))
                                                                 0.0))))))))))

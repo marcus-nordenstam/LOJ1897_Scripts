@@ -16,12 +16,12 @@
 
 (define-func defence-startup ()
   (seed_property)
-  (nth 0 (env-entities [k pub-building])): ?pub
+  (nth 0 (env-entities pub-building)): ?pub
   (what-bar-room ?pub): ?bar
   (spatial ?pub space /env): ?town
 
   (movement-nth-home ?town 0): ?attacker-home
-  (make-human ?attacker-home [k lower] [k male]): ?attacker
+  (make-human ?attacker-home lower male): ?attacker
   (setup-cast attacker ?attacker)
   (relocate ?attacker (find-spot ?attacker [/on_floor_of ?bar]))
   (set-attr ?attacker volatility 1.0)
@@ -30,7 +30,7 @@
   (set-attr ?attacker politeness 0.0)
 
   (movement-nth-home ?town 1): ?defender-home
-  (make-human ?defender-home [k lower] [k male]): ?defender
+  (make-human ?defender-home lower male): ?defender
   (setup-cast defender ?defender)
   (defence-stand-by ?defender ?attacker ?bar)
   (set-attr ?defender volatility 1.0)
@@ -38,7 +38,7 @@
   (set-attr ?defender compassion 0.0)
 
   (movement-nth-home ?town 2): ?witness-home
-  (make-human ?witness-home [k lower] [k male]): ?witness
+  (make-human ?witness-home lower male): ?witness
   (setup-cast witness ?witness)
   (defence-stand-by ?witness ?attacker ?bar)
 
@@ -46,7 +46,7 @@
   (enter-mind ?attacker)
   (observe ?defender): ?victim
   (begin-belief {?victim name (attr ?defender name)})
-  (begin-belief {?victim job (o /invent [k factory-worker])})
+  (begin-belief {?victim job (o /invent factory-worker)})
   (exit-mind))
 
 ; Whether ?man holds his fight and his blow both as caused by violence done to him.
@@ -64,7 +64,7 @@
 (define-func defence-self-blamed (?man)
   (enter-mind ?man)
   (bind @false ?blamed)
-  (for-each ?violation (every {@self emotion [k guilt] ?})
+  (for-each ?violation (every {@self emotion guilt ?})
     (if (has-cause ?violation {@self (theme-labels violent-to) ? /ever})
         (then (bind @true ?blamed))))
   (exit-mind)
@@ -86,4 +86,4 @@
   (expect (> (acts ?defender PUNCH started) 0) "brawl: the defender never struck back")
   (expect (defence-provoked ?defender) "brawl: the defender's fight and blow do not trace to the blow")
   (expect (not (defence-self-blamed ?defender)) "brawl: the defender holds his own blows against himself")
-  (expect (defence-pressed ?witness [k anger] ?attacker) "brawl: the witness does not hold it against the attacker"))
+  (expect (defence-pressed ?witness anger ?attacker) "brawl: the witness does not hold it against the attacker"))

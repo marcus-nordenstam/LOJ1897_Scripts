@@ -20,15 +20,15 @@
 (task {@self hire-applicant ?applicant ?job}:?hire-applicant
   (belief-timeout 1 h)
   (aspect labour)
-  (track-skill-level [k personnel])
-  (tar [k human] @object)
-  (aux [k job])
+  (track-skill-level personnel)
+  (tar ^human)
+  (aux job)
   (role ?org {@self duty-to ?org recruit-staff}
     (and
       ; SIGN HIM ON: his seat is nobody's yet. HIRE writes a man standing in front of the
       ; book, so his reach is this rung's to assert.
       (try
-        (role ?applicant {?applicant isa [k human]}
+        (role ?applicant {?applicant isa human}
                          (spatial ?applicant co-located @self /env)
                          -{?applicant job ?}  ; he holds no seat I know of
                          -{? job ?job}        ; and nobody holds the one he came for
@@ -70,7 +70,7 @@
       ; is the refusal. Spoken TO the man it is meant for: a bystander hears it as news of
       ; the seat, never as his own verdict.
       (try
-        (role ?applicant {?applicant isa [k human]}
+        (role ?applicant {?applicant isa human}
                          (spatial ?applicant co-located @self /env)
                          {? job ?job}          ; somebody holds the seat he came for
                          -{?applicant job ?}   ; and it is not him
@@ -87,7 +87,7 @@
 
       ; TURNED AWAY: the refusal landed, and he knows whose the seat is.
       (try
-        (role ?applicant {?applicant isa [k human]}
+        (role ?applicant {?applicant isa human}
                          {? job ?job}
                          -{?applicant job ?}
                          -{@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}

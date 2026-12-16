@@ -18,7 +18,7 @@
   (bind (office-title ?listener) ?ro-title)
   (cond (case (unsubstantial ?ro-told) @nothing)
         (case (unsubstantial ?ro-title) (set-msg-rider ?ro-told aspect perfect))
-        (else (set-msg-rider (formulaic [k addressed] ?ro-title ?ro-told) aspect perfect))))
+        (else (set-msg-rider (formulaic addressed ?ro-title ?ro-told) aspect perfect))))
 
 ; (find-report ?find ?listener) - what @self tells ?listener of his find ?find of a dead man, by what he
 ; takes ?listener to know (crime_report_plan.md 3.2): a man ?listener knows is named, with the state he
@@ -34,13 +34,13 @@
   (bind (cond (case (substantial ?fr-bond) (clausify ?fr-bond)) (else (who-is ?dead ?listener))) ?fr-who)
   (bind (flip (eq ?fr-who @unknown) @nothing ?fr-who) ?fr-who)
   (bind (flip (substantial ?fr-place)
-              (quote {@self /past DISCOVER (o ?fr-kind {@o /pres condition [k dead]}) /at ?fr-place})
-              (quote {@self /past DISCOVER (o ?fr-kind {@o /pres condition [k dead]})}))
+              (quote {@self /past DISCOVER (o ?fr-kind {@o /pres condition dead}) /at ?fr-place})
+              (quote {@self /past DISCOVER (o ?fr-kind {@o /pres condition dead})}))
         ?fr-body)
   (cond (case (takes-to-know ?listener ?dead)
           (msg /utterable (clausify ?find) (clausify (any {?dead condition ?}))))
         (case (substantial ?fr-named)
-          (msg /utterable ?fr-body (formulaic [k identify] ?fr-named.target ?fr-who)))
+          (msg /utterable ?fr-body (formulaic identify ?fr-named.target ?fr-who)))
         (else (msg /utterable ?fr-body))))
 
 ; (held-bond ?man) - the bond @self stands or stood in to ?man, one his death ended included; @nothing
@@ -74,11 +74,11 @@
 (define-func make-crime-report (?report-crime ?within)
   (bind (bb-any ?report-crime bbk-crime-report) ?mcr-report)
   (if (and (unsubstantial ?mcr-report) (substantial (the-player)))
-      (then (bind (share-object (o /invent [k crime-report])) ?mcr-report)
+      (then (bind (share-object (o /invent crime-report)) ?mcr-report)
             (bind (observe /omniscient (the-player)) ?mcr-law)
             (begin-belief {?mcr-report participant @self})
             (begin-belief {?mcr-report participant ?mcr-law})
-            (take-role ?mcr-report [k reporter])
+            (take-role ?mcr-report reporter)
             (bb-write ?report-crime bbk-crime-report ?mcr-report)))
   ?mcr-report)
 

@@ -16,22 +16,22 @@
   (belief-timeout 30 min)
   (aspect labour)
   (lint-waive task-no-preparation)
-  (tar [k org] @object)
-  (aux [k job] @object)
+  (tar ^org)
+  (aux ^job)
   (and
     (sequence
-      (role ?board [k church-building] (select (score (near @self ?board)) (policy roulette unknown-last))
+      (role ?board ^church-building (select (score (near @self ?board)) (policy roulette unknown-last))
 
         (stage
           (effects
-            (if (not (stands [k reach] ?board))
-                (then (maintain-proposal {@self go-to ?board [k reach]})))))
+            (if (not (stands reach ?board))
+                (then (maintain-proposal {@self go-to ?board reach})))))
 
         (stage
           (effects
             (if (bb-any ?post-ad bbk-ad)
                 (then (bind (bb-read ?post-ad bbk-ad) ?ad))
-                (else (maintain-proposal {@self CREATE-ENTITY [k job-posting]}:?CREATE-ENTITY
+                (else (maintain-proposal {@self CREATE-ENTITY job-posting}:?CREATE-ENTITY
                         [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ad)
                                    (bb-write ?post-ad bbk-ad ?ad)])))))
 
@@ -64,8 +64,8 @@
         (stage
           (belief {?org employee-register ?reg})
           (effects
-            (if (not (stands [k reach] ?reg))
-                (then (maintain-proposal {@self go-to ?reg [k reach]})))))
+            (if (not (stands reach ?reg))
+                (then (maintain-proposal {@self go-to ?reg reach})))))
         (stage
           (belief {?org employee-register ?reg}
                       (spatial @self can-reach ?reg /env))
@@ -83,6 +83,6 @@
             (set-outcome ?post-ad /succ)))))
 
     (try
-      (role -?church [k church-building])
+      (role -?church ^church-building)
       (when (current-exterior @self): ?rg)
-      (effects (maintain-proposal {@self find-building [k church-building] ?rg})))))
+      (effects (maintain-proposal {@self find-building church-building ?rg})))))

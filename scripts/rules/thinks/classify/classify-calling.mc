@@ -24,9 +24,9 @@
   (belief -{@self calling ?}
 
     (role ?domain {@self interest ?domain}
-                  (or {@self skill-level ?domain [k competent]}
-                      {@self skill-level ?domain [k proficient]}
-                      {@self skill-level ?domain [k virtuoso]})
+                  (or {@self skill-level ?domain competent}
+                      {@self skill-level ?domain proficient}
+                      {@self skill-level ?domain virtuoso})
 
       (effects
         (begin-belief {@self calling ?domain})))))

@@ -6,15 +6,15 @@
     (when (poll (empty (kin-heirs))))
     (preemptive-or
       (try
-        (role ?heir {@self friend ?heir} {?heir condition [k alive]}
+        (role ?heir {@self friend ?heir} {?heir condition alive}
                     -{@self disinherit ?heir /ever}
           (select (score (+ 1.0 (dearness ?heir))))
           (effects (maintain-belief {@self duty-to ?heir write-will}))))
       (try
-        (role ?heir [k church-org] {@self member-of ?heir}
+        (role ?heir ^church-org {@self member-of ?heir}
           (effects (maintain-belief {@self duty-to ?heir write-will}))))
       (try
-        (role ?heir [k church-org]
+        (role ?heir ^church-org
           (select (policy first-match))
           (effects (maintain-belief {@self duty-to ?heir write-will})))))))
 
@@ -24,7 +24,7 @@
   (bind [] ?heirs)
   (for-each ?kin (every {@self spouse|child|sibling ?})
     (bind ?kin.target ?heir)
-    (if (and (substantial (any {?heir condition [k alive]}))
+    (if (and (substantial (any {?heir condition alive}))
              (none {@self disinherit ?heir /ever}))
         (then (bind (concat ?heirs ?heir) ?heirs))))
   ?heirs)

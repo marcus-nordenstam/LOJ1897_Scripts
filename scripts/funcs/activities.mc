@@ -68,7 +68,7 @@
 ; of each act not yet begun that would end his part in an activity, and proposes what it answers as that
 ; act's preparation, the act waiting until he has taken his leave (tasks/say-goodbye-task.mc).
 (define-func /leave-act leave-act (?activity ?act)
-  (flip (and (is-a ?activity [k talk]) (leave-due ?activity)) {@self say-goodbye ?activity ?act} @nothing))
+  (flip (and (is-a ?activity talk) (leave-due ?activity)) {@self say-goodbye ?activity ?act} @nothing))
 
 (define-func /taking-part taking-part ()
   (bind (concat (every <{@self take-part @o ?}>) (every <{@o participant @self}>)) ?tp-taken)
@@ -94,7 +94,7 @@
 ; sat down at, while both still sit at it; an exchange is part of the talk he is in while its giver
 ; and the man offered are both in it.
 (define-func /activity-parent within-activity (?activity)
-  (bind (flip (is-a ?activity [k exchange]) (what-talk @self) (started-within ?activity)) ?wa-within)
+  (bind (flip (is-a ?activity exchange) (what-talk @self) (started-within ?activity)) ?wa-within)
   (flip (and (substantial ?wa-within) (objects-in (activity-men ?activity) ?wa-within)) ?wa-within @nothing))
 
 ; (objects-in ?objects ?activity) - every one of ?objects, the args of an act or the men taking part in
@@ -116,9 +116,9 @@
   (bind (flip (is-object ?x) (tolerate (spatial ?x held-by)) @nothing) ?oi-holder)
   (cond (case (not (is-object ?x)) @true)
         (case (eq ?x @self) @true)
-        (case (is-a ?x [k human]) (takes-part ?x ?activity))
+        (case (is-a ?x human) (takes-part ?x ?activity))
         (case (eq ?x ?activity) @true)
-        (case (is-a ?x [k activity]) (started-within-of ?x ?activity))
+        (case (is-a ?x activity) (started-within-of ?x ?activity))
         (case (substantial (any {?activity ? ?x})) @true)
         (case (is-object ?oi-holder) (object-in ?oi-holder ?activity))
         (else (within-venue ?x (activity-place ?activity)))))
@@ -126,7 +126,7 @@
 ; (activity-place ?activity) - where things of ?activity lie: an occasion's place (a household's meal is held
 ; at its kitchen table, a wedding in its house), any other's venue.
 (define-func activity-place (?activity)
-  (flip (is-a ?activity [k occasion]) (occasion-place-of ?activity) (venue-of ?activity)))
+  (flip (is-a ?activity occasion) (occasion-place-of ?activity) (venue-of ?activity)))
 
 ; (started-within-of ?inner ?activity) - ?inner was started within ?activity, however deep, as @self
 ; holds it.
@@ -144,9 +144,9 @@
 (define-func within-venue (?x ?venue)
   (cond (case (unsubstantial ?venue) @false)
         (case (eq ?x ?venue) @true)
-        (case (is-a ?venue [k table]) (within-venue ?x (tolerate (spatial ?venue space))))
-        (case (is-a ?venue [k room]) (spatial ?x space ?venue))
-        (case (is-a ?venue [k exterior-space]) (spatial ?x space ?venue))
+        (case (is-a ?venue table) (within-venue ?x (tolerate (spatial ?venue space))))
+        (case (is-a ?venue room) (spatial ?x space ?venue))
+        (case (is-a ?venue exterior-space) (spatial ?x space ?venue))
         (else (within-place ?x ?venue))))
 
 ; (takes-part ?other ?activity) - ?other takes part in ?activity, as @self knows it: a talk's participant,
@@ -154,15 +154,15 @@
 ; offered; a crime report's participant, its reporter or the law; else by being where it is held
 ; (present-at).
 (define-func takes-part (?other ?activity)
-  (cond (case (is-a ?activity [k talk]) (or (in-talk ?other ?activity) (hailing-into ?other ?activity)))
-        (case (is-a ?activity [k exchange]) (in-list (exchange-men ?activity) ?other))
-        (case (is-a ?activity [k crime-report]) (substantial (any {?activity participant ?other})))
+  (cond (case (is-a ?activity talk) (or (in-talk ?other ?activity) (hailing-into ?other ?activity)))
+        (case (is-a ?activity exchange) (in-list (exchange-men ?activity) ?other))
+        (case (is-a ?activity crime-report) (substantial (any {?activity participant ?other})))
         (else (present-at ?other ?activity))))
 
 ; (activity-men ?activity) - the men taking part in ?activity as @self knows them: an exchange's by its
 ; offer record (exchange-men, funcs/exchange.mc), any other's by its participants.
 (define-func activity-men (?activity)
-  (flip (is-a ?activity [k exchange]) (exchange-men ?activity) (every <{?activity participant @o /pres}>)))
+  (flip (is-a ?activity exchange) (exchange-men ?activity) (every <{?activity participant @o /pres}>)))
 
 ; (hailing-into ?hailer ?talk) - a hail of ?hailer's stands in ?talk.
 (define-func hailing-into (?hailer ?talk)
@@ -180,7 +180,7 @@
 ; by being at the place it is held; a shift by standing within its venue.
 (define-func present-at (?other ?activity)
   (cond (case (is-table-meal ?activity) (dines-at ?other ?activity))
-        (case (is-a ?activity [k occasion]) (at-occasion-place ?other (occasion-place-of ?activity)))
+        (case (is-a ?activity occasion) (at-occasion-place ?other (occasion-place-of ?activity)))
         (else (within-venue ?other (venue-of ?activity)))))
 
 ; (make-shift ?act ?within) - the shift @self's running own act of it ?act is in, which its driver named
@@ -189,11 +189,11 @@
 ; customer's role he takes; else the one he holds a worker's role in; @nothing before he is there.
 (define-func make-shift (?act ?within)
   (bind (tolerate (spatial @self building)) ?ms-venue)
-  (bind (held-role [k worker]) ?ms-shift)
+  (bind (held-role worker) ?ms-shift)
   (if (and (not (eq ?act.label work)) (substantial ?ms-venue)
-           (activity-role-at [k shift] [k customer] ?ms-venue) (not (works-on ?ms-venue)))
-      (then (o [k shift] {@o venue ?ms-venue}): ?ms-joined
-            (take-role ?ms-joined [k customer])
+           (activity-role-at shift customer ?ms-venue) (not (works-on ?ms-venue)))
+      (then (o shift {@o venue ?ms-venue}): ?ms-joined
+            (take-role ?ms-joined customer)
             (bind ?ms-joined ?ms-shift)))
   ?ms-shift)
 
@@ -201,7 +201,7 @@
 ; shopkeeper's shop in its building).
 (define-func works-on (?venue)
   (bind @false ?works)
-  (for-each ?part (every {@self take-part ? [k worker]})
+  (for-each ?part (every {@self take-part ? worker})
     (bind (venue-of ?part.target) ?wo-venue)
     (if (and (is-object ?wo-venue) (or (eq ?wo-venue ?venue) (within-place ?wo-venue ?venue)))
         (then (bind @true ?works) (break))))

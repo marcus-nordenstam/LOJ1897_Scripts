@@ -12,7 +12,7 @@
   (flags uninterruptable)
   (flags pausing)
   (exclusive-group verbal-act)
-  (tar @excl [k human] @object)
+  (tar @excl ^human)
   (aux ?)
   ; The hail or offer it answers gone before his refusal is on his mouth, there is nothing left to turn down.
   (failure-cond (and (unsubstantial (hail-talk ?partner @self)) (unsubstantial (offer-of ?partner @self))

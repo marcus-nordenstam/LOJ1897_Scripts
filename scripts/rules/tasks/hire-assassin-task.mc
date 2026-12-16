@@ -21,11 +21,11 @@
 
 (task {@self hire-assassin ?victim}:?hire-assassin
   (belief-timeout 1 h)
-  (tar [k human] @object)
+  (tar ^human)
   (is-a kill)
   (construed-act harm-act) (theme violent-to) (contradicts life)
   (flags reportable-crime happening blackmailable)
-  (role ?killer {?killer isa [k human], condition [k alive]}
+  (role ?killer {?killer isa human, condition alive}
                 {@self acquaintance ?killer /ever}
                 (!= ?killer ?victim)
     (and

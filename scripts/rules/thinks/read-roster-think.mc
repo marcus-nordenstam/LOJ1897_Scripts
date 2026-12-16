@@ -46,7 +46,7 @@
                 (then
                   ; The roster NAMES him; the colleague object is what the workplace-social rules
                   ; role-cast on. Imagined until @self has met him, then reconciled by identity_by_name.
-                  (o [k human] ?cw-name): ?cw
+                  (o human ?cw-name): ?cw
                   (o ?jk <job-seat ?org ?line>): ?cojob
                   (begin-belief {?cojob org ?org})
                   (begin-belief {?cojob job-id ?line})

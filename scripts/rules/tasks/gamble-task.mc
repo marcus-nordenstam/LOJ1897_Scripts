@@ -4,7 +4,7 @@
 
 (task {@self gamble ?venue}:?gamble
   (belief-timeout 3 h)
-  (tar [k pub-building] @object)
+  (tar ^pub-building)
   (and
     (try
       (belief (not (spatial @self building ?venue))

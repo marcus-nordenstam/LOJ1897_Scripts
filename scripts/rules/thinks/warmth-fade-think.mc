@@ -15,12 +15,12 @@
     (effects
       (for-each ?warmth (every {@self like|adore|dislike|detest ?})
         (bind ?warmth.target ?other)
-        (if (and (is-a ?other [k human])
+        (if (and (is-a ?other human)
                  (none {@self drift-from ?other})
                  (>= (elapsed /days ?warmth) k-warmth-fade-days)
                  (not (in-contact-within ?other k-warmth-fade-days)))
             (then
-              (ease-stance ?other [k warmth])
+              (ease-stance ?other warmth)
               (begin-belief {@self drift-from ?other}))))
       (for-each ?drift (every {@self drift-from ?})
         (if (in-contact-within ?drift.target (elapsed /days ?drift))

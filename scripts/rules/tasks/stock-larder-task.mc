@@ -17,7 +17,7 @@
       (belief (spatial @self space ?kitchen)
         (when (and (provision-basket ?kitchen): ?basket
                    (> ?basket 0)))
-        (when (poll (claim (rest-spot ?kitchen [k pile]) [k pile]): ?spot))
+        (when (poll (claim (rest-spot ?kitchen pile) pile): ?spot))
         (effects (maintain-proposal {@self STOCK-LARDER ?spot ?basket}))))
     (try
       (belief (spatial @self space ?kitchen)
@@ -25,7 +25,7 @@
         (effects (set-outcome ?stock-larder /succ))))
     (try
       (belief (spatial @self space ?kitchen)
-        (when (poll (unsubstantial (claim (rest-spot ?kitchen [k pile]) [k pile]))))
+        (when (poll (unsubstantial (claim (rest-spot ?kitchen pile) pile))))
         (effects (set-outcome ?stock-larder /fail))))
     (try
       (belief {@self STOCK-LARDER ? ? /succ /caused_by ?stock-larder}

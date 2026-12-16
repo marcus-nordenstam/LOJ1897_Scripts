@@ -39,7 +39,7 @@
                 {@self fiancee ?}
     ; The jilted: the jilter's lover who is NOT the jilter's fiancee (the
     ; two-bound believes shape wedding.mc uses to recover the groom).
-    (role ?jilted {?jilted isa [k human], condition [k alive]}
+    (role ?jilted {?jilted isa human, condition alive}
                   {@self lover ?jilted}
                   -{@self fiancee ?jilted}
                   (select (policy first-match))
@@ -77,14 +77,14 @@
                 {@self lover ?}
                 -{@self fiancee|spouse ?}
     ; The lover beneath the jilter's station (at least one class below).
-    (role ?jilted {?jilted isa [k human], condition [k alive]}
+    (role ?jilted {?jilted isa human, condition alive}
                   {@self lover ?jilted}
                   ;; @self reads the jilted lover's class from his OWN belief about him
                   ;; (he knows his lover intimately, so it is banded in).
-                  (or (and {@self class-situation [k upper]}
-                           -{?jilted class-situation [k upper]})
-                      (and {@self class-situation [k middle]}
-                           {?jilted class-situation [k lower]}))
+                  (or (and {@self class-situation upper}
+                           -{?jilted class-situation upper})
+                      (and {@self class-situation middle}
+                           {?jilted class-situation lower}))
                   (select (policy first-match))
 
       ;; The chance gate is a non-belief gate, so it lives in (when); the +0.3 base keeps a

@@ -23,7 +23,7 @@
 (task {@self disinherit ?victim}:?disinherit
   (belief-timeout 1 h)
   (flags news-worthy gossip-worthy) (tell-rank 1)
-  (tar [k human] @object)
+  (tar ^human)
   (construed-act abandonment-act wrong-act) (contradicts kin-loyalty)
   (and
     ; REWRITE the will that names him, for the heir the estate now falls to.
@@ -49,5 +49,5 @@
 
     ; ABANDON: the victim died before it could be announced.
     (try
-      (role ?victim {?victim condition [k dead]}
+      (role ?victim {?victim condition dead}
         (effects (set-outcome ?disinherit /fail))))))

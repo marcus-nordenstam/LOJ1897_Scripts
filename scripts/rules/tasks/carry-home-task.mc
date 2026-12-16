@@ -30,7 +30,7 @@
   (bind @nothing ?held)
   (for-each ?cand (spatial ?who hold)
     (if (or (is-a ?cand ?ware)
-            (and (is-a ?cand [k pile]) {?cand content-kind ?ware}))
+            (and (is-a ?cand pile) {?cand content-kind ?ware}))
         (then (bind ?cand ?held)
               (break))))
   ?held)

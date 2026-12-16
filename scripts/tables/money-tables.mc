@@ -9,8 +9,8 @@
 ; is their owned business estate, not a wage. Unlisted / no job -> the lookup default 0.
 (define-table income_by_level
   (fields level          income)
-  (record [k trainee]    25)
-  (record [k apprentice] 35)
-  (record [k junior]     50)
-  (record [k regular]    65)
-  (record [k senior]     80))
+  (record trainee    25)
+  (record apprentice 35)
+  (record junior     50)
+  (record regular    65)
+  (record senior     80))

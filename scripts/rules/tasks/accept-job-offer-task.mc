@@ -17,7 +17,7 @@
 (task {@self accept-job-offer ?job}:?accept-job-offer
   (belief-timeout 1 h)
   (aspect labour)
-  (tar [k job] @object)
+  (tar ^job)
   ; The seat's org keeps its door at ?wp - where the errand goes.
   (role ?org {?job org ?org}
     (role ?wp {?org workplace ?wp}
@@ -30,7 +30,7 @@
         ; if you're at the workplace and in the same room as the recruiter, then announce
         ; yourself - who you are and what you are here for - so that the recruiter knows.
         (try
-          (role ?officer [k human] {?officer recruit-staff ?}
+          (role ?officer ^human {?officer recruit-staff ?}
                                    (spatial ?officer co-located @self)
             (belief {@self name ?myname}
                         -{@self SAY (msg {@self name ?} {@self accept-job-offer ?}) ?officer /succ /caused_by ?accept-job-offer}
@@ -47,7 +47,7 @@
         ; wait until the officer responds with who got the job
         (try
           (lint-waive say-search)
-          (role ?officer [k human] {?officer recruit-staff ?}
+          (role ?officer ^human {?officer recruit-staff ?}
                                    (spatial ?officer co-located @self)
                                    -{?officer SAY (msg {? job ?}) @self /succ}
             (belief {@self SAY (msg {@self name ?} {@self accept-job-offer ?}) ?officer /succ /caused_by ?accept-job-offer}
@@ -58,7 +58,7 @@
         ; the offer letter - level, salary, shift hours. What is his alone to know: since when,
         ; and that the premises are now his to be in.
         (try
-          (role ?officer [k human] {?officer recruit-staff ?}
+          (role ?officer ^human {?officer recruit-staff ?}
                                    {?officer SAY (msg {? job ?}) @self /succ}
             (belief {@self SAY (msg {@self name ?} {@self accept-job-offer ?}) ?officer /succ /caused_by ?accept-job-offer}
                         {@self job ?job}
@@ -72,9 +72,9 @@
         ; says so when no seat of his kind is open. The telling must be THIS errand's - a holder
         ; learned on an earlier visit is not a refusal. The offer is spent.
         (try
-          (role ?officer [k human] {?officer recruit-staff ?}
+          (role ?officer ^human {?officer recruit-staff ?}
             (belief {@self SAY (msg {@self name ?} {@self accept-job-offer ?}) ?officer /succ /caused_by ?accept-job-offer}
-              (role ?holder [k human] {?holder job ?job}:?held
+              (role ?holder ^human {?holder job ?job}:?held
                 (when (and (!= ?holder @self)
                            (not (learned-before ?held ?accept-job-offer))))
                 (effects

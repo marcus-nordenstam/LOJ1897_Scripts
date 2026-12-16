@@ -48,10 +48,10 @@
     (table-sample-weighted gender_dist value weight): ?gender
     (stand-room (spatial ?room unit /env) ?room): ?born-in
     (check (substantial ?born-in))
-    (create-entity [k human] (find-spot [k human] [/on_floor_of ?born-in] [/near @self] /env)): ?baby
+    (create-entity human (find-spot human [/on_floor_of ?born-in] [/near @self] /env)): ?baby
     (check (substantial ?baby))
     (set-attr ?baby gender ?gender)
-    (set-attr ?baby game-role [k nonplayer])
+    (set-attr ?baby game-role nonplayer)
     (seed-human-genetics ?baby ?gender @self ?father)
     (seed-handwriting ?baby @nothing @self)
     (seed-npc-habits ?baby)

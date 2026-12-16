@@ -21,6 +21,6 @@
         (+ (* 0.5 ?breeding)
            (* 0.3 ?prestige)
            (* 0.2 ?wealth))
-        [k upper]  0.70
-        [k middle] 0.40
-        [k lower]  -1))))
+        upper  0.70
+        middle 0.40
+        lower  -1))))

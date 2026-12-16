@@ -18,8 +18,8 @@
 (define-func aka-excluded (?object ?man)
   (or (identity-refuted ?object ?man)
       (and (in-sight ?object) (in-sight ?man))
-      (and (substantial (any {?object condition [k dead]})) (in-sight ?man))
-      (and (substantial (any {?man condition [k dead]})) (in-sight ?object))))
+      (and (substantial (any {?object condition dead})) (in-sight ?man))
+      (and (substantial (any {?man condition dead})) (in-sight ?object))))
 
 ; (holds-excluded-aka ?object) - one of the men @self believes ?object may be is excluded.
 (define-func holds-excluded-aka (?object)

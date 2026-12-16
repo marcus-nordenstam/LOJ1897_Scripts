@@ -5,7 +5,7 @@
 
 (task {@self give-charity ?venue}:?give-charity
   (belief-timeout 30 min)
-  (tar [k church-building] @object)
+  (tar ^church-building)
   (running-requirements (inside ?venue))
   (and
     (try

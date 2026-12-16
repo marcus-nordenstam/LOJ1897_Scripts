@@ -10,29 +10,29 @@
 
 (task {@self pay ?payee ?amount}:?pay
   (belief-timeout 5 min)
-  (tar [k human] @object)
+  (tar ^human)
   (aux ?)
   (obs)
-  (failure-cond (substantial (any {?payee condition [k dead]})))
+  (failure-cond (substantial (any {?payee condition dead})))
   (cease (clear-offer ?pay ?payee))
   (and
     (try
-      (when (and -{?payee condition [k dead]}
+      (when (and -{?payee condition dead}
                  (unsubstantial (offer-said ?payee ?pay))))
       (effects
         (bind (offer-phrase ?pay) ?offer)
         (maintain-intent {@self intent {@self SAY (formulaic /opener ?offer) ?payee}})))
     (try
-      (role ?counted [k pile] {?counted content-kind [k coin]}
+      (role ?counted ^pile {?counted content-kind coin}
                      (or (= (spatial ?counted held-by) @self)
                          (substantial (any {@self give ?counted ?payee})))
                      (select (policy first-match))
-        (when (and -{?payee condition [k dead]}
+        (when (and -{?payee condition dead}
                    (matches ?counted ?amount)))
         (effects (maintain-proposal {@self give ?counted ?payee}))))
     (try
-      (role -?coins [k pile] {?coins content-kind [k coin]} (= (spatial ?coins held-by) @self) (matches ?coins ?amount))
-      (when (and -{?payee condition [k dead]}
+      (role -?coins ^pile {?coins content-kind coin} (= (spatial ?coins held-by) @self) (matches ?coins ?amount))
+      (when (and -{?payee condition dead}
                  (none {@self give ? ?payee})))
       (effects (maintain-proposal {@self unpocket-coins (described-count ?amount)})))
     (try

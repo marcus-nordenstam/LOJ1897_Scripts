@@ -9,8 +9,8 @@
 
     (effects
       (mint-band {@self repute} (repute-fold @self)
-        [k exemplary]    0.80
-        [k respectable]  0.60
-        [k questionable] 0.40
-        [k disreputable] 0.20
-        [k scandalous]   -1))))
+        exemplary    0.80
+        respectable  0.60
+        questionable 0.40
+        disreputable 0.20
+        scandalous   -1))))

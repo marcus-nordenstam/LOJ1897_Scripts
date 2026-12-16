@@ -6,7 +6,7 @@
 ; every answered wonder does).
 ; ----------------------------------------------------------------------------
 
-(reflex {?man isa [k human]}
+(reflex {?man isa human}
   (when (and (dirty-born) (reported ?man)))
   (effects (wonder-identity ?man)))
 

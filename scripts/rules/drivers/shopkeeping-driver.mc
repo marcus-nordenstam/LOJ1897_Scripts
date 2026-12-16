@@ -8,28 +8,28 @@
 (driver plan-stocktake-driver
   (cooldown 1 m try-until-succ)
   (rng-stream behaviour)
-  (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
+  (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
     (role ?job {@self job ?job}
       (role ?org {?job org ?org}
         (role ?wp {?org workplace ?wp}
-          (when (and (is-a (what-building ?wp) [k shop])
+          (when (and (is-a (what-building ?wp) shop)
                      (>= (days-since-last <{@self STOCKTAKE /succ /ever}>:@o) 1)))
           (declare-utility duty)
           (effects (maintain-proposal {@self take-stock (what-building ?wp)})))))))
 
 ; A shop its keeper stands in with no till he knows of gets one: buyers pay into it.
 (driver plan-open-till-driver
-  (belief {@self age-band [k youth|young-adult|middle-aged|mature|elderly]}
+  (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
     (role ?job {@self job ?job}
       (role ?org {?job org ?org}
         (role ?wp {?org workplace ?wp} (within-space @self ?wp)
-          (role -?coins [k pile] {?coins content-kind [k coin]}
+          (role -?coins ^pile {?coins content-kind coin}
                             (within-space ?coins ?wp)
                             (unknown (spatial ?coins gripped-by)))
-          (when (is-a (what-building ?wp) [k shop]))
+          (when (is-a (what-building ?wp) shop))
           (declare-utility duty)
           (effects (maintain-proposal {@self open-till (what-building ?wp)})))))))
 
 ; The building ?place is, or stands in: itself for a building, else the building that holds it.
 (define-func what-building (?place)
-  (flip (is-a ?place [k building]) ?place (spatial ?place building)))
+  (flip (is-a ?place building) ?place (spatial ?place building)))

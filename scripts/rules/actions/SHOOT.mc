@@ -6,14 +6,14 @@
 
 (action {@self SHOOT ?foe}:?SHOOT
   (motor body-motor)
-  (track-skill-level [k martial])
+  (track-skill-level martial)
   (theme violent-to) (construed-act harm-act) (contradicts safety) (duration (seconds 1 min))
   (effects
     (switch (land-blow)
-      (on hit   (yield-evidence ?foe [k head] [k puncture-wound])
+      (on hit   (yield-evidence ?foe head puncture-wound)
                 (inflict-pain ?foe k-shot-hit-pain)
                 (kill-blow ?foe shoot))
-      (on graze (yield-evidence ?foe [k right-hand] [k puncture-wound])
+      (on graze (yield-evidence ?foe right-hand puncture-wound)
                 (inflict-pain ?foe k-shot-graze-pain)
                 (if (chance k-blow-succumb-prob) (then (kill-blow ?foe shoot)))))
     (set-outcome ?SHOOT /succ)))

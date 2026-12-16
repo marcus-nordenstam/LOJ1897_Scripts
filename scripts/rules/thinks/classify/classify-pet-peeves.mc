@@ -9,10 +9,10 @@
 (think classify-pet-peeves
   (and
     (try
-      (belief {@self devoutness ?devoutness} -{@self aversion [k alcoholic-drink]}
+      (belief {@self devoutness ?devoutness} -{@self aversion alcoholic-drink}
         (when (>= ?devoutness k-peeve-trait-min))
-        (effects (begin-belief {@self aversion [k alcoholic-drink]}))))
+        (effects (begin-belief {@self aversion alcoholic-drink}))))
     (try
-      (belief {@self politeness ?politeness} -{@self aversion [k slight-act]}
+      (belief {@self politeness ?politeness} -{@self aversion slight-act}
         (when (>= ?politeness k-peeve-trait-min))
-        (effects (begin-belief {@self aversion [k slight-act]}))))))
+        (effects (begin-belief {@self aversion slight-act}))))))

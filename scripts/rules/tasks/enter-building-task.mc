@@ -9,7 +9,7 @@
 (task {@self enter-building ?place}:?enter-building
   (flags happening)
   (belief-timeout 10 min)
-  (tar @excl [k building|unit] @object)
+  (tar @excl ^building|^unit)
   (preconditions (placed ?place))
   (success-cond (and (within-place @self ?place)
                      (unsubstantial (any {@self cross ? /caused_by ?enter-building}))))
@@ -20,7 +20,7 @@
                      -{@self cross ?door /fail /caused_by ?enter-building}
                      (select (score (near @self ?door)) (policy argmax unknown-last))
            (effects (maintain-proposal {@self cross ?door} /tolerate-fail))))
-    (try (belief -{@self go-to ?place [k reach] /succ /caused_by ?enter-building}
-                     -{@self go-to ?place [k reach] /fail /caused_by ?enter-building}
-           (effects (maintain-proposal {@self go-to ?place [k reach]} /tolerate-fail))))
+    (try (belief -{@self go-to ?place reach /succ /caused_by ?enter-building}
+                     -{@self go-to ?place reach /fail /caused_by ?enter-building}
+           (effects (maintain-proposal {@self go-to ?place reach} /tolerate-fail))))
     (try (effects (set-outcome ?enter-building /fail)))))
