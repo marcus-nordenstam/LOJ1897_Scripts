@@ -207,16 +207,3 @@
   (cond (case (is-kind ?mi-means) (is-a ?mi-thing ?mi-means))
         (else (has-flag ?mi-thing ?mi-means))))
 
-; Where a thing pointed at as it is said sits in its (this <thing> <kind>).
-(define-const k-pointed-thing-field 1)
-
-; (told-wrote ?speaker ?msg) - the thing the line ?msg ?speaker said where the player heard it tells him ?speaker
-; wrote: his yes to the player's asking whether he wrote it ("did you write this letter?"); @nothing for any other
-; line.
-(define-func /told-wrote told-wrote (?speaker ?msg)
-  (bind (asked-clause ?msg) ?tw-asked)
-  (cond (case (not (is-clause ?tw-asked)) @nothing)
-        (case (not (and (eq ?tw-asked.subject ?speaker) (eq ?tw-asked.label WRITE))) @nothing)
-        (case (neq (head (msg-sentences ?msg)) @true) @nothing)
-        (case (matches ?tw-asked.target (this ?..)) (nth k-pointed-thing-field ?tw-asked.target))
-        (else ?tw-asked.target)))

@@ -418,48 +418,45 @@
         (case (and (eq ?label job) (substantial ?in-job)) (nth k-own-job-post-field ?in-job))
         (else @nothing)))
 
-; (answered-player ?speaker ?msg ?label) - the ?label of ?speaker the line ?msg tells the player in answer
-; to his own question of it ("what is your name?"); @nothing when it answers no such question.
-(define-func answered-player (?speaker ?msg ?label)
-  (bind (asked-clause ?msg) ?ap-asked)
-  (bind (head (msg-sentences ?msg)) ?ap-said)
-  (cond (case (not (is-clause ?ap-asked)) @nothing)
-        (case (not (and (eq ?ap-asked.subject ?speaker) (eq ?ap-asked.label ?label))) @nothing)
-        (case (is-clause ?ap-said) (flip (eq ?ap-said.label ?label) ?ap-said.target @nothing))
-        (else ?ap-said)))
+; (introduction-facts ?said) - what the self-introduction ?said tells of its speaker: his name, and the job he names
+; with it.
+(define-func introduction-facts (?if-said)
+  (bind (introduced ?if-said name) ?if-name)
+  (bind (introduced ?if-said job) ?if-job)
+  (bind [] ?if-facts)
+  (if (substantial ?if-name) (then (bind (concat ?if-facts (quote {@i name ?if-name})) ?if-facts)))
+  (if (substantial ?if-job) (then (bind (concat ?if-facts (quote {@i job ?if-job})) ?if-facts)))
+  ?if-facts)
 
-; (said-facts ?said) - the facts ?said, a line or a part of one, asserts, in the order said: a clause itself,
-; each item of a list, each part a message or a frame says, a message within it read the same way; a
-; question none, and a yes the clause the question it answers asked.
+; (said-facts ?said) - the facts ?said, a line or a part of one, asserts, in the order said: a clause itself, each
+; item of a list, each part a message or a frame says, a message within it read the same way, what a
+; self-introduction tells of its speaker; a question none; and a bare answer - a value, a yes - what it says in
+; answer to the question of the player's it replies to, as its hearer takes it (filled-answer).
 (define-func said-facts (?sf-said)
   (bind [] ?sf-facts)
-  (bind @false ?sf-yes)
+  (bind @nothing ?sf-question)
   (if (matches ?sf-said (msg ?..))
       (then
-        (bind (asked-clause ?sf-said) ?sf-asked)
-        (if (is-clause ?sf-asked) (then (bind (matches (head (msg-sentences ?sf-said)) @true) ?sf-yes)))))
+        (bind (replied-to ?sf-said) ?sf-replied)
+        (if (and (is-belief ?sf-replied) (eq ?sf-replied.subject @self) (matches ?sf-replied.target (qs ?..)))
+            (then (bind ?sf-replied.target ?sf-question)))))
   (cond (case (is-clause ?sf-said) (bind (concat ?sf-said) ?sf-facts))
         (case (is-list ?sf-said)
               (for-each ?sf-item ?sf-said (bind (concat ?sf-facts (said-facts ?sf-item)) ?sf-facts)))
-        (case ?sf-yes (bind (concat ?sf-asked) ?sf-facts))
+        (case (matches ?sf-said (formulaic self-introduction ?..)) (bind (introduction-facts ?sf-said) ?sf-facts))
         (case (or (matches ?sf-said (msg ?..)) (matches ?sf-said (formulaic ?..)))
               (for-each ?sf-part (msg-payload ?sf-said)
-                (bind (concat ?sf-facts (said-facts ?sf-part)) ?sf-facts))))
+                (bind (and (substantial ?sf-question) (not (is-clause ?sf-part)) (not (is-list ?sf-part))
+                           (not (matches ?sf-part (msg ?..))) (not (matches ?sf-part (formulaic ?..))))
+                      ?sf-answer)
+                (bind (concat ?sf-facts (cond (case ?sf-answer (filled-answer ?sf-question ?sf-part))
+                                              (else (said-facts ?sf-part))))
+                      ?sf-facts))))
   ?sf-facts)
 
-; (line-facts ?msg ?after) - the next fact the line ?msg, said where the player heard it, asserts after the
-; fact ?after, the first for ?after @nothing; @nothing past the last. The host keeps what each tells him.
-(define-func /line-facts line-facts (?lf-msg ?lf-after)
-  (bind @nothing ?lf-next)
-  (bind (not (substantial ?lf-after)) ?lf-passed)
-  (for-each ?lf-fact (said-facts ?lf-msg)
-    (if ?lf-passed (then (bind ?lf-fact ?lf-next) (break)))
-    (if (eq ?lf-fact ?lf-after) (then (bind @true ?lf-passed))))
-  ?lf-next)
-
-; (told-player ?speaker ?msg ?label) - what the line ?msg ?speaker said where the player heard it tells
-; him of ?speaker's ?label: his name or job as he introduces himself, or what he answers the player
-; asked of it. The host keeps what the player learns, and shows nothing of a man he has not learned.
-(define-func /told-player told-player (?speaker ?msg ?label)
-  (cond (case (matches ?msg (formulaic self-introduction ?..)) (introduced ?msg ?label))
-        (else (answered-player ?speaker ?msg ?label))))
+; (line-facts ?msg ?index) - the fact at ?index, from 0, of those the line ?msg, said where the player heard it,
+; asserts; @nothing past the last. The host keeps what each tells him.
+(define-func /line-facts line-facts (?lf-msg ?lf-index)
+  (bind (said-facts ?lf-msg) ?lf-all)
+  (cond (case (< ?lf-index (count ?lf-all)) (nth ?lf-index ?lf-all))
+        (else @nothing)))
