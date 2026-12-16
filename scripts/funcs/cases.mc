@@ -11,10 +11,12 @@
   ?evr-room)
 
 ; (open-report-case ?focus) - a report of the crime ?focus names is made, and with a player in the
-; world the law opens its case: its victim the dead man ?focus, else @self, whom the culprit ?focus wronged.
+; world the law opens its case: its victim ?focus when @self holds him dead, else @self, whom the culprit ?focus
+; wronged.
 (define-func /inline open-report-case (?focus)
   (if (substantial (the-player))
-      (then (open-case ?focus (flip (alive ?focus) @self ?focus) [k evidence-box] (evidence-room)))))
+      (then (open-case ?focus (flip (substantial (any {?focus condition [k dead]})) ?focus @self) [k evidence-box]
+                       (evidence-room)))))
 
 ; ----------------------------------------------------------------------------
 ; CRIME SCENES. The host gives the player a crime's scene the first time he enters it: the room it takes to hold
