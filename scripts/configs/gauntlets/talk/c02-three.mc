@@ -12,8 +12,8 @@
 
 (define-list config
   seeds 4242
-  start 1700-01-19-06
-  end 1700-01-19-22
+  start "1700-01-19-06"
+  end "1700-01-19-22"
   clock real
   fps 10
   presented first

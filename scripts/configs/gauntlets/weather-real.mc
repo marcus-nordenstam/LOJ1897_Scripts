@@ -5,8 +5,8 @@
 
 (define-list config
   seeds 4242
-  start 1700-01-19-10
-  end 1700-01-19-11
+  start "1700-01-19-10"
+  end "1700-01-19-11"
   clock real
   fps 10
   presented lodger

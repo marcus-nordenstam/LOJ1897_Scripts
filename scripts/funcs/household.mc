@@ -33,7 +33,7 @@
       (then
         (bind (share-object (o /invent [k household])) ?jh-household)
         (bb-public-write ?jh-household bbk-home ?unit)
-        (bind head ?jh-role)))
+        (bind household-head ?jh-role)))
   (join-household ?jh-household ?jh-role))
 
 ; (join-household ?household ?role) - @self is a member of ?household, as ?role.
@@ -55,7 +55,7 @@
   (cond (case (and ?cc-woman (eq ?role spouse)) k-cook-wife-claim)
         (case (and ?cc-woman (eq ?role child)) k-cook-daughter-claim)
         (case ?cc-woman k-cook-woman-claim)
-        (case (eq ?role head) k-cook-head-claim)
+        (case (eq ?role household-head) k-cook-head-claim)
         (else 0)))
 
 ; (take-home ?unit ?role) - @self comes to live in ?unit: he leaves his old home and its household,

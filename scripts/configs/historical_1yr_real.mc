@@ -6,8 +6,8 @@
 
 (define-list config
   seeds 4242
-  start 1700-01-01
-  end 1700-12-31
+  start "1700-01-01"
+  end "1700-12-31"
   clock real
   fps uncapped
   presented player

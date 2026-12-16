@@ -891,6 +891,11 @@
   (line-wait
     (.. identity))
 
+  ; What a member of a household is in it beside his tie to its head (funcs/household.mc): its head,
+  ; or one who lodges there. A spouse or a child is a member as the tie he holds.
+  (household-role
+    (.. household-head lodger))
+
   ; Where a line's matter came from, its context rider: a question asked, a line quoted, a document.
   (msg-context
     (.. asked quote doc))

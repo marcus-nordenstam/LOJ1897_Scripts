@@ -4,8 +4,8 @@
 
 (define-list config
   seeds 4242 4243 4244 4245
-  start 1700-01-01
-  end 1700-01-31
+  start "1700-01-01"
+  end "1700-01-31"
   clock jump
   level "Theatres/demo_tech_level_v2.grs"
   startup shift-startup)
