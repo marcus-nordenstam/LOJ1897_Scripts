@@ -4,7 +4,7 @@
 ; living NPC and rolls that NPC's own monthly mortality. No role casting - @self
 ; IS the subject.
 ;
-; (die @self) only MARKS the NPC dead (writes death-date, condition=dead); the
+; (die @self) only MARKS the NPC dead (writes condition=dead); the
 ; corpse is destroyed later by the zero-role burial sweep. propagate-death runs
 ; first (it needs @self's living relations to still resolve).
 ; ----------------------------------------------------------------------------

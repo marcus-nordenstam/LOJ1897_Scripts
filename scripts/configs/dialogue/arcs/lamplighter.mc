@@ -143,8 +143,7 @@
                       (lamplighter-days-ago k-lamplighter-unsent-written-days)))
 
 ; (lamplighter-threat ?passage ?lamp) - the unsigned, unaddressed letter the killer wrote his victim, lying in ?passage
-; by its lamp ?lamp beside the pickaxe, which holds the spot nearest it: he will kill him unless he pays him by the
-; night he dies.
+; on the ground of its lamp ?lamp beside the dead man: he will kill him unless he pays him by the night he dies.
 (define-func lamplighter-threat (?passage ?lamp)
   (lamplighter-days-ago k-lamplighter-threat-written-days): ?lth-written
   (day-interval (time seconds)): ?lth-due
@@ -152,15 +151,17 @@
                                                       /during (between ?lth-written ?lth-due)}
                                             {@i kill @you} ?lth-due)}): ?lth-said
   (lamplighter-letter [k threat-letter]
-                      (find-spot [k threat-letter] [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
-                                 [/around ?passage] [/min_m 0.0] [/max_m k-lamplighter-litter-off-m])
+                      (find-spot [k threat-letter] [/on_floor_of (spatial ?lamp space /env)]
+                                 [/near (setup-cast victim)] [/around ?passage] [/min_m 0.0]
+                                 [/max_m k-lamplighter-litter-off-m])
                       (setup-cast killer) ?lth-said ?lth-written))
 
-; (lamplighter-bristle ?passage ?lamp) - a bristle off the killer's pigs, lying in ?passage by its lamp ?lamp, beside
-; the dead man and the pickaxe.
+; (lamplighter-bristle ?passage ?lamp) - a bristle off the killer's pigs, lying in ?passage on the ground of its lamp
+; ?lamp, beside the dead man.
 (define-func lamplighter-bristle (?passage ?lamp)
-  (create-entity [k pig-bristle] (find-spot [k pig-bristle] [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
-                                            [/around ?passage] [/min_m 0.0] [/max_m k-lamplighter-litter-off-m])))
+  (create-entity [k pig-bristle] (find-spot [k pig-bristle] [/on_floor_of (spatial ?lamp space /env)]
+                                            [/near (setup-cast victim)] [/around ?passage] [/min_m 0.0]
+                                            [/max_m k-lamplighter-litter-off-m])))
 
 ; (lamplighter-printed) - the police have the prints of every man in the scene under his own name, the man Elias
 ; saw come out of the passage among them.
@@ -242,14 +243,15 @@
     (add-attr-item ?lp-pickaxe fingerprints (setup-cast killer)))
   ?lp-pickaxe)
 
-; (lamplighter-dead ?named ?passage ?lamp) - the victim lies dead in ?passage by its lamp ?lamp, killed by
-; violence: Walter Pike when ?named holds. The search is on the lamp's ground, as the pickaxe's is.
+; (lamplighter-dead ?named ?passage ?lamp) - the victim lies dead in the middle of ?passage, stabbed: Walter Pike
+; when ?named holds. A way has no box or floor of its own, so the search is on the ground of its lamp ?lamp,
+; banded to the passage.
 (define-func lamplighter-dead (?named ?passage ?lamp)
   (setup-cast victim): ?ld-victim
   (if ?named (then (set-attr ?ld-victim name [n Walter Pike])))
-  (relocate ?ld-victim (find-spot ?ld-victim [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
+  (relocate ?ld-victim (find-spot ?ld-victim [/on_floor_of (spatial ?lamp space /env)] [/near ?passage]
                                   [/around ?passage] [/min_m 0.0] [/max_m 0.0]))
-  (set-attr ?ld-victim death-cause [k violence])
+  (set-attr ?ld-victim death-cause [k stabbing])
   (die ?ld-victim)
   ?ld-victim)
 

@@ -110,6 +110,47 @@
   (cond (case (has-attr ?fa-thing found-at) (attr ?fa-thing found-at))
         (else @nothing)))
 
+; ----------------------------------------------------------------------------
+; THE CORONER. What the coroner finds of a dead man the player comes on: how he died, the hour he died
+; in and where he lies; and whether a thing, or the man himself, can have caused such a death.
+; ----------------------------------------------------------------------------
+
+; (coroner-cause ?body) - the kind of death ?body died; @nothing for a living man or one whose death has no cause.
+(define-func /coroner-cause coroner-cause (?cc-body)
+  (cond (case (and (not (alive ?cc-body)) (substantial (attr ?cc-body death-cause))) (attr ?cc-body death-cause))
+        (else @nothing)))
+
+; (coroner-hour ?body) - the instant the clock hour ?body died in began, so the death lies anywhere in the
+; hour the coroner names; @nothing for a living man.
+(define-func /coroner-hour coroner-hour (?ch-body)
+  (bind @nothing ?ch-hour)
+  (if (not (alive ?ch-body))
+      (then
+        (bind (attr-timestamp ?ch-body condition) ?ch-died)
+        (if (substantial ?ch-died)
+            (then (bind (- ?ch-died (+ (seconds (minute ?ch-died) min) (second ?ch-died))) ?ch-hour)))))
+  ?ch-hour)
+
+; (coroner-place ?body) - where ?body lies: the road under him, else his building, else his town; @nothing
+; for a living man.
+(define-func /coroner-place coroner-place (?cp-body)
+  (cond (case (alive ?cp-body) @nothing)
+        (else (found-place ?cp-body))))
+
+; (means-fits ?cause ?thing) - ?thing, a thing or a man, can have caused a death of the kind ?cause by a row of
+; cause_means.
+(define-func /means-fits means-fits (?mf-cause ?mf-thing)
+  (bind @false ?mf-fits)
+  (for-each-row cause_means [/cause ?mf-row-cause] [/means ?mf-row-means]
+    (if (and (is-a ?mf-cause ?mf-row-cause) (means-is ?mf-thing ?mf-row-means))
+        (then (bind @true ?mf-fits) (break))))
+  ?mf-fits)
+
+; (means-is ?thing ?means) - ?thing is of the kind ?means names, or carries the flag it names.
+(define-func means-is (?mi-thing ?mi-means)
+  (cond (case (is-kind ?mi-means) (is-a ?mi-thing ?mi-means))
+        (else (has-flag ?mi-thing ?mi-means))))
+
 ; Where a thing pointed at as it is said sits in its (this <thing> <kind>).
 (define-const k-pointed-thing-field 1)
 

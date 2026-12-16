@@ -12,10 +12,10 @@
     (switch (land-blow)
       (on hit   (yield-evidence ?foe [k head] [k puncture-wound])
                 (inflict-pain ?foe k-shot-hit-pain)
-                (kill-blow ?foe shoot))
+                (kill-blow ?foe shoot [k gunshot]))
       (on graze (yield-evidence ?foe [k right-hand] [k puncture-wound])
                 (inflict-pain ?foe k-shot-graze-pain)
-                (if (chance k-blow-succumb-prob) (then (kill-blow ?foe shoot)))))
+                (if (chance k-blow-succumb-prob) (then (kill-blow ?foe shoot [k gunshot])))))
     (set-outcome ?SHOOT /succ)))
 
 (define-const k-shot-hit-pain 1.0)

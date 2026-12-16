@@ -160,3 +160,6 @@
 (define-bounds ball (radii 0.035 0.035 0.035))
 (define-bounds football (radii 0.11 0.11 0.11))
 (define-bounds cricket-bat (radii 0.055 0.43 0.03))
+
+; Every hiding-spot compartment, in a book, a wall or under a floor: room for letters, a book or a ring.
+(define-bounds compartment (radii 0.12 0.05 0.17))

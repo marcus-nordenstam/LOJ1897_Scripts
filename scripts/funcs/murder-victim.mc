@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; murder-victim (define-func /murder-victim) - the body a host presents as the town's murder when it
-; restores a world or its watch gives up: the man dead of violence or poisoning most lately, else
-; one so killed on a day nobody set down, else any man dead, else any man at all; @nothing in a world
+; restores a world or its watch gives up: the man murdered most lately, by when he was marked dead, else
+; one murdered at no known instant, else any man dead, else any man at all; @nothing in a world
 ; of none.
 ; ----------------------------------------------------------------------------
 (define-func /murder-victim murder-victim ()
@@ -17,8 +17,8 @@
             (if (unsubstantial ?mv-dead) (then (bind ?mv-man ?mv-dead)))
             (if (murdered ?mv-man)
                 (then (if (unsubstantial ?mv-undated) (then (bind ?mv-man ?mv-undated)))
-                      (if (substantial (attr ?mv-man death-date))
-                          (then (bind (elapsed /days (attr ?mv-man death-date)) ?mv-since)
+                      (if (substantial (attr-timestamp ?mv-man condition))
+                          (then (bind (elapsed /days (attr-timestamp ?mv-man condition)) ?mv-since)
                                 (if (or (< ?mv-days-since 0) (< ?mv-since ?mv-days-since))
                                     (then (bind ?mv-man ?mv-dated) (bind ?mv-since ?mv-days-since))))))))))
   (cond (case (substantial ?mv-dated) ?mv-dated)
@@ -26,6 +26,6 @@
         (case (substantial ?mv-dead) ?mv-dead)
         (else ?mv-living)))
 
-; (murdered ?body) - ?body died by another's hand: of violence or of poison.
+; (murdered ?body) - ?body died by another's hand: of violence, poison among it.
 (define-func murdered (?body)
-  (or (attr-is ?body death-cause [k violence]) (attr-is ?body death-cause [k poisoning])))
+  (and (substantial (attr ?body death-cause)) (is-a (attr ?body death-cause) [k violence])))

@@ -289,13 +289,11 @@
   ; (stance) block. See Docs/social/relational_stance.md.)
 
   (death-cause
-    (.. disease-death accident-death old-age childbirth violence suicide)
-    ; The covert kill: no violent mechanism in the body, so a burial
-    ; verdict (serial_predation Phase 1) reads the corpse as natural.
-    ; Written by the poison kill terminal; the divergence between this
-    ; body-truth and the village's circumstance-of-death story is the
-    ; detective's case. Named `poisoning`, the manner of death.
-    (.. poisoning))
+    (.. disease-death accident-death old-age childbirth suicide)
+    ; The killing act writes how he was killed: a strangling is a suffocation, and a poisoning
+    ; leaves no wound, so a burier reads it as natural.
+    (violence
+      (.. stabbing slashing beating gunshot poisoning smothering suffocation drowning)))
 
   ; Specific diseases an NPC can have. Distinct
   ; from `disease-death` which is the cause-of-death enum value;
