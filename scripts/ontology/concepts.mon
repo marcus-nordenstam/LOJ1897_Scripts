@@ -441,7 +441,6 @@
       ; The standing DISPOSITION to gamble is the `gambling-addiction` attr
       ; (attrs.mon), not a kind here.
       (game
-        (.decorations (.states participant))
         (card-game
           (poker (.flags gambling))
           (blackjack (.flags gambling))
@@ -468,7 +467,6 @@
       ; beliefs that carry it are {@self organize <occ>} (host) and the host's
       ; concluded {<host> invite-guest @self <occ> /succ} (guest).
       (occasion (.anchors host held-on)
-        (.decorations (.states host venue held-on))
         (wedding (.primary attend) (.allows talk meal))
         (dinner-party (.primary attend) (.allows talk meal))
         (engagement-party (.primary attend) (.allows talk meal))
@@ -480,7 +478,6 @@
         ; is eaten, and an eat its driver names no meal for makes or joins the one at the table it is
         ; eaten at (make-meal, funcs/table-meals.mc).
         (meal (.anchors venue held-on) (.price 5) (.primary eat attend) (.allows talk) (.make make-meal)
-          (.decorations (.states occasion))
           (.. breakfast lunch luncheon dinner tea-meal supper)))
 
       ; A shift is an org's working hours at its workplace: ONE activity for every man who works those
@@ -491,8 +488,7 @@
       ; there makes or joins the shift held at the venue he stands in (make-shift).
       (shift (.anchors org held-on) (.make make-shift)
         (.primary (.role worker work) (.role customer (pub-building go-drink) (shop buy)))
-        (.allows talk (.role customer meal))
-        (.decorations (.states org venue held-on)))
+        (.allows talk (.role customer meal)))
 
       ; Talks - a talk between people. ONE bodiless abs object, created when the talk
       ; begins, and every participant holds his own mental talk linked to it. It has no name:
@@ -505,8 +501,7 @@
         (.allows hail take-up turn-down respond receive catch-up find-out inquire flirt get-acquainted
                  introduce smalltalk tell-gossip seek-loan bribe pay exchange humiliate
                  arrange-match propose-marriage take-lover break-off divorce hire-applicant
-                 promote-staff sponsor hire-assassin hire-procure disinherit report-crime)
-        (.decorations (.states participant venue occasion)))
+                 promote-staff sponsor hire-assassin hire-procure disinherit report-crime))
 
       ; Exchanges - a thing handed from one man to another in a talk they are both in: ONE bodiless
       ; abs object the giver invents as he makes his offer. It is known by its offer record on its
@@ -519,23 +514,19 @@
       ; (make-crime-report, funcs/report.mc), its men its participants, the reporter and the law. His talk
       ; with the law is part of it, as is the walking his reporting takes him on; the law hailing him
       ; first, it is made within their talk, its occasion.
-      (crime-report (.make make-crime-report) (.primary (.role reporter report-crime)) (.allows talk go-to)
-        (.decorations (.states participant occasion))))
+      (crime-report (.make make-crime-report) (.primary (.role reporter report-crime)) (.allows talk go-to)))
 
     ; Families - a couple and their children, a mental object in each mind that knows of it,
     ; known by who is in it ({<family> member <person>}). A man holds the family he was born into,
     ; {@self birth-family <family>}, and the one he is a spouse in, {@self family <family>}; a
     ; mind derives both from the kin and spouse bonds it holds (funcs/family.mc), and tells
     ; another of a family by its members.
-    (family (.anchors member)
-      (.decorations (.states member)))
+    (family (.anchors member))
 
     ; ANCHORS. A post is pinned by the org that keeps it and that org's own id for the
     ; seat: (org, job-id). Not by who holds it - a job outlives its holder, and the
     ; next clerk in the chair has the SAME job, not a new one.
     (org-pos (.anchors org job-id)
-      (.decorations
-        (.states org since offered-to job-id level salary working-hours))
       (.. apprenticeship-pos membership)
       (job
         ; org-head groups every "head of an org" position, so {@self job org-head}
@@ -605,16 +596,11 @@
     ; ANCHORS. An org is pinned by its NAME - unique in this world - so a mind that
     ; hears of one and later learns its name knows it for the org it already knew of.
     (org (.anchors name)
-      (.decorations
-        (.states employee-register membership-roll duty-holder display-ad founder owns-building
-                record workplace inherit))
       (edu
         (.. apprenticeship-org private-school state-school university))
       (gov
         ; A church keeps hours of divine service (tables/church-services.mc).
-        (church-org
-          (.decorations
-            (.states service-hours)))
+        (church-org)
         (.. hospital-org)
         ; A town's corporation: its streets and their lamps, and the men it pays to light them.
         (.. town-org)
@@ -653,7 +639,7 @@
       ; joins it as he comes to live there and leaves it as he moves out or
       ; dies; it lives while it has a member. Every member knows who cooks
       ; for it, {<household> cook <member>} (thinks/household-cook-think.mc).
-      (household (.decorations (.states cook)))))
+      (household)))
 
   ; Intoxicants - the abstract substance an NPC can form a `craving` for
   ; (the (drive) block in states.mon) and that the drinking behaviour events

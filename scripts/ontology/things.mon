@@ -31,31 +31,6 @@
         (human (.flags human) (.anchors (.prefer face name)) (.recognized-within 30) (.noticeable-within 60) (.face-plain-within 10)
                (.feature head-hair hair-color hair-style)
           (.decorations
-            (.states physical-mobility alertness satiety ease stimulation company obligation frequent facing
-                    withhold avoid busy forgo meet terms
-                    value justify role
-                    adore like dislike detest revere admire disdain despise favourite fondness aversion
-                    rely trust distrust mistrust cherish begrudge wish-ill fancy desire crave wary dread
-                    terror impression violent-to thief-to own
-                    hold owe inherit
-                    member-of participant take-part backed-by suspect host venue family birth-family
-                    held-on skill-level
-                    school-grades serve close-friend ward guardian
-                    since offered-to job job-id duty-to duty-holder study schooling
-                    outdo interest calling craving
-                    life-aim cognitive-style talk-role honesty sobriety piety diligence
-                    decorum generosity work-standing inhibition aggressive-tilt prosocial-tilt infidelity-disposition wealth
-                    prestige breeding
-                    education belonging contentment agitation stress
-                    rootedness
-                    abandonment-act accomplice acquaintance aka aid-act appropriation-act betray-act brother child class-situation
-                    coercion-act commitment-act daughter degrade-act economic-situation emotion expose-act father fiancee
-                    hair-fixation eye-fixation friend half-sibling harm-act health-situation help-act
-                    hiding-spot home honour-act
-                    husband job level love lover master misfortune-act mother nationality neighbour owns-building
-                    parent provision-act provisions-shop questioning-act repudiation-act repute rivalrous-act sibling
-                    sister slight-act social-trajectory son spouse suffer-loss-act telling-act threaten-act wife wrong-act age-band age-span prototype
-                    stepparent stepmother stepfather stepchild step-sibling)
             (.spatials grip bounds)
             (.attrs physical-motors game-role birth-date death-date death-cause crime-evidence age age-band age-span
                    chronotype
@@ -401,7 +376,6 @@
       ; historical sim builds depend on that. A document is first seen
       ; face up, to be read.
       (document (.flags totable face-up)
-        (.decorations (.states declares-org author write-date))
         (.. diploma)
         ; A letter is said by its envelope: "your letter to me of the 14th".
         (letter (.anchors author addressee write-date)
@@ -618,8 +592,7 @@
       ; The structure a man goes INTO: an enclosure of units, rooms, fixtures and compartments.
       (building (.flags building) (.composition enclosure)
           (.decorations
-            (.attrs struct-status)
-            (.states availability occupant tenant))
+            (.attrs struct-status))
           (.population (.cap 2048))
           (residential-building
             (.. manor townhouse rowhouse farmhouse chapel))
@@ -816,7 +789,6 @@
   ; A space's name is in its address: the town slot for a town, the country slot for the land,
   ; the place-name for a premises, the sub-name for a room. No space carries a name attr.
   (space (.flags space) (+ .per obs) (.anchors address)
-    (.decorations (.states occupant tenant))
     ; An open part of a room or of an open-air structure - the bar-back, a stage: stood in, its
     ; floor the floor of the space it lies in, never a room of its own.
     (area (.composition area)
