@@ -142,5 +142,6 @@
 (.struct right-eye (.child) right-eye (.authored-offset))
 (.struct mouth (.child) mouth (.authored-offset))
 (.struct torso (.child) torso (.authored-offset))
+(.struct back (.child) back (.authored-offset))
 (.struct left-ring-finger (.child) left-ring-finger (.authored-offset))
 (.struct right-ring-finger (.child) right-ring-finger (.authored-offset))

@@ -37,7 +37,7 @@
 (define-func lamplighter-days-ago (?days)
   (- (time seconds) (seconds ?days d)))
 
-; How far off the passage's middle the threat and the bristle may lie, the pickaxe and the body taking its middle.
+; How far off the passage's middle the threat and the bristle may lie, the body taking its middle.
 (define-const k-lamplighter-litter-off-m 1.0)
 
 ; What the killer demanded of his victim, in coins, and how long before the night he wrote it.
@@ -233,12 +233,11 @@
   (head (env-entities row-way)): ?lp-row
   [?lp-street ?lp-passage ?lp-row (lamplighter-tree ?lp-street ?lp-passage) (lamplighter-lamp ?lp-passage)])
 
-; (lamplighter-pickaxe ?passage ?lamp) - the murder weapon, a world thing the player can examine: a
-; pickaxe lying within ?passage, as near its lamp ?lamp as there is room, with the killer's prints on it.
-; A way has no box or floor of its own, so the search is on the lamp's ground, banded to the passage.
-(define-func lamplighter-pickaxe (?passage ?lamp)
-  (create-entity pickaxe (find-spot pickaxe [/on_floor_of (spatial ?lamp space /env)] [/near ?lamp]
-                                        [/around ?passage] [/min_m 0.0] [/max_m 0.0])): ?lp-pickaxe
+; (lamplighter-pickaxe ?dead) - the murder weapon, a world thing the player can examine: a pickaxe stuck in
+; the back of the dead man ?dead, gripped by his back, with the killer's prints on it.
+(define-func lamplighter-pickaxe (?dead)
+  (create-entity pickaxe (spatial ?dead bounds /env)): ?lp-pickaxe
+  (spatial-write ?lp-pickaxe gripped-by (spatial ?dead back /env) /env)
   (repeat k-lamplighter-killer-prints
     (add-attr-item ?lp-pickaxe fingerprints (setup-cast killer)))
   ?lp-pickaxe)
@@ -258,11 +257,11 @@
 ; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to
 ; the passage, the man he saw come out of the dim passage - tall, and limping as far as he could tell -
 ; walking off toward Tanner's Row until he lost sight of him, the passage's lamp he lit, and the dead man he came on in it near the old warehouse - Walter Pike, an acquaintance he likes, when ?named holds, else a man he
-; does not know. The pickaxe he saw in the dead man is the one lying in the passage (lamplighter-pickaxe).
+; does not know. The pickaxe he saw in the dead man's back is the one stuck there (lamplighter-pickaxe).
 (define-func lamplighter-night (?named)
   (lamplighter-places): ?ln-places
-  (lamplighter-pickaxe (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-weapon
   (lamplighter-dead ?named (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-victim
+  (lamplighter-pickaxe ?ln-victim): ?ln-weapon
   (lamplighter-threat (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-threat
   (lamplighter-bristle (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-bristle
   (for-each ?ln-piece [?ln-weapon ?ln-threat ?ln-bristle] (add-attr-item ?ln-victim crime-evidence ?ln-piece))
