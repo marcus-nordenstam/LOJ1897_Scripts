@@ -5,13 +5,13 @@
 ; ----------------------------------------------------------------------------
 
 ; (report-of ?focus ?listener) - the report @self makes to ?listener of ?focus: his find of ?focus
-; (find-report), else the crime ?focus did to him, told as news of what has just been done, said to
+; (dead-body-discovery-report), else the crime ?focus did to him, told as news of what has just been done, said to
 ; ?listener by the title of an office @self holds him in, first - "Inspector, I have found a body". @nothing
 ; when he holds neither.
 (define-func report-of (?focus ?listener)
   (bind (any {@self DISCOVER ?focus /ever}) ?find)
   (bind (any {?focus (flag-labels reportable-crime) @self /ever}) ?crime)
-  (bind (cond (case (substantial ?find) (find-report ?find ?listener))
+  (bind (cond (case (substantial ?find) (dead-body-discovery-report ?find ?listener))
               (case (substantial ?crime) (msg /utterable (clausify ?crime)))
               (else @nothing))
         ?ro-told)
@@ -20,30 +20,30 @@
         (case (unsubstantial ?ro-title) (set-msg-rider ?ro-told aspect perfect))
         (else (set-msg-rider (formulaic addressed ?ro-title ?ro-told) aspect perfect))))
 
-; (find-report ?find ?listener) - what @self tells ?listener of his find ?find of a dead man, by what he
+; (dead-body-discovery-report ?find ?listener) - what @self tells ?listener of his find ?find of a dead man, by what he
 ; takes ?listener to know (crime_report_plan.md 3.2): a man ?listener knows is named, with the state he
 ; was found in; any other is introduced as a body where he found it, then, when @self holds his name,
 ; who he is - the bond @self stood in to him, else who-is - "I have found a body in Cooper's Passage.
 ; It's a fellow named Walter Pike, an acquaintance." - the line identifying the dead man by that name.
-(define-func find-report (?find ?listener)
+(define-func dead-body-discovery-report (?find ?listener)
   (bind ?find.target ?dead)
-  (bind (place-of ?find) ?fr-place)
-  (bind (kind ?dead) ?fr-kind)
-  (bind (any {?dead name ? /ever}) ?fr-named)
-  (bind (held-bond ?dead) ?fr-bond)
-  (bind (cond (case (substantial ?fr-bond) (clausify ?fr-bond)) (else (who-is ?dead ?listener))) ?fr-who)
-  (bind (flip (eq ?fr-who @unknown) @nothing ?fr-who) ?fr-who)
-  (bind (flip (substantial ?fr-place)
-              (quote {@self /past DISCOVER (o ?fr-kind {@o /pres condition [k dead]}) /at ?fr-place})
-              (quote {@self /past DISCOVER (o ?fr-kind {@o /pres condition [k dead]})}))
-        ?fr-body)
+  (bind (place-of ?find) ?dbr-place)
+  (bind (kind ?dead) ?dbr-kind)
+  (bind (any {?dead name ? /ever}) ?dbr-named)
+  (bind (held-bond ?dead) ?dbr-bond)
+  (bind (cond (case (substantial ?dbr-bond) (clausify ?dbr-bond)) (else (who-is ?dead ?listener))) ?dbr-who)
+  (bind (flip (eq ?dbr-who @unknown) @nothing ?dbr-who) ?dbr-who)
+  (bind (flip (substantial ?dbr-place)
+              (quote {@self /past DISCOVER (o ?dbr-kind {@o /pres condition [k dead]}) /at ?dbr-place})
+              (quote {@self /past DISCOVER (o ?dbr-kind {@o /pres condition [k dead]})}))
+        ?dbr-body)
   (cond (case (takes-to-know ?listener ?dead)
           (msg /utterable (clausify ?find) (clausify (any {?dead condition ?}))))
-        (case (substantial ?fr-named)
-          (bind (set-msg-rider (formulaic identify ?fr-named.target ?fr-who) identifies ?dead ?fr-named.target)
-                ?fr-identified)
-          (msg /utterable ?fr-body ?fr-identified))
-        (else (msg /utterable ?fr-body))))
+        (case (substantial ?dbr-named)
+          (bind (set-msg-rider (formulaic identify ?dbr-named.target ?dbr-who) identifies ?dead ?dbr-named.target)
+                ?dbr-identified)
+          (msg /utterable ?dbr-body ?dbr-identified))
+        (else (msg /utterable ?dbr-body))))
 
 ; (held-bond ?man) - the bond @self stands or stood in to ?man, one his death ended included; @nothing
 ; for none.

@@ -9,10 +9,11 @@
 ; (report-matter), and it is over when their talk is. In any world, a crime done to him may also
 ; be FILED: @self walks to a police station he knows and leaves the crime-report-letter there (a
 ; discoverable record players later read), plus a {@self suspect ?focus} belief for a named live
-; culprit; literacy required. Whichever is done first is the report. A report made opens its case
-; (open-case). The ended {@self report-crime ?focus} belief IS the report memory and the re-report
-; dedup. With no player, already reported, nothing stolen, illiterate, or no known station ->
-; abandon.
+; culprit; literacy required. Whichever is done first is the report. A report opens its case
+; (open-case) as it is made: told, once the line telling it is said, while the two talk on; filed,
+; as the letter is left. The ended {@self report-crime ?focus} belief IS the report memory and the
+; re-report dedup. With no player, already reported, nothing stolen, illiterate, or no known
+; station -> abandon.
 ; ----------------------------------------------------------------------------
 
 (task {@self report-crime ?focus}:?report-crime
@@ -33,12 +34,18 @@
                   (begin-belief {@self obligation {@self SAY ?report ?player} ?player /caused_by ?report-crime})))))
     (try
       (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)
+                 (not (bb-any ?report-crime bbk-case-opened))
+                 (report-told (bb-read ?report-crime bbk-report) (observe /omniscient (the-player)))))
+      (effects
+        (open-report-case ?focus)
+        (bb-write ?report-crime bbk-case-opened @true)))
+    (try
+      (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)
                  (report-told (bb-read ?report-crime bbk-report) (observe /omniscient (the-player)))
                  (unsubstantial (shared-talk (observe /omniscient (the-player))))))
       (effects
         (leave-role (bb-read ?report-crime bbk-crime-report) [k reporter])
         (bb-clear ?report-crime bbk-report)
-        (open-report-case ?focus)
         (set-outcome ?report-crime /succ)))
     ; written, for the record
     (try
