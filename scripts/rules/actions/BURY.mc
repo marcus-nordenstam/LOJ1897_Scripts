@@ -33,7 +33,7 @@
     (write-chronicle tombstone name ?corpse born (year (attr ?corpse birth-date))
                      cause (attr ?corpse death-cause))
     (do
-      (end-beliefs-about ?corpse [/exclude condition|internment|BURY])
+      (end-beliefs-about ?corpse [/exclude BURY])
       (begin-belief {?corpse internment buried}))
     (destroy-entity ?corpse)
     (set-outcome ?BURY /succ)))
