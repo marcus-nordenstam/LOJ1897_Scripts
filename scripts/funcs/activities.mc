@@ -111,7 +111,7 @@
 ; states (its host, its org), a thing held where its holder is, or a thing within its place
 ; (within-venue). An arg that is no object - a kind, a clause, a number, nothing - is none of the act's
 ; objects; task selection passes only the fields that hold objects, never what an act is ABOUT
-; (find-out's fact: a @pattern field).
+; (find-out's fact: a @pattern field; the dead man a report is of: a @thing field).
 (define-func object-in (?x ?activity)
   (bind (flip (is-object ?x) (tolerate (spatial ?x held-by)) @nothing) ?oi-holder)
   (cond (case (not (is-object ?x)) @true)

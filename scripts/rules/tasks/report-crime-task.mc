@@ -5,6 +5,7 @@
 ; A world with a PLAYER: the law is the player, and the report is told him in person, wherever
 ; he is (Merlin docs/plans/crime_report_plan.md R1), within the crime report it makes
 ; (make-crime-report) - he owes it him, and the say driver seeks him out and hails him with it;
+; the law hailing him first, the report is a part of their talk, its crime report made within it.
 ; once told, he stays in the report while the two talk, the talk about what he reports
 ; (report-matter), and it is over when their talk is. In any world, a crime done to him may also
 ; be FILED: @self walks to a police station he knows and leaves the crime-report-letter there (a
@@ -20,7 +21,7 @@
   (belief-timeout 30 min)
   (music "the-crime-report")
   (lint-waive task-no-preparation env-read-outside-action)
-  (tar ?)
+  (tar @thing)
   (and
     ; told in person, to the player: the report is drawn up once, kept on the task's board, and owed
     ; him (drivers/say-obligation-driver.mc) until a line of @self's has told him all it says

@@ -1878,10 +1878,14 @@
         (let-go-talk ?talk)))
   (formulaic player-leave-taking))
 
-; (owes-line ?listener) - @self owes ?listener a line he has not yet told him (drivers/say-obligation-driver.mc).
-; The host asks it of the man the player talks with, and keeps the player in their talk until it is told.
-(define-func owes-line (?listener)
-  (substantial (any {@self obligation {@self SAY ? ?listener} ?listener})))
+; (owes-player-line) - @self owes the player, as he holds him, a line he has not yet told him
+; (drivers/say-obligation-driver.mc). The host asks it of the man the player talks with, and keeps the player in
+; their talk until it is told.
+(define-func owes-player-line ()
+  (bind @false ?opl-owed)
+  (for-each ?opl-duty (every {@self obligation {@self SAY ? ?} ?})
+    (if (is-player ?opl-duty.auxiliary) (then (bind @true ?opl-owed) (break))))
+  ?opl-owed)
 
 ; The most a talk seats: an NPC's hail to a man in a full one is turned down.
 (define-const k-talk-size-max 5)

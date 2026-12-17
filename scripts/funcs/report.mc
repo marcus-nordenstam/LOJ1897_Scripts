@@ -71,8 +71,8 @@
 
 ; (make-crime-report ?report-crime ?within) - the crime report @self's report-crime makes as it starts,
 ; made once and kept on its board: he its reporter, the player, the law he reports to, its other
-; participant (R1: the one world read a report makes). With no player there is no report to make: the
-; letter is written alone. @nothing then.
+; participant (R1: the one world read a report makes), begun within ?within, the talk the law hailed him
+; into, when it is one. With no player there is no report to make: the letter is written alone. @nothing then.
 (define-func make-crime-report (?report-crime ?within)
   (bind (bb-any ?report-crime bbk-crime-report) ?mcr-report)
   (if (and (unsubstantial ?mcr-report) (substantial (the-player)))
@@ -81,6 +81,7 @@
             (begin-belief {?mcr-report participant @self})
             (begin-belief {?mcr-report participant ?mcr-law})
             (take-role ?mcr-report reporter)
+            (if (is-object ?within) (then (begin-belief {?mcr-report occasion ?within})))
             (bb-write ?report-crime bbk-crime-report ?mcr-report)))
   ?mcr-report)
 
