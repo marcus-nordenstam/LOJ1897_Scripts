@@ -46,11 +46,11 @@
   (achieve (cond (case (is-a ?place room) {@self enter-room ?place})
                  (else {@self enter-building ?place}))))
 
-; He is in the room of whom he talks to in ?talk (what-focus), or talks to nobody there: he follows
-; whom he talks to out of it.
-(precondition in-focus-room (?talk)
-  (condition (focus-room-held ?talk))
-  (achieve {@self enter-room (spatial (what-focus ?talk) space)}))
+; He is within earshot of whom he talks to in ?talk (what-focus), or talks to nobody there: a talk across
+; a doorway moves nobody, and he follows whom he talks to only out of earshot.
+(precondition in-earshot-of-focus (?talk)
+  (condition (focus-heard ?talk))
+  (achieve {@self go-to (what-focus ?talk) talk-distance}))
 
 ; He is within earshot of ?who: a hail stands only while the man hailed can be heard answering.
 (precondition hearing-of (?who)
@@ -91,15 +91,10 @@
 (precondition not-back-into (?partner)
   (condition (poll (unsubstantial (left-for (what-talk-has-line ?partner @nothing))))))
 
-; (focus-room ?talk) - the room whom @self talks to in ?talk stands in, or @nothing.
-(define-func focus-room (?talk)
+; (focus-heard ?talk) - @self talks to nobody in ?talk, or whom he talks to is within his earshot.
+(define-func focus-heard (?talk)
   (bind (what-focus ?talk) ?focus)
-  (flip (substantial ?focus) (tolerate (spatial ?focus space)) @nothing))
-
-; (focus-room-held ?talk) - @self talks to nobody in ?talk, or stands in the room whom he talks to does.
-(define-func focus-room-held (?talk)
-  (bind (focus-room ?talk) ?room)
-  (or (unsubstantial ?room) (spatial @self space ?room)))
+  (or (unsubstantial ?focus) (in-earshot ?focus speech)))
 
 ; @self stands in a building of kind ?kind, as he believes it.
 (define-func stands-in-building (?kind)
