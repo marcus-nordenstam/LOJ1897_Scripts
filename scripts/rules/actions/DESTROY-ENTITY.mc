@@ -16,7 +16,7 @@
   (duration (seconds 1 min))
   (effects
     (do
-      (end-beliefs-about ?thing [/exclude condition|internment|DESTROY-ENTITY])
+      (end-beliefs-about ?thing [/exclude DESTROY-ENTITY])
       (begin-belief {?thing condition consumed}))
     (destroy-entity ?thing)
     (set-outcome ?DESTROY-ENTITY /succ)))

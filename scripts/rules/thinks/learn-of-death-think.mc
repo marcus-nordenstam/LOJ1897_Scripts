@@ -11,11 +11,12 @@
 ;
 ; It owns the BELIEFS consequence ONLY: for every person @self now believes dead,
 ; end @self's stale PRESENT-TENSE beliefs about them (their job, whereabouts,
-; membership, ...) - the ended beliefs stay as episodic /past history - EXCLUDING
-; the standing body-state (condition dead + internment
-; - the dead-and-unburied pair that drives the convey / bury duty chains) and what @self feels about
-; them - his emotions (grief is felt for the dead, reflexes/reactions-reflex.mc) and his affect, the stance
-; bands (love, wish-ill, like, dread ..), facts about him rather than about the dead man's life. A
+; membership, his face and looks ...) - the ended beliefs stay as episodic /past history, as a
+; look at his body takes them, past (Merlin env/sensors) - keeping the standing body-state
+; (condition dead + internment, outlives-destruction in ontology/attrs.mon - the dead-and-unburied pair
+; that drives the convey / bury duty chains) and what @self feels about him - his emotions (grief is
+; felt for the dead, reflexes/reactions-reflex.mc) and his affect, the stance bands (love, wish-ill,
+; like, dread ..), facts about him rather than about the dead man's life. A
 ; STANDING INVARIANT, not fire-once: hearsay arriving years later flips within a
 ; month (the sim's native resolution). end-beliefs-about is idempotent - an
 ; already-cleaned picture is a no-op walk - so re-firing is cheap. Goal retirement
@@ -36,4 +37,4 @@
   (role ?x {?x condition dead}
 
     (effects
-      (end-beliefs-about ?x [/exclude condition|internment|emotion|like|adore|dislike|detest|admire|revere|disdain|despise|trust|rely|distrust|mistrust|fancy|desire|crave|wary|dread|terror|cherish|love|begrudge|wish-ill]))))
+      (end-beliefs-about ?x [/exclude emotion|like|adore|dislike|detest|admire|revere|disdain|despise|trust|rely|distrust|mistrust|fancy|desire|crave|wary|dread|terror|cherish|love|begrudge|wish-ill]))))
