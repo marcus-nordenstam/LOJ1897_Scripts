@@ -11,6 +11,9 @@
 (.attr birth-date (.type date) (.spec-attr date) (.per feel) (.flags talkable) (.describe-in age) (.persistence fixed year))
 (.attr death-date (.type date) (.state-flags-tar @excl) (.flags imperceptible))
 (.attr death-cause (.flags imperceptible))
+; The physical evidence a crime against this man left, the scene of it held around them and his body: the weapon,
+; a letter, a fibre. Written by whatever makes the crime, a setup in its stead.
+(.attr crime-evidence (.type entity array 8 overwrite-last) (.flags imperceptible))
 
 ; parentless - 1 for a human made without parents (a founder, or an immigrant from a parent-less
 ; spec), 0 for one born in the run (GIVE-BIRTH); set once as he is made. The household gauntlet

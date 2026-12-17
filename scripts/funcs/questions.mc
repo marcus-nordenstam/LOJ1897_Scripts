@@ -321,13 +321,15 @@
 
 ; (self-introduction ?name ?job) - "who are you?": @self says who he is: his name ?name, its first part
 ; with it, and the job ?job he holds - "The name's Elias. Elias Pirouet. Lamplighter at Port Christie.";
-; @unknown when he holds no name of his own.
+; the line identifying him by that name. @unknown when he holds no name of his own.
 (define-func self-introduction (?name ?job)
   (bind (formulaic own-name (name-part /first ?name) ?name) ?si-named)
   (bind (flip (substantial ?job) ?job.target @nothing) ?si-post)
   (cond (case (unsubstantial ?name) @unknown)
-        (case (unsubstantial ?si-post) (formulaic self-introduction ?si-named))
-        (else (formulaic self-introduction ?si-named (formulaic own-job ?si-post)))))
+        (case (unsubstantial ?si-post)
+              (set-msg-rider (formulaic self-introduction ?si-named) identifies @self ?name))
+        (else (set-msg-rider (formulaic self-introduction ?si-named (formulaic own-job ?si-post))
+                             identifies @self ?name))))
 
 ; What @self may tell ?asker of ?asked: every fact of him a description says, his name apart, in the
 ; order such facts are told; what of it he will say is the vet's (formulate-utterance). @unknown when he holds none it

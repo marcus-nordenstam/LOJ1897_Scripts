@@ -24,7 +24,7 @@
 ; takes ?listener to know (crime_report_plan.md 3.2): a man ?listener knows is named, with the state he
 ; was found in; any other is introduced as a body where he found it, then, when @self holds his name,
 ; who he is - the bond @self stood in to him, else who-is - "I have found a body in Cooper's Passage.
-; It's a fellow named Walter Pike, an acquaintance."
+; It's a fellow named Walter Pike, an acquaintance." - the line identifying the dead man by that name.
 (define-func find-report (?find ?listener)
   (bind ?find.target ?dead)
   (bind (place-of ?find) ?fr-place)
@@ -40,7 +40,9 @@
   (cond (case (takes-to-know ?listener ?dead)
           (msg /utterable (clausify ?find) (clausify (any {?dead condition ?}))))
         (case (substantial ?fr-named)
-          (msg /utterable ?fr-body (formulaic identify ?fr-named.target ?fr-who)))
+          (bind (set-msg-rider (formulaic identify ?fr-named.target ?fr-who) identifies ?dead ?fr-named.target)
+                ?fr-identified)
+          (msg /utterable ?fr-body ?fr-identified))
         (else (msg /utterable ?fr-body))))
 
 ; (held-bond ?man) - the bond @self stands or stood in to ?man, one his death ended included; @nothing

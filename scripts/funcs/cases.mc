@@ -11,10 +11,54 @@
   ?evr-room)
 
 ; (open-report-case ?focus) - a report of the crime ?focus names is made, and with a player in the
-; world the law opens its case.
+; world the law opens its case: its victim ?focus when @self holds him dead, else @self, whom the culprit ?focus
+; wronged.
 (define-func /inline open-report-case (?focus)
   (if (substantial (the-player))
-      (then (open-case ?focus evidence-box (evidence-room)))))
+      (then (open-case ?focus (flip (substantial (any {?focus condition dead})) ?focus @self) evidence-box
+                       (evidence-room)))))
+
+; ----------------------------------------------------------------------------
+; CRIME SCENES. The host gives the player a crime's scene the first time he enters it: the room it takes to hold
+; the dead man and the evidence the crime left (crime-evidence), or the building he lies in.
+; ----------------------------------------------------------------------------
+
+; (murdered-body ?man) - ?man lies dead by violence.
+(define-func murdered-body (?mb-man)
+  (and (not (alive ?mb-man)) (is-a (attr ?mb-man death-cause) violence)))
+
+; (crime-victim ?after) - the next man murdered after ?after (@nothing for the first), whose scene the player may
+; come upon; @nothing past the last.
+(define-func /crime-victim crime-victim (?cv-after)
+  (bind @nothing ?cv-next)
+  (bind (not (substantial ?cv-after)) ?cv-passed)
+  (for-each ?cv-man (env-entities human)
+    (if (and ?cv-passed (murdered-body ?cv-man))
+        (then (bind ?cv-man ?cv-next) (break)))
+    (if (eq ?cv-man ?cv-after) (then (bind @true ?cv-passed))))
+  ?cv-next)
+
+; (crime-scene ?victim ?after) - the next thing the scene of the crime against ?victim must hold after ?after
+; (@nothing for the first): the building he lies in, alone; out of doors his body, then each piece of its evidence.
+; @nothing past the last.
+(define-func /crime-scene crime-scene (?cs-victim ?cs-after)
+  (bind (spatial ?cs-victim building /env) ?cs-building)
+  (bind (unsubstantial ?cs-after) ?cs-first)
+  (bind @nothing ?cs-next)
+  (cond (case (and (substantial ?cs-building) ?cs-first) (bind ?cs-building ?cs-next))
+        (case (substantial ?cs-building) (bind @nothing ?cs-next))
+        (case ?cs-first (bind ?cs-victim ?cs-next))
+        (else
+          (bind (eq ?cs-after ?cs-victim) ?cs-passed)
+          (for-each ?cs-thing (attr-values ?cs-victim crime-evidence)
+            (if ?cs-passed (then (bind ?cs-thing ?cs-next) (break)))
+            (if (eq ?cs-thing ?cs-after) (then (bind @true ?cs-passed))))))
+  ?cs-next)
+
+; (discover-crime ?victim) - the player comes upon the scene of the crime against ?victim: a case is opened of it,
+; @self, the player, its reporter, unless the law has one.
+(define-func /discover-crime discover-crime (?dc-victim)
+  (open-case ?dc-victim ?dc-victim evidence-box (evidence-room)))
 
 ; ----------------------------------------------------------------------------
 ; THE PLAYER'S EVIDENCE. The host files what the player sends to a case's evidence box and lifts the
@@ -110,16 +154,56 @@
   (cond (case (has-attr ?fa-thing found-at) (attr ?fa-thing found-at))
         (else @nothing)))
 
-; Where a thing pointed at as it is said sits in its (this <thing> <kind>).
-(define-const k-pointed-thing-field 1)
+; ----------------------------------------------------------------------------
+; THE CORONER. What the coroner finds of a dead man the player comes on: how he died, the hour he died
+; in and where he lies; and whether a thing, or the man himself, can have caused such a death.
+; ----------------------------------------------------------------------------
 
-; (told-wrote ?speaker ?msg) - the thing the line ?msg ?speaker said where the player heard it tells him ?speaker
-; wrote: his yes to the player's asking whether he wrote it ("did you write this letter?"); @nothing for any other
-; line.
-(define-func /told-wrote told-wrote (?speaker ?msg)
-  (bind (asked-clause ?msg) ?tw-asked)
-  (cond (case (not (is-clause ?tw-asked)) @nothing)
-        (case (not (and (eq ?tw-asked.subject ?speaker) (eq ?tw-asked.label WRITE))) @nothing)
-        (case (neq (head (msg-sentences ?msg)) @true) @nothing)
-        (case (matches ?tw-asked.target (this ?..)) (nth k-pointed-thing-field ?tw-asked.target))
-        (else ?tw-asked.target)))
+; (coroner-cause ?body) - the kind of death ?body died; @nothing for a living man or one whose death has no cause.
+(define-func /coroner-cause coroner-cause (?cc-body)
+  (cond (case (and (not (alive ?cc-body)) (substantial (attr ?cc-body death-cause))) (attr ?cc-body death-cause))
+        (else @nothing)))
+
+; (coroner-hour ?body) - the instant the clock hour ?body died in began, so the death lies anywhere in the
+; hour the coroner names; @nothing for a living man.
+(define-func /coroner-hour coroner-hour (?ch-body)
+  (bind @nothing ?ch-hour)
+  (if (not (alive ?ch-body))
+      (then
+        (bind (attr-timestamp ?ch-body condition) ?ch-died)
+        (if (substantial ?ch-died)
+            (then (bind (- ?ch-died (+ (seconds (minute ?ch-died) min) (second ?ch-died))) ?ch-hour)))))
+  ?ch-hour)
+
+; (coroner-place ?body) - where ?body lies: the road under him, else his building, else his town; @nothing
+; for a living man.
+(define-func /coroner-place coroner-place (?cp-body)
+  (cond (case (alive ?cp-body) @nothing)
+        (else (found-place ?cp-body))))
+
+; (coroner-weapon ?body) - the weapon left in ?body: the first thing a part of him grips that can have caused
+; his death; @nothing for a living man, or when no such thing is in him.
+(define-func /coroner-weapon coroner-weapon (?cw-body)
+  (bind @nothing ?cw-weapon)
+  (bind (coroner-cause ?cw-body) ?cw-cause)
+  (if (substantial ?cw-cause)
+      (then
+        (for-each ?cw-thing (spatial ?cw-body hold /env)
+          (if (means-fits ?cw-cause ?cw-thing)
+              (then (bind ?cw-thing ?cw-weapon) (break))))))
+  ?cw-weapon)
+
+; (means-fits ?cause ?thing) - ?thing, a thing or a man, can have caused a death of the kind ?cause by a row of
+; cause_means.
+(define-func /means-fits means-fits (?mf-cause ?mf-thing)
+  (bind @false ?mf-fits)
+  (for-each-row cause_means [/cause ?mf-row-cause] [/means ?mf-row-means]
+    (if (and (is-a ?mf-cause ?mf-row-cause) (means-is ?mf-thing ?mf-row-means))
+        (then (bind @true ?mf-fits) (break))))
+  ?mf-fits)
+
+; (means-is ?thing ?means) - ?thing is of the kind ?means names, or carries the flag it names.
+(define-func means-is (?mi-thing ?mi-means)
+  (cond (case (is-a ?mi-means flag) (has-flag ?mi-thing ?mi-means))
+        (else (is-a ?mi-thing ?mi-means))))
+

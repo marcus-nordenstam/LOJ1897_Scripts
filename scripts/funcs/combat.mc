@@ -41,11 +41,11 @@
     (if (is-a ?ye-blemish wound)
         (then (set-attr ?ye-part wounded-at (time date))))))
 
-; (kill-blow ?foe ?method): the fatal physics - the crime row (goal kill, task the
-; specific verb), the objective violent death-cause on the corpse, then (die) (NO
+; (kill-blow ?foe ?method ?cause): the fatal physics - the crime row (goal kill, task the
+; specific verb), the objective death-cause on the corpse, then (die) (NO
 ; telepathy; witnesses learn via observation, absentees via the learn-of-death keystone).
-; ?method is the striking verb literal.
-(define-func kill-blow (?foe ?method)
+; ?method is the striking verb literal, ?cause the kind of violence it kills by.
+(define-func kill-blow (?foe ?method ?cause)
   (record-crime @self ?foe ?method kill @u @u)
-  (set-attr ?foe death-cause violence)
+  (set-attr ?foe death-cause ?cause)
   (die ?foe))

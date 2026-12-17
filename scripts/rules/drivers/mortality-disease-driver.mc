@@ -9,7 +9,7 @@
 ; only the age-independent background rate.
 ;
 ; The roll is latched: the DIE it proposes holds until it is done, and a hold re-check must not
-; roll again. (die @self) marks @self dead (condition/death-date); the zero-role burial sweep
+; roll again. (die @self) marks @self dead (condition); the zero-role burial sweep
 ; destroys the corpse later. propagate-death first (reads @self's living ties).
 ; ----------------------------------------------------------------------------
 

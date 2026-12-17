@@ -28,7 +28,8 @@
     (for-each ?part (spatial ?corpse parts /env)
       (for-each ?blem (attr-values ?part blemish)
         (if (is-a ?blem wound) (then (bind 1 ?violent)))))
-    (write-chronicle verdict deceased ?corpse cause (attr ?corpse death-cause) violent ?violent)
+    (write-chronicle verdict deceased ?corpse cause (attr ?corpse death-cause)
+                     murdered (flip (murdered ?corpse) 1 0) violent ?violent)
     (write-chronicle tombstone name ?corpse born (year (attr ?corpse birth-date))
                      cause (attr ?corpse death-cause))
     (do

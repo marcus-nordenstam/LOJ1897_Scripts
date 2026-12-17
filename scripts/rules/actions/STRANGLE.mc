@@ -12,10 +12,10 @@
     (switch (land-blow)
       (on hit   (yield-evidence ?foe head ligature-mark)
                 (inflict-pain ?foe k-strangle-hit-pain)
-                (kill-blow ?foe strangle))
+                (kill-blow ?foe strangle suffocation))
       (on graze (yield-evidence ?foe head bruise)
                 (inflict-pain ?foe k-strangle-graze-pain)
-                (if (chance k-blow-succumb-prob) (then (kill-blow ?foe strangle)))))
+                (if (chance k-blow-succumb-prob) (then (kill-blow ?foe strangle suffocation)))))
     (set-outcome ?STRANGLE /succ)))
 
 (define-const k-strangle-hit-pain 1.0)

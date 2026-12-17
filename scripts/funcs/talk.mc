@@ -134,7 +134,8 @@
 
 ; (said-in ?line) - the talk whose log holds the line ?line, or @nothing: the talk it was said to, a
 ; talk its speaker or its audience is in, or the talk a hail of the speaker's on the audience is made in.
-(define-func said-in (?line)
+; The host keeps the player's view of the talk it answers.
+(define-func /said-in said-in (?line)
   (bind ?line.subject ?speaker)
   (bind ?line.auxiliary ?audience)
   (bind @nothing ?found)
