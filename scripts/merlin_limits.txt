@@ -63,11 +63,13 @@ npc.lists.pool                      =   50000   4000    256
 npc.beliefIdsByLabel.pool           =   16       4       8
 
 # Present-value pools: a belief's present value on its subject, the side block of one that
-# holds what is not the default, and each object's cells by the slots of its kind's layout
-# (blocks of 8, so up to 3 an object). One knowledge encoding addresses at most 2097152 items.
+# holds what is not the default, each object's cells by the slots of its kind's layout of attrs
+# (blocks of 8, so up to 3 an object), and the relation slots it holds a value in (blocks of 4).
+# One knowledge encoding addresses at most 2097152 items.
 npc.presentCells.pool               =   200000  4000    512
 npc.presentSides.pool               =   50000   1000    256
 npc.presentSlots.pool               =   120000  1000    256
+npc.presentRelations.pool           =   60000   1000    256
 
 # Float-data bounds
 npc.spatialBounds.pool              =   4000   128     32
