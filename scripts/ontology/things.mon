@@ -398,8 +398,9 @@
       ; Documents are props - loose, carriable items. As prop subkinds they
       ; inherit the prop archetype (writing + obb + in-stack attrs), so
       ; create-entity can create them; the org / property documents the
-      ; historical sim builds depend on that.
-      (document (.flags totable)
+      ; historical sim builds depend on that. A document is first seen
+      ; face up, to be read.
+      (document (.flags totable face-up)
         (.decorations (.states declares-org author write-date))
         (.. diploma)
         ; A letter is said by its envelope: "your letter to me of the 14th".
