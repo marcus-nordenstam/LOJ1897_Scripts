@@ -412,14 +412,11 @@
 ; /variant - the entity's kind-variation identity: WHICH registered variation
 ; of its kind this entity is (see the kind-variation registry in t_ontology).
 ; An engine underpinning, never conscious content: stamped by SPAWN / level
-; apply, read by the GRYM presenter to pick the presentation asset. NPCs
+; apply, read by the presenter to pick the presentation asset. NPCs
 ; reason about kinds, never variants, so it must never transmit into observer
 ; minds. Absent = the kind's default variation.
-(.attr variant (.entity ^physical-object|^space -^being -^body-part -^gm -^region) (.type str) (.flags imperceptible variant))
+(.attr presentation-variant (.entity ^physical-object|^space -^being -^body-part -^gm -^region) (.type str) (.flags imperceptible presentation-variant))
 
-; /nav-mesh - Hstr cache key for the structure's baked nav-mesh data;
-;   written by Player at scene load when an island is registered.
-(.attr nav-mesh (.entity ^structure) (.type str) (.spec-attr nav-mesh) (.flags imperceptible))
 ; /blocks-nav-terrain - when 1, the entity's OBB footprint rasterises as a
 ; terrain-walkability blocker during t_nav_terrain::build (nav_v2_plan.md §7).
 ; Defaults to 0 on plain `structure`; archetypes that physically obstruct the

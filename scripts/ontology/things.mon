@@ -70,13 +70,13 @@
     ; Features of a body that an outfit assembles from catalog meshes: the head-hair,
     ; eyebrow and facial-hair sockets of a modular humanoid.
     (body-feature
-      (hair (.socket "hair")
-        (facial-hair (.socket "facial-hair") (.describes hair-color hair-style) (.noted-within hair-style 10)
+      (hair (.presentation-socket "hair")
+        (facial-hair (.presentation-socket "facial-hair") (.describes hair-color hair-style) (.noted-within hair-style 10)
           (.. full-beard moustache side-whiskers clean-shaven))
         (head-hair (.describes hair-amount hair-color hair-length hair-style)
                    (.noted-within hair-amount 20) (.noted-within hair-color 20) (.coarse-within hair-color 40)
                    (.noted-within hair-length 20) (.noted-within hair-style 10)))
-      (eyebrows (.socket "eyebrows")))
+      (eyebrows (.presentation-socket "eyebrows")))
     ; Man-made things
     ; Household furniture - scene dressing the detective walks through and searches. Immobile and
     ; never carried: each piece is a part of the space that holds it, and moving or destroying one
@@ -137,14 +137,14 @@
         (.. cufflink umbrella backpack)
         (ring (.worn-on ring-finger)
           (.. engagement-ring wedding-band))
-        (hat (.worn-on head) (.socket "hat")
+        (hat (.worn-on head) (.presentation-socket "hat")
           (.. bowler))
-        (eyewear (.worn-on head) (.socket "eyewear")
+        (eyewear (.worn-on head) (.presentation-socket "eyewear")
           (.. spectacles monocle))
-        (mouth-accessory (.socket "mouth-accessory")
+        (mouth-accessory (.presentation-socket "mouth-accessory")
           (.. pipe cigar cigarette-holder))
         ; Footwear, the muddy-prints clue class.
-        (footwear (.worn-on feet) (.socket "shoes")
+        (footwear (.worn-on feet) (.presentation-socket "shoes")
           (.. boots shoes))
         ; Worn over the head it hides the hair: a man in a hood is known, his hair is not seen.
         (hood (.worn-on head) (.flags covers))
@@ -158,28 +158,28 @@
           (false-moustache (.worn-on face))
           (putty-nose (.worn-on face))
           (face-mask (.worn-on lower-face) (.flags covers hides-face))))
-      (garment (.flags totable) (.worn-on torso) (.socket "garment-top-innerwear")
+      (garment (.flags totable) (.worn-on torso) (.presentation-socket "garment-top-innerwear")
         ; Grouped by the body part a garment is worn on: the torso unless a group says otherwise.
         (.. police-uniform)
         (dress
           (.. summer-dress evening-gown nightgown))
         (upper-garment
           (.. shirt blouse tunic chemise camisole corset bodice undershirt))
-        (outer-garment (.socket "garment-top-outerwear")
+        (outer-garment (.presentation-socket "garment-top-outerwear")
           (.. waistcoat sweater cardigan jumper))
-        (coat (.socket "garment-coat")
+        (coat (.presentation-socket "garment-coat")
           (.. frock-coat tailcoat morning-coat duster trench-coat jacket overcoat))
-        (cloak (.socket "garment-cloak")
+        (cloak (.presentation-socket "garment-cloak")
           (.. cape shawl))
-        (lower-garment (.worn-on legs) (.socket "garment-bottom")
+        (lower-garment (.worn-on legs) (.presentation-socket "garment-bottom")
           (.. trousers breeches skirt petticoat bloomers))
-        (belt (.socket "garment-belt")
+        (belt (.presentation-socket "garment-belt")
           (.. sash))
-        (neckwear (.worn-on neck) (.socket "garment-neckwear")
+        (neckwear (.worn-on neck) (.presentation-socket "garment-neckwear")
           (.. scarf necktie bowtie cravat collar))
-        (chestwear (.socket "garment-chestwear")
+        (chestwear (.presentation-socket "garment-chestwear")
           (.. suspenders holster gun-strap watch-chain))
-        (gloves (.worn-on hand) (.socket "garment-gloves")
+        (gloves (.worn-on hand) (.presentation-socket "garment-gloves")
           (.. gauntlets mittens)))
       ; Purpose-built instruments of harm. Each leaf is naturally a
       ; weapon (designed for combat / violence) - non-weapon items
@@ -633,20 +633,20 @@
       ; not parts (concepts.mon `motor`); one that drives a part is named for it.
       (body-part
         (legs)
-        (head (.rig-bone "cc-base-head")
+        (head (.presentation-rig-bone "cc-base-head")
           (.population (.cap 4096) (.flags non-occluder)))
         (hand
-          (right-hand (.side right) (.rig-bone "cc-base-r-hand")
+          (right-hand (.side right) (.presentation-rig-bone "cc-base-r-hand")
             (.decorations
               (.spatials grip)
               (.structs right-ring-finger))
             (.population (.cap 4352) (.flags non-occluder)))
-          (left-hand (.side left) (.rig-bone "cc-base-l-hand")
+          (left-hand (.side left) (.presentation-rig-bone "cc-base-l-hand")
             (.decorations
               (.spatials grip)
               (.structs left-ring-finger))
             (.population (.cap 4352) (.flags non-occluder))))
-        (mouth (.rig-bone "cc-base-jawroot")
+        (mouth (.presentation-rig-bone "cc-base-jawroot")
           (.population (.cap 4096) (.flags non-occluder)))
         (face
           (lower-face
@@ -658,22 +658,22 @@
             (.spatials grip))
           (.population (.cap 8704) (.flags non-occluder))
           (ring-finger
-            (left-ring-finger (.side left) (.rig-bone "cc-base-l-ring1"))
-            (right-ring-finger (.side right) (.rig-bone "cc-base-r-ring1"))))
+            (left-ring-finger (.side left) (.presentation-rig-bone "cc-base-l-ring1"))
+            (right-ring-finger (.side right) (.presentation-rig-bone "cc-base-r-ring1"))))
         (eye (.describes eye-color)
           (.population (.cap 8704) (.flags non-occluder))
-          (left-eye (.side left) (.rig-bone "cc-base-l-eye"))
-          (right-eye (.side right) (.rig-bone "cc-base-r-eye")))
+          (left-eye (.side left) (.presentation-rig-bone "cc-base-l-eye"))
+          (right-eye (.side right) (.presentation-rig-bone "cc-base-r-eye")))
         ; Central body. Default wound-site when a method-row's
         ; :wound-site slot is omitted; carries generic torso
         ; wounds (stab, gunshot, beating). Additional body-parts
         ; (neck, arm, leg, lungs) land alongside the method rows
         ; that need them.
-        (torso (.rig-bone "cc-base-spine01")
+        (torso (.presentation-rig-bone "cc-base-spine01")
           (.population (.cap 4096) (.flags non-occluder)))
         ; The back of the torso, where a blow from behind lands. What is stuck in it is gripped by it, and
         ; drawn on the rig's back socket.
-        (back (.rig-bone "cc-base-spine02") (.socket "back")
+        (back (.presentation-rig-bone "cc-base-spine02") (.presentation-socket "back")
           (.decorations
             (.spatials grip))
           (.population (.cap 4096) (.flags non-occluder)))
