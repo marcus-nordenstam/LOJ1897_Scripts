@@ -303,6 +303,76 @@ $kind(KIND)
 ; HACK!
 ; we need to do this in some other way, but for the moment, let's define npc and player as complete NP
 
+; One said by what he is like, no production saying all of it: "a tall man with a limp", its words
+; the NOMINAL class's.
+"a $n(NOMINAL)"
+(o $n(NOMINAL))
+:: realize-only
+.
+
+; A thing said by what it is, with no determiner (Merlin docs/plans/description_plan.md step 8):
+; a head and each modifier on it a production of its own. A modifier says one clause of the
+; description and the rest of it ($n) as this class says it, so the first that takes a clause, in
+; this order, is said outermost: "tall man with a limp" is three productions, never one.
+:NOMINAL
+
+"$n(NOMINAL) with a limp"
+(o $n(NOMINAL) {@o gait limping})
+:: realize-only
+.
+"$n(NOMINAL) with a shuffling gait"
+(o $n(NOMINAL) {@o gait shuffling})
+:: realize-only
+.
+"$n(NOMINAL) with a drunken stagger"
+(o $n(NOMINAL) {@o gait drunken-stagger})
+:: realize-only
+.
+"$n(NOMINAL) of middling height"
+(o $n(NOMINAL) {@o height medium-height})
+:: realize-only
+.
+"$n(NOMINAL) of middling build"
+(o $n(NOMINAL) {@o girth medium-girth})
+:: realize-only
+.
+"$look(KIND|/isa|appearance) $n(NOMINAL)"
+(o $n(NOMINAL) {@o appearance $look(KIND|/isa|appearance)})
+:: realize-only
+.
+"$height(KIND|/isa|height) $n(NOMINAL)"
+(o $n(NOMINAL) {@o height $height(KIND|/isa|height)})
+:: realize-only
+.
+"$girth(KIND|/isa|girth) $n(NOMINAL)"
+(o $n(NOMINAL) {@o girth $girth(KIND|/isa|girth)})
+:: realize-only
+.
+"man"
+(o human {@o gender male})
+:: realize-only
+.
+"woman"
+(o human {@o gender female})
+:: realize-only
+.
+"person"
+(o human)
+:: realize-only
+.
+"$kind(KIND)"
+(o $kind(KIND))
+:: realize-only
+.
+
+; One the player holds by no name, as a case file names him: "Unknown tall man with a limp".
+:UNKNOWN_ONE
+
+"Unknown $n(NOMINAL)"
+(o $n(NOMINAL))
+:: realize-only
+.
+
 ; One said by what it is, as the one the talk has named: "the window", "that room". The hearer takes it
 ; for the one of that kind the talk has named, and asks which when it has named none or several. A place
 ; said as "this" is the one of its kind both stand in: "this room", "this house".

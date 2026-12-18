@@ -16,9 +16,14 @@
               (else @nothing))
         ?ro-told)
   (bind (office-title ?listener) ?ro-title)
+  (bind (flip (unsubstantial ?ro-title) ?ro-told (formulaic addressed ?ro-title ?ro-told)) ?ro-line)
   (cond (case (unsubstantial ?ro-told) @nothing)
-        (case (unsubstantial ?ro-title) (set-msg-rider ?ro-told verb-aspect perfect))
-        (else (set-msg-rider (formulaic addressed ?ro-title ?ro-told) verb-aspect perfect))))
+        (else (described-as (set-msg-rider ?ro-line verb-aspect perfect) (given-descriptions ?ro-told)))))
+
+; (described-as ?line ?pairs) - ?line carrying the descriptions ?pairs - each a one and his words - in its
+; descriptions rider, the line said being the one the codec reads them off; ?line as it is for none.
+(define-func described-as (?line ?pairs)
+  (flip (empty ?pairs) ?line (set-msg-rider ?line descriptions ?pairs)))
 
 ; (dead-body-discovery-report ?find ?listener) - what @self tells ?listener of his find ?find of a dead man, by what he
 ; takes ?listener to know (crime_report_plan.md 3.2): a man ?listener knows is named, with the state he
@@ -34,16 +39,21 @@
   (bind (cond (case (substantial ?dbr-bond) (clausify ?dbr-bond)) (else (who-is ?dead ?listener))) ?dbr-who)
   (bind (flip (eq ?dbr-who @unknown) @nothing ?dbr-who) ?dbr-who)
   (bind (flip (substantial ?dbr-place)
-              (quote {@self /past DISCOVER (o ?dbr-kind {@o /pres condition dead}) /at ?dbr-place})
-              (quote {@self /past DISCOVER (o ?dbr-kind {@o /pres condition dead})}))
+              (quote {@self /past DISCOVER ?dead /at ?dbr-place})
+              (quote {@self /past DISCOVER ?dead}))
         ?dbr-body)
   (cond (case (takes-to-know ?listener ?dead)
           (msg /utterable (clausify ?find) (clausify (any {?dead condition ?}))))
         (case (substantial ?dbr-named)
           (bind (set-msg-rider (formulaic identify ?dbr-named.target ?dbr-who) identifies ?dead ?dbr-named.target)
                 ?dbr-identified)
-          (msg /utterable ?dbr-body ?dbr-identified))
-        (else (msg /utterable ?dbr-body))))
+          (said-as-body (msg /utterable ?dbr-body ?dbr-identified) ?dead ?dbr-kind))
+        (else (said-as-body (msg /utterable ?dbr-body) ?dead ?dbr-kind))))
+
+; (said-as-body ?line ?dead ?kind) - ?line saying the dead man ?dead, whom its hearer is not taken to know, as
+; a body of his ?kind: the line names him, so its hearer is told who he is meant to be, and says him as found.
+(define-func said-as-body (?line ?dead ?kind)
+  (set-msg-rider ?line descriptions [[?dead (quote (o ?kind {@o /pres condition dead}))]]))
 
 ; (held-bond ?man) - the bond @self stands or stood in to ?man, one his death ended included; @nothing
 ; for none.

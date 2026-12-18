@@ -17,14 +17,16 @@
 
 ; (with-descriptions ?draft ?listener) - ?draft carrying how @self describes each man and place it names to
 ; ?listener, and each man those descriptions name, in its descriptions rider: the one, then his
-; description.
+; description. One the draft's composer already gave words for keeps them (given-descriptions).
 (define-func with-descriptions (?draft ?listener)
-  (bind [] ?descriptions)
+  (bind (given-descriptions ?draft) ?descriptions)
   (for-each ?place (said-places ?draft)
-    (bind (concat ?descriptions [[?place (place-description ?place ?draft ?listener)]]) ?descriptions))
+    (if (not (described-in ?descriptions ?place))
+        (then (bind (concat ?descriptions [[?place (place-description ?place ?draft ?listener)]]) ?descriptions))))
   (for-each ?thing (said-things ?draft)
     (bind (thing-description ?thing ?draft ?listener) ?described)
-    (if (substantial ?described) (then (bind (concat ?descriptions [[?thing ?described]]) ?descriptions))))
+    (if (and (substantial ?described) (not (described-in ?descriptions ?thing)))
+        (then (bind (concat ?descriptions [[?thing ?described]]) ?descriptions))))
   (bind (said-persons ?draft) ?pending)
   (repeat k-description-passes
     (bind [] ?named)
@@ -37,6 +39,14 @@
     (bind ?named ?pending))
   (cond (case (empty ?descriptions) ?draft)
         (else (set-msg-rider ?draft descriptions ?descriptions))))
+
+; (given-descriptions ?draft) - the pairs ?draft's descriptions rider holds, each a one and his words, as
+; its composer gave them: [] for none.
+(define-func given-descriptions (?draft)
+  (bind (msg-rider ?draft descriptions) ?given)
+  (cond (case (unsubstantial ?given) [])
+        (case (is-list (nth 0 ?given)) ?given)
+        (else [?given])))
 
 ; (described-in ?descriptions ?one) - ?one already has a description among the pairs ?descriptions.
 (define-func described-in (?descriptions ?one)
