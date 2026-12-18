@@ -223,14 +223,14 @@
         (else @nothing)))
 
 ; (document-claim ?document ?index) - the claim at ?index, from 0, the document ?document makes, as written: its
-; writer @i, its reader @you; @nothing past the last. A steamer ticket claims its passenger is leaving.
+; writer @i, its reader @you; @nothing past the last, and for a thing with nothing written on it. A steamer ticket
+; claims its passenger is leaving.
 (define-func /document-claim document-claim (?dcl-document ?dcl-index)
   (bind @nothing ?dcl-claim)
-  (if (has-attr ?dcl-document writing)
+  (if (and (has-attr ?dcl-document writing) (substantial (attr ?dcl-document writing)))
       (then
         (bind (attr ?dcl-document writing) ?dcl-said)
-        (cond (case (unsubstantial ?dcl-said))
-              (case (is-a ?dcl-document ferry-ticket)
+        (cond (case (is-a ?dcl-document ferry-ticket)
                 (if (= ?dcl-index 0) (then (bind (ticket-claim ?dcl-said) ?dcl-claim))))
               (else
                 (bind 0 ?dcl-at)
