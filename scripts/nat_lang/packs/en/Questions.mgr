@@ -496,6 +496,15 @@
 "did you owe $person(Q_NP) money"
 (owes ?_you $person(Q_NP))
 .
+"[does|did] $person(Q_NP) owe [anyone|anybody] money"
+(owes $person(Q_NP) ?)
+.
+"[is|was] $person(Q_NP) in debt"
+(owes $person(Q_NP) ?)
+.
+"[who|whom] [does|did] $person(Q_NP) owe money to"
+(who-owed $person(Q_NP))
+.
 
 "does anyone owe you money"
 (owes ? ?_you)

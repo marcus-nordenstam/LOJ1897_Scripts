@@ -32,3 +32,7 @@
 ; as on a deed.
 (define-table articles_doc_table
   (fields org-kind org-name workplace register (owners owner is-org struck)))
+
+; A steamer company's TICKET: one passage, for the man named, to the port named, on the day it sails.
+(define-table ferry_ticket_doc_table
+  (fields passenger destination sailing))

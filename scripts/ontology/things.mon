@@ -403,6 +403,8 @@
       (document (.flags totable face-up)
         (.decorations (.states declares-org author write-date))
         (.. diploma)
+        ; A passage on a steamer, printed with the passenger's name, the port and the day it sails.
+        (.. ferry-ticket)
         ; A letter is said by its envelope: "your letter to me of the 14th".
         (letter (.anchors author addressee write-date)
           (.. adverts-letter)

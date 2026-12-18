@@ -22,15 +22,29 @@
 (define-func lamplighter-victim-home ()
   (shot-street-home 3))
 
-; (lamplighter-former-fiancee-home) - the home of the woman the killer was engaged to: the first of the level's own
-; homes, past the terrace.
+; (lamplighter-level-home ?n) - the (?n + 1)th of the level's own homes, past the terrace.
+(define-func lamplighter-level-home (?n)
+  (bind @nothing ?llh-home)
+  (bind 0 ?llh-seen)
+  (for-each ?llh-unit (env-entities unit)
+    (if (not (is-a (spatial ?llh-unit building /env) rowhouse))
+        (then (if (eq ?llh-seen ?n) (then (bind ?llh-unit ?llh-home)))
+              (bind (+ ?llh-seen 1) ?llh-seen))))
+  (check (substantial ?llh-home))
+  ?llh-home)
+
+; (lamplighter-former-fiancee-home) - the home of the woman the killer was engaged to.
 (define-func lamplighter-former-fiancee-home ()
-  (bind @nothing ?lfh-home)
-  (for-each ?lfh-unit (env-entities unit)
-    (if (and (unsubstantial ?lfh-home) (not (is-a (spatial ?lfh-unit building /env) rowhouse)))
-        (then (bind ?lfh-unit ?lfh-home))))
-  (check (substantial ?lfh-home))
-  ?lfh-home)
+  (lamplighter-level-home 0))
+
+; (lamplighter-gambler-home ?n) - the home of the ?nth of the two men who played cards with the killer and
+; his victim, from 0.
+(define-func lamplighter-gambler-home (?n)
+  (lamplighter-level-home (+ 1 ?n)))
+
+; (lamplighter-friend-home) - the home of the victim's friend.
+(define-func lamplighter-friend-home ()
+  (lamplighter-level-home 3))
 
 (include "../dialogue/arcs/lamplighter.mc")
 
@@ -43,4 +57,6 @@
   lamplighter-acquaintance-setup "Lamplighter: Elias Pirouet has just found Walter Pike, an acquaintance, dead in Cooper's Passage" "1700-01-24-21"
   lamplighter-acquaintance-player-setup "Lamplighter: Elias Pirouet has just found Walter Pike dead - the player beside him" "1700-01-24-21"
   lamplighter-known-player-setup "Lamplighter: Elias Pirouet has just found Walter Pike dead, whom he takes the player to know - the player beside him" "1700-01-24-21"
-  lamplighter-acquaintance-corner-setup "Lamplighter: Elias Pirouet has just found Walter Pike dead and stands at the corner of Bond Street and Cooper's Passage - the player by the tree up Bond Street" "1700-01-24-21")
+  lamplighter-acquaintance-corner-setup "Lamplighter: Elias Pirouet has just found Walter Pike dead and stands at the corner of Bond Street and Cooper's Passage - the player by the tree up Bond Street" "1700-01-24-21"
+  lamplighter-gambler-player-setup "Lamplighter: the night Walter Pike is found dead - the player beside Jacob Le Cornu, who played cards with him" "1700-01-24-21"
+  lamplighter-friend-player-setup "Lamplighter: the night Walter Pike is found dead - the player beside Thomas Gallichan, his friend, in the pub" "1700-01-24-21")

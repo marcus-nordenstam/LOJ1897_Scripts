@@ -53,6 +53,23 @@
 (define-const k-lamplighter-engaged-days 500)
 (define-const k-lamplighter-jilted-days 150)
 
+; How long before the night the victim lost to the killer at cards in the pub, owing him since, and how long
+; the game went on.
+(define-const k-lamplighter-game-days 40)
+(define-const k-lamplighter-game-min 90)
+
+; How long before the night the victim told his friend what he owed.
+(define-const k-lamplighter-told-friend-days 10)
+
+; How long before the night the victim meant to leave the island rather than pay, and how long after it his
+; steamer sails.
+(define-const k-lamplighter-leaving-days 2)
+(define-const k-lamplighter-sailing-days 1)
+
+; (lamplighter-days-hence ?days) - the instant ?days after now.
+(define-func lamplighter-days-hence (?days)
+  (+ (time seconds) (seconds ?days d)))
+
 ; (lamplighter-killer) - the man Elias saw come out of the passage, who killed there with the pickaxe:
 ; Edwin Bowden, a real townsman, tall and limping as Elias saw him, at home in (lamplighter-killer-home).
 ; Elias's memory of him stays the stranger he glimpsed in the dim light.
@@ -144,13 +161,26 @@
   (lamplighter-letter letter (lamplighter-desk-spot letter (lamplighter-killer-home)) ?lu-killer ?lu-said
                       (lamplighter-days-ago k-lamplighter-unsent-written-days)))
 
+; (lamplighter-threat-written) - when the killer wrote his threat.
+(define-func lamplighter-threat-written ()
+  (lamplighter-days-ago k-lamplighter-threat-written-days))
+
+; (lamplighter-threat-due) - when the threat falls due: the day of the night the victim dies.
+(define-func lamplighter-threat-due ()
+  (day-interval (time seconds)))
+
+; (lamplighter-threat-window) - the time the threat gave the victim to pay in.
+(define-func lamplighter-threat-window ()
+  (between (lamplighter-threat-written) (lamplighter-threat-due)))
+
 ; (lamplighter-threat ?passage ?lamp) - the unsigned, unaddressed letter the killer wrote his victim, lying in ?passage
 ; on the ground of its lamp ?lamp beside the dead man: he will kill him unless he pays him by the night he dies.
 (define-func lamplighter-threat (?passage ?lamp)
-  (lamplighter-days-ago k-lamplighter-threat-written-days): ?lth-written
-  (day-interval (time seconds)): ?lth-due
+  (lamplighter-threat-written): ?lth-written
+  (lamplighter-threat-due): ?lth-due
+  (lamplighter-threat-window): ?lth-window
   (msg /written {@i terms @you (consequence -{@you pay @i <a-coin-pile k-lamplighter-threat-coins> /succ
-                                                      /during (between ?lth-written ?lth-due)}
+                                                      /during ?lth-window}
                                             {@i kill @you} ?lth-due)}): ?lth-said
   (lamplighter-letter threat-letter
                       (find-spot threat-letter [/on_floor_of (spatial ?lamp space /env)]
@@ -244,13 +274,15 @@
     (add-attr-item ?lp-pickaxe fingerprints (setup-cast killer)))
   ?lp-pickaxe)
 
-; (lamplighter-dead ?named ?passage ?lamp) - the victim lies dead in the middle of ?passage, stabbed before Elias saw the
-; man come out of it: Walter Pike
-; when ?named holds. A way has no box or floor of its own, so the search is on the ground of its lamp ?lamp,
+; (lamplighter-named-victim) - the victim is Walter Pike.
+(define-func lamplighter-named-victim ()
+  (set-attr (setup-cast victim) name [n Walter Pike]))
+
+; (lamplighter-dead ?passage ?lamp) - the victim lies dead in the middle of ?passage, stabbed before Elias saw the
+; man come out of it. A way has no box or floor of its own, so the search is on the ground of its lamp ?lamp,
 ; banded to the passage.
-(define-func lamplighter-dead (?named ?passage ?lamp)
+(define-func lamplighter-dead (?passage ?lamp)
   (setup-cast victim): ?ld-victim
-  (if ?named (then (set-attr ?ld-victim name [n Walter Pike])))
   (relocate ?ld-victim (find-spot ?ld-victim [/on_floor_of (spatial ?lamp space /env)] [/near ?passage]
                                   [/around ?passage] [/min_m 0.0] [/max_m 0.0]))
   (set-attr ?ld-victim death-cause stabbing)
@@ -263,7 +295,7 @@
 ; does not know. The pickaxe he saw in the dead man's back is the one stuck there (lamplighter-pickaxe).
 (define-func lamplighter-night (?named)
   (lamplighter-places): ?ln-places
-  (lamplighter-dead ?named (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-victim
+  (lamplighter-dead (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-victim
   (lamplighter-pickaxe ?ln-victim): ?ln-weapon
   (lamplighter-threat (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-threat
   (lamplighter-bristle (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-bristle
@@ -279,7 +311,7 @@
   (bind (o /invent warehouse (addr [/place warehouse] [/place-name [n the old warehouse]])) ?ln-warehouse)
   (observe /omniscient ?ln-victim): ?ln-dead
   (if ?named
-      (then (begin-belief {?ln-dead name [n Walter Pike]})
+      (then (begin-belief {?ln-dead name (attr ?ln-victim name)})
             (begin-belief {?ln-dead job (o /invent clerk)})
             (seed-stance ?ln-dead like)))
   (bind (o /invent human) ?ln-man)
@@ -315,6 +347,200 @@
                        (lamplighter-minutes-ago k-lamplighter-found-min) /succ))
   (exit-mind))
 
+; THE MOTIVE (GrymEngine Docs/case_accusation_plan.md, section 3), as the designed crime sim would have left it:
+; forty days ago the victim lost to the killer at cards in the pub, before two men who played with them, and has
+; owed him since; three days ago the killer wrote him that he would kill him unless he paid by tonight; two days
+; ago the victim, rather than pay, meant to leave the island, and holds a ticket on tomorrow's steamer; tonight
+; the killer carried out his terms. The two card players hold the debt they saw made; the victim's friend holds it
+; as the victim told it him.
+
+; (lamplighter-pub) - the pub the card game was played in: the world's first.
+(define-func lamplighter-pub ()
+  (head (env-entities pub-building)): ?lpub-pub
+  (check (substantial ?lpub-pub))
+  ?lpub-pub)
+
+; (lamplighter-knows-by-name ?other) - @self knows the world one ?other by face and by name; his own of him.
+(define-func lamplighter-knows-by-name (?other)
+  (observe /omniscient ?other): ?lkn-other
+  (begin-belief {?lkn-other name (attr ?other name)})
+  ?lkn-other)
+
+; (lamplighter-game-began) - when the card game began.
+(define-func lamplighter-game-began ()
+  (lamplighter-days-ago k-lamplighter-game-days))
+
+; (lamplighter-game-ended) - when the card game ended.
+(define-func lamplighter-game-ended ()
+  (+ (lamplighter-game-began) (seconds k-lamplighter-game-min min)))
+
+; (lamplighter-card-game ?pub) - @self played cards in ?pub, his own of the pub, for the game's length; his memory
+; of the game.
+(define-func lamplighter-card-game (?pub)
+  (lamplighter-game-began): ?lcg-began
+  (setup-as-of (lamplighter-game-ended)
+    (setup-implant-act {@self PLAY-GAME /at ?pub} ?lcg-began /succ)))
+
+; (lamplighter-saw-play ?man ?pub) - @self saw ?man, his own of him, play cards beside him in ?pub for the game's
+; length; the sight.
+(define-func lamplighter-saw-play (?man ?pub)
+  (lamplighter-game-ended): ?lsp-ended
+  (setup-as-of (lamplighter-game-began)
+    (setup-seen {?man PLAY-GAME /at ?pub} ?pub)): ?lsp-seen
+  (setup-as-of ?lsp-ended (end-belief ?lsp-seen))
+  ?lsp-seen)
+
+; (lamplighter-motive-cast) - the two men who played cards with the killer and his victim, and the victim's friend.
+(define-func lamplighter-motive-cast ()
+  (setup-cast gambler (make-named-human (lamplighter-gambler-home 0) male [n Jacob Le Cornu]))
+  (setup-cast fellow-gambler (make-named-human (lamplighter-gambler-home 1) male [n Henry Renouf]))
+  (setup-cast victim-friend (make-named-human (lamplighter-friend-home) male [n Thomas Gallichan]))
+  (initialize-minds))
+
+; (lamplighter-wood-street) - the scene's Wood Street, where the men the player may ask about the dead man are out
+; tonight.
+(define-func lamplighter-wood-street ()
+  (lamplighter-way street (addr [/street "Wood Street"] [/place street])))
+
+; (lamplighter-stand-on ?man ?street ?near) - ?man stands on ?street's carriageway, as near ?near as it has room.
+(define-func lamplighter-stand-on (?man ?street ?near)
+  (relocate ?man (find-spot ?man [/near ?near] [/around ?street] [/min_m k-lamplighter-on-street-m]
+                            [/max_m k-lamplighter-on-street-m])))
+
+; (lamplighter-far-light ?street ?from) - of the street lights along ?street, the furthest from ?from.
+(define-func lamplighter-far-light (?street ?from)
+  (bind @nothing ?lfl-light)
+  (bind 0.0 ?lfl-far)
+  (for-each ?lfl-each (env-entities street-light)
+    (bind (distance ?lfl-each ?from) ?lfl-off)
+    (if (and (< (distance ?lfl-each ?street) k-lamplighter-along-street-m) (> ?lfl-off ?lfl-far))
+        (then (bind ?lfl-each ?lfl-light) (bind ?lfl-off ?lfl-far))))
+  (check (substantial ?lfl-light))
+  ?lfl-light)
+
+; (lamplighter-out-on-wood-street) - the two card players stand together on Wood Street, and the victim's friend and
+; the killer's former fiancee together under its street light furthest from them, where the player can find them; the
+; killer stays at home.
+(define-func lamplighter-out-on-wood-street ()
+  (lamplighter-wood-street): ?low-street
+  (lamplighter-stand-on (setup-cast gambler) ?low-street ?low-street)
+  (lamplighter-stand-on (setup-cast fellow-gambler) ?low-street (setup-cast gambler))
+  (lamplighter-stand-on (setup-cast victim-friend) ?low-street (lamplighter-far-light ?low-street (setup-cast gambler)))
+  (lamplighter-stand-on (setup-cast former-fiancee) ?low-street (setup-cast victim-friend)))
+
+; (lamplighter-debtor ?pub) - the victim lost to the killer at cards in ?pub and owes him since; he holds the
+; killer's terms as he read them, and, rather than pay, means to leave the island.
+(define-func lamplighter-debtor (?pub)
+  (lamplighter-threat-due): ?ldr-due
+  (lamplighter-threat-window): ?ldr-window
+  (enter-mind (setup-cast victim))
+  (lamplighter-knows-by-name (setup-cast killer)): ?ldr-creditor
+  (observe ?pub): ?ldr-pub
+  (lamplighter-card-game ?ldr-pub): ?ldr-lost
+  (setup-as-of (lamplighter-game-ended)
+    (begin-belief {@self owe ?ldr-creditor})): ?ldr-debt
+  (add-causes ?ldr-debt ?ldr-lost)
+  (setup-as-of (lamplighter-threat-written)
+    (begin-belief {?ldr-creditor terms @self
+                   (consequence -{@self pay ?ldr-creditor <a-coin-pile k-lamplighter-threat-coins> /succ
+                                        /during ?ldr-window}
+                                {?ldr-creditor kill @self} ?ldr-due)})): ?ldr-terms
+  (setup-as-of (lamplighter-days-ago k-lamplighter-leaving-days)
+    (begin-belief {@self intent {@self emigrate}})): ?ldr-leaving
+  (add-causes ?ldr-leaving ?ldr-terms)
+  (exit-mind))
+
+; (lamplighter-card-player ?player ?pub) - ?player played cards in ?pub with the victim and the killer, knows both
+; by face and name, and holds that the victim owes the killer, as he saw him lose to him.
+(define-func lamplighter-card-player (?player ?pub)
+  (enter-mind ?player)
+  (lamplighter-knows-by-name (setup-cast victim)): ?lcp-debtor
+  (lamplighter-knows-by-name (setup-cast killer)): ?lcp-creditor
+  (observe ?pub): ?lcp-pub
+  (lamplighter-card-game ?lcp-pub)
+  (lamplighter-saw-play ?lcp-debtor ?lcp-pub): ?lcp-lost
+  (lamplighter-saw-play ?lcp-creditor ?lcp-pub)
+  (setup-as-of (lamplighter-game-ended)
+    (begin-belief {?lcp-debtor owe ?lcp-creditor})): ?lcp-debt
+  (add-causes ?lcp-debt ?lcp-lost)
+  (exit-mind))
+
+; (lamplighter-friend) - the victim's friend, whom the victim told what he owed the killer, a man the friend knows
+; only by his name.
+(define-func lamplighter-friend ()
+  (attr (setup-cast killer) name): ?lf-creditor-name
+  (enter-mind (setup-cast victim-friend))
+  (lamplighter-knows-by-name (setup-cast victim)): ?lf-debtor
+  (seat-bond friend ?lf-debtor)
+  (bind (o /invent human ?lf-creditor-name) ?lf-creditor)
+  (setup-as-of (lamplighter-days-ago k-lamplighter-told-friend-days)
+    (begin-belief {?lf-debtor owe ?lf-creditor}))
+  (exit-mind))
+
+; (lamplighter-debts) - the debt, as the victim, the two card players and his friend hold it, before the night.
+(define-func lamplighter-debts ()
+  (lamplighter-pub): ?lds-pub
+  (lamplighter-motive-cast)
+  (lamplighter-debtor ?lds-pub)
+  (lamplighter-card-player (setup-cast gambler) ?lds-pub)
+  (lamplighter-card-player (setup-cast fellow-gambler) ?lds-pub)
+  (lamplighter-friend))
+
+; (lamplighter-ticket ?passage ?lamp) - the victim's ticket on tomorrow's steamer off the island, fallen from his coat
+; in ?passage on the ground of its lamp ?lamp, beside him; the ticket.
+(define-func lamplighter-ticket (?passage ?lamp)
+  (setup-cast victim): ?ltk-victim
+  (attr ?ltk-victim name): ?ltk-passenger
+  (date (lamplighter-days-hence k-lamplighter-sailing-days)): ?ltk-sailing
+  (create-entity ferry-ticket (find-spot ferry-ticket [/on_floor_of (spatial ?lamp space /env)]
+                                         [/near ?ltk-victim] [/around ?passage] [/min_m 0.0]
+                                         [/max_m k-lamplighter-litter-off-m])): ?ltk-ticket
+  (set-writing ?ltk-ticket (table-msg ferry_ticket_doc_table [[passenger ?ltk-passenger]
+                                                              [destination [n Southampton]]
+                                                              [sailing ?ltk-sailing]]))
+  ?ltk-ticket)
+
+; (lamplighter-killed) - in the killer's mind, the victim owes him since the card game; three days ago, as he wrote
+; him, he set him his terms; tonight he carried them out in ?passage, and they are spent.
+(define-func lamplighter-killed (?passage)
+  (setup-cast victim): ?lkd-victim
+  (lamplighter-threat-due): ?lkd-due
+  (lamplighter-threat-window): ?lkd-window
+  (lamplighter-minutes-ago k-lamplighter-killed-min): ?lkd-killed
+  (lamplighter-pub): ?lkd-world-pub
+  (enter-mind (setup-cast killer))
+  (lamplighter-knows-by-name ?lkd-victim): ?lkd-debtor
+  (observe ?lkd-world-pub): ?lkd-pub
+  (observe ?passage): ?lkd-passage
+  (lamplighter-card-game ?lkd-pub): ?lkd-won
+  (lamplighter-saw-play ?lkd-debtor ?lkd-pub)
+  (setup-as-of (lamplighter-game-ended)
+    (begin-belief {?lkd-debtor owe @self})): ?lkd-debt
+  (add-causes ?lkd-debt ?lkd-won)
+  (setup-as-of (lamplighter-threat-written)
+    (begin-belief {@self terms ?lkd-debtor
+                   (consequence -{?lkd-debtor pay @self <a-coin-pile k-lamplighter-threat-coins> /succ
+                                              /during ?lkd-window}
+                                {@self kill ?lkd-debtor} ?lkd-due)})): ?lkd-terms
+  (add-causes ?lkd-terms ?lkd-debt)
+  (setup-as-of ?lkd-killed
+    (setup-implant-act {@self kill ?lkd-debtor /at ?lkd-passage} ?lkd-killed /succ)): ?lkd-kill
+  (add-causes ?lkd-kill ?lkd-terms)
+  (setup-as-of ?lkd-killed (end-belief ?lkd-terms))
+  (exit-mind))
+
+; (lamplighter-motive) - what the night leaves of the motive: the victim's ticket beside him, and the killer's chain.
+(define-func lamplighter-motive ()
+  (lamplighter-places): ?lm-places
+  (lamplighter-ticket (nth 1 ?lm-places) (nth 4 ?lm-places))
+  (lamplighter-killed (nth 1 ?lm-places)))
+
+; (lamplighter-player-by ?man) - the player beside ?man, a detective as he has already told him; the player.
+(define-func lamplighter-player-by (?man)
+  (make-player ?man male): ?lpby-player
+  (introduced-as ?man ?lpby-player detective)
+  ?lpby-player)
+
 ; (lamplighter-player-beside) - Elias stands on Bond Street by the tree and the player, a detective as
 ; he has already told him, beside him with his umbrella, lantern and pistol stowed about him; the player.
 (define-func lamplighter-player-beside ()
@@ -323,8 +549,7 @@
                                           [/around (nth 0 ?lpb-places)]
                                           [/min_m k-lamplighter-on-street-m]
                                           [/max_m k-lamplighter-on-street-m]))
-  (make-player (setup-cast lamplighter) male): ?lp-player
-  (introduced-as (setup-cast lamplighter) ?lp-player detective)
+  (lamplighter-player-by (setup-cast lamplighter)): ?lp-player
   (stow-new ?lp-player umbrella)
   (stow-new ?lp-player lantern)
   (stow-new ?lp-player pistol)
@@ -355,11 +580,15 @@
   (lamplighter-player-beside))
 
 ; (lamplighter-acquaintance-setup) - the dead man is Walter Pike, an acquaintance Elias likes; whether
-; the player knows him Elias cannot say.
+; the player knows him Elias cannot say. The motive is all there.
 (define-func lamplighter-acquaintance-setup ()
   (lamplighter-cast)
   (lamplighter-rain)
-  (lamplighter-night @true))
+  (lamplighter-named-victim)
+  (lamplighter-debts)
+  (lamplighter-night @true)
+  (lamplighter-motive)
+  (lamplighter-out-on-wood-street))
 
 (define-func lamplighter-acquaintance-player-setup ()
   (lamplighter-acquaintance-setup)
@@ -385,3 +614,14 @@
   (bind (any {? name [n Walter Pike]}).subject ?lk-walter)
   (begin-belief {?lk-seen acquaintance ?lk-walter})
   (exit-mind))
+
+; (lamplighter-gambler-player-setup) - Walter Pike's night, the player beside Jacob Le Cornu in the pub, who played
+; cards with him and Edwin Bowden.
+(define-func lamplighter-gambler-player-setup ()
+  (lamplighter-acquaintance-setup)
+  (lamplighter-player-by (setup-cast gambler)))
+
+; (lamplighter-friend-player-setup) - Walter Pike's night, the player beside Thomas Gallichan, his friend, in the pub.
+(define-func lamplighter-friend-player-setup ()
+  (lamplighter-acquaintance-setup)
+  (lamplighter-player-by (setup-cast victim-friend)))
