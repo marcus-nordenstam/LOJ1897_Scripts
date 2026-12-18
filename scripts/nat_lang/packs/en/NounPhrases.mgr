@@ -317,6 +317,26 @@ $kind(KIND)
 (o /known human {@o /pres gender male})
 .
 
+"[this|that] woman"
+(o /known human {@o /pres gender female})
+:: parse-only
+.
+
+"[this|that] man"
+(o /known human {@o /pres gender male})
+:: parse-only
+.
+
+"[the|this|that] woman #mention-relative"
+(o /known human {@o /pres gender female})
+:: parse-only
+.
+
+"[the|this|that] man #mention-relative"
+(o /known human {@o /pres gender male})
+:: parse-only
+.
+
 "the $kind(KIND)"
 (o /known $kind(KIND))
 .

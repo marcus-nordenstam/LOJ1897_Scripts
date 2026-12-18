@@ -81,11 +81,15 @@
 :: realize-only
 .
 ; How a man looks, as the answerer saw him: "The light was dim, but I could make out that he was tall."
-"[can you|could you|] describe $who(Q_NP)"
+"describe $who(Q_NP)"
 (looks-teller ?_I $who(Q_NP))
 .
 "what did $who(Q_NP) look like"
 (looks-teller ?_I $who(Q_NP))
+.
+"#description-ask a description of $who(Q_NP)"
+(looks-teller ?_I $who(Q_NP))
+:: parse-only
 .
 
 ; Who the answerer is, asked of him: he introduces himself - "The name's Elias. Elias Pirouet.
@@ -115,8 +119,16 @@
 "who do you mean by he"
 (what-meant ?_you @he)
 .
+"whom do you mean by he"
+(what-meant ?_you @he)
+:: realize-only elaborated
+.
 "who do you mean by she"
 (what-meant ?_you @she)
+.
+"whom do you mean by she"
+(what-meant ?_you @she)
+:: realize-only elaborated
 .
 "what do you mean by it"
 (what-meant ?_you @it)
@@ -132,10 +144,15 @@
 "which $kind(KIND) do you mean"
 (what-meant ?_you $kind(KIND))
 .
-; Which of two men the asker meant by a he or she that could be either: "The man? Or Walter?"
-"$one(NP) ++? Or $other(NP)"
+; Which of two men the asker meant by a he or she that could be either: "Who do you mean? Walter or
+; the man?" - "whom", the object of "mean", in the schooled voice.
+"who do you mean ++? $one(NP) or $other(NP)"
 (which-meant {?_you means ? ?} $one(NP) $other(NP))
 :: realize-only
+.
+"whom do you mean ++? $one(NP) or $other(NP)"
+(which-meant {?_you means ? ?} $one(NP) $other(NP))
+:: realize-only elaborated
 .
 
 ; The rest of a name the asker was given: a name that says more than it, "Tom Walker".

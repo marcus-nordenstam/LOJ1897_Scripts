@@ -586,24 +586,36 @@
         (for-each ?fact (every {?lt-man ? ? /ever /prob?})
           (if (describing-label ?fact.label looks)
               (then
-                (bind ?fact.label ?lt-label)
-                (bind ?fact.target ?lt-look)
-                (bind (quote {?lt-man /past ?lt-label ?lt-look}) ?lt-said)
                 (if (eq (belief-certainty ?fact) @true)
-                    (then (bind (concat ?lt-sure [?lt-said]) ?lt-sure))
-                    (else (bind (concat ?lt-unsure [?lt-said]) ?lt-unsure))))))))
+                    (then (bind (concat ?lt-sure [?fact]) ?lt-sure))
+                    (else (bind (concat ?lt-unsure [?fact]) ?lt-unsure))))))))
   (bind (sighting-light ?lt-man) ?lt-light)
   (bind (and (substantial ?lt-light) (neq ?lt-light lit)) ?lt-poor)
-  (bind (looks-said ?lt-sure) ?lt-made-out)
-  (bind (looks-said ?lt-unsure) ?lt-looked)
+  (bind (looks-said (looks-seen ?lt-man ?lt-sure)) ?lt-made-out)
+  (bind (looks-said (looks-seen ?lt-man ?lt-unsure)) ?lt-looked)
   (bind (not (empty ?lt-sure)) ?lt-some-sure)
   (bind (not (empty ?lt-unsure)) ?lt-some-unsure)
   (cond (case (and (not ?lt-some-sure) (not ?lt-some-unsure)) @unknown)
         (case (and ?lt-poor ?lt-some-sure ?lt-some-unsure) (formulaic made-out ?lt-light ?lt-made-out ?lt-looked))
         (case (and ?lt-poor ?lt-some-sure) (formulaic made-out ?lt-light ?lt-made-out))
         (case (not ?lt-some-sure) (formulaic looked-like ?lt-looked))
-        (case (not ?lt-some-unsure) (msg ?lt-made-out))
-        (else (msg ?lt-made-out (formulaic looked-like ?lt-looked)))))
+        (case (not ?lt-some-unsure) (looks-told ?lt-man ?lt-sure []))
+        (else (looks-told ?lt-man ?lt-sure [(formulaic looked-like ?lt-looked)]))))
+
+; (looks-told ?man ?looks ?after) - the beliefs ?looks of how ?man looks that @self volunteers, told as
+; an account a look a sentence (looks-seen), then the sentences ?after.
+(define-func looks-told (?man ?looks ?after)
+  (bind (concat (looks-seen ?man (volunteered ?man ?looks (speaker-voice))) ?after) ?lt-told)
+  (set-msg-rider (with-sentences (msg /utterable /reply) ?lt-told) telling account))
+
+; (looks-seen ?man ?looks) - each belief of ?looks of how ?man looks, said of when he was seen.
+(define-func looks-seen (?man ?looks)
+  (bind [] ?ls-said)
+  (for-each ?look ?looks
+    (bind ?look.label ?ls-label)
+    (bind ?look.target ?ls-look)
+    (bind (concat ?ls-said [(quote {?man /past ?ls-label ?ls-look})]) ?ls-said))
+  ?ls-said)
 
 ; (looks-said ?looks) - the facts of a man's looks ?looks said as one: the fact alone, else all of them.
 (define-func looks-said (?looks)
