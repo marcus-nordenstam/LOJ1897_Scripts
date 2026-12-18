@@ -73,7 +73,7 @@
   ?fpl-place)
 
 ; (stamp-find ?evidence ?lying) - ?evidence is found now, where ?lying lies, unless it was found before or is no
-; thing a find is kept of. A thing is found where it is picked up: never in a hand or about a man.
+; thing a find is kept of.
 (define-func stamp-find (?sf-evidence ?sf-lying)
   (if (and (has-attr ?sf-evidence found-at) (unsubstantial (attr ?sf-evidence found-at)))
       (then
@@ -81,12 +81,13 @@
         (bind (found-place ?sf-lying) ?sf-place)
         (if (substantial ?sf-place) (then (set-attr ?sf-evidence found-on ?sf-place))))))
 
-; (file-evidence ?thing ?box) - ?thing is filed in the case's evidence box ?box, out of sight: found now if it is taken
-; from where it lies, else let go of by whoever held it, a man who had it stowed about him among them.
+; (file-evidence ?thing ?box) - ?thing is filed in the case's evidence box ?box, out of sight: found now, where it is,
+; unless it was found before - a thing the player picked up was found where he picked it up - and let go of by
+; whoever held it: the weapon a dead man's back grips, a man who had it stowed about him.
 (define-func /file-evidence file-evidence (?fe-thing ?fe-box)
+  (stamp-find ?fe-thing ?fe-thing)
   (if (substantial (spatial ?fe-thing gripped-by /env))
-      (then (spatial-write ?fe-thing gripped-by @nothing /env))
-      (else (stamp-find ?fe-thing ?fe-thing)))
+      (then (spatial-write ?fe-thing gripped-by @nothing /env)))
   (spatial-write ?fe-thing in-stack ?fe-box /env)
   (set-hidden ?fe-thing @true)
   @true)
@@ -207,3 +208,86 @@
   (cond (case (is-a ?mi-means flag) (has-flag ?mi-thing ?mi-means))
         (else (is-a ?mi-thing ?mi-means))))
 
+; ----------------------------------------------------------------------------
+; MOTIVES (GrymEngine Docs/case_accusation_plan.md 2.5, 2.7). The case board offers a motive where the claims
+; its cards make add up to one, and grows it as more are strung to it. A CLAIM is what a card says: a label and
+; its subject, target and auxiliary, each a man or a thing as the board knows him, or a value, @nothing where it
+; says none. A MOTIVE is the motivation it is of - a motivation's label, or the kind it is read of - the man who
+; holds it and the man it is against. Which motivations can move a man to the crime is the rulebook's, read
+; above the crime's act; these say which claim founds a motive, gives the cause it is due to, or backs it.
+; ----------------------------------------------------------------------------
+
+; (crime-against ?victim) - the act the crime against the dead ?victim is: a murder is a kill; @nothing for no crime.
+(define-func /crime-act crime-against (?ca-victim)
+  (cond (case (murdered-body ?ca-victim) kill)
+        (else @nothing)))
+
+; (document-claim ?document ?index) - the claim at ?index, from 0, the document ?document makes, as written: its
+; writer @i, its reader @you; @nothing past the last, and for a thing with nothing written on it. A steamer ticket
+; claims its passenger is leaving.
+(define-func /document-claim document-claim (?dcl-document ?dcl-index)
+  (bind @nothing ?dcl-claim)
+  (if (and (has-attr ?dcl-document writing) (substantial (attr ?dcl-document writing)))
+      (then
+        (bind (attr ?dcl-document writing) ?dcl-said)
+        (cond (case (is-a ?dcl-document ferry-ticket)
+                (if (= ?dcl-index 0) (then (bind (ticket-claim ?dcl-said) ?dcl-claim))))
+              (else
+                (bind 0 ?dcl-at)
+                (for-each ?dcl-part (msg-payload ?dcl-said)
+                  (if (= ?dcl-at ?dcl-index) (then (bind ?dcl-part ?dcl-claim) (break)))
+                  (bind (+ ?dcl-at 1) ?dcl-at))))))
+  ?dcl-claim)
+
+; (ticket-claim ?said) - what a steamer ticket written ?said claims: its passenger is leaving.
+(define-func ticket-claim (?tc-said)
+  (doc-table-match ?tc-said ferry_ticket_doc_table /(passenger ?tc-passenger))
+  {?tc-passenger emigrate})
+
+; (motive-founded-by ?motive ?label ?subject ?target ?auxiliary) - [<holder> <focus>] when the claim founds a
+; motive of ?motive: it is that motivation, held by its subject against its target - {Edwin terms Walter} - or a
+; feeling of that kind, held against its auxiliary - {Edwin emotion anger Walter}; @nothing when it founds none.
+; Of no motive (@nothing), whether a claim of ?label can found any (founds-motive).
+(define-func /motive-founded-by motive-founded-by (?mfb-motive ?mfb-label ?mfb-subject ?mfb-target ?mfb-auxiliary)
+  (cond (case (unsubstantial ?mfb-motive) (founds-motive ?mfb-label))
+        (case (eq ?mfb-label ?mfb-motive) [?mfb-subject ?mfb-target])
+        (case (not (and (is-kind ?mfb-motive) (is-kind ?mfb-target))) @nothing)
+        (case (is-a ?mfb-target ?mfb-motive) [?mfb-subject ?mfb-auxiliary])
+        (else @nothing)))
+
+; (founds-motive ?label) - a claim of ?label can found a motive: it is a motivation, or an act that leaves a
+; feeling held in someone it is done to, done by or seen by (the reactions table).
+(define-func founds-motive (?fm-label)
+  (bind (has-flag ?fm-label motivation) ?fm-founds)
+  (for-each-row reactions /(category ?fm-category) /(course ?fm-course)
+    (if (and (eq ?fm-course held) (construed-as ?fm-label ?fm-category))
+        (then (bind @true ?fm-founds) (break))))
+  ?fm-founds)
+
+; (between-men ?one ?other ?holder ?focus) - ?one and ?other are ?holder and ?focus, either way round, one of them
+; perhaps @nothing, never both.
+(define-func between-men (?bm-one ?bm-other ?bm-holder ?bm-focus)
+  (or (and (eq ?bm-one ?bm-focus) (or (eq ?bm-other ?bm-holder) (unsubstantial ?bm-other)))
+      (and (eq ?bm-one ?bm-holder) (or (eq ?bm-other ?bm-focus) (unsubstantial ?bm-other)))
+      (and (unsubstantial ?bm-one) (or (eq ?bm-other ?bm-holder) (eq ?bm-other ?bm-focus)))))
+
+; What shows a motive without founding it or giving its cause: a claim of `label` whose subject is the motive's
+; `whose` (holder or focus). A man set terms who means to leave rather than meet them.
+(define-table motive_signs (fields motive label whose)
+  (record terms emigrate focus))
+
+; (motive-backs ?motive ?holder ?focus ?label ?subject ?target ?auxiliary) - how the claim bears on ?holder's ?motive
+; against ?focus. Its ROOT, the motivation it is due to: another motivation between the two men, either way round,
+; one of them perhaps unsaid - Walter owes Edwin, or owes someone, and Edwin's terms are due to it. @true when it
+; backs it otherwise: the same motivation between them again, or a sign of it (motive_signs). @nothing when it does
+; not bear on it.
+(define-func /motive-backs motive-backs (?mb-motive ?mb-holder ?mb-focus ?mb-label ?mb-subject ?mb-target ?mb-auxiliary)
+  (bind (between-men ?mb-subject ?mb-target ?mb-holder ?mb-focus) ?mb-between)
+  (bind (and ?mb-between (eq ?mb-label ?mb-motive)) ?mb-backs)
+  (for-each-row motive_signs /(motive ?mb-row-motive) /(label ?mb-row-label) /(whose ?mb-row-whose)
+    (if (and (eq ?mb-row-motive ?mb-motive) (eq ?mb-row-label ?mb-label)
+             (eq ?mb-subject (flip (eq ?mb-row-whose focus) ?mb-focus ?mb-holder)))
+        (then (bind @true ?mb-backs) (break))))
+  (cond (case ?mb-backs @true)
+        (case (and ?mb-between (has-flag ?mb-label motivation)) ?mb-label)
+        (else @nothing)))

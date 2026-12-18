@@ -1,8 +1,8 @@
 ; ----------------------------------------------------------------------------
-; find-out ?fact - @self learns what he wonders, ?fact - a fact clause ({supper held-on ?}), or
-; which one a reported man is - by whatever means he has. Asking: a man he takes to be able to tell
-; him (could-know: the fact is about him, or he fits its author as the rulebook describes him, or he
-; reported the man) and does not take not to know it, one he has met and is talking with or may hail
+; find-out ?fact - @self learns what he wonders, ?fact - a fact clause ({<his home's supper> held-on
+; ?}), or which one a reported man is - by whatever means he has. Asking: one of the men the fact
+; brings to mind (who-could-know: it is about him, he told of it, or he fits its author as the
+; rulebook describes him), whom he does not take not to know it, one he has met and is talking with or may hail
 ; (could-ask, funcs/talk.mc), the nearest first, wherever he is, is asked (tasks/inquire-task.mc):
 ; the say driver seeks him out, finding him first when @self does not know where he is, and hails
 ; him for the question (drivers/say-driver.mc).
@@ -36,28 +36,37 @@
   (tar @pattern)
   (lint-waive task-no-preparation)
   (success-cond (found-out ?fact))
-  ; The man to ask is cast in each rung, never above them, and the last rung is cast on there being
+  ; The man to ask is cast in each rung, never above them, and the last rung holds when there is
   ; nobody left to ask. One man at a time.
   (preemptive-or
     (try
-      (role ?who {?who isa human}
+      (role ?who (who-could-know ?fact)
+                 {?who isa human}
                  (in-talk ?who (asking-talk ?fact))
                  (could-ask ?who ?fact)
                  (not (asked-here ?who ?find-out))
                  (select (policy first-match))
         (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
     (try
-      (role ?who {?who isa human}
+      (role ?who (who-could-know ?fact)
+                 {?who isa human}
                  (could-ask ?who ?fact)
                  (not (sought-in-vain ?who ?find-out))
                  (not (asked-here ?who ?find-out))
                  (select (score (near @self ?who)) (policy argmax unknown-last))
         (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
     (try
-      (role -?who {?who isa human}
-                  (could-ask ?who ?fact)
-                  (not (sought-in-vain ?who ?find-out)))
+      (when (poll (none-to-ask ?fact ?find-out)))
       (effects (set-outcome ?find-out /fail)))))
+
+; (none-to-ask ?fact ?find-out) - nobody the fact ?fact brings to mind is left for @self to ask: none
+; he could ask whom he has not sought in vain since he set out on the find-out ?find-out.
+(define-func none-to-ask (?fact ?find-out)
+  (bind @true ?none)
+  (for-each ?who (who-could-know ?fact)
+    (if (and (is-a ?who human) (could-ask ?who ?fact) (not (sought-in-vain ?who ?find-out)))
+        (then (bind @false ?none) (break))))
+  ?none)
 
 ; (asked-here ?who ?find-out) - @self asked ?who for the find-out ?find-out in the talk they are in now.
 (define-func asked-here (?who ?find-out)

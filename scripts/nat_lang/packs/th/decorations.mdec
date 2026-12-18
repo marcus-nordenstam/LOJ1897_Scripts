@@ -3,9 +3,9 @@
 
 decoration account-opener:
   position: prefix
-  narrative:yes         -> "คือว่า "
-  narrative:yes         -> "เอ่อ คือว่า " :: colloquial
-  narrative:yes         -> "" :: terse
+  account:yes move:reply -> "คือว่า "
+  account:yes move:reply -> "เอ่อ คือว่า " :: colloquial
+  account:yes move:reply -> "" :: terse
   *                     -> ""
 decoration seen-by:
   position: prefix

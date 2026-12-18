@@ -932,10 +932,10 @@
   (and (substantial ?talk) (eq (said-in ?line) ?talk)))
 
 ; (askable ?who ?fact) - @self may ask ?who for the fact clause ?fact, or which man ?fact is: he could
-; know it, or @self takes him to know of it (a clause he told @self, or heard told), @self does not
-; take him not to know it - of a man, anything but his name - and he has not refused to tell @self it.
+; know it - @self takes him to know it, or to be able to tell of it - @self does not take him not to
+; know it - of a man, anything but his name - and he has not refused to tell @self it.
 (define-func askable (?who ?fact)
-  (and (or (could-know ?who ?fact) (knows-of ?who ?fact))
+  (and (could-know ?who ?fact)
        (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact))))
        (not (and (is-object ?fact) (knows /not ?who {?fact !name ?})))
        (none {?who withhold ?fact @self})))
@@ -1239,7 +1239,8 @@
   ?wondered)
 
 ; (rehear-line ?SAY) - the line ?SAY that waited on what its speaker meant is heard again now that
-; their talk says it: a question's people are noted, a statement's sentences that waited are adopted.
+; their talk says it: a question's people are noted, a statement's sentences that waited are adopted,
+; and the news they tell surprises him as it would have as he heard it.
 (define-func rehear-line (?SAY)
   (bind ?SAY.subject ?speaker)
   (bind (shared-talk ?speaker) ?talk)
@@ -1249,7 +1250,8 @@
         (bind (tolerate (adopt-msg /waited /described ?SAY ?talk)) ?out)
         (if (is-list ?out)
             (then (for-each ?fact ?out (absorb-heard-fact ?fact ?SAY)))
-            (else (absorb-heard-fact ?out ?SAY))))))
+            (else (absorb-heard-fact ?out ?SAY)))
+        (feel-news ?SAY ?SAY))))
 
 ; (settle-heard-line ?talk ?line ?was) - the line ?line of ?talk, said to @self and waiting on ?was,
 ; is tested again: once its talk leaves no reference unsaid it is heard again for what waited in
@@ -1675,7 +1677,7 @@
         (bind (reckoning-anchor-of ?episode) ?anchor)
         (bind (recalled-when /start /seen ?episode) ?seen)
         (cond (case (and (unknown ?when) (unknown ?seen)) (msg /utterable /reply @unknown))
-              (case (unknown ?when) (msg /utterable /reply @unknown (msg ?seen ?episode /(aspect progressive))))
+              (case (unknown ?when) (msg /utterable /reply @unknown (msg ?seen ?episode /(verb-aspect progressive))))
               (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
                 (msg /utterable /reply ?when ?episode))
               (case (<= (end-time ?anchor) (start-time ?episode))

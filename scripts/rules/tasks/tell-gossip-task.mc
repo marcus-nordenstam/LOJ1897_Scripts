@@ -20,5 +20,7 @@
     (try
       (lod unpresented)
       (bind (gossip-for ?friend) ?gossip-items)
+      (bind (set-msg-rider (with-sentences (msg /utterable /tidings) ?gossip-items) /(telling account))
+            ?gossip-line)
       (effects
-        (maintain-intent {@self intent {@self SAY (msg /utterable /tidings ?gossip-items) ?friend}})))))
+        (maintain-intent {@self intent {@self SAY ?gossip-line ?friend}})))))

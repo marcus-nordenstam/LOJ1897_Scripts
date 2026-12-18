@@ -303,6 +303,177 @@ $kind(KIND)
 ; HACK!
 ; we need to do this in some other way, but for the moment, let's define npc and player as complete NP
 
+; One said by what he is like, no production saying all of it: "a tall man with a limp", its words
+; the NOMINAL class's.
+"a $n(NOMINAL)"
+(o $n(NOMINAL))
+:: realize-only
+.
+
+; A thing said by what it is, with no determiner (Merlin docs/plans/description_plan.md step 8):
+; a head and each modifier on it a production of its own. A modifier says one clause of the
+; description and the rest of it ($n) as this class says it, so the first that takes a clause, in
+; this order, is said outermost: "tall man with a limp" is three productions, never one.
+:NOMINAL
+
+"$n(NOMINAL) with a limp"
+(o $n(NOMINAL) {@o gait limping})
+:: realize-only
+.
+"$n(NOMINAL) with a shuffling gait"
+(o $n(NOMINAL) {@o gait shuffling})
+:: realize-only
+.
+"$n(NOMINAL) with a drunken stagger"
+(o $n(NOMINAL) {@o gait drunken-stagger})
+:: realize-only
+.
+"$n(NOMINAL) of middling height"
+(o $n(NOMINAL) {@o height medium-height})
+:: realize-only
+.
+"$n(NOMINAL) of middling build"
+(o $n(NOMINAL) {@o girth medium-girth})
+:: realize-only
+.
+"$look(KIND|/isa|appearance) $n(NOMINAL)"
+(o $n(NOMINAL) {@o appearance $look(KIND|/isa|appearance)})
+:: realize-only
+.
+"$height(KIND|/isa|height) $n(NOMINAL)"
+(o $n(NOMINAL) {@o height $height(KIND|/isa|height)})
+:: realize-only
+.
+"$girth(KIND|/isa|girth) $n(NOMINAL)"
+(o $n(NOMINAL) {@o girth $girth(KIND|/isa|girth)})
+:: realize-only
+.
+"man"
+(o human {@o gender male})
+:: realize-only
+.
+"woman"
+(o human {@o gender female})
+:: realize-only
+.
+"person"
+(o human)
+:: realize-only
+.
+"$kind(KIND)"
+(o $kind(KIND))
+:: realize-only
+.
+
+; One the player holds by no name, as a case file names him: "Unknown tall man with a limp".
+:UNKNOWN_ONE
+
+"Unknown $n(NOMINAL)"
+(o $n(NOMINAL))
+:: realize-only
+.
+
+; A motive as its card names it, by the motivation it is of - a motivation, or the kind of feeling or aim it is
+; read of: "Enforcing a threat". The case board composes it with the cause it is due to (MOTIVE_ROOT).
+:MOTIVE
+
+"Enforcing a threat"
+terms
+:: realize-only
+.
+"Collecting a debt"
+owe
+:: realize-only
+.
+"Avenging a wrong"
+anger
+:: realize-only
+.
+"Contempt"
+contempt
+:: realize-only
+.
+"Jealous passion"
+crave
+:: realize-only
+.
+"Desire for another"
+desire
+:: realize-only
+.
+"Hatred"
+detest
+:: realize-only
+.
+"Ill will"
+dislike
+:: realize-only
+.
+"Greed"
+wealth-aim
+:: realize-only
+.
+"Ambition"
+power-aim
+:: realize-only
+.
+"Coveting his office"
+org-head
+:: realize-only
+.
+"An unnatural fixation"
+hair-fixation
+:: realize-only
+.
+"An unnatural fixation"
+eye-fixation
+:: realize-only
+.
+
+; The cause a motive is due to, said after the motive: "due to an unpaid debt".
+:MOTIVE_ROOT
+
+"due to $cause(MOTIVE_CAUSE)"
+$cause(MOTIVE_CAUSE)
+:: realize-only
+.
+
+; A motivation as the cause of a motive: "an unpaid debt".
+:MOTIVE_CAUSE
+
+"an unpaid debt"
+owe
+:: realize-only
+.
+"a threat"
+terms
+:: realize-only
+.
+"a jealous passion"
+crave
+:: realize-only
+.
+"desire for another"
+desire
+:: realize-only
+.
+"hatred"
+detest
+:: realize-only
+.
+"ill will"
+dislike
+:: realize-only
+.
+"a grievance"
+emotion
+:: realize-only
+.
+"an ambition"
+life-aim
+:: realize-only
+.
+
 ; One said by what it is, as the one the talk has named: "the window", "that room". The hearer takes it
 ; for the one of that kind the talk has named, and asks which when it has named none or several. A place
 ; said as "this" is the one of its kind both stand in: "this room", "this house".
@@ -315,6 +486,26 @@ $kind(KIND)
 
 "the man"
 (o /known human {@o /pres gender male})
+.
+
+"[this|that] woman"
+(o /known human {@o /pres gender female})
+:: parse-only
+.
+
+"[this|that] man"
+(o /known human {@o /pres gender male})
+:: parse-only
+.
+
+"[the|this|that] woman #mention-relative"
+(o /known human {@o /pres gender female})
+:: parse-only
+.
+
+"[the|this|that] man #mention-relative"
+(o /known human {@o /pres gender male})
+:: parse-only
 .
 
 "the $kind(KIND)"

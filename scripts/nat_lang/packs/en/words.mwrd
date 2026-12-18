@@ -11,6 +11,12 @@
 ; ones are never said round a question of the listener himself (phrasebook.mph).
 ask-wrapper   | tell me | could you tell me | can you tell me | would you tell me | will you tell me | may I ask | might I ask | do you know :: wondering | pray tell me | pray | I should like to know | I want to know | I wonder :: wondering
 
+; How a description is asked for: "can I get a description of the man".
+description-ask | give me | give | let me have | can I have | can I get | could I have | could I get | may I have | I would like | I'd like | I need
+
+; How one the talk has named is said again by what the hearer did or said of him: "the man you saw".
+mention-relative | you saw | you saw there | you mentioned | you spoke of | you spoke about | you told me about | you told me of
+
 ; Nouns and verbs the questions vary on.
 job-noun      | trade | occupation | profession | line of work | calling | employment | line | business
 living-verb   | earn | make | get

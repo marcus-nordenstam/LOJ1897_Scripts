@@ -176,7 +176,7 @@
                                        (else (said-clauses ?answer ?single ?partner))))
                     ?facts))))
   (if (> (count ?facts) 0)
-      (then (msg /utterable /reply ?facts))
+      (then (set-msg-rider (with-sentences (msg /utterable /reply) ?facts) /(telling account)))
       (else ?first)))
 
 ; (answer-one ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in

@@ -96,10 +96,16 @@
         (case (told-false-of-me ?SAY)
           (feel anger ?teller k-told-false-anger-weight @false k-told-false-anger-hours @nothing @nothing
                 @nothing)))
+  (feel-news ?SAY @nothing))
+
+; (feel-news ?SAY ?cause) - the fact the statement ?SAY told @self, when he did not hold it, surprises
+; him over ?cause: as he hears the line (@nothing, the telling the reflex construes), or as he hears it
+; again once he knows what its speaker meant (rehear-line, the line itself).
+(define-func feel-news (?SAY ?cause)
   (bind (told-fact ?SAY) ?fact)
   (if (and (is-belief ?fact) (not (knew-of ?fact ?SAY)))
       (then (feel surprise ?fact (* k-news-surprise-weight (news-weight ?fact)) @false k-surprise-hours
-                  @nothing @nothing @nothing))))
+                  @nothing ?cause @nothing))))
 
 ; (knew-of ?fact ?SAY) -@self knew what the fact ?fact tells before the line ?SAY told it: he held it,
 ; or it is the death of a man he killed.

@@ -125,6 +125,12 @@ $form(FORM)
 "$sub_np(NP) $verb(VERB|be) $gait(KIND|/isa|gait)"
 {$sub_np(NP) /riders $verb(VERB|be) gait $gait(KIND|/isa|gait)}
 .
+"$sub_np(NP) $verb(VERB|be) $girth(KIND|/isa|girth)"
+{$sub_np(NP) /riders $verb(VERB|be) girth $girth(KIND|/isa|girth)}
+.
+"$sub_np(NP) $verb(VERB|be) $appearance(KIND|/isa|appearance)"
+{$sub_np(NP) /riders $verb(VERB|be) appearance $appearance(KIND|/isa|appearance)}
+.
 
 ; Occupation - several phrasings of the same belief shape. "works as a X" is
 ; the longer / more conversational default; "is a X" is the curt / terse form;
