@@ -1239,7 +1239,8 @@
   ?wondered)
 
 ; (rehear-line ?SAY) - the line ?SAY that waited on what its speaker meant is heard again now that
-; their talk says it: a question's people are noted, a statement's sentences that waited are adopted.
+; their talk says it: a question's people are noted, a statement's sentences that waited are adopted,
+; and the news they tell surprises him as it would have as he heard it.
 (define-func rehear-line (?SAY)
   (bind ?SAY.subject ?speaker)
   (bind (shared-talk ?speaker) ?talk)
@@ -1249,7 +1250,8 @@
         (bind (tolerate (adopt-msg /waited /described ?SAY ?talk)) ?out)
         (if (is-list ?out)
             (then (for-each ?fact ?out (absorb-heard-fact ?fact ?SAY)))
-            (else (absorb-heard-fact ?out ?SAY))))))
+            (else (absorb-heard-fact ?out ?SAY)))
+        (feel-news ?SAY ?SAY))))
 
 ; (settle-heard-line ?talk ?line ?was) - the line ?line of ?talk, said to @self and waiting on ?was,
 ; is tested again: once its talk leaves no reference unsaid it is heard again for what waited in
