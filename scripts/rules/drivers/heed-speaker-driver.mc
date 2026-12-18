@@ -11,4 +11,4 @@
     (bind (what-talk @self) ?talk)
     (when (and (substantial ?talk) (turn-held-by-another ?talk)))
     (declare-utility unbeatable)
-    (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)} [/activity ?talk]))))
+    (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)} /(activity ?talk)))))

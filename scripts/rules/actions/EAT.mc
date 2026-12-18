@@ -32,7 +32,7 @@
           (if (> ?left 1)
               (then (set-attr ?food bites (- ?left 1)))
               (else
-                (end-beliefs-about ?food [/exclude EAT])
+                (end-beliefs-about ?food /(exclude EAT))
                 (begin-belief {?food condition consumed})
                 (destroy-entity ?food)
                 (if ?owner

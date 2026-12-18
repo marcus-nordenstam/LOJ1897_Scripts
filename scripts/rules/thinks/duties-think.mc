@@ -50,20 +50,20 @@
           (try
             (when (= ?senior-name (name @self)))
             (effects
-              (for-each-row org_duties [/kind ?dk] [/duty ?duty]
+              (for-each-row org_duties /(kind ?dk) /(duty ?duty)
                 (if (is-a ?ok ?dk)
                     (then (begin-belief {@self duty-to ?org ?duty}))))))
           (try
             (when (!= ?senior-name (name @self)))
             (effects
-              (for-each-row org_duties [/kind ?dk] [/duty ?duty]
+              (for-each-row org_duties /(kind ?dk) /(duty ?duty)
                 (if (and (is-a ?ok ?dk) {@self duty-to ?org ?duty})
                     (then (end-belief {@self duty-to ?org ?duty}))))))
           ; The mirror: retire stale holders, record the current one.
           (try
             (effects
               (o human ?senior-name): ?senior
-              (for-each-row org_duties [/kind ?dk] [/duty ?duty]
+              (for-each-row org_duties /(kind ?dk) /(duty ?duty)
                 (if (is-a ?ok ?dk)
                     (then
                       (for-each ?duty-holder (every {?org duty-holder ? ?duty})

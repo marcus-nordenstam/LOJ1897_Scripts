@@ -69,7 +69,7 @@
 ; (crime-penalty ?crime) - what the law brings on @self for ?crime, done or only tried.
 (define-func crime-penalty (?crime)
   (bind 0.0 ?cp-penalty)
-  (for-each-row crime_penalties [/crime ?cp-label] [/penalty ?cp-done] [/attempted ?cp-tried]
+  (for-each-row crime_penalties /(crime ?cp-label) /(penalty ?cp-done) /(attempted ?cp-tried)
     (if (eq ?crime.label ?cp-label)
         (then (bind (flip (succeeded ?crime) ?cp-done ?cp-tried) ?cp-penalty) (break))))
   ?cp-penalty)
@@ -225,7 +225,7 @@
 ; (negative-stance ?label) - ?label is a stance against its target, a negative signal verb.
 (define-func negative-stance (?label)
   (bind @false ?negative)
-  (for-each-row signal_verbs [/neg0 ?neg0] [/neg1 ?neg1]
+  (for-each-row signal_verbs /(neg0 ?neg0) /(neg1 ?neg1)
     (if (or (eq ?label ?neg0) (eq ?label ?neg1)) (then (bind @true ?negative) (break))))
   ?negative)
 

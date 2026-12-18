@@ -30,7 +30,7 @@
 ; class floor @self meets, or @nothing.
 (define-func headless-charter-for-self (?table)
   (bind @nothing ?found)
-  (for-each-row ?table [/kind ?hcs-kind] [/class-floor ?hcs-cf]
+  (for-each-row ?table /(kind ?hcs-kind) /(class-floor ?hcs-cf)
     (headless-charter ?hcs-kind): ?hcs-art
     (if (and (substantial ?hcs-art) (>= (cond
                                           (case {@self class-situation upper}  2)
@@ -47,7 +47,7 @@
 
 ; charter-head-pos ?art - the head's job for the org kind ?art charters.
 (define-func charter-head-pos (?art)
-  (doc-table-match (attr ?art writing) articles_doc_table [/org-kind ?chp-kind])
+  (doc-table-match (attr ?art writing) articles_doc_table /(org-kind ?chp-kind))
   (cond (case (table-match public_orgs kind ?chp-kind head-pos ?chp-hp) ?chp-hp)
         (case (table-match cornerstone_businesses kind ?chp-kind head-pos ?chp-cb) ?chp-cb)
         (else @nothing)))
@@ -72,7 +72,7 @@
 (define-func join-parishes ()
   (bind @nothing ?jp-art)
   (for-each ?art (env-entities articles-of-incorporation)
-    (doc-table-match (attr ?art writing) articles_doc_table [/org-kind ?jp-kind])
+    (doc-table-match (attr ?art writing) articles_doc_table /(org-kind ?jp-kind))
     (if (is-a ?jp-kind church-org)
         (then
           (bind ?art ?jp-art)
@@ -133,7 +133,7 @@
 (define-func articles-register (?art)
   (bind @nothing ?found)
   (articles-premises ?art): ?ar-wp
-  (doc-table-match (attr ?art writing) articles_doc_table [/org-name ?ar-name] [/register ?ar-kind])
+  (doc-table-match (attr ?art writing) articles_doc_table /(org-name ?ar-name) /(register ?ar-kind))
   (for-each ?book (env-entities ?ar-kind)
     (if (and (= (attr ?book title) ?ar-name)
              (or (spatial ?book building ?ar-wp /env) (spatial ?book unit ?ar-wp /env)))

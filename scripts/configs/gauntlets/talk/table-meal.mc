@@ -66,19 +66,19 @@
   (set-attr ?man chronotype k-table-meal-chronotype)
   (set-attr (attr ?man carrying-cash-pile) count k-money-reference-balance)
   (what-bar-room ?pub): ?bar
-  (relocate ?man (find-spot ?man [/on_floor_of ?bar]))
+  (relocate ?man (find-spot ?man /(on_floor_of ?bar)))
   (movement-teach ?man ?pub)
   (movement-teach ?man ?bar))
 
 ; (table-meal-guest ?man ?house) - ?man stands in ?house's kitchen.
 (define-func table-meal-guest (?man ?house)
-  (relocate ?man (find-spot ?man [/on_floor_of (spatial ?house room kitchen /env)])))
+  (relocate ?man (find-spot ?man /(on_floor_of (spatial ?house room kitchen /env)))))
 
 ; (table-meal-table ?man ?other) - a dining table stands beside ?man, a part of his room, and ?other stands
 ; at it too.
 (define-func table-meal-table (?man ?other)
-  (create-entity dining-table (find-spot dining-table [/at_or_near ?man]) (spatial ?man space /env)): ?table
-  (relocate ?other (find-spot ?other [/on_floor_of (spatial ?man space /env)] [/near ?table])))
+  (create-entity dining-table (find-spot dining-table /(at_or_near ?man)) (spatial ?man space /env)): ?table
+  (relocate ?other (find-spot ?other /(on_floor_of (spatial ?man space /env)) /(near ?table))))
 
 ; (table-meal-early-supper ?who ?home) - ?who knows his household's meals, its supper kept at the run's
 ; opening hour.

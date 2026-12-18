@@ -484,7 +484,7 @@
   (bind (any {?talk participant @self}) ?tl-part)
   (and (is-belief ?tl-part)
        (not (empty (every {@self say-goodbye ?talk ? /past}
-                          (where (happened-since @o ?tl-part)) [/limit 1])))))
+                          (where (happened-since @o ?tl-part)) /(limit 1))))))
 
 ; (leave-purpose ?say-goodbye ?for) - what @self leaves a talk by his goodbye ?say-goodbye to do: the act the
 ; intent behind it is for, the nearest up its causes - he goes to the Red Lion, never to find the shop
@@ -567,8 +567,8 @@
            (empty (every {@self ?label ? ? /past}
                          (where (and (act-alike @o ?target ?aux) (not (interrupted @o))
                                      (happened-since @o ?named-by)))
-                         [/limit 1]))
-           (or (not (empty (every {@self ?label ? ? /pres} (where (act-alike @o ?target ?aux)) [/limit 1])))
+                         /(limit 1)))
+           (or (not (empty (every {@self ?label ? ? /pres} (where (act-alike @o ?target ?aux)) /(limit 1))))
                (proposed {@self ?label ?target ?})))))
 
 ; (act-alike ?act ?target ?aux) - the act ?act is done to ?target with ?aux, each filled alike (same-party).
@@ -1459,7 +1459,7 @@
 (define-func outburst-of (?emotion)
   (bind @nothing ?outburst)
   (if (and (is-belief ?emotion) (is-object ?emotion.auxiliary))
-      (then (for-each-row outbursts [/kind ?kind]
+      (then (for-each-row outbursts /(kind ?kind)
               (if (eq ?kind ?emotion.target)
                   (then (bind (formulaic outburst ?kind ?emotion.auxiliary) ?outburst) (break))))))
   ?outburst)
@@ -1597,14 +1597,14 @@
         (bind ?told.label ?label)
         (bind (flip (unknown ?told.target) ? ?told.target) ?target)
         (bind (flip (unknown ?told.auxiliary) ? ?told.auxiliary) ?auxiliary)
-        (bind (concat ?bearing (every {?subject ?label ?target ?auxiliary /during ?when /maybe-during} [/limit k-memories-weighed]))
+        (bind (concat ?bearing (every {?subject ?label ?target ?auxiliary /during ?when /maybe-during} /(limit k-memories-weighed)))
               ?bearing)))
   (if (and (unknown ?told.label) (is-object ?place))
       (then (cond (case (says-so ?told)
-                        (bind (concat ?bearing (every {?subject ? ? /at ?place /during ?when} [/limit k-memories-weighed]))
+                        (bind (concat ?bearing (every {?subject ? ? /at ?place /during ?when} /(limit k-memories-weighed)))
                               ?bearing))
                   (else
-                    (for-each ?then (every {?subject ? ? /during ?when} [/limit k-memories-weighed])
+                    (for-each ?then (every {?subject ? ? /during ?when} /(limit k-memories-weighed))
                       (if (apart-places ?place (place-of ?then)) (then (bind (concat ?bearing ?then) ?bearing))))))))
   (for-each ?belief ?bearing
     (if (and (says-so ?belief) (learned-before ?belief ?line)) (then (bind ?belief ?held) (break))))
@@ -1717,9 +1717,9 @@
                           (and (>= ?tpo-gap k-talk-spot-near-m) (<= ?tpo-gap k-talk-spot-far-m)))
                       @nothing)
                 (case (not ?tpo-sees) (tolerate (spatial ?tpo-focus space)))
-                (else (find-spot @self [/on_floor_of (spatial ?tpo-focus space)] [/at_or_near @self]
-                                 [/around ?tpo-focus] [/min_m k-talk-spot-near-m]
-                                 [/max_m k-talk-spot-far-m]))))))
+                (else (find-spot @self /(on_floor_of (spatial ?tpo-focus space)) /(at_or_near @self)
+                                 /(around ?tpo-focus) /(min_m k-talk-spot-near-m)
+                                 /(max_m k-talk-spot-far-m)))))))
 
 ; (seat-held) - the seat @self sits or stands on: one in his space his box overlaps; @nothing when none.
 (define-func seat-held ()
@@ -1733,8 +1733,8 @@
 (define-func talk-seat-spot (?focus)
   (bind @nothing ?seat-spot)
   (for-each ?seat (spatial (spatial ?focus space) contents seat)
-    (bind (find-spot @self [/seat_of ?seat] [/at_or_near @self] [/around ?focus]
-                     [/min_m k-talk-spot-near-m] [/max_m k-talk-spot-far-m]) ?found)
+    (bind (find-spot @self /(seat_of ?seat) /(at_or_near @self) /(around ?focus)
+                     /(min_m k-talk-spot-near-m) /(max_m k-talk-spot-far-m)) ?found)
     (if (is-spot ?found) (then (bind ?found ?seat-spot) (break))))
   ?seat-spot)
 

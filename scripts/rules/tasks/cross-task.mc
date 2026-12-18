@@ -44,19 +44,19 @@
 ; through after him; out of doors at least k_passage_clear_out_m out from the doorway, further out or
 ; to either side when that is taken. A search: the rung that stands him there claims it.
 (define-func passage-spot-beyond (?passage)
-  (find-spot @self [/beyond ?passage] [/near ?passage] [/at_or_near @self]))
+  (find-spot @self /(beyond ?passage) /(near ?passage) /(at_or_near @self)))
 
 ; The free stance on @self's side of ?passage from which he can reach it, to work it. @fail
 ; while every such stance is taken. A search: the rung that stands him there claims it.
 (define-func passage-stance (?passage)
-  (find-spot @self [/before ?passage] [/near ?passage] [/at_or_near @self]
-                       [/can_reach ?passage]))
+  (find-spot @self /(before ?passage) /(near ?passage) /(at_or_near @self)
+                       /(can_reach ?passage)))
 
 ; There is a stance on @self's side of ?passage, though others may hold every one: the door can be
 ; reached at all, crowd or no crowd.
 (define-func passage-stance-exists (?passage)
-  (is-spot (find-spot @self [/before ?passage] [/near ?passage] [/at_or_near @self]
-                      [/can_reach ?passage] /unclaimed)))
+  (is-spot (find-spot @self /(before ?passage) /(near ?passage) /(at_or_near @self)
+                      /(can_reach ?passage) /unclaimed)))
 
 ; ?barrier bars the way as @self believes it: shut and unbroken. @nothing bars nothing.
 (define-func barred (?barrier)

@@ -11,12 +11,12 @@
       (role ?meal ^meal {?meal venue ?home} {?meal held-on ?held-on}
         (when (table-due ?meal ?held-on))
         (declare-utility errand always-pick)
-        (effects (maintain-proposal {@self attend ?meal} [/activity ?meal]))))))
+        (effects (maintain-proposal {@self attend ?meal} /(activity ?meal)))))))
 
 ; (meal-tabled ?meal) - the household keeps its table over ?meal.
 (define-func meal-tabled (?meal)
   (bind @false ?mtb-tabled)
-  (for-each-row household_meals [/meal ?mtb-kind] [/table ?mtb-each]
+  (for-each-row household_meals /(meal ?mtb-kind) /(table ?mtb-each)
     (if (is-a ?meal ?mtb-kind)
         (then (bind ?mtb-each ?mtb-tabled) (break))))
   ?mtb-tabled)

@@ -12,7 +12,7 @@
 
 ; ?man stands in ?room, as near ?other as he can.
 (define-func defence-stand-by (?man ?other ?room)
-  (relocate ?man (find-spot ?man [/on_floor_of ?room] [/near ?other])))
+  (relocate ?man (find-spot ?man /(on_floor_of ?room) /(near ?other))))
 
 (define-func defence-startup ()
   (seed_property)
@@ -23,7 +23,7 @@
   (movement-nth-home ?town 0): ?attacker-home
   (make-human ?attacker-home lower male): ?attacker
   (setup-cast attacker ?attacker)
-  (relocate ?attacker (find-spot ?attacker [/on_floor_of ?bar]))
+  (relocate ?attacker (find-spot ?attacker /(on_floor_of ?bar)))
   (set-attr ?attacker volatility 1.0)
   (set-attr ?attacker psychopathy 1.0)
   (set-attr ?attacker sadism 1.0)

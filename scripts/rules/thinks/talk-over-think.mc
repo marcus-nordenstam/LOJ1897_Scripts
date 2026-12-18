@@ -95,7 +95,7 @@
   (not (empty (every {@self ?label ? ? /ever}
                      (where (and (act-alike @o ?target ?aux)
                                  (or (eq (end-time @o) @ongoing) (happened-since @o ?since))))
-                     [/limit 1]))))
+                     /(limit 1)))))
 
 ; (sees-nobody-in ?talk) - @self sees no other participant of ?talk he believes awake.
 (define-func sees-nobody-in (?talk)

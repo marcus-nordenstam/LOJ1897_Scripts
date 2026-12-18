@@ -46,5 +46,5 @@
 
 ; learn-service-hours - @self knows the hours of divine service ?church keeps.
 (define-func learn-service-hours (?church)
-  (for-each-row church_services [/service-hours ?lsh-hours]
+  (for-each-row church_services /(service-hours ?lsh-hours)
     (begin-belief {?church service-hours ?lsh-hours})))

@@ -57,9 +57,9 @@
   ; company-registry is chartered FIRST - its premises seat the incorporation stack every
   ; other charter is filed on.
   (charter-org company-registry)
-  (for-each-row public_orgs [/kind ?pk]
+  (for-each-row public_orgs /(kind ?pk)
     (charter-org ?pk))
-  (for-each-row cornerstone_businesses [/kind ?ck]
+  (for-each-row cornerstone_businesses /(kind ?ck)
     (charter-org ?ck))
   (seed-land-registry)
   (restock-bars)
@@ -180,7 +180,7 @@
   (for-each ?study (env-entities study)
     (repeat k-study-books
       (bind (table-sample-weighted reading_particulars particular draw) ?genre)
-      (if (find-spot ?genre [/on_floor_of ?study]): ?spot
+      (if (find-spot ?genre /(on_floor_of ?study)): ?spot
           (then (create-entity ?genre ?spot))))))
 
 ; Where world-gen sets a new ?kind down on a table in ?place: a free spot on a writing-desk or
@@ -192,7 +192,7 @@
     (if (is-spot ?found) (then (break)))
     (for-each ?surface (spatial ?room contents furniture /env)
       (if (and (or (is-a ?surface writing-desk) (is-a ?surface table))
-               (find-spot ?kind [/on_top_of ?surface]): ?spot)
+               (find-spot ?kind /(on_top_of ?surface)): ?spot)
         (then
           (bind ?spot ?found)
           (break)))))

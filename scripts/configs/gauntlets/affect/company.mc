@@ -76,10 +76,10 @@
 ; went home again, and neither will seek the other out.
 (define-func company-part (?a ?b)
   (spatial ?b space /env): ?cp-home-room
-  (relocate ?b (find-spot ?b [/on_floor_of (spatial ?a space /env)] [/near ?a]))
+  (relocate ?b (find-spot ?b /(on_floor_of (spatial ?a space /env)) /(near ?a)))
   (company-befriend ?a ?b)
   (company-befriend ?b ?a)
-  (relocate ?b (find-spot ?b [/on_floor_of ?cp-home-room])))
+  (relocate ?b (find-spot ?b /(on_floor_of ?cp-home-room))))
 
 ; (company-holds ?who ?other ?label) - ?who holds ?other under ?label, in his own mind.
 (define-func company-holds (?who ?other ?label)

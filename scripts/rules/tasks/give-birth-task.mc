@@ -25,8 +25,8 @@
         (if (bb-any ?give-birth bbk-child)
             (then (bind (bb-read ?give-birth bbk-child) ?child))
             (else (maintain-proposal {@self GIVE-BIRTH ?home}:?GIVE-BIRTH
-                    [/postlude (bind (bb-read ?GIVE-BIRTH bbk-created) ?child)
-                               (bb-write ?give-birth bbk-child ?child)])))))
+                    /(postlude (bind (bb-read ?GIVE-BIRTH bbk-created) ?child)
+                               (bb-write ?give-birth bbk-child ?child)))))))
 
     (stage
       (effects
@@ -41,7 +41,7 @@
       (effects
         (if (unsubstantial (name ?child))
             (then (maintain-proposal {@self CHRISTEN ?child ?family-name}:?CHRISTEN
-                    [/postlude (begin-belief {?child name (bb-read ?CHRISTEN bbk-name)})])))))
+                    /(postlude (begin-belief {?child name (bb-read ?CHRISTEN bbk-name)})))))))
 
     (stage
       (effects
@@ -49,8 +49,8 @@
           (bind ?bore.target ?sibling)
           (if (and (neq ?sibling ?child) (unsubstantial (any {?sibling condition dead})))
               (then (begin-intent {@self intent {@self introduce ?child ?sibling}}
-                                  [/utility crisis 1000]))))
+                                  /(utility crisis 1000)))))
         (if (unsubstantial (any {?father condition dead}))
             (then (begin-intent {@self intent {@self introduce ?child ?father}}
-                                [/utility crisis 1000])))
+                                /(utility crisis 1000))))
         (set-outcome ?give-birth /succ)))))

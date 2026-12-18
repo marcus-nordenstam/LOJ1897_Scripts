@@ -18,4 +18,4 @@
 (driver {@self intent {@self pay ?payee ?amount}}:?intent
   (when (poll (none {@self pay ?payee ? /fail /caused_by ?intent /during (pay-call-again-since)})))
   (effects (maintain-proposal {@self pay ?payee ?amount} /quit-trying-on-fail
-             [/feasible (>= (carrying-cash-pile-count @self) (described-count ?amount))])))
+             /(feasible (>= (carrying-cash-pile-count @self) (described-count ?amount))))))

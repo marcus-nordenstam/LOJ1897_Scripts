@@ -18,7 +18,7 @@
 ; (has-standing-spot ?room) - a body made now could stand somewhere on ?room's floor that no other
 ; body stands on.
 (define-func has-standing-spot (?room)
-  (is-spot (find-spot human [/on_floor_of ?room] /env)))
+  (is-spot (find-spot human /(on_floor_of ?room) /env)))
 
 ; (first-stand-room ?rooms ?circulation) - the first of ?rooms with a free standing spot that is a
 ; circulation-room (a hall, a stair) when ?circulation, and is not one when not; @nothing when none.

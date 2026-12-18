@@ -31,7 +31,7 @@
                       (case {@self intent {@self kill ?}} (max k-attend-crasher-value
                                                              (attend-guest-scaled ?occ)))
                       (else (attend-guest-scaled ?occ))))
-    (effects (maintain-proposal {@self attend ?occ} [/activity ?occ]))))
+    (effects (maintain-proposal {@self attend ?occ} /(activity ?occ)))))
 
 (driver want-attend-host-driver
   (role ?occ {?occ host @self}
@@ -39,7 +39,7 @@
              {?occ held-on ?held-on}
     (when (due ?held-on k-attend-prep-lead 0))
     (declare-utility obligation always-pick)
-    (effects (maintain-proposal {@self attend ?occ} [/activity ?occ]))))
+    (effects (maintain-proposal {@self attend ?occ} /(activity ?occ)))))
 
 (define-const k-attend-crasher-value 500.0)    ; a kill-driven crasher's floor within the guest tier
 

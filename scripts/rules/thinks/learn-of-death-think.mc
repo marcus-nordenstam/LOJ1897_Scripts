@@ -37,4 +37,4 @@
   (role ?x {?x condition dead}
 
     (effects
-      (end-beliefs-about ?x [/exclude emotion|like|adore|dislike|detest|admire|revere|disdain|despise|trust|rely|distrust|mistrust|fancy|desire|crave|wary|dread|terror|cherish|love|begrudge|wish-ill]))))
+      (end-beliefs-about ?x /(exclude emotion|like|adore|dislike|detest|admire|revere|disdain|despise|trust|rely|distrust|mistrust|fancy|desire|crave|wary|dread|terror|cherish|love|begrudge|wish-ill)))))

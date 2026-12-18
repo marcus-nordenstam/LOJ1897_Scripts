@@ -197,7 +197,7 @@
 ; cause_means.
 (define-func /means-fits means-fits (?mf-cause ?mf-thing)
   (bind @false ?mf-fits)
-  (for-each-row cause_means [/cause ?mf-row-cause] [/means ?mf-row-means]
+  (for-each-row cause_means /(cause ?mf-row-cause) /(means ?mf-row-means)
     (if (and (is-a ?mf-cause ?mf-row-cause) (means-is ?mf-thing ?mf-row-means))
         (then (bind @true ?mf-fits) (break))))
   ?mf-fits)

@@ -21,11 +21,11 @@
     (try
       (role ?occ ^wedding {?occ host @self} {?occ held-on ?held-on}
         (when (due ?held-on k-attend-prep-lead 0))
-        (effects (maintain-proposal {@self wed ?partner} [/activity ?occ]))))
+        (effects (maintain-proposal {@self wed ?partner} /(activity ?occ)))))
     (try
       (role ?occ ^wedding {?partner invite-guest @self ?occ /succ} {?occ held-on ?held-on}
         (when (due ?held-on k-attend-prep-lead 0))
-        (effects (maintain-proposal {@self wed ?partner} [/activity ?occ]))))
+        (effects (maintain-proposal {@self wed ?partner} /(activity ?occ)))))
     (try
       (belief {@self gender female}
                   {@self fiancee ?partner}

@@ -21,7 +21,7 @@
                (other-participant-in ?talk))
           (poll (not (talked-out ?talk ?part))))
     (declare-utility want (fresh-talk-value ?part))
-    (effects (maintain-proposal {@self attend-talk ?talk} [/activity ?talk]))))
+    (effects (maintain-proposal {@self attend-talk ?talk} /(activity ?talk)))))
 
 ; (fresh-talk-value ?part) - what staying in the talk is worth to @self, his part ?part in it this old: the
 ; band's top while it is new, falling in k-talk-fresh-fade-steps even steps, the first at
@@ -45,7 +45,7 @@
       (when (in-talk @self ?talk))
       (bind (hail-utility ?participant) ?utility)
       (declare-utility (utility-band ?utility) (utility-value ?utility))
-      (effects (maintain-proposal {@self attend-talk ?talk} [/activity ?talk])))))
+      (effects (maintain-proposal {@self attend-talk ?talk} /(activity ?talk))))))
 
 ; (took-up-in ?talk ?man) - @self came into the talk ?talk by taking ?man's hail of him up: a take-up of
 ; his that ended as his part in it began, or later.

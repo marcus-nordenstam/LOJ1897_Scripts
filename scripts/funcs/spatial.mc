@@ -94,12 +94,12 @@
 ; polls until one is. A search: the rung that sets the thing down claims it, (claim .. ?item).
 (define-func rest-spot (?dest ?item)
   (if (is-a ?dest space)
-      (then (find-spot ?item [/on_floor_of ?dest]))
-      (else (find-spot ?item [/on_top_of ?dest]))))
+      (then (find-spot ?item /(on_floor_of ?dest)))
+      (else (find-spot ?item /(on_top_of ?dest)))))
 
 ; The better of ?best and the free spot on top of ?surface where ?item fits: the one nearer @self.
 (define-func nearer-top-spot (?item ?surface ?best)
-  (find-spot ?item [/on_top_of ?surface]): ?spot
+  (find-spot ?item /(on_top_of ?surface)): ?spot
   (cond (case (not (is-spot ?spot)) ?best)
         (case (not (is-spot ?best)) ?spot)
         (case (< (distance ?spot @self) (distance ?best @self)) ?spot)
@@ -120,7 +120,7 @@
   (table-top-spot ?item ?room): ?top
   (if (is-spot ?top)
       (then ?top)
-      (else (find-spot ?item [/on_floor_of ?room] [/at_or_near @self]))))
+      (else (find-spot ?item /(on_floor_of ?room) /(at_or_near @self)))))
 
 ; The place a business or a household holds in ?bldg: its one unit, or the building itself when
 ; it holds none. A building of several units does not say which of them - the caller must.
@@ -135,16 +135,16 @@
 ; it from which he reaches it; @fail while every such stance is taken.
 (define-func what-stand-spot-in-reach (?ent)
   (spatial ?ent space): ?space
-  (find-spot @self [/on_floor_of ?space] [/near ?ent] [/at_or_near @self]
-                       [/can_reach ?ent]): ?spot
+  (find-spot @self /(on_floor_of ?space) /(near ?ent) /(at_or_near @self)
+                       /(can_reach ?ent)): ?spot
   (check (or (not (is-spot ?spot)) (= (spatial ?spot space) ?space)))
   ?spot)
 
 ; There is a stance within reach of ?ent, though others may hold every one: it can be stood at,
 ; crowd or no crowd.
 (define-func stand-spot-in-reach-exists (?ent)
-  (is-spot (find-spot @self [/on_floor_of (spatial ?ent space)] [/near ?ent] [/at_or_near @self]
-                      [/can_reach ?ent] /unclaimed)))
+  (is-spot (find-spot @self /(on_floor_of (spatial ?ent space)) /(near ?ent) /(at_or_near @self)
+                      /(can_reach ?ent) /unclaimed)))
 
 ; ----------------------------------------------------------------------------
 ; seen-premises-at ?address - the building or unit @self has PERCEIVED at that address, or

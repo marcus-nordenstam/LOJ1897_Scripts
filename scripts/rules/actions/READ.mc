@@ -45,8 +45,8 @@
       ; fully decorated before he walks in; the word at the counter has only to make it his.
       (on offer-letter
         (if (and (doc-table-match (attr ?doc writing) offer_letter_doc_table
-                             [/applicant ?vname] [/job-kind ?vjk] [/org-name ?vorg-name]
-                             [/job-id ?vline] [/level ?vlevel] [/salary ?vsalary] [/shift ?vshift])
+                             /(applicant ?vname) /(job-kind ?vjk) /(org-name ?vorg-name)
+                             /(job-id ?vline) /(level ?vlevel) /(salary ?vsalary) /(shift ?vshift))
                  (substantial ?vjk) (substantial ?vorg-name) (substantial ?vline))
             (then
               (o org ?vorg-name): ?vorg
@@ -65,7 +65,7 @@
       ; branch of a switch runs, and the action's slots are counted across all of them.
       (on rejection-letter
         (if (and (doc-table-match (attr ?doc writing) rejection_letter_doc_table
-                             [/job-kind ?vjk] [/org-name ?vorg-name] [/job-id ?vline])
+                             /(job-kind ?vjk) /(org-name ?vorg-name) /(job-id ?vline))
                  (substantial ?vjk) (substantial ?vorg-name) (substantial ?vline))
             (then
               (o org ?vorg-name): ?vorg
@@ -74,8 +74,8 @@
               (begin-belief {?vjob job-id ?vline}))))
       (on job-posting
         (if (and (doc-table-match (attr ?doc writing) job_posting_doc_table
-                             [/job-kind ?jk] [/org-name ?org-name] [/job-id ?job-id]
-                             [/apply-at ?apply-at])
+                             /(job-kind ?jk) /(org-name ?org-name) /(job-id ?job-id)
+                             /(apply-at ?apply-at))
                  (substantial ?jk) (substantial ?org-name) (substantial ?apply-at))
             (then
               (o org ?org-name): ?org
@@ -112,8 +112,8 @@
         (if (substantial ?employee-register)
             (then
               (bind ?employee-register.subject ?eorg)
-              (for-each-row (attr ?doc writing) [/job-id ?eline] [/worker ?ewname] [/job ?ejk]
-                            [/advertise-date ?ead]
+              (for-each-row (attr ?doc writing) /(job-id ?eline) /(worker ?ewname) /(job ?ejk)
+                            /(advertise-date ?ead)
                 (o ?ejk <job-seat ?eorg ?eline>): ?ejob
                 (begin-belief {?ejob org ?eorg})
                 (begin-belief {?ejob job-id ?eline})
@@ -131,8 +131,8 @@
                             (end-belief ?display-ad))))))))
       (on application
         (if (and (doc-table-match (attr ?doc writing) application_doc_table
-                             [/applicant ?aname] [/home ?ahome] [/job-kind ?ajk]
-                             [/org-name ?aorg-name] [/job-id ?aline] [/date ?adate])
+                             /(applicant ?aname) /(home ?ahome) /(job-kind ?ajk)
+                             /(org-name ?aorg-name) /(job-id ?aline) /(date ?adate))
                  (substantial ?aname) (substantial ?ahome) (substantial ?ajk)
                  (substantial ?aorg-name) (substantial ?aline) (substantial ?adate))
             (then
@@ -157,8 +157,8 @@
       ; the host's own copy and the guest's refer to the same evening.
       (on invitation-letter
         (if (and (doc-table-match (attr ?doc writing) invitation_letter_doc_table
-                             [/occasion-kind ?iokind] [/host ?ihost-name] [/venue ?ivenue]
-                             [/held-on ?iheld-on])
+                             /(occasion-kind ?iokind) /(host ?ihost-name) /(venue ?ivenue)
+                             /(held-on ?iheld-on))
                  (substantial ?iokind) (substantial ?ihost-name)
                  (substantial ?iheld-on))
             (then

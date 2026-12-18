@@ -26,4 +26,4 @@
 
 (driver {@self intent {@self bribe ?target}}:?intent
   (effects (maintain-proposal {@self bribe ?target} /quit-trying-on-fail
-             [/feasible (>= (carrying-cash-pile-count @self) k-bribe-coins)])))
+             /(feasible (>= (carrying-cash-pile-count @self) k-bribe-coins)))))

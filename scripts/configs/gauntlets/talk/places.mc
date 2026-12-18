@@ -32,26 +32,26 @@
   (movement-nth-home ?town 0): ?drinker-home
   (make-human ?drinker-home lower male): ?drinker
   (setup-cast door-drinker ?drinker)
-  (relocate ?drinker (find-spot ?drinker [/on_floor_of ?bar]))
+  (relocate ?drinker (find-spot ?drinker /(on_floor_of ?bar)))
   (movement-nth-home ?town 1): ?caller-home
   (make-human ?caller-home lower male): ?caller
   (setup-cast door-caller ?caller)
-  (relocate ?caller (find-spot ?caller [/on_floor_of ?bar] [/near ?drinker]))
+  (relocate ?caller (find-spot ?caller /(on_floor_of ?bar) /(near ?drinker)))
   (movement-nth-home ?town 2): ?stander-home
   (make-human ?stander-home lower male): ?stander
   (setup-cast street-stander ?stander)
-  (relocate ?stander (find-spot ?stander [/on_floor_of ?street] [/at_or_near ?door] [/around ?door]
-                                [/min_m 12.0] [/max_m 15.0]))
+  (relocate ?stander (find-spot ?stander /(on_floor_of ?street) /(at_or_near ?door) /(around ?door)
+                                /(min_m 12.0) /(max_m 15.0)))
   (movement-nth-home ?town 3): ?walker-home
   (make-human ?walker-home lower male): ?walker
   (setup-cast street-walker ?walker)
-  (relocate ?walker (find-spot ?walker [/on_floor_of ?street] [/near ?stander]))
+  (relocate ?walker (find-spot ?walker /(on_floor_of ?street) /(near ?stander)))
   (initialize-minds)
   (places-would-ask ?caller ?drinker)
   (places-would-ask ?walker ?stander)
   (movement-stand-before-door ?caller ?pub ?street)
-  (relocate ?walker (find-spot ?walker [/on_floor_of ?street] [/at_or_near ?stander] [/around ?stander]
-                               [/min_m 6.0] [/max_m 9.0])))
+  (relocate ?walker (find-spot ?walker /(on_floor_of ?street) /(at_or_near ?stander) /(around ?stander)
+                               /(min_m 6.0) /(max_m 9.0))))
 
 ; (places-walks-for-talk ?man) - how many times ?man walked to take his place in a talk.
 (define-func places-walks-for-talk (?man)

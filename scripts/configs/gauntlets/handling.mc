@@ -37,11 +37,11 @@
 
 ; ?man stands in ?room, anywhere on its floor.
 (define-func handling-stand-in (?man ?room)
-  (relocate ?man (find-spot ?man [/on_floor_of ?room])))
+  (relocate ?man (find-spot ?man /(on_floor_of ?room))))
 
 ; ?man stands in ?room, as near ?other as he can.
 (define-func handling-stand-by (?man ?other ?room)
-  (relocate ?man (find-spot ?man [/on_floor_of ?room] [/near ?other])))
+  (relocate ?man (find-spot ?man /(on_floor_of ?room) /(near ?other))))
 
 ; ?thing is in ?man's ?hand, and he knows it.
 (define-func handling-hold (?man ?thing ?hand)
@@ -50,7 +50,7 @@
 
 ; A new drinking glass in ?man's right hand, holding a drink when ?full.
 (define-func handling-hand-glass (?man ?full)
-  (create-entity drinking-glass (find-spot drinking-glass [/at_or_near ?man])): ?glass
+  (create-entity drinking-glass (find-spot drinking-glass /(at_or_near ?man))): ?glass
   (if ?full
       (then (fill-glass ?glass (table-sample-weighted drink_particulars particular draw))))
   (handling-hold ?man ?glass (spatial ?man right-hand /env))
@@ -60,7 +60,7 @@
 
 ; A new almanac in ?man's ?hand.
 (define-func handling-hand-book (?man ?hand)
-  (create-entity almanac (find-spot almanac [/at_or_near ?man])): ?book
+  (create-entity almanac (find-spot almanac /(at_or_near ?man))): ?book
   (handling-hold ?man ?book ?hand)
   ?book)
 
@@ -70,7 +70,7 @@
   (for-each ?glass (spatial ?bar contents drinking-glass /env)
     (if (and (unsubstantial ?kept) (substantial (spatial ?glass grip /env)))
         (then (bind ?glass ?kept))
-        (else (relocate ?glass (find-spot ?glass [/on_floor_of ?store])))))
+        (else (relocate ?glass (find-spot ?glass /(on_floor_of ?store))))))
   (check (substantial ?kept))
   ?kept)
 
@@ -80,7 +80,7 @@
     (if (or (is-a ?surface table) (is-a ?surface counter) (is-a ?surface writing-desk))
         (then
           (repeat 400
-            (find-spot almanac [/on_top_of ?surface]): ?spot
+            (find-spot almanac /(on_top_of ?surface)): ?spot
             (if (not (is-spot ?spot)) (then (break)))
             (create-entity almanac ?spot))))))
 

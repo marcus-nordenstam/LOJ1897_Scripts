@@ -35,8 +35,8 @@
                       (bind (kind ?ltr) ?kind))
                 (else (bind (flip -{? job ?job} offer-letter rejection-letter) ?kind)
                       (maintain-proposal {@self CREATE-ENTITY ?kind}:?CREATE-ENTITY
-                        [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
-                                   (bb-write ?draft-verdict bbk-letter ?ltr)])))))
+                        /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
+                                   (bb-write ?draft-verdict bbk-letter ?ltr)))))))
 
         ; THE PAGE. Both letters name the seat by its anchors. The offer adds the seat's
         ; description: a new man is taken on at the entry level, at that level's pay, on the

@@ -9,7 +9,7 @@
   (role ?talk {?talk participant @self}
     (when (in-talk @self ?talk)
           (opened-for ?talk ?intent))
-    (effects (maintain-proposal {@self attend-talk ?talk} /preparatory [/activity ?talk]))))
+    (effects (maintain-proposal {@self attend-talk ?talk} /preparatory /(activity ?talk)))))
 
 ; (opened-for ?talk ?intent) - @self opened ?talk, the talk he is in, by a hail ?intent made, from the
 ; moment his own hail is filed into it: the hail runs, or it has been taken up, while the line it wants

@@ -140,7 +140,7 @@
 ; rows), how near it is to his own, 1 alike to -1 opposite.
 (define-func conduct-fits (?other)
   (bind (concat) ?fits)
-  (for-each-row conduct_stance [/dim ?dim]
+  (for-each-row conduct_stance /(dim ?dim)
     (bind (band-virtue ?other ?dim @nothing) ?theirs)
     (if (substantial ?theirs)
         (then (bind (concat ?fits (- 1.0 (* 2.0 (difference ?theirs (band-virtue @self ?dim k-unknown-band-virtue)))))

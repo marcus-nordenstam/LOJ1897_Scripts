@@ -17,7 +17,7 @@
           (poll (not (obliger-waiting ?talk))))
     (declare-utility want default)
     (effects (maintain-proposal {@self say-goodbye ?talk @nothing} /caused_by ?part
-                                          [/activity ?talk]))))
+                                          /(activity ?talk)))))
 
 ; (obliger-waiting ?talk) - another participant of ?talk whose hail of @self obliges him and he took up
 ; there (took-up-in) spoke in it, or joined it, less than k-obliger-wait-minutes ago.

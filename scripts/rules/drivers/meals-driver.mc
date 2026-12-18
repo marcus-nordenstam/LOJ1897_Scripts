@@ -51,9 +51,9 @@
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat breakfast ?home}
-            [/activity (meal-at breakfast ?home)]
-            [/cost (meal-cost breakfast ?home)]
-            [/feasible (eat-affordable breakfast ?home)]))))))
+            /(activity (meal-at breakfast ?home))
+            /(cost (meal-cost breakfast ?home))
+            /(feasible (eat-affordable breakfast ?home))))))))
 
 ; LUNCH at the workplace - the CO-WORKER channel (eat where you stand at midday).
 (driver want-lunch-work-driver
@@ -66,9 +66,9 @@
           (declare-utility (meal-utility-band) default)
           (effects
             (maintain-proposal {@self eat lunch ?wp}
-              [/activity (meal-at lunch ?wp)]
-              [/cost (meal-cost lunch ?wp)]
-              [/feasible (eat-affordable lunch ?wp)])))))))
+              /(activity (meal-at lunch ?wp))
+              /(cost (meal-cost lunch ?wp))
+              /(feasible (eat-affordable lunch ?wp)))))))))
 
 ; LUNCH at home - the jobless / housewife / child midday meal, in the home's lunch.
 (driver want-lunch-home-driver
@@ -80,9 +80,9 @@
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat lunch ?home}
-            [/activity (meal-at lunch ?home)]
-            [/cost (meal-cost lunch ?home)]
-            [/feasible (eat-affordable lunch ?home)]))))))
+            /(activity (meal-at lunch ?home))
+            /(cost (meal-cost lunch ?home))
+            /(feasible (eat-affordable lunch ?home))))))))
 
 ; SUPPER at home - the FAMILY table, due from its lead so eat-go's travel lands the household
 ; home by the cook's hour.
@@ -94,9 +94,9 @@
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat supper ?home}
-            [/activity (meal-at supper ?home)]
-            [/cost (meal-cost supper ?home)]
-            [/feasible (eat-affordable supper ?home)]))))))
+            /(activity (meal-at supper ?home))
+            /(cost (meal-cost supper ?home))
+            /(feasible (eat-affordable supper ?home))))))))
 
 ; PER-MEANS cost: a supper BOUGHT OUT differs from the free table not in the hunger it serves but
 ; in its own means-profile - it costs COIN, and a carrying-cash-pile too light cannot buy it
@@ -132,9 +132,9 @@
           (declare-utility (meal-utility-band) default)
           (effects
             (maintain-proposal {@self eat supper ?venue}
-              [/activity (meal-at supper ?venue)]
-              [/cost (meal-cost supper ?venue)]
-              [/feasible (eat-affordable supper ?venue)])))))))
+              /(activity (meal-at supper ?venue))
+              /(cost (meal-cost supper ?venue))
+              /(feasible (eat-affordable supper ?venue)))))))))
 
 (driver want-eat-out-restaurant-driver
   ; upper-class only - the CACHED self-gate skips the majority (and the
@@ -149,9 +149,9 @@
           (declare-utility (meal-utility-band) default)
           (effects
             (maintain-proposal {@self eat supper ?venue}
-              [/activity (meal-at supper ?venue)]
-              [/cost (meal-cost supper ?venue)]
-              [/feasible (eat-affordable supper ?venue)])))))))
+              /(activity (meal-at supper ?venue))
+              /(cost (meal-cost supper ?venue))
+              /(feasible (eat-affordable supper ?venue)))))))))
 
 ; (PROVISIONING - the cook keeping the kitchen larder stocked - lives in
 ; drivers/provisioning-driver.mc; the general carry-to-a-place chain in
@@ -164,7 +164,7 @@
 ; (meal-tail ?meal) - the hours after ?meal ends a member come late may still eat it.
 (define-func meal-tail (?meal)
   (bind 0 ?mt-tail)
-  (for-each-row household_meals [/meal ?mt-kind] [/tail ?mt-each]
+  (for-each-row household_meals /(meal ?mt-kind) /(tail ?mt-each)
     (if (is-a ?meal ?mt-kind)
         (then (bind ?mt-each ?mt-tail) (break))))
   ?mt-tail)

@@ -53,8 +53,8 @@
             (if (bb-any ?invite-guest bbk-letter)
                 (then (bind (bb-read ?invite-guest bbk-letter) ?ltr))
                 (else (maintain-proposal {@self CREATE-ENTITY invitation-letter}:?CREATE-ENTITY
-                        [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
-                                   (bb-write ?invite-guest bbk-letter ?ltr)])))))
+                        /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
+                                   (bb-write ?invite-guest bbk-letter ?ltr)))))))
 
         ; The DOC-TABLE. An occasion is a nameless abstract object and cannot be named in a msg as
         ; itself, so the letter carries the facts that CONSTITUTE it - whose it is, when,

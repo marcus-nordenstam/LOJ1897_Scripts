@@ -14,7 +14,7 @@
 (define-func adopt-aoc (?art)
   (do
     (doc-table-match (attr ?art writing) articles_doc_table
-        [/org-kind ?ok] [/org-name ?onm] [/workplace ?owp] [/register ?oreg] [/owners ?oowners])
+        /(org-kind ?ok) /(org-name ?onm) /(workplace ?owp) /(register ?oreg) /(owners ?oowners))
     (o ?ok {?art declares-org @o}): ?org
     (begin-belief {?art declares-org ?org})
     (begin-belief {?org isa ?ok})
@@ -28,7 +28,7 @@
         (then (begin-belief {?org employee-register ?aoc-book})))
     (if (is-a ?oreg membership-roll)
         (then (begin-belief {?org membership-roll ?aoc-book})))
-    (for-each-row ?oowners [/owner ?aoc-oname] [/is-org ?aoc-oorg] [/struck ?aoc-ostruck]
+    (for-each-row ?oowners /(owner ?aoc-oname) /(is-org ?aoc-oorg) /(struck ?aoc-ostruck)
       (if (not ?aoc-ostruck)
           (then (bind (flip ?aoc-oorg
                               (o org ?aoc-oname)

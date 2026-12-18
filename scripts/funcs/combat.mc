@@ -36,7 +36,7 @@
 ; channel. Every blow leaves its own mark, so a part struck twice carries the leaf twice; a
 ; body with no such part is a no-op. A wound dates its part, which it heals from (wounds.mc).
 (define-func /inline yield-evidence (?ye-target ?ye-site ?ye-blemish)
-  (for-each ?ye-part (spatial ?ye-target parts ?ye-site /env) [/limit 1]
+  (for-each ?ye-part (spatial ?ye-target parts ?ye-site /env) /(limit 1)
     (add-attr-item ?ye-part blemish ?ye-blemish)
     (if (is-a ?ye-blemish wound)
         (then (set-attr ?ye-part wounded-at (time date))))))

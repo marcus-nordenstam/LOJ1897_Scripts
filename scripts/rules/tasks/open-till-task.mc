@@ -26,8 +26,8 @@
 (define-func till-spot (?till ?room)
   (bind @fail ?spot)
   (for-each ?counter (spatial ?room contents counter)
-    (find-spot ?till [/on_wall_of ?room] [/near ?counter]): ?wall-spot
+    (find-spot ?till /(on_wall_of ?room) /(near ?counter)): ?wall-spot
     (if (is-spot ?wall-spot)
-        (then (bind (find-spot ?till [/on_top_of ?counter] [/near ?wall-spot]) ?spot)
+        (then (bind (find-spot ?till /(on_top_of ?counter) /(near ?wall-spot)) ?spot)
               (if (is-spot ?spot) (then (break))))))
   ?spot)

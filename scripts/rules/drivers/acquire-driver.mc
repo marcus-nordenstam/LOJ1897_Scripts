@@ -24,16 +24,16 @@
         (when (not (has-cause ?intent {@self intent {@self kill ?}})))
         (effects
           (maintain-proposal {@self buy ?kind}
-            [/activity (held-role customer)]
-            [/feasible (>= (carrying-cash-pile-count @self) (price ?kind))]
-            [/cost (money-cost-util (carrying-cash-pile-count @self) (price ?kind))]))))
+            /(activity (held-role customer))
+            /(feasible (>= (carrying-cash-pile-count @self) (price ?kind)))
+            /(cost (money-cost-util (carrying-cash-pile-count @self) (price ?kind)))))))
     (try
       (role ?agent {?agent isa human, condition alive} {@self acquaintance ?agent /ever}
         (when (has-cause ?intent {@self intent {@self kill ?}}))
         (effects
           (maintain-proposal {@self hire-procure ?agent ?kind}
-            [/feasible (>= (carrying-cash-pile-count @self) (+ (price ?kind) k-procure-fee))]
-            [/cost (money-cost-util (carrying-cash-pile-count @self) (+ (price ?kind) k-procure-fee))]))))
+            /(feasible (>= (carrying-cash-pile-count @self) (+ (price ?kind) k-procure-fee)))
+            /(cost (money-cost-util (carrying-cash-pile-count @self) (+ (price ?kind) k-procure-fee)))))))
     (try
       (role ?shop ^shop (select (policy first-match))
         (when (> (crime-scale) 0.0))

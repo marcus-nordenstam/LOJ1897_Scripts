@@ -53,7 +53,7 @@
           ; Re-seed the shopfront to the daily cap (the morning delivery): top
           ; the ONE food pile ([/limit 1] room) back up to the cap. Idempotent -
           ; a full shelf writes the same count it already holds.
-          (for-each ?room ?rooms [/limit 1]
+          (for-each ?room ?rooms /(limit 1)
             (do
               (bind 0 ?food_pile)
               (for-each ?pile_cand (spatial ?room contents pile /env)
@@ -66,7 +66,7 @@
           ; Restock the weapons + household-chemicals shelf the same way (one room
           ; carries the stock). Poison counts by the toxin FAMILY, spawns the
           ; household staple (white-arsenic) - just another provision the shop carries.
-          (for-each ?room ?rooms [/limit 1]
+          (for-each ?room ?rooms /(limit 1)
             (repeat (- k-shop-weapon-stock (count (spatial ?room contents firearm /env)))
               (create-entity pistol ?room): ?gun)
             (repeat (- k-shop-weapon-stock (count (spatial ?room contents knife /env)))

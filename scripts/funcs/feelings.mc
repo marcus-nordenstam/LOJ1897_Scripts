@@ -91,8 +91,8 @@
 
 ; ?felt bent by every trait_affect row for ?kind and ?category, by the trait @self holds.
 (define-func trait-bent (?kind ?category ?felt)
-  (for-each-row trait_affect [/trait ?trait] [/kind ?row-kind] [/category ?row-category]
-                             [/gain ?gain] [/offset ?offset] [/one-sided ?one-sided]
+  (for-each-row trait_affect /(trait ?trait) /(kind ?row-kind) /(category ?row-category)
+                             /(gain ?gain) /(offset ?offset) /(one-sided ?one-sided)
     (if (and (= ?row-kind ?kind) (trait-row-covers ?row-category ?category))
         (then (bind (trait-felt ?felt ?gain ?offset ?one-sided (held-trait ?trait)) ?felt))))
   ?felt)

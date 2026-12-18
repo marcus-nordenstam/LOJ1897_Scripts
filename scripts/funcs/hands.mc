@@ -50,7 +50,7 @@
 ; on the surface under the hand, nearest it. @fail while no spot there is free, which the
 ; caller treats as "not yet".
 (define-func hand-rest-spot (?hand ?item)
-  (find-spot ?item [/at_or_near ?hand]))
+  (find-spot ?item /(at_or_near ?hand)))
 
 ; Whatever ?hand grips it lets go of, set down where it can rest under the hand.
 (define-func release-hand (?hand)

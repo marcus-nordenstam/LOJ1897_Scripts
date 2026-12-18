@@ -37,7 +37,7 @@
         (effects
           ; (1) REFRESH - one colleague job object per roster row (skip my own row), mirroring
           ; my own job object so {?cw job.org ?org} / rank / head-ness read uniformly.
-          (for-each-row (attr ?reg writing) [/job-id ?line] [/worker ?cw-name] [/job ?jk] [/level ?lvl]
+          (for-each-row (attr ?reg writing) /(job-id ?line) /(worker ?cw-name) /(job ?jk) /(level ?lvl)
             ; An empty worker cell is a VACANT job, not a colleague - it names nobody to hang an
             ; occupancy fact off. The officer's own read is what makes those lines mean something.
             ; The object is keyed on the LINE, not on who sits in it, so this is the very object

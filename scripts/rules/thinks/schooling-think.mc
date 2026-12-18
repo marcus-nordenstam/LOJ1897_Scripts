@@ -87,7 +87,7 @@
     (bind ?study.target ?curriculum)
     (if (is-kind ?curriculum)
         (then
-          (end-belief {@self study ?curriculum} [/salience unforgettable])
+          (end-belief {@self study ?curriculum} /(salience unforgettable))
           (begin-belief {@self school-grades ?curriculum (school-grade ?curriculum)})
           (if (= (school-tier ?curriculum) academic-field)
               (then (begin-belief {@self interest ?curriculum})))))))

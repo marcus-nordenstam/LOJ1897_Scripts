@@ -11,7 +11,7 @@
 (define-func band-virtue (?who ?dim ?unknown)
   (any {?who ?dim ?band=@nothing})
   (bind ?unknown ?virtue)
-  (for-each-row band_virtue [/band ?held] [/virtue ?worth]
+  (for-each-row band_virtue /(band ?held) /(virtue ?worth)
     (if (= ?band ?held) (then (bind ?worth ?virtue) (break))))
   ?virtue)
 

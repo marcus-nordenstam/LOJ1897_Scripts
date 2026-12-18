@@ -18,8 +18,8 @@
         (if (bb-any ?LET bbk-listing)
             (then (bind (bb-read ?LET bbk-listing) ?listing))
             (else (maintain-proposal {@self CREATE-ENTITY for-lease-listing}:?CREATE-ENTITY
-                    [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?listing)
-                               (bb-write ?LET bbk-listing ?listing)])))))
+                    /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?listing)
+                               (bb-write ?LET bbk-listing ?listing)))))))
 
     (stage
       (effects

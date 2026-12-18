@@ -160,7 +160,7 @@
 ; Write every continuous genetic trait onto ?h.
 (define-func seed-continuous-traits (?h ?gender ?mother ?father)
   (for-each-row continuous_traits
-      [/trait ?t] [/mean-male ?mm] [/mean-female ?mf] [/sigma ?sg]
+      /(trait ?t) /(mean-male ?mm) /(mean-female ?mf) /(sigma ?sg)
     (sex-trait-mean ?gender ?mm ?mf): ?mean
     (set-attr ?h ?t (trait-value ?t ?mean ?sg ?mother ?father))))
 
@@ -180,7 +180,7 @@
   (bind 0.0 ?lo-mean)
   (bind 2.0 ?lo-dev)
   (for-each-row continuous_traits
-      [/trait ?t] [/mean-male ?mm] [/mean-female ?mf]
+      /(trait ?t) /(mean-male ?mm) /(mean-female ?mf)
     (sex-trait-mean ?gender ?mm ?mf): ?mean
     (- (attr ?h ?t) ?mean): ?dev
     (if (> ?dev ?hi-dev)
@@ -206,7 +206,7 @@
   (bind @nothing ?school)
   (if (substantial ?mother)
     (then
-      (for-each-row handwriting_schools [/school ?s]
+      (for-each-row handwriting_schools /(school ?s)
         (if (is-a (attr ?mother handwriting) ?s) (then (bind ?s ?school) (break)))))
     (else
       (bind (table-sample-weighted (switch (kind ?class)
@@ -227,10 +227,10 @@
   (handwriting-school ?class ?mother): ?school
   (set-attr ?h handwriting (random-unheld-subkind ?school human handwriting))
   (for-each-row handwriting_aspect_bounds
-      [/school ?s] [/slant-lo ?slant-lo] [/slant-hi ?slant-hi]
-      [/weight-lo ?weight-lo] [/weight-hi ?weight-hi]
-      [/letter-lo ?letter-lo] [/letter-hi ?letter-hi] [/line-lo ?line-lo] [/line-hi ?line-hi]
-      [/regularity-lo ?regularity-lo] [/regularity-hi ?regularity-hi]
+      /(school ?s) /(slant-lo ?slant-lo) /(slant-hi ?slant-hi)
+      /(weight-lo ?weight-lo) /(weight-hi ?weight-hi)
+      /(letter-lo ?letter-lo) /(letter-hi ?letter-hi) /(line-lo ?line-lo) /(line-hi ?line-hi)
+      /(regularity-lo ?regularity-lo) /(regularity-hi ?regularity-hi)
     (if (is-a ?school ?s)
       (then
         (set-attr ?h hand-slant (deal-hand-aspect ?slant-lo ?slant-hi))

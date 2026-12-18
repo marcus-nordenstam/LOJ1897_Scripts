@@ -135,7 +135,7 @@
   (bind -1.0 ?worst)
   (if (substantial ?setting)
       (then
-        (for-each-row propriety [/act ?row-act] [/setting ?row-setting] [/unfitting ?row-unfitting]
+        (for-each-row propriety /(act ?row-act) /(setting ?row-setting) /(unfitting ?row-unfitting)
           (if (and (eq ?row-act ?label) (substantial ?row-setting) (setting-is ?setting ?row-setting))
               (then (bind (max ?worst ?row-unfitting) ?worst))))))
   ?worst)
@@ -150,7 +150,7 @@
 ; (default-unfitting ?label) - the `_` row of ?label, 0.0 when it has none.
 (define-func default-unfitting (?label)
   (bind 0.0 ?default)
-  (for-each-row propriety [/act ?row-act] [/setting ?row-setting] [/unfitting ?row-unfitting]
+  (for-each-row propriety /(act ?row-act) /(setting ?row-setting) /(unfitting ?row-unfitting)
     (if (and (eq ?row-act ?label) (unsubstantial ?row-setting))
         (then (bind ?row-unfitting ?default) (break))))
   ?default)

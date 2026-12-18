@@ -11,4 +11,4 @@
                  (not (empty (gossip-for ?friend)))))
       (declare-utility want (below catch-up))
       (effects (maintain-proposal {@self tell-gossip ?friend} /quit-trying-on-fail
-                                  [/cost (pursuit-cost ?friend)])))))
+                                  /(cost (pursuit-cost ?friend)))))))

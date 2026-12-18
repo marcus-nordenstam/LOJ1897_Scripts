@@ -38,7 +38,7 @@
           (when (not (bb-any ?denounce bbk-alias)))
           (effects
             (maintain-proposal {@self INVENT-ALIAS middle}:?INVENT-ALIAS
-              [/postlude (bb-write ?denounce bbk-alias (bb-read ?INVENT-ALIAS bbk-alias))]))))
+              /(postlude (bb-write ?denounce bbk-alias (bb-read ?INVENT-ALIAS bbk-alias)))))))
       (try
         (role ?ltr ^forged-letter (spatial @self can-reach ?ltr /env)
                                      (unsubstantial (attr ?ltr writing))

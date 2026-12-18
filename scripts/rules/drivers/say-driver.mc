@@ -72,7 +72,7 @@
         (set-lied-to ?intent (vetted-lies ?vetted))
         (if (substantial ?line)
             (then (record-told ?intent ?line ?audience)
-                  (maintain-proposal {@self SAY ?line ?audience} [/cost (vetted-cost ?vetted)]))
+                  (maintain-proposal {@self SAY ?line ?audience} /(cost (vetted-cost ?vetted))))
             (else (forsake-intent ?intent)))))
     (try
       (lod unpresented)
@@ -84,7 +84,7 @@
         (set-lied-to ?intent (vetted-lies ?vetted))
         (if (substantial ?line)
             (then (record-told ?intent ?line ?audience)
-                  (maintain-proposal {@self SAY ?line ?audience} [/cost (vetted-cost ?vetted)]))
+                  (maintain-proposal {@self SAY ?line ?audience} /(cost (vetted-cost ?vetted))))
             (else (forsake-intent ?intent)))))
     (try
       (lod presented)

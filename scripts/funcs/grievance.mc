@@ -50,7 +50,7 @@
   (bind 0.0 ?gravest)
   (if (is-belief ?act)
       (then
-        (for-each-row wrong_severity [/category ?category] [/severity ?severity]
+        (for-each-row wrong_severity /(category ?category) /(severity ?severity)
           (if (construed-as ?act ?category) (then (bind (max ?gravest ?severity) ?gravest))))))
   (flip (> ?gravest 0.0) ?gravest k-ordinary-wrong-severity))
 

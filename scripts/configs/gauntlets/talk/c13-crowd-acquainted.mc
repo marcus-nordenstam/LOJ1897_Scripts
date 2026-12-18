@@ -65,13 +65,13 @@
 ; first a man, stood in the bar-room ?bar; returns the first.
 (define-func c13-crowd (?homes ?bar)
   (make-human (head ?homes) lower male): ?c13-first
-  (relocate ?c13-first (find-spot ?c13-first [/on_floor_of ?bar]))
+  (relocate ?c13-first (find-spot ?c13-first /(on_floor_of ?bar)))
   (bind 0 ?c13-i)
   (for-each ?c13-home ?homes
     (if (> ?c13-i 0)
         (then
           (make-human ?c13-home lower (flip (eq (modulo ?c13-i 2) 0) male female)): ?c13-other
-          (relocate ?c13-other (find-spot ?c13-other [/on_floor_of ?bar] [/near ?c13-first]))))
+          (relocate ?c13-other (find-spot ?c13-other /(on_floor_of ?bar) /(near ?c13-first)))))
     (bind (+ ?c13-i 1) ?c13-i))
   ?c13-first)
 

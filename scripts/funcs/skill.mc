@@ -29,9 +29,9 @@
   (bb-write-rec @self bbk-practice ?domain (/accum ?accum /at (time seconds) /rung ?rung))
   (if (neq ?rung ?held)
       (then (if (substantial ?held)
-                (then (end-belief {@self skill-level ?domain ?held} [/salience unforgettable])))
+                (then (end-belief {@self skill-level ?domain ?held} /(salience unforgettable))))
             (if (substantial ?rung)
-                (then (begin-belief {@self skill-level ?domain ?rung} [/salience unforgettable]))))))
+                (then (begin-belief {@self skill-level ?domain ?rung} /(salience unforgettable)))))))
 
 ; (skill-rung ?accum ?held ?index) - the strongest rung from ?index down that practice ?accum clears,
 ; @nothing below the first, @self holding the rung ?held.

@@ -106,5 +106,5 @@
             (effects
               (if (and (spatial ?doc held-by @self) (bb-none ?stack-browse bbk-keep))
                   (then (maintain-proposal {@self STACK-BURY ?doc ?stack}
-                            [/postlude (if (not (bb-any ?stack-browse bbk-cycle-end))
-                                          (then (bb-write ?stack-browse bbk-cycle-end ?doc)))]))))))))))
+                            /(postlude (if (not (bb-any ?stack-browse bbk-cycle-end))
+                                          (then (bb-write ?stack-browse bbk-cycle-end ?doc))))))))))))))

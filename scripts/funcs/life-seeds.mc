@@ -107,7 +107,7 @@
         (seed-stance ?kin distrust ?bond)
         (seed-stance ?kin wary ?bond))
       (else
-        (for-each-row seated_kin_stance [/bond ?skh-row-bond] [/verb ?skh-verb]
+        (for-each-row seated_kin_stance /(bond ?skh-row-bond) /(verb ?skh-verb)
           (if (substantial (any {@self ?skh-row-bond ?kin}))
               (then (seed-stance ?kin ?skh-verb ?bond)))))))
 

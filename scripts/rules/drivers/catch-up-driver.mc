@@ -14,4 +14,4 @@
                  (not (empty (news-for ?friend)))))
       (declare-utility want)
       (effects (maintain-proposal {@self catch-up ?friend} /quit-trying-on-fail
-                                  [/cost (pursuit-cost ?friend)])))))
+                                  /(cost (pursuit-cost ?friend)))))))

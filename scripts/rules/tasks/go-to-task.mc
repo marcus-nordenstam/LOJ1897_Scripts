@@ -141,8 +141,8 @@
 ; Where @self stands to face a man: the free floor before his front nearest him, else beside him
 ; when his front is taken - within reach of him either way.
 (define-func stand-spot-before (?person)
-  (find-spot @self [/in_front_of ?person] [/near ?person] [/at_or_near @self]
-                       [/can_reach ?person]): ?front
+  (find-spot @self /(in_front_of ?person) /(near ?person) /(at_or_near @self)
+                       /(can_reach ?person)): ?front
   (if (is-spot ?front) (then ?front) (else (what-stand-spot-in-reach ?person))))
 
 ; The box @self heads for: the one he sees, else the one he remembers. A structure he never had

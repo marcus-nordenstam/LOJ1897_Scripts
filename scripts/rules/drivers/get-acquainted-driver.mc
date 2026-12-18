@@ -24,7 +24,7 @@
                 (or (in-same-talk @self ?stranger) (open-to-hail ?stranger)))
           (declare-utility want (below tell-gossip))
           (effects (maintain-proposal {@self get-acquainted ?stranger} /quit-trying-on-fail
-                                      [/cost (pursuit-cost ?stranger)]))))
+                                      /(cost (pursuit-cost ?stranger))))))
       (try
         (when (unsubstantial (any {@self get-acquainted ?})) (poll (not (awaiting-acquaintance))))
         (role ?other (spatial (spatial @self space) contents human /nearest
@@ -42,7 +42,7 @@
           (when (may-talk-with ?age ?other))
           (declare-utility want (below tell-gossip))
           (effects (maintain-proposal {@self get-acquainted ?other} /quit-trying-on-fail
-                                      [/cost (pursuit-cost ?other)])))))))
+                                      /(cost (pursuit-cost ?other)))))))))
 
 ; How lately a man must have been seen to be one @self may set out to get to know.
 (define-const k-acquaint-perceived-seconds 300)

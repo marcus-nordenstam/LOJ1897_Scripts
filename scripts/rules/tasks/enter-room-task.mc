@@ -105,7 +105,7 @@
 ; Where @self stands inside a space: a free spot on its floor - in a room the one nearest its
 ; middle, out of doors the one nearest him. A search: the rung that stands him there claims it.
 (define-func stand-spot-in (?space)
-  (find-spot @self [/on_floor_of ?space]
-                       [/near (flip (is-a ?space exterior-space) @self ?space)] [/at_or_near @self]): ?spot
+  (find-spot @self /(on_floor_of ?space)
+                       /(near (flip (is-a ?space exterior-space) @self ?space)) /(at_or_near @self)): ?spot
   (check (or (not (is-spot ?spot)) (= (spatial ?spot space) ?space)))
   ?spot)

@@ -88,6 +88,6 @@
   (bind (flip (has-attr ?h stride) (attr ?h stride) 1.0) ?stride)
   (bind (body-gait ?h) ?gait)
   (bind 1.0 ?allowed)
-  (for-each-row gait_pace [/gait ?row-gait] [/pace ?row-pace]
+  (for-each-row gait_pace /(gait ?row-gait) /(pace ?row-pace)
     (if (eq ?row-gait ?gait) (then (bind ?row-pace ?allowed))))
   (* ?stride ?allowed))

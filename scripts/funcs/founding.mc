@@ -15,7 +15,7 @@
                                offered @nothing offer-date @nothing)))
       (then
         (bind 0 ?fp-line)
-        (for-each-row (attr ?reg writing) [/job-id ?fp-seen]
+        (for-each-row (attr ?reg writing) /(job-id ?fp-seen)
           (bind ?fp-seen ?fp-line))
         (table-add ?reg job-id (+ ?fp-line 1)
                         worker (name @self) job ?job-kind level ?level
@@ -29,14 +29,14 @@
   (do
     (flip (table-match occupation_shifts job ?job-kind) ?job-kind job): ?ssh-key
     (for-each-row occupation_shifts
-        [/job ?ssh-j] [/shift-id ?ssh-sid] [/working-hours ?ssh-hours]
+        /(job ?ssh-j) /(shift-id ?ssh-sid) /(working-hours ?ssh-hours)
       (if (and (= ?ssh-j ?ssh-key) (= ?ssh-sid ?ssh-shift))
           (then (begin-belief {?job working-hours ?ssh-hours}))))))
 
 (define-func draw-shift (?job-kind)
   (flip (table-match occupation_shifts job ?job-kind) ?job-kind job): ?key
   (bind 0 ?top)
-  (for-each-row occupation_shifts [/job ?j] [/shift-id ?sid]
+  (for-each-row occupation_shifts /(job ?j) /(shift-id ?sid)
     (if (and (= ?j ?key) (> ?sid ?top))
         (then (bind ?sid ?top))))
   (random-int 0 ?top))

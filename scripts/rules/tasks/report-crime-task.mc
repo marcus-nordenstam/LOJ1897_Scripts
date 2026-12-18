@@ -79,8 +79,8 @@
             (if (bb-any ?report-crime bbk-letter)
                 (then (bind (bb-read ?report-crime bbk-letter) ?ltr))
                 (else (maintain-proposal {@self CREATE-ENTITY crime-report-letter}:?CREATE-ENTITY
-                        [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
-                                   (bb-write ?report-crime bbk-letter ?ltr)])))))
+                        /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
+                                   (bb-write ?report-crime bbk-letter ?ltr)))))))
         (stage
           (when (spatial @self can-reach ?ltr /env))
           (effects

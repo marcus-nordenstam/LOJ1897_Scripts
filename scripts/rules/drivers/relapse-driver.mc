@@ -20,4 +20,4 @@
                                 (- 1.3 (* 0.6 ?devoutness))
                                 (- 1.3 (* 0.6 ?belonging))) 1.6)
                         (min (* (days-since-last-float <{@self go-drink /succ /ever}>:@o) 5.0) 45.0))))
-    (effects (maintain-proposal {@self go-drink} [/activity (held-role customer)]))))
+    (effects (maintain-proposal {@self go-drink} /(activity (held-role customer))))))

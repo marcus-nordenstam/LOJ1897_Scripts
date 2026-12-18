@@ -30,8 +30,8 @@
         (if (bb-any ?write-will bbk-will)
             (then (bind (bb-read ?write-will bbk-will) ?will))
             (else (maintain-proposal {@self CREATE-ENTITY will}:?CREATE-ENTITY
-                    [/postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?will)
-                               (bb-write ?write-will bbk-will ?will)])))))
+                    /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?will)
+                               (bb-write ?write-will bbk-will ?will)))))))
 
     (stage
       (when {@self name ?my-name})

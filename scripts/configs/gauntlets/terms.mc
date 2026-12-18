@@ -94,7 +94,7 @@
 
 ; ?man works in ?room the first lived day's morning, and stands there at its start.
 (define-func terms-at-work (?man ?room)
-  (relocate ?man (find-spot ?man [/on_floor_of ?room]))
+  (relocate ?man (find-spot ?man /(on_floor_of ?room)))
   (attr (spatial ?room building /env) address): ?address
   (enter-mind ?man)
   (o org [n Terms Works]): ?org

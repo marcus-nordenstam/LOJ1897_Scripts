@@ -111,8 +111,8 @@
 ; as ?category: every reactions row of the two.
 (define-func react (?category ?pov ?actor ?patient ?act)
   (bind (act-severity ?act) ?severity)
-  (for-each-row reactions [/category ?row-category] [/pov ?row-pov] [/kind ?kind] [/focus ?role]
-                          [/weight ?weight] [/course ?course] [/span ?span] [/by ?by]
+  (for-each-row reactions /(category ?row-category) /(pov ?row-pov) /(kind ?kind) /(focus ?role)
+                          /(weight ?weight) /(course ?course) /(span ?span) /(by ?by)
     (if (and (eq ?row-category ?category) (eq ?row-pov ?pov))
         (then
           (bind (cond (case (eq ?role agent) ?actor)

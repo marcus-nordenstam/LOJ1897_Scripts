@@ -51,7 +51,7 @@
   ; The rows ascend, so the LAST row the age has reached is the band - no
   ; comparison against an upper bound, and adding a band is a row, not a branch.
   (for-each-row age_bands
-      [/band ?b] [/span-lo ?sl] [/span-mid ?sm] [/span-hi ?sh]
+      /(band ?b) /(span-lo ?sl) /(span-mid ?sm) /(span-hi ?sh)
     (if (>= ?yrs (from-age ?b))
       (then
         (bind ?b ?band)
@@ -64,7 +64,7 @@
       ; The span is a plural attr, so last year's window has to come off before
       ; this year's goes on. Dropping every band is idempotent and costs eight
       ; removes a year; tracking which three were there would not be cheaper.
-      (for-each-row age_bands [/band ?old]
+      (for-each-row age_bands /(band ?old)
         (remove-attr-item ?h age-span ?old))
       (add-attr-item-unique ?h age-span ?span-lo)
       (add-attr-item-unique ?h age-span ?span-mid)

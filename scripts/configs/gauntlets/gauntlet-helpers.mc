@@ -44,7 +44,7 @@
 
 ; ?man holds an almanac in his right hand, and knows he does.
 (define-func movement-hand-book (?man)
-  (create-entity almanac (find-spot almanac [/at_or_near ?man])): ?book
+  (create-entity almanac (find-spot almanac /(at_or_near ?man))): ?book
   (spatial-write ?book gripped-by (spatial ?man right-hand /env) /env)
   (movement-teach ?man ?book))
 
@@ -60,7 +60,7 @@
 ; ?man stands in ?street, as near ?place's front door as he can.
 (define-func movement-stand-before-door (?man ?place ?street)
   (movement-street-door ?place ?street): ?door
-  (relocate ?man (find-spot ?man [/on_floor_of ?street] [/near ?door])))
+  (relocate ?man (find-spot ?man /(on_floor_of ?street) /(near ?door))))
 
 ; Every door of ?place stands wide open.
 (define-func movement-open-doors (?place)
@@ -72,7 +72,7 @@
 ; ?man stands in the room ?place's front door opens into from ?street, as near the door as he can.
 (define-func movement-stand-inside-door (?man ?place ?street)
   (movement-street-door ?place ?street): ?door
-  (relocate ?man (find-spot ?man [/on_floor_of (spatial ?door beyond ?street /env)] [/near ?door])))
+  (relocate ?man (find-spot ?man /(on_floor_of (spatial ?door beyond ?street /env)) /(near ?door))))
 
 ; (stand-before-home ?man) - ?man stands in the street before his own home's door.
 (define-func stand-before-home (?man)

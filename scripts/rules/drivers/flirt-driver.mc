@@ -12,4 +12,4 @@
                  (not (averse-to ?partner))))
       (declare-utility want (above catch-up))
       (effects (maintain-proposal {@self flirt ?partner ?talk} /caused_by ?fancy
-                                  [/cost (pursuit-cost ?partner)])))))
+                                  /(cost (pursuit-cost ?partner)))))))
