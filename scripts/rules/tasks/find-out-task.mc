@@ -56,7 +56,7 @@
                  (select (score (near @self ?who)) (policy argmax unknown-last))
         (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
     (try
-      (when (none-to-ask ?fact ?find-out))
+      (when (poll (none-to-ask ?fact ?find-out)))
       (effects (set-outcome ?find-out /fail)))))
 
 ; (none-to-ask ?fact ?find-out) - nobody the fact ?fact brings to mind is left for @self to ask: none
