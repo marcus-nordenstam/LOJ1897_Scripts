@@ -704,11 +704,7 @@
               (.. front-door double-door))
             (window (.flags nav-last-resort see-through))))))
     (gm
-      (.population (.cap 1) (.flags imperceptible)))
-    (instance
-      (.decorations
-        (.spatials bounds))
-      (.population (.cap 1) (.flags blocks-spots))))
+      (.population (.cap 1) (.flags imperceptible))))
   ; Kinds of smells
   (smell (+ .per smell) (.per smell)
     (.decorations

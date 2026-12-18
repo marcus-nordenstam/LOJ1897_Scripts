@@ -691,6 +691,8 @@
 (.state peerage (.sub ^human) (.tar ? @excl))
 ; The rank a soldier holds or held, an officer's said as his title.
 (.state army-rank (.sub ^human) (.tar military-rank @excl))
+; The archetype a mind sees a man as (concepts.mon): a deserving-poor, a drunkard, a fallen-woman.
+(.state prototype (.sub ^human))
 
 ; What a man who comes upon a body takes in of it, and tells with the find: he lies in a pool of blood
 ; ({?body lie-in ?blood}), a weapon is stuck in him at a part of his body ({?pickaxe stuck-in ?body
