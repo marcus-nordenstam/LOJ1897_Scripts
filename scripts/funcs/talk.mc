@@ -932,10 +932,10 @@
   (and (substantial ?talk) (eq (said-in ?line) ?talk)))
 
 ; (askable ?who ?fact) - @self may ask ?who for the fact clause ?fact, or which man ?fact is: he could
-; know it, or @self takes him to know of it (a clause he told @self, or heard told), @self does not
-; take him not to know it - of a man, anything but his name - and he has not refused to tell @self it.
+; know it - @self takes him to know it, or to be able to tell of it - @self does not take him not to
+; know it - of a man, anything but his name - and he has not refused to tell @self it.
 (define-func askable (?who ?fact)
-  (and (or (could-know ?who ?fact) (knows-of ?who ?fact))
+  (and (could-know ?who ?fact)
        (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact))))
        (not (and (is-object ?fact) (knows /not ?who {?fact !name ?})))
        (none {?who withhold ?fact @self})))

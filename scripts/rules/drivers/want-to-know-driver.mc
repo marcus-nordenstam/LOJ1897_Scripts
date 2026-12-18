@@ -4,12 +4,14 @@
 ; out (tasks/find-out-task.mc), caused by the wondering; finding out is what seeks the man out and
 ; asks him. The task is done when he knows; the wondering ends then too, as every answered wonder
 ; does. A man who turned his hail down is asked once he seeks @self out. Whom he asks
-; is find-out's to choose: this needs only one such man, so it casts the first.
+; is find-out's to choose: this needs only one such man, so it casts the first of the few the fact
+; brings to mind (who-could-know).
 ; ----------------------------------------------------------------------------
 
 (driver want-to-know-driver
   (belief ?wonder {@self wonder ?fact}:?wonder
-    (role ?who {?who isa human}
+    (role ?who (who-could-know ?fact)
+               {?who isa human}
                (could-ask ?who ?fact)
                (select (policy first-match))
       ; Learning a thing one wonders about beats settling into a leisure hour.
