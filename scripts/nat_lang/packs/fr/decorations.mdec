@@ -1,8 +1,8 @@
 decoration account-opener:
   position: prefix
-  account:yes         -> "Eh bien, "
-  account:yes         -> "Alors voilà, " :: colloquial
-  account:yes         -> "" :: terse
+  account:yes move:reply -> "Eh bien, "
+  account:yes move:reply -> "Alors voilà, " :: colloquial
+  account:yes move:reply -> "" :: terse
   *                     -> ""
 decoration seen-by:
   position: prefix

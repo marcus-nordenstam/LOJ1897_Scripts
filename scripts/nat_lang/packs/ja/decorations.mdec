@@ -3,9 +3,9 @@
 
 decoration account-opener:
   position: prefix
-  account:yes         -> "ええと、"
-  account:yes         -> "それがですね、" :: colloquial
-  account:yes         -> "" :: terse
+  account:yes move:reply -> "ええと、"
+  account:yes move:reply -> "それがですね、" :: colloquial
+  account:yes move:reply -> "" :: terse
   *                     -> ""
 decoration seen-far:
   position: prefix

@@ -2,9 +2,9 @@
 
 decoration account-opener:
   position: prefix
-  account:yes         -> "是这样的，"
-  account:yes         -> "嗯，是这么回事，" :: colloquial
-  account:yes         -> "" :: terse
+  account:yes move:reply -> "是这样的，"
+  account:yes move:reply -> "嗯，是这么回事，" :: colloquial
+  account:yes move:reply -> "" :: terse
   *                     -> ""
 decoration seen-by:
   position: prefix
