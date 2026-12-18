@@ -11,12 +11,12 @@
           (select (score (+ 1.0 (dearness ?heir))))
           (effects (maintain-belief {@self duty-to ?heir write-will}))))
       (try
-        (role ?heir ^church-org {@self member-of ?heir}
-          (effects (maintain-belief {@self duty-to ?heir write-will}))))
+        (role ?church ^church-org {@self member-of ?church}
+          (effects (maintain-belief {@self duty-to ?church write-will}))))
       (try
-        (role ?heir ^church-org
+        (role ?church ^church-org
           (select (policy first-match))
-          (effects (maintain-belief {@self duty-to ?heir write-will})))))))
+          (effects (maintain-belief {@self duty-to ?church write-will})))))))
 
 ; (kin-heirs) - the kin @self would leave his estate to: his spouse, children and siblings living, none
 ; he has cut out.
