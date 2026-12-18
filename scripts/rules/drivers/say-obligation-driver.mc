@@ -13,4 +13,4 @@
   (role ?listener {@self obligation {@self SAY ?msg ?listener} ?listener}:?owed
     (declare-utility obligation)
     (declare-urgency (flip (urgent-line ?msg) k-urgent-news-urgency 1.0))
-    (effects (maintain-intent {@self intent {@self SAY ?msg ?listener}} /caused_by ?owed))))
+    (effects (maintain-intent {@self intent {@self SAY ?msg ?listener}} /(caused_by ?owed)))))

@@ -66,7 +66,7 @@
                                   (* (- 1.0 ?inhibition) (* 0.5 (+ ?volatility ?psychopathy))))))))
         (declare-utility want)
         (effects
-          (maintain-intent {@self intent {@self kill ?victim}} /caused_by ?crave_bond))))))
+          (maintain-intent {@self intent {@self kill ?victim}} /(caused_by ?crave_bond)))))))
 
 ; Does the deliberator believe ?p keeps a THIRD-PARTY lover: more known lover
 ; bonds than the benign ones (@self, and ?p's own spouse - stale courtship

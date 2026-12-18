@@ -11,4 +11,4 @@
             -{@self go-to ?dead ? /succ /ever /caused_by ?grief}
             -{@self go-to ?dead ? /fail /ever /caused_by ?grief}
       (declare-utility crisis)
-      (effects (maintain-proposal {@self go-to ?dead reach} /caused_by ?grief)))))
+      (effects (maintain-proposal {@self go-to ?dead reach} /(caused_by ?grief))))))

@@ -26,7 +26,7 @@
         (declare-utility want (- (burden-carried ?crime) (confession-cost ?crime ?player)))
         (effects
           (bind (as-reply-to (msg /utterable ?crime) (pressing-line ?talk ?player ?crime)) ?confession)
-          (maintain-intent {@self intent {@self SAY ?confession ?player}} /caused_by ?guilt))))))
+          (maintain-intent {@self intent {@self SAY ?confession ?player}} /(caused_by ?guilt)))))))
 
 ; (pressing-line ?talk ?man ?crime) - the line ?man said to @self in the talk ?talk that @self owes a reply
 ; and that presses him on the crime ?crime (pressed-by, funcs/links.mc), or @nothing.

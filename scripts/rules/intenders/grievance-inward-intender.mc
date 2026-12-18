@@ -24,7 +24,7 @@
                                       (* 0.01 (grievance-drive ?grievance ?target 1.0)))))
                (despairing @self)))
     (declare-utility survival)
-    (effects (maintain-intent {@self intent {@self DIE suicide}} /caused_by ?grievance))))
+    (effects (maintain-intent {@self intent {@self DIE suicide}} /(caused_by ?grievance)))))
 
 (intender suicide-grief
   (cooldown 1 m try-once)
@@ -34,7 +34,7 @@
                                       (* 0.03 (grievance-drive ?grievance ?target 1.0)))))
                (despairing @self)))
     (declare-utility survival)
-    (effects (maintain-intent {@self intent {@self DIE suicide}} /caused_by ?grievance))))
+    (effects (maintain-intent {@self intent {@self DIE suicide}} /(caused_by ?grievance)))))
 
 ; Suicide despair gate: the act fires only when despair (= stress x (1 - contentment))
 ; and withdrawal both clear these floors; the witnessed ideation is minted regardless.

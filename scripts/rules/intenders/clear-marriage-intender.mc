@@ -34,4 +34,4 @@
                                  (* (- 1.0 ?compassion) ?drive)))))))))
         (declare-utility want)
         (effects
-          (maintain-intent {@self intent {@self kill ?spouse}} /caused_by ?want))))))
+          (maintain-intent {@self intent {@self kill ?spouse}} /(caused_by ?want)))))))

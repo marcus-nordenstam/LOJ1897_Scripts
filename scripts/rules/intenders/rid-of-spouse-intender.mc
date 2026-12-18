@@ -56,7 +56,7 @@
 
       (declare-utility want)
       (effects
-        (maintain-intent {@self intent {@self kill ?spouse}} /caused_by ?spouse_bond)))))
+        (maintain-intent {@self intent {@self kill ?spouse}} /(caused_by ?spouse_bond))))))
 
 ; The warmth at or below which the self detests someone.
 (define-const k-detest-warmth-max -2.0)

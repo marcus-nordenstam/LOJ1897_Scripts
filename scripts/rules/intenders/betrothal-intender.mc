@@ -65,4 +65,4 @@
                  (< (count (every {?bride lover ? /ever})) 2)))
 
       (declare-utility want)
-      (effects (maintain-intent {@self intent {@self wed ?bride}} /caused_by ?fancy)))))
+      (effects (maintain-intent {@self intent {@self wed ?bride}} /(caused_by ?fancy))))))

@@ -76,4 +76,4 @@
                                    (flip {@self life-aim power-aim} 2.0 1.0)))))))
       (declare-utility want)
       (effects
-        (maintain-intent {@self intent {@self kill ?victim}} /caused_by ?fixation_bond)))))
+        (maintain-intent {@self intent {@self kill ?victim}} /(caused_by ?fixation_bond))))))

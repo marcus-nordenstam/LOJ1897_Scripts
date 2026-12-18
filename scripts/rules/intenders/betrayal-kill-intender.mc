@@ -48,8 +48,8 @@
           (try
             (when (>= (+ (emotion-load anger) (+ ?decorum ?machiavellianism)) 2.5))
             (effects
-              (maintain-intent {@self intent {@self kill ?partner}} /caused_by ?anger_bond)
-              (maintain-intent {@self intent {@self kill ?interloper}} /caused_by ?contempt_bond)))
+              (maintain-intent {@self intent {@self kill ?partner}} /(caused_by ?anger_bond))
+              (maintain-intent {@self intent {@self kill ?interloper}} /(caused_by ?contempt_bond))))
           (try
             (when (>= (+ ?narcissism (+ (- 1.0 ?compassion) (+ ?decorum (flip (< (stance-band ?partner warmth) 0.0)
                                                                             1.0
@@ -59,6 +59,6 @@
                             (flip (< (stance-band ?interloper warmth) 0.0)
                                   (- 0.0 (stance-band ?interloper warmth))
                                   0.0)))))
-            (effects (maintain-intent {@self intent {@self kill ?partner}} /caused_by ?anger_bond)))
+            (effects (maintain-intent {@self intent {@self kill ?partner}} /(caused_by ?anger_bond))))
           (try
-            (effects (maintain-intent {@self intent {@self kill ?interloper}} /caused_by ?contempt_bond))))))))
+            (effects (maintain-intent {@self intent {@self kill ?interloper}} /(caused_by ?contempt_bond)))))))))

@@ -12,7 +12,7 @@
               -{@self job ?}
     (when (job-seeker @self ?age))
     (declare-utility errand)
-    (effects (maintain-intent {@self intent {@self get-job}} /caused_by ?aim))))
+    (effects (maintain-intent {@self intent {@self get-job}} /(caused_by ?aim)))))
 
 ; Labour market: the wealth ceiling above which an NPC does NOT seek waged work (the
 ; independently wealthy). Wealth is the {@self wealth ?w} belief (~0..1.25, balance/120);

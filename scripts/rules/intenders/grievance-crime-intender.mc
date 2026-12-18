@@ -41,7 +41,7 @@
                                     (* 0.4 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                                              (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self expose ?target}} /caused_by ?grievance)))))
+      (effects (maintain-intent {@self intent {@self expose ?target}} /(caused_by ?grievance))))))
 
 (intender expose-wrongdoing
   (cooldown 1 m try-once)
@@ -57,7 +57,7 @@
                                     (* 0.5 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                                              (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self expose ?target}} /caused_by ?grievance)))))
+      (effects (maintain-intent {@self intent {@self expose ?target}} /(caused_by ?grievance))))))
 
 ; ---- humiliate -------------------------------------------------------------
 ; Put the focus down in public - the status answer to a status injury.
@@ -74,7 +74,7 @@
                                     (* 0.5 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                                              (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self humiliate ?target}} /caused_by ?grievance)))))
+      (effects (maintain-intent {@self intent {@self humiliate ?target}} /(caused_by ?grievance))))))
 
 ; ---- coerce ----------------------------------------------------------------
 ; Press a threat on the focus. Silencing the source of a slight and holding on to
@@ -92,7 +92,7 @@
                                     (* 0.10 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                                              (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self coerce ?target}} /caused_by ?grievance)))))
+      (effects (maintain-intent {@self intent {@self coerce ?target}} /(caused_by ?grievance))))))
 
 (intender coerce-hold
   (cooldown 1 m try-once)
@@ -107,7 +107,7 @@
                                     (* 0.20 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                                              (own-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self coerce ?target}} /caused_by ?grievance)))))
+      (effects (maintain-intent {@self intent {@self coerce ?target}} /(caused_by ?grievance))))))
 
 ; ---- seduce ----------------------------------------------------------------
 ; Replace what was lost by taking someone else's attachment.
@@ -123,7 +123,7 @@
                          (chance (* (crime-scale)
                                     (* 0.2 (grievance-drive ?grievance ?target ?aggressive-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self seduce ?target}} /caused_by ?grievance)))))
+      (effects (maintain-intent {@self intent {@self seduce ?target}} /(caused_by ?grievance))))))
 
 ; ---- bribe -----------------------------------------------------------------
 ; Buy the focus's silence. A crime, but not an aggression - no disposition tilt
@@ -141,4 +141,4 @@
                          (chance (* (crime-scale)
                                     (* 0.4 (grievance-drive ?grievance ?target 1.0)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-intent {@self intent {@self bribe ?target}} /caused_by ?grievance)))))
+      (effects (maintain-intent {@self intent {@self bribe ?target}} /(caused_by ?grievance))))))

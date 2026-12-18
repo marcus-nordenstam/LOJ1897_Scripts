@@ -14,4 +14,4 @@
                (select (policy first-match))
       ; Learning a thing one wonders about beats settling into a leisure hour.
       (declare-utility want (above rest))
-      (effects (maintain-proposal {@self find-out ?fact} /caused_by ?wonder)))))
+      (effects (maintain-proposal {@self find-out ?fact} /(caused_by ?wonder))))))

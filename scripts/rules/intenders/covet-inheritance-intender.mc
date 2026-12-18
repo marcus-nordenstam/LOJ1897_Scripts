@@ -78,4 +78,4 @@
 
         (declare-utility want)
         (effects
-          (maintain-intent {@self intent {@self kill ?victim}} /caused_by ?wealth_bond))))))
+          (maintain-intent {@self intent {@self kill ?victim}} /(caused_by ?wealth_bond)))))))

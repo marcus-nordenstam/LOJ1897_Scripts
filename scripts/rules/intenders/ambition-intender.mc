@@ -63,4 +63,4 @@
 
       (declare-utility want)
       (effects
-        (maintain-intent {@self intent {@self kill ?victim}} /caused_by ?aim))))))
+        (maintain-intent {@self intent {@self kill ?victim}} /(caused_by ?aim)))))))

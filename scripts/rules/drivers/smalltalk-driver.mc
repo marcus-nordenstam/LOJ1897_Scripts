@@ -15,4 +15,4 @@
         (when (and (eq ?town (spatial @self town))
                    (substantial (smalltalk-line ?talk))))
         (declare-utility want)
-        (effects (maintain-proposal {@self smalltalk ?partner ?talk} /caused_by ?unease))))))
+        (effects (maintain-proposal {@self smalltalk ?partner ?talk} /(caused_by ?unease)))))))
