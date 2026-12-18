@@ -859,7 +859,7 @@
   ; a death names.
   (condition (.persistence one-way)
     (.. alive)
-    (dead (.flags dead) (.flags gossip-worthy urgent) (.construed-act misfortune-act))
+    (dead (.flags dead gossip-worthy urgent) (.construed-act misfortune-act))
     (.. consumed))
 
   ; Where a hail or an offer stands on its board, and the answer to it: hailed or offered, then taken

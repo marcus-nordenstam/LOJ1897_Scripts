@@ -9,11 +9,10 @@
 
 (task {@self seduce ?paramour}:?seduce
   (belief-timeout 2 h)
-  (flags news-worthy gossip-worthy) (tell-rank 5)
+  (flags news-worthy gossip-worthy blackmailable) (tell-rank 5)
   (track-skill-level seduction)
   (tar ^human)
   (construed-act intimacy-act)
-  (flags blackmailable)
   (and
     (try
       (when (and -{?paramour condition dead}

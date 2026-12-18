@@ -35,7 +35,7 @@
 ; forgo: {actor forgo <act>} - he holds back from an act he would do, for as long as what holds him
 ; back stands ({son forgo {son wed ?}}, caused by his father's terms). An intent to do an act it
 ; matches is pursued by no driver while he holds it, and stands: once it ends he goes ahead.
-(.state forgo (.sub ^human) (.flags keeps-history) (.tar ?) (.flags restraint))
+(.state forgo (.sub ^human) (.flags keeps-history restraint) (.tar ?))
 
 
 ; busy: what a man holds of another who told him he was busy - turned his hail down, or broke off
@@ -54,7 +54,7 @@
 ; {?maker terms ?hearer (consequence <condition> <outcome> <deadline>)}: the outcome follows the
 ; condition, met by the end of the deadline - a told time (an absolute interval), or @ongoing. A
 ; threat or a promise by what the outcome is worth to the hearer, never stored.
-(.state terms (.sub ^human) (.flags keeps-history) (.tar ^human) (.aux ?) (.flags motivation talkable performative) (.flags trouble-telling risky-telling))
+(.state terms (.sub ^human) (.flags keeps-history motivation talkable performative trouble-telling risky-telling) (.tar ^human) (.aux ?))
 
 
 ; The cook's personal grocery-run slot (2a staggering, household.mc
@@ -81,7 +81,7 @@
 ; continuous stance scalars projecting to infinitive verb-states
 ; (like/admire/distrust/...) in the (stance) block above.
 ; value: a held virtue - the role / values appraisal input.
-(.state value (.sub ^human) (.flags appraisal-input) (.tar ?) (.flags self-disclosable) (.tell-rank 26) (.flags boast-telling))
+(.state value (.sub ^human) (.flags appraisal-input self-disclosable boast-telling) (.tar ?) (.tell-rank 26))
 ; justify: a held cognitive narrative that frames a past or
 ; planned act as acceptable.
 ; Target is a `narrative` kind ({@self justify they-deserved-it
@@ -94,7 +94,7 @@
 ; feedback loop that turns a one-off crime into a habit.
 ; Detective-gameplay payoff: a guilty NPC's justify beliefs are
 ; queryable through normal interrogation.
-(.state justify (.sub ^human) (.flags appraisal-input) (.tar ^narrative) (.flags self-known))
+(.state justify (.sub ^human) (.flags appraisal-input self-known) (.tar ^narrative))
 ; infatuation RETIRED: directed
 ; attraction is now the one-sided attraction stance scalar, projected
 ; to fancy/desire/crave verb-state beliefs (the same regulator/
@@ -134,14 +134,14 @@
 ; ---- stance ----
 ; warmth (affiliative): strong / mild, each side; felt about an object or a kind
 (.state adore (.sub ^human) (.flags appraisal-input) (.tar ?))
-(.state like (.sub ^human) (.flags keeps-history) (.flags appraisal-input) (.tar ?))
-(.state dislike (.sub ^human) (.flags appraisal-input) (.tar ?) (.flags self-known motivation))
-(.state detest (.sub ^human) (.flags appraisal-input) (.tar ?) (.flags self-known motivation))
+(.state like (.sub ^human) (.flags keeps-history appraisal-input) (.tar ?))
+(.state dislike (.sub ^human) (.flags appraisal-input self-known motivation) (.tar ?))
+(.state detest (.sub ^human) (.flags appraisal-input self-known motivation) (.tar ?))
 ; esteem (look up / look down)
 (.state revere (.sub ^human) (.flags appraisal-input) (.tar ^human|^org))
 (.state admire (.sub ^human) (.flags appraisal-input) (.tar ^human|^org))
-(.state disdain (.sub ^human) (.flags appraisal-input) (.tar ^human|^org) (.flags self-known))
-(.state despise (.sub ^human) (.flags appraisal-input) (.tar ^human|^org) (.flags self-known))
+(.state disdain (.sub ^human) (.flags appraisal-input self-known) (.tar ^human|^org))
+(.state despise (.sub ^human) (.flags appraisal-input self-known) (.tar ^human|^org))
 ; trust (will you keep faith)
 (.state rely (.sub ^human) (.flags appraisal-input) (.tar ^human|^org))
 (.state trust (.sub ^human) (.flags appraisal-input) (.tar ^human|^org))
@@ -149,12 +149,12 @@
 (.state mistrust (.sub ^human) (.flags appraisal-input) (.tar ^human|^org))
 ; care (does his welfare count as mine, or against mine): love and wish-ill strong, cherish and begrudge mild
 (.state cherish (.sub ^human) (.flags appraisal-input) (.tar ^physical-object))
-(.state begrudge (.sub ^human) (.flags appraisal-input) (.tar ^physical-object) (.flags self-known))
-(.state wish-ill (.sub ^human) (.flags appraisal-input) (.tar ^physical-object) (.flags self-known motivation))
+(.state begrudge (.sub ^human) (.flags appraisal-input self-known) (.tar ^physical-object))
+(.state wish-ill (.sub ^human) (.flags appraisal-input self-known motivation) (.tar ^physical-object))
 ; attraction (one-sided pull)
-(.state fancy (.sub ^human) (.flags keeps-history) (.flags appraisal-input) (.tar ^human) (.flags self-known motivation news-worthy) (.flags gossip-worthy) (.tell-rank 14) (.flags share-telling risky-telling))
-(.state desire (.sub ^human) (.flags appraisal-input) (.tar ^human) (.flags motivation))
-(.state crave (.sub ^human) (.flags appraisal-input) (.tar ^human) (.flags motivation))
+(.state fancy (.sub ^human) (.flags keeps-history appraisal-input self-known motivation news-worthy gossip-worthy share-telling risky-telling) (.tar ^human) (.tell-rank 14))
+(.state desire (.sub ^human) (.flags appraisal-input motivation) (.tar ^human))
+(.state crave (.sub ^human) (.flags appraisal-input motivation) (.tar ^human))
 ; dread (one-sided fear OF a person - the long-tail of the fear
 ; emotion: durable, slow-decay, so you remember whom you fear for a
 ; lifetime.
@@ -241,7 +241,7 @@
 ; integer amount for a money debt, a debt mobject for a non-money
 ; obligation. One owe belief per (debtor, creditor) pair; the
 ; amount is updated in place.
-(.state owe (.sub ^human) (.tar ^human|^org) (.flags self-known motivation) (.flags trouble-telling risky-telling) (.conceal-from spouse blood-kin))
+(.state owe (.sub ^human) (.tar ^human|^org) (.flags self-known motivation trouble-telling risky-telling) (.conceal-from spouse blood-kin))
 ; inherit: {heir inherit <thing> <benefactor>} - the HAVE-state of a
 ; bequest, one relation per inherited object (partial / split
 ; inheritances are expressible per thing). Tense lives in the
@@ -254,7 +254,7 @@
 (.state inherit (.sub ^org|^human) (.tar ?) (.aux ^human))
 ; member-of: club / society membership - distinct from employment
 ; (`employer`). Non-exclusive: an NPC may join several.
-(.state member-of (.sub ^human) (.flags keeps-history) (.tar ^org) (.flags self-known))
+(.state member-of (.sub ^human) (.flags keeps-history self-known) (.tar ^org))
 ; member: {<family> member <person>} - a person in a family, as a parent or as a child.
 (.state member (.sub ^family) (.flags keeps-history) (.tar ^human))
 ; family / birth-family: {@self family <family>} - the family @self is a spouse in;
@@ -270,7 +270,7 @@
 ; one interval per spell of taking part, so leaving ends it and rejoining
 ; begins a new one. The inverse, player-side belief of a game is {@self
 ; play <game>}; the two are wired symmetrically per-mind.
-(.state participant (.sub ^game|^talk|^crime-report|^human) (.flags keeps-history) (.tar ^human) (.flags participant))
+(.state participant (.sub ^game|^talk|^crime-report|^human) (.flags keeps-history participant) (.tar ^human))
 ; dwell / work are ACTS, not states - each is declared by its own rule
 ; ({@self DWELL ..} / {@self work <org>}).
 ; backed-by: an investor who has put up founding capital for this
@@ -324,7 +324,7 @@
 ; success, ebbs over time, and thresholds into a rung (funcs/skill.mc).
 ; Target is the decoration's domain; the aux is the earned rung. One per
 ; domain: a new rung ends the one before.
-(.state skill-level (.sub ^human) (.tar ?) (.aux) (.flags self-known) (.flags boast-telling))
+(.state skill-level (.sub ^human) (.tar ?) (.aux) (.flags self-known boast-telling))
 ; school-grades: the credential earned on graduating a school - target
 ; is the school/curriculum, the aux the letter grade (A..F), rolled from the
 ; school_grades table on graduating (graduate-from-study).
@@ -340,9 +340,9 @@
 ; with the rank. Drives the contract-killing pool (a
 ; discharged or serving soldier with the bad-seed or
 ; desperation gate is for-hire) and the soldier role.
-(.state serve (.sub ^human) (.flags keeps-history) (.tar military-rank) (.flags self-known))
+(.state serve (.sub ^human) (.flags keeps-history self-known) (.tar military-rank))
 
-(.state close-friend (.sub ^human) (.flags keeps-history) (.is-a friend) (.tar ^human) (.converse close-friend) (.flags pronounceable) (.describe-in bonds) (.flags share-telling risky-telling close-to))
+(.state close-friend (.sub ^human) (.flags keeps-history pronounceable share-telling risky-telling close-to) (.is-a friend) (.tar ^human) (.converse close-friend) (.describe-in bonds))
 
 ; Vocational / educational states (relocated from the concept tree -
 ; relations, not nouns).
@@ -382,7 +382,7 @@
 ; {@self obligation {@self <act> ..} ?owed-to}: one concrete act @self owes, the act clause
 ; nested, the aux the party it is owed to, /caused_by its ground - a duty meeting its occasion
 ; (a death: the priest buries), an invitation, a promise. duty-to is the standing norm.
-(.state obligation (.sub ^human) (.flags keeps-history) (.tar ?) (.aux ?) (.flags motivation talkable) (.flags trouble-telling risky-telling))
+(.state obligation (.sub ^human) (.flags keeps-history motivation talkable trouble-telling risky-telling) (.tar ?) (.aux ?))
 (.state duty-holder (.sub ^org|^human) (.tar ^human) (.aux task))
 ; Education life-cycle. study names the field a pupil reads and the
 ; school they read it at ({@self study <field> <school>});
@@ -392,7 +392,7 @@
 ; declared here. `study` shares its NAME with the `study` room
 ; kind (things.mon): a state and a noun kind may share a name, and
 ; a kind reference reads the noun.
-(.state study (.sub ^human) (.flags keeps-history) (.tar @excl academic-field) (.aux ^org) (.flags self-known))
+(.state study (.sub ^human) (.flags keeps-history self-known) (.tar @excl academic-field) (.aux ^org))
 (.state schooling (.sub ^human) (.tar ? @excl))
 
 
@@ -405,7 +405,7 @@
 ; outdo: actor positionally outcompetes patient (won a post
 ; the patient applied for; outbid them at auction; married
 ; the partner they courted).
-(.state outdo (.sub ^human) (.flags keeps-history) (.flags appraisal-input) (.tar ^human) (.aux ?) (.construed-act rivalrous-act) (.flags abduct) (.flags gossip-worthy) (.tell-rank 3))
+(.state outdo (.sub ^human) (.flags keeps-history appraisal-input abduct gossip-worthy) (.tar ^human) (.aux ?) (.construed-act rivalrous-act) (.tell-rank 3))
 
 
 ; Loss-outcome records. NOT tasks - act-RECORDS minted by the
@@ -440,8 +440,8 @@
 ;     may crave more than one thing). The target is the craved substance
 ;     kind: {@self craving alcohol}.
 ; ---- drive ----
-(.state interest (.sub ^human) (.flags keeps-history) (.tar domain) (.flags talkable motivation) (.describe-in interest) (.flags self-disclosable) (.tell-rank 17) (.flags share-telling))
-(.state calling (.sub ^human) (.tar domain @excl) (.flags motivation) (.flags self-disclosable) (.tell-rank 25) (.flags boast-telling))
+(.state interest (.sub ^human) (.flags keeps-history talkable motivation self-disclosable share-telling) (.tar domain) (.describe-in interest) (.tell-rank 17))
+(.state calling (.sub ^human) (.tar domain @excl) (.flags motivation self-disclosable boast-telling) (.tell-rank 25))
 (.state craving (.sub ^human) (.tar ?) (.flags self-known motivation))
 ; life-aim - the existential-frame drive: what the NPC
 ; wants their LIFE to amount to. Target is a life-aim kind
@@ -459,7 +459,7 @@
 ; qualitative shift, so multi-decade life-aim history is
 ; queryable as repeated {@self life-aim ?} beliefs with
 ; non-overlapping intervals. See PR-aim-history.
-(.state life-aim (.sub ^human) (.flags motivation) (.flags self-disclosable) (.tell-rank 27) (.flags boast-telling))
+(.state life-aim (.sub ^human) (.flags motivation self-disclosable boast-telling) (.tell-rank 27))
 ; How he thinks and how he takes part in talk, classified once from his traits
 ; (classify-cognitive-style, classify-talk-role); his lines carry them in their voice.
 (.state cognitive-style (.sub ^human) (.tar cognitive-style))
@@ -547,63 +547,63 @@
 
 ; Nouns the rules and funcs use as relation labels.
 (.state abandonment-act (.sub ^human) (.flags keeps-history) (.tar ^abandonment-act))
-(.state accomplice (.sub ^human) (.flags keeps-history) (.is-a bond) (.tar ^human) (.aux ?) (.converse accomplice) (.flags mutual pronounceable))
-(.state acquaintance (.sub ^human) (.flags keeps-history) (.is-a relationship) (.tar ^human) (.flags appraisal-input) (.converse acquaintance) (.flags pronounceable) (.describe-in bonds) (.flags talkable self-known) (.flags share-telling))
+(.state accomplice (.sub ^human) (.flags keeps-history mutual pronounceable) (.is-a bond) (.tar ^human) (.aux ?) (.converse accomplice))
+(.state acquaintance (.sub ^human) (.flags keeps-history appraisal-input pronounceable talkable self-known share-telling) (.is-a relationship) (.tar ^human) (.converse acquaintance) (.describe-in bonds))
 (.state aid-act (.sub ^human) (.tar ^aid-act))
 (.state alertness (.sub ^human) (.tar @excl) (.flags self-known motivation))
 (.state appropriation-act (.sub ^human) (.tar ^appropriation-act))
-(.state apprentice (.sub ^human) (.flags keeps-history) (.is-a bond) (.tar ^human) (.converse master) (.flags mutual pronounceable))
+(.state apprentice (.sub ^human) (.flags keeps-history mutual pronounceable) (.is-a bond) (.tar ^human) (.converse master))
 (.state availability (.sub ^building) (.tar @excl))
 (.state betray-act (.sub ^human) (.flags keeps-history) (.tar ^betray-act))
-(.state child (.sub ^human) (.flags keeps-history) (.is-a blood-kin) (.tar ^human) (.converse parent) (.flags mutual pronounceable) (.flags share-telling boast-telling close-to) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 15) (.flags cannot-marry))
-(.state son (.sub ^human) (.flags keeps-history) (.is-a child) (.tar ^human) (.converse parent) (.flags mutual pronounceable) (.target-gender male) (.flags share-telling boast-telling close-to) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 15) (.flags cannot-marry))
-(.state daughter (.sub ^human) (.flags keeps-history) (.is-a child) (.tar ^human) (.converse parent) (.flags mutual pronounceable) (.target-gender female) (.flags share-telling boast-telling close-to) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 15) (.flags cannot-marry))
-(.state class-situation (.sub ^human) (.flags keeps-history) (.tar @excl) (.flags talkable))
+(.state child (.sub ^human) (.flags keeps-history mutual pronounceable share-telling boast-telling close-to appraisal-input talkable self-known news-worthy gossip-worthy cannot-marry) (.is-a blood-kin) (.tar ^human) (.converse parent) (.describe-in children) (.tell-rank 15))
+(.state son (.sub ^human) (.flags keeps-history mutual pronounceable share-telling boast-telling close-to appraisal-input talkable self-known news-worthy gossip-worthy cannot-marry) (.is-a child) (.tar ^human) (.converse parent) (.target-gender male) (.describe-in children) (.tell-rank 15))
+(.state daughter (.sub ^human) (.flags keeps-history mutual pronounceable share-telling boast-telling close-to appraisal-input talkable self-known news-worthy gossip-worthy cannot-marry) (.is-a child) (.tar ^human) (.converse parent) (.target-gender female) (.describe-in children) (.tell-rank 15))
+(.state class-situation (.sub ^human) (.flags keeps-history talkable) (.tar @excl))
 (.state coercion-act (.sub ^human) (.tar ^coercion-act))
 (.state commitment-act (.sub ^human) (.tar ^commitment-act))
 (.state degrade-act (.sub ^human) (.tar ^degrade-act))
 (.state display-ad (.sub ^org) (.tar ^job))
 (.state economic-situation (.sub ^human) (.tar @excl))
-(.state emotion (.sub ^human) (.flags keeps-history) (.flags feeling episodic self-known motivation) (.describe-in regard))
+(.state emotion (.sub ^human) (.flags keeps-history feeling episodic self-known motivation) (.describe-in regard))
 (.state employee-register (.sub ^org) (.obs))
 (.state expose-act (.sub ^human) (.tar ^expose-act))
-(.state father (.sub ^human) (.flags keeps-history) (.is-a parent) (.tar ^human @excl) (.converse child) (.flags mutual pronounceable) (.target-gender male) (.flags share-telling close-to) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 21) (.flags cannot-marry))
-(.state fiancee (.sub ^human) (.flags keeps-history) (.is-a bond) (.tar ^human @excl) (.flags faithful-tie self-known) (.converse fiancee) (.flags mutual pronounceable appraisal-input) (.describe-in spouse) (.flags talkable motivation news-worthy) (.flags gossip-worthy) (.tell-rank 13) (.flags share-telling close-to) (.flags intimate-partner))
+(.state father (.sub ^human) (.flags keeps-history mutual pronounceable share-telling close-to appraisal-input talkable self-known self-disclosable cannot-marry) (.is-a parent) (.tar ^human @excl) (.converse child) (.target-gender male) (.describe-in parents) (.tell-rank 21))
+(.state fiancee (.sub ^human) (.flags keeps-history faithful-tie self-known mutual pronounceable appraisal-input talkable motivation news-worthy gossip-worthy share-telling close-to intimate-partner) (.is-a bond) (.tar ^human @excl) (.converse fiancee) (.describe-in spouse) (.tell-rank 13))
 ; A predator's victim type, copied once off a man he knows the look of: the hair colour and the eyes
 ; he is drawn to, each a descriptor his victim's own must include.
 (.state hair-fixation (.sub ^human) (.flags motivation))
 (.state eye-fixation (.sub ^human))
 (.state founder (.sub ^org) (.tar ^human @excl))
-(.state friend (.sub ^human) (.flags keeps-history) (.is-a bond) (.tar ^human) (.flags appraisal-input) (.converse friend) (.flags pronounceable) (.describe-in bonds) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 23) (.flags share-telling))
-(.state half-sibling (.sub ^human) (.flags keeps-history) (.is-a sibling) (.tar ^human) (.converse half-sibling) (.flags mutual pronounceable) (.flags share-telling close-to) (.flags appraisal-input) (.describe-in siblings) (.flags cannot-marry))
+(.state friend (.sub ^human) (.flags keeps-history appraisal-input pronounceable talkable self-known self-disclosable share-telling) (.is-a bond) (.tar ^human) (.converse friend) (.describe-in bonds) (.tell-rank 23))
+(.state half-sibling (.sub ^human) (.flags keeps-history mutual pronounceable share-telling close-to appraisal-input cannot-marry) (.is-a sibling) (.tar ^human) (.converse half-sibling) (.describe-in siblings))
 (.state harm-act (.sub ^human) (.flags keeps-history) (.tar ^harm-act))
-(.state health-situation (.sub ^human) (.flags keeps-history) (.tar @excl) (.flags talkable) (.flags trouble-telling risky-telling indecorous-telling))
+(.state health-situation (.sub ^human) (.flags keeps-history talkable trouble-telling risky-telling indecorous-telling) (.tar @excl))
 (.state help-act (.sub ^human) (.tar ^help-act))
 (.state hiding-spot (.sub ^human) (.tar ^interior-space))
-(.state home (.sub ^human) (.flags keeps-history) (.tar ^building|^unit @excl) (.flags identifies talkable news-worthy) (.flags self-disclosable) (.tell-rank 19) (.flags boast-telling))
+(.state home (.sub ^human) (.flags keeps-history identifies talkable news-worthy self-disclosable boast-telling) (.tar ^building|^unit @excl) (.tell-rank 19))
 (.state honour-act (.sub ^human) (.tar ^honour-act))
-(.state job (.sub ^human) (.flags keeps-history) (.flags talkable self-known motivation) (.describe-in occupation) (.flags news-worthy) (.flags self-disclosable) (.tell-rank 16) (.flags boast-telling))
+(.state job (.sub ^human) (.flags keeps-history talkable self-known motivation news-worthy self-disclosable boast-telling) (.describe-in occupation) (.tell-rank 16))
 (.state level (.sub ^org-pos|^human) (.tar @excl))
-(.state love (.sub ^human) (.flags keeps-history) (.flags appraisal-input) (.tar ^physical-object) (.describe-in regard) (.flags news-worthy) (.flags gossip-worthy) (.tell-rank 13) (.flags share-telling risky-telling))
-(.state lover (.sub ^human) (.flags keeps-history) (.is-a bond) (.tar ^human) (.converse lover) (.flags pronounceable) (.flags appraisal-input) (.construed-act intimacy-act) (.describe-in spouse) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 14) (.flags risky-telling indecorous-telling close-to) (.conceal-from spouse blood-kin) (.flags intimate-partner))
-(.state master (.sub ^human) (.flags keeps-history) (.is-a bond) (.tar ^human @excl) (.flags self-known) (.converse apprentice) (.flags mutual pronounceable))
+(.state love (.sub ^human) (.flags keeps-history appraisal-input news-worthy gossip-worthy share-telling risky-telling) (.tar ^physical-object) (.describe-in regard) (.tell-rank 13))
+(.state lover (.sub ^human) (.flags keeps-history pronounceable appraisal-input talkable self-known news-worthy gossip-worthy risky-telling indecorous-telling close-to intimate-partner) (.is-a bond) (.tar ^human) (.converse lover) (.construed-act intimacy-act) (.describe-in spouse) (.tell-rank 14) (.conceal-from spouse blood-kin))
+(.state master (.sub ^human) (.flags keeps-history self-known mutual pronounceable) (.is-a bond) (.tar ^human @excl) (.converse apprentice))
 (.state membership-roll (.sub ^org) (.obs))
-(.state mother (.sub ^human) (.flags keeps-history) (.is-a parent) (.tar ^human @excl) (.converse child) (.flags mutual pronounceable) (.target-gender female) (.flags share-telling close-to) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 20) (.flags cannot-marry))
-(.state nationality (.sub ^human) (.flags keeps-history) (.tar @excl) (.flags talkable) (.flags self-disclosable) (.tell-rank 24))
-(.state neighbour (.sub ^human) (.flags keeps-history) (.is-a relationship) (.tar ^human) (.flags appraisal-input) (.converse neighbour) (.flags pronounceable) (.describe-in bonds) (.flags talkable))
+(.state mother (.sub ^human) (.flags keeps-history mutual pronounceable share-telling close-to appraisal-input talkable self-known self-disclosable cannot-marry) (.is-a parent) (.tar ^human @excl) (.converse child) (.target-gender female) (.describe-in parents) (.tell-rank 20))
+(.state nationality (.sub ^human) (.flags keeps-history talkable self-disclosable) (.tar @excl) (.tell-rank 24))
+(.state neighbour (.sub ^human) (.flags keeps-history appraisal-input pronounceable talkable) (.is-a relationship) (.tar ^human) (.converse neighbour) (.describe-in bonds))
 ; {X ward Y}: Y is X's ward, X her guardian.
-(.state ward (.sub ^human) (.flags keeps-history) (.is-a bond) (.tar ^human) (.flags appraisal-input) (.converse guardian) (.flags mutual pronounceable))
-(.state guardian (.sub ^human) (.flags keeps-history) (.is-a bond) (.tar ^human) (.flags appraisal-input) (.converse ward) (.flags mutual pronounceable))
+(.state ward (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable) (.is-a bond) (.tar ^human) (.converse guardian))
+(.state guardian (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable) (.is-a bond) (.tar ^human) (.converse ward))
 (.state occupant (.sub ^building|^space) (.tar ^human))
 (.state org (.sub ^shift|^org-pos))
 (.state owns-building (.sub ^org|^human) (.tar ^building))
-(.state parent (.sub ^human) (.flags keeps-history) (.is-a blood-kin) (.tar ^human) (.converse child) (.flags mutual pronounceable) (.flags share-telling close-to) (.flags appraisal-input) (.describe-in parents) (.flags talkable) (.flags cannot-marry))
+(.state parent (.sub ^human) (.flags keeps-history mutual pronounceable share-telling close-to appraisal-input talkable cannot-marry) (.is-a blood-kin) (.tar ^human) (.converse child) (.describe-in parents))
 (.state physical-mobility (.sub ^human) (.tar @excl))
 (.state provision-act (.sub ^human) (.tar ^provision-act))
 (.state provisions-shop (.sub ^human) (.tar ^structure @excl))
 (.state record (.sub ^org) (.tar ^document @excl))
 (.state repudiation-act (.sub ^human) (.tar ^repudiation-act))
-(.state repute (.sub ^human) (.flags keeps-history) (.tar @excl) (.flags motivation))
+(.state repute (.sub ^human) (.flags keeps-history motivation) (.tar @excl))
 (.state rivalrous-act (.sub ^human) (.tar ^rivalrous-act))
 (.state salary (.sub ^org-pos) (.tar ? @excl))
 (.state satiety (.sub ^human) (.tar @excl) (.flags self-known motivation))
@@ -611,37 +611,37 @@
 (.state stimulation (.sub ^human) (.tar @excl) (.flags self-known motivation))
 (.state company (.sub ^human) (.tar @excl) (.flags self-known motivation))
 ; The kin past his parents, children and siblings, and the in-laws: no life event writes them.
-(.state grandparent (.sub ^human) (.flags keeps-history) (.is-a blood-kin) (.tar ^human) (.flags appraisal-input) (.converse grandchild) (.flags mutual pronounceable) (.kin-through parent) (.flags cannot-marry))
-(.state grandmother (.sub ^human) (.flags keeps-history) (.is-a grandparent) (.tar ^human) (.flags appraisal-input) (.converse grandchild) (.flags mutual pronounceable) (.target-gender female) (.flags cannot-marry))
-(.state grandfather (.sub ^human) (.flags keeps-history) (.is-a grandparent) (.tar ^human) (.flags appraisal-input) (.converse grandchild) (.flags mutual pronounceable) (.target-gender male) (.flags cannot-marry))
-(.state grandchild (.sub ^human) (.flags keeps-history) (.is-a blood-kin) (.tar ^human) (.flags appraisal-input) (.converse grandparent) (.flags mutual pronounceable) (.flags cannot-marry))
+(.state grandparent (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a blood-kin) (.tar ^human) (.converse grandchild) (.kin-through parent))
+(.state grandmother (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a grandparent) (.tar ^human) (.converse grandchild) (.target-gender female))
+(.state grandfather (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a grandparent) (.tar ^human) (.converse grandchild) (.target-gender male))
+(.state grandchild (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a blood-kin) (.tar ^human) (.converse grandparent))
 ; pibling <person> - his aunt or uncle; nibling <person> - his niece or nephew.
-(.state pibling (.sub ^human) (.flags keeps-history) (.is-a blood-kin) (.tar ^human) (.flags appraisal-input) (.converse nibling) (.flags mutual pronounceable) (.kin-through sibling) (.flags cannot-marry))
-(.state aunt (.sub ^human) (.flags keeps-history) (.is-a pibling) (.tar ^human) (.flags appraisal-input) (.converse nibling) (.flags mutual pronounceable) (.target-gender female) (.flags cannot-marry))
-(.state uncle (.sub ^human) (.flags keeps-history) (.is-a pibling) (.tar ^human) (.flags appraisal-input) (.converse nibling) (.flags mutual pronounceable) (.target-gender male) (.flags cannot-marry))
-(.state nibling (.sub ^human) (.flags keeps-history) (.is-a blood-kin) (.tar ^human) (.flags appraisal-input) (.converse pibling) (.flags mutual pronounceable) (.flags cannot-marry))
-(.state niece (.sub ^human) (.flags keeps-history) (.is-a nibling) (.tar ^human) (.flags appraisal-input) (.converse pibling) (.flags mutual pronounceable) (.target-gender female) (.flags cannot-marry))
-(.state nephew (.sub ^human) (.flags keeps-history) (.is-a nibling) (.tar ^human) (.flags appraisal-input) (.converse pibling) (.flags mutual pronounceable) (.target-gender male) (.flags cannot-marry))
-(.state cousin (.sub ^human) (.flags keeps-history) (.is-a blood-kin) (.tar ^human) (.flags appraisal-input) (.converse cousin) (.flags mutual pronounceable) (.kin-through nibling))
+(.state pibling (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a blood-kin) (.tar ^human) (.converse nibling) (.kin-through sibling))
+(.state aunt (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a pibling) (.tar ^human) (.converse nibling) (.target-gender female))
+(.state uncle (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a pibling) (.tar ^human) (.converse nibling) (.target-gender male))
+(.state nibling (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a blood-kin) (.tar ^human) (.converse pibling))
+(.state niece (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a nibling) (.tar ^human) (.converse pibling) (.target-gender female))
+(.state nephew (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a nibling) (.tar ^human) (.converse pibling) (.target-gender male))
+(.state cousin (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable) (.is-a blood-kin) (.tar ^human) (.converse cousin) (.kin-through nibling))
 ; The step-relations: stepparent <person> - his parent's spouse, not his
 ; parent; stepchild <person> - his spouse's child, not his; step-sibling <person> - his stepparent's child.
-(.state stepparent (.sub ^human) (.flags keeps-history) (.is-a kin-by-marriage) (.tar ^human) (.converse stepchild) (.flags mutual pronounceable) (.kin-through spouse) (.flags close-to) (.flags appraisal-input) (.describe-in parents) (.flags talkable) (.flags cannot-marry))
-(.state stepmother (.sub ^human) (.flags keeps-history) (.is-a stepparent) (.tar ^human @excl) (.converse stepchild) (.flags mutual pronounceable) (.target-gender female) (.flags close-to) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 20) (.flags cannot-marry))
-(.state stepfather (.sub ^human) (.flags keeps-history) (.is-a stepparent) (.tar ^human @excl) (.converse stepchild) (.flags mutual pronounceable) (.target-gender male) (.flags close-to) (.flags appraisal-input) (.describe-in parents) (.flags talkable self-known) (.flags self-disclosable) (.tell-rank 21) (.flags cannot-marry))
-(.state stepchild (.sub ^human) (.flags keeps-history) (.is-a kin-by-marriage) (.tar ^human) (.converse stepparent) (.flags mutual pronounceable) (.flags close-to) (.flags appraisal-input) (.describe-in children) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 15) (.flags cannot-marry))
-(.state step-sibling (.sub ^human) (.flags keeps-history) (.is-a kin-by-marriage) (.tar ^human) (.converse step-sibling) (.flags mutual pronounceable) (.kin-through stepchild) (.flags close-to) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.flags self-disclosable) (.tell-rank 22))
-(.state parent-in-law (.sub ^human) (.flags keeps-history) (.is-a kin-by-marriage) (.tar ^human) (.flags appraisal-input) (.converse child-in-law) (.flags mutual pronounceable) (.flags cannot-marry))
-(.state mother-in-law (.sub ^human) (.flags keeps-history) (.is-a parent-in-law) (.tar ^human) (.flags appraisal-input) (.converse child-in-law) (.flags mutual pronounceable) (.target-gender female) (.flags cannot-marry))
-(.state father-in-law (.sub ^human) (.flags keeps-history) (.is-a parent-in-law) (.tar ^human) (.flags appraisal-input) (.converse child-in-law) (.flags mutual pronounceable) (.target-gender male) (.flags cannot-marry))
-(.state child-in-law (.sub ^human) (.flags keeps-history) (.is-a kin-by-marriage) (.tar ^human) (.flags appraisal-input) (.converse parent-in-law) (.flags mutual pronounceable) (.flags cannot-marry))
-(.state daughter-in-law (.sub ^human) (.flags keeps-history) (.is-a child-in-law) (.tar ^human) (.flags appraisal-input) (.converse parent-in-law) (.flags mutual pronounceable) (.target-gender female) (.flags cannot-marry))
-(.state son-in-law (.sub ^human) (.flags keeps-history) (.is-a child-in-law) (.tar ^human) (.flags appraisal-input) (.converse parent-in-law) (.flags mutual pronounceable) (.target-gender male) (.flags cannot-marry))
-(.state sibling-in-law (.sub ^human) (.flags keeps-history) (.is-a kin-by-marriage) (.tar ^human) (.flags appraisal-input) (.converse sibling-in-law) (.flags mutual pronounceable) (.flags cannot-marry))
-(.state sister-in-law (.sub ^human) (.flags keeps-history) (.is-a sibling-in-law) (.tar ^human) (.flags appraisal-input) (.converse sibling-in-law) (.flags mutual pronounceable) (.target-gender female) (.flags cannot-marry))
-(.state brother-in-law (.sub ^human) (.flags keeps-history) (.is-a sibling-in-law) (.tar ^human) (.flags appraisal-input) (.converse sibling-in-law) (.flags mutual pronounceable) (.target-gender male) (.flags cannot-marry))
-(.state sibling (.sub ^human) (.flags keeps-history) (.is-a blood-kin) (.tar ^human) (.converse sibling) (.flags mutual pronounceable) (.kin-through child) (.flags share-telling close-to) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.flags self-disclosable) (.tell-rank 22) (.flags cannot-marry))
-(.state brother (.sub ^human) (.flags keeps-history) (.is-a sibling) (.tar ^human) (.converse sibling) (.flags mutual pronounceable) (.target-gender male) (.flags share-telling close-to) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.flags self-disclosable) (.tell-rank 22) (.flags cannot-marry))
-(.state sister (.sub ^human) (.flags keeps-history) (.is-a sibling) (.tar ^human) (.converse sibling) (.flags mutual pronounceable) (.target-gender female) (.flags share-telling close-to) (.flags appraisal-input) (.describe-in siblings) (.flags talkable) (.flags self-disclosable) (.tell-rank 22) (.flags cannot-marry))
+(.state stepparent (.sub ^human) (.flags keeps-history mutual pronounceable close-to appraisal-input talkable cannot-marry) (.is-a kin-by-marriage) (.tar ^human) (.converse stepchild) (.kin-through spouse) (.describe-in parents))
+(.state stepmother (.sub ^human) (.flags keeps-history mutual pronounceable close-to appraisal-input talkable self-known self-disclosable cannot-marry) (.is-a stepparent) (.tar ^human @excl) (.converse stepchild) (.target-gender female) (.describe-in parents) (.tell-rank 20))
+(.state stepfather (.sub ^human) (.flags keeps-history mutual pronounceable close-to appraisal-input talkable self-known self-disclosable cannot-marry) (.is-a stepparent) (.tar ^human @excl) (.converse stepchild) (.target-gender male) (.describe-in parents) (.tell-rank 21))
+(.state stepchild (.sub ^human) (.flags keeps-history mutual pronounceable close-to appraisal-input talkable self-known news-worthy gossip-worthy cannot-marry) (.is-a kin-by-marriage) (.tar ^human) (.converse stepparent) (.describe-in children) (.tell-rank 15))
+(.state step-sibling (.sub ^human) (.flags keeps-history mutual pronounceable close-to appraisal-input talkable self-disclosable) (.is-a kin-by-marriage) (.tar ^human) (.converse step-sibling) (.kin-through stepchild) (.describe-in siblings) (.tell-rank 22))
+(.state parent-in-law (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a kin-by-marriage) (.tar ^human) (.converse child-in-law))
+(.state mother-in-law (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a parent-in-law) (.tar ^human) (.converse child-in-law) (.target-gender female))
+(.state father-in-law (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a parent-in-law) (.tar ^human) (.converse child-in-law) (.target-gender male))
+(.state child-in-law (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a kin-by-marriage) (.tar ^human) (.converse parent-in-law))
+(.state daughter-in-law (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a child-in-law) (.tar ^human) (.converse parent-in-law) (.target-gender female))
+(.state son-in-law (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a child-in-law) (.tar ^human) (.converse parent-in-law) (.target-gender male))
+(.state sibling-in-law (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a kin-by-marriage) (.tar ^human) (.converse sibling-in-law))
+(.state sister-in-law (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a sibling-in-law) (.tar ^human) (.converse sibling-in-law) (.target-gender female))
+(.state brother-in-law (.sub ^human) (.flags keeps-history appraisal-input mutual pronounceable cannot-marry) (.is-a sibling-in-law) (.tar ^human) (.converse sibling-in-law) (.target-gender male))
+(.state sibling (.sub ^human) (.flags keeps-history mutual pronounceable share-telling close-to appraisal-input talkable self-disclosable cannot-marry) (.is-a blood-kin) (.tar ^human) (.converse sibling) (.kin-through child) (.describe-in siblings) (.tell-rank 22))
+(.state brother (.sub ^human) (.flags keeps-history mutual pronounceable share-telling close-to appraisal-input talkable self-disclosable cannot-marry) (.is-a sibling) (.tar ^human) (.converse sibling) (.target-gender male) (.describe-in siblings) (.tell-rank 22))
+(.state sister (.sub ^human) (.flags keeps-history mutual pronounceable share-telling close-to appraisal-input talkable self-disclosable cannot-marry) (.is-a sibling) (.tar ^human) (.converse sibling) (.target-gender female) (.describe-in siblings) (.tell-rank 22))
 (.state misfortune-act (.sub ^human) (.tar ^misfortune-act))
 (.state slight-act (.sub ^human) (.flags keeps-history) (.tar ^slight-act))
 (.state questioning-act (.sub ^human) (.tar ^questioning-act))
@@ -649,9 +649,9 @@
 (.state found-dead-act (.sub ^human) (.tar ^found-dead-act))
 (.state gore-act (.sub ^physical-object) (.tar ^gore-act))
 (.state social-trajectory (.sub ^human) (.tar @excl))
-(.state spouse (.sub ^human) (.flags keeps-history) (.is-a kinship) (.tar ^human @excl) (.flags faithful-tie) (.flags close-to) (.converse spouse) (.flags mutual pronounceable appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 12) (.flags intimate-partner))
-(.state husband (.sub ^human) (.flags keeps-history) (.is-a spouse) (.tar ^human @excl) (.flags faithful-tie) (.flags close-to) (.converse spouse) (.flags mutual pronounceable) (.target-gender male) (.flags appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 12) (.flags intimate-partner))
-(.state wife (.sub ^human) (.flags keeps-history) (.is-a spouse) (.tar ^human @excl) (.flags faithful-tie) (.flags close-to) (.converse spouse) (.flags mutual pronounceable) (.target-gender female) (.flags appraisal-input) (.describe-in spouse) (.flags talkable self-known news-worthy) (.flags gossip-worthy) (.tell-rank 12) (.flags intimate-partner))
+(.state spouse (.sub ^human) (.flags keeps-history faithful-tie close-to mutual pronounceable appraisal-input talkable self-known news-worthy gossip-worthy intimate-partner) (.is-a kinship) (.tar ^human @excl) (.converse spouse) (.describe-in spouse) (.tell-rank 12))
+(.state husband (.sub ^human) (.flags keeps-history faithful-tie close-to mutual pronounceable appraisal-input talkable self-known news-worthy gossip-worthy intimate-partner) (.is-a spouse) (.tar ^human @excl) (.converse spouse) (.target-gender male) (.describe-in spouse) (.tell-rank 12))
+(.state wife (.sub ^human) (.flags keeps-history faithful-tie close-to mutual pronounceable appraisal-input talkable self-known news-worthy gossip-worthy intimate-partner) (.is-a spouse) (.tar ^human @excl) (.converse spouse) (.target-gender female) (.describe-in spouse) (.tell-rank 12))
 (.state suffer-loss-act (.sub ^human) (.tar ^suffer-loss-act))
 (.state tenant (.sub ^building|^space) (.tar ^human|^org @excl))
 (.state threaten-act (.sub ^human) (.tar ^threaten-act))
@@ -662,12 +662,12 @@
 (.state aka (.sub ^human) (.tar ^human))
 ; wonder <fact> - @self wants to know the fact clause <fact> ({?home supper-hour ?}), or which man the
 ; one <fact> is (funcs/identity.mc): the motive of finding it out (drivers/want-to-know-driver.mc).
-(.state wonder (.sub ^human) (.flags keeps-history) (.tar @pattern) (.flags wonder self-known motivation))
+(.state wonder (.sub ^human) (.flags keeps-history wonder self-known motivation) (.tar @pattern))
 ; means <reference> <meaning> - what the subject meant by a talk reference he said (@then, @there, @he,
 ; @she, @it): the time, place, man or thing it stood for. @self wonders it of a speaker whose line their
 ; talk gives no meaning (tend-replies, funcs/talk.mc, begins and ends that wonder at each think), and
 ; asks him.
-(.state means (.sub ^human) (.flags keeps-history) (.tar ?) (.aux ?) (.flags means talkable))
+(.state means (.sub ^human) (.flags keeps-history means talkable) (.tar ?) (.aux ?))
 ; withhold <fact> <asker> - the subject will not tell <asker> the fact clause <fact>: he answered
 ; <asker>'s question about it "none of your business" (funcs/speech.mc), and <asker> does not ask him
 ; it again until they are closer (reflexes/withhold-lifts-reflex.mc).
@@ -698,7 +698,7 @@
 (.state awareness (.tar @excl))
 (.state blemish (.tar blemish))
 (.state color (.tar @excl))
-(.state condition (.tar @excl) (.flags worthy-by-value) (.flags gossip-worthy) (.tell-rank 10))
+(.state condition (.tar @excl) (.flags worthy-by-value gossip-worthy) (.tell-rank 10))
 (.state death-cause (.tar @excl))
 (.state fog (.tar strength-measurement @excl))
 (.state game-role (.tar @excl))
@@ -708,7 +708,7 @@
 (.state integrity (.tar @excl))
 (.state internment (.tar @excl))
 (.state lock-status (.tar @excl))
-(.state name (.tar ? @excl) (.flags talkable) (.flags self-disclosable))
+(.state name (.tar ? @excl) (.flags talkable self-disclosable))
 (.state opening-status (.tar @excl))
 (.state prototype (.sub ^human))
 (.state rain (.tar strength-measurement @excl))
@@ -720,8 +720,8 @@
 ; What a man who comes upon a body takes in of it, and tells with the find: he lies in a pool of blood
 ; ({?body lie-in ?blood}), a weapon is stuck in him at a part of his body ({?pickaxe stuck-in ?body
 ; back}).
-(.state lie-in (.sub ^human) (.flags keeps-history) (.tar ^fluid) (.flags happening))
-(.state stuck-in (.sub ^physical-object) (.flags keeps-history) (.tar ^human) (.aux body-part) (.flags happening))
+(.state lie-in (.sub ^human) (.flags keeps-history happening) (.tar ^fluid))
+(.state stuck-in (.sub ^physical-object) (.flags keeps-history happening) (.tar ^human) (.aux body-part))
 
 ; Where a thing lies by a fixed thing anyone there could find, the way a place is told past its name -
 ; "just by the old warehouse", "at the foot of the steps": the subject the thing, the target the

@@ -69,7 +69,7 @@
 ; What a man has on: every article of apparel he wears, each on the body part its own `worn-on`
 ; names - a bowler on his head, a band on his left ring finger. Seen with him, and held as
 ; {<man> wear <article> <part>}: the part rides as the aux, read off the article.
-(.attr wear (.type entity array 16) (.flags worn) (.per obs) (.flags auto-percept keeps-history) (.lookup-aux worn-on) (.belief-timeout 3 h) (.noted-within 60))
+(.attr wear (.type entity array 16) (.flags worn auto-percept keeps-history) (.per obs) (.lookup-aux worn-on) (.belief-timeout 3 h) (.noted-within 60))
 ; The body part an article of apparel is worn on (a body-part kind); read off it into its wearer's
 ; `wear` beliefs, never perceived as a fact of the article alone.
 (.attr worn-on (.type kind body-part) (.flags imperceptible))
@@ -95,7 +95,7 @@
 ; ontology term. @excl now lives on the concept in concepts.mon (rule 4b / 5). What a look takes in of a
 ; man is what a description of his looks tells, (describe-in looks).
 ; Dealt by the engine at creation, never shared, the dead included; seen by others only, never said.
-(.attr face (.type int) (.range 1 2147483647) (.ext-per obs) (.flags auto-percept keeps-history) (.noted-within 30) (.seen-on face) (.state-flags-tar @excl) (.flags face))
+(.attr face (.type int) (.range 1 2147483647) (.ext-per obs) (.flags auto-percept keeps-history face) (.noted-within 30) (.seen-on face) (.state-flags-tar @excl))
 (.attr gender (.per obs) (.flags auto-percept gender) (.noted-within 60))
 (.attr appearance (.per obs) (.flags auto-percept keeps-history) (.noted-within 20) (.seen-on face) (.describe-in looks))
 (.attr height (.per obs) (.flags auto-percept) (.noted-within 60) (.describe-in looks))
@@ -189,7 +189,7 @@
 (.attr social-hunger (.type float) (.range -1 1) (.flags imperceptible think-mutable) (.state-flags-tar @excl))
 
 ; What he has drunk and not yet cleared, 0..1: DRINK adds to it, run_physiology clears it.
-(.attr intoxication (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.flags think-mutable) (.state-flags-tar @excl) (.flags continuous) (.belief-timeout 2 h))
+(.attr intoxication (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.flags think-mutable continuous) (.state-flags-tar @excl) (.belief-timeout 2 h))
 
 ; Gambling addiction, 0..1 (1 = morbidly addicted) - a behavioural addiction,
 ; the standing DISPOSITION to gamble (not an act, not a specific game). The
