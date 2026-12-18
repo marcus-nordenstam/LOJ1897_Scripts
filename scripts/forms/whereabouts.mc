@@ -2,4 +2,4 @@
 ; of it; (highest /start ..) of it, the space of the latest begun. A question of it is told by
 ; where-was, which falls back on his habit.
 (define-form <whereabouts ?who ?when>
-  <at ?who @o ?when [/prob?]>)
+  <at ?who @o ?when /prob?>)

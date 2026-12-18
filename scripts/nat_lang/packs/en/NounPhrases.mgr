@@ -197,27 +197,27 @@ $kind(KIND)
 :ROOM_OF
 
 "the $room(KIND) in my house"
-(o <what-room <what-home ?_I [/pres]> $room(KIND)>)
+(o <what-room <what-home ?_I /pres> $room(KIND)>)
 .
 
 "the $room(KIND) in your house"
-(o <what-room <what-home ?_you [/pres]> $room(KIND)>)
+(o <what-room <what-home ?_you /pres> $room(KIND)>)
 .
 
 "the $room(KIND) in $holder(NP) ++'s house"
-(o <what-room <what-home $holder(NP) [/pres]> $room(KIND)>)
+(o <what-room <what-home $holder(NP) /pres> $room(KIND)>)
 .
 
 "the $room(KIND) at my work"
-(o <what-room <what-workplace ?_I [/pres]> $room(KIND)>)
+(o <what-room <what-workplace ?_I /pres> $room(KIND)>)
 .
 
 "the $room(KIND) at your work"
-(o <what-room <what-workplace ?_you [/pres]> $room(KIND)>)
+(o <what-room <what-workplace ?_you /pres> $room(KIND)>)
 .
 
 "the $room(KIND) at $holder(NP) ++'s work"
-(o <what-room <what-workplace $holder(NP) [/pres]> $room(KIND)>)
+(o <what-room <what-workplace $holder(NP) /pres> $room(KIND)>)
 .
 
 :REG_NP
@@ -405,15 +405,15 @@ $kind(KIND)
 .
 
 "my #home-noun"
-(o /known <what-home ?_I [/ever]>)
+(o /known <what-home ?_I /ever>)
 .
 
 "your #home-noun"
-(o /known <what-home ?_you [/ever]>)
+(o /known <what-home ?_you /ever>)
 .
 
 "$pname(PNAME) ++'s #home-noun"
-(o /known <what-home $pname(PNAME) [/ever]>)
+(o /known <what-home $pname(PNAME) /ever>)
 .
 
 :Q_REG_NP = Q_NAMED_NP|Q_REL_NP
@@ -651,27 +651,27 @@ $person(Q_NP)
 .
 
 "in the $room(KIND) in my house"
-(o <what-room <what-home ?_I [/pres]> $room(KIND)>)
+(o <what-room <what-home ?_I /pres> $room(KIND)>)
 .
 
 "in the $room(KIND) in your house"
-(o <what-room <what-home ?_you [/pres]> $room(KIND)>)
+(o <what-room <what-home ?_you /pres> $room(KIND)>)
 .
 
 "in the $room(KIND) in $holder(NP) ++'s house"
-(o <what-room <what-home $holder(NP) [/pres]> $room(KIND)>)
+(o <what-room <what-home $holder(NP) /pres> $room(KIND)>)
 .
 
 "in the $room(KIND) at my work"
-(o <what-room <what-workplace ?_I [/pres]> $room(KIND)>)
+(o <what-room <what-workplace ?_I /pres> $room(KIND)>)
 .
 
 "in the $room(KIND) at your work"
-(o <what-room <what-workplace ?_you [/pres]> $room(KIND)>)
+(o <what-room <what-workplace ?_you /pres> $room(KIND)>)
 .
 
 "in the $room(KIND) at $holder(NP) ++'s work"
-(o <what-room <what-workplace $holder(NP) [/pres]> $room(KIND)>)
+(o <what-room <what-workplace $holder(NP) /pres> $room(KIND)>)
 .
 
 "in $where(ADDRESS)"

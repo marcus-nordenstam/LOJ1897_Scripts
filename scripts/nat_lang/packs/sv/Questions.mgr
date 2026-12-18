@@ -85,13 +85,13 @@
 .
 
 "[vad heter du|vad är ditt namn]"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 .
 
 :EMBQ
 
 "[ditt namn|vad du heter]"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 .
 "vad som hände"
 (what-happened ?_I ?_then)

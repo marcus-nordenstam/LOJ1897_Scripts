@@ -185,22 +185,22 @@
 .
 
 "이름이 뭐예요"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 :: realize-only
 .
 "[당신|당신 의|] [이름|성함] [이|은|] #name-ask"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 :: parse-only
 .
 
 :EMBQ
 
 "이름이 뭔지"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 :: realize-only
 .
 "[당신|당신 의|] [이름|성함] [이|] [뭔지|무엇인지]"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 :: parse-only
 .
 "무슨 일이 있었는지"

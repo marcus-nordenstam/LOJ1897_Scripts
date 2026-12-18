@@ -113,17 +113,17 @@
 .
 
 "wie heißen Sie"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 .
 "[wie|was] ist Ihr Name"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 :: parse-only
 .
 
 :EMBQ
 
 "[Ihren Namen|wie Sie heißen]"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 .
 "was passiert ist"
 (what-happened ?_I ?_then)

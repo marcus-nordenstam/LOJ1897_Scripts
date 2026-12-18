@@ -151,10 +151,10 @@
 .
 
 "who is $who(POSS) $rel(REL)"
-(who-related $who(POSS) $rel(REL) [/ever])
+(who-related $who(POSS) $rel(REL) (/ever))
 .
 "who was $who(POSS) $rel(REL)"
-(who-related $who(POSS) $rel(REL) [/past])
+(who-related $who(POSS) $rel(REL) (/past))
 .
 
 ; Plural-relation questions. (every ...) gathers every matching belief; the
@@ -166,10 +166,10 @@
 ; All three flow through utterable_msg's list-recurse and the Oxford-comma
 ; list printer (see Src/Lib/Mental/Knowledge/List/List.cc).
 "who are $who(POSS) $rel_plur(RELP)"
-(who-all-related $who(POSS) $rel_plur(RELP) [/ever])
+(who-all-related $who(POSS) $rel_plur(RELP) (/ever))
 .
 "who were $who(POSS) $rel_plur(RELP)"
-(who-all-related $who(POSS) $rel_plur(RELP) [/past])
+(who-all-related $who(POSS) $rel_plur(RELP) (/past))
 .
 
 "where $verb(VERB|do) $who(Q_NP) live"
@@ -265,19 +265,19 @@
 .
 
 "who $np(Q_DESC_NP) is"
-(what-name $np(Q_DESC_NP) [/pres])
+(what-name $np(Q_DESC_NP) (/pres))
 .
 "who $np(Q_NP) was"
-(what-name $np(Q_NP) [/past])
+(what-name $np(Q_NP) (/past))
 .
 "who is $np(Q_DESC_NP)"
-(what-name $np(Q_DESC_NP) [/pres])
+(what-name $np(Q_DESC_NP) (/pres))
 .
 "who was $np(Q_NP)"
-(what-name $np(Q_NP) [/past])
+(what-name $np(Q_NP) (/past))
 .
 "can you identify $np(Q_NP)"
-(what-name $np(Q_NP) [/pres])
+(what-name $np(Q_NP) (/pres))
 .
 
 
@@ -325,10 +325,10 @@
 (what-name $who(Q_NP) $verb(VERB|be))
 .
 "have you ever [gone by|used] another name"
-(what-name ?_you [/past])
+(what-name ?_you (/past))
 .
 "what was your maiden name"
-(what-name ?_you [/past])
+(what-name ?_you (/past))
 .
 
 "$verb(VERB|be) $who(Q_NP) interested in religion"
@@ -345,19 +345,19 @@
 ; --- 1b. MARRIAGE / CHILDREN -------------------------------------------------
 
 "$verb(VERB|be) $who(Q_NP) married"
-(is-married $who(Q_NP) [/pres])
+(is-married $who(Q_NP) (/pres))
 .
 "have you a #spouse-noun"
-(is-married ?_you [/pres])
+(is-married ?_you (/pres))
 .
 "were you ever married"
-(is-married ?_you [/ever])
+(is-married ?_you (/ever))
 .
 "are you a [widow|widower]"
-(is-married ?_you [/past])
+(is-married ?_you (/past))
 .
 "who is $who(POSS) #spouse-noun"
-(who-related $who(POSS) spouse [/pres])
+(who-related $who(POSS) spouse (/pres))
 .
 
 "$verb(VERB|do) $who(Q_NP) have [any |] children"
@@ -372,7 +372,7 @@
 
 ; "are they alive" - per-named-person; mirrors the existing alive/dead set.
 "is $who(POSS) $rel(REL) [alive|still alive|living]"
-(is-in-condition (who-related $who(POSS) $rel(REL) [/ever]) alive)
+(is-in-condition (who-related $who(POSS) $rel(REL) (/ever)) alive)
 .
 
 
@@ -441,23 +441,23 @@
 .
 
 "who employs $who(Q_NP)"
-(who-employs $who(Q_NP) [/pres])
+(who-employs $who(Q_NP) (/pres))
 .
 "who $verb(VERB|be) $who(POSS) employer"
-(who-employs $who(POSS) [/pres])
+(who-employs $who(POSS) (/pres))
 .
 "who $verb(VERB|do) $who(Q_NP) work for"
-(who-employs $who(Q_NP) [/pres])
+(who-employs $who(Q_NP) (/pres))
 .
 "in whose service $verb(VERB|be) $who(Q_NP)"
-(who-employs $who(Q_NP) [/pres])
+(who-employs $who(Q_NP) (/pres))
 .
 
 "[have you ever had another position|have you worked elsewhere]"
-(was-employed ?_you [/past])
+(was-employed ?_you (/past))
 .
 "where did you work before"
-(who-employs ?_you [/past])
+(who-employs ?_you (/past))
 .
 
 ; FLAG: wage ("how much do you earn"), tenure ("how long have you worked
@@ -585,10 +585,10 @@
 (fancies ?_you $person(Q_NP))
 .
 "[have you ever been engaged|were you ever engaged]"
-(is-betrothed ?_you [/past])
+(is-betrothed ?_you (/past))
 .
 "are you betrothed"
-(is-betrothed ?_you [/pres])
+(is-betrothed ?_you (/pres))
 .
 "who are you betrothed to"
 (who-betrothed ?_you)
@@ -597,13 +597,13 @@
 (has-lover ?_you)
 .
 "did you love $person(Q_NP)"
-(loves ?_you $person(Q_NP) [/past])
+(loves ?_you $person(Q_NP) (/past))
 .
 "do you love $person(Q_NP)"
-(loves ?_you $person(Q_NP) [/pres])
+(loves ?_you $person(Q_NP) (/pres))
 .
 "were you jealous of $person(Q_NP)"
-(feels ?_you jealousy $person(Q_NP) [/ever])
+(feels ?_you jealousy $person(Q_NP) (/ever))
 .
 
 
@@ -624,7 +624,7 @@
 (is-friend-of ?_you $person(Q_NP))
 .
 "were you afraid of $person(Q_NP)"
-(feels ?_you fear $person(Q_NP) [/ever])
+(feels ?_you fear $person(Q_NP) (/ever))
 .
 
 
@@ -692,25 +692,25 @@
 ; --- 15. EMOTIONAL STATE -----------------------------------------------------
 
 "are you [afraid|scared|frightened]"
-(feels ?_you fear ? [/pres])
+(feels ?_you fear ? (/pres))
 .
 "are you afraid of $person(Q_NP)"
-(feels ?_you fear $person(Q_NP) [/pres])
+(feels ?_you fear $person(Q_NP) (/pres))
 .
 "are you [angry|cross]"
-(feels ?_you anger ? [/pres])
+(feels ?_you anger ? (/pres))
 .
 "are you angry with $person(Q_NP)"
-(feels ?_you anger $person(Q_NP) [/pres])
+(feels ?_you anger $person(Q_NP) (/pres))
 .
 "are you grieving"
-(feels ?_you grief ? [/pres])
+(feels ?_you grief ? (/pres))
 .
 "do you grieve for $person(Q_NP)"
-(feels ?_you grief $person(Q_NP) [/pres])
+(feels ?_you grief $person(Q_NP) (/pres))
 .
 "do you feel guilty"
-(feels ?_you guilt ? [/pres])
+(feels ?_you guilt ? (/pres))
 .
 
 ; FLAG: "why are you upset / why were you angry / why did you fear him" needs
@@ -906,15 +906,15 @@
 
 ; --- Residence / birthplace (object) -----------------------------------------
 "#which-det #home-noun do you [live at|reside at|live in]"
-(where-home ?_you [/pres])
+(where-home ?_you (/pres))
 .
 
 ; --- Profession: the employer ENTITY (org) -----------------------------------
 "#which-det #firm-noun [do you work for|employs you]"
-(who-employs ?_you [/pres])
+(who-employs ?_you (/pres))
 .
 "[who|what house] does $person(Q_NP) [work for|serve]"
-(who-employs $person(Q_NP) [/pres])
+(who-employs $person(Q_NP) (/pres))
 .
 
 ; --- Social: the specific person -------------------------------------------
@@ -934,16 +934,16 @@
 
 ; --- More ways to ask the questions above -----------------------------------
 "[what is your name|what do they call you|what do people call you|what name do you go by]"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 .
 "[when is your birthday|what is your date of birth]"
 (when-born ?_you)
 .
 "[where is your home|where do you reside|what is your address]"
-(where-home ?_you [/pres])
+(where-home ?_you (/pres))
 .
 "what is $who(POSS) #spouse-noun ++'s name"
-(what-name (who-related $who(POSS) spouse [/pres]) [/pres])
+(what-name (who-related $who(POSS) spouse (/pres)) (/pres))
 .
 
 
@@ -952,7 +952,7 @@
 ; A question as it is asked inside another - "tell me what your name is" - or as the
 ; thing asked for - "tell me your name". The MC is the direct question's.
 "[your name|what your name is]"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 .
 "what happened"
 (what-happened ?_I ?_then)
@@ -964,7 +964,7 @@
 (when-born ?_you)
 .
 "[your address|where you live]"
-(where-home ?_you [/pres])
+(where-home ?_you (/pres))
 .
 "[your nationality|where you are from]"
 (what-nationality ?_you)
@@ -976,19 +976,19 @@
 (is-interested-in ?_you religion)
 .
 "[whether|if] you are married"
-(is-married ?_you [/pres])
+(is-married ?_you (/pres))
 .
 "[whether|if] you have children"
 (has-children ?_you)
 .
 "who your #spouse-noun is"
-(who-related ?_you spouse [/pres])
+(who-related ?_you spouse (/pres))
 .
 "who your $rel(REL) is"
-(who-related ?_you $rel(REL) [/ever])
+(who-related ?_you $rel(REL) (/ever))
 .
 "[whether|if] your $rel(REL) is alive"
-(is-in-condition (who-related ?_you $rel(REL) [/ever]) alive)
+(is-in-condition (who-related ?_you $rel(REL) (/ever)) alive)
 .
 "what you studied"
 (what-studied ?_you)
@@ -1000,7 +1000,7 @@
 (what-job ?_you)
 .
 "who employs you"
-(who-employs ?_you [/pres])
+(who-employs ?_you (/pres))
 .
 "who owes you money"
 (who-owes ?_you)
@@ -1028,11 +1028,11 @@
 .
 ; The identity of the one indicated or named: "do you know who this is", "who John is".
 "who this is"
-(what-name ?_this [/pres])
+(what-name ?_this (/pres))
 .
 "who this was"
-(what-name ?_this [/past])
+(what-name ?_this (/past))
 .
 "who $np(Q_NP) is"
-(what-name $np(Q_NP) [/pres])
+(what-name $np(Q_NP) (/pres))
 .

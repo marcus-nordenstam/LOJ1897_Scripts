@@ -110,20 +110,20 @@
 .
 
 "お名前 は 何です か"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 .
 "[あなた の|] [お名前|名前] は [何です か|]"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 :: parse-only
 .
 
 :EMBQ
 
 "お名前"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 .
 "[あなた の|] 名前"
-(what-name ?_you [/pres])
+(what-name ?_you (/pres))
 :: parse-only
 .
 "何 が あった の か"

@@ -185,7 +185,7 @@
     (case (and (substantial ?held) (spatial ?premises room ?part))
       (bind ?held.subject ?holder)
       (bind ?held.label ?label)
-      (quote (o <what-room <what-held ?holder ?label [/pres]> ?kind>)))
+      (quote (o <what-room <what-held ?holder ?label /pres> ?kind>)))
     (case (substantial ?held) @nothing)
     (else (part-description ?part (spatial ?premises parent) ?line ?listener (- ?climb 1)))))
 
