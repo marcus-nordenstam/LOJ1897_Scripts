@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; coerce ?victim - press a threat on the victim: reach him and SAY it aloud, a conditional he
 ; adopts and anyone in earshot hears - pay me by the deadline or I expose you:
-; {@self terms ?victim (consequence -{?victim pay @self /succ /during <told to deadline>}
+; {@self terms ?victim (consequence -{?victim pay @self /succ /(during <told to deadline>)}
 ; {@self expose ?victim} <deadline>)}, the deadline the whole day the grace ends on. Said, @self
 ; holds the same threat as his commitment (intenders/terms-intender.mc carries it out,
 ; thinks/terms-think.mc lets it lapse). The deadline and window ride the running task, so the
@@ -39,16 +39,16 @@
         (maintain-intent
           {@self intent {@self SAY (msg /utterable
                         {@self terms ?victim
-                          (consequence -{?victim pay @self <a-coin-pile ?price> /succ /during ?window} {@self expose ?victim} ?deadline)})
+                          (consequence -{?victim pay @self <a-coin-pile ?price> /succ /(during ?window)} {@self expose ?victim} ?deadline)})
                       ?victim}})))
     (try
-      (belief {@self SAY (msg {@self terms ?victim ?}) ?victim /succ /caused_by ?coerce}
+      (belief {@self SAY (msg {@self terms ?victim ?}) ?victim /succ /(caused_by ?coerce)}
         (effects
           (bind (bb-read ?coerce bbk-deadline) ?deadline)
           (bind (bb-read ?coerce bbk-window) ?window)
           (bind (bb-read ?coerce bbk-price) ?price)
           (begin-belief {@self terms ?victim
-                          (consequence -{?victim pay @self <a-coin-pile ?price> /succ /during ?window} {@self expose ?victim} ?deadline)})
+                          (consequence -{?victim pay @self <a-coin-pile ?price> /succ /(during ?window)} {@self expose ?victim} ?deadline)})
           (record-crime @self ?victim coerce coerce @u @u)
           (bb-clear ?coerce bbk-deadline)
           (bb-clear ?coerce bbk-window)

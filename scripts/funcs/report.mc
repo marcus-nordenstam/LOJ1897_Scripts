@@ -39,7 +39,7 @@
   (bind (cond (case (substantial ?dbr-bond) (clausify ?dbr-bond)) (else (who-is ?dead ?listener))) ?dbr-who)
   (bind (flip (eq ?dbr-who @unknown) @nothing ?dbr-who) ?dbr-who)
   (bind (flip (substantial ?dbr-place)
-              (quote {@self /past DISCOVER ?dead /at ?dbr-place})
+              (quote {@self /past DISCOVER ?dead /(at ?dbr-place)})
               (quote {@self /past DISCOVER ?dead}))
         ?dbr-body)
   (cond (case (takes-to-know ?listener ?dead)

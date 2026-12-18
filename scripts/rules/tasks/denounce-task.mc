@@ -14,7 +14,7 @@
     ; finished before another is made.
     (stable-or
       (try
-        (belief {@self send-mail ? ? /succ /caused_by ?denounce}
+        (belief {@self send-mail ? ? /succ /(caused_by ?denounce)}
           (effects
             (bb-clear ?denounce bbk-alias)
             (set-outcome ?denounce /succ))))

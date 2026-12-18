@@ -101,7 +101,7 @@
   (bind (between ?told ?deadline) ?window)
   (enter-mind ?payer)
   (observe ?payee): ?creditor
-  (begin-belief {?creditor terms @self (consequence -{@self pay ?creditor <a-coin-pile k-handling-debt-coins> /succ /during ?window} {?creditor expose @self} ?deadline)})
+  (begin-belief {?creditor terms @self (consequence -{@self pay ?creditor <a-coin-pile k-handling-debt-coins> /succ /(during ?window)} {?creditor expose @self} ?deadline)})
   (exit-mind)
   [?window ?deadline])
 
@@ -113,7 +113,7 @@
   (nth 1 ?terms): ?deadline
   (enter-mind ?payee)
   (observe ?payer): ?debtor
-  (begin-belief {@self terms ?debtor (consequence -{?debtor pay @self <a-coin-pile k-handling-debt-coins> /succ /during ?window} {@self expose ?debtor} ?deadline)})
+  (begin-belief {@self terms ?debtor (consequence -{?debtor pay @self <a-coin-pile k-handling-debt-coins> /succ /(during ?window)} {@self expose ?debtor} ?deadline)})
   (exit-mind))
 
 ; Whether ?man still holds a threat over anyone.

@@ -32,7 +32,7 @@
                          (spatial ?applicant co-located @self /env)
                          -{?applicant job ?}  ; he holds no seat I know of
                          -{? job ?job}        ; and nobody holds the one he came for
-                         -{@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
+                         -{@self HIRE ?applicant ? /succ /(caused_by ?hire-applicant)}
           (declare-utility always-pick)
           (effects
             (any {?job job-id ?line})
@@ -45,8 +45,8 @@
       ; and the message QUOTES, so the (o ..) resolves in HIS mind.
       (try
         (role ?applicant {@self HIRE ?applicant ? /succ}
-                         {@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         -{@self SAY (msg {?applicant job ?}) ?applicant /succ /caused_by ?hire-applicant}
+                         {@self HIRE ?applicant ? /succ /(caused_by ?hire-applicant)}
+                         -{@self SAY (msg {?applicant job ?}) ?applicant /succ /(caused_by ?hire-applicant)}
           (declare-utility always-pick)
           (effects
             (any {?job job-id ?line})
@@ -61,8 +61,8 @@
       ; point of the errand, so it ends.
       (try
         (role ?applicant {@self HIRE ?applicant ? /succ}
-                         {@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         {@self SAY (msg {?applicant job ?}) ?applicant /succ /caused_by ?hire-applicant}
+                         {@self HIRE ?applicant ? /succ /(caused_by ?hire-applicant)}
+                         {@self SAY (msg {?applicant job ?}) ?applicant /succ /(caused_by ?hire-applicant)}
           (declare-utility always-pick)
           (effects (set-outcome ?hire-applicant /succ))))
 
@@ -74,8 +74,8 @@
                          (spatial ?applicant co-located @self /env)
                          {? job ?job}          ; somebody holds the seat he came for
                          -{?applicant job ?}   ; and it is not him
-                         -{@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         -{@self SAY (msg {? job ?}) ?applicant /succ /caused_by ?hire-applicant}
+                         -{@self HIRE ?applicant ? /succ /(caused_by ?hire-applicant)}
+                         -{@self SAY (msg {? job ?}) ?applicant /succ /(caused_by ?hire-applicant)}
           (declare-utility always-pick)
           (effects
             (any {?job job-id ?line})
@@ -90,7 +90,7 @@
         (role ?applicant {?applicant isa human}
                          {? job ?job}
                          -{?applicant job ?}
-                         -{@self HIRE ?applicant ? /succ /caused_by ?hire-applicant}
-                         {@self SAY (msg {? job ?}) ?applicant /succ /caused_by ?hire-applicant}
+                         -{@self HIRE ?applicant ? /succ /(caused_by ?hire-applicant)}
+                         {@self SAY (msg {? job ?}) ?applicant /succ /(caused_by ?hire-applicant)}
           (declare-utility always-pick)
           (effects (set-outcome ?hire-applicant /fail)))))))

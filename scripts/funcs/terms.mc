@@ -42,7 +42,7 @@
 (define-func unanswered-met (?meeting ?outcome)
   (bind @fail ?unanswered)
   (for-each ?met ?meeting
-    (if (and (unsubstantial ?unanswered) (none {@self intent ?outcome /succ /caused_by ?met /ever}))
+    (if (and (unsubstantial ?unanswered) (none {@self intent ?outcome /succ /(caused_by ?met) /ever}))
         (then (bind ?met ?unanswered))))
   ?unanswered)
 

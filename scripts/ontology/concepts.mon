@@ -493,7 +493,7 @@
       ; Talks - a talk between people. ONE bodiless abs object, created when the talk
       ; begins, and every participant holds his own mental talk linked to it. It has no name:
       ; it is known by who took part ({<conv> participant <npc>}, one interval per spell of
-      ; taking part), where and when ({<conv> venue <space> /i <began> <ended>}) and the
+      ; taking part), where and when ({<conv> venue <space> /(i <began> <ended>)}) and the
       ; activity it was started within ({<conv> occasion <activity>}), said instead of the venue when
       ; held. The live contract between the participants is its public bb (funcs/talk.mc).
       (talk (.flags talk) (.anchors participant (.prefer occasion venue))

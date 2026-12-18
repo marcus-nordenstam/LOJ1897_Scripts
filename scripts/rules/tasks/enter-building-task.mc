@@ -12,15 +12,15 @@
   (tar @excl ^building|^unit)
   (preconditions (placed ?place))
   (success-cond (and (within-place @self ?place)
-                     (unsubstantial (any {@self cross ? /caused_by ?enter-building}))))
+                     (unsubstantial (any {@self cross ? /(caused_by ?enter-building)}))))
   (preemptive-or
     (try (role ?door (spatial ?place exits)
                      (not (has-flag ?door nav-last-resort))
                      (in-near-room ?door)
-                     -{@self cross ?door /fail /caused_by ?enter-building}
+                     -{@self cross ?door /fail /(caused_by ?enter-building)}
                      (select (score (near @self ?door)) (policy argmax unknown-last))
            (effects (maintain-proposal {@self cross ?door} /tolerate-fail))))
-    (try (belief -{@self go-to ?place reach /succ /caused_by ?enter-building}
-                     -{@self go-to ?place reach /fail /caused_by ?enter-building}
+    (try (belief -{@self go-to ?place reach /succ /(caused_by ?enter-building)}
+                     -{@self go-to ?place reach /fail /(caused_by ?enter-building)}
            (effects (maintain-proposal {@self go-to ?place reach} /tolerate-fail))))
     (try (effects (set-outcome ?enter-building /fail)))))

@@ -88,7 +88,7 @@
               (then (maintain-proposal {@self SERVE ?larder (free-hand)}))))))
     (try
       (role ?home {@self home ?home}
-        (belief -{@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) ? /succ /caused_by ?eat}
+        (belief -{@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) ? /succ /(caused_by ?eat)}
           (when (and (= ?place ?home) (at-meal-place ?place) (latch-eval (chance 0.25))))
           (effects
             (any <occasion-at breakfast ?home>): ?breakfast
@@ -130,7 +130,7 @@
 ; A meal bought out at ?place and not yet paid into its till by the eat task ?eat.
 (define-func meal-unpaid (?meal ?place ?eat)
   (and (eat-dining-out ?place)
-       (unsubstantial (any {@self PILE-TRANSFER ? ? /succ /caused_by ?eat}))))
+       (unsubstantial (any {@self PILE-TRANSFER ? ? /succ /(caused_by ?eat)}))))
 
 ; A food item (never a pile) in one of @self's hands, or @nothing.
 (define-func portion-in-hand ()

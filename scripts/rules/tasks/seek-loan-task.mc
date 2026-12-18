@@ -24,7 +24,7 @@
         (when (not (in-same-talk @self ?creditor)))
         (effects (maintain-proposal {@self TAKE-LOAN ?creditor}))))
     (try
-      (belief {@self TAKE-LOAN ?creditor /succ /caused_by ?seek-loan}
+      (belief {@self TAKE-LOAN ?creditor /succ /(caused_by ?seek-loan)}
         (effects (set-outcome ?seek-loan /succ))))
     (try
       (role ?creditor {?creditor condition dead}

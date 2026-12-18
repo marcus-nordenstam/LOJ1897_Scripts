@@ -180,7 +180,7 @@
   (lamplighter-threat-due): ?lth-due
   (lamplighter-threat-window): ?lth-window
   (msg /written {@i terms @you (consequence -{@you pay @i <a-coin-pile k-lamplighter-threat-coins> /succ
-                                                      /during ?lth-window}
+                                                      /(during ?lth-window)}
                                             {@i kill @you} ?lth-due)}): ?lth-said
   (lamplighter-letter threat-letter
                       (find-spot threat-letter /(on_floor_of (spatial ?lamp space /env))
@@ -321,21 +321,21 @@
     (setup-seen {?ln-man height tall})
     (setup-seen {?ln-man gait limping /likely}))
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-lit-min)
-    (setup-implant-act {@self LIGHT ?ln-lamp /at ?ln-passage}
+    (setup-implant-act {@self LIGHT ?ln-lamp /(at ?ln-passage)}
                        (lamplighter-minutes-ago k-lamplighter-lit-min) /succ)): ?ln-lit
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
-    (setup-implant-act {@self go-to ?ln-passage @nothing /at ?ln-bond}
+    (setup-implant-act {@self go-to ?ln-passage @nothing /(at ?ln-bond)}
                        (lamplighter-minutes-ago k-lamplighter-walk-began-min) /succ)): ?ln-going
   (add-causes ?ln-going ?ln-lit)
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-walk-ended-min)
-    (setup-implant-act {@self WALK ?ln-passage /at ?ln-bond}
+    (setup-implant-act {@self WALK ?ln-passage /(at ?ln-bond)}
                        (lamplighter-minutes-ago k-lamplighter-entered-min) /succ)): ?ln-entering
   (add-causes ?ln-entering ?ln-going)
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
-    (setup-seen {?ln-man WALK ?ln-bond /at ?ln-passage} ?ln-tree)): ?ln-out
+    (setup-seen {?ln-man WALK ?ln-bond /(at ?ln-passage)} ?ln-tree)): ?ln-out
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-turned-min)
     (end-belief ?ln-out)
-    (setup-seen {?ln-man WALK ?ln-row /at ?ln-bond} ?ln-tree)): ?ln-down
+    (setup-seen {?ln-man WALK ?ln-row /(at ?ln-bond)} ?ln-tree)): ?ln-down
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-man-gone-min)
     (end-belief ?ln-down))
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-found-min)
@@ -343,7 +343,7 @@
     (setup-seen {?ln-dead lie-in (o /invent blood)})
     (setup-seen {?ln-pickaxe stuck-in ?ln-dead back})
     (setup-seen {?ln-dead near ?ln-warehouse})
-    (setup-implant-act {@self DISCOVER ?ln-dead /at ?ln-passage}
+    (setup-implant-act {@self DISCOVER ?ln-dead /(at ?ln-passage)}
                        (lamplighter-minutes-ago k-lamplighter-found-min) /succ))
   (exit-mind))
 
@@ -379,14 +379,14 @@
 (define-func lamplighter-card-game (?pub)
   (lamplighter-game-began): ?lcg-began
   (setup-as-of (lamplighter-game-ended)
-    (setup-implant-act {@self PLAY-GAME /at ?pub} ?lcg-began /succ)))
+    (setup-implant-act {@self PLAY-GAME /(at ?pub)} ?lcg-began /succ)))
 
 ; (lamplighter-saw-play ?man ?pub) - @self saw ?man, his own of him, play cards beside him in ?pub for the game's
 ; length; the sight.
 (define-func lamplighter-saw-play (?man ?pub)
   (lamplighter-game-ended): ?lsp-ended
   (setup-as-of (lamplighter-game-began)
-    (setup-seen {?man PLAY-GAME /at ?pub} ?pub)): ?lsp-seen
+    (setup-seen {?man PLAY-GAME /(at ?pub)} ?pub)): ?lsp-seen
   (setup-as-of ?lsp-ended (end-belief ?lsp-seen))
   ?lsp-seen)
 
@@ -443,7 +443,7 @@
   (setup-as-of (lamplighter-threat-written)
     (begin-belief {?ldr-creditor terms @self
                    (consequence -{@self pay ?ldr-creditor <a-coin-pile k-lamplighter-threat-coins> /succ
-                                        /during ?ldr-window}
+                                        /(during ?ldr-window)}
                                 {?ldr-creditor kill @self} ?ldr-due)})): ?ldr-terms
   (setup-as-of (lamplighter-days-ago k-lamplighter-leaving-days)
     (begin-belief {@self intent {@self emigrate}})): ?ldr-leaving
@@ -520,11 +520,11 @@
   (setup-as-of (lamplighter-threat-written)
     (begin-belief {@self terms ?lkd-debtor
                    (consequence -{?lkd-debtor pay @self <a-coin-pile k-lamplighter-threat-coins> /succ
-                                              /during ?lkd-window}
+                                              /(during ?lkd-window)}
                                 {@self kill ?lkd-debtor} ?lkd-due)})): ?lkd-terms
   (add-causes ?lkd-terms ?lkd-debt)
   (setup-as-of ?lkd-killed
-    (setup-implant-act {@self kill ?lkd-debtor /at ?lkd-passage} ?lkd-killed /succ)): ?lkd-kill
+    (setup-implant-act {@self kill ?lkd-debtor /(at ?lkd-passage)} ?lkd-killed /succ)): ?lkd-kill
   (add-causes ?lkd-kill ?lkd-terms)
   (setup-as-of ?lkd-killed (end-belief ?lkd-terms))
   (exit-mind))

@@ -19,7 +19,7 @@
 ; @nothing before his first bite there.
 (define-func make-meal (?eat ?within)
   (bind (o /known <occasion-at ?eat.target ?eat.auxiliary>) ?mm-meal)
-  (if (and (unsubstantial ?mm-meal) (substantial (any {@self EAT ? ? /ever /caused_by ?eat})))
+  (if (and (unsubstantial ?mm-meal) (substantial (any {@self EAT ? ? /ever /(caused_by ?eat)})))
       (then
         (bind (table-at @self) ?mm-table)
         (o <occasion-at ?eat.target ?mm-table> {@o held-on (meal-day)}): ?mm-made

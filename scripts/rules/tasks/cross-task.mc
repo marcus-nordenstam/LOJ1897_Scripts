@@ -17,7 +17,7 @@
   (belief-timeout 5 min)
   (tar @excl ^passage)
   (init (check (in-near-room ?passage)))
-  (cease (if (substantial (any {@self WALK|RUN ? /succ /caused_by ?cross}))
+  (cease (if (substantial (any {@self WALK|RUN ? /succ /(caused_by ?cross)}))
              (then (set-outcome ?cross /succ))))
   (and
     (sequence
@@ -35,8 +35,8 @@
     (try (when (and (in-near-room ?passage) (barred ?passage) (not (passage-stance-exists ?passage))))
          (effects (set-outcome ?cross /fail)))
     (try (belief (or (barred-locked ?passage)
-                         {@self OPEN ?passage /fail /caused_by ?cross}
-                         {@self go-to|WALK|RUN ? /fail /caused_by ?cross})
+                         {@self OPEN ?passage /fail /(caused_by ?cross)}
+                         {@self go-to|WALK|RUN ? /fail /(caused_by ?cross)})
            (effects (set-outcome ?cross /fail))))))
 
 ; The free floor spot through ?passage from where @self stands, whether or not he knows the

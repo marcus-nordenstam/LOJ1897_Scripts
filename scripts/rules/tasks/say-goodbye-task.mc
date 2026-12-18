@@ -20,7 +20,7 @@
   (aux @pattern)
   (lint-waive task-no-preparation)
   (cease (if (took-leave ?talk (any {?talk participant @self})) (then (settle-goodbyes-owed ?talk))))
-  (success-cond (or (substantial (any {@self SAY (formulaic leave-taking ?..) ?talk /succ /caused_by ?say-goodbye}))
+  (success-cond (or (substantial (any {@self SAY (formulaic leave-taking ?..) ?talk /succ /(caused_by ?say-goodbye)}))
                     (not (leave-due ?talk))
                     (and (unsubstantial ?for) (goodbye-heard-in ?talk))))
   (try

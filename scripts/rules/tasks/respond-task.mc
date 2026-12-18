@@ -25,7 +25,7 @@
   (aux ?)
   (preemptive-or
     (try
-      (belief {@self hear-news ?speaker ?line /fail /caused_by ?respond}
+      (belief {@self hear-news ?speaker ?line /fail /(caused_by ?respond)}
         (effects
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))
@@ -44,7 +44,7 @@
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))
     (try
-      (belief {@self SAY ?reply ?speaker /succ /caused_by ?respond}
+      (belief {@self SAY ?reply ?speaker /succ /(caused_by ?respond)}
         (when (eq (replied-to ?reply) ?line))
         (effects
           (reply-settled ?speaker ?line)

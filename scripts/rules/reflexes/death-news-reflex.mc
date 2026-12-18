@@ -53,4 +53,4 @@
            (not (knows ?tie ?fact))
            (none {@self obligation {@self SAY ? ?tie} ?tie}))
       (then (begin-belief {@self obligation {@self SAY (msg /utterable {?dead condition dead}) ?tie} ?tie
-                           /caused_by ?cause}))))
+                           /(caused_by ?cause)}))))

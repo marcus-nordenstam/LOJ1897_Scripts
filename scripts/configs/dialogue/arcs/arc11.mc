@@ -16,19 +16,19 @@
   (begin-belief {?a11k-foreman job (o /invent steward)})
   (- (time seconds) (seconds 1259 min)): ?a11k-in-shed
   (setup-as-of ?a11k-in-shed
-    (setup-implant-act {@self go-to ?a11k-shed @nothing /at ?a11k-shed} (- (time seconds) (seconds 1265 min)) /succ))
+    (setup-implant-act {@self go-to ?a11k-shed @nothing /(at ?a11k-shed)} (- (time seconds) (seconds 1265 min)) /succ))
   (setup-as-of (- (time seconds) (seconds 1245 min))
-    (setup-implant-act {@self kill ?a11k-foreman /at ?a11k-shed} (- (time seconds) (seconds 21 h)) /succ))
+    (setup-implant-act {@self kill ?a11k-foreman /(at ?a11k-shed)} (- (time seconds) (seconds 21 h)) /succ))
   (bind (any {@self home ?}).target ?a11k-home)
   (setup-as-of (- (time seconds) (seconds 1225 min))
-    (setup-implant-act {@self go-to ?a11k-home @nothing /at ?a11k-home} (- (time seconds) (seconds 1245 min)) /succ))
+    (setup-implant-act {@self go-to ?a11k-home @nothing /(at ?a11k-home)} (- (time seconds) (seconds 1245 min)) /succ))
   (exit-mind))
 
 (define-func arc11-saw-scapegoat (?quarryman)
   (enter-mind ?quarryman)
   (bind (o /invent human [n Matthew Vautrin]) ?a11s-matthew)
   (bind (o /known area (addr /(place-name [n the tool shed]))) ?a11s-shed)
-  (setup-as-of (- (time seconds) (seconds 23 h)) (setup-seen {?a11s-matthew go-to ?a11s-shed @nothing /at ?a11s-shed}))
+  (setup-as-of (- (time seconds) (seconds 23 h)) (setup-seen {?a11s-matthew go-to ?a11s-shed @nothing /(at ?a11s-shed)}))
   (exit-mind))
 
 (define-func arc11-quarrel (?quarryman)
@@ -43,14 +43,14 @@
   (bind (o /known area (addr /(place-name [n the tool shed]))) ?a11l-shed)
   (bind (o /invent human [n Ada Burton]) ?a11l-luc)
   (begin-belief {?a11l-luc job (o /invent shop-clerk)})
-  (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11l-luc go-to ?a11l-shed @nothing /at ?a11l-shed}))
+  (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11l-luc go-to ?a11l-shed @nothing /(at ?a11l-shed)}))
   (exit-mind))
 
 (define-func arc11-witness (?witness)
   (enter-mind ?witness)
   (bind (o /invent area (addr /(place-name [n the tool shed]))) ?a11w-shed)
   (bind (o /invent human [n Silas Hamon]) ?a11w-silas)
-  (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11w-silas go-to ?a11w-shed @nothing /at ?a11w-shed}))
+  (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11w-silas go-to ?a11w-shed @nothing /(at ?a11w-shed)}))
   (exit-mind))
 
 (define-func arc11-constable (?constable)

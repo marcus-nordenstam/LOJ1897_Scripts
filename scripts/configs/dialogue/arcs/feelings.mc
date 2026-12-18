@@ -38,11 +38,11 @@
   (seed-stance ?fk-victim wish-ill)
   (bind (any {@self home ?}).target ?fk-home)
   (setup-as-of (- (time seconds) (seconds 29 h))
-    (setup-implant-act {@self go-to ?fk-home @nothing /at ?fk-home} (- (time seconds) (seconds 30 h)) /succ))
+    (setup-implant-act {@self go-to ?fk-home @nothing /(at ?fk-home)} (- (time seconds) (seconds 30 h)) /succ))
   (setup-as-of (- (time seconds) (seconds 163 h))
-    (setup-implant-act {@self go-to ?fk-path @nothing /at ?fk-path} (- (time seconds) (seconds 9810 min)) /succ))
+    (setup-implant-act {@self go-to ?fk-path @nothing /(at ?fk-path)} (- (time seconds) (seconds 9810 min)) /succ))
   (setup-as-of (- (time seconds) (seconds 162 h))
-    (setup-implant-act {@self kill ?fk-victim /at ?fk-path} (- (time seconds) (seconds 163 h)) /succ))
+    (setup-implant-act {@self kill ?fk-victim /(at ?fk-path)} (- (time seconds) (seconds 163 h)) /succ))
   (exit-mind))
 
 ; (feelings-player-beside ?man) - ?man stands in the pub and the player, a constable as he has already
@@ -99,7 +99,7 @@
   (setup-seen {?ff-dead condition dead})
   (bind (any {@self home ?}).target ?ff-home)
   (setup-as-of (- (time seconds) (seconds 15 min))
-    (setup-implant-act {@self go-to ?ff-home @nothing /at ?ff-home} (- (time seconds) (seconds 20 min)) /succ))
+    (setup-implant-act {@self go-to ?ff-home @nothing /(at ?ff-home)} (- (time seconds) (seconds 20 min)) /succ))
   (setup-as-of (- (time seconds) (seconds 10 min))
     (setup-implant-act {@self DISCOVER ?ff-dead} (- (time seconds) (seconds 10 min)) /succ))
   (exit-mind))

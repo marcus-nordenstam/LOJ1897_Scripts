@@ -19,7 +19,7 @@
         (bind (flip (substantial ?till) (claim (till-spot ?till (spatial @self space)) ?till) @fail) ?spot)
         (effects (maintain-proposal {@self put ?till ?spot}))))
     (try
-      (belief {@self /succ put ? ? /caused_by ?open-till}
+      (belief {@self /succ put ? ? /(caused_by ?open-till)}
         (effects (set-outcome ?open-till /succ))))))
 
 ; Where a shopkeeper sets the till in ?room: at one end of a counter, the end against the wall.

@@ -66,8 +66,8 @@
 
 ; ?place is struck off the search ?find: wandered through without what it sought, or never got into.
 (define-func premises-searched (?place ?find)
-  (or (substantial (any {@self wander ?place /succ /caused_by ?find}))
-      (substantial (any {@self enter-building ?place /fail /caused_by ?find}))))
+  (or (substantial (any {@self wander ?place /succ /(caused_by ?find)}))
+      (substantial (any {@self enter-building ?place /fail /(caused_by ?find)}))))
 
 ; He knows a room of kind ?kind in ?place, a building or a unit.
 (define-func is-room-known (?kind ?place)

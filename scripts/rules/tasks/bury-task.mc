@@ -11,17 +11,17 @@
   (and
     (try
       (belief (not (spatial @self can-reach ?corpse /env))
-                  -{@self BURY ?corpse /succ /caused_by ?bury}
+                  -{@self BURY ?corpse /succ /(caused_by ?bury)}
         (role ?church ^church-building (select (score (near @self ?church)) (policy roulette unknown-last))
           (effects (maintain-proposal {@self enter-building ?church})))))
     (try
       (belief (spatial @self can-reach ?corpse /env)
-                  -{@self BURY ?corpse /succ /caused_by ?bury}
+                  -{@self BURY ?corpse /succ /(caused_by ?bury)}
         (effects (maintain-proposal {@self BURY ?corpse}))))
     (try
-      (belief {@self BURY ?corpse /succ /caused_by ?bury}
-                  -{@self SAY (msg {?corpse internment buried}) /succ /caused_by ?bury}
+      (belief {@self BURY ?corpse /succ /(caused_by ?bury)}
+                  -{@self SAY (msg {?corpse internment buried}) /succ /(caused_by ?bury)}
         (effects (maintain-intent {@self intent {@self SAY (msg /utterable {?corpse internment buried}) _}}))))
     (try
-      (belief {@self SAY (msg {?corpse internment buried}) /succ /caused_by ?bury}
+      (belief {@self SAY (msg {?corpse internment buried}) /succ /(caused_by ?bury)}
         (effects (set-outcome ?bury /succ))))))

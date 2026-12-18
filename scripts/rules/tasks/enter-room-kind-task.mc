@@ -11,7 +11,7 @@
 ; In a room of ?kind in ?bldg, with no enter of this one still running.
 (define-func enter-room-kind-done (?kind ?bldg ?enter-room-kind)
   (and (stands-in-room-of ?kind ?bldg)
-       (unsubstantial (any {@self enter-room|enter-room-kind ? ? /caused_by ?enter-room-kind}))))
+       (unsubstantial (any {@self enter-room|enter-room-kind ? ? /(caused_by ?enter-room-kind)}))))
 
 (task {@self enter-room-kind ?kind ?bldg}:?enter-room-kind
   (belief-timeout 5 min)
@@ -23,12 +23,12 @@
   (preemptive-or
     (try (belief (is-object ?bldg)
            (role ?room (spatial ?bldg rooms) (is-a ?room ?kind)
-                       -{@self enter-room ?room /fail /caused_by ?enter-room-kind}
+                       -{@self enter-room ?room /fail /(caused_by ?enter-room-kind)}
                        (select (score (near @self ?room)) (policy roulette unknown-last))
              (effects (maintain-proposal {@self enter-room ?room} /tolerate-fail)))))
     (try (belief (is-kind ?bldg)
            (role ?building ^building (is-a ?building ?bldg)
-                           -{@self enter-room-kind ?kind ?building /fail /caused_by ?enter-room-kind}
+                           -{@self enter-room-kind ?kind ?building /fail /(caused_by ?enter-room-kind)}
                            (select (score (near @self ?building)) (policy argmax unknown-last))
              (effects (maintain-proposal {@self enter-room-kind ?kind ?building} /tolerate-fail)))))
     (try (effects (set-outcome ?enter-room-kind /fail)))))

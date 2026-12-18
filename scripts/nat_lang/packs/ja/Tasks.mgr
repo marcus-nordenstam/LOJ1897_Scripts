@@ -112,7 +112,7 @@
 :: realize-only
 .
 "$where(OUT_OF) の $lamp(NP) を つけ に"
-{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
 :: realize-only
 .
 "$lamp(NP) を つけ に"

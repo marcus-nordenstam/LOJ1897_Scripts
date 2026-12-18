@@ -564,7 +564,7 @@
     (bind (and (neq ?man @self) (neq ?man ?asker)) ?at-other)
     (if ?at-other (then (bind (concat ?at-all [?man]) ?at-all)))
     (if (and ?at-other (not (in-list ?at-named ?man))
-             (unsubstantial (any {?man condition dead /during ?window})))
+             (unsubstantial (any {?man condition dead /(during ?window)})))
         (then (bind (concat ?at-men [?man]) ?at-men)
               (bind (concat ?at-acts (top-acts <doing ?man ?window>)) ?at-acts))))
   (cond (case (not (empty ?at-acts)) (acts-teller-up-to ?at-acts [] ?asker (count ?at-acts)))

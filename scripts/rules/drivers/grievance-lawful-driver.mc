@@ -25,7 +25,7 @@
               {@self prosocial-tilt ?prosocial-tilt}
     (role ?target {?target isa human, condition alive}
       {@self emotion anger ?target}:?grievance
-      -{@self report-crime ?target /succ /caused_by ?grievance}
+      -{@self report-crime ?target /succ /(caused_by ?grievance)}
       (when (or {@self report-crime ?target}
                 (latch-eval (chance (* k-grievance-rate
                                        (* 0.5 (* (grievance-drive ?grievance ?target ?prosocial-tilt)
@@ -40,7 +40,7 @@
               {@self prosocial-tilt ?prosocial-tilt}
     (role ?target {?target isa human, condition alive}
       {@self emotion distress {?target ? ? /ever}}:?grievance
-      -{@self report-crime ?target /succ /caused_by ?grievance}
+      -{@self report-crime ?target /succ /(caused_by ?grievance)}
       (when (or {@self report-crime ?target}
                 (latch-eval (chance (* k-grievance-rate
                                        (* 0.3 (* (grievance-drive ?grievance ?target ?prosocial-tilt)
@@ -60,7 +60,7 @@
               {@self prosocial-tilt ?prosocial-tilt}
     (role ?target {?target isa human, condition alive}
       {@self emotion fear ?target}:?grievance
-      -{@self confess-letter ?target /succ /caused_by ?grievance}
+      -{@self confess-letter ?target /succ /(caused_by ?grievance)}
       (when (poll (substantial (caused-by ?grievance {@self lover|HAVE-SEX-WITH ? /ever}))))
       (when (or {@self confess-letter ?target}
                 (latch-eval (chance (* k-grievance-rate
@@ -75,7 +75,7 @@
               {@self prosocial-tilt ?prosocial-tilt}
     (role ?target {?target isa human, condition alive}
       {@self emotion guilt {@self lover|HAVE-SEX-WITH ?target /ever}}:?grievance
-      -{@self confess-letter ?target /succ /caused_by ?grievance}
+      -{@self confess-letter ?target /succ /(caused_by ?grievance)}
       (when (or {@self confess-letter ?target}
                 (latch-eval (chance (* k-grievance-rate
                                        (* 0.5 (grievance-drive ?grievance ?target ?prosocial-tilt)))))))

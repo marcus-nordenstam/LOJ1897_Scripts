@@ -45,9 +45,9 @@
 .
 
 " แม่ ของ $sub_np(NP) $verb(VERB|คือ) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|คือ) mother $value(NP)} .
+{$sub_np(NP) /(riders $verb(VERB|คือ)) mother $value(NP)} .
 " พ่อ ของ $sub_np(NP) $verb(VERB|คือ) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|คือ) father $value(NP)} .
+{$sub_np(NP) /(riders $verb(VERB|คือ)) father $value(NP)} .
 " พ่อแม่ ของ $sub_np(NP) คือ $value(NP) "
 {$sub_np(NP) /pres parent $value(NP)} .
 " พี่น้อง ของ $sub_np(NP) คือ $value(NP) "
@@ -62,7 +62,7 @@
 {$sub_np(NP) /pres home $value(NP)} .
 
 " $sub_np(NP) $verb(VERB|รัก) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|รัก) love $value(NP)} .
+{$sub_np(NP) /(riders $verb(VERB|รัก)) love $value(NP)} .
 
 " $sub_np(NP) ชอบ $value(NP) "
 {$sub_np(NP) /pres emotion affection $value(NP)} .
@@ -87,7 +87,7 @@
 {$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
 
 " $rel(REL) ของ $my(PRONOUN) $verb(VERB|คือ) $value(NP) "
-{$my(PRONOUN) /riders $verb(VERB|คือ) $rel(REL) $value(NP)}
+{$my(PRONOUN) /(riders $verb(VERB|คือ)) $rel(REL) $value(NP)}
 .
 
 " $sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) "
@@ -98,32 +98,32 @@ $form(FORM)
 .
 
 " $sub_np(NP) $verb(VERB|เจอ) $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /riders $verb(VERB|เจอ) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|เจอ)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|เจอ) $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|เจอ) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|เจอ)) DISCOVER $obj(NP)}
 :: realize-only
 .
 " $verb(VERB|มี) $obj(NP) อยู่ $where(AT_PLACE) "
-{$sub_np(NP) /riders $verb(VERB|มี) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|มี)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only colloquial
 .
 " $sub_np(NP) ไป $verb(VERB|เจอ) $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|เจอ) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|เจอ)) DISCOVER $obj(NP)}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|พบ) $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /riders $verb(VERB|พบ) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|พบ)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only elaborated
 .
 " $sub_np(NP) $verb(VERB|พบ) $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|พบ) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|พบ)) DISCOVER $obj(NP)}
 :: realize-only elaborated
 .
 
 " $sub_np(NP) $verb(VERB|จุด) $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) LIGHT $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) LIGHT $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|จุด) $obj(NP) "
@@ -132,16 +132,16 @@ $form(FORM)
 .
 
 "$sub_np(NP) $verb(VERB|ตัว) $height(KIND|/isa|height)"
-{$sub_np(NP) /riders $verb(VERB|ตัว) height $height(KIND|/isa|height)}
+{$sub_np(NP) /(riders $verb(VERB|ตัว)) height $height(KIND|/isa|height)}
 :: realize-only
 .
 "$sub_np(NP) $verb(VERB|เดิน) $gait(KIND|/isa|gait)"
-{$sub_np(NP) /riders $verb(VERB|เดิน) gait $gait(KIND|/isa|gait)}
+{$sub_np(NP) /(riders $verb(VERB|เดิน)) gait $gait(KIND|/isa|gait)}
 :: realize-only
 .
 
 " $sub_np(NP) กำลัง เดิน ขึ้น ไป ตาม $route(ROUTE) ไป ที่ $dest(NP) "
-{$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)}
+{$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
 :: realize-only progressive
 .
 " $act(ST) $first(SCENE) "
@@ -153,7 +153,7 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) กำลัง เดิน ขึ้น ไป ตาม $route(ROUTE) เพื่อ ไป $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) ไป ที่ $dest(NP) เพื่อ $purpose(PURPOSE) "
@@ -169,27 +169,27 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|เดิน) ออก มา จาก $from(OUT_OF) มา ยัง $dest(ROUTE) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|ก้าว) ออก มา จาก $from(OUT_OF) มา ยัง $dest(ROUTE) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|เลี้ยว) เข้า $dest(ON_WAY) ไป "
-{$sub_np(NP) /past WALK $dest(ON_WAY) /at $from(ROUTE)}
+{$sub_np(NP) /past WALK $dest(ON_WAY) /(at $from(ROUTE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|เดิน) เข้า ไป ใน $dest(OUT_OF) "
-{$sub_np(NP) /past WALK $dest(OUT_OF) /at $from(ROUTE)}
+{$sub_np(NP) /past WALK $dest(OUT_OF) /(at $from(ROUTE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|เดิน) ออก มา จาก $from(OUT_OF) "
-{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|ก้าว) ออก มา จาก $from(OUT_OF) "
-{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|เลี้ยว) เข้า $dest(ROUTE) ไป "
@@ -205,7 +205,7 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $act(DONE_TASK) $where(AT_PLACE) "
-{$sub_np(NP) /past $act(DONE_TASK) /at $where(AT_PLACE)}
+{$sub_np(NP) /past $act(DONE_TASK) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $act(DONE_TASK) "

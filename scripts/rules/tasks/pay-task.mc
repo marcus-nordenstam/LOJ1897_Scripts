@@ -36,11 +36,11 @@
                  (none {@self give ? ?payee})))
       (effects (maintain-proposal {@self unpocket-coins (described-count ?amount)})))
     (try
-      (belief {@self give ? ?payee /succ /caused_by ?pay}
+      (belief {@self give ? ?payee /succ /(caused_by ?pay)}
         (effects (set-outcome ?pay /succ))))
     (try
-      (belief {@self hail ?payee /fail /caused_by ?pay}
+      (belief {@self hail ?payee /fail /(caused_by ?pay)}
         (effects (set-outcome ?pay /fail))))
     (try
-      (belief {@self go-to ?payee ? /fail /caused_by ?pay}
+      (belief {@self go-to ?payee ? /fail /(caused_by ?pay)}
         (effects (set-outcome ?pay /fail))))))

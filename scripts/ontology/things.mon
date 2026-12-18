@@ -383,7 +383,7 @@
           ; A love-letter's writing carries the affair fact itself
           ; ({author lover recipient}) - reading one IS discovering
           ; the affair. A tryst-note's writing carries a concrete
-          ; meeting ({author meet recipient /at venue}) - the
+          ; meeting ({author meet recipient /(at venue)}) - the
           ; rendezvous channel.
           (.. love-letter tryst-note)
           ; The repeat-demand coercion pass's physical demand note

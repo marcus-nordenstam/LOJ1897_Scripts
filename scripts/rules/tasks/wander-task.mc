@@ -35,21 +35,21 @@
     (try
       (role ?room (spatial ?place rooms)
                   (bb-none ?room bbk-toured ?wander)
-                  -{@self enter-room ?room /succ /caused_by ?wander}
-                  -{@self enter-room ?room /fail /caused_by ?wander}
+                  -{@self enter-room ?room /succ /(caused_by ?wander)}
+                  -{@self enter-room ?room /fail /(caused_by ?wander)}
                   (free-to-enter ?room)
                   (select (score (near @self ?room)) (policy roulette unknown-first))
         (effects (maintain-proposal {@self enter-room ?room} /tolerate-fail))))
     ; The walk arrived: the room is toured.
     (try
       (role ?room (spatial ?place rooms)
-                  {@self enter-room ?room /succ /caused_by ?wander}
+                  {@self enter-room ?room /succ /(caused_by ?wander)}
                   (bb-none ?room bbk-toured ?wander)
         (effects (bb-write ?room bbk-toured ?wander))))
     ; The walk failed: the room is toured as far as it ever will be.
     (try
       (role ?room (spatial ?place rooms)
-                  {@self enter-room ?room /fail /caused_by ?wander}
+                  {@self enter-room ?room /fail /(caused_by ?wander)}
                   (bb-none ?room bbk-toured ?wander)
         (effects (bb-write ?room bbk-toured ?wander))))
     (try

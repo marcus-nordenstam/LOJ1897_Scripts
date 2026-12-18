@@ -10,7 +10,7 @@
              (not (killed-by-self ?dead))
              (none {@self obligation {@self report-crime ?dead} ?dead})
              (none {@self report-crime ?dead /succ /ever})))
-  (effects (begin-belief {@self obligation {@self report-crime ?dead} ?dead /caused_by ?DISCOVER})))
+  (effects (begin-belief {@self obligation {@self report-crime ?dead} ?dead /(caused_by ?DISCOVER)})))
 
 (reflex {@self report-crime ?dead /succ}
   (when {@self obligation {@self report-crime ?dead} ?dead})

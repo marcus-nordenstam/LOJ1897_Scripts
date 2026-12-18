@@ -76,11 +76,11 @@
   (bind (between (time seconds) (deadline-end ?deadline)) ?window)
   (enter-mind ?victim)
   (observe ?maker): ?tt-maker
-  (begin-belief {?tt-maker terms @self (consequence -{@self pay ?tt-maker <a-coin-pile k-terms-gauntlet-price> /succ /during ?window} {?tt-maker expose @self} ?deadline)})
+  (begin-belief {?tt-maker terms @self (consequence -{@self pay ?tt-maker <a-coin-pile k-terms-gauntlet-price> /succ /(during ?window)} {?tt-maker expose @self} ?deadline)})
   (exit-mind)
   (enter-mind ?maker)
   (observe ?victim): ?tt-victim
-  (begin-belief {@self terms ?tt-victim (consequence -{?tt-victim pay @self <a-coin-pile k-terms-gauntlet-price> /succ /during ?window} {@self expose ?tt-victim} ?deadline)})
+  (begin-belief {@self terms ?tt-victim (consequence -{?tt-victim pay @self <a-coin-pile k-terms-gauntlet-price> /succ /(during ?window)} {@self expose ?tt-victim} ?deadline)})
   (exit-mind))
 
 ; ?maker knows ?victim for the lover of ?lover, whom he knows by name.
@@ -112,12 +112,12 @@
   (enter-mind ?father)
   (observe ?son): ?tf-son
   (seat-bond child ?tf-son)
-  (begin-belief {@self terms ?tf-son (consequence (every {?tf-son wed ? /during ?window}) {@self disinherit ?tf-son} ?deadline)})
+  (begin-belief {@self terms ?tf-son (consequence (every {?tf-son wed ? /(during ?window)}) {@self disinherit ?tf-son} ?deadline)})
   (exit-mind)
   (enter-mind ?son)
   (observe ?father): ?tf-father
   (begin-belief {?tf-father child @self})
-  (begin-belief {?tf-father terms @self (consequence (every {@self wed ? /during ?window}) {?tf-father disinherit @self} ?deadline)})
+  (begin-belief {?tf-father terms @self (consequence (every {@self wed ? /(during ?window)}) {?tf-father disinherit @self} ?deadline)})
   (exit-mind))
 
 ; ?son is bound to wed ?bride, whose home ?home he knows; ?felt is how dear she is to him.
@@ -146,9 +146,9 @@
   (seat-bond child ?tc-elder)
   (setup-implant-act {@self write-will ?tc-elder} (- ?now (seconds k-terms-gauntlet-word-days d)) /succ)
   (bind (between (- ?now (seconds k-terms-gauntlet-word-days d)) (+ ?now (seconds k-terms-gauntlet-word-days d))) ?window)
-  (begin-belief {@self terms ?tc-elder (consequence (every {?tc-elder wed ? /during ?window}) {@self disinherit ?tc-elder} @ongoing)})
+  (begin-belief {@self terms ?tc-elder (consequence (every {?tc-elder wed ? /(during ?window)}) {@self disinherit ?tc-elder} @ongoing)})
   (bind (- ?now (seconds k-terms-gauntlet-wed-days d)) ?wed)
-  (begin-belief {?tc-elder wed ?tc-bride /succ /i ?wed ?wed})
+  (begin-belief {?tc-elder wed ?tc-bride /succ /(i ?wed ?wed)})
   (exit-mind))
 
 ; ?man holds ?friend a friend, by name.

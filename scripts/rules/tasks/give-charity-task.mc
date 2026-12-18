@@ -11,5 +11,5 @@
     (try
       (effects (maintain-proposal {@self GIVE-ALMS ?venue})))
     (try
-      (belief {@self GIVE-ALMS ?venue /succ /caused_by ?give-charity}
+      (belief {@self GIVE-ALMS ?venue /succ /(caused_by ?give-charity)}
         (effects (set-outcome ?give-charity /succ))))))

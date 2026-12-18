@@ -16,20 +16,20 @@
     (sequence
       (stage
         (effects
-          (if (unsubstantial (any {@self hear-news ?friend ? /succ /caused_by ?catch-up}))
+          (if (unsubstantial (any {@self hear-news ?friend ? /succ /(caused_by ?catch-up)}))
               (then (maintain-proposal {@self hear-news ?friend @nothing})))))
       (stage
-        (bind (any {@self hear-news ?friend ? /succ /caused_by ?catch-up}) ?heard)
+        (bind (any {@self hear-news ?friend ? /succ /(caused_by ?catch-up)}) ?heard)
         (bind (asked-back-by ?friend ?heard) ?asked)
         (effects (maintain-proposal {@self tell-news ?friend ?asked}))))
     (try
-      (belief {@self tell-news ?friend ? /succ /caused_by ?catch-up}
+      (belief {@self tell-news ?friend ? /succ /(caused_by ?catch-up)}
         (effects (set-outcome ?catch-up /succ))))
     (try
-      (belief {@self hear-news ?friend ? /fail /caused_by ?catch-up}
+      (belief {@self hear-news ?friend ? /fail /(caused_by ?catch-up)}
         (effects (set-outcome ?catch-up /fail))))
     (try
-      (belief {@self hear-news ?friend ? /succ /caused_by ?catch-up}:?hear-news
+      (belief {@self hear-news ?friend ? /succ /(caused_by ?catch-up)}:?hear-news
         (when (poll (and (not (is-belief (asked-back-by ?friend ?hear-news)))
                          (>= (elapsed /seconds /float ?hear-news) (* 60.0 k-talk-lull-minutes)))))
         (effects (set-outcome ?catch-up /fail))))))

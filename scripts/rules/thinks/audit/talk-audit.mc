@@ -102,7 +102,7 @@
   (bind 0 ?count)
   (bind (time seconds) ?twl-now)
   (bind (- ?twl-now (seconds k-talks-lately-seconds s)) ?twl-since)
-  (for-each ?mine (every {? participant @self /during ?twl-since ?twl-now})
+  (for-each ?mine (every {? participant @self /(during ?twl-since ?twl-now)})
     (bind ?mine.subject ?talk)
     (if (and (<= (seconds-between ?twl-now (start-time ?mine)) k-talks-lately-seconds)
              (substantial (any {?talk participant ?other /ever})))

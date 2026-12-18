@@ -112,7 +112,7 @@
 :: realize-only
 .
 "encender el farol de $where(OUT_OF)"
-{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
 :: realize-only
 .
 "encender $lamp(NP)"

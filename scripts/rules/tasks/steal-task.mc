@@ -29,14 +29,14 @@
     ; at a source, unwatched -> take a shelf item of the kind (the guarded snatch).
     (try
       (role ?loot (spatial (spatial @self space) contents) (is-a ?loot ?kind) (claimable ?loot)
-                  -{@self take ?loot /fail /caused_by ?steal} (select (policy first-match))
+                  -{@self take ?loot /fail /(caused_by ?steal)} (select (policy first-match))
         (when (and (empty (spatial @self hold ?kind))
                    (is-a (spatial @self building) shop)
                    (= (count (spatial (spatial @self space) contents human)) 1)))
         (effects (maintain-proposal {@self take ?loot} /tolerate-fail))))
     ; concluded: the loot is in hand /caused_by this pursuit -> crime row + succ.
     (try
-      (belief {@self take ? /succ /caused_by ?steal}
+      (belief {@self take ? /succ /(caused_by ?steal)}
         (when (and (not (empty (spatial @self hold ?kind)))
                    (is-a (spatial @self building): ?shop shop)))
         (effects

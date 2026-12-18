@@ -25,8 +25,8 @@
               {@self home ?myhome}
     (role ?foe {?foe (theme-labels violent-to) @self /ever}:?violent-to
                -{?foe condition dead}
-               -{@self enter-building ?myhome /succ /caused_by ?violent-to}
-               -{@self enter-building ?myhome /fail /caused_by ?violent-to}
+               -{@self enter-building ?myhome /succ /(caused_by ?violent-to)}
+               -{@self enter-building ?myhome /fail /(caused_by ?violent-to)}
 
       ; The fearful flight: timidity = high volatility + low sadism + high compassion, the
       ; mirror of fight-defence's combat resolve, so most victims lean one way or the other.

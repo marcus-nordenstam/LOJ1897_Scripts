@@ -309,7 +309,7 @@
   (setup-implant-act {@self take-up ?partner} (inv-ago 60) /succ)
   (bind (any {@self take-up ?partner /succ /ever}) ?take-up)
   (setup-as-of (inv-ago 50)
-    (begin-belief {?talk participant @self /caused_by ?take-up})
+    (begin-belief {?talk participant @self /(caused_by ?take-up)})
     (begin-belief {?talk participant ?partner}))
   (exit-mind))
 

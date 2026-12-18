@@ -54,7 +54,7 @@
 (define-func honours-terms-of (?maker)
   (bind @false ?honours)
   (for-each ?terms (every {?maker terms @self ?})
-    (if (substantial (any {@self intent|forgo ? /caused_by ?terms}))
+    (if (substantial (any {@self intent|forgo ? /(caused_by ?terms)}))
         (then (bind @true ?honours) (break))))
   ?honours)
 

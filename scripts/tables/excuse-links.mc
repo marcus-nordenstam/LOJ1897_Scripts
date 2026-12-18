@@ -12,6 +12,6 @@
 (define-table excuse_links
   (capture ?thing ?kind ?before)
   (fields act)
-  (record {@unknown steal @self ?kind /i ? ?before})
-  (record {@self give ?thing @unknown /i ? ?before})
-  (record {@self put ?thing @unknown /i ? ?before}))
+  (record {@unknown steal @self ?kind /(i ? ?before)})
+  (record {@self give ?thing @unknown /(i ? ?before)})
+  (record {@self put ?thing @unknown /(i ? ?before)}))

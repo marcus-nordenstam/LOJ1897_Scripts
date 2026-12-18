@@ -40,9 +40,9 @@
 .
 
 " la madre de $sub_np(NP) $verb(VERB|ser) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|ser) mother $value(NP)} .
+{$sub_np(NP) /(riders $verb(VERB|ser)) mother $value(NP)} .
 " el padre de $sub_np(NP) $verb(VERB|ser) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|ser) father $value(NP)} .
+{$sub_np(NP) /(riders $verb(VERB|ser)) father $value(NP)} .
 " el progenitor de $sub_np(NP) es $value(NP) "
 {$sub_np(NP) /pres parent $value(NP)} .
 " el hermano o la hermana de $sub_np(NP) es $value(NP) "
@@ -58,7 +58,7 @@
 {$sub_np(NP) /pres home $value(NP)} .
 
 " $sub_np(NP) $verb(VERB|amar) a $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|amar) love $value(NP)} .
+{$sub_np(NP) /(riders $verb(VERB|amar)) love $value(NP)} .
 
 " $sub_np(NP) aprecia a $value(NP) "
 {$sub_np(NP) /pres emotion affection $value(NP)} .
@@ -87,7 +87,7 @@
 {$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
 
 " $my(PRONOUN) $rel(REL) $verb(VERB|ser) $value(NP) "
-{$my(PRONOUN) /riders $verb(VERB|ser) $rel(REL) $value(NP)}
+{$my(PRONOUN) /(riders $verb(VERB|ser)) $rel(REL) $value(NP)}
 .
 
 " $sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) "
@@ -101,32 +101,32 @@ $form(FORM)
 .
 
 " $sub_np(NP) $verb(VERB|encontrar) a $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /riders $verb(VERB|encontrar) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|encontrar)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|encontrar) a $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|encontrar) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|encontrar)) DISCOVER $obj(NP)}
 :: realize-only
 .
 " $verb(VERB|haber-impersonal) $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /riders $verb(VERB|haber-impersonal) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|haber-impersonal)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only colloquial
 .
 " allí $verb(VERB|estar-imperfecto) $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|estar-imperfecto) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|estar-imperfecto)) DISCOVER $obj(NP)}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|dar) con $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /riders $verb(VERB|dar) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|dar)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only elaborated
 .
 " $sub_np(NP) $verb(VERB|dar) con $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|dar) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|dar)) DISCOVER $obj(NP)}
 :: realize-only elaborated
 .
 
 " $sub_np(NP) $verb(VERB|encender) $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) LIGHT $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) LIGHT $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|encender) $obj(NP) "
@@ -135,16 +135,16 @@ $form(FORM)
 .
 
 "$sub_np(NP) $verb(VERB|ser) $height(KIND|/isa|height)"
-{$sub_np(NP) /riders $verb(VERB|ser) height $height(KIND|/isa|height)}
+{$sub_np(NP) /(riders $verb(VERB|ser)) height $height(KIND|/isa|height)}
 :: realize-only
 .
 "$sub_np(NP) $verb(VERB|andar) $gait(KIND|/isa|gait)"
-{$sub_np(NP) /riders $verb(VERB|andar) gait $gait(KIND|/isa|gait)}
+{$sub_np(NP) /(riders $verb(VERB|andar)) gait $gait(KIND|/isa|gait)}
 :: realize-only
 .
 
 " $sub_np(NP) $verb(VERB|venir) subiendo por $route(ROUTE) hacia $dest(NP) "
-{$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)}
+{$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
 :: realize-only progressive
 .
 " $act(ST) ++, $first(SCENE) "
@@ -156,7 +156,7 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|venir) subiendo por $route(ROUTE) para $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) $verb(VERB|ir) a $dest(NP) para $purpose(PURPOSE) "
@@ -172,23 +172,23 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|salir) de $from(OUT_OF) ++, a $dest(ROUTE) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|doblar) por $dest(ON_WAY) "
-{$sub_np(NP) /past WALK $dest(ON_WAY) /at $from(ROUTE)}
+{$sub_np(NP) /past WALK $dest(ON_WAY) /(at $from(ROUTE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|torcer) por $dest(ON_WAY) "
-{$sub_np(NP) /past WALK $dest(ON_WAY) /at $from(ROUTE)}
+{$sub_np(NP) /past WALK $dest(ON_WAY) /(at $from(ROUTE))}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|entrar) en $dest(OUT_OF) "
-{$sub_np(NP) /past WALK $dest(OUT_OF) /at $from(ROUTE)}
+{$sub_np(NP) /past WALK $dest(OUT_OF) /(at $from(ROUTE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|salir) de $from(OUT_OF) "
-{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|doblar) por $dest(ROUTE) "
@@ -200,7 +200,7 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|estar) $act(DONE_TASK) $where(AT_PLACE) "
-{$sub_np(NP) /past $act(DONE_TASK) /at $where(AT_PLACE)}
+{$sub_np(NP) /past $act(DONE_TASK) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|estar) $act(DONE_TASK) "

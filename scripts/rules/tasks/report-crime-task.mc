@@ -32,7 +32,7 @@
         (bind (report-of ?focus ?player) ?report)
         (if (substantial ?report)
             (then (bb-write ?report-crime bbk-report ?report)
-                  (begin-belief {@self obligation {@self SAY ?report ?player} ?player /caused_by ?report-crime})))))
+                  (begin-belief {@self obligation {@self SAY ?report ?player} ?player /(caused_by ?report-crime)})))))
     (try
       (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)
                  (not (bb-any ?report-crime bbk-case-opened))

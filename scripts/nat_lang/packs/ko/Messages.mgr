@@ -11,7 +11,7 @@
 :: realize-only
 .
 "$t(NP) $obj(NP) ++{을|를} $verb(VERB|발견하다)"
-(msg $t(NP) {?_I /riders $verb(VERB|발견하다) DISCOVER $obj(NP)})
+(msg $t(NP) {?_I /(riders $verb(VERB|발견하다)) DISCOVER $obj(NP)})
 :: realize-only
 .
 "$t(NP) $act(DONE_TASK)"

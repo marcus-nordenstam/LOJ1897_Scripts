@@ -112,7 +112,7 @@
 :: realize-only
 .
 "点 $where(OUT_OF) 的 灯"
-{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
 :: realize-only
 .
 "点 $lamp(NP)"

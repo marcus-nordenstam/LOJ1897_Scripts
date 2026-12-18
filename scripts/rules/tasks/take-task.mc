@@ -19,19 +19,19 @@
       (when (not (claim ?item)))
       (effects (set-outcome ?take /fail)))
     (try
-      (belief -{@self GRASP ?item ? /succ /caused_by ?take}
+      (belief -{@self GRASP ?item ? /succ /(caused_by ?take)}
         (when (not (is-object (free-hand))))
         (effects (set-outcome ?take /fail))))
     (try
       (lod presented)
       (belief (spatial @self can-reach ?item /env)
-                  -{@self REACH-FOR ?item ? /succ /caused_by ?take}
+                  -{@self REACH-FOR ?item ? /succ /(caused_by ?take)}
         (when (and (claim ?item) (is-object (free-hand))))
         (effects (maintain-proposal {@self REACH-FOR ?item (free-hand)}))))
     (try
       (lod presented)
       (belief (spatial @self can-reach ?item /env)
-                  {@self REACH-FOR ?item ? /succ /caused_by ?take}
+                  {@self REACH-FOR ?item ? /succ /(caused_by ?take)}
         (when (and (claim ?item) (is-object (free-hand))))
         (effects (maintain-proposal {@self GRASP ?item (free-hand)}))))
     (try
@@ -39,5 +39,5 @@
       (when (and (claim ?item) (is-object (free-hand)) (overlaps (spatial ?item bounds /env) (spatial @self space /env))))
       (effects (maintain-proposal {@self GRASP ?item (free-hand)})))
     (try
-      (belief {@self /succ GRASP ?item ? /caused_by ?take}
+      (belief {@self /succ GRASP ?item ? /(caused_by ?take)}
         (effects (set-outcome ?take /succ))))))

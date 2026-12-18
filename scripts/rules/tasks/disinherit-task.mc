@@ -43,7 +43,7 @@
 
     ; OUTCOME: the disinheritance was announced, and no will of his names him.
     (try
-      (belief {@self SAY (msg {@self /past disinherit ?victim}) ?victim /succ /caused_by ?disinherit}
+      (belief {@self SAY (msg {@self /past disinherit ?victim}) ?victim /succ /(caused_by ?disinherit)}
         (when (neq (will-heir) ?victim))
         (effects (set-outcome ?disinherit /succ))))
 

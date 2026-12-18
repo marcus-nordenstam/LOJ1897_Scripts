@@ -20,12 +20,12 @@
         (bind (price-to k-bribe-coins ?victim) ?price)
         (maintain-proposal {@self pay ?victim <a-coin-pile ?price>})))
     (try
-      (belief {@self pay ?victim ? /succ /caused_by ?bribe}
+      (belief {@self pay ?victim ? /succ /(caused_by ?bribe)}
         (effects
           (record-crime @self ?victim bribe bribe @u @u)
           (set-outcome ?bribe /succ))))
     (try
-      (belief {@self give ? ?victim /fail /caused_by ?bribe}
+      (belief {@self give ? ?victim /fail /(caused_by ?bribe)}
         (effects (set-outcome ?bribe /fail))))
     (try
       (role ?victim {?victim condition dead}

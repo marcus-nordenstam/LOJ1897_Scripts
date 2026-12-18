@@ -114,7 +114,7 @@
 :: realize-only
 .
 "tända lyktan i $where(OUT_OF)"
-{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
 :: realize-only
 .
 "tända $lamp(NP)"

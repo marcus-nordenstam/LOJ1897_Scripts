@@ -57,4 +57,4 @@
               (poll (not (terms-demand ?terms))
                     (> (terms-weight ?maker ?outcome) (act-want (terms-act ?terms)))))
         (declare-utility errand)
-        (effects (maintain-belief {@self forgo (terms-condition-act ?terms) /caused_by ?terms}))))))
+        (effects (maintain-belief {@self forgo (terms-condition-act ?terms) /(caused_by ?terms)}))))))

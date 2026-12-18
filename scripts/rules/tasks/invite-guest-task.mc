@@ -41,7 +41,7 @@
                                             (then (maintain-proposal {@self put ?ltr ?desk-spot})))))))))))
       (stage
         (effects
-          (if (substantial (any {@self send-mail ? ? /succ /caused_by ?invite-guest}))
+          (if (substantial (any {@self send-mail ? ? /succ /(caused_by ?invite-guest)}))
               (then (set-outcome ?invite-guest /succ)))
           (done-closing-transition ?invite-guest)))))
   (sequence

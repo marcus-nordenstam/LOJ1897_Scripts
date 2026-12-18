@@ -7,7 +7,7 @@
 ; A name is asked of a man or a thing, never of a place: a place's name is in its address, and no place
 ; bears a name belief either question could find.
 (define-func what-name (?who ?tense)
-  (any {?who /riders ?tense name}).target)
+  (any {?who /(riders ?tense) name}).target)
 
 (define-func what-full-name (?name)
   (any {?name name >?name}).target)
@@ -24,10 +24,10 @@
 
 ; Who ?who holds ?relation to: a bond the REL word class names, kin or not (mother, spouse, fiancee).
 (define-func who-related (?who ?relation ?tense)
-  (o /known {?who /riders ?tense ?relation @o}))
+  (o /known {?who /(riders ?tense) ?relation @o}))
 
 (define-func who-all-related (?who ?relation ?tense)
-  (every {?who /riders ?tense ?relation ?}).target)
+  (every {?who /(riders ?tense) ?relation ?}).target)
 
 (define-func where-home (?who ?tense)
   (any <what-home ?who ?tense>))
@@ -58,7 +58,7 @@
   (any {?who /pres class-situation}).target)
 
 (define-func is-married (?who ?tense)
-  (prob {?who /riders ?tense spouse ?}))
+  (prob {?who /(riders ?tense) spouse ?}))
 
 (define-func has-children (?who)
   (prob {?who /pres child ?}))
@@ -95,10 +95,10 @@
   (any {?who /pres interest}).target)
 
 (define-func who-employs (?who ?tense)
-  (any {?who /riders ?tense job.org}).target)
+  (any {?who /(riders ?tense) job.org}).target)
 
 (define-func was-employed (?who ?tense)
-  (prob {?who /riders ?tense job ?}))
+  (prob {?who /(riders ?tense) job ?}))
 
 ; Whether ?debtor owes ?creditor; either may be anyone (?).
 (define-func owes (?debtor ?creditor)
@@ -179,7 +179,7 @@
   (o /known {?who /pres fancy @o}))
 
 (define-func is-betrothed (?who ?tense)
-  (prob {?who /riders ?tense fiancee ?}))
+  (prob {?who /(riders ?tense) fiancee ?}))
 
 (define-func who-betrothed (?who)
   (o /known {?who /pres fiancee @o}))
@@ -188,7 +188,7 @@
   (prob {?who /pres lover ?}))
 
 (define-func loves (?who ?whom ?tense)
-  (prob {?who /riders ?tense love ?whom}))
+  (prob {?who /(riders ?tense) love ?whom}))
 
 ; Whether ?who feels ?emotion about ?about (?, anything).
 (define-func feels (?who ?emotion ?about ?tense)
@@ -243,22 +243,22 @@
   (every <who-there ?where ?when ?besides>))
 
 (define-func what-worn (?who ?when)
-  (every {?who wear ? ? /during ?when}).target)
+  (every {?who wear ? ? /(during ?when)}).target)
 
 (define-func what-worn-now (?who)
   (every {?who /pres wear ?}).target)
 
 (define-func what-worn-on (?who ?part ?when)
-  (every {?who wear ? ?part /during ?when}).target)
+  (every {?who wear ? ?part /(during ?when)}).target)
 
 (define-func was-wearing (?who ?article ?when)
-  (prob {?who wear ?article ? /during ?when}))
+  (prob {?who wear ?article ? /(during ?when)}))
 
 ; Whether the door or window ?barrier stood open during ?when, or stands open now when ?when is
 ; @nothing.
 (define-func was-open (?barrier ?when)
   (flip (substantial ?when)
-        (prob {?barrier opening-status ajar /during ?when})
+        (prob {?barrier opening-status ajar /(during ?when)})
         (prob {?barrier /pres opening-status ajar})))
 
 ; Whether any of the doors or windows of ?kind out of ?place stood open during ?when (now, for

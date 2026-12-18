@@ -24,10 +24,10 @@
 ; it up, each a memory of that instant alone - an act implanted open would overlap whatever he has done
 ; since - and the part of each begun by them. @self's part.
 (define-func debug-seat-talk (?talk ?other ?when)
-  (bind (begin-belief {?other hail @self /succ /i ?when ?when}) ?hail)
-  (bind (begin-belief {@self take-up ?other /succ /i ?when ?when}) ?take-up)
-  (begin-belief {?talk participant ?other /caused_by ?hail})
-  (begin-belief {?talk participant @self /caused_by ?take-up}))
+  (bind (begin-belief {?other hail @self /succ /(i ?when ?when)}) ?hail)
+  (bind (begin-belief {@self take-up ?other /succ /(i ?when ?when)}) ?take-up)
+  (begin-belief {?talk participant ?other /(caused_by ?hail)})
+  (begin-belief {?talk participant @self /(caused_by ?take-up)}))
 
 ; (debug-befriend ?other) - @self likes ?other, and talked with him a day ago: the whole past talk.
 (define-func debug-befriend (?other)
@@ -189,7 +189,7 @@
   (repeat k-hours-per-day
     (bind (interval (- (time seconds) (seconds (+ ?ha-back 1) h)) (- (time seconds) (seconds ?ha-back h)))
           ?ha-slot)
-    (if (substantial (any {@self ? ? /at ? /during ?ha-slot} (where (within-place (place-of @o) ?place))))
+    (if (substantial (any {@self ? ? /(at ?) /(during ?ha-slot)} (where (within-place (place-of @o) ?place))))
         (then (bind (+ ?ha-hours 1) ?ha-hours)))
     (bind (+ ?ha-back 1) ?ha-back))
   ?ha-hours)

@@ -26,7 +26,7 @@
                (none {@self obligation {@self attend-church-service} ?church})
                (>= (days-since-last <{@self obligation {@self attend-church-service} ?church /past}>:@o) 1)))
     (effects
-      (begin-belief {@self obligation {@self attend-church-service} ?church /caused_by ?duty}))))
+      (begin-belief {@self obligation {@self attend-church-service} ?church /(caused_by ?duty)}))))
 
 ; A Sunday gone by unattended: the obligation lapses, and he feels a light guilt over the duty
 ; lapsed, caused by the duty he still holds.

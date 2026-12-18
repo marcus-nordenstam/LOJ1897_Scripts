@@ -87,9 +87,9 @@
 ; shares one NL template; the MC pair carries the tense literal.
 
 " $sub_np(NP) ++s mor $verb(VERB|vara) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|vara) mother $value(NP)} .
+{$sub_np(NP) /(riders $verb(VERB|vara)) mother $value(NP)} .
 " $sub_np(NP) ++s far $verb(VERB|vara) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|vara) father $value(NP)} .
+{$sub_np(NP) /(riders $verb(VERB|vara)) father $value(NP)} .
 " $sub_np(NP) ++s förälder är $value(NP) "
 {$sub_np(NP) /pres parent $value(NP)} .
 " $sub_np(NP) ++s syskon är $value(NP) "
@@ -115,7 +115,7 @@
 ; concrete event, parse deconjugates the input. Shared NL surface; the MC
 ; pair carries the right tense literal for committing.
 " $sub_np(NP) $verb(VERB|älska) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|älska) love $value(NP)} .
+{$sub_np(NP) /(riders $verb(VERB|älska)) love $value(NP)} .
 
 ; Emotion : affection (focused)
 " $sub_np(NP) tycker om $value(NP) "
@@ -159,7 +159,7 @@
 ; är/var copula is conjugated via $verb(VERB|vara); the MC pair carries the
 ; tense literal for committing the right /pres or /past belief.
 " $my(PRONOUN) $rel(REL) $verb(VERB|vara) $value(NP) "
-{$my(PRONOUN) /riders $verb(VERB|vara) $rel(REL) $value(NP)}
+{$my(PRONOUN) /(riders $verb(VERB|vara)) $rel(REL) $value(NP)}
 .
 
 ; Passive-name form for proper-name targets: "Marias namn är Anna."
@@ -180,32 +180,32 @@ $form(FORM)
 .
 
 " $sub_np(NP) $verb(VERB|hitta) $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /riders $verb(VERB|hitta) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|hitta)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|hitta) $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|hitta) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|hitta)) DISCOVER $obj(NP)}
 :: realize-only
 .
 " det $verb(VERB|ligga) $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /riders $verb(VERB|ligga) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|ligga)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only colloquial
 .
 " där $verb(VERB|ligga) $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|ligga) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|ligga)) DISCOVER $obj(NP)}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|stöta) på $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /riders $verb(VERB|stöta) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|stöta)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only elaborated
 .
 " $sub_np(NP) $verb(VERB|stöta) på $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|stöta) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|stöta)) DISCOVER $obj(NP)}
 :: realize-only elaborated
 .
 
 " $sub_np(NP) $verb(VERB|tända) $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) LIGHT $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) LIGHT $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|tända) $obj(NP) "
@@ -214,16 +214,16 @@ $form(FORM)
 .
 
 "$sub_np(NP) $verb(VERB|vara) $height(KIND|/isa|height)"
-{$sub_np(NP) /riders $verb(VERB|vara) height $height(KIND|/isa|height)}
+{$sub_np(NP) /(riders $verb(VERB|vara)) height $height(KIND|/isa|height)}
 :: realize-only
 .
 "$sub_np(NP) $verb(VERB|gå) $gait(KIND|/isa|gait)"
-{$sub_np(NP) /riders $verb(VERB|gå) gait $gait(KIND|/isa|gait)}
+{$sub_np(NP) /(riders $verb(VERB|gå)) gait $gait(KIND|/isa|gait)}
 :: realize-only
 .
 
 " $sub_np(NP) $verb(VERB|vara) på väg uppför $route(ROUTE) till $dest(NP) "
-{$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)}
+{$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
 :: realize-only progressive
 .
 " $act(ST) ++, $first(SCENE) "
@@ -235,7 +235,7 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|vara) på väg uppför $route(ROUTE) för att $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) $verb(VERB|gå) till $dest(NP) för att $purpose(PURPOSE) "
@@ -251,27 +251,27 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|komma) ut ur $from(OUT_OF) ++, ut på $dest(ROUTE) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|kliva) ut ur $from(OUT_OF) ++, ut på $dest(ROUTE) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|svänga) in på $dest(ON_WAY) "
-{$sub_np(NP) /past WALK $dest(ON_WAY) /at $from(ROUTE)}
+{$sub_np(NP) /past WALK $dest(ON_WAY) /(at $from(ROUTE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|gå) in i $dest(OUT_OF) "
-{$sub_np(NP) /past WALK $dest(OUT_OF) /at $from(ROUTE)}
+{$sub_np(NP) /past WALK $dest(OUT_OF) /(at $from(ROUTE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|komma) ut ur $from(OUT_OF) "
-{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|kliva) ut ur $from(OUT_OF) "
-{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|svänga) in på $dest(ROUTE) "
@@ -283,7 +283,7 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $act(DONE_TASK) $where(AT_PLACE) "
-{$sub_np(NP) /past $act(DONE_TASK) /at $where(AT_PLACE)}
+{$sub_np(NP) /past $act(DONE_TASK) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $act(DONE_TASK) "

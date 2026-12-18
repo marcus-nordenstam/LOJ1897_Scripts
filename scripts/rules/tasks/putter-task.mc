@@ -13,8 +13,8 @@
   (tar ^unit)
   (and
     (try
-      (belief -{@self wander ?home /succ /caused_by ?putter}
+      (belief -{@self wander ?home /succ /(caused_by ?putter)}
         (effects (maintain-proposal {@self wander ?home}))))
     (try
-      (belief {@self wander ?home /succ /caused_by ?putter}
+      (belief {@self wander ?home /succ /(caused_by ?putter)}
         (effects (set-outcome ?putter /succ))))))

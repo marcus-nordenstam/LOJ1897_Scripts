@@ -12,5 +12,5 @@
 (define-table alibi_activities
   (capture ?subject ?place ?when)
   (fields act venue)
-  (record {?subject wander /during ?when} @nothing)
-  (record {?subject go-drink /at ?place /during ?when} pub-building))
+  (record {?subject wander /(during ?when)} @nothing)
+  (record {?subject go-drink /(at ?place) /(during ?when)} pub-building))

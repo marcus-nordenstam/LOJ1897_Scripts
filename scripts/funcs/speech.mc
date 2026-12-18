@@ -100,8 +100,8 @@
   (bind (start-time ?fact) ?start)
   (bind (end-time ?fact) ?end)
   (if (says-so ?fact)
-      (then (begin-belief {?subject ?label ?target ?auxiliary /not /at ?place /i ?start ?end}))
-      (else (begin-belief {?subject ?label ?target ?auxiliary /at ?place /i ?start ?end}))))
+      (then (begin-belief {?subject ?label ?target ?auxiliary /not /(at ?place) /(i ?start ?end)}))
+      (else (begin-belief {?subject ?label ?target ?auxiliary /(at ?place) /(i ?start ?end)}))))
 
 ; (claim-known-false ?fact) - ?fact, told @self of himself, is one his own memory says is false
 ; (contradicted): "Pirouet saw you throw it in the sea" when he hid it under the gorse. He holds it as

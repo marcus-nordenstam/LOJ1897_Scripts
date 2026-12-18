@@ -148,7 +148,7 @@
               (begin-belief {?ajob org ?aorg})
               (begin-belief {?ajob job-id ?aline})
               (if -{?applicant apply-for ?ajob /ever}
-                  (then (begin-belief {?applicant apply-for ?ajob /succ /i ?adate ?adate}))))))
+                  (then (begin-belief {?applicant apply-for ?ajob /succ /(i ?adate ?adate)}))))))
       ; An INVITATION names no occasion - it cannot, an occasion being a nameless
       ; abstract - so it carries what CONSTITUTES one and the reader builds his own
       ; from the cells. Host by name and venue by address are the two referents a

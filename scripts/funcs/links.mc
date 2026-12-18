@@ -30,7 +30,7 @@
       (then (for-each ?habit (every {@self /pres frequent ?place ?})
               (if (part-during ?habit.auxiliary ?span) (then (bind @true ?habitual) (break))))))
   (and (is-object ?place) (not ?habitual)
-       (not (empty (knows-every ?who {@self ? ? /at ?place /during ?span /maybe-during})))))
+       (not (empty (knows-every ?who {@self ? ? /(at ?place) /(during ?span) /maybe-during})))))
 
 ; (link-motive ?who ?crime) - ?who holds a state of @self's toward the crime ?crime's victim that
 ; would make him want it done (motive-state).
@@ -78,11 +78,11 @@
   (bind (place-of ?crime) ?place)
   (bind (crime-span ?crime) ?span)
   (bind (and (is-object ?place)
-             (or (not (empty (knows-every ?who {?thing ? ? /at ?place /during ?span})))
-                 (not (empty (knows-every ?who {? ? ?thing /at ?place /during ?span})))))
+             (or (not (empty (knows-every ?who {?thing ? ? /(at ?place) /(during ?span)})))
+                 (not (empty (knows-every ?who {? ? ?thing /(at ?place) /(during ?span)})))))
         ?tied)
   (if (and (not ?tied) (is-object ?place) (left-there ?thing ?place ?span))
-      (then (for-each ?find (knows-every ?who {? FIND ?thing /at ?place})
+      (then (for-each ?find (knows-every ?who {? FIND ?thing /(at ?place)})
               (bind (flip (unknown (start-time ?find)) (end-time ?find) (start-time ?find)) ?found)
               (if (>= ?found (start-time ?crime)) (then (bind @true ?tied) (break))))))
   (or ?tied
@@ -123,7 +123,7 @@
 ; (left-there ?thing ?place ?span) - @self's own memory has him put the thing ?thing down at ?place in
 ; ?span, and no act of his on it since: where it was found after is where he left it.
 (define-func left-there (?thing ?place ?span)
-  (bind (any {@self put ?thing ? /at ?place /during ?span /ever}) ?put)
+  (bind (any {@self put ?thing ? /(at ?place) /(during ?span) /ever}) ?put)
   (bind (is-belief ?put) ?left)
   (if ?left
       (then (for-each ?since (every {@self ? ?thing /ever})
@@ -193,7 +193,7 @@
           (bind (concat ?labels ?label) ?labels)
           (bind [] ?adopted)
           (if (not (is-chain-label ?label))
-              (then (bind (concat (every {? ?label ? /ever /sources ?line}) (every {? ?label ? /not /ever /sources ?line}))
+              (then (bind (concat (every {? ?label ? /ever /(sources ?line)}) (every {? ?label ? /not /ever /(sources ?line)}))
                           ?adopted)))
           (bind (concat ?claims (flip (empty ?adopted) (known-by-line ?line ?label) ?adopted)) ?claims))))
   ?claims)

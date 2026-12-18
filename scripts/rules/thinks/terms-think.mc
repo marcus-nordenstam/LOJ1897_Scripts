@@ -20,9 +20,9 @@
 ; he knows his demand met by the coins he was handed, within the window, counted as he asked. His
 ; terms are met, and end.
 (think learn-terms-paid
-  (role ?victim {@self terms ?victim (consequence -{?victim pay @self <a-coin-pile ?count> /succ /during ?window} ?outcome ?deadline)}:?terms
-    (when (and (any {@self receive ?victim /succ /during ?window}):?receive
-               (any {@self pocket-coins ? /succ /caused_by ?receive}):?pocket-coins
+  (role ?victim {@self terms ?victim (consequence -{?victim pay @self <a-coin-pile ?count> /succ /(during ?window)} ?outcome ?deadline)}:?terms
+    (when (and (any {@self receive ?victim /succ /(during ?window)}):?receive
+               (any {@self pocket-coins ? /succ /(caused_by ?receive)}):?pocket-coins
                (matches ?pocket-coins.target <a-coin-pile ?count>)))
     (effects (end-belief ?terms))))
 

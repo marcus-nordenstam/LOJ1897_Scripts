@@ -411,7 +411,7 @@
   (bb-public-write-rec ?talk bbk-roster @self /(standing in))
   (if (unsubstantial (any {?talk participant @self}))
       (then
-        (begin-belief {?talk participant @self /caused_by ?act})))
+        (begin-belief {?talk participant @self /(caused_by ?act)})))
   (if (unsubstantial (any {?talk venue ?}))
       (then (begin-belief {?talk venue (talk-venue ?talk ?act.target)})))
   (report-matter ?talk))
@@ -615,7 +615,7 @@
   (and (visible ?man)
        (neq (spatial ?man space) (place-of ?busy.target))
        (or (and (is-belief ?dwell) (< (elapsed /seconds ?dwell) (elapsed /seconds ?busy)))
-           (empty (every {?man ? ? /during ?since ?now} (where (is-act @o)))))))
+           (empty (every {?man ? ? /(during ?since ?now)} (where (is-act @o)))))))
 
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
 ; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned
@@ -631,7 +631,7 @@
              (not (business-with ?SAY ?man)))
         (then
           (end-belief {@self obligation {@self hail ?man} ?man})
-          (begin-belief {@self obligation {@self hail ?man} ?man /caused_by ?SAY})))))
+          (begin-belief {@self obligation {@self hail ?man} ?man /(caused_by ?SAY)})))))
 
 ; (business-with ?SAY ?man) - the business the busy line ?SAY names is done to ?man.
 (define-func business-with (?SAY ?man)
@@ -883,7 +883,7 @@
 (define-func episode-asked (?fact)
   (bind ?fact.label ?label)
   (bind (flip (is-object (place-of ?fact)) (place-of ?fact) @nothing) ?place)
-  {?fact.subject /past ?label ?fact.target /at ?place})
+  {?fact.subject /past ?label ?fact.target /(at ?place)})
 
 ; (asked-in ?question) - what the question func ?question asks after: the clause of the description its
 ; search takes, what the search it is asked of asks after (when-began's (reckoned-time (any {..}))), else
@@ -1156,7 +1156,7 @@
 (define-func remarked-in (?talk)
   (bind @false ?remarked)
   (for-each ?smalltalk (every {@self smalltalk ? ?talk /ever})
-    (if (substantial (any {@self SAY (msg /smalltalk ?..) ? /succ /caused_by ?smalltalk}))
+    (if (substantial (any {@self SAY (msg /smalltalk ?..) ? /succ /(caused_by ?smalltalk)}))
         (then (bind @true ?remarked) (break))))
   ?remarked)
 
@@ -1341,7 +1341,7 @@
         (then
           (bind ?content.label ?label)
           (bind @nothing ?told)
-          (if (not (is-chain-label ?label)) (then (bind (any {? ?label ? /ever /sources ?line}) ?told)))
+          (if (not (is-chain-label ?label)) (then (bind (any {? ?label ? /ever /(sources ?line)}) ?told)))
           (if (and (is-belief ?told) (or (unsubstantial ?fact) (learned-before ?fact ?told)))
               (then (bind ?told ?fact))))))
   ?fact)
@@ -1446,7 +1446,7 @@
   (bind @nothing ?strongest)
   (bind 0.0 ?most)
   (bind ?fact.target ?befallen)
-  (for-each ?emotion (every {@self emotion ? ? /caused_by ?fact})
+  (for-each ?emotion (every {@self emotion ? ? /(caused_by ?fact)})
     (bind ?emotion.target ?kind)
     (if (and (neq ?kind surprise)
              (not (learned-before ?emotion ?line))
@@ -1482,7 +1482,7 @@
                 (bind ?told.target ?target)
                 (bind (start-time ?when) ?start)
                 (bind (end-time ?when) ?end)
-                (bind {@self ?label ?target /not /i ?start ?end} ?denied)
+                (bind {@self ?label ?target /not /(i ?start ?end)} ?denied)
                 (bind (head ?against) ?instead)
                 (bind (flip (says-so ?instead)
                             (msg /utterable /reply (formulaic accused-denial ?denied ?instead))
@@ -1574,7 +1574,7 @@
   (bind (start-time ?held) ?start)
   (bind (end-time ?held) ?end)
   (flip (and (unknown ?told.label) (is-object ?place))
-        {?subject ?unsaid ?unsaid ?unsaid /at ?place /i ?start ?end}
+        {?subject ?unsaid ?unsaid ?unsaid /(at ?place) /(i ?start ?end)}
         ?held))
 
 ; (grantable ?told) - the claim ?told, one @self took in from a line, is one he cannot test - not of
@@ -1599,14 +1599,14 @@
         (bind ?told.label ?label)
         (bind (flip (unknown ?told.target) ? ?told.target) ?target)
         (bind (flip (unknown ?told.auxiliary) ? ?told.auxiliary) ?auxiliary)
-        (bind (concat ?bearing (every {?subject ?label ?target ?auxiliary /during ?when /maybe-during} /(limit k-memories-weighed)))
+        (bind (concat ?bearing (every {?subject ?label ?target ?auxiliary /(during ?when) /maybe-during} /(limit k-memories-weighed)))
               ?bearing)))
   (if (and (unknown ?told.label) (is-object ?place))
       (then (cond (case (says-so ?told)
-                        (bind (concat ?bearing (every {?subject ? ? /at ?place /during ?when} /(limit k-memories-weighed)))
+                        (bind (concat ?bearing (every {?subject ? ? /(at ?place) /(during ?when)} /(limit k-memories-weighed)))
                               ?bearing))
                   (else
-                    (for-each ?then (every {?subject ? ? /during ?when} /(limit k-memories-weighed))
+                    (for-each ?then (every {?subject ? ? /(during ?when)} /(limit k-memories-weighed))
                       (if (apart-places ?place (place-of ?then)) (then (bind (concat ?bearing ?then) ?bearing))))))))
   (for-each ?belief ?bearing
     (if (and (says-so ?belief) (learned-before ?belief ?line)) (then (bind ?belief ?held) (break))))
@@ -1645,7 +1645,7 @@
 (define-func flirted-in (?talk)
   (bind @false ?flirted)
   (for-each ?flirt (every {@self flirt ? ?talk /ever})
-    (if (substantial (any {@self SAY (formulaic compliment) ? /succ /caused_by ?flirt}))
+    (if (substantial (any {@self SAY (formulaic compliment) ? /succ /(caused_by ?flirt)}))
         (then (bind @true ?flirted) (break))))
   ?flirted)
 
@@ -1659,8 +1659,8 @@
 ; What ?who was doing within k-reckoning-lookback-hours of ?episode's start, before or after it: his acts
 ; there, each the top of its chain.
 (define-func episodes-around (?who ?episode)
-  (top-acts <{?who ? ? /during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
-                                         (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h)))
+  (top-acts <{?who ? ? /(during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
+                                         (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h))))
              /maybe-during}>:@o))
 
 ; (reckoned-time ?episode) - when @self says ?episode began, as a beat says it, the time and the episode:

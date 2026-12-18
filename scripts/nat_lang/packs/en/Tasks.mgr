@@ -362,7 +362,7 @@
 :: realize-only
 .
 "light $where(OUT_OF)"
-{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
 :: realize-only
 .
 "light $lamp(NP)"

@@ -112,7 +112,7 @@
 :: realize-only
 .
 "$where(OUT_OF) 가로등을 켜러"
-{$who(NP) /past LIGHT $lamp(NP) /at $where(OUT_OF)}
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
 :: realize-only
 .
 "$lamp(NP) ++{을|를} 켜러"

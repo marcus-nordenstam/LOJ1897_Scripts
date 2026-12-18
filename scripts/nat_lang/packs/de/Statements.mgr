@@ -38,11 +38,11 @@
 .
 
 " $my(PRONOUN) $rel(REL) $verb(VERB|sein) $value(NP) "
-{$my(PRONOUN) /riders $verb(VERB|sein) $rel(REL) $value(NP)}
+{$my(PRONOUN) /(riders $verb(VERB|sein)) $rel(REL) $value(NP)}
 .
 
 " $sub_np(NP) $verb(VERB|lieben) $value(NP) "
-{$sub_np(NP) /riders $verb(VERB|lieben) love $value(NP)} .
+{$sub_np(NP) /(riders $verb(VERB|lieben)) love $value(NP)} .
 
 " $sub_np(NP) mag $value(NP) "
 {$sub_np(NP) /pres emotion affection $value(NP)} .
@@ -75,28 +75,28 @@ $form(FORM)
 .
 
 " $where(AT_PLACE) $verb(VERB|liegen) $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|liegen) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|liegen)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|finden) $obj(NP|/form|acc) $where(AT_PLACE) "
-{$sub_np(NP) /riders $verb(VERB|finden) DISCOVER $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) /(riders $verb(VERB|finden)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only elaborated
 .
 " $sub_np(NP) $verb(VERB|finden) $obj(NP|/form|acc) "
-{$sub_np(NP) /riders $verb(VERB|finden) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|finden)) DISCOVER $obj(NP)}
 :: realize-only
 .
 " da $verb(VERB|liegen) $obj(NP) "
-{$sub_np(NP) /riders $verb(VERB|liegen) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|liegen)) DISCOVER $obj(NP)}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|stoßen) auf $obj(NP|/form|acc) "
-{$sub_np(NP) /riders $verb(VERB|stoßen) DISCOVER $obj(NP)}
+{$sub_np(NP) /(riders $verb(VERB|stoßen)) DISCOVER $obj(NP)}
 :: realize-only elaborated
 .
 
 " $sub_np(NP) $verb(VERB|zünden) $obj(NP|/form|acc) $where(AT_PLACE) an "
-{$sub_np(NP) LIGHT $obj(NP) /at $where(AT_PLACE)}
+{$sub_np(NP) LIGHT $obj(NP) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|zünden) $obj(NP|/form|acc) an "
@@ -105,28 +105,28 @@ $form(FORM)
 .
 
 "$sub_np(NP) $verb(VERB|sein) $height(KIND|/isa|height)"
-{$sub_np(NP) /riders $verb(VERB|sein) height $height(KIND|/isa|height)}
+{$sub_np(NP) /(riders $verb(VERB|sein)) height $height(KIND|/isa|height)}
 :: realize-only
 .
 "$sub_np(NP) $verb(VERB|hinken)"
-{$sub_np(NP) /riders $verb(VERB|hinken) gait limping}
+{$sub_np(NP) /(riders $verb(VERB|hinken)) gait limping}
 :: realize-only
 .
 "$sub_np(NP) $verb(VERB|schlurfen)"
-{$sub_np(NP) /riders $verb(VERB|schlurfen) gait shuffling}
+{$sub_np(NP) /(riders $verb(VERB|schlurfen)) gait shuffling}
 :: realize-only
 .
 "$sub_np(NP) $verb(VERB|torkeln)"
-{$sub_np(NP) /riders $verb(VERB|torkeln) gait drunken-stagger}
+{$sub_np(NP) /(riders $verb(VERB|torkeln)) gait drunken-stagger}
 :: realize-only
 .
 "$sub_np(NP) $verb(VERB|gehen) $gait(KIND|/isa|gait)"
-{$sub_np(NP) /riders $verb(VERB|gehen) gait $gait(KIND|/isa|gait)}
+{$sub_np(NP) /(riders $verb(VERB|gehen)) gait $gait(KIND|/isa|gait)}
 :: realize-only
 .
 
 " $sub_np(NP) $verb(VERB|gehen) gerade $route(ROUTE|/form|acc) hinauf ++, zu $dest(NP|/form|dat) "
-{$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)}
+{$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
 :: realize-only progressive
 .
 " $act(ST) ++, $first(SCENE) "
@@ -138,7 +138,7 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|gehen) gerade $route(ROUTE|/form|acc) hinauf ++, um $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /at $route(ROUTE)} $purpose(PURPOSE))
+(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $sub_np(NP) $verb(VERB|gehen) zu $dest(NP|/form|dat) ++, um $purpose(PURPOSE) "
@@ -154,27 +154,27 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|kommen) aus $from(OUT_OF|/form|dat) auf $dest(ROUTE|/form|acc) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|treten) aus $from(OUT_OF|/form|dat) auf $dest(ROUTE|/form|acc) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /at $from(OUT_OF)}
+{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|biegen) in $dest(ON_WAY|/form|acc) ein "
-{$sub_np(NP) /past WALK $dest(ON_WAY) /at $from(ROUTE)}
+{$sub_np(NP) /past WALK $dest(ON_WAY) /(at $from(ROUTE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|gehen) in $dest(OUT_OF|/form|acc) "
-{$sub_np(NP) /past WALK $dest(OUT_OF) /at $from(ROUTE)}
+{$sub_np(NP) /past WALK $dest(OUT_OF) /(at $from(ROUTE))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|kommen) aus $from(OUT_OF|/form|dat) "
-{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|treten) aus $from(OUT_OF|/form|dat) "
-{$sub_np(NP) /past go-to @nothing /at $from(OUT_OF)}
+{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
 :: realize-only colloquial
 .
 " $sub_np(NP) $verb(VERB|biegen) in $dest(ROUTE|/form|acc) ein "
@@ -186,7 +186,7 @@ $form(FORM)
 :: realize-only
 .
 " $sub_np(NP) $act(DONE_TASK) $where(AT_PLACE) "
-{$sub_np(NP) /past $act(DONE_TASK) /at $where(AT_PLACE)}
+{$sub_np(NP) /past $act(DONE_TASK) /(at $where(AT_PLACE))}
 :: realize-only
 .
 " $sub_np(NP) $act(DONE_TASK) "

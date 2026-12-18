@@ -300,13 +300,13 @@
       (then
         (bind (place-of ?claim) ?place)
         (bind (what-interval ?claim) ?when)
-        (bind (every {? ? ? /at ?place /during ?when} /(limit k-memories-weighed)) ?held)
+        (bind (every {? ? ? /(at ?place) /(during ?when)} /(limit k-memories-weighed)) ?held)
         (bind ?claim.subject ?subject)
         (if (is-object ?subject)
-            (then (for-each ?was (every {?subject ? ? /during ?when} /(limit k-memories-weighed))
+            (then (for-each ?was (every {?subject ? ? /(during ?when)} /(limit k-memories-weighed))
                     (bind (place-of ?was) ?where)
                     (if (is-object ?where)
-                        (then (bind (concat ?held (every {? ? ? /at ?where /during (what-interval ?was)} /(limit k-memories-weighed))) ?held))))))
+                        (then (bind (concat ?held (every {? ? ? /(at ?where) /(during (what-interval ?was))} /(limit k-memories-weighed))) ?held))))))
         (for-each ?each ?held
           (bind ?each.subject ?other)
           (if (and (is-object ?other) (neq ?other @self) (neq ?other ?subject) (not (holds-item ?hearers ?other))
@@ -384,7 +384,7 @@
           (bind (place-of ?crime) ?place)
           (bind (seconds k-elsewhen-days d) ?shift)
           (bind (interval (start-time ?crime) (end-time ?crime)) ?when)
-          (for-each ?seen (knows-every ?listener {@self ? ? /at ?place /during (crime-span ?crime) /maybe-during})
+          (for-each ?seen (knows-every ?listener {@self ? ? /(at ?place) /(during (crime-span ?crime)) /maybe-during})
             (if (and (neq (start-time ?seen) ?) (neq (end-time ?seen) ?))
                 (then
                   (bind ?seen.label ?label)
@@ -393,7 +393,7 @@
                   (bind (- (start-time ?seen) ?shift) ?start)
                   (bind (- (end-time ?seen) ?shift) ?end)
                   (bind (interval ?start ?end) ?then)
-                  (bind (concat ?excuses [[?then {@self ?label ?target ?auxiliary /at ?place /i ?start ?end}]]) ?excuses))))
+                  (bind (concat ?excuses [[?then {@self ?label ?target ?auxiliary /(at ?place) /(i ?start ?end)}]]) ?excuses))))
           (for-each-row day_parts /(part ?band)
             (if (part-during ?band ?when)
                 (then (bind (concat ?excuses [[{@self frequent ?place ?band}]]) ?excuses)))))))
@@ -408,7 +408,7 @@
   (bind (crime-span ?crime) ?span)
   (bind @false ?seen)
   (if (is-object ?place)
-      (then (for-each ?there (every {? ? ? /at ?place /during ?span} /(limit k-memories-weighed))
+      (then (for-each ?there (every {? ? ? /(at ?place) /(during ?span)} /(limit k-memories-weighed))
               (bind ?there.subject ?witness)
               (if (and (is-object ?witness) (neq ?witness @self) (neq ?witness ?listener) (neq ?witness ?crime.target)
                        (not (empty (placed-at (seen-by ?witness @self ?span) ?place))))
@@ -530,7 +530,7 @@
   (not (matches ?line (msg @nothing))))
 
 ; (whereabouts-said ?line) - the clause ?line says that puts someone at a place, a bare place answering
-; "where was he": {him @unknown @unknown /at <place>}; @nothing when it says none.
+; "where was he": {him @unknown @unknown /(at <place>)}; @nothing when it says none.
 (define-func whereabouts-said (?line)
   (bind @nothing ?where)
   (for-each ?clause (said-clauses ?line)
@@ -548,7 +548,7 @@
   (bind ?where.auxiliary ?auxiliary)
   (bind (start-time ?where) ?start)
   (bind (end-time ?where) ?end)
-  (msg-keeping ?line (flip (whole-facts ?line) [{?subject ?label ?target ?auxiliary /at ?place /i ?start ?end}] [?place])))
+  (msg-keeping ?line (flip (whole-facts ?line) [{?subject ?label ?target ?auxiliary /(at ?place) /(i ?start ?end)}] [?place])))
 
 ; (shaded-line ?line ?costly) - ?line with each stance or bond it says of the beliefs ?costly shaded:
 ; the stance stepped toward nothing, the bond to an acquaintance (shade-stance); @nothing when it says
