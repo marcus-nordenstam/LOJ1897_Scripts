@@ -6,7 +6,7 @@
   (after-seconds k-talk-settle-grace-s)
   (bind (bb-any ?hail bbk-talk) ?talk)
   (when (and (substantial ?talk)
-             (eq (bb-public-read-rec ?talk bbk-hail ?partner hailer) @self)
+             (eq (bb-public-read-rec ?talk bbk-hail ?partner /hailer) @self)
              (empty (every {@self hail ?partner /pres}))))
   (effects
     (debug-print "talk-invariant F4 HAIL-RECORD-OUTLIVES: @self's hail of ?partner ended, yet its record stands in ?talk")

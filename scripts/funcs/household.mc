@@ -38,7 +38,7 @@
 
 ; (join-household ?household ?role) - @self is a member of ?household, as ?role.
 (define-func join-household (?household ?role)
-  (bb-public-write-rec ?household bbk-member @self (/role ?role /claim (cook-claim-of ?role)))
+  (bb-public-write-rec ?household bbk-member @self /(role ?role) /(claim (cook-claim-of ?role)))
   (begin-belief {@self member-of ?household}))
 
 ; (leave-household ?household) - @self is a member of ?household no more, nor its cook.

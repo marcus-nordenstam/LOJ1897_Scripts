@@ -32,4 +32,4 @@
 ; (standing-in ?talk ?participant) - ?participant's standing on ?talk's board: in, or @fail when he
 ; is not on it.
 (define-func standing-in (?talk ?participant)
-  (bb-public-read-rec ?talk bbk-roster ?participant standing))
+  (bb-public-read-rec ?talk bbk-roster ?participant /standing))

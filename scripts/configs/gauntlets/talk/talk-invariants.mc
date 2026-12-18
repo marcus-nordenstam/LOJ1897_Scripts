@@ -304,8 +304,8 @@
   (check (substantial (any {@self hail ?partner})))
   (bind (what-talk @self) ?talk)
   (if (unsubstantial ?talk) (then (bind (new-talk) ?talk)))
-  (bb-public-write-rec ?talk bbk-roster @self (/standing in))
-  (bb-public-write-rec ?talk bbk-roster ?partner (/standing in))
+  (bb-public-write-rec ?talk bbk-roster @self /(standing in))
+  (bb-public-write-rec ?talk bbk-roster ?partner /(standing in))
   (setup-implant-act {@self take-up ?partner} (inv-ago 60) /succ)
   (bind (any {@self take-up ?partner /succ /ever}) ?take-up)
   (setup-as-of (inv-ago 50)
@@ -345,16 +345,16 @@
 (define-func inv-selftest-i3 (?who)
   (enter-mind ?who)
   (new-talk): ?talk
-  (bb-public-write-rec ?talk bbk-roster @self (/standing in))
+  (bb-public-write-rec ?talk bbk-roster @self /(standing in))
   (exit-mind))
 
 ; (inv-selftest-i4 ?who) - I4: ?who is on two talks' boards at once.
 (define-func inv-selftest-i4 (?who)
   (enter-mind ?who)
   (new-talk): ?first
-  (bb-public-write-rec ?first bbk-roster @self (/standing in))
+  (bb-public-write-rec ?first bbk-roster @self /(standing in))
   (new-talk): ?second
-  (bb-public-write-rec ?second bbk-roster @self (/standing in))
+  (bb-public-write-rec ?second bbk-roster @self /(standing in))
   (exit-mind))
 
 ; (inv-selftest-i4-undo ?who) - once I4 is counted, ?who comes off the boards of the talks only he is

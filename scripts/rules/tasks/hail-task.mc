@@ -107,7 +107,7 @@
   (if (substantial ?talk)
       (then
         (for-each ?hailed (bb-public-members ?talk bbk-hail)
-          (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed hailer) @self)
+          (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed /hailer) @self)
               (then (bb-public-clear-rec ?talk bbk-hail ?hailed)))))))
 
 ; (hail-accepted ?partner) - ?partner took up @self's hail of him - by answering it, or by hailing

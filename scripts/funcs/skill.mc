@@ -14,19 +14,19 @@
 
 ; (ebbed-practice ?domain) - @self's practice in ?domain, ebbed to now; 0 for none.
 (define-func ebbed-practice (?domain)
-  (bind (bb-read-rec @self bbk-practice ?domain accum) ?accum)
+  (bind (bb-read-rec @self bbk-practice ?domain /accum) ?accum)
   (cond (case (unsubstantial ?accum) 0.0)
         (else (* ?accum
                  (pow k-skill-retention-per-day
-                      (/ /float (elapsed /seconds /float (bb-read-rec @self bbk-practice ?domain at))
+                      (/ /float (elapsed /seconds /float (bb-read-rec @self bbk-practice ?domain /at))
                          (seconds 1 d)))))))
 
 ; (keep-practice ?domain ?accum) - ?accum is @self's practice in ?domain from now, and he holds the
 ; rung it clears: a crossing ends the rung he held and begins the new one.
 (define-func keep-practice (?domain ?accum)
-  (bind (bb-read-rec @self bbk-practice ?domain rung) ?held)
+  (bind (bb-read-rec @self bbk-practice ?domain /rung) ?held)
   (bind (skill-rung ?accum ?held (- (count k-skill-rungs) 1)) ?rung)
-  (bb-write-rec @self bbk-practice ?domain (/accum ?accum /at (time seconds) /rung ?rung))
+  (bb-write-rec @self bbk-practice ?domain /(accum ?accum) /(at (time seconds)) /(rung ?rung))
   (if (neq ?rung ?held)
       (then (if (substantial ?held)
                 (then (end-belief {@self skill-level ?domain ?held} /(salience unforgettable))))

@@ -32,7 +32,7 @@
 ; and that presses him on the crime ?crime (pressed-by, funcs/links.mc), or @nothing.
 (define-func pressing-line (?talk ?man ?crime)
   (bind @nothing ?pressing)
-  (for-each ?line (bb-public-read-keys ?talk bbk-line (/reply owed))
+  (for-each ?line (bb-public-read-keys ?talk bbk-line /(reply owed))
     (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self) (pressed-by ?line ?crime))
         (then (bind ?line ?pressing) (break))))
   ?pressing)

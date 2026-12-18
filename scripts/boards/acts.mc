@@ -4,11 +4,11 @@
 ; INVENT-ALIAS's bbk-alias, the STACK acts' bbk-from-stack, WALK's bbk-closest, bbk-stalled and
 ; bbk-steer, and bbk-closing, which WALK writes on the go-to that sent it.
 ; ----------------------------------------------------------------------------
-(bb-key bbk-created (/scope private) (/shape single))
-(bb-key bbk-name (/scope private) (/shape single))
-(bb-key bbk-alias (/scope private) (/shape single))
-(bb-key bbk-from-stack (/scope private) (/shape single))
-(bb-key bbk-closest (/scope private) (/shape single))
-(bb-key bbk-stalled (/scope private) (/shape single))
-(bb-key bbk-steer (/scope private) (/shape single))
-(bb-key bbk-closing (/scope private) (/shape single))
+(bb-key bbk-created /(scope private) /(shape single))
+(bb-key bbk-name /(scope private) /(shape single))
+(bb-key bbk-alias /(scope private) /(shape single))
+(bb-key bbk-from-stack /(scope private) /(shape single))
+(bb-key bbk-closest /(scope private) /(shape single))
+(bb-key bbk-stalled /(scope private) /(shape single))
+(bb-key bbk-steer /(scope private) /(shape single))
+(bb-key bbk-closing /(scope private) /(shape single))

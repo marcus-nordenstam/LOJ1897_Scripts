@@ -105,9 +105,9 @@
       (then (bind (new-talk) ?talk)))
   (if (substantial ?talk)
       (then
-        (bb-public-write-rec ?talk bbk-line ?SAY [])
+        (bb-public-write-rec ?talk bbk-line ?SAY)
         (if ?opening
-            (then (bb-public-write-rec ?talk bbk-hail ?audience (/hailer @self /state hailed /line ?SAY))))))
+            (then (bb-public-write-rec ?talk bbk-hail ?audience /(hailer @self) /(state hailed) /(line ?SAY))))))
   ?talk)
 
 ; (log-said ?SAY ?audience) - the line ?SAY, said by @self to ?audience to its end, is logged in the

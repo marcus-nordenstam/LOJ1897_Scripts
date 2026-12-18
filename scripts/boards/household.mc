@@ -7,6 +7,6 @@
 ; world lets the household go, when its last member has left it or died.
 ; ----------------------------------------------------------------------------
 
-(bb-key bbk-member (/scope public) (/shape map) (/fields role claim) (/lifetime host))
-(bb-key bbk-cook (/scope public) (/shape single) (/lifetime host))
-(bb-key bbk-home (/scope public) (/shape single) (/lifetime host) (/lasts-while bbk-member))
+(bb-key bbk-member /(scope public) /(shape map) /(fields role claim) /(lifetime host))
+(bb-key bbk-cook /(scope public) /(shape single) /(lifetime host))
+(bb-key bbk-home /(scope public) /(shape single) /(lifetime host) /(lasts-while bbk-member))

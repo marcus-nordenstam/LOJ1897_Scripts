@@ -173,7 +173,7 @@
   (bind @nothing ?found)
   (for-each ?talk (cond (case (eq ?hailed @self) (bb-public-every ? bbk-hail @self))
                         (else (bb-public-every ? bbk-hail ?hailed /known)))
-    (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed hailer) ?hailer)
+    (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed /hailer) ?hailer)
         (then (bind ?talk ?found) (break))))
   ?found)
 
@@ -193,14 +193,14 @@
 (define-func hail-state (?hailer ?hailed)
   (bind (hail-talk ?hailer ?hailed) ?talk)
   (cond (case (unsubstantial ?talk) @nothing)
-        (else (bb-public-read-rec ?talk bbk-hail ?hailed state))))
+        (else (bb-public-read-rec ?talk bbk-hail ?hailed /state))))
 
 ; (set-hail-state ?hailer ?state) - @self answers ?hailer's hail of him: its record says ?state, taken
 ; or turned-down. A hail that no longer stands has no record to answer.
 (define-func set-hail-state (?hailer ?state)
   (bind (hail-talk ?hailer @self) ?talk)
   (if (substantial ?talk)
-      (then (bb-public-write-rec ?talk bbk-hail @self (/state ?state)))))
+      (then (bb-public-write-rec ?talk bbk-hail @self /(state ?state)))))
 
 ; (hail-line ?hailer ?hailed) - the opening ?hailer hailed ?hailed with, as @self holds it, or
 ; @nothing when no hail of his stands or @self did not hear it.
@@ -208,12 +208,12 @@
   (bind (hail-talk ?hailer ?hailed) ?talk)
   (bind @nothing ?line)
   (if (substantial ?talk)
-      (then (bind (bb-public-read-rec ?talk bbk-hail ?hailed line) ?line)))
+      (then (bind (bb-public-read-rec ?talk bbk-hail ?hailed /line) ?line)))
   (flip (is-belief ?line) ?line @nothing))
 
 ; (hailed-in ?talk) - @self is hailed in ?talk and has not answered.
 (define-func hailed-in (?talk)
-  (eq (bb-public-read-rec ?talk bbk-hail @self state) hailed))
+  (eq (bb-public-read-rec ?talk bbk-hail @self /state) hailed))
 
 ; (hailing ?partner) - a hail of @self's stands on ?partner, answered or not.
 (define-func hailing (?partner)
@@ -382,7 +382,7 @@
 
 ; (hailer-in ?talk) - the man hailing @self in ?talk, as its record of him says, or @nothing.
 (define-func hailer-in (?talk)
-  (flip (hailed-in ?talk) (bb-public-read-rec ?talk bbk-hail @self hailer) @nothing))
+  (flip (hailed-in ?talk) (bb-public-read-rec ?talk bbk-hail @self /hailer) @nothing))
 
 ; (hail-taken ?hailer ?hailed) - ?hailed answered ?hailer's hail, or hails him back in the talk it stands in.
 (define-func hail-taken (?hailer ?hailed)
@@ -408,7 +408,7 @@
   (for-each ?old (bb-public-every ? bbk-roster @self)
     (check (or (eq ?old ?talk) (not (in-talk @self ?old)))
            "add-participant: a man came into a talk while a participant of another"))
-  (bb-public-write-rec ?talk bbk-roster @self (/standing in))
+  (bb-public-write-rec ?talk bbk-roster @self /(standing in))
   (if (unsubstantial (any {?talk participant @self}))
       (then
         (begin-belief {?talk participant @self /caused_by ?act})))
@@ -653,7 +653,7 @@
 ; (reply-owed-in ?talk ?man) - the record of a line ?man said to @self in ?talk says he owes it a reply.
 (define-func reply-owed-in (?talk ?man)
   (bind @false ?owed)
-  (for-each ?line (bb-public-read-keys ?talk bbk-line (/reply owed))
+  (for-each ?line (bb-public-read-keys ?talk bbk-line /(reply owed))
     (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self))
         (then (bind @true ?owed) (break))))
   ?owed)
@@ -1257,7 +1257,7 @@
 ; is tested again: once its talk leaves no reference unsaid it is heard again for what waited in
 ; it, and its record says what it waits on now, or nothing.
 (define-func settle-heard-line (?talk ?line ?was)
-  (bind (eq (bb-public-read-rec ?talk bbk-line ?line reply) owed) ?owed)
+  (bind (eq (bb-public-read-rec ?talk bbk-line ?line /reply) owed) ?owed)
   (bind (line-wait ?line ?owed) ?wait)
   (bind (waits-on-identity ?was) ?was-identity)
   (if (and (substantial ?was) (not ?was-identity)
@@ -1266,7 +1266,7 @@
         (rehear-line ?line)
         (bind (line-wait ?line ?owed) ?wait)))
   (if (flip (waits-on-identity ?wait) (not ?was-identity) (or ?was-identity (neq ?wait ?was)))
-      (then (bb-public-write-rec ?talk bbk-line ?line (/waits-on ?wait)))))
+      (then (bb-public-write-rec ?talk bbk-line ?line /(waits-on ?wait)))))
 
 ; (waits-on-identity ?wait) - the wait ?wait a line's record holds is on which man the line told
 ; of, not on a reference its talk leaves unsaid.
@@ -1276,10 +1276,10 @@
 ; (settle-line-to-me ?talk ?line) - the line ?line of ?talk, said to @self, is owed and waits for
 ; nothing more.
 (define-func settle-line-to-me (?talk ?line)
-  (if (substantial (bb-public-read-rec ?talk bbk-line ?line reply))
-      (then (bb-public-write-rec ?talk bbk-line ?line (/reply @nothing))))
-  (if (substantial (bb-public-read-rec ?talk bbk-line ?line waits-on))
-      (then (bb-public-write-rec ?talk bbk-line ?line (/waits-on @nothing)))))
+  (if (substantial (bb-public-read-rec ?talk bbk-line ?line /reply))
+      (then (bb-public-write-rec ?talk bbk-line ?line /(reply @nothing))))
+  (if (substantial (bb-public-read-rec ?talk bbk-line ?line /waits-on))
+      (then (bb-public-write-rec ?talk bbk-line ?line /(waits-on @nothing)))))
 
 ; (settle-lines-to-me ?talk) - every line of ?talk said to @self is owed and waits for nothing more:
 ; he is leaving it.
@@ -1294,7 +1294,7 @@
   (bind @false ?wanted)
   (if (substantial ?talk)
       (then
-        (for-each ?line (bb-public-read-keys ?talk bbk-line (/waits-on ?reference))
+        (for-each ?line (bb-public-read-keys ?talk bbk-line /(waits-on ?reference))
           (if (and (eq ?line.subject ?speaker) (eq ?line.auxiliary @self))
               (then (bind @true ?wanted) (break))))))
   ?wanted)
@@ -1311,8 +1311,8 @@
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (eq ?line.auxiliary @self)
               (then
-                (bind (bb-public-read-rec ?talk bbk-line ?line waits-on) ?was)
-                (bind (eq (bb-public-read-rec ?talk bbk-line ?line reply) owed) ?owed)
+                (bind (bb-public-read-rec ?talk bbk-line ?line /waits-on) ?was)
+                (bind (eq (bb-public-read-rec ?talk bbk-line ?line /reply) owed) ?owed)
                 (cond (case (not (in-talk ?line.subject ?talk)) (settle-line-to-me ?talk ?line))
                       (case (or ?owed (substantial ?was)) (settle-heard-line ?talk ?line ?was))))))))
   (for-each ?wonder (every {@self wonder {? means ? ?}})
@@ -1325,7 +1325,7 @@
           (bind ?line.subject ?speaker)
           (if (eq ?line.auxiliary @self)
               (then
-                (bind (bb-public-read-rec ?talk bbk-line ?line waits-on) ?reference)
+                (bind (bb-public-read-rec ?talk bbk-line ?line /waits-on) ?reference)
                 (if (and (substantial ?reference) (not (waits-on-identity ?reference))
                          (none {@self wonder {?speaker means ? ?}}))
                     (then (begin-belief {@self wonder {?speaker means ?reference ?}})))))))))
@@ -1804,7 +1804,7 @@
         ?talk)
   (if (and (substantial ?talk) (not (in-talk @self ?talk)))
       (then
-        (bb-public-write-rec ?talk bbk-roster @self (/standing in))
+        (bb-public-write-rec ?talk bbk-roster @self /(standing in))
         (if (hail-taken @self ?npc)
             (then (clear-hail ?npc))))))
 

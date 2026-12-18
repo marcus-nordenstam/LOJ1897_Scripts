@@ -281,9 +281,9 @@
         (wonder-told-identities ?SAY)
         (bind (line-wait ?SAY ?owed) ?wait)
         (if ?owed
-            (then (bb-public-write-rec ?talk bbk-line ?SAY (/reply owed))))
+            (then (bb-public-write-rec ?talk bbk-line ?SAY /(reply owed))))
         (if (substantial ?wait)
-            (then (bb-public-write-rec ?talk bbk-line ?SAY (/waits-on ?wait))))
+            (then (bb-public-write-rec ?talk bbk-line ?SAY /(waits-on ?wait))))
         (bind (and (substantial ?wait) (not (waits-on-identity ?wait))) ?waits)))
   ?waits)
 

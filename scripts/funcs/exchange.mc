@@ -36,7 +36,7 @@
   (bind @nothing ?found)
   (for-each ?exchange (cond (case (eq ?recipient @self) (bb-public-every ? bbk-offer @self))
                             (else (bb-public-every ? bbk-offer ?recipient /known)))
-    (if (eq (bb-public-read-rec ?exchange bbk-offer ?recipient giver) ?giver)
+    (if (eq (bb-public-read-rec ?exchange bbk-offer ?recipient /giver) ?giver)
         (then (bind ?exchange ?found) (break))))
   ?found)
 
@@ -51,14 +51,14 @@
 (define-func exchange-men (?exchange)
   (bind [] ?men)
   (for-each ?recipient (bb-public-members ?exchange bbk-offer)
-    (bind [?recipient (bb-public-read-rec ?exchange bbk-offer ?recipient giver)] ?men)
+    (bind [?recipient (bb-public-read-rec ?exchange bbk-offer ?recipient /giver)] ?men)
     (break))
   ?men)
 
 ; (offer-state ?giver ?recipient) - offered, taken or turned-down; @nothing when no offer stands.
 (define-func offer-state (?giver ?recipient)
   (bind (offer-of ?giver ?recipient) ?exchange)
-  (flip (substantial ?exchange) (bb-public-read-rec ?exchange bbk-offer ?recipient state) @nothing))
+  (flip (substantial ?exchange) (bb-public-read-rec ?exchange bbk-offer ?recipient /state) @nothing))
 
 ; (offered-by ?giver) - an offer of ?giver's to @self stands unanswered.
 (define-func offered-by (?giver)
@@ -70,14 +70,14 @@
   (bind (offer-of ?giver ?recipient) ?exchange)
   (bind @nothing ?line)
   (if (substantial ?exchange)
-      (then (bind (bb-public-read-rec ?exchange bbk-offer ?recipient line) ?line)))
+      (then (bind (bb-public-read-rec ?exchange bbk-offer ?recipient /line) ?line)))
   (flip (is-belief ?line) ?line @nothing))
 
 ; (offer-thing ?giver ?recipient) - what ?giver's offer to ?recipient holds out, or @nothing: none is
 ; on it until his give names it.
 (define-func offer-thing (?giver ?recipient)
   (bind (offer-of ?giver ?recipient) ?exchange)
-  (flip (substantial ?exchange) (bb-public-read-rec ?exchange bbk-offer ?recipient thing) @nothing))
+  (flip (substantial ?exchange) (bb-public-read-rec ?exchange bbk-offer ?recipient /thing) @nothing))
 
 ; (offered-thing ?giver) - what ?giver holds out to @self, or @nothing.
 (define-func offered-thing (?giver)
@@ -87,15 +87,15 @@
 (define-func set-offer-state (?giver ?state)
   (bind (offer-of ?giver @self) ?exchange)
   (if (substantial ?exchange)
-      (then (bb-public-write-rec ?exchange bbk-offer @self (/state ?state)))))
+      (then (bb-public-write-rec ?exchange bbk-offer @self /(state ?state)))))
 
 ; (make-offer ?give ?thing ?recipient ?line) - @self offers ?recipient ?thing, what his give ?give hands
 ; over, by the line ?line said to him; an offer his hail made already (offer-by-hail) is given its thing.
 (define-func make-offer (?give ?thing ?recipient ?line)
   (bind (make-exchange ?give @nothing) ?exchange)
   (if (substantial (offer-of @self ?recipient))
-      (then (bb-public-write-rec ?exchange bbk-offer ?recipient (/thing ?thing)))
-      (else (bb-public-write-rec ?exchange bbk-offer ?recipient (/giver @self /thing ?thing /state offered /line ?line)))))
+      (then (bb-public-write-rec ?exchange bbk-offer ?recipient /(thing ?thing)))
+      (else (bb-public-write-rec ?exchange bbk-offer ?recipient /(giver @self) /(thing ?thing) /(state offered) /(line ?line)))))
 
 ; (offer-by-hail ?partner) - @self's hail of ?partner opened with a give: just as a hail starts a talk, it
 ; starts the exchange, from its first line - the offer is made by that opening in the exchange of the act
@@ -109,7 +109,7 @@
   (if (and (gives-opening ?line) (is-belief ?act) (unsubstantial (offer-of @self ?partner)))
       (then
         (bind (make-exchange ?act @nothing) ?exchange)
-        (bb-public-write-rec ?exchange bbk-offer ?partner (/giver @self /state offered /line ?line)))))
+        (bb-public-write-rec ?exchange bbk-offer ?partner /(giver @self) /(state offered) /(line ?line)))))
 
 ; (clear-offer ?give ?recipient) - @self's give ?give to ?recipient is over: its offer record goes.
 (define-func clear-offer (?give ?recipient)

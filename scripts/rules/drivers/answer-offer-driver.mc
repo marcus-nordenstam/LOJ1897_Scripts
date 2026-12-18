@@ -13,7 +13,7 @@
 
 (driver answer-offer-driver
   (role ?exchange (bb-public-every ?exchange bbk-offer @self)
-    (role ?giver (bb-public-read-rec ?exchange bbk-offer @self giver)
+    (role ?giver (bb-public-read-rec ?exchange bbk-offer @self /giver)
       (when (and (offered-by ?giver) (in-same-talk @self ?giver)))
       (preemptive-or
         (try

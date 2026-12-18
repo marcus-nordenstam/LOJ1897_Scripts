@@ -20,11 +20,11 @@
 ; by a man still on its board that he owes a reply and that waits on nothing, or @nothing: the line he replies to next.
 (define-func owed-line (?talk)
   (bind @nothing ?next)
-  (for-each ?line (bb-public-read-keys ?talk bbk-line (/reply owed))
+  (for-each ?line (bb-public-read-keys ?talk bbk-line /(reply owed))
     (if (and (or (eq ?line.auxiliary @self) (eq ?line.auxiliary ?talk))
              (neq ?line.subject @self)
              (in-talk ?line.subject ?talk)
-             (unsubstantial (bb-public-read-rec ?talk bbk-line ?line waits-on)))
+             (unsubstantial (bb-public-read-rec ?talk bbk-line ?line /waits-on)))
         (then (bind ?line ?next) (break))))
   ?next)
 

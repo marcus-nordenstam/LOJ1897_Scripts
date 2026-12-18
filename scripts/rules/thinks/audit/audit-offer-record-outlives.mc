@@ -6,7 +6,7 @@
   (after-seconds k-talk-settle-grace-s)
   (bind (bb-any (offer-since ?give) bbk-exchange) ?exchange)
   (when (and (substantial ?exchange)
-             (eq (bb-public-read-rec ?exchange bbk-offer ?recipient giver) @self)
+             (eq (bb-public-read-rec ?exchange bbk-offer ?recipient /giver) @self)
              (empty (every {@self give ? ?recipient /pres}))))
   (effects
     (debug-print "OFFER-RECORD-OUTLIVES: @self's give to ?recipient ended, yet its offer record stands in ?exchange")

@@ -20,5 +20,5 @@
   (bind (bb-public-read ?household bbk-cook) ?cc-cook)
   (or (unsubstantial ?cc-cook)
       (and (neq ?cc-cook @self)
-           (> (bb-public-read-rec ?household bbk-member @self claim)
-              (bb-public-read-rec ?household bbk-member ?cc-cook claim)))))
+           (> (bb-public-read-rec ?household bbk-member @self /claim)
+              (bb-public-read-rec ?household bbk-member ?cc-cook /claim)))))

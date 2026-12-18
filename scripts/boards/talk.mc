@@ -12,7 +12,7 @@
 ; over and he clears it.
 ; ----------------------------------------------------------------------------
 
-(bb-key bbk-roster (/scope public) (/shape map) (/fields standing) (/lifetime host))
-(bb-key bbk-line (/scope public) (/shape sequence) (/fields reply waits-on) (/live reply waits-on) (/bound 32)
-        (/lifetime host))
-(bb-key bbk-hail (/scope public) (/shape map) (/fields hailer state line) (/lifetime host))
+(bb-key bbk-roster /(scope public) /(shape map) /(fields standing) /(lifetime host))
+(bb-key bbk-line /(scope public) /(shape sequence) /(fields reply waits-on) /(live reply waits-on) /(bound 32)
+        /(lifetime host))
+(bb-key bbk-hail /(scope public) /(shape map) /(fields hailer state line) /(lifetime host))

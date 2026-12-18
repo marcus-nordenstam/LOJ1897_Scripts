@@ -168,7 +168,7 @@
 (define-func hailing-into (?hailer ?talk)
   (bind @false ?hi-hailing)
   (for-each ?hi-hailed (bb-public-members ?talk bbk-hail)
-    (if (eq (bb-public-read-rec ?talk bbk-hail ?hi-hailed hailer) ?hailer)
+    (if (eq (bb-public-read-rec ?talk bbk-hail ?hi-hailed /hailer) ?hailer)
         (then (bind @true ?hi-hailing) (break))))
   ?hi-hailing)
 

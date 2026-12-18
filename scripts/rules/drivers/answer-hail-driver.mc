@@ -78,7 +78,7 @@
 
 (driver answer-hail-driver
   (role ?talk (bb-public-every ?talk bbk-hail @self)
-    (role ?speaker (bb-public-read-rec ?talk bbk-hail @self hailer)
+    (role ?speaker (bb-public-read-rec ?talk bbk-hail @self /hailer)
       (when (and (hailed-in ?talk) (may-answer ?speaker)))
       (preemptive-or
         (try

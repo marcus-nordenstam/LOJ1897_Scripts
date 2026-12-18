@@ -94,8 +94,8 @@
 ; says a reply is owed.
 (define-func reply-settled (?speaker ?line)
   (bind (said-in ?line) ?talk)
-  (if (and (substantial ?talk) (substantial (bb-public-read-rec ?talk bbk-line ?line reply)))
-      (then (bb-public-write-rec ?talk bbk-line ?line (/reply @nothing)))))
+  (if (and (substantial ?talk) (substantial (bb-public-read-rec ?talk bbk-line ?line /reply)))
+      (then (bb-public-write-rec ?talk bbk-line ?line /(reply @nothing)))))
 
 ; (replied-out-of-order ?line) - @self has already replied to a line said after ?line in the talk
 ; ?line was said in: a reply to ?line now comes out of the order the lines were said in.

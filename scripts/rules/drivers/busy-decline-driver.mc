@@ -11,7 +11,7 @@
 
 (driver busy-decline-driver
   (role ?talk (bb-public-every ?talk bbk-hail @self)
-    (role ?speaker (bb-public-read-rec ?talk bbk-hail @self hailer)
+    (role ?speaker (bb-public-read-rec ?talk bbk-hail @self /hailer)
       (bind (outbids {@self take-up ?speaker}) ?away)
       (when (and (hailed-in ?talk) (may-answer ?speaker) (substantial ?away)
                  (not (in-exclusive-group ?away verbal-act))))

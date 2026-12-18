@@ -6,8 +6,8 @@
 ; act's own board, is the exchange it made; bbk-offered, bbk-reply and bbk-received, on the receive
 ; act's own board, the thing it takes, the response it gives, and that the handover is done.
 ; ----------------------------------------------------------------------------
-(bb-key bbk-offer (/scope public) (/shape map) (/fields giver thing state line) (/lifetime host))
-(bb-key bbk-exchange (/scope private) (/shape single))
-(bb-key bbk-offered (/scope private) (/shape single))
-(bb-key bbk-reply (/scope private) (/shape single))
-(bb-key bbk-received (/scope private) (/shape single))
+(bb-key bbk-offer /(scope public) /(shape map) /(fields giver thing state line) /(lifetime host))
+(bb-key bbk-exchange /(scope private) /(shape single))
+(bb-key bbk-offered /(scope private) /(shape single))
+(bb-key bbk-reply /(scope private) /(shape single))
+(bb-key bbk-received /(scope private) /(shape single))
