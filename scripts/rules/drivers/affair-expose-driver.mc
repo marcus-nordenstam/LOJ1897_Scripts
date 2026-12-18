@@ -45,7 +45,7 @@
                       {@self write-doc ?ltr
                              (msg /written
                                           {?cheater lover @self}
-                                          [/addressee ?betrayed-name /address ?cheater-address /author ?author_name])}))))))
+                                          /(addressee ?betrayed-name) /(address ?cheater-address) /(author ?author_name))}))))))
 
           (try
             (when (latch-eval (chance (* 0.3 ?infidelity-disposition))))

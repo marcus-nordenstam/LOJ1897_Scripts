@@ -44,7 +44,7 @@
                                                  [[applicant ?myName] [home ?myAddress]
                                                   [job-kind ?jk] [org-name ?orgName]
                                                   [job-id ?line] [date ?today]]
-                                                 [/addressee ?orgName /address ?wpAddress])})))))
+                                                 /(addressee ?orgName) /(address ?wpAddress))})))))
 
     (stage
       (effects (bb-clear ?prepare-application bbk-application)

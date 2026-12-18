@@ -16,7 +16,7 @@ decoration account-opener:
   narrative:yes         -> "" :: terse
   *                     -> ""
 
-; Seen: a beat of what the speaker saw another do ([/seen ..]) is said as his seeing it, its act by its
+; Seen: a beat of what the speaker saw another do (/(seen ..)) is said as his seeing it, its act by its
 ; participle - "I spotted a man stepping out of Cooper's Passage" - and how far off he was after it.
 decoration seen-by:
   position: prefix
@@ -43,14 +43,14 @@ decoration seen-far:
 
 ; Said right after a beat's act, before the clock it began at (`position: act`).
 ; Again: a beat of what happened that tells a run told before in the same line, something else
-; between ([/again]): "then she drank claret again about nine".
+; between (/again): "then she drank claret again about nine".
 decoration again:
   position: act
   scope: beat
   again:yes             -> " again"
   *                     -> ""
 
-; Count: a beat of what happened that tells a stretch of one act, nothing between ([/times n]):
+; Count: a beat of what happened that tells a stretch of one act, nothing between (/(times n)):
 ; "she drank claret twice about seven".
 decoration times:
   position: act
@@ -60,7 +60,7 @@ decoration times:
   times:4+              -> " several times"
   *                     -> ""
 
-; Habit suffix: a beat whose run the speaker holds a habit of ([/habitual ..], a merged memory).
+; Habit suffix: a beat whose run the speaker holds a habit of (/(habitual ..), a merged memory).
 decoration habit:
   position: suffix
   scope: beat
@@ -77,7 +77,7 @@ decoration hedge:
   subject:rely          -> ", you may depend on it"
   *                     -> ""
 
-; Certainty suffix: how sure the speaker is of what the line tells - its [/certainty ..] rider, which
+; Certainty suffix: how sure the speaker is of what the line tells - its /(certainty ..) rider, which
 ; a line he would swear to carries none.
 decoration certainty:
   position: suffix
@@ -86,7 +86,7 @@ decoration certainty:
   certainty:maybe       -> ", I think, though I couldn't swear to it"
   *                     -> ""
 
-; Told suffix: what the line tells, he was told and did not see ([/told ..]). A telling hedges
+; Told suffix: what the line tells, he was told and did not see (/(told ..)). A telling hedges
 ; each of its beats on its own, and one hedge at most: told, else how sure.
 decoration told:
   position: suffix

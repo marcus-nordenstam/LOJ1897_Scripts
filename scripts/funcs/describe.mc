@@ -36,7 +36,7 @@
             (bind (concat ?named (said-persons ?description)) ?named))))
     (bind ?named ?pending))
   (cond (case (empty ?descriptions) ?draft)
-        (else (set-msg-rider ?draft descriptions ?descriptions))))
+        (else (set-msg-rider ?draft /(descriptions ?descriptions)))))
 
 ; (described-in ?descriptions ?one) - ?one already has a description among the pairs ?descriptions.
 (define-func described-in (?descriptions ?one)

@@ -14,16 +14,15 @@
 ; (pen-by ?writer ?sentence ?date) - ?sentence as ?writer's hand put it on paper on ?date: dated so and in his
 ; handwriting - the hand's kind and the aspects it is written with.
 (define-func pen-by (?writer ?sentence ?date)
-  (set-msg-rider (set-msg-rider ?sentence dated ?date) handwriting
-    (attr ?writer handwriting)
+  (set-msg-rider (set-msg-rider ?sentence /(dated ?date)) /(handwriting (attr ?writer handwriting)
     (attr ?writer hand-slant) (attr ?writer hand-weight)
     (attr ?writer hand-letter-spacing) (attr ?writer hand-line-spacing)
-    (attr ?writer hand-regularity)))
+    (attr ?writer hand-regularity))))
 
 ; (letter-reader ?msg) - whom @self writes ?msg for: the man he holds by the name its /addressee rider
 ; gives; @nothing for a writing addressed to nobody, or to no man he holds (an org, a notice).
 (define-func letter-reader (?msg)
-  (bind (msg-rider ?msg addressee) ?to)
+  (bind (msg-rider ?msg /addressee) ?to)
   (bind @nothing ?reader)
   (if (substantial ?to)
       (then
@@ -34,12 +33,12 @@
 ; (learn-envelope ?doc ?msg ?date) - @self takes ?doc to be signed, addressed and dated as ?msg's
 ; riders say, and written on ?date. An unsigned or unaddressed document teaches neither.
 (define-func learn-envelope (?doc ?msg ?date)
-  (bind (msg-rider ?msg author) ?signed)
+  (bind (msg-rider ?msg /author) ?signed)
   (if (substantial ?signed)
       (then
         (o human ?signed): ?author
         (begin-belief {?doc author ?author})))
-  (bind (msg-rider ?msg addressee) ?to)
+  (bind (msg-rider ?msg /addressee) ?to)
   (if (substantial ?to)
       (then (begin-belief {?doc addressee ?to})))
   (if (substantial ?date)

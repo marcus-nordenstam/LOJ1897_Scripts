@@ -77,7 +77,7 @@
                     {@self write-doc ?ltr
                            (msg /written
                                         {@self lover ?paramour}
-                                        [/addressee ?paramour_name /address ?her-address /author ?author_name])})))))
+                                        /(addressee ?paramour_name) /(address ?her-address) /(author ?author_name))})))))
 
           ; The monthly writer rate gates the MAKING alone - once a letter exists it is finished off
           ; whatever the roll says, or a half-written affair sits on the desk for ever.

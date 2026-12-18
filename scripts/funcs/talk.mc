@@ -49,10 +49,10 @@
 
 
 ; (voice-sound ?msg) - the sound saying ?msg makes: a shout when it rides a raised voice
-; ([/voice-mod shout]), else speech. Only a behaviour that shouts writes the rider; any other
+; (/(voice-mod shout)), else speech. Only a behaviour that shouts writes the rider; any other
 ; speaker closes on his listener and speaks.
 (define-func voice-sound (?msg)
-  (flip (eq (msg-rider ?msg voice-mod) shout) shout speech))
+  (flip (eq (msg-rider ?msg /voice-mod) shout) shout speech))
 
 ; (in-shouting-distance ?listener) - ?listener would hear @self shout, where he stands.
 (define-func in-shouting-distance (?listener)
@@ -296,11 +296,11 @@
 
 ; (as-reply-to ?msg ?line) - the message ?msg as a reply to the line ?line.
 (define-func as-reply-to (?msg ?line)
-  (set-msg-rider ?msg reply-to ?line))
+  (set-msg-rider ?msg /(reply-to ?line)))
 
 ; (replied-to ?msg) - the line the message ?msg replies to, as it carries it, or @nothing.
 (define-func replied-to (?msg)
-  (bind (msg-rider ?msg reply-to) ?replied)
+  (bind (msg-rider ?msg /reply-to) ?replied)
   (flip (is-belief ?replied) ?replied @nothing))
 
 ; (replied-line ?line) - the line the line ?line replies to, as its message carries it, or @nothing.
@@ -908,8 +908,8 @@
 (define-func inquiry-in-context (?who ?qs)
   (bind (naming-line ?who (asked-of ?qs)) ?line)
   (cond (case (and (is-belief ?line) (not (said-in-our-talk ?line ?who)))
-              (set-msg-rider ?qs context quote ?who ?line.target))
-        (case (is-object ?line) (set-msg-rider ?qs context doc ?line))
+              (set-msg-rider ?qs /(context quote ?who ?line.target)))
+        (case (is-object ?line) (set-msg-rider ?qs /(context doc ?line)))
         (else ?qs)))
 
 ; (named-whom ?fact) - the one whose name the fact clause ?fact is about, {G name ..}, or @nothing.
@@ -1675,7 +1675,7 @@
         (bind (reckoning-anchor-of ?episode) ?anchor)
         (bind (recalled-when /start /seen ?episode) ?seen)
         (cond (case (and (unknown ?when) (unknown ?seen)) (msg /utterable /reply @unknown))
-              (case (unknown ?when) (msg /utterable /reply @unknown (msg ?seen ?episode [/aspect progressive])))
+              (case (unknown ?when) (msg /utterable /reply @unknown (msg ?seen ?episode /(aspect progressive))))
               (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
                 (msg /utterable /reply ?when ?episode))
               (case (<= (end-time ?anchor) (start-time ?episode))
@@ -1690,7 +1690,7 @@
   (bind (answer-certainty ?line ?qs ?partner) ?certainty)
   (if (= ?certainty @true)
       (then ?line)
-      (else (set-msg-rider ?line certainty ?certainty))))
+      (else (set-msg-rider ?line /(certainty ?certainty)))))
 
 ; (talk-place-off ?talk) - where @self goes to talk with whom he talks to in ?talk (what-focus): @nothing
 ; while he stands within reach of him (stands talk-distance, where a go-to up to him ends) or between

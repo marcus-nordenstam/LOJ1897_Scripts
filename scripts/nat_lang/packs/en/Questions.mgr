@@ -774,10 +774,10 @@
 (what-seen ?_I ?_there ?_then)
 .
 "what was $who(Q_NP) doing $when(WHEN)"
-(what-done ?_I $who(Q_NP) $when(WHEN) [/aspect progressive])
+(what-done ?_I $who(Q_NP) $when(WHEN) (/(aspect progressive)))
 .
 "what was $who(Q_NP) doing"
-(what-done ?_I $who(Q_NP) ?_then [/aspect progressive])
+(what-done ?_I $who(Q_NP) ?_then (/(aspect progressive)))
 .
 "what did $who(Q_NP) do $when(WHEN)"
 (what-done ?_I $who(Q_NP) $when(WHEN) [])

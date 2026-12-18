@@ -48,7 +48,7 @@
                     {@self write-doc ?ltr
                            (msg /written
                                         {@self lover ?partner}
-                                        [/addressee ?kin-name /address ?kin-address])}))))))))
+                                        /(addressee ?kin-name) /(address ?kin-address))}))))))))
 
     (try
       (belief -{@self send-mail ? ? /succ /caused_by ?confess-letter}

@@ -327,9 +327,9 @@
   (bind (flip (substantial ?job) ?job.target @nothing) ?si-post)
   (cond (case (unsubstantial ?name) @unknown)
         (case (unsubstantial ?si-post)
-              (set-msg-rider (formulaic self-introduction ?si-named) identifies @self ?name))
+              (set-msg-rider (formulaic self-introduction ?si-named) /(identifies @self ?name)))
         (else (set-msg-rider (formulaic self-introduction ?si-named (formulaic own-job ?si-post))
-                             identifies @self ?name))))
+                             /(identifies @self ?name)))))
 
 ; What @self may tell ?asker of ?asked: every fact of him a description says, his name apart, in the
 ; order such facts are told; what of it he will say is the vet's (formulate-utterance). @unknown when he holds none it

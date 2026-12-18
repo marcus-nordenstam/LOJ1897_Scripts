@@ -117,8 +117,8 @@
 ; (:CONTEXT, Messages.mgr).
 (define-func prefaced (?reply ?line)
   (cond (case (not (replied-out-of-order ?line)) ?reply)
-        (case (matches ?line.target (qs ?..)) (set-msg-rider ?reply context asked ?line.subject ?line.target))
-        (else (set-msg-rider ?reply context quote ?line.subject ?line.target))))
+        (case (matches ?line.target (qs ?..)) (set-msg-rider ?reply /(context asked ?line.subject ?line.target)))
+        (else (set-msg-rider ?reply /(context quote ?line.subject ?line.target)))))
 
 ; (reply-to ?line ?speaker) - the response @self gives ?speaker's heard line ?line, or @nothing.
 (define-func reply-to (?line ?speaker)
@@ -182,7 +182,7 @@
 ; (answer-one ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in
 ; his mind, or "nothing much" when it asked his news and he has none. What a man does is answered
 ; with the whole fact, whose it is as well as what: "I am a superintendent at the Land Registry".
-; An answer he is less than sure of rides how sure he is of what it says ([/certainty @likely]). A name
+; An answer he is less than sure of rides how sure he is of what it says (/(certainty @likely)). A name
 ; given for the man asked whose name it is - "What is your name?", "Who is this?" over him pointed at -
 ; tells who he is: the line carries (/identifies <him> <the name>).
 (define-func answer-one (?qs ?partner)
@@ -195,7 +195,7 @@
         ?ao-named)
   (cond
     (case (and (is-object ?ao-named) (is-name ?answer))
-      (answer-as-sure (set-msg-rider (msg /utterable /reply ?answer) identifies ?ao-named ?answer) ?qs ?partner))
+      (answer-as-sure (set-msg-rider (msg /utterable /reply ?answer) /(identifies ?ao-named ?answer)) ?qs ?partner))
     (case (and (matches ?qs (qs (news-for ?..))) (unsubstantial ?answer))
       (formulaic no-news-response))
     (case (and (is-clause ?searched) (matches ?searched.label job) (is-object ?answer))

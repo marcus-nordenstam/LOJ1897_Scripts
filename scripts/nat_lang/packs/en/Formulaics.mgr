@@ -70,8 +70,8 @@
 ; msg's rider list, never its content, and decode resolves @i / @you from them.
 ; $name(PNAME) takes a proper name ([n ...]) or a ?var bound to a name-symbol.
 ; Case-insensitive via the lowercasing preprocess.
-"Signed, $name(PNAME)"                                                          (/author $name(PNAME)) .
-"To $name(PNAME)"                                                               (/addressee $name(PNAME)) .
+"Signed, $name(PNAME)"                                                          (/(author $name(PNAME))) .
+"To $name(PNAME)"                                                               (/(addressee $name(PNAME))) .
 
 "You look lovely today"                                                        (formulaic compliment) .
 "You are rather charming yourself"                                             (formulaic return-compliment) .

@@ -40,7 +40,7 @@
             (then (maintain-proposal {@self write-doc ?will
                     (msg /written
                                  {?heir inherit (o pile {@self own @o}) @self}
-                                 [/author ?my-name])})))))
+                                 /(author ?my-name))})))))
 
     (stage
       (effects

@@ -50,7 +50,7 @@
                 {@self write-doc ?ltr
                        (set-msg-rider
                          (set-msg-rider (nl-written-msg "?innocent killed ?victim")
-                                        address ?station-address)
-                         author (bb-read ?denounce bbk-alias))})))))
+                                        /(address ?station-address))
+                         /(author (bb-read ?denounce bbk-alias)))})))))
       (try
         (effects (maintain-proposal {@self CREATE-ENTITY forged-letter}))))))

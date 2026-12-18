@@ -77,7 +77,7 @@
                                                       [host ?my-name]
                                                       [venue ?venue-address]
                                                       [held-on ?occ-held-on]]
-                                                     [/addressee ?guest-name /address ?guest-address])})))))
+                                                     /(addressee ?guest-name) /(address ?guest-address))})))))
 
         (stage
           (role ?out ^outgoing-mail-stack (within-place ?out ?my-home))

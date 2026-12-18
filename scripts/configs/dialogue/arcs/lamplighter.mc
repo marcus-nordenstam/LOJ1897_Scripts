@@ -117,7 +117,7 @@
 (define-func lamplighter-letter (?kind ?spot ?writer ?said ?written)
   (create-entity ?kind ?spot): ?ll-letter
   (set-writing ?ll-letter (pen-by ?writer ?said (date ?written)))
-  (tolerate (msg-rider ?said addressee)): ?ll-to
+  (tolerate (msg-rider ?said /addressee)): ?ll-to
   (if (substantial ?ll-to) (then (set-attr ?ll-letter addressee ?ll-to)))
   (lamplighter-wrote ?writer ?ll-letter ?written)
   ?ll-letter)
@@ -138,7 +138,7 @@
   (setup-cast killer): ?lu-killer
   (attr (setup-cast former-fiancee) name): ?lu-to
   (attr ?lu-killer name): ?lu-from
-  (msg /written {@i /pres emotion pining @you} [/addressee ?lu-to /author ?lu-from]): ?lu-said
+  (msg /written {@i /pres emotion pining @you} /(addressee ?lu-to) /(author ?lu-from)): ?lu-said
   (lamplighter-letter letter (lamplighter-desk-spot letter (lamplighter-killer-home)) ?lu-killer ?lu-said
                       (lamplighter-days-ago k-lamplighter-unsent-written-days)))
 

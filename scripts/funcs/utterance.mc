@@ -95,7 +95,7 @@
     (bind (cond (case (is-kind ?term) (name-after-honorific ?person ?term)) (else @nothing)) ?after)
     (bind (concat ?forms [[?person ?term ?after]]) ?forms))
   (cond (case (empty ?forms) ?draft)
-        (else (set-msg-rider ?draft name-forms ?forms))))
+        (else (set-msg-rider ?draft /(name-forms ?forms)))))
 
 (define-func vetted-line (?vetted)
   (nth 0 ?vetted))

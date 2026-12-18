@@ -5,7 +5,7 @@
 ;   attitudes: / styles: / positions:  the tags a pack's productions carry (`:: warm elaborated`).
 ;              The first attitude is the unmarked one, carried by a production that names none.
 ;   unfused:   the attitudes whose clauses are never joined.
-;   voice:     the keys of the [/voice ..] rider the composer writes (funcs/variation.mc); a
+;   voice:     the keys of the /(voice ..) rider the composer writes (funcs/variation.mc); a
 ;              condition <key>:<value> holds when the line's voice gives the key that name, or a
 ;              kind whose is-a path holds it. address is what he calls the man he says it to.
 ;   unvoiced:  the labels a speaker never says a clause of: who he is by class he does not volunteer.

@@ -1,11 +1,11 @@
-; How a man's lines vary - who he is rides each line he says ([/voice ..]), and the choices its
-; words are drawn by ([/turn ..], [/spent ..]); realize weighs every way of saying each meaning by
+; How a man's lines vary - who he is rides each line he says (/(voice ..)), and the choices its
+; words are drawn by (/(turn ..), /(spent ..)); realize weighs every way of saying each meaning by
 ; the phrasebook's tendency rows for that voice (Merlin docs/plans/variation_plan.md).
 
 ; (with-variation ?line ?listener) - ?line as @self says it to ?listener: carrying his voice and what he
 ; calls him, and drawn by his turn.
 (define-func with-variation (?line ?listener)
-  (with-turn (set-msg-rider ?line voice [(concat (speaker-voice) (voice-pair address (line-address ?line ?listener)))])
+  (with-turn (set-msg-rider ?line /(voice [(concat (speaker-voice) (voice-pair address (line-address ?line ?listener)))]))
              (phrase-recharge)))
 
 ; (line-address ?line ?listener) - what @self calls ?listener on ?line, a man he says it to alone

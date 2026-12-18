@@ -60,11 +60,11 @@
                                           [org-name ?org-name] [job-id ?line]
                                           [level trainee] [salary ?salary]
                                           [shift ?shift]]
-                                         [/addressee ?rname /address ?raddress])
+                                         /(addressee ?rname) /(address ?raddress))
                               (table-msg rejection_letter_doc_table
                                          [[applicant ?rname] [job-kind ?jk]
                                           [org-name ?org-name] [job-id ?line]]
-                                         [/addressee ?rname /address ?raddress]))
+                                         /(addressee ?rname) /(address ?raddress)))
                         ?verdict-msg)
                   (maintain-proposal {@self write-doc ?ltr ?verdict-msg})))))
 
