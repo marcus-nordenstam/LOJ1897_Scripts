@@ -685,37 +685,12 @@
 ; A church's hours of divine service, a weekly interval: one relation per service.
 (.state service-hours (.sub ^church-org) (.tar ?))
 
-; Nouns an env attr realizes - the attr adds the mechanism.
-(.state age-band (.sub ^human) (.tar @excl))
 ; The honour a man holds - a knighthood, a baronetcy, a peerage - and the name of his peerage, the
 ; place it is of ([n Ashford]): how he is spoken of, "Sir Arthur", "Lord Ashford" (funcs/address.mc).
 (.state honour (.sub ^human) (.tar @excl))
 (.state peerage (.sub ^human) (.tar ? @excl))
 ; The rank a soldier holds or held, an officer's said as his title.
 (.state army-rank (.sub ^human) (.tar military-rank @excl))
-(.state age-span (.sub ^human) (.tar age-band))
-(.state appearance (.tar @excl))
-(.state awareness (.tar @excl))
-(.state blemish (.tar blemish))
-(.state color (.tar @excl))
-(.state condition (.tar @excl) (.flags worthy-by-value gossip-worthy) (.tell-rank 10))
-(.state death-cause (.tar @excl))
-(.state fog (.tar strength-measurement @excl))
-(.state game-role (.tar @excl))
-(.state gender (.tar @excl) (.flags talkable))
-(.state girth (.tar @excl))
-(.state height (.tar @excl))
-(.state integrity (.tar @excl))
-(.state internment (.tar @excl))
-(.state lock-status (.tar @excl))
-(.state name (.tar ? @excl) (.flags talkable self-disclosable))
-(.state opening-status (.tar @excl))
-(.state prototype (.sub ^human))
-(.state rain (.tar strength-measurement @excl))
-(.state sexual-orient (.tar @excl))
-(.state sky (.tar sky @excl))
-(.state snow (.tar strength-measurement @excl))
-(.state wind (.tar strength-measurement @excl))
 
 ; What a man who comes upon a body takes in of it, and tells with the find: he lies in a pool of blood
 ; ({?body lie-in ?blood}), a weapon is stuck in him at a part of his body ({?pickaxe stuck-in ?body
