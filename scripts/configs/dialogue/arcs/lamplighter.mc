@@ -300,6 +300,7 @@
   (lamplighter-threat (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-threat
   (lamplighter-bristle (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-bristle
   (for-each ?ln-piece [?ln-weapon ?ln-threat ?ln-bristle] (add-attr-item ?ln-victim crime-evidence ?ln-piece))
+  (bind (flip ?named (attr (setup-cast victim-friend) name) @nothing) ?ln-friend-name)
   (enter-mind (setup-cast lamplighter))
   (begin-belief {@self job (o lamplighter {org (o /invent town-org [n Port Christie])} {job-id 1})})
   (observe (nth 0 ?ln-places)): ?ln-bond
@@ -312,8 +313,9 @@
   (observe /omniscient ?ln-victim): ?ln-dead
   (if ?named
       (then (begin-belief {?ln-dead name (attr ?ln-victim name)})
-            (begin-belief {?ln-dead job (o /invent clerk)})
-            (seed-stance ?ln-dead like)))
+            (begin-belief {?ln-dead job (lamplighter-victim-job)})
+            (seed-stance ?ln-dead like)
+            (begin-belief {?ln-dead friend (lamplighter-named-only ?ln-friend-name)})))
   (bind (o /invent human) ?ln-man)
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
     (setup-seen {?ln-passage light-level dim})
@@ -402,30 +404,20 @@
 (define-func lamplighter-wood-street ()
   (lamplighter-way street (addr [/street "Wood Street"] [/place street])))
 
-; (lamplighter-stand-on ?man ?street ?near) - ?man stands on ?street's carriageway, as near ?near as it has room.
+; (lamplighter-stand-on ?man ?street ?near) - ?man stands on ?street's carriageway, on the ground, as near ?near as it
+; has room.
 (define-func lamplighter-stand-on (?man ?street ?near)
-  (relocate ?man (find-spot ?man [/near ?near] [/around ?street] [/min_m k-lamplighter-on-street-m]
-                            [/max_m k-lamplighter-on-street-m])))
+  (relocate ?man (find-spot ?man [/on_floor_of (spatial ?street space /env)] [/near ?near] [/around ?street]
+                            [/min_m k-lamplighter-on-street-m] [/max_m k-lamplighter-on-street-m])))
 
-; (lamplighter-far-light ?street ?from) - of the street lights along ?street, the furthest from ?from.
-(define-func lamplighter-far-light (?street ?from)
-  (bind @nothing ?lfl-light)
-  (bind 0.0 ?lfl-far)
-  (for-each ?lfl-each (env-entities street-light)
-    (bind (distance ?lfl-each ?from) ?lfl-off)
-    (if (and (< (distance ?lfl-each ?street) k-lamplighter-along-street-m) (> ?lfl-off ?lfl-far))
-        (then (bind ?lfl-each ?lfl-light) (bind ?lfl-off ?lfl-far))))
-  (check (substantial ?lfl-light))
-  ?lfl-light)
-
-; (lamplighter-out-on-wood-street) - the two card players stand together on Wood Street, and the victim's friend and
-; the killer's former fiancee together under its street light furthest from them, where the player can find them; the
-; killer stays at home.
+; (lamplighter-out-on-wood-street) - the two card players stand together in the middle of Wood Street, and the
+; victim's friend and the killer's former fiancee together beside them, out in the open road where the player can
+; find them; the killer stays at home.
 (define-func lamplighter-out-on-wood-street ()
   (lamplighter-wood-street): ?low-street
   (lamplighter-stand-on (setup-cast gambler) ?low-street ?low-street)
   (lamplighter-stand-on (setup-cast fellow-gambler) ?low-street (setup-cast gambler))
-  (lamplighter-stand-on (setup-cast victim-friend) ?low-street (lamplighter-far-light ?low-street (setup-cast gambler)))
+  (lamplighter-stand-on (setup-cast victim-friend) ?low-street (setup-cast fellow-gambler))
   (lamplighter-stand-on (setup-cast former-fiancee) ?low-street (setup-cast victim-friend)))
 
 ; (lamplighter-debtor ?pub) - the victim lost to the killer at cards in ?pub and owes him since; he holds the
@@ -450,31 +442,75 @@
   (add-causes ?ldr-leaving ?ldr-terms)
   (exit-mind))
 
-; (lamplighter-card-player ?player ?pub) - ?player played cards in ?pub with the victim and the killer, knows both
-; by face and name, and holds that the victim owes the killer, as he saw him lose to him.
-(define-func lamplighter-card-player (?player ?pub)
+; (lamplighter-card-player ?player ?other ?pub) - ?player played cards in ?pub with the victim, the killer and the
+; other card player ?other, knows them all by face and name, the victim and the killer acquaintances from the table,
+; and holds that the victim owes the killer, as he saw him lose to him.
+(define-func lamplighter-card-player (?player ?other ?pub)
   (enter-mind ?player)
   (lamplighter-knows-by-name (setup-cast victim)): ?lcp-debtor
   (lamplighter-knows-by-name (setup-cast killer)): ?lcp-creditor
+  (seat-bond acquaintance ?lcp-debtor)
+  (seat-bond acquaintance ?lcp-creditor)
   (observe ?pub): ?lcp-pub
   (lamplighter-card-game ?lcp-pub)
   (lamplighter-saw-play ?lcp-debtor ?lcp-pub): ?lcp-lost
   (lamplighter-saw-play ?lcp-creditor ?lcp-pub)
+  (lamplighter-saw-play (lamplighter-knows-by-name ?other) ?lcp-pub)
   (setup-as-of (lamplighter-game-ended)
     (begin-belief {?lcp-debtor owe ?lcp-creditor})): ?lcp-debt
   (add-causes ?lcp-debt ?lcp-lost)
+  (lamplighter-regular ?lcp-debtor ?lcp-pub)
+  (lamplighter-regular ?lcp-creditor ?lcp-pub)
   (exit-mind))
 
-; (lamplighter-friend) - the victim's friend, whom the victim told what he owed the killer, a man the friend knows
-; only by his name.
+; (lamplighter-regular ?man ?pub) - in @self's mind, ?man, whom he has seen at the tables of ?pub night after night,
+; is keen on cards, goes there of an evening, and is reckless with his money: what the habit tally and the prudence
+; classifier would have made of the games he saw him play.
+(define-func lamplighter-regular (?man ?pub)
+  (begin-belief {?man interest gaming})
+  (begin-belief {?man frequent ?pub evening})
+  (begin-belief {?man prudence lax}))
+
+; (lamplighter-victim-job) - the dead man's job as those who know him hold it: a clerk at a shipping agent's.
+(define-func lamplighter-victim-job ()
+  (o clerk {org (o /invent shipping-agent [n Le Mesurier and Sons])} {job-id 1}))
+
+; (lamplighter-named-only ?name) - one @self knows of only by his name ?name, read off the world man before @self's
+; mind is entered.
+(define-func lamplighter-named-only (?name)
+  (o /invent human ?name))
+
+; (lamplighter-friend) - the victim's friend, whom the victim told what he did and what he meant to do: he is a clerk;
+; forty days back he played cards in the pub with the killer and the two card players, men the friend knows only by
+; name, and lost to the killer, whom he owes since; two days back, rather than pay, he meant to leave the island, and
+; had bought his passage.
 (define-func lamplighter-friend ()
+  (lamplighter-pub): ?lf-world-pub
   (attr (setup-cast killer) name): ?lf-creditor-name
+  (attr (setup-cast gambler) name): ?lf-gambler-name
+  (attr (setup-cast fellow-gambler) name): ?lf-fellow-name
   (enter-mind (setup-cast victim-friend))
   (lamplighter-knows-by-name (setup-cast victim)): ?lf-debtor
   (seat-bond friend ?lf-debtor)
-  (bind (o /invent human ?lf-creditor-name) ?lf-creditor)
+  (begin-belief {?lf-debtor job (lamplighter-victim-job)})
+  (lamplighter-named-only ?lf-creditor-name): ?lf-creditor
+  (observe ?lf-world-pub): ?lf-pub
+  (setup-as-of (lamplighter-game-began)
+    (begin-belief {?lf-debtor PLAY-GAME /at ?lf-pub}): ?lf-lost
+    (for-each ?lf-player [?lf-creditor (lamplighter-named-only ?lf-gambler-name)
+                          (lamplighter-named-only ?lf-fellow-name)]
+      (begin-belief {?lf-player PLAY-GAME /at ?lf-pub})))
+  (setup-as-of (lamplighter-game-ended)
+    (for-each ?lf-game (every {? PLAY-GAME /at ?lf-pub}) (end-belief ?lf-game)))
   (setup-as-of (lamplighter-days-ago k-lamplighter-told-friend-days)
-    (begin-belief {?lf-debtor owe ?lf-creditor}))
+    (begin-belief {?lf-debtor owe ?lf-creditor})): ?lf-debt
+  (add-causes ?lf-debt ?lf-lost)
+  (lamplighter-regular ?lf-debtor ?lf-pub)
+  (setup-as-of (lamplighter-days-ago k-lamplighter-leaving-days)
+    (begin-belief {?lf-debtor intent {?lf-debtor emigrate}})): ?lf-leaving
+  (add-causes ?lf-leaving ?lf-debt)
+  (setup-as-of (lamplighter-days-ago k-lamplighter-leaving-days)
+    (begin-belief {?lf-debtor own (o /invent ferry-ticket)}))
   (exit-mind))
 
 ; (lamplighter-debts) - the debt, as the victim, the two card players and his friend hold it, before the night.
@@ -482,8 +518,8 @@
   (lamplighter-pub): ?lds-pub
   (lamplighter-motive-cast)
   (lamplighter-debtor ?lds-pub)
-  (lamplighter-card-player (setup-cast gambler) ?lds-pub)
-  (lamplighter-card-player (setup-cast fellow-gambler) ?lds-pub)
+  (lamplighter-card-player (setup-cast gambler) (setup-cast fellow-gambler) ?lds-pub)
+  (lamplighter-card-player (setup-cast fellow-gambler) (setup-cast gambler) ?lds-pub)
   (lamplighter-friend))
 
 ; (lamplighter-ticket ?passage ?lamp) - the victim's ticket on tomorrow's steamer off the island, fallen from his coat

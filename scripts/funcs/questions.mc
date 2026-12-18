@@ -88,8 +88,10 @@
 (define-func what-service (?who)
   (any {?who /ever serve ?}).target)
 
+; (what-job ?who) - ?who's job, as @self holds: his present one, else the one he had - a dead man's.
 (define-func what-job (?who)
-  (any {?who /pres job}).target)
+  (cond (case (substantial (any {?who /pres job})) (any {?who /pres job}).target)
+        (else (any {?who /ever job}).target)))
 
 (define-func what-interests (?who)
   (any {?who /pres interest}).target)
@@ -104,11 +106,17 @@
 (define-func owes (?debtor ?creditor)
   (prob {?debtor /pres owe ?creditor}))
 
+; (who-owed ?debtor) and (who-owes ?creditor) - whom ?debtor owes, and who owes ?creditor, as @self holds; @unknown
+; for none, a man he does not hold among them.
 (define-func who-owed (?debtor)
-  (o /known {?debtor /pres owe @o}))
+  (bind (any {?debtor /pres owe ?}) ?wod-debt)
+  (cond (case (substantial ?wod-debt) ?wod-debt.target)
+        (else @unknown)))
 
 (define-func who-owes (?creditor)
-  (o /known {@o /pres owe ?creditor}))
+  (bind (any {? /pres owe ?creditor}) ?wos-debt)
+  (cond (case (substantial ?wos-debt) ?wos-debt.subject)
+        (else @unknown)))
 
 ; Where ?who is wont to be: a place of the kind ?kind, in the part of the day ?part; either may be any (?).
 (define-func where-frequents (?who ?kind ?part)
@@ -148,7 +156,7 @@
   (prob {?who /pres friend ?whom}))
 
 (define-func is-acquainted (?who ?whom)
-  (prob {?who /pres acquaintance ?whom}))
+  (prob {?who /ever acquaintance ?whom}))
 
 (define-func who-trusted (?who)
   (o /known {?who /pres trust @o}))
@@ -167,6 +175,13 @@
         (case (substantial ?hk-friend) ?hk-friend)
         (case (substantial ?hk-acquainted) ?hk-acquainted)
         (else (prob {?who /ever acquaintance ?whom}))))
+
+; (knew ?who ?whom) - whether ?who knew ?whom, a yes or a no: any bond how-known finds is a yes, else whether he held
+; him an acquaintance - of his own acquaintance a man knows, so his own "No".
+(define-func knew (?who ?whom)
+  (bind (how-known ?who ?whom) ?k-how)
+  (cond (case (is-belief ?k-how) @true)
+        (else ?k-how)))
 
 ; What ?who thought of ?whom: the stance he holds toward him, as its band says it.
 (define-func thought-of (?who ?whom)
@@ -231,8 +246,14 @@
 (define-func suspects (?who ?whom)
   (prob {?who /pres suspect ?whom}))
 
+; (who-friends ?who) - a friend of ?who's, as @self holds: one ?who holds his friend, or one who holds him his;
+; @unknown for none.
 (define-func who-friends (?who)
-  (o /known {?who /pres friend @o}))
+  (bind (any {?who /ever friend ?}) ?wf-his)
+  (bind (any {? /ever friend ?who}) ?wf-theirs)
+  (cond (case (substantial ?wf-his) ?wf-his.target)
+        (case (substantial ?wf-theirs) ?wf-theirs.subject)
+        (else @unknown)))
 
 (define-func which-school (?who)
   (o /known {?who /ever study ? @o}))
@@ -331,21 +352,33 @@
         (else (set-msg-rider (formulaic self-introduction ?si-named (formulaic own-job ?si-post))
                              identifies @self ?name))))
 
-; What @self tells ?asker of ?asked: the facts of him a description says, his name apart, that he
-; volunteers in his voice, in the order such facts are told, as an account a fact a sentence; what
+; What @self tells ?asker of ?asked: first his own bond to the man, the closest (how-known), unless ?by-bond - the
+; asker named the man by it, "tell me about your friend" - then the facts of him a description says, his name apart -
+; those he holds now, else those he held, a dead man's - that he volunteers in his voice, in the order such facts are told, as an account a fact a sentence; what
 ; of it he will say is the vet's (formulate-utterance). @unknown when he holds none it means, or
 ; nothing to tell.
-(define-func tell-about (?asked ?asker)
+(define-func tell-about (?asked ?asker ?by-bond)
   (bind (asked-man ?asked ?asker) ?man)
   (bind [] ?told)
   (if (and (is-object ?man) (is-object ?asker))
       (then
-        (for-each ?fact (every {?man ? ? /pres})
-          (if (and (describing-label ?fact.label) (neq ?fact.label name))
-              (then (bind (concat ?told [?fact]) ?told))))))
+        (bind (describing-facts ?man [/pres]) ?told)
+        (if (empty ?told) (then (bind (describing-facts ?man [/ever]) ?told)))))
   (bind (cond (case (empty ?told) []) (else (volunteered ?man (tell-ordered ?told) (speaker-voice)))) ?said)
+  (if (and (is-object ?man) (not ?by-bond) (is-belief (how-known @self ?man)))
+      (then (bind (concat [(how-known @self ?man)] ?said) ?said)))
   (cond (case (empty ?said) @unknown)
         (else (set-msg-rider (with-sentences (msg /utterable /reply) ?said) telling account))))
+
+; (describing-facts ?man ?tense) - the facts of ?man @self holds in ?tense that a description says, his name and his
+; ties to @self apart.
+(define-func describing-facts (?man ?tense)
+  (bind [] ?df-told)
+  (for-each ?df-fact (every {?man /riders ?tense ? ?})
+    (bind (cond (case (is-object ?df-fact.target) (eq ?df-fact.target @self)) (else @false)) ?df-to-self)
+    (if (and (describing-label ?df-fact.label) (neq ?df-fact.label name) (not ?df-to-self))
+        (then (bind (concat ?df-told [?df-fact]) ?df-told))))
+  ?df-told)
 
 ; (known-bond-belief ?man ?asker) - the bond belief @self holds of one standing to ?man that ?asker knows
 ; the holder of: @self first, then ?asker, then a man ?asker is no stranger to. @nothing for none.
@@ -378,3 +411,185 @@
   (bind (any {?man /pres name ?}) ?named)
   (cond (case (substantial ?named) ?named.target)
         (else @unknown)))
+
+; ----------------------------------------------------------------------------
+; A MAN AND HIS TROUBLES, as a detective asks after the dead: who knew him, who bore him ill will or had reason to
+; harm him, whether he was in trouble, threatened, meaning to leave and why, and his games of cards - each read from
+; what @self holds.
+; ----------------------------------------------------------------------------
+
+; (liked ?who ?whom) - ?who liked ?whom, as @self holds: any warm stance.
+(define-func liked (?who ?whom)
+  (prob {?who /ever like|adore|admire|revere|cherish|love ?whom}))
+
+; (who-knew ?whom) - one @self holds knew ?whom: a tie of any kind, else an acquaintance; @unknown for none.
+(define-func who-knew (?whom)
+  (bind (any {? /ever relationship ?whom}) ?wk-tie)
+  (if (unsubstantial ?wk-tie) (then (bind (any {? /ever acquaintance ?whom}) ?wk-tie)))
+  (cond (case (substantial ?wk-tie) ?wk-tie.subject)
+        (else @unknown)))
+
+; (bore-ill-will ?whom) and (who-bore-ill-will ?whom) - whether anyone @self holds disliked ?whom, and who.
+(define-func bore-ill-will (?whom)
+  (prob {? /ever dislike|detest|despise|disdain|begrudge|wish-ill ?whom}))
+
+(define-func who-bore-ill-will (?whom)
+  (bind (any {? /ever dislike|detest|despise|disdain|begrudge|wish-ill ?whom}) ?wbi-stance)
+  (cond (case (substantial ?wbi-stance) ?wbi-stance.subject)
+        (else @unknown)))
+
+; (who-against ?whom) - one @self holds had reason to harm ?whom: who set him terms, who he owed, who bore him ill
+; will; @unknown for none.
+(define-func who-against (?whom)
+  (bind (any {? /ever terms ?whom}) ?wa-terms)
+  (bind (any {?whom /ever owe ?}) ?wa-debt)
+  (cond (case (substantial ?wa-terms) ?wa-terms.subject)
+        (case (substantial ?wa-debt) ?wa-debt.target)
+        (else (who-bore-ill-will ?whom))))
+
+; (had-reason-against ?whom) - whether anyone @self holds had reason to harm ?whom; @unknown when he holds none.
+(define-func had-reason-against (?whom)
+  (flip (substantial (who-against ?whom)) @true @unknown))
+
+; (in-trouble ?who) - ?who owed money or lived under another's terms, as @self holds; @unknown when he holds neither.
+(define-func in-trouble (?who)
+  (flip (substantial (his-trouble ?who)) @true @unknown))
+
+; (his-trouble ?who) - the trouble ?who was in, as @self holds it: the terms set him, else his debt; @unknown for
+; none.
+(define-func his-trouble (?who)
+  (bind (any {? /ever terms ?who}) ?ht-trouble)
+  (if (unsubstantial ?ht-trouble) (then (bind (any {?who /ever owe ?}) ?ht-trouble)))
+  (cond (case (substantial ?ht-trouble) ?ht-trouble)
+        (else @unknown)))
+
+; (threatened ?whom) and (who-threatened ?whom) - whether anyone set ?whom terms, and who.
+(define-func threatened (?whom)
+  (prob {? /ever terms ?whom}))
+
+(define-func who-threatened (?whom)
+  (bind (any {? /ever terms ?whom}) ?wt-terms)
+  (cond (case (substantial ?wt-terms) ?wt-terms.subject)
+        (else @unknown)))
+
+; (feared ?who ?whom) and (who-feared ?who) - whether ?who feared ?whom (anyone, ?), and whom, as @self holds.
+(define-func feared (?who ?whom)
+  (prob {?who /ever emotion fear ?whom}))
+
+(define-func who-feared (?who)
+  (bind (any {?who /ever emotion fear ?}) ?wf-fear)
+  (cond (case (substantial ?wf-fear) ?wf-fear.auxiliary)
+        (else @unknown)))
+
+; (meant-to-leave ?who) - ?who meant to leave the island, as @self holds.
+(define-func meant-to-leave (?who)
+  (prob {?who /ever intent {?who emigrate}}))
+
+; (why-leaving ?who) - why ?who meant to leave, as @self holds: what his intent to was caused by; @unknown when he
+; holds no cause, or no such intent.
+(define-func why-leaving (?who)
+  (bind (any {?who /ever intent {?who emigrate}}) ?wl-intent)
+  (cond (case (unsubstantial ?wl-intent) @unknown)
+        (case (is-belief (caused-by ?wl-intent {? ? ?})) (caused-by ?wl-intent {? ? ?}))
+        (else @unknown)))
+
+; (gambled ?who) - ?who played at a game of chance, as @self holds; of himself he knows, and none is a no.
+(define-func gambled (?who)
+  (cond (case (eq ?who @self) (substantial (any {@self /ever PLAY-GAME})))
+        (else (prob {?who /ever PLAY-GAME}))))
+
+; (a-game-of ?who) - a game of ?who's @self holds; @nothing for none.
+(define-func a-game-of (?who)
+  (any {?who /ever PLAY-GAME}))
+
+; (same-game ?game ?other) - ?other is another man's game at the same table: under way while ?game was.
+(define-func same-game (?game ?other)
+  (and (neq ?other.subject ?game.subject)
+       (<= (start-time ?other) (end-time ?game))
+       (>= (end-time ?other) (start-time ?game))))
+
+; (where-gambled ?who) - where ?who played at a game of chance, as @self holds; @unknown for nowhere he holds.
+(define-func where-gambled (?who)
+  (bind (a-game-of ?who) ?wg-game)
+  (bind (cond (case (substantial ?wg-game) (place-of ?wg-game)) (else @nothing)) ?wg-place)
+  (cond (case (substantial ?wg-place) ?wg-place)
+        (else @unknown)))
+
+; (who-played-with ?who) - the men @self holds played at the same table as ?who: one, or a list of them; @unknown for
+; none.
+(define-func who-played-with (?who)
+  (bind (a-game-of ?who) ?wpw-game)
+  (bind [] ?wpw-men)
+  (if (substantial ?wpw-game)
+      (then (for-each ?wpw-other (every {? /ever PLAY-GAME})
+              (if (same-game ?wpw-game ?wpw-other) (then (bind (concat ?wpw-men [?wpw-other.subject]) ?wpw-men))))))
+  (cond (case (empty ?wpw-men) @unknown)
+        (case (= (count ?wpw-men) 1) (nth 0 ?wpw-men))
+        (else ?wpw-men)))
+
+(define-func played-with (?who ?whom)
+  (bind (a-game-of ?who) ?pw-game)
+  (bind @false ?pw-with)
+  (if (substantial ?pw-game)
+      (then (for-each ?pw-other (every {?whom /ever PLAY-GAME})
+              (if (same-game ?pw-game ?pw-other) (then (bind @true ?pw-with) (break))))))
+  ?pw-with)
+
+; (how-much-owed ?who) - how much ?who owed, as @self holds; @unknown when he holds no sum.
+(define-func how-much-owed (?who)
+  (bind (any {?who /ever owe ? ?}) ?hmo-debt)
+  (cond (case (unsubstantial ?hmo-debt) @unknown)
+        (case (substantial ?hmo-debt.auxiliary) ?hmo-debt.auxiliary)
+        (else @unknown)))
+
+; (where-bound ?who) - where ?who meant to go when he left the island, as @self holds; @unknown for nowhere he holds.
+(define-func where-bound (?who)
+  (bind (any {?who /ever intent {?who emigrate}}) ?wb-intent)
+  (cond (case (unsubstantial ?wb-intent) @unknown)
+        (case (substantial (where-bound-in ?wb-intent.target)) (where-bound-in ?wb-intent.target))
+        (else @unknown)))
+
+; (where-bound-in ?leaving) - where the leaving ?leaving is bound, @nothing when it names nowhere.
+(define-func where-bound-in (?leaving)
+  (cond (case (substantial ?leaving.target) ?leaving.target)
+        (else @nothing)))
+
+; (bore-ill-will-to ?who ?whom) - ?who disliked ?whom, as @self holds.
+(define-func bore-ill-will-to (?who ?whom)
+  (prob {?who /ever dislike|detest|despise|disdain|begrudge|wish-ill ?whom}))
+
+; (whose ?thing) - who owned ?thing, as @self holds: its owner, else the one he holds owned a thing of its kind;
+; @unknown for none.
+(define-func whose (?thing)
+  (bind (any {? /ever own ?thing}) ?wh-owning)
+  (if (unsubstantial ?wh-owning) (then (bind (owning-its-kind ? ?thing) ?wh-owning)))
+  (cond (case (substantial ?wh-owning) ?wh-owning.subject)
+        (else @unknown)))
+
+; (owned-by ?thing ?who) - ?who owned ?thing, or a thing of its kind, as @self holds; @unknown when he holds neither.
+(define-func owned-by (?thing ?who)
+  (cond (case (substantial (any {?who /ever own ?thing})) @true)
+        (case (substantial (owning-its-kind ?who ?thing)) @true)
+        (else @unknown)))
+
+; (owning-its-kind ?who ?thing) - @self's belief that ?who (any man, ?) owned a thing of ?thing's kind; @nothing for
+; none.
+(define-func owning-its-kind (?who ?thing)
+  (bind @nothing ?oik-owning)
+  (for-each ?oik-each (every {?who /ever own ?})
+    (if (and (is-object ?oik-each.target) (eq (kind ?oik-each.target) (kind ?thing)))
+        (then (bind ?oik-each ?oik-owning) (break))))
+  ?oik-owning)
+
+; (why-has ?who ?thing) - why ?who had ?thing, as @self holds: a steamer ticket, for he meant to leave the island;
+; @unknown for anything else.
+(define-func why-has (?who ?thing)
+  (cond (case (is-a ?thing ferry-ticket) (why-leaving ?who))
+        (else @unknown)))
+
+; (lost-at-cards ?who) - ?who owes a debt a game he played caused, as @self holds.
+(define-func lost-at-cards (?who)
+  (bind @unknown ?lac-lost)
+  (for-each ?lac-debt (every {?who /ever owe ?})
+    (if (is-belief (caused-by ?lac-debt {?who PLAY-GAME /ever})) (then (bind @true ?lac-lost) (break))))
+  ?lac-lost)
