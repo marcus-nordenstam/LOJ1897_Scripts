@@ -17,8 +17,8 @@
         ?ro-told)
   (bind (office-title ?listener) ?ro-title)
   (cond (case (unsubstantial ?ro-told) @nothing)
-        (case (unsubstantial ?ro-title) (set-msg-rider ?ro-told aspect perfect))
-        (else (set-msg-rider (formulaic addressed ?ro-title ?ro-told) aspect perfect))))
+        (case (unsubstantial ?ro-title) (set-msg-rider ?ro-told verb-aspect perfect))
+        (else (set-msg-rider (formulaic addressed ?ro-title ?ro-told) verb-aspect perfect))))
 
 ; (dead-body-discovery-report ?find ?listener) - what @self tells ?listener of his find ?find of a dead man, by what he
 ; takes ?listener to know (crime_report_plan.md 3.2): a man ?listener knows is named, with the state he

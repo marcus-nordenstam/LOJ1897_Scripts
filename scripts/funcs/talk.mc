@@ -1675,7 +1675,7 @@
         (bind (reckoning-anchor-of ?episode) ?anchor)
         (bind (recalled-when /start /seen ?episode) ?seen)
         (cond (case (and (unknown ?when) (unknown ?seen)) (msg /utterable /reply @unknown))
-              (case (unknown ?when) (msg /utterable /reply @unknown (msg ?seen ?episode [/aspect progressive])))
+              (case (unknown ?when) (msg /utterable /reply @unknown (msg ?seen ?episode [/verb-aspect progressive])))
               (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
                 (msg /utterable /reply ?when ?episode))
               (case (<= (end-time ?anchor) (start-time ?episode))

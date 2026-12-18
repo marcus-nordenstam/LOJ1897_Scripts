@@ -9,6 +9,8 @@
 
 (define-const k-lamplighter-walk-began-min 15)
 
+(define-const k-lamplighter-killed-min 14)
+
 (define-const k-lamplighter-walk-ended-min 10)
 
 (define-const k-lamplighter-entered-min 10.5)
@@ -242,7 +244,8 @@
     (add-attr-item ?lp-pickaxe fingerprints (setup-cast killer)))
   ?lp-pickaxe)
 
-; (lamplighter-dead ?named ?passage ?lamp) - the victim lies dead in the middle of ?passage, stabbed: Walter Pike
+; (lamplighter-dead ?named ?passage ?lamp) - the victim lies dead in the middle of ?passage, stabbed before Elias saw the
+; man come out of it: Walter Pike
 ; when ?named holds. A way has no box or floor of its own, so the search is on the ground of its lamp ?lamp,
 ; banded to the passage.
 (define-func lamplighter-dead (?named ?passage ?lamp)
@@ -251,7 +254,7 @@
   (relocate ?ld-victim (find-spot ?ld-victim [/on_floor_of (spatial ?lamp space /env)] [/near ?passage]
                                   [/around ?passage] [/min_m 0.0] [/max_m 0.0]))
   (set-attr ?ld-victim death-cause stabbing)
-  (die ?ld-victim)
+  (setup-as-of (lamplighter-minutes-ago k-lamplighter-killed-min) (die ?ld-victim))
   ?ld-victim)
 
 ; (lamplighter-night ?named) - Elias's quarter of an hour, in his own mind: his walk up Bond Street to

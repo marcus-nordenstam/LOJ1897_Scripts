@@ -1008,20 +1008,20 @@
     (outburst)
     ; A crime he is told he did that he did not, denied: "No! I didn't kill him! I found him." -
     ; (formulaic accused-denial <the act denied> [<what he did instead>]).
-    (accused-denial)
+    (accused-denial (.formulaic-act-arg 1))
     ; An act told with what it was done for, "I was coming up Bond Street to light Cooper's Passage":
     ; (formulaic in-order-to <act> <purpose>).
-    (in-order-to)
+    (in-order-to (.formulaic-act-arg 1))
     ; A find told with what the finder took in of what he found, "and found Walter Pike, in a pool of
     ; blood, pickaxe in his back": (formulaic with-scene <find> <state> ..).
-    (with-scene)
+    (with-scene (.formulaic-act-arg 1))
     ; A blessing on the dead the speaker held dear, said after telling of his death: "God rest him".
     (god-rest)
     ; A line said to a man by the title of an office the speaker holds him in, first: "Inspector, I have
     ; found a body" - (formulaic addressed <title> <line>).
     (addressed)
     ; What came after what a telling told before it: "Then I came to see you" - (formulaic then <act>).
-    (then)
+    (then (.formulaic-act-arg 1))
     ; Who a man the line introduced is, his name and who he is to the speaker: "It's a fellow named
     ; Walter Pike, an acquaintance" - (formulaic identify <name> <who>).
     (identify)

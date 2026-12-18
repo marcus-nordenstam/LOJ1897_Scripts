@@ -7,13 +7,13 @@
 ; A question vouches for or doubts no one: its subject: conditions never hold.
 ; -----------------------------------------------------------------------------
 
-; An account of what happened opens the way a man sets out to tell one: "Well, I was coming up Bond
-; Street ..".
+; An account given in reply opens the way a man sets out to answer with one: "Well, I was coming up
+; Bond Street ..".
 decoration account-opener:
   position: prefix
-  narrative:yes         -> "Well, "
-  narrative:yes         -> "Well now, " :: colloquial
-  narrative:yes         -> "" :: terse
+  account:yes move:reply -> "Well, "
+  account:yes move:reply -> "Well now, " :: colloquial
+  account:yes move:reply -> "" :: terse
   *                     -> ""
 
 ; Seen: a beat of what the speaker saw another do ([/seen ..]) is said as his seeing it, its act by its

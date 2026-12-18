@@ -3,9 +3,9 @@
 
 decoration account-opener:
   position: prefix
-  narrative:yes         -> "그러니까요, "
-  narrative:yes         -> "그게 말이죠, " :: colloquial
-  narrative:yes         -> "" :: terse
+  account:yes         -> "그러니까요, "
+  account:yes         -> "그게 말이죠, " :: colloquial
+  account:yes         -> "" :: terse
   *                     -> ""
 decoration seen-by:
   position: prefix

@@ -19,7 +19,11 @@
         (effects
           (every {@self (flag-labels self-disclosable) ?}): ?facts
           (if ?facts
-              (then (maintain-intent {@self intent {@self SAY (msg /utterable ?facts) ?lover}})))))
+              (then
+                (bind (set-msg-rider (with-sentences (msg /utterable) (volunteered @self ?facts (speaker-voice)))
+                                     telling account)
+                      ?disclosed)
+                (maintain-intent {@self intent {@self SAY ?disclosed ?lover}})))))
       (stage
         (effects
           (begin-belief {@self lover ?lover})

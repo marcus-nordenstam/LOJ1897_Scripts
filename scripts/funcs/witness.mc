@@ -58,9 +58,9 @@
                                (or (nothing ?next) (matches @o ?next))))>))
 
 ; TELLING - what he saw done, as a line of beats (W1 rulings 15-20), in the order they began, at
-; most k-told-beats. A line that tells what was going on is said progressive ([/aspect
+; most k-told-beats. A line that tells what was going on is said progressive ([/verb-aspect
 ; progressive]), one beat for each run of one act - the same actor doing the same thing to the same
-; kind of thing - and a run of k-kept-times or more said as what kept going on ([/aspect
+; kind of thing - and a run of k-kept-times or more said as what kept going on ([/verb-aspect
 ; iterative]: "kept drinking claret"). A line that tells what happened is told blow by blow: one beat for each stretch
 ; of a run whose acts follow one another, its count said ([/times n]: "drank claret twice"), and a
 ; stretch of a run told before, something else between, said again ([/again]). Each beat is a line
@@ -191,7 +191,7 @@
 (define-func counted (?said ?act ?acts ?progressive)
   (bind ?said ?beat)
   (bind (cond (case ?progressive (run-count ?act ?acts)) (else (stretch-count ?act ?acts))) ?run)
-  (if (and ?progressive (>= ?run k-kept-times)) (then (bind (set-msg-rider ?beat aspect iterative) ?beat)))
+  (if (and ?progressive (>= ?run k-kept-times)) (then (bind (set-msg-rider ?beat verb-aspect iterative) ?beat)))
   (if (and (not ?progressive) (> ?run 1)) (then (bind (set-msg-rider ?beat times ?run) ?beat)))
   (if (and (not ?progressive) (not (run-first ?act ?acts))) (then (bind (set-msg-rider ?beat again @true) ?beat)))
   (bind (habit-times ?act) ?habit)
@@ -199,7 +199,7 @@
   ?beat)
 
 ; The telling of ?acts to ?asker, a line riding ?riders: what was going on when they say so
-; ([/aspect progressive]), else what happened. Its beats are the first of each run, in the order they
+; ([/verb-aspect progressive]), else what happened. Its beats are the first of each run, in the order they
 ; began, the next each time the earliest not yet told. A beat of what happened says when it began,
 ; unless it would say the clock the beat before it said (ruling 18). When ?asker himself told him
 ; every one of them, he has nothing of his own to tell: "Only what you told me: that ..". @nothing when
@@ -220,8 +220,8 @@
 ; (acts-teller-up-to ?acts ?riders ?asker ?most) - acts-teller telling at most ?most beats.
 (define-func acts-teller-up-to (?acts ?riders ?asker ?most)
   (bind (msg /utterable /reply ?riders) ?told)
-  (bind (eq (msg-rider ?told aspect) progressive) ?progressive)
-  (bind (eq (msg-rider ?told aspect) narrative) ?narrative)
+  (bind (eq (msg-rider ?told verb-aspect) progressive) ?progressive)
+  (bind (eq (msg-rider ?told telling) account) ?account)
   (bind (formulaic /reply only-told-response) ?only)
   (bind @nothing ?after)
   (bind 0 ?ties)
@@ -238,12 +238,12 @@
     (if (unsubstantial ?next) (then (break)))
     (bind (recalled-when /start ?next) ?when)
     (bind (recalled-when /start /told ?next) ?told-when)
-    (bind (and (not ?progressive) (not ?narrative) (not (unknown ?when)) (neq ?told-when ?last-when)) ?timed)
+    (bind (and (not ?progressive) (not ?account) (not (unknown ?when)) (neq ?told-when ?last-when)) ?timed)
     (bind (flip ?timed (msg ?when ?next) (msg ?next)) ?said)
-    (if (and ?narrative (going-on-through ?next ?acts))
-        (then (bind (set-msg-rider ?said aspect progressive) ?said)))
+    (if (and ?account (going-on-through ?next ?acts))
+        (then (bind (set-msg-rider ?said verb-aspect progressive) ?said)))
     (bind ?told-when ?last-when)
-    (bind (flip ?narrative (account-beat ?next ?said) ?said) ?beat)
+    (bind (flip ?account (account-beat ?next ?said) ?said) ?beat)
     (bind (add-func-arg ?told (counted (hedged ?beat ?next ?asker) ?next ?acts ?progressive)) ?told)
     (bind (add-func-arg ?only ?next) ?only)
     (bind (told-line ?next) ?line)
@@ -253,9 +253,9 @@
     (bind (start-time ?next) ?after))
   (bind (flip (= ?theirs ?beats) ?only ?told) ?said)
   (cond (case (= ?beats 0) @nothing)
-        (case ?progressive (set-msg-rider ?said aspect progressive))
-        (case ?narrative (set-msg-rider ?said aspect narrative))
-        (else ?said)))
+        (case ?progressive (set-msg-rider (set-msg-rider ?said verb-aspect progressive) telling list))
+        (case ?account (set-msg-rider ?said telling account))
+        (else (set-msg-rider ?said telling chain))))
 
 ; The beat an account of what happened tells ?act in, ?said its beat as told so far: what @self saw
 ; another do is said as his seeing it (seen-beat), and a walk of his own made to do something with
@@ -304,7 +304,7 @@
   (bind (clausify ?act) ?walk)
   (bind (clausify ?purpose) ?for)
   (bind (msg (formulaic in-order-to ?walk ?for)) ?beat)
-  (flip (eq (msg-rider ?said aspect) progressive) (set-msg-rider ?beat aspect progressive) ?beat))
+  (flip (eq (msg-rider ?said verb-aspect) progressive) (set-msg-rider ?beat verb-aspect progressive) ?beat))
 
 ; @self saw ?act with his own eyes: one of its sources is his sight.
 (define-func saw-it (?act)
@@ -329,7 +329,7 @@
 ; What he saw done at ?where during ?when by anyone but himself, the acts ?seen describes, told to ?asker
 ; as what was going on, else that he was not there (or-absent).
 (define-func seen-teller (?asker ?seen ?where ?when)
-  (or-absent (acts-teller (acts-seen ?seen) [/aspect progressive] ?asker) ?where ?when))
+  (or-absent (acts-teller (acts-seen ?seen) [/verb-aspect progressive] ?asker) ?where ?when))
 
 ; "What did you see there then?"
 (define-func what-seen (?asker ?where ?when)
@@ -349,7 +349,7 @@
 (define-func doing-teller (?asker ?riders ?who ?when ?doing)
   (or-idle (acts-teller (top-acts ?doing) ?riders ?asker) ?who ?when))
 
-; "What was he doing then?", told as what was going on ([/aspect progressive]), or "what did he do
+; "What was he doing then?", told as what was going on ([/verb-aspect progressive]), or "what did he do
 ; then?", told as what happened ([]).
 (define-func what-done (?asker ?who ?when ?riders)
   (doing-teller ?asker ?riders ?who ?when <doing ?who ?when>))
@@ -489,7 +489,7 @@
         (else ?when)))
 
 ; (happened-teller ?asker ?happenings) - the happenings ?happenings describes, told to ?asker in the
-; order they began, as his account ([/aspect narrative]): ordered by its beats, no clock said. A
+; order they began, as his account ([/telling account]): ordered by its beats, no clock said. A
 ; happening done for another is told too, with what it was for (account-beat): a walk with its purpose,
 ; the step that ended it as where he came to. What he did to talk with ?asker, or to come and tell him,
 ; is the telling, not the account: his walk up to ?asker is told last, as one beat with what it was for
@@ -503,7 +503,7 @@
                            (unsubstantial (caused-by @o {@self intent {@self SAY ? ?asker} /ever} /recurse))
                            (or (unsubstantial ?ht-walk) (began-before @o ?ht-walk)))))
         ?acts)
-  (bind (acts-teller-up-to ?acts [/aspect narrative] ?asker (count ?acts)) ?told)
+  (bind (acts-teller-up-to ?acts [/telling account] ?asker (count ?acts)) ?told)
   (bind (mourned ?acts) ?ht-dead)
   (bind (cond (case (unsubstantial ?ht-dead) ?told)
               (else (add-func-arg ?told (msg (formulaic god-rest ?ht-dead)))))
@@ -513,7 +513,7 @@
               (else (add-func-arg ?ht-told ?ht-came)))
         ?ht-told)
   (cond (case (or (unsubstantial ?told) (eq ?ht-told ?told)) ?told)
-        (else (set-msg-rider ?ht-told aspect narrative))))
+        (else (set-msg-rider ?ht-told telling account))))
 
 ; (walk-up ?asker ?happenings) - @self's walk up to ?asker among ?happenings, made for an act of his - to
 ; tell him something; @nothing when he made none.

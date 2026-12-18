@@ -331,9 +331,10 @@
         (else (set-msg-rider (formulaic self-introduction ?si-named (formulaic own-job ?si-post))
                              identifies @self ?name))))
 
-; What @self may tell ?asker of ?asked: every fact of him a description says, his name apart, in the
-; order such facts are told; what of it he will say is the vet's (formulate-utterance). @unknown when he holds none it
-; means, or nothing to tell.
+; What @self tells ?asker of ?asked: the facts of him a description says, his name apart, that he
+; volunteers in his voice, in the order such facts are told, as an account a fact a sentence; what
+; of it he will say is the vet's (formulate-utterance). @unknown when he holds none it means, or
+; nothing to tell.
 (define-func tell-about (?asked ?asker)
   (bind (asked-man ?asked ?asker) ?man)
   (bind [] ?told)
@@ -342,8 +343,9 @@
         (for-each ?fact (every {?man ? ? /pres})
           (if (and (describing-label ?fact.label) (neq ?fact.label name))
               (then (bind (concat ?told [?fact]) ?told))))))
-  (cond (case (empty ?told) @unknown)
-        (else (tell-ordered ?told))))
+  (bind (cond (case (empty ?told) []) (else (volunteered ?man (tell-ordered ?told) (speaker-voice)))) ?said)
+  (cond (case (empty ?said) @unknown)
+        (else (set-msg-rider (with-sentences (msg /utterable /reply) ?said) telling account))))
 
 ; (known-bond-belief ?man ?asker) - the bond belief @self holds of one standing to ?man that ?asker knows
 ; the holder of: @self first, then ?asker, then a man ?asker is no stranger to. @nothing for none.
