@@ -418,3 +418,66 @@
 (formulaic god-rest $who(NP))
 :: realize-only
 .
+
+; A sworn complaint, the accusation a case board holds, a sentence a part (funcs/cases.mc /complaint), in the
+; register of an information laid before a magistrate. A part the board does not back is not established.
+"That a person unknown, $when(WHEN) ++, $where(AT_PLACE) ++, did feloniously, wilfully and of malice aforethought kill and murder one $victim(NP) ++."
+(formulaic complaint-charge @unknown $victim(NP) $when(WHEN) $where(AT_PLACE))
+:: realize-only
+.
+"That $who(NP) ++, $when(WHEN) ++, $where(AT_PLACE) ++, did feloniously, wilfully and of malice aforethought kill and murder one $victim(NP) ++."
+(formulaic complaint-charge $who(NP) $victim(NP) $when(WHEN) $where(AT_PLACE))
+:: realize-only
+.
+"That a person unknown did feloniously, wilfully and of malice aforethought kill and murder one $victim(NP) ++."
+(formulaic complaint-charge @unknown $victim(NP))
+:: realize-only
+.
+"That $who(NP) did feloniously, wilfully and of malice aforethought kill and murder one $victim(NP) ++."
+(formulaic complaint-charge $who(NP) $victim(NP))
+:: realize-only
+.
+"That the said $victim(NP) died by $cause(KIND) ++."
+(formulaic complaint-cause $victim(NP) $cause(KIND))
+:: realize-only
+.
+"That the cause of death is not established."
+(formulaic complaint-no-cause)
+:: realize-only
+.
+"That the deed was done with $means(NP) ++, to which the evidence ties the accused."
+(formulaic complaint-means $who(NP) $means(NP) @true)
+:: realize-only
+.
+"That the deed was done with $means(NP) ++; that the evidence ties the accused to it is not established."
+(formulaic complaint-means $who(NP) $means(NP) @false)
+:: realize-only
+.
+"That the means by which it was done are not established."
+(formulaic complaint-no-means)
+:: realize-only
+.
+"That the accused was seen at or near the place at about that hour."
+(formulaic complaint-opportunity $who(NP))
+:: realize-only
+.
+"That the presence of the accused at the place and hour is not established."
+(formulaic complaint-no-opportunity)
+:: realize-only
+.
+"That the accused held a debt against the said $victim(NP) ++, and had threatened to kill for it should it go unpaid."
+(formulaic complaint-motive $who(NP) $victim(NP) terms owe)
+:: realize-only
+.
+"That the accused did it from this motive: $motive(MOTIVE) $root(MOTIVE_ROOT) ++."
+(formulaic complaint-motive $who(NP) $victim(NP) $motive(MOTIVE) $root(MOTIVE_ROOT))
+:: realize-only
+.
+"That the accused did it from this motive: $motive(MOTIVE) ++."
+(formulaic complaint-motive $who(NP) $victim(NP) $motive(MOTIVE))
+:: realize-only
+.
+"That a motive is not established."
+(formulaic complaint-no-motive)
+:: realize-only
+.

@@ -303,3 +303,71 @@
   (cond (case ?mb-backs @true)
         (case (and ?mb-between (has-flag ?mb-label motivation)) ?mb-label)
         (else @nothing)))
+
+; The coroner's hour as a complaint says it: the half hour either side of its middle.
+(define-const k-half-hour-minutes 30)
+
+; THE COMPLAINT (GrymEngine Docs/case_accusation_plan.md 2.8). (complaint ?accused ?victim ?cause ?place ?hour ?means
+; ?means-tied ?motive ?root ?opportunity) - the accusation the case board holds, as the sentences of the sworn
+; complaint that says it, one a part: the charge, the cause of death, the means and whether the evidence ties the
+; accused to it, the opportunity and the motive. ?hour is the instant the hour of death began; a part the board does
+; not hold is @nothing, an opportunity it does not back @false, each said as not established, so the complaint is
+; also the list of what is missing. An accused the board holds as no one it can name is a person unknown.
+(define-func /complaint complaint (?cp-accused ?cp-victim ?cp-cause ?cp-place ?cp-hour ?cp-means ?cp-means-tied
+                                   ?cp-motive ?cp-root ?cp-opportunity)
+  (bind (flip (a-man ?cp-accused) ?cp-accused @unknown) ?cp-who)
+  (bind (cond (case (unsubstantial ?cp-hour) @nothing)
+              (else (clock-interval (date ?cp-hour) (clock (hour ?cp-hour) k-half-hour-minutes) k-half-hour-minutes)))
+        ?cp-when)
+  (bind (cond (case (and (is-object ?cp-place) (has-attr ?cp-place address)) (attr ?cp-place address)) (else @nothing))
+        ?cp-where)
+  (bind (cond (case (and (substantial ?cp-where) (substantial ?cp-when))
+                (formulaic complaint-charge ?cp-who ?cp-victim ?cp-when ?cp-where))
+              (else (formulaic complaint-charge ?cp-who ?cp-victim)))
+        ?cp-charge)
+  (bind (cond (case (substantial ?cp-cause) (formulaic complaint-cause ?cp-victim ?cp-cause))
+              (else (formulaic complaint-no-cause)))
+        ?cp-death)
+  (bind (cond (case (substantial ?cp-means) (formulaic complaint-means ?cp-who ?cp-means ?cp-means-tied))
+              (else (formulaic complaint-no-means)))
+        ?cp-with)
+  (bind (cond (case ?cp-opportunity (formulaic complaint-opportunity ?cp-who))
+              (else (formulaic complaint-no-opportunity)))
+        ?cp-there)
+  (bind (cond (case (unsubstantial ?cp-motive) (formulaic complaint-no-motive))
+              (case (substantial ?cp-root) (formulaic complaint-motive ?cp-who ?cp-victim ?cp-motive ?cp-root))
+              (else (formulaic complaint-motive ?cp-who ?cp-victim ?cp-motive)))
+        ?cp-why)
+  [?cp-charge ?cp-death ?cp-with ?cp-there ?cp-why])
+
+; THE WARRANT. (grant-warrant ?holder ?accused ?victim) - a warrant to arrest ?accused for the wilful murder of ?victim,
+; issued now on a complaint strong enough, each by his name, and stowed about ?holder, the inspector; the warrant.
+(define-func /grant-warrant grant-warrant (?gw-holder ?gw-accused ?gw-victim)
+  (create-entity arrest-warrant (spatial ?gw-holder space /env)): ?gw-warrant
+  (written-name ?gw-accused): ?gw-accused-name
+  (written-name ?gw-victim): ?gw-victim-name
+  (date (time seconds)): ?gw-issued
+  (set-writing ?gw-warrant (table-msg arrest_warrant_doc_table [[accused ?gw-accused-name]
+                                                                [victim ?gw-victim-name]
+                                                                [issued ?gw-issued]]))
+  (spatial-write ?gw-warrant gripped-by ?gw-holder /env)
+  (set-hidden ?gw-warrant @true)
+  ?gw-warrant)
+
+; (warrant-for ?holder ?man) - the name of the dead man whose murder a warrant ?holder carries is to arrest ?man for,
+; the warrant naming ?man by his name; @nothing for none.
+(define-func /warrant-for warrant-for (?wf-holder ?wf-man)
+  (bind @nothing ?wf-victim)
+  (bind (cond (case (has-attr ?wf-man name) (attr ?wf-man name)) (else @nothing)) ?wf-name)
+  (for-each ?wf-thing (spatial ?wf-holder grip /env)
+    (if (and (substantial ?wf-name) (is-a ?wf-thing arrest-warrant) (has-attr ?wf-thing writing)
+             (substantial (attr ?wf-thing writing))
+             (doc-table-match (attr ?wf-thing writing) arrest_warrant_doc_table [/accused ?wf-accused] [/victim ?wf-dead])
+             (eq ?wf-accused ?wf-name))
+        (then (bind ?wf-dead ?wf-victim) (break))))
+  ?wf-victim)
+
+; (written-name ?who) - ?who as a paper names him: a name itself, else the name he bears.
+(define-func written-name (?wn-who)
+  (cond (case (is-name ?wn-who) ?wn-who)
+        (else (attr ?wn-who name))))
