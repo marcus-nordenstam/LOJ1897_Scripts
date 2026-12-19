@@ -109,11 +109,11 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"in $where(OUT_OF|/form|dat) die Laterne anzuzünden"
+"in $where(OUT_OF|/(form dat)) die Laterne anzuzünden"
 {$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
 :: realize-only
 .
-"$lamp(NP|/form|acc) anzuzünden"
+"$lamp(NP|/(form acc)) anzuzünden"
 {$who(NP) /past LIGHT $lamp(NP)}
 :: realize-only
 .

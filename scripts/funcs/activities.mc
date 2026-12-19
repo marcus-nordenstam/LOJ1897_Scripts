@@ -9,7 +9,7 @@
 ; {@self take-part <activity> <role>} - attending the wedding, attending the talk, eating at the meal,
 ; working the shift - and what it ALLOWS, (.allows ..): acts, and child activities, which allow what
 ; they allow and their primary acts too. An act never computes its activity: it knows it from what
-; spawned it - its proposer names it ([/activity ?x]: the meal driver the meal, the stay-in-talk
+; spawned it - its proposer names it (/(activity ?x): the meal driver the meal, the stay-in-talk
 ; drivers the talk, the work driver the shift his worker's role is in), or it is the task above it's.
 ; A top-task named by none is a PART of the activity he takes part in that RUNS when it starts and
 ; allows it, every object of it in it (part-of, asked by task selection of that one activity); allowed

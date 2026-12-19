@@ -106,39 +106,39 @@ $kind(KIND)
 ; a line takes the next thing pointed at, in the order said (?_this, ?_this2 ..). An NPC says back
 ; what the one he speaks to pointed at as "that" (:: far); "this" is what the speaker himself points
 ; at (:: near).
-"this $kind(KIND|/isa|prop)"
-(this ?_this $kind(KIND|/isa|prop))
+"this $kind(KIND|/(isa prop))"
+(this ?_this $kind(KIND|/(isa prop)))
 :: near
 .
 
-"that $kind(KIND|/isa|prop)"
-(this ?_this $kind(KIND|/isa|prop))
+"that $kind(KIND|/(isa prop))"
+(this ?_this $kind(KIND|/(isa prop)))
 :: far
 .
 
-"this $kind(KIND|/isa|part)"
-(this ?_this $kind(KIND|/isa|part))
+"this $kind(KIND|/(isa part))"
+(this ?_this $kind(KIND|/(isa part)))
 :: near
 .
 
 ; A set pointed at as one: "these knives", "those sweaters" (?_this a list of things).
-"these $kind(KIND|/isa|prop)"
-(this ?_this $kind(KIND|/isa|prop))
+"these $kind(KIND|/(isa prop))"
+(this ?_this $kind(KIND|/(isa prop)))
 :: near
 .
 
-"those $kind(KIND|/isa|prop)"
-(this ?_this $kind(KIND|/isa|prop))
+"those $kind(KIND|/(isa prop))"
+(this ?_this $kind(KIND|/(isa prop)))
 :: far
 .
 
 ; A thing said by whose it is: "your knife", "my sweater".
-"your $kind(KIND|/isa|prop)"
-(o $kind(KIND|/isa|prop) {?_you /pres own @o})
+"your $kind(KIND|/(isa prop))"
+(o $kind(KIND|/(isa prop)) {?_you /pres own @o})
 .
 
-"my $kind(KIND|/isa|prop)"
-(o $kind(KIND|/isa|prop) {?_I /pres own @o})
+"my $kind(KIND|/(isa prop))"
+(o $kind(KIND|/(isa prop)) {?_I /pres own @o})
 .
 
 ; e.g. "my mother"
@@ -336,16 +336,16 @@ $kind(KIND)
 (o $n(NOMINAL) {@o girth medium-girth})
 :: realize-only
 .
-"$look(KIND|/isa|appearance) $n(NOMINAL)"
-(o $n(NOMINAL) {@o appearance $look(KIND|/isa|appearance)})
+"$look(KIND|/(isa appearance)) $n(NOMINAL)"
+(o $n(NOMINAL) {@o appearance $look(KIND|/(isa appearance))})
 :: realize-only
 .
-"$height(KIND|/isa|height) $n(NOMINAL)"
-(o $n(NOMINAL) {@o height $height(KIND|/isa|height)})
+"$height(KIND|/(isa height)) $n(NOMINAL)"
+(o $n(NOMINAL) {@o height $height(KIND|/(isa height))})
 :: realize-only
 .
-"$girth(KIND|/isa|girth) $n(NOMINAL)"
-(o $n(NOMINAL) {@o girth $girth(KIND|/isa|girth)})
+"$girth(KIND|/(isa girth)) $n(NOMINAL)"
+(o $n(NOMINAL) {@o girth $girth(KIND|/(isa girth))})
 :: realize-only
 .
 "man"
@@ -516,12 +516,12 @@ life-aim
 (o /known $kind(KIND))
 .
 
-"this $kind(KIND|/isa|space)"
-(this $kind(KIND|/isa|space))
+"this $kind(KIND|/(isa space))"
+(this $kind(KIND|/(isa space)))
 .
 
-"this $kind(KIND|/isa|structure)"
-(this $kind(KIND|/isa|structure))
+"this $kind(KIND|/(isa structure))"
+(this $kind(KIND|/(isa structure)))
 .
 
 ; A general noun-phrase:
@@ -643,98 +643,98 @@ $person(Q_NP)
 ?_third_s
 .
 
-; An address, taken apart by its parts (`(addr [$whole] [/<part> <$hole | @nothing>] ..)`): every address the
+; An address, taken apart by its parts (`(addr [$whole] /(<part> <$hole | @nothing>) ..)`): every address the
 ; realizer says is said here. A space's name is in its address: a town's in its town slot, the land's
 ; in its country slot, a road's in its street slot, a premises' in its place-name.
 :ADDRESS
 
 "$town(TOWN)"
-(addr [/town $town(TOWN)] [/street @nothing] [/place-name @nothing] [/room @nothing])
+(addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing))
 .
 
 "$country(PNAME)"
-(addr [/country $country(PNAME)] [/town @nothing] [/street @nothing] [/place-name @nothing] [/room @nothing])
+(addr /(country $country(PNAME)) /(town @nothing) /(street @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
 .
 
 "$street(PNAME)"
-(addr [/street $street(PNAME)] [/number @nothing] [/place-name @nothing] [/room @nothing])
+(addr /(street $street(PNAME)) /(number @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
 .
 
 "the $room(KIND) at $name(PNAME)"
-(addr [/place-name $name(PNAME)] [/room $room(KIND)])
+(addr /(place-name $name(PNAME)) /(room $room(KIND)))
 .
 
 "$name(PNAME)"
-(addr [/place-name $name(PNAME)] [/room @nothing])
+(addr /(place-name $name(PNAME)) /(room @nothing))
 .
 
 "the $room(KIND) at $number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
-(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/apartment $unit(PNAME)] [/room $room(KIND)])
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment $unit(PNAME)) /(room $room(KIND)))
 .
 
 "the $room(KIND) at $number(NUM) $street(PNAME) ++, floor $floor(NUM)"
-(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/floor $floor(NUM)] [/room $room(KIND)])
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(floor $floor(NUM)) /(room $room(KIND)))
 .
 
 "the $room(KIND) at $number(NUM) $street(PNAME)"
-(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/apartment @nothing] [/floor @nothing] [/room $room(KIND)])
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(floor @nothing) /(room $room(KIND)))
 .
 
 "$number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
-(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/apartment $unit(PNAME)] [/room @nothing])
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment $unit(PNAME)) /(room @nothing))
 .
 
 "$number(NUM) $street(PNAME) ++, floor $floor(NUM)"
-(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/floor $floor(NUM)] [/room @nothing])
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(floor $floor(NUM)) /(room @nothing))
 .
 
 "$number(NUM) $street(PNAME)"
-(addr [/place-name @nothing] [/number $number(NUM)] [/street $street(PNAME)] [/apartment @nothing] [/floor @nothing] [/room @nothing])
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(floor @nothing) /(room @nothing))
 .
 
 ; The way a walk is along: a path or a road by its name, "Bond Street" - or by its kind, "the road", when
 ; the line named it before and no other of its kind.
 :ROUTE
 
-"the $kind(KIND|/isa|road)"
-(addr [/place $kind(KIND|/isa|road)] [/room @nothing])
+"the $kind(KIND|/(isa road))"
+(addr /(place $kind(KIND|/(isa road))) /(room @nothing))
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|street)"
-(addr [/place $kind(KIND|/isa|street)] [/room @nothing])
+"the $kind(KIND|/(isa street))"
+(addr /(place $kind(KIND|/(isa street))) /(room @nothing))
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|row-way)"
-(addr [/place $kind(KIND|/isa|row-way)] [/room @nothing])
+"the $kind(KIND|/(isa row-way))"
+(addr /(place $kind(KIND|/(isa row-way))) /(room @nothing))
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|lane)"
-(addr [/place $kind(KIND|/isa|lane)] [/room @nothing])
+"the $kind(KIND|/(isa lane))"
+(addr /(place $kind(KIND|/(isa lane))) /(room @nothing))
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|alley)"
-(addr [/place $kind(KIND|/isa|alley)] [/room @nothing])
+"the $kind(KIND|/(isa alley))"
+(addr /(place $kind(KIND|/(isa alley))) /(room @nothing))
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|passage-way)"
-(addr [/place $kind(KIND|/isa|passage-way)] [/room @nothing])
+"the $kind(KIND|/(isa passage-way))"
+(addr /(place $kind(KIND|/(isa passage-way))) /(room @nothing))
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|trail)"
-(addr [/place $kind(KIND|/isa|trail)] [/room @nothing])
+"the $kind(KIND|/(isa trail))"
+(addr /(place $kind(KIND|/(isa trail))) /(room @nothing))
 :: realize-only named-before
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place path] [/room @nothing])
+(addr $where(ADDRESS) /(place path) /(room @nothing))
 :: realize-only
 .
 
@@ -742,33 +742,33 @@ $person(Q_NP)
 ; named it before and no other of its kind.
 :ON_WAY
 
-"the $kind(KIND|/isa|road)"
-(addr [/place $kind(KIND|/isa|road)] [/room @nothing])
+"the $kind(KIND|/(isa road))"
+(addr /(place $kind(KIND|/(isa road))) /(room @nothing))
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|street)"
-(addr [/place $kind(KIND|/isa|street)] [/room @nothing])
+"the $kind(KIND|/(isa street))"
+(addr /(place $kind(KIND|/(isa street))) /(room @nothing))
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|row-way)"
-(addr [/place $kind(KIND|/isa|row-way)] [/room @nothing])
+"the $kind(KIND|/(isa row-way))"
+(addr /(place $kind(KIND|/(isa row-way))) /(room @nothing))
 :: realize-only named-before
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place road] [/room @nothing])
+(addr $where(ADDRESS) /(place road) /(room @nothing))
 :: realize-only
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place street] [/room @nothing])
+(addr $where(ADDRESS) /(place street) /(room @nothing))
 :: realize-only
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place row-way] [/room @nothing])
+(addr $where(ADDRESS) /(place row-way) /(room @nothing))
 :: realize-only
 .
 
@@ -776,33 +776,33 @@ $person(Q_NP)
 ; "the passage", when the line named it before and no other of its kind.
 :OUT_OF
 
-"the $kind(KIND|/isa|passage-way)"
-(addr [/place $kind(KIND|/isa|passage-way)] [/room @nothing])
+"the $kind(KIND|/(isa passage-way))"
+(addr /(place $kind(KIND|/(isa passage-way))) /(room @nothing))
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|lane)"
-(addr [/place $kind(KIND|/isa|lane)] [/room @nothing])
+"the $kind(KIND|/(isa lane))"
+(addr /(place $kind(KIND|/(isa lane))) /(room @nothing))
 :: realize-only named-before
 .
 
-"the $kind(KIND|/isa|alley)"
-(addr [/place $kind(KIND|/isa|alley)] [/room @nothing])
+"the $kind(KIND|/(isa alley))"
+(addr /(place $kind(KIND|/(isa alley))) /(room @nothing))
 :: realize-only named-before
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place passage-way] [/room @nothing])
+(addr $where(ADDRESS) /(place passage-way) /(room @nothing))
 :: realize-only
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place lane] [/room @nothing])
+(addr $where(ADDRESS) /(place lane) /(room @nothing))
 :: realize-only
 .
 
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place alley] [/room @nothing])
+(addr $where(ADDRESS) /(place alley) /(room @nothing))
 :: realize-only
 .
 
@@ -866,11 +866,11 @@ $person(Q_NP)
 .
 
 "in $where(ADDRESS)"
-(addr $where(ADDRESS) [/room $room(KIND)])
+(addr $where(ADDRESS) /(room $room(KIND)))
 .
 
 "at $where(ADDRESS)"
-(addr $where(ADDRESS) [/room @nothing])
+(addr $where(ADDRESS) /(room @nothing))
 .
 
 ; A place is said with the preposition its address's shape takes: an alley, a lane, a passage or a
@@ -879,61 +879,61 @@ $person(Q_NP)
 ; in; any other place one he is at. Of two lines that say one address alike, the first written is
 ; said, so the narrower kind is written first.
 "in $where(ADDRESS)"
-(addr $where(ADDRESS) [/place alley] [/room @nothing])
+(addr $where(ADDRESS) /(place alley) /(room @nothing))
 :: realize-only
 .
 
 "in $where(ADDRESS)"
-(addr $where(ADDRESS) [/place lane] [/room @nothing])
+(addr $where(ADDRESS) /(place lane) /(room @nothing))
 :: realize-only
 .
 
 "in $where(ADDRESS)"
-(addr $where(ADDRESS) [/place passage-way] [/room @nothing])
+(addr $where(ADDRESS) /(place passage-way) /(room @nothing))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place path] [/room @nothing])
+(addr $where(ADDRESS) /(place path) /(room @nothing))
 :: parse-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place road] [/room @nothing])
+(addr $where(ADDRESS) /(place road) /(room @nothing))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place street] [/room @nothing])
+(addr $where(ADDRESS) /(place street) /(room @nothing))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place row-way] [/room @nothing])
+(addr $where(ADDRESS) /(place row-way) /(room @nothing))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place trail] [/room @nothing])
+(addr $where(ADDRESS) /(place trail) /(room @nothing))
 :: realize-only
 .
 
 "on $where(ADDRESS)"
-(addr $where(ADDRESS) [/place sidewalk] [/room @nothing])
+(addr $where(ADDRESS) /(place sidewalk) /(room @nothing))
 :: realize-only
 .
 
 "on $street(PNAME)"
-(addr [/street $street(PNAME)] [/number @nothing] [/place @nothing] [/place-name @nothing] [/room @nothing])
+(addr /(street $street(PNAME)) /(number @nothing) /(place @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
 .
 
 "in $town(TOWN)"
-(addr [/town $town(TOWN)] [/street @nothing] [/place-name @nothing] [/room @nothing])
+(addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing))
 .
 
 "in $country(PNAME)"
-(addr [/country $country(PNAME)] [/town @nothing] [/street @nothing] [/place-name @nothing] [/room @nothing])
+(addr /(country $country(PNAME)) /(town @nothing) /(street @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
 .
 

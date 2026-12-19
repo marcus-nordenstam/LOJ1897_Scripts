@@ -336,9 +336,9 @@
 ; Era bounds - the building physically exists from era-min to era-max.
 (.attr era-min (.entity ^structure -^sidewalk -^way) (.type date) (.flags imperceptible))
 ; Civic address - a first-class (addr ..) value, the address twin of `name`. A ROAD carries the
-; numberless form (addr [/street "compton ave"]); a BUILDING or addressed exterior space composes
-; its number onto its road's: (addr [/street "compton ave"] [/number 14]); a sub-let interior space
-; (a floor, an apartment) extends its building's with a unit: [/floor 2] / [/apartment "b"]. A named
+; numberless form (addr /(street "compton ave")); a BUILDING or addressed exterior space composes
+; its number onto its road's: (addr /(street "compton ave") /(number 14)); a sub-let interior space
+; (a floor, an apartment) extends its building's with a unit: /(floor 2) / /(apartment "b"). A named
 ; premises carries its name in its address, and so do its rooms. The value IS the place's identity -
 ; what a notice writes, what a reader imagines, what the address-sign shows; a place has no `name`
 ; of its own.

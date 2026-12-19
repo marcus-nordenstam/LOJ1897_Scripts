@@ -60,20 +60,20 @@
 ; In Swedish nationality adjectives are LOWERCASE - the is_proper_adjective_-
 ; kind helper is gated on the active output language and returns false for
 ; Swedish, so the realize layer emits lowercase here.
-"$sub_np(NP) är $kind(KIND|/isa|nationality)"
-{$sub_np(NP) /pres nationality $kind(KIND|/isa|nationality)}
+"$sub_np(NP) är $kind(KIND|/(isa nationality))"
+{$sub_np(NP) /pres nationality $kind(KIND|/(isa nationality))}
 .
 
 ; Class - the kind's leaf name (arbetar / medel / över) suffixed with "klass".
 ; Same dash-suffix shape English uses; Swedish concatenates without space.
-"$sub_np(NP) är $kind(KIND|/isa|class-situation) ++klass"
-{$sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation)}
+"$sub_np(NP) är $kind(KIND|/(isa class-situation)) ++klass"
+{$sub_np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 .
 
 ; Occupation - "Maria arbetar som hattmakare." (Maria works as a hatmaker).
 ; Swedish uses the agentive base form rather than the gendered "-erska".
-"$sub_np(NP) arbetar som $kind(KIND|/isa|job)"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) arbetar som $kind(KIND|/(isa job))"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 .
 
 
@@ -148,8 +148,8 @@
 
 ; INTEREST - kind-valued plural attribute, one belief per topic. Same shape
 ; as English; only the surface differs.
-" $sub_np(NP) är intresserad av $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
+" $sub_np(NP) är intresserad av $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))} .
 
 
 ; POSSESSIVE RELATIONS - first-person and second-person possessive shapes,
@@ -213,12 +213,12 @@ $form(FORM)
 :: realize-only
 .
 
-"$sub_np(NP) $verb(VERB|vara) $height(KIND|/isa|height)"
-{$sub_np(NP) /(riders $verb(VERB|vara)) height $height(KIND|/isa|height)}
+"$sub_np(NP) $verb(VERB|vara) $height(KIND|/(isa height))"
+{$sub_np(NP) /(riders $verb(VERB|vara)) height $height(KIND|/(isa height))}
 :: realize-only
 .
-"$sub_np(NP) $verb(VERB|gå) $gait(KIND|/isa|gait)"
-{$sub_np(NP) /(riders $verb(VERB|gå)) gait $gait(KIND|/isa|gait)}
+"$sub_np(NP) $verb(VERB|gå) $gait(KIND|/(isa gait))"
+{$sub_np(NP) /(riders $verb(VERB|gå)) gait $gait(KIND|/(isa gait))}
 :: realize-only
 .
 

@@ -27,16 +27,16 @@
 {$sub_np(NP) /pres age $num(NUM)}
 .
 
-"$sub_np(NP) es $kind(KIND|/isa|nationality)"
-{$sub_np(NP) /pres nationality $kind(KIND|/isa|nationality)}
+"$sub_np(NP) es $kind(KIND|/(isa nationality))"
+{$sub_np(NP) /pres nationality $kind(KIND|/(isa nationality))}
 .
 
-"$sub_np(NP) es de clase $kind(KIND|/isa|class-situation)"
-{$sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation)}
+"$sub_np(NP) es de clase $kind(KIND|/(isa class-situation))"
+{$sub_np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 .
 
-"$sub_np(NP) trabaja como $kind(KIND|/isa|job)"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) trabaja como $kind(KIND|/(isa job))"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 .
 
 " la madre de $sub_np(NP) $verb(VERB|ser) $value(NP) "
@@ -83,8 +83,8 @@
 " $sub_np(NP) tiene miedo "
 {$sub_np(NP) /pres emotion fear} .
 
-" $sub_np(NP) se interesa por $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
+" $sub_np(NP) se interesa por $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))} .
 
 " $my(PRONOUN) $rel(REL) $verb(VERB|ser) $value(NP) "
 {$my(PRONOUN) /(riders $verb(VERB|ser)) $rel(REL) $value(NP)}
@@ -134,12 +134,12 @@ $form(FORM)
 :: realize-only
 .
 
-"$sub_np(NP) $verb(VERB|ser) $height(KIND|/isa|height)"
-{$sub_np(NP) /(riders $verb(VERB|ser)) height $height(KIND|/isa|height)}
+"$sub_np(NP) $verb(VERB|ser) $height(KIND|/(isa height))"
+{$sub_np(NP) /(riders $verb(VERB|ser)) height $height(KIND|/(isa height))}
 :: realize-only
 .
-"$sub_np(NP) $verb(VERB|andar) $gait(KIND|/isa|gait)"
-{$sub_np(NP) /(riders $verb(VERB|andar)) gait $gait(KIND|/isa|gait)}
+"$sub_np(NP) $verb(VERB|andar) $gait(KIND|/(isa gait))"
+{$sub_np(NP) /(riders $verb(VERB|andar)) gait $gait(KIND|/(isa gait))}
 :: realize-only
 .
 

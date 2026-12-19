@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; The size of furniture that has no asset of its own: width, height and depth halved, in metres, height
-; up. A seat's footprint is what it seats: a man sits on a spot within it ((find-spot @self [/seat_of X])),
+; up. A seat's footprint is what it seats: a man sits on a spot within it ((find-spot @self /(seat_of X))),
 ; so a chair or a stool seats one and a couch or a bench as many as its width holds. An asset made for
 ; one of these kinds replaces its line here.
 ; ----------------------------------------------------------------------------

@@ -25,16 +25,16 @@
 {$sub_np(NP) /pres age $num(NUM)}
 .
 
-"$sub_np(NP) 是 $kind(KIND|/isa|nationality) 人"
-{$sub_np(NP) /pres nationality $kind(KIND|/isa|nationality)}
+"$sub_np(NP) 是 $kind(KIND|/(isa nationality)) 人"
+{$sub_np(NP) /pres nationality $kind(KIND|/(isa nationality))}
 .
 
-"$sub_np(NP) 是 $kind(KIND|/isa|class-situation) 阶层"
-{$sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation)}
+"$sub_np(NP) 是 $kind(KIND|/(isa class-situation)) 阶层"
+{$sub_np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 .
 
-"$sub_np(NP) 是 $kind(KIND|/isa|job)"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) 是 $kind(KIND|/(isa job))"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 .
 
 " $sub_np(NP) ++的 母亲 $verb(VERB|是) $value(NP) "
@@ -81,8 +81,8 @@
 " $sub_np(NP) 很 害怕 "
 {$sub_np(NP) /pres emotion fear} .
 
-" $sub_np(NP) 对 $kind(KIND|/isa|domain) 感 兴趣 "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
+" $sub_np(NP) 对 $kind(KIND|/(isa domain)) 感 兴趣 "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))} .
 
 " $sub_np(NP) ++的 $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)"
 {$sub_np(NP)      $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)} .
@@ -132,12 +132,12 @@ $form(FORM)
 :: realize-only
 .
 
-"$sub_np(NP) 个子 $height(KIND|/isa|height)"
-{$sub_np(NP) /(riders $verb(VERB|是)) height $height(KIND|/isa|height)}
+"$sub_np(NP) 个子 $height(KIND|/(isa height))"
+{$sub_np(NP) /(riders $verb(VERB|是)) height $height(KIND|/(isa height))}
 :: realize-only
 .
-"$sub_np(NP) 走路 $gait(KIND|/isa|gait)"
-{$sub_np(NP) /(riders $verb(VERB|是)) gait $gait(KIND|/isa|gait)}
+"$sub_np(NP) 走路 $gait(KIND|/(isa gait))"
+{$sub_np(NP) /(riders $verb(VERB|是)) gait $gait(KIND|/(isa gait))}
 :: realize-only
 .
 

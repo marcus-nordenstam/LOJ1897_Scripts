@@ -95,32 +95,32 @@
 :: realize-only colloquial
 .
 
-"$org(NP) 소속 $kind(KIND|/isa|job) ++{이에요|예요}"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+"$org(NP) 소속 $kind(KIND|/(isa job)) ++{이에요|예요}"
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
-"$org(NP) 소속 $kind(KIND|/isa|job) ++{이에요|예요}"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+"$org(NP) 소속 $kind(KIND|/(isa job)) ++{이에요|예요}"
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
-"$kind(KIND|/isa|job) ++{이에요|예요} ++, $org(NP) 소속이고요"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+"$kind(KIND|/(isa job)) ++{이에요|예요} ++, $org(NP) 소속이고요"
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
-"$kind(KIND|/isa|job) ++{이에요|예요} ++, $org(NP) 소속이고요"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+"$kind(KIND|/(isa job)) ++{이에요|예요} ++, $org(NP) 소속이고요"
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
-"$org(NP) ++에서 $kind(KIND|/isa|job) 일을 하고 있어요"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+"$org(NP) ++에서 $kind(KIND|/(isa job)) 일을 하고 있어요"
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .
-"$kind(KIND|/isa|job) ++{이에요|예요}"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+"$kind(KIND|/(isa job)) ++{이에요|예요}"
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only
 .
-"$kind(KIND|/isa|job) ++{이요|요}"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+"$kind(KIND|/(isa job)) ++{이요|요}"
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only terse
 .
 

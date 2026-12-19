@@ -108,31 +108,31 @@
 .
 
 "je suis $kind(KIND) à $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
 "je suis $kind(KIND) à $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
 "$kind(KIND) ++, à $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "$kind(KIND) ++, à $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
 "je travaille comme $kind(KIND) à $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .
 "je suis $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only
 .
 "$kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only terse
 .
 

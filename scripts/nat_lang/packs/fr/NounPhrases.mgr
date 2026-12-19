@@ -19,7 +19,7 @@
 (o {@o /past name $pname(PNAME)})
 .
 
-"$kind(KIND|/form|indef)"
+"$kind(KIND|/(form indef))"
 (o $kind(KIND))
 :: realize-only
 .
@@ -120,7 +120,7 @@
 (o $pname(PNAME) $kind(KIND))
 :: realize-only
 .
-"$kind(KIND|/form|def)"
+"$kind(KIND|/(form def))"
 $kind(KIND)
 :: realize-only at-hand
 .
@@ -136,98 +136,98 @@ $kind(KIND)
 :ADDRESS
 
 "$town(TOWN)"
-(addr [/town $town(TOWN)] [/street @nothing] [/place-name @nothing] [/room @nothing])
+(addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing))
 .
 "$street(PNAME)"
-(addr [/street $street(PNAME)] [/number @nothing] [/place-name @nothing] [/room @nothing])
+(addr /(street $street(PNAME)) /(number @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
 .
 "$name(PNAME)"
-(addr [/place-name $name(PNAME)] [/room @nothing])
+(addr /(place-name $name(PNAME)) /(room @nothing))
 .
 
 :ROUTE
 
-"$kind(KIND|/isa|road|/form|def)"
-(addr [/place $kind(KIND|/isa|road)] [/room @nothing])
+"$kind(KIND|/(isa road)|/(form def))"
+(addr /(place $kind(KIND|/(isa road))) /(room @nothing))
 :: realize-only named-before
 .
-"$kind(KIND|/isa|street|/form|def)"
-(addr [/place $kind(KIND|/isa|street)] [/room @nothing])
+"$kind(KIND|/(isa street)|/(form def))"
+(addr /(place $kind(KIND|/(isa street))) /(room @nothing))
 :: realize-only named-before
 .
-"$kind(KIND|/isa|row-way|/form|def)"
-(addr [/place $kind(KIND|/isa|row-way)] [/room @nothing])
+"$kind(KIND|/(isa row-way)|/(form def))"
+(addr /(place $kind(KIND|/(isa row-way))) /(room @nothing))
 :: realize-only named-before
 .
-"$kind(KIND|/isa|lane|/form|def)"
-(addr [/place $kind(KIND|/isa|lane)] [/room @nothing])
+"$kind(KIND|/(isa lane)|/(form def))"
+(addr /(place $kind(KIND|/(isa lane))) /(room @nothing))
 :: realize-only named-before
 .
-"$kind(KIND|/isa|alley|/form|def)"
-(addr [/place $kind(KIND|/isa|alley)] [/room @nothing])
+"$kind(KIND|/(isa alley)|/(form def))"
+(addr /(place $kind(KIND|/(isa alley))) /(room @nothing))
 :: realize-only named-before
 .
-"$kind(KIND|/isa|passage-way|/form|def)"
-(addr [/place $kind(KIND|/isa|passage-way)] [/room @nothing])
+"$kind(KIND|/(isa passage-way)|/(form def))"
+(addr /(place $kind(KIND|/(isa passage-way))) /(room @nothing))
 :: realize-only named-before
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place path] [/room @nothing])
+(addr $where(ADDRESS) /(place path) /(room @nothing))
 :: realize-only
 .
 
 :ON_WAY
 
-"$kind(KIND|/isa|road|/form|def)"
-(addr [/place $kind(KIND|/isa|road)] [/room @nothing])
+"$kind(KIND|/(isa road)|/(form def))"
+(addr /(place $kind(KIND|/(isa road))) /(room @nothing))
 :: realize-only named-before
 .
-"$kind(KIND|/isa|street|/form|def)"
-(addr [/place $kind(KIND|/isa|street)] [/room @nothing])
+"$kind(KIND|/(isa street)|/(form def))"
+(addr /(place $kind(KIND|/(isa street))) /(room @nothing))
 :: realize-only named-before
 .
-"$kind(KIND|/isa|row-way|/form|def)"
-(addr [/place $kind(KIND|/isa|row-way)] [/room @nothing])
+"$kind(KIND|/(isa row-way)|/(form def))"
+(addr /(place $kind(KIND|/(isa row-way))) /(room @nothing))
 :: realize-only named-before
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place road] [/room @nothing])
+(addr $where(ADDRESS) /(place road) /(room @nothing))
 :: realize-only
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place street] [/room @nothing])
+(addr $where(ADDRESS) /(place street) /(room @nothing))
 :: realize-only
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place row-way] [/room @nothing])
+(addr $where(ADDRESS) /(place row-way) /(room @nothing))
 :: realize-only
 .
 
 :OUT_OF
 
-"$kind(KIND|/isa|passage-way|/form|def)"
-(addr [/place $kind(KIND|/isa|passage-way)] [/room @nothing])
+"$kind(KIND|/(isa passage-way)|/(form def))"
+(addr /(place $kind(KIND|/(isa passage-way))) /(room @nothing))
 :: realize-only named-before
 .
-"$kind(KIND|/isa|lane|/form|def)"
-(addr [/place $kind(KIND|/isa|lane)] [/room @nothing])
+"$kind(KIND|/(isa lane)|/(form def))"
+(addr /(place $kind(KIND|/(isa lane))) /(room @nothing))
 :: realize-only named-before
 .
-"$kind(KIND|/isa|alley|/form|def)"
-(addr [/place $kind(KIND|/isa|alley)] [/room @nothing])
+"$kind(KIND|/(isa alley)|/(form def))"
+(addr /(place $kind(KIND|/(isa alley))) /(room @nothing))
 :: realize-only named-before
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place passage-way] [/room @nothing])
+(addr $where(ADDRESS) /(place passage-way) /(room @nothing))
 :: realize-only
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place lane] [/room @nothing])
+(addr $where(ADDRESS) /(place lane) /(room @nothing))
 :: realize-only
 .
 "$where(ADDRESS)"
-(addr $where(ADDRESS) [/place alley] [/room @nothing])
+(addr $where(ADDRESS) /(place alley) /(room @nothing))
 :: realize-only
 .
 
@@ -240,45 +240,45 @@ $kind(KIND)
 (o {?_I /pres workplace @o})
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/room $room(KIND)])
+(addr $where(ADDRESS) /(room $room(KIND)))
 .
 "près de $where(ADDRESS)"
-(addr $where(ADDRESS) [/room @nothing])
+(addr $where(ADDRESS) /(room @nothing))
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place alley] [/room @nothing])
+(addr $where(ADDRESS) /(place alley) /(room @nothing))
 :: realize-only
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place lane] [/room @nothing])
+(addr $where(ADDRESS) /(place lane) /(room @nothing))
 :: realize-only
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place passage-way] [/room @nothing])
+(addr $where(ADDRESS) /(place passage-way) /(room @nothing))
 :: realize-only
 .
 "sur $where(ADDRESS)"
-(addr $where(ADDRESS) [/place path] [/room @nothing])
+(addr $where(ADDRESS) /(place path) /(room @nothing))
 :: parse-only
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place road] [/room @nothing])
+(addr $where(ADDRESS) /(place road) /(room @nothing))
 :: realize-only
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place street] [/room @nothing])
+(addr $where(ADDRESS) /(place street) /(room @nothing))
 :: realize-only
 .
 "dans $where(ADDRESS)"
-(addr $where(ADDRESS) [/place row-way] [/room @nothing])
+(addr $where(ADDRESS) /(place row-way) /(room @nothing))
 :: realize-only
 .
 "dans $street(PNAME)"
-(addr [/street $street(PNAME)] [/number @nothing] [/place @nothing] [/place-name @nothing] [/room @nothing])
+(addr /(street $street(PNAME)) /(number @nothing) /(place @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
 .
 "à $town(TOWN)"
-(addr [/town $town(TOWN)] [/street @nothing] [/place-name @nothing] [/room @nothing])
+(addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing))
 .
 
 :SCENE
@@ -287,7 +287,7 @@ $kind(KIND)
 {$who(NP) /past lie-in $fluid(KIND)}
 :: realize-only
 .
-"avec $weapon(KIND|/form|indef) dans $part(KIND|/form|def)"
+"avec $weapon(KIND|/(form indef)) dans $part(KIND|/(form def))"
 {(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
 :: realize-only
 .

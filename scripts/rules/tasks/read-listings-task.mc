@@ -20,7 +20,7 @@
 ;    (try
 ;      (when (spatial ?register co-located @self))
 ;      (effects
-;        (for-each-row (attr ?register writing) [/building ?baddr]
+;        (for-each-row (attr ?register writing) /(building ?baddr)
 ;          (o building {@o address ?baddr}): ?b
 ;          (if -{?b address ?baddr} (then (begin-belief {?b address ?baddr})))
 ;          (begin-belief {?b availability for-sale}))

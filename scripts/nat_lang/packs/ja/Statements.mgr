@@ -32,17 +32,17 @@
 :: familiar realize-only
 .
 
-"$sub_np(NP) は $kind(KIND|/isa|nationality) 人 です"
-{$sub_np(NP) /pres nationality $kind(KIND|/isa|nationality)}
+"$sub_np(NP) は $kind(KIND|/(isa nationality)) 人 です"
+{$sub_np(NP) /pres nationality $kind(KIND|/(isa nationality))}
 .
-"$sub_np(NP) は $kind(KIND|/isa|class-situation) 階級 です"
-{$sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation)}
+"$sub_np(NP) は $kind(KIND|/(isa class-situation)) 階級 です"
+{$sub_np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 .
-"$sub_np(NP) は $kind(KIND|/isa|job) として 働いて います"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) は $kind(KIND|/(isa job)) として 働いて います"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 .
-"$sub_np(NP) は $kind(KIND|/isa|job) です"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) は $kind(KIND|/(isa job)) です"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 :: realize-only terse
 .
 
@@ -86,8 +86,8 @@
 " $sub_np(NP) は 怖がって います "
 {$sub_np(NP) /pres emotion fear}
 .
-" $sub_np(NP) は $kind(KIND|/isa|domain) に 興味 が あります "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)}
+" $sub_np(NP) は $kind(KIND|/(isa domain)) に 興味 が あります "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))}
 .
 
 " $sub_np(NP) の 名前 は $pname(PNAME) です "
@@ -154,12 +154,12 @@ $form(FORM)
 :: realize-only
 .
 
-"$sub_np(NP) は $height(KIND|/isa|height) $verb(VERB|だ)"
-{$sub_np(NP) /(riders $verb(VERB|だ)) height $height(KIND|/isa|height)}
+"$sub_np(NP) は $height(KIND|/(isa height)) $verb(VERB|だ)"
+{$sub_np(NP) /(riders $verb(VERB|だ)) height $height(KIND|/(isa height))}
 :: realize-only
 .
-"$sub_np(NP) は $gait(KIND|/isa|gait) $verb(VERB|いる)"
-{$sub_np(NP) /(riders $verb(VERB|いる)) gait $gait(KIND|/isa|gait)}
+"$sub_np(NP) は $gait(KIND|/(isa gait)) $verb(VERB|いる)"
+{$sub_np(NP) /(riders $verb(VERB|いる)) gait $gait(KIND|/(isa gait))}
 :: realize-only
 .
 

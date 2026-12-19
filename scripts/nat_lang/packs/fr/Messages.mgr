@@ -27,7 +27,7 @@ $form(FORM)
 (msg (o {?_you /pres home @o}))
 .
 "dans $where(ADDRESS)"
-(msg (addr $where(ADDRESS) [/room $room(KIND)]))
+(msg (addr $where(ADDRESS) /(room $room(KIND))))
 .
 
 "$np(NP)"

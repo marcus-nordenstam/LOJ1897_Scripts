@@ -2,7 +2,7 @@
 
 :FORM
 
-"$title(KIND|/form|call) ++!"
+"$title(KIND|/(form call)) ++!"
 (formulaic urgent-opening $title(KIND))
 :: realize-only
 .
@@ -105,39 +105,39 @@
 .
 
 "soy $kind(KIND) en $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
 "soy $kind(KIND) aquí en $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "soy $kind(KIND) en $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
 "$kind(KIND) ++, aquí en $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "$kind(KIND) ++, en $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
 "trabajo de $kind(KIND) en $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .
 "soy $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only
 .
 "soy $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only familiar
 .
 "$kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only terse
 .
 

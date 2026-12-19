@@ -35,12 +35,12 @@ $form(FORM)
 (formulaic then $next(ST))
 :: realize-only
 .
-"저는 $kind(KIND|/isa|nationality) 사람이에요"
-{?_I /pres nationality $kind(KIND|/isa|nationality)}
+"저는 $kind(KIND|/(isa nationality)) 사람이에요"
+{?_I /pres nationality $kind(KIND|/(isa nationality))}
 :: realize-only
 .
-"저는 $kind(KIND|/isa|job) ++{이에요|예요}"
-{?_I /pres job $kind(KIND|/isa|job)}
+"저는 $kind(KIND|/(isa job)) ++{이에요|예요}"
+{?_I /pres job $kind(KIND|/(isa job))}
 :: realize-only
 .
 "저는 $value(NP) ++{을|를} $verb(VERB|사랑하다)"
@@ -71,12 +71,12 @@ $form(FORM)
 {?_I LIGHT $obj(NP)}
 :: realize-only
 .
-"저는 키가 $height(KIND|/isa|height) $verb(VERB|편이다)"
-{?_I /(riders $verb(VERB|편이다)) height $height(KIND|/isa|height)}
+"저는 키가 $height(KIND|/(isa height)) $verb(VERB|편이다)"
+{?_I /(riders $verb(VERB|편이다)) height $height(KIND|/(isa height))}
 :: realize-only
 .
-"저는 $gait(KIND|/isa|gait) $verb(VERB|걷다)"
-{?_I /(riders $verb(VERB|걷다)) gait $gait(KIND|/isa|gait)}
+"저는 $gait(KIND|/(isa gait)) $verb(VERB|걷다)"
+{?_I /(riders $verb(VERB|걷다)) gait $gait(KIND|/(isa gait))}
 :: realize-only
 .
 "저는 $dest(NP) ++{으로|로|로} 가려고 $route(ROUTE) ++{을|를} 따라 올라가고 있었어요"
@@ -131,16 +131,16 @@ $form(FORM)
 {?_I /past $act(DONE_TASK)}
 :: realize-only
 .
-"$sub_np(NP) ++{은|는} $kind(KIND|/isa|nationality) 사람이에요"
-{$sub_np(NP) /pres nationality $kind(KIND|/isa|nationality)}
+"$sub_np(NP) ++{은|는} $kind(KIND|/(isa nationality)) 사람이에요"
+{$sub_np(NP) /pres nationality $kind(KIND|/(isa nationality))}
 :: realize-only
 .
-"$sub_np(NP) ++{은|는} $kind(KIND|/isa|job) ++{이에요|예요}"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) ++{은|는} $kind(KIND|/(isa job)) ++{이에요|예요}"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 :: realize-only
 .
-"$sub_np(NP) ++{은|는} $kind(KIND|/isa|class-situation) 사람이에요"
-{$sub_np(NP) /pres class-situation $kind(KIND|/isa|class-situation)}
+"$sub_np(NP) ++{은|는} $kind(KIND|/(isa class-situation)) 사람이에요"
+{$sub_np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 :: realize-only
 .
 "$sub_np(NP) ++{은|는} $value(NP) ++{을|를} $verb(VERB|사랑하다)"
@@ -167,12 +167,12 @@ $form(FORM)
 {$sub_np(NP) LIGHT $obj(NP)}
 :: realize-only
 .
-"$sub_np(NP) ++{은|는} 키가 $height(KIND|/isa|height) $verb(VERB|편이다)"
-{$sub_np(NP) /(riders $verb(VERB|편이다)) height $height(KIND|/isa|height)}
+"$sub_np(NP) ++{은|는} 키가 $height(KIND|/(isa height)) $verb(VERB|편이다)"
+{$sub_np(NP) /(riders $verb(VERB|편이다)) height $height(KIND|/(isa height))}
 :: realize-only
 .
-"$sub_np(NP) ++{은|는} $gait(KIND|/isa|gait) $verb(VERB|걷다)"
-{$sub_np(NP) /(riders $verb(VERB|걷다)) gait $gait(KIND|/isa|gait)}
+"$sub_np(NP) ++{은|는} $gait(KIND|/(isa gait)) $verb(VERB|걷다)"
+{$sub_np(NP) /(riders $verb(VERB|걷다)) gait $gait(KIND|/(isa gait))}
 :: realize-only
 .
 "$sub_np(NP) ++{은|는} $purpose(PURPOSE) $route(ROUTE) ++{을|를} 따라 올라가고 있었어요"

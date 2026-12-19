@@ -58,15 +58,15 @@
                                (or (nothing ?next) (matches @o ?next))))>))
 
 ; TELLING - what he saw done, as a line of beats (W1 rulings 15-20), in the order they began, at
-; most k-told-beats. A line that tells what was going on is said progressive ([/verb-aspect
-; progressive]), one beat for each run of one act - the same actor doing the same thing to the same
-; kind of thing - and a run of k-kept-times or more said as what kept going on ([/verb-aspect
-; iterative]: "kept drinking claret"). A line that tells what happened is told blow by blow: one beat for each stretch
+; most k-told-beats. A line that tells what was going on is said progressive (/(verb-aspect
+; progressive)), one beat for each run of one act - the same actor doing the same thing to the same
+; kind of thing - and a run of k-kept-times or more said as what kept going on (/(verb-aspect
+; iterative): "kept drinking claret"). A line that tells what happened is told blow by blow: one beat for each stretch
 ; of a run whose acts follow one another, its count said (/(times n): "drank claret twice"), and a
 ; stretch of a run told before, something else between, said again (/again). Each beat is a line
 ; of its own, hedged by its own riders: told when a line told it him (/(told <the line>)), else as
-; sure as he is of it; and "as she often does" when he holds a habit of its run ([/habitual
-; <times>], a merged memory). @unknown when he holds no act to tell.
+; sure as he is of it; and "as she often does" when he holds a habit of its run (/(habitual
+; <times>), a merged memory). @unknown when he holds no act to tell.
 
 ; The kind of thing ?thing is: @nothing for a spot, which is no thing, or ?thing itself when it is no thing he
 ; holds.

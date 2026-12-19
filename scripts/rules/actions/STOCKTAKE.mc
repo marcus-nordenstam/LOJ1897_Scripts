@@ -51,7 +51,7 @@
             (for-each ?item (spatial ?room contents)
               (push-attention ?item)))
           ; Re-seed the shopfront to the daily cap (the morning delivery): top
-          ; the ONE food pile ([/limit 1] room) back up to the cap. Idempotent -
+          ; the ONE food pile (/(limit 1) room) back up to the cap. Idempotent -
           ; a full shelf writes the same count it already holds.
           (for-each ?room ?rooms /(limit 1)
             (do

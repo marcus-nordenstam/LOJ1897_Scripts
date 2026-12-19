@@ -98,31 +98,31 @@
 .
 
 "$org(NP) の $kind(KIND) です"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
 "$org(NP) の $kind(KIND) を して います"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
 "$org(NP) の $kind(KIND) です"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "$org(NP) の $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
 "$org(NP) で $kind(KIND) を して おります"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .
 "$kind(KIND) です"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only
 .
 "$kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only terse
 .
 
@@ -135,11 +135,11 @@
 :: realize-only terse
 .
 
-"明かり は $light(KIND|/form|past) ん です が ++、 それでも 少し は 見えました ++。 $look(ST) ++。 それ に ++、 見た ところ ++、 $unsure(ST)"
+"明かり は $light(KIND|/(form past)) ん です が ++、 それでも 少し は 見えました ++。 $look(ST) ++。 それ に ++、 見た ところ ++、 $unsure(ST)"
 (formulaic made-out $light(KIND) $look(ST) $unsure(ST))
 :: realize-only
 .
-"明かり は $light(KIND|/form|past) ん です が ++、 それでも 少し は 見えました ++。 $look(ST)"
+"明かり は $light(KIND|/(form past)) ん です が ++、 それでも 少し は 見えました ++。 $look(ST)"
 (formulaic made-out $light(KIND) $look(ST))
 :: realize-only
 .

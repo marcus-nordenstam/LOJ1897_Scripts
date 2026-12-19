@@ -25,19 +25,19 @@
 {$sub_np(NP) /pres age $num(NUM)}
 .
 
-" $sub_np(NP) $verb(VERB|être) $kind(KIND|/isa|nationality) "
-{$sub_np(NP) /(riders $verb(VERB|être)) nationality $kind(KIND|/isa|nationality)}
+" $sub_np(NP) $verb(VERB|être) $kind(KIND|/(isa nationality)) "
+{$sub_np(NP) /(riders $verb(VERB|être)) nationality $kind(KIND|/(isa nationality))}
 .
 
-" $sub_np(NP) $verb(VERB|être) de la classe $kind(KIND|/isa|class-situation) "
-{$sub_np(NP) /(riders $verb(VERB|être)) class-situation $kind(KIND|/isa|class-situation)}
+" $sub_np(NP) $verb(VERB|être) de la classe $kind(KIND|/(isa class-situation)) "
+{$sub_np(NP) /(riders $verb(VERB|être)) class-situation $kind(KIND|/(isa class-situation))}
 .
 
-" $sub_np(NP) $verb(VERB|être) $kind(KIND|/isa|job) "
-{$sub_np(NP) /(riders $verb(VERB|être)) job $kind(KIND|/isa|job)}
+" $sub_np(NP) $verb(VERB|être) $kind(KIND|/(isa job)) "
+{$sub_np(NP) /(riders $verb(VERB|être)) job $kind(KIND|/(isa job))}
 .
-" $sub_np(NP) $verb(VERB|travailler) comme $kind(KIND|/isa|job) "
-{$sub_np(NP) /(riders $verb(VERB|travailler)) job $kind(KIND|/isa|job)}
+" $sub_np(NP) $verb(VERB|travailler) comme $kind(KIND|/(isa job)) "
+{$sub_np(NP) /(riders $verb(VERB|travailler)) job $kind(KIND|/(isa job))}
 :: elaborated
 .
 
@@ -80,8 +80,8 @@
 " $sub_np(NP) a peur "
 {$sub_np(NP) /pres emotion fear} .
 
-" $sub_np(NP) s'intéresse à $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)} .
+" $sub_np(NP) s'intéresse à $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))} .
 
 " $my(PRONOUN) $rel(REL) $verb(VERB|être) $value(NP) "
 {$my(PRONOUN) /(riders $verb(VERB|être)) $rel(REL) $value(NP)}
@@ -163,12 +163,12 @@ $form(FORM)
 :: realize-only
 .
 
-"$sub_np(NP) $verb(VERB|être) $height(KIND|/isa|height)"
-{$sub_np(NP) /(riders $verb(VERB|être)) height $height(KIND|/isa|height)}
+"$sub_np(NP) $verb(VERB|être) $height(KIND|/(isa height))"
+{$sub_np(NP) /(riders $verb(VERB|être)) height $height(KIND|/(isa height))}
 :: realize-only
 .
-"$sub_np(NP) $verb(VERB|marcher) $gait(KIND|/isa|gait)"
-{$sub_np(NP) /(riders $verb(VERB|marcher)) gait $gait(KIND|/isa|gait)}
+"$sub_np(NP) $verb(VERB|marcher) $gait(KIND|/(isa gait))"
+{$sub_np(NP) /(riders $verb(VERB|marcher)) gait $gait(KIND|/(isa gait))}
 :: realize-only
 .
 

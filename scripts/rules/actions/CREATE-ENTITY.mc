@@ -14,7 +14,7 @@
 ;     (create-entity drinking-glass ?where): ?made
 ;     (apply-variation ?made pewter-tankard)
 ; Two of its features are DELETED rather than ported, by ruling: the positional descriptor
-; LIST, which was doing qualifier duty by index, and the belief LIST, which [/postlude ..]
+; LIST, which was doing qualifier duty by index, and the belief LIST, which /(postlude ..)
 ; does better - it runs with the PROPOSING activation's bindings live, so the proposer has
 ; everything it knows in scope. One STILL OWED: its bottom-anchored placement, which put a
 ; thing's base on a surface rather than its centre. That changes where every existing

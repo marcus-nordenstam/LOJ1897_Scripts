@@ -85,31 +85,31 @@
 .
 
 "เป็น $kind(KIND) ประจำ $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
 "เป็น $kind(KIND) ประจำ $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
 "เป็น $kind(KIND) อยู่ ที่ $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "เป็น $kind(KIND) ประจำ $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
 "ทำงาน เป็น $kind(KIND) ที่ $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .
 "เป็น $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only
 .
 "เป็น $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only terse
 .
 

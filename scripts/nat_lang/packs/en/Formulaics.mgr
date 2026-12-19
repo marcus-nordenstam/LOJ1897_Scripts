@@ -228,9 +228,9 @@
 .
 
 "..."                                                                           (formulaic player-hail-opening) .
-"Excuse me, I am a $job(KIND|/isa|job)"                                         (formulaic authority-opening $job(KIND|/isa|job)) .
+"Excuse me, I am a $job(KIND|/(isa job))"                                         (formulaic authority-opening $job(KIND|/(isa job))) .
 "Yes?"                                                                          (formulaic player-hail-response) .
-"Yes, $job(KIND|/isa|job) ++?"                                                  (formulaic authority-response $job(KIND|/isa|job)) .
+"Yes, $job(KIND|/(isa job)) ++?"                                                  (formulaic authority-response $job(KIND|/(isa job))) .
 
 ; The player's leave-taking shows the same three dots as his hail; the hail is what "..."
 ; reads as, so this one is said and never read.
@@ -342,43 +342,43 @@
 
 ; The job he holds, and where: "I am a lamplighter at Port Christie.", "Lamplighter at Port Christie.".
 "I am a $kind(KIND) at $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only
 .
 "I'm a $kind(KIND) at $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "I'm a $kind(KIND) at $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only familiar
 .
 "$kind(KIND) at $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only colloquial
 .
 "$kind(KIND) at $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only terse
 .
 "I am employed as a $kind(KIND) by $org(NP)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
 :: realize-only elaborated
 .
 "I am a $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only
 .
 "I'm a $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only colloquial
 .
 "I'm a $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only familiar
 .
 "$kind(KIND)"
-(formulaic own-job (o $kind(KIND|/isa|job) {@o job-id ?}))
+(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
 :: realize-only terse
 .
 

@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; SIT ?seat - @self sits on ?seat from the spot he stands on within its footprint ((find-spot @self
-; [/seat_of ?seat])): he turns to face the way it faces and the sitting animation seats him; his box is
+; /(seat_of ?seat))): he turns to face the way it faces and the sitting animation seats him; his box is
 ; his box, sitting or standing. It holds his legs while he sits: presented until what proposed it lets
 ; it go, unpresented an hour at a time.
 ; ----------------------------------------------------------------------------

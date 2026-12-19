@@ -49,7 +49,7 @@ $form(FORM)
 ; BARE-IS ATTRIBUTE STATEMENTS
 ; e.g. "john is 56", "john is english", "john is a physician".
 ; Each template names its specific label (age / nationality / job). The
-; $kind(KIND|/isa|<ancestor>) qualifier restricts the value to that label's
+; $kind(KIND|/(isa <ancestor>)) qualifier restricts the value to that label's
 ; kind, so the three templates never poach each other's values and so they
 ; are not confused with the generic "X is <kind>" -> isa STATE rule below.
 ; Note: non-terminal qualifiers are pipe-separated with NO spaces - the
@@ -79,23 +79,23 @@ $form(FORM)
 :: elaborated
 .
 
-"$sub_np(NP) $verb(VERB|be) $kind(KIND|/isa|nationality)"
-{$sub_np(NP) /(riders $verb(VERB|be)) nationality $kind(KIND|/isa|nationality)}
+"$sub_np(NP) $verb(VERB|be) $kind(KIND|/(isa nationality))"
+{$sub_np(NP) /(riders $verb(VERB|be)) nationality $kind(KIND|/(isa nationality))}
 .
 
 ; "Mary is tired": a band of alertness is said as that state, never as what she is.
-"$sub_np(NP) $verb(VERB|be) $kind(KIND|/isa|alertness)"
-{$sub_np(NP) /pres alertness $kind(KIND|/isa|alertness)}
+"$sub_np(NP) $verb(VERB|be) $kind(KIND|/(isa alertness))"
+{$sub_np(NP) /pres alertness $kind(KIND|/(isa alertness))}
 .
 
 ; "Tom is ailing": the band of his health.
-"$sub_np(NP) $verb(VERB|be) $kind(KIND|/isa|health-situation)"
-{$sub_np(NP) /pres health-situation $kind(KIND|/isa|health-situation)}
+"$sub_np(NP) $verb(VERB|be) $kind(KIND|/(isa health-situation))"
+{$sub_np(NP) /pres health-situation $kind(KIND|/(isa health-situation))}
 .
 
 ; "Tom is dead": his condition.
-"$sub_np(NP) $verb(VERB|be) $kind(KIND|/isa|condition)"
-{$sub_np(NP) /pres condition $kind(KIND|/isa|condition)}
+"$sub_np(NP) $verb(VERB|be) $kind(KIND|/(isa condition))"
+{$sub_np(NP) /pres condition $kind(KIND|/(isa condition))}
 .
 
 "$sub_np(NP) $verb(VERB|be) honest"
@@ -114,22 +114,22 @@ $form(FORM)
 
 ; class-situation is a kind-valued state (lower / middle / upper), each said with its
 ; "class" (kinds.mkind), so a bare answer reads "Middle class." as well.
-"$sub_np(NP) $verb(VERB|be) $kind(KIND|/isa|class-situation)"
-{$sub_np(NP) /(riders $verb(VERB|be)) class-situation $kind(KIND|/isa|class-situation)}
+"$sub_np(NP) $verb(VERB|be) $kind(KIND|/(isa class-situation))"
+{$sub_np(NP) /(riders $verb(VERB|be)) class-situation $kind(KIND|/(isa class-situation))}
 .
 
 ; How a man looks, as a look took it in: "he was tall", "he was limping".
-"$sub_np(NP) $verb(VERB|be) $height(KIND|/isa|height)"
-{$sub_np(NP) /(riders $verb(VERB|be)) height $height(KIND|/isa|height)}
+"$sub_np(NP) $verb(VERB|be) $height(KIND|/(isa height))"
+{$sub_np(NP) /(riders $verb(VERB|be)) height $height(KIND|/(isa height))}
 .
-"$sub_np(NP) $verb(VERB|be) $gait(KIND|/isa|gait)"
-{$sub_np(NP) /(riders $verb(VERB|be)) gait $gait(KIND|/isa|gait)}
+"$sub_np(NP) $verb(VERB|be) $gait(KIND|/(isa gait))"
+{$sub_np(NP) /(riders $verb(VERB|be)) gait $gait(KIND|/(isa gait))}
 .
-"$sub_np(NP) $verb(VERB|be) $girth(KIND|/isa|girth)"
-{$sub_np(NP) /(riders $verb(VERB|be)) girth $girth(KIND|/isa|girth)}
+"$sub_np(NP) $verb(VERB|be) $girth(KIND|/(isa girth))"
+{$sub_np(NP) /(riders $verb(VERB|be)) girth $girth(KIND|/(isa girth))}
 .
-"$sub_np(NP) $verb(VERB|be) $appearance(KIND|/isa|appearance)"
-{$sub_np(NP) /(riders $verb(VERB|be)) appearance $appearance(KIND|/isa|appearance)}
+"$sub_np(NP) $verb(VERB|be) $appearance(KIND|/(isa appearance))"
+{$sub_np(NP) /(riders $verb(VERB|be)) appearance $appearance(KIND|/(isa appearance))}
 .
 
 ; Occupation - several phrasings of the same belief shape. "works as a X" is
@@ -137,60 +137,60 @@ $form(FORM)
 ; "makes his living as a X" is the affectionate / approving form, picked when
 ; the speaker holds the subject in regard. All materialize the same belief, so
 ; parsing accepts any of them.
-"$sub_np(NP) $verb(VERB|work) as a $kind(KIND|/isa|job)"
-{$sub_np(NP) /(riders $verb(VERB|work)) job $kind(KIND|/isa|job)}
+"$sub_np(NP) $verb(VERB|work) as a $kind(KIND|/(isa job))"
+{$sub_np(NP) /(riders $verb(VERB|work)) job $kind(KIND|/(isa job))}
 .
 
-"$sub_np(NP) $verb(VERB|be) a $kind(KIND|/isa|job)"
-{$sub_np(NP) /(riders $verb(VERB|be)) job $kind(KIND|/isa|job)}
+"$sub_np(NP) $verb(VERB|be) a $kind(KIND|/(isa job))"
+{$sub_np(NP) /(riders $verb(VERB|be)) job $kind(KIND|/(isa job))}
 :: terse
 .
 
 ; Warm - the speaker approves of the subject's livelihood; "earns a living"
 ; casts honest labour as a virtue. The 1897-narrator turn of phrase.
-"$sub_np(NP) earns a living as a $kind(KIND|/isa|job)"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) earns a living as a $kind(KIND|/(isa job))"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 :: warm
 .
 
 ; Elaborated - the schooled voice. "By profession" carries the periphrastic
 ; formality the educated speaker reaches for, weighed up by the tendency rows
 ; for a schooled speaker.
-"$sub_np(NP) is by profession a $kind(KIND|/isa|job)"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) is by profession a $kind(KIND|/(isa job))"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 :: elaborated
 .
 
 ; Flowery - the romantic-narrator's reach. "Plies the trade of" is 1897 high
 ; style for occupation - the kind of phrasing a well-read speaker uses without
 ; irony. Same belief shape as the neutral form.
-"$sub_np(NP) plies the trade of a $kind(KIND|/isa|job)"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) plies the trade of a $kind(KIND|/(isa job))"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 :: flowery
 .
 
 ; Warm and schooled at once: the schooled speaker's approval.
-"$sub_np(NP) is honourably employed as a $kind(KIND|/isa|job)"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) is honourably employed as a $kind(KIND|/(isa job))"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 :: warm elaborated
 .
 
 ; The speaker's esteem and care for the subject, said of his trade: respect, scorn,
 ; tenderness, spite.
-"$sub_np(NP) is a $kind(KIND|/isa|job) of good standing"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) is a $kind(KIND|/(isa job)) of good standing"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 :: respectful
 .
-"$sub_np(NP) passes for a $kind(KIND|/isa|job)"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) passes for a $kind(KIND|/(isa job))"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 :: scornful
 .
-"$sub_np(NP) toils away as a $kind(KIND|/isa|job)"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) toils away as a $kind(KIND|/(isa job))"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 :: tender
 .
-"$sub_np(NP) scrapes by as a $kind(KIND|/isa|job)"
-{$sub_np(NP) /pres job $kind(KIND|/isa|job)}
+"$sub_np(NP) scrapes by as a $kind(KIND|/(isa job))"
+{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
 :: spiteful
 .
 
@@ -811,54 +811,54 @@ $form(FORM)
 ; With the behavioural templates above, this generic form fires only for
 ; unauthored kinds, for the aggregated interest_description list, and for the
 ; parse direction.
-" $sub_np(NP) $verb(VERB|be) interested in $kind(KIND|/isa|domain) "
-{$sub_np(NP) /(riders $verb(VERB|be)) interest $kind(KIND|/isa|domain)} .
+" $sub_np(NP) $verb(VERB|be) interested in $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /(riders $verb(VERB|be)) interest $kind(KIND|/(isa domain))} .
 
 ; Warm - the speaker holds the subject in regard. "Fond of" softens the bare
 ; fact into approval; the interest becomes something the subject is loved for.
-" $sub_np(NP) is fond of $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)}
+" $sub_np(NP) is fond of $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))}
 :: warm
 .
 
 ; Flowery - weighed up by the tendency rows for a sensory thinker.
 ; A figurative, romantic-narrator reach: not an interest, but a passion.
-" $sub_np(NP) has a great love of $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)}
+" $sub_np(NP) has a great love of $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))}
 :: flowery
 .
 
 ; Elaborated - the schooled voice. "Takes a serious interest in" frames the
 ; interest as a considered pursuit rather than a bare preference, weighed up
 ; by the tendency rows for a schooled speaker.
-" $sub_np(NP) takes a serious interest in $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)}
+" $sub_np(NP) takes a serious interest in $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))}
 :: elaborated
 .
 
 ; Curt - the speaker resents the subject. Dismissive bare-acknowledgement form
 ; - "cares for" said with a shrug, the way the disapproving narrator concedes
 ; a fact they don't think much of.
-" $sub_np(NP) cares for $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)}
+" $sub_np(NP) cares for $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))}
 :: curt
 .
 
 ; The speaker's esteem and care for the subject, said of what he gives his time to.
-" $sub_np(NP) is well versed in $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)}
+" $sub_np(NP) is well versed in $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))}
 :: respectful
 .
-" $sub_np(NP) dabbles in $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)}
+" $sub_np(NP) dabbles in $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))}
 :: scornful
 .
-" $sub_np(NP) takes such comfort in $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)}
+" $sub_np(NP) takes such comfort in $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))}
 :: tender
 .
-" $sub_np(NP) fritters the days away on $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres interest $kind(KIND|/isa|domain)}
+" $sub_np(NP) fritters the days away on $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))}
 :: spiteful
 .
 
@@ -912,7 +912,7 @@ $form(FORM)
 ; A post, said by its trade and the org that keeps it: "Wilbur Parker is a superintendent at the Land
 ; Registry".
 "$sub_np(NP) $verb(VERB|be) a $kind(KIND) at $org(NP)"
-{$sub_np(NP) /(riders $verb(VERB|be)) job (o $kind(KIND|/isa|job) {@o org $org(NP)} {@o job-id ?})}
+{$sub_np(NP) /(riders $verb(VERB|be)) job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
 :: realize-only
 .
 
@@ -1128,16 +1128,16 @@ $form(FORM)
 {$sub_np(NP) LIGHT $obj(NP)}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|open) a $obj(KIND|/isa|physical-object) "
-{$sub_np(NP) OPEN $obj(KIND|/isa|physical-object)}
+" $sub_np(NP) $verb(VERB|open) a $obj(KIND|/(isa physical-object)) "
+{$sub_np(NP) OPEN $obj(KIND|/(isa physical-object))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|open) $obj(NP) "
 {$sub_np(NP) OPEN $obj(NP)}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|close) a $obj(KIND|/isa|physical-object) "
-{$sub_np(NP) CLOSE $obj(KIND|/isa|physical-object)}
+" $sub_np(NP) $verb(VERB|close) a $obj(KIND|/(isa physical-object)) "
+{$sub_np(NP) CLOSE $obj(KIND|/(isa physical-object))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|close) $obj(NP) "
@@ -1160,12 +1160,12 @@ $form(FORM)
 {$sub_np(NP) DRINK}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|read) a $obj(KIND|/isa|physical-object) $where(AT_PLACE) "
-{$sub_np(NP) READ $obj(KIND|/isa|physical-object) /(at $where(AT_PLACE))}
+" $sub_np(NP) $verb(VERB|read) a $obj(KIND|/(isa physical-object)) $where(AT_PLACE) "
+{$sub_np(NP) READ $obj(KIND|/(isa physical-object)) /(at $where(AT_PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|read) a $obj(KIND|/isa|physical-object) "
-{$sub_np(NP) READ $obj(KIND|/isa|physical-object)}
+" $sub_np(NP) $verb(VERB|read) a $obj(KIND|/(isa physical-object)) "
+{$sub_np(NP) READ $obj(KIND|/(isa physical-object))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|read) $obj(NP) $where(AT_PLACE) "
@@ -1184,12 +1184,12 @@ $form(FORM)
 {$sub_np(NP) READ}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|write) a $obj(KIND|/isa|physical-object) $where(AT_PLACE) "
-{$sub_np(NP) WRITE $obj(KIND|/isa|physical-object) ? /(at $where(AT_PLACE))}
+" $sub_np(NP) $verb(VERB|write) a $obj(KIND|/(isa physical-object)) $where(AT_PLACE) "
+{$sub_np(NP) WRITE $obj(KIND|/(isa physical-object)) ? /(at $where(AT_PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|write) a $obj(KIND|/isa|physical-object) "
-{$sub_np(NP) WRITE $obj(KIND|/isa|physical-object) ?}
+" $sub_np(NP) $verb(VERB|write) a $obj(KIND|/(isa physical-object)) "
+{$sub_np(NP) WRITE $obj(KIND|/(isa physical-object)) ?}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|write) $obj(NP) $where(AT_PLACE) "
@@ -1489,26 +1489,26 @@ $form(FORM)
 ; TERMS - what a man sets the one he speaks to, said by him: the outcome he will bring about and the
 ; condition it follows, an act said in the present ("unless you pay me", "whenever you tell me"), met
 ; by the deadline's end ("by Friday") unless the terms are standing.
-" $out(ST|/mood|/will) unless $cond(ST|/mood|/pres) by $by(DEADLINE|/bare) "
-{?_I /pres terms ?_you (consequence (none $cond(ST|/mood|/pres)) $out(ST|/mood|/will) $by(DEADLINE|/bare))}
+" $out(ST|/(mood /will)) unless $cond(ST|/(mood /pres)) by $by(DEADLINE|/bare) "
+{?_I /pres terms ?_you (consequence (none $cond(ST|/(mood /pres))) $out(ST|/(mood /will)) $by(DEADLINE|/bare))}
 .
-" $out(ST|/mood|/will) whenever $cond(ST|/mood|/pres) "
-{?_I /pres terms ?_you (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) @ongoing)}
+" $out(ST|/(mood /will)) whenever $cond(ST|/(mood /pres)) "
+{?_I /pres terms ?_you (consequence (every $cond(ST|/(mood /pres))) $out(ST|/(mood /will)) @ongoing)}
 .
-" $out(ST|/mood|/will) if $cond(ST|/mood|/pres) by $by(DEADLINE|/bare) "
-{?_I /pres terms ?_you (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) $by(DEADLINE|/bare))}
+" $out(ST|/(mood /will)) if $cond(ST|/(mood /pres)) by $by(DEADLINE|/bare) "
+{?_I /pres terms ?_you (consequence (every $cond(ST|/(mood /pres))) $out(ST|/(mood /will)) $by(DEADLINE|/bare))}
 .
 ; Anyone's terms told back are said the same: the clauses name the maker and the hearer.
-" $out(ST|/mood|/will) unless $cond(ST|/mood|/pres) by $by(DEADLINE|/bare) "
-{? /pres terms ? (consequence (none $cond(ST|/mood|/pres)) $out(ST|/mood|/will) $by(DEADLINE|/bare))}
+" $out(ST|/(mood /will)) unless $cond(ST|/(mood /pres)) by $by(DEADLINE|/bare) "
+{? /pres terms ? (consequence (none $cond(ST|/(mood /pres))) $out(ST|/(mood /will)) $by(DEADLINE|/bare))}
 :: realize-only
 .
-" $out(ST|/mood|/will) whenever $cond(ST|/mood|/pres) "
-{? /pres terms ? (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) @ongoing)}
+" $out(ST|/(mood /will)) whenever $cond(ST|/(mood /pres)) "
+{? /pres terms ? (consequence (every $cond(ST|/(mood /pres))) $out(ST|/(mood /will)) @ongoing)}
 :: realize-only
 .
-" $out(ST|/mood|/will) if $cond(ST|/mood|/pres) by $by(DEADLINE|/bare) "
-{? /pres terms ? (consequence (every $cond(ST|/mood|/pres)) $out(ST|/mood|/will) $by(DEADLINE|/bare))}
+" $out(ST|/(mood /will)) if $cond(ST|/(mood /pres)) by $by(DEADLINE|/bare) "
+{? /pres terms ? (consequence (every $cond(ST|/(mood /pres))) $out(ST|/(mood /will)) $by(DEADLINE|/bare))}
 :: realize-only
 .
 " $sub_np(NP) $verb(VERB|pay) $obj(NP) "
@@ -1551,8 +1551,8 @@ $form(FORM)
 .
 
 ; What a thing is not, said of one called by a kind it is not: "that knife is no sweater".
-" $sub_np(NP) $verb(VERB|be) no $kind(KIND|/isa|prop) "
-{$sub_np(NP) /(riders $verb(VERB|be)) /not isa $kind(KIND|/isa|prop)}
+" $sub_np(NP) $verb(VERB|be) no $kind(KIND|/(isa prop)) "
+{$sub_np(NP) /(riders $verb(VERB|be)) /not isa $kind(KIND|/(isa prop))}
 .
 
 " $sub_np(NP) $verb(VERB|be) pregnant by $value(REF_NP) "
@@ -1648,10 +1648,10 @@ $form(FORM)
 .
 
 ; --- STUDY (academic-field) --------------------------------------------------
-" $sub_np(NP) studied $kind(KIND|/isa|academic-field) "
-{$sub_np(NP) /past study $kind(KIND|/isa|academic-field)} .
-" $sub_np(NP) studies $kind(KIND|/isa|academic-field) "
-{$sub_np(NP) /pres study $kind(KIND|/isa|academic-field)} .
+" $sub_np(NP) studied $kind(KIND|/(isa academic-field)) "
+{$sub_np(NP) /past study $kind(KIND|/(isa academic-field))} .
+" $sub_np(NP) studies $kind(KIND|/(isa academic-field)) "
+{$sub_np(NP) /pres study $kind(KIND|/(isa academic-field))} .
 
 ; --- MASTER (apprenticeship) -------------------------------------------------
 " $sub_np(NP) was apprenticed to $value(NP) "
@@ -1660,8 +1660,8 @@ $form(FORM)
 {$sub_np(NP) /pres master $value(NP)} .
 
 ; --- SKILL_LEVEL (domain) ----------------------------------------------------
-" $sub_np(NP) $verb(VERB|be) skilled in $kind(KIND|/isa|domain) "
-{$sub_np(NP) /pres skill-level $kind(KIND|/isa|domain) competent|proficient|virtuoso} .
+" $sub_np(NP) $verb(VERB|be) skilled in $kind(KIND|/(isa domain)) "
+{$sub_np(NP) /pres skill-level $kind(KIND|/(isa domain)) competent|proficient|virtuoso} .
 
 ; --- KNOWN ABSENCE -----------------------------------------------------------
 ; What a man knows he lacks: a question about a (flags self-known) state of his own that comes up
@@ -1721,14 +1721,14 @@ $form(FORM)
 .
 
 ; --- SERVE (military-rank) ---------------------------------------------------
-" $sub_np(NP) served as a $kind(KIND|/isa|military-rank) "
-{$sub_np(NP) /past serve $kind(KIND|/isa|military-rank)} .
+" $sub_np(NP) served as a $kind(KIND|/(isa military-rank)) "
+{$sub_np(NP) /past serve $kind(KIND|/(isa military-rank))} .
 
 ; --- REPUTE (repute band; distinct surface from class/isa) -------------------
-" $sub_np(NP) ++'s reputation is $kind(KIND|/isa|repute) "
-{$sub_np(NP) /ever repute $kind(KIND|/isa|repute)} .
-" $sub_np(NP) $verb(VERB|be) considered $kind(KIND|/isa|repute) "
-{$sub_np(NP) /(riders $verb(VERB|be)) repute $kind(KIND|/isa|repute)}
+" $sub_np(NP) ++'s reputation is $kind(KIND|/(isa repute)) "
+{$sub_np(NP) /ever repute $kind(KIND|/(isa repute))} .
+" $sub_np(NP) $verb(VERB|be) considered $kind(KIND|/(isa repute)) "
+{$sub_np(NP) /(riders $verb(VERB|be)) repute $kind(KIND|/(isa repute))}
 :: elaborated
 .
 

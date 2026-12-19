@@ -19,7 +19,7 @@
 "관계"                  relationship        .
 
 :THING_PLUR
-"$kind(KIND|/isa|prop)"                                         $kind(KIND|/isa|prop)                                  .
-"$kind(KIND|/isa|prop) 그리고 $kind(KIND|/isa|prop)"            $kind(KIND|/isa|prop) and $kind(KIND|/isa|prop)        .
-"$kind(KIND|/isa|prop) ++, 그리고 $kind(KIND|/isa|prop)"        $kind(KIND|/isa|prop) , and $kind(KIND|/isa|prop)      .
-"$kind(KIND|/isa|prop) ++, $things(THING_PLUR)"                 $kind(KIND|/isa|prop) , $things(THING_PLUR)            .
+"$kind(KIND|/(isa prop))"                                         $kind(KIND|/(isa prop))                                  .
+"$kind(KIND|/(isa prop)) 그리고 $kind(KIND|/(isa prop))"            $kind(KIND|/(isa prop)) and $kind(KIND|/(isa prop))        .
+"$kind(KIND|/(isa prop)) ++, 그리고 $kind(KIND|/(isa prop))"        $kind(KIND|/(isa prop)) , and $kind(KIND|/(isa prop))      .
+"$kind(KIND|/(isa prop)) ++, $things(THING_PLUR)"                 $kind(KIND|/(isa prop)) , $things(THING_PLUR)            .
