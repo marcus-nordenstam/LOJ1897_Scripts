@@ -1031,10 +1031,10 @@ $form(FORM)
 " $who(NP) $verb(VERB|be) seen $where(AT-PLACE) "
 {$who(NP) /(riders $verb(VERB|be)) @unknown @unknown /(at $where(AT-PLACE))}
 .
-" someone $verb(VERB|see) $who(NP) $where(AT-PLACE) $when(WHEN) "
+" someone $verb(VERB|see) $who(NP|/object) $where(AT-PLACE) $when(WHEN) "
 {$who(NP) /(riders $verb(VERB|see)) @unknown @unknown /(at $where(AT-PLACE)) /(during $when(WHEN))}
 .
-" someone $verb(VERB|see) $who(NP) $where(AT-PLACE) "
+" someone $verb(VERB|see) $who(NP|/object) $where(AT-PLACE) "
 {$who(NP) /(riders $verb(VERB|see)) @unknown @unknown /(at $where(AT-PLACE))}
 .
 
