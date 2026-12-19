@@ -439,7 +439,7 @@
       (then
         (bind (replied-to ?sf-said) ?sf-replied)
         (if (and (is-belief ?sf-replied) (eq ?sf-replied.subject @self) (matches ?sf-replied.target (qs ?..)))
-            (then (bind ?sf-replied.target ?sf-question)))))
+            (then (bind (msg-content ?sf-replied.target) ?sf-question)))))
   (cond (case (is-clause ?sf-said) (bind (concat ?sf-said) ?sf-facts))
         (case (is-list ?sf-said)
               (for-each ?sf-item ?sf-said (bind (concat ?sf-facts (said-facts ?sf-item)) ?sf-facts)))

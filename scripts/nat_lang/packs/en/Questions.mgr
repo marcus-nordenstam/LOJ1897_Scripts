@@ -499,19 +499,31 @@
 "did you owe $person(Q_NP) money"
 (owes ?_you $person(Q_NP))
 .
-"[does|did] $person(Q_NP) owe [anyone|anybody] money"
+"does $person(Q_NP) owe [anyone|anybody] money"
 (owes $person(Q_NP) ?)
 .
-"[is|was] $person(Q_NP) in debt"
+"did $person(Q_NP) owe [anyone|anybody] money"
+(owed $person(Q_NP) ?)
+.
+"is $person(Q_NP) in debt"
 (owes $person(Q_NP) ?)
 .
-"[does|did] $person(Q_NP) owe [money|any money|]"
+"was $person(Q_NP) in debt"
+(owed $person(Q_NP) ?)
+.
+"does $person(Q_NP) owe [money|any money|]"
 (owes $person(Q_NP) ?)
 .
-"[was|is] $person(Q_NP) [owing|owing money|short of money|hard up]"
+"did $person(Q_NP) owe [money|any money|]"
+(owed $person(Q_NP) ?)
+.
+"is $person(Q_NP) [owing|owing money|short of money|hard up]"
 (owes $person(Q_NP) ?)
 .
-"[who|whom] [does|did] $person(Q_NP) owe money to"
+"was $person(Q_NP) [owing|owing money|short of money|hard up]"
+(owed $person(Q_NP) ?)
+.
+"[who|whom] [does|did] $person(Q_NP) owe [money to|to|money|]"
 (who-owed $person(Q_NP))
 .
 

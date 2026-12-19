@@ -151,6 +151,11 @@
 "Yes, I know that $fact(ST) ++, and $feeling(ST)"                               (formulaic already-knew $fact(ST) $feeling(ST)) .
 "Yes, I know that $fact(ST) ++, and I am sorry for it"                          (formulaic already-knew $fact(ST) condolence) .
 "Yes, I know that $fact(ST)"                                                    (formulaic already-knew $fact(ST)) .
+; The name of the man asked about, said back before what is told of him: "Walter Pike? He's a friend of mine."
+"$name(PNAME) ++?"
+(formulaic name-echo $name(PNAME))
+:: realize-only
+.
 ; News that shocks him, said back as the question it leaves him with.
 "What ++? $fact(ST) ++?"
 (formulaic shocked $fact(ST))

@@ -1,11 +1,5 @@
 ; decorations.mdec - Spanish-pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
 
-decoration account-opener:
-  position: prefix
-  account:yes move:reply -> "Bueno, "
-  account:yes move:reply -> "Pues mire, " :: colloquial
-  account:yes move:reply -> "" :: terse
-  *                     -> ""
 decoration seen-by:
   position: prefix
   scope: beat

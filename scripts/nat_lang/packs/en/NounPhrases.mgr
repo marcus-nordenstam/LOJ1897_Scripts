@@ -374,7 +374,7 @@ $kind(KIND)
 .
 
 ; A motive as its card names it, by the motivation it is of - a motivation, or the kind of feeling or aim it is
-; read of: "Enforcing a threat". The case board composes it with the cause it is due to (MOTIVE_ROOT).
+; read of: "Enforcing a threat". The case board composes it with the cause it is over (MOTIVE_ROOT).
 :MOTIVE
 
 "Enforcing a threat"
@@ -430,10 +430,10 @@ eye-fixation
 :: realize-only
 .
 
-; The cause a motive is due to, said after the motive: "due to an unpaid debt".
+; The cause a motive is over, said after the motive: "over an unpaid debt".
 :MOTIVE_ROOT
 
-"due to $cause(MOTIVE_CAUSE)"
+"over $cause(MOTIVE_CAUSE)"
 $cause(MOTIVE_CAUSE)
 :: realize-only
 .

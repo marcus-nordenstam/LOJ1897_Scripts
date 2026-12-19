@@ -247,9 +247,10 @@
 ; (motive-founded-by ?motive ?label ?subject ?target ?auxiliary) - [<holder> <focus>] when the claim founds a
 ; motive of ?motive: it is that motivation, held by its subject against its target - {Edwin terms Walter} - or a
 ; feeling of that kind, held against its auxiliary - {Edwin emotion anger Walter}; @nothing when it founds none.
-; Of no motive (@nothing), whether a claim of ?label can found any (founds-motive).
+; Of no motive (@nothing), whether the claim can found any: of a label that can (founds-motive), held against a man.
 (define-func /motive-founded-by motive-founded-by (?mfb-motive ?mfb-label ?mfb-subject ?mfb-target ?mfb-auxiliary)
-  (cond (case (unsubstantial ?mfb-motive) (founds-motive ?mfb-label))
+  (cond (case (unsubstantial ?mfb-motive)
+          (and (founds-motive ?mfb-label) (held-against-a-man ?mfb-target ?mfb-auxiliary)))
         (case (eq ?mfb-label ?mfb-motive) [?mfb-subject ?mfb-target])
         (case (not (and (is-kind ?mfb-motive) (is-kind ?mfb-target))) @nothing)
         (case (is-a ?mfb-target ?mfb-motive) [?mfb-subject ?mfb-auxiliary])
@@ -264,12 +265,23 @@
         (then (bind @true ?fm-founds) (break))))
   ?fm-founds)
 
+; (held-against-a-man ?target ?auxiliary) - a claim's motivation is held against a man, or against one it leaves
+; unsaid (a debt with no creditor named): its target, or for a feeling of a kind, its auxiliary - never a pastime's
+; gaming or a job's seat.
+(define-func held-against-a-man (?ham-target ?ham-auxiliary)
+  (cond (case (is-kind ?ham-target) (a-man ?ham-auxiliary))
+        (else (or (unsubstantial ?ham-target) (a-man ?ham-target)))))
+
+; (a-man ?who) - ?who is a man as a claim names him: by his name, or a human.
+(define-func a-man (?am-who)
+  (or (is-name ?am-who) (and (is-object ?am-who) (is-a ?am-who human))))
+
 ; (between-men ?one ?other ?holder ?focus) - ?one and ?other are ?holder and ?focus, either way round, one of them
-; perhaps @nothing, never both.
+; perhaps @nothing, never both. A man is a world one or a name, so two are compared by same-party.
 (define-func between-men (?bm-one ?bm-other ?bm-holder ?bm-focus)
-  (or (and (eq ?bm-one ?bm-focus) (or (eq ?bm-other ?bm-holder) (unsubstantial ?bm-other)))
-      (and (eq ?bm-one ?bm-holder) (or (eq ?bm-other ?bm-focus) (unsubstantial ?bm-other)))
-      (and (unsubstantial ?bm-one) (or (eq ?bm-other ?bm-holder) (eq ?bm-other ?bm-focus)))))
+  (or (and (same-party ?bm-one ?bm-focus) (or (same-party ?bm-other ?bm-holder) (unsubstantial ?bm-other)))
+      (and (same-party ?bm-one ?bm-holder) (or (same-party ?bm-other ?bm-focus) (unsubstantial ?bm-other)))
+      (and (unsubstantial ?bm-one) (or (same-party ?bm-other ?bm-holder) (same-party ?bm-other ?bm-focus)))))
 
 ; What shows a motive without founding it or giving its cause: a claim of `label` whose subject is the motive's
 ; `whose` (holder or focus). A man set terms who means to leave rather than meet them.
@@ -286,7 +298,7 @@
   (bind (and ?mb-between (eq ?mb-label ?mb-motive)) ?mb-backs)
   (for-each-row motive_signs [/motive ?mb-row-motive] [/label ?mb-row-label] [/whose ?mb-row-whose]
     (if (and (eq ?mb-row-motive ?mb-motive) (eq ?mb-row-label ?mb-label)
-             (eq ?mb-subject (flip (eq ?mb-row-whose focus) ?mb-focus ?mb-holder)))
+             (same-party ?mb-subject (flip (eq ?mb-row-whose focus) ?mb-focus ?mb-holder)))
         (then (bind @true ?mb-backs) (break))))
   (cond (case ?mb-backs @true)
         (case (and ?mb-between (has-flag ?mb-label motivation)) ?mb-label)

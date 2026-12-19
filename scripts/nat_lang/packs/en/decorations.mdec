@@ -7,15 +7,6 @@
 ; A question vouches for or doubts no one: its subject: conditions never hold.
 ; -----------------------------------------------------------------------------
 
-; An account given in reply opens the way a man sets out to answer with one: "Well, I was coming up
-; Bond Street ..".
-decoration account-opener:
-  position: prefix
-  account:yes move:reply -> "Well, "
-  account:yes move:reply -> "Well now, " :: colloquial
-  account:yes move:reply -> "" :: terse
-  *                     -> ""
-
 ; Seen: a beat of what the speaker saw another do ([/seen ..]) is said as his seeing it, its act by its
 ; participle - "I spotted a man stepping out of Cooper's Passage" - and how far off he was after it.
 decoration seen-by:

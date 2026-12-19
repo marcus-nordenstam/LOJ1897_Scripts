@@ -1001,6 +1001,9 @@
     ; News that shocks him, said back as the question it leaves him with: "What? Thomas Baker killed
     ; Walter Pike?" - (formulaic shocked <fact>).
     (shocked (.flags echoes))
+    ; The name of the man asked about, said back before what is told of him: "Walter Pike? He's a friend of mine." -
+    ; (formulaic name-echo <his name>).
+    (name-echo)
     ; A fact told him otherwise than he holds it, set right: "No, he's dead." - (formulaic corrected
     ; <what he holds>).
     (corrected)

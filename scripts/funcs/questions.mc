@@ -102,21 +102,21 @@
 (define-func was-employed (?who ?tense)
   (prob {?who /riders ?tense job ?}))
 
-; Whether ?debtor owes ?creditor; either may be anyone (?).
+; (owes ?debtor ?creditor) and (owed ?debtor ?creditor) - whether ?debtor owes ?creditor, and whether he ever did, a
+; dead man's debt; either may be anyone (?).
 (define-func owes (?debtor ?creditor)
   (prob {?debtor /pres owe ?creditor}))
 
-; (who-owed ?debtor) and (who-owes ?creditor) - whom ?debtor owes, and who owes ?creditor, as @self holds; @unknown
-; for none, a man he does not hold among them.
+(define-func owed (?debtor ?creditor)
+  (prob {?debtor /ever owe ?creditor}))
+
+; (who-owed ?debtor) and (who-owes ?creditor) - whom ?debtor owes or ever owed, and who owes or ever owed ?creditor,
+; as @self holds.
 (define-func who-owed (?debtor)
-  (bind (any {?debtor /pres owe ?}) ?wod-debt)
-  (cond (case (substantial ?wod-debt) ?wod-debt.target)
-        (else @unknown)))
+  (o /known {?debtor /ever owe @o}))
 
 (define-func who-owes (?creditor)
-  (bind (any {? /pres owe ?creditor}) ?wos-debt)
-  (cond (case (substantial ?wos-debt) ?wos-debt.subject)
-        (else @unknown)))
+  (o /known {@o /ever owe ?creditor}))
 
 ; Where ?who is wont to be: a place of the kind ?kind, in the part of the day ?part; either may be any (?).
 (define-func where-frequents (?who ?kind ?part)
@@ -352,7 +352,8 @@
         (else (set-msg-rider (formulaic self-introduction ?si-named (formulaic own-job ?si-post))
                              identifies @self ?name))))
 
-; What @self tells ?asker of ?asked: first his own bond to the man, the closest (how-known), unless ?by-bond - the
+; What @self tells ?asker of ?asked: his name said back, then his own bond to the man, the closest (how-known), unless
+; ?by-bond - the
 ; asker named the man by it, "tell me about your friend" - then the facts of him a description says, his name apart -
 ; those he holds now, else those he held, a dead man's - that he volunteers in his voice, in the order such facts are told, as an account a fact a sentence; what
 ; of it he will say is the vet's (formulate-utterance). @unknown when he holds none it means, or
@@ -367,6 +368,9 @@
   (bind (cond (case (empty ?told) []) (else (volunteered ?man (tell-ordered ?told) (speaker-voice)))) ?said)
   (if (and (is-object ?man) (not ?by-bond) (is-belief (how-known @self ?man)))
       (then (bind (concat [(how-known @self ?man)] ?said) ?said)))
+  (bind (cond (case (is-object ?man) (any {?man /ever name ?})) (else @nothing)) ?ta-named)
+  (if (and (not (empty ?said)) (not ?by-bond) (is-belief ?ta-named))
+      (then (bind (concat [(formulaic name-echo ?ta-named.target)] ?said) ?said)))
   (cond (case (empty ?said) @unknown)
         (else (set-msg-rider (with-sentences (msg /utterable /reply) ?said) telling account))))
 
@@ -490,7 +494,7 @@
 (define-func why-leaving (?who)
   (bind (any {?who /ever intent {?who emigrate}}) ?wl-intent)
   (cond (case (unsubstantial ?wl-intent) @unknown)
-        (case (is-belief (caused-by ?wl-intent {? ? ?})) (caused-by ?wl-intent {? ? ?}))
+        (case (is-belief (caused-by ?wl-intent {? /ever ? ?})) (caused-by ?wl-intent {? /ever ? ?}))
         (else @unknown)))
 
 ; (gambled ?who) - ?who played at a game of chance, as @self holds; of himself he knows, and none is a no.
