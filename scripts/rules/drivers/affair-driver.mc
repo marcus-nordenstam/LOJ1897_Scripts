@@ -36,7 +36,7 @@
               {@self age-band young-adult|middle-aged|mature|elderly}
               {@self spouse ?}
               -{@self lover ?}
-              {@self age-band ?peer_band}
+              {@self age-band ?peer-band}
     (role ?lover {?lover isa human, condition alive}
                  {?lover age-band young-adult|middle-aged|mature|elderly}
                  ; the paramour must NOT be @self's own spouse (a third party).
@@ -46,7 +46,7 @@
                  ; @self's band within ?lover's perceived age-span (+/-1). Bound in
                  ; the @self role: an inline (any {@self age-band}).target does not
                  ; resolve against the plural age-span belief.
-                 {?lover age-span ?peer_band}
+                 {?lover age-span ?peer-band}
                  ; opposite-sex: @self's belief that ?lover's PERCEIVED gender differs
                  ; from his own (visible-on-sight -> cacheable), and non-kin.
                  -{?lover gender (any {@self gender}).target}

@@ -36,5 +36,5 @@
       (stage
         (effects (maintain-proposal {@self take ?item}))))
     (try
-      (belief {@self take ?item /succ /(caused_by ?get)}
+      (belief {@self take ?item /succ /(caused-by ?get)}
         (effects (set-outcome ?get /succ))))))

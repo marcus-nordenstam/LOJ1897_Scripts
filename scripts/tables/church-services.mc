@@ -1,12 +1,12 @@
 ; ----------------------------------------------------------------------------
-; church_services.mc - the hours of divine service every church keeps. A member knows them
+; church-services.mc - the hours of divine service every church keeps. A member knows them
 ; (rules/thinks/worship-think.mc learn-service-hours): one {<church> service-hours <weekly interval>} per row.
 ;
 ;   service-hours - a weekly interval, from its first clock until its second, which a WORSHIP
-;                   lasts to its end; inside the priest's working hours (occupation_shifts.mc).
+;                   lasts to its end; inside the priest's working hours (occupation-shifts.mc).
 ; ----------------------------------------------------------------------------
 
-(define-table church_services
+(define-table church-services
   (fields service-hours)
   (record (service-hours (weekly [sunday] #8:00 #9:30)))
   (record (service-hours (weekly [sunday] #11:00 #12:30)))

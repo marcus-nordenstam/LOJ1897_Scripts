@@ -14,7 +14,7 @@
   (aux ?)
   (and
     (try
-      (belief {@self SAY (qs ?..) ?partner /succ /(caused_by ?inquire)}:?SAY
+      (belief {@self SAY (qs ?..) ?partner /succ /(caused-by ?inquire)}:?SAY
         (when (question-answered ?partner ?SAY))
         (effects (set-outcome ?inquire /succ))))
     (try
@@ -34,7 +34,7 @@
 ; and @self are in now: one put in a talk that is over goes unanswered, and is put again in the next.
 (define-func asked-in-our-talk (?who ?inquire)
   (bind @false ?asked)
-  (for-each ?SAY (every {@self SAY (qs ?..) ?who /succ /(caused_by ?inquire)})
+  (for-each ?SAY (every {@self SAY (qs ?..) ?who /succ /(caused-by ?inquire)})
     (if (said-in-our-talk ?SAY ?who) (then (bind @true ?asked) (break))))
   ?asked)
 

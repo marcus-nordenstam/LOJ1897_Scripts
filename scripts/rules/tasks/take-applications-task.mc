@@ -17,7 +17,7 @@
         (effects (maintain-proposal {@self DESTROY-ENTITY ?spent}))))
     (try
       (role -?application ^application (spatial ?application held-by @self) {@self READ ?application /succ})
-      (belief -{@self stack-browse ?stack ? /succ /(caused_by ?take-applications)}
+      (belief -{@self stack-browse ?stack ? /succ /(caused-by ?take-applications)}
         (effects
           (maintain-proposal
             {@self stack-browse ?stack
@@ -26,5 +26,5 @@
                              (then (bb-write .?stack-browse bbk-keep @true))
                              (else (maintain-proposal {@self DESTROY-ENTITY .?item})))))}))))
     (try
-      (belief {@self stack-browse ?stack ? /succ /(caused_by ?take-applications)}
+      (belief {@self stack-browse ?stack ? /succ /(caused-by ?take-applications)}
         (effects (set-outcome ?take-applications /succ))))))

@@ -164,7 +164,7 @@
 ; (meal-tail ?meal) - the hours after ?meal ends a member come late may still eat it.
 (define-func meal-tail (?meal)
   (bind 0 ?mt-tail)
-  (for-each-row household_meals /(meal ?mt-kind) /(tail ?mt-each)
+  (for-each-row household-meals /(meal ?mt-kind) /(tail ?mt-each)
     (if (is-a ?meal ?mt-kind)
         (then (bind ?mt-each ?mt-tail) (break))))
   ?mt-tail)

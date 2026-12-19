@@ -20,7 +20,7 @@
     (try
       (role ?stk ^mail-stack (within-place ?stk ?prem)
                                 (stands reach ?stk)
-                                -{@self take-my-letters ?stk /succ /(caused_by ?read-mail)}
+                                -{@self take-my-letters ?stk /succ /(caused-by ?read-mail)}
         ; He stays at the stack while he takes his letters: nothing below his errand walks him off.
         (effects
                  (maintain-proposal {@self take-my-letters ?stk})
@@ -32,6 +32,6 @@
     ; then waited for ever to re-file a letter no longer in his hand.
     (try
       (role ?stk ^mail-stack (within-place ?stk ?prem)
-        (when (and {@self take-my-letters ?stk /succ /(caused_by ?read-mail)}
+        (when (and {@self take-my-letters ?stk /succ /(caused-by ?read-mail)}
                    (empty (spatial @self hold letter))))
         (effects (set-outcome ?read-mail /succ))))))

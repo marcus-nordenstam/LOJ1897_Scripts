@@ -1,43 +1,43 @@
 :QS
 
-"$qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 .
 "#ask-wrapper $emb(EMBQ)"
 (qs $emb(EMBQ))
 :: elaborated
 .
-"#ask-wrapper ++, $qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"#ask-wrapper ++, $qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 :: elaborated
 .
 
 :QSP
 
-"[pouvez-vous|vous pouvez|pourriez-vous|vous pourriez|] décrire $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"[pouvez-vous|vous pouvez|pourriez-vous|vous pourriez|] décrire $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 .
-"[pouvez-vous|vous pouvez|pourriez-vous|vous pourriez|] $who(Q_NP) décrire"
-(looks-teller ?_I $who(Q_NP))
+"[pouvez-vous|vous pouvez|pourriez-vous|vous pourriez|] $who(Q-NP) décrire"
+(looks-teller ?_I $who(Q-NP))
 :: parse-only
 .
-"à quoi ressemblait $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"à quoi ressemblait $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 .
-"À quoi ressemblait $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"À quoi ressemblait $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 :: parse-only
 .
-"comment était $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"comment était $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 :: parse-only
 .
 "[décrivez-le|décris-le|à quoi ressemblait-il|À quoi ressemblait-il|à quoi il ressemblait|À quoi il ressemblait|comment était-il|il était comment]"
-(looks-teller ?_I ?_third_mo)
+(looks-teller ?_I ?_third-mo)
 :: parse-only
 .
 "[décrivez-la|décris-la|à quoi ressemblait-elle|À quoi ressemblait-elle|à quoi elle ressemblait|À quoi elle ressemblait|comment était-elle|elle était comment]"
-(looks-teller ?_I ?_third_fo)
+(looks-teller ?_I ?_third-fo)
 :: parse-only
 .
 
@@ -111,14 +111,14 @@
 (what-done ?_I ?_you $when(WHEN) [])
 :: parse-only
 .
-"qu'a fait $who(Q_NP) $when(WHEN)"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"qu'a fait $who(Q-NP) $when(WHEN)"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
 "qu'avez-vous fait"
 (what-done ?_I ?_you ?_then [])
 .
-"qu'a fait $who(Q_NP)"
-(what-done ?_I $who(Q_NP) ?_then [])
+"qu'a fait $who(Q-NP)"
+(what-done ?_I $who(Q-NP) ?_then [])
 .
 "que s'est-il passé ensuite"
 (what-next ?_you ?_then)

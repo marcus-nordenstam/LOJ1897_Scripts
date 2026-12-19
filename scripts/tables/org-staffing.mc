@@ -1,4 +1,4 @@
-; org_staffing - the staff occupation each org kind RECRUITS for, read below when
+; org-staffing - the staff occupation each org kind RECRUITS for, read below when
 ; an org files its staff establishment. An org advertises the occupation it NEEDS
 ; and ONLY that: each org discloses its staff role here, and there is no fallback.
 ;
@@ -7,10 +7,10 @@
 ;   staff-role  - the occupation this org hires (the HEAD/owner is founded, never
 ;                 hired, so it is not listed): a scoped job kind <leaf>
 ;                 matching an occupations.mc row. One primary staff role per org
-;                 (headcount lives in public_orgs employee-count); an org needing a
+;                 (headcount lives in public-orgs employee-count); an org needing a
 ;                 second distinct role (restaurant cook, newspaper printer) is a
 ;                 future multi-role extension.
-(define-table org_staffing
+(define-table org-staffing
   (fields org-kind staff-role)
 
   ;; --- Civic (gov / edu / cultural): head is the superintendent/priest/principal

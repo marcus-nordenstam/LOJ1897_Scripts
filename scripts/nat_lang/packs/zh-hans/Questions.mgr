@@ -2,32 +2,32 @@
 
 :QS
 
-"$qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 .
-"$qs_phrase(QSP) ？"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP) ？"
+(qs $qs-phrase(QSP))
 :: parse-only
 .
 "#ask-wrapper $emb(EMBQ)"
 (qs $emb(EMBQ))
 :: elaborated
 .
-"#ask-wrapper ， $qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"#ask-wrapper ， $qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 :: elaborated
 .
 
 :QSP
 
-"[您|你] [能|可以] 描述 [一下|] $who(Q_NP) [吗|]"
-(looks-teller ?_I $who(Q_NP))
+"[您|你] [能|可以] 描述 [一下|] $who(Q-NP) [吗|]"
+(looks-teller ?_I $who(Q-NP))
 .
-"[请|] 描述 [一下|] $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"[请|] 描述 [一下|] $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 .
-"$who(Q_NP) 长 [得|] 什么 [样|样子]"
-(looks-teller ?_I $who(Q_NP))
+"$who(Q-NP) 长 [得|] 什么 [样|样子]"
+(looks-teller ?_I $who(Q-NP))
 .
 
 "[您|你] 是 [谁|哪位]"
@@ -73,14 +73,14 @@
 "[您|你] [当时|] [在 那儿|] [看见|看到] 了 什么"
 (what-seen ?_I ?_there ?_then)
 .
-"$who(Q_NP) $when(WHEN) [都|] [做|干] 了 [些|] 什么"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"$who(Q-NP) $when(WHEN) [都|] [做|干] 了 [些|] 什么"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"$when(WHEN) $who(Q_NP) [都|] [做|干] 了 [些|] 什么"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"$when(WHEN) $who(Q-NP) [都|] [做|干] 了 [些|] 什么"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"$who(Q_NP) [都|] [做|干] 了 [些|] 什么"
-(what-done ?_I $who(Q_NP) ?_then [])
+"$who(Q-NP) [都|] [做|干] 了 [些|] 什么"
+(what-done ?_I $who(Q-NP) ?_then [])
 .
 "[后来|然后|接着] 发生 了 什么 [事|]"
 (what-next ?_you ?_then)

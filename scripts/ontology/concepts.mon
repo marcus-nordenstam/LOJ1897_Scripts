@@ -129,12 +129,12 @@
   (internment
     (.. unburied buried))
 
-  ; The band the mind knows its tiredness by: run_physiology mints {@self alertness <kind>}
+  ; The band the mind knows its tiredness by: run-physiology mints {@self alertness <kind>}
   ; from the masked `sleepiness` attr with the band dead-band. The sleep drive reads it.
   (alertness
     (.. alert tired sleepy))
 
-  ; The band the mind knows its hunger by: run_physiology mints {@self satiety <kind>}
+  ; The band the mind knows its hunger by: run-physiology mints {@self satiety <kind>}
   ; from the masked `appetite` attr with the band dead-band. The meal drives read it.
   (satiety
     (.. sated hungry famished))
@@ -255,7 +255,7 @@
       ; Drawing another into intimacy against the odds.
       (.. seduction)
       ; Judging, hiring, promoting and dismissing staff - the duty aspect an
-      ; org officer performs (org_duties, duty-tables.mc). The `work` task
+      ; org officer performs (org-duties, duty-tables.mc). The `work` task
       ; itself is a SHELL (it proposes the held duty and DWELL), so the
       ; competence lives on the specific duty tasks, never on `work`.
       (.. personnel))
@@ -386,7 +386,7 @@
     (.. felt-for gravity grave-holds crime))
 
   ; taste: what a feeling is felt over when a man meets a particular thing (funcs/particulars.mc), the
-  ; category a trait_affect row names beside the construed acts.
+  ; category a trait-affect row names beside the construed acts.
   (.. taste)
 
   ; The ground an insult is drawn from (its barb ladder's context): the narcissist's put-down, anger
@@ -607,7 +607,7 @@
         (agency
           (.. land-registry company-registry))
         ; Public civic / cultural institutions. Founded + minimally staffed
-        ; at sim start by the govt-bootstrap pass (public_orgs.hsc), each
+        ; at sim start by the govt-bootstrap pass (public-orgs.hsc), each
         ; occupying its own building kind (businesses.hsc). They are the
         ; venues the interest activity aspect sends enthusiasts to (L5):
         ; library <- literature/history/science, museum <- antiques,
@@ -1193,7 +1193,7 @@
     ; and a phrasebook formality: row reads.
     (formality
       (.. intimate familiar formal deferential))
-    ; The dims of a mind's felt stance toward a man or a kind, one signal_dim row each
+    ; The dims of a mind's felt stance toward a man or a kind, one signal-dim row each
     ; (tables/appraisal.mc): is he pleasant to me, do I look up or down at him, will he keep faith,
     ; his pull on me, fear of him, does his welfare count as mine.
     (stance-dim
@@ -1408,7 +1408,7 @@
     ; display-ad - the org is DISPLAYING an advert for this post. An ongoing org
     ; state: minted by the post-ad task when the notice goes up, ended by remove-ad
     ; when it comes down. It answers "what stands", so it must never be re-derived
-    ; from /caused_by - that asks whether THIS task instance posted it, which
+    ; from /caused-by - that asks whether THIS task instance posted it, which
     ; re-posts yesterday's opening and cannot span a shift. It is ALSO the sentence
     ; the notice carries, so a seeker who READs the board adopts the same fact the
     ; org holds - one term, no separate advert vocabulary.

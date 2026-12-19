@@ -23,7 +23,7 @@
               -{@self spouse ?}
               -{@self repute scandalous}
               -{@self repute disreputable}
-              {@self age-band ?peer_band}
+              {@self age-band ?peer-band}
     (role ?bride {?bride isa human, condition alive}
                  {?bride gender female}
                  {?bride age-band young-adult|middle-aged|mature|elderly}
@@ -49,7 +49,7 @@
                  ;; bride candidate set directly. @self's band is bound in the @self
                  ;; role: an inline (any {@self age-band}).target does not resolve against
                  ;; the plural age-span belief.
-                 {?bride age-span ?peer_band}
+                 {?bride age-span ?peer-band}
                  (none {@self (flag-labels cannot-marry) ?bride})
 
       ;; A lover of his own station keeps him out of the arranged market: such pairs wed
@@ -65,4 +65,4 @@
                  (< (count (every {?bride lover ? /ever})) 2)))
 
       (declare-utility want)
-      (effects (maintain-intent {@self intent {@self wed ?bride}} /(caused_by ?fancy))))))
+      (effects (maintain-intent {@self intent {@self wed ?bride}} /(caused-by ?fancy))))))

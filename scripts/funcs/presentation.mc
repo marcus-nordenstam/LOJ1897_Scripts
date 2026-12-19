@@ -8,7 +8,7 @@
 ; band and no table.
 ; ----------------------------------------------------------------------------
 
-; npc_default_spawns - default character appearance for hsim-created NPCs.
+; npc-default-spawns - default character appearance for hsim-created NPCs.
 ;
 ; hsim-created NPCs (the murder victim / body, townsfolk, anyone the player
 ; walks up to) carry NO authored presentation. This table picks the default
@@ -30,7 +30,7 @@
 ;
 ; (Age / role refinement can be added later as extra fields; a reader that does
 ; not know a field ignores it, so adding one is additive.)
-(define-table npc_default_spawns
+(define-table npc-default-spawns
   (fields gender class file)
 
   ; -- female (only FM_LowClass / FM_MidClass spawns exist; upper borrows MidClass) --
@@ -47,7 +47,7 @@
 
 ; (npc-spawn-file ?who) - the character .spawn ?who renders as: the one a setup
 ; dressed him in with (setup-spawn-file ?who "<name>.spawn"), else by gender and
-; class-situation, off the npc_default_spawns table. The rows are tried specific
+; class-situation, off the npc-default-spawns table. The rows are tried specific
 ; first and then the per-gender `any` catch-all, which is what a man with no
 ; settled standing falls back to - a newborn, or one the classifiers have not
 ; reached yet.
@@ -65,13 +65,13 @@
   (exit-mind)
   (bind (setup-spawn-file ?who) ?pinned)
   (cond (case (substantial ?pinned) ?pinned)
-        (case (table-match npc_default_spawns gender ?g class ?class file ?exact) ?exact)
-        (case (table-match npc_default_spawns gender ?g class any file ?catch-all) ?catch-all)
+        (case (table-match npc-default-spawns gender ?g class ?class file ?exact) ?exact)
+        (case (table-match npc-default-spawns gender ?g class any file ?catch-all) ?catch-all)
         (else @nothing)))
 
 ; How far a man's lips and jaw commit to each viseme as he speaks, 1 for an average speaker: the host
 ; asks once as it presents him, and whatever he does not hold leaves the dial at an average speaker's.
-(define-table speech_style_by_class
+(define-table speech-style-by-class
   (fields class lips jaw)
   (record upper  1.15 0.9)
   (record middle 1.0  1.0)
@@ -95,11 +95,11 @@
 
 (define-func speech-class-lips ()
   (bind (speech-class) ?scl-class)
-  (flip (table-match speech_style_by_class class ?scl-class lips ?scl-lips) ?scl-lips k-average-speech-dial))
+  (flip (table-match speech-style-by-class class ?scl-class lips ?scl-lips) ?scl-lips k-average-speech-dial))
 
 (define-func speech-class-jaw ()
   (bind (speech-class) ?scj-class)
-  (flip (table-match speech_style_by_class class ?scj-class jaw ?scj-jaw) ?scj-jaw k-average-speech-dial))
+  (flip (table-match speech-style-by-class class ?scj-class jaw ?scj-jaw) ?scj-jaw k-average-speech-dial))
 
 (define-func speech-calling-shift (?oratory ?manual)
   (bind (any {@self job ?}) ?scs-held)
@@ -258,7 +258,7 @@
 
 ; How hard the rain the host shows falls, 0 for none to 1 for the heaviest, by the strength of the
 ; rain a region holds. A strength no row names shows none.
-(define-table rain_presented (fields strength amount)
+(define-table rain-presented-table (fields strength amount)
   (record light 0.3)
   (record medium-strength 0.6)
   (record heavy 1.0))
@@ -270,7 +270,7 @@
 (define-func /rain rain-presented (?who)
   (bind (spatial ?who region /env) ?rp-region)
   (cond (case (not (substantial ?rp-region)) k-no-rain-presented)
-        (case (table-match rain_presented strength (attr ?rp-region rain) amount ?rp-amount) ?rp-amount)
+        (case (table-match rain-presented-table strength (attr ?rp-region rain) amount ?rp-amount) ?rp-amount)
         (else k-no-rain-presented)))
 
 (define-const k-no-chill 0.0)
@@ -279,23 +279,23 @@
 ; (tables/temperature.mc); none without a region.
 (define-func rain-chill (?region)
   (cond (case (not (substantial ?region)) k-no-chill)
-        (case (table-match rain_chill strength (attr ?region rain) degrees ?rc-degrees) ?rc-degrees)
+        (case (table-match rain-chill-table strength (attr ?region rain) degrees ?rc-degrees) ?rc-degrees)
         (else k-no-chill)))
 
 (define-func wind-chill (?region)
   (cond (case (not (substantial ?region)) k-no-chill)
-        (case (table-match wind_chill strength (attr ?region wind) degrees ?wc-degrees) ?wc-degrees)
+        (case (table-match wind-chill-table strength (attr ?region wind) degrees ?wc-degrees) ?wc-degrees)
         (else k-no-chill)))
 
 ; (hour-warmth) - where this hour stands between the day's low and its high; @fail when no row names it.
 (define-func hour-warmth ()
-  (cond (case (table-match temperature_hour hour (time hour) warmth ?hw-warmth) ?hw-warmth)
+  (cond (case (table-match temperature-hour hour (time hour) warmth ?hw-warmth) ?hw-warmth)
         (else @fail)))
 
 ; (month-air ?warmth) - the air ?warmth of the way from this month's mean low to its high; @fail when
 ; no row names the month.
 (define-func month-air (?warmth)
-  (cond (case (table-match temperature_month month (time month) low ?ma-low high ?ma-high)
+  (cond (case (table-match temperature-month month (time month) low ?ma-low high ?ma-high)
               (+ ?ma-low (* (- ?ma-high ?ma-low) ?warmth)))
         (else @fail)))
 

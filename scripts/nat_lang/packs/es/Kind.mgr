@@ -1,6 +1,6 @@
 ; Kind.mgr - Spanish-pack plural kind words (format: as en/Kind.mgr).
 
-:KIND_PLUR
+:KIND-PLUR
 
 "hermanos"              brother             .
 "hermanas"              sister              .

@@ -17,12 +17,12 @@
 "它"       ?_it    :: case:subject     .
 "那儿"     ?_it    :: case:object realize-only .
 
-"她"       ?_third_f   :: agree:f  .
-"他"       ?_third_m   :: agree:m  .
-"他们"     ?_third_s   :: agree:pl .
-"她"       ?_third_fo  :: agree:f  .
-"他"       ?_third_mo  :: agree:m  .
-"他们"     ?_third_o   :: agree:pl .
-"她 的"    ?_third_f   :: agree:f case:possessive realize-only .
-"他 的"    ?_third_m   :: agree:m case:possessive realize-only .
-"他们 的"  ?_third_s   :: agree:pl case:possessive realize-only .
+"她"       ?_third-f   :: agree:f  .
+"他"       ?_third-m   :: agree:m  .
+"他们"     ?_third-s   :: agree:pl .
+"她"       ?_third-fo  :: agree:f  .
+"他"       ?_third-mo  :: agree:m  .
+"他们"     ?_third-o   :: agree:pl .
+"她 的"    ?_third-f   :: agree:f case:possessive realize-only .
+"他 的"    ?_third-m   :: agree:m case:possessive realize-only .
+"他们 的"  ?_third-s   :: agree:pl case:possessive realize-only .

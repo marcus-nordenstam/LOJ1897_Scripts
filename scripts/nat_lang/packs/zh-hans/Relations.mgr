@@ -1,13 +1,13 @@
-:PASSIVE_PNAME_REL
+:PASSIVE-PNAME-REL
 "名字 叫"               /pres name              .
 "名字 曾 叫"            /past name              .
 
 
-:PASSIVE_NUM_REL
+:PASSIVE-NUM-REL
 "是"                    /past age               .
 
 
-:PASSIVE_REL
+:PASSIVE-REL
 "$rel(REL) 是"          /pres $rel(REL)         .
 "$rel(REL) 曾 是"       /past $rel(REL)         .
 

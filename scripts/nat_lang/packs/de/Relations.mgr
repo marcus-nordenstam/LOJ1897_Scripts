@@ -1,13 +1,13 @@
-:PASSIVE_PNAME_REL
+:PASSIVE-PNAME-REL
 "heißt"                 /pres name              .
 "hieß"                  /past name              .
 
 
-:PASSIVE_NUM_REL
+:PASSIVE-NUM-REL
 "war"                   /past age               .
 
 
-:PASSIVE_REL
+:PASSIVE-REL
 "$rel(REL) ist"         /pres $rel(REL)         .
 "$rel(REL) war"         /past $rel(REL)         .
 

@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; excuse_links - the ways a man explains away a link between him and a thing of his found where it
+; excuse-links - the ways a man explains away a link between him and a thing of his found where it
 ; should not be (Merlin docs/plans/deception_plan.md, "The answer": excuse-lie), each an act the town
 ; already does, ended before the crime: it was stolen from him, he gave it away, he left it somewhere.
 ; Read by excuse-lies (funcs/lies.mc), which captures the thing, its kind and the instant the act ended before;
@@ -9,7 +9,7 @@
 ;            knife), ?before the instant it ended before.
 ; ----------------------------------------------------------------------------
 
-(define-table excuse_links
+(define-table excuse-links
   (capture ?thing ?kind ?before)
   (fields act)
   (record {@unknown steal @self ?kind /(i ? ?before)})

@@ -52,7 +52,7 @@
 (define-func talk-knows-mealtimes (?who ?home)
   (enter-mind ?who)
   (observe ?home): ?ckm-home
-  (for-each-row household_meals /(meal ?ckm-kind) /(held-on ?ckm-held-on)
+  (for-each-row household-meals /(meal ?ckm-kind) /(held-on ?ckm-held-on)
     (o <occasion-at ?ckm-kind ?ckm-home>): ?ckm-meal
     (begin-belief {?ckm-meal held-on ?ckm-held-on}))
   (exit-mind))
@@ -141,13 +141,13 @@
 (define-func talk-engage (?who ?home ?gender)
   (make-human ?home lower ?gender): ?ce-other
   (spatial ?ce-other space /env): ?ce-other-room
-  (relocate ?ce-other (find-spot ?ce-other /(on_floor_of (spatial ?who space /env)) /(near ?who)))
+  (relocate ?ce-other (find-spot ?ce-other /(on-floor-of (spatial ?who space /env)) /(near ?who)))
   (enter-mind ?who)
   (observe ?ce-other): ?ce-fiance
   (seat-bond fiancee ?ce-fiance): ?ce-engaged
   (begin-belief {@self news ?ce-engaged})
   (exit-mind)
-  (relocate ?ce-other (find-spot ?ce-other /(on_floor_of ?ce-other-room) /(near ?ce-other-room))))
+  (relocate ?ce-other (find-spot ?ce-other /(on-floor-of ?ce-other-room) /(near ?ce-other-room))))
 
 ; (left-talk ?who) - ?who ended his part in a talk himself: he said his goodbye to it, or, drawn
 ; away, gave his account of what drew him.

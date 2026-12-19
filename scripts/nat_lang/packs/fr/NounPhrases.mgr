@@ -1,4 +1,4 @@
-:REG_NP
+:REG-NP
 
 ; A post as a label shows it: the job, at the org that keeps it.
 "$kind(KIND) à $org(NP)"
@@ -45,17 +45,17 @@
 .
 
 
-:NP = VARIABLE|PRONOUN|REG_NP|PNAME|KIND
+:NP = VARIABLE|PRONOUN|REG-NP|PNAME|KIND
 
 
-:NP_PLUR
+:NP-PLUR
 "$np(NP)"                                          $np(NP)                                          .
 "$np(NP) et $np(NP)"                               $np(NP) and $np(NP)                              .
 "$np(NP) ++, et $np(NP)"                           $np(NP) , and $np(NP)                            .
-"$np(NP) ++, $np_plur(NP_PLUR)"                    $np(NP) , $np_plur(NP_PLUR)                      .
+"$np(NP) ++, $np-plur(NP-PLUR)"                    $np(NP) , $np-plur(NP-PLUR)                      .
 
 
-:Q_REG_NP
+:Q-REG-NP
 
 "$pname(PNAME)"
 (o /known $pname(PNAME))
@@ -85,9 +85,9 @@
 (o /known human {@o /pres gender female})
 .
 
-:Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
 
-:REG_NP
+:REG-NP
 
 "quelqu'un"
 (o human)
@@ -124,7 +124,7 @@
 $kind(KIND)
 :: realize-only at-hand
 .
-:PLACE_OF
+:PLACE-OF
 
 "chez moi"
 (o {?_I /pres home @o})
@@ -177,7 +177,7 @@ $kind(KIND)
 :: realize-only
 .
 
-:ON_WAY
+:ON-WAY
 
 "$kind(KIND|/(isa road)|/(form def))"
 (addr /(place $kind(KIND|/(isa road))) /(room @nothing))
@@ -204,7 +204,7 @@ $kind(KIND)
 :: realize-only
 .
 
-:OUT_OF
+:OUT-OF
 
 "$kind(KIND|/(isa passage-way)|/(form def))"
 (addr /(place $kind(KIND|/(isa passage-way))) /(room @nothing))
@@ -231,7 +231,7 @@ $kind(KIND)
 :: realize-only
 .
 
-:AT_PLACE
+:AT-PLACE
 
 "chez moi"
 (o {?_I /pres home @o})

@@ -24,7 +24,7 @@
   (handling-stand-by ?guest ?host ?room))
 
 (define-func giving-startup ()
-  (seed_property)
+  (seed-property)
   (nth 0 (env-entities pub-building)): ?pub-a
   (spatial ?pub-a space /env): ?town-a
 

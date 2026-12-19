@@ -3,33 +3,33 @@
 
 :QS
 
-"$qs_phrase(QSP) ++?"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP) ++?"
+(qs $qs-phrase(QSP))
 .
 "$emb(EMBQ) #ask-wrapper"
 (qs $emb(EMBQ))
 :: elaborated
 .
-"$qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 .
 
 :QSP
 
-"$who(Q_NP) ++{을|를} 묘사해 줄 수 있어요"
-(looks-teller ?_I $who(Q_NP))
+"$who(Q-NP) ++{을|를} 묘사해 줄 수 있어요"
+(looks-teller ?_I $who(Q-NP))
 :: realize-only
 .
-"$who(Q_NP) [을|를|] #describe-verb #can-you"
-(looks-teller ?_I $who(Q_NP))
+"$who(Q-NP) [을|를|] #describe-verb #can-you"
+(looks-teller ?_I $who(Q-NP))
 :: parse-only
 .
-"$who(Q_NP) [의|] #look-noun [을|를|] #describe-verb #can-you"
-(looks-teller ?_I $who(Q_NP))
+"$who(Q-NP) [의|] #look-noun [을|를|] #describe-verb #can-you"
+(looks-teller ?_I $who(Q-NP))
 :: parse-only
 .
-"$who(Q_NP) [은|는|] 어떻게 [생겼어요|생겼나요|생겼죠|생겼습니까]"
-(looks-teller ?_I $who(Q_NP))
+"$who(Q-NP) [은|는|] 어떻게 [생겼어요|생겼나요|생겼죠|생겼습니까]"
+(looks-teller ?_I $who(Q-NP))
 :: parse-only
 .
 
@@ -133,24 +133,24 @@
 :: parse-only
 .
 
-"$who(Q_NP) ++{은|는} $when(WHEN) 뭘 했어요"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"$who(Q-NP) ++{은|는} $when(WHEN) 뭘 했어요"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 :: realize-only
 .
-"$who(Q_NP) [은|는|] $when(WHEN) [뭘|뭐|무엇 을] #did"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"$who(Q-NP) [은|는|] $when(WHEN) [뭘|뭐|무엇 을] #did"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 :: parse-only
 .
 "$when(WHEN) [뭘|뭐|무엇 을] #did"
 (what-done ?_I ?_you $when(WHEN) [])
 :: parse-only
 .
-"$who(Q_NP) ++{은|는} 뭘 했어요"
-(what-done ?_I $who(Q_NP) ?_then [])
+"$who(Q-NP) ++{은|는} 뭘 했어요"
+(what-done ?_I $who(Q-NP) ?_then [])
 :: realize-only
 .
-"$who(Q_NP) [은|는|] [뭘|뭐|무엇 을] #did"
-(what-done ?_I $who(Q_NP) ?_then [])
+"$who(Q-NP) [은|는|] [뭘|뭐|무엇 을] #did"
+(what-done ?_I $who(Q-NP) ?_then [])
 :: parse-only
 .
 

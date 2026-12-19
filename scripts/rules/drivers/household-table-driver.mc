@@ -16,7 +16,7 @@
 ; (meal-tabled ?meal) - the household keeps its table over ?meal.
 (define-func meal-tabled (?meal)
   (bind @false ?mtb-tabled)
-  (for-each-row household_meals /(meal ?mtb-kind) /(table ?mtb-each)
+  (for-each-row household-meals /(meal ?mtb-kind) /(table ?mtb-each)
     (if (is-a ?meal ?mtb-kind)
         (then (bind ?mtb-each ?mtb-tabled) (break))))
   ?mtb-tabled)

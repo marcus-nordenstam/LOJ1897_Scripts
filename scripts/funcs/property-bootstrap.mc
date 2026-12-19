@@ -6,14 +6,14 @@
 ;  (1) builds the singleton for-sale-listings REGISTER (one [building] row per premises,
 ;      all vacant at seed) the house-agency holds. A record names a building by its
 ;      address and a person by his name, never by an object: the page outlives the thing.
-;  (2) CHARTERS every org the town opens with - each public_orgs / cornerstone_businesses
+;  (2) CHARTERS every org the town opens with - each public-orgs / cornerstone-businesses
 ;      kind - on a free building of its kind: articles + staff book, no owner. A founder
 ;      takes one up at world-gen (seat-founding-heads).
 ;  (3) files a title deed per building, owned by nobody, on the land registry's stack.
 ; Every org files its articles-of-incorporation on the company registry's incorporation-stack.
 ; ----------------------------------------------------------------------------
 
-(define-func seed_property ()
+(define-func seed-property ()
   ; The singleton for-sale register, created once in the first building's room.
   (for-each ?b0 (env-entities building)
     (tolerate (premises-place ?b0)): ?p0
@@ -57,9 +57,9 @@
   ; company-registry is chartered FIRST - its premises seat the incorporation stack every
   ; other charter is filed on.
   (charter-org company-registry)
-  (for-each-row public_orgs /(kind ?pk)
+  (for-each-row public-orgs /(kind ?pk)
     (charter-org ?pk))
-  (for-each-row cornerstone_businesses /(kind ?ck)
+  (for-each-row cornerstone-businesses /(kind ?ck)
     (charter-org ?ck))
   (seed-land-registry)
   (restock-bars)
@@ -114,11 +114,11 @@
   (for-each ?b (env-entities building)
     (attr ?b address): ?slr-addr
     (create-entity title-deed ?slr-room): ?slr-deed
-    (set-writing ?slr-deed (table-msg title_deed_doc_table [[building ?slr-addr]]))
+    (set-writing ?slr-deed (table-msg title-deed-doc-table [[building ?slr-addr]]))
     (push ?slr-deed ?slr-stack)))
 
 ; Labour market: the staff establishment an org carries when nothing authors one. The
-; public orgs declare their headcount (public_orgs employee-count); a cornerstone or
+; public orgs declare their headcount (public-orgs employee-count); a cornerstone or
 ; emergent business does not, so it is chartered with this many staff posts.
 (define-const k-default-staff-posts 2)
 
@@ -149,7 +149,7 @@
     (set-attr ?fa-book title ?fa-name)
     (attr ?fa-wp address): ?fa-addr
     (kind ?fa-book): ?fa-book-kind
-    (set-writing ?art (table-msg articles_doc_table [[org-kind ?fa-kind] [org-name ?fa-name]
+    (set-writing ?art (table-msg articles-doc-table [[org-kind ?fa-kind] [org-name ?fa-name]
                                                 [workplace ?fa-addr] [register ?fa-book-kind]]))
     (head (env-entities incorporation-stack)): ?fa-ist
     (check ?fa-ist)
@@ -162,10 +162,10 @@
 (define-func establish-posts (?reg ?org-kind)
   (do
     (table-init ?reg job-id job worker level hiring-date offered offer-date advertise-date shift)
-    (if (table-match org_staffing org-kind ?org-kind staff-role ?ep-role)
+    (if (table-match org-staffing org-kind ?org-kind staff-role ?ep-role)
       (then
         (bind 0 ?ep-line)
-        (repeat (flip (table-match public_orgs kind ?org-kind employee-count ?ep-n)
+        (repeat (flip (table-match public-orgs kind ?org-kind employee-count ?ep-n)
                       ?ep-n
                       k-default-staff-posts)
           (do
@@ -179,8 +179,8 @@
 (define-func seed-study-books ()
   (for-each ?study (env-entities study)
     (repeat k-study-books
-      (bind (table-sample-weighted reading_particulars particular draw) ?genre)
-      (if (find-spot ?genre /(on_floor_of ?study)): ?spot
+      (bind (table-sample-weighted reading-particulars particular draw) ?genre)
+      (if (find-spot ?genre /(on-floor-of ?study)): ?spot
           (then (create-entity ?genre ?spot))))))
 
 ; Where world-gen sets a new ?kind down on a table in ?place: a free spot on a writing-desk or
@@ -192,7 +192,7 @@
     (if (is-spot ?found) (then (break)))
     (for-each ?surface (spatial ?room contents furniture /env)
       (if (and (or (is-a ?surface writing-desk) (is-a ?surface table))
-               (find-spot ?kind /(on_top_of ?surface)): ?spot)
+               (find-spot ?kind /(on-top-of ?surface)): ?spot)
         (then
           (bind ?spot ?found)
           (break)))))

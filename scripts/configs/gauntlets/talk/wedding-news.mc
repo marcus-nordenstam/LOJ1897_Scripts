@@ -72,7 +72,7 @@
   ?parlour)
 
 (define-func wedding-news-startup ()
-  (seed_property)
+  (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?house
   (spatial ?house rooms /env): ?rooms
@@ -95,9 +95,9 @@
   (wedding-news-siblings ?daughter ?finder)
   (wedding-news-siblings ?daughter ?estranged)
   (bind (wedding-news-parlour ?rooms ?town) ?parlour)
-  (relocate ?father (find-spot ?father /(on_floor_of ?parlour)))
-  (relocate ?estranged (find-spot ?estranged /(on_floor_of ?parlour)))
-  (relocate ?finder (find-spot ?finder /(on_floor_of (spatial ?daughter space /env)) /(near ?daughter)))
+  (relocate ?father (find-spot ?father /(on-floor-of ?parlour)))
+  (relocate ?estranged (find-spot ?estranged /(on-floor-of ?parlour)))
+  (relocate ?finder (find-spot ?finder /(on-floor-of (spatial ?daughter space /env)) /(near ?daughter)))
   (initialize-minds)
   (wedding-news-care ?father ?daughter love)
   (wedding-news-care ?finder ?daughter love)

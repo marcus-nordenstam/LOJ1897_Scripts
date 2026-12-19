@@ -25,8 +25,8 @@
               {@self home ?myhome}
     (role ?foe {?foe (theme-labels violent-to) @self /ever}:?violent-to
                -{?foe condition dead}
-               -{@self enter-building ?myhome /succ /(caused_by ?violent-to)}
-               -{@self enter-building ?myhome /fail /(caused_by ?violent-to)}
+               -{@self enter-building ?myhome /succ /(caused-by ?violent-to)}
+               -{@self enter-building ?myhome /fail /(caused-by ?violent-to)}
 
       ; The fearful flight: timidity = high volatility + low sadism + high compassion, the
       ; mirror of fight-defence's combat resolve, so most victims lean one way or the other.
@@ -38,4 +38,4 @@
       (declare-utility survival always-pick)
 
       ; Run for home - a known refuge; with none there is no flight (they stand and take it).
-      (effects (maintain-proposal {@self enter-building ?myhome} /(caused_by ?violent-to))))))
+      (effects (maintain-proposal {@self enter-building ?myhome} /(caused-by ?violent-to))))))

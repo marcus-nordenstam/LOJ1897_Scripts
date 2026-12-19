@@ -24,12 +24,12 @@
 "มัน"      ?_it    :: case:subject  .
 "ที่นั่น"   ?_it    :: case:object realize-only  .
 
-"เธอ"      ?_third_f   :: agree:f  .
-"เขา"      ?_third_m   :: agree:m  .
-"พวกเขา"   ?_third_s   :: agree:pl .
-"เธอ"      ?_third_fo  :: agree:f  .
-"เขา"      ?_third_mo  :: agree:m  .
-"พวกเขา"   ?_third_o   :: agree:pl .
-"เธอ"      ?_third_f   :: agree:f case:possessive realize-only .
-"เขา"      ?_third_m   :: agree:m case:possessive realize-only .
-"พวกเขา"   ?_third_s   :: agree:pl case:possessive realize-only .
+"เธอ"      ?_third-f   :: agree:f  .
+"เขา"      ?_third-m   :: agree:m  .
+"พวกเขา"   ?_third-s   :: agree:pl .
+"เธอ"      ?_third-fo  :: agree:f  .
+"เขา"      ?_third-mo  :: agree:m  .
+"พวกเขา"   ?_third-o   :: agree:pl .
+"เธอ"      ?_third-f   :: agree:f case:possessive realize-only .
+"เขา"      ?_third-m   :: agree:m case:possessive realize-only .
+"พวกเขา"   ?_third-s   :: agree:pl case:possessive realize-only .

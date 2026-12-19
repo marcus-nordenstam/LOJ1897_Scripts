@@ -14,7 +14,7 @@
   (and
     (try
       (belief {@self name ?name}
-                  -{@self stack-browse ?stack ? /succ /(caused_by ?take-my-letters)}
+                  -{@self stack-browse ?stack ? /succ /(caused-by ?take-my-letters)}
         (effects
           (maintain-proposal
             {@self stack-browse ?stack
@@ -26,6 +26,6 @@
                         -{@self READ .?item /succ})
                    (then (maintain-proposal {@self READ .?item})))}))))
     (try
-      (belief {@self stack-browse ?stack ? /succ /(caused_by ?take-my-letters)}
+      (belief {@self stack-browse ?stack ? /succ /(caused-by ?take-my-letters)}
         (effects
                  (set-outcome ?take-my-letters /succ))))))

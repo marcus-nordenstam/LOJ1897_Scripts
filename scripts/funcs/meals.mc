@@ -8,7 +8,7 @@
 ; for home to be at it.
 (define-func meal-lead (?meal)
   (bind 0 ?ml-lead)
-  (for-each-row household_meals /(meal ?ml-kind) /(lead ?ml-each)
+  (for-each-row household-meals /(meal ?ml-kind) /(lead ?ml-each)
     (if (is-a ?meal ?ml-kind)
         (then (bind ?ml-each ?ml-lead) (break))))
   ?ml-lead)
@@ -21,7 +21,7 @@
 ; (meal-hours ?meal) - the hours a household's cook sets ?meal, a kind of meal, on.
 (define-func meal-hours (?meal)
   (bind @nothing ?mh-hours)
-  (for-each-row household_meals /(meal ?mh-kind) /(held-on ?mh-each)
+  (for-each-row household-meals /(meal ?mh-kind) /(held-on ?mh-each)
     (if (= ?meal ?mh-kind)
         (then (bind ?mh-each ?mh-hours) (break))))
   ?mh-hours)

@@ -2,11 +2,11 @@
 
 :QS
 
-"$qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 .
-"$qs_phrase(QSP) ？"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP) ？"
+(qs $qs-phrase(QSP))
 :: parse-only
 .
 "$emb(EMBQ) #ask-wrapper"
@@ -20,14 +20,14 @@
 
 :QSP
 
-"$who(Q_NP) の 特徴 を 教えて [もらえます|いただけます|くれます|ください] [か|]"
-(looks-teller ?_I $who(Q_NP))
+"$who(Q-NP) の 特徴 を 教えて [もらえます|いただけます|くれます|ください] [か|]"
+(looks-teller ?_I $who(Q-NP))
 .
-"$who(Q_NP) を 描写 [できます|して もらえます|して ください] [か|]"
-(looks-teller ?_I $who(Q_NP))
+"$who(Q-NP) を 描写 [できます|して もらえます|して ください] [か|]"
+(looks-teller ?_I $who(Q-NP))
 .
-"$who(Q_NP) は どんな [男|人|様子|見た目] でした か"
-(looks-teller ?_I $who(Q_NP))
+"$who(Q-NP) は どんな [男|人|様子|見た目] でした か"
+(looks-teller ?_I $who(Q-NP))
 .
 
 "あなた は どなた です か"
@@ -80,15 +80,15 @@
 "何 を 見ました か"
 (what-seen ?_I ?_there ?_then)
 .
-"$who(Q_NP) は $when(WHEN) 何 を しました か"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"$who(Q-NP) は $when(WHEN) 何 を しました か"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
 "$when(WHEN) [は|] 何 を [しました|して いました] [か|]"
 (what-done ?_I ?_you $when(WHEN) [])
 :: parse-only
 .
-"$who(Q_NP) は 何 を しました か"
-(what-done ?_I $who(Q_NP) ?_then [])
+"$who(Q-NP) は 何 を しました か"
+(what-done ?_I $who(Q-NP) ?_then [])
 .
 "それから どう なりました か"
 (what-next ?_you ?_then)

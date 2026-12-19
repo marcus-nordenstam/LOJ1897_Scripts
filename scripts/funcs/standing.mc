@@ -10,18 +10,18 @@
 ; ----------------------------------------------------------------------------
 
 ; How much each banded kind of conduct weighs on esteem, warmth and trust.
-(define-table conduct_stance (fields dim esteem warmth trust)
+(define-table conduct-stance (fields dim esteem warmth trust)
   (record honesty  0.25 0.10 0.40)
   (record piety    0.30 0.15 0.05)
   (record sobriety 0.20 0.10 0.10))
 
 ; What draws a man or a woman in another: looks and standing.
-(define-table mate_value_weights (fields gender looks status)
+(define-table mate-value-weights (fields gender looks status)
   (record male   0.70 0.20)
   (record female 0.35 0.55))
 
 ; Which sex an orientation is drawn to.
-(define-table orientation_draw (fields orient same-sex opposite-sex)
+(define-table orientation-draw (fields orient same-sex opposite-sex)
   (record hetero 0 1)
   (record homo   1 0)
   (record bi     1 1))

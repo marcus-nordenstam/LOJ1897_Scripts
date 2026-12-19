@@ -26,7 +26,7 @@
           want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver)
 
 (define-func c09-startup ()
-  (seed_property)
+  (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?first
   (setup-cast first ?first)

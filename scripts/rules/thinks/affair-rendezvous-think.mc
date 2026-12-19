@@ -31,7 +31,7 @@
 ;               {@self lover ?}
 ;               {@self spouse @something}
 ;               -{@self class-situation lower}
-;               {@self name ?author_name})
+;               {@self name ?author-name})
 ;   (role ?paramour {?paramour isa human, condition alive}
 ;     {@self lover ?paramour}
 ;     -{@self spouse ?paramour}
@@ -79,7 +79,7 @@
 ;              {?org name ?venue_name})
 ;         (then
 ;           (post-letter tryst-note
-;                 (nl-written-msg "I met you at ?venue_name. Signed, ?author_name")
+;                 (nl-written-msg "I met you at ?venue_name. Signed, ?author-name")
 ;                 ?paramour_home ?paramour ?my-out-box)))
 ;     ; TELEPATHY - this raised the SPOUSE's suspicion by writing their mind. Wants
 ;     ; re-authoring as what the spouse can actually notice. Commented out pending that.
@@ -99,7 +99,7 @@
 ; 
 ;   (belief {@self age-band young-adult|middle-aged|mature|elderly}
 ;               {@self lover ?}
-;               {@self name ?author_name})
+;               {@self name ?author-name})
 ;   (role ?paramour {?paramour isa human, condition alive}
 ;     {@self lover ?paramour}
 ;     -{@self spouse ?paramour}
@@ -126,7 +126,7 @@
 ;         (then
 ;           (any {?venue name ?venue_name})
 ;           (post-letter tryst-note
-;                 (nl-written-msg "I met you at ?venue_name. Signed, ?author_name")
+;                 (nl-written-msg "I met you at ?venue_name. Signed, ?author-name")
 ;                 ?paramour_home ?paramour ?my-out-box)))
 ;     ; TELEPATHY - this raised the SPOUSE's suspicion by writing their mind. Wants
 ;     ; re-authoring as what the spouse can actually notice. Commented out pending that.
@@ -150,7 +150,7 @@
 ; 
 ;   (belief {@self age-band young-adult|middle-aged|mature|elderly}
 ;               {@self lover ?}
-;               {@self name ?author_name})
+;               {@self name ?author-name})
 ;   (role ?paramour {?paramour isa human, condition alive}
 ;     {@self lover ?paramour}
 ;     -{@self spouse ?paramour}
@@ -197,7 +197,7 @@
 ;              {?org name ?venue_name})
 ;         (then
 ;           (post-letter tryst-note
-;                 (nl-written-msg "I met you at ?venue_name. Signed, ?author_name")
+;                 (nl-written-msg "I met you at ?venue_name. Signed, ?author-name")
 ;                 ?paramour_home ?paramour ?my-out-box)))
 ;     ; TELEPATHY - this raised the SPOUSE's suspicion by writing their mind. Wants
 ;     ; re-authoring as what the spouse can actually notice. Commented out pending that.

@@ -11,5 +11,5 @@
                  (not (flirted-in ?talk))
                  (not (averse-to ?partner))))
       (declare-utility want (above catch-up))
-      (effects (maintain-proposal {@self flirt ?partner ?talk} /(caused_by ?fancy)
+      (effects (maintain-proposal {@self flirt ?partner ?talk} /(caused-by ?fancy)
                                   /(cost (pursuit-cost ?partner)))))))

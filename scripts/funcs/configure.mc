@@ -6,7 +6,7 @@
 ; a rule naming a stance dim is checked against the dims it gives and a (weekly ..) reads its days.
 ; ----------------------------------------------------------------------------
 (define-func /configure configure-engine ()
-  (configure-appraisal signal_dim signal_verbs salience_tuning identity_driver stance_stiffness)
+  (configure-appraisal signal-dim signal-verbs salience-tuning identity-driver stance-stiffness)
   (configure-calendar weekdays months)
-  (configure-day-parts day_parts)
-  (configure-sight daylight light_sight weather_sight))
+  (configure-day-parts day-parts)
+  (configure-sight daylight light-sight weather-sight))

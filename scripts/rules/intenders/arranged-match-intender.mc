@@ -26,4 +26,4 @@
                    (select (policy first-match))
         (when (latch-eval (chance 0.02)))
         (declare-utility want)
-        (effects (maintain-intent {@self intent {@self arrange-match ?daughter ?groom}} /(caused_by ?aim)))))))
+        (effects (maintain-intent {@self intent {@self arrange-match ?daughter ?groom}} /(caused-by ?aim)))))))

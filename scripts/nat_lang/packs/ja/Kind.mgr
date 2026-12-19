@@ -1,6 +1,6 @@
-; Japanese KIND_PLUR: Japanese marks a plural only now and then - たち on people, or a
+; Japanese KIND-PLUR: Japanese marks a plural only now and then - たち on people, or a
 ; collective word (兄弟, 両親) - so these are the few plural forms a player may type.
-:KIND_PLUR
+:KIND-PLUR
 
 "兄弟"                  brother             .
 "姉妹"                  sister              .

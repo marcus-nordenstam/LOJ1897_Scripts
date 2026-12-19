@@ -17,7 +17,7 @@
   (belief-timeout 5 min)
   (tar @excl ^passage)
   (init (check (in-near-room ?passage)))
-  (cease (if (substantial (any {@self WALK|RUN ? /succ /(caused_by ?cross)}))
+  (cease (if (substantial (any {@self WALK|RUN ? /succ /(caused-by ?cross)}))
              (then (set-outcome ?cross /succ))))
   (and
     (sequence
@@ -35,8 +35,8 @@
     (try (when (and (in-near-room ?passage) (barred ?passage) (not (passage-stance-exists ?passage))))
          (effects (set-outcome ?cross /fail)))
     (try (belief (or (barred-locked ?passage)
-                         {@self OPEN ?passage /fail /(caused_by ?cross)}
-                         {@self go-to|WALK|RUN ? /fail /(caused_by ?cross)})
+                         {@self OPEN ?passage /fail /(caused-by ?cross)}
+                         {@self go-to|WALK|RUN ? /fail /(caused-by ?cross)})
            (effects (set-outcome ?cross /fail))))))
 
 ; The free floor spot through ?passage from where @self stands, whether or not he knows the
@@ -44,19 +44,19 @@
 ; through after him; out of doors at least k_passage_clear_out_m out from the doorway, further out or
 ; to either side when that is taken. A search: the rung that stands him there claims it.
 (define-func passage-spot-beyond (?passage)
-  (find-spot @self /(beyond ?passage) /(near ?passage) /(at_or_near @self)))
+  (find-spot @self /(beyond ?passage) /(near ?passage) /(at-or-near @self)))
 
 ; The free stance on @self's side of ?passage from which he can reach it, to work it. @fail
 ; while every such stance is taken. A search: the rung that stands him there claims it.
 (define-func passage-stance (?passage)
-  (find-spot @self /(before ?passage) /(near ?passage) /(at_or_near @self)
-                       /(can_reach ?passage)))
+  (find-spot @self /(before ?passage) /(near ?passage) /(at-or-near @self)
+                       /(can-reach ?passage)))
 
 ; There is a stance on @self's side of ?passage, though others may hold every one: the door can be
 ; reached at all, crowd or no crowd.
 (define-func passage-stance-exists (?passage)
-  (is-spot (find-spot @self /(before ?passage) /(near ?passage) /(at_or_near @self)
-                      /(can_reach ?passage) /unclaimed)))
+  (is-spot (find-spot @self /(before ?passage) /(near ?passage) /(at-or-near @self)
+                      /(can-reach ?passage) /unclaimed)))
 
 ; ?barrier bars the way as @self believes it: shut and unbroken. @nothing bars nothing.
 (define-func barred (?barrier)

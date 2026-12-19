@@ -26,7 +26,7 @@ scripts/
                     reflexes/  the reflex rules
                     legacy/    dead .evt files, kept for reference only
     funcs/          shared and engine-called funcs: a (define-func ..) two or more files use,
-                    or one the engine calls (run_physiology at each act completion,
+                    or one the engine calls (run-physiology at each act completion,
                     adopt-heard-msg per utterance, the /nightly town post). A func or constant
                     one file uses lives in that file, beside its rule
     consts/         the shared named constants, (define-const k-<name> <value>), read as the bare word

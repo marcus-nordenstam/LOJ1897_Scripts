@@ -67,7 +67,7 @@ decoration told-by-you:
   scope: beat
   told:listener         -> "D'après vous, "
   *                     -> ""
-decoration address_form:
+decoration address-form:
   position: vocative
   formality:deferential address:lord-vocative -> ", milord"
   formality:deferential address:lord-vocative -> ", milord" :: colloquial

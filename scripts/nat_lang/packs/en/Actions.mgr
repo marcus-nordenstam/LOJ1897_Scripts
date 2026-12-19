@@ -1,6 +1,6 @@
 
 
-:TRANS_ACTION
+:TRANS-ACTION
 "kills"                             /pres kill                 .
 "killed"                            /past kill                 .
 "walks to"                          /pres WALK               .
@@ -9,7 +9,7 @@
 "had sex with"                      /past HAVE-SEX-WITH         .
 
 
-:INTRANS_ACTION
+:INTRANS-ACTION
 "gives birth"                       /pres GIVE-BIRTH            .
 "gave birth"                        /past GIVE-BIRTH            .
 "dies"                              /pres DIE                   .

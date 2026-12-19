@@ -42,13 +42,13 @@
     (try
       (when (find-building-house ?sought): ?house
             (substantial ?house)
-            {@self go-to ?house reach /succ /(caused_by ?find-building)}
+            {@self go-to ?house reach /succ /(caused-by ?find-building)}
             (not (empty (unread-homes ?house))))
       (effects (for-each ?unit (unread-homes ?house) (observe ?unit))))
     (try
       (when (find-building-house ?sought): ?house
             (substantial ?house)
-            {@self go-to ?house reach /succ /(caused_by ?find-building)})
+            {@self go-to ?house reach /succ /(caused-by ?find-building)})
       (effects (set-outcome ?find-building /fail)))
     (try
       (when (find-building-house ?sought): ?house
@@ -59,7 +59,7 @@
                  (substantial ?dest)
                  (observed ?dest /not)
                  (travel-spot (spatial ?dest bounds /env)): ?spot
-                 {@self go-to ?spot on-spot /succ /(caused_by ?find-building)}))
+                 {@self go-to ?spot on-spot /succ /(caused-by ?find-building)}))
       (effects (observe ?dest)))
     (try
       (when (and (latch-eval (closest-unobserved building ?region): ?dest)

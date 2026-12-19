@@ -44,12 +44,12 @@
 (define-func enter-room-walked-blind (?room ?enter-room)
   (flip (visible ?room)
         @false
-        (substantial (any {@self WALK|RUN (travel-spot ?room) /succ /(caused_by ?enter-room)}))))
+        (substantial (any {@self WALK|RUN (travel-spot ?room) /succ /(caused-by ?enter-room)}))))
 
 ; In the room, with no cross, walk or enter of this one still running.
 (define-func enter-room-done (?room ?enter-room)
   (and (flip (enter-room-enclosure ?room) (within-place @self ?room) (within-space @self ?room))
-       (unsubstantial (any {@self enter-building|cross|WALK|RUN|enter-room ? /(caused_by ?enter-room)}))))
+       (unsubstantial (any {@self enter-building|cross|WALK|RUN|enter-room ? /(caused-by ?enter-room)}))))
 
 (task {@self enter-room ?room}:?enter-room
   (flags happening)
@@ -60,7 +60,7 @@
   (preemptive-or
     ; A BUILDING OR A UNIT.
     (try (belief (enter-room-enclosure ?room)
-                     -{@self enter-building ?room /fail /(caused_by ?enter-room)}
+                     -{@self enter-building ?room /fail /(caused-by ?enter-room)}
            (effects (maintain-proposal {@self enter-building ?room} /tolerate-fail))))
     (try (belief (enter-room-enclosure ?room)
            (effects (set-outcome ?enter-room /fail))))
@@ -68,29 +68,29 @@
     (try (role ?door (spatial @self next-door ?room)
                      (not (has-flag ?door nav-last-resort))
                      (in-near-room ?door)
-                     -{@self cross ?door /fail /(caused_by ?enter-room)}
+                     -{@self cross ?door /fail /(caused-by ?enter-room)}
                      (select (score (near @self ?door)) (policy argmax unknown-last))
            (effects (maintain-proposal {@self cross ?door} /tolerate-fail))))
     (try (role ?door (spatial @self next-door ?room)
                      (not (has-flag ?door nav-last-resort))
                      (substantial (passage-near-side ?door))
-                     -{@self enter-room (passage-near-side ?door) /fail /(caused_by ?enter-room)}
-                     -{@self cross ?door /fail /(caused_by ?enter-room)}
+                     -{@self enter-room (passage-near-side ?door) /fail /(caused-by ?enter-room)}
+                     -{@self cross ?door /fail /(caused-by ?enter-room)}
                      (select (score (near @self ?door)) (policy argmax unknown-last))
            (effects (maintain-proposal {@self enter-room (passage-near-side ?door)} /tolerate-fail))))
     (try (belief (enter-room-beyond-my-place ?room)
-                     -{@self wander (place-holding (spatial @self space)) /succ /(caused_by ?enter-room)}
+                     -{@self wander (place-holding (spatial @self space)) /succ /(caused-by ?enter-room)}
            (effects (maintain-proposal {@self wander (place-holding (spatial @self space))} /tolerate-fail))))
     (try (belief (enter-room-outside-its-place ?room)
-                     -{@self go-to (enter-room-premises ?room) reach /succ /(caused_by ?enter-room)}
-                     -{@self go-to (enter-room-premises ?room) reach /fail /(caused_by ?enter-room)}
+                     -{@self go-to (enter-room-premises ?room) reach /succ /(caused-by ?enter-room)}
+                     -{@self go-to (enter-room-premises ?room) reach /fail /(caused-by ?enter-room)}
            (effects (maintain-proposal {@self go-to (enter-room-premises ?room) reach} /tolerate-fail))))
     (try (belief (or (enter-room-beyond-my-place ?room)
                          (enter-room-outside-its-place ?room)
-                         (substantial (any {@self cross ? /fail /(caused_by ?enter-room)})))
+                         (substantial (any {@self cross ? /fail /(caused-by ?enter-room)})))
            (effects
-             (expect (or (substantial (any {@self go-to|wander ? /succ /(caused_by ?enter-room)}))
-                         (substantial (any {@self go-to|cross ? /fail /(caused_by ?enter-room)})))
+             (expect (or (substantial (any {@self go-to|wander ? /succ /(caused-by ?enter-room)}))
+                         (substantial (any {@self go-to|cross ? /fail /(caused-by ?enter-room)})))
                      "enter-room: a door on the way and none he can cross, untried")
              (set-outcome ?enter-room /fail))))
     (try (belief (enter-room-walked-blind ?room ?enter-room)
@@ -105,7 +105,7 @@
 ; Where @self stands inside a space: a free spot on its floor - in a room the one nearest its
 ; middle, out of doors the one nearest him. A search: the rung that stands him there claims it.
 (define-func stand-spot-in (?space)
-  (find-spot @self /(on_floor_of ?space)
-                       /(near (flip (is-a ?space exterior-space) @self ?space)) /(at_or_near @self)): ?spot
+  (find-spot @self /(on-floor-of ?space)
+                       /(near (flip (is-a ?space exterior-space) @self ?space)) /(at-or-near @self)): ?spot
   (check (or (not (is-spot ?spot)) (= (spatial ?spot space) ?space)))
   ?spot)

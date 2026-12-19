@@ -11,8 +11,8 @@
   ; THE CONDITION THE TASK RUNS UNDER: he has not read it yet. Stated once here rather
   ; than on the rung that proposes the READ, because it is true of the whole errand -
   ; walking to the room is equally pointless once the page has been read.
-  (when -{@self READ ?doc /succ /(caused_by ?read-doc)})
-  (cease (if (any {@self READ ?doc /succ /(caused_by ?read-doc)})
+  (when -{@self READ ?doc /succ /(caused-by ?read-doc)})
+  (cease (if (any {@self READ ?doc /succ /(caused-by ?read-doc)})
              (then (set-outcome ?read-doc /succ))))
   (and
     (try

@@ -9,27 +9,27 @@
 ; ----------------------------------------------------------------------------
 
 
-(define-table facial_hair_dist
+(define-table facial-hair-dist
   (fields value weight)
   (record full-beard    3)
   (record moustache     3)
   (record side-whiskers 2)
   (record clean-shaven  2))
 
-(define-table facial_hair_style_dist
+(define-table facial-hair-style-dist
   (fields value weight)
   (record trimmed 3)
   (record bushy   2)
   (record waxed   1))
 
-(define-table hair_length_dist
+(define-table hair-length-dist
   (fields value male female)
   (record cropped         3 0)
   (record collar-length   1 0)
   (record shoulder-length 0 1)
   (record waist-length    0 3))
 
-(define-table hair_style_dist
+(define-table hair-style-dist
   (fields value male female)
   (record parted       4 0)
   (record slicked-back 2 0)
@@ -38,7 +38,7 @@
   (record braided      0 1)
   (record curled       0 1))
 
-(define-table nose_shape_dist
+(define-table nose-shape-dist
   (fields value weight)
   (record aquiline     1)
   (record snub         1)
@@ -65,7 +65,7 @@
       (then (set-attr ?h gait ?gait))))
 
 ; How fast each manner of moving takes him, as a share of a steady man's pace.
-(define-table gait_pace
+(define-table gait-pace
   (fields gait pace)
   (record steady          1.0)
   (record shuffling       0.75)
@@ -88,6 +88,6 @@
   (bind (flip (has-attr ?h stride) (attr ?h stride) 1.0) ?stride)
   (bind (body-gait ?h) ?gait)
   (bind 1.0 ?allowed)
-  (for-each-row gait_pace /(gait ?row-gait) /(pace ?row-pace)
+  (for-each-row gait-pace /(gait ?row-gait) /(pace ?row-pace)
     (if (eq ?row-gait ?gait) (then (bind ?row-pace ?allowed))))
   (* ?stride ?allowed))

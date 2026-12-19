@@ -17,12 +17,12 @@
 "det"    ?_this  .
 "den"    ?_it    .
 
-"hon"    ?_third_f   :: agree:f  .
-"han"    ?_third_m   :: agree:m  .
-"de"     ?_third_s   :: agree:pl .
-"henne"  ?_third_fo  :: agree:f  .
-"honom"  ?_third_mo  :: agree:m  .
-"dem"    ?_third_o   :: agree:pl .
-"hennes" ?_third_f   :: agree:f case:possessive realize-only .
-"hans"   ?_third_m   :: agree:m case:possessive realize-only .
-"deras"  ?_third_s   :: agree:pl case:possessive realize-only .
+"hon"    ?_third-f   :: agree:f  .
+"han"    ?_third-m   :: agree:m  .
+"de"     ?_third-s   :: agree:pl .
+"henne"  ?_third-fo  :: agree:f  .
+"honom"  ?_third-mo  :: agree:m  .
+"dem"    ?_third-o   :: agree:pl .
+"hennes" ?_third-f   :: agree:f case:possessive realize-only .
+"hans"   ?_third-m   :: agree:m case:possessive realize-only .
+"deras"  ?_third-s   :: agree:pl case:possessive realize-only .

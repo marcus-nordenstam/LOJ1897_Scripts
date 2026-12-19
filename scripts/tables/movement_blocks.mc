@@ -5,7 +5,7 @@
 ; what the man believes.
 ; ----------------------------------------------------------------------------
 
-(define-list movement_blocks
+(define-list movement-blocks
   walk-act          WALK
   walk-proposer     go-to
   walk-proposer     enter-room

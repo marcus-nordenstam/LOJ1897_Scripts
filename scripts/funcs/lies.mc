@@ -262,7 +262,7 @@
   ?places)
 
 ; (activity-lies ?where) - the acts @self could say the subject of ?where, a clause that puts him
-; somewhere, was doing in its time instead: each activity alibi_activities names, at each place of its
+; somewhere, was doing in its time instead: each activity alibi-activities names, at each place of its
 ; kind @self knows of, or at none. An act he never did, as caught-chance weighs it, invites the question.
 (define-func activity-lies (?where)
   (bind ?where.subject ?subject)
@@ -270,13 +270,13 @@
   (bind @nothing ?place)
   (bind [] ?claims)
   (bind [] ?venues)
-  (for-each-row alibi_activities /(act ?act) /(venue ?venue)
+  (for-each-row alibi-activities /(act ?act) /(venue ?venue)
     (cond (case (is-kind ?venue)
                 (for-each ?known (every {? address ?} (where (is-a @o.subject ?venue)) /(limit k-memories-weighed))
                   (bind (concat ?venues ?known.subject) ?venues)))
           (else (bind (concat ?claims ?act) ?claims))))
   (for-each ?place ?venues
-    (for-each-row alibi_activities /(act ?act) /(venue ?venue)
+    (for-each-row alibi-activities /(act ?act) /(venue ?venue)
       (if (and (is-kind ?venue) (is-a ?place ?venue)) (then (bind (concat ?claims ?act) ?claims)))))
   ?claims)
 
@@ -289,7 +289,7 @@
   (bind ?belief.subject ?subject)
   (bind ?belief.target ?target)
   (bind @nothing ?shaded)
-  (for-each-row signal_verbs /(dim ?dim) /(neg0 ?neg0) /(neg1 ?neg1) /(pos0 ?pos0) /(pos1 ?pos1) /(pos2 ?pos2)
+  (for-each-row signal-verbs /(dim ?dim) /(neg0 ?neg0) /(neg1 ?neg1) /(pos0 ?pos0) /(pos1 ?pos1) /(pos2 ?pos2)
     (cond (case (eq ?label ?neg0) (bind (flip ?reversed ?pos0 @nothing) ?shaded) (break))
           (case (eq ?label ?neg1) (bind (flip ?reversed ?pos1 ?neg0) ?shaded) (break))
           (case (eq ?label ?pos0) (bind (flip ?reversed ?neg0 @nothing) ?shaded) (break))
@@ -301,11 +301,11 @@
   (flip (unsubstantial ?shaded) @nothing {?subject ?shaded ?target}))
 
 ; (excuse-lies ?thing ?before) - the acts @self could say explain away a link to ?thing, a thing of
-; his, each ended before ?before: the acts excuse_links names. From an innocent man the same line is the
+; his, each ended before ?before: the acts excuse-links names. From an innocent man the same line is the
 ; truth.
 (define-func excuse-lies (?thing ?before)
   (bind (thing-kind ?thing) ?kind)
   (bind [] ?excuses)
-  (for-each-row excuse_links /(act ?act)
+  (for-each-row excuse-links /(act ?act)
     (bind (concat ?excuses ?act) ?excuses))
   ?excuses)

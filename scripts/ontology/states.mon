@@ -327,7 +327,7 @@
 (.state skill-level (.sub ^human) (.tar ?) (.aux) (.flags self-known boast-telling))
 ; school-grades: the credential earned on graduating a school - target
 ; is the school/curriculum, the aux the letter grade (A..F), rolled from the
-; school_grades table on graduating (graduate-from-study).
+; school-grades-table table on graduating (graduate-from-study).
 (.state school-grades (.sub ^human) (.tar ?) (.aux school-grade))
 ; serve: military / naval service, a seeded biographical
 ; self-belief ({@self serve <rank>}). Tense lives in the
@@ -380,7 +380,7 @@
 ; kind or rank - only on the held duty.
 (.state duty-to (.sub ^human) (.tar ^human|^org) (.aux task) (.flags motivation))
 ; {@self obligation {@self <act> ..} ?owed-to}: one concrete act @self owes, the act clause
-; nested, the aux the party it is owed to, /caused_by its ground - a duty meeting its occasion
+; nested, the aux the party it is owed to, /caused-by its ground - a duty meeting its occasion
 ; (a death: the priest buries), an invitation, a promise. duty-to is the standing norm.
 (.state obligation (.sub ^human) (.flags keeps-history motivation talkable trouble-telling risky-telling) (.tar ?) (.aux ?))
 (.state duty-holder (.sub ^org|^human) (.tar ^human) (.aux task))

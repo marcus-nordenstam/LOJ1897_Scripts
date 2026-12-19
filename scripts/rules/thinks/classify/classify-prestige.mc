@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; prestige (classifier). Public standing as the 0..1 {@self prestige} float the
 ; class-situation and social-trajectory role-gates read: the job-rank curve
-; (prestige_by_rank below, headship at the top) plus a bump for a proficient or
+; (prestige-by-rank below, headship at the top) plus a bump for a proficient or
 ; virtuoso skill-level in a
 ; publicly-esteemed domain (performance art / academic field / martial).
 ;
@@ -10,10 +10,10 @@
 ; Monthly cooldown: job level and skill bands drift continuously.
 ; ----------------------------------------------------------------------------
 
-; job rank -> the prestige dimension it confers (0..1). rank is the level_rank
+; job rank -> the prestige dimension it confers (0..1). rank is the level-rank
 ; rung (0 trainee .. 4 senior), 5 for headship of a non-household org, and -1
 ; for an NPC holding no job at all (the unemployed floor).
-(define-table prestige_by_rank
+(define-table prestige-by-rank
   (fields rank prestige)
   (record -1 0.15)
   (record  0 0.20)
@@ -37,10 +37,10 @@
       (bind (cond
               (case (unsubstantial ?job) -1)
               (case (is-a ?job head-of-non-household-org) 5)
-              (case (table-match level_rank level ?level rank ?rung) ?rung)
+              (case (table-match level-rank level ?level rank ?rung) ?rung)
               (else 0)) ?rank)
       (begin-belief {@self prestige
-        (clamp (+ (flip (table-match prestige_by_rank rank ?rank prestige ?curve) ?curve 0.15)
+        (clamp (+ (flip (table-match prestige-by-rank rank ?rank prestige ?curve) ?curve 0.15)
                   (* 0.15
                      (min (+ (prob {@self skill-level performance-art proficient|virtuoso})
                              (prob {@self skill-level academic-field  proficient|virtuoso})

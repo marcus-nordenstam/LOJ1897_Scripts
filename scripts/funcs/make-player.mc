@@ -25,7 +25,7 @@
     (then
       (flip (= ?female 1) female male): ?gender
       (bind middle ?class)
-      (table-sample-weighted nationality_dist value weight): ?nat
+      (table-sample-weighted nationality-dist value weight): ?nat
       (set-attr ?p gender ?gender)
       (set-attr ?p game-role player)
       (seed-human-genetics ?p ?gender @nothing @nothing)

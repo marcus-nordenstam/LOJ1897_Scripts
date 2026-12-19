@@ -1,5 +1,5 @@
 
-:SPECIAL_STATE
+:SPECIAL-STATE
 "proposes that $obj(ST|QS|MSG|NP)"  /pres proposal $obj(ST|QS|MSG|NP)  .
 "proposed that $obj(ST|QS|MSG|NP)"  /past proposal $obj(ST|QS|MSG|NP)  .
 

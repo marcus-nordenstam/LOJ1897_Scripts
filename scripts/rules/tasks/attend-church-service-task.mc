@@ -10,7 +10,7 @@
   (belief-timeout 2 h)
   (construed-act social-act)
   (running-requirements (stands-in-room-of nave church-building))
-  (cease (if {@self WORSHIP /succ /(caused_by ?attend-church-service)}
+  (cease (if {@self WORSHIP /succ /(caused-by ?attend-church-service)}
              (then (set-outcome ?attend-church-service /succ))))
   (try
     (role ?church ^church-org {@self member-of ?church}

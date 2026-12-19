@@ -18,7 +18,7 @@
 ; cold-contempt: voice the REASON he is despised - his moral record first, then
 ; his drink, his affairs, his want of decorum. Each capture is a whole belief
 ; @self holds about ?victim, captured per victim by the (do ...) block below.
-(define-table contempt_ladder
+(define-table contempt-ladder
   (capture ?misdeed ?sobriety ?lover ?decorum)
   (fields context        rank  barb-eval)
 
@@ -54,7 +54,7 @@
         (any {?victim lover ?}):?lover
         (any {?victim decorum ?}):?decorum)
 
-      (select-row (table contempt_ladder)
+      (select-row (table contempt-ladder)
         (bind context ?ctx)
         (bind rank ?rank)
         (bind barb-eval ?barb)

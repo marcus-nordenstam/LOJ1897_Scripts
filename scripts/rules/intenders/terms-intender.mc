@@ -28,14 +28,14 @@
     (when (due (after ?deadline) 0 0)
           (eval (terms-condition ?terms)))
     (declare-utility errand)
-    (effects (maintain-intent {@self intent ?outcome} /(caused_by ?terms)))))
+    (effects (maintain-intent {@self intent ?outcome} /(caused-by ?terms)))))
 
 (intender carry-out-met-terms
   (role ?hearer {@self terms ?hearer (consequence (every ?) ?outcome ?deadline)}:?terms
                 -{?hearer condition dead}
     (when (poll (unanswered-met (eval (terms-condition ?terms)) ?outcome):?met))
     (declare-utility errand)
-    (effects (maintain-intent {@self intent ?outcome} /(caused_by ?terms ?met)))))
+    (effects (maintain-intent {@self intent ?outcome} /(caused-by ?terms ?met)))))
 
 (intender live-under-terms
   (cooldown 1 d try-once)
@@ -50,11 +50,11 @@
                     (> (terms-weight ?maker ?outcome) (compliance-cost (terms-act ?terms)))))
         (declare-utility errand)
         (declare-urgency (urgency-ramp (deadline-end ?deadline) k-terms-lead-hours k-terms-urgency-floor))
-        (effects (maintain-intent {@self intent (terms-act ?terms)} /(caused_by ?terms))))
+        (effects (maintain-intent {@self intent (terms-act ?terms)} /(caused-by ?terms))))
       (try
         (when (not (due (after ?deadline) 0 0))
               (> (terms-weight ?maker ?outcome) (act-want (terms-act ?terms)))
               (poll (not (terms-demand ?terms))
                     (> (terms-weight ?maker ?outcome) (act-want (terms-act ?terms)))))
         (declare-utility errand)
-        (effects (maintain-belief {@self forgo (terms-condition-act ?terms) /(caused_by ?terms)}))))))
+        (effects (maintain-belief {@self forgo (terms-condition-act ?terms) /(caused-by ?terms)}))))))

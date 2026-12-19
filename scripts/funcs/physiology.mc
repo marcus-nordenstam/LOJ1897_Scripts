@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; run_physiology (define-func) - the bodily-drive advance, authored as content.
+; run-physiology (define-func) - the bodily-drive advance, authored as content.
 ;
 ; The engine calls it on a body at each hourly charge, with ?duration = the minutes since his last
 ; charge and ?act = the label of the oblivious act holding him (SLEEP), unassigned when none does;
@@ -59,7 +59,7 @@
         (else ?was)))
 
 ; How long a waking act begun now may run before his body crosses a band he knows it by -
-; alertness or satiety - stepped forward through the same drives run_physiology advances, from
+; alertness or satiety - stepped forward through the same drives run-physiology advances, from
 ; the body as last charged plus the ?uncharged minutes since. ?max when nothing crosses within
 ; it. The engine cuts an act longer than an hour to this, so he decides again as it changes.
 (define-func /body-horizon body-horizon (?uncharged ?max)
@@ -108,7 +108,7 @@
         (if (not (= ?settled ?pain))
             (then (set-attr @self pain ?settled))))))
 
-(define-func /physiology run_physiology (?duration ?act)
+(define-func /physiology run-physiology (?duration ?act)
   (cond (case (eq ?act SLEEP) 1.0)
         (else                 0.0)): ?recovers
   (/ ?duration k-minutes-per-hour): ?hours
@@ -186,7 +186,7 @@
 ; night's sleep leaves - rested, calm, sober, as hungry as the night's fast made him, aching only
 ; from the wounds the month has not healed. A man who lives by night comes to it spent from his
 ; shift instead, with the debt that sleeps him till his waking hour.
-(define-func /window-start morning_body ()
+(define-func /window-start morning-body ()
   (* (- k-night-waking-hour (+ /float (hour (time seconds)) (/ /float (minute (time seconds)) k-minutes-per-hour)))
      k-minutes-per-hour): ?until-waking-min
   (flip (lives-by-night)
@@ -284,7 +284,7 @@
 ; The fast from supper to waking a window's morning finds him at.
 (define-const k-overnight-fast-hours 10.0)
 
-; THE BANDS the mind knows its body by - run_physiology mints them from the ADRENALINE-MASKED
+; THE BANDS the mind knows its body by - run-physiology mints them from the ADRENALINE-MASKED
 ; drives, and no rule reads the drives themselves. Alertness over sleepiness: < tired_min alert,
 ; < sleepy_min tired, else sleepy. Satiety over appetite: < hungry_min sated, < famished_min
 ; hungry, else famished. Tired is set past the day's debt plus the body clock's evening ramp, so a
@@ -384,7 +384,7 @@
 ; The soreness an unhealed ?wound on ?part aches with, else 0.
 (define-func wound-soreness (?part ?wound)
   (bind 0.0 ?aching)
-  (if (and (table-match wound_healing wound ?wound soreness ?soreness)
+  (if (and (table-match wound-healing wound ?wound soreness ?soreness)
            (not (wound-healed ?part ?wound)))
       (then (bind ?soreness ?aching)))
   ?aching)

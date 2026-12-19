@@ -1,6 +1,6 @@
 ; Tasks
 
-:DONE_TASK
+:DONE-TASK
 "租 出 了 一 处 房产"             LET .
 "接受 了 一 份 工作"              accept-job-offer .
 "买 了 点 东西"                   acquire .
@@ -111,8 +111,8 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"点 $where(OUT_OF) 的 灯"
-{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
+"点 $where(OUT-OF) 的 灯"
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT-OF))}
 :: realize-only
 .
 "点 $lamp(NP)"

@@ -2,7 +2,7 @@
 ; betrayal-kill.mc - the LETHAL answer to a betrayal. A DRIVER, not an appraisal:
 ; The betray-act reflex rows mint the reaction (anger @ the unfaithful partner, contempt @
 ; the interloper); this rule READS those emotions and resolves on the kill,
-; /caused_by-pinned to the emotion it reads. It mints nothing - so the murderous
+; /caused-by-pinned to the emotion it reads. It mints nothing - so the murderous
 ; drive fades as the anger / contempt cools.
 ;
 ; The blame decision reads the layered score macros (score_macros.mc) over the minted
@@ -30,12 +30,12 @@
     ; drops the drive).
     (role ?partner {?partner isa human, condition alive}
       {@self spouse|lover ?partner}
-      {@self emotion anger ?partner}:?anger_bond
+      {@self emotion anger ?partner}:?anger-bond
       (select (policy first-match))
       (role ?interloper {?interloper isa human, condition alive}
         {?partner lover ?interloper}
         -{?partner spouse ?interloper}
-        {@self emotion contempt ?interloper}:?contempt_bond
+        {@self emotion contempt ?interloper}:?contempt-bond
         (select (policy first-match))
 
         ; Fires only once the betrayal is appraised (anger present); the rage tip fires ONCE
@@ -48,8 +48,8 @@
           (try
             (when (>= (+ (emotion-load anger) (+ ?decorum ?machiavellianism)) 2.5))
             (effects
-              (maintain-intent {@self intent {@self kill ?partner}} /(caused_by ?anger_bond))
-              (maintain-intent {@self intent {@self kill ?interloper}} /(caused_by ?contempt_bond))))
+              (maintain-intent {@self intent {@self kill ?partner}} /(caused-by ?anger-bond))
+              (maintain-intent {@self intent {@self kill ?interloper}} /(caused-by ?contempt-bond))))
           (try
             (when (>= (+ ?narcissism (+ (- 1.0 ?compassion) (+ ?decorum (flip (< (stance-band ?partner warmth) 0.0)
                                                                             1.0
@@ -59,6 +59,6 @@
                             (flip (< (stance-band ?interloper warmth) 0.0)
                                   (- 0.0 (stance-band ?interloper warmth))
                                   0.0)))))
-            (effects (maintain-intent {@self intent {@self kill ?partner}} /(caused_by ?anger_bond))))
+            (effects (maintain-intent {@self intent {@self kill ?partner}} /(caused-by ?anger-bond))))
           (try
-            (effects (maintain-intent {@self intent {@self kill ?interloper}} /(caused_by ?contempt_bond)))))))))
+            (effects (maintain-intent {@self intent {@self kill ?interloper}} /(caused-by ?contempt-bond)))))))))

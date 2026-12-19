@@ -32,7 +32,7 @@
       (belief {@self gender ?gender}
                   -{@self lover ?paramour}
                   -{@self (flag-labels cannot-marry) ?paramour}
-                  -{@self HAVE-SEX-WITH ?paramour /succ /(caused_by ?seduce)}
+                  -{@self HAVE-SEX-WITH ?paramour /succ /(caused-by ?seduce)}
                   (near-enough reach ?paramour)
         (when (and -{?paramour condition dead}
                    -{?paramour gender ?gender}))

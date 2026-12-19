@@ -1,5 +1,5 @@
 
-:REG_NP
+:REG-NP
 
 ; Category names can pass through an internal translation table so we don't have
 ; have to write phrases for every category-name.
@@ -167,7 +167,7 @@ $kind(KIND)
 .
 
 ; A place said by whose it is: "your house", "Bob's house", "your work".
-:PLACE_OF
+:PLACE-OF
 
 "my house"
 (o {?_I /pres home @o})
@@ -194,7 +194,7 @@ $kind(KIND)
 .
 
 ; A room said by its kind within its premises, the premises by whose it is: "the bedroom in my house".
-:ROOM_OF
+:ROOM-OF
 
 "the $room(KIND) in my house"
 (o <what-room <what-home ?_I /pres> $room(KIND)>)
@@ -220,7 +220,7 @@ $kind(KIND)
 (o <what-room <what-workplace $holder(NP) /pres> $room(KIND)>)
 .
 
-:REG_NP
+:REG-NP
 
 ; A man said by what is notable of him, "who is he?" answered: "the person who lives at 3 Mill Lane".
 "the person who lives at $place(NP)"
@@ -281,8 +281,8 @@ $kind(KIND)
 
 ; An occasion, identified by its host and its date - "Sam's dinner party". The kind hole is the
 ; occasion kinds alone, so "Sam's mother" stays a relation.
-"$host(PNAME) ++'s $kind(OCCASION_KIND)"
-(o $kind(OCCASION_KIND) {@o host $host(PNAME)} {@o held-on ?})
+"$host(PNAME) ++'s $kind(OCCASION-KIND)"
+(o $kind(OCCASION-KIND) {@o host $host(PNAME)} {@o held-on ?})
 .
 
 ; A talk, identified by who took part and where it was held - "the talk with Carol and Mary at
@@ -366,7 +366,7 @@ $kind(KIND)
 .
 
 ; One the player holds by no name, as a case file names him: "Unknown tall man with a limp".
-:UNKNOWN_ONE
+:UNKNOWN-ONE
 
 "Unknown $n(NOMINAL)"
 (o $n(NOMINAL))
@@ -374,7 +374,7 @@ $kind(KIND)
 .
 
 ; A motive as its card names it, by the motivation it is of - a motivation, or the kind of feeling or aim it is
-; read of: "Enforcing a threat". The case board composes it with the cause it is due to (MOTIVE_ROOT).
+; read of: "Enforcing a threat". The case board composes it with the cause it is due to (MOTIVE-ROOT).
 :MOTIVE
 
 "Enforcing a threat"
@@ -431,15 +431,15 @@ eye-fixation
 .
 
 ; The cause a motive is due to, said after the motive: "due to an unpaid debt".
-:MOTIVE_ROOT
+:MOTIVE-ROOT
 
-"due to $cause(MOTIVE_CAUSE)"
-$cause(MOTIVE_CAUSE)
+"due to $cause(MOTIVE-CAUSE)"
+$cause(MOTIVE-CAUSE)
 :: realize-only
 .
 
 ; A motivation as the cause of a motive: "an unpaid debt".
-:MOTIVE_CAUSE
+:MOTIVE-CAUSE
 
 "an unpaid debt"
 owe
@@ -477,7 +477,7 @@ life-aim
 ; One said by what it is, as the one the talk has named: "the window", "that room". The hearer takes it
 ; for the one of that kind the talk has named, and asks which when it has named none or several. A place
 ; said as "this" is the one of its kind both stand in: "this room", "this house".
-:DEF_NP
+:DEF-NP
 
 ; One the talk has named already, said again by what was said of him: "the man", "the woman".
 "the woman"
@@ -529,33 +529,33 @@ life-aim
 ; KIND (last, lowest precedence) renders a bare kind-valued belief target -
 ; e.g. {X gender female} -> "X's gender is female". Variables, pronouns,
 ; named objects and proper names all win over it.
-:NP = VARIABLE|PRONOUN|REG_NP|DEF_NP|PLACE_OF|ROOM_OF|PNAME|KIND
+:NP = VARIABLE|PRONOUN|REG-NP|DEF-NP|PLACE-OF|ROOM-OF|PNAME|KIND
 
 ; A referent and never a bare kind: what an emotion is felt toward, a bare kind being an interest.
-:REF_NP = VARIABLE|PRONOUN|REG_NP|PNAME
+:REF-NP = VARIABLE|PRONOUN|REG-NP|PNAME
 
 ; Oxford-comma plural NP-list. Consumes the form emitted by List::print under
 ; kPrintNatLang for plural answers:
 ;   n=1: "a"
 ;   n=2: "a and b"
 ;   n=3: "a , b , and c"
-;   n=4: "a , b , c , and d"   (and so on, via recursion on NP_PLUR)
+;   n=4: "a , b , c , and d"   (and so on, via recursion on NP-PLUR)
 ; Bare comma tokens on the MC side keep tokenisation clean (StringAlgo's
 ; tokenizer splits on whitespace, not commas). Bind tokens (++,) on the NL
 ; side glue the comma to the preceding name when the output is assembled,
 ; producing "Alice, Bob, and Sue" rather than "Alice , Bob , and Sue".
 ; The 1-item case naturally absorbs the "nothing" (`_`) and "unknown"
-; (`@unknown`) sentinels because they reach NP via REG_NP and pass through
+; (`@unknown`) sentinels because they reach NP via REG-NP and pass through
 ; the trivial $np(NP) rule.
 
-:NP_PLUR
+:NP-PLUR
 "$np(NP)"                                          $np(NP)                                          .
 "$np(NP) and $np(NP)"                              $np(NP) and $np(NP)                              .
 "$np(NP) ++, and $np(NP)"                          $np(NP) , and $np(NP)                            .
-"$np(NP) ++, $np_plur(NP_PLUR)"                    $np(NP) , $np_plur(NP_PLUR)                      .
+"$np(NP) ++, $np-plur(NP-PLUR)"                    $np(NP) , $np-plur(NP-PLUR)                      .
 
 
-; Question-context noun phrases. Mirrors REG_NP with two question-only
+; Question-context noun phrases. Mirrors REG-NP with two question-only
 ; adjustments:
 ;   1. Relations resolve with /ever instead of /pres, so a present-tense
 ;      question like "how old is your mother" matches both ongoing and
@@ -566,12 +566,12 @@ life-aim
 ;      asserting kind-null beliefs downstream and is the wrong move
 ;      anyway: a question about an unknown referent should answer
 ;      @unknown, not fabricate one.
-; REG_NP itself keeps /pres and unqualified (o ...) so statements like
+; REG-NP itself keeps /pres and unqualified (o ...) so statements like
 ; "this is your mother" still assert a current relation and may invent.
 ; Past-tense questions ("who was your mother") have their own /past
 ; forms in Questions.mgr and don't go through this class.
 
-:Q_NAMED_NP
+:Q-NAMED-NP
 
 "$pname(PNAME)"
 (o /known $pname(PNAME))
@@ -581,7 +581,7 @@ life-aim
 (o /known human {@o /past name $pname(PNAME)})
 .
 
-:Q_REL_NP
+:Q-REL-NP
 
 "my $rel(REL)"
 (o /known {?_I /ever $rel(REL) @o})
@@ -607,13 +607,13 @@ life-aim
 (o /known <what-home $pname(PNAME) /ever>)
 .
 
-:Q_REG_NP = Q_NAMED_NP|Q_REL_NP
+:Q-REG-NP = Q-NAMED-NP|Q-REL-NP
 
-:Q_NP = VARIABLE|PRONOUN|Q_REG_NP|DEF_NP|PNAME
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
 
 ; A question noun phrase that is not a bare name: "who is your brother" asks his name, while "who is
 ; Tom Hale" asks who he is (who-is, Questions.mgr).
-:Q_DESC_NP = VARIABLE|PRONOUN|Q_REL_NP
+:Q-DESC-NP = VARIABLE|PRONOUN|Q-REL-NP
 
 ; The possessor a question folds its asker into: "your" asks about the one spoken to, "my" about
 ; the speaker, "John's" about a named third party - one question template serves all three.
@@ -627,20 +627,20 @@ life-aim
 ?_I
 .
 
-"$person(Q_NP) ++'s"
-$person(Q_NP)
+"$person(Q-NP) ++'s"
+$person(Q-NP)
 .
 
 "his"
-?_third_m
+?_third-m
 .
 
 "her"
-?_third_f
+?_third-f
 .
 
 "their"
-?_third_s
+?_third-s
 .
 
 ; An address, taken apart by its parts (`(addr [$whole] /(<part> <$hole | @nothing>) ..)`): every address the
@@ -740,7 +740,7 @@ $person(Q_NP)
 
 ; A way a man is on: a road, a street or a row, by its name - or by its kind, "the road", when the line
 ; named it before and no other of its kind.
-:ON_WAY
+:ON-WAY
 
 "the $kind(KIND|/(isa road))"
 (addr /(place $kind(KIND|/(isa road))) /(room @nothing))
@@ -774,7 +774,7 @@ $person(Q_NP)
 
 ; A way a man comes out of: one he is in, a passage, a lane or an alley, by its name - or by its kind,
 ; "the passage", when the line named it before and no other of its kind.
-:OUT_OF
+:OUT-OF
 
 "the $kind(KIND|/(isa passage-way))"
 (addr /(place $kind(KIND|/(isa passage-way))) /(room @nothing))
@@ -807,7 +807,7 @@ $person(Q_NP)
 .
 
 ; Where an act was, said after it: the space by its address, "in" a room and "at" a building.
-:AT_PLACE
+:AT-PLACE
 
 "at home"
 (o {?_I /pres home @o})

@@ -394,7 +394,7 @@
                   (bind (- (end-time ?seen) ?shift) ?end)
                   (bind (interval ?start ?end) ?then)
                   (bind (concat ?excuses [[?then {@self ?label ?target ?auxiliary /(at ?place) /(i ?start ?end)}]]) ?excuses))))
-          (for-each-row day_parts /(part ?band)
+          (for-each-row day-parts /(part ?band)
             (if (part-during ?band ?when)
                 (then (bind (concat ?excuses [[{@self frequent ?place ?band}]]) ?excuses)))))))
   ?excuses)

@@ -14,8 +14,8 @@
 (msg $t(NP) {?_I /(riders $verb(VERB|발견하다)) DISCOVER $obj(NP)})
 :: realize-only
 .
-"$t(NP) $act(DONE_TASK)"
-(msg $t(NP) {?_I /past $act(DONE_TASK)})
+"$t(NP) $act(DONE-TASK)"
+(msg $t(NP) {?_I /past $act(DONE-TASK)})
 :: realize-only
 .
 "$t(NP) $st(ST)"
@@ -25,8 +25,8 @@
 "$form(FORM)"
 $form(FORM)
 .
-"$things(THING_PLUR) ++{이에요|예요}"
-(msg $things(THING_PLUR))
+"$things(THING-PLUR) ++{이에요|예요}"
+(msg $things(THING-PLUR))
 :: realize-only
 .
 "$st(ST)"

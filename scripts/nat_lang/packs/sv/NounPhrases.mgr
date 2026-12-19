@@ -3,12 +3,12 @@
 ; NounPhrases.mgr - Swedish-pack noun phrases (Phase 7).
 ;
 ; Mirrors packs/en/NounPhrases.mgr structurally - same phrase-class hierarchy
-; (NP = VARIABLE | PRONOUN | REG_NP | PNAME | KIND). Re-declaring the classes
+; (NP = VARIABLE | PRONOUN | REG-NP | PNAME | KIND). Re-declaring the classes
 ; here is idempotent (read_grammar_dir's _phrase_classes.add no-ops on
 ; duplicates) so the Swedish pack reuses the global class graph.
 ; -----------------------------------------------------------------------------
 
-:REG_NP
+:REG-NP
 
 ; A post as a label shows it: the job, at the org that keeps it.
 "$kind(KIND) på $org(NP)"
@@ -69,22 +69,22 @@
 
 ; v1 NP composition: same subclass order as English, so a Swedish pronoun
 ; wins over a Swedish noun-phrase, a pname wins over a bare kind, etc.
-:NP = VARIABLE|PRONOUN|REG_NP|PNAME|KIND
+:NP = VARIABLE|PRONOUN|REG-NP|PNAME|KIND
 
 
 ; Oxford-comma plural NP-list. Swedish uses "och" (and) before the last
 ; element and commas between others, same shape as English.
-:NP_PLUR
+:NP-PLUR
 "$np(NP)"                                          $np(NP)                                          .
 "$np(NP) och $np(NP)"                              $np(NP) and $np(NP)                              .
 "$np(NP) ++, och $np(NP)"                          $np(NP) , and $np(NP)                            .
-"$np(NP) ++, $np_plur(NP_PLUR)"                    $np(NP) , $np_plur(NP_PLUR)                      .
+"$np(NP) ++, $np-plur(NP-PLUR)"                    $np(NP) , $np-plur(NP-PLUR)                      .
 
 
 ; Question-context NPs. v1 ships only the bare statement-flavour NP; the
 ; question grammar isn't wired in Swedish yet (tell_about works through
-; statements). Adding Q_NP is a follow-up.
-:Q_REG_NP
+; statements). Adding Q-NP is a follow-up.
+:Q-REG-NP
 
 "$pname(PNAME)"
 (o /known $pname(PNAME))
@@ -115,9 +115,9 @@
 (o /known human {@o /pres gender male})
 .
 
-:Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
 
-:REG_NP
+:REG-NP
 
 "en kvinna"
 (o human {@o /pres gender female})
@@ -143,7 +143,7 @@
 $kind(KIND)
 :: realize-only at-hand
 .
-:PLACE_OF
+:PLACE-OF
 
 "mitt hem"
 (o {?_I /pres home @o})
@@ -196,7 +196,7 @@ $kind(KIND)
 :: realize-only
 .
 
-:ON_WAY
+:ON-WAY
 
 "$kind(KIND|/(isa road)|/(form def))"
 (addr /(place $kind(KIND|/(isa road))) /(room @nothing))
@@ -223,7 +223,7 @@ $kind(KIND)
 :: realize-only
 .
 
-:OUT_OF
+:OUT-OF
 
 "$kind(KIND|/(isa passage-way)|/(form def))"
 (addr /(place $kind(KIND|/(isa passage-way))) /(room @nothing))
@@ -250,7 +250,7 @@ $kind(KIND)
 :: realize-only
 .
 
-:AT_PLACE
+:AT-PLACE
 
 "hemma"
 (o {?_I /pres home @o})

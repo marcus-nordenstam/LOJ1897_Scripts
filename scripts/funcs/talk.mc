@@ -347,7 +347,7 @@
 
 (define-func pursuit-left (?partner ?base)
   (bind (/ ?base (+ 1.0 (* k-partner-busy-weight (partner-claims ?partner)))) ?appeal)
-  (bind (any {? participant @self /past /most_recent}) ?left)
+  (bind (any {? participant @self /past /most-recent}) ?left)
   (bind @nothing ?parted)
   (if (is-belief ?left)
       (then (bind ?left.subject ?left-talk)
@@ -411,7 +411,7 @@
   (bb-public-write-rec ?talk bbk-roster @self /(standing in))
   (if (unsubstantial (any {?talk participant @self}))
       (then
-        (begin-belief {?talk participant @self /(caused_by ?act)})))
+        (begin-belief {?talk participant @self /(caused-by ?act)})))
   (if (unsubstantial (any {?talk venue ?}))
       (then (begin-belief {?talk venue (talk-venue ?talk ?act.target)})))
   (report-matter ?talk))
@@ -631,7 +631,7 @@
              (not (business-with ?SAY ?man)))
         (then
           (end-belief {@self obligation {@self hail ?man} ?man})
-          (begin-belief {@self obligation {@self hail ?man} ?man /(caused_by ?SAY)})))))
+          (begin-belief {@self obligation {@self hail ?man} ?man /(caused-by ?SAY)})))))
 
 ; (business-with ?SAY ?man) - the business the busy line ?SAY names is done to ?man.
 (define-func business-with (?SAY ?man)
@@ -679,7 +679,7 @@
 ; ?man came for is what @self wanted of him, his own errand, so turning him down owes him nothing.
 (define-func returns-call (?SAY ?man)
   (bind (replied-line ?SAY) ?opening)
-  (bind (any {?man busy ? /past /most_recent}) ?busy)
+  (bind (any {?man busy ? /past /most-recent}) ?busy)
   (if (and (is-belief ?opening) (is-belief ?busy))
       (then (bind ?busy.target ?line)
             (and (is-belief ?line) (is-clause (named-business ?line.target))
@@ -752,13 +752,13 @@
 ; answered; @nothing when they never parted.
 (define-func parted-ago (?partner)
   (bind @nothing ?ago)
-  (bind (any {@self hail ?partner /fail /past /most_recent}) ?hail)
+  (bind (any {@self hail ?partner /fail /past /most-recent}) ?hail)
   (if (is-belief ?hail) (then (bind (elapsed /seconds /float ?hail) ?ago)))
-  (bind (any {? participant ?partner /past /most_recent}) ?his)
+  (bind (any {? participant ?partner /past /most-recent}) ?his)
   (if (is-belief ?his)
       (then
         (bind ?his.subject ?talk)
-        (bind (any {?talk participant @self /ever /most_recent}) ?mine)
+        (bind (any {?talk participant @self /ever /most-recent}) ?mine)
         (if (is-belief ?mine)
             (then
               (bind (elapsed /seconds /float ?his) ?left)
@@ -1052,7 +1052,7 @@
 ; one of its ends, the piece telling earns most first (by-told-worth): what he has to catch up on with
 ; him, and what "What is new?" asks; empty when caught up.
 (define-func news-for (?listener)
-  (bind (any {@self tell-news ?listener ? /succ /ever /most_recent}) ?told)
+  (bind (any {@self tell-news ?listener ? /succ /ever /most-recent}) ?told)
   (bind @nothing ?ago)
   (if (is-belief ?told) (then (bind (elapsed /seconds /float ?told) ?ago)))
   (bind [] ?worthy)
@@ -1093,7 +1093,7 @@
   (if (substantial ?talk)
       (then
         (bind (any {?talk participant @self}) ?part)
-        (bind (any {@self hear-news ?friend ? /succ /ever /most_recent}) ?hear)
+        (bind (any {@self hear-news ?friend ? /succ /ever /most-recent}) ?hear)
         (bind (and (is-belief ?part) (is-belief ?hear) (>= (end-time ?hear) (start-time ?part))) ?heard)))
   ?heard)
 
@@ -1156,7 +1156,7 @@
 (define-func remarked-in (?talk)
   (bind @false ?remarked)
   (for-each ?smalltalk (every {@self smalltalk ? ?talk /ever})
-    (if (substantial (any {@self SAY (msg /smalltalk ?..) ? /succ /(caused_by ?smalltalk)}))
+    (if (substantial (any {@self SAY (msg /smalltalk ?..) ? /succ /(caused-by ?smalltalk)}))
         (then (bind @true ?remarked) (break))))
   ?remarked)
 
@@ -1446,7 +1446,7 @@
   (bind @nothing ?strongest)
   (bind 0.0 ?most)
   (bind ?fact.target ?befallen)
-  (for-each ?emotion (every {@self emotion ? ? /(caused_by ?fact)})
+  (for-each ?emotion (every {@self emotion ? ? /(caused-by ?fact)})
     (bind ?emotion.target ?kind)
     (if (and (neq ?kind surprise)
              (not (learned-before ?emotion ?line))
@@ -1645,7 +1645,7 @@
 (define-func flirted-in (?talk)
   (bind @false ?flirted)
   (for-each ?flirt (every {@self flirt ? ?talk /ever})
-    (if (substantial (any {@self SAY (formulaic compliment) ? /succ /(caused_by ?flirt)}))
+    (if (substantial (any {@self SAY (formulaic compliment) ? /succ /(caused-by ?flirt)}))
         (then (bind @true ?flirted) (break))))
   ?flirted)
 
@@ -1719,9 +1719,9 @@
                           (and (>= ?tpo-gap k-talk-spot-near-m) (<= ?tpo-gap k-talk-spot-far-m)))
                       @nothing)
                 (case (not ?tpo-sees) (tolerate (spatial ?tpo-focus space)))
-                (else (find-spot @self /(on_floor_of (spatial ?tpo-focus space)) /(at_or_near @self)
-                                 /(around ?tpo-focus) /(min_m k-talk-spot-near-m)
-                                 /(max_m k-talk-spot-far-m)))))))
+                (else (find-spot @self /(on-floor-of (spatial ?tpo-focus space)) /(at-or-near @self)
+                                 /(around ?tpo-focus) /(min-m k-talk-spot-near-m)
+                                 /(max-m k-talk-spot-far-m)))))))
 
 ; (seat-held) - the seat @self sits or stands on: one in his space his box overlaps; @nothing when none.
 (define-func seat-held ()
@@ -1735,8 +1735,8 @@
 (define-func talk-seat-spot (?focus)
   (bind @nothing ?seat-spot)
   (for-each ?seat (spatial (spatial ?focus space) contents seat)
-    (bind (find-spot @self /(seat_of ?seat) /(at_or_near @self) /(around ?focus)
-                     /(min_m k-talk-spot-near-m) /(max_m k-talk-spot-far-m)) ?found)
+    (bind (find-spot @self /(seat-of ?seat) /(at-or-near @self) /(around ?focus)
+                     /(min-m k-talk-spot-near-m) /(max-m k-talk-spot-far-m)) ?found)
     (if (is-spot ?found) (then (bind ?found ?seat-spot) (break))))
   ?seat-spot)
 

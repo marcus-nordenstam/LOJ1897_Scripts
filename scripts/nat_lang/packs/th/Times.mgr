@@ -94,7 +94,7 @@ $day(DAY)
 (dial-interval (clock 12 0) night @unknown)
 .
 
-:COMING_DAY
+:COMING-DAY
 "วันนี้"
 (days-hence 0)
 .
@@ -106,8 +106,8 @@ $day(DAY)
 .
 
 :DEADLINE
-"$day(COMING_DAY)"
-$day(COMING_DAY)
+"$day(COMING-DAY)"
+$day(COMING-DAY)
 .
 "คืน นี้"
 (band-interval (days-hence 0) night)

@@ -51,14 +51,14 @@
   (create-entity pile ?kitchen): ?larder
   (set-attr ?larder content-kind food)
   (set-attr ?larder count k-c14-larder)
-  (set-attr ?larder dish (table-sample-weighted food_particulars particular draw))
+  (set-attr ?larder dish (table-sample-weighted food-particulars particular draw))
   (enter-mind ?cook)
   (observe ?larder)
   (exit-mind)
   (talk-wonder-life-aim ?lodger ?cook))
 
 (define-func c14-startup ()
-  (seed_property)
+  (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower female): ?cook
   (setup-cast cook ?cook)
@@ -93,7 +93,7 @@
   (enter-mind ?cook)
   (bind (debug-to-mind ?lodger) ?his)
   (bind (any {@self SAY (formulaic wanted-word ?..) ?his /succ /ever}) ?wanted)
-  (bind (any {@self eat ? ? /ever /most_recent}) ?eat)
+  (bind (any {@self eat ? ? /ever /most-recent}) ?eat)
   (bind (and (is-belief ?wanted) (is-belief ?eat) (neq (end-time ?eat) @ongoing)
              (>= (start-time ?wanted) (end-time ?eat)))
         ?paid)
@@ -104,7 +104,7 @@
 ; when she had none.
 (define-func c14-meal-done (?cook)
   (enter-mind ?cook)
-  (bind (any {@self eat ? ? /ever /most_recent}) ?eat)
+  (bind (any {@self eat ? ? /ever /most-recent}) ?eat)
   (bind (flip (and (is-belief ?eat) (neq (end-time ?eat) @ongoing)) (end-time ?eat) @nothing) ?done)
   (exit-mind)
   ?done)

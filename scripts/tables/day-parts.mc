@@ -3,7 +3,7 @@
 ; question naming the part covers, ending before TO; an hour past 24 is the small hours of the
 ; next day. A window is wider than its part, since nobody asked about "last night" leaves out the
 ; evening: evening and night both cover five in the afternoon to five in the morning.
-(define-table day_parts (fields part start from to)
+(define-table day-parts (fields part start from to)
   (record dawn       4  4  8)
   (record morning    7  5 12)
   (record midday    11 11 14)

@@ -21,7 +21,7 @@
   (exit-mind))
 
 (define-func household-startup ()
-  (seed_property)
+  (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?groom-home
   (movement-nth-home ?town 1): ?bride-home

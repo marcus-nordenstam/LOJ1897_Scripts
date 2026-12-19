@@ -27,7 +27,7 @@
 ;               -{@self fiancee ?}
 ;               {@self fancy ?}
 ;                    ; @self signs the letter - bind his OWN name for the "Signed, .." line.
-;               {@self name ?author_name})
+;               {@self name ?author-name})
 ;   ; The one @self is most drawn to, still single. @self declares whether or not he
 ;   ; already knows she cares - the one who has LEARNED she is fancied is exactly who
 ;   ; should now declare back, so this must NOT gate on {?target fancy @self}. Writing
@@ -58,5 +58,5 @@
 ;     ; a (formulaic author ..) the reader resolves @i from (no C++ compose, no baked
 ;     ; signature). Addressed to her, so her morning post read (read_post) adopts it.
 ;     (post-letter courtship-letter
-;                  (nl-written-msg "I fancy ?target_name. Signed, ?author_name")
+;                  (nl-written-msg "I fancy ?target_name. Signed, ?author-name")
 ;                  ?target_home ?target ?my-out-box)))

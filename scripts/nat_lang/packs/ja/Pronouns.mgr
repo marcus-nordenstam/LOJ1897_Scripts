@@ -18,12 +18,12 @@
 "それ"      ?_this  .
 "そこ"      ?_it    .
 
-"彼女"      ?_third_f   :: agree:f  .
-"彼"        ?_third_m   :: agree:m  .
-"彼ら"      ?_third_s   :: agree:pl .
-"彼女"      ?_third_fo  :: agree:f  .
-"彼"        ?_third_mo  :: agree:m  .
-"彼ら"      ?_third_o   :: agree:pl .
-"彼女 の"   ?_third_f   :: agree:f case:possessive realize-only .
-"彼 の"     ?_third_m   :: agree:m case:possessive realize-only .
-"彼ら の"   ?_third_s   :: agree:pl case:possessive realize-only .
+"彼女"      ?_third-f   :: agree:f  .
+"彼"        ?_third-m   :: agree:m  .
+"彼ら"      ?_third-s   :: agree:pl .
+"彼女"      ?_third-fo  :: agree:f  .
+"彼"        ?_third-mo  :: agree:m  .
+"彼ら"      ?_third-o   :: agree:pl .
+"彼女 の"   ?_third-f   :: agree:f case:possessive realize-only .
+"彼 の"     ?_third-m   :: agree:m case:possessive realize-only .
+"彼ら の"   ?_third-s   :: agree:pl case:possessive realize-only .

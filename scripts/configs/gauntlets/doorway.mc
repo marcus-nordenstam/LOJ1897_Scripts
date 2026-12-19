@@ -10,7 +10,7 @@
 (include "gauntlet-helpers.mc")
 
 (define-func doorway-startup ()
-  (seed_property)
+  (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?resident-home
   (make-human ?resident-home lower male): ?resident

@@ -43,4 +43,4 @@
 
       (declare-utility want)
       (effects
-        (maintain-intent {@self intent {@self sponsor ?protege}} /(caused_by ?repute))))))
+        (maintain-intent {@self intent {@self sponsor ?protege}} /(caused-by ?repute))))))

@@ -34,7 +34,7 @@
 
 ; How often a match is a love match, by class: the middling and labouring sort chose, the propertied
 ; matched more by family arrangement.
-(define-table match_love_chance (fields class chance)
+(define-table match-love-chance (fields class chance)
   (record upper  0.35)
   (record middle 0.6)
   (record lower  0.7))
@@ -44,7 +44,7 @@
 ; (match-love-drawn) - whether @self's match was a love match, drawn by his class.
 (define-func match-love-drawn ()
   (any {@self class-situation ?mld-class=@nothing})
-  (chance (flip (table-match match_love_chance class ?mld-class chance ?mld-chance)
+  (chance (flip (table-match match-love-chance class ?mld-class chance ?mld-chance)
                 ?mld-chance
                 k-match-love-chance-unknown)))
 
@@ -89,7 +89,7 @@
 
 ; What a childhood that went well left toward each kin bond, beside the birth's stamp: a parent trusted
 ; and looked up to, a child he raised and a sibling trusted.
-(define-table seated_kin_stance (fields bond verb)
+(define-table seated-kin-stance (fields bond verb)
   (record parent  trust)
   (record parent  admire)
   (record child   trust)
@@ -97,7 +97,7 @@
 
 ; (seed-kin-history ?kin ?bond) - what a parent, a child or a sibling @self holds by ?bond, seated with
 ; no birth lived, holds as one born with it would: the birth's stamp (stamp-kin), and what a childhood
-; together left - seated_kin_stance's rows, or at k-kin-damaged-chance a childhood that went wrong.
+; together left - seated-kin-stance's rows, or at k-kin-damaged-chance a childhood that went wrong.
 ; Care is the stamp's whatever the childhood: it is stiff.
 (define-func seed-kin-history (?kin ?bond)
   (stamp-kin ?kin ?bond)
@@ -107,7 +107,7 @@
         (seed-stance ?kin distrust ?bond)
         (seed-stance ?kin wary ?bond))
       (else
-        (for-each-row seated_kin_stance /(bond ?skh-row-bond) /(verb ?skh-verb)
+        (for-each-row seated-kin-stance /(bond ?skh-row-bond) /(verb ?skh-verb)
           (if (substantial (any {@self ?skh-row-bond ?kin}))
               (then (seed-stance ?kin ?skh-verb ?bond)))))))
 

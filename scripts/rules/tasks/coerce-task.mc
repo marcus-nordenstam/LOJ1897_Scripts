@@ -42,7 +42,7 @@
                           (consequence -{?victim pay @self <a-coin-pile ?price> /succ /(during ?window)} {@self expose ?victim} ?deadline)})
                       ?victim}})))
     (try
-      (belief {@self SAY (msg {@self terms ?victim ?}) ?victim /succ /(caused_by ?coerce)}
+      (belief {@self SAY (msg {@self terms ?victim ?}) ?victim /succ /(caused-by ?coerce)}
         (effects
           (bind (bb-read ?coerce bbk-deadline) ?deadline)
           (bind (bb-read ?coerce bbk-window) ?window)

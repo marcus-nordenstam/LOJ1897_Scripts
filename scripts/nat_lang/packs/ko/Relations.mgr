@@ -1,15 +1,15 @@
 ; Relations.mgr - Korean-pack kinship and attribute relations; the MC labels stay the ontology's.
 
-:PASSIVE_PNAME_REL
+:PASSIVE-PNAME-REL
 "이름은"                /pres name              .
 "이름이었던"            /past name              .
 
 
-:PASSIVE_NUM_REL
+:PASSIVE-NUM-REL
 "나이는"                /past age               .
 
 
-:PASSIVE_REL
+:PASSIVE-REL
 "$rel(REL) ++{은|는}"   /pres $rel(REL)         .
 "$rel(REL) ++{이었던|였던}" /past $rel(REL)     .
 

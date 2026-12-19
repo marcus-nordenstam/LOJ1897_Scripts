@@ -66,7 +66,7 @@ decoration told-by-you:
   scope: beat
   told:listener         -> "du sa till mig att "
   *                     -> ""
-decoration address_form:
+decoration address-form:
   position: vocative
   formality:deferential address:lord-vocative -> ", ers nåd"
   formality:deferential address:lady-vocative -> ", ers nåd"

@@ -31,7 +31,7 @@
   (belief {@self age-band young-adult|middle-aged|mature|elderly}
               {@self lover ?}
                    ; @self signs the love letter - bind his OWN name for "Signed, ..".
-              {@self name ?author_name}
+              {@self name ?author-name}
     ; The paramour: a lover who is not also a spouse (the covert third party).
     (role ?paramour {?paramour isa human, condition alive}
       {@self lover ?paramour}
@@ -42,7 +42,7 @@
           (and {?paramour class-situation ?}
                -{?paramour class-situation (any {@self class-situation}).target}))   ; belief-pure macro - cached
       ; @self names her in the letter body (a name value, not the live object).
-      {?paramour name ?paramour_name}
+      {?paramour name ?paramour-name}
       (select (policy first-match))
 
       (role ?my-home {@self home ?my-home}
@@ -77,7 +77,7 @@
                     {@self write-doc ?ltr
                            (msg /written
                                         {@self lover ?paramour}
-                                        /(addressee ?paramour_name) /(address ?her-address) /(author ?author_name))})))))
+                                        /(addressee ?paramour-name) /(address ?her-address) /(author ?author-name))})))))
 
           ; The monthly writer rate gates the MAKING alone - once a letter exists it is finished off
           ; whatever the roll says, or a half-written affair sits on the desk for ever.

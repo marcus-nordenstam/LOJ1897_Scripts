@@ -1,6 +1,6 @@
 ; Tasks
 
-:DONE_TASK
+:DONE-TASK
 "家 を 貸しました"                 LET .
 "仕事 を 引き受けました"           accept-job-offer .
 "物 を 手 に 入れました"           acquire .
@@ -111,8 +111,8 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"$where(OUT_OF) の $lamp(NP) を つけ に"
-{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
+"$where(OUT-OF) の $lamp(NP) を つけ に"
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT-OF))}
 :: realize-only
 .
 "$lamp(NP) を つけ に"

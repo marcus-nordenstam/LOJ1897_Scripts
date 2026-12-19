@@ -56,7 +56,7 @@
 (driver {@self intent {@self SAY ?msg ?audience}}:?intent
   (preemptive-or
     (try
-      (belief {@self go-to ?audience ? /fail /(caused_by ?intent)}
+      (belief {@self go-to ?audience ? /fail /(caused-by ?intent)}
         (when (not (owed-intent ?intent)))
         (effects (forsake-intent ?intent))))
     (try

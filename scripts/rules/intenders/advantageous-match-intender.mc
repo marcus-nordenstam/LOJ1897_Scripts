@@ -36,7 +36,7 @@
               {@self life-aim respectability-aim|wealth-aim}:?aim
               -{@self repute scandalous}
               -{@self repute disreputable}
-              {@self age-band ?peer_band}
+              {@self age-band ?peer-band}
     ;; An exemplary bride one class BELOW the groom (spotless reputation lifts her).
     ;; class-situation values are upper / middle / lower; the explicit kind literals
     ;; dodge the ambiguous bare-atom path. The (or ...) encodes the two valid lifts.
@@ -46,7 +46,7 @@
                  {?bride gender female}
                  {?bride age-band young-adult|middle-aged|mature|elderly}
                  -{?bride spouse ?}
-                 {?bride age-span ?peer_band}
+                 {?bride age-span ?peer-band}
                  (none {@self (flag-labels cannot-marry) ?bride})
                  (or -{?bride fiancee ?} {?bride fiancee @self})
                  (or -{@self fiancee ?} {@self fiancee ?bride})
@@ -66,4 +66,4 @@
                           (* 0.4 ?openness))))))
 
       (declare-utility want)
-      (effects (maintain-intent {@self intent {@self wed ?bride}} /(caused_by ?aim))))))
+      (effects (maintain-intent {@self intent {@self wed ?bride}} /(caused-by ?aim))))))

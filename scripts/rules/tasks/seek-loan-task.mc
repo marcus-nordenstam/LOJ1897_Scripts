@@ -13,18 +13,18 @@
       (when (in-same-talk @self ?creditor))
       (effects (maintain-proposal {@self TAKE-LOAN ?creditor})))
     (try
-      (role ?cred_home {?creditor home ?cred_home}
-                       (not (within-place @self ?cred_home))
-                       (go-reachable ?cred_home)
+      (role ?cred-home {?creditor home ?cred-home}
+                       (not (within-place @self ?cred-home))
+                       (go-reachable ?cred-home)
         (when (not (in-same-talk @self ?creditor)))
-        (effects (maintain-proposal {@self enter-building ?cred_home}))))
+        (effects (maintain-proposal {@self enter-building ?cred-home}))))
     (try
-      (role ?cred_home {?creditor home ?cred_home}
-                       (within-place @self ?cred_home)
+      (role ?cred-home {?creditor home ?cred-home}
+                       (within-place @self ?cred-home)
         (when (not (in-same-talk @self ?creditor)))
         (effects (maintain-proposal {@self TAKE-LOAN ?creditor}))))
     (try
-      (belief {@self TAKE-LOAN ?creditor /succ /(caused_by ?seek-loan)}
+      (belief {@self TAKE-LOAN ?creditor /succ /(caused-by ?seek-loan)}
         (effects (set-outcome ?seek-loan /succ))))
     (try
       (role ?creditor {?creditor condition dead}

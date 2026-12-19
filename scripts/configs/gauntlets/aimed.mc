@@ -20,7 +20,7 @@
   (exit-mind))
 
 (define-func aimed-startup ()
-  (seed_property)
+  (seed-property)
   (talk-first-home): ?home
   (talk-far-home ?home): ?far-home
   (make-human ?home lower male): ?suitor

@@ -66,7 +66,7 @@ decoration told-by-you:
   scope: beat
   told:listener         -> "usted me dijo que "
   *                     -> ""
-decoration address_form:
+decoration address-form:
   position: vocative
   formality:deferential address:lord-vocative -> ", mi señor"
   formality:deferential address:lady-vocative -> ", mi señora"

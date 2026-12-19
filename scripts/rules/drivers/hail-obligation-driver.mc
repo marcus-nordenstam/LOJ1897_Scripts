@@ -13,4 +13,4 @@
     (bind (hail-utility ?hailer) ?utility)
     (declare-utility (utility-band ?utility) (utility-value ?utility))
     (when (poll (not (owed-for-what-runs ?owed))))
-    (effects (maintain-intent {@self intent {@self SAY (formulaic wanted-word) ?hailer}} /(caused_by ?owed)))))
+    (effects (maintain-intent {@self intent {@self SAY (formulaic wanted-word) ?hailer}} /(caused-by ?owed)))))

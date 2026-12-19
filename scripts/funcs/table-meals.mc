@@ -19,7 +19,7 @@
 ; @nothing before his first bite there.
 (define-func make-meal (?eat ?within)
   (bind (o /known <occasion-at ?eat.target ?eat.auxiliary>) ?mm-meal)
-  (if (and (unsubstantial ?mm-meal) (substantial (any {@self EAT ? ? /ever /(caused_by ?eat)})))
+  (if (and (unsubstantial ?mm-meal) (substantial (any {@self EAT ? ? /ever /(caused-by ?eat)})))
       (then
         (bind (table-at @self) ?mm-table)
         (o <occasion-at ?eat.target ?mm-table> {@o held-on (meal-day)}): ?mm-made
@@ -66,7 +66,7 @@
 ; (lingers-after-bite ?other) - ?other's last bite, as @self saw it, ended no longer ago than a diner
 ; lingers at the table.
 (define-func lingers-after-bite (?other)
-  (bind (any {?other EAT ? ? /past /most_recent}) ?lab-bite)
+  (bind (any {?other EAT ? ? /past /most-recent}) ?lab-bite)
   (and (is-belief ?lab-bite) (< (time seconds) (+ (end-time ?lab-bite) (seconds k-linger-minutes min)))))
 
 ; (table-at ?who) - the table ?who eats at, as @self knows where he is: the table nearest him in his

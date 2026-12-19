@@ -31,7 +31,7 @@
   (and
     ; The session's drinks drunk and the last glass set down: he is done.
     (try
-      (belief {@self put ? ? /succ /(caused_by ?go-drink)}
+      (belief {@self put ? ? /succ /(caused-by ?go-drink)}
         (when (>= (session-drink-count ?go-drink) k-session-drinks))
         (effects (set-outcome ?go-drink /succ))))
     ; A full glass in hand: drink it.
@@ -57,7 +57,7 @@
         (role ?glass ^drinking-glass (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))
                                         (claimable ?glass)
-                                        -{@self get ?glass /fail /(caused_by ?go-drink)}
+                                        -{@self get ?glass /fail /(caused-by ?go-drink)}
                                         (substantial (glass-drink ?glass))
                                         (select (score (drink-appeal (kind (glass-drink ?glass))))
                                                 (policy roulette)))
@@ -72,7 +72,7 @@
         (role ?glass ^drinking-glass (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))
                                         (claimable ?glass)
-                                        -{@self get ?glass /fail /(caused_by ?go-drink)}
+                                        -{@self get ?glass /fail /(caused-by ?go-drink)}
                                         (substantial (glass-drink ?glass))
                                         (stand-spot-in-reach-exists ?glass)
                                         (select (score (drink-appeal (kind (glass-drink ?glass))))
@@ -107,11 +107,11 @@
 
 ; The drinks of a session, and the minutes since the last of them (a day when none yet).
 (define-func session-drink-count (?session)
-  (count (every {@self DRINK ? /succ /(caused_by ?session)})))
+  (count (every {@self DRINK ? /succ /(caused-by ?session)})))
 
 (define-func minutes-since-session-drink (?session)
   (bind 1440 ?since)
-  (for-each ?DRINK (every {@self DRINK ? /succ /(caused_by ?session)})
+  (for-each ?DRINK (every {@self DRINK ? /succ /(caused-by ?session)})
     (bind (min ?since (elapsed /minutes ?DRINK)) ?since))
   ?since)
 

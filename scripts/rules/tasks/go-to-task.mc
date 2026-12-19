@@ -35,7 +35,7 @@
 ; it there, or walked to it and still does not see it.
 (define-func go-unplaceable (?dest ?go-to)
   (or (and (go-boxless ?dest)
-           (substantial (any {@self enter-room (tolerate (spatial ?dest space)) /succ /(caused_by ?go-to)})))
+           (substantial (any {@self enter-room (tolerate (spatial ?dest space)) /succ /(caused-by ?go-to)})))
       (go-walked-blind ?dest ?go-to)))
 
 ; Where the next WALK heads for a thing with no spot of its own: its box, seen or remembered.
@@ -70,7 +70,7 @@
   (flip (go-in-sight ?dest)
         @false
         (and (is-spot (go-sight-spot ?dest))
-             (substantial (any {@self WALK|RUN (go-sight-spot ?dest) /succ /(caused_by ?go-to)})))))
+             (substantial (any {@self WALK|RUN (go-sight-spot ?dest) /succ /(caused-by ?go-to)})))))
 
 ; He stands by ?dest as ?proximity has it and has come up to it: a man he goes up to he
 ; stands before, where a walk of this go-to's ended - within reach of him on the way, beside or
@@ -79,7 +79,7 @@
   (and (stands ?proximity ?dest)
        (cond (case (is-spot ?dest) @true)
              (case (not (is-a ?dest human)) @true)
-             (else (substantial (any {@self WALK|RUN ? /succ /(caused_by ?go-to)}))))))
+             (else (substantial (any {@self WALK|RUN ? /succ /(caused-by ?go-to)}))))))
 
 ; A spot nearer him than this, across the floor, he walks to however pressed he is: a few strides
 ; are no run.
@@ -110,17 +110,17 @@
   (preemptive-or
     (try (role ?space (spatial ?dest space)
            (belief (go-boxless ?dest)
-                       -{@self enter-room ?space /fail /(caused_by ?go-to)}
+                       -{@self enter-room ?space /fail /(caused-by ?go-to)}
              (effects (maintain-proposal {@self enter-room ?space} /tolerate-fail)))))
     ; It stands in a space he is not in: he goes into that space first, through whatever doors lie
     ; between - a building's or a unit's space is the exterior it stands in.
     (try (role ?space (spatial ?dest space)
            (belief (not (within-space @self ?space))
-                       -{@self enter-room ?space /fail /(caused_by ?go-to)}
+                       -{@self enter-room ?space /fail /(caused-by ?go-to)}
              (effects (maintain-proposal {@self enter-room ?space} /tolerate-fail)))))
     (try (role ?space (spatial ?dest space)
            (belief (not (within-space @self ?space))
-                       {@self enter-room ?space /fail /(caused_by ?go-to)}
+                       {@self enter-room ?space /fail /(caused-by ?go-to)}
              (effects (set-outcome ?go-to /fail)))))
     (try (when (go-arrived ?dest ?proximity ?go-to))
          (effects (maintain-proposal {@self TURN-TO ?dest})))
@@ -141,8 +141,8 @@
 ; Where @self stands to face a man: the free floor before his front nearest him, else beside him
 ; when his front is taken - within reach of him either way.
 (define-func stand-spot-before (?person)
-  (find-spot @self /(in_front_of ?person) /(near ?person) /(at_or_near @self)
-                       /(can_reach ?person)): ?front
+  (find-spot @self /(in-front-of ?person) /(near ?person) /(at-or-near @self)
+                       /(can-reach ?person)): ?front
   (if (is-spot ?front) (then ?front) (else (what-stand-spot-in-reach ?person))))
 
 ; The box @self heads for: the one he sees, else the one he remembers. A structure he never had

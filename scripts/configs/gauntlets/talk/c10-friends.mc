@@ -30,7 +30,7 @@
           honour-betrothal)
 
 (define-func c10-startup ()
-  (seed_property)
+  (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower female): ?first
   (setup-cast first ?first)

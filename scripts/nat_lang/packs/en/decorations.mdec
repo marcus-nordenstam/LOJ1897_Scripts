@@ -108,7 +108,7 @@ decoration told-by-you:
 ; "my lord", "sir", "miss", "madam" - a formal one now and then, and a lord always; one fond of his
 ; listener calls him friend, one who detests him says so. A row whose $address the line does not carry
 ; never holds. A duke is called "your grace" at every formal line, as a lord is "my lord".
-decoration address_form:
+decoration address-form:
   position: vocative
   formality:deferential address:lord-vocative -> ", my lord"
   formality:deferential address:lord-vocative -> ", m'lord" :: colloquial

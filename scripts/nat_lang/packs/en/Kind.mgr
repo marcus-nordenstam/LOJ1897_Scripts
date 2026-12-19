@@ -1,5 +1,5 @@
 
-:INDEF_KIND
+:INDEF-KIND
 
 ; A meal is said without an article: "had supper", "after lunch".
 "$kind(KIND|/(isa meal))"
@@ -11,12 +11,12 @@ $kind(KIND)
 .
 
 ; Things the speaker cannot name, each said by its kind - the bare kinds the codec gives an unnamed
-; prop ("a bowler, a wedding band, and an overcoat"). Oxford-joined as NP_PLUR is.
-:THING_PLUR
+; prop ("a bowler, a wedding band, and an overcoat"). Oxford-joined as NP-PLUR is.
+:THING-PLUR
 "a $kind(KIND|/(isa prop))"                                       $kind(KIND|/(isa prop))                                  .
 "a $kind(KIND|/(isa prop)) and a $kind(KIND|/(isa prop))"           $kind(KIND|/(isa prop)) and $kind(KIND|/(isa prop))        .
 "a $kind(KIND|/(isa prop)) ++, and a $kind(KIND|/(isa prop))"       $kind(KIND|/(isa prop)) , and $kind(KIND|/(isa prop))      .
-"a $kind(KIND|/(isa prop)) ++, $things(THING_PLUR)"               $kind(KIND|/(isa prop)) , $things(THING_PLUR)            .
+"a $kind(KIND|/(isa prop)) ++, $things(THING-PLUR)"               $kind(KIND|/(isa prop)) , $things(THING-PLUR)            .
 
 
 ; Plural-only kind class for kind-quantified content requests like
@@ -31,7 +31,7 @@ $kind(KIND)
 ; relationships" expands via relationship to match all kinship-labeled
 ; beliefs. The singular MC kind is the canonical ontology atom; the plural
 ; is purely a surface concern.
-:KIND_PLUR
+:KIND-PLUR
 
 ; Kinship plurals (mirror the surface forms in :RELP, Relations.mgr).
 "brothers"              brother             .
@@ -61,7 +61,7 @@ $kind(KIND)
 "lovers"                lover               .
 
 ; The kinds of occasion, as an occasion is named by its host - "Sam's dinner party".
-:OCCASION_KIND
+:OCCASION-KIND
 "dinner party"          dinner-party        .
 "wedding"               wedding             .
 "engagement party"      engagement-party    .

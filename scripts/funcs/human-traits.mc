@@ -17,7 +17,7 @@
 ; The continuous genetic traits (Big-Five aspects + devoutness + dark tetrad +
 ; attractiveness + physical + eyesight). mean is sex-conditioned (strength / endurance dimorphic; the rest 0.5);
 ; every trait samples N(mean, sigma) clamped 0..1.
-(define-table continuous_traits
+(define-table continuous-traits
   (fields trait mean-male mean-female sigma)
   (record openness         0.5  0.5  0.15)
   (record intellect        0.5  0.5  0.15)
@@ -41,7 +41,7 @@
   (record endurance        0.55 0.45 0.15)
   (record eyesight         0.5  0.5  0.15))
 
-(define-table eye_color_dist
+(define-table eye-color-dist
   (fields value weight)
   (record brown-eyed 4)
   (record blue-eyed  4)
@@ -49,7 +49,7 @@
   (record hazel-eyed 2)
   (record grey-eyed  1))
 
-(define-table hair_color_dist
+(define-table hair-color-dist
   (fields value weight)
   (record brown-haired  5)
   (record black-haired  3)
@@ -57,34 +57,34 @@
   (record auburn-haired 1)
   (record red-haired    1))
 
-(define-table height_dist
+(define-table height-dist
   (fields value weight)
   (record short  1)
   (record medium-height 4)
   (record tall   1))
 
-(define-table girth_dist
+(define-table girth-dist
   (fields value weight)
   (record thin   1)
   (record medium-girth 4)
   (record fat    2))
 
 ; The school a hand is taught in follows the schooling a class buys.
-(define-table handwriting_upper_dist
+(define-table handwriting-upper-dist
   (fields value weight)
   (record copperplate 4)
   (record spencerian  2)
   (record italic      2))
-(define-table handwriting_middle_dist
+(define-table handwriting-middle-dist
   (fields value weight)
   (record commercial 4)
   (record round-hand 2)
   (record copperplate 1))
-(define-table handwriting_lower_dist
+(define-table handwriting-lower-dist
   (fields value weight)
   (record schoolroom 3)
   (record scrawl     3))
-(define-table handwriting_schools
+(define-table handwriting-schools
   (fields school)
   (record copperplate)
   (record spencerian)
@@ -96,7 +96,7 @@
 ; What a school's hands range over: slant in degrees, weight as stroke thickening, letter and
 ; line spacing in points added, regularity 0 (shaky) to 1 (even). A hand is dealt from the
 ; middle of each range, bell-shaped, and never outside it.
-(define-table handwriting_aspect_bounds
+(define-table handwriting-aspect-bounds
   (fields school slant-lo slant-hi weight-lo weight-hi
           letter-lo letter-hi line-lo line-hi regularity-lo regularity-hi)
   (record copperplate  15.0 30.0 -0.05 0.10 -0.5 1.0  0.0 2.0 0.80 0.95)
@@ -106,7 +106,7 @@
   (record italic        0.0 10.0 -0.05 0.10 -0.5 1.5  0.0 3.0 0.70 0.90)
   (record schoolroom   -5.0 15.0  0.05 0.25  0.0 2.0  0.0 4.0 0.45 0.70)
   (record scrawl      -15.0 45.0  0.00 0.30 -1.0 4.0 -2.0 6.0 0.15 0.45))
-(define-table appearance_dist
+(define-table appearance-dist
   (fields value weight)
   (record ugly          1)
   (record plain-looking 4)
@@ -159,7 +159,7 @@
 
 ; Write every continuous genetic trait onto ?h.
 (define-func seed-continuous-traits (?h ?gender ?mother ?father)
-  (for-each-row continuous_traits
+  (for-each-row continuous-traits
       /(trait ?t) /(mean-male ?mm) /(mean-female ?mf) /(sigma ?sg)
     (sex-trait-mean ?gender ?mm ?mf): ?mean
     (set-attr ?h ?t (trait-value ?t ?mean ?sg ?mother ?father))))
@@ -179,7 +179,7 @@
   (bind @nothing ?lo-trait)
   (bind 0.0 ?lo-mean)
   (bind 2.0 ?lo-dev)
-  (for-each-row continuous_traits
+  (for-each-row continuous-traits
       /(trait ?t) /(mean-male ?mm) /(mean-female ?mf)
     (sex-trait-mean ?gender ?mm ?mf): ?mean
     (- (attr ?h ?t) ?mean): ?dev
@@ -206,13 +206,13 @@
   (bind @nothing ?school)
   (if (substantial ?mother)
     (then
-      (for-each-row handwriting_schools /(school ?s)
+      (for-each-row handwriting-schools /(school ?s)
         (if (is-a (attr ?mother handwriting) ?s) (then (bind ?s ?school) (break)))))
     (else
       (bind (table-sample-weighted (switch (kind ?class)
-                                     (on upper handwriting_upper_dist)
-                                     (on middle handwriting_middle_dist)
-                                     (else handwriting_lower_dist))
+                                     (on upper handwriting-upper-dist)
+                                     (on middle handwriting-middle-dist)
+                                     (else handwriting-lower-dist))
                                    value weight)
             ?school)))
   ?school)
@@ -226,7 +226,7 @@
 (define-func seed-handwriting (?h ?class ?mother)
   (handwriting-school ?class ?mother): ?school
   (set-attr ?h handwriting (random-unheld-subkind ?school human handwriting))
-  (for-each-row handwriting_aspect_bounds
+  (for-each-row handwriting-aspect-bounds
       /(school ?s) /(slant-lo ?slant-lo) /(slant-hi ?slant-hi)
       /(weight-lo ?weight-lo) /(weight-hi ?weight-hi)
       /(letter-lo ?letter-lo) /(letter-hi ?letter-hi) /(line-lo ?line-lo) /(line-hi ?line-hi)
@@ -245,21 +245,21 @@
 ; the parents' own values.
 (define-func seed-singular-traits (?h ?mother ?father)
   (set-attr ?h appearance
-    (inherit-trait appearance @nothing (table-sample-weighted appearance_dist value weight)
+    (inherit-trait appearance @nothing (table-sample-weighted appearance-dist value weight)
                    ?mother ?father))
   (set-attr ?h girth
-    (inherit-trait girth @nothing (table-sample-weighted girth_dist value weight)
+    (inherit-trait girth @nothing (table-sample-weighted girth-dist value weight)
                    ?mother ?father))
   (set-attr ?h height
-    (inherit-trait height @nothing (table-sample-weighted height_dist value weight)
+    (inherit-trait height @nothing (table-sample-weighted height-dist value weight)
                    ?mother ?father))
   (set-attr ?h hair
     (compose-qualities head-hair
-      (inherit-trait hair hair-color (table-sample-weighted hair_color_dist value weight)
+      (inherit-trait hair hair-color (table-sample-weighted hair-color-dist value weight)
                      ?mother ?father)))
   (set-attr ?h eyes
     (compose-qualities eye
-      (inherit-trait eyes eye-color (table-sample-weighted eye_color_dist value weight)
+      (inherit-trait eyes eye-color (table-sample-weighted eye-color-dist value weight)
                      ?mother ?father))))
 
 ; THE genetic layer: everything a human inherits or is dealt at the moment it
@@ -273,7 +273,7 @@
   (set-attr ?h chronotype (clamp (sample-gaussian 0.0 k-chronotype-sigma-hours)
                                  (- 0.0 k-chronotype-max-hours) k-chronotype-max-hours)))
 
-; The body at rest: the drives run_physiology advances from here.
+; The body at rest: the drives run-physiology advances from here.
 (define-func seed-human-vitals (?h)
   (set-attr ?h adrenaline 0)
   (set-attr ?h fatigue 0)
@@ -318,15 +318,15 @@
   (rng-stream features)
   (bind (cond (case (eq ?gender male)
                     (compose-qualities head-hair full-head
-                                   (table-sample-weighted hair_length_dist value male)
-                                   (table-sample-weighted hair_style_dist value male)))
+                                   (table-sample-weighted hair-length-dist value male)
+                                   (table-sample-weighted hair-style-dist value male)))
               (else (compose-qualities head-hair full-head
-                                   (table-sample-weighted hair_length_dist value female)
-                                   (table-sample-weighted hair_style_dist value female))))
+                                   (table-sample-weighted hair-length-dist value female)
+                                   (table-sample-weighted hair-style-dist value female))))
         ?dressed)
   (set-attr ?h hair (refine-qualities (attr ?h hair) ?dressed))
   (if (chance k-notable-nose-chance)
-      (then (set-attr ?h nose (compose-qualities nose (table-sample-weighted nose_shape_dist value weight))))))
+      (then (set-attr ?h nose (compose-qualities nose (table-sample-weighted nose-shape-dist value weight))))))
 
 ; At birth a woman's face is clean and his features are dealt; a man is dealt a lasting lameness rarely,
 ; and every one his stride (looks.mc).

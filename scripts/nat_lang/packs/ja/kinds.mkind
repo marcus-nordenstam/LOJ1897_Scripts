@@ -2,7 +2,7 @@
 ;
 ; Canonical ontology hstrs (English convention) -> Japanese surface forms.
 ; Used by realize when emitting <kind> atoms inside Japanese templates,
-; e.g. "$sub_np は $kind(KIND|/(isa nationality)) 人 です" renders the
+; e.g. "$sub-np は $kind(KIND|/(isa nationality)) 人 です" renders the
 ; nationality kind as アイルランド rather than the canonical "irish".
 
 ; Nationality

@@ -21,5 +21,5 @@
             (role ?reg {?org employee-register ?reg}
               (effects (maintain-proposal {@self SACK ?w ?reg})))))))
     (try
-      (belief {@self SACK ?w ? /succ /(caused_by ?dismiss)}
+      (belief {@self SACK ?w ? /succ /(caused-by ?dismiss)}
         (effects (set-outcome ?dismiss /succ))))))

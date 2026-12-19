@@ -1,6 +1,6 @@
 ; Kind.mgr - Thai plural and collective kind words. Thai marks number on few nouns, by a
 ; collective compound; a single kinship noun parses as a noun phrase.
-:KIND_PLUR
+:KIND-PLUR
 
 "พี่น้อง"               sibling             .
 "พ่อแม่"                parent              .

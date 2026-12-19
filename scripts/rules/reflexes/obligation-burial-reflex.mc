@@ -11,7 +11,7 @@
     (when (and {?corpse internment unburied}
                (none {@self obligation {@self bury ?corpse} ?corpse})))
     (effects
-      (begin-belief {@self obligation {@self bury ?corpse} ?corpse /(caused_by ?job)})
+      (begin-belief {@self obligation {@self bury ?corpse} ?corpse /(caused-by ?job)})
       (owe-death-news ?corpse ?death ?job))))
 
 (reflex {?corpse internment buried}

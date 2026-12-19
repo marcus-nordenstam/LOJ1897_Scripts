@@ -71,7 +71,7 @@
 ; (asked-here ?who ?find-out) - @self asked ?who for the find-out ?find-out in the talk they are in now.
 (define-func asked-here (?who ?find-out)
   (bind @false ?asked)
-  (for-each ?inquire (every {@self inquire ?who ? /ever /(caused_by ?find-out)})
+  (for-each ?inquire (every {@self inquire ?who ? /ever /(caused-by ?find-out)})
     (if (asked-in-our-talk ?who ?inquire) (then (bind @true ?asked) (break))))
   ?asked)
 

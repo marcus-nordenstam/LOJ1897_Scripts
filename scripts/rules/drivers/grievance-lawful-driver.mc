@@ -25,13 +25,13 @@
               {@self prosocial-tilt ?prosocial-tilt}
     (role ?target {?target isa human, condition alive}
       {@self emotion anger ?target}:?grievance
-      -{@self report-crime ?target /succ /(caused_by ?grievance)}
+      -{@self report-crime ?target /succ /(caused-by ?grievance)}
       (when (or {@self report-crime ?target}
                 (latch-eval (chance (* k-grievance-rate
                                        (* 0.5 (* (grievance-drive ?grievance ?target ?prosocial-tilt)
                                                 (lawful-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-proposal {@self report-crime ?target} /(caused_by ?grievance))))))
+      (effects (maintain-proposal {@self report-crime ?target} /(caused-by ?grievance))))))
 
 (driver report-for-relief-driver
   (cooldown 1 m try-once)
@@ -40,13 +40,13 @@
               {@self prosocial-tilt ?prosocial-tilt}
     (role ?target {?target isa human, condition alive}
       {@self emotion distress {?target ? ? /ever}}:?grievance
-      -{@self report-crime ?target /succ /(caused_by ?grievance)}
+      -{@self report-crime ?target /succ /(caused-by ?grievance)}
       (when (or {@self report-crime ?target}
                 (latch-eval (chance (* k-grievance-rate
                                        (* 0.3 (* (grievance-drive ?grievance ?target ?prosocial-tilt)
                                                 (lawful-answer ?target))))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-proposal {@self report-crime ?target} /(caused_by ?grievance))))))
+      (effects (maintain-proposal {@self report-crime ?target} /(caused-by ?grievance))))))
 
 ; ---- confess-letter --------------------------------------------------------
 ; Put it in writing. The letter confesses a liaison, so only a feeling over a liaison proposes it.
@@ -60,13 +60,13 @@
               {@self prosocial-tilt ?prosocial-tilt}
     (role ?target {?target isa human, condition alive}
       {@self emotion fear ?target}:?grievance
-      -{@self confess-letter ?target /succ /(caused_by ?grievance)}
+      -{@self confess-letter ?target /succ /(caused-by ?grievance)}
       (when (poll (substantial (caused-by ?grievance {@self lover|HAVE-SEX-WITH ? /ever}))))
       (when (or {@self confess-letter ?target}
                 (latch-eval (chance (* k-grievance-rate
                                        (* 0.2 (grievance-drive ?grievance ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-proposal {@self confess-letter ?target} /(caused_by ?grievance))))))
+      (effects (maintain-proposal {@self confess-letter ?target} /(caused-by ?grievance))))))
 
 (driver confess-remorse-driver
   (cooldown 1 m try-once)
@@ -75,9 +75,9 @@
               {@self prosocial-tilt ?prosocial-tilt}
     (role ?target {?target isa human, condition alive}
       {@self emotion guilt {@self lover|HAVE-SEX-WITH ?target /ever}}:?grievance
-      -{@self confess-letter ?target /succ /(caused_by ?grievance)}
+      -{@self confess-letter ?target /succ /(caused-by ?grievance)}
       (when (or {@self confess-letter ?target}
                 (latch-eval (chance (* k-grievance-rate
                                        (* 0.5 (grievance-drive ?grievance ?target ?prosocial-tilt)))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-proposal {@self confess-letter ?target} /(caused_by ?grievance))))))
+      (effects (maintain-proposal {@self confess-letter ?target} /(caused-by ?grievance))))))

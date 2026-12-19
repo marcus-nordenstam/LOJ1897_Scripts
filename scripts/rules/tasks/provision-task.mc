@@ -21,5 +21,5 @@
                      (> ?cap 0)))
           (effects (maintain-proposal {@self PROVISION ?cap}))))
       (try
-        (belief {@self PROVISION ? /succ /(caused_by ?provision)}
+        (belief {@self PROVISION ? /succ /(caused-by ?provision)}
           (effects (set-outcome ?provision /succ))))))))

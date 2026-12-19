@@ -25,4 +25,4 @@
         (declare-utility want)
         (effects
           (begin-belief {@self accomplice ?instigator ?their-intent}): ?accomplice
-          (maintain-intent {@self intent {@self kill ?victim}} /(caused_by ?accomplice)))))))
+          (maintain-intent {@self intent {@self kill ?victim}} /(caused-by ?accomplice)))))))

@@ -148,8 +148,8 @@
   (for-each ?lds-room (spatial ?home rooms /env)
     (for-each ?lds-each (spatial ?lds-room contents table /env)
       (if (unsubstantial ?lds-table) (then (bind ?lds-each ?lds-table)))))
-  (cond (case (substantial ?lds-table) (find-spot ?kind /(on_top_of ?lds-table)))
-        (else (find-spot ?kind /(on_floor_of (stand-room ?home @nothing))))))
+  (cond (case (substantial ?lds-table) (find-spot ?kind /(on-top-of ?lds-table)))
+        (else (find-spot ?kind /(on-floor-of (stand-room ?home @nothing))))))
 
 ; (lamplighter-unsent-letter) - the letter the killer wrote his former fiancee and never sent, lying in his home:
 ; "Dear <her>, I still miss you.", signed with his name.
@@ -183,17 +183,17 @@
                                                       /(during ?lth-window)}
                                             {@i kill @you} ?lth-due)}): ?lth-said
   (lamplighter-letter threat-letter
-                      (find-spot threat-letter /(on_floor_of (spatial ?lamp space /env))
-                                 /(near (setup-cast victim)) /(around ?passage) /(min_m 0.0)
-                                 /(max_m k-lamplighter-litter-off-m))
+                      (find-spot threat-letter /(on-floor-of (spatial ?lamp space /env))
+                                 /(near (setup-cast victim)) /(around ?passage) /(min-m 0.0)
+                                 /(max-m k-lamplighter-litter-off-m))
                       (setup-cast killer) ?lth-said ?lth-written))
 
 ; (lamplighter-bristle ?passage ?lamp) - a bristle off the killer's pigs, lying in ?passage on the ground of its lamp
 ; ?lamp, beside the dead man.
 (define-func lamplighter-bristle (?passage ?lamp)
-  (create-entity pig-bristle (find-spot pig-bristle /(on_floor_of (spatial ?lamp space /env))
-                                            /(near (setup-cast victim)) /(around ?passage) /(min_m 0.0)
-                                            /(max_m k-lamplighter-litter-off-m))))
+  (create-entity pig-bristle (find-spot pig-bristle /(on-floor-of (spatial ?lamp space /env))
+                                            /(near (setup-cast victim)) /(around ?passage) /(min-m 0.0)
+                                            /(max-m k-lamplighter-litter-off-m))))
 
 ; (lamplighter-printed) - the police have the prints of every man in the scene under his own name, the man Elias
 ; saw come out of the passage among them.
@@ -283,8 +283,8 @@
 ; banded to the passage.
 (define-func lamplighter-dead (?passage ?lamp)
   (setup-cast victim): ?ld-victim
-  (relocate ?ld-victim (find-spot ?ld-victim /(on_floor_of (spatial ?lamp space /env)) /(near ?passage)
-                                  /(around ?passage) /(min_m 0.0) /(max_m 0.0)))
+  (relocate ?ld-victim (find-spot ?ld-victim /(on-floor-of (spatial ?lamp space /env)) /(near ?passage)
+                                  /(around ?passage) /(min-m 0.0) /(max-m 0.0)))
   (set-attr ?ld-victim death-cause stabbing)
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-killed-min) (die ?ld-victim))
   ?ld-victim)
@@ -404,8 +404,8 @@
 
 ; (lamplighter-stand-on ?man ?street ?near) - ?man stands on ?street's carriageway, as near ?near as it has room.
 (define-func lamplighter-stand-on (?man ?street ?near)
-  (relocate ?man (find-spot ?man /(near ?near) /(around ?street) /(min_m k-lamplighter-on-street-m)
-                            /(max_m k-lamplighter-on-street-m))))
+  (relocate ?man (find-spot ?man /(near ?near) /(around ?street) /(min-m k-lamplighter-on-street-m)
+                            /(max-m k-lamplighter-on-street-m))))
 
 ; (lamplighter-far-light ?street ?from) - of the street lights along ?street, the furthest from ?from.
 (define-func lamplighter-far-light (?street ?from)
@@ -492,10 +492,10 @@
   (setup-cast victim): ?ltk-victim
   (attr ?ltk-victim name): ?ltk-passenger
   (date (lamplighter-days-hence k-lamplighter-sailing-days)): ?ltk-sailing
-  (create-entity ferry-ticket (find-spot ferry-ticket /(on_floor_of (spatial ?lamp space /env))
-                                         /(near ?ltk-victim) /(around ?passage) /(min_m 0.0)
-                                         /(max_m k-lamplighter-litter-off-m))): ?ltk-ticket
-  (set-writing ?ltk-ticket (table-msg ferry_ticket_doc_table [[passenger ?ltk-passenger]
+  (create-entity ferry-ticket (find-spot ferry-ticket /(on-floor-of (spatial ?lamp space /env))
+                                         /(near ?ltk-victim) /(around ?passage) /(min-m 0.0)
+                                         /(max-m k-lamplighter-litter-off-m))): ?ltk-ticket
+  (set-writing ?ltk-ticket (table-msg ferry-ticket-doc-table [[passenger ?ltk-passenger]
                                                               [destination [n Southampton]]
                                                               [sailing ?ltk-sailing]]))
   ?ltk-ticket)
@@ -547,8 +547,8 @@
   (lamplighter-places): ?lpb-places
   (relocate (setup-cast lamplighter) (find-spot (setup-cast lamplighter) /(near (nth 3 ?lpb-places))
                                           /(around (nth 0 ?lpb-places))
-                                          /(min_m k-lamplighter-on-street-m)
-                                          /(max_m k-lamplighter-on-street-m)))
+                                          /(min-m k-lamplighter-on-street-m)
+                                          /(max-m k-lamplighter-on-street-m)))
   (lamplighter-player-by (setup-cast lamplighter)): ?lp-player
   (stow-new ?lp-player umbrella)
   (stow-new ?lp-player lantern)

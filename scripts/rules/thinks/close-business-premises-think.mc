@@ -41,7 +41,7 @@
 ;; runs ONLY here, ONLY once the owner has reached the premises (at-workplace). articles-building
 ;; binds ?wp (the firm's premises) off ?art, the focus bound off the {@self CLOSE-BUSINESS} goal - the same read the close_go routing rung uses
 ;; (thinks/close_business_errand.mc), whose (not (spatial @self building ?wp)) gate this arrived condition
-;; negates. The (goal ...) gate supplies the /caused_by.
+;; negates. The (goal ...) gate supplies the /caused-by.
 ;(think close_at_premises
 ;  (goal {@self CLOSE-BUSINESS ?art})
 ;  (role ?art_org {?art_org record ?art}

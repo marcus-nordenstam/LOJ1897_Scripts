@@ -1,16 +1,16 @@
 ; Relations.mgr - Thai kinship and attribute relations. A brother or sister is said by the elder
 ; form (พี่ชาย, พี่สาว): the ontology holds no birth order.
 
-:PASSIVE_PNAME_REL
+:PASSIVE-PNAME-REL
 "ชื่อ"                /pres name              .
 "ชื่อเดิม"             /past name              .
 
 
-:PASSIVE_NUM_REL
+:PASSIVE-NUM-REL
 "อายุ"                /past age               .
 
 
-:PASSIVE_REL
+:PASSIVE-REL
 "$rel(REL) คือ"        /pres $rel(REL)         .
 "$rel(REL) เคยเป็น"     /past $rel(REL)         .
 

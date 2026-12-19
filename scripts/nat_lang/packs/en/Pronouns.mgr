@@ -19,20 +19,20 @@
 ; The thing the talk last named, no person and no place: "it was in the hand of Silas Brennan".
 "it"       ?_it    .
 
-; Third-person pronouns, one variable per gender and case: ?_third_m he, ?_third_mo him,
-; ?_third_f she, ?_third_fo her, ?_third_s they, ?_third_o them (the default for a referent of
+; Third-person pronouns, one variable per gender and case: ?_third-m he, ?_third-mo him,
+; ?_third-f she, ?_third-fo her, ?_third-s they, ?_third-o them (the default for a referent of
 ; unknown gender). The realize layer picks the variable by the referent's gender; a player's
 ; pronoun binds the man the NPC's talk gives it, of that gender.
 
-"she"   ?_third_f   :: agree:f  .
-"he"    ?_third_m   :: agree:m  .
-"they"  ?_third_s   :: agree:pl .
+"she"   ?_third-f   :: agree:f  .
+"he"    ?_third-m   :: agree:m  .
+"they"  ?_third-s   :: agree:pl .
 
-"her"   ?_third_fo   :: agree:f  .
-"him"   ?_third_mo   :: agree:m  .
-"them"  ?_third_o   :: agree:pl .
+"her"   ?_third-fo   :: agree:f  .
+"him"   ?_third-mo   :: agree:m  .
+"them"  ?_third-o   :: agree:pl .
 
 ; The third person in place of a possessor ("his home"), said only: the player's "his" is a POSS.
-"her"   ?_third_f   :: agree:f case:possessive realize-only .
-"his"   ?_third_m   :: agree:m case:possessive realize-only .
-"their" ?_third_s   :: agree:pl case:possessive realize-only .
+"her"   ?_third-f   :: agree:f case:possessive realize-only .
+"his"   ?_third-m   :: agree:m case:possessive realize-only .
+"their" ?_third-s   :: agree:pl case:possessive realize-only .

@@ -52,25 +52,25 @@
 
 (define-const k-school-band-high-edge 0.6)
 
-; A trait value's band for the school_grades table: 0 low, 1 middle, 2 high.
+; A trait value's band for the school-grades-table table: 0 low, 1 middle, 2 high.
 (define-func school-band (?value)
   (cond (case (< ?value k-school-band-low-edge) 0)
         (case (> ?value k-school-band-high-edge) 2)
         (else 1)))
 
-; The school_grades tier a studied curriculum belongs to: primary, secondary, or a university
+; The school-grades-table tier a studied curriculum belongs to: primary, secondary, or a university
 ; discipline (any academic field).
 (define-func school-tier (?curriculum)
   (cond (case (is-a ?curriculum primary-school-curriculum) primary-school-curriculum)
         (case (is-a ?curriculum secondary-school-curriculum) secondary-school-curriculum)
         (else academic-field)))
 
-; The letter grade @self leaves ?curriculum with, rolled against the school_grades row for its
+; The letter grade @self leaves ?curriculum with, rolled against the school-grades-table row for its
 ; tier and his industriousness and intellect bands.
 (define-func school-grade (?curriculum)
   (bind (school-band (any {@self industriousness ?}).target) ?sg-industry)
   (bind (school-band (any {@self intellect ?}).target) ?sg-intellect)
-  (table-match school_grades tier (school-tier ?curriculum) industry ?sg-industry intellect ?sg-intellect
+  (table-match school-grades-table tier (school-tier ?curriculum) industry ?sg-industry intellect ?sg-intellect
                a ?sg-a b ?sg-b c ?sg-c d ?sg-d f ?sg-f)
   (bind (random-int 1 (+ ?sg-a ?sg-b ?sg-c ?sg-d ?sg-f)) ?sg-roll)
   (cond (case (<= ?sg-roll ?sg-a) A)

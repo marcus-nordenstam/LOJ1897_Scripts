@@ -195,10 +195,10 @@
   ?cw-weapon)
 
 ; (means-fits ?cause ?thing) - ?thing, a thing or a man, can have caused a death of the kind ?cause by a row of
-; cause_means.
+; cause-means.
 (define-func /means-fits means-fits (?mf-cause ?mf-thing)
   (bind @false ?mf-fits)
-  (for-each-row cause_means /(cause ?mf-row-cause) /(means ?mf-row-means)
+  (for-each-row cause-means /(cause ?mf-row-cause) /(means ?mf-row-means)
     (if (and (is-a ?mf-cause ?mf-row-cause) (means-is ?mf-thing ?mf-row-means))
         (then (bind @true ?mf-fits) (break))))
   ?mf-fits)
@@ -241,7 +241,7 @@
 
 ; (ticket-claim ?said) - what a steamer ticket written ?said claims: its passenger is leaving.
 (define-func ticket-claim (?tc-said)
-  (doc-table-match ?tc-said ferry_ticket_doc_table /(passenger ?tc-passenger))
+  (doc-table-match ?tc-said ferry-ticket-doc-table /(passenger ?tc-passenger))
   {?tc-passenger emigrate})
 
 ; (motive-founded-by ?motive ?label ?subject ?target ?auxiliary) - [<holder> <focus>] when the claim founds a
@@ -273,18 +273,18 @@
 
 ; What shows a motive without founding it or giving its cause: a claim of `label` whose subject is the motive's
 ; `whose` (holder or focus). A man set terms who means to leave rather than meet them.
-(define-table motive_signs (fields motive label whose)
+(define-table motive-signs (fields motive label whose)
   (record terms emigrate focus))
 
 ; (motive-backs ?motive ?holder ?focus ?label ?subject ?target ?auxiliary) - how the claim bears on ?holder's ?motive
 ; against ?focus. Its ROOT, the motivation it is due to: another motivation between the two men, either way round,
 ; one of them perhaps unsaid - Walter owes Edwin, or owes someone, and Edwin's terms are due to it. @true when it
-; backs it otherwise: the same motivation between them again, or a sign of it (motive_signs). @nothing when it does
+; backs it otherwise: the same motivation between them again, or a sign of it (motive-signs). @nothing when it does
 ; not bear on it.
 (define-func /motive-backs motive-backs (?mb-motive ?mb-holder ?mb-focus ?mb-label ?mb-subject ?mb-target ?mb-auxiliary)
   (bind (between-men ?mb-subject ?mb-target ?mb-holder ?mb-focus) ?mb-between)
   (bind (and ?mb-between (eq ?mb-label ?mb-motive)) ?mb-backs)
-  (for-each-row motive_signs /(motive ?mb-row-motive) /(label ?mb-row-label) /(whose ?mb-row-whose)
+  (for-each-row motive-signs /(motive ?mb-row-motive) /(label ?mb-row-label) /(whose ?mb-row-whose)
     (if (and (eq ?mb-row-motive ?mb-motive) (eq ?mb-row-label ?mb-label)
              (eq ?mb-subject (flip (eq ?mb-row-whose focus) ?mb-focus ?mb-holder)))
         (then (bind @true ?mb-backs) (break))))

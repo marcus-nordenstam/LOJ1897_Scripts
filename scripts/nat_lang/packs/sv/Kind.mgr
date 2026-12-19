@@ -1,9 +1,9 @@
 
-; Swedish KIND_PLUR - mirror packs/en/Kind.mgr's role: plural surface forms
+; Swedish KIND-PLUR - mirror packs/en/Kind.mgr's role: plural surface forms
 ; map to the singular ontology kind atom. Used by the tell_beliefs shortcut
 ; templates so "berätta om dina syskon" enumerates siblings while "berätta
 ; om din syster" falls through to tell_about (single referent).
-:KIND_PLUR
+:KIND-PLUR
 
 ; Kinship plurals
 "bröder"                brother             .

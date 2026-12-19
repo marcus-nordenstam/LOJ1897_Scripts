@@ -25,7 +25,7 @@
   (aux ?)
   (preemptive-or
     (try
-      (belief {@self hear-news ?speaker ?line /fail /(caused_by ?respond)}
+      (belief {@self hear-news ?speaker ?line /fail /(caused-by ?respond)}
         (effects
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))
@@ -44,7 +44,7 @@
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))
     (try
-      (belief {@self SAY ?reply ?speaker /succ /(caused_by ?respond)}
+      (belief {@self SAY ?reply ?speaker /succ /(caused-by ?respond)}
         (when (eq (replied-to ?reply) ?line))
         (effects
           (reply-settled ?speaker ?line)
@@ -186,7 +186,7 @@
 ; given for the man asked whose name it is - "What is your name?", "Who is this?" over him pointed at -
 ; tells who he is: the line carries (/identifies <him> <the name>).
 (define-func answer-one (?qs ?partner)
-  (bind (eval-msg /output_unknown_on_fail ?qs ?partner) ?answer)
+  (bind (eval-msg /output-unknown-on-fail ?qs ?partner) ?answer)
   (bind (asked-in (msg-content ?qs ?partner)) ?searched)
   (bind (cond (case (and (matches ?qs (qs (what-name ?..))) (is-object ?searched)) ?searched)
               (case (and (is-clause ?searched) (matches ?searched.label name) (is-object ?searched.subject))

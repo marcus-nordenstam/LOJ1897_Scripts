@@ -7,7 +7,7 @@
 ; Yearly income by job rank (the `level` rung). Funds savings accrual (accrual-net).
 ; A head post carries no level rung, so heads draw 0 salaried income - their standing
 ; is their owned business estate, not a wage. Unlisted / no job -> the lookup default 0.
-(define-table income_by_level
+(define-table income-by-level
   (fields level          income)
   (record trainee    25)
   (record apprentice 35)

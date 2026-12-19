@@ -39,7 +39,7 @@
           (bind (bb-read ?buy bbk-goods) ?goods)
           (effects
             (any {@self carrying-cash-pile.count ?coins=0})
-            (if (and -{@self /succ PILE-TRANSFER ? ?till /(caused_by ?buy)}
+            (if (and -{@self /succ PILE-TRANSFER ? ?till /(caused-by ?buy)}
                      (unsubstantial (coin-pile-in-hand @self))
                      (>= ?coins (price ?goods)))
                 (then (maintain-proposal {@self unpocket-coins (price ?goods)})))))
@@ -48,11 +48,11 @@
           (bind (coin-pile-in-hand @self) ?counted)
           (effects
             (if (and (substantial ?counted)
-                     -{@self /succ PILE-TRANSFER ?counted ?till /(caused_by ?buy)})
+                     -{@self /succ PILE-TRANSFER ?counted ?till /(caused-by ?buy)})
                 (then (maintain-proposal {@self PILE-TRANSFER ?counted ?till})))))
 
         (stage
-          (when {@self /succ PILE-TRANSFER ? ?till /(caused_by ?buy)})
+          (when {@self /succ PILE-TRANSFER ? ?till /(caused-by ?buy)})
           (bind (bb-read ?buy bbk-goods) ?goods)
           (effects
             (if (spatial @self can-reach ?goods /env)

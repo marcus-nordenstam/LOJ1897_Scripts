@@ -19,15 +19,15 @@
         (bind (flip (substantial ?till) (claim (till-spot ?till (spatial @self space)) ?till) @fail) ?spot)
         (effects (maintain-proposal {@self put ?till ?spot}))))
     (try
-      (belief {@self /succ put ? ? /(caused_by ?open-till)}
+      (belief {@self /succ put ? ? /(caused-by ?open-till)}
         (effects (set-outcome ?open-till /succ))))))
 
 ; Where a shopkeeper sets the till in ?room: at one end of a counter, the end against the wall.
 (define-func till-spot (?till ?room)
   (bind @fail ?spot)
   (for-each ?counter (spatial ?room contents counter)
-    (find-spot ?till /(on_wall_of ?room) /(near ?counter)): ?wall-spot
+    (find-spot ?till /(on-wall-of ?room) /(near ?counter)): ?wall-spot
     (if (is-spot ?wall-spot)
-        (then (bind (find-spot ?till /(on_top_of ?counter) /(near ?wall-spot)) ?spot)
+        (then (bind (find-spot ?till /(on-top-of ?counter) /(near ?wall-spot)) ?spot)
               (if (is-spot ?spot) (then (break))))))
   ?spot)

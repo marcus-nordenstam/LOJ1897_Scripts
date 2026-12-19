@@ -101,7 +101,7 @@
 (define-func feel-conduct (?other ?dim ?cause)
   (band-virtue ?other ?dim @nothing): ?theirs
   (if (and (substantial ?theirs)
-           (table-match conduct_stance dim ?dim esteem ?we warmth ?ww trust ?wt))
+           (table-match conduct-stance dim ?dim esteem ?we warmth ?ww trust ?wt))
       (then
         (bind (+ k-caring-base (band-virtue @self ?dim 0.5)) ?caring)
         (bind (* k-standing-felt-scale (* ?caring (* (- ?theirs 0.5) 2.0))) ?pull)
@@ -139,7 +139,7 @@
 (define-func drawn-to (?same-sex)
   (any {@self sexual-orient ?orient=@nothing})
   (bind (flip (substantial ?orient) ?orient hetero) ?orient)
-  (flip (table-match orientation_draw orient ?orient same-sex ?same opposite-sex ?opposite)
+  (flip (table-match orientation-draw orient ?orient same-sex ?same opposite-sex ?opposite)
         (= (flip ?same-sex ?same ?opposite) 1)
         @false))
 
@@ -156,7 +156,7 @@
            (or (unsubstantial ?born-in) (neq ?born-in (birth-family-of ?other)))
            (or (< ?my-age 0.0) (>= ?my-age k-adult-age))
            (or (< ?their-age 0.0) (>= ?their-age k-adult-age))
-           (table-match mate_value_weights gender ?my-sex looks ?w-looks status ?w-status))
+           (table-match mate-value-weights gender ?my-sex looks ?w-looks status ?w-status))
       (then
         (any {?other attractiveness ?their-looks=-1.0})
         (any {?other prestige ?their-prestige=-1.0})
@@ -174,7 +174,7 @@
 
 ; Everything @self knows of him, felt at once: what meeting him is.
 (define-func judge-standing (?other ?cause)
-  (for-each-row conduct_stance /(dim ?dim)
+  (for-each-row conduct-stance /(dim ?dim)
     (feel-conduct ?other ?dim ?cause))
   (feel-class ?other ?cause)
   (feel-fortune ?other ?cause)

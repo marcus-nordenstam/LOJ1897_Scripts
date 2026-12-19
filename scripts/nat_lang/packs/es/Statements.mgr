@@ -3,7 +3,7 @@
 :ST
 
 "$pname(PNAME)"
-{$sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)}
+{$sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -23,128 +23,128 @@
 @false
 .
 
-"$sub_np(NP) tiene $num(NUM) años"
-{$sub_np(NP) /pres age $num(NUM)}
+"$sub-np(NP) tiene $num(NUM) años"
+{$sub-np(NP) /pres age $num(NUM)}
 .
 
-"$sub_np(NP) es $kind(KIND|/(isa nationality))"
-{$sub_np(NP) /pres nationality $kind(KIND|/(isa nationality))}
+"$sub-np(NP) es $kind(KIND|/(isa nationality))"
+{$sub-np(NP) /pres nationality $kind(KIND|/(isa nationality))}
 .
 
-"$sub_np(NP) es de clase $kind(KIND|/(isa class-situation))"
-{$sub_np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
+"$sub-np(NP) es de clase $kind(KIND|/(isa class-situation))"
+{$sub-np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 .
 
-"$sub_np(NP) trabaja como $kind(KIND|/(isa job))"
-{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
+"$sub-np(NP) trabaja como $kind(KIND|/(isa job))"
+{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
 .
 
-" la madre de $sub_np(NP) $verb(VERB|ser) $value(NP) "
-{$sub_np(NP) /(riders $verb(VERB|ser)) mother $value(NP)} .
-" el padre de $sub_np(NP) $verb(VERB|ser) $value(NP) "
-{$sub_np(NP) /(riders $verb(VERB|ser)) father $value(NP)} .
-" el progenitor de $sub_np(NP) es $value(NP) "
-{$sub_np(NP) /pres parent $value(NP)} .
-" el hermano o la hermana de $sub_np(NP) es $value(NP) "
-{$sub_np(NP) /pres sibling $value(NP)} .
-" el hijo de $sub_np(NP) es $value(NP) "
-{$sub_np(NP) /pres child $value(NP)} .
-" el esposo de $sub_np(NP) es $value(NP) "
-{$sub_np(NP) /pres spouse $value(NP)} .
-" el amigo de $sub_np(NP) es $value(NP) "
-{$sub_np(NP) /pres friend $value(NP)} .
+" la madre de $sub-np(NP) $verb(VERB|ser) $value(NP) "
+{$sub-np(NP) /(riders $verb(VERB|ser)) mother $value(NP)} .
+" el padre de $sub-np(NP) $verb(VERB|ser) $value(NP) "
+{$sub-np(NP) /(riders $verb(VERB|ser)) father $value(NP)} .
+" el progenitor de $sub-np(NP) es $value(NP) "
+{$sub-np(NP) /pres parent $value(NP)} .
+" el hermano o la hermana de $sub-np(NP) es $value(NP) "
+{$sub-np(NP) /pres sibling $value(NP)} .
+" el hijo de $sub-np(NP) es $value(NP) "
+{$sub-np(NP) /pres child $value(NP)} .
+" el esposo de $sub-np(NP) es $value(NP) "
+{$sub-np(NP) /pres spouse $value(NP)} .
+" el amigo de $sub-np(NP) es $value(NP) "
+{$sub-np(NP) /pres friend $value(NP)} .
 
-" el hogar de $sub_np(NP) es $value(NP) "
-{$sub_np(NP) /pres home $value(NP)} .
+" el hogar de $sub-np(NP) es $value(NP) "
+{$sub-np(NP) /pres home $value(NP)} .
 
-" $sub_np(NP) $verb(VERB|amar) a $value(NP) "
-{$sub_np(NP) /(riders $verb(VERB|amar)) love $value(NP)} .
+" $sub-np(NP) $verb(VERB|amar) a $value(NP) "
+{$sub-np(NP) /(riders $verb(VERB|amar)) love $value(NP)} .
 
-" $sub_np(NP) aprecia a $value(NP) "
-{$sub_np(NP) /pres emotion affection $value(NP)} .
+" $sub-np(NP) aprecia a $value(NP) "
+{$sub-np(NP) /pres emotion affection $value(NP)} .
 
-" $sub_np(NP) se alegra por $value(NP) "
-{$sub_np(NP) /pres emotion joy $value(NP)} .
-" $sub_np(NP) está alegre "
-{$sub_np(NP) /pres emotion joy} .
+" $sub-np(NP) se alegra por $value(NP) "
+{$sub-np(NP) /pres emotion joy $value(NP)} .
+" $sub-np(NP) está alegre "
+{$sub-np(NP) /pres emotion joy} .
 
-" $sub_np(NP) llora por $value(NP) "
-{$sub_np(NP) /pres emotion grief $value(NP)} .
-" $sub_np(NP) está triste "
-{$sub_np(NP) /pres emotion grief} .
+" $sub-np(NP) llora por $value(NP) "
+{$sub-np(NP) /pres emotion grief $value(NP)} .
+" $sub-np(NP) está triste "
+{$sub-np(NP) /pres emotion grief} .
 
-" $sub_np(NP) está enojado con $value(NP) "
-{$sub_np(NP) /pres emotion anger $value(NP)} .
-" $sub_np(NP) está enojado "
-{$sub_np(NP) /pres emotion anger} .
+" $sub-np(NP) está enojado con $value(NP) "
+{$sub-np(NP) /pres emotion anger $value(NP)} .
+" $sub-np(NP) está enojado "
+{$sub-np(NP) /pres emotion anger} .
 
-" $sub_np(NP) tiene miedo de $value(NP) "
-{$sub_np(NP) /pres emotion fear $value(NP)} .
-" $sub_np(NP) tiene miedo "
-{$sub_np(NP) /pres emotion fear} .
+" $sub-np(NP) tiene miedo de $value(NP) "
+{$sub-np(NP) /pres emotion fear $value(NP)} .
+" $sub-np(NP) tiene miedo "
+{$sub-np(NP) /pres emotion fear} .
 
-" $sub_np(NP) se interesa por $kind(KIND|/(isa domain)) "
-{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))} .
+" $sub-np(NP) se interesa por $kind(KIND|/(isa domain)) "
+{$sub-np(NP) /pres interest $kind(KIND|/(isa domain))} .
 
 " $my(PRONOUN) $rel(REL) $verb(VERB|ser) $value(NP) "
 {$my(PRONOUN) /(riders $verb(VERB|ser)) $rel(REL) $value(NP)}
 .
 
-" $sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME) "
-{$sub_np(NP)      $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)} .
+" $sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME) "
+{$sub-np(NP)      $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)} .
 
-" $sub_np(NP) $num_rel(PASSIVE_NUM_REL) $num(NUM) años "
-{$sub_np(NP)            $num_rel(PASSIVE_NUM_REL) $num(NUM)} .
+" $sub-np(NP) $num-rel(PASSIVE-NUM-REL) $num(NUM) años "
+{$sub-np(NP)            $num-rel(PASSIVE-NUM-REL) $num(NUM)} .
 
 "$form(FORM)"
 $form(FORM)
 .
 
-" $sub_np(NP) $verb(VERB|encontrar) a $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /(riders $verb(VERB|encontrar)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
+" $sub-np(NP) $verb(VERB|encontrar) a $obj(NP) $where(AT-PLACE) "
+{$sub-np(NP) /(riders $verb(VERB|encontrar)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|encontrar) a $obj(NP) "
-{$sub_np(NP) /(riders $verb(VERB|encontrar)) DISCOVER $obj(NP)}
+" $sub-np(NP) $verb(VERB|encontrar) a $obj(NP) "
+{$sub-np(NP) /(riders $verb(VERB|encontrar)) DISCOVER $obj(NP)}
 :: realize-only
 .
-" $verb(VERB|haber-impersonal) $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /(riders $verb(VERB|haber-impersonal)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
+" $verb(VERB|haber-impersonal) $obj(NP) $where(AT-PLACE) "
+{$sub-np(NP) /(riders $verb(VERB|haber-impersonal)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only colloquial
 .
 " allí $verb(VERB|estar-imperfecto) $obj(NP) "
-{$sub_np(NP) /(riders $verb(VERB|estar-imperfecto)) DISCOVER $obj(NP)}
+{$sub-np(NP) /(riders $verb(VERB|estar-imperfecto)) DISCOVER $obj(NP)}
 :: realize-only colloquial
 .
-" $sub_np(NP) $verb(VERB|dar) con $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) /(riders $verb(VERB|dar)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
+" $sub-np(NP) $verb(VERB|dar) con $obj(NP) $where(AT-PLACE) "
+{$sub-np(NP) /(riders $verb(VERB|dar)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only elaborated
 .
-" $sub_np(NP) $verb(VERB|dar) con $obj(NP) "
-{$sub_np(NP) /(riders $verb(VERB|dar)) DISCOVER $obj(NP)}
+" $sub-np(NP) $verb(VERB|dar) con $obj(NP) "
+{$sub-np(NP) /(riders $verb(VERB|dar)) DISCOVER $obj(NP)}
 :: realize-only elaborated
 .
 
-" $sub_np(NP) $verb(VERB|encender) $obj(NP) $where(AT_PLACE) "
-{$sub_np(NP) LIGHT $obj(NP) /(at $where(AT_PLACE))}
+" $sub-np(NP) $verb(VERB|encender) $obj(NP) $where(AT-PLACE) "
+{$sub-np(NP) LIGHT $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|encender) $obj(NP) "
-{$sub_np(NP) LIGHT $obj(NP)}
-:: realize-only
-.
-
-"$sub_np(NP) $verb(VERB|ser) $height(KIND|/(isa height))"
-{$sub_np(NP) /(riders $verb(VERB|ser)) height $height(KIND|/(isa height))}
-:: realize-only
-.
-"$sub_np(NP) $verb(VERB|andar) $gait(KIND|/(isa gait))"
-{$sub_np(NP) /(riders $verb(VERB|andar)) gait $gait(KIND|/(isa gait))}
+" $sub-np(NP) $verb(VERB|encender) $obj(NP) "
+{$sub-np(NP) LIGHT $obj(NP)}
 :: realize-only
 .
 
-" $sub_np(NP) $verb(VERB|venir) subiendo por $route(ROUTE) hacia $dest(NP) "
-{$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
+"$sub-np(NP) $verb(VERB|ser) $height(KIND|/(isa height))"
+{$sub-np(NP) /(riders $verb(VERB|ser)) height $height(KIND|/(isa height))}
+:: realize-only
+.
+"$sub-np(NP) $verb(VERB|andar) $gait(KIND|/(isa gait))"
+{$sub-np(NP) /(riders $verb(VERB|andar)) gait $gait(KIND|/(isa gait))}
+:: realize-only
+.
+
+" $sub-np(NP) $verb(VERB|venir) subiendo por $route(ROUTE) hacia $dest(NP) "
+{$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
 :: realize-only progressive
 .
 " $act(ST) ++, $first(SCENE) "
@@ -155,59 +155,59 @@ $form(FORM)
 (formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|venir) subiendo por $route(ROUTE) para $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
+" $sub-np(NP) $verb(VERB|venir) subiendo por $route(ROUTE) para $purpose(PURPOSE) "
+(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
-" $sub_np(NP) $verb(VERB|ir) a $dest(NP) para $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+" $sub-np(NP) $verb(VERB|ir) a $dest(NP) para $purpose(PURPOSE) "
+(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|acudir) a $dest(NP) ++, para $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
+" $sub-np(NP) $verb(VERB|acudir) a $dest(NP) ++, para $purpose(PURPOSE) "
+(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
 " luego $next(ST) "
 (formulaic then $next(ST))
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|salir) de $from(OUT_OF) ++, a $dest(ROUTE) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
+" $sub-np(NP) $verb(VERB|salir) de $from(OUT-OF) ++, a $dest(ROUTE) "
+{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|doblar) por $dest(ON_WAY) "
-{$sub_np(NP) /past WALK $dest(ON_WAY) /(at $from(ROUTE))}
+" $sub-np(NP) $verb(VERB|doblar) por $dest(ON-WAY) "
+{$sub-np(NP) /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|torcer) por $dest(ON_WAY) "
-{$sub_np(NP) /past WALK $dest(ON_WAY) /(at $from(ROUTE))}
+" $sub-np(NP) $verb(VERB|torcer) por $dest(ON-WAY) "
+{$sub-np(NP) /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
 :: realize-only colloquial
 .
-" $sub_np(NP) $verb(VERB|entrar) en $dest(OUT_OF) "
-{$sub_np(NP) /past WALK $dest(OUT_OF) /(at $from(ROUTE))}
+" $sub-np(NP) $verb(VERB|entrar) en $dest(OUT-OF) "
+{$sub-np(NP) /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|salir) de $from(OUT_OF) "
-{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
+" $sub-np(NP) $verb(VERB|salir) de $from(OUT-OF) "
+{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|doblar) por $dest(ROUTE) "
-{$sub_np(NP) /past go-to $dest(ROUTE)}
+" $sub-np(NP) $verb(VERB|doblar) por $dest(ROUTE) "
+{$sub-np(NP) /past go-to $dest(ROUTE)}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|ir) a $dest(NP) "
-{$sub_np(NP) /past go-to $dest(NP)}
+" $sub-np(NP) $verb(VERB|ir) a $dest(NP) "
+{$sub-np(NP) /past go-to $dest(NP)}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|estar) $act(DONE_TASK) $where(AT_PLACE) "
-{$sub_np(NP) /past $act(DONE_TASK) /(at $where(AT_PLACE))}
+" $sub-np(NP) $verb(VERB|estar) $act(DONE-TASK) $where(AT-PLACE) "
+{$sub-np(NP) /past $act(DONE-TASK) /(at $where(AT-PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|estar) $act(DONE_TASK) "
-{$sub_np(NP) /past $act(DONE_TASK)}
+" $sub-np(NP) $verb(VERB|estar) $act(DONE-TASK) "
+{$sub-np(NP) /past $act(DONE-TASK)}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|ir) a casa "
-{$sub_np(NP) /past go-to (o {?_I /pres home @o})}
+" $sub-np(NP) $verb(VERB|ir) a casa "
+{$sub-np(NP) /past go-to (o {?_I /pres home @o})}
 :: realize-only
 .

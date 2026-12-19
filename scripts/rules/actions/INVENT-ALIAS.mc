@@ -8,7 +8,7 @@
   (motor mind-motor)
   (duration 10)
   (effects
-    (sample-name (attr @self gender) (table-sample-weighted nationality_dist value weight) ?class): ?alias
+    (sample-name (attr @self gender) (table-sample-weighted nationality-dist value weight) ?class): ?alias
     (check (substantial ?alias))
     (bb-write ?INVENT-ALIAS bbk-alias ?alias)
     (set-outcome ?INVENT-ALIAS /succ)))

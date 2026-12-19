@@ -11,7 +11,7 @@
 
 ; How pleasant (valence -1..1) and how rousing (arousal 0..1) each feeling is, and how much a held
 ; one loads him (stress 0..1).
-(define-table emotion_affect (fields kind valence arousal stress)
+(define-table emotion-affect (fields kind valence arousal stress)
   (record joy          1.0  0.6  0.0)
   (record pride        1.0  0.5  0.0)
   (record hope         1.0  0.4  0.0)
@@ -39,13 +39,13 @@
   (every {@self contentment|agitation|stress ?}))
 
 (define-func emotion-valence (?kind)
-  (flip (table-match emotion_affect kind ?kind valence ?v) ?v 0.0))
+  (flip (table-match emotion-affect kind ?kind valence ?v) ?v 0.0))
 
 (define-func emotion-arousal (?kind)
-  (flip (table-match emotion_affect kind ?kind arousal ?a) ?a 0.0))
+  (flip (table-match emotion-affect kind ?kind arousal ?a) ?a 0.0))
 
 (define-func emotion-stress (?kind)
-  (flip (table-match emotion_affect kind ?kind stress ?s) ?s 0.0))
+  (flip (table-match emotion-affect kind ?kind stress ?s) ?s 0.0))
 
 ; A mood value is kept to hundredths.
 (define-func mood-grain (?x)

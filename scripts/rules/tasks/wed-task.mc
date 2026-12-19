@@ -25,7 +25,7 @@
         (belief {@self fiancee ?partner} -{@self spouse ?}
                     (within-place @self ?venue)
                     (spatial ?partner co-located @self)
-                    -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /(caused_by ?wed)}
+                    -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /(caused-by ?wed)}
           (when (due ?held-on k-attend-prep-lead 0))
           (effects (maintain-intent {@self intent {@self SAY (msg /utterable {@self spouse ?partner}) ?partner}}))))
       ; Both at the venue in different rooms, the one invited goes into the room he knows the other
@@ -34,7 +34,7 @@
         (belief {@self fiancee ?partner} -{@self spouse ?} -{?occ host @self}
                     (within-place @self ?venue)
                     (within-place ?partner ?venue)
-                    -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /(caused_by ?wed)}
+                    -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /(caused-by ?wed)}
           (bind (spatial ?partner space) ?room)
           (when (and (due ?held-on k-attend-prep-lead 0)
                      (substantial ?room)
@@ -47,13 +47,13 @@
         (belief {@self fiancee ?partner} -{@self spouse ?} -{?occ host @self}
                     (within-place @self ?venue)
                     (not (within-place ?partner ?venue))
-                    -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /(caused_by ?wed)}
+                    -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /(caused-by ?wed)}
           (when (due ?held-on k-attend-prep-lead 0))
           (effects (maintain-proposal {@self find-person ?partner ?venue}))))
       ; Her vow is remembered as she said it, to him: "I am your spouse".
       (try
         (lint-waive say-search)
-        (belief {@self SAY (msg {@self spouse ?partner}) ?partner /succ /(caused_by ?wed)}
+        (belief {@self SAY (msg {@self spouse ?partner}) ?partner /succ /(caused-by ?wed)}
                     -{@self spouse ?}
           (role ?partner {?partner SAY (msg {@i spouse @you}) @self /past}
             (effects

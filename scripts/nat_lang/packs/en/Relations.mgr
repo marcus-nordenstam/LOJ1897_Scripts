@@ -1,5 +1,5 @@
 
-:ACTIVE_REL
+:ACTIVE-REL
 "lives at"              /pres home              .
 "lived at"              /past home              .
 ; Whereabouts: the dated location memory {X location <venue>}. The past form
@@ -7,18 +7,18 @@
 ; renders a standing whereabouts (e.g. a prop's current building).
 
 
-:PASSIVE_PNAME_REL
+:PASSIVE-PNAME-REL
 "name is"               /pres name              .
 "name was"              /past name              .
 
 
 ; age is rendered by the dedicated bare-is template ("X is 56") in
 ; Statements.mgr; only the past form keeps a possessive surface here.
-:PASSIVE_NUM_REL
+:PASSIVE-NUM-REL
 "age was"               /past age               .
 
 
-:PASSIVE_REL
+:PASSIVE-REL
 "$rel(REL) includes"    /pres $rel(REL) ~       .
 "$rel(REL) included"    /past $rel(REL) ~       .
 "$rel(REL) excludes"    /pres $rel(REL) !~      .
@@ -26,7 +26,7 @@
 "$rel(REL) is"          /pres $rel(REL)         .
 "$rel(REL) was"         /past $rel(REL)         .
 
-:PASSIVE_REL_PLUR
+:PASSIVE-REL-PLUR
 "$rel(REL) includes"    /pres $rel(REL) ~       .
 "$rel(REL) included"    /past $rel(REL) ~       .
 "$rel(REL) excludes"    /pres $rel(REL) !~      .

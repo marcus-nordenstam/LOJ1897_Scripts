@@ -44,7 +44,7 @@
       ; An OFFER describes the seat whole - level, salary, shift - so the man holds the job
       ; fully decorated before he walks in; the word at the counter has only to make it his.
       (on offer-letter
-        (if (and (doc-table-match (attr ?doc writing) offer_letter_doc_table
+        (if (and (doc-table-match (attr ?doc writing) offer-letter-doc-table
                              /(applicant ?vname) /(job-kind ?vjk) /(org-name ?vorg-name)
                              /(job-id ?vline) /(level ?vlevel) /(salary ?vsalary) /(shift ?vshift))
                  (substantial ?vjk) (substantial ?vorg-name) (substantial ?vline))
@@ -64,7 +64,7 @@
       ; A REJECTION names the seat and nothing more. The same slots as the offer's: one
       ; branch of a switch runs, and the action's slots are counted across all of them.
       (on rejection-letter
-        (if (and (doc-table-match (attr ?doc writing) rejection_letter_doc_table
+        (if (and (doc-table-match (attr ?doc writing) rejection-letter-doc-table
                              /(job-kind ?vjk) /(org-name ?vorg-name) /(job-id ?vline))
                  (substantial ?vjk) (substantial ?vorg-name) (substantial ?vline))
             (then
@@ -73,7 +73,7 @@
               (begin-belief {?vjob org ?vorg})
               (begin-belief {?vjob job-id ?vline}))))
       (on job-posting
-        (if (and (doc-table-match (attr ?doc writing) job_posting_doc_table
+        (if (and (doc-table-match (attr ?doc writing) job-posting-doc-table
                              /(job-kind ?jk) /(org-name ?org-name) /(job-id ?job-id)
                              /(apply-at ?apply-at))
                  (substantial ?jk) (substantial ?org-name) (substantial ?apply-at))
@@ -130,7 +130,7 @@
                     (else (for-each ?display-ad (every {?eorg display-ad ?ejob})
                             (end-belief ?display-ad))))))))
       (on application
-        (if (and (doc-table-match (attr ?doc writing) application_doc_table
+        (if (and (doc-table-match (attr ?doc writing) application-doc-table
                              /(applicant ?aname) /(home ?ahome) /(job-kind ?ajk)
                              /(org-name ?aorg-name) /(job-id ?aline) /(date ?adate))
                  (substantial ?aname) (substantial ?ahome) (substantial ?ajk)
@@ -156,7 +156,7 @@
       ; its identity, so two readings of one invitation land on one occasion and
       ; the host's own copy and the guest's refer to the same evening.
       (on invitation-letter
-        (if (and (doc-table-match (attr ?doc writing) invitation_letter_doc_table
+        (if (and (doc-table-match (attr ?doc writing) invitation-letter-doc-table
                              /(occasion-kind ?iokind) /(host ?ihost-name) /(venue ?ivenue)
                              /(held-on ?iheld-on))
                  (substantial ?iokind) (substantial ?ihost-name)

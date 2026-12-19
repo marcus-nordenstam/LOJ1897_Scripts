@@ -1,6 +1,6 @@
 ; Tasks
 
-:DONE_TASK
+:DONE-TASK
 "집을 세놓았어요"                  LET .
 "일자리를 받아들였어요"            accept-job-offer .
 "뭘 좀 구했어요"                   acquire .
@@ -111,8 +111,8 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"$where(OUT_OF) 가로등을 켜러"
-{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
+"$where(OUT-OF) 가로등을 켜러"
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT-OF))}
 :: realize-only
 .
 "$lamp(NP) ++{을|를} 켜러"

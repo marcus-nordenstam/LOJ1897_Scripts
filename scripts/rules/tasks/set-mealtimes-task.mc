@@ -11,7 +11,7 @@
   (role ?home {@self home ?home}
     (and
       (try
-        (belief -{@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /(caused_by ?set-mealtimes)}
+        (belief -{@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /(caused-by ?set-mealtimes)}
           (effects
             (o <occasion-at breakfast ?home>): ?breakfast
             (o <occasion-at lunch ?home>): ?lunch
@@ -24,10 +24,10 @@
                                                           {?supper held-on ?supper-hours}) _}}))))
       (try
         (role ?meal ^meal {?meal venue ?home}
-          (belief {@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /(caused_by ?set-mealtimes)}
+          (belief {@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /(caused-by ?set-mealtimes)}
                   -{?meal held-on ?}
             (effects (begin-belief {?meal held-on (meal-hours (kind ?meal))})))))
       (try
-        (belief {@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /(caused_by ?set-mealtimes)}
+        (belief {@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /(caused-by ?set-mealtimes)}
           (when (meal-known supper ?home))
           (effects (set-outcome ?set-mealtimes /succ)))))))

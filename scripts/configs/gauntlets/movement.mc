@@ -65,7 +65,7 @@
   (exit-mind))
 
 (define-func movement-startup ()
-  (seed_property)
+  (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-other-pub-town ?town): ?locked-town
 

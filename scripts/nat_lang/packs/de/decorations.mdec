@@ -67,7 +67,7 @@ decoration told-by-you:
   scope: beat
   told:listener         -> "Sie sagten mir, "
   *                     -> ""
-decoration address_form:
+decoration address-form:
   position: vocative
   formality:deferential address:lord-vocative -> ", Mylord"
   formality:deferential address:lady-vocative -> ", Mylady"

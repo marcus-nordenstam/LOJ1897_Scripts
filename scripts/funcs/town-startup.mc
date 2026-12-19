@@ -4,7 +4,7 @@
 
 (define-func town-startup ()
   (make-human-founder)
-  (seed_property)
+  (seed-property)
   (initialize-minds)
   (seed-founding-matches k-founding-wedding-first-day k-founding-wedding-days)
   (seat-founding-heads)

@@ -5,11 +5,11 @@
 
 (reflex {?host invite-guest @self ?occ /succ}:?invite-guest
   (when (none {@self obligation {@self attend ?occ} ?}))
-  (effects (begin-belief {@self obligation {@self attend ?occ} ?host /(caused_by ?invite-guest)})))
+  (effects (begin-belief {@self obligation {@self attend ?occ} ?host /(caused-by ?invite-guest)})))
 
 (reflex {?occ host @self}:?hosting
   (when (none {@self obligation {@self attend ?occ} ?}))
-  (effects (begin-belief {@self obligation {@self attend ?occ} @nothing /(caused_by ?hosting)})))
+  (effects (begin-belief {@self obligation {@self attend ?occ} @nothing /(caused-by ?hosting)})))
 
 (reflex {@self attend ?occ /succ}
   (when {@self obligation {@self attend ?occ} ?})

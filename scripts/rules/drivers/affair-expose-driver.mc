@@ -6,7 +6,7 @@
   (belief {@self infidelity-disposition ?infidelity-disposition}
               {@self age-band young-adult|middle-aged|mature|elderly} {@self lover ?}
                    ; @self signs the denunciation - bind his OWN name for "Signed, ..".
-              {@self name ?author_name}
+              {@self name ?author-name}
     (role ?cheater {?cheater isa human, condition alive}
       {@self lover ?cheater}
       ; @self names the cheater in the letter body (a name value, not the object).
@@ -45,7 +45,7 @@
                       {@self write-doc ?ltr
                              (msg /written
                                           {?cheater lover @self}
-                                          /(addressee ?betrayed-name) /(address ?cheater-address) /(author ?author_name))}))))))
+                                          /(addressee ?betrayed-name) /(address ?cheater-address) /(author ?author-name))}))))))
 
           (try
             (when (latch-eval (chance (* 0.3 ?infidelity-disposition))))

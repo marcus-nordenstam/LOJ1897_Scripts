@@ -4,7 +4,7 @@
 ; default salience per clock, and the identity-bearing belief labels.
 ; ----------------------------------------------------------------------------
 
-(define-list salience_tuning
+(define-list salience-tuning
   default-salience-realtime  1440
   default-salience-jump     43200)
 
@@ -12,7 +12,7 @@
 ; feeling holds until felt again: one experience of strength |felt| pulls it toward its pole by
 ; rate x stiffness x |felt|, times negativity when the experience is negative. th0..th2: band
 ; thresholds, 0 = absent.
-(define-table signal_dim (fields dim range rate negativity th0 th1 th2)
+(define-table signal-dim (fields dim range rate negativity th0 th1 th2)
   (record warmth     signed   0.2 1.5 0.20 0.60 0)
   (record esteem     signed   0.2 1.5 0.20 0.60 0)
   (record trust      signed   0.2 1.5 0.20 0.60 0)
@@ -21,7 +21,7 @@
   (record care       signed   0.2 1.5 0.20 0.60 0))
 
 ; Per-dim band verbs: neg level -1,-2; pos level +1..+3; `_` = absent.
-(define-table signal_verbs (fields dim neg0 neg1 pos0 pos1 pos2)
+(define-table signal-verbs (fields dim neg0 neg1 pos0 pos1 pos2)
   (record warmth     dislike  detest  like    adore  _)
   (record esteem     disdain  despise admire  revere _)
   (record trust      distrust mistrust trust  rely   _)
@@ -32,7 +32,7 @@
 ; A feeling that barely moves while @self holds {@self <relation> target}, or a bond refining it: an
 ; experience on dim moves it by stiffness of its step (the least of the relations held). Care toward
 ; every parent, child, sibling and spouse is stiff, so the level a stamp sets is the level that counts.
-(define-table stance_stiffness (fields relation dim stiffness)
+(define-table stance-stiffness (fields relation dim stiffness)
   (record parent  care 0.2)
   (record child   care 0.2)
   (record sibling care 0.2)
@@ -40,7 +40,7 @@
 
 ; The bonds msim's stance census sorts each man's ties by, closest first: a tie counts under the
 ; first bond he holds the other in, or a bond refining it.
-(define-table stance_census_bonds (fields bond)
+(define-table stance-census-bonds (fields bond)
   (record spouse)
   (record fiancee)
   (record lover)
@@ -53,7 +53,7 @@
 
 ; A committed {@self <label> [<target>]} belief matching a row adds `weight`
 ; to the identity-anchor accumulator; tar filters the target kind, `_` = any.
-(define-table identity_driver (fields label weight tar)
+(define-table identity-driver (fields label weight tar)
   (record mother       0.7 _)
   (record father       0.7 _)
   (record child        0.7 _)

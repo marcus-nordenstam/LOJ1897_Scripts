@@ -2,7 +2,7 @@
 ; rest (drivers) - the FATIGUE / REST aspect: a real physiological fatigue model
 ; drives when an NPC sleeps.
 ;
-; A man knows his tiredness only as his {@self alertness <band>}, which run_physiology
+; A man knows his tiredness only as his {@self alertness <band>}, which run-physiology
 ; (funcs/physiology.mc) mints from his masked sleepiness.
 ;
 ; Two rules:

@@ -2,7 +2,7 @@
 ; particulars - the kinds a man meets: a drink he takes, a dish he eats, a book he reads.
 ;
 ; An ACQUIRED TASTE: each meeting moves his warmth toward the kind by the rule (feel-stance) - the
-; particular's population base, bent by the trait_affect rows of category taste and by his class -
+; particular's population base, bent by the trait-affect rows of category taste and by his class -
 ; and the favourite of a category is classified off those feelings.
 ; A SENSITIVITY: a love or hate of a kind he holds from the start, {@self fondness|aversion <kind>}
 ; - drawn at birth (thinks/born-fondness-think.mc, born-aversion-think.mc) or his temperament's (a pet peeve,
@@ -13,7 +13,7 @@
 
 ; Each category's particulars, how a man of average traits takes to each, and its weight when one
 ; is drawn: a birth's arbitrary love or hate, a study's shelf.
-(define-table drink_particulars (fields particular base draw)
+(define-table drink-particulars (fields particular base draw)
   (record beer      0.4 1)
   (record porter    0.2 1)
   (record gin       0.1 1)
@@ -23,7 +23,7 @@
   (record coffee    0.2 1)
   (record lemonade  0.2 1))
 
-(define-table food_particulars (fields particular base draw)
+(define-table food-particulars (fields particular base draw)
   (record roast-beef 0.5 1)
   (record mutton 0.3 1)
   (record pie 0.4 1)
@@ -35,7 +35,7 @@
   (record bread 0.3 1)
   (record cheese-food 0.3 1))
 
-(define-table reading_particulars (fields particular base draw)
+(define-table reading-particulars (fields particular base draw)
   (record sermon-book 0.2 1)
   (record romance-novel 0.2 1)
   (record adventure-novel 0.2 1)
@@ -46,7 +46,7 @@
   (record almanac 0.2 1))
 
 ; What his class adds to meeting a particular.
-(define-table particular_class (fields particular class felt)
+(define-table particular-class (fields particular class felt)
   (record claret    upper   0.8)
   (record claret    middle  0.3)
   (record claret    lower  -0.3)
@@ -70,15 +70,15 @@
 ; What a man feels on meeting ?kind.
 (define-func particular-felt (?kind)
   (bind 0.0 ?base)
-  (if (table-match drink_particulars particular ?kind base ?drink-base)
+  (if (table-match drink-particulars particular ?kind base ?drink-base)
       (then (bind ?drink-base ?base)))
-  (if (table-match reading_particulars particular ?kind base ?reading-base)
+  (if (table-match reading-particulars particular ?kind base ?reading-base)
       (then (bind ?reading-base ?base)))
-  (if (table-match food_particulars particular ?kind base ?food-base)
+  (if (table-match food-particulars particular ?kind base ?food-base)
       (then (bind ?food-base ?base)))
   (bind (trait-bent ?kind taste ?base) ?felt)
   (any {@self class-situation ?class=@nothing})
-  (if (and (substantial ?class) (table-match particular_class particular ?kind class ?class felt ?class-felt))
+  (if (and (substantial ?class) (table-match particular-class particular ?kind class ?class felt ?class-felt))
       (then (bind (+ ?felt ?class-felt) ?felt)))
   ?felt)
 
@@ -117,9 +117,9 @@
 ; One particular of any category, a category as likely as another.
 (define-func draw-particular ()
   (random-int 0 2): ?category
-  (table-sample-weighted (cond (case (= ?category 0) drink_particulars)
-                               (case (= ?category 1) reading_particulars)
-                               (else food_particulars))
+  (table-sample-weighted (cond (case (= ?category 0) drink-particulars)
+                               (case (= ?category 1) reading-particulars)
+                               (else food-particulars))
                          particular draw))
 
 ; ?glass is filled with ?drink: a fluid of that kind, the glass's size, that the glass grips
@@ -146,7 +146,7 @@
         (then
           (for-each ?glass (spatial ?bar contents drinking-glass /env)
             (if (and (empty (spatial ?glass grip /env)) (unsubstantial (spatial ?glass gripped-by /env)))
-                (then (fill-glass ?glass (table-sample-weighted drink_particulars particular draw)))))))))
+                (then (fill-glass ?glass (table-sample-weighted drink-particulars particular draw)))))))))
 
 ; THE VENUE'S KITCHEN: each pub's bar-room keeps a food pile of the day's dish and a till its diners
 ; pay into, in place of a landlord's service - filled with the town, and every night again. Its dishes
@@ -168,7 +168,7 @@
               (then (create-entity pile ?bar): ?larder
                     (set-attr ?larder content-kind food)))
           (set-attr ?larder count k-venue-servings)
-          (set-attr ?larder dish (table-sample-weighted food_particulars particular draw))
+          (set-attr ?larder dish (table-sample-weighted food-particulars particular draw))
           (if (unsubstantial ?till)
               (then (create-entity pile ?bar): ?till
                     (set-attr ?till content-kind coin)

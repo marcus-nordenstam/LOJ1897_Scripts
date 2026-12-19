@@ -185,7 +185,7 @@ $day(DAY)
 
 
 ; A day to come, read forward from today: "tomorrow", "Friday" (the next Friday after today).
-:COMING_DAY
+:COMING-DAY
 
 "today"
 (days-hence 0)
@@ -205,12 +205,12 @@ $day(DAY)
 ; told time said bare, the production's own words placing it: $x(DEADLINE|/bare).
 :DEADLINE
 
-"$day(COMING_DAY)"
-$day(COMING_DAY)
+"$day(COMING-DAY)"
+$day(COMING-DAY)
 .
 
-"$day(COMING_DAY) $band(BAND)"
-(band-interval $day(COMING_DAY) $band(BAND))
+"$day(COMING-DAY) $band(BAND)"
+(band-interval $day(COMING-DAY) $band(BAND))
 .
 
 "tonight"

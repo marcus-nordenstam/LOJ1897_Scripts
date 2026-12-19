@@ -3,7 +3,7 @@
 ; unreachable kill onto a weaker innocent as a hurt; hurt reaches the victim and PUNCHes
 ; them senseless (knockout), never kills. Like the killing tasks, hurt is the actor's
 ; plan - the PUNCH blows are the (obs) witnessed violent acts that carry the blame, and
-; because a beater's PUNCH traces (/caused_by) to no assault on THEM, appraisal keeps its
+; because a beater's PUNCH traces (/caused-by) to no assault on THEM, appraisal keeps its
 ; wrong-act (the beater is blamed), whereas a defender's identical PUNCH is exonerated.
 ; The crime is recorded once the victim is beaten down.
 ; ----------------------------------------------------------------------------

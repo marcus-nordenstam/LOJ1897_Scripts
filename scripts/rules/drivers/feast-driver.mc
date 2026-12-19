@@ -17,11 +17,11 @@
       (effects (maintain-proposal {@self eat (meal-of-hour) (occasion-place-of ?occ)}
                                    /(activity (meal-at (meal-of-hour) (occasion-place-of ?occ))))))))
 
-; (meal-of-hour) - the kind of meal whose hours are on now, or not long over (household_meals); @nothing
+; (meal-of-hour) - the kind of meal whose hours are on now, or not long over (household-meals); @nothing
 ; between meals.
 (define-func meal-of-hour ()
   (bind @nothing ?moh-meal)
-  (for-each-row household_meals /(meal ?moh-kind) /(held-on ?moh-held-on) /(tail ?moh-tail)
+  (for-each-row household-meals /(meal ?moh-kind) /(held-on ?moh-held-on) /(tail ?moh-tail)
     (if (due ?moh-held-on 0 ?moh-tail)
         (then (bind ?moh-kind ?moh-meal) (break))))
   ?moh-meal)

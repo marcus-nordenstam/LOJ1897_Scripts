@@ -66,7 +66,7 @@ decoration told-by-you:
   scope: beat
   told:listener         -> "您跟我说过，"
   *                     -> ""
-decoration address_form:
+decoration address-form:
   position: vocative
   formality:deferential address:lord-vocative -> "，大人"
   formality:deferential address:lady-vocative -> "，夫人"

@@ -16,7 +16,7 @@
           (poll (talked-out ?talk ?part))
           (poll (not (obliger-waiting ?talk))))
     (declare-utility want default)
-    (effects (maintain-proposal {@self say-goodbye ?talk @nothing} /(caused_by ?part)
+    (effects (maintain-proposal {@self say-goodbye ?talk @nothing} /(caused-by ?part)
                                           /(activity ?talk)))))
 
 ; (obliger-waiting ?talk) - another participant of ?talk whose hail of @self obliges him and he took up

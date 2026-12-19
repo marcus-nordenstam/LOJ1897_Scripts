@@ -10,7 +10,7 @@
 ;  (and
 ;    (try
 ;      (belief {@self job ?}
-;                  -{@self QUIT-WORK /succ /(caused_by ?seek-appointment)}
+;                  -{@self QUIT-WORK /succ /(caused-by ?seek-appointment)}
 ;        (effects (maintain-proposal {@self QUIT-WORK}))))
 ;    (try
 ;      (belief -{@self job ?}

@@ -141,7 +141,7 @@
 
 ; Fatigue, the continuous physical tiredness state (0 rested .. 1 ready-for-bed,
 ; can exceed 1 when sleep is denied). Imperceptible: the mind knows its masked form,
-; sleepiness, only as the {@self alertness alert|tired|sleepy} band run_physiology
+; sleepiness, only as the {@self alertness alert|tired|sleepy} band run-physiology
 ; mints. The sleep act's completion reduces it (1/6 per hour slept), waking time
 ; accrues it.
 (.attr fatigue (.entity ^human) (.type float) (.range 0 2) (.flags imperceptible think-mutable) (.tar @excl))
@@ -153,7 +153,7 @@
 ; Hunger, the continuous physical need-to-eat state (0 just-ate .. 1 very
 ; hungry, can exceed 1 when meals are missed). Imperceptible, like fatigue: the
 ; mind knows its masked form, appetite, only as the {@self satiety sated|hungry|
-; famished} band run_physiology mints, and meal eligibility gates on that band.
+; famished} band run-physiology mints, and meal eligibility gates on that band.
 ; Waking AND sleeping time accrue it (you wake hungry); meal-act completions
 ; reduce it (meal size is authored in the meal events via set-attr). Meal UTILITY
 ; is proximity to the household mealtime, never hunger (tell-only comms plan,
@@ -162,24 +162,24 @@
 
 ; Adrenaline, the fight-or-flight surge (0 calm .. 1 full surge). Pumped to 1 by the
 ; fight / flee / scream acts and by being struck; decays back to 0 over ~1h of non-fight
-; acts (the post-fight crash). It MASKS the perceived physiological drives: the run_physiology
+; acts (the post-fight crash). It MASKS the perceived physiological drives: the run-physiology
 ; func derives sleepiness = fatigue*(1-adrenaline) and appetite = hunger*(1-adrenaline), so a
 ; combatant does not feel tired / hungry mid-fight and then crashes once it fades.
 (.attr adrenaline (.entity ^human) (.type float) (.range 0 1) (.flags imperceptible think-mutable) (.tar @excl))
 
 ; Sleepiness = the ADRENALINE-MASKED fatigue (raw fatigue is the untouched debt). Derived by the
-; run_physiology func; drops to ~0 during a fight, re-emerges at full on the crash. Imperceptible:
-; the mind knows it only as its {@self alertness <band>}, which run_physiology mints.
+; run-physiology func; drops to ~0 during a fight, re-emerges at full on the crash. Imperceptible:
+; the mind knows it only as its {@self alertness <band>}, which run-physiology mints.
 (.attr sleepiness (.entity ^human) (.type float) (.range 0 2) (.flags imperceptible think-mutable) (.tar @excl))
 ; The felt hurt of the body, 0 none .. 1 agony: a blow's sting (inflict-pain) fading toward the
-; ache of his unhealed wounds (run_physiology). Only its bearer feels it.
+; ache of his unhealed wounds (run-physiology). Only its bearer feels it.
 (.attr pain (.entity ^human) (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.flags think-mutable) (.tar @excl))
 ; The coin pile a man carries stowed about him: his carrying-cash-pile. Felt by him, unseen by others.
 (.attr carrying-cash-pile (.entity ^human) (.type entity) (.int-per feel) (.ext-per imperceptible))
 
 ; Appetite = the ADRENALINE-MASKED hunger (raw hunger is the untouched debt). Derived by the
-; run_physiology func; suppressed mid-fight. Imperceptible: the mind knows it only as its
-; {@self satiety <band>}, which run_physiology mints.
+; run-physiology func; suppressed mid-fight. Imperceptible: the mind knows it only as its
+; {@self satiety <band>}, which run-physiology mints.
 (.attr appetite (.entity ^human) (.type float) (.range 0 2) (.flags imperceptible think-mutable) (.tar @excl))
 
 ; The leisure drives (funcs/leisure-drives.mc), known to the mind only as its ease, stimulation
@@ -188,7 +188,7 @@
 (.attr tedium (.entity ^human) (.type float) (.range 0 1) (.flags imperceptible think-mutable) (.tar @excl))
 (.attr social-hunger (.entity ^human) (.type float) (.range -1 1) (.flags imperceptible think-mutable) (.tar @excl))
 
-; What he has drunk and not yet cleared, 0..1: DRINK adds to it, run_physiology clears it.
+; What he has drunk and not yet cleared, 0..1: DRINK adds to it, run-physiology clears it.
 (.attr intoxication (.entity ^human-npc) (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.flags think-mutable continuous) (.tar @excl) (.belief-timeout 2 h))
 
 ; Gambling addiction, 0..1 (1 = morbidly addicted) - a behavioural addiction,

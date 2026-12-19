@@ -19,9 +19,9 @@
   (any {@self age ?age})
   (if (>= ?age k-founding-head-age-min)
     (then
-      (bind (headless-charter-for-self public_orgs) ?sfh-art)
+      (bind (headless-charter-for-self public-orgs) ?sfh-art)
       (if (not (substantial ?sfh-art))
-        (then (bind (headless-charter-for-self cornerstone_businesses) ?sfh-art)))
+        (then (bind (headless-charter-for-self cornerstone-businesses) ?sfh-art)))
       (if (substantial ?sfh-art)
         (then (take-up-charter ?sfh-art (charter-head-pos ?sfh-art))))))
   (exit-mind))
@@ -47,9 +47,9 @@
 
 ; charter-head-pos ?art - the head's job for the org kind ?art charters.
 (define-func charter-head-pos (?art)
-  (doc-table-match (attr ?art writing) articles_doc_table /(org-kind ?chp-kind))
-  (cond (case (table-match public_orgs kind ?chp-kind head-pos ?chp-hp) ?chp-hp)
-        (case (table-match cornerstone_businesses kind ?chp-kind head-pos ?chp-cb) ?chp-cb)
+  (doc-table-match (attr ?art writing) articles-doc-table /(org-kind ?chp-kind))
+  (cond (case (table-match public-orgs kind ?chp-kind head-pos ?chp-hp) ?chp-hp)
+        (case (table-match cornerstone-businesses kind ?chp-kind head-pos ?chp-cb) ?chp-cb)
         (else @nothing)))
 
 ; take-up-charter - @self heads an org the town already chartered: the premises, articles and
@@ -63,7 +63,7 @@
   (check (substantial ?tuc-reg))
   (take-premises ?tuc-wp)
   (name @self): ?tuc-name
-  (add-table-entry ?art (table-entry articles_doc_table owners
+  (add-table-entry ?art (table-entry articles-doc-table owners
                           [[owner ?tuc-name] [is-org @false] [struck @false]]))
   (seat-org-head ?art ?tuc-wp ?tuc-reg ?head-role))
 
@@ -72,7 +72,7 @@
 (define-func join-parishes ()
   (bind @nothing ?jp-art)
   (for-each ?art (env-entities articles-of-incorporation)
-    (doc-table-match (attr ?art writing) articles_doc_table /(org-kind ?jp-kind))
+    (doc-table-match (attr ?art writing) articles-doc-table /(org-kind ?jp-kind))
     (if (is-a ?jp-kind church-org)
         (then
           (bind ?art ?jp-art)
@@ -133,7 +133,7 @@
 (define-func articles-register (?art)
   (bind @nothing ?found)
   (articles-premises ?art): ?ar-wp
-  (doc-table-match (attr ?art writing) articles_doc_table /(org-name ?ar-name) /(register ?ar-kind))
+  (doc-table-match (attr ?art writing) articles-doc-table /(org-name ?ar-name) /(register ?ar-kind))
   (for-each ?book (env-entities ?ar-kind)
     (if (and (= (attr ?book title) ?ar-name)
              (or (spatial ?book building ?ar-wp /env) (spatial ?book unit ?ar-wp /env)))

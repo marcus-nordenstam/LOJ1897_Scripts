@@ -17,12 +17,12 @@
 "그것"      ?_it    :: case:subject realize-only .
 "거기"      ?_it    :: case:object realize-only .
 
-"그녀"      ?_third_f   :: agree:f realize-only .
-"그"        ?_third_m   :: agree:m realize-only .
-"그들"      ?_third_s   :: agree:pl realize-only .
-"그녀"      ?_third_fo  :: agree:f  .
-"그"        ?_third_mo  :: agree:m  .
-"그들"      ?_third_o   :: agree:pl .
-"그녀의"   ?_third_f   :: agree:f case:possessive realize-only .
-"그의"     ?_third_m   :: agree:m case:possessive realize-only .
-"그들의"   ?_third_s   :: agree:pl case:possessive realize-only .
+"그녀"      ?_third-f   :: agree:f realize-only .
+"그"        ?_third-m   :: agree:m realize-only .
+"그들"      ?_third-s   :: agree:pl realize-only .
+"그녀"      ?_third-fo  :: agree:f  .
+"그"        ?_third-mo  :: agree:m  .
+"그들"      ?_third-o   :: agree:pl .
+"그녀의"   ?_third-f   :: agree:f case:possessive realize-only .
+"그의"     ?_third-m   :: agree:m case:possessive realize-only .
+"그들의"   ?_third-s   :: agree:pl case:possessive realize-only .

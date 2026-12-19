@@ -19,15 +19,15 @@
 "ça"        ?_it    .
 "là"        ?_it    :: case:object realize-only .
 
-"elle"   ?_third_f   :: agree:f  .
-"il"     ?_third_m   :: agree:m  .
-"ils"    ?_third_s   :: agree:pl .
-"elle"   ?_third_fo  :: agree:f  .
-"lui"    ?_third_mo  :: agree:m  .
-"eux"    ?_third_o   :: agree:pl .
-"la"     ?_third_fo  :: agree:f parse-only  .
-"le"     ?_third_mo  :: agree:m parse-only  .
-"les"    ?_third_o   :: agree:pl parse-only .
-"son"    ?_third_f   :: agree:f case:possessive realize-only .
-"son"    ?_third_m   :: agree:m case:possessive realize-only .
-"leur"   ?_third_s   :: agree:pl case:possessive realize-only .
+"elle"   ?_third-f   :: agree:f  .
+"il"     ?_third-m   :: agree:m  .
+"ils"    ?_third-s   :: agree:pl .
+"elle"   ?_third-fo  :: agree:f  .
+"lui"    ?_third-mo  :: agree:m  .
+"eux"    ?_third-o   :: agree:pl .
+"la"     ?_third-fo  :: agree:f parse-only  .
+"le"     ?_third-mo  :: agree:m parse-only  .
+"les"    ?_third-o   :: agree:pl parse-only .
+"son"    ?_third-f   :: agree:f case:possessive realize-only .
+"son"    ?_third-m   :: agree:m case:possessive realize-only .
+"leur"   ?_third-s   :: agree:pl case:possessive realize-only .

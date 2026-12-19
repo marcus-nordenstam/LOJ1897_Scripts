@@ -3,8 +3,8 @@
 
 
 ; A question is said bare, "Which Tom?"; the wrapped forms after it are how it may also be heard.
-"$qs_phrase(QSP) ++?"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP) ++?"
+(qs $qs-phrase(QSP))
 .
 
 ; A question put inside a wrapper - "could you tell me what your name is", "do you know who
@@ -16,8 +16,8 @@
 :: elaborated
 .
 
-"#ask-wrapper ++, $qs_phrase(QSP) ++?"
-(qs $qs_phrase(QSP))
+"#ask-wrapper ++, $qs-phrase(QSP) ++?"
+(qs $qs-phrase(QSP))
 :: elaborated
 .
 
@@ -32,31 +32,31 @@
 ; All forms route to (formulaic probe <kind>) which the receiver mind's
 ; .mc rules pattern-match to drive elaboration.
 
-"more about $probe_word(KIND)"
-(qs (probe-about $probe_word(KIND)))
+"more about $probe-word(KIND)"
+(qs (probe-about $probe-word(KIND)))
 .
 
-"tell me more about $probe_word(KIND)"
-(qs (probe-about $probe_word(KIND)))
+"tell me more about $probe-word(KIND)"
+(qs (probe-about $probe-word(KIND)))
 .
 
-"what about $probe_word(KIND)"
-(qs (probe-about $probe_word(KIND)))
+"what about $probe-word(KIND)"
+(qs (probe-about $probe-word(KIND)))
 .
 
 ; Any bare question-phrase asked directly - "what is your name", "who is your
 ; mother", "what is your age", etc. - with no wrapper and no enclosing parens.
 ; Wraps the QSP in qs so the SAY ships a question payload, which the hearer's
 ; respond task answers (rules/tasks/respond-task.mc).
-"$qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 .
 
 
 :QSP
 
 ; A question is written ONCE for every asker: $who(POSS) is "your" / "my" / "John's" (?_you /
-; ?_I / the named person, NounPhrases.mgr), $who(Q_NP) is "you" / "I" / "John". Where the verb
+; ?_I / the named person, NounPhrases.mgr), $who(Q-NP) is "you" / "I" / "John". Where the verb
 ; sets the tense, $verb(VERB|be) / $verb(VERB|do) recovers it from "is" / "was", "do" / "did"
 ; and the MC says /ever; where the belief's tense is fixed (/pres age, /pres birth-date), the
 ; verb forms are literal and only the asker folds.
@@ -81,14 +81,14 @@
 :: realize-only
 .
 ; How a man looks, as the answerer saw him: "The light was dim, but I could make out that he was tall."
-"describe $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"describe $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 .
-"what did $who(Q_NP) look like"
-(looks-teller ?_I $who(Q_NP))
+"what did $who(Q-NP) look like"
+(looks-teller ?_I $who(Q-NP))
 .
-"#description-ask a description of $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"#description-ask a description of $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 :: parse-only
 .
 
@@ -104,8 +104,8 @@
 
 ; What the answerer may tell of a man: his facts a description says, "He is a shop clerk at Brady
 ; Provisions, and he is English".
-"tell me about $np(Q_NP)"
-(tell-about $np(Q_NP) ?_I)
+"tell me about $np(Q-NP)"
+(tell-about $np(Q-NP) ?_I)
 .
 
 ; What the asker meant by a then, there, he, she or it his line left without one: the time, place or
@@ -182,48 +182,48 @@
 ;   [a b c] - one or more real targets, rendered Oxford-comma style.
 ; All three flow through utterable_msg's list-recurse and the Oxford-comma
 ; list printer (see Src/Lib/Mental/Knowledge/List/List.cc).
-"who are $who(POSS) $rel_plur(RELP)"
-(who-all-related $who(POSS) $rel_plur(RELP) (/ever))
+"who are $who(POSS) $rel-plur(RELP)"
+(who-all-related $who(POSS) $rel-plur(RELP) (/ever))
 .
-"who were $who(POSS) $rel_plur(RELP)"
-(who-all-related $who(POSS) $rel_plur(RELP) (/past))
+"who were $who(POSS) $rel-plur(RELP)"
+(who-all-related $who(POSS) $rel-plur(RELP) (/past))
 .
 
-"where $verb(VERB|do) $who(Q_NP) live"
-(where-home $who(Q_NP) $verb(VERB|do))
+"where $verb(VERB|do) $who(Q-NP) live"
+(where-home $who(Q-NP) $verb(VERB|do))
 .
 
 ; When an occasion is held, as the one asked knows it: a meal at a home, or one he knows of.
-"when is $what(NP) at $where(Q_NP)"
-(when-held <occasion-at $what(NP) $where(Q_NP)>)
+"when is $what(NP) at $where(Q-NP)"
+(when-held <occasion-at $what(NP) $where(Q-NP)>)
 .
 "when is $what(NP)"
 (when-held $what(NP))
 .
 
 ; birth date
-"when [was|were] $who(Q_NP) born"
-(when-born $who(Q_NP))
+"when [was|were] $who(Q-NP) born"
+(when-born $who(Q-NP))
 .
-"what year [was|were] $who(Q_NP) born"
-(when-born $who(Q_NP))
+"what year [was|were] $who(Q-NP) born"
+(when-born $who(Q-NP))
 .
 
 ; age - derivative belief, computed on demand from birth-date by
 ; reasoning/age.mc when (any ...) finds no matching age belief.
-"how old $verb(VERB|be) $who(Q_NP)"
-(how-old $who(Q_NP))
+"how old $verb(VERB|be) $who(Q-NP)"
+(how-old $who(Q-NP))
 .
 "what $verb(VERB|be) $who(POSS) age"
 (how-old $who(POSS))
 .
 
 ; alive / dead
-"$verb(VERB|be) $who(Q_NP) alive"
-(is-in-condition $who(Q_NP) alive)
+"$verb(VERB|be) $who(Q-NP) alive"
+(is-in-condition $who(Q-NP) alive)
 .
-"$verb(VERB|be) $who(Q_NP) dead"
-(is-in-condition $who(Q_NP) dead)
+"$verb(VERB|be) $who(Q-NP) dead"
+(is-in-condition $who(Q-NP) dead)
 .
 
 ; When an episode he was told began, of no time or of one only before the line: "When was it that
@@ -233,75 +233,75 @@
 .
 
 ; date of death
-"when did $person(Q_NP) die"
-(when-died $person(Q_NP))
+"when did $person(Q-NP) die"
+(when-died $person(Q-NP))
 .
-"what year did $person(Q_NP) die"
-(when-died $person(Q_NP))
+"what year did $person(Q-NP) die"
+(when-died $person(Q-NP))
 .
 
 ; whereabouts on the night of a crime - the alibi question (where-was-band-of, funcs/witness.mc):
 ; the space of the answerer's latest begun episode in that part of the day the victim died.
 ; No memory -> @unknown ("I don't know"). The answerer is ?_you (the suspect
 ; being questioned).
-"where were you the night $person(Q_NP) [was #kill-verb|died]"
-(where-was-band-of ?_you <dead $person(Q_NP)>:@o night)
+"where were you the night $person(Q-NP) [was #kill-verb|died]"
+(where-was-band-of ?_you <dead $person(Q-NP)>:@o night)
 .
 
 ; specific interest (do you like X)
-"$verb(VERB|do) $who(Q_NP) like $thing(KIND)"
-(is-interested-in $who(Q_NP) $thing(KIND))
+"$verb(VERB|do) $who(Q-NP) like $thing(KIND)"
+(is-interested-in $who(Q-NP) $thing(KIND))
 .
 
 ; nationality
 "what $verb(VERB|be) $who(POSS) nationality"
 (what-nationality $who(POSS))
 .
-"what nationality $verb(VERB|be) $who(Q_NP)"
-(what-nationality $who(Q_NP))
+"what nationality $verb(VERB|be) $who(Q-NP)"
+(what-nationality $who(Q-NP))
 .
-"where $verb(VERB|be) $who(Q_NP) from"
-(what-nationality $who(Q_NP))
+"where $verb(VERB|be) $who(Q-NP) from"
+(what-nationality $who(Q-NP))
 .
-"where $verb(VERB|do) $who(Q_NP) come from"
-(what-nationality $who(Q_NP))
+"where $verb(VERB|do) $who(Q-NP) come from"
+(what-nationality $who(Q-NP))
 .
 
 ; social class
 "what $verb(VERB|be) $who(POSS) social class"
 (what-class $who(POSS))
 .
-"what [social |] class $verb(VERB|be) $who(Q_NP)"
-(what-class $who(Q_NP))
+"what [social |] class $verb(VERB|be) $who(Q-NP)"
+(what-class $who(Q-NP))
 .
-"what social class $verb(VERB|do) $who(Q_NP) belong to"
-(what-class $who(Q_NP))
+"what social class $verb(VERB|do) $who(Q-NP) belong to"
+(what-class $who(Q-NP))
 .
 "what social class do you consider yourself part of"
 (what-class ?_you)
 .
 
-"who $np(Q_DESC_NP) is"
-(what-name $np(Q_DESC_NP) (/pres))
+"who $np(Q-DESC-NP) is"
+(what-name $np(Q-DESC-NP) (/pres))
 .
-"who $np(Q_NP) was"
-(what-name $np(Q_NP) (/past))
+"who $np(Q-NP) was"
+(what-name $np(Q-NP) (/past))
 .
-"who is $np(Q_DESC_NP)"
-(what-name $np(Q_DESC_NP) (/pres))
+"who is $np(Q-DESC-NP)"
+(what-name $np(Q-DESC-NP) (/pres))
 .
-"who was $np(Q_NP)"
-(what-name $np(Q_NP) (/past))
+"who was $np(Q-NP)"
+(what-name $np(Q-NP) (/past))
 .
-"can you identify $np(Q_NP)"
-(what-name $np(Q_NP) (/pres))
+"can you identify $np(Q-NP)"
+(what-name $np(Q-NP) (/pres))
 .
 
 
 ; =============================================================================
 ; DETECTIVE-INTERROGATION QUESTION PACK (questionnaire.txt categories)
 ; -----------------------------------------------------------------------------
-; All entries below are :QSP forms - the top-level "$qs_phrase(QSP)" router
+; All entries below are :QSP forms - the top-level "$qs-phrase(QSP)" router
 ; (above) wraps any of them in (qs ...) so the player's SAY ships a question
 ; payload, which the hearer's respond task evaluates against his own beliefs.
 ; Each question carries several surface phrasings, blunt -> eloquent, so the
@@ -315,7 +315,7 @@
 ;   ( every { S /ever LABEL ? } ).target  -> Oxford-comma enumeration
 ;   ( prob { S /pres LABEL <arg> } )       -> Yes / No  (renders @true/@false)
 ;   ( none { S /pres LABEL @true } )       -> Yes when NO such belief (alive)
-; Subjects: ?_you = the witness answering about themselves; $person(Q_NP) = a
+; Subjects: ?_you = the witness answering about themselves; $person(Q-NP) = a
 ; third party (the victim, a neighbour); answers about others are bounded by
 ; the believe_about disclosure ceiling - the witness can only answer what it
 ; actually holds.
@@ -335,11 +335,11 @@
 "what $verb(VERB|be) $who(POSS) full name"
 (what-name $who(POSS) $verb(VERB|be))
 .
-"by what name $verb(VERB|be) $who(Q_NP) known"
-(what-name $who(Q_NP) $verb(VERB|be))
+"by what name $verb(VERB|be) $who(Q-NP) known"
+(what-name $who(Q-NP) $verb(VERB|be))
 .
-"what $verb(VERB|be) $who(Q_NP) called"
-(what-name $who(Q_NP) $verb(VERB|be))
+"what $verb(VERB|be) $who(Q-NP) called"
+(what-name $who(Q-NP) $verb(VERB|be))
 .
 "have you ever [gone by|used] another name"
 (what-name ?_you (/past))
@@ -348,21 +348,21 @@
 (what-name ?_you (/past))
 .
 
-"$verb(VERB|be) $who(Q_NP) interested in religion"
-(is-interested-in $who(Q_NP) religion)
+"$verb(VERB|be) $who(Q-NP) interested in religion"
+(is-interested-in $who(Q-NP) religion)
 .
 "what $verb(VERB|be) $who(POSS) [religion|faith]"
 (is-interested-in $who(POSS) religion)
 .
-"what faith $verb(VERB|be) $who(Q_NP)"
-(is-interested-in $who(Q_NP) religion)
+"what faith $verb(VERB|be) $who(Q-NP)"
+(is-interested-in $who(Q-NP) religion)
 .
 
 
 ; --- 1b. MARRIAGE / CHILDREN -------------------------------------------------
 
-"$verb(VERB|be) $who(Q_NP) married"
-(is-married $who(Q_NP) (/pres))
+"$verb(VERB|be) $who(Q-NP) married"
+(is-married $who(Q-NP) (/pres))
 .
 "have you a #spouse-noun"
 (is-married ?_you (/pres))
@@ -377,8 +377,8 @@
 (who-related $who(POSS) spouse (/pres))
 .
 
-"$verb(VERB|do) $who(Q_NP) have [any |] children"
-(has-children $who(Q_NP))
+"$verb(VERB|do) $who(Q-NP) have [any |] children"
+(has-children $who(Q-NP))
 .
 "have you [any |] children"
 (has-children ?_you)
@@ -438,36 +438,36 @@
 
 ; --- 4. PROFESSIONAL LIFE ----------------------------------------------------
 
-"what $verb(VERB|do) $who(Q_NP) do [for a living|]"
-(what-job $who(Q_NP))
+"what $verb(VERB|do) $who(Q-NP) do [for a living|]"
+(what-job $who(Q-NP))
 .
 "what $verb(VERB|be) $who(POSS) #job-noun"
 (what-job $who(POSS))
 .
-"how $verb(VERB|do) $who(Q_NP) #living-verb $who(POSS) living"
-(what-job $who(Q_NP))
+"how $verb(VERB|do) $who(Q-NP) #living-verb $who(POSS) living"
+(what-job $who(Q-NP))
 .
-"by what #job-noun $verb(VERB|do) $who(Q_NP) #living-verb $who(POSS) living"
-(what-job $who(Q_NP))
+"by what #job-noun $verb(VERB|do) $who(Q-NP) #living-verb $who(POSS) living"
+(what-job $who(Q-NP))
 .
 "what do you like to do"
 (what-interests ?_you)
 .
-"what $verb(VERB|do) $who(Q_NP) like to do"
-(what-interests $who(Q_NP))
+"what $verb(VERB|do) $who(Q-NP) like to do"
+(what-interests $who(Q-NP))
 .
 
-"who employs $who(Q_NP)"
-(who-employs $who(Q_NP) (/pres))
+"who employs $who(Q-NP)"
+(who-employs $who(Q-NP) (/pres))
 .
 "who $verb(VERB|be) $who(POSS) employer"
 (who-employs $who(POSS) (/pres))
 .
-"who $verb(VERB|do) $who(Q_NP) work for"
-(who-employs $who(Q_NP) (/pres))
+"who $verb(VERB|do) $who(Q-NP) work for"
+(who-employs $who(Q-NP) (/pres))
 .
-"in whose service $verb(VERB|be) $who(Q_NP)"
-(who-employs $who(Q_NP) (/pres))
+"in whose service $verb(VERB|be) $who(Q-NP)"
+(who-employs $who(Q-NP) (/pres))
 .
 
 "[have you ever had another position|have you worked elsewhere]"
@@ -490,20 +490,20 @@
 "[who do you owe money to|to whom are you indebted|whom do you owe money to]"
 (who-owed ?_you)
 .
-"do you owe $person(Q_NP) money"
-(owes ?_you $person(Q_NP))
+"do you owe $person(Q-NP) money"
+(owes ?_you $person(Q-NP))
 .
-"did you owe $person(Q_NP) money"
-(owes ?_you $person(Q_NP))
+"did you owe $person(Q-NP) money"
+(owes ?_you $person(Q-NP))
 .
-"[does|did] $person(Q_NP) owe [anyone|anybody] money"
-(owes $person(Q_NP) ?)
+"[does|did] $person(Q-NP) owe [anyone|anybody] money"
+(owes $person(Q-NP) ?)
 .
-"[is|was] $person(Q_NP) in debt"
-(owes $person(Q_NP) ?)
+"[is|was] $person(Q-NP) in debt"
+(owes $person(Q-NP) ?)
 .
-"[who|whom] [does|did] $person(Q_NP) owe money to"
-(who-owed $person(Q_NP))
+"[who|whom] [does|did] $person(Q-NP) owe money to"
+(who-owed $person(Q-NP))
 .
 
 "does anyone owe you money"
@@ -512,8 +512,8 @@
 "who owes you money"
 (who-owes ?_you)
 .
-"does $person(Q_NP) owe you money"
-(owes $person(Q_NP) ?_you)
+"does $person(Q-NP) owe you money"
+(owes $person(Q-NP) ?_you)
 .
 
 ; FLAG: absolute wealth ("how much money do you possess") would sum the counts
@@ -549,8 +549,8 @@
 "what clubs do you belong to"
 (what-memberships ?_you)
 .
-"are you a member of $np(Q_NP)"
-(is-member ?_you $np(Q_NP))
+"are you a member of $np(Q-NP)"
+(is-member ?_you $np(Q-NP))
 .
 
 ; FLAG: day-of-week / time-of-day routine ("what do you do on Sundays",
@@ -561,38 +561,38 @@
 ; --- 7. SOCIAL NETWORK -------------------------------------------------------
 
 ; (kinship "who are your friends" already covered by the RELP set.)
-"do you trust $person(Q_NP)"
-(trusts ?_you $person(Q_NP))
+"do you trust $person(Q-NP)"
+(trusts ?_you $person(Q-NP))
 .
-"can $person(Q_NP) be trusted"
-(is-honest $person(Q_NP))
+"can $person(Q-NP) be trusted"
+(is-honest $person(Q-NP))
 .
-"do you distrust $person(Q_NP)"
-(distrusts ?_you $person(Q_NP))
+"do you distrust $person(Q-NP)"
+(distrusts ?_you $person(Q-NP))
 .
-"what did you think of $person(Q_NP)"
-(thought-of ?_you $person(Q_NP))
+"what did you think of $person(Q-NP)"
+(thought-of ?_you $person(Q-NP))
 .
-"do you like $person(Q_NP)"
-(likes ?_you $person(Q_NP))
+"do you like $person(Q-NP)"
+(likes ?_you $person(Q-NP))
 .
-"do you dislike $person(Q_NP)"
-(dislikes ?_you $person(Q_NP))
+"do you dislike $person(Q-NP)"
+(dislikes ?_you $person(Q-NP))
 .
-"do you admire $person(Q_NP)"
-(admires ?_you $person(Q_NP))
+"do you admire $person(Q-NP)"
+(admires ?_you $person(Q-NP))
 .
-"do you despise $person(Q_NP)"
-(despises ?_you $person(Q_NP))
+"do you despise $person(Q-NP)"
+(despises ?_you $person(Q-NP))
 .
-"do you rely on $person(Q_NP)"
-(relies-on ?_you $person(Q_NP))
+"do you rely on $person(Q-NP)"
+(relies-on ?_you $person(Q-NP))
 .
-"is $person(Q_NP) a friend of yours"
-(is-friend-of ?_you $person(Q_NP))
+"is $person(Q-NP) a friend of yours"
+(is-friend-of ?_you $person(Q-NP))
 .
-"are you acquainted with $person(Q_NP)"
-(is-acquainted ?_you $person(Q_NP))
+"are you acquainted with $person(Q-NP)"
+(is-acquainted ?_you $person(Q-NP))
 .
 "[who|whom] do you [trust|trust most|rely on]"
 (who-trusted ?_you)
@@ -607,8 +607,8 @@
 "who do you fancy"
 (who-fancied ?_you)
 .
-"do you fancy $person(Q_NP)"
-(fancies ?_you $person(Q_NP))
+"do you fancy $person(Q-NP)"
+(fancies ?_you $person(Q-NP))
 .
 "[have you ever been engaged|were you ever engaged]"
 (is-betrothed ?_you (/past))
@@ -622,14 +622,14 @@
 "[do you have a lover|have you a lover|have you got a lover]"
 (has-lover ?_you)
 .
-"did you love $person(Q_NP)"
-(loves ?_you $person(Q_NP) (/past))
+"did you love $person(Q-NP)"
+(loves ?_you $person(Q-NP) (/past))
 .
-"do you love $person(Q_NP)"
-(loves ?_you $person(Q_NP) (/pres))
+"do you love $person(Q-NP)"
+(loves ?_you $person(Q-NP) (/pres))
 .
-"were you jealous of $person(Q_NP)"
-(feels ?_you jealousy $person(Q_NP) (/ever))
+"were you jealous of $person(Q-NP)"
+(feels ?_you jealousy $person(Q-NP) (/ever))
 .
 
 
@@ -638,32 +638,32 @@
 ; "did you know X" asks how he knew him: the bond he held, kin or other (how-known); the
 ; bond-specific forms below ask each bond.
 "are you acquainted with the deceased"
-(is-acquainted ?_you $person(Q_NP))
+(is-acquainted ?_you $person(Q-NP))
 .
-"did you know $person(Q_NP)"
-(how-known ?_you $person(Q_NP))
+"did you know $person(Q-NP)"
+(how-known ?_you $person(Q-NP))
 .
-"were you a friend of $person(Q_NP)"
-(is-friend-of ?_you $person(Q_NP))
+"were you a friend of $person(Q-NP)"
+(is-friend-of ?_you $person(Q-NP))
 .
-"did you get on with $person(Q_NP)"
-(is-friend-of ?_you $person(Q_NP))
+"did you get on with $person(Q-NP)"
+(is-friend-of ?_you $person(Q-NP))
 .
-"were you afraid of $person(Q_NP)"
-(feels ?_you fear $person(Q_NP) (/ever))
+"were you afraid of $person(Q-NP)"
+(feels ?_you fear $person(Q-NP) (/ever))
 .
 
 
 ; --- 12. CHARACTER & REPUTATION (of a third party) --------------------------
 
-"what is $person(Q_NP) ++'s reputation"
-(what-repute $person(Q_NP))
+"what is $person(Q-NP) ++'s reputation"
+(what-repute $person(Q-NP))
 .
-"what sort of person is $person(Q_NP)"
-(what-repute $person(Q_NP))
+"what sort of person is $person(Q-NP)"
+(what-repute $person(Q-NP))
 .
-"is $person(Q_NP) [respectable|well thought of]"
-(is-respectable $person(Q_NP))
+"is $person(Q-NP) [respectable|well thought of]"
+(is-respectable $person(Q-NP))
 .
 
 
@@ -687,28 +687,28 @@
 "who wrote $doc(NP)"
 (who-wrote $doc(NP))
 .
-"did you steal from $person(Q_NP)"
-(stole ?_you $person(Q_NP))
+"did you steal from $person(Q-NP)"
+(stole ?_you $person(Q-NP))
 .
 "[have you ever killed anyone|did you ever kill anyone|have you killed anybody|have you ever killed a man]"
 (killed ?_you ?)
 .
-"did you kill $person(Q_NP)"
-(killed ?_you $person(Q_NP))
+"did you kill $person(Q-NP)"
+(killed ?_you $person(Q-NP))
 .
 "who do you [suspect|think did it|believe is guilty|think did the murder]"
 (who-suspected ?_you)
 .
 ; Who killed a man, as he holds it - asked plainly or of what he thinks, which is the same question.
-"who [killed|murdered] $person(Q_NP)"
-(who-killed ?_I $person(Q_NP))
+"who [killed|murdered] $person(Q-NP)"
+(who-killed ?_I $person(Q-NP))
 .
-"who do you [think|believe|reckon|suppose] [killed|murdered] $person(Q_NP)"
-(who-killed ?_I $person(Q_NP))
+"who do you [think|believe|reckon|suppose] [killed|murdered] $person(Q-NP)"
+(who-killed ?_I $person(Q-NP))
 :: parse-only
 .
-"do you suspect $person(Q_NP)"
-(suspects ?_you $person(Q_NP))
+"do you suspect $person(Q-NP)"
+(suspects ?_you $person(Q-NP))
 .
 
 ; FLAG: arrest / trial / imprisonment are NOT represented (hsim runs no
@@ -720,20 +720,20 @@
 "are you [afraid|scared|frightened]"
 (feels ?_you fear ? (/pres))
 .
-"are you afraid of $person(Q_NP)"
-(feels ?_you fear $person(Q_NP) (/pres))
+"are you afraid of $person(Q-NP)"
+(feels ?_you fear $person(Q-NP) (/pres))
 .
 "are you [angry|cross]"
 (feels ?_you anger ? (/pres))
 .
-"are you angry with $person(Q_NP)"
-(feels ?_you anger $person(Q_NP) (/pres))
+"are you angry with $person(Q-NP)"
+(feels ?_you anger $person(Q-NP) (/pres))
 .
 "are you grieving"
 (feels ?_you grief ? (/pres))
 .
-"do you grieve for $person(Q_NP)"
-(feels ?_you grief $person(Q_NP) (/pres))
+"do you grieve for $person(Q-NP)"
+(feels ?_you grief $person(Q-NP) (/pres))
 .
 "do you feel guilty"
 (feels ?_you guilt ? (/pres))
@@ -741,25 +741,25 @@
 
 ; FLAG: "why are you upset / why were you angry / why did you fear him" needs
 ; WH-why parsing (discourse_planner: why-questions are unsupported) normalised
-; onto a cause predicate. Truly-new work; the cause chain exists (/caused_by).
+; onto a cause predicate. Truly-new work; the cause chain exists (/caused-by).
 
 
 ; --- 10. ALIBI (extends the crime-night set already above) -------------------
 
-"can you account for your whereabouts the night $person(Q_NP) died"
-(where-was-band-of ?_you <dead $person(Q_NP)>:@o night)
+"can you account for your whereabouts the night $person(Q-NP) died"
+(where-was-band-of ?_you <dead $person(Q-NP)>:@o night)
 .
-"where were you the morning $person(Q_NP) was #kill-verb"
-(where-was-band-of ?_you <dead $person(Q_NP)>:@o morning)
+"where were you the morning $person(Q-NP) was #kill-verb"
+(where-was-band-of ?_you <dead $person(Q-NP)>:@o morning)
 .
 
 ; Where a man was at a time the asker names (Times.mgr): "where were you at nine last night",
 ; "where was John yesterday morning".
-"where $verb(VERB|be) $who(Q_NP) $when(WHEN)"
-(where-was $who(Q_NP) $when(WHEN))
+"where $verb(VERB|be) $who(Q-NP) $when(WHEN)"
+(where-was $who(Q-NP) $when(WHEN))
 .
-"where did $who(Q_NP) [go|spend] $when(WHEN)"
-(where-was $who(Q_NP) $when(WHEN))
+"where did $who(Q-NP) [go|spend] $when(WHEN)"
+(where-was $who(Q-NP) $when(WHEN))
 .
 "[can|could] you account for $who(POSS) whereabouts $when(WHEN)"
 (where-was $who(POSS) $when(WHEN))
@@ -767,8 +767,8 @@
 
 ; Whether a man was at a place at a time the asker names: "was he in Kilkenny on Sunday", held of any
 ; place within it.
-"$verb(VERB|be) $who(Q_NP) $where(AT_PLACE) $when(WHEN)"
-(was-at $who(Q_NP) $where(AT_PLACE) $when(WHEN) ?_I)
+"$verb(VERB|be) $who(Q-NP) $where(AT-PLACE) $when(WHEN)"
+(was-at $who(Q-NP) $where(AT-PLACE) $when(WHEN) ?_I)
 .
 
 ; Who was with him, when he left, what he did next: at the time the talk is about (?_then, the last
@@ -799,17 +799,17 @@
 "what did you see [there|]"
 (what-seen ?_I ?_there ?_then)
 .
-"what was $who(Q_NP) doing $when(WHEN)"
-(what-done ?_I $who(Q_NP) $when(WHEN) (/(verb-aspect progressive)))
+"what was $who(Q-NP) doing $when(WHEN)"
+(what-done ?_I $who(Q-NP) $when(WHEN) (/(verb-aspect progressive)))
 .
-"what was $who(Q_NP) doing"
-(what-done ?_I $who(Q_NP) ?_then (/(verb-aspect progressive)))
+"what was $who(Q-NP) doing"
+(what-done ?_I $who(Q-NP) ?_then (/(verb-aspect progressive)))
 .
-"what did $who(Q_NP) do $when(WHEN)"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"what did $who(Q-NP) do $when(WHEN)"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"what did $who(Q_NP) do"
-(what-done ?_I $who(Q_NP) ?_then [])
+"what did $who(Q-NP) do"
+(what-done ?_I $who(Q-NP) ?_then [])
 .
 ; How he knows what "that" states, the line last said in the talk that asserted something: who told
 ; him, or that he saw it himself.
@@ -840,14 +840,14 @@
 ; --- 11. WITNESS: what a man had on --------------------------------------------
 ; Whatever the man saw him wearing at the time asked about (?_then when the question names none):
 ; the articles, each a kind; "what was on his head" narrows to the part an article is worn on.
-"what $verb(VERB|be) $who(Q_NP) wearing $when(WHEN)"
-(what-worn $who(Q_NP) $when(WHEN))
+"what $verb(VERB|be) $who(Q-NP) wearing $when(WHEN)"
+(what-worn $who(Q-NP) $when(WHEN))
 .
-"what was $who(Q_NP) wearing"
-(what-worn $who(Q_NP) ?_then)
+"what was $who(Q-NP) wearing"
+(what-worn $who(Q-NP) ?_then)
 .
-"what is $who(Q_NP) wearing"
-(what-worn-now $who(Q_NP))
+"what is $who(Q-NP) wearing"
+(what-worn-now $who(Q-NP))
 .
 "what was on $who(POSS) $part(KIND|/(isa body-part)) $when(WHEN)"
 (what-worn-on $who(POSS) $part(KIND|/(isa body-part)) $when(WHEN))
@@ -855,20 +855,20 @@
 "what was on $who(POSS) $part(KIND|/(isa body-part))"
 (what-worn-on $who(POSS) $part(KIND|/(isa body-part)) ?_then)
 .
-"was $who(Q_NP) wearing a $article(KIND|/(isa prop)) $when(WHEN)"
-(was-wearing $who(Q_NP) $article(KIND|/(isa prop)) $when(WHEN))
+"was $who(Q-NP) wearing a $article(KIND|/(isa prop)) $when(WHEN)"
+(was-wearing $who(Q-NP) $article(KIND|/(isa prop)) $when(WHEN))
 .
-"was $who(Q_NP) wearing a $article(KIND|/(isa prop))"
-(was-wearing $who(Q_NP) $article(KIND|/(isa prop)) ?_then)
+"was $who(Q-NP) wearing a $article(KIND|/(isa prop))"
+(was-wearing $who(Q-NP) $article(KIND|/(isa prop)) ?_then)
 .
 ; Whether a door or window stood open: any of the ones out of a place - the one named, else the place
 ; the talk is about, its there ("were any windows open in this room", "was a door open at three") - or
 ; the one asked of ("was the window open", "is it open").
-"was [a|any] $kind(KIND|/(isa movable-barrier)) open in $place(Q_NP) $when(WHEN)"
-(any-open $place(Q_NP) $kind(KIND|/(isa movable-barrier)) $when(WHEN))
+"was [a|any] $kind(KIND|/(isa movable-barrier)) open in $place(Q-NP) $when(WHEN)"
+(any-open $place(Q-NP) $kind(KIND|/(isa movable-barrier)) $when(WHEN))
 .
-"was [a|any] $kind(KIND|/(isa movable-barrier)) open in $place(Q_NP)"
-(any-open $place(Q_NP) $kind(KIND|/(isa movable-barrier)) ?_then)
+"was [a|any] $kind(KIND|/(isa movable-barrier)) open in $place(Q-NP)"
+(any-open $place(Q-NP) $kind(KIND|/(isa movable-barrier)) ?_then)
 .
 "was [a|any] $kind(KIND|/(isa movable-barrier)) open $when(WHEN)"
 (any-open ?_there $kind(KIND|/(isa movable-barrier)) $when(WHEN))
@@ -876,11 +876,11 @@
 "was [a|any] $kind(KIND|/(isa movable-barrier)) open"
 (any-open ?_there $kind(KIND|/(isa movable-barrier)) ?_then)
 .
-"were any [of the|] $kind(KIND|/(isa movable-barrier)) open in $place(Q_NP) $when(WHEN)"
-(any-open $place(Q_NP) $kind(KIND|/(isa movable-barrier)) $when(WHEN))
+"were any [of the|] $kind(KIND|/(isa movable-barrier)) open in $place(Q-NP) $when(WHEN)"
+(any-open $place(Q-NP) $kind(KIND|/(isa movable-barrier)) $when(WHEN))
 .
-"were any [of the|] $kind(KIND|/(isa movable-barrier)) open in $place(Q_NP)"
-(any-open $place(Q_NP) $kind(KIND|/(isa movable-barrier)) ?_then)
+"were any [of the|] $kind(KIND|/(isa movable-barrier)) open in $place(Q-NP)"
+(any-open $place(Q-NP) $kind(KIND|/(isa movable-barrier)) ?_then)
 .
 "were any [of the|] $kind(KIND|/(isa movable-barrier)) open $when(WHEN)"
 (any-open ?_there $kind(KIND|/(isa movable-barrier)) $when(WHEN))
@@ -888,11 +888,11 @@
 "were any [of the|] $kind(KIND|/(isa movable-barrier)) open"
 (any-open ?_there $kind(KIND|/(isa movable-barrier)) ?_then)
 .
-"is [a|any] $kind(KIND|/(isa movable-barrier)) open in $place(Q_NP)"
-(any-open $place(Q_NP) $kind(KIND|/(isa movable-barrier)) @nothing)
+"is [a|any] $kind(KIND|/(isa movable-barrier)) open in $place(Q-NP)"
+(any-open $place(Q-NP) $kind(KIND|/(isa movable-barrier)) @nothing)
 .
-"are any [of the|] $kind(KIND|/(isa movable-barrier)) open in $place(Q_NP)"
-(any-open $place(Q_NP) $kind(KIND|/(isa movable-barrier)) @nothing)
+"are any [of the|] $kind(KIND|/(isa movable-barrier)) open in $place(Q-NP)"
+(any-open $place(Q-NP) $kind(KIND|/(isa movable-barrier)) @nothing)
 .
 "is [a|any] $kind(KIND|/(isa movable-barrier)) open"
 (any-open ?_there $kind(KIND|/(isa movable-barrier)) @nothing)
@@ -900,20 +900,20 @@
 "are any [of the|] $kind(KIND|/(isa movable-barrier)) open"
 (any-open ?_there $kind(KIND|/(isa movable-barrier)) @nothing)
 .
-"was $thing(Q_NP) open $when(WHEN)"
-(was-open $thing(Q_NP) $when(WHEN))
+"was $thing(Q-NP) open $when(WHEN)"
+(was-open $thing(Q-NP) $when(WHEN))
 .
-"was $thing(Q_NP) open"
-(was-open $thing(Q_NP) ?_then)
+"was $thing(Q-NP) open"
+(was-open $thing(Q-NP) ?_then)
 .
-"is $thing(Q_NP) open"
-(was-open $thing(Q_NP) @nothing)
+"is $thing(Q-NP) open"
+(was-open $thing(Q-NP) @nothing)
 .
-"when did $who(Q_NP) put [the|a|her|his|their] $article(KIND|/(isa prop)) on"
-(when-began <put-on $who(Q_NP) $article(KIND|/(isa prop))>)
+"when did $who(Q-NP) put [the|a|her|his|their] $article(KIND|/(isa prop)) on"
+(when-began <put-on $who(Q-NP) $article(KIND|/(isa prop))>)
 .
-"when did $who(Q_NP) put on [the|a|her|his|their] $article(KIND|/(isa prop))"
-(when-began <put-on $who(Q_NP) $article(KIND|/(isa prop))>)
+"when did $who(Q-NP) put on [the|a|her|his|their] $article(KIND|/(isa prop))"
+(when-began <put-on $who(Q-NP) $article(KIND|/(isa prop))>)
 .
 
 
@@ -939,8 +939,8 @@
 "#which-det #firm-noun [do you work for|employs you]"
 (who-employs ?_you (/pres))
 .
-"[who|what house] does $person(Q_NP) [work for|serve]"
-(who-employs $person(Q_NP) (/pres))
+"[who|what house] does $person(Q-NP) [work for|serve]"
+(who-employs $person(Q-NP) (/pres))
 .
 
 ; --- Social: the specific person -------------------------------------------
@@ -1059,6 +1059,6 @@
 "who this was"
 (what-name ?_this (/past))
 .
-"who $np(Q_NP) is"
-(what-name $np(Q_NP) (/pres))
+"who $np(Q-NP) is"
+(what-name $np(Q-NP) (/pres))
 .

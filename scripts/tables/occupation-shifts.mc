@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; occupation_shifts.mc - authored working hours per job. At hire, one
+; occupation-shifts.mc - authored working hours per job. At hire, one
 ; {<job_obj> working-hours <weekly interval>} belief is minted per row of the assigned shift.
 ;
 ;   job           - the job kind <leaf>, or job itself: the
@@ -12,7 +12,7 @@
 ;                   midnight (a night shift).
 ; ----------------------------------------------------------------------------
 
-(define-table occupation_shifts
+(define-table occupation-shifts
   (fields job shift-id working-hours)
 
   ;; the default working week (any job without authored rows): Mon-Sat 9-17

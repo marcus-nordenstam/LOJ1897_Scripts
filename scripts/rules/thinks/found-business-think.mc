@@ -25,9 +25,9 @@
 ;  ; {?this isa ..})); the nearest is preferred, weighted so the town spreads.
 ;  ; No known bank -> the role binds nothing and found_go does not fire (the goal
 ;  ; waits). Replaces the omniscient (venue ...) pick.
-;  (role ?go_dest bank-building (select (score (near @self ?go_dest)) (policy roulette unknown-last))
+;  (role ?go-dest bank-building (select (score (near @self ?go-dest)) (policy roulette unknown-last))
 ;    (when (not (is-a (spatial @self building) bank-building)))
-;    (effects (maintain-proposal {@self go ?go_dest}))))
+;    (effects (maintain-proposal {@self go ?go-dest}))))
 
 ;; AT a bank: PROPOSE the founding act (goals never propose themselves). found_business_act reads
 ;; its capital / articles off the standing {@self FOUND} goal focus, so the propose is label-only.

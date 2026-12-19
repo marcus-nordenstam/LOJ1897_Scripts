@@ -16,7 +16,7 @@
 
 (define-func restore-startup ()
   (restore-founders)
-  (seed_property)
+  (seed-property)
   (initialize-minds)
   (seed-founding-matches k-founding-wedding-first-day 1)
   (seat-founding-heads)

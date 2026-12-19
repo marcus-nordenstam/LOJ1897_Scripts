@@ -1,15 +1,15 @@
 
-:SPECIAL_TASK
-"gives $obj_np(NP) to $rec_np(NP)"  /pres give $obj_np(NP) $rec_np(NP)     .
-"gave $obj_np(NP) to $rec_np(NP)"   /past give $obj_np(NP) $rec_np(NP)     .
+:SPECIAL-TASK
+"gives $obj-np(NP) to $rec-np(NP)"  /pres give $obj-np(NP) $rec-np(NP)     .
+"gave $obj-np(NP) to $rec-np(NP)"   /past give $obj-np(NP) $rec-np(NP)     .
 
-:TRANS_TASK
+:TRANS-TASK
 "gets"                          /pres get                       .
 "got"                           /past get                       .
 
 ; A task under way, as the progressive after "is": the reason a busy man gives. Its target is
 ; not spoken, and a task that should not be named aloud says what it is busy with plainly.
-:ONGOING_TASK
+:ONGOING-TASK
 "letting a property"                    LET                         .
 "taking up a post"                      accept-job-offer            .
 "getting hold of something"             acquire                     .
@@ -123,7 +123,7 @@
 ; be named aloud says what it saw to plainly, as its ongoing form does.
 ; A task done and over whose object is a kind of thing, its verb before the kind it was done to: "had
 ; supper", "looked for a church". The kind is the clause's own, said by the statement that takes this.
-:DONE_KIND_TASK
+:DONE-KIND-TASK
 "had"                             eat .
 "looked for"                      find-building .
 "looked for"                      find-thing .
@@ -133,7 +133,7 @@
 "died of"                         DIE .
 "studied"                         matriculate .
 
-:DONE_TASK
+:DONE-TASK
 "let a property"                  LET .
 "took up a post"                  accept-job-offer .
 "got hold of something"           acquire .
@@ -244,7 +244,7 @@
 "wrote a will"                    write-will .
 
 ; A task proposed and not yet begun, as the infinitive after "has to".
-:DUE_TASK
+:DUE-TASK
 "let a property"                        LET                         .
 "take up a post"                        accept-job-offer            .
 "get hold of something"                 acquire                     .
@@ -361,8 +361,8 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"light $where(OUT_OF)"
-{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
+"light $where(OUT-OF)"
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT-OF))}
 :: realize-only
 .
 "light $lamp(NP)"

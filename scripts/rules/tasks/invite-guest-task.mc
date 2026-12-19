@@ -41,7 +41,7 @@
                                             (then (maintain-proposal {@self put ?ltr ?desk-spot})))))))))))
       (stage
         (effects
-          (if (substantial (any {@self send-mail ? ? /succ /(caused_by ?invite-guest)}))
+          (if (substantial (any {@self send-mail ? ? /succ /(caused-by ?invite-guest)}))
               (then (set-outcome ?invite-guest /succ)))
           (done-closing-transition ?invite-guest)))))
   (sequence
@@ -72,7 +72,7 @@
             (if (unsubstantial (attr ?ltr writing))
                 (then (maintain-proposal
                         {@self write-doc ?ltr (table-msg
-                                                     invitation_letter_doc_table
+                                                     invitation-letter-doc-table
                                                      [[occasion-kind ?occ-kind]
                                                       [host ?my-name]
                                                       [venue ?venue-address]

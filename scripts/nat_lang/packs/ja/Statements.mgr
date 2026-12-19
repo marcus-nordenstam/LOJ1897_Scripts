@@ -7,7 +7,7 @@
 :ST
 
 "$pname(PNAME)"
-{$sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)}
+{$sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -24,96 +24,96 @@
 @false
 .
 
-"$sub_np(NP) は $num(NUM) 歳 です"
-{$sub_np(NP) /pres age $num(NUM)}
+"$sub-np(NP) は $num(NUM) 歳 です"
+{$sub-np(NP) /pres age $num(NUM)}
 .
-"$sub_np(NP) は $num(NUM) 歳 だ"
-{$sub_np(NP) /pres age $num(NUM)}
+"$sub-np(NP) は $num(NUM) 歳 だ"
+{$sub-np(NP) /pres age $num(NUM)}
 :: familiar realize-only
 .
 
-"$sub_np(NP) は $kind(KIND|/(isa nationality)) 人 です"
-{$sub_np(NP) /pres nationality $kind(KIND|/(isa nationality))}
+"$sub-np(NP) は $kind(KIND|/(isa nationality)) 人 です"
+{$sub-np(NP) /pres nationality $kind(KIND|/(isa nationality))}
 .
-"$sub_np(NP) は $kind(KIND|/(isa class-situation)) 階級 です"
-{$sub_np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
+"$sub-np(NP) は $kind(KIND|/(isa class-situation)) 階級 です"
+{$sub-np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 .
-"$sub_np(NP) は $kind(KIND|/(isa job)) として 働いて います"
-{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
+"$sub-np(NP) は $kind(KIND|/(isa job)) として 働いて います"
+{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
 .
-"$sub_np(NP) は $kind(KIND|/(isa job)) です"
-{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
+"$sub-np(NP) は $kind(KIND|/(isa job)) です"
+{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
 :: realize-only terse
 .
 
-" $sub_np(NP) の $rel(REL) は $value(NP) です "
-{$sub_np(NP) /pres $rel(REL) $value(NP)}
+" $sub-np(NP) の $rel(REL) は $value(NP) です "
+{$sub-np(NP) /pres $rel(REL) $value(NP)}
 .
-" $sub_np(NP) の $rel(REL) は $value(NP) でした "
-{$sub_np(NP) /past $rel(REL) $value(NP)}
+" $sub-np(NP) の $rel(REL) は $value(NP) でした "
+{$sub-np(NP) /past $rel(REL) $value(NP)}
 .
-" $sub_np(NP) の $passive_rel(PASSIVE_REL) $np(NP) です "
-{$sub_np(NP) $passive_rel(PASSIVE_REL) $np(NP)}
-.
-
-" $sub_np(NP) は $value(NP) を $verb(VERB|愛する) "
-{$sub_np(NP) /(riders $verb(VERB|愛する)) love $value(NP)}
-.
-" $sub_np(NP) は $value(NP) を 気に入って います "
-{$sub_np(NP) /pres emotion affection $value(NP)}
-.
-" $sub_np(NP) は $value(NP) の こと を 喜んで います "
-{$sub_np(NP) /pres emotion joy $value(NP)}
-.
-" $sub_np(NP) は 喜んで います "
-{$sub_np(NP) /pres emotion joy}
-.
-" $sub_np(NP) は $value(NP) の こと を 悲しんで います "
-{$sub_np(NP) /pres emotion grief $value(NP)}
-.
-" $sub_np(NP) は 悲しんで います "
-{$sub_np(NP) /pres emotion grief}
-.
-" $sub_np(NP) は $value(NP) に 怒って います "
-{$sub_np(NP) /pres emotion anger $value(NP)}
-.
-" $sub_np(NP) は 怒って います "
-{$sub_np(NP) /pres emotion anger}
-.
-" $sub_np(NP) は $value(NP) を 恐れて います "
-{$sub_np(NP) /pres emotion fear $value(NP)}
-.
-" $sub_np(NP) は 怖がって います "
-{$sub_np(NP) /pres emotion fear}
-.
-" $sub_np(NP) は $kind(KIND|/(isa domain)) に 興味 が あります "
-{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))}
+" $sub-np(NP) の $passive-rel(PASSIVE-REL) $np(NP) です "
+{$sub-np(NP) $passive-rel(PASSIVE-REL) $np(NP)}
 .
 
-" $sub_np(NP) の 名前 は $pname(PNAME) です "
-{$sub_np(NP) /pres name $pname(PNAME)}
+" $sub-np(NP) は $value(NP) を $verb(VERB|愛する) "
+{$sub-np(NP) /(riders $verb(VERB|愛する)) love $value(NP)}
 .
-" $sub_np(NP) の 名前 は $pname(PNAME) でした "
-{$sub_np(NP) /past name $pname(PNAME)}
+" $sub-np(NP) は $value(NP) を 気に入って います "
+{$sub-np(NP) /pres emotion affection $value(NP)}
 .
-" $sub_np(NP) の 年齢 は $num(NUM) 歳 でした "
-{$sub_np(NP) /past age $num(NUM)}
+" $sub-np(NP) は $value(NP) の こと を 喜んで います "
+{$sub-np(NP) /pres emotion joy $value(NP)}
+.
+" $sub-np(NP) は 喜んで います "
+{$sub-np(NP) /pres emotion joy}
+.
+" $sub-np(NP) は $value(NP) の こと を 悲しんで います "
+{$sub-np(NP) /pres emotion grief $value(NP)}
+.
+" $sub-np(NP) は 悲しんで います "
+{$sub-np(NP) /pres emotion grief}
+.
+" $sub-np(NP) は $value(NP) に 怒って います "
+{$sub-np(NP) /pres emotion anger $value(NP)}
+.
+" $sub-np(NP) は 怒って います "
+{$sub-np(NP) /pres emotion anger}
+.
+" $sub-np(NP) は $value(NP) を 恐れて います "
+{$sub-np(NP) /pres emotion fear $value(NP)}
+.
+" $sub-np(NP) は 怖がって います "
+{$sub-np(NP) /pres emotion fear}
+.
+" $sub-np(NP) は $kind(KIND|/(isa domain)) に 興味 が あります "
+{$sub-np(NP) /pres interest $kind(KIND|/(isa domain))}
+.
+
+" $sub-np(NP) の 名前 は $pname(PNAME) です "
+{$sub-np(NP) /pres name $pname(PNAME)}
+.
+" $sub-np(NP) の 名前 は $pname(PNAME) でした "
+{$sub-np(NP) /past name $pname(PNAME)}
+.
+" $sub-np(NP) の 年齢 は $num(NUM) 歳 でした "
+{$sub-np(NP) /past age $num(NUM)}
 .
 
 "$form(FORM)"
 $form(FORM)
 .
 
-"$where(AT_PLACE) で $obj(NP) を $verb(VERB|見つける)"
-{?_I /(riders $verb(VERB|見つける)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
+"$where(AT-PLACE) で $obj(NP) を $verb(VERB|見つける)"
+{?_I /(riders $verb(VERB|見つける)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only
 .
-"$where(AT_PLACE) で $obj(NP) を $verb(VERB|見つけたんです)"
-{?_I /(riders $verb(VERB|見つけたんです)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
+"$where(AT-PLACE) で $obj(NP) を $verb(VERB|見つけたんです)"
+{?_I /(riders $verb(VERB|見つけたんです)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only colloquial
 .
-"$where(AT_PLACE) で $obj(NP) を $verb(VERB|発見する)"
-{?_I /(riders $verb(VERB|発見する)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
+"$where(AT-PLACE) で $obj(NP) を $verb(VERB|発見する)"
+{?_I /(riders $verb(VERB|発見する)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only elaborated
 .
 "$obj(NP) を $verb(VERB|見つける)"
@@ -128,38 +128,38 @@ $form(FORM)
 {?_I /(riders $verb(VERB|発見する)) DISCOVER $obj(NP)}
 :: realize-only elaborated
 .
-" $sub_np(NP) $where(AT_PLACE) で $obj(NP) を $verb(VERB|見つける) "
-{$sub_np(NP) /(riders $verb(VERB|見つける)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
+" $sub-np(NP) $where(AT-PLACE) で $obj(NP) を $verb(VERB|見つける) "
+{$sub-np(NP) /(riders $verb(VERB|見つける)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $obj(NP) を $verb(VERB|見つける) "
-{$sub_np(NP) /(riders $verb(VERB|見つける)) DISCOVER $obj(NP)}
+" $sub-np(NP) $obj(NP) を $verb(VERB|見つける) "
+{$sub-np(NP) /(riders $verb(VERB|見つける)) DISCOVER $obj(NP)}
 :: realize-only
 .
 
-"$where(AT_PLACE) で $obj(NP) を $verb(VERB|つける)"
-{?_I LIGHT $obj(NP) /(at $where(AT_PLACE))}
+"$where(AT-PLACE) で $obj(NP) を $verb(VERB|つける)"
+{?_I LIGHT $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only
 .
 "$obj(NP) を $verb(VERB|つける)"
 {?_I LIGHT $obj(NP)}
 :: realize-only
 .
-" $sub_np(NP) $where(AT_PLACE) で $obj(NP) を $verb(VERB|つける) "
-{$sub_np(NP) LIGHT $obj(NP) /(at $where(AT_PLACE))}
+" $sub-np(NP) $where(AT-PLACE) で $obj(NP) を $verb(VERB|つける) "
+{$sub-np(NP) LIGHT $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $obj(NP) を $verb(VERB|つける) "
-{$sub_np(NP) LIGHT $obj(NP)}
+" $sub-np(NP) $obj(NP) を $verb(VERB|つける) "
+{$sub-np(NP) LIGHT $obj(NP)}
 :: realize-only
 .
 
-"$sub_np(NP) は $height(KIND|/(isa height)) $verb(VERB|だ)"
-{$sub_np(NP) /(riders $verb(VERB|だ)) height $height(KIND|/(isa height))}
+"$sub-np(NP) は $height(KIND|/(isa height)) $verb(VERB|だ)"
+{$sub-np(NP) /(riders $verb(VERB|だ)) height $height(KIND|/(isa height))}
 :: realize-only
 .
-"$sub_np(NP) は $gait(KIND|/(isa gait)) $verb(VERB|いる)"
-{$sub_np(NP) /(riders $verb(VERB|いる)) gait $gait(KIND|/(isa gait))}
+"$sub-np(NP) は $gait(KIND|/(isa gait)) $verb(VERB|いる)"
+{$sub-np(NP) /(riders $verb(VERB|いる)) gait $gait(KIND|/(isa gait))}
 :: realize-only
 .
 
@@ -167,32 +167,32 @@ $form(FORM)
 (formulaic in-order-to {?_I /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
-" $sub_np(NP) $purpose(PURPOSE) ++、 $route(ROUTE) を 上って いた ところ でした "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
+" $sub-np(NP) $purpose(PURPOSE) ++、 $route(ROUTE) を 上って いた ところ でした "
+(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
 " $route(ROUTE) を 上って いた ところ でした "
 {?_I /past go-to $dest(NP) /(at $route(ROUTE))}
 :: realize-only progressive
 .
-" $sub_np(NP) $route(ROUTE) を 上って いた ところ でした "
-{$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
+" $sub-np(NP) $route(ROUTE) を 上って いた ところ でした "
+{$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
 :: realize-only progressive
 .
 " $purpose(PURPOSE) ++、 $dest(NP) に 行きました "
 (formulaic in-order-to {?_I /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
-" $sub_np(NP) $purpose(PURPOSE) ++、 $dest(NP) に 行きました "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+" $sub-np(NP) $purpose(PURPOSE) ++、 $dest(NP) に 行きました "
+(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
 " $purpose(PURPOSE) ++、 ここ まで 来ました "
 (formulaic in-order-to {?_I /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
-" $sub_np(NP) $purpose(PURPOSE) ++、 ここ まで 来ました "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
+" $sub-np(NP) $purpose(PURPOSE) ++、 ここ まで 来ました "
+(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
 
@@ -209,40 +209,40 @@ $form(FORM)
 :: realize-only
 .
 
-" $sub_np(NP) $from(OUT_OF) から $dest(ROUTE) へ $verb(VERB|出てくる) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
+" $sub-np(NP) $from(OUT-OF) から $dest(ROUTE) へ $verb(VERB|出てくる) "
+{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
 :: realize-only
 .
-" $from(OUT_OF) から $dest(ROUTE) へ $verb(VERB|出る) "
-{?_I /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
+" $from(OUT-OF) から $dest(ROUTE) へ $verb(VERB|出る) "
+{?_I /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
 :: realize-only
 .
-" $sub_np(NP) $dest(ON_WAY) の 方 へ $verb(VERB|曲がっていく) "
-{$sub_np(NP) /past WALK $dest(ON_WAY) /(at $from(ROUTE))}
+" $sub-np(NP) $dest(ON-WAY) の 方 へ $verb(VERB|曲がっていく) "
+{$sub-np(NP) /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
 :: realize-only
 .
-" $dest(ON_WAY) へ $verb(VERB|曲がる) "
-{?_I /past WALK $dest(ON_WAY) /(at $from(ROUTE))}
+" $dest(ON-WAY) へ $verb(VERB|曲がる) "
+{?_I /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
 :: realize-only
 .
-" $sub_np(NP) $dest(OUT_OF) に $verb(VERB|入る) "
-{$sub_np(NP) /past WALK $dest(OUT_OF) /(at $from(ROUTE))}
+" $sub-np(NP) $dest(OUT-OF) に $verb(VERB|入る) "
+{$sub-np(NP) /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
 :: realize-only
 .
-" $dest(OUT_OF) に $verb(VERB|入る) "
-{?_I /past WALK $dest(OUT_OF) /(at $from(ROUTE))}
+" $dest(OUT-OF) に $verb(VERB|入る) "
+{?_I /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
 :: realize-only
 .
-" $sub_np(NP) $from(OUT_OF) から $verb(VERB|出てくる) "
-{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
+" $sub-np(NP) $from(OUT-OF) から $verb(VERB|出てくる) "
+{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
 :: realize-only
 .
-" $from(OUT_OF) から $verb(VERB|出る) "
-{?_I /past go-to @nothing /(at $from(OUT_OF))}
+" $from(OUT-OF) から $verb(VERB|出る) "
+{?_I /past go-to @nothing /(at $from(OUT-OF))}
 :: realize-only
 .
-" $sub_np(NP) $dest(ROUTE) へ $verb(VERB|曲がっていく) "
-{$sub_np(NP) /past go-to $dest(ROUTE)}
+" $sub-np(NP) $dest(ROUTE) へ $verb(VERB|曲がっていく) "
+{$sub-np(NP) /past go-to $dest(ROUTE)}
 :: realize-only
 .
 " $dest(ROUTE) へ $verb(VERB|曲がる) "
@@ -253,31 +253,31 @@ $form(FORM)
 {?_I /past go-to (o {?_I /pres home @o})}
 :: realize-only
 .
-" $sub_np(NP) 家 に $verb(VERB|帰る) "
-{$sub_np(NP) /past go-to (o {$sub_np(NP) /pres home @o})}
+" $sub-np(NP) 家 に $verb(VERB|帰る) "
+{$sub-np(NP) /past go-to (o {$sub-np(NP) /pres home @o})}
 :: realize-only
 .
 " $dest(NP) に $verb(VERB|行く) "
 {?_I /past go-to $dest(NP)}
 :: realize-only
 .
-" $sub_np(NP) $dest(NP) に $verb(VERB|行く) "
-{$sub_np(NP) /past go-to $dest(NP)}
+" $sub-np(NP) $dest(NP) に $verb(VERB|行く) "
+{$sub-np(NP) /past go-to $dest(NP)}
 :: realize-only
 .
-" $where(AT_PLACE) で $act(DONE_TASK) "
-{?_I /past $act(DONE_TASK) /(at $where(AT_PLACE))}
+" $where(AT-PLACE) で $act(DONE-TASK) "
+{?_I /past $act(DONE-TASK) /(at $where(AT-PLACE))}
 :: realize-only
 .
-" $act(DONE_TASK) "
-{?_I /past $act(DONE_TASK)}
+" $act(DONE-TASK) "
+{?_I /past $act(DONE-TASK)}
 :: realize-only
 .
-" $sub_np(NP) $where(AT_PLACE) で $act(DONE_TASK) "
-{$sub_np(NP) /past $act(DONE_TASK) /(at $where(AT_PLACE))}
+" $sub-np(NP) $where(AT-PLACE) で $act(DONE-TASK) "
+{$sub-np(NP) /past $act(DONE-TASK) /(at $where(AT-PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $act(DONE_TASK) "
-{$sub_np(NP) /past $act(DONE_TASK)}
+" $sub-np(NP) $act(DONE-TASK) "
+{$sub-np(NP) /past $act(DONE-TASK)}
 :: realize-only
 .

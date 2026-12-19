@@ -5,7 +5,7 @@
 ; A..F weights; graduation rolls one grade against them. The weights are placeholders.
 ; ----------------------------------------------------------------------------
 
-(define-table school_grades
+(define-table school-grades-table
   (fields tier industry intellect a b c d f)
   (record primary-school-curriculum 0 0 5 30 30 15 20)
   (record primary-school-curriculum 0 1 15 30 30 15 10)

@@ -16,7 +16,7 @@
 ; is ordinary aversion, not a bonus). A negative gain dampens; an offset can raise a feeling from
 ; nothing or drive one to nothing - the sadist's relish where others feel contempt. Psychopathy
 ; takes guilt at its onset: whole at the mean, half at 0.7, nothing from 0.9.
-(define-table trait_affect (fields trait kind category gain offset one-sided)
+(define-table trait-affect (fields trait kind category gain offset one-sided)
   (record volatility  anger              _           0.8 0.0    0)
   (record volatility  fear               _           0.8 0.0    0)
   (record volatility  distress           _           0.8 0.0    0)
@@ -84,14 +84,14 @@
   (record volatility  pie                taste       0.0 0.5    0)
   (record volatility  pudding            taste       0.0 0.5    0))
 
-; One trait_affect row applied to ?felt by a trait at ?value.
+; One trait-affect row applied to ?felt by a trait at ?value.
 (define-func trait-felt (?felt ?gain ?offset ?one-sided ?value)
   (bind (flip (= ?one-sided 1) (max (- ?value 0.5) 0.0) (- ?value 0.5)) ?lean)
   (+ (* ?felt (+ 1.0 (* ?gain ?lean))) (* ?offset ?lean)))
 
-; ?felt bent by every trait_affect row for ?kind and ?category, by the trait @self holds.
+; ?felt bent by every trait-affect row for ?kind and ?category, by the trait @self holds.
 (define-func trait-bent (?kind ?category ?felt)
-  (for-each-row trait_affect /(trait ?trait) /(kind ?row-kind) /(category ?row-category)
+  (for-each-row trait-affect /(trait ?trait) /(kind ?row-kind) /(category ?row-category)
                              /(gain ?gain) /(offset ?offset) /(one-sided ?one-sided)
     (if (and (= ?row-kind ?kind) (trait-row-covers ?row-category ?category))
         (then (bind (trait-felt ?felt ?gain ?offset ?one-sided (held-trait ?trait)) ?felt))))
@@ -102,14 +102,14 @@
   (any {@self ?trait ?value=0.5})
   ?value)
 
-; Does a trait_affect row of ?row-category cover a feeling over ?category.
+; Does a trait-affect row of ?row-category cover a feeling over ?category.
 (define-func trait-row-covers (?row-category ?category)
   (flip (substantial ?row-category)
         (flip (substantial ?category) (= ?row-category ?category) @false)
         @true))
 
 ; The strength a feeling of ?kind over an act of ?category (@nothing = none named) is felt with at
-; its onset, from the weight of what happened: bent by every trait_affect row for the kind and the
+; its onset, from the weight of what happened: bent by every trait-affect row for the kind and the
 ; category, then by how far his agitation stands from calm.
 (define-func onset-strength (?kind ?weight ?category)
   (any {@self agitation ?agitation=0.5})

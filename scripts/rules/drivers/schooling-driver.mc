@@ -16,7 +16,7 @@
 ; `study (tar @excl academic-field) (aux org)` and the `school-grades` credential:
 ;   {pupil study <curriculum-or-subject>}        - the ongoing enrollment interval.
 ;   {pupil school-grades <curriculum> <grade>}   - the credential minted at
-;        graduation, its letter grade rolled from the school_grades table by
+;        graduation, its letter grade rolled from the school-grades-table table by
 ;        industriousness and intellect (graduate-from-study).
 ;
 ; The CLASS GATE is the `breeding` lineage anchor (0..1, birth-seeded, stable

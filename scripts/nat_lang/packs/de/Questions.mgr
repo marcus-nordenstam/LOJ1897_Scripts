@@ -1,7 +1,7 @@
 :QS
 
-"$qs_phrase(QSP) ++?"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP) ++?"
+(qs $qs-phrase(QSP))
 .
 "#ask-wrapper ++, $emb(EMBQ)"
 (qs $emb(EMBQ))
@@ -11,25 +11,25 @@
 (qs $emb(EMBQ))
 :: parse-only
 .
-"#ask-wrapper ++, $qs_phrase(QSP) ++?"
-(qs $qs_phrase(QSP))
+"#ask-wrapper ++, $qs-phrase(QSP) ++?"
+(qs $qs-phrase(QSP))
 :: elaborated
 .
-"$qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 .
 
 :QSP
 
-"[können Sie|könnten Sie|] $who(Q_NP) beschreiben"
-(looks-teller ?_I $who(Q_NP))
+"[können Sie|könnten Sie|] $who(Q-NP) beschreiben"
+(looks-teller ?_I $who(Q-NP))
 .
-"beschreiben Sie $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"beschreiben Sie $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 :: parse-only
 .
-"wie sah $who(Q_NP) aus"
-(looks-teller ?_I $who(Q_NP))
+"wie sah $who(Q-NP) aus"
+(looks-teller ?_I $who(Q-NP))
 .
 
 "wer sind Sie"
@@ -80,14 +80,14 @@
 (what-seen ?_I ?_there ?_then)
 :: parse-only
 .
-"was [haben|hat] $who(Q_NP) $when(WHEN) [gemacht|getan]"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"was [haben|hat] $who(Q-NP) $when(WHEN) [gemacht|getan]"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"was [haben|hat] $who(Q_NP) [gemacht|getan]"
-(what-done ?_I $who(Q_NP) ?_then [])
+"was [haben|hat] $who(Q-NP) [gemacht|getan]"
+(what-done ?_I $who(Q-NP) ?_then [])
 .
-"was [machten|taten|machte|tat] $who(Q_NP) $when(WHEN)"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"was [machten|taten|machte|tat] $who(Q-NP) $when(WHEN)"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 :: parse-only
 .
 "was ist [dann|danach] passiert"

@@ -16,11 +16,11 @@
   (belief-timeout 30 min)
   (tar @excl ^unit)
   (running-requirements (inside ?home))
-  (cease (if {@self SLEEP /succ /(caused_by ?go-to-bed)}
+  (cease (if {@self SLEEP /succ /(caused-by ?go-to-bed)}
              (then (set-outcome ?go-to-bed /succ))))
   (preemptive-or
     (try (belief (or (and (go-to-bed-in-bedroom ?home)
-                              (unsubstantial (any {@self enter-room-kind ? ? /(caused_by ?go-to-bed)})))
-                         (substantial (any {@self enter-room-kind|find-room ? ? /fail /(caused_by ?go-to-bed)})))
+                              (unsubstantial (any {@self enter-room-kind ? ? /(caused-by ?go-to-bed)})))
+                         (substantial (any {@self enter-room-kind|find-room ? ? /fail /(caused-by ?go-to-bed)})))
            (effects (maintain-proposal {@self SLEEP}))))
     (try (effects (maintain-proposal {@self enter-room-kind bedroom ?home} /tolerate-fail)))))

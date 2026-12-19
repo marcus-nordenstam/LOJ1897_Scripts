@@ -12,10 +12,10 @@
 ;  (and
 ;    ; GO: not at a clubhouse -> travel to one (nearest known).
 ;    (try
-;      (role ?go_dest social-clubhouse
-;            (select (score (near @self ?go_dest)) (policy roulette unknown-last))
+;      (role ?go-dest social-clubhouse
+;            (select (score (near @self ?go-dest)) (policy roulette unknown-last))
 ;        (when (not (is-a (spatial @self building) social-clubhouse)))
-;        (effects (maintain-proposal {@self go ?go_dest}))))
+;        (effects (maintain-proposal {@self go ?go-dest}))))
 
 ;    ; LEAVE-ROLL: at a clubhouse -> resolve my own club's roll and strike my row.
 ;    (try

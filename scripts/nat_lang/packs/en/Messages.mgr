@@ -167,8 +167,8 @@
 
 ; A beat that says what a man said: its time first, the line after it - "At about noon, she said: ..",
 ; "In the evening, she said: ..".
-"$t(NP) ++, $sub_np(NP) said ++: $msg(MSG)"
-(msg $t(NP) {$sub_np(NP) /past SAY $msg(MSG) ?})
+"$t(NP) ++, $sub-np(NP) said ++: $msg(MSG)"
+(msg $t(NP) {$sub-np(NP) /past SAY $msg(MSG) ?})
 :: realize-only
 .
 
@@ -198,14 +198,14 @@
 (msg (set-knows $who(NP) $fact(ST)))
 .
 
-"$who(NP) $verb(VERB|see) $seen(NP) $where(AT_PLACE) $when(WHEN)"
-(msg (set-knows $who(NP) {$seen(NP) /(riders $verb(VERB|see)) @unknown @unknown /(at $where(AT_PLACE)) /(during $when(WHEN))}
-                   {$who(NP) /(riders $verb(VERB|see)) OBSERVE $seen(NP) /(at $where(AT_PLACE)) /(during $when(WHEN))}))
+"$who(NP) $verb(VERB|see) $seen(NP) $where(AT-PLACE) $when(WHEN)"
+(msg (set-knows $who(NP) {$seen(NP) /(riders $verb(VERB|see)) @unknown @unknown /(at $where(AT-PLACE)) /(during $when(WHEN))}
+                   {$who(NP) /(riders $verb(VERB|see)) OBSERVE $seen(NP) /(at $where(AT-PLACE)) /(during $when(WHEN))}))
 .
 
-"$who(NP) $verb(VERB|see) $seen(NP) $where(AT_PLACE)"
-(msg (set-knows $who(NP) {$seen(NP) /(riders $verb(VERB|see)) @unknown @unknown /(at $where(AT_PLACE))}
-                   {$who(NP) /(riders $verb(VERB|see)) OBSERVE $seen(NP) /(at $where(AT_PLACE))}))
+"$who(NP) $verb(VERB|see) $seen(NP) $where(AT-PLACE)"
+(msg (set-knows $who(NP) {$seen(NP) /(riders $verb(VERB|see)) @unknown @unknown /(at $where(AT-PLACE))}
+                   {$who(NP) /(riders $verb(VERB|see)) OBSERVE $seen(NP) /(at $where(AT-PLACE))}))
 .
 
 ; Formulaic phrases
@@ -216,12 +216,12 @@ $form(FORM)
 
 ; Bare kind of thing (e.g. "a beer"); a category ("middle class") is said bare, as a noun phrase.
 
-"$kind(INDEF_KIND|/(isa physical-object))"
-(msg $kind(INDEF_KIND|/(isa physical-object)))
+"$kind(INDEF-KIND|/(isa physical-object))"
+(msg $kind(INDEF-KIND|/(isa physical-object)))
 .
 
-"$things(THING_PLUR)"
-(msg $things(THING_PLUR))
+"$things(THING-PLUR)"
+(msg $things(THING-PLUR))
 :: realize-only
 .
 
@@ -297,8 +297,8 @@ $form(FORM)
 
 ; One there then who never saw another tells the other was not there: "I was at the Red Lion all Sunday
 ; evening and never saw you".
-"$who(NP) $verb(VERB|be) $where(AT_PLACE) $when(WHEN) and never saw $other(NP)"
-(msg {$who(NP) /(riders $verb(VERB|be)) @unknown @unknown /(at $where(AT_PLACE)) /(during $when(WHEN))} {$other(NP) /(riders $verb(VERB|be)) /not @unknown @unknown /(at $where(AT_PLACE)) /(during $when(WHEN))})
+"$who(NP) $verb(VERB|be) $where(AT-PLACE) $when(WHEN) and never saw $other(NP)"
+(msg {$who(NP) /(riders $verb(VERB|be)) @unknown @unknown /(at $where(AT-PLACE)) /(during $when(WHEN))} {$other(NP) /(riders $verb(VERB|be)) /not @unknown @unknown /(at $where(AT-PLACE)) /(during $when(WHEN))})
 .
 
 ; A place he and the asker are both in, said on its own: "here in town", "here".
@@ -319,10 +319,10 @@ $form(FORM)
 ; Plural answer payloads (lists of relatives / friends / etc.).
 ; utterable_msg's list-recurse rephrases each item to descriptor form
 ; ((o [n X]) for living, (o human {@o /past name [n X]}) for deceased), and
-; List::print under kPrintNatLang emits them Oxford-comma-joined. NP_PLUR
+; List::print under kPrintNatLang emits them Oxford-comma-joined. NP-PLUR
 ; consumes that form; this rule wraps it as a (msg ...) payload.
-"$np_plur(NP_PLUR)"
-(msg $np_plur(NP_PLUR))
+"$np-plur(NP-PLUR)"
+(msg $np-plur(NP-PLUR))
 .
 
 :CONTEXT

@@ -16,7 +16,7 @@
 ;   - (when ...) is the disposition pre-gate (callous-acquisitive: machiavellianism
 ;     + psychopathy, scaled by disinhibition, at the covet base rate) plus the
 ;     wealth floor on the chosen benefactor,
-;   - (effects ...) mints the intent {@self intent kill <victim>} /caused_by-pinned to the
+;   - (effects ...) mints the intent {@self intent kill <victim>} /caused-by-pinned to the
 ;     benefactor's wealth belief (read, never re-minted, so the drive fades as the
 ;     wealth belief does). The victim is the benefactor's heir-apparent: if the ACTOR
 ;     is that heir, the benefactor is the obstacle (impatient heir); otherwise the
@@ -43,7 +43,7 @@
     ; floor is enforced in (when) on the winner.
     (role ?benefactor {?benefactor isa human, condition alive}
       {@self parent|spouse|sibling ?benefactor}
-      {?benefactor wealth ?benefactor-wealth}:?wealth_bond
+      {?benefactor wealth ?benefactor-wealth}:?wealth-bond
       (select (score ?benefactor-wealth) (policy argmax))
       ; The benefactor's HEIR, role-cast via the object-cache JOIN: the cross-role filter
       ; {?heir <kin> ?benefactor} makes ?heir's cache depend on ?benefactor's - the engine
@@ -61,7 +61,7 @@
         (select (policy first-match))
 
         ; The REASON: @self's belief in the benefactor's wealth (the appetitive motive).
-        ; Read as the /caused_by anchor, never re-minted, so the drive fades if the wealth
+        ; Read as the /caused-by anchor, never re-minted, so the drive fades if the wealth
         ; belief lifts. The victim is the benefactor's heir-apparent: the benefactor when
         ; @self IS that heir (impatient heir), else the front-running heir (clear succession).
         (flip (= ?heir @self) ?benefactor ?heir): ?victim
@@ -78,4 +78,4 @@
 
         (declare-utility want)
         (effects
-          (maintain-intent {@self intent {@self kill ?victim}} /(caused_by ?wealth_bond)))))))
+          (maintain-intent {@self intent {@self kill ?victim}} /(caused-by ?wealth-bond)))))))

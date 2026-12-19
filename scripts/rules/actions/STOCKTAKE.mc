@@ -55,14 +55,14 @@
           ; a full shelf writes the same count it already holds.
           (for-each ?room ?rooms /(limit 1)
             (do
-              (bind 0 ?food_pile)
-              (for-each ?pile_cand (spatial ?room contents pile /env)
-                (if (attr-is ?pile_cand content-kind food)
-                    (then (bind ?pile_cand ?food_pile))))
-              (if (not ?food_pile)
-                  (then (create-entity pile ?room): ?food_pile
-                        (set-attr ?food_pile content-kind food)))
-              (set-attr ?food_pile count k-grocer-shelf-stock)))
+              (bind 0 ?food-pile)
+              (for-each ?pile-cand (spatial ?room contents pile /env)
+                (if (attr-is ?pile-cand content-kind food)
+                    (then (bind ?pile-cand ?food-pile))))
+              (if (not ?food-pile)
+                  (then (create-entity pile ?room): ?food-pile
+                        (set-attr ?food-pile content-kind food)))
+              (set-attr ?food-pile count k-grocer-shelf-stock)))
           ; Restock the weapons + household-chemicals shelf the same way (one room
           ; carries the stock). Poison counts by the toxin FAMILY, spawns the
           ; household staple (white-arsenic) - just another provision the shop carries.

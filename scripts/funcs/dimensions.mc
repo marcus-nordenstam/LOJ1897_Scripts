@@ -1,5 +1,5 @@
 ; What a band is worth as virtue, on every banded dimension.
-(define-table band_virtue (fields band virtue)
+(define-table band-virtue-table (fields band virtue)
   (record good      0.85)
   (record fair      0.65)
   (record lax       0.25)
@@ -11,7 +11,7 @@
 (define-func band-virtue (?who ?dim ?unknown)
   (any {?who ?dim ?band=@nothing})
   (bind ?unknown ?virtue)
-  (for-each-row band_virtue /(band ?held) /(virtue ?worth)
+  (for-each-row band-virtue-table /(band ?held) /(virtue ?worth)
     (if (= ?band ?held) (then (bind ?worth ?virtue) (break))))
   ?virtue)
 

@@ -27,7 +27,7 @@
   (exit-mind))
 
 (define-func shift-startup ()
-  (seed_property)
+  (seed-property)
   (nth 0 (env-entities pub-building)): ?pub
   (what-bar-room ?pub): ?bar
   (spatial ?pub space /env): ?town
@@ -46,9 +46,9 @@
   (shift-employ ?barman-b ?pub)
   (talk-befriend ?barman-a ?barman-b)
   (movement-teach ?customer ?pub)
-  (relocate ?barman-a (find-spot ?barman-a /(on_floor_of ?bar)))
-  (relocate ?barman-b (find-spot ?barman-b /(on_floor_of ?bar) /(near ?barman-a)))
-  (relocate ?customer (find-spot ?customer /(on_floor_of ?bar) /(near ?barman-a))))
+  (relocate ?barman-a (find-spot ?barman-a /(on-floor-of ?bar)))
+  (relocate ?barman-b (find-spot ?barman-b /(on-floor-of ?bar) /(near ?barman-a)))
+  (relocate ?customer (find-spot ?customer /(on-floor-of ?bar) /(near ?barman-a))))
 
 ; (shift-talk-with ?man ?other) - ?man knows a talk he and ?other took part in that was started within
 ; a shift.

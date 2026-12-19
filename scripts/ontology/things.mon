@@ -592,7 +592,7 @@
             (theatre-building (.flags public-space))
             ; Public civic / cultural venues - founded + minimally
             ; staffed at sim start by the govt-bootstrap pass
-            ; (public_orgs.hsc), and the venues the interest activity
+            ; (public-orgs.hsc), and the venues the interest activity
             ; aspect sends enthusiasts to (activity plan L5). All
             ; open-to-public, so they carry the public-space flag.
             (library-building (.flags public-space))

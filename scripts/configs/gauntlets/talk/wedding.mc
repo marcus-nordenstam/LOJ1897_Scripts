@@ -28,7 +28,7 @@
   (exit-mind))
 
 (define-func wedding-startup ()
-  (seed_property)
+  (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?house
   (spatial ?house rooms /env): ?rooms
@@ -38,11 +38,11 @@
   (movement-nth-home ?town 1): ?caller-home
   (make-human ?caller-home lower male): ?caller
   (setup-cast caller ?caller)
-  (relocate ?caller (find-spot ?caller /(on_floor_of (nth 0 ?rooms))))
+  (relocate ?caller (find-spot ?caller /(on-floor-of (nth 0 ?rooms))))
   (movement-nth-home ?town 2): ?asked-home
   (make-human ?asked-home lower male): ?asked
   (setup-cast asked ?asked)
-  (relocate ?asked (find-spot ?asked /(on_floor_of (nth 1 ?rooms))))
+  (relocate ?asked (find-spot ?asked /(on-floor-of (nth 1 ?rooms))))
   (initialize-minds)
   (wedding-invite ?caller ?host ?house)
   (wedding-invite ?asked ?host ?house)

@@ -8,12 +8,12 @@
 ;   weight - the relative frequency (a bare integer)
 ; ----------------------------------------------------------------------------
 
-(define-table gender_dist
+(define-table gender-dist
   (fields value weight)
   (record male   49)
   (record female 51))
 
-(define-table nationality_dist
+(define-table nationality-dist
   (fields value weight)
   (record st-revieran 3)
   (record english     2)

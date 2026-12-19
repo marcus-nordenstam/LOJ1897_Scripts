@@ -16,7 +16,7 @@
       (when (is-a (spatial @self building) church-building))
       (effects (maintain-proposal {@self CONVEY ?corpse})))
     (try
-      (belief {@self CONVEY ?corpse /succ /(caused_by ?convey-corpse)}
+      (belief {@self CONVEY ?corpse /succ /(caused-by ?convey-corpse)}
         (effects (set-outcome ?convey-corpse /succ))))
     (try
       (role ?corpse {?corpse internment buried}

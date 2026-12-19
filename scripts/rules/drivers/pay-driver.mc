@@ -16,6 +16,6 @@
   (after (- (time seconds) (seconds k-pay-call-again-hours h))))
 
 (driver {@self intent {@self pay ?payee ?amount}}:?intent
-  (when (poll (none {@self pay ?payee ? /fail /(caused_by ?intent) /(during (pay-call-again-since))})))
+  (when (poll (none {@self pay ?payee ? /fail /(caused-by ?intent) /(during (pay-call-again-since))})))
   (effects (maintain-proposal {@self pay ?payee ?amount} /quit-trying-on-fail
              /(feasible (>= (carrying-cash-pile-count @self) (described-count ?amount))))))

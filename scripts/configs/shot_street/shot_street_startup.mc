@@ -20,7 +20,7 @@
   ?ssh-found)
 
 (define-func shot-street-startup ()
-  (seed_property)
+  (seed-property)
   (name-land "St-Rêvier")
   (head (env-entities street)): ?main-street
   (build-terrace rowhouse k-shot-street-terrace-houses ?main-street k-shot-street-clearance-m

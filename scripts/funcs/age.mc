@@ -15,7 +15,7 @@
 ; created, and once more at creation so nobody waits a year for their first band.
 ; ----------------------------------------------------------------------------
 
-; age_bands - the perceptible age ladder, as authored data.
+; age-bands - the perceptible age ladder, as authored data.
 ;
 ; A man reads his own age as a number; of others he holds only the PERCEIVED
 ; band - {?o age-band <band>} - which role filters test. This table is where the ladder lives; macros/age-macros.mc reads
@@ -30,7 +30,7 @@
 ;
 ; Narrow under 30, wide at 30+: an age-peer is a tight notion among the young and
 ; a loose one among adults, and that asymmetry is the whole point of the ladder.
-(define-table age_bands
+(define-table age-bands
   (fields band span-lo span-mid span-hi)
   (record infant       infant       infant       juvenile)
   (record juvenile     infant       juvenile     adolescent)
@@ -50,7 +50,7 @@
   (bind @nothing ?span-hi)
   ; The rows ascend, so the LAST row the age has reached is the band - no
   ; comparison against an upper bound, and adding a band is a row, not a branch.
-  (for-each-row age_bands
+  (for-each-row age-bands
       /(band ?b) /(span-lo ?sl) /(span-mid ?sm) /(span-hi ?sh)
     (if (>= ?yrs (from-age ?b))
       (then
@@ -64,7 +64,7 @@
       ; The span is a plural attr, so last year's window has to come off before
       ; this year's goes on. Dropping every band is idempotent and costs eight
       ; removes a year; tracking which three were there would not be cheaper.
-      (for-each-row age_bands /(band ?old)
+      (for-each-row age-bands /(band ?old)
         (remove-attr-item ?h age-span ?old))
       (add-attr-item-unique ?h age-span ?span-lo)
       (add-attr-item-unique ?h age-span ?span-mid)
@@ -113,7 +113,7 @@
   (rng-stream features)
   (cond (case (eq ?kind clean-shaven) (compose-qualities ?kind))
         (else (compose-qualities ?kind (qualities-value (attr ?h hair) hair-color)
-                             (table-sample-weighted facial_hair_style_dist value weight)))))
+                             (table-sample-weighted facial-hair-style-dist value weight)))))
 
 ; At each age stamp: a man's facial hair is chosen when he comes of age, from middle age his hair
 ; thins a year at a time, and his gait follows his years.
@@ -122,7 +122,7 @@
   (if (and (eq (attr ?h gender) male)
            (>= ?years (from-age young-adult))
            (unsubstantial (attr ?h facial-hair)))
-      (then (set-attr ?h facial-hair (grown-facial-hair ?h (table-sample-weighted facial_hair_dist value weight)))))
+      (then (set-attr ?h facial-hair (grown-facial-hair ?h (table-sample-weighted facial-hair-dist value weight)))))
   (if (>= ?years (from-age middle-aged))
       (then (thin-hair ?h 1)))
   (derive-gait ?h))

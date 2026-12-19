@@ -50,18 +50,18 @@
                 {?org name ?org-name}
                 (kind ?job): ?jk
                 (table-match (attr ?reg writing) job-id ?line shift ?shift)
-                (table-match income_by_level level trainee income ?salary))
+                (table-match income-by-level level trainee income ?salary))
           (effects
             (if (unsubstantial (attr ?ltr writing))
                 (then
                   (bind (flip (= ?kind offer-letter)
-                              (table-msg offer_letter_doc_table
+                              (table-msg offer-letter-doc-table
                                          [[applicant ?rname] [job-kind ?jk]
                                           [org-name ?org-name] [job-id ?line]
                                           [level trainee] [salary ?salary]
                                           [shift ?shift]]
                                          /(addressee ?rname) /(address ?raddress))
-                              (table-msg rejection_letter_doc_table
+                              (table-msg rejection-letter-doc-table
                                          [[applicant ?rname] [job-kind ?jk]
                                           [org-name ?org-name] [job-id ?line]]
                                          /(addressee ?rname) /(address ?raddress)))

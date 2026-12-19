@@ -54,7 +54,7 @@
 ; (stance-label ?label) - ?label is a stance, a signal verb of any sign.
 (define-func stance-label (?label)
   (bind @false ?stance)
-  (for-each-row signal_verbs /(neg0 ?neg0) /(neg1 ?neg1) /(pos0 ?pos0) /(pos1 ?pos1) /(pos2 ?pos2)
+  (for-each-row signal-verbs /(neg0 ?neg0) /(neg1 ?neg1) /(pos0 ?pos0) /(pos1 ?pos1) /(pos2 ?pos2)
     (if (or (eq ?label ?neg0) (eq ?label ?neg1) (eq ?label ?pos0) (eq ?label ?pos1) (eq ?label ?pos2))
         (then (bind @true ?stance) (break))))
   ?stance)

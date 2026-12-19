@@ -51,7 +51,7 @@
   (exit-mind))
 
 (define-func inv-startup ()
-  (seed_property)
+  (seed-property)
   (talk-first-home): ?cross-home
   (make-human ?cross-home lower female): ?cross-a
   (setup-cast cross-a ?cross-a)
@@ -181,7 +181,7 @@
 ; (hailed-back ?other) - in a mind: since @self last turned ?other down he hailed ?other, or took up a
 ; hail of ?other's, which ended the need.
 (define-func hailed-back (?other)
-  (bind (any {@self turn-down ?other ? /succ /ever /most_recent}) ?turn-down)
+  (bind (any {@self turn-down ?other ? /succ /ever /most-recent}) ?turn-down)
   (or (any-happened-since (every {@self hail ?other /ever}) ?turn-down)
       (any-happened-since (every {@self take-up ?other /succ /ever}) ?turn-down)))
 
@@ -309,7 +309,7 @@
   (setup-implant-act {@self take-up ?partner} (inv-ago 60) /succ)
   (bind (any {@self take-up ?partner /succ /ever}) ?take-up)
   (setup-as-of (inv-ago 50)
-    (begin-belief {?talk participant @self /(caused_by ?take-up)})
+    (begin-belief {?talk participant @self /(caused-by ?take-up)})
     (begin-belief {?talk participant ?partner}))
   (exit-mind))
 

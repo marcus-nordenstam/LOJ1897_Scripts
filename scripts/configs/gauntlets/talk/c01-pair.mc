@@ -29,7 +29,7 @@
 (include "talk.mc")
 
 (define-func c01-startup ()
-  (seed_property)
+  (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?opener
   (setup-cast opener ?opener)

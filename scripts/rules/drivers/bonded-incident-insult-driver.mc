@@ -10,8 +10,8 @@
 ; The (do ...) block runs per ?victim (after the role binds) and tolerantly
 ; captures the mockable material @self holds about the victim (each capture holds
 ; the whole belief, or @unknown) - only what @self knows or can
-; see, so the insult rests on what he knows. ?low_aspect is the single worst of the four
-; amiable traits; ?volatility the hot-head extreme. The barb_ladder cells read those
+; see, so the insult rests on what he knows. ?low-aspect is the single worst of the four
+; amiable traits; ?volatility the hot-head extreme. The barb-ladder cells read those
 ; handles by context: a high anger load -> the displaced-anger lash-out (perceptual
 ; barbs, what is at hand); otherwise the dispositional put-down (status barbs). A
 ; context with no material scores every row 0, the select binds nothing, and
@@ -19,21 +19,21 @@
 ; ----------------------------------------------------------------------------
 
 
-(define-table barb_ladder
-  (capture ?girth ?height ?sobriety ?low_aspect ?volatility ?class-situation ?prestige)
+(define-table barb-ladder
+  (capture ?girth ?height ?sobriety ?low-aspect ?volatility ?class-situation ?prestige)
   (fields context          rank  barb-eval)
 
   ; displaced-anger: lashing out grabs what is visible at hand.
   (record displaced-anger  3    (cond (case (matches ?girth.target fat|thin) ?girth)
                                       (case (= ?height.target short)       ?height)))
   (record displaced-anger  2    (if (= ?sobriety.target lax) (then ?sobriety)))
-  (record displaced-anger  1    (cond (case (<= ?low_aspect.target 0.30) ?low_aspect)
+  (record displaced-anger  1    (cond (case (<= ?low-aspect.target 0.30) ?low-aspect)
                                       (case (>= ?volatility.target 0.70)        ?volatility)))
 
   ; dispositional: the narcissist's put-down is status elevation.
   (record dispositional    4    ?class-situation)
   (record dispositional    3    (if (<= ?prestige.target 0.35) (then ?prestige)))
-  (record dispositional    2    (cond (case (<= ?low_aspect.target 0.30) ?low_aspect)
+  (record dispositional    2    (cond (case (<= ?low-aspect.target 0.30) ?low-aspect)
                                       (case (>= ?volatility.target 0.70)        ?volatility)))
   (record dispositional    1    (cond (case (matches ?girth.target fat|thin) ?girth)
                                       (case (= ?height.target short)       ?height))))
@@ -51,15 +51,15 @@
       ; Anger load is @self-only and (emotion-load) is not cheap - compute it ONCE and
       ; derive the ladder context from it, so neither the (when) nor the per-row
       ; select-row (when) re-evaluates it.
-      (bind (emotion-load anger) ?emo_load)
-      (bind (flip (> ?emo_load 0.5) displaced-anger dispositional) ?emo_ctx)
+      (bind (emotion-load anger) ?emo-load)
+      (bind (flip (> ?emo-load 0.5) displaced-anger dispositional) ?emo-ctx)
 
       ; The actor's impulse (dispositional base + displaced anger) and the victim-
       ; stance gate are both non-belief (chance) tests, so they live in (when).
       (when (and (latch-eval (chance (+ (* (crime-scale) 0.06
                                            (- 1.0 ?politeness)
                                            ?narcissism)
-                                        (* (crime-scale) 0.08 ?emo_load))))
+                                        (* (crime-scale) 0.08 ?emo-load))))
                  (latch-eval (chance (+ 0.10
                                         (* 0.15 (+ (prob {@self dislike ?victim})
                                                    (prob {@self disdain ?victim})))
@@ -72,18 +72,18 @@
         (any {?victim girth ?}):?girth
         (any {?victim height ?}):?height
         (any {?victim sobriety ?}):?sobriety
-        (lowest /target {?victim politeness|industriousness|orderliness|compassion ?}):?low_aspect
+        (lowest /target {?victim politeness|industriousness|orderliness|compassion ?}):?low-aspect
         (any {?victim volatility ?}):?volatility
         (any {?victim class-situation lower}):?class-situation
         (any {?victim prestige ?}):?prestige)
 
       ; Compose the barb: context is the anger-driven ladder choice; ?barb the
       ; belief @self voices. No material in that context -> nothing binds -> silence.
-      (select-row (table barb_ladder)
+      (select-row (table barb-ladder)
         (bind context ?ctx)
         (bind rank ?rank)
         (bind barb-eval ?barb)
-        (when (= ?ctx ?emo_ctx))
+        (when (= ?ctx ?emo-ctx))
         (score (flip (is-belief ?barb) ?rank 0))
         (policy roulette))
 

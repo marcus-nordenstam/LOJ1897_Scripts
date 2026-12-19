@@ -24,7 +24,7 @@
 (define-const k-table-meal-hunger 0.8)
 
 ; Each diner's body keeps the town's own hours: a jump window opens on the morning body a night's fast
-; leaves (morning_body, funcs/physiology.mc), and only a man whose clock is not behind the town's wakes
+; leaves (morning-body, funcs/physiology.mc), and only a man whose clock is not behind the town's wakes
 ; to it hungry at breakfast's hour.
 (define-const k-table-meal-chronotype 0.0)
 
@@ -41,7 +41,7 @@
   (if (unsubstantial ?larder)
       (then (create-entity pile ?kitchen): ?larder
             (set-attr ?larder content-kind food)
-            (set-attr ?larder dish (table-sample-weighted food_particulars particular draw))))
+            (set-attr ?larder dish (table-sample-weighted food-particulars particular draw))))
   (set-attr ?larder count k-table-meal-larder)
   ?larder)
 
@@ -66,19 +66,19 @@
   (set-attr ?man chronotype k-table-meal-chronotype)
   (set-attr (attr ?man carrying-cash-pile) count k-money-reference-balance)
   (what-bar-room ?pub): ?bar
-  (relocate ?man (find-spot ?man /(on_floor_of ?bar)))
+  (relocate ?man (find-spot ?man /(on-floor-of ?bar)))
   (movement-teach ?man ?pub)
   (movement-teach ?man ?bar))
 
 ; (table-meal-guest ?man ?house) - ?man stands in ?house's kitchen.
 (define-func table-meal-guest (?man ?house)
-  (relocate ?man (find-spot ?man /(on_floor_of (spatial ?house room kitchen /env)))))
+  (relocate ?man (find-spot ?man /(on-floor-of (spatial ?house room kitchen /env)))))
 
 ; (table-meal-table ?man ?other) - a dining table stands beside ?man, a part of his room, and ?other stands
 ; at it too.
 (define-func table-meal-table (?man ?other)
-  (create-entity dining-table (find-spot dining-table /(at_or_near ?man)) (spatial ?man space /env)): ?table
-  (relocate ?other (find-spot ?other /(on_floor_of (spatial ?man space /env)) /(near ?table))))
+  (create-entity dining-table (find-spot dining-table /(at-or-near ?man)) (spatial ?man space /env)): ?table
+  (relocate ?other (find-spot ?other /(on-floor-of (spatial ?man space /env)) /(near ?table))))
 
 ; (table-meal-early-supper ?who ?home) - ?who knows his household's meals, its supper kept at the run's
 ; opening hour.
@@ -91,7 +91,7 @@
   (exit-mind))
 
 (define-func table-meal-startup ()
-  (seed_property)
+  (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (nth 0 (env-entities pub-building)): ?pub
   (movement-nth-home ?town 0): ?home

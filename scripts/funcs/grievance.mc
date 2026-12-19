@@ -28,7 +28,7 @@
 ; THE KIND OF WRONG: how much more, or less, than an ordinary wrong a grievance over each construed
 ; kind of act pushes toward doing something about it - harm and coercion more than a theft, a theft
 ; more than a slight. A grievance whose wrong is none of these weighs as an ordinary one.
-(define-table wrong_severity (fields category severity)
+(define-table wrong-severity-table (fields category severity)
   (record harm-act          1.5)
   (record coercion-act      1.5)
   (record threaten-act      1.2)
@@ -50,7 +50,7 @@
   (bind 0.0 ?gravest)
   (if (is-belief ?act)
       (then
-        (for-each-row wrong_severity /(category ?category) /(severity ?severity)
+        (for-each-row wrong-severity-table /(category ?category) /(severity ?severity)
           (if (construed-as ?act ?category) (then (bind (max ?gravest ?severity) ?gravest))))))
   (flip (> ?gravest 0.0) ?gravest k-ordinary-wrong-severity))
 

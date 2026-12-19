@@ -2,8 +2,8 @@
 
 :QS
 
-"$qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 .
 "#ask-wrapper $emb(EMBQ)"
 (qs $emb(EMBQ))
@@ -12,11 +12,11 @@
 
 :QSP
 
-"[ช่วย|] บรรยาย ลักษณะ $who(Q_NP) [ได้ ไหม|หน่อย|ให้ ฟัง หน่อย|]"
-(looks-teller ?_I $who(Q_NP))
+"[ช่วย|] บรรยาย ลักษณะ $who(Q-NP) [ได้ ไหม|หน่อย|ให้ ฟัง หน่อย|]"
+(looks-teller ?_I $who(Q-NP))
 .
-"$who(Q_NP) [หน้าตา|รูปร่าง|รูปร่าง หน้าตา] เป็น [อย่างไร|ยังไง]"
-(looks-teller ?_I $who(Q_NP))
+"$who(Q-NP) [หน้าตา|รูปร่าง|รูปร่าง หน้าตา] เป็น [อย่างไร|ยังไง]"
+(looks-teller ?_I $who(Q-NP))
 .
 
 "[แล้ว|] คุณ เป็น ใคร"
@@ -64,14 +64,14 @@
 "[คุณ|] เห็น อะไร [ที่นั่น|] [บ้าง|]"
 (what-seen ?_I ?_there ?_then)
 .
-"$when(WHEN) $who(Q_NP) ทำ อะไร [บ้าง|]"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"$when(WHEN) $who(Q-NP) ทำ อะไร [บ้าง|]"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"$who(Q_NP) ทำ อะไร [บ้าง|] $when(WHEN)"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"$who(Q-NP) ทำ อะไร [บ้าง|] $when(WHEN)"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"$who(Q_NP) ทำ อะไร [บ้าง|]"
-(what-done ?_I $who(Q_NP) ?_then [])
+"$who(Q-NP) ทำ อะไร [บ้าง|]"
+(what-done ?_I $who(Q-NP) ?_then [])
 .
 "$when(WHEN) ทำ อะไร [บ้าง|]"
 (what-done ?_I ?_you $when(WHEN) [])

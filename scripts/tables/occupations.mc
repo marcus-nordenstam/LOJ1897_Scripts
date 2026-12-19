@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; occupations.mc - the job catalog as authored config (a (define-table ...) with
-; NAMED records, like businesses / cornerstone_businesses). Loaded from
+; NAMED records, like businesses / cornerstone-businesses). Loaded from
 ; tables/ into the .mc catalog; consumed by the (select-row ...)
 ; hiring match in hire_errand_act.mc - there is NO bespoke C++ parser, struct,
 ; or catalog (the old hsim_occupations.{h,cc} loader was deleted).
@@ -31,7 +31,7 @@
 ;   solicitor (law competent). Secondary credential --> teacher/principal.
 ; Lower-class trades carry NO hard gates - the on-ramp must stay open.
 ;
-; The working hours live in occupation_shifts.mc.
+; The working hours live in occupation-shifts.mc.
 ; ----------------------------------------------------------------------------
 
 (define-table occupations
@@ -107,7 +107,7 @@
      (req-repute respectable)
      (pref-trait1 industriousness 0.8))
 
-  ; priest: irregular week (Sunday IS the working day) - see occupation_shifts.mc.
+  ; priest: irregular week (Sunday IS the working day) - see occupation-shifts.mc.
   (record (job priest)
      (class-floor middle)
      (business-type church-org)
@@ -231,7 +231,7 @@
      (pref-trait1 industriousness 0.6)
      (pref-trait2 politeness 0.5))
 
-  ; nurse: a hospital runs round the clock - two shifts in occupation_shifts.mc;
+  ; nurse: a hospital runs round the clock - two shifts in occupation-shifts.mc;
   ; a hire is assigned one (day or night).
   (record (job nurse)
      (class-floor lower)
@@ -251,7 +251,7 @@
      (pref-trait1 politeness 0.6)
      (pref-trait2 enthusiasm 0.5))
 
-  ; factory-worker: day AND night shifts - see occupation_shifts.mc.
+  ; factory-worker: day AND night shifts - see occupation-shifts.mc.
   (record (job factory-worker)
      (class-floor lower)
      (business-type factory-org)

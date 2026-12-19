@@ -31,7 +31,7 @@
                  {?bride age-band young-adult|middle-aged|mature|elderly}
                  -{?bride spouse ?}
                  {@self fiancee ?bride}
-                 {?bride name ?bride_name}
+                 {?bride name ?bride-name}
 
       ;; The fiancee belief must be in its first calendar year - the once-per-betrothal
       ;; re-fire guard; it gates the fire here rather than filtering the role.
@@ -42,5 +42,5 @@
       (effects
         ; Announce the fresh engagement to whoever is co-present (the SAY they hear and
         ; adopt); the wider circle learns via gossip (fiancee is a gossip label).
-        (maintain-intent {@self intent {@self SAY (nl-utterable-msg "I am engaged to ?bride_name") _}})
+        (maintain-intent {@self intent {@self SAY (nl-utterable-msg "I am engaged to ?bride-name") _}})
         ))))

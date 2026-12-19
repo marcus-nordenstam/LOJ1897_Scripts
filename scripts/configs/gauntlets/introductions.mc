@@ -12,7 +12,7 @@
 ; ?child is ?mother's and ?father's, born ?years ago: each holds the bond he stands in, and both
 ; parents know his name.
 (define-func introductions-make-child (?home ?mother ?father ?years)
-  (table-sample-weighted gender_dist value weight): ?gender
+  (table-sample-weighted gender-dist value weight): ?gender
   (make-human ?home lower ?gender): ?child
   (set-attr ?child parentless 0)
   (set-attr ?child birth-date (create-date (- (time year) ?years) (time month) (time day)))
@@ -34,7 +34,7 @@
   ?child)
 
 (define-func introductions-startup ()
-  (seed_property)
+  (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?home
   (make-human ?home lower male): ?father

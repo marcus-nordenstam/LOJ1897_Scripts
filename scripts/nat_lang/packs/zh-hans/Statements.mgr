@@ -1,7 +1,7 @@
 :ST
 
 "$pname(PNAME)"
-{$sub_np(NP) $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)}
+{$sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -21,128 +21,128 @@
 @false
 .
 
-"$sub_np(NP) $num(NUM) 岁"
-{$sub_np(NP) /pres age $num(NUM)}
+"$sub-np(NP) $num(NUM) 岁"
+{$sub-np(NP) /pres age $num(NUM)}
 .
 
-"$sub_np(NP) 是 $kind(KIND|/(isa nationality)) 人"
-{$sub_np(NP) /pres nationality $kind(KIND|/(isa nationality))}
+"$sub-np(NP) 是 $kind(KIND|/(isa nationality)) 人"
+{$sub-np(NP) /pres nationality $kind(KIND|/(isa nationality))}
 .
 
-"$sub_np(NP) 是 $kind(KIND|/(isa class-situation)) 阶层"
-{$sub_np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
+"$sub-np(NP) 是 $kind(KIND|/(isa class-situation)) 阶层"
+{$sub-np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 .
 
-"$sub_np(NP) 是 $kind(KIND|/(isa job))"
-{$sub_np(NP) /pres job $kind(KIND|/(isa job))}
+"$sub-np(NP) 是 $kind(KIND|/(isa job))"
+{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
 .
 
-" $sub_np(NP) ++的 母亲 $verb(VERB|是) $value(NP) "
-{$sub_np(NP) /(riders $verb(VERB|是)) mother $value(NP)} .
-" $sub_np(NP) ++的 父亲 $verb(VERB|是) $value(NP) "
-{$sub_np(NP) /(riders $verb(VERB|是)) father $value(NP)} .
-" $sub_np(NP) ++的 父母 是 $value(NP) "
-{$sub_np(NP) /pres parent $value(NP)} .
-" $sub_np(NP) ++的 兄弟姐妹 是 $value(NP) "
-{$sub_np(NP) /pres sibling $value(NP)} .
-" $sub_np(NP) ++的 孩子 是 $value(NP) "
-{$sub_np(NP) /pres child $value(NP)} .
-" $sub_np(NP) ++的 配偶 是 $value(NP) "
-{$sub_np(NP) /pres spouse $value(NP)} .
-" $sub_np(NP) ++的 朋友 是 $value(NP) "
-{$sub_np(NP) /pres friend $value(NP)} .
+" $sub-np(NP) ++的 母亲 $verb(VERB|是) $value(NP) "
+{$sub-np(NP) /(riders $verb(VERB|是)) mother $value(NP)} .
+" $sub-np(NP) ++的 父亲 $verb(VERB|是) $value(NP) "
+{$sub-np(NP) /(riders $verb(VERB|是)) father $value(NP)} .
+" $sub-np(NP) ++的 父母 是 $value(NP) "
+{$sub-np(NP) /pres parent $value(NP)} .
+" $sub-np(NP) ++的 兄弟姐妹 是 $value(NP) "
+{$sub-np(NP) /pres sibling $value(NP)} .
+" $sub-np(NP) ++的 孩子 是 $value(NP) "
+{$sub-np(NP) /pres child $value(NP)} .
+" $sub-np(NP) ++的 配偶 是 $value(NP) "
+{$sub-np(NP) /pres spouse $value(NP)} .
+" $sub-np(NP) ++的 朋友 是 $value(NP) "
+{$sub-np(NP) /pres friend $value(NP)} .
 
-" $sub_np(NP) ++的 家 在 $value(NP) "
-{$sub_np(NP) /pres home $value(NP)} .
+" $sub-np(NP) ++的 家 在 $value(NP) "
+{$sub-np(NP) /pres home $value(NP)} .
 
-" $sub_np(NP) $verb(VERB|爱) $value(NP) "
-{$sub_np(NP) /(riders $verb(VERB|爱)) love $value(NP)} .
+" $sub-np(NP) $verb(VERB|爱) $value(NP) "
+{$sub-np(NP) /(riders $verb(VERB|爱)) love $value(NP)} .
 
-" $sub_np(NP) 喜欢 $value(NP) "
-{$sub_np(NP) /pres emotion affection $value(NP)} .
+" $sub-np(NP) 喜欢 $value(NP) "
+{$sub-np(NP) /pres emotion affection $value(NP)} .
 
-" $sub_np(NP) 为 $value(NP) 高兴 "
-{$sub_np(NP) /pres emotion joy $value(NP)} .
-" $sub_np(NP) 很 高兴 "
-{$sub_np(NP) /pres emotion joy} .
+" $sub-np(NP) 为 $value(NP) 高兴 "
+{$sub-np(NP) /pres emotion joy $value(NP)} .
+" $sub-np(NP) 很 高兴 "
+{$sub-np(NP) /pres emotion joy} .
 
-" $sub_np(NP) 为 $value(NP) 伤心 "
-{$sub_np(NP) /pres emotion grief $value(NP)} .
-" $sub_np(NP) 很 伤心 "
-{$sub_np(NP) /pres emotion grief} .
+" $sub-np(NP) 为 $value(NP) 伤心 "
+{$sub-np(NP) /pres emotion grief $value(NP)} .
+" $sub-np(NP) 很 伤心 "
+{$sub-np(NP) /pres emotion grief} .
 
-" $sub_np(NP) 生 $value(NP) 的 气 "
-{$sub_np(NP) /pres emotion anger $value(NP)} .
-" $sub_np(NP) 很 生气 "
-{$sub_np(NP) /pres emotion anger} .
+" $sub-np(NP) 生 $value(NP) 的 气 "
+{$sub-np(NP) /pres emotion anger $value(NP)} .
+" $sub-np(NP) 很 生气 "
+{$sub-np(NP) /pres emotion anger} .
 
-" $sub_np(NP) 怕 $value(NP) "
-{$sub_np(NP) /pres emotion fear $value(NP)} .
-" $sub_np(NP) 很 害怕 "
-{$sub_np(NP) /pres emotion fear} .
+" $sub-np(NP) 怕 $value(NP) "
+{$sub-np(NP) /pres emotion fear $value(NP)} .
+" $sub-np(NP) 很 害怕 "
+{$sub-np(NP) /pres emotion fear} .
 
-" $sub_np(NP) 对 $kind(KIND|/(isa domain)) 感 兴趣 "
-{$sub_np(NP) /pres interest $kind(KIND|/(isa domain))} .
+" $sub-np(NP) 对 $kind(KIND|/(isa domain)) 感 兴趣 "
+{$sub-np(NP) /pres interest $kind(KIND|/(isa domain))} .
 
-" $sub_np(NP) ++的 $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)"
-{$sub_np(NP)      $pname_rel(PASSIVE_PNAME_REL) $pname(PNAME)} .
+" $sub-np(NP) ++的 $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)"
+{$sub-np(NP)      $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)} .
 
-" $sub_np(NP) ++的 年龄 $num_rel(PASSIVE_NUM_REL) $num(NUM)"
-{$sub_np(NP)            $num_rel(PASSIVE_NUM_REL) $num(NUM)} .
+" $sub-np(NP) ++的 年龄 $num-rel(PASSIVE-NUM-REL) $num(NUM)"
+{$sub-np(NP)            $num-rel(PASSIVE-NUM-REL) $num(NUM)} .
 
-" $sub_np(NP) ++的 $passive_rel(PASSIVE_REL) $np(NP) "
-{$sub_np(NP)      $passive_rel(PASSIVE_REL) $np(NP)}
+" $sub-np(NP) ++的 $passive-rel(PASSIVE-REL) $np(NP) "
+{$sub-np(NP)      $passive-rel(PASSIVE-REL) $np(NP)}
 .
 
 "$form(FORM)"
 $form(FORM)
 .
 
-" $sub_np(NP) 在 $where(AT_PLACE) $verb(VERB|发现) $obj(NP) "
-{$sub_np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
+" $sub-np(NP) 在 $where(AT-PLACE) $verb(VERB|发现) $obj(NP) "
+{$sub-np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|发现) $obj(NP) "
-{$sub_np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP)}
+" $sub-np(NP) $verb(VERB|发现) $obj(NP) "
+{$sub-np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP)}
 :: realize-only
 .
-" $where(AT_PLACE) 有 $obj(NP) "
-{$sub_np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
+" $where(AT-PLACE) 有 $obj(NP) "
+{$sub-np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only colloquial
 .
-" $sub_np(NP) 撞见 了 $obj(NP) "
-{$sub_np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP)}
+" $sub-np(NP) 撞见 了 $obj(NP) "
+{$sub-np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP)}
 :: realize-only colloquial
 .
-" $sub_np(NP) 在 $where(AT_PLACE) 无意 中 $verb(VERB|发现) $obj(NP) "
-{$sub_np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP) /(at $where(AT_PLACE))}
+" $sub-np(NP) 在 $where(AT-PLACE) 无意 中 $verb(VERB|发现) $obj(NP) "
+{$sub-np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only elaborated
 .
-" $sub_np(NP) 无意 中 $verb(VERB|发现) $obj(NP) "
-{$sub_np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP)}
+" $sub-np(NP) 无意 中 $verb(VERB|发现) $obj(NP) "
+{$sub-np(NP) /(riders $verb(VERB|发现)) DISCOVER $obj(NP)}
 :: realize-only elaborated
 .
 
-" $sub_np(NP) 在 $where(AT_PLACE) $verb(VERB|点亮) $obj(NP) "
-{$sub_np(NP) LIGHT $obj(NP) /(at $where(AT_PLACE))}
+" $sub-np(NP) 在 $where(AT-PLACE) $verb(VERB|点亮) $obj(NP) "
+{$sub-np(NP) LIGHT $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $verb(VERB|点亮) $obj(NP) "
-{$sub_np(NP) LIGHT $obj(NP)}
-:: realize-only
-.
-
-"$sub_np(NP) 个子 $height(KIND|/(isa height))"
-{$sub_np(NP) /(riders $verb(VERB|是)) height $height(KIND|/(isa height))}
-:: realize-only
-.
-"$sub_np(NP) 走路 $gait(KIND|/(isa gait))"
-{$sub_np(NP) /(riders $verb(VERB|是)) gait $gait(KIND|/(isa gait))}
+" $sub-np(NP) $verb(VERB|点亮) $obj(NP) "
+{$sub-np(NP) LIGHT $obj(NP)}
 :: realize-only
 .
 
-" $sub_np(NP) 当时 正 沿着 $route(ROUTE) 往 $dest(NP) 走 "
-{$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
+"$sub-np(NP) 个子 $height(KIND|/(isa height))"
+{$sub-np(NP) /(riders $verb(VERB|是)) height $height(KIND|/(isa height))}
+:: realize-only
+.
+"$sub-np(NP) 走路 $gait(KIND|/(isa gait))"
+{$sub-np(NP) /(riders $verb(VERB|是)) gait $gait(KIND|/(isa gait))}
+:: realize-only
+.
+
+" $sub-np(NP) 当时 正 沿着 $route(ROUTE) 往 $dest(NP) 走 "
+{$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
 :: realize-only progressive
 .
 " $act(ST) ， $first(SCENE) "
@@ -153,63 +153,63 @@ $form(FORM)
 (formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
-" $sub_np(NP) 当时 正 沿着 $route(ROUTE) 往 前 走 ， 要 去 $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
+" $sub-np(NP) 当时 正 沿着 $route(ROUTE) 往 前 走 ， 要 去 $purpose(PURPOSE) "
+(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
-" $sub_np(NP) 到 $dest(NP) 去 $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+" $sub-np(NP) 到 $dest(NP) 去 $purpose(PURPOSE) "
+(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
 :: realize-only
 .
-" $sub_np(NP) 来 找 $dest(NP) ， 是 为了 $purpose(PURPOSE) "
-(formulaic in-order-to {$sub_np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
+" $sub-np(NP) 来 找 $dest(NP) ， 是 为了 $purpose(PURPOSE) "
+(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
 " 然后 $next(ST) "
 (formulaic then $next(ST))
 :: realize-only
 .
-" $sub_np(NP) 从 $from(OUT_OF) 走 了 出来 ， 上 了 $dest(ROUTE) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
+" $sub-np(NP) 从 $from(OUT-OF) 走 了 出来 ， 上 了 $dest(ROUTE) "
+{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
 :: realize-only
 .
-" $sub_np(NP) 从 $from(OUT_OF) 钻 了 出来 ， 上 了 $dest(ROUTE) "
-{$sub_np(NP) /past WALK $dest(ROUTE) /(at $from(OUT_OF))}
+" $sub-np(NP) 从 $from(OUT-OF) 钻 了 出来 ， 上 了 $dest(ROUTE) "
+{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
 :: realize-only colloquial
 .
-" $sub_np(NP) 拐 进 了 $dest(ON_WAY) "
-{$sub_np(NP) /past WALK $dest(ON_WAY) /(at $from(ROUTE))}
+" $sub-np(NP) 拐 进 了 $dest(ON-WAY) "
+{$sub-np(NP) /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
 :: realize-only
 .
-" $sub_np(NP) 走 进 了 $dest(OUT_OF) "
-{$sub_np(NP) /past WALK $dest(OUT_OF) /(at $from(ROUTE))}
+" $sub-np(NP) 走 进 了 $dest(OUT-OF) "
+{$sub-np(NP) /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
 :: realize-only
 .
-" $sub_np(NP) 从 $from(OUT_OF) 走 了 出来 "
-{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
+" $sub-np(NP) 从 $from(OUT-OF) 走 了 出来 "
+{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
 :: realize-only
 .
-" $sub_np(NP) 从 $from(OUT_OF) 钻 了 出来 "
-{$sub_np(NP) /past go-to @nothing /(at $from(OUT_OF))}
+" $sub-np(NP) 从 $from(OUT-OF) 钻 了 出来 "
+{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
 :: realize-only colloquial
 .
-" $sub_np(NP) 拐 进 了 $dest(ROUTE) "
-{$sub_np(NP) /past go-to $dest(ROUTE)}
+" $sub-np(NP) 拐 进 了 $dest(ROUTE) "
+{$sub-np(NP) /past go-to $dest(ROUTE)}
 :: realize-only
 .
-" $sub_np(NP) 去 了 $dest(NP) "
-{$sub_np(NP) /past go-to $dest(NP)}
+" $sub-np(NP) 去 了 $dest(NP) "
+{$sub-np(NP) /past go-to $dest(NP)}
 :: realize-only
 .
-" $sub_np(NP) 在 $where(AT_PLACE) $act(DONE_TASK) "
-{$sub_np(NP) /past $act(DONE_TASK) /(at $where(AT_PLACE))}
+" $sub-np(NP) 在 $where(AT-PLACE) $act(DONE-TASK) "
+{$sub-np(NP) /past $act(DONE-TASK) /(at $where(AT-PLACE))}
 :: realize-only
 .
-" $sub_np(NP) $act(DONE_TASK) "
-{$sub_np(NP) /past $act(DONE_TASK)}
+" $sub-np(NP) $act(DONE-TASK) "
+{$sub-np(NP) /past $act(DONE-TASK)}
 :: realize-only
 .
-" $sub_np(NP) 回 了 家 "
-{$sub_np(NP) /past go-to (o {?_I /pres home @o})}
+" $sub-np(NP) 回 了 家 "
+{$sub-np(NP) /past go-to (o {?_I /pres home @o})}
 :: realize-only
 .

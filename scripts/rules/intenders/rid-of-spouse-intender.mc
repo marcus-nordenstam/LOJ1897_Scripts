@@ -16,7 +16,7 @@
 ;     OR the spouse's assault record against the actor) plus the propensity roll
 ;     (misery * (0.5+psychopathy) * disinhibition * (1-compassion) *
 ;     (1 + spouse-wealth) * unmarriageable-lover-mult, at the 0.02 base rate);
-;   - (effects ...) mints the intent {@self intent kill <spouse>} /caused_by-pinned to the
+;   - (effects ...) mints the intent {@self intent kill <spouse>} /caused-by-pinned to the
 ;     held detest / dislike belief - READ, never re-minted, so the intent fades as the
 ;     reason does ("kill <spouse> <- {@self detest <spouse>}"). The intent ends when the
 ;     spouse dies and latches the one-time impulse so it is not re-rolled.
@@ -36,7 +36,7 @@
               {@self inhibition ?inhibition} 
               {@self age-band young-adult|middle-aged|mature|elderly}
     (role ?spouse {?spouse isa human, condition alive} {@self spouse ?spouse} {?spouse wealth ?spouse-wealth}
-                  {@self detest|dislike ?spouse}:?spouse_bond
+                  {@self detest|dislike ?spouse}:?spouse-bond
                   (select (policy first-match))
 
       ; Misery gate (deep hatred OR abuse) + propensity. misery counts the two:
@@ -56,7 +56,7 @@
 
       (declare-utility want)
       (effects
-        (maintain-intent {@self intent {@self kill ?spouse}} /(caused_by ?spouse_bond))))))
+        (maintain-intent {@self intent {@self kill ?spouse}} /(caused-by ?spouse-bond))))))
 
 ; The warmth at or below which the self detests someone.
 (define-const k-detest-warmth-max -2.0)

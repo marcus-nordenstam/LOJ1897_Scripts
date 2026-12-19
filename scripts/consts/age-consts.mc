@@ -20,8 +20,8 @@
 ; a BOUND variable, and the bind must live in the @self role (evaluated once for the
 ; deliberating self) - binding in the ?other role re-binds per candidate. Each caller
 ; uses:
-;   (belief  ... (believes {@self  age-band ?peer_band}))
-;   (role ?other ... (believes {?other age-span ?peer_band}))
+;   (belief  ... (believes {@self  age-band ?peer-band}))
+;   (role ?other ... (believes {?other age-span ?peer-band}))
 
 ; The age a child is first his own master: younger, he stays where he is (small-child-driver).
 (define-const k-small-child-years 6)

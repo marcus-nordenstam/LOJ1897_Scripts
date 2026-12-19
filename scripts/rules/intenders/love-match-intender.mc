@@ -14,7 +14,7 @@
   ; out. The per-suitor (chance) gate lives in (when ...) (role-belief purity).
   (belief
               {@self age-band young-adult|middle-aged|mature|elderly}
-              {@self age-band ?peer_band}
+              {@self age-band ?peer-band}
               -{@self spouse ?}
               -{@self repute scandalous}
               ;; Fallen-woman gate, class-modulated (late-Victorian model): the
@@ -65,7 +65,7 @@
                   ; gender differs from his own (gender is visible-on-sight, so this
                   ; dynamic-target belief is object-cacheable; drops same-sex passes).
                   -{?beloved gender (any {@self gender}).target}
-                  {?beloved age-span ?peer_band}
+                  {?beloved age-span ?peer-band}
 
       ;; Live un-betrothed re-check: the role filters are alpha-indexed and go stale
       ;; within the window, so re-check at firing - now from @self's OWN beliefs
@@ -76,4 +76,4 @@
       (when (latch-eval (chance 0.3)))
 
       (declare-utility want)
-      (effects (maintain-intent {@self intent {@self wed ?beloved}} /(caused_by ?fancy))))))
+      (effects (maintain-intent {@self intent {@self wed ?beloved}} /(caused-by ?fancy))))))

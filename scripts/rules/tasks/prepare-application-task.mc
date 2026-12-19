@@ -40,7 +40,7 @@
         (if (unsubstantial (attr ?app writing))
             (then (maintain-proposal
                     {@self write-doc ?app (table-msg
-                                                 application_doc_table
+                                                 application-doc-table
                                                  [[applicant ?myName] [home ?myAddress]
                                                   [job-kind ?jk] [org-name ?orgName]
                                                   [job-id ?line] [date ?today]]

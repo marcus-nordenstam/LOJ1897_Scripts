@@ -24,11 +24,11 @@
           ; absorbs the basket, basket destroyed); with none, it BECOMES the pile.
           (if (is-a ?item pile)
               (then
-                (attr ?item content-kind): ?deposited_kind
-                (spatial ?item space /env): ?deposited_space
+                (attr ?item content-kind): ?deposited-kind
+                (spatial ?item space /env): ?deposited-space
                 (bind 0 ?larder)
-                (for-each ?other (spatial ?deposited_space contents pile /env)
-                  (if (and (!= ?other ?item) (attr-is ?other content-kind ?deposited_kind))
+                (for-each ?other (spatial ?deposited-space contents pile /env)
+                  (if (and (!= ?other ?item) (attr-is ?other content-kind ?deposited-kind))
                       (then (bind ?other ?larder))))
                 (if ?larder
                     (then (set-attr ?larder count (+ (attr ?larder count) (attr ?item count)))

@@ -2,7 +2,7 @@
 ; Tasks
 ; -----------
 
-:DONE_TASK
+:DONE-TASK
 "hyrde ut en fastighet"           LET .
 "tog en tjänst"                   accept-job-offer .
 "skaffade något"                  acquire .
@@ -113,8 +113,8 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"tända lyktan i $where(OUT_OF)"
-{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
+"tända lyktan i $where(OUT-OF)"
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT-OF))}
 :: realize-only
 .
 "tända $lamp(NP)"

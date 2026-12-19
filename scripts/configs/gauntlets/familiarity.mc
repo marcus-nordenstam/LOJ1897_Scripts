@@ -9,7 +9,7 @@
 (include "talk/talk.mc")
 
 (define-func familiarity-startup ()
-  (seed_property)
+  (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?lodging
   (setup-cast lodger-a (make-human ?lodging lower male))

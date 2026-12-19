@@ -19,12 +19,12 @@
 "eso"    ?_it    .
 "allí"   ?_it    :: case:object realize-only .
 
-"ella"   ?_third_f   :: agree:f  .
-"él"     ?_third_m   :: agree:m  .
-"ellos"  ?_third_s   :: agree:pl .
-"ella"   ?_third_fo  :: agree:f  .
-"él"     ?_third_mo  :: agree:m  .
-"ellos"  ?_third_o   :: agree:pl .
-"su"     ?_third_f   :: agree:f case:possessive realize-only .
-"su"     ?_third_m   :: agree:m case:possessive realize-only .
-"su"     ?_third_s   :: agree:pl case:possessive realize-only .
+"ella"   ?_third-f   :: agree:f  .
+"él"     ?_third-m   :: agree:m  .
+"ellos"  ?_third-s   :: agree:pl .
+"ella"   ?_third-fo  :: agree:f  .
+"él"     ?_third-mo  :: agree:m  .
+"ellos"  ?_third-o   :: agree:pl .
+"su"     ?_third-f   :: agree:f case:possessive realize-only .
+"su"     ?_third-m   :: agree:m case:possessive realize-only .
+"su"     ?_third-s   :: agree:pl case:possessive realize-only .

@@ -16,5 +16,5 @@
 ; said is still unsaid.
 (define-func opened-for (?talk ?intent)
   (and (in-talk @self ?talk)
-       (or (substantial (any {@self hail ? /(caused_by ?intent)}))
-           (substantial (any {@self hail ? /succ /ever /(caused_by ?intent)})))))
+       (or (substantial (any {@self hail ? /(caused-by ?intent)}))
+           (substantial (any {@self hail ? /succ /ever /(caused-by ?intent)})))))

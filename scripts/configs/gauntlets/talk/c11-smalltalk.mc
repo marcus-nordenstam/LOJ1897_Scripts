@@ -45,7 +45,7 @@
   (talk-engage ?lodger ?elsewhere female))
 
 (define-func c11-startup ()
-  (seed_property)
+  (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?lodger
   (setup-cast lodger ?lodger)

@@ -2,14 +2,14 @@
 ; birth order (兄 / 弟, 姉 / 妹), which the ontology's labels do not carry; each is read as the
 ; plain label.
 
-:PASSIVE_PNAME_REL
+:PASSIVE-PNAME-REL
 "名前 は"               /pres name              .
 "名前 は"               /past name              .
 
-:PASSIVE_NUM_REL
+:PASSIVE-NUM-REL
 "年齢 は"               /past age               .
 
-:PASSIVE_REL
+:PASSIVE-REL
 "$rel(REL) は"          /pres $rel(REL)         .
 "$rel(REL) は"          /past $rel(REL)         .
 

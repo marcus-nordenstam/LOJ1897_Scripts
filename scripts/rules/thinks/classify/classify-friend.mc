@@ -13,7 +13,7 @@
     (try
       (role ?other {@self like|adore ?other}:?warmth -{@self friend|parent|stepparent|child|stepchild ?other}
         (when (< (count (every {@self friend ?})) k-friend-cap))
-        (effects (begin-belief {@self friend ?other /(caused_by ?warmth)}))))
+        (effects (begin-belief {@self friend ?other /(caused-by ?warmth)}))))
     (try
       (role ?other {@self friend ?other}:?friend (none {@self like|adore ?other})
         (effects (end-belief ?friend))))

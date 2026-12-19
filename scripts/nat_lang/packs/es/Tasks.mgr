@@ -1,6 +1,6 @@
 ; Tasks.mgr - Spanish-pack tasks: a done task is what follows "estuve" (format: as en/Tasks.mgr).
 
-:DONE_TASK
+:DONE-TASK
 "alquilando una propiedad"        LET .
 "aceptando un empleo"             accept-job-offer .
 "consiguiendo algo"               acquire .
@@ -111,8 +111,8 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"encender el farol de $where(OUT_OF)"
-{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
+"encender el farol de $where(OUT-OF)"
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT-OF))}
 :: realize-only
 .
 "encender $lamp(NP)"

@@ -26,8 +26,8 @@
 (define-func debug-seat-talk (?talk ?other ?when)
   (bind (begin-belief {?other hail @self /succ /(i ?when ?when)}) ?hail)
   (bind (begin-belief {@self take-up ?other /succ /(i ?when ?when)}) ?take-up)
-  (begin-belief {?talk participant ?other /(caused_by ?hail)})
-  (begin-belief {?talk participant @self /(caused_by ?take-up)}))
+  (begin-belief {?talk participant ?other /(caused-by ?hail)})
+  (begin-belief {?talk participant @self /(caused-by ?take-up)}))
 
 ; (debug-befriend ?other) - @self likes ?other, and talked with him a day ago: the whole past talk.
 (define-func debug-befriend (?other)
@@ -136,11 +136,11 @@
       (then (- (* 2.0 (/ (+ /float ?shared 0) (+ /float ?known 0))) 1.0))
       (else @nothing)))
 
-; (conduct-fits ?other) - for each conduct of ?other's @self has judged (standing.mc's conduct_stance
+; (conduct-fits ?other) - for each conduct of ?other's @self has judged (standing.mc's conduct-stance
 ; rows), how near it is to his own, 1 alike to -1 opposite.
 (define-func conduct-fits (?other)
   (bind (concat) ?fits)
-  (for-each-row conduct_stance /(dim ?dim)
+  (for-each-row conduct-stance /(dim ?dim)
     (bind (band-virtue ?other ?dim @nothing) ?theirs)
     (if (substantial ?theirs)
         (then (bind (concat ?fits (- 1.0 (* 2.0 (difference ?theirs (band-virtue @self ?dim k-unknown-band-virtue)))))
@@ -154,7 +154,7 @@
   (bind @false ?talked)
   (if (substantial (any {? participant ?other /ever}))
       (then
-        (bind (any {? participant ?other /ever /most_recent}) ?his)
+        (bind (any {? participant ?other /ever /most-recent}) ?his)
         (bind ?his.subject ?talk)
         (for-each ?mine (every {?talk participant @self /ever})
           (if (<= (elapsed /days ?mine) ?days)

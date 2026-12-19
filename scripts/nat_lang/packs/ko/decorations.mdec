@@ -63,7 +63,7 @@ decoration told-by-you:
   scope: beat
   told:listener         -> "말씀하신 대로 "
   *                     -> ""
-decoration address_form:
+decoration address-form:
   position: vocative
   formality:deferential address:lord-vocative -> ", 나리"
   formality:deferential address:lady-vocative -> ", 마님"

@@ -2,7 +2,7 @@
 ; thing known only by its kind is the bare kind word; the particle that marks a
 ; noun phrase's role is written by the phrase that holds it.
 
-:REG_NP
+:REG-NP
 
 ; A post as a label shows it: the job, at the org that keeps it.
 "$org(NP) の $kind(KIND)"
@@ -72,14 +72,14 @@ $kind(KIND)
 :: realize-only at-hand
 .
 
-:NP = VARIABLE|PRONOUN|REG_NP|PLACE_OF|PNAME|KIND
+:NP = VARIABLE|PRONOUN|REG-NP|PLACE-OF|PNAME|KIND
 
-:NP_PLUR
+:NP-PLUR
 "$np(NP)"                          $np(NP)                          .
 "$np(NP) と $np(NP)"               $np(NP) and $np(NP)              .
-"$np(NP) ++、 $np_plur(NP_PLUR)"   $np(NP) , $np_plur(NP_PLUR)      .
+"$np(NP) ++、 $np-plur(NP-PLUR)"   $np(NP) , $np-plur(NP-PLUR)      .
 
-:Q_REG_NP
+:Q-REG-NP
 
 "$pname(PNAME)"
 (o /known $pname(PNAME))
@@ -108,9 +108,9 @@ $kind(KIND)
 (o /known human {@o /pres gender female})
 .
 
-:Q_NP = VARIABLE|PRONOUN|Q_REG_NP|PNAME
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
 
-:PLACE_OF
+:PLACE-OF
 
 "私 の 家"
 (o {?_I /pres home @o})
@@ -167,7 +167,7 @@ $kind(KIND)
 :: realize-only
 .
 
-:ON_WAY
+:ON-WAY
 
 "$kind(KIND|/(isa road)|/(form def))"
 (addr /(place $kind(KIND|/(isa road))) /(room @nothing))
@@ -194,7 +194,7 @@ $kind(KIND)
 :: realize-only
 .
 
-:OUT_OF
+:OUT-OF
 
 "$kind(KIND|/(isa passage-way)|/(form def))"
 (addr /(place $kind(KIND|/(isa passage-way))) /(room @nothing))
@@ -221,7 +221,7 @@ $kind(KIND)
 :: realize-only
 .
 
-:AT_PLACE
+:AT-PLACE
 
 "家"
 (o {?_I /pres home @o})

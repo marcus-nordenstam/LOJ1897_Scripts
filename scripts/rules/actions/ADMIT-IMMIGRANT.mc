@@ -28,7 +28,7 @@
     (spatial ?imm-house parts unit /env): ?imm-units
     (check (not (empty ?imm-units)))
     (nth ?imm-units (random-int 0 (- (count ?imm-units) 1))): ?imm-home
-    (table-sample-weighted gender_dist value weight): ?gender
+    (table-sample-weighted gender-dist value weight): ?gender
     (make-human ?imm-home lower ?gender): ?newcomer
     (check (substantial ?newcomer))
     (enter-mind ?newcomer)

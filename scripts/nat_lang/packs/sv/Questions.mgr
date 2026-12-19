@@ -4,28 +4,28 @@
 
 :QS
 
-"$qs_phrase(QSP) ++?"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP) ++?"
+(qs $qs-phrase(QSP))
 .
 "#ask-wrapper $emb(EMBQ)"
 (qs $emb(EMBQ))
 :: elaborated
 .
-"#ask-wrapper ++, $qs_phrase(QSP) ++?"
-(qs $qs_phrase(QSP))
+"#ask-wrapper ++, $qs-phrase(QSP) ++?"
+(qs $qs-phrase(QSP))
 :: elaborated
 .
-"$qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 .
 
 :QSP
 
-"[kan du|skulle du kunna|] beskriva $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"[kan du|skulle du kunna|] beskriva $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 .
-"hur såg $who(Q_NP) ut"
-(looks-teller ?_I $who(Q_NP))
+"hur såg $who(Q-NP) ut"
+(looks-teller ?_I $who(Q-NP))
 .
 
 "vem är du"
@@ -68,11 +68,11 @@
 "vad såg du [där|]"
 (what-seen ?_I ?_there ?_then)
 .
-"vad gjorde $who(Q_NP) $when(WHEN)"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"vad gjorde $who(Q-NP) $when(WHEN)"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"vad gjorde $who(Q_NP)"
-(what-done ?_I $who(Q_NP) ?_then [])
+"vad gjorde $who(Q-NP)"
+(what-done ?_I $who(Q-NP) ?_then [])
 .
 "vad hände [sedan|sen|därefter]"
 (what-next ?_you ?_then)

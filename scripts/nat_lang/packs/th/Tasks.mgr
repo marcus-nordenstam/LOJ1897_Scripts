@@ -1,6 +1,6 @@
 ; Tasks
 
-:DONE_TASK
+:DONE-TASK
 "ปล่อย เช่า บ้าน"                  LET .
 "รับ งาน"                          accept-job-offer .
 "ไป หา ของ มา"                    acquire .
@@ -111,8 +111,8 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"จุด $lamp(NP) ที่ $where(OUT_OF)"
-{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
+"จุด $lamp(NP) ที่ $where(OUT-OF)"
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT-OF))}
 :: realize-only
 .
 "จุด $lamp(NP)"

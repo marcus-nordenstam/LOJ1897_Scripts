@@ -74,7 +74,7 @@ decoration told:
   told:yes class:lower  -> "、って話です" :: colloquial
   told:yes              -> "、と聞いています"
   *                     -> ""
-decoration address_form:
+decoration address-form:
   position: vocative
   formality:deferential address:lord-vocative -> "、閣下"
   formality:deferential address:lady-vocative -> "、奥様"

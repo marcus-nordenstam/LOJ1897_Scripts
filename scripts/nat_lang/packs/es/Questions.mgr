@@ -2,47 +2,47 @@
 
 :QS
 
-"$qs_phrase(QSP) ++?"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP) ++?"
+(qs $qs-phrase(QSP))
 .
 "#ask-wrapper $emb(EMBQ)"
 (qs $emb(EMBQ))
 :: elaborated
 .
-"#ask-wrapper ++, $qs_phrase(QSP) ++?"
-(qs $qs_phrase(QSP))
+"#ask-wrapper ++, $qs-phrase(QSP) ++?"
+(qs $qs-phrase(QSP))
 :: parse-only
 .
 "[cuenteme|cuentame|digame] $emb(EMBQ)"
 (qs $emb(EMBQ))
 :: parse-only
 .
-"[cuenteme|cuentame|digame] ++, $qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"[cuenteme|cuentame|digame] ++, $qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 :: parse-only
 .
-"$qs_phrase(QSP)"
-(qs $qs_phrase(QSP))
+"$qs-phrase(QSP)"
+(qs $qs-phrase(QSP))
 .
 
 :QSP
 
-"[¿Puede|¿Podría|puede|podría|¿puedes|puedes|¿podrías|podrías|] describir a $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"[¿Puede|¿Podría|puede|podría|¿puedes|puedes|¿podrías|podrías|] describir a $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 .
 "[¿puede|puede|¿podría|podría|¿puedes|puedes|¿podrías|podrías|] [describirlo|describirle|describírmelo]"
-(looks-teller ?_I ?_third_mo)
+(looks-teller ?_I ?_third-mo)
 :: parse-only
 .
 "[¿puede|puede|¿podría|podría|¿puedes|puedes|¿podrías|podrías|] [describirla|describírmela]"
-(looks-teller ?_I ?_third_fo)
+(looks-teller ?_I ?_third-fo)
 :: parse-only
 .
-"[¿Cómo|cómo|como|¿como] era $who(Q_NP)"
-(looks-teller ?_I $who(Q_NP))
+"[¿Cómo|cómo|como|¿como] era $who(Q-NP)"
+(looks-teller ?_I $who(Q-NP))
 .
 "[¿cómo|cómo|como|¿como] era"
-(looks-teller ?_I ?_third_m)
+(looks-teller ?_I ?_third-m)
 :: parse-only
 .
 
@@ -141,18 +141,18 @@
 (what-seen ?_I ?_there ?_then)
 :: parse-only
 .
-"[¿Qué|qué|que|¿que] hizo $who(Q_NP) $when(WHEN)"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"[¿Qué|qué|que|¿que] hizo $who(Q-NP) $when(WHEN)"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"[¿Qué|qué|que|¿que] hizo $who(Q_NP)"
-(what-done ?_I $who(Q_NP) ?_then [])
+"[¿Qué|qué|que|¿que] hizo $who(Q-NP)"
+(what-done ?_I $who(Q-NP) ?_then [])
 .
 "[¿qué|qué|que|¿que] [hizo|ha hecho|hiciste|has hecho] $when(WHEN)"
 (what-done ?_I ?_you $when(WHEN) [])
 :: parse-only
 .
-"[¿qué|qué|que|¿que] ha hecho $who(Q_NP) $when(WHEN)"
-(what-done ?_I $who(Q_NP) $when(WHEN) [])
+"[¿qué|qué|que|¿que] ha hecho $who(Q-NP) $when(WHEN)"
+(what-done ?_I $who(Q-NP) $when(WHEN) [])
 :: parse-only
 .
 "[¿Qué|qué|que|¿que] pasó después"

@@ -20,15 +20,15 @@
 (driver fight-defend-driver
   (cooldown 1 m try-once)
 
-  ; Bind the aggressor + the witnessed violent act (the /caused_by handle); a believed-dead
+  ; Bind the aggressor + the witnessed violent act (the /caused-by handle); a believed-dead
   ; aggressor filters out.
   (belief {@self volatility ?volatility}
               {@self sadism ?sadism}
               {@self compassion ?compassion}
     (role ?foe {?foe (theme-labels violent-to) @self /ever}:?violent-to
                -{?foe condition dead}
-               -{@self fight ?foe /succ /(caused_by ?violent-to)}
-               -{@self fight ?foe /fail /(caused_by ?violent-to)}
+               -{@self fight ?foe /succ /(caused-by ?violent-to)}
+               -{@self fight ?foe /fail /(caused-by ?violent-to)}
   
       (when (latch-eval (chance (clamp (+ ?volatility
                               ?sadism
@@ -38,4 +38,4 @@
       (declare-utility survival always-pick)
   
       (effects
-        (maintain-proposal {@self fight ?foe} /(caused_by ?violent-to))))))
+        (maintain-proposal {@self fight ?foe} /(caused-by ?violent-to))))))

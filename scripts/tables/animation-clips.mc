@@ -3,7 +3,7 @@
 ; renamed on disk changes its record and nothing else. POSTURE is the posture kind a clip holds the body in, _
 ; for standing and for every hand pose: while a body plays one, its box is fitted to the pose once the clip has
 ; settled, and its ground contact rests that box on the ground.
-(define-table animation_clips (fields name clip posture)
+(define-table animation-clips (fields name clip posture)
   (record "male-idle"             "Motion_Male_Idle_02.gra"            _)
   (record "female-idle"           "Motion_Female_Idle_01.gra"          _)
   (record "sitting-talking"       "Motion_Uni_Sitting_Talking_01.gra"  _)

@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; household_meals - the meals a household keeps at home and the hours its cook sets for each
+; household-meals - the meals a household keeps at home and the hours its cook sets for each
 ; (tasks/set-mealtimes-task.mc): one {<meal> venue <home>} and {<meal> held-on <weekly interval>}
 ; per row, the meal an occasion of its kind.
 ;
@@ -10,7 +10,7 @@
 ;   table   - whether the household keeps its table over it (drivers/household-table-driver.mc).
 ; ----------------------------------------------------------------------------
 
-(define-table household_meals
+(define-table household-meals
   (fields meal held-on lead tail table)
   (record breakfast (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #7:00) 0 2 @true)
   (record lunch (weekly [sunday monday tuesday wednesday thursday friday saturday] #12:00 #13:00) 0 1 @false)

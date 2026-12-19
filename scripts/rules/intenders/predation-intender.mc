@@ -40,11 +40,11 @@
   (cooldown 1 m try-once)
   (rng-stream perpetration)
 
-  (belief ?fixation_bond {@self psychopathy ?psychopathy}
+  (belief ?fixation-bond {@self psychopathy ?psychopathy}
               {@self sadism ?sadism}
               {@self inhibition ?inhibition}
               {@self age-band young-adult|middle-aged|mature|elderly}
-              {@self hair-fixation ?}:?fixation_bond
+              {@self hair-fixation ?}:?fixation-bond
 
     ; The victim: cast from the predator's OWN non-kin acquaintance ties (his
     ; acquaintance graph, role-cast - no world scan), HARD-filtered to his type (the
@@ -76,4 +76,4 @@
                                    (flip {@self life-aim power-aim} 2.0 1.0)))))))
       (declare-utility want)
       (effects
-        (maintain-intent {@self intent {@self kill ?victim}} /(caused_by ?fixation_bond))))))
+        (maintain-intent {@self intent {@self kill ?victim}} /(caused-by ?fixation-bond))))))

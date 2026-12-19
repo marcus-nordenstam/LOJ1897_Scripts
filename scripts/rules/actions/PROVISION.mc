@@ -21,24 +21,24 @@
     (spatial @self building): ?shop
     (for-each ?room (spatial ?shop rooms /env)
       (do
-        (bind 0 ?shop_pile)
-        (for-each ?pile_cand (spatial ?room contents pile /env)
-          (if (attr-is ?pile_cand content-kind food)
-              (then (bind ?pile_cand ?shop_pile))))
-        (if (and ?shop_pile (> (attr ?shop_pile count) 0))
+        (bind 0 ?shop-pile)
+        (for-each ?pile-cand (spatial ?room contents pile /env)
+          (if (attr-is ?pile-cand content-kind food)
+              (then (bind ?pile-cand ?shop-pile))))
+        (if (and ?shop-pile (> (attr ?shop-pile count) 0))
             (then
-              (min ?cap (attr ?shop_pile count)): ?grab
-              (set-attr ?shop_pile count (max 0 (- (attr ?shop_pile count) ?grab)))
-              (bind 0 ?hand_pile)
-              (for-each ?held_cand (spatial @self hold pile /env)
-                (if (attr-is ?held_cand content-kind food)
-                    (then (bind ?held_cand ?hand_pile))))
-              (if (not ?hand_pile)
-                  (then (create-entity pile ?room): ?new_basket
-                        (set-attr ?new_basket content-kind food)
-                        (set-attr ?new_basket count 0)
-                        (spatial-write ?new_basket gripped-by (spatial @self left-hand) /env)
-                        (bind ?new_basket ?hand_pile)))
-              (set-attr ?hand_pile count (+ (attr ?hand_pile count) ?grab))
+              (min ?cap (attr ?shop-pile count)): ?grab
+              (set-attr ?shop-pile count (max 0 (- (attr ?shop-pile count) ?grab)))
+              (bind 0 ?hand-pile)
+              (for-each ?held-cand (spatial @self hold pile /env)
+                (if (attr-is ?held-cand content-kind food)
+                    (then (bind ?held-cand ?hand-pile))))
+              (if (not ?hand-pile)
+                  (then (create-entity pile ?room): ?new-basket
+                        (set-attr ?new-basket content-kind food)
+                        (set-attr ?new-basket count 0)
+                        (spatial-write ?new-basket gripped-by (spatial @self left-hand) /env)
+                        (bind ?new-basket ?hand-pile)))
+              (set-attr ?hand-pile count (+ (attr ?hand-pile count) ?grab))
               (begin-belief {@self provisions-shop ?shop})))))
     (set-outcome ?PROVISION /succ)))

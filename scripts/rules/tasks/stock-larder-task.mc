@@ -28,5 +28,5 @@
         (when (poll (unsubstantial (claim (rest-spot ?kitchen pile) pile))))
         (effects (set-outcome ?stock-larder /fail))))
     (try
-      (belief {@self STOCK-LARDER ? ? /succ /(caused_by ?stock-larder)}
+      (belief {@self STOCK-LARDER ? ? /succ /(caused-by ?stock-larder)}
         (effects (set-outcome ?stock-larder /succ))))))

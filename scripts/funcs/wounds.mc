@@ -5,7 +5,7 @@
 ; Every soreness is under the pain that rouses a sleeper, so a healing man sleeps the night through.
 ; ----------------------------------------------------------------------------
 
-(define-table wound_healing (fields wound soreness heal-days scars)
+(define-table wound-healing (fields wound soreness heal-days scars)
   (record bruise         0.04 14 0)
   (record ligature-mark  0.05 10 0)
   (record bite-wound     0.05 14 0)
@@ -16,11 +16,11 @@
 
 ; True when ?wound on ?part has healed: its heal-days have passed since the part was wounded.
 (define-func wound-healed (?part ?wound)
-  (and (table-match wound_healing wound ?wound heal-days ?heal-days)
+  (and (table-match wound-healing wound ?wound heal-days ?heal-days)
        (>= (elapsed /days (attr ?part wounded-at)) ?heal-days)))
 
 (define-func wound-scars (?wound)
-  (and (table-match wound_healing wound ?wound scars ?scars) (= ?scars 1)))
+  (and (table-match wound-healing wound ?wound scars ?scars) (= ?scars 1)))
 
 ; A healed wound leaves its part, and a scar where it scars.
 (define-func /nightly heal-wounds ()

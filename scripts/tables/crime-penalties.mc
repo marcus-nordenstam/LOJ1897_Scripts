@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; crime_penalties - what the law brings on a man known to have done a crime, in the utility plan's
+; crime-penalties - what the law brings on a man known to have done a crime, in the utility plan's
 ; value units (funcs/act-utility.mc): the rope, transportation, the stocks, a fine. Read by
 ; exposure-cost (funcs/secrets.mc), what it costs him that a listener knows a secret of his crime.
 ;
@@ -8,7 +8,7 @@
 ;   attempted - what it brings on him tried and failed.
 ; ----------------------------------------------------------------------------
 
-(define-table crime_penalties
+(define-table crime-penalties
   (fields crime penalty attempted)
   (record kill          1000.0 600.0)
   (record strangle      1000.0 600.0)

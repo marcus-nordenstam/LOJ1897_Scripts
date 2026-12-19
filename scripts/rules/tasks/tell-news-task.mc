@@ -12,7 +12,7 @@
   (aux ?)
   (and
     (try
-      (belief {@self SAY ?said ?friend /succ /(caused_by ?tell-news)}
+      (belief {@self SAY ?said ?friend /succ /(caused-by ?tell-news)}
         (when (eq (replied-to ?said) ?asked))
         (effects (set-outcome ?tell-news /succ))))
     (try

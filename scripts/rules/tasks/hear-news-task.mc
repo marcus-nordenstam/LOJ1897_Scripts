@@ -14,26 +14,26 @@
   (aux ?)
   (and
     (try
-      (belief {@self inquire ?friend ? /succ /(caused_by ?hear-news)}
+      (belief {@self inquire ?friend ? /succ /(caused-by ?hear-news)}
         (effects (set-outcome ?hear-news /succ))))
     (try
-      (belief {@self inquire ?friend ? /fail /(caused_by ?hear-news)}
+      (belief {@self inquire ?friend ? /fail /(caused-by ?hear-news)}
         (effects (set-outcome ?hear-news /fail))))
     (try
       (when (not (is-belief ?asked)))
       (effects (maintain-proposal {@self inquire ?friend (news-question)})))
     (try
-      (belief {@self SAY ?said ?friend /succ /(caused_by ?hear-news)}:?SAY
+      (belief {@self SAY ?said ?friend /succ /(caused-by ?hear-news)}:?SAY
         (when (eq (replied-to ?said) ?asked) (question-answered ?friend ?SAY))
         (effects (set-outcome ?hear-news /succ))))
     (try
-      (belief {@self SAY ?said ?friend /succ /(caused_by ?hear-news)}:?SAY
+      (belief {@self SAY ?said ?friend /succ /(caused-by ?hear-news)}:?SAY
         (when (eq (replied-to ?said) ?asked)
               (poll (not (question-answered ?friend ?SAY)) (unsubstantial (shared-talk ?friend))))
         (effects (set-outcome ?hear-news /fail))))
     (try
       (when (is-belief ?asked)
-            (unsubstantial (any {@self SAY (formulaic ask-back-response) ?friend /succ /(caused_by ?hear-news)})))
+            (unsubstantial (any {@self SAY (formulaic ask-back-response) ?friend /succ /(caused-by ?hear-news)})))
       (effects
         (bind (ask-back ?asked) ?said)
         (maintain-intent {@self intent {@self SAY ?said ?friend}})))))

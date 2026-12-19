@@ -41,7 +41,7 @@
           (when (and (substantial ?senior-name)
                      (unsubstantial (any {(o human ?senior-name) condition dead}))))
           (score (+ 1 (flip (is-a ?sjk org-head) 100 0)
-                      (* 10 (flip (table-match level_rank level ?slvl rank ?lr) ?lr 0))))
+                      (* 10 (flip (table-match level-rank level ?slvl rank ?lr) ?lr 0))))
           (policy argmax))
 
         ; I hold every duty of my org's kind that I am the senior for, and drop the ones I no
@@ -50,20 +50,20 @@
           (try
             (when (= ?senior-name (name @self)))
             (effects
-              (for-each-row org_duties /(kind ?dk) /(duty ?duty)
+              (for-each-row org-duties /(kind ?dk) /(duty ?duty)
                 (if (is-a ?ok ?dk)
                     (then (begin-belief {@self duty-to ?org ?duty}))))))
           (try
             (when (!= ?senior-name (name @self)))
             (effects
-              (for-each-row org_duties /(kind ?dk) /(duty ?duty)
+              (for-each-row org-duties /(kind ?dk) /(duty ?duty)
                 (if (and (is-a ?ok ?dk) {@self duty-to ?org ?duty})
                     (then (end-belief {@self duty-to ?org ?duty}))))))
           ; The mirror: retire stale holders, record the current one.
           (try
             (effects
               (o human ?senior-name): ?senior
-              (for-each-row org_duties /(kind ?dk) /(duty ?duty)
+              (for-each-row org-duties /(kind ?dk) /(duty ?duty)
                 (if (is-a ?ok ?dk)
                     (then
                       (for-each ?duty-holder (every {?org duty-holder ? ?duty})

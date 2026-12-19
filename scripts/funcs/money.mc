@@ -27,7 +27,7 @@
       (then
         (for-each ?reg (env-entities employee-register)
           (if (and (table-match (attr ?reg writing) worker (name ?h) level ?level)
-                   (table-match income_by_level level ?level income ?income))
+                   (table-match income-by-level level ?level income ?income))
               (then (pile-add (attr ?h carrying-cash-pile) ?income)))))))
 
 ; (carrying-cash-pile-count ?who): the coins ?who carries, 0 when he carries none.

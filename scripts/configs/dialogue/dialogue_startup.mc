@@ -3,7 +3,7 @@
 (include "../gauntlets/gauntlet-helpers.mc")
 
 (define-func dialogue-startup ()
-  (seed_property)
+  (seed-property)
   (dialogue-room-in-a-home bedroom @nothing): ?bedroom
   (spatial ?bedroom unit /env): ?his-home
   (make-human ?his-home lower male): ?man

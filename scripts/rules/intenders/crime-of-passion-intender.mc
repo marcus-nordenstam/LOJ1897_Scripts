@@ -22,7 +22,7 @@
 ;   - (crave-rival ?beloved) resolves the victim - the beloved's spouse / lover read
 ;     in the ACTOR'S own mind, else the beloved (the one irreducible computation,
 ;     exposed as a verb);
-;   - (effects ...) mints the intent {@self intent kill <victim>} /caused_by-pinned
+;   - (effects ...) mints the intent {@self intent kill <victim>} /caused-by-pinned
 ;     to the crave belief; the kill task picks the method and drives the blow, and the
 ;     drive fades when the crave does.
 ;
@@ -40,10 +40,10 @@
               {@self psychopathy ?psychopathy}
               {@self inhibition ?inhibition} 
     ; The craved beloved - the durable REASON; capture the crave belief as the
-    ; /caused_by anchor (read, never re-minted, so the drive fades when the crave does).
+    ; /caused-by anchor (read, never re-minted, so the drive fades when the crave does).
     ; (policy first-match) binds ONE, so a multi-crave actor pursues a single victim.
     (role ?beloved {?beloved isa human, condition alive}
-      {@self crave ?beloved}:?crave_bond
+      {@self crave ?beloved}:?crave-bond
       (select (policy first-match))
 
       ; The victim: the beloved's spouse, else lover (read in @self's own mind), else the
@@ -66,7 +66,7 @@
                                   (* (- 1.0 ?inhibition) (* 0.5 (+ ?volatility ?psychopathy))))))))
         (declare-utility want)
         (effects
-          (maintain-intent {@self intent {@self kill ?victim}} /(caused_by ?crave_bond)))))))
+          (maintain-intent {@self intent {@self kill ?victim}} /(caused-by ?crave-bond)))))))
 
 ; Does the deliberator believe ?p keeps a THIRD-PARTY lover: more known lover
 ; bonds than the benign ones (@self, and ?p's own spouse - stale courtship

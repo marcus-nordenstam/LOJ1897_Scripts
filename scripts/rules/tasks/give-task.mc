@@ -55,10 +55,10 @@
       (when (and (eq (offer-state @self ?recipient) taken) (!= (spatial ?thing held-by) @self)))
       (effects (set-outcome ?give /succ)))
     (try
-      (belief {@self hail ?recipient /fail /(caused_by ?give)}
+      (belief {@self hail ?recipient /fail /(caused-by ?give)}
         (effects (set-outcome ?give /fail))))
     (try
-      (belief {@self go-to ?recipient ? /fail /(caused_by ?give)}
+      (belief {@self go-to ?recipient ? /fail /(caused-by ?give)}
         (effects (set-outcome ?give /fail))))
     (try
       (role ?recipient {?recipient condition dead}

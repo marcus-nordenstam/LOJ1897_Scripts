@@ -27,7 +27,7 @@
                     (within-space @self ?wp)
             (effects (maintain-proposal {@self QUIT-WORK _}))))))
     (try
-      (belief {@self QUIT-WORK ? /succ /(caused_by ?retire)}
+      (belief {@self QUIT-WORK ? /succ /(caused-by ?retire)}
         (effects
           (end-belief (every {@self job ?}))
           (set-outcome ?retire /succ))))))

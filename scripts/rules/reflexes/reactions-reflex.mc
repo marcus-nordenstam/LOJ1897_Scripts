@@ -11,7 +11,7 @@
 ; Every reflex here dispatches into one table, `reactions`, walked by (react ..): each row a feeling
 ; the construal brings - its kind, its focus (the agent, the patient, the act, or @self), the
 ; weight of the event, its course and span, and what scales it. The feeling rides the construed act
-; as /caused_by. A feeling minted again for the same act is the same feeling, but a stance step is a
+; as /caused-by. A feeling minted again for the same act is the same feeling, but a stance step is a
 ; new experience each time it is felt, so a row that steps a stance reacts only to an act newly
 ; learned (dirty-born). What a wrong to another moves in a witness is scaled by how strongly he
 ; feels for the victim (felt-for): by the tie, by his care, a stranger only through compassion.
@@ -225,7 +225,7 @@
 (reflex {@self betray-act ?patient ?betray-act}
   (effects (react betray-act agent @self ?patient ?betray-act)))
 
-; A witness feels contempt for the betrayer; the sadist's trait_affect rows turn it into
+; A witness feels contempt for the betrayer; the sadist's trait-affect rows turn it into
 ; schadenfreude, joy and pride from nothing where the contempt goes.
 (reflex {?actor betray-act ?patient ?betray-act}
   (effects (react betray-act witness ?actor ?patient ?betray-act)))

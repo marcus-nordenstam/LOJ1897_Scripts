@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
-; cornerstone_businesses.mc - the private businesses the town opens WITH, as
-; authored config (a (define-table ...), like public_orgs).
+; cornerstone-businesses.mc - the private businesses the town opens WITH, as
+; authored config (a (define-table ...), like public-orgs).
 ;
 ; These are the economic seed: the handful of trades that must exist from the
 ; cold start (1700) so the town has a bank, a solicitor, an apothecary, a pub and
@@ -14,7 +14,7 @@
 ;   class-floor - the founder's minimum class (lower|middle|upper)
 ; ----------------------------------------------------------------------------
 
-(define-table cornerstone_businesses
+(define-table cornerstone-businesses
   (fields kind head-pos class-floor)
   (record bank-org           banker     middle)
   (record solicitor-firm solicitor  middle)

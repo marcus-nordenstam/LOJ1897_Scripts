@@ -46,7 +46,7 @@
 
 ; (deception-bring-up ?household) - the cast, Wilbur's wife and son in his home when ?household holds.
 (define-func deception-bring-up (?household)
-  (seed_property)
+  (seed-property)
   (dialogue-room-in-a-home bedroom @nothing): ?bedroom
   (spatial ?bedroom unit /env): ?his-home
   (make-human ?his-home lower male): ?man

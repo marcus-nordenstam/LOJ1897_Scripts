@@ -17,7 +17,7 @@
   (and
     ; Make the paper, pen it, post it - three deeds, each reading the world for what is done.
     (try
-      (belief -{@self send-mail ? ? /succ /(caused_by ?confess-letter)}
+      (belief -{@self send-mail ? ? /succ /(caused-by ?confess-letter)}
         (role ?my-home {@self home ?my-home}
           (role ?ltr ^confession-letter (spatial @self can-reach ?ltr /env)
                                            {@self WRITE ?ltr ? /succ}
@@ -29,7 +29,7 @@
                 (maintain-proposal {@self send-mail ?ltr ?out})))))))
 
     (try
-      (belief -{@self send-mail ? ? /succ /(caused_by ?confess-letter)}
+      (belief -{@self send-mail ? ? /succ /(caused-by ?confess-letter)}
         (role ?ltr ^confession-letter (spatial @self can-reach ?ltr /env)
                                          (unsubstantial (attr ?ltr writing))
           (role ?partner {@self lover|HAVE-SEX-WITH ?partner /ever}
@@ -51,7 +51,7 @@
                                         /(addressee ?kin-name) /(address ?kin-address))}))))))))
 
     (try
-      (belief -{@self send-mail ? ? /succ /(caused_by ?confess-letter)}
+      (belief -{@self send-mail ? ? /succ /(caused-by ?confess-letter)}
         (role ?partner {@self lover|HAVE-SEX-WITH ?partner /ever}
                        -{@self spouse ?partner /ever}
                        (select (policy first-match))
@@ -75,7 +75,7 @@
           (effects (set-outcome ?confess-letter /fail)))))
     ; The letter is in the post: the confession is made.
     (try
-      (belief {@self send-mail ? ? /succ /(caused_by ?confess-letter)}
+      (belief {@self send-mail ? ? /succ /(caused-by ?confess-letter)}
         (effects
           (set-outcome ?confess-letter /succ))))
     (try

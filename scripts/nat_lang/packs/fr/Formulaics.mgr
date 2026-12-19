@@ -36,20 +36,20 @@
 "Au revoir"
 (formulaic bye-leave-taking) .
 
-"c'est un certain $name(PNAME) ++, $rel(REL_INDEF)"
-(formulaic identify $name(PNAME) {?_I /pres $rel(REL_INDEF) ?})
+"c'est un certain $name(PNAME) ++, $rel(REL-INDEF)"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL-INDEF) ?})
 :: realize-only
 .
-"c'est un type qui s'appelle $name(PNAME) ++, $rel(REL_INDEF)"
-(formulaic identify $name(PNAME) {?_I /pres $rel(REL_INDEF) ?})
+"c'est un type qui s'appelle $name(PNAME) ++, $rel(REL-INDEF)"
+(formulaic identify $name(PNAME) {?_I /pres $rel(REL-INDEF) ?})
 :: realize-only colloquial
 .
-"c'est un certain $name(PNAME) ++, $rel(REL_INDEF)"
-(formulaic identify $name(PNAME) {?_I /past $rel(REL_INDEF) ?})
+"c'est un certain $name(PNAME) ++, $rel(REL-INDEF)"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL-INDEF) ?})
 :: realize-only
 .
-"c'est un type qui s'appelle $name(PNAME) ++, $rel(REL_INDEF)"
-(formulaic identify $name(PNAME) {?_I /past $rel(REL_INDEF) ?})
+"c'est un type qui s'appelle $name(PNAME) ++, $rel(REL-INDEF)"
+(formulaic identify $name(PNAME) {?_I /past $rel(REL-INDEF) ?})
 :: realize-only colloquial
 .
 "c'est un certain $name(PNAME) ++, $who(NP)"

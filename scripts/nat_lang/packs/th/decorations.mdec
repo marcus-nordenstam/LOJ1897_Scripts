@@ -72,7 +72,7 @@ decoration told-by-you:
   scope: beat
   told:listener         -> "คุณบอกว่า"
   *                     -> ""
-decoration address_form:
+decoration address-form:
   position: vocative
   sex:male formality:deferential -> "ครับ$address"
   sex:male formality:deferential -> "ครับ"

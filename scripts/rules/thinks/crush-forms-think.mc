@@ -35,7 +35,7 @@
               {@self compassion ?compassion}
               {@self age-band youth|young-adult|middle-aged}
               -{@self desire|lover|spouse ?}
-              {@self age-band ?peer_band}
+              {@self age-band ?peer-band}
     (role ?victim {?victim isa human, condition alive}
                   {?victim age-band youth|young-adult|middle-aged|mature|elderly}
                   ; the crush forms on someone @self has actually met.
@@ -49,7 +49,7 @@
                   ; (+/-1 band). @self's band is bound in the @self role above - an
                   ; inline (any {@self age-band}).target does NOT resolve against the
                   ; plural age-span belief, so the band must be a bound variable.
-                  {?victim age-span ?peer_band}
+                  {?victim age-span ?peer-band}
                   ; One of them, drawn - the crush is rolled once per NPC per month, not once per
                   ; acquaintance.
                   (select (score 1) (policy roulette))

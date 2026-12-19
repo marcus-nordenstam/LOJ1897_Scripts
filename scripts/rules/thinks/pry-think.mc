@@ -10,14 +10,14 @@
   (rng-stream incidents)
   (belief {@self age-band young-adult|middle-aged|mature|elderly}
     (role ?host {?host isa human, condition alive} (spatial ?host co-located-building @self)
-                {?host spouse ?host_spouse, gender ?host_gender}
+                {?host spouse ?host-spouse, gender ?host-gender}
                 (!= ?host @self)
-                (not (spatial ?host_spouse co-located-building @self))
+                (not (spatial ?host-spouse co-located-building @self))
       (role ?visitor {?visitor isa human, condition alive} (spatial ?visitor co-located-building @self)
                      (!= ?visitor ?host)
                      (!= ?visitor @self)
-                     (!= ?visitor ?host_spouse)
-                     -{?visitor gender ?host_gender}
+                     (!= ?visitor ?host-spouse)
+                     -{?visitor gender ?host-gender}
                      (select (policy first-match))
         (effects
           (feel-stance ?host trust (- 0.0 (* 0.4 (+ 1.0 (flip (< (stance-band ?host warmth) 0.0)

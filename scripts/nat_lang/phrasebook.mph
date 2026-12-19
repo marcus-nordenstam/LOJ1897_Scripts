@@ -38,7 +38,7 @@ aged: birth-date age
 ; Slots mirror the proven body-fact order of the legacy descriptions engine,
 ; now declared as data. opening + at least one body fact are required; the
 ; rest are optional, relations repeatable.
-schema person_description:
+schema person-description:
   slot opening     req
   slot age         opt
   slot occupation  opt
@@ -53,13 +53,13 @@ schema person_description:
 ; opening still names the subject (intro template) so the body can pronominalise;
 ; the body groups family kin (parents, spouse, children, siblings, extended)
 ; from non-kin bonds (friends, neighbours).
-schema relationship_description: relationship
+schema relationship-description: relationship
   slot opening      req
   slot parents      opt
   slot spouse       opt
   slot children     opt
   slot siblings     opt
-  slot extended_kin opt
+  slot extended-kin opt
   slot bonds        opt
   slot regard       opt
   slot coda         opt
@@ -68,13 +68,13 @@ schema relationship_description: relationship
 ; The kind-quantified interest discourse. Every body fact is a {X interest Y}
 ; belief - the discourse_planner aggregates them into one Oxford-comma plural
 ; clause via the existing interest slot's render path.
-schema interest_description: interest
+schema interest-description: interest
   slot opening      req
   slot interest     rep list
   slot coda         opt
 
 ; --- The attitude a line is said with ---------------------------------------
-; A row on the speaker's regard (listener:<verb>, subject:<verb>: a stance verb of the signal_verbs
+; A row on the speaker's regard (listener:<verb>, subject:<verb>: a stance verb of the signal-verbs
 ; table, holding when his band on its dim is at least as strong, on the same side - a dislike holds
 ; of a detest), his formality or his bond. A lone statement takes the first holding row of the
 ; block of the slot its label is described in, else of `*`; a description's clause the same, led by

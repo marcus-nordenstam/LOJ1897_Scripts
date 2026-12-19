@@ -8,7 +8,7 @@
 ;
 ; The gender is the CALLER's, not a roll made in here: a founder household needs one
 ; of each, and a rule that rolled its own could not ask for that. A caller with no
-; stake in it draws (table-sample-weighted gender_dist value weight) and passes it.
+; stake in it draws (table-sample-weighted gender-dist value weight) and passes it.
 ; ----------------------------------------------------------------------------
 
 (include "human-traits.mc")
@@ -18,7 +18,7 @@
 ; (has-standing-spot ?room) - a body made now could stand somewhere on ?room's floor that no other
 ; body stands on.
 (define-func has-standing-spot (?room)
-  (is-spot (find-spot human /(on_floor_of ?room) /env)))
+  (is-spot (find-spot human /(on-floor-of ?room) /env)))
 
 ; (first-stand-room ?rooms ?circulation) - the first of ?rooms with a free standing spot that is a
 ; circulation-room (a hall, a stair) when ?circulation, and is not one when not; @nothing when none.
@@ -48,7 +48,7 @@
   (check ?room)
   (if ?room
     (then
-      (table-sample-weighted nationality_dist value weight): ?nat
+      (table-sample-weighted nationality-dist value weight): ?nat
       (create-entity human ?room): ?h
       (check ?h)
       (if ?h
@@ -105,8 +105,8 @@
 ; class-for-residence - the class a founder is born into, read off the residence he
 ; heads. The house IS the class marker in 1700: a manor seats gentry, a townhouse the
 ; middle, and everything else that people live in (rowhouse / farmhouse / chapel) the
-; working class. This is what spreads founders across the class floors the public_orgs
-; and cornerstone_businesses tables gate on - a town of nothing but townhouse-dwellers
+; working class. This is what spreads founders across the class floors the public-orgs
+; and cornerstone-businesses tables gate on - a town of nothing but townhouse-dwellers
 ; can seat neither an upper-class hospital nor a lower-class registry.
 ; ----------------------------------------------------------------------------
 

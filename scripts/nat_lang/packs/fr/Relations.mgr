@@ -1,13 +1,13 @@
-:PASSIVE_PNAME_REL
+:PASSIVE-PNAME-REL
 "s'appelle"             /pres name              .
 "s'appelait"            /past name              .
 
 
-:PASSIVE_NUM_REL
+:PASSIVE-NUM-REL
 "avait"                 /past age               .
 
 
-:PASSIVE_REL
+:PASSIVE-REL
 "$rel(REL) est"         /pres $rel(REL)         .
 "$rel(REL) était"       /past $rel(REL)         .
 
@@ -45,7 +45,7 @@
 "classe"                class-situation         .
 
 
-:REL_INDEF
+:REL-INDEF
 "une fiancée"           fiancee                 .
 "un époux"              spouse                  .
 "un parent"             parent                  .

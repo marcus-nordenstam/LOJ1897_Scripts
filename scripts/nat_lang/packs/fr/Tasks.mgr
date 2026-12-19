@@ -1,4 +1,4 @@
-:DONE_TASK
+:DONE-TASK
 "loué un bien"                    LET .
 "accepté une place"               accept-job-offer .
 "acheté quelque chose"            acquire .
@@ -109,8 +109,8 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"allumer le réverbère de $where(OUT_OF)"
-{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT_OF))}
+"allumer le réverbère de $where(OUT-OF)"
+{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT-OF))}
 :: realize-only
 .
 "allumer $lamp(NP)"
