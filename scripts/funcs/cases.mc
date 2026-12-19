@@ -277,11 +277,17 @@
   (or (is-name ?am-who) (and (is-object ?am-who) (is-a ?am-who human))))
 
 ; (between-men ?one ?other ?holder ?focus) - ?one and ?other are ?holder and ?focus, either way round, one of them
-; perhaps @nothing, never both. A man is a world one or a name, so two are compared by same-party.
+; perhaps @nothing, never both.
 (define-func between-men (?bm-one ?bm-other ?bm-holder ?bm-focus)
-  (or (and (same-party ?bm-one ?bm-focus) (or (same-party ?bm-other ?bm-holder) (unsubstantial ?bm-other)))
-      (and (same-party ?bm-one ?bm-holder) (or (same-party ?bm-other ?bm-focus) (unsubstantial ?bm-other)))
-      (and (unsubstantial ?bm-one) (or (same-party ?bm-other ?bm-holder) (same-party ?bm-other ?bm-focus)))))
+  (or (and (same-man ?bm-one ?bm-focus) (or (same-man ?bm-other ?bm-holder) (unsubstantial ?bm-other)))
+      (and (same-man ?bm-one ?bm-holder) (or (same-man ?bm-other ?bm-focus) (unsubstantial ?bm-other)))
+      (and (unsubstantial ?bm-one) (or (same-man ?bm-other ?bm-holder) (same-man ?bm-other ?bm-focus)))))
+
+; (same-man ?a ?b) - ?a and ?b, each a claim's field as the case board gives it - a world one, a name, a stranger's
+; number, a kind or none - are one: of one sort and equal; a world one and a name, or a name and a stranger, are two.
+(define-func same-man (?sm-a ?sm-b)
+  (and (eq (is-object ?sm-a) (is-object ?sm-b)) (eq (is-name ?sm-a) (is-name ?sm-b)) (eq (is-kind ?sm-a) (is-kind ?sm-b))
+       (eq ?sm-a ?sm-b)))
 
 ; What shows a motive without founding it or giving its cause: a claim of `label` whose subject is the motive's
 ; `whose` (holder or focus). A man set terms who means to leave rather than meet them.
@@ -298,7 +304,7 @@
   (bind (and ?mb-between (eq ?mb-label ?mb-motive)) ?mb-backs)
   (for-each-row motive_signs [/motive ?mb-row-motive] [/label ?mb-row-label] [/whose ?mb-row-whose]
     (if (and (eq ?mb-row-motive ?mb-motive) (eq ?mb-row-label ?mb-label)
-             (same-party ?mb-subject (flip (eq ?mb-row-whose focus) ?mb-focus ?mb-holder)))
+             (same-man ?mb-subject (flip (eq ?mb-row-whose focus) ?mb-focus ?mb-holder)))
         (then (bind @true ?mb-backs) (break))))
   (cond (case ?mb-backs @true)
         (case (and ?mb-between (has-flag ?mb-label motivation)) ?mb-label)
