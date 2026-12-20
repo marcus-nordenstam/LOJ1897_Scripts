@@ -106,6 +106,10 @@
   (legal-right
     (.. property))
 
+  ; The crime a warrant of arrest is granted for (funcs/cases.mc crime-charge).
+  (criminal-charge
+    (.. murder))
+
   ; Held-VALUE taxonomy: the virtues a person can be attested to hold via
   ; {person value <kind>} attitude beliefs (states.mon `value`). The wrong-act
   ; reflex gate compares an act's (contradicts <kind>) declaration against

@@ -37,7 +37,7 @@
 (define-table ferry-ticket-doc-table
   (fields passenger destination sailing))
 
-; A magistrate's WARRANT of arrest, granted on a sworn complaint: the man to be arrested for the murder of the dead
-; man, and the day it was issued.
+; A magistrate's WARRANT of arrest, granted on a sworn complaint: the man to be arrested, the charge he is arrested on,
+; the dead man it is laid for, and the day it was issued.
 (define-table arrest-warrant-doc-table
-  (fields accused victim issued))
+  (fields accused charge victim issued))

@@ -109,9 +109,9 @@
 (.attr facial-hair (.entity ^human|^disguise-piece) (.type qualities) (.per obs) (.flags auto-percept keeps-history) (.noted-within 20) (.tar @excl) (.seen-on lower-face) (.describe-in looks))
 (.attr eyes (.entity ^human) (.type qualities eye) (.per obs) (.flags auto-percept) (.noted-within 8) (.tar @excl) (.seen-on face) (.describe-in looks))
 (.attr nose (.entity ^human|^disguise-piece) (.type qualities) (.per obs) (.flags auto-percept) (.noted-within 8) (.tar @excl) (.seen-on lower-face) (.describe-in looks))
-; How he moves, derived at every age stamp and by the acts that move him (derive-gait), and seen only
-; while one runs.
-(.attr gait (.entity ^human) (.per obs) (.flags auto-percept keeps-history) (.seen-during WALK RUN SUPER-RUN) (.noted-within 60) (.describe-in looks))
+; How an animal moves, a man's derived at every age stamp and by the acts that move him (derive-gait), and seen
+; only while one runs.
+(.attr gait (.entity ^animal) (.per obs) (.flags auto-percept keeps-history) (.seen-during WALK RUN SUPER-RUN) (.noted-within 60) (.describe-in looks))
 ; A lame leg, 0 none .. 1 crippled: dealt at birth; a leg injury will raise it. It alone limps him.
 (.attr lameness (.entity ^human) (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.tar @excl))
 ; His stride, as a share of the town's: dealt at birth (looks.mc deal-stride), how fast his body takes him
