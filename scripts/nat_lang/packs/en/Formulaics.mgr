@@ -250,6 +250,22 @@
 (formulaic bye-leave-taking) .
 "I have nothing more to say to you"                                             (formulaic rebuff-leave-taking) .
 
+; The other ways the player takes his leave, read and never said.
+"Bye"                                                                           (formulaic bye-leave-taking) :: parse-only .
+"Good-bye"                                                                      (formulaic bye-leave-taking) :: parse-only .
+"Good bye"                                                                      (formulaic bye-leave-taking) :: parse-only .
+"Bye for now"                                                                   (formulaic bye-leave-taking) :: parse-only .
+"Farewell"                                                                      (formulaic bye-leave-taking) :: parse-only .
+"So long"                                                                       (formulaic bye-leave-taking) :: parse-only .
+"Cheerio"                                                                       (formulaic bye-leave-taking) :: parse-only .
+"Good night"                                                                    (formulaic bye-leave-taking) :: parse-only .
+"See you"                                                                       (formulaic bye-leave-taking) :: parse-only .
+"See you later"                                                                 (formulaic bye-leave-taking) :: parse-only .
+"I must go"                                                                     (formulaic bye-leave-taking) :: parse-only .
+"I must be going"                                                               (formulaic bye-leave-taking) :: parse-only .
+"I must be off"                                                                 (formulaic bye-leave-taking) :: parse-only .
+"That will be all"                                                              (formulaic bye-leave-taking) :: parse-only .
+
 ; Leavetaking (response): a goodbye bid back to one who takes his leave.
 "Goodbye"
 (formulaic farewell-response) :: realize-only .

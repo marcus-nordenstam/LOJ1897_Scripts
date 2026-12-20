@@ -1869,16 +1869,16 @@
             (else (formulaic player-hail-opening))))
       (else @fail)))
 
-; (player-goodbye ?npc) - the player leaves the talk with ?npc, and the answer is
-; the line he takes his leave with. He comes off its board, and his hail of ?npc ends.
-(define-func player-goodbye (?npc)
+; (player-goodbye ?npc ?said) - the player leaves the talk with ?npc, and the answer is the line he takes his
+; leave with: ?said, a leave-taking he said, else his plain one. He comes off its board, and his hail of ?npc ends.
+(define-func player-goodbye (?npc ?said)
   (player-clear-hail ?npc)
   (bind (what-talk @self) ?talk)
   (if (substantial ?talk)
       (then
         (bb-public-clear-rec ?talk bbk-roster @self)
         (let-go-talk ?talk)))
-  (formulaic player-leave-taking))
+  (flip (substantial ?said) ?said (formulaic player-leave-taking)))
 
 ; (owes-player-line) - @self owes the player, as he holds him, a line he has not yet told him
 ; (drivers/say-obligation-driver.mc). The host asks it of the man the player talks with, and keeps the player in

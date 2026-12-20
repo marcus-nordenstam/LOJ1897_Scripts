@@ -222,6 +222,11 @@
   (cond (case (murdered-body ?ca-victim) kill)
         (else @nothing)))
 
+; (crime-charge ?victim) - the charge the crime against the dead ?victim is laid as: murder; @nothing for no crime.
+(define-func crime-charge (?cc-victim)
+  (cond (case (murdered-body ?cc-victim) murder)
+        (else @nothing)))
+
 ; (document-claim ?document ?index) - the claim at ?index, from 0, the document ?document makes, as written: its
 ; writer @i, its reader @you; @nothing past the last, and for a thing with nothing written on it. A steamer ticket
 ; claims its passenger is leaving.
@@ -346,14 +351,17 @@
         ?cp-why)
   [?cp-charge ?cp-death ?cp-with ?cp-there ?cp-why])
 
-; THE WARRANT. (grant-warrant ?holder ?accused ?victim) - a warrant to arrest ?accused for the wilful murder of ?victim,
-; issued now on a complaint strong enough, each by his name, and stowed about ?holder, the inspector; the warrant.
+; THE WARRANT. (grant-warrant ?holder ?accused ?victim) - a warrant to arrest ?accused on the charge the crime against
+; ?victim is laid as, issued now on a complaint strong enough, each by his name, and stowed about ?holder, the
+; inspector; the warrant.
 (define-func /grant-warrant grant-warrant (?gw-holder ?gw-accused ?gw-victim)
   (create-entity arrest-warrant (spatial ?gw-holder space /env)): ?gw-warrant
   (written-name ?gw-accused): ?gw-accused-name
   (written-name ?gw-victim): ?gw-victim-name
+  (crime-charge ?gw-victim): ?gw-charge
   (date (time seconds)): ?gw-issued
   (set-writing ?gw-warrant (table-msg arrest-warrant-doc-table [[accused ?gw-accused-name]
+                                                                [charge ?gw-charge]
                                                                 [victim ?gw-victim-name]
                                                                 [issued ?gw-issued]]))
   (spatial-write ?gw-warrant gripped-by ?gw-holder /env)
