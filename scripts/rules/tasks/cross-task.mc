@@ -15,7 +15,7 @@
 
 (task {@self cross ?passage}:?cross
   (belief-timeout 5 min)
-  (tar @excl ^passage)
+  (tar @excl ^portal)
   (init (check (in-near-room ?passage)))
   (cease (if (substantial (any {@self WALK|RUN ? /succ /(caused-by ?cross)}))
              (then (set-outcome ?cross /succ))))

@@ -497,3 +497,35 @@
 (formulaic complaint-no-motive)
 :: realize-only
 .
+
+; When a thing began, answering a when-question: the time alone, the episode it is the time of carried for the talk to
+; hold, never said (funcs/talk.mc reckoned-reply; Marcus 2026-12-20).
+"$t(NP)"
+(formulaic time-answer $t(NP) ?)
+:: realize-only
+.
+
+; When he last saw a man, answering a when-question asked of no time (funcs/witness.mc when-seen).
+"the last time I saw $who(NP) was $t(NP)"
+(formulaic last-seen $who(NP) $t(NP))
+:: realize-only
+.
+
+; A fact a case board's fact card says, where and when it was, when the line told those (funcs/cases.mc
+; /fact-sentence).
+"$fact(ST) $where(AT-PLACE) $when(WHEN) ++."
+(formulaic fact-at-then $fact(ST) $where(AT-PLACE) $when(WHEN))
+:: realize-only
+.
+"$fact(ST) $where(AT-PLACE) ++."
+(formulaic fact-at $fact(ST) $where(AT-PLACE))
+:: realize-only
+.
+"$fact(ST) $when(WHEN) ++."
+(formulaic fact-then $fact(ST) $when(WHEN))
+:: realize-only
+.
+"$fact(ST) ++."
+(formulaic fact-told $fact(ST))
+:: realize-only
+.

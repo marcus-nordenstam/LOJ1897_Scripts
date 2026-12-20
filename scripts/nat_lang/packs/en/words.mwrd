@@ -17,6 +17,9 @@ description-ask | give me | give | let me have | can I have | can I get | could 
 ; How one the talk has named is said again by what the hearer did or said of him: "the man you saw".
 mention-relative | you saw | you saw there | you mentioned | you spoke of | you spoke about | you told me about | you told me of
 
+; How a question asks when a thing was: "when did you see him", "at about what time did you leave".
+asked-when    | when | what time | at what time | about what time | at about what time | at what hour | what hour
+
 ; Nouns and verbs the questions vary on.
 job-noun      | trade | occupation | profession | line of work | calling | employment | line | business
 living-verb   | earn | make | get

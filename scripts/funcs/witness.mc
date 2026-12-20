@@ -397,6 +397,57 @@
 (define-func when-began (?episode)
   (reckoned-time (any ?episode)))
 
+; "When did you light the lamp?" - his lighting of ?lit, reckoned from memory.
+(define-func when-lit (?who ?lit)
+  (reckoned-time (any {?who LIGHT ?lit /ever})))
+
+; "When did you see Walter?" - when @self saw ?seen, asked of the lines already told in his talk with ?asker
+; (Marcus 2026-12-20): the first episode they tell that ?seen is in, in any field (first-told-of); when they tell none,
+; the last time he saw him - the latest of his beliefs ?seen is in that came to him by his own senses - said as that
+; ("The last time I saw Walter was at eight").
+(define-func when-seen (?seen ?asker)
+  (seen-reply ?seen (first-told-of ?seen ?asker) (involving ?seen /per /latest)))
+
+; The episode begun first, of his beliefs the lines of his talk with ?asker say, that ?seen is in, in any field;
+; @nothing when no line says one.
+(define-func first-told-of (?seen ?asker)
+  (bind (shared-talk ?asker) ?talk)
+  (bind @nothing ?first)
+  (if (substantial ?talk)
+      (then (for-each ?line (bb-public-read-keys ?talk bbk-line)
+              (for-each ?one (said-beliefs ?line.target)
+                (if (and (involved-in ?seen ?one) (or (nothing ?first) (< (start-time ?one) (start-time ?first))))
+                    (then (bind ?one ?first)))))))
+  ?first)
+
+; when-seen's answer of ?seen: the time of ?first, the first episode the talk told of him, else the last time he saw
+; him, ?last.
+(define-func seen-reply (?seen ?first ?last)
+  (cond (case (is-belief ?first) (reckoned-time ?first))
+        (case (is-belief ?last) (last-seen-reply ?seen ?last))
+        (else (msg /utterable /reply @unknown))))
+
+; "The last time I saw Walter was at eight": ?last, the last episode he saw ?seen in, as a when-question's answer;
+; that he does not know, when he no longer knows when it began.
+(define-func last-seen-reply (?seen ?last)
+  (bind (recalled-when /start ?last) ?when)
+  (cond (case (unknown ?when) (msg /utterable /reply @unknown))
+        (else (msg /utterable /reply (formulaic last-seen ?seen ?when)))))
+
+; "When did that happen?" - the first beat of the line ?that, the last in the talk that asserted something, reckoned
+; from his memory of it.
+(define-func when-that (?that)
+  (reckoned-time (said-episode ?that)))
+
+; His memory of the first thing the line ?that, the last in the talk that asserted something, says: the first of his
+; beliefs it says (said-beliefs) - of a telling, its first beat ("I was coming up Bond Street to light Cooper's
+; Passage"); @nothing when it says none of his. More than one expression, so a question's unwinding keeps its call
+; and the line is read by the man asked, never by the player's parse.
+(define-func said-episode (?that)
+  (bind (flip (is-belief ?that) (said-beliefs ?that.target) []) ?said)
+  (cond (case (> (count ?said) 0) (nth 0 ?said))
+        (else @nothing)))
+
 ; HABIT (W1 C3) - when nothing he holds of that time answers: the places ?who frequents in the
 ; parts of the day ?when reaches into, the habit tally's {?who frequent <building> <part of the
 ; day>}, at most k-told-habits. He does not know - or, placing himself somewhere else then, he

@@ -694,12 +694,12 @@
         ; building's `address`, its name with it when the building has one.
         (exterior-sign (.flags exterior)
           (.. address-sign))
-        ; A passage is a way through a wall and never a space: nothing is filed in one and nobody
+        ; A portal is a way through a wall and never a space: nothing is filed in one and nobody
         ; stands in one. Every way into a building or between its rooms is one, so a body enters by
         ; crossing it. An opening has nothing in it and never bars the way (an open front, a
         ; breach); a movable barrier - a door or a window - gates its own way: shut and intact it
         ; bars it.
-        (passage (.composition passage) (+ .flags nav-passage)
+        (portal (.composition passage) (+ .flags nav-passage)
           (opening
             (.population (.cap 1024)))
           (movable-barrier

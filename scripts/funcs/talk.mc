@@ -1663,28 +1663,30 @@
                                          (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h))))
              /maybe-during}>:@o))
 
-; (reckoned-time ?episode) - when @self says ?episode began, as a beat says it, the time and the episode:
-; the time he remembers, and, once he no longer knows it exactly, the time he reckons from an episode on
-; either side of it (reckoning-anchor-of), the line saying which side - "it was after the church service,
-; so at about noon", "it was just before I went home, so at about half past ten". A start he never saw is
-; not known: the line says so, and the beat of it going on at the time he surely saw it at, "I don't know,
-; but she was wearing it at eight". When he holds no such episode the answer comes up short, @unknown.
+; (reckoned-time ?episode) - when @self says ?episode began, as an answer to a when-question says it: a time, never
+; the episode (Marcus 2026-12-20) - the time he remembers, and, once he no longer knows it exactly, the time he reckons
+; from an episode on either side of it (reckoning-anchor-of), the answer saying which side - "it was after the church
+; service, so at about noon", "it was just before I went home, so at about half past ten". A start he never saw is not
+; known: the answer says so, and the beat of it going on at the time he surely saw it at, "I don't know, but she was
+; wearing it at eight". When he holds no such episode, @unknown. It binds no local, so a question's unwinding can
+; write it into a line whatever the talk binds.
 (define-func reckoned-time (?episode)
-  (if (unsubstantial ?episode)
-      (then @unknown)
-      (else
-        (bind (recalled-when /start ?episode) ?when)
-        (bind (reckoning-anchor-of ?episode) ?anchor)
-        (bind (recalled-when /start /seen ?episode) ?seen)
-        (cond (case (and (unknown ?when) (unknown ?seen)) (msg /utterable /reply @unknown))
-              (case (unknown ?when) (msg /utterable /reply @unknown (msg ?seen ?episode /(verb-aspect progressive))))
-              (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
-                (msg /utterable /reply ?when ?episode))
-              (case (<= (end-time ?anchor) (start-time ?episode))
-                (bind (reckoned-when ?anchor ?episode) ?reckoned)
-                (msg /utterable /reply ?reckoned (following ?anchor) ?episode))
-              (else (bind (reckoned-when ?anchor ?episode) ?reckoned)
-                    (msg /utterable /reply ?reckoned (preceding ?anchor) ?episode))))))
+  (cond (case (not (is-belief ?episode)) @unknown)
+        (else (reckoned-reply ?episode (recalled-when /start ?episode) (reckoning-anchor-of ?episode)
+                              (recalled-when /start /seen ?episode)))))
+
+; (reckoned-reply ?episode ?when ?anchor ?seen) - reckoned-time's answer of ?episode, which he remembers began at
+; ?when, saw going on at ?seen, and can reckon from ?anchor: each answer carries ?episode for the talk to hold what it
+; was about, said by its time alone (time-answer). A message holds its arguments as written, so the reckoned time is
+; bound before one is made of it.
+(define-func reckoned-reply (?episode ?when ?anchor ?seen)
+  (bind (cond (case (is-belief ?anchor) (reckoned-when ?anchor ?episode)) (else @nothing)) ?reckoned)
+  (cond (case (and (unknown ?when) (unknown ?seen)) (msg /utterable /reply @unknown))
+        (case (unknown ?when) (msg /utterable /reply @unknown (msg ?seen ?episode /(verb-aspect progressive))))
+        (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
+          (msg /utterable /reply (formulaic time-answer ?when ?episode)))
+        (case (<= (end-time ?anchor) (start-time ?episode)) (msg /utterable /reply ?reckoned (following ?anchor) ?episode))
+        (else (msg /utterable /reply ?reckoned (preceding ?anchor) ?episode))))
 
 ; (answer-as-sure ?line ?qs ?partner) - ?line, the answer to ?partner's question ?qs, as sure as @self
 ; is of what it says: a line he would swear to rides nothing, any other how sure he is.

@@ -197,15 +197,15 @@
 .
 
 ; When an occasion is held, as the one asked knows it: a meal at a home, or one he knows of.
-"when is $what(NP) at $where(Q-NP)"
+"#asked-when is $what(NP) at $where(Q-NP)"
 (when-held <occasion-at $what(NP) $where(Q-NP)>)
 .
-"when is $what(NP)"
+"#asked-when is $what(NP)"
 (when-held $what(NP))
 .
 
 ; birth date
-"when [was|were] $who(Q-NP) born"
+"#asked-when [was|were] $who(Q-NP) born"
 (when-born $who(Q-NP))
 .
 "what year [was|were] $who(Q-NP) born"
@@ -231,12 +231,31 @@
 
 ; When an episode he was told began, of no time or of one only before the line: "When was it that
 ; someone found that knife on the cove path?"
-"when was it that $episode(ST)"
+"#asked-when was it that $episode(ST)"
 (when-began $episode(ST))
 .
 
+; When a sighting, a lighting or what the line last said told of was, as he reckons it from memory (Marcus
+; 2026-12-20): "What time did you see him?", "When did you light the lamp?", "When did that happen?" - so a
+; testimony comes to hold the time its fact is about only when he tells it.
+"#asked-when did you see $seen(Q-NP)"
+(when-seen $seen(Q-NP) ?_I)
+.
+"#asked-when did you last see $seen(Q-NP)"
+(when-seen $seen(Q-NP) @nothing)
+.
+"#asked-when did you light $lit(Q-NP)"
+(when-lit ?_you $lit(Q-NP))
+.
+"#asked-when did [that|this|it] happen"
+(when-that @that)
+.
+"#asked-when was [that|this|it]"
+(when-that @that)
+.
+
 ; date of death
-"when did $person(Q-NP) die"
+"#asked-when did $person(Q-NP) die"
 (when-died $person(Q-NP))
 .
 "what year did $person(Q-NP) die"
@@ -840,10 +859,10 @@
 "[how do you know|where did you hear] [that|so|it|]"
 (source-teller ?_I how-question @that)
 .
-"[when|what time] did you leave [there|]"
+"#asked-when did you leave [there|]"
 (when-left ?_you ?_then)
 .
-"[when|what time] did you leave [there|] $when(WHEN)"
+"#asked-when did you leave [there|] $when(WHEN)"
 (when-left ?_you $when(WHEN))
 .
 "what did you do [next|after that|then]"
@@ -930,10 +949,10 @@
 "is $thing(Q-NP) open"
 (was-open $thing(Q-NP) @nothing)
 .
-"when did $who(Q-NP) put [the|a|her|his|their] $article(KIND|/(isa prop)) on"
+"#asked-when did $who(Q-NP) put [the|a|her|his|their] $article(KIND|/(isa prop)) on"
 (when-began <put-on $who(Q-NP) $article(KIND|/(isa prop))>)
 .
-"when did $who(Q-NP) put on [the|a|her|his|their] $article(KIND|/(isa prop))"
+"#asked-when did $who(Q-NP) put on [the|a|her|his|their] $article(KIND|/(isa prop))"
 (when-began <put-on $who(Q-NP) $article(KIND|/(isa prop))>)
 .
 
