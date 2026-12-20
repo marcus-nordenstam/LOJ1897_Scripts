@@ -511,21 +511,3 @@
 :: realize-only
 .
 
-; A fact a case board's fact card says, where and when it was, when the line told those (funcs/cases.mc
-; /fact-sentence).
-"$fact(ST) $where(AT-PLACE) $when(WHEN) ++."
-(formulaic fact-at-then $fact(ST) $where(AT-PLACE) $when(WHEN))
-:: realize-only
-.
-"$fact(ST) $where(AT-PLACE) ++."
-(formulaic fact-at $fact(ST) $where(AT-PLACE))
-:: realize-only
-.
-"$fact(ST) $when(WHEN) ++."
-(formulaic fact-then $fact(ST) $when(WHEN))
-:: realize-only
-.
-"$fact(ST) ++."
-(formulaic fact-told $fact(ST))
-:: realize-only
-.

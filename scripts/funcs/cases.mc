@@ -351,17 +351,6 @@
         ?cp-why)
   [?cp-charge ?cp-death ?cp-with ?cp-there ?cp-why])
 
-; A FACT CARD (GrymEngine Docs/case_accusation_plan.md step 13). (fact-sentence ?fact ?when ?where) - a fact the
-; player was told, ?fact the content relation it is, as its card says it: in the hour ?when and at the place ?where,
-; each @nothing when the line and its talk give none, for a time or place unknown is never assigned.
-(define-func /fact-sentence fact-sentence (?fs-fact ?fs-when ?fs-where)
-  (bind (cond (case (and (is-object ?fs-where) (has-attr ?fs-where address)) (attr ?fs-where address)) (else @nothing))
-        ?fs-at)
-  (cond (case (and (substantial ?fs-at) (substantial ?fs-when)) (formulaic fact-at-then ?fs-fact ?fs-at ?fs-when))
-        (case (substantial ?fs-at) (formulaic fact-at ?fs-fact ?fs-at))
-        (case (substantial ?fs-when) (formulaic fact-then ?fs-fact ?fs-when))
-        (else (formulaic fact-told ?fs-fact))))
-
 ; THE WARRANT. (grant-warrant ?holder ?accused ?victim) - a warrant to arrest ?accused on the charge the crime against
 ; ?victim is laid as, issued now on a complaint strong enough, each by his name, and stowed about ?holder, the
 ; inspector; the warrant.
