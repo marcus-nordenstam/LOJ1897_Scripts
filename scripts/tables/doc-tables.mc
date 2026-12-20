@@ -36,3 +36,8 @@
 ; A steamer company's TICKET: one passage, for the man named, to the port named, on the day it sails.
 (define-table ferry-ticket-doc-table
   (fields passenger destination sailing))
+
+; A magistrate's WARRANT of arrest, granted on a sworn complaint: the man to be arrested for the murder of the dead
+; man, and the day it was issued.
+(define-table arrest-warrant-doc-table
+  (fields accused victim issued))

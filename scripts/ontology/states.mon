@@ -15,7 +15,7 @@
 ; goes to <place>". Whereabouts are spatial memories, never beliefs, so no belief fuse
 ; folds into it. Behavioural, not a physical state; unconstrained target, non-excl (many
 ; places over overlapping spans). Must differ from `space` (`space` is @excl).
-(.state frequent (.sub ^human) (.tar ?) (.aux part-of-day))
+(.state frequent (.sub ^human) (.tar ?) (.aux part-of-day) (.describe-in haunts))
 
 ; avoid: a held aversive state w.r.t. an embedded task pattern,
 ; a substance, a person, a place, or any other symbol. Composes
@@ -241,7 +241,7 @@
 ; integer amount for a money debt, a debt mobject for a non-money
 ; obligation. One owe belief per (debtor, creditor) pair; the
 ; amount is updated in place.
-(.state owe (.sub ^human) (.tar ^human|^org) (.flags self-known motivation trouble-telling risky-telling) (.conceal-from spouse blood-kin))
+(.state owe (.sub ^human) (.tar ^human|^org) (.flags keeps-history self-known motivation trouble-telling risky-telling) (.conceal-from spouse blood-kin))
 ; inherit: {heir inherit <thing> <benefactor>} - the HAVE-state of a
 ; bequest, one relation per inherited object (partial / split
 ; inheritances are expressible per thing). Tense lives in the
@@ -481,6 +481,9 @@
 ; the observer holds of the subject; the subject's true faith is his devoutness attr.
 (.state piety (.sub ^human) (.tar piety @excl))
 (.state diligence (.sub ^human) (.tar conduct-level @excl))
+; prudence - how carefully a man keeps his money, banded per (observer, subject) from the games of chance the
+; observer has seen him play (thinks/classify/conduct/classify-others-prudence.mc): a gambler is reckless with it.
+(.state prudence (.sub ^human) (.tar conduct-level @excl) (.describe-in character))
 (.state decorum (.sub ^human) (.tar ? @excl) (.range 0 1))
 (.state generosity (.sub ^human) (.tar conduct-level @excl))
 ; work-standing - a BOSS's subjective assessment of an EMPLOYEE's job

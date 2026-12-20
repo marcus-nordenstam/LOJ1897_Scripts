@@ -40,10 +40,13 @@ aged: birth-date age
 ; rest are optional, relations repeatable.
 schema person-description:
   slot opening     req
-  slot age         opt
+  slot bonds       opt
   slot occupation  opt
+  slot age         opt
   slot relations   rep rest
   slot interest    req cap 3
+  slot character   rep
+  slot haunts      rep cap 2
   slot regard      opt
   slot coda        opt
 

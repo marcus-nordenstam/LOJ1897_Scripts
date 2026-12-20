@@ -1,11 +1,5 @@
 ; decorations.mdec - Swedish-pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
 
-decoration account-opener:
-  position: prefix
-  account:yes move:reply -> "Jo, "
-  account:yes move:reply -> "Jo, ser du, " :: colloquial
-  account:yes move:reply -> "" :: terse
-  *                     -> ""
 decoration seen-by:
   position: prefix
   scope: beat

@@ -104,8 +104,11 @@
 
 ; What the answerer may tell of a man: his facts a description says, "He is a shop clerk at Brady
 ; Provisions, and he is English".
+"tell me about your $rel(REL)"
+(tell-about (o /known {?_you /ever $rel(REL) @o}) ?_I @true)
+.
 "tell me about $np(Q-NP)"
-(tell-about $np(Q-NP) ?_I)
+(tell-about $np(Q-NP) ?_I @false)
 .
 
 ; What the asker meant by a then, there, he, she or it his line left without one: the time, place or
@@ -496,13 +499,31 @@
 "did you owe $person(Q-NP) money"
 (owes ?_you $person(Q-NP))
 .
-"[does|did] $person(Q-NP) owe [anyone|anybody] money"
+"does $person(Q-NP) owe [anyone|anybody] money"
 (owes $person(Q-NP) ?)
 .
-"[is|was] $person(Q-NP) in debt"
+"did $person(Q-NP) owe [anyone|anybody] money"
+(owed $person(Q-NP) ?)
+.
+"is $person(Q-NP) in debt"
 (owes $person(Q-NP) ?)
 .
-"[who|whom] [does|did] $person(Q-NP) owe money to"
+"was $person(Q-NP) in debt"
+(owed $person(Q-NP) ?)
+.
+"does $person(Q-NP) owe [money|any money|]"
+(owes $person(Q-NP) ?)
+.
+"did $person(Q-NP) owe [money|any money|]"
+(owed $person(Q-NP) ?)
+.
+"is $person(Q-NP) [owing|owing money|short of money|hard up]"
+(owes $person(Q-NP) ?)
+.
+"was $person(Q-NP) [owing|owing money|short of money|hard up]"
+(owed $person(Q-NP) ?)
+.
+"[who|whom] [does|did] $person(Q-NP) owe [money to|to|money|]"
 (who-owed $person(Q-NP))
 .
 
@@ -635,13 +656,13 @@
 
 ; --- 9. KNOWLEDGE OF THE VICTIM / A THIRD PARTY ------------------------------
 
-; "did you know X" asks how he knew him: the bond he held, kin or other (how-known); the
-; bond-specific forms below ask each bond.
+; "did you know X" asks whether he knew him, a yes or a no (knew); "how did you know X" asks the bond he held,
+; kin or other (how-known); the bond-specific forms below ask each bond.
 "are you acquainted with the deceased"
 (is-acquainted ?_you $person(Q-NP))
 .
 "did you know $person(Q-NP)"
-(how-known ?_you $person(Q-NP))
+(knew ?_you $person(Q-NP))
 .
 "were you a friend of $person(Q-NP)"
 (is-friend-of ?_you $person(Q-NP))
@@ -972,6 +993,217 @@
 (what-name (who-related $who(POSS) spouse (/pres)) (/pres))
 .
 
+
+
+; --- 11. A MAN AND HIS TROUBLES ----------------------------------------------
+; What a detective asks after the dead (funcs/questions.mc, "A MAN AND HIS TROUBLES"): who knew him and what of him,
+; who bore him ill will or had reason to harm him, whether he was in trouble, threatened or meaning to leave and why,
+; and his games of cards. Every form a detective might put it in is the same question.
+
+"do you know $person(Q-NP)"
+(knew ?_you $person(Q-NP))
+.
+"how [do|did] you know $person(Q-NP)"
+(how-known ?_you $person(Q-NP))
+.
+"[who knew|who else knew|who knows|do you know anyone who knew|do you know anybody who knew|do you know who knew|did anyone else know] $person(Q-NP)"
+(who-knew $person(Q-NP))
+.
+"[what do you know about|what can you tell me about|what could you tell me about|can you tell me about|could you tell me about|tell me what you know about|what else do you know about] your $rel(REL)"
+(tell-about (o /known {?_you /ever $rel(REL) @o}) ?_I @true)
+.
+"[what do you know about|what can you tell me about|what could you tell me about|can you tell me about|could you tell me about|tell me what you know about|what else do you know about] $np(Q-NP)"
+(tell-about $np(Q-NP) ?_I @false)
+.
+"what did $who(Q-NP) do [for a living|for work|for his living]"
+(what-job $who(Q-NP))
+.
+"what was $who(POSS) #job-noun"
+(what-job $who(POSS))
+.
+"[was|had] $who(Q-NP) [been|] married"
+(is-married $who(Q-NP) (/ever))
+.
+"did $who(Q-NP) have a [wife|husband]"
+(is-married $who(Q-NP) (/ever))
+.
+"did you like $person(Q-NP)"
+(liked ?_you $person(Q-NP))
+.
+"[did anyone|did anybody|was there anyone who|was there anybody who|did someone] [dislike|hate|disliked|hated] $person(Q-NP)"
+(bore-ill-will $person(Q-NP))
+.
+"did $person(Q-NP) have [any|an|] [enemies|enemy]"
+(bore-ill-will $person(Q-NP))
+.
+"[who disliked|who hated|who had it in for|who bore a grudge against|who held a grudge against] $person(Q-NP)"
+(who-bore-ill-will $person(Q-NP))
+.
+"who [were|was] $who(POSS) [enemies|enemy]"
+(who-bore-ill-will $who(POSS))
+.
+"[who would|who might|who could|who would have] [want|wanted] to [hurt|harm|kill|do away with] $person(Q-NP)"
+(who-against $person(Q-NP))
+.
+"[who would|who might|who could] want $person(Q-NP) dead"
+(who-against $person(Q-NP))
+.
+"who [had|would have] [a|any|good] reason to [hurt|harm|kill] $person(Q-NP)"
+(who-against $person(Q-NP))
+.
+"did [anyone|anybody|someone] have [a|any] reason to [hurt|harm|kill] $person(Q-NP)"
+(had-reason-against $person(Q-NP))
+.
+"would [anyone|anybody|someone] have [a|any] reason to [hurt|harm|kill] $person(Q-NP)"
+(had-reason-against $person(Q-NP))
+.
+"would [anyone|anybody|someone] have had [a|any] reason to [hurt|harm|kill] $person(Q-NP)"
+(had-reason-against $person(Q-NP))
+.
+"[would|did] [anyone|anybody|someone] want [to hurt|to harm|to kill] $person(Q-NP)"
+(had-reason-against $person(Q-NP))
+.
+"[would|did] [anyone|anybody|someone] want $person(Q-NP) dead"
+(had-reason-against $person(Q-NP))
+.
+"[did anyone|did anybody|did someone] [wish|mean] $person(Q-NP) [harm|ill]"
+(had-reason-against $person(Q-NP))
+.
+"[was|is] $person(Q-NP) in [any kind of|any sort of|some kind of|some sort of|any|some|] trouble"
+(in-trouble $person(Q-NP))
+.
+"[was|is] $person(Q-NP) in [any|] [difficulty|difficulties]"
+(in-trouble $person(Q-NP))
+.
+"did $person(Q-NP) have [any|] [money|] [troubles|trouble|problems|difficulties|worries]"
+(in-trouble $person(Q-NP))
+.
+"what [kind of|sort of|] trouble [was|is] $person(Q-NP) in"
+(his-trouble $person(Q-NP))
+.
+"what [troubles|trouble|problems|worries] did $person(Q-NP) have"
+(his-trouble $person(Q-NP))
+.
+"what [were|was] $who(POSS) [troubles|trouble|problems|worries]"
+(his-trouble $who(POSS))
+.
+"[did anyone|did anybody|did someone|had anyone|had anybody|had someone] threaten $person(Q-NP)"
+(threatened $person(Q-NP))
+.
+"[was anyone|was anybody|was someone] threatening $person(Q-NP)"
+(threatened $person(Q-NP))
+.
+"[was|had] $person(Q-NP) [been|being|] threatened"
+(threatened $person(Q-NP))
+.
+"did $person(Q-NP) [receive|get|have] [any|a] [threats|threat]"
+(threatened $person(Q-NP))
+.
+"[who threatened|who was threatening|who had threatened] $person(Q-NP)"
+(who-threatened $person(Q-NP))
+.
+"was $person(Q-NP) [planning|going|meaning|about|intending] to leave [the island|St-Revier|town|]"
+(meant-to-leave $person(Q-NP))
+.
+"did $person(Q-NP) [plan|mean|intend|want] to leave [the island|St-Revier|town|]"
+(meant-to-leave $person(Q-NP))
+.
+"was $person(Q-NP) leaving [the island|St-Revier|town|]"
+(meant-to-leave $person(Q-NP))
+.
+"was $person(Q-NP) [trying|wanting|hoping|looking] to [leave|get away from] [the island|St-Revier|town|]"
+(meant-to-leave $person(Q-NP))
+.
+"[was|did] $person(Q-NP) [afraid|scared|frightened|fearful|afraid of anyone|afraid of anybody|fear anyone]"
+(feared $person(Q-NP) ?)
+.
+"[was|did] $person(Q-NP) [afraid of|scared of|frightened of|fear] $whom(Q-NP)"
+(feared $person(Q-NP) $whom(Q-NP))
+.
+"[who|whom] was $person(Q-NP) [afraid|scared|frightened] of"
+(who-feared $person(Q-NP))
+.
+"why [would|did] $person(Q-NP) [want to|have wanted to|] leave [the island|St-Revier|town|]"
+(why-leaving $person(Q-NP))
+.
+"why might $person(Q-NP) [want to|have wanted to|] leave [the island|St-Revier|town|]"
+(why-leaving $person(Q-NP))
+.
+"why was $person(Q-NP) [wanting|meaning|planning] to leave [the island|St-Revier|town|]"
+(why-leaving $person(Q-NP))
+.
+"why was $person(Q-NP) [leaving|going away] [the island|St-Revier|town|]"
+(why-leaving $person(Q-NP))
+.
+"[did|does] $person(Q-NP) [gamble|play cards|play at cards|ever gamble|ever play cards]"
+(gambled $person(Q-NP))
+.
+"[was|is] $person(Q-NP) a [gambler|card player|gambling man]"
+(gambled $person(Q-NP))
+.
+"[had|has] $person(Q-NP) [ever|] [gambled|played cards]"
+(gambled $person(Q-NP))
+.
+"[do|did] you [gamble|play cards|play at cards|ever gamble|ever play cards]"
+(gambled ?_you)
+.
+"have you [ever|] [gambled|played cards]"
+(gambled ?_you)
+.
+"are you a [gambler|card player|gambling man]"
+(gambled ?_you)
+.
+"[did|have] you [ever|] [play|played] cards with $person(Q-NP)"
+(played-with ?_you $person(Q-NP))
+.
+"did $who(Q-NP) [ever|] play cards with $whom(Q-NP)"
+(played-with $who(Q-NP) $whom(Q-NP))
+.
+"[who|whom] did $person(Q-NP) [play cards|gamble|play] with"
+(who-played-with $person(Q-NP))
+.
+"with whom did $person(Q-NP) [play cards|gamble]"
+(who-played-with $person(Q-NP))
+.
+"where did $person(Q-NP) [gamble|play cards]"
+(where-gambled $person(Q-NP))
+.
+"did $person(Q-NP) lose [money|] [at cards|gambling|at the tables|at gambling]"
+(lost-at-cards $person(Q-NP))
+.
+"[what is|what's] this"
+(kind ?_this)
+.
+"[do you know|can you tell me|could you tell me] anything about this"
+(tell-about ?_this ?_I @false)
+.
+"[what do you know|what can you tell me|what could you tell me] about this"
+(tell-about ?_this ?_I @false)
+.
+"[whose is this|whose was this|who does this belong to|who did this belong to|who owns this|who owned this]"
+(whose ?_this)
+.
+"[is|was] this $who(POSS)"
+(owned-by ?_this $who(POSS))
+.
+"[does|did] this belong to $person(Q-NP)"
+(owned-by ?_this $person(Q-NP))
+.
+"why [would|did|might] $person(Q-NP) have this"
+(why-has $person(Q-NP) ?_this)
+.
+"[who|whom] did $person(Q-NP) lose [money|] to"
+(who-owed $person(Q-NP))
+.
+"how much [money|] [did|does] $person(Q-NP) owe [him|anyone|]"
+(how-much-owed $person(Q-NP))
+.
+"where was $person(Q-NP) [going|headed|bound|going to go]"
+(where-bound $person(Q-NP))
+.
+"[did|does] $who(Q-NP) [dislike|hate|bear a grudge against|have it in for] $whom(Q-NP)"
+(bore-ill-will-to $who(Q-NP) $whom(Q-NP))
+.
 
 :EMBQ
 

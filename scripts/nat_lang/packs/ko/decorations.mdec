@@ -1,12 +1,6 @@
 ; decorations.mdec - Korean-pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
 ; The seeing is said before the beat, its distance with it ("좀 떨어진 데서 보니까 ..").
 
-decoration account-opener:
-  position: prefix
-  account:yes move:reply -> "그러니까요, "
-  account:yes move:reply -> "그게 말이죠, " :: colloquial
-  account:yes move:reply -> "" :: terse
-  *                     -> ""
 decoration seen-by:
   position: prefix
   scope: beat

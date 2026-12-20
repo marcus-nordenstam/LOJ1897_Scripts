@@ -1,9 +1,3 @@
-decoration account-opener:
-  position: prefix
-  account:yes move:reply -> "Eh bien, "
-  account:yes move:reply -> "Alors voilà, " :: colloquial
-  account:yes move:reply -> "" :: terse
-  *                     -> ""
 decoration seen-by:
   position: prefix
   scope: beat

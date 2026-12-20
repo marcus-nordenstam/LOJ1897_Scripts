@@ -1,11 +1,5 @@
 ; decorations.mdec - Simplified Chinese pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
 
-decoration account-opener:
-  position: prefix
-  account:yes move:reply -> "是这样的，"
-  account:yes move:reply -> "嗯，是这么回事，" :: colloquial
-  account:yes move:reply -> "" :: terse
-  *                     -> ""
 decoration seen-by:
   position: prefix
   scope: beat

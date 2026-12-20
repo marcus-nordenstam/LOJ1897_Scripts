@@ -98,6 +98,20 @@ $form(FORM)
 {$sub-np(NP) /pres condition $kind(KIND|/(isa condition))}
 .
 
+; How carefully he keeps his money, as a man who has watched him at the tables judges it.
+"$sub-np(NP) $verb(VERB|be) careful with money"
+{$sub-np(NP) /(riders $verb(VERB|be)) prudence good}
+:: realize-only
+.
+"$sub-np(NP) $verb(VERB|be) none too careful with money"
+{$sub-np(NP) /(riders $verb(VERB|be)) prudence fair}
+:: realize-only
+.
+"$sub-np(NP) $verb(VERB|be) reckless with money"
+{$sub-np(NP) /(riders $verb(VERB|be)) prudence lax}
+:: realize-only
+.
+
 "$sub-np(NP) $verb(VERB|be) honest"
 {$sub-np(NP) /(riders $verb(VERB|be)) honesty good}
 .
@@ -210,6 +224,24 @@ $form(FORM)
 ; non-terminal label position (_realize_predicate in nat_lang_realize.cc), so
 ; these label-literal templates carry the description corpus. Mirrors the
 ; bare-is statements (age / nationality / job) above.
+
+; A man said by what he is to the speaker, the man first: "He was a friend of mine", "He's my son".
+" $value(NP) $verb(VERB|be) a friend of mine "
+{?_I /(riders $verb(VERB|be)) friend $value(NP)}
+:: realize-only
+.
+" $value(NP) $verb(VERB|be) an acquaintance of mine "
+{?_I /(riders $verb(VERB|be)) acquaintance $value(NP)}
+:: realize-only
+.
+" $value(NP) $verb(VERB|be) a neighbour of mine "
+{?_I /(riders $verb(VERB|be)) neighbour $value(NP)}
+:: realize-only
+.
+" $value(NP) $verb(VERB|be) my $rel(REL) "
+{?_I /(riders $verb(VERB|be)) $rel(REL) $value(NP)}
+:: realize-only
+.
 
 ; Phase 8.2 - one template covers both tenses. $verb(VERB|be) emits "is" /
 ; "was" by reading the surrounding belief's tense at realize; at parse the
@@ -753,6 +785,10 @@ $form(FORM)
 {$sub-np(NP) /(riders $verb(VERB|be)) interest history} .
 " $sub-np(NP) $verb(VERB|attend) the public lectures "
 {$sub-np(NP) /(riders $verb(VERB|attend)) interest science} .
+
+; pastime
+" $sub-np(NP) $verb(VERB|play) cards for money at every chance "
+{$sub-np(NP) /(riders $verb(VERB|play)) interest gaming} .
 
 ; performance-art
 " $sub-np(NP) $verb(VERB|go) to every concert in town "

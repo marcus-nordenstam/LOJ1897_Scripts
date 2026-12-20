@@ -1,12 +1,6 @@
 ; decorations.mdec - Japanese-pack decorations (format: Merlin phrasebook.h, as en/decorations.mdec).
 ; An act a telling tells takes its subject's particle here: が for a man first seen, は else.
 
-decoration account-opener:
-  position: prefix
-  account:yes move:reply -> "ええと、"
-  account:yes move:reply -> "それがですね、" :: colloquial
-  account:yes move:reply -> "" :: terse
-  *                     -> ""
 decoration seen-far:
   position: prefix
   scope: beat
