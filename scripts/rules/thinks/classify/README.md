@@ -79,7 +79,7 @@ as in classify-go-between.
 
 The skill-level reads are shape-correct: the action pipeline emits
 `{@self skill-level <domain> <rung>}`, a DOMAIN-kind target, which is what
-these clauses match. They stay quiet only while no act accruing martial /
+these content relations match. They stay quiet only while no act accruing martial /
 garrotting skill is being performed.
 
 TODO - same gap as classify-go-between: this is SELF-knowledge and nothing reads

@@ -81,7 +81,7 @@
   (bind @nothing ?first)
   (for-each ?line (every {@self SAY ? ? /succ /ever})
     (bind (named-business ?line.target) ?business)
-    (if (and (unsubstantial ?first) (is-clause ?business) (eq ?business.label eat)
+    (if (and (unsubstantial ?first) (is-content-relation ?business) (eq ?business.label eat)
              (or (eq ?line.auxiliary ?his) (substantial (any {?line.auxiliary participant ?his /ever}))))
         (then (bind ?line ?first))))
   (bind (flip (is-belief ?first) (start-time ?first) @nothing) ?since)

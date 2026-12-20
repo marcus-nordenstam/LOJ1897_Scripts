@@ -1,4 +1,4 @@
-; Statements.mgr - Thai-pack clause templates.
+; Statements.mgr - Thai-pack content relation templates.
 ;
 ; Thai is SVO and does not inflect: the copulas are เป็น (is a X), คือ (is Y) and อยู่
 ; (is at), and tense and aspect are said by particles the productions write (กำลัง, แล้ว).

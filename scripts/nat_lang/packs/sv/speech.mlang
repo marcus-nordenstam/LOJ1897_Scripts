@@ -1,5 +1,5 @@
 ; speech.mlang - how the Swedish pack joins and closes what it says (Merlin speech_config.h).
-; fuse: svo | japanese | thai | none - how two clauses about one subject are said as one.
+; fuse: svo | japanese | thai | none - how two content relations about one subject are said as one.
 
 fuse:          svo
 fuse-is:       " är "

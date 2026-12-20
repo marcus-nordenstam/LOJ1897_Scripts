@@ -86,7 +86,7 @@
         (then (bind @true ?left) (break))))
   ?left)
 
-; (act-under-way-since ?act ?since) - an act of @self's of the act clause ?act's label, done to its
+; (act-under-way-since ?act ?since) - an act of @self's of the act content relation ?act's label, done to its
 ; parties, runs, or came since ?since (happened-since: its end no earlier).
 (define-func act-under-way-since (?act ?since)
   (bind ?act.label ?label)

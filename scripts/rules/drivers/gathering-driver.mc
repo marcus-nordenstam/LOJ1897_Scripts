@@ -2,7 +2,7 @@
 ; gathering - the occasion / ceremony keystone.
 ;
 ; The two planning drivers only DECIDE: staging the occasion is the plan-occasion TASK's work.
-; The day rides on the act clause, so they propose two DIFFERENT acts the one task serves: months
+; The day rides on the act content relation, so they propose two DIFFERENT acts the one task serves: months
 ; out for the formal dinner party, today for the impromptu supper. The invitations are raised by
 ; want-invite-guest-driver, one invite-guest per friend while the day is far enough out.
 ;

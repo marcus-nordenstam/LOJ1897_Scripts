@@ -257,7 +257,7 @@
 ; hear now - a death.
 (define-func urgent-line (?msg)
   (bind @false ?urgent)
-  (for-each ?fact (concat (said-clauses ?msg) (described-clauses ?msg))
+  (for-each ?fact (concat (said-content-relations ?msg) (described-content-relations ?msg))
     (if (and (is-kind ?fact.target) (has-flag ?fact.target urgent))
         (then (bind @true ?urgent) (break))))
   ?urgent)
@@ -543,9 +543,9 @@
 ; (named-business ?msg) - the act the busy line ?msg names, or @nothing.
 (define-func named-business (?msg)
   (bind (busy-reason ?msg) ?business)
-  (flip (is-clause ?business) ?business @nothing))
+  (flip (is-content-relation ?business) ?business @nothing))
 
-; (business-runs ?business ?named-by) - the business of @self's own that the act clause ?business, named
+; (business-runs ?business ?named-by) - the business of @self's own that the act content relation ?business, named
 ; by his line ?named-by, names is not done: the very act it names runs - of its label and parties, begun
 ; when it says - or, named before it began, none of its label and parties has concluded since he named it
 ; and one runs or is proposed (an act waiting on its preparation is proposed); a hail or a line he named
@@ -637,7 +637,7 @@
 (define-func business-with (?SAY ?man)
   (bind (named-business ?SAY.target) ?bw-business)
   (bind @false ?bw-with)
-  (if (is-clause ?bw-business)
+  (if (is-content-relation ?bw-business)
       (then (bind (or (same-object (act-field ?bw-business.target) ?man)
                       (same-object (act-field ?bw-business.auxiliary) ?man))
                   ?bw-with)))
@@ -669,7 +669,7 @@
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self)
                    (matches ?line.target (formulaic opening-phrase ?..))
-                   (or (not (empty (said-clauses ?line.target)))
+                   (or (not (empty (said-content-relations ?line.target)))
                        (matches ?line.target (formulaic give-opening ?..))))
               (then (bind @true ?told) (break))))))
   ?told)
@@ -682,7 +682,7 @@
   (bind (any {?man busy ? /past /most-recent}) ?busy)
   (if (and (is-belief ?opening) (is-belief ?busy))
       (then (bind ?busy.target ?line)
-            (and (is-belief ?line) (is-clause (named-business ?line.target))
+            (and (is-belief ?line) (is-content-relation (named-business ?line.target))
                  (>= (end-time ?busy) (start-time ?opening))))
       (else @false)))
 
@@ -855,13 +855,13 @@
 
 ; (what-inquiry ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: what ?who meant by a
 ; he or she the men the talk last named side by side leave open is asked as which of them, the last named
-; first, "The man? Or Walter?"; a fact clause is searched, (any ?fact) - an episode with an @unknown start asks when it began, as when-began does;
+; first, "The man? Or Walter?"; a fact content relation is searched, (any ?fact) - an episode with an @unknown start asks when it began, as when-began does;
 ; the rest of a reported man's name, {G name >[n Tom]}, asks for the name
 ; alone, "Tom who?"; a reported man is asked after himself: which one he is, (which ?fact @self), of
 ; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
 ; none could be.
 (define-func what-inquiry (?who ?fact)
-  (bind (flip (and (is-clause ?fact) (eq ?fact.label means)) (meant-among ?fact.target) []) ?wi-among)
+  (bind (flip (and (is-content-relation ?fact) (eq ?fact.label means)) (meant-among ?fact.target) []) ?wi-among)
   (bind (count ?wi-among) ?wi-count)
   (bind @nothing ?wi-last)
   (bind @nothing ?wi-before)
@@ -872,27 +872,27 @@
         (case (and (is-object ?fact) (substantial (held-name ?fact)) (= (held-namesakes ?fact) 0))
               (qs /utterable (who-is ?fact @self)))
         (case (is-object ?fact) (qs /utterable (which ?fact @self)))
-        (case (and (is-clause ?fact) (unknown (start-time ?fact)))
+        (case (and (is-content-relation ?fact) (unknown (start-time ?fact)))
               (bind (episode-asked ?fact) ?episode)
               (qs /utterable (reckoned-time (any ?episode))))
         (case (is-object (named-whom ?fact)) (qs /utterable (any ?fact).target))
         (else (qs /utterable (any ?fact)))))
 
-; (episode-asked ?fact) - the episode the fact clause ?fact tells, as a when-question asks it: past, at its
+; (episode-asked ?fact) - the episode the fact content relation ?fact tells, as a when-question asks it: past, at its
 ; place, at no time.
 (define-func episode-asked (?fact)
   (bind ?fact.label ?label)
   (bind (flip (is-object (place-of ?fact)) (place-of ?fact) @nothing) ?place)
   {?fact.subject /past ?label ?fact.target /(at ?place)})
 
-; (asked-in ?question) - what the question func ?question asks after: the clause of the description its
+; (asked-in ?question) - what the question func ?question asks after: the content relation of the description its
 ; search takes, what the search it is asked of asks after (when-began's (reckoned-time (any {..}))), else
 ; its first argument, the man it names.
 (define-func asked-in (?question)
   (bind (nth 1 ?question) ?asked)
-  (bind (clausify ?question) ?searched)
+  (bind (as-content-relation ?question) ?searched)
   (cond (case (is-list ?asked) (head ?asked))
-        (case (and (not (is-clause ?asked)) (not (is-object ?asked)) (not (is-kind ?asked)) (is-clause ?searched))
+        (case (and (not (is-content-relation ?asked)) (not (is-object ?asked)) (not (is-kind ?asked)) (is-content-relation ?searched))
               ?searched)
         (else ?asked)))
 
@@ -912,10 +912,10 @@
         (case (is-object ?line) (set-msg-rider ?qs /(context doc ?line)))
         (else ?qs)))
 
-; (named-whom ?fact) - the one whose name the fact clause ?fact is about, {G name ..}, or @nothing.
+; (named-whom ?fact) - the one whose name the fact content relation ?fact is about, {G name ..}, or @nothing.
 (define-func named-whom (?fact)
   (bind @nothing ?whom)
-  (if (and (is-clause ?fact) (eq ?fact.label name))
+  (if (and (is-content-relation ?fact) (eq ?fact.label name))
       (then (bind ?fact.subject ?whom)))
   ?whom)
 
@@ -931,19 +931,19 @@
   (bind (shared-talk ?who) ?talk)
   (and (substantial ?talk) (eq (said-in ?line) ?talk)))
 
-; (askable ?who ?fact) - @self may ask ?who for the fact clause ?fact, or which man ?fact is: he could
+; (askable ?who ?fact) - @self may ask ?who for the fact content relation ?fact, or which man ?fact is: he could
 ; know it - @self takes him to know it, or to be able to tell of it - @self does not take him not to
 ; know it - of a man, anything but his name - and he has not refused to tell @self it.
 (define-func askable (?who ?fact)
   (and (could-know ?who ?fact)
-       (not (and (is-clause ?fact) (knows /not ?who (clausify ?fact))))
+       (not (and (is-content-relation ?fact) (knows /not ?who (as-content-relation ?fact))))
        (not (and (is-object ?fact) (knows /not ?who {?fact !name ?})))
        (none {?who withhold ?fact @self})))
 
-; (knows-of ?who ?fact) - @self takes ?who to know of the fact clause ?fact (knows): who told him of it may
+; (knows-of ?who ?fact) - @self takes ?who to know of the fact content relation ?fact (knows): who told him of it may
 ; tell him more of it ("when was that?").
 (define-func knows-of (?who ?fact)
-  (bind (cond (case (is-clause ?fact) (knows ?who ?fact)) (else @unknown)) ?known)
+  (bind (cond (case (is-content-relation ?fact) (knows ?who ?fact)) (else @unknown)) ?known)
   (and (neq ?known @unknown) (neq ?known @false)))
 
 ; (could-ask ?who ?fact) - @self could ask ?who for ?fact now: a man he has met, wherever he is - one
@@ -955,7 +955,7 @@
        (or (in-same-talk @self ?who) (open-to-hail ?who))
        (askable ?who ?fact)))
 
-; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a clause with its
+; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a content relation with its
 ; interval and its place - and each person, with the line it rests on: (knows ?who ?fact) answers as
 ; (prob ..) does for any time that may overlap ?fact's, (knows /not ..) whether he is taken NOT to know
 ; it, (knows .. /why) the line. A line marks every fact it carries, for its speaker and for everyone
@@ -996,20 +996,20 @@
         (then (set-lies-said ?SAY ?person)))))
 
 ; (set-told ?SAY ?audience) - the line ?SAY @self said to ?audience told everyone it reached every
-; fact it says (said-clauses), a bare answer the fact it fills into the question it answers, a formulaic
+; fact it says (said-content-relations), a bare answer the fact it fills into the question it answers, a formulaic
 ; what the message it frames says. A question and an "I don't know" say none.
 (define-func set-told (?SAY ?audience)
   (bind ?SAY.target ?msg)
   (if (or (matches ?msg (formulaic ?..)) (and (matches ?msg (msg ?..)) (not (matches ?msg (msg @unknown)))))
       (then
-        (for-each ?fact (said-clauses ?msg)
-          (set-fact-heard-by (clausify ?fact) ?audience ?SAY)))))
+        (for-each ?fact (said-content-relations ?msg)
+          (set-fact-heard-by (as-content-relation ?fact) ?audience ?SAY)))))
 
 ; (told-all ?msg ?listener) - @self takes ?listener to know every fact the line ?msg says.
 (define-func told-all (?msg ?listener)
   (bind @true ?told)
-  (for-each ?fact (said-clauses ?msg)
-    (if (not (knows ?listener (clausify ?fact)))
+  (for-each ?fact (said-content-relations ?msg)
+    (if (not (knows ?listener (as-content-relation ?fact)))
         (then (bind @false ?told) (break))))
   ?told)
 
@@ -1032,7 +1032,7 @@
 (define-func speech-worthy (?belief ?friend)
   (and (speakable ?belief)
        (not (involved-in ?friend ?belief))
-       (not (knows ?friend (clausify ?belief)))))
+       (not (knows ?friend (as-content-relation ?belief)))))
 
 ; (worthy-for ?belief ?audience) - @self may tell ?belief to someone in ?audience: the man himself,
 ; or any other participant of the talk ?audience.
@@ -1337,7 +1337,7 @@
 (define-func told-fact (?line)
   (bind @nothing ?fact)
   (for-each ?content (msg-sentences ?line.target)
-    (if (is-clause ?content)
+    (if (is-content-relation ?content)
         (then
           (bind ?content.label ?label)
           (bind @nothing ?told)
@@ -1432,8 +1432,8 @@
 ; the one he holds, which the line did not move: "Walter Pike is alive" to the man who found him dead.
 (define-func told-otherwise (?line ?fact)
   (bind @false ?otherwise)
-  (for-each ?said (said-clauses ?line.target)
-    (if (and (is-clause ?said) (eq ?said.label ?fact.label) (is-kind ?said.target) (is-kind ?fact.target)
+  (for-each ?said (said-content-relations ?line.target)
+    (if (and (is-content-relation ?said) (eq ?said.label ?fact.label) (is-kind ?said.target) (is-kind ?fact.target)
              (neq ?said.target ?fact.target))
         (then (bind @true ?otherwise) (break))))
   ?otherwise)
@@ -1593,7 +1593,7 @@
   (bind ?told.subject ?subject)
   (bind (place-of ?told) ?place)
   (bind (what-interval ?told) ?when)
-  (bind (beliefs-saying (clausify ?told)) ?bearing)
+  (bind (beliefs-saying (as-content-relation ?told)) ?bearing)
   (if (and (not (is-act ?told)) (not (unknown ?told.label)) (says-so ?told))
       (then
         (bind ?told.label ?label)

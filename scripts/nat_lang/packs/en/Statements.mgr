@@ -3,7 +3,7 @@
 
 ; OPENING - person-description's introducing vocative. Renders the description
 ; subject's name as a standalone phrase ("Thomas Jones.") so the body's first
-; clause can pronominalise from the very next sentence. The MC mirrors the
+; content relation can pronominalise from the very next sentence. The MC mirrors the
 ; generic-possessive template's predicate-splice shape (so the matcher's
 ; proven path applies); the NL emits only the name. Tagged `:: intro` - the
 ; slot-bound intent that only `select opening:` requests, guaranteeing this
@@ -65,7 +65,7 @@ $form(FORM)
 ; fact dropped on the floor without ceremony. Terse, weighed up by the
 ; phrasebook's tendency rows for an abstract thinker. /ever so a
 ; deceased subject's age renders the same clipped form (tense is carried by
-; the surrounding clauses, not the bare number).
+; the surrounding content relations, not the bare number).
 " $sub-np(NP) ++, $num(NUM) "
 {$sub-np(NP) /ever age $num(NUM)}
 :: terse
@@ -366,7 +366,7 @@ $form(FORM)
 {$sub-np(NP) /pres home $value(NP)} .
 
 ; ---------------------------------------------------------------------------
-; REGARD-SLOT CLAUSES - love and emotion beliefs.
+; REGARD-SLOT CONTENT RELATIONS - love and emotion beliefs.
 ; ---------------------------------------------------------------------------
 ; The .mph person-description schema's `regard` slot is filled by {X love Y}
 ; and {X emotion <kind> <focus>} beliefs (see discourse_planner.cc's slot_for_label).
@@ -1534,7 +1534,7 @@ $form(FORM)
 " $out(ST|/(mood /will)) if $cond(ST|/(mood /pres)) by $by(DEADLINE|/bare) "
 {?_I /pres terms ?_you (consequence (every $cond(ST|/(mood /pres))) $out(ST|/(mood /will)) $by(DEADLINE|/bare))}
 .
-; Anyone's terms told back are said the same: the clauses name the maker and the hearer.
+; Anyone's terms told back are said the same: the content relations name the maker and the hearer.
 " $out(ST|/(mood /will)) unless $cond(ST|/(mood /pres)) by $by(DEADLINE|/bare) "
 {? /pres terms ? (consequence (none $cond(ST|/(mood /pres))) $out(ST|/(mood /will)) $by(DEADLINE|/bare))}
 :: realize-only
@@ -1701,7 +1701,7 @@ $form(FORM)
 
 ; --- KNOWN ABSENCE -----------------------------------------------------------
 ; What a man knows he lacks: a question about a (flags self-known) state of his own that comes up
-; short is answered with the searched clause negated, the asked field a wildcard. The asked
+; short is answered with the searched content relation negated, the asked field a wildcard. The asked
 ; rungs pick the wording, so each phrasing of the question gets its own answer.
 " $sub-np(NP) can't do anything "
 {$sub-np(NP) /pres /not skill-level ?}

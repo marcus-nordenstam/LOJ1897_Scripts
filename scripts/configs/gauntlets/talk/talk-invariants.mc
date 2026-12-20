@@ -174,7 +174,7 @@
 (define-func turned-down-busy (?other)
   (bind @false ?busy)
   (for-each ?turn-down (every {@self turn-down ?other ? /succ /ever})
-    (if (is-clause (named-business ?turn-down.auxiliary))
+    (if (is-content-relation (named-business ?turn-down.auxiliary))
         (then (bind @true ?busy) (break))))
   ?busy)
 

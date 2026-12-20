@@ -11,7 +11,7 @@
 (define-func standing-terms (?terms)
   (eq (nth 3 ?terms.auxiliary) @ongoing))
 
-; (terms-condition-act ?terms) - the clause the condition of the terms ?terms searches for: the act
+; (terms-condition-act ?terms) - the content relation the condition of the terms ?terms searches for: the act
 ; it is met by, over the window it is met in.
 (define-func terms-condition-act (?terms)
   (nth 0 (nth 1 (terms-condition ?terms))))

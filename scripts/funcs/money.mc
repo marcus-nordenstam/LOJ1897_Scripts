@@ -41,7 +41,7 @@
   (if (is-list ?amount)
       (then
         (for-each ?item ?amount
-          (if (and (is-clause ?item) (eq ?item.label count))
+          (if (and (is-content-relation ?item) (eq ?item.label count))
               (then (bind ?item.target ?count))))))
   ?count)
 

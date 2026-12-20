@@ -23,7 +23,7 @@
   ; ...and the same test says which ending it was. A lift that landed is /succ; called
   ; off with empty hands, the cease says nothing and the withdrawal's /interrupted
   ; stands. A BARE PATTERN would not do here - evaluated in a payload it yields the
-  ; clause itself, which is substantial, so it would always read true.
+  ; content relation itself, which is substantial, so it would always read true.
   (cease (if (any {@self /succ STACK-TAKE ?stack ? /(caused-by ?stack-take)})
              (then (set-outcome ?stack-take /succ))))
   (and

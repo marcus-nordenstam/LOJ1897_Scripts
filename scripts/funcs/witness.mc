@@ -284,10 +284,10 @@
 ; The beat ?said of the find ?act told with ?scene, what he took in of what he found: "and found Walter
 ; Pike, in a pool of blood, pickaxe in his back".
 (define-func scene-beat (?said ?act ?scene)
-  (bind (clausify ?act) ?found)
+  (bind (as-content-relation ?act) ?found)
   (bind (formulaic with-scene ?found) ?with)
   (for-each ?state ?scene
-    (bind (add-func-arg ?with (clausify ?state)) ?with))
+    (bind (add-func-arg ?with (as-content-relation ?state)) ?with))
   (msg ?with))
 
 ; (walk-purpose ?walk) - the act @self's walk ?walk was made for: the act among its causes, else the
@@ -301,8 +301,8 @@
 ; The beat ?said of @self's walk ?act told with the act ?purpose it was made for: "I was coming up Bond
 ; Street to light Cooper's Passage" - a man going somewhere in order to do something says so.
 (define-func purposed-beat (?said ?act ?purpose)
-  (bind (clausify ?act) ?walk)
-  (bind (clausify ?purpose) ?for)
+  (bind (as-content-relation ?act) ?walk)
+  (bind (as-content-relation ?purpose) ?for)
   (bind (msg (formulaic in-order-to ?walk ?for)) ?beat)
   (flip (eq (msg-rider ?said /verb-aspect) progressive) (set-msg-rider ?beat /(verb-aspect progressive)) ?beat))
 
@@ -527,8 +527,8 @@
 ; came to see you, to report the crime"; @nothing for no walk.
 (define-func came-to-tell (?walk)
   (cond (case (unsubstantial ?walk) @nothing)
-        (else (bind (clausify ?walk) ?ctt-went)
-              (bind (clausify (walk-purpose ?walk)) ?ctt-done)
+        (else (bind (as-content-relation ?walk) ?ctt-went)
+              (bind (as-content-relation (walk-purpose ?walk)) ?ctt-done)
               (bind (formulaic in-order-to ?ctt-went ?ctt-done) ?ctt-came)
               (msg (formulaic then ?ctt-came)))))
 

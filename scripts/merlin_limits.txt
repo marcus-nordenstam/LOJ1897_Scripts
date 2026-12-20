@@ -57,7 +57,7 @@ npc.beliefRoles.pool                =   2000000 8000    512
 
 # Pattern-related pools
 npc.beliefs.pool                    =   200000  4000    512
-npc.clauses.pool                    =   200000  4000    512
+npc.contentRelations.pool                    =   200000  4000    512
 npc.funcs.pool                      =   20000   1000    256
 npc.lists.pool                      =   50000   4000    256
 npc.beliefIdsByLabel.pool           =   16       4       8

@@ -1,21 +1,21 @@
 ; -----------------------------------------------------------------------------
-; phrasebook.mph - the shared, language-neutral phrasing-selection layer. No clause text and no
+; phrasebook.mph - the shared, language-neutral phrasing-selection layer. No content relation text and no
 ; belief shapes: those live in packs/<lang>/*.mgr. See Merlin docs/plans/variation_plan.md.
 ;
 ;   attitudes: / styles: / positions:  the tags a pack's productions carry (`:: warm elaborated`).
 ;              The first attitude is the unmarked one, carried by a production that names none.
-;   unfused:   the attitudes whose clauses are never joined.
+;   unfused:   the attitudes whose content relations are never joined.
 ;   voice:     the keys of the /(voice ..) rider the composer writes (funcs/variation.mc); a
 ;              condition <key>:<value> holds when the line's voice gives the key that name, or a
 ;              kind whose is-a path holds it. address is what he calls the man he says it to.
-;   unvoiced:  the labels a speaker never says a clause of: who he is by class he does not volunteer.
-;   fusing:    the labels whose clauses about one man join with "and": "He's twenty-four and Irish".
+;   unvoiced:  the labels a speaker never says a content relation of: who he is by class he does not volunteer.
+;   fusing:    the labels whose content relations about one man join with "and": "He's twenty-four and Irish".
 ;   aged:      a dated label and the label it is said as, the date counted to years.
-;   schema:    the ordered slots of a description, `schema <name>: <term>` told when every clause
+;   schema:    the ordered slots of a description, `schema <name>: <term>` told when every content relation
 ;              is said by a label under <term>, the first schema otherwise. A slot is req, opt or
 ;              rep, then `rest` (where a label with no (describe-in ..) slot of the schema goes),
-;              `list` (a run of its clauses about one man by one label is said as one: "A, B and
-;              C") and `cap <n>` (at most n of its clauses are said).
+;              `list` (a run of its content relations about one man by one label is said as one: "A, B and
+;              C") and `cap <n>` (at most n of its content relations are said).
 ;   select:    the attitude a line is said with, and a slot's position.
 ;   tendency:  how a speaker weighs each style; a surface's weight is its styles' factors
 ;              multiplied, a 0 forbids it.
@@ -52,7 +52,7 @@ schema person-description:
 
 ; --- Discourse schema for "tell me about X's relationship" --------------------
 ; The kind-quantified relationship discourse. Every body fact is a kin / social
-; bond clause - the (msg ...) wire's labels are all is_a relationship. The
+; bond content relation - the (msg ...) wire's labels are all is_a relationship. The
 ; opening still names the subject (intro template) so the body can pronominalise;
 ; the body groups family kin (parents, spouse, children, siblings, extended)
 ; from non-kin bonds (friends, neighbours).
@@ -70,7 +70,7 @@ schema relationship-description: relationship
 ; --- Discourse schema for "tell me about X's interests" -----------------------
 ; The kind-quantified interest discourse. Every body fact is a {X interest Y}
 ; belief - the discourse_planner aggregates them into one Oxford-comma plural
-; clause via the existing interest slot's render path.
+; content relation via the existing interest slot's render path.
 schema interest-description: interest
   slot opening      req
   slot interest     rep list
@@ -80,7 +80,7 @@ schema interest-description: interest
 ; A row on the speaker's regard (listener:<verb>, subject:<verb>: a stance verb of the signal-verbs
 ; table, holding when his band on its dim is at least as strong, on the same side - a dislike holds
 ; of a detest), his formality or his bond. A lone statement takes the first holding row of the
-; block of the slot its label is described in, else of `*`; a description's clause the same, led by
+; block of the slot its label is described in, else of `*`; a description's content relation the same, led by
 ; its slot's position. Trust is said as a hedge (decoration hedge, below).
 
 ; The attitudes every slot shares, strongest first: care at its poles, dread, esteem, care, warmth.

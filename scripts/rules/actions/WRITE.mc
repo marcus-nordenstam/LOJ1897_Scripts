@@ -4,7 +4,7 @@
 ; sentence at a time. A DOC-TABLE is written the same way: ?sentence is then a
 ; (table-msg <doc-table> [[field value] ..]) - the wrapper is what makes a table legal to carry
 ; on an act, since a bare LIST may never sit in a belief's subject / target / aux,
-; exactly as (msg ..) wraps a clause. A doc-table fills a BLANK paper, which then holds the
+; exactly as (msg ..) wraps a content relation. A doc-table fills a BLANK paper, which then holds the
 ; (table-msg ..) itself, riders and all; a reader reads it with (doc-table-match ..).
 ; Composed entirely from general funcs: read the current writing ((attr ?doc writing));
 ; if blank, write the penned message; else append the sentence as a new arg of the

@@ -1,5 +1,5 @@
 ; speech.mlang - how the Thai pack joins and closes what it says (Merlin speech_config.h).
-; fuse: svo | japanese | thai | none - how two clauses about one subject are said as one.
+; fuse: svo | japanese | thai | none - how two content relations about one subject are said as one.
 ; Thai writes no word spaces and no closing marks: a blank parts sentences and clauses.
 
 fuse:          thai

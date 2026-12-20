@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; find-out ?fact - @self learns what he wonders, ?fact - a fact clause ({<his home's supper> held-on
+; find-out ?fact - @self learns what he wonders, ?fact - a fact content relation ({<his home's supper> held-on
 ; ?}), or which one a reported man is - by whatever means he has. Asking: one of the men the fact
 ; brings to mind (who-could-know: it is about him, he told of it, or he fits its author as the
 ; rulebook describes him), whom he does not take not to know it, one he has met and is talking with or may hail
@@ -75,9 +75,9 @@
     (if (asked-in-our-talk ?who ?inquire) (then (bind @true ?asked) (break))))
   ?asked)
 
-; (found-out ?fact) - @self knows what he wondered, ?fact: a fact clause he holds, when it began for an
+; (found-out ?fact) - @self knows what he wondered, ?fact: a fact content relation he holds, when it began for an
 ; episode asked with an @unknown start, or a man he no longer wonders about - he is identified.
 (define-func found-out (?fact)
   (cond (case (is-object ?fact) (none {@self wonder ?fact}))
-        (case (and (is-clause ?fact) (unknown (start-time ?fact))) (found-when ?fact))
+        (case (and (is-content-relation ?fact) (unknown (start-time ?fact))) (found-when ?fact))
         (else (substantial (any ?fact)))))

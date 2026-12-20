@@ -109,7 +109,7 @@
 ; (object-in ?x ?activity) - ?x, an arg of an act, is in ?activity as @self knows it: @self, a man taking
 ; part in it (takes-part), the activity itself or one started within it or named by one of its own
 ; states (its host, its org), a thing held where its holder is, or a thing within its place
-; (within-venue). An arg that is no object - a kind, a clause, a number, nothing - is none of the act's
+; (within-venue). An arg that is no object - a kind, a content relation, a number, nothing - is none of the act's
 ; objects; task selection passes only the fields that hold objects, never what an act is ABOUT
 ; (find-out's fact: a @pattern field; the dead man a report is of: a @thing field).
 (define-func object-in (?x ?activity)

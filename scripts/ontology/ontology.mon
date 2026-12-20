@@ -13,7 +13,7 @@
 ;
 ; A noun is a kind and nothing else. A state that shares a noun's name
 ; (spouse, gender, job, ..) is a relation in its own right and is declared in
-; states.mon with its own fields; a clause whose label is a noun with no such
+; states.mon with its own fields; a content relation whose label is a noun with no such
 ; declaration is a load error.
 ;
 ; Acts (tasks and actions) are things an NPC DOES.  They are NOT declared

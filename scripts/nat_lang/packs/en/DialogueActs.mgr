@@ -1,7 +1,7 @@
 ; -----------------------------------------------------------------------------
 ; DialogueActs.mgr - Phase 9 item 3.
 ;
-; Neutral-tagged clause templates for the interrogation-corpus dialogue acts
+; Neutral-tagged content relation templates for the interrogation-corpus dialogue acts
 ; that Statements.mgr / Questions.mgr / Formulaics.mgr do not already cover.
 ; Pre-existing coverage:
 ;   ASK_FACT, ASK_SLOT, ASK_ENUMERATE, ASK_KNOWLEDGE  - Questions.mgr

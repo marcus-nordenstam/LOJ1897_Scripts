@@ -95,7 +95,7 @@ $kind(KIND)
 ; e.g. "the late John Smith" - utterable_msg emits this form when the
 ; speaker's name belief about the referent has been ended (death-
 ; propagation set its interval-end). Matches the listener's ended name
-; belief via /past on the constitutive clause, and a listener who holds
+; belief via /past on the constitutive content relation, and a listener who holds
 ; none invents a human of that name. @o is the placeholder for the object
 ; being identified (subject of the name belief).
 "the late $pname(PNAME)"
@@ -286,7 +286,7 @@ $kind(KIND)
 .
 
 ; A talk, identified by who took part and where it was held - "the talk with Carol and Mary at
-; the Red Lion"; the venue clause carries the talk's span as /during. When the speaker knows the
+; the Red Lion"; the venue content relation carries the talk's span as /during. When the speaker knows the
 ; occasion it was part of, that stands for the venue: "the talk with Carol and Mary at Sam's
 ; party". Both are heard as a venue, so the occasion form is said only.
 "the talk with $who(NP) at $where(NP)"
@@ -311,8 +311,8 @@ $kind(KIND)
 .
 
 ; A thing said by what it is, with no determiner (Merlin docs/plans/description_plan.md step 8):
-; a head and each modifier on it a production of its own. A modifier says one clause of the
-; description and the rest of it ($n) as this class says it, so the first that takes a clause, in
+; a head and each modifier on it a production of its own. A modifier says one content relation of the
+; description and the rest of it ($n) as this class says it, so the first that takes a content relation, in
 ; this order, is said outermost: "tall man with a limp" is three productions, never one.
 :NOMINAL
 

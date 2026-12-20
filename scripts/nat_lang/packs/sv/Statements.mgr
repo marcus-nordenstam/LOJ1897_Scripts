@@ -1,6 +1,6 @@
 
 ; -----------------------------------------------------------------------------
-; Statements.mgr - Swedish-pack clause templates (Phase 7).
+; Statements.mgr - Swedish-pack content relation templates (Phase 7).
 ;
 ; Scope: enough tell_about coverage to demonstrate Phase 7's data-pack
 ; contract (the plan's acceptance criterion). Each template's MC side is
@@ -16,7 +16,7 @@
 :ST
 
 ; OPENING - the description's vocative-name template. Same shape as English:
-; emits the subject's name as a standalone clause so the body can pronominalise
+; emits the subject's name as a standalone content relation so the body can pronominalise
 ; from the very next sentence. Tagged :: intro so .mph's opening select picks
 ; it ahead of any structurally-identical possessive template.
 "$pname(PNAME)"

@@ -7,24 +7,24 @@
 
 ; ---------------------------------------------------------------- what a line says, believed
 
-; (beliefs-saying ?clause) - every belief of @self's that says ?clause, a thing said - itself when it is a
+; (beliefs-saying ?content-relation) - every belief of @self's that says ?content-relation, a thing said - itself when it is a
 ; belief, else what a search of it finds (as-search: a field it holds @unknown any value) - at any
 ; probability of its sign.
-(define-func beliefs-saying (?clause)
-  (cond (case (is-belief ?clause) [?clause])
+(define-func beliefs-saying (?content-relation)
+  (cond (case (is-belief ?content-relation) [?content-relation])
         (else
-          (bind (says-so ?clause) ?so)
+          (bind (says-so ?content-relation) ?so)
           (bind [] ?saying)
-          (for-each ?belief (every (as-search ?clause))
+          (for-each ?belief (every (as-search ?content-relation))
             (if (eq (says-so ?belief) ?so) (then (bind (concat ?saying ?belief) ?saying))))
           ?saying)))
 
-; (said-beliefs ?line) - the beliefs of @self's the line ?line says: for each clause it says, every belief
+; (said-beliefs ?line) - the beliefs of @self's the line ?line says: for each content relation it says, every belief
 ; of his saying it (beliefs-saying); a bare value is read against the question its /reply-to names.
 (define-func said-beliefs (?line)
   (bind [] ?said)
-  (for-each ?clause (said-clauses ?line)
-    (bind (concat ?said (beliefs-saying ?clause)) ?said))
+  (for-each ?content-relation (said-content-relations ?line)
+    (bind (concat ?said (beliefs-saying ?content-relation)) ?said))
   ?said)
 
 ; (certainty-rank ?certainty) - how sure the belief certainty ?certainty is, as a number: @maybe 0,
@@ -35,13 +35,13 @@
         (else 0)))
 
 ; (answer-certainty ?line ?qs ?asker) - how sure @self is of the reply ?line to ?asker's question ?qs:
-; each clause it says as sure as the surest belief of his that says it, the line as its least sure
-; clause; @true when it says no belief of his.
+; each content relation it says as sure as the surest belief of his that says it, the line as its least sure
+; content relation; @true when it says no belief of his.
 (define-func answer-certainty (?line ?qs ?asker)
   (bind @true ?certainty)
-  (for-each ?clause (said-clauses ?line ?qs ?asker)
+  (for-each ?content-relation (said-content-relations ?line ?qs ?asker)
     (bind @nothing ?surest)
-    (for-each ?belief (beliefs-saying ?clause)
+    (for-each ?belief (beliefs-saying ?content-relation)
       (bind (belief-certainty ?belief) ?sure)
       (if (or (unsubstantial ?surest) (> (certainty-rank ?sure) (certainty-rank ?surest))) (then (bind ?sure ?surest))))
     (if (and (substantial ?surest) (< (certainty-rank ?surest) (certainty-rank ?certainty))) (then (bind ?surest ?certainty))))
@@ -67,7 +67,7 @@
 ; (told-already ?belief ?listener) - @self takes ?listener to know ?belief already: telling him it again
 ; brings nothing new on him.
 (define-func told-already (?belief ?listener)
-  (bind (knows ?listener (clausify ?belief)) ?known)
+  (bind (knows ?listener (as-content-relation ?belief)) ?known)
   (and (neq ?known @unknown) (neq ?known @false)))
 
 ; (disclosure-cost ?belief ?audience) - what it costs @self that those ?audience reaches believe
@@ -114,7 +114,7 @@
   (and (is-object ?here) (is-object ?there) (neq ?here ?there)
        (or (unsubstantial ?building) (neq ?building (spatial ?there building)))))
 
-; (placed-at ?held ?place) - the beliefs or clauses of ?held placed at ?place; all of them when ?place
+; (placed-at ?held ?place) - the beliefs or content relations of ?held placed at ?place; all of them when ?place
 ; is no place.
 (define-func placed-at (?held ?place)
   (bind [] ?at)
@@ -122,7 +122,7 @@
     (if (or (not (is-object ?place)) (eq (place-of ?each) ?place)) (then (bind (concat ?at ?each) ?at))))
   ?at)
 
-; (placed-apart ?held ?place) - the beliefs or clauses of ?held that, saying they are so, are placed
+; (placed-apart ?held ?place) - the beliefs or content relations of ?held that, saying they are so, are placed
 ; apart from ?place (apart-places).
 (define-func placed-apart (?held ?place)
   (bind [] ?apart)
@@ -144,7 +144,7 @@
 
 ; (contradicting ?claim ?who) - what @self holds, of ?who when ?who is a man (the facts he takes ?who
 ; to know, knows-every) else of himself (his beliefs), that says the claim ?claim is false: the beliefs
-; or clauses of one ground, empty both when it confirms the claim and when it says nothing of it.
+; or content relations of one ground, empty both when it confirms the claim and when it says nothing of it.
 ; (contradicted ?claim ?who) is whether any does. A field the claim
 ; holds @unknown ("he was at the Lion", doing what nobody said) is any value. Four grounds:
 ;   the claim held the other way round, at its time;
@@ -261,7 +261,7 @@
   (if (substantial ?home) (then (bind (concat ?places ?home.target) ?places)))
   ?places)
 
-; (activity-lies ?where) - the acts @self could say the subject of ?where, a clause that puts him
+; (activity-lies ?where) - the acts @self could say the subject of ?where, a content relation that puts him
 ; somewhere, was doing in its time instead: each activity alibi-activities names, at each place of its
 ; kind @self knows of, or at none. An act he never did, as caught-chance weighs it, invites the question.
 (define-func activity-lies (?where)
@@ -282,7 +282,7 @@
 
 ; (shade-stance ?belief ?reversed) - the stance or bond ?belief holds, shaded: a stance band to the same
 ; level of the opposite sign when ?reversed (wish-ill - "Liked him well enough"), else stepped toward
-; nothing ("We had our differences"); a bond to the weakest one, an acquaintance ("To nod to"). A clause
+; nothing ("We had our differences"); a bond to the weakest one, an acquaintance ("To nod to"). A content relation
 ; of the same subject and target, @nothing when the shading says nothing.
 (define-func shade-stance (?belief ?reversed)
   (bind ?belief.label ?label)

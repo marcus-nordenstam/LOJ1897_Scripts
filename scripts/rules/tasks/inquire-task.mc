@@ -52,7 +52,7 @@
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (bind (bb-public-read-rec ?talk bbk-line ?line /waits-on) ?wait)
           (if (and (eq ?line.subject ?who) (eq ?line.auxiliary @self)
-                   (cond (case (and (is-clause ?asked) (eq ?asked.label means)) (eq ?wait ?asked.target))
+                   (cond (case (and (is-content-relation ?asked) (eq ?asked.label means)) (eq ?wait ?asked.target))
                          (case (eq ?wait identity) (eq (awaited-identity ?line) (whom-asked ?asked)))
                          (else @false)))
               (then (bind ?line ?prompting) (break))))))

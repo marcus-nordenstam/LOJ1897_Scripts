@@ -122,7 +122,7 @@
 ; A task done and over, as the past after its subject: what a man did next. A task that should not
 ; be named aloud says what it saw to plainly, as its ongoing form does.
 ; A task done and over whose object is a kind of thing, its verb before the kind it was done to: "had
-; supper", "looked for a church". The kind is the clause's own, said by the statement that takes this.
+; supper", "looked for a church". The kind is the content relation's own, said by the statement that takes this.
 :DONE-KIND-TASK
 "had"                             eat .
 "looked for"                      find-building .

@@ -145,7 +145,7 @@
       (if (said-yes ?draft)
           (then (bind (better ?best (scored-lie (deny-lie ?draft) ?listener ?lie ?exposure ?costly)) ?best)))
       (bind (whereabouts-said ?draft) ?where)
-      (if (is-clause ?where)
+      (if (is-content-relation ?where)
           (then (for-each ?elsewhere (elsewhere-lies ?where.subject (what-interval ?where))
                   (bind (better ?best (scored-lie (whereabouts-moved ?draft ?where ?elsewhere) ?listener ?lie ?exposure ?costly)) ?best))
                 (for-each ?activity (activity-lies ?where)
@@ -189,7 +189,7 @@
   (bind (cornered-share ?costly ?listener) ?cornered)
   (bind (foresight) ?foresight)
   (bind 0.0 ?caught)
-  (for-each ?claim (said-clauses ?line)
+  (for-each ?claim (said-content-relations ?line)
     (bind (max ?caught (caught-chance ?claim ?listener ?cornered ?foresight)) ?caught))
   [?line (+ ?lie (* ?caught (+ ?exposure k-known-liar))) ?costly])
 
@@ -279,7 +279,7 @@
   (if (and (is-belief ?line) (not (matches ?line.target (qs ?..))))
       (then (for-each ?sentence (msg-sentences ?line.target)
               (cond (case (eq-func-name ?sentence set-knows) (bind @true ?sourced))
-                    (case (and (is-clause ?sentence) (is-object ?sentence.subject) (eq ?sentence.subject @self)
+                    (case (and (is-content-relation ?sentence) (is-object ?sentence.subject) (eq ?sentence.subject @self)
                                (says-so ?sentence) (substantial (place-of ?sentence)))
                           (bind @true ?sighting))))))
   (and ?sighting (not ?sourced)))
@@ -493,8 +493,8 @@
 ; when what he is asked is his own, which no man forgets (?refusal), else nothing.
 (define-func ignorance-suspicion (?draft ?refusal)
   (bind @false ?own)
-  (for-each ?clause (said-clauses ?draft)
-    (if (eq ?clause.subject @self) (then (bind @true ?own) (break))))
+  (for-each ?content-relation (said-content-relations ?draft)
+    (if (eq ?content-relation.subject @self) (then (bind @true ?own) (break))))
   (flip ?own ?refusal 0.0))
 
 ; (drink-noise ?asked) - what drink past staggering adds to the cost of every lie @self might tell in
@@ -529,18 +529,18 @@
 (define-func said-some (?line)
   (not (matches ?line (msg @nothing))))
 
-; (whereabouts-said ?line) - the clause ?line says that puts someone at a place, a bare place answering
+; (whereabouts-said ?line) - the content relation ?line says that puts someone at a place, a bare place answering
 ; "where was he": {him @unknown @unknown /(at <place>)}; @nothing when it says none.
 (define-func whereabouts-said (?line)
   (bind @nothing ?where)
-  (for-each ?clause (said-clauses ?line)
-    (if (and (unknown ?clause.label) (substantial (place-of ?clause)))
-        (then (bind ?clause ?where) (break))))
+  (for-each ?content-relation (said-content-relations ?line)
+    (if (and (unknown ?content-relation.label) (substantial (place-of ?content-relation)))
+        (then (bind ?content-relation ?where) (break))))
   ?where)
 
 ; (whereabouts-moved ?line ?where ?place) - ?line, which puts someone at a place (whereabouts-said:
 ; ?where), putting him at ?place instead: a bare place answering "where was he" said as the bare
-; place, a whole clause ("I was on the cove path then") as the same clause at ?place.
+; place, a whole content relation ("I was on the cove path then") as the same content relation at ?place.
 (define-func whereabouts-moved (?line ?where ?place)
   (bind ?where.subject ?subject)
   (bind ?where.label ?label)
@@ -558,7 +558,7 @@
   (bind @false ?shaded)
   (for-each ?item (msg-sentences /whole ?line)
     (bind @false ?costs)
-    (if (is-clause ?item)
+    (if (is-content-relation ?item)
         (then (for-each ?belief (beliefs-saying ?item)
                 (if (holds-item ?costly ?belief) (then (bind @true ?costs) (break))))))
     (bind (cond (case ?costs (shade-stance ?item @false)) (else @nothing)) ?shade)

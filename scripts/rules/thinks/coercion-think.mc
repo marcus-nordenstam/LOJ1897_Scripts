@@ -10,7 +10,7 @@
 ; per standing anchor - the multi-anchor walk the old C++ pass hand-rolled.
 ; Per anchor:
 ;   - a dead victim ends the matter;
-;   - a RELATIONSHIP demand (the anchor carries a demand clause) is MET when
+;   - a RELATIONSHIP demand (the anchor carries a demand content relation) is MET when
 ;     the victim now holds the lover or fiancee bond toward the actor (the
 ;     coerced match - a substrate scar, no crime): the anchor ends. The
 ;     demand-met read enters the victim's mind - the coerced bond is the
@@ -39,8 +39,8 @@
 ;   (role ?my-home {@self home ?my-home})
 ;   (role ?my-out-box outgoing-mail-stack (spatial ?my-out-box building ?my-home))
 ;   (effects
-;     ; The anchor's demand rides its AUX clause; no clause = a silence coercion.
-;     (tolerate (is-clause (any {@self extort ?victim}).auxiliary)): ?demand
+;     ; The anchor's demand rides its AUX content relation; no content relation = a silence coercion.
+;     (tolerate (is-content-relation (any {@self extort ?victim}).auxiliary)): ?demand
 ;     (cond
 ;       (case {?victim condition dead}
 ;         (end-belief {@self extort ?victim}))

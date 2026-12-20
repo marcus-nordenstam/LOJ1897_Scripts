@@ -428,7 +428,7 @@
   (if (substantial ?if-job) (then (bind (concat ?if-facts (quote {@i job ?if-job})) ?if-facts)))
   ?if-facts)
 
-; (said-facts ?said) - the facts ?said, a line or a part of one, asserts, in the order said: a clause itself, each
+; (said-facts ?said) - the facts ?said, a line or a part of one, asserts, in the order said: a content relation itself, each
 ; item of a list, each part a message or a frame says, a message within it read the same way, what a
 ; self-introduction tells of its speaker; a question none; and a bare answer - a value, a yes - what it says in
 ; answer to the question of the player's it replies to, as its hearer takes it (filled-answer).
@@ -440,13 +440,13 @@
         (bind (replied-to ?sf-said) ?sf-replied)
         (if (and (is-belief ?sf-replied) (eq ?sf-replied.subject @self) (matches ?sf-replied.target (qs ?..)))
             (then (bind (msg-content ?sf-replied.target) ?sf-question)))))
-  (cond (case (is-clause ?sf-said) (bind (concat ?sf-said) ?sf-facts))
+  (cond (case (is-content-relation ?sf-said) (bind (concat ?sf-said) ?sf-facts))
         (case (is-list ?sf-said)
               (for-each ?sf-item ?sf-said (bind (concat ?sf-facts (said-facts ?sf-item)) ?sf-facts)))
         (case (matches ?sf-said (formulaic self-introduction ?..)) (bind (introduction-facts ?sf-said) ?sf-facts))
         (case (or (matches ?sf-said (msg ?..)) (matches ?sf-said (formulaic ?..)))
               (for-each ?sf-part (msg-payload ?sf-said)
-                (bind (and (substantial ?sf-question) (not (is-clause ?sf-part)) (not (is-list ?sf-part))
+                (bind (and (substantial ?sf-question) (not (is-content-relation ?sf-part)) (not (is-list ?sf-part))
                            (not (matches ?sf-part (msg ?..))) (not (matches ?sf-part (formulaic ?..))))
                       ?sf-answer)
                 (bind (concat ?sf-facts (cond (case ?sf-answer (filled-answer ?sf-question ?sf-part))

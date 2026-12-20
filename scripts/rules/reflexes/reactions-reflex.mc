@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; reactions (reflex, react phase) - what a construed act makes @self feel.
 ;
-; A construal is the transient clause {agent <category> patient <act>} construe made
+; A construal is the transient content relation {agent <category> patient <act>} construe made
 ; (construe-acts-reflex.mc, construe-speech-reflex.mc, an act's (construed-act ..)); its aux is the act construed.
 ; POV is WHERE @self SITS in the gate:
 ;   {?actor CAT @self ?act}    - patient row (it was done to me)

@@ -1,6 +1,6 @@
-; Statements.mgr - Korean-pack clause templates. A clause of the speaker is said by its ?_I twin,
+; Statements.mgr - Korean-pack content relation templates. A content relation of the speaker is said by its ?_I twin,
 ; written first, which names him "저는" as his subject pronoun does, so a run of his own beats can drop
-; it; a clause of anyone else takes its particle after the word ("한 남자가", "그는").
+; it; a content relation of anyone else takes its particle after the word ("한 남자가", "그는").
 
 :ST
 

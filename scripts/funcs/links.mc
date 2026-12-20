@@ -42,7 +42,7 @@
               (if (motive-state ?fact) (then (bind @true ?held) (break))))))
   ?held)
 
-; (motive-state ?fact) - the clause ?fact, of a man toward another, is a state that could make him want
+; (motive-state ?fact) - the content relation ?fact, of a man toward another, is a state that could make him want
 ; the other harmed: a stance against him, a debt, a bond closer than knowing him. Knowing a man, and a
 ; stance toward him that is no stance against him, are no reason to harm him: they are what a shaded
 ; answer claims (shade-stance, funcs/lies.mc).
@@ -59,7 +59,7 @@
         (then (bind @true ?stance) (break))))
   ?stance)
 
-; (link-means ?who ?crime) - ?who holds a thing @self owns tied both to him - a clause of his with the
+; (link-means ?who ?crime) - ?who holds a thing @self owns tied both to him - a content relation of his with the
 ; thing its target: he owns it, put it, carried it - and to the crime ?crime (tied-to-crime). Either half
 ; alone is nothing: a knife that made the wound is no man's until he is known to own it.
 (define-func link-means (?who ?crime)
@@ -89,7 +89,7 @@
       (and (is-object ?crime.target) (not (empty (knows-every ?who {?thing made-wound ?crime.target ?}))))))
 
 ; (link-completed ?belief ?listener) - the crime of @self's whose means link ?belief, conceded to
-; ?listener, bears out: a clause of his with a thing he owns its target (link-means's first half), to a
+; ?listener, bears out: a content relation of his with a thing he owns its target (link-means's first half), to a
 ; man who holds that thing tied to the crime - "this knife is yours" after "this knife made the wound"
 ; (Marcus 2026-12-03, ruling 4 (i)). His own claim of it is no link until it is conceded. @nothing for
 ; none.
@@ -137,7 +137,7 @@
   (for-each ?belief (lies-told ?who)
     (bind (lied-to ?belief ?who) ?line)
     (if (is-belief ?line)
-        (then (for-each ?claim (said-clauses ?line.target)
+        (then (for-each ?claim (said-content-relations ?line.target)
                 (if (contradicted ?claim ?who) (then (bind @true ?broken) (break))))))
     (if ?broken (then (break))))
   ?broken)
@@ -162,32 +162,32 @@
             (and (is-object ?place) (holds-item (said-places ?msg) ?place)))
         ?pressed)
   (if (not ?pressed)
-      (then (for-each ?clause (line-clauses ?line)
-              (if (pressing-clause ?clause ?crime ?speaker) (then (bind @true ?pressed) (break))))))
+      (then (for-each ?content-relation (line-content-relations ?line)
+              (if (pressing-content-relation ?content-relation ?crime ?speaker) (then (bind @true ?pressed) (break))))))
   ?pressed)
 
-; (line-clauses ?line) - what the line ?line asks or says, as clauses: a question's search (clausify),
-; else the clause it asks after (asked-in); a statement's claims as @self took them in (told-claims).
-(define-func line-clauses (?line)
+; (line-content-relations ?line) - what the line ?line asks or says, as content relations: a question's search (as-content-relation),
+; else the content relation it asks after (asked-in); a statement's claims as @self took them in (told-claims).
+(define-func line-content-relations (?line)
   (bind ?line.target ?msg)
   (cond
     (case (matches ?msg (qs ?..))
       (bind (msg-content ?msg ?line.subject) ?question)
-      (bind (clausify ?question) ?asked)
-      (if (not (is-clause ?asked)) (then (bind (asked-in ?question) ?asked)))
-      (flip (is-clause ?asked) [?asked] []))
+      (bind (as-content-relation ?question) ?asked)
+      (if (not (is-content-relation ?asked)) (then (bind (asked-in ?question) ?asked)))
+      (flip (is-content-relation ?asked) [?asked] []))
     (else (told-claims ?line))))
 
 ; (told-claims ?line) - what @self took in from the statement ?line, its men and things his own, of the
-; clauses it says (said-clauses: "Joseph Lane knows you were not at the Red Lion" says that he was not)
-; and its descriptions say of what they name (described-clauses: "your knife" says it is his): the
+; content relations it says (said-content-relations: "Joseph Lane knows you were not at the Red Lion" says that he was not)
+; and its descriptions say of what they name (described-content-relations: "your knife" says it is his): the
 ; beliefs they were adopted as, else, for a claim he held false and so holds no belief of
 ; (hold-false, funcs/speech.mc), the fact as he takes its speaker to know it by the line (set-heard).
 (define-func told-claims (?line)
   (bind [] ?claims)
   (bind [] ?labels)
-  (for-each ?clause (concat (said-clauses ?line.target) (described-clauses ?line.target))
-    (bind ?clause.label ?label)
+  (for-each ?content-relation (concat (said-content-relations ?line.target) (described-content-relations ?line.target))
+    (bind ?content-relation.label ?label)
     (if (not (holds-item ?labels ?label))
         (then
           (bind (concat ?labels ?label) ?labels)
@@ -208,15 +208,15 @@
               (if (eq (knows /why ?speaker ?fact) ?line) (then (bind (concat ?known ?fact) ?known))))))
   ?known)
 
-; (pressing-clause ?clause ?crime ?speaker) - the clause ?clause is of @self at the crime ?crime's spot or
+; (pressing-content-relation ?content-relation ?crime ?speaker) - the content relation ?content-relation is of @self at the crime ?crime's spot or
 ; in its hour, of a thing he owns, or at a place a lie he told ?speaker put him.
-(define-func pressing-clause (?clause ?crime ?speaker)
-  (bind (flip (is-object (place-of ?clause)) (place-of ?clause) @nothing) ?at)
-  (bind (and (is-object ?clause.subject) (eq ?clause.subject @self)
+(define-func pressing-content-relation (?content-relation ?crime ?speaker)
+  (bind (flip (is-object (place-of ?content-relation)) (place-of ?content-relation) @nothing) ?at)
+  (bind (and (is-object ?content-relation.subject) (eq ?content-relation.subject @self)
              (or (and (is-object ?at) (eq ?at (place-of ?crime)))
-                 (and (neq (start-time ?clause) ?) (> (within (start-time ?crime) (what-interval ?clause)) 0.0))))
+                 (and (neq (start-time ?content-relation) ?) (> (within (start-time ?crime) (what-interval ?content-relation)) 0.0))))
         ?pressing)
-  (for-each ?thing [?clause.subject ?clause.target]
+  (for-each ?thing [?content-relation.subject ?content-relation.target]
     (if (and (is-object ?thing) (substantial (any {@self /pres own ?thing}))) (then (bind @true ?pressing))))
   (if (and (not ?pressing) (is-object ?at))
       (then (bind (lied-at ?at ?speaker) ?pressing)))
@@ -228,7 +228,7 @@
   (for-each ?belief (lies-told ?who)
     (bind (lied-to ?belief ?who) ?told)
     (if (is-belief ?told)
-        (then (for-each ?claim (said-clauses ?told.target)
+        (then (for-each ?claim (said-content-relations ?told.target)
                 (if (eq (place-of ?claim) ?place) (then (bind @true ?put) (break))))))
     (if ?put (then (break))))
   ?put)

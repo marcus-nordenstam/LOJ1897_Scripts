@@ -7,7 +7,7 @@
 ; the task is what knows the sentence. A will is a WRITTEN MESSAGE, not a record - the
 ; bequest rides as (msg /written ..) and the named heir reads it back after the death.
 ;
-; The bequest clause names the testator's coin pile. A pile is nameless and fungible,
+; The bequest content relation names the testator's coin pile. A pile is nameless and fungible,
 ; so it is described by WHERE it stands: the interior space of @self's home building.
 ; One sequence: destroy the old will if one stands, pen the blank, inscribe the bequest,
 ; own the signed paper. The paper it inscribes is the one it CREATED, kept under the

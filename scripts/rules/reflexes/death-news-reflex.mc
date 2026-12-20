@@ -33,7 +33,7 @@
 ; each close tie of ?dead he holds (close-tie) whom he has seen, holds alive and does not take to know
 ; it, unless he owes it him already; ?cause is what obliges him.
 (define-func owe-death-news (?dead ?death ?cause)
-  (bind (clausify ?death) ?fact)
+  (bind (as-content-relation ?death) ?fact)
   (for-each ?tie-bond (every {?dead (flag-labels close-to) ? /ever})
     (owe-death-news-to ?tie-bond.target ?dead ?fact ?cause))
   (for-each ?tie-bond (every {? (flag-labels close-to) ?dead /ever})
