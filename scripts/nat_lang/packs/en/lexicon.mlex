@@ -50,6 +50,9 @@ verb suspect   {suspect}             subj:subject  obj:target
 ; Deeds: the one who did it the subject, the one it was done to or the thing done the target.
 verb kill      {kill}                subj:subject  obj:target
 verb murder    {kill}                subj:subject  obj:target  :: parse-only
+verb do "in"        {kill}           subj:subject  obj:target  :: parse-only
+verb do "for"       {kill}           subj:subject  obj:target  :: parse-only
+verb do "away with" {kill}           subj:subject  obj:target  :: parse-only
 verb steal     {steal}               subj:subject  from:target
 verb write     {WRITE}               subj:subject  obj:target
 
@@ -72,3 +75,6 @@ verb see    "(involving target /per)"  subj:"you"  obj:target
 
 ; Deeds of the one asked and of others.
 verb light  {LIGHT}  subj:subject  obj:target
+
+; A man's kin, each a word the REL reader reads and the label it names: "who is your mother".
+noun "$rel(REL)"     {$rel(REL)}        subj:subject  obj:target

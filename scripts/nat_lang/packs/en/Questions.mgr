@@ -167,12 +167,6 @@
 .
 
 
-"who is $who(POSS) $rel(REL)"
-(who-related $who(POSS) $rel(REL) (/ever))
-.
-"who was $who(POSS) $rel(REL)"
-(who-related $who(POSS) $rel(REL) (/past))
-.
 
 ; Plural-relation questions. (every ...) gathers every matching belief; the
 ; .target post-eval field-lookup maps target-extraction across the result
@@ -1155,9 +1149,6 @@
 .
 "who your #spouse-noun is"
 (who-related ?_you spouse (/pres))
-.
-"who your $rel(REL) is"
-(who-related ?_you $rel(REL) (/ever))
 .
 "[whether|if] your $rel(REL) is alive"
 (is-in-condition (who-related ?_you $rel(REL) (/ever)) alive)
