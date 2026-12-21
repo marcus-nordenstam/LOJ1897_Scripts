@@ -597,7 +597,7 @@
 (is-acquainted ?_you $person(Q-NP))
 .
 "[who|whom] do you trust most"
-(identify <{?_you /pres trust @o}>)
+(identify <{?_you /pres trust|rely @o}>)
 :: parse-only
 .
 
@@ -624,12 +624,6 @@
 .
 "[do you have a lover|have you a lover|have you got a lover]"
 (has-lover ?_you)
-.
-"did you love $person(Q-NP)"
-(loves ?_you $person(Q-NP) (/past))
-.
-"do you love $person(Q-NP)"
-(loves ?_you $person(Q-NP) (/pres))
 .
 "were you jealous of $person(Q-NP)"
 (feels ?_you jealousy $person(Q-NP) (/ever))
@@ -1009,17 +1003,20 @@
 "did $who(Q-NP) have a [wife|husband]"
 (is-married $who(Q-NP) (/ever))
 .
-"did you like $person(Q-NP)"
-(liked ?_you $person(Q-NP))
+"[did anyone|did anybody|did someone] dislike $person(Q-NP)"
+(whether <{? /ever dislike|detest $person(Q-NP)}>)
 .
-"[did anyone|did anybody|was there anyone who|was there anybody who|did someone] [dislike|hate|disliked|hated] $person(Q-NP)"
-(bore-ill-will $person(Q-NP))
+"[was there anyone who|was there anybody who] disliked $person(Q-NP)"
+(whether <{? /ever dislike|detest $person(Q-NP)}>)
+.
+"[did anyone|did anybody|did someone] hate $person(Q-NP)"
+(whether <{? /ever detest $person(Q-NP)}>)
+.
+"[was there anyone who|was there anybody who] hated $person(Q-NP)"
+(whether <{? /ever detest $person(Q-NP)}>)
 .
 "did $person(Q-NP) have [any|an|] [enemies|enemy]"
 (whether-would $person(Q-NP) ? @nothing)
-.
-"[who disliked|who hated] $person(Q-NP)"
-(who-bore-ill-will $person(Q-NP))
 .
 "[who had it in for|who bore a grudge against|who held a grudge against] $person(Q-NP)"
 (who-would $person(Q-NP) ?)
@@ -1048,20 +1045,20 @@
 "did [anyone|anybody|someone] have [a|any] reason to kill $person(Q-NP)"
 (whether-would $person(Q-NP) kill @nothing)
 .
-"would [anyone|anybody|someone] have [a|any] reason to [hurt|harm|kill] $person(Q-NP)"
-(had-reason-against $person(Q-NP))
+"would [anyone|anybody|someone] [have|have had] [a|any] reason to [hurt|harm] $person(Q-NP)"
+(whether-would $person(Q-NP) ? @nothing)
 .
-"would [anyone|anybody|someone] have had [a|any] reason to [hurt|harm|kill] $person(Q-NP)"
-(had-reason-against $person(Q-NP))
+"would [anyone|anybody|someone] [have|have had] [a|any] reason to kill $person(Q-NP)"
+(whether-would $person(Q-NP) kill @nothing)
 .
-"[would|did] [anyone|anybody|someone] want [to hurt|to harm|to kill] $person(Q-NP)"
-(had-reason-against $person(Q-NP))
+"[would|did] [anyone|anybody|someone] want [to hurt|to harm] $person(Q-NP)"
+(whether-would $person(Q-NP) ? @nothing)
 .
-"[would|did] [anyone|anybody|someone] want $person(Q-NP) dead"
-(had-reason-against $person(Q-NP))
+"[would|did] [anyone|anybody|someone] want [to kill $person(Q-NP)|$person(Q-NP) dead]"
+(whether-would $person(Q-NP) kill @nothing)
 .
 "[did anyone|did anybody|did someone] [wish|mean] $person(Q-NP) [harm|ill]"
-(had-reason-against $person(Q-NP))
+(whether-would $person(Q-NP) ? @nothing)
 .
 "[was|is] $person(Q-NP) in [any kind of|any sort of|some kind of|some sort of|any|some|] trouble"
 (in-trouble $person(Q-NP))
@@ -1192,8 +1189,8 @@
 "where was $person(Q-NP) [going|headed|bound|going to go]"
 (where-bound $person(Q-NP))
 .
-"[did|does] $who(Q-NP) [dislike|hate|bear a grudge against|have it in for] $whom(Q-NP)"
-(bore-ill-will-to $who(Q-NP) $whom(Q-NP))
+"[did|does] $who(Q-NP) [bear a grudge against|have it in for] $whom(Q-NP)"
+(whether-would $whom(Q-NP) ? $who(Q-NP))
 .
 
 :EMBQ

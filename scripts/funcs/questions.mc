@@ -175,9 +175,6 @@
 (define-func has-lover (?who)
   (prob {?who /pres lover ?}))
 
-(define-func loves (?who ?whom ?tense)
-  (prob {?who /(riders ?tense) love ?whom}))
-
 ; Whether ?who feels ?emotion about ?about (?, anything).
 (define-func feels (?who ?emotion ?about ?tense)
   (prob <feeling ?who ?emotion ?about ?tense>))
@@ -395,24 +392,11 @@
 ; what @self holds.
 ; ----------------------------------------------------------------------------
 
-; (liked ?who ?whom) - ?who liked ?whom, as @self holds: any warm stance.
-(define-func liked (?who ?whom)
-  (prob {?who /ever like|adore|admire|revere|cherish|love ?whom}))
-
 ; (who-knew ?whom) - one @self holds knew ?whom: a tie of any kind, else an acquaintance; @unknown for none.
 (define-func who-knew (?whom)
   (bind (any {? /ever relationship ?whom}) ?wk-tie)
   (if (unsubstantial ?wk-tie) (then (bind (any {? /ever acquaintance ?whom}) ?wk-tie)))
   (cond (case (substantial ?wk-tie) ?wk-tie.subject)
-        (else @unknown)))
-
-; (bore-ill-will ?whom) and (who-bore-ill-will ?whom) - whether anyone @self holds disliked ?whom, and who.
-(define-func bore-ill-will (?whom)
-  (prob {? /ever dislike|detest|despise|disdain|begrudge|wish-ill ?whom}))
-
-(define-func who-bore-ill-will (?whom)
-  (bind (any {? /ever dislike|detest|despise|disdain|begrudge|wish-ill ?whom}) ?wbi-stance)
-  (cond (case (substantial ?wbi-stance) ?wbi-stance.subject)
         (else @unknown)))
 
 ; The supposition's hooks (Merlin docs/plans/supposition_plan.md). An act is against the one it names when it is
@@ -462,19 +446,6 @@
   (bind (suspect ?wh-victim ?wh-act ?wh-who) ?wh-suspect)
   (cond (case (is-list ?wh-suspect) (suspicion-granted (nth 1 ?wh-suspect)))
         (else @unknown)))
-
-; (who-against ?whom) - one @self holds had reason to harm ?whom: who set him terms, who he owed, who bore him ill
-; will; @unknown for none.
-(define-func who-against (?whom)
-  (bind (any {? /ever terms ?whom}) ?wa-terms)
-  (bind (any {?whom /ever owe ?}) ?wa-debt)
-  (cond (case (substantial ?wa-terms) ?wa-terms.subject)
-        (case (substantial ?wa-debt) ?wa-debt.target)
-        (else (who-bore-ill-will ?whom))))
-
-; (had-reason-against ?whom) - whether anyone @self holds had reason to harm ?whom; @unknown when he holds none.
-(define-func had-reason-against (?whom)
-  (flip (substantial (who-against ?whom)) @true @unknown))
 
 ; (in-trouble ?who) - ?who owed money or lived under another's terms, as @self holds; @unknown when he holds neither.
 (define-func in-trouble (?who)
@@ -578,10 +549,6 @@
 (define-func where-bound-in (?leaving)
   (cond (case (substantial ?leaving.target) ?leaving.target)
         (else @nothing)))
-
-; (bore-ill-will-to ?who ?whom) - ?who disliked ?whom, as @self holds.
-(define-func bore-ill-will-to (?who ?whom)
-  (prob {?who /ever dislike|detest|despise|disdain|begrudge|wish-ill ?whom}))
 
 ; (whose ?thing) - who owned ?thing, as @self holds: its owner, else the one he holds owned a thing of its kind;
 ; @unknown for none.
