@@ -181,19 +181,6 @@
   (or (> (sum-over ?e {@self emotion anger|fear ?other} (emotion-intensity ?e)) k-felt-floor)
       (substantial (any {@self dislike|detest|despise|wish-ill|dread|terror ?other}))))
 
-; (hours-at ?place) - the hours of the last day in which an act of @self's he remembers was placed in
-; ?place, a building or a unit: the time he spent there, read off his own memories.
-(define-func hours-at (?place)
-  (bind 0 ?ha-hours)
-  (bind 0 ?ha-back)
-  (repeat k-hours-per-day
-    (bind (interval (- (time seconds) (seconds (+ ?ha-back 1) h)) (- (time seconds) (seconds ?ha-back h)))
-          ?ha-slot)
-    (if (substantial (any {@self ? ? /(at ?) /(during ?ha-slot)} (where (within-place (place-of @o) ?place))))
-        (then (bind (+ ?ha-hours 1) ?ha-hours)))
-    (bind (+ ?ha-back 1) ?ha-back))
-  ?ha-hours)
-
 ; (org-of-job ?job) - the org the job ?job is held at, as @self holds it, or @nothing.
 (define-func org-of-job (?job)
   (bind (any {?job org ?}) ?oj-org)

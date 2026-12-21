@@ -106,6 +106,10 @@
   (effects (construe ?intimacy-act intimacy-act ?agent ?patient)))
 
 (reflex {?agent (construed-labels intimacy-act) ?patient /ever}:?intimacy-act
-  (role ?victim {?agent (faithful-tie-labels) ?victim}
-        (not (eq ?victim ?patient))
+  (for-each-role ?victim {?agent (faithful-tie-labels) ?victim}
+                 (not (eq ?victim ?patient))
+                 (top k-betrayed-ties (score 1.0))
     (effects (construe ?intimacy-act betray-act ?agent ?victim))))
+
+; The most faithful ties one intimacy is construed to betray.
+(define-const k-betrayed-ties 4)

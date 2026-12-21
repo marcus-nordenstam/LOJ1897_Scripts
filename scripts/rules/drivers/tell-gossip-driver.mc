@@ -8,7 +8,7 @@
     (role ?friend {@self friend ?friend} {?friend isa human, condition alive}
                   (spatial ?friend co-located @self)
       (when (and (may-talk-with ?age ?friend) (not (averse-to ?friend))
-                 (not (empty (gossip-for ?friend)))))
+                 (has-gossip-for ?friend)))
       (declare-utility want (below catch-up))
       (effects (maintain-proposal {@self tell-gossip ?friend} /quit-trying-on-fail
                                   /(cost (pursuit-cost ?friend)))))))

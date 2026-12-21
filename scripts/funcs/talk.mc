@@ -1052,16 +1052,35 @@
 ; one of its ends, the piece telling earns most first (by-told-worth): what he has to catch up on with
 ; him, and what "What is new?" asks; empty when caught up.
 (define-func news-for (?listener)
-  (bind (any {@self tell-news ?listener ? /succ /ever /most-recent}) ?told)
-  (bind @nothing ?ago)
-  (if (is-belief ?told) (then (bind (elapsed /seconds /float ?told) ?ago)))
+  (bind (news-told-ago ?listener) ?ago)
   (bind [] ?worthy)
   (for-each ?news (every {@self news ?})
-    (if (and (or (unsubstantial ?ago) (<= (elapsed /seconds /float ?news) ?ago))
-             (speech-worthy ?news.target ?listener)
-             (not (in-list ?worthy (twin ?news.target))))
+    (if (and (news-new-for ?news ?ago ?listener) (not (in-list ?worthy (twin ?news.target))))
         (then (bind (concat ?worthy [?news.target]) ?worthy))))
   (by-told-worth ?worthy ?listener))
+
+; (has-news-for ?listener) - news-for ?listener holds anything: the first piece found answers.
+(define-func has-news-for (?listener)
+  (bind (news-told-ago ?listener) ?hn-ago)
+  (bind @false ?hn-has)
+  (for-each ?hn-news (every {@self news ?})
+    (if (and (news-new-for ?hn-news ?hn-ago ?listener) (has-told-worth ?hn-news.target ?listener))
+        (then (bind @true ?hn-has) (break))))
+  ?hn-has)
+
+; (news-told-ago ?listener) - the seconds since @self last told ?listener his news, @nothing when he
+; never did.
+(define-func news-told-ago (?listener)
+  (bind (any {@self tell-news ?listener ? /succ /ever /most-recent}) ?nt-told)
+  (bind @nothing ?nt-ago)
+  (if (is-belief ?nt-told) (then (bind (elapsed /seconds /float ?nt-told) ?nt-ago)))
+  ?nt-ago)
+
+; (news-new-for ?news ?ago ?listener) - the news belief ?news is worth telling ?listener and was
+; learned within ?ago seconds, or ever when ?ago is @nothing.
+(define-func news-new-for (?news ?ago ?listener)
+  (and (or (unsubstantial ?ago) (<= (elapsed /seconds /float ?news) ?ago))
+       (speech-worthy ?news.target ?listener)))
 
 ; (news-asked ?msg) - the message ?msg asks a man's news, "What is new?" (news-for).
 (define-func news-asked (?msg)
@@ -1151,6 +1170,20 @@
     (if (and (gossip-worthy-for ?gossip.target ?listener) (not (in-list ?worthy (twin ?gossip.target))))
         (then (bind (concat ?worthy [?gossip.target]) ?worthy))))
   (by-told-worth ?worthy ?listener))
+
+; (has-gossip-for ?listener) - gossip-for ?listener holds anything: the first piece found answers.
+(define-func has-gossip-for (?listener)
+  (bind @false ?hg-has)
+  (for-each ?hg-gossip (every {@self gossip ?})
+    (if (and (gossip-worthy-for ?hg-gossip.target ?listener)
+             (has-told-worth ?hg-gossip.target ?listener))
+        (then (bind @true ?hg-has) (break))))
+  ?hg-has)
+
+; (has-told-worth ?told ?listener) - telling ?listener the belief ?told is worth something known, as
+; by-told-worth ranks only what is.
+(define-func has-told-worth (?told ?listener)
+  (substantial (told-worth [?told] ?listener)))
 
 ; (remarked-in ?talk) - @self has made his smalltalk remark in ?talk: one a talk.
 (define-func remarked-in (?talk)

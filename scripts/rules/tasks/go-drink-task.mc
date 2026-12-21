@@ -36,8 +36,9 @@
         (effects (set-outcome ?go-drink /succ))))
     ; A full glass in hand: drink it.
     (try
-      (role ?fluid ^fluid (= (what-drinker ?fluid) @self)
-        (effects (maintain-proposal {@self DRINK ?fluid}))))
+      (bind (glass-drink (held-glass @self)) ?fluid)
+      (when (substantial ?fluid))
+      (effects (maintain-proposal {@self DRINK ?fluid})))
     ; An empty glass in hand: set it down on the nearest free table-top, else the floor.
     (try
       (role ?glass ^drinking-glass (= (spatial ?glass held-by) @self)
