@@ -118,6 +118,10 @@ $day(DAY)
 "$day(DAY) $band(BAND)"
 (band-interval $day(DAY) $band(BAND))
 .
+"all $day(DAY) $band(BAND)"
+(band-interval $day(DAY) $band(BAND))
+:: parse-only
+.
 
 "$day(DAY) $part(PART)"
 (band-interval $day(DAY) $part(PART))

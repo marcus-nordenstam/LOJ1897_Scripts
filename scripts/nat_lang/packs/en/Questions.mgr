@@ -257,6 +257,10 @@
 "$verb(VERB|do) $who(Q-NP) like $thing(KIND)"
 (is-interested-in $who(Q-NP) $thing(KIND))
 .
+"$verb(VERB|do) $who(Q-NP) like [a|an] $thing(KIND)"
+(is-interested-in $who(Q-NP) $thing(KIND))
+:: parse-only
+.
 
 ; nationality
 "what nationality $verb(VERB|be) $who(Q-NP)"

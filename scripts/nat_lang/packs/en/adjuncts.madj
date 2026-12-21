@@ -7,14 +7,21 @@
 ; /addressee rider.
 ;
 ; Format: `<phrase> <role> [<axis> [<value>]]`
-;   role   discourse | vocative | politeness | protected
+;   role   discourse | vocative | politeness | protected | focus
 ;   axis   listener <stance verb>   (his regard for whom he speaks to: like, detest ..)
 ;          formality intimate|familiar|formal|deferential
 ;          confidentiality          (no value: the speaker asks for discretion)
 ;          authority                (no value: the speaker invokes office or law)
-; A `protected` word is never stripped from an edge and never skipped by a
-; relaxed reading: the negations, which turn a question's meaning over.
+; A `protected` word is never passed over, nor read by the typo pass as another word: the
+; negations, which turn a question's meaning over. A `focus` adverb is passed wherever it stands -
+; "what exactly do you do", "what is your name again".
 ; -----------------------------------------------------------------------------
+
+; Focus.
+exactly             focus
+precisely           focus
+actually            focus
+again               focus
 
 ; Politeness.
 please              politeness   listener like
