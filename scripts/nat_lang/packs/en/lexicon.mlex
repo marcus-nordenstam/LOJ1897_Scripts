@@ -1,0 +1,22 @@
+; -----------------------------------------------------------------------------
+; lexicon.mlex - English words laid onto the fields of an ontology label, read by every clause
+; rule of syntax.mrule: a verb added here is told, asked and embedded by each rule that fits it.
+;
+;   verb <base> {<label>} <slot>:<field> ..         a verb, its forms from morphology.mverb
+;   pred "<words>" {<label>} <slot>:<field> ..      a predicate, said after be
+;
+; A slot is subj, obj, obj2, or the preposition that heads it (to, from); a slot in ( ) may be
+; left unsaid. A field is subject or target of the label, or a word in quotes said in that slot
+; and filling nothing.
+; -----------------------------------------------------------------------------
+
+; A debt: the one who owes is the subject, the one owed the target.
+verb owe     {owe}  subj:subject  obj:target  (obj2:"money")
+verb owe     {owe}  subj:subject  (obj:"money")  (to:target)
+verb lend    {owe}  subj:target  obj:subject  (obj2:"money")
+verb lend    {owe}  subj:target  (obj:"money")  to:subject
+verb borrow  {owe}  subj:subject  (obj:"money")  from:target
+verb lose    {owe}  subj:subject  (obj:"money")  to:target
+pred "in debt"  {owe}  subj:subject  (to:target)
+pred indebted   {owe}  subj:subject  (to:target)
+pred owing      {owe}  subj:subject  (obj:"money")  (to:target)

@@ -95,6 +95,15 @@ verb keep     /past = kept
 verb owe      /pres = owes
 verb owe      /past = owed
 
+verb lend     /pres = lends
+verb lend     /past = lent
+
+verb borrow   /pres = borrows
+verb borrow   /past = borrowed
+
+verb lose     /pres = loses
+verb lose     /past = lost
+
 verb collect  /pres = collects
 verb collect  /past = collected
 

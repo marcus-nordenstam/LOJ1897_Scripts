@@ -1,0 +1,35 @@
+; -----------------------------------------------------------------------------
+; syntax.mrule - the English clause rules. Each is written once and laid over every entry of
+; lexicon.mlex it fits, in each tense of features.mfeat, giving productions of its class.
+;
+;   ask <kind> <func> <tense>=<tense-token> ..
+;       what a kind of question is: the corpus question func its description is handed to,
+;       and the tense the description is asked in for each tense the question is said in.
+;   <class> <np-class> <gap> : <pattern> => <kind>
+;       gap: subj, the subject is asked for; obj, a slot after the verb is; none, a yes or no.
+;       pattern: words, [a|b] and #word-classes as in a .mgr phrase; <do> and <be> the
+;       auxiliary in the rule's tense; <subj> the subject, a hole of <np-class>; <verb:base>
+;       and <verb:fin> the verb, bare or in the rule's tense; <pred> a predicate's words;
+;       <wh-pp> the asked slot fronted with its preposition ("to whom"); <rest> the slots
+;       after the verb in the lexicon's order, the asked one left standing - its preposition
+;       stranded - unless <wh-pp> fronted it.
+; -----------------------------------------------------------------------------
+
+ask identify  identify  pres=/pres  past=/ever
+ask whether   whether   pres=/pres  past=/ever
+
+QSP   Q-NP obj  : [who|whom] <do> <subj> <verb:base> <rest>         => identify
+QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify
+QSP   Q-NP subj : who <verb:fin> <rest>                             => identify
+QSP   Q-NP obj  : [who|whom] <be> <subj> <pred> <rest>              => identify
+QSP   Q-NP obj  : <wh-pp> <be> <subj> <pred> <rest>                 => identify
+QSP   Q-NP subj : who <be> <pred> <rest>                            => identify
+QSP   Q-NP obj  : who <be> it that <subj> <verb:fin> <rest>         => identify
+QSP   Q-NP none : <do> <subj> <verb:base> <rest>                    => whether
+QSP   Q-NP none : <be> <subj> <pred> <rest>                         => whether
+
+EMBQ  Q-NP obj  : [who|whom] <subj> <verb:fin> <rest>               => identify
+EMBQ  Q-NP obj  : [who|whom] <subj> <be> <pred> <rest>              => identify
+EMBQ  Q-NP subj : who <verb:fin> <rest>                             => identify
+EMBQ  Q-NP none : [whether|if] <subj> <verb:fin> <rest>             => whether
+EMBQ  Q-NP none : [whether|if] <subj> <be> <pred> <rest>            => whether

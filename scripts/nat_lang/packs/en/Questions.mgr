@@ -506,54 +506,32 @@
 
 ; --- 5. FINANCIAL ------------------------------------------------------------
 
-"[are you in debt|do you owe anyone money|do you owe money to anyone|do you owe money]"
-(owes ?_you ?)
+; A debt is asked by the clause rules (syntax.mrule) over the lexicon's owe, lend, borrow, lose, in
+; debt, indebted and owing; what is left here is what no rule says: a debt to anyone at all, and the
+; plain want of money.
+"[do|does] $person(Q-NP) owe [anyone|anybody] money"
+(whether <{$person(Q-NP) /pres owe ?}>)
 .
-"[who do you owe money to|to whom are you indebted|whom do you owe money to]"
-(who-owed ?_you)
-.
-"do you owe $person(Q-NP) money"
-(owes ?_you $person(Q-NP))
-.
-"did you owe $person(Q-NP) money"
-(owes ?_you $person(Q-NP))
-.
-"does $person(Q-NP) owe [anyone|anybody] money"
-(owes $person(Q-NP) ?)
+"[do|does] $person(Q-NP) owe money to [anyone|anybody]"
+(whether <{$person(Q-NP) /pres owe ?}>)
 .
 "did $person(Q-NP) owe [anyone|anybody] money"
-(owed $person(Q-NP) ?)
+(whether <{$person(Q-NP) /ever owe ?}>)
 .
-"is $person(Q-NP) in debt"
-(owes $person(Q-NP) ?)
+"[do|does] $person(Q-NP) owe any money"
+(whether <{$person(Q-NP) /pres owe ?}>)
 .
-"was $person(Q-NP) in debt"
-(owed $person(Q-NP) ?)
+"did $person(Q-NP) owe any money"
+(whether <{$person(Q-NP) /ever owe ?}>)
 .
-"does $person(Q-NP) owe [money|any money|]"
-(owes $person(Q-NP) ?)
+"[is|are] $person(Q-NP) [short of money|hard up]"
+(whether <{$person(Q-NP) /pres owe ?}>)
 .
-"did $person(Q-NP) owe [money|any money|]"
-(owed $person(Q-NP) ?)
+"[was|were] $person(Q-NP) [short of money|hard up]"
+(whether <{$person(Q-NP) /ever owe ?}>)
 .
-"is $person(Q-NP) [owing|owing money|short of money|hard up]"
-(owes $person(Q-NP) ?)
-.
-"was $person(Q-NP) [owing|owing money|short of money|hard up]"
-(owed $person(Q-NP) ?)
-.
-"[who|whom] [does|did] $person(Q-NP) owe [money to|to|money|]"
-(who-owed $person(Q-NP))
-.
-
-"does anyone owe you money"
-(owes ? ?_you)
-.
-"who owes you money"
-(who-owes ?_you)
-.
-"does $person(Q-NP) owe you money"
-(owes $person(Q-NP) ?_you)
+"does [anyone|anybody] owe you money"
+(whether <{? /pres owe ?_you}>)
 .
 
 ; FLAG: absolute wealth ("how much money do you possess") would sum the counts
@@ -1211,9 +1189,6 @@
 "why [would|did|might] $person(Q-NP) have this"
 (why-has $person(Q-NP) ?_this)
 .
-"[who|whom] did $person(Q-NP) lose [money|] to"
-(who-owed $person(Q-NP))
-.
 "how much [money|] [did|does] $person(Q-NP) owe [him|anyone|]"
 (how-much-owed $person(Q-NP))
 .
@@ -1278,9 +1253,6 @@
 .
 "who employs you"
 (who-employs ?_you (/pres))
-.
-"who owes you money"
-(who-owes ?_you)
 .
 "who you trust"
 (who-trusted ?_you)

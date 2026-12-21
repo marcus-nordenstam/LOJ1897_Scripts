@@ -4,6 +4,16 @@
 ; a rider list ((/pres), (/past), (/ever)), an emotion, a token, a kind. The pack unwinds each to the
 ; search it makes; in the corpus each runs as a function. The witness questions are in witness.mc.
 
+; The kinds of question the clause rules ask (nat_lang/packs/<lang>/syntax.mrule), each handed the
+; description the asker's words composed, its thing @o: (identify <{..}>) the one thing @self holds it
+; names - "who did Walter Pike owe money to" - and (whether <{..}>) whether he holds it - "is he in
+; debt". The tense the question was said in rides the description: "did" asks of any time.
+(define-func identify (?description)
+  (o /known ?description))
+
+(define-func whether (?description)
+  (prob ?description))
+
 ; A name is asked of a man or a thing, never of a place: a place's name is in its address, and no place
 ; bears a name belief either question could find.
 (define-func what-name (?who ?tense)
@@ -101,22 +111,6 @@
 
 (define-func was-employed (?who ?tense)
   (prob {?who /(riders ?tense) job ?}))
-
-; (owes ?debtor ?creditor) and (owed ?debtor ?creditor) - whether ?debtor owes ?creditor, and whether he ever did, a
-; dead man's debt; either may be anyone (?).
-(define-func owes (?debtor ?creditor)
-  (prob {?debtor /pres owe ?creditor}))
-
-(define-func owed (?debtor ?creditor)
-  (prob {?debtor /ever owe ?creditor}))
-
-; (who-owed ?debtor) and (who-owes ?creditor) - whom ?debtor owes or ever owed, and who owes or ever owed ?creditor,
-; as @self holds.
-(define-func who-owed (?debtor)
-  (o /known {?debtor /ever owe @o}))
-
-(define-func who-owes (?creditor)
-  (o /known {@o /ever owe ?creditor}))
 
 ; Where ?who is wont to be: a place of the kind ?kind, in the part of the day ?part; either may be any (?).
 (define-func where-frequents (?who ?kind ?part)
