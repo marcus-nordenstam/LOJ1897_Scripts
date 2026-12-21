@@ -279,18 +279,12 @@
 ; Whether ?man ever meant to do an act labelled ?label, and whether he means to now.
 (define-func terms-meant (?man ?label)
   (enter-mind ?man)
-  (bind @false ?meant)
-  (for-each ?intent (every {@self intent ? /ever})
-    (bind ?intent.target ?meant-act)
-    (if (eq ?meant-act.label ?label) (then (bind @true ?meant))))
+  (substantial (any {@self intent {@self ?label ?} /ever})): ?meant
   (exit-mind)
   ?meant)
 (define-func terms-means (?man ?label)
   (enter-mind ?man)
-  (bind @false ?means)
-  (for-each ?intent (every {@self intent ?})
-    (bind ?intent.target ?means-act)
-    (if (eq ?means-act.label ?label) (then (bind @true ?means))))
+  (substantial (any {@self intent {@self ?label ?}})): ?means
   (exit-mind)
   ?means)
 
