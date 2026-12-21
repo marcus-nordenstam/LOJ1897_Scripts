@@ -162,19 +162,6 @@
 (define-func who-works-as (?who ?job)
   (o /known human {@o /pres job (o ?job)}))
 
-(define-func killed (?who ?whom)
-  (prob {?who /ever kill ?whom}))
-
-; (who-killed ?asker ?whom) - "who killed Walter Pike?": the man @self holds killed ?whom, or, when ?asker
-; himself told him, only that: "Only what you told me: that Thomas Baker killed him."
-(define-func who-killed (?asker ?whom)
-  (bind (asked-man ?whom ?asker) ?man)
-  (bind (cond (case (is-object ?man) ?man) (else ?whom)) ?victim)
-  (bind (any {? /ever kill ?victim}) ?kill)
-  (cond (case (not (is-belief ?kill)) @unknown)
-        (case (eq (what-teller ?kill) ?asker) (formulaic /reply only-told-response ?kill))
-        (else ?kill.subject)))
-
 ; (who-friends ?who) - a friend of ?who's, as @self holds: one ?who holds his friend, or one who holds him his;
 ; @unknown for none.
 (define-func who-friends (?who)

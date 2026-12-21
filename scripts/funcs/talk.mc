@@ -1021,6 +1021,13 @@
         (then (bind ?source.subject ?teller) (break))))
   ?teller)
 
+; (told-only-by ?tob-episodes ?tob-asker) - there are ?tob-episodes and ?tob-asker told @self every one of them.
+(define-func told-only-by (?tob-episodes ?tob-asker)
+  (bind (> (count ?tob-episodes) 0) ?tob-all)
+  (for-each ?tob-one ?tob-episodes
+    (if (not (eq (what-teller ?tob-one) ?tob-asker)) (then (bind @false ?tob-all) (break))))
+  ?tob-all)
+
 ; (speakable ?belief) - ?belief is a thing @self can say: a belief he holds, not forgotten, and still
 ; true now. Whatever is picked to be told - news, gossip, an aspect of himself - is speakable.
 (define-func speakable (?belief)

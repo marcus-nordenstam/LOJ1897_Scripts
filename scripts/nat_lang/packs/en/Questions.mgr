@@ -634,21 +634,10 @@
 .
 ; Whether he wrote a letter, and who did: "did you write this letter?".
 "[have you ever killed anyone|did you ever kill anyone|have you killed anybody|have you ever killed a man]"
-(killed ?_you ?)
+(whether <{?_you /ever kill ?}>)
 .
 "who do you [think did it|believe is guilty|think did the murder]"
 (identify <{?_you /pres suspect @o}>)
-.
-; Who killed a man, as he holds it - asked plainly or of what he thinks, which is the same question.
-"did you kill $person(Q-NP)"
-(killed ?_you $person(Q-NP))
-.
-"who [killed|murdered] $person(Q-NP)"
-(who-killed ?_I $person(Q-NP))
-.
-"who do you [think|believe|reckon|suppose] [killed|murdered] $person(Q-NP)"
-(who-killed ?_I $person(Q-NP))
-:: parse-only
 .
 
 ; FLAG: arrest / trial / imprisonment are NOT represented (hsim runs no

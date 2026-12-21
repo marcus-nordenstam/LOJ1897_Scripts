@@ -47,8 +47,9 @@ verb love      {love}                subj:subject  obj:target
 verb fancy     {fancy}               subj:subject  obj:target
 verb suspect   {suspect}             subj:subject  obj:target
 
-; Deeds: the one who did it the subject, the one it was done to or the thing done the target. A
-; killing is asked by who-killed, which answers "only what you told me" when the asker told it.
+; Deeds: the one who did it the subject, the one it was done to or the thing done the target.
+verb kill      {kill}                subj:subject  obj:target
+verb murder    {kill}                subj:subject  obj:target  :: parse-only
 verb steal     {steal}               subj:subject  from:target
 verb write     {WRITE}               subj:subject  obj:target
 

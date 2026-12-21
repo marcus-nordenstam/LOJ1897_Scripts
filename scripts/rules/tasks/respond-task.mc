@@ -184,10 +184,17 @@
 ; with the whole fact, whose it is as well as what: "I am a superintendent at the Land Registry".
 ; An answer he is less than sure of rides how sure he is of what it says (/(certainty @likely)). A name
 ; given for the man asked whose name it is - "What is your name?", "Who is this?" over him pointed at -
-; tells who he is: the line carries (/identifies <him> <the name>).
+; tells who he is: the line carries (/identifies <him> <the name>). A man or a thing he holds only by what
+; ?partner himself told him he answers with that: "Only what you told me: that Thomas Baker killed him."
+; The reply of a man who holds what he was asked only by the asker's telling: what that was, ?told's first.
+(define-func only-told-reply (?told)
+  (bind (nth 0 ?told) ?otr-first)
+  (formulaic /reply only-told-response ?otr-first))
+
 (define-func answer-one (?qs ?partner)
   (bind (eval-msg /output-unknown-on-fail ?qs ?partner) ?answer)
   (bind (asked-in (msg-content ?qs ?partner)) ?searched)
+  (bind (flip (and (is-object ?answer) (is-content-relation ?searched)) (episodes-of ?searched) []) ?ao-rests-on)
   (bind (cond (case (and (is-content-relation ?searched) (matches ?searched.label name) (is-object ?searched.subject))
                     ?searched.subject)
               (else @nothing))
@@ -197,6 +204,8 @@
       (answer-as-sure (set-msg-rider (msg /utterable /reply ?answer) /(identifies ?ao-named ?answer)) ?qs ?partner))
     (case (and (matches ?qs (qs (news-for ?..))) (unsubstantial ?answer))
       (formulaic no-news-response))
+    (case (told-only-by ?ao-rests-on ?partner)
+      (only-told-reply ?ao-rests-on))
     (case (and (is-content-relation ?searched) (matches ?searched.label job) (is-object ?answer))
       (answer-as-sure (msg /utterable /reply {?searched.subject job ?answer}) ?qs ?partner))
     (case (matches ?answer (msg ?..))
