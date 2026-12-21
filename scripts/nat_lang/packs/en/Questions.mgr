@@ -509,25 +509,25 @@
 ; A debt is asked by the clause rules (syntax.mrule) over the lexicon's owe, lend, borrow, lose, in
 ; debt, indebted and owing; what is left here is what no rule says: a debt to anyone at all, and the
 ; plain want of money.
-"[do|does] $person(Q-NP) owe [anyone|anybody] money"
+"$aux(VERB|do|/(mood /pres)) $person(Q-NP|/subject) owe [anyone|anybody] money"
 (whether <{$person(Q-NP) /pres owe ?}>)
 .
-"[do|does] $person(Q-NP) owe money to [anyone|anybody]"
+"$aux(VERB|do|/(mood /pres)) $person(Q-NP|/subject) owe money to [anyone|anybody]"
 (whether <{$person(Q-NP) /pres owe ?}>)
 .
-"did $person(Q-NP) owe [anyone|anybody] money"
+"$aux(VERB|do|/(mood /past)) $person(Q-NP|/subject) owe [anyone|anybody] money"
 (whether <{$person(Q-NP) /ever owe ?}>)
 .
-"[do|does] $person(Q-NP) owe any money"
+"$aux(VERB|do|/(mood /pres)) $person(Q-NP|/subject) owe any money"
 (whether <{$person(Q-NP) /pres owe ?}>)
 .
-"did $person(Q-NP) owe any money"
+"$aux(VERB|do|/(mood /past)) $person(Q-NP|/subject) owe any money"
 (whether <{$person(Q-NP) /ever owe ?}>)
 .
-"[is|are] $person(Q-NP) [short of money|hard up]"
+"$aux(VERB|be|/(mood /pres)) $person(Q-NP|/subject) [short of money|hard up]"
 (whether <{$person(Q-NP) /pres owe ?}>)
 .
-"[was|were] $person(Q-NP) [short of money|hard up]"
+"$aux(VERB|be|/(mood /past)) $person(Q-NP|/subject) [short of money|hard up]"
 (whether <{$person(Q-NP) /ever owe ?}>)
 .
 "does [anyone|anybody] owe you money"
