@@ -4,4 +4,4 @@
 ; -----------------------------------------------------------------------------
 
 tense  pres=/pres  past=/past
-vform  base  fin
+vform  base  fin  part

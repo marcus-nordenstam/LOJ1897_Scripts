@@ -197,6 +197,9 @@ aux /will = will
 ; in the present instead: "there is a body".
 aux /perf = have
 verb come     /perf = come
+verb write    /perf = written
+verb steal    /perf = stolen
+verb see      /perf = seen
 verb be       /perf = -
 verb *        /prog = *ing
 verb come     /prog = coming

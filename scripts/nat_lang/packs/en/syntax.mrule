@@ -7,7 +7,7 @@
 ;       the MC it writes, D in it the description and E its episodes - (every D:@o) of a label's
 ;       entry, the entry's own of an episode set's - and the tense the description is asked in
 ;       for each tense the question is said in.
-;   <class> <np-class> <gap> : <pattern> => <kind>
+;   <class> <np-class> <gap> : <pattern> => <kind> [:: parse-only]
 ;       gap: subj, the subject is asked for; obj, a slot after the verb is; none, a yes or no.
 ;       pattern: words, [a|b] and #word-classes as in a .mgr phrase; <do> and <be> the
 ;       auxiliary in the rule's tense; <subj> the subject, a hole of <np-class>; <verb:base>
@@ -15,7 +15,9 @@
 ;       <wh-pp> the asked slot fronted with its preposition ("to whom"); <rest> the slots
 ;       after the verb in the lexicon's order, the asked one left standing - its preposition
 ;       stranded - unless <wh-pp> fronted it; <noun> a noun's words and <poss> the one it is
-;       of, a possessive hole of <np-class>.
+;       of, a possessive hole of <np-class>; <obj> the object said where the subject stands
+;       and <verb:part> the participle, a passive's. A rule that says no <subj> and asks none
+;       leaves the subject unsaid: "was Walter killed", "did somebody kill Walter".
 ; -----------------------------------------------------------------------------
 
 ask identify  identify  pres=/pres  past=/ever
@@ -51,3 +53,9 @@ QSP   Q-NP none : when <be> the last time <subj> <verb:fin> <rest>         => la
 EMBQ  Q-NP none : when <subj> <verb:fin> <rest>                            => when
 EMBQ  Q-NP none : when <subj> last <verb:fin> <rest>                       => last
 QSP   Q-NP subj : who [do|did] you [think|believe|reckon|suppose] <verb:fin> <rest> => identify
+QSP   Q-NP subj : who <be> <obj> <verb:part> by                    => identify  :: parse-only
+QSP   Q-NP subj : by whom <be> <obj> <verb:part>                   => identify  :: parse-only
+QSP   Q-NP none : <be> <obj> <verb:part>                           => whether
+QSP   Q-NP none : <be> <obj> <verb:part> by <subj>                 => whether  :: parse-only
+EMBQ  Q-NP subj : who <obj> <be> <verb:part> by                    => identify  :: parse-only
+QSP   Q-NP none : <do> [somebody|someone|anybody|anyone] <verb:base> <rest>  => whether
