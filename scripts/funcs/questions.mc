@@ -122,38 +122,17 @@
 (define-func what-memberships (?who)
   (every {?who /pres member-of ?}).target)
 
-(define-func trusts (?who ?whom)
-  (prob {?who /pres trust ?whom}))
-
 (define-func is-honest (?who)
   (prob {?who /pres honesty good}))
 
-(define-func distrusts (?who ?whom)
-  (prob {?who /pres distrust ?whom}))
-
-(define-func likes (?who ?whom)
-  (prob {?who /pres like ?whom}))
-
 (define-func dislikes (?who ?whom)
   (prob {?who /pres dislike ?whom}))
-
-(define-func admires (?who ?whom)
-  (prob {?who /pres admire ?whom}))
-
-(define-func despises (?who ?whom)
-  (prob {?who /pres despise ?whom}))
-
-(define-func relies-on (?who ?whom)
-  (prob {?who /pres rely ?whom}))
 
 (define-func is-friend-of (?who ?whom)
   (prob {?who /pres friend ?whom}))
 
 (define-func is-acquainted (?who ?whom)
   (prob {?who /ever acquaintance ?whom}))
-
-(define-func who-trusted (?who)
-  (o /known {?who /pres trust @o}))
 
 ; How ?who knew ?whom: the bond he held to him, kin or else the closest tie (he was my cousin, a friend);
 ; with none, whether he knew him at all - a man knows his own acquaintance (flags self-known), so his own "No".

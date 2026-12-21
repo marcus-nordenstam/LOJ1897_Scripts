@@ -20,3 +20,12 @@ verb lose    {owe}  subj:subject  (obj:"money")  to:target
 pred "in debt"  {owe}  subj:subject  (to:target)
 pred indebted   {owe}  subj:subject  (to:target)
 pred owing      {owe}  subj:subject  (obj:"money")  (to:target)
+
+; The stances a man holds toward another: the one holding it the subject, the one it is held toward
+; the target.
+verb trust      {trust}     subj:subject  obj:target
+verb distrust   {distrust}  subj:subject  obj:target
+verb like       {like}      subj:subject  obj:target
+verb admire     {admire}    subj:subject  obj:target
+verb despise    {despise}   subj:subject  obj:target
+verb rely       {rely}      subj:subject  on:target

@@ -579,32 +579,14 @@
 ; --- 7. SOCIAL NETWORK -------------------------------------------------------
 
 ; (kinship "who are your friends" already covered by the RELP set.)
-"do you trust $person(Q-NP)"
-(trusts ?_you $person(Q-NP))
-.
 "can $person(Q-NP) be trusted"
 (is-honest $person(Q-NP))
-.
-"do you distrust $person(Q-NP)"
-(distrusts ?_you $person(Q-NP))
 .
 "what did you think of $person(Q-NP)"
 (thought-of ?_you $person(Q-NP))
 .
-"do you like $person(Q-NP)"
-(likes ?_you $person(Q-NP))
-.
 "do you dislike $person(Q-NP)"
 (dislikes ?_you $person(Q-NP))
-.
-"do you admire $person(Q-NP)"
-(admires ?_you $person(Q-NP))
-.
-"do you despise $person(Q-NP)"
-(despises ?_you $person(Q-NP))
-.
-"do you rely on $person(Q-NP)"
-(relies-on ?_you $person(Q-NP))
 .
 "is $person(Q-NP) a friend of yours"
 (is-friend-of ?_you $person(Q-NP))
@@ -612,8 +594,8 @@
 "are you acquainted with $person(Q-NP)"
 (is-acquainted ?_you $person(Q-NP))
 .
-"[who|whom] do you [trust|trust most|rely on]"
-(who-trusted ?_you)
+"[who|whom] do you trust most"
+(identify <{?_you /pres trust @o}>)
 .
 
 
@@ -1253,9 +1235,6 @@
 .
 "who employs you"
 (who-employs ?_you (/pres))
-.
-"who you trust"
-(who-trusted ?_you)
 .
 "who your #dear-adj friend is"
 (who-friends ?_you)
