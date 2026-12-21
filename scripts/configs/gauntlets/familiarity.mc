@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
-; familiarity - a face is familiar once seen on k-familiar-days distinct days (knowing_kinship_bonds_plan.md
-; step 1, R16): two lodgers under one roof see each other every day, so by the third each holds the other
+; familiarity - a face is familiar once seen on k-familiar-days distinct days
+; (Merlin docs/knowledge_and_terms.md 4.3): two lodgers under one roof see each other every day, so by the third each holds the other
 ; a familiar face; being told of a man never raises it. Seeds state only; nothing here proposes; the
 ; validate func reads. The funcs are written once here and included by familiarity-jump.mc.
 ; ----------------------------------------------------------------------------
