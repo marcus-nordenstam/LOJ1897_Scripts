@@ -10,7 +10,7 @@
 ; if blank, write the penned message; else append the sentence as a new arg of the
 ; existing (msg ..) with add-func-arg. Reading (READ) adopts every sentence back. A doc is created first (CREATE-ENTITY), then WRITTEN;
 ; the composing + which sentences to write are the task's job. The ENVELOPE rides on
-; the message as riders - (table-msg <doc-table> .. /(addressee ?name /address ?addr)) - and is
+; the message as riders - (table-msg <doc-table> .. /(addressee ?name) /(address ?addr)) - and is
 ; stamped onto the paper here: addressee for the sorter at the door, destination for
 ; the mail service. Absent riders stamp nothing.
 ;
