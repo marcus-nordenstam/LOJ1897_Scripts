@@ -886,7 +886,7 @@
   {?fact.subject /past ?label ?fact.target /(at ?place)})
 
 ; (asked-in ?question) - what the question func ?question asks after: the content relation of the description its
-; search takes, what the search it is asked of asks after (when-began's (reckoned-time (any {..}))), else
+; search takes, what the search it is asked of asks after (when-began's (every {..})), else
 ; its first argument, the man it names.
 (define-func asked-in (?question)
   (bind (nth 1 ?question) ?asked)

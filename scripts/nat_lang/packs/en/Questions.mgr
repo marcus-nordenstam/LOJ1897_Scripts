@@ -232,20 +232,20 @@
 ; When an episode he was told began, of no time or of one only before the line: "When was it that
 ; someone found that knife on the cove path?"
 "#asked-when was it that $episode(ST)"
-(when-began $episode(ST))
+(when-began (every $episode(ST)) ?_I @false)
 .
 
 ; When a sighting, a lighting or what the line last said told of was, as he reckons it from memory (Marcus
 ; 2026-12-20): "What time did you see him?", "When did you light the lamp?", "When did that happen?" - so a
 ; testimony comes to hold the time its fact is about only when he tells it.
 "#asked-when did you see $seen(Q-NP)"
-(when-seen $seen(Q-NP) ?_I)
+(when-began (involving $seen(Q-NP) /per) ?_I @false)
 .
 "#asked-when did you last see $seen(Q-NP)"
-(when-seen $seen(Q-NP) @nothing)
+(when-began (involving $seen(Q-NP) /per) ?_I @true)
 .
 "#asked-when did you light $lit(Q-NP)"
-(when-lit ?_you $lit(Q-NP))
+(when-began (every {?_you LIGHT $lit(Q-NP) /ever}) ?_I @false)
 .
 "#asked-when did [that|this|it] happen"
 (when-that @that)
@@ -907,10 +907,10 @@
 (was-open $thing(Q-NP) @nothing)
 .
 "#asked-when did $who(Q-NP) put [the|a|her|his|their] $article(KIND|/(isa prop)) on"
-(when-began <put-on $who(Q-NP) $article(KIND|/(isa prop))>)
+(when-began (every <put-on $who(Q-NP) $article(KIND|/(isa prop))>) ?_I @false)
 .
 "#asked-when did $who(Q-NP) put on [the|a|her|his|their] $article(KIND|/(isa prop))"
-(when-began <put-on $who(Q-NP) $article(KIND|/(isa prop))>)
+(when-began (every <put-on $who(Q-NP) $article(KIND|/(isa prop))>) ?_I @false)
 .
 
 

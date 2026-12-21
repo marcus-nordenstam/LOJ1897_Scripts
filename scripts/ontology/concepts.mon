@@ -1008,9 +1008,9 @@
     (complaint-sentence
       (.. complaint-charge complaint-cause complaint-no-cause complaint-means complaint-no-means
           complaint-opportunity complaint-no-opportunity complaint-motive complaint-no-motive))
-    ; When he last saw a man, a when-question asked of no time answered (funcs/witness.mc when-seen); the time alone
-    ; any when-question is answered by (funcs/talk.mc reckoned-reply).
-    (last-seen)
+    ; The last of the episodes a when-question is about (funcs/witness.mc when-began); the time alone any
+    ; when-question is answered by (funcs/talk.mc reckoned-reply).
+    (last-time)
     (time-answer)
     ; A fact told him otherwise than he holds it, set right: "No, he's dead." - (formulaic corrected
     ; <what he holds>).

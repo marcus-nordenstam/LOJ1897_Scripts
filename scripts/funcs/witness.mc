@@ -393,46 +393,54 @@
 (define-func where-was-band-of (?who ?event ?band)
   (where-was ?who (band-of ?event ?band)))
 
-; "When did it begin?" - the episode ?episode describes, reckoned from memory.
-(define-func when-began (?episode)
-  (reckoned-time (any ?episode)))
+; "When did it begin?" (Marcus 2026-12-21, Merlin docs/plans/natlang_chart_grammar_plan.md): of ?episodes, the
+; episodes the question is about - (every D) of a description, (involving ?seen /per) of a sighting - the first the
+; talk with ?asker told, reckoned from memory; when it told none, or ?last asks the last time, the last of them, said
+; "the last time was .." when there were several or the last is asked; that he does not know, for none.
+(define-func when-began (?episodes ?asker ?last)
+  (began-reply (first-told-of ?episodes ?asker) ?episodes ?last))
 
-; "When did you light the lamp?" - his lighting of ?lit, reckoned from memory.
-(define-func when-lit (?who ?lit)
-  (reckoned-time (any {?who LIGHT ?lit /ever})))
+; when-began's answer: the time of ?told, the first of ?episodes the talk told, unless ?last asks the last time;
+; else the last of them.
+(define-func began-reply (?told ?episodes ?last)
+  (cond (case (and (not ?last) (is-belief ?told)) (reckoned-time ?told))
+        (else (last-time-reply (latest-of ?episodes) (or ?last (> (count ?episodes) 1))))))
 
-; "When did you see Walter?" - when @self saw ?seen, asked of the lines already told in his talk with ?asker
-; (Marcus 2026-12-20): the first episode they tell that ?seen is in, in any field (first-told-of); when they tell none,
-; the last time he saw him - the latest of his beliefs ?seen is in that came to him by his own senses - said as that
-; ("The last time I saw Walter was at eight").
-(define-func when-seen (?seen ?asker)
-  (seen-reply ?seen (first-told-of ?seen ?asker) (involving ?seen /per /latest)))
-
-; The episode begun first, of his beliefs the lines of his talk with ?asker say, that ?seen is in, in any field;
-; @nothing when no line says one.
-(define-func first-told-of (?seen ?asker)
+; The episode begun first, of his beliefs the lines of his talk with ?asker say, that is among ?episodes; @nothing when
+; no line says one.
+(define-func first-told-of (?episodes ?asker)
   (bind (shared-talk ?asker) ?talk)
   (bind @nothing ?first)
   (if (substantial ?talk)
       (then (for-each ?line (bb-public-read-keys ?talk bbk-line)
               (for-each ?one (said-beliefs ?line.target)
-                (if (and (involved-in ?seen ?one) (or (nothing ?first) (< (start-time ?one) (start-time ?first))))
+                (if (and (among ?one ?episodes) (or (nothing ?first) (< (start-time ?one) (start-time ?first))))
                     (then (bind ?one ?first)))))))
   ?first)
 
-; when-seen's answer of ?seen: the time of ?first, the first episode the talk told of him, else the last time he saw
-; him, ?last.
-(define-func seen-reply (?seen ?first ?last)
-  (cond (case (is-belief ?first) (reckoned-time ?first))
-        (case (is-belief ?last) (last-seen-reply ?seen ?last))
-        (else (msg /utterable /reply @unknown))))
+; Whether ?am-one is in the list ?am-list.
+(define-func among (?am-one ?am-list)
+  (bind @false ?am-found)
+  (for-each ?am-each ?am-list
+    (if (eq ?am-each ?am-one) (then (bind @true ?am-found) (break))))
+  ?am-found)
 
-; "The last time I saw Walter was at eight": ?last, the last episode he saw ?seen in, as a when-question's answer;
-; that he does not know, when he no longer knows when it began.
-(define-func last-seen-reply (?seen ?last)
-  (bind (recalled-when /start ?last) ?when)
-  (cond (case (unknown ?when) (msg /utterable /reply @unknown))
-        (else (msg /utterable /reply (formulaic last-seen ?seen ?when)))))
+; The episode of the list ?lo-list begun last; @nothing for none.
+(define-func latest-of (?lo-list)
+  (bind @nothing ?lo-latest)
+  (for-each ?lo-one ?lo-list
+    (if (or (nothing ?lo-latest) (> (start-time ?lo-one) (start-time ?lo-latest)))
+        (then (bind ?lo-one ?lo-latest))))
+  ?lo-latest)
+
+; when-began's answer of ?episode when the talk told none of its episodes: when it began, reckoned; "The last time
+; was at eight" when ?said-last; that he does not know, when he holds none or no longer knows when it began.
+(define-func last-time-reply (?episode ?said-last)
+  (bind (flip (is-belief ?episode) (recalled-when /start ?episode) @unknown) ?when)
+  (cond (case (not (is-belief ?episode)) (msg /utterable /reply @unknown))
+        (case (not ?said-last) (reckoned-time ?episode))
+        (case (unknown ?when) (msg /utterable /reply @unknown))
+        (else (msg /utterable /reply (formulaic last-time ?when)))))
 
 ; "When did that happen?" - the first beat of the line ?that, the last in the talk that asserted something, reckoned
 ; from his memory of it.

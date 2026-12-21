@@ -515,9 +515,10 @@
 :: realize-only
 .
 
-; When he last saw a man, answering a when-question asked of no time (funcs/witness.mc when-seen).
-"the last time I saw $who(NP) was $t(NP)"
-(formulaic last-seen $who(NP) $t(NP))
+; The last of the episodes a when-question is about, when the talk told none or the last is asked (funcs/witness.mc
+; when-began).
+"the last time was $t(NP)"
+(formulaic last-time $t(NP))
 :: realize-only
 .
 
