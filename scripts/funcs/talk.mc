@@ -855,7 +855,7 @@
 
 ; (what-inquiry ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: what ?who meant by a
 ; he or she the men the talk last named side by side leave open is asked as which of them, the last named
-; first, "The man? Or Walter?"; a fact content relation is searched, (any ?fact) - an episode with an @unknown start asks when it began, as when-began does;
+; first, "The man? Or Walter?"; a fact content relation is searched, (any ?fact) - an episode with an @unknown start asks when it began (when-began);
 ; the rest of a reported man's name, {G name >[n Tom]}, asks for the name
 ; alone, "Tom who?"; a reported man is asked after himself: which one he is, (which ?fact @self), of
 ; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
@@ -874,7 +874,7 @@
         (case (is-object ?fact) (qs /utterable (which ?fact @self)))
         (case (and (is-content-relation ?fact) (unknown (start-time ?fact)))
               (bind (episode-asked ?fact) ?episode)
-              (qs /utterable (reckoned-time (any ?episode))))
+              (qs /utterable (when-began (every ?episode) @i @false)))
         (case (is-object (named-whom ?fact)) (qs /utterable (any ?fact).target))
         (else (qs /utterable (any ?fact)))))
 

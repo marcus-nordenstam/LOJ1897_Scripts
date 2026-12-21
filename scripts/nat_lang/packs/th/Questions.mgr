@@ -88,17 +88,17 @@
 .
 
 "คุณ ชื่อ อะไร"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "ชื่อ อะไร"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 :: parse-only
 .
 
 :EMBQ
 
 "คุณ ชื่อ อะไร"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "เกิด อะไร ขึ้น"
 (what-happened ?_I ?_then)

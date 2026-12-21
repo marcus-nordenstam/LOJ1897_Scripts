@@ -179,24 +179,24 @@
 .
 
 "[¿Cómo|cómo|como|¿como] se llama"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "[¿cómo|cómo|como|¿como] [se llama usted|te llamas]"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 :: parse-only
 .
 "[¿cuál|cuál|cual|¿cual] es [su|tu] nombre"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 :: parse-only
 .
 
 :EMBQ
 
 "su nombre"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "[cómo se llama|como se llama|tu nombre|cómo te llamas|como te llamas]"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 :: parse-only
 .
 "qué pasó"

@@ -44,9 +44,9 @@
   (bind (unsubstantial (any {?other name ?})) ?name-unknown)
   (bind (not (job-known ?other)) ?job-unknown)
   (cond (case (and ?all ?name-unknown ?job-unknown)
-              (qs /utterable (any {?other /pres name}).target (any {?other /pres job}).target
+              (qs /utterable (any {?other /pres name @o}) (any {?other /pres job}).target
                   (any {?other /pres interest}).target))
-        (case ?name-unknown (qs /utterable (any {?other /pres name}).target))
+        (case ?name-unknown (qs /utterable (any {?other /pres name @o})))
         (case ?job-unknown (qs /utterable (any {?other /pres job}).target))
         (else (qs /utterable (any {?other /pres interest}).target))))
 

@@ -12,11 +12,13 @@
 ;       and <verb:fin> the verb, bare or in the rule's tense; <pred> a predicate's words;
 ;       <wh-pp> the asked slot fronted with its preposition ("to whom"); <rest> the slots
 ;       after the verb in the lexicon's order, the asked one left standing - its preposition
-;       stranded - unless <wh-pp> fronted it.
+;       stranded - unless <wh-pp> fronted it; <noun> a noun's words and <poss> the one it is
+;       of, a possessive hole of <np-class>.
 ; -----------------------------------------------------------------------------
 
 ask identify  identify  pres=/pres  past=/ever
 ask whether   whether   pres=/pres  past=/ever
+ask value     value     pres=/pres  past=/ever
 
 QSP   Q-NP obj  : [who|whom] <do> <subj> <verb:base> <rest>         => identify
 QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify
@@ -33,3 +35,5 @@ EMBQ  Q-NP obj  : [who|whom] <subj> <be> <pred> <rest>              => identify
 EMBQ  Q-NP subj : who <verb:fin> <rest>                             => identify
 EMBQ  Q-NP none : [whether|if] <subj> <verb:fin> <rest>             => whether
 EMBQ  Q-NP none : [whether|if] <subj> <be> <pred> <rest>            => whether
+QSP   POSS obj  : what <be> <poss> <noun>                         => value
+EMBQ  POSS obj  : what <poss> <noun> <be>                         => value

@@ -166,9 +166,6 @@
 (what-full-name $who(PNAME))
 .
 
-"what $verb(VERB|be) $who(POSS) name"
-(what-name $who(POSS) $verb(VERB|be))
-.
 
 "who is $who(POSS) $rel(REL)"
 (who-related $who(POSS) $rel(REL) (/ever))
@@ -215,10 +212,7 @@
 ; age - derivative belief, computed on demand from birth-date by
 ; reasoning/age.mc when (any ...) finds no matching age belief.
 "how old $verb(VERB|be) $who(Q-NP)"
-(how-old $who(Q-NP))
-.
-"what $verb(VERB|be) $who(POSS) age"
-(how-old $who(POSS))
+(value <{$who(Q-NP) /pres age @o}>)
 .
 
 ; alive / dead
@@ -276,47 +270,41 @@
 .
 
 ; nationality
-"what $verb(VERB|be) $who(POSS) nationality"
-(what-nationality $who(POSS))
-.
 "what nationality $verb(VERB|be) $who(Q-NP)"
-(what-nationality $who(Q-NP))
+(value <{$who(Q-NP) /pres nationality @o}>)
 .
 "where $verb(VERB|be) $who(Q-NP) from"
-(what-nationality $who(Q-NP))
+(value <{$who(Q-NP) /pres nationality @o}>)
 .
 "where $verb(VERB|do) $who(Q-NP) come from"
-(what-nationality $who(Q-NP))
+(value <{$who(Q-NP) /pres nationality @o}>)
 .
 
 ; social class
-"what $verb(VERB|be) $who(POSS) social class"
-(what-class $who(POSS))
-.
 "what [social |] class $verb(VERB|be) $who(Q-NP)"
-(what-class $who(Q-NP))
+(value <{$who(Q-NP) /pres class-situation @o}>)
 .
 "what social class $verb(VERB|do) $who(Q-NP) belong to"
-(what-class $who(Q-NP))
+(value <{$who(Q-NP) /pres class-situation @o}>)
 .
 "what social class do you consider yourself part of"
-(what-class ?_you)
+(value <{?_you /pres class-situation @o}>)
 .
 
 "who $np(Q-DESC-NP) is"
-(what-name $np(Q-DESC-NP) (/pres))
+(value <{$np(Q-DESC-NP) /pres name @o}>)
 .
 "who $np(Q-NP) was"
-(what-name $np(Q-NP) (/past))
+(value <{$np(Q-NP) /ever name @o}>)
 .
 "who is $np(Q-DESC-NP)"
-(what-name $np(Q-DESC-NP) (/pres))
+(value <{$np(Q-DESC-NP) /pres name @o}>)
 .
 "who was $np(Q-NP)"
-(what-name $np(Q-NP) (/past))
+(value <{$np(Q-NP) /ever name @o}>)
 .
 "can you identify $np(Q-NP)"
-(what-name $np(Q-NP) (/pres))
+(value <{$np(Q-NP) /pres name @o}>)
 .
 
 
@@ -354,20 +342,17 @@
 
 ; --- 1. IDENTITY (extends the name/age/birth set already above) --------------
 
-"what $verb(VERB|be) $who(POSS) full name"
-(what-name $who(POSS) $verb(VERB|be))
-.
 "by what name $verb(VERB|be) $who(Q-NP) known"
-(what-name $who(Q-NP) $verb(VERB|be))
+(value <{$who(Q-NP) /(riders $verb(VERB|be)) name @o}>)
 .
 "what $verb(VERB|be) $who(Q-NP) called"
-(what-name $who(Q-NP) $verb(VERB|be))
+(value <{$who(Q-NP) /(riders $verb(VERB|be)) name @o}>)
 .
 "have you ever [gone by|used] another name"
-(what-name ?_you (/past))
+(value <{?_you /ever name @o}>)
 .
 "what was your maiden name"
-(what-name ?_you (/past))
+(value <{?_you /ever name @o}>)
 .
 
 "$verb(VERB|be) $who(Q-NP) interested in religion"
@@ -924,7 +909,7 @@
 
 ; --- More ways to ask the questions above -----------------------------------
 "[what is your name|what do they call you|what do people call you|what name do you go by]"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "[when is your birthday|what is your date of birth]"
 (when-born ?_you)
@@ -933,7 +918,7 @@
 (where-home ?_you (/pres))
 .
 "what is $who(POSS) #spouse-noun ++'s name"
-(what-name (who-related $who(POSS) spouse (/pres)) (/pres))
+(value <what-name (who-related $who(POSS) spouse (/pres))>)
 .
 
 
@@ -1162,13 +1147,13 @@
 ; A question as it is asked inside another - "tell me what your name is" - or as the
 ; thing asked for - "tell me your name". The MC is the direct question's.
 "[your name|what your name is]"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "what happened"
 (what-happened ?_I ?_then)
 .
 "[your age|how old you are]"
-(how-old ?_you)
+(value <{?_you /pres age @o}>)
 .
 "[your date of birth|when you were born]"
 (when-born ?_you)
@@ -1177,10 +1162,10 @@
 (where-home ?_you (/pres))
 .
 "[your nationality|where you are from]"
-(what-nationality ?_you)
+(value <{?_you /pres nationality @o}>)
 .
 "your social class"
-(what-class ?_you)
+(value <{?_you /pres class-situation @o}>)
 .
 "your religion"
 (is-interested-in ?_you religion)
@@ -1229,11 +1214,11 @@
 .
 ; The identity of the one indicated or named: "do you know who this is", "who John is".
 "who this is"
-(what-name ?_this (/pres))
+(value <{?_this /pres name @o}>)
 .
 "who this was"
-(what-name ?_this (/past))
+(value <{?_this /ever name @o}>)
 .
 "who $np(Q-NP) is"
-(what-name $np(Q-NP) (/pres))
+(value <{$np(Q-NP) /pres name @o}>)
 .

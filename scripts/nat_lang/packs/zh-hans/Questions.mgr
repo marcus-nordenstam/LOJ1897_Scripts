@@ -93,19 +93,19 @@
 .
 
 "[您|你] 叫 什么 [名字|]"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "[您|你] 的 名字 是 什么"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 
 :EMBQ
 
 "[您|你] 的 名字"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "[您|你] 叫 什么 [名字|]"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "[发生|出] 了 什么 [事|]"
 (what-happened ?_I ?_then)

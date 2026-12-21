@@ -14,11 +14,12 @@
 (define-func whether (?description)
   (prob ?description))
 
+; (value <{..}>) - the value the description's @o stands for, as @self holds it: "what is your name".
+(define-func value (?description)
+  (any ?description))
+
 ; A name is asked of a man or a thing, never of a place: a place's name is in its address, and no place
 ; bears a name belief either question could find.
-(define-func what-name (?who ?tense)
-  (any {?who /(riders ?tense) name}).target)
-
 (define-func what-full-name (?name)
   (any {?name name >?name}).target)
 
@@ -49,9 +50,6 @@
 (define-func when-born (?who)
   (any {?who /pres birth-date}).target)
 
-(define-func how-old (?who)
-  (any {?who /pres age}).target)
-
 (define-func is-in-condition (?who ?condition)
   (prob {?who /pres condition ?condition}))
 
@@ -60,12 +58,6 @@
 
 (define-func is-interested-in (?who ?interest)
   (prob {?who /pres interest ?interest}))
-
-(define-func what-nationality (?who)
-  (any {?who /pres nationality}).target)
-
-(define-func what-class (?who)
-  (any {?who /pres class-situation}).target)
 
 (define-func has-children (?who)
   (prob {?who /pres child ?}))

@@ -136,20 +136,20 @@
 .
 
 "comment vous appelez-vous"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "[quel est votre nom|vous vous appelez comment|votre nom|comment tu t'appelles]"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 :: parse-only
 .
 
 :EMBQ
 
 "votre nom"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 .
 "[comment vous vous appelez|quel est votre nom]"
-(what-name ?_you (/pres))
+(value <{?_you /pres name @o}>)
 :: parse-only
 .
 "ce qui s'est passé"

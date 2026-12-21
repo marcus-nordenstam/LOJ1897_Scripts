@@ -4,6 +4,7 @@
 ;
 ;   verb <base> {<label>} <slot>:<field> ..         a verb, its forms from morphology.mverb
 ;   pred "<words>" {<label>} <slot>:<field> ..      a predicate, said after be
+;   noun "<words>" {<label>} <slot>:<field> ..      a noun, said of the one its subject names
 ;
 ; A slot is subj, obj, obj2, or the preposition that heads it (to, from); a slot in ( ) may be
 ; left unsaid - a field the description leaves open, or a word, which is read either way and always
@@ -52,3 +53,11 @@ verb write     {WRITE}               subj:subject  obj:target
 ; Ties a man stands in: he the subject, the one he is bound to the target.
 pred betrothed  {fiancee}  subj:subject  (to:target)
 pred married    {spouse}   subj:subject  (to:target)
+
+; What a man is, asked as a value of his: "what is your name". The one it is of the subject, the
+; value the target.
+noun name            {name}             subj:subject  obj:target
+noun "full name"     {name}             subj:subject  obj:target  :: parse-only
+noun nationality     {nationality}      subj:subject  obj:target
+noun "social class"  {class-situation}  subj:subject  obj:target
+noun age             {age}              subj:subject  obj:target
