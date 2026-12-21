@@ -383,17 +383,11 @@
 
 ; --- 1b. MARRIAGE / CHILDREN -------------------------------------------------
 
-"$verb(VERB|be) $who(Q-NP) married"
-(is-married $who(Q-NP) (/pres))
-.
 "have you a #spouse-noun"
-(is-married ?_you (/pres))
-.
-"were you ever married"
-(is-married ?_you (/ever))
+(whether <{?_you /pres spouse ?}>)
 .
 "are you a [widow|widower]"
-(is-married ?_you (/past))
+(whether <{?_you /past spouse ?}>)
 .
 "who is $who(POSS) #spouse-noun"
 (who-related $who(POSS) spouse (/pres))
@@ -587,9 +581,6 @@
 "what did you think of $person(Q-NP)"
 (thought-of ?_you $person(Q-NP))
 .
-"do you dislike $person(Q-NP)"
-(dislikes ?_you $person(Q-NP))
-.
 "is $person(Q-NP) a friend of yours"
 (is-friend-of ?_you $person(Q-NP))
 .
@@ -605,22 +596,10 @@
 ; --- 8. ROMANTIC & SEXUAL HISTORY --------------------------------------------
 
 "[are you courting anyone|are you courting|is there anyone you fancy|do you have a sweetheart]"
-(fancies ?_you ?)
-.
-"who do you fancy"
-(who-fancied ?_you)
-.
-"do you fancy $person(Q-NP)"
-(fancies ?_you $person(Q-NP))
+(whether <{?_you /pres fancy ?}>)
 .
 "[have you ever been engaged|were you ever engaged]"
-(is-betrothed ?_you (/past))
-.
-"are you betrothed"
-(is-betrothed ?_you (/pres))
-.
-"who are you betrothed to"
-(who-betrothed ?_you)
+(whether <{?_you /ever fiancee ?}>)
 .
 "[do you have a lover|have you a lover|have you got a lover]"
 (has-lover ?_you)
@@ -667,7 +646,7 @@
 ; --- 13. CRIMINAL HISTORY ----------------------------------------------------
 
 "[have you ever stolen anything|have you ever stolen from anyone|did you ever steal anything|have you stolen anything]"
-(stole ?_you ?)
+(whether <{?_you /ever steal ?}>)
 .
 ; Who he knows to work at a trade: "do you know a pig farmer?", "do you know any pig farmers?", "who is the
 ; lamplighter?".
@@ -678,34 +657,22 @@
 (who-works-as ?_you $job(KIND|/(isa job)))
 .
 ; Whether he wrote a letter, and who did: "did you write this letter?".
-"did you write $doc(NP)"
-(wrote ?_you $doc(NP))
-.
-"who wrote $doc(NP)"
-(who-wrote $doc(NP))
-.
-"did you steal from $person(Q-NP)"
-(stole ?_you $person(Q-NP))
-.
 "[have you ever killed anyone|did you ever kill anyone|have you killed anybody|have you ever killed a man]"
 (killed ?_you ?)
 .
+"who do you [think did it|believe is guilty|think did the murder]"
+(identify <{?_you /pres suspect @o}>)
+.
+; Who killed a man, as he holds it - asked plainly or of what he thinks, which is the same question.
 "did you kill $person(Q-NP)"
 (killed ?_you $person(Q-NP))
 .
-"who do you [suspect|think did it|believe is guilty|think did the murder]"
-(who-suspected ?_you)
-.
-; Who killed a man, as he holds it - asked plainly or of what he thinks, which is the same question.
 "who [killed|murdered] $person(Q-NP)"
 (who-killed ?_I $person(Q-NP))
 .
 "who do you [think|believe|reckon|suppose] [killed|murdered] $person(Q-NP)"
 (who-killed ?_I $person(Q-NP))
 :: parse-only
-.
-"do you suspect $person(Q-NP)"
-(suspects ?_you $person(Q-NP))
 .
 
 ; FLAG: arrest / trial / imprisonment are NOT represented (hsim runs no
@@ -947,7 +914,7 @@
 
 ; --- Romance: the specific person -------------------------------------------
 "who are you [courting|sweet on|fond of]"
-(who-fancied ?_you)
+(identify <{?_you /pres fancy @o}>)
 .
 
 ; --- Education: the school ENTITY (object) -----------------------------------
@@ -997,11 +964,8 @@
 "what was $who(POSS) #job-noun"
 (what-job $who(POSS))
 .
-"[was|had] $who(Q-NP) [been|] married"
-(is-married $who(Q-NP) (/ever))
-.
 "did $who(Q-NP) have a [wife|husband]"
-(is-married $who(Q-NP) (/ever))
+(whether <{$who(Q-NP) /ever spouse ?}>)
 .
 "[did anyone|did anybody|did someone] dislike $person(Q-NP)"
 (whether <{? /ever dislike|detest $person(Q-NP)}>)
@@ -1220,9 +1184,6 @@
 .
 "your religion"
 (is-interested-in ?_you religion)
-.
-"[whether|if] you are married"
-(is-married ?_you (/pres))
 .
 "[whether|if] you have children"
 (has-children ?_you)

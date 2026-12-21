@@ -41,3 +41,14 @@ verb distrust  {distrust|mistrust}   subj:subject  obj:target
 verb mistrust  {mistrust}            subj:subject  obj:target
 verb cherish   {cherish|love}        subj:subject  obj:target
 verb love      {love}                subj:subject  obj:target
+verb fancy     {fancy}               subj:subject  obj:target
+verb suspect   {suspect}             subj:subject  obj:target
+
+; Deeds: the one who did it the subject, the one it was done to or the thing done the target. A
+; killing is asked by who-killed, which answers "only what you told me" when the asker told it.
+verb steal     {steal}               subj:subject  from:target
+verb write     {WRITE}               subj:subject  obj:target
+
+; Ties a man stands in: he the subject, the one he is bound to the target.
+pred betrothed  {fiancee}  subj:subject  (to:target)
+pred married    {spouse}   subj:subject  (to:target)

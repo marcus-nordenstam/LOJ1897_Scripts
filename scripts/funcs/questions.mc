@@ -67,9 +67,6 @@
 (define-func what-class (?who)
   (any {?who /pres class-situation}).target)
 
-(define-func is-married (?who ?tense)
-  (prob {?who /(riders ?tense) spouse ?}))
-
 (define-func has-children (?who)
   (prob {?who /pres child ?}))
 
@@ -125,9 +122,6 @@
 (define-func is-honest (?who)
   (prob {?who /pres honesty good}))
 
-(define-func dislikes (?who ?whom)
-  (prob {?who /pres dislike ?whom}))
-
 (define-func is-friend-of (?who ?whom)
   (prob {?who /pres friend ?whom}))
 
@@ -160,18 +154,6 @@
 (define-func thought-of (?who ?whom)
   (any {?who /ever like|adore|dislike|detest|admire|revere|disdain|despise|cherish|love|begrudge|wish-ill ?whom}))
 
-(define-func fancies (?who ?whom)
-  (prob {?who /pres fancy ?whom}))
-
-(define-func who-fancied (?who)
-  (o /known {?who /pres fancy @o}))
-
-(define-func is-betrothed (?who ?tense)
-  (prob {?who /(riders ?tense) fiancee ?}))
-
-(define-func who-betrothed (?who)
-  (o /known {?who /pres fiancee @o}))
-
 (define-func has-lover (?who)
   (prob {?who /pres lover ?}))
 
@@ -185,17 +167,8 @@
 (define-func is-respectable (?who)
   (prob {?who /pres repute exemplary|respectable}))
 
-(define-func stole (?who ?whom)
-  (prob {?who /ever steal ?whom}))
-
 (define-func who-works-as (?who ?job)
   (o /known human {@o /pres job (o ?job)}))
-
-(define-func wrote (?who ?doc)
-  (prob {?who /ever WRITE ?doc}))
-
-(define-func who-wrote (?doc)
-  (o /known {@o /ever WRITE ?doc}))
 
 (define-func killed (?who ?whom)
   (prob {?who /ever kill ?whom}))
@@ -209,12 +182,6 @@
   (cond (case (not (is-belief ?kill)) @unknown)
         (case (eq (what-teller ?kill) ?asker) (formulaic /reply only-told-response ?kill))
         (else ?kill.subject)))
-
-(define-func who-suspected (?who)
-  (o /known {?who /pres suspect @o}))
-
-(define-func suspects (?who ?whom)
-  (prob {?who /pres suspect ?whom}))
 
 ; (who-friends ?who) - a friend of ?who's, as @self holds: one ?who holds his friend, or one who holds him his;
 ; @unknown for none.
