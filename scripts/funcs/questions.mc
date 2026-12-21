@@ -440,15 +440,22 @@
 ; @unknown for none.
 (define-func who-would (?ww-victim ?ww-act)
   (bind (suspect ?ww-victim ?ww-act @nothing) ?ww-suspect)
-  (cond (case (is-list ?ww-suspect) (suspicion-reply (nth 1 ?ww-suspect)))
+  (cond (case (is-list ?ww-suspect) (suspicion-reply (nth 0 ?ww-suspect) (nth 1 ?ww-suspect)))
         (else @unknown)))
 
-; The reply a suspicion is said by: what moves the man, which names him.
-(define-func suspicion-reply (?sr-cause)
-  (msg /utterable /reply ?sr-cause))
+; The reply a suspicion is said by: the man, guessed ("Maybe Edwin Bowden"), then the reason the asker holds
+; for it, which he would swear to, a sentence of its own ("Walter humiliated him").
+(define-func suspicion-reply (?sr-man ?sr-reason)
+  (cond (case (is-belief ?sr-reason)
+              (set-msg-rider (with-sentences (msg /utterable /reply) [(formulaic suspect-guess ?sr-man) ?sr-reason])
+                             /(telling account)))
+        (else (msg /utterable /reply (formulaic suspect-guess ?sr-man)))))
 
-(define-func suspicion-granted (?sg-cause)
-  (msg /utterable /reply @true ?sg-cause))
+(define-func suspicion-granted (?sg-reason)
+  (cond (case (is-belief ?sg-reason)
+              (set-msg-rider (with-sentences (msg /utterable /reply) [(formulaic maybe-so) ?sg-reason])
+                             /(telling account)))
+        (else (msg /utterable /reply (formulaic maybe-so)))))
 
 ; (whether-would ?victim ?act ?who) - whether any man (?who @nothing), or ?who, would come to it, the same way.
 (define-func whether-would (?wh-victim ?wh-act ?wh-who)

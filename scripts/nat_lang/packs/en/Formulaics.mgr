@@ -505,6 +505,16 @@
 :: realize-only
 .
 
+; Who would have wanted it, and whether anyone would, guessed (funcs/questions.mc who-would, whether-would).
+"Maybe $who(NP)"
+(formulaic suspect-guess $who(NP))
+:: realize-only
+.
+"Maybe so"
+(formulaic maybe-so)
+:: realize-only
+.
+
 ; When he last saw a man, answering a when-question asked of no time (funcs/witness.mc when-seen).
 "the last time I saw $who(NP) was $t(NP)"
 (formulaic last-seen $who(NP) $t(NP))

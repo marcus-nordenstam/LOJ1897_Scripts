@@ -998,6 +998,10 @@
     ; The name of the man asked about, said back before what is told of him: "Walter Pike? He's a friend of mine." -
     ; (formulaic name-echo <his name>).
     (name-echo)
+    ; Who would have wanted it, guessed: "Maybe Edwin Bowden." - (formulaic suspect-guess <the man>); and
+    ; whether anyone would, guessed: "Maybe so." (funcs/questions.mc who-would, whether-would).
+    (suspect-guess)
+    (maybe-so)
     ; The sentences of a sworn complaint, the accusation a case board holds (funcs/cases.mc /complaint):
     ; the charge, the cause of death, the means, the opportunity and the motive, each said as not
     ; established while the board does not back it.

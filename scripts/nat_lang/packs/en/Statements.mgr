@@ -718,12 +718,31 @@ $form(FORM)
 .
 
 ; --- EMOTION : HUMILIATION -----------------------------------------------
+; Said by what the one it is about did to him ("Walter humiliated him"); heard either way.
+" $value(NP) humiliated $sub-np(NP|/object) "
+<feeling $sub-np(NP) humiliation $value(NP) /pres>
+:: realize-only
+.
 " $sub-np(NP) is humiliated by $value(NP) "
-<feeling $sub-np(NP) humiliation $value(NP) /pres> .
+<feeling $sub-np(NP) humiliation $value(NP) /pres>
+:: parse-only
+.
+" $value(NP) embarrassed $sub-np(NP|/object) "
+<feeling $sub-np(NP) embarrassment $value(NP) /pres>
+:: realize-only
+.
 " $sub-np(NP) is embarrassed by $value(NP) "
-<feeling $sub-np(NP) embarrassment $value(NP) /pres> .
+<feeling $sub-np(NP) embarrassment $value(NP) /pres>
+:: parse-only
+.
+" $value(NP) mortified $sub-np(NP|/object) "
+<feeling $sub-np(NP) mortification $value(NP) /pres>
+:: realize-only
+.
 " $sub-np(NP) is mortified by $value(NP) "
-<feeling $sub-np(NP) mortification $value(NP) /pres> .
+<feeling $sub-np(NP) mortification $value(NP) /pres>
+:: parse-only
+.
 ; --- EMOTION : JEALOUSY ---------------------------------------------------
 " $sub-np(NP) is jealous of $value(NP) "
 <feeling $sub-np(NP) jealousy $value(NP) /pres> .
