@@ -1013,25 +1013,37 @@
 (bore-ill-will $person(Q-NP))
 .
 "did $person(Q-NP) have [any|an|] [enemies|enemy]"
-(bore-ill-will $person(Q-NP))
+(whether-would $person(Q-NP) ? @nothing)
 .
-"[who disliked|who hated|who had it in for|who bore a grudge against|who held a grudge against] $person(Q-NP)"
+"[who disliked|who hated] $person(Q-NP)"
 (who-bore-ill-will $person(Q-NP))
 .
-"who [were|was] $who(POSS) [enemies|enemy]"
-(who-bore-ill-will $who(POSS))
+"[who had it in for|who bore a grudge against|who held a grudge against] $person(Q-NP)"
+(who-would $person(Q-NP) ?)
 .
-"[who would|who might|who could|who would have] [want|wanted] to [hurt|harm|kill|do away with] $person(Q-NP)"
-(who-against $person(Q-NP))
+"who [were|was] $who(POSS) [enemies|enemy]"
+(who-would $who(POSS) ?)
+.
+"[who would|who might|who could|who would have] [want|wanted] to [hurt|harm] $person(Q-NP)"
+(who-would $person(Q-NP) ?)
+.
+"[who would|who might|who could|who would have] [want|wanted] to [kill|do away with] $person(Q-NP)"
+(who-would $person(Q-NP) kill)
 .
 "[who would|who might|who could] want $person(Q-NP) dead"
-(who-against $person(Q-NP))
+(who-would $person(Q-NP) kill)
 .
-"who [had|would have] [a|any|good] reason to [hurt|harm|kill] $person(Q-NP)"
-(who-against $person(Q-NP))
+"who [had|would have] [a|any|good] reason to [hurt|harm] $person(Q-NP)"
+(who-would $person(Q-NP) ?)
 .
-"did [anyone|anybody|someone] have [a|any] reason to [hurt|harm|kill] $person(Q-NP)"
-(had-reason-against $person(Q-NP))
+"who [had|would have] [a|any|good] reason to kill $person(Q-NP)"
+(who-would $person(Q-NP) kill)
+.
+"did [anyone|anybody|someone] have [a|any] reason to [hurt|harm] $person(Q-NP)"
+(whether-would $person(Q-NP) ? @nothing)
+.
+"did [anyone|anybody|someone] have [a|any] reason to kill $person(Q-NP)"
+(whether-would $person(Q-NP) kill @nothing)
 .
 "would [anyone|anybody|someone] have [a|any] reason to [hurt|harm|kill] $person(Q-NP)"
 (had-reason-against $person(Q-NP))

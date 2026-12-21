@@ -344,15 +344,19 @@
   ; he trusts, and risky to tell. Humiliation is degradation at another's hands, which drives revenge
   ; where shame, a judgement of oneself, drives withdrawal. A downcast feeling casts his eyes down as he
   ; says what stirs it.
+  ; A feeling that varies in strength is told in bands, its weaker and stronger beneath it, the feeling
+  ; itself the middle (tables/appraisal.mc feeling-bands): fury is anger too.
   (emotion
-    (.. joy pride hope relief gratitude affection envy jealousy disgust contempt)
-    (grief (.flags trouble-telling risky-telling downcast))
+    (.. pride hope relief gratitude affection jealousy disgust contempt)
+    (joy (.. gladness elation))
+    (envy (.. covetousness rancour))
+    (grief (.flags trouble-telling risky-telling downcast) (.. sorrow anguish))
     (distress (.flags trouble-telling risky-telling downcast))
-    (anger (.flags trouble-telling risky-telling))
-    (fear (.flags trouble-telling risky-telling))
-    (shame (.flags trouble-telling risky-telling downcast))
-    (guilt (.flags trouble-telling risky-telling downcast))
-    (humiliation (.flags trouble-telling risky-telling downcast))
+    (anger (.flags trouble-telling risky-telling) (.. irritation fury))
+    (fear (.flags trouble-telling risky-telling) (.. apprehension horror))
+    (shame (.flags trouble-telling risky-telling downcast) (.. discomfort disgrace))
+    (guilt (.flags trouble-telling risky-telling downcast) (.. regret remorse))
+    (humiliation (.flags trouble-telling risky-telling downcast) (.. embarrassment mortification))
     ; admiration: positive esteem - looking UP at competence / honour /
     ; virtue (the sibling of contempt). Minted by honour-act; the Class I
     ; stance coupling routes it to esteem+.

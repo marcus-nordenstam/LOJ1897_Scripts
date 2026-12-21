@@ -29,6 +29,36 @@
   (record dread      _        _       wary    dread  terror)
   (record care       begrudge wish-ill cherish love   _))
 
+; Each row is a band of a feeling that varies in strength: the band's kind, the feeling it is a band of
+; (its parent in concepts.mon, the feeling itself its middle), the strength it begins at, and the
+; strength one told it is taken at. A man's own feeling is said by the band its strength reaches; one
+; told of another's runs at the band's told strength.
+(define-table feeling-bands (fields band feeling from told)
+  (record irritation    anger       0.0  0.2)
+  (record anger         anger       0.35 0.5)
+  (record fury          anger       0.7  0.85)
+  (record apprehension  fear        0.0  0.2)
+  (record fear          fear        0.35 0.5)
+  (record horror        fear        0.7  0.85)
+  (record sorrow        grief       0.0  0.2)
+  (record grief         grief       0.35 0.5)
+  (record anguish       grief       0.7  0.85)
+  (record embarrassment humiliation 0.0  0.2)
+  (record humiliation   humiliation 0.35 0.5)
+  (record mortification humiliation 0.7  0.85)
+  (record discomfort    shame       0.0  0.2)
+  (record shame         shame       0.35 0.5)
+  (record disgrace      shame       0.7  0.85)
+  (record regret        guilt       0.0  0.2)
+  (record guilt         guilt       0.35 0.5)
+  (record remorse       guilt       0.7  0.85)
+  (record gladness      joy         0.0  0.2)
+  (record joy           joy         0.35 0.5)
+  (record elation       joy         0.7  0.85)
+  (record covetousness  envy        0.0  0.2)
+  (record envy          envy        0.35 0.5)
+  (record rancour       envy        0.7  0.85))
+
 ; A feeling that barely moves while @self holds {@self <relation> target}, or a bond refining it: an
 ; experience on dim moves it by stiffness of its step (the least of the relations held). Care toward
 ; every parent, child, sibling and spouse is stiff, so the level a stamp sets is the level that counts.

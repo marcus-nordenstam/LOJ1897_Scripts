@@ -464,14 +464,18 @@ $form(FORM)
 .
 
 ; --- EMOTION : JOY ---------------------------------------------------------
+" $sub-np(NP) is overjoyed with $value(NP) "
+<feeling $sub-np(NP) elation $value(NP) /pres> .
+" $sub-np(NP) is glad of $value(NP) "
+<feeling $sub-np(NP) gladness $value(NP) /pres> .
 " $sub-np(NP) delights in $value(NP) "
 <feeling $sub-np(NP) joy $value(NP) /pres> .
 " $sub-np(NP) takes the greatest joy in $value(NP) "
-<feeling $sub-np(NP) joy $value(NP) /pres>
+<feeling $sub-np(NP) elation $value(NP) /pres>
 :: warm flowery
 .
 " $sub-np(NP) likes $value(NP) well enough "
-<feeling $sub-np(NP) joy $value(NP) /pres>
+<feeling $sub-np(NP) gladness $value(NP) /pres>
 :: curt
 .
 " $sub-np(NP) is glad "
@@ -489,7 +493,7 @@ $form(FORM)
 :: tender
 .
 " $sub-np(NP) is pleased enough with $value(NP) for the moment "
-<feeling $sub-np(NP) joy $value(NP) /pres>
+<feeling $sub-np(NP) gladness $value(NP) /pres>
 :: spiteful
 .
 
@@ -506,10 +510,14 @@ $form(FORM)
 .
 
 ; --- EMOTION : GRIEF -------------------------------------------------------
+" $sub-np(NP) is saddened by $value(NP) "
+<feeling $sub-np(NP) sorrow $value(NP) /pres> .
+" $sub-np(NP) is in anguish over $value(NP) "
+<feeling $sub-np(NP) anguish $value(NP) /pres> .
 " $sub-np(NP) grieves for $value(NP) "
 <feeling $sub-np(NP) grief $value(NP) /pres> .
 " $sub-np(NP) is heartbroken over $value(NP) "
-<feeling $sub-np(NP) grief $value(NP) /pres>
+<feeling $sub-np(NP) anguish $value(NP) /pres>
 :: flowery
 .
 " $sub-np(NP) bears a great sorrow for $value(NP) "
@@ -531,11 +539,11 @@ $form(FORM)
 :: scornful
 .
 " $sub-np(NP) is quite lost without $value(NP) "
-<feeling $sub-np(NP) grief $value(NP) /pres>
+<feeling $sub-np(NP) anguish $value(NP) /pres>
 :: tender
 .
 " $sub-np(NP) will get over $value(NP) soon enough "
-<feeling $sub-np(NP) grief $value(NP) /pres>
+<feeling $sub-np(NP) sorrow $value(NP) /pres>
 :: spiteful
 .
 
@@ -544,6 +552,20 @@ $form(FORM)
 {$sub-np(NP) /(riders $verb(VERB|miss)) emotion pining $value(NP)} .
 
 ; --- EMOTION : ANGER (the "resents" reading) ------------------------------
+" $sub-np(NP) is irritated with $value(NP) "
+<feeling $sub-np(NP) irritation $value(NP) /pres> .
+" $sub-np(NP) is annoyed with $value(NP) "
+<feeling $sub-np(NP) irritation $value(NP) /pres>
+:: parse-only
+.
+" $sub-np(NP) is furious with $value(NP) "
+<feeling $sub-np(NP) fury $value(NP) /pres> .
+" $sub-np(NP) is livid with $value(NP) "
+<feeling $sub-np(NP) fury $value(NP) /pres>
+:: parse-only
+.
+" $sub-np(NP) is furious "
+<feeling $sub-np(NP) fury ? /pres> .
 " $sub-np(NP) is angry at $value(NP) "
 <feeling $sub-np(NP) anger $value(NP) /pres> .
 " $sub-np(NP) cannot abide $value(NP) "
@@ -551,7 +573,7 @@ $form(FORM)
 :: blunt
 .
 " $sub-np(NP) has no patience for $value(NP) "
-<feeling $sub-np(NP) anger $value(NP) /pres>
+<feeling $sub-np(NP) irritation $value(NP) /pres>
 :: curt
 .
 " $sub-np(NP) bears a long-standing grievance against $value(NP) "
@@ -565,7 +587,7 @@ $form(FORM)
 " $sub-np(NP) is angry "
 <feeling $sub-np(NP) anger ? /pres> .
 " $sub-np(NP) sulks over $value(NP) "
-<feeling $sub-np(NP) anger $value(NP) /pres>
+<feeling $sub-np(NP) irritation $value(NP) /pres>
 :: scornful
 .
 " $sub-np(NP) has been sorely tried by $value(NP) "
@@ -578,10 +600,16 @@ $form(FORM)
 .
 
 ; --- EMOTION : FEAR --------------------------------------------------------
+" $sub-np(NP) is apprehensive about $value(NP) "
+<feeling $sub-np(NP) apprehension $value(NP) /pres> .
+" $sub-np(NP) is terrified of $value(NP) "
+<feeling $sub-np(NP) horror $value(NP) /pres> .
+" $sub-np(NP) is terrified "
+<feeling $sub-np(NP) horror ? /pres> .
 " $sub-np(NP) is afraid of $value(NP) "
 <feeling $sub-np(NP) fear $value(NP) /pres> .
 " $sub-np(NP) lives in great dread of $value(NP) "
-<feeling $sub-np(NP) fear $value(NP) /pres>
+<feeling $sub-np(NP) horror $value(NP) /pres>
 :: flowery
 .
 " $sub-np(NP) holds $value(NP) in awe and apprehension "
@@ -589,11 +617,11 @@ $form(FORM)
 :: deferential
 .
 " $sub-np(NP) gives $value(NP) a wide berth "
-<feeling $sub-np(NP) fear $value(NP) /pres>
+<feeling $sub-np(NP) apprehension $value(NP) /pres>
 :: curt
 .
 " $sub-np(NP) is rightly wary of $value(NP) "
-<feeling $sub-np(NP) fear $value(NP) /pres>
+<feeling $sub-np(NP) apprehension $value(NP) /pres>
 :: respectful
 .
 " $sub-np(NP) is afraid "
@@ -603,7 +631,7 @@ $form(FORM)
 :: scornful
 .
 " $sub-np(NP) is frightened half to death of $value(NP) "
-<feeling $sub-np(NP) fear $value(NP) /pres>
+<feeling $sub-np(NP) horror $value(NP) /pres>
 :: tender
 .
 " $sub-np(NP) has good reason to fear $value(NP) "
@@ -644,22 +672,30 @@ $form(FORM)
 <feeling $sub-np(NP) relief ? /pres> .
 
 ; --- EMOTION : SHAME -------------------------------------------------------
+" $sub-np(NP) is uncomfortable about $value(NP) "
+<feeling $sub-np(NP) discomfort $value(NP) /pres> .
+" $sub-np(NP) is disgraced by $value(NP) "
+<feeling $sub-np(NP) disgrace $value(NP) /pres> .
 " $sub-np(NP) is ashamed of $value(NP) "
 <feeling $sub-np(NP) shame $value(NP) /pres> .
 " $sub-np(NP) bears a deep shame over $value(NP) "
-<feeling $sub-np(NP) shame $value(NP) /pres>
+<feeling $sub-np(NP) disgrace $value(NP) /pres>
 :: deferential flowery
 .
 " $sub-np(NP) is not proud of $value(NP) "
-<feeling $sub-np(NP) shame $value(NP) /pres>
+<feeling $sub-np(NP) discomfort $value(NP) /pres>
 :: curt
 .
 
 ; --- EMOTION : GUILT -------------------------------------------------------
+" $sub-np(NP) regrets $value(NP) "
+<feeling $sub-np(NP) regret $value(NP) /pres> .
+" $sub-np(NP) is full of remorse for $value(NP) "
+<feeling $sub-np(NP) remorse $value(NP) /pres> .
 " $sub-np(NP) feels guilty about $value(NP) "
 <feeling $sub-np(NP) guilt $value(NP) /pres> .
 " $sub-np(NP) cannot forgive himself for $value(NP) "
-<feeling $sub-np(NP) guilt $value(NP) /pres>
+<feeling $sub-np(NP) remorse $value(NP) /pres>
 :: flowery deferential
 .
 " $sub-np(NP) carries a weight over $value(NP) "
@@ -668,6 +704,8 @@ $form(FORM)
 .
 
 ; --- EMOTION : ENVY --------------------------------------------------------
+" $sub-np(NP) is eaten up with envy of $value(NP) "
+<feeling $sub-np(NP) rancour $value(NP) /pres> .
 " $sub-np(NP) envies $value(NP) "
 <feeling $sub-np(NP) envy $value(NP) /pres> .
 " $sub-np(NP) cannot help but envy $value(NP) "
@@ -675,10 +713,17 @@ $form(FORM)
 :: blunt
 .
 " $sub-np(NP) covets what $value(NP) has "
-<feeling $sub-np(NP) envy $value(NP) /pres>
+<feeling $sub-np(NP) covetousness $value(NP) /pres>
 :: curt
 .
 
+; --- EMOTION : HUMILIATION -----------------------------------------------
+" $sub-np(NP) is humiliated by $value(NP) "
+<feeling $sub-np(NP) humiliation $value(NP) /pres> .
+" $sub-np(NP) is embarrassed by $value(NP) "
+<feeling $sub-np(NP) embarrassment $value(NP) /pres> .
+" $sub-np(NP) is mortified by $value(NP) "
+<feeling $sub-np(NP) mortification $value(NP) /pres> .
 ; --- EMOTION : JEALOUSY ---------------------------------------------------
 " $sub-np(NP) is jealous of $value(NP) "
 <feeling $sub-np(NP) jealousy $value(NP) /pres> .

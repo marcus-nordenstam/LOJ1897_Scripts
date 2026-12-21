@@ -88,6 +88,18 @@
 ; Anger (focused)
 " I am angry with $value(NP) "
 <feeling ?_I anger $value(NP) /pres> .
+" I am irritated with $value(NP) "
+<feeling ?_I irritation $value(NP) /pres> .
+" I am furious with $value(NP) "
+<feeling ?_I fury $value(NP) /pres> .
+" I am furious "
+<feeling ?_I fury ? /pres> .
+" I am terrified of $value(NP) "
+<feeling ?_I horror $value(NP) /pres> .
+" I am mortified by $value(NP) "
+<feeling ?_I mortification $value(NP) /pres> .
+" I am humiliated by $value(NP) "
+<feeling ?_I humiliation $value(NP) /pres> .
 
 
 ; === PRESSURE (witness self-disclosure) =====================================

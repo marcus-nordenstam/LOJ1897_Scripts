@@ -415,6 +415,47 @@
   (cond (case (substantial ?wbi-stance) ?wbi-stance.subject)
         (else @unknown)))
 
+; The supposition's hooks (Merlin docs/plans/supposition_plan.md). An act is against the one it names when it is
+; construed a wrong done him. Another man's trait only he feels is the asker's estimate: the population's mean,
+; moved toward the impression of him that evidences it by the impression's weight times the asker's certainty.
+(define-func /against-act against-act (?aa-act)
+  (construed-against ?aa-act))
+
+(define-const k-unmeasured-trait-mean 0.5)
+
+(define-func /trait-estimate trait-estimate (?te-trait ?te-who)
+  (bind k-unmeasured-trait-mean ?te-mean)
+  (if (table-match continuous-traits trait ?te-trait mean-male ?te-male mean-female ?te-female)
+      (then (bind (cond (case {?te-who gender female} ?te-female)
+                        (case {?te-who gender male} ?te-male)
+                        (else (/ (+ ?te-male ?te-female) 2.0)))
+                  ?te-mean)))
+  (cond (case (and (table-match impressions trait ?te-trait kind ?te-kind weight ?te-weight)
+                   {?te-who impression ?te-kind})
+              (+ ?te-mean (* (* ?te-weight (prob {?te-who impression ?te-kind})) (- 1.0 ?te-mean))))
+        (else ?te-mean)))
+
+; (who-would ?victim ?act) - the man the asker's own intenders, run for each man he holds a motivation of against
+; ?victim, most likely bring to an intent to ?act against him (? for any act against him), said by what moves him;
+; @unknown for none.
+(define-func who-would (?ww-victim ?ww-act)
+  (bind (suspect ?ww-victim ?ww-act @nothing) ?ww-suspect)
+  (cond (case (is-list ?ww-suspect) (suspicion-reply (nth 1 ?ww-suspect)))
+        (else @unknown)))
+
+; The reply a suspicion is said by: what moves the man, which names him.
+(define-func suspicion-reply (?sr-cause)
+  (msg /utterable /reply ?sr-cause))
+
+(define-func suspicion-granted (?sg-cause)
+  (msg /utterable /reply @true ?sg-cause))
+
+; (whether-would ?victim ?act ?who) - whether any man (?who @nothing), or ?who, would come to it, the same way.
+(define-func whether-would (?wh-victim ?wh-act ?wh-who)
+  (bind (suspect ?wh-victim ?wh-act ?wh-who) ?wh-suspect)
+  (cond (case (is-list ?wh-suspect) (suspicion-granted (nth 1 ?wh-suspect)))
+        (else @unknown)))
+
 ; (who-against ?whom) - one @self holds had reason to harm ?whom: who set him terms, who he owed, who bore him ill
 ; will; @unknown for none.
 (define-func who-against (?whom)
