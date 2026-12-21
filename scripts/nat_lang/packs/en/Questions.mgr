@@ -596,6 +596,7 @@
 .
 "[who|whom] do you trust most"
 (identify <{?_you /pres trust @o}>)
+:: parse-only
 .
 
 
