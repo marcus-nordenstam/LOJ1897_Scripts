@@ -5,6 +5,8 @@
 ;   verb <base> {<label>} <slot>:<field> ..         a verb, its forms from morphology.mverb
 ;   pred "<words>" {<label>} <slot>:<field> ..      a predicate, said after be
 ;   noun "<words>" {<label>} <slot>:<field> ..      a noun, said of the one its subject names
+;   verb <base> "(<episodes>)" <slot>:<field> ..    a verb laid onto an episode set, not a label:
+;                                                   asked when only (syntax.mrule's when and last)
 ;
 ; A slot is subj, obj, obj2, or the preposition that heads it (to, from); a slot in ( ) may be
 ; left unsaid - a field the description leaves open, or a word, which is read either way and always
@@ -61,3 +63,11 @@ noun "full name"     {name}             subj:subject  obj:target  :: parse-only
 noun nationality     {nationality}      subj:subject  obj:target
 noun "social class"  {class-situation}  subj:subject  obj:target
 noun age             {age}              subj:subject  obj:target
+
+; What the one asked saw: the episodes he holds the man he saw is in, that came to him by his own
+; senses (RULED Marcus 2026-12-21: seeing is no label, only the /per source of what he holds). His
+; own sightings, so he is the one asked: "when did you see Walter".
+verb see    "(involving target /per)"  subj:"you"  obj:target
+
+; Deeds of the one asked and of others.
+verb light  {LIGHT}  subj:subject  obj:target

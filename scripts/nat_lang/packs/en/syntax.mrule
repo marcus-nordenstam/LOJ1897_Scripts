@@ -2,9 +2,11 @@
 ; syntax.mrule - the English clause rules. Each is written once and laid over every entry of
 ; lexicon.mlex it fits, in each tense of features.mfeat, giving productions of its class.
 ;
-;   ask <kind> <func> <tense>=<tense-token> ..
-;       what a kind of question is: the corpus question func its description is handed to,
-;       and the tense the description is asked in for each tense the question is said in.
+;   ask <kind> <func>|"<mc>" <tense>=<tense-token> ..
+;       what a kind of question is: the corpus question func its description is handed to, or
+;       the MC it writes, D in it the description and E its episodes - (every D:@o) of a label's
+;       entry, the entry's own of an episode set's - and the tense the description is asked in
+;       for each tense the question is said in.
 ;   <class> <np-class> <gap> : <pattern> => <kind>
 ;       gap: subj, the subject is asked for; obj, a slot after the verb is; none, a yes or no.
 ;       pattern: words, [a|b] and #word-classes as in a .mgr phrase; <do> and <be> the
@@ -19,6 +21,8 @@
 ask identify  identify  pres=/pres  past=/ever
 ask whether   whether   pres=/pres  past=/ever
 ask value     value     pres=/pres  past=/ever
+ask when      "(when-began E ?_I @false)"  pres=/pres  past=/ever
+ask last      "(when-began E ?_I @true)"   pres=/pres  past=/ever
 
 QSP   Q-NP obj  : [who|whom] <do> <subj> <verb:base> <rest>         => identify
 QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify
@@ -37,3 +41,12 @@ EMBQ  Q-NP none : [whether|if] <subj> <verb:fin> <rest>             => whether
 EMBQ  Q-NP none : [whether|if] <subj> <be> <pred> <rest>            => whether
 QSP   POSS obj  : what <be> <poss> <noun>                         => value
 EMBQ  POSS obj  : what <poss> <noun> <be>                         => value
+QSP   Q-NP none : #asked-when [exactly|] <do> <subj> <verb:base> <rest>    => when
+QSP   Q-NP none : #asked-when <be> it that <subj> <verb:fin> <rest>        => when
+QSP   Q-NP none : what time <be> it when <subj> <verb:fin> <rest>          => when
+QSP   Q-NP none : #asked-when <do> you [say|think] <subj> <verb:fin> <rest> => when
+QSP   Q-NP none : #asked-when <do> <subj> last <verb:base> <rest>          => last
+QSP   Q-NP none : #asked-when <do> <subj> <verb:base> <rest> last          => last
+QSP   Q-NP none : when <be> the last time <subj> <verb:fin> <rest>         => last
+EMBQ  Q-NP none : when <subj> <verb:fin> <rest>                            => when
+EMBQ  Q-NP none : when <subj> last <verb:fin> <rest>                       => last

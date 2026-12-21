@@ -232,15 +232,6 @@
 ; When a sighting, a lighting or what the line last said told of was, as he reckons it from memory (Marcus
 ; 2026-12-20): "What time did you see him?", "When did you light the lamp?", "When did that happen?" - so a
 ; testimony comes to hold the time its fact is about only when he tells it.
-"#asked-when did you see $seen(Q-NP)"
-(when-began (involving $seen(Q-NP) /per) ?_I @false)
-.
-"#asked-when did you last see $seen(Q-NP)"
-(when-began (involving $seen(Q-NP) /per) ?_I @true)
-.
-"#asked-when did you light $lit(Q-NP)"
-(when-began (every {?_you LIGHT $lit(Q-NP) /ever}) ?_I @false)
-.
 "#asked-when did [that|this|it] happen"
 (when-that @that)
 .
