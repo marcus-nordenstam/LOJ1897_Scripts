@@ -203,6 +203,24 @@
         (then (bind @true ?mf-fits) (break))))
   ?mf-fits)
 
+; (act-fits ?cause ?act) - a deed of the label ?act, done to a man, can have caused a death of the kind ?cause by a row
+; of cause-acts: a beating is no drowning.
+(define-func /act-fits act-fits (?af-cause ?af-act)
+  (bind @false ?af-fits)
+  (for-each-row cause-acts /(cause ?af-row-cause) /(act ?af-row-act)
+    (if (and (is-a ?af-cause ?af-row-cause) (eq ?af-act ?af-row-act))
+        (then (bind @true ?af-fits) (break))))
+  ?af-fits)
+
+; (act-cause ?act) - the kind of violence a deed of the label ?act kills by: its row of cause-acts; @nothing for a
+; deed of none.
+(define-func act-cause (?ac-act)
+  (bind @nothing ?ac-cause)
+  (for-each-row cause-acts /(cause ?ac-row-cause) /(act ?ac-row-act)
+    (if (eq ?ac-act ?ac-row-act)
+        (then (bind ?ac-row-cause ?ac-cause) (break))))
+  ?ac-cause)
+
 ; (means-is ?thing ?means) - ?thing is of the kind ?means names, or carries the flag it names.
 (define-func means-is (?mi-thing ?mi-means)
   (cond (case (is-a ?mi-means flag) (has-flag ?mi-thing ?mi-means))
