@@ -340,7 +340,7 @@
 ; ?means-tied ?motive ?root ?opportunity) - the accusation the case board holds, as the sentences of the sworn
 ; complaint that says it, one a part: the charge, the cause of death, the means and whether the evidence ties the
 ; accused to it, the opportunity and the motive. ?hour is the instant the hour of death began; a part the board does
-; not hold is @nothing, an opportunity it does not back @false, each said as not established, so the complaint is
+; not hold is @nothing, an opportunity it does not back @false, each said as what no evidence yet shows, so the complaint is
 ; also the list of what is missing. An accused the board holds as no one it can name is a person unknown.
 (define-func /complaint complaint (?cp-accused ?cp-victim ?cp-cause ?cp-place ?cp-hour ?cp-means ?cp-means-tied
                                    ?cp-motive ?cp-root ?cp-opportunity)
@@ -357,8 +357,9 @@
   (bind (cond (case (substantial ?cp-cause) (formulaic complaint-cause ?cp-victim ?cp-cause))
               (else (formulaic complaint-no-cause)))
         ?cp-death)
-  (bind (cond (case (substantial ?cp-means) (formulaic complaint-means ?cp-who ?cp-means ?cp-means-tied))
-              (else (formulaic complaint-no-means)))
+  (bind (cond (case (unsubstantial ?cp-means) (formulaic complaint-no-means))
+              (case ?cp-means-tied (formulaic complaint-means ?cp-who ?cp-means))
+              (else (formulaic complaint-untied-means ?cp-who ?cp-means)))
         ?cp-with)
   (bind (cond (case ?cp-opportunity (formulaic complaint-opportunity ?cp-who))
               (else (formulaic complaint-no-opportunity)))

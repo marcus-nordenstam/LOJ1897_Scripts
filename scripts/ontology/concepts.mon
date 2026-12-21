@@ -995,11 +995,11 @@
     ; (formulaic name-echo <his name>).
     (name-echo)
     ; The sentences of a sworn complaint, the accusation a case board holds (funcs/cases.mc /complaint):
-    ; the charge, the cause of death, the means, the opportunity and the motive, each said as not
-    ; established while the board does not back it.
+    ; the charge, the cause of death, the means, the opportunity and the motive, each said as what no
+    ; evidence yet shows while the board does not back it - a phrase of its own, which the board draws apart.
     (complaint-sentence
-      (.. complaint-charge complaint-cause complaint-no-cause complaint-means complaint-no-means
-          complaint-opportunity complaint-no-opportunity complaint-motive complaint-no-motive))
+      (.. complaint-charge complaint-cause complaint-no-cause complaint-means complaint-untied-means
+          complaint-no-means complaint-opportunity complaint-no-opportunity complaint-motive complaint-no-motive))
     ; When he last saw a man, a when-question asked of no time answered (funcs/witness.mc when-seen); the time alone
     ; any when-question is answered by (funcs/talk.mc reckoned-reply).
     (last-seen)
