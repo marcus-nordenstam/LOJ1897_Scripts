@@ -6,17 +6,19 @@
 ;   pred "<words>" {<label>} <slot>:<field> ..      a predicate, said after be
 ;
 ; A slot is subj, obj, obj2, or the preposition that heads it (to, from); a slot in ( ) may be
-; left unsaid. A field is subject or target of the label, or a word in quotes said in that slot
-; and filling nothing.
+; left unsaid - a field the description leaves open, or a word, which is read either way and always
+; said. A field is subject or target of the label, or a word in quotes said in that slot and filling
+; nothing. `:: parse-only` after the slots: the entry is read and never
+; said - lend, borrow and lose name the act a debt began with, which "owe" says as it stands.
 ; -----------------------------------------------------------------------------
 
 ; A debt: the one who owes is the subject, the one owed the target.
 verb owe     {owe}  subj:subject  obj:target  (obj2:"money")
 verb owe     {owe}  subj:subject  (obj:"money")  (to:target)
-verb lend    {owe}  subj:target  obj:subject  (obj2:"money")
-verb lend    {owe}  subj:target  (obj:"money")  to:subject
-verb borrow  {owe}  subj:subject  (obj:"money")  from:target
-verb lose    {owe}  subj:subject  (obj:"money")  to:target
+verb lend    {owe}  subj:target  obj:subject  (obj2:"money")  :: parse-only
+verb lend    {owe}  subj:target  (obj:"money")  to:subject  :: parse-only
+verb borrow  {owe}  subj:subject  (obj:"money")  from:target  :: parse-only
+verb lose    {owe}  subj:subject  (obj:"money")  to:target  :: parse-only
 pred "in debt"  {owe}  subj:subject  (to:target)
 pred indebted   {owe}  subj:subject  (to:target)
 pred owing      {owe}  subj:subject  (obj:"money")  (to:target)
