@@ -234,6 +234,8 @@ verb smell    /prog = -
 
 verb die      /pres = dies
 verb die      /past = died
+verb pass     /pres = passes
+verb pass     /past = passed
 verb die      /prog = dying
 verb die      /told = -
 

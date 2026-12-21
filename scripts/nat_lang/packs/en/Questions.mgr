@@ -81,10 +81,10 @@
 :: realize-only
 .
 ; How a man looks, as the answerer saw him: "The light was dim, but I could make out that he was tall."
-"describe $who(Q-NP)"
+"describe $who(Q-NP) [to me|]"
 (looks-teller ?_I $who(Q-NP))
 .
-"what did $who(Q-NP) look like"
+"[what did|what does] $who(Q-NP) look like"
 (looks-teller ?_I $who(Q-NP))
 .
 "#description-ask a description of $who(Q-NP)"
@@ -107,7 +107,7 @@
 "tell me about your $rel(REL)"
 (tell-about (o /known {?_you /ever $rel(REL) @o}) ?_I @true)
 .
-"tell me about $np(Q-NP)"
+"tell me [something|] about $np(Q-NP)"
 (tell-about $np(Q-NP) ?_I @false)
 .
 
@@ -185,6 +185,10 @@
 
 "where $verb(VERB|do) $who(Q-NP) live"
 (where-home $who(Q-NP) $verb(VERB|do))
+.
+"[where is it that you live|where are you living|where is it you live]"
+(where-home ?_you (/pres))
+:: parse-only
 .
 
 ; When an occasion is held, as the one asked knows it: a meal at a home, or one he knows of.
@@ -377,6 +381,10 @@
 "is $who(POSS) $rel(REL) [alive|still alive|living]"
 (is-in-condition (who-related $who(POSS) $rel(REL) (/ever)) alive)
 .
+"does $who(POSS) $rel(REL) [still live|live still|yet live]"
+(is-in-condition (who-related $who(POSS) $rel(REL) (/ever)) alive)
+:: parse-only
+.
 
 
 ; --- 3. EDUCATION & TRAINING -------------------------------------------------
@@ -426,6 +434,10 @@
 
 "what $verb(VERB|do) $who(Q-NP) do [for a living|]"
 (what-job $who(Q-NP))
+.
+"[what work do you do|what is it that you do|what line of work are you in|what line are you in|what work is it you do]"
+(what-job ?_you)
+:: parse-only
 .
 "what $verb(VERB|be) $who(POSS) #job-noun"
 (what-job $who(POSS))
@@ -484,6 +496,10 @@
 .
 "$aux(VERB|do|/(mood /pres)) $person(Q-NP|/subject) owe any money"
 (whether <{$person(Q-NP) /pres owe ?}>)
+.
+"[have you|have you got|do you have] any debts"
+(whether <{?_you /pres owe ?}>)
+:: parse-only
 .
 "$aux(VERB|do|/(mood /past)) $person(Q-NP|/subject) owe any money"
 (whether <{$person(Q-NP) /ever owe ?}>)
@@ -680,6 +696,10 @@
 ; "where was John yesterday morning".
 "where $verb(VERB|be) $who(Q-NP) $when(WHEN)"
 (where-was $who(Q-NP) $when(WHEN))
+.
+"where $verb(VERB|be) it [that|] $who(Q-NP) $verb(VERB|be) $when(WHEN)"
+(where-was $who(Q-NP) $when(WHEN))
+:: parse-only
 .
 "where did $who(Q-NP) [go|spend] $when(WHEN)"
 (where-was $who(Q-NP) $when(WHEN))
@@ -941,7 +961,10 @@
 "did $person(Q-NP) have [any|an|] [enemies|enemy]"
 (whether-would $person(Q-NP) ? @nothing)
 .
-"[who had it in for|who bore a grudge against|who held a grudge against] $person(Q-NP)"
+"[who had it in for|who has it in for|who bore a grudge against|who held a grudge against|who had a grudge against|who has a grudge against] $person(Q-NP)"
+(who-would $person(Q-NP) ?)
+.
+"who [bore|bears] $person(Q-NP) a grudge"
 (who-would $person(Q-NP) ?)
 .
 "who [were|was] $who(POSS) [enemies|enemy]"
@@ -1120,8 +1143,14 @@
 
 ; A question as it is asked inside another - "tell me what your name is" - or as the
 ; thing asked for - "tell me your name". The MC is the direct question's.
-"[your name|what your name is]"
+"[your name|what your name is|your own name]"
 (value <{?_you /pres name @o}>)
+.
+"what $who(Q-NP) [looks|looked] like"
+(looks-teller ?_I $who(Q-NP))
+.
+"where $who(Q-NP) $verb(VERB|be) $when(WHEN)"
+(where-was $who(Q-NP) $when(WHEN))
 .
 "what happened"
 (what-happened ?_I ?_then)

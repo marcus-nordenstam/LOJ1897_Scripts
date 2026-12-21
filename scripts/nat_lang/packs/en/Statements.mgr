@@ -159,6 +159,10 @@ $form(FORM)
 {$sub-np(NP) /(riders $verb(VERB|be)) job $kind(KIND|/(isa job))}
 :: terse
 .
+"$sub-np(NP) $verb(VERB|be) a $kind(KIND|/(isa job)) by [trade|profession]"
+{$sub-np(NP) /(riders $verb(VERB|be)) job $kind(KIND|/(isa job))}
+:: parse-only
+.
 
 ; Warm - the speaker approves of the subject's livelihood; "earns a living"
 ; casts honest labour as a virtue. The 1897-narrator turn of phrase.
@@ -994,6 +998,22 @@ $form(FORM)
 ; Uses PNAME for the value so proper names get [n ...] wrapper
 " $sub-np(NP) ++'s $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)"
 {$sub-np(NP)      $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)} .
+
+; A man dead, told by his death: "he has died" - die is the act DIE, read by the action lines.
+"$sub-np(NP) [has|have] died"
+{$sub-np(NP) /pres condition dead}
+:: parse-only
+.
+
+; A man naming himself: "I am Tom Hale", "they call me Tom Hale", "Tom Hale is my name".
+"[i am|the name is|they call me|people call me|i am called|i go by] $pname(PNAME)"
+{?_I /pres name $pname(PNAME)}
+:: parse-only
+.
+"$pname(PNAME) is my name"
+{?_I /pres name $pname(PNAME)}
+:: parse-only
+.
 
 ; The same said by a possessive pronoun: "my name is Tom Hale", "his name was John".
 " $my(PRONOUN|/possessive) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME) "

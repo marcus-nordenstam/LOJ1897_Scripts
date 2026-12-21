@@ -17,7 +17,11 @@
 ;       stranded - unless <wh-pp> fronted it; <noun> a noun's words and <poss> the one it is
 ;       of, a possessive hole of <np-class>; <obj> the object said where the subject stands
 ;       and <verb:part> the participle, a passive's. A rule that says no <subj> and asks none
-;       leaves the subject unsaid: "was Walter killed", "did somebody kill Walter".
+;       leaves the subject unsaid: "was Walter killed", "did somebody kill Walter"; <none> says
+;       the object as no one at all, and <any> as anyone after a not, open in what it composes:
+;       "he owes nobody", "he does not owe anybody".
+;   A statement's kind writes R, the content relation it composes, or N, that relation denied.
+;   The statements are read only: what an NPC tells is said by Statements.mgr until phase 3.
 ; -----------------------------------------------------------------------------
 
 ask identify  identify  pres=/pres  past=/ever
@@ -25,6 +29,8 @@ ask whether   whether   pres=/pres  past=/ever
 ask value     value     pres=/pres  past=/ever
 ask when      "(when-began E ?_I @false)"  pres=/pres  past=/ever
 ask last      "(when-began E ?_I @true)"   pres=/pres  past=/ever
+ask says      "R"  pres=/pres  past=/past
+ask denies    "N"  pres=/pres  past=/past
 
 QSP   Q-NP obj  : [who|whom] <do> <subj> <verb:base> <rest>         => identify
 QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify
@@ -68,3 +74,12 @@ QSP   POSS obj  : who <be> it that <be> <poss> <noun>                  => identi
 EMBQ  POSS obj  : who <poss> <noun> <be>                               => identify
 QSP   POSS obj  : what might <poss> <noun> be                          => value  :: parse-only
 QSP   POSS obj  : [and|] <poss> <noun> <be>                            => value  :: parse-only
+QSP   Q-NP none : [has|have] <subj> <verb:part> <rest>                 => whether  :: parse-only
+ST    NP   none : <subj> <verb:fin> <rest>                             => says    :: parse-only
+ST    NP   none : <subj> <be> <pred> <rest>                            => says    :: parse-only
+ST    NP   none : <subj> [has|have] <verb:part> <rest>                 => says    :: parse-only
+ST    NP   none : <subj> [do|does|did] not <verb:base> <rest>          => denies  :: parse-only
+ST    NP   none : <subj> [do|does|did] not <verb:base> <none>          => denies  :: parse-only
+ST    NP   none : <subj> [do|does|did] not <verb:base> <any>           => denies  :: parse-only
+ST    NP   none : <subj> <verb:fin> <none>                              => denies  :: parse-only
+ST    NP   none : <subj> [is|are|was|were|am] not <pred> <rest>        => denies  :: parse-only
