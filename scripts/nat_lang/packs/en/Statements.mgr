@@ -1660,14 +1660,14 @@ $form(FORM)
 {$sub-np(NP) $state(STATE) $obj(ST|QS|MSG|NP)}
 .
 
-; What a thing is: isa takes a kind and nothing else.
 ; What a man wears: "Zelie Dupre wore a bowler".
 " $sub-np(NP) $verb(VERB|wear) $item(INDEF-KIND) "
 {$sub-np(NP) /(riders $verb(VERB|wear)) wear $item(INDEF-KIND) ?}
 .
 
-" $sub-np(NP) $verb(VERB|be) $kind(INDEF-KIND) "
-{$sub-np(NP) /(riders $verb(VERB|be)) isa $kind(INDEF-KIND)}
+; What a thing is: a physical kind - "he is a farmer" is his job, never a kind he is.
+" $sub-np(NP) $verb(VERB|be) a $kind(KIND|/(isa physical-object)) "
+{$sub-np(NP) /(riders $verb(VERB|be)) isa $kind(KIND|/(isa physical-object))}
 .
 
 ; What a thing is not, said of one called by a kind it is not: "that knife is no sweater".

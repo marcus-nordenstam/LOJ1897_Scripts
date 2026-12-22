@@ -581,14 +581,16 @@ life-aim
 (o /known human {@o /past name $pname(PNAME)})
 .
 
+:Q-YOUR-REL-NP
+
+"your $rel(REL)"
+(o /known {?_you /ever $rel(REL) @o})
+.
+
 :Q-REL-NP
 
 "my $rel(REL)"
 (o /known {?_I /ever $rel(REL) @o})
-.
-
-"your $rel(REL)"
-(o /known {?_you /ever $rel(REL) @o})
 .
 
 "$pname(PNAME) ++'s $rel(REL)"
@@ -607,13 +609,17 @@ life-aim
 (o /known <what-home $pname(PNAME) /ever>)
 .
 
-:Q-REG-NP = Q-NAMED-NP|Q-REL-NP
+:Q-REG-NP = Q-NAMED-NP|Q-YOUR-REL-NP|Q-REL-NP
 
 :Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
 
+; A man asked to be told about, other than by his bond to the one asked: "tell me about your
+; mother" names him by it (tell-about's ?by-bond), Questions.mgr.
+:Q-TOLD-NP = VARIABLE|PRONOUN|Q-NAMED-NP|Q-REL-NP|DEF-NP|PNAME
+
 ; A question noun phrase that is not a bare name: "who is your brother" asks his name, while "who is
 ; Tom Hale" asks who he is (who-is, Questions.mgr).
-:Q-DESC-NP = VARIABLE|PRONOUN|Q-REL-NP
+:Q-DESC-NP = VARIABLE|PRONOUN
 
 ; The possessor a question folds its asker into: "your" asks about the one spoken to, "my" about
 ; the speaker, "John's" about a named third party - one question template serves all three.

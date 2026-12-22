@@ -236,6 +236,8 @@ verb die      /pres = dies
 verb die      /past = died
 verb pass     /pres = passes
 verb pass     /past = passed
+verb live     /pres = lives
+verb live     /past = lived
 verb die      /prog = dying
 verb die      /told = -
 

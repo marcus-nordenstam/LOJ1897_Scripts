@@ -107,8 +107,8 @@
 "tell me about your $rel(REL)"
 (tell-about (o /known {?_you /ever $rel(REL) @o}) ?_I @true)
 .
-"tell me [something|] about $np(Q-NP)"
-(tell-about $np(Q-NP) ?_I @false)
+"tell me [something|] about $np(Q-TOLD-NP)"
+(tell-about $np(Q-TOLD-NP) ?_I @false)
 .
 
 ; What the asker meant by a then, there, he, she or it his line left without one: the time, place or
@@ -213,18 +213,11 @@
 (value <{$who(Q-NP) /pres age @o}>)
 .
 
-; alive / dead
-"$verb(VERB|be) $who(Q-NP) alive"
-(is-in-condition $who(Q-NP) alive)
-.
-"$verb(VERB|be) $who(Q-NP) dead"
-(is-in-condition $who(Q-NP) dead)
-.
-
-; When an episode he was told began, of no time or of one only before the line: "When was it that
-; someone found that knife on the cove path?"
+; When an episode he was told began, of no time or of one only before the line, as an NPC asks it:
+; "When was it that someone found that knife on the cove path?" A player's is the clause rules'.
 "#asked-when was it that $episode(ST)"
 (when-began (every $episode(ST)) ?_I @false)
+:: realize-only
 .
 
 ; When a sighting, a lighting or what the line last said told of was, as he reckons it from memory (Marcus
@@ -287,14 +280,14 @@
 "who $np(Q-DESC-NP) is"
 (value <{$np(Q-DESC-NP) /pres name @o}>)
 .
-"who $np(Q-NP) was"
-(value <{$np(Q-NP) /ever name @o}>)
+"who $np(Q-DESC-NP|Q-NAMED-NP|DEF-NP|PNAME) was"
+(value <{$np(Q-DESC-NP|Q-NAMED-NP|DEF-NP|PNAME) /ever name @o}>)
 .
 "who is $np(Q-DESC-NP)"
 (value <{$np(Q-DESC-NP) /pres name @o}>)
 .
-"who was $np(Q-NP)"
-(value <{$np(Q-NP) /ever name @o}>)
+"who was $np(Q-DESC-NP|Q-NAMED-NP|DEF-NP|PNAME)"
+(value <{$np(Q-DESC-NP|Q-NAMED-NP|DEF-NP|PNAME) /ever name @o}>)
 .
 "can you identify $np(Q-NP)"
 (value <{$np(Q-NP) /pres name @o}>)
@@ -367,9 +360,6 @@
 "are you a [widow|widower]"
 (whether <{?_you /past spouse ?}>)
 .
-"who is $who(POSS) #spouse-noun"
-(who-related $who(POSS) spouse (/pres))
-.
 
 "$verb(VERB|do) $who(Q-NP) have [any |] children"
 (has-children $who(Q-NP))
@@ -381,14 +371,6 @@
 (has-children ?_you)
 .
 
-; "are they alive" - per-named-person; mirrors the existing alive/dead set.
-"is $who(POSS) $rel(REL) [alive|still alive|living]"
-(is-in-condition (who-related $who(POSS) $rel(REL) (/ever)) alive)
-.
-"does $who(POSS) $rel(REL) [still live|live still|yet live]"
-(is-in-condition (who-related $who(POSS) $rel(REL) (/ever)) alive)
-:: parse-only
-.
 
 
 ; --- 3. EDUCATION & TRAINING -------------------------------------------------
@@ -915,9 +897,6 @@
 "[where is your home|where do you reside|what is your address]"
 (where-home ?_you (/pres))
 .
-"what is $who(POSS) #spouse-noun ++'s name"
-(value <what-name (who-related $who(POSS) spouse (/pres))>)
-.
 
 
 
@@ -938,8 +917,8 @@
 "[what do you know about|what can you tell me about|what could you tell me about|can you tell me about|could you tell me about|tell me what you know about|what else do you know about] your $rel(REL)"
 (tell-about (o /known {?_you /ever $rel(REL) @o}) ?_I @true)
 .
-"[what do you know about|what can you tell me about|what could you tell me about|can you tell me about|could you tell me about|tell me what you know about|what else do you know about] $np(Q-NP)"
-(tell-about $np(Q-NP) ?_I @false)
+"[what do you know about|what can you tell me about|what could you tell me about|can you tell me about|could you tell me about|tell me what you know about|what else do you know about] $np(Q-TOLD-NP)"
+(tell-about $np(Q-TOLD-NP) ?_I @false)
 .
 "what did $who(Q-NP) do [for a living|for work|for his living]"
 (what-job $who(Q-NP))
@@ -1180,12 +1159,6 @@
 "[whether|if] you have children"
 (has-children ?_you)
 .
-"who your #spouse-noun is"
-(who-related ?_you spouse (/pres))
-.
-"[whether|if] your $rel(REL) is alive"
-(is-in-condition (who-related ?_you $rel(REL) (/ever)) alive)
-.
 "what you studied"
 (what-studied ?_you)
 .
@@ -1223,6 +1196,9 @@
 "who this was"
 (value <{?_this /ever name @o}>)
 .
-"who $np(Q-NP) is"
-(value <{$np(Q-NP) /pres name @o}>)
+"who $np(Q-DESC-NP) is"
+(value <{$np(Q-DESC-NP) /pres name @o}>)
+.
+"who $who(PNAME) is"
+(who-is $who(PNAME) ?_I)
 .

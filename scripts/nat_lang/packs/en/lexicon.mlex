@@ -80,7 +80,10 @@ verb light  {LIGHT}  subj:subject  obj:target
 ; A man's kin, each a word the REL reader reads and the label it names: "who is your mother".
 noun "$rel(REL)"     {$rel(REL)}        subj:subject  obj:target
 
-; Death, and the state a death leaves.
+; Life, death, and the state a death leaves.
+pred alive                 {condition=alive}  subj:subject
+pred living                {condition=alive}  subj:subject  :: parse-only
+verb live                  {condition=alive}  subj:subject  :: parse-only
 pred dead                  {condition=dead}  subj:subject
 pred "no longer living"    {condition=dead}  subj:subject  :: parse-only
 pred "gone to his reward"  {condition=dead}  subj:subject  :: parse-only

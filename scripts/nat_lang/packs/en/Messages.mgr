@@ -216,8 +216,8 @@ $form(FORM)
 
 ; Bare kind of thing (e.g. "a beer"); a category ("middle class") is said bare, as a noun phrase.
 
-"$kind(INDEF-KIND|/(isa physical-object))"
-(msg $kind(INDEF-KIND|/(isa physical-object)))
+"a $kind(KIND|/(isa physical-object))"
+(msg $kind(KIND|/(isa physical-object)))
 .
 
 "$things(THING-PLUR)"
