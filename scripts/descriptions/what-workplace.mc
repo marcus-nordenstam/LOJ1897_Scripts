@@ -1,3 +1,3 @@
 ; Where ?who works.
-(define-form <what-workplace ?who>
+(define-description <what-workplace ?who>
   {?who workplace @o})
