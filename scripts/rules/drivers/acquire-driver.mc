@@ -10,7 +10,7 @@
 (driver {@self intent {@self acquire ?kind}}:?intent
   (and
     (try
-      (role ?mine (is-a ?mine ?kind) {@self own ?mine} (spatial ?mine building (any {@self home ?}).target)
+      (role ?mine (is-a ?mine ?kind) {@self own ?mine} (spatial ?mine building (any /most-substantial {@self home ?}).target)
                   -{@self get ?mine /fail /(caused-by ?intent)}
         (when (unknown (spatial ?mine held-by)))
         (declare-utility always-pick)
@@ -28,7 +28,7 @@
             /(feasible (>= (carrying-cash-pile-count @self) (price ?kind)))
             /(cost (money-cost-util (carrying-cash-pile-count @self) (price ?kind)))))))
     (try
-      (role ?agent {?agent isa human, condition alive} {@self acquaintance ?agent /ever}
+      (role ?agent <living-human ?agent> <ever-acquainted @self ?agent>
         (when (has-cause ?intent {@self intent {@self kill ?}}))
         (effects
           (maintain-proposal {@self hire-procure ?agent ?kind}

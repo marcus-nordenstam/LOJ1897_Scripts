@@ -8,8 +8,8 @@
               -{@self hair-fixation ?}
     ; A random adult the predator KNOWS the look of (has perceived his hair and
     ; eyes), sampled by roulette - the victim-type prototype.
-    (role ?proto {?proto isa human, condition alive}
-                 {?proto age-band young-adult|middle-aged|mature|elderly}
+    (role ?proto <living-human ?proto>
+                 <an-adult ?proto>
                  (!= ?proto @self)
                  {?proto hair ?hair}
                  {?proto eyes ?eyes}

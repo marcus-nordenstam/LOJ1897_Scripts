@@ -47,10 +47,10 @@
       (effects
         (for-each ?bore (every {@self child ?})
           (bind ?bore.target ?sibling)
-          (if (and (neq ?sibling ?child) (unsubstantial (any {?sibling condition dead})))
+          (if (and (neq ?sibling ?child) (unsubstantial (any <dead ?sibling>)))
               (then (begin-intent {@self intent {@self introduce ?child ?sibling}}
                                   /(utility crisis 1000)))))
-        (if (unsubstantial (any {?father condition dead}))
+        (if (unsubstantial (any <dead ?father>))
             (then (begin-intent {@self intent {@self introduce ?child ?father}}
                                 /(utility crisis 1000))))
         (set-outcome ?give-birth /succ)))))

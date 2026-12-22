@@ -32,8 +32,8 @@
               {@self fancy ?}
     ; ?target is the specific person @self is attracted to (attraction at least
     ; the `fancy` band - the same gate court / love-match read).
-    (role ?target {?target isa human, condition alive}
-                  {?target age-band youth|young-adult|middle-aged|mature|elderly}
+    (role ?target <living-human ?target>
+                  <grown ?target>
                   {@self fancy|desire|crave ?target}
                   (spatial ?target co-located @self)
 

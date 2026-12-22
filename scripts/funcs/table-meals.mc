@@ -40,7 +40,7 @@
 (define-func table-meal-at (?meal ?place)
   (bind @nothing ?tma-meal)
   (for-each ?tma-each (every <occasion-at ?meal ?>)
-    (bind (any {?tma-each held-on ?}) ?tma-on)
+    (bind (any /most-substantial {?tma-each held-on ?}) ?tma-on)
     (if (and (is-belief ?tma-on) (is-table-meal ?tma-each) (within-place (occasion-place-of ?tma-each) ?place)
              (due ?tma-on.target 0 0))
         (then (bind ?tma-each ?tma-meal) (break))))
@@ -66,7 +66,7 @@
 ; (lingers-after-bite ?other) - ?other's last bite, as @self saw it, ended no longer ago than a diner
 ; lingers at the table.
 (define-func lingers-after-bite (?other)
-  (bind (any {?other EAT ? ? /past /most-recent}) ?lab-bite)
+  (bind (any /most-substantial <last-ate ?other ? ?>:@o) ?lab-bite)
   (and (is-belief ?lab-bite) (< (time seconds) (+ (end-time ?lab-bite) (seconds k-linger-minutes min)))))
 
 ; (table-at ?who) - the table ?who eats at, as @self knows where he is: the table nearest him in his

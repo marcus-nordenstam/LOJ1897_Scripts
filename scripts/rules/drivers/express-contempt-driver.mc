@@ -34,7 +34,7 @@
   ; Open contempt is a considered, adult act - minors do not deliver it.
   (belief {@self compassion ?compassion}
               {@self age-band young-adult|middle-aged|mature|elderly}
-    (role ?victim {?victim isa human, condition alive}
+    (role ?victim <living-human ?victim>
                   ; @self holds ?victim in deep contempt (esteem `despise`, the
                   ; floor esteem band - so the exact-band belief IS "esteem at
                   ; least despise"), read as an EXPLICIT verb-state belief.
@@ -49,10 +49,10 @@
 
       ; The moral material @self can voice, read per victim - each tolerant.
       (do
-        (any {?victim break-off|disinherit ? /ever}):?misdeed
-        (any {?victim sobriety ?}):?sobriety
-        (any {?victim lover ?}):?lover
-        (any {?victim decorum ?}):?decorum)
+        (any /most-substantial {?victim break-off|disinherit ? /ever}):?misdeed
+        (any /most-substantial {?victim sobriety ?}):?sobriety
+        (any /most-substantial {?victim lover ?}):?lover
+        (any /most-substantial {?victim decorum ?}):?decorum)
 
       (select-row (table contempt-ladder)
         (bind context ?ctx)

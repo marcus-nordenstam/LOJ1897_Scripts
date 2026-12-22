@@ -59,16 +59,16 @@
             (effects
               (bind (kin-label spouse ?partner) ?bond)
               (begin-belief {@self ?bond ?partner})
-              (if (substantial (any {@self gender female}))
+              (if (substantial (any <a-woman @self>))
                   (then (wed-into-home ?partner)))
               (set-outcome ?wed /succ))))))))
 
 ; (wed-into-home ?husband) - @self, a bride, comes to live in ?husband's home and household, as
 ; spouse, when she knows where he lives and does not live there already.
 (define-func wed-into-home (?husband)
-  (bind (any {?husband home ?}) ?wh-lives)
-  (if (and (substantial ?wh-lives) (unsubstantial (any {@self home ?wh-lives.target})))
-      (then (take-home ?wh-lives.target spouse))))
+  (any /most-substantial {?husband home ?wh-lives})
+  (if (and (substantial ?wh-lives) (unsubstantial (any {@self home ?wh-lives})))
+      (then (take-home ?wh-lives spouse))))
 
 ; (wed-occasion ?partner) - the wedding @self weds ?partner at: the one he hosts or ?partner invited him
 ; to, or @nothing.
@@ -87,8 +87,8 @@
   (bind (wed-occasion ?partner) ?occ)
   (bind @nothing ?venue)
   (if (substantial ?occ)
-      (then (bind (any {?occ venue ?}) ?held)
-            (bind ?held.target ?venue)))
+      (then (any /most-substantial {?occ venue ?held})
+            (bind ?held ?venue)))
   ?venue)
 
 ; (held-on-start-hour ?held-on) - the hour a one-off occasion begins.

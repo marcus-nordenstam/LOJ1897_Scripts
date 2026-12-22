@@ -31,7 +31,7 @@
 
 ; (occasion-place-of ?occ) - where ?occ is held (occasion-place), its venue read off it.
 (define-func occasion-place-of (?occ)
-  (bind (any {?occ venue ?}) ?venue)
+  (bind (any /most-substantial {?occ venue ?}) ?venue)
   (flip (is-belief ?venue) (occasion-place ?occ ?venue.target) @nothing))
 
 ; (occurrence-end-hour ?held-on) - the hour after the last minute of the occurrence of ?held-on on now,

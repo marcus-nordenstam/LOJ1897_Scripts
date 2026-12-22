@@ -79,10 +79,10 @@
 
 ; The mean upward gap between ?other's prestige and wealth and @self's, over the ones known of both.
 (define-func fortune-gap (?other)
-  (any {?other prestige ?their-prestige=-1.0})
-  (any {@self prestige ?my-prestige=-1.0})
-  (any {?other wealth ?their-wealth=-1.0})
-  (any {@self wealth ?my-wealth=-1.0})
+  (any /most-substantial {?other prestige ?their-prestige=-1.0})
+  (any /most-substantial {@self prestige ?my-prestige=-1.0})
+  (any /most-substantial {?other wealth ?their-wealth=-1.0})
+  (any /most-substantial {@self wealth ?my-wealth=-1.0})
   (bind (flip (and (>= ?their-prestige 0.0) (>= ?my-prestige 0.0)) 1.0 0.0) ?np)
   (bind (flip (and (>= ?their-wealth 0.0) (>= ?my-wealth 0.0)) 1.0 0.0) ?nw)
   (flip (> (+ ?np ?nw) 0.0)
@@ -111,8 +111,8 @@
 
 ; His class against @self's, felt on warmth.
 (define-func feel-class (?other ?cause)
-  (any {@self class-situation ?my-class=@nothing})
-  (any {?other class-situation ?their-class=@nothing})
+  (any /most-substantial {@self class-situation ?my-class=@nothing})
+  (any /most-substantial {?other class-situation ?their-class=@nothing})
   (if (and (substantial ?my-class) (substantial ?their-class))
       (then (feel-stance ?other warmth
                          (* k-standing-felt-scale
@@ -137,7 +137,7 @@
 
 ; Does @self's orientation draw him to ?other's sex? An unknown orientation reads as the common one.
 (define-func drawn-to (?same-sex)
-  (any {@self sexual-orient ?orient=@nothing})
+  (any /most-substantial {@self sexual-orient ?orient=@nothing})
   (bind (flip (substantial ?orient) ?orient hetero) ?orient)
   (flip (table-match orientation-draw orient ?orient same-sex ?same opposite-sex ?opposite)
         (= (flip ?same-sex ?same ?opposite) 1)
@@ -145,9 +145,9 @@
 
 (define-func feel-attraction (?other ?cause)
   (bind (birth-family-of @self) ?born-in)
-  (any {@self gender ?my-sex=@nothing})
-  (any {?other gender ?their-sex=@nothing})
-  (any {@self age ?age=-1})
+  (any /most-substantial {@self gender ?my-sex=@nothing})
+  (any /most-substantial {?other gender ?their-sex=@nothing})
+  (any /most-substantial {@self age ?age=-1})
   (bind (+ /float ?age 0) ?my-age)
   (bind (known-age ?other) ?their-age)
   (if (and (substantial ?my-sex) (substantial ?their-sex)
@@ -158,8 +158,8 @@
            (or (< ?their-age 0.0) (>= ?their-age k-adult-age))
            (table-match mate-value-weights gender ?my-sex looks ?w-looks status ?w-status))
       (then
-        (any {?other attractiveness ?their-looks=-1.0})
-        (any {?other prestige ?their-prestige=-1.0})
+        (any /most-substantial {?other attractiveness ?their-looks=-1.0})
+        (any /most-substantial {?other prestige ?their-prestige=-1.0})
         (bind (+ (* ?w-looks (max ?their-looks 0.0))
                  (* ?w-status (max ?their-prestige 0.0))) ?value)
         (if (and (>= ?my-age 0.0) (>= ?their-age 0.0))

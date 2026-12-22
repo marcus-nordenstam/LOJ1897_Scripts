@@ -23,7 +23,7 @@
 
 ; (unlinked ?object ?man) - @self holds no aka between ?object and ?man, either way round.
 (define-func unlinked (?object ?man)
-  (and (none {?object aka ?man /maybe}) (none {?man aka ?object /maybe})))
+  (and (none <maybe-aka ?object ?man>) (none <maybe-aka ?man ?object>)))
 
 ; (unlinked-candidates ?object) - how many of the men the comparison cannot tell from ?object @self has
 ; not yet linked to him.

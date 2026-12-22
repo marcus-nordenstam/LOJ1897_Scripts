@@ -12,7 +12,7 @@
 ; nothing else (line-ready): a line to a man he must hail first waits on the hail, not the turn.
 (define-func line-waits-on (?board)
   (bind @false ?waits)
-  (for-each ?intent (every {@self intent {@self SAY ? ?}})
+  (for-each ?intent (every <intends-to-say @self ? ?>:@o)
     (bind ?intent.target ?act)
     (if (and (eq (what-talk-has-line ?act.auxiliary @nothing) ?board)
              (line-ready ?intent ?act.auxiliary ?act.target))

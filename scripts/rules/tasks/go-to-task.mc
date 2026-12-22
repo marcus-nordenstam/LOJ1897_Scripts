@@ -79,7 +79,7 @@
   (and (stands ?proximity ?dest)
        (cond (case (is-spot ?dest) @true)
              (case (not (is-a ?dest human)) @true)
-             (else (substantial (any {@self WALK|RUN ? /succ /(caused-by ?go-to)}))))))
+             (else (substantial (any <walked-for @self ? ?go-to>))))))
 
 ; A spot nearer him than this, across the floor, he walks to however pressed he is: a few strides
 ; are no run.

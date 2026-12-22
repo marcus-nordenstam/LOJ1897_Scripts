@@ -176,7 +176,7 @@
 
 ; True when @self lives by night: his working hours hold last night's midnight or tonight's.
 (define-func lives-by-night ()
-  (any {@self job ?}): ?lbn-job
+  (any /most-substantial {@self job ?}): ?lbn-job
   (flip (unsubstantial ?lbn-job)
         @false
         (or (working-at ?lbn-job.target (time date))
@@ -339,7 +339,7 @@
   ; than the span.
   (min ?hours (+ ?play ?sensual ?social ?devotion ?exertion)): ?leisure
   (cond (case (none {@self stress ?}) 0.0)
-        (else (any {@self stress ?}).target)): ?stress
+        (else (pick (any /most-substantial {@self stress ?stress-2}) /(substantial-pick ?stress-2)))): ?stress
 
   (* ?toil k-strain-toil-per-hour (+ 1.0 (* k-strain-stress-gain ?stress))
      (leisure-mult (* k-leisure-trait-swing (+ (- (attr @self volatility) 0.5) (- (attr @self withdrawal) 0.5))))): ?wear

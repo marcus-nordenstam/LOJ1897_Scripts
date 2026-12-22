@@ -37,7 +37,7 @@
   (repeat k-hours-per-day
     (bind (interval (- (time seconds) (seconds (+ ?sh-back 1.0) h)) (- (time seconds) (seconds ?sh-back h)))
           ?sh-slot)
-    (if (substantial (any {@self ? ? /(at ?) /(during ?sh-slot)} (where (within-place (place-of @o) ?place))))
+    (if (substantial (any <at @self ? ?sh-slot (where (within-place (place-of @o) ?place))>:@o))
         (then (bind (+ ?sh-found 1.0) ?sh-found)))
     (bind (+ ?sh-back 1.0) ?sh-back)
     (if (>= ?sh-found ?sh-need)

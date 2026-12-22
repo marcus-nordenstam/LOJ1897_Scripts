@@ -20,7 +20,7 @@
     ; at a shop with a till -> the goods, the price counted into the hand, paid into the
     ; till, the goods taken. The goods are taken only once the price is in the till.
     (sequence
-      (role ?till ^pile {?till content-kind coin}
+      (role ?till ^pile <of-coin ?till>
                   (spatial @self can-reach ?till /env)
                   (unknown (spatial ?till gripped-by))
         (when (and (empty (spatial @self hold ?kind))
@@ -38,7 +38,7 @@
           (when (bb-any ?buy bbk-goods))
           (bind (bb-read ?buy bbk-goods) ?goods)
           (effects
-            (any {@self carrying-cash-pile.count ?coins=0})
+            (any /most-substantial {@self carrying-cash-pile.count ?coins=0})
             (if (and -{@self /succ PILE-TRANSFER ? ?till /(caused-by ?buy)}
                      (unsubstantial (coin-pile-in-hand @self))
                      (>= ?coins (price ?goods)))

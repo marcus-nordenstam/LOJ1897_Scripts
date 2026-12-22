@@ -52,9 +52,9 @@
     ; picked by social
     ; invisibility. ARGMAX (not roulette) so the maintained kill locks onto ONE stable
     ; target instead of re-rolling the victim every deliberation.
-    (role ?victim {?victim isa human, condition alive}
+    (role ?victim <living-human ?victim>
                   {@self spouse|fiancee|friend|lover|acquaintance|neighbour ?victim}
-                  {?victim age-band young-adult|middle-aged|mature|elderly}
+                  <an-adult ?victim>
                   (none {@self blood-kin ?victim})
                   ; TYPE FLOOR (cacheable non-@excl overlap): the victim's hair includes the
                   ; predator's hair fixation OR the victim's eyes his eye fixation.

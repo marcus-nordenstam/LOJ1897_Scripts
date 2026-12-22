@@ -117,8 +117,8 @@
 
 ; (class-fit ?other) - 1 when ?other's class is @self's, -1 when not, @nothing when either is unknown.
 (define-func class-fit (?other)
-  (any {@self class-situation ?mine=@nothing})
-  (any {?other class-situation ?theirs=@nothing})
+  (any /most-substantial {@self class-situation ?mine=@nothing})
+  (any /most-substantial {?other class-situation ?theirs=@nothing})
   (cond (case (or (unsubstantial ?mine) (unsubstantial ?theirs)) @nothing)
         (case (= ?mine ?theirs) 1.0)
         (else -1.0)))
@@ -152,13 +152,11 @@
 ; talks with his household many times a day, past what one search may list.
 (define-func talked-within (?other ?days)
   (bind @false ?talked)
-  (if (substantial (any {? participant ?other /ever}))
+  (if (substantial (any <ever-in-talk ? ?other>))
       (then
-        (bind (any {? participant ?other /ever /most-recent}) ?his)
-        (bind ?his.subject ?talk)
-        (for-each ?mine (every {?talk participant @self /ever})
-          (if (<= (elapsed /days ?mine) ?days)
-              (then (bind @true ?talked) (break))))))
+        (any /most-substantial {?his participant ?other /ever /most-recent})
+        (bind ?his ?talk)
+        (bind (substantial (any <ever-in-talk ?talk @self (where (<= (elapsed /days @o) ?days))>:@o)) ?talked)))
   ?talked)
 
 ; (in-contact-within ?other ?days) - @self has dealt with ?other within ?days: a talk both took part
@@ -171,7 +169,7 @@
 (define-func read-from-within (?other ?days)
   (bind @false ?read)
   (for-each ?authored (every {? author ?other})
-    (bind (any {@self READ ?authored.subject /succ /ever}) ?reading)
+    (bind (any /most-substantial {@self READ ?authored.subject /succ /ever}) ?reading)
     (if (and (is-belief ?reading) (<= (elapsed /days ?reading) ?days)) (then (bind @true ?read) (break))))
   ?read)
 
@@ -183,7 +181,7 @@
 
 ; (org-of-job ?job) - the org the job ?job is held at, as @self holds it, or @nothing.
 (define-func org-of-job (?job)
-  (bind (any {?job org ?}) ?oj-org)
+  (bind (any /most-substantial {?job org ?}) ?oj-org)
   (flip (is-belief ?oj-org) ?oj-org.target @nothing))
 
 ; (shared-places) - the places @self shares with men he knows, each with them, as [place men] pairs:
@@ -192,15 +190,15 @@
 ; members.
 (define-func shared-places ()
   (bind (concat) ?sp-shared)
-  (bind (any {@self home ?}) ?sp-home)
+  (bind (any /most-substantial {@self home ?}) ?sp-home)
   (if (is-belief ?sp-home)
       (then
         (bind (concat) ?sp-housemates)
         (for-each ?sp-lives (every {? home ?sp-home.target})
           (bind (concat ?sp-housemates [?sp-lives.subject]) ?sp-housemates))
         (bind (concat ?sp-shared [[?sp-home.target ?sp-housemates]]) ?sp-shared)))
-  (bind (org-of-job (any {@self job ?}).target) ?sp-org)
-  (bind (any {?sp-org workplace ?}) ?sp-work)
+  (bind (org-of-job (pick (any /most-substantial {@self job ?job}) /(substantial-pick ?job))) ?sp-org)
+  (bind (any /most-substantial {?sp-org workplace ?}) ?sp-work)
   (if (is-belief ?sp-work)
       (then
         (bind (concat) ?sp-staff)
@@ -209,7 +207,7 @@
               (then (bind (concat ?sp-staff [?sp-held.subject]) ?sp-staff))))
         (bind (concat ?sp-shared [[?sp-work.target ?sp-staff]]) ?sp-shared)))
   (for-each ?sp-member (every {@self member-of ?})
-    (bind (any {?sp-member.target workplace ?}) ?sp-club)
+    (bind (any /most-substantial {?sp-member.target workplace ?}) ?sp-club)
     (if (is-belief ?sp-club)
         (then
           (bind (concat) ?sp-members)

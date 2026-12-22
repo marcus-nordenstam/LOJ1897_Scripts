@@ -4,6 +4,6 @@
 ; ----------------------------------------------------------------------------
 
 (driver report-crime-obligation-driver
-  (role ?focus {@self obligation {@self report-crime ?focus} ?focus}
+  (role ?focus <obliged-to-report @self ?focus ?focus>
     (declare-utility obligation)
     (effects (maintain-proposal {@self report-crime ?focus}))))

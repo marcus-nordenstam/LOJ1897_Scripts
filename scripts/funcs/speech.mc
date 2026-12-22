@@ -69,7 +69,7 @@
 (define-func episode-held (?episode)
   (bind ?episode.label ?label)
   (bind @nothing ?held)
-  (for-each ?belief (every {?episode.subject ?label ?episode.target /ever})
+  (for-each ?belief (every <ever-held ?episode.subject ?label ?episode.target>:@o)
     (if (unsubstantial ?held) (then (bind ?belief ?held)))
     (if (not (unknown (start-time ?belief))) (then (bind ?belief ?held) (break))))
   ?held)
@@ -244,7 +244,7 @@
   (and (neq ?speaker @self)
        (not (and (eq ?kind statement) (substantial (asked-content-relation ?line.target)) (answers-asked ?line)
                  (not (pressing-statement ?line)) (not (told-false-of-me ?line))))
-       (not (and (eq ?kind farewell) (took-leave ?talk (any {?talk participant @self}))))
+       (not (and (eq ?kind farewell) (took-leave ?talk (any /most-substantial {?talk participant @self}))))
        (or (has-flag ?kind answer-owed)
            (and (has-flag ?kind answer-owed-in-talk) (presented-lod) (in-same-talk @self ?speaker)))))
 

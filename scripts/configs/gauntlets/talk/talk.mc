@@ -98,7 +98,7 @@
 
 ; (knows-supper-hour) - in a mind: @self knows when his home's supper is held.
 (define-func knows-supper-hour ()
-  (any {@self home ?ksh-home})
+  (any /most-substantial {@self home ?ksh-home})
   (meal-known supper ?ksh-home))
 
 ; (spoken-over) - in a mind: the lines two different men said to @self at once, each pair counted

@@ -41,14 +41,14 @@
   (declare-utility want)
 
   ; The unfaithful partner: a spouse or lover of the actor's.
-  (role ?partner {?partner isa human, condition alive}
+  (role ?partner <living-human ?partner>
     {@self spouse|lover ?partner}
     (select (policy first-match))
     ; The interloper: the third-party lover the actor believes ?partner keeps -
     ; a JOIN role over the actor's OWN beliefs (no mind peek). Excludes
     ; ?partner's known spouse; the role machinery never casts @self. No known
     ; affair -> no activation, and the fallout never rolls.
-    (role ?interloper {?interloper isa human, condition alive}
+    (role ?interloper <living-human ?interloper>
       {?partner lover ?interloper}
       -{?partner spouse ?interloper}
       (select (policy first-match))

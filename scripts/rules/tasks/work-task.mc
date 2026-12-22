@@ -37,7 +37,7 @@
         (try
           (lock)
           (rng-stream employment)
-          (role ?duty-org {@self duty-to ?duty-org recruit-staff}
+          (role ?duty-org <duty-to-recruit @self ?duty-org>
                      -{?duty-org isa household}
                      {?duty-org record ?}
             ; The BOOK is the headcount - an empty worker cell is an open post - so nothing here
@@ -49,6 +49,6 @@
               ; holding an offer with nobody keeping the book comes back every day (measured).
               (when (or (table-match (attr ?reg writing) worker @nothing)
                              {?duty-org display-ad ?}
-                             (> (count (every {? accept-job-offer ?})) 0)))
+                             (substantial (any {? accept-job-offer ?}))))
               (effects
                        (maintain-proposal {@self recruit-staff ?duty-org})))))))))

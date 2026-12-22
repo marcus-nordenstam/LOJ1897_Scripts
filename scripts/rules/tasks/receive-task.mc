@@ -16,7 +16,7 @@
   (holds legs-motor)
   (tar ^human)
   (success-cond (substantial (tolerate (bb-any ?receive bbk-received))))
-  (failure-cond (substantial (any {?giver condition dead})))
+  (failure-cond (substantial (any <dead ?giver>)))
   (opening-transition
     (give-up k-handover-minutes min)
     (sequence
@@ -51,11 +51,11 @@
       (stage
         (bind (bb-any ?receive bbk-offered) ?thing)
         (effects
-          (if (and (= (spatial ?thing held-by) @self) (substantial (any {?thing content-kind coin})))
+          (if (and (= (spatial ?thing held-by) @self) (substantial (any <of-coin ?thing>)))
               (then (maintain-proposal {@self pocket-coins ?thing})))))
       (stage
         (bind (bb-any ?receive bbk-offered) ?thing)
-        (when (or (and (= (spatial ?thing held-by) @self) (unsubstantial (any {?thing content-kind coin})))
+        (when (or (and (= (spatial ?thing held-by) @self) (unsubstantial (any <of-coin ?thing>)))
                   (substantial (any {@self pocket-coins ?thing /succ}))))
         (effects
           (if (substantial (tolerate (bb-any ?receive bbk-reply)))

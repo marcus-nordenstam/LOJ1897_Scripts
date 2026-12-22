@@ -52,8 +52,8 @@
 ; Whether ?man holds his fight and his blow both as caused by violence done to him.
 (define-func defence-provoked (?man)
   (enter-mind ?man)
-  (any {@self fight ? /ever}): ?fight
-  (any {@self PUNCH ? /ever}): ?blow
+  (any /most-substantial {@self fight ? /ever}): ?fight
+  (any /most-substantial {@self PUNCH ? /ever}): ?blow
   (and (substantial ?fight) (substantial ?blow)
        (has-cause ?fight {? (theme-labels violent-to) @self /ever})
        (has-cause ?blow {? (theme-labels violent-to) @self /ever})): ?provoked

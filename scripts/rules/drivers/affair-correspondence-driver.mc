@@ -33,14 +33,14 @@
                    ; @self signs the love letter - bind his OWN name for "Signed, ..".
               {@self name ?author-name}
     ; The paramour: a lover who is not also a spouse (the covert third party).
-    (role ?paramour {?paramour isa human, condition alive}
+    (role ?paramour <living-human ?paramour>
       {@self lover ?paramour}
       -{@self spouse ?paramour}
       (or {@self spouse|fiancee @something} {?paramour spouse|fiancee @something}
           ; cross-class as @self KNOWS it: @self holds a class belief about ?paramour and
           ; it is not @self's own class (telepathy-pure - no read of ?paramour's own mind).
           (and {?paramour class-situation ?}
-               -{?paramour class-situation (any {@self class-situation}).target}))   ; belief-pure macro - cached
+               -{?paramour class-situation (any /most-substantial {@self class-situation}).target}))   ; belief-pure macro - cached
       ; @self names her in the letter body (a name value, not the live object).
       {?paramour name ?paramour-name}
       (select (policy first-match))
@@ -53,7 +53,7 @@
           ; Getting to the pile is send-mail's own business.
           (try
             (role ?ltr ^love-letter (spatial @self can-reach ?ltr /env)
-                                       {@self WRITE ?ltr ? /succ}
+                                       <wrote @self ?ltr ?>
                                        -{@self send-mail ?ltr ? /succ}
               (role ?out ^outgoing-mail-stack (within-place ?out ?my-home)
                 (effects

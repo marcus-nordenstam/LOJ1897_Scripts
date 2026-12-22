@@ -9,8 +9,8 @@
 ; ?listener by the title of an office @self holds him in, first - "Inspector, I have found a body". @nothing
 ; when he holds neither.
 (define-func report-of (?focus ?listener)
-  (bind (any {@self DISCOVER ?focus /ever}) ?find)
-  (bind (any {?focus (flag-labels reportable-crime) @self /ever}) ?crime)
+  (bind (any /most-substantial {@self DISCOVER ?focus /ever}) ?find)
+  (bind (any /most-substantial <ever-crime ?focus @self>:@o) ?crime)
   (bind (cond (case (substantial ?find) (dead-body-discovery-report ?find ?listener))
               (case (substantial ?crime) (msg /utterable (as-content-relation ?crime)))
               (else @nothing))
@@ -34,18 +34,18 @@
   (bind ?find.target ?dead)
   (bind (place-of ?find) ?dbr-place)
   (bind (kind ?dead) ?dbr-kind)
-  (bind (any {?dead name ? /ever}) ?dbr-named)
+  (any /most-substantial {?dead name ?dbr-named /ever})
   (bind (held-bond ?dead) ?dbr-bond)
   (bind (cond (case (substantial ?dbr-bond) (as-content-relation ?dbr-bond)) (else (who-is ?dead ?listener))) ?dbr-who)
   (bind (flip (eq ?dbr-who @unknown) @nothing ?dbr-who) ?dbr-who)
   (bind (flip (substantial ?dbr-place)
-              (quote {@self /past DISCOVER ?dead /(at ?dbr-place)})
-              (quote {@self /past DISCOVER ?dead}))
+              {@self /past DISCOVER ?dead /(at ?dbr-place)}
+              {@self /past DISCOVER ?dead})
         ?dbr-body)
   (cond (case (takes-to-know ?listener ?dead)
-          (msg /utterable (as-content-relation ?find) (as-content-relation (any {?dead condition ?}))))
+          (msg /utterable (as-content-relation ?find) (as-content-relation (any /most-substantial {?dead condition ?}))))
         (case (substantial ?dbr-named)
-          (bind (set-msg-rider (formulaic identify ?dbr-named.target ?dbr-who) /(identifies ?dead ?dbr-named.target))
+          (bind (set-msg-rider (formulaic identify ?dbr-named ?dbr-who) /(identifies ?dead ?dbr-named))
                 ?dbr-identified)
           (said-as-body (msg /utterable ?dbr-body ?dbr-identified) ?dead ?dbr-kind))
         (else (said-as-body (msg /utterable ?dbr-body) ?dead ?dbr-kind))))
@@ -53,22 +53,20 @@
 ; (said-as-body ?line ?dead ?kind) - ?line saying the dead man ?dead, whom its hearer is not taken to know, as
 ; a body of his ?kind: the line names him, so its hearer is told who he is meant to be, and says him as found.
 (define-func said-as-body (?line ?dead ?kind)
-  (set-msg-rider ?line /(descriptions [[?dead (quote (o ?kind {@o /pres condition dead}))]])))
+  (set-msg-rider ?line /(descriptions [[?dead '(o ?kind {@o /pres condition dead})]])))
 
 ; (held-bond ?man) - the bond @self stands or stood in to ?man, one his death ended included; @nothing
 ; for none.
 (define-func held-bond (?man)
-  (bind @nothing ?hb-bond)
-  (for-each ?held (every {@self ? ?man /ever})
-    (if (tie-label ?held.label) (then (bind ?held ?hb-bond) (break))))
-  ?hb-bond)
+  (pick (bind (any /most-substantial <ever-held @self ? ?man (where (tie-label @o.label))>:@o) ?hb-bond)
+        /(substantial-pick ?hb-bond) /(else-pick @nothing)))
 
 ; (takes-to-know ?listener ?man) - @self takes ?listener to know ?man: he holds the two acquainted, or
 ; ?listener told his name.
 (define-func takes-to-know (?listener ?man)
   (or (substantial (any {?listener relationship ?man}))
       (substantial (any {?man relationship ?listener}))
-      (knows-of ?listener (as-content-relation (any {?man name ? /ever})))))
+      (knows-of ?listener (as-content-relation (any /most-substantial <ever-named ?man ?>:@o)))))
 
 ; (report-told ?report ?listener) - @self takes ?listener to know every fact ?report says: a fact he
 ; holds no word of is untold.
@@ -98,16 +96,16 @@
 ; (report-befell ?focus) - the episode the report of ?focus is about: his find of ?focus, else the
 ; crime ?focus did to him; @nothing for neither.
 (define-func report-befell (?focus)
-  (bind (any {@self DISCOVER ?focus /ever}) ?rb-find)
+  (bind (any /most-substantial {@self DISCOVER ?focus /ever}) ?rb-find)
   (cond (case (substantial ?rb-find) ?rb-find)
-        (else (any {?focus (flag-labels reportable-crime) @self /ever}))))
+        (else (any /most-substantial <ever-crime ?focus @self>:@o))))
 
 ; (report-matter ?talk) - ?talk, a talk @self joins (add-participant, funcs/talk.mc) while he owes the
 ; report of a crime, is about when that befell him, as a line naming it would make it, unless a line of
 ; the talk has named its own. Where it befell his report names when he tells it, and that makes it the
 ; talk's there.
 (define-func report-matter (?talk)
-  (bind (any {@self obligation {@self report-crime ?} ?}) ?rm-owed)
+  (bind (any /most-substantial <obliged-to-report @self ? ?>:@o) ?rm-owed)
   (bind (flip (is-belief ?rm-owed) (report-befell ?rm-owed.auxiliary) @nothing) ?rm-befell)
   (if (and (substantial ?rm-befell) (not (bb-any ?talk bbk-when)))
       (then (bb-write ?talk bbk-when (interval (start-time ?rm-befell) (end-time ?rm-befell))))))

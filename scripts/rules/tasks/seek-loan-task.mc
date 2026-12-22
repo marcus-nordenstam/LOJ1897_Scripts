@@ -27,5 +27,5 @@
       (belief {@self TAKE-LOAN ?creditor /succ /(caused-by ?seek-loan)}
         (effects (set-outcome ?seek-loan /succ))))
     (try
-      (role ?creditor {?creditor condition dead}
+      (role ?creditor <dead ?creditor>
         (effects (set-outcome ?seek-loan /fail))))))

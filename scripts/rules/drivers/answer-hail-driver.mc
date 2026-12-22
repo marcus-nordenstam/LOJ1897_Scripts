@@ -31,7 +31,7 @@
 
 ; (retorts-to ?speaker) - @self answers ?speaker's hail with a retort: he despises him, or is not polite.
 (define-func retorts-to (?speaker)
-  (any {@self politeness ?politeness=0.5})
+  (any /most-substantial {@self politeness ?politeness=0.5})
   (or (substantial (any {@self despise ?speaker})) (< ?politeness k-rebuff-politeness)))
 
 ; (answers-by-reason ?speaker) - @self has a reason to take ?speaker's hail up: he means to speak to him
@@ -62,7 +62,7 @@
 ; is none of a hail's own (hail-own-intent, funcs/talk.mc) - his refusal of the hail is his answer, not a
 ; reason to take it up - a take-up of his hail begun, or a task of his toward him (pursues).
 (define-func means-to-speak-to (?speaker)
-  (or (not (empty (every {@self intent {@self SAY ? ?speaker}} (where (not (hail-own-intent @o))))))
+  (or (substantial (any <intends-to-say @self ? ?speaker (where (not (hail-own-intent @o)))>:@o))
       (substantial (any {@self take-up ?speaker}))
       (pursues ?speaker)))
 

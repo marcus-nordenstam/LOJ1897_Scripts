@@ -345,7 +345,7 @@
   (bind (max ?care ?warmth) ?fondness)
   (bind (and ?death (killed-by-self ?victim)) ?his-deed)
   (if ?death (then (end-where ?fear {@self emotion fear ?victim} (feeling-held ?fear))))
-  (if (and (not ?his-deed) (or ?death (unsubstantial (any {?victim condition dead}))))
+  (if (and (not ?his-deed) (or ?death (unsubstantial (any <dead ?victim>))))
       (then
         (cond
           (case ?grieves
@@ -428,13 +428,13 @@
 ; not dead, and ?act did not kill him.
 (define-func could-tell (?patient ?act)
   (and (is-object ?patient)
-       (unsubstantial (any {?patient condition dead}))
+       (unsubstantial (any <dead ?patient>))
        (not (is-a ?act.label kill))))
 
 ; (felt-for ?patient) - how strongly @self feels a wrong done to ?patient; 1 when ?patient is no one.
 (define-func felt-for (?patient)
   (bind (stance-band ?patient care) ?care)
-  (any {@self compassion ?compassion=0.5})
+  (any /most-substantial {@self compassion ?compassion=0.5})
   (cond
     (case (not (is-object ?patient)) 1.0)
     (case (kin-to ?patient) k-kin-felt-for)

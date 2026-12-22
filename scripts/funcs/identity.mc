@@ -14,10 +14,7 @@
 
 ; (wondered-ever ?man) - @self wonders, or has wondered, who ?man is.
 (define-func wondered-ever (?man)
-  (bind @false ?ever)
-  (for-each ?wonder (every {@self wonder ? /ever})
-    (if (eq (whom-asked ?wonder.target) ?man)
-        (then (bind @true ?ever) (break))))
+  (bind (substantial (any {@self wonder ? /ever} (where (eq (whom-asked @o.target) ?man)))) ?ever)
   ?ever)
 
 ; (held-namesakes ?man) - how many men @self holds, not known from lines alone, ?man's name could be.
@@ -30,7 +27,7 @@
 
 ; (held-name ?man) - the name @self holds ?man by, or @nothing.
 (define-func held-name (?man)
-  (bind (any {?man name ?}) ?named)
+  (bind (any /most-substantial {?man name ?}) ?named)
   (flip (is-belief ?named) ?named.target @nothing))
 
 ; (names-tell-apart ?man) - every man @self holds, not known from lines alone, that ?man's name could
@@ -71,11 +68,8 @@
 ; (placed-socially ?man) - @self holds ?man in a job, or in a bond beyond the acquaintance hearing of
 ; him gave @self (absorb-heard-fact, funcs/speech.mc).
 (define-func placed-socially (?man)
-  (bind (substantial (any {?man job ?})) ?placed)
-  (for-each ?bond (every {? relationship ?man})
-    (if (not (and (eq ?bond.subject @self) (eq ?bond.label acquaintance)))
-        (then (bind @true ?placed) (break))))
-  (or ?placed (substantial (any {?man relationship ?}))))
+  (or (substantial (any {?man job|relationship ?}))
+      (substantial (any {? relationship ?man} (where (not (and (eq @o.subject @self) (eq @o.label acquaintance))))))))
 
 ; (answer-identity ?SAY ?man ?talk) - the answer ?SAY to what @self asked of who ?man is, taken as
 ; what tells him apart or introduces him (adopt-identity; a statement of him was adopted on hearing):

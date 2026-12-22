@@ -39,5 +39,5 @@
 
     ; CONCLUDE: the victim is dead - the method is spent.
     (try
-      (role ?victim {?victim condition dead}
+      (role ?victim <dead ?victim>
         (effects (set-outcome ?shoot /succ))))))

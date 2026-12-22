@@ -24,10 +24,10 @@
               {@self repute ?, class-situation ?}
     (effects
       (mint-band {@self prototype}
-        (* (* (- 1.0 (prob {@self repute exemplary}))
-              (- 1.0 (prob {@self repute respectable})))
-           (clamp (+ (prob {@self class-situation lower})
-                     (prob {@self class-situation middle})) 0.0 1.0)
+        (* (* (- 1.0 (prob <exemplary @self>))
+              (- 1.0 (prob <respectable @self>)))
+           (clamp (+ (prob <lower-class @self>)
+                     (prob <middle-class @self>)) 0.0 1.0)
            (>= (/ (+ (- 1.0 ?industriousness)
                      (- 1.0 ?politeness)
                      ?volatility) 3.0)

@@ -14,7 +14,7 @@
 
 (define-func dialogue-nationality (?h ?nat)
   (enter-mind ?h)
-  (end-belief (any {@self nationality ?}))
+  (end-belief (any /most-substantial {@self nationality ?}))
   (begin-belief {@self nationality ?nat})
   (exit-mind))
 

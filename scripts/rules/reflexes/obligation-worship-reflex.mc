@@ -4,5 +4,5 @@
 
 (reflex {@self attend-church-service /succ}
   (effects
-    (for-each ?obligation (every {@self obligation {@self attend-church-service} ?})
+    (for-each ?obligation (every <obliged-to-worship @self ?>:@o)
       (end-belief ?obligation))))

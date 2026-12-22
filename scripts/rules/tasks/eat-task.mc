@@ -91,12 +91,12 @@
         (belief -{@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) ? /succ /(caused-by ?eat)}
           (when (and (= ?place ?home) (at-meal-place ?place) (latch-eval (chance 0.25))))
           (effects
-            (any <occasion-at breakfast ?home>): ?breakfast
-            (any <occasion-at lunch ?home>): ?lunch
-            (any <occasion-at supper ?home>): ?supper
-            (any <when ?breakfast>): ?breakfast-held
-            (any <when ?lunch>): ?lunch-held
-            (any <when ?supper>): ?supper-held
+            (any /most-substantial <occasion-at breakfast ?home>): ?breakfast
+            (any /most-substantial <occasion-at lunch ?home>): ?lunch
+            (any /most-substantial <occasion-at supper ?home>): ?supper
+            (any /most-substantial <when ?breakfast>): ?breakfast-held
+            (any /most-substantial <when ?lunch>): ?lunch-held
+            (any /most-substantial <when ?supper>): ?supper-held
             (if (and (substantial ?breakfast-held) (substantial ?lunch-held) (substantial ?supper-held))
                 (then (maintain-intent
                         {@self intent {@self SAY (msg /utterable {?breakfast held-on ?breakfast-held}
@@ -123,7 +123,7 @@
 (define-func meal-till (?place)
   (bind @nothing ?till)
   (for-each ?pile (tolerate (spatial (meal-larder-room ?place) contents pile))
-    (if (and (substantial (any {?pile content-kind coin})) (unknown (spatial ?pile gripped-by)))
+    (if (and (substantial (any <of-coin ?pile>)) (unknown (spatial ?pile gripped-by)))
         (then (bind ?pile ?till) (break))))
   ?till)
 
@@ -168,6 +168,6 @@
 ; (bite-due ?eat) - his next bite of the meal ?eat is due: the first at once, each next one
 ; k-bite-pace-minutes after the last bite he ate at it ended. A (passed ..), so the bite comes on time.
 (define-func bite-due (?eat)
-  (bind (any {@self EAT ? ? /past /most-recent}) ?bite)
+  (bind (any /most-substantial <last-ate @self ? ?>:@o) ?bite)
   (bind (and (is-belief ?bite) (>= (start-time ?bite) (start-time ?eat))) ?bitten)
   (passed (flip ?bitten (* 60.0 k-bite-pace-minutes) 0.0) (flip ?bitten ?bite ?eat)))

@@ -26,7 +26,7 @@
 
       (stage
         (effects
-          (for-each ?WRITE (every {@self WRITE ? ? /succ})
+          (for-each ?WRITE (every <wrote @self ? ?>:@o)
             (bind ?WRITE.target ?ad)
             (if (and (is-a ?ad job-posting)
                      (spatial @self can-reach ?ad /env))

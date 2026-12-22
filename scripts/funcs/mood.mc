@@ -58,7 +58,7 @@
 (define-const k-agitation-volatility-weight 0.4)
 
 (define-func agitation-rest ()
-  (any {@self volatility ?volatility=0.5})
+  (any /most-substantial {@self volatility ?volatility=0.5})
   (clamp (+ k-agitation-rest (* (- ?volatility 0.5) k-agitation-volatility-weight)) 0.0 1.0))
 
 ; (settle-mood) - @self's mood as his feelings leave it now. Each value is written only when it
@@ -83,9 +83,9 @@
   (bind (mood-grain (clamp ?content 0.0 1.0)) ?content)
   (bind (mood-grain (clamp ?agitation 0.0 1.0)) ?agitation)
   (bind (mood-grain (clamp ?load 0.0 1.0)) ?stress)
-  (any {@self contentment ?was-content=-1.0})
-  (any {@self agitation ?was-agitation=-1.0})
-  (any {@self stress ?was-stress=-1.0})
+  (any /most-substantial {@self contentment ?was-content=-1.0})
+  (any /most-substantial {@self agitation ?was-agitation=-1.0})
+  (any /most-substantial {@self stress ?was-stress=-1.0})
   (if (not (= ?was-content ?content)) (then (set-self-state contentment ?content)))
   (if (not (= ?was-agitation ?agitation)) (then (set-self-state agitation ?agitation)))
   (if (not (= ?was-stress ?stress)) (then (set-self-state stress ?stress))))
@@ -112,11 +112,11 @@
 (define-const k-contentment-isolated-penalty -0.08)
 
 (define-func contentment-baseline ()
-  (any {@self enthusiasm ?enthusiasm=0.5})
-  (any {@self withdrawal ?withdrawal=0.5})
-  (any {@self belonging ?belonging=0.5})
-  (any {@self wealth ?wealth=0.5})
-  (any {@self sobriety ?sobriety=@nothing})
+  (any /most-substantial {@self enthusiasm ?enthusiasm=0.5})
+  (any /most-substantial {@self withdrawal ?withdrawal=0.5})
+  (any /most-substantial {@self belonging ?belonging=0.5})
+  (any /most-substantial {@self wealth ?wealth=0.5})
+  (any /most-substantial {@self sobriety ?sobriety=@nothing})
   (bind (+ k-contentment-neutral
            (* (- ?enthusiasm 0.5) k-contentment-affect-weight)
            (* (- 0.5 ?withdrawal) k-contentment-affect-weight)
@@ -132,6 +132,6 @@
 ; shown-mood (define-func /mood) - @self's mood as a host colours him, [<valence -1..1> <arousal 0..1>]:
 ; his contentment off its neutral middle and his agitation, a mood not yet settled neutral and calm.
 (define-func /mood shown-mood ()
-  (any {@self contentment ?contentment=0.5})
-  (any {@self agitation ?agitation=0.0})
+  (any /most-substantial {@self contentment ?contentment=0.5})
+  (any /most-substantial {@self agitation ?agitation=0.0})
   [(- (* 2.0 ?contentment) 1.0) ?agitation])

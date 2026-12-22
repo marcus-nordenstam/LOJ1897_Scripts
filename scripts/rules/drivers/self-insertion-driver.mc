@@ -15,14 +15,14 @@
               {@self age-band young-adult|middle-aged|mature|elderly}
     ; His own overt-method kill: the corpse whose mystery he inserts himself into.
     (role ?victim {@self strangle|shoot ?victim /succ /ever}
-                  {?victim condition dead}
+                  <dead ?victim>
       (declare-utility want)
       (stable-or
         (try
           (role ?innocent {@self denounce ?innocent ?victim}
             (effects (maintain-proposal {@self denounce ?innocent ?victim}))))
         (try
-          (role ?innocent {?innocent isa human, condition alive}
+          (role ?innocent <living-human ?innocent>
                           -{@self denounce ? ?victim /past}
                           (select (score 1) (policy roulette))
             (when (and (!= ?innocent ?victim)

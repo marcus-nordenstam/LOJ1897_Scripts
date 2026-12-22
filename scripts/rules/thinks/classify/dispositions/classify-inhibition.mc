@@ -15,8 +15,8 @@
               {@self sadism ?sadism}
               {@self devoutness ?devoutness}
     (effects
-      (any {@self decorum ?decorum=0.0})
-      (any {@self stress ?stress=0.0})
+      (any /most-substantial {@self decorum ?decorum=0.0})
+      (any /most-substantial {@self stress ?stress=0.0})
       (begin-belief {@self inhibition
                      (clamp (+ (+ (* ?politeness      0.30)
                                   (* ?industriousness 0.30)

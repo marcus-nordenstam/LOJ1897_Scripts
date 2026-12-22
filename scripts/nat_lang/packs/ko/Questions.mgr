@@ -34,19 +34,19 @@
 .
 
 "당신은 누구세요"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 :: realize-only
 .
 "[당신|그쪽] [은|] 누구 [세요|시죠|십니까|예요|죠|인가요|신가요|]"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 :: parse-only
 .
 "[당신|그쪽] [은|는] 요"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 :: parse-only
 .
 "누구 [세요|시죠|십니까|예요|신가요]"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 :: parse-only
 .
 

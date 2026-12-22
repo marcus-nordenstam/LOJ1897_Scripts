@@ -13,10 +13,10 @@
   (and
     (try
       (role ?spent ^application (spatial ?spent held-by @self)
-                                   {@self READ ?spent /succ}
+                                   <has-read @self ?spent>
         (effects (maintain-proposal {@self DESTROY-ENTITY ?spent}))))
     (try
-      (role -?application ^application (spatial ?application held-by @self) {@self READ ?application /succ})
+      (role -?application ^application (spatial ?application held-by @self) <has-read @self ?application>)
       (belief -{@self stack-browse ?stack ? /succ /(caused-by ?take-applications)}
         (effects
           (maintain-proposal

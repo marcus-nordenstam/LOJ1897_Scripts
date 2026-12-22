@@ -16,11 +16,11 @@
 
 (define-func seat-founding-head (?h)
   (enter-mind ?h)
-  (any {@self age ?age})
+  (any /most-substantial {@self age ?age})
   (if (>= ?age k-founding-head-age-min)
     (then
       (bind (headless-charter-for-self public-orgs) ?sfh-art)
-      (if (not (substantial ?sfh-art))
+      (if (unsubstantial ?sfh-art)
         (then (bind (headless-charter-for-self cornerstone-businesses) ?sfh-art)))
       (if (substantial ?sfh-art)
         (then (take-up-charter ?sfh-art (charter-head-pos ?sfh-art))))))

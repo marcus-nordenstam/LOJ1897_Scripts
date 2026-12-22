@@ -30,7 +30,7 @@
   (belief {@self age-band young-adult|middle-aged|mature|elderly}
               {@self lover ?}
     (role ?paramour (spatial ?paramour co-located-building @self)
-                    {?paramour isa human, condition alive}
+                    <living-human ?paramour>
                     {@self lover ?paramour}
                     -{@self spouse ?paramour}
                     (or (not (spatial ?paramour co-located @self)) (spouse-co-located))
@@ -42,7 +42,7 @@
 
 ; (tryst-room ?paramour) - the room the man named for @self's tryst with ?paramour, on the woman's board.
 (define-func tryst-room (?paramour)
-  (bb-public-read (flip (substantial (any {@self gender male})) ?paramour @self) bbk-tryst))
+  (bb-public-read (flip (substantial (any <a-man @self>)) ?paramour @self) bbk-tryst))
 
 ; ACT: alone in a room with the lover -> consummate. ?paramour is a live third-party
 ; lover @self BELIEVES shares his room (the location co-location role filter).
@@ -51,7 +51,7 @@
   (belief {@self age-band young-adult|middle-aged|mature|elderly}
               {@self lover ?}
     (role ?paramour (spatial ?paramour co-located @self /env)
-                    {?paramour isa human, condition alive}
+                    <living-human ?paramour>
                     {@self lover ?paramour}
                     -{@self spouse ?paramour}
       ; Discretion: not in the same ROOM as the wronged spouse; an unmarried cheater has
@@ -63,5 +63,5 @@
 
 ; Is the deliberator's spouse in the room with him? The unmarried have none to be.
 (define-func spouse-co-located ()
-  (any {@self spouse ?spouse=@nothing})
+  (any /most-substantial {@self spouse ?spouse=@nothing})
   (and (substantial ?spouse) (spatial ?spouse co-located @self)))

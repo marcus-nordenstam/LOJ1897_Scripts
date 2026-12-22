@@ -19,7 +19,7 @@
   (and
     (try
       (belief -{@self spouse ?victim}
-        (role ?partner {?victim lover|HAVE-SEX-WITH ?partner /ever}
+        (role ?partner <ever-intimate ?victim ?partner>
                        -{?victim spouse ?partner /ever}
                        -{@self spouse ?partner}
                        (select (policy first-match))
@@ -30,7 +30,7 @@
     (try
       (belief -{@self spouse ?victim}
                   -{@self SAY (msg {?victim lover ?}) ?victim /succ /(caused-by ?expose)}
-        (role ?partner {?victim lover|HAVE-SEX-WITH ?partner /ever}
+        (role ?partner <ever-intimate ?victim ?partner>
                        -{?victim spouse ?partner /ever}
                        -{@self spouse ?partner}
                        (select (policy first-match))

@@ -14,5 +14,5 @@
                                (* 0.20 (prob {@self spouse ?}))
                                (* 0.06 (min (count (every {@self child ?}) /float) 4.0))
                                (* 0.20 (prob {@self job ?}))
-                               (* 0.15 (>= (count (every {@self owns-building ?})) 1))
-                               (* 0.10 (>= (count (every {@self member-of ?})) 1))) 0.0 1.0)}))))
+                               (* 0.15 (substantial (any {@self owns-building ?})))
+                               (* 0.10 (substantial (any {@self member-of ?})))) 0.0 1.0)}))))

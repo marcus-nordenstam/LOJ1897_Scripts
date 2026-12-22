@@ -23,7 +23,7 @@
   (tar ^human)
   (aux job)
   (sequence
-    (role ?org {@self duty-to ?org recruit-staff}
+    (role ?org <duty-to-recruit @self ?org>
       (role ?wp {?org workplace ?wp}
 
         ; THE VERDICT is the seat's state at the moment the pen is picked up, and it is the

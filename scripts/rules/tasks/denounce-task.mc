@@ -19,13 +19,13 @@
             (bb-clear ?denounce bbk-alias)
             (set-outcome ?denounce /succ))))
       (try
-        (role ?innocent {?innocent condition dead}
+        (role ?innocent <dead ?innocent>
           (effects
             (bb-clear ?denounce bbk-alias)
             (set-outcome ?denounce /fail))))
       (try
         (role ?ltr ^forged-letter (spatial @self can-reach ?ltr /env)
-                                     {@self WRITE ?ltr ? /succ}
+                                     <wrote @self ?ltr ?>
                                      -{@self send-mail ?ltr ? /succ}
           (role ?out ^outgoing-mail-stack (within-place ?out ?my-home)
             (effects

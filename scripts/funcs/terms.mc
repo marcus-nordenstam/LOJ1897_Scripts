@@ -21,7 +21,7 @@
 (define-func terms-act (?terms)
   (bind (terms-condition-act ?terms) ?condition-act)
   (bind ?condition-act.label ?label)
-  (quote {@self ?label ?condition-act.target ?condition-act.auxiliary}))
+  {@self ?label ?condition-act.target ?condition-act.auxiliary})
 
 ; (spend-terms ?intent) - terms carried out are spent: ?intent, an intent to do their outcome which they
 ; caused, ended /succ, so the terms end with it, standing terms excepted. An intent to do anything else
@@ -86,7 +86,7 @@
 ; (exposure-loss ?maker) - what being exposed by ?maker brings on @self: his name before the town, and
 ; the worst deed of his ?maker could reveal, as surely as he holds ?maker to know it.
 (define-func exposure-loss (?maker)
-  (any {@self class-situation ?class=@nothing})
+  (any /most-substantial {@self class-situation ?class=@nothing})
   (bind 0.0 ?worst)
   (for-each ?deed (exposable-deeds @self)
     (bind (max ?worst (* (exposed-loss ?deed) (flip (told-already ?deed ?maker) 1.0 k-exposure-guess))) ?worst))
@@ -94,7 +94,7 @@
 
 ; (inheritance-loss ?maker) - what being cut out of ?maker's estate costs @self, by his class.
 (define-func inheritance-loss (?maker)
-  (any {?maker class-situation ?class=@nothing})
+  (any /most-substantial {?maker class-situation ?class=@nothing})
   (* k-estate-utility (class-stake ?class)))
 
 ; (terms-loss ?outcome ?maker) - what the outcome ?maker's terms threaten brings on @self, as he reckons

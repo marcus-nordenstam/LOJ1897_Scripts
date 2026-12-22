@@ -35,7 +35,7 @@
   ?dining-out)
 
 (define-func eat-affordable (?meal ?place)
-  (any {@self carrying-cash-pile.count ?coins=0})
+  (any /most-substantial {@self carrying-cash-pile.count ?coins=0})
   (or (not (eat-dining-out ?place)) (>= ?coins (price ?meal ?place))): ?affordable
   ?affordable)
 

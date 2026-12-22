@@ -83,7 +83,7 @@
 ; not draft.
 (define-func reply-intended (?line ?respond)
   (bind @false ?intended)
-  (for-each ?intent (every {@self intent {@self SAY ? ?line.subject}})
+  (for-each ?intent (every <intends-to-say @self ? ?line.subject>:@o)
     (bind ?intent.target ?said)
     (if (and (eq (replied-to ?said.target) ?line) (not (matches ?said.target (qs ?..)))
              (not (has-cause ?intent ?respond)))

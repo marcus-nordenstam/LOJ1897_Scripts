@@ -77,7 +77,7 @@
   (if (table-match food-particulars particular ?kind base ?food-base)
       (then (bind ?food-base ?base)))
   (bind (trait-bent ?kind taste ?base) ?felt)
-  (any {@self class-situation ?class=@nothing})
+  (any /most-substantial {@self class-situation ?class=@nothing})
   (if (and (substantial ?class) (table-match particular-class particular ?kind class ?class felt ?class-felt))
       (then (bind (+ ?felt ?class-felt) ?felt)))
   ?felt)
@@ -90,11 +90,8 @@
 
 ; The ?label (fondness or aversion) @self holds toward ?kind or a kind it is a kind of, or @nothing.
 (define-func sensitivity-to (?label ?kind)
-  (bind @nothing ?held)
-  (for-each ?sensitivity (every {@self ?label ?})
-    (if (is-a ?kind ?sensitivity.target)
-        (then (bind ?sensitivity ?held) (break))))
-  ?held)
+  (pick (bind (any /most-substantial {@self ?label ?} (where (is-a ?kind @o.target))) ?held)
+        /(substantial-pick ?held) /(else-pick @nothing)))
 
 ; @self meets ?kind in his own ?act: his taste for it moves, and a sensitivity he holds toward it is
 ; felt at once - delight or disgust, caused by the act and by the sensitivity.

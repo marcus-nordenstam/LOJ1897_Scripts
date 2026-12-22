@@ -66,7 +66,7 @@
 
 ; Coming upon a man he holds dead, unless he killed him.
 (reflex {@self DISCOVER ?dead /ever}:?DISCOVER
-  (when (and (substantial (any {?dead condition dead})) (not (killed-by-self ?dead))))
+  (when (and (substantial (any <dead ?dead>)) (not (killed-by-self ?dead))))
   (effects (construe ?DISCOVER found-dead-act @self ?dead)))
 
 ; (No construe rules for help-act / aid-act / provision-act / commitment-act /
@@ -82,7 +82,7 @@
 ; strict when the substrate speaks and says no.
 (reflex {?agent (construed-labels wrong-act) ?patient /ever}:?wrong-act
   (decl-of ?wrong-act contradicts):?v
-  (when (or (not (substantial ?v))
+  (when (or (unsubstantial ?v)
             -{?patient value ?}
             {?patient value ?v}))
   (effects (construe ?wrong-act wrong-act ?agent ?patient)))
@@ -93,7 +93,7 @@
 (reflex {?attacker (theme-labels violent-to) ?victim /ever}:?violent-to
   (when (not (has-cause ?violent-to {? (theme-labels violent-to) ?attacker /ever})))
   (decl-of ?violent-to contradicts):?v
-  (when (or (not (substantial ?v))
+  (when (or (unsubstantial ?v)
             -{?victim value ?}
             {?victim value ?v}))
   (effects (construe ?violent-to wrong-act ?attacker ?victim)))

@@ -10,14 +10,14 @@
   (rng-stream marriages)
   (belief ?aim {@self life-aim respectability-aim|wealth-aim}:?aim
               {@self class-situation ?class}
-    (role ?daughter {?daughter isa human, condition alive}
+    (role ?daughter <living-human ?daughter>
                     {@self child ?daughter}
-                    {?daughter gender female}
+                    <a-woman ?daughter>
                     {?daughter age-band young-adult}
                     -{?daughter spouse|fiancee ?}
                     (select (policy first-match))
-      (role ?groom {?groom isa human, condition alive}
-                   {?groom gender male}
+      (role ?groom <living-human ?groom>
+                   <a-man ?groom>
                    {?groom name ?}
                    {?groom age-band young-adult|middle-aged}
                    {?groom class-situation ?class}

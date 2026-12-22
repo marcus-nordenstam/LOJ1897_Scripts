@@ -5,7 +5,7 @@
 
 (driver tell-gossip-driver
   (belief {@self age ?age}
-    (role ?friend {@self friend ?friend} {?friend isa human, condition alive}
+    (role ?friend {@self friend ?friend} <living-human ?friend>
                   (spatial ?friend co-located @self)
       (when (and (may-talk-with ?age ?friend) (not (averse-to ?friend))
                  (has-gossip-for ?friend)))

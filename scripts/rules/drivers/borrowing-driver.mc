@@ -8,11 +8,7 @@
 
 ; A home of ?creditor's that go-to can take @self to.
 (define-func has-reachable-home (?creditor)
-  (bind @false ?found)
-  (for-each ?home (every {?creditor home ?})
-    (if (go-reachable ?home.target)
-        (then (bind @true ?found)
-              (break))))
+  (bind (substantial (any {?creditor home ?} (where (go-reachable @o.target)))) ?found)
   ?found)
 
 (driver borrowing-driver
@@ -21,8 +17,8 @@
   (belief {@self industriousness ?industriousness}
               {@self isa human, condition alive}
               {@self age-band youth|young-adult|middle-aged|mature|elderly}
-    (role ?creditor {?creditor isa human, condition alive}
-                    {?creditor age-band youth|young-adult|middle-aged|mature|elderly}
+    (role ?creditor <living-human ?creditor>
+                    <grown ?creditor>
                     {@self acquaintance ?creditor}
                     {?creditor home ?}
                     (has-reachable-home ?creditor)

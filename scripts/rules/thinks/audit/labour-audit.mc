@@ -23,7 +23,7 @@
   (aspect labour)
   (on-begin {@self duty-to ?org recruit-staff}:?duty-to)
   (every-seconds 86400)
-  (role ?p {?p apply-for ?job /succ}
+  (role ?p <applied-for ?p ?job>
     (when (and (substantial (any {?job org ?org}))
                (unsubstantial (any {@self draft-verdict ?p ?job /succ}))
                (unsubstantial (any {? job ?job}))

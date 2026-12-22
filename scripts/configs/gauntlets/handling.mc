@@ -137,7 +137,7 @@
 ; ?man set out for his shift once he had taken his money: a set-out of his began after his receive ended.
 (define-func handling-set-out-after-taking (?man)
   (enter-mind ?man)
-  (any {@self receive ? /succ /ever}): ?receive
+  (any /most-substantial {@self receive ? /succ /ever}): ?receive
   (bind @false ?went)
   (if (is-belief ?receive)
       (then

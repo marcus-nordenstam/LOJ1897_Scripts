@@ -25,8 +25,8 @@
   (is-a kill)
   (construed-act harm-act) (theme violent-to) (contradicts life)
   (flags reportable-crime happening blackmailable)
-  (role ?killer {?killer isa human, condition alive}
-                {@self acquaintance ?killer /ever}
+  (role ?killer <living-human ?killer>
+                <ever-acquainted @self ?killer>
                 (!= ?killer ?victim)
     (and
       ; SOLICIT: put the contract to the prospective killer (the words are the deed).

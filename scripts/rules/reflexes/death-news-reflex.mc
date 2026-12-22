@@ -17,26 +17,22 @@
 ; both of one family (funcs/family.mc), a couple and their children. A tie decides a duty, never a
 ; feeling.
 (define-func close-tie (?a ?b)
-  (or (substantial (any {?a (flag-labels close-to) ?b /ever}))
-      (substantial (any {?b (flag-labels close-to) ?a /ever}))
+  (or (substantial (any <ever-close ?a ?b>))
+      (substantial (any <ever-close ?b ?a>))
       (share-family ?a ?b)))
 
 ; (share-family ?a ?b) - @self holds ?a and ?b members of one family, now or before a death ended it.
 (define-func share-family (?a ?b)
-  (bind @false ?shared)
-  (for-each ?membership (every {? member ?a /ever})
-    (if (substantial (any {?membership.subject member ?b /ever}))
-        (then (bind @true ?shared) (break))))
-  ?shared)
+  (substantial (any {?sf-family member ?a /ever} {?sf-family member ?b /ever})))
 
 ; (owe-death-news ?dead ?death ?cause) - @self owes word of ?death, the belief that ?dead is dead, to
 ; each close tie of ?dead he holds (close-tie) whom he has seen, holds alive and does not take to know
 ; it, unless he owes it him already; ?cause is what obliges him.
 (define-func owe-death-news (?dead ?death ?cause)
   (bind (as-content-relation ?death) ?fact)
-  (for-each ?tie-bond (every {?dead (flag-labels close-to) ? /ever})
+  (for-each ?tie-bond (every <ever-close ?dead ?>:@o)
     (owe-death-news-to ?tie-bond.target ?dead ?fact ?cause))
-  (for-each ?tie-bond (every {? (flag-labels close-to) ?dead /ever})
+  (for-each ?tie-bond (every <ever-close ? ?dead>:@o)
     (owe-death-news-to ?tie-bond.subject ?dead ?fact ?cause))
   (for-each ?membership (every {? member ?dead /ever})
     (bind ?membership.subject ?family)
@@ -49,8 +45,8 @@
            (neq ?tie @self)
            (neq ?tie ?dead)
            (perceived ?tie)
-           (unsubstantial (any {?tie condition dead}))
+           (unsubstantial (any <dead ?tie>))
            (not (knows ?tie ?fact))
-           (none {@self obligation {@self SAY ? ?tie} ?tie}))
+           (none <obliged-to-say @self ? ?tie ?tie>))
       (then (begin-belief {@self obligation {@self SAY (msg /utterable {?dead condition dead}) ?tie} ?tie
                            /(caused-by ?cause)}))))

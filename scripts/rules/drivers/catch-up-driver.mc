@@ -8,7 +8,7 @@
 
 (driver catch-up-driver
   (belief {@self age ?age}
-    (role ?friend {@self friend ?friend} {?friend isa human, condition alive}
+    (role ?friend {@self friend ?friend} <living-human ?friend>
                   (or (spatial ?friend co-located @self) (in-same-talk @self ?friend))
       (when (and (may-talk-with ?age ?friend) (not (averse-to ?friend))
                  (has-news-for ?friend)))

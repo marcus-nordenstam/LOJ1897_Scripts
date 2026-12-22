@@ -37,7 +37,7 @@
               ; The seat travels as its DESCRIPTION - kind, org and line - the way the officer's own
               ; word names it: a seat has no name for the msg to carry.
               (effects
-                (any {?job job-id ?line})
+                (any /most-substantial {?job job-id ?line})
                 (kind ?job): ?jk
                 (msg /utterable {@self name ?myname}
                                {@self accept-job-offer (o ?jk <job-seat ?org ?line>)}): ?msg

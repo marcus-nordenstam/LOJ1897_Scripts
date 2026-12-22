@@ -11,7 +11,7 @@
               {@self gender male}
               {@self lover ?}
     (role ?paramour (spatial ?paramour co-located-building @self)
-                    {?paramour isa human, condition alive}
+                    <living-human ?paramour>
                     {@self lover ?paramour}
                     -{@self spouse ?paramour}
                     (or (not (spatial ?paramour co-located @self)) (spouse-co-located))

@@ -6,10 +6,10 @@
   (belief {@self class-situation ?, breeding ?breeding}
     (effects
       (mint-band {@self prototype}
-        (* (prob {@self social-trajectory rising})
-           (clamp (+ (prob {@self class-situation middle})
-                     (prob {@self class-situation upper})) 0.0 1.0)
+        (* (prob <rising @self>)
+           (clamp (+ (prob <middle-class @self>)
+                     (prob <upper-class @self>)) 0.0 1.0)
            (<= ?breeding 0.40)
-           (clamp (+ (prob {@self repute exemplary})
-                     (prob {@self repute respectable})) 0.0 1.0))
+           (clamp (+ (prob <exemplary @self>)
+                     (prob <respectable @self>)) 0.0 1.0))
         self-made-man 0.5))))
