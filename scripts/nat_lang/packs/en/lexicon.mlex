@@ -16,16 +16,17 @@
 ; said - lend, borrow and lose name the act a debt began with, which "owe" says as it stands.
 ; -----------------------------------------------------------------------------
 
-; A debt: the one who owes is the subject, the one owed the target.
+; A debt: the one who owes is the subject, the one owed the target. A debt is said only by owe and
+; money (RULED Marcus 2026-12-22): "in debt" and "owing" are read, never said; "indebted" is the
+; debt of a favour, never of money.
 verb owe     {owe}  subj:subject  obj:target  (obj2:"money")
 verb owe     {owe}  subj:subject  (obj:"money")  (to:target)
 verb lend    {owe}  subj:target  obj:subject  (obj2:"money")  :: now parse-only
 verb lend    {owe}  subj:target  (obj:"money")  to:subject  :: now parse-only
 verb borrow  {owe}  subj:subject  (obj:"money")  from:target  :: now parse-only
 verb lose    {owe}  subj:subject  (obj:"money")  to:target  :: now parse-only
-pred "in debt"  {owe}  subj:subject  (to:target)
-pred indebted   {owe}  subj:subject  (to:target)
-pred owing      {owe}  subj:subject  (obj:"money")  (to:target)
+pred "in debt"  {owe}  subj:subject  (to:target)  :: parse-only
+pred owing      {owe}  subj:subject  (obj:"money")  (to:target)  :: parse-only
 
 ; The stances a man holds toward another: the one holding it the subject, the one it is held toward
 ; the target. A stance verb reads its own band and the stronger band of its scale (the signal-verbs

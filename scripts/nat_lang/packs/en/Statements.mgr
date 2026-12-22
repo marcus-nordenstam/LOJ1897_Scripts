@@ -1840,12 +1840,6 @@ $form(FORM)
 :: elaborated
 .
 
-; --- OWE (creditor; debt as a standing relation) -----------------------------
-" $sub-np(NP) $verb(VERB|be) in debt to $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|be)) owe $value(NP)}
-:: curt
-.
-
 ; --- STANCE VERBS (the bands of warmth, esteem, care; trust / distrust / suspect) ---
 ; Yes/No answers render without these; the statement forms are for volunteering
 ; ("I suspect Mr Hale"), for what a man thought of another ("I liked him") and the parse direction.

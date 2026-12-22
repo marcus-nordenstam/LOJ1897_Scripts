@@ -461,7 +461,7 @@
 ; --- 5. FINANCIAL ------------------------------------------------------------
 
 ; A debt is asked by the clause rules (syntax.mrule) over the lexicon's owe, lend, borrow, lose, in
-; debt, indebted and owing; what is left here is what no rule says: a debt to anyone at all, and the
+; debt and owing; what is left here is what no rule says: a debt to anyone at all, and the
 ; plain want of money, read as a debt and never said for one.
 "$aux(VERB|do|/(mood /pres)) $person(Q-NP|/subject) owe [anyone|anybody] money"
 (whether <{$person(Q-NP) /pres owe ?}>)
