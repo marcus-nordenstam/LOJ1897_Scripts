@@ -20,6 +20,11 @@ mention-relative | you saw | you saw there | you mentioned | you spoke of | you 
 ; How a question asks when a thing was: "when did you see him", "at about what time did you leave".
 asked-when    | when | what time | at what time | about what time | at about what time | at what hour | what hour
 
+; The asked man and the opinion asked for, by how a man speaks: "whom do you owe money to", "who do you
+; reckon killed him".
+asked-who     | who | whom :: elaborated
+opine-verb    | think | reckon :: colloquial | believe :: elaborated | suppose :: elaborated
+
 ; Nouns and verbs the questions vary on.
 job-noun      | trade | occupation | profession | line of work | calling | employment | line | business
 living-verb   | earn | make | get

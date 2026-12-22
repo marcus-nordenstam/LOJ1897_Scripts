@@ -6,13 +6,14 @@
 ; template's match tokens alike, so "what's your name" and "what is your name"
 ; are one question; what an NPC says is contracted to its first contraction.
 ; `:: mid-clause` contracts it only with a word after it ("I know who he is");
-; `:: parse-only` is read and never said. Only words whose 's can never be a
-; possessive are listed - "John's" stays a possessive.
+; `:: parse-only` is read and never said; `:: not-before:<word>` is never said
+; before that word, read either way ("who is it that you owe"). Only words
+; whose 's can never be a possessive are listed - "John's" stays a possessive.
 ; -----------------------------------------------------------------------------
 
-what is   | what's :: mid-clause
-where is  | where's :: mid-clause
-who is    | who's :: mid-clause
+what is   | what's :: mid-clause not-before:it
+where is  | where's :: mid-clause not-before:it
+who is    | who's :: mid-clause not-before:it
 how is    | how's :: parse-only
 when is   | when's :: parse-only
 why is    | why's :: parse-only

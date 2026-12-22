@@ -210,8 +210,9 @@
 (value <{$who(Q-NP) /pres age @o}>)
 .
 
-; When an episode he was told began, of no time or of one only before the line, as an NPC asks it:
-; "When was it that someone found that knife on the cove path?" A player's is the clause rules'.
+; When an episode he was told began, of no time or of one only before the line, as an NPC asks it of
+; a label no lexicon entry says: "When was it that someone found that knife on the cove path?" The
+; rest, and a player's, are the clause rules'.
 "#asked-when was it that $episode(ST)"
 (when-began (every $episode(ST)) ?_I @false)
 :: realize-only

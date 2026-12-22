@@ -22,6 +22,8 @@
 ;       "he owes nobody", "he does not owe anybody".
 ;   A statement's kind writes R, the content relation it composes, or N, that relation denied.
 ;   The core statements are said as well as read; the dialect and the variants are read only.
+;   A rule's tags after `::`: parse-only, and the phrasebook's styles, which weigh the way it says by
+;   the speaker's voice (tendency rows): "to whom do you owe money" is an elaborated man's.
 ; -----------------------------------------------------------------------------
 
 ask identify  identify  pres=/pres  past=/ever
@@ -39,18 +41,18 @@ task ONGOING-TASK  ger
 task DONE-TASK     fin  past
 task DUE-TASK      base
 
-QSP   Q-NP obj  : [who|whom] <do> <subj> <verb:base> <rest>         => identify
-QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify
+QSP   Q-NP obj  : #asked-who <do> <subj> <verb:base> <rest>         => identify
+QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify  :: elaborated
 QSP   Q-NP subj : who <verb:fin> <rest>                             => identify
-QSP   Q-NP obj  : [who|whom] <be> <subj> <pred> <rest>              => identify
-QSP   Q-NP obj  : <wh-pp> <be> <subj> <pred> <rest>                 => identify
+QSP   Q-NP obj  : #asked-who <be> <subj> <pred> <rest>              => identify
+QSP   Q-NP obj  : <wh-pp> <be> <subj> <pred> <rest>                 => identify  :: elaborated
 QSP   Q-NP subj : who <be> <pred> <rest>                            => identify
-QSP   Q-NP obj  : who <be> it that <subj> <verb:fin> <rest>         => identify
+QSP   Q-NP obj  : who <be> it that <subj> <verb:fin> <rest>         => identify  :: elaborated
 QSP   Q-NP none : <do> <subj> <verb:base> <rest>                    => whether
 QSP   Q-NP none : <be> <subj> <pred> <rest>                         => whether
 
-EMBQ  Q-NP obj  : [who|whom] <subj> <verb:fin> <rest>               => identify
-EMBQ  Q-NP obj  : [who|whom] <subj> <be> <pred> <rest>              => identify
+EMBQ  Q-NP obj  : #asked-who <subj> <verb:fin> <rest>               => identify
+EMBQ  Q-NP obj  : #asked-who <subj> <be> <pred> <rest>              => identify
 EMBQ  Q-NP subj : who <verb:fin> <rest>                             => identify
 EMBQ  Q-NP none : [whether|if] <subj> <verb:fin> <rest>             => whether
 EMBQ  Q-NP none : [whether|if] <subj> <be> <pred> <rest>            => whether
@@ -59,15 +61,15 @@ EMBQ  POSS obj  : what <poss> <noun> <be>                         => value
 EMBQ  POSS obj  : <poss> <noun>                                    => value
 QSP   Q-NP none : #asked-when <do> <subj> <verb:base> <rest>              => when
 QSP   Q-NP none : #asked-when exactly <do> <subj> <verb:base> <rest>      => when  :: parse-only
-QSP   Q-NP none : #asked-when <be> it that <subj> <verb:fin> <rest>        => when
-QSP   Q-NP none : what time <be> it when <subj> <verb:fin> <rest>          => when
-QSP   Q-NP none : #asked-when [do|did] you [say|think] <subj> <verb:fin> <rest> => when
+QSP   Q-NP none : #asked-when <be> it that <subj> <verb:fin> <rest>        => when  :: elaborated
+QSP   Q-NP none : what time <be> it when <subj> <verb:fin> <rest>          => when  :: colloquial
+QSP   Q-NP none : #asked-when [do|did] you [say|think] <subj> <verb:fin> <rest> => when  :: courteous
 QSP   Q-NP none : #asked-when <do> <subj> last <verb:base> <rest>          => last
-QSP   Q-NP none : #asked-when <do> <subj> <verb:base> <rest> last          => last
-QSP   Q-NP none : when <be> the last time <subj> <verb:fin> <rest>         => last
+QSP   Q-NP none : #asked-when <do> <subj> <verb:base> <rest> last          => last  :: colloquial
+QSP   Q-NP none : when <be> the last time <subj> <verb:fin> <rest>         => last  :: elaborated
 EMBQ  Q-NP none : when <subj> <verb:fin> <rest>                            => when
 EMBQ  Q-NP none : when <subj> last <verb:fin> <rest>                       => last
-QSP   Q-NP subj : who [do|did] you [think|believe|reckon|suppose] <verb:fin> <rest> => identify
+QSP   Q-NP subj : who [do|did] you #opine-verb <verb:fin> <rest>       => identify  :: courteous
 QSP   Q-NP subj : who <be> <obj> <verb:part> by                    => identify  :: parse-only
 QSP   Q-NP subj : by whom <be> <obj> <verb:part>                   => identify  :: parse-only
 QSP   Q-NP none : <be> <obj> <verb:part>                           => whether
@@ -76,7 +78,7 @@ EMBQ  Q-NP subj : who <obj> <be> <verb:part> by                    => identify  
 QSP   Q-NP none : <do> [somebody|someone|anybody|anyone] <verb:base> <rest>  => whether
 QSP   Q-NP none : <do> <subj> [still|ever] <verb:base> <rest>          => whether  :: parse-only
 QSP   Q-NP none : <be> <subj> [still|ever] <pred> <rest>               => whether  :: parse-only
-QSP   Q-NP subj : who <be> it that <verb:fin> <rest>                   => identify
+QSP   Q-NP subj : who <be> it that <verb:fin> <rest>                   => identify  :: elaborated
 QSP   POSS obj  : who <be> <poss> <noun>                               => identify
 QSP   POSS obj  : who <be> it that <be> <poss> <noun>                  => identify  :: parse-only
 EMBQ  POSS obj  : who <poss> <noun> <be>                               => identify
