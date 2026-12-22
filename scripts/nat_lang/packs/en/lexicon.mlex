@@ -15,7 +15,8 @@
 ; nothing. `:: parse-only` after the slots: the entry is read and never
 ; said - lend, borrow and lose name the act a debt began with, which "owe" says as it stands.
 ; `:: value`: a noun naming a value of its subject, never a man - asked what, never who, and no
-; noun phrase of one ("your name" is no one).
+; noun phrase of one ("your name" is no one). `:: deed`: a deed, done somewhere - a rule's <at>
+; says its place ("killed him in Cooper's Passage"); a state or a stance has none.
 ; -----------------------------------------------------------------------------
 
 ; A debt: the one who owes is the subject, the one owed the target. A debt is said only by owe and
@@ -52,13 +53,13 @@ verb fancy     {fancy}               subj:subject  obj:target
 verb suspect   {suspect}             subj:subject  obj:target
 
 ; Deeds: the one who did it the subject, the one it was done to or the thing done the target.
-verb kill      {kill}                subj:subject  obj:target
-verb murder    {kill}                subj:subject  obj:target  :: parse-only
-verb do "in"        {kill}           subj:subject  obj:target  :: parse-only
-verb do "for"       {kill}           subj:subject  obj:target  :: parse-only
-verb do "away with" {kill}           subj:subject  obj:target  :: parse-only
-verb steal     {steal}               subj:subject  from:target
-verb write     {WRITE}               subj:subject  obj:target
+verb kill      {kill}                subj:subject  obj:target  :: deed
+verb murder    {kill}                subj:subject  obj:target  :: deed parse-only
+verb do "in"        {kill}           subj:subject  obj:target  :: deed parse-only
+verb do "for"       {kill}           subj:subject  obj:target  :: deed parse-only
+verb do "away with" {kill}           subj:subject  obj:target  :: deed parse-only
+verb steal     {steal}               subj:subject  from:target  :: deed
+verb write     {WRITE}               subj:subject  obj:target  :: deed
 
 ; Ties a man stands in: he the subject, the one he is bound to the target.
 pred betrothed  {fiancee}  subj:subject  (to:target)
@@ -78,7 +79,7 @@ noun age             {age}              subj:subject  obj:target  :: value
 verb see    "(involving target /per)"  subj:"you"  obj:target
 
 ; Deeds of the one asked and of others.
-verb light  {LIGHT}  subj:subject  obj:target
+verb light  {LIGHT}  subj:subject  obj:target  :: deed
 
 ; A man's kin, each a word the REL reader reads and the label it names: "who is your mother".
 noun "$rel(REL)"     {$rel(REL)}        subj:subject  obj:target

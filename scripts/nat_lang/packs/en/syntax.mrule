@@ -16,7 +16,8 @@
 ;       <wh-pp> the asked slot fronted with its preposition ("to whom"); <rest> the slots
 ;       after the verb in the lexicon's order, the asked one left standing - its preposition
 ;       stranded - unless <wh-pp> fronted it; <noun> a noun's words and <poss> the one it is
-;       of, a possessive hole of <np-class>; <obj> the object said where the subject stands
+;       of, a possessive hole of <np-class>; <at> the content relation's place, said by the class
+;       the `place` line names, the rule laid with it and without; <obj> the object said where the subject stands
 ;       and <verb:part> the participle, a passive's. A rule that says no <subj> and asks none
 ;       leaves the subject unsaid: "was Walter killed", "did somebody kill Walter"; <none> says
 ;       the object as no one at all, and <any> as anyone after a not, open in what it composes:
@@ -37,6 +38,11 @@ ask denies    "N"  pres=/pres  past=/past
 ask said      "R"  pres=/past  past=/past
 ask one       "(o C)"  pres=/pres
 
+; The class a content relation's place is said in, where a rule writes <at>: "at the Red Lion"; and
+; the one a bare kind standing in a slot is said in, as one of its kind: "a lamp", "someone".
+place AT-PLACE
+indefinite SLOT-KIND
+
 ; The task classes every task of lexicon.mlex is laid into, in its verb's form: under way, the reason
 ; a busy man gives ("letting a property"); done, what a man did next; due, after "has to".
 task ONGOING-TASK  ger
@@ -50,8 +56,8 @@ QSP   Q-NP obj  : #asked-who <be> <subj> <pred> <rest>              => identify
 QSP   Q-NP obj  : <wh-pp> <be> <subj> <pred> <rest>                 => identify  :: elaborated
 QSP   Q-NP subj : who <be> <pred> <rest>                            => identify
 QSP   Q-NP obj  : who <be> it that <subj> <verb:fin> <rest>         => identify  :: elaborated
-QSP   Q-NP none : <do> <subj> <verb:base> <rest>                    => whether
-QSP   Q-NP none : <be> <subj> <pred> <rest>                         => whether
+QSP   Q-NP none : <do> <subj> <verb:base> <rest> <at>               => whether
+QSP   Q-NP none : <be> <subj> <pred> <rest> <at>                    => whether
 
 EMBQ  Q-NP obj  : #asked-who <subj> <verb:fin> <rest>               => identify
 EMBQ  Q-NP obj  : #asked-who <subj> <be> <pred> <rest>              => identify
@@ -61,14 +67,14 @@ EMBQ  Q-NP none : [whether|if] <subj> <be> <pred> <rest>            => whether
 QSP   POSS obj  : what <be> <poss> <noun>                         => value
 EMBQ  POSS obj  : what <poss> <noun> <be>                         => value
 EMBQ  POSS obj  : <poss> <noun>                                    => value
-QSP   Q-NP none : #asked-when <do> <subj> <verb:base> <rest>              => when
+QSP   Q-NP none : #asked-when <do> <subj> <verb:base> <rest> <at>         => when
 QSP   Q-NP none : #asked-when exactly <do> <subj> <verb:base> <rest>      => when  :: parse-only
-QSP   Q-NP none : #asked-when <be> it that <subj> <verb:fin> <rest>        => when  :: elaborated
-QSP   Q-NP none : what time <be> it when <subj> <verb:fin> <rest>          => when  :: colloquial
-QSP   Q-NP none : #asked-when [do|did] you [say|think] <subj> <verb:fin> <rest> => when  :: courteous
-QSP   Q-NP none : #asked-when <do> <subj> last <verb:base> <rest>          => last
+QSP   Q-NP none : #asked-when <be> it that <subj> <verb:fin> <rest> <at>   => when  :: elaborated
+QSP   Q-NP none : what time <be> it when <subj> <verb:fin> <rest> <at>     => when  :: colloquial
+QSP   Q-NP none : #asked-when [do|did] you [say|think] <subj> <verb:fin> <rest> <at> => when  :: courteous
+QSP   Q-NP none : #asked-when <do> <subj> last <verb:base> <rest> <at>     => last
 QSP   Q-NP none : #asked-when <do> <subj> <verb:base> <rest> last          => last  :: colloquial
-QSP   Q-NP none : when <be> the last time <subj> <verb:fin> <rest>         => last  :: elaborated
+QSP   Q-NP none : when <be> the last time <subj> <verb:fin> <rest> <at>    => last  :: elaborated
 EMBQ  Q-NP none : when <subj> <verb:fin> <rest>                            => when
 EMBQ  Q-NP none : when <subj> last <verb:fin> <rest>                       => last
 QSP   Q-NP subj : who [do|did] you #opine-verb <verb:fin> <rest>       => identify  :: courteous
@@ -87,8 +93,8 @@ EMBQ  POSS obj  : who <poss> <noun> <be>                               => identi
 QSP   POSS obj  : what might <poss> <noun> be                          => value  :: parse-only
 QSP   POSS obj  : [and|] <poss> <noun> <be>                            => value  :: parse-only
 QSP   Q-NP none : [has|have] <subj> <verb:part> <rest>                 => whether  :: parse-only
-ST    NP   none : <subj> <verb:fin> <rest>                             => says  
-ST    NP   none : <subj> <be> <pred> <rest>                            => says  
+ST    NP   none : <subj> <verb:fin> <rest> <at>                        => says
+ST    NP   none : <subj> <be> <pred> <rest> <at>                       => says
 ST    NP   none : <subj> [has|have] <verb:part> <rest>                 => says    :: parse-only
 ST    NP   none : <subj> <do> not <verb:base> <rest>          => denies
 ST    NP   none : <subj> <do> not <verb:base> <none>          => denies  :: parse-only

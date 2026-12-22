@@ -85,13 +85,6 @@ _
 (o $kind(KIND))
 .
 
-; A thing the speaker did something to where he is, said by its kind: the one there, "the lamp" of the
-; passage he entered.
-"the $kind(KIND)"
-$kind(KIND)
-:: realize-only at-hand
-.
-
 ; e.g. "the late John Smith" - utterable_msg emits this form when the
 ; speaker's name belief about the referent has been ended (death-
 ; propagation set its interval-end). Matches the listener's ended name
@@ -514,10 +507,10 @@ life-aim
 ; KIND (last, lowest precedence) renders a bare kind-valued belief target -
 ; e.g. {X gender female} -> "X's gender is female". Variables, pronouns,
 ; named objects and proper names all win over it.
-:NP = VARIABLE|PRONOUN|REG-NP|DEF-NP|PLACE-OF|ROOM-OF|PNAME|KIND
+:NP = VARIABLE|PRONOUN|KIND-AT-HAND|REG-NP|DEF-NP|PLACE-OF|ROOM-OF|PNAME|KIND
 
 ; A referent and never a bare kind: what an emotion is felt toward, a bare kind being an interest.
-:REF-NP = VARIABLE|PRONOUN|REG-NP|PNAME
+:REF-NP = VARIABLE|PRONOUN|KIND-AT-HAND|REG-NP|PNAME
 
 ; Oxford-comma plural NP-list. Consumes the form emitted by List::print under
 ; kPrintNatLang for plural answers:

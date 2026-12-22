@@ -1,5 +1,19 @@
 
+; A thing the speaker did something to where he is, said by its kind: the one there, "the lamp" of the
+; passage he entered.
+:KIND-AT-HAND
+"the $kind(KIND)"
+$kind(KIND)
+:: realize-only at-hand
+.
+
 :INDEF-KIND
+
+; One of mankind is someone, never "a human".
+"someone"
+human
+:: realize-only
+.
 
 ; A meal is said without an article: "had supper", "after lunch".
 "$kind(KIND|/(isa meal))"
@@ -9,6 +23,10 @@ $kind(KIND|/(isa meal))
 "a $kind(KIND)"
 $kind(KIND)
 .
+
+; A bare kind standing in a slot, as the clause rules say it (syntax.mrule's indefinite): the one at
+; hand, else one of its kind.
+:SLOT-KIND = KIND-AT-HAND|INDEF-KIND
 
 ; Things the speaker cannot name, each said by its kind - the bare kinds the codec gives an unnamed
 ; prop ("a bowler, a wedding band, and an overcoat"). Oxford-joined as NP-PLUR is.
