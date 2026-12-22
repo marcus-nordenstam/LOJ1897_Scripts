@@ -391,8 +391,6 @@ $form(FORM)
 
 ; Neutral - the unmarked statement of love. The .mph fallback chain always
 ; ends here, so EVERY love belief renders even when no intent matches.
-" $sub-np(NP) $verb(VERB|love) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|love)) love $value(NP)} .
 
 ; Warm - the affectionate narrator's gloss. "Loves dearly" tags the love
 ; with the speaker's own approval; the warmest non-flowery reading.
@@ -1723,8 +1721,6 @@ $form(FORM)
 {?_I /pres lover $value(NP)} .
 " $sub-np(NP) has taken me as a lover "
 {$sub-np(NP) /pres lover ?_I} .
-" I fancy $value(NP) "
-{?_I /pres fancy $value(NP)} .
 " I am called to $value(NP) "
 {?_I /pres calling $value(NP)} .
 " $sub-np(NP) has been buried "
@@ -1733,12 +1729,8 @@ $form(FORM)
 {$heir(NP) inherit $thing(NP) ?_I} .
 " $heir(NP) inherits $thing(NP) from $benefactor(NP) "
 {$heir(NP) inherit $thing(NP) $benefactor(NP)} .
-" I am married to $value(NP) "
-{?_I /pres spouse $value(NP)} .
 " I am engaged to $value(NP) "
 {?_I /pres fiancee $value(NP)} .
-" I suspect $value(NP) "
-{?_I /pres suspect $value(NP)} .
 " I met $obj-np(NP) at $loc(NP) "
 {?_I /past meet $obj-np(NP) $loc(NP)} .
 " I coerced $obj-np(NP) into becoming my lover "
@@ -1753,10 +1745,6 @@ $form(FORM)
 {(o $meal(KIND) {@o venue $where(ADDRESS)}) /pres held-on $hour(NP)}
 :: realize-only
 .
-" $sub-np(NP) killed $value(NP) "
-{$sub-np(NP) /past kill $value(NP)} .
-" $sub-np(NP) $verb(VERB|do) not kill $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|do)) /not kill $value(NP)} .
 
 
 ; --- MEMBER_OF (clubs / societies) -------------------------------------------
@@ -1853,8 +1841,6 @@ $form(FORM)
 .
 
 ; --- OWE (creditor; debt as a standing relation) -----------------------------
-" $sub-np(NP) $verb(VERB|owe) money to $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|owe)) owe $value(NP)} .
 " $sub-np(NP) $verb(VERB|be) in debt to $value(NP) "
 {$sub-np(NP) /(riders $verb(VERB|be)) owe $value(NP)}
 :: curt
@@ -1863,38 +1849,10 @@ $form(FORM)
 ; --- STANCE VERBS (the bands of warmth, esteem, care; trust / distrust / suspect) ---
 ; Yes/No answers render without these; the statement forms are for volunteering
 ; ("I suspect Mr Hale"), for what a man thought of another ("I liked him") and the parse direction.
-" $sub-np(NP) trusts $value(NP) "
-{$sub-np(NP) /pres trust $value(NP)} .
-" $sub-np(NP) distrusts $value(NP) "
-{$sub-np(NP) /pres distrust $value(NP)} .
-" $sub-np(NP) suspects $value(NP) "
-{$sub-np(NP) /pres suspect $value(NP)} .
-" $sub-np(NP) $verb(VERB|like) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|like)) like $value(NP)} .
-" $sub-np(NP) $verb(VERB|adore) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|adore)) adore $value(NP)} .
-" $sub-np(NP) $verb(VERB|dislike) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|dislike)) dislike $value(NP)} .
-" $sub-np(NP) $verb(VERB|detest) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|detest)) detest $value(NP)} .
-" $sub-np(NP) $verb(VERB|hate) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|hate)) detest $value(NP)} .
-" $sub-np(NP) $verb(VERB|revere) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|revere)) revere $value(NP)} .
-" $sub-np(NP) $verb(VERB|disdain) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|disdain)) disdain $value(NP)} .
-" $sub-np(NP) $verb(VERB|cherish) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|cherish)) cherish $value(NP)} .
 " $sub-np(NP) $verb(VERB|begrudge) $value(NP) "
 {$sub-np(NP) /(riders $verb(VERB|begrudge)) begrudge $value(NP)} .
 " $sub-np(NP) $verb(VERB|wish) $value(NP) ill "
 {$sub-np(NP) /(riders $verb(VERB|wish)) wish-ill $value(NP)} .
-" $sub-np(NP) admires $value(NP) "
-{$sub-np(NP) /pres admire $value(NP)} .
-" $sub-np(NP) despises $value(NP) "
-{$sub-np(NP) /pres despise $value(NP)} .
-" $sub-np(NP) relies on $value(NP) "
-{$sub-np(NP) /pres rely $value(NP)} .
 
 ; --- HABITS (where a man is to be found, by the part of the day) ------------
 ; A habit of the speaker's own home, said as home: "she is at home most evenings".

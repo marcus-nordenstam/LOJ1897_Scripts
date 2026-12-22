@@ -99,7 +99,7 @@ ST    NP   none : <subj> <be> not <pred> <rest>        => denies
 ; negation: "he never owed nobody".
 ST    NP   none : <subj> [does|do] be <verb:ger> <rest>                 => says    :: parse-only
 ST    NP   none : it [is|was] <subj> [who|that] <verb:fin> <rest>       => says    :: parse-only
-ST    NP   none : <subj> <verb:part> <rest>                             => said    :: parse-only
+ST    NP   none : <subj> <verb:part-only> <rest>                        => said    :: parse-only
 ST    NP   none : <subj> never <verb:fin> <rest>                        => denies  :: parse-only
 ST    NP   none : <subj> never <verb:fin> <none>                        => denies  :: parse-only
 ST    NP   none : <subj> never <verb:fin> <any>                         => denies  :: parse-only

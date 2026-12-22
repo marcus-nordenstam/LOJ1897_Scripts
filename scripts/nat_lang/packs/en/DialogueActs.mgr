@@ -165,11 +165,7 @@
 " $actor(NP) abandoned $patient(NP) "
 {$actor(NP) /past abandonment-act $patient(NP)} .
 
-" $actor(NP) stole from $patient(NP) "
-{$actor(NP) /past steal $patient(NP)} .
 
-" $actor(NP) killed $patient(NP) "
-{$actor(NP) /past kill $patient(NP)} .
 
 
 
