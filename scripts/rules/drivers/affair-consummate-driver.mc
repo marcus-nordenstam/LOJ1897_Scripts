@@ -6,11 +6,11 @@
 ;
 ; Two rungs, the seek -> act shape of a fight:
 ;   tryst-slip-driver     - a lover is in my BUILDING but we are not yet privately together
-;                    (apart, or together with the spouse in the room). Slip off to a
-;                    vacant room. Both lovers resolve the SAME vacant room and
-;                    converge there without signalling. This is the missing step: the
-;                    household all clusters in the entrance room, so privacy must be
-;                    SOUGHT.
+;                    (apart, or together with the spouse in the room). Go to the vacant
+;                    room the man picked and put on the woman's board (tryst-lead-think):
+;                    he leads, she follows, and each waits there once in it. This is the
+;                    missing step: the household all clusters in the entrance room, so
+;                    privacy must be SOUGHT.
 ;   affair-consummate-driver - alone in a room with the lover (no spouse present) -> the
 ;                    durative HAVE-SEX-WITH act (consummate_action.mc, ~45 min), whose
 ;                    running holds them there long enough to land and to be caught.
@@ -21,9 +21,10 @@
 ; ----------------------------------------------------------------------------
 
 
-; SEEK: a lover shares my building but we are not yet alone together. Slip to a
-; vacant room (the same one they resolve). Fire while apart, OR while together with
-; the spouse in the room (the cue to peel away). Needs somewhere private to go.
+; SEEK: a lover shares my building but we are not yet alone together. Go to the room
+; the man named on her board (thinks/tryst-lead-think.mc) - he leads, she follows - and
+; wait there once in it. Fire while apart, OR while together with the spouse in the room
+; (the cue to peel away).
 (driver tryst-slip-driver
   (cooldown 1 d try-once)
   (belief {@self age-band young-adult|middle-aged|mature|elderly}
@@ -32,19 +33,16 @@
                     {?paramour isa human, condition alive}
                     {@self lover ?paramour}
                     -{@self spouse ?paramour}
-      ; A room in @self's building @self BELIEVES holds no third party - only @self and the
-      ; paramour may be there. The room SET is the building's structure (/env: stable ground
-      ; truth), but who is IN one is a belief read: a cheater slips into a room he THINKS is
-      ; empty, and walking in on someone is the story. No private room -> no slip.
-      (role ?room (spatial (spatial @self building) rooms /env)
-                  (not (spatial ?room contents human @self ?paramour))
-                  (select (policy first-match))
-        (when (or (not (spatial ?paramour co-located @self))
-                  (spouse-co-located)))
+                    (or (not (spatial ?paramour co-located @self)) (spouse-co-located))
+      (role ?room (spatial (spatial @self building) rooms)
+                  (not (spatial @self space ?room))
+        (when (eq (tryst-room ?paramour) ?room))
         (declare-utility want always-pick)
-        (effects
-          (observe ?room): ?obs-room
-          (maintain-proposal {@self enter-room ?obs-room}))))))
+        (effects (maintain-proposal {@self enter-room ?room}))))))
+
+; (tryst-room ?paramour) - the room the man named for @self's tryst with ?paramour, on the woman's board.
+(define-func tryst-room (?paramour)
+  (bb-public-read (flip (substantial (any {@self gender male})) ?paramour @self) bbk-tryst))
 
 ; ACT: alone in a room with the lover -> consummate. ?paramour is a live third-party
 ; lover @self BELIEVES shares his room (the location co-location role filter).
