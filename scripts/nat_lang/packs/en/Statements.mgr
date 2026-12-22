@@ -57,10 +57,6 @@ $form(FORM)
 ; Placed before the possessive and generic-state templates so they take
 ; priority in both directions (first-match-wins, see _translate).
 
-"$sub-np(NP) $verb(VERB|be) $num(NUM)"
-{$sub-np(NP) /(riders $verb(VERB|be)) age $num(NUM)}
-.
-
 ; Terse age - clipped, comma-attached, no copula. The clerk-ledger voice: a
 ; fact dropped on the floor without ceremony. Terse, weighed up by the
 ; phrasebook's tendency rows for an abstract thinker. /ever so a
@@ -69,14 +65,6 @@ $form(FORM)
 " $sub-np(NP) ++, $num(NUM) "
 {$sub-np(NP) /ever age $num(NUM)}
 :: terse
-.
-
-; Elaborated age - the schooled voice, weighed up by the tendency rows for a
-; schooled speaker; he reaches for the more formal periphrasis instead of the
-; bare copula. Same belief shape - parse accepts either.
-" $sub-np(NP) has attained the age of $num(NUM) years "
-{$sub-np(NP) /pres age $num(NUM)}
-:: elaborated
 .
 
 ; A relative of no name: "Darragh has a child". Written before the per-label forms below, which
@@ -96,10 +84,6 @@ $form(FORM)
 {$sub-np(NP) /pres close-friend $value(NP)}
 :: terse
 .
-
-; Birthplace / home are object-valued; same possessive shape.
-" $sub-np(NP) ++'s home is $value(NP) "
-{$sub-np(NP) /pres home $value(NP)} .
 
 ; ---------------------------------------------------------------------------
 ; A man's love, feelings and interests are lexicon.mlex's. Kept here, each for a reason no entry
@@ -236,14 +220,6 @@ $form(FORM)
 .
 "this was $sub-np(NP) ++'s $rel(REL) $pname(PNAME)"
 {$sub-np(NP) /past $rel(REL) (this $pname(PNAME))}
-.
-
-
-; POSSESSIVE RELATIONS EXPRESSED AS VERBS (ACTIVE relations)
-; e.g. john lives/lived at ... (instead of the passive john's home is/was)
-
-" $sub-np(NP)  $active-rel(ACTIVE-REL)  $obj-np(NP) "
-{$sub-np(NP)  $active-rel(ACTIVE-REL)  $obj-np(NP)}
 .
 
 
@@ -659,14 +635,16 @@ $form(FORM)
 {$sub-np(NP) $state(STATE) $obj(ST|QS|MSG|NP)}
 .
 
-; What a man wears: "Zelie Dupre wore a bowler".
-" $sub-np(NP) $verb(VERB|wear) $item(INDEF-KIND) "
-{$sub-np(NP) /(riders $verb(VERB|wear)) wear $item(INDEF-KIND) ?}
+; His home, and where he lives: a man-first statement would read "where's your home" as one.
+" $sub-np(NP) ++'s home is $value(NP) "
+{$sub-np(NP) /pres home $value(NP)} .
+" $sub-np(NP) lives at $value(NP) "
+{$sub-np(NP) /pres home $value(NP)}
+:: parse-only
 .
-
-; What a thing is: a physical kind - "he is a farmer" is his job, never a kind he is.
-" $sub-np(NP) $verb(VERB|be) a $kind(KIND|/(isa physical-object)) "
-{$sub-np(NP) /(riders $verb(VERB|be)) isa $kind(KIND|/(isa physical-object))}
+" $sub-np(NP) lived at $value(NP) "
+{$sub-np(NP) /past home $value(NP)}
+:: parse-only
 .
 
 ; What a thing is not, said of one called by a kind it is not: "that knife is no sweater".
@@ -674,6 +652,10 @@ $form(FORM)
 {$sub-np(NP) /(riders $verb(VERB|be)) /not isa $kind(KIND|/(isa prop))}
 .
 
+; What a man wears: "Zelie Dupre wore a bowler". Its when-question asks when it was put on.
+" $sub-np(NP) $verb(VERB|wear) $item(INDEF-KIND) "
+{$sub-np(NP) /(riders $verb(VERB|wear)) wear $item(INDEF-KIND) ?}
+.
 
 " $sub-np(NP) married $value(NP) "
 {$sub-np(NP) /pres spouse $value(NP)}
@@ -730,26 +712,6 @@ $form(FORM)
 :: realize-only
 .
 
-
-; --- MEMBER_OF (clubs / societies) -------------------------------------------
-" $sub-np(NP) belongs to $value(NP) "
-{$sub-np(NP) /ever member-of $value(NP)} .
-" $sub-np(NP) is a member of $value(NP) "
-{$sub-np(NP) /pres member-of $value(NP)}
-:: elaborated
-.
-
-; --- STUDY (academic-field) --------------------------------------------------
-" $sub-np(NP) studied $kind(KIND|/(isa academic-field)) "
-{$sub-np(NP) /past study $kind(KIND|/(isa academic-field))} .
-" $sub-np(NP) studies $kind(KIND|/(isa academic-field)) "
-{$sub-np(NP) /pres study $kind(KIND|/(isa academic-field))} .
-
-; --- MASTER (apprenticeship) -------------------------------------------------
-" $sub-np(NP) was apprenticed to $value(NP) "
-{$sub-np(NP) /past master $value(NP)} .
-" $sub-np(NP) ++'s master is $value(NP) "
-{$sub-np(NP) /pres master $value(NP)} .
 
 ; --- SKILL_LEVEL (domain) ----------------------------------------------------
 " $sub-np(NP) $verb(VERB|be) skilled in $kind(KIND|/(isa domain)) "
@@ -808,23 +770,10 @@ $form(FORM)
 :: realize-only
 .
 
-; --- SERVE (military-rank) ---------------------------------------------------
-" $sub-np(NP) served as a $kind(KIND|/(isa military-rank)) "
-{$sub-np(NP) /past serve $kind(KIND|/(isa military-rank))} .
-
-; --- REPUTE (repute band; distinct surface from class/isa) -------------------
-" $sub-np(NP) ++'s reputation is $kind(KIND|/(isa repute)) "
-{$sub-np(NP) /ever repute $kind(KIND|/(isa repute))} .
-" $sub-np(NP) $verb(VERB|be) considered $kind(KIND|/(isa repute)) "
-{$sub-np(NP) /(riders $verb(VERB|be)) repute $kind(KIND|/(isa repute))}
-:: elaborated
-.
 
 ; --- STANCE VERBS (the bands of warmth, esteem, care; trust / distrust / suspect) ---
 ; Yes/No answers render without these; the statement forms are for volunteering
 ; ("I suspect Mr Hale"), for what a man thought of another ("I liked him") and the parse direction.
-" $sub-np(NP) $verb(VERB|begrudge) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|begrudge)) begrudge $value(NP)} .
 " $sub-np(NP) $verb(VERB|wish) $value(NP) ill "
 {$sub-np(NP) /(riders $verb(VERB|wish)) wish-ill $value(NP)} .
 

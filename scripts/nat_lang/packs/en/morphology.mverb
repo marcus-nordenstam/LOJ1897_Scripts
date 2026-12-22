@@ -154,6 +154,13 @@ verb study      /pres = studies
 verb study      /past = studied
 verb fear       /pres = fears
 verb fear       /past = feared
+verb attain     /pres = attains
+verb attain     /past = attained
+verb belong     /pres = belongs
+verb belong     /past = belonged
+verb serve      /pres = serves
+verb serve      /past = served
+verb serve      /prog = serving
 
 verb intend  /pres = intends
 verb intend  /past = intended

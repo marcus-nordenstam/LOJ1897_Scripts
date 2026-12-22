@@ -518,9 +518,6 @@
 "what clubs do you belong to"
 (what-memberships ?_you)
 .
-"are you a member of $np(Q-NP)"
-(is-member ?_you $np(Q-NP))
-.
 
 ; FLAG: day-of-week / time-of-day routine ("what do you do on Sundays",
 ; "what do you do of a morning") and "was he acting normally?" anomaly checks

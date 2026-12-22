@@ -43,6 +43,17 @@ $kind(KIND)
 $kind(KIND|/(isa job))
 .
 
+; A rank a man served at, and the kind a thing is: "he served as a captain", "it is a knife".
+:RANK-KIND
+"a $kind(KIND|/(isa military-rank))"
+$kind(KIND|/(isa military-rank))
+.
+
+:THING-KIND
+"a $kind(KIND|/(isa physical-object))"
+$kind(KIND|/(isa physical-object))
+.
+
 ; Things the speaker cannot name, each said by its kind - the bare kinds the codec gives an unnamed
 ; prop ("a bowler, a wedding band, and an overcoat"). Oxford-joined as NP-PLUR is.
 :THING-PLUR
