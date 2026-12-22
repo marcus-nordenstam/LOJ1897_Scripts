@@ -19,7 +19,7 @@
 
 (task {@self invite-guest ?guest ?occ}:?invite-guest
   (belief-timeout 15 min)
-  (preconditions (knows-thing-in outgoing-mail-stack (any <what-home @self>)))
+  (preconditions (knows-thing-in outgoing-mail-stack (any /most-substantial <what-home @self>)))
   (flags preparatory)
   ; Ending at home with the letter it penned still in hand, once he is no longer writing it: a written
   ; one he posts into his out stack, and that posting is the invitation done; a blank one he sets down
@@ -29,14 +29,14 @@
     (sequence
       (stage
         (effects
-          (if (and (bb-any ?invite-guest bbk-letter) (within-place @self (any <what-home @self>)))
+          (if (and (bb-any ?invite-guest bbk-letter) (within-place @self (any /most-substantial <what-home @self>)))
               (then (bind (bb-read ?invite-guest bbk-letter) ?ltr)
                     (if (and (= (spatial ?ltr held-by) @self) (none {@self WRITE ?ltr ?}))
                         (then (if (substantial (attr ?ltr writing))
-                                  (then (out-stack-in (any <what-home @self>)): ?out
+                                  (then (out-stack-in (any /most-substantial <what-home @self>)): ?out
                                         (if (is-object ?out)
                                             (then (maintain-proposal {@self send-mail ?ltr ?out}))))
-                                  (else (claim (desk-spot ?ltr (any <what-home @self>)) ?ltr): ?desk-spot
+                                  (else (claim (desk-spot ?ltr (any /most-substantial <what-home @self>)) ?ltr): ?desk-spot
                                         (if (is-spot ?desk-spot)
                                             (then (maintain-proposal {@self put ?ltr ?desk-spot})))))))))))
       (stage

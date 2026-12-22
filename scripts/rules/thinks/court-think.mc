@@ -32,8 +32,8 @@
     ;; knowledge - her marital state / lover / fallen mark as HE knows them
     ;; (permissive on the unknown), and her receptivity as SHE has signalled it to
     ;; him (confess-fancy). No cross-mind read.
-    (role ?beloved {?beloved isa human, condition alive}
-                  {?beloved age-band youth|young-adult|middle-aged|mature|elderly}
+    (role ?beloved <living-human ?beloved>
+                  <grown ?beloved>
                   -{?beloved spouse|fiancee|lover ?}
                   ; You do not court a TAKEN or FALLEN woman: a lover bond means
                   ; she is spoken-for or compromised, and the fallen-woman mark is
@@ -52,7 +52,7 @@
                       -{?beloved fancy ?})
                   ; opposite-sex: @self's belief that the beloved's PERCEIVED gender
                   ; differs from his own (visible-on-sight -> cacheable). And not kin.
-                  -{?beloved gender (any {@self gender}).target}
+                  -{?beloved gender (any /most-substantial {@self gender}).target}
                   (none {@self (flag-labels cannot-marry) ?beloved})
                   ; Court the ONE the suitor is most drawn to - "the directed pursuit of a
                   ; specific crush", so the fan-out reduces to the strongest attraction.

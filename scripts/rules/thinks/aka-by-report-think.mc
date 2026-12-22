@@ -21,8 +21,8 @@
 
 ; (reported-as ?object) - the one man @self knows that the man ?object's reporter named could be: the
 ; only one of that name, or a fuller one, in the reporter's circle; of several there, the only one
-; standing in every bond ?object does. @nothing when that is not clear.
-(define-func reported-as (?object)
+; standing in every bond ?object does. @nothing when that is not clear. Asked again once a day.
+(define-func /recheck k-aka-report-recheck-seconds reported-as (?object)
   (bind (reporter ?object) ?reporter)
   (bind @nothing ?found)
   (bind 0 ?count)
@@ -42,3 +42,6 @@
   (cond (case (= ?count 1) ?found)
         (case (= ?alike-count 1) ?alike)
         (else @nothing)))
+
+; How long a man the reports left unclear waits before @self weighs them again: a day.
+(define-const k-aka-report-recheck-seconds 86400)

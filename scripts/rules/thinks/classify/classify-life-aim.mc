@@ -34,23 +34,23 @@
         legacy-aim
           (* (/ (+ ?compassion ?politeness) 2.0)
              (+ 0.3 (* (prob {@self child ?}) 0.7))
-             (+ 0.3 (* (clamp (+ (prob {@self class-situation upper})
-                                 (prob {@self class-situation middle})) 0.0 1.0) 0.7)))
+             (+ 0.3 (* (clamp (+ (prob <upper-class @self>)
+                                 (prob <middle-class @self>)) 0.0 1.0) 0.7)))
         wealth-aim
           (* ?industriousness
              (- 1.0 ?devoutness)
              (max (- 1.0 ?wealth)
-                  (prob {@self social-trajectory rising})))
+                  (prob <rising @self>)))
         piety-aim
           (* ?devoutness
              (- 1.0 (clamp (+ 0.05
                               (* (+ (count (every {@self (theme-labels violent-to) ? /ever} /(limit k-piety-crimes-weighed)) /float)
-                                    (count (every {@self steal ? /ever} /(limit k-piety-crimes-weighed)) /float)) 0.25)) 0.0 1.0))
+                                    (count (every <ever-stole @self ? /(limit k-piety-crimes-weighed)>:@o) /float)) 0.25)) 0.0 1.0))
              (flip (substantial (any {@self WORSHIP /ever})) 1.0 0.4))
         respectability-aim
           (* ?politeness
              ?devoutness
-             (+ 0.2 (* (prob {@self class-situation middle}) 0.8))
+             (+ 0.2 (* (prob <middle-class @self>) 0.8))
              ?decorum)
         autonomy-aim
           (* ?assertiveness (- 1.0 ?rootedness))

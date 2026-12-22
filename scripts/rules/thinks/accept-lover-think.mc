@@ -8,7 +8,7 @@
 ; How readily @self takes ?suitor as a lover: the pull towards them (none when he holds no
 ; belief of one), or the stray in their own character, whichever is the greater.
 (define-func lover-acceptance (?suitor)
-  (any {@self infidelity-disposition ?infidelity-disposition=0.0})
+  (any /most-substantial {@self infidelity-disposition ?infidelity-disposition=0.0})
   (prob {@self fancy|desire|crave ?suitor}): ?pull
   (max (flip (substantial ?pull) ?pull 0.0) ?infidelity-disposition))
 
@@ -16,7 +16,7 @@
   (rng-stream marriages)
   (lint-waive say-search)
   (belief {@self age-band young-adult|middle-aged|mature|elderly}
-    (role ?suitor {?suitor isa human, condition alive}
+    (role ?suitor <living-human ?suitor>
                   {?suitor SAY (msg {@i lover @you}) @self /past}
                   -{@self lover ?suitor}
       (when (latch-eval (chance (lover-acceptance ?suitor))))

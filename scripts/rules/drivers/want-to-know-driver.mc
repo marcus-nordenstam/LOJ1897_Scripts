@@ -11,7 +11,7 @@
 (driver want-to-know-driver
   (belief ?wonder {@self wonder ?fact}:?wonder
     (role ?who (who-could-know ?fact)
-               {?who isa human}
+               <a-human ?who>
                (could-ask ?who ?fact)
                (select (policy first-match))
       ; Learning a thing one wonders about beats settling into a leisure hour.

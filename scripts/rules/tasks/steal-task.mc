@@ -40,6 +40,6 @@
         (when (and (not (empty (spatial @self hold ?kind)))
                    (is-a (spatial @self building): ?shop shop)))
         (effects
-          (any {?shopkeeper own ?shop})
+          (any /most-substantial {?shopkeeper own ?shop})
           (record-crime @self ?shopkeeper steal steal ?kind @u)
           (set-outcome ?steal /succ))))))

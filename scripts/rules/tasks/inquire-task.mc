@@ -33,9 +33,7 @@
 ; (asked-in-our-talk ?who ?inquire) - the question of the inquiry ?inquire was put to ?who in the talk he
 ; and @self are in now: one put in a talk that is over goes unanswered, and is put again in the next.
 (define-func asked-in-our-talk (?who ?inquire)
-  (bind @false ?asked)
-  (for-each ?SAY (every {@self SAY (qs ?..) ?who /succ /(caused-by ?inquire)})
-    (if (said-in-our-talk ?SAY ?who) (then (bind @true ?asked) (break))))
+  (bind (substantial (any {@self SAY (qs ?..) ?who /succ /(caused-by ?inquire)} (where (said-in-our-talk @o ?who)))) ?asked)
   ?asked)
 
 ; (prompting-line ?who ?qs) - the line ?who said to @self in the talk they are in now whose record waits on

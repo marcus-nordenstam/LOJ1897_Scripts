@@ -8,10 +8,10 @@
 
 (driver catch-up-driver
   (belief {@self age ?age}
-    (role ?friend {@self friend ?friend} {?friend isa human, condition alive}
+    (role ?friend {@self friend ?friend} <living-human ?friend>
                   (or (spatial ?friend co-located @self) (in-same-talk @self ?friend))
       (when (and (may-talk-with ?age ?friend) (not (averse-to ?friend))
-                 (not (empty (news-for ?friend)))))
+                 (has-news-for ?friend)))
       (declare-utility want)
       (effects (maintain-proposal {@self catch-up ?friend} /quit-trying-on-fail
                                   /(cost (pursuit-cost ?friend)))))))

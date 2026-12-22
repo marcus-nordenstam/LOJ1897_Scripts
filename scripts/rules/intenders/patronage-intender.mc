@@ -26,7 +26,7 @@
     ;; A protege one or more class steps below the patron, of sound character (not KNOWN
     ;; scandalous), a working-age adult, whom the patron does not know to be backed - all
     ;; judged from the patron's own beliefs.
-    (role ?protege {?protege isa human, condition alive}
+    (role ?protege <living-human ?protege>
                    {?protege age-band youth|young-adult|middle-aged}
                    -{?protege repute scandalous}
                    -{?protege backed-by ?}

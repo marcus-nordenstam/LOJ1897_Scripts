@@ -80,7 +80,7 @@
 (define-const k-friend-cap 3)
 
 ; The hours of a day a man must spend at a place he shares with another - home, work, a club - for
-; being around him to deepen the warmth he feels for him (thinks/copresence-think.mc).
+; being around him to deepen the warmth he feels for him (review-daily-copresence, funcs/daily-review.mc).
 (define-const k-copresence-hours 4)
 
 ; How much a day of such company moves that warmth, toward the pole it already leans to.

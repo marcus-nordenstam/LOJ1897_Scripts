@@ -647,7 +647,7 @@
   (lamplighter-player-beside): ?lk-player
   (enter-mind (setup-cast lamplighter))
   (observe ?lk-player): ?lk-seen
-  (bind (any {? name [n Walter Pike]}).subject ?lk-walter)
+  (bind (any /most-substantial {? name [n Walter Pike]}).subject ?lk-walter)
   (begin-belief {?lk-seen acquaintance ?lk-walter})
   (exit-mind))
 

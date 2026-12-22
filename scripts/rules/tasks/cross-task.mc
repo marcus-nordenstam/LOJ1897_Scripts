@@ -17,7 +17,7 @@
   (belief-timeout 5 min)
   (tar @excl ^portal)
   (init (check (in-near-room ?passage)))
-  (cease (if (substantial (any {@self WALK|RUN ? /succ /(caused-by ?cross)}))
+  (cease (if (substantial (any <walked-for @self ? ?cross>))
              (then (set-outcome ?cross /succ))))
   (and
     (sequence

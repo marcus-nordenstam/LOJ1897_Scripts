@@ -48,7 +48,7 @@
     ; from MY own register, so a known org-head IS my org's head; the (when) below pins it
     ; to my current ?org with a LIVE chain read (a cross-role JOIN on the job.org chain in
     ; a cached role filter is unsupported, so the org match lives in the gate, not the role).
-    (role ?victim {?victim isa human, condition alive}
+    (role ?victim <living-human ?victim>
                   {?victim job ^org-head}
                   (select (policy first-match))
 

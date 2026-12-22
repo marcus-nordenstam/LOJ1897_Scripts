@@ -58,8 +58,8 @@
 ; still runs, or ended after the hail did.
 (define-func wedding-hailed-attending (?caller)
   (enter-mind ?caller)
-  (bind (any {@self hail ? /succ /ever}) ?hail)
-  (bind (any {@self attend ? /ever}) ?attend)
+  (bind (any /most-substantial {@self hail ? /succ /ever}) ?hail)
+  (bind (any /most-substantial {@self attend ? /ever}) ?attend)
   (bind (and (is-belief ?hail) (is-belief ?attend)
              (or (substantial (any {@self attend ? /pres}))
                  (> (elapsed /seconds ?hail) (elapsed /seconds ?attend))))

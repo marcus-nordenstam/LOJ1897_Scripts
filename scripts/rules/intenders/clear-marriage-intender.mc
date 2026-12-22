@@ -16,9 +16,9 @@
               {@self machiavellianism ?machiavellianism}
               {@self compassion ?compassion}
               {@self inhibition ?inhibition}
-    (role ?spouse {?spouse isa human, condition alive} {@self spouse ?spouse}
+    (role ?spouse <living-human ?spouse> {@self spouse ?spouse}
                   (select (policy first-match))
-      (role ?paramour {?paramour isa human, condition alive}
+      (role ?paramour <living-human ?paramour>
                       {@self lover ?paramour}
                       {@self desire|crave ?paramour}:?want
                       -{@self spouse ?paramour}

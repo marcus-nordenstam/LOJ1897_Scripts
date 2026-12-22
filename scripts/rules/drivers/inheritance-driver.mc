@@ -18,7 +18,7 @@
 ; The year's end is when he sees to it.
 (driver deliberate-will-driver
   (cooldown 1 m try-until-succ)
-  (role ?heir {@self duty-to ?heir write-will}
+  (role ?heir <duty-to-write-will @self ?heir>
     (when (in-month 12))
     (declare-utility duty)
     (effects (maintain-proposal {@self write-will ?heir}))))

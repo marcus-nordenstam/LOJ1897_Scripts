@@ -56,11 +56,11 @@
       ; One novel domain copied off a parent's interests (a 50/50 pick when both
       ; parents offer one) - the hobbies the child grows up around. Each rule
       ; guards its pick so a parent with nothing novel just drops out.
-      (any {@self mother ?mother=@nothing})
-      (any {@self father ?father=@nothing})
-      (cond (case (substantial (any {?mother condition dead})) @fail)
+      (any /most-substantial {@self mother ?mother=@nothing})
+      (any /most-substantial {@self father ?father=@nothing})
+      (cond (case (substantial (any <dead ?mother>)) @fail)
             (else (tolerate (random-unheld-kind-target ?mother interest interest)))): ?dm
-      (cond (case (substantial (any {?father condition dead})) @fail)
+      (cond (case (substantial (any <dead ?father>)) @fail)
             (else (tolerate (random-unheld-kind-target ?father interest interest)))): ?df
       (cond
         (case (is-kind ?dm)
@@ -82,7 +82,7 @@
               {@self age ?age}
               {@self friend ?}
     ; The friend whose enthusiasm rubs off - a uniform pick over the circle.
-    (role ?friend {?friend isa human, condition alive}
+    (role ?friend <living-human ?friend>
       {@self friend ?friend}
       (select (score 1) (policy roulette))
 
@@ -90,7 +90,7 @@
                  (latch-eval (chance (* 0.0167 ?openness (+ 0.5 ?enthusiasm))))))
 
       (effects
-        (cond (case (substantial (any {?friend condition dead})) @fail)
+        (cond (case (substantial (any <dead ?friend>)) @fail)
               (else (random-unheld-kind-target ?friend interest interest))): ?d
         (if (is-kind ?d)
             (then (begin-belief {@self interest ?d})))
@@ -112,7 +112,7 @@
     (effects
       ; The master's craft becomes the apprentice's casual interest (which
       ; interest_deepens can later raise to a skill of its own).
-      (cond (case (substantial (any {?master condition dead})) @fail)
+      (cond (case (substantial (any <dead ?master>)) @fail)
             (else (random-unheld-kind-target ?master interest skill-level calling))): ?d
       (if (is-kind ?d)
           (then (begin-belief {@self interest ?d})))

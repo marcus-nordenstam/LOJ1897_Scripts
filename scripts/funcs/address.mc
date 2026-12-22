@@ -19,7 +19,7 @@
         (case (or (matches ?person <a-child>) (substantial (any {@self friend ?person}))
                   (substantial (any {@self (flag-labels intimate-partner) ?person})))
               @true)
-        (case (and (substantial (any {@self acquaintance ?person /ever}))
+        (case (and (substantial (any <ever-acquainted @self ?person>))
                    (substantial (any {@self like|adore|love|cherish|admire|revere ?person}))
                    (= (class-above ?person) 0.0))
               @true)
@@ -29,7 +29,7 @@
 ; after Sir, or as a peer's child; his peerage's name, or his husband's, after a peer's honorific; else
 ; @nothing, and his surname is said.
 (define-func name-after-honorific (?person ?honorific)
-  (bind (any <what-name ?person>) ?name)
+  (bind (any /most-substantial <what-name ?person>) ?name)
   (bind (what-rank ?person peerage) ?peerage)
   (cond (case (and (eq ?honorific sir-honorific) (substantial ?name)) (name-part /first ?name))
         (case (substantial ?peerage) ?peerage)
@@ -39,9 +39,9 @@
 ; What ?person holds under ?rank - an honour, a peerage's name - else her husband's, as @self holds
 ; them; @nothing for none.
 (define-func what-rank (?person ?rank)
-  (bind (any {?person ?rank ?}) ?own)
-  (bind (any {?person spouse ?}) ?married)
-  (bind (flip (is-belief ?married) (any {?married.target ?rank ?}) @nothing) ?his)
+  (bind (any /most-substantial {?person ?rank ?}) ?own)
+  (bind (any /most-substantial {?person spouse ?}) ?married)
+  (bind (flip (is-belief ?married) (any /most-substantial {?married.target ?rank ?}) @nothing) ?his)
   (cond (case (is-belief ?own) ?own.target)
         (case (is-belief ?his) ?his.target)
         (else @nothing)))
@@ -49,8 +49,8 @@
 ; ?person's father's honour when it gives his children an honorific of their own - a duke's or a
 ; marquess's sons and daughters, an earl's daughters; @nothing else.
 (define-func ranked-father (?person)
-  (bind (any {?person father ?}) ?fathered)
-  (bind (flip (is-belief ?fathered) (any {?fathered.target honour ?}) @nothing) ?his)
+  (bind (any /most-substantial {?person father ?}) ?fathered)
+  (bind (flip (is-belief ?fathered) (any /most-substantial {?fathered.target honour ?}) @nothing) ?his)
   (bind (flip (is-belief ?his) ?his.target @nothing) ?honour)
   (bind (female ?person) ?daughter)
   (cond (case (or (eq ?honour duke) (eq ?honour marquess)) ?honour)
@@ -59,7 +59,7 @@
 
 ; ?person is held a woman.
 (define-func female (?person)
-  (bind (any {?person gender ?}) ?sex)
+  (bind (any /most-substantial {?person gender ?}) ?sex)
   (and (is-belief ?sex) (eq ?sex.target female)))
 
 ; The honorific the crown's honour gives ?person, or a peer's child bears: Sir for a knight or baronet,
@@ -88,7 +88,7 @@
 (define-func vocative (?person)
   (bind (office-title ?person) ?title)
   (bind (honour-honorific ?person) ?honour)
-  (bind (any {?person gender ?}) ?sex)
+  (bind (any /most-substantial {?person gender ?}) ?sex)
   (cond (case (eq ?title doctor-honorific) doctor-vocative)
         (case (eq ?title reverend-honorific) reverend-vocative)
         (case (substantial ?title) ?title)
@@ -102,7 +102,7 @@
 
 ; (young-to ?person) - @self takes ?person for a young adult or younger, by the age he sees on her.
 (define-func young-to (?person)
-  (bind (any {?person age-band ?}) ?aged)
+  (bind (any /most-substantial {?person age-band ?}) ?aged)
   (cond (case (not (is-belief ?aged)) @false)
         (else (<= (from-age ?aged.target) (from-age young-adult)))))
 
@@ -111,11 +111,11 @@
 ; a woman, whether she is married; @nothing when @self holds neither. A surgeon is Mr, as English
 ; surgeons are.
 (define-func what-honorific (?person)
-  (bind (any {?person job ?}) ?held)
+  (bind (any /most-substantial {?person job ?}) ?held)
   (bind (flip (is-belief ?held) ?held.target @nothing) ?job)
-  (bind (any {?person army-rank ?}) ?ranked)
+  (bind (any /most-substantial {?person army-rank ?}) ?ranked)
   (bind (flip (is-belief ?ranked) ?ranked.target @nothing) ?rank)
-  (bind (any {?person gender ?}) ?sex)
+  (bind (any /most-substantial {?person gender ?}) ?sex)
   (cond (case (and (is-object ?job) (is-a ?job physician)) doctor-honorific)
         (case (and (is-object ?job) (is-a ?job priest)) reverend-honorific)
         (case (and (is-object ?job) (is-a ?job constable)) constable-honorific)

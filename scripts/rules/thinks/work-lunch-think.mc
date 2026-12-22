@@ -8,7 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (think work-lunch
-  (role ?shift {@self take-part ?shift worker}
+  (role ?shift <working-in @self ?shift>
     (when (poll (and (eq (meal-of-hour) lunch) (within-venue @self (venue-of ?shift)))))
     (effects
       (bind (table-at @self) ?table)

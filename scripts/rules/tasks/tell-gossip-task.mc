@@ -11,7 +11,7 @@
   (construed-act social-act chat-act)
   (tar @excl ^human)
   (lint-waive task-no-preparation)
-  (success-cond (empty (gossip-for ?friend)))
+  (success-cond (not (has-gossip-for ?friend)))
   (stable-or
     (try
       (lod presented)

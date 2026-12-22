@@ -27,8 +27,7 @@
   (bind (crime-span ?crime) ?span)
   (bind @false ?habitual)
   (if (is-object ?place)
-      (then (for-each ?habit (every {@self /pres frequent ?place ?})
-              (if (part-during ?habit.auxiliary ?span) (then (bind @true ?habitual) (break))))))
+      (then (bind (substantial (any <frequents @self ?place ? (where (part-during @o.auxiliary ?span))>:@o)) ?habitual)))
   (and (is-object ?place) (not ?habitual)
        (not (empty (knows-every ?who {@self ? ? /(at ?place) /(during ?span) /maybe-during})))))
 
@@ -64,7 +63,7 @@
 ; alone is nothing: a knife that made the wound is no man's until he is known to own it.
 (define-func link-means (?who ?crime)
   (bind @false ?held)
-  (for-each ?owned (every {@self /pres own ?})
+  (for-each ?owned (every <owns @self ?>:@o)
     (bind ?owned.target ?thing)
     (if (and (not (empty (knows-every ?who {@self ? ?thing})))
              (tied-to-crime ?who ?thing ?crime))
@@ -97,9 +96,11 @@
   (bind ?belief.target ?thing)
   (bind @nothing ?completed)
   (if (and (is-object ?listener) (is-object ?belief.subject) (eq ?belief.subject @self) (is-object ?thing)
-           (substantial (any {@self /pres own ?thing})))
-      (then (for-each ?crime (every {@self (flag-labels reportable-crime) ? /ever})
-              (if (tied-to-crime ?listener ?thing ?crime) (then (bind ?crime ?completed) (break))))))
+           (substantial (any <owns @self ?thing>)))
+      (then (bind (pick (bind (any /most-substantial <ever-crime @self ? (where (tied-to-crime ?listener ?thing @o))>:@o)
+                              ?lc-crime)
+                        /(substantial-pick ?lc-crime) /(else-pick @nothing))
+                  ?completed)))
   ?completed)
 
 ; (link-share ?belief ?listener) - what ?listener taking in ?belief costs @self in the link it completes
@@ -123,10 +124,10 @@
 ; (left-there ?thing ?place ?span) - @self's own memory has him put the thing ?thing down at ?place in
 ; ?span, and no act of his on it since: where it was found after is where he left it.
 (define-func left-there (?thing ?place ?span)
-  (bind (any {@self put ?thing ? /(at ?place) /(during ?span) /ever}) ?put)
+  (bind (any /most-substantial {@self put ?thing ? /(at ?place) /(during ?span) /ever}) ?put)
   (bind (is-belief ?put) ?left)
   (if ?left
-      (then (for-each ?since (every {@self ? ?thing /ever})
+      (then (for-each ?since (every <ever-held @self ? ?thing>:@o)
               (if (and (is-act ?since) (> (start-time ?since) (end-time ?put)))
                   (then (bind @false ?left) (break))))))
   ?left)
@@ -193,7 +194,7 @@
           (bind (concat ?labels ?label) ?labels)
           (bind [] ?adopted)
           (if (not (is-chain-label ?label))
-              (then (bind (concat (every {? ?label ? /ever /(sources ?line)}) (every {? ?label ? /not /ever /(sources ?line)}))
+              (then (bind (concat (every <ever-held-from ? ?label ? ?line>:@o) (every {? ?label ? /not /ever /(sources ?line)}))
                           ?adopted)))
           (bind (concat ?claims (flip (empty ?adopted) (known-by-line ?line ?label) ?adopted)) ?claims))))
   ?claims)
@@ -217,7 +218,7 @@
                  (and (neq (start-time ?content-relation) ?) (> (within (start-time ?crime) (what-interval ?content-relation)) 0.0))))
         ?pressing)
   (for-each ?thing [?content-relation.subject ?content-relation.target]
-    (if (and (is-object ?thing) (substantial (any {@self /pres own ?thing}))) (then (bind @true ?pressing))))
+    (if (and (is-object ?thing) (substantial (any <owns @self ?thing>))) (then (bind @true ?pressing))))
   (if (and (not ?pressing) (is-object ?at))
       (then (bind (lied-at ?at ?speaker) ?pressing)))
   ?pressing)

@@ -11,9 +11,9 @@
               {@self politeness ?politeness}
               {@self compassion ?compassion}
     (effects
-      (any {@self stress ?stress=0.5})
-      (any {@self agitation ?agitation=0.5})
-      (any {@self contentment ?contentment=0.5})
+      (any /most-substantial {@self stress ?stress=0.5})
+      (any /most-substantial {@self agitation ?agitation=0.5})
+      (any /most-substantial {@self contentment ?contentment=0.5})
       (begin-belief {@self aggressive-tilt
                      (* (clamp (+ 1.0
                                   (- (+ (delib-ctr ?narcissism       k-trait-swing)

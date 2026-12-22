@@ -30,5 +30,5 @@
         (clamp (+ (* (< ?assertiveness k-coward-assert-max)
                      (> ?withdrawal    k-coward-withdraw-min))
                   (* (> ?inhibition k-coward-inhibition-min)
-                     (- 1.0 (prob {@self repute exemplary})))) 0.0 1.0)
+                     (- 1.0 (prob <exemplary @self>)))) 0.0 1.0)
         coward-role 0.5))))

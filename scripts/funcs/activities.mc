@@ -39,12 +39,12 @@
 
 ; (venue-of ?activity) - where ?activity is held, as @self holds it, or @nothing.
 (define-func venue-of (?activity)
-  (bind (any {?activity venue ?}) ?vo-venue)
+  (bind (any /most-substantial {?activity venue ?}) ?vo-venue)
   (flip (is-belief ?vo-venue) ?vo-venue.target @nothing))
 
 ; (role-in ?activity) - the role @self holds in ?activity, or @nothing.
 (define-func role-in (?activity)
-  (bind (any {@self take-part ?activity ?}) ?ri-held)
+  (bind (any /most-substantial {@self take-part ?activity ?}) ?ri-held)
   (flip (is-belief ?ri-held) ?ri-held.auxiliary @nothing))
 
 ; (part-of ?activity ?label ?target ?aux) - whether the act ?label on ?target and ?aux is a part of
@@ -72,10 +72,10 @@
 
 (define-func /taking-part taking-part ()
   (bind (concat (every <{@self take-part @o ?}>) (every <{@o participant @self}>)) ?tp-taken)
-  (for-each ?tp-bound (every {@self obligation {@self attend ?} ?})
+  (for-each ?tp-bound (every <obliged-to-attend @self ? ?>:@o)
     (bind ?tp-bound.target ?tp-attend)
     (bind ?tp-attend.target ?tp-occ)
-    (bind (any {?tp-occ held-on ?}) ?tp-on)
+    (bind (any /most-substantial {?tp-occ held-on ?}) ?tp-on)
     (if (and (is-belief ?tp-on) (due ?tp-on.target 0 0) (takes-part @self ?tp-occ))
         (then (bind (concat ?tp-taken [?tp-occ]) ?tp-taken))))
   ?tp-taken)
@@ -83,7 +83,7 @@
 ; (held-role ?role) - the activity @self holds the role ?role in, as he holds it, or @nothing: the
 ; shift whose worker or customer he is.
 (define-func held-role (?role)
-  (bind (any {@self take-part ? ?role}) ?hr-part)
+  (bind (any /most-substantial {@self take-part ? ?role}) ?hr-part)
   (flip (is-belief ?hr-part) ?hr-part.target @nothing))
 
 ; (within-activity ?activity) - the activity ?activity is PART OF now, as @self holds it, which task
@@ -201,7 +201,7 @@
 ; shopkeeper's shop in its building).
 (define-func works-on (?venue)
   (bind @false ?works)
-  (for-each ?part (every {@self take-part ? worker})
+  (for-each ?part (every <working-in @self ?>:@o)
     (bind (venue-of ?part.target) ?wo-venue)
     (if (and (is-object ?wo-venue) (or (eq ?wo-venue ?venue) (within-place ?wo-venue ?venue)))
         (then (bind @true ?works) (break))))

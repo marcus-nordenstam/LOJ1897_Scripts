@@ -20,7 +20,7 @@
 .
 
 "[แล้ว|] คุณ เป็น ใคร"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 .
 
 "เขา ที่ ว่า นี่ หมายถึง ใคร"

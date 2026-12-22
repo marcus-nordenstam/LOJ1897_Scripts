@@ -23,7 +23,7 @@
     (role ?job {@self job ?job}
       (role ?org {?job org ?org}
         (role ?wp {?org workplace ?wp} (within-space @self ?wp)
-          (role -?coins ^pile {?coins content-kind coin}
+          (role -?coins ^pile <of-coin ?coins>
                             (within-space ?coins ?wp)
                             (unknown (spatial ?coins gripped-by)))
           (when (is-a (what-building ?wp) shop))

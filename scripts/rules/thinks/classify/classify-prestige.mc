@@ -32,8 +32,8 @@
     (effects
       ; Economic rank: headship of a non-household org is the top band and trumps any
       ; level rung; a job with no level rung reads the entry band; the jobless read -1.
-      (any {@self job ?job=@nothing})
-      (any {?job level ?level=@nothing})
+      (any /most-substantial {@self job ?job=@nothing})
+      (any /most-substantial {?job level ?level=@nothing})
       (bind (cond
               (case (unsubstantial ?job) -1)
               (case (is-a ?job head-of-non-household-org) 5)

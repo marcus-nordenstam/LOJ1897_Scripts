@@ -11,7 +11,7 @@
   (belief ?wonder {@self wonder {^supper held-on ?}}:?wonder
               {@self satiety hungry|famished}:?satiety
     (role ?who (who-could-know ?wonder.target)
-               {?who isa human}
+               <a-human ?who>
                (could-ask ?who ?wonder.target)
                (select (policy first-match))
       (declare-utility (meal-utility-band) default)

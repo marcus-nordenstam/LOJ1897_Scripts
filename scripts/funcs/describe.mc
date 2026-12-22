@@ -64,21 +64,21 @@
 
 ; (man-description ?man ?line ?listener) - the man ?man as @self says him in the line ?line to ?listener.
 (define-func man-description (?man ?line ?listener)
-  (bind (any {?man /pres name ?}) ?named)
-  (bind (cond (case (substantial ?named) @nothing) (else (any {?man /past name ?}))) ?was-named)
+  (any /most-substantial {?man /pres name ?named})
+  (bind (cond (case (substantial ?named) @nothing) (else (any /most-substantial {?man /past name ?}))) ?was-named)
   (bind (cond (case (or (substantial ?named) (substantial ?was-named)) @nothing)
               (else (identifying-belief ?man ?line ?listener @nothing)))
         ?held)
   (bind (mentioned-to ?man ?listener) ?mentioned)
-  (cond (case (and ?mentioned (substantial ?named)) ?named.target)
+  (cond (case (and ?mentioned (substantial ?named)) ?named)
         (case (and ?mentioned (substantial ?was-named)) ?was-named.target)
         (case ?mentioned (nameless-description ?man @true))
-        (case (substantial ?named) (named-description ?man ?named.target ?line ?listener))
+        (case (substantial ?named) (named-description ?man ?named ?line ?listener))
         (case (and (substantial ?was-named) (tells-death ?line ?man))
           (named-description ?man ?was-named.target ?line ?listener))
         (case (substantial ?was-named)
           (bind ?was-named.target ?past)
-          (quote (o human {@o /past name ?past})))
+          '(o human {@o /past name ?past}))
         (case (substantial ?held) (relation-description ?held))
         (else (nameless-description ?man @false))))
 
@@ -92,13 +92,13 @@
 ; him: his sex, "a man", "a woman"; else his kind, "someone". ?known, he is the one the talk named so
 ; before: "the man".
 (define-func nameless-description (?man ?known)
-  (bind (any {?man gender ?}) ?sexed)
+  (bind (any /most-substantial {?man gender ?}) ?sexed)
   (cond (case (and (is-belief ?sexed) ?known)
           (bind ?sexed.target ?sex)
-          (quote (o /known human {@o /pres gender ?sex})))
+          '(o /known human {@o /pres gender ?sex}))
         (case (is-belief ?sexed)
           (bind ?sexed.target ?sex)
-          (quote (o human {@o /pres gender ?sex})))
+          '(o human {@o /pres gender ?sex}))
         (else (kind ?man))))
 
 ; (tells-death ?line ?man) - the line ?line tells that ?man is dead, or tells of coming upon him dead (a
@@ -123,7 +123,7 @@
   (cond (case (substantial ?held)
           (bind ?held.subject ?holder)
           (bind ?held.label ?label)
-          (quote (o ?name {?holder /pres ?label @o})))
+          '(o ?name {?holder /pres ?label @o}))
         (else ?name)))
 
 ; (unsettled-namesakes ?man) - the others @self holds by ?man's name, a man he knows only from lines
@@ -146,11 +146,11 @@
     (if (and (eq ?content-relation.label own) (eq ?content-relation.target ?thing)) (then (bind @true ?owner-said))))
   (bind @nothing ?described)
   (if (not ?owner-said)
-      (then (for-each ?owned (every {? /pres own ?thing})
+      (then (for-each ?owned (every <owns ? ?thing>:@o)
               (bind ?owned.subject ?owner)
               (if (and (< (fixed-point-rank ?owner ?listener) k-named-fixed-point-rank)
                        (= (held-among ?owner own ?kind @nothing) 1))
-                  (then (bind (quote (o ?kind {?owner /pres own @o})) ?described) (break))))))
+                  (then (bind '(o ?kind {?owner /pres own @o}) ?described) (break))))))
   ?described)
 
 ; (relation-description ?held) - the one the belief ?held targets, said by it from its holder:
@@ -158,7 +158,7 @@
 (define-func relation-description (?held)
   (bind ?held.subject ?holder)
   (bind ?held.label ?label)
-  (quote (o {?holder /pres ?label @o})))
+  '(o {?holder /pres ?label @o}))
 
 ; (place-description ?place ?line ?listener) - the place ?place as @self says it in the line ?line to
 ; ?listener: by its address when that carries its name, else by the relation one fixed point holds it in,
@@ -175,9 +175,9 @@
 ; (named-place ?place) - @self holds the address of ?place, and it gives the place a name: a premises'
 ; place-name, or the town or the land the address stops at.
 (define-func named-place (?place)
-  (bind (any {?place address ?}) ?address)
+  (any /most-substantial {?place address ?address})
   (and (substantial ?address)
-       (or (substantial (address-place-name ?address.target)) (address-names-region ?address.target))))
+       (or (substantial (address-place-name ?address)) (address-names-region ?address))))
 
 ; (part-description ?part ?premises ?line ?listener ?climb) - ?part said by its kind within the first of its
 ; premises, ?premises and up, that a fixed point's relation says: (o <what-room <what-held ?holder ?label>
@@ -195,7 +195,7 @@
     (case (and (substantial ?held) (spatial ?premises room ?part))
       (bind ?held.subject ?holder)
       (bind ?held.label ?label)
-      (quote (o <what-room <what-held ?holder ?label /pres> ?kind>)))
+      '(o <what-room <what-held ?holder ?label /pres> ?kind>))
     (case (substantial ?held) @nothing)
     (else (part-description ?part (spatial ?premises parent) ?line ?listener (- ?climb 1)))))
 
@@ -207,7 +207,7 @@
 (define-func identifying-belief (?thing ?line ?listener ?among)
   (bind @nothing ?best)
   (bind k-no-fixed-point-rank ?best-rank)
-  (for-each ?held (every {? ? ?thing /pres})
+  (for-each ?held (every <holds-now ? ? ?thing>:@o)
     (bind ?held.subject ?holder)
     (bind ?held.label ?label)
     (bind (fixed-point-rank ?holder ?listener) ?rank)
@@ -226,14 +226,14 @@
 (define-func fixed-point-rank (?holder ?listener)
   (cond (case (eq ?holder @self) 0)
         (case (and (is-object ?listener) (eq ?holder ?listener)) 1)
-        (case (and (is-a ?holder human) (substantial (any {?holder /pres name ?}))) k-named-fixed-point-rank)
+        (case (and (is-a ?holder human) (substantial (any <named-now ?holder ?>))) k-named-fixed-point-rank)
         (else k-no-fixed-point-rank)))
 
 ; (held-among ?holder ?label ?kind ?among) - how many things of ?kind ?holder stands to in ?label now,
 ; counting only those of the list ?among when it is one.
 (define-func held-among (?holder ?label ?kind ?among)
   (bind 0 ?count)
-  (for-each ?held (every {?holder ?label ? /pres})
+  (for-each ?held (every <holds-now ?holder ?label ?>:@o)
     (bind ?held.target ?thing)
     (bind (cond (case (not (is-object ?thing)) @false)
                 (case (not (is-a ?thing ?kind)) @false)

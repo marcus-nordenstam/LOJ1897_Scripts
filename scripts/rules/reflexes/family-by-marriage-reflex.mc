@@ -9,8 +9,8 @@
   (when (or (dirty-born) (dirty-ended)))
   (effects
     (cond (case (not (dirty-ended)) (wed-families (husband-in ?spouse) (wife-in ?spouse)))
-          (case (and (unsubstantial (any {?partner condition dead}))
-                     (unsubstantial (any {?other condition dead})))
+          (case (and (unsubstantial (any <dead ?partner>))
+                     (unsubstantial (any <dead ?other>)))
                 (leave-family (wife-in ?spouse) (husband-in ?spouse)))
           (else @nothing))))
 

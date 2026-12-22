@@ -26,7 +26,7 @@
   (bind @nothing ?reader)
   (if (substantial ?to)
       (then
-        (bind (any {? name ?to}) ?named)
+        (bind (any /most-substantial {? name ?to}) ?named)
         (if (is-belief ?named) (then (bind ?named.subject ?reader)))))
   ?reader)
 

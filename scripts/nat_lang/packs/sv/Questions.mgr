@@ -29,10 +29,10 @@
 .
 
 "vem är du"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 .
 "du är"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 :: parse-only
 .
 

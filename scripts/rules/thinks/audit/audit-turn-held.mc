@@ -4,7 +4,7 @@
 
 (define-func holds-turn-idle (?board)
   (bind @false ?idle)
-  (for-each ?intent (every {@self intent {@self SAY ? ?}})
+  (for-each ?intent (every <intends-to-say @self ? ?>:@o)
     (bind ?intent.target ?act)
     (if (and (eq (what-talk-has-line ?act.auxiliary @nothing) ?board)
              (line-has-talk ?intent ?act.auxiliary)

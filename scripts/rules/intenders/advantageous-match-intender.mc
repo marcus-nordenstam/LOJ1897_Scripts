@@ -42,15 +42,15 @@
     ;; dodge the ambiguous bare-atom path. The (or ...) encodes the two valid lifts.
     ;; age-peers / blood-kin are belief-pure perceived predicates, so they stay role
     ;; filters (cacheable), gating the bride candidate set directly.
-    (role ?bride {?bride isa human, condition alive}
-                 {?bride gender female}
-                 {?bride age-band young-adult|middle-aged|mature|elderly}
+    (role ?bride <living-human ?bride>
+                 <a-woman ?bride>
+                 <an-adult ?bride>
                  -{?bride spouse ?}
                  {?bride age-span ?peer-band}
                  (none {@self (flag-labels cannot-marry) ?bride})
                  (or -{?bride fiancee ?} {?bride fiancee @self})
                  (or -{@self fiancee ?} {@self fiancee ?bride})
-                 {?bride repute exemplary}
+                 <exemplary ?bride>
                  (or (and {@self class-situation middle}
                           {?bride class-situation lower})
                      (and {@self class-situation upper}

@@ -33,7 +33,7 @@
 
 ; (infant ?person) - @self sees ?person, or knows himself, an infant.
 (define-func infant (?person)
-  (substantial (any {?person age-band infant})))
+  (substantial (any <an-infant ?person>)))
 
 ; (stamp-kin ?kin ?bond) - the birth's stamp on @self's kin bond ?bond toward ?kin: the strongest care,
 ; bent by his psychopathy, and liking. Kin seated with no birth lived are stamped as if born with it
@@ -45,7 +45,7 @@
 ; (kin-care-stamp-felt) - how strongly @self's care is stamped on a kin bond born with a birth: at its
 ; strongest, bent by his psychopathy past the onset.
 (define-func kin-care-stamp-felt ()
-  (any {@self psychopathy ?psychopathy=0.5})
+  (any /most-substantial {@self psychopathy ?psychopathy=0.5})
   (bind (clamp (/ (- ?psychopathy k-psychopathy-stamp-onset) (- 1.0 k-psychopathy-stamp-onset)) 0.0 1.0)
         ?callous)
   (* k-kin-care-stamp-felt (- 1.0 (* k-psychopathy-care-bend ?callous))))

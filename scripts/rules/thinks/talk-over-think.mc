@@ -62,7 +62,7 @@
 ; (closing-left-s ?talk) - the seconds left of the closing of ?talk, talked out: k-farewell-wait-s from
 ; the start of his plain goodbye to it, all of them while he has not begun it.
 (define-func closing-left-s (?talk)
-  (bind (any {@self say-goodbye ?talk @nothing}) ?bye)
+  (bind (any /most-substantial {@self say-goodbye ?talk @nothing}) ?bye)
   (bind (+ /float k-farewell-wait-s 0) ?wait)
   (flip (is-belief ?bye) (max 0.0 (- ?wait (elapsed /seconds /float ?bye))) ?wait))
 
@@ -92,10 +92,8 @@
   (bind ?act.label ?label)
   (bind (act-field ?act.target) ?target)
   (bind (act-field ?act.auxiliary) ?aux)
-  (not (empty (every {@self ?label ? ? /ever}
-                     (where (and (act-alike @o ?target ?aux)
-                                 (or (eq (end-time @o) @ongoing) (happened-since @o ?since))))
-                     /(limit 1)))))
+  (substantial (any {@self ?label ? ? /ever} (where (and (act-alike @o ?target ?aux)
+                                 (or (eq (end-time @o) @ongoing) (happened-since @o ?since)))))))
 
 ; (sees-nobody-in ?talk) - @self sees no other participant of ?talk he believes awake.
 (define-func sees-nobody-in (?talk)
@@ -108,5 +106,5 @@
 ; (sees-awake ?man) - @self sees ?man, and does not believe him asleep or unconscious.
 (define-func sees-awake (?man)
   (and (eq (visible ?man) @true)
-       (unsubstantial (any {?man awareness asleep}))
-       (unsubstantial (any {?man awareness unconscious}))))
+       (unsubstantial (any <asleep ?man>))
+       (unsubstantial (any <unconscious ?man>))))

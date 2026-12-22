@@ -8,5 +8,5 @@
   (tar ^human)
   (flags reportable-crime happening blackmailable)
   (try
-    (role ?victim {?victim condition dead}
+    (role ?victim <dead ?victim>
       (effects (set-outcome ?kill /succ)))))

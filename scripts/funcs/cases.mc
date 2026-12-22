@@ -15,7 +15,7 @@
 ; wronged.
 (define-func /inline open-report-case (?focus)
   (if (substantial (the-player))
-      (then (open-case ?focus (flip (substantial (any {?focus condition dead})) ?focus @self) evidence-box
+      (then (open-case ?focus (flip (substantial (any <dead ?focus>)) ?focus @self) evidence-box
                        (evidence-room)))))
 
 ; ----------------------------------------------------------------------------
@@ -31,7 +31,7 @@
 ; come upon; @nothing past the last.
 (define-func /crime-victim crime-victim (?cv-after)
   (bind @nothing ?cv-next)
-  (bind (not (substantial ?cv-after)) ?cv-passed)
+  (bind (unsubstantial ?cv-after) ?cv-passed)
   (for-each ?cv-man (env-entities human)
     (if (and ?cv-passed (murdered-body ?cv-man))
         (then (bind ?cv-man ?cv-next) (break)))
@@ -119,7 +119,7 @@
 ; first; @nothing past the last.
 (define-func /evidence evidence-filed (?ef-box ?ef-after)
   (bind @nothing ?ef-next)
-  (bind (not (substantial ?ef-after)) ?ef-passed)
+  (bind (unsubstantial ?ef-after) ?ef-passed)
   (for-each ?ef-thing (spatial ?ef-box items /env)
     (if ?ef-passed (then (bind ?ef-thing ?ef-next) (break)))
     (if (eq ?ef-thing ?ef-after) (then (bind @true ?ef-passed))))
@@ -129,7 +129,7 @@
 ; past the last.
 (define-func /printed printed-man (?pm-after)
   (bind @nothing ?pm-next)
-  (bind (not (substantial ?pm-after)) ?pm-passed)
+  (bind (unsubstantial ?pm-after) ?pm-passed)
   (for-each ?pm-man (env-entities human)
     (if (and ?pm-passed (substantial (attr ?pm-man printed-at))) (then (bind ?pm-man ?pm-next) (break)))
     (if (eq ?pm-man ?pm-after) (then (bind @true ?pm-passed))))

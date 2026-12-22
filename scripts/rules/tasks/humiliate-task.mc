@@ -36,5 +36,5 @@
           (record-crime @self ?victim humiliate humiliate @u @u)
           (set-outcome ?humiliate /succ))))
     (try
-      (role ?victim {?victim condition dead}
+      (role ?victim <dead ?victim>
         (effects (set-outcome ?humiliate /fail))))))

@@ -12,7 +12,7 @@
 (define-const k-coerced-anger-weight 0.6)
 
 (think threatened
-  (role ?maker {?maker isa human, condition alive}
+  (role ?maker <living-human ?maker>
                {?maker terms @self ?}:?threat
     (when (> (terms-loss (nth 2 ?threat.auxiliary) ?maker) 0.0))
     (effects

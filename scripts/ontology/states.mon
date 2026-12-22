@@ -482,7 +482,7 @@
 (.state piety (.sub ^human) (.tar piety @excl))
 (.state diligence (.sub ^human) (.tar conduct-level @excl))
 ; prudence - how carefully a man keeps his money, banded per (observer, subject) from the games of chance the
-; observer has seen him play (thinks/classify/conduct/classify-others-prudence.mc): a gambler is reckless with it.
+; observer has seen him play (reflexes/conduct-seen-reflex.mc): a gambler is reckless with it.
 (.state prudence (.sub ^human) (.tar conduct-level @excl) (.describe-in character))
 (.state decorum (.sub ^human) (.tar ? @excl) (.range 0 1))
 (.state generosity (.sub ^human) (.tar conduct-level @excl))

@@ -33,10 +33,10 @@
 .
 
 "wer sind Sie"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 .
 "Sie sind"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 :: parse-only
 .
 

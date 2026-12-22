@@ -55,7 +55,7 @@
           (bb-clear ?coerce bbk-price)
           (set-outcome ?coerce /succ))))
     (try
-      (role ?victim {?victim condition dead}
+      (role ?victim <dead ?victim>
         (effects (set-outcome ?coerce /fail))))))
 
 ; k-threat-grace-days: the days a threat gives its victim before the coercer carries it out.

@@ -103,9 +103,9 @@
 ; (tasks/give-task.mc).
 (define-func offer-by-hail (?partner)
   (bind (hail-line @self ?partner) ?line)
-  (bind (any {@self pay ?partner ?}) ?act)
+  (bind (any /most-substantial {@self pay ?partner ?}) ?act)
   (if (not (is-belief ?act))
-      (then (bind (any {@self give ? ?partner}) ?act)))
+      (then (bind (any /most-substantial {@self give ? ?partner}) ?act)))
   (if (and (gives-opening ?line) (is-belief ?act) (unsubstantial (offer-of @self ?partner)))
       (then
         (bind (make-exchange ?act @nothing) ?exchange)
@@ -198,7 +198,7 @@
 ; (offer-utility ?giver) - what taking ?giver's offer of money he is not owed is to @self, as a packed
 ; utility: a need to the destitute, an errand to the poor or the struggling, else a want.
 (define-func offer-utility (?giver)
-  (bind (any {@self economic-situation ?}) ?situation)
+  (bind (any /most-substantial {@self economic-situation ?}) ?situation)
   (bind (flip (is-belief ?situation) ?situation.target @nothing) ?band)
   (utility (cond (case (and (is-kind ?band) (is-a ?band destitute)) need)
                  (case (and (is-kind ?band) (or (is-a ?band poor) (is-a ?band struggling-finances))) errand)
@@ -208,7 +208,7 @@
 ; (offer-response ?giver) - the response @self gives ?giver's offer as he takes it: none for money he is
 ; owed or one buying his silence, a blessing from the poor, else his thanks.
 (define-func offer-response (?giver)
-  (bind (any {@self economic-situation ?}) ?situation)
+  (bind (any /most-substantial {@self economic-situation ?}) ?situation)
   (bind (flip (is-belief ?situation) ?situation.target @nothing) ?band)
   (cond (case (or (owed-by ?giver) (hush-offered ?giver)) @nothing)
         (case (and (is-kind ?band) (or (is-a ?band destitute) (is-a ?band poor)))

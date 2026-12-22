@@ -67,7 +67,7 @@
   (bind (bb-any ?hail bbk-talk) ?opened)
   (when (and (not (succeeded ?hail))
              (substantial ?opened)
-             (empty (every {?partner SAY ? @self /ever} (where (>= (start-time @o) (start-time ?hail)))))
+             (unsubstantial (any {?partner SAY ? @self /ever} (where (>= (start-time @o) (start-time ?hail)))))
              (in-shouting-distance ?partner)
              (hail-answerable ?partner)))
   (effects
@@ -86,10 +86,7 @@
 ; share.
 (define-func find-out-apart (?begun)
   (bind (act-activity ?begun) ?talk)
-  (bind @false ?apart)
-  (for-each ?find-out (every {@self find-out ? /pres})
-    (if (and (neq ?find-out ?begun) (or (unsubstantial ?talk) (neq (act-activity ?find-out) ?talk)))
-        (then (bind @true ?apart) (break))))
+  (bind (substantial (any {@self find-out ? /pres} (where (and (neq @o ?begun) (or (unsubstantial ?talk) (neq (act-activity @o) ?talk)))))) ?apart)
   ?apart)
 
 ; (taking-up ?hailer) - @self has begun taking up ?hailer's talk.
@@ -105,7 +102,7 @@
   (for-each ?mine (every {? participant @self /(during ?twl-since ?twl-now)})
     (bind ?mine.subject ?talk)
     (if (and (<= (seconds-between ?twl-now (start-time ?mine)) k-talks-lately-seconds)
-             (substantial (any {?talk participant ?other /ever})))
+             (substantial (any <ever-in-talk ?talk ?other>)))
         (then (bind (+ ?count 1) ?count))))
   ?count)
 

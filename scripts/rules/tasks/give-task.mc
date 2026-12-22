@@ -61,5 +61,5 @@
       (belief {@self go-to ?recipient ? /fail /(caused-by ?give)}
         (effects (set-outcome ?give /fail))))
     (try
-      (role ?recipient {?recipient condition dead}
+      (role ?recipient <dead ?recipient>
         (effects (set-outcome ?give /fail))))))

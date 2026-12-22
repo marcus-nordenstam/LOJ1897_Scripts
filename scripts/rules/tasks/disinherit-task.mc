@@ -28,7 +28,7 @@
   (and
     ; REWRITE the will that names him, for the heir the estate now falls to.
     (try
-      (role ?heir {@self duty-to ?heir write-will}
+      (role ?heir <duty-to-write-will @self ?heir>
         (when (and (eq (will-heir) ?victim) (neq ?heir ?victim)))
         (effects (maintain-proposal {@self write-will ?heir}))))
 
@@ -49,5 +49,5 @@
 
     ; ABANDON: the victim died before it could be announced.
     (try
-      (role ?victim {?victim condition dead}
+      (role ?victim <dead ?victim>
         (effects (set-outcome ?disinherit /fail))))))

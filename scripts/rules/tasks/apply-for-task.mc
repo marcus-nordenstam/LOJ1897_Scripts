@@ -14,7 +14,7 @@
 
 (task {@self apply-for ?job}:?apply-for
   (belief-timeout 1 h)
-  (preconditions (knows-thing-in outgoing-mail-stack (any <what-home @self>)))
+  (preconditions (knows-thing-in outgoing-mail-stack (any /most-substantial <what-home @self>)))
   (aspect labour)
   (flags preparatory)
   (tar ^job)
@@ -37,7 +37,7 @@
       ; officer's hand into this man's out-box). The doc-table is never in hand (measured).
       (stage
         (role ?app ^application (spatial @self can-reach ?app /env)
-                                   {@self WRITE ?app ? /succ}
+                                   <wrote @self ?app ?>
                                    -{@self send-mail ?app ? /succ}
                                    (substantial (attr ?app writing))
                                    (substantial (attr ?app destination)))

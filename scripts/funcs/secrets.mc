@@ -37,7 +37,7 @@
 ; (crimes-done) - every crime @self did, tried or is doing: a crime act of his not broken off. One he
 ; broke off before it concluded (interrupted), outbid or withdrawn, is no deed.
 (define-func crimes-done ()
-  (every {@self (flag-labels reportable-crime) ? /ever} (where (not (interrupted @o)))))
+  (every <ever-crime @self ? (where (not (interrupted @o)))>:@o))
 
 ; (crime-root ?secret) - the crime ?secret, a belief @self keeps secret, is kept for; @nothing when it
 ; is kept for no crime.
@@ -85,10 +85,7 @@
 
 ; (bonded-to-law ?listener) - @self takes ?listener to be acquainted with an officer of the law.
 (define-func bonded-to-law (?listener)
-  (bind @false ?bl-bonded)
-  (for-each ?bl-bond (every {?listener relationship ?})
-    (if (matches ?bl-bond.target <a-lawman>)
-        (then (bind @true ?bl-bonded) (break))))
+  (bind (substantial (any {?listener relationship ?} (where (matches @o.target <a-lawman>)))) ?bl-bonded)
   ?bl-bonded)
 
 ; (exposure-cost ?secret ?listener) - E: what it costs @self that ?listener knows ?secret, for the
@@ -131,12 +128,12 @@
   (bind 0.0 ?cost)
   (if (has-flag ?belief indecorous-telling)
       (then
-        (any {@self decorum ?decorum=0.5})
-        (any {@self politeness ?politeness=0.5})
-        (any {@self gender ?my-gender=@nothing})
-        (any {?listener gender ?their-gender=@nothing})
-        (any {@self class-situation ?my-class=@nothing})
-        (any {?listener class-situation ?their-class=@nothing})
+        (any /most-substantial {@self decorum ?decorum=0.5})
+        (any /most-substantial {@self politeness ?politeness=0.5})
+        (any /most-substantial {@self gender ?my-gender=@nothing})
+        (any /most-substantial {?listener gender ?their-gender=@nothing})
+        (any /most-substantial {@self class-situation ?my-class=@nothing})
+        (any /most-substantial {?listener class-situation ?their-class=@nothing})
         (bind (+ (flip (and (substantial ?my-gender) (substantial ?their-gender) (neq ?my-gender ?their-gender)) 1.0 0.0)
                  (flip (and (substantial ?my-class) (substantial ?their-class) (neq ?my-class ?their-class)) 1.0 0.0)
                  (flip (> (count (hearers-of ?audience)) 1) 1.0 0.0))
@@ -149,9 +146,9 @@
 (define-func ill-of-dead-cost (?belief)
   (bind 0.0 ?cost)
   (if (and (negative-stance ?belief.label) (is-object ?belief.target)
-           (substantial (any {?belief.target condition dead})))
+           (substantial (any <dead ?belief.target>)))
       (then
-        (any {@self decorum ?decorum=0.5})
+        (any /most-substantial {@self decorum ?decorum=0.5})
         (bind (* k-ill-of-dead-utility ?decorum) ?cost)))
   ?cost)
 
@@ -162,7 +159,7 @@
   (bind 0.0 ?cost)
   (if (and (eq ?belief.subject @self) (has-flag ?belief risky-telling))
       (then
-        (any {@self withdrawal ?withdrawal=0.5})
+        (any /most-substantial {@self withdrawal ?withdrawal=0.5})
         (bind (* k-risky-utility (- 1.0 (clamp (stance-band ?listener trust) 0.0 1.0)) ?withdrawal) ?cost)))
   ?cost)
 
@@ -174,10 +171,10 @@
   (bind 0.0 ?earned)
   (if (eq ?belief.subject @self)
       (then
-        (any {@self withdrawal ?withdrawal=0.5})
-        (any {@self narcissism ?narcissism=0.5})
-        (any {@self assertiveness ?assertiveness=0.5})
-        (any {@self enthusiasm ?enthusiasm=0.5})
+        (any /most-substantial {@self withdrawal ?withdrawal=0.5})
+        (any /most-substantial {@self narcissism ?narcissism=0.5})
+        (any /most-substantial {@self assertiveness ?assertiveness=0.5})
+        (any /most-substantial {@self enthusiasm ?enthusiasm=0.5})
         (bind (+ (flip (has-flag ?belief boast-telling)
                        (* k-boast-utility (clamp (stance-band ?listener esteem) 0.0 1.0) (/ (+ ?narcissism ?assertiveness) 2.0)) 0.0)
                  (flip (has-flag ?belief share-telling)
@@ -253,8 +250,8 @@
     (case (<= ?felt 0.0) 0.0)
     (else
       (bind (* /float 1.0 (elapsed /days (start-time ?carried))) ?days)
-      (any {@self volatility ?volatility=0.5})
-      (any {@self withdrawal ?withdrawal=0.5})
+      (any /most-substantial {@self volatility ?volatility=0.5})
+      (any /most-substantial {@self withdrawal ?withdrawal=0.5})
       (bind (* (clamp (/ ?days k-burden-full-days) 0.0 1.0) (/ (+ ?volatility ?withdrawal) 2.0)) ?burden)
       (* k-relief-utility (clamp ?felt 0.0 1.0) ?burden))))
 

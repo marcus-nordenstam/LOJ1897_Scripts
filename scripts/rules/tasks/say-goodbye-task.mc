@@ -19,7 +19,7 @@
   (tar ^talk)
   (aux @pattern)
   (lint-waive task-no-preparation)
-  (cease (if (took-leave ?talk (any {?talk participant @self})) (then (settle-goodbyes-owed ?talk))))
+  (cease (if (took-leave ?talk (any /most-substantial {?talk participant @self})) (then (settle-goodbyes-owed ?talk))))
   (success-cond (or (substantial (any {@self SAY (formulaic leave-taking ?..) ?talk /succ /(caused-by ?say-goodbye)}))
                     (not (leave-due ?talk))
                     (and (unsubstantial ?for) (goodbye-heard-in ?talk))))
@@ -37,7 +37,7 @@
 
 ; (goodbye-heard-in ?talk) - another man in ?talk has said his leave-taking in it since @self took his part.
 (define-func goodbye-heard-in (?talk)
-  (bind (any {?talk participant @self}) ?part)
+  (bind (any /most-substantial {?talk participant @self}) ?part)
   (bind @false ?heard)
   (if (is-belief ?part)
       (then (for-each ?line (bb-public-read-keys ?talk bbk-line)

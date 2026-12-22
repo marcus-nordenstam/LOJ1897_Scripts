@@ -5,7 +5,7 @@
 ; child, else a sibling - never one he has cut out (tasks/disinherit-task.mc).
 (think will-duty
   (belief {@self age-band young-adult|middle-aged|mature|elderly}
-    (role ?heir {?heir isa human, condition alive}
+    (role ?heir <living-human ?heir>
       {@self spouse|child|sibling ?heir}
       -{@self disinherit ?heir /ever}
       (select (score (+ (* 4 (count (every {@self spouse  ?heir})))

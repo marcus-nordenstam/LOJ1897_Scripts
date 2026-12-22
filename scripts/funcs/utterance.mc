@@ -249,10 +249,9 @@
   (bind (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing) ?place)
   (bind @false ?habitual)
   (if (and (is-object ?subject) (is-object ?place))
-      (then (for-each ?habit (every {?subject /pres frequent ?place ?})
-              (if (part-during ?habit.auxiliary (what-interval ?claim)) (then (bind @true ?habitual) (break))))))
+      (then (bind (substantial (any <frequents ?subject ?place ? (where (part-during @o.auxiliary (what-interval ?claim)))>:@o)) ?habitual)))
   (cond (case ?habitual k-asked-habit)
-        (case (and (is-act ?claim) (is-object ?subject) (unsubstantial (any {?subject ?label ? /ever}))) k-asked-unusual)
+        (case (and (is-act ?claim) (is-object ?subject) (unsubstantial (any <ever-held ?subject ?label ?>))) k-asked-unusual)
         (else k-asked-anyone)))
 
 ; (foreseen-chance ?chance ?foresight) - the chance ?chance as a man who foresees ?foresight of it weighs
@@ -267,7 +266,7 @@
 ; (foresight) - how far @self foresees who could be asked of a story: in full at k-keen-intellect, less
 ; as he is duller.
 (define-func foresight ()
-  (any {@self intellect ?intellect=0.5})
+  (any /most-substantial {@self intellect ?intellect=0.5})
   (clamp (/ ?intellect k-keen-intellect) 0.0 1.0))
 
 ; (unsourced-sighting ?line) - the statement ?line puts @self at a place, what only a man who saw him
@@ -287,9 +286,9 @@
 ; (bluff-call-cost) - what asking who said it costs @self: his nerves - volatility and withdrawal against
 ; the boldness of psychopathy - in k-bluff-call-nerve; a question claims nothing, so nothing else.
 (define-func bluff-call-cost ()
-  (any {@self volatility ?volatility=0.5})
-  (any {@self withdrawal ?withdrawal=0.5})
-  (any {@self psychopathy ?psychopathy=0.5})
+  (any /most-substantial {@self volatility ?volatility=0.5})
+  (any /most-substantial {@self withdrawal ?withdrawal=0.5})
+  (any /most-substantial {@self psychopathy ?psychopathy=0.5})
   (* k-bluff-call-nerve (/ (+ (/ (+ ?volatility ?withdrawal) 2.0) (- 1.0 ?psychopathy)) 2.0)))
 
 ; (contradicted-there ?claim ?hearers) - someone besides @self and the men ?hearers whom @self holds at
@@ -300,13 +299,13 @@
       (then
         (bind (place-of ?claim) ?place)
         (bind (what-interval ?claim) ?when)
-        (bind (every {? ? ? /(at ?place) /(during ?when)} /(limit k-memories-weighed)) ?held)
+        (bind (every <at ? ?place ?when /(limit k-memories-weighed)>:@o) ?held)
         (bind ?claim.subject ?subject)
         (if (is-object ?subject)
-            (then (for-each ?was (every {?subject ? ? /(during ?when)} /(limit k-memories-weighed))
+            (then (for-each ?was (every <doing ?subject ?when /(limit k-memories-weighed)>)
                     (bind (place-of ?was) ?where)
                     (if (is-object ?where)
-                        (then (bind (concat ?held (every {? ? ? /(at ?where) /(during (what-interval ?was))} /(limit k-memories-weighed))) ?held))))))
+                        (then (bind (concat ?held (every <at ? ?where (what-interval ?was) /(limit k-memories-weighed)>:@o)) ?held))))))
         (for-each ?each ?held
           (bind ?each.subject ?other)
           (if (and (is-object ?other) (neq ?other @self) (neq ?other ?subject) (not (holds-item ?hearers ?other))
@@ -318,10 +317,10 @@
 ; compassion and politeness raise it, machiavellianism and psychopathy lower it - and his warmth toward
 ; the one of them he warms to most.
 (define-func lie-cost (?audience)
-  (any {@self compassion ?compassion=0.5})
-  (any {@self politeness ?politeness=0.5})
-  (any {@self machiavellianism ?machiavellianism=0.5})
-  (any {@self psychopathy ?psychopathy=0.5})
+  (any /most-substantial {@self compassion ?compassion=0.5})
+  (any /most-substantial {@self politeness ?politeness=0.5})
+  (any /most-substantial {@self machiavellianism ?machiavellianism=0.5})
+  (any /most-substantial {@self psychopathy ?psychopathy=0.5})
   (bind (/ (+ ?compassion ?politeness (- 1.0 ?machiavellianism) (- 1.0 ?psychopathy)) 4.0) ?scruple)
   (bind 0.0 ?warmth)
   (for-each ?listener (hearers-of ?audience)
@@ -360,7 +359,7 @@
   (for-each ?belief ?costly
     (bind (crime-behind ?belief ?audience) ?crime)
     (if (substantial ?crime)
-        (then (for-each ?owned (every {@self /pres own ?})
+        (then (for-each ?owned (every <owns @self ?>:@o)
                 (if (or (eq ?owned.target ?belief.subject) (eq ?owned.target ?belief.target))
                     (then (bind (concat ?excuses (excuse-lies ?owned.target (start-time ?crime))) ?excuses)))))))
   ?excuses)
@@ -408,7 +407,7 @@
   (bind (crime-span ?crime) ?span)
   (bind @false ?seen)
   (if (is-object ?place)
-      (then (for-each ?there (every {? ? ? /(at ?place) /(during ?span)} /(limit k-memories-weighed))
+      (then (for-each ?there (every <at ? ?place ?span /(limit k-memories-weighed)>:@o)
               (bind ?there.subject ?witness)
               (if (and (is-object ?witness) (neq ?witness @self) (neq ?witness ?listener) (neq ?witness ?crime.target)
                        (not (empty (placed-at (seen-by ?witness @self ?span) ?place))))
@@ -419,8 +418,8 @@
 ; lost toward the closest of them, by how close he is (closeness-share), weighed by his compassion and
 ; withdrawal.
 (define-func refusal-rapport (?audience)
-  (any {@self compassion ?compassion=0.5})
-  (any {@self withdrawal ?withdrawal=0.5})
+  (any /most-substantial {@self compassion ?compassion=0.5})
+  (any /most-substantial {@self withdrawal ?withdrawal=0.5})
   (bind 0.0 ?close)
   (for-each ?listener (hearers-of ?audience)
     (bind (max ?close (closeness-share ?listener)) ?close))
@@ -468,12 +467,12 @@
 ; affront vented (aggressive-tilt, assertiveness), the more drink frees it; and its rudeness
 ; (politeness, decorum), the less drink restrains it.
 (define-func rebuff-cost (?costly ?audience ?refusal ?sober)
-  (any {@self compassion ?compassion=0.5})
-  (any {@self withdrawal ?withdrawal=0.5})
-  (any {@self aggressive-tilt ?tilt=0.5})
-  (any {@self assertiveness ?assertiveness=0.5})
-  (any {@self politeness ?politeness=0.5})
-  (any {@self decorum ?decorum=0.5})
+  (any /most-substantial {@self compassion ?compassion=0.5})
+  (any /most-substantial {@self withdrawal ?withdrawal=0.5})
+  (any /most-substantial {@self aggressive-tilt ?tilt=0.5})
+  (any /most-substantial {@self assertiveness ?assertiveness=0.5})
+  (any /most-substantial {@self politeness ?politeness=0.5})
+  (any /most-substantial {@self decorum ?decorum=0.5})
   (bind @false ?improper)
   (for-each ?belief ?costly
     (if (has-flag ?belief indecorous-telling) (then (bind @true ?improper) (break))))
@@ -502,7 +501,7 @@
 ; staggering, latched on the question so he weighs it the same way however often he weighs it; nothing
 ; sober, nor for a line nobody asked for.
 (define-func drink-noise (?asked)
-  (any {@self intoxication ?intoxication=0.0})
+  (any /most-substantial {@self intoxication ?intoxication=0.0})
   (bind (clamp (/ (- ?intoxication k-staggering-intoxication) (- 1.0 k-staggering-intoxication)) 0.0 1.0) ?past)
   (bind 0.0 ?noise)
   (if (and (> ?past 0.0) (is-belief ?asked))
@@ -518,7 +517,7 @@
 ; (sober-share) - how much of what lies ahead still weighs with @self: all of it sober, less as drink
 ; narrows him to the moment (intoxication).
 (define-func sober-share ()
-  (any {@self intoxication ?intoxication=0.0})
+  (any /most-substantial {@self intoxication ?intoxication=0.0})
   (- 1.0 (clamp ?intoxication 0.0 1.0)))
 
 ; (said-yes ?line) - the line ?line answers yes.

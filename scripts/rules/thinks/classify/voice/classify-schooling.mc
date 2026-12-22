@@ -6,7 +6,7 @@
 
 (think classify-schooling
   (belief ?school-grades {@self school-grades ?curriculum ?}:?school-grades
-    (when (> (schooling-rank (school-tier ?curriculum)) (schooling-rank (any {@self schooling ?}).target)))
+    (when (> (schooling-rank (school-tier ?curriculum)) (schooling-rank (pick (any /most-substantial {@self schooling ?schooling}) /(substantial-pick ?schooling)))))
 
     (effects
       (begin-belief {@self schooling (school-tier ?curriculum)}))))

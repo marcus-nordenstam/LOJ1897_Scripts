@@ -9,7 +9,7 @@
 
 (define-func games-within-lookback (?player)
   (bind 0.0 ?games)
-  (for-each ?PLAY-GAME (every {?player PLAY-GAME /ever})
+  (for-each ?PLAY-GAME (every <ever-played ?player>:@o)
     (if (< (elapsed /days ?PLAY-GAME) k-sobriety-lookback-days)
         (then (bind (+ ?games 1.0) ?games))))
   ?games)
