@@ -21,7 +21,7 @@
 ;       the object as no one at all, and <any> as anyone after a not, open in what it composes:
 ;       "he owes nobody", "he does not owe anybody".
 ;   A statement's kind writes R, the content relation it composes, or N, that relation denied.
-;   The statements are read only: what an NPC tells is said by Statements.mgr until phase 3.
+;   The core statements are said as well as read; the dialect and the variants are read only.
 ; -----------------------------------------------------------------------------
 
 ask identify  identify  pres=/pres  past=/ever
@@ -83,14 +83,14 @@ EMBQ  POSS obj  : who <poss> <noun> <be>                               => identi
 QSP   POSS obj  : what might <poss> <noun> be                          => value  :: parse-only
 QSP   POSS obj  : [and|] <poss> <noun> <be>                            => value  :: parse-only
 QSP   Q-NP none : [has|have] <subj> <verb:part> <rest>                 => whether  :: parse-only
-ST    NP   none : <subj> <verb:fin> <rest>                             => says    :: parse-only
-ST    NP   none : <subj> <be> <pred> <rest>                            => says    :: parse-only
+ST    NP   none : <subj> <verb:fin> <rest>                             => says  
+ST    NP   none : <subj> <be> <pred> <rest>                            => says  
 ST    NP   none : <subj> [has|have] <verb:part> <rest>                 => says    :: parse-only
-ST    NP   none : <subj> <do> not <verb:base> <rest>          => denies  :: parse-only
+ST    NP   none : <subj> <do> not <verb:base> <rest>          => denies
 ST    NP   none : <subj> <do> not <verb:base> <none>          => denies  :: parse-only
 ST    NP   none : <subj> <do> not <verb:base> <any>           => denies  :: parse-only
 ST    NP   none : <subj> <verb:fin> <none>                              => denies  :: parse-only
-ST    NP   none : <subj> <be> not <pred> <rest>        => denies  :: parse-only
+ST    NP   none : <subj> <be> not <pred> <rest>        => denies
 
 ; Dialect and sociolect (RULED 2026-12-21): read from anyone, whatever his voice. A form a player
 ; who does not know the dialect would take for a broken sentence is not written ("I'm after seeing
