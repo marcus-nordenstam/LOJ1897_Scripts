@@ -1,8 +1,9 @@
 ; ----------------------------------------------------------------------------
 ; borrowing-driver - once in a while an adult borrows from another adult he is acquainted with
 ; (RULED Marcus 2026-12-03: nobody is in debt to a man he does not know) and whose home he knows: he
-; calls on him there (tasks/seek-loan-task.mc). One creditor at a time; the roll is latched,
-; and TAKE-LOAN's {@self owe ?creditor} drops that creditor from the cast.
+; calls on him there (tasks/seek-loan-task.mc), never from his work: a man at his post does not leave it
+; to call on anyone. One creditor at a time; the roll is latched, and TAKE-LOAN's {@self owe ?creditor}
+; drops that creditor from the cast.
 ; ----------------------------------------------------------------------------
 
 ; A home of ?creditor's that go-to can take @self to.
@@ -27,6 +28,6 @@
                     (has-reachable-home ?creditor)
                     -{@self owe ?creditor}
                     (select (policy first-match))
-      (when (latch-eval (chance (* 0.005 (- 1.5 ?industriousness)))))
+      (when (not (at-work)) (latch-eval (chance (* 0.005 (- 1.5 ?industriousness)))))
       (declare-utility errand)
       (effects (maintain-proposal {@self seek-loan ?creditor})))))

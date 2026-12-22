@@ -478,13 +478,14 @@
 (define-func leave-due (?talk)
   (and (in-talk @self ?talk) (other-participant-in ?talk) (not (took-leave-of ?talk))))
 
-; (took-leave-of ?talk) - a goodbye of @self's to ?talk is over since he took his part in it, said or
-; not: a goodbye that fails holds nobody in a talk.
+; (took-leave-of ?talk) - a goodbye of @self's to ?talk concluded since he took his part in it, said or
+; not: a goodbye that fails holds nobody in a talk. One interrupted was dropped before its line, its
+; leaving now another act's, and is no leave taken.
 (define-func took-leave-of (?talk)
   (bind (any {?talk participant @self}) ?tl-part)
   (and (is-belief ?tl-part)
-       (not (empty (every {@self say-goodbye ?talk ? /past}
-                          (where (happened-since @o ?tl-part)) /(limit 1))))))
+       (or (substantial (any {@self say-goodbye ?talk ? /succ /past} (where (happened-since @o ?tl-part))))
+           (substantial (any {@self say-goodbye ?talk ? /fail /past} (where (happened-since @o ?tl-part)))))))
 
 ; (leave-purpose ?say-goodbye ?for) - what @self leaves a talk by his goodbye ?say-goodbye to do: the act the
 ; intent behind it is for, the nearest up its causes - he goes to the Red Lion, never to find the shop
