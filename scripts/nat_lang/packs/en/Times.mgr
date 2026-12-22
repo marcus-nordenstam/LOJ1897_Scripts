@@ -96,14 +96,22 @@ $dial(DIAL)
 .
 
 
-:WHEN
+; The time the talk is about, the last one a line of it named, said "then".
+:THEN-WHEN
+
+"then"
+?_then
+.
+
+; A time said otherwise than "then", for the questions in which "then" is "next": "what did you do
+; then" asks what he did next (what-next, Questions.mgr), "what did you do at that time" what he did.
+:NAMED-WHEN
 
 "$day(DAY)"
 $day(DAY)
 .
 
-; The time the talk is about: the last one a line of it named.
-"[then|at that time|at the time|at that hour]"
+"[at that time|at the time|at that hour]"
 ?_then
 .
 
@@ -186,6 +194,8 @@ $day(DAY)
 "#at-hour midnight $day(DAY)"
 (dial-interval (clock 12 0) night $day(DAY))
 .
+
+:WHEN = THEN-WHEN|NAMED-WHEN
 
 
 ; A day to come, read forward from today: "tomorrow", "Friday" (the next Friday after today).

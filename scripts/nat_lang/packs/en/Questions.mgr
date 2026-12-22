@@ -728,14 +728,14 @@
 "what did you see [there|]"
 (what-seen ?_I ?_there ?_then)
 .
-"what was $who(Q-NP) doing $when(WHEN)"
+"what [was|were] $who(Q-NP) doing $when(WHEN)"
 (what-done ?_I $who(Q-NP) $when(WHEN) (/(verb-aspect progressive)))
 .
-"what was $who(Q-NP) doing"
+"what [was|were] $who(Q-NP) doing"
 (what-done ?_I $who(Q-NP) ?_then (/(verb-aspect progressive)))
 .
-"what did $who(Q-NP) do $when(WHEN)"
-(what-done ?_I $who(Q-NP) $when(WHEN) [])
+"what did $who(Q-NP) do $when(NAMED-WHEN)"
+(what-done ?_I $who(Q-NP) $when(NAMED-WHEN) [])
 .
 "what did $who(Q-NP) do"
 (what-done ?_I $who(Q-NP) ?_then [])
@@ -754,8 +754,8 @@
 "#asked-when did you leave [there|] $when(WHEN)"
 (when-left ?_you $when(WHEN))
 .
-"what did you do [next|after that|then]"
-(what-next ?_you ?_then)
+"what did $who(Q-NP) do [next|after that|then]"
+(what-next $who(Q-NP) ?_then)
 .
 "what happened [next|after that|then]"
 (what-next ?_you ?_then)
