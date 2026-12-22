@@ -1226,30 +1226,6 @@ $form(FORM)
 ; did not see of it is not said: "she was drinking". Where it was is said unless the talk is about
 ; that place already: "she was drinking claret at the Red Lion". Said, never read. A deed the lexicon
 ; carries is the clause rules'; these are the rest, each noted in lexicon.mlex.
-" $sub-np(NP) $verb(VERB|read) a $obj(KIND|/(isa physical-object)) $where(AT-PLACE) "
-{$sub-np(NP) READ $obj(KIND|/(isa physical-object)) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|read) a $obj(KIND|/(isa physical-object)) "
-{$sub-np(NP) READ $obj(KIND|/(isa physical-object))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|read) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) READ $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|read) $obj(NP) "
-{$sub-np(NP) READ $obj(NP)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|read) $where(AT-PLACE) "
-{$sub-np(NP) READ /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|read) "
-{$sub-np(NP) READ}
-:: realize-only
-.
 " $sub-np(NP) $verb(VERB|loiter) about $where(AT-PLACE) "
 {$sub-np(NP) DWELL ? ? /(at $where(AT-PLACE))}
 :: realize-only

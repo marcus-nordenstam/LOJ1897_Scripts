@@ -79,9 +79,10 @@ noun age             {age}              subj:subject  obj:target  :: value
 verb see    "(involving target /per)"  subj:"you"  obj:target
 
 ; Deeds of the one asked and of others, and what a man saw another do: what he did not see of it is
-; left unsaid, "she was drinking". Not read, whose past is spelled as its present ("who read it"):
-; the parse reads it present until it ranks by agreement, and Statements.mgr says it.
+; left unsaid, "she was drinking". A deed told in the present is going on, "she is reading the
+; letter"; "she read the letter" is the deed done.
 verb light  {LIGHT}  subj:subject  obj:target  :: deed
+verb read   {READ}   subj:subject  (obj:target)  :: deed
 verb find   {FIND}   subj:subject  obj:target  :: deed
 verb open   {OPEN}   subj:subject  obj:target  :: deed
 verb close  {CLOSE}  subj:subject  obj:target  :: deed
