@@ -1164,18 +1164,12 @@ $form(FORM)
 " $obj(NP) $verb(VERB|be) found $where(AT-PLACE) "
 {(o /invent human) /(riders $verb(VERB|be)) FIND $obj(NP) /(at $where(AT-PLACE))}
 .
-" $sub-np(NP) $verb(VERB|find) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|find)) FIND $obj(NP) /(at $where(AT-PLACE))}
-.
 ; Where it was found unsaid, as the talk is about the place already: "the knife was found".
 " $obj(NP) $verb(VERB|be) found "
 {(o /invent human) /(riders $verb(VERB|be)) FIND $obj(NP)}
 .
-" $sub-np(NP) $verb(VERB|find) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|find)) FIND $obj(NP)}
-.
 ; A thing come upon, never sought (DISCOVER), said as a find - "I found him", "there was Walter",
-; "I came upon him" - as the finder's voice says it; FIND's lines are what a find is read as.
+; "I came upon him" - as the finder's voice says it; a find is read as FIND, the clause rules' find.
 " $sub-np(NP) $verb(VERB|find) $obj(NP) $where(AT-PLACE) "
 {$sub-np(NP) /(riders $verb(VERB|find)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only
@@ -1230,54 +1224,12 @@ $form(FORM)
 " $obj(NP) $verb(VERB|be) mine "
 {?_I /(riders $verb(VERB|be)) own $obj(NP)}
 .
-" $sub-np(NP) $verb(VERB|own) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|own)) own $obj(NP)}
-.
 
 ; ACTS SEEN - what a man saw another do, said as the line asks: "she was drinking claret" in a
 ; line that tells what was going on, "she drank claret" in one that tells what happened. What he
 ; did not see of it is not said: "she was drinking". Where it was is said unless the talk is about
-; that place already: "she was drinking claret at the Red Lion". Said, never read.
-" $sub-np(NP) $verb(VERB|light) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) LIGHT $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|light) $obj(NP) "
-{$sub-np(NP) LIGHT $obj(NP)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|open) a $obj(KIND|/(isa physical-object)) "
-{$sub-np(NP) OPEN $obj(KIND|/(isa physical-object))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|open) $obj(NP) "
-{$sub-np(NP) OPEN $obj(NP)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|close) a $obj(KIND|/(isa physical-object)) "
-{$sub-np(NP) CLOSE $obj(KIND|/(isa physical-object))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|close) $obj(NP) "
-{$sub-np(NP) CLOSE $obj(NP)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|drink) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) DRINK $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|drink) $obj(NP) "
-{$sub-np(NP) DRINK $obj(NP)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|drink) $where(AT-PLACE) "
-{$sub-np(NP) DRINK /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|drink) "
-{$sub-np(NP) DRINK}
-:: realize-only
-.
+; that place already: "she was drinking claret at the Red Lion". Said, never read. A deed the lexicon
+; carries (drink, write, eat, open, close, light) is the clause rules'; these are the rest.
 " $sub-np(NP) $verb(VERB|read) a $obj(KIND|/(isa physical-object)) $where(AT-PLACE) "
 {$sub-np(NP) READ $obj(KIND|/(isa physical-object)) /(at $where(AT-PLACE))}
 :: realize-only
@@ -1300,46 +1252,6 @@ $form(FORM)
 .
 " $sub-np(NP) $verb(VERB|read) "
 {$sub-np(NP) READ}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|write) a $obj(KIND|/(isa physical-object)) $where(AT-PLACE) "
-{$sub-np(NP) WRITE $obj(KIND|/(isa physical-object)) ? /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|write) a $obj(KIND|/(isa physical-object)) "
-{$sub-np(NP) WRITE $obj(KIND|/(isa physical-object)) ?}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|write) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) WRITE $obj(NP) ? /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|write) $obj(NP) "
-{$sub-np(NP) WRITE $obj(NP) ?}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|write) $where(AT-PLACE) "
-{$sub-np(NP) WRITE /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|write) "
-{$sub-np(NP) WRITE}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|eat) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) EAT $obj(NP) ? /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|eat) $obj(NP) "
-{$sub-np(NP) EAT $obj(NP) ?}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|eat) $where(AT-PLACE) "
-{$sub-np(NP) EAT /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|eat) "
-{$sub-np(NP) EAT}
 :: realize-only
 .
 " $sub-np(NP) $verb(VERB|loiter) about $where(AT-PLACE) "
@@ -1629,15 +1541,13 @@ $form(FORM)
 {? /pres terms ? (consequence (every $cond(ST|/(mood /pres))) $out(ST|/(mood /will)) $by(DEADLINE|/bare))}
 :: realize-only
 .
+; A threat's acts, read and said in the mood its hole asks ("unless you pay me"): untensed, as a rule's
+; verb never is (lexicon.mlex).
 " $sub-np(NP) $verb(VERB|pay) $obj(NP) "
 {$sub-np(NP) pay $obj(NP) ?}
 .
 " $sub-np(NP) $verb(VERB|expose) $obj(NP) "
 {$sub-np(NP) expose $obj(NP)}
-.
-" $sub-np(NP) $verb(VERB|kill) $obj(NP) "
-{$sub-np(NP) kill $obj(NP)}
-:: realize-only
 .
 
 ; STATE-SENTENCES
@@ -1673,9 +1583,6 @@ $form(FORM)
 {$sub-np(NP) /(riders $verb(VERB|be)) /not isa $kind(KIND|/(isa prop))}
 .
 
-" $sub-np(NP) $verb(VERB|be) pregnant by $value(REF-NP) "
-{$sub-np(NP) /(riders $verb(VERB|be)) pregnant-by $value(REF-NP)}
-.
 
 ; A bond said from the related one's side: "Henry is my brother".
 " $value(NP) $verb(VERB|be) my $rel(REL) "

@@ -15,9 +15,13 @@ human
 :: realize-only
 .
 
-; A meal is said without an article: "had supper", "after lunch".
+; A meal is said without an article: "had supper", "after lunch"; and a fluid: "drinking claret".
 "$kind(KIND|/(isa meal))"
 $kind(KIND|/(isa meal))
+.
+
+"$kind(KIND|/(isa fluid))"
+$kind(KIND|/(isa fluid))
 .
 
 "a $kind(KIND)"

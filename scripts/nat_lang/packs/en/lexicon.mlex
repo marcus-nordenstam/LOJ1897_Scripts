@@ -59,7 +59,7 @@ verb do "in"        {kill}           subj:subject  obj:target  :: deed parse-onl
 verb do "for"       {kill}           subj:subject  obj:target  :: deed parse-only
 verb do "away with" {kill}           subj:subject  obj:target  :: deed parse-only
 verb steal     {steal}               subj:subject  from:target  :: deed
-verb write     {WRITE}               subj:subject  obj:target  :: deed
+verb write     {WRITE}               subj:subject  (obj:target)  :: deed
 
 ; Ties a man stands in: he the subject, the one he is bound to the target.
 pred betrothed  {fiancee}  subj:subject  (to:target)
@@ -78,8 +78,22 @@ noun age             {age}              subj:subject  obj:target  :: value
 ; own sightings, so he is the one asked: "when did you see Walter".
 verb see    "(involving target /per)"  subj:"you"  obj:target
 
-; Deeds of the one asked and of others.
+; Deeds of the one asked and of others, and what a man saw another do: what he did not see of it is
+; left unsaid, "she was drinking". Not read, whose past is spelled as its present ("who read it"):
+; the parse reads it present until it ranks by agreement, and Statements.mgr says it.
 verb light  {LIGHT}  subj:subject  obj:target  :: deed
+verb find   {FIND}   subj:subject  obj:target  :: deed
+verb open   {OPEN}   subj:subject  obj:target  :: deed
+verb close  {CLOSE}  subj:subject  obj:target  :: deed
+verb drink  {DRINK}  subj:subject  (obj:target)  :: deed
+verb eat    {EAT}    subj:subject  (obj:target)  :: deed
+; Not pay nor expose: a threat's terms read their act in a mood ("I'll expose you unless you pay me"),
+; which only Statements.mgr's untensed lines read, a rule's verb keeping its tense; an entry would
+; read the same line a second way.
+; What a man has, and a child she carries: "you own this knife", "she is pregnant by him". Not wear,
+; which a put-on episode lowers to: "when did she put the hat on" is Questions.mgr's.
+verb own       {own}          subj:subject  obj:target
+pred pregnant  {pregnant-by}  subj:subject  by:target
 
 ; A man's kin, each a word the REL reader reads and the label it names: "who is your mother".
 noun "$rel(REL)"     {$rel(REL)}        subj:subject  obj:target
