@@ -1,7 +1,6 @@
 
 :QS
 
-
 ; A question is said bare, "Which Tom?"; the wrapped forms after it are how it may also be heard.
 "$qs-phrase(QSP) ++?"
 (qs $qs-phrase(QSP))
@@ -51,7 +50,6 @@
 "$qs-phrase(QSP)"
 (qs $qs-phrase(QSP))
 .
-
 
 :QSP
 
@@ -165,7 +163,6 @@
 "what is the full name of $who(PNAME)"
 (what-full-name $who(PNAME))
 .
-
 
 
 ; Plural-relation questions. (every ...) gathers every matching belief; the
@@ -294,7 +291,6 @@
 (value <{$np(Q-NP) /pres name @o}>)
 .
 
-
 ; =============================================================================
 ; DETECTIVE-INTERROGATION QUESTION PACK (questionnaire.txt categories)
 ; -----------------------------------------------------------------------------
@@ -326,7 +322,6 @@
 ; scalar-trait categorisation). They are the truly-new work from the plan.
 ; =============================================================================
 
-
 ; --- 1. IDENTITY (extends the name/age/birth set already above) --------------
 
 "by what name $verb(VERB|be) $who(Q-NP) known"
@@ -352,7 +347,6 @@
 (is-interested-in $who(Q-NP) religion)
 .
 
-
 ; --- 1b. MARRIAGE / CHILDREN -------------------------------------------------
 
 "have you a #spouse-noun"
@@ -371,7 +365,6 @@
 "are you a [father|mother]"
 (has-children ?_you)
 .
-
 
 
 ; --- 3. EDUCATION & TRAINING -------------------------------------------------
@@ -415,7 +408,6 @@
 
 ; FLAG: literacy ("can you read") has no dedicated belief; education is a
 ; 0..1 dimension. Needs a categorical literacy projection or a reading skill.
-
 
 ; --- 4. PROFESSIONAL LIFE ----------------------------------------------------
 
@@ -466,7 +458,6 @@
 ; there"), supervisor, dismissal-reason are not standing beliefs (no interval
 ; extraction / no dismissal-cause record). Truly-new substrate work.
 
-
 ; --- 5. FINANCIAL ------------------------------------------------------------
 
 ; A debt is asked by the clause rules (syntax.mrule) over the lexicon's owe, lend, borrow, lose, in
@@ -500,7 +491,6 @@
 ; FLAG: absolute wealth ("how much money do you possess") would sum the counts
 ; of the coin piles you own; a debt substrate (inheritance / large-recent-spend)
 ; is planned future_work, not started.
-
 
 ; --- 6. DAILY ROUTINE & HABITS -----------------------------------------------
 
@@ -538,7 +528,6 @@
 ; "what do you do of a morning") and "was he acting normally?" anomaly checks
 ; need a routine-vs-episode comparison that is not surfaced yet (truly-new).
 
-
 ; --- 7. SOCIAL NETWORK -------------------------------------------------------
 
 ; (kinship "who are your friends" already covered by the RELP set.)
@@ -559,7 +548,6 @@
 :: parse-only
 .
 
-
 ; --- 8. ROMANTIC & SEXUAL HISTORY --------------------------------------------
 
 "[are you courting anyone|are you courting|is there anyone you fancy|do you have a sweetheart]"
@@ -574,7 +562,6 @@
 "were you jealous of $person(Q-NP)"
 (feels ?_you jealousy $person(Q-NP) (/ever))
 .
-
 
 ; --- 9. KNOWLEDGE OF THE VICTIM / A THIRD PARTY ------------------------------
 
@@ -596,7 +583,6 @@
 (feels ?_you fear $person(Q-NP) (/ever))
 .
 
-
 ; --- 12. CHARACTER & REPUTATION (of a third party) --------------------------
 
 "what is $person(Q-NP) ++'s reputation"
@@ -608,7 +594,6 @@
 "is $person(Q-NP) [respectable|well thought of]"
 (is-respectable $person(Q-NP))
 .
-
 
 ; --- 13. CRIMINAL HISTORY ----------------------------------------------------
 
@@ -633,7 +618,6 @@
 
 ; FLAG: arrest / trial / imprisonment are NOT represented (hsim runs no
 ; justice arc) - these questions are correctly unanswerable by design.
-
 
 ; --- 15. EMOTIONAL STATE -----------------------------------------------------
 
@@ -662,7 +646,6 @@
 ; FLAG: "why are you upset / why were you angry / why did you fear him" needs
 ; WH-why parsing (discourse_planner: why-questions are unsupported) normalised
 ; onto a cause predicate. Truly-new work; the cause chain exists (/caused-by).
-
 
 ; --- 10. ALIBI (extends the crime-night set already above) -------------------
 
@@ -840,7 +823,6 @@
 (when-began (every <put-on $who(Q-NP) $article(KIND|/(isa prop))>) ?_I @false)
 .
 
-
 ; =============================================================================
 ; OBJECT-CENTRIC FORMS
 ; -----------------------------------------------------------------------------
@@ -892,17 +874,17 @@
 :: parse-only
 .
 ; "Your name, sir?" - a question by its asking alone.
-"[your name|your own name]"
+"your name"
 (value <{?_you /pres name @o}>)
 :: parse-only
 .
+
 "[when is your birthday|what is your date of birth]"
 (when-born ?_you)
 .
 "[where is your home|where do you reside|what is your address]"
 (where-home ?_you (/pres))
 .
-
 
 
 ; --- 11. A MAN AND HIS TROUBLES ----------------------------------------------
@@ -1125,7 +1107,7 @@
 
 ; A question as it is asked inside another - "tell me what your name is" - or as the
 ; thing asked for - "tell me your name". The MC is the direct question's.
-"[your name|your own name]"
+"your own name"
 (value <{?_you /pres name @o}>)
 .
 "what $who(Q-NP) [looks|looked] like"
@@ -1137,7 +1119,7 @@
 "what happened"
 (what-happened ?_I ?_then)
 .
-"[your age|how old you are]"
+"how old you are"
 (value <{?_you /pres age @o}>)
 .
 "[your date of birth|when you were born]"
@@ -1146,11 +1128,8 @@
 "[your address|where you live]"
 (where-home ?_you (/pres))
 .
-"[your nationality|where you are from]"
+"where you are from"
 (value <{?_you /pres nationality @o}>)
-.
-"your social class"
-(value <{?_you /pres class-situation @o}>)
 .
 "your religion"
 (is-interested-in ?_you religion)

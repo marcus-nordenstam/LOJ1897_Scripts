@@ -56,6 +56,7 @@ EMBQ  Q-NP none : [whether|if] <subj> <verb:fin> <rest>             => whether
 EMBQ  Q-NP none : [whether|if] <subj> <be> <pred> <rest>            => whether
 QSP   POSS obj  : what <be> <poss> <noun>                         => value
 EMBQ  POSS obj  : what <poss> <noun> <be>                         => value
+EMBQ  POSS obj  : <poss> <noun>                                    => value
 QSP   Q-NP none : #asked-when <do> <subj> <verb:base> <rest>              => when
 QSP   Q-NP none : #asked-when exactly <do> <subj> <verb:base> <rest>      => when  :: parse-only
 QSP   Q-NP none : #asked-when <be> it that <subj> <verb:fin> <rest>        => when
