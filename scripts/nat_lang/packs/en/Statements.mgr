@@ -239,23 +239,6 @@ $form(FORM)
 .
 
 ; What he said is quoted. Said to whoever heard it, to no one he knows of: "she said: supper is at six".
-" $sub-np(NP) $verb(VERB|say) ++:   $msg(MSG)"
-{$sub-np(NP) /past SAY $msg(MSG) @unknown}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|say) ++:   $msg(MSG)"
-{$sub-np(NP) /past SAY $msg(MSG)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|say) ++:   $said(MSG|QS) to $obj-np(NP)"
-{$sub-np(NP) /past SAY $said(MSG|QS)    $obj-np(NP)}
-.
-" $sub-np(NP) $verb(VERB|tell) $obj-np(NP) ++: $msg(MSG)"
-{$sub-np(NP) /past SAY $msg(MSG)       $obj-np(NP)}
-.
-
-
-
 ;
 ; Reported speech
 ;
@@ -393,15 +376,6 @@ $form(FORM)
 {$sub-np(NP) WALK $dest(NP)}
 :: realize-only
 .
-" $sub-np(NP) $verb(VERB|die) $where(AT-PLACE) "
-{$sub-np(NP) DIE /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|die) "
-{$sub-np(NP) DIE}
-:: realize-only
-.
-
 ; A walk under way along a way to a place, in a line that tells what was going on, or the setting of an
 ; account: "I was coming up Bond Street to Cooper's Passage".
 ; A task he saw under way, in a line that tells what was going on: "she was having a meal".

@@ -148,7 +148,16 @@ verb come    {go-to}  subj:subject  obj:"up"  obj2:place:ROUTE  to:target  :: re
 verb come    {go-to}  subj:subject  obj:"out"  of:place:OUT-OF  :: realize-only
 verb step    {go-to}  subj:subject  obj:"out"  of:place:OUT-OF   :: realize-only colloquial
 verb emerge  {go-to}  subj:subject  from:place:OUT-OF            :: realize-only elaborated
-; Nor die (Actions.mgr).
+; A death, said only - the death's readings ("has he died", "when did he die") are Questions.mgr's
+; and Actions.mgr's: "he died", "he died in the passage".
+verb die     {DIE}    subj:subject                                   :: deed realize-only unsaid-target
+; What a man said, quoted, and to whom: "he said: supper is at six, to me", "he told me: ..". Said to no
+; one he knows of, said only: "she said: supper is at six". Only a saying done is quoted: one under way
+; is talking, Statements.mgr's.
+verb say     {SAY}    subj:subject  colon:"++:"  obj:target:MSG  to:auxiliary         :: done
+verb say     {SAY}    subj:subject  colon:"++:"  obj:target:QS   to:auxiliary         :: done
+verb tell    {SAY}    subj:subject  obj:auxiliary  colon:"++:"  obj2:target:MSG       :: done
+verb say     {SAY}    subj:subject  colon:"++:"  obj:target:MSG                       :: done realize-only
 ; A threat's acts: its terms read them in the mood they ask, "I'll expose you unless you pay me".
 verb pay     {pay}     subj:subject  obj:target  :: deed
 verb expose  {expose}  subj:subject  obj:target  :: deed
