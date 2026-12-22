@@ -25,6 +25,15 @@ asked-when    | when | what time | at what time | about what time | at about wha
 asked-who     | who | whom :: elaborated
 opine-verb    | think | reckon :: colloquial | believe :: elaborated | suppose :: elaborated
 
+; The words the clause rules read in either form, read only (syntax.mrule): a class costs no production,
+; where an alternation lays one for each.
+still-ever    | still | ever
+has-have      | has | have
+does-do       | does | do
+is-was        | is | was
+who-that      | who | that
+person-noun   | man | woman | person
+
 ; Nouns and verbs the questions vary on.
 job-noun      | trade | occupation | profession | line of work | calling | employment | line | business
 living-verb   | earn | make | get

@@ -1489,14 +1489,6 @@ $form(FORM)
 {? /pres terms ? (consequence (every $cond(ST|/(mood /pres))) $out(ST|/(mood /will)) $by(DEADLINE|/bare))}
 :: realize-only
 .
-; A threat's acts, read and said in the mood its hole asks ("unless you pay me"): untensed, as a rule's
-; verb never is (lexicon.mlex).
-" $sub-np(NP) $verb(VERB|pay) $obj(NP) "
-{$sub-np(NP) pay $obj(NP) ?}
-.
-" $sub-np(NP) $verb(VERB|expose) $obj(NP) "
-{$sub-np(NP) expose $obj(NP)}
-.
 
 ; STATE-SENTENCES
 

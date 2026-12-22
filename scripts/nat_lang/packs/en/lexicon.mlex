@@ -98,9 +98,9 @@ verb start  {CREATE-ENTITY}  subj:subject  obj:target     :: deed
 ; fills, nor die (Actions.mgr).
 verb give "birth"  {GIVE-BIRTH}  subj:subject  :: deed parse-only
 verb walk          {WALK}        subj:subject  to:target  :: deed parse-only
-; Not pay nor expose: a threat's terms read their act in a mood ("I'll expose you unless you pay me"),
-; which only Statements.mgr's untensed lines read, a rule's verb keeping its tense; an entry would
-; read the same line a second way.
+; A threat's acts: its terms read them in the mood they ask, "I'll expose you unless you pay me".
+verb pay     {pay}     subj:subject  obj:target  :: deed
+verb expose  {expose}  subj:subject  obj:target  :: deed
 ; What a man has, and a child she carries: "you own this knife", "she is pregnant by him". Not wear,
 ; which a put-on episode lowers to: "when did she put the hat on" is Questions.mgr's.
 verb own       {own}          subj:subject  obj:target

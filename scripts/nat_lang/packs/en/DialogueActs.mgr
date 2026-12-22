@@ -144,9 +144,6 @@
 ;
 ; Past tense is the canonical form - these are recollected events.
 
-" $actor(NP) exposed $patient(NP) "
-{$actor(NP) /past expose $patient(NP)} .
-
 " $actor(NP) slighted $patient(NP) "
 {$actor(NP) /past slight-act $patient(NP)} .
 

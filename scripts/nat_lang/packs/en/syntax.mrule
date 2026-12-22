@@ -84,18 +84,18 @@ QSP   Q-NP none : <be> <obj> <verb:part>                           => whether
 QSP   Q-NP none : <be> <obj> <verb:part> by <subj>                 => whether  :: parse-only
 EMBQ  Q-NP subj : who <obj> <be> <verb:part> by                    => identify  :: parse-only
 QSP   Q-NP none : <do> [somebody|someone|anybody|anyone] <verb:base> <rest>  => whether
-QSP   Q-NP none : <do> <subj> [still|ever] <verb:base> <rest>          => whether  :: parse-only
-QSP   Q-NP none : <be> <subj> [still|ever] <pred> <rest>               => whether  :: parse-only
+QSP   Q-NP none : <do> <subj> #still-ever <verb:base> <rest>          => whether  :: parse-only
+QSP   Q-NP none : <be> <subj> #still-ever <pred> <rest>               => whether  :: parse-only
 QSP   Q-NP subj : who <be> it that <verb:fin> <rest>                   => identify  :: elaborated
 QSP   POSS obj  : who <be> <poss> <noun>                               => identify
 QSP   POSS obj  : who <be> it that <be> <poss> <noun>                  => identify  :: parse-only
 EMBQ  POSS obj  : who <poss> <noun> <be>                               => identify
 QSP   POSS obj  : what might <poss> <noun> be                          => value  :: parse-only
 QSP   POSS obj  : [and|] <poss> <noun> <be>                            => value  :: parse-only
-QSP   Q-NP none : [has|have] <subj> <verb:part> <rest>                 => whether  :: parse-only
+QSP   Q-NP none : #has-have <subj> <verb:part> <rest>                 => whether  :: parse-only
 ST    NP   none : <subj> <verb:fin> <rest> <at>                        => says
 ST    NP   none : <subj> <be> <pred> <rest> <at>                       => says
-ST    NP   none : <subj> [has|have] <verb:part> <rest>                 => says    :: parse-only
+ST    NP   none : <subj> #has-have <verb:part> <rest>                 => says    :: parse-only
 ST    NP   none : <subj> <do> not <verb:base> <rest>          => denies
 ST    NP   none : <subj> <do> not <verb:base> <none>          => denies  :: parse-only
 ST    NP   none : <subj> <do> not <verb:base> <any>           => denies  :: parse-only
@@ -107,8 +107,8 @@ ST    NP   none : <subj> <be> not <pred> <rest>        => denies
 ; him"). The habitual be: "he does be drinking at the Lion". The cleft: "it was Tom who killed him".
 ; The participle for the past, said only of the past: "Tom done in Walter". Negative concord, one
 ; negation: "he never owed nobody".
-ST    NP   none : <subj> [does|do] be <verb:ger> <rest>                 => says    :: parse-only
-ST    NP   none : it [is|was] <subj> [who|that] <verb:fin> <rest>       => says    :: parse-only
+ST    NP   none : <subj> #does-do be <verb:ger> <rest>                 => says    :: parse-only
+ST    NP   none : it #is-was <subj> #who-that <verb:fin> <rest>       => says    :: parse-only
 ST    NP   none : <subj> <verb:part-only> <rest>                        => said    :: parse-only
 ST    NP   none : <subj> never <verb:fin> <rest>                        => denies  :: parse-only
 ST    NP   none : <subj> never <verb:fin> <none>                        => denies  :: parse-only
@@ -119,8 +119,8 @@ ST    NP   none : <subj> never <verb:fin> <any>                         => denie
 ; money to" asks for. Said as "the one ..": the description holds no sex to say "man" or "woman" by.
 DEF-NP  Q-NP obj  : the one [that|whom|] <subj> <verb:fin> <rest>                     => identify
 DEF-NP  Q-NP subj : the one [who|that] <verb:fin> <rest>                              => identify
-DEF-NP  Q-NP obj  : the [man|woman|person] [that|whom|] <subj> <verb:fin> <rest>      => identify  :: parse-only
-DEF-NP  Q-NP subj : the [man|woman|person] [who|that] <verb:fin> <rest>               => identify  :: parse-only
+DEF-NP  Q-NP obj  : the #person-noun [that|whom|] <subj> <verb:fin> <rest>      => identify  :: parse-only
+DEF-NP  Q-NP subj : the #person-noun #who-that <verb:fin> <rest>               => identify  :: parse-only
 
 ; Possessive nouns: the one a man's noun names, "your mother", "Ada Burton's spouse", "his name", held
 ; now - the question's own noun phrases, /known and of any time, are Q-REL-NP's.
