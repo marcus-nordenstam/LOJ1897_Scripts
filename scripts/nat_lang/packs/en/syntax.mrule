@@ -4,9 +4,10 @@
 ;
 ;   ask <kind> <func>|"<mc>" <tense>=<tense-token> ..
 ;       what a kind of question is: the corpus question func its description is handed to, or
-;       the MC it writes, D in it the description and E its episodes - (every D:@o) of a label's
-;       entry, the entry's own of an episode set's - and the tense the description is asked in
-;       for each tense the question is said in.
+;       the MC it writes, D in it the description, C its one content relation unwrapped (a noun
+;       phrase's) and E its episodes - (every D:@o) of a label's entry, the entry's own of an
+;       episode set's - and the tense the description is asked in for each tense the question is
+;       said in; a rule is laid only in the tenses its kind names.
 ;   <class> <np-class> <gap> : <pattern> => <kind> [:: parse-only]
 ;       gap: subj, the subject is asked for; obj, a slot after the verb is; none, a yes or no.
 ;       pattern: words, [a|b] and #word-classes as in a .mgr phrase; <do> and <be> the
@@ -34,6 +35,7 @@ ask last      "(when-began E ?_I @true)"   pres=/pres  past=/ever
 ask says      "R"  pres=/pres  past=/past
 ask denies    "N"  pres=/pres  past=/past
 ask said      "R"  pres=/past  past=/past
+ask one       "(o C)"  pres=/pres
 
 ; The task classes every task of lexicon.mlex is laid into, in its verb's form: under way, the reason
 ; a busy man gives ("letting a property"); done, what a man did next; due, after "has to".
@@ -113,3 +115,7 @@ DEF-NP  Q-NP obj  : the one [that|whom|] <subj> <verb:fin> <rest>               
 DEF-NP  Q-NP subj : the one [who|that] <verb:fin> <rest>                              => identify
 DEF-NP  Q-NP obj  : the [man|woman|person] [that|whom|] <subj> <verb:fin> <rest>      => identify  :: parse-only
 DEF-NP  Q-NP subj : the [man|woman|person] [who|that] <verb:fin> <rest>               => identify  :: parse-only
+
+; Possessive nouns: the one a man's noun names, "your mother", "Ada Burton's spouse", "his name", held
+; now - the question's own noun phrases, /known and of any time, are Q-REL-NP's.
+REG-NP  POSS obj : <poss> <noun>                                                       => one

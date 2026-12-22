@@ -14,6 +14,8 @@
 ; said. A field is subject or target of the label, or a word in quotes said in that slot and filling
 ; nothing. `:: parse-only` after the slots: the entry is read and never
 ; said - lend, borrow and lose name the act a debt began with, which "owe" says as it stands.
+; `:: value`: a noun naming a value of its subject, never a man - asked what, never who, and no
+; noun phrase of one ("your name" is no one).
 ; -----------------------------------------------------------------------------
 
 ; A debt: the one who owes is the subject, the one owed the target. A debt is said only by owe and
@@ -64,11 +66,11 @@ pred married    {spouse}   subj:subject  (to:target)
 
 ; What a man is, asked as a value of his: "what is your name". The one it is of the subject, the
 ; value the target.
-noun name            {name}             subj:subject  obj:target
-noun "full name"     {name}             subj:subject  obj:target  :: parse-only
-noun nationality     {nationality}      subj:subject  obj:target
-noun "social class"  {class-situation}  subj:subject  obj:target
-noun age             {age}              subj:subject  obj:target
+noun name            {name}             subj:subject  obj:target  :: value
+noun "full name"     {name}             subj:subject  obj:target  :: value parse-only
+noun nationality     {nationality}      subj:subject  obj:target  :: value
+noun "social class"  {class-situation}  subj:subject  obj:target  :: value
+noun age             {age}              subj:subject  obj:target  :: value
 
 ; What the one asked saw: the episodes he holds the man he saw is in, that came to him by his own
 ; senses (RULED Marcus 2026-12-21: seeing is no label, only the /per source of what he holds). His

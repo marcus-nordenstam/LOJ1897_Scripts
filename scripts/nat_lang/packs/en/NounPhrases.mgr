@@ -141,24 +141,9 @@ $kind(KIND)
 (o $kind(KIND|/(isa prop)) {?_I /pres own @o})
 .
 
-; e.g. "my mother"
-"my $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
-.
-
-; e.g. "your mother"
-"your $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
-.
-
 ; A man said by his name and the bond that tells him from his namesakes: "Ada's son Tom", "my son Tom".
 "$holder(NP) ++'s $rel(REL) $pname(PNAME)"
 (o $pname(PNAME) {$holder(NP) /pres $rel(REL) @o})
-.
-
-; e.g. "John's mother"
-"$pname(PNAME) ++'s $rel(REL)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
 .
 
 ; e.g. "someone I am close to"
