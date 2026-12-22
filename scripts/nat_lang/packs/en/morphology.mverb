@@ -203,6 +203,7 @@ verb drink    /perf = drunk
 verb eat      /perf = eaten
 verb wear     /perf = worn
 verb lie      /perf = lain
+verb give     /perf = given
 verb steal    /perf = stolen
 verb see      /perf = seen
 verb be       /perf = -

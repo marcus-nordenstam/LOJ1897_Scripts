@@ -16,7 +16,8 @@
 ; said - lend, borrow and lose name the act a debt began with, which "owe" says as it stands.
 ; `:: value`: a noun naming a value of its subject, never a man - asked what, never who, and no
 ; noun phrase of one ("your name" is no one). `:: deed`: a deed, done somewhere - a rule's <at>
-; says its place ("killed him in Cooper's Passage"); a state or a stance has none.
+; says its place ("killed him in Cooper's Passage"); a state or a stance has none. `:: unsaid-target`:
+; the act's target is its own, read open and never said ("she gave birth", her home unsaid).
 ; -----------------------------------------------------------------------------
 
 ; A debt: the one who owes is the subject, the one owed the target. A debt is said only by owe and
@@ -92,12 +93,15 @@ verb lie    {HAVE-SEX-WITH}  subj:subject  with:target    :: deed
 verb have   {HAVE-SEX-WITH}  subj:subject  obj:"sex"  with:target  :: deed parse-only
 verb play   {PLAY-GAME}      subj:subject  obj:"a game"   :: deed
 verb start  {CREATE-ENTITY}  subj:subject  obj:target     :: deed
-; Read, never said: a birth's home is the act's own, which Statements.mgr's line leaves unsaid, as a rule
-; cannot (nor a newcomer's office, a cache's building); a walk is said by where it went from, "he came out
-; of the passage", "he turned down Tanner's Row". Nor loiter, a stay holding a place and a time no slot
-; fills, nor die (Actions.mgr).
-verb give "birth"  {GIVE-BIRTH}  subj:subject  :: deed parse-only
-verb walk          {WALK}        subj:subject  to:target  :: deed parse-only
+; An act whose target is its own, never said: a birth's home, a newcomer's office, a cache's building,
+; a stay's place - "she gave birth", "he admitted a newcomer", "he loitered about".
+verb give "birth"   {GIVE-BIRTH}       subj:subject                          :: deed unsaid-target
+verb admit          {ADMIT-IMMIGRANT}  subj:subject  obj:"a newcomer"        :: deed unsaid-target
+verb put            {MAKE-CACHE}       subj:subject  obj:"something by"      :: deed unsaid-target
+verb loiter "about" {DWELL}            subj:subject                          :: deed unsaid-target
+; Read, never said: a walk is said by where it went from, "he came out of the passage", "he turned down
+; Tanner's Row". Nor die (Actions.mgr).
+verb walk           {WALK}             subj:subject  to:target               :: deed parse-only
 ; A threat's acts: its terms read them in the mood they ask, "I'll expose you unless you pay me".
 verb pay     {pay}     subj:subject  obj:target  :: deed
 verb expose  {expose}  subj:subject  obj:target  :: deed

@@ -1226,14 +1226,6 @@ $form(FORM)
 ; did not see of it is not said: "she was drinking". Where it was is said unless the talk is about
 ; that place already: "she was drinking claret at the Red Lion". Said, never read. A deed the lexicon
 ; carries is the clause rules'; these are the rest, each noted in lexicon.mlex.
-" $sub-np(NP) $verb(VERB|loiter) about $where(AT-PLACE) "
-{$sub-np(NP) DWELL ? ? /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|loiter) about "
-{$sub-np(NP) DWELL ? ?}
-:: realize-only
-.
 " $sub-np(NP) $verb(VERB|walk) to $dest(NP) $where(AT-PLACE) "
 {$sub-np(NP) WALK $dest(NP) /(at $where(AT-PLACE))}
 :: realize-only
@@ -1242,36 +1234,12 @@ $form(FORM)
 {$sub-np(NP) WALK $dest(NP)}
 :: realize-only
 .
-" $sub-np(NP) $verb(VERB|give) birth $where(AT-PLACE) "
-{$sub-np(NP) GIVE-BIRTH /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|give) birth "
-{$sub-np(NP) GIVE-BIRTH}
-:: realize-only
-.
 " $sub-np(NP) $verb(VERB|die) $where(AT-PLACE) "
 {$sub-np(NP) DIE /(at $where(AT-PLACE))}
 :: realize-only
 .
 " $sub-np(NP) $verb(VERB|die) "
 {$sub-np(NP) DIE}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|admit) a newcomer $where(AT-PLACE) "
-{$sub-np(NP) ADMIT-IMMIGRANT /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|admit) a newcomer "
-{$sub-np(NP) ADMIT-IMMIGRANT}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|put) something by $where(AT-PLACE) "
-{$sub-np(NP) MAKE-CACHE /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|put) something by "
-{$sub-np(NP) MAKE-CACHE}
 :: realize-only
 .
 
