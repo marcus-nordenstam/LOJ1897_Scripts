@@ -106,6 +106,8 @@ ST    NP   none : <subj> never <verb:fin> <any>                         => denie
 
 ; Relative clauses: a noun phrase the clause after it describes, its gap the one described - "the
 ; man Walter Pike owed money to", "the man who killed Walter Pike" - the one "who did Walter Pike owe
-; money to" asks for. Read only until phase 3.
-DEF-NP  Q-NP obj  : the [man|woman|person|one] [that|whom|] <subj> <verb:fin> <rest>   => identify  :: parse-only
-DEF-NP  Q-NP subj : the [man|woman|person|one] [who|that] <verb:fin> <rest>            => identify  :: parse-only
+; money to" asks for. Said as "the one ..": the description holds no sex to say "man" or "woman" by.
+DEF-NP  Q-NP obj  : the one [that|whom|] <subj> <verb:fin> <rest>                     => identify
+DEF-NP  Q-NP subj : the one [who|that] <verb:fin> <rest>                              => identify
+DEF-NP  Q-NP obj  : the [man|woman|person] [that|whom|] <subj> <verb:fin> <rest>      => identify  :: parse-only
+DEF-NP  Q-NP subj : the [man|woman|person] [who|that] <verb:fin> <rest>               => identify  :: parse-only
