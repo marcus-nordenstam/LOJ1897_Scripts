@@ -79,220 +79,19 @@ $form(FORM)
 :: elaborated
 .
 
-"$sub-np(NP) $verb(VERB|be) $kind(KIND|/(isa nationality))"
-{$sub-np(NP) /(riders $verb(VERB|be)) nationality $kind(KIND|/(isa nationality))}
-.
-
-; "Mary is tired": a band of alertness is said as that state, never as what she is.
-"$sub-np(NP) $verb(VERB|be) $kind(KIND|/(isa alertness))"
-{$sub-np(NP) /pres alertness $kind(KIND|/(isa alertness))}
-.
-
-; "Tom is ailing": the band of his health.
-"$sub-np(NP) $verb(VERB|be) $kind(KIND|/(isa health-situation))"
-{$sub-np(NP) /pres health-situation $kind(KIND|/(isa health-situation))}
-.
-
-; "Tom is dead": his condition.
-"$sub-np(NP) $verb(VERB|be) $kind(KIND|/(isa condition))"
-{$sub-np(NP) /pres condition $kind(KIND|/(isa condition))}
-.
-
-; How carefully he keeps his money, as a man who has watched him at the tables judges it.
-"$sub-np(NP) $verb(VERB|be) careful with money"
-{$sub-np(NP) /(riders $verb(VERB|be)) prudence good}
-:: realize-only
-.
-"$sub-np(NP) $verb(VERB|be) none too careful with money"
-{$sub-np(NP) /(riders $verb(VERB|be)) prudence fair}
-:: realize-only
-.
-"$sub-np(NP) $verb(VERB|be) reckless with money"
-{$sub-np(NP) /(riders $verb(VERB|be)) prudence lax}
-:: realize-only
-.
-
-"$sub-np(NP) $verb(VERB|be) honest"
-{$sub-np(NP) /(riders $verb(VERB|be)) honesty good}
-.
-"$sub-np(NP) $verb(VERB|be) dishonest"
-{$sub-np(NP) /(riders $verb(VERB|be)) honesty lax}
-.
-
-"$sub-np(NP) $verb(VERB|be) a woman"
-{$sub-np(NP) /(riders $verb(VERB|be)) gender female}
-.
-"$sub-np(NP) $verb(VERB|be) a man"
-{$sub-np(NP) /(riders $verb(VERB|be)) gender male}
-.
-
-; class-situation is a kind-valued state (lower / middle / upper), each said with its
-; "class" (kinds.mkind), so a bare answer reads "Middle class." as well.
-"$sub-np(NP) $verb(VERB|be) $kind(KIND|/(isa class-situation))"
-{$sub-np(NP) /(riders $verb(VERB|be)) class-situation $kind(KIND|/(isa class-situation))}
-.
-
-; How a man looks, as a look took it in: "he was tall", "he was limping".
-"$sub-np(NP) $verb(VERB|be) $height(KIND|/(isa height))"
-{$sub-np(NP) /(riders $verb(VERB|be)) height $height(KIND|/(isa height))}
-.
-"$sub-np(NP) $verb(VERB|be) $gait(KIND|/(isa gait))"
-{$sub-np(NP) /(riders $verb(VERB|be)) gait $gait(KIND|/(isa gait))}
-.
-"$sub-np(NP) $verb(VERB|be) $girth(KIND|/(isa girth))"
-{$sub-np(NP) /(riders $verb(VERB|be)) girth $girth(KIND|/(isa girth))}
-.
-"$sub-np(NP) $verb(VERB|be) $appearance(KIND|/(isa appearance))"
-{$sub-np(NP) /(riders $verb(VERB|be)) appearance $appearance(KIND|/(isa appearance))}
-.
-
 ; A relative of no name: "Darragh has a child". Written before the per-label forms below, which
 ; would say the kind as the relative ("his child is human").
 " $sub-np(NP) $verb(VERB|have) a $rel(REL) "
 {$sub-np(NP) /(riders $verb(VERB|have)) $rel(REL) human}
 .
 
-; THIRD-PARTY KINSHIP / RELATION STATEMENTS.
-; e.g. "John's father is Maurice", "John's spouse is Mary".
-;
-; These are the explicit per-label forms the description renderer relies on.
-; A generic "$sub-np ++'s $passive-rel(PASSIVE-REL) $np" template exists below
-; but the structural realize's predicate-fragment path rejects PASSIVE-REL's
-; non-terminal label position (_realize_predicate in nat_lang_realize.cc), so
-; these label-literal templates carry the description corpus. Mirrors the
-; bare-is statements (age / nationality / job) above.
-
-; A man said by what he is to the speaker, the man first: "He was a friend of mine", "He's my son".
-" $value(NP) $verb(VERB|be) a friend of mine "
-{?_I /(riders $verb(VERB|be)) friend $value(NP)}
-:: realize-only
-.
-" $value(NP) $verb(VERB|be) an acquaintance of mine "
-{?_I /(riders $verb(VERB|be)) acquaintance $value(NP)}
-:: realize-only
-.
+; A neighbour, said by what he is to the speaker, the man first: "He was a neighbour of mine". A
+; man's kin and ties are the clause rules'.
 " $value(NP) $verb(VERB|be) a neighbour of mine "
 {?_I /(riders $verb(VERB|be)) neighbour $value(NP)}
 :: realize-only
 .
-" $value(NP) $verb(VERB|be) my $rel(REL) "
-{?_I /(riders $verb(VERB|be)) $rel(REL) $value(NP)}
-:: realize-only
-.
 
-; Phase 8.2 - one template covers both tenses. $verb(VERB|be) emits "is" /
-; "was" by reading the surrounding belief's tense at realize; at parse the
-; matcher deconjugates the input and replaces the MC's /ever placeholder
-; with the recovered tense before committing.
-" $sub-np(NP) ++'s mother $verb(VERB|be) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|be)) mother $value(NP)} .
-" $sub-np(NP) ++'s father $verb(VERB|be) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|be)) father $value(NP)} .
-" $sub-np(NP) ++'s parent is $value(NP) "
-{$sub-np(NP) /pres parent $value(NP)} .
-" $sub-np(NP) ++'s sibling is $value(NP) "
-{$sub-np(NP) /pres sibling $value(NP)} .
-" $sub-np(NP) ++'s child is $value(NP) "
-{$sub-np(NP) /pres child $value(NP)} .
-" $sub-np(NP) ++'s sister is $value(NP) "
-{$sub-np(NP) /pres sister $value(NP)} .
-" $sub-np(NP) ++'s brother is $value(NP) "
-{$sub-np(NP) /pres brother $value(NP)} .
-" $sub-np(NP) ++'s son is $value(NP) "
-{$sub-np(NP) /pres son $value(NP)} .
-" $sub-np(NP) ++'s daughter is $value(NP) "
-{$sub-np(NP) /pres daughter $value(NP)} .
-" $sub-np(NP) ++'s husband is $value(NP) "
-{$sub-np(NP) /pres husband $value(NP)} .
-" $sub-np(NP) ++'s wife is $value(NP) "
-{$sub-np(NP) /pres wife $value(NP)} .
-" $sub-np(NP) ++'s spouse is $value(NP) "
-{$sub-np(NP) /pres spouse $value(NP)} .
-" $sub-np(NP) ++'s fiancee is $value(NP) "
-{$sub-np(NP) /pres fiancee $value(NP)} .
-" $sub-np(NP) ++'s friend is $value(NP) "
-{$sub-np(NP) /pres friend $value(NP)} .
-" $sub-np(NP) ++'s acquaintance is $value(NP) "
-{$sub-np(NP) /pres acquaintance $value(NP)} .
-" $sub-np(NP) ++'s lover is $value(NP) "
-{$sub-np(NP) /pres lover $value(NP)} .
-" $sub-np(NP) ++'s half sibling is $value(NP) "
-{$sub-np(NP) /pres half-sibling $value(NP)} .
-" $sub-np(NP) $verb(VERB|be) close to $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|be)) close-friend $value(NP)} .
-
-; Terse / curt variants - fronted-name, dropped copula. The clerkly form a
-; brisk speaker reaches for when reciting a kinship roster: "Emily, Charlotte's
-; mother." Same belief shape as the neutral form above; parse accepts either.
-; Terse, weighed up by the tendency rows for an abstract thinker.
-" $value(NP) ++, $sub-np(NP) ++'s mother "
-{$sub-np(NP) /pres mother $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s father "
-{$sub-np(NP) /pres father $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s parent "
-{$sub-np(NP) /pres parent $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s sibling "
-{$sub-np(NP) /pres sibling $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s child "
-{$sub-np(NP) /pres child $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s sister "
-{$sub-np(NP) /pres sister $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s brother "
-{$sub-np(NP) /pres brother $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s son "
-{$sub-np(NP) /pres son $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s daughter "
-{$sub-np(NP) /pres daughter $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s husband "
-{$sub-np(NP) /pres husband $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s wife "
-{$sub-np(NP) /pres wife $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s spouse "
-{$sub-np(NP) /pres spouse $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s fiancee "
-{$sub-np(NP) /pres fiancee $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s friend "
-{$sub-np(NP) /pres friend $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s acquaintance "
-{$sub-np(NP) /pres acquaintance $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s lover "
-{$sub-np(NP) /pres lover $value(NP)}
-:: terse
-.
-" $value(NP) ++, $sub-np(NP) ++'s half sibling "
-{$sub-np(NP) /pres half-sibling $value(NP)}
-:: terse
-.
 " $value(NP) ++, whom $sub-np(NP) $verb(VERB|be) close to "
 {$sub-np(NP) /pres close-friend $value(NP)}
 :: terse
@@ -1424,20 +1223,6 @@ $form(FORM)
 {$sub-np(NP) /(riders $verb(VERB|be)) /not isa $kind(KIND|/(isa prop))}
 .
 
-
-; A bond said from the related one's side: "Henry is my brother".
-" $value(NP) $verb(VERB|be) my $rel(REL) "
-{?_I /(riders $verb(VERB|be)) $rel(REL) $value(NP)}
-:: parse-only
-.
-" $value(NP) $verb(VERB|be) your $rel(REL) "
-{?_you /(riders $verb(VERB|be)) $rel(REL) $value(NP)}
-:: parse-only
-.
-" $value(NP) $verb(VERB|be) $sub-np(NP) ++'s $rel(REL) "
-{$sub-np(NP) /(riders $verb(VERB|be)) $rel(REL) $value(NP)}
-:: parse-only
-.
 
 " $sub-np(NP) married $value(NP) "
 {$sub-np(NP) /pres spouse $value(NP)}

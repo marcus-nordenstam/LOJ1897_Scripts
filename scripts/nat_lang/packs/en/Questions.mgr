@@ -538,9 +538,6 @@
 "what did you think of $person(Q-NP)"
 (thought-of ?_you $person(Q-NP))
 .
-"is $person(Q-NP) a friend of yours"
-(is-friend-of ?_you $person(Q-NP))
-.
 "are you acquainted with $person(Q-NP)"
 (is-acquainted ?_you $person(Q-NP))
 .

@@ -7,11 +7,12 @@
 "I"        ?_I     :: case:subject     .
 "me"       ?_I     :: case:object      .
 "my"       ?_I     :: case:possessive  .
-"mine"     ?_I     .
+"mine"     ?_I     :: case:independent .
 "myself"   ?_I     :: case:reflexive   .
 "you"      ?_you   .
 "your"     ?_you   :: case:possessive  .
 "yourself" ?_you   :: case:reflexive   .
+"yours"    ?_you   :: case:independent .
 "this"     ?_this  .
 "that"     ?_this  .
 "these"    ?_this  .
@@ -36,3 +37,8 @@
 "her"   ?_third-f   :: agree:f case:possessive realize-only .
 "his"   ?_third-m   :: agree:m case:possessive realize-only .
 "their" ?_third-s   :: agree:pl case:possessive realize-only .
+
+; And a possessor on his own ("a friend of hers"), said only: the player's is an NP-OWNER.
+"hers"   ?_third-f   :: agree:f case:independent realize-only .
+"his"    ?_third-m   :: agree:m case:independent realize-only .
+"theirs" ?_third-s   :: agree:pl case:independent realize-only .

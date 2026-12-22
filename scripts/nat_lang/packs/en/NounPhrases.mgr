@@ -627,6 +627,61 @@ $person(Q-NP)
 ?_third-s
 .
 
+; The possessor of a statement's noun, one the talk names: "Tom's mother is Ada", "Ada is his mother"
+; (syntax.mrule's `possessor NP`). POSS is a question's, its man the one asked about.
+:NP-POSS
+
+"your"
+?_you
+.
+
+"my"
+?_I
+.
+
+"$person(NP) ++'s"
+$person(NP)
+.
+
+"his"
+?_third-m
+.
+
+"her"
+?_third-f
+.
+
+"their"
+?_third-s
+.
+
+; The one a thing or a tie is of, said on its own: "a friend of mine", "a friend of Tom's".
+:NP-OWNER
+
+"mine"
+?_I
+.
+
+"yours"
+?_you
+.
+
+"$person(NP) ++'s"
+$person(NP)
+.
+
+"his"
+?_third-m
+.
+
+"hers"
+?_third-f
+.
+
+"theirs"
+?_third-s
+.
+
 ; An address, taken apart by its parts (`(addr [$whole] /(<part> <$hole | @nothing>) ..)`): every address the
 ; realizer says is said here. A space's name is in its address: a town's in its town slot, the land's
 ; in its country slot, a road's in its street slot, a premises' in its place-name.

@@ -11,9 +11,11 @@
 ;
 ; A slot is subj, obj, obj2, or the preposition that heads it (to, from); a slot in ( ) may be
 ; left unsaid - a field the description leaves open, or a word, which is read either way and always
-; said. A field is subject or target of the label, or a word in quotes said in that slot and filling
-; nothing; a field may name the class its filler is read and said in, `as:target:JOB-KIND`, else it
-; is the rule's noun phrase. `:: parse-only` after the slots: the entry is read and never
+; said. A field is subject, target or auxiliary of the label, or a word in quotes said in that slot
+; and filling nothing; a field may name the class its filler is read and said in, `as:target:JOB-KIND`,
+; else it is the rule's noun phrase, and the kind its filler is: `/<kind>` a kind under it
+; (`obj:target:KIND/height`), `/^<kind>` a thing of it as the ontology writes a field's objects
+; (`obj:target/^human`, never a bare kind). A slot of a class of its own is never asked. `:: parse-only` after the slots: the entry is read and never
 ; said - lend, borrow and lose name the act a debt began with, which "owe" says as it stands.
 ; `:: value`: a noun naming a value of its subject, never a man - asked what, never who, and no
 ; noun phrase of one ("your name" is no one). `:: deed`: a deed, done somewhere - a rule's <at>
@@ -80,7 +82,7 @@ verb murder    {kill}                subj:subject  obj:target  :: deed parse-onl
 verb do "in"        {kill}           subj:subject  obj:target  :: deed parse-only
 verb do "for"       {kill}           subj:subject  obj:target  :: deed parse-only
 verb do "away with" {kill}           subj:subject  obj:target  :: deed parse-only
-verb steal     {steal}               subj:subject  from:target  :: deed
+verb steal     {steal}               subj:subject  (obj:auxiliary)  from:target  :: deed
 verb write     {WRITE}               subj:subject  (obj:target)  :: deed
 
 ; Ties a man stands in: he the subject, the one he is bound to the target.
@@ -131,8 +133,15 @@ verb expose  {expose}  subj:subject  obj:target  :: deed
 verb own       {own}          subj:subject  obj:target
 pred pregnant  {pregnant-by}  subj:subject  by:target
 
-; A man's kin, each a word the REL reader reads and the label it names: "who is your mother".
-noun "$rel(REL)"     {$rel(REL)}        subj:subject  obj:target
+; A man's kin and ties, each a word the REL reader reads and the label it names: "who is your
+; mother", "Tom's mother is Ada Burton". Only a tie to another man: REL names gender and class too.
+noun "$rel(REL)"     {$rel(REL)}        subj:subject  obj:target/^human
+; A friend or an acquaintance told from his side, one of several: "he's a friend of mine", "she's an
+; acquaintance of Tom's".
+pred "a friend"        {friend}           subj:target  of:subject:NP-OWNER
+pred "an acquaintance" {acquaintance}     subj:target  of:subject:NP-OWNER
+; Close to another, a man he holds dear: "Tom is close to Ada Burton".
+pred close           {close-friend}     subj:subject  to:target
 
 ; Life, death, and the state a death leaves.
 pred alive                 {condition=alive}  subj:subject
@@ -144,6 +153,26 @@ pred "gone to his reward"  {condition=dead}  subj:subject  :: parse-only
 pred gone                  {condition=dead}  subj:subject  :: parse-only
 verb pass "on"             {condition=dead}  subj:subject  :: now parse-only
 verb pass "away"           {condition=dead}  subj:subject  :: now parse-only
+pred consumed              {condition=consumed}  subj:subject
+
+; What a man is, his state one of its label's kinds, said bare: "he is Irish", "he was tall", "he is
+; ailing", "she is lower class".
+pred ""  {nationality}       subj:subject  obj:target:KIND/nationality
+pred ""  {alertness}         subj:subject  obj:target:KIND/alertness
+pred ""  {health-situation}  subj:subject  obj:target:KIND/health-situation
+pred ""  {class-situation}   subj:subject  obj:target:KIND/class-situation
+pred ""  {height}            subj:subject  obj:target:KIND/height
+pred ""  {gait}              subj:subject  obj:target:KIND/gait
+pred ""  {girth}             subj:subject  obj:target:KIND/girth
+pred ""  {appearance}        subj:subject  obj:target:KIND/appearance
+pred "a man"                       {gender=male}     subj:subject
+pred "a woman"                     {gender=female}   subj:subject
+pred honest                        {honesty=good}    subj:subject
+pred dishonest                     {honesty=lax}     subj:subject
+; How carefully he keeps his money, as a man who has watched him at the tables judges it.
+pred "careful with money"          {prudence=good}   subj:subject
+pred "none too careful with money" {prudence=fair}   subj:subject
+pred "reckless with money"         {prudence=lax}    subj:subject
 
 ; Tasks: the words an act label is said by, its verb in the form each task class of syntax.mrule
 ; says it in - "letting a property" under way, "let a property" done, "let a property" due. A task
