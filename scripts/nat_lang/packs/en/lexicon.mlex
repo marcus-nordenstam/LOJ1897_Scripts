@@ -12,13 +12,34 @@
 ; A slot is subj, obj, obj2, or the preposition that heads it (to, from); a slot in ( ) may be
 ; left unsaid - a field the description leaves open, or a word, which is read either way and always
 ; said. A field is subject or target of the label, or a word in quotes said in that slot and filling
-; nothing. `:: parse-only` after the slots: the entry is read and never
+; nothing; a field may name the class its filler is read and said in, `as:target:JOB-KIND`, else it
+; is the rule's noun phrase. `:: parse-only` after the slots: the entry is read and never
 ; said - lend, borrow and lose name the act a debt began with, which "owe" says as it stands.
 ; `:: value`: a noun naming a value of its subject, never a man - asked what, never who, and no
 ; noun phrase of one ("your name" is no one). `:: deed`: a deed, done somewhere - a rule's <at>
 ; says its place ("killed him in Cooper's Passage"); a state or a stance has none. `:: unsaid-target`:
-; the act's target is its own, read open and never said ("she gave birth", her home unsaid).
+; the act's target is its own, read open and never said ("she gave birth", her home unsaid). And
+; one attitude and the styles of phrasebook.mph: an entry is said only in its attitude's tier, and
+; its styles weigh it by the speaker's voice, as a rule's do.
 ; -----------------------------------------------------------------------------
+
+; A man's trade: he the subject, the trade the target, said as one of its kind ("a cooper"). Each way
+; carries the voice that says it: "is by profession a" the schooled, "plies the trade of" the
+; flowery; and the speaker's regard for him - "earns a living as" warm, "passes for" scornful.
+verb work                   {job}  subj:subject  as:target:JOB-KIND
+pred ""                     {job}  subj:subject  obj:target:JOB-KIND                          :: terse
+pred "by profession"        {job}  subj:subject  obj:target:JOB-KIND                          :: elaborated
+pred ""                     {job}  subj:subject  obj:target:JOB-KIND  obj2:"by trade"         :: parse-only
+pred ""                     {job}  subj:subject  obj:target:JOB-KIND  obj2:"by profession"    :: parse-only
+verb ply "the trade"        {job}  subj:subject  of:target:JOB-KIND                           :: flowery
+verb earn "a living"        {job}  subj:subject  as:target:JOB-KIND                           :: warm
+pred "honourably employed"  {job}  subj:subject  as:target:JOB-KIND                           :: warm elaborated
+pred ""                     {job}  subj:subject  obj:target:JOB-KIND  obj2:"of good standing" :: respectful
+verb pass                   {job}  subj:subject  for:target:JOB-KIND                          :: scornful
+verb toil "away"            {job}  subj:subject  as:target:JOB-KIND                           :: tender
+verb scrape "by"            {job}  subj:subject  as:target:JOB-KIND                           :: spiteful
+; Having a trade at all, the trade unsaid: "he doesn't have a job".
+verb have                   {job}  subj:subject  obj:"a job"
 
 ; A debt: the one who owes is the subject, the one owed the target. A debt is said only by owe and
 ; money (RULED Marcus 2026-12-22): "in debt" and "owing" are read, never said; "indebted" is the

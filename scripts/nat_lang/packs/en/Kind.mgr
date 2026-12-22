@@ -32,6 +32,12 @@ $kind(KIND)
 ; hand, else one of its kind.
 :SLOT-KIND = KIND-AT-HAND|INDEF-KIND
 
+; A man's trade, one of its kind: "he works as a cooper" (lexicon.mlex's job entries).
+:JOB-KIND
+"a $kind(KIND|/(isa job))"
+$kind(KIND|/(isa job))
+.
+
 ; Things the speaker cannot name, each said by its kind - the bare kinds the codec gives an unnamed
 ; prop ("a bowler, a wedding band, and an overcoat"). Oxford-joined as NP-PLUR is.
 :THING-PLUR

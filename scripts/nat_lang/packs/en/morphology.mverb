@@ -89,6 +89,17 @@ verb own   /past = owned
 verb work  /pres = works
 verb work  /past = worked
 
+; A man's trade, said in each voice (lexicon.mlex's job entries).
+verb earn    /pres = earns
+verb earn    /past = earned
+verb ply     /pres = plies
+verb ply     /past = plied
+verb toil    /pres = toils
+verb toil    /past = toiled
+verb scrape  /pres = scrapes
+verb scrape  /past = scraped
+verb scrape  /prog = scraping
+
 verb intend  /pres = intends
 verb intend  /past = intended
 

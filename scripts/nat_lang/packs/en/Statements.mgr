@@ -146,73 +146,6 @@ $form(FORM)
 {$sub-np(NP) /(riders $verb(VERB|be)) appearance $appearance(KIND|/(isa appearance))}
 .
 
-; Occupation - several phrasings of the same belief shape. "works as a X" is
-; the longer / more conversational default; "is a X" is the curt / terse form;
-; "makes his living as a X" is the affectionate / approving form, picked when
-; the speaker holds the subject in regard. All materialize the same belief, so
-; parsing accepts any of them.
-"$sub-np(NP) $verb(VERB|work) as a $kind(KIND|/(isa job))"
-{$sub-np(NP) /(riders $verb(VERB|work)) job $kind(KIND|/(isa job))}
-.
-
-"$sub-np(NP) $verb(VERB|be) a $kind(KIND|/(isa job))"
-{$sub-np(NP) /(riders $verb(VERB|be)) job $kind(KIND|/(isa job))}
-:: terse
-.
-"$sub-np(NP) $verb(VERB|be) a $kind(KIND|/(isa job)) by [trade|profession]"
-{$sub-np(NP) /(riders $verb(VERB|be)) job $kind(KIND|/(isa job))}
-:: parse-only
-.
-
-; Warm - the speaker approves of the subject's livelihood; "earns a living"
-; casts honest labour as a virtue. The 1897-narrator turn of phrase.
-"$sub-np(NP) earns a living as a $kind(KIND|/(isa job))"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-:: warm
-.
-
-; Elaborated - the schooled voice. "By profession" carries the periphrastic
-; formality the educated speaker reaches for, weighed up by the tendency rows
-; for a schooled speaker.
-"$sub-np(NP) is by profession a $kind(KIND|/(isa job))"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-:: elaborated
-.
-
-; Flowery - the romantic-narrator's reach. "Plies the trade of" is 1897 high
-; style for occupation - the kind of phrasing a well-read speaker uses without
-; irony. Same belief shape as the neutral form.
-"$sub-np(NP) plies the trade of a $kind(KIND|/(isa job))"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-:: flowery
-.
-
-; Warm and schooled at once: the schooled speaker's approval.
-"$sub-np(NP) is honourably employed as a $kind(KIND|/(isa job))"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-:: warm elaborated
-.
-
-; The speaker's esteem and care for the subject, said of his trade: respect, scorn,
-; tenderness, spite.
-"$sub-np(NP) is a $kind(KIND|/(isa job)) of good standing"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-:: respectful
-.
-"$sub-np(NP) passes for a $kind(KIND|/(isa job))"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-:: scornful
-.
-"$sub-np(NP) toils away as a $kind(KIND|/(isa job))"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-:: tender
-.
-"$sub-np(NP) scrapes by as a $kind(KIND|/(isa job))"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-:: spiteful
-.
-
-
 ; A relative of no name: "Darragh has a child". Written before the per-label forms below, which
 ; would say the kind as the relative ("his child is human").
 " $sub-np(NP) $verb(VERB|have) a $rel(REL) "
@@ -1600,10 +1533,6 @@ $form(FORM)
 .
 " $sub-np(NP) $verb(VERB|be) not good at anything "
 {$sub-np(NP) /pres /not skill-level ? proficient|virtuoso}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|dont) have a job "
-{$sub-np(NP) /pres /not job}
 :: realize-only
 .
 " $sub-np(NP) $verb(VERB|dont) work anywhere "
