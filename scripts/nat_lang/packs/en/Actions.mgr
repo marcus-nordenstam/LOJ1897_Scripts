@@ -1,16 +1,5 @@
-
-
-:TRANS-ACTION
-"kills"                             /pres kill                 .
-"killed"                            /past kill                 .
-"walks to"                          /pres WALK               .
-"walked to"                         /past WALK               .
-"has sex with"                      /pres HAVE-SEX-WITH         .
-"had sex with"                      /past HAVE-SEX-WITH         .
-
-
+; A death told: "Walter Pike died". Never the lexicon's: the clause rules would read "he has died" and
+; "when did he die" as the act, where Statements.mgr and Questions.mgr read his death.
 :INTRANS-ACTION
-"gives birth"                       /pres GIVE-BIRTH            .
-"gave birth"                        /past GIVE-BIRTH            .
 "dies"                              /pres DIE                   .
 "died"                              /past DIE                   .

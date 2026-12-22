@@ -87,6 +87,16 @@ verb open   {OPEN}   subj:subject  obj:target  :: deed
 verb close  {CLOSE}  subj:subject  obj:target  :: deed
 verb drink  {DRINK}  subj:subject  (obj:target)  :: deed
 verb eat    {EAT}    subj:subject  (obj:target)  :: deed
+verb lie    {HAVE-SEX-WITH}  subj:subject  with:target    :: deed
+verb have   {HAVE-SEX-WITH}  subj:subject  obj:"sex"  with:target  :: deed parse-only
+verb play   {PLAY-GAME}      subj:subject  obj:"a game"   :: deed
+verb start  {CREATE-ENTITY}  subj:subject  obj:target     :: deed
+; Read, never said: a birth's home is the act's own, which Statements.mgr's line leaves unsaid, as a rule
+; cannot (nor a newcomer's office, a cache's building); a walk is said by where it went from, "he came out
+; of the passage", "he turned down Tanner's Row". Nor loiter, a stay holding a place and a time no slot
+; fills, nor die (Actions.mgr).
+verb give "birth"  {GIVE-BIRTH}  subj:subject  :: deed parse-only
+verb walk          {WALK}        subj:subject  to:target  :: deed parse-only
 ; Not pay nor expose: a threat's terms read their act in a mood ("I'll expose you unless you pay me"),
 ; which only Statements.mgr's untensed lines read, a rule's verb keeping its tense; an entry would
 ; read the same line a second way.

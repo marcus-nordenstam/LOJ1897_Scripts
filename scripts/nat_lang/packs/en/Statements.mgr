@@ -1109,13 +1109,9 @@ $form(FORM)
 ;{ $speaker(NP) UTTER _ $recipient(NP) /past }
 ;.
 
-; ACTION- AND TASK-SENTENCES the player says; what a man says of an act is said below, its verb
+; A death and the TASK-SENTENCES the player says; what a man says of an act is said below, its verb
 ; agreeing with whoever did it.
 
-" $sub-np(NP) $action(TRANS-ACTION) $obj-np(NP)"
-{$sub-np(NP) $action(TRANS-ACTION) $obj-np(NP)}
-:: parse-only
-.
 " $sub-np(NP) $action(INTRANS-ACTION)"
 {$sub-np(NP) $action(INTRANS-ACTION)}
 :: parse-only
@@ -1229,7 +1225,7 @@ $form(FORM)
 ; line that tells what was going on, "she drank claret" in one that tells what happened. What he
 ; did not see of it is not said: "she was drinking". Where it was is said unless the talk is about
 ; that place already: "she was drinking claret at the Red Lion". Said, never read. A deed the lexicon
-; carries (drink, write, eat, open, close, light) is the clause rules'; these are the rest.
+; carries is the clause rules'; these are the rest, each noted in lexicon.mlex.
 " $sub-np(NP) $verb(VERB|read) a $obj(KIND|/(isa physical-object)) $where(AT-PLACE) "
 {$sub-np(NP) READ $obj(KIND|/(isa physical-object)) /(at $where(AT-PLACE))}
 :: realize-only
@@ -1262,28 +1258,12 @@ $form(FORM)
 {$sub-np(NP) DWELL ? ?}
 :: realize-only
 .
-" $sub-np(NP) $verb(VERB|play) a game $where(AT-PLACE) "
-{$sub-np(NP) PLAY-GAME /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|play) a game "
-{$sub-np(NP) PLAY-GAME}
-:: realize-only
-.
 " $sub-np(NP) $verb(VERB|walk) to $dest(NP) $where(AT-PLACE) "
 {$sub-np(NP) WALK $dest(NP) /(at $where(AT-PLACE))}
 :: realize-only
 .
 " $sub-np(NP) $verb(VERB|walk) to $dest(NP) "
 {$sub-np(NP) WALK $dest(NP)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|lie) with $other(NP) $where(AT-PLACE) "
-{$sub-np(NP) HAVE-SEX-WITH $other(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|lie) with $other(NP) "
-{$sub-np(NP) HAVE-SEX-WITH $other(NP)}
 :: realize-only
 .
 " $sub-np(NP) $verb(VERB|give) birth $where(AT-PLACE) "
@@ -1300,14 +1280,6 @@ $form(FORM)
 .
 " $sub-np(NP) $verb(VERB|die) "
 {$sub-np(NP) DIE}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|start) a $kind(KIND) $where(AT-PLACE) "
-{$sub-np(NP) CREATE-ENTITY $kind(KIND) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|start) a $kind(KIND) "
-{$sub-np(NP) CREATE-ENTITY $kind(KIND)}
 :: realize-only
 .
 " $sub-np(NP) $verb(VERB|admit) a newcomer $where(AT-PLACE) "
