@@ -338,9 +338,6 @@
 (value <{?_you /ever name @o}>)
 .
 
-"$verb(VERB|be) $who(Q-NP) interested in religion"
-(is-interested-in $who(Q-NP) religion)
-.
 "what $verb(VERB|be) $who(POSS) [religion|faith]"
 (is-interested-in $who(POSS) religion)
 .
@@ -1012,15 +1009,6 @@
 .
 "was $person(Q-NP) [trying|wanting|hoping|looking] to [leave|get away from] [the island|St-Revier|town|]"
 (meant-to-leave $person(Q-NP))
-.
-"[was|did] $person(Q-NP) [afraid|scared|frightened|fearful|afraid of anyone|afraid of anybody|fear anyone]"
-(feared $person(Q-NP) ?)
-.
-"[was|did] $person(Q-NP) [afraid of|scared of|frightened of|fear] $whom(Q-NP)"
-(feared $person(Q-NP) $whom(Q-NP))
-.
-"[who|whom] was $person(Q-NP) [afraid|scared|frightened] of"
-(who-feared $person(Q-NP))
 .
 "why [would|did] $person(Q-NP) [want to|have wanted to|] leave [the island|St-Revier|town|]"
 (why-leaving $person(Q-NP))

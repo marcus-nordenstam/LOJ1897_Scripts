@@ -15,7 +15,9 @@
 ; and filling nothing; a field may name the class its filler is read and said in, `as:target:JOB-KIND`,
 ; else it is the rule's noun phrase, and the kind its filler is: `/<kind>` a kind under it
 ; (`obj:target:KIND/height`), `/^<kind>` a thing of it as the ontology writes a field's objects
-; (`obj:target/^human`, never a bare kind). A slot of a class of its own is never asked. `:: parse-only` after the slots: the entry is read and never
+; (`obj:target/^human`, never a bare kind). A slot of a class of its own is never asked. A slot
+; named adv holds a word said right before the verb or the predicate: `adv:"still"`, "she still
+; misses him". `:: parse-only` after the slots: the entry is read and never
 ; said - lend, borrow and lose name the act a debt began with, which "owe" says as it stands.
 ; `:: value`: a noun naming a value of its subject, never a man - asked what, never who, and no
 ; noun phrase of one ("your name" is no one). `:: deed`: a deed, done somewhere - a rule's <at>
@@ -140,6 +142,159 @@ noun "$rel(REL)"     {$rel(REL)}        subj:subject  obj:target/^human
 ; acquaintance of Tom's".
 pred "a friend"        {friend}           subj:target  of:subject:NP-OWNER
 pred "an acquaintance" {acquaintance}     subj:target  of:subject:NP-OWNER
+; A man's love for another, said with the speaker's regard and voice: "loves her dearly" warm, "holds
+; her dear above all the world" flowery, "bears a deep and abiding affection for her" elaborated.
+verb love                 {love}  subj:subject  obj:target  obj2:"dearly"                  :: warm
+verb hold                 {love}  subj:subject  obj:target  obj2:"dear above all the world" :: flowery
+verb bear                 {love}  subj:subject  obj:"a deep and abiding affection"  for:target  :: elaborated
+verb dote                 {love}  subj:subject  on:target                                  :: blunt
+verb carry                {love}  subj:subject  obj:"a torch"  for:target                  :: curt
+pred "given to a deep regard" {love}  subj:subject  for:target                              :: deferential
+pred devoted              {love}  subj:subject  to:target                                  :: respectful
+pred besotted             {love}  subj:subject  with:target                                :: scornful
+verb give                 {love}  subj:subject  obj:"all the heart there is"  to:target    :: tender perfect
+pred welcome              {love}  subj:subject  to:target                                  :: spiteful
+
+; What a man feels, and what about: the feeling the target, what it is about the auxiliary, said where
+; it is - "he is afraid of Tom", "he is afraid". `:: negative`: words that hold their own denial,
+; never said denied.
+pred fond                 {emotion=affection}     subj:subject  of:auxiliary:REF-NP
+verb feel                 {emotion=affection}     subj:subject  obj:"great tenderness"  toward:auxiliary  :: warm flowery
+verb think                {emotion=affection}     subj:subject  obj:"well enough"  of:auxiliary  :: curt
+pred overjoyed            {emotion=elation}       subj:subject  with:auxiliary
+verb take                 {emotion=elation}       subj:subject  obj:"the greatest joy"  in:auxiliary  :: warm flowery
+pred glad                 {emotion=gladness}      subj:subject  of:auxiliary
+verb like                 {emotion=gladness}      subj:subject  obj:auxiliary  obj2:"well enough"  :: curt
+pred "pleased enough"     {emotion=gladness}      subj:subject  with:auxiliary  obj2:"for the moment"  :: spiteful
+pred glad                 {emotion=joy}           subj:subject
+verb delight              {emotion=joy}           subj:subject  in:auxiliary
+verb take                 {emotion=joy}           subj:subject  obj:"an honest pleasure"  in:auxiliary  :: respectful
+verb crow                 {emotion=joy}           subj:subject  over:auxiliary  :: scornful
+pred "so happy"           {emotion=joy}           subj:subject  with:auxiliary  :: tender
+pred proud                {emotion=pride}         subj:subject  of:auxiliary
+verb take                 {emotion=pride}         subj:subject  obj:"a great pride"  in:auxiliary  :: warm flowery
+pred saddened             {emotion=sorrow}        subj:subject  by:auxiliary
+pred "in anguish"         {emotion=anguish}       subj:subject  over:auxiliary
+pred heartbroken          {emotion=anguish}       subj:subject  over:auxiliary  :: flowery
+pred "quite lost"         {emotion=anguish}       subj:subject  without:auxiliary  :: tender
+verb grieve               {emotion=grief}         subj:subject  for:auxiliary
+pred sad                  {emotion=grief}         subj:subject
+verb bear                 {emotion=grief}         subj:subject  obj:"a great sorrow"  for:auxiliary  :: deferential
+verb mourn                {emotion=grief}         subj:subject  obj:auxiliary  obj2:"with great dignity"  :: respectful
+verb make                 {emotion=grief}         subj:subject  obj:"a great show of mourning"  obj2:auxiliary  :: scornful
+verb miss                 {emotion=pining}        subj:subject  adv:"still"  obj:auxiliary
+pred irritated            {emotion=irritation}    subj:subject  with:auxiliary
+pred annoyed              {emotion=irritation}    subj:subject  with:auxiliary  :: parse-only
+verb have                 {emotion=irritation}    subj:subject  obj:"no patience"  for:auxiliary  :: curt negative
+verb sulk                 {emotion=irritation}    subj:subject  over:auxiliary  :: scornful
+pred furious              {emotion=fury}          subj:subject  (with:auxiliary)
+pred livid                {emotion=fury}          subj:subject  with:auxiliary  :: parse-only
+pred angry                {emotion=anger}         subj:subject  (at:auxiliary)
+verb bear                 {emotion=anger}         subj:subject  obj:"a long-standing grievance"  against:auxiliary  :: flowery
+pred "justly aggrieved"   {emotion=anger}         subj:subject  with:auxiliary  :: respectful
+pred apprehensive         {emotion=apprehension}  subj:subject  about:auxiliary
+verb give                 {emotion=apprehension}  subj:subject  obj:auxiliary  obj2:"a wide berth"  :: curt
+pred "rightly wary"       {emotion=apprehension}  subj:subject  of:auxiliary  :: respectful
+pred terrified            {emotion=horror}        subj:subject  (of:auxiliary)
+verb live                 {emotion=horror}        subj:subject  obj:"in great dread"  of:auxiliary  :: flowery
+pred "frightened half to death" {emotion=horror}  subj:subject  of:auxiliary  :: tender
+pred afraid               {emotion=fear}          subj:subject  (of:auxiliary)
+pred scared               {emotion=fear}          subj:subject  (of:auxiliary)  :: parse-only
+pred frightened           {emotion=fear}          subj:subject  (of:auxiliary)  :: parse-only
+pred fearful              {emotion=fear}          subj:subject  (of:auxiliary)  :: parse-only
+verb fear                 {emotion=fear}          subj:subject  (obj:auxiliary)  :: parse-only
+verb hold                 {emotion=fear}          subj:subject  obj:auxiliary  obj2:"in awe and apprehension"  :: deferential
+verb cower                {emotion=fear}          subj:subject  before:auxiliary  :: scornful
+verb have                 {emotion=fear}          subj:subject  obj:"good reason to fear"  obj2:auxiliary  :: spiteful
+pred anxious              {emotion=anxiety}       subj:subject  (about:auxiliary)
+pred uneasy               {emotion=anxiety}       subj:subject  around:auxiliary  :: curt
+pred surprised            {emotion=surprise}      subj:subject  (by:auxiliary)
+pred "taken aback"        {emotion=surprise}      subj:subject  by:auxiliary  :: flowery
+pred sorry                {emotion=sympathy}      subj:subject  for:auxiliary
+verb feel                 {emotion=sympathy}      subj:subject  for:auxiliary  :: parse-only
+pred relieved             {emotion=relief}        subj:subject  (about:auxiliary)
+verb have                 {emotion=contempt}      subj:subject  obj:"nothing but contempt"  for:auxiliary  :: negative
+verb hold                 {emotion=contempt}      subj:subject  obj:auxiliary  obj2:"in contempt"
+verb have                 {emotion=contempt}      subj:subject  obj:"no time at all"  for:auxiliary  :: blunt negative
+verb have                 {emotion=contempt}      subj:subject  obj:"no time at all"  for:auxiliary  :: curt negative
+verb regard               {emotion=contempt}      subj:subject  obj:auxiliary  obj2:"with the deepest scorn"  :: flowery
+pred uncomfortable        {emotion=discomfort}    subj:subject  about:auxiliary
+pred "not proud"          {emotion=discomfort}    subj:subject  of:auxiliary  :: curt negative
+pred disgraced            {emotion=disgrace}      subj:subject  by:auxiliary
+verb bear                 {emotion=disgrace}      subj:subject  obj:"a deep shame"  over:auxiliary  :: deferential flowery
+pred ashamed              {emotion=shame}         subj:subject  of:auxiliary
+verb regret               {emotion=regret}        subj:subject  obj:auxiliary
+pred "full of remorse"    {emotion=remorse}       subj:subject  for:auxiliary
+verb feel                 {emotion=guilt}         subj:subject  obj:"guilty"  about:auxiliary
+verb carry                {emotion=guilt}         subj:subject  obj:"a weight"  over:auxiliary  :: warm
+pred "eaten up with envy" {emotion=rancour}       subj:subject  of:auxiliary
+verb envy                 {emotion=envy}          subj:subject  obj:auxiliary
+pred jealous              {emotion=jealousy}      subj:subject  of:auxiliary
+verb burn                 {emotion=jealousy}      subj:subject  obj:"with jealousy"  over:auxiliary  :: flowery
+verb keep                 {emotion=jealousy}      subj:subject  obj:"a jealous eye"  on:auxiliary  :: curt
+pred disgusted            {emotion=disgust}       subj:subject  by:auxiliary
+verb find                 {emotion=disgust}       subj:subject  obj:auxiliary  obj2:"thoroughly repellent"  :: flowery
+pred grateful             {emotion=gratitude}     subj:subject  to:auxiliary
+verb owe                  {emotion=gratitude}     subj:subject  obj:auxiliary  obj2:"a debt of the heart"  :: warm flowery
+pred "much beholden"      {emotion=gratitude}     subj:subject  to:auxiliary  :: deferential
+verb hope                 {emotion=hope}          subj:subject  for:auxiliary
+pred hopeful              {emotion=hope}          subj:subject
+pred distressed           {emotion=distress}      subj:subject  (about:auxiliary)
+; A feeling another's deed left, said as that deed: "Tom humiliated her" is that she is humiliated.
+; Read passive too, by the clause rules: "she was humiliated by him".
+verb humiliate            {emotion=humiliation}   subj:auxiliary  obj:subject  :: now
+verb embarrass            {emotion=embarrassment} subj:auxiliary  obj:subject  :: now
+verb mortify              {emotion=mortification} subj:auxiliary  obj:subject  :: now
+
+; What a man gives his time to: he the subject, the domain the target. Said as what he does with it
+; ("she haunts the curiosity shops"), an entry written for the domain itself, before the general
+; "interested in", said of a domain no entry names; and in the speaker's regard for him.
+verb spend "long hours with the Greek and Latin authors"     {interest=classics}                      subj:subject
+verb tinker "endlessly with machines and contrivances"       {interest=engineering}                   subj:subject
+verb study "every medical tract worth the name"              {interest=medicine}                      subj:subject
+verb follow "the courts closely"                             {interest=law}                           subj:subject
+pred "deeply read in works of divinity"                      {interest=theology}                      subj:subject
+verb keep "a close eye on the markets"                       {interest=commerce}                      subj:subject
+verb collect "specimens of every description"                {interest=natural-science}               subj:subject
+verb keep "meticulous ledgers"                               {interest=accountancy}                   subj:subject
+verb pore "over charts and tide-tables"                      {interest=navigation}                    subj:subject
+pred "happiest among the livestock"                          {interest=husbandry}                     subj:subject
+verb practise "letters and sums of an evening"               {interest=primary-school-curriculum}     subj:subject
+verb keep "up with the schoolbooks"                          {interest=secondary-school-curriculum}   subj:subject
+pred "a great reader of histories"                           {interest=history}                       subj:subject
+verb attend "the public lectures"                            {interest=science}                       subj:subject
+verb play "cards for money at every chance"                  {interest=gaming}                        subj:subject
+verb go "to every concert in town"                           {interest=music}                         subj:subject
+verb go "to the theatre at every opportunity"                {interest=theatre-art}                   subj:subject
+verb spend "a great deal of time in the library"             {interest=literature}                    subj:subject
+verb practise "with pistol and rifle"                        {interest=marksmanship}                  subj:subject
+verb handle "a knife with uncommon familiarity"              {interest=knife-fighting}                subj:subject
+verb fence "with anyone willing"                             {interest=swordsmanship}                 subj:subject
+verb follow "the prize-fights"                               {interest=pugilism}                      subj:subject
+verb follow "every wrestling match"                          {interest=wrestling}                     subj:subject
+verb spend "every spare hour on horseback"                   {interest=horsemanship}                  subj:subject
+verb ride "at every opportunity"                             {interest=riding}                        subj:subject
+verb know "a great deal about poisons"                       {interest=poisoning-knowledge}           subj:subject
+verb have "a suspicious talent for imitating another's hand" {interest=forgery}                       subj:subject
+verb tinker "with locks"                                     {interest=lockpicking}                   subj:subject
+pred "always climbing something"                             {interest=climbing}                      subj:subject
+verb have "a way of disappearing at convenient moments"      {interest=evading}                       subj:subject
+verb poke "about in other people's business"                 {interest=detecting}                     subj:subject
+verb turn "out for every sporting contest"                   {interest=sports}                        subj:subject
+verb haunt "the curiosity shops"                             {interest=antiques}                      subj:subject
+pred "at church more than most"                              {interest=religion}                      subj:subject
+verb dabble "in table-rapping and spirit circles"            {interest=spiritualism}                  subj:subject
+verb go "to the suffrage meetings"                           {interest=suffrage-cause}                subj:subject
+pred interested                {interest}  subj:subject  in:target:KIND/domain
+pred fond                      {interest}  subj:subject  of:target:KIND/domain   :: warm
+verb have "a great love"       {interest}  subj:subject  of:target:KIND/domain   :: flowery
+verb take "a serious interest" {interest}  subj:subject  in:target:KIND/domain   :: elaborated
+verb care                      {interest}  subj:subject  for:target:KIND/domain  :: curt
+pred "well versed"             {interest}  subj:subject  in:target:KIND/domain   :: respectful
+verb dabble                    {interest}  subj:subject  in:target:KIND/domain   :: scornful
+verb take "such comfort"       {interest}  subj:subject  in:target:KIND/domain   :: tender
+verb fritter "the days away"   {interest}  subj:subject  on:target:KIND/domain   :: spiteful
+
 ; Close to another, a man he holds dear: "Tom is close to Ada Burton".
 pred close           {close-friend}     subj:subject  to:target
 

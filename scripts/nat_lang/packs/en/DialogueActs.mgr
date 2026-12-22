@@ -48,8 +48,6 @@
 ; Joy (ambient)
 " I am happy "
 {?_I /pres emotion joy} .
-" I am glad "
-{?_I /pres emotion joy} .
 
 ; Joy (focused)
 " I am happy about $value(NP) "
@@ -58,8 +56,6 @@
 <feeling ?_I joy $value(NP) /pres> .
 
 ; Grief (ambient)
-" I am sad "
-{?_I /pres emotion grief} .
 " I grieve "
 <feeling ?_I grief ? /pres> .
 

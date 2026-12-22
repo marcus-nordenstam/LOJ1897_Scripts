@@ -414,15 +414,6 @@
   (cond (case (substantial ?wt-terms) ?wt-terms.subject)
         (else @unknown)))
 
-; (feared ?who ?whom) and (who-feared ?who) - whether ?who feared ?whom (anyone, ?), and whom, as @self holds.
-(define-func feared (?who ?whom)
-  (prob {?who /ever emotion fear ?whom}))
-
-(define-func who-feared (?who)
-  (bind (any {?who /ever emotion fear ?}) ?wf-fear)
-  (cond (case (substantial ?wf-fear) ?wf-fear.auxiliary)
-        (else @unknown)))
-
 ; (meant-to-leave ?who) - ?who meant to leave the island, as @self holds.
 (define-func meant-to-leave (?who)
   (prob {?who /ever intent {?who emigrate}}))
