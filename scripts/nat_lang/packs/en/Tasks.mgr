@@ -8,119 +8,30 @@
 "got"                           /past get                       .
 
 ; A task under way, as the progressive after "is": the reason a busy man gives. Its target is
-; not spoken, and a task that should not be named aloud says what it is busy with plainly.
+; not spoken. Every task is laid into this class and the two after it by its lexicon.mlex entry,
+; its verb in each class's form (syntax.mrule `task`); written here are those said otherwise.
 :ONGOING-TASK
-"letting a property"                    LET                         .
-"taking up a post"                      accept-job-offer            .
-"getting hold of something"             acquire                     .
-"applying for a post"                   apply-for                   .
-"arranging a match"                     arrange-match               .
-"keeping an engagement"                 attend                      .
-"going to church"                       attend-church-service       .
-"backing a venture"                     back                        .
-"seeing to a private matter"            break-off                   .
-"seeing to some business"               bribe                       .
-"burying the dead"                      bury                        .
-"doing the shopping"                    buy                         .
-"carrying things home"                  carry-home                  .
-"catching up with someone"              catch-up                    .
-"seeing to some business"               coerce                      .
-"collecting the applications"           collect-applications        .
-"writing a letter"                      confess-letter              .
-"finding something out"                 find-out                    .
-"seeing to a private matter"            flirt                       .
-"getting acquainted with someone"       get-acquainted              .
-"looking for work"                      get-job                     .
-"giving birth"                          give-birth                  .
-"making inquiries"                      inquire                     .
-"making introductions"                  introduce                   .
-"seeing to some business"               kill                        .
 "talking with someone"                  attend-talk            .
-"seeing to the dead"                    convey-corpse               .
 "on the way"                            cross                       .
-"seeing to some business"               denounce                    .
 "settling affairs"                      disinherit                  .
-"dismissing a man"                      dismiss                     .
-"seeing to a private matter"            divorce                     .
-"drafting a verdict"                    draft-verdict               .
-"having a meal"                         eat                         .
-"leaving the country"                   emigrate                    .
-"going indoors"                         enter-building              .
-"going in"                              enter-room                  .
-"going in"                              enter-room-kind             .
-"seeing to some business"               expose                      .
 "in a fight"                            fight                       .
 "looking for a place"                   find-building               .
 "looking for someone"                   find-person                 .
 "looking for a room"                    find-room                   .
 "looking for something"                 find-thing                  .
-"gambling"                              gamble                      .
-"fetching something"                    get                         .
-"handing something over"                give                        .
-"taking alms to the church"             give-charity                .
-"going for a drink"                     go-drink                    .
 "on the way"                            go-to                       .
-"going to bed"                          go-to-bed                   .
 "calling on someone"                    hail                        .
-"taking a man on"                       hire-applicant              .
-"seeing to some business"               hire-assassin               .
-"seeing to some business"               hire-procure                .
-"seeing to some business"               humiliate                   .
-"seeing to some business"               hurt                        .
-"inviting a guest"                      invite-guest                .
-"enrolling at school"                   matriculate                 .
-"opening the shop"                      open-till                   .
-"settling a debt"                       pay                         .
-"planning a gathering"                  plan-occasion               .
 "putting money away"                    pocket-coins                .
-"posting an advertisement"              post-ad                     .
-"preparing an application"              prepare-application         .
-"seeing to the staff"                   promote-staff               .
-"seeing to a private matter"            propose-marriage            .
-"stocking the shop"                     provision                   .
-"putting something away"                put                         .
 "busy about the house"                  putter                      .
 "reading"                               read-at                     .
-"reading a document"                    read-doc                    .
-"reading the job board"                 read-job-board              .
-"reading the mail"                      read-mail                   .
-"receiving someone"                     receive                     .
-"taking on staff"                       recruit-staff               .
-"taking down an advertisement"          remove-ad                   .
-"going to the police"                   report-crime                .
-"answering someone"                     respond                     .
-"resting"                               rest                        .
-"retiring"                              retire                      .
-"leaving"                               say-goodbye                 .
-"seeing to a private matter"            seduce                      .
-"seeing about a loan"                   seek-loan                   .
-"posting a letter"                      send-mail                   .
-"seeing to the household"               set-mealtimes               .
-"seeing to some business"               shoot                       .
-"passing the time of day"               smalltalk                   .
-"seeing to a protege"                   sponsor                     .
-"looking through some papers"           stack-browse                .
-"taking some papers"                    stack-take                  .
-"seeing to some business"               steal                       .
-"stocking the larder"                   stock-larder                .
-"seeing to some business"               strangle                    .
-"taking something"                      take                        .
-"taking the applications"               take-applications           .
-"seeing to a private matter"            take-lover                  .
 "collecting letters"                    take-my-letters             .
-"taking stock"                          take-stock                  .
 "talking with someone"                  take-up                     .
-"passing on some news"                  tell-gossip                 .
 "speaking with someone"                 turn-down                   .
 "getting money out"                     unpocket-coins              .
 "out walking"                           wander                      .
-"getting married"                       wed                         .
 "at work"                               work                        .
 "writing"                               write-doc                   .
-"writing a will"                        write-will                  .
 
-; A task done and over, as the past after its subject: what a man did next. A task that should not
-; be named aloud says what it saw to plainly, as its ongoing form does.
 ; A task done and over whose object is a kind of thing, its verb before the kind it was done to: "had
 ; supper", "looked for a church". The kind is the content relation's own, said by the statement that takes this.
 :DONE-KIND-TASK
@@ -133,226 +44,51 @@
 "died of"                         DIE .
 "studied"                         matriculate .
 
+; A task done and over, as the past after its subject: what a man did next.
 :DONE-TASK
-"let a property"                  LET .
-"took up a post"                  accept-job-offer .
-"got hold of something"           acquire .
-"applied for a post"              apply-for .
-"arranged a match"                arrange-match .
-"kept an engagement"              attend .
-"went to church"                  attend-church-service .
-"backed a venture"                back .
-"saw to a private matter"         break-off .
-"saw to some business"            bribe .
-"buried the dead"                 bury .
-"did the shopping"                buy .
-"carried things home"             carry-home .
-"caught up with someone"          catch-up .
-"saw to some business"            coerce .
-"collected the applications"      collect-applications .
-"wrote a letter"                  confess-letter .
-"found something out"             find-out .
-"saw to a private matter"         flirt .
-"got acquainted with someone"     get-acquainted .
-"looked for work"                 get-job .
-"gave birth"                      give-birth .
-"made inquiries"                  inquire .
-"made introductions"              introduce .
-"saw to some business"            kill .
 "talked with someone"             attend-talk .
-"saw to the dead"                 convey-corpse .
 "went on"                         cross .
-"saw to some business"            denounce .
 "settled affairs"                 disinherit .
-"dismissed a man"                 dismiss .
-"saw to a private matter"         divorce .
-"drafted a verdict"               draft-verdict .
-"had a meal"                      eat .
-"left the country"                emigrate .
-"went indoors"                    enter-building .
-"went in"                         enter-room .
-"went in"                         enter-room-kind .
-"saw to some business"            expose .
 "got into a fight"                fight .
 "looked for a place"              find-building .
 "looked for someone"              find-person .
 "looked for a room"               find-room .
 "looked for something"            find-thing .
-"gambled"                         gamble .
-"fetched something"               get .
-"handed something over"           give .
-"took alms to the church"         give-charity .
-"went for a drink"                go-drink .
 "set off"                         go-to .
-"went to bed"                     go-to-bed .
 "called on someone"               hail .
-"took a man on"                   hire-applicant .
-"saw to some business"            hire-assassin .
-"saw to some business"            hire-procure .
-"saw to some business"            humiliate .
-"saw to some business"            hurt .
-"invited a guest"                 invite-guest .
-"enrolled at school"              matriculate .
-"opened the shop"                 open-till .
-"settled a debt"                  pay .
-"planned a gathering"             plan-occasion .
 "put money away"                  pocket-coins .
-"posted an advertisement"         post-ad .
-"prepared an application"         prepare-application .
-"saw to the staff"                promote-staff .
-"saw to a private matter"         propose-marriage .
-"stocked the shop"                provision .
-"put something away"              put .
 "saw to the house"                putter .
 "read"                            read-at .
-"read a document"                 read-doc .
-"read the job board"              read-job-board .
-"read the mail"                   read-mail .
-"received someone"                receive .
-"took on staff"                   recruit-staff .
-"took down an advertisement"      remove-ad .
-"went to the police"              report-crime .
-"answered someone"                respond .
-"rested"                          rest .
-"retired"                         retire .
-"left"                            say-goodbye .
-"saw to a private matter"         seduce .
-"saw about a loan"                seek-loan .
-"posted a letter"                 send-mail .
-"saw to the household"            set-mealtimes .
-"saw to some business"            shoot .
-"passed the time of day"          smalltalk .
-"saw to a protege"                sponsor .
-"looked through some papers"      stack-browse .
-"took some papers"                stack-take .
-"saw to some business"            steal .
-"stocked the larder"              stock-larder .
-"saw to some business"            strangle .
-"took something"                  take .
-"took the applications"           take-applications .
-"saw to a private matter"         take-lover .
 "collected letters"               take-my-letters .
-"took stock"                      take-stock .
 "talked with someone"             take-up .
-"passed on some news"             tell-gossip .
 "spoke with someone"              turn-down .
 "got money out"                   unpocket-coins .
 "went out walking"                wander .
-"got married"                     wed .
 "went to work"                    work .
 "wrote"                           write-doc .
-"wrote a will"                    write-will .
 
 ; A task proposed and not yet begun, as the infinitive after "has to".
 :DUE-TASK
-"let a property"                        LET                         .
-"take up a post"                        accept-job-offer            .
-"get hold of something"                 acquire                     .
-"apply for a post"                      apply-for                   .
-"arrange a match"                       arrange-match               .
-"keep an engagement"                    attend                      .
-"go to church"                          attend-church-service       .
-"back a venture"                        back                        .
-"see to a private matter"               break-off                   .
-"see to some business"                  bribe                       .
-"bury the dead"                         bury                        .
-"do the shopping"                       buy                         .
-"carry things home"                     carry-home                  .
-"catch up with someone"                 catch-up                    .
-"see to some business"                  coerce                      .
-"collect the applications"              collect-applications        .
-"write a letter"                        confess-letter              .
-"find something out"                    find-out                    .
-"see to a private matter"               flirt                       .
-"get acquainted with someone"           get-acquainted              .
-"look for work"                         get-job                     .
-"give birth"                            give-birth                  .
-"make inquiries"                        inquire                     .
-"make introductions"                    introduce                   .
-"see to some business"                  kill                        .
 "speak with someone"                    attend-talk            .
-"see to the dead"                       convey-corpse               .
 "be off"                                cross                       .
-"see to some business"                  denounce                    .
 "settle some affairs"                   disinherit                  .
-"dismiss a man"                         dismiss                     .
-"see to a private matter"               divorce                     .
-"draft a verdict"                       draft-verdict               .
-"have a meal"                           eat                         .
-"leave the country"                     emigrate                    .
-"go indoors"                            enter-building              .
-"go in"                                 enter-room                  .
-"go in"                                 enter-room-kind             .
-"see to some business"                  expose                      .
 "fight"                                 fight                       .
 "find a place"                          find-building               .
 "find someone"                          find-person                 .
 "find a room"                           find-room                   .
 "find something"                        find-thing                  .
-"gamble"                                gamble                      .
-"fetch something"                       get                         .
-"hand something over"                   give                        .
-"take alms to the church"               give-charity                .
-"go for a drink"                        go-drink                    .
 "be off"                                go-to                       .
-"go to bed"                             go-to-bed                   .
 "speak to someone"                      hail                        .
-"take a man on"                         hire-applicant              .
-"see to some business"                  hire-assassin               .
-"see to some business"                  hire-procure                .
-"see to some business"                  humiliate                   .
-"see to some business"                  hurt                        .
-"invite a guest"                        invite-guest                .
-"enrol at school"                       matriculate                 .
-"open the shop"                         open-till                   .
-"settle a debt"                         pay                         .
-"plan a gathering"                      plan-occasion               .
 "put some money away"                   pocket-coins                .
-"post an advertisement"                 post-ad                     .
-"prepare an application"                prepare-application         .
-"see to the staff"                      promote-staff               .
-"see to a private matter"               propose-marriage            .
-"stock the shop"                        provision                   .
-"put something away"                    put                         .
 "see to the house"                      putter                      .
 "do some reading"                       read-at                     .
-"read a document"                       read-doc                    .
-"read the job board"                    read-job-board              .
-"read the mail"                         read-mail                   .
-"receive someone"                       receive                     .
-"take on staff"                         recruit-staff               .
-"take down an advertisement"            remove-ad                   .
-"go to the police"                      report-crime                .
-"answer someone"                        respond                     .
-"rest"                                  rest                        .
-"retire"                                retire                      .
-"leave"                                 say-goodbye                 .
-"see to a private matter"               seduce                      .
-"see about a loan"                      seek-loan                   .
-"post a letter"                         send-mail                   .
-"see to the household"                  set-mealtimes               .
-"see to some business"                  shoot                       .
-"pass the time of day"                  smalltalk                   .
-"see to a protege"                      sponsor                     .
-"look through some papers"              stack-browse                .
-"take some papers"                      stack-take                  .
-"see to some business"                  steal                       .
-"stock the larder"                      stock-larder                .
-"see to some business"                  strangle                    .
-"take something"                        take                        .
-"take the applications"                 take-applications           .
-"see to a private matter"               take-lover                  .
 "collect some letters"                  take-my-letters             .
-"take stock"                            take-stock                  .
 "speak with someone"                    take-up                     .
-"pass on some news"                     tell-gossip                 .
 "speak with someone"                    turn-down                   .
 "get some money out"                    unpocket-coins              .
 "take a walk"                           wander                      .
-"get married"                           wed                         .
 "go to work"                            work                        .
 "write something"                       write-doc                   .
-"write a will"                          write-will                  .
 
 ; What an act was done for, said after "to": "to light Cooper's Passage". Lighting the lamp of a way is
 ; lighting the way.

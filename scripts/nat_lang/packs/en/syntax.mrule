@@ -31,6 +31,13 @@ ask when      "(when-began E ?_I @false)"  pres=/pres  past=/ever
 ask last      "(when-began E ?_I @true)"   pres=/pres  past=/ever
 ask says      "R"  pres=/pres  past=/past
 ask denies    "N"  pres=/pres  past=/past
+ask said      "R"  pres=/past  past=/past
+
+; The task classes every task of lexicon.mlex is laid into, in its verb's form: under way, the reason
+; a busy man gives ("letting a property"); done, what a man did next; due, after "has to".
+task ONGOING-TASK  ger
+task DONE-TASK     fin  past
+task DUE-TASK      base
 
 QSP   Q-NP obj  : [who|whom] <do> <subj> <verb:base> <rest>         => identify
 QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify
@@ -78,8 +85,26 @@ QSP   Q-NP none : [has|have] <subj> <verb:part> <rest>                 => whethe
 ST    NP   none : <subj> <verb:fin> <rest>                             => says    :: parse-only
 ST    NP   none : <subj> <be> <pred> <rest>                            => says    :: parse-only
 ST    NP   none : <subj> [has|have] <verb:part> <rest>                 => says    :: parse-only
-ST    NP   none : <subj> [do|does|did] not <verb:base> <rest>          => denies  :: parse-only
-ST    NP   none : <subj> [do|does|did] not <verb:base> <none>          => denies  :: parse-only
-ST    NP   none : <subj> [do|does|did] not <verb:base> <any>           => denies  :: parse-only
+ST    NP   none : <subj> <do> not <verb:base> <rest>          => denies  :: parse-only
+ST    NP   none : <subj> <do> not <verb:base> <none>          => denies  :: parse-only
+ST    NP   none : <subj> <do> not <verb:base> <any>           => denies  :: parse-only
 ST    NP   none : <subj> <verb:fin> <none>                              => denies  :: parse-only
-ST    NP   none : <subj> [is|are|was|were|am] not <pred> <rest>        => denies  :: parse-only
+ST    NP   none : <subj> <be> not <pred> <rest>        => denies  :: parse-only
+
+; Dialect and sociolect (RULED 2026-12-21): read from anyone, whatever his voice. A form a player
+; who does not know the dialect would take for a broken sentence is not written ("I'm after seeing
+; him"). The habitual be: "he does be drinking at the Lion". The cleft: "it was Tom who killed him".
+; The participle for the past, said only of the past: "Tom done in Walter". Negative concord, one
+; negation: "he never owed nobody".
+ST    NP   none : <subj> [does|do] be <verb:ger> <rest>                 => says    :: parse-only
+ST    NP   none : it [is|was] <subj> [who|that] <verb:fin> <rest>       => says    :: parse-only
+ST    NP   none : <subj> <verb:part> <rest>                             => said    :: parse-only
+ST    NP   none : <subj> never <verb:fin> <rest>                        => denies  :: parse-only
+ST    NP   none : <subj> never <verb:fin> <none>                        => denies  :: parse-only
+ST    NP   none : <subj> never <verb:fin> <any>                         => denies  :: parse-only
+
+; Relative clauses: a noun phrase the clause after it describes, its gap the one described - "the
+; man Walter Pike owed money to", "the man who killed Walter Pike" - the one "who did Walter Pike owe
+; money to" asks for. Read only until phase 3.
+DEF-NP  Q-NP obj  : the [man|woman|person|one] [that|whom|] <subj> <verb:fin> <rest>   => identify  :: parse-only
+DEF-NP  Q-NP subj : the [man|woman|person|one] [who|that] <verb:fin> <rest>            => identify  :: parse-only

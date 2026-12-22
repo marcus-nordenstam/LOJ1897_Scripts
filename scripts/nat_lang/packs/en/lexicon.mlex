@@ -90,3 +90,96 @@ pred "gone to his reward"  {condition=dead}  subj:subject  :: parse-only
 pred gone                  {condition=dead}  subj:subject  :: parse-only
 verb pass "on"             {condition=dead}  subj:subject  :: now parse-only
 verb pass "away"           {condition=dead}  subj:subject  :: now parse-only
+
+; Tasks: the words an act label is said by, its verb in the form each task class of syntax.mrule
+; says it in - "letting a property" under way, "let a property" done, "let a property" due. A task
+; that should not be named aloud says what it sees to plainly. Tasks.mgr holds those said otherwise
+; in each form ("on the way", "set off", "be off").
+task let      "a property"               LET
+task take     "up a post"                accept-job-offer
+task get      "hold of something"        acquire
+task apply    "for a post"               apply-for
+task arrange  "a match"                  arrange-match
+task keep     "an engagement"            attend
+task go       "to church"                attend-church-service
+task back     "a venture"                back
+task see      "to a private matter"      break-off
+task see      "to some business"         bribe
+task bury     "the dead"                 bury
+task do       "the shopping"             buy
+task carry    "things home"              carry-home
+task catch    "up with someone"          catch-up
+task see      "to some business"         coerce
+task collect  "the applications"         collect-applications
+task write    "a letter"                 confess-letter
+task find     "something out"            find-out
+task see      "to a private matter"      flirt
+task get      "acquainted with someone"  get-acquainted
+task look     "for work"                 get-job
+task give     "birth"                    give-birth
+task make     "inquiries"                inquire
+task make     "introductions"            introduce
+task see      "to some business"         kill
+task see      "to the dead"              convey-corpse
+task see      "to some business"         denounce
+task dismiss  "a man"                    dismiss
+task see      "to a private matter"      divorce
+task draft    "a verdict"                draft-verdict
+task have     "a meal"                   eat
+task leave    "the country"              emigrate
+task go       "indoors"                  enter-building
+task go       "in"                       enter-room
+task go       "in"                       enter-room-kind
+task see      "to some business"         expose
+task gamble   ""                         gamble
+task fetch    "something"                get
+task hand     "something over"           give
+task take     "alms to the church"       give-charity
+task go       "for a drink"              go-drink
+task go       "to bed"                   go-to-bed
+task take     "a man on"                 hire-applicant
+task see      "to some business"         hire-assassin
+task see      "to some business"         hire-procure
+task see      "to some business"         humiliate
+task see      "to some business"         hurt
+task invite   "a guest"                  invite-guest
+task enrol    "at school"                matriculate
+task open     "the shop"                 open-till
+task settle   "a debt"                   pay
+task plan     "a gathering"              plan-occasion
+task post     "an advertisement"         post-ad
+task prepare  "an application"           prepare-application
+task see      "to the staff"             promote-staff
+task see      "to a private matter"      propose-marriage
+task stock    "the shop"                 provision
+task put      "something away"           put
+task read     "a document"               read-doc
+task read     "the job board"            read-job-board
+task read     "the mail"                 read-mail
+task receive  "someone"                  receive
+task take     "on staff"                 recruit-staff
+task take     "down an advertisement"    remove-ad
+task go       "to the police"            report-crime
+task answer   "someone"                  respond
+task rest     ""                         rest
+task retire   ""                         retire
+task leave    ""                         say-goodbye
+task see      "to a private matter"      seduce
+task see      "about a loan"             seek-loan
+task post     "a letter"                 send-mail
+task see      "to the household"         set-mealtimes
+task see      "to some business"         shoot
+task pass     "the time of day"          smalltalk
+task see      "to a protege"             sponsor
+task look     "through some papers"      stack-browse
+task take     "some papers"              stack-take
+task see      "to some business"         steal
+task stock    "the larder"               stock-larder
+task see      "to some business"         strangle
+task take     "something"                take
+task take     "the applications"         take-applications
+task see      "to a private matter"      take-lover
+task take     "stock"                    take-stock
+task pass     "on some news"             tell-gossip
+task get      "married"                  wed
+task write    "a will"                   write-will

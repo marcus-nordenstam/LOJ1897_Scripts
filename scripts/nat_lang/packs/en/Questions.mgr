@@ -279,6 +279,7 @@
 
 "who $np(Q-DESC-NP) is"
 (value <{$np(Q-DESC-NP) /pres name @o}>)
+:: parse-only
 .
 "who $np(Q-DESC-NP|Q-NAMED-NP|DEF-NP|PNAME) was"
 (value <{$np(Q-DESC-NP|Q-NAMED-NP|DEF-NP|PNAME) /ever name @o}>)
@@ -474,9 +475,6 @@
 "$aux(VERB|do|/(mood /pres)) $person(Q-NP|/subject) owe [anyone|anybody] money"
 (whether <{$person(Q-NP) /pres owe ?}>)
 .
-"$aux(VERB|do|/(mood /pres)) $person(Q-NP|/subject) owe money to [anyone|anybody]"
-(whether <{$person(Q-NP) /pres owe ?}>)
-.
 "$aux(VERB|do|/(mood /past)) $person(Q-NP|/subject) owe [anyone|anybody] money"
 (whether <{$person(Q-NP) /ever owe ?}>)
 .
@@ -497,9 +495,6 @@
 "$aux(VERB|be|/(mood /past)) $person(Q-NP|/subject) [short of money|hard up]"
 (whether <{$person(Q-NP) /ever owe ?}>)
 :: parse-only
-.
-"does [anyone|anybody] owe you money"
-(whether <{? /pres owe ?_you}>)
 .
 
 ; FLAG: absolute wealth ("how much money do you possess") would sum the counts
@@ -888,8 +883,18 @@
 .
 
 ; --- More ways to ask the questions above -----------------------------------
-"[what is your name|what do they call you|what do people call you|what name do you go by]"
+"what is your name"
 (value <{?_you /pres name @o}>)
+:: realize-only
+.
+"[what do they call you|what do people call you|what name do you go by]"
+(value <{?_you /pres name @o}>)
+:: parse-only
+.
+; "Your name, sir?" - a question by its asking alone.
+"[your name|your own name]"
+(value <{?_you /pres name @o}>)
+:: parse-only
 .
 "[when is your birthday|what is your date of birth]"
 (when-born ?_you)
@@ -929,14 +934,8 @@
 "did $who(Q-NP) have a [wife|husband]"
 (whether <{$who(Q-NP) /ever spouse ?}>)
 .
-"[did anyone|did anybody|did someone] dislike $person(Q-NP)"
-(whether <{? /ever dislike|detest $person(Q-NP)}>)
-.
 "[was there anyone who|was there anybody who] disliked $person(Q-NP)"
 (whether <{? /ever dislike|detest $person(Q-NP)}>)
-.
-"[did anyone|did anybody|did someone] hate $person(Q-NP)"
-(whether <{? /ever detest $person(Q-NP)}>)
 .
 "[was there anyone who|was there anybody who] hated $person(Q-NP)"
 (whether <{? /ever detest $person(Q-NP)}>)
@@ -1126,7 +1125,7 @@
 
 ; A question as it is asked inside another - "tell me what your name is" - or as the
 ; thing asked for - "tell me your name". The MC is the direct question's.
-"[your name|what your name is|your own name]"
+"[your name|your own name]"
 (value <{?_you /pres name @o}>)
 .
 "what $who(Q-NP) [looks|looked] like"
