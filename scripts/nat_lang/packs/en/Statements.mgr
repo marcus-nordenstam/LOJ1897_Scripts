@@ -404,11 +404,6 @@ $form(FORM)
 
 ; A walk under way along a way to a place, in a line that tells what was going on, or the setting of an
 ; account: "I was coming up Bond Street to Cooper's Passage".
-" $sub-np(NP) $verb(VERB|be) coming up $route(ROUTE) to $dest(NP) "
-{$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
-:: realize-only progressive
-.
-
 ; A task he saw under way, in a line that tells what was going on: "she was having a meal".
 " $sub-np(NP) $verb(VERB|be) $act(ONGOING-TASK) $where(AT-PLACE) "
 {$sub-np(NP) /past $act(ONGOING-TASK) /(at $where(AT-PLACE))}
@@ -462,55 +457,11 @@ $form(FORM)
 .
 ; A man walking out of a way he was in onto a street: "a man came out of Cooper's Passage, onto Bond
 ; Street".
-" $sub-np(NP) $verb(VERB|come) out of $from(OUT-OF) ++, onto $dest(ROUTE) "
-{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|step) out of $from(OUT-OF) ++, onto $dest(ROUTE) "
-{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|emerge) from $from(OUT-OF) ++, onto $dest(ROUTE) "
-{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
-:: realize-only elaborated
-.
 ; A man walking from one way onto a road, a street or a row: "he turned down Tanner's Row".
-" $sub-np(NP) $verb(VERB|turn) down $dest(ON-WAY) "
-{$sub-np(NP) /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
-:: realize-only
-.
 ; A man walking into a way he is in, a passage, a lane or an alley: "I entered the passage".
-" $sub-np(NP) $verb(VERB|enter) $dest(OUT-OF) "
-{$sub-np(NP) /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|go) into $dest(OUT-OF) "
-{$sub-np(NP) /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
-:: realize-only colloquial
-.
 ; A man leaving a way he was in, where he went left unsaid: "a man came out of Cooper's Passage".
-" $sub-np(NP) $verb(VERB|come) out of $from(OUT-OF) "
-{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|step) out of $from(OUT-OF) "
-{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|emerge) from $from(OUT-OF) "
-{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only elaborated
-.
 ; A walk into a way: "he turned down Tanner's Row".
-" $sub-np(NP) $verb(VERB|turn) down $dest(ROUTE) "
-{$sub-np(NP) /past go-to $dest(ROUTE)}
-:: realize-only
-.
 ; An act done and over: what a man did next. Where he went is said; any other act by its task.
-" $sub-np(NP) went to $dest(NP) "
-{$sub-np(NP) /past go-to $dest(NP)}
-:: realize-only
-.
 " $sub-np(NP) $act(DONE-KIND-TASK) $what(INDEF-KIND) $where(AT-PLACE) "
 {$sub-np(NP) /past $act(DONE-KIND-TASK) $what(INDEF-KIND) /(at $where(AT-PLACE))}
 :: realize-only

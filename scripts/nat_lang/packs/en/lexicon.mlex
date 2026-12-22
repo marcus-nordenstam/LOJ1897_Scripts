@@ -17,8 +17,11 @@
 ; (`obj:target:KIND/height`), `/^<kind>` a thing of it as the ontology writes a field's objects
 ; (`obj:target/^human`, never a bare kind). A slot of a class of its own is never asked. A slot
 ; named adv holds a word said right before the verb or the predicate: `adv:"still"`, "she still
-; misses him". `:: parse-only` after the slots: the entry is read and never
-; said - lend, borrow and lose name the act a debt began with, which "owe" says as it stands.
+; misses him"; one named unsaid is filled and never said, its filler one its class would say
+; (`unsaid:place:ROUTE`). A field may also be the place rider, /(at ..): where a walk came from.
+; `:: parse-only` after the slots: the entry is read and never
+; said - lend, borrow and lose name the act a debt began with, which "owe" says as it stands;
+; `:: realize-only`, said and never read, an entry said by realize-only classes.
 ; `:: value`: a noun naming a value of its subject, never a man - asked what, never who, and no
 ; noun phrase of one ("your name" is no one). `:: deed`: a deed, done somewhere - a rule's <at>
 ; says its place ("killed him in Cooper's Passage"); a state or a stance has none. `:: unsaid-target`:
@@ -124,9 +127,28 @@ verb give "birth"   {GIVE-BIRTH}       subj:subject                          :: 
 verb admit          {ADMIT-IMMIGRANT}  subj:subject  obj:"a newcomer"        :: deed unsaid-target
 verb put            {MAKE-CACHE}       subj:subject  obj:"something by"      :: deed unsaid-target
 verb loiter "about" {DWELL}            subj:subject                          :: deed unsaid-target
-; Read, never said: a walk is said by where it went from, "he came out of the passage", "he turned down
-; Tanner's Row". Nor die (Actions.mgr).
-verb walk           {WALK}             subj:subject  to:target               :: deed parse-only
+; A walk, said by where it went from and the way it went onto: "he came out of the passage, onto Bond
+; Street", "he turned down Tanner's Row", "he entered the passage" - the road he was on unsaid, an
+; `unsaid` slot (filled, its class able to say it, and never said). Each place
+; by the class of its kind of way: a passage, lane or alley one comes out of (OUT-OF), a road one turns
+; down (ON-WAY), a road or a path one goes along (ROUTE) - classes said and never read, so the
+; entries are realize-only. Read, "he walked to the inn".
+verb come    {WALK}   subj:subject  obj:"out"  of:place:OUT-OF  comma:"++,"  onto:target:ROUTE  :: realize-only
+verb step    {WALK}   subj:subject  obj:"out"  of:place:OUT-OF  comma:"++,"  onto:target:ROUTE  :: realize-only colloquial
+verb emerge  {WALK}   subj:subject  from:place:OUT-OF  comma:"++,"  onto:target:ROUTE          :: realize-only elaborated
+verb turn    {WALK}   subj:subject  obj:"down"  obj2:target:ON-WAY  unsaid:place:ROUTE   :: realize-only
+verb enter   {WALK}   subj:subject  obj:target:OUT-OF  unsaid:place:ROUTE                :: realize-only
+verb go      {WALK}   subj:subject  obj:"into"  obj2:target:OUT-OF  unsaid:place:ROUTE  :: realize-only colloquial
+verb walk    {WALK}   subj:subject  to:target                        :: deed parse-only
+; Going to a place: "he went to the Red Lion", "he turned down Bond Street", "he was coming up Bond
+; Street to Cooper's Passage"; and going out of one, nowhere in particular, "he came out of the passage".
+verb go      {go-to}  subj:subject  to:target  :: realize-only
+verb turn    {go-to}  subj:subject  obj:"down"  obj2:target:ROUTE  :: realize-only
+verb come    {go-to}  subj:subject  obj:"up"  obj2:place:ROUTE  to:target  :: realize-only
+verb come    {go-to}  subj:subject  obj:"out"  of:place:OUT-OF  :: realize-only
+verb step    {go-to}  subj:subject  obj:"out"  of:place:OUT-OF   :: realize-only colloquial
+verb emerge  {go-to}  subj:subject  from:place:OUT-OF            :: realize-only elaborated
+; Nor die (Actions.mgr).
 ; A threat's acts: its terms read them in the mood they ask, "I'll expose you unless you pay me".
 verb pay     {pay}     subj:subject  obj:target  :: deed
 verb expose  {expose}  subj:subject  obj:target  :: deed
