@@ -146,9 +146,6 @@
 " $actor(NP) betrayed $patient(NP) "
 {$actor(NP) /past betray-act $patient(NP)} .
 
-" $actor(NP) disinherited $patient(NP) "
-{$actor(NP) /past disinherit $patient(NP)} .
-
 " $actor(NP) assaulted $patient(NP) "
 {$actor(NP) /past harm-act $patient(NP)} .
 

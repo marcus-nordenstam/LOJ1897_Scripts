@@ -161,6 +161,12 @@ verb say     {SAY}    subj:subject  colon:"++:"  obj:target:MSG                 
 ; A threat's acts: its terms read them in the mood they ask, "I'll expose you unless you pay me".
 verb pay     {pay}     subj:subject  obj:target  :: deed
 verb expose  {expose}  subj:subject  obj:target  :: deed
+; How a thing of his left his hands, put where he knows not, given to whom he says not: "I lost that
+; knife", "I gave that knife away" (the excuses a man says to explain a thing of his away,
+; funcs/lies.mc). And a man cut out of a will: "I disinherited you".
+verb lose    {put}     subj:subject  obj:target                :: deed
+verb give    {give}    subj:subject  obj:target  away:"away"   :: deed
+verb disinherit  {disinherit}  subj:subject  obj:target        :: deed
 ; A harm done to a man, and a private matter with one, said of him: "she strangled Henri", "he
 ; flirted with Agnes". Its task says it with no one named.
 verb strangle  {strangle}   subj:subject  obj:target  :: deed
@@ -396,95 +402,135 @@ pred "careful with money"          {prudence=good}   subj:subject
 pred "none too careful with money" {prudence=fair}   subj:subject
 pred "reckless with money"         {prudence=lax}    subj:subject
 
-; Tasks: the words an act label is said by, its verb in the form each task class of syntax.mrule
-; says it in - "letting a property" under way, "let a property" done, "let a property" due. A task is
-; said as what it is: whether a man owns to it is his reasoning's to choose, never these words'.
-; Tasks.mgr holds those said otherwise in each form ("on the way", "set off", "be off").
-task let      "a property"               LET
-task take     "up a post"                accept-job-offer
-task get      "hold of something"        acquire
-task apply    "for a post"               apply-for
-task arrange  "a match"                  arrange-match
-task keep     "an engagement"            attend
-task go       "to church"                attend-church-service
-task back     "a venture"                back
-task break    "it off with someone"      break-off
-task bribe    "someone"                  bribe
-task bury     "the dead"                 bury
-task do       "the shopping"             buy
-task carry    "things home"              carry-home
-task catch    "up with someone"          catch-up
-task coerce   "someone"                  coerce
-task collect  "the applications"         collect-applications
-task write    "a letter"                 confess-letter
-task find     "something out"            find-out
-task flirt    "with someone"             flirt
-task get      "acquainted with someone"  get-acquainted
-task look     "for work"                 get-job
-task give     "birth"                    give-birth
-task make     "inquiries"                inquire
-task make     "introductions"            introduce
-task kill     "someone"                  kill
-task see      "to the dead"              convey-corpse
-task denounce "someone"                  denounce
-task dismiss  "a man"                    dismiss
-task get      "a divorce"                divorce
-task draft    "a verdict"                draft-verdict
-task have     "a meal"                   eat
-task leave    "the country"              emigrate
-task go       "indoors"                  enter-building
-task go       "in"                       enter-room
-task go       "in"                       enter-room-kind
-task expose   "someone"                  expose
-task gamble   ""                         gamble
-task fetch    "something"                get
-task hand     "something over"           give
-task take     "alms to the church"       give-charity
-task go       "for a drink"              go-drink
-task go       "to bed"                   go-to-bed
-task take     "a man on"                 hire-applicant
-task hire     "an assassin"              hire-assassin
-task hire     "someone to get something" hire-procure
-task humiliate "someone"                  humiliate
-task hurt     "someone"                  hurt
-task invite   "a guest"                  invite-guest
-task enrol    "at school"                matriculate
-task open     "the shop"                 open-till
-task settle   "a debt"                   pay
-task plan     "a gathering"              plan-occasion
-task post     "an advertisement"         post-ad
-task prepare  "an application"           prepare-application
-task see      "to the staff"             promote-staff
-task propose  "marriage"                 propose-marriage
-task stock    "the shop"                 provision
-task put      "something away"           put
-task read     "a document"               read-doc
-task read     "the job board"            read-job-board
-task read     "the mail"                 read-mail
-task receive  "someone"                  receive
-task take     "on staff"                 recruit-staff
-task take     "down an advertisement"    remove-ad
-task go       "to the police"            report-crime
-task answer   "someone"                  respond
-task rest     ""                         rest
-task retire   ""                         retire
-task leave    ""                         say-goodbye
-task seduce   "someone"                  seduce
-task see      "about a loan"             seek-loan
-task post     "a letter"                 send-mail
-task see      "to the household"         set-mealtimes
-task shoot    "someone"                  shoot
-task pass     "the time of day"          smalltalk
-task see      "to a protege"             sponsor
-task look     "through some papers"      stack-browse
-task take     "some papers"              stack-take
-task steal    "something"                steal
-task stock    "the larder"               stock-larder
-task strangle "someone"                  strangle
-task take     "something"                take
-task take     "the applications"         take-applications
-task take     "a lover"                  take-lover
-task take     "stock"                    take-stock
-task pass     "on some news"             tell-gossip
-task get      "married"                  wed
-task write    "a will"                   write-will
+; Tasks: an act said in its own words, its target unsaid, by the rules every deed is - "letting a
+; property" under way, "let a property" done, "has to let a property" due. A task is said as what it
+; is: whether a man owns to it is his reasoning's to choose, never these words'. Said only, as a
+; deed's own entry reads it. An act said otherwise going on, done or due is an entry for each
+; (`:: going`, `:: done`, `:: due`): "on the way", "went on", "has to set off".
+verb let       {LET}  subj:subject  obj:"a property"  :: deed realize-only unsaid-target
+verb take      {accept-job-offer}  subj:subject  obj:"up a post"  :: deed realize-only unsaid-target
+verb get       {acquire}  subj:subject  obj:"hold of something"  :: deed realize-only unsaid-target
+verb apply     {apply-for}  subj:subject  obj:"for a post"  :: deed realize-only unsaid-target
+verb arrange   {arrange-match}  subj:subject  obj:"a match"  :: deed realize-only unsaid-target
+verb keep      {attend}  subj:subject  obj:"an engagement"  :: deed realize-only unsaid-target
+verb go        {attend-church-service}  subj:subject  obj:"to church"  :: deed realize-only unsaid-target
+verb back      {back}  subj:subject  obj:"a venture"  :: deed realize-only unsaid-target
+verb break     {break-off}  subj:subject  obj:"it off with someone"  :: deed realize-only unsaid-target
+verb bribe     {bribe}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb bury      {bury}  subj:subject  obj:"the dead"  :: deed realize-only unsaid-target
+verb do        {buy}  subj:subject  obj:"the shopping"  :: deed realize-only unsaid-target
+verb carry     {carry-home}  subj:subject  obj:"things home"  :: deed realize-only unsaid-target
+verb catch     {catch-up}  subj:subject  obj:"up with someone"  :: deed realize-only unsaid-target
+verb coerce    {coerce}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb collect   {collect-applications}  subj:subject  obj:"the applications"  :: deed realize-only unsaid-target
+verb write     {confess-letter}  subj:subject  obj:"a letter"  :: deed realize-only unsaid-target
+verb find      {find-out}  subj:subject  obj:"something out"  :: deed realize-only unsaid-target
+verb flirt     {flirt}  subj:subject  obj:"with someone"  :: deed realize-only unsaid-target
+verb get       {get-acquainted}  subj:subject  obj:"acquainted with someone"  :: deed realize-only unsaid-target
+verb look      {get-job}  subj:subject  obj:"for work"  :: deed realize-only unsaid-target
+verb give      {give-birth}  subj:subject  obj:"birth"  :: deed realize-only unsaid-target
+verb make      {inquire}  subj:subject  obj:"inquiries"  :: deed realize-only unsaid-target
+verb make      {introduce}  subj:subject  obj:"introductions"  :: deed realize-only unsaid-target
+verb kill      {kill}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb see       {convey-corpse}  subj:subject  obj:"to the dead"  :: deed realize-only unsaid-target
+verb denounce  {denounce}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb dismiss   {dismiss}  subj:subject  obj:"a man"  :: deed realize-only unsaid-target
+verb get       {divorce}  subj:subject  obj:"a divorce"  :: deed realize-only unsaid-target
+verb draft     {draft-verdict}  subj:subject  obj:"a verdict"  :: deed realize-only unsaid-target
+verb have      {eat}  subj:subject  obj:"a meal"  :: deed realize-only unsaid-target
+verb leave     {emigrate}  subj:subject  obj:"the country"  :: deed realize-only unsaid-target
+verb go        {enter-building}  subj:subject  obj:"indoors"  :: deed realize-only unsaid-target
+verb go        {enter-room}  subj:subject  obj:"in"  :: deed realize-only unsaid-target
+verb go        {enter-room-kind}  subj:subject  obj:"in"  :: deed realize-only unsaid-target
+verb expose    {expose}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb gamble    {gamble}  subj:subject  :: deed realize-only unsaid-target
+verb fetch     {get}  subj:subject  obj:"something"  :: deed realize-only unsaid-target
+verb hand      {give}  subj:subject  obj:"something over"  :: deed realize-only unsaid-target
+verb take      {give-charity}  subj:subject  obj:"alms to the church"  :: deed realize-only unsaid-target
+verb go        {go-drink}  subj:subject  obj:"for a drink"  :: deed realize-only unsaid-target
+verb go        {go-to-bed}  subj:subject  obj:"to bed"  :: deed realize-only unsaid-target
+verb take      {hire-applicant}  subj:subject  obj:"a man on"  :: deed realize-only unsaid-target
+verb hire      {hire-assassin}  subj:subject  obj:"an assassin"  :: deed realize-only unsaid-target
+verb hire      {hire-procure}  subj:subject  obj:"someone to get something"  :: deed realize-only unsaid-target
+verb humiliate {humiliate}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb hurt      {hurt}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb invite    {invite-guest}  subj:subject  obj:"a guest"  :: deed realize-only unsaid-target
+verb enrol     {matriculate}  subj:subject  obj:"at school"  :: deed realize-only unsaid-target
+verb open      {open-till}  subj:subject  obj:"the shop"  :: deed realize-only unsaid-target
+verb settle    {pay}  subj:subject  obj:"a debt"  :: deed realize-only unsaid-target
+verb plan      {plan-occasion}  subj:subject  obj:"a gathering"  :: deed realize-only unsaid-target
+verb post      {post-ad}  subj:subject  obj:"an advertisement"  :: deed realize-only unsaid-target
+verb prepare   {prepare-application}  subj:subject  obj:"an application"  :: deed realize-only unsaid-target
+verb see       {promote-staff}  subj:subject  obj:"to the staff"  :: deed realize-only unsaid-target
+verb propose   {propose-marriage}  subj:subject  obj:"marriage"  :: deed realize-only unsaid-target
+verb stock     {provision}  subj:subject  obj:"the shop"  :: deed realize-only unsaid-target
+verb put       {put}  subj:subject  obj:"something away"  :: deed realize-only unsaid-target
+verb read      {read-doc}  subj:subject  obj:"a document"  :: deed realize-only unsaid-target
+verb read      {read-job-board}  subj:subject  obj:"the job board"  :: deed realize-only unsaid-target
+verb read      {read-mail}  subj:subject  obj:"the mail"  :: deed realize-only unsaid-target
+verb receive   {receive}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb take      {recruit-staff}  subj:subject  obj:"on staff"  :: deed realize-only unsaid-target
+verb take      {remove-ad}  subj:subject  obj:"down an advertisement"  :: deed realize-only unsaid-target
+verb go        {report-crime}  subj:subject  obj:"to the police"  :: deed realize-only unsaid-target
+verb answer    {respond}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb rest      {rest}  subj:subject  :: deed realize-only unsaid-target
+verb retire    {retire}  subj:subject  :: deed realize-only unsaid-target
+verb leave     {say-goodbye}  subj:subject  :: deed realize-only unsaid-target
+verb seduce    {seduce}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb see       {seek-loan}  subj:subject  obj:"about a loan"  :: deed realize-only unsaid-target
+verb post      {send-mail}  subj:subject  obj:"a letter"  :: deed realize-only unsaid-target
+verb see       {set-mealtimes}  subj:subject  obj:"to the household"  :: deed realize-only unsaid-target
+verb shoot     {shoot}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb pass      {smalltalk}  subj:subject  obj:"the time of day"  :: deed realize-only unsaid-target
+verb see       {sponsor}  subj:subject  obj:"to a protege"  :: deed realize-only unsaid-target
+verb look      {stack-browse}  subj:subject  obj:"through some papers"  :: deed realize-only unsaid-target
+verb take      {stack-take}  subj:subject  obj:"some papers"  :: deed realize-only unsaid-target
+verb steal     {steal}  subj:subject  obj:"something"  :: deed realize-only unsaid-target
+verb stock     {stock-larder}  subj:subject  obj:"the larder"  :: deed realize-only unsaid-target
+verb strangle  {strangle}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
+verb take      {take}  subj:subject  obj:"something"  :: deed realize-only unsaid-target
+verb take      {take-applications}  subj:subject  obj:"the applications"  :: deed realize-only unsaid-target
+verb take      {take-lover}  subj:subject  obj:"a lover"  :: deed realize-only unsaid-target
+
+; The acts said otherwise going on, done and due.
+pred "on the way"            {cross}           subj:subject                 :: going deed realize-only unsaid-target
+verb go        {cross}       subj:subject  obj:"on"                      :: done deed realize-only unsaid-target
+verb set       {cross}       subj:subject  obj:"off"                     :: due deed realize-only unsaid-target
+pred "on the way"            {go-to}           subj:subject                 :: going deed realize-only unsaid-target
+verb set       {go-to}       subj:subject  obj:"off"                     :: done deed realize-only unsaid-target
+verb set       {go-to}       subj:subject  obj:"off"                     :: due deed realize-only unsaid-target
+pred "at work"               {work}            subj:subject                 :: going deed realize-only unsaid-target
+verb go        {work}        subj:subject  obj:"to work"                 :: done deed realize-only unsaid-target
+verb go        {work}        subj:subject  obj:"to work"                 :: due deed realize-only unsaid-target
+verb talk      {attend-talk}      subj:subject  obj:"with someone"       :: deed realize-only unsaid-target
+verb settle    {disinherit}       subj:subject  obj:"affairs"            :: deed realize-only unsaid-target
+verb fight     {fight}            subj:subject                           :: deed realize-only unsaid-target
+verb look      {find-building}    subj:subject  obj:"for a place"        :: deed realize-only unsaid-target
+verb look      {find-person}      subj:subject  obj:"for someone"        :: deed realize-only unsaid-target
+verb look      {find-room}        subj:subject  obj:"for a room"         :: deed realize-only unsaid-target
+verb look      {find-thing}       subj:subject  obj:"for something"      :: deed realize-only unsaid-target
+verb call      {hail}             subj:subject  obj:"on someone"         :: deed realize-only unsaid-target
+verb put       {pocket-coins}     subj:subject  obj:"money away"         :: deed realize-only unsaid-target
+verb see       {putter}           subj:subject  obj:"to the house"       :: deed realize-only unsaid-target
+verb read      {read-at}          subj:subject                           :: deed realize-only unsaid-target
+verb collect   {take-my-letters}  subj:subject  obj:"letters"            :: deed realize-only unsaid-target
+verb talk      {take-up}          subj:subject  obj:"with someone"       :: deed realize-only unsaid-target
+verb speak     {turn-down}        subj:subject  obj:"with someone"       :: deed realize-only unsaid-target
+verb get       {unpocket-coins}   subj:subject  obj:"money out"          :: deed realize-only unsaid-target
+pred "out walking"            {wander}          subj:subject                 :: going deed realize-only unsaid-target
+verb go        {wander}      subj:subject  obj:"out walking"             :: done deed realize-only unsaid-target
+verb take      {wander}      subj:subject  obj:"a walk"                  :: due deed realize-only unsaid-target
+verb write     {write-doc}        subj:subject  obj:"something"          :: deed realize-only unsaid-target
+; An act done to a thing of a kind, said with it: "had supper", "looked for a lamp", "died of old age".
+verb have      {eat}              subj:subject  obj:target               :: done deed realize-only
+verb look      {find-building}    subj:subject  for:target               :: done deed realize-only
+verb look      {find-thing}       subj:subject  for:target               :: done deed realize-only
+verb carry "home" {carry-home}    subj:subject  obj:target               :: done deed realize-only
+verb go        {enter-room-kind}  subj:subject  into:target              :: done deed realize-only
+verb plan      {plan-occasion}    subj:subject  obj:target               :: done deed realize-only
+verb die       {DIE}              subj:subject  of:target                :: done deed realize-only
+verb study     {matriculate}      subj:subject  obj:target               :: done deed realize-only
+verb take      {take-stock}  subj:subject  obj:"stock"  :: deed realize-only unsaid-target
+verb pass      {tell-gossip}  subj:subject  obj:"on some news"  :: deed realize-only unsaid-target
+verb get       {wed}  subj:subject  obj:"married"  :: deed realize-only unsaid-target
+verb write     {write-will}  subj:subject  obj:"a will"  :: deed realize-only unsaid-target

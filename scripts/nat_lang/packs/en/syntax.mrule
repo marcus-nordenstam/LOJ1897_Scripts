@@ -49,12 +49,6 @@ possessor NP NP-POSS
 ; The class a slot said as its owner on his own is typed by: "a friend of mine", "of Tom's".
 owner NP-OWNER
 
-; The task classes every task of lexicon.mlex is laid into, in its verb's form: under way, the reason
-; a busy man gives ("letting a property"); done, what a man did next; due, after "has to".
-task ONGOING-TASK  ger
-task DONE-TASK     fin  past
-task DUE-TASK      base
-
 QSP   Q-NP obj  : #asked-who <do> <subj> <verb:base> <rest>         => identify
 QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify  :: elaborated
 QSP   Q-NP subj : who <verb:fin> <rest>                             => identify

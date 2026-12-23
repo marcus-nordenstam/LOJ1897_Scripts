@@ -324,15 +324,8 @@ $form(FORM)
 :: realize-only elaborated
 .
 
-; How a thing of his left his hands, put where he knows not, given to whom he says not, taken by whom
-; nobody says: "I lost that knife", "I gave that knife away", "someone stole a knife from me" (the
-; excuses a man says to explain a thing of his away, funcs/lies.mc).
-" $sub-np(NP) lost $obj(NP) "
-{$sub-np(NP) /past put $obj(NP) @unknown}
-.
-" $sub-np(NP) gave $obj(NP) away "
-{$sub-np(NP) /past give $obj(NP) @unknown}
-.
+; A thing of his taken by whom nobody says: "someone stole a knife from me" (the excuses a man says to
+; explain a thing of his away, funcs/lies.mc). Lost and given away are lexicon.mlex's.
 " someone stole $what(INDEF-KIND) from $victim(NP) "
 {@unknown /past steal $victim(NP) $what(INDEF-KIND)}
 .
@@ -369,27 +362,6 @@ $form(FORM)
 .
 ; A walk under way along a way to a place, in a line that tells what was going on, or the setting of an
 ; account: "I was coming up Bond Street to Cooper's Passage".
-; A task he saw under way, in a line that tells what was going on: "she was having a meal".
-" $sub-np(NP) $verb(VERB|be) $act(ONGOING-TASK) $where(AT-PLACE) "
-{$sub-np(NP) /past $act(ONGOING-TASK) /(at $where(AT-PLACE))}
-:: realize-only progressive
-.
-" $sub-np(NP) $verb(VERB|be) $act(ONGOING-TASK) "
-{$sub-np(NP) /past $act(ONGOING-TASK)}
-:: realize-only progressive
-.
-
-; ACTS UNDER WAY AND ACTS DUE - what a man is doing (a task begun) or has to do (a task
-; proposed, not begun): said, never read - the reason a refusal gives. An action is said so by its
-; own verb above: "she is reading", "she has to read".
-" $sub-np(NP) $verb(VERB|be) $act(ONGOING-TASK) "
-{$sub-np(NP) /pres $act(ONGOING-TASK)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|have) to $act(DUE-TASK) "
-{$sub-np(NP) /future $act(DUE-TASK)}
-:: realize-only
-.
 ; A find said with what the finder took in of what he found: "found Walter Pike, in a pool of blood,
 ; pickaxe in his back".
 " $act(ST) ++, $first(SCENE) "
@@ -426,23 +398,6 @@ $form(FORM)
 ; A man walking into a way he is in, a passage, a lane or an alley: "I entered the passage".
 ; A man leaving a way he was in, where he went left unsaid: "a man came out of Cooper's Passage".
 ; A walk into a way: "he turned down Tanner's Row".
-; An act done and over: what a man did next. Where he went is said; any other act by its task.
-" $sub-np(NP) $act(DONE-KIND-TASK) $what(INDEF-KIND) $where(AT-PLACE) "
-{$sub-np(NP) /past $act(DONE-KIND-TASK) $what(INDEF-KIND) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $act(DONE-KIND-TASK) $what(INDEF-KIND) "
-{$sub-np(NP) /past $act(DONE-KIND-TASK) $what(INDEF-KIND)}
-:: realize-only
-.
-" $sub-np(NP) $act(DONE-TASK) $where(AT-PLACE) "
-{$sub-np(NP) /past $act(DONE-TASK) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $act(DONE-TASK) "
-{$sub-np(NP) /past $act(DONE-TASK)}
-:: realize-only
-.
 
 ; WEATHER - a smalltalk remark on the weather the speaker has seen, whatever carries it: said,
 ; never read.
