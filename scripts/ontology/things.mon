@@ -32,13 +32,13 @@
           (.decorations
             (.spatials grip bounds)
             (.structs left-hand right-hand head left-eye right-eye mouth torso back))
-          (human-npc
+          (human-npc (.inherit-bounds human)
             (.decorations
               (.spatials space))
             (.population (.cap 4096) (.flags sentient non-occluder blocks-spots)))
           ; The player stands IN a space like anyone else: reach, co-presence and a room's
           ; contents all read the space edge, and an actor in no space is within reach of nothing.
-          (human-player
+          (human-player (.inherit-bounds human)
             (.decorations
               (.spatials space))
             (.population (.cap 256) (.flags player non-occluder blocks-spots))))
@@ -126,7 +126,7 @@
           (.population (.cap 64))))
       ; A loose fibre a man leaves where he has been, off his clothes or his trade.
       (fibre (.flags totable)
-        (.. pig-bristle))
+        (pig-bristle (.inherit-bounds fibre)))
       ; Currency - the unit a coin pile counts: cash is a pile whose content-kind is coin.
       (coin (.price 1) (.flags totable))
       ; Worn things. A garment binds to a wearable socket of the body (tops, bottoms,
@@ -168,19 +168,29 @@
         (outer-garment (.presentation-socket "garment-top-outerwear")
           (.. waistcoat sweater cardigan jumper))
         (coat (.presentation-socket "garment-coat")
-          (.. frock-coat tailcoat morning-coat duster trench-coat jacket overcoat))
+          (.. frock-coat trench-coat jacket)
+          (tailcoat (.inherit-bounds coat))
+          (morning-coat (.inherit-bounds coat))
+          (duster (.inherit-bounds coat))
+          (overcoat (.inherit-bounds coat)))
         (cloak (.presentation-socket "garment-cloak")
-          (.. cape shawl))
+          (cape (.inherit-bounds cloak))
+          (shawl (.inherit-bounds cloak)))
         (lower-garment (.worn-on legs) (.presentation-socket "garment-bottom")
           (.. trousers breeches skirt petticoat bloomers))
         (belt (.presentation-socket "garment-belt")
-          (.. sash))
+          (sash (.inherit-bounds belt)))
         (neckwear (.worn-on neck) (.presentation-socket "garment-neckwear")
-          (.. scarf necktie bowtie cravat collar))
+          (.. necktie bowtie)
+          (scarf (.inherit-bounds neckwear))
+          (cravat (.inherit-bounds neckwear))
+          (collar (.inherit-bounds neckwear)))
         (chestwear (.presentation-socket "garment-chestwear")
-          (.. suspenders holster gun-strap watch-chain))
+          (.. suspenders holster watch-chain)
+          (gun-strap (.inherit-bounds chestwear)))
         (gloves (.worn-on hand) (.presentation-socket "garment-gloves")
-          (.. gauntlets mittens)))
+          (gauntlets (.inherit-bounds gloves))
+          (mittens (.inherit-bounds gloves))))
       ; Purpose-built instruments of harm. Each leaf is naturally a
       ; weapon (designed for combat / violence) - non-weapon items
       ; that CAN be used to harm (a bust, a candlestick, a knife) live
@@ -315,24 +325,27 @@
           (.decorations
             (.spatials -grip -in-stack items))
           (.population (.cap 2048))
-          (.. root-npc-knowledge-stack for-sale-listing-stack for-lease-listing-stack title-deed-stack)
+          (root-npc-knowledge-stack (.inherit-bounds stack))
+          (for-sale-listing-stack (.inherit-bounds stack))
+          (for-lease-listing-stack (.inherit-bounds stack))
+          (title-deed-stack (.inherit-bounds stack))
           ; The company registry's INCORPORATION stack: every org's
           ; articles-of-incorporation doc is filed here (the companies house),
           ; not at the org's own premises. An NPC learns the town's orgs by
           ; browsing it (orient); the founding chain pushes each new AOC on.
-          (.. incorporation-stack)
+          (incorporation-stack (.inherit-bounds stack))
           ; Per-premises INCOMING mail pile (ONE in each home's mail room,
           ; one inside each hiding-spot cache): letters land here on
           ; delivery and stay put - the pile IS the correspondence record.
           ; Read-state is each reader's own {@self read <letter>}
           ; act-memory, not a spatial move.
-          (.. mail-stack)
+          (mail-stack (.inherit-bounds stack))
           ; Per-building OUTGOING mail pile (ONE per building, seeded at
           ; world setup). A resident/officer posts a letter by depositing
           ; it here (post_mail); the magic mail service drains every
           ; outgoing pile each morning and teleports each letter to the
           ; incoming mail-stack of the building at its written address.
-          (.. outgoing-mail-stack))
+          (outgoing-mail-stack (.inherit-bounds stack)))
         (.. row)
         ; A pile of N identical FUNGIBLE items (shop-shelf bread, a coin
         ; heap, a larder's stock): ONE entity + ONE mental object standing
@@ -354,45 +367,46 @@
       ; historical sim builds depend on that. A document is first seen
       ; face up, to be read.
       (document (.flags totable face-up)
-        (.. diploma)
+        (diploma (.inherit-bounds document))
         ; A passage on a steamer, printed with the passenger's name, the port and the day it sails.
         (.. ferry-ticket)
         ; A magistrate's warrant to arrest a man, granted on a sworn complaint against him.
         (.. arrest-warrant)
         ; A letter is said by its envelope: "your letter to me of the 14th".
         (letter (.anchors author addressee write-date)
-          (.. adverts-letter)
+          (adverts-letter (.inherit-bounds letter))
           ; The occasion aspect's invitation: its writing names the occasion, and
           ; holding one is how a guest knows an occasion exists at all.
-          (.. invitation-letter)
+          (invitation-letter (.inherit-bounds letter))
           ; Perpetrator's own admission; writing embeds their
           ; band-5 self-beliefs. Discovery internalizes the
           ; crime fact via the standard read path.
-          (.. confession-letter)
+          (confession-letter (.inherit-bounds letter))
           ; Kidnap-arc artifact; writing embeds
           ; {family goal {family pay perp ?amount}} and a per-mind
           ; "expects-to-see-victim" belief shape (missingness is
           ; what other minds believe about an NPC, not a physical
           ; fact about the body, so it lives in beliefs rather
           ; than as a condition).
-          (.. ransom-note)
+          (ransom-note (.inherit-bounds letter))
           ; A letter signed with an alias: its message's /handwriting rider
           ; is still the writer's own hand.
-          (.. forged-letter)
+          (forged-letter (.inherit-bounds letter))
           ; A dying ancestor's grievance, written for his descendants to read.
-          (.. family-history-letter)
+          (family-history-letter (.inherit-bounds letter))
           ; Affair correspondence (see Docs/hsim/hsim_social.md).
           ; A love-letter's writing carries the affair fact itself
           ; ({author lover recipient}) - reading one IS discovering
           ; the affair. A tryst-note's writing carries a concrete
           ; meeting ({author meet recipient /(at venue)}) - the
           ; rendezvous channel.
-          (.. love-letter tryst-note)
+          (love-letter (.inherit-bounds letter))
+          (tryst-note (.inherit-bounds letter))
           ; The repeat-demand coercion pass's physical demand note
           ; ({blackmailer coerce victim <demand>}), routed down
           ; the covert letter channel. Its own kind so the per-kind
           ; cache caps don't share a budget with conspiracy letters.
-          (.. blackmail-note)
+          (blackmail-note (.inherit-bounds letter))
           ; What the writer will do to the reader unless he does as it says: a terms sentence.
           (.. threat-letter)
           ; A victim's report to the police station: sentence 1 the
@@ -400,33 +414,41 @@
           ; when the wrongdoer is known - {victim suspect culprit}.
           ; Nobody staffs the station, so reports accumulate unread:
           ; the PLAYER's case feed.
-          (.. crime-report-letter)
+          (crime-report-letter (.inherit-bounds letter))
           ; An exposure sent OPENLY to someone a secret wounds (not the
           ; covert channel): the writing carries the exposed fact - e.g. a
           ; spurned paramour naming an affair to the wronged spouse
           ; ({cheater lover author}). Delivered to the target's home mail
           ; pile, read in the morning post, and left there as evidence.
-          (.. denunciation-letter)
+          (denunciation-letter (.inherit-bounds letter))
           ; A courtship declaration (billet-doux): the writing carries the
           ; author's own regard ({author fancy recipient}). A suitor and a
           ; SPECIFIC beloved rarely share a room, so the confession that
           ; grounds reciprocal courtship travels by post - the beloved reads
           ; it in the morning mail and comes to know she is fancied.
-          (.. courtship-letter)
+          (courtship-letter (.inherit-bounds letter))
           ; The labour-market verdict letters (recruit_actions.mc). A TYPED signal:
           ; the seeker has one apply-for task in flight, so the letter's KIND alone
           ; tells him the verdict - offer-letter -> take the post (apply-for succ),
           ; rejection-letter -> apply-for fail. Delivered to his home mail pile, read
           ; (held) in the morning post.
-          (.. offer-letter rejection-letter))
-        (.. pamphlet newspaper-document)
+          (offer-letter (.inherit-bounds letter))
+          (rejection-letter (.inherit-bounds letter)))
+        (.. newspaper-document)
+        (pamphlet (.inherit-bounds document))
         ; The books a study holds, each kind a particular a reader comes to like (funcs/particulars.mc).
         (book
-          (.. sermon-book romance-novel adventure-novel detective-novel scientific-romance
-                    penny-dreadful poetry-book almanac))
+          (sermon-book (.inherit-bounds book))
+          (romance-novel (.inherit-bounds book))
+          (adventure-novel (.inherit-bounds book))
+          (detective-novel (.inherit-bounds book))
+          (scientific-romance (.inherit-bounds book))
+          (penny-dreadful (.inherit-bounds book))
+          (poetry-book (.inherit-bounds book))
+          (almanac (.inherit-bounds book)))
         (application
-          (.. job-application))
-        (.. articles-of-incorporation)
+          (job-application (.inherit-bounds document)))
+        (articles-of-incorporation (.inherit-bounds document))
         ; employee-register - the firm's wage book: ONE LINE PER POST, carrying the
         ; seat's own reference and kind, who holds it and since when, any promise
         ; outstanding against it and to whom and since when, and whether a notice for
@@ -443,11 +465,12 @@
         ; table of job-kind / org-name / apply-at (the address to present oneself at),
         ; the application doc-table's twin. Read, it yields the reader's own beliefs about a
         ; vacancy at a named org - never the org's private bookkeeping.
-        (.. job-posting)
+        (job-posting (.inherit-bounds document))
         ; A hotel's guest book: the
         ; front desk's record of who stayed when - the paper residue a
         ; shared-hotel rendezvous leaves for the detective.
-        (.. hotel-register title-deed)
+        (.. hotel-register)
+        (title-deed (.inherit-bounds document))
         ; Purchase trail (weapon_acquire purchase mode). receipt
         ; spawns at the buyer's home; sales-record spawns at the
         ; selling shop. Both serve as physical evidence a detective
@@ -455,19 +478,24 @@
         ; `{shopkeeper sell <item> <buyer>}` belief; that
         ; memory is the richest queryable signal until writings
         ; patterns on these documents are wired.
-        (.. receipt sales-record root-npc-knowledge-doc for-sale-listing)
+        (.. sales-record)
+        (receipt (.inherit-bounds document))
+        (root-npc-knowledge-doc (.inherit-bounds document))
+        (for-sale-listing (.inherit-bounds document))
         ; The singleton for-sale REGISTER: one compressed table-doc (writing = a
         ; list_form table of the available premises, one [building] row each) the
         ; house-agency holds. Premises-seekers scan it (table-match) for a match, mint
         ; {?b availability for-sale}, then reason via beliefs.
-        (.. for-sale-listings for-lease-listing lease-agreement)
+        (for-sale-listings (.inherit-bounds document))
+        (for-lease-listing (.inherit-bounds document))
+        (lease-agreement (.inherit-bounds document))
         ; Testamentary document; writing encodes the testator's
         ; goal beliefs about disinheritance / inheritance / expose.
         ; Ruled model: writings encode the heirs' bequest prospects
         ; (future-tense `inherit` per object, states.mon) once engine
         ; future-interval support lands; the death-trigger estate
         ; settlement then realises them per thing.
-        (.. will)))
+        (will (.inherit-bounds document))))
     (fluid
       (.decorations
         (.spatials gripped-by space bounds))
@@ -495,24 +523,24 @@
         ; chloride disinfectant.
         ; conspicuous: every toxin sale goes in the poison register -
         ; the canonical paper trail a careful poisoner avoids.
-        (laudanum (.flags conspicuous))
-        (opium (.flags conspicuous))
-        (digitalis-tincture (.flags conspicuous))
-        (prussic-acid (.flags conspicuous))
-        (chloral-draught (.flags conspicuous))
-        (antimony (.flags conspicuous))
-        (aconite (.flags conspicuous))
-        (belladonna (.flags conspicuous))
-        (chloroform (.flags conspicuous))
-        (corrosive-sublimate (.flags conspicuous))
+        (laudanum (.inherit-bounds toxin) (.flags conspicuous))
+        (opium (.inherit-bounds toxin) (.flags conspicuous))
+        (digitalis-tincture (.inherit-bounds toxin) (.flags conspicuous))
+        (prussic-acid (.inherit-bounds toxin) (.flags conspicuous))
+        (chloral-draught (.inherit-bounds toxin) (.flags conspicuous))
+        (antimony (.inherit-bounds toxin) (.flags conspicuous))
+        (aconite (.inherit-bounds toxin) (.flags conspicuous))
+        (belladonna (.inherit-bounds toxin) (.flags conspicuous))
+        (chloroform (.inherit-bounds toxin) (.flags conspicuous))
+        (corrosive-sublimate (.inherit-bounds toxin) (.flags conspicuous))
         ; Vermin killers / household chemicals - general shop, grocer,
         ; agricultural supplier (purchase, no profession gate). The
         ; classic over-the-counter poisons. white-arsenic=arsenic trioxide
         ; (tasteless rat poison), strychnine=convulsant vermin killer,
         ; oxalic-acid=rust / stain remover mistaken for sugar.
-        (white-arsenic (.flags conspicuous))
-        (strychnine (.flags conspicuous))
-        (oxalic-acid (.flags conspicuous)))
+        (white-arsenic (.inherit-bounds toxin) (.flags conspicuous))
+        (strychnine (.inherit-bounds toxin) (.flags conspicuous))
+        (oxalic-acid (.inherit-bounds toxin) (.flags conspicuous)))
       ; Combustible accelerants. The (flags burn-fuel) flag is what
       ; perpetration's immolate / arson methods key on, not the
       ; parent kind.
@@ -775,7 +803,11 @@
       ; A closed sub-space of a room, a fixture or a prop: never stood in, never a floor.
       (compartment (.composition compartment)
         (hiding-spot-compartment (.flags concealed)
-          (.. floorboard-cache book-cache jewelry-box-lining painting-cache secret-chamber))))
+          (.. secret-chamber)
+          (floorboard-cache (.inherit-bounds compartment))
+          (book-cache (.inherit-bounds compartment))
+          (jewelry-box-lining (.inherit-bounds compartment))
+          (painting-cache (.inherit-bounds compartment)))))
     (exterior-space (.flags exterior-space)
       (.decorations
         (.spatials bounds))

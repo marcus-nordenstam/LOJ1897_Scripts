@@ -163,3 +163,30 @@
 
 ; Every hiding-spot compartment, in a book, a wall or under a floor: room for letters, a book or a ring.
 (define-bounds compartment (radii 0.12 0.05 0.17))
+
+; A holster, the registers a business keeps, the newspaper, and what lies about.
+(define-bounds holster (radii 0.06 0.13 0.03))
+(define-bounds newspaper-document (radii 0.2 0.005 0.3))
+(define-bounds employee-register (radii 0.15 0.02 0.2))
+(define-bounds membership-roll (radii 0.15 0.02 0.2))
+(define-bounds sales-record (radii 0.15 0.02 0.2))
+(define-bounds hotel-register (radii 0.2 0.03 0.25))
+(define-bounds row (radii 0.6 0.1 0.15))
+(define-bounds pile (radii 0.3 0.2 0.3))
+(define-bounds rose (radii 0.03 0.25 0.03))
+
+; Drinks as they are served, and the oils sold by the can.
+(define-bounds porter (radii 0.04 0.075 0.04))
+(define-bounds gin (radii 0.025 0.04 0.025))
+(define-bounds whisky (radii 0.03 0.04 0.03))
+(define-bounds whiskey (radii 0.03 0.04 0.03))
+(define-bounds claret (radii 0.035 0.06 0.035))
+(define-bounds wine (radii 0.035 0.06 0.035))
+(define-bounds coffee (radii 0.045 0.05 0.045))
+(define-bounds tea-drink (radii 0.045 0.04 0.045))
+(define-bounds lemonade (radii 0.035 0.07 0.035))
+(define-bounds water (radii 0.035 0.06 0.035))
+(define-bounds blood (radii 0.2 0.002 0.2))
+(define-bounds lamp-oil (radii 0.05 0.1 0.05))
+(define-bounds kerosene (radii 0.08 0.15 0.08))
+(define-bounds turpentine (radii 0.04 0.1 0.04))
