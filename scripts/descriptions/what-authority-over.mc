@@ -1,3 +1,3 @@
-; One ?child is bound to heed: his master, his mother or his father.
+; One ?child is bound to heed: his master or a parent.
 (define-description <what-authority-over ?child>
-  {?child master|mother|father @o})
+  {?child master|parent @o})

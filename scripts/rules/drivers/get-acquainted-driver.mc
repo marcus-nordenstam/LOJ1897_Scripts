@@ -1,8 +1,8 @@
 ; ----------------------------------------------------------------------------
 ; get-acquainted-driver - a stranger his last reading of the room found (thinks/read-the-room-think.mc:
-; where it costs him nothing, while he is free, once every twenty minutes, and his talk as he joins it) - a
-; man he is not acquainted with, whose name or work he does not know, and has not already tried today - is
-; whom @self gets to know
+; inside a social activity, where it costs him nothing, while he is free, as he joins it, every twenty
+; minutes and as a man joins his talk) - a man he is not acquainted with, whose name or work he does
+; not know, and has not already tried today - is whom @self gets to know
 ; (tasks/get-acquainted-task.mc). One at a time: while he is getting to know a man, he goes on
 ; with him (drivers/go-on-acquainting-driver.mc) and sets out for nobody else; else he sets out to get to
 ; know one the reading found who is still here (acquaint-here): not a man he is averse
