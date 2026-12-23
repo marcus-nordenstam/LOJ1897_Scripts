@@ -1,8 +1,12 @@
 ; morphology.mmorph - Japanese-pack morphology (format: as en/morphology.mmorph). Numbers are kanji
 ; numerals, composed by the japanese style; a clock is said on the twelve-hour dial.
 
-style: japanese
-hundred: 百
+; A number past the table's words is composed: its tens and ones run together (二十四), its
+; hundreds by their count, a one left unsaid (百二十三).
+number-tens: {t}{o}
+number-hundreds: {c}百
+number-hundreds: 1 百
+number-rest: {h}{r}
 
 number 0  = 零
 number 1  = 一
@@ -15,6 +19,14 @@ number 7  = 七
 number 8  = 八
 number 9  = 九
 number 10 = 十
+number 20 = 二十
+number 30 = 三十
+number 40 = 四十
+number 50 = 五十
+number 60 = 六十
+number 70 = 七十
+number 80 = 八十
+number 90 = 九十
 
 clock-say: 0 {h}時
 clock-say: 15 {h}時十五分

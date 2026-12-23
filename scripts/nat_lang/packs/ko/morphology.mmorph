@@ -3,7 +3,8 @@
 ; 세 시), the Sino-Korean words above (minutes: 이십 분). A minute below thirteen that a clock says
 ; is written whole in its clock-say line.
 
-style: swedish
+; A number past the table's words is composed: its tens and ones run together.
+number-tens: {t}{o}
 
 number 0 = 영
 number 1 = 한

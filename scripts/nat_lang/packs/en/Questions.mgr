@@ -20,16 +20,9 @@
 :: elaborated
 .
 
-; Phase 9.5 - PROBE_FOR_DETAIL. The player asks the NPC to elaborate on a
-; topic the NPC has just mentioned (the dialogue session's last-salient-noun
-; carries the canonical referent). The spec form is a single-word echo
-; ("Music?" / "Sports?"), but the matcher's NL preprocessor strips terminal
-; '?' so the bare-noun form can't be distinguished from any other kind
-; reference at the input layer. v1 ships explicit multi-word triggers
-; below; the single-word echo lands when the preprocessor learns to keep
-; terminal '?' as a literal token (TODO in nat_lang.cc::_preprocess_nl_input).
-; All forms route to (formulaic probe <kind>) which the receiver mind's
-; .mc rules pattern-match to drive elaboration.
+; The player asks the NPC to say more of what he just mentioned: "what about music", and the
+; one-word echo "Music?", read in PROBE alone. Each is (formulaic probe <kind>), which the hearer's
+; rules answer by saying more.
 
 "more about $probe-word(KIND)"
 (qs (probe-about $probe-word(KIND)))
@@ -1162,4 +1155,10 @@
 .
 "who $who(PNAME) is"
 (who-is $who(PNAME) ?_I)
+.
+
+; A line of one word asked, "Music?", read in this class alone: the echo asking for more of it.
+:PROBE
+"$probe-word(KIND)"
+(qs (probe-about $probe-word(KIND)))
 .

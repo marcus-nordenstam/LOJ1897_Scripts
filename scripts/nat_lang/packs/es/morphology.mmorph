@@ -1,7 +1,33 @@
 ; morphology.mmorph - Spanish-pack morphology (format: as en/morphology.mmorph).
 
-style: spanish
-hundred: ciento
+; A number past the table's words is composed: its tens and ones joined by "y", a one said "un"
+; ("treinta y un"), its hundreds by their count and the rest after them ("ciento veintitrés").
+number-tens: {t} y {o}
+number-ones: 1 un
+number-hundreds: 1 ciento
+number-hundreds: 2 doscientos
+number-hundreds: 3 trescientos
+number-hundreds: 4 cuatrocientos
+number-hundreds: 5 quinientos
+number-hundreds: 6 seiscientos
+number-hundreds: 7 setecientos
+number-hundreds: 8 ochocientos
+number-hundreds: 9 novecientos
+number-rest: {h} {r}
+; The months, and how a date is written ({d} its day, {m} its month, {y} its year).
+month: 1 enero
+month: 2 febrero
+month: 3 marzo
+month: 4 abril
+month: 5 mayo
+month: 6 junio
+month: 7 julio
+month: 8 agosto
+month: 9 septiembre
+month: 10 octubre
+month: 11 noviembre
+month: 12 diciembre
+date-words: {d} de {m} de {y}
 
 number 0  = cero
 number 1  = uno

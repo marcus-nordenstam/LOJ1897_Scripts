@@ -2,6 +2,9 @@
 ; fuse: svo | japanese | thai | none - how two content relations about one subject are said as one.
 
 fuse:          japanese
+fuse-is:       "です"
+fuse-is-plain: "だ"
+fuse-topic:    "は"
 fuse-and:      "で"
 list-two:      "と"
 list-final:    "、そして"

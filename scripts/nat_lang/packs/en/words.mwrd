@@ -66,3 +66,8 @@ girl-word     | girl | lass :: irish
 boy-word      | boy | lad :: irish
 woman-word    | woman | colleen :: irish
 madam-word    | madam | ma'am :: colloquial
+
+; No one at all, as a denial says it, and anyone after a not (syntax.mrule's <none> and <any>): "he
+; owes nobody", "he does not owe anybody".
+nobody        | nobody | no one | nothing | no-one
+anybody       | anybody | anyone | anything

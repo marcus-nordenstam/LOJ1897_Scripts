@@ -1,5 +1,9 @@
-style: english
-hundred: cent
+; A number past the table's words is composed: its tens and ones hyphened ("vingt-deux"), its
+; hundreds by their count and the rest after them ("cent vingt-deux").
+number-tens: {t}-{o}
+number-hundreds: {c} cent
+number-hundreds: 1 cent
+number-rest: {h} {r}
 
 singular: aux al
 singular: eaux eau

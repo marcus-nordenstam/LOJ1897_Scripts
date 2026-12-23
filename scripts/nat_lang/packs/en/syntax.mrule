@@ -48,6 +48,14 @@ indefinite SLOT-KIND
 possessor NP NP-POSS
 ; The class a slot said as its owner on his own is typed by: "a friend of mine", "of Tom's".
 owner NP-OWNER
+; The words a rule says that no entry gives: the verb <do> says, "did you see him", and <be>, "is he
+; ill"; the asked word <wh-pp> fronts after its preposition, "to whom", read as "to who" too; and the
+; words <none> says, "he owes nobody", and <any>, "he does not owe anybody".
+support do
+copula be
+wh-pp whom who
+none #nobody
+any #anybody
 
 QSP   Q-NP obj  : #asked-who <do> <subj> <verb:base> <rest>         => identify
 QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify  :: elaborated

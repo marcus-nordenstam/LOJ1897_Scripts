@@ -1,7 +1,11 @@
 ; morphology.mmorph - Simplified Chinese pack morphology (format: as en/morphology.mmorph).
 
-style: japanese
-hundred: 百
+; A number past the table's words is composed: its tens and ones run together (二十四), its
+; hundreds by their count, a one left unsaid.
+number-tens: {t}{o}
+number-hundreds: {c}百
+number-hundreds: 1 百
+number-rest: {h}{r}
 possessive: 的
 
 number 0 = 零
@@ -26,6 +30,13 @@ number 26 = 二十六
 number 27 = 二十七
 number 28 = 二十八
 number 29 = 二十九
+number 30 = 三十
+number 40 = 四十
+number 50 = 五十
+number 60 = 六十
+number 70 = 七十
+number 80 = 八十
+number 90 = 九十
 number 32 = 三十二
 number 42 = 四十二
 number 52 = 五十二
