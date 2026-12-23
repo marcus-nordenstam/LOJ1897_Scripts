@@ -157,6 +157,7 @@
   (cond (case (is-a ?activity talk) (or (in-talk ?other ?activity) (hailing-into ?other ?activity)))
         (case (is-a ?activity exchange) (in-list (exchange-men ?activity) ?other))
         (case (is-a ?activity crime-report) (substantial (any {?activity participant ?other})))
+        (case (is-a ?activity impromptu-socializing) (socializing-with ?other ?activity))
         (else (present-at ?other ?activity))))
 
 ; (activity-men ?activity) - the men taking part in ?activity as @self knows them: an exchange's by its
@@ -187,6 +188,17 @@
 ; none for: a customer's (go-drink, buy) where he stands in a building whose kind gives a shift
 ; customers and holds no worker's role there - the shift held at that venue as he knows it, whose
 ; customer's role he takes; else the one he holds a worker's role in; @nothing before he is there.
+; (make-impromptu-socializing ?act ?within) - the impromptu socializing @self's catch-up or tell-gossip ?act
+; makes as it starts when it is part of no activity, kept with its proposal from then on. @nothing within
+; an activity, of which ?act is then a part.
+(define-func make-impromptu-socializing (?act ?within)
+  (flip (is-object ?within) @nothing (share-object (o /invent impromptu-socializing))))
+
+; (socializing-with ?other ?activity) - ?other takes part in the impromptu socializing ?activity: a running
+; catch-up or tell-gossip of @self's is about him and is that activity's own act.
+(define-func socializing-with (?other ?activity)
+  (substantial (any {@self catch-up|tell-gossip ?other} (where (eq (act-activity @o) ?activity)))))
+
 (define-func make-shift (?act ?within)
   (bind (tolerate (spatial @self building)) ?ms-venue)
   (bind (held-role worker) ?ms-shift)
