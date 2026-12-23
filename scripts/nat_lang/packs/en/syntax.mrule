@@ -109,12 +109,14 @@ ST    NP   none : <subj> <verb:fin> <none>                              => denie
 ST    NP   none : <subj> <be> not <pred> <rest>        => denies
 ; A man's kin told by its noun: "Tom's mother is Ada Burton", or the man first, "he is my friend" - a
 ; man the talk has named goes first, never said as a pronoun after the verb; and the terse roster, a
-; name and what it is to him, "Ada Burton, Tom's mother" - no verb, so of now alone.
+; name and what it is to him, "Ada Burton, Tom's mother" - no verb, so of now alone, and a sentence
+; of its own, never a clause among other words (`:: whole`): not "I did not know that Ada Burton, Tom's
+; mother".
 ST    NP   none : <poss> <noun> <be> <rest>              => says
 ST    NP   none : <poss> <noun> <be> not <rest>          => denies
 ST    NP   none : <obj> <be> <poss> <noun>               => says
 ST    NP   none : <obj> <be> not <poss> <noun>           => denies
-ST    NP   none : <rest> ++, <poss> <noun>               => says-now  :: terse
+ST    NP   none : <rest> ++, <poss> <noun>               => says-now  :: terse whole
 
 ; Dialect and sociolect (RULED 2026-12-21): read from anyone, whatever his voice. A form a player
 ; who does not know the dialect would take for a broken sentence is not written ("I'm after seeing

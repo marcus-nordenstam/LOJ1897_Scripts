@@ -42,3 +42,9 @@
 "hers"   ?_third-f   :: agree:f case:independent realize-only .
 "his"    ?_third-m   :: agree:m case:independent realize-only .
 "theirs" ?_third-s   :: agree:pl case:independent realize-only .
+
+; And the subject said again, turned back on him ("she cannot forgive herself"), said only: a
+; lexicon.mlex self slot reads any word of #reflexive (words.mwrd).
+"himself"    ?_third-m   :: agree:m case:reflexive realize-only .
+"herself"    ?_third-f   :: agree:f case:reflexive realize-only .
+"themselves" ?_third-s   :: agree:pl case:reflexive realize-only .

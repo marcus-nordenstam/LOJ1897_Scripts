@@ -33,6 +33,8 @@ does-do       | does | do
 is-was        | is | was
 who-that      | who | that
 person-noun   | man | woman | person
+; The pronouns that turn back on the subject, read in a lexicon.mlex self slot whoever the subject is.
+reflexive     | myself | yourself | himself | herself | themselves | ourselves | yourselves
 
 ; Nouns and verbs the questions vary on.
 job-noun      | trade | occupation | profession | line of work | calling | employment | line | business

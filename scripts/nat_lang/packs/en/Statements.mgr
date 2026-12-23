@@ -89,12 +89,7 @@ $form(FORM)
 ; A man's love, feelings and interests are lexicon.mlex's. Kept here, each for a reason no entry
 ; carries yet: a modal ("cannot abide", "will get over", "can stew over", "cannot help but",
 ; "cannot stomach"), a denied perfect ("hasn't gotten over"), a passive perfect ("has been sorely
-; tried by"), a reflexive whose gender is the subject's ("himself"), and a focus said as the subject
-; of a clause of its own ("covets what he has").
-" $sub-np(NP) thinks highly of himself for $value(NP) "
-<feeling $sub-np(NP) pride $value(NP) /pres>
-:: blunt
-.
+; tried by"), and a focus said as the subject of a clause of its own ("covets what he has").
 " $sub-np(NP) hasn't gotten over $value(NP) "
 <feeling $sub-np(NP) grief $value(NP) /pres>
 :: curt
@@ -114,10 +109,6 @@ $form(FORM)
 " $sub-np(NP) can stew over $value(NP) for all anyone cares "
 <feeling $sub-np(NP) anger $value(NP) /pres>
 :: spiteful
-.
-" $sub-np(NP) cannot forgive himself for $value(NP) "
-<feeling $sub-np(NP) remorse $value(NP) /pres>
-:: flowery deferential
 .
 " $sub-np(NP) cannot help but envy $value(NP) "
 <feeling $sub-np(NP) envy $value(NP) /pres>
