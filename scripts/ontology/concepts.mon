@@ -518,7 +518,13 @@
       ; (make-crime-report, funcs/report.mc), its men its participants, the reporter and the law. His talk
       ; with the law is part of it, as is the walking his reporting takes him on; the law hailing him
       ; first, it is made within their talk, its occasion.
-      (crime-report (.make make-crime-report) (.primary (.role reporter report-crime)) (.allows talk go-to)))
+      (crime-report (.make make-crime-report) (.primary (.role reporter report-crime)) (.allows talk go-to))
+
+      ; Impromptu socializing - a man who meets a friend in the street, taking part in nothing, and stops to
+      ; catch up or to tell him what he has heard: ONE activity his catch-up or tell-gossip makes as it
+      ; starts (make-impromptu-socializing, funcs/activities.mc), the two of them taking part in it while
+      ; that act runs (socializing-with). The talk its hail opens is part of it.
+      (impromptu-socializing (.make make-impromptu-socializing) (.primary catch-up tell-gossip) (.allows talk)))
 
     ; Families - a couple and their children, a mental object in each mind that knows of it,
     ; known by who is in it ({<family> member <person>}). A man holds the family he was born into,

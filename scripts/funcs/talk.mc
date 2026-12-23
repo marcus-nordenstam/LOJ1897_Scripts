@@ -945,13 +945,22 @@
   (and (neq ?known @unknown) (neq ?known @false)))
 
 ; (could-ask ?who ?fact) - @self could ask ?who for ?fact now: a man he has met, wherever he is - one
-; known only by report or imagined can be sought out by nobody - whom he is talking with or may hail,
-; and askable for it.
+; known only by report or imagined can be sought out by nobody - whom he is talking with, or may hail and
+; has not hailed in vain today, and askable for it.
 (define-func could-ask (?who ?fact)
   (and (neq ?who @self)
        (perceived ?who)
-       (or (in-same-talk @self ?who) (open-to-hail ?who))
+       (or (in-same-talk @self ?who) (and (open-to-hail ?who) (not (hailed-in-vain ?who))))
        (askable ?who ?fact)))
+
+; How long a man a hail of @self's failed with goes unhailed for a question.
+(define-const k-hailed-in-vain-days 1)
+
+; (hailed-in-vain ?who) - a hail of @self's of ?who failed within k-hailed-in-vain-days: he rebuffed it,
+; or turned it down.
+(define-func hailed-in-vain (?who)
+  (substantial (any {@self hail ?who /fail /ever}
+                    (where (< (elapsed /days @o) k-hailed-in-vain-days)))))
 
 ; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a content relation with its
 ; interval and its place - and each person, with the line it rests on: (knows ?who ?fact) answers as
@@ -1110,6 +1119,19 @@
         (bind (any /most-substantial {@self hear-news ?friend ? /succ /ever /most-recent}) ?hear)
         (bind (and (is-belief ?part) (is-belief ?hear) (>= (end-time ?hear) (start-time ?part))) ?heard)))
   ?heard)
+
+; (told-me-news ?friend) - in the talk @self shares with ?friend, ?friend has answered a "What is new?" of
+; @self's: two friends who asked each other at once have each told the other.
+(define-func told-me-news (?friend)
+  (bind @false ?tmn-told)
+  (bind (shared-talk ?friend) ?tmn-talk)
+  (if (substantial ?tmn-talk)
+      (then
+        (for-each ?tmn-line (bb-public-read-keys ?tmn-talk bbk-line)
+          (if (and (eq ?tmn-line.subject @self) (asks-news ?tmn-line)
+                   (question-answered ?friend ?tmn-line))
+              (then (bind @true ?tmn-told) (break))))))
+  ?tmn-told)
 
 ; (asked-back-by ?friend ?heard) - the line ?friend asked @self his news back with, in the talk they are in
 ; now, after @self heard his, ?heard: his "And you?" said as the reply to @self's "What is new?"
