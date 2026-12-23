@@ -7,37 +7,37 @@
 "ging zu einer Feier"                 attend .
 "ging in die Kirche"                  attend-church-service .
 "setzte Geld auf etwas"               back .
-"regelte eine private Sache"          break-off .
-"regelte ein Geschäft"                bribe .
+"machte mit jemandem Schluss"         break-off .
+"bestach jemanden"                    bribe .
 "begrub die Toten"                    bury .
 "kaufte ein"                          buy .
 "trug Sachen nach Hause"              carry-home .
 "traf jemanden"                       catch-up .
-"regelte ein Geschäft"                coerce .
+"nötigte jemanden"                    coerce .
 "sammelte die Bewerbungen ein"        collect-applications .
 "schrieb einen Brief"                 confess-letter .
 "fand etwas heraus"                   find-out .
-"regelte eine private Sache"          flirt .
+"flirtete mit jemandem"               flirt .
 "lernte jemanden kennen"              get-acquainted .
 "suchte Arbeit"                       get-job .
 "bekam ein Kind"                      give-birth .
 "fragte herum"                       inquire .
 "stellte Leute vor"                   introduce .
-"regelte ein Geschäft"                kill .
+"tötete jemanden"                     kill .
 "sprach mit jemandem"                 attend-talk .
 "brachte den Toten weg"               convey-corpse .
 "ging weiter"                         cross .
-"regelte ein Geschäft"                denounce .
+"zeigte jemanden an"                  denounce .
 "regelte das Erbe"                    disinherit .
 "entließ einen Mann"                  dismiss .
-"regelte eine private Sache"          divorce .
+"ließ sich scheiden"                  divorce .
 "schrieb ein Urteil"                  draft-verdict .
 "aß"                                  eat .
 "verließ das Land"                    emigrate .
 "ging hinein"                         enter-building .
 "ging hinein"                         enter-room .
 "ging hinein"                         enter-room-kind .
-"regelte ein Geschäft"                expose .
+"stellte jemanden bloß"               expose .
 "geriet in eine Schlägerei"           fight .
 "suchte ein Gebäude"                  find-building .
 "suchte jemanden"                     find-person .
@@ -52,10 +52,10 @@
 "ging ins Bett"                       go-to-bed .
 "sprach jemanden an"                  hail .
 "stellte einen Mann ein"              hire-applicant .
-"regelte ein Geschäft"                hire-assassin .
-"regelte ein Geschäft"                hire-procure .
-"regelte ein Geschäft"                humiliate .
-"regelte ein Geschäft"                hurt .
+"heuerte einen Mörder an"             hire-assassin .
+"heuerte jemanden an, etwas zu besorgen" hire-procure .
+"demütigte jemanden"                  humiliate .
+"verletzte jemanden"                  hurt .
 "lud einen Gast ein"                  invite-guest .
 "ging zur Schule"                     matriculate .
 "öffnete den Laden"                   open-till .
@@ -65,7 +65,7 @@
 "hängte eine Anzeige aus"             post-ad .
 "schrieb eine Bewerbung"              prepare-application .
 "sorgte für das Personal"             promote-staff .
-"regelte eine private Sache"          propose-marriage .
+"machte einen Heiratsantrag"          propose-marriage .
 "füllte den Laden auf"                provision .
 "legte etwas weg"                     put .
 "werkelte im Haus"                    putter .
@@ -81,21 +81,21 @@
 "ruhte aus"                           rest .
 "ging zur Ruhe"                       retire .
 "ging"                                say-goodbye .
-"regelte eine private Sache"          seduce .
+"verführte jemanden"                  seduce .
 "fragte nach einem Darlehen"          seek-loan .
 "schickte einen Brief ab"             send-mail .
 "führte den Haushalt"                 set-mealtimes .
-"regelte ein Geschäft"                shoot .
+"schoss auf jemanden"                 shoot .
 "wechselte ein paar Worte"            smalltalk .
 "sorgte für einen Schützling"         sponsor .
 "blätterte in ein paar Papieren"      stack-browse .
 "nahm ein paar Papiere"               stack-take .
-"regelte ein Geschäft"                steal .
+"stahl etwas"                         steal .
 "füllte die Speisekammer auf"         stock-larder .
-"regelte ein Geschäft"                strangle .
+"erwürgte jemanden"                   strangle .
 "nahm etwas"                          take .
 "nahm die Bewerbungen"                take-applications .
-"regelte eine private Sache"          take-lover .
+"fing eine Affäre an"                 take-lover .
 "holte die Briefe"                    take-my-letters .
 "machte Inventur"                     take-stock .
 "sprach mit jemandem"                 take-up .

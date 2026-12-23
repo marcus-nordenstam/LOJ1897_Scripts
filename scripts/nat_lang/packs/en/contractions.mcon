@@ -7,7 +7,8 @@
 ; are one question; what an NPC says is contracted to its first contraction.
 ; `:: mid-clause` contracts it only with a word after it ("I know who he is");
 ; `:: parse-only` is read and never said; `:: not-before:<word>` is never said
-; before that word, read either way ("who is it that you owe"). Only words
+; before that word, read either way ("who is it that you owe", "I have to go", "all there is to
+; it"). Only words
 ; whose 's can never be a possessive are listed - "John's" stays a possessive.
 ; -----------------------------------------------------------------------------
 
@@ -18,7 +19,7 @@ how is    | how's :: parse-only
 when is   | when's :: parse-only
 why is    | why's :: parse-only
 that is   | that's :: mid-clause
-there is  | there's :: mid-clause
+there is  | there's :: mid-clause not-before:to
 here is   | here's :: mid-clause
 it is     | it's :: mid-clause
 he is     | he's :: mid-clause
@@ -32,10 +33,10 @@ what are  | what're :: parse-only
 who are   | who're :: parse-only
 where are | where're :: parse-only
 
-i have    | i've :: mid-clause
-you have  | you've :: mid-clause
-we have   | we've :: mid-clause
-they have | they've :: mid-clause
+i have    | i've :: mid-clause not-before:to
+you have  | you've :: mid-clause not-before:to
+we have   | we've :: mid-clause not-before:to
+they have | they've :: mid-clause not-before:to
 
 i will    | i'll :: mid-clause
 you will  | you'll :: mid-clause

@@ -9,37 +9,37 @@
 "모임에 갔어요"                    attend .
 "예배에 갔어요"                    attend-church-service .
 "뭔가에 돈을 걸었어요"             back .
-"개인적인 일을 처리했어요"         break-off .
-"거래를 좀 했어요"                 bribe .
+"누군가와 헤어졌어요"            break-off .
+"누군가에게 뇌물을 줬어요"             bribe .
 "죽은 사람을 묻었어요"             bury .
 "장을 봤어요"                      buy .
 "물건을 집으로 날랐어요"           carry-home .
 "누굴 좀 만났어요"                 catch-up .
-"거래를 좀 했어요"                 coerce .
+"누군가를 협박했어요"                coerce .
 "지원서들을 모았어요"              collect-applications .
 "편지를 썼어요"                    confess-letter .
 "뭘 좀 알아봤어요"                 find-out .
-"개인적인 일을 처리했어요"         flirt .
+"누군가에게 추파를 던졌어요"        flirt .
 "누구랑 안면을 텄어요"             get-acquainted .
 "일자리를 찾았어요"                get-job .
 "아이를 낳았어요"                  give-birth .
 "이것저것 물어봤어요"              inquire .
 "사람들을 소개했어요"              introduce .
-"거래를 좀 했어요"                 kill .
+"누군가를 죽였어요"                 kill .
 "누군가와 이야기를 나눴어요"       attend-talk .
 "시신을 옮겼어요"                  convey-corpse .
 "길을 건넜어요"                    cross .
-"거래를 좀 했어요"                 denounce .
+"누군가를 고발했어요"                denounce .
 "집안일을 정리했어요"              disinherit .
 "사람을 하나 내보냈어요"           dismiss .
-"개인적인 일을 처리했어요"         divorce .
+"이혼했어요"                 divorce .
 "판결문을 썼어요"                  draft-verdict .
 "밥을 먹었어요"                    eat .
 "나라를 떠났어요"                  emigrate .
 "건물 안으로 들어갔어요"           enter-building .
 "안으로 들어갔어요"                enter-room .
 "방에 들어갔어요"                  enter-room-kind .
-"거래를 좀 했어요"                 expose .
+"누군가의 비밀을 폭로했어요"            expose .
 "싸움에 휘말렸어요"                fight .
 "어떤 곳을 찾아다녔어요"           find-building .
 "누구를 찾아다녔어요"              find-person .
@@ -54,10 +54,10 @@
 "잠자리에 들었어요"                go-to-bed .
 "누구를 불러 세웠어요"             hail .
 "사람을 하나 고용했어요"           hire-applicant .
-"거래를 좀 했어요"                 hire-assassin .
-"거래를 좀 했어요"                 hire-procure .
-"거래를 좀 했어요"                 humiliate .
-"거래를 좀 했어요"                 hurt .
+"살인청부업자를 고용했어요"             hire-assassin .
+"사람을 시켜 뭘 좀 구했어요"           hire-procure .
+"누군가에게 망신을 줬어요"             humiliate .
+"누군가를 다치게 했어요"              hurt .
 "손님을 초대했어요"                invite-guest .
 "학교에 입학했어요"                matriculate .
 "가게 문을 열었어요"               open-till .
@@ -67,7 +67,7 @@
 "광고를 붙였어요"                  post-ad .
 "지원서를 썼어요"                  prepare-application .
 "직원들을 챙겼어요"                promote-staff .
-"개인적인 일을 처리했어요"         propose-marriage .
+"청혼했어요"                 propose-marriage .
 "가게에 물건을 채웠어요"           provision .
 "뭘 좀 넣어 뒀어요"                put .
 "집안일을 좀 했어요"               putter .
@@ -83,21 +83,21 @@
 "쉬었어요"                         rest .
 "자리를 떴어요"                    retire .
 "작별 인사를 했어요"               say-goodbye .
-"개인적인 일을 처리했어요"         seduce .
+"누군가를 유혹했어요"            seduce .
 "돈을 빌리러 다녔어요"             seek-loan .
 "편지를 부쳤어요"                  send-mail .
 "집안 살림을 챙겼어요"             set-mealtimes .
-"거래를 좀 했어요"                 shoot .
+"누군가를 쐈어요"                  shoot .
 "몇 마디 나눴어요"                 smalltalk .
 "돌봐 주는 사람을 챙겼어요"        sponsor .
 "서류 더미를 뒤적였어요"           stack-browse .
 "서류를 몇 장 가져왔어요"          stack-take .
-"거래를 좀 했어요"                 steal .
+"뭘 좀 훔쳤어요"                  steal .
 "찬장을 채웠어요"                  stock-larder .
-"거래를 좀 했어요"                 strangle .
+"누군가의 목을 졸랐어요"              strangle .
 "뭘 좀 집었어요"                   take .
 "지원서들을 받았어요"              take-applications .
-"개인적인 일을 처리했어요"         take-lover .
+"애인을 만들었어요"             take-lover .
 "편지를 찾아왔어요"                take-my-letters .
 "재고를 조사했어요"                take-stock .
 "누군가와 이야기를 나눴어요"       take-up .

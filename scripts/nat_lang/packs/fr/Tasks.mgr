@@ -7,37 +7,37 @@
 "assisté à une réception"         attend .
 "assisté à la messe"              attend-church-service .
 "parié de l'argent"               back .
-"réglé une affaire privée"        break-off .
-"réglé une affaire"               bribe .
+"rompu avec quelqu'un"            break-off .
+"soudoyé quelqu'un"               bribe .
 "enterré les morts"               bury .
 "fait des courses"                buy .
 "rapporté des affaires"          carry-home .
 "retrouvé quelqu'un"              catch-up .
-"réglé une affaire"               coerce .
+"contraint quelqu'un"             coerce .
 "rassemblé les candidatures"      collect-applications .
 "écrit une lettre"                confess-letter .
 "cherché à savoir quelque chose"  find-out .
-"réglé une affaire privée"        flirt .
+"flirté avec quelqu'un"           flirt .
 "fait la connaissance de quelqu'un" get-acquainted .
 "cherché du travail"              get-job .
 "mis un enfant au monde"          give-birth .
 "pris des renseignements"         inquire .
 "fait des présentations"          introduce .
-"réglé une affaire"               kill .
+"tué quelqu'un"                   kill .
 "parlé avec quelqu'un"            attend-talk .
 "emporté le mort"                 convey-corpse .
 "traversé"                        cross .
-"réglé une affaire"               denounce .
+"dénoncé quelqu'un"               denounce .
 "réglé une succession"            disinherit .
 "renvoyé un homme"                dismiss .
-"réglé une affaire privée"        divorce .
+"divorcé"                         divorce .
 "rédigé un verdict"               draft-verdict .
 "mangé"                           eat .
 "quitté le pays"                  emigrate .
 "gagné l'intérieur"               enter-building .
 "franchi la porte"                enter-room .
 "franchi une porte"               enter-room-kind .
-"réglé une affaire"               expose .
+"démasqué quelqu'un"              expose .
 "pris part à une bagarre"         fight .
 "cherché un endroit"              find-building .
 "cherché quelqu'un"               find-person .
@@ -52,10 +52,10 @@
 "terminé la journée"              go-to-bed .
 "salué quelqu'un"                 hail .
 "embauché un homme"               hire-applicant .
-"réglé une affaire"               hire-assassin .
-"réglé une affaire"               hire-procure .
-"réglé une affaire"               humiliate .
-"réglé une affaire"               hurt .
+"engagé un assassin"              hire-assassin .
+"engagé quelqu'un pour se procurer quelque chose" hire-procure .
+"humilié quelqu'un"               humiliate .
+"blessé quelqu'un"                hurt .
 "invité quelqu'un"                invite-guest .
 "fait une inscription à l'école"  matriculate .
 "ouvert la boutique"              open-till .
@@ -65,7 +65,7 @@
 "affiché une annonce"             post-ad .
 "rédigé une candidature"          prepare-application .
 "veillé sur le personnel"         promote-staff .
-"réglé une affaire privée"        propose-marriage .
+"fait une demande en mariage"     propose-marriage .
 "approvisionné la boutique"       provision .
 "rangé quelque chose"             put .
 "bricolé à la maison"             putter .
@@ -81,21 +81,21 @@
 "pris du repos"                   rest .
 "cessé de travailler"             retire .
 "pris congé"                      say-goodbye .
-"réglé une affaire privée"        seduce .
+"séduit quelqu'un"                seduce .
 "demandé un prêt"                 seek-loan .
 "posté une lettre"                send-mail .
 "tenu la maison"                  set-mealtimes .
-"réglé une affaire"               shoot .
+"tiré sur quelqu'un"              shoot .
 "échangé quelques mots"           smalltalk .
 "pris soin d'un protégé"          sponsor .
 "feuilleté des papiers"           stack-browse .
 "pris des papiers"                stack-take .
-"réglé une affaire"               steal .
+"volé quelque chose"              steal .
 "rempli le garde-manger"          stock-larder .
-"réglé une affaire"               strangle .
+"étranglé quelqu'un"              strangle .
 "pris quelque chose"              take .
 "pris les candidatures"           take-applications .
-"réglé une affaire privée"        take-lover .
+"pris un amant"                   take-lover .
 "pris le courrier"                take-my-letters .
 "fait l'inventaire"               take-stock .
 "parlé avec quelqu'un"            take-up .

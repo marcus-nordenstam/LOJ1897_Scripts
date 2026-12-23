@@ -11,37 +11,37 @@
 "gick på en tillställning"        attend .
 "gick i kyrkan"                   attend-church-service .
 "satsade pengar på något"         back .
-"ordnade en privat sak"           break-off .
-"ordnade en affär"                bribe .
+"gjorde slut med någon"           break-off .
+"mutade någon"                    bribe .
 "begravde de döda"                bury .
 "handlade"                        buy .
 "bar hem saker"                   carry-home .
 "träffade någon"                  catch-up .
-"ordnade en affär"                coerce .
+"tvingade någon"                  coerce .
 "samlade in ansökningarna"        collect-applications .
 "skrev ett brev"                  confess-letter .
 "tog reda på något"               find-out .
-"ordnade en privat sak"           flirt .
+"flörtade med någon"              flirt .
 "lärde känna någon"               get-acquainted .
 "sökte arbete"                    get-job .
 "födde barn"                      give-birth .
 "hörde sig för"                   inquire .
 "presenterade folk"               introduce .
-"ordnade en affär"                kill .
+"dödade någon"                    kill .
 "pratade med någon"               attend-talk .
 "tog hand om de döda"             convey-corpse .
 "gick vidare"                     cross .
-"ordnade en affär"                denounce .
+"angav någon"                     denounce .
 "ordnade sina affärer"            disinherit .
 "avskedade en man"                dismiss .
-"ordnade en privat sak"           divorce .
+"skilde sig"                      divorce .
 "skrev ett utslag"                draft-verdict .
 "åt"                              eat .
 "lämnade landet"                  emigrate .
 "gick inomhus"                    enter-building .
 "gick in"                         enter-room .
 "gick in"                         enter-room-kind .
-"ordnade en affär"                expose .
+"avslöjade någon"                 expose .
 "hamnade i bråk"                  fight .
 "letade efter ett ställe"         find-building .
 "letade efter någon"              find-person .
@@ -56,10 +56,10 @@
 "gick och lade sig"               go-to-bed .
 "hälsade på någon"                hail .
 "anställde en man"                hire-applicant .
-"ordnade en affär"                hire-assassin .
-"ordnade en affär"                hire-procure .
-"ordnade en affär"                humiliate .
-"ordnade en affär"                hurt .
+"lejde en mördare"                hire-assassin .
+"lejde någon att skaffa något"    hire-procure .
+"förödmjukade någon"              humiliate .
+"skadade någon"                   hurt .
 "bjöd en gäst"                    invite-guest .
 "skrev in sig i skolan"           matriculate .
 "öppnade butiken"                 open-till .
@@ -69,7 +69,7 @@
 "satte upp en annons"             post-ad .
 "skrev en ansökan"                prepare-application .
 "tog hand om personalen"          promote-staff .
-"ordnade en privat sak"           propose-marriage .
+"friade till någon"               propose-marriage .
 "fyllde på butiken"               provision .
 "lade undan något"                put .
 "pysslade i huset"                putter .
@@ -85,21 +85,21 @@
 "vilade"                          rest .
 "drog sig tillbaka"               retire .
 "gick"                            say-goodbye .
-"ordnade en privat sak"           seduce .
+"förförde någon"                  seduce .
 "ordnade med ett lån"             seek-loan .
 "postade ett brev"                send-mail .
 "skötte hushållet"                set-mealtimes .
-"ordnade en affär"                shoot .
+"sköt på någon"                   shoot .
 "växlade några ord"               smalltalk .
 "tog hand om en skyddsling"       sponsor .
 "bläddrade i några papper"        stack-browse .
 "tog några papper"                stack-take .
-"ordnade en affär"                steal .
+"stal något"                      steal .
 "fyllde på skafferiet"            stock-larder .
-"ordnade en affär"                strangle .
+"ströp någon"                     strangle .
 "tog något"                       take .
 "tog ansökningarna"               take-applications .
-"ordnade en privat sak"           take-lover .
+"skaffade en älskare"             take-lover .
 "hämtade brev"                    take-my-letters .
 "inventerade"                     take-stock .
 "pratade med någon"               take-up .

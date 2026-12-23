@@ -161,6 +161,22 @@ verb say     {SAY}    subj:subject  colon:"++:"  obj:target:MSG                 
 ; A threat's acts: its terms read them in the mood they ask, "I'll expose you unless you pay me".
 verb pay     {pay}     subj:subject  obj:target  :: deed
 verb expose  {expose}  subj:subject  obj:target  :: deed
+; A harm done to a man, and a private matter with one, said of him: "she strangled Henri", "he
+; flirted with Agnes". Its task says it with no one named.
+verb strangle  {strangle}   subj:subject  obj:target  :: deed
+verb shoot     {shoot}      subj:subject  obj:target  :: deed
+verb bribe     {bribe}      subj:subject  obj:target  :: deed
+verb coerce    {coerce}     subj:subject  obj:target  :: deed
+verb denounce  {denounce}   subj:subject  obj:target  :: deed
+verb humiliate {humiliate}  subj:subject  obj:target  :: deed
+verb hurt      {hurt}       subj:subject  obj:target  :: deed
+verb seduce    {seduce}     subj:subject  obj:target  :: deed
+verb divorce   {divorce}    subj:subject  obj:target  :: deed
+verb flirt     {flirt}      subj:subject  with:target  :: deed
+verb break  {break-off}  subj:subject  obj:"it off"  with:target  :: deed
+verb propose  {propose-marriage}  subj:subject  obj:"marriage"  to:target  :: deed
+verb take     {take-lover}        subj:subject  obj:target  as:"as a lover"   :: deed
+verb hire     {hire-assassin}     subj:subject  obj:"a man to kill"  obj2:target  :: deed
 ; What a man has, and a child she carries: "you own this knife", "she is pregnant by him". Not wear,
 ; which a put-on episode lowers to: "when did she put the hat on" is Questions.mgr's.
 verb own       {own}          subj:subject  obj:target
@@ -379,9 +395,9 @@ pred "none too careful with money" {prudence=fair}   subj:subject
 pred "reckless with money"         {prudence=lax}    subj:subject
 
 ; Tasks: the words an act label is said by, its verb in the form each task class of syntax.mrule
-; says it in - "letting a property" under way, "let a property" done, "let a property" due. A task
-; that should not be named aloud says what it sees to plainly. Tasks.mgr holds those said otherwise
-; in each form ("on the way", "set off", "be off").
+; says it in - "letting a property" under way, "let a property" done, "let a property" due. A task is
+; said as what it is: whether a man owns to it is his reasoning's to choose, never these words'.
+; Tasks.mgr holds those said otherwise in each form ("on the way", "set off", "be off").
 task let      "a property"               LET
 task take     "up a post"                accept-job-offer
 task get      "hold of something"        acquire
@@ -390,34 +406,34 @@ task arrange  "a match"                  arrange-match
 task keep     "an engagement"            attend
 task go       "to church"                attend-church-service
 task back     "a venture"                back
-task see      "to a private matter"      break-off
-task see      "to some business"         bribe
+task break    "it off with someone"      break-off
+task bribe    "someone"                  bribe
 task bury     "the dead"                 bury
 task do       "the shopping"             buy
 task carry    "things home"              carry-home
 task catch    "up with someone"          catch-up
-task see      "to some business"         coerce
+task coerce   "someone"                  coerce
 task collect  "the applications"         collect-applications
 task write    "a letter"                 confess-letter
 task find     "something out"            find-out
-task see      "to a private matter"      flirt
+task flirt    "with someone"             flirt
 task get      "acquainted with someone"  get-acquainted
 task look     "for work"                 get-job
 task give     "birth"                    give-birth
 task make     "inquiries"                inquire
 task make     "introductions"            introduce
-task see      "to some business"         kill
+task kill     "someone"                  kill
 task see      "to the dead"              convey-corpse
-task see      "to some business"         denounce
+task denounce "someone"                  denounce
 task dismiss  "a man"                    dismiss
-task see      "to a private matter"      divorce
+task get      "a divorce"                divorce
 task draft    "a verdict"                draft-verdict
 task have     "a meal"                   eat
 task leave    "the country"              emigrate
 task go       "indoors"                  enter-building
 task go       "in"                       enter-room
 task go       "in"                       enter-room-kind
-task see      "to some business"         expose
+task expose   "someone"                  expose
 task gamble   ""                         gamble
 task fetch    "something"                get
 task hand     "something over"           give
@@ -425,10 +441,10 @@ task take     "alms to the church"       give-charity
 task go       "for a drink"              go-drink
 task go       "to bed"                   go-to-bed
 task take     "a man on"                 hire-applicant
-task see      "to some business"         hire-assassin
-task see      "to some business"         hire-procure
-task see      "to some business"         humiliate
-task see      "to some business"         hurt
+task hire     "an assassin"              hire-assassin
+task hire     "someone to get something" hire-procure
+task humiliate "someone"                  humiliate
+task hurt     "someone"                  hurt
 task invite   "a guest"                  invite-guest
 task enrol    "at school"                matriculate
 task open     "the shop"                 open-till
@@ -437,7 +453,7 @@ task plan     "a gathering"              plan-occasion
 task post     "an advertisement"         post-ad
 task prepare  "an application"           prepare-application
 task see      "to the staff"             promote-staff
-task see      "to a private matter"      propose-marriage
+task propose  "marriage"                 propose-marriage
 task stock    "the shop"                 provision
 task put      "something away"           put
 task read     "a document"               read-doc
@@ -451,21 +467,21 @@ task answer   "someone"                  respond
 task rest     ""                         rest
 task retire   ""                         retire
 task leave    ""                         say-goodbye
-task see      "to a private matter"      seduce
+task seduce   "someone"                  seduce
 task see      "about a loan"             seek-loan
 task post     "a letter"                 send-mail
 task see      "to the household"         set-mealtimes
-task see      "to some business"         shoot
+task shoot    "someone"                  shoot
 task pass     "the time of day"          smalltalk
 task see      "to a protege"             sponsor
 task look     "through some papers"      stack-browse
 task take     "some papers"              stack-take
-task see      "to some business"         steal
+task steal    "something"                steal
 task stock    "the larder"               stock-larder
-task see      "to some business"         strangle
+task strangle "someone"                  strangle
 task take     "something"                take
 task take     "the applications"         take-applications
-task see      "to a private matter"      take-lover
+task take     "a lover"                  take-lover
 task take     "stock"                    take-stock
 task pass     "on some news"             tell-gossip
 task get      "married"                  wed

@@ -9,37 +9,37 @@
 "en una celebración"              attend .
 "en misa"                         attend-church-service .
 "apostando dinero"                back .
-"con un asunto privado"           break-off .
-"con un negocio"                  bribe .
+"rompiendo con alguien"           break-off .
+"sobornando a alguien"            bribe .
 "enterrando a los muertos"        bury .
 "de compras"                      buy .
 "llevando cosas a casa"           carry-home .
 "viendo a alguien"                catch-up .
-"con un negocio"                  coerce .
+"coaccionando a alguien"          coerce .
 "recogiendo las solicitudes"      collect-applications .
 "escribiendo una carta"           confess-letter .
 "averiguando algo"                find-out .
-"con un asunto privado"           flirt .
+"coqueteando con alguien"         flirt .
 "conociendo a alguien"            get-acquainted .
 "buscando trabajo"                get-job .
 "dando a luz"                     give-birth .
 "haciendo preguntas"              inquire .
 "presentando a unos conocidos"    introduce .
-"con un negocio"                  kill .
+"matando a alguien"               kill .
 "hablando con alguien"            attend-talk .
 "llevando a un difunto"           convey-corpse .
 "de paso"                         cross .
-"con un negocio"                  denounce .
+"denunciando a alguien"           denounce .
 "arreglando la herencia"          disinherit .
 "despidiendo a un hombre"         dismiss .
-"con un asunto privado"           divorce .
+"divorciándose"                   divorce .
 "redactando un veredicto"         draft-verdict .
 "comiendo"                        eat .
 "preparando el viaje para emigrar" emigrate .
 "entrando en un edificio"         enter-building .
 "entrando"                        enter-room .
 "entrando"                        enter-room-kind .
-"con un negocio"                  expose .
+"desenmascarando a alguien"       expose .
 "metido en una pelea"             fight .
 "buscando un sitio"               find-building .
 "buscando a alguien"              find-person .
@@ -54,10 +54,10 @@
 "en la cama"                      go-to-bed .
 "saludando a alguien"             hail .
 "contratando a un hombre"         hire-applicant .
-"con un negocio"                  hire-assassin .
-"con un negocio"                  hire-procure .
-"con un negocio"                  humiliate .
-"con un negocio"                  hurt .
+"contratando a un asesino"        hire-assassin .
+"contratando a alguien para conseguir algo" hire-procure .
+"humillando a alguien"            humiliate .
+"hiriendo a alguien"              hurt .
 "invitando a un huésped"          invite-guest .
 "haciendo la matrícula"    matriculate .
 "abriendo la tienda"              open-till .
@@ -67,7 +67,7 @@
 "poniendo un anuncio"             post-ad .
 "escribiendo una solicitud"       prepare-application .
 "atendiendo al personal"          promote-staff .
-"con un asunto privado"           propose-marriage .
+"pidiendo matrimonio"             propose-marriage .
 "abasteciendo la tienda"          provision .
 "guardando algo"                  put .
 "haciendo cosas en casa"          putter .
@@ -83,21 +83,21 @@
 "descansando"                     rest .
 "a solas"                        retire .
 "despidiendo a alguien"               say-goodbye .
-"con un asunto privado"           seduce .
+"seduciendo a alguien"            seduce .
 "pidiendo un préstamo"            seek-loan .
 "echando una carta al correo"     send-mail .
 "llevando la casa"                set-mealtimes .
-"con un negocio"                  shoot .
+"disparando a alguien"            shoot .
 "charlando un rato"               smalltalk .
 "cuidando de un protegido"        sponsor .
 "hojeando unos papeles"           stack-browse .
 "recogiendo unos papeles"         stack-take .
-"con un negocio"                  steal .
+"robando algo"                    steal .
 "llenando la despensa"            stock-larder .
-"con un negocio"                  strangle .
+"estrangulando a alguien"         strangle .
 "recogiendo algo"                 take .
 "recogiendo las solicitudes"      take-applications .
-"con un asunto privado"           take-lover .
+"teniendo una aventura"           take-lover .
 "recogiendo las cartas"           take-my-letters .
 "haciendo inventario"             take-stock .
 "hablando con alguien"            take-up .
