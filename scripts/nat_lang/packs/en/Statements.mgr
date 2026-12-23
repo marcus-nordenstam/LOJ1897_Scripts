@@ -258,31 +258,24 @@ $form(FORM)
 :: parse-only
 .
 
-; WHEREABOUTS - where a man was, the act he was at there untold: {him @unknown @unknown /at the Red Lion}.
-; Seen there is there.
-" $who(NP) $verb(VERB|be) $where(AT-PLACE) $when(WHEN) "
-{$who(NP) /(riders $verb(VERB|be)) @unknown @unknown /(at $where(AT-PLACE)) /(during $when(WHEN))}
-.
-" $who(NP) $verb(VERB|be) $where(AT-PLACE) "
-{$who(NP) /(riders $verb(VERB|be)) @unknown @unknown /(at $where(AT-PLACE))}
-.
-" $who(NP) $verb(VERB|be) not $where(AT-PLACE) $when(WHEN) "
-{$who(NP) /(riders $verb(VERB|be)) /not @unknown @unknown /(at $where(AT-PLACE)) /(during $when(WHEN))}
-.
-" $who(NP) $verb(VERB|be) not $where(AT-PLACE) "
-{$who(NP) /(riders $verb(VERB|be)) /not @unknown @unknown /(at $where(AT-PLACE))}
-.
+; WHEREABOUTS - where a man was, the act he was at there untold: {him be @unknown /at the Red Lion}, the
+; lexicon's be entry ("he was at the Red Lion last night"). Seen there is there, read and never said:
+; "someone saw him there" would tell of a witness nobody named.
 " $who(NP) $verb(VERB|be) seen $where(AT-PLACE) $when(WHEN) "
-{$who(NP) /(riders $verb(VERB|be)) @unknown @unknown /(at $where(AT-PLACE)) /(during $when(WHEN))}
+{$who(NP) /(riders $verb(VERB|be)) be @unknown /(at $where(AT-PLACE)) /(during $when(WHEN))}
+:: parse-only
 .
 " $who(NP) $verb(VERB|be) seen $where(AT-PLACE) "
-{$who(NP) /(riders $verb(VERB|be)) @unknown @unknown /(at $where(AT-PLACE))}
+{$who(NP) /(riders $verb(VERB|be)) be @unknown /(at $where(AT-PLACE))}
+:: parse-only
 .
 " someone $verb(VERB|see) $who(NP|/object) $where(AT-PLACE) $when(WHEN) "
-{$who(NP) /(riders $verb(VERB|see)) @unknown @unknown /(at $where(AT-PLACE)) /(during $when(WHEN))}
+{$who(NP) /(riders $verb(VERB|see)) be @unknown /(at $where(AT-PLACE)) /(during $when(WHEN))}
+:: parse-only
 .
 " someone $verb(VERB|see) $who(NP|/object) $where(AT-PLACE) "
-{$who(NP) /(riders $verb(VERB|see)) @unknown @unknown /(at $where(AT-PLACE))}
+{$who(NP) /(riders $verb(VERB|see)) be @unknown /(at $where(AT-PLACE))}
+:: parse-only
 .
 
 ; EVIDENCE - what a thing tells (deception plan, "Evidence in talk"). A find whose finder nobody says

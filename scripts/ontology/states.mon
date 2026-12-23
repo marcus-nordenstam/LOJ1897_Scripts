@@ -12,10 +12,17 @@
 ; `frequent` is the whereabouts-HABIT summary, minted by the habit tally (a per-mind
 ; count of where a man spends each part of his day, read off the `space` spatial label's
 ; (theme frequent) in spatials.mon) as one ongoing {X frequent <place>} gist - "X habitually
-; goes to <place>". Whereabouts are spatial memories, never beliefs, so no belief fuse
+; goes to <place>". Whereabouts seen are spatial memories, never beliefs, so no belief fuse
 ; folds into it. Behavioural, not a physical state; unconstrained target, non-excl (many
 ; places over overlapping spans). Must differ from `space` (`space` is @excl).
 (.state frequent (.sub ^human) (.tar ?) (.aux part-of-day) (.describe-in haunts))
+
+; `be` is a whereabouts TOLD: {X be @unknown /(at <place>) /(during <time>)}, "I was at the Red
+; Lion last night", what he was doing there @unknown. Only a line mints it - a statement heard, a
+; "where were you" answered - never what a man sees, which his spatial memory holds. A question of where he was asks
+; any episode of his there ({X ? ? /(at ..)}), so it finds this and his acts alike. Its episodes fold
+; with those of the same place alone.
+(.state be (.sub ^human) (.flags episodic whereabouts))
 
 ; avoid: a held aversive state w.r.t. an embedded task pattern,
 ; a substance, a person, a place, or any other symbol. Composes

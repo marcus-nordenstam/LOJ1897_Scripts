@@ -17,7 +17,10 @@
 ;       after the verb in the lexicon's order, the asked one left standing - its preposition
 ;       stranded - unless <wh-pp> fronted it; <noun> a noun's words and <poss> the one it is
 ;       of, a possessive hole of <np-class>; <at> the content relation's place, said by the class
-;       the `place` line names, the rule laid with it and without; <obj> the object said where the subject stands, in its case
+;       the `place` line names, the rule laid with it and without; <when> the time it held
+;       during, read by the class the `when` line names, the rule laid with it and without and
+;       the timed way read and never said ("I was at the Red Lion last night" - a time NPCs tell
+;       is said by the message it rides in); <obj> the object said where the subject stands, in its case
 ;       and <verb:part> the participle, a passive's. A rule that says no <subj> and asks none
 ;       leaves the subject unsaid: "was Walter killed", "did somebody kill Walter"; <none> says
 ;       the object as no one at all, and <any> as anyone after a not, open in what it composes:
@@ -39,9 +42,11 @@ ask said      "R"  pres=/past  past=/past
 ask says-now  "R"  pres=/pres
 ask one       "(o C)"  pres=/pres
 
-; The class a content relation's place is said in, where a rule writes <at>: "at the Red Lion"; and
-; the one a bare kind standing in a slot is said in, as one of its kind: "a lamp", "someone".
+; The class a content relation's place is said in, where a rule writes <at>: "at the Red Lion"; the
+; one the time a rule's <when> reads is read in: "last night"; and the one a bare kind standing in a
+; slot is said in, as one of its kind: "a lamp", "someone".
 place AT-PLACE
+when WHEN
 indefinite SLOT-KIND
 ; The class a <poss> piece's possessor is read in, by the rule's noun phrase class: a statement's
 ; "Tom's", "your". A question's rules read it in POSS, their own.
@@ -101,14 +106,14 @@ EMBQ  POSS obj  : who <poss> <noun> <be>                               => identi
 QSP   POSS obj  : what might <poss> <noun> be                          => value  :: parse-only
 QSP   POSS obj  : [and|] <poss> <noun> <be>                            => value  :: parse-only
 QSP   Q-NP none : #has-have <subj> <verb:part> <rest>                 => whether  :: parse-only
-ST    NP   none : <subj> <verb:fin> <rest> <at>                        => says
-ST    NP   none : <subj> <be> <pred> <rest> <at>                       => says
+ST    NP   none : <subj> <verb:fin> <rest> <at> <when>                 => says
+ST    NP   none : <subj> <be> <pred> <rest> <at> <when>                => says
 ST    NP   none : <subj> #has-have <verb:part> <rest>                 => says    :: parse-only
-ST    NP   none : <subj> <do> not <verb:base> <rest>          => denies
+ST    NP   none : <subj> <do> not <verb:base> <rest> <when>   => denies
 ST    NP   none : <subj> <do> not <verb:base> <none>          => denies  :: parse-only
 ST    NP   none : <subj> <do> not <verb:base> <any>           => denies  :: parse-only
 ST    NP   none : <subj> <verb:fin> <none>                              => denies  :: parse-only
-ST    NP   none : <subj> <be> not <pred> <rest>        => denies
+ST    NP   none : <subj> <be> not <pred> <rest> <when> => denies
 ; A man's kin told by its noun: "Tom's mother is Ada Burton", or the man first, "he is my friend" - a
 ; man the talk has named goes first, never said as a pronoun after the verb; and the terse roster, a
 ; name and what it is to him, "Ada Burton, Tom's mother" - no verb, so of now alone, and a sentence

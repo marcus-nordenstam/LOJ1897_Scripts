@@ -25,7 +25,9 @@
 ; `:: value`: a noun naming a value of its subject, never a man - asked what, never who, and no
 ; noun phrase of one ("your name" is no one). `:: deed`: a deed, done somewhere - a rule's <at>
 ; says its place ("killed him in Cooper's Passage"); a state or a stance has none. `:: unsaid-target`:
-; the act's target is its own, read open and never said ("she gave birth", her home unsaid). And
+; the act's target is its own, read open and never said ("she gave birth", her home unsaid).
+; `:: unasked`: told and never asked by a rule, its question a formulaic asking more ("were you at
+; the Red Lion" asks any episode of his there). And
 ; one attitude and the styles of phrasebook.mph: an entry is said only in its attitude's tier, and
 ; its styles weigh it by the speaker's voice, as a rule's do.
 ; -----------------------------------------------------------------------------
@@ -148,6 +150,9 @@ verb come    {go-to}  subj:subject  obj:"up"  obj2:place:ROUTE  to:target  :: re
 verb come    {go-to}  subj:subject  obj:"out"  of:place:OUT-OF  :: realize-only
 verb step    {go-to}  subj:subject  obj:"out"  of:place:OUT-OF   :: realize-only colloquial
 verb emerge  {go-to}  subj:subject  from:place:OUT-OF            :: realize-only elaborated
+; Where a man was, doing nobody said what: "I was at the Red Lion last night", "he was not on the
+; cove path". Asked, it is where-was and was-at (Questions.mgr), which ask any episode of his there.
+pred ""      {be=@unknown}   subj:subject  obj:place:AT-PLACE             :: unasked
 ; A death, said only - the death's readings ("has he died", "when did he die") are Questions.mgr's
 ; and Actions.mgr's: "he died", "he died in the passage".
 verb die     {DIE}    subj:subject                                   :: deed realize-only unsaid-target

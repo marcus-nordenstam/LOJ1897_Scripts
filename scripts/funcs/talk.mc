@@ -1577,11 +1577,10 @@
 (define-func bearing-said (?told ?held)
   (bind (place-of ?held) ?place)
   (bind ?held.subject ?subject)
-  (bind @unknown ?unsaid)
   (bind (start-time ?held) ?start)
   (bind (end-time ?held) ?end)
-  (flip (and (unknown ?told.label) (is-object ?place))
-        {?subject ?unsaid ?unsaid ?unsaid /(at ?place) /(i ?start ?end)}
+  (flip (and (eq ?told.label be) (is-object ?place))
+        {?subject be @unknown @unknown /(at ?place) /(i ?start ?end)}
         ?held))
 
 ; (grantable ?told) - the claim ?told, one @self took in from a line, is one he cannot test - not of
@@ -1601,14 +1600,14 @@
   (bind (place-of ?told) ?place)
   (bind (what-interval ?told) ?when)
   (bind (beliefs-saying (as-content-relation ?told)) ?bearing)
-  (if (and (not (is-act ?told)) (not (unknown ?told.label)) (says-so ?told))
+  (if (and (not (is-act ?told)) (neq ?told.label be) (says-so ?told))
       (then
         (bind ?told.label ?label)
         (bind (flip (unknown ?told.target) ? ?told.target) ?target)
         (bind (flip (unknown ?told.auxiliary) ? ?told.auxiliary) ?auxiliary)
         (bind (concat ?bearing (every {?subject ?label ?target ?auxiliary /(during ?when) /maybe-during} /(limit k-memories-weighed)))
               ?bearing)))
-  (if (and (unknown ?told.label) (is-object ?place))
+  (if (and (eq ?told.label be) (is-object ?place))
       (then (cond (case (says-so ?told)
                         (bind (concat ?bearing (every {?subject ? ? /(at ?place) /(during ?when)} /(limit k-memories-weighed)))
                               ?bearing))
