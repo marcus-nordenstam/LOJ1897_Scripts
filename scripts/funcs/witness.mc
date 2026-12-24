@@ -11,8 +11,8 @@
 ; ?act is the top of its chain as the man holds it: no act of its actor's is among its causes - the
 ; drink, not the grasp the drink explains.
 (define-func top-act (?act)
-  (and (unsubstantial (caused-by ?act {?act.subject ? ? /task /ever}))
-       (unsubstantial (caused-by ?act {?act.subject ? ? /action /ever}))))
+  (and (unsubstantial (caused-by ?act {?act.subject ? ? ? /task /ever}))
+       (unsubstantial (caused-by ?act {?act.subject ? ? ? /action /ever}))))
 
 ; The deeds the man holds that the description ?acts asks, each the top of its chain: what shows
 ; on his face is no deed he recounts.
@@ -294,9 +294,9 @@
 ; nearest task up them, past the intents and duties between - his walk up to a man to tell him a crime
 ; was made to report it. @fail for none.
 (define-func walk-purpose (?walk)
-  (bind (caused-by ?walk {@self ? ? /ever}) ?wp-cause)
+  (bind (caused-by ?walk {@self ? ? ? /ever}) ?wp-cause)
   (cond (case (and (is-belief ?wp-cause) (is-act ?wp-cause)) ?wp-cause)
-        (else (caused-by ?walk {@self ? ? /task /ever} /recurse))))
+        (else (caused-by ?walk {@self ? ? ? /task /ever} /recurse))))
 
 ; The beat ?said of @self's walk ?act told with the act ?purpose it was made for: "I was coming up Bond
 ; Street to light Cooper's Passage" - a man going somewhere in order to do something says so.
@@ -642,7 +642,7 @@
   (bind [] ?lt-unsure)
   (if (is-object ?lt-man)
       (then
-        (for-each ?fact (every {?lt-man ? ? /ever /prob?})
+        (for-each ?fact (every {?lt-man ? ? ? /ever /prob?})
           (if (describing-label ?fact.label looks)
               (then
                 (if (eq (belief-certainty ?fact) @true)
@@ -684,7 +684,7 @@
 ; when he holds no light of any.
 (define-func sighting-light (?man)
   (bind @nothing ?sl-light)
-  (for-each ?seen (every {?man ? ? /ever})
+  (for-each ?seen (every {?man ? ? ? /ever})
     (if (and (is-act ?seen) (saw-it ?seen))
         (then
           (bind (any {(place-of ?seen) light-level ?}) ?sl-held)

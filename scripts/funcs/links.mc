@@ -30,7 +30,7 @@
       (then (for-each ?habit (every {@self /pres frequent ?place ?})
               (if (part-during ?habit.auxiliary ?span) (then (bind @true ?habitual) (break))))))
   (and (is-object ?place) (not ?habitual)
-       (not (empty (knows-every ?who {@self ? ? /(at ?place) /(during ?span) /maybe-during})))))
+       (not (empty (knows-every ?who {@self ? ? ? /(at ?place) /(during ?span) /maybe-during})))))
 
 ; (link-motive ?who ?crime) - ?who holds a state of @self's toward the crime ?crime's victim that
 ; would make him want it done (motive-state).
@@ -78,7 +78,7 @@
   (bind (place-of ?crime) ?place)
   (bind (crime-span ?crime) ?span)
   (bind (and (is-object ?place)
-             (or (not (empty (knows-every ?who {?thing ? ? /(at ?place) /(during ?span)})))
+             (or (not (empty (knows-every ?who {?thing ? ? ? /(at ?place) /(during ?span)})))
                  (not (empty (knows-every ?who {? ? ?thing /(at ?place) /(during ?span)})))))
         ?tied)
   (if (and (not ?tied) (is-object ?place) (left-there ?thing ?place ?span))

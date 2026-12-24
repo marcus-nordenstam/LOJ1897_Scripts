@@ -615,7 +615,7 @@
   (and (visible ?man)
        (neq (spatial ?man space) (place-of ?busy.target))
        (or (and (is-belief ?dwell) (< (elapsed /seconds ?dwell) (elapsed /seconds ?busy)))
-           (empty (every {?man ? ? /(during ?since ?now)} (where (is-act @o)))))))
+           (empty (every {?man ? ? ? /(during ?since ?now)} (where (is-act @o)))))))
 
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
 ; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned
@@ -1609,10 +1609,10 @@
               ?bearing)))
   (if (and (eq ?told.label be) (is-object ?place))
       (then (cond (case (says-so ?told)
-                        (bind (concat ?bearing (every {?subject ? ? /(at ?place) /(during ?when)} /(limit k-memories-weighed)))
+                        (bind (concat ?bearing (every {?subject ? ? ? /(at ?place) /(during ?when)} /(limit k-memories-weighed)))
                               ?bearing))
                   (else
-                    (for-each ?then (every {?subject ? ? /(during ?when)} /(limit k-memories-weighed))
+                    (for-each ?then (every {?subject ? ? ? /(during ?when)} /(limit k-memories-weighed))
                       (if (apart-places ?place (place-of ?then)) (then (bind (concat ?bearing ?then) ?bearing))))))))
   (for-each ?belief ?bearing
     (if (and (says-so ?belief) (learned-before ?belief ?line)) (then (bind ?belief ?held) (break))))
@@ -1665,7 +1665,7 @@
 ; What ?who was doing within k-reckoning-lookback-hours of ?episode's start, before or after it: his acts
 ; there, each the top of its chain.
 (define-func episodes-around (?who ?episode)
-  (top-acts <{?who ? ? /(during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
+  (top-acts <{?who ? ? ? /(during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
                                          (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h))))
              /maybe-during}>:@o))
 

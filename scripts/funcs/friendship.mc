@@ -189,7 +189,7 @@
   (repeat k-hours-per-day
     (bind (interval (- (time seconds) (seconds (+ ?ha-back 1) h)) (- (time seconds) (seconds ?ha-back h)))
           ?ha-slot)
-    (if (substantial (any {@self ? ? /(at ?) /(during ?ha-slot)} (where (within-place (place-of @o) ?place))))
+    (if (substantial (any {@self ? ? ? /(at ?) /(during ?ha-slot)} (where (within-place (place-of @o) ?place))))
         (then (bind (+ ?ha-hours 1) ?ha-hours)))
     (bind (+ ?ha-back 1) ?ha-back))
   ?ha-hours)

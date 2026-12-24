@@ -320,7 +320,7 @@
 ; for none.
 (define-func most-notable (?man)
   (bind [] ?candidates)
-  (for-each ?fact (every {?man ? ? /pres})
+  (for-each ?fact (every {?man ? ? ? /pres})
     (if (and (not (tie-label ?fact.label)) (neq ?fact.label job) (neq ?fact.label name) (has-flag ?fact news-worthy))
         (then (bind (concat ?candidates [?fact]) ?candidates))))
   (cond (case (empty ?candidates) @nothing)
