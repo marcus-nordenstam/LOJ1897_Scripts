@@ -166,6 +166,10 @@ verb serve      /prog = serving
 
 verb intend  /pres = intends
 verb intend  /past = intended
+verb want    /pres = wants
+verb want    /past = wanted
+verb mean    /pres = means
+verb mean    /past = meant
 
 ; Behavioural interest prose (Statements.mgr behavioural block).
 verb spend    /pres = spends

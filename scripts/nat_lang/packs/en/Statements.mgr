@@ -481,24 +481,6 @@ $form(FORM)
 :: realize-only
 .
 
-; STATE-SENTENCES
-
-; An intent to kill names the man meant when the speaker names him, else "someone".
-" $sub-np(NP) $verb(VERB|intend) to kill someone "
-{$sub-np(NP) /(riders $verb(VERB|intend)) intent {$sub-np(NP) kill human}}
-.
-" $sub-np(NP) $verb(VERB|intend) to kill $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|intend)) intent {$sub-np(NP) kill $value(NP)}}
-.
-
-" $sub-np(NP) $state(SPECIAL-STATE) "
-{$sub-np(NP) $state(SPECIAL-STATE)}
-.
-
-" $sub-np(NP) $state(STATE) $obj(ST|QS|MSG|NP) "
-{$sub-np(NP) $state(STATE) $obj(ST|QS|MSG|NP)}
-.
-
 ; His home, and where he lives: a man-first statement would read "where's your home" as one.
 " $sub-np(NP) ++'s home is $value(NP) "
 {$sub-np(NP) /pres home $value(NP)} .

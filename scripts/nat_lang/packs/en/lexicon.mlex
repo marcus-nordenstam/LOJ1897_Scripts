@@ -6,6 +6,7 @@
 ;   pred "<words>" {<label>} <slot>:<field> ..      a predicate, said after be; {<label>=<value>}
 ;                                                   a label with the value its target takes
 ;   noun "<words>" {<label>} <slot>:<field> ..      a noun, said of the one its subject names
+;   verb <base> {(<func>)} <slot>:<field> ..        a verb that tells a call of its subject and target
 ;   verb <base> "(<episodes>)" <slot>:<field> ..    a verb laid onto an episode set, not a label:
 ;                                                   asked when only (syntax.mrule's when and last)
 ;
@@ -176,6 +177,16 @@ verb say     {SAY}    subj:subject  colon:"++:"  obj:target:MSG  to:auxiliary   
 verb say     {SAY}    subj:subject  colon:"++:"  obj:target:QS   to:auxiliary         :: done
 verb tell    {SAY}    subj:subject  obj:auxiliary  colon:"++:"  obj2:target:MSG       :: done
 verb say     {SAY}    subj:subject  colon:"++:"  obj:target:MSG                       :: done realize-only
+; What a man intends to do, an act of his own said without him: "he intends to kill Tom", "she wants to
+; divorce Tom". Told and never asked: who would kill a man is supposed, not looked up (Questions.mgr).
+verb intend  {intent}  subj:subject  to:target:INF  :: unasked
+verb want    {intent}  subj:subject  to:target:INF  :: unasked parse-only
+verb mean    {intent}  subj:subject  to:target:INF  :: unasked parse-only
+verb plan    {intent}  subj:subject  to:target:INF  :: unasked parse-only
+; What a man knows: the hearer's (set-knows ..), which he evaluates as he adopts the line, and so holds
+; that man to know it - "Joseph Lane knows that you were not at the Red Lion".
+verb know    {(set-knows)}  subj:subject  that:target:ST
+verb know    {(set-knows)}  subj:subject  obj:target:ST  :: parse-only
 ; A threat's acts: its terms read them in the mood they ask, "I'll expose you unless you pay me".
 verb pay     {pay}     subj:subject  obj:target  :: deed
 verb expose  {expose}  subj:subject  obj:target  :: deed

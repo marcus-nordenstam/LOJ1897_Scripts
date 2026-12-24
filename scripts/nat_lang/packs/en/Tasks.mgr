@@ -7,6 +7,9 @@
 "gets"                          /pres get                       .
 "got"                           /past get                       .
 
+; An act without its doer, "kill Tom", what a man intends to do: the clause rules' alone (syntax.mrule).
+:INF
+
 :PURPOSE
 "report the crime"
 {$who(NP) report-crime $focus(NP)}
