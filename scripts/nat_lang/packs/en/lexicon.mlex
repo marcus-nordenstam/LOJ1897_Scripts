@@ -228,8 +228,8 @@ verb attain                 {age}          subj:subject  obj:"the age of"  obj2:
 ; when-question asks when it was put on, Questions.mgr's, which no entry says yet.
 pred "a member"             {member-of}    subj:subject  of:target
 verb belong                 {member-of}    subj:subject  to:target  :: elaborated
-verb study                  {study}        subj:subject  obj:target:KIND/academic-field  (at:auxiliary)
-verb serve                  {serve}        subj:subject  as:target:RANK-KIND
+verb study                  {study}        subj:subject  (obj:target:KIND/academic-field)  (at:auxiliary)
+verb serve                  {serve}        subj:subject  (as:target:RANK-KIND)
 verb begrudge               {begrudge}     subj:subject  obj:target
 pred ""                     {isa}          subj:subject  obj:target:THING-KIND  :: undenied
 ; His master, the one he was apprenticed to; and his repute.

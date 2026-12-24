@@ -24,7 +24,10 @@
 ;       and <verb:part> the participle, a passive's. A rule that says no <subj> and asks none
 ;       leaves the subject unsaid: "was Walter killed", "did somebody kill Walter"; <none> says
 ;       the object as no one at all, and <any> as anyone after a not, open in what it composes:
-;       "he owes nobody", "he does not owe anybody".
+;       "he owes nobody", "he does not owe anybody"; <rest:any> the slots after the verb with the
+;       object open, left out where it may be, else said as anyone in its place by the word the `any`
+;       line gives its kind: "he never owed anybody money". A <noun> with no <rest> leaves its object
+;       open: "he never had a brother"; <noun:CLASS> says it by CLASS, "any brothers".
 ;   A statement's kind writes R, the content relation it composes, or N, that relation denied; an
 ;   infinitive's writes A, the act alone, laid over the deeds.
 ;   The core statements are said as well as read; the dialect and the variants are read only.
@@ -43,6 +46,7 @@ ask said      "R"  pres=/past  past=/past
 ask says-now  "R"  pres=/pres
 ask one       "(o C)"  pres=/pres
 ask act       "A"  pres=/pres
+ask denies-ever  "N"  past=/ever
 
 ; The class a content relation's place is said in, where a rule writes <at>: "at the Red Lion"; the
 ; one the time a rule's <when> reads is read in: "last night"; and the one a bare kind standing in a
@@ -65,7 +69,7 @@ support do
 copula be
 wh-pp whom who
 none #nobody
-any #anybody
+any #anybody human anybody anything
 
 QSP   Q-NP obj  : #asked-who <do> <subj> <verb:base> <rest>         => identify
 QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify  :: elaborated
@@ -131,6 +135,18 @@ ST    NP   none : <obj> <be> not <poss> <noun>           => denies
 ST    NP   none : <rest> ++, <poss> <noun>               => says-now  :: terse whole
 INF   NP   none : <verb:base> <rest> <at>                               => act
 
+; What never was, of any time and no one named (RULED Marcus 2026-12-24): "she never studied", "he never
+; owed anybody money", "she was never a member of anything", "he never had a brother"; and of a tense,
+; "he does not have a brother".
+ST    NP   none : <subj> never had a <noun>                             => denies-ever
+ST    NP   none : <subj> never <verb:fin> <rest:any>                    => denies-ever
+ST    NP   none : <subj> <be> never <pred> <rest:any>                   => denies-ever
+ST    NP   none : <subj> <do> not have any <noun:RELP>                  => denies
+ST    NP   none : <subj> <do> not have a <noun>                         => denies
+ST    NP   none : <subj> never had an <noun>                            => denies-ever  :: parse-only
+ST    NP   none : <subj> never had any <noun:RELP>                      => denies-ever  :: parse-only
+ST    NP   none : <subj> <do> not have an <noun>                        => denies  :: parse-only
+
 ; Dialect and sociolect (RULED 2026-12-21): read from anyone, whatever his voice. A form a player
 ; who does not know the dialect would take for a broken sentence is not written ("I'm after seeing
 ; him"). The habitual be: "he does be drinking at the Lion". The cleft: "it was Tom who killed him".
@@ -139,9 +155,8 @@ INF   NP   none : <verb:base> <rest> <at>                               => act
 ST    NP   none : <subj> #does-do be <verb:ger> <rest>                 => says    :: parse-only
 ST    NP   none : it #is-was <subj> #who-that <verb:fin> <rest>       => says    :: parse-only
 ST    NP   none : <subj> <verb:part-only> <rest>                        => said    :: parse-only
-ST    NP   none : <subj> never <verb:fin> <rest>                        => denies  :: parse-only
-ST    NP   none : <subj> never <verb:fin> <none>                        => denies  :: parse-only
-ST    NP   none : <subj> never <verb:fin> <any>                         => denies  :: parse-only
+ST    NP   none : <subj> never <verb:fin> <rest>                        => denies-ever  :: parse-only
+ST    NP   none : <subj> never <verb:fin> <none>                        => denies-ever  :: parse-only
 
 ; Relative clauses: a noun phrase the clause after it describes, its gap the one described - "the
 ; man Walter Pike owed money to", "the man who killed Walter Pike" - the one "who did Walter Pike owe

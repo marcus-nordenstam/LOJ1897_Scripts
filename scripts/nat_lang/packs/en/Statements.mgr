@@ -576,32 +576,8 @@ $form(FORM)
 {$sub-np(NP) /past /not job.org}
 :: realize-only
 .
-" $sub-np(NP) never studied "
-{$sub-np(NP) /ever /not study ?}
-:: realize-only
-.
-" $sub-np(NP) never served "
-{$sub-np(NP) /ever /not serve ?}
-:: realize-only
-.
-" $sub-np(NP) never had a master "
-{$sub-np(NP) /ever /not master ?}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|be) not married "
-{$sub-np(NP) /pres /not spouse ?}
-:: realize-only
-.
 " $sub-np(NP) $verb(VERB|be) not a member of anything "
 {$sub-np(NP) /pres /not member-of ?}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|dont) have any $rel(RELP) "
-{$sub-np(NP) /pres /not $rel(RELP) ?}
-:: realize-only
-.
-" $sub-np(NP) never had a $rel(REL) "
-{$sub-np(NP) /ever /not $rel(REL) ?}
 :: realize-only
 .
 
