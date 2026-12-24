@@ -153,6 +153,19 @@ verb emerge  {go-to}  subj:subject  from:place:OUT-OF            :: realize-only
 ; Where a man was, doing nobody said what: "I was at the Red Lion last night", "he was not on the
 ; cove path". Asked, it is where-was and was-at (Questions.mgr), which ask any episode of his there.
 pred ""      {be=_}          subj:subject  obj:place:AT-PLACE             :: unasked
+; Where a man is wont to be, and in what part of the day: "he is in the Red Lion most evenings", "she
+; is at home most mornings"; read by what he does there too, "he drinks at the Lion of an evening",
+; the place by its address (HAUNT), as he who holds the habit knows it.
+pred ""       {frequent}  subj:subject  obj:target:HOME-PLACE  obj2:auxiliary:MOST-DAYS  :: realize-only
+pred ""       {frequent}  subj:subject  in:target  obj:auxiliary:MOST-DAYS               :: realize-only
+pred ""       {frequent}  subj:subject  in:target:HAUNT  obj:auxiliary:MOST-DAYS         :: parse-only
+pred ""       {frequent}  subj:subject  at:target:HAUNT  obj:auxiliary:MOST-DAYS         :: parse-only
+verb drink    {frequent}  subj:subject  at:target:HAUNT  obj:auxiliary:MOST-DAYS         :: parse-only
+verb drink    {frequent}  subj:subject  in:target:HAUNT  obj:auxiliary:MOST-DAYS         :: parse-only
+verb go       {frequent}  subj:subject  to:target:HAUNT  obj:auxiliary:MOST-DAYS         :: parse-only
+verb frequent {frequent}  subj:subject  obj:target:HAUNT  (obj2:auxiliary:MOST-DAYS)     :: parse-only
+; When a meal is held, by its hour: "supper at home is at six". Asked, it is when-held (Questions.mgr).
+pred ""       {held-on}   subj:subject:MEAL-AT  at:target  :: unasked
 ; A death, said only - the death's readings ("has he died", "when did he die") are Questions.mgr's
 ; and Actions.mgr's: "he died", "he died in the passage".
 verb die     {DIE}    subj:subject                                   :: deed realize-only unsaid-target

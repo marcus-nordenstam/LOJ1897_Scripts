@@ -976,6 +976,49 @@ $person(NP)
 :: realize-only
 .
 
+; The speaker's own home as the place of a habit: "she is at home most evenings".
+:HOME-PLACE
+
+"at home"
+(o {?_I /pres home @o})
+.
+
+; The place of a habit as it is read: a place by its address, or a house by whose it is.
+:HAUNT
+
+"$where(ADDRESS)"
+$where(ADDRESS)
+.
+
+"my house"
+(o {?_I /pres home @o})
+.
+
+"your house"
+(o {?_you /pres home @o})
+.
+
+"$holder(NP) ++'s house"
+(o {$holder(NP) /pres home @o})
+.
+
+; A meal by where it is held, as its hours are told of: "supper at home is at six".
+:MEAL-AT
+
+"$meal(KIND|/(isa meal)) at $where(NP)"
+(o $meal(KIND|/(isa meal)) {@o venue $where(NP)})
+.
+
+"$meal(KIND|/(isa meal)) at home"
+(o $meal(KIND|/(isa meal)) {@o venue (o {?_I /pres home @o})})
+:: realize-only
+.
+
+"$meal(KIND|/(isa meal)) at $where(ADDRESS)"
+(o $meal(KIND|/(isa meal)) {@o venue $where(ADDRESS)})
+:: realize-only
+.
+
 ; What a finder took in of a body, said after the find as it lay: "in a pool of blood", "pickaxe in his
 ; back".
 :SCENE

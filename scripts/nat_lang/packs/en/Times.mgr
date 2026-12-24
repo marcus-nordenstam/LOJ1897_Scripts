@@ -26,6 +26,54 @@
 "night"       night     .
 
 
+; The part of the day a habit is kept in: "most evenings", "of an evening".
+:MOST-DAYS
+
+"at dawn most days"
+dawn
+.
+
+"most mornings"
+morning
+.
+
+"at midday most days"
+midday
+.
+
+"most afternoons"
+afternoon
+.
+
+"most evenings"
+evening
+.
+
+"most nights"
+night
+.
+
+"[of a morning|every morning|in the mornings]"
+morning
+:: parse-only
+.
+
+"[of an afternoon|every afternoon|in the afternoons]"
+afternoon
+:: parse-only
+.
+
+"[of an evening|every evening|in the evenings]"
+evening
+:: parse-only
+.
+
+"[of a night|every night]"
+night
+:: parse-only
+.
+
+
 ; The part of the day an hour is said in: "nine in the evening", "two at night".
 :PART
 

@@ -565,17 +565,6 @@ $form(FORM)
 {?_I /past meet $obj-np(NP) $loc(NP)} .
 " I coerced $obj-np(NP) into becoming my lover "
 {?_I /past coerce $obj-np(NP) {$obj-np(NP) /pres lover ?_I}} .
-" $meal(KIND) at $sub-np(NP) is at $hour(NP) "
-{(o $meal(KIND) {@o venue $sub-np(NP)}) /pres held-on $hour(NP)} .
-" $meal(KIND) at home is at $hour(NP) "
-{(o $meal(KIND) {@o venue (o {?_I /pres home @o})}) /pres held-on $hour(NP)}
-:: realize-only
-.
-" $meal(KIND) at $where(ADDRESS) is at $hour(NP) "
-{(o $meal(KIND) {@o venue $where(ADDRESS)}) /pres held-on $hour(NP)}
-:: realize-only
-.
-
 
 ; --- SKILL_LEVEL (domain) ----------------------------------------------------
 " $sub-np(NP) $verb(VERB|be) skilled in $kind(KIND|/(isa domain)) "
@@ -640,42 +629,3 @@ $form(FORM)
 ; ("I suspect Mr Hale"), for what a man thought of another ("I liked him") and the parse direction.
 " $sub-np(NP) $verb(VERB|wish) $value(NP) ill "
 {$sub-np(NP) /(riders $verb(VERB|wish)) wish-ill $value(NP)} .
-
-; --- HABITS (where a man is to be found, by the part of the day) ------------
-; A habit of the speaker's own home, said as home: "she is at home most evenings".
-" $sub-np(NP) $verb(VERB|be) at home at dawn most days "
-{$sub-np(NP) /pres frequent (o {?_I /pres home @o}) dawn}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|be) at home most mornings "
-{$sub-np(NP) /pres frequent (o {?_I /pres home @o}) morning}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|be) at home at midday most days "
-{$sub-np(NP) /pres frequent (o {?_I /pres home @o}) midday}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|be) at home most afternoons "
-{$sub-np(NP) /pres frequent (o {?_I /pres home @o}) afternoon}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|be) at home most evenings "
-{$sub-np(NP) /pres frequent (o {?_I /pres home @o}) evening}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|be) at home most nights "
-{$sub-np(NP) /pres frequent (o {?_I /pres home @o}) night}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|be) in $value(NP) at dawn most days "
-{$sub-np(NP) /pres frequent $value(NP) dawn} .
-" $sub-np(NP) $verb(VERB|be) in $value(NP) most mornings "
-{$sub-np(NP) /pres frequent $value(NP) morning} .
-" $sub-np(NP) $verb(VERB|be) in $value(NP) at midday most days "
-{$sub-np(NP) /pres frequent $value(NP) midday} .
-" $sub-np(NP) $verb(VERB|be) in $value(NP) most afternoons "
-{$sub-np(NP) /pres frequent $value(NP) afternoon} .
-" $sub-np(NP) $verb(VERB|be) in $value(NP) most evenings "
-{$sub-np(NP) /pres frequent $value(NP) evening} .
-" $sub-np(NP) $verb(VERB|be) in $value(NP) most nights "
-{$sub-np(NP) /pres frequent $value(NP) night} .
