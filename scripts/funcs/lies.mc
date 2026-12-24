@@ -159,9 +159,10 @@
 ;   saw so is what he knows of where its subject was (seen-by).
 (define-func contradicting (?claim ?who)
   (bind ?claim.subject ?subject)
-  (bind (flip (eq ?claim.label be) ? ?claim.label) ?label)
-  (bind (flip (unknown ?claim.target) ? ?claim.target) ?target)
-  (bind (flip (unknown ?claim.auxiliary) ? ?claim.auxiliary) ?auxiliary)
+  (bind (eq ?claim.label be) ?whereabouts)
+  (bind (flip ?whereabouts ? ?claim.label) ?label)
+  (bind (flip (or ?whereabouts (unknown ?claim.target)) ? ?claim.target) ?target)
+  (bind (flip (or ?whereabouts (unknown ?claim.auxiliary)) ? ?claim.auxiliary) ?auxiliary)
   (bind (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing) ?place)
   (bind (what-interval ?claim) ?when)
   (bind (says-so ?claim) ?so)

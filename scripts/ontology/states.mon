@@ -17,11 +17,11 @@
 ; places over overlapping spans). Must differ from `space` (`space` is @excl).
 (.state frequent (.sub ^human) (.tar ?) (.aux part-of-day) (.describe-in haunts))
 
-; `be` is a whereabouts TOLD: {X be @unknown /(at <place>) /(during <time>)}, "I was at the Red
-; Lion last night", what he was doing there @unknown. Only a line mints it - a statement heard, a
-; "where were you" answered - never what a man sees, which his spatial memory holds. A question of where he was asks
-; any episode of his there ({X ? ? /(at ..)}), so it finds this and his acts alike. Its episodes fold
-; with those of the same place alone.
+; `be` is a whereabouts TOLD: {X be _ _ /(at <place>) /(during <time>)}, "I was at the Red Lion
+; last night". Only a line mints it - a statement heard, a "where were you" answered - never what a
+; man sees, which his spatial memory holds. A question of where he was asks any episode of his there
+; ({X ? ? ? /(at ..)}), so it finds this and his acts alike. Its episodes fold with those of the same
+; place alone.
 (.state be (.sub ^human) (.flags episodic whereabouts))
 
 ; avoid: a held aversive state w.r.t. an embedded task pattern,
@@ -574,7 +574,7 @@
 (.state degrade-act (.sub ^human) (.tar ^degrade-act))
 (.state display-ad (.sub ^org) (.tar ^job))
 (.state economic-situation (.sub ^human) (.tar @excl))
-(.state emotion (.sub ^human) (.flags keeps-history feeling episodic self-known motivation) (.describe-in regard))
+(.state emotion (.sub ^human) (.flags keeps-history feeling self-known motivation) (.describe-in regard))
 (.state employee-register (.sub ^org) (.obs))
 (.state expose-act (.sub ^human) (.tar ^expose-act))
 (.state father (.sub ^human) (.flags keeps-history mutual pronounceable share-telling close-to appraisal-input talkable self-known self-disclosable cannot-marry) (.is-a parent) (.tar ^human @excl) (.converse child) (.target-gender male) (.describe-in parents) (.tell-rank 21))

@@ -1580,7 +1580,7 @@
   (bind (start-time ?held) ?start)
   (bind (end-time ?held) ?end)
   (flip (and (eq ?told.label be) (is-object ?place))
-        {?subject be @unknown @unknown /(at ?place) /(i ?start ?end)}
+        {?subject be _ _ /(at ?place) /(i ?start ?end)}
         ?held))
 
 ; (grantable ?told) - the claim ?told, one @self took in from a line, is one he cannot test - not of

@@ -530,7 +530,7 @@
   (not (matches ?line (msg @nothing))))
 
 ; (whereabouts-said ?line) - the content relation ?line says that puts someone at a place, a bare place answering
-; "where was he": {him be @unknown /(at <place>)}; @nothing when it says none.
+; "where was he": {him be _ _ /(at <place>)}; @nothing when it says none.
 (define-func whereabouts-said (?line)
   (bind @nothing ?where)
   (for-each ?content-relation (said-content-relations ?line)
