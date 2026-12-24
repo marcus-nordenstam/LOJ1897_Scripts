@@ -41,7 +41,7 @@
     ; object-cache filter (Shape-1 {@self <label> ?cand}); (select (score ...)) ranks the
     ; cached set by believed wealth and binds the single richest. The wealth
     ; floor is enforced in (when) on the winner.
-    (role ?benefactor {?benefactor isa human, condition alive}
+    (role ?benefactor <living-human ?benefactor>
       {@self parent|spouse|sibling ?benefactor}
       {?benefactor wealth ?benefactor-wealth}:?wealth-bond
       (select (score ?benefactor-wealth) (policy argmax))
@@ -55,8 +55,8 @@
       ; friends-and-closer disclosure, and without parish records the actor cannot rank
       ; co-heirs by exact age, so first-match binds one perceived co-heir obstacle rather
       ; than the strict eldest. No omniscient (heir-apparent ...) kin-graph read.
-      (role ?heir {?heir isa human, condition alive}
-                  {?heir age-band youth|young-adult|middle-aged|mature|elderly}
+      (role ?heir <living-human ?heir>
+                  <grown ?heir>
         {?heir parent|spouse|sibling ?benefactor}
         (select (policy first-match))
 

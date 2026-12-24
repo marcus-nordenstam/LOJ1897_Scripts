@@ -86,10 +86,10 @@
 ; Who the answerer is, asked of him: he introduces himself - "The name's Elias. Elias Pirouet.
 ; Lamplighter at Port Christie." "You are?" asks it as a sentence left for him to finish.
 "who are you"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 .
 "you are"
-(self-introduction (any <what-name ?_you>) (any {?_you /pres job ?}))
+(self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 :: parse-only
 .
 

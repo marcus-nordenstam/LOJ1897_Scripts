@@ -7,12 +7,17 @@
 
 (reflex {@self SAY ? ? /succ}
   (lint-waive reflex-duplicate-pattern)
-  (role ?listener {@self obligation {@self SAY ?msg ?listener} ?listener}:?owed
+  (for-each-role ?listener {@self obligation {@self SAY ?msg ?listener} ?listener}:?owed
+                 (top k-owed-lines-settled (score 1.0))
     (when (told-all ?msg ?listener))
     (effects (end-belief ?owed))))
 
 (reflex {?speaker SAY ? ? /succ}
   (lint-waive reflex-duplicate-pattern)
-  (role ?listener {@self obligation {@self SAY ?msg ?listener} ?listener}:?owed
+  (for-each-role ?listener {@self obligation {@self SAY ?msg ?listener} ?listener}:?owed
+                 (top k-owed-lines-settled (score 1.0))
     (when (told-all ?msg ?listener))
     (effects (end-belief ?owed))))
+
+; The most owed lines one line said settles.
+(define-const k-owed-lines-settled 8)

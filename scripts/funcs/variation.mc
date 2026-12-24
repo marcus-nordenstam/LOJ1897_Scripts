@@ -21,17 +21,17 @@
 ; gives no value left out.
 (define-func speaker-voice ()
   (concat (voice-pair schooling (schooling-band))
-          (voice-pair sex (any {@self gender ?}).target)
-          (voice-pair class (any {@self class-situation ?}).target)
-          (voice-pair nationality (any {@self nationality ?}).target)
-          (voice-pair cog (any {@self cognitive-style ?}).target)
-          (voice-pair role (any {@self talk-role ?}).target)
+          (voice-pair sex (pick (any /most-substantial {@self gender ?gender}) /(substantial-pick ?gender)))
+          (voice-pair class (pick (any /most-substantial {@self class-situation ?class-situation}) /(substantial-pick ?class-situation)))
+          (voice-pair nationality (pick (any /most-substantial {@self nationality ?nationality}) /(substantial-pick ?nationality)))
+          (voice-pair cog (pick (any /most-substantial {@self cognitive-style ?cognitive-style}) /(substantial-pick ?cognitive-style)))
+          (voice-pair role (pick (any /most-substantial {@self talk-role ?talk-role}) /(substantial-pick ?talk-role)))
           (voice-pair job (job-kind))
           (voice-pair intoxication (intoxication-band))
-          (voice-pair politeness (trait-band (any {@self politeness ?}).target))
-          (voice-pair openness (trait-band (any {@self openness ?}).target))
-          (voice-pair volatility (trait-band (any {@self volatility ?}).target))
-          (voice-pair assertiveness (trait-band (any {@self assertiveness ?}).target))))
+          (voice-pair politeness (trait-band (pick (any /most-substantial {@self politeness ?politeness}) /(substantial-pick ?politeness))))
+          (voice-pair openness (trait-band (pick (any /most-substantial {@self openness ?openness}) /(substantial-pick ?openness))))
+          (voice-pair volatility (trait-band (pick (any /most-substantial {@self volatility ?volatility}) /(substantial-pick ?volatility))))
+          (voice-pair assertiveness (trait-band (pick (any /most-substantial {@self assertiveness ?assertiveness}) /(substantial-pick ?assertiveness))))))
 
 ; (voice-pair ?key ?value) - [?key ?value], or [] when ?value is none.
 (define-func voice-pair (?key ?value)
@@ -40,7 +40,7 @@
 
 ; (schooling-band) - none, low or high: how far @self was schooled.
 (define-func schooling-band ()
-  (bind (schooling-rank (any {@self schooling ?}).target) ?rank)
+  (bind (schooling-rank (pick (any /most-substantial {@self schooling ?schooling}) /(substantial-pick ?schooling))) ?rank)
   (cond (case (= ?rank 0) none)
         (case (= ?rank 1) low)
         (else high)))
@@ -55,13 +55,13 @@
 ; (job-kind) - the kind of the post @self holds; @fail for none. A line carries the kind, never his own
 ; job object, which the world does not hold.
 (define-func job-kind ()
-  (bind (any {@self job ?}).target ?job)
+  (bind (pick (any /most-substantial {@self job ?job-2}) /(substantial-pick ?job-2)) ?job)
   (cond (case (unsubstantial ?job) @fail)
         (else (kind ?job))))
 
 ; (intoxication-band) - sober, tipsy or drunk.
 (define-func intoxication-band ()
-  (bind (any {@self intoxication ?}).target ?intoxication)
+  (bind (pick (any /most-substantial {@self intoxication ?intoxication-2}) /(substantial-pick ?intoxication-2)) ?intoxication)
   (cond (case (unsubstantial ?intoxication) sober)
         (case (>= ?intoxication k-staggering-intoxication) drunk)
         (case (>= ?intoxication k-tipsy-intoxication) tipsy)
@@ -80,6 +80,6 @@
 
 ; (phrase-recharge) - how much of a phrase's energy @self gets back for every line of talk.
 (define-func phrase-recharge ()
-  (bind (any {@self openness ?}).target ?openness)
+  (bind (pick (any /most-substantial {@self openness ?openness-2}) /(substantial-pick ?openness-2)) ?openness)
   (bind (cond (case (unsubstantial ?openness) k-trait-mean) (else ?openness)) ?open)
   (* k-phrase-recharge-base (- 1.0 (* k-phrase-recharge-openness-span (trait-deviation ?open)))))

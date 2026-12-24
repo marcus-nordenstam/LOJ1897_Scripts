@@ -50,11 +50,10 @@
 ; (took-up-in ?talk ?man) - @self came into the talk ?talk by taking ?man's hail of him up: a take-up of
 ; his that ended as his part in it began, or later.
 (define-func took-up-in (?talk ?man)
-  (bind (any {?talk participant @self}) ?part)
+  (bind (any /most-substantial {?talk participant @self}) ?part)
   (bind @false ?took)
   (if (is-belief ?part)
-      (then (for-each ?take-up (every {@self take-up ?man /succ /ever})
-              (if (>= (end-time ?take-up) (start-time ?part)) (then (bind @true ?took) (break))))))
+      (then (bind (substantial (any {@self take-up ?man /succ /ever} (where (>= (end-time @o) (start-time ?part))))) ?took)))
   ?took)
 
 ; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's, or one

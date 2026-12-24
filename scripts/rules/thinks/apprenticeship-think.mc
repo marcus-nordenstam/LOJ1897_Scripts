@@ -93,7 +93,7 @@
       ;; Advance his own rank one rung (trainee -> apprentice; the (when) gates this
       ;; rule to trainees). His own job belief only - the master's standing assessment
       ;; is the master's to re-accrue, never edited from here.
-      (any {@self job ?job})
+      (any /most-substantial {@self job ?job})
       (end-belief {?job level trainee})
       (begin-belief {?job level apprentice})
       (for-each ?master (every {@self master ?})

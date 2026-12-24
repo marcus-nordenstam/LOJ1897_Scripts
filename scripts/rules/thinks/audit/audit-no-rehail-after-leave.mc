@@ -5,10 +5,7 @@
 ; (line-to-after ?partner ?ago) - @self means to say a line to ?partner that he came to mean no more than ?ago
 ; seconds ago.
 (define-func line-to-after (?partner ?ago)
-  (bind @false ?newer)
-  (for-each ?intent (every {@self intent {@self SAY ? ?partner}})
-    (if (<= (elapsed /seconds /float ?intent) ?ago)
-        (then (bind @true ?newer) (break))))
+  (bind (substantial (any <intends-to-say @self ? ?partner (where (<= (elapsed /seconds /float @o) ?ago))>:@o)) ?newer)
   ?newer)
 
 (audit audit-no-rehail-after-leave

@@ -647,7 +647,7 @@
   (lamplighter-player-beside): ?lk-player
   (enter-mind (setup-cast lamplighter))
   (observe ?lk-player): ?lk-seen
-  (bind (any {? name [n Walter Pike]}).subject ?lk-walter)
+  (bind (any /most-substantial {? name [n Walter Pike]}).subject ?lk-walter)
   (begin-belief {?lk-seen acquaintance ?lk-walter})
   (exit-mind))
 
@@ -662,8 +662,8 @@
 (define-func lamplighter-friend-knows-grievance-setup ()
   (lamplighter-acquaintance-player-setup)
   (enter-mind (setup-cast victim-friend))
-  (bind (any {? name [n Walter Pike]}).subject ?lfa-walter)
-  (bind (any {? name [n Edwin Bowden]}).subject ?lfa-edwin)
+  (bind (any /most-substantial {? name [n Walter Pike]}).subject ?lfa-walter)
+  (bind (any /most-substantial {? name [n Edwin Bowden]}).subject ?lfa-edwin)
   (begin-belief {?lfa-edwin emotion humiliation ?lfa-walter})
   (exit-mind))
 

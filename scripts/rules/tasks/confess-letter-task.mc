@@ -20,7 +20,7 @@
       (belief -{@self send-mail ? ? /succ /(caused-by ?confess-letter)}
         (role ?my-home {@self home ?my-home}
           (role ?ltr ^confession-letter (spatial @self can-reach ?ltr /env)
-                                           {@self WRITE ?ltr ? /succ}
+                                           <wrote @self ?ltr ?>
                                            -{@self send-mail ?ltr ? /succ}
             (role ?out ^outgoing-mail-stack (within-place ?out ?my-home)
               (effects
@@ -32,11 +32,11 @@
       (belief -{@self send-mail ? ? /succ /(caused-by ?confess-letter)}
         (role ?ltr ^confession-letter (spatial @self can-reach ?ltr /env)
                                          (unsubstantial (attr ?ltr writing))
-          (role ?partner {@self lover|HAVE-SEX-WITH ?partner /ever}
+          (role ?partner <ever-intimate @self ?partner>
                          -{@self spouse ?partner /ever}
                          {?partner name ?}
                          (select (policy first-match))
-            (role ?kin {@self father|mother|fiancee|spouse|sibling ?kin}
+            (role ?kin {@self parent|fiancee|spouse|sibling ?kin}
                        {?kin name ?kin-name}
                        (select (policy first-match))
               (role ?kinhome {?kin home ?kinhome}
@@ -52,10 +52,10 @@
 
     (try
       (belief -{@self send-mail ? ? /succ /(caused-by ?confess-letter)}
-        (role ?partner {@self lover|HAVE-SEX-WITH ?partner /ever}
+        (role ?partner <ever-intimate @self ?partner>
                        -{@self spouse ?partner /ever}
                        (select (policy first-match))
-          (role ?kin {@self father|mother|fiancee|spouse|sibling ?kin}
+          (role ?kin {@self parent|fiancee|spouse|sibling ?kin}
                      {?kin home ?}
                      (select (policy first-match))
             (when (and -{?kin condition dead} (!= ?kin ?partner)))
@@ -64,10 +64,10 @@
     ; A kin who is dead, who IS the partner, or whose home he cannot name, receives nothing -
     ; the impulse is spent either way, exactly as the single compose try used to spend it.
     (try
-      (role ?partner {@self lover|HAVE-SEX-WITH ?partner /ever}
+      (role ?partner <ever-intimate @self ?partner>
                      -{@self spouse ?partner /ever}
                      (select (policy first-match))
-        (role ?kin {@self father|mother|fiancee|spouse|sibling ?kin}
+        (role ?kin {@self parent|fiancee|spouse|sibling ?kin}
                    (select (policy first-match))
           (when (or {?kin condition dead}
                     (= ?kin ?partner)
@@ -81,5 +81,5 @@
     (try
       (when (or (not (and {@self lover|HAVE-SEX-WITH ?partner /ever}
                           -{@self spouse ?partner /ever}))
-                -{@self father|mother|fiancee|spouse|sibling ?}))
+                -{@self parent|fiancee|spouse|sibling ?}))
       (effects (set-outcome ?confess-letter /fail)))))

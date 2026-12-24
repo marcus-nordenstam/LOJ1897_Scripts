@@ -12,9 +12,9 @@
     (effects
       (mint-band {@self prototype}
         (* (>= ?strength 0.65)
-           (prob {@self class-situation lower})
-           (clamp (+ (clamp (+ (prob {@self economic-situation poor})
-                               (prob {@self economic-situation destitute})) 0.0 1.0)
+           (prob <lower-class @self>)
+           (clamp (+ (clamp (+ (prob <poor @self>)
+                               (prob <destitute @self>)) 0.0 1.0)
                      (* (<= ?compassion 0.40)
                         (>= (/ (+ (- 1.0 ?industriousness)
                                   (- 1.0 ?politeness)

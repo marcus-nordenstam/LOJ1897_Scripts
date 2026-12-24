@@ -24,16 +24,24 @@
       (effects (maintain-proposal {@self inquire ?friend (news-question)})))
     (try
       (belief {@self SAY ?said ?friend /succ /(caused-by ?hear-news)}:?SAY
-        (when (eq (replied-to ?said) ?asked) (question-answered ?friend ?SAY))
+        (when (awaited-news-line ?said ?asked) (question-answered ?friend ?SAY))
         (effects (set-outcome ?hear-news /succ))))
     (try
       (belief {@self SAY ?said ?friend /succ /(caused-by ?hear-news)}:?SAY
-        (when (eq (replied-to ?said) ?asked)
+        (when (awaited-news-line ?said ?asked)
               (poll (not (question-answered ?friend ?SAY)) (unsubstantial (shared-talk ?friend))))
         (effects (set-outcome ?hear-news /fail))))
     (try
-      (when (is-belief ?asked)
+      (when (is-belief ?asked) (told-me-news ?friend))
+      (effects (set-outcome ?hear-news /succ)))
+    (try
+      (when (is-belief ?asked) (not (told-me-news ?friend))
             (unsubstantial (any {@self SAY (formulaic ask-back-response) ?friend /succ /(caused-by ?hear-news)})))
       (effects
         (bind (ask-back ?asked) ?said)
         (maintain-intent {@self intent {@self SAY ?said ?friend}})))))
+
+; (awaited-news-line ?said ?asked) - ?said is the line whose answer a hear-news waits on: its "What is new?"
+; when it asks one (?asked @nothing), else its "And you?", said in reply to ?asked.
+(define-func awaited-news-line (?said ?asked)
+  (flip (is-belief ?asked) (eq (replied-to ?said) ?asked) (news-asked ?said)))

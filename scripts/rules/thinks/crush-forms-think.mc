@@ -36,15 +36,15 @@
               {@self age-band youth|young-adult|middle-aged}
               -{@self desire|lover|spouse ?}
               {@self age-band ?peer-band}
-    (role ?victim {?victim isa human, condition alive}
-                  {?victim age-band youth|young-adult|middle-aged|mature|elderly}
+    (role ?victim <living-human ?victim>
+                  <grown ?victim>
                   ; the crush forms on someone @self has actually met.
-                  {@self acquaintance ?victim /ever}
+                  <ever-acquainted @self ?victim>
                   ; No incestuous crush (kin cross-pair believes-macro).
                   (none {@self (flag-labels cannot-marry) ?victim})
                   ; Opposite-sex: @self's belief that ?victim's PERCEIVED gender
                   ; differs from his own (visible-on-sight -> cacheable).
-                  -{?victim gender (any {@self gender}).target}
+                  -{?victim gender (any /most-substantial {@self gender}).target}
                   ; Similar age: @self's band is within ?victim's perceived age-span
                   ; (+/-1 band). @self's band is bound in the @self role above - an
                   ; inline (any {@self age-band}).target does NOT resolve against the

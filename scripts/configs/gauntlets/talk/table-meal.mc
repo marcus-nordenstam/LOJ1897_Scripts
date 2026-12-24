@@ -151,7 +151,7 @@
       (then
         (for-each ?part (every {? participant @self /ever})
           (bind ?part.subject ?talk)
-          (bind (any {?talk occasion ?}) ?within)
+          (bind (any /most-substantial {?talk occasion ?}) ?within)
           (if (and (substantial (any {?talk participant ?known /ever}))
                    (is-belief ?within) (is-a ?within.target meal))
               (then (bind @true ?found) (break))))))

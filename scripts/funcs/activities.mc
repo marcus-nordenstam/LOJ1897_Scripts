@@ -39,12 +39,12 @@
 
 ; (venue-of ?activity) - where ?activity is held, as @self holds it, or @nothing.
 (define-func venue-of (?activity)
-  (bind (any {?activity venue ?}) ?vo-venue)
+  (bind (any /most-substantial {?activity venue ?}) ?vo-venue)
   (flip (is-belief ?vo-venue) ?vo-venue.target @nothing))
 
 ; (role-in ?activity) - the role @self holds in ?activity, or @nothing.
 (define-func role-in (?activity)
-  (bind (any {@self take-part ?activity ?}) ?ri-held)
+  (bind (any /most-substantial {@self take-part ?activity ?}) ?ri-held)
   (flip (is-belief ?ri-held) ?ri-held.auxiliary @nothing))
 
 ; (part-of ?activity ?label ?target ?aux) - whether the act ?label on ?target and ?aux is a part of
@@ -72,10 +72,10 @@
 
 (define-func /taking-part taking-part ()
   (bind (concat (every <{@self take-part @o ?}>) (every <{@o participant @self}>)) ?tp-taken)
-  (for-each ?tp-bound (every {@self obligation {@self attend ?} ?})
+  (for-each ?tp-bound (every <obliged-to-attend @self ? ?>:@o)
     (bind ?tp-bound.target ?tp-attend)
     (bind ?tp-attend.target ?tp-occ)
-    (bind (any {?tp-occ held-on ?}) ?tp-on)
+    (bind (any /most-substantial {?tp-occ held-on ?}) ?tp-on)
     (if (and (is-belief ?tp-on) (due ?tp-on.target 0 0) (takes-part @self ?tp-occ))
         (then (bind (concat ?tp-taken [?tp-occ]) ?tp-taken))))
   ?tp-taken)
@@ -83,7 +83,7 @@
 ; (held-role ?role) - the activity @self holds the role ?role in, as he holds it, or @nothing: the
 ; shift whose worker or customer he is.
 (define-func held-role (?role)
-  (bind (any {@self take-part ? ?role}) ?hr-part)
+  (bind (any /most-substantial {@self take-part ? ?role}) ?hr-part)
   (flip (is-belief ?hr-part) ?hr-part.target @nothing))
 
 ; (within-activity ?activity) - the activity ?activity is PART OF now, as @self holds it, which task
@@ -157,6 +157,7 @@
   (cond (case (is-a ?activity talk) (or (in-talk ?other ?activity) (hailing-into ?other ?activity)))
         (case (is-a ?activity exchange) (in-list (exchange-men ?activity) ?other))
         (case (is-a ?activity crime-report) (substantial (any {?activity participant ?other})))
+        (case (is-a ?activity impromptu-socializing) (socializing-with ?other ?activity))
         (else (present-at ?other ?activity))))
 
 ; (activity-men ?activity) - the men taking part in ?activity as @self knows them: an exchange's by its
@@ -187,6 +188,17 @@
 ; none for: a customer's (go-drink, buy) where he stands in a building whose kind gives a shift
 ; customers and holds no worker's role there - the shift held at that venue as he knows it, whose
 ; customer's role he takes; else the one he holds a worker's role in; @nothing before he is there.
+; (make-impromptu-socializing ?act ?within) - the impromptu socializing @self's catch-up or tell-gossip ?act
+; makes as it starts when it is part of no activity, kept with its proposal from then on. @nothing within
+; an activity, of which ?act is then a part.
+(define-func make-impromptu-socializing (?act ?within)
+  (flip (is-object ?within) @nothing (share-object (o /invent impromptu-socializing))))
+
+; (socializing-with ?other ?activity) - ?other takes part in the impromptu socializing ?activity: a running
+; catch-up or tell-gossip of @self's is about him and is that activity's own act.
+(define-func socializing-with (?other ?activity)
+  (substantial (any {@self catch-up|tell-gossip ?other} (where (eq (act-activity @o) ?activity)))))
+
 (define-func make-shift (?act ?within)
   (bind (tolerate (spatial @self building)) ?ms-venue)
   (bind (held-role worker) ?ms-shift)
@@ -201,7 +213,7 @@
 ; shopkeeper's shop in its building).
 (define-func works-on (?venue)
   (bind @false ?works)
-  (for-each ?part (every {@self take-part ? worker})
+  (for-each ?part (every <working-in @self ?>:@o)
     (bind (venue-of ?part.target) ?wo-venue)
     (if (and (is-object ?wo-venue) (or (eq ?wo-venue ?venue) (within-place ?wo-venue ?venue)))
         (then (bind @true ?works) (break))))

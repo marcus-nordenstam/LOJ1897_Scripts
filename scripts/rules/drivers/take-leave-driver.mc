@@ -34,7 +34,7 @@
 ; (quiet-seconds ?participant ?talk) - the seconds since ?participant last said a line in ?talk's log,
 ; or since he took his part in it when he has said none there.
 (define-func quiet-seconds (?participant ?talk)
-  (bind (any {?talk participant ?participant}) ?joined)
+  (bind (any /most-substantial {?talk participant ?participant}) ?joined)
   (bind 0.0 ?quiet)
   (if (is-belief ?joined)
       (then (bind (elapsed /seconds /float ?joined) ?quiet)))

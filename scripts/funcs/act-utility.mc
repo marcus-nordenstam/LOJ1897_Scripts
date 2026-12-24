@@ -77,7 +77,7 @@
 ; (effort-weight) - how heavily an effort weighs on @self now: more for each band of strain, less the
 ; more industrious he is.
 (define-func effort-weight ()
-  (any {@self industriousness ?industriousness=0.5})
+  (any /most-substantial {@self industriousness ?industriousness=0.5})
   (* (+ 1.0 (* k-strain-effort-per-band (strain-bands)))
      (- 1.0 (* k-industry-effort-pull (trait-pull ?industriousness)))))
 
@@ -98,7 +98,7 @@
 ; @nothing when he knows none of these.
 (define-func whereabouts (?man)
   (bind (place-holding (tolerate (spatial ?man space /most-recent-memory))) ?wb-seen)
-  (bind (any {?man home ?}) ?wb-home)
+  (bind (any /most-substantial {?man home ?}) ?wb-home)
   (cond (case (substantial (tolerate (spatial ?man space))) ?man)
         (case (substantial ?wb-seen) ?wb-seen)
         (case (is-belief ?wb-home) ?wb-home.target)
@@ -114,7 +114,7 @@
 ; (tables/propriety.mc), times how far his inhibition holds him back.
 (define-func impropriety (?label)
   (cond (case (not (table-match propriety act ?label)) 0.0)
-        (else (any {@self inhibition ?inhibition=k-mean-inhibition})
+        (else (any /most-substantial {@self inhibition ?inhibition=k-mean-inhibition})
               (* k-propriety-spans k-band-value-span (unfitting ?label) ?inhibition))))
 
 ; (unfitting ?label) - how unfitting an act of ?label is where @self is now: the worst row a setting
@@ -214,24 +214,24 @@
         (case {@self company crowded} -2.0) (else 0.0)))
 
 (define-func social-act-utility ()
-  (any {@self enthusiasm ?enthusiasm=0.5})
-  (any {@self withdrawal ?withdrawal=0.5})
+  (any /most-substantial {@self enthusiasm ?enthusiasm=0.5})
+  (any /most-substantial {@self withdrawal ?withdrawal=0.5})
   (+ (* k-kind-disposition-utility (- ?enthusiasm ?withdrawal))
      (* k-kind-band-utility (company-bands))))
 
 (define-func toil-act-utility ()
-  (any {@self industriousness ?industriousness=0.5})
+  (any /most-substantial {@self industriousness ?industriousness=0.5})
   (- (* k-kind-disposition-utility (trait-pull ?industriousness))
      (* k-kind-band-utility (strain-bands))))
 
 (define-func play-act-utility ()
-  (any {@self openness ?openness=0.5})
-  (any {@self enthusiasm ?enthusiasm=0.5})
+  (any /most-substantial {@self openness ?openness=0.5})
+  (any /most-substantial {@self enthusiasm ?enthusiasm=0.5})
   (+ (* k-kind-disposition-utility (trait-pull (* 0.5 (+ ?openness ?enthusiasm))))
      (* k-kind-band-utility (tedium-bands))))
 
 (define-func devotion-act-utility ()
-  (any {@self devoutness ?devoutness=0.5})
+  (any /most-substantial {@self devoutness ?devoutness=0.5})
   (* k-kind-disposition-utility (trait-pull ?devoutness)))
 
 (define-func enjoyed-act (?act)

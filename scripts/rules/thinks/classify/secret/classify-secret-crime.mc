@@ -42,9 +42,9 @@
   (cond
     (case (is-object ?we-victim)
       (bind [] ?we-weapon)
-      (for-each ?we-tie (every {? ? ?we-victim /ever})
-        (if (and (is-object ?we-tie.subject) (substantial (any {@self /pres own ?we-tie.subject})))
+      (for-each ?we-tie (every <ever-held ? ? ?we-victim>:@o)
+        (if (and (is-object ?we-tie.subject) (substantial (any <owns @self ?we-tie.subject>)))
             (then (bind (concat ?we-weapon ?we-tie) ?we-weapon))))
-      (concat ?crime ?we-done-for ?we-there (every {@self ? ?we-victim /ever})
+      (concat ?crime ?we-done-for ?we-there (every <ever-held @self ? ?we-victim>:@o)
               (every {@self intent {@self ? ?we-victim} /ever}) ?we-weapon))
     (else (concat ?crime ?we-done-for ?we-there))))

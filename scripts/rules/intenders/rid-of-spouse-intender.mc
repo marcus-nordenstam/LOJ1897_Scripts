@@ -35,7 +35,7 @@
               {@self psychopathy ?psychopathy}
               {@self inhibition ?inhibition} 
               {@self age-band young-adult|middle-aged|mature|elderly}
-    (role ?spouse {?spouse isa human, condition alive} {@self spouse ?spouse} {?spouse wealth ?spouse-wealth}
+    (role ?spouse <living-human ?spouse> {@self spouse ?spouse} {?spouse wealth ?spouse-wealth}
                   {@self detest|dislike ?spouse}:?spouse-bond
                   (select (policy first-match))
 

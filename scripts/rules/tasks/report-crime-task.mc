@@ -50,7 +50,7 @@
         (set-outcome ?report-crime /succ)))
     ; written, for the record
     (try
-      (role ?focus {?focus (flag-labels reportable-crime) @self /ever}
+      (role ?focus <ever-crime ?focus @self>
         (role ?station ^police-station (not (spatial @self building ?station))
                        (select (score (near @self ?station)) (policy roulette unknown-last))
           (belief {@self education ?education}
@@ -61,7 +61,7 @@
     ; knows no station -> search the region for one; the search's own /fail is what the
     ; abandon try below reads as "this town has no police station".
     (try
-      (role ?focus {?focus (flag-labels reportable-crime) @self /ever}
+      (role ?focus <ever-crime ?focus @self>
         (role -?station ^police-station)
         (belief {@self education ?education}
                     -{@self report-crime ?focus /succ /ever}
@@ -88,7 +88,7 @@
                 (then (maintain-proposal {@self write-doc ?ltr (nl-written-msg "I suspect ?focus")})))))
         (stage
           (effects
-            (if (unsubstantial (any {?focus condition dead})) (then (begin-belief {@self suspect ?focus})))
+            (if (unsubstantial (any <dead ?focus>)) (then (begin-belief {@self suspect ?focus})))
             (bb-clear ?report-crime bbk-letter)
             (open-report-case ?focus)
             (set-outcome ?report-crime /succ)))))

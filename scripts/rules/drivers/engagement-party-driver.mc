@@ -26,9 +26,9 @@
               {@self gender male}
               -{@self spouse ?}
               {@self fiancee ?}
-    (role ?bride {?bride isa human, condition alive}
-                 {?bride gender female}
-                 {?bride age-band young-adult|middle-aged|mature|elderly}
+    (role ?bride <living-human ?bride>
+                 <a-woman ?bride>
+                 <an-adult ?bride>
                  -{?bride spouse ?}
                  {@self fiancee ?bride}
                  {?bride name ?bride-name}

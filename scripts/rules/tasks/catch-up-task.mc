@@ -19,7 +19,7 @@
           (if (unsubstantial (any {@self hear-news ?friend ? /succ /(caused-by ?catch-up)}))
               (then (maintain-proposal {@self hear-news ?friend @nothing})))))
       (stage
-        (bind (any {@self hear-news ?friend ? /succ /(caused-by ?catch-up)}) ?heard)
+        (bind (any /most-substantial {@self hear-news ?friend ? /succ /(caused-by ?catch-up)}) ?heard)
         (bind (asked-back-by ?friend ?heard) ?asked)
         (effects (maintain-proposal {@self tell-news ?friend ?asked}))))
     (try

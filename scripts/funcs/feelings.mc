@@ -99,7 +99,7 @@
 
 ; (held-trait ?trait) - the value @self holds of the trait ?trait, the mean when he holds none.
 (define-func held-trait (?trait)
-  (any {@self ?trait ?value=0.5})
+  (any /most-substantial {@self ?trait ?value=0.5})
   ?value)
 
 ; Does a trait-affect row of ?row-category cover a feeling over ?category.
@@ -112,7 +112,7 @@
 ; its onset, from the weight of what happened: bent by every trait-affect row for the kind and the
 ; category, then by how far his agitation stands from calm.
 (define-func onset-strength (?kind ?weight ?category)
-  (any {@self agitation ?agitation=0.5})
+  (any /most-substantial {@self agitation ?agitation=0.5})
   (bind (trait-bent ?kind ?category (+ /float ?weight 0.0)) ?felt)
   (clamp (* ?felt (+ 1.0 (* (- (clamp ?agitation 0.0 1.0) 0.5) k-agitation-onset-gain))) 0.0 1.0))
 

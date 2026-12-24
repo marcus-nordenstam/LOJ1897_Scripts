@@ -37,19 +37,19 @@
               {@self spouse ?}
               -{@self lover ?}
               {@self age-band ?peer-band}
-    (role ?lover {?lover isa human, condition alive}
-                 {?lover age-band young-adult|middle-aged|mature|elderly}
+    (role ?lover <living-human ?lover>
+                 <an-adult ?lover>
                  ; the paramour must NOT be @self's own spouse (a third party).
                  -{@self spouse ?lover}
                  ; the affair ignites with a known third party (social tie).
-                 {@self acquaintance ?lover /ever}
+                 <ever-acquainted @self ?lover>
                  ; @self's band within ?lover's perceived age-span (+/-1). Bound in
                  ; the @self role: an inline (any {@self age-band}).target does not
                  ; resolve against the plural age-span belief.
                  {?lover age-span ?peer-band}
                  ; opposite-sex: @self's belief that ?lover's PERCEIVED gender differs
                  ; from his own (visible-on-sight -> cacheable), and non-kin.
-                 -{?lover gender (any {@self gender}).target}
+                 -{?lover gender (any /most-substantial {@self gender}).target}
                  (none {@self (flag-labels cannot-marry) ?lover})
                  ; One of them, drawn - the straying is rolled once per NPC per month, not once
                  ; per acquaintance.

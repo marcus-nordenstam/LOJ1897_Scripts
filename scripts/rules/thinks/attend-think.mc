@@ -7,10 +7,10 @@
 ; occasion he missed, caused by its date, which he still remembers.
 (think attendance-lapsed
   (role ?occ {?occ held-on ?held-on}:?date
-             {@self obligation {@self attend ?occ} ?}
+             <obliged-to-attend @self ?occ ?>
     (when (held-before-today ?held-on))
     (effects
-      (any {@self obligation {@self attend ?occ} ?}): ?obligation
+      (any /most-substantial <obliged-to-attend @self ?occ ?>:@o): ?obligation
       (feel guilt ?occ k-lapsed-duty-weight @false k-lapsed-duty-hours @nothing ?date @nothing)
       (end-belief ?obligation))))
 

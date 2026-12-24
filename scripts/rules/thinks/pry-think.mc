@@ -9,11 +9,11 @@
   (cooldown 1 m try-once)
   (rng-stream incidents)
   (belief {@self age-band young-adult|middle-aged|mature|elderly}
-    (role ?host {?host isa human, condition alive} (spatial ?host co-located-building @self)
+    (role ?host <living-human ?host> (spatial ?host co-located-building @self)
                 {?host spouse ?host-spouse, gender ?host-gender}
                 (!= ?host @self)
                 (not (spatial ?host-spouse co-located-building @self))
-      (role ?visitor {?visitor isa human, condition alive} (spatial ?visitor co-located-building @self)
+      (role ?visitor <living-human ?visitor> (spatial ?visitor co-located-building @self)
                      (!= ?visitor ?host)
                      (!= ?visitor @self)
                      (!= ?visitor ?host-spouse)

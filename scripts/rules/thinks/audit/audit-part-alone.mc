@@ -6,7 +6,7 @@
 (audit audit-part-alone
   (on-end {?talk participant ?other}:?their-part)
   (after-seconds k-notice-s)
-  (bind (any {?talk participant @self}) ?part)
+  (bind (any /most-substantial {?talk participant @self}) ?part)
   (when (and (neq ?other @self)
              (is-belief ?part)
              (unsubstantial (bb-public-any ?talk bbk-hail))

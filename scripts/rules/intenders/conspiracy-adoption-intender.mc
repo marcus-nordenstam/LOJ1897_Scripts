@@ -13,10 +13,10 @@
   (cooldown 1 m try-once)
   (rng-stream perpetration)
   (belief {@self psychopathy ?psychopathy}
-    (role ?instigator {?instigator isa human, condition alive}
+    (role ?instigator <living-human ?instigator>
                       {@self desire|crave ?instigator}
                       (!= ?instigator @self)
-      (role ?victim {?victim isa human, condition alive}
+      (role ?victim <living-human ?victim>
                     {?instigator intent {?instigator kill ?victim}}:?their-intent
                     -{?victim condition dead}
                     (!= ?victim @self)

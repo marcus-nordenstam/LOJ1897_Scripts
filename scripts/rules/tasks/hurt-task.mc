@@ -48,5 +48,5 @@
 
 ; ?man is beaten down as the deliberator knows him: senseless or dead.
 (define-func beaten-down (?man)
-  (or (substantial (any {?man awareness unconscious}))
-      (substantial (any {?man condition dead}))))
+  (or (substantial (any <unconscious ?man>))
+      (substantial (any <dead ?man>))))

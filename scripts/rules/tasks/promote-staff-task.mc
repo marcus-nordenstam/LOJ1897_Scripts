@@ -26,7 +26,7 @@
           (role ?wp {?org workplace ?wp}
             (when (within-space @self ?wp))
             (effects
-              (any {?worker job.level ?cur})
+              (any /most-substantial {?worker job.level ?cur})
               (table-match level-rank level ?cur rank ?rank)
               (table-match level-rank rank (+ ?rank 1) level ?next)
               (maintain-intent {@self intent {@self SAY (msg /utterable {?worker job.level ?next}) ?worker}}))))))))

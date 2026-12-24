@@ -10,3 +10,15 @@
 
 ; A voice raised to shout to someone further off: a hail, and the answers to one.
 (define-bounds shout (radius k-shouting-distance))
+
+; The other sounds, each as far as it carries.
+(define-bounds squeak (radius 3.0))
+(define-bounds song (radius k-speech-earshot))
+(define-bounds laugh (radius k-speech-earshot))
+(define-bounds scream (radius 30.0))
+(define-bounds crash (radius 25.0))
+(define-bounds boom (radius 300.0))
+
+; A smell, as far as it is smelt.
+(define-bounds cheese-smell (radius 1.0))
+(define-bounds fart (radius 1.5))

@@ -4,7 +4,7 @@
 
 (audit audit-no-hail-within-talk
   (on-begin {@self hail ?partner}:?hail)
-  (bind (any {? participant @self}) ?part)
+  (bind (any /most-substantial {? participant @self}) ?part)
   (when (is-belief ?part))
   (effects
     (debug-print "talk-invariant I1 NO-HAIL-WITHIN-TALK: @self hailed ?partner while in the talk (what-talk @self)")

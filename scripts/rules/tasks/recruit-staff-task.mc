@@ -92,7 +92,7 @@
       (try
         (lock)
         (role ?spent ^application (spatial ?spent held-by @self)
-                                     {@self READ ?spent /succ}
+                                     <has-read @self ?spent>
           (role ?wp {?org workplace ?wp}
                     {?org display-ad ?}
             (effects (maintain-proposal {@self collect-applications ?wp})))))
@@ -126,7 +126,7 @@
         ; var, never a second role: a filter that names another role's var is a join, and a
         ; join admits nobody here (measured twice, the second role cast first or last, while
         ; the same filters as one role admit every man as his doc-table is read).
-        (role ?p ^human {?p apply-for ?job /succ}
+        (role ?p ^human <applied-for ?p ?job>
                            {?job org ?org}
                            -{? job ?job}
                            -{?job offered-to ?}
@@ -137,7 +137,7 @@
       ; THE REJECTION: the seat he asked for is held, and he was never answered about it.
       (try
         (lock)
-        (role ?p ^human {?p apply-for ?job /succ}
+        (role ?p ^human <applied-for ?p ?job>
                            {?job org ?org}
                            {? job ?job}
                            -{@self draft-verdict ?p ?job /succ}

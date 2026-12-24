@@ -23,19 +23,19 @@
   (track-skill-level personnel)
   (tar ^human)
   (aux job)
-  (role ?org {@self duty-to ?org recruit-staff}
+  (role ?org <duty-to-recruit @self ?org>
     (and
       ; SIGN HIM ON: his seat is nobody's yet. HIRE writes a man standing in front of the
       ; book, so his reach is this rung's to assert.
       (try
-        (role ?applicant {?applicant isa human}
+        (role ?applicant <a-human ?applicant>
                          (spatial ?applicant co-located @self /env)
                          -{?applicant job ?}  ; he holds no seat I know of
                          -{? job ?job}        ; and nobody holds the one he came for
                          -{@self HIRE ?applicant ? /succ /(caused-by ?hire-applicant)}
           (declare-utility always-pick)
           (effects
-            (any {?job job-id ?line})
+            (any /most-substantial {?job job-id ?line})
             (maintain-proposal {@self HIRE ?applicant ?line}))))
 
       ; SIGNED: the book says he is on it, so the seat is his - and the word goes to him. The
@@ -49,7 +49,7 @@
                          -{@self SAY (msg {?applicant job ?}) ?applicant /succ /(caused-by ?hire-applicant)}
           (declare-utility always-pick)
           (effects
-            (any {?job job-id ?line})
+            (any /most-substantial {?job job-id ?line})
             (kind ?job): ?jk
             (msg /utterable {?applicant job (o ?jk <job-seat ?org ?line>)}): ?msg
             (check ?msg)
@@ -70,7 +70,7 @@
       ; is the refusal. Spoken TO the man it is meant for: a bystander hears it as news of
       ; the seat, never as his own verdict.
       (try
-        (role ?applicant {?applicant isa human}
+        (role ?applicant <a-human ?applicant>
                          (spatial ?applicant co-located @self /env)
                          {? job ?job}          ; somebody holds the seat he came for
                          -{?applicant job ?}   ; and it is not him
@@ -78,16 +78,16 @@
                          -{@self SAY (msg {? job ?}) ?applicant /succ /(caused-by ?hire-applicant)}
           (declare-utility always-pick)
           (effects
-            (any {?job job-id ?line})
+            (any /most-substantial {?job job-id ?line})
             (kind ?job): ?jk
-            (any {?holder job ?job})
+            (any /most-substantial {?holder job ?job})
             (msg /utterable {?holder job (o ?jk <job-seat ?org ?line>)}): ?msg
             (check ?msg)
             (maintain-intent {@self intent {@self SAY ?msg ?applicant}}))))
 
       ; TURNED AWAY: the refusal landed, and he knows whose the seat is.
       (try
-        (role ?applicant {?applicant isa human}
+        (role ?applicant <a-human ?applicant>
                          {? job ?job}
                          -{?applicant job ?}
                          -{@self HIRE ?applicant ? /succ /(caused-by ?hire-applicant)}

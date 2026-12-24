@@ -23,7 +23,7 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
-    (role ?target {?target isa human, condition alive}
+    (role ?target <living-human ?target>
       {@self emotion anger ?target}:?grievance
       -{@self report-crime ?target /succ /(caused-by ?grievance)}
       (when (or {@self report-crime ?target}
@@ -38,7 +38,7 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
-    (role ?target {?target isa human, condition alive}
+    (role ?target <living-human ?target>
       {@self emotion distress {?target ? ? ? /ever}}:?grievance
       -{@self report-crime ?target /succ /(caused-by ?grievance)}
       (when (or {@self report-crime ?target}
@@ -58,7 +58,7 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
-    (role ?target {?target isa human, condition alive}
+    (role ?target <living-human ?target>
       {@self emotion fear ?target}:?grievance
       -{@self confess-letter ?target /succ /(caused-by ?grievance)}
       (when (poll (substantial (caused-by ?grievance {@self lover|HAVE-SEX-WITH ? /ever}))))
@@ -73,7 +73,7 @@
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
-    (role ?target {?target isa human, condition alive}
+    (role ?target <living-human ?target>
       {@self emotion guilt {@self lover|HAVE-SEX-WITH ?target /ever}}:?grievance
       -{@self confess-letter ?target /succ /(caused-by ?grievance)}
       (when (or {@self confess-letter ?target}

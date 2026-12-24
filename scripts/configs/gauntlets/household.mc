@@ -54,7 +54,7 @@
 ; The address of the home ?who believes he lives in, cut at its unit.
 (define-func household-home-address (?who)
   (enter-mind ?who)
-  (bind (any {@self home ?}) ?hha-lives)
+  (bind (any /most-substantial {@self home ?}) ?hha-lives)
   (bind (flip (is-belief ?hha-lives) (address-household (address ?hha-lives.target)) @nothing) ?hha-address)
   (exit-mind)
   ?hha-address)
@@ -79,7 +79,7 @@
 ; Whether the household of the home ?who believes he lives in is his own.
 (define-func household-home-is-his (?who)
   (enter-mind ?who)
-  (bind (any {@self home ?}) ?hhi-lives)
+  (bind (any /most-substantial {@self home ?}) ?hhi-lives)
   (bind (and (is-belief ?hhi-lives) (= (household-at ?hhi-lives.target) (household-of @self))) ?hhi-his)
   (exit-mind)
   ?hhi-his)

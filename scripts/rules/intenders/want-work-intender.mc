@@ -25,9 +25,9 @@
 ; "needs work" for a seeker with no wealth belief yet (the inner (and ..) is false).
 ; Shared by the two job_search pre-commit cases (head to a known board / search for one).
 (define-func job-seeker (?w ?age)
-  (any {?w repute ?repute=@nothing})
+  (any /most-substantial {?w repute ?repute=@nothing})
   (and (>= ?age 16)
        (<= ?age 55)
        (!= ?repute scandalous)
        (or (any {?w life-aim wealth-aim})
-           (not (and (any {?w wealth ?wl}) (>= ?wl k-seek-job-wealth-ceiling))))))
+           (not (and (any /most-substantial {?w wealth ?wl}) (>= ?wl k-seek-job-wealth-ceiling))))))

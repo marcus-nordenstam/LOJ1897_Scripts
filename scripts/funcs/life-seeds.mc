@@ -43,7 +43,7 @@
 
 ; (match-love-drawn) - whether @self's match was a love match, drawn by his class.
 (define-func match-love-drawn ()
-  (any {@self class-situation ?mld-class=@nothing})
+  (any /most-substantial {@self class-situation ?mld-class=@nothing})
   (chance (flip (table-match match-love-chance class ?mld-class chance ?mld-chance)
                 ?mld-chance
                 k-match-love-chance-unknown)))
@@ -64,8 +64,8 @@
 ; greater fortune. Their fit moves the liking a band either way between like and adore. Attraction
 ; only where @self is drawn to ?other's sex.
 (define-func seed-courtship (?other ?love ?cause)
-  (any {@self compassion ?sc-compassion=0.5})
-  (any {@self enthusiasm ?sc-enthusiasm=0.5})
+  (any /most-substantial {@self compassion ?sc-compassion=0.5})
+  (any /most-substantial {@self enthusiasm ?sc-enthusiasm=0.5})
   (bind (or ?love (chance (* k-courtship-keen-share (+ ?sc-compassion ?sc-enthusiasm)))) ?sc-adores)
   (bind (fit ?other) ?sc-fit)
   (if (> ?sc-fit k-courtship-fit-band) (then (bind @true ?sc-adores)))
@@ -75,8 +75,8 @@
   (seed-stance ?other trust ?cause)
   (if (> (fortune-gap ?other) k-envy-gap-min)
       (then (seed-stance ?other admire ?cause)))
-  (any {@self gender ?sc-mine=@nothing})
-  (any {?other gender ?sc-theirs=@nothing})
+  (any /most-substantial {@self gender ?sc-mine=@nothing})
+  (any /most-substantial {?other gender ?sc-theirs=@nothing})
   (bind (drawn-to (and (substantial ?sc-mine) (= ?sc-mine ?sc-theirs))) ?sc-drawn)
   (cond
     (case (not ?sc-drawn) @nothing)
@@ -133,7 +133,7 @@
   (enter-mind ?bride)
   (o /invent wedding): ?sw-wedding
   (begin-belief {?sw-wedding host @self})
-  (bind (any <what-home @self>) ?sw-home)
+  (bind (any /most-substantial <what-home @self>) ?sw-home)
   (if (substantial ?sw-home)
       (then (begin-belief {?sw-wedding venue ?sw-home})))
   (begin-belief {?sw-wedding held-on (occasion-held-on ?day k-occasion-start-hour k-occasion-end-hour)})
@@ -145,7 +145,7 @@
   (enter-mind ?self)
   (observe ?other): ?shh-other
   (begin-belief {?shh-other name (attr ?other name)})
-  (bind (any {@self home ?}) ?shh-home)
+  (bind (any /most-substantial {@self home ?}) ?shh-home)
   (if (is-belief ?shh-home)
       (then (begin-belief {?shh-other home ?shh-home.target})))
   (exit-mind))

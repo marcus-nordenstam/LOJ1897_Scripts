@@ -180,7 +180,7 @@
 (define-func habit-times (?act)
   (bind 1 ?most)
   (bind ?act.label ?label)
-  (for-each ?habit (every {?act.subject ?label ? /ever} (where (same-run ?act @o)))
+  (for-each ?habit (every <ever-held ?act.subject ?label ? (where (same-run ?act @o))>:@o)
     (bind (times ?habit) ?times)
     (if (> ?times ?most) (then (bind ?times ?most))))
   ?most)
@@ -317,7 +317,7 @@
 ; where it was; unsure when he cannot say.
 (define-func sight-band (?act)
   (bind (distance (perceived-from ?act) (place-of ?act)) ?metres)
-  (cond (case (not (substantial ?metres)) unsure)
+  (cond (case (unsubstantial ?metres) unsure)
         (case (<= ?metres k-near-sight-m) near)
         (case (<= ?metres k-far-sight-m) distant)
         (else far)))
@@ -387,7 +387,7 @@
 
 ; The part of the day ?band of the day the event ?event describes began, past midnight for the night.
 (define-func band-of (?event ?band)
-  (band-interval (start-time (any ?event)) ?band))
+  (band-interval (start-time (any /most-substantial ?event)) ?band))
 
 ; "Where were you the night he died?"
 (define-func where-was-band-of (?who ?event ?band)
@@ -461,7 +461,7 @@
 ; day>}, at most k-told-habits. He does not know - or, placing himself somewhere else then, he
 ; was not there - but she is in the Red Lion most evenings. @unknown when no habit answers either.
 (define-func or-habit (?who ?when)
-  (bind (every {?who /pres frequent ? ?} (where (part-during @o.auxiliary ?when))) ?habits)
+  (bind (every <frequents ?who ? ? (where (part-during @o.auxiliary ?when))>:@o) ?habits)
   (bind (highest /start <whereabouts @self ?when>) ?mine)
   (bind (substantial ?mine) ?elsewhere)
   (for-each ?habit ?habits
@@ -684,10 +684,10 @@
 ; when he holds no light of any.
 (define-func sighting-light (?man)
   (bind @nothing ?sl-light)
-  (for-each ?seen (every {?man ? ? ? /ever})
+  (for-each ?seen (every <ever-held ?man ? ?>:@o)
     (if (and (is-act ?seen) (saw-it ?seen))
         (then
-          (bind (any {(place-of ?seen) light-level ?}) ?sl-held)
+          (bind (any /most-substantial {(place-of ?seen) light-level ?}) ?sl-held)
           (if (is-belief ?sl-held)
               (then
                 (cond (case (eq ?sl-held.target unlit) (bind unlit ?sl-light))

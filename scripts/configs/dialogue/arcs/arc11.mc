@@ -19,7 +19,7 @@
     (setup-implant-act {@self go-to ?a11k-shed @nothing /(at ?a11k-shed)} (- (time seconds) (seconds 1265 min)) /succ))
   (setup-as-of (- (time seconds) (seconds 1245 min))
     (setup-implant-act {@self kill ?a11k-foreman /(at ?a11k-shed)} (- (time seconds) (seconds 21 h)) /succ))
-  (bind (any {@self home ?}).target ?a11k-home)
+  (bind (any /most-substantial {@self home ?}).target ?a11k-home)
   (setup-as-of (- (time seconds) (seconds 1225 min))
     (setup-implant-act {@self go-to ?a11k-home @nothing /(at ?a11k-home)} (- (time seconds) (seconds 1245 min)) /succ))
   (exit-mind))

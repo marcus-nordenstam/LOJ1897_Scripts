@@ -181,7 +181,7 @@
 ; (hailed-back ?other) - in a mind: since @self last turned ?other down he hailed ?other, or took up a
 ; hail of ?other's, which ended the need.
 (define-func hailed-back (?other)
-  (bind (any {@self turn-down ?other ? /succ /ever /most-recent}) ?turn-down)
+  (bind (any /most-substantial {@self turn-down ?other ? /succ /ever /most-recent}) ?turn-down)
   (or (any-happened-since (every {@self hail ?other /ever}) ?turn-down)
       (any-happened-since (every {@self take-up ?other /succ /ever}) ?turn-down)))
 
@@ -307,7 +307,7 @@
   (bb-public-write-rec ?talk bbk-roster @self /(standing in))
   (bb-public-write-rec ?talk bbk-roster ?partner /(standing in))
   (setup-implant-act {@self take-up ?partner} (inv-ago 60) /succ)
-  (bind (any {@self take-up ?partner /succ /ever}) ?take-up)
+  (bind (any /most-substantial {@self take-up ?partner /succ /ever}) ?take-up)
   (setup-as-of (inv-ago 50)
     (begin-belief {?talk participant @self /(caused-by ?take-up)})
     (begin-belief {?talk participant ?partner}))
@@ -317,11 +317,11 @@
 ; in the talk began before the line did.
 (define-func inv-speaking-in-talk (?who)
   (enter-mind ?who)
-  (bind (any {@self SAY ? ?}) ?SAY)
+  (bind (any /most-substantial {@self SAY ? ?}) ?SAY)
   (bind (what-talk @self) ?talk)
   (bind (and (is-belief ?SAY) (is-object ?SAY.auxiliary) (is-a ?SAY.auxiliary human)
              (not (hail-own-line ?SAY)) (in-same-talk @self ?SAY.auxiliary)
-             (< (start-time (any {?talk participant ?SAY.auxiliary})) (start-time ?SAY)))
+             (< (start-time (any /most-substantial {?talk participant ?SAY.auxiliary})) (start-time ?SAY)))
         ?speaking)
   (exit-mind)
   ?speaking)
@@ -331,11 +331,11 @@
 (define-func inv-selftest-i2 (?speaker)
   (setup-cast i2-speaker ?speaker)
   (enter-mind ?speaker)
-  (bind (any {@self SAY ? ?}) ?SAY)
+  (bind (any /most-substantial {@self SAY ? ?}) ?SAY)
   (check (is-belief ?SAY))
   (bind ?SAY.auxiliary ?listener)
   (bind (what-talk @self) ?talk)
-  (bind (any {?talk participant ?listener}) ?his-part)
+  (bind (any /most-substantial {?talk participant ?listener}) ?his-part)
   (check (< (start-time ?his-part) (start-time ?SAY)))
   (bb-public-clear-rec ?talk bbk-roster ?listener)
   (setup-as-of (- (start-time ?SAY) (seconds 1 s)) (end-belief ?his-part))
@@ -382,7 +382,7 @@
 (define-func inv-selftest-i10 (?hailer ?hailed)
   (enter-mind ?hailer)
   (bind (debug-to-mind ?hailed) ?partner)
-  (bind (any {@self hail ?partner}) ?hail)
+  (bind (any /most-substantial {@self hail ?partner}) ?hail)
   (check (is-belief ?hail))
   (new-talk): ?talk
   (setup-as-of (- (start-time ?hail) (seconds 60 s))
@@ -433,7 +433,7 @@
 ; (inv-i2-gate-holds) - in the I2 implant's speaker's mind: the line he is saying is one I2's audit counts.
 (define-func inv-i2-gate-holds ()
   (enter-mind (setup-cast i2-speaker))
-  (bind (any {@self SAY ? ?}) ?SAY)
+  (bind (any /most-substantial {@self SAY ? ?}) ?SAY)
   (bind (and (is-belief ?SAY) (substantial ?SAY.auxiliary) (not (participant-with ?SAY.auxiliary))
              (not (hail-own-line ?SAY)) (not (left-talk-since ?SAY ?SAY.auxiliary)))
         ?counted)

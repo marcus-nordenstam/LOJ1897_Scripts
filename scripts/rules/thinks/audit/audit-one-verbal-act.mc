@@ -4,7 +4,7 @@
 
 (audit audit-one-verbal-act
   (on-begin {@self SAY ?msg ?audience}:?SAY)
-  (bind (any {@self hail ?}) ?hail)
+  (bind (any /most-substantial {@self hail ?}) ?hail)
   (when (and (is-belief ?hail) (not (hail-own-line ?SAY))))
   (effects
     (debug-print "talk-invariant I5 ONE-VERBAL-ACT: @self hails ?hail and says ?msg to ?audience")

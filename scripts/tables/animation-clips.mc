@@ -1,5 +1,5 @@
 ; Every clip an act plays and every hand pose it holds, by the NAME the corpus calls it, and the file of the
-; animation library it is: a clip's .gra, a hand pose's .grap in the Hand folder ((hand-pose "<name>")). A file
+; animation library it is: a clip's .gra, a hand pose's .grap in the Procedural folder ((hand-pose "<name>")). A file
 ; renamed on disk changes its record and nothing else. POSTURE is the posture kind a clip holds the body in, _
 ; for standing and for every hand pose: while a body plays one, its box is fitted to the pose once the clip has
 ; settled, and its ground contact rests that box on the ground.

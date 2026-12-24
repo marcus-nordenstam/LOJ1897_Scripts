@@ -13,12 +13,12 @@
 
 ; (family-of ?person) - the family ?person is a spouse in, as @self holds it, or @nothing.
 (define-func family-of (?person)
-  (bind (any {?person family ?}) ?spouse-in)
+  (bind (any /most-substantial {?person family ?}) ?spouse-in)
   (flip (is-belief ?spouse-in) ?spouse-in.target @nothing))
 
 ; (birth-family-of ?person) - the family ?person was born into, as @self holds it, or @nothing.
 (define-func birth-family-of (?person)
-  (bind (any {?person birth-family ?}) ?born-in)
+  (bind (any /most-substantial {?person birth-family ?}) ?born-in)
   (flip (is-belief ?born-in) ?born-in.target @nothing))
 
 ; (has-spouse ?family) - @self holds someone a spouse in ?family.
@@ -66,11 +66,8 @@
 
 ; (mother-of ?child) - the mother @self holds ?child to have, or @nothing.
 (define-func mother-of (?child)
-  (bind @nothing ?mother)
-  (for-each ?parented (every {?child parent ?})
-    (if (or (eq ?parented.label mother) (female ?parented.target))
-        (then (bind ?parented.target ?mother) (break))))
-  ?mother)
+  (pick (any /most-substantial {?child parent ?mother} (where (or (eq @o.label mother) (female @o.target))))
+        /(substantial-pick ?mother) /(else-pick @nothing)))
 
 ; (may-be-spouse-in ?family ?person) - ?person may be a spouse in ?family: nobody is, or only his
 ; spouse is.
@@ -83,11 +80,7 @@
 
 ; (parent-in ?family ?person) - @self holds ?person the parent of a child born into ?family.
 (define-func parent-in (?family ?person)
-  (bind @false ?parent)
-  (for-each ?born-in (every {? birth-family ?family})
-    (if (substantial (any {?born-in.subject parent ?person}))
-        (then (bind @true ?parent) (break))))
-  ?parent)
+  (substantial (any {?pi-child birth-family ?family} {?pi-child parent ?person})))
 
 ; (wed-families ?husband ?wife) - the couple are spouses in one family: the husband's, or a new one
 ; he founds, or hers when a child of his was born into it. Hers merges into his only when each has a
@@ -163,7 +156,7 @@
 (define-func husband-in (?bond)
   (cond (case (eq ?bond.label husband) ?bond.target)
         (case (eq ?bond.label wife) ?bond.subject)
-        (case (substantial (any {?bond.target gender male})) ?bond.target)
+        (case (substantial (any <a-man ?bond.target>)) ?bond.target)
         (else ?bond.subject)))
 
 ; (wife-in ?bond) - the other of the couple a spouse bond names.

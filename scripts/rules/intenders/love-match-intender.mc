@@ -28,8 +28,8 @@
     ;; in via gossip/believe_about; permissive on the unknown), her repute as HE
     ;; sees it (3-arg situation), and crucially her RECIPROCAL fancy as SHE TOLD
     ;; HIM (confess-fancy minted {?beloved fancy @self} in his mind). No mind peek.
-    (role ?beloved {?beloved isa human, condition alive}
-                  {?beloved age-band young-adult|middle-aged|mature|elderly}
+    (role ?beloved <living-human ?beloved>
+                  <an-adult ?beloved>
                   (or -{?beloved fiancee ?} {?beloved fiancee @self})
                   (or -{@self fiancee ?} {@self fiancee ?beloved})
                   -{?beloved spouse ?}
@@ -64,7 +64,7 @@
                   ; ... opposite-sex: @self's belief that the beloved's PERCEIVED
                   ; gender differs from his own (gender is visible-on-sight, so this
                   ; dynamic-target belief is object-cacheable; drops same-sex passes).
-                  -{?beloved gender (any {@self gender}).target}
+                  -{?beloved gender (any /most-substantial {@self gender}).target}
                   {?beloved age-span ?peer-band}
 
       ;; Live un-betrothed re-check: the role filters are alpha-indexed and go stale

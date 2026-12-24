@@ -29,10 +29,7 @@
 ; intent of his, began.
 (define-func sought-in-vain (?who ?since)
   (bind (start-time ?since) ?began)
-  (bind @false ?vain)
-  (for-each ?find-person (every {@self find-person ?who ? /fail /ever})
-    (if (>= (start-time ?find-person) ?began)
-        (then (bind @true ?vain) (break))))
+  (bind (substantial (any {@self find-person ?who ? /fail /ever} (where (>= (start-time @o) ?began)))) ?vain)
   ?vain)
 
 ; He stands inside ?place, a building or a unit.

@@ -11,7 +11,7 @@
 (audit audit-talk-from-afar
   (on-begin {@self SAY ? ?audience}:?SAY)
   (bind (what-talk @self) ?talk)
-  (bind (any {?talk participant @self}) ?part)
+  (bind (any /most-substantial {?talk participant @self}) ?part)
   (when (and (presented-lod)
              (none {@self WALK|RUN ?})
              (is-object ?audience)

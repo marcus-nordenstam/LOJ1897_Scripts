@@ -10,7 +10,7 @@
 (think classify-neighbour
   (and
     (try
-      (role ?other {?other isa human} {?other home ?} -{@self neighbour ?other} (neq ?other @self)
+      (role ?other <a-human ?other> {?other home ?} -{@self neighbour ?other} (neq ?other @self)
         (when (neighbour-of ?other))
         (effects (begin-belief {@self neighbour ?other}))))
     (try
@@ -21,8 +21,8 @@
 ; (neighbour-of ?other) - the home @self holds for ?other is not his own and stands within
 ; k-neighbour-metres of it, as his spatial memory places the two.
 (define-func neighbour-of (?other)
-  (bind (any {@self home ?}).target ?mine)
-  (bind (any {?other home ?}).target ?theirs)
+  (bind (pick (any /most-substantial {@self home ?home}) /(substantial-pick ?home)) ?mine)
+  (bind (pick (any /most-substantial {?other home ?home-2}) /(substantial-pick ?home-2)) ?theirs)
   (bind @false ?near)
   (if (and (substantial ?mine) (substantial ?theirs) (neq ?mine ?theirs))
       (then

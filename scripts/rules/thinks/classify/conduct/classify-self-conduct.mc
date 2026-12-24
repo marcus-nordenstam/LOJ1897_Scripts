@@ -7,7 +7,7 @@
 ;
 ; Four dims band here (honesty / diligence / generosity / sobriety); the fuse's
 ; remaining terms come from elsewhere - piety from {X piety} (classify-self-piety and
-; classify-others-piety), decorum from the {X decorum} float, and chastity
+; conduct-seen reflex), decorum from the {X decorum} float, and chastity
 ; on demand from (count (every {X lover ? /ever})). Sobriety is his drinking alone
 ; (funcs/sobriety.mc), held down by a craving for drink. Bands: good >= 0.66, fair >= 0.33,
 ; lax the floor.

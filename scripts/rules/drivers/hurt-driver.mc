@@ -30,8 +30,8 @@
               {@self psychopathy ?psychopathy}
               {@self sadism ?sadism}
               {@self politeness ?politeness}
-    (role ?victim {?victim isa human, condition alive}
-                  {@self acquaintance ?victim /ever}
+    (role ?victim <living-human ?victim>
+                  <ever-acquainted @self ?victim>
                   (select (score 1) (policy roulette))
 
       ; Dark-tetrad assault disposition, rolled once per NPC (not a @self role

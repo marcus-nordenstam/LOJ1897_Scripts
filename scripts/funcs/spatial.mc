@@ -28,10 +28,7 @@
 
 ; ?place, a building or a unit, is @self's home, holds it, or is where he works.
 (define-func lives-or-works-in (?place)
-  (bind @false ?lives)
-  (for-each ?home (every {@self home ?})
-    (if (or (eq ?home.target ?place) (within-place ?home.target ?place))
-        (then (bind @true ?lives) (break))))
+  (bind (substantial (any {@self home ?} (where (or (eq @o.target ?place) (within-place @o.target ?place))))) ?lives)
   (or ?lives (works-at ?place)))
 
 ; ?place is one premises - one home, one shop: a unit, or a building holding no unit he knows.

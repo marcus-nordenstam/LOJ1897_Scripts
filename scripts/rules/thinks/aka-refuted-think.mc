@@ -6,10 +6,10 @@
 ; ----------------------------------------------------------------------------
 
 (think aka-refuted
-  (role ?object {?object aka ? /maybe}
+  (role ?object <maybe-aka ?object ?>
     (when (poll (holds-excluded-aka ?object)))
     (effects
-      (for-each ?aka (every {?object aka ? /maybe})
+      (for-each ?aka (every <maybe-aka ?object ?>:@o)
         (if (aka-excluded ?object ?aka.target)
             (then (end-belief ?aka)))))))
 
@@ -18,13 +18,10 @@
 (define-func aka-excluded (?object ?man)
   (or (identity-refuted ?object ?man)
       (and (in-sight ?object) (in-sight ?man))
-      (and (substantial (any {?object condition dead})) (in-sight ?man))
-      (and (substantial (any {?man condition dead})) (in-sight ?object))))
+      (and (substantial (any <dead ?object>)) (in-sight ?man))
+      (and (substantial (any <dead ?man>)) (in-sight ?object))))
 
 ; (holds-excluded-aka ?object) - one of the men @self believes ?object may be is excluded.
 (define-func holds-excluded-aka (?object)
-  (bind @false ?excluded)
-  (for-each ?aka (every {?object aka ? /maybe})
-    (if (aka-excluded ?object ?aka.target)
-        (then (bind @true ?excluded) (break))))
+  (bind (substantial (any <maybe-aka ?object ? (where (aka-excluded ?object @o.target))>:@o)) ?excluded)
   ?excluded)

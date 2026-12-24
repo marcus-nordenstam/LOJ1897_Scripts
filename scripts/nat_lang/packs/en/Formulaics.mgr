@@ -436,7 +436,8 @@
 .
 
 ; A sworn complaint, the accusation a case board holds, a sentence a part (funcs/cases.mc /complaint), in the
-; register of an information laid before a magistrate. A part the board does not back is not established.
+; register of an information laid before a magistrate. A part the board does not back is said as what no evidence
+; yet shows, in the active voice.
 "That a person unknown, $when(WHEN) ++, $where(AT-PLACE) ++, did feloniously, wilfully and of malice aforethought kill and murder one $victim(NP) ++."
 (formulaic complaint-charge @unknown $victim(NP) $when(WHEN) $where(AT-PLACE))
 :: realize-only
@@ -457,19 +458,19 @@
 (formulaic complaint-cause $victim(NP) $cause(KIND))
 :: realize-only
 .
-"That the cause of death is not established."
+"That the coroner has yet to find the cause of death."
 (formulaic complaint-no-cause)
 :: realize-only
 .
 "That the deed was done with $means(NP) ++, to which the evidence ties the accused."
-(formulaic complaint-means $who(NP) $means(NP) @true)
+(formulaic complaint-means $who(NP) $means(NP))
 :: realize-only
 .
-"That the deed was done with $means(NP) ++; that the evidence ties the accused to it is not established."
-(formulaic complaint-means $who(NP) $means(NP) @false)
+"That the deed was done with $means(NP) ++, but no evidence yet ties the accused to it."
+(formulaic complaint-untied-means $who(NP) $means(NP))
 :: realize-only
 .
-"That the means by which it was done are not established."
+"That no evidence yet shows how the deed was done."
 (formulaic complaint-no-means)
 :: realize-only
 .
@@ -477,7 +478,7 @@
 (formulaic complaint-opportunity $who(NP))
 :: realize-only
 .
-"That the presence of the accused at the place and hour is not established."
+"That no evidence yet places the accused there at that hour."
 (formulaic complaint-no-opportunity)
 :: realize-only
 .
@@ -493,7 +494,7 @@
 (formulaic complaint-motive $who(NP) $victim(NP) $motive(MOTIVE))
 :: realize-only
 .
-"That a motive is not established."
+"That no evidence yet shows a motive."
 (formulaic complaint-no-motive)
 :: realize-only
 .

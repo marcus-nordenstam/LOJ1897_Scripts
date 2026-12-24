@@ -9,7 +9,7 @@
 
 (driver want-feast-driver
   (belief {@self satiety hungry|famished}
-    (role ?occ {?occ held-on ?held-on} {@self obligation {@self attend ?occ} ?}
+    (role ?occ {?occ held-on ?held-on} <obliged-to-attend @self ?occ ?>
       (when (poll (due ?held-on 0 0)) (not (is-a ?occ meal)) (poll (substantial (meal-of-hour)))
             (poll (not (ate-lately (meal-of-hour))))
             (> (believed-pile-count (meal-larder-room (occasion-place-of ?occ)) food) 0))

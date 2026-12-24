@@ -38,8 +38,8 @@
     ;; SELF-POV (telepathy purge CAT-3): @self reads ?b's free/attached state from
     ;; his OWN knowledge (permissive on the unknown), and ?b's reciprocation as SHE
     ;; signalled it (confess-fancy). No cross-mind read.
-    (role ?b {?b isa human, condition alive}
-             {?b age-band young-adult|middle-aged|mature|elderly}
+    (role ?b <living-human ?b>
+             <an-adult ?b>
              -{?b spouse|fiancee|lover ?}
              ; @self is attracted to ?b (attraction at least the `fancy` band,
              ; the explicit band-ladder verb-state belief) ...
@@ -53,7 +53,7 @@
              ; opposite-sex (fancy is opposite-sex via crush-forms; belt-and-braces):
              ; @self's belief that ?b's PERCEIVED gender differs from his own (visible-
              ; on-sight, so cacheable as a dynamic-target belief). And not kin.
-             -{?b gender (any {@self gender}).target}
+             -{?b gender (any /most-substantial {@self gender}).target}
              (none {@self (flag-labels cannot-marry) ?b})
 
       ;; Live re-check: within the window the un-attached role filters go stale as

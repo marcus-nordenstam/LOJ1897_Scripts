@@ -28,7 +28,7 @@
       (belief {@self give ? ?victim /fail /(caused-by ?bribe)}
         (effects (set-outcome ?bribe /fail))))
     (try
-      (role ?victim {?victim condition dead}
+      (role ?victim <dead ?victim>
         (effects (set-outcome ?bribe /fail))))))
 
 ; k-bribe-coins: the coins a briber offers a victim of the lower class. Tunable.

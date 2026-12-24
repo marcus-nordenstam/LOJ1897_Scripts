@@ -32,7 +32,7 @@
 
 ; (carrying-cash-pile-count ?who): the coins ?who carries, 0 when he carries none.
 (define-func carrying-cash-pile-count (?who)
-  (any {?who carrying-cash-pile.count ?coins=0})
+  (any /most-substantial {?who carrying-cash-pile.count ?coins=0})
   ?coins)
 
 ; (described-count ?amount): the count the description ?amount (<a-coin-pile ..>) gives, 0 when none.
@@ -48,7 +48,7 @@
 ; (price-to ?coins ?who): ?coins, the price asked of a man of the lower class, asked of ?who by the class
 ; @self holds him to be of.
 (define-func price-to (?coins ?who)
-  (any {?who class-situation ?class=@nothing})
+  (any /most-substantial {?who class-situation ?class=@nothing})
   (switch (kind ?class)
     (on upper (* ?coins 4))
     (on middle (* ?coins 2))

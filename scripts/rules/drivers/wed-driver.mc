@@ -23,7 +23,7 @@
         (when (due ?held-on k-attend-prep-lead 0))
         (effects (maintain-proposal {@self wed ?partner} /(activity ?occ)))))
     (try
-      (role ?occ ^wedding {?partner invite-guest @self ?occ /succ} {?occ held-on ?held-on}
+      (role ?occ ^wedding <invited ?partner @self ?occ> {?occ held-on ?held-on}
         (when (due ?held-on k-attend-prep-lead 0))
         (effects (maintain-proposal {@self wed ?partner} /(activity ?occ)))))
     (try

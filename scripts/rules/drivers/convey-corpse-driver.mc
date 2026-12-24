@@ -11,7 +11,7 @@
 (driver want-convey-driver
   (belief {@self politeness ?politeness}
               {@self age-band youth|young-adult|middle-aged|mature|elderly}
-    (role ?corpse {?corpse condition dead}
+    (role ?corpse <dead ?corpse>
                   {?corpse internment unburied}
                   -{@self CONVEY ?corpse /past}
                   (select (score (months-since-death ?corpse)) (policy argmax))

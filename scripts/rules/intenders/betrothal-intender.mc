@@ -24,9 +24,9 @@
               -{@self repute scandalous}
               -{@self repute disreputable}
               {@self age-band ?peer-band}
-    (role ?bride {?bride isa human, condition alive}
-                 {?bride gender female}
-                 {?bride age-band young-adult|middle-aged|mature|elderly}
+    (role ?bride <living-human ?bride>
+                 <a-woman ?bride>
+                 <an-adult ?bride>
                  -{?bride spouse|lover ?}
                  ;; Not already spoken-for (he avoids a woman he KNOWS is engaged or
                  ;; attached; a secret he has not heard does not stop the match).
@@ -43,7 +43,7 @@
                  ;; Same class as the groom: the deliberating mind's belief that
                  ;; the bride's class-situation equals @self's own (dynamic-target
                  ;; shape-2, cacheable - like age-peers; NOT a cross-(target =)).
-                 {?bride class-situation (any {@self class-situation}).target}
+                 {?bride class-situation (any /most-substantial {@self class-situation}).target}
                  ;; Belief-pure perceived predicates - the near-age window and the
                  ;; blood-kin exclusion - stay role filters (cacheable), gating the
                  ;; bride candidate set directly. @self's band is bound in the @self
@@ -62,7 +62,7 @@
                  ;; Not KNOWN to be disgraced: fewer than two liaisons the groom himself
                  ;; has heard of (per-observer chastity, any tense). A bride whose past he
                  ;; has not heard passes - the market gives the benefit of the doubt.
-                 (< (count (every {?bride lover ? /ever})) 2)))
+                 (< (count (every <ever-lover ?bride ?>:@o)) 2)))
 
       (declare-utility want)
       (effects (maintain-intent {@self intent {@self wed ?bride}} /(caused-by ?fancy))))))

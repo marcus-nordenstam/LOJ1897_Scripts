@@ -102,7 +102,7 @@
   (flip (table-match speech-style-by-class class ?scj-class jaw ?scj-jaw) ?scj-jaw k-average-speech-dial))
 
 (define-func speech-calling-shift (?oratory ?manual)
-  (bind (any {@self job ?}) ?scs-held)
+  (bind (any /most-substantial {@self job ?}) ?scs-held)
   (bind (flip (is-belief ?scs-held) ?scs-held.target @nothing) ?scs-job)
   (cond (case (not (is-object ?scs-job)) 0.0)
         (case (or (is-a ?scs-job performer) (is-a ?scs-job priest) (is-a ?scs-job preacher)
@@ -116,9 +116,9 @@
 
 (define-func /speech-lips speech-lips (?who)
   (enter-mind ?who)
-  (any {@self orderliness ?sl-order=0.5})
-  (any {@self politeness ?sl-polite=0.5})
-  (any {@self withdrawal ?sl-withdrawn=0.5})
+  (any /most-substantial {@self orderliness ?sl-order=0.5})
+  (any /most-substantial {@self politeness ?sl-polite=0.5})
+  (any /most-substantial {@self withdrawal ?sl-withdrawn=0.5})
   (bind (clamp (+ (speech-class-lips)
                   (speech-calling-shift k-oratory-speech-lips k-manual-speech-lips)
                   (* k-temperament-speech-gain (+ (- ?sl-order 0.5) (- ?sl-polite 0.5) (- 0.5 ?sl-withdrawn))))
@@ -130,9 +130,9 @@
 (define-func /speech-jaw speech-jaw (?who)
   (attr ?who gender): ?sj-sex
   (enter-mind ?who)
-  (any {@self assertiveness ?sj-assert=0.5})
-  (any {@self enthusiasm ?sj-enthused=0.5})
-  (any {@self withdrawal ?sj-withdrawn=0.5})
+  (any /most-substantial {@self assertiveness ?sj-assert=0.5})
+  (any /most-substantial {@self enthusiasm ?sj-enthused=0.5})
+  (any /most-substantial {@self withdrawal ?sj-withdrawn=0.5})
   (bind (clamp (* (flip (eq ?sj-sex female) k-female-speech-jaw 1.0)
                   (+ (speech-class-jaw)
                      (speech-calling-shift k-oratory-speech-jaw k-manual-speech-jaw)
@@ -269,7 +269,7 @@
 ; it rains on a roof over him too and the host leaves the roof to keep it off.
 (define-func /rain rain-presented (?who)
   (bind (spatial ?who region /env) ?rp-region)
-  (cond (case (not (substantial ?rp-region)) k-no-rain-presented)
+  (cond (case (unsubstantial ?rp-region) k-no-rain-presented)
         (case (table-match rain-presented-table strength (attr ?rp-region rain) amount ?rp-amount) ?rp-amount)
         (else k-no-rain-presented)))
 
@@ -278,12 +278,12 @@
 ; (rain-chill ?region) and (wind-chill ?region) - the degrees ?region's rain and wind take off its air
 ; (tables/temperature.mc); none without a region.
 (define-func rain-chill (?region)
-  (cond (case (not (substantial ?region)) k-no-chill)
+  (cond (case (unsubstantial ?region) k-no-chill)
         (case (table-match rain-chill-table strength (attr ?region rain) degrees ?rc-degrees) ?rc-degrees)
         (else k-no-chill)))
 
 (define-func wind-chill (?region)
-  (cond (case (not (substantial ?region)) k-no-chill)
+  (cond (case (unsubstantial ?region) k-no-chill)
         (case (table-match wind-chill-table strength (attr ?region wind) degrees ?wc-degrees) ?wc-degrees)
         (else k-no-chill)))
 
@@ -333,7 +333,7 @@
 ; @nothing for the first.
 (define-func /whereabouts whereabouts-presented (?who ?finer)
   (bind (road-underfoot ?who) ?wp-road)
-  (cond (case (and (not (substantial ?finer)) (substantial ?wp-road)) ?wp-road)
+  (cond (case (and (unsubstantial ?finer) (substantial ?wp-road)) ?wp-road)
         (else (wider-place ?who ?finer))))
 
 ; (stowed-presented ?holder ?after) - what the host shows ?holder carrying, one thing at a time: the next
@@ -341,7 +341,7 @@
 ; of a man it is what he has stowed about him, of one of his hands what that hand holds.
 (define-func /stowed stowed-presented (?holder ?after)
   (bind @nothing ?sp-next)
-  (bind (not (substantial ?after)) ?sp-passed)
+  (bind (unsubstantial ?after) ?sp-passed)
   (for-each ?sp-thing (spatial ?holder grip /env)
     (if (and ?sp-passed (not (is-a ?sp-thing pile)))
         (then (bind ?sp-thing ?sp-next) (break)))
@@ -424,8 +424,8 @@
   (bind (introduced ?if-said name) ?if-name)
   (bind (introduced ?if-said job) ?if-job)
   (bind [] ?if-facts)
-  (if (substantial ?if-name) (then (bind (concat ?if-facts (quote {@i name ?if-name})) ?if-facts)))
-  (if (substantial ?if-job) (then (bind (concat ?if-facts (quote {@i job ?if-job})) ?if-facts)))
+  (if (substantial ?if-name) (then (bind (concat ?if-facts {@i name ?if-name}) ?if-facts)))
+  (if (substantial ?if-job) (then (bind (concat ?if-facts {@i job ?if-job}) ?if-facts)))
   ?if-facts)
 
 ; (said-facts ?said) - the facts ?said, a line or a part of one, asserts, in the order said: a content relation itself, each

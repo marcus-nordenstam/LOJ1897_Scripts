@@ -44,17 +44,17 @@
   (bind (unsubstantial (any {?other name ?})) ?name-unknown)
   (bind (not (job-known ?other)) ?job-unknown)
   (cond (case (and ?all ?name-unknown ?job-unknown)
-              (qs /utterable (any {?other /pres name @o}) (any {?other /pres job}).target
-                  (any {?other /pres interest}).target))
-        (case ?name-unknown (qs /utterable (any {?other /pres name @o})))
-        (case ?job-unknown (qs /utterable (any {?other /pres job}).target))
-        (else (qs /utterable (any {?other /pres interest}).target))))
+              (qs /utterable (any /most-substantial {?other /pres name @o}) (any /most-substantial {?other /pres job}).target
+                  (any /most-substantial {?other /pres interest}).target))
+        (case ?name-unknown (qs /utterable (any /most-substantial {?other /pres name @o})))
+        (case ?job-unknown (qs /utterable (any /most-substantial {?other /pres job}).target))
+        (else (qs /utterable (any /most-substantial {?other /pres interest}).target))))
 
 ; (may-talk-with ?age ?other) - @self, ?age years old, and ?other are both k-talk-min-age or older:
 ; ?other's age is the years @self holds for him, and while he holds none, anyone he does not see as
 ; an infant.
 (define-func may-talk-with (?age ?other)
-  (bind (any {?other age ?}) ?known-age)
+  (bind (any /most-substantial {?other age ?}) ?known-age)
   (and (>= ?age k-talk-min-age)
        (or (and (is-belief ?known-age) (>= ?known-age.target k-talk-min-age))
-           (and (not (is-belief ?known-age)) (unsubstantial (any {?other age-band infant}))))))
+           (and (not (is-belief ?known-age)) (unsubstantial (any <an-infant ?other>))))))

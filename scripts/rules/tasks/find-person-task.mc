@@ -15,7 +15,7 @@
   (success-cond (or (and (substantial ?place) (within-place ?person ?place))
                     (and (unsubstantial ?place) (placed ?person))))
   (preemptive-or
-    (try (when (substantial (any {@self obligation {@self report-crime ?} ?}))
+    (try (when (substantial (any <obliged-to-report @self ? ?>))
                (substantial (any {?person game-role player})))
          (effects (observe /omniscient (the-player))))
     (try (belief (substantial ?place) (not (premises-searched ?place ?find-person))

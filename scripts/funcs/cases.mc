@@ -15,7 +15,7 @@
 ; wronged.
 (define-func /inline open-report-case (?focus)
   (if (substantial (the-player))
-      (then (open-case ?focus (flip (substantial (any {?focus condition dead})) ?focus @self) evidence-box
+      (then (open-case ?focus (flip (substantial (any <dead ?focus>)) ?focus @self) evidence-box
                        (evidence-room)))))
 
 ; ----------------------------------------------------------------------------
@@ -31,7 +31,7 @@
 ; come upon; @nothing past the last.
 (define-func /crime-victim crime-victim (?cv-after)
   (bind @nothing ?cv-next)
-  (bind (not (substantial ?cv-after)) ?cv-passed)
+  (bind (unsubstantial ?cv-after) ?cv-passed)
   (for-each ?cv-man (env-entities human)
     (if (and ?cv-passed (murdered-body ?cv-man))
         (then (bind ?cv-man ?cv-next) (break)))
@@ -119,7 +119,7 @@
 ; first; @nothing past the last.
 (define-func /evidence evidence-filed (?ef-box ?ef-after)
   (bind @nothing ?ef-next)
-  (bind (not (substantial ?ef-after)) ?ef-passed)
+  (bind (unsubstantial ?ef-after) ?ef-passed)
   (for-each ?ef-thing (spatial ?ef-box items /env)
     (if ?ef-passed (then (bind ?ef-thing ?ef-next) (break)))
     (if (eq ?ef-thing ?ef-after) (then (bind @true ?ef-passed))))
@@ -129,7 +129,7 @@
 ; past the last.
 (define-func /printed printed-man (?pm-after)
   (bind @nothing ?pm-next)
-  (bind (not (substantial ?pm-after)) ?pm-passed)
+  (bind (unsubstantial ?pm-after) ?pm-passed)
   (for-each ?pm-man (env-entities human)
     (if (and ?pm-passed (substantial (attr ?pm-man printed-at))) (then (bind ?pm-man ?pm-next) (break)))
     (if (eq ?pm-man ?pm-after) (then (bind @true ?pm-passed))))
@@ -202,6 +202,24 @@
     (if (and (is-a ?mf-cause ?mf-row-cause) (means-is ?mf-thing ?mf-row-means))
         (then (bind @true ?mf-fits) (break))))
   ?mf-fits)
+
+; (act-fits ?cause ?act) - a deed of the label ?act, done to a man, can have caused a death of the kind ?cause by a row
+; of cause-acts: a beating is no drowning.
+(define-func /act-fits act-fits (?af-cause ?af-act)
+  (bind @false ?af-fits)
+  (for-each-row cause-acts /(cause ?af-row-cause) /(act ?af-row-act)
+    (if (and (is-a ?af-cause ?af-row-cause) (eq ?af-act ?af-row-act))
+        (then (bind @true ?af-fits) (break))))
+  ?af-fits)
+
+; (act-cause ?act) - the kind of violence a deed of the label ?act kills by: its row of cause-acts; @nothing for a
+; deed of none.
+(define-func act-cause (?ac-act)
+  (bind @nothing ?ac-cause)
+  (for-each-row cause-acts /(cause ?ac-row-cause) /(act ?ac-row-act)
+    (if (eq ?ac-act ?ac-row-act)
+        (then (bind ?ac-row-cause ?ac-cause) (break))))
+  ?ac-cause)
 
 ; (means-is ?thing ?means) - ?thing is of the kind ?means names, or carries the flag it names.
 (define-func means-is (?mi-thing ?mi-means)
@@ -322,7 +340,7 @@
 ; ?means-tied ?motive ?root ?opportunity) - the accusation the case board holds, as the sentences of the sworn
 ; complaint that says it, one a part: the charge, the cause of death, the means and whether the evidence ties the
 ; accused to it, the opportunity and the motive. ?hour is the instant the hour of death began; a part the board does
-; not hold is @nothing, an opportunity it does not back @false, each said as not established, so the complaint is
+; not hold is @nothing, an opportunity it does not back @false, each said as what no evidence yet shows, so the complaint is
 ; also the list of what is missing. An accused the board holds as no one it can name is a person unknown.
 (define-func /complaint complaint (?cp-accused ?cp-victim ?cp-cause ?cp-place ?cp-hour ?cp-means ?cp-means-tied
                                    ?cp-motive ?cp-root ?cp-opportunity)
@@ -339,8 +357,9 @@
   (bind (cond (case (substantial ?cp-cause) (formulaic complaint-cause ?cp-victim ?cp-cause))
               (else (formulaic complaint-no-cause)))
         ?cp-death)
-  (bind (cond (case (substantial ?cp-means) (formulaic complaint-means ?cp-who ?cp-means ?cp-means-tied))
-              (else (formulaic complaint-no-means)))
+  (bind (cond (case (unsubstantial ?cp-means) (formulaic complaint-no-means))
+              (case ?cp-means-tied (formulaic complaint-means ?cp-who ?cp-means))
+              (else (formulaic complaint-untied-means ?cp-who ?cp-means)))
         ?cp-with)
   (bind (cond (case ?cp-opportunity (formulaic complaint-opportunity ?cp-who))
               (else (formulaic complaint-no-opportunity)))

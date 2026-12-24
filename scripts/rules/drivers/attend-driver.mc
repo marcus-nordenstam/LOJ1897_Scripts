@@ -21,8 +21,8 @@
 ; A guest: I hold an invitation to an occasion whose day has come -> attend it.
 (driver want-attend-guest-driver
   (role ?occ {?occ held-on ?held-on}
-             {@self obligation {@self attend ?occ} ?}
-             {? invite-guest @self ?occ /succ}
+             <obliged-to-attend @self ?occ ?>
+             <invited ? @self @o>
     (when (due ?held-on k-attend-prep-lead 0))
     ; Desirability within the tier: 0 bedridden, a floor for a kill-driven crasher, else
     ; the warmth-scaled guest base.
@@ -35,7 +35,7 @@
 
 (driver want-attend-host-driver
   (role ?occ {?occ host @self}
-             {@self obligation {@self attend ?occ} ?}
+             <obliged-to-attend @self ?occ ?>
              {?occ held-on ?held-on}
     (when (due ?held-on k-attend-prep-lead 0))
     (declare-utility obligation always-pick)
@@ -47,6 +47,6 @@
 
 ; A guest's base willingness scaled by warmth toward the host: hostile 0.6x .. warm 1.4x.
 (define-func attend-guest-scaled (?occ)
-  (any {?occ host ?host})
+  (any /most-substantial {?occ host ?host})
   (* k-attend-guest-base
      (+ 1.0 (* 0.2 (stance-band ?host warmth)))))

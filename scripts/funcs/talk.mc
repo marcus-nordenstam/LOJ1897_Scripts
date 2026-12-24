@@ -237,7 +237,7 @@
   (bind (formulaic greeting-opening) ?opening)
   (bind @nothing ?give)
   (bind @false ?urgent)
-  (for-each ?intent (every {@self intent {@self SAY ? ?partner}})
+  (for-each ?intent (every <intends-to-say @self ? ?partner>:@o)
     (bind ?intent.target ?act)
     (bind ?act.target ?line)
     (if (and (not (hail-own-intent ?intent)) (urgent-line ?line))
@@ -347,11 +347,11 @@
 
 (define-func pursuit-left (?partner ?base)
   (bind (/ ?base (+ 1.0 (* k-partner-busy-weight (partner-claims ?partner)))) ?appeal)
-  (bind (any {? participant @self /past /most-recent}) ?left)
+  (bind (any /most-substantial {? participant @self /past /most-recent}) ?left)
   (bind @nothing ?parted)
   (if (is-belief ?left)
       (then (bind ?left.subject ?left-talk)
-            (if (substantial (any {?left-talk participant ?partner /ever}))
+            (if (substantial (any <ever-in-talk ?left-talk ?partner>))
                 (then (bind ?left ?parted)))))
   (cond (case (is-belief ?parted)
               (* ?appeal (clamp (/ (+ /float (elapsed /minutes ?parted) 0) k-partner-refresh-minutes) k-partner-fresh-floor 1.0)))
@@ -448,7 +448,7 @@
 ; occasion or shift a talk was begun in (note-talk-within), the wedding or shift a meal at a table was
 ; begun in (make-meal, funcs/table-meals.mc), or @nothing.
 (define-func started-within (?activity)
-  (bind (any {?activity occasion ?}) ?within)
+  (bind (any /most-substantial {?activity occasion ?}) ?within)
   (flip (is-belief ?within) ?within.target @nothing))
 
 ; (note-talk-within ?talk ?within) - ?talk comes into @self's mind by his hail or his taking one up,
@@ -478,13 +478,14 @@
 (define-func leave-due (?talk)
   (and (in-talk @self ?talk) (other-participant-in ?talk) (not (took-leave-of ?talk))))
 
-; (took-leave-of ?talk) - a goodbye of @self's to ?talk is over since he took his part in it, said or
-; not: a goodbye that fails holds nobody in a talk.
+; (took-leave-of ?talk) - a goodbye of @self's to ?talk concluded since he took his part in it, said or
+; not: a goodbye that fails holds nobody in a talk. One interrupted was dropped before its line, its
+; leaving now another act's, and is no leave taken.
 (define-func took-leave-of (?talk)
-  (bind (any {?talk participant @self}) ?tl-part)
+  (bind (any /most-substantial {?talk participant @self}) ?tl-part)
   (and (is-belief ?tl-part)
-       (not (empty (every {@self say-goodbye ?talk ? /past}
-                          (where (happened-since @o ?tl-part)) /(limit 1))))))
+       (or (substantial (any {@self say-goodbye ?talk ? /succ /past} (where (happened-since @o ?tl-part))))
+           (substantial (any {@self say-goodbye ?talk ? /fail /past} (where (happened-since @o ?tl-part)))))))
 
 ; (leave-purpose ?say-goodbye ?for) - what @self leaves a talk by his goodbye ?say-goodbye to do: the act the
 ; intent behind it is for, the nearest up its causes - he goes to the Red Lion, never to find the shop
@@ -560,15 +561,12 @@
   (or (and (eq ?label hail) (in-same-talk @self ?target))
       (and (eq ?label SAY) (is-object ?aux) (in-same-talk @self ?aux))
       (and ?begun
-           (not (empty (every {@self ?label ? ? /pres}
-                              (where (and (act-alike @o ?target ?aux)
-                                          (eq (start-time @o) (start-time ?business))))))))
+           (substantial (any {@self ?label ? ? /pres} (where (and (act-alike @o ?target ?aux)
+                                          (eq (start-time @o) (start-time ?business)))))))
       (and (not ?begun)
-           (empty (every {@self ?label ? ? /past}
-                         (where (and (act-alike @o ?target ?aux) (not (interrupted @o))
-                                     (happened-since @o ?named-by)))
-                         /(limit 1)))
-           (or (not (empty (every {@self ?label ? ? /pres} (where (act-alike @o ?target ?aux)) /(limit 1))))
+           (unsubstantial (any {@self ?label ? ? /past} (where (and (act-alike @o ?target ?aux) (not (interrupted @o))
+                                     (happened-since @o ?named-by)))))
+           (or (substantial (any {@self ?label ? ? /pres} (where (act-alike @o ?target ?aux))))
                (proposed {@self ?label ?target ?})))))
 
 ; (act-alike ?act ?target ?aux) - the act ?act is done to ?target with ?aux, each filled alike (same-party).
@@ -601,7 +599,7 @@
 ; (holds-busy ?man) - @self holds ?man busy ({?man busy ?line}) and does not see him free (seen-free).
 ; Seeing the act ?man named come to an end frees nobody: he may be on to the next.
 (define-func holds-busy (?man)
-  (bind (any {?man busy ?}) ?busy)
+  (bind (any /most-substantial {?man busy ?}) ?busy)
   (and (is-belief ?busy) (not (seen-free ?man ?busy))))
 
 ; (seen-free ?man ?busy) - @self sees ?man free of what he said kept him busy by ?busy: away from where
@@ -609,13 +607,13 @@
 ; k-seen-idle-seconds. A man idle where he was busy, or at a dwell he was at when he said it, is still
 ; about it: the barman standing behind his bar.
 (define-func seen-free (?man ?busy)
-  (bind (any {?man DWELL ? ? /pres}) ?dwell)
+  (bind (any /most-substantial {?man DWELL ? ? /pres}) ?dwell)
   (bind (time seconds) ?now)
   (bind (- ?now (seconds k-seen-idle-seconds s)) ?since)
   (and (visible ?man)
        (neq (spatial ?man space) (place-of ?busy.target))
        (or (and (is-belief ?dwell) (< (elapsed /seconds ?dwell) (elapsed /seconds ?busy)))
-           (empty (every {?man ? ? ? /(during ?since ?now)} (where (is-act @o)))))))
+           (unsubstantial (any {?man ? ? ? /(during ?since ?now)} (where (is-act @o)))))))
 
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
 ; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned
@@ -679,7 +677,7 @@
 ; ?man came for is what @self wanted of him, his own errand, so turning him down owes him nothing.
 (define-func returns-call (?SAY ?man)
   (bind (replied-line ?SAY) ?opening)
-  (bind (any {?man busy ? /past /most-recent}) ?busy)
+  (bind (any /most-substantial {?man busy ? /past /most-recent}) ?busy)
   (if (and (is-belief ?opening) (is-belief ?busy))
       (then (bind ?busy.target ?line)
             (and (is-belief ?line) (is-content-relation (named-business ?line.target))
@@ -735,30 +733,30 @@
 (define-func hail-answerable (?partner)
   (bind (what-talk ?partner) ?theirs)
   (and (not (in-same-talk @self ?partner))
-       (unsubstantial (any {?partner condition dead}))
-       (unsubstantial (any {?partner awareness asleep}))
-       (unsubstantial (any {?partner awareness unconscious}))
+       (unsubstantial (any <dead ?partner>))
+       (unsubstantial (any <asleep ?partner>))
+       (unsubstantial (any <unconscious ?partner>))
        (or (unsubstantial ?theirs) (seat-for ?theirs @self))))
 
 ; (small-child ?man) - ?man is younger than small-child-years, as @self knows his age, or an infant as he
 ; sees him (age-band, seen by anyone).
 (define-func small-child (?man)
-  (bind (any {?man age ?}) ?age)
+  (bind (any /most-substantial {?man age ?}) ?age)
   (or (and (is-belief ?age) (< ?age.target k-small-child-years))
-      (substantial (any {?man age-band infant}))))
+      (substantial (any <an-infant ?man>))))
 
 ; (parted-ago ?partner) - the seconds since @self last parted from ?partner: since the last talk the two
 ; were in together stopped holding them both, or since his last hail of him failed, turned down or never
 ; answered; @nothing when they never parted.
 (define-func parted-ago (?partner)
   (bind @nothing ?ago)
-  (bind (any {@self hail ?partner /fail /past /most-recent}) ?hail)
+  (bind (any /most-substantial {@self hail ?partner /fail /past /most-recent}) ?hail)
   (if (is-belief ?hail) (then (bind (elapsed /seconds /float ?hail) ?ago)))
-  (bind (any {? participant ?partner /past /most-recent}) ?his)
+  (bind (any /most-substantial {? participant ?partner /past /most-recent}) ?his)
   (if (is-belief ?his)
       (then
         (bind ?his.subject ?talk)
-        (bind (any {?talk participant @self /ever /most-recent}) ?mine)
+        (bind (any /most-substantial <last-talk ?talk @self>:@o) ?mine)
         (if (is-belief ?mine)
             (then
               (bind (elapsed /seconds /float ?his) ?left)
@@ -805,7 +803,7 @@
         (if (not (speaking))
             (then (turn-release ?talk)))
         (settle-lines-to-me ?talk)
-        (feel-talk ?talk (any {?talk participant @self}))
+        (feel-talk ?talk (any /most-substantial {?talk participant @self}))
         (bb-public-clear-rec ?talk bbk-roster @self)
         (end-belief {?talk participant @self})
         (end-belief {?talk venue ?})
@@ -848,7 +846,7 @@
   (if (is-list ?ma-centre)
       (then
         (for-each ?man ?ma-centre
-          (bind (any {?man gender ?}) ?ma-held)
+          (bind (any /most-substantial {?man gender ?}) ?ma-held)
           (if (or (unsubstantial ?ma-sex) (not (is-belief ?ma-held)) (eq ?ma-held.target ?ma-sex))
               (then (bind (concat ?ma-among [?man]) ?ma-among))))))
   ?ma-among)
@@ -875,8 +873,8 @@
         (case (and (is-content-relation ?fact) (unknown (start-time ?fact)))
               (bind (episode-asked ?fact) ?episode)
               (qs /utterable (when-began (every ?episode) @i @false)))
-        (case (is-object (named-whom ?fact)) (qs /utterable (any ?fact).target))
-        (else (qs /utterable (any ?fact)))))
+        (case (is-object (named-whom ?fact)) (qs /utterable (any /most-substantial ?fact).target))
+        (else (qs /utterable (any /most-substantial ?fact)))))
 
 ; (episode-asked ?fact) - the episode the fact content relation ?fact tells, as a when-question asks it: past, at its
 ; place, at no time.
@@ -947,13 +945,22 @@
   (and (neq ?known @unknown) (neq ?known @false)))
 
 ; (could-ask ?who ?fact) - @self could ask ?who for ?fact now: a man he has met, wherever he is - one
-; known only by report or imagined can be sought out by nobody - whom he is talking with or may hail,
-; and askable for it.
+; known only by report or imagined can be sought out by nobody - whom he is talking with, or may hail and
+; has not hailed in vain today, and askable for it.
 (define-func could-ask (?who ?fact)
   (and (neq ?who @self)
        (perceived ?who)
-       (or (in-same-talk @self ?who) (open-to-hail ?who))
+       (or (in-same-talk @self ?who) (and (open-to-hail ?who) (not (hailed-in-vain ?who))))
        (askable ?who ?fact)))
+
+; How long a man a hail of @self's failed with goes unhailed for a question.
+(define-const k-hailed-in-vain-days 1)
+
+; (hailed-in-vain ?who) - a hail of @self's of ?who failed within k-hailed-in-vain-days: he rebuffed it,
+; or turned it down.
+(define-func hailed-in-vain (?who)
+  (substantial (any {@self hail ?who /fail /ever}
+                    (where (< (elapsed /days @o) k-hailed-in-vain-days)))))
 
 ; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a content relation with its
 ; interval and its place - and each person, with the line it rests on: (knows ?who ?fact) answers as
@@ -1059,16 +1066,32 @@
 ; one of its ends, the piece telling earns most first (by-told-worth): what he has to catch up on with
 ; him, and what "What is new?" asks; empty when caught up.
 (define-func news-for (?listener)
-  (bind (any {@self tell-news ?listener ? /succ /ever /most-recent}) ?told)
-  (bind @nothing ?ago)
-  (if (is-belief ?told) (then (bind (elapsed /seconds /float ?told) ?ago)))
+  (bind (news-told-ago ?listener) ?ago)
   (bind [] ?worthy)
   (for-each ?news (every {@self news ?})
-    (if (and (or (unsubstantial ?ago) (<= (elapsed /seconds /float ?news) ?ago))
-             (speech-worthy ?news.target ?listener)
-             (not (in-list ?worthy (twin ?news.target))))
+    (if (and (news-new-for ?news ?ago ?listener) (not (in-list ?worthy (twin ?news.target))))
         (then (bind (concat ?worthy [?news.target]) ?worthy))))
   (by-told-worth ?worthy ?listener))
+
+; (has-news-for ?listener) - news-for ?listener holds anything: the first piece found answers.
+(define-func has-news-for (?listener)
+  (bind (news-told-ago ?listener) ?hn-ago)
+  (bind (substantial (any {@self news ?} (where (and (news-new-for @o ?hn-ago ?listener) (has-told-worth @o.target ?listener))))) ?hn-has)
+  ?hn-has)
+
+; (news-told-ago ?listener) - the seconds since @self last told ?listener his news, @nothing when he
+; never did.
+(define-func news-told-ago (?listener)
+  (bind (any /most-substantial {@self tell-news ?listener ? /succ /ever /most-recent}) ?nt-told)
+  (bind @nothing ?nt-ago)
+  (if (is-belief ?nt-told) (then (bind (elapsed /seconds /float ?nt-told) ?nt-ago)))
+  ?nt-ago)
+
+; (news-new-for ?news ?ago ?listener) - the news belief ?news is worth telling ?listener and was
+; learned within ?ago seconds, or ever when ?ago is @nothing.
+(define-func news-new-for (?news ?ago ?listener)
+  (and (or (unsubstantial ?ago) (<= (elapsed /seconds /float ?news) ?ago))
+       (speech-worthy ?news.target ?listener)))
 
 ; (news-asked ?msg) - the message ?msg asks a man's news, "What is new?" (news-for).
 (define-func news-asked (?msg)
@@ -1099,10 +1122,23 @@
   (bind @false ?heard)
   (if (substantial ?talk)
       (then
-        (bind (any {?talk participant @self}) ?part)
-        (bind (any {@self hear-news ?friend ? /succ /ever /most-recent}) ?hear)
+        (bind (any /most-substantial {?talk participant @self}) ?part)
+        (bind (any /most-substantial {@self hear-news ?friend ? /succ /ever /most-recent}) ?hear)
         (bind (and (is-belief ?part) (is-belief ?hear) (>= (end-time ?hear) (start-time ?part))) ?heard)))
   ?heard)
+
+; (told-me-news ?friend) - in the talk @self shares with ?friend, ?friend has answered a "What is new?" of
+; @self's: two friends who asked each other at once have each told the other.
+(define-func told-me-news (?friend)
+  (bind @false ?tmn-told)
+  (bind (shared-talk ?friend) ?tmn-talk)
+  (if (substantial ?tmn-talk)
+      (then
+        (for-each ?tmn-line (bb-public-read-keys ?tmn-talk bbk-line)
+          (if (and (eq ?tmn-line.subject @self) (asks-news ?tmn-line)
+                   (question-answered ?friend ?tmn-line))
+              (then (bind @true ?tmn-told) (break))))))
+  ?tmn-told)
 
 ; (asked-back-by ?friend ?heard) - the line ?friend asked @self his news back with, in the talk they are in
 ; now, after @self heard his, ?heard: his "And you?" said as the reply to @self's "What is new?"
@@ -1159,11 +1195,22 @@
         (then (bind (concat ?worthy [?gossip.target]) ?worthy))))
   (by-told-worth ?worthy ?listener))
 
+; (has-gossip-for ?listener) - gossip-for ?listener holds anything: the first piece found answers.
+(define-func has-gossip-for (?listener)
+  (bind (substantial (any {@self gossip ?} (where (and (gossip-worthy-for @o.target ?listener)
+             (has-told-worth @o.target ?listener))))) ?hg-has)
+  ?hg-has)
+
+; (has-told-worth ?told ?listener) - telling ?listener the belief ?told is worth something known, as
+; by-told-worth ranks only what is.
+(define-func has-told-worth (?told ?listener)
+  (substantial (told-worth [?told] ?listener)))
+
 ; (remarked-in ?talk) - @self has made his smalltalk remark in ?talk: one a talk.
 (define-func remarked-in (?talk)
   (bind @false ?remarked)
   (for-each ?smalltalk (every {@self smalltalk ? ?talk /ever})
-    (if (substantial (any {@self SAY (msg /smalltalk ?..) ? /succ /(caused-by ?smalltalk)}))
+    (if (substantial (any <made-smalltalk @self ? ?smalltalk>))
         (then (bind @true ?remarked) (break))))
   ?remarked)
 
@@ -1348,7 +1395,7 @@
         (then
           (bind ?content.label ?label)
           (bind @nothing ?told)
-          (if (not (is-chain-label ?label)) (then (bind (any {? ?label ? /ever /(sources ?line)}) ?told)))
+          (if (not (is-chain-label ?label)) (then (bind (any /most-substantial <ever-held-from ? ?label ? ?line>:@o) ?told)))
           (if (and (is-belief ?told) (or (unsubstantial ?fact) (learned-before ?fact ?told)))
               (then (bind ?told ?fact))))))
   ?fact)
@@ -1366,7 +1413,7 @@
 
 ; (courteous) - @self's manners have him show a sympathy he does not feel.
 (define-func courteous ()
-  (any {@self politeness ?politeness=0.5})
+  (any /most-substantial {@self politeness ?politeness=0.5})
   (> ?politeness k-courtesy-politeness))
 
 ; The surprise at news from which he is shocked: he says it back, "What? Thomas Baker killed Walter?",
@@ -1412,7 +1459,7 @@
     (case (is-belief ?fact)
       (bind (learned-before ?fact ?line) ?knew)
       (bind (flip ?knew already-knew did-not-know) ?knowing)
-      (bind (any {@self emotion surprise ?fact}) ?surprise)
+      (bind (any /most-substantial {@self emotion surprise ?fact}) ?surprise)
       (bind (new-feeling ?fact ?line) ?emotion)
       (cond
         (case (and (not ?knew) (is-belief ?surprise) (>= (emotion-intensity ?surprise) k-shocked-surprise))
@@ -1609,10 +1656,10 @@
               ?bearing)))
   (if (and (eq ?told.label be) (is-object ?place))
       (then (cond (case (says-so ?told)
-                        (bind (concat ?bearing (every {?subject ? ? ? /(at ?place) /(during ?when)} /(limit k-memories-weighed)))
+                        (bind (concat ?bearing (every <at ?subject ?place ?when /(limit k-memories-weighed)>:@o))
                               ?bearing))
                   (else
-                    (for-each ?then (every {?subject ? ? ? /(during ?when)} /(limit k-memories-weighed))
+                    (for-each ?then (every <doing ?subject ?when /(limit k-memories-weighed)>)
                       (if (apart-places ?place (place-of ?then)) (then (bind (concat ?bearing ?then) ?bearing))))))))
   (for-each ?belief ?bearing
     (if (and (says-so ?belief) (learned-before ?belief ?line)) (then (bind ?belief ?held) (break))))
@@ -1638,11 +1685,9 @@
   (bind (spatial @self region) ?here)
   (if (and (substantial ?here) (not (remarked-in ?talk)))
       (then
-        (for-each ?weather (every {?here rain|snow|fog|wind ?})
-          (if (neq ?weather.target none)
-              (then (bind ?weather ?remarked) (break))))
+        (bind (any /most-substantial {?here rain|snow|fog|wind ?} (where (neq @o.target none))) ?remarked)
         (if (unsubstantial ?remarked)
-            (then (bind (any {?here sky ?}) ?remarked)))
+            (then (bind (any /most-substantial {?here sky ?}) ?remarked)))
         (if (is-belief ?remarked)
             (then (bind (msg /utterable /smalltalk ?remarked) ?line)))))
   ?line)
@@ -1717,7 +1762,7 @@
   (bind (flip (substantial ?tpo-focus) (distance @self ?tpo-focus) 0.0) ?tpo-gap)
   (cond (case (or (unsubstantial ?tpo-focus)
                   (substantial (seat-held))
-                  (substantial (caused-by (any {?talk participant @self}) {@self take-up ? /ever})))
+                  (substantial (caused-by (any /most-substantial {?talk participant @self}) {@self take-up ? /ever})))
               @nothing)
         (else
           (bind (go-in-sight ?tpo-focus) ?tpo-sees)
@@ -1752,7 +1797,7 @@
 ; other participant in it.
 (define-func what-focus (?talk)
   (bind @nothing ?focus)
-  (bind (any {@self intent {@self SAY ? ?}}) ?telling)
+  (bind (any /most-substantial <intends-to-say @self ? ?>:@o) ?telling)
   (if (is-belief ?telling)
       (then
         (bind ?telling.target ?act)
@@ -1892,9 +1937,7 @@
 ; (drivers/say-obligation-driver.mc). The host asks it of the man the player talks with, and keeps the player in
 ; their talk until it is told.
 (define-func owes-player-line ()
-  (bind @false ?opl-owed)
-  (for-each ?opl-duty (every {@self obligation {@self SAY ? ?} ?})
-    (if (is-player ?opl-duty.auxiliary) (then (bind @true ?opl-owed) (break))))
+  (bind (substantial (any <obliged-to-say @self ? ? ? (where (is-player @o.auxiliary))>:@o)) ?opl-owed)
   ?opl-owed)
 
 ; The most a talk seats: an NPC's hail to a man in a full one is turned down.

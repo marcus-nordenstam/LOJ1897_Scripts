@@ -9,7 +9,7 @@
   (lint-waive reflex-duplicate-pattern)
   (role ?office ^priest {@self job ?office}:?job
     (when (and {?corpse internment unburied}
-               (none {@self obligation {@self bury ?corpse} ?corpse})))
+               (none <obliged-to-bury @self ?corpse ?corpse>)))
     (effects
       (begin-belief {@self obligation {@self bury ?corpse} ?corpse /(caused-by ?job)})
       (owe-death-news ?corpse ?death ?job))))

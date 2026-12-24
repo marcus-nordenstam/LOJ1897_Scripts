@@ -35,7 +35,8 @@
         close-to
         intimate-partner  ; his spouse, betrothed or lover
         cannot-marry      ; a relation the Table of Kindred and Affinity bars marrying: blood and marriage kin, never a cousin
-        expressive))          ; an act that shows what he feels, his face, never a deed he recounts
+        expressive            ; an act that shows what he feels, his face, never a deed he recounts
+        social))              ; an activity a man reads the room in: a talk, an occasion, a shift, impromptu socializing
 
   ; Weather components. rain/snow/fog/wind carry a strength-measurement;
   ; the sky is a quality, its own value kind.
@@ -474,7 +475,7 @@
       ; lunch at work; funcs/table-meals.mc). The appointment
       ; beliefs that carry it are {@self organize <occ>} (host) and the host's
       ; concluded {<host> invite-guest @self <occ> /succ} (guest).
-      (occasion (.anchors host held-on)
+      (occasion (.flags social) (.anchors host held-on)
         (wedding (.primary attend) (.allows talk meal))
         (dinner-party (.primary attend) (.allows talk meal))
         (engagement-party (.primary attend) (.allows talk meal))
@@ -494,7 +495,7 @@
       ; man working his hours there as its worker, anyone else, where the venue's kind has customers,
       ; as its customer, each by what he himself knows (funcs/activities.mc). A customer's own act
       ; there makes or joins the shift held at the venue he stands in (make-shift).
-      (shift (.anchors org held-on) (.make make-shift)
+      (shift (.flags social) (.anchors org held-on) (.make make-shift)
         (.primary (.role worker work) (.role customer (pub-building go-drink) (shop buy)))
         (.allows talk (.role customer meal)))
 
@@ -504,7 +505,7 @@
       ; taking part), where and when ({<conv> venue <space> /(i <began> <ended>)}) and the
       ; activity it was started within ({<conv> occasion <activity>}), said instead of the venue when
       ; held. The live contract between the participants is its public bb (funcs/talk.mc).
-      (talk (.flags talk) (.anchors participant (.prefer occasion venue))
+      (talk (.flags talk social) (.anchors participant (.prefer occasion venue))
         (.primary attend-talk)
         (.allows hail take-up turn-down respond receive catch-up find-out inquire flirt get-acquainted
                  introduce smalltalk tell-gossip seek-loan bribe pay exchange humiliate
@@ -522,7 +523,13 @@
       ; (make-crime-report, funcs/report.mc), its men its participants, the reporter and the law. His talk
       ; with the law is part of it, as is the walking his reporting takes him on; the law hailing him
       ; first, it is made within their talk, its occasion.
-      (crime-report (.make make-crime-report) (.primary (.role reporter report-crime)) (.allows talk go-to)))
+      (crime-report (.make make-crime-report) (.primary (.role reporter report-crime)) (.allows talk go-to))
+
+      ; Impromptu socializing - a man who meets a friend in the street, taking part in nothing, and stops to
+      ; catch up or to tell him what he has heard: ONE activity his catch-up or tell-gossip makes as it
+      ; starts (make-impromptu-socializing, funcs/activities.mc), the two of them taking part in it while
+      ; that act runs (socializing-with). The talk its hail opens is part of it.
+      (impromptu-socializing (.flags social) (.make make-impromptu-socializing) (.primary catch-up tell-gossip) (.allows talk)))
 
     ; Families - a couple and their children, a mental object in each mind that knows of it,
     ; known by who is in it ({<family> member <person>}). A man holds the family he was born into,
@@ -1003,15 +1010,15 @@
     (suspect-guess)
     (maybe-so)
     ; The sentences of a sworn complaint, the accusation a case board holds (funcs/cases.mc /complaint):
-    ; the charge, the cause of death, the means, the opportunity and the motive, each said as not
-    ; established while the board does not back it.
+    ; the charge, the cause of death, the means, the opportunity and the motive, each said as what no
+    ; evidence yet shows while the board does not back it - a phrase of its own, which the board draws apart.
     (complaint-sentence
-      (.. complaint-charge complaint-cause complaint-no-cause complaint-means complaint-no-means
-          complaint-opportunity complaint-no-opportunity complaint-motive complaint-no-motive))
+      (.. complaint-charge complaint-cause complaint-no-cause complaint-means complaint-untied-means
+          complaint-no-means complaint-opportunity complaint-no-opportunity complaint-motive complaint-no-motive))
     ; The last of the episodes a when-question is about (funcs/witness.mc when-began); the time alone any
-    ; when-question is answered by (funcs/talk.mc reckoned-reply).
-    (last-time)
-    (time-answer)
+    ; when-question is answered by (funcs/talk.mc reckoned-reply); either is the time its hearer takes in.
+    (last-time (.said-arg 1))
+    (time-answer (.said-arg 1))
     ; A fact told him otherwise than he holds it, set right: "No, he's dead." - (formulaic corrected
     ; <what he holds>).
     (corrected)

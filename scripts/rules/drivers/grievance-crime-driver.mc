@@ -7,8 +7,8 @@
 ; ----------------------------------------------------------------------------
 
 (driver {@self intent {@self expose ?target}}:?intent
-  (role ?partner {?partner isa human}
-                 {?target lover|HAVE-SEX-WITH ?partner /ever}
+  (role ?partner <a-human ?partner>
+                 <ever-intimate ?target ?partner>
                  -{?target spouse ?partner /ever}
                  -{@self spouse ?partner}
                  -{@self spouse ?target}

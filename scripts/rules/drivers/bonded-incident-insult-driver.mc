@@ -44,8 +44,8 @@
 
   (belief {@self politeness ?politeness}
               {@self narcissism ?narcissism} 
-    (role ?victim {?victim isa human, condition alive}
-                  {@self acquaintance ?victim /ever}
+    (role ?victim <living-human ?victim>
+                  <ever-acquainted @self ?victim>
                   (spatial ?victim co-located @self)
 
       ; Anger load is @self-only and (emotion-load) is not cheap - compute it ONCE and
@@ -69,13 +69,13 @@
       ; The mockable material, read per victim; a read he has no answer to is @unknown.
       ; Each capture holds the whole belief.
       (do
-        (any {?victim girth ?}):?girth
-        (any {?victim height ?}):?height
-        (any {?victim sobriety ?}):?sobriety
+        (any /most-substantial {?victim girth ?}):?girth
+        (any /most-substantial {?victim height ?}):?height
+        (any /most-substantial {?victim sobriety ?}):?sobriety
         (lowest /target {?victim politeness|industriousness|orderliness|compassion ?}):?low-aspect
-        (any {?victim volatility ?}):?volatility
-        (any {?victim class-situation lower}):?class-situation
-        (any {?victim prestige ?}):?prestige)
+        (any /most-substantial {?victim volatility ?}):?volatility
+        (any /most-substantial <lower-class ?victim>:@o):?class-situation
+        (any /most-substantial {?victim prestige ?}):?prestige)
 
       ; Compose the barb: context is the anger-driven ladder choice; ?barb the
       ; belief @self voices. No material in that context -> nothing binds -> silence.

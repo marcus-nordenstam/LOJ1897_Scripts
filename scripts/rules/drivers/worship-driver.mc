@@ -27,7 +27,7 @@
 
 
 (driver sunday-observance-driver
-  (role ?church {@self obligation {@self attend-church-service} ?church}
+  (role ?church <obliged-to-worship @self ?church>
     (when (substantial (service-due ?church)))
     (declare-utility obligation)
     (effects (maintain-proposal {@self attend-church-service}))))

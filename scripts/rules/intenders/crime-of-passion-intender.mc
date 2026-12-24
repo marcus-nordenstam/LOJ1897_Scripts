@@ -42,13 +42,13 @@
     ; The craved beloved - the durable REASON; capture the crave belief as the
     ; /caused-by anchor (read, never re-minted, so the drive fades when the crave does).
     ; (policy first-match) binds ONE, so a multi-crave actor pursues a single victim.
-    (role ?beloved {?beloved isa human, condition alive}
+    (role ?beloved <living-human ?beloved>
       {@self crave ?beloved}:?crave-bond
       (select (policy first-match))
 
       ; The victim: the beloved's spouse, else lover (read in @self's own mind), else the
       ; beloved themselves - a living one.
-      (role ?victim {?victim isa human, condition alive}
+      (role ?victim <living-human ?victim>
                     (or {?beloved spouse|lover ?victim} {@self crave ?victim})
                     (select (score (cond (case (any {?beloved spouse ?victim}) 3)
                                          (case (any {?beloved lover ?victim}) 2)
@@ -72,14 +72,14 @@
 ; bonds than the benign ones (@self, and ?p's own spouse - stale courtship
 ; gossip can name either) - the surplus IS an interloper.
 (define-func partner-keeps-interloper (?p)
-  (any {?p spouse ?spouse=@nothing})
+  (any /most-substantial {?p spouse ?spouse=@nothing})
   (> (count (every {?p lover ?}))
      (+ (count (every {?p lover @self}))
         (flip (substantial ?spouse) (count (every {?p lover ?spouse})) 0))))
 
 ; Does the deliberator believe his own spouse or lover keeps an interloper?
 (define-func knows-affair ()
-  (any {@self spouse ?spouse=@nothing})
-  (any {@self lover ?lover=@nothing})
+  (any /most-substantial {@self spouse ?spouse=@nothing})
+  (any /most-substantial {@self lover ?lover=@nothing})
   (or (and (substantial ?spouse) (partner-keeps-interloper ?spouse))
       (and (substantial ?lover) (partner-keeps-interloper ?lover))))

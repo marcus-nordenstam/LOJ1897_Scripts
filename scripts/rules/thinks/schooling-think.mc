@@ -68,8 +68,8 @@
 ; The letter grade @self leaves ?curriculum with, rolled against the school-grades-table row for its
 ; tier and his industriousness and intellect bands.
 (define-func school-grade (?curriculum)
-  (bind (school-band (any {@self industriousness ?}).target) ?sg-industry)
-  (bind (school-band (any {@self intellect ?}).target) ?sg-intellect)
+  (bind (school-band (pick (any /most-substantial {@self industriousness ?industriousness}) /(substantial-pick ?industriousness))) ?sg-industry)
+  (bind (school-band (pick (any /most-substantial {@self intellect ?intellect}) /(substantial-pick ?intellect))) ?sg-intellect)
   (table-match school-grades-table tier (school-tier ?curriculum) industry ?sg-industry intellect ?sg-intellect
                a ?sg-a b ?sg-b c ?sg-c d ?sg-d f ?sg-f)
   (bind (random-int 1 (+ ?sg-a ?sg-b ?sg-c ?sg-d ?sg-f)) ?sg-roll)

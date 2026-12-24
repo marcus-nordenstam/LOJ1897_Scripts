@@ -28,11 +28,11 @@
     ; The unfaithful partner + the interloper the actor believes she keeps (a JOIN over
     ; @self's OWN beliefs; any_human keeps both to the believed-alive, so a dead corner
     ; drops the drive).
-    (role ?partner {?partner isa human, condition alive}
+    (role ?partner <living-human ?partner>
       {@self spouse|lover ?partner}
       {@self emotion anger ?partner}:?anger-bond
       (select (policy first-match))
-      (role ?interloper {?interloper isa human, condition alive}
+      (role ?interloper <living-human ?interloper>
         {?partner lover ?interloper}
         -{?partner spouse ?interloper}
         {@self emotion contempt ?interloper}:?contempt-bond

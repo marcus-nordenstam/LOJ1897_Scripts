@@ -105,15 +105,12 @@
 ; BOUGHT-OUT meal is charged; a home / workplace meal is eaten from one's own larder. How sociable
 ; he is, the meal's company, is the act's own utility (act-utility).
 (define-func meal-cost (?meal ?place)
-  (any {@self carrying-cash-pile.count ?coins=0})
+  (any /most-substantial {@self carrying-cash-pile.count ?coins=0})
   (money-cost-util ?coins (flip (eat-dining-out ?place) (price ?meal ?place) 0)))
 
 ; @self ate ?meal within a meal's window: he has had it, whatever his stomach tells him yet.
 (define-func ate-lately (?meal)
-  (bind @false ?lately)
-  (for-each ?eat (every {@self eat ?meal ? /succ /ever})
-    (if (< (+ /float (elapsed /minutes ?eat) 0.0) (* /float k-minutes-per-hour k-ate-lately-hours))
-        (then (bind @true ?lately) (break))))
+  (bind (substantial (any {@self eat ?meal ? /succ /ever} (where (< (+ /float (elapsed /minutes @o) 0.0) (* /float k-minutes-per-hour k-ate-lately-hours))))) ?lately)
   ?lately)
 
 ; EATING OUT - no food at home (as the diner KNOWS) in the supper window and

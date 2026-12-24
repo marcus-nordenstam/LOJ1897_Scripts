@@ -51,7 +51,7 @@
 ; (cook-claim-of ?role) - @self's claim, as ?role, to cook for his household: what he knows of
 ; himself, written on his record so every member reads the one number.
 (define-func cook-claim-of (?role)
-  (bind (substantial (any {@self gender female})) ?cc-woman)
+  (bind (substantial (any <a-woman @self>)) ?cc-woman)
   (cond (case (and ?cc-woman (eq ?role spouse)) k-cook-wife-claim)
         (case (and ?cc-woman (eq ?role child)) k-cook-daughter-claim)
         (case ?cc-woman k-cook-woman-claim)
@@ -74,7 +74,7 @@
 (define-func found-household (?h)
   (enter-mind ?h)
   (bind lodger ?fh-role)
-  (any {@self home @o}): ?fh-home
+  (any /most-substantial {@self home @o}): ?fh-home
   (for-each ?fh-lives (every {? home ?fh-home})
     (if (and (neq ?fh-lives.subject @self) (substantial (any {@self spouse|fiancee ?fh-lives.subject})))
         (then (bind spouse ?fh-role) (break))))
