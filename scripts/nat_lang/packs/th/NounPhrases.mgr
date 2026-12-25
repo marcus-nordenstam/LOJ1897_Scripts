@@ -29,32 +29,16 @@
 (o $kind(KIND))
 .
 
-"$rel(REL) ของ ผม"
-(o {?_I /pres $rel(REL) @o})
-.
-"$rel(REL) ของ ฉัน"
-(o {?_I /pres $rel(REL) @o})
-:: parse-only
-.
+; One told by what he does, "ผู้ที่ฆ่าทอม": syntax.mrule's.
+:DEF-NP
 
-"$rel(REL) ของ คุณ"
-(o {?_you /pres $rel(REL) @o})
-.
-
-"$rel(REL) ของ $pname(PNAME)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
-.
-
-
-:NP = VARIABLE|PRONOUN|REG-NP|PNAME|KIND
-
+:NP = VARIABLE|PRONOUN|REG-NP|DEF-NP|PNAME|KIND
 
 :NP-PLUR
 "$np(NP)"                         $np(NP)                         .
 "$np(NP) กับ $np(NP)"             $np(NP) and $np(NP)             .
 "$np(NP) และ $np(NP)"             $np(NP) and $np(NP)             :: parse-only .
 "$np(NP) $np-plur(NP-PLUR)"       $np(NP) , $np-plur(NP-PLUR)     .
-
 
 :Q-REG-NP
 
@@ -89,7 +73,12 @@
 (o /known human {@o /pres gender female})
 .
 
-:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
+"$kind(KIND)"
+(o $kind(KIND))
+:: parse-only
+.
+
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
 
 :REG-NP
 
@@ -282,5 +271,47 @@ $kind(KIND)
 .
 "มี $weapon(KIND) ปัก อยู่ กลาง $part(KIND)"
 {(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
+:: realize-only
+.
+
+; A bare kind standing in a slot, said as one of its kind (syntax.mrule's `indefinite SLOT-KIND`).
+:SLOT-KIND
+
+"ใคร คน หนึ่ง"
+human
+.
+"$kind(KIND)"
+$kind(KIND)
+.
+
+:OWN-HOME
+
+"บ้าน"
+(o {?_I /pres home @o})
+.
+
+; A post as its trade and the org that keeps it: "เป็นเสมียนประจำโรงพิมพ์".
+:JOB-AT
+
+"$kind(KIND|/(isa job)) ประจำ $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+"$kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o job-id ?})
+:: realize-only
+.
+
+:JOB-UNDER
+
+"$kind(KIND|/(isa job)) อยู่ ที่ $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+
+:JOB-DONE
+
+"$kind(KIND|/(isa job)) ที่ $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
 :: realize-only
 .
