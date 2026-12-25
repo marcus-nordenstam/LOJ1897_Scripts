@@ -84,7 +84,7 @@
 (what-happened ?_I ?_then)
 .
 
-"[vad heter du|vad är ditt namn]"
+"vad heter du"
 (value <{?_you /pres name @o}>)
 .
 

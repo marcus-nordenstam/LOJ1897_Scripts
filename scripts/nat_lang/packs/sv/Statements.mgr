@@ -41,9 +41,6 @@
 @false
 .
 
-
-
-
 ; BARE-IS ATTRIBUTE STATEMENTS - the description body.
 ;
 ; Age, nationality, occupation, class. Same belief shape as English; only the
@@ -51,18 +48,12 @@
 
 ; "Maria är tjugofyra år gammal." - the additive "år gammal" is the standard
 ; Swedish way to qualify a bare numeral as an age.
-"$sub-np(NP) är $num(NUM) år gammal"
-{$sub-np(NP) /pres age $num(NUM)}
-.
 
 ; "Maria är irländsk." - nationality is rendered as the adjective form
 ; (the attr-declared nationality kind's leaf name; e.g. "irländsk" / "svensk").
 ; In Swedish nationality adjectives are LOWERCASE - the is_proper_adjective_-
 ; kind helper is gated on the active output language and returns false for
 ; Swedish, so the realize layer emits lowercase here.
-"$sub-np(NP) är $kind(KIND|/(isa nationality))"
-{$sub-np(NP) /pres nationality $kind(KIND|/(isa nationality))}
-.
 
 ; Class - the kind's leaf name (arbetar / medel / över) suffixed with "klass".
 ; Same dash-suffix shape English uses; Swedish concatenates without space.
@@ -72,10 +63,6 @@
 
 ; Occupation - "Maria arbetar som hattmakare." (Maria works as a hatmaker).
 ; Swedish uses the agentive base form rather than the gendered "-erska".
-"$sub-np(NP) arbetar som $kind(KIND|/(isa job))"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-.
-
 
 ; THIRD-PARTY KINSHIP / RELATION STATEMENTS.
 ; "Marias mor är Anna." - Swedish uses genitive -s suffix exactly like English.
@@ -86,25 +73,7 @@
 ; The copula är/var is conjugated via $verb(VERB|vara) so each kinship pair
 ; shares one NL template; the MC pair carries the tense literal.
 
-" $sub-np(NP) ++s mor $verb(VERB|vara) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|vara)) mother $value(NP)} .
-" $sub-np(NP) ++s far $verb(VERB|vara) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|vara)) father $value(NP)} .
-" $sub-np(NP) ++s förälder är $value(NP) "
-{$sub-np(NP) /pres parent $value(NP)} .
-" $sub-np(NP) ++s syskon är $value(NP) "
-{$sub-np(NP) /pres sibling $value(NP)} .
-" $sub-np(NP) ++s barn är $value(NP) "
-{$sub-np(NP) /pres child $value(NP)} .
-" $sub-np(NP) ++s make är $value(NP) "
-{$sub-np(NP) /pres spouse $value(NP)} .
-" $sub-np(NP) ++s vän är $value(NP) "
-{$sub-np(NP) /pres friend $value(NP)} .
-
 ; Birthplace / home
-" $sub-np(NP) ++s hemort är $value(NP) "
-{$sub-np(NP) /pres home $value(NP)} .
-
 
 ; REGARD-SLOT - love + selected emotion shapes. v1 covers the unmarked
 ; (neutral) form for each shape the discourse planner may route into the
@@ -114,43 +83,19 @@
 ; in /pres and "älskade" in /past; the realize co-walk reads tense from the
 ; concrete event, parse deconjugates the input. Shared NL surface; the MC
 ; pair carries the right tense literal for committing.
-" $sub-np(NP) $verb(VERB|älska) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|älska)) love $value(NP)} .
 
 ; Emotion : affection (focused)
-" $sub-np(NP) tycker om $value(NP) "
-{$sub-np(NP) /pres emotion affection $value(NP)} .
 
 ; Emotion : joy (focused + ambient)
-" $sub-np(NP) gläder sig åt $value(NP) "
-{$sub-np(NP) /pres emotion joy $value(NP)} .
-" $sub-np(NP) är glad "
-{$sub-np(NP) /pres emotion joy} .
 
 ; Emotion : grief (focused + ambient)
-" $sub-np(NP) sörjer $value(NP) "
-{$sub-np(NP) /pres emotion grief $value(NP)} .
-" $sub-np(NP) är ledsen "
-{$sub-np(NP) /pres emotion grief} .
 
 ; Emotion : anger (focused + ambient)
-" $sub-np(NP) är arg på $value(NP) "
-{$sub-np(NP) /pres emotion anger $value(NP)} .
-" $sub-np(NP) är arg "
-{$sub-np(NP) /pres emotion anger} .
 
 ; Emotion : fear (focused + ambient)
-" $sub-np(NP) är rädd för $value(NP) "
-{$sub-np(NP) /pres emotion fear $value(NP)} .
-" $sub-np(NP) är rädd "
-{$sub-np(NP) /pres emotion fear} .
-
 
 ; INTEREST - kind-valued plural attribute, one belief per topic. Same shape
 ; as English; only the surface differs.
-" $sub-np(NP) är intresserad av $kind(KIND|/(isa domain)) "
-{$sub-np(NP) /pres interest $kind(KIND|/(isa domain))} .
-
 
 ; POSSESSIVE RELATIONS - first-person and second-person possessive shapes,
 ; mirroring English's "my X is Y" / "your X is Y" forms.
@@ -158,9 +103,6 @@
 ; "Min mor är Anna." - first-person possessive (any kinship relation). The
 ; är/var copula is conjugated via $verb(VERB|vara); the MC pair carries the
 ; tense literal for committing the right /pres or /past belief.
-" $my(PRONOUN) $rel(REL) $verb(VERB|vara) $value(NP) "
-{$my(PRONOUN) /(riders $verb(VERB|vara)) $rel(REL) $value(NP)}
-.
 
 ; Passive-name form for proper-name targets: "Marias namn är Anna."
 " $sub-np(NP) ++s $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)"
@@ -171,55 +113,9 @@
 {$sub-np(NP)            $num-rel(PASSIVE-NUM-REL) $num(NUM)} .
 
 ; Passive-rel form for noun-phrase targets, plural and singular.
-" $sub-np(NP) ++s $passive-rel(PASSIVE-REL) $np(NP) "
-{$sub-np(NP)      $passive-rel(PASSIVE-REL) $np(NP)}
-.
 
 "$form(FORM)"
 $form(FORM)
-.
-
-" $sub-np(NP) $verb(VERB|hitta) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|hitta)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|hitta) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|hitta)) DISCOVER $obj(NP)}
-:: realize-only
-.
-" det $verb(VERB|ligga) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|ligga)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only colloquial
-.
-" där $verb(VERB|ligga) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|ligga)) DISCOVER $obj(NP)}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|stöta) på $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|stöta)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only elaborated
-.
-" $sub-np(NP) $verb(VERB|stöta) på $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|stöta)) DISCOVER $obj(NP)}
-:: realize-only elaborated
-.
-
-" $sub-np(NP) $verb(VERB|tända) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) LIGHT $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|tända) $obj(NP) "
-{$sub-np(NP) LIGHT $obj(NP)}
-:: realize-only
-.
-
-"$sub-np(NP) $verb(VERB|vara) $height(KIND|/(isa height))"
-{$sub-np(NP) /(riders $verb(VERB|vara)) height $height(KIND|/(isa height))}
-:: realize-only
-.
-"$sub-np(NP) $verb(VERB|gå) $gait(KIND|/(isa gait))"
-{$sub-np(NP) /(riders $verb(VERB|gå)) gait $gait(KIND|/(isa gait))}
-:: realize-only
 .
 
 " $sub-np(NP) $verb(VERB|vara) på väg uppför $route(ROUTE) till $dest(NP) "
@@ -238,88 +134,12 @@ $form(FORM)
 (formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
-" $sub-np(NP) $verb(VERB|gå) till $dest(NP) för att $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|komma) hit till $dest(NP) ++, för att $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
+" $walk(ST) för att $purpose(PURPOSE) "
+(formulaic in-order-to $walk(ST) $purpose(PURPOSE))
 :: realize-only
 .
 " sedan $next(ST|/v2) "
 (formulaic then $next(ST))
 :: realize-only
 .
-" $sub-np(NP) $verb(VERB|komma) ut ur $from(OUT-OF) ++, ut på $dest(ROUTE) "
-{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|kliva) ut ur $from(OUT-OF) ++, ut på $dest(ROUTE) "
-{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|svänga) in på $dest(ON-WAY) "
-{$sub-np(NP) /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|gå) in i $dest(OUT-OF) "
-{$sub-np(NP) /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|komma) ut ur $from(OUT-OF) "
-{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|kliva) ut ur $from(OUT-OF) "
-{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|svänga) in på $dest(ROUTE) "
-{$sub-np(NP) /past go-to $dest(ROUTE)}
-:: realize-only
-.
-" $sub-np(NP) gick till $dest(NP) "
-{$sub-np(NP) /past go-to $dest(NP)}
-:: realize-only
-.
-" $sub-np(NP) $act(DONE-TASK) $where(AT-PLACE) "
-{$sub-np(NP) /past $act(DONE-TASK) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $act(DONE-TASK) "
-{$sub-np(NP) /past $act(DONE-TASK)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|gå) hem "
-{$sub-np(NP) /past go-to (o {?_I /pres home @o})}
-:: realize-only
-.
 
-"jag är $kind(KIND) på $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only
-.
-"jag är $kind(KIND) på $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only familiar
-.
-"$kind(KIND) ++, på $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only colloquial
-.
-"$kind(KIND) ++, på $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only terse
-.
-"jag arbetar som $kind(KIND) på $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only elaborated
-.
-"jag är $kind(KIND)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
-:: realize-only
-.
-"$kind(KIND)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
-:: realize-only terse
-.

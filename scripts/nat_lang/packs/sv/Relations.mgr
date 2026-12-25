@@ -12,22 +12,18 @@
 "heter"                 /pres name              .
 "hette"                 /past name              .
 
-
 :PASSIVE-NUM-REL
 "var"                   /past age               .
-
 
 :PASSIVE-REL
 "$rel(REL) är"          /pres $rel(REL)         .
 "$rel(REL) var"         /past $rel(REL)         .
-
 
 :RELP
 "syskon"                sibling                 .
 "föräldrar"             parent                  .
 "barn"                  child                   .
 "vänner"                friend                  .
-
 
 :REL
 "fästmö"                fiancee                 .

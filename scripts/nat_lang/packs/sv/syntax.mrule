@@ -1,0 +1,74 @@
+; syntax.mrule - the Swedish clause rules (format: en/syntax.mrule).
+; The verb stands second, before its subject in a question, with no "do": "vem älskar du", "älskar du
+; honom"; "inte" follows it in a main clause, "jag tycker inte om honom". A particle is said apart
+; from its verb where a rule writes <particle>.
+
+ask identify  identify  pres=/pres  past=/ever
+ask whether   whether   pres=/pres  past=/ever
+ask value     value     pres=/pres  past=/ever
+ask when      "(when-began E ?_I @false)"  pres=/pres  past=/ever
+ask last      "(when-began E ?_I @true)"   pres=/pres  past=/ever
+ask says      "R"  pres=/pres  past=/past
+ask denies    "N"  pres=/pres  past=/past
+ask denies-ever  "N"  past=/ever
+ask one       "(o C)"  pres=/pres
+ask act       "A"  pres=/pres
+
+place AT-PLACE
+indefinite SLOT-KIND
+possessor NP NP-POSS
+infinitive INF
+copula vara
+unnamed "(o /invent human)"
+none #ingen
+any #någon human någon något
+
+QSP   Q-NP subj : vem är det som <verb:fin> <rest>                  => identify
+QSP   Q-NP subj : vem var det som <verb:fin> <rest>                 => identify  :: parse-only
+QSP   Q-NP subj : vem är det som <be> <pred> <rest>                 => identify
+QSP   Q-NP obj  : vem <verb:fin> <subj> <particle> <rest>           => identify
+QSP   Q-NP obj  : vem <be> <subj> <pred> <rest>                     => identify
+QSP   Q-NP subj : vem <verb:fin> <rest>                             => identify  :: parse-only
+QSP   Q-NP subj : vem <be> <pred> <rest>                            => identify  :: parse-only
+QSP   Q-NP none : <verb:fin> <subj> <particle> <rest:any>           => whether
+QSP   Q-NP none : <be> <subj> <pred> <rest:any>                     => whether
+QSP   Q-NP none : <verb:fin> <subj> <particle> <rest> <at>          => whether
+QSP   Q-NP none : [har|hade] <subj> [någonsin|] <verb:part> <rest:any>  => whether  :: parse-only
+QSP   Q-NP none : har <subj> <noun:RELP>                            => whether
+QSP   Q-NP none : när <verb:fin> <subj> <particle> <rest> <at>      => when
+QSP   Q-NP none : när <verb:fin> <subj> senast <particle> <rest> <at>  => last
+QSP   Q-NP obj  : <wh> <verb:fin> <subj> <particle> <rest>          => value
+QSP   Q-NP obj  : <wh> <be> <subj> <pred> <rest>                    => value
+QSP   POSS obj  : vem <be> <poss> <noun>                            => identify
+QSP   POSS obj  : vad <be> <poss> <noun>                            => value
+
+EMBQ  Q-NP subj : vem som <verb:fin> <rest>                         => identify
+EMBQ  Q-NP obj  : vem <subj> <verb:fin> <rest>                      => identify
+EMBQ  Q-NP obj  : vem <subj> <be> <pred> <rest>                     => identify
+EMBQ  Q-NP none : om <subj> <verb:fin> <rest>                       => whether
+EMBQ  Q-NP none : om <subj> <be> <pred> <rest>                      => whether
+EMBQ  Q-NP none : när <subj> <verb:fin> <rest>                      => when
+EMBQ  Q-NP none : när <subj> senast <verb:fin> <rest>               => last
+EMBQ  Q-NP obj  : <wh> <subj> <verb:fin> <rest>                     => value
+EMBQ  Q-NP obj  : <wh> <subj> <be> <pred> <rest>                    => value
+EMBQ  POSS obj  : vem <poss> <noun> <be>                            => identify
+EMBQ  POSS obj  : vad <poss> <noun> <be>                            => value
+
+ST    NP   none : <subj> <verb:fin> <rest> <at>                     => says
+ST    NP   none : <subj> <be> <pred> <rest> <at>                    => says
+ST    NP   none : <subj> <verb:fin> inte <particle> <rest>          => denies
+ST    NP   none : <subj> <be> inte <pred> <rest>                    => denies
+ST    NP   none : <subj> <verb:fin> <particle> <none>               => denies    :: parse-only
+ST    NP   none : <poss> <noun> <be> <rest>                         => says
+ST    NP   none : <poss> <noun> <be> inte <rest>                    => denies
+ST    NP   none : <obj> <be> <poss> <noun>                          => says
+ST    NP   none : <obj> <be> inte <poss> <noun>                     => denies
+ST    NP   none : <subj> har <verb:part> <rest>                     => says      :: parse-only
+ST    NP   none : <subj> <verb:fin> aldrig <particle> <rest:any>    => denies-ever
+ST    NP   none : <subj> <be> aldrig <pred> <rest:any>              => denies-ever
+INF   NP   none : <verb:base> <rest> <at>                           => act
+
+DEF-NP  Q-NP obj  : den som <subj> <verb:fin> <rest>                => identify
+DEF-NP  Q-NP subj : den som <verb:fin> <rest>                       => identify
+REG-NP  NP   subj : personen som <verb:fin> <rest>                  => one
+REG-NP  POSS obj  : <poss> <noun>                                   => one

@@ -6,23 +6,29 @@
 
 "jag"    ?_I     :: case:subject     .
 "mig"    ?_I     :: case:object      .
-"min"    ?_I     :: case:possessive  .
-"mig själv" ?_I  :: case:reflexive   .
+"min"    ?_I     :: agree:cg case:possessive  .
+"mitt"   ?_I     :: agree:nt case:possessive  .
+"mig"    ?_I     :: case:reflexive   .
 
 "du"     ?_you   :: case:subject     .
 "dig"    ?_you   :: case:object      .
-"din"    ?_you   :: case:possessive  .
+"din"    ?_you   :: agree:cg case:possessive  .
+"ditt"   ?_you   :: agree:nt case:possessive  .
+"dig"    ?_you   :: case:reflexive   .
 
 "den"    ?_this  .
 "det"    ?_this  .
 "den"    ?_it    .
 
-"hon"    ?_third-f   :: agree:f  .
-"han"    ?_third-m   :: agree:m  .
-"de"     ?_third-s   :: agree:pl .
-"henne"  ?_third-fo  :: agree:f  .
-"honom"  ?_third-mo  :: agree:m  .
-"dem"    ?_third-o   :: agree:pl .
+"hon"    ?_third-f   :: agree:f case:subject  .
+"han"    ?_third-m   :: agree:m case:subject  .
+"de"     ?_third-s   :: agree:pl case:subject .
+"henne"  ?_third-fo  :: agree:f case:object  .
+"honom"  ?_third-mo  :: agree:m case:object  .
+"dem"    ?_third-o   :: agree:pl case:object .
 "hennes" ?_third-f   :: agree:f case:possessive realize-only .
 "hans"   ?_third-m   :: agree:m case:possessive realize-only .
 "deras"  ?_third-s   :: agree:pl case:possessive realize-only .
+"sig"    ?_third-m   :: agree:m case:reflexive realize-only .
+"sig"    ?_third-f   :: agree:f case:reflexive realize-only .
+"sig"    ?_third-s   :: agree:pl case:reflexive realize-only .

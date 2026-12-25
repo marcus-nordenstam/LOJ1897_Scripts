@@ -102,7 +102,6 @@
 :: realize-only colloquial
 .
 
-
 "ingen ++. De enda jag såg var $who(NP)"
 (formulaic none-else $who(NP))
 :: realize-only

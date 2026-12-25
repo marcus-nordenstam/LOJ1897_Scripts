@@ -1,0 +1,233 @@
+; lexicon.mlex - Swedish words laid onto the fields of an ontology label, read by every clause rule of
+; syntax.mrule (format: en/lexicon.mlex).
+
+; A man's work, and his money.
+verb arbeta {job}   subj:subject  som:target:KIND/job
+pred ""     {job}   subj:subject  obj:target:KIND/job  :: terse
+pred ""     {job}   subj:subject  obj:target:JOB-AT  :: realize-only
+pred anställd {job} subj:subject  som:target:JOB-AT  :: realize-only elaborated
+pred skyldig {owe}  subj:subject  obj:target  :: untold
+verb vara   {owe}   subj:subject  obj:"skyldig"  obj2:target  (obj3:"pengar")
+
+; What a man thinks of another.
+verb gilla     {like|adore}         subj:subject  obj:target
+verb avguda    {adore}              subj:subject  obj:target
+verb tycka "illa om"  {dislike|detest}  subj:subject  obj:target
+verb hata      {detest}             subj:subject  obj:target
+verb beundra   {admire|revere}      subj:subject  obj:target
+verb vörda     {revere}             subj:subject  obj:target
+verb förakta   {despise|disdain}    subj:subject  obj:target
+verb lita      {trust|rely}         subj:subject  på:target
+verb lita      {rely}               subj:subject  på:target
+verb misstro   {mistrust|distrust}  subj:subject  obj:target
+verb misstänka {suspect}            subj:subject  obj:target
+verb missunna  {begrudge}           subj:subject  obj:target
+verb älska     {love|cherish}       subj:subject  obj:target
+pred förälskad {fancy}              subj:subject  i:target
+pred förlovad  {fiancee}            subj:subject  (med:target)
+pred gift      {spouse}             subj:subject  (med:target)
+verb stå       {close-friend}       subj:subject  obj:target  obj2:"nära"
+verb äga       {own}                subj:subject  obj:target
+verb tillhöra  {member-of}          subj:subject  obj:target
+verb studera   {study}              subj:subject  (obj:target:KIND/academic-field)
+pred "i lära"  {master}             subj:subject  hos:target
+verb ärva      {inherit}            subj:subject  obj:target  från:auxiliary
+
+; His kin and ties, by their noun: "Marias mor är Anna", "min vän är Tom".
+noun "$rel(REL)" {$rel(REL)}  subj:subject  obj:target/^human
+noun hem       {home}               subj:subject  obj:target
+noun namn      {name}               subj:subject  obj:target  :: value
+noun nationalitet {nationality}     subj:subject  obj:target  :: value
+noun ålder     {age}                subj:subject  obj:target  :: value
+
+; What he feels, and of whom.
+verb tycka "om"       {emotion=affection}  subj:subject  obj:auxiliary
+verb glädja           {emotion=joy}        subj:subject  self:subject  åt:auxiliary
+pred glad             {emotion=joy}        subj:subject
+verb sörja            {emotion=grief}      subj:subject  obj:auxiliary
+pred ledsen           {emotion=grief}      subj:subject
+pred arg              {emotion=anger}      subj:subject  (på:auxiliary)
+pred rasande          {emotion=fury}       subj:subject  (på:auxiliary)
+pred rädd             {emotion=fear}       subj:subject  (för:auxiliary)
+pred skräckslagen     {emotion=horror}     subj:subject  (för:auxiliary)
+pred orolig           {emotion=anxiety}    subj:subject  (för:auxiliary)
+pred stolt            {emotion=pride}      subj:subject  över:auxiliary
+pred irriterad        {emotion=irritation} subj:subject  på:auxiliary
+pred förvånad         {emotion=surprise}   subj:subject  (över:auxiliary)
+pred lättad           {emotion=relief}     subj:subject  (över:auxiliary)
+pred tacksam          {emotion=gratitude}  subj:subject  mot:auxiliary
+pred svartsjuk        {emotion=jealousy}   subj:subject  på:auxiliary
+pred avundsjuk        {emotion=envy}       subj:subject  på:auxiliary
+pred besviken         {emotion=sorrow}     subj:subject  över:auxiliary
+pred förtvivlad       {emotion=anguish}    subj:subject  över:auxiliary
+pred äcklad           {emotion=disgust}    subj:subject  av:auxiliary
+verb sakna            {emotion=pining}     subj:subject  obj:auxiliary
+verb ångra            {emotion=regret}     subj:subject  obj:auxiliary
+pred intresserad      {interest}           subj:subject  av:target:KIND/domain
+
+; What he is.
+pred ""          {nationality}       subj:subject  obj:target:KIND/nationality
+pred ""          {height}            subj:subject  obj:target:KIND/height
+pred ""          {girth}             subj:subject  obj:target:KIND/girth
+pred ""          {appearance}        subj:subject  obj:target:KIND/appearance
+pred ""          {alertness}         subj:subject  obj:target:KIND/alertness
+pred ""          {health-situation}  subj:subject  obj:target:KIND/health-situation
+verb gå          {gait}              subj:subject  obj:target:KIND/gait
+pred ""          {age}               subj:subject  obj:target:NUM  tail:"år gammal"
+pred "i livet"   {condition=alive}   subj:subject
+pred död         {condition=dead}    subj:subject
+pred "en man"    {gender=male}       subj:subject
+pred "en kvinna" {gender=female}     subj:subject
+verb bo          {home}              subj:subject  på:target  :: unasked
+pred ""          {be=_}              subj:subject  obj:place:AT-PLACE  :: unasked
+
+; Asked by the asked slot's own word: "var bor du", "hur gammal är Tom".
+verb bo          {home}              subj:subject  obj:target?var
+pred ""          {age}               subj:subject  obj:target?"hur gammal"
+verb komma       {nationality}       subj:subject  obj:target?varifrån
+pred född        {birth-date}        subj:subject  obj:target?när  :: now
+verb dö          {death-date}        subj:subject  obj:target?när  :: now
+verb göra        "value (what-job subject)"  subj:subject  obj:target?vad  obj2:"till vardags"  :: present
+
+; Deeds.
+verb döda        {kill}              subj:subject  obj:target  :: deed
+verb stjäla      {steal}             subj:subject  (obj:auxiliary)  från:target  :: deed
+verb skriva      {WRITE}             subj:subject  (obj:target)  :: deed
+verb läsa        {READ}              subj:subject  (obj:target)  :: deed
+verb tända       {LIGHT}             subj:subject  obj:target  :: deed
+verb öppna       {OPEN}              subj:subject  obj:target  :: deed
+verb stänga      {CLOSE}             subj:subject  obj:target  :: deed
+verb dricka      {DRINK}             subj:subject  (obj:target)  :: deed
+verb äta         {EAT}               subj:subject  (obj:target)  :: deed
+verb betala      {pay}               subj:subject  obj:target  :: deed
+verb avslöja     {expose}            subj:subject  obj:target  :: deed
+verb strypa      {strangle}          subj:subject  obj:target  :: deed
+verb skjuta      {shoot}             subj:subject  obj:target  :: deed
+verb muta        {bribe}             subj:subject  obj:target  :: deed
+verb tvinga      {coerce}            subj:subject  obj:target  :: deed
+verb ange        {denounce}          subj:subject  obj:target  :: deed
+verb förödmjuka  {humiliate}         subj:subject  obj:target  :: deed
+verb skada       {hurt}              subj:subject  obj:target  :: deed
+verb förföra     {seduce}            subj:subject  obj:target  :: deed
+verb dö          {DIE}               subj:subject  :: deed realize-only unsaid-target
+verb ämna        {intent}            subj:subject  obj:target:INF  :: unasked
+
+; A man come upon, and the walks a man is seen on.
+verb hitta       {DISCOVER}          subj:subject  obj:target  :: deed
+verb ligga       {DISCOVER}          subj:"det"  obj:target  unsaid:subject  :: deed realize-only colloquial
+verb stöta       {DISCOVER}          subj:subject  på:target  :: deed realize-only elaborated
+verb komma       {WALK}  subj:subject  obj:"ut ur"  obj2:place:OUT-OF  comma:"++,"  obj3:"ut på"  obj4:target:ROUTE  :: realize-only
+verb kliva       {WALK}  subj:subject  obj:"ut ur"  obj2:place:OUT-OF  comma:"++,"  obj3:"ut på"  obj4:target:ROUTE  :: realize-only colloquial
+verb svänga      {WALK}  subj:subject  obj:"in på"  obj2:target:ON-WAY  unsaid:place:ROUTE  :: realize-only
+verb gå          {WALK}  subj:subject  obj:"in i"  obj2:target:OUT-OF  unsaid:place:ROUTE  :: realize-only
+verb komma       {go-to==talk-distance}  subj:subject  obj:"för att träffa"  obj2:target  :: deed realize-only
+verb komma       {go-to}  subj:subject  obj:"ut ur"  obj2:place:OUT-OF  :: realize-only
+verb kliva       {go-to}  subj:subject  obj:"ut ur"  obj2:place:OUT-OF  :: realize-only colloquial
+verb svänga      {go-to}  subj:subject  obj:"in på"  obj2:target:ROUTE  :: realize-only
+verb gå          {go-to}  subj:subject  till:target  :: realize-only
+
+; Tasks: an act said in its own words, its target unsaid. Said only, as a deed's own entry reads it.
+verb hyra {LET} subj:subject obj:"ut en fastighet" :: deed realize-only unsaid-target
+verb ta {accept-job-offer} subj:subject obj:"en tjänst" :: deed realize-only unsaid-target
+verb skaffa {acquire} subj:subject obj:"något" :: deed realize-only unsaid-target
+verb söka {apply-for} subj:subject obj:"en tjänst" :: deed realize-only unsaid-target
+verb ordna {arrange-match} subj:subject obj:"ett gifte" :: deed realize-only unsaid-target
+verb gå {attend} subj:subject obj:"på en tillställning" :: deed realize-only unsaid-target
+verb gå {attend-church-service} subj:subject obj:"i kyrkan" :: deed realize-only unsaid-target
+verb satsa {back} subj:subject obj:"pengar på något" :: deed realize-only unsaid-target
+verb göra {break-off} subj:subject obj:"slut med någon" :: deed realize-only unsaid-target
+verb muta {bribe} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb begrava {bury} subj:subject obj:"de döda" :: deed realize-only unsaid-target
+verb handla {buy} subj:subject :: deed realize-only unsaid-target
+verb bära {carry-home} subj:subject obj:"hem saker" :: deed realize-only unsaid-target
+verb träffa {catch-up} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb tvinga {coerce} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb samla {collect-applications} subj:subject obj:"in ansökningarna" :: deed realize-only unsaid-target
+verb skriva {confess-letter} subj:subject obj:"ett brev" :: deed realize-only unsaid-target
+verb ta {find-out} subj:subject obj:"reda på något" :: deed realize-only unsaid-target
+verb flörta {flirt} subj:subject obj:"med någon" :: deed realize-only unsaid-target
+verb lära {get-acquainted} subj:subject obj:"känna någon" :: deed realize-only unsaid-target
+verb söka {get-job} subj:subject obj:"arbete" :: deed realize-only unsaid-target
+verb föda {give-birth} subj:subject obj:"barn" :: deed realize-only unsaid-target
+verb höra {inquire} subj:subject self:subject obj2:"för" :: deed realize-only unsaid-target
+verb presentera {introduce} subj:subject obj:"folk" :: deed realize-only unsaid-target
+verb döda {kill} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb prata {attend-talk} subj:subject obj:"med någon" :: deed realize-only unsaid-target
+verb ta {convey-corpse} subj:subject obj:"hand om de döda" :: deed realize-only unsaid-target
+verb gå {cross} subj:subject obj:"vidare" :: deed realize-only unsaid-target
+verb ange {denounce} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb ordna {disinherit} subj:subject obj:"sina affärer" :: deed realize-only unsaid-target
+verb avskeda {dismiss} subj:subject obj:"en man" :: deed realize-only unsaid-target
+verb skilja {divorce} subj:subject self:subject :: deed realize-only unsaid-target
+verb skriva {draft-verdict} subj:subject obj:"ett utslag" :: deed realize-only unsaid-target
+verb äta {eat} subj:subject :: deed realize-only unsaid-target
+verb lämna {emigrate} subj:subject obj:"landet" :: deed realize-only unsaid-target
+verb gå {enter-building} subj:subject obj:"inomhus" :: deed realize-only unsaid-target
+verb gå {enter-room} subj:subject obj:"in" :: deed realize-only unsaid-target
+verb gå {enter-room-kind} subj:subject obj:"in" :: deed realize-only unsaid-target
+verb avslöja {expose} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb hamna {fight} subj:subject obj:"i bråk" :: deed realize-only unsaid-target
+verb leta {find-building} subj:subject obj:"efter ett ställe" :: deed realize-only unsaid-target
+verb leta {find-person} subj:subject obj:"efter någon" :: deed realize-only unsaid-target
+verb leta {find-room} subj:subject obj:"efter ett rum" :: deed realize-only unsaid-target
+verb leta {find-thing} subj:subject obj:"efter något" :: deed realize-only unsaid-target
+verb spela {gamble} subj:subject :: deed realize-only unsaid-target
+verb hämta {get} subj:subject obj:"något" :: deed realize-only unsaid-target
+verb lämna {give} subj:subject obj:"över något" :: deed realize-only unsaid-target
+verb bära {give-charity} subj:subject obj:"allmosor till kyrkan" :: deed realize-only unsaid-target
+verb gå {go-drink} subj:subject obj:"ut och tog en sup" :: deed realize-only unsaid-target
+verb ge {go-to} subj:subject self:subject obj2:"av" :: deed realize-only unsaid-target
+verb gå {go-to-bed} subj:subject obj:"och lade" self:subject :: deed realize-only unsaid-target
+verb hälsa {hail} subj:subject obj:"på någon" :: deed realize-only unsaid-target
+verb anställa {hire-applicant} subj:subject obj:"en man" :: deed realize-only unsaid-target
+verb leja {hire-assassin} subj:subject obj:"en mördare" :: deed realize-only unsaid-target
+verb leja {hire-procure} subj:subject obj:"någon att skaffa något" :: deed realize-only unsaid-target
+verb förödmjuka {humiliate} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb skada {hurt} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb bjuda {invite-guest} subj:subject obj:"en gäst" :: deed realize-only unsaid-target
+verb skriva {matriculate} subj:subject obj:"in" self:subject obj2:"i skolan" :: deed realize-only unsaid-target
+verb öppna {open-till} subj:subject obj:"butiken" :: deed realize-only unsaid-target
+verb betala {pay} subj:subject obj:"en skuld" :: deed realize-only unsaid-target
+verb planera {plan-occasion} subj:subject obj:"en sammankomst" :: deed realize-only unsaid-target
+verb lägga {pocket-coins} subj:subject obj:"undan pengar" :: deed realize-only unsaid-target
+verb sätta {post-ad} subj:subject obj:"upp en annons" :: deed realize-only unsaid-target
+verb skriva {prepare-application} subj:subject obj:"en ansökan" :: deed realize-only unsaid-target
+verb ta {promote-staff} subj:subject obj:"hand om personalen" :: deed realize-only unsaid-target
+verb fria {propose-marriage} subj:subject obj:"till någon" :: deed realize-only unsaid-target
+verb fylla {provision} subj:subject obj:"på butiken" :: deed realize-only unsaid-target
+verb lägga {put} subj:subject obj:"undan något" :: deed realize-only unsaid-target
+verb pyssla {putter} subj:subject obj:"i huset" :: deed realize-only unsaid-target
+verb läsa {read-at} subj:subject :: deed realize-only unsaid-target
+verb läsa {read-doc} subj:subject obj:"ett papper" :: deed realize-only unsaid-target
+verb läsa {read-job-board} subj:subject obj:"anslagstavlan" :: deed realize-only unsaid-target
+verb läsa {read-mail} subj:subject obj:"posten" :: deed realize-only unsaid-target
+verb ta {receive} subj:subject obj:"emot någon" :: deed realize-only unsaid-target
+verb anställa {recruit-staff} subj:subject obj:"folk" :: deed realize-only unsaid-target
+verb ta {remove-ad} subj:subject obj:"ner en annons" :: deed realize-only unsaid-target
+verb gå {report-crime} subj:subject obj:"till polisen" :: deed realize-only unsaid-target
+verb svara {respond} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb vila {rest} subj:subject :: deed realize-only unsaid-target
+verb dra {retire} subj:subject self:subject obj2:"tillbaka" :: deed realize-only unsaid-target
+verb gå {say-goodbye} subj:subject :: deed realize-only unsaid-target
+verb förföra {seduce} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb ordna {seek-loan} subj:subject obj:"med ett lån" :: deed realize-only unsaid-target
+verb posta {send-mail} subj:subject obj:"ett brev" :: deed realize-only unsaid-target
+verb sköta {set-mealtimes} subj:subject obj:"hushållet" :: deed realize-only unsaid-target
+verb skjuta {shoot} subj:subject obj:"på någon" :: deed realize-only unsaid-target
+verb växla {smalltalk} subj:subject obj:"några ord" :: deed realize-only unsaid-target
+verb ta {sponsor} subj:subject obj:"hand om en skyddsling" :: deed realize-only unsaid-target
+verb bläddra {stack-browse} subj:subject obj:"i några papper" :: deed realize-only unsaid-target
+verb ta {stack-take} subj:subject obj:"några papper" :: deed realize-only unsaid-target
+verb stjäla {steal} subj:subject obj:"något" :: deed realize-only unsaid-target
+verb fylla {stock-larder} subj:subject obj:"på skafferiet" :: deed realize-only unsaid-target
+verb strypa {strangle} subj:subject obj:"någon" :: deed realize-only unsaid-target
+verb ta {take} subj:subject obj:"något" :: deed realize-only unsaid-target
+verb ta {take-applications} subj:subject obj:"ansökningarna" :: deed realize-only unsaid-target
+verb skaffa {take-lover} subj:subject obj:"en älskare" :: deed realize-only unsaid-target
+verb hämta {take-my-letters} subj:subject obj:"brev" :: deed realize-only unsaid-target
+verb inventera {take-stock} subj:subject :: deed realize-only unsaid-target
+verb prata {take-up} subj:subject obj:"med någon" :: deed realize-only unsaid-target
+verb föra {tell-gossip} subj:subject obj:"vidare några nyheter" :: deed realize-only unsaid-target
+verb tala {turn-down} subj:subject obj:"med någon" :: deed realize-only unsaid-target
+verb ta {unpocket-coins} subj:subject obj:"fram pengar" :: deed realize-only unsaid-target
+verb ta {wander} subj:subject obj:"en promenad" :: deed realize-only unsaid-target

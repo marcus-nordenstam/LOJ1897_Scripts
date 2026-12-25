@@ -14,4 +14,5 @@ question-end:  "?"
 sequence:      ", sedan "
 sequence-inverts: yes
 segmented:        no
+name-ending:      s
 name:             "Svenska"
