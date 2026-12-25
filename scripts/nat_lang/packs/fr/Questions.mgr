@@ -41,6 +41,13 @@
 :: parse-only
 .
 
+"qui est votre $rel(REL)"
+(identify <{?_you /pres $rel(REL) @o}>)
+.
+"qui était votre $rel(REL)"
+(identify <{?_you /ever $rel(REL) @o}>)
+.
+
 "qui êtes-vous"
 (self-introduction (any /most-substantial <what-name ?_you>) (any /most-substantial {?_you /pres job ?}))
 .
@@ -144,6 +151,10 @@
 .
 
 :EMBQ
+
+"qui est votre $rel(REL)"
+(identify <{?_you /pres $rel(REL) @o}>)
+.
 
 "votre nom"
 (value <{?_you /pres name @o}>)

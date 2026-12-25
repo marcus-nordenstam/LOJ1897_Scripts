@@ -1,72 +1,413 @@
+; morphology.mverb - the forms of the French pack's verbs (format: en/morphology.mverb).
+; `avoir-pc` is avoir as the passé composé says it: its past is "a", the participle after it.
+
 aux /perf = avoir
 verb *      /prog = *
 
-verb avoir  /pres     = a
-verb avoir  /pres/1sg = ai
-verb avoir  /pres/2sg = avez
-verb avoir  /pres/pl  = ont
-verb avoir  /past     = a
-verb avoir  /past/1sg = ai
-verb avoir  /past/2sg = avez
-verb avoir  /past/pl  = ont
-verb avoir  /perf     = -
+verb avoir /pres = a
+verb avoir /pres/1sg = ai
+verb avoir /pres/2sg = avez
+verb avoir /pres/pl = ont
+verb avoir /past = avait
+verb avoir /past/1sg = avais
+verb avoir /past/2sg = aviez
+verb avoir /past/pl = avaient
 
-verb être-pc /pres     = est
+verb avoir-pc /pres = a
+verb avoir-pc /pres/1sg = ai
+verb avoir-pc /pres/2sg = avez
+verb avoir-pc /pres/pl = ont
+verb avoir-pc /past = a
+verb avoir-pc /past/1sg = ai
+verb avoir-pc /past/2sg = avez
+verb avoir-pc /past/pl = ont
+verb avoir-pc /perf = -
+verb avoir-pc /prog = avoir
+
+verb être /pres = est
+verb être /pres/1sg = suis
+verb être /pres/2sg = êtes
+verb être /pres/pl = sont
+verb être /past = était
+verb être /past/1sg = étais
+verb être /past/2sg = étiez
+verb être /past/pl = étaient
+
+verb être-pc /pres = est
 verb être-pc /pres/1sg = suis
 verb être-pc /pres/2sg = êtes
-verb être-pc /pres/pl  = sont
-verb être-pc /past     = est
+verb être-pc /pres/pl = sont
+verb être-pc /past = est
 verb être-pc /past/1sg = suis
 verb être-pc /past/2sg = êtes
-verb être-pc /past/pl  = sont
-verb être-pc /perf     = -
-verb être-pc /prog     = être
+verb être-pc /past/pl = sont
+verb être-pc /perf = -
+verb être-pc /prog = être
 
-verb être   /pres     = est
-verb être   /pres/1sg = suis
-verb être   /pres/2sg = êtes
-verb être   /pres/pl  = sont
-verb être   /past     = était
-verb être   /past/1sg = étais
-verb être   /past/2sg = étiez
-verb être   /past/pl  = étaient
-verb être   /perf     = -
+verb y-avoir /pres = a
+verb y-avoir /past = avait
+verb y-avoir /perf = -
+verb y-avoir /prog = avoir
 
-verb y-avoir /pres    = a
-verb y-avoir /past    = avait
-verb y-avoir /perf    = -
-verb y-avoir /prog    = avoir
-
-verb aimer  /pres     = aime
-verb aimer  /past     = aimait
-verb aimer  /past/1sg = aimais
-verb aimer  /perf     = -
-
-verb travailler /pres     = travaille
-verb travailler /past     = travaillait
+verb travailler /pres = travaille
+verb travailler /pres/2sg = travaillez
+verb travailler /pres/pl = travaillent
+verb travailler /past = travaillait
 verb travailler /past/1sg = travaillais
-verb travailler /perf     = -
+verb travailler /past/2sg = travailliez
+verb travailler /past/pl = travaillaient
 
-verb remonter /pres     = remonte
-verb remonter /past     = remontait
+verb aimer /pres = aime
+verb aimer /pres/2sg = aimez
+verb aimer /pres/pl = aiment
+verb aimer /past = aimait
+verb aimer /past/1sg = aimais
+verb aimer /past/2sg = aimiez
+verb aimer /past/pl = aimaient
+
+verb adorer /pres = adore
+verb adorer /pres/2sg = adorez
+verb adorer /pres/pl = adorent
+verb adorer /past = adorait
+
+verb détester /pres = déteste
+verb détester /pres/2sg = détestez
+verb détester /pres/pl = détestent
+verb détester /past = détestait
+
+verb admirer /pres = admire
+verb admirer /pres/2sg = admirez
+verb admirer /pres/pl = admirent
+verb admirer /past = admirait
+
+verb mépriser /pres = méprise
+verb mépriser /pres/2sg = méprisez
+verb mépriser /pres/pl = méprisent
+verb mépriser /past = méprisait
+
+verb soupçonner /pres = soupçonne
+verb soupçonner /pres/2sg = soupçonnez
+verb soupçonner /pres/pl = soupçonnent
+verb soupçonner /past = soupçonnait
+
+verb compter /pres = compte
+verb compter /pres/2sg = comptez
+verb compter /pres/pl = comptent
+verb compter /past = comptait
+verb compter /past/1sg = comptais
+verb compter /past/2sg = comptiez
+verb compter /past/pl = comptaient
+
+verb éprouver /pres = éprouve
+verb éprouver /pres/2sg = éprouvez
+verb éprouver /pres/pl = éprouvent
+verb éprouver /past = éprouvait
+verb éprouver /past/1sg = éprouvais
+verb éprouver /past/2sg = éprouviez
+verb éprouver /past/pl = éprouvaient
+
+verb pleurer /pres = pleure
+verb pleurer /pres/2sg = pleurez
+verb pleurer /pres/pl = pleurent
+verb pleurer /past = pleurait
+
+verb regretter /pres = regrette
+verb regretter /pres/2sg = regrettez
+verb regretter /pres/pl = regrettent
+verb regretter /past = regrettait
+
+verb étudier /pres = étudie
+verb étudier /pres/2sg = étudiez
+verb étudier /pres/pl = étudient
+verb étudier /past = étudiait
+verb étudier /past/1sg = étudiais
+verb étudier /past/2sg = étudiiez
+verb étudier /past/pl = étudiaient
+
+verb hériter /pres = hérite
+verb hériter /pres/2sg = héritez
+verb hériter /pres/pl = héritent
+verb hériter /past = héritait
+
+verb marcher /pres = marche
+verb marcher /pres/2sg = marchez
+verb marcher /pres/pl = marchent
+verb marcher /past = marchait
+verb marcher /past/1sg = marchais
+verb marcher /past/2sg = marchiez
+verb marcher /past/pl = marchaient
+
+verb habiter /pres = habite
+verb habiter /pres/2sg = habitez
+verb habiter /pres/pl = habitent
+verb habiter /past = habitait
+verb habiter /past/1sg = habitais
+verb habiter /past/2sg = habitiez
+verb habiter /past/pl = habitaient
+
+verb remonter /pres = remonte
+verb remonter /pres/2sg = remontez
+verb remonter /pres/pl = remontent
+verb remonter /past = remontait
 verb remonter /past/1sg = remontais
 verb remonter /past/2sg = remontiez
-verb remonter /past/pl  = remontaient
-verb remonter /perf     = -
+verb remonter /past/pl = remontaient
 
-verb sortir /pres     = sort
+verb tourner /pres = tourne
+verb tourner /pres/2sg = tournez
+verb tourner /pres/pl = tournent
+verb tourner /past = tournait
+verb tourner /past/1sg = tournais
+verb tourner /past/2sg = tourniez
+verb tourner /past/pl = tournaient
+
+verb tuer /pres = tue
+verb tuer /pres/2sg = tuez
+verb tuer /pres/pl = tuent
+verb tuer /past = tuait
+
+verb allumer /pres = allume
+verb allumer /pres/2sg = allumez
+verb allumer /pres/pl = allument
+verb allumer /past = allumait
+
+verb fermer /pres = ferme
+verb fermer /pres/2sg = fermez
+verb fermer /pres/pl = ferment
+verb fermer /past = fermait
+
+verb humilier /pres = humilie
+verb humilier /pres/2sg = humiliez
+verb humilier /pres/pl = humilient
+verb humilier /past = humiliait
+
+verb blesser /pres = blesse
+verb blesser /pres/2sg = blessez
+verb blesser /pres/pl = blessent
+verb blesser /past = blessait
+
+verb voler /pres = vole
+verb voler /pres/2sg = volez
+verb voler /pres/pl = volent
+verb voler /past = volait
+
+verb démasquer /pres = démasque
+verb démasquer /pres/2sg = démasquez
+verb démasquer /pres/pl = démasquent
+verb démasquer /past = démasquait
+
+verb étrangler /pres = étrangle
+verb étrangler /pres/2sg = étranglez
+verb étrangler /pres/pl = étranglent
+verb étrangler /past = étranglait
+
+verb dénoncer /pres = dénonce
+verb dénoncer /pres/2sg = dénoncez
+verb dénoncer /pres/pl = dénoncent
+verb dénoncer /past = dénonçait
+
+verb manger /pres = mange
+verb manger /pres/2sg = mangez
+verb manger /pres/pl = mangent
+verb manger /past = mangeait
+
+verb posséder /pres = possède
+verb posséder /pres/2sg = possédez
+verb posséder /pres/pl = possèdent
+verb posséder /past = possédait
+verb posséder /past/1sg = possédais
+verb posséder /past/2sg = possédiez
+verb posséder /past/pl = possédaient
+
+verb payer /pres = paie
+verb payer /pres/2sg = payez
+verb payer /pres/pl = paient
+verb payer /past = payait
+
+verb soudoyer /pres = soudoie
+verb soudoyer /pres/2sg = soudoyez
+verb soudoyer /pres/pl = soudoient
+verb soudoyer /past = soudoyait
+
+verb devoir /pres = doit
+verb devoir /pres/1sg = dois
+verb devoir /pres/2sg = devez
+verb devoir /pres/pl = doivent
+verb devoir /past = devait
+verb devoir /past/1sg = devais
+verb devoir /past/2sg = deviez
+verb devoir /past/pl = devaient
+
+verb tenir /pres = tient
+verb tenir /pres/1sg = tiens
+verb tenir /pres/2sg = tenez
+verb tenir /pres/pl = tiennent
+verb tenir /past = tenait
+verb tenir /past/1sg = tenais
+verb tenir /past/2sg = teniez
+verb tenir /past/pl = tenaient
+
+verb venir /pres = vient
+verb venir /pres/1sg = viens
+verb venir /pres/2sg = venez
+verb venir /pres/pl = viennent
+verb venir /past = venait
+verb venir /past/1sg = venais
+verb venir /past/2sg = veniez
+verb venir /past/pl = venaient
+
+verb haïr /pres = hait
+verb haïr /pres/1sg = hais
+verb haïr /pres/2sg = haïssez
+verb haïr /pres/pl = haïssent
+verb haïr /past = haïssait
+verb haïr /past/1sg = haïssais
+verb haïr /past/2sg = haïssiez
+verb haïr /past/pl = haïssaient
+
+verb faire /pres = fait
+verb faire /pres/1sg = fais
+verb faire /pres/2sg = faites
+verb faire /pres/pl = font
+verb faire /past = faisait
+verb faire /past/1sg = faisais
+verb faire /past/2sg = faisiez
+verb faire /past/pl = faisaient
+
+verb languir /pres = languit
+verb languir /pres/1sg = languis
+verb languir /pres/2sg = languissez
+verb languir /pres/pl = languissent
+verb languir /past = languissait
+verb languir /past/1sg = languissais
+verb languir /past/2sg = languissiez
+verb languir /past/pl = languissaient
+
+verb surgir /pres = surgit
+verb surgir /pres/1sg = surgis
+verb surgir /pres/2sg = surgissez
+verb surgir /pres/pl = surgissent
+verb surgir /past = surgissait
+verb surgir /past/1sg = surgissais
+verb surgir /past/2sg = surgissiez
+verb surgir /past/pl = surgissaient
+
+verb sortir /pres = sort
 verb sortir /pres/1sg = sors
-verb sortir /past     = sortait
+verb sortir /pres/2sg = sortez
+verb sortir /pres/pl = sortent
+verb sortir /past = sortait
 verb sortir /past/1sg = sortais
-verb sortir /past/pl  = sortaient
-verb sortir /perf     = -
+verb sortir /past/2sg = sortiez
+verb sortir /past/pl = sortaient
 
-verb surgir /pres     = surgit
-verb surgir /past     = surgissait
-verb surgir /perf     = -
+verb prendre /pres = prend
+verb prendre /pres/1sg = prends
+verb prendre /pres/2sg = prenez
+verb prendre /pres/pl = prennent
+verb prendre /past = prenait
+verb prendre /past/1sg = prenais
+verb prendre /past/2sg = preniez
+verb prendre /past/pl = prenaient
 
-verb marcher /pres     = marche
-verb marcher /past     = marchait
-verb marcher /past/1sg = marchais
-verb marcher /past/pl  = marchaient
-verb marcher /perf     = -
+verb ouvrir /pres = ouvre
+verb ouvrir /pres/2sg = ouvrez
+verb ouvrir /pres/pl = ouvrent
+verb ouvrir /past = ouvrait
+
+verb contraindre /pres = contraint
+verb contraindre /pres/1sg = contrains
+verb contraindre /pres/2sg = contraignez
+verb contraindre /pres/pl = contraignent
+verb contraindre /past = contraignait
+
+verb abattre /pres = abat
+verb abattre /pres/1sg = abats
+verb abattre /pres/2sg = abattez
+verb abattre /pres/pl = abattent
+verb abattre /past = abattait
+
+verb séduire /pres = séduit
+verb séduire /pres/1sg = séduis
+verb séduire /pres/2sg = séduisez
+verb séduire /pres/pl = séduisent
+verb séduire /past = séduisait
+
+verb écrire /pres = écrit
+verb écrire /pres/1sg = écris
+verb écrire /pres/2sg = écrivez
+verb écrire /pres/pl = écrivent
+verb écrire /past = écrivait
+
+verb lire /pres = lit
+verb lire /pres/1sg = lis
+verb lire /pres/2sg = lisez
+verb lire /pres/pl = lisent
+verb lire /past = lisait
+
+verb boire /pres = boit
+verb boire /pres/1sg = bois
+verb boire /pres/2sg = buvez
+verb boire /pres/pl = boivent
+verb boire /past = buvait
+
+verb chercher /pres = cherche
+verb chercher /pres/2sg = cherchez
+verb chercher /pres/pl = cherchent
+verb chercher /past = cherchait
+
+verb flirter /pres = flirte
+verb flirter /pres/2sg = flirtez
+verb flirter /pres/pl = flirtent
+verb flirter /past = flirtait
+
+verb traverser /pres = traverse
+verb traverser /pres/2sg = traversez
+verb traverser /pres/pl = traversent
+verb traverser /past = traversait
+
+verb divorcer /pres = divorce
+verb divorcer /pres/2sg = divorcez
+verb divorcer /pres/pl = divorcent
+verb divorcer /past = divorcait
+
+verb quitter /pres = quitte
+verb quitter /pres/2sg = quittez
+verb quitter /pres/pl = quittent
+verb quitter /past = quittait
+
+verb jouer /pres = joue
+verb jouer /pres/2sg = jouez
+verb jouer /pres/pl = jouent
+verb jouer /past = jouait
+
+verb cesser /pres = cesse
+verb cesser /pres/2sg = cessez
+verb cesser /pres/pl = cessent
+verb cesser /past = cessait
+
+verb demander /pres = demande
+verb demander /pres/2sg = demandez
+verb demander /pres/pl = demandent
+verb demander /past = demandait
+
+verb louer /pres = loue
+verb louer /pres/2sg = louez
+verb louer /pres/pl = louent
+verb louer /past = louait
+
+verb régler /pres = règle
+verb régler /pres/2sg = réglez
+verb régler /pres/pl = règlent
+verb régler /past = réglait
+
+verb engager /pres = engage
+verb engager /pres/2sg = engagez
+verb engager /pres/pl = engagent
+verb engager /past = engageait
+
+verb prévenir /pres = prévient
+verb prévenir /pres/1sg = préviens
+verb prévenir /pres/2sg = prévenez
+verb prévenir /pres/pl = préviennent
+verb prévenir /past = prévenait
