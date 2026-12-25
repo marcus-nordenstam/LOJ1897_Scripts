@@ -27,3 +27,22 @@
 
 "centres d'intérêt"     interest                .
 "relations"             relationship        .
+
+; One of its kind, standing in a slot: "un réverbère", "quelqu'un".
+:SLOT-KIND
+
+"$kind(KIND|/(form def))"
+$kind(KIND)
+:: realize-only at-hand
+.
+"quelqu'un"
+human
+.
+"un $kind(KIND)"
+$kind(KIND)
+:: agree:m
+.
+"une $kind(KIND)"
+$kind(KIND)
+:: agree:f
+.

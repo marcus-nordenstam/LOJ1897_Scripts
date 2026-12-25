@@ -15,7 +15,6 @@
 "这"       ?_this  .
 "这个"     ?_this  .
 "它"       ?_it    :: case:subject     .
-"那儿"     ?_it    :: case:object realize-only .
 
 "她"       ?_third-f   :: agree:f  .
 "他"       ?_third-m   :: agree:m  .

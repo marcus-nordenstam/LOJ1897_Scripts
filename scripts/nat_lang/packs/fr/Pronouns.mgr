@@ -25,6 +25,9 @@
 "elle"   ?_third-fo  :: agree:f  .
 "lui"    ?_third-mo  :: agree:m  .
 "eux"    ?_third-o   :: agree:pl .
+"celle-ci" ?_third-f :: agree:f case:independent realize-only .
+"celui-ci" ?_third-m :: agree:m case:independent realize-only .
+"ceux-ci" ?_third-s  :: agree:pl case:independent realize-only .
 "la"     ?_third-fo  :: agree:f parse-only  .
 "le"     ?_third-mo  :: agree:m parse-only  .
 "les"    ?_third-o   :: agree:pl parse-only .

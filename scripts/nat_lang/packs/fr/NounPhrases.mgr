@@ -19,33 +19,30 @@
 (o {@o /past name $pname(PNAME)})
 .
 
-"$kind(KIND|/(form indef))"
+"un $kind(KIND)"
 (o $kind(KIND))
-:: realize-only
+:: agree:m
 .
-"[un|une|des] $kind(KIND)"
+"une $kind(KIND)"
 (o $kind(KIND))
-:: parse-only
+:: agree:f
 .
 
-"mon $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
+"mon $rel(REL-MON)"
+(o {?_I /pres $rel(REL-MON) @o})
 .
-"ma $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
-:: parse-only
+"ma $rel(REL-MA)"
+(o {?_I /pres $rel(REL-MA) @o})
 .
 
 "votre $rel(REL)"
 (o {?_you /pres $rel(REL) @o})
 .
 
-"[le|la] $rel(REL) de $pname(PNAME)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
-.
+; One described by a clause, "celui qui a tué Tom": syntax.mrule's.
+:DEF-NP
 
-
-:NP = VARIABLE|PRONOUN|REG-NP|PNAME|KIND
+:NP = VARIABLE|PRONOUN|REG-NP|DEF-NP|PNAME|KIND
 
 
 :NP-PLUR
@@ -65,16 +62,28 @@
 (o /known {@o /past name $pname(PNAME)})
 .
 
-"[mon|ma] $rel(REL)"
-(o /known {?_I /ever $rel(REL) @o})
+"mon $rel(REL-MON)"
+(o /known {?_I /ever $rel(REL-MON) @o})
+.
+"ma $rel(REL-MA)"
+(o /known {?_I /ever $rel(REL-MA) @o})
 .
 
 "[votre|ta|ton] $rel(REL)"
 (o /known {?_you /ever $rel(REL) @o})
 .
 
-"[le|la] $rel(REL) de $pname(PNAME)"
-(o /known {$pname(PNAME) /ever $rel(REL) @o})
+"$rel(REL-DEF) de $pname(PNAME)"
+(o /known {$pname(PNAME) /ever $rel(REL-DEF) @o})
+.
+
+"un $kind(KIND)"
+(o $kind(KIND))
+:: agree:m
+.
+"une $kind(KIND)"
+(o $kind(KIND))
+:: agree:f
 .
 
 "[l'homme|cet homme]"
@@ -85,7 +94,39 @@
 (o /known human {@o /pres gender female})
 .
 
-:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
+
+; The possessor of a noun (syntax.mrule's `possessor NP`).
+:NP-POSS
+
+"$person(NP)"
+$person(NP)
+.
+
+; One a tie is of, said on his own after "de": "la mère de celui-ci".
+:NP-OWNER
+
+"moi"
+?_I
+.
+"vous"
+?_you
+.
+"$person(NP)"
+$person(NP)
+.
+
+; A post as its trade and the org that keeps it: "allumeur de réverbères à Port Christie".
+:JOB-AT
+
+"$kind(KIND|/(isa job)) à $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+"$kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o job-id ?})
+:: realize-only
+.
 
 :REG-NP
 
@@ -126,10 +167,10 @@ $kind(KIND)
 .
 :PLACE-OF
 
-"chez moi"
+"ma maison"
 (o {?_I /pres home @o})
 .
-"chez vous"
+"votre maison"
 (o {?_you /pres home @o})
 .
 
@@ -227,6 +268,34 @@ $kind(KIND)
 :: realize-only
 .
 "$where(ADDRESS)"
+(addr $where(ADDRESS) /(place alley) /(room @nothing))
+:: realize-only
+.
+
+; The way a man came out of, with its "de": "de la ruelle", "du passage".
+:FROM
+
+"$kind(KIND|/(isa passage-way)|/(form from))"
+(addr /(place $kind(KIND|/(isa passage-way))) /(room @nothing))
+:: realize-only named-before
+.
+"$kind(KIND|/(isa lane)|/(form from))"
+(addr /(place $kind(KIND|/(isa lane))) /(room @nothing))
+:: realize-only named-before
+.
+"$kind(KIND|/(isa alley)|/(form from))"
+(addr /(place $kind(KIND|/(isa alley))) /(room @nothing))
+:: realize-only named-before
+.
+"de $where(ADDRESS)"
+(addr $where(ADDRESS) /(place passage-way) /(room @nothing))
+:: realize-only
+.
+"de $where(ADDRESS)"
+(addr $where(ADDRESS) /(place lane) /(room @nothing))
+:: realize-only
+.
+"de $where(ADDRESS)"
 (addr $where(ADDRESS) /(place alley) /(room @nothing))
 :: realize-only
 .

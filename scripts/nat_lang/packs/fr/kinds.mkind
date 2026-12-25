@@ -1,15 +1,11 @@
 irish.m         irlandais
 irish.f         irlandaise
-irish           irlandais
 english.m       anglais
 english.f       anglaise
-english         anglais
 french.m        français
 french.f        française
-french          français
 st-revieran.m   saint-révérien
 st-revieran.f   saint-révérienne
-st-revieran     saint-révérien
 
 upper           supérieure
 middle          moyenne
@@ -98,22 +94,22 @@ female          femme
 gambling        le jeu
 alcohol         l'alcool
 
-mother         mère
-father         père
-parent         parent
-sibling        frère
-brother        frère
-sister         sœur
-child          enfant
-son            fils
-daughter       fille
-spouse         époux
-husband        mari
-wife           femme
-fiancee        fiancée
-friend         ami
-neighbour      voisin
-acquaintance   connaissance
+mother.f       mère
+father.m       père
+parent.m       parent
+sibling.m      frère
+brother.m      frère
+sister.f       sœur
+child.m        enfant
+son.m          fils
+daughter.f     fille
+spouse.m       époux
+husband.m      mari
+wife.f         femme
+fiancee.f      fiancée
+friend.m       ami
+neighbour.m    voisin
+acquaintance.f connaissance
 
 mister-honorific              M.
 missus-honorific              Mme
@@ -138,37 +134,37 @@ grace-vocative                votre grâce
 doctor-vocative               docteur
 reverend-vocative             mon père
 
-road                          rue
+road.f                        rue
 road.def                      la rue
-street                        rue
+street.f                      rue
 street.def                    la rue
-row-way                       ruelle
+row-way.f                     ruelle
 row-way.def                   la ruelle
-lane                          ruelle
+lane.f                        ruelle
 lane.def                      la ruelle
-alley                         impasse
+alley.f                       impasse
 alley.def                     l'impasse
-passage-way                   passage
+passage-way.m                 passage
 passage-way.def               le passage
-path                          chemin
+path.m                        chemin
 path.def                      le chemin
-street-light                  réverbère
+street-light.m                réverbère
 street-light.def              le réverbère
 street-light.indef            un réverbère
 
 human                         personne
-blood                         sang
-pickaxe                       pioche
+blood.m                       sang
+pickaxe.f                     pioche
 pickaxe.indef                 une pioche
 pickaxe.def                   la pioche
-knife                         couteau
+knife.m                       couteau
 knife.indef                   un couteau
 knife.def                     le couteau
-back                          dos
+back.m                        dos
 back.def                      le dos
-chest                         poitrine
+chest.f                       poitrine
 chest.def                     la poitrine
-head                          tête
+head.f                        tête
 head.def                      la tête
 
 dim                           faible
@@ -176,12 +172,107 @@ dark                          très faible
 bright                        bonne
 tall.m                        grand
 tall.f                        grande
-tall                          grand
 short.m                       petit
 short.f                       petite
-short                         petit
 medium-height                 de taille moyenne
 steady                        d'un pas assuré
 limping                       en boitant
 shuffling                     en traînant les pieds
 drunken-stagger               en titubant
+
+road.from                     de la rue
+street.from                   de la rue
+row-way.from                  de la ruelle
+lane.from                     de la ruelle
+alley.from                    de l'impasse
+passage-way.from              du passage
+
+ugly.m                        laid
+ugly.f                        laide
+plain-looking                 d'un physique ordinaire
+beautiful.m                   beau
+beautiful.f                   belle
+thin                          maigre
+fat.m                         gros
+fat.f                         grosse
+medium-girth                  de corpulence moyenne
+alert.m                       éveillé
+alert.f                       éveillée
+tired.m                       fatigué
+tired.f                       fatiguée
+sleepy.m                      ensommeillé
+sleepy.f                      ensommeillée
+robust                        robuste
+frail                         frêle
+ailing.m                      souffrant
+ailing.f                      souffrante
+invalid                       invalide
+
+literacy                      la lecture
+classics                      les lettres classiques
+engineering                   l'art de l'ingénieur
+medicine                      la médecine
+law                           le droit
+theology                      la théologie
+commerce                      le commerce
+natural-science               les sciences naturelles
+accountancy                   la comptabilité
+navigation                    la navigation
+husbandry                     l'agriculture
+marksmanship                  le tir
+swordsmanship                 l'escrime
+pugilism                      la boxe
+wrestling                     la lutte
+horsemanship                  l'art équestre
+poisoning-knowledge           les poisons
+lockpicking                   le crochetage des serrures
+
+duke-honorific                le duc
+duchess-honorific             la duchesse
+
+apothecary-org.f              pharmacie
+bank-org.f                    banque
+bank-building.f               banque
+church-org.f                  église
+church-building.f             église
+club-org.m                    cercle
+club-weapon.f                 massue
+factory-org.f                 usine
+factory-building.f            usine
+hospital-org.m                hôpital
+hospital-building.m           hôpital
+hotel-org.m                   hôtel
+hotel-building.m              hôtel
+newspaper-org.m               journal
+newspaper-building.m          journal
+newspaper-document.m          journal
+pub-org.m                     pub
+pub-building.m                pub
+
+letter.f                      lettre
+love-letter.f                 lettre d'amour
+tryst-note.m                  billet doux
+denunciation-letter.f         lettre de dénonciation
+threat-letter.f               lettre de menaces
+ferry-ticket.m                billet de bateau
+arrest-warrant.m              mandat d'arrêt
+engagement-ring.f             bague de fiançailles
+wedding-band.f                alliance
+pig-bristle.f                 soie de porc
+
+dagger.m                      poignard
+bread.m                       pain
+door.f                        porte
+window.f                      fenêtre
+revolver.m                    revolver
+
+police-uniform.m              uniforme de police
+frock-coat.f                  redingote
+
+
+left-hand.f                   main gauche
+right-hand.f                  main droite
+
+dinner-party.m                dîner
+church-service.m              office religieux
+market-day.m                  jour de marché

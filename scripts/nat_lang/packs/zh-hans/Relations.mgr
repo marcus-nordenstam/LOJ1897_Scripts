@@ -2,22 +2,16 @@
 "名字 叫"               /pres name              .
 "名字 曾 叫"            /past name              .
 
-
 :PASSIVE-NUM-REL
 "是"                    /past age               .
-
-
-:PASSIVE-REL
-"$rel(REL) 是"          /pres $rel(REL)         .
-"$rel(REL) 曾 是"       /past $rel(REL)         .
-
 
 :RELP
 "兄弟姐妹"              sibling                 .
 "父母"                  parent                  .
-"孩子 们"               child                   .
-"朋友 们"               friend                  .
-
+"孩子"                  child                   .
+"朋友"                  friend                  .
+"熟人"                  acquaintance            .
+"工作"                  job                     .
 
 :REL
 "未婚妻"                fiancee                 .

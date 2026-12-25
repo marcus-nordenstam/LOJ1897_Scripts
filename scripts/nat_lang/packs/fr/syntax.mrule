@@ -1,0 +1,75 @@
+; syntax.mrule - the French clause rules (format: en/syntax.mrule).
+; A question is asked by "est-ce que", its clause in the order of a statement: "est-ce que vous avez
+; confiance en lui". A preposition stands before its asked word, never at the clause's end: "en qui".
+; A denial is an entry of its own (lexicon.mlex, `:: denied`): "de la haine" is denied "pas de haine",
+; and the rules that deny any entry only read.
+
+ask identify  identify  pres=/pres  past=/ever
+ask whether   whether   pres=/pres  past=/ever
+ask value     value     pres=/pres  past=/ever
+ask when      "(when-began E ?_I @false)"  pres=/pres  past=/ever
+ask last      "(when-began E ?_I @true)"   pres=/pres  past=/ever
+ask says      "R"  pres=/pres  past=/past
+ask denies    "N"  pres=/pres  past=/past
+ask denies-ever  "N"  past=/ever
+ask one       "(o C)"  pres=/pres
+ask act       "A"  pres=/pres
+
+place AT-PLACE
+indefinite SLOT-KIND
+possessor NP NP-POSS
+owner NP-OWNER
+infinitive INF
+copula être
+unnamed "(o /invent human)"
+wh-pp qui qui
+none #personne
+any #quelqu'un human quelqu'un quelque-chose
+
+QSP   Q-NP subj : qui <verb:fin> <rest>                                  => identify
+QSP   Q-NP subj : qui <be> <pred> <rest>                                 => identify
+QSP   Q-NP obj  : <wh-pp> est-ce que <subj> <verb:fin> <rest>            => identify
+QSP   Q-NP obj  : <wh-pp> est-ce que <subj> <be> <pred> <rest>           => identify
+QSP   Q-NP obj  : <subj> <verb:fin> <rest:wh>                            => identify
+QSP   Q-NP none : est-ce que <subj> <verb:fin> <rest:any>                => whether
+QSP   Q-NP none : est-ce que <subj> <be> <pred> <rest:any>               => whether
+QSP   Q-NP none : est-ce que <subj> <verb:fin> <rest> <at>               => whether
+QSP   Q-NP none : est-ce que <subj> <have> des <noun:RELP>               => whether
+QSP   Q-NP none : <verb:fin> <subj> <particle> <rest:any>                => whether   :: parse-only
+QSP   Q-NP none : <be> <subj> <pred> <rest:any>                          => whether   :: parse-only
+QSP   Q-NP none : <have> <subj> des <noun:RELP>                          => whether   :: parse-only
+QSP   Q-NP none : quand est-ce que <subj> <verb:fin> <rest>              => when
+QSP   Q-NP none : quand est-ce que <subj> <verb:fin> <rest> pour la dernière fois  => last
+QSP   Q-NP obj  : <wh> est-ce que <subj> <verb:fin> <rest>               => value
+QSP   Q-NP obj  : <wh> <verb:fin> <subj> <rest>                          => value     :: parse-only
+QSP   Q-NP obj  : qui <be> <noun> de <subj>                              => identify
+QSP   Q-NP obj  : quel <be> <noun> de <subj>                             => value
+
+EMBQ  Q-NP subj : qui <verb:fin> <rest>                                  => identify
+EMBQ  Q-NP subj : qui <be> <pred> <rest>                                 => identify
+EMBQ  Q-NP obj  : <wh-pp> <subj> <verb:fin> <rest>                       => identify
+EMBQ  Q-NP obj  : <wh-pp> <subj> <be> <pred> <rest>                      => identify
+EMBQ  Q-NP none : si <subj> <verb:fin> <rest>                            => whether
+EMBQ  Q-NP none : si <subj> <be> <pred> <rest>                           => whether
+EMBQ  Q-NP none : quand <subj> <verb:fin> <rest>                         => when
+EMBQ  Q-NP obj  : <wh> <subj> <verb:fin> <rest>                          => value
+EMBQ  Q-NP obj  : qui <be> <noun> de <subj>                              => identify
+EMBQ  Q-NP obj  : quel <be> <noun> de <subj>                             => value
+
+ST    NP   none : <subj> <verb:fin> <rest> <at>                          => says
+ST    NP   none : <subj> <be> <pred> <rest> <at>                         => says
+ST    NP   none : <subj> ne <verb:fin> pas <particle> <rest>             => denies    :: parse-only
+ST    NP   none : <subj> ne <be> pas <pred> <rest>                       => denies    :: parse-only
+ST    NP   none : <subj> ne <verb:fin> <particle> <none>                 => denies    :: parse-only
+ST    NP   none : <subj> ne <verb:fin> jamais <particle> <rest:any>      => denies-ever  :: parse-only
+ST    NP   none : <subj> ne <be> jamais <pred> <rest:any>                => denies-ever  :: parse-only
+ST    NP   none : <obj> <be> <noun> de <subj>                            => says
+ST    NP   none : <noun> de <subj> <be> <rest>                           => says
+ST    NP   none : <noun> de <subj> ne <be> pas <rest>                    => denies
+
+INF   NP   none : <verb:base> <rest> <at>                                => act
+
+DEF-NP  Q-NP subj : celui qui <verb:fin> <rest>                  => identify
+REG-NP  NP   subj : la personne qui <verb:fin> <rest>                    => one
+REG-NP  NP   subj : la personne qui <be> <pred> <rest>                   => one
+REG-NP  NP   obj  : <noun> de <subj>                                     => one

@@ -1,0 +1,121 @@
+; syntax.mrule - the Simplified Chinese clause rules (format: en/syntax.mrule).
+; Subject, verb, object, the asked word in place: "您爱谁", "您爱亨利吗". A verb is said with what
+; follows it; a predicate (pred) stands last, what it is about before it: "埃达为亨利高兴". A verb's
+; present is its <verb:fin>, its past its <verb:part>, 杀了 or 爱过. A state is denied by 不, what was not
+; done by 没有, what never was by 从来没有.
+
+ask identify-now  identify  pres=/pres
+ask identify-then identify  past=/ever
+ask value         value     pres=/pres
+ask value-then    value     past=/ever
+ask whether-now   whether   pres=/pres
+ask whether-ever  whether   past=/ever
+ask when-now      "(when-began E ?_I @false)"  pres=/pres
+ask when          "(when-began E ?_I @false)"  past=/ever
+ask last          "(when-began E ?_I @true)"   past=/ever
+ask says-now      "R"  pres=/pres
+ask says-then     "R"  past=/past
+ask denies-now    "N"  pres=/pres
+ask denies-then   "N"  past=/past
+ask denies-ever   "N"  past=/ever
+ask one           "(o C)"  pres=/pres
+ask one-then      "(o C)"  past=/ever
+ask act           "A"  pres=/pres
+
+place IN-PLACE
+indefinite SLOT-KIND
+possessor NP NP-POSS
+possessor Q-NP POSS
+infinitive INF
+unnamed "(o /invent human)"
+wh-pp 谁 谁
+any #某人 human 谁 什么
+
+QSP   Q-NP obj  : <subj> <verb:fin> <rest> <wh>                     => value
+QSP   Q-NP obj  : <subj> <verb:part> <rest> <wh>                    => value-then
+QSP   Q-NP obj  : <subj> 是 什么 时候 <pred> <wh>                   => value-then
+QSP   Q-NP obj  : <subj> <verb:fin> <rest:wh>                       => identify-now
+QSP   Q-NP obj  : <subj> <verb:part> <rest:wh>                      => identify-then
+QSP   Q-NP obj  : <subj> <rest:wh> <pred>                           => identify-now
+QSP   Q-NP obj  : <subj> 当时 <rest:wh> <pred>                      => identify-then
+QSP   Q-NP subj : 谁 <verb:fin> <rest>                              => identify-now
+QSP   Q-NP subj : 谁 <verb:part> <rest>                             => identify-then
+QSP   Q-NP subj : 是 谁 <verb:part> <rest>                          => identify-then  :: elaborated
+QSP   Q-NP subj : 谁 <rest> <pred>                                  => identify-now
+QSP   Q-NP none : <subj> <verb:fin> <rest:any> 吗                   => whether-now
+QSP   Q-NP none : <subj> <verb:fin> <rest:any> 吗                   => whether-ever
+QSP   Q-NP none : <subj> <verb:part> <rest:any> 吗                  => whether-ever  :: parse-only
+QSP   Q-NP none : <subj> <verb:fin> <rest> 吗                       => whether-now
+QSP   Q-NP none : <subj> <at> <verb:part> <rest> 吗                 => whether-ever
+QSP   Q-NP none : <subj> <verb:fin> <rest> 吗                       => whether-ever  :: parse-only
+QSP   Q-NP none : <subj> 是 不 是 <verb:fin> <rest>                 => whether-now   :: parse-only
+QSP   Q-NP none : <subj> 是 不 是 <verb:part> <rest>                => whether-ever  :: parse-only
+QSP   Q-NP none : <subj> 有 没有 <verb:base> <rest>                 => whether-ever  :: parse-only
+QSP   Q-NP none : <subj> <rest> <pred> 吗                           => whether-now
+QSP   Q-NP none : <subj> 当时 <rest> <pred> 吗                      => whether-ever
+QSP   Q-NP none : <subj> 有 <noun:RELP> 吗                          => whether-now
+QSP   Q-NP none : <subj> 什么 时候 <verb:fin> <rest>                => when-now
+QSP   Q-NP none : <subj> 是 什么 时候 <verb:base> <rest> 的         => when
+QSP   Q-NP none : <subj> 什么 时候 <verb:part> <rest>               => when  :: parse-only
+QSP   Q-NP none : <subj> 上 次 <verb:base> <rest> 是 什么 时候      => last
+QSP   Q-NP none : <subj> [最后|上] 一 次 <verb:base> <rest> 是 什么 时候  => last  :: parse-only
+QSP   POSS obj  : <poss> <noun> 是 谁                               => identify-now
+QSP   Q-NP none : <poss> <noun> 是 <rest> 吗                        => whether-now
+QSP   NP   subj : <obj> 是 谁 的 <noun>                            => identify-now
+QSP   POSS obj  : <poss> <noun> 曾是 谁                             => identify-then
+QSP   POSS obj  : 谁 是 <poss> <noun>                               => identify-now  :: parse-only
+QSP   POSS obj  : <poss> <noun> 是 什么                             => value
+
+EMBQ  Q-NP obj  : <subj> <verb:fin> <rest> <wh>                     => value
+EMBQ  Q-NP obj  : <subj> 是 什么 时候 <pred> <wh>                   => value-then
+EMBQ  Q-NP obj  : <subj> <verb:fin> <rest:wh>                       => identify-now
+EMBQ  Q-NP obj  : <subj> <verb:part> <rest:wh>                      => identify-then
+EMBQ  Q-NP obj  : <subj> <rest:wh> <pred>                           => identify-now
+EMBQ  Q-NP subj : 谁 <verb:fin> <rest>                              => identify-now
+EMBQ  Q-NP subj : 谁 <verb:part> <rest>                             => identify-then
+EMBQ  Q-NP none : <subj> 是 不 是 <verb:fin> <rest>                 => whether-now
+EMBQ  Q-NP none : <subj> 是 不 是 <verb:part> <rest>                => whether-ever
+EMBQ  Q-NP none : <subj> 是 不 是 <rest> <pred>                     => whether-now
+EMBQ  Q-NP none : <subj> 是 什么 时候 <verb:base> <rest> 的         => when
+EMBQ  Q-NP none : <subj> 上 次 <verb:base> <rest> 是 什么 时候      => last
+EMBQ  POSS obj  : <poss> <noun> 是 谁                               => identify-now
+EMBQ  POSS obj  : <poss> <noun> 是 什么                             => value
+
+ST    NP   none : <subj> <at> <verb:fin> <rest>                     => says-now
+ST    NP   none : <subj> <at> <verb:part> <rest>                    => says-then
+ST    NP   none : <subj> <rest> <pred>                              => says-now
+ST    NP   none : <subj> 当时 <rest> <pred>                         => says-then
+ST    NP   none : <subj> 不 <verb:base> <rest>                      => denies-now
+ST    NP   none : <subj> 不 <verb:base> <rest:any>                  => denies-now
+ST    NP   none : <subj> 谁 也 不 <verb:base> <open>                => denies-now    :: parse-only
+ST    NP   none : <subj> 不 <rest> <pred>                           => denies-now
+ST    NP   none : <subj> 没 <verb:ger> <rest>                       => denies-then   :: parse-only
+ST    NP   none : <subj> 没有 <verb:ger> <rest>                     => denies-then
+ST    NP   none : <subj> 没有 <verb:fin> <rest>                     => denies-then
+ST    NP   none : <subj> 没有 <rest> <pred>                         => denies-then
+ST    NP   none : <subj> 从来 没有 <verb:fin> <rest>               => denies-ever
+ST    NP   none : <subj> 从来 没有 <verb:fin> <rest:any>           => denies-ever
+ST    NP   none : <subj> 从来 没有 <rest> <pred> 过                 => denies-ever
+ST    NP   none : <poss> <noun> 是 <rest>                           => says-now
+ST    NP   none : <poss> <noun> 曾是 <rest>                         => says-then
+ST    NP   none : <poss> <noun> 不 是 <rest>                        => denies-now
+ST    NP   none : <obj> 是 <poss> <noun>                            => says-now
+ST    NP   none : <obj> 曾是 <poss> <noun>                          => says-then
+ST    NP   none : <obj> 不 是 <poss> <noun>                         => denies-now
+ST    NP   none : <subj> 没有 <noun>                                => denies-now
+ST    NP   none : <subj> 当时 没有 <noun>                           => denies-then
+ST    NP   none : <subj> 从来 没有 过 <noun>                        => denies-ever
+INF   NP   none : <at> <verb:base> <rest>                           => act
+INF   NP   none : <rest> <pred>                                     => act
+
+DEF-NP  Q-NP obj  : <subj> <verb:base> <rest> 的 那个 人            => identify-now
+DEF-NP  Q-NP obj  : <subj> <verb:part> <rest> 的 那个 人            => identify-then  :: parse-only
+DEF-NP  Q-NP subj : <verb:fin> <rest> 的 那个 人                    => identify-now
+DEF-NP  Q-NP subj : <verb:part> <rest> 的 那个 人                   => identify-then
+DEF-NP  Q-NP subj : <rest> <pred> 的 那个 人                        => identify-now
+REG-NP  NP   subj : <verb:fin> <rest> 的 人                         => one
+REG-NP  NP   subj : <rest> <pred> 的 人                             => one
+REG-NP  NP   subj : <verb:part> <rest> 的 人                        => one-then
+REG-NP  POSS obj  : <poss> <noun>                                   => one
+REG-NP  NP   obj  : <subj> <verb:base> <rest> 的 人                 => one
+REG-NP  NP   obj  : <subj> 所 <verb:base> <rest> 的 人              => one-then
