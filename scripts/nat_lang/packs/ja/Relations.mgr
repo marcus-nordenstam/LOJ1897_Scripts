@@ -2,11 +2,6 @@
 ; birth order (兄 / 弟, 姉 / 妹), which the ontology's labels do not carry: a brother is 男の兄弟, a
 ; sister 姉妹.
 
-:PASSIVE-PNAME-REL
-"名前 は"               /pres name              .
-"名前 は"               /past name              .
-
-; Whom a man has: トムには兄弟がいますか.
 :RELP
 "兄弟"            sibling                 .
 "男 の 兄弟"        brother                 .

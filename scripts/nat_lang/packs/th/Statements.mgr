@@ -6,7 +6,7 @@
 :ST
 
 "$pname(PNAME)"
-{$sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
+{$sub-np(NP) /ever name $pname(PNAME)}
 :: intro realize-only
 .
 

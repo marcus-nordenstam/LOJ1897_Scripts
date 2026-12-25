@@ -1,7 +1,7 @@
 :ST
 
 "$pname(PNAME)"
-{$sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
+{$sub-np(NP) /ever name $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -21,11 +21,14 @@
 @false
 .
 
-" $sub-np(NP) 的 $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)"
-{$sub-np(NP)      $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)} .
+" $sub-np(NP) 的 名字 叫 $pname(PNAME)"
+{$sub-np(NP)      /pres name $pname(PNAME)} .
 
-" $sub-np(NP) 的 年龄 $num-rel(PASSIVE-NUM-REL) $num(NUM)"
-{$sub-np(NP)            $num-rel(PASSIVE-NUM-REL) $num(NUM)} .
+" $sub-np(NP) 的 名字 曾 叫 $pname(PNAME)"
+{$sub-np(NP)      /past name $pname(PNAME)} .
+
+" $sub-np(NP) 的 年龄 是 $num(NUM)"
+{$sub-np(NP)            /past age $num(NUM)} .
 
 "$form(FORM)"
 $form(FORM)

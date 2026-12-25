@@ -1,17 +1,10 @@
 
 :ST
 
-; OPENING - person-description's introducing vocative. Renders the description
-; subject's name as a standalone phrase ("Thomas Jones.") so the body's first
-; content relation can pronominalise from the very next sentence. The MC mirrors the
-; generic-possessive template's predicate-splice shape (so the matcher's
-; proven path applies); the NL emits only the name. Tagged `:: intro` - the
-; slot-bound intent that only `select opening:` requests, guaranteeing this
-; template wins the match against the structurally-identical possessive form
-; below. The discourse planner routes only the description subject's own
-; name belief into the opening slot, so this never fires for other objects.
+; A person-description opens with the man's name alone, "Thomas Jones.", so its next sentence calls him
+; "he". Only `select opening:` asks for a line tagged intro.
 "$pname(PNAME)"
-{$sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
+{$sub-np(NP) /ever name $pname(PNAME)}
 :: intro realize-only
 .
 

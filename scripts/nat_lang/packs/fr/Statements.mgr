@@ -1,7 +1,7 @@
 :ST
 
 "$pname(PNAME)"
-{$sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
+{$sub-np(NP) /ever name $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -55,8 +55,11 @@
 " votre $rel(REL-VOTRE) ne était pas $value(NP) "
 {?_you /(riders (/past)) /not $rel(REL-VOTRE) $value(NP)} .
 
-" $sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME) "
-{$sub-np(NP)      $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)} .
+" $sub-np(NP) s'appelle $pname(PNAME) "
+{$sub-np(NP)      /pres name $pname(PNAME)} .
+
+" $sub-np(NP) s'appelait $pname(PNAME) "
+{$sub-np(NP)      /past name $pname(PNAME)} .
 
 "$form(FORM)"
 $form(FORM)

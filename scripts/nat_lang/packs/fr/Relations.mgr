@@ -1,19 +1,8 @@
-:PASSIVE-PNAME-REL
-"s'appelle"             /pres name              .
-"s'appelait"            /past name              .
-
-
-:PASSIVE-REL
-"$rel(REL) est"         /pres $rel(REL)         .
-"$rel(REL) était"       /past $rel(REL)         .
-
-
 :RELP
 "frères et sœurs"       sibling                 .
 "parents"               parent                  .
 "enfants"               child                   .
 "amis"                  friend                  .
-
 
 :REL
 "fiancée"               fiancee                 .
@@ -39,7 +28,6 @@
 "domicile"              home                    .
 "sexe"                  gender                  .
 "classe"                class-situation         .
-
 
 :REL-INDEF
 "une fiancée"           fiancee                 .
@@ -74,10 +62,8 @@
 "connaissance"          acquaintance            .
 "voisine"               neighbour               :: parse-only .
 
-
 ; What "votre" stands before, either gender's.
 :REL-VOTRE = REL-MON|REL-MA
-
 
 :REL-DEF
 "la fiancée"            fiancee                 .

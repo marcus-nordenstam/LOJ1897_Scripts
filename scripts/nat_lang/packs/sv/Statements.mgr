@@ -10,7 +10,7 @@
 ; from the very next sentence. Tagged :: intro so .mph's opening select picks
 ; it ahead of any structurally-identical possessive template.
 "$pname(PNAME)"
-{$sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
+{$sub-np(NP) /ever name $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -37,13 +37,14 @@
 {$sub-np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 .
 
-; Passive-name form for proper-name targets: "Marias namn är Anna."
-" $sub-np(NP) ++s $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)"
-{$sub-np(NP)      $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)} .
+" $sub-np(NP) heter $pname(PNAME)"
+{$sub-np(NP)      /pres name $pname(PNAME)} .
 
-; Passive-num form for numeric targets: "Marias ålder var 24."
-" $sub-np(NP) ++s ålder $num-rel(PASSIVE-NUM-REL) $num(NUM)"
-{$sub-np(NP)            $num-rel(PASSIVE-NUM-REL) $num(NUM)} .
+" $sub-np(NP) hette $pname(PNAME)"
+{$sub-np(NP)      /past name $pname(PNAME)} .
+
+" $sub-np(NP) ++s ålder var $num(NUM)"
+{$sub-np(NP)            /past age $num(NUM)} .
 
 "$form(FORM)"
 $form(FORM)
