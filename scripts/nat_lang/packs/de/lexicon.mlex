@@ -1,0 +1,437 @@
+; lexicon.mlex - German words laid onto the fields of an ontology label, read by every clause rule of
+; syntax.mrule (format: en/lexicon.mlex).
+;
+; "nicht" ends a main clause, before a particle or a predicate: "er liebt sie nicht", "er ist nicht wütend
+; auf sie". Where it stands before an object headed by a preposition, or an indefinite object is denied by
+; "kein", the entry is `undenied` and one tagged `denied` beside it holds its own denial.
+; An object asked for is asked by a twin entry naming its question word, its preposition and case in it
+; (`obj:target~acc?wen`, `obj:target?"auf wen"`). A pronoun has no dative said ("mir"), so what is told of
+; a man takes a verb or a preposition with the accusative; the dative wording is read (DAT-NP).
+
+; A man's work, and his money.
+verb arbeiten {job}   subj:subject  als:target:KIND/job  :: undenied
+verb arbeiten {job}   subj:subject  obj:"nicht"  als:target:KIND/job  :: denied
+pred ""       {job}   subj:subject  obj:target:KIND/job  :: terse
+pred ""       {job}   subj:subject  obj:target:JOB-AT  :: realize-only
+verb arbeiten {job}   subj:subject  als:target:JOB-AT  :: elaborated undenied realize-only
+pred "in Stellung"  {job}  subj:subject
+verb müssen   {owe}   subj:subject  obj:target~acc  obj2:"noch bezahlen"  :: undenied
+verb schulden {owe}   subj:subject  obj:target:DAT-NP~dat  obj2:"Geld"  :: undenied parse-only
+verb schulden {owe}   subj:subject  obj2:"Geld"  :: undenied
+verb schulden {owe}   subj:subject  (obj:target:DAT-NP~dat)  obj2:"kein Geld"  :: denied
+verb schulden {owe}   subj:subject  obj:target?wem  obj2:"Geld"
+pred verschuldet  {owe}  subj:subject  :: untold unasked
+
+; What a man thinks of another.
+verb mögen       {like|adore}         subj:subject  obj:target~acc
+verb mögen       {like|adore}         subj:subject  obj:target~acc?wen
+verb vergöttern  {adore}              subj:subject  obj:target~acc
+verb vergöttern  {adore}              subj:subject  obj:target~acc?wen
+verb können      {dislike|detest}     subj:subject  obj:target~acc  obj2:"nicht leiden"  :: undenied
+verb können      {dislike|detest}     subj:subject  obj:target~acc?wen  obj2:"nicht leiden"
+verb hassen      {detest}             subj:subject  obj:target~acc
+verb hassen      {detest}             subj:subject  obj:target~acc?wen
+verb bewundern   {admire|revere}      subj:subject  obj:target~acc
+verb bewundern   {admire|revere}      subj:subject  obj:target~acc?wen
+verb verehren    {revere}             subj:subject  obj:target~acc
+verb verehren    {revere}             subj:subject  obj:target~acc?wen
+verb verachten   {despise|disdain}    subj:subject  obj:target~acc
+verb hegen       {disdain}            subj:subject  obj:"Verachtung"  für:target~acc  :: undenied
+verb hegen       {disdain}            subj:subject  obj:"keine Verachtung"  für:target~acc  :: denied
+verb verachten   {despise|disdain}    subj:subject  obj:target~acc?wen
+verb vertrauen   {trust|rely}         subj:subject  auf:target~acc  :: undenied
+verb vertrauen   {trust|rely}         subj:subject  obj:"nicht"  auf:target~acc  :: denied
+verb vertrauen   {trust|rely}         subj:subject  obj:target:DAT-NP~dat  :: parse-only
+verb vertrauen   {trust|rely}         subj:subject  obj:target?wem
+verb vertrauen   {trust|rely}         subj:subject  obj:"jemandem"
+pred ""  {rely}               subj:subject  auf:target~acc  obj2:"angewiesen"
+pred ""  {rely}               subj:subject  obj:target?"auf wen"  obj2:"angewiesen"
+verb hegen       {mistrust}           subj:subject  obj:"Misstrauen"  gegen:target~acc  :: undenied
+verb hegen       {mistrust}           subj:subject  obj:"kein Misstrauen"  gegen:target~acc  :: denied
+verb hegen       {distrust}           subj:subject  obj:"Argwohn"  gegen:target~acc  :: undenied
+verb hegen       {distrust}           subj:subject  obj:"keinen Argwohn"  gegen:target~acc  :: denied
+verb misstrauen  {mistrust|distrust}           subj:subject  obj:target:DAT-NP~dat  :: parse-only
+verb misstrauen  {mistrust}  subj:subject  obj:target?wem
+verb misstrauen  {distrust}  subj:subject  obj:target?wem
+verb misstrauen  {mistrust}  subj:subject  obj:"jemandem"
+verb misstrauen  {distrust}  subj:subject  obj:"jemandem"
+verb verdächtigen {suspect}           subj:subject  obj:target~acc
+verb verdächtigen {suspect}           subj:subject  obj:target~acc?wen
+verb hegen       {begrudge}           subj:subject  obj:"einen Groll"  gegen:target~acc  :: undenied
+verb hegen       {begrudge}           subj:subject  obj:"keinen Groll"  gegen:target~acc  :: denied
+verb hegen       {begrudge}           subj:subject  obj:"einen Groll"
+verb hegen       {begrudge}           subj:subject  obj:target?"gegen wen"  obj2:"einen Groll"
+verb haben "lieb"  {cherish}          subj:subject  obj:target~acc
+verb haben "lieb"  {cherish}          subj:subject  obj:target?wen
+verb lieben      {love|cherish}       subj:subject  obj:target~acc
+verb lieben      {love|cherish}       subj:subject  obj:target~acc?wen
+pred ""    {fancy}              subj:subject  in:target~acc  obj2:"verliebt"
+pred ""    {fancy}              subj:subject  obj:target?"in wen"  obj2:"verliebt"
+verb werden      {fiancee}            subj:subject  obj:target~acc  obj2:"heiraten"  :: present undenied
+verb werden      {fiancee}            subj:subject  obj:target~acc  obj2:"nicht heiraten"  :: present denied
+verb wollen      {fiancee}            subj:subject  obj:target~acc  obj2:"heiraten"  :: past undenied
+verb wollen      {fiancee}            subj:subject  obj:target~acc  obj2:"nicht heiraten"  :: past denied
+pred ""          {fiancee}            subj:subject  mit:target:DAT-NP~dat  obj2:"verlobt"  :: parse-only
+pred verlobt     {fiancee}            subj:subject
+pred ""     {fiancee}            subj:subject  obj:target?"mit wem"  obj2:"verlobt"
+verb haben       {spouse}             subj:subject  obj:target~acc  obj2:"geheiratet"  :: undenied
+verb haben       {spouse}             subj:subject  obj:target~acc  obj2:"nicht geheiratet"  :: denied
+pred ""          {spouse}             subj:subject  mit:target:DAT-NP~dat  obj2:"verheiratet"  :: parse-only
+pred verheiratet {spouse}             subj:subject
+pred "" {spouse}             subj:subject  obj:target?"mit wem"  obj2:"verheiratet"
+noun "enger Freund"  {close-friend}   subj:subject  obj:target/^human
+pred ""          {close-friend}       subj:subject  (mit:target:DAT-NP~dat)  obj2:"eng befreundet"  :: untold
+pred ""          {close-friend}       subj:subject  mit:target:DAT-NP~dat  obj2:"eng befreundet"  :: parse-only
+pred ""  {close-friend} subj:subject  obj:target?"mit wem"  obj2:"eng befreundet"
+verb besitzen    {own}                subj:subject  obj:"etwas"
+verb besitzen    {own}                subj:subject  obj:target~acc
+pred Mitglied    {member-of}          subj:subject  von:target:DAT-NP~dat
+verb studieren   {study}              subj:subject  (obj:target:KIND/academic-field)
+verb haben       {master}             subj:subject  obj:target~acc  obj2:"zum Meister"  :: undenied
+verb haben       {master}             subj:subject  obj:target~acc  obj2:"nicht zum Meister"  :: denied
+pred "in der Lehre"  {master}         subj:subject  bei:target:DAT-NP~dat  :: parse-only
+pred "in der Lehre"  {master}         subj:subject  obj:target?"bei wem"
+verb erben       {inherit}            subj:subject  obj:target~acc  von:auxiliary:DAT-NP~dat
+
+; His kin and ties, by their noun: "Marias Mutter ist Anna", "mein Freund ist Tom".
+noun "$rel(REL)"  {$rel(REL)}    subj:subject  obj:target/^human
+noun Zuhause      {home}         subj:subject  obj:target
+noun Name         {name}         subj:subject  obj:target  :: value parse-only
+noun Nationalität {nationality}  subj:subject  obj:target  :: value parse-only
+noun Alter        {age}          subj:subject  obj:target  :: value parse-only
+verb heißen       {name}         subj:subject  obj:target?wie  :: value
+
+; What he feels, and of whom.
+verb haben "gern"       {emotion=affection}  subj:subject  obj:auxiliary~acc
+verb haben "gern"       {emotion=affection}  subj:subject  obj:auxiliary?wen
+pred froh               {emotion=joy}        subj:subject  (über:auxiliary~acc)
+pred froh               {emotion=joy}        subj:subject  obj:auxiliary?"über wen"
+verb trauern            {emotion=grief}      subj:subject  um:auxiliary~acc  :: undenied
+verb trauern            {emotion=grief}      subj:subject  obj:"nicht"  um:auxiliary~acc  :: denied
+verb trauern            {emotion=grief}      subj:subject  obj:auxiliary?"um wen"
+pred traurig            {emotion=grief}      subj:subject
+pred wütend             {emotion=anger}      subj:subject  (auf:auxiliary~acc)
+pred wütend             {emotion=anger}      subj:subject  obj:auxiliary?"auf wen"
+pred "rasend vor Wut"   {emotion=fury}       subj:subject  (auf:auxiliary~acc)
+pred "rasend vor Wut"   {emotion=fury}       subj:subject  obj:auxiliary?"auf wen"
+verb fürchten           {emotion=fear}       subj:subject  obj:auxiliary~acc
+verb haben              {emotion=fear}       subj:subject  obj:"Angst"  :: undenied
+verb haben              {emotion=fear}       subj:subject  obj:"Angst"  vor:auxiliary:DAT-NP~dat  :: parse-only
+verb haben              {emotion=fear}       subj:subject  obj:"keine Angst"  :: denied
+verb haben              {emotion=fear}       subj:subject  obj:auxiliary?"vor wem"  obj2:"Angst"
+pred entsetzt           {emotion=horror}     subj:subject  (über:auxiliary~acc)
+pred entsetzt           {emotion=horror}     subj:subject  obj:auxiliary?"über wen"
+pred "in Sorge"         {emotion=anxiety}    subj:subject  (um:auxiliary~acc)
+pred "in Sorge"         {emotion=anxiety}    subj:subject  obj:auxiliary?"um wen"
+pred stolz              {emotion=pride}      subj:subject  (auf:auxiliary~acc)
+pred stolz              {emotion=pride}      subj:subject  obj:auxiliary?"auf wen"
+pred verärgert          {emotion=irritation} subj:subject  (über:auxiliary~acc)
+pred verärgert          {emotion=irritation} subj:subject  obj:auxiliary?"über wen"
+pred erstaunt           {emotion=surprise}   subj:subject  (über:auxiliary~acc)
+pred erstaunt           {emotion=surprise}   subj:subject  obj:auxiliary?"über wen"
+pred erleichtert        {emotion=relief}     subj:subject  (über:auxiliary~acc)
+pred erleichtert        {emotion=relief}     subj:subject  obj:auxiliary?"über wen"
+verb hegen              {emotion=gratitude}  subj:subject  obj:"Dankbarkeit"  gegen:auxiliary~acc  :: undenied
+verb hegen              {emotion=gratitude}  subj:subject  obj:"keine Dankbarkeit"  gegen:auxiliary~acc  :: denied
+pred ""                 {emotion=gratitude}  subj:subject  obj:auxiliary:DAT-NP~dat  obj2:"dankbar"  :: parse-only
+pred ""                 {emotion=gratitude}  subj:subject  obj:auxiliary?wem  obj2:"dankbar"
+pred dankbar            {emotion=gratitude}  subj:subject
+pred eifersüchtig       {emotion=jealousy}   subj:subject  (auf:auxiliary~acc)
+pred eifersüchtig       {emotion=jealousy}   subj:subject  obj:auxiliary?"auf wen"
+pred neidisch           {emotion=envy}       subj:subject  (auf:auxiliary~acc)
+pred neidisch           {emotion=envy}       subj:subject  obj:auxiliary?"auf wen"
+pred betrübt            {emotion=sorrow}     subj:subject  (über:auxiliary~acc)
+pred betrübt            {emotion=sorrow}     subj:subject  obj:auxiliary?"über wen"
+pred verzweifelt        {emotion=anguish}    subj:subject  (über:auxiliary~acc)
+pred verzweifelt        {emotion=anguish}    subj:subject  obj:auxiliary?"über wen"
+verb verabscheuen       {emotion=disgust}    subj:subject  obj:auxiliary~acc
+pred angewidert         {emotion=disgust}    subj:subject
+pred angewidert         {emotion=disgust}    subj:subject  von:auxiliary:DAT-NP~dat  :: parse-only
+pred angewidert         {emotion=disgust}    subj:subject  obj:auxiliary?"von wem"
+verb vermissen          {emotion=pining}     subj:subject  obj:auxiliary~acc
+verb vermissen          {emotion=pining}     subj:subject  obj:auxiliary?wen
+verb bereuen            {emotion=regret}     subj:subject  obj:"etwas"
+verb bereuen            {emotion=regret}     subj:subject  obj:auxiliary~acc
+verb bereuen            {emotion=regret}     subj:subject  obj:auxiliary?was
+verb interessieren      {interest}           subj:subject  self:subject  für:target:KIND/domain  :: undenied
+verb interessieren      {interest}           subj:subject  self:subject  obj:"nicht"  für:target:KIND/domain  :: denied
+
+; What he is.
+pred ""          {nationality}       subj:subject  obj:target:KIND/nationality
+pred ""          {height}            subj:subject  obj:target:KIND/height
+pred ""          {girth}             subj:subject  obj:target:KIND/girth
+pred ""          {appearance}        subj:subject  obj:target:KIND/appearance
+pred ""          {alertness}         subj:subject  obj:target:KIND/alertness
+pred ""          {health-situation}  subj:subject  obj:target:KIND/health-situation
+verb gehen       {gait}              subj:subject  obj:target:KIND/gait  :: undenied
+verb gehen       {gait}              subj:subject  obj:"nicht"  obj2:target:KIND/gait  :: denied
+verb hinken      {gait=limping}      subj:subject
+verb schlurfen   {gait=shuffling}    subj:subject
+verb torkeln     {gait=drunken-stagger}  subj:subject
+pred ""          {age}               subj:subject  obj:target:NUM  obj2:"Jahre alt"
+pred "am Leben"  {condition=alive}   subj:subject
+pred tot         {condition=dead}    subj:subject
+pred "ein Mann"  {gender=male}       subj:subject  :: undenied
+pred "kein Mann" {gender=male}       subj:subject  :: denied
+pred "eine Frau" {gender=female}     subj:subject  :: undenied
+pred "keine Frau" {gender=female}    subj:subject  :: denied
+verb wohnen      {home}              subj:subject  obj:target:AT-PLACE  :: unasked undenied
+verb wohnen      {home}              subj:subject  obj:"nicht"  obj2:target:AT-PLACE  :: denied
+pred ""          {be=_}              subj:subject  obj:place:AT-PLACE  :: unasked
+
+; Asked by the asked slot's own word: "wo wohnen Sie", "wie alt ist Tom".
+verb wohnen      {home}              subj:subject  obj:target?wo  :: value
+pred ""          {age}               subj:subject  obj:target?"wie alt"  :: value
+verb kommen      {nationality}       subj:subject  obj:target?woher  :: value
+verb werden      {birth-date}        subj:subject  obj:target?wann  obj2:"geboren"  :: value now
+verb sterben     {death-date}        subj:subject  obj:target?wann  :: value now
+verb machen      "value (what-job subject)"  subj:subject  obj:target?was  obj2:"von Beruf"  :: present
+
+; Deeds.
+verb töten       {kill}              subj:subject  obj:target~acc  :: deed
+verb töten       {kill}              subj:subject  obj:target~acc?wen  :: deed
+verb bestehlen   {steal}             subj:subject  obj:target~acc  :: deed
+verb bestehlen   {steal}             subj:subject  obj:target~acc?wen  :: deed
+verb stehlen     {steal}             subj:subject  obj:auxiliary~acc  von:target:DAT-NP~dat  :: deed unasked
+verb schreiben   {WRITE}             subj:subject  (obj:target~acc)  :: deed
+verb lesen       {READ}              subj:subject  (obj:target~acc)  :: deed
+verb entzünden   {LIGHT}             subj:subject  obj:"etwas"  :: deed
+verb entzünden   {LIGHT}             subj:subject  obj:target~acc  :: deed
+verb öffnen      {OPEN}              subj:subject  obj:"etwas"  :: deed
+verb öffnen      {OPEN}              subj:subject  obj:target~acc  :: deed
+verb schließen   {CLOSE}             subj:subject  obj:"etwas"  :: deed
+verb schließen   {CLOSE}             subj:subject  obj:target~acc  :: deed
+verb trinken     {DRINK}             subj:subject  (obj:target~acc)  :: deed
+verb essen       {EAT}               subj:subject  (obj:target~acc)  :: deed
+verb bezahlen    {pay}               subj:subject  obj:target~acc  :: deed
+verb bezahlen    {pay}               subj:subject  obj:target~acc?wen  :: deed
+verb entlarven   {expose}            subj:subject  obj:target~acc  :: deed
+verb entlarven   {expose}            subj:subject  obj:target~acc?wen  :: deed
+verb erwürgen    {strangle}          subj:subject  obj:target~acc  :: deed
+verb erwürgen    {strangle}          subj:subject  obj:target~acc?wen  :: deed
+verb erschießen  {shoot}             subj:subject  obj:target~acc  :: deed
+verb erschießen  {shoot}             subj:subject  obj:target~acc?wen  :: deed
+verb bestechen   {bribe}             subj:subject  obj:target~acc  :: deed
+verb bestechen   {bribe}             subj:subject  obj:target~acc?wen  :: deed
+verb nötigen     {coerce}            subj:subject  obj:target~acc  :: deed
+verb nötigen     {coerce}            subj:subject  obj:target~acc?wen  :: deed
+verb denunzieren {denounce}          subj:subject  obj:target~acc  :: deed
+verb denunzieren {denounce}          subj:subject  obj:target~acc?wen  :: deed
+verb demütigen   {humiliate}         subj:subject  obj:target~acc  :: deed
+verb demütigen   {humiliate}         subj:subject  obj:target~acc?wen  :: deed
+verb verletzen   {hurt}              subj:subject  obj:target~acc  :: deed
+verb verletzen   {hurt}              subj:subject  obj:target~acc?wen  :: deed
+verb verführen   {seduce}            subj:subject  obj:target~acc  :: deed
+verb verführen   {seduce}            subj:subject  obj:target~acc?wen  :: deed
+verb sterben     {DIE}               subj:subject  :: deed realize-only unsaid-target
+verb beabsichtigen {intent}          subj:subject  comma:"++,"  obj:target:INF  :: unasked undenied
+verb beabsichtigen {intent}          subj:subject  obj:"nicht"  comma:"++,"  obj2:target:INF  :: denied
+
+; A man come upon, and the walks a man is seen on.
+verb liegen      {DISCOVER}          subj:"da"  obj:target  unsaid:subject  :: deed realize-only colloquial undenied
+verb finden      {DISCOVER}          subj:subject  obj:target~acc  :: deed
+verb finden      {DISCOVER}          subj:subject  obj:target~acc?wen  :: deed
+verb stoßen      {DISCOVER}          subj:subject  auf:target~acc  :: deed elaborated undenied
+verb kommen      {WALK}  subj:subject  aus:place:OUT-OF~dat  auf:target:ROUTE~acc  :: undenied realize-only
+verb treten      {WALK}  subj:subject  aus:place:OUT-OF~dat  auf:target:ROUTE~acc  :: colloquial undenied realize-only
+verb biegen "ein"  {WALK}  subj:subject  in:target:ON-WAY~acc  unsaid:place:ROUTE  :: undenied realize-only
+verb gehen       {WALK}  subj:subject  in:target:OUT-OF~acc  unsaid:place:ROUTE  :: undenied realize-only
+verb treten "heran"  {go-to==talk-distance}  subj:subject  an:target~acc  :: deed undenied
+verb besuchen    {go-to}  subj:subject  obj:target/^human
+verb kommen      {go-to}  subj:subject  aus:place:OUT-OF~dat  :: undenied realize-only
+verb treten      {go-to}  subj:subject  aus:place:OUT-OF~dat  :: colloquial undenied realize-only
+verb biegen "ein"  {go-to}  subj:subject  in:target:ROUTE~acc  :: undenied realize-only
+verb gehen       {go-to}  subj:subject  obj:target:GOAL  :: undenied realize-only
+verb gehen       {go-to}  subj:subject  obj:"nicht"  obj2:target:GOAL  :: denied realize-only
+
+; Tasks: an act said in its own words, its target unsaid. Said only, as a deed's own entry reads it.
+; What stands at the clause's end, "in die Kirche", is the verb's particle: "er ging nicht in die Kirche".
+verb vermieten {LET}  subj:subject  obj:"ein Haus" :: deed unsaid-target undenied
+verb vermieten {LET}  subj:subject  obj:"kein Haus" :: deed unsaid-target denied
+verb bekommen {accept-job-offer}  subj:subject  obj:"eine Stelle" :: deed realize-only unsaid-target undenied
+verb bekommen {accept-job-offer}  subj:subject  obj:"keine Stelle" :: deed realize-only unsaid-target denied
+verb besorgen {acquire}  subj:subject  obj:"etwas" :: deed realize-only unsaid-target undenied
+verb besorgen {acquire}  subj:subject  obj:"nichts" :: deed realize-only unsaid-target denied
+verb bewerben "um eine Stelle" {apply-for}  subj:subject  self:subject :: deed realize-only unsaid-target
+verb stiften {arrange-match}  subj:subject  obj:"eine Ehe" :: deed realize-only unsaid-target undenied
+verb stiften {arrange-match}  subj:subject  obj:"keine Ehe" :: deed realize-only unsaid-target denied
+verb gehen "zu einer Feier" {attend}  subj:subject :: deed realize-only unsaid-target
+verb gehen "in die Kirche" {attend-church-service}  subj:subject :: deed unsaid-target
+verb setzen {back}  subj:subject  obj:"Geld auf etwas" :: deed realize-only unsaid-target undenied
+verb setzen {back}  subj:subject  obj:"kein Geld" :: deed realize-only unsaid-target denied
+verb machen {break-off}  subj:subject  obj:"mit jemandem Schluss" :: deed realize-only unsaid-target undenied
+verb machen {break-off}  subj:subject  obj:"mit niemandem Schluss" :: deed realize-only unsaid-target denied
+verb bestechen {bribe}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb bestechen {bribe}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb begraben {bury}  subj:subject  obj:"die Toten" :: deed realize-only unsaid-target undenied
+verb begraben {bury}  subj:subject  obj:"die Toten nicht" :: deed realize-only unsaid-target denied
+verb machen {buy}  subj:subject  obj:"Einkäufe" :: deed unsaid-target undenied
+verb machen {buy}  subj:subject  obj:"keine Einkäufe" :: deed unsaid-target denied
+verb tragen {carry-home}  subj:subject  obj:"Sachen nach Hause" :: deed realize-only unsaid-target undenied
+verb tragen {carry-home}  subj:subject  obj:"nichts nach Hause" :: deed realize-only unsaid-target denied
+verb treffen {catch-up}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb treffen {catch-up}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb nötigen {coerce}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb nötigen {coerce}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb sammeln {collect-applications}  subj:subject  obj:"die Bewerbungen" :: deed realize-only unsaid-target undenied
+verb sammeln {collect-applications}  subj:subject  obj:"die Bewerbungen nicht" :: deed realize-only unsaid-target denied
+verb schreiben {confess-letter}  subj:subject  obj:"einen Brief" :: deed realize-only unsaid-target undenied
+verb schreiben {confess-letter}  subj:subject  obj:"keinen Brief" :: deed realize-only unsaid-target denied
+verb bringen {find-out}  subj:subject  obj:"etwas in Erfahrung" :: deed realize-only unsaid-target undenied
+verb bringen {find-out}  subj:subject  obj:"nichts in Erfahrung" :: deed realize-only unsaid-target denied
+verb flirten {flirt}  subj:subject  obj:"mit jemandem" :: deed realize-only unsaid-target undenied
+verb flirten {flirt}  subj:subject  obj:"mit niemandem" :: deed realize-only unsaid-target denied
+verb machen {get-acquainted}  subj:subject  obj:"eine Bekanntschaft" :: deed unsaid-target undenied
+verb machen {get-acquainted}  subj:subject  obj:"keine Bekanntschaft" :: deed unsaid-target denied
+verb suchen {get-job}  subj:subject  obj:"Arbeit" :: deed unsaid-target undenied
+verb suchen {get-job}  subj:subject  obj:"keine Arbeit" :: deed unsaid-target denied
+verb bekommen {give-birth}  subj:subject  obj:"ein Kind" :: deed unsaid-target undenied
+verb bekommen {give-birth}  subj:subject  obj:"kein Kind" :: deed unsaid-target denied
+verb stellen {inquire}  subj:subject  obj:"Fragen" :: deed unsaid-target undenied
+verb stellen {inquire}  subj:subject  obj:"keine Fragen" :: deed unsaid-target denied
+verb machen {introduce}  subj:subject  obj:"Leute miteinander bekannt" :: deed realize-only unsaid-target undenied
+verb machen {introduce}  subj:subject  obj:"keine Leute miteinander bekannt" :: deed realize-only unsaid-target denied
+verb töten {kill}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb töten {kill}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb sprechen {attend-talk}  subj:subject  obj:"mit jemandem" :: deed realize-only unsaid-target undenied
+verb sprechen {attend-talk}  subj:subject  obj:"mit niemandem" :: deed realize-only unsaid-target denied
+verb bringen {convey-corpse}  subj:subject  obj:"den Toten ins Leichenhaus" :: deed realize-only unsaid-target undenied
+verb bringen {convey-corpse}  subj:subject  obj:"den Toten nicht ins Leichenhaus" :: deed realize-only unsaid-target denied
+verb gehen "weiter" {cross}  subj:subject :: deed realize-only unsaid-target done
+verb denunzieren {denounce}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb denunzieren {denounce}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb regeln {disinherit}  subj:subject  obj:"das Erbe" :: deed realize-only unsaid-target undenied
+verb regeln {disinherit}  subj:subject  obj:"das Erbe nicht" :: deed realize-only unsaid-target denied
+verb entlassen {dismiss}  subj:subject  obj:"einen Mann" :: deed realize-only unsaid-target undenied
+verb entlassen {dismiss}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb lassen "scheiden" {divorce}  subj:subject  self:subject :: deed unsaid-target
+verb schreiben {draft-verdict}  subj:subject  obj:"ein Urteil" :: deed realize-only unsaid-target undenied
+verb schreiben {draft-verdict}  subj:subject  obj:"kein Urteil" :: deed realize-only unsaid-target denied
+verb essen {eat}  subj:subject :: deed realize-only unsaid-target
+verb verlassen {emigrate}  subj:subject  obj:"das Land" :: deed realize-only unsaid-target undenied
+verb verlassen {emigrate}  subj:subject  obj:"das Land nicht" :: deed realize-only unsaid-target denied
+verb gehen "ins Haus" {enter-building}  subj:subject :: deed realize-only unsaid-target
+verb gehen "ins Zimmer" {enter-room}  subj:subject :: deed realize-only unsaid-target
+verb gehen "ins Zimmer" {enter-room-kind}  subj:subject :: deed realize-only unsaid-target
+verb entlarven {expose}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb entlarven {expose}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb geraten {fight}  subj:subject  obj:"in eine Schlägerei" :: deed realize-only unsaid-target undenied
+verb geraten {fight}  subj:subject  obj:"in keine Schlägerei" :: deed realize-only unsaid-target denied
+verb suchen {find-building}  subj:subject  obj:"ein Gebäude" :: deed realize-only unsaid-target undenied
+verb suchen {find-building}  subj:subject  obj:"kein Gebäude" :: deed realize-only unsaid-target denied
+verb suchen {find-person}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb suchen {find-person}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb suchen {find-room}  subj:subject  obj:"ein Zimmer" :: deed realize-only unsaid-target undenied
+verb suchen {find-room}  subj:subject  obj:"kein Zimmer" :: deed realize-only unsaid-target denied
+verb suchen {find-thing}  subj:subject  obj:"etwas" :: deed realize-only unsaid-target undenied
+verb suchen {find-thing}  subj:subject  obj:"nichts" :: deed realize-only unsaid-target denied
+verb spielen "um Geld" {gamble}  subj:subject :: deed unsaid-target
+verb holen {get}  subj:subject  obj:"etwas" :: deed realize-only unsaid-target undenied
+verb holen {get}  subj:subject  obj:"nichts" :: deed realize-only unsaid-target denied
+verb geben {give}  subj:subject  obj:"jemandem etwas" :: deed realize-only unsaid-target undenied
+verb geben {give}  subj:subject  obj:"niemandem etwas" :: deed realize-only unsaid-target denied
+verb bringen {give-charity}  subj:subject  obj:"Almosen in die Kirche" :: deed realize-only unsaid-target undenied
+verb bringen {give-charity}  subj:subject  obj:"keine Almosen in die Kirche" :: deed realize-only unsaid-target denied
+verb gehen {go-drink}  subj:subject  obj:"einen trinken" :: deed unsaid-target undenied
+verb gehen {go-drink}  subj:subject  obj:"keinen trinken" :: deed unsaid-target denied
+verb machen "auf den Weg" {go-to}  subj:subject  self:subject :: deed realize-only unsaid-target done
+verb gehen "ins Bett" {go-to-bed}  subj:subject :: deed unsaid-target
+verb grüßen {hail}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb grüßen {hail}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb nehmen {hire-applicant}  subj:subject  obj:"einen Mann in Dienst" :: deed realize-only unsaid-target undenied
+verb nehmen {hire-applicant}  subj:subject  obj:"niemanden in Dienst" :: deed realize-only unsaid-target denied
+verb beauftragen {hire-assassin}  subj:subject  obj:"einen Mörder" :: deed realize-only unsaid-target undenied
+verb beauftragen {hire-assassin}  subj:subject  obj:"keinen Mörder" :: deed realize-only unsaid-target denied
+verb beauftragen {hire-procure}  subj:subject  obj:"jemanden mit einer Besorgung" :: deed realize-only unsaid-target undenied
+verb beauftragen {hire-procure}  subj:subject  obj:"niemanden mit einer Besorgung" :: deed realize-only unsaid-target denied
+verb demütigen {humiliate}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb demütigen {humiliate}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb verletzen {hurt}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb verletzen {hurt}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb bitten {invite-guest}  subj:subject  obj:"einen Gast ins Haus" :: deed realize-only unsaid-target undenied
+verb bitten {invite-guest}  subj:subject  obj:"keinen Gast ins Haus" :: deed realize-only unsaid-target denied
+verb gehen "zur Schule" {matriculate}  subj:subject :: deed realize-only unsaid-target
+verb öffnen {open-till}  subj:subject  obj:"den Laden" :: deed realize-only unsaid-target undenied
+verb öffnen {open-till}  subj:subject  obj:"den Laden nicht" :: deed realize-only unsaid-target denied
+verb bezahlen {pay}  subj:subject  obj:"eine Schuld" :: deed realize-only unsaid-target undenied
+verb bezahlen {pay}  subj:subject  obj:"keine Schuld" :: deed realize-only unsaid-target denied
+verb planen {plan-occasion}  subj:subject  obj:"eine Zusammenkunft" :: deed realize-only unsaid-target undenied
+verb planen {plan-occasion}  subj:subject  obj:"keine Zusammenkunft" :: deed realize-only unsaid-target denied
+verb stecken {pocket-coins}  subj:subject  obj:"Geld in die Tasche" :: deed realize-only unsaid-target undenied
+verb stecken {pocket-coins}  subj:subject  obj:"kein Geld in die Tasche" :: deed realize-only unsaid-target denied
+verb machen {post-ad}  subj:subject  obj:"einen Aushang" :: deed realize-only unsaid-target undenied
+verb machen {post-ad}  subj:subject  obj:"keinen Aushang" :: deed realize-only unsaid-target denied
+verb schreiben {prepare-application}  subj:subject  obj:"eine Bewerbung" :: deed realize-only unsaid-target undenied
+verb schreiben {prepare-application}  subj:subject  obj:"keine Bewerbung" :: deed realize-only unsaid-target denied
+verb sorgen "für das Personal" {promote-staff}  subj:subject :: deed realize-only unsaid-target
+verb machen {propose-marriage}  subj:subject  obj:"einen Heiratsantrag" :: deed realize-only unsaid-target undenied
+verb machen {propose-marriage}  subj:subject  obj:"keinen Heiratsantrag" :: deed realize-only unsaid-target denied
+verb füllen {provision}  subj:subject  obj:"die Regale im Laden" :: deed realize-only unsaid-target undenied
+verb füllen {provision}  subj:subject  obj:"die Regale im Laden nicht" :: deed realize-only unsaid-target denied
+verb legen {put}  subj:subject  obj:"etwas an seinen Platz" :: deed realize-only unsaid-target undenied
+verb legen {put}  subj:subject  obj:"nichts an seinen Platz" :: deed realize-only unsaid-target denied
+verb werkeln "im Haus" {putter}  subj:subject :: deed realize-only unsaid-target
+verb lesen {read-at}  subj:subject :: deed realize-only unsaid-target
+verb lesen {read-doc}  subj:subject  obj:"ein Schriftstück" :: deed realize-only unsaid-target undenied
+verb lesen {read-doc}  subj:subject  obj:"kein Schriftstück" :: deed realize-only unsaid-target denied
+verb lesen {read-job-board}  subj:subject  obj:"das Anschlagbrett" :: deed realize-only unsaid-target undenied
+verb lesen {read-job-board}  subj:subject  obj:"das Anschlagbrett nicht" :: deed realize-only unsaid-target denied
+verb lesen {read-mail}  subj:subject  obj:"die Post" :: deed unsaid-target undenied
+verb lesen {read-mail}  subj:subject  obj:"die Post nicht" :: deed unsaid-target denied
+verb empfangen {receive}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb empfangen {receive}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb nehmen {recruit-staff}  subj:subject  obj:"Leute in Dienst" :: deed realize-only unsaid-target undenied
+verb nehmen {recruit-staff}  subj:subject  obj:"keine Leute in Dienst" :: deed realize-only unsaid-target denied
+verb nehmen {remove-ad}  subj:subject  obj:"einen Aushang von der Tafel" :: deed realize-only unsaid-target undenied
+verb nehmen {remove-ad}  subj:subject  obj:"keinen Aushang von der Tafel" :: deed realize-only unsaid-target denied
+verb gehen "zur Polizei" {report-crime}  subj:subject :: deed realize-only unsaid-target
+verb antworten {respond}  subj:subject  obj:"jemandem" :: deed realize-only unsaid-target undenied
+verb antworten {respond}  subj:subject  obj:"niemandem" :: deed realize-only unsaid-target denied
+verb ruhen {rest}  subj:subject :: deed realize-only unsaid-target
+verb gehen "zur Ruhe" {retire}  subj:subject :: deed realize-only unsaid-target
+verb gehen {say-goodbye}  subj:subject :: deed realize-only unsaid-target
+verb verführen {seduce}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb verführen {seduce}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb bitten "um ein Darlehen" {seek-loan}  subj:subject :: deed realize-only unsaid-target
+verb bringen {send-mail}  subj:subject  obj:"einen Brief zur Post" :: deed realize-only unsaid-target undenied
+verb bringen {send-mail}  subj:subject  obj:"keinen Brief zur Post" :: deed realize-only unsaid-target denied
+verb führen {set-mealtimes}  subj:subject  obj:"den Haushalt" :: deed realize-only unsaid-target undenied
+verb führen {set-mealtimes}  subj:subject  obj:"den Haushalt nicht" :: deed realize-only unsaid-target denied
+verb schießen {shoot}  subj:subject  obj:"auf jemanden" :: deed realize-only unsaid-target undenied
+verb schießen {shoot}  subj:subject  obj:"auf niemanden" :: deed realize-only unsaid-target denied
+verb wechseln {smalltalk}  subj:subject  obj:"ein paar Worte" :: deed realize-only unsaid-target undenied
+verb wechseln {smalltalk}  subj:subject  obj:"kein Wort" :: deed realize-only unsaid-target denied
+verb sorgen "für einen Schützling" {sponsor}  subj:subject :: deed realize-only unsaid-target
+verb blättern "in ein paar Papieren" {stack-browse}  subj:subject :: deed realize-only unsaid-target
+verb nehmen {stack-take}  subj:subject  obj:"ein paar Papiere" :: deed realize-only unsaid-target undenied
+verb nehmen {stack-take}  subj:subject  obj:"keine Papiere" :: deed realize-only unsaid-target denied
+verb stehlen {steal}  subj:subject  obj:"etwas" :: deed realize-only unsaid-target undenied
+verb stehlen {steal}  subj:subject  obj:"nichts" :: deed realize-only unsaid-target denied
+verb füllen {stock-larder}  subj:subject  obj:"die Speisekammer" :: deed realize-only unsaid-target undenied
+verb füllen {stock-larder}  subj:subject  obj:"die Speisekammer nicht" :: deed realize-only unsaid-target denied
+verb erwürgen {strangle}  subj:subject  obj:"jemanden" :: deed realize-only unsaid-target undenied
+verb erwürgen {strangle}  subj:subject  obj:"niemanden" :: deed realize-only unsaid-target denied
+verb nehmen {take}  subj:subject  obj:"etwas" :: deed realize-only unsaid-target undenied
+verb nehmen {take}  subj:subject  obj:"nichts" :: deed realize-only unsaid-target denied
+verb nehmen {take-applications}  subj:subject  obj:"die Bewerbungen" :: deed realize-only unsaid-target undenied
+verb nehmen {take-applications}  subj:subject  obj:"die Bewerbungen nicht" :: deed realize-only unsaid-target denied
+verb haben {take-lover}  subj:subject  obj:"eine Affäre" :: deed realize-only unsaid-target undenied
+verb haben {take-lover}  subj:subject  obj:"keine Affäre" :: deed realize-only unsaid-target denied
+verb holen {take-my-letters}  subj:subject  obj:"die Briefe" :: deed realize-only unsaid-target undenied
+verb holen {take-my-letters}  subj:subject  obj:"die Briefe nicht" :: deed realize-only unsaid-target denied
+verb machen {take-stock}  subj:subject  obj:"Inventur" :: deed realize-only unsaid-target undenied
+verb machen {take-stock}  subj:subject  obj:"keine Inventur" :: deed realize-only unsaid-target denied
+verb sprechen {take-up}  subj:subject  obj:"mit jemandem" :: deed realize-only unsaid-target undenied
+verb sprechen {take-up}  subj:subject  obj:"mit niemandem" :: deed realize-only unsaid-target denied
+verb erzählen {tell-gossip}  subj:subject  obj:"ein paar Neuigkeiten" :: deed realize-only unsaid-target undenied
+verb erzählen {tell-gossip}  subj:subject  obj:"keine Neuigkeiten" :: deed realize-only unsaid-target denied
+verb sprechen {turn-down}  subj:subject  obj:"mit jemandem" :: deed realize-only unsaid-target undenied
+verb sprechen {turn-down}  subj:subject  obj:"mit niemandem" :: deed realize-only unsaid-target denied
+verb holen {unpocket-coins}  subj:subject  obj:"Geld aus der Tasche" :: deed realize-only unsaid-target undenied
+verb holen {unpocket-coins}  subj:subject  obj:"kein Geld aus der Tasche" :: deed realize-only unsaid-target denied
+verb machen {wander}  subj:subject  obj:"einen Spaziergang" :: deed unsaid-target undenied
+verb machen {wander}  subj:subject  obj:"keinen Spaziergang" :: deed unsaid-target denied
+pred "unterwegs" {cross}  subj:subject :: going deed realize-only unsaid-target
+pred "unterwegs" {go-to}  subj:subject :: going deed realize-only unsaid-target
+pred "bei der Arbeit" {work}  subj:subject :: going deed realize-only unsaid-target
+verb gehen "zur Arbeit" {work}  subj:subject :: deed unsaid-target done

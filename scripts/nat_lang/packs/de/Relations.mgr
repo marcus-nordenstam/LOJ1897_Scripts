@@ -2,36 +2,37 @@
 "heißt"                 /pres name              .
 "hieß"                  /past name              .
 
-
 :PASSIVE-NUM-REL
 "war"                   /past age               .
-
-
-:PASSIVE-REL
-"$rel(REL) ist"         /pres $rel(REL)         .
-"$rel(REL) war"         /past $rel(REL)         .
-
 
 :RELP
 "Geschwister"           sibling                 .
 "Eltern"                parent                  .
 "Kinder"                child                   .
+"Brüder"                brother                 .
+"Schwestern"            sister                  .
 "Freunde"               friend                  .
-
 
 :REL
 "Verlobte"              fiancee                 .
+"Ehepartner"            spouse                  .
 "Ehemann"               spouse                  .
 "Ehefrau"               spouse                  .
-"Mann"                  spouse                  .
-"Frau"                  spouse                  .
+"Mann"                  husband                 .
+"Ehemann"               husband                 .
+"Frau"                  wife                    .
+"Ehefrau"               wife                    .
+"Bruder"                brother                 .
+"Nachbar"               neighbour               .
+"Geliebter"             lover                   .
+"Schwester"             sister                  .
 "Mutter"                mother                  .
 "Vater"                 father                  .
 "Elternteil"            parent                  .
 "Geschwister"           sibling                 .
 "Kind"                  child                   .
-"Sohn"                  child                   .
-"Tochter"               child                   .
+"Sohn"                  son                     .
+"Tochter"               daughter                .
 "Freund"                friend                  .
 "Bekannter"             acquaintance            .
 "Bekannte"              acquaintance            .

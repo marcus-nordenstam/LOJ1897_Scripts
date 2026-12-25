@@ -1,0 +1,101 @@
+; syntax.mrule - the German clause rules (format: en/syntax.mrule).
+; The verb stands second in a main clause, first in a yes or no question, and last in a clause under
+; another: "er liebt sie nicht", "lieben Sie sie", "wer sie liebt". A particle stands at the main
+; clause's end, and right before the verb where the verb is last.
+; A verb said apart from its subject agrees with no one, so a clause under another that says its subject
+; is read and never said: "ob Sie sie lieben".
+
+ask identify  identify  pres=/pres  past=/ever
+ask whether   whether   pres=/pres  past=/ever
+ask value     value     pres=/pres  past=/ever
+ask when      "(when-began E ?_I @false)"  pres=/pres  past=/ever
+ask last      "(when-began E ?_I @true)"   pres=/pres  past=/ever
+ask says      "R"  pres=/pres  past=/past
+ask denies    "N"  pres=/pres  past=/past
+ask denies-ever  "N"  past=/ever
+ask identify-done  identify  past=/ever
+ask whether-done   whether   past=/ever
+ask when-done      "(when-began E ?_I @false)"  past=/ever
+ask last-done      "(when-began E ?_I @true)"   past=/ever
+ask says-done      "R"  past=/past
+ask denies-done    "N"  past=/past
+ask one       "(o C)"  pres=/pres
+ask known     "(o /known C)"  pres=/ever
+ask act       "A"  pres=/pres
+
+place AT-PLACE
+indefinite SLOT-KIND
+possessor NP NP-POSS
+infinitive INF
+copula sein
+unnamed "(o /invent human)"
+none #niemand
+any #jemand human jemanden jemanden
+
+QSP   Q-NP subj : wer <verb:fin> <rest> <particle>                  => identify
+QSP   Q-NP subj : wer <be> <pred> <rest>                            => identify
+QSP   Q-NP subj : wer ist es ++, der <rest> <particle> <verb:fin>   => identify  :: elaborated
+QSP   Q-NP obj  : <wh> <verb:fin> <subj> <rest> <particle>          => identify
+QSP   Q-NP obj  : <wh> <be> <subj> <pred> <rest>                    => identify
+QSP   Q-NP obj  : <wh> <verb:fin> <subj> <rest> <particle>          => value
+QSP   Q-NP obj  : <wh> <be> <subj> <pred> <rest>                    => value
+QSP   Q-NP none : <verb:fin> <subj> <rest:any> <particle>           => whether
+QSP   Q-NP none : <be> <subj> <pred> <rest:any>                     => whether
+QSP   Q-NP none : <verb:fin> <subj> <rest> <at> <particle>          => whether
+QSP   Q-NP none : <be> <subj> <pred> <rest>                         => whether
+QSP   Q-NP none : <verb:fin> <subj> jemals <rest:any> <particle>    => whether  :: parse-only
+QSP   Q-NP none : <be> <subj> jemals <pred> <rest:any>              => whether  :: parse-only
+QSP   Q-NP none : haben <subj> <noun:RELP>                          => whether
+QSP   Q-NP none : hat <subj> <noun:RELP>                            => whether  :: parse-only
+QSP   Q-NP none : wann <verb:fin> <subj> <rest> <at> <particle>     => when
+QSP   Q-NP none : wann <verb:fin> <subj> <rest> <at> zuletzt <particle>  => last
+QSP   POSS obj  : wer <be> <poss> <noun>                            => identify
+QSP   POSS obj  : was <be> <poss> <noun>                            => value
+QSP   POSS obj  : wie <be> <poss> <noun>                            => value     :: parse-only
+
+; The perfect, read alone: "haben Sie Tom getötet".
+QSP   Q-NP subj : wer #has <rest> <particle> <verb:part>       => identify-done  :: parse-only
+QSP   Q-NP obj  : <wh> #has <subj> <rest> <particle> <verb:part>  => identify-done  :: parse-only
+QSP   Q-NP none : #has <subj> [jemals|] <rest:any> <particle> <verb:part>  => whether-done  :: parse-only
+QSP   Q-NP none : #has <subj> jemals <rest> <particle> <verb:part>  => whether-done  :: parse-only
+QSP   Q-NP none : #has <subj> <rest> <at> <particle> <verb:part>  => whether-done  :: parse-only
+QSP   Q-NP none : wann #has <subj> <rest> <particle> <verb:part>  => when-done     :: parse-only
+QSP   Q-NP none : wann #has <subj> <rest> zuletzt <particle> <verb:part>  => last-done  :: parse-only
+
+EMBQ  Q-NP subj : wer <rest> <particle> <verb:fin>                  => identify
+EMBQ  Q-NP subj : wer <pred> <rest> <be>                            => identify
+EMBQ  Q-NP obj  : <wh> <subj> <rest> <particle> <verb:fin>          => identify  :: parse-only
+EMBQ  Q-NP obj  : <wh> <subj> <pred> <rest> <be>                    => identify  :: parse-only
+EMBQ  Q-NP obj  : <wh> <subj> <rest> <particle> <verb:fin>          => value     :: parse-only
+EMBQ  Q-NP obj  : <wh> <subj> <pred> <rest> <be>                    => value     :: parse-only
+EMBQ  Q-NP none : ob <subj> <rest> <particle> <verb:fin>            => whether   :: parse-only
+EMBQ  Q-NP none : ob <subj> <rest:any> <particle> <verb:fin>        => whether   :: parse-only
+EMBQ  Q-NP none : ob <subj> <pred> <rest> <be>                      => whether   :: parse-only
+EMBQ  Q-NP none : wann <subj> <rest> <particle> <verb:fin>          => when      :: parse-only
+EMBQ  Q-NP none : wann <subj> <rest> zuletzt <particle> <verb:fin>  => last      :: parse-only
+EMBQ  POSS obj  : wer <poss> <noun> <be>                            => identify
+EMBQ  POSS obj  : was <poss> <noun> <be>                            => value
+
+ST    NP   none : <subj> <verb:fin> <rest> <at> <particle>          => says
+ST    NP   none : <subj> <be> <pred> <rest> <at>                    => says
+ST    NP   none : <subj> <verb:fin> <rest> nicht <particle>         => denies
+ST    NP   none : <subj> <be> nicht <pred> <rest>                   => denies
+ST    NP   none : <subj> <verb:fin> <none> <particle>               => denies    :: parse-only
+ST    NP   none : <poss> <noun> <be> <rest>                         => says
+ST    NP   none : <poss> <noun> <be> nicht <rest>                   => denies
+ST    NP   none : <obj> <be> <poss> <noun>                          => says
+ST    NP   none : <obj> <be> nicht <poss> <noun>                    => denies
+ST    NP   none : <subj> #has <rest> <particle> <verb:part>        => says-done    :: parse-only
+ST    NP   none : <subj> #has <rest> nicht <particle> <verb:part>  => denies-done  :: parse-only
+ST    NP   none : <subj> #has <rest> nie <particle> <verb:part>     => denies-ever  :: parse-only
+ST    NP   none : <subj> #has nie <rest:any> <particle> <verb:part>  => denies-ever  :: parse-only
+ST    NP   none : <subj> <verb:fin> nie <rest:any> <particle>       => denies-ever
+ST    NP   none : <subj> <be> nie <pred> <rest:any>                 => denies-ever
+INF   NP   none : <rest> <at> <particle> zu <verb:base>             => act
+
+DEF-NP  Q-NP subj : derjenige ++, der <rest> <particle> <verb:fin>  => identify
+DEF-NP  Q-NP subj : derjenige ++, der <pred> <rest> <be>            => identify
+REG-NP  NP   subj : die Person ++, die <rest> <particle> <verb:fin>  => one
+REG-NP  NP   subj : die Person ++, die <pred> <rest> <be>           => one
+REG-NP  POSS obj  : <poss> <noun>                                   => one
+Q-REG-NP  POSS obj  : <poss> <noun>                                 => known

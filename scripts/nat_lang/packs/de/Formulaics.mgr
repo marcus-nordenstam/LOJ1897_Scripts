@@ -104,7 +104,7 @@
 :: realize-only terse
 .
 
-"das Licht war $light(KIND) ++, aber ich konnte sehen, $look(ST) ++. Und es sah so aus, als $unsure(ST|/v2)"
+"das Licht war $light(KIND) ++, aber ich konnte sehen, $look(ST) ++. Und es schien mir, $unsure(ST)"
 (formulaic made-out $light(KIND) $look(ST) $unsure(ST))
 :: realize-only
 .
@@ -112,7 +112,7 @@
 (formulaic made-out $light(KIND) $look(ST))
 :: realize-only
 .
-"es sah so aus, als $look(ST|/v2)"
+"es schien mir, $look(ST)"
 (formulaic looked-like $look(ST))
 :: realize-only
 .

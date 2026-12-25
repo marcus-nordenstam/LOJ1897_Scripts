@@ -21,108 +21,12 @@
 @false
 .
 
-"$sub-np(NP) ist $num(NUM) Jahre alt"
-{$sub-np(NP) /pres age $num(NUM)}
-.
-
-"$sub-np(NP) ist $kind(KIND|/(isa nationality))"
-{$sub-np(NP) /pres nationality $kind(KIND|/(isa nationality))}
-.
-
 "$sub-np(NP) gehört zur $kind(KIND|/(isa class-situation)) ++schicht"
 {$sub-np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 .
 
-"$sub-np(NP) arbeitet als $kind(KIND|/(isa job))"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-.
-
-" $my(PRONOUN) $rel(REL) $verb(VERB|sein) $value(NP) "
-{$my(PRONOUN) /(riders $verb(VERB|sein)) $rel(REL) $value(NP)}
-.
-
-" $sub-np(NP) $verb(VERB|lieben) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|lieben)) love $value(NP)} .
-
-" $sub-np(NP) mag $value(NP) "
-{$sub-np(NP) /pres emotion affection $value(NP)} .
-
-" $sub-np(NP) freut sich über $value(NP) "
-{$sub-np(NP) /pres emotion joy $value(NP)} .
-" $sub-np(NP) ist froh "
-{$sub-np(NP) /pres emotion joy} .
-
-" $sub-np(NP) trauert um $value(NP) "
-{$sub-np(NP) /pres emotion grief $value(NP)} .
-" $sub-np(NP) ist traurig "
-{$sub-np(NP) /pres emotion grief} .
-
-" $sub-np(NP) ist wütend auf $value(NP) "
-{$sub-np(NP) /pres emotion anger $value(NP)} .
-" $sub-np(NP) ist wütend "
-{$sub-np(NP) /pres emotion anger} .
-
-" $sub-np(NP) hat Angst vor $value(NP) "
-{$sub-np(NP) /pres emotion fear $value(NP)} .
-" $sub-np(NP) hat Angst "
-{$sub-np(NP) /pres emotion fear} .
-
-" $sub-np(NP) interessiert sich für $kind(KIND|/(isa domain)) "
-{$sub-np(NP) /pres interest $kind(KIND|/(isa domain))} .
-
 "$form(FORM)"
 $form(FORM)
-.
-
-" $where(AT-PLACE) $verb(VERB|liegen) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|liegen)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|finden) $obj(NP|/(form acc)) $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|finden)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only elaborated
-.
-" $sub-np(NP) $verb(VERB|finden) $obj(NP|/(form acc)) "
-{$sub-np(NP) /(riders $verb(VERB|finden)) DISCOVER $obj(NP)}
-:: realize-only
-.
-" da $verb(VERB|liegen) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|liegen)) DISCOVER $obj(NP)}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|stoßen) auf $obj(NP|/(form acc)) "
-{$sub-np(NP) /(riders $verb(VERB|stoßen)) DISCOVER $obj(NP)}
-:: realize-only elaborated
-.
-
-" $sub-np(NP) $verb(VERB|zünden) $obj(NP|/(form acc)) $where(AT-PLACE) an "
-{$sub-np(NP) LIGHT $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|zünden) $obj(NP|/(form acc)) an "
-{$sub-np(NP) LIGHT $obj(NP)}
-:: realize-only
-.
-
-"$sub-np(NP) $verb(VERB|sein) $height(KIND|/(isa height))"
-{$sub-np(NP) /(riders $verb(VERB|sein)) height $height(KIND|/(isa height))}
-:: realize-only
-.
-"$sub-np(NP) $verb(VERB|hinken)"
-{$sub-np(NP) /(riders $verb(VERB|hinken)) gait limping}
-:: realize-only
-.
-"$sub-np(NP) $verb(VERB|schlurfen)"
-{$sub-np(NP) /(riders $verb(VERB|schlurfen)) gait shuffling}
-:: realize-only
-.
-"$sub-np(NP) $verb(VERB|torkeln)"
-{$sub-np(NP) /(riders $verb(VERB|torkeln)) gait drunken-stagger}
-:: realize-only
-.
-"$sub-np(NP) $verb(VERB|gehen) $gait(KIND|/(isa gait))"
-{$sub-np(NP) /(riders $verb(VERB|gehen)) gait $gait(KIND|/(isa gait))}
-:: realize-only
 .
 
 " $sub-np(NP) $verb(VERB|gehen) gerade $route(ROUTE|/(form acc)) hinauf ++, zu $dest(NP|/(form dat)) "
@@ -141,88 +45,11 @@ $form(FORM)
 (formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
-" $sub-np(NP) $verb(VERB|gehen) zu $dest(NP|/(form dat)) ++, um $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+" $walk(ST) ++, um $purpose(PURPOSE) "
+(formulaic in-order-to $walk(ST) $purpose(PURPOSE))
 :: realize-only
 .
-" $sub-np(NP) $verb(VERB|kommen) her ++, um $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
-:: realize-only
-.
-" dann $next(ST|/v2) "
+" und $next(ST) "
 (formulaic then $next(ST))
 :: realize-only
-.
-" $sub-np(NP) $verb(VERB|kommen) aus $from(OUT-OF|/(form dat)) auf $dest(ROUTE|/(form acc)) "
-{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|treten) aus $from(OUT-OF|/(form dat)) auf $dest(ROUTE|/(form acc)) "
-{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|biegen) in $dest(ON-WAY|/(form acc)) ein "
-{$sub-np(NP) /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|gehen) in $dest(OUT-OF|/(form acc)) "
-{$sub-np(NP) /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|kommen) aus $from(OUT-OF|/(form dat)) "
-{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|treten) aus $from(OUT-OF|/(form dat)) "
-{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|biegen) in $dest(ROUTE|/(form acc)) ein "
-{$sub-np(NP) /past go-to $dest(ROUTE)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|gehen) zu $dest(NP|/(form dat)) "
-{$sub-np(NP) /past go-to $dest(NP)}
-:: realize-only
-.
-" $sub-np(NP) $act(DONE-TASK) $where(AT-PLACE) "
-{$sub-np(NP) /past $act(DONE-TASK) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $act(DONE-TASK) "
-{$sub-np(NP) /past $act(DONE-TASK)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|gehen) nach Hause "
-{$sub-np(NP) /past go-to (o {?_I /pres home @o})}
-:: realize-only
-.
-
-"ich bin $kind(KIND) bei $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only
-.
-"ich bin $kind(KIND) bei $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only familiar
-.
-"$kind(KIND) ++, bei $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only colloquial
-.
-"$kind(KIND) ++, bei $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only terse
-.
-"ich arbeite als $kind(KIND) bei $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only elaborated
-.
-"ich bin $kind(KIND)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
-:: realize-only
-.
-"$kind(KIND)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
-:: realize-only terse
 .
