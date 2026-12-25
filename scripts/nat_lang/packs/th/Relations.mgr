@@ -6,15 +6,6 @@
 "ชื่อเดิม"             /past name              .
 
 
-:PASSIVE-NUM-REL
-"อายุ"                /past age               .
-
-
-:PASSIVE-REL
-"$rel(REL) คือ"        /pres $rel(REL)         .
-"$rel(REL) เคยเป็น"     /past $rel(REL)         .
-
-
 :RELP
 "พี่น้อง"               sibling                 .
 "พ่อแม่"               parent                  .
