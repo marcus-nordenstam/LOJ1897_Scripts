@@ -1,0 +1,92 @@
+; syntax.mrule - the Japanese clause rules (format: en/syntax.mrule).
+; The verb stands last and a particle follows what it marks: は or が the subject in a rule, を, に, と
+; and the rest a slot's head in lexicon.mlex. A sentence and its question are said polite, 殺しました;
+; a clause inside another is said plain, by the verb's own word (<verb:base>, 愛している) in the present
+; and by <verb:ger> (殺した) in the past, which take no tense: so the rules that write them are asked by
+; kinds of one tense each, -now and -ever. A denial is the stem (<verb:part>, 殺し) and ません or
+; ませんでした (<do>). What a man did himself he says without 私: the doer unsaid is the speaker.
+
+ask value         value     pres=/pres  past=/ever
+ask value-now     value     pres=/pres
+ask value-ever    value     past=/ever
+ask identify      identify  pres=/pres  past=/ever
+ask identify-now  identify  pres=/pres
+ask identify-ever identify  past=/ever
+ask whether       whether   pres=/pres  past=/ever
+ask whether-now   whether   pres=/pres
+ask whether-ever  whether   past=/ever
+ask when          "(when-began E ?_I @false)"  pres=/pres  past=/ever
+ask when-ever     "(when-began E ?_I @false)"  past=/ever
+ask last          "(when-began E ?_I @true)"   pres=/pres  past=/ever
+ask last-ever     "(when-began E ?_I @true)"   past=/ever
+ask says          "R"  pres=/pres  past=/past
+ask denies        "N"  pres=/pres  past=/past
+ask denies-now    "N"  pres=/pres
+ask denies-ever   "N"  past=/ever
+ask one-now       "(o C)"  pres=/pres
+ask one-past      "(o C)"  past=/past
+ask act           "A"  pres=/pres
+ask own           "R"  past=/past
+ask done          "A"  past=/past
+
+place AT
+indefinite SLOT-KIND
+possessor NP NP-POSS
+infinitive INF
+support ない
+unnamed "?_I"
+copula である
+wh-pp 誰 誰
+none #皆無
+any #人物 human 人 物
+
+QSP   Q-NP obj  : <subj> は <wh> <rest> <verb:fin> か                 => value
+QSP   POSS obj  : <poss> <noun> は 何です か                         => value
+QSP   Q-NP subj : 誰 が <rest> <verb:fin> か                          => identify
+QSP   Q-NP obj  : <subj> は <rest:wh> <verb:fin> か                   => identify
+QSP   POSS obj  : <poss> <noun> は 誰 です か                         => identify
+QSP   Q-NP subj : <rest> <verb:base> の は 誰 です か                 => identify-now   :: parse-only
+QSP   Q-NP subj : <rest> <verb:ger> の は 誰 です か                  => identify-ever  :: parse-only
+QSP   Q-NP subj : <rest> <verb:base> 人 は 誰 です か                 => identify-now   :: parse-only
+QSP   Q-NP subj : <rest> <verb:ger> 人 は 誰 です か                  => identify-ever  :: parse-only
+QSP   Q-NP none : <subj> は <rest:any> <verb:fin> か                  => whether
+QSP   Q-NP none : <subj> は <at> <rest> <verb:fin> か                 => whether
+QSP   Q-NP none : <subj> に は <noun:RELP> が います か               => whether-now
+QSP   Q-NP none : <subj> に は <noun:RELP> が いました か             => whether-ever
+QSP   Q-NP none : <subj> はいつ <at> <rest> <verb:fin> か            => when
+QSP   Q-NP none : <subj> は 最後 に いつ <at> <rest> <verb:fin> か    => last
+
+EMBQ  Q-NP obj  : <subj> が <wh> <rest> <verb:base> か                => value-now
+EMBQ  Q-NP obj  : <subj> が <wh> <rest> <verb:ger> か                 => value-ever
+EMBQ  POSS obj  : <poss> <noun> が 何 か                              => value-now
+EMBQ  Q-NP subj : 誰 が <rest> <verb:base> か                         => identify-now
+EMBQ  Q-NP subj : 誰 が <rest> <verb:ger> か                          => identify-ever
+EMBQ  Q-NP obj  : <subj> が <rest:wh> <verb:base> か                  => identify-now
+EMBQ  Q-NP obj  : <subj> が <rest:wh> <verb:ger> か                   => identify-ever
+EMBQ  POSS obj  : <poss> <noun> が 誰 か                              => identify-now
+EMBQ  Q-NP none : <subj> が <rest> <verb:base> か どう か             => whether-now
+EMBQ  Q-NP none : <subj> が <rest> <verb:ger> か どう か              => whether-ever
+EMBQ  Q-NP none : <subj> が いつ <rest> <verb:ger> か                 => when-ever
+EMBQ  Q-NP none : <subj> が 最後 に いつ <rest> <verb:ger> か         => last-ever
+
+ST    NP   none : <subj> は <at> <rest> <verb:fin>                    => says
+ST    NP   none : <subj> は <rest> <verb:part> <do>                   => denies
+ST    NP   none : <subj> は <none> <rest> <verb:part> <do>            => denies    :: parse-only
+ST    NP   none : <at> <rest> <verb:fin>                              => own       :: parse-only
+ST    NP   none : <poss> <noun> は <rest> <be>                        => says
+ST    NP   none : <poss> <noun> は <rest> ではあり <do>              => denies
+ST    NP   none : <obj> は <poss> <noun> <be>                         => says
+ST    NP   none : <obj> は <poss> <noun> ではあり <do>               => denies
+ST    NP   none : <subj> に は <noun:RELP> が い ません                => denies-now
+ST    NP   none : <subj> は <rest:any> <verb:ger> こと が 一度 も あり ません  => denies-ever
+ST    NP   none : <subj> は 一度 も <rest:any> <verb:part> ませんでした  => denies-ever  :: parse-only
+ST    NP   none : <subj> に は <noun:RELP> が いた こと が 一度 も あり ません  => denies-ever
+
+INF        NP none : <rest> <verb:base>                               => act
+DONE-TASK  NP none : <rest> <verb:part> ました                          => done
+
+DEF-NP  Q-NP subj : <rest> <verb:base> 者                             => identify-now
+DEF-NP  Q-NP subj : <rest> <verb:ger> 者                              => identify-ever
+REG-NP  NP   subj : <rest> <verb:base> 人                             => one-now
+REG-NP  NP   subj : <rest> <verb:ger> 人                              => one-past
+REG-NP  POSS obj  : <poss> <noun>                                     => one-now

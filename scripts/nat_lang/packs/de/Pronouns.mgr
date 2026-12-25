@@ -2,25 +2,29 @@
 
 "ich"     ?_I     :: case:subject     .
 "mich"    ?_I     :: case:object      .
-"mir"     ?_I     .
-"mein"    ?_I     :: case:possessive  .
-"mich selbst" ?_I :: case:reflexive   .
+"mir"     ?_I     :: parse-only       .
+"mein"    ?_I     :: agree:m case:possessive  .
+"mein"    ?_I     :: agree:nt case:possessive .
+"meine"   ?_I     :: agree:f case:possessive  .
+"mich"    ?_I     :: case:reflexive   .
 
 "Sie"     ?_you   .
 "Ihnen"   ?_you   :: parse-only       .
-"Ihr"     ?_you   :: case:possessive  .
+"Ihr"     ?_you   :: agree:m case:possessive  .
+"Ihr"     ?_you   :: agree:nt case:possessive .
+"Ihre"    ?_you   :: agree:f case:possessive  .
 "sich"    ?_you   :: case:reflexive   .
 
 "das"     ?_this  .
 "dies"    ?_this  .
 "es"      ?_it    :: case:subject     .
 
-"sie"    ?_third-f   :: agree:f  .
-"er"     ?_third-m   :: agree:m  .
-"sie"    ?_third-s   :: agree:pl .
-"sie"    ?_third-fo  :: agree:f  .
-"ihn"    ?_third-mo  :: agree:m  .
-"sie"    ?_third-o   :: agree:pl .
-"ihr"    ?_third-f   :: agree:f case:possessive realize-only .
-"sein"   ?_third-m   :: agree:m case:possessive realize-only .
-"ihr"    ?_third-s   :: agree:pl case:possessive realize-only .
+"sie"    ?_third-f   :: agree:f case:subject  .
+"er"     ?_third-m   :: agree:m case:subject  .
+"sie"    ?_third-s   :: agree:pl case:subject .
+"sie"    ?_third-fo  :: agree:f case:object   .
+"ihn"    ?_third-mo  :: agree:m case:object   .
+"sie"    ?_third-o   :: agree:pl case:object  .
+"sich"   ?_third-m   :: agree:m case:reflexive realize-only .
+"sich"   ?_third-f   :: agree:f case:reflexive realize-only .
+"sich"   ?_third-s   :: agree:pl case:reflexive realize-only .

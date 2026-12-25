@@ -111,37 +111,31 @@ reverend-vocative             Herr Pfarrer
 
 road                          Straße
 road.def                      die Straße
-road.def.acc                  die Straße
 road.def.dat                  der Straße
 road.art.acc                  die
 road.art.dat                  der
 street                        Straße
 street.def                    die Straße
-street.def.acc                die Straße
 street.def.dat                der Straße
 street.art.acc                die
 street.art.dat                der
 row-way                       Straße
 row-way.def                   die Straße
-row-way.def.acc               die Straße
 row-way.def.dat               der Straße
 row-way.art.acc               die
 row-way.art.dat               der
 lane                          Gasse
 lane.def                      die Gasse
-lane.def.acc                  die Gasse
 lane.def.dat                  der Gasse
 lane.art.acc                  die
 lane.art.dat                  der
 alley                         Gasse
 alley.def                     die Gasse
-alley.def.acc                 die Gasse
 alley.def.dat                 der Gasse
 alley.art.acc                 die
 alley.art.dat                 der
 passage-way                   Gasse
 passage-way.def               die Gasse
-passage-way.def.acc           die Gasse
 passage-way.def.dat           der Gasse
 passage-way.art.acc           die
 passage-way.art.dat           der
@@ -151,13 +145,14 @@ path.def.acc                  den Weg
 path.def.dat                  dem Weg
 path.art.acc                  den
 path.art.dat                  dem
-street-light                  Laterne
+street-light.f                Laterne
 street-light.def              die Laterne
-street-light.def.acc          die Laterne
 street-light.def.dat          der Laterne
-street-light.indef            eine Laterne
 
-human                         Mensch
+human.m                       Mensch
+human.m.indef                 jemand
+human.m.indef.acc             jemanden
+human.m.indef.dat             jemandem
 blood                         Blut
 pickaxe                       Spitzhacke
 pickaxe.indef                 eine Spitzhacke
@@ -175,3 +170,100 @@ steady                        festen Schrittes
 limping                       hinkend
 shuffling                     schlurfend
 drunken-stagger               torkelnd
+
+; Studies, houses, things and occasions.
+literacy                      Lesen
+classics                      klassische Sprachen
+engineering                   Ingenieurwesen
+medicine                      Medizin
+law                           Jura
+theology                      Theologie
+commerce                      Handel
+natural-science               Naturwissenschaft
+accountancy                   Buchhaltung
+navigation                    Navigation
+husbandry                     Landwirtschaft
+primary-school-curriculum     Lesen und Rechnen
+secondary-school-curriculum   Schulfächer
+marksmanship                  Schießen
+knife-fighting                Messerkampf
+swordsmanship                 Fechten
+pugilism                      Boxen
+wrestling                     Ringen
+horsemanship                  Reitkunst
+poisoning-knowledge           Gifte
+forgery                       Fälschung
+lockpicking                   Schlösserknacken
+climbing                      Klettern
+bank-org.f                    Bank
+bank-building.f               Bank
+barbershop-org                Barbierladen
+barbershop-building           Barbierladen
+church-org.f                  Kirche
+church-building.f             Kirche
+club-org                      Klub
+club-weapon.f                 Keule
+factory-org.f                 Fabrik
+factory-building.f            Fabrik
+hospital-org.nt               Krankenhaus
+hospital-building.nt          Krankenhaus
+hotel-org.nt                  Hotel
+hotel-building.nt             Hotel
+library-org.f                 Bibliothek
+library-building.f            Bibliothek
+meeting-hall-org.nt           Versammlungshaus
+meeting-hall-building.nt      Versammlungshaus
+museum-org.nt                 Museum
+museum-building.nt            Museum
+newspaper-org.f               Zeitung
+newspaper-building.f          Zeitung
+newspaper-document.f          Zeitung
+pub-org.f                     Schenke
+pub-building.f                Schenke
+restaurant-org.nt             Restaurant
+restaurant-building.nt        Restaurant
+theatre-org.nt                Theater
+theatre-building.nt           Theater
+bridge-structure.f            Brücke
+bridge-game                   Bridge
+cheese-food                   Käse
+tea-drink                     Tee
+tea-meal                      Tee
+relationship.f                Beziehung
+knife.nt                      Messer
+dinner-party.f                Abendgesellschaft
+engagement-party.f            Verlobungsfeier
+birthday-party.f              Geburtstagsfeier
+church-service                Gottesdienst
+market-day                    Markttag
+engagement-ring               Verlobungsring
+wedding-band                  Ehering
+cigarette-holder.f            Zigarettenspitze
+summer-dress.nt               Sommerkleid
+evening-gown.nt               Abendkleid
+police-uniform.f              Polizeiuniform
+frock-coat                    Gehrock
+watch-chain.f                 Uhrkette
+left-hand.f                   linke Hand
+right-hand.f                  rechte Hand
+ferry-ticket.f                Fährkarte
+arrest-warrant                Haftbefehl
+letter.m                      Brief
+letter.m.indef                ein Brief
+letter.m.indef.acc            einen Brief
+love-letter.m                 Liebesbrief
+love-letter.m.indef           ein Liebesbrief
+love-letter.m.indef.acc       einen Liebesbrief
+threat-letter.m               Drohbrief
+threat-letter.m.indef         ein Drohbrief
+threat-letter.m.indef.acc     einen Drohbrief
+ring-finger                   Ringfinger
+left-ring-finger              linker Ringfinger
+right-ring-finger             rechter Ringfinger
+suffrage-movement.f           Frauenbewegung
+cheese-smell                  Käsegeruch
+disease-death                 Tod durch Krankheit
+accident-death                Unfalltod
+accident-incident             Unfall
+apothecary-org.f              Apotheke
+sporting-occasion.f           Sportveranstaltung

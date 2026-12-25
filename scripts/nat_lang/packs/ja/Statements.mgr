@@ -1,8 +1,5 @@
-; Statements.mgr - Japanese-pack content relations, said in the polite register (です / ます) a man uses to
-; whom he does not know well; the plain register (だ) is the familiar style's. A state is said of
-; its subject with the topic particle は; an act a telling tells takes its subject's particle from
-; the beat (decorations.mdec subject-particle), and the speaker's own acts leave him unsaid, as
-; Japanese does.
+; Statements.mgr - Japanese-pack content relations no clause rule says (syntax.mrule): the answers, a name
+; told, what frames a telling, and the speaker's own acts, which leave him unsaid as Japanese does.
 
 :ST
 
@@ -24,150 +21,22 @@
 @false
 .
 
-"$sub-np(NP) は $num(NUM) 歳 です"
-{$sub-np(NP) /pres age $num(NUM)}
-.
-"$sub-np(NP) は $num(NUM) 歳 だ"
-{$sub-np(NP) /pres age $num(NUM)}
-:: familiar realize-only
-.
-
-"$sub-np(NP) は $kind(KIND|/(isa nationality)) 人 です"
-{$sub-np(NP) /pres nationality $kind(KIND|/(isa nationality))}
-.
-"$sub-np(NP) は $kind(KIND|/(isa class-situation)) 階級 です"
-{$sub-np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
-.
-"$sub-np(NP) は $kind(KIND|/(isa job)) として 働いて います"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-.
-"$sub-np(NP) は $kind(KIND|/(isa job)) です"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-:: realize-only terse
-.
-
-" $sub-np(NP) の $rel(REL) は $value(NP) です "
-{$sub-np(NP) /pres $rel(REL) $value(NP)}
-.
-" $sub-np(NP) の $rel(REL) は $value(NP) でした "
-{$sub-np(NP) /past $rel(REL) $value(NP)}
-.
-" $sub-np(NP) の $passive-rel(PASSIVE-REL) $np(NP) です "
-{$sub-np(NP) $passive-rel(PASSIVE-REL) $np(NP)}
-.
-
-" $sub-np(NP) は $value(NP) を $verb(VERB|愛する) "
-{$sub-np(NP) /(riders $verb(VERB|愛する)) love $value(NP)}
-.
-" $sub-np(NP) は $value(NP) を 気に入って います "
-{$sub-np(NP) /pres emotion affection $value(NP)}
-.
-" $sub-np(NP) は $value(NP) の こと を 喜んで います "
-{$sub-np(NP) /pres emotion joy $value(NP)}
-.
-" $sub-np(NP) は 喜んで います "
-{$sub-np(NP) /pres emotion joy}
-.
-" $sub-np(NP) は $value(NP) の こと を 悲しんで います "
-{$sub-np(NP) /pres emotion grief $value(NP)}
-.
-" $sub-np(NP) は 悲しんで います "
-{$sub-np(NP) /pres emotion grief}
-.
-" $sub-np(NP) は $value(NP) に 怒って います "
-{$sub-np(NP) /pres emotion anger $value(NP)}
-.
-" $sub-np(NP) は 怒って います "
-{$sub-np(NP) /pres emotion anger}
-.
-" $sub-np(NP) は $value(NP) を 恐れて います "
-{$sub-np(NP) /pres emotion fear $value(NP)}
-.
-" $sub-np(NP) は 怖がって います "
-{$sub-np(NP) /pres emotion fear}
-.
-" $sub-np(NP) は $kind(KIND|/(isa domain)) に 興味 が あります "
-{$sub-np(NP) /pres interest $kind(KIND|/(isa domain))}
-.
-
 " $sub-np(NP) の 名前 は $pname(PNAME) です "
 {$sub-np(NP) /pres name $pname(PNAME)}
 .
 " $sub-np(NP) の 名前 は $pname(PNAME) でした "
 {$sub-np(NP) /past name $pname(PNAME)}
 .
-" $sub-np(NP) の 年齢 は $num(NUM) 歳 でした "
-{$sub-np(NP) /past age $num(NUM)}
-.
 
 "$form(FORM)"
 $form(FORM)
-.
-
-"$where(AT-PLACE) で $obj(NP) を $verb(VERB|見つける)"
-{?_I /(riders $verb(VERB|見つける)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-"$where(AT-PLACE) で $obj(NP) を $verb(VERB|見つけたんです)"
-{?_I /(riders $verb(VERB|見つけたんです)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only colloquial
-.
-"$where(AT-PLACE) で $obj(NP) を $verb(VERB|発見する)"
-{?_I /(riders $verb(VERB|発見する)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only elaborated
-.
-"$obj(NP) を $verb(VERB|見つける)"
-{?_I /(riders $verb(VERB|見つける)) DISCOVER $obj(NP)}
-:: realize-only
-.
-"$obj(NP) を $verb(VERB|見つけたんです)"
-{?_I /(riders $verb(VERB|見つけたんです)) DISCOVER $obj(NP)}
-:: realize-only colloquial
-.
-"$obj(NP) を $verb(VERB|発見する)"
-{?_I /(riders $verb(VERB|発見する)) DISCOVER $obj(NP)}
-:: realize-only elaborated
-.
-" $sub-np(NP) $where(AT-PLACE) で $obj(NP) を $verb(VERB|見つける) "
-{$sub-np(NP) /(riders $verb(VERB|見つける)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $obj(NP) を $verb(VERB|見つける) "
-{$sub-np(NP) /(riders $verb(VERB|見つける)) DISCOVER $obj(NP)}
-:: realize-only
-.
-
-"$where(AT-PLACE) で $obj(NP) を $verb(VERB|つける)"
-{?_I LIGHT $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-"$obj(NP) を $verb(VERB|つける)"
-{?_I LIGHT $obj(NP)}
-:: realize-only
-.
-" $sub-np(NP) $where(AT-PLACE) で $obj(NP) を $verb(VERB|つける) "
-{$sub-np(NP) LIGHT $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $obj(NP) を $verb(VERB|つける) "
-{$sub-np(NP) LIGHT $obj(NP)}
-:: realize-only
-.
-
-"$sub-np(NP) は $height(KIND|/(isa height)) $verb(VERB|だ)"
-{$sub-np(NP) /(riders $verb(VERB|だ)) height $height(KIND|/(isa height))}
-:: realize-only
-.
-"$sub-np(NP) は $gait(KIND|/(isa gait)) $verb(VERB|いる)"
-{$sub-np(NP) /(riders $verb(VERB|いる)) gait $gait(KIND|/(isa gait))}
-:: realize-only
 .
 
 " $purpose(PURPOSE) ++、 $route(ROUTE) を 上って いた ところ でした "
 (formulaic in-order-to {?_I /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
-" $sub-np(NP) $purpose(PURPOSE) ++、 $route(ROUTE) を 上って いた ところ でした "
+" $sub-np(NP) は $purpose(PURPOSE) ++、 $route(ROUTE) を 上って いた ところ でした "
 (formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
@@ -175,24 +44,16 @@ $form(FORM)
 {?_I /past go-to $dest(NP) /(at $route(ROUTE))}
 :: realize-only progressive
 .
-" $sub-np(NP) $route(ROUTE) を 上って いた ところ でした "
+" $sub-np(NP) は $route(ROUTE) を 上って いた ところ でした "
 {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
 :: realize-only progressive
-.
-" $purpose(PURPOSE) ++、 $dest(NP) に 行きました "
-(formulaic in-order-to {?_I /past go-to $dest(NP)} $purpose(PURPOSE))
-:: realize-only
-.
-" $sub-np(NP) $purpose(PURPOSE) ++、 $dest(NP) に 行きました "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
-:: realize-only
 .
 " $purpose(PURPOSE) ++、 ここ まで 来ました "
 (formulaic in-order-to {?_I /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
 :: realize-only
 .
-" $sub-np(NP) $purpose(PURPOSE) ++、 ここ まで 来ました "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
+" $purpose(PURPOSE) ++、 $walk(ST) "
+(formulaic in-order-to $walk(ST) $purpose(PURPOSE))
 :: realize-only
 .
 
@@ -209,104 +70,45 @@ $form(FORM)
 :: realize-only
 .
 
-" $sub-np(NP) $from(OUT-OF) から $dest(ROUTE) へ $verb(VERB|出てくる) "
-{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
+; The speaker's own act, said without him: its words are the clause rules' (DONE-TASK). Its past is
+; written twice to stand before the rules' own way, 私は .., which counts as many words of its act.
+" $where(AT) $act(DONE-TASK) "
+{?_I /(riders (/past /past)) $act(DONE-TASK) $whom(NP) /(at $where(AT))}
 :: realize-only
 .
-" $from(OUT-OF) から $dest(ROUTE) へ $verb(VERB|出る) "
-{?_I /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
-:: realize-only
-.
-" $sub-np(NP) $dest(ON-WAY) の 方 へ $verb(VERB|曲がっていく) "
-{$sub-np(NP) /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
-:: realize-only
-.
-" $dest(ON-WAY) へ $verb(VERB|曲がる) "
-{?_I /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
-:: realize-only
-.
-" $sub-np(NP) $dest(OUT-OF) に $verb(VERB|入る) "
-{$sub-np(NP) /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
-:: realize-only
-.
-" $dest(OUT-OF) に $verb(VERB|入る) "
-{?_I /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
-:: realize-only
-.
-" $sub-np(NP) $from(OUT-OF) から $verb(VERB|出てくる) "
-{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only
-.
-" $from(OUT-OF) から $verb(VERB|出る) "
-{?_I /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only
-.
-" $sub-np(NP) $dest(ROUTE) へ $verb(VERB|曲がっていく) "
-{$sub-np(NP) /past go-to $dest(ROUTE)}
-:: realize-only
-.
-" $dest(ROUTE) へ $verb(VERB|曲がる) "
-{?_I /past go-to $dest(ROUTE)}
-:: realize-only
-.
-" 家 に $verb(VERB|帰る) "
-{?_I /past go-to (o {?_I /pres home @o})}
-:: realize-only
-.
-" $sub-np(NP) 家 に $verb(VERB|帰る) "
-{$sub-np(NP) /past go-to (o {$sub-np(NP) /pres home @o})}
-:: realize-only
-.
-" $dest(NP) に $verb(VERB|行く) "
-{?_I /past go-to $dest(NP)}
-:: realize-only
-.
-" $sub-np(NP) $dest(NP) に $verb(VERB|行く) "
-{$sub-np(NP) /past go-to $dest(NP)}
-:: realize-only
-.
-" $where(AT-PLACE) で $act(DONE-TASK) "
-{?_I /past $act(DONE-TASK) /(at $where(AT-PLACE))}
+" $where(AT) $act(DONE-TASK) "
+{?_I /(riders (/past /past)) $act(DONE-TASK) /(at $where(AT))}
 :: realize-only
 .
 " $act(DONE-TASK) "
-{?_I /past $act(DONE-TASK)}
+{?_I /(riders (/past /past)) $act(DONE-TASK) $whom(NP)}
 :: realize-only
 .
-" $sub-np(NP) $where(AT-PLACE) で $act(DONE-TASK) "
-{$sub-np(NP) /past $act(DONE-TASK) /(at $where(AT-PLACE))}
+" $act(DONE-TASK) "
+{?_I /(riders (/past /past)) $act(DONE-TASK)}
 :: realize-only
 .
-" $sub-np(NP) $act(DONE-TASK) "
-{$sub-np(NP) /past $act(DONE-TASK)}
+" $from(OUT-OF) から $dest(ROUTE) へ 出ました "
+{?_I /(riders (/past)) WALK $dest(ROUTE) /(at $from(OUT-OF))}
 :: realize-only
 .
-
-"$org(NP) の $kind(KIND) です"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+" $dest(ON-WAY) へ 曲がりました "
+{?_I /(riders (/past)) WALK $dest(ON-WAY) /(at $from(ROUTE))}
 :: realize-only
 .
-"$org(NP) の $kind(KIND) を して います"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only familiar
-.
-"$org(NP) の $kind(KIND) です"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only colloquial
-.
-"$org(NP) の $kind(KIND)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only terse
-.
-"$org(NP) で $kind(KIND) を して おります"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only elaborated
-.
-"$kind(KIND) です"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+" $dest(OUT-OF) に 入りました "
+{?_I /(riders (/past)) WALK $dest(OUT-OF) /(at $from(ROUTE))}
 :: realize-only
 .
-"$kind(KIND)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
-:: realize-only terse
+" $from(OUT-OF) から 出ました "
+{?_I /(riders (/past)) go-to @nothing /(at $from(OUT-OF))}
+:: realize-only
+.
+" $dest(ROUTE) へ 曲がりました "
+{?_I /(riders (/past)) go-to $dest(ROUTE)}
+:: realize-only
+.
+" 家 に 帰りました "
+{?_I /(riders (/past)) go-to (o {?_I /pres home @o})}
+:: realize-only
 .

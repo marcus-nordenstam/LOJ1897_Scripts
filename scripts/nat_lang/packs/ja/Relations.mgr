@@ -1,43 +1,59 @@
 ; Relations.mgr - Japanese-pack kinship and attribute relations. Japanese splits a sibling by
-; birth order (兄 / 弟, 姉 / 妹), which the ontology's labels do not carry; each is read as the
-; plain label.
+; birth order (兄 / 弟, 姉 / 妹), which the ontology's labels do not carry: a brother is 男の兄弟, a
+; sister 姉妹.
 
 :PASSIVE-PNAME-REL
 "名前 は"               /pres name              .
 "名前 は"               /past name              .
 
-:PASSIVE-NUM-REL
-"年齢 は"               /past age               .
-
-:PASSIVE-REL
-"$rel(REL) は"          /pres $rel(REL)         .
-"$rel(REL) は"          /past $rel(REL)         .
-
+; Whom a man has: トムには兄弟がいますか.
 :RELP
-"兄弟"                  sibling                 .
-"両親"                  parent                  .
-"子供 たち"             child                   .
-"友達 たち"             friend                  .
+"兄弟"            sibling                 .
+"男 の 兄弟"        brother                 .
+"姉妹"            sister                  .
+"腹違い の 兄弟"      half-sibling            .
+"両親"            parent                  .
+"母親"            mother                  .
+"母"             mother                  .
+"父親"            father                  .
+"父"             father                  .
+"子供"            child                   .
+"子供 たち"         child                   .
+"息子"            son                     .
+"娘"             daughter                .
+"友達"            friend                  .
+"友人"            friend                  .
+"友達 たち"         friend                  .
+"知り合い"          acquaintance            .
+"愛人"            lover                   .
+"婚約者"           fiancee                 .
+"配偶者"           spouse                  .
+"夫"             husband                 .
+"妻"             wife                    .
 
 :REL
-"婚約者"                fiancee                 .
-"配偶者"                spouse                  .
-"夫"                    spouse                  .
-"妻"                    spouse                  .
-"母"                    mother                  .
-"お母さん"              mother                  .
-"母親"                  mother                  .
-"父"                    father                  .
-"お父さん"              father                  .
-"父親"                  father                  .
-"親"                    parent                  .
-"兄弟"                  sibling                 .
-"子供"                  child                   .
-"息子"                  child                   .
-"娘"                    child                   .
-"友人"                  friend                  .
-"友達"                  friend                  .
-"知り合い"              acquaintance            .
-"家"                    home                    .
-"性別"                  gender                  .
-"階級"                  class-situation         .
+"婚約者"           fiancee                 .
+"配偶者"           spouse                  .
+"夫"             husband                 .
+"妻"             wife                    .
+"母"             mother                  .
+"お母さん"          mother                  .
+"母親"            mother                  .
+"父"             father                  .
+"お父さん"          father                  .
+"父親"            father                  .
+"親"             parent                  .
+"兄弟"            sibling                 .
+"男 の 兄弟"        brother                 .
+"姉妹"            sister                  .
+"腹違い の 兄弟"      half-sibling            .
+"子供"            child                   .
+"息子"            son                     .
+"娘"             daughter                .
+"友人"            friend                  .
+"友達"            friend                  .
+"知り合い"          acquaintance            .
+"愛人"            lover                   .
+"家"             home                    .
+"性別"            gender                  .
+"階級"            class-situation         .
