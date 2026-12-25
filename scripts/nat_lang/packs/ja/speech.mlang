@@ -8,6 +8,7 @@ fuse-topic:    "は"
 fuse-and:      "で"
 list-two:      "と"
 list-final:    "、そして"
+run-two:       "、そして"
 list-sep:      "、"
 token-space:   ""
 sentence-case: no
