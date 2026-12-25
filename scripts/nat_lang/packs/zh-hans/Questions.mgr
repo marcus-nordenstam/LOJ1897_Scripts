@@ -26,7 +26,7 @@
 "[请|] 描述 [一下|] $who(Q-NP)"
 (looks-teller ?_I $who(Q-NP))
 .
-"$who(Q-NP) 长 [得|] 什么 [样|样子]"
+"$who(Q-NP) [长得|长] 什么 [样|样子]"
 (looks-teller ?_I $who(Q-NP))
 .
 
@@ -70,22 +70,22 @@
 "还 有 [谁|别人|其他 人] 在 [那儿|那里|场] [吗|]"
 (who-was-around ?_I ?_there ?_then @true)
 .
-"[您|你] [当时|] [在 那儿|] [看见|看到] 了 什么"
+"[您|你] [当时在 那儿|当时|在 那儿|] [看见了|看到 了] 什么"
 (what-seen ?_I ?_there ?_then)
 .
-"$who(Q-NP) $when(WHEN) [都|] [做|干] 了 [些|] 什么"
+"$who(Q-NP) $when(WHEN) [都|] [做了|干 了] [些|] 什么"
 (what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"$when(WHEN) $who(Q-NP) [都|] [做|干] 了 [些|] 什么"
+"$when(WHEN) $who(Q-NP) [都|] [做了|干 了] [些|] 什么"
 (what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"$who(Q-NP) [都|] [做|干] 了 [些|] 什么"
+"$who(Q-NP) [都|] [做了|干 了] [些|] 什么"
 (what-done ?_I $who(Q-NP) ?_then [])
 .
 "[后来|然后|接着] 发生 了 什么 [事|]"
 (what-next ?_you ?_then)
 .
-"[您|你] [后来|然后|接着] [做|干] 了 什么"
+"[您|你] [后来|然后|接着] [做了|干 了] 什么"
 (what-next ?_you ?_then)
 .
 "[发生|出] 了 什么 [事|]"
@@ -93,9 +93,6 @@
 .
 
 "[您|你] 叫 什么 [名字|]"
-(value <{?_you /pres name @o}>)
-.
-"[您|你] 的 名字 是 什么"
 (value <{?_you /pres name @o}>)
 .
 

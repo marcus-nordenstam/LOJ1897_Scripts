@@ -8,7 +8,7 @@
 
 "不 知道"               @unknown                .
 "说 不 准"              @unknown%               .
-"什么 也 没 有"         _                       .
+"什么 也 没有"          _                       .
 
 "$pname(PNAME)"
 (o $pname(PNAME))
@@ -19,23 +19,98 @@
 (o {@o /past name $pname(PNAME)})
 .
 
+"一 封 $kind(KIND|/(isa letter))"
+(o $kind(KIND|/(isa letter)))
+:: realize-only
+.
+"一 份 $kind(KIND|/(isa newspaper-document))"
+(o $kind(KIND|/(isa newspaper-document)))
+:: realize-only
+.
+"一 份 $kind(KIND|/(isa will))"
+(o $kind(KIND|/(isa will)))
+:: realize-only
+.
+"一 本 $kind(KIND|/(isa book))"
+(o $kind(KIND|/(isa book)))
+:: realize-only
+.
+"一 张 $kind(KIND|/(isa ferry-ticket))"
+(o $kind(KIND|/(isa ferry-ticket)))
+:: realize-only
+.
+"一 张 $kind(KIND|/(isa arrest-warrant))"
+(o $kind(KIND|/(isa arrest-warrant)))
+:: realize-only
+.
+"一 张 $kind(KIND|/(isa tryst-note))"
+(o $kind(KIND|/(isa tryst-note)))
+:: realize-only
+.
+"一把 $kind(KIND|/(isa firearm))"
+(o $kind(KIND|/(isa firearm)))
+:: realize-only
+.
+"一把 $kind(KIND|/(isa knife))"
+(o $kind(KIND|/(isa knife)))
+:: realize-only
+.
+"一把 $kind(KIND|/(isa axe))"
+(o $kind(KIND|/(isa axe)))
+:: realize-only
+.
+"一把 $kind(KIND|/(isa hammer))"
+(o $kind(KIND|/(isa hammer)))
+:: realize-only
+.
+"一把 $kind(KIND|/(isa pickaxe))"
+(o $kind(KIND|/(isa pickaxe)))
+:: realize-only
+.
+"一 根 $kind(KIND|/(isa rope))"
+(o $kind(KIND|/(isa rope)))
+:: realize-only
+.
+"一 根 $kind(KIND|/(isa club-weapon))"
+(o $kind(KIND|/(isa club-weapon)))
+:: realize-only
+.
+"一 枚 $kind(KIND|/(isa ring))"
+(o $kind(KIND|/(isa ring)))
+:: realize-only
+.
+"一 顶 $kind(KIND|/(isa hat))"
+(o $kind(KIND|/(isa hat)))
+:: realize-only
+.
+"一 件 $kind(KIND|/(isa coat))"
+(o $kind(KIND|/(isa coat)))
+:: realize-only
+.
+"一 条 $kind(KIND|/(isa dress))"
+(o $kind(KIND|/(isa dress)))
+:: realize-only
+.
+"一 盏 $kind(KIND|/(isa street-light))"
+(o $kind(KIND|/(isa street-light)))
+:: realize-only
+.
+"一 [封|份|本|张|根|枚|顶|件|条|盏|只|块|瓶|杯] $kind(KIND)"
+(o $kind(KIND))
+:: parse-only
+.
+"一把 $kind(KIND)"
+(o $kind(KIND))
+:: parse-only
+.
 "一个 $kind(KIND)"
 (o $kind(KIND))
 .
 
-"我 的 $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
-.
+; One told by what he does, "杀了汤姆的人": syntax.mrule's.
+:DEF-NP
 
-"[您|你] 的 $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
-.
-
-"$pname(PNAME) 的 $rel(REL)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
-.
-
-:NP = VARIABLE|PRONOUN|REG-NP|PNAME|KIND
+:NP = VARIABLE|PRONOUN|REG-NP|DEF-NP|PNAME|KIND
 
 :NP-PLUR
 "$np(NP)"                                          $np(NP)                                          .
@@ -65,6 +140,19 @@
 (o /known {$pname(PNAME) /ever $rel(REL) @o})
 .
 
+"一 [封|份|本|张|根|枚|顶|件|条|盏|只|块|瓶|杯] $kind(KIND)"
+(o $kind(KIND))
+:: parse-only
+.
+"一把 $kind(KIND)"
+(o $kind(KIND))
+:: parse-only
+.
+"一个 $kind(KIND)"
+(o $kind(KIND))
+:: parse-only
+.
+
 "那个 女人"
 (o /known human {@o /pres gender female})
 .
@@ -73,7 +161,7 @@
 (o /known human {@o /pres gender male})
 .
 
-:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
 
 :REG-NP
 
@@ -271,5 +359,205 @@ $kind(KIND)
 .
 "$part(KIND|/(form def)) 上 插 着 $weapon(KIND|/(form indef))"
 {(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
+:: realize-only
+.
+
+; A bare kind standing in a slot, said as one of its kind: "一封信" (syntax.mrule's `indefinite SLOT-KIND`).
+:SLOT-KIND
+
+"$kind(KIND|/(form def))"
+$kind(KIND)
+:: realize-only at-hand
+.
+"一个 人"
+human
+.
+; One of a kind takes its kind's measure word.
+"一 封 $kind(KIND|/(isa letter))"
+$kind(KIND|/(isa letter))
+.
+"一 份 $kind(KIND|/(isa newspaper-document))"
+$kind(KIND|/(isa newspaper-document))
+.
+"一 份 $kind(KIND|/(isa will))"
+$kind(KIND|/(isa will))
+.
+"一 本 $kind(KIND|/(isa book))"
+$kind(KIND|/(isa book))
+.
+"一 张 $kind(KIND|/(isa ferry-ticket))"
+$kind(KIND|/(isa ferry-ticket))
+.
+"一 张 $kind(KIND|/(isa arrest-warrant))"
+$kind(KIND|/(isa arrest-warrant))
+.
+"一 张 $kind(KIND|/(isa tryst-note))"
+$kind(KIND|/(isa tryst-note))
+.
+"一把 $kind(KIND|/(isa firearm))"
+$kind(KIND|/(isa firearm))
+.
+"一把 $kind(KIND|/(isa knife))"
+$kind(KIND|/(isa knife))
+.
+"一把 $kind(KIND|/(isa axe))"
+$kind(KIND|/(isa axe))
+.
+"一把 $kind(KIND|/(isa hammer))"
+$kind(KIND|/(isa hammer))
+.
+"一把 $kind(KIND|/(isa pickaxe))"
+$kind(KIND|/(isa pickaxe))
+.
+"一 根 $kind(KIND|/(isa rope))"
+$kind(KIND|/(isa rope))
+.
+"一 根 $kind(KIND|/(isa club-weapon))"
+$kind(KIND|/(isa club-weapon))
+.
+"一 枚 $kind(KIND|/(isa ring))"
+$kind(KIND|/(isa ring))
+.
+"一 顶 $kind(KIND|/(isa hat))"
+$kind(KIND|/(isa hat))
+.
+"一 件 $kind(KIND|/(isa coat))"
+$kind(KIND|/(isa coat))
+.
+"一 条 $kind(KIND|/(isa dress))"
+$kind(KIND|/(isa dress))
+.
+"一 盏 $kind(KIND|/(isa street-light))"
+$kind(KIND|/(isa street-light))
+.
+"$kind(KIND)"
+$kind(KIND)
+:: realize-only
+.
+
+; Where an act was done, said before its verb (syntax.mrule's `place IN-PLACE`).
+:IN-PLACE
+
+"在 家 里"
+(o {?_I /pres home @o})
+.
+"在 单位 里"
+(o {?_I /pres workplace @o})
+.
+"在 $where(ADDRESS) 的 $room(KIND)"
+(addr $where(ADDRESS) /(room $room(KIND)))
+.
+"在 $where(ADDRESS)"
+(addr $where(ADDRESS) /(room @nothing))
+.
+"在 $where(ADDRESS) 里"
+(addr $where(ADDRESS) /(place alley) /(room @nothing))
+:: realize-only
+.
+"在 $where(ADDRESS) 里"
+(addr $where(ADDRESS) /(place lane) /(room @nothing))
+:: realize-only
+.
+"在 $where(ADDRESS) 里"
+(addr $where(ADDRESS) /(place passage-way) /(room @nothing))
+:: realize-only
+.
+"在 $where(ADDRESS) 上"
+(addr $where(ADDRESS) /(place path) /(room @nothing))
+:: parse-only
+.
+"在 $where(ADDRESS) 上"
+(addr $where(ADDRESS) /(place road) /(room @nothing))
+:: realize-only
+.
+"在 $where(ADDRESS) 上"
+(addr $where(ADDRESS) /(place street) /(room @nothing))
+:: realize-only
+.
+"在 $where(ADDRESS) 上"
+(addr $where(ADDRESS) /(place row-way) /(room @nothing))
+:: realize-only
+.
+"在 $street(PNAME) 上"
+(addr /(street $street(PNAME)) /(number @nothing) /(place @nothing) /(place-name @nothing) /(room @nothing))
+:: realize-only
+.
+"在 $town(TOWN)"
+(addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing))
+.
+
+:OWN-HOME
+
+"家"
+(o {?_I /pres home @o})
+.
+
+; The possessor of a noun, "玛丽的母亲", "我的母亲" (syntax.mrule's `possessor NP`).
+:NP-POSS
+
+"我 [的|]"
+?_I
+.
+"[您|你] [的|]"
+?_you
+.
+"$person(NP) 的"
+$person(NP)
+.
+"他 [的|]"
+?_third-m
+.
+"她 [的|]"
+?_third-f
+.
+"他们 [的|]"
+?_third-s
+.
+
+; The possessor a question asks of: "您的母亲是谁".
+:POSS
+
+"我 [的|]"
+?_I
+.
+"[您|你] [的|]"
+?_you
+.
+"$person(Q-NP) 的"
+$person(Q-NP)
+.
+"他 [的|]"
+?_third-m
+.
+"她 [的|]"
+?_third-f
+.
+"他们 [的|]"
+?_third-s
+.
+
+; A post as its trade and the org that keeps it: "是印刷所的职员", "在印刷所当职员".
+:JOB-AT
+
+"$org(NP) 的 $kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+"$kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o job-id ?})
+:: realize-only
+.
+
+:JOB-UNDER
+
+"$org(NP) 当 $kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+
+:JOB-DONE
+
+"$org(NP) 做 $kind(KIND|/(isa job)) 的 工作"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
 :: realize-only
 .

@@ -97,7 +97,7 @@
 .
 
 
-"没 有 别人 了 。 我 只 看见 了 $who(NP)"
+"没有 别人 了 。 我 只 看见了 $who(NP)"
 (formulaic none-else $who(NP))
 :: realize-only
 .
