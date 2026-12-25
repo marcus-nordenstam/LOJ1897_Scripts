@@ -9,7 +9,7 @@
 @unknown
 .
 
-"Je n'en suis pas sûr"
+"Je ne en suis pas sûr"
 @unknown%
 .
 
@@ -21,9 +21,9 @@
 @false
 .
 
-" je m'appelle $pname(PNAME) "
+" je me appelle $pname(PNAME) "
 {?_I /(riders (/pres)) name $pname(PNAME)} .
-" je m'appelais $pname(PNAME) "
+" je me appelais $pname(PNAME) "
 {?_I /(riders (/past)) name $pname(PNAME)} .
 " vous vous appelez $pname(PNAME) "
 {?_you /(riders (/pres)) name $pname(PNAME)} .
@@ -62,10 +62,6 @@
 $form(FORM)
 .
 
-" $sub-np(NP) $verb(VERB|remonter) $route(ROUTE) vers $dest(NP) "
-{$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
-:: realize-only progressive
-.
 " $act(ST) ++, $first(SCENE) "
 (formulaic with-scene $act(ST) $first(SCENE))
 :: realize-only
@@ -74,12 +70,16 @@ $form(FORM)
 (formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
-" $sub-np(NP) $verb(VERB|remonter) $route(ROUTE) pour $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
-:: realize-only progressive
+" je suis venu vous voir ++, pour $act(INF) "
+(formulaic in-order-to {?_I /past go-to ?_you talk-distance} $act(INF))
+:: realize-only
 .
 " je suis venu vous voir ++, pour $purpose(PURPOSE) "
 (formulaic in-order-to {?_I /past go-to ?_you talk-distance} $purpose(PURPOSE))
+:: realize-only
+.
+" $walk(ST) pour $act(INF) "
+(formulaic in-order-to $walk(ST) $act(INF))
 :: realize-only
 .
 " $walk(ST) pour $purpose(PURPOSE) "

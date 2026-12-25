@@ -93,51 +93,51 @@
 (who-was-around ?_I ?_there ?_then @false)
 :: parse-only
 .
-"qui d'autre était là"
+"qui de autre était là"
 (who-was-around ?_I ?_there ?_then @true)
 .
-"[il y avait qui d'autre|qui y avait-il d'autre] [là|]"
-(who-was-around ?_I ?_there ?_then @true)
-:: parse-only
-.
-"qui d'autre était [présent|sur place]"
+"[il y avait qui de autre|qui y avait-il de autre] [là|]"
 (who-was-around ?_I ?_there ?_then @true)
 :: parse-only
 .
-"[il y avait quelqu'un d'autre|y avait-il quelqu'un d'autre] [là|]"
+"qui de autre était [présent|sur place]"
 (who-was-around ?_I ?_there ?_then @true)
 :: parse-only
 .
-"qu'avez-vous vu [là|]"
+"[il y avait quelqu'un de autre|y avait-il quelqu'un de autre] [là|]"
+(who-was-around ?_I ?_there ?_then @true)
+:: parse-only
+.
+"que avez-vous vu [là|]"
 (what-seen ?_I ?_there ?_then)
 .
-"qu'avez-vous fait $when(WHEN)"
+"que avez-vous fait $when(WHEN)"
 (what-done ?_I ?_you $when(WHEN) [])
 .
-"[qu'est-ce que vous avez fait|vous avez fait quoi] $when(WHEN)"
+"[que est-ce que vous avez fait|vous avez fait quoi] $when(WHEN)"
 (what-done ?_I ?_you $when(WHEN) [])
 :: parse-only
 .
-"qu'a fait $who(Q-NP) $when(WHEN)"
+"que a fait $who(Q-NP) $when(WHEN)"
 (what-done ?_I $who(Q-NP) $when(WHEN) [])
 .
-"qu'avez-vous fait"
+"que avez-vous fait"
 (what-done ?_I ?_you ?_then [])
 .
-"qu'a fait $who(Q-NP)"
+"que a fait $who(Q-NP)"
 (what-done ?_I $who(Q-NP) ?_then [])
 .
 "que s'est-il passé ensuite"
 (what-next ?_you ?_then)
 .
-"[et ensuite|et après|qu'est-ce qui s'est passé ensuite|qu'avez-vous fait ensuite]"
+"[et ensuite|et après|que est-ce qui s'est passé ensuite|que avez-vous fait ensuite]"
 (what-next ?_you ?_then)
 :: parse-only
 .
 "que s'est-il passé"
 (what-happened ?_I ?_then)
 .
-"[qu'est-ce qui s'est passé|qu'est-ce qui est arrivé|que s'est-il passé exactement]"
+"[que est-ce qui s'est passé|que est-ce qui est arrivé|que s'est-il passé exactement]"
 (what-happened ?_I ?_then)
 :: parse-only
 .
@@ -145,7 +145,7 @@
 "comment vous appelez-vous"
 (value <{?_you /pres name @o}>)
 .
-"[quel est votre nom|vous vous appelez comment|votre nom|comment tu t'appelles]"
+"[quel est votre nom|vous vous appelez comment|votre nom|comment tu te appelles]"
 (value <{?_you /pres name @o}>)
 :: parse-only
 .

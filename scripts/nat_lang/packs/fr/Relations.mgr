@@ -82,16 +82,16 @@
 :REL-DEF
 "la fiancée"            fiancee                 .
 "le conjoint"           spouse                  .
-"[l'époux|l'épouse|le mari|la femme]" spouse    :: parse-only .
+"[le époux|le épouse|le mari|la femme]" spouse    :: parse-only .
 "la mère"               mother                  .
 "le père"               father                  .
 "le parent"             parent                  .
 "le frère"              sibling                 .
 "la sœur"               sibling                 :: parse-only .
-"l'enfant"              child                   .
+"le enfant"              child                   .
 "[le fils|la fille]"    child                   :: parse-only .
-"l'ami"                 friend                  .
-"l'amie"                friend                  :: parse-only .
+"le ami"                 friend                  .
+"le amie"                friend                  :: parse-only .
 "la connaissance"       acquaintance            .
 "le voisin"             neighbour               .
 "la voisine"            neighbour               :: parse-only .
