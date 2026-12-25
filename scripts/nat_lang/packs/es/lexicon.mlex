@@ -1,0 +1,412 @@
+; lexicon.mlex - Spanish words laid onto the fields of an ontology label, read by every clause rule of
+; syntax.mrule (format: en/lexicon.mlex).
+; A verb of a person has three entries. The one that holds "a" as a particle says a named man, before the
+; others for its class, and "a nadie"; the headed one says any other man, reads one named and is asked by
+; "a quién"; the bare one is what a pronoun before the verb is laid over, "lo mató", and says a thing,
+; "encontró un cuchillo". A verb of a preposition has the first two.
+
+; A man's work, and his money.
+verb trabajar {job}  subj:subject  como:target:KIND/job
+verb ser {job}  subj:subject  obj:target:KIND/job  :: terse
+verb trabajar {job}  subj:subject  como:target:JOB-AT  :: realize-only elaborated
+verb ser {job}  subj:subject  obj:target:JOB-AT  :: realize-only
+verb tener "deudas con" {owe}  subj:subject  obj:target:PERSON/^human
+verb tener "deudas" {owe}  subj:subject  con:target
+verb deber {owe}  subj:subject  adv:"le"  (obj:"dinero")  a:target  :: untold
+verb deber {owe}  subj:subject  (obj2:"dinero")  a:target  :: parse-only
+verb deber {owe}  subj:subject  obj:target  (obj2:"dinero")  :: parse-only
+verb tener {owe=?}  subj:subject  obj:"deudas"
+
+; What a man thinks of another.
+verb apreciar "a" {like|adore}  subj:subject  obj:target:PERSON/^human
+verb apreciar {like|adore}  subj:subject  a:target/^human
+verb apreciar {like|adore}  subj:subject  obj:target
+verb adorar "a" {adore}  subj:subject  obj:target:PERSON/^human
+verb adorar {adore}  subj:subject  a:target/^human
+verb adorar {adore}  subj:subject  obj:target
+verb sentir "antipatía por" {dislike|detest}  subj:subject  obj:target:PERSON/^human
+verb sentir "antipatía" {dislike|detest}  subj:subject  por:target
+verb odiar "a" {detest}  subj:subject  obj:target:PERSON/^human
+verb odiar {detest}  subj:subject  a:target/^human
+verb odiar {detest}  subj:subject  obj:target
+verb detestar {dislike|detest}  subj:subject  a:target  :: parse-only
+verb detestar {dislike|detest}  subj:subject  obj:target  :: parse-only
+verb admirar "a" {admire|revere}  subj:subject  obj:target:PERSON/^human
+verb admirar {admire|revere}  subj:subject  a:target/^human
+verb admirar {admire|revere}  subj:subject  obj:target
+verb venerar "a" {revere}  subj:subject  obj:target:PERSON/^human
+verb venerar {revere}  subj:subject  a:target/^human
+verb venerar {revere}  subj:subject  obj:target
+verb desdeñar "a" {disdain|despise}  subj:subject  obj:target:PERSON/^human
+verb desdeñar {disdain|despise}  subj:subject  a:target/^human
+verb desdeñar {disdain|despise}  subj:subject  obj:target
+verb despreciar "a" {despise}  subj:subject  obj:target:PERSON/^human
+verb despreciar {despise}  subj:subject  a:target/^human
+verb despreciar {despise}  subj:subject  obj:target
+verb confiar "en" {trust|rely}  subj:subject  obj:target:PERSON/^human
+verb confiar {trust|rely}  subj:subject  en:target
+verb contar "con" {rely}  subj:subject  obj:target:PERSON/^human
+verb contar {rely}  subj:subject  con:target
+verb desconfiar "de" {distrust|mistrust}  subj:subject  obj:target:PERSON/^human
+verb desconfiar {distrust|mistrust}  subj:subject  de:target
+verb recelar "de" {mistrust}  subj:subject  obj:target:PERSON/^human
+verb recelar {mistrust}  subj:subject  de:target
+verb querer "a" {cherish|love}  subj:subject  obj:target:PERSON/^human
+verb querer {cherish|love}  subj:subject  a:target/^human
+verb querer {cherish|love}  subj:subject  obj:target
+verb amar "a" {love}  subj:subject  obj:target:PERSON/^human
+verb amar {love}  subj:subject  a:target/^human
+verb amar {love}  subj:subject  obj:target
+verb suspirar "por" {fancy}  subj:subject  obj:target:PERSON/^human
+verb suspirar {fancy}  subj:subject  por:target
+verb sospechar "de" {suspect}  subj:subject  obj:target:PERSON/^human
+verb sospechar {suspect}  subj:subject  de:target
+verb sentir "rencor hacia" {begrudge}  subj:subject  obj:target:PERSON/^human
+verb sentir "rencor" {begrudge}  subj:subject  hacia:target
+verb tener "amistad con" {friend}  subj:subject  obj:target:PERSON/^human
+verb tener "amistad" {friend}  subj:subject  con:target
+verb tener "amistad íntima con" {close-friend}  subj:subject  obj:target:PERSON/^human
+verb tener "amistad íntima" {close-friend}  subj:subject  con:target
+verb conocer "a" {acquaintance}  subj:subject  obj:target:PERSON/^human
+verb conocer {acquaintance}  subj:subject  a:target/^human
+verb conocer {acquaintance}  subj:subject  obj:target
+verb vivir "cerca de" {neighbour}  subj:subject  obj:target:PERSON/^human
+verb vivir "cerca" {neighbour}  subj:subject  de:target  :: unasked
+verb vivir "cerca" {neighbour}  subj:subject  de:target  :: parse-only untold undenied
+verb tener "amores con" {lover}  subj:subject  obj:target:PERSON/^human
+verb tener "amores" {lover}  subj:subject  con:target
+verb contraer "matrimonio con" {spouse}  subj:subject  obj:target:PERSON/^human  :: now
+verb contraer "matrimonio" {spouse}  subj:subject  con:target  :: now
+verb tener "compromiso de matrimonio con" {fiancee}  subj:subject  obj:target:PERSON/^human
+verb tener "compromiso de matrimonio" {fiancee}  subj:subject  con:target
+verb estar "[prometido|prometida]" {fiancee}  subj:subject  (con:target)  :: parse-only
+verb estar "[casado|casada]" {spouse}  subj:subject  (con:target)  :: parse-only
+verb estar "de aprendiz con" {master}  subj:subject  obj:target:PERSON/^human
+verb estar "de aprendiz" {master}  subj:subject  con:target
+verb poseer {own}  subj:subject  obj:target
+verb pertenecer {member-of}  subj:subject  a:target
+verb estudiar {study}  subj:subject  obj:target:KIND/academic-field
+verb estudiar {study=?}  subj:subject  obj:"nada"  :: untold unasked
+verb heredar {inherit}  subj:subject  obj:target  de:auxiliary
+
+; Nothing at all, and something, of what is no person.
+verb poseer {own=?}  subj:subject  obj:"algo"  :: undenied
+verb poseer {own=?}  subj:subject  obj:"nada"  :: untold unasked
+verb leer {READ=?}  subj:subject  obj:"algo"  :: deed undenied
+verb leer {READ=?}  subj:subject  obj:"nada"  :: deed untold unasked
+verb escribir {WRITE=?}  subj:subject  obj:"algo"  :: deed undenied
+verb escribir {WRITE=?}  subj:subject  obj:"nada"  :: deed untold unasked
+verb encender {LIGHT=?}  subj:subject  obj:"algo"  :: deed undenied
+verb encender {LIGHT=?}  subj:subject  obj:"nada"  :: deed untold unasked
+verb abrir {OPEN=?}  subj:subject  obj:"algo"  :: deed undenied
+verb abrir {OPEN=?}  subj:subject  obj:"nada"  :: deed untold unasked
+verb cerrar {CLOSE=?}  subj:subject  obj:"algo"  :: deed undenied
+verb cerrar {CLOSE=?}  subj:subject  obj:"nada"  :: deed untold unasked
+verb beber {DRINK=?}  subj:subject  obj:"algo"  :: deed undenied
+verb beber {DRINK=?}  subj:subject  obj:"nada"  :: deed untold unasked
+verb comer {EAT=?}  subj:subject  obj:"algo"  :: deed undenied
+verb comer {EAT=?}  subj:subject  obj:"nada"  :: deed untold unasked
+verb pertenecer "a nada" {member-of=?}  subj:subject  :: untold unasked
+verb estar "de aprendiz" {master=?}  subj:subject  :: untold unasked
+verb contraer "matrimonio" {spouse=?}  subj:subject  :: untold unasked
+
+; His kin and ties. The noun alone follows "mi" and "su"; with its article, laid as a predicate, it stands
+; before "de": "mi madre es Ada", "la madre de Tom es Ada".
+noun "$rel(REL)" {$rel(REL)}  subj:subject  obj:target:NP/^human
+noun "$rel(REL)" {$rel(REL)}  subj:subject  obj:target/^human  :: untold undenied
+pred "$rel(REL-DEF)" {$rel(REL-DEF)}  subj:subject  obj:target/^human
+noun casa {home}  subj:subject  obj:target  :: untold undenied unasked
+pred "la casa" {home}  subj:subject  obj:target  :: untold undenied unasked
+noun nombre {name}  subj:subject  obj:target  :: value
+pred "el nombre" {name}  subj:subject  obj:target  :: value
+noun nacionalidad {nationality}  subj:subject  obj:target  :: value
+pred "la nacionalidad" {nationality}  subj:subject  obj:target  :: value
+noun edad {age}  subj:subject  obj:target  :: value
+pred "la edad" {age}  subj:subject  obj:target  :: value
+
+; What he feels, and of whom.
+verb sentir "afecto" {emotion=affection}  subj:subject  (por:auxiliary)
+verb sentir "alegría" {emotion=joy}  subj:subject  (por:auxiliary)
+verb sentir "tristeza" {emotion=grief}  subj:subject  (por:auxiliary)
+verb sentir "pesar" {emotion=sorrow}  subj:subject  (por:auxiliary)
+verb sentir "angustia" {emotion=anguish}  subj:subject  (por:auxiliary)
+verb sentir "enojo" {emotion=anger}  subj:subject  (contra:auxiliary)
+verb sentir "furia" {emotion=fury}  subj:subject  (contra:auxiliary)
+verb sentir "irritación" {emotion=irritation}  subj:subject  (contra:auxiliary)
+verb tener "miedo" {emotion=fear}  subj:subject  (de:auxiliary)
+verb sentir "horror" {emotion=horror}  subj:subject  (ante:auxiliary)
+verb sentir "inquietud" {emotion=anxiety}  subj:subject  (por:auxiliary)
+verb sentir "aprensión" {emotion=apprehension}  subj:subject  (hacia:auxiliary)
+verb sentir "orgullo" {emotion=pride}  subj:subject  (por:auxiliary)
+verb tener "esperanzas" {emotion=hope}  subj:subject  (en:auxiliary)
+verb sentir "sorpresa" {emotion=surprise}  subj:subject  (ante:auxiliary)
+verb sentir "alivio" {emotion=relief}  subj:subject  (por:auxiliary)
+verb sentir "gratitud" {emotion=gratitude}  subj:subject  (hacia:auxiliary)
+verb tener "celos" {emotion=jealousy}  subj:subject  (de:auxiliary)
+verb tener "envidia" {emotion=envy}  subj:subject  (de:auxiliary)
+verb sentir "resentimiento" {emotion=rancour}  subj:subject  (hacia:auxiliary)
+verb sentir "asco" {emotion=disgust}  subj:subject  (por:auxiliary)
+verb sentir "desprecio" {emotion=contempt}  subj:subject  (por:auxiliary)
+verb sentir "compasión" {emotion=sympathy}  subj:subject  (por:auxiliary)
+verb sentir "vergüenza" {emotion=shame}  subj:subject  (por:auxiliary)
+verb sentir "arrepentimiento" {emotion=regret}  subj:subject  (por:auxiliary)
+verb tener "remordimientos" {emotion=remorse}  subj:subject  (por:auxiliary)
+verb sentir "añoranza" {emotion=pining}  subj:subject  (por:auxiliary)
+verb llorar {emotion=grief}  subj:subject  por:auxiliary  :: parse-only
+verb estar "[triste|afligido|afligida]" {emotion=grief}  subj:subject  :: parse-only
+verb estar "[alegre|contento|contenta]" {emotion=joy}  subj:subject  :: parse-only
+verb estar "[enojado|enojada|enfadado|enfadada]" {emotion=anger}  subj:subject  (con:auxiliary)  :: parse-only
+verb tener "interés" {interest}  subj:subject  por:target:DOMAIN
+
+; What he is.
+verb ser {nationality}  subj:subject  obj:target:KIND/nationality
+verb ser {height}  subj:subject  obj:target:KIND/height
+verb ser {girth}  subj:subject  obj:target:KIND/girth
+verb ser {appearance}  subj:subject  obj:target:KIND/appearance
+verb ser "de clase" {class-situation}  subj:subject  obj:target:KIND/class-situation
+verb estar {alertness}  subj:subject  obj:target:KIND/alertness
+verb estar {health-situation}  subj:subject  obj:target:KIND/health-situation
+verb andar {gait}  subj:subject  obj:target:KIND/gait
+verb tener {age}  subj:subject  obj:target:NUM  tail:"años"
+verb seguir "con vida" {condition=alive}  subj:subject
+verb fallecer {condition=dead}  subj:subject  :: now
+verb estar "[muerto|muerta]" {condition=dead}  subj:subject  :: parse-only
+verb ser "un hombre" {gender=male}  subj:subject
+verb ser "una mujer" {gender=female}  subj:subject
+verb vivir {home}  subj:subject  en:target  :: unasked
+verb estar {be=_}  subj:subject  obj:place:AT-PLACE  :: unasked
+
+; Asked by the asked slot's own word: "dónde vive usted", "cuántos años tiene Tom".
+verb vivir {home}  subj:subject  obj:target?dónde
+verb tener {age}  subj:subject  obj:target?"cuántos años"
+verb ser {nationality}  subj:subject  obj:target?"de dónde"
+verb nacer {birth-date}  subj:subject  obj:target?cuándo  :: now
+verb morir {death-date}  subj:subject  obj:target?cuándo  :: now
+verb trabajar "value (what-job subject)"  subj:subject  obj:target?"en qué"  :: present
+verb poseer {own}  subj:subject  obj:target?qué
+verb leer {READ}  subj:subject  obj:target?qué  :: deed
+verb escribir {WRITE}  subj:subject  obj:target?qué  :: deed
+verb encender {LIGHT}  subj:subject  obj:target?qué  :: deed
+verb abrir {OPEN}  subj:subject  obj:target?qué  :: deed
+verb cerrar {CLOSE}  subj:subject  obj:target?qué  :: deed
+verb beber {DRINK}  subj:subject  obj:target?qué  :: deed
+verb comer {EAT}  subj:subject  obj:target?qué  :: deed
+
+; Deeds.
+verb matar "a" {kill}  subj:subject  obj:target:PERSON/^human  :: deed
+verb matar {kill}  subj:subject  a:target/^human  :: deed
+verb matar {kill}  subj:subject  obj:target  :: deed
+verb desenmascarar "a" {expose}  subj:subject  obj:target:PERSON/^human  :: deed
+verb desenmascarar {expose}  subj:subject  a:target/^human  :: deed
+verb desenmascarar {expose}  subj:subject  obj:target  :: deed
+verb estrangular "a" {strangle}  subj:subject  obj:target:PERSON/^human  :: deed
+verb estrangular {strangle}  subj:subject  a:target/^human  :: deed
+verb estrangular {strangle}  subj:subject  obj:target  :: deed
+verb sobornar "a" {bribe}  subj:subject  obj:target:PERSON/^human  :: deed
+verb sobornar {bribe}  subj:subject  a:target/^human  :: deed
+verb sobornar {bribe}  subj:subject  obj:target  :: deed
+verb coaccionar "a" {coerce}  subj:subject  obj:target:PERSON/^human  :: deed
+verb coaccionar {coerce}  subj:subject  a:target/^human  :: deed
+verb coaccionar {coerce}  subj:subject  obj:target  :: deed
+verb denunciar "a" {denounce}  subj:subject  obj:target:PERSON/^human  :: deed
+verb denunciar {denounce}  subj:subject  a:target/^human  :: deed
+verb denunciar {denounce}  subj:subject  obj:target  :: deed
+verb humillar "a" {humiliate}  subj:subject  obj:target:PERSON/^human  :: deed
+verb humillar {humiliate}  subj:subject  a:target/^human  :: deed
+verb humillar {humiliate}  subj:subject  obj:target  :: deed
+verb herir "a" {hurt}  subj:subject  obj:target:PERSON/^human  :: deed
+verb herir {hurt}  subj:subject  a:target/^human  :: deed
+verb herir {hurt}  subj:subject  obj:target  :: deed
+verb seducir "a" {seduce}  subj:subject  obj:target:PERSON/^human  :: deed
+verb seducir {seduce}  subj:subject  a:target/^human  :: deed
+verb seducir {seduce}  subj:subject  obj:target  :: deed
+verb asesinar {kill}  subj:subject  a:target  :: deed parse-only
+verb asesinar {kill}  subj:subject  obj:target  :: deed parse-only
+verb disparar "contra" {shoot}  subj:subject  obj:target:PERSON/^human  :: deed
+verb disparar {shoot}  subj:subject  contra:target  :: deed
+verb pagar "a" {pay}  subj:subject  obj:target:PERSON/^human  :: deed
+verb pagar {pay}  subj:subject  a:target/^human  :: deed
+verb pagar {pay}  subj:subject  obj:target  :: deed
+verb robar {steal}  subj:subject  adv:"le"  obj:auxiliary  a:target  :: deed realize-only
+verb robar {steal}  subj:subject  adv:"le"  obj:auxiliary:SLOT-KIND  a:target  :: deed parse-only
+verb robar {steal}  subj:subject  adv:"le"  a:target  :: deed
+verb robar "a alguien" {steal=?}  subj:subject  adv:"le"  :: deed undenied
+verb robar "a nadie" {steal=?}  subj:subject  adv:"le"  :: deed untold unasked
+verb robar {steal}  subj:subject  (obj:auxiliary:SLOT-KIND)  a:target  :: deed parse-only
+verb robar {steal}  subj:subject  obj:target  :: deed parse-only
+verb robar {steal}  subj:subject  obj:target  obj2:auxiliary:SLOT-KIND  :: deed parse-only
+verb escribir {WRITE}  subj:subject  (obj:target)  :: deed
+verb leer {READ}  subj:subject  (obj:target)  :: deed
+verb beber {DRINK}  subj:subject  (obj:target)  :: deed
+verb comer {EAT}  subj:subject  (obj:target)  :: deed
+verb escribir {WRITE}  subj:subject  obj:target:THING-KIND  :: deed parse-only untold undenied
+verb leer {READ}  subj:subject  obj:target:THING-KIND  :: deed parse-only untold undenied
+verb beber {DRINK}  subj:subject  obj:target:THING-KIND  :: deed parse-only untold undenied
+verb comer {EAT}  subj:subject  obj:target:THING-KIND  :: deed parse-only untold undenied
+verb encender {LIGHT}  subj:subject  obj:target:THING-KIND  :: deed parse-only untold undenied
+verb abrir {OPEN}  subj:subject  obj:target:THING-KIND  :: deed parse-only untold undenied
+verb cerrar {CLOSE}  subj:subject  obj:target:THING-KIND  :: deed parse-only untold undenied
+verb poseer {own}  subj:subject  obj:target:THING-KIND  :: parse-only untold undenied
+verb encender {LIGHT}  subj:subject  obj:target  :: deed
+verb abrir {OPEN}  subj:subject  obj:target  :: deed
+verb cerrar {CLOSE}  subj:subject  obj:target  :: deed
+verb encender "el farol" {LIGHT}  subj:subject  de:place:OUT-OF  unsaid:target  :: deed realize-only
+verb morir {DIE}  subj:subject  :: deed unsaid-target
+verb tener "la intención" {intent}  subj:subject  de:target:INF  :: unasked
+
+; A man come upon, and the walks a man is seen on.
+verb encontrar "a" {DISCOVER}  subj:subject  obj:target:PERSON/^human  :: deed
+verb encontrar {DISCOVER}  subj:subject  a:target/^human  :: deed
+verb encontrar {DISCOVER}  subj:subject  obj:target  :: deed
+verb encontrar {DISCOVER}  subj:subject  obj:target:BODY-NP  :: deed realize-only unasked
+verb dar "con" {DISCOVER}  subj:subject  obj:target:PERSON/^human  :: deed elaborated
+verb dar {DISCOVER}  subj:subject  con:target  :: deed elaborated
+verb haber-impersonal {DISCOVER}  subj:"allí"  obj:target  unsaid:subject  :: deed realize-only colloquial
+verb salir {WALK}  subj:subject  de:place:OUT-OF  a:target:ROUTE  :: realize-only
+verb doblar {WALK}  subj:subject  por:target:ON-WAY  unsaid:place:ROUTE  :: realize-only
+verb torcer {WALK}  subj:subject  por:target:ON-WAY  unsaid:place:ROUTE  :: realize-only colloquial
+verb entrar {WALK}  subj:subject  en:target:OUT-OF  unsaid:place:ROUTE  :: realize-only
+verb acudir {go-to==talk-distance}  subj:subject  a:target  :: deed
+verb salir {go-to}  subj:subject  de:place:OUT-OF  :: realize-only
+verb doblar {go-to}  subj:subject  por:target:ROUTE  :: realize-only
+verb ir {go-to}  subj:subject  obj:target:OWN-HOME
+verb ir {go-to}  subj:subject  a:target
+verb venir "subiendo" {go-to}  subj:subject  por:place:ROUTE  unsaid:target  :: going realize-only
+
+; Tasks: an act said in its own words, its target unsaid.
+verb alquilar "una propiedad" {LET}  subj:subject  :: deed unsaid-target
+verb aceptar "un empleo" {accept-job-offer}  subj:subject  :: deed unasked unsaid-target
+verb conseguir "algo" {acquire}  subj:subject  :: deed unasked unsaid-target undenied
+verb conseguir "nada" {acquire}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb solicitar "un empleo" {apply-for}  subj:subject  :: deed unasked unsaid-target
+verb arreglar "una boda" {arrange-match}  subj:subject  :: deed unasked unsaid-target
+verb asistir "a una celebración" {attend}  subj:subject  :: deed unasked unsaid-target
+verb ir "a misa" {attend-church-service}  subj:subject  :: deed unsaid-target
+verb apostar "dinero" {back}  subj:subject  :: deed unasked unsaid-target
+verb romper "con alguien" {break-off}  subj:subject  :: deed unasked unsaid-target undenied
+verb romper "con nadie" {break-off}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb sobornar "a alguien" {bribe}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb sobornar "a nadie" {bribe}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb enterrar "a los muertos" {bury}  subj:subject  :: deed unasked unsaid-target
+verb ir "de compras" {buy}  subj:subject  :: deed unasked unsaid-target
+verb llevar "cosas a casa" {carry-home}  subj:subject  :: deed unasked unsaid-target
+verb visitar "a alguien" {catch-up}  subj:subject  :: deed unasked unsaid-target undenied
+verb visitar "a nadie" {catch-up}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb coaccionar "a alguien" {coerce}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb coaccionar "a nadie" {coerce}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb recoger "las solicitudes" {collect-applications}  subj:subject  :: deed unasked unsaid-target
+verb escribir "una carta" {confess-letter}  subj:subject  :: deed realize-only unasked unsaid-target
+verb averiguar "algo" {find-out}  subj:subject  :: deed unasked unsaid-target undenied
+verb averiguar "nada" {find-out}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb coquetear "con alguien" {flirt}  subj:subject  :: deed unsaid-target undenied
+verb coquetear "con nadie" {flirt}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb trabar "conocimiento con alguien" {get-acquainted}  subj:subject  :: deed unasked unsaid-target undenied
+verb trabar "conocimiento con nadie" {get-acquainted}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb buscar "trabajo" {get-job}  subj:subject  :: deed unasked unsaid-target
+verb dar "a luz" {give-birth}  subj:subject  :: deed unsaid-target
+verb hacer "preguntas" {inquire}  subj:subject  :: deed unasked unsaid-target
+verb presentar "a unos conocidos" {introduce}  subj:subject  :: deed unasked unsaid-target
+verb matar "a alguien" {kill}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb matar "a nadie" {kill}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb hablar "con alguien" {attend-talk}  subj:subject  :: deed unasked unsaid-target undenied
+verb hablar "con nadie" {attend-talk}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb llevar "a un difunto" {convey-corpse}  subj:subject  :: deed unasked unsaid-target
+verb pasar "de largo" {cross}  subj:subject  :: deed unsaid-target
+verb denunciar "a alguien" {denounce}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb denunciar "a nadie" {denounce}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb arreglar "la herencia" {disinherit}  subj:subject  :: deed unsaid-target
+verb despedir "a un hombre" {dismiss}  subj:subject  :: deed unasked unsaid-target
+verb obtener "el divorcio" {divorce}  subj:subject  :: deed unsaid-target
+verb redactar "un veredicto" {draft-verdict}  subj:subject  :: deed unasked unsaid-target
+verb comer {eat}  subj:subject  :: deed realize-only unasked unsaid-target
+verb abandonar "el país" {emigrate}  subj:subject  :: deed unsaid-target
+verb entrar "en un edificio" {enter-building}  subj:subject  :: deed unasked unsaid-target
+verb entrar {enter-room}  subj:subject  :: deed realize-only unasked unsaid-target
+verb entrar {enter-room-kind}  subj:subject  :: deed realize-only unasked unsaid-target
+verb desenmascarar "a alguien" {expose}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb desenmascarar "a nadie" {expose}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb andar-pret "a golpes con alguien" {fight}  subj:subject  :: deed unsaid-target undenied
+verb andar-pret "a golpes con nadie" {fight}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb buscar "un sitio" {find-building}  subj:subject  :: deed unasked unsaid-target
+verb buscar "a alguien" {find-person}  subj:subject  :: deed unasked unsaid-target undenied
+verb buscar "a nadie" {find-person}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb buscar "una habitación" {find-room}  subj:subject  :: deed unasked unsaid-target
+verb buscar "algo" {find-thing}  subj:subject  :: deed unasked unsaid-target undenied
+verb buscar "nada" {find-thing}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb jugar "por dinero" {gamble}  subj:subject  :: deed unsaid-target
+verb recoger "algo" {get}  subj:subject  :: deed unasked unsaid-target undenied
+verb recoger "nada" {get}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb entregar "algo" {give}  subj:subject  :: deed unasked unsaid-target undenied
+verb entregar "nada" {give}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb llevar "limosna a la iglesia" {give-charity}  subj:subject  :: deed unasked unsaid-target
+verb tomar "algo en la taberna" {go-drink}  subj:subject  :: deed unsaid-target undenied
+verb tomar "nada en la taberna" {go-drink}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb partir {go-to}  subj:subject  :: deed unasked unsaid-target
+verb ir "a la cama" {go-to-bed}  subj:subject  :: deed unsaid-target
+verb saludar "a alguien" {hail}  subj:subject  :: deed unasked unsaid-target undenied
+verb saludar "a nadie" {hail}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb contratar "a un hombre" {hire-applicant}  subj:subject  :: deed unasked unsaid-target
+verb contratar "a un asesino" {hire-assassin}  subj:subject  :: deed unsaid-target
+verb contratar "a alguien para conseguir algo" {hire-procure}  subj:subject  :: deed unasked unsaid-target undenied
+verb contratar "a nadie para conseguir nada" {hire-procure}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb humillar "a alguien" {humiliate}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb humillar "a nadie" {humiliate}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb herir "a alguien" {hurt}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb herir "a nadie" {hurt}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb invitar "a un huésped" {invite-guest}  subj:subject  :: deed unasked unsaid-target
+verb hacer "la matrícula" {matriculate}  subj:subject  :: deed unasked unsaid-target
+verb abrir "la tienda" {open-till}  subj:subject  :: deed unasked unsaid-target
+verb pagar "una deuda" {pay}  subj:subject  :: deed unasked unsaid-target
+verb organizar "una reunión" {plan-occasion}  subj:subject  :: deed unasked unsaid-target
+verb guardar "dinero" {pocket-coins}  subj:subject  :: deed unasked unsaid-target
+verb poner "un anuncio" {post-ad}  subj:subject  :: deed unasked unsaid-target
+verb escribir "una solicitud" {prepare-application}  subj:subject  :: deed unasked unsaid-target
+verb atender "al personal" {promote-staff}  subj:subject  :: deed unasked unsaid-target
+verb pedir "matrimonio" {propose-marriage}  subj:subject  :: deed unsaid-target
+verb abastecer "la tienda" {provision}  subj:subject  :: deed unasked unsaid-target
+verb guardar "algo" {put}  subj:subject  :: deed unasked unsaid-target undenied
+verb guardar "nada" {put}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb hacer "cosas en casa" {putter}  subj:subject  :: deed unasked unsaid-target
+verb leer {read-at}  subj:subject  :: deed realize-only unasked unsaid-target
+verb leer "un papel" {read-doc}  subj:subject  :: deed unasked unsaid-target
+verb leer "el tablón de anuncios" {read-job-board}  subj:subject  :: deed unasked unsaid-target
+verb leer "el correo" {read-mail}  subj:subject  :: deed unasked unsaid-target
+verb recibir "a alguien" {receive}  subj:subject  :: deed unasked unsaid-target undenied
+verb recibir "a nadie" {receive}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb contratar "gente" {recruit-staff}  subj:subject  :: deed unasked unsaid-target
+verb quitar "un anuncio" {remove-ad}  subj:subject  :: deed unasked unsaid-target
+verb denunciar "un crimen" {report-crime}  subj:subject  :: deed unsaid-target
+verb contestar "a alguien" {respond}  subj:subject  :: deed unasked unsaid-target undenied
+verb contestar "a nadie" {respond}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb descansar {rest}  subj:subject  :: deed unsaid-target
+verb dejar "el trabajo" {retire}  subj:subject  :: deed unsaid-target
+verb decir "adiós" {say-goodbye}  subj:subject  :: deed unasked unsaid-target
+verb seducir "a alguien" {seduce}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb seducir "a nadie" {seduce}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb pedir "un préstamo" {seek-loan}  subj:subject  :: deed unsaid-target
+verb echar "una carta al correo" {send-mail}  subj:subject  :: deed unasked unsaid-target
+verb llevar "la casa" {set-mealtimes}  subj:subject  :: deed unasked unsaid-target
+verb disparar "contra alguien" {shoot}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb disparar "contra nadie" {shoot}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb charlar "un rato" {smalltalk}  subj:subject  :: deed unasked unsaid-target
+verb cuidar "de un protegido" {sponsor}  subj:subject  :: deed unasked unsaid-target
+verb hojear "unos papeles" {stack-browse}  subj:subject  :: deed unasked unsaid-target
+verb recoger "unos papeles" {stack-take}  subj:subject  :: deed unasked unsaid-target
+verb robar "algo" {steal}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb robar "nada" {steal}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb llenar "la despensa" {stock-larder}  subj:subject  :: deed unasked unsaid-target
+verb estrangular "a alguien" {strangle}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb estrangular "a nadie" {strangle}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb tomar "algo" {take}  subj:subject  :: deed unasked unsaid-target undenied
+verb tomar "nada" {take}  subj:subject  adv:"no"  :: deed unsaid-target denied unasked
+verb recoger "las solicitudes" {take-applications}  subj:subject  :: deed realize-only unasked unsaid-target
+verb tener-pret "una aventura" {take-lover}  subj:subject  :: deed unsaid-target
+verb recoger "las cartas" {take-my-letters}  subj:subject  :: deed unasked unsaid-target
+verb hacer "inventario" {take-stock}  subj:subject  :: deed unasked unsaid-target
+verb hablar "con alguien" {take-up}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb hablar "con nadie" {take-up}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb contar-pret "unas noticias" {tell-gossip}  subj:subject  :: deed unasked unsaid-target
+verb hablar "con alguien" {turn-down}  subj:subject  :: deed realize-only unasked unsaid-target undenied
+verb hablar "con nadie" {turn-down}  subj:subject  adv:"no"  :: deed realize-only unsaid-target denied unasked
+verb sacar "dinero" {unpocket-coins}  subj:subject  :: deed unasked unsaid-target
+verb dar "un paseo" {wander}  subj:subject  :: deed unsaid-target

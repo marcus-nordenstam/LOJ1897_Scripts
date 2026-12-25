@@ -24,32 +24,30 @@
 (o human {@o /past name $pname(PNAME)})
 .
 
+"alguien"
+(o human)
+.
 "un $kind(KIND)"
 (o $kind(KIND))
+:: agree:m
 .
 "una $kind(KIND)"
 (o $kind(KIND))
+:: agree:f
 .
 
-"mi $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
+; One described by a clause, "quien mató a Ada": syntax.mrule's.
+:DEF-NP
+
+; A dead body is found, not met: it takes no "a".
+:BODY-NP
+
+"un cadáver"
+(o human {@o /pres condition dead})
+:: realize-only
 .
 
-"tu $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
-.
-"su $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
-.
-
-"el $rel(REL) de $pname(PNAME)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
-.
-"la $rel(REL) de $pname(PNAME)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
-.
-
-:NP = VARIABLE|PRONOUN|REG-NP|PNAME|KIND
+:NP = VARIABLE|PRONOUN|BODY-NP|REG-NP|DEF-NP|PNAME|KIND
 
 :NP-PLUR
 "$np(NP)"                                          $np(NP)                                          .
@@ -81,10 +79,7 @@
 (o /known {?_you /ever $rel(REL) @o})
 .
 
-"el $rel(REL) de $pname(PNAME)"
-(o /known {$pname(PNAME) /ever $rel(REL) @o})
-.
-"la $rel(REL) de $pname(PNAME)"
+"$rel(REL-DEF) de $pname(PNAME)"
 (o /known {$pname(PNAME) /ever $rel(REL) @o})
 .
 
@@ -96,7 +91,7 @@
 (o /known human {@o /pres gender male})
 .
 
-:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
 
 :REG-NP
 
@@ -111,10 +106,6 @@
 .
 "el hombre"
 (o /known human {@o /pres gender male})
-.
-"un cadáver"
-(o human {@o /pres condition dead})
-:: realize-only
 .
 "$pname(PNAME)"
 (o $pname(PNAME) $kind(KIND))
@@ -294,4 +285,47 @@ $kind(KIND)
 "con $weapon(KIND|/(form indef)) clavado en $part(KIND|/(form def))"
 {(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
 :: realize-only
+.
+
+; A man said where a verb writes his "a" or its preposition itself. A name is said in any class and none is
+; read in this one: the slot headed by the preposition reads it, and a line of both would be read two ways.
+:PERSON = VARIABLE|PRONOUN|REG-NP|DEF-NP
+
+; The possessor said by "mi" or "su" before the noun; a named man is said after it, "la madre de Tom". The
+; one said line, a call, keeps names out of the class.
+:MY-POSS = PRONOUN
+
+:MY
+
+"mi $rel(REL)"
+(o {?_I /pres $rel(REL) @o})
+:: realize-only
+.
+
+:MY = MY-POSS
+
+; What a man takes an interest in, with its article: "la música".
+:DOMAIN
+
+"$kind(KIND|/(isa domain)|/(form def))"
+$kind(KIND|/(isa domain))
+.
+
+; A post as its trade and the org that keeps it: "farolero en Port Christie".
+:JOB-AT
+
+"$kind(KIND|/(isa job)) en $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+"$kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o job-id ?})
+:: realize-only
+.
+
+; Where a man goes home to, after "ir".
+:OWN-HOME
+
+"a casa"
+(o {?_I /pres home @o})
 .
