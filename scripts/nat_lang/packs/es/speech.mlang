@@ -12,4 +12,5 @@ sentence-end:  "."
 question-end:  "?"
 sequence:      ", luego "
 segmented:     no
+drop-subject-pronoun: yes
 name:             "Español"

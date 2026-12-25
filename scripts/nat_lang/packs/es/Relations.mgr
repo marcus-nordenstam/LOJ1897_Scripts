@@ -1,16 +1,5 @@
 ; Relations.mgr - Spanish-pack relations (format: as en/Relations.mgr).
 
-:PASSIVE-PNAME-REL
-"se llama"              /pres name              .
-"se llamaba"            /past name              .
-
-:PASSIVE-NUM-REL
-"tenía"                 /past age               .
-
-:PASSIVE-REL
-"$rel(REL) es"          /pres $rel(REL)         .
-"$rel(REL) era"         /past $rel(REL)         .
-
 :RELP
 "hermanos"              sibling                 .
 "padres"                parent                  .
