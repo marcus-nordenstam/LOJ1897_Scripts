@@ -33,6 +33,11 @@
 ;       <wh> is the asked slot's own question word, the one its entry gives it (`from:target?where`),
 ;       laid over the entries that give one and no other; <open> says the slots after the verb with
 ;       the object open and unsaid: "is there anyone she fancies".
+;       For other languages: <verb:fin:subj> and <be:subj> agree with the rule's subject wherever they
+;       stand ("ob Sie ihn lieben", "vous ne trouvez pas"), where <verb:fin> and <be> agree with a
+;       neighbour alone; <clitic> says the object as a pronoun of the class the `clitic` line names,
+;       one tagged case:clitic ("vous me trouvez"), laid over the entries whose object is bare: said
+;       before any other wording of whom the talk calls by a pronoun, and of no one else.
 ;   A statement's kind writes R, the content relation it composes, or N, that relation denied; an
 ;   infinitive's writes A, the act alone, laid over the deeds.
 ;   The core statements are said as well as read; the dialect and the variants are read only.

@@ -81,7 +81,7 @@ pred verheiratet {spouse}             subj:subject
 pred "" {spouse}             subj:subject  obj:target?"mit wem"  obj2:"verheiratet"
 noun "enger Freund"  {close-friend}   subj:subject  obj:target/^human
 pred ""          {close-friend}       subj:subject  (mit:target:DAT-NP~dat)  obj2:"eng befreundet"  :: untold
-pred ""          {close-friend}       subj:subject  mit:target:DAT-NP~dat  obj2:"eng befreundet"  :: parse-only
+pred ""          {close-friend}       subj:subject  mit:target:DAT-NP~dat  obj2:"eng befreundet"  :: undenied
 pred ""  {close-friend} subj:subject  obj:target?"mit wem"  obj2:"eng befreundet"
 verb besitzen    {own}                subj:subject  obj:"etwas"
 verb besitzen    {own}                subj:subject  obj:target~acc

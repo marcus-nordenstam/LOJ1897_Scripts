@@ -2,8 +2,7 @@
 ; The verb stands second in a main clause, first in a yes or no question, and last in a clause under
 ; another: "er liebt sie nicht", "lieben Sie sie", "wer sie liebt". A particle stands at the main
 ; clause's end, and right before the verb where the verb is last.
-; A verb said apart from its subject agrees with no one, so a clause under another that says its subject
-; is read and never said: "ob Sie sie lieben".
+; A verb said apart from its subject agrees with it by <verb:fin:subj>: "ob Sie sie lieben".
 
 ask identify  identify  pres=/pres  past=/ever
 ask whether   whether   pres=/pres  past=/ever
@@ -64,15 +63,15 @@ QSP   Q-NP none : wann #has <subj> <rest> zuletzt <particle> <verb:part>  => las
 
 EMBQ  Q-NP subj : wer <rest> <particle> <verb:fin>                  => identify
 EMBQ  Q-NP subj : wer <pred> <rest> <be>                            => identify
-EMBQ  Q-NP obj  : <wh> <subj> <rest> <particle> <verb:fin>          => identify  :: parse-only
-EMBQ  Q-NP obj  : <wh> <subj> <pred> <rest> <be>                    => identify  :: parse-only
-EMBQ  Q-NP obj  : <wh> <subj> <rest> <particle> <verb:fin>          => value     :: parse-only
-EMBQ  Q-NP obj  : <wh> <subj> <pred> <rest> <be>                    => value     :: parse-only
-EMBQ  Q-NP none : ob <subj> <rest> <particle> <verb:fin>            => whether   :: parse-only
-EMBQ  Q-NP none : ob <subj> <rest:any> <particle> <verb:fin>        => whether   :: parse-only
-EMBQ  Q-NP none : ob <subj> <pred> <rest> <be>                      => whether   :: parse-only
-EMBQ  Q-NP none : wann <subj> <rest> <particle> <verb:fin>          => when      :: parse-only
-EMBQ  Q-NP none : wann <subj> <rest> zuletzt <particle> <verb:fin>  => last      :: parse-only
+EMBQ  Q-NP obj  : <wh> <subj> <rest> <particle> <verb:fin:subj>          => identify
+EMBQ  Q-NP obj  : <wh> <subj> <pred> <rest> <be:subj>                    => identify
+EMBQ  Q-NP obj  : <wh> <subj> <rest> <particle> <verb:fin:subj>          => value
+EMBQ  Q-NP obj  : <wh> <subj> <pred> <rest> <be:subj>                    => value
+EMBQ  Q-NP none : ob <subj> <rest> <particle> <verb:fin:subj>            => whether
+EMBQ  Q-NP none : ob <subj> <rest:any> <particle> <verb:fin:subj>        => whether
+EMBQ  Q-NP none : ob <subj> <pred> <rest> <be:subj>                      => whether
+EMBQ  Q-NP none : wann <subj> <rest> <particle> <verb:fin:subj>          => when
+EMBQ  Q-NP none : wann <subj> <rest> zuletzt <particle> <verb:fin:subj>  => last
 EMBQ  POSS obj  : wer <poss> <noun> <be>                            => identify
 EMBQ  POSS obj  : was <poss> <noun> <be>                            => value
 

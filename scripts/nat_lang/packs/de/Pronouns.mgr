@@ -2,14 +2,14 @@
 
 "ich"     ?_I     :: case:subject     .
 "mich"    ?_I     :: case:object      .
-"mir"     ?_I     :: parse-only       .
+"mir"     ?_I     :: case:dat         .
 "mein"    ?_I     :: agree:m case:possessive  .
 "mein"    ?_I     :: agree:nt case:possessive .
 "meine"   ?_I     :: agree:f case:possessive  .
 "mich"    ?_I     :: case:reflexive   .
 
 "Sie"     ?_you   .
-"Ihnen"   ?_you   :: parse-only       .
+"Ihnen"   ?_you   :: case:dat         .
 "Ihr"     ?_you   :: agree:m case:possessive  .
 "Ihr"     ?_you   :: agree:nt case:possessive .
 "Ihre"    ?_you   :: agree:f case:possessive  .
@@ -25,6 +25,9 @@
 "sie"    ?_third-fo  :: agree:f case:object   .
 "ihn"    ?_third-mo  :: agree:m case:object   .
 "sie"    ?_third-o   :: agree:pl case:object  .
+"ihr"    ?_third-fo  :: agree:f case:dat      .
+"ihm"    ?_third-mo  :: agree:m case:dat      .
+"ihnen"  ?_third-o   :: agree:pl case:dat     .
 "sich"   ?_third-m   :: agree:m case:reflexive realize-only .
 "sich"   ?_third-f   :: agree:f case:reflexive realize-only .
 "sich"   ?_third-s   :: agree:pl case:reflexive realize-only .

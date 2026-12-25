@@ -70,24 +70,6 @@ $form(FORM)
 :: realize-only
 .
 
-; The speaker's own act, said without him: its words are the clause rules' (DONE-TASK). Its past is
-; written twice to stand before the rules' own way, 私は .., which counts as many words of its act.
-" $where(AT) $act(DONE-TASK) "
-{?_I /(riders (/past /past)) $act(DONE-TASK) $whom(NP) /(at $where(AT))}
-:: realize-only
-.
-" $where(AT) $act(DONE-TASK) "
-{?_I /(riders (/past /past)) $act(DONE-TASK) /(at $where(AT))}
-:: realize-only
-.
-" $act(DONE-TASK) "
-{?_I /(riders (/past /past)) $act(DONE-TASK) $whom(NP)}
-:: realize-only
-.
-" $act(DONE-TASK) "
-{?_I /(riders (/past /past)) $act(DONE-TASK)}
-:: realize-only
-.
 " $from(OUT-OF) から $dest(ROUTE) へ 出ました "
 {?_I /(riders (/past)) WALK $dest(ROUTE) /(at $from(OUT-OF))}
 :: realize-only
