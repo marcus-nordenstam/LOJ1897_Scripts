@@ -121,6 +121,7 @@ verb see    "(involving target /per)"  subj:"you"  obj:target
 ; left unsaid, "she was drinking". A deed told in the present is going on, "she is reading the
 ; letter"; "she read the letter" is the deed done.
 verb light  {LIGHT}  subj:subject  obj:target  :: deed
+verb light  {LIGHT}  subj:subject  obj:place:OUT-OF  unsaid:target  :: deed realize-only
 verb read   {READ}   subj:subject  (obj:target)  :: deed
 verb find   {FIND}   subj:subject  obj:target  :: deed
 verb open   {OPEN}   subj:subject  obj:target  :: deed
@@ -154,7 +155,8 @@ verb walk    {WALK}   subj:subject  to:target                        :: deed
 ; Street to Cooper's Passage"; and going out of one, nowhere in particular, "he came out of the passage".
 verb go      {go-to}  subj:subject  to:target  :: realize-only
 verb turn    {go-to}  subj:subject  obj:"down"  obj2:target:ROUTE  :: realize-only
-verb come    {go-to}  subj:subject  obj:"up"  obj2:place:ROUTE  to:target  :: realize-only
+verb come    {go-to}  subj:subject  obj:"up"  obj2:place:ROUTE  to:target  :: done realize-only
+verb come    {go-to}  subj:subject  obj:"up"  obj2:place:ROUTE  unsaid:target  :: going realize-only
 verb come    {go-to}  subj:subject  obj:"out"  of:place:OUT-OF  :: realize-only
 verb step    {go-to}  subj:subject  obj:"out"  of:place:OUT-OF   :: realize-only colloquial
 verb emerge  {go-to}  subj:subject  from:place:OUT-OF            :: realize-only elaborated
@@ -509,7 +511,8 @@ verb read      {read-mail}  subj:subject  obj:"the mail"  :: deed realize-only u
 verb receive   {receive}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
 verb take      {recruit-staff}  subj:subject  obj:"on staff"  :: deed realize-only unsaid-target
 verb take      {remove-ad}  subj:subject  obj:"down an advertisement"  :: deed realize-only unsaid-target
-verb go        {report-crime}  subj:subject  obj:"to the police"  :: deed realize-only unsaid-target
+verb go        {report-crime}  subj:subject  obj:"to the police"  :: done deed realize-only unsaid-target
+verb go        {report-crime}  subj:subject  obj:"to the police"  :: due deed realize-only unsaid-target
 verb answer    {respond}  subj:subject  obj:"someone"  :: deed realize-only unsaid-target
 verb rest      {rest}  subj:subject  :: deed realize-only unsaid-target
 verb retire    {retire}  subj:subject  :: deed realize-only unsaid-target

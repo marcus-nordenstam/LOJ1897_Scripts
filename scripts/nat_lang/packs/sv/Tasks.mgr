@@ -10,11 +10,3 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"tända lyktan i $where(OUT-OF)"
-{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT-OF))}
-:: realize-only
-.
-"tända $lamp(NP)"
-{$who(NP) /past LIGHT $lamp(NP)}
-:: realize-only
-.

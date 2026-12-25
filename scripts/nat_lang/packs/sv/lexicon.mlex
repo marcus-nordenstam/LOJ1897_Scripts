@@ -95,6 +95,7 @@ verb stjäla      {steal}             subj:subject  (obj:auxiliary)  från:targe
 verb skriva      {WRITE}             subj:subject  (obj:target)  :: deed
 verb läsa        {READ}              subj:subject  (obj:target)  :: deed
 verb tända       {LIGHT}             subj:subject  obj:target  :: deed
+verb tända       {LIGHT}             subj:subject  obj:"lyktan"  i:place:OUT-OF  unsaid:target  :: deed realize-only
 verb öppna       {OPEN}              subj:subject  obj:target  :: deed
 verb stänga      {CLOSE}             subj:subject  obj:target  :: deed
 verb dricka      {DRINK}             subj:subject  (obj:target)  :: deed
@@ -125,6 +126,7 @@ verb komma       {go-to}  subj:subject  obj:"ut ur"  obj2:place:OUT-OF  :: reali
 verb kliva       {go-to}  subj:subject  obj:"ut ur"  obj2:place:OUT-OF  :: realize-only colloquial
 verb svänga      {go-to}  subj:subject  obj:"in på"  obj2:target:ROUTE  :: realize-only
 verb gå          {go-to}  subj:subject  till:target  :: realize-only
+pred "på väg"    {go-to}  subj:subject  uppför:place:ROUTE  unsaid:target  :: going realize-only
 
 ; Tasks: an act said in its own words, its target unsaid. Said only, as a deed's own entry reads it.
 verb hyra {LET} subj:subject obj:"ut en fastighet" :: deed realize-only unsaid-target
@@ -204,7 +206,8 @@ verb läsa {read-mail} subj:subject obj:"posten" :: deed realize-only unsaid-tar
 verb ta {receive} subj:subject obj:"emot någon" :: deed realize-only unsaid-target
 verb anställa {recruit-staff} subj:subject obj:"folk" :: deed realize-only unsaid-target
 verb ta {remove-ad} subj:subject obj:"ner en annons" :: deed realize-only unsaid-target
-verb gå {report-crime} subj:subject obj:"till polisen" :: deed realize-only unsaid-target
+verb gå {report-crime} subj:subject obj:"till polisen" :: done deed realize-only unsaid-target
+verb gå {report-crime} subj:subject obj:"till polisen" :: due deed realize-only unsaid-target
 verb svara {respond} subj:subject obj:"någon" :: deed realize-only unsaid-target
 verb vila {rest} subj:subject :: deed realize-only unsaid-target
 verb dra {retire} subj:subject self:subject obj2:"tillbaka" :: deed realize-only unsaid-target

@@ -6,11 +6,3 @@
 {$who(NP) report-crime $focus(NP)}
 :: realize-only
 .
-"light $where(OUT-OF)"
-{$who(NP) /past LIGHT $lamp(NP) /(at $where(OUT-OF))}
-:: realize-only
-.
-"light $lamp(NP)"
-{$who(NP) /past LIGHT $lamp(NP)}
-:: realize-only
-.

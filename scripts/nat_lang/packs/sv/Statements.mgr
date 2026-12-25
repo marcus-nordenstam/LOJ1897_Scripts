@@ -118,10 +118,6 @@
 $form(FORM)
 .
 
-" $sub-np(NP) $verb(VERB|vara) på väg uppför $route(ROUTE) till $dest(NP) "
-{$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
-:: realize-only progressive
-.
 " $act(ST) ++, $first(SCENE) "
 (formulaic with-scene $act(ST) $first(SCENE))
 :: realize-only
@@ -130,9 +126,9 @@ $form(FORM)
 (formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
-" $sub-np(NP) $verb(VERB|vara) på väg uppför $route(ROUTE) för att $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
-:: realize-only progressive
+" $walk(ST) för att $act(INF) "
+(formulaic in-order-to $walk(ST) $act(INF))
+:: realize-only
 .
 " $walk(ST) för att $purpose(PURPOSE) "
 (formulaic in-order-to $walk(ST) $purpose(PURPOSE))

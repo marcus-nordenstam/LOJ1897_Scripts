@@ -178,16 +178,12 @@ $form(FORM)
 ; A walk made to do something, said with what it was for: "I was coming up Bond Street to light Cooper's
 ; Passage", "I went to the Red Lion to buy beer".
 " $walk(ST) to $act(INF) "
-(formulaic in-order-to $walk(ST) {$who(NP) /past $act(INF)})
+(formulaic in-order-to $walk(ST) $act(INF))
 :: realize-only
 .
 " $walk(ST) ++, to $purpose(PURPOSE) "
 (formulaic in-order-to $walk(ST) $purpose(PURPOSE))
 :: realize-only
-.
-" $sub-np(NP) $verb(VERB|be) coming up $route(ROUTE) to $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
-:: realize-only progressive
 .
 ; A walk up to a man, near enough to talk, made to do something: "I came to see you, to report the crime".
 ; What came after what was told before it: "Then I came to see you".
