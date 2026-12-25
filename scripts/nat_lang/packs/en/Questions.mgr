@@ -456,6 +456,7 @@
 ; of money, read as a debt and never said for one.
 "$aux(VERB|do|/(mood /pres)) $person(Q-NP|/subject) owe any money"
 (whether <{$person(Q-NP) /pres owe ?}>)
+:: parse-only
 .
 "[have you|have you got|do you have] any debts"
 (whether <{?_you /pres owe ?}>)
@@ -463,6 +464,7 @@
 .
 "$aux(VERB|do|/(mood /past)) $person(Q-NP|/subject) owe any money"
 (whether <{$person(Q-NP) /ever owe ?}>)
+:: parse-only
 .
 "$aux(VERB|be|/(mood /pres)) $person(Q-NP|/subject) [short of money|hard up]"
 (whether <{$person(Q-NP) /pres owe ?}>)
