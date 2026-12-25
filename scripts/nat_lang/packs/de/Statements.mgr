@@ -29,10 +29,6 @@
 $form(FORM)
 .
 
-" $sub-np(NP) $verb(VERB|gehen) gerade $route(ROUTE|/(form acc)) hinauf ++, zu $dest(NP|/(form dat)) "
-{$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
-:: realize-only progressive
-.
 " $act(ST) ++, $first(SCENE) "
 (formulaic with-scene $act(ST) $first(SCENE))
 :: realize-only
@@ -41,9 +37,9 @@ $form(FORM)
 (formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
-" $sub-np(NP) $verb(VERB|gehen) gerade $route(ROUTE|/(form acc)) hinauf ++, um $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
-:: realize-only progressive
+" $walk(ST) ++, um $act(INF) "
+(formulaic in-order-to $walk(ST) $act(INF))
+:: realize-only
 .
 " $walk(ST) ++, um $purpose(PURPOSE) "
 (formulaic in-order-to $walk(ST) $purpose(PURPOSE))
