@@ -415,7 +415,7 @@
   (bind (nth k-introduction-name-field ?msg) ?in-named)
   (bind (nth k-introduction-job-field ?msg) ?in-job)
   (cond (case (eq ?label name) (nth k-own-name-whole-field ?in-named))
-        (case (and (eq ?label job) (substantial ?in-job)) (nth k-own-job-post-field ?in-job))
+        (case (and (eq ?label job) (substantial ?in-job)) ?in-job.target)
         (else @nothing)))
 
 ; (introduction-facts ?said) - what the self-introduction ?said tells of its speaker: his name, and the job he names

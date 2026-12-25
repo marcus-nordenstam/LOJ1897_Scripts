@@ -1,26 +1,36 @@
 ; -----------------------------------------------------------------------------
 ; morphology.mmorph - English-pack morphology (Phase 7, plan section 7.1).
 ;
-; Currently scoped to cardinal-number-to-words. compose style = english adds
-; hyphens between tens and ones ("twenty-four") and uses "and" between
-; hundreds and the residual ("one hundred and twenty-three").
-;
-; Authored data; mirrors the C++ tables that lived in nat_lang_utils.cc
-; before Phase 7. Non-interned and hot-reloadable - editing this file needs
-; no .msb regen.
+; A number past the table's words is composed: its tens and ones hyphened ("twenty-four"), its
+; hundreds by their count and joined to the rest by "and" ("one hundred and twenty-three").
 ; -----------------------------------------------------------------------------
 
-style: english
+number-tens: {t}-{o}
+number-hundreds: {c} hundred
+number-rest: {h} and {r}
 
 ; The plural endings the parse strips from an input word to find the kind it names, in
 ; order: countries -> country, boxes -> box, dogs -> dog. `singular: <suffix> [<replacement>]`.
 singular: ies y
 singular: es
 singular: s
-hundred: hundred
 ; The clitic a template glues on to make a possessor, "John ++'s home": the speaker and the one he
 ; speaks to say their possessive pronoun in its stead (Pronouns.mgr case:possessive).
 possessive: 's
+; The months, and how a date is written ({d} its day, {m} its month, {y} its year).
+month: 1 January
+month: 2 February
+month: 3 March
+month: 4 April
+month: 5 May
+month: 6 June
+month: 7 July
+month: 8 August
+month: 9 September
+month: 10 October
+month: 11 November
+month: 12 December
+date-words: {m} {d}, {y}
 ; "a" is said "an" before a vowel, but not before a word that opens sounding "you" or "won".
 elide: a an aeiou uni use eu one
 

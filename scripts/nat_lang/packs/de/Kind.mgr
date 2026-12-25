@@ -26,3 +26,32 @@
 
 "Interessen"            interest                .
 "Beziehungen"           relationship        .
+
+; A bare kind standing in a slot, said as one of its kind: "eine Laterne", "einen Brief", "jemanden"
+; (syntax.mrule's `indefinite SLOT-KIND`). A masculine kind's article is in its own word, by its case.
+:SLOT-KIND
+
+"$kind(KIND|/(form def))"
+$kind(KIND)
+:: realize-only at-hand
+.
+"[jemand|jemanden|jemandem]"
+human
+:: parse-only
+.
+"$kind(KIND|/(form indef))"
+$kind(KIND)
+:: agree:m
+.
+"eine $kind(KIND)"
+$kind(KIND)
+:: agree:f
+.
+"ein $kind(KIND)"
+$kind(KIND)
+:: agree:nt
+.
+"$kind(KIND)"
+$kind(KIND)
+:: realize-only
+.

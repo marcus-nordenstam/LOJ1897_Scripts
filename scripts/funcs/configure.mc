@@ -9,4 +9,5 @@
   (configure-appraisal signal-dim signal-verbs salience-tuning identity-driver stance-stiffness)
   (configure-calendar weekdays months)
   (configure-day-parts day-parts)
+  (configure-feeling-bands feeling-bands)
   (configure-sight daylight light-sight weather-sight))

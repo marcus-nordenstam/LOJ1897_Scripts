@@ -23,20 +23,13 @@
 (o {@o /past name $pname(PNAME)})
 .
 
+"誰 か"
+(o human)
+:: parse-only
+.
+
 "$kind(KIND)"
 (o $kind(KIND))
-.
-
-"私 の $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
-.
-
-"あなた の $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
-.
-
-"$pname(PNAME) の $rel(REL)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
 .
 
 "女"
@@ -72,7 +65,10 @@ $kind(KIND)
 :: realize-only at-hand
 .
 
-:NP = VARIABLE|PRONOUN|REG-NP|PLACE-OF|PNAME|KIND
+; One described by a clause, トムを殺した人: syntax.mrule's.
+:DEF-NP
+
+:NP = VARIABLE|PRONOUN|REG-NP|DEF-NP|PLACE-OF|PNAME|KIND
 
 :NP-PLUR
 "$np(NP)"                          $np(NP)                          .
@@ -107,8 +103,54 @@ $kind(KIND)
 "その 女"
 (o /known human {@o /pres gender female})
 .
+"男"
+(o human {@o /pres gender male})
+.
+"女"
+(o human {@o /pres gender female})
+.
+"$kind(KIND)"
+(o $kind(KIND))
+.
 
-:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
+
+; The possessor of a noun, 私の, トムの (syntax.mrule's `possessor NP`), and the one a question asks of.
+:NP-POSS
+
+"私 の"
+?_I
+.
+"あなた の"
+?_you
+.
+"$person(NP) の"
+$person(NP)
+.
+
+:POSS
+
+"私 の"
+?_I
+.
+"あなた の"
+?_you
+.
+"$person(Q-NP) の"
+$person(Q-NP)
+.
+
+; A post as the org that keeps it and its trade.
+:JOB-AT
+
+"$org(NP) の $kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+"$kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o job-id ?})
+:: realize-only
+.
 
 :PLACE-OF
 
@@ -268,6 +310,57 @@ $kind(KIND)
 :: realize-only
 .
 "$town(TOWN)"
+(addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing))
+.
+
+; Where a deed was done, its place and で (syntax.mrule's `place AT`).
+:AT
+
+"家 で"
+(o {?_I /pres home @o})
+.
+"職場 で"
+(o {?_I /pres workplace @o})
+.
+"$where(ADDRESS) の $room(KIND) で"
+(addr $where(ADDRESS) /(room $room(KIND)))
+.
+"$where(ADDRESS) で"
+(addr $where(ADDRESS) /(room @nothing))
+.
+"$where(ADDRESS) で"
+(addr $where(ADDRESS) /(place alley) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) で"
+(addr $where(ADDRESS) /(place lane) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) で"
+(addr $where(ADDRESS) /(place passage-way) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) で"
+(addr $where(ADDRESS) /(place road) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) で"
+(addr $where(ADDRESS) /(place street) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) で"
+(addr $where(ADDRESS) /(place row-way) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) で"
+(addr $where(ADDRESS) /(place trail) /(room @nothing))
+:: realize-only
+.
+"$street(PNAME) で"
+(addr /(street $street(PNAME)) /(number @nothing) /(place @nothing) /(place-name @nothing) /(room @nothing))
+:: realize-only
+.
+"$town(TOWN) で"
 (addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing))
 .
 

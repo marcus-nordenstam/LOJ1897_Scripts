@@ -1,0 +1,243 @@
+; lexicon.mlex - Japanese words laid onto the fields of an ontology label, read by every clause rule of
+; syntax.mrule (format: en/lexicon.mlex). Every entry is a verb, what a man is said by である (です);
+; a state that goes on is said by いる after its own word, 愛して いる.
+
+; A man's work, and his money.
+verb いる    {job}   subj:subject  -として:target:KIND/job  obj:"働いて"
+verb である  {job}   subj:subject  obj:target:KIND/job  :: terse
+verb である  {job}   subj:subject  obj:target:JOB-AT  :: realize-only
+verb おる    {job}   subj:subject  -を:target:JOB-AT  obj:"して"  :: realize-only elaborated
+verb いる    {owe}   subj:subject  -に:target  obj:"借金" obj2:"を" obj3:"して"
+
+; What is asked for a thing is asked with 何; written before the same act's own entry, which asks 誰.
+verb いる    {own}                subj:subject  -を:target?何  obj:"所有" obj2:"して"
+verb いる    {study}              subj:subject  -を:target?何  obj:"学んで"
+verb する    {inherit}            subj:subject  (-から:auxiliary)  -を:target?何  obj:"相続"
+verb 書く      {WRITE}       subj:subject  -を:target?何  :: deed
+verb 読む      {READ}        subj:subject  -を:target?何  :: deed
+verb つける    {LIGHT}       subj:subject  -を:target?何  :: deed
+verb 開ける    {OPEN}        subj:subject  -を:target?何  :: deed
+verb 閉める    {CLOSE}       subj:subject  -を:target?何  :: deed
+verb 飲む      {DRINK}       subj:subject  -を:target?何  :: deed
+verb 食べる    {EAT}         subj:subject  -を:target?何  :: deed
+
+; What a man thinks of another.
+verb である  {like|adore}         subj:subject  -が:target  obj:"好き"
+verb いる    {adore}              subj:subject  -を:target  obj:"慕って"
+verb いる    {dislike|detest}     subj:subject  -を:target  obj:"嫌って"
+verb いる    {detest}             subj:subject  -を:target  obj:"憎んで"
+verb いる    {admire|revere}      subj:subject  -に:target  obj:"感心" obj2:"して"
+verb いる    {revere}             subj:subject  -を:target  obj:"敬って"
+verb いる    {despise|disdain}    subj:subject  -を:target  obj:"軽蔑" obj2:"して"
+verb いる    {trust|rely}         subj:subject  -を:target  obj:"信用" obj2:"して"
+verb いる    {rely}               subj:subject  -を:target  obj:"頼り" obj2:"に" obj3:"して"
+verb いる    {mistrust|distrust}  subj:subject  -に:target  obj:"不信" obj2:"を" obj3:"抱いて"
+verb いる    {suspect}            subj:subject  -を:target  obj:"疑って"
+verb いる    {begrudge}           subj:subject  -を:target  obj:"ねたんで"
+verb いる    {love|cherish}       subj:subject  -を:target  obj:"愛して"
+verb いる    {fancy}              subj:subject  -に:target  obj:"恋" obj2:"を" obj3:"して"
+verb いる    {fiancee}            subj:subject  (-と:target)  obj:"婚約" obj2:"して"
+verb いる    {spouse}             subj:subject  (-と:target)  obj:"結婚" obj2:"して"
+verb いる    {close-friend}       subj:subject  -と:target  obj:"親しく" obj2:"して"
+verb いる    {own}                subj:subject  -を:target  obj:"所有" obj2:"して"
+verb いる    {member-of}          subj:subject  -に:target  obj:"属して"
+verb いる    {study}              subj:subject  (-を:target:KIND/academic-field)  obj:"学んで"
+verb いる    {master}             subj:subject  -に:target  obj:"弟子入り" obj2:"して"
+verb する    {inherit}            subj:subject  (-から:auxiliary)  -を:target  obj:"相続"
+
+; His kin and ties, by their noun: 私の友人はトムです.
+noun "$rel(REL)" {$rel(REL)}  subj:subject  obj:target/^human
+noun 家        {home}           subj:subject  obj:target
+noun 名前      {name}           subj:subject  obj:target  :: value
+noun 国籍      {nationality}    subj:subject  obj:target  :: value
+noun 年齢      {age}            subj:subject  obj:target  :: value
+
+; What he feels, and of whom.
+verb いる    {emotion=affection}   subj:subject  -を:auxiliary  obj:"気に入って"
+verb いる    {emotion=joy}         subj:subject  -の:auxiliary  obj:"こと" obj2:"を" obj3:"喜んで"
+verb いる    {emotion=joy}         subj:subject  obj:"喜んで"
+verb いる    {emotion=grief}       subj:subject  -の:auxiliary  obj:"こと" obj2:"を" obj3:"悲しんで"
+verb いる    {emotion=grief}       subj:subject  obj:"悲しんで"
+verb いる    {emotion=anger}       subj:subject  (-に:auxiliary)  obj:"怒って"
+verb いる    {emotion=fury}        subj:subject  (-に:auxiliary)  obj:"激怒" obj2:"して"
+verb いる    {emotion=fear}        subj:subject  (-を:auxiliary)  obj:"怖がって"
+verb いる    {emotion=horror}      subj:subject  (-に:auxiliary)  obj:"おびえて"
+verb いる    {emotion=anxiety}     subj:subject  -の:auxiliary  obj:"こと" obj2:"を" obj3:"心配" obj4:"して"
+verb いる    {emotion=anxiety}     subj:subject  obj:"心配" obj2:"して"
+verb いる    {emotion=pride}       subj:subject  -を:auxiliary  obj:"誇り" obj2:"に" obj3:"思って"
+verb いる    {emotion=irritation}  subj:subject  -に:auxiliary  obj:"いらだって"
+verb いる    {emotion=surprise}    subj:subject  (-に:auxiliary)  obj:"驚いて"
+verb いる    {emotion=relief}      subj:subject  (-に:auxiliary)  obj:"ほっと" obj2:"して"
+verb いる    {emotion=gratitude}   subj:subject  -に:auxiliary  obj:"感謝" obj2:"して"
+verb いる    {emotion=jealousy}    subj:subject  -に:auxiliary  obj:"嫉妬" obj2:"して"
+verb いる    {emotion=envy}        subj:subject  -を:auxiliary  obj:"うらやんで"
+verb いる    {emotion=sorrow}      subj:subject  -に:auxiliary  obj:"がっかり" obj2:"して"
+verb いる    {emotion=anguish}     subj:subject  -に:auxiliary  obj:"絶望" obj2:"して"
+verb いる    {emotion=disgust}     subj:subject  -に:auxiliary  obj:"嫌気" obj2:"が" obj3:"さして"
+verb いる    {emotion=pining}      subj:subject  -を:auxiliary  obj:"恋しがって"
+verb いる    {emotion=regret}      subj:subject  -を:auxiliary  obj:"悔やんで"
+verb いる    {emotion=shame}       subj:subject  -を:auxiliary  obj:"恥じて"
+verb いる    {emotion=remorse}     subj:subject  -を:auxiliary  obj:"深く" obj2:"悔やんで"
+verb いる    {emotion=contempt}    subj:subject  -を:auxiliary  obj:"見下して"
+verb いる    {emotion=sympathy}    subj:subject  -に:auxiliary  obj:"同情" obj2:"して"
+verb いる    {emotion=gladness}    subj:subject  -を:auxiliary  obj:"うれしく" obj2:"思って"
+verb ある    {interest}            subj:subject  -に:target:KIND/domain  obj:"興味" obj2:"が"
+
+; What he is.
+verb である  {nationality}       subj:subject  obj:target:KIND/nationality  obj2:"人"
+verb である  {class-situation}   subj:subject  obj:target:KIND/class-situation  obj2:"階級"
+verb である  {height}            subj:subject  obj:target:KIND/height
+verb である  {girth}             subj:subject  obj:target:KIND/girth
+verb である  {appearance}        subj:subject  obj:target:KIND/appearance
+verb である  {alertness}         subj:subject  obj:target:KIND/alertness
+verb である  {health-situation}  subj:subject  obj:target:KIND/health-situation
+verb いる    {gait}              subj:subject  obj:target:KIND/gait
+verb である  {prudence=good}     subj:subject  obj:"金" obj2:"に" obj3:"堅い" obj4:"人"
+verb である  {prudence=lax}      subj:subject  obj:"金" obj2:"に" obj3:"だらしない" obj4:"人"
+verb である  {honesty=good}      subj:subject  obj:"正直" obj2:"な" obj3:"人"
+verb である  {honesty=lax}       subj:subject  obj:"あまり" obj2:"正直で" obj3:"ない" obj4:"人"
+verb いる    {frequent}          subj:subject  -に:target  (obj:auxiliary:MOST-DAYS)  obj2:"よく" obj3:"通って"
+verb である  {age}               subj:subject  obj:target:NUM  obj2:"歳"
+verb いる    {condition=alive}   subj:subject  obj:"生きて"
+verb いる    {condition=dead}    subj:subject  obj:"死んで"
+verb である  {gender=male}       subj:subject  obj:"男性"
+verb である  {gender=female}     subj:subject  obj:"女性"
+verb いる    {home}              subj:subject  -に:target  obj:"住んで"  :: unasked
+verb いる    {be=_}              subj:subject  -に:place:AT-PLACE  :: unasked
+
+; Asked by the asked slot's own word: どこに住んでいますか.
+verb いる      {home}         subj:subject  -に:target?どこ  obj:"住んで"
+verb である    {age}          subj:subject  obj:target?何歳
+verb である    {nationality}  subj:subject  obj:target?"どこの国の人"
+verb 生まれる  {birth-date}   subj:subject  -に:target?何年  :: now
+verb 亡くなる  {death-date}   subj:subject  -に:target?何日  :: now
+verb いる      "value (what-job subject)"  subj:subject  obj:target?どんな仕事  obj2:"を" obj3:"して"  :: present
+
+; Deeds.
+verb 殺す      {kill}        subj:subject  -を:target  :: deed
+verb 盗む      {steal}       subj:subject  -から:target  (-を:auxiliary)  :: deed
+verb 書く      {WRITE}       subj:subject  -を:target  :: deed
+verb 読む      {READ}        subj:subject  -を:target  :: deed
+verb つける    {LIGHT}       subj:subject  -を:target  :: deed
+verb 開ける    {OPEN}        subj:subject  -を:target  :: deed
+verb 閉める    {CLOSE}       subj:subject  -を:target  :: deed
+verb 飲む      {DRINK}       subj:subject  -を:target  :: deed
+verb 食べる    {EAT}         subj:subject  -を:target  :: deed
+verb 払う      {pay}         subj:subject  -に:target  obj:"金" obj2:"を"  :: deed
+verb 暴く      {expose}      subj:subject  -の:target  obj:"秘密" obj2:"を"  :: deed
+verb 絞める    {strangle}    subj:subject  -の:target  obj:"首" obj2:"を"  :: deed
+verb 撃つ      {shoot}       subj:subject  -を:target  :: deed
+verb 渡す      {bribe}       subj:subject  -に:target  obj:"賄賂" obj2:"を"  :: deed
+verb 脅す      {coerce}      subj:subject  -を:target  :: deed
+verb する      {denounce}    subj:subject  -を:target  obj:"告発"  :: deed
+verb かかせる  {humiliate}   subj:subject  -に:target  obj:"恥" obj2:"を"  :: deed
+verb 傷つける  {hurt}        subj:subject  -を:target  :: deed
+verb する      {seduce}      subj:subject  -を:target  obj:"誘惑"  :: deed
+verb 死ぬ      {DIE}         subj:subject  :: deed
+verb である    {intent}      subj:subject  obj:target:INF  obj2:"つもり"  :: unasked
+
+; A man come upon, and the walks a man is seen on.
+verb 見つける      {DISCOVER}  subj:subject  -を:target  :: deed
+verb 見つけたんです {DISCOVER}  subj:subject  -を:target  :: deed realize-only past undenied unasked colloquial
+verb する          {DISCOVER}  subj:subject  -を:target  obj:"発見"  :: deed realize-only elaborated
+verb 出てくる      {WALK}  subj:subject  -から:place:OUT-OF  -へ:target:ROUTE  :: realize-only
+verb 曲がっていく  {WALK}  subj:subject  -の:target:ON-WAY  obj:"方" obj2:"へ"  unsaid:place:ROUTE  :: realize-only
+verb 入る          {WALK}  subj:subject  -に:target:OUT-OF  unsaid:place:ROUTE  :: realize-only
+verb 行く          {go-to==talk-distance}  subj:subject  -の:target  obj:"ところ" obj2:"へ"  :: realize-only
+verb 出てくる      {go-to}  subj:subject  -から:place:OUT-OF  :: realize-only
+verb 曲がっていく  {go-to}  subj:subject  -へ:target:ROUTE  :: realize-only
+verb 行く          {go-to}  subj:subject  -に:target  :: deed
+
+; Tasks: an act said in its own words, its target unsaid; said only. An act said above with its target
+; has none here: DONE-TASK would say this one, the doer's own act, before that one.
+verb 貸す {LET} subj:subject obj:"家" obj2:"を" :: deed realize-only unsaid-target
+verb 引き受ける {accept-job-offer} subj:subject obj:"仕事" obj2:"を" :: deed realize-only unsaid-target
+verb 入れる {acquire} subj:subject obj:"物" obj2:"を" obj3:"手" obj4:"に" :: deed realize-only unsaid-target
+verb する {apply-for} subj:subject obj:"仕事" obj2:"に" obj3:"応募" :: deed realize-only unsaid-target
+verb まとめる {arrange-match} subj:subject obj:"縁談" obj2:"を" :: deed realize-only unsaid-target
+verb 出る {attend} subj:subject obj:"集まり" obj2:"に" :: deed realize-only unsaid-target
+verb 行く {attend-church-service} subj:subject obj:"教会" obj2:"の" obj3:"礼拝" obj4:"に" :: deed realize-only unsaid-target
+verb する {back} subj:subject obj:"賭け" obj2:"を" :: deed realize-only unsaid-target
+verb 別れる {break-off} subj:subject obj:"人" obj2:"と" :: deed realize-only unsaid-target
+verb する {bury} subj:subject obj:"死者" obj2:"を" obj3:"埋葬" :: deed realize-only unsaid-target
+verb する {buy} subj:subject obj:"買い物" obj2:"を" :: deed realize-only unsaid-target
+verb 運ぶ {carry-home} subj:subject obj:"荷物" obj2:"を" obj3:"家" obj4:"に" :: deed realize-only unsaid-target
+verb 会う {catch-up} subj:subject obj:"人" obj2:"に" :: deed realize-only unsaid-target
+verb 集める {collect-applications} subj:subject obj:"応募書類" obj2:"を" :: deed realize-only unsaid-target
+verb 書く {confess-letter} subj:subject obj:"手紙" obj2:"を" :: deed realize-only unsaid-target
+verb する {find-out} subj:subject obj:"調べ物" obj2:"を" :: deed realize-only unsaid-target
+verb 言い寄る {flirt} subj:subject obj:"人" obj2:"に" :: deed realize-only unsaid-target
+verb 知り合う {get-acquainted} subj:subject obj:"人" obj2:"と" :: deed realize-only unsaid-target
+verb 探す {get-job} subj:subject obj:"仕事" obj2:"を" :: deed realize-only unsaid-target
+verb 産む {give-birth} subj:subject obj:"子供" obj2:"を" :: deed realize-only unsaid-target
+verb する {inquire} subj:subject obj:"問い合わせ" obj2:"を" :: deed realize-only unsaid-target
+verb する {introduce} subj:subject obj:"人" obj2:"を" obj3:"紹介" :: deed realize-only unsaid-target
+verb 話す {attend-talk} subj:subject obj:"人" obj2:"と" :: deed realize-only unsaid-target
+verb する {convey-corpse} subj:subject obj:"遺体" obj2:"の" obj3:"世話" obj4:"を" :: deed realize-only unsaid-target
+verb 進む {cross} subj:subject obj:"先" obj2:"へ" :: deed realize-only unsaid-target
+verb する {disinherit} subj:subject obj:"身辺" obj2:"の" obj3:"整理" obj4:"を" :: deed realize-only unsaid-target
+verb する {dismiss} subj:subject obj:"人" obj2:"を" obj3:"解雇" :: deed realize-only unsaid-target
+verb する {divorce} subj:subject obj:"離婚" :: deed realize-only unsaid-target
+verb 書く {draft-verdict} subj:subject obj:"判決文" obj2:"を" :: deed realize-only unsaid-target
+verb する {eat} subj:subject obj:"食事" obj2:"を" :: deed realize-only unsaid-target
+verb 出る {emigrate} subj:subject obj:"国" obj2:"を" :: deed realize-only unsaid-target
+verb 入る {enter-building} subj:subject obj:"建物" obj2:"に" :: deed realize-only unsaid-target
+verb 入る {enter-room} subj:subject obj:"中" obj2:"に" :: deed realize-only unsaid-target
+verb 入る {enter-room-kind} subj:subject obj:"中" obj2:"に" :: deed realize-only unsaid-target
+verb なる {fight} subj:subject obj:"喧嘩" obj2:"に" :: deed realize-only unsaid-target
+verb 探す {find-building} subj:subject obj:"場所" obj2:"を" :: deed realize-only unsaid-target
+verb 探す {find-person} subj:subject obj:"人" obj2:"を" :: deed realize-only unsaid-target
+verb 探す {find-room} subj:subject obj:"部屋" obj2:"を" :: deed realize-only unsaid-target
+verb 探す {find-thing} subj:subject obj:"物" obj2:"を" :: deed realize-only unsaid-target
+verb する {gamble} subj:subject obj:"賭け事" obj2:"を" :: deed realize-only unsaid-target
+verb くる {get} subj:subject obj:"物" obj2:"を" obj3:"取って" :: deed realize-only unsaid-target
+verb 渡す {give} subj:subject obj:"物" obj2:"を" :: deed realize-only unsaid-target
+verb 届ける {give-charity} subj:subject obj:"教会" obj2:"に" obj3:"施し" obj4:"を" :: deed realize-only unsaid-target
+verb 行く {go-drink} subj:subject obj:"一杯" obj2:"やり" obj3:"に" :: deed realize-only unsaid-target
+verb 寝る {go-to-bed} subj:subject :: deed realize-only unsaid-target
+verb かける {hail} subj:subject obj:"人" obj2:"に" obj3:"声" obj4:"を" :: deed realize-only unsaid-target
+verb 雇う {hire-applicant} subj:subject obj:"人" obj2:"を" :: deed realize-only unsaid-target
+verb 雇う {hire-assassin} subj:subject obj:"殺し屋" obj2:"を" :: deed realize-only unsaid-target
+verb 頼む {hire-procure} subj:subject obj:"人" obj2:"に" obj3:"調達" obj4:"を" :: deed realize-only unsaid-target
+verb 招く {invite-guest} subj:subject obj:"客" obj2:"を" :: deed realize-only unsaid-target
+verb する {matriculate} subj:subject obj:"学校" obj2:"に" obj3:"入学" :: deed realize-only unsaid-target
+verb 開ける {open-till} subj:subject obj:"店" obj2:"を" :: deed realize-only unsaid-target
+verb する {plan-occasion} subj:subject obj:"集まり" obj2:"を" obj3:"計画" :: deed realize-only unsaid-target
+verb しまう {pocket-coins} subj:subject obj:"金" obj2:"を" :: deed realize-only unsaid-target
+verb 出す {post-ad} subj:subject obj:"広告" obj2:"を" :: deed realize-only unsaid-target
+verb 書く {prepare-application} subj:subject obj:"応募書類" obj2:"を" :: deed realize-only unsaid-target
+verb 見る {promote-staff} subj:subject obj:"使用人" obj2:"の" obj3:"面倒" obj4:"を" :: deed realize-only unsaid-target
+verb 申し込む {propose-marriage} subj:subject obj:"人" obj2:"に" obj3:"結婚" obj4:"を" :: deed realize-only unsaid-target
+verb 仕入れる {provision} subj:subject obj:"店" obj2:"に" obj3:"品物" obj4:"を" :: deed realize-only unsaid-target
+verb 片付ける {put} subj:subject obj:"物" obj2:"を" :: deed realize-only unsaid-target
+verb する {putter} subj:subject obj:"家" obj2:"の" obj3:"用事" obj4:"を" :: deed realize-only unsaid-target
+verb する {read-at} subj:subject obj:"読書" obj2:"を" :: deed realize-only unsaid-target
+verb 読む {read-doc} subj:subject obj:"書類" obj2:"を" :: deed realize-only unsaid-target
+verb 読む {read-job-board} subj:subject obj:"求人" obj2:"の" obj3:"掲示板" obj4:"を" :: deed realize-only unsaid-target
+verb 読む {read-mail} subj:subject obj:"郵便" obj2:"を" :: deed realize-only unsaid-target
+verb 迎える {receive} subj:subject obj:"人" obj2:"を" :: deed realize-only unsaid-target
+verb 雇う {recruit-staff} subj:subject obj:"使用人" obj2:"を" :: deed realize-only unsaid-target
+verb 外す {remove-ad} subj:subject obj:"広告" obj2:"を" :: deed realize-only unsaid-target
+verb 行く {report-crime} subj:subject obj:"警察" obj2:"に" :: deed realize-only unsaid-target
+verb する {respond} subj:subject obj:"人" obj2:"に" obj3:"返事" obj4:"を" :: deed realize-only unsaid-target
+verb 休む {rest} subj:subject :: deed realize-only unsaid-target
+verb 引き上げる {retire} subj:subject :: deed realize-only unsaid-target
+verb 帰る {say-goodbye} subj:subject :: deed realize-only unsaid-target
+verb する {seek-loan} subj:subject obj:"借金" obj2:"の" obj3:"相談" obj4:"を" :: deed realize-only unsaid-target
+verb 出す {send-mail} subj:subject obj:"手紙" obj2:"を" :: deed realize-only unsaid-target
+verb する {set-mealtimes} subj:subject obj:"家事" obj2:"を" :: deed realize-only unsaid-target
+verb 交わす {smalltalk} subj:subject obj:"少し" obj2:"言葉" obj3:"を" :: deed realize-only unsaid-target
+verb する {sponsor} subj:subject obj:"人" obj2:"の" obj3:"世話" obj4:"を" :: deed realize-only unsaid-target
+verb 通す {stack-browse} subj:subject obj:"書類" obj2:"に" obj3:"目" obj4:"を" :: deed realize-only unsaid-target
+verb 取る {stack-take} subj:subject obj:"書類" obj2:"を" obj3:"何枚" obj4:"か" :: deed realize-only unsaid-target
+verb 買い込む {stock-larder} subj:subject obj:"食料" obj2:"を" :: deed realize-only unsaid-target
+verb 取る {take} subj:subject obj:"物" obj2:"を" :: deed realize-only unsaid-target
+verb 受け取る {take-applications} subj:subject obj:"応募書類" obj2:"を" :: deed realize-only unsaid-target
+verb 作る {take-lover} subj:subject obj:"愛人" obj2:"を" :: deed realize-only unsaid-target
+verb 受け取る {take-my-letters} subj:subject obj:"手紙" obj2:"を" :: deed realize-only unsaid-target
+verb 調べる {take-stock} subj:subject obj:"在庫" obj2:"を" :: deed realize-only unsaid-target
+verb 話す {take-up} subj:subject obj:"人" obj2:"と" :: deed realize-only unsaid-target
+verb 伝える {tell-gossip} subj:subject obj:"噂話" obj2:"を" :: deed realize-only unsaid-target
+verb 話す {turn-down} subj:subject obj:"人" obj2:"と" :: deed realize-only unsaid-target
+verb 出す {unpocket-coins} subj:subject obj:"金" obj2:"を" :: deed realize-only unsaid-target
+verb する {wander} subj:subject obj:"散歩" obj2:"を" :: deed realize-only unsaid-target

@@ -32,7 +32,7 @@
 "หมายถึง ตอน ไหน"
 (what-meant ?_you @then)
 .
-"หมายถึง ที่ ไหน"
+"หมายถึง ที่ไหน"
 (what-meant ?_you @there)
 .
 "หมายถึง อะไร"
@@ -87,19 +87,9 @@
 (what-happened ?_I ?_then)
 .
 
-"คุณ ชื่อ อะไร"
-(what-name ?_you (/pres))
-.
-"ชื่อ อะไร"
-(what-name ?_you (/pres))
-:: parse-only
-.
 
 :EMBQ
 
-"คุณ ชื่อ อะไร"
-(what-name ?_you (/pres))
-.
 "เกิด อะไร ขึ้น"
 (what-happened ?_I ?_then)
 .

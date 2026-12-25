@@ -345,15 +345,19 @@
   ; he trusts, and risky to tell. Humiliation is degradation at another's hands, which drives revenge
   ; where shame, a judgement of oneself, drives withdrawal. A downcast feeling casts his eyes down as he
   ; says what stirs it.
+  ; A feeling that varies in strength is told in bands, its weaker and stronger beneath it, the feeling
+  ; itself the middle (tables/appraisal.mc feeling-bands): fury is anger too.
   (emotion
-    (.. joy pride hope relief gratitude affection envy jealousy disgust contempt)
-    (grief (.flags trouble-telling risky-telling downcast))
+    (.. pride hope relief gratitude affection jealousy disgust contempt)
+    (joy (.. gladness elation))
+    (envy (.. covetousness rancour))
+    (grief (.flags trouble-telling risky-telling downcast) (.. sorrow anguish))
     (distress (.flags trouble-telling risky-telling downcast))
-    (anger (.flags trouble-telling risky-telling))
-    (fear (.flags trouble-telling risky-telling))
-    (shame (.flags trouble-telling risky-telling downcast))
-    (guilt (.flags trouble-telling risky-telling downcast))
-    (humiliation (.flags trouble-telling risky-telling downcast))
+    (anger (.flags trouble-telling risky-telling) (.. irritation fury))
+    (fear (.flags trouble-telling risky-telling) (.. apprehension horror))
+    (shame (.flags trouble-telling risky-telling downcast) (.. discomfort disgrace))
+    (guilt (.flags trouble-telling risky-telling downcast) (.. regret remorse))
+    (humiliation (.flags trouble-telling risky-telling downcast) (.. embarrassment mortification))
     ; admiration: positive esteem - looking UP at competence / honour /
     ; virtue (the sibling of contempt). Minted by honour-act; the Class I
     ; stance coupling routes it to esteem+.
@@ -1001,15 +1005,19 @@
     ; The name of the man asked about, said back before what is told of him: "Walter Pike? He's a friend of mine." -
     ; (formulaic name-echo <his name>).
     (name-echo)
+    ; Who would have wanted it, guessed: "Maybe Edwin Bowden." - (formulaic suspect-guess <the man>); and
+    ; whether anyone would, guessed: "Maybe so." (funcs/questions.mc who-would, whether-would).
+    (suspect-guess)
+    (maybe-so)
     ; The sentences of a sworn complaint, the accusation a case board holds (funcs/cases.mc /complaint):
     ; the charge, the cause of death, the means, the opportunity and the motive, each said as what no
     ; evidence yet shows while the board does not back it - a phrase of its own, which the board draws apart.
     (complaint-sentence
       (.. complaint-charge complaint-cause complaint-no-cause complaint-means complaint-untied-means
           complaint-no-means complaint-opportunity complaint-no-opportunity complaint-motive complaint-no-motive))
-    ; When he last saw a man, a when-question asked of no time answered (funcs/witness.mc when-seen); the time alone
-    ; any when-question is answered by (funcs/talk.mc reckoned-reply), the time all its hearer takes in.
-    (last-seen)
+    ; The last of the episodes a when-question is about (funcs/witness.mc when-began); the time alone any
+    ; when-question is answered by (funcs/talk.mc reckoned-reply); either is the time its hearer takes in.
+    (last-time (.said-arg 1))
     (time-answer (.said-arg 1))
     ; A fact told him otherwise than he holds it, set right: "No, he's dead." - (formulaic corrected
     ; <what he holds>).
@@ -1035,12 +1043,10 @@
     ; Who a man the line introduced is, his name and who he is to the speaker: "It's a fellow named
     ; Walter Pike, an acquaintance" - (formulaic identify <name> <who>).
     (identify)
-    ; A man says who he is, asked: his name and the job he holds - (formulaic self-introduction <own-name>
-    ; [<own-job>]); his name, (formulaic own-name <first name> <name>); the job he holds, (formulaic own-job
-    ; <job>).
+    ; A man says who he is, asked: his name and that he holds his job - (formulaic self-introduction
+    ; <own-name> [{@i job <job>}]); his name, (formulaic own-name <first name> <name>).
     (self-introduction)
     (own-name)
-    (own-job)
     ; Asked who else was there, when the talk has named every man he holds there: nobody, and who there
     ; was - (formulaic none-else <men>).
     (none-else (.flags shakes-head))

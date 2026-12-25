@@ -57,7 +57,7 @@
 ; (wrong-severity ?grievance ?focus) - the severity of the act of ?focus's that caused ?grievance; an
 ; ordinary wrong's when it caused none.
 (define-func wrong-severity (?grievance ?focus)
-  (act-severity (caused-by ?grievance {?focus ? ? /ever})))
+  (act-severity (caused-by ?grievance {?focus ? ? ? /ever})))
 
 ; WHO DID IT: what @self holds of the wrongdoer ?focus bends how he answers the wrong. His care for him
 ; (kin wronging kin) holds him back from reporting him and from striking at him; his dread of him from

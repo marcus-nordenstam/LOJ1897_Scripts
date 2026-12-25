@@ -8,7 +8,7 @@ st-revieran     생르비에르
 
 upper           상류층
 middle          중산층
-lower           노동자
+lower           노동자 계급
 
 literature      문학
 music           음악
@@ -130,3 +130,137 @@ steady                        똑바로
 limping                       절뚝거리며
 shuffling                     발을 질질 끌며
 drunken-stagger               비틀거리며
+
+; Studies, houses, looks, things and occasions.
+literacy                      읽기와 쓰기
+classics                      고전
+engineering                   공학
+medicine                      의학
+law                           법률
+theology                      신학
+commerce                      상업
+natural-science               박물학
+accountancy                   회계
+navigation                    항해술
+husbandry                     농업
+primary-school-curriculum     초등 학과
+secondary-school-curriculum   중등 학과
+marksmanship                  사격
+knife-fighting                칼싸움
+swordsmanship                 검술
+pugilism                      권투
+wrestling                     레슬링
+horsemanship                  마술
+poisoning-knowledge           독약
+forgery                       위조
+lockpicking                   자물쇠 따기
+climbing                      기어오르기
+evading                       도주
+detecting                     탐정 일
+lady-honorific                레이디
+lord-honorific                로드
+duke-honorific                공작님
+duchess-honorific             공작 부인
+major-honorific               소령님
+colonel-honorific             대령님
+lord-vocative                 나리
+lady-vocative                 마님
+grace-vocative                각하
+constable                     순경
+labourer                      막일꾼
+apothecary-org                약국
+apprenticeship-pos            도제살이
+apprenticeship-org            도제살이
+bank-org                      은행
+bank-building                 은행
+barbershop-org                이발소
+barbershop-building           이발소
+church-org                    교회
+church-building               교회
+club-org                      클럽
+club-weapon                   곤봉
+factory-org                   공장
+factory-building              공장
+hospital-org                  병원
+hospital-building             병원
+hotel-org                     호텔
+hotel-building                호텔
+library-org                   도서관
+library-building              도서관
+meeting-hall-org              회관
+meeting-hall-building         회관
+museum-org                    박물관
+museum-building               박물관
+newspaper-org                 신문사
+newspaper-building            신문사
+newspaper-document            신문
+pub-org                       술집
+pub-building                  술집
+restaurant-org                식당
+restaurant-building           식당
+sports-ground-org             운동장
+sports-ground-building        운동장
+theatre-org                   극장
+theatre-building              극장
+suffrage-movement             여성 참정권 운동
+bridge-game                   브리지
+bridge-structure              다리
+cheese-food                   치즈
+cheese-smell                  치즈 냄새
+tea-drink                     차
+tea-meal                      다과
+hiding-spot-compartment       은닉처
+disease-death                 병사
+accident-death                사고사
+accident-incident             사고
+stable-finances               넉넉한 형편
+struggling-finances           쪼들리는 형편
+stable-trajectory             한결같은
+medium-girth                  보통인
+medium-strength               보통인
+thin                          마른
+fat                           뚱뚱한
+ugly                          못난
+plain-looking                 평범한
+beautiful                     아름다운
+alert                         말짱한
+tired                         피곤한
+sleepy                        졸린
+robust                        건강한
+frail                         허약한
+ailing                        앓고 있는
+invalid                       몸져누운
+relationship                  관계
+knife                         칼
+letter                        편지
+gaming                        노름
+claret                        적포도주
+dinner-party                  만찬
+engagement-party              약혼 잔치
+birthday-party                생일 잔치
+sporting-occasion             운동 경기
+church-service                예배
+market-day                    장날
+engagement-ring               약혼반지
+wedding-band                  결혼반지
+cigarette-holder              담배물부리
+summer-dress                  여름 드레스
+evening-gown                  야회복
+police-uniform                경찰 제복
+frock-coat                    프록코트
+morning-coat                  모닝코트
+trench-coat                   외투
+gun-strap                     총 멜빵
+watch-chain                   시곗줄
+ring-finger                   약손가락
+left-ring-finger              왼손 약손가락
+right-ring-finger             오른손 약손가락
+left-hand                     왼손
+right-hand                    오른손
+love-letter                   연애편지
+tryst-note                    밀회 쪽지
+denunciation-letter           고발장
+threat-letter                 협박장
+ferry-ticket                  나룻배 표
+arrest-warrant                체포 영장
+pig-bristle                   돼지털

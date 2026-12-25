@@ -1,0 +1,347 @@
+; lexicon.mlex - Thai words laid onto the fields of an ontology label, read by every clause rule of
+; syntax.mrule (format: en/lexicon.mlex). A quality or a feeling is a verb. What a man
+; is by เป็น is denied in the present by ไม่ใช่, an entry of its own beside the one that tells it.
+
+; A man's work, and his money.
+verb เป็น  {job}  subj:subject  obj:target:KIND/job  :: present undenied
+verb เป็น  {job}  subj:subject  obj:target:KIND/job  :: past
+verb ไม่   {job}  subj:subject  obj:"ใช่"  obj2:target:KIND/job  :: present denied
+verb ทำงาน  {job}  subj:subject  เป็น:target:KIND/job  :: present undenied elaborated
+verb ทำงาน  {job}  subj:subject  เป็น:target:KIND/job  :: present undenied parse-only
+verb เป็น  {job}  subj:subject  obj:target:JOB-AT  :: present undenied realize-only
+verb เป็น  {job}  subj:subject  obj:target:JOB-UNDER  :: present undenied realize-only colloquial
+verb ทำงาน  {job}  subj:subject  เป็น:target:JOB-DONE  :: present undenied realize-only elaborated
+verb มี    {job}  subj:subject  obj:"งาน"  w2:"ทำ"  :: unsaid-target untold
+verb เป็นหนี้  {owe}  subj:subject  obj:target  :: present undenied
+verb เป็นหนี้  {owe}  subj:subject  obj:target  :: past
+verb ติดหนี้  {owe}  subj:subject  obj:target  :: present untold unasked
+
+; What a man thinks of another.
+verb ชอบ       {like|adore}         subj:subject  obj:target
+verb โปรดปราน   {adore}              subj:subject  obj:target
+verb ชัง        {dislike|detest}     subj:subject  obj:target
+verb เกลียด     {detest}             subj:subject  obj:target
+verb ชื่นชม      {admire|revere}      subj:subject  obj:target
+verb เทิดทูน     {revere}             subj:subject  obj:target
+verb ดูแคลน     {disdain|despise}    subj:subject  obj:target
+verb ดูถูก       {despise}            subj:subject  obj:target
+verb ไว้ใจ       {trust|rely}         subj:subject  obj:target
+verb เชื่อใจ      {trust|rely}         subj:subject  obj:target  :: parse-only
+verb พึ่งพา      {rely}               subj:subject  obj:target
+verb ระแวง      {distrust|mistrust}  subj:subject  obj:target
+verb หวาดระแวง   {mistrust}           subj:subject  obj:target
+verb สงสัย      {suspect}            subj:subject  obj:target
+verb ผูกใจเจ็บ    {begrudge}           subj:subject  obj:target
+verb รัก        {love}               subj:subject  obj:target
+verb ทะนุถนอม    {cherish|love}       subj:subject  obj:target
+verb แอบชอบ     {fancy}              subj:subject  obj:target
+verb คิดร้าย     {wish-ill}           subj:subject  ต่อ:target
+verb สนิท       {close-friend}       subj:subject  กับ:target
+
+; His ties.
+verb หมั้น      {fiancee}  subj:subject  กับ:target  :: present undenied
+verb หมั้น      {fiancee}  subj:subject  :: present undenied unsaid-target
+verb หมั้น      {fiancee}  subj:subject  กับ:target  :: past
+verb หมั้น      {fiancee}  subj:subject  :: past unsaid-target
+verb แต่งงาน    {spouse}   subj:subject  กับ:target  :: present undenied
+verb แต่งงาน    {spouse}   subj:subject  :: present undenied unsaid-target
+verb แต่งงาน    {spouse}   subj:subject  กับ:target  :: past
+verb แต่งงาน    {spouse}   subj:subject  :: past unsaid-target
+noun "$rel(REL)"  {$rel(REL)}  subj:subject  obj:target/^human
+noun อาจารย์        {master}       subj:subject  obj:target/^human
+noun คู่สมรส     {spouse}       subj:subject  obj:target/^human
+noun คู่หมั้น     {fiancee}      subj:subject  obj:target/^human
+noun บ้าน       {home}         subj:subject  obj:target  :: unasked
+noun ชื่อ        {name}         subj:subject  obj:target  :: value
+noun สัญชาติ     {nationality}  subj:subject  obj:target  :: value
+noun อายุ       {age}          subj:subject  obj:target  :: value
+noun ชนชั้น      {class-situation}  subj:subject  obj:target  :: value
+verb มี        {child}         subj:subject  obj:"ลูก"  :: unsaid-target
+verb มี        {sibling}       subj:subject  obj:"พี่น้อง"  :: unsaid-target
+verb มี        {friend}        subj:subject  obj:"เพื่อน"  :: unsaid-target
+verb มี        {acquaintance}  subj:subject  obj:"คนรู้จัก"  :: unsaid-target
+verb มี        {fiancee}       subj:subject  obj:"คู่หมั้น"  :: unsaid-target
+verb มี        {spouse}        subj:subject  obj:"คู่สมรส"  :: unsaid-target
+verb มี        {mother}        subj:subject  obj:"แม่"  :: unsaid-target
+verb มี        {father}        subj:subject  obj:"พ่อ"  :: unsaid-target
+verb มี        {parent}        subj:subject  obj:"พ่อแม่"  :: unsaid-target
+verb มี        {master}        subj:subject  obj:"อาจารย์"  :: unsaid-target
+verb มี        {home}          subj:subject  obj:"บ้าน"  :: unsaid-target
+verb เป็น      {own}        subj:subject  obj:"เจ้าของ"  obj2:target  :: present undenied
+verb เป็น      {own}        subj:subject  obj:"เจ้าของ"  obj2:target  :: past
+verb ไม่       {own}        subj:subject  obj:"ใช่"  w2:"เจ้าของ"  obj2:target  :: present denied
+verb เป็น      {member-of}  subj:subject  obj:"สมาชิก"  ของ:target  :: present undenied
+verb เป็น      {member-of}  subj:subject  obj:"สมาชิก"  ของ:target  :: past
+verb ไม่       {member-of}  subj:subject  obj:"ใช่"  w2:"สมาชิก"  ของ:target  :: present denied
+verb เป็น      {serve}      subj:subject  obj:"ทหาร"  :: present undenied
+verb เป็น      {serve}      subj:subject  obj:"ทหาร"  :: past
+verb ไม่       {serve}      subj:subject  obj:"ใช่"  w2:"ทหาร"  :: present denied
+verb เรียน      {study}      subj:subject  (obj:target:KIND/academic-field)
+verb รับมรดก    {inherit}    subj:subject  obj:"เป็น"  obj2:target  จาก:auxiliary  :: past
+
+; What he feels, and of whom.
+verb ผูกพัน     {emotion=affection}     subj:subject  กับ:auxiliary
+verb ดีใจ       {emotion=joy}           subj:subject  กับ:auxiliary
+verb ดีใจ       {emotion=joy}           subj:subject  :: unsaid-target
+verb ยินดี       {emotion=gladness}      subj:subject  กับ:auxiliary
+verb ยินดี       {emotion=gladness}      subj:subject  :: unsaid-target
+verb ปลาบปลื้ม   {emotion=elation}       subj:subject  กับ:auxiliary
+verb ปลาบปลื้ม   {emotion=elation}       subj:subject  :: unsaid-target
+verb เสียใจ     {emotion=grief}         subj:subject  เรื่อง:auxiliary
+verb เสียใจ     {emotion=grief}         subj:subject  :: unsaid-target
+verb โกรธ      {emotion=anger}         subj:subject  obj:auxiliary
+verb โกรธ      {emotion=anger}         subj:subject  :: unsaid-target
+verb เดือดดาล    {emotion=fury}          subj:subject  กับ:auxiliary
+verb เดือดดาล    {emotion=fury}          subj:subject  :: unsaid-target
+verb กลัว       {emotion=fear}          subj:subject  obj:auxiliary
+verb กลัว       {emotion=fear}          subj:subject  :: unsaid-target
+verb หวาดผวา   {emotion=horror}        subj:subject  obj:auxiliary
+verb หวาดผวา   {emotion=horror}        subj:subject  :: unsaid-target
+verb หวั่นใจ     {emotion=apprehension}  subj:subject  เรื่อง:auxiliary
+verb หวั่นใจ     {emotion=apprehension}  subj:subject  :: unsaid-target
+verb เป็นห่วง    {emotion=anxiety}       subj:subject  obj:auxiliary
+verb กังวลใจ    {emotion=anxiety}       subj:subject
+verb ภูมิใจ      {emotion=pride}         subj:subject  ใน:auxiliary
+verb ภูมิใจ      {emotion=pride}         subj:subject  :: unsaid-target
+verb รำคาญ     {emotion=irritation}    subj:subject  obj:auxiliary
+verb รำคาญ     {emotion=irritation}    subj:subject  :: unsaid-target
+verb แปลกใจ    {emotion=surprise}      subj:subject  กับ:auxiliary
+verb แปลกใจ    {emotion=surprise}      subj:subject  :: unsaid-target
+verb โล่งใจ      {emotion=relief}        subj:subject  เรื่อง:auxiliary
+verb โล่งใจ      {emotion=relief}        subj:subject  :: unsaid-target
+verb สำนึกบุญคุณ  {emotion=gratitude}     subj:subject  obj:auxiliary
+verb สำนึกบุญคุณ  {emotion=gratitude}     subj:subject  :: unsaid-target
+verb หึง        {emotion=jealousy}      subj:subject  obj:auxiliary
+verb หึง        {emotion=jealousy}      subj:subject  :: unsaid-target
+verb อิจฉา      {emotion=envy}          subj:subject  obj:auxiliary
+verb อิจฉา      {emotion=envy}          subj:subject  :: unsaid-target
+verb เศร้าใจ     {emotion=sorrow}        subj:subject  เรื่อง:auxiliary
+verb เศร้าใจ     {emotion=sorrow}        subj:subject  :: unsaid-target
+verb ทุกข์ใจ      {emotion=anguish}       subj:subject  เรื่อง:auxiliary
+verb ทุกข์ใจ      {emotion=anguish}       subj:subject  :: unsaid-target
+verb รังเกียจ    {emotion=disgust}       subj:subject  obj:auxiliary
+verb เหยียดหยาม  {emotion=contempt}      subj:subject  obj:auxiliary
+verb คิดถึง      {emotion=pining}        subj:subject  obj:auxiliary
+verb สำนึกผิด    {emotion=regret}        subj:subject  เรื่อง:auxiliary
+verb สำนึกผิด    {emotion=regret}        subj:subject  :: unsaid-target
+verb เห็นใจ     {emotion=sympathy}      subj:subject  obj:auxiliary
+verb สนใจ      {interest}              subj:subject  obj:target:KIND/domain
+
+; What he is. Looks and gait are said alike of now and of then, and read as of now.
+verb เป็น   {nationality}  subj:subject  obj:"คน"  obj2:target:KIND/nationality  :: present undenied
+verb เป็น   {nationality}  subj:subject  obj:"คน"  obj2:target:KIND/nationality  :: past
+verb ไม่    {nationality}  subj:subject  obj:"ใช่"  w2:"คน"  obj2:target:KIND/nationality  :: present denied
+verb เป็น   {class-situation}  subj:subject  obj:"คน"  obj2:target:KIND/class-situation  :: present undenied
+verb เป็น   {class-situation}  subj:subject  obj:"คน"  obj2:target:KIND/class-situation  :: past
+verb ไม่    {class-situation}  subj:subject  obj:"ใช่"  w2:"คน"  obj2:target:KIND/class-situation  :: present denied
+verb เป็น   {gender=male}    subj:subject  obj:"ผู้ชาย"  :: present undenied
+verb ไม่    {gender=male}    subj:subject  obj:"ใช่"  w2:"ผู้ชาย"  :: present denied
+verb เป็น   {gender=female}  subj:subject  obj:"ผู้หญิง"  :: present undenied
+verb ไม่    {gender=female}  subj:subject  obj:"ใช่"  w2:"ผู้หญิง"  :: present denied
+verb ตัว     {height}      subj:subject  obj:target:KIND/height  :: undenied present
+verb ตัว     {height}      subj:subject  obj:target:KIND/height  :: undenied past realize-only
+verb ตัว     {height}      subj:subject  obj:"ไม่"  obj2:target:KIND/height  :: denied present
+verb ตัว     {height}      subj:subject  obj:"ไม่"  obj2:target:KIND/height  :: denied past realize-only
+verb รูปร่าง   {girth}       subj:subject  obj:target:KIND/girth  :: undenied present
+verb รูปร่าง   {girth}       subj:subject  obj:target:KIND/girth  :: undenied past realize-only
+verb รูปร่าง   {girth}       subj:subject  obj:"ไม่"  obj2:target:KIND/girth  :: denied present
+verb รูปร่าง   {girth}       subj:subject  obj:"ไม่"  obj2:target:KIND/girth  :: denied past realize-only
+verb หน้าตา  {appearance}  subj:subject  obj:target:KIND/appearance  :: undenied present
+verb หน้าตา  {appearance}  subj:subject  obj:target:KIND/appearance  :: undenied past realize-only
+verb หน้าตา  {appearance}  subj:subject  obj:"ไม่"  obj2:target:KIND/appearance  :: denied present
+verb หน้าตา  {appearance}  subj:subject  obj:"ไม่"  obj2:target:KIND/appearance  :: denied past realize-only
+verb เดินเหิน  {gait}        subj:subject  obj:target:KIND/gait  :: undenied present
+verb เดินเหิน  {gait}        subj:subject  obj:target:KIND/gait  :: undenied past realize-only
+verb เดินเหิน  {gait}        subj:subject  obj:"ไม่"  obj2:target:KIND/gait  :: denied present
+verb เดินเหิน  {gait}        subj:subject  obj:"ไม่"  obj2:target:KIND/gait  :: denied past realize-only
+verb ตื่นตัว   {alertness=alert}   subj:subject
+verb เหนื่อย   {alertness=tired}   subj:subject
+verb ง่วง     {alertness=sleepy}  subj:subject
+verb ป่วย    {health-situation=ailing}   subj:subject
+verb แข็งแรง  {health-situation=robust}   subj:subject
+verb อ่อนแอ   {health-situation=frail}    subj:subject
+verb นอนป่วย    {health-situation=invalid}  subj:subject
+verb อายุ    {age}  subj:subject  obj:target:NUM  tail:"ปี"  :: undenied
+verb ไม่     {age}  subj:subject  obj:"ได้"  w2:"อายุ"  obj2:target:NUM  tail:"ปี"  :: present denied
+verb ตาย    {condition=dead}   subj:subject  obj:"แล้ว"  :: present undenied
+verb ยัง     {condition=dead}   subj:subject  obj:"ไม่"  w2:"ตาย"  :: present denied
+verb ยัง     {condition=alive}  subj:subject  obj:"มี"  w2:"ชีวิต"  w3:"อยู่"  :: undenied
+verb อาศัย   {home}  subj:subject  obj:"อยู่"  ที่:target  :: present undenied
+verb อาศัย   {home}  subj:subject  obj:"อยู่"  ที่:target  :: past
+verb อยู่     {be=_}  subj:subject  obj:place:AT-PLACE
+
+; Asked by the asked slot's own word: "คุณอาศัยอยู่ที่ไหน", "คุณอายุเท่าไหร่".
+verb ชื่อ     {name}          subj:subject  obj:target:PNAME  :: undenied
+verb ชื่อ     {name}          subj:subject  obj:target?อะไร
+verb อาศัย   {home}          subj:subject  obj:"อยู่"  obj2:target?ที่ไหน
+verb อยู่     {home}          subj:subject  obj:target?ที่ไหน  :: parse-only
+verb อายุ    {age}           subj:subject  obj:target?เท่าไหร่
+verb เป็น   {nationality}   subj:subject  obj:"คน"  w2:"ชาติ"  obj2:target?อะไร
+verb เป็น   {nationality}   subj:subject  obj:"คน"  obj2:target?ที่ไหน  :: parse-only
+verb เกิด    {birth-date}    subj:subject  obj:target?เมื่อไหร่  :: now
+verb ตาย    {death-date}    subj:subject  obj:target?เมื่อไหร่  :: now
+verb ทำงาน  "value (what-job subject)"  subj:subject  obj:target?อะไร  :: present
+
+; What the one asked saw, and what a man knows.
+verb เห็น    "(involving target /per)"  subj:"คุณ"  obj:target
+verb เจอ    "(involving target /per)"  subj:"คุณ"  obj:target  :: parse-only
+verb รู้      {(set-knows)}  subj:subject  obj:"ว่า"  obj2:target:ST
+
+; Deeds.
+verb ฆ่า      {kill}       subj:subject  obj:target  :: deed
+verb ขโมย    {steal}      subj:subject  obj:"ของ"  จาก:target  :: deed
+verb ขโมย    {steal}      subj:subject  obj:auxiliary  จาก:target  :: deed
+verb เขียน    {WRITE}      subj:subject  (obj:target)  :: deed
+verb อ่าน     {READ}       subj:subject  (obj:target)  :: deed
+verb จุด      {LIGHT}      subj:subject  obj:target  :: deed
+verb เปิด     {OPEN}       subj:subject  obj:target  :: deed
+verb ปิด      {CLOSE}      subj:subject  obj:target  :: deed
+verb ดื่ม      {DRINK}      subj:subject  (obj:target)  :: deed
+verb กิน      {EAT}        subj:subject  (obj:target)  :: deed
+verb ค้นเจอ   {FIND}       subj:subject  obj:target  :: deed
+verb จ่ายเงิน   {pay}        subj:subject  ให้:target  :: deed
+verb แฉ      {expose}     subj:subject  obj:target  :: deed
+verb บีบคอ    {strangle}   subj:subject  obj:target  :: deed
+verb ยิง      {shoot}      subj:subject  obj:target  :: deed
+verb ติดสินบน  {bribe}      subj:subject  obj:target  :: deed
+verb ข่มขู่     {coerce}     subj:subject  obj:target  :: deed
+verb แจ้งจับ   {denounce}   subj:subject  obj:target  :: deed
+verb ทำให้    {humiliate}  subj:subject  obj:target  tail:"อับอาย"  :: deed
+verb ทำร้าย   {hurt}       subj:subject  obj:target  :: deed
+verb ล่อลวง   {seduce}     subj:subject  obj:target  :: deed
+verb ตัด      {disinherit}  subj:subject  obj:target  tail:"ออก"  w2:"จาก"  w3:"กอง"  w4:"มรดก"  :: deed
+verb จ้าง     {hire-assassin}  subj:subject  obj:"คน"  w2:"ไป"  w3:"ฆ่า"  obj2:target  :: deed
+verb หักหลัง   {betray-act}  subj:subject  obj:target  :: deed parse-only
+verb ดูหมิ่น    {slight-act}  subj:subject  obj:target  :: deed parse-only
+verb ประทุษร้าย  {harm-act}   subj:subject  obj:target  :: deed parse-only
+verb ทอดทิ้ง   {abandonment-act}  subj:subject  obj:target  :: deed parse-only
+verb หย่า     {divorce}    subj:subject  กับ:target  :: deed
+verb จีบ      {flirt}      subj:subject  obj:target  :: deed
+verb เลิก     {break-off}  subj:subject  กับ:target  :: deed
+verb ขอ      {propose-marriage}  subj:subject  obj:target  tail:"แต่งงาน"  :: deed
+verb หลับนอน  {HAVE-SEX-WITH}  subj:subject  กับ:target  :: deed
+verb ตาย     {DIE}        subj:subject  :: deed realize-only unsaid-target past
+verb ตั้งใจจะ   {intent}     subj:subject  obj:target:INF  :: unasked
+
+; A man come upon, and the walks a man is seen on.
+verb เจอ     {DISCOVER}  subj:subject  obj:target  :: deed
+verb พบ      {DISCOVER}  subj:subject  obj:target  :: deed elaborated
+verb ไป      {DISCOVER}  subj:subject  obj:"เจอ"  obj2:target  :: deed realize-only colloquial
+verb เดิน     {WALK}   subj:subject  obj:"ออกมา"  จาก:place:OUT-OF  มายัง:target:ROUTE  :: realize-only
+verb ก้าว     {WALK}   subj:subject  obj:"ออกมา"  จาก:place:OUT-OF  มายัง:target:ROUTE  :: realize-only colloquial
+verb เลี้ยว    {WALK}   subj:subject  obj:"เข้า"  obj2:target:ON-WAY  tail:"ไป"  unsaid:place:ROUTE  :: realize-only
+verb เดิน     {WALK}   subj:subject  obj:"เข้าไป"  ใน:target:OUT-OF  unsaid:place:ROUTE  :: realize-only
+verb มา      {go-to==talk-distance}  subj:subject  obj:"หา"  obj2:target  :: deed realize-only
+verb เดิน     {go-to}  subj:subject  obj:"ออกมา"  จาก:place:OUT-OF  :: realize-only
+verb ก้าว     {go-to}  subj:subject  obj:"ออกมา"  จาก:place:OUT-OF  :: realize-only colloquial
+verb เลี้ยว    {go-to}  subj:subject  obj:"เข้า"  obj2:target:ROUTE  tail:"ไป"  :: realize-only
+verb กลับ     {go-to}  subj:subject  obj:target:OWN-HOME  :: realize-only
+verb ไป      {go-to}  subj:subject  ที่:target  :: realize-only
+verb เดิน     {go-to}  subj:subject  obj:"ไป"  ตาม:place:ROUTE  obj2:"ไป"  ที่:target  :: going realize-only
+
+; Tasks: an act said in its own words, its target unsaid. Said only, as a deed's own entry reads it.
+verb ปล่อย  {LET}  subj:subject  obj:"เช่า"  w2:"บ้าน"  :: deed realize-only unsaid-target unasked
+verb รับ  {accept-job-offer}  subj:subject  obj:"งาน"  :: deed realize-only unsaid-target unasked
+verb ไป  {acquire}  subj:subject  obj:"หา"  w2:"ของ"  w3:"มา"  :: deed realize-only unsaid-target unasked
+verb สมัคร  {apply-for}  subj:subject  obj:"งาน"  :: deed realize-only unsaid-target unasked
+verb จัดการ  {arrange-match}  subj:subject  obj:"เรื่อง"  w2:"แต่งงาน"  :: deed realize-only unsaid-target unasked
+verb ไป  {attend}  subj:subject  obj:"ร่วม"  w2:"งาน"  :: deed realize-only unsaid-target unasked
+verb ไป  {attend-church-service}  subj:subject  obj:"โบสถ์"  :: deed realize-only unsaid-target unasked
+verb ลง  {back}  subj:subject  obj:"เงิน"  w2:"พนัน"  :: deed realize-only unsaid-target unasked
+verb เลิก  {break-off}  subj:subject  obj:"กับ"  w2:"คน"  :: deed realize-only unsaid-target unasked
+verb ติดสินบน  {bribe}  subj:subject  obj:"คน"  :: deed realize-only unsaid-target unasked
+verb ฝัง  {bury}  subj:subject  obj:"ศพ"  :: deed realize-only unsaid-target unasked
+verb ไป  {buy}  subj:subject  obj:"ซื้อ"  w2:"ของ"  :: deed realize-only unsaid-target unasked
+verb ขน  {carry-home}  subj:subject  obj:"ของ"  w2:"กลับ"  w3:"บ้าน"  :: deed realize-only unsaid-target unasked
+verb ไป  {catch-up}  subj:subject  obj:"พบ"  w2:"ใคร"  w3:"คน"  w4:"หนึ่ง"  :: deed realize-only unsaid-target unasked
+verb ข่มขู่  {coerce}  subj:subject  obj:"คน"  :: deed realize-only unsaid-target unasked
+verb รวบรวม  {collect-applications}  subj:subject  obj:"ใบ"  w2:"สมัคร"  :: deed realize-only unsaid-target unasked
+verb เขียน  {confess-letter}  subj:subject  obj:"จดหมาย"  :: deed realize-only unsaid-target unasked
+verb ไป  {find-out}  subj:subject  obj:"สืบ"  w2:"เรื่อง"  w3:"หนึ่ง"  :: deed realize-only unsaid-target unasked
+verb จีบ  {flirt}  subj:subject  obj:"คน"  :: deed realize-only unsaid-target unasked
+verb ทำความรู้จัก  {get-acquainted}  subj:subject  obj:"กับ"  w2:"ใคร"  w3:"คน"  w4:"หนึ่ง"  :: deed realize-only unsaid-target unasked
+verb หา  {get-job}  subj:subject  obj:"งาน"  :: deed realize-only unsaid-target unasked
+verb คลอด  {give-birth}  subj:subject  obj:"ลูก"  :: deed realize-only unsaid-target unasked
+verb คลอด  {GIVE-BIRTH}  subj:subject  obj:"ลูก"  :: deed realize-only unsaid-target unasked
+verb ไป  {inquire}  subj:subject  obj:"ถาม"  w2:"ไถ่"  :: deed realize-only unsaid-target unasked
+verb แนะนำ  {introduce}  subj:subject  obj:"ให้"  w2:"รู้จัก"  w3:"กัน"  :: deed realize-only unsaid-target unasked
+verb ฆ่า  {kill}  subj:subject  obj:"คน"  :: deed realize-only unsaid-target unasked
+verb คุย  {attend-talk}  subj:subject  obj:"กับ"  w2:"ใคร"  w3:"คน"  w4:"หนึ่ง"  :: deed realize-only unsaid-target unasked
+verb ดูแล  {convey-corpse}  subj:subject  obj:"ศพ"  :: deed realize-only unsaid-target unasked
+verb เดิน  {cross}  subj:subject  obj:"ข้าม"  w2:"ไป"  :: deed realize-only unsaid-target unasked
+verb แจ้งจับ  {denounce}  subj:subject  obj:"คน"  :: deed realize-only unsaid-target unasked
+verb จัดการ  {disinherit}  subj:subject  obj:"เรื่อง"  w2:"มรดก"  :: deed realize-only unsaid-target unasked
+verb ไล่  {dismiss}  subj:subject  obj:"คน"  w2:"ออก"  :: deed realize-only unsaid-target unasked
+verb หย่า  {divorce}  subj:subject  :: deed realize-only unsaid-target unasked
+verb เขียน  {draft-verdict}  subj:subject  obj:"คำ"  w2:"ตัดสิน"  :: deed realize-only unsaid-target unasked
+verb กิน  {eat}  subj:subject  obj:"ข้าว"  :: deed realize-only unsaid-target unasked
+verb ย้าย  {emigrate}  subj:subject  obj:"ไป"  w2:"ต่าง"  w3:"ประเทศ"  :: deed realize-only unsaid-target unasked
+verb เข้าไป  {enter-building}  subj:subject  obj:"ใน"  w2:"ตึก"  :: deed realize-only unsaid-target unasked
+verb เข้า  {enter-room}  subj:subject  obj:"ห้อง"  :: deed realize-only unsaid-target unasked
+verb เข้า  {enter-room-kind}  subj:subject  obj:"ห้อง"  :: deed realize-only unsaid-target unasked
+verb แฉ  {expose}  subj:subject  obj:"คน"  :: deed realize-only unsaid-target unasked
+verb ชก  {fight}  subj:subject  obj:"ต่อย"  w2:"กับ"  w3:"คน"  :: deed realize-only unsaid-target unasked
+verb ไป  {find-building}  subj:subject  obj:"หา"  w2:"สถานที่"  :: deed realize-only unsaid-target unasked
+verb ไป  {find-person}  subj:subject  obj:"ตาม"  w2:"หา"  w3:"คน"  :: deed realize-only unsaid-target unasked
+verb ไป  {find-room}  subj:subject  obj:"หา"  w2:"ห้อง"  :: deed realize-only unsaid-target unasked
+verb ไป  {find-thing}  subj:subject  obj:"หา"  w2:"ของ"  :: deed realize-only unsaid-target unasked
+verb เล่น  {gamble}  subj:subject  obj:"การ"  w2:"พนัน"  :: deed realize-only unsaid-target unasked
+verb ไป  {get}  subj:subject  obj:"เอา"  w2:"ของ"  :: deed realize-only unsaid-target unasked
+verb ส่ง  {give}  subj:subject  obj:"ของ"  w2:"ให้"  :: deed realize-only unsaid-target unasked
+verb เอา  {give-charity}  subj:subject  obj:"เงิน"  w2:"ไป"  w3:"ทำบุญ"  w4:"ที่"  w5:"โบสถ์"  :: deed realize-only unsaid-target unasked
+verb ไป  {go-drink}  subj:subject  obj:"ดื่ม"  w2:"เหล้า"  :: deed realize-only unsaid-target unasked
+verb ออก  {go-to}  subj:subject  obj:"ไป"  w2:"ข้าง"  w3:"นอก"  :: deed realize-only unsaid-target unasked
+verb เข้า  {go-to-bed}  subj:subject  obj:"นอน"  :: deed realize-only unsaid-target unasked
+verb ทัก  {hail}  subj:subject  obj:"ใคร"  w2:"คน"  w3:"หนึ่ง"  :: deed realize-only unsaid-target unasked
+verb รับ  {hire-applicant}  subj:subject  obj:"คน"  w2:"เข้า"  w3:"ทำงาน"  :: deed realize-only unsaid-target unasked
+verb จ้าง  {hire-assassin}  subj:subject  obj:"มือปืน"  :: deed realize-only unsaid-target unasked
+verb จ้าง  {hire-procure}  subj:subject  obj:"คน"  w2:"หา"  w3:"ของ"  :: deed realize-only unsaid-target unasked
+verb ทำให้  {humiliate}  subj:subject  obj:"คน"  w2:"อับอาย"  :: deed realize-only unsaid-target unasked
+verb ทำร้าย  {hurt}  subj:subject  obj:"คน"  :: deed realize-only unsaid-target unasked
+verb เชิญ  {invite-guest}  subj:subject  obj:"แขก"  :: deed realize-only unsaid-target unasked
+verb เข้า  {matriculate}  subj:subject  obj:"เรียน"  :: deed realize-only unsaid-target unasked
+verb เปิด  {open-till}  subj:subject  obj:"ร้าน"  :: deed realize-only unsaid-target unasked
+verb ใช้  {pay}  subj:subject  obj:"หนี้"  :: deed realize-only unsaid-target unasked
+verb วาง  {plan-occasion}  subj:subject  obj:"แผน"  w2:"งาน"  w3:"เลี้ยง"  :: deed realize-only unsaid-target unasked
+verb เก็บ  {pocket-coins}  subj:subject  obj:"เงิน"  :: deed realize-only unsaid-target unasked
+verb ติด  {post-ad}  subj:subject  obj:"ประกาศ"  :: deed realize-only unsaid-target unasked
+verb เขียน  {prepare-application}  subj:subject  obj:"ใบ"  w2:"สมัคร"  :: deed realize-only unsaid-target unasked
+verb ดูแล  {promote-staff}  subj:subject  obj:"ลูกน้อง"  :: deed realize-only unsaid-target unasked
+verb ขอ  {propose-marriage}  subj:subject  obj:"แต่งงาน"  :: deed realize-only unsaid-target unasked
+verb เติม  {provision}  subj:subject  obj:"ของ"  w2:"ใน"  w3:"ร้าน"  :: deed realize-only unsaid-target unasked
+verb เก็บ  {put}  subj:subject  obj:"ของ"  :: deed realize-only unsaid-target unasked
+verb ทำ  {putter}  subj:subject  obj:"งาน"  w2:"บ้าน"  :: deed realize-only unsaid-target unasked
+verb อ่าน  {read-at}  subj:subject  obj:"หนังสือ"  :: deed realize-only unsaid-target unasked
+verb อ่าน  {read-doc}  subj:subject  obj:"เอกสาร"  :: deed realize-only unsaid-target unasked
+verb อ่าน  {read-job-board}  subj:subject  obj:"ประกาศ"  w2:"รับ"  w3:"สมัคร"  w4:"งาน"  :: deed realize-only unsaid-target unasked
+verb อ่าน  {read-mail}  subj:subject  obj:"จดหมาย"  :: deed realize-only unsaid-target unasked
+verb ต้อนรับ  {receive}  subj:subject  obj:"ใคร"  w2:"คน"  w3:"หนึ่ง"  :: deed realize-only unsaid-target unasked
+verb หา  {recruit-staff}  subj:subject  obj:"คน"  w2:"มา"  w3:"ทำงาน"  :: deed realize-only unsaid-target unasked
+verb เอา  {remove-ad}  subj:subject  obj:"ประกาศ"  w2:"ลง"  :: deed realize-only unsaid-target unasked
+verb แจ้งความ  {report-crime}  subj:subject  :: deed realize-only unsaid-target unasked
+verb ตอบ  {respond}  subj:subject  obj:"ใคร"  w2:"คน"  w3:"หนึ่ง"  :: deed realize-only unsaid-target unasked
+verb พัก  {rest}  subj:subject  obj:"ผ่อน"  :: deed realize-only unsaid-target unasked
+verb ปลีก  {retire}  subj:subject  obj:"ตัว"  w2:"ออกมา"  :: deed realize-only unsaid-target unasked
+verb ขอ  {say-goodbye}  subj:subject  obj:"ตัว"  w2:"กลับ"  :: deed realize-only unsaid-target unasked
+verb ล่อลวง  {seduce}  subj:subject  obj:"คน"  :: deed realize-only unsaid-target unasked
+verb ไป  {seek-loan}  subj:subject  obj:"ขอ"  w2:"กู้"  w3:"เงิน"  :: deed realize-only unsaid-target unasked
+verb ส่ง  {send-mail}  subj:subject  obj:"จดหมาย"  :: deed realize-only unsaid-target unasked
+verb ดูแล  {set-mealtimes}  subj:subject  obj:"งาน"  w2:"บ้าน"  :: deed realize-only unsaid-target unasked
+verb ยิง  {shoot}  subj:subject  obj:"คน"  :: deed realize-only unsaid-target unasked
+verb คุย  {smalltalk}  subj:subject  obj:"เล่น"  :: deed realize-only unsaid-target unasked
+verb ดูแล  {sponsor}  subj:subject  obj:"ลูกศิษย์"  :: deed realize-only unsaid-target unasked
+verb เปิด  {stack-browse}  subj:subject  obj:"ดู"  w2:"เอกสาร"  :: deed realize-only unsaid-target unasked
+verb หยิบ  {stack-take}  subj:subject  obj:"เอกสาร"  :: deed realize-only unsaid-target unasked
+verb ขโมย  {steal}  subj:subject  obj:"ของ"  :: deed realize-only unsaid-target unasked
+verb เติม  {stock-larder}  subj:subject  obj:"ของ"  w2:"ใน"  w3:"ครัว"  :: deed realize-only unsaid-target unasked
+verb บีบคอ  {strangle}  subj:subject  obj:"คน"  :: deed realize-only unsaid-target unasked
+verb หยิบ  {take}  subj:subject  obj:"ของ"  :: deed realize-only unsaid-target unasked
+verb รับ  {take-applications}  subj:subject  obj:"ใบ"  w2:"สมัคร"  :: deed realize-only unsaid-target unasked
+verb คบ  {take-lover}  subj:subject  obj:"ชู้"  :: deed realize-only unsaid-target unasked
+verb ไป  {take-my-letters}  subj:subject  obj:"รับ"  w2:"จดหมาย"  :: deed realize-only unsaid-target unasked
+verb ตรวจ  {take-stock}  subj:subject  obj:"นับ"  w2:"ของ"  :: deed realize-only unsaid-target unasked
+verb คุย  {take-up}  subj:subject  obj:"กับ"  w2:"ใคร"  w3:"คน"  w4:"หนึ่ง"  :: deed realize-only unsaid-target unasked
+verb เล่า  {tell-gossip}  subj:subject  obj:"ข่าว"  w2:"ให้"  w3:"คน"  w4:"ฟัง"  :: deed realize-only unsaid-target unasked
+verb คุย  {turn-down}  subj:subject  obj:"กับ"  w2:"ใคร"  w3:"คน"  w4:"หนึ่ง"  :: deed realize-only unsaid-target unasked
+verb หยิบ  {unpocket-coins}  subj:subject  obj:"เงิน"  w2:"ออกมา"  :: deed realize-only unsaid-target unasked
+verb ไป  {wander}  subj:subject  obj:"เดิน"  w2:"เล่น"  :: deed realize-only unsaid-target unasked

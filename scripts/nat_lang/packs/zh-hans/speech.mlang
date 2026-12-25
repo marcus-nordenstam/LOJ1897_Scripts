@@ -4,6 +4,7 @@
 fuse:          none
 list-two:      "和"
 list-final:    "，然后"
+run-two:       "，"
 list-sep:      "，"
 token-space:   ""
 sentence-case: no

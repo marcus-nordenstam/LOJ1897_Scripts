@@ -1,0 +1,407 @@
+; lexicon.mlex - Simplified Chinese words laid onto the fields of an ontology label, read by every
+; clause rule of syntax.mrule (format: en/lexicon.mlex). A pred stands after what it is about, "对法律
+; 感兴趣". A feeling said of a man alone has two entries: told with 很, asked and denied without it.
+
+; A man's work, and his money.
+verb 是  {job}  subj:subject  obj:target:KIND/job  :: present
+verb 当  {job}  subj:subject  obj:target:KIND/job  :: past
+verb 是  {job}  subj:subject  obj:target:JOB-AT  :: present realize-only
+verb 在  {job}  subj:subject  obj:target:JOB-UNDER  :: present realize-only familiar
+verb 在  {job}  subj:subject  obj:target:JOB-DONE  :: present realize-only elaborated
+noun 工作  {job}  subj:subject  obj:target  :: untold unasked
+verb 欠  {owe}  subj:subject  obj:target  tail:"钱"
+verb 欠债  {owe}  subj:subject  :: parse-only
+
+; What a man thinks of another.
+verb 喜欢  {like|adore}         subj:subject  obj:target
+verb 爱慕  {adore}              subj:subject  obj:target
+verb 讨厌  {dislike|detest}     subj:subject  obj:target
+verb 恨    {detest}             subj:subject  obj:target
+verb 钦佩  {admire|revere}      subj:subject  obj:target
+verb 崇敬  {revere}             subj:subject  obj:target
+verb 轻视  {disdain|despise}    subj:subject  obj:target
+verb 鄙视  {despise}            subj:subject  obj:target
+verb 信任  {trust|rely}         subj:subject  obj:target
+verb 依靠  {rely}               subj:subject  obj:target
+verb 信不过  {distrust|mistrust}  subj:subject  obj:target  :: undenied
+verb 提防  {mistrust}           subj:subject  obj:target
+verb 没有信不过  {distrust|mistrust}  subj:subject  obj:target  :: denied
+verb 怀疑  {suspect}            subj:subject  obj:target
+verb 嫉恨  {begrudge}           subj:subject  obj:target
+verb 爱    {love}               subj:subject  obj:target
+verb 疼爱  {cherish|love}       subj:subject  obj:target
+verb 迷恋  {fancy}              subj:subject  obj:target
+verb 盼    {wish-ill}           subj:subject  obj:target  tail:"倒霉"
+pred "很亲近"   {close-friend}  subj:subject  跟:target  :: undenied
+pred "不亲近"   {close-friend}  subj:subject  跟:target  :: denied
+
+; His ties.
+pred "订了婚"  {fiancee}  subj:subject  跟:target  :: undenied
+pred "没有订婚"  {fiancee}  subj:subject  跟:target  :: denied
+verb 订婚        {fiancee}  subj:subject  :: undenied
+pred "是夫妻"   {spouse}  subj:subject  跟:target  :: undenied
+pred "不是夫妻"  {spouse}  subj:subject  跟:target  :: denied
+verb 结婚        {spouse}  subj:subject  :: undenied
+verb 没结婚      {spouse}  subj:subject  :: denied
+verb 结          {spouse}  subj:subject  obj:"婚"  :: past untold unasked
+noun "$rel(REL)"  {$rel(REL)}  subj:subject  obj:target/^human
+noun 师傅   {master}       subj:subject  obj:target/^human
+noun 家     {home}         subj:subject  obj:target  :: unasked
+noun 名字   {name}         subj:subject  obj:target  :: value
+noun 国籍   {nationality}  subj:subject  obj:target  :: value
+noun 年龄   {age}          subj:subject  obj:target  :: value
+noun 阶层   {class-situation}  subj:subject  obj:target  :: value
+verb 拥有   {own}          subj:subject  obj:target
+verb 属于   {member-of}    subj:subject  obj:target
+verb 学     {study}        subj:subject  (obj:target:KIND/academic-field)
+verb 当     {serve}        subj:subject  obj:"兵"
+verb 从     {inherit}      subj:subject  obj:auxiliary  obj2:"那里继承了"  obj3:target  :: past undenied
+
+; What he feels, and of whom.
+pred "有感情"    {emotion=affection}  subj:subject  对:auxiliary  :: undenied
+pred "没有感情"  {emotion=affection}  subj:subject  对:auxiliary  :: denied
+pred 高兴         {emotion=joy}        subj:subject  为:auxiliary
+pred 很高兴  {emotion=joy}  subj:subject  :: undenied unasked
+verb 高兴  {emotion=joy}  subj:subject  :: untold
+pred 开心         {emotion=gladness}   subj:subject  为:auxiliary
+pred 很开心  {emotion=gladness}  subj:subject  :: undenied unasked
+verb 开心  {emotion=gladness}  subj:subject  :: untold
+pred 欣喜若狂     {emotion=elation}    subj:subject  为:auxiliary
+pred 欣喜若狂  {emotion=elation}  subj:subject
+pred 伤心         {emotion=grief}      subj:subject  为:auxiliary
+pred 很伤心  {emotion=grief}  subj:subject  :: undenied unasked
+verb 伤心  {emotion=grief}  subj:subject  :: untold
+verb 生           {emotion=anger}      subj:subject  obj:auxiliary  tail:"的气"
+pred 很生气  {emotion=anger}  subj:subject  :: undenied unasked
+verb 生气  {emotion=anger}  subj:subject  :: untold
+pred 怒不可遏     {emotion=fury}       subj:subject  对:auxiliary  :: undenied
+pred "没有怒不可遏"  {emotion=fury}  subj:subject  对:auxiliary  :: denied
+verb 气坏         {emotion=fury}       subj:subject  :: undenied
+verb 怕           {emotion=fear}       subj:subject  obj:auxiliary
+verb 害怕         {emotion=fear}       subj:subject  obj:auxiliary  :: parse-only
+pred 很害怕  {emotion=fear}  subj:subject  :: undenied unasked
+verb 害怕  {emotion=fear}  subj:subject  :: untold
+pred "怕得要命"  {emotion=horror}    subj:subject  对:auxiliary  :: undenied
+pred "没有怕得要命"  {emotion=horror}  subj:subject  对:auxiliary  :: denied
+verb 吓坏         {emotion=horror}     subj:subject  :: undenied
+pred "很不安"    {emotion=apprehension}  subj:subject  对:auxiliary  :: undenied
+pred 很不安  {emotion=apprehension}  subj:subject  :: undenied unasked
+verb 不安  {emotion=apprehension}  subj:subject  :: untold
+pred "没有不安"  {emotion=apprehension}  subj:subject  对:auxiliary  :: denied
+pred 担心         {emotion=anxiety}    subj:subject  为:auxiliary
+pred 很担心  {emotion=anxiety}  subj:subject  :: undenied unasked
+verb 担心  {emotion=anxiety}  subj:subject  :: untold
+pred 骄傲         {emotion=pride}      subj:subject  为:auxiliary
+pred 很骄傲  {emotion=pride}  subj:subject  :: undenied unasked
+verb 骄傲  {emotion=pride}  subj:subject  :: untold
+pred "很恼火"    {emotion=irritation}  subj:subject  对:auxiliary  :: undenied
+pred 很恼火  {emotion=irritation}  subj:subject  :: undenied unasked
+verb 恼火  {emotion=irritation}  subj:subject  :: untold
+pred "不恼火"    {emotion=irritation}  subj:subject  对:auxiliary  :: denied
+pred "很惊讶"    {emotion=surprise}   subj:subject  对:auxiliary  :: undenied
+pred "不惊讶"    {emotion=surprise}   subj:subject  对:auxiliary  :: denied
+pred 很惊讶  {emotion=surprise}  subj:subject  :: undenied unasked
+verb 惊讶  {emotion=surprise}  subj:subject  :: untold
+pred "松了一口气"  {emotion=relief}  subj:subject  为:auxiliary  :: undenied
+pred "没有松一口气"  {emotion=relief}  subj:subject  为:auxiliary  :: denied
+pred "松了一口气"  {emotion=relief}  subj:subject  :: undenied
+verb 感激         {emotion=gratitude}  subj:subject  obj:auxiliary
+pred 很感激  {emotion=gratitude}  subj:subject  :: undenied unasked
+verb 感激  {emotion=gratitude}  subj:subject  :: untold
+verb 吃           {emotion=jealousy}   subj:subject  obj:auxiliary  tail:"的醋"
+verb 嫉妒         {emotion=envy}       subj:subject  obj:auxiliary
+pred 很嫉妒  {emotion=envy}  subj:subject  :: undenied unasked
+verb 嫉妒  {emotion=envy}  subj:subject  :: untold
+pred 难过         {emotion=sorrow}     subj:subject  为:auxiliary
+pred 很难过  {emotion=sorrow}  subj:subject  :: undenied unasked
+verb 难过  {emotion=sorrow}  subj:subject  :: untold
+pred 心碎         {emotion=anguish}    subj:subject  为:auxiliary
+pred 心碎  {emotion=anguish}  subj:subject
+verb 厌恶         {emotion=disgust}    subj:subject  obj:auxiliary
+verb 蔑视         {emotion=contempt}   subj:subject  obj:auxiliary
+verb 想念         {emotion=pining}     subj:subject  obj:auxiliary
+pred 后悔         {emotion=regret}     subj:subject  为:auxiliary
+pred 很后悔  {emotion=regret}  subj:subject  :: undenied unasked
+verb 后悔  {emotion=regret}  subj:subject  :: untold
+verb 同情         {emotion=sympathy}   subj:subject  obj:auxiliary
+pred "感兴趣"    {interest}           subj:subject  对:target:KIND/domain  :: undenied
+pred "不感兴趣"  {interest}          subj:subject  对:target:KIND/domain  :: denied
+
+; What he is.
+verb 是    {nationality}  subj:subject  obj:target:KIND/nationality  tail:"人"  :: present
+verb 是    {nationality}  subj:subject  obj:target:KIND/nationality  tail:"人"  :: past undenied
+verb 不是  {nationality}  subj:subject  obj:target:KIND/nationality  tail:"人"  :: past denied
+verb 是    {class-situation}  subj:subject  obj:target:KIND/class-situation  tail:"阶层的"  :: present
+verb 是    {gender=male}    subj:subject  obj:"男人"  :: present
+verb 是    {gender=female}  subj:subject  obj:"女人"  :: present
+verb 个子  {height}  subj:subject  obj:"很"  obj2:target:KIND/height  :: undenied unasked
+verb 个子  {height}  subj:subject  obj:target:KIND/height  :: untold undenied
+verb 个子  {height}  subj:subject  obj:"很"  obj2:target:KIND/height  :: untold undenied parse-only
+verb 个子  {height}  subj:subject  obj:"不"  obj2:target:KIND/height  :: denied
+verb 身材  {girth}  subj:subject  obj:"很"  obj2:target:KIND/girth  :: undenied unasked
+verb 身材  {girth}  subj:subject  obj:target:KIND/girth  :: untold undenied
+verb 身材  {girth}  subj:subject  obj:"很"  obj2:target:KIND/girth  :: untold undenied parse-only
+verb 身材  {girth}  subj:subject  obj:"不"  obj2:target:KIND/girth  :: denied
+verb 长得  {appearance}  subj:subject  obj:"很"  obj2:target:KIND/appearance  :: undenied unasked
+verb 长得  {appearance}  subj:subject  obj:target:KIND/appearance  :: untold undenied
+verb 长得  {appearance}  subj:subject  obj:"很"  obj2:target:KIND/appearance  :: untold undenied parse-only
+verb 长得  {appearance}  subj:subject  obj:"不"  obj2:target:KIND/appearance  :: denied
+verb 个子  {height=medium-height}  subj:subject  obj:"中等"  :: undenied
+verb 是    {height=medium-height}  subj:subject  obj:"中等个子"  :: untold unasked
+verb 身材  {girth=medium-girth}    subj:subject  obj:"适中"  :: undenied
+verb 走路  {gait}          subj:subject  obj:target:KIND/gait  :: undenied
+verb 走路  {gait=steady}   subj:subject  obj:"很稳"  :: undenied
+verb 走路  {gait=steady}   subj:subject  obj:"不稳"  :: denied
+verb 走路  {gait=limping}  subj:subject  obj:"不瘸"  :: denied
+pred ""    {alertness}     subj:subject  obj:"很"  obj2:target:KIND/alertness  :: undenied unasked
+pred ""    {alertness}     subj:subject  obj:target:KIND/alertness  :: untold undenied
+pred ""    {alertness}     subj:subject  obj:"很"  obj2:target:KIND/alertness  :: untold undenied parse-only
+pred ""    {alertness}     subj:subject  obj:"不"  obj2:target:KIND/alertness  :: denied
+pred ""    {health-situation}  subj:subject  obj:"很"  obj2:target:KIND/health-situation  :: undenied unasked
+pred ""    {health-situation}  subj:subject  obj:target:KIND/health-situation  :: untold undenied
+pred ""    {health-situation}  subj:subject  obj:"很"  obj2:target:KIND/health-situation  :: untold undenied parse-only
+pred ""    {health-situation}  subj:subject  obj:"不"  obj2:target:KIND/health-situation  :: denied
+pred "病了"  {health-situation=ailing}  subj:subject  :: undenied
+pred "没病"  {health-situation=ailing}  subj:subject  :: denied
+pred "卧病在床"  {health-situation=invalid}  subj:subject  :: undenied
+pred "没有卧病在床"  {health-situation=invalid}  subj:subject  :: denied
+verb 今年  {age}           subj:subject  obj:target:NUM  tail:"岁"  :: present undenied
+verb 当时  {age}           subj:subject  obj:target:NUM  tail:"岁"  :: past undenied
+verb 是    {age}           subj:subject  obj:target:NUM  tail:"岁"  :: present untold unasked
+pred ""    {age}           subj:subject  obj:target:NUM  tail:"岁"  :: parse-only undenied
+verb 死    {condition=dead}   subj:subject  :: undenied present
+verb 没死  {condition=dead}   subj:subject  :: denied present
+verb 活着  {condition=alive}  subj:subject  :: undenied
+verb 住在  {home}          subj:subject  obj:target  :: present
+verb 住在  {home}          subj:subject  obj:target  :: past undenied unasked
+verb 住    {home}          subj:subject  obj:target  :: past untold unasked
+verb 在    {be=_}          subj:subject  obj:place:AT-PLACE  :: undenied
+verb 不在  {be=_}          subj:subject  obj:place:AT-PLACE  :: denied unasked
+
+; Asked by the asked slot's own word: "您住在哪儿", "您是哪国人".
+verb 住在  {home}          subj:subject  obj:target?哪儿
+verb 住在  {home}          subj:subject  obj:target?[哪里|什么地方]  :: parse-only
+verb 住    {home}          subj:subject  obj:target?[哪儿|哪里|什么地方]  :: parse-only
+verb 今年  {age}           subj:subject  obj:target?多大年纪  :: present
+verb 今年  {age}           subj:subject  obj:target?[多大|多大了|几岁|几岁了]  :: present parse-only
+verb 多大  {age}           subj:subject  obj:target?[了|年纪|年纪了|]  :: present parse-only
+verb 多大了  {age}         subj:subject  obj:target?[年纪|]  :: present parse-only
+verb 几岁了  {age}         subj:subject  obj:target?[年纪|]  :: present parse-only
+verb 几岁  {age}           subj:subject  obj:target?[了|]  :: present parse-only
+verb 是    {nationality}   subj:subject  obj:target?哪国人  :: present
+verb 是    {nationality}   subj:subject  obj:target?哪里人  :: present parse-only
+pred 出生  {birth-date}    subj:subject  obj:target?的  :: now
+pred 死    {death-date}    subj:subject  obj:target?的  :: now
+verb 做    "value (what-job subject)"  subj:subject  obj:target?什么工作  :: present
+verb 是    "value (what-job subject)"  subj:subject  obj:target?[做什么的|干什么的]  :: present parse-only
+
+; What the one asked saw, and what a man knows.
+verb 看见  "(involving target /per)"  subj:"您"  obj:target
+verb 看见  "(involving target /per)"  subj:"你"  obj:target  :: parse-only
+verb 知道  {(set-knows)}  subj:subject  obj:target:ST
+
+; Deeds. One done with or to a man by a word before him, 跟 or 向, is told with its 了 and denied and
+; meant without it.
+verb 杀    {kill}       subj:subject  obj:target  :: deed
+verb 杀死  {kill}       subj:subject  obj:target  :: deed parse-only
+verb 偷    {steal}      subj:subject  obj:target  tail:"的东西"  :: deed
+verb 从    {steal}      subj:subject  obj:target  obj2:"那里偷了"  obj3:auxiliary  :: deed past undenied
+verb 写    {WRITE}      subj:subject  (obj:target)  :: deed
+verb 看    {READ}       subj:subject  (obj:target)  :: deed
+verb 点亮  {LIGHT}      subj:subject  obj:target  :: deed
+verb 打开  {OPEN}       subj:subject  obj:target  :: deed
+verb 关上  {CLOSE}      subj:subject  obj:target  :: deed
+verb 喝    {DRINK}      subj:subject  (obj:target)  :: deed
+verb 吃    {EAT}        subj:subject  (obj:target)  :: deed
+verb 找到  {FIND}       subj:subject  obj:target  :: deed
+verb 付    {pay}        subj:subject  obj:"钱给"  obj2:target  :: deed
+verb 揭发  {expose}     subj:subject  obj:target  :: deed
+verb 掐死  {strangle}   subj:subject  obj:target  :: deed
+verb 枪击  {shoot}      subj:subject  obj:target  :: deed
+verb 贿赂  {bribe}      subj:subject  obj:target  :: deed
+verb 胁迫  {coerce}     subj:subject  obj:target  :: deed
+verb 告发  {denounce}   subj:subject  obj:target  :: deed
+verb 羞辱  {humiliate}  subj:subject  obj:target  :: deed
+verb 伤害  {hurt}       subj:subject  obj:target  :: deed
+verb 勾引  {seduce}     subj:subject  obj:target  :: deed
+verb 剥夺  {disinherit}  subj:subject  obj:target  tail:"的继承权"  :: deed
+verb 雇    {hire-assassin}  subj:subject  obj:"人去杀"  obj2:target  :: deed
+verb 背叛  {betray-act}  subj:subject  obj:target  :: deed parse-only
+verb 侮辱  {slight-act}  subj:subject  obj:target  :: deed parse-only
+verb 袭击  {harm-act}   subj:subject  obj:target  :: deed parse-only
+verb 抛弃  {abandonment-act}  subj:subject  obj:target  :: deed parse-only
+verb 跟    {divorce}    subj:subject  obj:target  tail:"离婚了"  :: deed past undenied
+pred 离婚  {divorce}  subj:subject  跟:target  :: deed untold unasked
+verb 跟    {flirt}      subj:subject  obj:target  tail:"调情了"  :: deed past undenied
+pred 调情  {flirt}  subj:subject  跟:target  :: deed untold unasked
+verb 跟    {break-off}  subj:subject  obj:target  tail:"分手了"  :: deed past undenied
+pred 分手  {break-off}  subj:subject  跟:target  :: deed untold unasked
+verb 向    {propose-marriage}  subj:subject  obj:target  tail:"求婚了"  :: deed past undenied
+pred 求婚  {propose-marriage}  subj:subject  向:target  :: deed untold unasked
+verb 跟    {HAVE-SEX-WITH}  subj:subject  obj:target  tail:"睡过觉"  :: deed past undenied
+pred 同床  {HAVE-SEX-WITH}  subj:subject  跟:target  :: deed untold unasked
+verb 死    {DIE}        subj:subject  :: deed realize-only unsaid-target past
+verb 打算  {intent}     subj:subject  obj:target:INF  :: unasked
+
+; A man come upon, and the walks a man is seen on.
+verb 发现        {DISCOVER}  subj:subject  obj:target  :: deed
+verb 无意中发现  {DISCOVER}  subj:subject  obj:target  :: deed realize-only elaborated
+verb 从    {WALK}   subj:subject  obj:place:OUT-OF  obj2:"走了出来，上了"  obj3:target:ROUTE  :: realize-only
+verb 从    {WALK}   subj:subject  obj:place:OUT-OF  obj2:"钻了出来，上了"  obj3:target:ROUTE  :: realize-only colloquial
+verb 拐进  {WALK}   subj:subject  obj:target:ON-WAY  unsaid:place:ROUTE  :: realize-only
+verb 走进  {WALK}   subj:subject  obj:target:OUT-OF  unsaid:place:ROUTE  :: realize-only
+verb 来找  {go-to==talk-distance}  subj:subject  obj:target  :: deed realize-only
+verb 从    {go-to}  subj:subject  obj:place:OUT-OF  obj2:"走了出来"  :: realize-only
+verb 从    {go-to}  subj:subject  obj:place:OUT-OF  obj2:"钻了出来"  :: realize-only colloquial
+verb 拐进  {go-to}  subj:subject  obj:target:ROUTE  :: realize-only
+verb 去    {go-to}  subj:subject  obj:target  :: realize-only
+verb 回    {go-to}  subj:subject  obj:target:OWN-HOME  :: realize-only
+
+; Tasks: an act said in its own words, its target unsaid. Said only, as a deed's own entry reads it.
+verb 租出  {LET}  subj:subject  obj:"一处房产"  :: deed realize-only unsaid-target unasked
+verb 接受  {accept-job-offer}  subj:subject  obj:"一份工作"  :: deed realize-only unsaid-target unasked
+verb 买  {acquire}  subj:subject  obj:"点东西"  :: deed realize-only unsaid-target unasked
+verb 申请  {apply-for}  subj:subject  obj:"一份工作"  :: deed realize-only unsaid-target unasked
+verb 说  {arrange-match}  subj:subject  obj:"一门亲事"  :: deed realize-only unsaid-target unasked
+verb 参加  {attend}  subj:subject  obj:"一个聚会"  :: deed realize-only unsaid-target unasked
+verb 去  {attend-church-service}  subj:subject  obj:"教堂做礼拜"  :: deed realize-only unsaid-target unasked
+verb 下  {back}  subj:subject  obj:"一笔注"  :: deed realize-only unsaid-target unasked
+verb 跟  {break-off}  subj:subject  obj:"一个人分手了"  :: deed realize-only unsaid-target unasked past undenied
+verb 跟  {break-off}  subj:subject  obj:"一个人分手"  :: deed realize-only unsaid-target unasked present undenied
+pred 跟一个人分手  {break-off}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 贿赂  {bribe}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 埋葬  {bury}  subj:subject  obj:"死者"  :: deed realize-only unsaid-target unasked
+verb 买  {buy}  subj:subject  obj:"东西"  :: deed realize-only unsaid-target unasked
+verb 把  {carry-home}  subj:subject  obj:"东西搬回了家"  :: deed realize-only unsaid-target unasked past undenied
+verb 把  {carry-home}  subj:subject  obj:"东西搬回家"  :: deed realize-only unsaid-target unasked present undenied
+pred 把东西搬回家  {carry-home}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 跟  {catch-up}  subj:subject  obj:"人叙了叙旧"  :: deed realize-only unsaid-target unasked past undenied
+verb 跟  {catch-up}  subj:subject  obj:"人叙旧"  :: deed realize-only unsaid-target unasked present undenied
+pred 跟人叙旧  {catch-up}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 胁迫  {coerce}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 收  {collect-applications}  subj:subject  obj:"申请书"  :: deed realize-only unsaid-target unasked
+verb 写  {confess-letter}  subj:subject  obj:"一封信"  :: deed realize-only unsaid-target unasked
+verb 打听  {find-out}  subj:subject  obj:"一件事"  :: deed realize-only unsaid-target unasked
+verb 跟  {flirt}  subj:subject  obj:"一个人调情了"  :: deed realize-only unsaid-target unasked past undenied
+verb 跟  {flirt}  subj:subject  obj:"一个人调情"  :: deed realize-only unsaid-target unasked present undenied
+pred 跟一个人调情  {flirt}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 认识  {get-acquainted}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 找  {get-job}  subj:subject  obj:"份工作"  :: deed realize-only unsaid-target unasked
+verb 生下  {give-birth}  subj:subject  obj:"孩子"  :: deed realize-only unsaid-target unasked
+verb 生下  {GIVE-BIRTH}  subj:subject  obj:"孩子"  :: deed realize-only unsaid-target unasked
+verb 四处打听  {inquire}  subj:subject  :: deed realize-only unsaid-target unasked
+verb 给  {introduce}  subj:subject  obj:"人做了介绍"  :: deed realize-only unsaid-target unasked past undenied
+verb 给  {introduce}  subj:subject  obj:"人做介绍"  :: deed realize-only unsaid-target unasked present undenied
+pred 给人做介绍  {introduce}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 杀  {kill}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 跟  {attend-talk}  subj:subject  obj:"人说了话"  :: deed realize-only unsaid-target unasked past undenied
+verb 跟  {attend-talk}  subj:subject  obj:"人说话"  :: deed realize-only unsaid-target unasked present undenied
+pred 跟人说话  {attend-talk}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 料理  {convey-corpse}  subj:subject  obj:"死者"  :: deed realize-only unsaid-target unasked
+verb 继续往前走  {cross}  subj:subject  :: deed realize-only unsaid-target unasked
+verb 告发  {denounce}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 安排  {disinherit}  subj:subject  obj:"自己的事"  :: deed realize-only unsaid-target unasked
+verb 辞退  {dismiss}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 离婚  {divorce}  subj:subject  :: deed realize-only unsaid-target unasked
+verb 写  {draft-verdict}  subj:subject  obj:"一份判决"  :: deed realize-only unsaid-target unasked
+verb 吃  {eat}  subj:subject  obj:"饭"  :: deed realize-only unsaid-target unasked
+verb 出国  {emigrate}  subj:subject  :: deed realize-only unsaid-target unasked
+verb 进  {enter-building}  subj:subject  obj:"屋"  :: deed realize-only unsaid-target unasked
+verb 进  {enter-room}  subj:subject  obj:"房间"  :: deed realize-only unsaid-target unasked
+verb 进  {enter-room-kind}  subj:subject  obj:"房间"  :: deed realize-only unsaid-target unasked
+verb 揭发  {expose}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 跟  {fight}  subj:subject  obj:"人打了一架"  :: deed realize-only unsaid-target unasked past undenied
+verb 跟  {fight}  subj:subject  obj:"人打架"  :: deed realize-only unsaid-target unasked present undenied
+pred 跟人打架  {fight}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 找  {find-building}  subj:subject  obj:"一个地方"  :: deed realize-only unsaid-target unasked
+verb 找  {find-person}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 找  {find-room}  subj:subject  obj:"一个房间"  :: deed realize-only unsaid-target unasked
+verb 找  {find-thing}  subj:subject  obj:"点东西"  :: deed realize-only unsaid-target unasked
+verb 赌  {gamble}  subj:subject  obj:"钱"  :: deed realize-only unsaid-target unasked
+verb 拿  {get}  subj:subject  obj:"点东西"  :: deed realize-only unsaid-target unasked
+verb 把  {give}  subj:subject  obj:"东西交给了人"  :: deed realize-only unsaid-target unasked past undenied
+verb 把  {give}  subj:subject  obj:"东西交给人"  :: deed realize-only unsaid-target unasked present undenied
+pred 把东西交给人  {give}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 给  {give-charity}  subj:subject  obj:"教堂送了施舍"  :: deed realize-only unsaid-target unasked past undenied
+verb 给  {give-charity}  subj:subject  obj:"教堂送施舍"  :: deed realize-only unsaid-target unasked present undenied
+pred 给教堂送施舍  {give-charity}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 出去  {go-drink}  subj:subject  obj:"喝了一杯"  :: deed realize-only unsaid-target unasked past undenied
+verb 出去  {go-drink}  subj:subject  obj:"喝一杯"  :: deed realize-only unsaid-target unasked present undenied
+pred 出去喝一杯  {go-drink}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 出门  {go-to}  subj:subject  :: deed realize-only unsaid-target unasked
+verb 上床睡觉  {go-to-bed}  subj:subject  :: deed realize-only unsaid-target unasked
+verb 跟  {hail}  subj:subject  obj:"人打了招呼"  :: deed realize-only unsaid-target unasked past undenied
+verb 跟  {hail}  subj:subject  obj:"人打招呼"  :: deed realize-only unsaid-target unasked present undenied
+pred 跟人打招呼  {hail}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 雇  {hire-applicant}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 雇  {hire-assassin}  subj:subject  obj:"一个杀手"  :: deed realize-only unsaid-target unasked
+verb 雇  {hire-procure}  subj:subject  obj:"人弄点东西"  :: deed realize-only unsaid-target unasked
+verb 羞辱  {humiliate}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 伤害  {hurt}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 请  {invite-guest}  subj:subject  obj:"一位客人"  :: deed realize-only unsaid-target unasked
+verb 去  {matriculate}  subj:subject  obj:"学校报名"  :: deed realize-only unsaid-target unasked
+verb 开  {open-till}  subj:subject  obj:"店"  :: deed realize-only unsaid-target unasked
+verb 还  {pay}  subj:subject  obj:"一笔债"  :: deed realize-only unsaid-target unasked
+verb 筹备  {plan-occasion}  subj:subject  obj:"一次聚会"  :: deed realize-only unsaid-target unasked
+verb 把  {pocket-coins}  subj:subject  obj:"钱收了起来"  :: deed realize-only unsaid-target unasked past undenied
+verb 把  {pocket-coins}  subj:subject  obj:"钱收起来"  :: deed realize-only unsaid-target unasked present undenied
+pred 把钱收起来  {pocket-coins}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 贴  {post-ad}  subj:subject  obj:"一张告示"  :: deed realize-only unsaid-target unasked
+verb 写  {prepare-application}  subj:subject  obj:"一份申请"  :: deed realize-only unsaid-target unasked
+verb 安排  {promote-staff}  subj:subject  obj:"手下的人"  :: deed realize-only unsaid-target unasked
+verb 求婚  {propose-marriage}  subj:subject  :: deed realize-only unsaid-target unasked
+verb 给  {provision}  subj:subject  obj:"店里进了货"  :: deed realize-only unsaid-target unasked past undenied
+verb 给  {provision}  subj:subject  obj:"店里进货"  :: deed realize-only unsaid-target unasked present undenied
+pred 给店里进货  {provision}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 把  {put}  subj:subject  obj:"东西放好了"  :: deed realize-only unsaid-target unasked past undenied
+verb 把  {put}  subj:subject  obj:"东西放好"  :: deed realize-only unsaid-target unasked present undenied
+pred 把东西放好  {put}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 忙  {putter}  subj:subject  obj:"些家务"  :: deed realize-only unsaid-target unasked
+verb 看  {read-at}  subj:subject  obj:"会儿书"  :: deed realize-only unsaid-target unasked
+verb 看  {read-doc}  subj:subject  obj:"一份文件"  :: deed realize-only unsaid-target unasked
+verb 看  {read-job-board}  subj:subject  obj:"招工告示"  :: deed realize-only unsaid-target unasked
+verb 看  {read-mail}  subj:subject  obj:"信"  :: deed realize-only unsaid-target unasked
+verb 接待  {receive}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 招  {recruit-staff}  subj:subject  obj:"人"  :: deed realize-only unsaid-target unasked
+verb 撤下  {remove-ad}  subj:subject  obj:"一张告示"  :: deed realize-only unsaid-target unasked
+verb 去  {report-crime}  subj:subject  obj:"警察局报案"  :: deed realize-only unsaid-target unasked
+verb 回答  {respond}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 休息  {rest}  subj:subject  :: deed realize-only unsaid-target unasked
+verb 回去休息  {retire}  subj:subject  :: deed realize-only unsaid-target unasked
+verb 告辞  {say-goodbye}  subj:subject  :: deed realize-only unsaid-target unasked
+verb 勾引  {seduce}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 借  {seek-loan}  subj:subject  obj:"一笔钱"  :: deed realize-only unsaid-target unasked
+verb 寄  {send-mail}  subj:subject  obj:"一封信"  :: deed realize-only unsaid-target unasked
+verb 操持  {set-mealtimes}  subj:subject  obj:"家务"  :: deed realize-only unsaid-target unasked
+verb 向  {shoot}  subj:subject  obj:"一个人开了枪"  :: deed realize-only unsaid-target unasked past undenied
+verb 向  {shoot}  subj:subject  obj:"一个人开枪"  :: deed realize-only unsaid-target unasked present undenied
+pred 向一个人开枪  {shoot}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 跟  {smalltalk}  subj:subject  obj:"人闲聊了几句"  :: deed realize-only unsaid-target unasked past undenied
+verb 跟  {smalltalk}  subj:subject  obj:"人闲聊"  :: deed realize-only unsaid-target unasked present undenied
+pred 跟人闲聊  {smalltalk}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 照顾  {sponsor}  subj:subject  obj:"一个晚辈"  :: deed realize-only unsaid-target unasked
+verb 翻看  {stack-browse}  subj:subject  obj:"几份文件"  :: deed realize-only unsaid-target unasked
+verb 拿  {stack-take}  subj:subject  obj:"几份文件"  :: deed realize-only unsaid-target unasked
+verb 偷  {steal}  subj:subject  obj:"点东西"  :: deed realize-only unsaid-target unasked
+verb 把  {stock-larder}  subj:subject  obj:"食品柜装满了"  :: deed realize-only unsaid-target unasked past undenied
+verb 把  {stock-larder}  subj:subject  obj:"食品柜装满"  :: deed realize-only unsaid-target unasked present undenied
+pred 把食品柜装满  {stock-larder}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 掐死  {strangle}  subj:subject  obj:"一个人"  :: deed realize-only unsaid-target unasked
+verb 拿  {take}  subj:subject  obj:"点东西"  :: deed realize-only unsaid-target unasked
+verb 拿  {take-applications}  subj:subject  obj:"申请书"  :: deed realize-only unsaid-target unasked
+verb 找  {take-lover}  subj:subject  obj:"一个情人"  :: deed realize-only unsaid-target unasked
+verb 取  {take-my-letters}  subj:subject  obj:"信"  :: deed realize-only unsaid-target unasked
+verb 盘  {take-stock}  subj:subject  obj:"货"  :: deed realize-only unsaid-target unasked
+verb 跟  {take-up}  subj:subject  obj:"人说了话"  :: deed realize-only unsaid-target unasked past undenied
+verb 跟  {take-up}  subj:subject  obj:"人说话"  :: deed realize-only unsaid-target unasked present undenied
+pred 跟人说话  {take-up}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 跟  {tell-gossip}  subj:subject  obj:"人说了些消息"  :: deed realize-only unsaid-target unasked past undenied
+verb 跟  {tell-gossip}  subj:subject  obj:"人说些消息"  :: deed realize-only unsaid-target unasked present undenied
+pred 跟人说些消息  {tell-gossip}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 跟  {turn-down}  subj:subject  obj:"人说了话"  :: deed realize-only unsaid-target unasked past undenied
+verb 跟  {turn-down}  subj:subject  obj:"人说话"  :: deed realize-only unsaid-target unasked present undenied
+pred 跟人说话  {turn-down}  subj:subject  :: deed realize-only unsaid-target unasked untold
+verb 拿出  {unpocket-coins}  subj:subject  obj:"钱"  :: deed realize-only unsaid-target unasked
+verb 出去  {wander}  subj:subject  obj:"散了散步"  :: deed realize-only unsaid-target unasked past undenied
+verb 出去  {wander}  subj:subject  obj:"散步"  :: deed realize-only unsaid-target unasked present undenied
+pred 出去散步  {wander}  subj:subject  :: deed realize-only unsaid-target unasked untold

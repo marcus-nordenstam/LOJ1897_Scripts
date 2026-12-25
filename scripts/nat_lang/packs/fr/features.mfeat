@@ -1,0 +1,5 @@
+; features.mfeat - the features the French clause rules (syntax.mrule) name, each with its values
+; (format: en/features.mfeat).
+
+tense  pres=/pres  past=/past
+vform  base  fin  part

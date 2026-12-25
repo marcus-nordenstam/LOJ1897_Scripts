@@ -85,13 +85,6 @@ _
 (o $kind(KIND))
 .
 
-; A thing the speaker did something to where he is, said by its kind: the one there, "the lamp" of the
-; passage he entered.
-"the $kind(KIND)"
-$kind(KIND)
-:: realize-only at-hand
-.
-
 ; e.g. "the late John Smith" - utterable_msg emits this form when the
 ; speaker's name belief about the referent has been ended (death-
 ; propagation set its interval-end). Matches the listener's ended name
@@ -133,105 +126,78 @@ $kind(KIND)
 .
 
 ; A thing said by whose it is: "your knife", "my sweater".
-"your $kind(KIND|/(isa prop))"
-(o $kind(KIND|/(isa prop)) {?_you /pres own @o})
-.
-
-"my $kind(KIND|/(isa prop))"
-(o $kind(KIND|/(isa prop)) {?_I /pres own @o})
-.
-
-; e.g. "my mother"
-"my $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
-.
-
-; e.g. "your mother"
-"your $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
+"$whose(NP-POSS|/possessive) $kind(KIND|/(isa prop))"
+(o $kind(KIND|/(isa prop)) {$whose(NP-POSS|/possessive) /pres own @o})
 .
 
 ; A man said by his name and the bond that tells him from his namesakes: "Ada's son Tom", "my son Tom".
-"$holder(NP) ++'s $rel(REL) $pname(PNAME)"
-(o $pname(PNAME) {$holder(NP) /pres $rel(REL) @o})
-.
-
-; e.g. "John's mother"
-"$pname(PNAME) ++'s $rel(REL)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
+"$whose(NP-POSS|/possessive) $rel(REL) $pname(PNAME)"
+(o $pname(PNAME) {$whose(NP-POSS|/possessive) /pres $rel(REL) @o})
 .
 
 ; e.g. "someone I am close to"
-"someone $holder(NP) $verb(VERB|be) close to"
-(o {$holder(NP) /pres close-friend @o})
+
+; A post as its trade and the org that keeps it: "a clerk at Smithfield's", "a clerk by Smithfield's" after
+; "employed as"; and a man's own post left bare, "Lamplighter at Port Christie".
+:JOB-AT
+
+"a $kind(KIND|/(isa job)) at $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+"a $kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o job-id ?})
+:: realize-only
+.
+
+:JOB-BY
+
+"a $kind(KIND|/(isa job)) by $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+
+:POST
+
+"$kind(KIND|/(isa job)) at $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only
+.
+"$kind(KIND|/(isa job))"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+:: realize-only
 .
 
 ; A place said by whose it is: "your house", "Bob's house", "your work".
-:PLACE-OF
 
-"my house"
-(o {?_I /pres home @o})
+:HOUSE-OF
+
+"$whose(NP-POSS|/possessive) house"
+(o {$whose(NP-POSS|/possessive) /pres home @o})
 .
 
-"my work"
-(o {?_I /pres workplace @o})
+:WORK-OF
+
+"$whose(NP-POSS|/possessive) work"
+(o {$whose(NP-POSS|/possessive) /pres workplace @o})
 .
 
-"your house"
-(o {?_you /pres home @o})
-.
-
-"$holder(NP) ++'s house"
-(o {$holder(NP) /pres home @o})
-.
-
-"your work"
-(o {?_you /pres workplace @o})
-.
-
-"$holder(NP) ++'s work"
-(o {$holder(NP) /pres workplace @o})
-.
+:PLACE-OF = HOUSE-OF|WORK-OF
 
 ; A room said by its kind within its premises, the premises by whose it is: "the bedroom in my house".
 :ROOM-OF
 
-"the $room(KIND) in my house"
-(o <what-room <what-home ?_I /pres> $room(KIND)>)
+"the $room(KIND) in $whose(NP-POSS|/possessive) house"
+(o <what-room <what-home $whose(NP-POSS|/possessive) /pres> $room(KIND)>)
 .
 
-"the $room(KIND) in your house"
-(o <what-room <what-home ?_you /pres> $room(KIND)>)
-.
-
-"the $room(KIND) in $holder(NP) ++'s house"
-(o <what-room <what-home $holder(NP) /pres> $room(KIND)>)
-.
-
-"the $room(KIND) at my work"
-(o <what-room <what-workplace ?_I /pres> $room(KIND)>)
-.
-
-"the $room(KIND) at your work"
-(o <what-room <what-workplace ?_you /pres> $room(KIND)>)
-.
-
-"the $room(KIND) at $holder(NP) ++'s work"
-(o <what-room <what-workplace $holder(NP) /pres> $room(KIND)>)
+"the $room(KIND) at $whose(NP-POSS|/possessive) work"
+(o <what-room <what-workplace $whose(NP-POSS|/possessive) /pres> $room(KIND)>)
 .
 
 :REG-NP
 
 ; A man said by what is notable of him, "who is he?" answered: "the person who lives at 3 Mill Lane".
-"the person who lives at $place(NP)"
-(o {@o /pres home $place(NP)})
-.
-"the person who loves $value(NP)"
-(o {@o /pres love $value(NP)})
-.
-"the person who fancies $value(NP)"
-(o {@o /pres fancy $value(NP)})
-.
 
 ; A letter, said by the envelope the speaker holds of it - who wrote it, to whom, and when - as
 ; much of it as he holds.
@@ -529,10 +495,10 @@ life-aim
 ; KIND (last, lowest precedence) renders a bare kind-valued belief target -
 ; e.g. {X gender female} -> "X's gender is female". Variables, pronouns,
 ; named objects and proper names all win over it.
-:NP = VARIABLE|PRONOUN|REG-NP|DEF-NP|PLACE-OF|ROOM-OF|PNAME|KIND
+:NP = VARIABLE|PRONOUN|KIND-AT-HAND|REG-NP|DEF-NP|PLACE-OF|ROOM-OF|PNAME|KIND
 
 ; A referent and never a bare kind: what an emotion is felt toward, a bare kind being an interest.
-:REF-NP = VARIABLE|PRONOUN|REG-NP|PNAME
+:REF-NP = VARIABLE|PRONOUN|KIND-AT-HAND|REG-NP|PNAME
 
 ; Oxford-comma plural NP-list. Consumes the form emitted by List::print under
 ; kPrintNatLang for plural answers:
@@ -581,14 +547,16 @@ life-aim
 (o /known human {@o /past name $pname(PNAME)})
 .
 
+:Q-YOUR-REL-NP
+
+"your $rel(REL)"
+(o /known {?_you /ever $rel(REL) @o})
+.
+
 :Q-REL-NP
 
 "my $rel(REL)"
 (o /known {?_I /ever $rel(REL) @o})
-.
-
-"your $rel(REL)"
-(o /known {?_you /ever $rel(REL) @o})
 .
 
 "$pname(PNAME) ++'s $rel(REL)"
@@ -607,13 +575,17 @@ life-aim
 (o /known <what-home $pname(PNAME) /ever>)
 .
 
-:Q-REG-NP = Q-NAMED-NP|Q-REL-NP
+:Q-REG-NP = Q-NAMED-NP|Q-YOUR-REL-NP|Q-REL-NP
 
 :Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
 
+; A man asked to be told about, other than by his bond to the one asked: "tell me about your
+; mother" names him by it (tell-about's ?by-bond), Questions.mgr.
+:Q-TOLD-NP = VARIABLE|PRONOUN|Q-NAMED-NP|Q-REL-NP|DEF-NP|PNAME
+
 ; A question noun phrase that is not a bare name: "who is your brother" asks his name, while "who is
 ; Tom Hale" asks who he is (who-is, Questions.mgr).
-:Q-DESC-NP = VARIABLE|PRONOUN|Q-REL-NP
+:Q-DESC-NP = VARIABLE|PRONOUN
 
 ; The possessor a question folds its asker into: "your" asks about the one spoken to, "my" about
 ; the speaker, "John's" about a named third party - one question template serves all three.
@@ -640,6 +612,61 @@ $person(Q-NP)
 .
 
 "their"
+?_third-s
+.
+
+; The possessor of a statement's noun, one the talk names: "Tom's mother is Ada", "Ada is his mother"
+; (syntax.mrule's `possessor NP`). POSS is a question's, its man the one asked about.
+:NP-POSS
+
+"your"
+?_you
+.
+
+"my"
+?_I
+.
+
+"$person(NP) ++'s"
+$person(NP)
+.
+
+"his"
+?_third-m
+.
+
+"her"
+?_third-f
+.
+
+"their"
+?_third-s
+.
+
+; The one a thing or a tie is of, said on its own: "a friend of mine", "a friend of Tom's".
+:NP-OWNER
+
+"mine"
+?_I
+.
+
+"yours"
+?_you
+.
+
+"$person(NP) ++'s"
+$person(NP)
+.
+
+"his"
+?_third-m
+.
+
+"hers"
+?_third-f
+.
+
+"theirs"
 ?_third-s
 .
 
@@ -813,56 +840,24 @@ $person(Q-NP)
 (o {?_I /pres home @o})
 .
 
-"at my house"
-(o {?_I /pres home @o})
-.
-
 "at work"
 (o {?_I /pres workplace @o})
 .
 
-"at my work"
-(o {?_I /pres workplace @o})
+"at $whose(NP-POSS|/possessive) house"
+(o {$whose(NP-POSS|/possessive) /pres home @o})
 .
 
-"at your house"
-(o {?_you /pres home @o})
+"at $whose(NP-POSS|/possessive) work"
+(o {$whose(NP-POSS|/possessive) /pres workplace @o})
 .
 
-"at $holder(NP) ++'s house"
-(o {$holder(NP) /pres home @o})
+"in the $room(KIND) in $whose(NP-POSS|/possessive) house"
+(o <what-room <what-home $whose(NP-POSS|/possessive) /pres> $room(KIND)>)
 .
 
-"at your work"
-(o {?_you /pres workplace @o})
-.
-
-"at $holder(NP) ++'s work"
-(o {$holder(NP) /pres workplace @o})
-.
-
-"in the $room(KIND) in my house"
-(o <what-room <what-home ?_I /pres> $room(KIND)>)
-.
-
-"in the $room(KIND) in your house"
-(o <what-room <what-home ?_you /pres> $room(KIND)>)
-.
-
-"in the $room(KIND) in $holder(NP) ++'s house"
-(o <what-room <what-home $holder(NP) /pres> $room(KIND)>)
-.
-
-"in the $room(KIND) at my work"
-(o <what-room <what-workplace ?_I /pres> $room(KIND)>)
-.
-
-"in the $room(KIND) at your work"
-(o <what-room <what-workplace ?_you /pres> $room(KIND)>)
-.
-
-"in the $room(KIND) at $holder(NP) ++'s work"
-(o <what-room <what-workplace $holder(NP) /pres> $room(KIND)>)
+"in the $room(KIND) at $whose(NP-POSS|/possessive) work"
+(o <what-room <what-workplace $whose(NP-POSS|/possessive) /pres> $room(KIND)>)
 .
 
 "in $where(ADDRESS)"
@@ -934,6 +929,41 @@ $person(Q-NP)
 
 "in $country(PNAME)"
 (addr /(country $country(PNAME)) /(town @nothing) /(street @nothing) /(place-name @nothing) /(room @nothing))
+:: realize-only
+.
+
+; The speaker's own home as the place of a habit: "she is at home most evenings".
+:HOME-PLACE
+
+"at home"
+(o {?_I /pres home @o})
+.
+
+; The place of a habit as it is read: a place by its address, or a house by whose it is.
+:HAUNT
+
+"$where(ADDRESS)"
+$where(ADDRESS)
+.
+
+"$house(HOUSE-OF)"
+$house(HOUSE-OF)
+.
+
+; A meal by where it is held, as its hours are told of: "supper at home is at six".
+:MEAL-AT
+
+"$meal(KIND|/(isa meal)) at $where(NP)"
+(o $meal(KIND|/(isa meal)) {@o venue $where(NP)})
+.
+
+"$meal(KIND|/(isa meal)) at home"
+(o $meal(KIND|/(isa meal)) {@o venue (o {?_I /pres home @o})})
+:: realize-only
+.
+
+"$meal(KIND|/(isa meal)) at $where(ADDRESS)"
+(o $meal(KIND|/(isa meal)) {@o venue $where(ADDRESS)})
 :: realize-only
 .
 

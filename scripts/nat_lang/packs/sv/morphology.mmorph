@@ -1,15 +1,29 @@
 ; -----------------------------------------------------------------------------
 ; morphology.mmorph - Swedish-pack morphology (Phase 7, plan section 7.1).
 ;
-; Currently scoped to cardinal-number-to-words. The engine's compose style
-; = swedish concatenates tens + ones with no separator ("tjugofyra"), and
-; composes 100s with the "hundra" suffix and no "och" ("etthundratjugotre").
+; A number past the table's words is composed: its tens and ones run together ("tjugofyra"), its
+; hundreds by their count and the rest after them ("etthundratjugotre").
 ;
 ; Non-interned and hot-reloadable - editing this file needs no .msb regen.
 ; -----------------------------------------------------------------------------
 
-style: swedish
-hundred: hundra
+number-tens: {t}{o}
+number-hundreds: {c}hundra
+number-rest: {h}{r}
+; The months, and how a date is written ({d} its day, {m} its month, {y} its year).
+month: 1 januari
+month: 2 februari
+month: 3 mars
+month: 4 april
+month: 5 maj
+month: 6 juni
+month: 7 juli
+month: 8 augusti
+month: 9 september
+month: 10 oktober
+month: 11 november
+month: 12 december
+date-words: {d} {m} {y}
 
 ; Ones
 number 0 = noll

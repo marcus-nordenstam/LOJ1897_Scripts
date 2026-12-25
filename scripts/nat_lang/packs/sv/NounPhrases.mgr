@@ -40,37 +40,34 @@
 .
 
 ; An un-named object known only by its kind
+"någon"
+(o human)
+.
 "en $kind(KIND)"
 (o $kind(KIND))
+:: agree:cg
 .
 "ett $kind(KIND)"
 (o $kind(KIND))
+:: agree:nt
 .
 
 ; "min mor" / "min far" / etc - first-person possessive
-"min $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
-.
 
 ; "din mor" / "din far" / etc - second-person possessive
-"din $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
-.
 
 ; "Annas mor" - genitive name + relation. Swedish genitive is the
 ; possessor's name + "s" (parallels English's "Anna's mother"). The +'s
 ; bind-token glues to the preceding name when generated; on parse the
 ; tokenizer splits "Annas" into "Anna" + "s" only if a space precedes;
 ; v1 expects authored input as "Annas mor" written exactly.
-"$pname(PNAME) ++s $rel(REL)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
-.
-
 
 ; v1 NP composition: same subclass order as English, so a Swedish pronoun
 ; wins over a Swedish noun-phrase, a pname wins over a bare kind, etc.
-:NP = VARIABLE|PRONOUN|REG-NP|PNAME|KIND
+; One described by a clause, "den som dödade Tom": syntax.mrule's.
+:DEF-NP
 
+:NP = VARIABLE|PRONOUN|REG-NP|DEF-NP|PNAME|KIND
 
 ; Oxford-comma plural NP-list. Swedish uses "och" (and) before the last
 ; element and commas between others, same shape as English.
@@ -79,7 +76,6 @@
 "$np(NP) och $np(NP)"                              $np(NP) and $np(NP)                              .
 "$np(NP) ++, och $np(NP)"                          $np(NP) , and $np(NP)                            .
 "$np(NP) ++, $np-plur(NP-PLUR)"                    $np(NP) , $np-plur(NP-PLUR)                      .
-
 
 ; Question-context NPs. v1 ships only the bare statement-flavour NP; the
 ; question grammar isn't wired in Swedish yet (tell_about works through
@@ -115,7 +111,7 @@
 (o /known human {@o /pres gender male})
 .
 
-:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
 
 :REG-NP
 
@@ -310,3 +306,60 @@ $kind(KIND)
 {(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
 :: realize-only
 .
+
+; The possessor of a noun, "Marias mor", "min mor" (syntax.mrule's `possessor NP`).
+:NP-POSS
+
+"[min|mitt|mina]"
+?_I
+.
+"[din|ditt|dina]"
+?_you
+.
+"$person(NP) ++s"
+$person(NP)
+.
+"hans"
+?_third-m
+.
+"hennes"
+?_third-f
+.
+"deras"
+?_third-s
+.
+
+; The possessor a question asks of: "vem är din mor".
+:POSS
+
+"[min|mitt|mina]"
+?_I
+.
+"[din|ditt|dina]"
+?_you
+.
+"$person(Q-NP) ++s"
+$person(Q-NP)
+.
+"hans"
+?_third-m
+.
+"hennes"
+?_third-f
+.
+"deras"
+?_third-s
+.
+
+; A post as its trade and the org that keeps it: "lykttändare på Port Christie".
+:JOB-AT
+
+"$kind(KIND|/(isa job)) på $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+"$kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o job-id ?})
+:: realize-only
+.
+

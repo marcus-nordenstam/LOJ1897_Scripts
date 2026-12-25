@@ -383,7 +383,7 @@
           (bind (place-of ?crime) ?place)
           (bind (seconds k-elsewhen-days d) ?shift)
           (bind (interval (start-time ?crime) (end-time ?crime)) ?when)
-          (for-each ?seen (knows-every ?listener {@self ? ? /(at ?place) /(during (crime-span ?crime)) /maybe-during})
+          (for-each ?seen (knows-every ?listener {@self ? ? ? /(at ?place) /(during (crime-span ?crime)) /maybe-during})
             (if (and (neq (start-time ?seen) ?) (neq (end-time ?seen) ?))
                 (then
                   (bind ?seen.label ?label)
@@ -529,11 +529,11 @@
   (not (matches ?line (msg @nothing))))
 
 ; (whereabouts-said ?line) - the content relation ?line says that puts someone at a place, a bare place answering
-; "where was he": {him @unknown @unknown /(at <place>)}; @nothing when it says none.
+; "where was he": {him be _ _ /(at <place>)}; @nothing when it says none.
 (define-func whereabouts-said (?line)
   (bind @nothing ?where)
   (for-each ?content-relation (said-content-relations ?line)
-    (if (and (unknown ?content-relation.label) (substantial (place-of ?content-relation)))
+    (if (and (eq ?content-relation.label be) (substantial (place-of ?content-relation)))
         (then (bind ?content-relation ?where) (break))))
   ?where)
 

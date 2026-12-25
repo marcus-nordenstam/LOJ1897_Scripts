@@ -262,3 +262,429 @@ steady                        con paso firme
 limping                       cojeando
 shuffling                     arrastrando los pies
 drunken-stagger               tambaleándose
+
+literacy.f                    lectura
+literacy.def                  la lectura
+literacy.indef                una lectura
+classics                      letras clásicas
+classics.def                  las letras clásicas
+engineering.f                 ingeniería
+engineering.def               la ingeniería
+engineering.indef             una ingeniería
+medicine.f                    medicina
+medicine.def                  la medicina
+medicine.indef                una medicina
+law.m                         derecho
+law.def                       el derecho
+law.indef                     un derecho
+theology.f                    teología
+theology.def                  la teología
+theology.indef                una teología
+commerce.m                    comercio
+commerce.def                  el comercio
+commerce.indef                un comercio
+natural-science               ciencias naturales
+natural-science.def           las ciencias naturales
+accountancy.f                 contabilidad
+accountancy.def               la contabilidad
+accountancy.indef             una contabilidad
+navigation.f                  navegación
+navigation.def                la navegación
+navigation.indef              una navegación
+husbandry.f                   agricultura
+husbandry.def                 la agricultura
+husbandry.indef               una agricultura
+primary-school-curriculum     primeras letras
+primary-school-curriculum.def las primeras letras
+secondary-school-curriculum.m bachillerato
+secondary-school-curriculum.defel bachillerato
+secondary-school-curriculum.indefun bachillerato
+marksmanship.m                tiro
+marksmanship.def              el tiro
+marksmanship.indef            un tiro
+knife-fighting.f              lucha con cuchillo
+knife-fighting.def            la lucha con cuchillo
+knife-fighting.indef          una lucha con cuchillo
+swordsmanship.f               esgrima
+swordsmanship.def             la esgrima
+swordsmanship.indef           una esgrima
+pugilism.m                    boxeo
+pugilism.def                  el boxeo
+pugilism.indef                un boxeo
+wrestling.f                   lucha
+wrestling.def                 la lucha
+wrestling.indef               una lucha
+horsemanship.m                arte ecuestre
+horsemanship.def              el arte ecuestre
+horsemanship.indef            un arte ecuestre
+poisoning-knowledge           venenos
+poisoning-knowledge.def       los venenos
+forgery.f                     falsificación
+forgery.def                   la falsificación
+forgery.indef                 una falsificación
+lockpicking                   ganzúas
+lockpicking.def               las ganzúas
+climbing.f                    escalada
+climbing.def                  la escalada
+climbing.indef                una escalada
+evading.f                     fuga
+evading.def                   la fuga
+evading.indef                 una fuga
+detecting.f                   investigación
+detecting.def                 la investigación
+detecting.indef               una investigación
+duke-honorific                duque
+duchess-honorific             duquesa
+lady-honorific                lady
+lord-honorific                lord
+major-honorific               comandante
+colonel-honorific             coronel
+lord-vocative                 milord
+lady-vocative                 milady
+grace-vocative                su excelencia
+apothecary-org.f              botica
+apothecary-org.def            la botica
+apothecary-org.indef          una botica
+apprenticeship-pos.m          aprendizaje
+apprenticeship-pos.def        el aprendizaje
+apprenticeship-pos.indef      un aprendizaje
+apprenticeship-org.m          aprendizaje
+apprenticeship-org.def        el aprendizaje
+apprenticeship-org.indef      un aprendizaje
+bank-org.m                    banco
+bank-org.def                  el banco
+bank-org.indef                un banco
+bank-building.m               banco
+bank-building.def             el banco
+bank-building.indef           un banco
+barbershop-org.f              barbería
+barbershop-org.def            la barbería
+barbershop-org.indef          una barbería
+barbershop-building.f         barbería
+barbershop-building.def       la barbería
+barbershop-building.indef     una barbería
+church-org.f                  iglesia
+church-org.def                la iglesia
+church-org.indef              una iglesia
+church-building.f             iglesia
+church-building.def           la iglesia
+church-building.indef         una iglesia
+club-org.m                    club
+club-org.def                  el club
+club-org.indef                un club
+club-weapon.m                 garrote
+club-weapon.def               el garrote
+club-weapon.indef             un garrote
+factory-org.f                 fábrica
+factory-org.def               la fábrica
+factory-org.indef             una fábrica
+factory-building.f            fábrica
+factory-building.def          la fábrica
+factory-building.indef        una fábrica
+hospital-org.m                hospital
+hospital-org.def              el hospital
+hospital-org.indef            un hospital
+hospital-building.m           hospital
+hospital-building.def         el hospital
+hospital-building.indef       un hospital
+hotel-org.m                   hotel
+hotel-org.def                 el hotel
+hotel-org.indef               un hotel
+hotel-building.m              hotel
+hotel-building.def            el hotel
+hotel-building.indef          un hotel
+library-org.f                 biblioteca
+library-org.def               la biblioteca
+library-org.indef             una biblioteca
+library-building.f            biblioteca
+library-building.def          la biblioteca
+library-building.indef        una biblioteca
+meeting-hall-org.f            sala de reuniones
+meeting-hall-org.def          la sala de reuniones
+meeting-hall-org.indef        una sala de reuniones
+meeting-hall-building.f       sala de reuniones
+meeting-hall-building.def     la sala de reuniones
+meeting-hall-building.indef   una sala de reuniones
+museum-org.m                  museo
+museum-org.def                el museo
+museum-org.indef              un museo
+museum-building.m             museo
+museum-building.def           el museo
+museum-building.indef         un museo
+newspaper-org.m               periódico
+newspaper-org.def             el periódico
+newspaper-org.indef           un periódico
+newspaper-building.m          periódico
+newspaper-building.def        el periódico
+newspaper-building.indef      un periódico
+newspaper-document.m          periódico
+newspaper-document.def        el periódico
+newspaper-document.indef      un periódico
+pub-org.f                     taberna
+pub-org.def                   la taberna
+pub-org.indef                 una taberna
+pub-building.f                taberna
+pub-building.def              la taberna
+pub-building.indef            una taberna
+restaurant-org.m              restaurante
+restaurant-org.def            el restaurante
+restaurant-org.indef          un restaurante
+restaurant-building.m         restaurante
+restaurant-building.def       el restaurante
+restaurant-building.indef     un restaurante
+sports-ground-org.m           campo de deportes
+sports-ground-org.def         el campo de deportes
+sports-ground-org.indef       un campo de deportes
+sports-ground-building.m      campo de deportes
+sports-ground-building.def    el campo de deportes
+sports-ground-building.indef  un campo de deportes
+theatre-org.m                 teatro
+theatre-org.def               el teatro
+theatre-org.indef             un teatro
+theatre-building.m            teatro
+theatre-building.def          el teatro
+theatre-building.indef        un teatro
+suffrage-movement.m           movimiento sufragista
+suffrage-movement.def         el movimiento sufragista
+suffrage-movement.indef       un movimiento sufragista
+bridge-game.m                 bridge
+bridge-game.def               el bridge
+bridge-game.indef             un bridge
+bridge-structure.m            puente
+bridge-structure.def          el puente
+bridge-structure.indef        un puente
+cheese-food.nt                queso
+cheese-food.def               el queso
+cheese-smell.m                olor a queso
+cheese-smell.def              el olor a queso
+cheese-smell.indef            un olor a queso
+tea-drink.nt                  té
+tea-drink.def                 el té
+tea-meal.f                    merienda
+tea-meal.def                  la merienda
+tea-meal.indef                una merienda
+hiding-spot-compartment.m     escondrijo
+hiding-spot-compartment.def   el escondrijo
+hiding-spot-compartment.indef un escondrijo
+disease-death.f               muerte por enfermedad
+disease-death.def             la muerte por enfermedad
+disease-death.indef           una muerte por enfermedad
+accident-death.f              muerte por accidente
+accident-death.def            la muerte por accidente
+accident-death.indef          una muerte por accidente
+accident-incident.m           accidente
+accident-incident.def         el accidente
+accident-incident.indef       un accidente
+medium-girth                  de complexión mediana
+medium-strength               de fuerza mediana
+relationship.f                relación
+relationship.def              la relación
+relationship.indef            una relación
+knife.m                       cuchillo
+knife.def                     el cuchillo
+knife.indef                   un cuchillo
+dinner-party.f                cena
+dinner-party.def              la cena
+dinner-party.indef            una cena
+engagement-party.f            fiesta de compromiso
+engagement-party.def          la fiesta de compromiso
+engagement-party.indef        una fiesta de compromiso
+birthday-party.f              fiesta de cumpleaños
+birthday-party.def            la fiesta de cumpleaños
+birthday-party.indef          una fiesta de cumpleaños
+sporting-occasion.m           encuentro deportivo
+sporting-occasion.def         el encuentro deportivo
+sporting-occasion.indef       un encuentro deportivo
+church-service.m              oficio religioso
+church-service.def            el oficio religioso
+church-service.indef          un oficio religioso
+market-day.m                  día de mercado
+market-day.def                el día de mercado
+market-day.indef              un día de mercado
+engagement-ring.m             anillo de compromiso
+engagement-ring.def           el anillo de compromiso
+engagement-ring.indef         un anillo de compromiso
+wedding-band.f                alianza
+wedding-band.def              la alianza
+wedding-band.indef            una alianza
+cigarette-holder.f            boquilla
+cigarette-holder.def          la boquilla
+cigarette-holder.indef        una boquilla
+summer-dress.m                vestido de verano
+summer-dress.def              el vestido de verano
+summer-dress.indef            un vestido de verano
+evening-gown.m                vestido de noche
+evening-gown.def              el vestido de noche
+evening-gown.indef            un vestido de noche
+police-uniform.m              uniforme de policía
+police-uniform.def            el uniforme de policía
+police-uniform.indef          un uniforme de policía
+frock-coat.f                  levita
+frock-coat.def                la levita
+frock-coat.indef              una levita
+morning-coat.m                chaqué
+morning-coat.def              el chaqué
+morning-coat.indef            un chaqué
+trench-coat.f                 gabardina
+trench-coat.def               la gabardina
+trench-coat.indef             una gabardina
+gun-strap.f                   correa de escopeta
+gun-strap.def                 la correa de escopeta
+gun-strap.indef               una correa de escopeta
+watch-chain.f                 leontina
+watch-chain.def               la leontina
+watch-chain.indef             una leontina
+ring-finger.m                 dedo anular
+ring-finger.def               el dedo anular
+ring-finger.indef             un dedo anular
+left-ring-finger.m            anular izquierdo
+left-ring-finger.def          el anular izquierdo
+left-ring-finger.indef        un anular izquierdo
+right-ring-finger.m           anular derecho
+right-ring-finger.def         el anular derecho
+right-ring-finger.indef       un anular derecho
+left-hand.f                   mano izquierda
+left-hand.def                 la mano izquierda
+left-hand.indef               una mano izquierda
+right-hand.f                  mano derecha
+right-hand.def                la mano derecha
+right-hand.indef              una mano derecha
+letter.f                      carta
+letter.def                    la carta
+letter.indef                  una carta
+love-letter.f                 carta de amor
+love-letter.def               la carta de amor
+love-letter.indef             una carta de amor
+tryst-note.m                  billete amoroso
+tryst-note.def                el billete amoroso
+tryst-note.indef              un billete amoroso
+denunciation-letter.f         carta de denuncia
+denunciation-letter.def       la carta de denuncia
+denunciation-letter.indef     una carta de denuncia
+threat-letter.f               carta de amenaza
+threat-letter.def             la carta de amenaza
+threat-letter.indef           una carta de amenaza
+ferry-ticket.m                billete de barco
+ferry-ticket.def              el billete de barco
+ferry-ticket.indef            un billete de barco
+arrest-warrant.f              orden de arresto
+arrest-warrant.def            la orden de arresto
+arrest-warrant.indef          una orden de arresto
+pig-bristle.f                 cerda de puerco
+pig-bristle.def               la cerda de puerco
+pig-bristle.indef             una cerda de puerco
+revolver.m                    revólver
+revolver.def                  el revólver
+revolver.indef                un revólver
+dagger.m                      puñal
+dagger.def                    el puñal
+dagger.indef                  un puñal
+bread.nt                      pan
+bread.def                     el pan
+door.f                        puerta
+door.def                      la puerta
+door.indef                    una puerta
+window.f                      ventana
+window.def                    la ventana
+window.indef                  una ventana
+lamp.f                        lámpara
+lamp.def                      la lámpara
+lamp.indef                    una lámpara
+chest.m                       pecho
+chest.def                     el pecho
+chest.indef                   un pecho
+head.f                        cabeza
+head.def                      la cabeza
+head.indef                    una cabeza
+book.m                        libro
+book.def                      el libro
+book.indef                    un libro
+wine.nt                       vino
+wine.def                      el vino
+beer.nt                       cerveza
+beer.def                      la cerveza
+claret.nt                     clarete
+claret.def                    el clarete
+cup.f                         taza
+cup.def                       la taza
+cup.indef                     una taza
+glass.m                       vaso
+glass.def                     el vaso
+glass.indef                   un vaso
+coin.f                        moneda
+coin.def                      la moneda
+coin.indef                    una moneda
+key.f                         llave
+key.def                       la llave
+key.indef                     una llave
+note.f                        nota
+note.def                      la nota
+note.indef                    una nota
+literature.def                la literatura
+music.def                     la música
+theatre-art.def               el teatro
+riding.def                    la equitación
+history.def                   la historia
+science.def                   la ciencia
+spiritualism.def              el espiritualismo
+religion.def                  la religión
+antiques.def                  las antigüedades
+sports.def                    los deportes
+suffrage-cause.def            el sufragio
+cricket.def                   el cricket
+rowing.def                    el remo
+rugby.def                     el rugby
+horse-racing.def              las carreras de caballos
+gambling.def                  el juego
+alcohol.def                   el alcohol
+ugly                          feo
+ugly.m                        feo
+ugly.f                        fea
+plain-looking                 de aspecto corriente
+beautiful                     guapo
+beautiful.m                   guapo
+beautiful.f                   guapa
+thin                          delgado
+thin.m                        delgado
+thin.f                        delgada
+fat                           gordo
+fat.m                         gordo
+fat.f                         gorda
+alert                         despierto
+alert.m                       despierto
+alert.f                       despierta
+tired                         cansado
+tired.m                       cansado
+tired.f                       cansada
+sleepy                        somnoliento
+sleepy.m                      somnoliento
+sleepy.f                      somnolienta
+robust                        robusto
+robust.m                      robusto
+robust.f                      robusta
+frail                         débil
+ailing                        enfermo
+ailing.m                      enfermo
+ailing.f                      enferma
+invalid                       inválido
+invalid.m                     inválido
+invalid.f                     inválida
+healthy                       sano
+healthy.m                     sano
+healthy.f                     sana
+street-light.m                farol
+pickaxe.m                     pico
+road.f                        calle
+street.f                      calle
+row-way.f                     calle
+lane.f                        callejuela
+alley.m                       callejón
+passage-way.m                 callejón
+path.m                        sendero
+back.f                        espalda
+human.f                       persona
+stable-finances               de posición estable
+stable-trajectory             estable
+struggling-finances           apurado
+struggling-finances.m         apurado
+struggling-finances.f         apurada

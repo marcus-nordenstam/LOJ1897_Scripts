@@ -114,3 +114,13 @@ $day(COMING-DAY)
 "週末"
 (next-weekday saturday)
 .
+
+; The time of day a man keeps his habit at.
+:MOST-DAYS
+
+"[朝|毎朝]"      morning     .
+"[昼|昼間]"      midday      .
+"[午後|昼過ぎ]"  afternoon   .
+"[夕方|毎夕]"    evening     .
+"[夜|毎晩]"      night       .
+"夜明け"        dawn        .

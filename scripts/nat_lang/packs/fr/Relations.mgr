@@ -1,23 +1,8 @@
-:PASSIVE-PNAME-REL
-"s'appelle"             /pres name              .
-"s'appelait"            /past name              .
-
-
-:PASSIVE-NUM-REL
-"avait"                 /past age               .
-
-
-:PASSIVE-REL
-"$rel(REL) est"         /pres $rel(REL)         .
-"$rel(REL) était"       /past $rel(REL)         .
-
-
 :RELP
 "frères et sœurs"       sibling                 .
 "parents"               parent                  .
 "enfants"               child                   .
 "amis"                  friend                  .
-
 
 :REL
 "fiancée"               fiancee                 .
@@ -44,7 +29,6 @@
 "sexe"                  gender                  .
 "classe"                class-situation         .
 
-
 :REL-INDEF
 "une fiancée"           fiancee                 .
 "un époux"              spouse                  .
@@ -55,3 +39,45 @@
 "une connaissance"      acquaintance            .
 "un voisin"             neighbour               .
 "un ami à moi"          friend                  :: parse-only .
+
+; The nouns "mon" stands before, a feminine one that opens with a vowel among them, and those of "ma".
+:REL-MON
+"époux"                 spouse                  .
+"épouse"                spouse                  .
+"mari"                  spouse                  .
+"père"                  father                  .
+"parent"                parent                  .
+"frère"                 sibling                 .
+"enfant"                child                   .
+"fils"                  child                   .
+"ami"                   friend                  .
+"amie"                  friend                  .
+"voisin"                neighbour               .
+:REL-MA
+"fiancée"               fiancee                 .
+"femme"                 spouse                  :: parse-only .
+"mère"                  mother                  .
+"sœur"                  sibling                 :: parse-only .
+"fille"                 child                   :: parse-only .
+"connaissance"          acquaintance            .
+"voisine"               neighbour               :: parse-only .
+
+; What "votre" stands before, either gender's.
+:REL-VOTRE = REL-MON|REL-MA
+
+:REL-DEF
+"la fiancée"            fiancee                 .
+"le conjoint"           spouse                  .
+"[le époux|le épouse|le mari|la femme]" spouse    :: parse-only .
+"la mère"               mother                  .
+"le père"               father                  .
+"le parent"             parent                  .
+"le frère"              sibling                 .
+"la sœur"               sibling                 :: parse-only .
+"le enfant"              child                   .
+"[le fils|la fille]"    child                   :: parse-only .
+"le ami"                 friend                  .
+"le amie"                friend                  :: parse-only .
+"la connaissance"       acquaintance            .
+"le voisin"             neighbour               .
+"la voisine"            neighbour               :: parse-only .

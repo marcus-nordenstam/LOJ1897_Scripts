@@ -63,8 +63,8 @@
 :: realize-only colloquial
 .
 
-"$name(FORM) ++。 $job(FORM)"
-(formulaic self-introduction $name(FORM) $job(FORM))
+"$name(FORM) ++。 $job(ST)"
+(formulaic self-introduction $name(FORM) $job(ST))
 :: realize-only
 .
 "$name(FORM)"
@@ -97,34 +97,6 @@
 :: realize-only colloquial
 .
 
-"$org(NP) の $kind(KIND) です"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only
-.
-"$org(NP) の $kind(KIND) を して います"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only familiar
-.
-"$org(NP) の $kind(KIND) です"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only colloquial
-.
-"$org(NP) の $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only terse
-.
-"$org(NP) で $kind(KIND) を して おります"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only elaborated
-.
-"$kind(KIND) です"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only
-.
-"$kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only terse
-.
 
 "誰 も いません でした ++。 私 が 見た の は ++、 $who(NP) だけ でした"
 (formulaic none-else $who(NP))

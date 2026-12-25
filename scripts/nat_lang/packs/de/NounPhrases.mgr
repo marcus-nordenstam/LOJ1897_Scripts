@@ -19,44 +19,52 @@
 (o {@o /past name $pname(PNAME)})
 .
 
-"ein $kind(KIND)"
+"jemand"
+(o human)
+.
+"$kind(KIND|/(form indef))"
 (o $kind(KIND))
+:: agree:m
 .
 "eine $kind(KIND)"
 (o $kind(KIND))
-:: parse-only
+:: agree:f
+.
+"ein $kind(KIND)"
+(o $kind(KIND))
+:: agree:nt
 .
 
-"mein $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
-.
-"meine $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
-:: parse-only
-.
+; One described by a clause, "derjenige, der Tom tötete": syntax.mrule's.
+:DEF-NP
 
-"Ihr $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
-.
-"Ihre $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
-:: parse-only
-.
+:NP = VARIABLE|PRONOUN|REG-NP|DEF-NP|PNAME|KIND
 
-"$pname(PNAME) ++s $rel(REL)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
+; A dative object: the pronouns have no dative of their own among their cases.
+:DAT-PRON
+
+"mir"
+?_I
+.
+"Ihnen"
+?_you
 .
 
+:DAT-NP = DAT-PRON|VARIABLE|REG-NP|DEF-NP|PNAME|KIND
 
-:NP = VARIABLE|PRONOUN|REG-NP|PNAME|KIND
+; Where a man went to.
+:GOAL
 
+"nach Hause"
+(o {?_I /pres home @o})
+:: realize-only
+.
 
 :NP-PLUR
 "$np(NP)"                                          $np(NP)                                          .
 "$np(NP) und $np(NP)"                              $np(NP) and $np(NP)                              .
 "$np(NP) ++, und $np(NP)"                          $np(NP) , and $np(NP)                            .
 "$np(NP) ++, $np-plur(NP-PLUR)"                    $np(NP) , $np-plur(NP-PLUR)                      .
-
 
 :Q-REG-NP
 
@@ -68,18 +76,6 @@
 (o /known {@o /past name $pname(PNAME)})
 .
 
-"mein $rel(REL)"
-(o /known {?_I /ever $rel(REL) @o})
-.
-
-"Ihr $rel(REL)"
-(o /known {?_you /ever $rel(REL) @o})
-.
-
-"$pname(PNAME) ++s $rel(REL)"
-(o /known {$pname(PNAME) /ever $rel(REL) @o})
-.
-
 "die Frau"
 (o /known human {@o /pres gender female})
 .
@@ -88,7 +84,7 @@
 (o /known human {@o /pres gender male})
 .
 
-:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
 
 :REG-NP
 
@@ -247,6 +243,10 @@ $kind(KIND)
 (addr $where(ADDRESS) /(room @nothing))
 .
 "in der $where(ADDRESS)"
+(addr $where(ADDRESS) /(room @nothing))
+:: parse-only
+.
+"in der $where(ADDRESS)"
 (addr $where(ADDRESS) /(place alley) /(room @nothing))
 :: realize-only
 .
@@ -290,5 +290,49 @@ $kind(KIND)
 .
 "mit $weapon(KIND|/(form indef)|/(form dat)) im $part(KIND)"
 {(o $weapon(KIND)) /past stuck-in $who(NP) $part(KIND)}
+:: realize-only
+.
+
+; The possessor of a noun, "Marias Mutter", "meine Mutter" (syntax.mrule's `possessor NP`).
+:NP-POSS
+
+"[mein|meine]"
+?_I
+.
+"[Ihr|Ihre]"
+?_you
+.
+"$person(NP) ++s"
+$person(NP)
+.
+"[sein|seine]"
+?_third-m
+.
+
+; The possessor a question asks of: "wer ist Ihre Mutter".
+:POSS
+
+"[mein|meine]"
+?_I
+.
+"[Ihr|Ihre]"
+?_you
+.
+"$person(Q-NP) ++s"
+$person(Q-NP)
+.
+"[sein|seine]"
+?_third-m
+.
+
+; A post as its trade and the org that keeps it: "Laternenanzünder bei Port Christie".
+:JOB-AT
+
+"$kind(KIND|/(isa job)) bei $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+"$kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o job-id ?})
 :: realize-only
 .

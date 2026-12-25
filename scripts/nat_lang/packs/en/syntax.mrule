@@ -1,0 +1,268 @@
+; -----------------------------------------------------------------------------
+; syntax.mrule - the English clause rules. Each is written once and laid over every entry of
+; lexicon.mlex it fits, in each tense of features.mfeat, giving productions of its class.
+;
+;   ask <kind> <func>|"<mc>" <tense>=<tense-token> ..
+;       what a kind of question is: the corpus question func its description is handed to, or
+;       the MC it writes, D in it the description, C its one content relation unwrapped (a noun
+;       phrase's) and E its episodes - (every D:@o) of a label's entry, the entry's own of an
+;       episode set's - and the tense the description is asked in for each tense the question is
+;       said in; a rule is laid only in the tenses its kind names.
+;       A kind whose MC is Q writes the question its entry names, and is laid over the entries naming
+;       that kind alone.
+;   <class> <np-class> <gap> : <pattern> => <kind> [:: parse-only]
+;       gap: subj, the subject is asked for; obj, a slot after the verb is; none, a yes or no.
+;       pattern: words, [a|b] and #word-classes as in a .mgr phrase; <do> and <be> the
+;       auxiliary in the rule's tense; <subj> the subject, a hole of <np-class>; <verb:base>
+;       and <verb:fin> the verb, bare or in the rule's tense; <pred> a predicate's words;
+;       <wh-pp> the asked slot fronted with its preposition ("to whom"); <rest> the slots
+;       after the verb in the lexicon's order, the asked one left standing - its preposition
+;       stranded - unless <wh-pp> fronted it; <noun> a noun's words and <poss> the one it is
+;       of, a possessive hole of <np-class>; <at> the content relation's place, said by the class
+;       the `place` line names, the rule laid with it and without; <when> the time it held
+;       during, read by the class the `when` line names, the rule laid with it and without and
+;       the timed way read and never said ("I was at the Red Lion last night" - a time NPCs tell
+;       is said by the message it rides in); <obj> the object said where the subject stands, in its case
+;       and <verb:part> the participle, a passive's. A rule that says no <subj> and asks none
+;       leaves the subject unsaid: "was Walter killed", "did somebody kill Walter"; <none> says
+;       the object as no one at all, and <any> as anyone after a not, open in what it composes:
+;       "he owes nobody", "he does not owe anybody"; <rest:any> the slots after the verb with the
+;       object open, left out where it may be, else said as anyone in its place by the word the `any`
+;       line gives its kind: "he never owed anybody money". A <noun> with no <rest> leaves its object
+;       open: "he never had a brother"; <noun:CLASS> says it by CLASS, "any brothers".
+;       <wh> is the asked slot's own question word, the one its entry gives it (`from:target?where`),
+;       laid over the entries that give one and no other; <open> says the slots after the verb with
+;       the object open and unsaid: "is there anyone she fancies".
+;       For other languages: <verb:fin:subj> and <be:subj> agree with the rule's subject wherever they
+;       stand ("ob Sie ihn lieben", "vous ne trouvez pas"), where <verb:fin> and <be> agree with a
+;       neighbour alone; <clitic> says the object as a pronoun of the class the `clitic` line names,
+;       one tagged case:clitic ("vous me trouvez"), laid over the entries whose object is bare: said
+;       before any other wording of whom the talk calls by a pronoun, and of no one else.
+;   A statement's kind writes R, the content relation it composes, or N, that relation denied; an
+;   infinitive's writes A, the act alone, laid over the deeds.
+;   The core statements are said as well as read; the dialect and the variants are read only.
+;   A rule's tags after `::`: parse-only, and the phrasebook's styles, which weigh the way it says by
+;   the speaker's voice (tendency rows): "to whom do you owe money" is an elaborated man's. `whole` is
+;   said as a sentence of its own alone; `inverted` only where the line says its clause verb first, "sedan
+;   gick jag", and never read.
+; -----------------------------------------------------------------------------
+
+ask identify  identify  pres=/pres  past=/ever
+ask whether   whether   pres=/pres  past=/ever
+ask value     value     pres=/pres  past=/ever
+ask when      "(when-began E ?_I @false)"  pres=/pres  past=/ever
+ask last      "(when-began E ?_I @true)"   pres=/pres  past=/ever
+ask says      "R"  pres=/pres  past=/past
+ask denies    "N"  pres=/pres  past=/past
+ask said      "R"  pres=/past  past=/past
+ask says-now  "R"  pres=/pres
+ask one       "(o C)"  pres=/pres
+ask act       "A"  pres=/pres
+ask denies-ever  "N"  past=/ever
+; A line that tells more than one content relation at once, the message its entry names: "I saw Tom at
+; the Red Lion" is where he was and that it was seen.
+ask tells  "Q"  pres=/pres  past=/past
+; One said by what a man is to him, where no noun says it: "someone Ada is close to".
+ask someone  "Q"  pres=/pres
+
+; The class a content relation's place is said in, where a rule writes <at>: "at the Red Lion"; the
+; one the time a rule's <when> reads is read in: "last night"; and the one a bare kind standing in a
+; slot is said in, as one of its kind: "a lamp", "someone".
+place AT-PLACE
+when WHEN
+indefinite SLOT-KIND
+; The class a <poss> piece's possessor is read in, by the rule's noun phrase class: a statement's
+; "Tom's", "your". A question's rules read it in POSS, their own.
+possessor NP NP-POSS
+; The class an act is said in without its doer, "kill Tom": a slot typed by it holds an act of its
+; entry's own subject, "he intends to kill Tom".
+infinitive INF
+; The class a slot said as its owner on his own is typed by: "a friend of mine", "of Tom's".
+owner NP-OWNER
+; The words a rule says that no entry gives: the verb <do> says, "did you see him", and <be>, "is he
+; ill"; the asked word <wh-pp> fronts after its preposition, "to whom", read as "to who" too; and the
+; words <none> says, "he owes nobody", and <any>, "he does not owe anybody".
+support do
+copula be
+; What a statement that leaves its doer unsaid is told of: "the knife was found".
+unnamed "(o /invent human)"
+wh-pp whom who
+none #nobody
+any #anybody human anyone anything
+
+QSP   Q-NP obj  : #asked-who <do> <subj> <verb:base> <rest>         => identify
+QSP   Q-NP obj  : <wh-pp> <do> <subj> <verb:base> <rest>            => identify  :: elaborated
+QSP   Q-NP subj : who <verb:fin> <rest>                             => identify
+QSP   Q-NP obj  : #asked-who <be> <subj> <pred> <rest>              => identify
+QSP   Q-NP obj  : <wh-pp> <be> <subj> <pred> <rest>                 => identify  :: elaborated
+QSP   Q-NP subj : who <be> <pred> <rest>                            => identify
+QSP   Q-NP obj  : who <be> it that <subj> <verb:fin> <rest>         => identify  :: elaborated
+; Anyone said where he may be, before a line leaving him out: "do you owe anyone money", then "do you
+; owe money".
+QSP   Q-NP none : <do> <subj> <verb:base> <rest:any>                => whether
+QSP   Q-NP none : <be> <subj> <pred> <rest:any>                     => whether
+QSP   Q-NP none : <do> <subj> <verb:base> <rest> <at>               => whether
+QSP   Q-NP none : <be> <subj> <pred> <rest> <at>                    => whether
+QSP   Q-NP none : <do> <subj> have any <noun:RELP>                  => whether
+QSP   Q-NP none : <do> <subj> have a <noun>                         => whether
+QSP   Q-NP none : <do> <subj> have an <noun>                        => whether  :: parse-only
+
+EMBQ  Q-NP obj  : #asked-who <subj> <verb:fin> <rest>               => identify
+EMBQ  Q-NP obj  : #asked-who <subj> <be> <pred> <rest>              => identify
+EMBQ  Q-NP subj : who <verb:fin> <rest>                             => identify
+EMBQ  Q-NP none : [whether|if] <subj> <verb:fin> <rest>             => whether
+EMBQ  Q-NP none : [whether|if] <subj> <be> <pred> <rest>            => whether
+QSP   POSS obj  : what <be> <poss> <noun>                         => value
+EMBQ  POSS obj  : what <poss> <noun> <be>                         => value
+EMBQ  POSS obj  : <poss> <noun>                                    => value
+QSP   Q-NP none : #asked-when <do> <subj> <verb:base> <rest> <at>         => when
+QSP   Q-NP none : #asked-when exactly <do> <subj> <verb:base> <rest>      => when  :: parse-only
+QSP   Q-NP none : #asked-when <be> it that <subj> <verb:fin> <rest> <at>   => when  :: elaborated
+QSP   Q-NP none : what time <be> it when <subj> <verb:fin> <rest> <at>     => when  :: colloquial
+QSP   Q-NP none : #asked-when [do|did] you [say|think] <subj> <verb:fin> <rest> <at> => when  :: courteous
+QSP   Q-NP none : #asked-when <do> <subj> last <verb:base> <rest> <at>     => last
+QSP   Q-NP none : #asked-when <do> <subj> <verb:base> <rest> last          => last  :: colloquial
+QSP   Q-NP none : when <be> the last time <subj> <verb:fin> <rest> <at>    => last  :: elaborated
+EMBQ  Q-NP none : when <subj> <verb:fin> <rest>                            => when
+EMBQ  Q-NP none : when <subj> last <verb:fin> <rest>                       => last
+QSP   Q-NP subj : who [do|did] you #opine-verb <verb:fin> <rest>       => identify  :: courteous
+QSP   Q-NP subj : who <be> <obj> <verb:part> by                    => identify  :: parse-only
+QSP   Q-NP subj : by whom <be> <obj> <verb:part>                   => identify  :: parse-only
+QSP   Q-NP none : <be> <obj> <verb:part>                           => whether
+QSP   Q-NP none : <be> <obj> <verb:part> by <subj>                 => whether  :: parse-only
+EMBQ  Q-NP subj : who <obj> <be> <verb:part> by                    => identify  :: parse-only
+QSP   Q-NP none : <do> [somebody|someone|anybody|anyone] <verb:base> <rest>  => whether
+QSP   Q-NP none : <do> <subj> #still-ever <verb:base> <rest>          => whether  :: parse-only
+QSP   Q-NP none : <be> <subj> #still-ever <pred> <rest>               => whether  :: parse-only
+QSP   Q-NP none : <do> <subj> #still-ever <verb:base> <rest:any>      => whether  :: parse-only
+QSP   Q-NP none : <be> <subj> #still-ever <pred> <rest:any>           => whether  :: parse-only
+QSP   Q-NP none : <do> <subj> #still-ever have a <noun>               => whether  :: parse-only
+QSP   Q-NP subj : who <be> it that <verb:fin> <rest>                   => identify  :: elaborated
+QSP   POSS obj  : who <be> <poss> <noun>                               => identify
+QSP   POSS obj  : who <be> it that <be> <poss> <noun>                  => identify  :: parse-only
+EMBQ  POSS obj  : who <poss> <noun> <be>                               => identify
+QSP   POSS obj  : what might <poss> <noun> be                          => value  :: parse-only
+QSP   POSS obj  : [and|] <poss> <noun> <be>                            => value  :: parse-only
+; A question asked by its slot's own word (`from:target?where`), "where do you live", "how old is
+; Tom", "what trade do you ply"; and the shapes only an entry naming its question is asked in: what
+; was going on ("what was he doing"), what can be ("can he be trusted"), what would ("who would want
+; to hurt him", and whether anyone would).
+ask can        "Q"  pres=/pres  past=/ever
+ask doing      "Q"  pres=/pres  past=/ever
+ask would      "Q"  pres=/pres  past=/ever
+ask would-any  "Q"  pres=/pres  past=/ever
+ask whether-ever  whether  past=/ever
+ask all        every  pres=/ever
+ask all-past   every  pres=/past
+
+QSP   Q-NP obj  : <wh> <do> <subj> <verb:base> <rest>                  => value
+QSP   Q-NP obj  : <wh> <be> <subj> <pred> <rest>                       => value
+QSP   Q-NP subj : <wh> <verb:fin> <rest>                               => value
+QSP   Q-NP subj : <wh> <be> <pred> <rest>                              => value
+QSP   Q-NP obj  : <wh> #is-was it [that|] <subj> <verb:fin> <rest>        => value  :: parse-only
+QSP   Q-NP obj  : <wh> #is-was it [that|] <subj> <be> <pred> <rest>       => value  :: parse-only
+QSP   Q-NP obj  : <wh> [would|might|could] <subj> <verb:base> <rest>   => value  :: parse-only
+EMBQ  Q-NP obj  : <wh> <subj> <verb:fin> <rest>                        => value
+EMBQ  Q-NP obj  : <wh> <subj> <be> <pred> <rest>                       => value
+EMBQ  Q-NP subj : <wh> <verb:fin> <rest>                               => value
+QSP   Q-NP obj  : what <noun> <be> <subj>                              => value  :: parse-only
+QSP   Q-NP obj  : <wh> <be> <subj> <verb:ger> <rest>                   => doing
+QSP   Q-NP none : <be> <subj> <verb:ger> <rest>                        => doing
+QSP   Q-NP obj  : <wh> can <subj> <verb:base> <rest>                   => can
+QSP   Q-NP none : [can|could] <subj> <verb:base> <rest>                => can
+QSP   Q-NP none : can <subj> be <pred> <rest>                          => can
+QSP   Q-NP subj : who [would|might|could|would have] <verb:base> <rest>         => would
+QSP   Q-NP subj : who <verb:fin> <rest>                                         => would  :: parse-only
+QSP   Q-NP subj : who [would have|had] <verb:part> <rest>                       => would  :: parse-only
+QSP   Q-NP none : [did|would] #some-one <verb:base> <rest>       => would-any
+QSP   Q-NP none : would #some-one have <verb:part> <rest>        => would-any  :: parse-only
+
+; "Have you ever stolen anything", "have you ever been engaged", "have you a wife", "was there anyone
+; who disliked him", "is there anyone she fancies", "do you know anyone who knew him": read alone.
+QSP   Q-NP none : #has-have <subj> [ever|] <verb:part> <rest:any>       => whether-ever  :: parse-only
+QSP   Q-NP none : #has-have <subj> [ever|] <verb:part> <rest>              => whether-ever  :: parse-only
+QSP   Q-NP none : #has-have <subj> [ever|] been <pred> <rest>           => whether-ever  :: parse-only
+QSP   Q-NP none : #has-have <subj> [a|got a] <noun>                     => whether  :: parse-only
+QSP   Q-NP none : #has-have <subj> [any|got any|got|] <noun:RELP>       => whether  :: parse-only
+QSP   Q-NP none : #has-have <subj> [any|got any] <noun>                 => whether  :: parse-only
+QSP   Q-NP none : <do> <subj> have [a|any] <noun>                           => whether  :: parse-only
+EMBQ  Q-NP none : [whether|if] <subj> #has-have [any|] <noun:RELP>      => whether  :: parse-only
+QSP   POSS obj  : <wh> <be> <poss> <noun>                               => value
+QSP   POSS obj  : <poss> <noun>                                         => value  :: parse-only
+QSP   POSS obj  : who are <poss> <noun:RELP>                            => all
+QSP   POSS obj  : who were <poss> <noun:RELP>                           => all-past  :: parse-only
+QSP   Q-NP none : #has-have #some-one [ever|] <verb:part> <rest>       => whether-ever  :: parse-only
+QSP   Q-NP none : <be> #some-one <verb:ger> <rest>                      => doing  :: parse-only
+QSP   Q-NP subj : who else <be> <pred> <rest>                           => identify  :: parse-only
+QSP   Q-NP obj  : <wh> [would|might|could] <subj> have <verb:part> <rest>  => value  :: parse-only
+QSP   Q-NP none : <do> <subj> have <noun:RELP>                          => whether  :: parse-only
+QSP   Q-NP none : <be> there #some-one who <verb:fin> <rest>    => whether  :: parse-only
+QSP   Q-NP none : <be> there #some-one <subj> <verb:fin> <open> => whether  :: parse-only
+QSP   Q-NP subj : do you know [who|anyone who|anybody who] <verb:fin> <rest>   => identify  :: parse-only
+QSP   Q-NP subj : who else <verb:fin> <rest>                           => identify  :: parse-only
+QSP   Q-NP none : did #some-one else <verb:base> <rest> => identify  :: parse-only
+
+ST    NP   none : <subj> <verb:fin> <rest> <at> <when>                 => says
+ST    NP   none : <subj> <be> <pred> <rest> <at> <when>                => says
+ST    NP   none : <subj> #has-have <verb:part> <rest>                 => says    :: parse-only
+ST    NP   none : <subj> #has-have been <pred> <rest>                 => says    :: parse-only
+ST    NP   none : <subj> <do> not <verb:base> <rest> <when>   => denies
+ST    NP   none : <subj> <do> not <verb:base> <none>          => denies  :: parse-only
+ST    NP   none : <subj> <do> not <verb:base> <any>           => denies  :: parse-only
+ST    NP   none : <subj> <verb:fin> <none>                              => denies  :: parse-only
+ST    NP   none : <subj> <be> not <pred> <rest> <when> => denies
+; A man's kin told by its noun: "Tom's mother is Ada Burton", or the man first, "he is my friend" - a
+; man the talk has named goes first, never said as a pronoun after the verb; and the terse roster, a
+; name and what it is to him, "Ada Burton, Tom's mother" - no verb, so of now alone, and a sentence
+; of its own, never a clause among other words (`:: whole`): not "I did not know that Ada Burton, Tom's
+; mother".
+ST    NP   none : <obj> <be> <verb:part> <rest> <at> <when>            => says
+ST    NP   none : <obj> <be> <verb:part> by <subj>                     => says    :: parse-only
+ST    NP   none : <poss> <noun> <be> <rest>              => says
+ST    NP   none : <poss> <noun> <be> not <rest>          => denies
+ST    NP   none : <obj> <be> <poss> <noun>               => says
+ST    NP   none : <obj> <be> not <poss> <noun>           => denies
+ST    NP   none : <rest> ++, <poss> <noun>               => says-now  :: terse whole
+INF   NP   none : <verb:base> <rest> <at>                               => act
+
+; What never was, of any time and no one named (RULED Marcus 2026-12-24): "she never studied", "he never
+; owed anybody money", "she was never a member of anything", "he never had a brother"; and of a tense,
+; "he does not have a brother".
+ST    NP   none : <subj> <have> a <noun>                               => says
+ST    NP   none : <subj> <have> an <noun>                              => says    :: parse-only
+ST    NP   none : <subj> never had a <noun>                             => denies-ever
+ST    NP   none : <subj> never <verb:fin> <rest:any>                    => denies-ever
+ST    NP   none : <subj> <be> never <pred> <rest:any>                   => denies-ever
+ST    NP   none : <subj> <do> not have any <noun:RELP>                  => denies
+ST    NP   none : <subj> <do> not have a <noun>                         => denies
+ST    NP   none : <subj> never had an <noun>                            => denies-ever  :: parse-only
+ST    NP   none : <subj> never had any <noun:RELP>                      => denies-ever  :: parse-only
+ST    NP   none : <subj> <do> not have an <noun>                        => denies  :: parse-only
+
+; Dialect and sociolect (RULED 2026-12-21): read from anyone, whatever his voice. A form a player
+; who does not know the dialect would take for a broken sentence is not written ("I'm after seeing
+; him"). The habitual be: "he does be drinking at the Lion". The cleft: "it was Tom who killed him".
+; The participle for the past, said only of the past: "Tom done in Walter". Negative concord, one
+; negation: "he never owed nobody".
+ST    NP   none : <subj> #does-do be <verb:ger> <rest>                 => says    :: parse-only
+ST    NP   none : it #is-was <subj> #who-that <verb:fin> <rest>       => says    :: parse-only
+ST    NP   none : <subj> <verb:part-only> <rest>                        => said    :: parse-only
+ST    NP   none : <subj> never <verb:fin> <rest>                        => denies-ever  :: parse-only
+ST    NP   none : <subj> never <verb:fin> <none>                        => denies-ever  :: parse-only
+
+; Relative clauses: a noun phrase the clause after it describes, its gap the one described - "the
+; man Walter Pike owed money to", "the man who killed Walter Pike" - the one "who did Walter Pike owe
+; money to" asks for. Said as "the one ..": the description holds no sex to say "man" or "woman" by.
+DEF-NP  Q-NP obj  : the one [that|whom|] <subj> <verb:fin> <rest>                     => identify
+DEF-NP  Q-NP subj : the one [who|that] <verb:fin> <rest>                              => identify
+DEF-NP  Q-NP obj  : the #person-noun [that|whom|] <subj> <verb:fin> <rest>      => identify  :: parse-only
+DEF-NP  Q-NP subj : the #person-noun #who-that <verb:fin> <rest>               => identify  :: parse-only
+
+; Possessive nouns: the one a man's noun names, "your mother", "Ada Burton's spouse", "his name", held
+; now - the question's own noun phrases, /known and of any time, are Q-REL-NP's.
+REG-NP  NP subj : the person who <verb:fin> <rest>                                         => one
+REG-NP  POSS obj : <poss> <noun>                                                       => one
+REG-NP  NP none : someone <subj> <be> <pred>                                               => someone
+
+MSG   NP   none : <subj> <verb:fin> <rest>                                 => tells
+MSG   NP   none : <subj> <be> <pred> <rest>                                => tells

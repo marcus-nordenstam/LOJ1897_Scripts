@@ -1,0 +1,80 @@
+; syntax.mrule - the Thai clause rules (format: en/syntax.mrule).
+; Subject, verb, object, the asked word in place: "คุณรักใคร", "คุณรักอองรีหรือเปล่า". A quality and a
+; feeling are verbs. What is so is denied by ไม่, what was not done by ไม่ได้, what never was by ไม่เคย.
+; A deed's present is กำลัง and the verb, its past the verb alone.
+
+ask identify     identify  pres=/pres  past=/ever
+ask value        value     pres=/pres  past=/ever
+ask whether      whether   pres=/pres  past=/ever
+ask when-now     "(when-began E ?_I @false)"  pres=/pres
+ask when         "(when-began E ?_I @false)"  past=/ever
+ask last         "(when-began E ?_I @true)"   past=/ever
+ask says         "R"  pres=/pres  past=/past
+ask says-now     "R"  pres=/pres
+ask says-then    "R"  past=/past
+ask denies-now   "N"  pres=/pres
+ask denies-then  "N"  past=/past
+ask denies-ever  "N"  past=/ever
+ask one          "(o C)"  pres=/pres  past=/ever
+ask act          "A"  pres=/pres
+
+place AT-PLACE
+indefinite SLOT-KIND
+infinitive INF
+unnamed "(o /invent human)"
+wh-pp ใคร ใคร
+any #any-one human ใคร อะไร
+
+QSP   Q-NP obj  : <subj> <verb:fin> <rest> <wh>                     => value
+QSP   Q-NP obj  : <subj> <verb:fin> <rest:wh>                      => identify
+QSP   Q-NP subj : ใคร <verb:fin> <rest>                            => identify
+QSP   Q-NP subj : ใคร เป็น คน <verb:fin> <rest>                    => identify  :: parse-only
+QSP   Q-NP none : <subj> <verb:fin> <rest:any> หรือ เปล่า          => whether
+QSP   Q-NP none : <subj> <verb:fin> <rest> <at> หรือ เปล่า         => whether
+QSP   Q-NP none : <subj> <verb:fin> <rest> หรือ เปล่า               => whether
+QSP   Q-NP none : <subj> <verb:fin> <rest> [ไหม|ใช่ ไหม|หรือ ไม่]  => whether  :: parse-only
+QSP   Q-NP none : <subj> <verb:fin> <rest:any> [ไหม|ใช่ ไหม]        => whether   :: parse-only
+QSP   Q-NP none : <subj> ได้ <verb:base> <rest> หรือ เปล่า          => whether  :: parse-only
+QSP   Q-NP none : มี ใคร <verb:fin> <rest> หรือ เปล่า              => whether
+QSP   Q-NP none : <subj> <verb:base> <rest> <at> เมื่อไหร่         => when
+QSP   Q-NP none : <subj> <verb:fin> <rest> ตั้งแต่ เมื่อไหร่        => when-now
+QSP   Q-NP none : <subj> <verb:base> <rest> ครั้ง สุดท้าย เมื่อไหร่  => last
+QSP   Q-NP obj  : <noun> ของ <poss> คือ ใคร                         => identify
+QSP   Q-NP obj  : ใคร คือ <noun> ของ <poss>                         => identify  :: parse-only
+QSP   Q-NP obj  : ใคร เป็น <noun> ของ <poss>                        => identify  :: parse-only
+QSP   Q-NP obj  : <noun> ของ <poss> เคยเป็น ใคร                     => identify
+QSP   Q-NP obj  : <noun> ของ <poss> คือ อะไร                        => value
+QSP   Q-NP none : <noun> ของ <poss> คือ <rest> หรือ เปล่า           => whether
+QSP   Q-NP none : <noun> ของ <poss> คือ <rest> [ใช่ ไหม|ไหม]        => whether   :: parse-only
+QSP   Q-NP subj : <obj> เป็น <noun> ของ ใคร                         => identify
+
+EMBQ  Q-NP obj  : <subj> <verb:fin> <rest> <wh>                     => value
+EMBQ  Q-NP obj  : <subj> <verb:fin> <rest:wh>                      => identify
+EMBQ  Q-NP subj : ใคร <verb:fin> <rest>                            => identify
+EMBQ  Q-NP none : <subj> <verb:fin> <rest> หรือ เปล่า              => whether
+EMBQ  Q-NP none : <subj> <verb:base> <rest> เมื่อไหร่              => when
+EMBQ  Q-NP none : <subj> <verb:base> <rest> ครั้ง สุดท้าย เมื่อไหร่  => last
+EMBQ  Q-NP obj  : <noun> ของ <poss> คือ ใคร                         => identify
+EMBQ  Q-NP obj  : <noun> ของ <poss> คือ อะไร                        => value
+
+ST    NP   none : <subj> <verb:fin> <rest> <at>                    => says
+ST    NP   none : <subj> ไม่ <verb:base> <rest>                     => denies-now
+ST    NP   none : <subj> ไม่ <verb:base> <rest:any>                 => denies-now
+ST    NP   none : <subj> ไม่ ได้ <verb:base> <rest>                 => denies-then
+ST    NP   none : <subj> ไม่ ได้ <verb:base> <rest:any>             => denies-then
+ST    NP   none : <subj> ไม่เคย <verb:base> <rest>                  => denies-ever
+ST    NP   none : <subj> ไม่เคย <verb:base> <rest:any>              => denies-ever
+ST    NP   none : <obj> ถูก <verb:base> <rest> <at>                 => says-then
+ST    NP   none : <noun> ของ <poss> คือ <rest>                      => says-now
+ST    NP   none : <noun> ของ <poss> เคยเป็น <rest>                  => says-then
+ST    NP   none : <noun> ของ <poss> ไม่ ใช่ <rest>                  => denies-now
+ST    NP   none : <obj> เป็น <noun> ของ <poss>                      => says-now
+ST    NP   none : <obj> เคยเป็น <noun> ของ <poss>                   => says-then
+ST    NP   none : <obj> ไม่ ใช่ <noun> ของ <poss>                   => denies-now
+INF   NP   none : <verb:base> <rest> <at>                           => act
+
+DEF-NP  Q-NP obj  : ผู้ ที่ <subj> <verb:fin> <rest>               => identify
+DEF-NP  Q-NP subj : ผู้ ที่ <verb:fin> <rest>                      => identify
+REG-NP  NP   obj  : <noun> ของ <poss>                               => one
+REG-NP  NP   subj : คน ที่ <verb:fin> <rest>                       => one
+REG-NP  NP   obj  : คน ที่ <subj> <verb:fin> <rest>                => one

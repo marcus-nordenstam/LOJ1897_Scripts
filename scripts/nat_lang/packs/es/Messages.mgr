@@ -13,6 +13,10 @@ $form(FORM)
 (msg $things(THING-PLUR))
 :: realize-only
 .
+; Also the name of a kind, which a line of one noun phrase would read.
+"no"
+(msg @false)
+.
 "$st(ST)"
 (msg $st(ST))
 .

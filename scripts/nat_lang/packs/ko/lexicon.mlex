@@ -1,0 +1,511 @@
+; lexicon.mlex - Korean words laid onto the fields of an ontology label, read by every clause rule of
+; syntax.mrule (format: en/lexicon.mlex). A verb is named by its present before a noun, 죽이는
+; (morphology.mverb). A particle heads the slot it follows, -++에게; one the word before it spells is written
+; with its spellings, -++{을|를}.
+
+; A man's work, and his money.
+verb 하는          "value (what-job subject)" subj:subject  obj:target?무슨  obj2:"일을"  :: present
+verb 일하는         {job}                  subj:subject  obj:target:JOB-KIND
+verb 않는          {job}                  subj:subject  obj:target:JOB-KIND  obj2:"일하지"  :: denied
+verb 하는          {job}                  subj:subject  obj:target:KIND/job  obj2:"일을"  :: colloquial
+verb 않는          {job}                  subj:subject  obj:target:KIND/job  obj2:"일을 하지"  :: denied colloquial
+verb 있는          {job}                  subj:subject  obj:target:JOB-AT  obj2:"일을"  obj3:"하고"  :: realize-only
+verb 있는          {owe}                  subj:subject  -++에게:target  obj:"빚을"  obj2:"지고"  :: undenied
+verb 않는          {owe}                  subj:subject  -++에게:target  obj:"빚을"  obj2:"지고 있지"  :: denied
+verb 지는          {owe}                  subj:subject  -++에게:target  obj:"빚을"  :: untold unasked
+verb 지는          {owe}                  subj:subject  obj:"아무에게도"  obj2:"빚을"  :: untold unasked
+verb 않는          {owe}                  subj:subject  obj:"아무에게도"  obj2:"빚을"  obj3:"지고 있지"  :: denied
+verb 있는          {owe}                  subj:subject  obj:"누군가에게"  obj2:"빚을"  obj3:"지고"  :: untold undenied
+
+; What a man thinks of another: whom, no one and anyone in entries of their own, whose particles are spelled.
+verb 좋아하는        {like|adore}           subj:subject  obj:target?누구를
+verb 좋아하는        {like|adore}           subj:subject  -++{을|를}:target
+verb 않는          {like|adore}           subj:subject  -++{을|를}:target  obj:"좋아하지"  :: denied
+verb 좋아하는        {like|adore}           subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {like|adore}           subj:subject  obj:"아무도 좋아하지"  :: denied
+verb 좋아하는        {like|adore}           subj:subject  obj:"누군가를"  :: untold undenied
+verb 흠모하는        {adore}                subj:subject  obj:target?누구를
+verb 흠모하는        {adore}                subj:subject  -++{을|를}:target
+verb 않는          {adore}                subj:subject  -++{을|를}:target  obj:"흠모하지"  :: denied
+verb 흠모하는        {adore}                subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {adore}                subj:subject  obj:"아무도 흠모하지"  :: denied
+verb 흠모하는        {adore}                subj:subject  obj:"누군가를"  :: untold undenied
+verb 싫어하는        {dislike|detest}       subj:subject  obj:target?누구를
+verb 싫어하는        {dislike|detest}       subj:subject  -++{을|를}:target
+verb 않는          {dislike|detest}       subj:subject  -++{을|를}:target  obj:"싫어하지"  :: denied
+verb 싫어하는        {dislike|detest}       subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {dislike|detest}       subj:subject  obj:"아무도 싫어하지"  :: denied
+verb 싫어하는        {dislike|detest}       subj:subject  obj:"누군가를"  :: untold undenied
+verb 증오하는        {detest}               subj:subject  obj:target?누구를
+verb 증오하는        {detest}               subj:subject  -++{을|를}:target
+verb 않는          {detest}               subj:subject  -++{을|를}:target  obj:"증오하지"  :: denied
+verb 증오하는        {detest}               subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {detest}               subj:subject  obj:"아무도 증오하지"  :: denied
+verb 증오하는        {detest}               subj:subject  obj:"누군가를"  :: untold undenied
+verb 존경하는        {admire|revere}        subj:subject  obj:target?누구를
+verb 존경하는        {admire|revere}        subj:subject  -++{을|를}:target
+verb 않는          {admire|revere}        subj:subject  -++{을|를}:target  obj:"존경하지"  :: denied
+verb 존경하는        {admire|revere}        subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {admire|revere}        subj:subject  obj:"아무도 존경하지"  :: denied
+verb 존경하는        {admire|revere}        subj:subject  obj:"누군가를"  :: untold undenied
+verb 우러러보는       {revere}               subj:subject  obj:target?누구를
+verb 우러러보는       {revere}               subj:subject  -++{을|를}:target
+verb 않는          {revere}               subj:subject  -++{을|를}:target  obj:"우러러보지"  :: denied
+verb 우러러보는       {revere}               subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {revere}               subj:subject  obj:"아무도 우러러보지"  :: denied
+verb 우러러보는       {revere}               subj:subject  obj:"누군가를"  :: untold undenied
+verb 경멸하는        {despise|disdain}      subj:subject  obj:target?누구를
+verb 경멸하는        {despise|disdain}      subj:subject  -++{을|를}:target
+verb 않는          {despise|disdain}      subj:subject  -++{을|를}:target  obj:"경멸하지"  :: denied
+verb 경멸하는        {despise|disdain}      subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {despise|disdain}      subj:subject  obj:"아무도 경멸하지"  :: denied
+verb 경멸하는        {despise|disdain}      subj:subject  obj:"누군가를"  :: untold undenied
+verb 업신여기는       {disdain}              subj:subject  obj:target?누구를
+verb 업신여기는       {disdain}              subj:subject  -++{을|를}:target
+verb 않는          {disdain}              subj:subject  -++{을|를}:target  obj:"업신여기지"  :: denied
+verb 업신여기는       {disdain}              subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {disdain}              subj:subject  obj:"아무도 업신여기지"  :: denied
+verb 업신여기는       {disdain}              subj:subject  obj:"누군가를"  :: untold undenied
+verb 믿는          {trust|rely}           subj:subject  obj:target?누구를
+verb 믿는          {trust|rely}           subj:subject  -++{을|를}:target
+verb 않는          {trust|rely}           subj:subject  -++{을|를}:target  obj:"믿지"  :: denied
+verb 믿는          {trust|rely}           subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {trust|rely}           subj:subject  obj:"아무도 믿지"  :: denied
+verb 믿는          {trust|rely}           subj:subject  obj:"누군가를"  :: untold undenied
+verb 미심쩍어하는      {mistrust|distrust}    subj:subject  obj:target?누구를
+verb 미심쩍어하는      {mistrust|distrust}    subj:subject  -++{을|를}:target
+verb 않는          {mistrust|distrust}    subj:subject  -++{을|를}:target  obj:"미심쩍어하지"  :: denied
+verb 미심쩍어하는      {mistrust|distrust}    subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {mistrust|distrust}    subj:subject  obj:"아무도 미심쩍어하지"  :: denied
+verb 미심쩍어하는      {mistrust|distrust}    subj:subject  obj:"누군가를"  :: untold undenied
+verb 불신하는        {distrust}             subj:subject  obj:target?누구를
+verb 불신하는        {distrust}             subj:subject  -++{을|를}:target
+verb 않는          {distrust}             subj:subject  -++{을|를}:target  obj:"불신하지"  :: denied
+verb 불신하는        {distrust}             subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {distrust}             subj:subject  obj:"아무도 불신하지"  :: denied
+verb 불신하는        {distrust}             subj:subject  obj:"누군가를"  :: untold undenied
+verb 의심하는        {suspect}              subj:subject  obj:target?누구를
+verb 의심하는        {suspect}              subj:subject  -++{을|를}:target
+verb 않는          {suspect}              subj:subject  -++{을|를}:target  obj:"의심하지"  :: denied
+verb 의심하는        {suspect}              subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {suspect}              subj:subject  obj:"아무도 의심하지"  :: denied
+verb 의심하는        {suspect}              subj:subject  obj:"누군가를"  :: untold undenied
+verb 시기하는        {begrudge}             subj:subject  obj:target?누구를
+verb 시기하는        {begrudge}             subj:subject  -++{을|를}:target
+verb 않는          {begrudge}             subj:subject  -++{을|를}:target  obj:"시기하지"  :: denied
+verb 시기하는        {begrudge}             subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {begrudge}             subj:subject  obj:"아무도 시기하지"  :: denied
+verb 시기하는        {begrudge}             subj:subject  obj:"누군가를"  :: untold undenied
+verb 사랑하는        {love|cherish}         subj:subject  obj:target?누구를
+verb 사랑하는        {love|cherish}         subj:subject  -++{을|를}:target
+verb 않는          {love|cherish}         subj:subject  -++{을|를}:target  obj:"사랑하지"  :: denied
+verb 사랑하는        {love|cherish}         subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {love|cherish}         subj:subject  obj:"아무도 사랑하지"  :: denied
+verb 사랑하는        {love|cherish}         subj:subject  obj:"누군가를"  :: untold undenied
+verb 아끼는         {cherish}              subj:subject  obj:target?누구를
+verb 아끼는         {cherish}              subj:subject  -++{을|를}:target
+verb 않는          {cherish}              subj:subject  -++{을|를}:target  obj:"아끼지"  :: denied
+verb 아끼는         {cherish}              subj:subject  obj:"아무도"  :: untold unasked
+verb 않는          {cherish}              subj:subject  obj:"아무도 아끼지"  :: denied
+verb 아끼는         {cherish}              subj:subject  obj:"누군가를"  :: untold undenied
+verb 의지하는        {rely}                 subj:subject  -++에게:target
+verb 않는          {rely}                 subj:subject  -++에게:target  obj:"의지하지"  :: denied
+verb 의지하는        {rely}                 subj:subject  obj:"아무에게도"  :: untold unasked
+verb 않는          {rely}                 subj:subject  obj:"아무에게도 의지하지"  :: denied
+verb 의지하는        {rely}                 subj:subject  obj:"누군가에게"  :: untold undenied
+verb 있는          {fancy}                subj:subject  -++에게:target  obj:"반해"  :: undenied
+verb 않는          {fancy}                subj:subject  -++에게:target  obj:"반해 있지"  :: denied
+verb 반하는         {fancy}                subj:subject  -++에게:target  :: untold unasked
+verb 반하는         {fancy}                subj:subject  obj:"아무에게도"  :: untold unasked
+verb 않는          {fancy}                subj:subject  obj:"아무에게도"  obj2:"반해 있지"  :: denied
+verb 있는          {fancy}                subj:subject  obj:"누군가에게"  obj2:"반해"  :: untold undenied
+verb 기혼인         {spouse}               subj:subject    :: present
+verb 아닌          {spouse}               subj:subject  obj:"기혼이"  :: denied present
+verb 결혼하는        {spouse}               subj:subject    :: past untold unasked
+verb 지내는         {close-friend}         subj:subject  obj:target?누구와  obj2:"친하게"
+verb 지내는         {close-friend}         subj:subject  -++{과|와}:target  obj:"친하게"
+verb 않는          {close-friend}         subj:subject  -++{과|와}:target  obj:"친하게 지내지"  :: denied
+verb 있는          {own}                  subj:subject  obj:target?뭘  obj2:"소유하고"
+verb 있는          {own}                  subj:subject  -++{을|를}:target  obj:"소유하고"  :: undenied
+verb 않는          {own}                  subj:subject  -++{을|를}:target  obj:"소유하고 있지"  :: denied
+verb 않는          {own}                  subj:subject  obj:"아무것도"  obj2:"소유하고 있지"  :: denied
+verb 있는          {own}                  subj:subject  obj:"뭔가를"  obj2:"소유하고"  :: untold undenied
+verb 소유하는        {own}                  subj:subject  -++{을|를}:target  :: untold unasked
+verb 소유하는        {own}                  subj:subject  obj:"아무것도"  :: untold unasked
+verb 있는          {member-of}            subj:subject  -++에:target  obj:"속해"
+verb 않는          {member-of}            subj:subject  -++에:target  obj:"속해 있지"  :: denied
+verb 있는          {study}                subj:subject  obj:target?뭘  obj2:"공부하고"
+verb 있는          {study}                subj:subject  -++{을|를}:target  obj:"공부하고"  :: undenied
+verb 않는          {study}                subj:subject  -++{을|를}:target  obj:"공부하고 있지"  :: denied
+verb 공부하는        {study}                subj:subject  -++{을|를}:target  :: untold unasked
+verb 있는          {study}                subj:subject  obj:"공부하고"  :: undenied
+verb 않는          {study}                subj:subject  obj:"공부하고 있지"  :: denied
+verb 공부하는        {study}                subj:subject    :: untold unasked
+verb 있는          {master}               subj:subject  -밑에서:target  obj:"배우고"
+verb 않는          {master}               subj:subject  -밑에서:target  obj:"배우고 있지"  :: denied
+verb 상속받는        {inherit}              subj:subject  -++에게서:auxiliary  -++{을|를}:target
+verb 않는          {inherit}              subj:subject  -++에게서:auxiliary  -++{을|를}:target  obj:"상속받지"  :: denied
+verb 상속받는        {inherit}              subj:subject  obj:target?뭘
+verb 상속받는        {inherit}              subj:subject  -++{을|를}:target
+verb 않는          {inherit}              subj:subject  -++{을|를}:target  obj:"상속받지"  :: denied
+verb 상속받는        {inherit}              subj:subject  obj:"아무것도"  :: untold unasked
+verb 않는          {inherit}              subj:subject  obj:"아무것도 상속받지"  :: denied
+verb 상속받는        {inherit}              subj:subject  obj:"뭔가를"  :: untold undenied
+
+; His kin and ties, by their noun, and what he is called.
+noun "$rel(REL)"    {$rel(REL)}            subj:subject  obj:target/^human
+noun "집이"  {home}  subj:subject  obj:target  :: untold undenied
+noun "이름이"  {name}  subj:subject  obj:target  :: value untold undenied
+noun "국적이"  {nationality}  subj:subject  obj:target  :: value untold undenied
+noun "나이가"  {age}  subj:subject  obj:target  :: value untold undenied
+
+; What he feels, and of whom.
+verb 느끼는         {emotion=affection}    subj:subject  -++에게:auxiliary  obj:"정을"
+verb 않는          {emotion=affection}    subj:subject  -++에게:auxiliary  obj:"정을 느끼지"  :: denied
+verb 있는          {emotion=joy}          subj:subject  -때문에:auxiliary  obj:"기뻐하고"
+verb 않는          {emotion=joy}          subj:subject  -때문에:auxiliary  obj:"기뻐하고 있지"  :: denied
+verb 있는          {emotion=joy}          subj:subject  obj:"기뻐하고"
+verb 않는          {emotion=joy}          subj:subject  obj:"기뻐하고 있지"  :: denied
+verb 있는          {emotion=grief}        subj:subject  -때문에:auxiliary  obj:"슬퍼하고"
+verb 않는          {emotion=grief}        subj:subject  -때문에:auxiliary  obj:"슬퍼하고 있지"  :: denied
+verb 있는          {emotion=grief}        subj:subject  obj:"슬퍼하고"
+verb 않는          {emotion=grief}        subj:subject  obj:"슬퍼하고 있지"  :: denied
+verb 있는          {emotion=horror}       subj:subject  -때문에:auxiliary  obj:"겁에"  obj2:"질려"
+verb 않는          {emotion=horror}       subj:subject  -때문에:auxiliary  obj:"겁에"  obj2:"질려 있지"  :: denied
+verb 있는          {emotion=horror}       subj:subject  obj:"겁에"  obj2:"질려"
+verb 않는          {emotion=horror}       subj:subject  obj:"겁에"  obj2:"질려 있지"  :: denied
+verb 있는          {emotion=surprise}     subj:subject  -때문에:auxiliary  obj:"놀라"
+verb 않는          {emotion=surprise}     subj:subject  -때문에:auxiliary  obj:"놀라 있지"  :: denied
+verb 있는          {emotion=surprise}     subj:subject  obj:"놀라"
+verb 않는          {emotion=surprise}     subj:subject  obj:"놀라 있지"  :: denied
+verb 있는          {emotion=relief}       subj:subject  -때문에:auxiliary  obj:"안도하고"
+verb 않는          {emotion=relief}       subj:subject  -때문에:auxiliary  obj:"안도하고 있지"  :: denied
+verb 있는          {emotion=relief}       subj:subject  obj:"안도하고"
+verb 않는          {emotion=relief}       subj:subject  obj:"안도하고 있지"  :: denied
+verb 속상해하는       {emotion=sorrow}       subj:subject  -때문에:auxiliary
+verb 않는          {emotion=sorrow}       subj:subject  -때문에:auxiliary  obj:"속상해하지"  :: denied
+verb 속상해하는       {emotion=sorrow}       subj:subject
+verb 않는          {emotion=sorrow}       subj:subject  obj:"속상해하지"  :: denied
+verb 괴로워하는       {emotion=anguish}      subj:subject  -때문에:auxiliary
+verb 않는          {emotion=anguish}      subj:subject  -때문에:auxiliary  obj:"괴로워하지"  :: denied
+verb 괴로워하는       {emotion=anguish}      subj:subject
+verb 않는          {emotion=anguish}      subj:subject  obj:"괴로워하지"  :: denied
+verb 있는          {emotion=gladness}     subj:subject  -때문에:auxiliary  obj:"즐거워하고"
+verb 않는          {emotion=gladness}     subj:subject  -때문에:auxiliary  obj:"즐거워하고 있지"  :: denied
+verb 있는          {emotion=gladness}     subj:subject  obj:"즐거워하고"
+verb 않는          {emotion=gladness}     subj:subject  obj:"즐거워하고 있지"  :: denied
+verb 있는          {emotion=anger}        subj:subject  -++에게:auxiliary  obj:"화가"  obj2:"나"
+verb 않는          {emotion=anger}        subj:subject  -++에게:auxiliary  obj:"화가"  obj2:"나 있지"  :: denied
+verb 있는          {emotion=anger}        subj:subject  obj:"화가"  obj2:"나"
+verb 않는          {emotion=anger}        subj:subject  obj:"화가"  obj2:"나 있지"  :: denied
+verb 있는          {emotion=fury}         subj:subject  -++에게:auxiliary  obj:"격분해"
+verb 않는          {emotion=fury}         subj:subject  -++에게:auxiliary  obj:"격분해 있지"  :: denied
+verb 있는          {emotion=fury}         subj:subject  obj:"격분해"
+verb 않는          {emotion=fury}         subj:subject  obj:"격분해 있지"  :: denied
+verb 있는          {emotion=irritation}   subj:subject  -++에게:auxiliary  obj:"짜증이"  obj2:"나"
+verb 않는          {emotion=irritation}   subj:subject  -++에게:auxiliary  obj:"짜증이"  obj2:"나 있지"  :: denied
+verb 있는          {emotion=irritation}   subj:subject  obj:"짜증이"  obj2:"나"
+verb 않는          {emotion=irritation}   subj:subject  obj:"짜증이"  obj2:"나 있지"  :: denied
+verb 고마워하는       {emotion=gratitude}    subj:subject  -++에게:auxiliary
+verb 않는          {emotion=gratitude}    subj:subject  -++에게:auxiliary  obj:"고마워하지"  :: denied
+verb 느끼는         {emotion=remorse}      subj:subject  -++에게:auxiliary  obj:"가책을"
+verb 않는          {emotion=remorse}      subj:subject  -++에게:auxiliary  obj:"가책을 느끼지"  :: denied
+verb 느끼는         {emotion=remorse}      subj:subject  obj:"가책을"
+verb 않는          {emotion=remorse}      subj:subject  obj:"가책을 느끼지"  :: denied
+verb 두려워하는       {emotion=fear}         subj:subject  obj:auxiliary?누구를
+verb 두려워하는       {emotion=fear}         subj:subject  -++{을|를}:auxiliary
+verb 않는          {emotion=fear}         subj:subject  -++{을|를}:auxiliary  obj:"두려워하지"  :: denied
+verb 두려워하는       {emotion=fear}         subj:subject
+verb 않는          {emotion=fear}         subj:subject  obj:"두려워하지"  :: denied
+verb 있는          {emotion=anxiety}      subj:subject  obj:auxiliary?누구를  obj2:"걱정하고"
+verb 있는          {emotion=anxiety}      subj:subject  -++{을|를}:auxiliary  obj:"걱정하고"
+verb 않는          {emotion=anxiety}      subj:subject  -++{을|를}:auxiliary  obj:"걱정하고 있지"  :: denied
+verb 있는          {emotion=anxiety}      subj:subject  obj:"걱정하고"
+verb 않는          {emotion=anxiety}      subj:subject  obj:"걱정하고 있지"  :: denied
+verb 자랑스러워하는     {emotion=pride}        subj:subject  obj:auxiliary?누구를
+verb 자랑스러워하는     {emotion=pride}        subj:subject  -++{을|를}:auxiliary
+verb 않는          {emotion=pride}        subj:subject  -++{을|를}:auxiliary  obj:"자랑스러워하지"  :: denied
+verb 질투하는        {emotion=jealousy}     subj:subject  obj:auxiliary?누구를
+verb 질투하는        {emotion=jealousy}     subj:subject  -++{을|를}:auxiliary
+verb 않는          {emotion=jealousy}     subj:subject  -++{을|를}:auxiliary  obj:"질투하지"  :: denied
+verb 부러워하는       {emotion=envy}         subj:subject  obj:auxiliary?누구를
+verb 부러워하는       {emotion=envy}         subj:subject  -++{을|를}:auxiliary
+verb 않는          {emotion=envy}         subj:subject  -++{을|를}:auxiliary  obj:"부러워하지"  :: denied
+verb 역겨워하는       {emotion=disgust}      subj:subject  obj:auxiliary?누구를
+verb 역겨워하는       {emotion=disgust}      subj:subject  -++{을|를}:auxiliary
+verb 않는          {emotion=disgust}      subj:subject  -++{을|를}:auxiliary  obj:"역겨워하지"  :: denied
+verb 그리워하는       {emotion=pining}       subj:subject  obj:auxiliary?누구를
+verb 그리워하는       {emotion=pining}       subj:subject  -++{을|를}:auxiliary
+verb 않는          {emotion=pining}       subj:subject  -++{을|를}:auxiliary  obj:"그리워하지"  :: denied
+verb 부끄러워하는      {emotion=shame}        subj:subject  obj:auxiliary?누구를
+verb 부끄러워하는      {emotion=shame}        subj:subject  -++{을|를}:auxiliary
+verb 않는          {emotion=shame}        subj:subject  -++{을|를}:auxiliary  obj:"부끄러워하지"  :: denied
+verb 멸시하는        {emotion=contempt}     subj:subject  obj:auxiliary?누구를
+verb 멸시하는        {emotion=contempt}     subj:subject  -++{을|를}:auxiliary
+verb 않는          {emotion=contempt}     subj:subject  -++{을|를}:auxiliary  obj:"멸시하지"  :: denied
+verb 여기는         {emotion=sympathy}     subj:subject  obj:auxiliary?누구를  obj2:"가엾게"
+verb 여기는         {emotion=sympathy}     subj:subject  -++{을|를}:auxiliary  obj:"가엾게"
+verb 않는          {emotion=sympathy}     subj:subject  -++{을|를}:auxiliary  obj:"가엾게 여기지"  :: denied
+verb 후회하는        {emotion=regret}       subj:subject  -++의:auxiliary  obj:"일을"
+verb 않는          {emotion=regret}       subj:subject  -++의:auxiliary  obj:"일을 후회하지"  :: denied
+verb 있는          {interest}             subj:subject  -++에:target:KIND/domain  obj:"관심이"
+verb 않는          {interest}             subj:subject  -++에:target:KIND/domain  obj:"관심이 있지"  :: denied
+
+; What he is. What he is said to be by a noun and 이다 is one verb of it, 사람이다, which its own sound spells;
+; that he is not is 아니에요 after the noun.
+verb 사람인         {nationality}          subj:subject  obj:target:KIND/nationality
+verb 아닌          {nationality}          subj:subject  obj:target:KIND/nationality  obj2:"사람이"  :: denied
+verb 사람인         {class-situation}      subj:subject  obj:target:KIND/class-situation
+verb 아닌          {class-situation}      subj:subject  obj:target:KIND/class-situation  obj2:"사람이"  :: denied
+verb 편인          {height}               subj:subject  obj:"키가"  obj2:target:KIND/height
+verb 아닌          {height}               subj:subject  obj:"키가"  obj2:target:KIND/height  obj3:"편이"  :: denied
+verb 편인          {girth}                subj:subject  obj:"몸집이"  obj2:target:KIND/girth
+verb 아닌          {girth}                subj:subject  obj:"몸집이"  obj2:target:KIND/girth  obj3:"편이"  :: denied
+verb 편인          {appearance}           subj:subject  obj:"생김새가"  obj2:target:KIND/appearance
+verb 아닌          {appearance}           subj:subject  obj:"생김새가"  obj2:target:KIND/appearance  obj3:"편이"  :: denied
+verb 상태인         {alertness}            subj:subject  obj:target:KIND/alertness
+verb 아닌          {alertness}            subj:subject  obj:target:KIND/alertness  obj2:"상태가"  :: denied
+verb 상태인         {health-situation}     subj:subject  obj:target:KIND/health-situation
+verb 아닌          {health-situation}     subj:subject  obj:target:KIND/health-situation  obj2:"상태가"  :: denied
+verb 걷는          {gait}                 subj:subject  obj:target:KIND/gait
+verb 않는          {gait}                 subj:subject  obj:target:KIND/gait  obj2:"걷지"  :: denied
+verb 철저한         {prudence=good}        subj:subject  obj:"돈에"
+verb 않는          {prudence=good}        subj:subject  obj:"돈에 철저하지"  :: denied
+verb 헤픈          {prudence=lax}         subj:subject  obj:"씀씀이가"
+verb 않는          {prudence=lax}         subj:subject  obj:"씀씀이가 헤프지"  :: denied
+verb 정직한         {honesty=good}         subj:subject
+verb 않는          {honesty=good}         subj:subject  obj:"정직하지"  :: denied
+verb 못한          {honesty=lax}          subj:subject  obj:"정직하지"
+verb 않는          {honesty=lax}          subj:subject  obj:"정직하지 못하지"  :: denied
+verb 다니는         {frequent}             subj:subject  (obj:auxiliary:MOST-DAYS)  -++에:target
+verb 않는          {frequent}             subj:subject  (obj:auxiliary:MOST-DAYS)  -++에:target  obj2:"다니지"  :: denied
+verb 세인          {age}                  subj:subject  obj:target:NUM
+verb 아닌          {age}                  subj:subject  obj:target:NUM  obj2:"세가"  :: denied
+verb 있는          {condition=alive}      subj:subject  obj:"살아"
+verb 않는          {condition=alive}      subj:subject  obj:"살아 있지"  :: denied
+verb 있는          {condition=dead}       subj:subject  obj:"죽어"
+verb 않는          {condition=dead}       subj:subject  obj:"죽어 있지"  :: denied
+verb 남자인         {gender=male}          subj:subject
+verb 아닌          {gender=male}          subj:subject  obj:"남자가"  :: denied
+verb 여자인         {gender=female}        subj:subject
+verb 아닌          {gender=female}        subj:subject  obj:"여자가"  :: denied
+verb 사는          {home}                 subj:subject  -++에:target
+verb 않는          {home}                 subj:subject  -++에:target  obj:"살지"  :: denied
+verb 있는          {be=_}                 subj:subject  obj:place:AT-PLACE  :: unasked
+verb 않는          {be=_}                 subj:subject  obj:place:AT-PLACE  obj2:"있지"  :: denied
+
+; Asked by the asked slot's own word.
+verb 사는          {home}                 subj:subject  obj:target?어디에
+verb 세인          {age}                  subj:subject  obj:target?몇
+verb 사람인         {nationality}          subj:subject  obj:target?어느  obj2:"나라"
+verb 태어나는        {birth-date}           subj:subject  obj:target?언제  :: now
+verb 죽는          {death-date}           subj:subject  obj:target?언제  :: now
+
+; Deeds.
+verb 죽이는         {kill}                 subj:subject  obj:target?누구를  :: deed
+verb 죽이는         {kill}                 subj:subject  -++{을|를}:target  :: deed
+verb 않는          {kill}                 subj:subject  -++{을|를}:target  obj:"죽이지"  :: denied deed
+verb 죽이는         {kill}                 subj:subject  obj:"아무도"  :: deed untold unasked
+verb 않는          {kill}                 subj:subject  obj:"아무도 죽이지"  :: denied deed
+verb 죽이는         {kill}                 subj:subject  obj:"누군가를"  :: deed untold undenied
+verb 훔치는         {steal}                subj:subject  -++에게서:target  (-++{을|를}:auxiliary)  :: deed
+verb 않는          {steal}                subj:subject  -++에게서:target  (-++{을|를}:auxiliary)  obj:"훔치지"  :: denied deed
+verb 쓰는          {WRITE}                subj:subject  obj:target?뭘  :: deed
+verb 쓰는          {WRITE}                subj:subject  -++{을|를}:target  :: deed
+verb 않는          {WRITE}                subj:subject  -++{을|를}:target  obj:"쓰지"  :: denied deed
+verb 쓰는          {WRITE}                subj:subject  obj:"아무것도"  :: deed untold unasked
+verb 않는          {WRITE}                subj:subject  obj:"아무것도 쓰지"  :: denied deed
+verb 쓰는          {WRITE}                subj:subject  obj:"뭔가를"  :: deed untold undenied
+verb 읽는          {READ}                 subj:subject  obj:target?뭘  :: deed
+verb 읽는          {READ}                 subj:subject  -++{을|를}:target  :: deed
+verb 않는          {READ}                 subj:subject  -++{을|를}:target  obj:"읽지"  :: denied deed
+verb 읽는          {READ}                 subj:subject  obj:"아무것도"  :: deed untold unasked
+verb 않는          {READ}                 subj:subject  obj:"아무것도 읽지"  :: denied deed
+verb 읽는          {READ}                 subj:subject  obj:"뭔가를"  :: deed untold undenied
+verb 켜는          {LIGHT}                subj:subject  obj:target?뭘  :: deed
+verb 켜는          {LIGHT}                subj:subject  -++{을|를}:target  :: deed
+verb 않는          {LIGHT}                subj:subject  -++{을|를}:target  obj:"켜지"  :: denied deed
+verb 켜는          {LIGHT}                subj:subject  obj:"아무것도"  :: deed untold unasked
+verb 않는          {LIGHT}                subj:subject  obj:"아무것도 켜지"  :: denied deed
+verb 켜는          {LIGHT}                subj:subject  obj:"뭔가를"  :: deed untold undenied
+verb 여는          {OPEN}                 subj:subject  obj:target?뭘  :: deed
+verb 여는          {OPEN}                 subj:subject  -++{을|를}:target  :: deed
+verb 않는          {OPEN}                 subj:subject  -++{을|를}:target  obj:"열지"  :: denied deed
+verb 여는          {OPEN}                 subj:subject  obj:"아무것도"  :: deed untold unasked
+verb 않는          {OPEN}                 subj:subject  obj:"아무것도 열지"  :: denied deed
+verb 여는          {OPEN}                 subj:subject  obj:"뭔가를"  :: deed untold undenied
+verb 닫는          {CLOSE}                subj:subject  obj:target?뭘  :: deed
+verb 닫는          {CLOSE}                subj:subject  -++{을|를}:target  :: deed
+verb 않는          {CLOSE}                subj:subject  -++{을|를}:target  obj:"닫지"  :: denied deed
+verb 닫는          {CLOSE}                subj:subject  obj:"아무것도"  :: deed untold unasked
+verb 않는          {CLOSE}                subj:subject  obj:"아무것도 닫지"  :: denied deed
+verb 닫는          {CLOSE}                subj:subject  obj:"뭔가를"  :: deed untold undenied
+verb 마시는         {DRINK}                subj:subject  obj:target?뭘  :: deed
+verb 마시는         {DRINK}                subj:subject  -++{을|를}:target  :: deed
+verb 않는          {DRINK}                subj:subject  -++{을|를}:target  obj:"마시지"  :: denied deed
+verb 마시는         {DRINK}                subj:subject  obj:"아무것도"  :: deed untold unasked
+verb 않는          {DRINK}                subj:subject  obj:"아무것도 마시지"  :: denied deed
+verb 마시는         {DRINK}                subj:subject  obj:"뭔가를"  :: deed untold undenied
+verb 먹는          {EAT}                  subj:subject  obj:target?뭘  :: deed
+verb 먹는          {EAT}                  subj:subject  -++{을|를}:target  :: deed
+verb 않는          {EAT}                  subj:subject  -++{을|를}:target  obj:"먹지"  :: denied deed
+verb 먹는          {EAT}                  subj:subject  obj:"아무것도"  :: deed untold unasked
+verb 않는          {EAT}                  subj:subject  obj:"아무것도 먹지"  :: denied deed
+verb 먹는          {EAT}                  subj:subject  obj:"뭔가를"  :: deed untold undenied
+verb 갚는          {pay}                  subj:subject  -++에게:target  obj:"빚을"  :: deed
+verb 않는          {pay}                  subj:subject  -++에게:target  obj:"빚을 갚지"  :: denied deed
+verb 폭로하는        {expose}               subj:subject  -++의:target  obj:"비밀을"  :: deed
+verb 않는          {expose}               subj:subject  -++의:target  obj:"비밀을 폭로하지"  :: denied deed
+verb 조르는         {strangle}             subj:subject  -++의:target  obj:"목을"  :: deed
+verb 않는          {strangle}             subj:subject  -++의:target  obj:"목을 조르지"  :: denied deed
+verb 쏘는          {shoot}                subj:subject  obj:target?누구를  :: deed
+verb 쏘는          {shoot}                subj:subject  -++{을|를}:target  :: deed
+verb 않는          {shoot}                subj:subject  -++{을|를}:target  obj:"쏘지"  :: denied deed
+verb 쏘는          {shoot}                subj:subject  obj:"아무도"  :: deed untold unasked
+verb 않는          {shoot}                subj:subject  obj:"아무도 쏘지"  :: denied deed
+verb 쏘는          {shoot}                subj:subject  obj:"누군가를"  :: deed untold undenied
+verb 주는          {bribe}                subj:subject  -++에게:target  obj:"뇌물을"  :: deed
+verb 않는          {bribe}                subj:subject  -++에게:target  obj:"뇌물을 주지"  :: denied deed
+verb 협박하는        {coerce}               subj:subject  obj:target?누구를  :: deed
+verb 협박하는        {coerce}               subj:subject  -++{을|를}:target  :: deed
+verb 않는          {coerce}               subj:subject  -++{을|를}:target  obj:"협박하지"  :: denied deed
+verb 협박하는        {coerce}               subj:subject  obj:"아무도"  :: deed untold unasked
+verb 않는          {coerce}               subj:subject  obj:"아무도 협박하지"  :: denied deed
+verb 협박하는        {coerce}               subj:subject  obj:"누군가를"  :: deed untold undenied
+verb 고발하는        {denounce}             subj:subject  obj:target?누구를  :: deed
+verb 고발하는        {denounce}             subj:subject  -++{을|를}:target  :: deed
+verb 않는          {denounce}             subj:subject  -++{을|를}:target  obj:"고발하지"  :: denied deed
+verb 고발하는        {denounce}             subj:subject  obj:"아무도"  :: deed untold unasked
+verb 않는          {denounce}             subj:subject  obj:"아무도 고발하지"  :: denied deed
+verb 고발하는        {denounce}             subj:subject  obj:"누군가를"  :: deed untold undenied
+verb 주는          {humiliate}            subj:subject  -++에게:target  obj:"망신을"  :: deed
+verb 않는          {humiliate}            subj:subject  -++에게:target  obj:"망신을 주지"  :: denied deed
+verb 하는          {hurt}                 subj:subject  obj:target?누구를  obj2:"다치게"  :: deed
+verb 하는          {hurt}                 subj:subject  -++{을|를}:target  obj:"다치게"  :: deed
+verb 않는          {hurt}                 subj:subject  -++{을|를}:target  obj:"다치게 하지"  :: denied deed
+verb 하는          {hurt}                 subj:subject  obj:"아무도"  obj2:"다치게"  :: deed untold unasked
+verb 않는          {hurt}                 subj:subject  obj:"아무도"  obj2:"다치게 하지"  :: denied deed
+verb 하는          {hurt}                 subj:subject  obj:"누군가를"  obj2:"다치게"  :: deed untold undenied
+verb 유혹하는        {seduce}               subj:subject  obj:target?누구를  :: deed
+verb 유혹하는        {seduce}               subj:subject  -++{을|를}:target  :: deed
+verb 않는          {seduce}               subj:subject  -++{을|를}:target  obj:"유혹하지"  :: denied deed
+verb 유혹하는        {seduce}               subj:subject  obj:"아무도"  :: deed untold unasked
+verb 않는          {seduce}               subj:subject  obj:"아무도 유혹하지"  :: denied deed
+verb 유혹하는        {seduce}               subj:subject  obj:"누군가를"  :: deed untold undenied
+verb 죽는          {DIE}                  subj:subject    :: deed
+verb 않는          {DIE}                  subj:subject  obj:"죽지"  :: denied deed
+verb 있는          {intent}               subj:subject  obj:target:INF  obj2:"계획을"  obj3:"하고"
+verb 않는          {intent}               subj:subject  obj:target:INF  obj2:"계획을"  obj3:"하고 있지"  :: denied
+
+; A man come upon, and the walks a man is seen on.
+verb 발견하는        {DISCOVER}             subj:subject  obj:target?누구를  :: deed
+verb 발견하는        {DISCOVER}             subj:subject  -++{을|를}:target  :: deed
+verb 않는          {DISCOVER}             subj:subject  -++{을|를}:target  obj:"발견하지"  :: denied deed
+verb 발견하는        {DISCOVER}             subj:subject  obj:"아무도"  :: deed untold unasked
+verb 않는          {DISCOVER}             subj:subject  obj:"아무도 발견하지"  :: denied deed
+verb 발견하는        {DISCOVER}             subj:subject  obj:"누군가를"  :: deed untold undenied
+verb 마주치는        {DISCOVER}             subj:subject  -++{과|와}:target  :: deed realize-only elaborated
+verb 발견되는  {DISCOVER}  subj:"글쎄"  -++{이|가}:target  obj:"쓰러진"  obj2:"채"  unsaid:subject  :: deed realize-only colloquial
+verb 마시는         {DRINK}                subj:subject  obj:"술을"  :: deed realize-only unsaid-target
+verb 나서는         {WALK}                 subj:subject  -++에서:place:OUT-OF  obj:"나와"  obj2:target:ROUTE  obj3:"쪽으로"  :: realize-only
+verb 접어드는        {WALK}                 subj:subject  obj:target:ON-WAY  obj2:"쪽으로"  unsaid:place:ROUTE  :: realize-only
+verb 들어가는        {WALK}                 subj:subject  obj:target:OUT-OF  obj2:"안으로"  unsaid:place:ROUTE  :: realize-only
+verb 다가가는        {go-to==talk-distance} subj:subject  -++에게:target  :: realize-only
+verb 나오는         {go-to}                subj:subject  -++에서:place:OUT-OF  :: realize-only
+verb 있는          {go-to}                subj:subject  obj:place:ROUTE  obj2:"위쪽으로"  obj3:"올라가고"  unsaid:target  :: going realize-only
+verb 접어드는        {go-to}                subj:subject  obj:target:ROUTE  obj2:"쪽으로"  :: realize-only
+verb 찾아가는        {go-to}                subj:subject  -++{을|를}:target  :: deed
+verb 않는          {go-to}                subj:subject  -++{을|를}:target  obj:"찾아가지"  :: denied deed
+
+; Tasks: an act said in its own words, its target unsaid; said only.
+verb 세놓는         {LET}                  subj:subject  obj:"집을"  :: deed realize-only unsaid-target
+verb 받아들이는       {accept-job-offer}     subj:subject  obj:"일자리를"  :: deed realize-only unsaid-target
+verb 구하는         {acquire}              subj:subject  obj:"뭘"  obj2:"좀"  :: deed realize-only unsaid-target
+verb 지원하는        {apply-for}            subj:subject  obj:"일자리에"  :: deed realize-only unsaid-target
+verb 주선하는        {arrange-match}        subj:subject  obj:"혼사를"  :: deed realize-only unsaid-target
+verb 가는          {attend}               subj:subject  obj:"모임에"  :: deed realize-only unsaid-target
+verb 가는          {attend-church-service} subj:subject  obj:"예배에"  :: deed realize-only unsaid-target
+verb 거는          {back}                 subj:subject  obj:"뭔가에"  obj2:"돈을"  :: deed realize-only unsaid-target
+verb 헤어지는        {break-off}            subj:subject  obj:"사귀던"  obj2:"사람과"  :: deed realize-only unsaid-target
+verb 묻는          {bury}                 subj:subject  obj:"죽은"  obj2:"사람을"  :: deed realize-only unsaid-target
+verb 보는          {buy}                  subj:subject  obj:"장을"  :: deed realize-only unsaid-target
+verb 나르는         {carry-home}           subj:subject  obj:"물건을"  obj2:"집으로"  :: deed realize-only unsaid-target
+verb 만나는         {catch-up}             subj:subject  obj:"아는"  obj2:"사람을"  :: deed realize-only unsaid-target
+verb 모으는         {collect-applications} subj:subject  obj:"지원서들을"  :: deed realize-only unsaid-target
+verb 쓰는          {confess-letter}       subj:subject  obj:"편지를"  :: deed realize-only unsaid-target
+verb 알아보는        {find-out}             subj:subject  obj:"뭘"  obj2:"좀"  :: deed realize-only unsaid-target
+verb 던지는         {flirt}                subj:subject  obj:"누군가에게"  obj2:"추파를"  :: deed realize-only unsaid-target
+verb 트는          {get-acquainted}       subj:subject  obj:"누군가와"  obj2:"안면을"  :: deed realize-only unsaid-target
+verb 찾는          {get-job}              subj:subject  obj:"일자리를"  :: deed realize-only unsaid-target
+verb 낳는          {give-birth}           subj:subject  obj:"아이를"  :: deed realize-only unsaid-target
+verb 물어보는        {inquire}              subj:subject  obj:"이것저것"  :: deed realize-only unsaid-target
+verb 소개하는        {introduce}            subj:subject  obj:"사람들을"  :: deed realize-only unsaid-target
+verb 나누는         {attend-talk}          subj:subject  obj:"누군가와"  obj2:"이야기를"  :: deed realize-only unsaid-target
+verb 옮기는         {convey-corpse}        subj:subject  obj:"시신을"  :: deed realize-only unsaid-target
+verb 건너는         {cross}                subj:subject  obj:"길을"  :: deed realize-only unsaid-target
+verb 정리하는        {disinherit}           subj:subject  obj:"집안일을"  :: deed realize-only unsaid-target
+verb 내보내는        {dismiss}              subj:subject  obj:"사람을"  obj2:"하나"  :: deed realize-only unsaid-target
+verb 이혼하는        {divorce}              subj:subject    :: deed realize-only unsaid-target
+verb 쓰는          {draft-verdict}        subj:subject  obj:"판결문을"  :: deed realize-only unsaid-target
+verb 먹는          {eat}                  subj:subject  obj:"밥을"  :: deed realize-only unsaid-target
+verb 떠나는         {emigrate}             subj:subject  obj:"나라를"  :: deed realize-only unsaid-target
+verb 들어가는        {enter-building}       subj:subject  obj:"건물"  obj2:"안으로"  :: deed realize-only unsaid-target
+verb 들어가는        {enter-room}           subj:subject  obj:"안으로"  :: deed realize-only unsaid-target
+verb 들어가는        {enter-room-kind}      subj:subject  obj:"방에"  :: deed realize-only unsaid-target
+verb 휘말리는        {fight}                subj:subject  obj:"싸움에"  :: deed realize-only unsaid-target
+verb 찾아다니는       {find-building}        subj:subject  obj:"어떤"  obj2:"곳을"  :: deed realize-only unsaid-target
+verb 찾아다니는       {find-person}          subj:subject  obj:"누군가를"  :: deed realize-only unsaid-target
+verb 찾는          {find-room}            subj:subject  obj:"방을"  :: deed realize-only unsaid-target
+verb 찾는          {find-thing}           subj:subject  obj:"뭘"  obj2:"좀"  :: deed realize-only unsaid-target
+verb 하는          {gamble}               subj:subject  obj:"노름을"  :: deed realize-only unsaid-target
+verb 가져오는        {get}                  subj:subject  obj:"뭘"  obj2:"좀"  :: deed realize-only unsaid-target
+verb 건네주는        {give}                 subj:subject  obj:"뭘"  obj2:"좀"  :: deed realize-only unsaid-target
+verb 내는          {give-charity}         subj:subject  obj:"교회에"  obj2:"헌금을"  :: deed realize-only unsaid-target
+verb 나가는         {go-drink}             subj:subject  obj:"술"  obj2:"한잔하러"  :: deed realize-only unsaid-target
+verb 드는          {go-to-bed}            subj:subject  obj:"잠자리에"  :: deed realize-only unsaid-target
+verb 세우는         {hail}                 subj:subject  obj:"누군가를"  obj2:"불러"  :: deed realize-only unsaid-target
+verb 고용하는        {hire-applicant}       subj:subject  obj:"사람을"  obj2:"하나"  :: deed realize-only unsaid-target
+verb 고용하는        {hire-assassin}        subj:subject  obj:"자객을"  :: deed realize-only unsaid-target
+verb 구하는         {hire-procure}         subj:subject  obj:"사람을"  obj2:"시켜"  obj3:"뭘"  :: deed realize-only unsaid-target
+verb 초대하는        {invite-guest}         subj:subject  obj:"손님을"  :: deed realize-only unsaid-target
+verb 입학하는        {matriculate}          subj:subject  obj:"학교에"  :: deed realize-only unsaid-target
+verb 여는          {open-till}            subj:subject  obj:"가게"  obj2:"문을"  :: deed realize-only unsaid-target
+verb 계획하는        {plan-occasion}        subj:subject  obj:"모임을"  :: deed realize-only unsaid-target
+verb 넣는          {pocket-coins}         subj:subject  obj:"돈을"  obj2:"챙겨"  :: deed realize-only unsaid-target
+verb 붙이는         {post-ad}              subj:subject  obj:"광고를"  :: deed realize-only unsaid-target
+verb 쓰는          {prepare-application}  subj:subject  obj:"지원서를"  :: deed realize-only unsaid-target
+verb 챙기는         {promote-staff}        subj:subject  obj:"직원들을"  :: deed realize-only unsaid-target
+verb 청혼하는        {propose-marriage}     subj:subject    :: deed realize-only unsaid-target
+verb 채우는         {provision}            subj:subject  obj:"가게에"  obj2:"물건을"  :: deed realize-only unsaid-target
+verb 두는          {put}                  subj:subject  obj:"뭘"  obj2:"좀"  obj3:"넣어"  :: deed realize-only unsaid-target
+verb 하는          {putter}               subj:subject  obj:"집안일을"  obj2:"좀"  :: deed realize-only unsaid-target
+verb 읽는          {read-at}              subj:subject  obj:"책을"  :: deed realize-only unsaid-target
+verb 읽는          {read-doc}             subj:subject  obj:"서류를"  :: deed realize-only unsaid-target
+verb 보는          {read-job-board}       subj:subject  obj:"구인"  obj2:"게시판을"  :: deed realize-only unsaid-target
+verb 읽는          {read-mail}            subj:subject  obj:"우편물을"  :: deed realize-only unsaid-target
+verb 맞이하는        {receive}              subj:subject  obj:"손님을"  :: deed realize-only unsaid-target
+verb 구하는         {recruit-staff}        subj:subject  obj:"일할"  obj2:"사람을"  :: deed realize-only unsaid-target
+verb 떼는          {remove-ad}            subj:subject  obj:"광고를"  :: deed realize-only unsaid-target
+verb 신고하는        {report-crime}         subj:subject  obj:"범죄를"  :: deed realize-only unsaid-target
+verb 대답하는        {respond}              subj:subject  obj:"누군가에게"  :: deed realize-only unsaid-target
+verb 쉬는          {rest}                 subj:subject    :: deed realize-only unsaid-target
+verb 뜨는          {retire}               subj:subject  obj:"자리를"  :: deed realize-only unsaid-target
+verb 하는          {say-goodbye}          subj:subject  obj:"작별"  obj2:"인사를"  :: deed realize-only unsaid-target
+verb 다니는         {seek-loan}            subj:subject  obj:"돈을"  obj2:"빌리러"  :: deed realize-only unsaid-target
+verb 부치는         {send-mail}            subj:subject  obj:"편지를"  :: deed realize-only unsaid-target
+verb 챙기는         {set-mealtimes}        subj:subject  obj:"집안"  obj2:"살림을"  :: deed realize-only unsaid-target
+verb 나누는         {smalltalk}            subj:subject  obj:"몇"  obj2:"마디"  :: deed realize-only unsaid-target
+verb 챙기는         {sponsor}              subj:subject  obj:"돌봐"  obj2:"주는"  obj3:"사람을"  :: deed realize-only unsaid-target
+verb 뒤적이는        {stack-browse}         subj:subject  obj:"서류"  obj2:"더미를"  :: deed realize-only unsaid-target
+verb 가져오는        {stack-take}           subj:subject  obj:"서류를"  obj2:"몇"  obj3:"장"  :: deed realize-only unsaid-target
+verb 채우는         {stock-larder}         subj:subject  obj:"찬장을"  :: deed realize-only unsaid-target
+verb 집는          {take}                 subj:subject  obj:"뭘"  obj2:"좀"  :: deed realize-only unsaid-target
+verb 받는          {take-applications}    subj:subject  obj:"지원서들을"  :: deed realize-only unsaid-target
+verb 만드는         {take-lover}           subj:subject  obj:"애인을"  :: deed realize-only unsaid-target
+verb 찾아오는        {take-my-letters}      subj:subject  obj:"편지를"  :: deed realize-only unsaid-target
+verb 조사하는        {take-stock}           subj:subject  obj:"재고를"  :: deed realize-only unsaid-target
+verb 나누는         {take-up}              subj:subject  obj:"누군가와"  obj2:"이야기를"  :: deed realize-only unsaid-target
+verb 전하는         {tell-gossip}          subj:subject  obj:"소식을"  obj2:"좀"  :: deed realize-only unsaid-target
+verb 얘기하는        {turn-down}            subj:subject  obj:"누군가와"  :: deed realize-only unsaid-target
+verb 꺼내는         {unpocket-coins}       subj:subject  obj:"돈을"  :: deed realize-only unsaid-target
+verb 하는          {wander}               subj:subject  obj:"산책을"  :: deed realize-only unsaid-target

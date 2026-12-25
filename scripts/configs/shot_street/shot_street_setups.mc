@@ -59,4 +59,5 @@
   lamplighter-known-player-setup "Lamplighter: Elias Pirouet has just found Walter Pike dead, whom he takes the player to know - the player beside him" "1897-01-24-21"
   lamplighter-acquaintance-corner-setup "Lamplighter: Elias Pirouet has just found Walter Pike dead and stands at the corner of Bond Street and Cooper's Passage - the player by the tree up Bond Street" "1897-01-24-21"
   lamplighter-gambler-player-setup "Lamplighter: the night Walter Pike is found dead - the player beside Jacob Le Cornu, who played cards with him" "1897-01-24-21"
-  lamplighter-friend-player-setup "Lamplighter: the night Walter Pike is found dead - the player beside Thomas Gallichan, his friend, in the pub" "1897-01-24-21")
+  lamplighter-friend-player-setup "Lamplighter: the night Walter Pike is found dead - the player beside Thomas Gallichan, his friend, in the pub" "1897-01-24-21"
+  lamplighter-friend-knows-grievance-setup "Lamplighter: Walter Pike found dead, his friend Thomas Gallichan knowing Edwin Bowden humiliated by him" "1897-01-24-21")

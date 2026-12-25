@@ -1,5 +1,9 @@
-style: english
-hundred: cent
+; A number past the table's words is composed: its tens and ones hyphened ("vingt-deux"), its
+; hundreds by their count and the rest after them ("cent vingt-deux").
+number-tens: {t}-{o}
+number-hundreds: {c} cent
+number-hundreds: 1 cent
+number-rest: {h} {r}
 
 singular: aux al
 singular: eaux eau
@@ -126,5 +130,15 @@ date-words: {d} {m} {y}
 clock-at: à {t}
 when-part: {t} {p}
 when-day: {d} {t}
+
+; The pack's templates are written in full, "le ami": saying elides them, and an elided template is not read.
+elide: je j' aeiouhéèêàâîïôûëy hai haï hur
+elide: ne n' aeiouhéèêàâîïôûëy hai haï hur
+elide: de d' aeiouhéèêàâîïôûë ha he hi ho
+elide: que qu' aeiouéèêàâîïôûëy
+elide: me m' aeiouhéèêàâîïôûëy hai haï hur
+elide: te t' aeiouhéèêàâîïôûëy hai haï hur
+elide: le l' aeiouhéèêàâîïôûëy hai haï hur
+elide: la l' aeiouhéèêàâîïôûëy hai haï hur
 
 name-particle: de du des la le les en of the and on upon

@@ -13,3 +13,17 @@
 
 "興味"                  interest                .
 "関係"                  relationship        .
+
+; A bare kind standing in a slot, said as one of its kind (syntax.mrule's `indefinite SLOT-KIND`).
+:SLOT-KIND
+
+"$kind(KIND|/(form def))"
+$kind(KIND)
+:: realize-only at-hand
+.
+"誰 か"
+human
+.
+"$kind(KIND)"
+$kind(KIND)
+.

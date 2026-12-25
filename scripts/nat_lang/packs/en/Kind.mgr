@@ -1,13 +1,57 @@
 
+; A thing the speaker did something to where he is, said by its kind: the one there, "the lamp" of the
+; passage he entered.
+:KIND-AT-HAND
+"the $kind(KIND)"
+$kind(KIND)
+:: realize-only at-hand
+.
+
 :INDEF-KIND
 
-; A meal is said without an article: "had supper", "after lunch".
+; One of mankind is someone, never "a human".
+"someone"
+human
+:: realize-only
+.
+
+; A meal is said without an article: "had supper", "after lunch"; and a fluid, "drinking claret", and
+; a food, "stole bread".
 "$kind(KIND|/(isa meal))"
 $kind(KIND|/(isa meal))
 .
 
+"$kind(KIND|/(isa fluid))"
+$kind(KIND|/(isa fluid))
+.
+
+"$kind(KIND|/(isa food))"
+$kind(KIND|/(isa food))
+.
+
 "a $kind(KIND)"
 $kind(KIND)
+.
+
+; A bare kind standing in a slot, as the clause rules say it (syntax.mrule's indefinite): the one at
+; hand, else one of its kind.
+:SLOT-KIND = KIND-AT-HAND|INDEF-KIND
+
+; A man's trade, one of its kind: "he works as a cooper" (lexicon.mlex's job entries).
+:JOB-KIND
+"a $kind(KIND|/(isa job))"
+$kind(KIND|/(isa job))
+.
+
+; A rank a man served at, and the kind a thing is: "he served as a captain", "it is a knife".
+:RANK-KIND
+"a $kind(KIND|/(isa military-rank))"
+$kind(KIND|/(isa military-rank))
+.
+
+:THING-KIND
+"a $kind(KIND|/(isa physical-object))"
+$kind(KIND|/(isa physical-object))
 .
 
 ; Things the speaker cannot name, each said by its kind - the bare kinds the codec gives an unnamed
@@ -76,3 +120,14 @@ $kind(KIND)
 ; {?sub interest ?} directly. `relationships` still expands the kind tree.
 "interests"             interest                .
 "relationships"         relationship        .
+
+; A door or a window, any of them there: "was a door open", "were any of the windows open".
+:BARRIER-KIND
+"a $kind(KIND|/(isa movable-barrier))"
+$kind(KIND|/(isa movable-barrier))
+.
+
+"any [of the|] $kind(KIND|/(isa movable-barrier))"
+$kind(KIND|/(isa movable-barrier))
+:: parse-only
+.

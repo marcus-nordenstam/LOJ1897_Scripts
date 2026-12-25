@@ -1,43 +1,69 @@
 ; Relations.mgr - Spanish-pack relations (format: as en/Relations.mgr).
 
-:PASSIVE-PNAME-REL
-"se llama"              /pres name              .
-"se llamaba"            /past name              .
-
-:PASSIVE-NUM-REL
-"tenía"                 /past age               .
-
-:PASSIVE-REL
-"$rel(REL) es"          /pres $rel(REL)         .
-"$rel(REL) era"         /past $rel(REL)         .
-
 :RELP
 "hermanos"              sibling                 .
 "padres"                parent                  .
 "hijos"                 child                   .
 "amigos"                friend                  .
+"cónyuge"               spouse                  .
 
 :REL
-"prometida"             fiancee                 .
-"prometido"             fiancee                 .
-"esposo"                spouse                  .
-"esposa"                spouse                  .
-"marido"                spouse                  .
-"mujer"                 spouse                  .
-"cónyuge"               spouse                  .
 "madre"                 mother                  .
 "mamá"                  mother                  .
 "padre"                 father                  .
 "papá"                  father                  .
 "progenitor"            parent                  .
-"hijo"                  child                   .
-"hija"                  child                   .
+"esposa"                wife                    .
+"mujer"                 wife                    .
+"marido"                husband                 .
+"esposo"                husband                 .
+"cónyuge"               spouse                  .
+"hija"                  daughter                .
+"hijo"                  son                     .
+"hijo o hija"           child                   .
+"hermana"               sister                  .
+"hermano"               brother                 .
+"hermano o hermana"     sibling                 .
+"prometida"             fiancee                 .
+"prometido"             fiancee                 .
+"amante"                lover                   .
 "amigo"                 friend                  .
 "amiga"                 friend                  .
+"vecino"                neighbour               .
+"vecina"                neighbour               .
 "conocido"              acquaintance            .
 "conocida"              acquaintance            .
-"hermano"               sibling                 .
-"hermana"               sibling                 .
 "hogar"                 home                    .
 "género"                gender                  .
 "clase"                 class-situation         .
+
+; The same with its article, before the one the tie is of: "la madre de Ada".
+:REL-DEF
+"la madre"              mother                  .
+"la mamá"               mother                  .
+"el padre"              father                  .
+"el papá"               father                  .
+"el progenitor"         parent                  .
+"la esposa"             wife                    .
+"la mujer"              wife                    .
+"el marido"             husband                 .
+"el esposo"             husband                 .
+"el cónyuge"            spouse                  .
+"la hija"               daughter                .
+"el hijo"               son                     .
+"el hijo o la hija"     child                   .
+"la hermana"            sister                  .
+"el hermano"            brother                 .
+"el hermano o la hermana"sibling                 .
+"la prometida"          fiancee                 .
+"el prometido"          fiancee                 .
+"el amante"             lover                   .
+"el amigo"              friend                  .
+"la amiga"              friend                  .
+"el vecino"             neighbour               .
+"la vecina"             neighbour               .
+"el conocido"           acquaintance            .
+"la conocida"           acquaintance            .
+"el hogar"              home                    .
+"el género"             gender                  .
+"la clase"              class-situation         .

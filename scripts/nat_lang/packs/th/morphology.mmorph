@@ -4,8 +4,11 @@
 ; the X1 forms in เอ็ด. The clock is the spoken six-hour clock as far as a twelve-hour dial
 ; says it: the hour in โมง, the part of the day after it.
 
-style: thai
-hundred: ร้อย
+; A number past the table's words is composed: its tens and ones run together, its hundreds by
+; their count and the rest after them.
+number-tens: {t}{o}
+number-hundreds: {c}ร้อย
+number-rest: {h}{r}
 
 number 0  = ศูนย์
 number 1  = หนึ่ง

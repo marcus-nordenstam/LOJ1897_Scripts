@@ -28,3 +28,44 @@
 
 "intereses"             interest                .
 "relaciones"            relationship        .
+
+; A bare kind standing in a slot, said as one of its kind: "un cuchillo", "una carta"
+; (syntax.mrule's `indefinite SLOT-KIND`). What is not counted is marked .nt and goes without: "queso".
+:SLOT-KIND
+
+"$kind(KIND|/(form def))"
+$kind(KIND)
+:: realize-only at-hand
+.
+"a alguien"
+human
+:: realize-only
+.
+"un $kind(KIND)"
+$kind(KIND)
+:: agree:m
+.
+"una $kind(KIND)"
+$kind(KIND)
+:: agree:f
+.
+"$kind(KIND)"
+$kind(KIND)
+:: agree:nt
+.
+"$kind(KIND)"
+$kind(KIND)
+:: realize-only
+.
+
+; A thing asked after by its kind: "¿lee usted una carta?".
+:THING-KIND
+
+"un $kind(KIND)"
+(o $kind(KIND))
+:: agree:m
+.
+"una $kind(KIND)"
+(o $kind(KIND))
+:: agree:f
+.

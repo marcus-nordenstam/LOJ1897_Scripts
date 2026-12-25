@@ -23,3 +23,36 @@
 "$kind(KIND|/(isa prop)) 그리고 $kind(KIND|/(isa prop))"            $kind(KIND|/(isa prop)) and $kind(KIND|/(isa prop))        .
 "$kind(KIND|/(isa prop)) ++, 그리고 $kind(KIND|/(isa prop))"        $kind(KIND|/(isa prop)) , and $kind(KIND|/(isa prop))      .
 "$kind(KIND|/(isa prop)) ++, $things(THING-PLUR)"                 $kind(KIND|/(isa prop)) , $things(THING-PLUR)            .
+
+; A bare kind standing in a slot, said as one of its kind (syntax.mrule's `indefinite SLOT-KIND`).
+:SLOT-KIND
+
+"누군가"
+human
+:: parse-only
+.
+"$kind(KIND)"
+$kind(KIND)
+.
+
+; The time of day one goes somewhere most days.
+:MOST-DAYS
+
+"새벽마다"
+dawn
+.
+"아침마다"
+morning
+.
+"낮마다"
+midday
+.
+"오후마다"
+afternoon
+.
+"저녁마다"
+evening
+.
+"밤마다"
+night
+.

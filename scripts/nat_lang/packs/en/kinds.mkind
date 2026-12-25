@@ -176,6 +176,8 @@ medium-strength               medium
 ; form is what the parse reads, the unmarked one what realize says.
 relationship                  relationship
 relationship.pl               relations
+knife                         knife
+knife.pl                      knives
 
 ; === group activities and occasions ============================================
 dinner-party                  dinner party

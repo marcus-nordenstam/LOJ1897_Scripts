@@ -38,3 +38,27 @@
 ; Collective concept plurals
 "intressen"             interest                .
 "relationer"            relationship        .
+
+; A bare kind standing in a slot, said as one of its kind: "en lykta", "ett brev", "någon"
+; (syntax.mrule's `indefinite SLOT-KIND`).
+:SLOT-KIND
+
+"$kind(KIND|/(form def))"
+$kind(KIND)
+:: realize-only at-hand
+.
+"någon"
+human
+.
+"en $kind(KIND)"
+$kind(KIND)
+:: agree:cg
+.
+"ett $kind(KIND)"
+$kind(KIND)
+:: agree:nt
+.
+"$kind(KIND)"
+$kind(KIND)
+:: realize-only
+.

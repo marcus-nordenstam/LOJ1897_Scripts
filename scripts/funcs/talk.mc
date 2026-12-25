@@ -613,7 +613,7 @@
   (and (visible ?man)
        (neq (spatial ?man space) (place-of ?busy.target))
        (or (and (is-belief ?dwell) (< (elapsed /seconds ?dwell) (elapsed /seconds ?busy)))
-           (unsubstantial (any {?man ? ? /(during ?since ?now)} (where (is-act @o)))))))
+           (unsubstantial (any {?man ? ? ? /(during ?since ?now)} (where (is-act @o)))))))
 
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
 ; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned
@@ -853,7 +853,7 @@
 
 ; (what-inquiry ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: what ?who meant by a
 ; he or she the men the talk last named side by side leave open is asked as which of them, the last named
-; first, "The man? Or Walter?"; a fact content relation is searched, (any ?fact) - an episode with an @unknown start asks when it began, as when-began does;
+; first, "The man? Or Walter?"; a fact content relation is searched, (any ?fact) - an episode with an @unknown start asks when it began (when-began);
 ; the rest of a reported man's name, {G name >[n Tom]}, asks for the name
 ; alone, "Tom who?"; a reported man is asked after himself: which one he is, (which ?fact @self), of
 ; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
@@ -872,7 +872,7 @@
         (case (is-object ?fact) (qs /utterable (which ?fact @self)))
         (case (and (is-content-relation ?fact) (unknown (start-time ?fact)))
               (bind (episode-asked ?fact) ?episode)
-              (qs /utterable (reckoned-time (any /most-substantial ?episode))))
+              (qs /utterable (when-began (every ?episode) @i @false)))
         (case (is-object (named-whom ?fact)) (qs /utterable (any /most-substantial ?fact).target))
         (else (qs /utterable (any /most-substantial ?fact)))))
 
@@ -884,7 +884,7 @@
   {?fact.subject /past ?label ?fact.target /(at ?place)})
 
 ; (asked-in ?question) - what the question func ?question asks after: the content relation of the description its
-; search takes, what the search it is asked of asks after (when-began's (reckoned-time (any {..}))), else
+; search takes, what the search it is asked of asks after (when-began's (every {..})), else
 ; its first argument, the man it names.
 (define-func asked-in (?question)
   (bind (nth 1 ?question) ?asked)
@@ -1027,6 +1027,13 @@
     (if (and (is-belief ?source) (eq ?source.label SAY))
         (then (bind ?source.subject ?teller) (break))))
   ?teller)
+
+; (told-only-by ?tob-episodes ?tob-asker) - there are ?tob-episodes and ?tob-asker told @self every one of them.
+(define-func told-only-by (?tob-episodes ?tob-asker)
+  (bind (> (count ?tob-episodes) 0) ?tob-all)
+  (for-each ?tob-one ?tob-episodes
+    (if (not (eq (what-teller ?tob-one) ?tob-asker)) (then (bind @false ?tob-all) (break))))
+  ?tob-all)
 
 ; (speakable ?belief) - ?belief is a thing @self can say: a belief he holds, not forgotten, and still
 ; true now. Whatever is picked to be told - news, gossip, an aspect of himself - is speakable.
@@ -1617,11 +1624,10 @@
 (define-func bearing-said (?told ?held)
   (bind (place-of ?held) ?place)
   (bind ?held.subject ?subject)
-  (bind @unknown ?unsaid)
   (bind (start-time ?held) ?start)
   (bind (end-time ?held) ?end)
-  (flip (and (unknown ?told.label) (is-object ?place))
-        {?subject ?unsaid ?unsaid ?unsaid /(at ?place) /(i ?start ?end)}
+  (flip (and (eq ?told.label be) (is-object ?place))
+        {?subject be _ _ /(at ?place) /(i ?start ?end)}
         ?held))
 
 ; (grantable ?told) - the claim ?told, one @self took in from a line, is one he cannot test - not of
@@ -1641,14 +1647,14 @@
   (bind (place-of ?told) ?place)
   (bind (what-interval ?told) ?when)
   (bind (beliefs-saying (as-content-relation ?told)) ?bearing)
-  (if (and (not (is-act ?told)) (not (unknown ?told.label)) (says-so ?told))
+  (if (and (not (is-act ?told)) (neq ?told.label be) (says-so ?told))
       (then
         (bind ?told.label ?label)
         (bind (flip (unknown ?told.target) ? ?told.target) ?target)
         (bind (flip (unknown ?told.auxiliary) ? ?told.auxiliary) ?auxiliary)
         (bind (concat ?bearing (every {?subject ?label ?target ?auxiliary /(during ?when) /maybe-during} /(limit k-memories-weighed)))
               ?bearing)))
-  (if (and (unknown ?told.label) (is-object ?place))
+  (if (and (eq ?told.label be) (is-object ?place))
       (then (cond (case (says-so ?told)
                         (bind (concat ?bearing (every <at ?subject ?place ?when /(limit k-memories-weighed)>:@o))
                               ?bearing))
@@ -1704,7 +1710,7 @@
 ; What ?who was doing within k-reckoning-lookback-hours of ?episode's start, before or after it: his acts
 ; there, each the top of its chain.
 (define-func episodes-around (?who ?episode)
-  (top-acts <{?who ? ? /(during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
+  (top-acts <{?who ? ? ? /(during (interval (- (start-time ?episode) (seconds k-reckoning-lookback-hours h))
                                          (+ (start-time ?episode) (seconds k-reckoning-lookback-hours h))))
              /maybe-during}>:@o))
 

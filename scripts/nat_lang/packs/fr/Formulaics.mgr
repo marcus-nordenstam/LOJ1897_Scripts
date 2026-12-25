@@ -12,7 +12,7 @@
 (formulaic urgent-response)
 :: realize-only
 .
-"qu'y a-t-il"
+"que y a-t-il"
 (formulaic urgent-response)
 :: parse-only
 .
@@ -69,8 +69,8 @@
 :: realize-only colloquial
 .
 
-"$name(FORM) ++. $job(FORM)"
-(formulaic self-introduction $name(FORM) $job(FORM))
+"$name(FORM) ++. $job(ST)"
+(formulaic self-introduction $name(FORM) $job(ST))
 :: realize-only
 .
 "$name(FORM)"
@@ -82,11 +82,11 @@
 (formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only
 .
-"je m'appelle $name(PNAME)"
+"je me appelle $name(PNAME)"
 (formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only
 .
-"je m'appelle $name(PNAME)"
+"je me appelle $name(PNAME)"
 (formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only courteous
 .
@@ -107,49 +107,21 @@
 :: realize-only colloquial
 .
 
-"je suis $kind(KIND) à $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only
-.
-"je suis $kind(KIND) à $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only familiar
-.
-"$kind(KIND) ++, à $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only colloquial
-.
-"$kind(KIND) ++, à $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only terse
-.
-"je travaille comme $kind(KIND) à $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only elaborated
-.
-"je suis $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only
-.
-"$kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only terse
-.
 
-"personne ++. Je n'ai vu que $who(NP)"
+"personne ++. Je ne ai vu que $who(NP)"
 (formulaic none-else $who(NP))
 :: realize-only
 .
-"personne d'autre ++. Seulement $who(NP)"
+"personne de autre ++. Seulement $who(NP)"
 (formulaic none-else $who(NP))
 :: realize-only terse
 .
 
-"la lumière était $light(KIND) ++, mais je l'ai bien vu : $look(ST) ++. Et $unsure(ST) ++, il me semble"
+"la lumière était $light(KIND) ++, mais je le ai bien vu : $look(ST) ++. Et $unsure(ST) ++, il me semble"
 (formulaic made-out $light(KIND) $look(ST) $unsure(ST))
 :: realize-only
 .
-"la lumière était $light(KIND) ++, mais je l'ai bien vu : $look(ST)"
+"la lumière était $light(KIND) ++, mais je le ai bien vu : $look(ST)"
 (formulaic made-out $light(KIND) $look(ST))
 :: realize-only
 .

@@ -4,11 +4,22 @@
 ; a rider list ((/pres), (/past), (/ever)), an emotion, a token, a kind. The pack unwinds each to the
 ; search it makes; in the corpus each runs as a function. The witness questions are in witness.mc.
 
+; The kinds of question the clause rules ask (nat_lang/packs/<lang>/syntax.mrule), each handed the
+; description the asker's words composed, its thing @o: (identify <{..}>) the one thing @self holds it
+; names - "who did Walter Pike owe money to" - and (whether <{..}>) whether he holds it - "is he in
+; debt". The tense the question was said in rides the description: "did" asks of any time.
+(define-func identify (?description)
+  (o /known ?description))
+
+(define-func whether (?description)
+  (prob ?description))
+
+; (value <{..}>) - the value the description's @o stands for, as @self holds it: "what is your name".
+(define-func value (?description)
+  (any /most-substantial ?description))
+
 ; A name is asked of a man or a thing, never of a place: a place's name is in its address, and no place
 ; bears a name belief either question could find.
-(define-func what-name (?who ?tense)
-  (any /most-substantial {?who /(riders ?tense) name}).target)
-
 (define-func what-full-name (?name)
   (any /most-substantial {?name name >?name}).target)
 
@@ -39,9 +50,6 @@
 (define-func when-born (?who)
   (any /most-substantial {?who /pres birth-date}).target)
 
-(define-func how-old (?who)
-  (any /most-substantial {?who /pres age}).target)
-
 (define-func is-in-condition (?who ?condition)
   (prob {?who /pres condition ?condition}))
 
@@ -50,15 +58,6 @@
 
 (define-func is-interested-in (?who ?interest)
   (prob {?who /pres interest ?interest}))
-
-(define-func what-nationality (?who)
-  (any /most-substantial {?who /pres nationality}).target)
-
-(define-func what-class (?who)
-  (any /most-substantial {?who /pres class-situation}).target)
-
-(define-func is-married (?who ?tense)
-  (prob {?who /(riders ?tense) spouse ?}))
 
 (define-func has-children (?who)
   (prob {?who /pres child ?}))
@@ -102,22 +101,6 @@
 (define-func was-employed (?who ?tense)
   (prob {?who /(riders ?tense) job ?}))
 
-; (owes ?debtor ?creditor) and (owed ?debtor ?creditor) - whether ?debtor owes ?creditor, and whether he ever did, a
-; dead man's debt; either may be anyone (?).
-(define-func owes (?debtor ?creditor)
-  (prob {?debtor /pres owe ?creditor}))
-
-(define-func owed (?debtor ?creditor)
-  (prob {?debtor /ever owe ?creditor}))
-
-; (who-owed ?debtor) and (who-owes ?creditor) - whom ?debtor owes or ever owed, and who owes or ever owed ?creditor,
-; as @self holds.
-(define-func who-owed (?debtor)
-  (o /known {?debtor /ever owe @o}))
-
-(define-func who-owes (?creditor)
-  (o /known {@o /ever owe ?creditor}))
-
 ; Where ?who is wont to be: a place of the kind ?kind, in the part of the day ?part; either may be any (?).
 (define-func where-frequents (?who ?kind ?part)
   (any /most-substantial {?who /pres frequent ?kind ?part}).target)
@@ -128,38 +111,14 @@
 (define-func what-memberships (?who)
   (every {?who /pres member-of ?}).target)
 
-(define-func trusts (?who ?whom)
-  (prob {?who /pres trust ?whom}))
-
 (define-func is-honest (?who)
   (prob {?who /pres honesty good}))
-
-(define-func distrusts (?who ?whom)
-  (prob {?who /pres distrust ?whom}))
-
-(define-func likes (?who ?whom)
-  (prob {?who /pres like ?whom}))
-
-(define-func dislikes (?who ?whom)
-  (prob {?who /pres dislike ?whom}))
-
-(define-func admires (?who ?whom)
-  (prob {?who /pres admire ?whom}))
-
-(define-func despises (?who ?whom)
-  (prob {?who /pres despise ?whom}))
-
-(define-func relies-on (?who ?whom)
-  (prob {?who /pres rely ?whom}))
 
 (define-func is-friend-of (?who ?whom)
   (prob {?who /pres friend ?whom}))
 
 (define-func is-acquainted (?who ?whom)
   (prob {?who /ever acquaintance ?whom}))
-
-(define-func who-trusted (?who)
-  (o /known {?who /pres trust @o}))
 
 ; How ?who knew ?whom: the bond he held to him, kin or else the closest tie (he was my cousin, a friend);
 ; with none, whether he knew him at all - a man knows his own acquaintance (flags self-known), so his own "No".
@@ -187,23 +146,8 @@
 (define-func thought-of (?who ?whom)
   (any /most-substantial {?who /ever like|adore|dislike|detest|admire|revere|disdain|despise|cherish|love|begrudge|wish-ill ?whom}))
 
-(define-func fancies (?who ?whom)
-  (prob {?who /pres fancy ?whom}))
-
-(define-func who-fancied (?who)
-  (o /known {?who /pres fancy @o}))
-
-(define-func is-betrothed (?who ?tense)
-  (prob {?who /(riders ?tense) fiancee ?}))
-
-(define-func who-betrothed (?who)
-  (o /known {?who /pres fiancee @o}))
-
 (define-func has-lover (?who)
   (prob {?who /pres lover ?}))
-
-(define-func loves (?who ?whom ?tense)
-  (prob {?who /(riders ?tense) love ?whom}))
 
 ; Whether ?who feels ?emotion about ?about (?, anything).
 (define-func feels (?who ?emotion ?about ?tense)
@@ -215,36 +159,8 @@
 (define-func is-respectable (?who)
   (prob {?who /pres repute exemplary|respectable}))
 
-(define-func stole (?who ?whom)
-  (prob {?who /ever steal ?whom}))
-
 (define-func who-works-as (?who ?job)
   (o /known human {@o /pres job (o ?job)}))
-
-(define-func wrote (?who ?doc)
-  (prob {?who /ever WRITE ?doc}))
-
-(define-func who-wrote (?doc)
-  (o /known {@o /ever WRITE ?doc}))
-
-(define-func killed (?who ?whom)
-  (prob {?who /ever kill ?whom}))
-
-; (who-killed ?asker ?whom) - "who killed Walter Pike?": the man @self holds killed ?whom, or, when ?asker
-; himself told him, only that: "Only what you told me: that Thomas Baker killed him."
-(define-func who-killed (?asker ?whom)
-  (bind (asked-man ?whom ?asker) ?man)
-  (bind (cond (case (is-object ?man) ?man) (else ?whom)) ?victim)
-  (bind (any /most-substantial {? /ever kill ?victim}) ?kill)
-  (cond (case (not (is-belief ?kill)) @unknown)
-        (case (eq (what-teller ?kill) ?asker) (formulaic /reply only-told-response ?kill))
-        (else ?kill.subject)))
-
-(define-func who-suspected (?who)
-  (o /known {?who /pres suspect @o}))
-
-(define-func suspects (?who ?whom)
-  (prob {?who /pres suspect ?whom}))
 
 ; (who-friends ?who) - a friend of ?who's, as @self holds: one ?who holds his friend, or one who holds him his;
 ; @unknown for none.
@@ -349,7 +265,7 @@
   (cond (case (unsubstantial ?name) @unknown)
         (case (unsubstantial ?si-post)
               (set-msg-rider (formulaic self-introduction ?si-named) /(identifies @self ?name)))
-        (else (set-msg-rider (formulaic self-introduction ?si-named (formulaic own-job ?si-post))
+        (else (set-msg-rider (formulaic self-introduction ?si-named {@self /pres job ?si-post})
                              /(identifies @self ?name)))))
 
 ; What @self tells ?asker of ?asked: his name said back, then his own bond to the man, the closest (how-known), unless
@@ -422,10 +338,6 @@
 ; what @self holds.
 ; ----------------------------------------------------------------------------
 
-; (liked ?who ?whom) - ?who liked ?whom, as @self holds: any warm stance.
-(define-func liked (?who ?whom)
-  (prob {?who /ever like|adore|admire|revere|cherish|love ?whom}))
-
 ; (who-knew ?whom) - one @self holds knew ?whom: a tie of any kind, else an acquaintance; @unknown for none.
 (define-func who-knew (?whom)
   (any /most-substantial {?wk-tied /ever relationship ?whom})
@@ -433,27 +345,53 @@
         (case (substantial (any /most-substantial {?wk-acquainted /ever acquaintance ?whom})) ?wk-acquainted)
         (else @unknown)))
 
-; (bore-ill-will ?whom) and (who-bore-ill-will ?whom) - whether anyone @self holds disliked ?whom, and who.
-(define-func bore-ill-will (?whom)
-  (prob {? /ever dislike|detest|despise|disdain|begrudge|wish-ill ?whom}))
+; The supposition's hooks (Merlin docs/plans/supposition_plan.md). An act is against the one it names when it is
+; construed a wrong done him. Another man's trait only he feels is the asker's estimate: the population's mean,
+; moved toward the impression of him that evidences it by the impression's weight times the asker's certainty.
+(define-func /against-act against-act (?aa-act)
+  (construed-against ?aa-act))
 
-(define-func who-bore-ill-will (?whom)
-  (any /most-substantial {?wbi-stance /ever dislike|detest|despise|disdain|begrudge|wish-ill ?whom})
-  (cond (case (substantial ?wbi-stance) ?wbi-stance)
+(define-const k-unmeasured-trait-mean 0.5)
+
+(define-func /trait-estimate trait-estimate (?te-trait ?te-who)
+  (bind k-unmeasured-trait-mean ?te-mean)
+  (if (table-match continuous-traits trait ?te-trait mean-male ?te-male mean-female ?te-female)
+      (then (bind (cond (case {?te-who gender female} ?te-female)
+                        (case {?te-who gender male} ?te-male)
+                        (else (/ (+ ?te-male ?te-female) 2.0)))
+                  ?te-mean)))
+  (cond (case (and (table-match impressions trait ?te-trait kind ?te-kind weight ?te-weight)
+                   {?te-who impression ?te-kind})
+              (+ ?te-mean (* (* ?te-weight (prob {?te-who impression ?te-kind})) (- 1.0 ?te-mean))))
+        (else ?te-mean)))
+
+; (who-would ?victim ?act) - the man the asker's own intenders, run for each man he holds a motivation of against
+; ?victim, most likely bring to an intent to ?act against him (? for any act against him), said by what moves him;
+; @unknown for none.
+(define-func who-would (?ww-victim ?ww-act)
+  (bind (suspect ?ww-victim ?ww-act @nothing) ?ww-suspect)
+  (cond (case (is-list ?ww-suspect) (suspicion-reply (nth 0 ?ww-suspect) (nth 1 ?ww-suspect)))
         (else @unknown)))
 
-; (who-against ?whom) - one @self holds had reason to harm ?whom: who set him terms, who he owed, who bore him ill
-; will; @unknown for none.
-(define-func who-against (?whom)
-  (any /most-substantial {?wa-terms /ever terms ?whom})
-  (any /most-substantial {?whom /ever owe ?wa-debt})
-  (cond (case (substantial ?wa-terms) ?wa-terms)
-        (case (substantial ?wa-debt) ?wa-debt)
-        (else (who-bore-ill-will ?whom))))
+; The reply a suspicion is said by: the man, guessed ("Maybe Edwin Bowden"), then the reason the asker holds
+; for it, which he would swear to, a sentence of its own ("Walter humiliated him").
+(define-func suspicion-reply (?sr-man ?sr-reason)
+  (cond (case (is-belief ?sr-reason)
+              (set-msg-rider (with-sentences (msg /utterable /reply) [(formulaic suspect-guess ?sr-man) ?sr-reason])
+                             /(telling account)))
+        (else (msg /utterable /reply (formulaic suspect-guess ?sr-man)))))
 
-; (had-reason-against ?whom) - whether anyone @self holds had reason to harm ?whom; @unknown when he holds none.
-(define-func had-reason-against (?whom)
-  (flip (substantial (who-against ?whom)) @true @unknown))
+(define-func suspicion-granted (?sg-reason)
+  (cond (case (is-belief ?sg-reason)
+              (set-msg-rider (with-sentences (msg /utterable /reply) [(formulaic maybe-so) ?sg-reason])
+                             /(telling account)))
+        (else (msg /utterable /reply (formulaic maybe-so)))))
+
+; (whether-would ?victim ?act ?who) - whether any man (?who @nothing), or ?who, would come to it, the same way.
+(define-func whether-would (?wh-victim ?wh-act ?wh-who)
+  (bind (suspect ?wh-victim ?wh-act ?wh-who) ?wh-suspect)
+  (cond (case (is-list ?wh-suspect) (suspicion-granted (nth 1 ?wh-suspect)))
+        (else @unknown)))
 
 ; (in-trouble ?who) - ?who owed money or lived under another's terms, as @self holds; @unknown when he holds neither.
 (define-func in-trouble (?who)
@@ -474,15 +412,6 @@
 (define-func who-threatened (?whom)
   (any /most-substantial {?wt-terms /ever terms ?whom})
   (cond (case (substantial ?wt-terms) ?wt-terms)
-        (else @unknown)))
-
-; (feared ?who ?whom) and (who-feared ?who) - whether ?who feared ?whom (anyone, ?), and whom, as @self holds.
-(define-func feared (?who ?whom)
-  (prob {?who /ever emotion fear ?whom}))
-
-(define-func who-feared (?who)
-  (any /most-substantial {?who /ever emotion fear ?wf-fear})
-  (cond (case (substantial ?wf-fear) ?wf-fear)
         (else @unknown)))
 
 ; (meant-to-leave ?who) - ?who meant to leave the island, as @self holds.
@@ -549,10 +478,6 @@
 (define-func where-bound (?who)
   (any /most-substantial {?who /ever intent {?who emigrate ?wb-where}})
   (flip (substantial ?wb-where) ?wb-where @unknown))
-
-; (bore-ill-will-to ?who ?whom) - ?who disliked ?whom, as @self holds.
-(define-func bore-ill-will-to (?who ?whom)
-  (prob {?who /ever dislike|detest|despise|disdain|begrudge|wish-ill ?whom}))
 
 ; (whose ?thing) - who owned ?thing, as @self holds: its owner, else the one he holds owned a thing of its kind;
 ; @unknown for none.

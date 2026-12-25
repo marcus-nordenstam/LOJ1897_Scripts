@@ -36,7 +36,7 @@
 (driver report-for-relief-driver
   (cooldown 1 m try-once)
   (rng-stream deliberation)
-  (belief ?grievance {@self emotion distress {?target ? ? /ever}}:?grievance
+  (belief ?grievance {@self emotion distress {?target ? ? ? /ever}}:?grievance
               {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
               -{@self report-crime ?target /succ /(caused-by ?grievance)}
