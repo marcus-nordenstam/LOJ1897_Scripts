@@ -1,6 +1,9 @@
 (define-description <living-human ?who>
   {?who isa human, condition alive})
 
+(define-description <held-alive ?who>
+  {?who condition alive})
+
 (define-description <a-human ?who>
   {?who isa human})
 

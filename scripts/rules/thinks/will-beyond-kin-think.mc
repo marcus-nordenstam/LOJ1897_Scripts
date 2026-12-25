@@ -6,7 +6,7 @@
     (when (poll (empty (kin-heirs))))
     (preemptive-or
       (try
-        (role ?heir {@self friend ?heir} {?heir condition alive}
+        (role ?heir {@self friend ?heir} <held-alive ?heir>
                     -{@self disinherit ?heir /ever}
           (select (score (+ 1.0 (dearness ?heir))))
           (effects (maintain-belief {@self duty-to ?heir write-will}))))
@@ -24,7 +24,7 @@
   (bind [] ?heirs)
   (for-each ?kin (every {@self spouse|child|sibling ?})
     (bind ?kin.target ?heir)
-    (if (and (substantial (any {?heir condition alive}))
+    (if (and (substantial (any <held-alive ?heir>))
              (none {@self disinherit ?heir /ever}))
         (then (bind (concat ?heirs ?heir) ?heirs))))
   ?heirs)

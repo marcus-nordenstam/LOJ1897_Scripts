@@ -36,17 +36,17 @@
 (driver report-for-relief-driver
   (cooldown 1 m try-once)
   (rng-stream deliberation)
-  (belief {@self inhibition ?inhibition}
+  (belief ?grievance {@self emotion distress {?target ? ? /ever}}:?grievance
+              {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
-    (role ?target <living-human ?target>
-      {@self emotion distress {?target ? ? /ever}}:?grievance
-      -{@self report-crime ?target /succ /(caused-by ?grievance)}
-      (when (or {@self report-crime ?target}
-                (latch-eval (chance (* k-grievance-rate
-                                       (* 0.3 (* (grievance-drive ?grievance ?target ?prosocial-tilt)
-                                                (lawful-answer ?target))))))))
-      (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-proposal {@self report-crime ?target} /(caused-by ?grievance))))))
+              -{@self report-crime ?target /succ /(caused-by ?grievance)}
+    (when (believed-alive ?target))
+    (when (or {@self report-crime ?target}
+              (latch-eval (chance (* k-grievance-rate
+                                     (* 0.3 (* (grievance-drive ?grievance ?target ?prosocial-tilt)
+                                              (lawful-answer ?target))))))))
+    (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
+    (effects (maintain-proposal {@self report-crime ?target} /(caused-by ?grievance)))))
 
 ; ---- confess-letter --------------------------------------------------------
 ; Put it in writing. The letter confesses a liaison, so only a feeling over a liaison proposes it.
@@ -71,13 +71,13 @@
 (driver confess-remorse-driver
   (cooldown 1 m try-once)
   (rng-stream deliberation)
-  (belief {@self inhibition ?inhibition}
+  (belief ?grievance {@self emotion guilt {@self lover|HAVE-SEX-WITH ?target /ever}}:?grievance
+              {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
-    (role ?target <living-human ?target>
-      {@self emotion guilt {@self lover|HAVE-SEX-WITH ?target /ever}}:?grievance
-      -{@self confess-letter ?target /succ /(caused-by ?grievance)}
-      (when (or {@self confess-letter ?target}
-                (latch-eval (chance (* k-grievance-rate
-                                       (* 0.5 (grievance-drive ?grievance ?target ?prosocial-tilt)))))))
-      (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
-      (effects (maintain-proposal {@self confess-letter ?target} /(caused-by ?grievance))))))
+              -{@self confess-letter ?target /succ /(caused-by ?grievance)}
+    (when (believed-alive ?target))
+    (when (or {@self confess-letter ?target}
+              (latch-eval (chance (* k-grievance-rate
+                                     (* 0.5 (grievance-drive ?grievance ?target ?prosocial-tilt)))))))
+    (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
+    (effects (maintain-proposal {@self confess-letter ?target} /(caused-by ?grievance)))))
