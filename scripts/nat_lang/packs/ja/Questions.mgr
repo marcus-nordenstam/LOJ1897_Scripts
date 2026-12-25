@@ -112,7 +112,11 @@
 "お名前 は 何です か"
 (value <{?_you /pres name @o}>)
 .
-"[あなた の|] [お名前|名前] は [何です か|]"
+"あなた の お名前 は [何です か|]"
+(value <{?_you /pres name @o}>)
+:: parse-only
+.
+"[お名前|名前] は [何です か|]"
 (value <{?_you /pres name @o}>)
 :: parse-only
 .

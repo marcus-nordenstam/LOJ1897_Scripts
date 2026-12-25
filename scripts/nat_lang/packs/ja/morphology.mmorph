@@ -8,6 +8,8 @@ number-hundreds: {c}百
 number-hundreds: 1 百
 number-rest: {h}{r}
 
+possessive: の
+
 number 0  = 零
 number 1  = 一
 number 2  = 二
