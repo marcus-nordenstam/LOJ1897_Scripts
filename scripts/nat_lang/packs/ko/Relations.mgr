@@ -1,10 +1,5 @@
 ; Relations.mgr - Korean-pack kinship and attribute relations; the MC labels stay the ontology's.
 
-:PASSIVE-PNAME-REL
-"이름은"                /pres name              .
-"이름이었던"            /past name              .
-
-
 :REL
 "지인"                acquaintance .
 "아는 사람"          acquaintance :: parse-only .
@@ -110,7 +105,7 @@
 "딸이에요"            daughter .
 "애인이에요"          lover .
 
-:PASSIVE-REL
+:REL-PAST
 "지인이었어요"        acquaintance .
 "아는 사람이었어요"  acquaintance :: parse-only .
 "친구였어요"          friend .

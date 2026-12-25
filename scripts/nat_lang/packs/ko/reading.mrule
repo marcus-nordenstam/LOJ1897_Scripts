@@ -7,15 +7,6 @@ stress: first
 class V: ᅡ ᅢ ᅣ ᅤ ᅥ ᅦ ᅧ ᅨ ᅩ ᅪ ᅫ ᅬ ᅭ ᅮ ᅯ ᅰ ᅱ ᅲ ᅳ ᅴ ᅵ
 onset: tɕ
 
-; A particle written both ways, 은(는), is read the one way the sound before it asks.
-rule: 은(는) / V _ -> nɯn
-rule: (는) -> 
-rule: 이(가) / V _ -> ka
-rule: (가) -> 
-rule: 을(를) / V _ -> ɾɯl
-rule: (를) -> 
-rule: 과(와) / V _ -> wa
-rule: (와) -> 
 rule: ᆨᄋ -> k
 rule: ᆩᄋ -> k
 rule: ᆪᄋ -> s

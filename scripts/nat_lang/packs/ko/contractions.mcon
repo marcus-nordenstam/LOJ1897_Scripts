@@ -1,5 +1,5 @@
-; contractions.mcon - the endings a player may type for a verb's own, and the particles of one spelling,
-; which a rule writes glued to the word before them (format: en/contractions.mcon). A question's 죽인 건가요 is
+; contractions.mcon - the endings a player may type for a verb's own, and the particles of one spelling
+; a rule glues to the word before them (format: en/contractions.mcon). A question's 죽인 건가요 is
 ; said 죽였나요, a clause's 죽인 건지 as 죽였는지, and what an act is done for, 죽이는 일로, as 죽이려고.
 
 ++에게 | 에게 :: parse-only
@@ -10,43 +10,10 @@
 ++지 | 지 :: parse-only
 ++에게 | 한테 :: parse-only
 ++에게서 | 한테서 :: parse-only
-++과(와) | 과(와) | 과 | 와 :: parse-only
-++은(는) | 은(는) | 은 | 는 :: parse-only
-++이(가) | 이(가) | 이 | 가 :: parse-only
-++을(를) | 을(를) | 을 | 를 :: parse-only
-그은(는) | 그는
-그이(가) | 그가
-그을(를) | 그를
-그녀은(는) | 그녀는
-그녀이(가) | 그녀가
-그녀을(를) | 그녀를
-이것은(는) | 이것은
-이것이(가) | 이것이
-이것을(를) | 이것을
-그것은(는) | 그것은
-그것이(가) | 그것이
-그것을(를) | 그것을
-거기은(는) | 거기는
-거기이(가) | 거기가
-거기을(를) | 거기를
-그들은(는) | 그들은
-그들이(가) | 그들이
-그들을(를) | 그들을
-한 남자은(는) | 한 남자가
-한 남자이(가) | 한 남자가
-한 남자을(를) | 한 남자를
-한 여자은(는) | 한 여자가
-한 여자이(가) | 한 여자가
-한 여자을(를) | 한 여자를
-웬 남자은(는) | 웬 남자가
-웬 남자이(가) | 웬 남자가
-웬 남자을(를) | 웬 남자를
-저은(는) | 저는
-저이(가) | 제가
-저을(를) | 저를
-당신은(는) | 당신은
-당신이(가) | 당신이
-당신을(를) | 당신을
+한 남자는 | 한 남자가
+한 여자는 | 한 여자가
+웬 남자는 | 웬 남자가
+저가 | 제가
 있는 건가요 | 있나요
 있었던 건가요 | 있었나요
 있는 건가요 | 있습니까 | 있죠 :: parse-only
