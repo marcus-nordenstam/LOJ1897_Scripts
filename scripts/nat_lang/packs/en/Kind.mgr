@@ -120,3 +120,14 @@ $kind(KIND|/(isa physical-object))
 ; {?sub interest ?} directly. `relationships` still expands the kind tree.
 "interests"             interest                .
 "relationships"         relationship        .
+
+; A door or a window, any of them there: "was a door open", "were any of the windows open".
+:BARRIER-KIND
+"a $kind(KIND|/(isa movable-barrier))"
+$kind(KIND|/(isa movable-barrier))
+.
+
+"any [of the|] $kind(KIND|/(isa movable-barrier))"
+$kind(KIND|/(isa movable-barrier))
+:: parse-only
+.

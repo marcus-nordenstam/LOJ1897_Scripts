@@ -8,6 +8,8 @@
 ;       phrase's) and E its episodes - (every D:@o) of a label's entry, the entry's own of an
 ;       episode set's - and the tense the description is asked in for each tense the question is
 ;       said in; a rule is laid only in the tenses its kind names.
+;       A kind whose MC is Q writes the question its entry names, and is laid over the entries naming
+;       that kind alone.
 ;   <class> <np-class> <gap> : <pattern> => <kind> [:: parse-only]
 ;       gap: subj, the subject is asked for; obj, a slot after the verb is; none, a yes or no.
 ;       pattern: words, [a|b] and #word-classes as in a .mgr phrase; <do> and <be> the
@@ -28,6 +30,9 @@
 ;       object open, left out where it may be, else said as anyone in its place by the word the `any`
 ;       line gives its kind: "he never owed anybody money". A <noun> with no <rest> leaves its object
 ;       open: "he never had a brother"; <noun:CLASS> says it by CLASS, "any brothers".
+;       <wh> is the asked slot's own question word, the one its entry gives it (`from:target?where`),
+;       laid over the entries that give one and no other; <open> says the slots after the verb with
+;       the object open and unsaid: "is there anyone she fancies".
 ;   A statement's kind writes R, the content relation it composes, or N, that relation denied; an
 ;   infinitive's writes A, the act alone, laid over the deeds.
 ;   The core statements are said as well as read; the dialect and the variants are read only.
@@ -124,7 +129,65 @@ QSP   POSS obj  : who <be> it that <be> <poss> <noun>                  => identi
 EMBQ  POSS obj  : who <poss> <noun> <be>                               => identify
 QSP   POSS obj  : what might <poss> <noun> be                          => value  :: parse-only
 QSP   POSS obj  : [and|] <poss> <noun> <be>                            => value  :: parse-only
-QSP   Q-NP none : #has-have <subj> <verb:part> <rest>                 => whether  :: parse-only
+; A question asked by its slot's own word (`from:target?where`), "where do you live", "how old is
+; Tom", "what trade do you ply"; and the shapes only an entry naming its question is asked in: what
+; was going on ("what was he doing"), what can be ("can he be trusted"), what would ("who would want
+; to hurt him", and whether anyone would).
+ask can        "Q"  pres=/pres  past=/ever
+ask doing      "Q"  pres=/pres  past=/ever
+ask would      "Q"  pres=/pres  past=/ever
+ask would-any  "Q"  pres=/pres  past=/ever
+ask whether-ever  whether  past=/ever
+ask all        every  pres=/ever
+ask all-past   every  pres=/past
+
+QSP   Q-NP obj  : <wh> <do> <subj> <verb:base> <rest>                  => value
+QSP   Q-NP obj  : <wh> <be> <subj> <pred> <rest>                       => value
+QSP   Q-NP subj : <wh> <verb:fin> <rest>                               => value
+QSP   Q-NP subj : <wh> <be> <pred> <rest>                              => value
+QSP   Q-NP obj  : <wh> #is-was it [that|] <subj> <verb:fin> <rest>        => value  :: parse-only
+QSP   Q-NP obj  : <wh> #is-was it [that|] <subj> <be> <pred> <rest>       => value  :: parse-only
+QSP   Q-NP obj  : <wh> [would|might|could] <subj> <verb:base> <rest>   => value  :: parse-only
+EMBQ  Q-NP obj  : <wh> <subj> <verb:fin> <rest>                        => value
+EMBQ  Q-NP obj  : <wh> <subj> <be> <pred> <rest>                       => value
+EMBQ  Q-NP subj : <wh> <verb:fin> <rest>                               => value
+QSP   Q-NP obj  : what <noun> <be> <subj>                              => value  :: parse-only
+QSP   Q-NP obj  : <wh> <be> <subj> <verb:ger> <rest>                   => doing
+QSP   Q-NP none : <be> <subj> <verb:ger> <rest>                        => doing
+QSP   Q-NP obj  : <wh> can <subj> <verb:base> <rest>                   => can
+QSP   Q-NP none : [can|could] <subj> <verb:base> <rest>                => can
+QSP   Q-NP none : can <subj> be <pred> <rest>                          => can
+QSP   Q-NP subj : who [would|might|could|would have] <verb:base> <rest>         => would
+QSP   Q-NP subj : who <verb:fin> <rest>                                         => would  :: parse-only
+QSP   Q-NP subj : who [would have|had] <verb:part> <rest>                       => would  :: parse-only
+QSP   Q-NP none : [did|would] #some-one <verb:base> <rest>       => would-any
+QSP   Q-NP none : would #some-one have <verb:part> <rest>        => would-any  :: parse-only
+
+; "Have you ever stolen anything", "have you ever been engaged", "have you a wife", "was there anyone
+; who disliked him", "is there anyone she fancies", "do you know anyone who knew him": read alone.
+QSP   Q-NP none : #has-have <subj> [ever|] <verb:part> <rest:any>       => whether-ever  :: parse-only
+QSP   Q-NP none : #has-have <subj> [ever|] <verb:part> <rest>              => whether-ever  :: parse-only
+QSP   Q-NP none : #has-have <subj> [ever|] been <pred> <rest>           => whether-ever  :: parse-only
+QSP   Q-NP none : #has-have <subj> [a|got a] <noun>                     => whether  :: parse-only
+QSP   Q-NP none : #has-have <subj> [any|got any|got|] <noun:RELP>       => whether  :: parse-only
+QSP   Q-NP none : #has-have <subj> [any|got any] <noun>                 => whether  :: parse-only
+QSP   Q-NP none : <do> <subj> have [a|any] <noun>                           => whether  :: parse-only
+EMBQ  Q-NP none : [whether|if] <subj> #has-have [any|] <noun:RELP>      => whether  :: parse-only
+QSP   POSS obj  : <wh> <be> <poss> <noun>                               => value
+QSP   POSS obj  : <poss> <noun>                                         => value  :: parse-only
+QSP   POSS obj  : who are <poss> <noun:RELP>                            => all
+QSP   POSS obj  : who were <poss> <noun:RELP>                           => all-past  :: parse-only
+QSP   Q-NP none : #has-have #some-one [ever|] <verb:part> <rest>       => whether-ever  :: parse-only
+QSP   Q-NP none : <be> #some-one <verb:ger> <rest>                      => doing  :: parse-only
+QSP   Q-NP subj : who else <be> <pred> <rest>                           => identify  :: parse-only
+QSP   Q-NP obj  : <wh> [would|might|could] <subj> have <verb:part> <rest>  => value  :: parse-only
+QSP   Q-NP none : <do> <subj> have <noun:RELP>                          => whether  :: parse-only
+QSP   Q-NP none : <be> there #some-one who <verb:fin> <rest>    => whether  :: parse-only
+QSP   Q-NP none : <be> there #some-one <subj> <verb:fin> <open> => whether  :: parse-only
+QSP   Q-NP subj : do you know [who|anyone who|anybody who] <verb:fin> <rest>   => identify  :: parse-only
+QSP   Q-NP subj : who else <verb:fin> <rest>                           => identify  :: parse-only
+QSP   Q-NP none : did #some-one else <verb:base> <rest> => identify  :: parse-only
+
 ST    NP   none : <subj> <verb:fin> <rest> <at> <when>                 => says
 ST    NP   none : <subj> <be> <pred> <rest> <at> <when>                => says
 ST    NP   none : <subj> #has-have <verb:part> <rest>                 => says    :: parse-only

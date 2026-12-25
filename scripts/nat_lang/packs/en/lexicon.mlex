@@ -10,13 +10,20 @@
 ;   verb <base> "(<episodes>)" <slot>:<field> ..    a verb laid onto an episode set, not a label:
 ;                                                   asked when only (syntax.mrule's when and last)
 ;
-; A slot is subj, obj, obj2, or the preposition that heads it (to, from); a slot in ( ) may be
+; An entry may name the question it asks in place of a label, `"<kind> (<question>)"`: the kind of
+; syntax.mrule whose rules ask it, and the question over the entry's fields, `<field>:<default>` one
+; it may leave unsaid, `tense` the tense it is asked in: "whether (did-gamble subject)".
+; `:: present` and `:: past` keep an entry to that tense.
+;
+; A slot is subj, obj, obj2, obj3, obj4, or the preposition that heads it (to, from); a slot in ( ) may be
 ; left unsaid - a field the description leaves open, or a word, which is read either way and always
 ; said. A field is subject, target or auxiliary of the label, or a word in quotes said in that slot
 ; and filling nothing; a field may name the class its filler is read and said in, `as:target:JOB-KIND`,
 ; else it is the rule's noun phrase, and the kind its filler is: `/<kind>` a kind under it
 ; (`obj:target:KIND/height`), `/^<kind>` a thing of it as the ontology writes a field's objects
-; (`obj:target/^human`, never a bare kind). A slot of a class of its own is never asked. A slot
+; (`obj:target/^human`, never a bare kind). A slot of a class of its own is never asked. A slot asked by a word of its own
+; names it after a `?`, `from:target?where`, `subj:target?"#which-det #firm-noun"`, and is asked by the
+; <wh> rules alone. A slot
 ; named adv holds a word said right before the verb or the predicate: `adv:"still"`, "she still
 ; misses him"; one named unsaid is filled and never said, its filler one its class would say
 ; (`unsaid:place:ROUTE`). A field may also be the place rider, /(at ..): where a walk came from.
@@ -563,3 +570,267 @@ verb take      {take-stock}  subj:subject  obj:"stock"  :: deed realize-only uns
 verb pass      {tell-gossip}  subj:subject  obj:"on some news"  :: deed realize-only unsaid-target
 verb get       {wed}  subj:subject  obj:"married"  :: deed realize-only unsaid-target
 verb write     {write-will}  subj:subject  obj:"a will"  :: deed realize-only unsaid-target
+
+; -----------------------------------------------------------------------------
+; Questions asked by their slot's own word, `?<word>`: said only by the rules that write <wh>.
+; -----------------------------------------------------------------------------
+verb live      {home}             subj:subject  obj:target?where
+verb reside    {home}             subj:subject  obj:target?where  :: parse-only
+pred living    {home}             subj:subject  obj:target?where  :: parse-only
+verb live      {home}             subj:subject  in:target?"#which-det #home-noun"  :: parse-only
+verb live      {home}             subj:subject  at:target?"#which-det #home-noun"  :: parse-only
+verb reside    {home}             subj:subject  at:target?"#which-det #home-noun"  :: parse-only
+noun address   {home}             subj:subject  obj:target  :: value parse-only
+pred ""        {nationality}      subj:subject  from:target?where
+verb come      {nationality}      subj:subject  from:target?where  :: parse-only
+noun class     {class-situation}  subj:subject  obj:target  :: value parse-only
+verb belong    {class-situation}  subj:subject  to:target?"what social class"  :: parse-only
+verb consider  {class-situation}  subj:subject  obj:target?"what social class"  obj2:"yourself part of"  :: parse-only
+pred ""        {age}              subj:subject  obj:target?"how old"
+pred called    {name}             subj:subject  obj:target?what  :: parse-only
+pred known     {name}             subj:subject  obj:target?"by what name"  :: parse-only
+verb call      {name}             subj:"[they|people]"  obj:subject  obj2:target?what  :: parse-only
+verb go        {name}             subj:subject  obj:target?"what name"  obj2:"by"  :: parse-only
+pred born      {birth-date}       subj:subject  obj:target?#asked-when  :: now
+pred born      {birth-date}       subj:subject  obj:target?"what year"  :: now parse-only
+noun "date of birth"  {birth-date}  subj:subject  obj:target  :: value parse-only
+noun birthday  {birth-date}       subj:subject  obj:target  :: value parse-only
+verb die       {death-date}       subj:subject  obj:target?#asked-when  :: now
+verb die       {death-date}       subj:subject  obj:target?"what year"  :: now parse-only
+verb employ    "identify (who-employs target tense)"          subj:subject   obj:target
+verb work      "identify (who-employs subject tense)"          subj:subject  for:target
+verb serve     "identify (who-employs subject tense)"          subj:subject  obj:target  :: parse-only
+noun employer  "identify (who-employs subject tense)"          subj:subject  obj:target
+pred ""        "value (who-employs subject tense)"          subj:subject  obj:target?"in whose service"  :: parse-only
+verb work      "value (who-employs subject tense)"          subj:subject  for:target?"#which-det #firm-noun"  :: parse-only
+verb employ    "value (who-employs target tense)"          subj:subject?"#which-det #firm-noun"  obj:target  :: parse-only
+pred ""        {repute}           subj:subject  obj:target?"what sort of person"  :: parse-only
+noun reputation  {repute}         subj:subject  obj:target  :: value parse-only
+
+; -----------------------------------------------------------------------------
+; Entries that name the question they ask, "<kind> (<question>)": the kind whose rules ask it, and
+; the corpus question func, its fields filled by the entry's slots (`<field>:<what it is unsaid>`),
+; `tense` the tense it is asked in. One is said, its other wordings read alone.
+; -----------------------------------------------------------------------------
+verb do       "value (what-job subject)"  subj:subject  obj:target?what  obj2:"for a living"  :: present
+verb do       "value (what-job subject)"  subj:subject  obj:target?what  :: present parse-only
+verb do       "value (what-job subject)"  subj:subject  obj:target?what  obj2:"[for a living|for work|for his living]"  :: parse-only
+verb do       "value (what-job subject)"  subj:subject  obj:target?"[what work|what line of work]"  :: parse-only
+pred in       "value (what-job subject)"  subj:subject  obj:target?"[what line of work|what line]"  :: parse-only
+noun #job-noun  "value (what-job subject)"  subj:subject  obj:target  :: parse-only
+verb earn  "value (what-job subject)"  subj:subject  obj:target?how  obj2:"#own-word living"  :: parse-only
+verb make  "value (what-job subject)"  subj:subject  obj:target?how  obj2:"#own-word living"  :: parse-only
+verb get  "value (what-job subject)"  subj:subject  obj:target?how  obj2:"#own-word living"  :: parse-only
+verb earn  "value (what-job subject)"  subj:subject  obj:target?"by what #job-noun"  obj2:"#own-word living"  :: parse-only
+verb make  "value (what-job subject)"  subj:subject  obj:target?"by what #job-noun"  obj2:"#own-word living"  :: parse-only
+verb like     "value (what-interests subject)"  subj:subject  obj:target?what  obj2:"to do"
+verb like     "whether (is-interested-in subject target)"  subj:subject  obj:target:KIND  :: parse-only
+verb like     "whether (is-interested-in subject target)"  subj:subject  obj:"[a|an]"  obj2:target:KIND  :: parse-only
+noun religion  "value (is-interested-in subject religion)"  subj:subject  obj:target  :: parse-only
+noun faith    "value (is-interested-in subject religion)"  subj:subject  obj:target  :: parse-only
+verb study    "value (what-studied subject)"  subj:subject  obj:target?what
+pred schooled "value (what-studied subject)"  subj:subject  in:target?what  :: parse-only
+pred educated "whether (was-schooled subject)"  subj:subject
+pred schooled "whether (was-schooled subject)"  subj:subject  :: parse-only
+verb have     "whether (was-schooled subject)"  subj:subject  obj:"any schooling"  :: parse-only
+verb go       "whether (was-schooled subject)"  subj:subject  obj:"to school"  :: parse-only
+verb go       "value (which-school subject)"  subj:subject  to:target?"#which-det school"
+verb attend   "value (which-school subject)"  subj:subject  obj:target?"#which-det school"  :: parse-only
+verb study    "value (which-school subject)"  subj:subject  at:target?"#which-det school"  :: parse-only
+pred apprenticed  {master}  subj:subject  (to:target)  :: parse-only
+verb serve    "whether (was-apprenticed subject)"  subj:subject  obj:"an apprenticeship"  :: parse-only
+verb teach    {master}  subj:target  obj:subject  obj2:"#own-word trade"  :: parse-only
+pred skilled  "value (what-skills subject competent|proficient|virtuoso)"  subj:subject  in:target?what
+noun training  "value (what-skills subject competent|proficient|virtuoso)"  subj:subject  obj:target  :: parse-only
+noun skills   "value (what-skills subject competent|proficient|virtuoso)"  subj:subject  obj:target  :: parse-only
+verb have     "whether (what-skills subject competent|proficient|virtuoso)"  subj:subject  obj:"any skills"  :: parse-only
+verb do       "can (what-skills subject ?)"  subj:subject  obj:target?what
+pred "able to do"  "value (what-skills subject ?)"  subj:subject  obj:target?what  :: parse-only
+pred good     "value (what-skills subject proficient|virtuoso)"  subj:subject  at:target?what
+pred best     "value (what-skills subject proficient|virtuoso)"  subj:subject  at:target?what  :: parse-only
+pred skilled  "whether (is-skilled-in subject target competent|proficient|virtuoso)"  subj:subject  in:target:KIND/domain
+verb serve    "whether (did-serve subject)"  subj:subject  obj:"in the army"
+verb have     "whether (did-serve subject)"  subj:subject  obj:"a military record"  :: parse-only
+verb hold     "value (what-service subject)"  subj:subject  obj:target?"what rank"
+verb have     "whether (was-employed subject (/past))"  subj:subject  obj:"another position"
+verb work     "whether (was-employed subject (/past))"  subj:subject  obj:"elsewhere"  :: parse-only
+verb work     "value (who-employs subject (/past))"  subj:subject  obj:target?where  obj2:"before"
+verb owe      {owe}  subj:subject  obj:"any money"  (to:target)  :: parse-only
+verb have     {owe}  subj:subject  obj:"any debts"  :: parse-only
+pred "short of money"  {owe}  subj:subject  :: parse-only
+pred "hard up"  {owe}  subj:subject  :: parse-only
+verb worship  "value (where-frequents subject church-building ?)"  subj:subject  obj:target?where
+verb go       "value (where-frequents subject church-building ?)"  subj:subject  obj:target?where  obj2:"[to worship|to church]"  :: parse-only
+verb frequent "value (where-frequents subject church-building ?)"  subj:subject  obj:target?"#which-det #church-noun"  :: parse-only
+verb attend   "value (where-frequents subject church-building ?)"  subj:subject  obj:target?where  obj2:"church"  :: parse-only
+verb attend   "value (where-frequents subject church-building ?)"  subj:subject  obj:target?"#which-det #church-noun"  :: parse-only
+verb go       "value (where-frequents subject church-building ?)"  subj:subject  to:target?"#which-det #church-noun"  :: parse-only
+verb drink    "value (where-frequents subject pub-building ?)"  subj:subject  obj:target?where
+verb go       "value (where-frequents subject pub-building ?)"  subj:subject  obj:target?where  obj2:"to drink"  :: parse-only
+verb take     "value (where-frequents subject pub-building ?)"  subj:subject  obj:target?where  obj2:"a drink"  :: parse-only
+verb do       "value (where-frequents subject pub-building ?)"  subj:subject  obj:target?where  obj2:"#own-word drinking"  :: parse-only
+verb frequent "value (where-frequents subject pub-building ?)"  subj:subject  obj:target?"#which-det #pub-noun"  :: parse-only
+verb patronise "value (where-frequents subject pub-building ?)"  subj:subject  obj:target?"#which-det #pub-noun"  :: parse-only
+verb patronize "value (where-frequents subject pub-building ?)"  subj:subject  obj:target?"#which-det #pub-noun"  :: parse-only
+verb use      "value (where-frequents subject pub-building ?)"  subj:subject  obj:target?"#which-det #pub-noun"  :: parse-only
+verb go       "value (where-frequents subject pub-building ?)"  subj:subject  to:target?"#which-det #pub-noun"  :: parse-only
+verb drink    "value (where-frequents subject pub-building ?)"  subj:subject  in:target?"#which-det #pub-noun"  :: parse-only
+verb drink    "value (where-frequents subject pub-building ?)"  subj:subject  at:target?"#which-det #pub-noun"  :: parse-only
+verb spend    "value (where-frequents subject ? evening)"  subj:subject  obj:target?where  obj2:"#own-word evenings"
+verb do       "value (where-frequents subject ? evening)"  subj:subject  obj:target?what  obj2:"in the evenings"  :: parse-only
+verb go       "value (where-frequents subject ? ?)"  subj:subject  obj:target?where  :: present
+verb take     "value (where-frequents subject ? ?)"  subj:subject  obj:target?where  obj2:"#own-word leisure"  :: parse-only
+verb belong   {member-of}  subj:subject  obj:"to any club"  :: parse-only
+verb belong   "value (what-memberships subject)"  subj:subject  to:target?"what clubs"
+pred trusted  "can (is-honest subject)"  subj:subject
+pred acquainted  "whether (is-acquainted subject target)"  subj:subject  with:target
+verb know     "whether (knew subject target)"  subj:subject  obj:target
+verb know     "value (how-known subject target)"  subj:subject  obj:auxiliary?how  obj2:target
+verb know     "identify (who-knew target)"  subj:subject  obj:target
+verb know     "whether (who-works-as ?_you target)"  subj:"you"  obj:target:JOB-KIND
+verb think    "value (thought-of subject target)"  subj:subject  obj:auxiliary?what  of:target
+verb think    {suspect}  subj:subject  obj:target  obj2:"[did it|did the murder]"  :: parse-only
+verb believe  {suspect}  subj:subject  obj:target  obj2:"is guilty"  :: parse-only
+verb court    {fancy}  subj:subject  (obj:target)  :: parse-only
+pred courting {fancy}  subj:subject  (obj:target)  :: parse-only
+pred "sweet on"  {fancy}  subj:subject  obj:target  :: parse-only
+verb have     {fancy}  subj:subject  obj:"a sweetheart"  :: parse-only
+pred engaged  {fiancee}  subj:subject  (to:target)  :: parse-only
+pred "a widow"  "whether (prob {subject /past spouse ?})"  subj:subject
+pred "a widower"  "whether (prob {subject /past spouse ?})"  subj:subject  :: parse-only
+pred "a father"  "whether (has-children subject)"  subj:subject  :: parse-only
+pred "a mother"  "whether (has-children subject)"  subj:subject  :: parse-only
+pred "a friend"  {friend}  subj:subject  of:target  :: parse-only
+verb get      {friend}  subj:subject  obj:"on"  with:target  :: parse-only
+pred respectable  "whether (is-respectable subject)"  subj:subject
+pred "well thought of"  "whether (is-respectable subject)"  subj:subject  :: parse-only
+pred cross    {emotion=anger}  subj:subject  (with:auxiliary)  :: parse-only
+pred angry    {emotion=anger}  subj:subject  with:auxiliary  :: parse-only
+pred grieving {emotion=grief}  subj:subject  (for:auxiliary)  :: parse-only
+verb feel     {emotion=guilt}  subj:subject  obj:"guilty"  :: parse-only
+
+; Where a man was, what he did, saw and wore: asked of a time, or of the time the talk is at.
+pred ""       "value (where-was subject time)"  subj:subject  obj:target?where  obj2:time:WHEN  :: past
+pred ""       "whether (was-at subject target time ?_I)"  subj:subject  obj:target:AT-PLACE  obj2:time:WHEN
+verb go       "value (where-was subject time)"  subj:subject  obj:target?where  obj2:time:WHEN  :: past parse-only
+verb spend    "value (where-was subject time)"  subj:subject  obj:target?where  obj2:time:WHEN  :: past parse-only
+verb account  "can (where-was target time)"  subj:"you"  for:target:POSS  obj2:"whereabouts"  obj3:time:WHEN  :: parse-only
+pred ""       "value (where-was-band-of subject <dead target>:@o night)"  subj:subject  obj:auxiliary?where  obj2:"the night"  obj3:target  obj4:"died"
+pred ""       "value (where-was-band-of subject <dead target>:@o morning)"  subj:subject  obj:auxiliary?where  obj2:"the morning"  obj3:target  obj4:"died"
+verb account  "can (where-was-band-of subject <dead target>:@o night)"  subj:subject  obj:"for #own-word whereabouts the night"  obj2:target  obj3:"died"  :: parse-only
+verb do       "doing (what-done ?_I subject time:?_then (/(verb-aspect progressive)))"  subj:subject  obj:target?what  (obj2:time:WHEN)  :: past
+verb do       "value (what-done ?_I subject time:?_then [])"  subj:subject  obj:target?what  (obj2:time:NAMED-WHEN)  :: past
+verb see      "value (what-seen ?_I ?_there time:?_then)"  subj:"you"  obj:target?what  obj2:"[there|]"  (obj3:time:WHEN)  :: past
+verb see      "identify (who-was-there <whereabouts target time:?_then> time:?_then target)"  subj:subject  obj:target  (obj2:time:WHEN)  :: past
+pred ""       "identify (who-was-there <whereabouts target time:?_then> time:?_then target)"  subj:subject  with:target  (obj:time:WHEN)  :: past parse-only
+verb leave    "when (when-left subject time:?_then)"  subj:subject  obj:"[there|]"  (obj2:time:WHEN)  :: past
+verb wear     "doing (what-worn subject time:?_then)"  subj:subject  obj:target?what  (obj2:time:WHEN)  :: past
+verb wear     "doing (what-worn-now subject)"  subj:subject  obj:target?what  :: present
+verb wear     "doing (was-wearing subject target time:?_then)"  subj:subject  obj:target:THING-KIND  (obj2:time:WHEN)  :: past
+pred on       "value (what-worn-on target auxiliary time:?_then)"  subj:subject?what  obj:target:POSS  obj2:auxiliary:KIND/body-part  (obj3:time:WHEN)  :: past
+pred open     "whether (was-open subject time:?_then)"  subj:subject  (obj:time:WHEN)  :: past
+pred open     "whether (was-open subject @nothing)"  subj:subject  :: present
+verb put      "(every <put-on subject target>)"  subj:subject  obj:"#his-det"  obj2:target:KIND/prop  obj3:"on"  :: parse-only
+verb put      "(every <put-on subject target>)"  subj:subject  obj:"on #his-det"  obj2:target:KIND/prop  :: parse-only
+verb put      "(every <put-on subject target>)"  subj:subject  obj:"the"  obj2:target:KIND/prop  obj3:"on"  :: past
+
+; A man and his troubles.
+verb hurt     "would (who-would target ?)"  subj:subject  obj:target  :: parse-only
+verb want     "would (who-would target ?)"  subj:subject  obj:"to #hurt-verb"  obj2:target
+verb want     "would (who-would target kill)"  subj:subject  obj:"to #slay-verb"  obj2:target
+verb want     "would (who-would target kill)"  subj:subject  obj:target  obj2:"dead"  :: parse-only
+verb have     "would (who-would target ?)"  subj:subject  (obj:"#any-det")  obj2:"reason to #hurt-verb"  obj3:target  :: parse-only
+verb have     "would (who-would target kill)"  subj:subject  (obj:"#any-det")  obj2:"reason to #slay-verb"  obj3:target  :: parse-only
+verb have     "would (who-would target ?)"  subj:subject  obj:"it in for"  obj2:target  :: parse-only
+verb bear     "would (who-would target ?)"  subj:subject  obj:"a grudge against"  obj2:target  :: parse-only
+verb bear     "would (who-would target ?)"  subj:subject  obj:target  obj2:"a grudge"  :: parse-only
+verb hold     "would (who-would target ?)"  subj:subject  obj:"a grudge against"  obj2:target  :: parse-only
+verb have     "would (who-would target ?)"  subj:subject  obj:"a grudge against"  obj2:target  :: parse-only
+noun #enemy-noun  "identify (who-would subject ?)"  subj:subject  obj:target  :: parse-only
+verb have     "whether (whether-would subject ? @nothing)"  subj:subject  (obj:"#any-det")  obj2:"#enemy-noun"  :: parse-only
+verb want     "would-any (whether-would target ? @nothing)"  subj:subject  obj:"to #hurt-verb"  obj2:target
+verb want     "would-any (whether-would target kill @nothing)"  subj:subject  obj:"to #slay-verb"  obj2:target
+verb want     "would-any (whether-would target kill @nothing)"  subj:subject  obj:target  obj2:"dead"  :: parse-only
+verb have     "would-any (whether-would target ? @nothing)"  subj:subject  (obj:"#any-det")  obj2:"reason to #hurt-verb"  obj3:target  :: parse-only
+verb have     "would-any (whether-would target kill @nothing)"  subj:subject  (obj:"#any-det")  obj2:"reason to #slay-verb"  obj3:target  :: parse-only
+verb wish     "would-any (whether-would target ? @nothing)"  subj:subject  obj:target  obj2:"#harm-noun"  :: parse-only
+verb mean     "would-any (whether-would target ? @nothing)"  subj:subject  obj:target  obj2:"#harm-noun"  :: parse-only
+verb bear     "whether (whether-would target ? subject)"  subj:subject  obj:"a grudge against"  obj2:target
+verb have     "whether (whether-would target ? subject)"  subj:subject  obj:"it in for"  obj2:target  :: parse-only
+pred in       "whether (in-trouble subject)"  subj:subject  (obj:"#kind-of")  obj2:"#trouble-noun"  :: parse-only
+pred "in trouble"  "whether (in-trouble subject)"  subj:subject
+verb have     "whether (in-trouble subject)"  subj:subject  (obj:"#any-money")  obj2:"#trouble-noun"  :: parse-only
+pred in       "value (his-trouble subject)"  subj:subject  obj:target?"what [kind of|sort of|] trouble"
+verb have     "value (his-trouble subject)"  subj:subject  obj:target?"what #trouble-noun"  :: parse-only
+noun #trouble-noun  "value (his-trouble subject)"  subj:subject  obj:target  :: parse-only
+verb threaten {terms}  subj:subject  obj:target  :: parse-only
+verb threaten "would-any (threatened target)"  subj:subject  obj:target
+pred threatened  "whether (threatened subject)"  subj:subject  :: past parse-only
+verb get      "whether (threatened subject)"  subj:subject  (obj:"#any-det")  obj2:"#threat-noun"  :: parse-only
+verb receive  "whether (threatened subject)"  subj:subject  (obj:"#any-det")  obj2:"#threat-noun"  :: parse-only
+verb have     "whether (threatened subject)"  subj:subject  (obj:"#any-det")  obj2:"#threat-noun"  :: parse-only
+verb intend   "whether (meant-to-leave subject)"  subj:subject  obj:"to leave"  (obj2:"#left-place")
+verb plan     "whether (meant-to-leave subject)"  subj:subject  obj:"to leave"  (obj2:"#left-place")  :: parse-only
+verb mean     "whether (meant-to-leave subject)"  subj:subject  obj:"to leave"  (obj2:"#left-place")  :: parse-only
+verb want     "whether (meant-to-leave subject)"  subj:subject  obj:"to leave"  (obj2:"#left-place")  :: parse-only
+pred #intent-word  "whether (meant-to-leave subject)"  subj:subject  obj:"to #leave-verb"  (obj2:"#left-place")  :: parse-only
+verb leave    "doing (meant-to-leave subject)"  subj:subject  (obj:"#left-place")  :: parse-only
+verb leave    "value (why-leaving subject)"  subj:subject  obj:target?why  (obj2:"#left-place")  :: parse-only
+verb want     "value (why-leaving subject)"  subj:subject  obj:target?why  obj2:"to leave"  (obj3:"#left-place")
+pred #intent-word  "value (why-leaving subject)"  subj:subject  obj:target?why  obj2:"to leave"  (obj3:"#left-place")  :: parse-only
+pred "[leaving|going away]"  "value (why-leaving subject)"  subj:subject  obj:target?why  (obj2:"#left-place")  :: parse-only
+verb gamble   "whether (gambled subject)"  subj:subject
+verb play     "whether (gambled subject)"  subj:subject  obj:"[cards|at cards]"  :: parse-only
+pred #gambler-noun  "whether (gambled subject)"  subj:subject  :: parse-only
+verb play     "whether (played-with subject target)"  subj:subject  obj:"cards"  with:target
+verb play     "identify (who-played-with subject)"  subj:subject  obj:"[cards|]"  with:target
+verb gamble   "identify (who-played-with subject)"  subj:subject  with:target  :: parse-only
+verb gamble   "value (where-gambled subject)"  subj:subject  obj:target?where
+verb play     "value (where-gambled subject)"  subj:subject  obj:target?where  obj2:"cards"  :: parse-only
+verb lose     "whether (lost-at-cards subject)"  subj:subject  obj:"#at-cards"
+verb owe      "value (how-much-owed subject)"  subj:subject  obj:target?"how much [money|]"  obj2:"[him|anyone|]"
+pred "[going|headed|bound|going to go]"  "value (where-bound subject)"  subj:subject  obj:target?where
+pred ""       "value (where-was-band-of subject <dead target>:@o night)"  subj:subject  obj:auxiliary?where  obj2:"the night"  obj3:target  obj4:"was #kill-verb"  :: parse-only
+pred ""       "value (where-was-band-of subject <dead target>:@o morning)"  subj:subject  obj:auxiliary?where  obj2:"the morning"  obj3:target  obj4:"was #kill-verb"  :: parse-only
+verb look     "value (looks-teller ?_I subject)"  subj:subject  obj:target?what  obj2:"like"
+verb identify  "can (any /most-substantial <{target /pres name @o}>)"  subj:"you"  obj:target  :: parse-only
+verb go       "whether (any /most-substantial <{subject /ever name @o}>)"  subj:subject  obj:"by another name"
+verb use      "whether (any /most-substantial <{subject /ever name @o}>)"  subj:subject  obj:"another name"  :: parse-only
+noun "maiden name"  "value (any /most-substantial <{subject /ever name @o}>)"  subj:subject  obj:target  :: parse-only
+noun "own name"  {name}  subj:subject  obj:target  :: value parse-only
+pred ""       "value (when-held subject)"  subj:subject:NP  obj:target?#asked-when
+pred ""       "value (when-held <occasion-at subject target>)"  subj:subject:NP  obj:auxiliary?#asked-when  at:target
+verb happen   "value (when-that @that)"  subj:"[that|this|it]"  obj:target?#asked-when
+pred ""       "value (when-that @that)"  subj:"[that|this|it]"  obj:target?#asked-when  :: past parse-only
+noun "military record"  "whether (did-serve subject)"  subj:subject  :: parse-only
+noun debts    {owe}  subj:subject  obj:target  :: parse-only
+noun lover    {lover}  subj:subject  obj:target  :: parse-only
+noun sweetheart  {fancy}  subj:subject  obj:target  :: parse-only
+verb worship  "value (where-frequents subject church-building ?)"  subj:subject  at:target?"#which-det #church-noun"  :: parse-only
+verb belong   "value (where-frequents subject church-building ?)"  subj:subject  to:target?"#which-det #church-noun"  :: parse-only
+verb trust    {trust|rely}  subj:subject  obj:target  obj2:"most"  :: parse-only
+verb steal    {steal}  subj:subject  (obj:auxiliary)  :: deed parse-only
+verb know     "whether (who-works-as ?_you target)"  subj:"you"  obj:"any"  obj2:target:KIND/job  :: parse-only
+pred ""       "identify (who-works-as ?_you target)"  subj:subject  obj:"the"  obj2:target:KIND/job
+noun "#dear-adj friend"  "identify (who-friends subject)"  subj:subject  obj:target
+noun home     {home}  subj:subject  obj:target?where  :: parse-only
+noun birthday {birth-date}  subj:subject  obj:target?#asked-when  :: parse-only
+pred there    "identify (who-was-there ?_there time ?_you)"  subj:subject  obj:time:WHEN  :: past
+pred open     "whether (any-open place:?_there subject time:?_then)"  subj:subject:BARRIER-KIND  (in:place:Q-NP)  (obj:time:WHEN)  :: past
+pred open     "whether (any-open place:?_there subject @nothing)"  subj:subject:BARRIER-KIND  (in:place:Q-NP)  :: present
+verb threaten "doing (threatened target)"  subj:subject  obj:target  :: parse-only
+
+; The thing the talk is at: "whose is this".
+pred ""       "value (kind ?_this)"  subj:"this"  obj:target?what
+pred ""       "value (whose ?_this)"  subj:"this"  obj:target?whose
+verb belong   "identify (whose ?_this)"  subj:"this"  to:target  :: parse-only
+verb own      "identify (whose ?_this)"  subj:subject  obj:"this"  :: parse-only
+pred ""       "whether (owned-by ?_this target)"  subj:"this"  obj:target:POSS
+verb belong   "whether (owned-by ?_this target)"  subj:"this"  to:target  :: parse-only
+verb have     "value (why-has subject ?_this)"  subj:subject  obj:target?why  obj2:"this"
+pred ""       "value (any /most-substantial <{?_this /(riders tense) name @o}>)"  subj:"this"  obj:target?who
+verb kill      {kill}  subj:subject  obj:"a man"  :: deed parse-only
+
+; Asked whether he has a wife, a man answers of his spouse, whichever word he was asked by.
+noun "[wife|husband]"  "whether (prob {subject /(riders tense) spouse ?})"  subj:subject  :: parse-only
+pred fond     "identify (o /known {subject /pres fancy @o})"  subj:subject  of:target  :: parse-only

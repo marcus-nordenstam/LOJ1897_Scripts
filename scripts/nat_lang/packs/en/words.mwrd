@@ -28,7 +28,6 @@ opine-verb    | think | reckon :: colloquial | believe :: elaborated | suppose :
 ; The words the clause rules read in either form, read only (syntax.mrule): a class costs no production,
 ; where an alternation lays one for each.
 still-ever    | still | ever
-has-have      | has | have
 does-do       | does | do
 is-was        | is | was
 who-that      | who | that
@@ -38,17 +37,32 @@ reflexive     | myself | yourself | himself | herself | themselves | ourselves |
 
 ; Nouns and verbs the questions vary on.
 job-noun      | trade | occupation | profession | line of work | calling | employment | line | business
-living-verb   | earn | make | get
 pub-noun      | public house | tavern | inn | alehouse | pub | bar
 church-noun   | church | chapel
-frequent-verb | drink at | drink in | frequent | go to | patronise | patronize | use
-attend-verb   | attend | worship at | go to | belong to | frequent
 which-det     | what | which
 home-noun     | house | address | home | lodgings | residence
 firm-noun     | firm | house | establishment | concern | employer | company
 kill-verb     | killed | murdered | slain | done in
 dear-adj      | closest | dearest | best | nearest | oldest
-spouse-noun   | wife | husband | spouse
+
+own-word      | your | his | her | their | my
+left-place    | the island | St-Revier | town
+enemy-noun    | enemies | enemy
+trouble-noun  | troubles | trouble | problems | difficulties | difficulty | worries
+intent-word   | planning | going | meaning | about | intending | trying | wanting | hoping | looking
+leave-verb    | leave | get away from
+hurt-verb     | hurt | harm
+slay-verb     | kill | do away with
+any-det       | any | a | an | good
+kind-of       | any | some | any kind of | any sort of | some kind of | some sort of
+any-money     | any | money | any money
+threat-noun   | threats | threat
+harm-noun     | harm | ill
+gambler-noun  | a gambler | a card player | a gambling man
+at-cards      | at cards | money at cards | gambling | money gambling | money at gambling | at the tables | money at the tables | at gambling
+his-det       | the | a | her | his | their
+some-one      | anyone | anybody | someone
+has-have      | has | have | had
 
 ; Times (Times.mgr): the word an hour is put with - "at about eight".
 at-hour       | at | about | around | towards | toward | near | close on | nigh on | round about | on the stroke of | just after | just before
