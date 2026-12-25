@@ -86,7 +86,7 @@
 :: agree:f
 .
 
-"[l'homme|cet homme]"
+"[le homme|cet homme]"
 (o /known human {@o /pres gender male})
 .
 
@@ -142,7 +142,7 @@ $person(NP)
 "la femme"
 (o /known human {@o /pres gender female})
 .
-"l'homme"
+"le homme"
 (o /known human {@o /pres gender male})
 .
 "cet homme"
