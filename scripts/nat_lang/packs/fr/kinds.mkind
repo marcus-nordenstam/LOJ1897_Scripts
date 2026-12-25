@@ -269,10 +269,107 @@ revolver.m                    revolver
 police-uniform.m              uniforme de police
 frock-coat.f                  redingote
 
-
 left-hand.f                   main gauche
 right-hand.f                  main droite
 
 dinner-party.m                dîner
 church-service.m              office religieux
 market-day.m                  jour de marché
+
+primary-school-curriculum     la lecture et le calcul
+secondary-school-curriculum   les matières du collège
+knife-fighting                le combat au couteau
+forgery                       la contrefaçon
+climbing                      l'escalade
+evading                       l'art de se dérober
+detecting                     l'art de l'enquête
+apprenticeship-pos.f          place d'apprenti
+apprenticeship-org.m          apprentissage
+barbershop-org.m              salon de coiffure
+barbershop-building.m         salon de coiffure
+library-org.f                 bibliothèque
+library-building.f            bibliothèque
+meeting-hall-org.f            salle de réunion
+meeting-hall-building.f       salle de réunion
+museum-org.m                  musée
+museum-building.m             musée
+restaurant-org.m              restaurant
+restaurant-building.m         restaurant
+sports-ground-org.m           terrain de sport
+sports-ground-building.m      terrain de sport
+theatre-org.m                 théâtre
+theatre-building.m            théâtre
+suffrage-movement.m           mouvement pour le vote des femmes
+bridge-game                   le bridge
+bridge-structure.m            pont
+cheese-food.m                 fromage
+cheese-smell.f                odeur de fromage
+tea-drink.m                   thé
+tea-meal.m                    thé
+hiding-spot-compartment.f     cachette
+disease-death.f               mort de maladie
+accident-death.f              mort accidentelle
+accident-incident.m           accident
+stable-finances               des finances saines
+stable-trajectory             une situation stable
+struggling-finances           des finances difficiles
+medium-strength               de force moyenne
+relationship.f                relation
+engagement-party.f            fête de fiançailles
+birthday-party.f              fête d'anniversaire
+sporting-occasion.f           rencontre sportive
+cigarette-holder.m            fume-cigarette
+summer-dress.f                robe d'été
+evening-gown.f                robe du soir
+morning-coat.f                jaquette
+trench-coat.m                 imperméable
+gun-strap.f                   bretelle de fusil
+watch-chain.f                 chaîne de montre
+ring-finger.m                 annulaire
+left-ring-finger.m            annulaire gauche
+right-ring-finger.m           annulaire droit
+adverts-letter.f              lettre publicitaire
+invitation-letter.f           lettre d'invitation
+confession-letter.f           lettre d'aveux
+ransom-note.f                 demande de rançon
+document.m                    document
+diploma.m                     diplôme
+coin.f                        pièce de monnaie
+cup.f                         tasse
+drinking-glass.m              verre
+decanter.f                    carafe
+jewelry-box.m                 coffret à bijoux
+soup.f                        soupe
+pie.f                         tourte
+fish.m                        poisson
+weapon.f                      arme
+stiletto.m                    stylet
+sword.f                       épée
+sabre.m                       sabre
+cutlass.m                     coutelas
+cudgel.m                      gourdin
+pistol.m                      pistolet
+duelling-pistol.m             pistolet de duel
+musket.m                      mousquet
+shotgun.m                     fusil de chasse
+hunting-rifle.f               carabine de chasse
+cleaver.m                     couperet
+dress.f                       robe
+nightgown.f                   chemise de nuit
+shirt.f                       chemise
+corset.m                      corset
+waistcoat.m                   gilet
+coat.m                        manteau
+overcoat.m                    pardessus
+jacket.f                      veste
+cape.f                        cape
+shawl.m                       châle
+skirt.f                       jupe
+belt.f                        ceinture
+scarf.f                       écharpe
+necktie.f                     cravate
+holster.m                     étui à pistolet
+table.f                       table
+chair.f                       chaise
+bed.m                         lit
+wardrobe.f                    armoire

@@ -42,7 +42,9 @@
 ;   infinitive's writes A, the act alone, laid over the deeds.
 ;   The core statements are said as well as read; the dialect and the variants are read only.
 ;   A rule's tags after `::`: parse-only, and the phrasebook's styles, which weigh the way it says by
-;   the speaker's voice (tendency rows): "to whom do you owe money" is an elaborated man's.
+;   the speaker's voice (tendency rows): "to whom do you owe money" is an elaborated man's. `whole` is
+;   said as a sentence of its own alone; `inverted` only where the line says its clause verb first, "sedan
+;   gick jag", and never read.
 ; -----------------------------------------------------------------------------
 
 ask identify  identify  pres=/pres  past=/ever

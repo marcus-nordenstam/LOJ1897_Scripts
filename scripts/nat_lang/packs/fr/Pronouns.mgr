@@ -28,9 +28,16 @@
 "celle-ci" ?_third-f :: agree:f case:independent realize-only .
 "celui-ci" ?_third-m :: agree:m case:independent realize-only .
 "ceux-ci" ?_third-s  :: agree:pl case:independent realize-only .
-"la"     ?_third-fo  :: agree:f parse-only  .
-"le"     ?_third-mo  :: agree:m parse-only  .
-"les"    ?_third-o   :: agree:pl parse-only .
 "son"    ?_third-f   :: agree:f case:possessive realize-only .
 "son"    ?_third-m   :: agree:m case:possessive realize-only .
 "leur"   ?_third-s   :: agree:pl case:possessive realize-only .
+
+; The object pronoun said before its verb, "vous me haïssez" (syntax.mrule's `clitic CLITIC`).
+:CLITIC
+
+"me"     ?_I         :: case:clitic .
+"vous"   ?_you       :: case:clitic .
+"te"     ?_you       :: case:clitic parse-only .
+"la"     ?_third-fo  :: agree:f case:clitic .
+"le"     ?_third-mo  :: agree:m case:clitic .
+"les"    ?_third-o   :: agree:pl case:clitic .

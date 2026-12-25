@@ -90,6 +90,12 @@ ST    NP   none : <subj> #has <rest> nie <particle> <verb:part>     => denies-ev
 ST    NP   none : <subj> #has nie <rest:any> <particle> <verb:part>  => denies-ever  :: parse-only
 ST    NP   none : <subj> <verb:fin> nie <rest:any> <particle>       => denies-ever
 ST    NP   none : <subj> <be> nie <pred> <rest:any>                 => denies-ever
+; What follows an adverb is said verb first: "dann ging ich" (speech.mlang's sequence-inverts).
+ST    NP   none : <verb:fin> <subj> <rest> <at> <particle>          => says      :: inverted
+ST    NP   none : <be> <subj> <pred> <rest> <at>                    => says      :: inverted
+ST    NP   none : <verb:fin> <subj> <rest> nicht <particle>         => denies    :: inverted
+ST    NP   none : <be> <subj> nicht <pred> <rest>                   => denies    :: inverted
+ST    NP   none : <be> <poss> <noun> <rest>                         => says      :: inverted
 INF   NP   none : <rest> <at> <particle> zu <verb:base>             => act
 
 DEF-NP  Q-NP subj : derjenige ++, der <rest> <particle> <verb:fin>  => identify

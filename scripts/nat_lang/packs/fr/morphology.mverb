@@ -68,26 +68,41 @@ verb aimer /past/pl = aimaient
 verb adorer /pres = adore
 verb adorer /pres/2sg = adorez
 verb adorer /pres/pl = adorent
+verb adorer /past/1sg = adorais
+verb adorer /past/2sg = adoriez
+verb adorer /past/pl = adoraient
 verb adorer /past = adorait
 
 verb détester /pres = déteste
 verb détester /pres/2sg = détestez
 verb détester /pres/pl = détestent
+verb détester /past/1sg = détestais
+verb détester /past/2sg = détestiez
+verb détester /past/pl = détestaient
 verb détester /past = détestait
 
 verb admirer /pres = admire
 verb admirer /pres/2sg = admirez
 verb admirer /pres/pl = admirent
+verb admirer /past/1sg = admirais
+verb admirer /past/2sg = admiriez
+verb admirer /past/pl = admiraient
 verb admirer /past = admirait
 
 verb mépriser /pres = méprise
 verb mépriser /pres/2sg = méprisez
 verb mépriser /pres/pl = méprisent
+verb mépriser /past/1sg = méprisais
+verb mépriser /past/2sg = méprisiez
+verb mépriser /past/pl = méprisaient
 verb mépriser /past = méprisait
 
 verb soupçonner /pres = soupçonne
 verb soupçonner /pres/2sg = soupçonnez
 verb soupçonner /pres/pl = soupçonnent
+verb soupçonner /past/1sg = soupçonnais
+verb soupçonner /past/2sg = soupçonniez
+verb soupçonner /past/pl = soupçonnaient
 verb soupçonner /past = soupçonnait
 
 verb compter /pres = compte
@@ -411,3 +426,251 @@ verb prévenir /pres/1sg = préviens
 verb prévenir /pres/2sg = prévenez
 verb prévenir /pres/pl = préviennent
 verb prévenir /past = prévenait
+
+verb vénérer /pres = vénère
+verb vénérer /pres/2sg = vénérez
+verb vénérer /pres/pl = vénèrent
+verb vénérer /past = vénérait
+verb vénérer /past/1sg = vénérais
+verb vénérer /past/2sg = vénériez
+verb vénérer /past/pl = vénéraient
+
+verb dédaigner /pres = dédaigne
+verb dédaigner /pres/2sg = dédaignez
+verb dédaigner /pres/pl = dédaignent
+verb dédaigner /past = dédaignait
+verb dédaigner /past/1sg = dédaignais
+verb dédaigner /past/2sg = dédaigniez
+verb dédaigner /past/pl = dédaignaient
+
+verb envier /pres = envie
+verb envier /pres/2sg = enviez
+verb envier /pres/pl = envient
+verb envier /past = enviait
+verb envier /past/1sg = enviais
+verb envier /past/2sg = enviiez
+verb envier /past/pl = enviaient
+
+verb chérir /pres = chérit
+verb chérir /pres/1sg = chéris
+verb chérir /pres/2sg = chérissez
+verb chérir /pres/pl = chérissent
+verb chérir /past = chérissait
+verb chérir /past/1sg = chérissais
+verb chérir /past/2sg = chérissiez
+verb chérir /past/pl = chérissaient
+
+verb assister /pres = assiste
+verb assister /pres/2sg = assistez
+verb assister /pres/pl = assistent
+verb assister /past = assistait
+
+verb retirer /pres = retire
+verb retirer /pres/2sg = retirez
+verb retirer /pres/pl = retirent
+verb retirer /past = retirait
+
+verb organiser /pres = organise
+verb organiser /pres/2sg = organisez
+verb organiser /pres/pl = organisent
+verb organiser /past = organisait
+
+verb parler /pres = parle
+verb parler /pres/2sg = parlez
+verb parler /pres/pl = parlent
+verb parler /past = parlait
+
+verb enterrer /pres = enterre
+verb enterrer /pres/2sg = enterrez
+verb enterrer /pres/pl = enterrent
+verb enterrer /past = enterrait
+
+verb saluer /pres = salue
+verb saluer /pres/2sg = saluez
+verb saluer /pres/pl = saluent
+verb saluer /past = saluait
+
+verb parier /pres = parie
+verb parier /pres/2sg = pariez
+verb parier /pres/pl = parient
+verb parier /past = pariait
+
+verb arranger /pres = arrange
+verb arranger /pres/2sg = arrangez
+verb arranger /pres/pl = arrangent
+verb arranger /past = arrangeait
+
+verb échanger /pres = échange
+verb échanger /pres/2sg = échangez
+verb échanger /pres/pl = échangent
+verb échanger /past = échangeait
+
+verb feuilleter /pres = feuillette
+verb feuilleter /pres/2sg = feuilletez
+verb feuilleter /pres/pl = feuillettent
+verb feuilleter /past = feuilletait
+
+verb inviter /pres = invite
+verb inviter /pres/2sg = invitez
+verb inviter /pres/pl = invitent
+verb inviter /past = invitait
+
+verb ranger /pres = range
+verb ranger /pres/2sg = rangez
+verb ranger /pres/pl = rangent
+verb ranger /past = rangeait
+
+verb afficher /pres = affiche
+verb afficher /pres/2sg = affichez
+verb afficher /pres/pl = affichent
+verb afficher /past = affichait
+
+verb retrouver /pres = retrouve
+verb retrouver /pres/2sg = retrouvez
+verb retrouver /pres/pl = retrouvent
+verb retrouver /past = retrouvait
+
+verb emporter /pres = emporte
+verb emporter /pres/2sg = emportez
+verb emporter /pres/pl = emportent
+verb emporter /past = emportait
+
+verb rassembler /pres = rassemble
+verb rassembler /pres/2sg = rassemblez
+verb rassembler /pres/pl = rassemblent
+verb rassembler /past = rassemblait
+
+verb veiller /pres = veille
+verb veiller /pres/2sg = veillez
+verb veiller /pres/pl = veillent
+verb veiller /past = veillait
+
+verb embaucher /pres = embauche
+verb embaucher /pres/2sg = embauchez
+verb embaucher /pres/pl = embauchent
+verb embaucher /past = embauchait
+
+verb rapporter /pres = rapporte
+verb rapporter /pres/2sg = rapportez
+verb rapporter /pres/pl = rapportent
+verb rapporter /past = rapportait
+
+verb approvisionner /pres = approvisionne
+verb approvisionner /pres/2sg = approvisionnez
+verb approvisionner /pres/pl = approvisionnent
+verb approvisionner /past = approvisionnait
+
+verb apprécier /pres = apprécie
+verb apprécier /pres/2sg = appréciez
+verb apprécier /pres/pl = apprécient
+verb apprécier /past = appréciait
+verb apprécier /past/1sg = appréciais
+verb apprécier /past/2sg = appréciiez
+verb apprécier /past/pl = appréciaient
+
+verb poster /pres = poste
+verb poster /pres/2sg = postez
+verb poster /pres/pl = postent
+verb poster /past = postait
+
+verb acheter /pres = achète
+verb acheter /pres/2sg = achetez
+verb acheter /pres/pl = achètent
+verb acheter /past = achetait
+
+verb renvoyer /pres = renvoie
+verb renvoyer /pres/2sg = renvoyez
+verb renvoyer /pres/pl = renvoient
+verb renvoyer /past = renvoyait
+
+verb postuler /pres = postule
+verb postuler /pres/2sg = postulez
+verb postuler /pres/pl = postulent
+verb postuler /past = postulait
+
+verb terminer /pres = termine
+verb terminer /pres/2sg = terminez
+verb terminer /pres/pl = terminent
+verb terminer /past = terminait
+
+verb bricoler /pres = bricole
+verb bricoler /pres/2sg = bricolez
+verb bricoler /pres/pl = bricolent
+verb bricoler /past = bricolait
+
+verb récupérer /pres = récupère
+verb récupérer /pres/2sg = récupérez
+verb récupérer /pres/pl = récupèrent
+verb récupérer /past = récupérait
+
+verb gagner /pres = gagne
+verb gagner /pres/2sg = gagnez
+verb gagner /pres/pl = gagnent
+verb gagner /past = gagnait
+
+verb recruter /pres = recrute
+verb recruter /pres/2sg = recrutez
+verb recruter /pres/pl = recrutent
+verb recruter /past = recrutait
+
+verb rédiger /pres = rédige
+verb rédiger /pres/2sg = rédigez
+verb rédiger /pres/pl = rédigent
+verb rédiger /past = rédigeait
+
+verb sorter /pres = sorte
+verb sorter /pres/2sg = sortez
+verb sorter /pres/pl = sortent
+verb sorter /past = sortait
+
+verb accepter /pres = accepte
+verb accepter /pres/2sg = acceptez
+verb accepter /pres/pl = acceptent
+verb accepter /past = acceptait
+
+verb tirer /pres = tire
+verb tirer /pres/2sg = tirez
+verb tirer /pres/pl = tirent
+verb tirer /past = tirait
+
+verb mettre /pres = met
+verb mettre /pres/1sg = mets
+verb mettre /pres/2sg = mettez
+verb mettre /pres/pl = mettent
+verb mettre /past = mettait
+
+verb remettre /pres = remet
+verb remettre /pres/1sg = remets
+verb remettre /pres/2sg = remettez
+verb remettre /pres/pl = remettent
+verb remettre /past = remettait
+
+verb franchir /pres = franchit
+verb franchir /pres/1sg = franchis
+verb franchir /pres/2sg = franchissez
+verb franchir /pres/pl = franchissent
+verb franchir /past = franchissait
+
+verb remplir /pres = remplit
+verb remplir /pres/1sg = remplis
+verb remplir /pres/2sg = remplissez
+verb remplir /pres/pl = remplissent
+verb remplir /past = remplissait
+
+verb recevoir /pres = reçoit
+verb recevoir /pres/1sg = reçois
+verb recevoir /pres/2sg = recevez
+verb recevoir /pres/pl = reçoivent
+verb recevoir /past = recevait
+
+verb répondre /pres = répond
+verb répondre /pres/1sg = réponds
+verb répondre /pres/2sg = répondez
+verb répondre /pres/pl = répondent
+verb répondre /past = répondait
+
+verb rompre /pres = rompt
+verb rompre /pres/1sg = romps
+verb rompre /pres/2sg = rompez
+verb rompre /pres/pl = rompent
+verb rompre /past = rompait

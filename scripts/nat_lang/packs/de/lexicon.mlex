@@ -197,6 +197,7 @@ verb schreiben   {WRITE}             subj:subject  (obj:target~acc)  :: deed
 verb lesen       {READ}              subj:subject  (obj:target~acc)  :: deed
 verb entzünden   {LIGHT}             subj:subject  obj:"etwas"  :: deed
 verb entzünden   {LIGHT}             subj:subject  obj:target~acc  :: deed
+verb entzünden   {LIGHT}             subj:subject  obj:"die Laterne"  in:place:OUT-OF~dat  unsaid:target  :: deed realize-only undenied
 verb öffnen      {OPEN}              subj:subject  obj:"etwas"  :: deed
 verb öffnen      {OPEN}              subj:subject  obj:target~acc  :: deed
 verb schließen   {CLOSE}             subj:subject  obj:"etwas"  :: deed
@@ -242,6 +243,7 @@ verb kommen      {go-to}  subj:subject  aus:place:OUT-OF~dat  :: undenied realiz
 verb treten      {go-to}  subj:subject  aus:place:OUT-OF~dat  :: colloquial undenied realize-only
 verb biegen "ein"  {go-to}  subj:subject  in:target:ROUTE~acc  :: undenied realize-only
 verb gehen       {go-to}  subj:subject  obj:target:GOAL  :: undenied realize-only
+pred "gerade auf dem Weg"  {go-to}  subj:subject  -hinauf:place:ROUTE~acc  unsaid:target  :: going realize-only undenied
 verb gehen       {go-to}  subj:subject  obj:"nicht"  obj2:target:GOAL  :: denied realize-only
 
 ; Tasks: an act said in its own words, its target unsaid. Said only, as a deed's own entry reads it.
@@ -384,7 +386,8 @@ verb nehmen {recruit-staff}  subj:subject  obj:"Leute in Dienst" :: deed realize
 verb nehmen {recruit-staff}  subj:subject  obj:"keine Leute in Dienst" :: deed realize-only unsaid-target denied
 verb nehmen {remove-ad}  subj:subject  obj:"einen Aushang von der Tafel" :: deed realize-only unsaid-target undenied
 verb nehmen {remove-ad}  subj:subject  obj:"keinen Aushang von der Tafel" :: deed realize-only unsaid-target denied
-verb gehen "zur Polizei" {report-crime}  subj:subject :: deed realize-only unsaid-target
+verb melden {report-crime}  subj:subject  obj:"das Verbrechen" :: deed realize-only unsaid-target undenied
+verb melden {report-crime}  subj:subject  obj:"das Verbrechen nicht" :: deed realize-only unsaid-target denied
 verb antworten {respond}  subj:subject  obj:"jemandem" :: deed realize-only unsaid-target undenied
 verb antworten {respond}  subj:subject  obj:"niemandem" :: deed realize-only unsaid-target denied
 verb ruhen {rest}  subj:subject :: deed realize-only unsaid-target

@@ -1,16 +1,6 @@
 
 ; -----------------------------------------------------------------------------
-; Statements.mgr - Swedish-pack content relation templates (Phase 7).
-;
-; Scope: enough tell_about coverage to demonstrate Phase 7's data-pack
-; contract (the plan's acceptance criterion). Each template's MC side is
-; the canonical English-named ontology label (mother / age / nationality /
-; ...) - those labels are language-neutral; only the NL surface changes.
-;
-; The intent-tag system (Phase 4.6, spec 0.5) carries through unchanged -
-; Swedish templates can tag :: warm / curt / etc. exactly like English.
-; v1 ships untagged (implicit `neutral` / `plain`); intent-tagged variants
-; are a future authoring pass.
+; Statements.mgr - the Swedish statements that are written whole; the rest are said by syntax.mrule.
 ; -----------------------------------------------------------------------------
 
 :ST
@@ -20,7 +10,7 @@
 ; from the very next sentence. Tagged :: intro so .mph's opening select picks
 ; it ahead of any structurally-identical possessive template.
 "$pname(PNAME)"
-{$sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
+{$sub-np(NP) /ever name $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -41,78 +31,20 @@
 @false
 .
 
-; BARE-IS ATTRIBUTE STATEMENTS - the description body.
-;
-; Age, nationality, occupation, class. Same belief shape as English; only the
-; surface text differs. Swedish uses "är" for is/am/are uniformly.
-
-; "Maria är tjugofyra år gammal." - the additive "år gammal" is the standard
-; Swedish way to qualify a bare numeral as an age.
-
-; "Maria är irländsk." - nationality is rendered as the adjective form
-; (the attr-declared nationality kind's leaf name; e.g. "irländsk" / "svensk").
-; In Swedish nationality adjectives are LOWERCASE - the is_proper_adjective_-
-; kind helper is gated on the active output language and returns false for
-; Swedish, so the realize layer emits lowercase here.
-
 ; Class - the kind's leaf name (arbetar / medel / över) suffixed with "klass".
 ; Same dash-suffix shape English uses; Swedish concatenates without space.
 "$sub-np(NP) är $kind(KIND|/(isa class-situation)) ++klass"
 {$sub-np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
 .
 
-; Occupation - "Maria arbetar som hattmakare." (Maria works as a hatmaker).
-; Swedish uses the agentive base form rather than the gendered "-erska".
+" $sub-np(NP) heter $pname(PNAME)"
+{$sub-np(NP)      /pres name $pname(PNAME)} .
 
-; THIRD-PARTY KINSHIP / RELATION STATEMENTS.
-; "Marias mor är Anna." - Swedish uses genitive -s suffix exactly like English.
-; The ++s bind-token glues to the preceding name when realizing; on parse
-; the tokenizer accepts "Marias" as a single PNAME token if the name's last
-; character is consumed greedily, OR the user writes "Maria s" with a space.
-;
-; The copula är/var is conjugated via $verb(VERB|vara) so each kinship pair
-; shares one NL template; the MC pair carries the tense literal.
+" $sub-np(NP) hette $pname(PNAME)"
+{$sub-np(NP)      /past name $pname(PNAME)} .
 
-; Birthplace / home
-
-; REGARD-SLOT - love + selected emotion shapes. v1 covers the unmarked
-; (neutral) form for each shape the discourse planner may route into the
-; regard slot. Intent-tagged variants follow.
-
-; Love - conjugated via the .mverb engine. $verb(VERB|älska) emits "älskar"
-; in /pres and "älskade" in /past; the realize co-walk reads tense from the
-; concrete event, parse deconjugates the input. Shared NL surface; the MC
-; pair carries the right tense literal for committing.
-
-; Emotion : affection (focused)
-
-; Emotion : joy (focused + ambient)
-
-; Emotion : grief (focused + ambient)
-
-; Emotion : anger (focused + ambient)
-
-; Emotion : fear (focused + ambient)
-
-; INTEREST - kind-valued plural attribute, one belief per topic. Same shape
-; as English; only the surface differs.
-
-; POSSESSIVE RELATIONS - first-person and second-person possessive shapes,
-; mirroring English's "my X is Y" / "your X is Y" forms.
-
-; "Min mor är Anna." - first-person possessive (any kinship relation). The
-; är/var copula is conjugated via $verb(VERB|vara); the MC pair carries the
-; tense literal for committing the right /pres or /past belief.
-
-; Passive-name form for proper-name targets: "Marias namn är Anna."
-" $sub-np(NP) ++s $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)"
-{$sub-np(NP)      $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)} .
-
-; Passive-num form for numeric targets: "Marias ålder var 24."
-" $sub-np(NP) ++s ålder $num-rel(PASSIVE-NUM-REL) $num(NUM)"
-{$sub-np(NP)            $num-rel(PASSIVE-NUM-REL) $num(NUM)} .
-
-; Passive-rel form for noun-phrase targets, plural and singular.
+" $sub-np(NP) ++s ålder var $num(NUM)"
+{$sub-np(NP)            /past age $num(NUM)} .
 
 "$form(FORM)"
 $form(FORM)

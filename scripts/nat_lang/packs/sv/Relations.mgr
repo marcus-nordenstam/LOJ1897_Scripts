@@ -1,4 +1,3 @@
-
 ; -----------------------------------------------------------------------------
 ; Relations.mgr - Swedish-pack kinship + attribute relations (Phase 7).
 ;
@@ -7,17 +6,6 @@
 ; the kinship subset the tell_about description corpus uses; the long-tail
 ; in-law / step terms can grow as the pack matures.
 ; -----------------------------------------------------------------------------
-
-:PASSIVE-PNAME-REL
-"heter"                 /pres name              .
-"hette"                 /past name              .
-
-:PASSIVE-NUM-REL
-"var"                   /past age               .
-
-:PASSIVE-REL
-"$rel(REL) är"          /pres $rel(REL)         .
-"$rel(REL) var"         /past $rel(REL)         .
 
 :RELP
 "syskon"                sibling                 .

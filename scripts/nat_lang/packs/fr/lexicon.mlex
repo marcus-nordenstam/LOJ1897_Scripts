@@ -1,127 +1,105 @@
 ; lexicon.mlex - French words laid onto the fields of an ontology label, read by every clause rule of
 ; syntax.mrule (format: en/lexicon.mlex).
-; An object is said by a preposition wherever it may be the speaker or the listener, "il a de la haine
-; pour vous": a bare object pronoun would stand before the verb, "il vous hait", which no rule can
-; say. The verbs that take a bare one are read.
+; A bare object, `obj:target`, is said before the verb where it is a pronoun, "il vous hait"
+; (syntax.mrule's <clitic>). A denial is said by rule but where it says other words, "de la joie" and
+; "pas de joie": such an entry is told `undenied` beside its own `denied` one.
 ; A deed's past is the passé composé: `avoir-pc`, avoir said in the present, and the participle.
 
 ; A man's work, and his money.
-verb travailler {job}  subj:subject  comme:target:KIND/job  :: undenied
-verb travailler "pas" {job}  subj:subject  adv:"ne"  comme:target:KIND/job  :: denied
-pred "" {job}  subj:subject  obj:target:KIND/job  :: undenied
-verb être "pas" {job}  subj:subject  adv:"ne"  obj:target:KIND/job  :: denied
+verb travailler {job}  subj:subject  comme:target:KIND/job
+pred "" {job}  subj:subject  obj:target:KIND/job
 pred "" {job}  subj:subject  obj:target:JOB-AT  :: realize-only undenied
 verb travailler {job}  subj:subject  comme:target:JOB-AT  :: realize-only elaborated undenied
-verb devoir {owe}  subj:subject  (obj:"de l'argent")  (à:target)  :: parse-only
+verb devoir {owe}  subj:subject  (obj:"de le argent")  (à:target)  :: parse-only
 verb avoir "une dette" {owe}  subj:subject  envers:target  :: undenied
 verb avoir "pas de dette" {owe}  subj:subject  adv:"ne"  envers:target  :: denied
 verb avoir "des dettes" {owe=?}  subj:subject  :: undenied unasked
 verb avoir "pas de dettes" {owe=?}  subj:subject  adv:"ne"  :: denied unasked
 verb avoir-pc "jamais eu de dette" {owe=?}  subj:subject  adv:"ne"  obj:"envers personne"  :: denied past
 verb avoir-pc "jamais été en apprentissage" {master=?}  subj:subject  adv:"ne"  :: denied past
-verb avoir-pc "jamais fait partie d'aucune société" {member-of=?}  subj:subject  adv:"ne"  :: denied past
+verb avoir-pc "jamais fait partie de aucune société" {member-of=?}  subj:subject  adv:"ne"  :: denied past
 verb avoir-pc "jamais rien possédé" {own=?}  subj:subject  adv:"ne"  :: denied past
 verb avoir-pc "jamais eu de conjoint" {spouse=?}  subj:subject  adv:"ne"  :: denied past
-verb avoir-pc "jamais fait d'études" {study=?}  subj:subject  adv:"ne"  :: denied past
+verb avoir-pc "jamais fait de études" {study=?}  subj:subject  adv:"ne"  :: denied past
 
 ; What a man thinks of another.
-verb avoir "de l'amour" {love}  subj:subject  pour:target  :: undenied
-verb avoir "pas d'amour" {love}  subj:subject  adv:"ne"  pour:target  :: denied
-verb avoir "de l'adoration" {adore}  subj:subject  pour:target  :: undenied
-verb avoir "pas d'adoration" {adore}  subj:subject  adv:"ne"  pour:target  :: denied
-verb avoir "de la sympathie" {like|adore}  subj:subject  pour:target  :: undenied
-verb avoir "pas de sympathie" {like|adore}  subj:subject  adv:"ne"  pour:target  :: denied
-verb avoir "de l'antipathie" {dislike|detest}  subj:subject  pour:target  :: undenied
-verb avoir "pas d'antipathie" {dislike|detest}  subj:subject  adv:"ne"  pour:target  :: denied
-verb avoir "de la haine" {detest}  subj:subject  pour:target  :: undenied
-verb avoir "pas de haine" {detest}  subj:subject  adv:"ne"  pour:target  :: denied
-verb avoir "de l'admiration" {admire|revere}  subj:subject  pour:target  :: undenied
-verb avoir "pas d'admiration" {admire|revere}  subj:subject  adv:"ne"  pour:target  :: denied
-verb avoir "de la vénération" {revere}  subj:subject  pour:target  :: undenied
-verb avoir "pas de vénération" {revere}  subj:subject  adv:"ne"  pour:target  :: denied
-verb avoir "du dédain" {disdain|despise}  subj:subject  pour:target  :: undenied
-verb avoir "pas de dédain" {disdain|despise}  subj:subject  adv:"ne"  pour:target  :: denied
-verb avoir "du mépris" {despise}  subj:subject  pour:target  :: undenied
-verb avoir "pas de mépris" {despise}  subj:subject  adv:"ne"  pour:target  :: denied
-verb avoir "confiance" {trust|rely}  subj:subject  en:target  :: undenied
-verb avoir "pas confiance" {trust|rely}  subj:subject  adv:"ne"  en:target  :: denied
+verb aimer {love}  subj:subject  obj:target
+verb avoir-pc "jamais aimé" {love=?}  subj:subject  adv:"ne"  obj:"personne"  :: denied past
+verb avoir "de le amour" {love}  subj:subject  pour:target  :: parse-only
+verb adorer {adore}  subj:subject  obj:target
+verb avoir "de le adoration" {adore}  subj:subject  pour:target  :: parse-only
+verb apprécier {like|adore}  subj:subject  obj:target
+verb avoir "de la sympathie" {like|adore}  subj:subject  pour:target  :: parse-only
+verb détester {dislike|detest}  subj:subject  obj:target
+verb avoir "de le antipathie" {dislike|detest}  subj:subject  pour:target  :: parse-only
+verb haïr {detest}  subj:subject  obj:target
+verb avoir-pc "jamais haï" {detest=?}  subj:subject  adv:"ne"  obj:"personne"  :: denied past
+verb avoir "de la haine" {detest}  subj:subject  pour:target  :: parse-only
+verb admirer {admire|revere}  subj:subject  obj:target
+verb avoir "de le admiration" {admire|revere}  subj:subject  pour:target  :: parse-only
+verb vénérer {revere}  subj:subject  obj:target
+verb avoir "de la vénération" {revere}  subj:subject  pour:target  :: parse-only
+verb dédaigner {disdain|despise}  subj:subject  obj:target
+verb avoir "du dédain" {disdain|despise}  subj:subject  pour:target  :: parse-only
+verb mépriser {despise}  subj:subject  obj:target
+verb avoir "du mépris" {despise}  subj:subject  pour:target  :: parse-only
+verb avoir "confiance" {trust|rely}  subj:subject  en:target
 verb avoir "de la méfiance" {distrust|mistrust}  subj:subject  envers:target  :: undenied
 verb avoir "pas de méfiance" {distrust|mistrust}  subj:subject  adv:"ne"  envers:target  :: denied
 verb avoir "de la défiance" {mistrust}  subj:subject  envers:target  :: undenied
 verb avoir "pas de défiance" {mistrust}  subj:subject  adv:"ne"  envers:target  :: denied
-verb avoir "des soupçons" {suspect}  subj:subject  sur:target  :: undenied
-verb avoir "pas de soupçons" {suspect}  subj:subject  adv:"ne"  sur:target  :: denied
+verb soupçonner {suspect}  subj:subject  obj:target
+verb avoir "des soupçons" {suspect}  subj:subject  sur:target  :: parse-only
 verb avoir "de la rancune" {begrudge}  subj:subject  contre:target  :: undenied
 verb avoir "pas de rancune" {begrudge}  subj:subject  adv:"ne"  contre:target  :: denied
 verb avoir "un faible" {fancy}  subj:subject  pour:target  :: undenied
 verb avoir "pas de faible" {fancy}  subj:subject  adv:"ne"  pour:target  :: denied
-verb tenir {cherish|love}  subj:subject  à:target  :: undenied
-verb tenir "pas" {cherish|love}  subj:subject  adv:"ne"  à:target  :: denied
-verb compter {rely}  subj:subject  sur:target  :: undenied
-verb compter "pas" {rely}  subj:subject  adv:"ne"  sur:target  :: denied
+verb chérir {cherish|love}  subj:subject  obj:target
+verb tenir {cherish|love}  subj:subject  à:target  :: parse-only
+verb compter {rely}  subj:subject  sur:target
 verb avoir-pc "jamais compté" {rely=?}  subj:subject  adv:"ne"  obj:"sur personne"  :: denied past
 verb avoir-pc "jamais eu confiance" {trust|rely=?}  subj:subject  adv:"ne"  obj:"en personne"  :: denied past
-verb avoir-pc "jamais aimé" {love=?}  subj:subject  adv:"ne"  obj:"personne"  :: denied past
-verb avoir-pc "jamais haï" {detest=?}  subj:subject  adv:"ne"  obj:"personne"  :: denied past
-verb aimer {love}  subj:subject  obj:target  :: parse-only
-verb adorer {adore}  subj:subject  obj:target  :: parse-only
-verb détester {dislike|detest}  subj:subject  obj:target  :: parse-only
-verb haïr {detest}  subj:subject  obj:target  :: parse-only
-verb admirer {admire|revere}  subj:subject  obj:target  :: parse-only
-verb mépriser {despise|disdain}  subj:subject  obj:target  :: parse-only
-verb soupçonner {suspect}  subj:subject  obj:target  :: parse-only
-verb aimer "bien" {like|adore}  subj:subject  obj:target  :: parse-only
-pred "proche" {close-friend}  subj:subject  de:target  :: undenied
-verb être "pas proche" {close-friend}  subj:subject  adv:"ne"  de:target  :: denied
-pred "en apprentissage" {master}  subj:subject  chez:target  :: undenied
-verb être "pas en apprentissage" {master}  subj:subject  adv:"ne"  chez:target  :: denied
+pred "proche" {close-friend}  subj:subject  de:target
+pred "en apprentissage" {master}  subj:subject  chez:target
 pred "[fiancé|fiancée]" {fiancee}  subj:subject  (à:target)  :: parse-only
 pred "[marié|mariée]" {spouse}  subj:subject  (à:target)  :: parse-only
-verb posséder {own}  subj:subject  obj:target  :: undenied
-verb posséder "pas" {own}  subj:subject  adv:"ne"  obj:target  :: denied
-verb faire "partie" {member-of}  subj:subject  de:target  :: undenied
-verb faire "pas partie" {member-of}  subj:subject  adv:"ne"  de:target  :: denied
-verb étudier {study}  subj:subject  obj:target:KIND/academic-field  :: undenied
-verb étudier "pas" {study}  subj:subject  adv:"ne"  obj:target:KIND/academic-field  :: denied
-verb hériter {inherit}  subj:subject  obj:target  de:auxiliary  :: undenied
-verb hériter "pas" {inherit}  subj:subject  adv:"ne"  obj:target  de:auxiliary  :: denied
+verb posséder {own}  subj:subject  obj:target
+verb faire "partie" {member-of}  subj:subject  de:target
+verb étudier {study}  subj:subject  obj:target:KIND/academic-field
+verb hériter {inherit}  subj:subject  obj:target  de:auxiliary
 
 ; His kin and ties, by their noun: "la mère de Maria est Anna".
 noun "$rel(REL-DEF)" {$rel(REL-DEF)}  subj:subject:NP-OWNER  obj:target/^human
 noun "le domicile" {home}  subj:subject  obj:target  :: parse-only
 noun "la maison" {home}  subj:subject:NP-OWNER  obj:target  :: untold unasked
 noun "le nom" {name}  subj:subject  obj:target  :: value
-noun "l'âge" {age}  subj:subject  obj:target  :: value
+noun "le âge" {age}  subj:subject  obj:target  :: value
 
 ; What he feels, and of whom.
-verb avoir "de l'affection" {emotion=affection}  subj:subject  pour:auxiliary  :: undenied
-verb avoir "pas d'affection" {emotion=affection}  subj:subject  adv:"ne"  pour:auxiliary  :: denied
+verb avoir "de le affection" {emotion=affection}  subj:subject  pour:auxiliary  :: undenied
+verb avoir "pas de affection" {emotion=affection}  subj:subject  adv:"ne"  pour:auxiliary  :: denied
 verb éprouver "de la joie" {emotion=joy}  subj:subject  (pour:auxiliary)  :: undenied
 verb éprouver "pas de joie" {emotion=joy}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
 verb avoir "du chagrin" {emotion=grief}  subj:subject  (pour:auxiliary)  :: undenied
 verb avoir "pas de chagrin" {emotion=grief}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
 verb avoir "de la peine" {emotion=sorrow}  subj:subject  (pour:auxiliary)  :: undenied
 verb avoir "pas de peine" {emotion=sorrow}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
-verb avoir "de l'angoisse" {emotion=anguish}  subj:subject  (pour:auxiliary)  :: undenied
-verb avoir "pas d'angoisse" {emotion=anguish}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
-pred "en colère" {emotion=anger}  subj:subject  (contre:auxiliary)  :: undenied
-verb être "pas en colère" {emotion=anger}  subj:subject  adv:"ne"  (contre:auxiliary)  :: denied
-pred "en fureur" {emotion=fury}  subj:subject  (contre:auxiliary)  :: undenied
-verb être "pas en fureur" {emotion=fury}  subj:subject  adv:"ne"  (contre:auxiliary)  :: denied
-verb éprouver "de l'agacement" {emotion=irritation}  subj:subject  (envers:auxiliary)  :: undenied
-verb éprouver "pas d'agacement" {emotion=irritation}  subj:subject  adv:"ne"  (envers:auxiliary)  :: denied
-verb avoir "peur" {emotion=fear}  subj:subject  (de:auxiliary)  :: undenied
-verb avoir "pas peur" {emotion=fear}  subj:subject  adv:"ne"  (de:auxiliary)  :: denied
-verb avoir "horreur" {emotion=horror}  subj:subject  de:auxiliary  :: undenied
-verb avoir "pas horreur" {emotion=horror}  subj:subject  adv:"ne"  de:auxiliary  :: denied
-verb éprouver "de l'inquiétude" {emotion=anxiety}  subj:subject  (pour:auxiliary)  :: undenied
-verb éprouver "pas d'inquiétude" {emotion=anxiety}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
-verb éprouver "de l'appréhension" {emotion=apprehension}  subj:subject  (pour:auxiliary)  :: undenied
-verb éprouver "pas d'appréhension" {emotion=apprehension}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
+verb avoir "de le angoisse" {emotion=anguish}  subj:subject  (pour:auxiliary)  :: undenied
+verb avoir "pas de angoisse" {emotion=anguish}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
+pred "en colère" {emotion=anger}  subj:subject  (contre:auxiliary)
+pred "en fureur" {emotion=fury}  subj:subject  (contre:auxiliary)
+verb éprouver "de le agacement" {emotion=irritation}  subj:subject  (envers:auxiliary)  :: undenied
+verb éprouver "pas de agacement" {emotion=irritation}  subj:subject  adv:"ne"  (envers:auxiliary)  :: denied
+verb avoir "peur" {emotion=fear}  subj:subject  (de:auxiliary)
+verb avoir "horreur" {emotion=horror}  subj:subject  de:auxiliary
+verb éprouver "de le inquiétude" {emotion=anxiety}  subj:subject  (pour:auxiliary)  :: undenied
+verb éprouver "pas de inquiétude" {emotion=anxiety}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
+verb éprouver "de le appréhension" {emotion=apprehension}  subj:subject  (pour:auxiliary)  :: undenied
+verb éprouver "pas de appréhension" {emotion=apprehension}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
 verb éprouver "de la fierté" {emotion=pride}  subj:subject  (pour:auxiliary)  :: undenied
 verb éprouver "pas de fierté" {emotion=pride}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
-verb avoir "de l'espoir" {emotion=hope}  subj:subject  (pour:auxiliary)  :: undenied
-verb avoir "pas d'espoir" {emotion=hope}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
+verb avoir "de le espoir" {emotion=hope}  subj:subject  (pour:auxiliary)  :: undenied
+verb avoir "pas de espoir" {emotion=hope}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
 verb éprouver "de la surprise" {emotion=surprise}  subj:subject  (devant:auxiliary)  :: undenied
 verb éprouver "pas de surprise" {emotion=surprise}  subj:subject  adv:"ne"  (devant:auxiliary)  :: denied
 verb éprouver "du soulagement" {emotion=relief}  subj:subject  (devant:auxiliary)  :: undenied
@@ -130,8 +108,8 @@ verb avoir "de la gratitude" {emotion=gratitude}  subj:subject  (envers:auxiliar
 verb avoir "pas de gratitude" {emotion=gratitude}  subj:subject  adv:"ne"  (envers:auxiliary)  :: denied
 verb éprouver "de la jalousie" {emotion=jealousy}  subj:subject  (envers:auxiliary)  :: undenied
 verb éprouver "pas de jalousie" {emotion=jealousy}  subj:subject  adv:"ne"  (envers:auxiliary)  :: denied
-verb éprouver "de l'envie" {emotion=envy}  subj:subject  (envers:auxiliary)  :: undenied
-verb éprouver "pas d'envie" {emotion=envy}  subj:subject  adv:"ne"  (envers:auxiliary)  :: denied
+verb envier {emotion=envy}  subj:subject  obj:auxiliary
+verb éprouver "de le envie" {emotion=envy}  subj:subject  (envers:auxiliary)  :: parse-only
 verb éprouver "de la rancœur" {emotion=rancour}  subj:subject  (envers:auxiliary)  :: undenied
 verb éprouver "pas de rancœur" {emotion=rancour}  subj:subject  adv:"ne"  (envers:auxiliary)  :: denied
 verb avoir "du dégoût" {emotion=disgust}  subj:subject  (pour:auxiliary)  :: undenied
@@ -140,14 +118,12 @@ verb éprouver "du mépris" {emotion=contempt}  subj:subject  (pour:auxiliary)  
 verb éprouver "pas de mépris" {emotion=contempt}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
 verb avoir "de la compassion" {emotion=sympathy}  subj:subject  (pour:auxiliary)  :: undenied
 verb avoir "pas de compassion" {emotion=sympathy}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
-verb avoir "honte" {emotion=shame}  subj:subject  (de:auxiliary)  :: undenied
-verb avoir "pas honte" {emotion=shame}  subj:subject  adv:"ne"  (de:auxiliary)  :: denied
+verb avoir "honte" {emotion=shame}  subj:subject  (de:auxiliary)
 verb éprouver "des regrets" {emotion=regret}  subj:subject  (pour:auxiliary)  :: undenied
 verb éprouver "pas de regrets" {emotion=regret}  subj:subject  adv:"ne"  (pour:auxiliary)  :: denied
 verb avoir "des remords" {emotion=remorse}  subj:subject  (envers:auxiliary)  :: undenied
 verb avoir "pas de remords" {emotion=remorse}  subj:subject  adv:"ne"  (envers:auxiliary)  :: denied
-verb languir {emotion=pining}  subj:subject  après:auxiliary  :: undenied
-verb languir "pas" {emotion=pining}  subj:subject  adv:"ne"  après:auxiliary  :: denied
+verb languir {emotion=pining}  subj:subject  après:auxiliary
 verb avoir "du goût" {interest}  subj:subject  pour:target:KIND/domain  :: undenied
 verb avoir "pas de goût" {interest}  subj:subject  adv:"ne"  pour:target:KIND/domain  :: denied
 verb pleurer {emotion=grief}  subj:subject  obj:auxiliary  :: parse-only
@@ -159,126 +135,105 @@ pred "[fier|fière]" {emotion=pride}  subj:subject  de:auxiliary  :: parse-only
 pred "[inquiet|inquiète]" {emotion=anxiety}  subj:subject  (pour:auxiliary)  :: parse-only
 
 ; What he is.
-pred "" {nationality}  subj:subject  obj:target:KIND/nationality  :: undenied
-verb être "pas" {nationality}  subj:subject  adv:"ne"  obj:target:KIND/nationality  :: denied
-pred "" {height}  subj:subject  obj:target:KIND/height  :: undenied
-verb être "pas" {height}  subj:subject  adv:"ne"  obj:target:KIND/height  :: denied
-pred "" {girth}  subj:subject  obj:target:KIND/girth  :: undenied
-verb être "pas" {girth}  subj:subject  adv:"ne"  obj:target:KIND/girth  :: denied
-pred "" {appearance}  subj:subject  obj:target:KIND/appearance  :: undenied
-verb être "pas" {appearance}  subj:subject  adv:"ne"  obj:target:KIND/appearance  :: denied
-pred "" {alertness}  subj:subject  obj:target:KIND/alertness  :: undenied
-verb être "pas" {alertness}  subj:subject  adv:"ne"  obj:target:KIND/alertness  :: denied
-pred "" {health-situation}  subj:subject  obj:target:KIND/health-situation  :: undenied
-verb être "pas" {health-situation}  subj:subject  adv:"ne"  obj:target:KIND/health-situation  :: denied
-pred "de la classe" {class-situation}  subj:subject  obj:target:KIND/class-situation  :: undenied
-verb être "pas de la classe" {class-situation}  subj:subject  adv:"ne"  obj:target:KIND/class-situation  :: denied
-verb marcher {gait}  subj:subject  obj:target:KIND/gait  :: undenied
-verb marcher "pas" {gait}  subj:subject  adv:"ne"  obj:target:KIND/gait  :: denied
-verb avoir {age}  subj:subject  obj:target:NUM  tail:"ans"  :: undenied
-verb avoir "pas" {age}  subj:subject  adv:"ne"  obj:target:NUM  tail:"ans"  :: denied
-pred "en vie" {condition=alive}  subj:subject  :: undenied
-verb être "pas en vie" {condition=alive}  subj:subject  adv:"ne"  :: denied
-verb avoir-pc "quitté ce monde" {condition=dead}  subj:subject  :: undenied present
-verb avoir-pc "pas quitté ce monde" {condition=dead}  subj:subject  adv:"ne"  :: denied present
+pred "" {nationality}  subj:subject  obj:target:KIND/nationality
+pred "" {height}  subj:subject  obj:target:KIND/height
+pred "" {girth}  subj:subject  obj:target:KIND/girth
+pred "" {appearance}  subj:subject  obj:target:KIND/appearance
+pred "" {alertness}  subj:subject  obj:target:KIND/alertness
+pred "" {health-situation}  subj:subject  obj:target:KIND/health-situation
+pred "de la classe" {class-situation}  subj:subject  obj:target:KIND/class-situation
+verb marcher {gait}  subj:subject  obj:target:KIND/gait
+verb avoir {age}  subj:subject  obj:target:NUM  tail:"ans"
+pred "en vie" {condition=alive}  subj:subject
+verb avoir-pc "quitté ce monde" {condition=dead}  subj:subject  :: present
 pred "[mort|morte|décédé|décédée]" {condition=dead}  subj:subject  :: parse-only
-pred "un homme" {gender=male}  subj:subject  :: undenied
-verb être "pas un homme" {gender=male}  subj:subject  adv:"ne"  :: denied
-pred "une femme" {gender=female}  subj:subject  :: undenied
-verb être "pas une femme" {gender=female}  subj:subject  adv:"ne"  :: denied
-verb habiter {home}  subj:subject  obj:target  :: undenied unasked
-verb habiter "pas" {home}  subj:subject  adv:"ne"  obj:target  :: denied unasked
-pred "" {be=_}  subj:subject  obj:place:AT-PLACE  :: undenied unasked
-verb être "pas" {be=_}  subj:subject  adv:"ne"  obj:place:AT-PLACE  :: denied unasked
+pred "un homme" {gender=male}  subj:subject
+pred "une femme" {gender=female}  subj:subject
+verb habiter {home}  subj:subject  obj:target  :: unasked
+pred "" {be=_}  subj:subject  obj:place:AT-PLACE  :: unasked
 
 ; Asked by the asked slot's own word: "où est-ce que vous habitez", "quel âge a Tom".
 verb habiter {home}  subj:subject  obj:target?où
 verb avoir {age}  subj:subject  obj:target?"quel âge"
-verb venir {nationality}  subj:subject  obj:target?"d'où"
+verb venir {nationality}  subj:subject  obj:target?"de où"
 verb être-pc "né" {birth-date}  subj:subject  obj:target?quand  :: now
 verb être-pc "mort" {death-date}  subj:subject  obj:target?quand  :: now
 verb faire "value (what-job subject)"  subj:subject  obj:target?que  obj2:"dans la vie"  :: present
 
 ; Deeds: the bare verb of an act going on or yet to do, and the passé composé of one done.
-verb tuer {kill}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "tué" {kill}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas tué" {kill}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais tué" {kill=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb allumer {LIGHT}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "allumé" {LIGHT}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas allumé" {LIGHT}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais allumé" {LIGHT=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb ouvrir {OPEN}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "ouvert" {OPEN}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas ouvert" {OPEN}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais ouvert" {OPEN=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb fermer {CLOSE}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "fermé" {CLOSE}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas fermé" {CLOSE}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais fermé" {CLOSE=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb payer {pay}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "payé" {pay}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas payé" {pay}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais payé" {pay=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb démasquer {expose}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "démasqué" {expose}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas démasqué" {expose}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais démasqué" {expose=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb étrangler {strangle}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "étranglé" {strangle}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas étranglé" {strangle}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais étranglé" {strangle=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb abattre {shoot}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "abattu" {shoot}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas abattu" {shoot}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais abattu" {shoot=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb soudoyer {bribe}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "soudoyé" {bribe}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas soudoyé" {bribe}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais soudoyé" {bribe=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb contraindre {coerce}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "contraint" {coerce}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas contraint" {coerce}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais contraint" {coerce=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb dénoncer {denounce}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "dénoncé" {denounce}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas dénoncé" {denounce}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais dénoncé" {denounce=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb humilier {humiliate}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "humilié" {humiliate}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas humilié" {humiliate}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais humilié" {humiliate=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb blesser {hurt}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "blessé" {hurt}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas blessé" {hurt}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais blessé" {hurt=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb séduire {seduce}  subj:subject  obj:target  :: deed present undenied unasked
-verb avoir-pc "séduit" {seduce}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "pas séduit" {seduce}  subj:subject  adv:"ne"  obj:target  :: deed past denied
-verb avoir-pc "jamais séduit" {seduce=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied
-verb écrire {WRITE}  subj:subject  (obj:target)  :: deed present undenied unasked
-verb avoir-pc "écrit" {WRITE}  subj:subject  (obj:target)  :: deed past undenied
-verb avoir-pc "pas écrit" {WRITE}  subj:subject  adv:"ne"  (obj:target)  :: deed past denied
-verb lire {READ}  subj:subject  (obj:target)  :: deed present undenied
-verb avoir-pc "lu" {READ}  subj:subject  (obj:target)  :: deed past undenied
-verb avoir-pc "pas lu" {READ}  subj:subject  adv:"ne"  (obj:target)  :: deed past denied
-verb boire {DRINK}  subj:subject  (obj:target)  :: deed present undenied unasked
-verb avoir-pc "bu" {DRINK}  subj:subject  (obj:target)  :: deed past undenied
-verb avoir-pc "pas bu" {DRINK}  subj:subject  adv:"ne"  (obj:target)  :: deed past denied
-verb manger {EAT}  subj:subject  (obj:target)  :: deed present undenied unasked
-verb avoir-pc "mangé" {EAT}  subj:subject  (obj:target)  :: deed past undenied
-verb avoir-pc "pas mangé" {EAT}  subj:subject  adv:"ne"  (obj:target)  :: deed past denied
-verb voler {steal}  subj:subject  (obj:auxiliary)  à:target  :: deed present undenied unasked
-verb avoir-pc "volé" {steal}  subj:subject  (obj:auxiliary)  à:target  :: deed past undenied
-verb avoir-pc "pas volé" {steal}  subj:subject  adv:"ne"  (obj:auxiliary)  à:target  :: deed past denied
-verb avoir-pc "rendu l'âme" {DIE}  subj:subject  :: deed past unsaid-target
-verb avoir "l'intention" {intent}  subj:subject  de:target:INF  :: undenied unasked
-verb avoir "pas l'intention" {intent}  subj:subject  adv:"ne"  de:target:INF  :: denied unasked
+verb tuer {kill}  subj:subject  obj:target  :: deed present
+verb avoir-pc "tué" {kill}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais tué" {kill=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "tué" {kill=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb allumer "le réverbère" {LIGHT}  subj:subject  obj:place:FROM  unsaid:target  :: deed present realize-only unasked
+verb allumer {LIGHT}  subj:subject  obj:target  :: deed present
+verb avoir-pc "allumé" {LIGHT}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais rien allumé" {LIGHT=?}  subj:subject  adv:"ne"  :: deed past denied realize-only
+verb avoir-pc "rien allumé" {LIGHT=?}  subj:subject  :: deed past untold unasked
+verb ouvrir {OPEN}  subj:subject  obj:target  :: deed present
+verb avoir-pc "ouvert" {OPEN}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais rien ouvert" {OPEN=?}  subj:subject  adv:"ne"  :: deed past denied realize-only
+verb avoir-pc "rien ouvert" {OPEN=?}  subj:subject  :: deed past untold unasked
+verb fermer {CLOSE}  subj:subject  obj:target  :: deed present
+verb avoir-pc "fermé" {CLOSE}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais rien fermé" {CLOSE=?}  subj:subject  adv:"ne"  :: deed past denied realize-only
+verb avoir-pc "rien fermé" {CLOSE=?}  subj:subject  :: deed past untold unasked
+verb payer {pay}  subj:subject  obj:target  :: deed present
+verb avoir-pc "payé" {pay}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais payé" {pay=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "payé" {pay=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb démasquer {expose}  subj:subject  obj:target  :: deed present
+verb avoir-pc "démasqué" {expose}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais démasqué" {expose=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "démasqué" {expose=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb étrangler {strangle}  subj:subject  obj:target  :: deed present
+verb avoir-pc "étranglé" {strangle}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais étranglé" {strangle=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "étranglé" {strangle=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb abattre {shoot}  subj:subject  obj:target  :: deed present
+verb avoir-pc "abattu" {shoot}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais abattu" {shoot=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "abattu" {shoot=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb soudoyer {bribe}  subj:subject  obj:target  :: deed present
+verb avoir-pc "soudoyé" {bribe}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais soudoyé" {bribe=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "soudoyé" {bribe=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb contraindre {coerce}  subj:subject  obj:target  :: deed present
+verb avoir-pc "contraint" {coerce}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais contraint" {coerce=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "contraint" {coerce=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb dénoncer {denounce}  subj:subject  obj:target  :: deed present
+verb avoir-pc "dénoncé" {denounce}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais dénoncé" {denounce=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "dénoncé" {denounce=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb humilier {humiliate}  subj:subject  obj:target  :: deed present
+verb avoir-pc "humilié" {humiliate}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais humilié" {humiliate=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "humilié" {humiliate=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb blesser {hurt}  subj:subject  obj:target  :: deed present
+verb avoir-pc "blessé" {hurt}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais blessé" {hurt=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "blessé" {hurt=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb séduire {seduce}  subj:subject  obj:target  :: deed present
+verb avoir-pc "séduit" {seduce}  subj:subject  obj:target  :: deed past
+verb avoir-pc "jamais séduit" {seduce=?}  subj:subject  adv:"ne"  obj:"personne"  :: deed past denied realize-only
+verb avoir-pc "séduit" {seduce=?}  subj:subject  obj:"personne"  :: deed past untold unasked
+verb écrire {WRITE}  subj:subject  (obj:target)  :: deed present
+verb avoir-pc "écrit" {WRITE}  subj:subject  (obj:target)  :: deed past
+verb lire {READ}  subj:subject  (obj:target)  :: deed present
+verb avoir-pc "lu" {READ}  subj:subject  (obj:target)  :: deed past
+verb boire {DRINK}  subj:subject  (obj:target)  :: deed present
+verb avoir-pc "bu" {DRINK}  subj:subject  (obj:target)  :: deed past
+verb manger {EAT}  subj:subject  (obj:target)  :: deed present
+verb avoir-pc "mangé" {EAT}  subj:subject  (obj:target)  :: deed past
+verb voler {steal}  subj:subject  (obj:auxiliary)  à:target  :: deed present
+verb avoir-pc "volé" {steal}  subj:subject  (obj:auxiliary)  à:target  :: deed past
+verb avoir-pc "rendu le âme" {DIE}  subj:subject  :: deed past unsaid-target
+verb avoir "le intention" {intent}  subj:subject  de:target:INF  :: unasked
 
 ; A man come upon, and the walks a man is seen on.
-verb avoir-pc "trouvé" {DISCOVER}  subj:subject  obj:target  :: deed past undenied
-verb avoir-pc "découvert" {DISCOVER}  subj:subject  obj:target  :: deed past undenied elaborated
-verb avoir-pc "pas trouvé" {DISCOVER}  subj:subject  adv:"ne"  obj:target  :: deed past denied
+verb avoir-pc "trouvé" {DISCOVER}  subj:subject  obj:target  :: deed past
+verb avoir-pc "découvert" {DISCOVER}  subj:subject  obj:target  :: deed past elaborated
 verb y-avoir {DISCOVER}  subj:"il y"  obj:target  unsaid:subject  :: deed past realize-only colloquial
 verb sortir {WALK}  subj:subject  obj:place:FROM  obj2:"pour gagner"  obj3:target:ROUTE  :: realize-only
 verb sortir {WALK}  subj:subject  obj:place:FROM  obj2:"pour filer dans"  obj3:target:ROUTE  :: realize-only colloquial
@@ -288,130 +243,173 @@ verb prendre {WALK}  subj:subject  obj:target:OUT-OF  unsaid:place:ROUTE  :: rea
 verb sortir {go-to}  subj:subject  obj:place:FROM  :: realize-only
 verb surgir {go-to}  subj:subject  obj:place:FROM  :: realize-only elaborated
 verb tourner {go-to}  subj:subject  dans:target:ROUTE  :: realize-only
-verb avoir-pc "voulu parler" {go-to==talk-distance}  subj:subject  avec:target  :: deed past
+verb avoir-pc "abordé" {go-to==talk-distance}  subj:subject  obj:target  :: deed past
+verb remonter {go-to}  subj:subject  obj:place:ROUTE  unsaid:target  :: going realize-only
 verb avoir-pc "pris le chemin" {go-to}  subj:subject  de:target  :: past
 
-; Tasks: an act said in its own words, its target unsaid. Said only, as a deed's own entry reads it.
-verb louer "un bien" {LET}  subj:subject  :: deed present realize-only unsaid-target unasked
+; Tasks: an act said in its own words, its target unsaid: the act going on or yet to do, and the act done.
+verb louer "un bien" {LET}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "loué un bien" {LET}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "accepté une place" {accept-job-offer}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "acheté quelque chose" {acquire}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "postulé à une place" {apply-for}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "arrangé un mariage" {arrange-match}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "assisté à une réception" {attend}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "assisté à la messe" {attend-church-service}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "parié de l'argent" {back}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "rompu avec quelqu'un" {break-off}  subj:subject  :: deed past realize-only unsaid-target
+verb accepter "une place" {accept-job-offer}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "accepté une place" {accept-job-offer}  subj:subject  :: deed past unsaid-target
+verb acheter "quelque chose" {acquire}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "acheté quelque chose" {acquire}  subj:subject  :: deed past unsaid-target
+verb postuler "à une place" {apply-for}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "postulé à une place" {apply-for}  subj:subject  :: deed past unsaid-target
+verb arranger "un mariage" {arrange-match}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "arrangé un mariage" {arrange-match}  subj:subject  :: deed past unsaid-target
+verb assister "à une réception" {attend}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "assisté à une réception" {attend}  subj:subject  :: deed past unsaid-target
+verb assister "à la messe" {attend-church-service}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "assisté à la messe" {attend-church-service}  subj:subject  :: deed past unsaid-target
+verb parier "de le argent" {back}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "parié de le argent" {back}  subj:subject  :: deed past unsaid-target
+verb rompre "avec quelqu'un" {break-off}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "rompu avec quelqu'un" {break-off}  subj:subject  :: deed past unsaid-target
+verb soudoyer "quelqu'un" {bribe}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "soudoyé quelqu'un" {bribe}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "enterré les morts" {bury}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "fait des courses" {buy}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "rapporté des affaires" {carry-home}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "retrouvé quelqu'un" {catch-up}  subj:subject  :: deed past realize-only unsaid-target
+verb enterrer "les morts" {bury}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "enterré les morts" {bury}  subj:subject  :: deed past unsaid-target
+verb faire "des courses" {buy}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "fait des courses" {buy}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "rapporté des affaires" {carry-home}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "retrouvé quelqu'un" {catch-up}  subj:subject  :: deed past unsaid-target
+verb contraindre "quelqu'un" {coerce}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "contraint quelqu'un" {coerce}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "rassemblé les candidatures" {collect-applications}  subj:subject  :: deed past realize-only unsaid-target
+verb avoir-pc "rassemblé les candidatures" {collect-applications}  subj:subject  :: deed past unsaid-target
 verb avoir-pc "écrit une lettre" {confess-letter}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "cherché à savoir quelque chose" {find-out}  subj:subject  :: deed past realize-only unsaid-target
-verb flirter "avec quelqu'un" {flirt}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb chercher "à savoir quelque chose" {find-out}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "cherché à savoir quelque chose" {find-out}  subj:subject  :: deed past unsaid-target
+verb flirter "avec quelqu'un" {flirt}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "flirté avec quelqu'un" {flirt}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "fait la connaissance de quelqu'un" {get-acquainted}  subj:subject  :: deed past realize-only unsaid-target
-verb chercher "du travail" {get-job}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb faire "la connaissance de quelqu'un" {get-acquainted}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "fait la connaissance de quelqu'un" {get-acquainted}  subj:subject  :: deed past unsaid-target
+verb chercher "du travail" {get-job}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "cherché du travail" {get-job}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "mis un enfant au monde" {give-birth}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "pris des renseignements" {inquire}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "fait des présentations" {introduce}  subj:subject  :: deed past realize-only unsaid-target
+verb mettre "un enfant au monde" {give-birth}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "mis un enfant au monde" {give-birth}  subj:subject  :: deed past unsaid-target
+verb prendre "des renseignements" {inquire}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "pris des renseignements" {inquire}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "fait des présentations" {introduce}  subj:subject  :: deed past unsaid-target
+verb tuer "quelqu'un" {kill}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "tué quelqu'un" {kill}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "parlé avec quelqu'un" {attend-talk}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "emporté le mort" {convey-corpse}  subj:subject  :: deed past realize-only unsaid-target
-verb traverser {cross}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb avoir-pc "parlé avec quelqu'un" {attend-talk}  subj:subject  :: deed past unsaid-target
+verb emporter "le mort" {convey-corpse}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "emporté le mort" {convey-corpse}  subj:subject  :: deed past unsaid-target
+verb traverser {cross}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "traversé" {cross}  subj:subject  :: deed past unsaid-target
+verb dénoncer "quelqu'un" {denounce}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "dénoncé quelqu'un" {denounce}  subj:subject  :: deed past realize-only unsaid-target
-verb régler "une succession" {disinherit}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb régler "une succession" {disinherit}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "réglé une succession" {disinherit}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "renvoyé un homme" {dismiss}  subj:subject  :: deed past realize-only unsaid-target
-verb divorcer {divorce}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb renvoyer "un homme" {dismiss}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "renvoyé un homme" {dismiss}  subj:subject  :: deed past unsaid-target
+verb divorcer {divorce}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "divorcé" {divorce}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "rédigé un verdict" {draft-verdict}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "mangé" {eat}  subj:subject  :: deed past realize-only unsaid-target
-verb quitter "le pays" {emigrate}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb avoir-pc "rédigé un verdict" {draft-verdict}  subj:subject  :: deed past unsaid-target
+verb manger {eat}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "mangé" {eat}  subj:subject  :: deed past unsaid-target
+verb quitter "le pays" {emigrate}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "quitté le pays" {emigrate}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "gagné l'intérieur" {enter-building}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "franchi la porte" {enter-room}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "franchi une porte" {enter-room-kind}  subj:subject  :: deed past realize-only unsaid-target
+verb avoir-pc "gagné le intérieur" {enter-building}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "franchi la porte" {enter-room}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "franchi une porte" {enter-room-kind}  subj:subject  :: deed past unsaid-target
+verb démasquer "quelqu'un" {expose}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "démasqué quelqu'un" {expose}  subj:subject  :: deed past realize-only unsaid-target
-verb prendre "part à une bagarre" {fight}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb prendre "part à une bagarre" {fight}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "pris part à une bagarre" {fight}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "cherché un endroit" {find-building}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "cherché quelqu'un" {find-person}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "cherché une pièce" {find-room}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "cherché quelque chose" {find-thing}  subj:subject  :: deed past realize-only unsaid-target
-verb jouer "de l'argent" {gamble}  subj:subject  :: deed present realize-only unsaid-target unasked
-verb avoir-pc "joué de l'argent" {gamble}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "récupéré quelque chose" {get}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "remis quelque chose" {give}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "fait l'aumône à l'église" {give-charity}  subj:subject  :: deed past realize-only unsaid-target
-verb boire "un verre" {go-drink}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb avoir-pc "cherché un endroit" {find-building}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "cherché quelqu'un" {find-person}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "cherché une pièce" {find-room}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "cherché quelque chose" {find-thing}  subj:subject  :: deed past unsaid-target
+verb jouer "de le argent" {gamble}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "joué de le argent" {gamble}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "récupéré quelque chose" {get}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "remis quelque chose" {give}  subj:subject  :: deed past unsaid-target
+verb faire "le aumône à le église" {give-charity}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "fait le aumône à le église" {give-charity}  subj:subject  :: deed past unsaid-target
+verb boire "un verre" {go-drink}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "bu un verre" {go-drink}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "pris la route" {go-to}  subj:subject  :: deed past realize-only unsaid-target
+verb avoir-pc "pris la route" {go-to}  subj:subject  :: deed past unsaid-target
+verb terminer "la journée" {go-to-bed}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "terminé la journée" {go-to-bed}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "salué quelqu'un" {hail}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "embauché un homme" {hire-applicant}  subj:subject  :: deed past realize-only unsaid-target
-verb engager "un assassin" {hire-assassin}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb saluer "quelqu'un" {hail}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "salué quelqu'un" {hail}  subj:subject  :: deed past unsaid-target
+verb embaucher "un homme" {hire-applicant}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "embauché un homme" {hire-applicant}  subj:subject  :: deed past unsaid-target
+verb engager "un assassin" {hire-assassin}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "engagé un assassin" {hire-assassin}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "engagé quelqu'un pour se procurer quelque chose" {hire-procure}  subj:subject  :: deed past realize-only unsaid-target
+verb avoir-pc "engagé quelqu'un pour se procurer quelque chose" {hire-procure}  subj:subject  :: deed past unsaid-target
+verb humilier "quelqu'un" {humiliate}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "humilié quelqu'un" {humiliate}  subj:subject  :: deed past realize-only unsaid-target
+verb blesser "quelqu'un" {hurt}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "blessé quelqu'un" {hurt}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "invité quelqu'un" {invite-guest}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "fait une inscription à l'école" {matriculate}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "ouvert la boutique" {open-till}  subj:subject  :: deed past realize-only unsaid-target
+verb inviter "quelqu'un" {invite-guest}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "invité quelqu'un" {invite-guest}  subj:subject  :: deed past unsaid-target
+verb faire "une inscription à le école" {matriculate}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "fait une inscription à le école" {matriculate}  subj:subject  :: deed past unsaid-target
+verb ouvrir "la boutique" {open-till}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "ouvert la boutique" {open-till}  subj:subject  :: deed past unsaid-target
+verb payer "une dette" {pay}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "payé une dette" {pay}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "organisé une réunion" {plan-occasion}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "mis de l'argent de côté" {pocket-coins}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "affiché une annonce" {post-ad}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "rédigé une candidature" {prepare-application}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "veillé sur le personnel" {promote-staff}  subj:subject  :: deed past realize-only unsaid-target
-verb faire "une demande en mariage" {propose-marriage}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb organiser "une réunion" {plan-occasion}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "organisé une réunion" {plan-occasion}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "mis de le argent de côté" {pocket-coins}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "affiché une annonce" {post-ad}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "rédigé une candidature" {prepare-application}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "veillé sur le personnel" {promote-staff}  subj:subject  :: deed past unsaid-target
+verb faire "une demande en mariage" {propose-marriage}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "fait une demande en mariage" {propose-marriage}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "approvisionné la boutique" {provision}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "rangé quelque chose" {put}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "bricolé à la maison" {putter}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "lu" {read-at}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "lu un papier" {read-doc}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "lu le tableau d'affichage" {read-job-board}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "lu le courrier" {read-mail}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "reçu quelqu'un" {receive}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "recruté du monde" {recruit-staff}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "retiré une annonce" {remove-ad}  subj:subject  :: deed past realize-only unsaid-target
-verb prévenir "la police" {report-crime}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb avoir-pc "approvisionné la boutique" {provision}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "rangé quelque chose" {put}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "bricolé à la maison" {putter}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "lu" {read-at}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "lu un papier" {read-doc}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "lu le tableau de affichage" {read-job-board}  subj:subject  :: deed past unsaid-target
+verb lire "le courrier" {read-mail}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "lu le courrier" {read-mail}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "reçu quelqu'un" {receive}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "recruté du monde" {recruit-staff}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "retiré une annonce" {remove-ad}  subj:subject  :: deed past unsaid-target
+verb prévenir "la police" {report-crime}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "prévenu la police" {report-crime}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "répondu à quelqu'un" {respond}  subj:subject  :: deed past realize-only unsaid-target
-verb prendre "du repos" {rest}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb avoir-pc "répondu à quelqu'un" {respond}  subj:subject  :: deed past unsaid-target
+verb prendre "du repos" {rest}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "pris du repos" {rest}  subj:subject  :: deed past unsaid-target
-verb cesser "de travailler" {retire}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb cesser "de travailler" {retire}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "cessé de travailler" {retire}  subj:subject  :: deed past unsaid-target
-verb prendre "congé" {say-goodbye}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb prendre "congé" {say-goodbye}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "pris congé" {say-goodbye}  subj:subject  :: deed past unsaid-target
+verb séduire "quelqu'un" {seduce}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "séduit quelqu'un" {seduce}  subj:subject  :: deed past realize-only unsaid-target
-verb demander "un prêt" {seek-loan}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb demander "un prêt" {seek-loan}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "demandé un prêt" {seek-loan}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "posté une lettre" {send-mail}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "tenu la maison" {set-mealtimes}  subj:subject  :: deed past realize-only unsaid-target
+verb poster "une lettre" {send-mail}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "posté une lettre" {send-mail}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "tenu la maison" {set-mealtimes}  subj:subject  :: deed past unsaid-target
+verb tirer "sur quelqu'un" {shoot}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "tiré sur quelqu'un" {shoot}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "échangé quelques mots" {smalltalk}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "pris soin d'un protégé" {sponsor}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "feuilleté des papiers" {stack-browse}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "pris des papiers" {stack-take}  subj:subject  :: deed past realize-only unsaid-target
+verb échanger "quelques mots" {smalltalk}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "échangé quelques mots" {smalltalk}  subj:subject  :: deed past unsaid-target
+verb prendre "soin de un protégé" {sponsor}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "pris soin de un protégé" {sponsor}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "feuilleté des papiers" {stack-browse}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "pris des papiers" {stack-take}  subj:subject  :: deed past unsaid-target
+verb voler "quelque chose" {steal}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "volé quelque chose" {steal}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "rempli le garde-manger" {stock-larder}  subj:subject  :: deed past realize-only unsaid-target
+verb avoir-pc "rempli le garde-manger" {stock-larder}  subj:subject  :: deed past unsaid-target
+verb étrangler "quelqu'un" {strangle}  subj:subject  :: deed present realize-only unsaid-target unasked
 verb avoir-pc "étranglé quelqu'un" {strangle}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "pris quelque chose" {take}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "pris les candidatures" {take-applications}  subj:subject  :: deed past realize-only unsaid-target
-verb prendre "un amant" {take-lover}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb avoir-pc "pris quelque chose" {take}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "pris les candidatures" {take-applications}  subj:subject  :: deed past unsaid-target
+verb prendre "un amant" {take-lover}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "pris un amant" {take-lover}  subj:subject  :: deed past unsaid-target
-verb avoir-pc "pris le courrier" {take-my-letters}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "fait l'inventaire" {take-stock}  subj:subject  :: deed past realize-only unsaid-target
+verb avoir-pc "pris le courrier" {take-my-letters}  subj:subject  :: deed past unsaid-target
+verb avoir-pc "fait le inventaire" {take-stock}  subj:subject  :: deed past unsaid-target
 verb avoir-pc "parlé avec quelqu'un" {take-up}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "fait circuler des nouvelles" {tell-gossip}  subj:subject  :: deed past realize-only unsaid-target
+verb faire "circuler des nouvelles" {tell-gossip}  subj:subject  :: deed present unsaid-target unasked
+verb avoir-pc "fait circuler des nouvelles" {tell-gossip}  subj:subject  :: deed past unsaid-target
 verb avoir-pc "parlé avec quelqu'un" {turn-down}  subj:subject  :: deed past realize-only unsaid-target
-verb avoir-pc "sorti de l'argent" {unpocket-coins}  subj:subject  :: deed past realize-only unsaid-target
-verb faire "une promenade" {wander}  subj:subject  :: deed present realize-only unsaid-target unasked
+verb avoir-pc "sorti de le argent" {unpocket-coins}  subj:subject  :: deed past unsaid-target
+verb faire "une promenade" {wander}  subj:subject  :: deed present unsaid-target unasked
 verb avoir-pc "fait une promenade" {wander}  subj:subject  :: deed past unsaid-target

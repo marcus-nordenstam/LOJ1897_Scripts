@@ -12,7 +12,7 @@
 (formulaic urgent-response)
 :: realize-only
 .
-"qu'y a-t-il"
+"que y a-t-il"
 (formulaic urgent-response)
 :: parse-only
 .
@@ -82,11 +82,11 @@
 (formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only
 .
-"je m'appelle $name(PNAME)"
+"je me appelle $name(PNAME)"
 (formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only
 .
-"je m'appelle $name(PNAME)"
+"je me appelle $name(PNAME)"
 (formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only courteous
 .
@@ -108,20 +108,20 @@
 .
 
 
-"personne ++. Je n'ai vu que $who(NP)"
+"personne ++. Je ne ai vu que $who(NP)"
 (formulaic none-else $who(NP))
 :: realize-only
 .
-"personne d'autre ++. Seulement $who(NP)"
+"personne de autre ++. Seulement $who(NP)"
 (formulaic none-else $who(NP))
 :: realize-only terse
 .
 
-"la lumière était $light(KIND) ++, mais je l'ai bien vu : $look(ST) ++. Et $unsure(ST) ++, il me semble"
+"la lumière était $light(KIND) ++, mais je le ai bien vu : $look(ST) ++. Et $unsure(ST) ++, il me semble"
 (formulaic made-out $light(KIND) $look(ST) $unsure(ST))
 :: realize-only
 .
-"la lumière était $light(KIND) ++, mais je l'ai bien vu : $look(ST)"
+"la lumière était $light(KIND) ++, mais je le ai bien vu : $look(ST)"
 (formulaic made-out $light(KIND) $look(ST))
 :: realize-only
 .

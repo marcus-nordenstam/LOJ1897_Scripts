@@ -1,10 +1,3 @@
-:PASSIVE-PNAME-REL
-"名字 叫"               /pres name              .
-"名字 曾 叫"            /past name              .
-
-:PASSIVE-NUM-REL
-"是"                    /past age               .
-
 :RELP
 "兄弟姐妹"              sibling                 .
 "父母"                  parent                  .

@@ -1,14 +1,12 @@
-; Statements.mgr - Thai-pack content relation templates.
+; Statements.mgr - Thai-pack statements no clause rule says (syntax.mrule, lexicon.mlex).
 ;
-; Thai is SVO and does not inflect: the copulas are เป็น (is a X), คือ (is Y) and อยู่
-; (is at), and tense and aspect are said by particles the productions write (กำลัง, แล้ว).
 ; The polite particle (ครับ / ค่ะ) follows the speaker's sex and rides the vocative
 ; decoration (decorations.mdec), never a production.
 
 :ST
 
 "$pname(PNAME)"
-{$sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
+{$sub-np(NP) /ever name $pname(PNAME)}
 :: intro realize-only
 .
 
@@ -28,121 +26,13 @@
 @false
 .
 
-"$sub-np(NP) อายุ $num(NUM) ปี"
-{$sub-np(NP) /pres age $num(NUM)}
-.
-
-"$sub-np(NP) เป็น คน $kind(KIND|/(isa nationality))"
-{$sub-np(NP) /pres nationality $kind(KIND|/(isa nationality))}
-.
-
-"$sub-np(NP) เป็น คน $kind(KIND|/(isa class-situation))"
-{$sub-np(NP) /pres class-situation $kind(KIND|/(isa class-situation))}
-.
-
-"$sub-np(NP) ทำงาน เป็น $kind(KIND|/(isa job))"
-{$sub-np(NP) /pres job $kind(KIND|/(isa job))}
-.
-
-" แม่ ของ $sub-np(NP) $verb(VERB|คือ) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|คือ)) mother $value(NP)} .
-" พ่อ ของ $sub-np(NP) $verb(VERB|คือ) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|คือ)) father $value(NP)} .
-" พ่อแม่ ของ $sub-np(NP) คือ $value(NP) "
-{$sub-np(NP) /pres parent $value(NP)} .
-" พี่น้อง ของ $sub-np(NP) คือ $value(NP) "
-{$sub-np(NP) /pres sibling $value(NP)} .
-" ลูก ของ $sub-np(NP) คือ $value(NP) "
-{$sub-np(NP) /pres child $value(NP)} .
-" คู่สมรส ของ $sub-np(NP) คือ $value(NP) "
-{$sub-np(NP) /pres spouse $value(NP)} .
-" เพื่อน ของ $sub-np(NP) คือ $value(NP) "
-{$sub-np(NP) /pres friend $value(NP)} .
-" บ้าน ของ $sub-np(NP) คือ $value(NP) "
-{$sub-np(NP) /pres home $value(NP)} .
-
-" $sub-np(NP) $verb(VERB|รัก) $value(NP) "
-{$sub-np(NP) /(riders $verb(VERB|รัก)) love $value(NP)} .
-
-" $sub-np(NP) ชอบ $value(NP) "
-{$sub-np(NP) /pres emotion affection $value(NP)} .
-" $sub-np(NP) ดีใจ ที่ มี $value(NP) "
-{$sub-np(NP) /pres emotion joy $value(NP)} .
-" $sub-np(NP) ดีใจ "
-{$sub-np(NP) /pres emotion joy} .
-" $sub-np(NP) เสียใจ เรื่อง $value(NP) "
-{$sub-np(NP) /pres emotion grief $value(NP)} .
-" $sub-np(NP) เสียใจ "
-{$sub-np(NP) /pres emotion grief} .
-" $sub-np(NP) โกรธ $value(NP) "
-{$sub-np(NP) /pres emotion anger $value(NP)} .
-" $sub-np(NP) โกรธ "
-{$sub-np(NP) /pres emotion anger} .
-" $sub-np(NP) กลัว $value(NP) "
-{$sub-np(NP) /pres emotion fear $value(NP)} .
-" $sub-np(NP) กลัว "
-{$sub-np(NP) /pres emotion fear} .
-
-" $sub-np(NP) สนใจ $kind(KIND|/(isa domain)) "
-{$sub-np(NP) /pres interest $kind(KIND|/(isa domain))} .
-
-" $rel(REL) ของ $my(PRONOUN) $verb(VERB|คือ) $value(NP) "
-{$my(PRONOUN) /(riders $verb(VERB|คือ)) $rel(REL) $value(NP)}
-.
-
-" $sub-np(NP) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME) "
-{$sub-np(NP)      $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)} .
-
 "$form(FORM)"
 $form(FORM)
 .
 
-" $sub-np(NP) $verb(VERB|เจอ) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|เจอ)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|เจอ) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|เจอ)) DISCOVER $obj(NP)}
-:: realize-only
-.
-" $verb(VERB|มี) $obj(NP) อยู่ $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|มี)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
+" มี $obj(NP) อยู่ $where(AT-PLACE) "
+{$sub-np(NP) /past DISCOVER $obj(NP) /(at $where(AT-PLACE))}
 :: realize-only colloquial
-.
-" $sub-np(NP) ไป $verb(VERB|เจอ) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|เจอ)) DISCOVER $obj(NP)}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|พบ) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|พบ)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only elaborated
-.
-" $sub-np(NP) $verb(VERB|พบ) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|พบ)) DISCOVER $obj(NP)}
-:: realize-only elaborated
-.
-
-" $sub-np(NP) $verb(VERB|จุด) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) LIGHT $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|จุด) $obj(NP) "
-{$sub-np(NP) LIGHT $obj(NP)}
-:: realize-only
-.
-
-"$sub-np(NP) $verb(VERB|ตัว) $height(KIND|/(isa height))"
-{$sub-np(NP) /(riders $verb(VERB|ตัว)) height $height(KIND|/(isa height))}
-:: realize-only
-.
-"$sub-np(NP) $verb(VERB|เดิน) $gait(KIND|/(isa gait))"
-{$sub-np(NP) /(riders $verb(VERB|เดิน)) gait $gait(KIND|/(isa gait))}
-:: realize-only
-.
-
-" $sub-np(NP) กำลัง เดิน ขึ้น ไป ตาม $route(ROUTE) ไป ที่ $dest(NP) "
-{$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))}
-:: realize-only progressive
 .
 " $act(ST) $first(SCENE) "
 (formulaic with-scene $act(ST) $first(SCENE))
@@ -152,92 +42,15 @@ $form(FORM)
 (formulaic with-scene $act(ST) $first(SCENE) $second(SCENE))
 :: realize-only
 .
-" $sub-np(NP) กำลัง เดิน ขึ้น ไป ตาม $route(ROUTE) เพื่อ ไป $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
-:: realize-only progressive
-.
-" $sub-np(NP) ไป ที่ $dest(NP) เพื่อ $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
+" $walk(ST) เพื่อ $act(INF) "
+(formulaic in-order-to $walk(ST) $act(INF))
 :: realize-only
 .
-" $sub-np(NP) มา ที่ นี่ ที่ $dest(NP) เพื่อ $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
+" $walk(ST) เพื่อ $purpose(PURPOSE) "
+(formulaic in-order-to $walk(ST) $purpose(PURPOSE))
 :: realize-only
 .
 " จาก นั้น $next(ST) "
 (formulaic then $next(ST))
 :: realize-only
-.
-" $sub-np(NP) $verb(VERB|เดิน) ออก มา จาก $from(OUT-OF) มา ยัง $dest(ROUTE) "
-{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|ก้าว) ออก มา จาก $from(OUT-OF) มา ยัง $dest(ROUTE) "
-{$sub-np(NP) /past WALK $dest(ROUTE) /(at $from(OUT-OF))}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|เลี้ยว) เข้า $dest(ON-WAY) ไป "
-{$sub-np(NP) /past WALK $dest(ON-WAY) /(at $from(ROUTE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|เดิน) เข้า ไป ใน $dest(OUT-OF) "
-{$sub-np(NP) /past WALK $dest(OUT-OF) /(at $from(ROUTE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|เดิน) ออก มา จาก $from(OUT-OF) "
-{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|ก้าว) ออก มา จาก $from(OUT-OF) "
-{$sub-np(NP) /past go-to @nothing /(at $from(OUT-OF))}
-:: realize-only colloquial
-.
-" $sub-np(NP) $verb(VERB|เลี้ยว) เข้า $dest(ROUTE) ไป "
-{$sub-np(NP) /past go-to $dest(ROUTE)}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|กลับ) บ้าน "
-{$sub-np(NP) /past go-to (o {?_I /pres home @o})}
-:: realize-only
-.
-" $sub-np(NP) ไป $dest(NP) "
-{$sub-np(NP) /past go-to $dest(NP)}
-:: realize-only
-.
-" $sub-np(NP) $act(DONE-TASK) $where(AT-PLACE) "
-{$sub-np(NP) /past $act(DONE-TASK) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $act(DONE-TASK) "
-{$sub-np(NP) /past $act(DONE-TASK)}
-:: realize-only
-.
-
-"เป็น $kind(KIND) ประจำ $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only
-.
-"เป็น $kind(KIND) ประจำ $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only familiar
-.
-"เป็น $kind(KIND) อยู่ ที่ $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only colloquial
-.
-"เป็น $kind(KIND) ประจำ $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only terse
-.
-"ทำงาน เป็น $kind(KIND) ที่ $org(NP)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only elaborated
-.
-"เป็น $kind(KIND)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
-:: realize-only
-.
-"เป็น $kind(KIND)"
-{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
-:: realize-only terse
 .
