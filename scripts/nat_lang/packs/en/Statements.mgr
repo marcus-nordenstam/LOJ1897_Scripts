@@ -106,11 +106,7 @@ $form(FORM)
 ; A man dead, told by his death: "he has died" - die is the act DIE, read by the action lines.
 
 ; A man naming himself: "I am Tom Hale", "they call me Tom Hale", "Tom Hale is my name".
-"[i am|the name is|they call me|people call me|i am called|i go by] $pname(PNAME)"
-{?_I /pres name $pname(PNAME)}
-:: parse-only
-.
-"$pname(PNAME) is my name"
+"[i am|the name is] $pname(PNAME)"
 {?_I /pres name $pname(PNAME)}
 :: parse-only
 .
@@ -192,19 +188,19 @@ $form(FORM)
 .
 ; A walk made to do something, said with what it was for: "I was coming up Bond Street to light Cooper's
 ; Passage", "I went to the Red Lion to buy beer".
+" $walk(ST) to $act(INF) "
+(formulaic in-order-to $walk(ST) {$who(NP) /past $act(INF)})
+:: realize-only
+.
+" $walk(ST) ++, to $purpose(PURPOSE) "
+(formulaic in-order-to $walk(ST) $purpose(PURPOSE))
+:: realize-only
+.
 " $sub-np(NP) $verb(VERB|be) coming up $route(ROUTE) to $purpose(PURPOSE) "
 (formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) /(at $route(ROUTE))} $purpose(PURPOSE))
 :: realize-only progressive
 .
-" $sub-np(NP) $verb(VERB|go) to $dest(NP) to $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP)} $purpose(PURPOSE))
-:: realize-only
-.
 ; A walk up to a man, near enough to talk, made to do something: "I came to see you, to report the crime".
-" $sub-np(NP) $verb(VERB|come) to see $dest(NP) ++, to $purpose(PURPOSE) "
-(formulaic in-order-to {$sub-np(NP) /past go-to $dest(NP) talk-distance} $purpose(PURPOSE))
-:: realize-only
-.
 ; What came after what was told before it: "Then I came to see you".
 " then $next(ST) "
 (formulaic then $next(ST))

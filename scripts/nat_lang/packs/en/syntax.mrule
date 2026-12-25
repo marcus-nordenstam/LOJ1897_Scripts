@@ -52,6 +52,11 @@ ask says-now  "R"  pres=/pres
 ask one       "(o C)"  pres=/pres
 ask act       "A"  pres=/pres
 ask denies-ever  "N"  past=/ever
+; A line that tells more than one content relation at once, the message its entry names: "I saw Tom at
+; the Red Lion" is where he was and that it was seen.
+ask tells  "Q"  pres=/pres  past=/past
+; One said by what a man is to him, where no noun says it: "someone Ada is close to".
+ask someone  "Q"  pres=/pres
 
 ; The class a content relation's place is said in, where a rule writes <at>: "at the Red Lion"; the
 ; one the time a rule's <when> reads is read in: "last night"; and the one a bare kind standing in a
@@ -248,4 +253,9 @@ DEF-NP  Q-NP subj : the #person-noun #who-that <verb:fin> <rest>               =
 
 ; Possessive nouns: the one a man's noun names, "your mother", "Ada Burton's spouse", "his name", held
 ; now - the question's own noun phrases, /known and of any time, are Q-REL-NP's.
+REG-NP  NP subj : the person who <verb:fin> <rest>                                         => one
 REG-NP  POSS obj : <poss> <noun>                                                       => one
+REG-NP  NP none : someone <subj> <be> <pred>                                               => someone
+
+MSG   NP   none : <subj> <verb:fin> <rest>                                 => tells
+MSG   NP   none : <subj> <be> <pred> <rest>                                => tells

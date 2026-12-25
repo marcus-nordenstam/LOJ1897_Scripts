@@ -68,15 +68,7 @@
 ; What another man knows, told by how he came to know it: the line means the hearer's (set-knows ..), as
 ; "Joseph Lane knows that .." does (lexicon.mlex), and names its basis, the perception act the verb says:
 ; "Joseph Lane saw you on the cove path on Sunday evening" - he knows it by his OBSERVE of you there then.
-"$who(NP) $verb(VERB|see) $seen(NP) $where(AT-PLACE) $when(WHEN)"
-(msg (set-knows $who(NP) {$seen(NP) /(riders $verb(VERB|see)) be _ /(at $where(AT-PLACE)) /(during $when(WHEN))}
-                   {$who(NP) /(riders $verb(VERB|see)) OBSERVE $seen(NP) /(at $where(AT-PLACE)) /(during $when(WHEN))}))
-.
 
-"$who(NP) $verb(VERB|see) $seen(NP) $where(AT-PLACE)"
-(msg (set-knows $who(NP) {$seen(NP) /(riders $verb(VERB|see)) be _ /(at $where(AT-PLACE))}
-                   {$who(NP) /(riders $verb(VERB|see)) OBSERVE $seen(NP) /(at $where(AT-PLACE))}))
-.
 
 ; Formulaic phrases
 
@@ -167,9 +159,6 @@ $form(FORM)
 
 ; One there then who never saw another tells the other was not there: "I was at the Red Lion all Sunday
 ; evening and never saw you".
-"$who(NP) $verb(VERB|be) $where(AT-PLACE) $when(WHEN) and never saw $other(NP)"
-(msg {$who(NP) /(riders $verb(VERB|be)) be _ /(at $where(AT-PLACE)) /(during $when(WHEN))} {$other(NP) /(riders $verb(VERB|be)) /not be _ /(at $where(AT-PLACE)) /(during $when(WHEN))})
-.
 
 ; A place he and the asker are both in, said on its own: "here in town", "here".
 "here in town"

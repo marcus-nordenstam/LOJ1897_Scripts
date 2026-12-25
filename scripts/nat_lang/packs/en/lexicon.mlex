@@ -859,8 +859,8 @@ verb wear            {wear}          subj:subject  obj:target:INDEF-KIND  (unsai
 pred ""              {isa}           subj:subject  (obj:"a")  obj2:target:KIND/prop  :: parse-only
 pred ""              {isa}           subj:subject  (obj:"a")  obj2:target:KIND/prop  :: undenied realize-only
 pred ""              {own}           subj:target  obj:subject:NP-OWNER  :: parse-only
-noun home            {home}          subj:subject  obj2:target  :: unasked
-verb live            {home}          subj:subject  at:target  :: parse-only unasked
+noun home            {home}          subj:subject  obj2:target  :: parse-only unasked
+verb live            {home}          subj:subject  at:target  :: unasked
 verb marry           {spouse}        subj:subject  obj2:target  :: now parse-only unasked
 pred called          {calling}       subj:subject  to:target
 pred buried          {condition=buried}  subj:subject
@@ -922,3 +922,14 @@ verb seem "happy"       {emotion=joy}       subj:subject  :: parse-only
 verb seem "afraid"      {emotion=fear}      subj:subject  :: parse-only
 ; A man's post at a house of business: "he is a clerk at the bank".
 pred ""      {job}   subj:subject  obj:target:JOB-AT  :: realize-only
+; What he saw is where another was and that he was seen there; what he saw no one do, that he was not.
+verb see  "tells (msg (set-knows subject {target /(riders tense) be _ /(at place) /(during time)} {subject /(riders tense) OBSERVE target /(at place) /(during time)}))"  subj:subject  obj:target  obj2:place:AT-PLACE  obj3:time:WHEN
+verb see  "tells (msg (set-knows subject {target /(riders tense) be _ /(at place)} {subject /(riders tense) OBSERVE target /(at place)}))"  subj:subject  obj:target  obj2:place:AT-PLACE
+pred ""   "tells (msg {subject /(riders tense) be _ /(at place) /(during time)} {target /(riders tense) /not be _ /(at place) /(during time)})"  subj:subject  obj:place:AT-PLACE  obj2:time:WHEN  obj3:"and never saw"  obj4:target
+; A walk up to a man, near enough to talk.
+verb come "to see"  {go-to==talk-distance}  subj:subject  obj:target  :: deed realize-only
+; What a man is called.
+verb call  {name}  subj:"people"  obj:subject  obj2:target:PNAME  :: parse-only unasked
+verb call  {name}  subj:"they"    obj:subject  obj2:target:PNAME  :: parse-only unasked
+verb go    {name}  subj:subject   by:target:PNAME                 :: parse-only unasked
+pred "close to"  "someone (o {subject /pres close-friend @o})"  subj:subject

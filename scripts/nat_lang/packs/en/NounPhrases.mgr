@@ -136,9 +136,6 @@ _
 .
 
 ; e.g. "someone I am close to"
-"someone $holder(NP) $verb(VERB|be) close to"
-(o {$holder(NP) /pres close-friend @o})
-.
 
 ; A place said by whose it is: "your house", "Bob's house", "your work".
 :JOB-AT
@@ -176,15 +173,6 @@ _
 :REG-NP
 
 ; A man said by what is notable of him, "who is he?" answered: "the person who lives at 3 Mill Lane".
-"the person who lives at $place(NP)"
-(o {@o /pres home $place(NP)})
-.
-"the person who loves $value(NP)"
-(o {@o /pres love $value(NP)})
-.
-"the person who fancies $value(NP)"
-(o {@o /pres fancy $value(NP)})
-.
 
 ; A letter, said by the envelope the speaker holds of it - who wrote it, to whom, and when - as
 ; much of it as he holds.
