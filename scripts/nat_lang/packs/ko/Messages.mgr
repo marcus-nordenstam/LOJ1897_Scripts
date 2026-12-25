@@ -1,23 +1,6 @@
-; Messages - a told time leads its content relation; a content relation of the speaker's own after it drops "저는".
+; Messages - a told time leads its content relation.
 
 :MSG
-
-"$t(NP) 집에 $verb(VERB|가다)"
-(msg $t(NP) {?_I /past go-to (o {?_I /pres home @o})})
-:: realize-only
-.
-"$t(NP) $dest(NP) ++에 $verb(VERB|가다)"
-(msg $t(NP) {?_I /past go-to $dest(NP)})
-:: realize-only
-.
-"$t(NP) $obj(NP) ++{을|를} $verb(VERB|발견하다)"
-(msg $t(NP) {?_I /(riders $verb(VERB|발견하다)) DISCOVER $obj(NP)})
-:: realize-only
-.
-"$t(NP) $act(DONE-TASK)"
-(msg $t(NP) {?_I /past $act(DONE-TASK)})
-:: realize-only
-.
 "$t(NP) $st(ST)"
 (msg $t(NP) $st(ST))
 :: realize-only

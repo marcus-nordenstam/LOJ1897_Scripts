@@ -26,29 +26,13 @@
 (o $kind(KIND))
 .
 
-"제 $rel(REL)"
-(o {?_I /pres $rel(REL) @o})
-.
 
-"당신의 $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
-:: realize-only
-.
-"당신 [의|] $rel(REL)"
-(o {?_you /pres $rel(REL) @o})
-:: parse-only
-.
 
-"$pname(PNAME) ++의 $rel(REL)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
-:: realize-only
-.
-"$pname(PNAME) [의|] $rel(REL)"
-(o {$pname(PNAME) /pres $rel(REL) @o})
-:: parse-only
-.
 
-:NP = VARIABLE|PRONOUN|REG-NP|PLACE-OF|ROOM-OF|PNAME|KIND
+:DEF-NP
+
+:NP = VARIABLE|PRONOUN|REG-NP|DEF-NP|PLACE-OF|PNAME|KIND
+
 
 :NP-PLUR
 "$np(NP)"                                          $np(NP)                                          .
@@ -66,19 +50,8 @@
 (o /known {@o /past name $pname(PNAME)})
 .
 
-"제 $rel(REL)"
-(o /known {?_I /ever $rel(REL) @o})
-.
 
-"당신 [의|] $rel(REL)"
-(o /known {?_you /ever $rel(REL) @o})
-:: parse-only
-.
 
-"$pname(PNAME) [의|] $rel(REL)"
-(o /known {$pname(PNAME) /ever $rel(REL) @o})
-:: parse-only
-.
 
 "그 남자"
 (o /known human {@o /pres gender male})
@@ -92,7 +65,11 @@
 :: parse-only
 .
 
-:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|PNAME
+"$kind(KIND)"
+(o $kind(KIND))
+.
+
+:Q-NP = VARIABLE|PRONOUN|Q-REG-NP|DEF-NP|PNAME
 
 :REG-NP
 
@@ -123,6 +100,66 @@
 "$kind(KIND)"
 $kind(KIND)
 :: realize-only at-hand
+.
+
+
+; A trade as what one works as, 점원으로.
+:JOB-KIND
+
+"$kind(KIND|/(isa job)) ++{으로|로|로}"
+$kind(KIND|/(isa job))
+:: realize-only
+.
+"$kind(KIND|/(isa job)) [으로|로]"
+$kind(KIND|/(isa job))
+:: parse-only
+.
+
+; The possessor of a noun (syntax.mrule's `possessor`), and the one a question asks of.
+:NP-POSS
+
+"제"
+?_I
+.
+"당신의"
+?_you
+.
+"$np(NP) ++의"
+$np(NP)
+:: realize-only
+.
+"$np(NP) [의|]"
+$np(NP)
+:: parse-only
+.
+
+:POSS
+
+"제"
+?_I
+.
+"당신의"
+?_you
+.
+"$np(Q-NP) ++의"
+$np(Q-NP)
+:: realize-only
+.
+"$np(Q-NP) [의|]"
+$np(Q-NP)
+:: parse-only
+.
+
+; A post as the org that keeps it and its trade.
+:JOB-AT
+
+"$org(NP) 소속 $kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+"$kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o job-id ?})
+:: realize-only
 .
 
 :PLACE-OF
@@ -289,6 +326,68 @@ $kind(KIND)
 :: realize-only
 .
 "$town(TOWN) 에"
+(addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing))
+:: parse-only
+.
+
+; Where a deed was done (syntax.mrule's `place AT`).
+:AT
+
+"집에서"
+(o {?_I /pres home @o})
+.
+"일터에서"
+(o {?_I /pres workplace @o})
+.
+"$where(ADDRESS) ++의 $room(KIND) ++에서"
+(addr $where(ADDRESS) /(room $room(KIND)))
+:: realize-only
+.
+"$where(ADDRESS) [의|] $room(KIND) 에서"
+(addr $where(ADDRESS) /(room $room(KIND)))
+:: parse-only
+.
+"$where(ADDRESS) ++에서"
+(addr $where(ADDRESS) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) 에서"
+(addr $where(ADDRESS) /(room @nothing))
+:: parse-only
+.
+"$where(ADDRESS) ++에서"
+(addr $where(ADDRESS) /(place alley) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) ++에서"
+(addr $where(ADDRESS) /(place lane) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) ++에서"
+(addr $where(ADDRESS) /(place passage-way) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) ++에서"
+(addr $where(ADDRESS) /(place road) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) ++에서"
+(addr $where(ADDRESS) /(place street) /(room @nothing))
+:: realize-only
+.
+"$where(ADDRESS) ++에서"
+(addr $where(ADDRESS) /(place row-way) /(room @nothing))
+:: realize-only
+.
+"$street(PNAME) ++에서"
+(addr /(street $street(PNAME)) /(number @nothing) /(place @nothing) /(place-name @nothing) /(room @nothing))
+:: realize-only
+.
+"$town(TOWN) ++에서"
+(addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing))
+:: realize-only
+.
+"$town(TOWN) 에서"
 (addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing))
 :: parse-only
 .

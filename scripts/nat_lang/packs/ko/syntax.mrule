@@ -1,0 +1,92 @@
+; syntax.mrule - the Korean clause rules (format: en/syntax.mrule).
+; The verb stands last and a particle follows what it marks, one the word before it spells written both
+; ways: ++은(는) the subject of a sentence of its own, ++이(가) of a clause inside another. A sentence ends in
+; the polite 해요 form; a question is said by the verb's form before a noun and 건가요, a clause inside another by
+; that form and 건지, which contractions.mcon spells 죽였나요 and 죽였는지. That form is <verb:base> in the
+; present and <verb:part> in the past, which take no tense: so the rules that write it are asked by kinds
+; of one tense each, -now and -ever. A denial is an entry of its own, tagged denied, said by the rules that tell.
+; What a man did himself he says without 저는: the doer unsaid is the speaker.
+
+ask value         value     pres=/pres  past=/ever
+ask value-now     value     pres=/pres
+ask value-ever    value     past=/ever
+ask identify      identify  pres=/pres  past=/ever
+ask identify-now  identify  pres=/pres
+ask identify-ever identify  past=/ever
+ask whether       whether   pres=/pres  past=/ever
+ask whether-now   whether   pres=/pres
+ask whether-ever  whether   past=/ever
+ask when          "(when-began E ?_I @false)"  past=/ever
+ask when-ever     "(when-began E ?_I @false)"  past=/ever
+ask last-ever     "(when-began E ?_I @true)"   past=/ever
+ask says          "R"  pres=/pres  past=/past
+ask says-now      "R"  pres=/pres
+ask says-past     "R"  past=/past
+ask denies        "N"  pres=/pres  past=/past
+ask denies-now    "N"  pres=/pres
+ask denies-ever   "N"  past=/ever
+ask one-now       "(o C)"  pres=/pres
+ask one-past      "(o C)"  past=/past
+ask act           "A"  pres=/pres
+ask own           "R"  past=/past
+
+place AT
+indefinite SLOT-KIND
+possessor NP NP-POSS
+infinitive INF
+copula 아닌
+unnamed "?_I"
+wh-pp 누구 누구
+
+QSP   Q-NP obj  : <subj> ++은(는) <wh> <rest> <verb:base> 건가요                      => value-now
+QSP   Q-NP obj  : <subj> ++은(는) <wh> <rest> <verb:part> 건가요                      => value-ever
+QSP   Q-NP obj  : <subj> ++은(는) <wh> <rest> <verb:fin>                           => value          :: parse-only
+QSP   POSS  obj  : <poss> <noun> 뭐예요                                              => value-now
+QSP   Q-NP subj : 누가 <rest> <verb:base> 건가요                                      => identify-now
+QSP   Q-NP subj : 누가 <rest> <verb:part> 건가요                                      => identify-ever
+QSP   Q-NP subj : 누가 <rest> <verb:fin>                                           => identify       :: parse-only
+QSP   Q-NP obj  : <subj> ++은(는) <rest:wh> <verb:base> 건가요                        => identify-now
+QSP   Q-NP obj  : <subj> ++은(는) <rest:wh> <verb:part> 건가요                        => identify-ever
+QSP   Q-NP obj  : <subj> ++은(는) <rest:wh> <verb:fin>                             => identify       :: parse-only
+QSP   POSS  obj  : <poss> <noun:REL-DEF> 누구예요                                     => identify-now
+QSP   Q-NP none : <subj> ++은(는) <at> <rest> <verb:base> 건가요                      => whether-now
+QSP   Q-NP none : <subj> ++은(는) <at> <rest> <verb:part> 건가요                      => whether-ever
+QSP   Q-NP none : <subj> ++은(는) <noun:REL-INDEF> 있는 건가요                          => whether-now
+QSP   Q-NP none : <subj> ++은(는) <noun:REL-INDEF> 있었던 건가요                         => whether-ever
+QSP   Q-NP none : <subj> ++은(는) 언제 <at> <rest> <verb:part> 건가요                   => when-ever
+QSP   Q-NP none : <subj> ++은(는) 언제 <at> <rest> <verb:fin>                        => when           :: parse-only
+QSP   Q-NP none : <subj> ++은(는) 마지막으로 언제 <at> <rest> <verb:part> 건가요             => last-ever
+
+EMBQ  Q-NP obj  : <subj> ++이(가) <wh> <rest> <verb:base> 건지                       => value-now
+EMBQ  Q-NP obj  : <subj> ++이(가) <wh> <rest> <verb:part> 건지                       => value-ever
+EMBQ  POSS  obj  : <poss> <noun> 뭔지                                               => value-now
+EMBQ  Q-NP subj : 누가 <rest> <verb:base> 건지                                       => identify-now
+EMBQ  Q-NP subj : 누가 <rest> <verb:part> 건지                                       => identify-ever
+EMBQ  Q-NP obj  : <subj> ++이(가) <rest:wh> <verb:base> 건지                         => identify-now
+EMBQ  Q-NP obj  : <subj> ++이(가) <rest:wh> <verb:part> 건지                         => identify-ever
+EMBQ  POSS  obj  : <poss> <noun:REL-INDEF> 누구인지                                   => identify-now
+EMBQ  Q-NP none : <subj> ++이(가) <at> <rest> <verb:base> 건지                       => whether-now
+EMBQ  Q-NP none : <subj> ++이(가) <at> <rest> <verb:part> 건지                       => whether-ever
+EMBQ  Q-NP none : <subj> ++이(가) 언제 <at> <rest> <verb:part> 건지                    => when-ever
+EMBQ  Q-NP none : <subj> ++이(가) 마지막으로 언제 <at> <rest> <verb:part> 건지              => last-ever
+
+ST    NP none : <subj> ++은(는) <at> <rest> <verb:fin>                           => says
+ST    NP none : <at> <rest> <verb:fin>                                         => own
+ST    NP none : <obj> ++은(는) <poss> <noun:RELP>                                => says-now
+ST    NP none : <obj> ++은(는) <poss> <noun:PASSIVE-REL>                         => says-past
+ST    NP none : <obj> ++은(는) <poss> <noun:REL-INDEF> <be>                      => denies
+ST    NP none : <subj> ++은(는) <noun:REL-INDEF> 없어요                             => denies-now
+ST    NP none : <subj> ++은(는) <rest> <verb:part> 적이 없어요                        => denies-ever
+ST    NP none : <subj> ++은(는) <noun:REL-INDEF> 있었던 적이 없어요                      => denies-ever
+
+INF     NP     none : <rest> <verb:base>                                             => act
+
+DEF-NP  Q-NP  subj : <rest> <verb:base> 그 사람                                        => identify-now
+DEF-NP  Q-NP  subj : <rest> <verb:part> 그 사람                                        => identify-ever
+DEF-NP  Q-NP  obj  : <subj> ++이(가) <rest> <verb:base> 그 사람                          => identify-now
+DEF-NP  Q-NP  obj  : <subj> ++이(가) <rest> <verb:part> 그 사람                          => identify-ever
+REG-NP  POSS   obj  : <poss> <noun>                                                  => one-now
+REG-NP  NP subj : <rest> <verb:base> 사람                                          => one-now
+REG-NP  NP subj : <rest> <verb:part> 사람                                          => one-past
+REG-NP  NP obj  : <subj> ++이(가) <rest> <verb:base> 사람                            => one-now
+REG-NP  NP obj  : <subj> ++이(가) <rest> <verb:part> 사람                            => one-past
