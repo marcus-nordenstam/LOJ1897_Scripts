@@ -45,7 +45,7 @@ $form(FORM)
 (formulaic in-order-to $walk(ST) $purpose(PURPOSE))
 :: realize-only
 .
-" und $next(ST) "
+" dann $next(ST|/v2) "
 (formulaic then $next(ST))
 :: realize-only
 .

@@ -11,7 +11,8 @@ token-space:   " "
 sentence-case: yes
 sentence-end:  "."
 question-end:  "?"
-sequence:      ", und "
+sequence:      ", dann "
+sequence-inverts: yes
 segmented:        no
 name-ending:      s
 name:             "Deutsch"

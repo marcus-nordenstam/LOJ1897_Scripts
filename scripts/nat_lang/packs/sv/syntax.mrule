@@ -66,6 +66,12 @@ ST    NP   none : <obj> <be> inte <poss> <noun>                     => denies
 ST    NP   none : <subj> har <verb:part> <rest>                     => says      :: parse-only
 ST    NP   none : <subj> <verb:fin> aldrig <particle> <rest:any>    => denies-ever
 ST    NP   none : <subj> <be> aldrig <pred> <rest:any>              => denies-ever
+; What follows an adverb is said verb first: "sedan gick jag" (speech.mlang's sequence-inverts).
+ST    NP   none : <verb:fin> <subj> <rest> <at>                     => says      :: inverted
+ST    NP   none : <be> <subj> <pred> <rest> <at>                    => says      :: inverted
+ST    NP   none : <verb:fin> <subj> inte <particle> <rest>          => denies    :: inverted
+ST    NP   none : <be> <subj> inte <pred> <rest>                    => denies    :: inverted
+ST    NP   none : <be> <poss> <noun> <rest>                         => says      :: inverted
 INF   NP   none : <verb:base> <rest> <at>                           => act
 
 DEF-NP  Q-NP obj  : den som <subj> <verb:fin> <rest>                => identify
