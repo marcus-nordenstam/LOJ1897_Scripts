@@ -137,13 +137,38 @@ _
 
 ; e.g. "someone I am close to"
 
-; A place said by whose it is: "your house", "Bob's house", "your work".
+; A post as its trade and the org that keeps it: "a clerk at Smithfield's", "a clerk by Smithfield's" after
+; "employed as"; and a man's own post left bare, "Lamplighter at Port Christie".
 :JOB-AT
 
 "a $kind(KIND|/(isa job)) at $org(NP)"
 (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
 :: realize-only
 .
+"a $kind(KIND|/(isa job))"
+(o $kind(KIND|/(isa job)) {@o job-id ?})
+:: realize-only
+.
+
+:JOB-BY
+
+"a $kind(KIND|/(isa job)) by $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
+.
+
+:POST
+
+"$kind(KIND|/(isa job)) at $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only
+.
+"$kind(KIND|/(isa job))"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+:: realize-only
+.
+
+; A place said by whose it is: "your house", "Bob's house", "your work".
 
 :HOUSE-OF
 

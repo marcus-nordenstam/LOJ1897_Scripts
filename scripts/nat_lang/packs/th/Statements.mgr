@@ -212,3 +212,32 @@ $form(FORM)
 {$sub-np(NP) /past $act(DONE-TASK)}
 :: realize-only
 .
+
+"เป็น $kind(KIND) ประจำ $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only
+.
+"เป็น $kind(KIND) ประจำ $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only familiar
+.
+"เป็น $kind(KIND) อยู่ ที่ $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only colloquial
+.
+"เป็น $kind(KIND) ประจำ $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only terse
+.
+"ทำงาน เป็น $kind(KIND) ที่ $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only elaborated
+.
+"เป็น $kind(KIND)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+:: realize-only
+.
+"เป็น $kind(KIND)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+:: realize-only terse
+.

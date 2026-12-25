@@ -54,8 +54,8 @@
 :: realize-only
 .
 
-"$name(FORM) $job(FORM)"
-(formulaic self-introduction $name(FORM) $job(FORM))
+"$name(FORM) $job(ST)"
+(formulaic self-introduction $name(FORM) $job(ST))
 :: realize-only
 .
 "$name(FORM)"
@@ -84,34 +84,6 @@
 :: realize-only familiar
 .
 
-"เป็น $kind(KIND) ประจำ $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only
-.
-"เป็น $kind(KIND) ประจำ $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only familiar
-.
-"เป็น $kind(KIND) อยู่ ที่ $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only colloquial
-.
-"เป็น $kind(KIND) ประจำ $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only terse
-.
-"ทำงาน เป็น $kind(KIND) ที่ $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only elaborated
-.
-"เป็น $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only
-.
-"เป็น $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only terse
-.
 
 "ไม่ มี ใคร เลย นอก จาก $who(NP)"
 (formulaic none-else $who(NP))

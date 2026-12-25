@@ -281,3 +281,32 @@ $form(FORM)
 {$sub-np(NP) /past $act(DONE-TASK)}
 :: realize-only
 .
+
+"$org(NP) の $kind(KIND) です"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only
+.
+"$org(NP) の $kind(KIND) を して います"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only familiar
+.
+"$org(NP) の $kind(KIND) です"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only colloquial
+.
+"$org(NP) の $kind(KIND)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only terse
+.
+"$org(NP) で $kind(KIND) を して おります"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only elaborated
+.
+"$kind(KIND) です"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+:: realize-only
+.
+"$kind(KIND)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+:: realize-only terse
+.

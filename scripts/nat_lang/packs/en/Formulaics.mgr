@@ -241,9 +241,6 @@
 ; reads as, so this one is said and never read.
 "..."                                                                           (formulaic player-leave-taking) :: realize-only .
 
-
-
-
 ; Leavetaking (initiating)
 ;"Bye"
 "Goodbye"
@@ -273,19 +270,11 @@
 ; Who a man the line introduced is: his name, and the bond he stands in to the speaker or what else tells
 ; who he is - "It's a fellow named Walter Pike, an acquaintance".
 "it's a man named $name(PNAME) ++, a $rel(REL)"
-(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
+(formulaic identify $name(PNAME) {?_I /ever $rel(REL) ?})
 :: realize-only
 .
 "it's a fellow named $name(PNAME) ++, a $rel(REL)"
-(formulaic identify $name(PNAME) {?_I /pres $rel(REL) ?})
-:: realize-only colloquial
-.
-"it's a man named $name(PNAME) ++, a $rel(REL)"
-(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
-:: realize-only
-.
-"it's a fellow named $name(PNAME) ++, a $rel(REL)"
-(formulaic identify $name(PNAME) {?_I /past $rel(REL) ?})
+(formulaic identify $name(PNAME) {?_I /ever $rel(REL) ?})
 :: realize-only colloquial
 .
 "it's a man named $name(PNAME) ++, $who(NP)"
@@ -307,9 +296,18 @@
 
 ; A man says who he is: his name, then the job he holds - "The name's Elias. Elias Pirouet. Lamplighter
 ; at Port Christie." - each said his own way.
-"$name(FORM) ++. $job(FORM)"
-(formulaic self-introduction $name(FORM) $job(FORM))
+"$name(FORM) ++. $job(ST)"
+(formulaic self-introduction $name(FORM) $job(ST))
 :: realize-only
+.
+; The post alone, as a working or a terse man leaves it: "Name's Elias. Lamplighter at Port Christie."
+"$name(FORM) ++. $job(POST)"
+(formulaic self-introduction $name(FORM) $job(ST))
+:: realize-only colloquial
+.
+"$name(FORM) ++. $job(POST)"
+(formulaic self-introduction $name(FORM) $job(ST))
+:: realize-only terse
 .
 "$name(FORM)"
 (formulaic self-introduction $name(FORM))
@@ -359,48 +357,6 @@
 "the name's $first(PNAME) ++. $name(PNAME)"
 (formulaic own-name $first(PNAME) $name(PNAME))
 :: realize-only colloquial
-.
-
-; The job he holds, and where: "I am a lamplighter at Port Christie.", "Lamplighter at Port Christie.".
-"I am a $kind(KIND) at $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only
-.
-"I'm a $kind(KIND) at $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only colloquial
-.
-"I'm a $kind(KIND) at $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only familiar
-.
-"$kind(KIND) at $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only colloquial
-.
-"$kind(KIND) at $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only terse
-.
-"I am employed as a $kind(KIND) by $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only elaborated
-.
-"I am a $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only
-.
-"I'm a $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only colloquial
-.
-"I'm a $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only familiar
-.
-"$kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only terse
 .
 
 ; Asked who else was there, of men he has all named already: nobody, and the men there were - "Nobody. The

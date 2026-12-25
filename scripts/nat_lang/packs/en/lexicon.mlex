@@ -922,6 +922,7 @@ verb seem "happy"       {emotion=joy}       subj:subject  :: parse-only
 verb seem "afraid"      {emotion=fear}      subj:subject  :: parse-only
 ; A man's post at a house of business: "he is a clerk at the bank".
 pred ""      {job}   subj:subject  obj:target:JOB-AT  :: realize-only
+pred employed {job}  subj:subject  as:target:JOB-BY  :: realize-only elaborated
 ; What he saw is where another was and that he was seen there; what he saw no one do, that he was not.
 verb see  "tells (msg (set-knows subject {target /(riders tense) be _ /(at place) /(during time)} {subject /(riders tense) OBSERVE target /(at place) /(during time)}))"  subj:subject  obj:target  obj2:place:AT-PLACE  obj3:time:WHEN
 verb see  "tells (msg (set-knows subject {target /(riders tense) be _ /(at place)} {subject /(riders tense) OBSERVE target /(at place)}))"  subj:subject  obj:target  obj2:place:AT-PLACE

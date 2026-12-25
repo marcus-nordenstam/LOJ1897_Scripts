@@ -213,3 +213,32 @@ $form(FORM)
 {$sub-np(NP) /past go-to (o {?_I /pres home @o})}
 :: realize-only
 .
+
+"我 是 $org(NP) 的 $kind(KIND)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only
+.
+"我 在 $org(NP) 当 $kind(KIND)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only familiar
+.
+"$kind(KIND) ， 在 $org(NP) 干活 的"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only colloquial
+.
+"$kind(KIND) ， $org(NP) 的"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only terse
+.
+"我 在 $org(NP) 做 $kind(KIND) 的 工作"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only elaborated
+.
+"我 是 $kind(KIND)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+:: realize-only
+.
+"$kind(KIND)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+:: realize-only terse
+.

@@ -1043,12 +1043,10 @@
     ; Who a man the line introduced is, his name and who he is to the speaker: "It's a fellow named
     ; Walter Pike, an acquaintance" - (formulaic identify <name> <who>).
     (identify)
-    ; A man says who he is, asked: his name and the job he holds - (formulaic self-introduction <own-name>
-    ; [<own-job>]); his name, (formulaic own-name <first name> <name>); the job he holds, (formulaic own-job
-    ; <job>).
+    ; A man says who he is, asked: his name and that he holds his job - (formulaic self-introduction
+    ; <own-name> [{@i job <job>}]); his name, (formulaic own-name <first name> <name>).
     (self-introduction)
     (own-name)
-    (own-job)
     ; Asked who else was there, when the talk has named every man he holds there: nobody, and who there
     ; was - (formulaic none-else <men>).
     (none-else (.flags shakes-head))

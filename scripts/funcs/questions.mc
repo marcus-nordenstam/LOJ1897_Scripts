@@ -265,7 +265,7 @@
   (cond (case (unsubstantial ?name) @unknown)
         (case (unsubstantial ?si-post)
               (set-msg-rider (formulaic self-introduction ?si-named) /(identifies @self ?name)))
-        (else (set-msg-rider (formulaic self-introduction ?si-named (formulaic own-job ?si-post))
+        (else (set-msg-rider (formulaic self-introduction ?si-named {@self /pres job ?si-post})
                              /(identifies @self ?name)))))
 
 ; What @self tells ?asker of ?asked: his name said back, then his own bond to the man, the closest (how-known), unless

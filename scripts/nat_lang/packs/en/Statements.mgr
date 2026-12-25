@@ -67,17 +67,6 @@ $form(FORM)
 :: terse
 .
 
-; A relative of no name: "Darragh has a child". Written before the per-label forms below, which
-; would say the kind as the relative ("his child is human").
-
-; A neighbour, said by what he is to the speaker, the man first: "He was a neighbour of mine". A
-; man's kin and ties are the clause rules'.
-
-" $value(NP) ++, whom $sub-np(NP) $verb(VERB|be) close to "
-{$sub-np(NP) /pres close-friend $value(NP)}
-:: terse
-.
-
 ; ---------------------------------------------------------------------------
 ; A man's love, feelings and interests are lexicon.mlex's. Kept here, each for a reason no entry
 ; carries yet: a modal ("cannot abide", "will get over", "can stew over", "cannot help but",

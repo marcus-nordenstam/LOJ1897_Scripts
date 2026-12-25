@@ -62,8 +62,8 @@
 :: realize-only colloquial
 .
 
-"$name(FORM) 。 $job(FORM)"
-(formulaic self-introduction $name(FORM) $job(FORM))
+"$name(FORM) 。 $job(ST)"
+(formulaic self-introduction $name(FORM) $job(ST))
 :: realize-only
 .
 "$name(FORM)"
@@ -96,34 +96,6 @@
 :: realize-only terse
 .
 
-"我 是 $org(NP) 的 $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only
-.
-"我 在 $org(NP) 当 $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only familiar
-.
-"$kind(KIND) ， 在 $org(NP) 干活 的"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only colloquial
-.
-"$kind(KIND) ， $org(NP) 的"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only terse
-.
-"我 在 $org(NP) 做 $kind(KIND) 的 工作"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only elaborated
-.
-"我 是 $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only
-.
-"$kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only terse
-.
 
 "没 有 别人 了 。 我 只 看见 了 $who(NP)"
 (formulaic none-else $who(NP))

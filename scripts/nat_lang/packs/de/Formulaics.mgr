@@ -60,8 +60,8 @@
 :: realize-only colloquial
 .
 
-"$name(FORM) ++. $job(FORM)"
-(formulaic self-introduction $name(FORM) $job(FORM))
+"$name(FORM) ++. $job(ST)"
+(formulaic self-introduction $name(FORM) $job(ST))
 :: realize-only
 .
 "$name(FORM)"
@@ -94,34 +94,6 @@
 :: realize-only colloquial
 .
 
-"ich bin $kind(KIND) bei $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only
-.
-"ich bin $kind(KIND) bei $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only familiar
-.
-"$kind(KIND) ++, bei $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only colloquial
-.
-"$kind(KIND) ++, bei $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only terse
-.
-"ich arbeite als $kind(KIND) bei $org(NP)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
-:: realize-only elaborated
-.
-"ich bin $kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only
-.
-"$kind(KIND)"
-(formulaic own-job (o $kind(KIND|/(isa job)) {@o job-id ?}))
-:: realize-only terse
-.
 
 "niemand ++. Die Einzigen, die ich gesehen habe, waren $who(NP)"
 (formulaic none-else $who(NP))

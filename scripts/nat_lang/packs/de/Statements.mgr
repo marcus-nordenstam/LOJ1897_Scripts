@@ -197,3 +197,32 @@ $form(FORM)
 {$sub-np(NP) /past go-to (o {?_I /pres home @o})}
 :: realize-only
 .
+
+"ich bin $kind(KIND) bei $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only
+.
+"ich bin $kind(KIND) bei $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only familiar
+.
+"$kind(KIND) ++, bei $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only colloquial
+.
+"$kind(KIND) ++, bei $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only terse
+.
+"ich arbeite als $kind(KIND) bei $org(NP)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
+:: realize-only elaborated
+.
+"ich bin $kind(KIND)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+:: realize-only
+.
+"$kind(KIND)"
+{?_I /pres job (o $kind(KIND|/(isa job)) {@o job-id ?})}
+:: realize-only terse
+.
