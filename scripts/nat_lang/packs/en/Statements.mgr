@@ -69,16 +69,9 @@ $form(FORM)
 
 ; A relative of no name: "Darragh has a child". Written before the per-label forms below, which
 ; would say the kind as the relative ("his child is human").
-" $sub-np(NP) $verb(VERB|have) a $rel(REL) "
-{$sub-np(NP) /(riders $verb(VERB|have)) $rel(REL) human}
-.
 
 ; A neighbour, said by what he is to the speaker, the man first: "He was a neighbour of mine". A
 ; man's kin and ties are the clause rules'.
-" $value(NP) $verb(VERB|be) a neighbour of mine "
-{?_I /(riders $verb(VERB|be)) neighbour $value(NP)}
-:: realize-only
-.
 
 " $value(NP) ++, whom $sub-np(NP) $verb(VERB|be) close to "
 {$sub-np(NP) /pres close-friend $value(NP)}
@@ -90,76 +83,27 @@ $form(FORM)
 ; carries yet: a modal ("cannot abide", "will get over", "can stew over", "cannot help but",
 ; "cannot stomach"), a denied perfect ("hasn't gotten over"), a passive perfect ("has been sorely
 ; tried by"), and a focus said as the subject of a clause of its own ("covets what he has").
-" $sub-np(NP) hasn't gotten over $value(NP) "
-<feeling $sub-np(NP) grief $value(NP) /pres>
-:: curt
-.
-" $sub-np(NP) will get over $value(NP) soon enough "
-<feeling $sub-np(NP) sorrow $value(NP) /pres>
-:: spiteful
-.
-" $sub-np(NP) cannot abide $value(NP) "
-<feeling $sub-np(NP) anger $value(NP) /pres>
-:: blunt
-.
-" $sub-np(NP) has been sorely tried by $value(NP) "
-<feeling $sub-np(NP) anger $value(NP) /pres>
-:: tender
-.
-" $sub-np(NP) can stew over $value(NP) for all anyone cares "
-<feeling $sub-np(NP) anger $value(NP) /pres>
-:: spiteful
-.
-" $sub-np(NP) cannot help but envy $value(NP) "
-<feeling $sub-np(NP) envy $value(NP) /pres>
-:: blunt
-.
-" $sub-np(NP) covets what $value(NP) has "
-<feeling $sub-np(NP) covetousness $value(NP) /pres>
-:: curt
-.
-" $sub-np(NP) cannot stomach $value(NP) "
-<feeling $sub-np(NP) disgust $value(NP) /pres>
-:: blunt curt
-.
 
 ; POSSESSIVE RELATIONS EXPRESSED IN THE PASSIVE FORM
 ; e.g. john's mother is/was...
 
 ; A possessor with any attribute, said as one for every person (my X is Y, his X was Y)
 ; e.g. my game-role is npc, my mother is $mother
-" $my(PRONOUN|/possessive) $rel(REL) $verb(VERB|be) $value(NP) "
-{$my(PRONOUN) /(riders $verb(VERB|be)) $rel(REL) $value(NP)}
-.
 
 ; Affectionate variant - the sentence planner picks this when the speaker's
 ; regard toward the subject (the $value here) is `loves` or the slot's intent
 ; preference is `warm`. The MC belief shape is identical to the neutral form,
 ; so parsing accepts either; only the generation choice differs.
-" $my(PRONOUN|/possessive) dear $rel(REL) is $value(NP) "
-{$my(PRONOUN) /pres $rel(REL) $value(NP)}
-:: warm
-.
 
 ; Curt variant - "Mary, my mother" - drops the copula. The literal comma is
 ; tokenised as its own NL token; the bind-tokens ("++,") would only matter for
 ; generation glue, and on parse the matcher walks tokens left-to-right.
-" $value(NP) ++, $my(PRONOUN|/possessive) $rel(REL) "
-{$my(PRONOUN) /pres $rel(REL) $value(NP)}
-:: curt
-.
 
 
 ; any possessive relation that is a proper name, e.g. john's name is ...
 ; Uses PNAME for the value so proper names get [n ...] wrapper
-" $sub-np(NP) ++'s $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)"
-{$sub-np(NP)      $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)} .
 
 ; A man dead, told by his death: "he has died" - die is the act DIE, read by the action lines.
-"$sub-np(NP) [has|have] died"
-{$sub-np(NP) /pres condition dead}
-:: parse-only
-.
 
 ; A man naming himself: "I am Tom Hale", "they call me Tom Hale", "Tom Hale is my name".
 "[i am|the name is|they call me|people call me|i am called|i go by] $pname(PNAME)"
@@ -172,46 +116,19 @@ $form(FORM)
 .
 
 ; The same said by a possessive pronoun: "my name is Tom Hale", "his name was John".
-" $my(PRONOUN|/possessive) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME) "
-{$my(PRONOUN) $pname-rel(PASSIVE-PNAME-REL) $pname(PNAME)}
-.
 
 ; any possessive relation that is a number, e.g. john's age is 20
-" $sub-np(NP) ++'s $num-rel(PASSIVE-NUM-REL) $num(NUM)"
-{$sub-np(NP)      $num-rel(PASSIVE-NUM-REL) $num(NUM)} .
 
 ; any possessive PLURAL relation that is a noun-phrase, e.g. john's friends are sam and mary
-" $sub-np(NP) ++'s $passive-rel(PASSIVE-REL-PLUR) $conj(CONJ) "
-{$sub-np(NP)      $passive-rel(PASSIVE-REL-PLUR) $conj(CONJ)}
-.
 
 ; A post, said by its trade and the org that keeps it: "Wilbur Parker is a superintendent at the Land
 ; Registry".
-"$sub-np(NP) $verb(VERB|be) a $kind(KIND) at $org(NP)"
-{$sub-np(NP) /(riders $verb(VERB|be)) job (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})}
-:: realize-only
-.
 
 ; any possessive relation that is a noun-phrase, e.g. john's friend is a big red pig
-" $sub-np(NP) ++'s $passive-rel(PASSIVE-REL) $np(NP) "
-{$sub-np(NP)      $passive-rel(PASSIVE-REL) $np(NP)}
-.
 
 ; any possessive relation involving 'this', e.g. this is/was john's friend
-"this is $sub-np(NP) ++'s $rel(REL)"
-{$sub-np(NP) /pres $rel(REL) (this)}
-.
-"this was $sub-np(NP) ++'s $rel(REL)"
-{$sub-np(NP) /past $rel(REL) (this)}
-.
 
 ; extended to include the name, e.g. this is john's friend sam
-"this is $sub-np(NP) ++'s $rel(REL) $pname(PNAME)"
-{$sub-np(NP) /pres $rel(REL) (this $pname(PNAME))}
-.
-"this was $sub-np(NP) ++'s $rel(REL) $pname(PNAME)"
-{$sub-np(NP) /past $rel(REL) (this $pname(PNAME))}
-.
 
 
 ; SPEECH ACTIONS
@@ -220,14 +137,6 @@ $form(FORM)
 
 ; A man talking is never quoted: heard at it, in a line that tells what was going on, he was talking;
 ; at it, or yet to be, he is talking or has to talk to someone.
-" $sub-np(NP) $verb(VERB|talk) "
-{$sub-np(NP) /past SAY ? ?}
-:: realize-only progressive
-.
-" $sub-np(NP) $verb(VERB|talk) to someone "
-{$sub-np(NP) SAY ? ?}
-:: realize-only progressive
-.
 
 ; What he said is quoted. Said to whoever heard it, to no one he knows of: "she said: supper is at six".
 ;
@@ -245,114 +154,30 @@ $form(FORM)
 ; A death and the TASK-SENTENCES the player says; what a man says of an act is said below, its verb
 ; agreeing with whoever did it.
 
-" $sub-np(NP) $action(INTRANS-ACTION)"
-{$sub-np(NP) $action(INTRANS-ACTION)}
-:: parse-only
-.
-" $sub-np(NP) $task(SPECIAL-TASK)"
-{$sub-np(NP) $task(SPECIAL-TASK)}
-:: parse-only
-.
-" $sub-np(NP) $task(TRANS-TASK) $obj(CONJ|ST|QS|MSG|NP)"
-{$sub-np(NP) $task(TRANS-TASK) $obj(CONJ|ST|QS|MSG|NP)}
-:: parse-only
-.
 
 ; WHEREABOUTS - where a man was, the act he was at there untold: {him be _ _ /at the Red Lion}, the
 ; lexicon's be entry ("he was at the Red Lion last night"). Seen there is there, read and never said:
 ; "someone saw him there" would tell of a witness nobody named.
-" $who(NP) $verb(VERB|be) seen $where(AT-PLACE) $when(WHEN) "
-{$who(NP) /(riders $verb(VERB|be)) be _ /(at $where(AT-PLACE)) /(during $when(WHEN))}
-:: parse-only
-.
-" $who(NP) $verb(VERB|be) seen $where(AT-PLACE) "
-{$who(NP) /(riders $verb(VERB|be)) be _ /(at $where(AT-PLACE))}
-:: parse-only
-.
-" someone $verb(VERB|see) $who(NP|/object) $where(AT-PLACE) $when(WHEN) "
-{$who(NP) /(riders $verb(VERB|see)) be _ /(at $where(AT-PLACE)) /(during $when(WHEN))}
-:: parse-only
-.
-" someone $verb(VERB|see) $who(NP|/object) $where(AT-PLACE) "
-{$who(NP) /(riders $verb(VERB|see)) be _ /(at $where(AT-PLACE))}
-:: parse-only
-.
 
 ; EVIDENCE - what a thing tells (deception plan, "Evidence in talk"). A find whose finder nobody says
 ; was someone's: "this knife was found on the cove path".
-" $obj(NP) $verb(VERB|be) found $where(AT-PLACE) $when(WHEN) "
-{(o /invent human) /(riders $verb(VERB|be)) FIND $obj(NP) /(at $where(AT-PLACE)) /(during $when(WHEN))}
-.
-" $obj(NP) $verb(VERB|be) found $where(AT-PLACE) "
-{(o /invent human) /(riders $verb(VERB|be)) FIND $obj(NP) /(at $where(AT-PLACE))}
-.
 ; Where it was found unsaid, as the talk is about the place already: "the knife was found".
-" $obj(NP) $verb(VERB|be) found "
-{(o /invent human) /(riders $verb(VERB|be)) FIND $obj(NP)}
-.
 ; A thing come upon, never sought (DISCOVER), said as a find - "I found him", "there was Walter",
 ; "I came upon him" - as the finder's voice says it; a find is read as FIND, the clause rules' find.
-" $sub-np(NP) $verb(VERB|find) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|find)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|find) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|find)) DISCOVER $obj(NP)}
-:: realize-only
-.
-" there $verb(VERB|be) $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|find)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only colloquial named
-.
-" there $verb(VERB|be) $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|find)) DISCOVER $obj(NP)}
-:: realize-only colloquial named
-.
-" $sub-np(NP) $verb(VERB|come) upon $obj(NP) $where(AT-PLACE) "
-{$sub-np(NP) /(riders $verb(VERB|come)) DISCOVER $obj(NP) /(at $where(AT-PLACE))}
-:: realize-only elaborated
-.
-" $sub-np(NP) $verb(VERB|come) upon $obj(NP) "
-{$sub-np(NP) /(riders $verb(VERB|come)) DISCOVER $obj(NP)}
-:: realize-only elaborated
-.
 
 ; A thing of his taken by whom nobody says: "someone stole a knife from me" (the excuses a man says to
 ; explain a thing of his away, funcs/lies.mc). Lost and given away are lexicon.mlex's.
-" someone stole $what(INDEF-KIND) from $victim(NP) "
-{@unknown /past steal $victim(NP) $what(INDEF-KIND)}
-.
 
 ; The weapon that made a wound on a body, the wound's kind unsaid: "this knife made the wound on Silas
 ; Brennan", "this knife made Silas Brennan's wound".
-" $sub-np(NP) made the wound on $victim(NP) "
-{$sub-np(NP) made-wound $victim(NP) @unknown}
-.
-" $sub-np(NP) made $victim(NP) ++'s wound "
-{$sub-np(NP) made-wound $victim(NP) @unknown}
-.
 
 ; Whose a thing is: "this knife is yours", "these knives are yours", "you own this knife".
-" $obj(NP) $verb(VERB|be) yours "
-{?_you /(riders $verb(VERB|be)) own $obj(NP)}
-.
-" $obj(NP) $verb(VERB|be) mine "
-{?_I /(riders $verb(VERB|be)) own $obj(NP)}
-.
 
 ; ACTS SEEN - what a man saw another do, said as the line asks: "she was drinking claret" in a
 ; line that tells what was going on, "she drank claret" in one that tells what happened. What he
 ; did not see of it is not said: "she was drinking". Where it was is said unless the talk is about
 ; that place already: "she was drinking claret at the Red Lion". Said, never read. A deed the lexicon
 ; carries is the clause rules'; these are the rest, each noted in lexicon.mlex.
-" $sub-np(NP) $verb(VERB|walk) to $dest(NP) $where(AT-PLACE) "
-{$sub-np(NP) WALK $dest(NP) /(at $where(AT-PLACE))}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|walk) to $dest(NP) "
-{$sub-np(NP) WALK $dest(NP)}
-:: realize-only
-.
 ; A walk under way along a way to a place, in a line that tells what was going on, or the setting of an
 ; account: "I was coming up Bond Street to Cooper's Passage".
 ; A find said with what the finder took in of what he found: "found Walter Pike, in a pool of blood,
@@ -394,66 +219,6 @@ $form(FORM)
 
 ; WEATHER - a smalltalk remark on the weather the speaker has seen, whatever carries it: said,
 ; never read.
-"Clear skies today"
-{? /pres sky clear}
-:: realize-only
-.
-"Overcast today"
-{? /pres sky overcast}
-:: realize-only
-.
-"Cloudy today"
-{? /pres sky cloudy}
-:: realize-only
-.
-"A light rain out"
-{? /pres rain light}
-:: realize-only
-.
-"Raining out"
-{? /pres rain medium-strength}
-:: realize-only
-.
-"Pouring out there"
-{? /pres rain heavy}
-:: realize-only
-.
-"A little snow out"
-{? /pres snow light}
-:: realize-only
-.
-"Snowing out"
-{? /pres snow medium-strength}
-:: realize-only
-.
-"Heavy snow out there"
-{? /pres snow heavy}
-:: realize-only
-.
-"A thin fog out"
-{? /pres fog light}
-:: realize-only
-.
-"Foggy out"
-{? /pres fog medium-strength}
-:: realize-only
-.
-"Thick fog out there"
-{? /pres fog heavy}
-:: realize-only
-.
-"A light breeze out"
-{? /pres wind light}
-:: realize-only
-.
-"Windy out"
-{? /pres wind medium-strength}
-:: realize-only
-.
-"Blowing a gale out there"
-{? /pres wind heavy}
-:: realize-only
-.
 
 ; TERMS - what a man sets the one he speaks to, said by him: the outcome he will bring about and the
 ; condition it follows, an act said in the present ("unless you pay me", "whenever you tell me"), met
@@ -482,31 +247,11 @@ $form(FORM)
 .
 
 ; His home, and where he lives: a man-first statement would read "where's your home" as one.
-" $sub-np(NP) ++'s home is $value(NP) "
-{$sub-np(NP) /pres home $value(NP)} .
-" $sub-np(NP) lives at $value(NP) "
-{$sub-np(NP) /pres home $value(NP)}
-:: parse-only
-.
-" $sub-np(NP) lived at $value(NP) "
-{$sub-np(NP) /past home $value(NP)}
-:: parse-only
-.
 
 ; What a thing is not, said of one called by a kind it is not: "that knife is no sweater".
-" $sub-np(NP) $verb(VERB|be) no $kind(KIND|/(isa prop)) "
-{$sub-np(NP) /(riders $verb(VERB|be)) /not isa $kind(KIND|/(isa prop))}
-.
 
 ; What a man wears: "Zelie Dupre wore a bowler". Its when-question asks when it was put on.
-" $sub-np(NP) $verb(VERB|wear) $item(INDEF-KIND) "
-{$sub-np(NP) /(riders $verb(VERB|wear)) wear $item(INDEF-KIND) ?}
-.
 
-" $sub-np(NP) married $value(NP) "
-{$sub-np(NP) /pres spouse $value(NP)}
-:: parse-only
-.
 
 
 ; =============================================================================
@@ -529,61 +274,17 @@ $form(FORM)
 
 ; --- AUTHORED-LETTER STATEMENTS (first-person @self POV; distinct surfaces so
 ;     they don't collide with the 3rd-person descriptive templates below) ------
-" I have taken $value(NP) as a lover "
-{?_I /pres lover $value(NP)} .
-" $sub-np(NP) has taken me as a lover "
-{$sub-np(NP) /pres lover ?_I} .
-" I am called to $value(NP) "
-{?_I /pres calling $value(NP)} .
-" $sub-np(NP) has been buried "
-{$sub-np(NP) /pres condition buried} .
-" I leave $thing(NP) to $heir(NP) "
-{$heir(NP) inherit $thing(NP) ?_I} .
-" $heir(NP) inherits $thing(NP) from $benefactor(NP) "
-{$heir(NP) inherit $thing(NP) $benefactor(NP)} .
-" I am engaged to $value(NP) "
-{?_I /pres fiancee $value(NP)} .
-" I met $obj-np(NP) at $loc(NP) "
-{?_I /past meet $obj-np(NP) $loc(NP)} .
 " I coerced $obj-np(NP) into becoming my lover "
 {?_I /past coerce $obj-np(NP) {$obj-np(NP) /pres lover ?_I}} .
 
 ; --- SKILL_LEVEL (domain) ----------------------------------------------------
-" $sub-np(NP) $verb(VERB|be) skilled in $kind(KIND|/(isa domain)) "
-{$sub-np(NP) /pres skill-level $kind(KIND|/(isa domain)) competent|proficient|virtuoso} .
 
 ; --- KNOWN ABSENCE -----------------------------------------------------------
 ; What a man knows he lacks: a question about a (flags self-known) state of his own that comes up
 ; short is answered with the searched content relation negated, the asked field a wildcard. The asked
 ; rungs pick the wording, so each phrasing of the question gets its own answer.
-" $sub-np(NP) can't do anything "
-{$sub-np(NP) /pres /not skill-level ?}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|dont) have any skills "
-{$sub-np(NP) /pres /not skill-level ? competent|proficient|virtuoso}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|be) not good at anything "
-{$sub-np(NP) /pres /not skill-level ? proficient|virtuoso}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|dont) work anywhere "
-{$sub-np(NP) /pres /not job.org}
-:: realize-only
-.
-" $sub-np(NP) never worked anywhere "
-{$sub-np(NP) /past /not job.org}
-:: realize-only
-.
-" $sub-np(NP) $verb(VERB|be) not a member of anything "
-{$sub-np(NP) /pres /not member-of ?}
-:: realize-only
-.
 
 
 ; --- STANCE VERBS (the bands of warmth, esteem, care; trust / distrust / suspect) ---
 ; Yes/No answers render without these; the statement forms are for volunteering
 ; ("I suspect Mr Hale"), for what a man thought of another ("I liked him") and the parse direction.
-" $sub-np(NP) $verb(VERB|wish) $value(NP) ill "
-{$sub-np(NP) /(riders $verb(VERB|wish)) wish-ill $value(NP)} .

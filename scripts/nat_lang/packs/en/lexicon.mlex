@@ -149,7 +149,7 @@ verb emerge  {WALK}   subj:subject  from:place:OUT-OF  comma:"++,"  onto:target:
 verb turn    {WALK}   subj:subject  obj:"down"  obj2:target:ON-WAY  unsaid:place:ROUTE   :: realize-only
 verb enter   {WALK}   subj:subject  obj:target:OUT-OF  unsaid:place:ROUTE                :: realize-only
 verb go      {WALK}   subj:subject  obj:"into"  obj2:target:OUT-OF  unsaid:place:ROUTE  :: realize-only colloquial
-verb walk    {WALK}   subj:subject  to:target                        :: deed parse-only
+verb walk    {WALK}   subj:subject  to:target                        :: deed
 ; Going to a place: "he went to the Red Lion", "he turned down Bond Street", "he was coming up Bond
 ; Street to Cooper's Passage"; and going out of one, nowhere in particular, "he came out of the passage".
 verb go      {go-to}  subj:subject  to:target  :: realize-only
@@ -217,6 +217,7 @@ verb divorce   {divorce}    subj:subject  obj:target  :: deed
 verb flirt     {flirt}      subj:subject  with:target  :: deed
 verb break  {break-off}  subj:subject  obj:"it off"  with:target  :: deed
 verb propose  {propose-marriage}  subj:subject  obj:"marriage"  to:target  :: deed
+verb take            {lover}         subj:subject  obj:target  obj2:"as a lover"  :: perfect present undenied unasked
 verb take     {take-lover}        subj:subject  obj:target  as:"as a lover"   :: deed
 verb hire     {hire-assassin}     subj:subject  obj:"a man to kill"  obj2:target  :: deed
 ; What a man has, and a child she carries: "you own this knife", "she is pregnant by him". Not wear,
@@ -227,6 +228,7 @@ pred pregnant  {pregnant-by}  subj:subject  by:target
 ; A man's kin and ties, each a word the REL reader reads and the label it names: "who is your
 ; mother", "Tom's mother is Ada Burton". Only a tie to another man: REL names gender and class too.
 noun "$rel(REL)"     {$rel(REL)}        subj:subject  obj:target/^human
+noun "dear $rel(REL)"  {$rel(REL)}  subj:subject  obj:target  :: warm
 ; A man's age, and the schooled voice's "he has attained the age of twenty-four years".
 pred ""                     {age}          subj:subject  obj:target:NUM
 verb attain                 {age}          subj:subject  obj:"the age of"  obj2:target:NUM  tail:"years"  :: elaborated perfect
@@ -694,7 +696,6 @@ verb believe  {suspect}  subj:subject  obj:target  obj2:"is guilty"  :: parse-on
 verb court    {fancy}  subj:subject  (obj:target)  :: parse-only
 pred courting {fancy}  subj:subject  (obj:target)  :: parse-only
 pred "sweet on"  {fancy}  subj:subject  obj:target  :: parse-only
-verb have     {fancy}  subj:subject  obj:"a sweetheart"  :: parse-only
 pred engaged  {fiancee}  subj:subject  (to:target)  :: parse-only
 pred "a widow"  "whether (prob {subject /past spouse ?})"  subj:subject
 pred "a widower"  "whether (prob {subject /past spouse ?})"  subj:subject  :: parse-only
@@ -833,4 +834,91 @@ verb kill      {kill}  subj:subject  obj:"a man"  :: deed parse-only
 
 ; Asked whether he has a wife, a man answers of his spouse, whichever word he was asked by.
 noun "[wife|husband]"  "whether (prob {subject /(riders tense) spouse ?})"  subj:subject  :: parse-only
+
+; -----------------------------------------------------------------------------
+; Statements a man makes of what he holds, each label's own words.
+; -----------------------------------------------------------------------------
+pred "a neighbour"   {neighbour}     subj:target  of:subject:NP-OWNER
+pred "no"             {isa}           subj:subject  obj:target:KIND/prop  :: denied
+verb die             {condition=dead}  subj:subject  :: perfect parse-only unasked
+verb die             {DIE}           subj:subject  :: deed parse-only unasked
+noun name            {name}          subj:subject  obj:target:PNAME  :: unasked
+pred skilled         {skill-level==competent|proficient|virtuoso}  subj:subject  in:target:KIND/domain
+verb steal           {steal}         subj:"someone"  obj:auxiliary:INDEF-KIND  from:target  :: deed realize-only
+verb cannot "do anything"  {skill-level}  subj:subject  :: denied
+verb have            {skill-level=?=competent|proficient|virtuoso}  subj:subject  obj:"any skills"  :: untold
+pred good            {skill-level=?=proficient|virtuoso}  subj:subject  at:"at anything"  :: untold
+verb work            {job.org}       subj:subject  obj:"anywhere"  :: untold
+pred "a member"      {member-of}     subj:subject  of:"of anything"  :: untold
+verb talk            {SAY}           subj:subject  to:"to someone"  :: going present deed realize-only unsaid-target
+verb talk            {SAY}           subj:subject  to:"to someone"  :: due deed realize-only unsaid-target
+verb talk            {SAY}           subj:subject  :: going past deed realize-only unsaid-target
+verb wish            {wish-ill}      subj:subject  obj:target  obj2:"ill"  :: unasked
+verb wear            {wear}          subj:subject  obj:target:INDEF-KIND  :: parse-only
+verb wear            {wear}          subj:subject  obj:target:INDEF-KIND  (unsaid:auxiliary)  :: deed realize-only
+pred ""              {isa}           subj:subject  (obj:"a")  obj2:target:KIND/prop  :: parse-only
+pred ""              {isa}           subj:subject  (obj:"a")  obj2:target:KIND/prop  :: undenied realize-only
+pred ""              {own}           subj:target  obj:subject:NP-OWNER  :: parse-only
+noun home            {home}          subj:subject  obj2:target  :: unasked
+verb live            {home}          subj:subject  at:target  :: parse-only unasked
+verb marry           {spouse}        subj:subject  obj2:target  :: now parse-only unasked
+pred called          {calling}       subj:subject  to:target
+pred buried          {condition=buried}  subj:subject
+verb inherit         {inherit}       subj:subject  obj:target  from:auxiliary
+verb leave           {inherit}       subj:auxiliary  obj:target  to:subject  :: parse-only
+verb meet            {meet}          subj:subject  obj:target  at:auxiliary
+verb make            {made-wound==@unknown}    subj:subject  obj:"the wound"  on:target  :: now
+verb make            {made-wound==@unknown}    subj:subject  obj:target:NP-POSS  obj2:"wound"  :: now parse-only
+verb find            {DISCOVER}      subj:subject  obj:target  :: deed realize-only
+verb be              {DISCOVER}      subj:"there"  obj:target  unsaid:subject  :: deed realize-only colloquial
+verb come            {DISCOVER}      subj:subject  upon:target  :: deed realize-only elaborated
+
+; What a feeling is said as in one attitude's tier.
+verb have            {emotion=grief}         subj:subject  obj:"not gotten over"  obj2:auxiliary  :: curt undenied unasked
+verb will "get over" {emotion=sorrow}        subj:subject  obj:auxiliary  obj2:"soon enough"  :: spiteful undenied unasked
+verb cannot "abide"  {emotion=anger}         subj:subject  obj:auxiliary  :: blunt undenied unasked
+pred "sorely tried"  {emotion=anger}         subj:subject  by:auxiliary  :: tender
+verb can "stew"      {emotion=anger}         subj:subject  over:auxiliary  obj:"for all anyone cares"  :: spiteful undenied unasked
+verb cannot "help but envy"  {emotion=envy}  subj:subject  obj:auxiliary  :: blunt undenied unasked
+verb covet           {emotion=covetousness}  subj:subject  obj:"what belongs"  to:auxiliary  :: curt
+verb cannot "stomach"  {emotion=disgust}     subj:subject  obj:auxiliary  :: blunt undenied unasked
+verb cannot "stomach"  {emotion=disgust}     subj:subject  obj:auxiliary  :: curt undenied unasked
+
+; The weather, of no one: "it is raining".
+pred clear           {sky=clear}             subj:"it"
+pred overcast        {sky=overcast}          subj:"it"
+pred cloudy          {sky=cloudy}            subj:"it"
+pred "raining a little"  {rain=light}        subj:"it"
+pred raining         {rain=medium-strength}  subj:"it"
+pred "pouring with rain"  {rain=heavy}       subj:"it"
+pred "snowing a little"  {snow=light}        subj:"it"
+pred snowing         {snow=medium-strength}  subj:"it"
+pred "snowing hard"  {snow=heavy}            subj:"it"
+pred "a little foggy"  {fog=light}           subj:"it"
+pred foggy           {fog=medium-strength}   subj:"it"
+pred "thick with fog"  {fog=heavy}           subj:"it"
+pred "a little breezy"  {wind=light}         subj:"it"
+pred windy           {wind=medium-strength}  subj:"it"
+pred "blowing a gale"  {wind=heavy}          subj:"it"
 pred fond     "identify (o /known {subject /pres fancy @o})"  subj:subject  of:target  :: parse-only
+; Where a man was seen is where he was: "you were seen on the cove path".
+verb see     {be=_}  subj:"someone"  obj:subject  obj2:place:AT-PLACE  :: parse-only unasked
+; Deeds told by the harm they did.
+verb slight  {slight-act}       subj:subject  obj:target  :: deed parse-only
+verb insult  {slight-act}       subj:subject  obj:target  :: deed parse-only
+verb betray  {betray-act}       subj:subject  obj:target  :: deed parse-only
+verb assault {harm-act}         subj:subject  obj:target  :: deed parse-only
+verb abandon {abandonment-act}  subj:subject  obj:target  :: deed parse-only
+; What a man says he feels, and what he takes another to feel.
+pred happy              {emotion=joy}       subj:subject  (about:auxiliary)  :: parse-only
+verb rejoice            {emotion=joy}       subj:subject  in:auxiliary       :: parse-only
+verb grieve             {emotion=grief}     subj:subject  :: parse-only
+verb mourn              {emotion=grief}     subj:subject  obj:auxiliary      :: parse-only
+pred "sorry for your loss" {emotion=sympathy=?_you} subj:subject             :: parse-only
+verb seem "upset"       {emotion=grief}     subj:subject  :: parse-only
+verb seem "troubled"    {emotion=grief}     subj:subject  :: parse-only
+verb seem "angry"       {emotion=anger}     subj:subject  :: parse-only
+verb seem "happy"       {emotion=joy}       subj:subject  :: parse-only
+verb seem "afraid"      {emotion=fear}      subj:subject  :: parse-only
+; A man's post at a house of business: "he is a clerk at the bank".
+pred ""      {job}   subj:subject  obj:target:JOB-AT  :: realize-only

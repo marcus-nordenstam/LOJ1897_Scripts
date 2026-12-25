@@ -72,6 +72,8 @@ owner NP-OWNER
 ; words <none> says, "he owes nobody", and <any>, "he does not owe anybody".
 support do
 copula be
+; What a statement that leaves its doer unsaid is told of: "the knife was found".
+unnamed "(o /invent human)"
 wh-pp whom who
 none #nobody
 any #anybody human anyone anything
@@ -191,6 +193,7 @@ QSP   Q-NP none : did #some-one else <verb:base> <rest> => identify  :: parse-on
 ST    NP   none : <subj> <verb:fin> <rest> <at> <when>                 => says
 ST    NP   none : <subj> <be> <pred> <rest> <at> <when>                => says
 ST    NP   none : <subj> #has-have <verb:part> <rest>                 => says    :: parse-only
+ST    NP   none : <subj> #has-have been <pred> <rest>                 => says    :: parse-only
 ST    NP   none : <subj> <do> not <verb:base> <rest> <when>   => denies
 ST    NP   none : <subj> <do> not <verb:base> <none>          => denies  :: parse-only
 ST    NP   none : <subj> <do> not <verb:base> <any>           => denies  :: parse-only
@@ -201,6 +204,8 @@ ST    NP   none : <subj> <be> not <pred> <rest> <when> => denies
 ; name and what it is to him, "Ada Burton, Tom's mother" - no verb, so of now alone, and a sentence
 ; of its own, never a clause among other words (`:: whole`): not "I did not know that Ada Burton, Tom's
 ; mother".
+ST    NP   none : <obj> <be> <verb:part> <rest> <at> <when>            => says
+ST    NP   none : <obj> <be> <verb:part> by <subj>                     => says    :: parse-only
 ST    NP   none : <poss> <noun> <be> <rest>              => says
 ST    NP   none : <poss> <noun> <be> not <rest>          => denies
 ST    NP   none : <obj> <be> <poss> <noun>               => says
@@ -211,6 +216,8 @@ INF   NP   none : <verb:base> <rest> <at>                               => act
 ; What never was, of any time and no one named (RULED Marcus 2026-12-24): "she never studied", "he never
 ; owed anybody money", "she was never a member of anything", "he never had a brother"; and of a tense,
 ; "he does not have a brother".
+ST    NP   none : <subj> <have> a <noun>                               => says
+ST    NP   none : <subj> <have> an <noun>                              => says    :: parse-only
 ST    NP   none : <subj> never had a <noun>                             => denies-ever
 ST    NP   none : <subj> never <verb:fin> <rest:any>                    => denies-ever
 ST    NP   none : <subj> <be> never <pred> <rest:any>                   => denies-ever

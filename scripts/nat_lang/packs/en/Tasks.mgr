@@ -1,13 +1,4 @@
 
-:SPECIAL-TASK
-"gives $obj-np(NP) to $rec-np(NP)"  /pres give $obj-np(NP) $rec-np(NP)     .
-"gave $obj-np(NP) to $rec-np(NP)"   /past give $obj-np(NP) $rec-np(NP)     .
-
-:TRANS-TASK
-"gets"                          /pres get                       .
-"got"                           /past get                       .
-
-; An act without its doer, "kill Tom", what a man intends to do: the clause rules' alone (syntax.mrule).
 :INF
 
 :PURPOSE

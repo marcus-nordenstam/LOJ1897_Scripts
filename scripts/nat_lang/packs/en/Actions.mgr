@@ -1,5 +1,0 @@
-; A death told: "Walter Pike died". Never the lexicon's: the clause rules would read "he has died" and
-; "when did he die" as the act, where Statements.mgr and Questions.mgr read his death.
-:INTRANS-ACTION
-"dies"                              /pres DIE                   .
-"died"                              /past DIE                   .

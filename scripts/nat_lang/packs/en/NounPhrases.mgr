@@ -126,17 +126,13 @@ _
 .
 
 ; A thing said by whose it is: "your knife", "my sweater".
-"your $kind(KIND|/(isa prop))"
-(o $kind(KIND|/(isa prop)) {?_you /pres own @o})
-.
-
-"my $kind(KIND|/(isa prop))"
-(o $kind(KIND|/(isa prop)) {?_I /pres own @o})
+"$whose(NP-POSS|/possessive) $kind(KIND|/(isa prop))"
+(o $kind(KIND|/(isa prop)) {$whose(NP-POSS|/possessive) /pres own @o})
 .
 
 ; A man said by his name and the bond that tells him from his namesakes: "Ada's son Tom", "my son Tom".
-"$holder(NP) ++'s $rel(REL) $pname(PNAME)"
-(o $pname(PNAME) {$holder(NP) /pres $rel(REL) @o})
+"$whose(NP-POSS|/possessive) $rel(REL) $pname(PNAME)"
+(o $pname(PNAME) {$whose(NP-POSS|/possessive) /pres $rel(REL) @o})
 .
 
 ; e.g. "someone I am close to"
@@ -145,57 +141,36 @@ _
 .
 
 ; A place said by whose it is: "your house", "Bob's house", "your work".
-:PLACE-OF
+:JOB-AT
 
-"my house"
-(o {?_I /pres home @o})
+"a $kind(KIND|/(isa job)) at $org(NP)"
+(o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?})
+:: realize-only
 .
 
-"my work"
-(o {?_I /pres workplace @o})
+:HOUSE-OF
+
+"$whose(NP-POSS|/possessive) house"
+(o {$whose(NP-POSS|/possessive) /pres home @o})
 .
 
-"your house"
-(o {?_you /pres home @o})
+:WORK-OF
+
+"$whose(NP-POSS|/possessive) work"
+(o {$whose(NP-POSS|/possessive) /pres workplace @o})
 .
 
-"$holder(NP) ++'s house"
-(o {$holder(NP) /pres home @o})
-.
-
-"your work"
-(o {?_you /pres workplace @o})
-.
-
-"$holder(NP) ++'s work"
-(o {$holder(NP) /pres workplace @o})
-.
+:PLACE-OF = HOUSE-OF|WORK-OF
 
 ; A room said by its kind within its premises, the premises by whose it is: "the bedroom in my house".
 :ROOM-OF
 
-"the $room(KIND) in my house"
-(o <what-room <what-home ?_I /pres> $room(KIND)>)
+"the $room(KIND) in $whose(NP-POSS|/possessive) house"
+(o <what-room <what-home $whose(NP-POSS|/possessive) /pres> $room(KIND)>)
 .
 
-"the $room(KIND) in your house"
-(o <what-room <what-home ?_you /pres> $room(KIND)>)
-.
-
-"the $room(KIND) in $holder(NP) ++'s house"
-(o <what-room <what-home $holder(NP) /pres> $room(KIND)>)
-.
-
-"the $room(KIND) at my work"
-(o <what-room <what-workplace ?_I /pres> $room(KIND)>)
-.
-
-"the $room(KIND) at your work"
-(o <what-room <what-workplace ?_you /pres> $room(KIND)>)
-.
-
-"the $room(KIND) at $holder(NP) ++'s work"
-(o <what-room <what-workplace $holder(NP) /pres> $room(KIND)>)
+"the $room(KIND) at $whose(NP-POSS|/possessive) work"
+(o <what-room <what-workplace $whose(NP-POSS|/possessive) /pres> $room(KIND)>)
 .
 
 :REG-NP
@@ -852,56 +827,24 @@ $person(NP)
 (o {?_I /pres home @o})
 .
 
-"at my house"
-(o {?_I /pres home @o})
-.
-
 "at work"
 (o {?_I /pres workplace @o})
 .
 
-"at my work"
-(o {?_I /pres workplace @o})
+"at $whose(NP-POSS|/possessive) house"
+(o {$whose(NP-POSS|/possessive) /pres home @o})
 .
 
-"at your house"
-(o {?_you /pres home @o})
+"at $whose(NP-POSS|/possessive) work"
+(o {$whose(NP-POSS|/possessive) /pres workplace @o})
 .
 
-"at $holder(NP) ++'s house"
-(o {$holder(NP) /pres home @o})
+"in the $room(KIND) in $whose(NP-POSS|/possessive) house"
+(o <what-room <what-home $whose(NP-POSS|/possessive) /pres> $room(KIND)>)
 .
 
-"at your work"
-(o {?_you /pres workplace @o})
-.
-
-"at $holder(NP) ++'s work"
-(o {$holder(NP) /pres workplace @o})
-.
-
-"in the $room(KIND) in my house"
-(o <what-room <what-home ?_I /pres> $room(KIND)>)
-.
-
-"in the $room(KIND) in your house"
-(o <what-room <what-home ?_you /pres> $room(KIND)>)
-.
-
-"in the $room(KIND) in $holder(NP) ++'s house"
-(o <what-room <what-home $holder(NP) /pres> $room(KIND)>)
-.
-
-"in the $room(KIND) at my work"
-(o <what-room <what-workplace ?_I /pres> $room(KIND)>)
-.
-
-"in the $room(KIND) at your work"
-(o <what-room <what-workplace ?_you /pres> $room(KIND)>)
-.
-
-"in the $room(KIND) at $holder(NP) ++'s work"
-(o <what-room <what-workplace $holder(NP) /pres> $room(KIND)>)
+"in the $room(KIND) at $whose(NP-POSS|/possessive) work"
+(o <what-room <what-workplace $whose(NP-POSS|/possessive) /pres> $room(KIND)>)
 .
 
 "in $where(ADDRESS)"
@@ -990,16 +933,8 @@ $person(NP)
 $where(ADDRESS)
 .
 
-"my house"
-(o {?_I /pres home @o})
-.
-
-"your house"
-(o {?_you /pres home @o})
-.
-
-"$holder(NP) ++'s house"
-(o {$holder(NP) /pres home @o})
+"$house(HOUSE-OF)"
+$house(HOUSE-OF)
 .
 
 ; A meal by where it is held, as its hours are told of: "supper at home is at six".

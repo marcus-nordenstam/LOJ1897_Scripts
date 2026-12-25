@@ -1,135 +1,14 @@
 
 :MSG
 
-; A place said on its own, an answer to where, is where he is. These come first: an address bound
-; to a plainer template's hole would otherwise be said bare. A place said by whose it is: his own home
-; "at home", another's "at Bob's house".
-"at home"
-(msg (o {?_I /pres home @o}))
+; A place said on its own, an answer to where, is where he is.
+"$where(AT-PLACE)"
+(msg $where(AT-PLACE))
 .
 
-"at my house"
-(msg (o {?_I /pres home @o}))
-.
-
-"at work"
-(msg (o {?_I /pres workplace @o}))
-.
-
-"at my work"
-(msg (o {?_I /pres workplace @o}))
-.
-
-"at your house"
-(msg (o {?_you /pres home @o}))
-.
-
-"at $holder(NP) ++'s house"
-(msg (o {$holder(NP) /pres home @o}))
-.
-
-"at your work"
-(msg (o {?_you /pres workplace @o}))
-.
-
-"at $holder(NP) ++'s work"
-(msg (o {$holder(NP) /pres workplace @o}))
-.
-
-"in the $room(KIND) in my house"
-(msg (o <what-room <what-home ?_I /pres> $room(KIND)>))
-.
-
-"in the $room(KIND) in your house"
-(msg (o <what-room <what-home ?_you /pres> $room(KIND)>))
-.
-
-"in the $room(KIND) in $holder(NP) ++'s house"
-(msg (o <what-room <what-home $holder(NP) /pres> $room(KIND)>))
-.
-
-"in the $room(KIND) at my work"
-(msg (o <what-room <what-workplace ?_I /pres> $room(KIND)>))
-.
-
-"in the $room(KIND) at your work"
-(msg (o <what-room <what-workplace ?_you /pres> $room(KIND)>))
-.
-
-"in the $room(KIND) at $holder(NP) ++'s work"
-(msg (o <what-room <what-workplace $holder(NP) /pres> $room(KIND)>))
-.
-
-"in $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(room $room(KIND))))
-.
-
-"at $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(room @nothing)))
-.
-
-"in $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(place alley) /(room @nothing)))
-:: realize-only
-.
-
-"in $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(place lane) /(room @nothing)))
-:: realize-only
-.
-
-"in $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(place passage-way) /(room @nothing)))
-:: realize-only
-.
-
-"on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(place path) /(room @nothing)))
-:: parse-only
-.
-
-"on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(place road) /(room @nothing)))
-:: realize-only
-.
-
-"on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(place street) /(room @nothing)))
-:: realize-only
-.
-
-"on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(place row-way) /(room @nothing)))
-:: realize-only
-.
-
-"on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(place trail) /(room @nothing)))
-:: realize-only
-.
-
-"on $where(ADDRESS)"
-(msg (addr $where(ADDRESS) /(place sidewalk) /(room @nothing)))
-:: realize-only
-.
-
-"on $street(PNAME)"
-(msg (addr /(street $street(PNAME)) /(number @nothing) /(place-name @nothing) /(room @nothing)))
-:: realize-only
-.
-
-"in $town(TOWN)"
-(msg (addr /(town $town(TOWN)) /(street @nothing) /(place-name @nothing) /(room @nothing)))
-.
-
-"in $country(PNAME)"
-(msg (addr /(country $country(PNAME)) /(town @nothing) /(street @nothing) /(place-name @nothing) /(room @nothing)))
-:: realize-only
-.
-
-; A post said on its own, an answer to what he does: his trade and where - "a clerk at Meridian Bank".
-"a $kind(KIND) at $org(NP)"
-(msg (o $kind(KIND|/(isa job)) {@o org $org(NP)} {@o job-id ?}))
+; A post said on its own, an answer to what he does: "a clerk at Meridian Bank".
+"$job(JOB-AT)"
+(msg $job(JOB-AT))
 :: realize-only
 .
 
