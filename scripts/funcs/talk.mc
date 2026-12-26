@@ -604,16 +604,16 @@
 
 ; (seen-free ?man ?busy) - @self sees ?man free of what he said kept him busy by ?busy: away from where
 ; he said it, dwelling since, or at nothing at all - no act of his under way or ended within
-; k-seen-idle-seconds. A man idle where he was busy, or at a dwell he was at when he said it, is still
-; about it: the barman standing behind his bar.
-(define-func seen-free (?man ?busy)
+; k-seen-idle-seconds, looked at again that often. A man idle where he was busy, or at a dwell he was at
+; when he said it, is still about it: the barman standing behind his bar.
+(define-func /recheck k-seen-idle-seconds seen-free (?man ?busy)
   (bind (any /most-substantial {?man DWELL ? ? /pres}) ?dwell)
   (bind (time seconds) ?now)
   (bind (- ?now (seconds k-seen-idle-seconds s)) ?since)
   (and (visible ?man)
        (neq (spatial ?man space) (place-of ?busy.target))
        (or (and (is-belief ?dwell) (< (elapsed /seconds ?dwell) (elapsed /seconds ?busy)))
-           (unsubstantial (any {?man ? ? ? /(during ?since ?now)} (where (is-act @o)))))))
+           (unsubstantial (any {?man ? ? ? /act /(during ?since ?now)})))))
 
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
 ; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned

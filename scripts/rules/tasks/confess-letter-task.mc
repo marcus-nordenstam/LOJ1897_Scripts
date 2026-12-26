@@ -31,7 +31,7 @@
     (try
       (belief -{@self send-mail ? ? /succ /(caused-by ?confess-letter)}
         (role ?ltr ^confession-letter (spatial @self can-reach ?ltr /env)
-                                         (unsubstantial (attr ?ltr writing))
+                                         (seems-blank ?ltr)
           (role ?partner <ever-intimate @self ?partner>
                          -{@self spouse ?partner /ever}
                          {?partner name ?}

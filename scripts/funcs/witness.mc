@@ -11,8 +11,7 @@
 ; ?act is the top of its chain as the man holds it: no act of its actor's is among its causes - the
 ; drink, not the grasp the drink explains.
 (define-func top-act (?act)
-  (and (unsubstantial (caused-by ?act {?act.subject ? ? ? /task /ever}))
-       (unsubstantial (caused-by ?act {?act.subject ? ? ? /action /ever}))))
+  (unsubstantial (caused-by ?act {?act.subject ? ? ? /act /ever})))
 
 ; The deeds the man holds that the description ?acts asks, each the top of its chain: what shows
 ; on his face is no deed he recounts.

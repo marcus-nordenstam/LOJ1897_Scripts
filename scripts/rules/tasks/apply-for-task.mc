@@ -38,11 +38,12 @@
       (stage
         (role ?app ^application (spatial @self can-reach ?app /env)
                                    <wrote @self ?app ?>
-                                   -{@self send-mail ?app ? /succ}
-                                   (substantial (attr ?app writing))
-                                   (substantial (attr ?app destination)))
+                                   -{@self send-mail ?app ? /succ})
         (role ?out ^outgoing-mail-stack (within-place ?out ?home))
-        (effects (maintain-proposal {@self send-mail ?app ?out})))
+        (effects
+          (check (substantial (attr ?app writing)))
+          (check (substantial (attr ?app destination)))
+          (maintain-proposal {@self send-mail ?app ?out})))
 
       (stage
         (effects (set-outcome ?apply-for /succ))))))

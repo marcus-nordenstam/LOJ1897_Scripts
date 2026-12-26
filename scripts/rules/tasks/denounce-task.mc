@@ -34,14 +34,14 @@
               (maintain-proposal {@self send-mail ?ltr ?out})))))
       (try
         (role ?ltr ^forged-letter (spatial @self can-reach ?ltr /env)
-                                     (unsubstantial (attr ?ltr writing))
+                                     (seems-blank ?ltr)
           (when (not (bb-any ?denounce bbk-alias)))
           (effects
             (maintain-proposal {@self INVENT-ALIAS middle}:?INVENT-ALIAS
               /(postlude (bb-write ?denounce bbk-alias (bb-read ?INVENT-ALIAS bbk-alias)))))))
       (try
         (role ?ltr ^forged-letter (spatial @self can-reach ?ltr /env)
-                                     (unsubstantial (attr ?ltr writing))
+                                     (seems-blank ?ltr)
           (role ?station ^police-station {?station address ?station-address}
             (select (policy first-match))
             (when (bb-any ?denounce bbk-alias))

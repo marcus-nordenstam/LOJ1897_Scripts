@@ -43,3 +43,8 @@
       (then (begin-belief {?doc addressee ?to})))
   (if (substantial ?date)
       (then (begin-belief {?doc write-date ?date}))))
+
+; (seems-blank ?doc) - as far as @self knows nothing is written on ?doc: he wrote nothing on it, and has
+; seen no address on it, which every letter bears on its outside.
+(define-func seems-blank (?doc)
+  (and (none <wrote @self ?doc ?>) -{?doc destination ?}))

@@ -10,9 +10,7 @@
 ; state at k-knowing-state-weight; his acts count for nothing, since seeing what a man does is
 ; familiarity's.
 (define-func knowing (?other)
-  (bind 0 ?states)
-  (for-each ?held (every {?other ? ?})
-    (if (not (is-act ?held)) (then (bind (+ ?states 1) ?states))))
+  (bind (count (every {?other ? ? /state})) ?states)
   (bind (count (every {?other (flag-labels self-disclosable) ?})) ?disclosed)
   (+ (* /float k-knowing-disclosed-weight ?disclosed) (* /float k-knowing-state-weight (- ?states ?disclosed))))
 

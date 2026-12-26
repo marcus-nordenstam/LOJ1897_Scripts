@@ -69,7 +69,7 @@
           ; she lives is a gate, not a check: he simply cannot post to her yet.
           (try
             (role ?ltr ^love-letter (spatial @self can-reach ?ltr /env)
-                                       (unsubstantial (attr ?ltr writing))
+                                       (seems-blank ?ltr)
               (role ?her-home {?paramour home ?her-home} {?her-home address ?her-address}
                               (select (policy first-match))
                 (effects

@@ -34,7 +34,7 @@
           ; reads it). No spouse, no betrayal to expose, and the gate simply never opens.
           (try
             (role ?ltr ^denunciation-letter (spatial @self can-reach ?ltr /env)
-                                               (unsubstantial (attr ?ltr writing))
+                                               (seems-blank ?ltr)
               (role ?betrayed {?cheater spouse ?betrayed} {?betrayed name ?betrayed-name}
                               (select (policy first-match))
                 (role ?cheater-home {?cheater home ?cheater-home} {?cheater-home address ?cheater-address}
