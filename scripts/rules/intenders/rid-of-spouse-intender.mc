@@ -28,6 +28,7 @@
 
 
 (intender rid-of-spouse
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream perpetration)
 

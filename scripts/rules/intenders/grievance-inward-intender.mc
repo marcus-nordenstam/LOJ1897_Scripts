@@ -17,6 +17,7 @@
 
 
 (intender suicide-disgrace
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief ?grievance {@self emotion humiliation ?target}:?grievance
@@ -27,6 +28,7 @@
     (effects (maintain-intent {@self intent {@self DIE suicide}} /(caused-by ?grievance)))))
 
 (intender suicide-grief
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief ?grievance {@self emotion grief ?target}:?grievance

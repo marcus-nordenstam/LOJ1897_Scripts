@@ -16,6 +16,7 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-others-fallen-woman
+  (answer half-hourly)
   ; Per-observer: marks / un-marks ?other from the liaison beliefs @self holds (gender / spouse /
   ; lover / prototype role filters). The mint-band hysteresis makes a same-band value a no-op.
   (rng-stream behaviour)

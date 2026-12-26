@@ -9,6 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-friend
+  (answer half-hourly)
   (and
     (try
       (role ?other {@self like|adore ?other}:?warmth -{@self friend|parent|stepparent|child|stepchild ?other}

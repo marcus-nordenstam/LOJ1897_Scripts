@@ -16,6 +16,7 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-others-conduct
+  (answer half-hourly)
   ; Per-observer: re-bands a tracked ?other from the impressions @self holds of them (impression /
   ; the held-lax bands). The mint-band hysteresis makes a same-band value a no-op.
   (rng-stream behaviour)

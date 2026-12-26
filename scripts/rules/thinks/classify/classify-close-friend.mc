@@ -4,6 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-close-friend
+  (answer half-hourly)
   (and
     (try
       (role ?other {@self friend ?other} {@self adore ?other} {@self cherish|love ?other}

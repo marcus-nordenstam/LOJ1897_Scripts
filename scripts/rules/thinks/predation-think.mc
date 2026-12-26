@@ -1,5 +1,6 @@
 ; --- profile seeding (one-shot, precedes the first hunt) --------------------
 (think seed-predation-profile
+  (answer nightly)
   (cooldown 1 m try-once)
   (rng-stream perpetration)
   (belief {@self psychopathy ?psychopathy}

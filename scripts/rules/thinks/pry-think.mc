@@ -6,6 +6,7 @@
 ; so a tryst behind a closed door is still witnessed by the household around it.
 ; One visitor is enough to suspect a host, so each host is one activation.
 (think pry
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream incidents)
   (belief {@self age-band young-adult|middle-aged|mature|elderly}

@@ -28,6 +28,7 @@
 ; Make the focus's discreditable material public. Two grievances drive it and they
 ; are different acts: answering a slight against yourself, and answering a wrong.
 (intender expose-slight
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
@@ -44,6 +45,7 @@
       (effects (maintain-intent {@self intent {@self expose ?target}} /(caused-by ?grievance))))))
 
 (intender expose-wrongdoing
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
@@ -62,6 +64,7 @@
 ; ---- humiliate -------------------------------------------------------------
 ; Put the focus down in public - the status answer to a status injury.
 (intender humiliate-slight
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
@@ -80,6 +83,7 @@
 ; Press a threat on the focus. Silencing the source of a slight and holding on to
 ; someone you are losing are the same act for opposite reasons, so they are two rules.
 (intender coerce-silence
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
@@ -95,6 +99,7 @@
       (effects (maintain-intent {@self intent {@self coerce ?target}} /(caused-by ?grievance))))))
 
 (intender coerce-hold
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
@@ -112,6 +117,7 @@
 ; ---- seduce ----------------------------------------------------------------
 ; Replace what was lost by taking someone else's attachment.
 (intender seduce-replacement
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}
@@ -130,6 +136,7 @@
 ; steers it, so the drive is the grievance's heat alone. A man who has named his price for
 ; it is answered by paying it or not (intenders/terms-intender.mc), never by a bribe besides.
 (intender bribe-to-bury
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief {@self inhibition ?inhibition}

@@ -7,6 +7,7 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-acquaintance
+  (answer half-hourly)
   (and
     (try
       (role ?other {?other (flag-labels self-disclosable) ?} <a-human ?other>

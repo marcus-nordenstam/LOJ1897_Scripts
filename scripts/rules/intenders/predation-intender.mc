@@ -37,6 +37,7 @@
 
 ; --- the hunt ---------------------------------------------------------------
 (intender predation
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream perpetration)
 

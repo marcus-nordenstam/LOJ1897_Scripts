@@ -6,6 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (intender arranged-match
+  (answer half-hourly)
   (cooldown 1 m try-once)
   (rng-stream marriages)
   (belief ?aim {@self life-aim respectability-aim|wealth-aim}:?aim

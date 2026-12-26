@@ -8,6 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-neighbour
+  (answer half-hourly)
   (and
     (try
       (role ?other <a-human ?other> {?other home ?} -{@self neighbour ?other} (neq ?other @self)

@@ -6,6 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (intender want-work
+  (answer half-hourly)
   (aspect labour)
   (belief ?aim {@self age ?age}
               {@self life-aim ?}:?aim
