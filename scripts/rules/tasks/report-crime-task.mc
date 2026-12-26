@@ -32,21 +32,23 @@
         (bind (report-of ?focus ?player) ?report)
         (if (substantial ?report)
             (then (bb-write ?report-crime bbk-report ?report)
+                  (bb-write ?report-crime bbk-report-hearer ?player)
                   (begin-belief {@self obligation {@self SAY ?report ?player} ?player /(caused-by ?report-crime)})))))
     (try
       (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)
                  (not (bb-any ?report-crime bbk-case-opened))
-                 (report-told (bb-read ?report-crime bbk-report) (observe /omniscient (the-player)))))
+                 (report-told (bb-read ?report-crime bbk-report) (bb-read ?report-crime bbk-report-hearer))))
       (effects
         (open-report-case ?focus)
         (bb-write ?report-crime bbk-case-opened @true)))
     (try
       (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)
-                 (report-told (bb-read ?report-crime bbk-report) (observe /omniscient (the-player)))
-                 (unsubstantial (shared-talk (observe /omniscient (the-player))))))
+                 (report-told (bb-read ?report-crime bbk-report) (bb-read ?report-crime bbk-report-hearer))
+                 (unsubstantial (shared-talk (bb-read ?report-crime bbk-report-hearer)))))
       (effects
         (leave-role (bb-read ?report-crime bbk-crime-report) reporter)
         (bb-clear ?report-crime bbk-report)
+        (bb-clear ?report-crime bbk-report-hearer)
         (set-outcome ?report-crime /succ)))
     ; written, for the record
     (try

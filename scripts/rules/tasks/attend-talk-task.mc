@@ -29,7 +29,7 @@
       (lod presented)
       (lint-waive cacheable-read-in-when)
       (bind (what-focus ?talk) ?focus)
-      (when (and (substantial ?focus) (not (is-spot (talk-place-off ?talk))) (not (is-facing ?focus))))
+      (when (substantial ?focus) (poll (not (is-spot (talk-place-off ?talk))) (not (is-facing ?focus))))
       (effects (maintain-proposal {@self TURN-TO ?focus})))
     (try
       (lod presented)

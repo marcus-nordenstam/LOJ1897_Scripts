@@ -6,6 +6,7 @@
 (bb-key bbk-application /(scope private) /(shape single))
 (bb-key bbk-letter /(scope private) /(shape single))
 (bb-key bbk-report /(scope private) /(shape single))
+(bb-key bbk-report-hearer /(scope private) /(shape single))
 (bb-key bbk-crime-report /(scope private) /(shape single))
 (bb-key bbk-case-opened /(scope private) /(shape single))
 (bb-key bbk-listing /(scope private) /(shape single))

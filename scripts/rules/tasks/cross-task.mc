@@ -32,7 +32,7 @@
                             (case (hurried ?cross) (maintain-proposal {@self WALK ?beyond k-hurried-walk-push}))
                             (else (maintain-proposal {@self WALK ?beyond})))))
       (stage (effects (set-outcome ?cross /succ))))
-    (try (when (and (in-near-room ?passage) (barred ?passage) (not (passage-stance-exists ?passage))))
+    (try (when (in-near-room ?passage) (barred ?passage) (poll (not (passage-stance-exists ?passage))))
          (effects (set-outcome ?cross /fail)))
     (try (belief (or (barred-locked ?passage)
                          {@self OPEN ?passage /fail /(caused-by ?cross)}

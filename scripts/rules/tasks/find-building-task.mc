@@ -55,17 +55,17 @@
             (substantial ?house))
       (effects (maintain-proposal {@self go-to ?house reach})))
     (try
-      (when (and (latch-eval (closest-unobserved building ?region): ?dest)
-                 (substantial ?dest)
-                 (observed ?dest /not)
-                 (travel-spot (spatial ?dest bounds /env)): ?spot
-                 {@self go-to ?spot on-spot /succ /(caused-by ?find-building)}))
+      (when (latch-eval (closest-unobserved building ?region): ?dest)
+            (substantial ?dest)
+            (observed ?dest /not)
+            (poll (travel-spot (spatial ?dest bounds /env)): ?spot)
+            {@self go-to ?spot on-spot /succ /(caused-by ?find-building)})
       (effects (observe ?dest)))
     (try
-      (when (and (latch-eval (closest-unobserved building ?region): ?dest)
-                 (substantial ?dest)
-                 (observed ?dest /not)
-                 (travel-spot (spatial ?dest bounds /env)): ?spot))
+      (when (latch-eval (closest-unobserved building ?region): ?dest)
+            (substantial ?dest)
+            (observed ?dest /not)
+            (poll (travel-spot (spatial ?dest bounds /env)): ?spot))
       (effects
         (check (is-spot ?spot))
         (maintain-proposal {@self go-to ?spot on-spot})))

@@ -49,7 +49,7 @@
                 {?job job-id ?line}
                 {?org name ?org-name}
                 (kind ?job): ?jk
-                (table-match (attr ?reg writing) job-id ?line shift ?shift)
+                (poll (table-match (attr ?reg writing) job-id ?line shift ?shift))
                 (table-match income-by-level level trainee income ?salary))
           (effects
             (if (unsubstantial (attr ?ltr writing))

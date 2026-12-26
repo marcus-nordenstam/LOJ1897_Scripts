@@ -47,8 +47,8 @@
               ; A MAN AT THE COUNTER keeps the book open too: the duty that ended the minute the
               ; last seat filled left the applicants still standing there unanswered, and a man
               ; holding an offer with nobody keeping the book comes back every day (measured).
-              (when (or (table-match (attr ?reg writing) worker @nothing)
-                             {?duty-org display-ad ?}
-                             (substantial (any {? accept-job-offer ?}))))
+              (when (poll (or (table-match (attr ?reg writing) worker @nothing)
+                              {?duty-org display-ad ?}
+                              (substantial (any {? accept-job-offer ?})))))
               (effects
                        (maintain-proposal {@self recruit-staff ?duty-org})))))))))

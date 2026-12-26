@@ -6,14 +6,14 @@
 
 (think lapse-terms
   (role ?hearer {@self terms ?hearer (consequence (none ?) ?outcome ?deadline)}:?terms
-    (when (not (eval (terms-condition ?terms))))
+    (when (poll (not (eval (terms-condition ?terms)))))
     (effects (end-belief ?terms))))
 
 (think lapse-unmet-terms
   (role ?hearer {@self terms ?hearer (consequence (every ?) ?outcome ?deadline)}:?terms
     (when (neq ?deadline @ongoing)
           (due (after ?deadline) 0 0)
-          (empty (eval (terms-condition ?terms))))
+          (poll (empty (eval (terms-condition ?terms)))))
     (effects (end-belief ?terms))))
 
 ; A man who demanded a payment sees the payment made, never what it counted out or what it was for:

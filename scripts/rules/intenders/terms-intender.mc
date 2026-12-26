@@ -26,7 +26,7 @@
   (role ?hearer {@self terms ?hearer (consequence (none ?) ?outcome ?deadline)}:?terms
                 -{?hearer condition dead}
     (when (due (after ?deadline) 0 0)
-          (eval (terms-condition ?terms)))
+          (poll (eval (terms-condition ?terms))))
     (declare-utility errand)
     (effects (maintain-intent {@self intent ?outcome} /(caused-by ?terms)))))
 
@@ -44,17 +44,15 @@
                -{?maker condition dead}
     (and
       (try
-        (when (> (terms-weight ?maker ?outcome) (compliance-cost (terms-act ?terms)))
-              (poll (terms-demand ?terms)
-                    (eval (terms-condition ?terms))
-                    (> (terms-weight ?maker ?outcome) (compliance-cost (terms-act ?terms)))))
+        (when (poll (> (terms-weight ?maker ?outcome) (compliance-cost (terms-act ?terms)))
+                    (terms-demand ?terms)
+                    (eval (terms-condition ?terms))))
         (declare-utility errand)
         (declare-urgency (urgency-ramp (deadline-end ?deadline) k-terms-lead-hours k-terms-urgency-floor))
         (effects (maintain-intent {@self intent (terms-act ?terms)} /(caused-by ?terms))))
       (try
         (when (not (due (after ?deadline) 0 0))
-              (> (terms-weight ?maker ?outcome) (act-want (terms-act ?terms)))
-              (poll (not (terms-demand ?terms))
-                    (> (terms-weight ?maker ?outcome) (act-want (terms-act ?terms)))))
+              (poll (> (terms-weight ?maker ?outcome) (act-want (terms-act ?terms)))
+                    (not (terms-demand ?terms))))
         (declare-utility errand)
         (effects (maintain-belief {@self forgo (terms-condition-act ?terms) /(caused-by ?terms)}))))))
