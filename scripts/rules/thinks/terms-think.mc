@@ -34,29 +34,25 @@
 ; maker cutting him off, as he comes to know it (learn-terms-disinherited), a payment made him (learn-terms-repaid). Standing terms are judged by no one deadline.
 (think learn-terms-exposed
   (lint-waive say-search)
-  (role ?maker {?maker terms @self ?}
-               {?maker terms @self (consequence ? {?maker expose @self} ?deadline)}:?terms
+  (role ?maker {?maker terms @self (consequence ? {?maker expose @self} ?deadline)}:?terms
     (when (neq ?deadline @ongoing)
           {?maker SAY (msg {@you lover ?}) @self /past})
     (effects (judge-terms ?terms ?maker (terms-called-for ?terms)))))
 
 (think learn-terms-disinherited
-  (role ?maker {?maker terms @self ?}
-               {?maker terms @self (consequence ? {?maker disinherit @self} ?deadline)}:?terms
+  (role ?maker {?maker terms @self (consequence ? {?maker disinherit @self} ?deadline)}:?terms
     (when (neq ?deadline @ongoing)
           {?maker disinherit @self /ever})
     (effects (judge-terms ?terms ?maker (terms-called-for ?terms)))))
 
 (think learn-terms-repaid
-  (role ?maker {?maker terms @self ?}
-               {?maker terms @self (consequence ? {?maker pay @self ?} ?deadline)}:?terms
+  (role ?maker {?maker terms @self (consequence ? {?maker pay @self ?} ?deadline)}:?terms
     (when (neq ?deadline @ongoing)
           {?maker pay @self ? /succ /ever})
     (effects (judge-terms ?terms ?maker (terms-called-for ?terms)))))
 
 (think judge-terms-overdue
-  (role ?maker {?maker terms @self ?}
-               {?maker terms @self (consequence ? ? ?deadline)}:?terms
+  (role ?maker {?maker terms @self (consequence ? ? ?deadline)}:?terms
     (when (neq ?deadline @ongoing)
           (due (after (terms-judged-at ?deadline)) 0 0))
     (effects (judge-terms ?terms ?maker (not (terms-called-for ?terms))))))

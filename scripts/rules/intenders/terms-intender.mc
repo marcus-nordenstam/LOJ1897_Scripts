@@ -39,8 +39,7 @@
 
 (intender live-under-terms
   (cooldown 1 d try-once)
-  (role ?maker {?maker terms @self ?}
-               {?maker terms @self (consequence ? ?outcome ?deadline)}:?terms
+  (role ?maker {?maker terms @self (consequence ? ?outcome ?deadline)}:?terms
                -{?maker condition dead}
     (and
       (try
