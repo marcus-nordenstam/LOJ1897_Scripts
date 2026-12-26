@@ -7,7 +7,7 @@
   (bind (+ (count (every {@self go-to ? ? /ever /(caused-by ?attend-talk)}))
            (count (every {@self enter-room ? /ever /(caused-by ?attend-talk)})))
         ?moves)
-  (when (> ?moves k-talk-spot-max-moves))
+  (belief (> ?moves k-talk-spot-max-moves))
   (effects
     (debug-print "talk spot: @self walked ?moves times to take his place in ?talk")
     (expect @false "talk spot: a man walked over and over to take his place in a talk")))

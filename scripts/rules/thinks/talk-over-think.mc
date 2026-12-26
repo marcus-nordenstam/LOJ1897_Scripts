@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; talk-over (think). A TALK ENDS BY THE LULL OR BY BEING OUTBID, NEVER BY THE GOODBYE. @self's part in a
-; talk ends when it has fallen quiet (talked-out) and its closing is done (closing-done) - presented,
+; talk ends when it has fallen quiet (talked-out) and its closing is done - presented,
 ; his plain goodbye said, or failed, or k-farewell-wait-s after he began it; unpresented at once - when the
 ; act that outbid it, which took its leave first (tasks/say-goodbye-task.mc), begins (left-by-act); when
 ; he is left alone in it; or, once he has held it k-notice-s, when he sees nobody else in it awake: out of
@@ -13,32 +13,35 @@
 
 (think talk-over
   (role ?talk {?talk participant @self}:?part {?talk venue ?}
+    (bind (quiet-from ?talk ?part) ?quiet-from)
+    (bind (obliger-heard ?talk) ?obliger-heard)
     (preemptive-or
       (try
-        (when (poll (talked-out ?talk ?part)) (poll (not (obliger-waiting ?talk)))
-              (poll (closing-done ?talk ?part)))
+        (lod unpresented)
+        (when (talked-out ?quiet-from ?obliger-heard))
         (effects (clear-participant ?talk)))
-      ; Presented, he looks round again once the closing's bound has passed.
       (try
         (lod presented)
-        (when (poll (talked-out ?talk ?part)) (poll (not (obliger-waiting ?talk))))
-        (effects (set-think-alarm (+ (time seconds) (closing-left-s ?talk)))))
-      (try
-        (when (poll (left-by-act ?talk ?part)))
+        (belief (not (leave-due ?talk)))
+        (when (talked-out ?quiet-from ?obliger-heard))
         (effects (clear-participant ?talk)))
       (try
-        (when (unsubstantial (bb-public-any ?talk bbk-hail))
-              (poll (not (other-participant-in ?talk))))
+        (lod presented)
+        (belief {@self say-goodbye ?talk @nothing}:?say-goodbye)
+        (when (talked-out ?quiet-from ?obliger-heard)
+              (>= (elapsed /seconds ?say-goodbye) k-farewell-wait-s))
         (effects (clear-participant ?talk)))
       (try
-        (when (unsubstantial (bb-public-any ?talk bbk-hail))
-              (poll (>= (elapsed /seconds ?part) k-notice-s))
-              (poll (sees-nobody-in ?talk)))
+        (belief (left-by-act ?talk ?part))
         (effects (clear-participant ?talk)))
-      ; He looks round once he has held his part k-notice-s, whatever else he is about.
       (try
-        (when (poll (< (elapsed /seconds ?part) k-notice-s)))
-        (effects (set-think-alarm (+ (time seconds) (- k-notice-s (elapsed /seconds ?part)))))))))
+        (belief (unsubstantial (bb-public-any ?talk bbk-hail)) (not (other-participant-in ?talk)))
+        (effects (clear-participant ?talk)))
+      (try
+        (belief (unsubstantial (bb-public-any ?talk bbk-hail)))
+        (when (>= (elapsed /seconds ?part) k-notice-s))
+        (belief (sees-nobody-in ?talk))
+        (effects (clear-participant ?talk))))))
 
 ; (took-leave ?talk ?part) - ?talk's log holds a leave-taking @self said in it since he took his part
 ; ?part in it.
@@ -58,22 +61,6 @@
 ; (farewell-line ?msg) - ?msg is a goodbye: a leave-taking, or a goodbye bid back to one.
 (define-func farewell-line (?msg)
   (or (leave-taking-line ?msg) (matches ?msg (formulaic farewell-response))))
-
-; (closing-left-s ?talk) - the seconds left of the closing of ?talk, talked out: k-farewell-wait-s from
-; the start of his plain goodbye to it, all of them while he has not begun it.
-(define-func closing-left-s (?talk)
-  (bind (any /most-substantial {@self say-goodbye ?talk @nothing}) ?bye)
-  (bind (+ /float k-farewell-wait-s 0) ?wait)
-  (flip (is-belief ?bye) (max 0.0 (- ?wait (elapsed /seconds /float ?bye))) ?wait))
-
-; (closing-done ?talk ?part) - the closing of ?talk, talked out, is done: unpresented it has none;
-; presented, no goodbye of his is due any more - his goodbye to it is over, whatever came of it, or
-; nobody is left to hear it - or k-farewell-wait-s have passed since he began his plain goodbye. He
-; begins it the moment he finds the talk talked out (drivers/take-leave-driver.mc).
-(define-func closing-done (?talk ?part)
-  (or (not (presented-lod))
-      (not (leave-due ?talk))
-      (and (substantial (any {@self say-goodbye ?talk @nothing})) (<= (closing-left-s ?talk) 0.0))))
 
 ; (left-by-act ?talk ?part) - the act @self took his leave of ?talk for, since he took his part ?part in
 ; it, is under way: his goodbye naming it is over, said or not, and that act - of its label, done to the

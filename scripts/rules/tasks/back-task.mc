@@ -9,10 +9,10 @@
   (role ?wp {?org workplace ?wp}
     (and
       (try
-        (when (not (within-space @self ?wp)))
+        (belief (not (within-space @self ?wp)))
         (effects (maintain-proposal {@self enter-room ?wp})))
       (try
-        (when (within-space @self ?wp))
+        (belief (within-space @self ?wp))
         (effects
           (begin-belief {@self backed-by ?org})
           (set-outcome ?back /succ))))))

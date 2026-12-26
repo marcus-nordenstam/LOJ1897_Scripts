@@ -18,11 +18,12 @@
   (belief ?guilt {@self emotion guilt ?crime}:?guilt
     (role ?talk {?talk participant @self}
       (role ?player {?talk participant ?player} (is-player ?player)
-        (when (crime-act ?crime)
-              (poll (link-opportunity ?player ?crime))
-              (poll (link-means ?player ?crime))
-              (poll (> (burden-carried ?crime) (confession-cost ?crime ?player)))
-              (poll (is-belief (pressing-line ?talk ?player ?crime))))
+        (when (crime-act ?crime))
+        (belief (link-opportunity ?player ?crime) (link-means ?player ?crime))
+        (bind (full-burden ?crime) ?burden)
+        (poll (confession-cost ?crime ?player): ?cost)
+        (when (> (* ?burden (carried-share ?crime)) ?cost))
+        (poll (is-belief (pressing-line ?talk ?player ?crime)))
         (declare-utility want (- (burden-carried ?crime) (confession-cost ?crime ?player)))
         (effects
           (bind (as-reply-to (msg /utterable ?crime) (pressing-line ?talk ?player ?crime)) ?confession)

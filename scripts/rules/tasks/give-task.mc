@@ -25,34 +25,35 @@
   (cease (clear-offer ?give ?recipient))
   (and
     (try
-      (when (and (unsubstantial (offer-thing @self ?recipient))
-                 (!= (spatial ?thing held-by) @self)
-                 (!= (spatial ?thing held-by) ?recipient)))
+      (belief (unsubstantial (offer-thing @self ?recipient))
+              (!= (spatial ?thing held-by) @self)
+              (!= (spatial ?thing held-by) ?recipient))
       (effects (maintain-proposal {@self take ?thing})))
     (try
-      (when (and (= (spatial ?thing held-by) @self) (unsubstantial (offer-said ?recipient (offer-since ?give)))))
+      (belief (= (spatial ?thing held-by) @self)
+              (unsubstantial (offer-said ?recipient (offer-since ?give))))
       (effects
         (bind (offer-phrase ?give) ?offer)
         (maintain-intent {@self intent {@self SAY (formulaic /opener ?offer) ?recipient}})))
     (try
-      (when (and (unsubstantial (offer-thing @self ?recipient))
-                 (= (spatial ?thing held-by) @self)
-                 (or (substantial (offer-of @self ?recipient))
-                     (and (in-same-talk @self ?recipient)
-                          (substantial (offer-said ?recipient (offer-since ?give)))))))
+      (belief (unsubstantial (offer-thing @self ?recipient))
+              (= (spatial ?thing held-by) @self)
+              (or (substantial (offer-of @self ?recipient))
+                  (and (in-same-talk @self ?recipient)
+                       (substantial (offer-said ?recipient (offer-since ?give))))))
       (effects (make-offer ?give ?thing ?recipient (offer-said ?recipient (offer-since ?give)))))
     (try
-      (when (and (substantial (offer-thing @self ?recipient)) (= (spatial ?thing held-by) @self)
-                 (not (spatial @self can-reach ?recipient /env))))
+      (belief (substantial (offer-thing @self ?recipient)) (= (spatial ?thing held-by) @self)
+              (not (spatial @self can-reach ?recipient /env)))
       (effects (maintain-proposal {@self go-to ?recipient reach})))
     (try
-      (when (and (substantial (offer-thing @self ?recipient)) (= (spatial ?thing held-by) @self)
-                 (spatial @self can-reach ?recipient /env)))
+      (belief (substantial (offer-thing @self ?recipient)) (= (spatial ?thing held-by) @self)
+              (spatial @self can-reach ?recipient /env))
       (effects (bind (spatial ?thing gripped-by) ?hand)
                (maintain-proposal {@self PRESENT ?recipient ?hand})
                (maintain-proposal {@self AWAIT ?recipient})))
     (try
-      (when (and (eq (offer-state @self ?recipient) taken) (!= (spatial ?thing held-by) @self)))
+      (belief (eq (offer-state @self ?recipient) taken) (!= (spatial ?thing held-by) @self))
       (effects (set-outcome ?give /succ)))
     (try
       (belief {@self hail ?recipient /fail /(caused-by ?give)}

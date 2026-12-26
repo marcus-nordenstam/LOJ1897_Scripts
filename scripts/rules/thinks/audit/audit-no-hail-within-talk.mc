@@ -5,7 +5,7 @@
 (audit audit-no-hail-within-talk
   (on-begin {@self hail ?partner}:?hail)
   (bind (any /most-substantial {? participant @self}) ?part)
-  (when (is-belief ?part))
+  (belief (is-belief ?part))
   (effects
     (debug-print "talk-invariant I1 NO-HAIL-WITHIN-TALK: @self hailed ?partner while in the talk (what-talk @self)")
     (expect @false "talk-invariant I1 NO-HAIL-WITHIN-TALK: a man hailed while in a talk")))
@@ -13,7 +13,7 @@
 (audit audit-no-part-beside-hail
   (on-begin {?talk participant @self}:?part)
   (role ?partner {@self hail ?partner}:?hail
-    (when (unsubstantial (caused-by ?part ?hail)))
+    (belief (unsubstantial (caused-by ?part ?hail)))
     (effects
       (debug-print "talk-invariant I1 NO-HAIL-WITHIN-TALK: @self took his part in ?talk while hailing ?partner")
       (expect @false "talk-invariant I1 NO-HAIL-WITHIN-TALK: a man hailed while in a talk"))))

@@ -5,9 +5,9 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {?person name ?name}
-  (when (and (dirty-born)
-             (is-a ?person human)
-             (unsubstantial (any {?person gender ?}))))
+  (on born)
+  (belief (is-a ?person human)
+          (unsubstantial (any {?person gender ?})))
   (effects
     (bind (name-gender ?name) ?gender)
     (if (substantial ?gender)

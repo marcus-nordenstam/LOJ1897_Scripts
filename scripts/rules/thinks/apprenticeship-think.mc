@@ -86,8 +86,8 @@
 
     ;; A trainee who has held the trainee rank at least three years; the chance
     ;; spreads completion over the following years (0.033/mo ~= the old 0.4/yr).
-    (when (and (>= (- (year (time date)) (year (start-time ?rank))) 3)
-               (latch-eval (chance 0.033))))
+    (when (>= (- (year (time date)) (year (start-time ?rank))) 3))
+    (latch-eval (chance 0.033))
 
     (effects
       ;; Advance his own rank one rung (trainee -> apprentice; the (when) gates this

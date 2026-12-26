@@ -13,7 +13,7 @@
   (aux ?)
   (and
     (try
-      (when (or (spatial ?agent co-located @self) (spatial ?agent space)))
+      (belief (or (spatial ?agent co-located @self) (spatial ?agent space)))
       (declare-utility always-pick)
       (effects (maintain-intent {@self intent {@self SAY (msg /utterable {?agent acquire ?kind}) ?agent}})))
     (try

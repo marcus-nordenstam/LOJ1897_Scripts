@@ -17,13 +17,13 @@
       (belief {@self SAY (formulaic introduction ?..) /succ /(caused-by ?introduce)}
         (effects (set-outcome ?introduce /succ))))
     (try
-      (when (or (not (spatial ?b co-located @self /env)) (not (visible ?b))))
+      (belief (or (not (spatial ?b co-located @self /env)) (not (visible ?b))))
       (effects (maintain-proposal {@self go-to ?b talk-distance})))
     (try
-      (when (not (spatial ?a co-located @self /env)))
+      (belief (not (spatial ?a co-located @self /env)))
       (effects (maintain-proposal {@self CONVEY ?a})))
     (try
-      (when (visible ?a) (visible ?b))
+      (belief (visible ?a) (visible ?b))
       (bind (what-kin-bond ?b ?a) ?bond-to-a)
       (bind (what-kin-bond ?a ?b) ?bond-to-b)
       (effects

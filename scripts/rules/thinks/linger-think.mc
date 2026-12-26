@@ -11,21 +11,11 @@
   (belief {@self satiety sated}:?satiety
     (belief ?eat {@self eat ? ? /succ /past /most-recent}:?eat
       (bind (meal-at ?eat.target ?eat.auxiliary) ?meal)
-      (when (is-object ?meal)
-            (is-table-meal ?meal)
-            (poll (lingers-after ?eat)))
-      (effects
-        (set-think-alarm (linger-end ?eat))
-        (take-role ?meal diner))
+      (latch-eval (is-object ?meal)
+                  (is-table-meal ?meal))
+      (when (not (passed (* 60 k-linger-minutes) ?eat)))
+      (effects (take-role ?meal diner))
       (cease (leave-role ?meal diner)))))
-
-; (linger-end ?eat) - the instant @self's lingering at the meal his ended ?eat was ends.
-(define-func linger-end (?eat)
-  (+ (end-time ?eat) (seconds k-linger-minutes min)))
-
-; (lingers-after ?eat) - @self ate ?eat, ended, no longer ago than he lingers at a meal.
-(define-func lingers-after (?eat)
-  (< (time seconds) (linger-end ?eat)))
 
 ; How long a sated man sits on at the table after his last bite, at most.
 (define-const k-linger-minutes 30)

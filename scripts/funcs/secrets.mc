@@ -231,11 +231,22 @@
 (define-func relief (?belief ?listener)
   (* (burden-carried ?belief) (clamp (stance-band ?listener trust) 0.0 1.0)))
 
-; (burden-carried ?belief) - what carrying ?belief weighs on @self, all of it set down when it is told:
+; (burden-carried ?belief) - what carrying ?belief weighs on @self, all of it set down when it is told: its
+; full weight (full-burden) by the days he has carried it (carried-share).
+(define-func burden-carried (?belief)
+  (bind (crime-root ?belief) ?crime)
+  (* (full-burden ?belief) (carried-share (flip (substantial ?crime) ?crime ?belief))))
+
+; (carried-share ?carried) - how much of its full weight what @self has carried since ?carried began has
+; come to, from nothing to 1 at k-burden-full-days.
+(define-func carried-share (?carried)
+  (clamp (/ (* /float 1.0 (elapsed /days (start-time ?carried))) k-burden-full-days) 0.0 1.0))
+
+; (full-burden ?belief) - what carrying ?belief comes to weigh on @self:
 ; the strongest feeling he holds over the deed it is kept for - his guilt, his fear of its coming out -
 ; or, for a belief of his own no crime is behind, over the belief itself, at the level he carries it,
-; by the days he has carried it, as his nerves bear them.
-(define-func burden-carried (?belief)
+; as his nerves bear it.
+(define-func full-burden (?belief)
   (bind (crime-root ?belief) ?crime)
   (bind 0.0 ?felt)
   (bind ?belief ?carried)
@@ -249,9 +260,7 @@
   (cond
     (case (<= ?felt 0.0) 0.0)
     (else
-      (bind (* /float 1.0 (elapsed /days (start-time ?carried))) ?days)
       (any /most-substantial {@self volatility ?volatility=0.5})
       (any /most-substantial {@self withdrawal ?withdrawal=0.5})
-      (bind (* (clamp (/ ?days k-burden-full-days) 0.0 1.0) (/ (+ ?volatility ?withdrawal) 2.0)) ?burden)
-      (* k-relief-utility (clamp ?felt 0.0 1.0) ?burden))))
+      (* k-relief-utility (clamp ?felt 0.0 1.0) (/ (+ ?volatility ?withdrawal) 2.0)))))
 

@@ -7,7 +7,7 @@
 
 (think aka-refuted
   (role ?object <maybe-aka ?object ?>
-    (when (poll (holds-excluded-aka ?object)))
+    (poll (holds-excluded-aka ?object))
     (effects
       (for-each ?aka (every <maybe-aka ?object ?>:@o)
         (if (aka-excluded ?object ?aka.target)

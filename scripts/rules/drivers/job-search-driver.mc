@@ -17,9 +17,9 @@
   (and
     (try
       (role ?job {?job offered-to @self}
-        (when (and (hours k-business-open-hour k-business-close-hour)
-                   -{@self accept-job-offer ?job /succ}
-                   -{@self accept-job-offer ?job /fail}))
+        (when (hours k-business-open-hour k-business-close-hour))
+        (belief -{@self accept-job-offer ?job /succ}
+                -{@self accept-job-offer ?job /fail})
         (effects (maintain-proposal {@self accept-job-offer ?job}))))
 
     ; ONE application at a time, and none while an offer waits to be taken up.
@@ -31,31 +31,32 @@
                      {?job job-id ?}
                      -{? job ?job}
                      (select (score 1) (policy roulette))
-            (when (and (hours k-business-open-hour k-business-close-hour)
-                       (kind ?job): ?jk
-                       (flip (table-match occupations job ?jk class-floor ?cf0) ?cf0 lower): ?cf
-                       (>= (cond
-                             (case {@self class-situation upper}  2)
-                             (case {@self class-situation middle} 1)
-                             (case {@self class-situation lower}  0)
-                             (else -1)) (switch (kind ?cf)
-                                          (on upper  2)
-                                          (on middle 1)
-                                          (else 0)))
-                       -{@self apply-for ?job /succ}))
+            (when (hours k-business-open-hour k-business-close-hour)
+                  (kind ?job): ?jk
+                  (flip (table-match occupations job ?jk class-floor ?cf0) ?cf0 lower): ?cf)
+            (belief (>= (cond
+                          (case {@self class-situation upper}  2)
+                          (case {@self class-situation middle} 1)
+                          (case {@self class-situation lower}  0)
+                          (else -1)) (switch (kind ?cf)
+                                       (on upper  2)
+                                       (on middle 1)
+                                       (else 0)))
+                    -{@self apply-for ?job /succ})
             (effects (maintain-proposal {@self apply-for ?job} /quit-trying-on-fail))))))
 
     (try
       (belief -{@self apply-for ? /pres}
         (role ?board ^church-building (select (score (near @self ?board)) (policy roulette unknown-last))
-          (when (and (hours k-business-open-hour k-business-close-hour)
-                     (>= (days-since-last <{@self read-job-board ?board /succ}>:@o) k-board-visit-days)))
+          (when (hours k-business-open-hour k-business-close-hour))
+          (bind (last-of <{@self read-job-board ?board /succ}>:@o) ?last-read)
+          (when (>= (days-since ?last-read) k-board-visit-days))
           (effects (maintain-proposal {@self read-job-board ?board})))))
 
     (try
       (role -?church ^church-building)
-      (when (and (hours k-business-open-hour k-business-close-hour)
-                 -{@self find-building church-building ? /fail}))
+      (when (hours k-business-open-hour k-business-close-hour))
+      (belief -{@self find-building church-building ? /fail})
       (effects (maintain-proposal {@self find-building church-building (current-exterior @self)})))))
 
 ; The hours a place of business keeps: errands to a board, an office or a counter are

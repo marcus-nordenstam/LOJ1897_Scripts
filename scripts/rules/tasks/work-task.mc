@@ -29,8 +29,8 @@
   (role ?job {@self job ?job}
     (role ?org {?job org ?org}
                {?org workplace ?wp}
-      (when (latch-eval (current-shift ?job): ?hours)
-            (on-shift ?hours))
+      (latch-eval (current-shift ?job): ?hours)
+      (when (on-shift ?hours))
       (cease (if (not (on-shift ?hours))
                  (then (set-outcome ?work /succ))))
       (and
@@ -47,8 +47,8 @@
               ; A MAN AT THE COUNTER keeps the book open too: the duty that ended the minute the
               ; last seat filled left the applicants still standing there unanswered, and a man
               ; holding an offer with nobody keeping the book comes back every day (measured).
-              (when (poll (or (table-match (attr ?reg writing) worker @nothing)
-                              {?duty-org display-ad ?}
-                              (substantial (any {? accept-job-offer ?})))))
+              (poll (or (table-match (attr ?reg writing) worker @nothing)
+                        {?duty-org display-ad ?}
+                        (substantial (any {? accept-job-offer ?}))))
               (effects
                        (maintain-proposal {@self recruit-staff ?duty-org})))))))))

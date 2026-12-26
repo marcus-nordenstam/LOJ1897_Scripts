@@ -23,22 +23,22 @@
     (try
       (role ?shop ^shop (not (spatial @self building ?shop))
                     (select (score (near @self ?shop)) (policy roulette unknown-last))
-        (when (empty (spatial @self hold ?kind)))
+        (belief (empty (spatial @self hold ?kind)))
         (declare-utility fallback)
         (effects (maintain-proposal {@self enter-building ?shop}))))
     ; at a source, unwatched -> take a shelf item of the kind (the guarded snatch).
     (try
       (role ?loot (spatial (spatial @self space) contents) (is-a ?loot ?kind) (claimable ?loot)
                   -{@self take ?loot /fail /(caused-by ?steal)} (select (policy first-match))
-        (when (and (empty (spatial @self hold ?kind))
-                   (is-a (spatial @self building) shop)
-                   (= (count (spatial (spatial @self space) contents human)) 1)))
+        (belief (empty (spatial @self hold ?kind))
+                (is-a (spatial @self building) shop)
+                (= (count (spatial (spatial @self space) contents human)) 1))
         (effects (maintain-proposal {@self take ?loot} /tolerate-fail))))
     ; concluded: the loot is in hand /caused-by this pursuit -> crime row + succ.
     (try
       (belief {@self take ? /succ /(caused-by ?steal)}
-        (when (and (not (empty (spatial @self hold ?kind)))
-                   (is-a (spatial @self building): ?shop shop)))
+        (belief (not (empty (spatial @self hold ?kind)))
+                (is-a (spatial @self building): ?shop shop))
         (effects
           (any /most-substantial {?shopkeeper own ?shop})
           (record-crime @self ?shopkeeper steal steal ?kind @u)

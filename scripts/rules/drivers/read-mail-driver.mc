@@ -14,7 +14,8 @@
       (and
         (try
           (role ?stk ^mail-stack (within-place ?stk ?home) (select (policy first-match))
-            (when (>= (days-since-last <{@self read-mail ?home /succ}>:@o) 1))
+            (bind (last-of <{@self read-mail ?home /succ}>:@o) ?last-read)
+            (when (>= (days-since ?last-read) 1))
             (effects (maintain-proposal {@self read-mail ?home}))))
         (try
           (role -?mail-stack ^mail-stack (within-place ?mail-stack ?home))

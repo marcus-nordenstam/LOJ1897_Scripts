@@ -64,5 +64,5 @@
                   {@self decorum ?decorum}
                   -{@self intent {@self kill ?partner}}
                   -{@self intent {@self kill ?interloper}}
-        (when (latch-eval (chance (* 0.35 ?decorum))))
+        (latch-eval (chance (* 0.35 ?decorum)))
         (effects (maintain-proposal {@self divorce ?partner}))))))

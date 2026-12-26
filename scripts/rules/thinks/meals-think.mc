@@ -13,6 +13,6 @@
     (role ?home {@self home ?home}
                 (spatial @self unit ?home)
                 (spatial ?home room kitchen): ?kitchen   ; a resident who does not know their kitchen just skips
-      (when (= (believed-home-food-count ?home) 0))
+      (belief (= (believed-home-food-count ?home) 0))
       (effects
         (observe ?kitchen)))))

@@ -47,7 +47,10 @@
     (role ?home {@self home ?home}
                 (spatial @self unit ?home)
       (role ?breakfast ^breakfast {?breakfast venue ?home} {?breakfast held-on ?held-on}
-        (when (meal-due ?breakfast ?held-on) (not (ate-lately breakfast)) (> (believed-home-food-count ?home) 0))
+        (when (meal-due ?breakfast ?held-on))
+        (bind (last-of <{@self eat breakfast ? /succ /ever}>:@o) ?last-breakfast)
+        (when (not (ate-lately ?last-breakfast)))
+        (belief (> (believed-home-food-count ?home) 0))
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat breakfast ?home}
@@ -62,7 +65,10 @@
       (role ?org {?job org ?org}           ; produced-restricted: ?org threaded off ?job
         (role ?wp {?org workplace ?wp}
                   (within-space @self ?wp)                        ; residual gate, re-checked at the when-seam
-          (when (and (hours 12 14) (not (ate-lately lunch)) (substantial (stowed-portion))))
+          (when (hours 12 14))
+          (bind (last-of <{@self eat lunch ? /succ /ever}>:@o) ?last-lunch)
+          (when (not (ate-lately ?last-lunch)))
+          (belief (substantial (stowed-portion)))
           (declare-utility (meal-utility-band) default)
           (effects
             (maintain-proposal {@self eat lunch ?wp}
@@ -76,7 +82,10 @@
     (role ?home {@self home ?home}
                 (spatial @self unit ?home)
       (role ?lunch ^lunch {?lunch venue ?home} {?lunch held-on ?held-on}
-        (when (meal-due ?lunch ?held-on) (not (ate-lately lunch)) (> (believed-home-food-count ?home) 0))
+        (when (meal-due ?lunch ?held-on))
+        (bind (last-of <{@self eat lunch ? /succ /ever}>:@o) ?last-lunch)
+        (when (not (ate-lately ?last-lunch)))
+        (belief (> (believed-home-food-count ?home) 0))
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat lunch ?home}
@@ -90,7 +99,10 @@
   (belief {@self satiety hungry|famished}
     (role ?home {@self home ?home}
       (role ?supper ^supper {?supper venue ?home} {?supper held-on ?held-on}
-        (when (meal-due ?supper ?held-on) (not (ate-lately supper)) (> (believed-home-food-count ?home) 0))
+        (when (meal-due ?supper ?held-on))
+        (bind (last-of <{@self eat supper ? /succ /ever}>:@o) ?last-supper)
+        (when (not (ate-lately ?last-supper)))
+        (belief (> (believed-home-food-count ?home) 0))
         (declare-utility (meal-utility-band) default)
         (effects
           (maintain-proposal {@self eat supper ?home}
@@ -109,9 +121,8 @@
   (money-cost-util ?coins (flip (eat-dining-out ?place) (price ?meal ?place) 0)))
 
 ; @self ate ?meal within a meal's window: he has had it, whatever his stomach tells him yet.
-(define-func ate-lately (?meal)
-  (bind (substantial (any {@self eat ?meal ? /succ /ever} (where (< (+ /float (elapsed /minutes @o) 0.0) (* /float k-minutes-per-hour k-ate-lately-hours))))) ?lately)
-  ?lately)
+(define-func ate-lately (?eat)
+  (and (is-belief ?eat) (< (+ /float (elapsed /minutes ?eat) 0.0) (* /float k-minutes-per-hour k-ate-lately-hours))))
 
 ; EATING OUT - no food at home (as the diner KNOWS) in the supper window and
 ; the cash he carries pays for it: a pub supper (lower/middle), a restaurant one (upper). The
@@ -124,8 +135,11 @@
     (role ?home {@self home ?home}
       (role ?supper ^supper {?supper venue ?home} {?supper held-on ?held-on}
         (role ?venue ^pub-building (select (score (near @self ?venue)) (policy roulette unknown-last))
-          (when (meal-due ?supper ?held-on) (and (not (ate-lately supper)) (eat-affordable supper ?venue)
-                     (= (believed-home-food-count ?home) 0)))
+          (when (meal-due ?supper ?held-on))
+          (bind (last-of <{@self eat supper ? /succ /ever}>:@o) ?last-supper)
+          (when (not (ate-lately ?last-supper)))
+          (belief (eat-affordable supper ?venue)
+                  (= (believed-home-food-count ?home) 0))
           (declare-utility (meal-utility-band) default)
           (effects
             (maintain-proposal {@self eat supper ?venue}
@@ -141,8 +155,11 @@
     (role ?home {@self home ?home}
       (role ?supper ^supper {?supper venue ?home} {?supper held-on ?held-on}
         (role ?venue ^restaurant-building (select (score (near @self ?venue)) (policy roulette unknown-last))
-          (when (meal-due ?supper ?held-on) (and (not (ate-lately supper)) (eat-affordable supper ?venue)
-                     (= (believed-home-food-count ?home) 0)))
+          (when (meal-due ?supper ?held-on))
+          (bind (last-of <{@self eat supper ? /succ /ever}>:@o) ?last-supper)
+          (when (not (ate-lately ?last-supper)))
+          (belief (eat-affordable supper ?venue)
+                  (= (believed-home-food-count ?home) 0))
           (declare-utility (meal-utility-band) default)
           (effects
             (maintain-proposal {@self eat supper ?venue}

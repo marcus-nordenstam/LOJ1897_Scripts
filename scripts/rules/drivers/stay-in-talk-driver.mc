@@ -5,9 +5,8 @@
 ; his goodbye. Nothing he does keeps it.
 ; While anyone else is in it his body stays with them (tasks/attend-talk-task.mc) for every
 ; reason he has to, each its own bid on it:
-;   - stay-want    : the talk itself, a want, until it has fallen quiet (talked-out), worth most while
-;                    his part in it is new (fresh-talk-value) - a man who has had his fill of company
-;                    finds it costs him (act-utility);
+;   - stay-want    : the talk itself, a want, worth most while his part in it is new (fresh-talk-value) -
+;                    a man who has had his fill of company finds it costs him (act-utility);
 ;   - stay-obliged : each participant whose hail obliges him (obligation-hail) and whose hail of him he took
 ;                    up in it (took-up-in), at the utility of taking that hail up (hail-utility) - the
 ;                    keenest of them counts.
@@ -17,9 +16,8 @@
 
 (driver stay-want-driver
   (role ?talk {?talk participant @self}:?part
-    (when (and (in-talk @self ?talk)
-               (other-participant-in ?talk))
-          (poll (not (talked-out ?talk ?part))))
+    (belief (in-talk @self ?talk)
+            (other-participant-in ?talk))
     (declare-utility want (fresh-talk-value ?part))
     (effects (maintain-proposal {@self attend-talk ?talk} /(activity ?talk)))))
 
@@ -42,7 +40,7 @@
                  (neq ?participant @self)
                  (obligation-hail ?participant)
                  (took-up-in ?talk ?participant)
-      (when (in-talk @self ?talk))
+      (belief (in-talk @self ?talk))
       (bind (hail-utility ?participant) ?utility)
       (declare-utility (utility-band ?utility) (utility-value ?utility))
       (effects (maintain-proposal {@self attend-talk ?talk} /(activity ?talk))))))
@@ -61,27 +59,25 @@
 (define-func obligation-hail (?speaker)
   (or (matches ?speaker <a-lawman>) (matches ?speaker <what-authority-over @self>)))
 
-; (talked-out ?talk ?part) - ?talk has fallen quiet: nothing has been said in it for
-; k-talk-lull-minutes (lull-seconds). A hail standing in it keeps it open, and so does the player:
-; a talk with him ends by his goodbye or his leaving.
-(define-func talked-out (?talk ?part)
-  (and (unsubstantial (bb-public-any ?talk bbk-hail))
-       (not (player-in ?talk))
-       (>= (lull-seconds ?talk ?part) (* 60.0 k-talk-lull-minutes))))
-
-; (lull-seconds ?talk ?part) - the seconds since the last line said in ?talk, or since @self took his
-; part ?part in it while its log holds none. A goodbye, and a goodbye bid back, break no lull.
-(define-func lull-seconds (?talk ?part)
-  (bind (elapsed /seconds /float ?part) ?lull)
-  (bind @false ?said)
+; (quiet-from ?talk ?part) - what the quiet of ?talk is counted from: the last line said in it, or
+; @self's part ?part in it while its log holds none; a goodbye, and a goodbye bid back, break no quiet.
+; @nothing while a hail stands in it or the player is in it: a talk with him ends by his goodbye or his
+; leaving.
+(define-func quiet-from (?talk ?part)
+  (bind @nothing ?last)
   (for-each ?line (bb-public-read-keys ?talk bbk-line)
-    (if (not (farewell-line ?line.target))
-        (then
-          (bind (elapsed /seconds /float ?line) ?since)
-          (if ?said
-              (then (bind (min ?lull ?since) ?lull))
-              (else (bind ?since ?lull) (bind @true ?said))))))
-  ?lull)
+    (if (and (not (farewell-line ?line.target))
+             (or (unsubstantial ?last) (happened-since ?line ?last)))
+        (then (bind ?line ?last))))
+  (cond (case (or (substantial (bb-public-any ?talk bbk-hail)) (player-in ?talk)) @nothing)
+        (case (substantial ?last) ?last)
+        (else ?part)))
+
+; (fallen-quiet ?quiet-from) - nothing has been said for k-talk-lull-minutes since ?quiet-from
+; (quiet-from).
+(define-func fallen-quiet (?quiet-from)
+  (and (substantial ?quiet-from)
+       (>= (elapsed /seconds /float ?quiet-from) (* 60.0 k-talk-lull-minutes))))
 
 ; (player-in ?talk) - the player is on ?talk's board.
 (define-func player-in (?talk)

@@ -26,7 +26,7 @@
     ; told in person, to the player: the report is drawn up once, kept on the task's board, and owed
     ; him (drivers/say-obligation-driver.mc) until a line of @self's has told him all it says
     (try
-      (when (and (substantial (the-player)) (not (bb-any ?report-crime bbk-report))))
+      (belief (substantial (the-player)) (not (bb-any ?report-crime bbk-report)))
       (effects
         (bind (observe /omniscient (the-player)) ?player)
         (bind (report-of ?focus ?player) ?report)
@@ -35,16 +35,16 @@
                   (bb-write ?report-crime bbk-report-hearer ?player)
                   (begin-belief {@self obligation {@self SAY ?report ?player} ?player /(caused-by ?report-crime)})))))
     (try
-      (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)
-                 (not (bb-any ?report-crime bbk-case-opened))
-                 (report-told (bb-read ?report-crime bbk-report) (bb-read ?report-crime bbk-report-hearer))))
+      (belief (substantial (the-player)) (bb-any ?report-crime bbk-report)
+              (not (bb-any ?report-crime bbk-case-opened))
+              (report-told (bb-read ?report-crime bbk-report) (bb-read ?report-crime bbk-report-hearer)))
       (effects
         (open-report-case ?focus)
         (bb-write ?report-crime bbk-case-opened @true)))
     (try
-      (when (and (substantial (the-player)) (bb-any ?report-crime bbk-report)
-                 (report-told (bb-read ?report-crime bbk-report) (bb-read ?report-crime bbk-report-hearer))
-                 (unsubstantial (shared-talk (bb-read ?report-crime bbk-report-hearer)))))
+      (belief (substantial (the-player)) (bb-any ?report-crime bbk-report)
+              (report-told (bb-read ?report-crime bbk-report) (bb-read ?report-crime bbk-report-hearer))
+              (unsubstantial (shared-talk (bb-read ?report-crime bbk-report-hearer))))
       (effects
         (leave-role (bb-read ?report-crime bbk-crime-report) reporter)
         (bb-clear ?report-crime bbk-report)
@@ -57,8 +57,8 @@
                        (select (score (near @self ?station)) (policy roulette unknown-last))
           (belief {@self education ?education}
                       -{@self report-crime ?focus /succ /ever}
-            (when (and (>= ?education k-literacy-education-min)
-                       (not (is-a (spatial @self building) police-station))))
+            (belief (>= ?education k-literacy-education-min)
+                    (not (is-a (spatial @self building) police-station)))
             (effects (maintain-proposal {@self enter-building ?station}))))))
     ; knows no station -> search the region for one; the search's own /fail is what the
     ; abandon try below reads as "this town has no police station".
@@ -67,16 +67,16 @@
         (role -?station ^police-station)
         (belief {@self education ?education}
                     -{@self report-crime ?focus /succ /ever}
-          (when (and (>= ?education k-literacy-education-min)
-                     (current-exterior @self): ?rg))
+          (belief (>= ?education k-literacy-education-min)
+                  (current-exterior @self): ?rg)
           (effects (maintain-proposal {@self find-building police-station ?rg})))))
     (sequence
       (belief {@self education ?education}
         (stage
-          (when (and {?focus (flag-labels reportable-crime) @self /ever}
-                     (>= ?education k-literacy-education-min)
-                     -{@self report-crime ?focus /succ /ever}
-                     (is-a (spatial @self building) police-station)))
+          (belief {?focus (flag-labels reportable-crime) @self /ever}
+                  (>= ?education k-literacy-education-min)
+                  -{@self report-crime ?focus /succ /ever}
+                  (is-a (spatial @self building) police-station))
           (effects
             (if (bb-any ?report-crime bbk-letter)
                 (then (bind (bb-read ?report-crime bbk-letter) ?ltr))
@@ -84,7 +84,7 @@
                         /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
                                    (bb-write ?report-crime bbk-letter ?ltr)))))))
         (stage
-          (when (spatial @self can-reach ?ltr /env))
+          (belief (spatial @self can-reach ?ltr /env))
           (effects
             (if (unsubstantial (attr ?ltr writing))
                 (then (maintain-proposal {@self write-doc ?ltr (nl-written-msg "I suspect ?focus")})))))
@@ -95,14 +95,14 @@
             (open-report-case ?focus)
             (set-outcome ?report-crime /succ)))))
     (try
-      (when (and (unsubstantial (the-player))
-                 (or -{?focus (flag-labels reportable-crime) @self /ever}
-                     -{@self education ?}
-                     {@self report-crime ?focus /succ /ever})))
+      (belief (unsubstantial (the-player))
+              (or -{?focus (flag-labels reportable-crime) @self /ever}
+                  -{@self education ?}
+                  {@self report-crime ?focus /succ /ever}))
       (effects (set-outcome ?report-crime /fail)))
     (try
       (belief {@self education ?education}
-        (when (and (unsubstantial (the-player)) (< ?education k-literacy-education-min)))
+        (belief (unsubstantial (the-player)) (< ?education k-literacy-education-min))
         (effects (set-outcome ?report-crime /fail))))))
 
 ; The education a man must hold to read and write.

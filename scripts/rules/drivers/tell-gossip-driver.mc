@@ -8,8 +8,7 @@
   (belief {@self age ?age}
     (role ?friend {@self friend ?friend} <living-human ?friend>
                   (in-sight ?friend)
-      (when (and (may-talk-with ?age ?friend) (not (averse-to ?friend))
-                 (has-gossip-for ?friend)))
+      (belief (may-talk-with ?age ?friend) (not (averse-to ?friend)) (has-gossip-for ?friend))
       (declare-utility want (below catch-up))
       (effects (maintain-proposal {@self tell-gossip ?friend} /quit-trying-on-fail
                                   /(cost (pursuit-cost ?friend)))))))

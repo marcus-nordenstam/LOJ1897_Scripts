@@ -75,8 +75,8 @@
           (role ?officer ^human {?officer recruit-staff ?}
             (belief {@self SAY (msg {@self name ?} {@self accept-job-offer ?}) ?officer /succ /(caused-by ?accept-job-offer)}
               (role ?holder ^human {?holder job ?job}:?held
-                (when (and (!= ?holder @self)
-                           (not (learned-before ?held ?accept-job-offer))))
+                (when (!= ?holder @self)
+                      (not (learned-before ?held ?accept-job-offer)))
                 (effects
                   (for-each ?offered-to (every {?job offered-to @self})
                     (end-belief ?offered-to))

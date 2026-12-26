@@ -9,6 +9,6 @@
   (belief {@self isa human}
     (bind (shown-feelings) ?shown)
     ; A fired driver keeps the face it bound, so the gate falls once that face is out of date.
-    (when (and (substantial ?shown) (eq ?shown (shown-feelings))))
+    (belief (substantial ?shown) (eq ?shown (shown-feelings)))
     (declare-utility unbeatable)
     (effects (maintain-proposal {@self EXPRESS ?shown}))))

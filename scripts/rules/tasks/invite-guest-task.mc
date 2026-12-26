@@ -61,12 +61,12 @@
         ; where, between which hours - and the reader rebuilds his own occasion from them.
         ; Host by NAME and venue by ADDRESS: the two things a stranger can resolve.
         (stage
-          (when {@self name ?my-name}
-                {?guest name ?guest-name}
-                {?guest-home address ?guest-address}
-                {?occ held-on ?occ-held-on}
-                {?occ venue ?occ-venue}
-                {?occ-venue address ?venue-address})
+          (belief {@self name ?my-name}
+                  {?guest name ?guest-name}
+                  {?guest-home address ?guest-address}
+                  {?occ held-on ?occ-held-on}
+                  {?occ venue ?occ-venue}
+                  {?occ-venue address ?venue-address})
           (effects
             (kind ?occ): ?occ-kind
             (if (unsubstantial (attr ?ltr writing))

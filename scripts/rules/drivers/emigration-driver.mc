@@ -15,6 +15,6 @@
               {@self isa human, condition alive}
               {@self age-band youth|young-adult|middle-aged}
               -{@self own ?}
-    (when (latch-eval (chance (* 0.00125 (+ 0.5 ?openness) (population-pressure)))))
+    (latch-eval (chance (* 0.00125 (+ 0.5 ?openness) (population-pressure))))
     (declare-utility errand)
     (effects (maintain-proposal {@self emigrate}))))

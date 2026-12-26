@@ -19,12 +19,12 @@
   (and
     (try
       (role ?vhome {?victim home ?vhome}
-        (when (and (not (spatial ?victim co-located @self))
-                   (unknown (spatial ?victim space))))
+        (belief (not (spatial ?victim co-located @self))
+                (unknown (spatial ?victim space)))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
     (try
-      (when (and (or (spatial ?victim co-located @self) (spatial ?victim space))
-                 -{@self terms ?victim ?}))
+      (belief (or (spatial ?victim co-located @self) (spatial ?victim space))
+              -{@self terms ?victim ?})
       (declare-utility always-pick)
       (effects
         (if (not (bb-any ?coerce bbk-deadline))

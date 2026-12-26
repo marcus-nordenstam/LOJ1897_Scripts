@@ -55,9 +55,9 @@
     ; ONSET: the breeding-squared class-gate (chance) is rolled at the fire and LOCKED once
     ; holding (it re-rolls each month until it lands), routing an upper child (breeding
     ; ~0.85) into school almost always, a working-class child (~0.25) only rarely.
-    (when (and (>= ?age 5)
-               (<= ?age 7)
-               (latch-eval (chance (* 0.0833 ?breeding ?breeding)))))
+    (when (>= ?age 5)
+          (<= ?age 7))
+    (latch-eval (chance (* 0.0833 ?breeding ?breeding)))
 
     (declare-utility errand)
     (effects (maintain-proposal {@self matriculate primary-school-curriculum}))))
@@ -80,9 +80,9 @@
               -{@self job.salary ?}
 
     ; ONSET: the middle+ breeding-squared (chance) is rolled at the fire and LOCKED once holding.
-    (when (and (>= ?age 12)
-               (<= ?age 14)
-               (latch-eval (chance (* 0.0833 ?breeding ?breeding)))))
+    (when (>= ?age 12)
+          (<= ?age 14))
+    (latch-eval (chance (* 0.0833 ?breeding ?breeding)))
 
     (declare-utility errand)
     (effects (maintain-proposal {@self matriculate secondary-school-curriculum}))))
@@ -106,9 +106,9 @@
 
     ; ONSET: the steep upper / wealthy-middle breeding-cubed (chance) - the professions'
     ; gateway - rolled at the fire and LOCKED once holding.
-    (when (and (>= ?age 18)
-               (<= ?age 20)
-               (latch-eval (chance (* 0.0833 ?breeding (* ?breeding ?breeding))))))
+    (when (>= ?age 18)
+          (<= ?age 20))
+    (latch-eval (chance (* 0.0833 ?breeding (* ?breeding ?breeding))))
 
     (declare-utility errand)
     (effects (maintain-proposal {@self matriculate academic-field}))))

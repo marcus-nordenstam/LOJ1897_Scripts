@@ -14,12 +14,11 @@
   (and
     (try
       (bind (smalltalk-line ?talk) ?remark)
-      (when (and (in-talk ?partner ?talk)
-                 (none <made-smalltalk @self ?partner ?smalltalk>)
-                 (substantial ?remark)
-                 (not (awaits-answer ?talk ?partner smalltalk))))
+      (belief (in-talk ?partner ?talk)
+              (none <made-smalltalk @self ?partner ?smalltalk>)
+              (substantial ?remark)
+              (not (awaits-answer ?talk ?partner smalltalk)))
       (effects (maintain-intent {@self intent {@self SAY ?remark ?partner}})))
     (try
-      (lint-waive cacheable-read-in-when)
-      (when (and (unsubstantial (smalltalk-line ?talk)) (not (awaits-answer ?talk ?partner smalltalk))))
+      (belief (unsubstantial (smalltalk-line ?talk)) (not (awaits-answer ?talk ?partner smalltalk)))
       (effects (set-outcome ?smalltalk /succ)))))

@@ -22,7 +22,7 @@
   (on-begin {@self intent {@self SAY ? ?}}:?intent)
   (every-seconds 30)
   (bind (turn-held-idle) ?board)
-  (when (and (none {@self SAY ? ?}) (substantial ?board)))
+  (belief (none {@self SAY ? ?}) (substantial ?board))
   (effects
     (debug-print "talk-invariant F6 TURN-HELD: @self holds the turn of ?board for a line he cannot say now")
     (expect @false "talk-invariant F6 TURN-HELD: a man held a talk's turn for a line he could not say")))

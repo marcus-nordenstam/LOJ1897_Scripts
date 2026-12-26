@@ -22,7 +22,7 @@
   (lint-waive say-search)
   (on-end {@self SAY ?msg ?audience}:?SAY)
   (bind (line-replied-to ?msg) ?line)
-  (when (and (is-belief ?line) (> (replies-logged ?line) 1)))
+  (belief (is-belief ?line) (> (replies-logged ?line) 1))
   (effects
     (bind (replies-logged ?line) ?replies)
     (debug-print "talk-invariant F7 REPLY-TWICE: @self has replied ?replies times to ?line, the last ?msg")

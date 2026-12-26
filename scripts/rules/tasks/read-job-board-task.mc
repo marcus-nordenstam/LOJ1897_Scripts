@@ -17,7 +17,7 @@
                                 (select (score (near @self ?ad)) (policy first-match))
         (effects (maintain-proposal {@self read-doc ?ad}))))
     (try
-      (when (not (spatial @self building ?board)))
+      (belief (not (spatial @self building ?board)))
       (effects (maintain-proposal {@self enter-building ?board})))
     (try
       (role -?posting ^job-posting (spatial ?posting building ?board) -{@self READ ?posting /succ})

@@ -11,11 +11,8 @@
 ; The hours after a pay of his came to nothing before he tries the man again.
 (define-const k-pay-call-again-hours 1)
 
-; (pay-call-again-since) - the hour before now, in which a pay that came to nothing keeps him from trying.
-(define-func pay-call-again-since ()
-  (after (- (time seconds) (seconds k-pay-call-again-hours h))))
-
 (driver {@self intent {@self pay ?payee ?amount}}:?intent
-  (when (poll (none {@self pay ?payee ? /fail /(caused-by ?intent) /(during (pay-call-again-since))})))
+  (bind (last-of <{@self pay ?payee ? /fail /(caused-by ?intent)}>:@o) ?last-failed)
+  (when (or (unsubstantial ?last-failed) (passed (* 3600 k-pay-call-again-hours) ?last-failed)))
   (effects (maintain-proposal {@self pay ?payee ?amount} /quit-trying-on-fail
              /(feasible (>= (carrying-cash-pile-count @self) (described-count ?amount))))))

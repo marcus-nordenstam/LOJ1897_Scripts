@@ -22,9 +22,10 @@
     (effects (learn-service-hours ?church))))
 (think sabbath
   (role ?church {@self duty-to ?church attend-church-service}:?duty
-    (when (and (= (time weekday) k-sunday-weekday)
-               (none <obliged-to-worship @self ?church>)
-               (>= (days-since-last <{@self obligation {@self attend-church-service} ?church /past}>:@o) 1)))
+    (when (= (time weekday) k-sunday-weekday))
+    (belief (none <obliged-to-worship @self ?church>))
+    (bind (last-of <{@self obligation {@self attend-church-service} ?church /past}>:@o) ?last-obligation)
+    (when (>= (days-since ?last-obligation) 1))
     (effects
       (begin-belief {@self obligation {@self attend-church-service} ?church /(caused-by ?duty)}))))
 

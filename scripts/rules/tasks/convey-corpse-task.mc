@@ -10,10 +10,10 @@
   (and
     (try
       (role ?church ^church-building (select (score (near @self ?church)) (policy roulette unknown-last))
-        (when (not (is-a (spatial @self building) church-building)))
+        (belief (not (is-a (spatial @self building) church-building)))
         (effects (maintain-proposal {@self enter-building ?church}))))
     (try
-      (when (is-a (spatial @self building) church-building))
+      (belief (is-a (spatial @self building) church-building))
       (effects (maintain-proposal {@self CONVEY ?corpse})))
     (try
       (belief {@self CONVEY ?corpse /succ /(caused-by ?convey-corpse)}

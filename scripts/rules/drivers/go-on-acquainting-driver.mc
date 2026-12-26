@@ -7,9 +7,10 @@
 
 (driver go-on-acquainting-driver
   (belief {@self get-acquainted ?stranger}:?get-acquainted
-    (when (not (knows-name-job-interests ?stranger)) (not (averse-to ?stranger))
-          (poll (acquaint-here ?stranger)
-                (or (in-same-talk @self ?stranger) (open-to-hail ?stranger))))
+    (belief (not (knows-name-job-interests ?stranger))
+            (not (averse-to ?stranger))
+            (acquaint-here ?stranger)
+            (or (in-same-talk @self ?stranger) (open-to-hail ?stranger)))
     (declare-utility want (below tell-gossip))
     (effects (maintain-proposal {@self get-acquainted ?stranger} /quit-trying-on-fail
                                 /(cost (pursuit-cost ?stranger))))))

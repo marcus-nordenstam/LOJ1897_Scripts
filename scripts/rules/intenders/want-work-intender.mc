@@ -11,7 +11,7 @@
   (belief ?aim {@self age ?age}
               {@self life-aim ?}:?aim
               -{@self job ?}
-    (when (job-seeker @self ?age))
+    (belief (job-seeker @self ?age))
     (declare-utility errand)
     (effects (maintain-intent {@self intent {@self get-job}} /(caused-by ?aim)))))
 

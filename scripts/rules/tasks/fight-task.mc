@@ -22,16 +22,16 @@
   (and
     ; THE COUNTER-BLOW: co-present with a conscious, living foe - PUNCH them.
     (try
-      (when (and (spatial ?foe co-located @self /env)
-                 -{?foe condition dead}
-                 -{?foe awareness unconscious}))
+      (belief (spatial ?foe co-located @self /env)
+              -{?foe condition dead}
+              -{?foe awareness unconscious})
       (declare-utility always-pick)
       (effects (maintain-proposal {@self PUNCH ?foe})))
 
     ; CONCLUDE: the threat is neutralized (foe dead or knocked out) or gone (fled /
     ; no longer co-present) - the brawl is over.
     (try
-      (when (or {?foe condition dead}
-                {?foe awareness unconscious}
-                (not (spatial ?foe co-located @self /env))))
+      (belief (or {?foe condition dead}
+                  {?foe awareness unconscious}
+                  (not (spatial ?foe co-located @self /env))))
       (effects (set-outcome ?fight /succ)))))

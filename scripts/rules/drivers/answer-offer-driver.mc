@@ -14,19 +14,19 @@
 (driver answer-offer-driver
   (role ?exchange (bb-public-every ?exchange bbk-offer @self)
     (role ?giver (bb-public-read-rec ?exchange bbk-offer @self /giver)
-      (when (and (offered-by ?giver) (in-same-talk @self ?giver)))
+      (belief (offered-by ?giver) (in-same-talk @self ?giver))
       (preemptive-or
         (try
-          (when (takes-by-reason ?giver))
+          (belief (takes-by-reason ?giver))
           (bind (receive-reason-utility ?giver) ?reason)
           (declare-utility (utility-band ?reason) (utility-value ?reason))
           (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail /(activity (what-exchange ?giver)))))
         (try
-          (when (and (hush-offered ?giver) (honest)))
+          (belief (hush-offered ?giver) (honest))
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self turn-down ?giver (formulaic hush-offer-refusal)} /quit-trying-on-fail)))
         (try
-          (when (averse-hailer ?giver))
+          (belief (averse-hailer ?giver))
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self turn-down ?giver (formulaic averse-offer-refusal)} /quit-trying-on-fail)))
         (try

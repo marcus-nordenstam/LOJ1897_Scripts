@@ -24,7 +24,7 @@
       (stage (bind (flip (barred ?passage) (claim (passage-stance ?passage)) @nothing) ?before)
              (effects (if (and (is-spot ?before) (not (stands on-spot ?before)))
                           (then (maintain-proposal {@self go-to ?before on-spot})))))
-      (stage (when (or (not (barred ?passage)) (spatial @self can-reach ?passage /env)))
+      (stage (belief (or (not (barred ?passage)) (spatial @self can-reach ?passage /env)))
              (effects (if (barred ?passage)
                           (then (maintain-proposal {@self OPEN ?passage})))))
       (stage (bind (claim (passage-spot-beyond ?passage)) ?beyond)
@@ -32,7 +32,8 @@
                             (case (hurried ?cross) (maintain-proposal {@self WALK ?beyond k-hurried-walk-push}))
                             (else (maintain-proposal {@self WALK ?beyond})))))
       (stage (effects (set-outcome ?cross /succ))))
-    (try (when (in-near-room ?passage) (barred ?passage) (poll (not (passage-stance-exists ?passage))))
+    (try (belief (in-near-room ?passage) (barred ?passage)
+                 (not (passage-stance-exists ?passage)))
          (effects (set-outcome ?cross /fail)))
     (try (belief (or (barred-locked ?passage)
                          {@self OPEN ?passage /fail /(caused-by ?cross)}

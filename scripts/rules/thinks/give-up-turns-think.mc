@@ -5,7 +5,7 @@
 
 (think give-up-turns
   (role ?board (bb-public-every ?board bbk-turn @self)
-    (when (and (none {@self SAY ? ?}) (not (line-waits-on ?board))))
+    (belief (none {@self SAY ? ?}) (not (line-waits-on ?board)))
     (effects (turn-release ?board))))
 
 ; (line-waits-on ?board) - @self means to say a line that takes the turn of the talk ?board and lacks

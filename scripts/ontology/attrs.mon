@@ -189,7 +189,7 @@
 (.attr social-hunger (.entity ^human) (.type float) (.range -1 1) (.flags imperceptible think-mutable) (.tar @excl))
 
 ; What he has drunk and not yet cleared, 0..1: DRINK adds to it, run-physiology clears it.
-(.attr intoxication (.entity ^human-npc) (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.flags think-mutable continuous) (.tar @excl) (.belief-timeout 2 h))
+(.attr intoxication (.entity ^human-npc) (.type float) (.range 0 1) (.int-per feel) (.ext-per imperceptible) (.flags think-mutable) (.tar @excl) (.belief-timeout 2 h))
 
 ; Gambling addiction, 0..1 (1 = morbidly addicted) - a behavioural addiction,
 ; the standing DISPOSITION to gamble (not an act, not a specific game). The

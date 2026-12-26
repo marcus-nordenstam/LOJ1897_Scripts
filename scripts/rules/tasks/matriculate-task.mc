@@ -19,7 +19,7 @@
       (role ?go-dest ^school
             (select (score (near @self ?go-dest)) (policy roulette unknown-last))
         (role ?academy {?academy workplace ?go-dest}
-          (when (not (is-a (spatial @self building) school)))
+          (belief (not (is-a (spatial @self building) school)))
           (effects (maintain-proposal {@self enter-room ?go-dest})))))
 
     ; MATRICULATE: at a school -> record my study there, at its school. Minting {@self study ...}
@@ -37,8 +37,8 @@
     (try
       (role ?school ^school (spatial @self building ?school)
         (role ?academy {?academy workplace ?school}
-          (when (and (not (is-a ?curriculum primary-school-curriculum))
-                     (not (is-a ?curriculum secondary-school-curriculum))))
+          (when (not (is-a ?curriculum primary-school-curriculum))
+                (not (is-a ?curriculum secondary-school-curriculum)))
           (effects
             (tolerate (random-held-kind-target interest academic-field
                                                primary-school-curriculum secondary-school-curriculum)): ?led

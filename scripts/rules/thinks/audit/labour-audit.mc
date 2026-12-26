@@ -24,10 +24,10 @@
   (on-begin {@self duty-to ?org recruit-staff}:?duty-to)
   (every-seconds 86400)
   (role ?p <applied-for ?p ?job>
-    (when (and (substantial (any {?job org ?org}))
-               (unsubstantial (any {@self draft-verdict ?p ?job /succ}))
-               (unsubstantial (any {? job ?job}))
-               (substantial (any {?job offered-to ?}))))
+    (belief (substantial (any {?job org ?org}))
+            (unsubstantial (any {@self draft-verdict ?p ?job /succ}))
+            (unsubstantial (any {? job ?job}))
+            (substantial (any {?job offered-to ?})))
     (effects
       (debug-print "labour audit: ?p applied for ?job - promised to another and held by nobody, so no rung answers him")
       (expect @false "labour: an application no rung can answer - its seat is promised to another and held by nobody"))))
@@ -39,7 +39,7 @@
   (on-begin {@self job ?job}:?held)
   (after-seconds 2592000)
   (bind (/ (seconds-between (time seconds) (start-time ?held)) 86400.0) ?held-days)
-  (when (>= (days-since-last-float <{@self work ? /succ}>:@o) ?held-days))
+  (belief (>= (days-since-last-float <{@self work ? /succ}>:@o) ?held-days))
   (effects
     (debug-print "labour audit: @self has held ?job ?held-days days and concluded no day's work since")
     (expect @false "labour: held a job a month or more and concluded no day's work since the hire")))
@@ -67,7 +67,7 @@
 (audit audit-two-verdicts-one-man
   (aspect labour)
   (on-end {@self draft-verdict ?p ?job}:?draft-verdict)
-  (when (>= (count (every {@self draft-verdict ?p ?job /succ})) 2))
+  (belief (>= (count (every {@self draft-verdict ?p ?job /succ})) 2))
   (effects (expect @false "labour: two verdicts drafted for one applicant about one seat")))
 
 ; TWO APPLICATIONS IN FLIGHT. pursue-get-job admits one at a time; a second means the lock
@@ -75,5 +75,5 @@
 (audit apply-for-audit-two-in-flight
   (aspect labour)
   (on-begin {@self apply-for ?}:?apply-for)
-  (when (>= (count (every {@self apply-for ? /pres})) 2))
+  (belief (>= (count (every {@self apply-for ? /pres})) 2))
   (effects (expect @false "labour: two applications in flight at once")))

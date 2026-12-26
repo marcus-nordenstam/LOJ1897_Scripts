@@ -5,17 +5,20 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {@self DRINK ?fluid /succ}:?DRINK
-  (when (dirty-ended))
+  (on ended)
   (effects (meet-particular (kind ?fluid) ?DRINK)))
 
 (reflex {@self EAT ?food ?owner /succ}:?EAT
-  (when (and (dirty-ended) (is-kind ?food)))
+  (on ended)
+  (belief (is-kind ?food))
   (effects (meet-particular ?food ?EAT)))
 
 (reflex {@self READ ?doc /succ}:?READ
-  (when (and (dirty-ended) (is-a ?doc book)))
+  (on ended)
+  (belief (is-a ?doc book))
   (effects (meet-particular (kind ?doc) ?READ)))
 
 (reflex {?drinker DRINK ?fluid /ever}:?DRINK
-  (when (and (dirty-born) (neq ?drinker @self)))
+  (on born)
+  (belief (neq ?drinker @self))
   (effects (witness-aversion ?drinker (kind ?fluid) ?DRINK)))

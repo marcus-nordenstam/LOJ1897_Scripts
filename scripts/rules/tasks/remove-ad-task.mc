@@ -43,7 +43,7 @@
       (stage
         (belief {?org employee-register ?reg}
                     (spatial @self can-reach ?reg /env))
-        (when {?job job-id ?job-id})
+        (belief {?job job-id ?job-id})
         (effects
           (maintain-proposal {@self STRIKE-ADVERT ?reg ?job-id})))
       ; Ended WITH the conclusion, not in the act's postlude - the proposing rung reads this

@@ -16,21 +16,21 @@
   (and
     ; REACH: route to the victim's known location, else their home.
     (try
-      (when (and (not (near-enough reach ?victim))
-                 -{?victim condition dead}
-                 (spatial ?victim space)))
+      (belief (not (near-enough reach ?victim))
+              -{?victim condition dead}
+              (spatial ?victim space))
       (effects (maintain-proposal {@self go-to ?victim reach})))
     (try
       (role ?vhome {?victim home ?vhome}
                    -{?victim condition dead}
-        (when (and (not (near-enough reach ?victim))
-                   (unknown (spatial ?victim space))))
+        (belief (not (near-enough reach ?victim))
+                (unknown (spatial ?victim space)))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
 
     ; THE BLOW: a living victim within reach - CHOKE the life out of them.
     (try
-      (when (and (near-enough reach ?victim)
-                 -{?victim condition dead}))
+      (belief (near-enough reach ?victim)
+              -{?victim condition dead})
       (declare-utility always-pick)
       (effects (maintain-proposal {@self STRANGLE ?victim})))
 

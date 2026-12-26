@@ -20,8 +20,8 @@
 
   (belief {@self age ?age}
 
-    (when (and (>= ?age 1)
-               (latch-eval (chance 0.0008))))   ; ~1% per year background disease rate
+    (when (>= ?age 1))
+    (latch-eval (chance 0.0008))   ; ~1% per year background disease rate
 
     (declare-utility survival)
     (effects (maintain-proposal {@self DIE disease-death}))))

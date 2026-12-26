@@ -6,12 +6,12 @@
 
 (reflex {@self DISCOVER ?dead /ever}:?DISCOVER
   (lint-waive reflex-duplicate-pattern)
-  (when (and (substantial (any <dead ?dead>))
-             (not (killed-by-self ?dead))
-             (none <obliged-to-report @self ?dead ?dead>)
-             (none {@self report-crime ?dead /succ /ever})))
+  (belief (substantial (any <dead ?dead>))
+          (not (killed-by-self ?dead))
+          (none <obliged-to-report @self ?dead ?dead>)
+          (none {@self report-crime ?dead /succ /ever}))
   (effects (begin-belief {@self obligation {@self report-crime ?dead} ?dead /(caused-by ?DISCOVER)})))
 
 (reflex {@self report-crime ?dead /succ}
-  (when {@self obligation {@self report-crime ?dead} ?dead})
+  (belief {@self obligation {@self report-crime ?dead} ?dead})
   (effects (end-belief {@self obligation {@self report-crime ?dead} ?dead})))

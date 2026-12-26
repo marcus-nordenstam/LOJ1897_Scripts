@@ -15,7 +15,7 @@
     (try
       (role ?stk ^mail-stack (within-place ?stk ?prem)
                                 (not (stands reach ?stk))
-        (when (spatial ?stk space))
+        (belief (spatial ?stk space))
         (effects (maintain-proposal {@self go-to ?stk reach}))))
     (try
       (role ?stk ^mail-stack (within-place ?stk ?prem)
@@ -32,6 +32,6 @@
     ; then waited for ever to re-file a letter no longer in his hand.
     (try
       (role ?stk ^mail-stack (within-place ?stk ?prem)
-        (when (and {@self take-my-letters ?stk /succ /(caused-by ?read-mail)}
-                   (empty (spatial @self hold letter))))
+        (belief {@self take-my-letters ?stk /succ /(caused-by ?read-mail)}
+                (empty (spatial @self hold letter)))
         (effects (set-outcome ?read-mail /succ))))))

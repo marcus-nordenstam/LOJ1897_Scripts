@@ -4,5 +4,5 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {?coercer terms @self ? /ever}:?threat
-  (when (dirty-ended))
+  (on ended)
   (effects (close-feelings-caused-by ?threat)))

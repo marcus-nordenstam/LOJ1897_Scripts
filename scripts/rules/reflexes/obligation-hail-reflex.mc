@@ -8,15 +8,15 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {@self SAY ?msg ?audience /succ}:?SAY
-  (when (is-content-relation (named-business ?msg)) (business-runs (named-business ?msg) ?SAY))
+  (belief (is-content-relation (named-business ?msg)) (business-runs (named-business ?msg) ?SAY))
   (effects (owe-hail-back ?SAY ?audience)))
 
 (reflex {@self SAY ? ?hailer /succ}
   (lint-waive reflex-duplicate-pattern)
-  (when {@self obligation {@self hail ?hailer} ?hailer} (in-same-talk @self ?hailer))
+  (belief {@self obligation {@self hail ?hailer} ?hailer} (in-same-talk @self ?hailer))
   (effects (end-belief {@self obligation {@self hail ?hailer} ?hailer})))
 
 (reflex {?hailer SAY ?msg @self /succ}
   (lint-waive reflex-duplicate-pattern)
-  (when {@self obligation {@self hail ?hailer} ?hailer} (turns-down-hail-of-mine ?msg))
+  (belief {@self obligation {@self hail ?hailer} ?hailer} (turns-down-hail-of-mine ?msg))
   (effects (end-belief {@self obligation {@self hail ?hailer} ?hailer})))

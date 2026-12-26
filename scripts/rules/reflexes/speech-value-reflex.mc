@@ -7,17 +7,21 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {@self (flag-labels news-worthy) ? /ever}:?told
-  (when (and (dirty-born) (has-flag ?told news-worthy)))
+  (on born)
+  (belief (has-flag ?told news-worthy))
   (effects (begin-belief {@self news ?told})))
 
 (reflex {?other (flag-labels gossip-worthy) ? /ever}:?heard
-  (when (and (dirty-born) (not (involved-in @self ?heard)) (has-flag ?heard gossip-worthy)))
+  (on born)
+  (belief (not (involved-in @self ?heard)) (has-flag ?heard gossip-worthy))
   (effects (begin-belief {@self gossip ?heard})))
 
 (reflex {@self (flag-labels news-worthy) ? /ever}:?told
-  (when (and (dirty-ended) (substantial (any {@self news ?told}))))
+  (on ended)
+  (belief (substantial (any {@self news ?told})))
   (effects (end-belief {@self news ?told})))
 
 (reflex {?other (flag-labels gossip-worthy) ? /ever}:?heard
-  (when (and (dirty-ended) (neq ?other @self) (substantial (any {@self gossip ?heard}))))
+  (on ended)
+  (belief (neq ?other @self) (substantial (any {@self gossip ?heard})))
   (effects (end-belief {@self gossip ?heard})))

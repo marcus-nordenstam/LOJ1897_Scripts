@@ -19,14 +19,14 @@
   (and
     (try
       (role ?vhome {?victim home ?vhome}
-        (when (and -{?victim condition dead}
-                   (not (spatial ?victim co-located @self))
-                   (unknown (spatial ?victim space))))
+        (belief -{?victim condition dead}
+                (not (spatial ?victim co-located @self))
+                (unknown (spatial ?victim space)))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
     (try
-      (when (and -{?victim condition dead}
-                 (or (spatial ?victim co-located @self) (spatial ?victim space))
-                 -{@self SAY (msg {@self humiliate ?victim}) ?victim /succ /(caused-by ?humiliate)}))
+      (belief -{?victim condition dead}
+              (or (spatial ?victim co-located @self) (spatial ?victim space))
+              -{@self SAY (msg {@self humiliate ?victim}) ?victim /succ /(caused-by ?humiliate)})
       (declare-utility always-pick)
       (effects (maintain-intent
                  {@self intent {@self SAY (msg /utterable {@self humiliate ?victim}) ?victim}})))

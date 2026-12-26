@@ -10,7 +10,7 @@
 
 (reflex {?dead condition dead}:?death
   (lint-waive reflex-duplicate-pattern)
-  (when (close-tie @self ?dead))
+  (belief (close-tie @self ?dead))
   (effects (owe-death-news ?dead ?death ?death)))
 
 ; (close-tie ?a ?b) - @self holds ?a and ?b close: a bond flagged close-to either way between them, or

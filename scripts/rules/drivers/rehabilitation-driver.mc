@@ -16,7 +16,9 @@
               {@self age-band youth|young-adult|middle-aged|mature|elderly}
               {@self repute disreputable}
     (role ?church ^church-org {@self member-of ?church}
-      (when (>= (days-since-last <{@self WORSHIP /succ /ever}>:@o) 15)
-            (substantial (service-due ?church)))
-      (declare-utility idle (* 10 (min (* (days-since-last <{@self WORSHIP /succ /ever}>:@o) 2) 40)))
+      (bind (every {?church service-hours ?}).target ?services)
+      (bind (last-of <{@self WORSHIP /succ /ever}>:@o) ?last-worship)
+      (when (substantial (service-due ?services))
+            (>= (days-since ?last-worship) 15))
+      (declare-utility idle (* 10 (min (* (days-since ?last-worship) 2) 40)))
       (effects (maintain-proposal {@self attend-church-service})))))

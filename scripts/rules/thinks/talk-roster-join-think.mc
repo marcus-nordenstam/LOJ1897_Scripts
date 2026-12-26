@@ -7,7 +7,7 @@
 
 (think talk-roster-join
   (role ?talk {?talk participant @self} {?talk venue ?}
-    (when (roster-lacks ?talk))
+    (belief (roster-lacks ?talk))
     (effects (roster-add ?talk))))
 
 ; (roster-lacks ?talk) - a participant in ?talk is not yet a participant of it in @self's mind.

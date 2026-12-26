@@ -21,7 +21,7 @@
     (give-up k-handover-minutes min)
     (sequence
       (stage
-        (when (substantial (offered-thing ?giver)))
+        (belief (substantial (offered-thing ?giver)))
         (effects
           (bb-write ?receive bbk-offered (offered-thing ?giver))
           (bind (offer-response ?giver) ?response)
@@ -30,7 +30,7 @@
               (then (bb-write ?receive bbk-reply (flip (gives-opening ?line) ?response (as-reply-to ?response ?line)))))
           (set-offer-state ?giver taken)))
       (stage
-        (when (spatial @self can-reach ?giver /env)))
+        (belief (spatial @self can-reach ?giver /env)))
       (stage
         (bind (bb-any ?receive bbk-offered) ?thing)
         (effects
@@ -55,8 +55,8 @@
               (then (maintain-proposal {@self pocket-coins ?thing})))))
       (stage
         (bind (bb-any ?receive bbk-offered) ?thing)
-        (when (or (and (= (spatial ?thing held-by) @self) (unsubstantial (any <of-coin ?thing>)))
-                  (substantial (any {@self pocket-coins ?thing /succ}))))
+        (belief (or (and (= (spatial ?thing held-by) @self) (unsubstantial (any <of-coin ?thing>)))
+                    (substantial (any {@self pocket-coins ?thing /succ}))))
         (effects
           (if (substantial (tolerate (bb-any ?receive bbk-reply)))
               (then

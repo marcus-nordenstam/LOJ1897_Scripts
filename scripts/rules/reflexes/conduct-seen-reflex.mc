@@ -6,20 +6,23 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {?other WORSHIP /ever}
-  (when (and (dirty-born) (neq ?other @self)))
+  (on born)
+  (belief (neq ?other @self))
   (effects
     (mint-band-about {?other piety} (evidence ?other WORSHIP 6 6)
       devout 0.55 observant 0.15 secular -1)))
 
 (reflex {?other DRINK ? /ever}
+  (on born)
   (lint-waive reflex-duplicate-pattern)
-  (when (and (dirty-born) (neq ?other @self)))
+  (belief (neq ?other @self))
   (effects
     (mint-band-about {?other sobriety} (what-sobriety ?other)
       good 0.66 fair 0.33 lax -1)))
 
 (reflex {?other PLAY-GAME /ever}
-  (when (and (dirty-born) (neq ?other @self)))
+  (on born)
+  (belief (neq ?other @self))
   (effects
     (mint-band-about {?other prudence} (what-prudence ?other)
       good 0.66 fair 0.33 lax -1)))

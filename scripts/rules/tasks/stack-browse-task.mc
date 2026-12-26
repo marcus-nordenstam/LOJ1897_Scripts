@@ -50,7 +50,7 @@
     ; on top` is never a fact he can hold - only the answer a fresh look gives back.
     (try
       (role -?document ^document (= (bb-read ?document bbk-from-stack) ?stack))
-      (when (unknown (spatial ?stack top)))
+      (belief (unknown (spatial ?stack top)))
       (effects
         (tolerate (observe (spatial ?stack top /env)): ?fresh-top)
         (if (nothing ?fresh-top)
@@ -84,8 +84,8 @@
           ; full hands is an authoring error, and this is the only rung that proposes it. The
           ; round simply waits: whatever he is holding is something he came here carrying, and
           ; the pile is not going anywhere.
-          (when (or (empty (spatial (spatial @self left-hand) grip))
-                    (empty (spatial (spatial @self right-hand) grip))))
+          (belief (or (empty (spatial (spatial @self left-hand) grip))
+                      (empty (spatial (spatial @self right-hand) grip))))
           (effects (maintain-proposal {@self stack-take ?stack})))))
 
     ; ONE DOC: do the caller's work, then re-file it.

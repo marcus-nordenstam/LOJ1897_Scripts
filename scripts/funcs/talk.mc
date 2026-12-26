@@ -81,11 +81,6 @@
             (formulaic /reply ?response ?office))
       (else (formulaic /reply ?response))))
 
-; (happened-since ?event ?since) - ?event came no earlier than ?since: than its end once it is
-; over, than its start while it runs.
-(define-func happened-since (?event ?since)
-  (<= (elapsed /seconds ?event) (elapsed /seconds ?since)))
-
 ; (any-happened-since ?events ?since) - one of the events in the list ?events came since ?since.
 (define-func any-happened-since (?events ?since)
   (bind @false ?found)
@@ -612,7 +607,7 @@
   (bind (- ?now (seconds k-seen-idle-seconds s)) ?since)
   (and (visible ?man)
        (neq (spatial ?man space) (place-of ?busy.target))
-       (or (and (is-belief ?dwell) (< (elapsed /seconds ?dwell) (elapsed /seconds ?busy)))
+       (or (and (is-belief ?dwell) (not (happened-since ?busy ?dwell)))
            (unsubstantial (any {?man ? ? ? /act /(during ?since ?now)})))))
 
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
@@ -745,13 +740,13 @@
   (or (and (is-belief ?age) (< ?age.target k-small-child-years))
       (substantial (any <an-infant ?man>))))
 
-; (parted-ago ?partner) - the seconds since @self last parted from ?partner: since the last talk the two
-; were in together stopped holding them both, or since his last hail of him failed, turned down or never
-; answered; @nothing when they never parted.
-(define-func parted-ago (?partner)
-  (bind @nothing ?ago)
+; (last-parting ?partner) - what last parted @self from ?partner: the part in a talk whose end left the
+; two in it together no more, or his last hail of him that failed, turned down or never answered,
+; whichever ended later; @nothing when they never parted.
+(define-func last-parting (?partner)
+  (bind @nothing ?parting)
   (bind (any /most-substantial {@self hail ?partner /fail /past /most-recent}) ?hail)
-  (if (is-belief ?hail) (then (bind (elapsed /seconds /float ?hail) ?ago)))
+  (if (is-belief ?hail) (then (bind ?hail ?parting)))
   (bind (any /most-substantial {? participant ?partner /past /most-recent}) ?his)
   (if (is-belief ?his)
       (then
@@ -759,18 +754,19 @@
         (bind (any /most-substantial <last-talk ?talk @self>:@o) ?mine)
         (if (is-belief ?mine)
             (then
-              (bind (elapsed /seconds /float ?his) ?left)
-              (if (unsubstantial (any {?talk participant @self}))
-                  (then (bind (max ?left (elapsed /seconds /float ?mine)) ?left)))
-              (bind (flip (unsubstantial ?ago) ?left (min ?ago ?left)) ?ago)))))
-  ?ago)
+              (bind ?his ?left)
+              (if (and (unsubstantial (any {?talk participant @self})) (happened-since ?his ?mine))
+                  (then (bind ?mine ?left)))
+              (if (or (unsubstantial ?parting) (happened-since ?left ?parting))
+                  (then (bind ?left ?parting)))))))
+  ?parting)
 
 ; (new-reason-to-hail ?intent ?partner) - @self has a reason to hail ?partner that their last parting did
 ; not leave unanswered: ?intent, the line he means to say to him, came after it or in its second, or they
 ; never parted.
 (define-func new-reason-to-hail (?intent ?partner)
-  (bind (parted-ago ?partner) ?ago)
-  (or (unsubstantial ?ago) (<= (elapsed /seconds /float ?intent) ?ago)))
+  (bind (last-parting ?partner) ?parting)
+  (or (unsubstantial ?parting) (happened-since ?intent ?parting)))
 
 ; (open-to-hail ?partner) - @self could hail ?partner once no other hail stands on either man: the hail
 ; could be answered, he is in no talk or in one not crowded, neither is a small child, and @self does
@@ -957,10 +953,9 @@
 (define-const k-hailed-in-vain-days 1)
 
 ; (hailed-in-vain ?who) - a hail of @self's of ?who failed within k-hailed-in-vain-days: he rebuffed it,
-; or turned it down.
+; or turned it down (reflexes/hailed-in-vain-reflex.mc).
 (define-func hailed-in-vain (?who)
-  (substantial (any {@self hail ?who /fail /ever}
-                    (where (< (elapsed /days @o) k-hailed-in-vain-days)))))
+  (bb-any ?who bbk-hailed-in-vain))
 
 ; WHAT @self TAKES OTHERS TO KNOW is held as who-knows entries, one of each fact - a content relation with its
 ; interval and its place - and each person, with the line it rests on: (knows ?who ?fact) answers as
@@ -1066,31 +1061,28 @@
 ; one of its ends, the piece telling earns most first (by-told-worth): what he has to catch up on with
 ; him, and what "What is new?" asks; empty when caught up.
 (define-func news-for (?listener)
-  (bind (news-told-ago ?listener) ?ago)
+  (bind (last-news-told ?listener) ?told)
   (bind [] ?worthy)
   (for-each ?news (every {@self news ?})
-    (if (and (news-new-for ?news ?ago ?listener) (not (in-list ?worthy (twin ?news.target))))
+    (if (and (news-new-for ?news ?told ?listener) (not (in-list ?worthy (twin ?news.target))))
         (then (bind (concat ?worthy [?news.target]) ?worthy))))
   (by-told-worth ?worthy ?listener))
 
 ; (has-news-for ?listener) - news-for ?listener holds anything: the first piece found answers.
 (define-func has-news-for (?listener)
-  (bind (news-told-ago ?listener) ?hn-ago)
-  (bind (substantial (any {@self news ?} (where (and (news-new-for @o ?hn-ago ?listener) (has-told-worth @o.target ?listener))))) ?hn-has)
+  (bind (last-news-told ?listener) ?hn-told)
+  (bind (substantial (any {@self news ?} (where (and (news-new-for @o ?hn-told ?listener) (has-told-worth @o.target ?listener))))) ?hn-has)
   ?hn-has)
 
-; (news-told-ago ?listener) - the seconds since @self last told ?listener his news, @nothing when he
-; never did.
-(define-func news-told-ago (?listener)
-  (bind (any /most-substantial {@self tell-news ?listener ? /succ /ever /most-recent}) ?nt-told)
-  (bind @nothing ?nt-ago)
-  (if (is-belief ?nt-told) (then (bind (elapsed /seconds /float ?nt-told) ?nt-ago)))
-  ?nt-ago)
+; (last-news-told ?listener) - @self's last telling of his news to ?listener, unsubstantial when he never
+; told him any.
+(define-func last-news-told (?listener)
+  (any /most-substantial {@self tell-news ?listener ? /succ /ever /most-recent}))
 
-; (news-new-for ?news ?ago ?listener) - the news belief ?news is worth telling ?listener and was
-; learned within ?ago seconds, or ever when ?ago is @nothing.
-(define-func news-new-for (?news ?ago ?listener)
-  (and (or (unsubstantial ?ago) (<= (elapsed /seconds /float ?news) ?ago))
+; (news-new-for ?news ?told ?listener) - the news belief ?news is worth telling ?listener and was
+; learned since the telling ?told, or ever when there was none.
+(define-func news-new-for (?news ?told ?listener)
+  (and (or (unsubstantial ?told) (happened-since ?news ?told))
        (speech-worthy ?news.target ?listener)))
 
 ; (news-asked ?msg) - the message ?msg asks a man's news, "What is new?" (news-for).
@@ -1204,7 +1196,7 @@
 ; (has-told-worth ?told ?listener) - telling ?listener the belief ?told is worth something known, as
 ; by-told-worth ranks only what is.
 (define-func has-told-worth (?told ?listener)
-  (substantial (told-worth [?told] ?listener)))
+  (and (substantial (telling-earning ?told ?listener)) (substantial (stance-band ?listener trust))))
 
 ; (remarked-in ?talk) - @self has made his smalltalk remark in ?talk: one a talk.
 (define-func remarked-in (?talk)

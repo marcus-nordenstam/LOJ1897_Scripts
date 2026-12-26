@@ -15,17 +15,17 @@
   (construed-act intimacy-act)
   (and
     (try
-      (when (and -{?paramour condition dead}
-                 -{@self lover ?paramour}
-                 (not (near-enough reach ?paramour))
-                 (spatial ?paramour space)))
+      (belief -{?paramour condition dead}
+              -{@self lover ?paramour}
+              (not (near-enough reach ?paramour))
+              (spatial ?paramour space))
       (effects (maintain-proposal {@self go-to ?paramour reach})))
     (try
       (role ?phome {?paramour home ?phome}
                    -{@self lover ?paramour}
-        (when (and -{?paramour condition dead}
-                   (not (near-enough reach ?paramour))
-                   (unknown (spatial ?paramour space))))
+        (belief -{?paramour condition dead}
+                (not (near-enough reach ?paramour))
+                (unknown (spatial ?paramour space)))
         (effects (maintain-proposal {@self enter-building ?phome}))))
     (try
       (role -?spouse ^human {@self spouse ?spouse} (spatial ?spouse co-located @self))
@@ -34,8 +34,8 @@
                   -{@self (flag-labels cannot-marry) ?paramour}
                   -{@self HAVE-SEX-WITH ?paramour /succ /(caused-by ?seduce)}
                   (near-enough reach ?paramour)
-        (when (and -{?paramour condition dead}
-                   -{?paramour gender ?gender}))
+        (belief -{?paramour condition dead}
+                -{?paramour gender ?gender})
         (declare-utility always-pick)
         (effects (maintain-proposal {@self HAVE-SEX-WITH ?paramour}))))
     (try
@@ -43,7 +43,7 @@
         (effects (set-outcome ?seduce /succ))))
     (try
       (belief {@self gender ?gender}
-        (when (or {?paramour condition dead}
-                  {?paramour gender ?gender}
-                  {@self (flag-labels cannot-marry) ?paramour}))
+        (belief (or {?paramour condition dead}
+                    {?paramour gender ?gender}
+                    {@self (flag-labels cannot-marry) ?paramour}))
         (effects (set-outcome ?seduce /fail))))))

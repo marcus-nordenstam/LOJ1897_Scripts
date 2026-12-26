@@ -27,9 +27,9 @@
   (rng-stream employment)
   (belief ?duty-to {@self duty-to ?org dismiss}:?duty-to
     (role ?w    {?w work-standing ?ws}
-      (when (and (!= ?w @self)
-                 (> 0.4 ?ws)
-                 (latch-eval (chance (* 0.08 (- 0.4 ?ws))))))
+      (when (!= ?w @self)
+            (> 0.4 ?ws))
+      (latch-eval (chance (* 0.08 (- 0.4 ?ws))))
       (declare-utility errand)
       (effects (maintain-proposal {@self dismiss ?w})))))
 
@@ -38,9 +38,9 @@
   (rng-stream employment)
   (belief ?duty-to {@self duty-to ?org promote-staff}:?duty-to
     (role ?w    {?w work-standing ?ws}
-      (when (and (!= ?w @self)
-                 (> ?ws 0.7)
-                 (latch-eval (chance (* 0.12 (- ?ws 0.7))))))
+      (when (!= ?w @self)
+            (> ?ws 0.7))
+      (latch-eval (chance (* 0.12 (- ?ws 0.7))))
       (declare-utility errand)
       (effects (maintain-proposal {@self promote-staff ?w})))))
 
@@ -51,7 +51,7 @@
   (rng-stream employment)
   (belief {@self age ?age}
               {@self job ?}
-    (when (and (>= ?age 65)
-               (latch-eval (chance 0.033))))
+    (when (>= ?age 65))
+    (latch-eval (chance 0.033))
     (declare-utility errand)
     (effects (maintain-proposal {@self retire}))))

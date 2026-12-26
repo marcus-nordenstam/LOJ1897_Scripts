@@ -11,18 +11,20 @@
 (think read-the-room
   (role ?activity (or {@self take-part|attend ?activity} {?activity participant @self})
                   (has-flag ?activity social)
-    (when (reading-due ?activity))
+    (bind (last-reading ?activity) ?read-at)
+    (when (or (unsubstantial ?read-at) (>= (elapsed /seconds ?read-at) k-read-room-seconds)))
     (effects (read-the-room))))
 
 ; How often @self reads the room: twenty minutes.
 (define-const k-read-room-seconds 1200)
 
-; (reading-due ?activity) - @self has not read the room since he took part in ?activity, read it
-; k-read-room-seconds ago, or a man joined ?activity, a talk, since he read it.
-(define-func reading-due (?activity)
-  (bind (bb-read-rec @self bbk-room-read ?activity /at) ?rd-at)
-  (or (unsubstantial ?rd-at) (>= (elapsed /seconds ?rd-at) k-read-room-seconds)
-      (substantial (any {?activity participant ?} (where (< (elapsed /seconds @o) (elapsed /seconds ?rd-at)))))))
+; (last-reading ?activity) - when @self last read the room of ?activity, @nothing when he has not since he
+; took part in it or since a man joined it, a talk.
+(define-func last-reading (?activity)
+  (bind (bb-read-rec @self bbk-room-read ?activity /at) ?read-at)
+  (flip (and (substantial ?read-at)
+             (unsubstantial (any {?activity participant ?} (where (not (happened-since ?read-at @o))))))
+        ?read-at @nothing))
 
 ; (read-the-room) - @self reads the situation now: the men in his talk and those he has seen here within
 ; k-acquaint-perceived-seconds. Each finding is written as what changed: a man no longer found is

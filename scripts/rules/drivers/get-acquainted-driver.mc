@@ -25,7 +25,7 @@
                  (not (awaiting-acquaintance))
                  (unsubstantial (sync-read hail ?other))
                  (or (in-same-talk @self ?other) (open-to-hail ?other))
-      (when (unsubstantial (any {@self get-acquainted ?})) (may-talk-with ?age ?other))
+      (belief (unsubstantial (any {@self get-acquainted ?})) (may-talk-with ?age ?other))
       (declare-utility want (below tell-gossip))
       (effects (maintain-proposal {@self get-acquainted ?other} /quit-trying-on-fail
                                   /(cost (pursuit-cost ?other)))))))
@@ -46,7 +46,7 @@
 ; (awaiting-acquaintance) - a man @self set out to get to know within k-acquaint-retry-days turned
 ; him down for what he had going, and @self holds him busy still (holds-busy, funcs/talk.mc).
 (define-func awaiting-acquaintance ()
-  (bind (substantial (any {@self get-acquainted ? /past} (where (and (< (elapsed /days @o) k-acquaint-retry-days)
+  (bind (substantial (any {@self get-acquainted ? /past} (where (and (bb-any @o.target bbk-acquaint-tried)
              (holds-busy @o.target))))) ?awaiting)
   ?awaiting)
 
@@ -56,5 +56,5 @@
 ; (acquaint-failed-today ?other) - a get-acquainted of @self's with ?other failed within
 ; k-acquaint-retry-days.
 (define-func acquaint-failed-today (?other)
-  (bind (substantial (any {@self get-acquainted ?other /fail /ever} (where (< (elapsed /days @o) k-acquaint-retry-days)))) ?failed)
-  ?failed)
+  (bind (bb-read ?other bbk-acquaint-tried) ?tried)
+  (and (is-belief ?tried) (matches ?tried {@self get-acquainted ?other /fail /ever})))

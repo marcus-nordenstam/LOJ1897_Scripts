@@ -36,9 +36,9 @@
                     (within-place ?partner ?venue)
                     -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /(caused-by ?wed)}
           (bind (spatial ?partner space) ?room)
-          (when (and (due ?held-on k-attend-prep-lead 0)
-                     (substantial ?room)
-                     (not (spatial ?partner co-located @self))))
+          (when (due ?held-on k-attend-prep-lead 0)
+                (substantial ?room))
+          (belief (not (spatial ?partner co-located @self)))
           (effects (maintain-proposal {@self enter-room ?room}))))
       ; At the venue without knowing the other is there, the one invited looks for her there: the
       ; host waits at her own wedding.

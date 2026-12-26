@@ -31,8 +31,8 @@
             (else 1.000)) ?per-year)
     (bind (/ ?per-year 12.0) ?per-month)
 
-    (when (and (>= ?age 15)
-               (latch-eval (chance ?per-month))))
+    (when (>= ?age 15))
+    (latch-eval (chance ?per-month))
 
     (declare-utility survival)
     (effects (maintain-proposal {@self DIE old-age}))

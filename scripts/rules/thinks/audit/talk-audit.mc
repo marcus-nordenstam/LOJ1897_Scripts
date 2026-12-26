@@ -8,39 +8,39 @@
 
 (audit audit-two-get-acquainted
   (on-begin {@self get-acquainted ?}:?get-acquainted)
-  (when (>= (count (every {@self get-acquainted ? /pres})) 2))
+  (belief (>= (count (every {@self get-acquainted ? /pres})) 2))
   (effects (expect @false "talk: getting acquainted with two at once")))
 
 (audit audit-two-flirts
   (on-begin {@self flirt ? ?}:?flirt)
-  (when (>= (count (every {@self flirt ? ? /pres})) 2))
+  (belief (>= (count (every {@self flirt ? ? /pres})) 2))
   (effects (expect @false "talk: flirting with two at once")))
 
 (audit audit-two-catch-ups
   (on-begin {@self catch-up ?}:?catch-up)
-  (when (>= (count (every {@self catch-up ? /pres})) 2))
+  (belief (>= (count (every {@self catch-up ? /pres})) 2))
   (effects (expect @false "talk: catching up with two at once")))
 
 (audit audit-two-gossip-tellings
   (on-begin {@self tell-gossip ?}:?tell-gossip)
-  (when (>= (count (every {@self tell-gossip ? /pres})) 2))
+  (belief (>= (count (every {@self tell-gossip ? /pres})) 2))
   (effects (expect @false "talk: telling gossip to two at once")))
 
 ; Two questions asked in one talk are no thrash: only a find-out in another talk, or in none, counts.
 (audit audit-two-find-outs
   (on-begin {@self find-out ?}:?find-out)
-  (when (find-out-apart ?find-out))
+  (belief (find-out-apart ?find-out))
   (effects (expect @false "talk: finding out two things at once")))
 
 (audit audit-two-inquiries
   (on-begin {@self inquire ? ?}:?inquire)
-  (when (>= (count (every {@self inquire ? ? /pres})) 2))
+  (belief (>= (count (every {@self inquire ? ? /pres})) 2))
   (effects (expect @false "talk: inquiring of two at once")))
 
 (audit audit-talks-with-one-man-an-hour
   (on-begin {?talk participant @self}:?part)
   (role ?other {?talk participant ?other}
-    (when (and (neq ?other @self) (> (talks-with-lately ?other) k-talks-with-one-man-an-hour)))
+    (belief (neq ?other @self) (> (talks-with-lately ?other) k-talks-with-one-man-an-hour))
     (effects
       (debug-print "talk-limit: @self began (talks-with-lately ?other) talks with ?other within the hour")
       (expect @false "talk: more talks begun with one man within an hour than k-talks-with-one-man-an-hour"))))
@@ -50,7 +50,7 @@
 (audit audit-tidings-retold
   (lint-waive say-search)
   (on-begin {@self SAY (msg /tidings ?..):?msg ?audience}:?SAY)
-  (when (substantial (any {@self SAY ?msg ?audience /succ /past})))
+  (belief (substantial (any {@self SAY ?msg ?audience /succ /past})))
   (effects
     (debug-print "tidings-retold: @self tells ?audience again ?msg")
     (expect @false "talk: tidings told again to one already told them")))
@@ -65,18 +65,18 @@
   (lint-waive say-search)
   (on-end {@self hail ?partner}:?hail)
   (bind (bb-any ?hail bbk-talk) ?opened)
-  (when (and (not (succeeded ?hail))
-             (substantial ?opened)
-             (unsubstantial (any {?partner SAY ? @self /ever} (where (>= (start-time @o) (start-time ?hail)))))
-             (in-shouting-distance ?partner)
-             (hail-answerable ?partner)))
+  (belief (not (succeeded ?hail))
+          (substantial ?opened)
+          (unsubstantial (any {?partner SAY ? @self /ever} (where (>= (start-time @o) (start-time ?hail)))))
+          (in-shouting-distance ?partner)
+          (hail-answerable ?partner))
   (effects
     (debug-print "unanswered-hail: ?partner never answered @self's hail")
     (expect @false "talk: a hail he could answer lapsed unanswered")))
 
 (audit audit-two-smalltalks
   (on-begin {@self smalltalk ? ?}:?smalltalk)
-  (when (>= (count (every {@self smalltalk ? ? /pres})) 2))
+  (belief (>= (count (every {@self smalltalk ? ? /pres})) 2))
   (effects (expect @false "talk: making smalltalk with two at once")))
 
 ; The most talks a man begins with one other within an hour before it is a thrash.

@@ -59,11 +59,11 @@
 
       ;; Only the non-cacheable gates stay live: the per-groom (chance) pacing and the
       ;; per-observer chastity count.
-      (when (and (latch-eval (chance 0.0208))
-                 ;; Not KNOWN to be disgraced: fewer than two liaisons the groom himself
-                 ;; has heard of (per-observer chastity, any tense). A bride whose past he
-                 ;; has not heard passes - the market gives the benefit of the doubt.
-                 (< (count (every <ever-lover ?bride ?>:@o)) 2)))
+      (latch-eval (chance 0.0208))
+      ;; Not KNOWN to be disgraced: fewer than two liaisons the groom himself
+      ;; has heard of (per-observer chastity, any tense). A bride whose past he
+      ;; has not heard passes - the market gives the benefit of the doubt.
+      (belief (< (count (every <ever-lover ?bride ?>:@o)) 2))
 
       (declare-utility want)
       (effects (maintain-intent {@self intent {@self wed ?bride}} /(caused-by ?fancy))))))

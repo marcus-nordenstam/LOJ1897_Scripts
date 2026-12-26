@@ -19,7 +19,7 @@
 (intender founding-match
   (belief ?obligation {@self obligation {@self wed ?partner} ?}:?obligation
               -{@self spouse ?partner}
-    (when (believed-alive ?partner))
+    (belief (believed-alive ?partner))
     (declare-utility obligation)
     (effects (maintain-intent {@self intent {@self wed ?partner}} /(caused-by ?obligation)))))
 

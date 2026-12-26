@@ -25,16 +25,16 @@
     ; proposes WRITE is what guarantees it. An errand interrupted mid-doc-table leaves the
     ; blank where it lay, and the stage HOLDS until he is back at it.
     (stage
-      (when (spatial @self can-reach ?app /env)
-            {@self name ?myName}
-            {@self home ?myHome}
-            {?myHome address ?myAddress}
-            {?job org ?org}
-            {?org name ?orgName}
-            {?org workplace ?wp}
-            {?wp address ?wpAddress}
-            {?job job-id ?line}
-            (kind ?job): ?jk)
+      (belief (spatial @self can-reach ?app /env)
+              {@self name ?myName}
+              {@self home ?myHome}
+              {?myHome address ?myAddress}
+              {?job org ?org}
+              {?org name ?orgName}
+              {?org workplace ?wp}
+              {?wp address ?wpAddress}
+              {?job job-id ?line}
+              (kind ?job): ?jk)
       (effects
         (bind (time date) ?today)
         (if (unsubstantial (attr ?app writing))

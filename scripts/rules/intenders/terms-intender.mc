@@ -25,15 +25,15 @@
   (cooldown 1 d try-until-succ)
   (role ?hearer {@self terms ?hearer (consequence (none ?) ?outcome ?deadline)}:?terms
                 -{?hearer condition dead}
-    (when (due (after ?deadline) 0 0)
-          (poll (eval (terms-condition ?terms))))
+    (when (due (after ?deadline) 0 0))
+    (poll (eval (terms-condition ?terms)))
     (declare-utility errand)
     (effects (maintain-intent {@self intent ?outcome} /(caused-by ?terms)))))
 
 (intender carry-out-met-terms
   (role ?hearer {@self terms ?hearer (consequence (every ?) ?outcome ?deadline)}:?terms
                 -{?hearer condition dead}
-    (when (poll (unanswered-met (eval (terms-condition ?terms)) ?outcome):?met))
+    (poll (unanswered-met (eval (terms-condition ?terms)) ?outcome):?met)
     (declare-utility errand)
     (effects (maintain-intent {@self intent ?outcome} /(caused-by ?terms ?met)))))
 
@@ -43,15 +43,15 @@
                -{?maker condition dead}
     (and
       (try
-        (when (poll (> (terms-weight ?maker ?outcome) (compliance-cost (terms-act ?terms)))
-                    (terms-demand ?terms)
-                    (eval (terms-condition ?terms))))
+        (belief (terms-demand ?terms)
+                (> (terms-weight ?maker ?outcome) (compliance-cost (terms-act ?terms))))
+        (poll (eval (terms-condition ?terms)))
         (declare-utility errand)
         (declare-urgency (urgency-ramp (deadline-end ?deadline) k-terms-lead-hours k-terms-urgency-floor))
         (effects (maintain-intent {@self intent (terms-act ?terms)} /(caused-by ?terms))))
       (try
-        (when (not (due (after ?deadline) 0 0))
-              (poll (> (terms-weight ?maker ?outcome) (act-want (terms-act ?terms)))
-                    (not (terms-demand ?terms))))
+        (when (not (due (after ?deadline) 0 0)))
+        (belief (not (terms-demand ?terms))
+                (> (terms-weight ?maker ?outcome) (act-want (terms-act ?terms))))
         (declare-utility errand)
         (effects (maintain-belief {@self forgo (terms-condition-act ?terms) /(caused-by ?terms)}))))))

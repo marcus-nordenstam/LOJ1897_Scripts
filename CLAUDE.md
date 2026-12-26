@@ -60,9 +60,9 @@ Run it on every rule change, before committing. Exit 0 clean, 1 ISSUE findings, 
 load error; never commit NEW findings.
 
 ROLE-IFY BY DEFAULT. Belief conditions on @self or on a candidate belong in cached
-(role ..) filters (shared-witness joins, K:?x kind-cast identity, chain labels), NOT in
-live (when ..) gates; (when) keeps only the non-belief tests (age / date / no-goal / chance)
-and binds that thread to the effects. Never write the 2-arg (believes @self {..}) - the
+(role ..) filters (shared-witness joins, K:?x kind-cast identity, chain labels) and
+(belief ..) sections; (when ..) asks only the clock and values already bound, (poll ..) what
+nothing pushes, and a roll is its own (latch-eval ..) section. Never write the 2-arg (believes @self {..}) - the
 1-arg form is identical and cache-eligible.
 
 THE SCRIPTS REPO MOVES WITH THE ENGINE. A Merlin baseline run names both repos' HEADs, and

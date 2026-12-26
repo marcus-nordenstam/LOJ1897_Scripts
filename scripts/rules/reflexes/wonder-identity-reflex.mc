@@ -7,21 +7,23 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {?man isa human}
-  (when (and (dirty-born) (reported ?man)))
+  (on born)
+  (belief (reported ?man))
   (effects (wonder-identity ?man)))
 
 (reflex {?man name ?name}
-  (when (or (dirty-born) (dirty-edited)))
+  (on born edited)
   (effects
     (end-settled-wonders)
     (wonder-identity ?man)))
 
 (reflex {?man name ?name /maybe}
-  (when (dirty-edited))
+  (on edited)
   (effects (wonder-true-name ?man)))
 
 (reflex {@self wonder ?asked}:?wonder
-  (when (and (dirty-edited) (identity-settled ?wonder)))
+  (on edited)
+  (belief (identity-settled ?wonder))
   (effects (end-belief ?wonder)))
 
 ; (wonder-true-name ?man) - @self, knowing ?man by his face, holds his name only at maybe: another

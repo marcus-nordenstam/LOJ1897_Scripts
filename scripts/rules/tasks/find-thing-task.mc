@@ -17,9 +17,9 @@
     (try (belief (substantial ?place)
            (effects (set-outcome ?find-thing /fail))))
     (try (role ?seen (spatial ?thing space /most-recent-memory)
-           (when (place-holding ?seen): ?last
-                 (substantial ?last)
-                 (not (premises-searched ?last ?find-thing)))
+           (belief (place-holding ?seen): ?last
+                   (substantial ?last)
+                   (not (premises-searched ?last ?find-thing)))
            (effects (maintain-proposal {@self wander ?last} /tolerate-fail))))
     (try (belief (substantial (what-seen-house ?thing))
                      (one-premises (what-seen-house ?thing))

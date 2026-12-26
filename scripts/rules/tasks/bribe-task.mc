@@ -14,8 +14,8 @@
   (flags reportable-crime happening)
   (and
     (try
-      (when (and -{?victim condition dead}
-                 -{@self bribe ?victim /succ /ever}))
+      (belief -{?victim condition dead}
+              -{@self bribe ?victim /succ /ever})
       (effects
         (bind (price-to k-bribe-coins ?victim) ?price)
         (maintain-proposal {@self pay ?victim <a-coin-pile ?price>})))

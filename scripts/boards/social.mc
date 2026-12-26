@@ -8,3 +8,9 @@
 (bb-key bbk-room-read /(scope private) /(shape map) /(fields at))
 (bb-key bbk-room-stranger /(scope private) /(shape map) /(fields at))
 (bb-key bbk-room-fancy /(scope private) /(shape map) /(fields at))
+
+; What @self tried with a man, held on that man for a day: bbk-hailed-in-vain the last hail of him that
+; failed (reflexes/hailed-in-vain-reflex.mc), bbk-acquaint-tried the last get-acquainted with him that
+; ended (reflexes/acquaint-tried-reflex.mc).
+(bb-key bbk-hailed-in-vain /(scope private) /(shape single))
+(bb-key bbk-acquaint-tried /(scope private) /(shape single))

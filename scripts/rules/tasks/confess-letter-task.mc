@@ -42,7 +42,7 @@
               (role ?kinhome {?kin home ?kinhome}
                              {?kinhome address ?kin-address}
                              (select (policy first-match))
-                (when (and -{?kin condition dead} (!= ?kin ?partner)))
+                (belief -{?kin condition dead} (!= ?kin ?partner))
                 (effects
                   (maintain-proposal
                     {@self write-doc ?ltr
@@ -58,7 +58,7 @@
           (role ?kin {@self parent|fiancee|spouse|sibling ?kin}
                      {?kin home ?}
                      (select (policy first-match))
-            (when (and -{?kin condition dead} (!= ?kin ?partner)))
+            (belief -{?kin condition dead} (!= ?kin ?partner))
             (effects (maintain-proposal {@self CREATE-ENTITY confession-letter}))))))
 
     ; A kin who is dead, who IS the partner, or whose home he cannot name, receives nothing -
@@ -69,9 +69,9 @@
                      (select (policy first-match))
         (role ?kin {@self parent|fiancee|spouse|sibling ?kin}
                    (select (policy first-match))
-          (when (or {?kin condition dead}
-                    (= ?kin ?partner)
-                    -{?kin home ?}))
+          (belief (or {?kin condition dead}
+                      (= ?kin ?partner)
+                      -{?kin home ?}))
           (effects (set-outcome ?confess-letter /fail)))))
     ; The letter is in the post: the confession is made.
     (try
@@ -79,7 +79,7 @@
         (effects
           (set-outcome ?confess-letter /succ))))
     (try
-      (when (or (not (and {@self lover|HAVE-SEX-WITH ?partner /ever}
-                          -{@self spouse ?partner /ever}))
-                -{@self parent|fiancee|spouse|sibling ?}))
+      (belief (or (not (and {@self lover|HAVE-SEX-WITH ?partner /ever}
+                            -{@self spouse ?partner /ever}))
+                  -{@self parent|fiancee|spouse|sibling ?}))
       (effects (set-outcome ?confess-letter /fail)))))

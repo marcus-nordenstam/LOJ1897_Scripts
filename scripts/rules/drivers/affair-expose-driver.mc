@@ -39,7 +39,7 @@
                               (select (policy first-match))
                 (role ?cheater-home {?cheater home ?cheater-home} {?cheater-home address ?cheater-address}
                                     (select (policy first-match))
-                  (when -{?betrayed condition dead})
+                  (belief -{?betrayed condition dead})
                   (effects
                     (maintain-proposal
                       {@self write-doc ?ltr
@@ -48,5 +48,5 @@
                                           /(addressee ?betrayed-name) /(address ?cheater-address) /(author ?author-name))}))))))
 
           (try
-            (when (latch-eval (chance (* 0.3 ?infidelity-disposition))))
+            (latch-eval (chance (* 0.3 ?infidelity-disposition)))
             (effects (maintain-proposal {@self CREATE-ENTITY denunciation-letter}))))))))

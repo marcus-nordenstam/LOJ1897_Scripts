@@ -19,7 +19,7 @@
   (and
     (sequence
       (stage
-        (when (is-belief (answered-line ?partner)))
+        (belief (is-belief (answered-line ?partner)))
         (effects
           (bind (as-reply-to ?msg (answered-line ?partner)) ?refusal)
           (maintain-intent {@self intent {@self SAY ?refusal ?partner}})))

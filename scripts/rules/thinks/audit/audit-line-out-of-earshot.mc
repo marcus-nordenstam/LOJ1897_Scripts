@@ -11,9 +11,9 @@
   (lint-waive say-search)
   (lint-waive env-read-outside-action)
   (on-end {@self SAY ?msg ?audience}:?SAY)
-  (when (and (is-object ?audience)
-             (is-a ?audience human)
-             (> (world-gap ?audience) (voice-reach ?msg))))
+  (belief (is-object ?audience)
+          (is-a ?audience human)
+          (> (world-gap ?audience) (voice-reach ?msg)))
   (effects
     (bind (world-gap ?audience) ?metres)
     (debug-print "talk-invariant F5 LINE-OUT-OF-EARSHOT: @self said ?msg to ?audience ?metres m away")

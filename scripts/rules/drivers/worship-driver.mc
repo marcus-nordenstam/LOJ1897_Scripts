@@ -20,27 +20,28 @@
   (cooldown 3 d try-until-succ)
   (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
     (role ?church ^church-org {@self member-of ?church}
-      (when (substantial (service-due ?church))
-            (latch-eval (substantial (any {@self company lonely|isolated}))))
+      (bind (every {?church service-hours ?}).target ?services)
+      (when (substantial (service-due ?services)))
+      (latch-eval (substantial (any {@self company lonely|isolated})))
       (declare-utility want default)
       (effects (maintain-proposal {@self attend-church-service})))))
 
 
 (driver sunday-observance-driver
   (role ?church <obliged-to-worship @self ?church>
-    (when (substantial (service-due ?church)))
+    (bind (every {?church service-hours ?}).target ?services)
+    (when (substantial (service-due ?services)))
     (declare-utility obligation)
     (effects (maintain-proposal {@self attend-church-service}))))
 
-; (service-due ?church): the hours before a service begins a man sets out for church.
+; The hours before a service begins a man sets out for church.
 (define-const k-service-lead-hours 1.0)
 
-; service-due - the hours of the service of ?church that is on, or about to begin, as @self knows
-; them, else @nothing.
-(define-func service-due (?church)
-  (bind @nothing ?sd-due)
-  (for-each ?sd (every {?church service-hours ?})
-    (bind ?sd.target ?sd-hours)
-    (if (due ?sd-hours k-service-lead-hours 0)
-        (then (bind ?sd-hours ?sd-due))))
-  ?sd-due)
+; (service-due ?services) - the hours, of those ?services, of the service that is on or about to begin,
+; else @nothing.
+(define-func service-due (?services)
+  (bind @nothing ?due)
+  (for-each ?hours ?services
+    (if (due ?hours k-service-lead-hours 0)
+        (then (bind ?hours ?due))))
+  ?due)

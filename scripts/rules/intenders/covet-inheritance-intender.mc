@@ -71,11 +71,11 @@
         ; propensity = (1 - inhibition) * greed; fire at k_covet_base_rate * propensity. The
         ; tip fires ONCE then the latch holds it; drop the drive if the
         ; victim dies.
-        (when (and (>= ?benefactor-wealth 0.5)
-                   (latch-eval (chance (* (crime-scale) 0.02
-                                  (* (- 1.0 ?inhibition)
-                                     (* 0.5 (+ ?machiavellianism
-                                               ?psychopathy))))))))
+        (when (>= ?benefactor-wealth 0.5))
+        (latch-eval (chance (* (crime-scale) 0.02
+                       (* (- 1.0 ?inhibition)
+                          (* 0.5 (+ ?machiavellianism
+                                    ?psychopathy))))))
 
         (declare-utility want)
         (effects

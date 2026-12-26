@@ -10,7 +10,7 @@
 
 (audit audit-turn-down-wanted
   (on-begin {@self turn-down ?partner ?msg}:?turn-down)
-  (when (pursuing-line-to ?partner))
+  (belief (pursuing-line-to ?partner))
   (effects
     (debug-print "talk-invariant F8a TURN-DOWN-WANTED: @self turns ?partner down with ?msg while pursuing a line to him")
     (expect @false "talk-invariant F8a TURN-DOWN-WANTED: a man turned down the man he was pursuing")))
@@ -18,7 +18,7 @@
 (audit audit-rehail-turned-down
   (on-begin {@self hail ?partner}:?hail)
   (bind (any /most-substantial {@self obligation {@self hail ?partner} ?partner}) ?owed)
-  (when (and (is-belief ?owed) (owed-for-what-runs ?owed)))
+  (belief (is-belief ?owed) (owed-for-what-runs ?owed))
   (effects
     (debug-print "talk-invariant F8b REHAIL-TURNED-DOWN: @self hails ?partner while what he turned him down or left him for still runs")
     (expect @false "talk-invariant F8b REHAIL-TURNED-DOWN: a man hailed one he turned down for what still holds him")))

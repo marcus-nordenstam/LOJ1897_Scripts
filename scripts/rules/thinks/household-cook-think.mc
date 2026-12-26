@@ -7,7 +7,7 @@
       (try
         (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
                     -{@self class-situation upper}
-          (when (cook-claim ?household))
+          (belief (cook-claim ?household))
           (effects (bb-public-write ?household bbk-cook @self))))
       (try
         (bind (bb-public-read ?household bbk-cook) ?cook)

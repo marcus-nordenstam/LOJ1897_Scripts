@@ -4,5 +4,5 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {?agent (construed-labels wrong-act) ?patient /ever}:?wrong-act
-  (when (or (eq ?agent @self) (eq ?patient @self)))
+  (belief (or (eq ?agent @self) (eq ?patient @self)))
   (effects (make-core-memory ?wrong-act)))

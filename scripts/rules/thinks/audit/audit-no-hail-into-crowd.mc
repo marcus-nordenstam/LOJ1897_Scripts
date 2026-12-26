@@ -14,9 +14,9 @@
 (audit audit-no-hail-into-crowd
   (on-begin {@self hail ?partner}:?hail)
   (bind (what-talk ?partner) ?theirs)
-  (when (and (substantial ?theirs)
-             (not (in-talk @self ?theirs))
-             (>= (parts-in ?theirs) k-crowded-talk)))
+  (belief (substantial ?theirs)
+          (not (in-talk @self ?theirs))
+          (>= (parts-in ?theirs) k-crowded-talk))
   (effects
     (bind (parts-in ?theirs) ?parts)
     (debug-print "talk-invariant I8 NO-HAIL-INTO-CROWD: @self hailed ?partner in ?theirs, ?parts holding their part in it")

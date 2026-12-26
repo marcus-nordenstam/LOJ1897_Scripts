@@ -3,7 +3,7 @@
 ; (will-duty, thinks/inheritance-think.mc, keeps to kin).
 (think will-beyond-kin
   (belief {@self disinherit ? /ever}
-    (when (poll (empty (kin-heirs))))
+    (belief (empty (kin-heirs)))
     (preemptive-or
       (try
         (role ?heir {@self friend ?heir} <held-alive ?heir>

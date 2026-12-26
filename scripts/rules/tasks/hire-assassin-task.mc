@@ -31,7 +31,7 @@
     (and
       ; SOLICIT: put the contract to the prospective killer (the words are the deed).
       (try
-        (when (or (spatial ?killer co-located @self) (spatial ?killer space)))
+        (belief (or (spatial ?killer co-located @self) (spatial ?killer space)))
         (declare-utility always-pick)
         (effects (maintain-intent {@self intent {@self SAY (msg /utterable {@self intent {@self kill ?victim}} {?killer kill ?victim}) ?killer}})))
 

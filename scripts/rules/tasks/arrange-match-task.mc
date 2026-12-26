@@ -14,7 +14,7 @@
   (aux ^human)
   (and
     (try
-      (when -{@self SAY (msg {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /(caused-by ?arrange-match)})
+      (belief -{@self SAY (msg {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /(caused-by ?arrange-match)})
       (effects
         (if (not (bb-any ?arrange-match bbk-deadline))
             (then (bind (time seconds) ?told)

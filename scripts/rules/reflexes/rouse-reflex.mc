@@ -7,5 +7,5 @@
 
 (reflex {@self pain ?p}
   (physiological)
-  (when (>= ?p k-rousing-pain))
+  (belief (>= ?p k-rousing-pain))
   (effects (rouse)))

@@ -6,9 +6,9 @@
   (on-end {@self take-up ?hailer}:?take-up)
   (after-seconds k-talk-settle-grace-s)
   (bind (hail-talk ?hailer @self) ?talk)
-  (when (and (substantial ?talk)
-             (eq (hail-state ?hailer @self) taken)
-             (not (in-talk ?hailer ?talk))))
+  (belief (substantial ?talk)
+          (eq (hail-state ?hailer @self) taken)
+          (not (in-talk ?hailer ?talk)))
   (effects
     (debug-print "talk-invariant F4 TAKEN-HAIL-STANDING: ?hailer's hail of @self stands taken in ?talk, ?hailer not in it")
     (expect @false "talk-invariant F4 TAKEN-HAIL-STANDING: a taken hail stood with its hailer in no talk")))

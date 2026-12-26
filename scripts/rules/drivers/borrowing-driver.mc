@@ -24,6 +24,7 @@
                     (has-reachable-home ?creditor)
                     -{@self owe ?creditor}
                     (select (policy first-match))
-      (when (not (at-work)) (latch-eval (chance (* 0.005 (- 1.5 ?industriousness)))))
+      (belief (not (at-work)))
+      (latch-eval (chance (* 0.005 (- 1.5 ?industriousness))))
       (declare-utility errand)
       (effects (maintain-proposal {@self seek-loan ?creditor})))))

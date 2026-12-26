@@ -47,12 +47,12 @@
         ; bookkeeping: a real advertisement quotes one.
         (stage
           (role ?reg {?org employee-register ?reg})
-          (when {?org name ?org-name}
-                {?job job-id ?job-id}
-                (kind ?job): ?jk
-                (spatial ?reg space): ?office
-                (address ?office): ?apply-at
-                (substantial ?apply-at))
+          (belief {?org name ?org-name}
+                  {?job job-id ?job-id}
+                  (kind ?job): ?jk
+                  (spatial ?reg space): ?office
+                  (address ?office): ?apply-at
+                  (substantial ?apply-at))
           (effects
             (if (unsubstantial (attr ?ad writing))
                 (then (maintain-proposal
@@ -69,7 +69,7 @@
         (stage
           (belief {?org employee-register ?reg}
                       (spatial @self can-reach ?reg /env))
-          (when {?job job-id ?job-id})
+          (belief {?job job-id ?job-id})
           (effects
             (maintain-proposal {@self RECORD-ADVERT ?reg ?job-id})))
         ; The standing belief is minted WITH the conclusion, not in the act's postlude: the
@@ -84,5 +84,5 @@
 
     (try
       (role -?church ^church-building)
-      (when (current-exterior @self): ?rg)
+      (belief (current-exterior @self): ?rg)
       (effects (maintain-proposal {@self find-building church-building ?rg})))))

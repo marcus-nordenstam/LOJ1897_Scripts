@@ -57,15 +57,15 @@
   (preemptive-or
     (try
       (belief {@self go-to ?audience ? /fail /(caused-by ?intent)}
-        (when (not (owed-intent ?intent)))
+        (belief (not (owed-intent ?intent)))
         (effects (forsake-intent ?intent))))
     (try
-      (when (and (is-a ?audience talk)
-                 (or (not (in-talk @self ?audience)) (not (other-participant-in ?audience)))))
+      (belief (is-a ?audience talk)
+              (or (not (in-talk @self ?audience)) (not (other-participant-in ?audience))))
       (effects (forsake-intent ?intent)))
     (try
       (lod presented)
-      (when (and (line-ready ?intent ?audience ?msg) (my-turn ?audience)))
+      (belief (line-ready ?intent ?audience ?msg) (my-turn ?audience))
       (effects
         (bind (formulate-utterance ?msg ?audience ?intent) ?vetted)
         (bind (vetted-line ?vetted) ?line)
@@ -77,7 +77,7 @@
     (try
       (lod unpresented)
       (sync talk @self ?audience)
-      (when (line-ready ?intent ?audience ?msg))
+      (belief (line-ready ?intent ?audience ?msg))
       (effects
         (bind (formulate-utterance ?msg ?audience ?intent) ?vetted)
         (bind (vetted-line ?vetted) ?line)
@@ -89,22 +89,22 @@
     (try
       (lod presented)
       (bind (what-talk-has-line ?audience @nothing) ?board)
-      (when (and (line-ready ?intent ?audience ?msg) (substantial ?board) (not (holds-turn ?board))))
+      (belief (line-ready ?intent ?audience ?msg) (substantial ?board) (not (holds-turn ?board)))
       (effects (turn-request ?board (line-rank ?msg ?audience))))
     (try
-      (when (is-a ?audience human)
-            (not (participant-with ?audience))
-            (not (hail-own-intent ?intent))
-            (hailed-by ?audience))
+      (belief (is-a ?audience human)
+              (not (participant-with ?audience))
+              (not (hail-own-intent ?intent))
+              (hailed-by ?audience))
       (effects (maintain-proposal {@self take-up ?audience} /preparatory)))
     (try
-      (when (is-a ?audience human)
-            (not (participant-with ?audience))
-            (not (hail-own-intent ?intent))
-            (not (hailed-by ?audience))
-            (new-reason-to-hail ?intent ?audience)
-            (or (placed ?audience) (not (sought-in-vain ?audience ?intent)))
-            (poll (free-to-hail ?audience)))
+      (belief (is-a ?audience human)
+              (not (participant-with ?audience))
+              (not (hail-own-intent ?intent))
+              (not (hailed-by ?audience))
+              (new-reason-to-hail ?intent ?audience)
+              (or (placed ?audience) (not (sought-in-vain ?audience ?intent)))
+              (free-to-hail ?audience))
       (effects (maintain-proposal {@self hail ?audience} /preparatory /quit-trying-on-fail)))))
 
 ; (msg-in-earshot ?listener ?msg) - ?listener would hear @self say ?msg: a person within earshot,

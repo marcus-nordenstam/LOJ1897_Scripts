@@ -36,11 +36,11 @@
     (role ?target <living-human ?target>
       {@self emotion humiliation|envy ?target}:?grievance
       <ever-intimate ?target ?>
-      (when (and (not (= ?target @self))
-                     (latch-eval
-                         (chance (* (crime-scale)
-                                    (* 0.4 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
-                                             (own-answer ?target))))))))
+      (when (not (= ?target @self)))
+      (latch-eval
+          (chance (* (crime-scale)
+                     (* 0.4 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
+                              (own-answer ?target))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self expose ?target}} /(caused-by ?grievance))))))
 
@@ -53,11 +53,11 @@
     (role ?target <living-human ?target>
       {@self emotion anger ?target}:?grievance
       <ever-intimate ?target ?>
-      (when (and (not (= ?target @self))
-                     (latch-eval
-                         (chance (* (crime-scale)
-                                    (* 0.5 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
-                                             (own-answer ?target))))))))
+      (when (not (= ?target @self)))
+      (latch-eval
+          (chance (* (crime-scale)
+                     (* 0.5 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
+                              (own-answer ?target))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self expose ?target}} /(caused-by ?grievance))))))
 
@@ -71,11 +71,11 @@
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target <living-human ?target>
       {@self emotion humiliation|envy ?target}:?grievance
-      (when (and (not (= ?target @self))
-                     (latch-eval
-                         (chance (* (crime-scale)
-                                    (* 0.5 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
-                                             (own-answer ?target))))))))
+      (when (not (= ?target @self)))
+      (latch-eval
+          (chance (* (crime-scale)
+                     (* 0.5 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
+                              (own-answer ?target))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self humiliate ?target}} /(caused-by ?grievance))))))
 
@@ -90,11 +90,11 @@
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target <living-human ?target>
       {@self emotion humiliation ?target}:?grievance
-      (when (and (not (= ?target @self))
-                     (latch-eval
-                         (chance (* (crime-scale)
-                                    (* 0.10 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
-                                             (own-answer ?target))))))))
+      (when (not (= ?target @self)))
+      (latch-eval
+          (chance (* (crime-scale)
+                     (* 0.10 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
+                              (own-answer ?target))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self coerce ?target}} /(caused-by ?grievance))))))
 
@@ -106,11 +106,11 @@
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target <living-human ?target>
       {@self emotion grief ?target}:?grievance
-      (when (and (not (= ?target @self))
-                     (latch-eval
-                         (chance (* (crime-scale)
-                                    (* 0.20 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
-                                             (own-answer ?target))))))))
+      (when (not (= ?target @self)))
+      (latch-eval
+          (chance (* (crime-scale)
+                     (* 0.20 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
+                              (own-answer ?target))))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self coerce ?target}} /(caused-by ?grievance))))))
 
@@ -124,10 +124,10 @@
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target <living-human ?target>
       {@self emotion grief ?target}:?grievance
-      (when (and (not (= ?target @self))
-                     (latch-eval
-                         (chance (* (crime-scale)
-                                    (* 0.2 (grievance-drive ?grievance ?target ?aggressive-tilt)))))))
+      (when (not (= ?target @self)))
+      (latch-eval
+          (chance (* (crime-scale)
+                     (* 0.2 (grievance-drive ?grievance ?target ?aggressive-tilt)))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self seduce ?target}} /(caused-by ?grievance))))))
 
@@ -143,9 +143,9 @@
     (role ?target <living-human ?target>
       {@self emotion fear ?target}:?grievance
       -{?target terms @self ?}
-      (when (and (not (= ?target @self))
-                     (latch-eval
-                         (chance (* (crime-scale)
-                                    (* 0.4 (grievance-drive ?grievance ?target 1.0)))))))
+      (when (not (= ?target @self)))
+      (latch-eval
+          (chance (* (crime-scale)
+                     (* 0.4 (grievance-drive ?grievance ?target 1.0)))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-intent {@self intent {@self bribe ?target}} /(caused-by ?grievance))))))

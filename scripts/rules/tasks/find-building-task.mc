@@ -40,35 +40,35 @@
   (success-cond (find-building-done ?sought))
   (preemptive-or
     (try
-      (when (find-building-house ?sought): ?house
-            (substantial ?house)
-            {@self go-to ?house reach /succ /(caused-by ?find-building)}
-            (not (empty (unread-homes ?house))))
+      (belief (find-building-house ?sought): ?house
+              (substantial ?house)
+              {@self go-to ?house reach /succ /(caused-by ?find-building)}
+              (not (empty (unread-homes ?house))))
       (effects (for-each ?unit (unread-homes ?house) (observe ?unit))))
     (try
-      (when (find-building-house ?sought): ?house
-            (substantial ?house)
-            {@self go-to ?house reach /succ /(caused-by ?find-building)})
+      (belief (find-building-house ?sought): ?house
+              (substantial ?house)
+              {@self go-to ?house reach /succ /(caused-by ?find-building)})
       (effects (set-outcome ?find-building /fail)))
     (try
-      (when (find-building-house ?sought): ?house
-            (substantial ?house))
+      (belief (find-building-house ?sought): ?house
+              (substantial ?house))
       (effects (maintain-proposal {@self go-to ?house reach})))
     (try
-      (when (latch-eval (closest-unobserved building ?region): ?dest)
-            (substantial ?dest)
-            (observed ?dest /not)
-            (poll (travel-spot (spatial ?dest bounds /env)): ?spot)
-            {@self go-to ?spot on-spot /succ /(caused-by ?find-building)})
+      (latch-eval (closest-unobserved building ?region): ?dest)
+      (belief (substantial ?dest)
+              (observed ?dest /not))
+      (poll (travel-spot (spatial ?dest bounds /env)): ?spot)
+      (belief {@self go-to ?spot on-spot /succ /(caused-by ?find-building)})
       (effects (observe ?dest)))
     (try
-      (when (latch-eval (closest-unobserved building ?region): ?dest)
-            (substantial ?dest)
-            (observed ?dest /not)
-            (poll (travel-spot (spatial ?dest bounds /env)): ?spot))
+      (latch-eval (closest-unobserved building ?region): ?dest)
+      (belief (substantial ?dest)
+              (observed ?dest /not))
+      (poll (travel-spot (spatial ?dest bounds /env)): ?spot)
       (effects
         (check (is-spot ?spot))
         (maintain-proposal {@self go-to ?spot on-spot})))
     (try
-      (when (unsubstantial (closest-unobserved building ?region)))
+      (belief (unsubstantial (closest-unobserved building ?region)))
       (effects (set-outcome ?find-building /fail)))))

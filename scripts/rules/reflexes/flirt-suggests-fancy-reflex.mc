@@ -4,5 +4,5 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {?flirter flirt ?flirtee /ever}:?flirt
-  (when (neq ?flirter @self))
+  (belief (neq ?flirter @self))
   (effects (begin-belief {?flirter fancy ?flirtee /likely /(caused-by ?flirt)})))

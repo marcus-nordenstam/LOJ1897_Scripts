@@ -30,7 +30,7 @@
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))
     (sequence
-      (when (asks-news ?line))
+      (belief (asks-news ?line))
       (stage
         (effects
           (if (unsubstantial (any {@self tell-news ?speaker ?line /succ /ever}))
@@ -50,20 +50,21 @@
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))
     (try
-      (when (poll (answered ?line)))
+      (belief (answered ?line))
       (effects
         (reply-settled ?speaker ?line)
         (set-outcome ?respond /succ)))
     (try
       (role ?speaker {?speaker SAY ?msg ? /past}:?line
         (bind (reply-to ?line ?speaker) ?reply)
-        (when (substantial ?reply) (poll (not (reply-intended ?line ?respond))))
+        (latch-eval (substantial ?reply))
+        (belief (not (reply-intended ?line ?respond)))
         (effects
           (bind (prefaced (as-reply-to ?reply ?line) ?line) ?said)
           (maintain-intent {@self intent {@self SAY ?said ?speaker}}))))
     (try
       (role ?speaker {?speaker SAY ?msg ? /past}:?line
-        (when (poll (not (reply-intended ?line ?respond))))
+        (belief (not (reply-intended ?line ?respond)))
         (effects
           (reply-settled ?speaker ?line)
           (set-outcome ?respond /succ))))))

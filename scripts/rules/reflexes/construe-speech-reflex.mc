@@ -14,17 +14,17 @@
 (reflex {?speaker SAY ?msg ?audience /ever}:?SAY
   (lint-waive reflex-duplicate-pattern)
   (msg-construal ?msg):?class
-  (when (substantial ?class))
+  (belief (substantial ?class))
   (effects
     (for-each ?construal (construals-of ?class)
       (construe ?SAY ?construal ?speaker ?audience))))
 
 (reflex {?teller SAY ?told ?told-to /ever}:?telling
   (lint-waive reflex-duplicate-pattern)
-  (when (and (neq ?teller @self) (said-to-me ?told-to)))
+  (belief (neq ?teller @self) (said-to-me ?told-to))
   (effects (construe ?telling (flip (matches ?told (qs ?..)) questioning-act telling-act) ?teller @self)))
 
 (reflex {?sayer SAY ?line ?hearer /ever}
   (lint-waive reflex-duplicate-pattern)
-  (when (or (eq ?sayer @self) (said-to-me ?hearer)))
+  (belief (or (eq ?sayer @self) (said-to-me ?hearer)))
   (effects (stir-line ?line (eq ?sayer @self))))

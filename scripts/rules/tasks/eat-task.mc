@@ -12,7 +12,7 @@
 ;                 lunch at work;
 ;   eat         - the portion in his hand, or at lunch away from home the one he carried, is
 ;                 eaten bite by bite (EAT), the first at once and each next one k-bite-pace-minutes
-;                 after the last ended (bite-due), portion after portion while he is hungry;
+;                 after the last ended (last-bite-of), portion after portion while he is hungry;
 ;   table_hours - now and then re-air the house's mealtimes to everyone at the home table.
 ; ----------------------------------------------------------------------------
 
@@ -26,29 +26,30 @@
   (success-cond (none {@self satiety hungry|famished}))
   (and
     (try
-      (when (and (not (at-meal-place ?place))
-                 (eat-affordable ?meal ?place)
-                 (meal-to-be-had ?meal ?place)))
+      (belief (not (at-meal-place ?place))
+              (eat-affordable ?meal ?place)
+              (meal-to-be-had ?meal ?place))
       (effects (maintain-proposal {@self enter-room ?place})))
     ; His meal: the portion to hand, eaten bite after bite until it is gone (EAT is one bite).
     (try
-      (when (and (at-meal-place ?place)
-                 (substantial (meal-portion ?meal ?place))
-                 (not (packs-lunch ?meal))
-                 (bite-due ?eat)))
+      (belief (at-meal-place ?place)
+              (substantial (meal-portion ?meal ?place))
+              (not (packs-lunch ?meal)))
+      (bind (last-bite-of ?eat) ?last-bite)
+      (when (or (unsubstantial ?last-bite) (passed (* 60.0 k-bite-pace-minutes) ?last-bite)))
       (bind (meal-portion ?meal ?place) ?food)
       (declare-utility (meal-utility ?meal))
       (effects (maintain-proposal {@self EAT ?food 0} /repeat)))
     ; At breakfast the portion to hand is his lunch to take, stowed.
     (try
-      (when (and (at-meal-place ?place)
-                 (substantial (meal-portion ?meal ?place))
-                 (packs-lunch ?meal)))
+      (belief (at-meal-place ?place)
+              (substantial (meal-portion ?meal ?place))
+              (packs-lunch ?meal))
       (bind (meal-portion ?meal ?place) ?lunch)
       (declare-utility (meal-utility ?meal))
       (effects (maintain-proposal {@self STOW ?lunch})))
     (sequence
-      (when (and (at-meal-place ?place) (unsubstantial (meal-portion ?meal ?place))))
+      (belief (at-meal-place ?place) (unsubstantial (meal-portion ?meal ?place)))
       (declare-utility (meal-utility ?meal))
       (stage
         (bind (meal-till ?place) ?till)
@@ -89,7 +90,8 @@
     (try
       (role ?home {@self home ?home}
         (belief -{@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) ? /succ /(caused-by ?eat)}
-          (when (and (= ?place ?home) (at-meal-place ?place) (latch-eval (chance 0.25))))
+          (belief (= ?place ?home) (at-meal-place ?place))
+          (latch-eval (chance 0.25))
           (effects
             (any /most-substantial <occasion-at breakfast ?home>): ?breakfast
             (any /most-substantial <occasion-at lunch ?home>): ?lunch
@@ -165,9 +167,7 @@
 ; How long a man eating leaves between one bite and the next.
 (define-const k-bite-pace-minutes 5.0)
 
-; (bite-due ?eat) - his next bite of the meal ?eat is due: the first at once, each next one
-; k-bite-pace-minutes after the last bite he ate at it ended. A (passed ..), so the bite comes on time.
-(define-func bite-due (?eat)
+; (last-bite-of ?eat) - the last bite he ate at the meal ?eat, @nothing before the first.
+(define-func last-bite-of (?eat)
   (bind (any /most-substantial <last-ate @self ? ?>:@o) ?bite)
-  (bind (and (is-belief ?bite) (>= (start-time ?bite) (start-time ?eat))) ?bitten)
-  (passed (flip ?bitten (* 60.0 k-bite-pace-minutes) 0.0) (flip ?bitten ?bite ?eat)))
+  (flip (and (is-belief ?bite) (>= (start-time ?bite) (start-time ?eat))) ?bite @nothing))

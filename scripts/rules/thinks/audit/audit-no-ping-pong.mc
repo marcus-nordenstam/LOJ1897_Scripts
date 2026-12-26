@@ -23,7 +23,7 @@
 
 (audit audit-no-ping-pong
   (on-begin {@self hail ?partner}:?hail)
-  (when (>= (hails-with-lately ?partner) k-ping-pong-count))
+  (belief (>= (hails-with-lately ?partner) k-ping-pong-count))
   (effects
     (bind (hails-with-lately ?partner) ?hails)
     (debug-print "talk-invariant I7 NO-PING-PONG: @self hails ?partner, ?hails hails between them within the hour")

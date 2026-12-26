@@ -20,15 +20,15 @@
       (lod unpresented)
       (role ?space (spatial ?spot space)
         (belief (overlaps ?spot (spatial @self space /env))
-          (when (substantial (spatial ?item gripped-by)))
+          (belief (substantial (spatial ?item gripped-by)))
           (effects (maintain-proposal {@self PUT ?item ?spot})))))
     (try
       (lod presented)
-      (when (poll (not (stand-spot-in-reach-exists ?spot))))
+      (belief (not (stand-spot-in-reach-exists ?spot)))
       (effects (set-outcome ?put /fail)))
     (sequence
       (lod presented)
-      (when (substantial (spatial ?item gripped-by)))
+      (belief (substantial (spatial ?item gripped-by)))
       (stage
         (bind (claim (what-stand-spot-in-reach ?spot)) ?stance)
         (effects
@@ -40,7 +40,7 @@
       (stage
         (effects (maintain-proposal {@self REACH-FOR ?spot ?hand})))
       (stage
-        (when (spatial @self can-reach ?spot /env))
+        (belief (spatial @self can-reach ?spot /env))
         (effects (maintain-proposal {@self UNGRASP ?spot ?hand}))))
     (try
       (belief {@self /succ PUT ?item ? /(caused-by ?put)}

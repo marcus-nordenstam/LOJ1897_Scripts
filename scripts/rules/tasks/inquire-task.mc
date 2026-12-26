@@ -14,17 +14,17 @@
   (aux ?)
   (and
     (try
-      (when (poll (question-put ?partner ?qs @true)))
+      (belief (question-put ?partner ?qs @true))
       (effects (set-outcome ?inquire /succ)))
     (try
-      (when (poll (not (asked-in-our-talk ?partner ?inquire))
-                  (substantial (prompting-line ?partner ?qs))))
+      (belief (not (asked-in-our-talk ?partner ?inquire))
+              (substantial (prompting-line ?partner ?qs)))
       (effects
         (bind (as-reply-to ?qs (prompting-line ?partner ?qs)) ?question)
         (maintain-intent {@self intent {@self SAY ?question ?partner}})))
     (try
-      (when (poll (not (asked-in-our-talk ?partner ?inquire))
-                  (unsubstantial (prompting-line ?partner ?qs))))
+      (belief (not (asked-in-our-talk ?partner ?inquire))
+              (unsubstantial (prompting-line ?partner ?qs)))
       (effects
         (bind (inquiry-in-context ?partner ?qs) ?question)
         (maintain-intent {@self intent {@self SAY ?question ?partner}})))))

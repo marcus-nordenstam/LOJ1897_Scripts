@@ -15,10 +15,10 @@
   (belief ?desire {@self desire|crave ?instigator}:?desire
               {@self psychopathy ?psychopathy}
     (bind (killing-intended-by ?instigator) ?their-intent)
-    (when (is-belief ?their-intent)
-          (believed-alive ?instigator))
-    (when (and (>= (stance-band ?instigator attraction) 2.0)
-               (latch-eval (chance ?psychopathy))))
+    (belief (is-belief ?their-intent)
+            (believed-alive ?instigator))
+    (belief (>= (stance-band ?instigator attraction) 2.0))
+    (latch-eval (chance ?psychopathy))
     (declare-utility want)
     (effects
       (bind ?their-intent.target ?killing)

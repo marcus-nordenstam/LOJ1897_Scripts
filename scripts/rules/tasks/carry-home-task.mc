@@ -13,11 +13,12 @@
         (effects (maintain-proposal {@self enter-room ?dest}))))
     (try
       (belief (spatial @self space ?dest)
-        (when (poll (claim (rest-spot ?dest (held-ware @self ?ware)) (held-ware @self ?ware)): ?spot))
+        (bind (claim (rest-spot ?dest (held-ware @self ?ware)) (held-ware @self ?ware)) ?spot)
+        (latch-eval (substantial ?spot))
         (effects (maintain-proposal {@self BRING ?ware ?spot}))))
     (try
       (belief (spatial @self space ?dest)
-        (when (poll (unsubstantial (claim (rest-spot ?dest (held-ware @self ?ware)) (held-ware @self ?ware)))))
+        (belief (unsubstantial (rest-spot ?dest (held-ware @self ?ware))))
         (effects (set-outcome ?carry-home /fail))))
     (try
       (belief {@self BRING ?ware ? /succ /(caused-by ?carry-home)}

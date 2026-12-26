@@ -16,7 +16,7 @@
 (audit audit-one-talk-each
   (on-begin {? participant @self}:?part)
   (every-seconds 60)
-  (when (on-two-boards))
+  (belief (on-two-boards))
   (effects
     (report-two-boards)
     (expect @false "talk-invariant I4 ONE-TALK-EACH: a man is on two talks' boards")))
@@ -24,7 +24,7 @@
 (audit audit-one-talk-each-hailing
   (on-begin {@self hail ?partner}:?hail)
   (every-seconds 60)
-  (when (on-two-boards))
+  (belief (on-two-boards))
   (effects
     (report-two-boards)
     (expect @false "talk-invariant I4 ONE-TALK-EACH: a man is on two talks' boards")))

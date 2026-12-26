@@ -36,7 +36,7 @@
                     (or (not (spatial ?paramour co-located @self)) (spouse-co-located))
       (role ?room (spatial (spatial @self building) rooms)
                   (not (spatial @self space ?room))
-        (when (eq (tryst-room ?paramour) ?room))
+        (belief (eq (tryst-room ?paramour) ?room))
         (declare-utility want always-pick)
         (effects (maintain-proposal {@self enter-room ?room}))))))
 
@@ -56,7 +56,7 @@
                     -{@self spouse ?paramour}
       ; Discretion: not in the same ROOM as the wronged spouse; an unmarried cheater has
       ; none, so the gate passes them through.
-      (when (not (spouse-co-located)))
+      (belief (not (spouse-co-located)))
       (declare-utility want always-pick)
       (effects
         (maintain-proposal {@self HAVE-SEX-WITH ?paramour})))))

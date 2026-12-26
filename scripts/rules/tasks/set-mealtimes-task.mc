@@ -29,5 +29,5 @@
             (effects (begin-belief {?meal held-on (meal-hours (kind ?meal))})))))
       (try
         (belief {@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /(caused-by ?set-mealtimes)}
-          (when (meal-known supper ?home))
+          (belief (meal-known supper ?home))
           (effects (set-outcome ?set-mealtimes /succ)))))))

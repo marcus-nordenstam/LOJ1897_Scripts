@@ -14,7 +14,7 @@
 (think threatened
   (role ?maker <living-human ?maker>
                {?maker terms @self ?}:?threat
-    (when (> (terms-loss (nth 2 ?threat.auxiliary) ?maker) 0.0))
+    (belief (> (terms-loss (nth 2 ?threat.auxiliary) ?maker) 0.0))
     (effects
       (feel fear ?maker (/ (terms-weight ?maker (nth 2 ?threat.auxiliary)) k-threat-full-fear-utility)
             @true 0.0 @nothing ?threat @nothing)

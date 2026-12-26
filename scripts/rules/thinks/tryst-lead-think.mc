@@ -18,7 +18,7 @@
       (role ?room (spatial (spatial @self building) rooms)
                   (not (spatial ?room contents human @self ?paramour))
                   (select (score (tryst-room-rank ?room ?paramour)) (policy argmax))
-        (when (neq (bb-public-read ?paramour bbk-tryst) ?room))
+        (belief (neq (bb-public-read ?paramour bbk-tryst) ?room))
         (effects (bb-public-write ?paramour bbk-tryst ?room))))))
 
 ; (tryst-room-rank ?room ?paramour) - how well the free room ?room suits @self's tryst with ?paramour:

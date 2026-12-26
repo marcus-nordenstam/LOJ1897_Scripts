@@ -17,7 +17,7 @@
   (role ?household ^household {@self member-of ?household} <the-cooked-for-household @self>
     (role ?home {@self home ?home}
                 (spatial ?home room kitchen): ?kitchen
-      (when (< (believed-pile-count ?kitchen food) k-larder-low-water))
+      (belief (< (believed-pile-count ?kitchen food) k-larder-low-water))
       (declare-utility duty)
       (effects (maintain-proposal {@self stock-larder ?kitchen} /quit-trying-on-fail)))))
 
@@ -29,7 +29,7 @@
 (driver provision-rearm-driver
   (role ?home {@self home ?home}
               (spatial ?home room kitchen): ?kitchen
-    (when (> (held-pile-count @self food) 0))
+    (belief (> (held-pile-count @self food) 0))
     (declare-utility duty (flip (spatial @self space ?kitchen) 1000 900))
     (effects (maintain-proposal {@self carry-home food ?kitchen} /quit-trying-on-fail))))
 

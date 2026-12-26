@@ -34,7 +34,7 @@
                                (bb-write ?write-will bbk-will ?will)))))))
 
     (stage
-      (when {@self name ?my-name})
+      (belief {@self name ?my-name})
       (effects
         (if (unsubstantial (attr ?will writing))
             (then (maintain-proposal {@self write-doc ?will

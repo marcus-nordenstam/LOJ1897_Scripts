@@ -25,8 +25,8 @@
           (role ?innocent <living-human ?innocent>
                           -{@self denounce ? ?victim /past}
                           (select (score 1) (policy roulette))
-            (when (and (!= ?innocent ?victim)
-                       (!= ?innocent @self)
-                       (>= ?narcissism 0.7)
-                       (latch-eval (chance 0.04))))
+            (when (!= ?innocent ?victim)
+                  (!= ?innocent @self)
+                  (>= ?narcissism 0.7))
+            (latch-eval (chance 0.04))
             (effects (maintain-proposal {@self denounce ?innocent ?victim}))))))))

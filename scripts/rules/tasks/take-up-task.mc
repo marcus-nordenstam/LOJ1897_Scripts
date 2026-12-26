@@ -32,7 +32,7 @@
     (give-up 2 min)
     (sequence
       (stage
-        (when (or (is-belief (hail-line ?partner @self)) (unsubstantial (hail-talk ?partner @self))))
+        (belief (or (is-belief (hail-line ?partner @self)) (unsubstantial (hail-talk ?partner @self))))
         (effects
           (bind (hail-line ?partner @self) ?opening)
           (if (is-belief ?opening)
@@ -49,6 +49,6 @@
                 (set-hail-state ?partner turned-down)
                 (set-outcome ?take-up /fail)))))
       (stage
-        (when (substantial (bb-public-any ?talk bbk-roster ?partner)))
+        (belief (substantial (bb-public-any ?talk bbk-roster ?partner)))
         (effects (done-opening-transition ?take-up)))))
   (try (effects (set-outcome ?take-up /succ))))

@@ -24,7 +24,7 @@
     (expect {?partner gender female} "divorce: only a husband puts a wife away"))
   (sequence
     (stage
-      (when (spatial ?partner co-located @self))
+      (belief (spatial ?partner co-located @self))
       (effects
         (if -{@self SAY (msg {@self /not spouse ?partner}) ?partner /succ /(caused-by ?divorce)}
             (then (maintain-intent {@self intent {@self SAY (msg /utterable {@self /not spouse ?partner}) ?partner}})))))

@@ -5,5 +5,5 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {?child parent ?parent}
-  (when (dirty-born))
+  (on born)
   (effects (parent-families ?child ?parent)))

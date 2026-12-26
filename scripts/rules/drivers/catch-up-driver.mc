@@ -11,8 +11,7 @@
   (belief {@self age ?age}
     (role ?friend {@self friend ?friend} <living-human ?friend>
                   (or (in-sight ?friend) (in-same-talk @self ?friend))
-      (when (and (may-talk-with ?age ?friend) (not (averse-to ?friend))
-                 (has-news-for ?friend)))
+      (belief (may-talk-with ?age ?friend) (not (averse-to ?friend)) (has-news-for ?friend))
       (declare-utility want)
       (effects (maintain-proposal {@self catch-up ?friend} /quit-trying-on-fail
                                   /(cost (pursuit-cost ?friend)))))))

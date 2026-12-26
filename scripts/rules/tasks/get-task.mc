@@ -10,24 +10,25 @@
   (tar @excl ^physical-object)
   (and
     (try
-      (when (not (claim ?item)))
+      (belief (not (claimable ?item)))
       (effects (set-outcome ?get /fail)))
-    (try
+    (sequence
       (lod unpresented)
-      (role ?space (spatial ?item space)
-        (belief (not (within-space @self ?space))
-          (effects (maintain-proposal {@self enter-room ?space})))))
-    (try
-      (lod unpresented)
-      (role ?space (spatial ?item space)
-        (belief (within-space @self ?space)
-          (effects (maintain-proposal {@self take ?item})))))
+      (claim ?item)
+      (stage
+        (role ?space (spatial ?item space))
+        (effects
+          (if (not (within-space @self ?space))
+              (then (maintain-proposal {@self enter-room ?space})))))
+      (stage
+        (effects (maintain-proposal {@self take ?item}))))
     (try
       (lod presented)
-      (when (poll (not (stand-spot-in-reach-exists ?item))))
+      (belief (not (stand-spot-in-reach-exists ?item)))
       (effects (set-outcome ?get /fail)))
     (sequence
       (lod presented)
+      (claim ?item)
       (stage
         (bind (claim (what-stand-spot-in-reach ?item)) ?stance)
         (effects

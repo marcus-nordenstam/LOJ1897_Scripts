@@ -8,7 +8,7 @@
 
 (audit audit-only-hail-then-take-up
   (on-begin {?talk participant @self}:?part)
-  (when (not (joined-by-hail ?part)))
+  (belief (not (joined-by-hail ?part)))
   (effects
     (debug-print "talk-invariant I3 ONLY-HAIL-THEN-TAKE-UP: @self holds his part in ?talk, begun by no take-up or hail of his")
     (expect @false "talk-invariant I3 ONLY-HAIL-THEN-TAKE-UP: a man is in a talk he entered by no hail and take-up")))

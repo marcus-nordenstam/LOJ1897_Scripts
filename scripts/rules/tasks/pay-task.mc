@@ -17,8 +17,8 @@
   (cease (clear-offer ?pay ?payee))
   (and
     (try
-      (when (and -{?payee condition dead}
-                 (unsubstantial (offer-said ?payee ?pay))))
+      (belief -{?payee condition dead}
+              (unsubstantial (offer-said ?payee ?pay)))
       (effects
         (bind (offer-phrase ?pay) ?offer)
         (maintain-intent {@self intent {@self SAY (formulaic /opener ?offer) ?payee}})))
@@ -27,13 +27,13 @@
                      (or (= (spatial ?counted held-by) @self)
                          (substantial (any {@self give ?counted ?payee})))
                      (select (policy first-match))
-        (when (and -{?payee condition dead}
-                   (matches ?counted ?amount)))
+        (belief -{?payee condition dead}
+                (matches ?counted ?amount))
         (effects (maintain-proposal {@self give ?counted ?payee}))))
     (try
       (role -?coins ^pile <of-coin ?coins> (= (spatial ?coins held-by) @self) (matches ?coins ?amount))
-      (when (and -{?payee condition dead}
-                 (none {@self give ? ?payee})))
+      (belief -{?payee condition dead}
+              (none {@self give ? ?payee}))
       (effects (maintain-proposal {@self unpocket-coins (described-count ?amount)})))
     (try
       (belief {@self give ? ?payee /succ /(caused-by ?pay)}

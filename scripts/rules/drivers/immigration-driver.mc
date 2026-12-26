@@ -55,10 +55,10 @@
           ;; Fire only while sparse, and then with a sparseness-scaled monthly chance. The
           ;; (< ...) guard fires the (and ...) only below the threshold, so the (chance ...)
           ;; argument is strictly positive whenever it is rolled.
+          (poll (< (population-pressure) k-homeostat-immigration-pressure))
           (bind (population-pressure) ?pressure)
-          (when (and (< ?pressure k-homeostat-immigration-pressure)
-                     (latch-eval (chance (* k-immigrant-admit-scale
-                                            (- k-homeostat-immigration-pressure ?pressure))))))
+          (latch-eval (chance (* k-immigrant-admit-scale
+                                 (- k-homeostat-immigration-pressure ?pressure))))
 
           (declare-utility duty)
 

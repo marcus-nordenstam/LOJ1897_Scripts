@@ -9,6 +9,6 @@
 (think shift-customer
   (role ?venue ^commercial-building (spatial @self building ?venue)
                                        (activity-role-at shift customer ?venue)
-    (when (poll (not (works-on ?venue))))
+    (belief (not (works-on ?venue)))
     (effects (take-role (o shift {@o venue ?venue}) customer))
     (cease (leave-role-at ?venue customer))))

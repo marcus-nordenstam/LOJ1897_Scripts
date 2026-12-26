@@ -5,11 +5,13 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {@self friend ?who}:?bond
-  (when (and (dirty-born) (neq ?who @self)))
+  (on born)
+  (belief (neq ?who @self))
   (effects (lift-withheld ?who)))
 
 (reflex {@self kinship ?who}:?bond
-  (when (and (dirty-born) (neq ?who @self)))
+  (on born)
+  (belief (neq ?who @self))
   (effects (lift-withheld ?who)))
 
 ; (lift-withheld ?who) - what ?who withheld from @self may be asked of him again.

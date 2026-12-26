@@ -6,14 +6,14 @@
 
 (think lapse-terms
   (role ?hearer {@self terms ?hearer (consequence (none ?) ?outcome ?deadline)}:?terms
-    (when (poll (not (eval (terms-condition ?terms)))))
+    (poll (not (eval (terms-condition ?terms))))
     (effects (end-belief ?terms))))
 
 (think lapse-unmet-terms
   (role ?hearer {@self terms ?hearer (consequence (every ?) ?outcome ?deadline)}:?terms
     (when (neq ?deadline @ongoing)
-          (due (after ?deadline) 0 0)
-          (poll (empty (eval (terms-condition ?terms)))))
+          (due (after ?deadline) 0 0))
+    (poll (empty (eval (terms-condition ?terms))))
     (effects (end-belief ?terms))))
 
 ; A man who demanded a payment sees the payment made, never what it counted out or what it was for:
@@ -21,9 +21,9 @@
 ; terms are met, and end.
 (think learn-terms-paid
   (role ?victim {@self terms ?victim (consequence -{?victim pay @self <a-coin-pile ?count> /succ /(during ?window)} ?outcome ?deadline)}:?terms
-    (when (and (any {@self receive ?victim /succ /(during ?window)}):?receive
-               (any {@self pocket-coins ? /succ /(caused-by ?receive)}):?pocket-coins
-               (matches ?pocket-coins.target <a-coin-pile ?count>)))
+    (belief (any {@self receive ?victim /succ /(during ?window)}):?receive
+            (any {@self pocket-coins ? /succ /(caused-by ?receive)}):?pocket-coins
+            (matches ?pocket-coins.target <a-coin-pile ?count>))
     (effects (end-belief ?terms))))
 
 ; The hearer judges terms told him by how they came out (judge-terms, funcs/terms.mc): kept when the
@@ -35,20 +35,20 @@
 (think learn-terms-exposed
   (lint-waive say-search)
   (role ?maker {?maker terms @self (consequence ? {?maker expose @self} ?deadline)}:?terms
-    (when (neq ?deadline @ongoing)
-          {?maker SAY (msg {@you lover ?}) @self /past})
+    (belief (neq ?deadline @ongoing)
+            {?maker SAY (msg {@you lover ?}) @self /past})
     (effects (judge-terms ?terms ?maker (terms-called-for ?terms)))))
 
 (think learn-terms-disinherited
   (role ?maker {?maker terms @self (consequence ? {?maker disinherit @self} ?deadline)}:?terms
-    (when (neq ?deadline @ongoing)
-          {?maker disinherit @self /ever})
+    (belief (neq ?deadline @ongoing)
+            {?maker disinherit @self /ever})
     (effects (judge-terms ?terms ?maker (terms-called-for ?terms)))))
 
 (think learn-terms-repaid
   (role ?maker {?maker terms @self (consequence ? {?maker pay @self ?} ?deadline)}:?terms
-    (when (neq ?deadline @ongoing)
-          {?maker pay @self ? /succ /ever})
+    (belief (neq ?deadline @ongoing)
+            {?maker pay @self ? /succ /ever})
     (effects (judge-terms ?terms ?maker (terms-called-for ?terms)))))
 
 (think judge-terms-overdue

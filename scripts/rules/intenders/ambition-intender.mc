@@ -56,11 +56,11 @@
       ; Same-org pin + disposition pre-gate. ambition = mean(machiavellianism, narcissism);
       ; propensity = (1 - inhibition) * ambition; fire at 0.03 * propensity. The tip fires
       ; ONCE then the latch holds it; drop the drive if the victim dies.
-      (when (and {?victim job.org ?org}
-                 (latch-eval (chance (* (crime-scale) 0.03
-                                (* (- 1.0 ?inhibition)
-                                   (* 0.5 (+ ?machiavellianism
-                                             ?narcissism))))))))
+      (belief {?victim job.org ?org})
+      (latch-eval (chance (* (crime-scale) 0.03
+                     (* (- 1.0 ?inhibition)
+                        (* 0.5 (+ ?machiavellianism
+                                  ?narcissism))))))
 
       (declare-utility want)
       (effects

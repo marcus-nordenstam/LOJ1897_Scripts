@@ -11,7 +11,7 @@
   (preemptive-or
     (try
       (belief -{@self introduce ?a ?b}
-        (when (not (placed ?b)))
+        (belief (not (placed ?b)))
         (effects (maintain-proposal {@self find-person ?b @nothing} /quit-trying-on-fail))))
     (try
       (effects (maintain-proposal {@self introduce ?a ?b})))))

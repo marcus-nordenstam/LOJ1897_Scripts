@@ -13,12 +13,12 @@
     (and
       (try
         (belief (not (spatial @self building ?shop))
-          (when (> (provision-basket ?kitchen) 0))
+          (belief (> (provision-basket ?kitchen) 0))
           (effects (maintain-proposal {@self enter-building ?shop}))))
       (try
         (belief (spatial @self building ?shop)
-          (when (and (provision-basket ?kitchen): ?cap
-                     (> ?cap 0)))
+          (belief (provision-basket ?kitchen): ?cap
+                  (> ?cap 0))
           (effects (maintain-proposal {@self PROVISION ?cap}))))
       (try
         (belief {@self PROVISION ? /succ /(caused-by ?provision)}

@@ -15,17 +15,17 @@
   (success-cond (or (and (substantial ?place) (within-place ?person ?place))
                     (and (unsubstantial ?place) (placed ?person))))
   (preemptive-or
-    (try (when (substantial (any <obliged-to-report @self ? ?>))
-               (substantial (any {?person game-role player})))
+    (try (belief (substantial (any <obliged-to-report @self ? ?>))
+                 (substantial (any {?person game-role player})))
          (effects (observe /omniscient (the-player))))
     (try (belief (substantial ?place) (not (premises-searched ?place ?find-person))
            (effects (maintain-proposal {@self wander ?place} /tolerate-fail))))
     (try (belief (substantial ?place)
            (effects (set-outcome ?find-person /fail))))
     (try (role ?seen (spatial ?person space /most-recent-memory)
-           (when (place-holding ?seen): ?last
-                 (substantial ?last)
-                 (not (premises-searched ?last ?find-person)))
+           (belief (place-holding ?seen): ?last
+                   (substantial ?last)
+                   (not (premises-searched ?last ?find-person)))
            (effects (maintain-proposal {@self wander ?last} /tolerate-fail))))
     (try (role ?home {?person home ?home}
                      (perceived ?home)
@@ -35,10 +35,10 @@
     (try (role ?job {?person job ?job}
            (role ?org {?job org ?org}
              (role ?wp {?org workplace ?wp}
-               (when (place-holding ?wp): ?work
-                     (substantial ?work)
-                     (perceived ?work)
-                     (not (premises-searched ?work ?find-person)))
+               (belief (place-holding ?wp): ?work
+                       (substantial ?work)
+                       (perceived ?work)
+                       (not (premises-searched ?work ?find-person)))
                (effects (maintain-proposal {@self wander ?work} /tolerate-fail))))))
     (try (belief (substantial (what-seen-house ?person))
                      (one-premises (what-seen-house ?person))

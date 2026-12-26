@@ -8,13 +8,13 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {@self parent|child|sibling ?kin}:?bond
-  (when (dirty-born))
-  (when (or (infant @self) (infant ?kin)))
+  (on born)
+  (belief (or (infant @self) (infant ?kin)))
   (effects (stamp-kin ?kin ?bond)))
 
 (reflex {@self spouse ?partner}:?spouse
+  (on born)
   (lint-waive reflex-duplicate-pattern)
-  (when (dirty-born))
   (effects (feel-stance ?partner care k-vow-care-stamp-felt ?spouse)))
 
 ; A kin stamp's care lands at the top of care (1.0) under its bond's stiffness (0.2); a vow's at 0.9;

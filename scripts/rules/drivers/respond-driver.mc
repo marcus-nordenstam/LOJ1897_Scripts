@@ -12,7 +12,7 @@
   (role ?talk {?talk participant @self}
     (bind (owed-line ?talk) ?line)
     (bind (line-speaker ?line) ?speaker)
-    (when (and (is-belief ?line) (in-talk @self ?talk)))
+    (belief (is-belief ?line) (in-talk @self ?talk))
     (declare-utility obligation)
     (effects (maintain-proposal {@self respond ?speaker ?line}))))
 

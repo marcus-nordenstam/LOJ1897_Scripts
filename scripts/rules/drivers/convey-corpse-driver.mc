@@ -15,14 +15,15 @@
                   {?corpse internment unburied}
                   -{@self CONVEY ?corpse /past}
                   (select (score (months-since-death ?corpse)) (policy argmax))
-      (when (and (observed ?corpse)
-                 (>= ?politeness 0.3)
-                 (< (months-since-death ?corpse) 6)))
+      (belief (observed ?corpse)
+              (>= ?politeness 0.3))
+      (bind (learned-at {?corpse condition dead}) ?learned)
+      (when (< (months-since ?learned) 6))
       (declare-utility want (* 10.0 ?politeness 85.0))
       (stable-or
         (try
           (role -?church ^church-building)
-          (when -{@self find-building church-building ? /fail})
+          (belief -{@self find-building church-building ? /fail})
           (effects (maintain-proposal {@self find-building church-building (current-exterior @self)})))
         (try
           (role ?church ^church-building (select (policy first-match))

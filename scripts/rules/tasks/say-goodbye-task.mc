@@ -24,7 +24,7 @@
                     (not (leave-due ?talk))
                     (and (unsubstantial ?for) (goodbye-heard-in ?talk))))
   (try
-    (when (not (gift-unanswered-in ?talk)))
+    (belief (not (gift-unanswered-in ?talk)))
     (bind (leave-line ?say-goodbye ?for ?talk) ?line)
     (effects (maintain-intent {@self intent {@self SAY ?line ?talk}}))))
 

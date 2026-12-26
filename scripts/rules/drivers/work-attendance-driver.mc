@@ -19,8 +19,8 @@
     (role ?job {@self job ?job}
     (role ?org {?job org ?org}           ; PRODUCED-RESTRICTED: ?org threaded off ?job (unified)
       (role ?wp {?org workplace ?wp}
-        (when (latch-eval (current-shift ?job): ?hours)
-              (on-shift ?hours))
+        (latch-eval (current-shift ?job): ?hours)
+        (when (on-shift ?hours))
         (declare-utility duty (* k-work-drive-value (* (clamp (+ 1.0 (delib-ctr ?industriousness k-drive-trait-swing)) 0.0 2.0)
                                                    (clamp (+ 1.0 (delib-ctrc (any /most-substantial {@self stress ?=0.5}).target (- 0.0 k-drive-mood-swing))) 0.0 2.0))))
         ; SPAWN the day's WORK TASK (tasks/work-task.mc): its performance tries fan the shift

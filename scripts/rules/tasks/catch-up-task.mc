@@ -30,6 +30,6 @@
         (effects (set-outcome ?catch-up /fail))))
     (try
       (belief {@self hear-news ?friend ? /succ /(caused-by ?catch-up)}:?hear-news
-        (when (poll (and (not (is-belief (asked-back-by ?friend ?hear-news)))
-                         (>= (elapsed /seconds /float ?hear-news) (* 60.0 k-talk-lull-minutes)))))
+        (belief (not (is-belief (asked-back-by ?friend ?hear-news))))
+        (when (>= (elapsed /seconds /float ?hear-news) (* 60.0 k-talk-lull-minutes)))
         (effects (set-outcome ?catch-up /fail))))))

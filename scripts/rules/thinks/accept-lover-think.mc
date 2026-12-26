@@ -19,7 +19,7 @@
     (role ?suitor <living-human ?suitor>
                   {?suitor SAY (msg {@i lover @you}) @self /past}
                   -{@self lover ?suitor}
-      (when (latch-eval (chance (lover-acceptance ?suitor))))
+      (latch-eval (chance (lover-acceptance ?suitor)))
       (effects
         (begin-belief {@self lover ?suitor})
         (feel-stance ?suitor attraction k-lover-attraction-felt)))))

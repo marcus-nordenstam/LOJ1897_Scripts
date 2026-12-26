@@ -8,12 +8,12 @@
 (reflex {?corpse condition dead}:?death
   (lint-waive reflex-duplicate-pattern)
   (role ?office ^priest {@self job ?office}:?job
-    (when (and {?corpse internment unburied}
-               (none <obliged-to-bury @self ?corpse ?corpse>)))
+    (belief {?corpse internment unburied}
+            (none <obliged-to-bury @self ?corpse ?corpse>))
     (effects
       (begin-belief {@self obligation {@self bury ?corpse} ?corpse /(caused-by ?job)})
       (owe-death-news ?corpse ?death ?job))))
 
 (reflex {?corpse internment buried}
-  (when {@self obligation {@self bury ?corpse} ?corpse})
+  (belief {@self obligation {@self bury ?corpse} ?corpse})
   (effects (end-belief {@self obligation {@self bury ?corpse} ?corpse})))

@@ -12,16 +12,16 @@
     (try
       (role ?mine (is-a ?mine ?kind) {@self own ?mine} (spatial ?mine building (any /most-substantial {@self home ?}).target)
                   -{@self get ?mine /fail /(caused-by ?intent)}
-        (when (unknown (spatial ?mine held-by)))
+        (belief (unknown (spatial ?mine held-by)))
         (declare-utility always-pick)
         (effects (maintain-proposal {@self get ?mine}))))
     (try
       (role -?shop ^shop)
-      (when -{@self find-building shop ? /fail})
+      (belief -{@self find-building shop ? /fail})
       (effects (maintain-proposal {@self find-building shop (current-exterior @self)})))
     (try
       (role ?shop ^shop (select (policy first-match))
-        (when (not (has-cause ?intent {@self intent {@self kill ?}})))
+        (belief (not (has-cause ?intent {@self intent {@self kill ?}})))
         (effects
           (maintain-proposal {@self buy ?kind}
             /(activity (held-role customer))
@@ -29,7 +29,7 @@
             /(cost (money-cost-util (carrying-cash-pile-count @self) (price ?kind)))))))
     (try
       (role ?agent <living-human ?agent> <ever-acquainted @self ?agent>
-        (when (has-cause ?intent {@self intent {@self kill ?}}))
+        (belief (has-cause ?intent {@self intent {@self kill ?}}))
         (effects
           (maintain-proposal {@self hire-procure ?agent ?kind}
             /(feasible (>= (carrying-cash-pile-count @self) (+ (price ?kind) k-procure-fee)))

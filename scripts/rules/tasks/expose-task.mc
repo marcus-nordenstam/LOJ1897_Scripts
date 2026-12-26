@@ -24,8 +24,8 @@
                        -{@self spouse ?partner}
                        (select (policy first-match))
           (role ?vhome {?victim home ?vhome}
-            (when (and (not (spatial ?victim co-located @self))
-                       (unknown (spatial ?victim space))))
+            (belief (not (spatial ?victim co-located @self))
+                    (unknown (spatial ?victim space)))
             (effects (maintain-proposal {@self enter-building ?vhome}))))))
     (try
       (belief -{@self spouse ?victim}
@@ -34,7 +34,7 @@
                        -{?victim spouse ?partner /ever}
                        -{@self spouse ?partner}
                        (select (policy first-match))
-          (when (or (spatial ?victim co-located @self) (spatial ?victim space)))
+          (belief (or (spatial ?victim co-located @self) (spatial ?victim space)))
           (declare-utility always-pick)
           (effects (maintain-intent {@self intent {@self SAY (msg /utterable {?victim lover ?partner}) ?victim}})))))
     (try
@@ -47,9 +47,9 @@
           (record-crime @self ?victim expose expose @u @u)
           (set-outcome ?expose /succ))))
     (try
-      (when (or (not (and -{@self spouse ?victim}
-                          {?victim lover|HAVE-SEX-WITH ?partner /ever}
-                          -{?victim spouse ?partner /ever}
-                          -{@self spouse ?partner}))
-                {?victim condition dead}))
+      (belief (or (not (and -{@self spouse ?victim}
+                            {?victim lover|HAVE-SEX-WITH ?partner /ever}
+                            -{?victim spouse ?partner /ever}
+                            -{@self spouse ?partner}))
+                  {?victim condition dead}))
       (effects (set-outcome ?expose /fail)))))

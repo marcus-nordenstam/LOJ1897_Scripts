@@ -43,14 +43,14 @@
         ; shift the ledger line was established with.
         (stage
           (role ?reg {?org employee-register ?reg})
-          (when {?p name ?rname}
-                {?p home ?rhome}
-                {?rhome address ?raddress}
-                {?job job-id ?line}
-                {?org name ?org-name}
-                (kind ?job): ?jk
-                (poll (table-match (attr ?reg writing) job-id ?line shift ?shift))
-                (table-match income-by-level level trainee income ?salary))
+          (belief {?p name ?rname}
+                  {?p home ?rhome}
+                  {?rhome address ?raddress}
+                  {?job job-id ?line}
+                  {?org name ?org-name}
+                  (kind ?job): ?jk)
+          (poll (table-match (attr ?reg writing) job-id ?line shift ?shift))
+          (when (table-match income-by-level level trainee income ?salary))
           (effects
             (if (unsubstantial (attr ?ltr writing))
                 (then
@@ -83,8 +83,8 @@
                 (then (maintain-proposal {@self go-to ?reg reach})))))
         (stage
           (belief {?org employee-register ?reg})
-          (when {?p name ?rname}
-                {?job job-id ?line})
+          (belief {?p name ?rname}
+                  {?job job-id ?line})
           (effects
             (if (= ?kind offer-letter)
                 (then (maintain-proposal {@self RECORD-OFFER ?rname ?line})))))

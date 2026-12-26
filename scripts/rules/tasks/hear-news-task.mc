@@ -20,23 +20,25 @@
       (belief {@self inquire ?friend ? /fail /(caused-by ?hear-news)}
         (effects (set-outcome ?hear-news /fail))))
     (try
-      (when (not (is-belief ?asked)))
+      (belief (not (is-belief ?asked)))
       (effects (maintain-proposal {@self inquire ?friend (news-question)})))
     (try
       (belief {@self SAY ?said ?friend /succ /(caused-by ?hear-news)}:?SAY
-        (when (awaited-news-line ?said ?asked) (question-answered ?friend ?SAY))
+        (belief (awaited-news-line ?said ?asked) (question-answered ?friend ?SAY))
         (effects (set-outcome ?hear-news /succ))))
     (try
       (belief {@self SAY ?said ?friend /succ /(caused-by ?hear-news)}:?SAY
-        (when (awaited-news-line ?said ?asked)
-              (poll (not (question-answered ?friend ?SAY)) (unsubstantial (shared-talk ?friend))))
+        (belief (awaited-news-line ?said ?asked)
+                (not (question-answered ?friend ?SAY))
+                (unsubstantial (shared-talk ?friend)))
         (effects (set-outcome ?hear-news /fail))))
     (try
-      (when (is-belief ?asked) (told-me-news ?friend))
+      (belief (is-belief ?asked) (told-me-news ?friend))
       (effects (set-outcome ?hear-news /succ)))
     (try
-      (when (is-belief ?asked) (not (told-me-news ?friend))
-            (unsubstantial (any {@self SAY (formulaic ask-back-response) ?friend /succ /(caused-by ?hear-news)})))
+      (belief (is-belief ?asked)
+              (not (told-me-news ?friend))
+              (unsubstantial (any {@self SAY (formulaic ask-back-response) ?friend /succ /(caused-by ?hear-news)})))
       (effects
         (bind (ask-back ?asked) ?said)
         (maintain-intent {@self intent {@self SAY ?said ?friend}})))))

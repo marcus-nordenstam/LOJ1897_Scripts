@@ -16,27 +16,30 @@
   (tar @excl ^physical-object)
   (and
     (try
-      (when (not (claim ?item)))
+      (belief (not (claimable ?item)))
       (effects (set-outcome ?take /fail)))
     (try
       (belief -{@self GRASP ?item ? /succ /(caused-by ?take)}
-        (when (not (is-object (free-hand))))
+        (belief (not (is-object (free-hand))))
         (effects (set-outcome ?take /fail))))
     (try
       (lod presented)
       (belief (spatial @self can-reach ?item /env)
                   -{@self REACH-FOR ?item ? /succ /(caused-by ?take)}
-        (when (and (claim ?item) (is-object (free-hand))))
+        (claim ?item)
+        (belief (is-object (free-hand)))
         (effects (maintain-proposal {@self REACH-FOR ?item (free-hand)}))))
     (try
       (lod presented)
       (belief (spatial @self can-reach ?item /env)
                   {@self REACH-FOR ?item ? /succ /(caused-by ?take)}
-        (when (and (claim ?item) (is-object (free-hand))))
+        (claim ?item)
+        (belief (is-object (free-hand)))
         (effects (maintain-proposal {@self GRASP ?item (free-hand)}))))
     (try
       (lod unpresented)
-      (when (and (claim ?item) (is-object (free-hand)) (overlaps (spatial ?item bounds /env) (spatial @self space /env))))
+      (claim ?item)
+      (belief (is-object (free-hand)) (overlaps (spatial ?item bounds /env) (spatial @self space /env)))
       (effects (maintain-proposal {@self GRASP ?item (free-hand)})))
     (try
       (belief {@self /succ GRASP ?item ? /(caused-by ?take)}

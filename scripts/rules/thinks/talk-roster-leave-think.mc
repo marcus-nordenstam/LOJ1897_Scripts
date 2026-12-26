@@ -9,5 +9,5 @@
   (role ?talk ^talk {?talk participant ?}
     (role ?participant {?talk participant ?participant}
                  (neq ?participant @self)
-      (when (not (in-talk ?participant ?talk)))
+      (belief (not (in-talk ?participant ?talk)))
       (effects (end-belief {?talk participant ?participant})))))

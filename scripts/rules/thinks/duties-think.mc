@@ -29,7 +29,7 @@
                {?org record ?}
 
       (role ?ok {?org isa ?ok}
-        (when {?org employee-register ?reg})
+        (belief {?org employee-register ?reg})
 
         ; The most senior LIVING member on the wage book.
         (select-row (entity ?reg)
@@ -48,13 +48,13 @@
         ; longer am; either way I record who holds each.
         (and
           (try
-            (when (= ?senior-name (name @self)))
+            (belief (= ?senior-name (name @self)))
             (effects
               (for-each-row org-duties /(kind ?dk) /(duty ?duty)
                 (if (is-a ?ok ?dk)
                     (then (begin-belief {@self duty-to ?org ?duty}))))))
           (try
-            (when (!= ?senior-name (name @self)))
+            (belief (!= ?senior-name (name @self)))
             (effects
               (for-each-row org-duties /(kind ?dk) /(duty ?duty)
                 (if (and (is-a ?ok ?dk) {@self duty-to ?org ?duty})

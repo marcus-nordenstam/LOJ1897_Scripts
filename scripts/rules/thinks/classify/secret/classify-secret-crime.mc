@@ -10,7 +10,7 @@
 (think classify-secret-crime
   (role ?victim {@self (flag-labels reportable-crime) ?victim /past}:?crime
                  (not (interrupted ?crime))
-    (when (and (lowest-crime ?crime) (unsubstantial (secret ?crime))))
+    (belief (lowest-crime ?crime) (unsubstantial (secret ?crime)))
     (effects
       (for-each ?member (what-exposes ?crime)
         (set-secret ?member ?crime)))))

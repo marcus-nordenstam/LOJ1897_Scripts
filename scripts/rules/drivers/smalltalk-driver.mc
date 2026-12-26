@@ -12,7 +12,7 @@
                    (in-talk ?partner ?talk)
                    (not (averse-to ?partner))
       (role ?town {?town sky|rain|snow|fog|wind ?}
-        (when (and (eq ?town (spatial @self town))
-                   (substantial (smalltalk-line ?talk))))
+        (belief (eq ?town (spatial @self town))
+                (substantial (smalltalk-line ?talk)))
         (declare-utility want)
         (effects (maintain-proposal {@self smalltalk ?partner ?talk} /(caused-by ?unease)))))))

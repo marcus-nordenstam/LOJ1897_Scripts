@@ -42,8 +42,8 @@
     ; rung: the shift, plus the starts-soon lead because the duty is taken up while the officer
     ; is still at home. The moment it stops holding the round stops firing, and the (cease ..)
     ; is where it says what that meant - a day's duty done.
-    (when (latch-eval (current-shift ?shift-job): ?hours)
-          (on-shift ?hours))
+    (latch-eval (current-shift ?shift-job): ?hours)
+    (when (on-shift ?hours))
     (cease (if (not (on-shift ?hours))
                (then (set-outcome ?recruit-staff /succ))))
     (and
@@ -51,8 +51,8 @@
       ; is the only thing that moves the officer's picture with it.
       (try
         (role ?reg {?org employee-register ?reg}
-          (when (day-interval (time seconds)): ?today
-                (none {@self read-doc ?reg /succ /(during ?today) /maybe-during}))
+          (when (day-interval (time seconds)): ?today)
+          (belief (none {@self read-doc ?reg /succ /(during ?today) /maybe-during}))
           (effects (maintain-proposal {@self read-doc ?reg}))))
 
       ; POST A NOTICE for an open post that has none. ONE posting at a time: two concurrent
@@ -65,8 +65,8 @@
                    {?job job-id ?}
                    -{? job ?job}
                    -{?org display-ad ?job}
-          (when (kind ?job): ?jk
-                (= (count-notices-for-kind ?org ?jk) 0))
+          (belief (kind ?job): ?jk
+                  (= (count-notices-for-kind ?org ?jk) 0))
           (effects (maintain-proposal {@self post-ad ?org ?job}))))
 
       ; TAKE THE NOTICE DOWN for a post that has since been filled.
@@ -83,8 +83,8 @@
         (lock)
         (role ?wp {?org workplace ?wp}
                   {?org display-ad ?}
-          (when (day-interval (time seconds)): ?today
-                (none {@self collect-applications ?wp /succ /(during ?today) /maybe-during}))
+          (when (day-interval (time seconds)): ?today)
+          (belief (none {@self collect-applications ?wp /succ /(during ?today) /maybe-during}))
           (effects (maintain-proposal {@self collect-applications ?wp}))))
 
       ; BACK FOR THE NEXT DOC-TABLE: the round brings in one, and once it is read the pile may hold
@@ -131,7 +131,7 @@
                            -{? job ?job}
                            -{?job offered-to ?}
                            -{@self draft-verdict ?p ?job /succ}
-          (when (not (proposed {@self draft-verdict ? ?})))
+          (belief (not (proposed {@self draft-verdict ? ?})))
           (effects (begin-proposal {@self draft-verdict ?p ?job}))))
 
       ; THE REJECTION: the seat he asked for is held, and he was never answered about it.
@@ -141,7 +141,7 @@
                            {?job org ?org}
                            {? job ?job}
                            -{@self draft-verdict ?p ?job /succ}
-          (when (not (proposed {@self draft-verdict ? ?})))
+          (belief (not (proposed {@self draft-verdict ? ?})))
           (effects (begin-proposal {@self draft-verdict ?p ?job}))))
 
       ; A MAN AT THE COUNTER: his accept-job-offer is observable - running, or concluded the

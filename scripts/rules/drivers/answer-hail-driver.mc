@@ -79,29 +79,29 @@
 (driver answer-hail-driver
   (role ?talk (bb-public-every ?talk bbk-hail @self)
     (role ?speaker (bb-public-read-rec ?talk bbk-hail @self /hailer)
-      (when (and (hailed-in ?talk) (may-answer ?speaker)))
+      (belief (hailed-in ?talk) (may-answer ?speaker))
       (preemptive-or
         (try
-          (when (poll (substantial (left-for ?talk)) (not (obligation-hail ?speaker))))
+          (belief (substantial (left-for ?talk)) (not (obligation-hail ?speaker)))
           (declare-utility unbeatable)
           (effects
             (bind (under-way (left-for ?talk)) ?reason)
             (maintain-proposal {@self turn-down ?speaker (formulaic excused-refusal ?reason)} /quit-trying-on-fail)))
         (try
-          (when (answers-by-reason ?speaker))
+          (belief (answers-by-reason ?speaker))
           (bind (reason-utility ?speaker) ?reason)
           (declare-utility (utility-band ?reason) (utility-value ?reason))
           (effects (maintain-proposal {@self take-up ?speaker})))
         (try
-          (when (and (averse-hailer ?speaker) (retorts-to ?speaker)))
+          (belief (averse-hailer ?speaker) (retorts-to ?speaker))
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic hail-rebuff)} /quit-trying-on-fail)))
         (try
-          (when (averse-hailer ?speaker))
+          (belief (averse-hailer ?speaker))
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic busy-refusal)} /quit-trying-on-fail)))
         (try
-          (when (substantial (any {@self company crowded})))
+          (belief (substantial (any {@self company crowded})))
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic weary-refusal)} /quit-trying-on-fail)))
         (try

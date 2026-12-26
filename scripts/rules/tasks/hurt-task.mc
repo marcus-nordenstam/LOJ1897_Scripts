@@ -19,29 +19,29 @@
   (and
     ; REACH: route to the victim's known location, else their home.
     (try
-      (when (and (not (near-enough reach ?victim))
-                 -{?victim awareness unconscious}
-                 (spatial ?victim space)))
+      (belief (not (near-enough reach ?victim))
+              -{?victim awareness unconscious}
+              (spatial ?victim space))
       (effects (maintain-proposal {@self go-to ?victim reach})))
     (try
       (role ?vhome {?victim home ?vhome}
-        (when (and (not (near-enough reach ?victim))
-                   -{?victim awareness unconscious}
-                   (unknown (spatial ?victim space))))
+        (belief (not (near-enough reach ?victim))
+                -{?victim awareness unconscious}
+                (unknown (spatial ?victim space)))
         (effects (maintain-proposal {@self enter-building ?vhome}))))
 
     ; THE BEATING: PUNCH a conscious victim within reach.
     (try
-      (when (and (near-enough reach ?victim)
-                 -{?victim condition dead}
-                 -{?victim awareness unconscious}))
+      (belief (near-enough reach ?victim)
+              -{?victim condition dead}
+              -{?victim awareness unconscious})
       (declare-utility always-pick)
       (effects (maintain-proposal {@self PUNCH ?victim})))
 
     ; CONCLUDE: the victim is beaten senseless (or already down) - record the assault
     ; (method PUNCH, goal hurt) and end the episode.
     (try
-      (when (beaten-down ?victim))
+      (belief (beaten-down ?victim))
       (effects
         (record-crime @self ?victim hurt hurt @u @u)
         (set-outcome ?hurt /succ)))))

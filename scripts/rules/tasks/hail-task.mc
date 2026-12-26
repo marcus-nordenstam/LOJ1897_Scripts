@@ -78,7 +78,7 @@
                     (else (set-outcome ?hail /fail)))))))
       (stage
         (in-transition)
-        (when (not (hailing ?partner)))
+        (belief (not (hailing ?partner)))
         (bind (hail-opening ?partner) ?opening)
         (effects (maintain-intent {@self intent {@self SAY ?opening ?partner}})))
       (stage
@@ -87,7 +87,7 @@
           (note-talk-within (hail-talk @self ?partner) (act-activity ?hail))
           (offer-by-hail ?partner)))
       (stage
-        (when (or (hail-accepted ?partner) (hailed-by ?partner)))
+        (belief (or (hail-accepted ?partner) (hailed-by ?partner)))
         (effects
           (if (hailed-by ?partner)
               (then (set-hail-state ?partner taken)))
@@ -95,8 +95,7 @@
               (then (hail-taken-up ?partner ?hail))
               (else (done-opening-transition ?hail)))))))
   (try
-    (lint-waive cacheable-read-in-when)
-    (when (hail-accepted ?partner))
+    (belief (hail-accepted ?partner))
     (effects
       (add-participant (hail-talk @self ?partner) ?hail)
       (set-outcome ?hail /succ))))

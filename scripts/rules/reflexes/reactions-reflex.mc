@@ -13,7 +13,7 @@
 ; weight of the event, its course and span, and what scales it. The feeling rides the construed act
 ; as /caused-by. A feeling minted again for the same act is the same feeling, but a stance step is a
 ; new experience each time it is felt, so a row that steps a stance reacts only to an act newly
-; learned (dirty-born). What a wrong to another moves in a witness is scaled by how strongly he
+; learned (on born). What a wrong to another moves in a witness is scaled by how strongly he
 ; feels for the victim (felt-for): by the tie, by his care, a stranger only through compassion.
 ; Whether he does anything about it is decided apart, in the grievance outlets (funcs/grievance.mc).
 ; ----------------------------------------------------------------------------
@@ -173,7 +173,7 @@
   (effects (react suffer-loss-act patient ?taker @self ?suffer-loss-act)))
 
 (reflex {?taker suffer-loss-act ?patient ?suffer-loss-act}
-  (when (is-a ?patient human))
+  (belief (is-a ?patient human))
   (effects (feel-for-misfortune ?patient ?suffer-loss-act ?taker)))
 
 (reflex {?actor coercion-act @self ?coercion-act}
@@ -209,7 +209,7 @@
 ; -- betray-act (broken trust). Faith broken is felt on trust, hard, and on care a little; the anger
 ; cools warmth, and a friendship whose liking goes lapses with it (thinks/classify/classify-friend.mc).
 (reflex {?actor betray-act @self ?betray-act}
-  (when (dirty-born))
+  (on born)
   (effects
     (react betray-act patient ?actor @self ?betray-act)
     (feel-stance ?actor trust k-betrayed-trust-felt ?betray-act)
@@ -249,7 +249,7 @@
 ; -- repudiation-act (a husband puts an adulterous wife away): the disgrace lands on the PATIENT;
 ; third parties side with the wronged husband, so their contempt targets HER.
 (reflex {?actor repudiation-act @self ?repudiation-act}
-  (when (dirty-born))
+  (on born)
   (effects
     (react repudiation-act patient ?actor @self ?repudiation-act)
     (feel-stance ?actor care k-forsaken-care-felt ?repudiation-act)))
@@ -258,7 +258,7 @@
   (effects (react repudiation-act witness ?actor ?patient ?repudiation-act)))
 
 (reflex {?actor abandonment-act @self ?abandonment-act}
-  (when (dirty-born))
+  (on born)
   (effects
     (react abandonment-act patient ?actor @self ?abandonment-act)
     (feel-stance ?actor care k-forsaken-care-felt ?abandonment-act)))

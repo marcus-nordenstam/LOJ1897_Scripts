@@ -29,14 +29,14 @@
     ; REWRITE the will that names him, for the heir the estate now falls to.
     (try
       (role ?heir <duty-to-write-will @self ?heir>
-        (when (and (eq (will-heir) ?victim) (neq ?heir ?victim)))
+        (belief (eq (will-heir) ?victim) (neq ?heir ?victim))
         (effects (maintain-proposal {@self write-will ?heir}))))
 
     ; TELL him it is done, once no will of his names him - "I disinherited you" - the line's pursuit
     ; finding him (drivers/say-driver.mc). He ADOPTS {benefactor disinherit victim} from the utterance -
     ; real told-knowledge, no fiat cross-mind write.
     (try
-      (when (neq (will-heir) ?victim))
+      (belief (neq (will-heir) ?victim))
       (declare-utility always-pick)
       (effects
         (maintain-intent {@self intent {@self SAY (msg /utterable {@self /past disinherit ?victim}) ?victim}})))
@@ -44,7 +44,7 @@
     ; OUTCOME: the disinheritance was announced, and no will of his names him.
     (try
       (belief {@self SAY (msg {@self /past disinherit ?victim}) ?victim /succ /(caused-by ?disinherit)}
-        (when (neq (will-heir) ?victim))
+        (belief (neq (will-heir) ?victim))
         (effects (set-outcome ?disinherit /succ))))
 
     ; ABANDON: the victim died before it could be announced.

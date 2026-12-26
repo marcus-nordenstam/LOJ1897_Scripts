@@ -35,7 +35,7 @@
       (try
         (role ?ltr ^forged-letter (spatial @self can-reach ?ltr /env)
                                      (seems-blank ?ltr)
-          (when (not (bb-any ?denounce bbk-alias)))
+          (belief (not (bb-any ?denounce bbk-alias)))
           (effects
             (maintain-proposal {@self INVENT-ALIAS middle}:?INVENT-ALIAS
               /(postlude (bb-write ?denounce bbk-alias (bb-read ?INVENT-ALIAS bbk-alias)))))))
@@ -44,7 +44,7 @@
                                      (seems-blank ?ltr)
           (role ?station ^police-station {?station address ?station-address}
             (select (policy first-match))
-            (when (bb-any ?denounce bbk-alias))
+            (belief (bb-any ?denounce bbk-alias))
             (effects
               (maintain-proposal
                 {@self write-doc ?ltr

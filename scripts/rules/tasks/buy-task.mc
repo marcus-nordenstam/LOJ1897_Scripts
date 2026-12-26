@@ -14,7 +14,7 @@
     (try
       (role ?shop ^shop (not (spatial @self building ?shop))
                     (select (score (near @self ?shop)) (policy roulette unknown-last))
-        (when (empty (spatial @self hold ?kind)))
+        (belief (empty (spatial @self hold ?kind)))
         (declare-utility fallback)
         (effects (maintain-proposal {@self enter-building ?shop}))))
     ; at a shop with a till -> the goods, the price counted into the hand, paid into the
@@ -23,19 +23,19 @@
       (role ?till ^pile <of-coin ?till>
                   (spatial @self can-reach ?till /env)
                   (unknown (spatial ?till gripped-by))
-        (when (and (empty (spatial @self hold ?kind))
-                   (is-a (spatial @self building): ?shop shop)))
+        (belief (empty (spatial @self hold ?kind))
+                (is-a (spatial @self building): ?shop shop))
 
         (stage
           (role ?goods (spatial (spatial @self space) contents) (is-a ?goods ?kind) (claimable ?goods)
                        (select (policy first-match)))
-          (when (claim ?goods))
+          (claim ?goods)
           (effects
             (if (not (bb-any ?buy bbk-goods))
                 (then (bb-write ?buy bbk-goods ?goods)))))
 
         (stage
-          (when (bb-any ?buy bbk-goods))
+          (belief (bb-any ?buy bbk-goods))
           (bind (bb-read ?buy bbk-goods) ?goods)
           (effects
             (any /most-substantial {@self carrying-cash-pile.count ?coins=0})
@@ -52,12 +52,12 @@
                 (then (maintain-proposal {@self PILE-TRANSFER ?counted ?till})))))
 
         (stage
-          (when {@self /succ PILE-TRANSFER ? ?till /(caused-by ?buy)})
+          (belief {@self /succ PILE-TRANSFER ? ?till /(caused-by ?buy)})
           (bind (bb-read ?buy bbk-goods) ?goods)
           (effects
             (if (spatial @self can-reach ?goods /env)
                 (then (maintain-proposal {@self GRASP ?goods (spatial @self right-hand)})))))))
     ; concluded: an instance of the kind is in hand.
     (try
-      (when (not (empty (spatial @self hold ?kind))))
+      (belief (not (empty (spatial @self hold ?kind))))
       (effects (set-outcome ?buy /succ)))))

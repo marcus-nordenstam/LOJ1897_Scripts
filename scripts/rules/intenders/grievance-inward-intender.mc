@@ -21,9 +21,9 @@
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief ?grievance {@self emotion humiliation ?target}:?grievance
-    (when (and (latch-eval (chance (* k-grievance-rate
-                                      (* 0.01 (grievance-drive ?grievance ?target 1.0)))))
-               (despairing @self)))
+    (latch-eval (chance (* k-grievance-rate
+                           (* 0.01 (grievance-drive ?grievance ?target 1.0)))))
+    (belief (despairing @self))
     (declare-utility survival)
     (effects (maintain-intent {@self intent {@self DIE suicide}} /(caused-by ?grievance)))))
 
@@ -32,9 +32,9 @@
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief ?grievance {@self emotion grief ?target}:?grievance
-    (when (and (latch-eval (chance (* k-grievance-rate
-                                      (* 0.03 (grievance-drive ?grievance ?target 1.0)))))
-               (despairing @self)))
+    (latch-eval (chance (* k-grievance-rate
+                           (* 0.03 (grievance-drive ?grievance ?target 1.0)))))
+    (belief (despairing @self))
     (declare-utility survival)
     (effects (maintain-intent {@self intent {@self DIE suicide}} /(caused-by ?grievance)))))
 

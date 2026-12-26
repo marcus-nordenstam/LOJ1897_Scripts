@@ -62,9 +62,9 @@
       ; No @self-lover re-check: the engine re-consults the cached self-gate PER
       ; CANDIDATE fire (write-reconciled), so the first paramour minted this tick
       ; empties the gate and stops the rest - one new affair per spouse per tick.
-      (when (latch-eval (chance (* (crime-scale) 0.2
-                       ?infidelity-disposition
-                       (- 1.0 ?compassion)))))
+      (latch-eval (chance (* (crime-scale) 0.2
+                 ?infidelity-disposition
+                 (- 1.0 ?compassion))))
 
       (declare-utility want)
 

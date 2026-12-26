@@ -61,10 +61,10 @@
       ;; role/self-gate filters (the cache reconciles at belief-write, so a live
       ;; re-read of the same store cannot differ), and the gender read is the
       ;; maintained {@self gender} self-belief filter above.
-      (when (latch-eval (chance (* 0.0833
-                       (+ 0.20
-                          (* 0.4 ?enthusiasm)
-                          (* 0.4 ?openness))))))
+      (latch-eval (chance (* 0.0833
+                 (+ 0.20
+                    (* 0.4 ?enthusiasm)
+                    (* 0.4 ?openness)))))
 
       (declare-utility want)
       (effects (maintain-intent {@self intent {@self wed ?bride}} /(caused-by ?aim))))))

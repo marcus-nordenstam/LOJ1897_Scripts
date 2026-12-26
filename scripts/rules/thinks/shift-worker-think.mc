@@ -9,8 +9,8 @@
   (role ?job {@self job ?job}
     (role ?org {?job org ?org}
       (role ?wp {?org workplace ?wp}
-        (when (latch-eval (current-shift ?job): ?hours)
-              (poll (on-shift ?hours)))
+        (latch-eval (current-shift ?job): ?hours)
+        (when (on-shift ?hours))
         (effects
           (o shift {@o org ?org} {@o held-on ?hours}): ?shift
           (take-role ?shift worker)

@@ -67,11 +67,11 @@
         ; (chance) is an ONSET roll - (latch-eval) rolls it at the fire and LOCKS it once
         ; holding (re-rolling each month until it lands). The working-age band, not-already-an-
         ; owner and the merit + means dims stay live gates.
-        (when (and (>= ?age 25)
-                   (<= ?age 55)
-                   (>= ?industriousness 0.55)
-                   (< ?wealth 0.5)
-                   (latch-eval (chance (* 0.033 (+ 0.5 ?assertiveness))))))
+        (when (>= ?age 25)
+              (<= ?age 55)
+              (>= ?industriousness 0.55)
+              (< ?wealth 0.5))
+        (latch-eval (chance (* 0.033 (+ 0.5 ?assertiveness))))
 
         ; think: the clerk resolves to secure his firm's backing. Mints {@self goal
         ; {@self back ?org}} (focus = the firm); the action (invest_errand.mc)

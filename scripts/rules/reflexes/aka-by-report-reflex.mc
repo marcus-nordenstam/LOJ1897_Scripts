@@ -2,7 +2,7 @@
 ; against the men in the teller's circle (link-by-report, funcs/aka.mc); what only becomes clear later
 ; is the night's (review-identities).
 (reflex {?man name ?name}
+  (on born edited)
   (lint-waive reflex-duplicate-pattern)
-  (when (or (dirty-born) (dirty-edited)))
-  (when (reported ?man))
+  (belief (reported ?man))
   (effects (link-by-report ?man)))

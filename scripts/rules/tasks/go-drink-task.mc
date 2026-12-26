@@ -32,7 +32,7 @@
     ; The session's drinks drunk and the last glass set down: he is done.
     (try
       (belief {@self put ? ? /succ /(caused-by ?go-drink)}
-        (when (>= (session-drink-count ?go-drink) k-session-drinks))
+        (belief (>= (session-drink-count ?go-drink) k-session-drinks))
         (effects (set-outcome ?go-drink /succ))))
     ; A full glass in hand: drink it.
     (try
@@ -42,18 +42,20 @@
     ; An empty glass in hand: set it down on the nearest free table-top, else the floor.
     (try
       (role ?glass ^drinking-glass (= (spatial ?glass held-by) @self)
-        (when (unsubstantial (glass-drink ?glass)))
-        (when (poll (claim (set-down-spot ?glass (spatial @self space)) ?glass): ?spot))
+        (belief (unsubstantial (glass-drink ?glass)))
+        (bind (claim (set-down-spot ?glass (spatial @self space)) ?glass) ?spot)
+        (latch-eval (substantial ?spot))
         (effects (maintain-proposal {@self put ?glass ?spot}))))
     ; No glass in hand and a hand free, the session not done and the hour since the last drink
     ; gone: fetch a full glass off the bar, the drink he is drawn to most likely - presented, one
     ; he can stand by, since a presented get fails a glass with no stance within reach.
     (sequence
       (lod unpresented)
-      (when (unsubstantial (held-glass @self)))
-      (when (is-object (free-hand)))
-      (when (< (session-drink-count ?go-drink) k-session-drinks))
-      (when (>= (minutes-since-session-drink ?go-drink) k-drink-interval-minutes))
+      (belief (unsubstantial (held-glass @self)))
+      (belief (is-object (free-hand)))
+      (belief (< (session-drink-count ?go-drink) k-session-drinks))
+      (bind (last-of <{@self DRINK ? /succ /(caused-by ?go-drink)}>:@o) ?last-drink)
+      (when (or (unsubstantial ?last-drink) (>= (elapsed /minutes ?last-drink) k-drink-interval-minutes)))
       (stage
         (role ?glass ^drinking-glass (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))
@@ -65,10 +67,11 @@
         (effects (maintain-proposal {@self get ?glass}))))
     (sequence
       (lod presented)
-      (when (unsubstantial (held-glass @self)))
-      (when (is-object (free-hand)))
-      (when (< (session-drink-count ?go-drink) k-session-drinks))
-      (when (>= (minutes-since-session-drink ?go-drink) k-drink-interval-minutes))
+      (belief (unsubstantial (held-glass @self)))
+      (belief (is-object (free-hand)))
+      (belief (< (session-drink-count ?go-drink) k-session-drinks))
+      (bind (last-of <{@self DRINK ? /succ /(caused-by ?go-drink)}>:@o) ?last-drink)
+      (when (or (unsubstantial ?last-drink) (>= (elapsed /minutes ?last-drink) k-drink-interval-minutes)))
       (stage
         (role ?glass ^drinking-glass (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))
@@ -106,15 +109,9 @@
   (bind (glass-in-hand (spatial ?who right-hand)) ?held)
   (flip (substantial ?held) ?held (glass-in-hand (spatial ?who left-hand))))
 
-; The drinks of a session, and the minutes since the last of them (a day when none yet).
+; The drinks of a session.
 (define-func session-drink-count (?session)
   (count (every {@self DRINK ? /succ /(caused-by ?session)})))
-
-(define-func minutes-since-session-drink (?session)
-  (bind 1440 ?since)
-  (for-each ?DRINK (every {@self DRINK ? /succ /(caused-by ?session)})
-    (bind (min ?since (elapsed /minutes ?DRINK)) ?since))
-  ?since)
 
 (define-const k-craving-drink-pull 3.0)
 

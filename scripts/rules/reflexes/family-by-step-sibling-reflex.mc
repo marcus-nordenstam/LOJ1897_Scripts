@@ -4,5 +4,5 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {?sibling step-sibling ?other}
-  (when (dirty-born))
+  (on born)
   (effects (sibling-families ?sibling ?other @true)))

@@ -15,17 +15,18 @@
         (effects (maintain-proposal {@self enter-room ?kitchen}))))
     (try
       (belief (spatial @self space ?kitchen)
-        (when (and (provision-basket ?kitchen): ?basket
-                   (> ?basket 0)))
-        (when (poll (claim (rest-spot ?kitchen pile) pile): ?spot))
+        (belief (provision-basket ?kitchen): ?basket
+                (> ?basket 0))
+        (bind (claim (rest-spot ?kitchen pile) pile) ?spot)
+        (latch-eval (substantial ?spot))
         (effects (maintain-proposal {@self STOCK-LARDER ?spot ?basket}))))
     (try
       (belief (spatial @self space ?kitchen)
-        (when (<= (provision-basket ?kitchen) 0))
+        (belief (<= (provision-basket ?kitchen) 0))
         (effects (set-outcome ?stock-larder /succ))))
     (try
       (belief (spatial @self space ?kitchen)
-        (when (poll (unsubstantial (claim (rest-spot ?kitchen pile) pile))))
+        (belief (unsubstantial (rest-spot ?kitchen pile)))
         (effects (set-outcome ?stock-larder /fail))))
     (try
       (belief {@self STOCK-LARDER ? ? /succ /(caused-by ?stock-larder)}

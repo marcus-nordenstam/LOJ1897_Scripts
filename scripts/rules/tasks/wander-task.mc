@@ -53,5 +53,5 @@
                   (bb-none ?room bbk-toured ?wander)
         (effects (bb-write ?room bbk-toured ?wander))))
     (try
-      (when (toured-all ?place ?wander))
+      (belief (toured-all ?place ?wander))
       (effects (set-outcome ?wander /succ)))))

@@ -30,12 +30,12 @@
                  <a-woman ?bride>
                  <an-adult ?bride>
                  -{?bride spouse ?}
-                 {@self fiancee ?bride}
+                 {@self fiancee ?bride}:?fiancee
                  {?bride name ?bride-name}
 
       ;; The fiancee belief must be in its first calendar year - the once-per-betrothal
       ;; re-fire guard; it gates the fire here rather than filtering the role.
-      (when (= (- (year (time date)) (year (start-time {@self fiancee ?}))) 0))
+      (when (= (year (time date)) (year (start-time ?fiancee))))
 
       (declare-utility want)
 
