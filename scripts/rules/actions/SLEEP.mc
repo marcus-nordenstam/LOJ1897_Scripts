@@ -13,7 +13,7 @@
   (construed-act rest-act)
   (motor all)
   (init (set-attr @self awareness asleep) (lose-sight))
-  (cease (set-attr @self awareness awake))
+  (cease (set-attr @self awareness conscious))
   (presentation
     (preroll 0.0) (in 0.0) (out 0.0))
   (flags succeed-on-window-exit)

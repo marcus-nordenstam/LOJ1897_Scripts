@@ -39,7 +39,7 @@
 ; THE SELF-DESTROY: destroying an entity deletes its mind, and this act runs in that mind,
 ; so (destroy-entity @self) concludes his acts and takes him off the living count at once
 ; but removes the body only once the act has returned (t_rule_runtime::queue_self_destroy),
-; before the instant's wake pass - he never deliberates again.
+; before the instant's think pass - he never deliberates again.
 ;
 ; NOTE - the emigrant removes only HIMSELF. A departing business OWNER leaves a
 ; headless org (its articles / register persist minus his row); winding the firm up

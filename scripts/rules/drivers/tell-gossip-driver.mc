@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; tell-gossip-driver - a friend of @self's is in sight (in-sight: woken as he comes into view), and
+; tell-gossip-driver - a friend of @self's is in sight (in-sight: pushed as he comes into view), and
 ; @self holds gossip he does not know: @self
 ; passes it on (tasks/tell-gossip-task.mc), unless he is averse to him (averse-to).
 ; ----------------------------------------------------------------------------

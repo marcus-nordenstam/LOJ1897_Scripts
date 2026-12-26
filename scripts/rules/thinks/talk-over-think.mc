@@ -3,7 +3,7 @@
 ; talk ends when it has fallen quiet (talked-out) and its closing is done - presented,
 ; his plain goodbye said, or failed, or k-farewell-wait-s after he began it; unpresented at once - when the
 ; act that outbid it, which took its leave first (tasks/say-goodbye-task.mc), begins (left-by-act); when
-; he is left alone in it; or, once he has held it k-notice-s, when he sees nobody else in it awake: out of
+; he is left alone in it; or, once he has held it k-notice-s, when he sees nobody else in it conscious: out of
 ; sight is out of the talk. A goodbye ends nothing: it is the closing's first step, or the preparation of
 ; the act he leaves for, and whatever becomes of it, it holds nobody in the talk. While a hail stands in
 ; it, its hailer is coming into it. Nothing he does keeps his part: his body stays with the others for
@@ -82,16 +82,16 @@
   (substantial (any {@self ?label ? ? /ever} (where (and (act-alike @o ?target ?aux)
                                  (or (eq (end-time @o) @ongoing) (happened-since @o ?since)))))))
 
-; (sees-nobody-in ?talk) - @self sees no other participant of ?talk he believes awake.
+; (sees-nobody-in ?talk) - @self sees no other participant of ?talk he believes conscious.
 (define-func sees-nobody-in (?talk)
   (bind @true ?nobody)
   (for-each ?participant (talk-participants ?talk)
-    (if (and (neq ?participant @self) (sees-awake ?participant))
+    (if (and (neq ?participant @self) (sees-conscious ?participant))
         (then (bind @false ?nobody) (break))))
   ?nobody)
 
-; (sees-awake ?man) - @self sees ?man, and does not believe him asleep or unconscious.
-(define-func sees-awake (?man)
+; (sees-conscious ?man) - @self sees ?man, and does not believe him asleep or unconscious.
+(define-func sees-conscious (?man)
   (and (eq (visible ?man) @true)
        (unsubstantial (any <asleep ?man>))
        (unsubstantial (any <unconscious ?man>))))

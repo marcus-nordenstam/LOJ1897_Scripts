@@ -15,7 +15,7 @@
 ;
 ; The term is measured against pregnant-when, which is her own self-belief (every
 ; self-attr is mirrored as one) - never an attr read, which would be outside the
-; wake plane.
+; push plane.
 ; ----------------------------------------------------------------------------
 
 

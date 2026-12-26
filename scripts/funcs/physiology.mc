@@ -4,7 +4,7 @@
 ; The engine calls it on a body at each hourly charge, with ?duration = the minutes since his last
 ; charge and ?act = the label of the oblivious act holding him (SLEEP), unassigned when none does;
 ; with 0 minutes when his mind is brought up; and for an act a window's close cut off, with its
-; label and the minutes it ran. What his waking acts were over the span the leisure drives read
+; label and the minutes it ran. What his conscious acts were over the span the leisure drives read
 ; from (construed-minutes ..).
 ;
 ; The drives (the ONE seam where the body advances):
@@ -13,13 +13,13 @@
 ;    fatigue / hunger DEBTS keep accruing, but sleepiness / appetite = debt*mask,
 ;    so a combatant reads calm until the surge fades - then the debt lands at
 ;    once (the post-fight crash).
-;  - FATIGUE: a SLEEP act recovers it, any other act accrues waking fatigue.
+;  - FATIGUE: a SLEEP act recovers it, any other act accrues the day's fatigue.
 ;    Sleepiness = mask * (fatigue + the body clock's pressure) drives the sleep pull.
-;  - HUNGER: every act accrues it, sleep included (you wake hungry). Meal acts
+;  - HUNGER: every act accrues it, sleep included (you rise hungry). Meal acts
 ;    reduce it content-side. Appetite = mask * hunger, held down through his night,
 ;    gates the meal aspect.
 ;
-; ATTRS and the BANDS the mind knows them by. The engine charges every body hourly, asleep or awake.
+; ATTRS and the BANDS the mind knows them by. The engine charges every body hourly, asleep or conscious.
 ; The drives are imperceptible scalars: the mind holds only {@self alertness <band>}
 ; and {@self satiety <band>}, minted here with the band dead-band, so a belief is written only
 ; when a drive crosses a threshold.
@@ -58,7 +58,7 @@
         (case (< ?v (- ?low ?dead)) 0)
         (else ?was)))
 
-; How long a waking act begun now may run before his body crosses a band he knows it by -
+; How long a conscious act begun now may run before his body crosses a band he knows it by -
 ; alertness or satiety - stepped forward through the same drives run-physiology advances, from
 ; the body as last charged plus the ?uncharged minutes since. ?max when nothing crosses within
 ; it. The engine cuts an act longer than an hour to this, so he decides again as it changes.
@@ -182,16 +182,16 @@
         (or (working-at ?lbn-job.target (time date))
             (working-at ?lbn-job.target (+ (next-end (day-interval (time seconds)) (time seconds)) 1)))))
 
-; A jump window opens at the town's waking hour after a month nobody lived: the body is the one a
+; A jump window opens at the town's rising hour after a month nobody lived: the body is the one a
 ; night's sleep leaves - rested, calm, sober, as hungry as the night's fast made him, aching only
 ; from the wounds the month has not healed. A man who lives by night comes to it spent from his
-; shift instead, with the debt that sleeps him till his waking hour.
+; shift instead, with the debt that sleeps him till his rising hour.
 (define-func /window-start morning-body ()
-  (* (- k-night-waking-hour (+ /float (hour (time seconds)) (/ /float (minute (time seconds)) k-minutes-per-hour)))
-     k-minutes-per-hour): ?until-waking-min
+  (* (- k-night-rising-hour (+ /float (hour (time seconds)) (/ /float (minute (time seconds)) k-minutes-per-hour)))
+     k-minutes-per-hour): ?until-rising-min
   (flip (lives-by-night)
-        (- (* (/ ?until-waking-min k-minutes-per-hour) k-fatigue-recover-per-hour)
-           (circadian-pressure (+ (time seconds) (seconds ?until-waking-min min))))
+        (- (* (/ ?until-rising-min k-minutes-per-hour) k-fatigue-recover-per-hour)
+           (circadian-pressure (+ (time seconds) (seconds ?until-rising-min min))))
         0.0): ?fatigue
   (circadian-pressure (time seconds)): ?clock
   (clamp (+ ?fatigue ?clock) 0.0 k-fatigue-max): ?sleepiness
@@ -218,8 +218,8 @@
 
 (define-const k-strain-stress-gain 1.0)
 
-; TEDIUM, 0 engaged .. 1 restless: a waking day with nothing new in it bores him by the evening.
-(define-const k-tedium-per-waking-hour 0.05)
+; TEDIUM, 0 engaged .. 1 restless: a day with nothing new in it bores him by the evening.
+(define-const k-tedium-per-conscious-hour 0.05)
 
 (define-const k-tedium-play-relief-per-hour 0.3)
 
@@ -229,10 +229,10 @@
 
 (define-const k-tedium-sleep-relief-per-hour 0.1)
 
-; SOCIAL-HUNGER, -1 crowded .. 1 isolated: a waking day without a word with anyone leaves an
+; SOCIAL-HUNGER, -1 crowded .. 1 isolated: a day without a word with anyone leaves an
 ; average man lonely; an hour's talk with a friend satisfies a day's hunger, and below zero each
 ; social hour wears him toward crowded.
-(define-const k-social-hunger-per-waking-hour 0.03)
+(define-const k-social-hunger-per-conscious-hour 0.03)
 
 (define-const k-social-relief-per-hour 0.5)
 
@@ -251,7 +251,7 @@
 (define-const k-adrenaline-max 1.0)
 
 ; FATIGUE: a SLEEP act recovers it (6h clears a full 1.0); any other act accrues
-; waking fatigue (~1.0 over a 16h day).
+; the day's fatigue (~1.0 over a 16h day).
 (define-const k-fatigue-recover-per-hour 0.16666667)
 
 (define-const k-fatigue-accrue-per-hour 0.0625)
@@ -268,20 +268,20 @@
 
 (define-const k-circadian-morning-hour 6.0)
 
-; The hour a man who lives by night wakes at when a window finds him off his shift.
-(define-const k-night-waking-hour 12.0)
+; The hour a man who lives by night rises at when a window finds him off his shift.
+(define-const k-night-rising-hour 12.0)
 
 (define-const k-body-clock-step-min 10.0)
 
 (define-const k-body-clock-search-steps 144.0)
 
-; HUNGER: every act accrues it, sleep included - you wake hungry. Meal acts
+; HUNGER: every act accrues it, sleep included - you rise hungry. Meal acts
 ; reduce it content-side (set-attr @self hunger ...).
 (define-const k-hunger-accrue-per-hour 0.0625)
 
 (define-const k-hunger-max 2.0)
 
-; The fast from supper to waking a window's morning finds him at.
+; The fast from supper to rising a window's morning finds him at.
 (define-const k-overnight-fast-hours 10.0)
 
 ; THE BANDS the mind knows its body by - run-physiology mints them from the ADRENALINE-MASKED
@@ -348,7 +348,7 @@
         (* ?leisure k-strain-ease-per-hour))): ?ease
   (clamp (- (+ (attr @self strain) ?wear) ?ease) 0.0 1.0): ?strain
 
-  (* ?hours k-tedium-per-waking-hour
+  (* ?hours k-tedium-per-conscious-hour
      (leisure-mult (* k-leisure-trait-swing (+ (- (attr @self openness) 0.5) (- (attr @self enthusiasm) 0.5)
                                               (- 0.5 (attr @self industriousness)))))): ?dull
   (+ (* ?play k-tedium-play-relief-per-hour)
@@ -367,7 +367,7 @@
         (case (< ?in-company 0.0) (min 0.0 (+ ?in-company (* ?alone k-solitude-recovery-per-hour
                                                           (leisure-mult (* k-leisure-trait-swing
                                                                            (- (attr @self withdrawal) (attr @self enthusiasm))))))))
-        (else (min 1.0 (+ ?in-company (* ?alone k-social-hunger-per-waking-hour
+        (else (min 1.0 (+ ?in-company (* ?alone k-social-hunger-per-conscious-hour
                                         (leisure-mult (* k-leisure-trait-swing (- (attr @self enthusiasm) 0.5)))))))): ?social-hunger
 
   (set-attr @self strain ?strain)

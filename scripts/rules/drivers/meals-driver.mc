@@ -7,7 +7,7 @@
 ;
 ; UTILITY IS PROXIMITY TO THE MEALTIME, NEVER HUNGER (ruling 10): each desire is
 ; eligible only inside its believed window. Hunger is pure physiology - it
-; accrues at the completion seam (sleep included - you wake hungry) and each
+; accrues at the completion seam (sleep included - you rise hungry) and each
 ; meal reduces it - and enters the aspect only as the ELIGIBILITY gate
 ; (> hunger 0.25): just-fed NPCs skip the next window (the once-per-window dedup).
 ;
@@ -18,7 +18,7 @@
 ; each (when) so the belief walk only runs on otherwise-eligible NPCs.
 ;
 ; THREE MEALS (ruling 13):
-;   breakfast  - at home, 30 min, come-as-you-wake. Utility 82 - a
+;   breakfast  - at home, 30 min, come-as-you-rise. Utility 82 - a
 ;                shade over the work aspect so the commuter eats before leaving.
 ;   lunch      - one meal-kind, two places: at the workplace at midday (util 85,
 ;                the co-worker channel) OR at home in the home's lunch (util 76).
@@ -41,7 +41,7 @@
 ; The hours since a meal of a kind within which he does not have another.
 (define-const k-ate-lately-hours 3)
 
-; BREAKFAST - at home: you breakfast in the house you woke in or not at all.
+; BREAKFAST - at home: you breakfast in the house you slept in or not at all.
 (driver want-breakfast-driver
   (belief {@self satiety hungry|famished}
     (role ?home {@self home ?home}

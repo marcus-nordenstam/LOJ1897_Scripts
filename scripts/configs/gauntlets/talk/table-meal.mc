@@ -24,7 +24,7 @@
 (define-const k-table-meal-hunger 0.8)
 
 ; Each diner's body keeps the town's own hours: a jump window opens on the morning body a night's fast
-; leaves (morning-body, funcs/physiology.mc), and only a man whose clock is not behind the town's wakes
+; leaves (morning-body, funcs/physiology.mc), and only a man whose clock is not behind the town's rises
 ; to it hungry at breakfast's hour.
 (define-const k-table-meal-chronotype 0.0)
 

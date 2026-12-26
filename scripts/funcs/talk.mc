@@ -12,7 +12,7 @@
 ; holds his own copy of it, linked to the one the world keeps. Its public board is what keeps the
 ; group in step: its bbk-roster records are who is on it (talk-participants), each with his
 ; standing, and its bbk-line log what has been said in it, and when. Joining writes his record and
-; leaving clears it; a change to either wakes every participant reading it, busy or not, and each mirrors it in his own mind
+; leaving clears it; a change to either pushes every participant reading it, busy or not, and each mirrors it in his own mind
 ; (talk-roster-join / -leave). When the last participant leaves, the board is empty and the
 ; world lets the talk go. What a man knows of a talk
 ; is his own beliefs, kept to the board: {<talk> participant <participant>} for each participant, one
@@ -710,7 +710,7 @@
   (or (unsubstantial ?talk) (seat-for ?talk ?partner)))
 
 ; (hail-answerable ?partner) - a hail of @self's could be answered by ?partner: he is not in a talk
-; with him already, ?partner is awake to hear it, and his talk, if he is in one, has a seat for @self.
+; with him already, ?partner is conscious to hear it, and his talk, if he is in one, has a seat for @self.
 (define-func hail-answerable (?partner)
   (bind (what-talk ?partner) ?theirs)
   (and (not (in-same-talk @self ?partner))
@@ -793,7 +793,7 @@
 
 ; A TALK ENDS AFTER A LULL: once nothing has been said in it for k-talk-lull-minutes, the first of
 ; its men to think takes his leave of it (talked-out, drivers/take-leave-driver.mc), and his goodbye
-; wakes the rest. A man asleep judges nothing: a talk of sleepers stays open until one wakes.
+; pushes the rest. A man asleep judges nothing: a talk of sleepers stays open until one is roused.
 
 ; (what-reply ?speaker ?said) - the line ?speaker said in reply to the line ?said: the one in the log of
 ; the talk ?said was said in whose message replies to it, or @nothing.

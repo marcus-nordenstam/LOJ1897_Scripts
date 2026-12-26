@@ -30,7 +30,7 @@
           want-attend-guest-driver want-read-mail-driver want-putter-driver get-acquainted-driver
           want-work)
 
-; How hungry the cook wakes: past any meal's eligibility.
+; How hungry the cook rises: past any meal's eligibility.
 (define-const k-c14-hunger 0.8)
 
 ; The portions in her larder.

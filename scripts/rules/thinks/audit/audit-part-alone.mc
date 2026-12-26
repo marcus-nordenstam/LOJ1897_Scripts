@@ -1,5 +1,5 @@
 ; talk-invariant F2 - a part in a talk ends, while no hail stands in it, when its holder is the last in
-; it, or when he sees nobody else in it awake once he has held it k-notice-s
+; it, or when he sees nobody else in it conscious once he has held it k-notice-s
 ; (thinks/talk-over-think.mc): judged k-notice-s after another's part in his talk ends, as he knows it -
 ; the time a man takes to notice he is alone.
 
@@ -14,5 +14,5 @@
               (and (sees-nobody-in ?talk)
                    (>= (elapsed /seconds ?part) k-notice-s))))
   (effects
-    (debug-print "talk-invariant F2 PART-ALONE: @self holds his part in ?talk though ?other left it, seeing nobody else in it awake")
-    (expect @false "talk-invariant F2 PART-ALONE: a man held his part in a talk while seeing nobody else in it awake")))
+    (debug-print "talk-invariant F2 PART-ALONE: @self holds his part in ?talk though ?other left it, seeing nobody else in it conscious")
+    (expect @false "talk-invariant F2 PART-ALONE: a man held his part in a talk while seeing nobody else in it conscious")))

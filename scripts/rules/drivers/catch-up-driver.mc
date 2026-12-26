@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; catch-up-driver - a friend of @self's is in sight (in-sight: woken as he comes into view), or in a
+; catch-up-driver - a friend of @self's is in sight (in-sight: pushed as he comes into view), or in a
 ; talk with him, and @self is not caught up with him:
 ; he holds news for him learned since he last told him his news (news-for, funcs/talk.mc). @self catches up
 ; with him (tasks/catch-up-task.mc). In a talk with him is talking with him (in-same-talk): a friend only

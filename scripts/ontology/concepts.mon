@@ -119,11 +119,11 @@
     (.. life safety fidelity liberty kin-loyalty privacy))
 
   ; Consciousness (@excl), HUMAN-NPC only - the awareness attr is listed
-  ; on human-npc alone, so props never carry it. Default awake; sleep writes asleep,
-  ; a subdue blow writes unconscious, and waking / recovery writes awake back.
+  ; on human-npc alone, so props never carry it. Default conscious; sleep writes asleep,
+  ; a subdue blow writes unconscious, and rousing / recovery writes conscious back.
   ; The physical-mobility classifier reads the awareness attr for bedridden.
   (awareness
-    (awake (.flags awake))
+    (conscious (.flags conscious))
     (.. asleep unconscious))
 
   ; Interment (@excl), HUMAN-NPC only. Default unburied; the burial rite
@@ -156,10 +156,10 @@
   ; Observable locomotion level - the physical-mobility state, mirrored
   ; directly as a belief (like `condition` / `alertness`; no separate
   ; relation). Derived by classify-physical-mobility from
-  ; condition + awareness + age. Distinct from `alertness` (sleep / wake),
-  ; from `condition` (alive / dead) and from `awareness` (awake / asleep /
+  ; condition + awareness + age. Distinct from `alertness` (sleepy / alert),
+  ; from `condition` (alive / dead) and from `awareness` (conscious / asleep /
   ; unconscious): physical-mobility captures what an NPC can DO physically when
-  ; awake. The bedridden value covers both genuine incapacity
+  ; conscious. The bedridden value covers both genuine incapacity
   ; (severe injury) and the social state of staying-in-bed;
   ; physical-mobility being derived means the same symbol can mean both
   ; as the substrate behind it varies.

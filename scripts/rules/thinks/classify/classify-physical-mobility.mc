@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; physical-mobility (classifier). The observable locomotion level as
 ; {@self physical-mobility mobile|bedridden} - what an NPC can DO physically,
-; distinct from `alertness` (sleep/wake), `condition` (alive/dead) and `awareness`
+; distinct from `alertness` (sleepy/alert), `condition` (alive/dead) and `awareness`
 ; (conscious/unconscious). Read by the occasion gates (occasion-macros.mc), which
 ; excuse a bedridden NPC from attending.
 ;

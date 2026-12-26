@@ -58,7 +58,7 @@
 ; A hail is always answered, taken up or turned down (drivers/answer-hail-driver.mc): judged as the
 ; hail ends, from the hailer's side, a hail over without being taken up whose opening he said and with
 ; no word from the man hailed since, while he could still hear it and answer it - in shouting distance,
-; awake, a seat for him - lapsed ignored. A man finishing a line or a leave-taking of his own answers
+; conscious, a seat for him - lapsed ignored. A man finishing a line or a leave-taking of his own answers
 ; when he is done, and the hail waits its whole give-up budget for him. A hail given up before its
 ; opening was said was never heard, so nobody could answer it.
 (audit audit-unanswered-hail

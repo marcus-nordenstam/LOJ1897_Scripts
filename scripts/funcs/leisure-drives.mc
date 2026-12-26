@@ -14,7 +14,7 @@
              companionable (flip {@self company crowded} k-companionable-recovered-min k-companionable-min)
              crowded -2))
 
-; A night's sleep takes most of his crowding away: an introvert wakes still carrying more of it.
+; A night's sleep takes most of his crowding away: an introvert rises still carrying more of it.
 (define-func /sleep restore-company ()
   (attr @self social-hunger): ?was
   (clamp (* k-sleep-crowding-kept
