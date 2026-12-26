@@ -1,17 +1,12 @@
 ; ----------------------------------------------------------------------------
-; catch-up-driver - a friend of @self's is in sight (in-sight: pushed as he comes into view), or in a
-; talk with him, and @self is not caught up with him:
-; he holds news for him learned since he last told him his news (news-for, funcs/talk.mc). @self catches up
-; with him (tasks/catch-up-task.mc). In a talk with him is talking with him (in-same-talk): a friend only
-; hailed onto its board holds no part in it yet. Never a man he is averse to (averse-to).
+; catch-up-driver - a friend @self notices about him (bbk-room-friend, thinks/notice-friend-think.mc), whom
+; he is not caught up with: he holds news for him learned since he last told him his news (news-for,
+; funcs/talk.mc). @self catches up with him (tasks/catch-up-task.mc).
 ; ----------------------------------------------------------------------------
 
-
 (driver catch-up-driver
-  (belief {@self age ?age}
-    (role ?friend {@self friend ?friend} <living-human ?friend>
-                  (or (in-sight ?friend) (in-same-talk @self ?friend))
-      (belief (may-talk-with ?age ?friend) (not (averse-to ?friend)) (has-news-for ?friend))
-      (declare-utility want)
-      (effects (maintain-proposal {@self catch-up ?friend} /quit-trying-on-fail
-                                  /(cost (pursuit-cost ?friend)))))))
+  (role ?friend (bb-read-keys @self bbk-room-friend)
+    (belief (has-news-for ?friend))
+    (declare-utility want)
+    (effects (maintain-proposal {@self catch-up ?friend} /quit-trying-on-fail
+                                /(cost (pursuit-cost ?friend))))))

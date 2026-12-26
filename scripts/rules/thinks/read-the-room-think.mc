@@ -5,7 +5,7 @@
 ; impromptu socializing), the first time in each and then once every k-read-room-seconds. One reading
 ; writes onto his own board (boards/social.mc) what changed in it: the strangers worth getting to know
 ; (get-acquainted-driver) and those in his talk he fancies (flirt-fancy-driver). Anywhere else nothing
-; is read. A friend is never read: he is noticed as he comes into view (in-sight, catch-up-driver).
+; is read. A friend is noticed wherever he is met (thinks/notice-friend-think.mc).
 ; ----------------------------------------------------------------------------
 
 (think read-the-room

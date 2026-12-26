@@ -9,10 +9,10 @@
   (role ?talk {?talk participant @self} {@self unease ?talk}:?unease -{@self company crowded}
     (role ?partner (bb-public-members ?talk bbk-roster)
                    (neq ?partner @self)
-                   (in-talk ?partner ?talk)
-                   (not (averse-to ?partner))
       (role ?town {?town sky|rain|snow|fog|wind ?}
-        (belief (eq ?town (spatial @self town))
+        (belief (in-talk ?partner ?talk)
+                (not (averse-to ?partner))
+                (eq ?town (spatial @self town))
                 (substantial (smalltalk-line ?talk)))
         (declare-utility want)
         (effects (maintain-proposal {@self smalltalk ?partner ?talk} /(caused-by ?unease)))))))

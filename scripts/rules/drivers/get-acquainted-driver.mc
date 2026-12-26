@@ -21,11 +21,11 @@
                  -{@self acquaintance ?other}
                  (not (knows-name-job-interests ?other))
                  (not (acquaint-failed-today ?other))
-                 (not (averse-to ?other))
                  (not (awaiting-acquaintance))
                  (unsubstantial (sync-read hail ?other))
                  (or (in-same-talk @self ?other) (open-to-hail ?other))
-      (belief (unsubstantial (any {@self get-acquainted ?})) (may-talk-with ?age ?other))
+      (belief (unsubstantial (any {@self get-acquainted ?})) (may-talk-with ?age ?other)
+              (not (averse-to ?other)))
       (declare-utility want (below tell-gossip))
       (effects (maintain-proposal {@self get-acquainted ?other} /quit-trying-on-fail
                                   /(cost (pursuit-cost ?other)))))))
