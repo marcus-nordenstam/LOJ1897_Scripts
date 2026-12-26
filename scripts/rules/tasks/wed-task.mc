@@ -20,8 +20,6 @@
              (select (policy first-match))
     (and
       (try
-        (effects (set-occasion-alarm (held-on-start-hour ?held-on))))
-      (try
         (belief {@self fiancee ?partner} -{@self spouse ?}
                     (within-place @self ?venue)
                     (spatial ?partner co-located @self)
@@ -90,14 +88,3 @@
       (then (any /most-substantial {?occ venue ?held})
             (bind ?held ?venue)))
   ?venue)
-
-; (held-on-start-hour ?held-on) - the hour a one-off occasion begins.
-(define-func held-on-start-hour (?held-on)
-  (hour (held-on-start ?held-on)))
-
-; Wake at the window's opening, so an attendee busy elsewhere gets the chance to set out: on the hour
-; itself, whatever second it is asked, so asking again books the one alarm.
-(define-func set-occasion-alarm (?start)
-  (set-think-alarm (- (+ (time seconds)
-                         (seconds (minutes-until-hour (- ?start k-attend-prep-lead)) min))
-                      (time second))))
