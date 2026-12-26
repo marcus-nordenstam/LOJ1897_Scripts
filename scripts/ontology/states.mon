@@ -51,6 +51,14 @@
 ; or dwelling away from where he said it (note-busy, funcs/speech.mc; holds-busy, funcs/talk.mc).
 (.state busy (.sub ^human) (.flags keeps-history) (.tar ?))
 
+; look-idle: a man he holds busy is at nothing before his eyes: {?other look-idle ?line}, the line that told
+; him he was busy; it begins as he sees him so (thinks/look-idle-think.mc).
+(.state look-idle (.sub ^human) (.tar ?))
+
+; look-free: a man he holds busy looks free of it to him just now: {?other look-free ?line}, the line that
+; told him he was busy (thinks/look-free-think.mc).
+(.state look-free (.sub ^human) (.tar ?))
+
 
 ; meet: an arranged meeting between two people; the aux carries the
 ; venue. A tryst-note's writing quotes it ({author meet recipient

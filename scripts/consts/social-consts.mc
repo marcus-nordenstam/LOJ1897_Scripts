@@ -64,8 +64,8 @@
 (define-const k-farewell-wait-s 10)
 
 ; How long a man must be seen at nothing to be seen idle, free again to be hailed by one who holds him
-; busy (seen-free, funcs/talk.mc): a gap between two steps of one errand is no idleness.
-(define-const k-seen-idle-seconds 60)
+; busy (thinks/look-free-think.mc): a gap between two steps of one errand is no idleness.
+(define-const k-look-idle-seconds 60)
 
 ; The seconds two minds in lock-step take to bring the records of a talk in step: what an audit of a
 ; talk waits before it judges one (thinks/audit/).

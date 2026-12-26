@@ -18,6 +18,9 @@
 ; How often @self reads the room: twenty minutes.
 (define-const k-read-room-seconds 1200)
 
+; How lately a man must have been seen to be one @self may set out to get to know.
+(define-const k-acquaint-perceived-seconds 300)
+
 ; (last-reading ?activity) - when @self last read the room of ?activity, @nothing when he has not since he
 ; took part in it or since a man joined it, a talk.
 (define-func last-reading (?activity)

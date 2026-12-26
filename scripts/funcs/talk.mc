@@ -591,24 +591,10 @@
   (bind (caused-by ?owed {@self SAY ? ? /ever}) ?line)
   (and (is-belief ?line) (business-runs (named-business ?line.target) ?line)))
 
-; (holds-busy ?man) - @self holds ?man busy ({?man busy ?line}) and does not see him free (seen-free).
-; Seeing the act ?man named come to an end frees nobody: he may be on to the next.
+; (holds-busy ?man) - @self holds ?man busy ({?man busy ?line}) and he does not look free of it
+; (thinks/look-free-think.mc).
 (define-func holds-busy (?man)
-  (bind (any /most-substantial {?man busy ?}) ?busy)
-  (and (is-belief ?busy) (not (seen-free ?man ?busy))))
-
-; (seen-free ?man ?busy) - @self sees ?man free of what he said kept him busy by ?busy: away from where
-; he said it, dwelling since, or at nothing at all - no act of his under way or ended within
-; k-seen-idle-seconds, looked at again that often. A man idle where he was busy, or at a dwell he was at
-; when he said it, is still about it: the barman standing behind his bar.
-(define-func /recheck k-seen-idle-seconds seen-free (?man ?busy)
-  (bind (any /most-substantial {?man DWELL ? ? /pres}) ?dwell)
-  (bind (time seconds) ?now)
-  (bind (- ?now (seconds k-seen-idle-seconds s)) ?since)
-  (and (visible ?man)
-       (neq (spatial ?man space) (place-of ?busy.target))
-       (or (and (is-belief ?dwell) (not (happened-since ?busy ?dwell)))
-           (unsubstantial (any {?man ? ? ? /act /(during ?since ?now)})))))
+  (and (substantial (any {?man busy ?})) (none {?man look-free ?})))
 
 ; (owe-hail-back ?SAY ?audience) - @self has said the busy line ?SAY naming his business to ?audience,
 ; a man or a talk: he owes a hail of his own, for the business it names, to the man whose hail he turned
@@ -1215,10 +1201,12 @@
 ; (line-kind ?line) - the move @self takes the heard line ?line to make, a msg-class leaf
 ; (ontology/concepts.mon): its own move (msg-class), but a reply when it is tidings of a list or a
 ; line he construes (an insult): his answer to that is his reaction (reflexes/construe-speech-reflex.mc).
+; "And you?" asks, though it is said in reply (asks-back): a question.
 (define-func line-kind (?line)
   (bind ?line.target ?msg)
   (bind (msg-class ?msg) ?move)
-  (cond (case (or (eq ?move question) (eq ?move opener) (eq ?move flirtation) (eq ?move smalltalk)) ?move)
+  (cond (case (asks-back ?line) question)
+        (case (or (eq ?move question) (eq ?move opener) (eq ?move flirtation) (eq ?move smalltalk)) ?move)
         (case (matches ?msg (msg /tidings ~[?])) reply)
         (case (eq ?move tidings) tidings)
         (case (substantial (msg-construal ?msg)) reply)
@@ -1240,7 +1228,7 @@
 ; (line-wait ?line ?owed) - what the line ?line said to @self waits on: the first then, there, he,
 ; she or it its talk leaves unsaid; else identity, when he owes it a reply (?owed) and it is a
 ; statement about a man he must first ask which one he is (awaited-identity) - that man is his own
-; notion and no board holds him; else @nothing.
+; notion, so his own board holds him (note-awaited); else @nothing.
 (define-func line-wait (?line ?owed)
   (bind (tolerate (unresolved-in ?line)) ?references)
   (cond (case (and (is-list ?references) (not (empty ?references))) (head ?references))
@@ -1312,7 +1300,14 @@
         (rehear-line ?line)
         (bind (line-wait ?line ?owed) ?wait)))
   (if (flip (waits-on-identity ?wait) (not ?was-identity) (or ?was-identity (neq ?wait ?was)))
-      (then (bb-public-write-rec ?talk bbk-line ?line /(waits-on ?wait)))))
+      (then (bb-public-write-rec ?talk bbk-line ?line /(waits-on ?wait))))
+  (note-awaited ?line ?wait))
+
+; (note-awaited ?line ?wait) - the line ?line, which waits on ?wait, waits for the man awaited-identity
+; finds: noted once, for whatever asks who it waits for.
+(define-func note-awaited (?line ?wait)
+  (if (waits-on-identity ?wait)
+      (then (bb-write ?line bbk-awaited (awaited-identity ?line)))))
 
 ; (waits-on-identity ?wait) - the wait ?wait a line's record holds is on which man the line told
 ; of, not on a reference its talk leaves unsaid.

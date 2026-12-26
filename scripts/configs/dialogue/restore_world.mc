@@ -33,7 +33,7 @@
   clock jump
   level "Theatres/demo_tech_level_v2.grs"
   startup restore-startup
-  inhibit want-read-mail-driver want-drink-driver idle-go-home-driver want-putter-driver
+  inhibit want-convey-driver convey-corpse want-read-mail-driver want-drink-driver idle-go-home-driver want-putter-driver
           feel-charitable-driver want-worship-driver want-attend-guest-driver
           want-eat-out-pub-driver want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
           bored-gamble-driver plan-occasion-driver plan-impromptu-supper-driver learn-mealtimes-driver)

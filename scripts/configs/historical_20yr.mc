@@ -7,4 +7,5 @@
   end "1719-12-31"
   clock jump
   level "Theatres/demo_tech_level_v2.grs"
+  inhibit want-convey-driver convey-corpse
   startup town-startup)

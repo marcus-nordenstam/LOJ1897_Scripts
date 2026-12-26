@@ -30,18 +30,11 @@
       (effects (maintain-proposal {@self get-acquainted ?other} /quit-trying-on-fail
                                   /(cost (pursuit-cost ?other)))))))
 
-; How lately a man must have been seen to be one @self may set out to get to know.
-(define-const k-acquaint-perceived-seconds 300)
-
-; (acquaint-here ?other) - ?other is where @self may get to know him: in @self's space, seen within
-; k-acquaint-perceived-seconds, and in sight on his latest look. Both the setting out and the going on
-; read it, so a man who walks over to a stranger keeps at it until the stranger leaves his sight or space.
+; (acquaint-here ?other) - ?other is where @self may get to know him: in @self's space, and in sight on
+; his latest look. Both the setting out and the going on read it, so a man who walks over to a
+; stranger keeps at it until the stranger leaves his sight or space.
 (define-func acquaint-here (?other)
-  (bind @false ?here)
-  (for-each ?seen (spatial (spatial @self space) contents human /perceived-within k-acquaint-perceived-seconds)
-    (if (eq ?seen ?other)
-        (then (bind @true ?here) (break))))
-  (and ?here (in-sight ?other)))
+  (and (in-sight ?other) (spatial ?other space (spatial @self space))))
 
 ; (awaiting-acquaintance) - a man @self set out to get to know within k-acquaint-retry-days turned
 ; him down for what he had going, and @self holds him busy still (holds-busy, funcs/talk.mc).

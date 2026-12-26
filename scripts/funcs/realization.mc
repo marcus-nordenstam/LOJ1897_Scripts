@@ -1,10 +1,11 @@
-; (months-since-death ?c) - the calendar months since @self learned ?c is dead.
-(define-func months-since-death (?c)
-  (months-since (learned-at {?c condition dead})))
+; (month-number ?instant) - the calendar month of ?instant as one count, later months higher; @unknown for @nothing.
+(define-func month-number (?instant)
+  (flip (substantial ?instant)
+        (+ (* 12 (year ?instant)) (month ?instant))
+        @unknown))
 
 ; (months-since ?learned) - the calendar months since the instant ?learned, 0 for @nothing.
 (define-func months-since (?learned)
   (flip (substantial ?learned)
-        (max 0 (+ (* 12 (- (year (time date)) (year ?learned)))
-                  (- (month (time date)) (month ?learned))))
+        (max 0 (- (month-number (time date)) (month-number ?learned)))
         0))

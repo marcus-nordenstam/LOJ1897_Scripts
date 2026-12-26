@@ -284,6 +284,7 @@
             (then (bb-public-write-rec ?talk bbk-line ?SAY /(reply owed))))
         (if (substantial ?wait)
             (then (bb-public-write-rec ?talk bbk-line ?SAY /(waits-on ?wait))))
+        (note-awaited ?SAY ?wait)
         (bind (and (substantial ?wait) (not (waits-on-identity ?wait))) ?waits)))
   ?waits)
 
