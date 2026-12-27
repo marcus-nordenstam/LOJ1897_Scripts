@@ -1729,7 +1729,10 @@
 ; (answer-as-sure ?line ?qs ?partner) - ?line, the answer to ?partner's question ?qs, as sure as @self
 ; is of what it says: a line he would swear to rides nothing, any other how sure he is.
 (define-func answer-as-sure (?line ?qs ?partner)
-  (bind (answer-certainty ?line ?qs ?partner) ?certainty)
+  (as-sure-as ?line (answer-certainty ?line ?qs ?partner)))
+
+; (as-sure-as ?line ?certainty) - ?line said as sure as ?certainty: @true rides nothing.
+(define-func as-sure-as (?line ?certainty)
   (if (= ?certainty @true)
       (then ?line)
       (else (set-msg-rider ?line /(certainty ?certainty)))))

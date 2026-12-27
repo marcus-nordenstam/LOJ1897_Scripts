@@ -19,6 +19,6 @@
   (effects (meet-particular (kind ?doc) ?READ)))
 
 (reflex {?drinker DRINK ?fluid /ever}:?DRINK
-  (on born)
-  (belief (neq ?drinker @self))
-  (effects (witness-aversion ?drinker (kind ?fluid) ?DRINK)))
+  (on born edited)
+  (belief (neq ?drinker @self) (is-kind ?fluid))
+  (effects (witness-aversion ?drinker ?fluid ?DRINK)))

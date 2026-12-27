@@ -11,6 +11,10 @@
   (or (spatial ?x building ?place)
       (spatial ?x unit ?place)))
 
+; ?man is in his own home.
+(define-func at-home (?man)
+  (substantial (any {?man home ?} (where (within-place ?man @o.target)))))
+
 ; The building or unit a search for something in ?space walks: ?space itself when it is one, else
 ; the unit holding it, else the building; @nothing out of doors or for nothing. A unit, not its
 ; building: the rooms of a rowhouse's other units are reached only through the street.

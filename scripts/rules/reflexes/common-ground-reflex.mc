@@ -5,6 +5,7 @@
 
 (reflex {?other interest ?domain /ever}:?interest
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self) {@self interest ?domain})
   (effects (feel-stance ?other warmth k-shared-interest-warmth ?interest)))
 

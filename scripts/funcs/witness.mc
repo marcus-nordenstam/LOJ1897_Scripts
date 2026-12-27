@@ -170,7 +170,7 @@
 ; as @self is of it.
 (define-func hedged (?said ?act ?asker)
   (bind (told-line ?act) ?told)
-  (cond (case (not (is-belief ?told)) (answer-as-sure ?said (belief-certainty ?act)))
+  (cond (case (not (is-belief ?told)) (as-sure-as ?said (belief-certainty ?act)))
         (case (eq ?told.subject ?asker) (set-msg-rider ?said /(told ?told @you)))
         (else (set-msg-rider ?said /(told ?told)))))
 

@@ -7,6 +7,7 @@
 
 (reflex {?other WORSHIP /ever}
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self))
   (effects
     (mint-band-about {?other piety} (evidence ?other WORSHIP 6 6)
@@ -14,6 +15,7 @@
 
 (reflex {?other DRINK ? /ever}
   (on born)
+  (answer half-hourly)
   (lint-waive reflex-duplicate-pattern)
   (belief (neq ?other @self))
   (effects
@@ -22,6 +24,7 @@
 
 (reflex {?other PLAY-GAME /ever}
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self))
   (effects
     (mint-band-about {?other prudence} (what-prudence ?other)

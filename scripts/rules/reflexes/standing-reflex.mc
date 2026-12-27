@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; standing (reflex) - how @self comes to regard a man he knows by who he IS (funcs/standing.mc):
-; everything known of him is felt when @self meets him, and each thing again when what @self
-; knows of it is born or changes - his conduct, class, fortune, looks and company.
+; everything known of him is felt when @self meets him, and each thing again, within the half-hour,
+; when what @self knows of it is born or changes - his conduct, class, fortune, looks and company.
 ; ----------------------------------------------------------------------------
 
 (reflex {@self acquaintance ?other}:?acquaintance
@@ -10,31 +10,37 @@
 
 (reflex {?other honesty ?band}:?honesty
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self) {@self acquaintance ?other})
   (effects (feel-conduct ?other honesty ?honesty)))
 
 (reflex {?other piety ?band}:?piety
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self) {@self acquaintance ?other})
   (effects (feel-conduct ?other piety ?piety)))
 
 (reflex {?other sobriety ?band}:?sobriety
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self) {@self acquaintance ?other})
   (effects (feel-conduct ?other sobriety ?sobriety)))
 
 (reflex {?other class-situation ?class}:?class-situation
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self) {@self acquaintance ?other})
   (effects (feel-class ?other ?class-situation)))
 
 (reflex {?other wealth ?}:?wealth
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self) {@self acquaintance ?other})
   (effects (feel-fortune ?other ?wealth)))
 
 (reflex {?other prestige ?}:?prestige
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self) {@self acquaintance ?other})
   (effects
     (feel-fortune ?other ?prestige)
@@ -42,11 +48,13 @@
 
 (reflex {?other attractiveness ?}:?attractiveness
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self) {@self acquaintance ?other})
   (effects (feel-attraction ?other ?attractiveness)))
 
 (reflex {?other friend ?companion}:?friend
   (on born)
+  (answer half-hourly)
   (belief (neq ?other @self) (neq ?companion @self)
           {@self acquaintance ?other})
   (effects (feel-company ?other ?companion ?friend)))
