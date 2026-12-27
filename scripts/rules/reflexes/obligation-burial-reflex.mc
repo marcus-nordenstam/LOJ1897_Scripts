@@ -8,7 +8,7 @@
 (reflex {?corpse condition dead}:?death
   (lint-waive reflex-duplicate-pattern)
   (role ?office ^priest {@self job ?office}:?job
-    (belief {?corpse internment unburied}
+    (belief (substantial (any <unburied ?corpse>))
             (none <obliged-to-bury @self ?corpse ?corpse>))
     (effects
       (begin-belief {@self obligation {@self bury ?corpse} ?corpse /(caused-by ?job)})

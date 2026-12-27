@@ -21,3 +21,7 @@
 
 (define-description <obliged-to-say ?who ?line ?whom ?cause>
   {?who obligation {?who SAY ?line ?whom} ?cause})
+
+; <unburied ?corpse> - ?corpse's body is not yet in the ground.
+(define-description <unburied ?corpse>
+  {?corpse internment unburied})

@@ -15,7 +15,7 @@
   presented witness
   level "Theatres/Demo_Lamplighter.grs"
   startup shot-street-startup
-  inhibit want-convey-driver convey-corpse classify-wealth
+  inhibit classify-wealth
           want-read-mail-driver want-drink-driver idle-go-home-driver sleep-driver want-putter-driver
           feel-charitable-driver want-worship-driver want-attend-guest-driver
           want-eat-out-pub-driver want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
