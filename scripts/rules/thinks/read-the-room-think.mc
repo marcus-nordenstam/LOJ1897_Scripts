@@ -55,17 +55,18 @@
 
 ; (room-strangers ?men) - of ?men, nearest first, the strangers @self finds worth getting to know: none
 ; unless getting acquainted costs him nothing here (impropriety: it is done here, or nothing holds him
-; back), he is getting to know nobody, and he waits on no man's hail back.
+; back) and he waits on no man's hail back. While he is getting to know a man, it is that man alone.
 (define-func room-strangers (?men)
   (bind ?rs-found [])
-  (if (and (= (impropriety get-acquainted) 0.0) (unsubstantial (any {@self get-acquainted ?}))
-           (not (awaiting-acquaintance)))
-      (then
-        (for-each ?rs-other ?men
-          (if (and (neq ?rs-other @self) (unsubstantial (any {@self acquaintance ?rs-other}))
-                   (not (knows-name-job-interests ?rs-other)) (not (acquaint-failed-today ?rs-other))
-                   (not (averse-to ?rs-other)) (not (in-list ?rs-found ?rs-other)))
-              (then (bind ?rs-found (concat ?rs-found [?rs-other])))))))
+  (bind ?rs-now (any {@self get-acquainted ?}))
+  (cond
+    (case (is-belief ?rs-now) (bind ?rs-found [?rs-now.target]))
+    (case (and (= (impropriety get-acquainted) 0.0) (not (awaiting-acquaintance)))
+      (for-each ?rs-other ?men
+        (if (and (neq ?rs-other @self) (unsubstantial (any {@self acquaintance ?rs-other}))
+                 (not (knows-name-job-interests ?rs-other)) (not (acquaint-failed-today ?rs-other))
+                 (not (averse-to ?rs-other)) (not (in-list ?rs-found ?rs-other)))
+            (then (bind ?rs-found (concat ?rs-found [?rs-other])))))))
   ?rs-found)
 
 ; (fancies-in ?talkers) - of the men in @self's talk, those he fancies, desires or craves.

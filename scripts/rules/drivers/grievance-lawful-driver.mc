@@ -26,10 +26,9 @@
     (role ?target <living-human ?target>
       {@self emotion anger ?target}:?grievance
       -{@self report-crime ?target /succ /(caused-by ?grievance)}
-      (belief (initially (or {@self report-crime ?target}
-                             (chance (* k-grievance-rate
-                                        (* 0.5 (* (grievance-drive ?grievance ?target ?prosocial-tilt)
-                                                 (lawful-answer ?target))))))))
+      (chance (* k-grievance-rate
+                 (* 0.5 (* (grievance-drive ?grievance ?target ?prosocial-tilt)
+                          (lawful-answer ?target)))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self report-crime ?target} /(caused-by ?grievance))))))
 
@@ -41,10 +40,9 @@
               {@self prosocial-tilt ?prosocial-tilt}
               -{@self report-crime ?target /succ /(caused-by ?grievance)}
     (belief (believed-alive ?target))
-    (belief (initially (or {@self report-crime ?target}
-                           (chance (* k-grievance-rate
-                                      (* 0.3 (* (grievance-drive ?grievance ?target ?prosocial-tilt)
-                                               (lawful-answer ?target))))))))
+    (chance (* k-grievance-rate
+               (* 0.3 (* (grievance-drive ?grievance ?target ?prosocial-tilt)
+                        (lawful-answer ?target)))))
     (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
     (effects (maintain-proposal {@self report-crime ?target} /(caused-by ?grievance)))))
 
@@ -62,9 +60,8 @@
       {@self emotion fear ?target}:?grievance
       -{@self confess-letter ?target /succ /(caused-by ?grievance)}
       (belief (substantial (caused-by ?grievance {@self lover|HAVE-SEX-WITH ? /ever})))
-      (belief (initially (or {@self confess-letter ?target}
-                             (chance (* k-grievance-rate
-                                        (* 0.2 (grievance-drive ?grievance ?target ?prosocial-tilt)))))))
+      (chance (* k-grievance-rate
+                 (* 0.2 (grievance-drive ?grievance ?target ?prosocial-tilt))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
       (effects (maintain-proposal {@self confess-letter ?target} /(caused-by ?grievance))))))
 
@@ -76,8 +73,7 @@
               {@self prosocial-tilt ?prosocial-tilt}
               -{@self confess-letter ?target /succ /(caused-by ?grievance)}
     (belief (believed-alive ?target))
-    (belief (initially (or {@self confess-letter ?target}
-                           (chance (* k-grievance-rate
-                                      (* 0.5 (grievance-drive ?grievance ?target ?prosocial-tilt)))))))
+    (chance (* k-grievance-rate
+               (* 0.5 (grievance-drive ?grievance ?target ?prosocial-tilt))))
     (declare-utility want (* (- 1.0 ?inhibition) 1000.0))
     (effects (maintain-proposal {@self confess-letter ?target} /(caused-by ?grievance)))))

@@ -3,29 +3,27 @@
 ; inside a social activity, where it costs him nothing, while he is free, as he joins it, every twenty
 ; minutes and as a man joins his talk) - a man he is not acquainted with, whose name or work he does
 ; not know, and has not already tried today - is whom @self gets to know
-; (tasks/get-acquainted-task.mc). One at a time: while he is getting to know a man, he goes on
-; with him (drivers/go-on-acquainting-driver.mc) and sets out for nobody else; else he sets out to get to
-; know one the reading found who is still here (acquaint-here): not a man he is averse
-; to (averse-to), nor one another man's hail already holds - his own hail of @self is no other man's.
+; (tasks/get-acquainted-task.mc), one at a time. He sets out to only when he is still here
+; (acquaint-here), no other man's hail already holds him (his own hail of @self is no other man's), and
+; @self holds nobody busy (awaiting-acquaintance); once he has, he goes on while the man is here, still a
+; stranger, no man he is averse to (averse-to), and talking with him or open to his hail.
 ; What he saw is what his own eyes took in; nobody is looked at afresh. Tried today: a man who turned his
 ; hail down (open-to-hail), or one a get-acquainted of his failed with; one only outbid is tried again.
 ; One who turned him down busy owes him a hail back (owe-hail-back, funcs/talk.mc), and while @self holds
-; him busy he reads nobody in the room (awaiting-acquaintance).
+; him busy he reads nobody in the room.
 ; ----------------------------------------------------------------------------
 
 (driver get-acquainted-driver
-  (cooldown 1 d try-until-succ)
   (belief {@self age ?age}
     (role ?other (bb-read-keys @self bbk-room-stranger)
                  (acquaint-here ?other)
-                 -{@self acquaintance ?other}
                  (not (knows-name-job-interests ?other))
                  (not (acquaint-failed-today ?other))
-                 (not (awaiting-acquaintance))
-                 (unsubstantial (sync-read hail ?other))
                  (or (in-same-talk @self ?other) (open-to-hail ?other))
-      (belief (unsubstantial (any {@self get-acquainted ?})) (may-talk-with ?age ?other)
-              (not (averse-to ?other)))
+                 (initially -{@self acquaintance ?other})
+                 (initially (not (awaiting-acquaintance)))
+                 (initially (unsubstantial (sync-read hail ?other)))
+      (belief (not (averse-to ?other)) (initially (may-talk-with ?age ?other)))
       (declare-utility want (below tell-gossip))
       (effects (maintain-proposal {@self get-acquainted ?other} /quit-trying-on-fail
                                   /(cost (pursuit-cost ?other)))))))
