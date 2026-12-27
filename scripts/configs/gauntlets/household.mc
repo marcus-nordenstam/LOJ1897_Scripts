@@ -107,6 +107,14 @@
         (expect (= (household-of ?baby) (household-of ?mother)) "household: the child is not in hers")
         (expect (= (household-home-address ?baby) (household-home-address ?mother)) "household: the child lives elsewhere"))))
 
+; The newborn sleeps where it is laid, and walks nowhere to do it.
+(define-func household-newborn-sleeps-validate ()
+  (bind ?baby (household-newborn (setup-cast mother)))
+  (if (substantial ?baby)
+      (then
+        (expect (> (acts ?baby SLEEP succ) 0) "household: the newborn never slept")
+        (expect (= (acts ?baby WALK started) 0) "household: the newborn walked"))))
+
 (define-func household-real-validate ()
   (household-homes-validate)
   (household-birth-validate))
@@ -116,6 +124,7 @@
   (setup-cast bride): ?bride
   (household-homes-validate)
   (household-birth-validate)
+  (household-newborn-sleeps-validate)
   (expect (> (acts ?groom wed succ) 0) "household: the groom never wed")
   (expect (= (household-of ?bride) (household-of ?groom)) "household: the bride is not in his household")
   (expect (= (household-home-address ?bride) (household-home-address ?groom)) "household: the bride lives elsewhere")

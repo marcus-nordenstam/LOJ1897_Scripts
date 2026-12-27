@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; SLEEP (action) - the sleep act of the FATIGUE / REST aspect, proposed by go-to-bed
-; (tasks/go-to-bed-task.mc) in a bedroom.
+; (tasks/go-to-bed-task.mc) in a bedroom, and for a small child where he is (drivers/small-child-driver.mc).
 ; ----------------------------------------------------------------------------
 
 ; The act computes its NATURAL duration from the sleeper's own body (sleep-duration-min,

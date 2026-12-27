@@ -1,7 +1,6 @@
 ; ----------------------------------------------------------------------------
-; set-mealtimes ?household - say when the home's meals are held aloud at home, so the household
-; hears and adopts them, then hold them herself: each meal an occasion held at the home on the
-; hours tables/household-meals.mc gives it. Proposed by the set-mealtimes driver
+; set-mealtimes ?household - say aloud at home when its meals are held, so the household hears and adopts
+; the hours its cook decided (thinks/settle-mealtimes-think.mc). Proposed by the set-mealtimes driver
 ; (drivers/household-driver.mc).
 ; ----------------------------------------------------------------------------
 
@@ -23,11 +22,5 @@
                                                           {?lunch held-on ?lunch-hours}
                                                           {?supper held-on ?supper-hours}) _}}))))
       (try
-        (role ?meal ^meal {?meal venue ?home}
-          (belief {@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /(caused-by ?set-mealtimes)}
-                  -{?meal held-on ?}
-            (effects (begin-belief {?meal held-on (meal-hours (kind ?meal))})))))
-      (try
         (belief {@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /(caused-by ?set-mealtimes)}
-          (belief (meal-known supper ?home))
           (effects (set-outcome ?set-mealtimes /succ)))))))

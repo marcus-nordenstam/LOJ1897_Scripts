@@ -39,10 +39,9 @@
     (effects (maintain-proposal {@self rest ?home} /quit-trying-on-fail))))
 
 ; ----------------------------------------------------------------------------
-; set-mealtimes-driver - the one who cooks for the household fixes its meal hours while he does
-; not know when the home's supper is held: he proposes the set-mealtimes task
-; (tasks/set-mealtimes-task.mc), which says the hours aloud to the household and then holds them
-; himself. A member who does not know them asks the cook (thinks/wonder-mealtimes-think.mc).
+; set-mealtimes-driver - the one who cooks for the household tells it the meal hours he decided, once: he
+; proposes the set-mealtimes task (tasks/set-mealtimes-task.mc), which says them aloud at home. A
+; member who does not know them asks the cook (thinks/wonder-mealtimes-think.mc).
 ; ----------------------------------------------------------------------------
 
 
@@ -51,7 +50,8 @@
 
   (role ?household ^household {?household cook @self}
     (role ?home {@self home ?home}
-      (role -?supper ^supper {?supper venue ?home} {?supper held-on ?})
+      (belief (meal-known supper ?home)
+              -{@self set-mealtimes ?household /succ /ever})
       (declare-utility want)
       (effects (maintain-proposal {@self set-mealtimes ?household})))))
 
