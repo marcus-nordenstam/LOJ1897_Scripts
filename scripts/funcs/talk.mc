@@ -75,28 +75,28 @@
 ; authority-opening <job kind>)) is answered by it. A (formulaic ..) quotes its args, so the office
 ; is read off the opening first.
 (define-func hail-response (?opening)
-  (bind (answered-by ?opening) ?response)
+  (bind ?response (answered-by ?opening))
   (if (matches ?opening (formulaic authority-opening ?..))
-      (then (bind (nth k-formulaic-office-field ?opening) ?office)
+      (then (bind ?office (nth k-formulaic-office-field ?opening))
             (formulaic /reply ?response ?office))
       (else (formulaic /reply ?response))))
 
 ; (any-happened-since ?events ?since) - one of the events in the list ?events came since ?since.
 (define-func any-happened-since (?events ?since)
-  (bind @false ?found)
+  (bind ?found @false)
   (for-each ?one ?events
     (if (happened-since ?one ?since)
         (then
-          (bind @true ?found)
+          (bind ?found @true)
           (break))))
   ?found)
 
 ; (what-talk ?participant) - the talk whose board holds ?participant, or @nothing. A
 ; man takes part in one talk at a time.
 (define-func what-talk (?participant)
-  (bind @nothing ?talk)
+  (bind ?talk @nothing)
   (for-each ?one (bb-public-every ? bbk-roster ?participant)
-    (bind ?one ?talk)
+    (bind ?talk ?one)
     (break))
   ?talk)
 
@@ -131,18 +131,18 @@
 ; talk its speaker or its audience is in, or the talk a hail of the speaker's on the audience is made in.
 ; The host keeps the player's view of the talk it answers.
 (define-func /said-in said-in (?line)
-  (bind ?line.subject ?speaker)
-  (bind ?line.auxiliary ?audience)
-  (bind @nothing ?found)
+  (bind ?speaker ?line.subject)
+  (bind ?audience ?line.auxiliary)
+  (bind ?found @nothing)
   (if (and (is-object ?audience) (is-a ?audience talk))
-      (then (bind (logged-in ?audience ?line) ?found)))
+      (then (bind ?found (logged-in ?audience ?line))))
   (if (unsubstantial ?found)
-      (then (bind (logged-in (what-talk ?speaker) ?line) ?found)))
+      (then (bind ?found (logged-in (what-talk ?speaker) ?line))))
   (if (and (unsubstantial ?found) (is-object ?audience) (is-a ?audience human))
       (then
-        (bind (logged-in (what-talk ?audience) ?line) ?found)
+        (bind ?found (logged-in (what-talk ?audience) ?line))
         (if (unsubstantial ?found)
-            (then (bind (logged-in (hail-talk ?speaker ?audience) ?line) ?found)))))
+            (then (bind ?found (logged-in (hail-talk ?speaker ?audience) ?line))))))
   ?found)
 
 ; (what-talk-has-line ?audience ?replied) - the talk a line @self says to ?audience goes into: the one the line
@@ -150,26 +150,25 @@
 ; ?audience's hail of @self stands in; else the one ?audience is in; else @nothing - a broadcast,
 ; or a line to a man in no talk.
 (define-func what-talk-has-line (?audience ?replied)
-  (bind @nothing ?talk)
+  (bind ?talk @nothing)
   (if (is-belief ?replied)
-      (then (bind (said-in ?replied) ?talk)))
+      (then (bind ?talk (said-in ?replied))))
   (if (and (unsubstantial ?talk) (substantial ?audience))
       (then
-        (bind (cond (case (is-a ?audience talk) ?audience)
-                    (case (substantial (hail-talk ?audience @self)) (hail-talk ?audience @self))
-                    (else (what-talk ?audience)))
-              ?talk)))
+        (bind ?talk (cond (case (is-a ?audience talk) ?audience)
+                          (case (substantial (hail-talk ?audience @self)) (hail-talk ?audience @self))
+                          (else (what-talk ?audience))))))
   ?talk)
 
 ; (hail-talk ?hailer ?hailed) - the talk whose board holds ?hailer's hail of ?hailed (bbk-hail), as
 ; @self knows it, or @nothing: a hail of @self by the opening he heard, any other only in a talk he
 ; already knows - the one his own hail was made in, or one he is in.
 (define-func hail-talk (?hailer ?hailed)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each ?talk (cond (case (eq ?hailed @self) (bb-public-every ? bbk-hail @self))
                         (else (bb-public-every ? bbk-hail ?hailed /known)))
     (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed /hailer) ?hailer)
-        (then (bind ?talk ?found) (break))))
+        (then (bind ?found ?talk) (break))))
   ?found)
 
 ; (talk-with ?partner) - the talk @self and ?partner talk in: the one both are in, else the one a hail
@@ -186,24 +185,24 @@
 ; (hail-state ?hailer ?hailed) - the state of ?hailer's hail of ?hailed: hailed, taken or turned-down,
 ; or @nothing when none stands.
 (define-func hail-state (?hailer ?hailed)
-  (bind (hail-talk ?hailer ?hailed) ?talk)
+  (bind ?talk (hail-talk ?hailer ?hailed))
   (cond (case (unsubstantial ?talk) @nothing)
         (else (bb-public-read-rec ?talk bbk-hail ?hailed /state))))
 
 ; (set-hail-state ?hailer ?state) - @self answers ?hailer's hail of him: its record says ?state, taken
 ; or turned-down. A hail that no longer stands has no record to answer.
 (define-func set-hail-state (?hailer ?state)
-  (bind (hail-talk ?hailer @self) ?talk)
+  (bind ?talk (hail-talk ?hailer @self))
   (if (substantial ?talk)
       (then (bb-public-write-rec ?talk bbk-hail @self /(state ?state)))))
 
 ; (hail-line ?hailer ?hailed) - the opening ?hailer hailed ?hailed with, as @self holds it, or
 ; @nothing when no hail of his stands or @self did not hear it.
 (define-func hail-line (?hailer ?hailed)
-  (bind (hail-talk ?hailer ?hailed) ?talk)
-  (bind @nothing ?line)
+  (bind ?talk (hail-talk ?hailer ?hailed))
+  (bind ?line @nothing)
   (if (substantial ?talk)
-      (then (bind (bb-public-read-rec ?talk bbk-hail ?hailed /line) ?line)))
+      (then (bind ?line (bb-public-read-rec ?talk bbk-hail ?hailed /line))))
   (flip (is-belief ?line) ?line @nothing))
 
 ; (hailed-in ?talk) - @self is hailed in ?talk and has not answered.
@@ -229,20 +228,20 @@
 ; ?partner has taken the hail up: a hail asks for a talk, it never barges into one. What the line is
 ; decides it, never what it is worth.
 (define-func hail-opening (?partner)
-  (bind (formulaic greeting-opening) ?opening)
-  (bind @nothing ?give)
-  (bind @false ?urgent)
+  (bind ?opening (formulaic greeting-opening))
+  (bind ?give @nothing)
+  (bind ?urgent @false)
   (for-each ?intent (every <intends-to-say @self ? ?partner>:@o)
-    (bind ?intent.target ?act)
-    (bind ?act.target ?line)
+    (bind ?act ?intent.target)
+    (bind ?line ?act.target)
     (if (and (not (hail-own-intent ?intent)) (urgent-line ?line))
-        (then (bind @true ?urgent)))
+        (then (bind ?urgent @true)))
     (if (matches ?line (formulaic gift-offer))
-        (then (bind gift-opening ?give)))
+        (then (bind ?give gift-opening)))
     (if (matches ?line (formulaic payment-offer))
-        (then (bind payment-opening ?give))))
+        (then (bind ?give payment-opening))))
   (cond (case ?urgent
-          (bind (vocative ?partner) ?called)
+          (bind ?called (vocative ?partner))
           (formulaic urgent-opening ?called))
         (case (substantial ?give) (formulaic /opener ?give))
         (else ?opening)))
@@ -251,15 +250,15 @@
 ; concepts.mon), or names a man or thing by one, "a body": news that those close to whom it befell must
 ; hear now - a death.
 (define-func urgent-line (?msg)
-  (bind @false ?urgent)
+  (bind ?urgent @false)
   (for-each ?fact (concat (said-content-relations ?msg) (described-content-relations ?msg))
     (if (and (is-kind ?fact.target) (has-flag ?fact.target urgent))
-        (then (bind @true ?urgent) (break))))
+        (then (bind ?urgent @true) (break))))
   ?urgent)
 
 ; (clear-hail ?hailed) - @self's hail of ?hailed is over: its record goes.
 (define-func clear-hail (?hailed)
-  (bind (hail-talk @self ?hailed) ?talk)
+  (bind ?talk (hail-talk @self ?hailed))
   (if (substantial ?talk)
       (then (bb-public-clear-rec ?talk bbk-hail ?hailed))))
 
@@ -295,7 +294,7 @@
 
 ; (replied-to ?msg) - the line the message ?msg replies to, as it carries it, or @nothing.
 (define-func replied-to (?msg)
-  (bind (msg-rider ?msg /reply-to) ?replied)
+  (bind ?replied (msg-rider ?msg /reply-to))
   (flip (is-belief ?replied) ?replied @nothing))
 
 ; (replied-line ?line) - the line the line ?line replies to, as its message carries it, or @nothing.
@@ -306,7 +305,7 @@
 ; takes, or it takes none - a broadcast, or a hail's opening to a man no talk reaches, the one line
 ; such a man is said (drivers/say-driver.mc).
 (define-func my-turn (?audience)
-  (bind (what-talk-has-line ?audience @nothing) ?board)
+  (bind ?board (what-talk-has-line ?audience @nothing))
   (cond (case (unsubstantial ?board) @true)
         (else (holds-turn ?board))))
 
@@ -341,13 +340,13 @@
   (- k-pursuit-value (pursuit-left ?partner k-pursuit-value)))
 
 (define-func pursuit-left (?partner ?base)
-  (bind (/ ?base (+ 1.0 (* k-partner-busy-weight (partner-claims ?partner)))) ?appeal)
-  (bind (any /most-substantial {? participant @self /past /most-recent}) ?left)
-  (bind @nothing ?parted)
+  (bind ?appeal (/ ?base (+ 1.0 (* k-partner-busy-weight (partner-claims ?partner)))))
+  (bind ?left (any /most-substantial {? participant @self /past /most-recent}))
+  (bind ?parted @nothing)
   (if (is-belief ?left)
-      (then (bind ?left.subject ?left-talk)
+      (then (bind ?left-talk ?left.subject)
             (if (substantial (any <ever-in-talk ?left-talk ?partner>))
-                (then (bind ?left ?parted)))))
+                (then (bind ?parted ?left)))))
   (cond (case (is-belief ?parted)
               (* ?appeal (clamp (/ (+ /float (elapsed /minutes ?parted) 0) k-partner-refresh-minutes) k-partner-fresh-floor 1.0)))
         (else ?appeal)))
@@ -356,10 +355,10 @@
 ; is in that is not @self's. Hails are not counted: two men hailing one would each lower the other's utility
 ; of pursuing him the moment the other hailed, and they would take turns hailing him every second.
 (define-func partner-claims (?partner)
-  (bind 0.0 ?claims)
-  (bind (what-talk ?partner) ?theirs)
+  (bind ?claims 0.0)
+  (bind ?theirs (what-talk ?partner))
   (if (and (substantial ?theirs) (not (in-talk @self ?theirs)))
-      (then (bind (+ /float (count (talk-participants ?theirs)) -1) ?claims)))
+      (then (bind ?claims (+ /float (count (talk-participants ?theirs)) -1))))
   ?claims)
 
 ; (add-hailed-participant ?partner ?take-up) - @self takes ?partner's standing hail up by ?take-up: he holds his
@@ -367,10 +366,9 @@
 ; turn-down of his own by ?partner is forgotten. @false when the hail no longer stands - it has ended
 ; and taken its record with it - or the talk seats no one more and ?partner is not on it.
 (define-func add-hailed-participant (?partner ?take-up)
-  (bind (hail-talk ?partner @self) ?talk)
-  (bind (and (substantial ?talk) (hailed-in ?talk)
-             (seat-for ?talk ?partner))
-        ?seated)
+  (bind ?talk (hail-talk ?partner @self))
+  (bind ?seated (and (substantial ?talk) (hailed-in ?talk)
+                     (seat-for ?talk ?partner)))
   (if ?seated
       (then (add-participant ?talk ?take-up)))
   ?seated)
@@ -381,10 +379,10 @@
 
 ; (hail-taken ?hailer ?hailed) - ?hailed answered ?hailer's hail, or hails him back in the talk it stands in.
 (define-func hail-taken (?hailer ?hailed)
-  (bind (hail-state ?hailer ?hailed) ?state)
+  (bind ?state (hail-state ?hailer ?hailed))
   (cond (case (eq ?state taken) @true)
         (case (neq ?state hailed) @false)
-        (else (bind (hail-state ?hailed ?hailer) ?back)
+        (else (bind ?back (hail-state ?hailed ?hailer))
               (and (or (eq ?back hailed) (eq ?back taken))
                    (eq (hail-talk ?hailed ?hailer) (hail-talk ?hailer ?hailed))))))
 
@@ -415,10 +413,10 @@
 ; the others in it and ?partner, whom he joins it with, as he knows where each is - the room, almost
 ; always, indoors; the house when they stand in two of its rooms.
 (define-func talk-venue (?talk ?partner)
-  (bind (spatial @self space) ?tv-space)
+  (bind ?tv-space (spatial @self space))
   (repeat k-talk-venue-climb
     (if (and (substantial ?tv-space) (not (holds-talkers ?tv-space ?talk ?partner)))
-        (then (bind (space-above ?tv-space) ?tv-space))))
+        (then (bind ?tv-space (space-above ?tv-space)))))
   ?tv-space)
 
 ; How many spaces up from his own the venue of a talk he joins is sought: room, unit, building, out of doors.
@@ -426,10 +424,10 @@
 
 ; (holds-talkers ?space ?talk ?partner) - ?partner and every participant of ?talk are within ?space.
 (define-func holds-talkers (?space ?talk ?partner)
-  (bind (within-venue ?partner ?space) ?ht-holds)
+  (bind ?ht-holds (within-venue ?partner ?space))
   (for-each ?ht-participant (talk-participants ?talk)
     (if (not (within-venue ?ht-participant ?space))
-        (then (bind @false ?ht-holds) (break))))
+        (then (bind ?ht-holds @false) (break))))
   ?ht-holds)
 
 ; (space-above ?space) - the space ?space lies within: a room's unit or building, a unit's building, a
@@ -443,7 +441,7 @@
 ; occasion or shift a talk was begun in (note-talk-within), the wedding or shift a meal at a table was
 ; begun in (make-meal, funcs/table-meals.mc), or @nothing.
 (define-func started-within (?activity)
-  (bind (any /most-substantial {?activity occasion ?}) ?within)
+  (bind ?within (any /most-substantial {?activity occasion ?}))
   (flip (is-belief ?within) ?within.target @nothing))
 
 ; (note-talk-within ?talk ?within) - ?talk comes into @self's mind by his hail or his taking one up,
@@ -477,7 +475,7 @@
 ; not: a goodbye that fails holds nobody in a talk. One interrupted was dropped before its line, its
 ; leaving now another act's, and is no leave taken.
 (define-func took-leave-of (?talk)
-  (bind (any /most-substantial {?talk participant @self}) ?tl-part)
+  (bind ?tl-part (any /most-substantial {?talk participant @self}))
   (and (is-belief ?tl-part)
        (or (substantial (any {@self say-goodbye ?talk ? /succ /past} (where (happened-since @o ?tl-part))))
            (substantial (any {@self say-goodbye ?talk ? /fail /past} (where (happened-since @o ?tl-part)))))))
@@ -487,7 +485,7 @@
 ; on his way there - else ?for, the act it is the first step of; @nothing when he leaves for nothing in
 ; particular.
 (define-func leave-purpose (?say-goodbye ?for)
-  (bind (caused-by /recurse ?say-goodbye {@self intent ?}) ?lp-intent)
+  (bind ?lp-intent (caused-by /recurse ?say-goodbye {@self intent ?}))
   (cond (case (unsubstantial ?for) @nothing)
         (case (is-belief ?lp-intent) ?lp-intent.target)
         (else ?for)))
@@ -496,31 +494,31 @@
 ; what he leaves to do (leave-purpose); else a rebuff when one in it is one he is averse to (averse-in);
 ; else a plain goodbye.
 (define-func leave-line (?say-goodbye ?for ?talk)
-  (bind (leave-purpose ?say-goodbye ?for) ?ll-purpose)
-  (bind @nothing ?ll-business)
+  (bind ?ll-purpose (leave-purpose ?say-goodbye ?for))
+  (bind ?ll-business @nothing)
   (if (substantial ?ll-purpose)
-      (then (bind (under-way ?ll-purpose) ?ll-business)))
+      (then (bind ?ll-business (under-way ?ll-purpose))))
   (cond (case (substantial ?ll-business) (formulaic excused-leave-taking ?ll-business))
         (case (averse-in ?talk) (formulaic rebuff-leave-taking))
         (else (formulaic bye-leave-taking))))
 
 ; (averse-in ?talk) - another participant of ?talk is one @self is averse to (averse-to, funcs/friendship.mc).
 (define-func averse-in (?talk)
-  (bind @false ?averse)
+  (bind ?averse @false)
   (for-each ?participant (talk-participants ?talk)
     (if (and (neq ?participant @self) (averse-to ?participant))
-        (then (bind @true ?averse) (break))))
+        (then (bind ?averse @true) (break))))
   ?averse)
 
 ; (left-for ?talk) - the purpose @self took his leave of ?talk for, by a goodbye naming it, while it
 ; still runs, else @nothing: he is held to it, and nothing takes him back into that talk until it is
 ; done or has failed.
 (define-func left-for (?talk)
-  (bind @nothing ?lf-pending)
+  (bind ?lf-pending @nothing)
   (for-each ?say-goodbye (every {@self say-goodbye ?talk ? /succ /ever})
-    (bind (leave-purpose ?say-goodbye ?say-goodbye.auxiliary) ?lf-purpose)
+    (bind ?lf-purpose (leave-purpose ?say-goodbye ?say-goodbye.auxiliary))
     (if (and (substantial ?lf-purpose) (business-runs ?lf-purpose ?say-goodbye))
-        (then (bind ?lf-purpose ?lf-pending) (break))))
+        (then (bind ?lf-pending ?lf-purpose) (break))))
   ?lf-pending)
 
 ; (busy-reason ?msg) - what the line ?msg gives as its speaker's business: the act a refusal, an
@@ -538,7 +536,7 @@
 
 ; (named-business ?msg) - the act the busy line ?msg names, or @nothing.
 (define-func named-business (?msg)
-  (bind (busy-reason ?msg) ?business)
+  (bind ?business (busy-reason ?msg))
   (flip (is-content-relation ?business) ?business @nothing))
 
 ; (business-runs ?business ?named-by) - the business of @self's own that the act content relation ?business, named
@@ -549,10 +547,10 @@
 ; same act wanted again is new business ("I must go home" is done when he is home). An intent is a goal,
 ; never business: only an act runs.
 (define-func business-runs (?business ?named-by)
-  (bind ?business.label ?label)
-  (bind (act-field ?business.target) ?target)
-  (bind (act-field ?business.auxiliary) ?aux)
-  (bind (substantial (start-time ?business)) ?begun)
+  (bind ?label ?business.label)
+  (bind ?target (act-field ?business.target))
+  (bind ?aux (act-field ?business.auxiliary))
+  (bind ?begun (substantial (start-time ?business)))
   (or (and (eq ?label hail) (in-same-talk @self ?target))
       (and (eq ?label SAY) (is-object ?aux) (in-same-talk @self ?aux))
       (and ?begun
@@ -588,7 +586,7 @@
 
 ; (owed-for-what-runs ?owed) - the hail @self owes by ?owed answers a busy line whose business still runs.
 (define-func owed-for-what-runs (?owed)
-  (bind (caused-by ?owed {@self SAY ? ? /ever}) ?line)
+  (bind ?line (caused-by ?owed {@self SAY ? ? /ever}))
   (and (is-belief ?line) (business-runs (named-business ?line.target) ?line)))
 
 ; (holds-busy ?man) - @self holds ?man busy ({?man busy ?line}) and he does not look free of it
@@ -603,7 +601,7 @@
 ; (errand-told), and one whose hail came back to him, owing him (returns-call). Leaving a talk owes
 ; nothing more: whatever else its men had to say, they had the talk to say it in.
 (define-func owe-hail-back (?SAY ?audience)
-  (bind (flip (is-a ?audience talk) (talk-participants ?audience) [?audience]) ?owed)
+  (bind ?owed (flip (is-a ?audience talk) (talk-participants ?audience) [?audience]))
   (for-each ?man ?owed
     (if (and (neq ?man @self) (not (averse-to ?man)) (left-owed ?audience ?man)
              (not (errand-told ?SAY ?man)) (not (returns-call ?SAY ?man))
@@ -614,12 +612,11 @@
 
 ; (business-with ?SAY ?man) - the business the busy line ?SAY names is done to ?man.
 (define-func business-with (?SAY ?man)
-  (bind (named-business ?SAY.target) ?bw-business)
-  (bind @false ?bw-with)
+  (bind ?bw-business (named-business ?SAY.target))
+  (bind ?bw-with @false)
   (if (is-content-relation ?bw-business)
-      (then (bind (or (same-object (act-field ?bw-business.target) ?man)
-                      (same-object (act-field ?bw-business.auxiliary) ?man))
-                  ?bw-with)))
+      (then (bind ?bw-with (or (same-object (act-field ?bw-business.target) ?man)
+                               (same-object (act-field ?bw-business.auxiliary) ?man)))))
   ?bw-with)
 
 ; (left-owed ?audience ?man) - ?man, told by @self's busy line to ?audience that he is busy, is owed a
@@ -631,18 +628,18 @@
 
 ; (reply-owed-in ?talk ?man) - the record of a line ?man said to @self in ?talk says he owes it a reply.
 (define-func reply-owed-in (?talk ?man)
-  (bind @false ?owed)
+  (bind ?owed @false)
   (for-each ?line (bb-public-read-keys ?talk bbk-line /(reply owed))
     (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self))
-        (then (bind @true ?owed) (break))))
+        (then (bind ?owed @true) (break))))
   ?owed)
 
 ; (errand-told ?SAY ?man) - what ?man wanted of @self was said before the busy line ?SAY turned it
 ; down: ?SAY refuses a thing ?man offered him, or the talk it was said in was opened by ?man's hail of
 ; @self stating its purpose - news said as the opening, or a give - so no hail back is owed for it.
 (define-func errand-told (?SAY ?man)
-  (bind (said-in ?SAY) ?talk)
-  (bind (matches ?SAY.target (formulaic offer-refusal ?..)) ?told)
+  (bind ?talk (said-in ?SAY))
+  (bind ?told (matches ?SAY.target (formulaic offer-refusal ?..)))
   (if (and (not ?told) (substantial ?talk))
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
@@ -650,17 +647,17 @@
                    (matches ?line.target (formulaic opening-phrase ?..))
                    (or (not (empty (said-content-relations ?line.target)))
                        (matches ?line.target (formulaic give-opening ?..))))
-              (then (bind @true ?told) (break))))))
+              (then (bind ?told @true) (break))))))
   ?told)
 
 ; (returns-call ?SAY ?man) - the hail the busy line ?SAY turns down was ?man coming back to @self: the
 ; busy hold @self had of him, for a line of his naming his business, ended with that hail's opening. What
 ; ?man came for is what @self wanted of him, his own errand, so turning him down owes him nothing.
 (define-func returns-call (?SAY ?man)
-  (bind (replied-line ?SAY) ?opening)
-  (bind (any /most-substantial {?man busy ? /past /most-recent}) ?busy)
+  (bind ?opening (replied-line ?SAY))
+  (bind ?busy (any /most-substantial {?man busy ? /past /most-recent}))
   (if (and (is-belief ?opening) (is-belief ?busy))
-      (then (bind ?busy.target ?line)
+      (then (bind ?line ?busy.target)
             (and (is-belief ?line) (is-content-relation (named-business ?line.target))
                  (>= (end-time ?busy) (start-time ?opening))))
       (else @false)))
@@ -668,7 +665,7 @@
 ; (turns-down-hail-of-mine ?msg) - the line ?msg turns down a hail of @self's: a refusal or a rebuff
 ; said in reply to his opening.
 (define-func turns-down-hail-of-mine (?msg)
-  (bind (replied-to ?msg) ?opening)
+  (bind ?opening (replied-to ?msg))
   (and (is-belief ?opening) (eq ?opening.subject @self)
        (matches ?opening.target (formulaic opening-phrase ?..))
        (or (matches ?msg (formulaic opening-refusal ?..)) (matches ?msg (formulaic rebuff ?..)))))
@@ -685,10 +682,10 @@
 
 ; (other-participant-in ?talk) - a participant besides @self is in ?talk.
 (define-func other-participant-in (?talk)
-  (bind @false ?still)
+  (bind ?still @false)
   (for-each ?participant (talk-participants ?talk)
     (if (neq ?participant @self)
-        (then (bind @true ?still) (break))))
+        (then (bind ?still @true) (break))))
   ?still)
 
 ; (talk-crowded ?talk) - ?talk holds k-talk-crowded-size participants or more.
@@ -706,13 +703,13 @@
 
 ; (room-with ?partner) - @self is in no talk, or in one with a seat for ?partner.
 (define-func room-with (?partner)
-  (bind (what-talk @self) ?talk)
+  (bind ?talk (what-talk @self))
   (or (unsubstantial ?talk) (seat-for ?talk ?partner)))
 
 ; (hail-answerable ?partner) - a hail of @self's could be answered by ?partner: he is not in a talk
 ; with him already, ?partner is conscious to hear it, and his talk, if he is in one, has a seat for @self.
 (define-func hail-answerable (?partner)
-  (bind (what-talk ?partner) ?theirs)
+  (bind ?theirs (what-talk ?partner))
   (and (not (in-same-talk @self ?partner))
        (unsubstantial (any <dead ?partner>))
        (unsubstantial (any <asleep ?partner>))
@@ -722,7 +719,7 @@
 ; (small-child ?man) - ?man is younger than small-child-years, as @self knows his age, or an infant as he
 ; sees him (age-band, seen by anyone).
 (define-func small-child (?man)
-  (bind (any /most-substantial {?man age ?}) ?age)
+  (bind ?age (any /most-substantial {?man age ?}))
   (or (and (is-belief ?age) (< ?age.target k-small-child-years))
       (substantial (any <an-infant ?man>))))
 
@@ -730,35 +727,35 @@
 ; two in it together no more, or his last hail of him that failed, turned down or never answered,
 ; whichever ended later; @nothing when they never parted.
 (define-func last-parting (?partner)
-  (bind @nothing ?parting)
-  (bind (any /most-substantial {@self hail ?partner /fail /past /most-recent}) ?hail)
-  (if (is-belief ?hail) (then (bind ?hail ?parting)))
-  (bind (any /most-substantial {? participant ?partner /past /most-recent}) ?his)
+  (bind ?parting @nothing)
+  (bind ?hail (any /most-substantial {@self hail ?partner /fail /past /most-recent}))
+  (if (is-belief ?hail) (then (bind ?parting ?hail)))
+  (bind ?his (any /most-substantial {? participant ?partner /past /most-recent}))
   (if (is-belief ?his)
       (then
-        (bind ?his.subject ?talk)
-        (bind (any /most-substantial <last-talk ?talk @self>:@o) ?mine)
+        (bind ?talk ?his.subject)
+        (bind ?mine (any /most-substantial <last-talk ?talk @self>:@o))
         (if (is-belief ?mine)
             (then
-              (bind ?his ?left)
+              (bind ?left ?his)
               (if (and (unsubstantial (any {?talk participant @self})) (happened-since ?his ?mine))
-                  (then (bind ?mine ?left)))
+                  (then (bind ?left ?mine)))
               (if (or (unsubstantial ?parting) (happened-since ?left ?parting))
-                  (then (bind ?left ?parting)))))))
+                  (then (bind ?parting ?left)))))))
   ?parting)
 
 ; (new-reason-to-hail ?intent ?partner) - @self has a reason to hail ?partner that their last parting did
 ; not leave unanswered: ?intent, the line he means to say to him, came after it or in its second, or they
 ; never parted.
 (define-func new-reason-to-hail (?intent ?partner)
-  (bind (last-parting ?partner) ?parting)
+  (bind ?parting (last-parting ?partner))
   (or (unsubstantial ?parting) (happened-since ?intent ?parting)))
 
 ; (open-to-hail ?partner) - @self could hail ?partner once no other hail stands on either man: the hail
 ; could be answered, he is in no talk or in one not crowded, neither is a small child, and @self does
 ; not hold him busy (holds-busy) - unless his hail obliges him, which no business declines.
 (define-func open-to-hail (?partner)
-  (bind (what-talk ?partner) ?theirs)
+  (bind ?theirs (what-talk ?partner))
   (and (hail-answerable ?partner)
        (or (unsubstantial ?theirs) (not (talk-crowded ?theirs)))
        (not (small-child @self))
@@ -798,13 +795,13 @@
 ; (what-reply ?speaker ?said) - the line ?speaker said in reply to the line ?said: the one in the log of
 ; the talk ?said was said in whose message replies to it, or @nothing.
 (define-func what-reply (?speaker ?said)
-  (bind @nothing ?reply)
-  (bind (said-in ?said) ?talk)
+  (bind ?reply @nothing)
+  (bind ?talk (said-in ?said))
   (if (substantial ?talk)
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (and (eq ?line.subject ?speaker) (eq (replied-line ?line) ?said))
-              (then (bind ?line ?reply) (break))))))
+              (then (bind ?reply ?line) (break))))))
   ?reply)
 
 ; (replied ?speaker ?said) - ?speaker has replied to the line ?said.
@@ -814,23 +811,23 @@
 ; (question-answered ?speaker ?asked) - ?speaker has answered the question ?asked: his reply to it, by its rider, is
 ; a statement - the fact, or "I don't know". A reply that is a question asks back, and leaves it open.
 (define-func question-answered (?speaker ?asked)
-  (bind (what-reply ?speaker ?asked) ?reply)
+  (bind ?reply (what-reply ?speaker ?asked))
   (and (is-belief ?reply) (not (matches ?reply.target (qs ?..)))))
 
 ; (meant-among ?token) - the men the talk @self is in last named side by side whom ?token, he or she, could
 ; mean: those of them he does not hold to be of the other sex, in the order it named them; [] when it last named one man or
 ; none.
 (define-func meant-among (?token)
-  (bind (what-talk @self) ?ma-talk)
-  (bind (flip (substantial ?ma-talk) (bb-read ?ma-talk bbk-centre) @nothing) ?ma-centre)
-  (bind (cond (case (eq ?token @he) male) (case (eq ?token @she) female) (else @nothing)) ?ma-sex)
-  (bind [] ?ma-among)
+  (bind ?ma-talk (what-talk @self))
+  (bind ?ma-centre (flip (substantial ?ma-talk) (bb-read ?ma-talk bbk-centre) @nothing))
+  (bind ?ma-sex (cond (case (eq ?token @he) male) (case (eq ?token @she) female) (else @nothing)))
+  (bind ?ma-among [])
   (if (is-list ?ma-centre)
       (then
         (for-each ?man ?ma-centre
-          (bind (any /most-substantial {?man gender ?}) ?ma-held)
+          (bind ?ma-held (any /most-substantial {?man gender ?}))
           (if (or (unsubstantial ?ma-sex) (not (is-belief ?ma-held)) (eq ?ma-held.target ?ma-sex))
-              (then (bind (concat ?ma-among [?man]) ?ma-among))))))
+              (then (bind ?ma-among (concat ?ma-among [?man])))))))
   ?ma-among)
 
 ; (what-inquiry ?who ?fact) - the question @self asks ?who about what he wonders, ?fact: what ?who meant by a
@@ -841,19 +838,19 @@
 ; a name men @self holds could be, and who he is, (who-is ?fact @self) - said by his name - of one
 ; none could be.
 (define-func what-inquiry (?who ?fact)
-  (bind (flip (and (is-content-relation ?fact) (eq ?fact.label means)) (meant-among ?fact.target) []) ?wi-among)
-  (bind (count ?wi-among) ?wi-count)
-  (bind @nothing ?wi-last)
-  (bind @nothing ?wi-before)
+  (bind ?wi-among (flip (and (is-content-relation ?fact) (eq ?fact.label means)) (meant-among ?fact.target) []))
+  (bind ?wi-count (count ?wi-among))
+  (bind ?wi-last @nothing)
+  (bind ?wi-before @nothing)
   (for-each ?man ?wi-among
-    (bind ?wi-last ?wi-before)
-    (bind ?man ?wi-last))
+    (bind ?wi-before ?wi-last)
+    (bind ?wi-last ?man))
   (cond (case (> ?wi-count 1) (qs /utterable (which-meant ?fact ?wi-last ?wi-before)))
         (case (and (is-object ?fact) (substantial (held-name ?fact)) (= (held-namesakes ?fact) 0))
               (qs /utterable (who-is ?fact @self)))
         (case (is-object ?fact) (qs /utterable (which ?fact @self)))
         (case (and (is-content-relation ?fact) (unknown (start-time ?fact)))
-              (bind (episode-asked ?fact) ?episode)
+              (bind ?episode (episode-asked ?fact))
               (qs /utterable (when-began (every ?episode) @i @false)))
         (case (is-object (named-whom ?fact)) (qs /utterable (any /most-substantial ?fact).target))
         (else (qs /utterable (any /most-substantial ?fact)))))
@@ -861,16 +858,16 @@
 ; (episode-asked ?fact) - the episode the fact content relation ?fact tells, as a when-question asks it: past, at its
 ; place, at no time.
 (define-func episode-asked (?fact)
-  (bind ?fact.label ?label)
-  (bind (flip (is-object (place-of ?fact)) (place-of ?fact) @nothing) ?place)
+  (bind ?label ?fact.label)
+  (bind ?place (flip (is-object (place-of ?fact)) (place-of ?fact) @nothing))
   {?fact.subject /past ?label ?fact.target /(at ?place)})
 
 ; (asked-in ?question) - what the question func ?question asks after: the content relation of the description its
 ; search takes, what the search it is asked of asks after (when-began's (every {..})), else
 ; its first argument, the man it names.
 (define-func asked-in (?question)
-  (bind (nth 1 ?question) ?asked)
-  (bind (as-content-relation ?question) ?searched)
+  (bind ?asked (nth 1 ?question))
+  (bind ?searched (as-content-relation ?question))
   (cond (case (is-list ?asked) (head ?asked))
         (case (and (not (is-content-relation ?asked)) (not (is-object ?asked)) (not (is-kind ?asked)) (is-content-relation ?searched))
               ?searched)
@@ -886,7 +883,7 @@
 ; wrote that Tom is ailing. Tom who?". A line said in the talk they are in now needs no quoting: the talk
 ; itself says which one.
 (define-func inquiry-in-context (?who ?qs)
-  (bind (naming-line ?who (asked-of ?qs)) ?line)
+  (bind ?line (naming-line ?who (asked-of ?qs)))
   (cond (case (and (is-belief ?line) (not (said-in-our-talk ?line ?who)))
               (set-msg-rider ?qs /(context quote ?who ?line.target)))
         (case (is-object ?line) (set-msg-rider ?qs /(context doc ?line)))
@@ -894,9 +891,9 @@
 
 ; (named-whom ?fact) - the one whose name the fact content relation ?fact is about, {G name ..}, or @nothing.
 (define-func named-whom (?fact)
-  (bind @nothing ?whom)
+  (bind ?whom @nothing)
   (if (and (is-content-relation ?fact) (eq ?fact.label name))
-      (then (bind ?fact.subject ?whom)))
+      (then (bind ?whom ?fact.subject)))
   ?whom)
 
 ; (whom-asked ?asked) - the man a question or a wondering ?asked tells apart: the one asked after
@@ -908,7 +905,7 @@
 ; (said-in-our-talk ?line ?who) - the line ?line @self heard was said in the talk he and ?who are in
 ; now.
 (define-func said-in-our-talk (?line ?who)
-  (bind (shared-talk ?who) ?talk)
+  (bind ?talk (shared-talk ?who))
   (and (substantial ?talk) (eq (said-in ?line) ?talk)))
 
 ; (askable ?who ?fact) - @self may ask ?who for the fact content relation ?fact, or which man ?fact is: he could
@@ -923,7 +920,7 @@
 ; (knows-of ?who ?fact) - @self takes ?who to know of the fact content relation ?fact (knows): who told him of it may
 ; tell him more of it ("when was that?").
 (define-func knows-of (?who ?fact)
-  (bind (cond (case (is-content-relation ?fact) (knows ?who ?fact)) (else @unknown)) ?known)
+  (bind ?known (cond (case (is-content-relation ?fact) (knows ?who ?fact)) (else @unknown)))
   (and (neq ?known @unknown) (neq ?known @false)))
 
 ; (could-ask ?who ?fact) - @self could ask ?who for ?fact now: a man he has met, wherever he is - one
@@ -956,10 +953,10 @@
 
 ; (in-earshot-here) - everyone @self holds to be in his space who is within earshot of him.
 (define-func in-earshot-here ()
-  (bind [] ?heard)
+  (bind ?heard [])
   (for-each ?person (spatial (spatial @self space) contents human)
     (if (in-earshot ?person speech)
-        (then (bind (concat ?heard ?person) ?heard))))
+        (then (bind ?heard (concat ?heard ?person)))))
   ?heard)
 
 ; (reached-by ?audience) - everyone a line @self said to ?audience reached: the man it was said to, the
@@ -987,7 +984,7 @@
 ; fact it says (said-content-relations), a bare answer the fact it fills into the question it answers, a formulaic
 ; what the message it frames says. A question and an "I don't know" say none.
 (define-func set-told (?SAY ?audience)
-  (bind ?SAY.target ?msg)
+  (bind ?msg ?SAY.target)
   (if (or (matches ?msg (formulaic ?..)) (and (matches ?msg (msg ?..)) (not (matches ?msg (msg @unknown)))))
       (then
         (for-each ?fact (said-content-relations ?msg)
@@ -995,25 +992,25 @@
 
 ; (told-all ?msg ?listener) - @self takes ?listener to know every fact the line ?msg says.
 (define-func told-all (?msg ?listener)
-  (bind @true ?told)
+  (bind ?told @true)
   (for-each ?fact (said-content-relations ?msg)
     (if (not (knows ?listener (as-content-relation ?fact)))
-        (then (bind @false ?told) (break))))
+        (then (bind ?told @false) (break))))
   ?told)
 
 ; (what-teller ?belief) - the man whose line first told @self ?belief, or @nothing when no line did.
 (define-func what-teller (?belief)
-  (bind @nothing ?teller)
+  (bind ?teller @nothing)
   (for-each ?source (sources ?belief)
     (if (and (is-belief ?source) (eq ?source.label SAY))
-        (then (bind ?source.subject ?teller) (break))))
+        (then (bind ?teller ?source.subject) (break))))
   ?teller)
 
 ; (told-only-by ?tob-episodes ?tob-asker) - there are ?tob-episodes and ?tob-asker told @self every one of them.
 (define-func told-only-by (?tob-episodes ?tob-asker)
-  (bind (> (count ?tob-episodes) 0) ?tob-all)
+  (bind ?tob-all (> (count ?tob-episodes) 0))
   (for-each ?tob-one ?tob-episodes
-    (if (not (eq (what-teller ?tob-one) ?tob-asker)) (then (bind @false ?tob-all) (break))))
+    (if (not (eq (what-teller ?tob-one) ?tob-asker)) (then (bind ?tob-all @false) (break))))
   ?tob-all)
 
 ; (speakable ?belief) - ?belief is a thing @self can say: a belief he holds, not forgotten, and still
@@ -1032,14 +1029,14 @@
 ; (worthy-for ?belief ?audience) - @self may tell ?belief to someone in ?audience: the man himself,
 ; or any other participant of the talk ?audience.
 (define-func worthy-for (?belief ?audience)
-  (bind @false ?worthy)
+  (bind ?worthy @false)
   (if (is-a ?audience human)
-      (then (bind (speech-worthy ?belief ?audience) ?worthy))
+      (then (bind ?worthy (speech-worthy ?belief ?audience)))
       (else
         (for-each ?part (every {?audience participant ? /pres})
-          (bind ?part.target ?participant)
+          (bind ?participant ?part.target)
           (if (and (neq ?participant @self) (speech-worthy ?belief ?participant))
-              (then (bind @true ?worthy) (break))))))
+              (then (bind ?worthy @true) (break))))))
   ?worthy)
 
 ; (news-for ?listener) - @self's news worth telling ?listener (speech-worthy) that he learned since he
@@ -1047,17 +1044,17 @@
 ; one of its ends, the piece telling earns most first (by-told-worth): what he has to catch up on with
 ; him, and what "What is new?" asks; empty when caught up.
 (define-func news-for (?listener)
-  (bind (last-news-told ?listener) ?told)
-  (bind [] ?worthy)
+  (bind ?told (last-news-told ?listener))
+  (bind ?worthy [])
   (for-each ?news (every {@self news ?})
     (if (and (news-new-for ?news ?told ?listener) (not (in-list ?worthy (twin ?news.target))))
-        (then (bind (concat ?worthy [?news.target]) ?worthy))))
+        (then (bind ?worthy (concat ?worthy [?news.target])))))
   (by-told-worth ?worthy ?listener))
 
 ; (has-news-for ?listener) - news-for ?listener holds anything: the first piece found answers.
 (define-func has-news-for (?listener)
-  (bind (last-news-told ?listener) ?hn-told)
-  (bind (substantial (any {@self news ?} (where (and (news-new-for @o ?hn-told ?listener) (has-told-worth @o.target ?listener))))) ?hn-has)
+  (bind ?hn-told (last-news-told ?listener))
+  (bind ?hn-has (substantial (any {@self news ?} (where (and (news-new-for @o ?hn-told ?listener) (has-told-worth @o.target ?listener))))))
   ?hn-has)
 
 ; (last-news-told ?listener) - @self's last telling of his news to ?listener, unsubstantial when he never
@@ -1086,7 +1083,7 @@
 
 ; (asks-back ?line) - the line ?line is "And you?" said as the reply to a "What is new?" (ask-back).
 (define-func asks-back (?line)
-  (bind (replied-line ?line) ?asked)
+  (bind ?asked (replied-line ?line))
   (and (matches ?line.target (formulaic ask-back-response)) (is-belief ?asked) (news-asked ?asked.target)))
 
 ; (asks-news ?line) - the line ?line asks its hearer his news: "What is new?", or "And you?" asked back.
@@ -1096,64 +1093,64 @@
 ; (news-heard-in-talk ?friend) - @self has heard ?friend's news in the talk he is in now: a hear-news of
 ; him ended /succ after his part in it began.
 (define-func news-heard-in-talk (?friend)
-  (bind (what-talk @self) ?talk)
-  (bind @false ?heard)
+  (bind ?talk (what-talk @self))
+  (bind ?heard @false)
   (if (substantial ?talk)
       (then
-        (bind (any /most-substantial {?talk participant @self}) ?part)
-        (bind (any /most-substantial {@self hear-news ?friend ? /succ /ever /most-recent}) ?hear)
-        (bind (and (is-belief ?part) (is-belief ?hear) (>= (end-time ?hear) (start-time ?part))) ?heard)))
+        (bind ?part (any /most-substantial {?talk participant @self}))
+        (bind ?hear (any /most-substantial {@self hear-news ?friend ? /succ /ever /most-recent}))
+        (bind ?heard (and (is-belief ?part) (is-belief ?hear) (>= (end-time ?hear) (start-time ?part))))))
   ?heard)
 
 ; (told-me-news ?friend) - in the talk @self shares with ?friend, ?friend has answered a "What is new?" of
 ; @self's: two friends who asked each other at once have each told the other.
 (define-func told-me-news (?friend)
-  (bind @false ?tmn-told)
-  (bind (shared-talk ?friend) ?tmn-talk)
+  (bind ?tmn-told @false)
+  (bind ?tmn-talk (shared-talk ?friend))
   (if (substantial ?tmn-talk)
       (then
         (for-each ?tmn-line (bb-public-read-keys ?tmn-talk bbk-line)
           (if (and (eq ?tmn-line.subject @self) (asks-news ?tmn-line)
                    (question-answered ?friend ?tmn-line))
-              (then (bind @true ?tmn-told) (break))))))
+              (then (bind ?tmn-told @true) (break))))))
   ?tmn-told)
 
 ; (asked-back-by ?friend ?heard) - the line ?friend asked @self his news back with, in the talk they are in
 ; now, after @self heard his, ?heard: his "And you?" said as the reply to @self's "What is new?"
 ; (asks-back), which @self's own news is told in answer to; @fail when he has not asked.
 (define-func asked-back-by (?friend ?heard)
-  (bind @fail ?asked)
-  (bind (shared-talk ?friend) ?talk)
+  (bind ?asked @fail)
+  (bind ?talk (shared-talk ?friend))
   (if (substantial ?talk)
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
-          (bind (replied-line ?line) ?mine)
+          (bind ?mine (replied-line ?line))
           (if (and (eq ?line.subject ?friend) (asks-back ?line) (eq ?mine.subject @self)
                    (>= (start-time ?line) (end-time ?heard)))
-              (then (bind ?line ?asked) (break))))))
+              (then (bind ?asked ?line) (break))))))
   ?asked)
 
 ; (by-told-worth ?beliefs ?listener) - the beliefs ?beliefs in the order telling them earns @self
 ; most from ?listener first (told-worth), one that earns nothing included: a costless line is still
 ; said. Beliefs that earn alike keep their order in ?beliefs.
 (define-func by-told-worth (?beliefs ?listener)
-  (bind [] ?ranked)
+  (bind ?ranked [])
   (for-each ?told ?beliefs
-    (bind (concat ?ranked [[?told (told-worth [?told] ?listener)]]) ?ranked))
-  (bind [] ?ordered)
-  (bind @nothing ?ceiling)
+    (bind ?ranked (concat ?ranked [[?told (told-worth [?told] ?listener)]])))
+  (bind ?ordered [])
+  (bind ?ceiling @nothing)
   (for-each ?level ?ranked
-    (bind @nothing ?worth)
+    (bind ?worth @nothing)
     (for-each ?ranked-entry ?ranked
-      (bind (nth 1 ?ranked-entry) ?entry-worth)
+      (bind ?entry-worth (nth 1 ?ranked-entry))
       (if (and (or (unsubstantial ?ceiling) (< ?entry-worth ?ceiling))
                (or (unsubstantial ?worth) (> ?entry-worth ?worth)))
-          (then (bind ?entry-worth ?worth))))
+          (then (bind ?worth ?entry-worth))))
     (if (unsubstantial ?worth) (then (break)))
     (for-each ?ranked-entry ?ranked
       (if (eq (nth 1 ?ranked-entry) ?worth)
-          (then (bind (concat ?ordered (head ?ranked-entry)) ?ordered))))
-    (bind ?worth ?ceiling))
+          (then (bind ?ordered (concat ?ordered (head ?ranked-entry))))))
+    (bind ?ceiling ?worth))
   ?ordered)
 
 ; (gossip-worthy-for ?heard ?audience) - @self may pass the gossip ?heard on to someone in ?audience (a
@@ -1167,16 +1164,16 @@
 ; (gossip-for ?listener) - every piece of gossip @self may pass on to ?listener (gossip-worthy-for),
 ; a bond by one of its ends, the piece telling earns most first (by-told-worth).
 (define-func gossip-for (?listener)
-  (bind [] ?worthy)
+  (bind ?worthy [])
   (for-each ?gossip (every {@self gossip ?})
     (if (and (gossip-worthy-for ?gossip.target ?listener) (not (in-list ?worthy (twin ?gossip.target))))
-        (then (bind (concat ?worthy [?gossip.target]) ?worthy))))
+        (then (bind ?worthy (concat ?worthy [?gossip.target])))))
   (by-told-worth ?worthy ?listener))
 
 ; (has-gossip-for ?listener) - gossip-for ?listener holds anything: the first piece found answers.
 (define-func has-gossip-for (?listener)
-  (bind (substantial (any {@self gossip ?} (where (and (gossip-worthy-for @o.target ?listener)
-             (has-told-worth @o.target ?listener))))) ?hg-has)
+  (bind ?hg-has (substantial (any {@self gossip ?} (where (and (gossip-worthy-for @o.target ?listener)
+                     (has-told-worth @o.target ?listener))))))
   ?hg-has)
 
 ; (has-told-worth ?told ?listener) - telling ?listener the belief ?told is worth something known, as
@@ -1186,10 +1183,10 @@
 
 ; (remarked-in ?talk) - @self has made his smalltalk remark in ?talk: one a talk.
 (define-func remarked-in (?talk)
-  (bind @false ?remarked)
+  (bind ?remarked @false)
   (for-each ?smalltalk (every {@self smalltalk ? ?talk /ever})
     (if (substantial (any <made-smalltalk @self ? ?smalltalk>))
-        (then (bind @true ?remarked) (break))))
+        (then (bind ?remarked @true) (break))))
   ?remarked)
 
 ; Every line said to a man makes a response from him relevant, and its kind decides which: a
@@ -1203,8 +1200,8 @@
 ; line he construes (an insult): his answer to that is his reaction (reflexes/construe-speech-reflex.mc).
 ; "And you?" asks, though it is said in reply (asks-back): a question.
 (define-func line-kind (?line)
-  (bind ?line.target ?msg)
-  (bind (msg-class ?msg) ?move)
+  (bind ?msg ?line.target)
+  (bind ?move (msg-class ?msg))
   (cond (case (asks-back ?line) question)
         (case (or (eq ?move question) (eq ?move opener) (eq ?move flirtation) (eq ?move smalltalk)) ?move)
         (case (matches ?msg (msg /tidings ~[?])) reply)
@@ -1230,7 +1227,7 @@
 ; statement about a man he must first ask which one he is (awaited-identity) - that man is his own
 ; notion, so his own board holds him (note-awaited); else @nothing.
 (define-func line-wait (?line ?owed)
-  (bind (tolerate (unresolved-in ?line)) ?references)
+  (bind ?references (tolerate (unresolved-in ?line)))
   (cond (case (and (is-list ?references) (not (empty ?references))) (head ?references))
         (case (and ?owed (eq (line-kind ?line) statement) (is-object (awaited-identity ?line))
                    (not (reacts-before-asking ?line)))
@@ -1243,19 +1240,19 @@
 ; him!" - and asks who he is after, as a line of his own: "Who's this Thomas Baker?" (Marcus 2026-12-10).
 ; News of the stranger alone - "Walter Burton is ailing" - waits on who he is.
 (define-func reacts-before-asking (?line)
-  (bind (awaited-identity ?line) ?man)
-  (bind (told-fact ?line) ?fact)
-  (bind @false ?known-party)
+  (bind ?man (awaited-identity ?line))
+  (bind ?fact (told-fact ?line))
+  (bind ?known-party @false)
   (if (and (is-object ?man) (is-belief ?fact))
       (then (for-each ?party [?fact.subject ?fact.target]
               (if (and (is-object ?party) (neq ?party ?man) (not (told-of-only ?party)))
-                  (then (bind @true ?known-party))))))
+                  (then (bind ?known-party @true))))))
   (and (is-object ?man) (told-of-only ?man) (= (held-namesakes ?man) 0) ?known-party))
 
 ; (awaited-identity ?line) - the man the statement ?line told @self about whom he wonders which of
 ; several he is, and could ask its speaker: "Tom is ailing" waits on "Which Tom?"; @nothing for none.
 (define-func awaited-identity (?line)
-  (bind (told-fact ?line) ?fact)
+  (bind ?fact (told-fact ?line))
   (cond (case (not (is-belief ?fact)) @nothing)
         (case (wondered-who ?fact.subject ?line.subject) ?fact.subject)
         (case (wondered-who ?fact.target ?line.subject) ?fact.target)
@@ -1264,24 +1261,24 @@
 ; (wondered-who ?thing ?speaker) - @self wonders which man ?thing is, or the rest of his name, and
 ; could ask ?speaker.
 (define-func wondered-who (?thing ?speaker)
-  (bind @false ?wondered)
+  (bind ?wondered @false)
   (if (is-object ?thing)
       (then
         (for-each ?wonder (every {@self wonder ?})
           (if (eq (whom-asked ?wonder.target) ?thing)
-              (then (bind (askable ?speaker ?wonder.target) ?wondered) (break))))))
+              (then (bind ?wondered (askable ?speaker ?wonder.target)) (break))))))
   ?wondered)
 
 ; (rehear-line ?SAY) - the line ?SAY that waited on what its speaker meant is heard again now that
 ; their talk says it: a question's people are noted, a statement's sentences that waited are adopted,
 ; and the news they tell surprises him as it would have as he heard it.
 (define-func rehear-line (?SAY)
-  (bind ?SAY.subject ?speaker)
-  (bind (shared-talk ?speaker) ?talk)
+  (bind ?speaker ?SAY.subject)
+  (bind ?talk (shared-talk ?speaker))
   (if (matches ?SAY.target (qs ?..))
       (then (record-heard ?SAY ?talk))
       (else
-        (bind (tolerate (adopt-msg /waited /described ?SAY ?talk)) ?out)
+        (bind ?out (tolerate (adopt-msg /waited /described ?SAY ?talk)))
         (if (is-list ?out)
             (then (for-each ?fact ?out (absorb-heard-fact ?fact ?SAY)))
             (else (absorb-heard-fact ?out ?SAY)))
@@ -1291,14 +1288,14 @@
 ; is tested again: once its talk leaves no reference unsaid it is heard again for what waited in
 ; it, and its record says what it waits on now, or nothing.
 (define-func settle-heard-line (?talk ?line ?was)
-  (bind (eq (bb-public-read-rec ?talk bbk-line ?line /reply) owed) ?owed)
-  (bind (line-wait ?line ?owed) ?wait)
-  (bind (waits-on-identity ?was) ?was-identity)
+  (bind ?owed (eq (bb-public-read-rec ?talk bbk-line ?line /reply) owed))
+  (bind ?wait (line-wait ?line ?owed))
+  (bind ?was-identity (waits-on-identity ?was))
   (if (and (substantial ?was) (not ?was-identity)
            (or (unsubstantial ?wait) (waits-on-identity ?wait)))
       (then
         (rehear-line ?line)
-        (bind (line-wait ?line ?owed) ?wait)))
+        (bind ?wait (line-wait ?line ?owed))))
   (if (flip (waits-on-identity ?wait) (not ?was-identity) (or ?was-identity (neq ?wait ?was)))
       (then (bb-public-write-rec ?talk bbk-line ?line /(waits-on ?wait))))
   (note-awaited ?line ?wait))
@@ -1332,12 +1329,12 @@
 ; (meaning-wanted ?talk ?speaker ?reference) - a line ?speaker said to @self in ?talk still waits on
 ; what he meant by ?reference.
 (define-func meaning-wanted (?talk ?speaker ?reference)
-  (bind @false ?wanted)
+  (bind ?wanted @false)
   (if (substantial ?talk)
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line /(waits-on ?reference))
           (if (and (eq ?line.subject ?speaker) (eq ?line.auxiliary @self))
-              (then (bind @true ?wanted) (break))))))
+              (then (bind ?wanted @true) (break))))))
   ?wanted)
 
 ; (tend-replies) - at the head of each deliberation: every line of the talk @self is in that was
@@ -1346,27 +1343,27 @@
 ; line waits on it; and he wonders about the first reference the oldest waiting line leaves
 ; unsaid, one speaker's at a time.
 (define-func /tend tend-replies ()
-  (bind (what-talk @self) ?talk)
+  (bind ?talk (what-talk @self))
   (if (substantial ?talk)
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (eq ?line.auxiliary @self)
               (then
-                (bind (bb-public-read-rec ?talk bbk-line ?line /waits-on) ?was)
-                (bind (eq (bb-public-read-rec ?talk bbk-line ?line /reply) owed) ?owed)
+                (bind ?was (bb-public-read-rec ?talk bbk-line ?line /waits-on))
+                (bind ?owed (eq (bb-public-read-rec ?talk bbk-line ?line /reply) owed))
                 (cond (case (not (in-talk ?line.subject ?talk)) (settle-line-to-me ?talk ?line))
                       (case (or ?owed (substantial ?was)) (settle-heard-line ?talk ?line ?was))))))))
   (for-each ?wonder (every {@self wonder {? means ? ?}})
-    (bind ?wonder.target ?meant)
+    (bind ?meant ?wonder.target)
     (if (not (meaning-wanted ?talk ?meant.subject ?meant.target))
         (then (end-belief ?wonder))))
   (if (substantial ?talk)
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
-          (bind ?line.subject ?speaker)
+          (bind ?speaker ?line.subject)
           (if (eq ?line.auxiliary @self)
               (then
-                (bind (bb-public-read-rec ?talk bbk-line ?line /waits-on) ?reference)
+                (bind ?reference (bb-public-read-rec ?talk bbk-line ?line /waits-on))
                 (if (and (substantial ?reference) (not (waits-on-identity ?reference))
                          (none {@self wonder {?speaker means ? ?}}))
                     (then (begin-belief {@self wonder {?speaker means ?reference ?}})))))))))
@@ -1376,26 +1373,26 @@
 ; he took them all as he heard it, the one that waited when a claim waited on what its speaker meant
 ; ("He is ailing" - "Who do you mean by he?" - "John Walker") - or @nothing when he took nothing.
 (define-func told-fact (?line)
-  (bind @nothing ?fact)
+  (bind ?fact @nothing)
   (for-each ?content (msg-sentences ?line.target)
     (if (is-content-relation ?content)
         (then
-          (bind ?content.label ?label)
-          (bind @nothing ?told)
-          (if (not (is-chain-label ?label)) (then (bind (any /most-substantial <ever-held-from ? ?label ? ?line>:@o) ?told)))
+          (bind ?label ?content.label)
+          (bind ?told @nothing)
+          (if (not (is-chain-label ?label)) (then (bind ?told (any /most-substantial <ever-held-from ? ?label ? ?line>:@o))))
           (if (and (is-belief ?told) (or (unsubstantial ?fact) (learned-before ?fact ?told)))
-              (then (bind ?told ?fact))))))
+              (then (bind ?fact ?told))))))
   ?fact)
 
 ; (misfortune ?fact) - ?fact is a misfortune: a state whose value declares one (ailing, invalid, dead).
 (define-func misfortune (?fact)
-  (bind ?fact.target ?value)
-  (bind @false ?found)
+  (bind ?value ?fact.target)
+  (bind ?found @false)
   (if (is-kind ?value)
       (then
         (for-each ?construal (construals-of ?value)
           (if (eq ?construal misfortune-act)
-              (then (bind @true ?found) (break))))))
+              (then (bind ?found @true) (break))))))
   ?found)
 
 ; (courteous) - @self's manners have him show a sympathy he does not feel.
@@ -1429,54 +1426,52 @@
 ; says is false, is answered as a claim (honest-reply); one that calls a thing it points at by a kind
 ; it is not is answered by naming it right: "That knife is not a sweater." (Marcus, F8.11 (a)).
 (define-func statement-reply (?line)
-  (bind (told-fact ?line) ?fact)
-  (bind (misnamed ?line.target) ?misnamed)
-  (bind @nothing ?reply)
+  (bind ?fact (told-fact ?line))
+  (bind ?misnamed (misnamed ?line.target))
+  (bind ?reply @nothing)
   (cond
     (case (is-list ?misnamed)
-      (bind (nth 0 ?misnamed) ?thing)
-      (bind (nth 1 ?misnamed) ?kind)
-      (bind (msg /utterable /reply {?thing /not isa ?kind}) ?reply))
+      (bind ?thing (nth 0 ?misnamed))
+      (bind ?kind (nth 1 ?misnamed))
+      (bind ?reply (msg /utterable /reply {?thing /not isa ?kind})))
     (case (falsely-accused ?line)
-      (bind (accused-reply ?line) ?reply))
+      (bind ?reply (accused-reply ?line)))
     (case (or (pressing-statement ?line) (told-false-of-me ?line))
-      (bind (honest-reply ?line) ?reply))
+      (bind ?reply (honest-reply ?line)))
     (case (and (is-belief ?fact) (told-otherwise ?line ?fact))
-      (bind (formulaic /reply corrected ?fact) ?reply))
+      (bind ?reply (formulaic /reply corrected ?fact)))
     (case (is-belief ?fact)
-      (bind (learned-before ?fact ?line) ?knew)
-      (bind (flip ?knew already-knew did-not-know) ?knowing)
-      (bind (any /most-substantial {@self emotion surprise ?fact}) ?surprise)
-      (bind (new-feeling ?fact ?line) ?emotion)
+      (bind ?knew (learned-before ?fact ?line))
+      (bind ?knowing (flip ?knew already-knew did-not-know))
+      (bind ?surprise (any /most-substantial {@self emotion surprise ?fact}))
+      (bind ?emotion (new-feeling ?fact ?line))
       (cond
         (case (and (not ?knew) (is-belief ?surprise) (>= (emotion-intensity ?surprise) k-shocked-surprise))
-          (bind (outburst-of ?emotion) ?outburst)
-          (bind (flip (or (told-of-only ?fact.subject) (told-of-only ?fact.target))
-                      (formulaic shocked)
-                      (formulaic shocked ?fact))
-                ?shock)
-          (bind (flip (substantial ?outburst)
-                      (msg /utterable /reply (msg ?shock) (msg ?outburst))
-                      (msg /utterable /reply ?shock))
-                ?reply))
+          (bind ?outburst (outburst-of ?emotion))
+          (bind ?shock (flip (or (told-of-only ?fact.subject) (told-of-only ?fact.target))
+                             (formulaic shocked)
+                             (formulaic shocked ?fact)))
+          (bind ?reply (flip (substantial ?outburst)
+                             (msg /utterable /reply (msg ?shock) (msg ?outburst))
+                             (msg /utterable /reply ?shock))))
         (case (is-belief ?emotion)
-          (bind ?emotion.target ?feeling)
-          (bind ?emotion.auxiliary ?whom)
-          (bind (formulaic /reply ?knowing ?fact {@self emotion ?feeling ?whom}) ?reply))
+          (bind ?feeling ?emotion.target)
+          (bind ?whom ?emotion.auxiliary)
+          (bind ?reply (formulaic /reply ?knowing ?fact {@self emotion ?feeling ?whom})))
         (case (and (not ?knew) (misfortune ?fact) (courteous))
-          (bind (formulaic /reply ?knowing ?fact condolence) ?reply))
+          (bind ?reply (formulaic /reply ?knowing ?fact condolence)))
         (else
-          (bind (formulaic /reply ?knowing ?fact) ?reply)))))
+          (bind ?reply (formulaic /reply ?knowing ?fact))))))
   ?reply)
 
 ; (told-otherwise ?line ?fact) - the heard line ?line said of what @self holds in ?fact a value other than
 ; the one he holds, which the line did not move: "Walter Pike is alive" to the man who found him dead.
 (define-func told-otherwise (?line ?fact)
-  (bind @false ?otherwise)
+  (bind ?otherwise @false)
   (for-each ?said (said-content-relations ?line.target)
     (if (and (is-content-relation ?said) (eq ?said.label ?fact.label) (is-kind ?said.target) (is-kind ?fact.target)
              (neq ?said.target ?fact.target))
-        (then (bind @true ?otherwise) (break))))
+        (then (bind ?otherwise @true) (break))))
   ?otherwise)
 
 ; (new-feeling ?fact ?line) - the strongest feeling the fact ?fact, told in the heard line ?line, stirred
@@ -1484,78 +1479,77 @@
 ; he already felt for whom ?fact befell (his distress at a killing of the man whose death distressed
 ; him is no new feeling). @nothing for none.
 (define-func new-feeling (?fact ?line)
-  (bind @nothing ?strongest)
-  (bind 0.0 ?most)
-  (bind ?fact.target ?befallen)
+  (bind ?strongest @nothing)
+  (bind ?most 0.0)
+  (bind ?befallen ?fact.target)
   (for-each ?emotion (every {@self emotion ? ? /(caused-by ?fact)})
-    (bind ?emotion.target ?kind)
+    (bind ?kind ?emotion.target)
     (if (and (neq ?kind surprise)
              (not (learned-before ?emotion ?line))
              (not (and (is-object ?befallen)
                        (substantial (any {@self emotion ?kind ?befallen} (where (learned-before @o ?line))))))
              (> (emotion-intensity ?emotion) ?most))
-        (then (bind ?emotion ?strongest) (bind (emotion-intensity ?emotion) ?most))))
+        (then (bind ?strongest ?emotion) (bind ?most (emotion-intensity ?emotion)))))
   ?strongest)
 
 ; (outburst-of ?emotion) - the feeling ?emotion burst out at whom it is about (outbursts): "Damn him!";
 ; @nothing when it is about no one, or is no feeling a man bursts out with.
 (define-func outburst-of (?emotion)
-  (bind @nothing ?outburst)
+  (bind ?outburst @nothing)
   (if (and (is-belief ?emotion) (is-object ?emotion.auxiliary))
       (then (for-each-row outbursts /(kind ?kind)
               (if (eq ?kind ?emotion.target)
-                  (then (bind (formulaic outburst ?kind ?emotion.auxiliary) ?outburst) (break))))))
+                  (then (bind ?outburst (formulaic outburst ?kind ?emotion.auxiliary)) (break))))))
   ?outburst)
 
 ; (accused-reply ?line) - @self's answer to the heard statement ?line that tells him he did a crime his
 ; memory says he did not (falsely-accused): the act denied, and what he did instead - the first he did
 ; to whom the crime was done - "No! I didn't kill him! I found him."
 (define-func accused-reply (?line)
-  (bind @nothing ?reply)
+  (bind ?reply @nothing)
   (for-each ?told (told-claims ?line)
     (if (and (unsubstantial ?reply) (eq ?told.subject @self) (has-flag ?told.label reportable-crime))
         (then
-          (bind (contradicting ?told @nothing) ?against)
+          (bind ?against (contradicting ?told @nothing))
           (if (not (empty ?against))
               (then
-                (bind (what-interval ?told) ?when)
-                (bind ?told.label ?label)
-                (bind ?told.target ?target)
-                (bind (start-time ?when) ?start)
-                (bind (end-time ?when) ?end)
-                (bind {@self ?label ?target /not /(i ?start ?end)} ?denied)
-                (bind (head ?against) ?instead)
-                (bind (flip (says-so ?instead)
-                            (msg /utterable /reply (formulaic accused-denial ?denied ?instead))
-                            (msg /utterable /reply (formulaic accused-denial ?denied)))
-                      ?reply))))))
+                (bind ?when (what-interval ?told))
+                (bind ?label ?told.label)
+                (bind ?target ?told.target)
+                (bind ?start (start-time ?when))
+                (bind ?end (end-time ?when))
+                (bind ?denied {@self ?label ?target /not /(i ?start ?end)})
+                (bind ?instead (head ?against))
+                (bind ?reply (flip (says-so ?instead)
+                                   (msg /utterable /reply (formulaic accused-denial ?denied ?instead))
+                                   (msg /utterable /reply (formulaic accused-denial ?denied)))))))))
   ?reply)
 
 ; (pressing-statement ?line) - the statement ?line presses @self on a crime of his (pressed-by,
 ; funcs/links.mc): it says what ties him or a thing of his to it.
 (define-func pressing-statement (?line)
-  (bind @false ?pressing)
+  (bind ?pressing @false)
   (for-each ?crime (crimes-done)
-    (if (pressed-by ?line ?crime) (then (bind @true ?pressing) (break))))
+    (if (pressed-by ?line ?crime) (then (bind ?pressing @true) (break))))
   ?pressing)
 
 ; (told-false-of-me ?line) - the statement ?line tells @self something of himself his own memory says
 ; is false (contradicting, funcs/lies.mc): "Joseph Lane knows you were not at the Red Lion" to a man
 ; who drank there till ten.
 (define-func told-false-of-me (?line)
-  (bind @false ?false)
+  (bind ?false @false)
   (for-each ?told (told-claims ?line)
     (if (and (is-object ?told.subject) (eq ?told.subject @self) (not (empty (contradicting ?told @nothing))))
-        (then (bind @true ?false) (break))))
+        (then (bind ?false @true) (break))))
   ?false)
 
 ; (falsely-accused ?line) - the statement ?line tells @self he did a crime his own memory says he did not.
 (define-func falsely-accused (?line)
-  (bind @false ?accused)
+  (bind ?accused @false)
   (for-each ?told (told-claims ?line)
     (if (and (eq ?told.subject @self) (has-flag ?told.label reportable-crime)
              (not (empty (contradicting ?told @nothing))))
-        (then (bind @true ?accused) (break))))
+        (then (bind ?accused @true) (break))))
   ?accused)
 
 ; (honest-reply ?line) - the honest reply to the statement ?line that presses @self (Marcus
@@ -1573,30 +1567,29 @@
 ; any answer, so the denial, the excuse and the refusal are its rewordings; the confession is
 ; confess-intender's reply to the same line.
 (define-func honest-reply (?line)
-  (bind (told-claims ?line) ?claims)
-  (bind (not (empty ?claims)) ?known)
-  (bind ?known ?granted)
-  (bind @false ?denied)
-  (bind @nothing ?correction)
-  (bind @nothing ?corrected)
-  (bind @nothing ?kept)
+  (bind ?claims (told-claims ?line))
+  (bind ?known (not (empty ?claims)))
+  (bind ?granted ?known)
+  (bind ?denied @false)
+  (bind ?correction @nothing)
+  (bind ?corrected @nothing)
+  (bind ?kept @nothing)
   (for-each ?told ?claims
-    (bind (contradicting ?told @nothing) ?against)
-    (bind (held-before ?told ?line) ?held)
+    (bind ?against (contradicting ?told @nothing))
+    (bind ?held (held-before ?told ?line))
     (cond (case (not (empty ?against))
-                (bind @true ?denied)
+                (bind ?denied @true)
                 (for-each ?memory ?against
                   (if (and (unsubstantial ?correction) (says-so ?memory))
-                      (then (bind ?memory ?correction) (bind ?told ?corrected)))))
+                      (then (bind ?correction ?memory) (bind ?corrected ?told)))))
           (case (is-belief ?held)
                 (if (or (crime-kept ?held) (substantial (link-completed ?held ?line.subject)))
-                    (then (bind (bearing-said ?told ?held) ?kept))))
+                    (then (bind ?kept (bearing-said ?told ?held)))))
           (else
-            (bind @false ?known)
-            (if (not (grantable ?told)) (then (bind @false ?granted))))))
-  (bind (cond (case (and ?denied (is-belief ?correction) (not (says-so ?corrected))) (bearing-said ?corrected ?correction))
-              (else @nothing))
-        ?restated)
+            (bind ?known @false)
+            (if (not (grantable ?told)) (then (bind ?granted @false))))))
+  (bind ?restated (cond (case (and ?denied (is-belief ?correction) (not (says-so ?corrected))) (bearing-said ?corrected ?correction))
+                        (else @nothing)))
   (cond (case (substantial ?restated) (msg /utterable /reply ?restated))
         (case (and ?denied (is-belief ?correction)) (msg /utterable /reply @false ?correction))
         (case ?denied (msg /utterable /reply @false))
@@ -1609,10 +1602,10 @@
 ; claim of where its subject was or was not, where ?held puts him, as a whereabouts answer says it (so
 ; the vet can move it, elsewhere-lies); else ?held itself.
 (define-func bearing-said (?told ?held)
-  (bind (place-of ?held) ?place)
-  (bind ?held.subject ?subject)
-  (bind (start-time ?held) ?start)
-  (bind (end-time ?held) ?end)
+  (bind ?place (place-of ?held))
+  (bind ?subject ?held.subject)
+  (bind ?start (start-time ?held))
+  (bind ?end (end-time ?held))
   (flip (and (eq ?told.label be) (is-object ?place))
         {?subject be _ _ /(at ?place) /(i ?start ?end)}
         ?held))
@@ -1629,62 +1622,60 @@
 ; subject was and nothing more, an act of his there then - for one of where he was not, an act of his
 ; then at a place apart; @nothing when he held none.
 (define-func held-before (?told ?line)
-  (bind @nothing ?held)
-  (bind ?told.subject ?subject)
-  (bind (place-of ?told) ?place)
-  (bind (what-interval ?told) ?when)
-  (bind (beliefs-saying (as-content-relation ?told)) ?bearing)
+  (bind ?held @nothing)
+  (bind ?subject ?told.subject)
+  (bind ?place (place-of ?told))
+  (bind ?when (what-interval ?told))
+  (bind ?bearing (beliefs-saying (as-content-relation ?told)))
   (if (and (not (is-act ?told)) (neq ?told.label be) (says-so ?told))
       (then
-        (bind ?told.label ?label)
-        (bind (flip (unknown ?told.target) ? ?told.target) ?target)
-        (bind (flip (unknown ?told.auxiliary) ? ?told.auxiliary) ?auxiliary)
-        (bind (concat ?bearing (every {?subject ?label ?target ?auxiliary /(during ?when) /maybe-during} /(limit k-memories-weighed)))
-              ?bearing)))
+        (bind ?label ?told.label)
+        (bind ?target (flip (unknown ?told.target) ? ?told.target))
+        (bind ?auxiliary (flip (unknown ?told.auxiliary) ? ?told.auxiliary))
+        (bind ?bearing (concat ?bearing (every {?subject ?label ?target ?auxiliary /(during ?when) /maybe-during} /(limit k-memories-weighed))))))
   (if (and (eq ?told.label be) (is-object ?place))
       (then (cond (case (says-so ?told)
-                        (bind (concat ?bearing (every <at ?subject ?place ?when /(limit k-memories-weighed)>:@o))
-                              ?bearing))
+                        (bind ?bearing (concat ?bearing (every <at ?subject ?place ?when /(limit k-memories-weighed)>:@o))))
                   (else
                     (for-each ?then (every <doing ?subject ?when /(limit k-memories-weighed)>)
-                      (if (apart-places ?place (place-of ?then)) (then (bind (concat ?bearing ?then) ?bearing))))))))
+                      (if (apart-places ?place (place-of ?then)) (then (bind ?bearing (concat ?bearing ?then)))))))))
   (for-each ?belief ?bearing
-    (if (and (says-so ?belief) (learned-before ?belief ?line)) (then (bind ?belief ?held) (break))))
+    (if (and (says-so ?belief) (learned-before ?belief ?line)) (then (bind ?held ?belief) (break))))
   ?held)
 
 ; (awaits-answer ?talk ?partner ?move) - the last line of the move ?move (a msg-class leaf) ?partner
 ; said to @self in ?talk is still unanswered.
 (define-func awaits-answer (?talk ?partner ?move)
-  (bind @nothing ?last)
+  (bind ?last @nothing)
   (if (substantial ?talk)
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (and (eq ?line.subject ?partner) (eq ?line.auxiliary @self) (eq (msg-class ?line.target) ?move))
-              (then (bind ?line ?last))))))
+              (then (bind ?last ?line))))))
   (and (is-belief ?last) (not (replied @self ?last))))
 
 ; (smalltalk-line ?talk) - the SMALLTALK remark @self has for ?talk, or @nothing: the weather he has
 ; seen, said once a talk - rain, snow, fog or wind that is something before the sky - of the region he
 ; stands in, which he says as "here".
 (define-func smalltalk-line (?talk)
-  (bind @nothing ?line)
-  (bind @nothing ?remarked)
-  (bind (spatial @self region) ?here)
+  (bind ?line @nothing)
+  (bind ?remarked @nothing)
+  (bind ?here (spatial @self region))
   (if (and (substantial ?here) (not (remarked-in ?talk)))
       (then
-        (bind (any /most-substantial {?here rain|snow|fog|wind ?} (where (neq @o.target none))) ?remarked)
+        (bind ?remarked (any /most-substantial {?here rain|snow|fog|wind ?} (where (neq @o.target none))))
         (if (unsubstantial ?remarked)
-            (then (bind (any /most-substantial {?here sky ?}) ?remarked)))
+            (then (bind ?remarked (any /most-substantial {?here sky ?}))))
         (if (is-belief ?remarked)
-            (then (bind (msg /utterable /smalltalk ?remarked) ?line)))))
+            (then (bind ?line (msg /utterable /smalltalk ?remarked))))))
   ?line)
 
 ; (flirted-in ?talk) - @self has made his flirt in ?talk: one a talk.
 (define-func flirted-in (?talk)
-  (bind @false ?flirted)
+  (bind ?flirted @false)
   (for-each ?flirt (every {@self flirt ? ?talk /ever})
     (if (substantial (any {@self SAY (formulaic compliment) ? /succ /(caused-by ?flirt)}))
-        (then (bind @true ?flirted) (break))))
+        (then (bind ?flirted @true) (break))))
   ?flirted)
 
 ; (reckoning-anchor-of ?episode) - what @self reckons a time he no longer knows exactly from: of the
@@ -1718,7 +1709,7 @@
 ; was about, said by its time alone (time-answer). A message holds its arguments as written, so the reckoned time is
 ; bound before one is made of it.
 (define-func reckoned-reply (?episode ?when ?anchor ?seen)
-  (bind (cond (case (is-belief ?anchor) (reckoned-when ?anchor ?episode)) (else @nothing)) ?reckoned)
+  (bind ?reckoned (cond (case (is-belief ?anchor) (reckoned-when ?anchor ?episode)) (else @nothing)))
   (cond (case (and (unknown ?when) (unknown ?seen)) (msg /utterable /reply @unknown))
         (case (unknown ?when) (msg /utterable /reply @unknown (msg ?seen ?episode /(verb-aspect progressive))))
         (case (or (remembered-exactly /start ?episode) (unsubstantial ?anchor))
@@ -1748,15 +1739,15 @@
 ; free between the two (talk-seat-spot) is taken whether he stands in the band already or not, and a man
 ; sitting (seat-held) keeps his seat.
 (define-func talk-place-off (?talk)
-  (bind (what-focus ?talk) ?tpo-focus)
-  (bind (flip (substantial ?tpo-focus) (distance @self ?tpo-focus) 0.0) ?tpo-gap)
+  (bind ?tpo-focus (what-focus ?talk))
+  (bind ?tpo-gap (flip (substantial ?tpo-focus) (distance @self ?tpo-focus) 0.0))
   (cond (case (or (unsubstantial ?tpo-focus)
                   (substantial (seat-held))
                   (substantial (caused-by (any /most-substantial {?talk participant @self}) {@self take-up ? /ever})))
               @nothing)
         (else
-          (bind (go-in-sight ?tpo-focus) ?tpo-sees)
-          (bind (cond (case ?tpo-sees (talk-seat-spot ?tpo-focus)) (else @nothing)) ?tpo-seat)
+          (bind ?tpo-sees (go-in-sight ?tpo-focus))
+          (bind ?tpo-seat (cond (case ?tpo-sees (talk-seat-spot ?tpo-focus)) (else @nothing)))
           (cond (case (is-spot ?tpo-seat) ?tpo-seat)
                 (case (or (stands talk-distance ?tpo-focus)
                           (and (>= ?tpo-gap k-talk-spot-near-m) (<= ?tpo-gap k-talk-spot-far-m)))
@@ -1768,37 +1759,37 @@
 
 ; (seat-held) - the seat @self sits or stands on: one in his space his box overlaps; @nothing when none.
 (define-func seat-held ()
-  (bind @nothing ?held)
+  (bind ?held @nothing)
   (for-each ?seat (spatial (spatial @self space) contents seat)
-    (if (overlaps ?seat @self) (then (bind ?seat ?held) (break))))
+    (if (overlaps ?seat @self) (then (bind ?held ?seat) (break))))
   ?held)
 
 ; (talk-seat-spot ?focus) - a free spot on a seat in ?focus's space between k-talk-spot-near-m and
 ; k-talk-spot-far-m of him, box to box; @nothing when no seat there has one.
 (define-func talk-seat-spot (?focus)
-  (bind @nothing ?seat-spot)
+  (bind ?seat-spot @nothing)
   (for-each ?seat (spatial (spatial ?focus space) contents seat)
-    (bind (find-spot @self /(seat-of ?seat) /(at-or-near @self) /(around ?focus)
-                     /(min-m k-talk-spot-near-m) /(max-m k-talk-spot-far-m)) ?found)
-    (if (is-spot ?found) (then (bind ?found ?seat-spot) (break))))
+    (bind ?found (find-spot @self /(seat-of ?seat) /(at-or-near @self) /(around ?focus)
+                            /(min-m k-talk-spot-near-m) /(max-m k-talk-spot-far-m)))
+    (if (is-spot ?found) (then (bind ?seat-spot ?found) (break))))
   ?seat-spot)
 
 ; (what-focus ?talk) - whom @self faces in ?talk: the participant he means to say a line to, else the first
 ; other participant in it.
 (define-func what-focus (?talk)
-  (bind @nothing ?focus)
-  (bind (any /most-substantial <intends-to-say @self ? ?>:@o) ?telling)
+  (bind ?focus @nothing)
+  (bind ?telling (any /most-substantial <intends-to-say @self ? ?>:@o))
   (if (is-belief ?telling)
       (then
-        (bind ?telling.target ?act)
-        (bind ?act.auxiliary ?audience)
+        (bind ?act ?telling.target)
+        (bind ?audience ?act.auxiliary)
         (if (and (is-object ?audience) (in-talk ?audience ?talk))
-            (then (bind ?audience ?focus)))))
+            (then (bind ?focus ?audience)))))
   (if (unsubstantial ?focus)
       (then
         (for-each ?participant (talk-participants ?talk)
           (if (neq ?participant @self)
-              (then (bind ?participant ?focus) (break))))))
+              (then (bind ?focus ?participant) (break))))))
   ?focus)
 
 ; (can-hail ?thing) - the player can hail ?thing: a living man within k-hail-reach of him, as
@@ -1838,13 +1829,12 @@
 (define-func player-add-participant (?npc)
   (if (and (hailing ?npc) (hailed-by ?npc))
       (then (set-hail-state ?npc taken)))
-  (bind (hail-state @self ?npc) ?answer)
+  (bind ?answer (hail-state @self ?npc))
   (if (or (eq ?answer taken) (eq ?answer turned-down))
       (then (sync-give-back hail @self ?npc)))
-  (bind (cond (case (hail-taken @self ?npc) (hail-talk @self ?npc))
-              (case (hail-taken ?npc @self) (hail-talk ?npc @self))
-              (else @nothing))
-        ?talk)
+  (bind ?talk (cond (case (hail-taken @self ?npc) (hail-talk @self ?npc))
+                    (case (hail-taken ?npc @self) (hail-talk ?npc @self))
+                    (else @nothing)))
   (if (and (substantial ?talk) (not (in-talk @self ?talk)))
       (then
         (bb-public-write-rec ?talk bbk-roster @self /(standing in))
@@ -1855,9 +1845,9 @@
 ; unless the player is hailing that man himself - the two have then taken each other up; or
 ; @nothing. The host offers the player to take him up.
 (define-func player-hailer ()
-  (bind @nothing ?hailer)
+  (bind ?hailer @nothing)
   (for-each ?talk (bb-public-every ? bbk-hail @self)
-    (bind (hailer-in ?talk) ?hailer)
+    (bind ?hailer (hailer-in ?talk))
     (if (substantial ?hailer)
         (then (break))))
   (flip (and (substantial ?hailer) (not (hailing ?hailer))) ?hailer @nothing))
@@ -1866,7 +1856,7 @@
 ; (add-hailed-participant): his answer is on the talk's record of him. The answer is the line the player says back, the response ?npc's opening asks for
 ; (hail-response) as the reply to it, or @nothing when no opening stands.
 (define-func player-take-up-reply (?npc)
-  (bind (hail-line ?npc @self) ?opening)
+  (bind ?opening (hail-line ?npc @self))
   (if (is-belief ?opening)
       (then
         (set-hail-state ?npc taken)
@@ -1878,7 +1868,7 @@
 ; fails on it. The answer is the refusal the player says, as the reply to the opening, or @nothing
 ; when no opening stands.
 (define-func player-refusal (?npc)
-  (bind (hail-line ?npc @self) ?opening)
+  (bind ?opening (hail-line ?npc @self))
   (if (is-belief ?opening)
       (then
         (set-hail-state ?npc turned-down)
@@ -1888,7 +1878,7 @@
 ; (player-clear-hail ?npc) - the player's hail of ?npc is over: its record goes, the hail it held on
 ; the two of them is given back, and the talk it was made in is let go when nobody is on it.
 (define-func player-clear-hail (?npc)
-  (bind (hail-talk @self ?npc) ?talk)
+  (bind ?talk (hail-talk @self ?npc))
   (clear-hail ?npc)
   (sync-give-back hail @self ?npc)
   (let-go-talk ?talk))
@@ -1902,7 +1892,7 @@
 ; ?authority names the kind of his job, introducing himself by it.
 (define-func player-opening (?npc ?authority)
   (player-clear-hail ?npc)
-  (bind (hailed-by ?npc) ?hailed-back)
+  (bind ?hailed-back (hailed-by ?npc))
   (if ?hailed-back
       (then (set-hail-state ?npc taken)))
   (if (or ?hailed-back (sync-take hail @self ?npc))
@@ -1916,7 +1906,7 @@
 ; leave with: ?said, a leave-taking he said, else his plain one. He comes off its board, and his hail of ?npc ends.
 (define-func player-goodbye (?npc ?said)
   (player-clear-hail ?npc)
-  (bind (what-talk @self) ?talk)
+  (bind ?talk (what-talk @self))
   (if (substantial ?talk)
       (then
         (bb-public-clear-rec ?talk bbk-roster @self)
@@ -1927,7 +1917,7 @@
 ; (drivers/say-obligation-driver.mc). The host asks it of the man the player talks with, and keeps the player in
 ; their talk until it is told.
 (define-func owes-player-line ()
-  (bind (substantial (any <obliged-to-say @self ? ? ? (where (is-player @o.auxiliary))>:@o)) ?opl-owed)
+  (bind ?opl-owed (substantial (any <obliged-to-say @self ? ? ? (where (is-player @o.auxiliary))>:@o)))
   ?opl-owed)
 
 ; The most a talk seats: an NPC's hail to a man in a full one is turned down.
@@ -1984,12 +1974,12 @@
 ; (occasion-held-here-today) - an occasion @self knows held today in the building he is in, or
 ; @nothing.
 (define-func occasion-held-here-today ()
-  (bind @nothing ?ohh-occasion)
+  (bind ?ohh-occasion @nothing)
   (for-each ?ohh-venue (every {^occasion venue (spatial @self building)})
-    (bind ?ohh-venue.subject ?ohh-each)
+    (bind ?ohh-each ?ohh-venue.subject)
     (for-each ?ohh-held (every {?ohh-each held-on ?})
       (if (held-today ?ohh-held.target)
-          (then (bind ?ohh-each ?ohh-occasion)))))
+          (then (bind ?ohh-occasion ?ohh-each)))))
   ?ohh-occasion)
 
 (define-func may-answer (?speaker)
@@ -1997,7 +1987,7 @@
 
 ; (hail-own-line ?SAY) - ?SAY says the line a hail, a take-up or a turn-down of @self's wanted said.
 (define-func hail-own-line (?SAY)
-  (bind (caused-by ?SAY {@self intent ? /ever}) ?intent)
+  (bind ?intent (caused-by ?SAY {@self intent ? /ever}))
   (cond (case (is-belief ?intent) (hail-own-intent ?intent))
         (else @false)))
 

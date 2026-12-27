@@ -4,7 +4,7 @@
 (audit audit-offer-record-outlives
   (on-end {@self give ? ?recipient}:?give)
   (after-seconds k-talk-settle-grace-s)
-  (bind (bb-any (offer-since ?give) bbk-exchange) ?exchange)
+  (bind ?exchange (bb-any (offer-since ?give) bbk-exchange))
   (belief (substantial ?exchange)
           (eq (bb-public-read-rec ?exchange bbk-offer ?recipient /giver) @self)
           (unsubstantial (any {@self give ? ?recipient /pres})))

@@ -13,7 +13,7 @@
   (aux ^talk)
   (and
     (try
-      (bind (smalltalk-line ?talk) ?remark)
+      (bind ?remark (smalltalk-line ?talk))
       (belief (in-talk ?partner ?talk)
               (none <made-smalltalk @self ?partner ?smalltalk>)
               (substantial ?remark)

@@ -92,7 +92,7 @@
 ; cool the liking, and the friendship goes with it.
 (define-func company-kept (?who ?other)
   (enter-mind ?who)
-  (bind (debug-to-mind ?other) ?ck-other)
+  (bind ?ck-other (debug-to-mind ?other))
   (or (substantial (any {@self friend ?ck-other})) (none {@self like|adore ?ck-other})): ?ck-kept
   (exit-mind)
   ?ck-kept)
@@ -100,7 +100,7 @@
 ; (company-met ?who ?other) - ?who has seen ?other: met, not only told of.
 (define-func company-met (?who ?other)
   (enter-mind ?who)
-  (bind (debug-to-mind ?other) ?cm-other)
+  (bind ?cm-other (debug-to-mind ?other))
   (and (is-object ?cm-other) (perceived ?cm-other)): ?cm-met
   (exit-mind)
   ?cm-met)

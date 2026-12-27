@@ -12,7 +12,7 @@
     (when (eq (meal-of-hour) lunch))
     (poll (within-venue @self (venue-of ?shift)))
     (effects
-      (bind (table-at @self) ?table)
+      (bind ?table (table-at @self))
       (o <occasion-at lunch ?table> {@o held-on (meal-day)}): ?lunch
       (if (unsubstantial (any {?lunch occasion ?}))
           (then (begin-belief {?lunch occasion ?shift}))))))

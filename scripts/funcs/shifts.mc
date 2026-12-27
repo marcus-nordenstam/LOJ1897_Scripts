@@ -17,11 +17,11 @@
 ; current-shift - the one of ?job's working hours that is on, or about to be; @false when none
 ; is, so a (:) bind of it ends the rung.
 (define-func current-shift (?job)
-  (bind @nothing ?cs-hours)
+  (bind ?cs-hours @nothing)
   (for-each ?wh (every {?job working-hours ?})
-    (bind ?wh.target ?cs-each)
+    (bind ?cs-each ?wh.target)
     (if (on-shift ?cs-each)
-        (then (bind ?cs-each ?cs-hours))))
+        (then (bind ?cs-hours ?cs-each))))
   (flip (substantial ?cs-hours) ?cs-hours @false))
 
 ; (on-shift ?hours): the hours before a shift starts a man sets out for work.

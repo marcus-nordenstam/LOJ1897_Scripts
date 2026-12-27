@@ -40,7 +40,7 @@
 
 ; (schooling-band) - none, low or high: how far @self was schooled.
 (define-func schooling-band ()
-  (bind (schooling-rank (pick (any /most-substantial {@self schooling ?schooling}) /(substantial-pick ?schooling))) ?rank)
+  (bind ?rank (schooling-rank (pick (any /most-substantial {@self schooling ?schooling}) /(substantial-pick ?schooling))))
   (cond (case (= ?rank 0) none)
         (case (= ?rank 1) low)
         (else high)))
@@ -55,13 +55,13 @@
 ; (job-kind) - the kind of the post @self holds; @fail for none. A line carries the kind, never his own
 ; job object, which the world does not hold.
 (define-func job-kind ()
-  (bind (pick (any /most-substantial {@self job ?job-2}) /(substantial-pick ?job-2)) ?job)
+  (bind ?job (pick (any /most-substantial {@self job ?job-2}) /(substantial-pick ?job-2)))
   (cond (case (unsubstantial ?job) @fail)
         (else (kind ?job))))
 
 ; (intoxication-band) - sober, tipsy or drunk.
 (define-func intoxication-band ()
-  (bind (pick (any /most-substantial {@self intoxication ?intoxication-2}) /(substantial-pick ?intoxication-2)) ?intoxication)
+  (bind ?intoxication (pick (any /most-substantial {@self intoxication ?intoxication-2}) /(substantial-pick ?intoxication-2)))
   (cond (case (unsubstantial ?intoxication) sober)
         (case (>= ?intoxication k-staggering-intoxication) drunk)
         (case (>= ?intoxication k-tipsy-intoxication) tipsy)
@@ -80,6 +80,6 @@
 
 ; (phrase-recharge) - how much of a phrase's energy @self gets back for every line of talk.
 (define-func phrase-recharge ()
-  (bind (pick (any /most-substantial {@self openness ?openness-2}) /(substantial-pick ?openness-2)) ?openness)
-  (bind (cond (case (unsubstantial ?openness) k-trait-mean) (else ?openness)) ?open)
+  (bind ?openness (pick (any /most-substantial {@self openness ?openness-2}) /(substantial-pick ?openness-2)))
+  (bind ?open (cond (case (unsubstantial ?openness) k-trait-mean) (else ?openness)))
   (* k-phrase-recharge-base (- 1.0 (* k-phrase-recharge-openness-span (trait-deviation ?open)))))

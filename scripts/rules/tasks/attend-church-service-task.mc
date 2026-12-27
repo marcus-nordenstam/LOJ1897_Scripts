@@ -14,7 +14,7 @@
              (then (set-outcome ?attend-church-service /succ))))
   (try
     (role ?church ^church-org {@self member-of ?church}
-      (bind (every {?church service-hours ?}).target ?services)
+      (bind ?services (every {?church service-hours ?}).target)
       (when (service-due ?services): ?hours)
       (when (substantial ?hours))
       (effects (maintain-proposal {@self WORSHIP ?hours})))))

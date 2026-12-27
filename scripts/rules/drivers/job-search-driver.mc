@@ -49,7 +49,7 @@
       (belief -{@self apply-for ? /pres}
         (role ?board ^church-building (select (score (near @self ?board)) (policy roulette unknown-last))
           (when (hours k-business-open-hour k-business-close-hour))
-          (bind (last-of <{@self read-job-board ?board /succ}>:@o) ?last-read)
+          (bind ?last-read (last-of <{@self read-job-board ?board /succ}>:@o))
           (when (>= (days-since ?last-read) k-board-visit-days))
           (effects (maintain-proposal {@self read-job-board ?board})))))
 

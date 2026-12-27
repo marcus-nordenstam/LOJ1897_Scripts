@@ -8,7 +8,7 @@
   (belief {@self politeness ?politeness}
           {@self age-band youth|young-adult|middle-aged|mature|elderly}
     (role ?corpse <dead ?corpse> <unburied ?corpse> (in-sight ?corpse)
-      (bind (bearer-claim-of ?corpse) ?claim)
+      (bind ?claim (bearer-claim-of ?corpse))
       (belief (>= ?politeness k-bearer-politeness)
               (> ?claim (bearer-claim-held ?corpse)))
       (effects (bb-public-write ?corpse bbk-bearer @self)
@@ -20,8 +20,8 @@
 
 ; (bearer-claim-held ?corpse) - the claim ?corpse's bearer holds, 0 when it has none or @self knows him dead.
 (define-func bearer-claim-held (?corpse)
-  (bind (bb-public-read ?corpse bbk-bearer-claim) ?held)
-  (bind (bb-public-read ?corpse bbk-bearer) ?bearer)
+  (bind ?held (bb-public-read ?corpse bbk-bearer-claim))
+  (bind ?bearer (bb-public-read ?corpse bbk-bearer))
   (cond (case (unsubstantial ?held) 0)
         (case (and (substantial ?bearer) (substantial (any <dead ?bearer>))) 0)
         (else ?held)))

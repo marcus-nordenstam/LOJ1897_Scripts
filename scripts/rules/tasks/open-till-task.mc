@@ -15,8 +15,8 @@
               (then (maintain-proposal {@self unpocket-coins 0})))))
 
       (stage
-        (bind (coin-pile-in-hand @self) ?till)
-        (bind (flip (substantial ?till) (claim (till-spot ?till (spatial @self space)) ?till) @fail) ?spot)
+        (bind ?till (coin-pile-in-hand @self))
+        (bind ?spot (flip (substantial ?till) (claim (till-spot ?till (spatial @self space)) ?till) @fail))
         (effects (maintain-proposal {@self put ?till ?spot}))))
     (try
       (belief {@self /succ put ? ? /(caused-by ?open-till)}
@@ -24,10 +24,10 @@
 
 ; Where a shopkeeper sets the till in ?room: at one end of a counter, the end against the wall.
 (define-func till-spot (?till ?room)
-  (bind @fail ?spot)
+  (bind ?spot @fail)
   (for-each ?counter (spatial ?room contents counter)
     (find-spot ?till /(on-wall-of ?room) /(near ?counter)): ?wall-spot
     (if (is-spot ?wall-spot)
-        (then (bind (find-spot ?till /(on-top-of ?counter) /(near ?wall-spot)) ?spot)
+        (then (bind ?spot (find-spot ?till /(on-top-of ?counter) /(near ?wall-spot)))
               (if (is-spot ?spot) (then (break))))))
   ?spot)

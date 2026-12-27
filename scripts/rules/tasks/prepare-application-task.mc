@@ -16,9 +16,9 @@
     (stage
       (effects
         (if (bb-any ?prepare-application bbk-application)
-            (then (bind (bb-read ?prepare-application bbk-application) ?app))
+            (then (bind ?app (bb-read ?prepare-application bbk-application)))
             (else (maintain-proposal {@self CREATE-ENTITY application}:?CREATE-ENTITY
-                    /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?app)
+                    /(postlude (bind ?app (bb-read ?CREATE-ENTITY bbk-created))
                                (bb-write ?prepare-application bbk-application ?app)))))))
 
     ; The paper must be WITHIN REACH - the very thing WRITE checks - so the stage that
@@ -36,7 +36,7 @@
               {?job job-id ?line}
               (kind ?job): ?jk)
       (effects
-        (bind (time date) ?today)
+        (bind ?today (time date))
         (if (unsubstantial (attr ?app writing))
             (then (maintain-proposal
                     {@self write-doc ?app (table-msg

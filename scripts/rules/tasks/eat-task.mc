@@ -35,9 +35,9 @@
       (belief (at-meal-place ?place)
               (substantial (meal-portion ?meal ?place))
               (not (packs-lunch ?meal)))
-      (bind (last-bite-of ?eat) ?last-bite)
+      (bind ?last-bite (last-bite-of ?eat))
       (when (or (unsubstantial ?last-bite) (passed (* 60.0 k-bite-pace-minutes) ?last-bite)))
-      (bind (meal-portion ?meal ?place) ?food)
+      (bind ?food (meal-portion ?meal ?place))
       (declare-utility (meal-utility ?meal))
       (effects (maintain-proposal {@self EAT ?food 0} /repeat)))
     ; At breakfast the portion to hand is his lunch to take, stowed.
@@ -45,29 +45,29 @@
       (belief (at-meal-place ?place)
               (substantial (meal-portion ?meal ?place))
               (packs-lunch ?meal))
-      (bind (meal-portion ?meal ?place) ?lunch)
+      (bind ?lunch (meal-portion ?meal ?place))
       (declare-utility (meal-utility ?meal))
       (effects (maintain-proposal {@self STOW ?lunch})))
     (sequence
       (belief (at-meal-place ?place) (unsubstantial (meal-portion ?meal ?place)))
       (declare-utility (meal-utility ?meal))
       (stage
-        (bind (meal-till ?place) ?till)
-        (bind (meal-larder-room ?place) ?room)
+        (bind ?till (meal-till ?place))
+        (bind ?room (meal-larder-room ?place))
         (effects
           (if (and (meal-unpaid ?meal ?place ?eat) (substantial ?till) (not (spatial @self can-reach ?till /env)))
               (then
                 (if (not (spatial @self space ?room))
                     (then (maintain-proposal {@self enter-room ?room}))
-                    (else (bind (claim (what-stand-spot-in-reach ?till)) ?spot)
+                    (else (bind ?spot (claim (what-stand-spot-in-reach ?till)))
                           (if (is-spot ?spot) (then (maintain-proposal {@self go-to ?spot on-spot})))))))))
       (stage
         (effects
           (if (and (meal-unpaid ?meal ?place ?eat) (unsubstantial (coin-pile-in-hand @self)))
               (then (maintain-proposal {@self unpocket-coins (price ?meal ?place)})))))
       (stage
-        (bind (meal-till ?place) ?till)
-        (bind (coin-pile-in-hand @self) ?counted)
+        (bind ?till (meal-till ?place))
+        (bind ?counted (coin-pile-in-hand @self))
         (effects
           (if (and (meal-unpaid ?meal ?place ?eat) (substantial ?counted) (substantial ?till))
               (then (maintain-proposal {@self PILE-TRANSFER ?counted ?till})))))
@@ -75,13 +75,13 @@
         (role ?larder ^pile {?larder content-kind food} {?larder count >0}
                       (= (spatial ?larder space) (meal-larder-room ?place))
                       (select (policy first-match))
-          (bind (meal-larder-room ?place) ?room)
+          (bind ?room (meal-larder-room ?place))
           (effects
             (if (not (spatial @self can-reach ?larder /env))
                 (then
                   (if (not (spatial @self space ?room))
                       (then (maintain-proposal {@self enter-room ?room}))
-                      (else (bind (claim (what-stand-spot-in-reach ?larder)) ?spot)
+                      (else (bind ?spot (claim (what-stand-spot-in-reach ?larder)))
                             (if (is-spot ?spot) (then (maintain-proposal {@self go-to ?spot on-spot}))))))))))
       (stage
         (effects
@@ -123,10 +123,10 @@
 ; The till a meal bought out at ?place is paid into, as @self knows it: the coin pile in its larder
 ; room that no hand holds; @nothing.
 (define-func meal-till (?place)
-  (bind @nothing ?till)
+  (bind ?till @nothing)
   (for-each ?pile (tolerate (spatial (meal-larder-room ?place) contents pile))
     (if (and (substantial (any <of-coin ?pile>)) (unknown (spatial ?pile gripped-by)))
-        (then (bind ?pile ?till) (break))))
+        (then (bind ?till ?pile) (break))))
   ?till)
 
 ; A meal bought out at ?place and not yet paid into its till by the eat task ?eat.
@@ -136,17 +136,17 @@
 
 ; A food item (never a pile) in one of @self's hands, or @nothing.
 (define-func portion-in-hand ()
-  (bind @nothing ?portion)
+  (bind ?portion @nothing)
   (for-each ?hand [(spatial @self right-hand) (spatial @self left-hand)]
     (for-each ?held (tolerate (spatial ?hand grip))
       (if (and (is-a ?held food) (not (is-a ?held pile)))
-          (then (bind ?held ?portion) (break)))))
+          (then (bind ?portion ?held) (break)))))
   ?portion)
 
 ; The portion @self has for ?meal at ?place: the one in his hand, or at lunch away from home the one
 ; he carried there; @nothing.
 (define-func meal-portion (?meal ?place)
-  (bind (portion-in-hand) ?held)
+  (bind ?held (portion-in-hand))
   (cond (case (substantial ?held) ?held)
         (case (and (is-a ?meal lunch) (unsubstantial (any {@self home ?place}))) (stowed-portion))
         (else @nothing)))
@@ -169,5 +169,5 @@
 
 ; (last-bite-of ?eat) - the last bite he ate at the meal ?eat, @nothing before the first.
 (define-func last-bite-of (?eat)
-  (bind (any /most-substantial <last-ate @self ? ?>:@o) ?bite)
+  (bind ?bite (any /most-substantial <last-ate @self ? ?>:@o))
   (flip (and (is-belief ?bite) (>= (start-time ?bite) (start-time ?eat))) ?bite @nothing))

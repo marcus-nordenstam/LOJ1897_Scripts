@@ -16,5 +16,5 @@
         (effects (set-outcome ?tell-news /succ))))
     (try
       (effects
-        (bind (as-reply-to (answer-to (qs /utterable (news-for ?friend)) ?friend) ?asked) ?said)
+        (bind ?said (as-reply-to (answer-to (qs /utterable (news-for ?friend)) ?friend) ?asked))
         (maintain-intent {@self intent {@self SAY ?said ?friend}})))))

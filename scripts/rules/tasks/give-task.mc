@@ -33,7 +33,7 @@
       (belief (= (spatial ?thing held-by) @self)
               (unsubstantial (offer-said ?recipient (offer-since ?give))))
       (effects
-        (bind (offer-phrase ?give) ?offer)
+        (bind ?offer (offer-phrase ?give))
         (maintain-intent {@self intent {@self SAY (formulaic /opener ?offer) ?recipient}})))
     (try
       (belief (unsubstantial (offer-thing @self ?recipient))
@@ -49,7 +49,7 @@
     (try
       (belief (substantial (offer-thing @self ?recipient)) (= (spatial ?thing held-by) @self)
               (spatial @self can-reach ?recipient /env))
-      (effects (bind (spatial ?thing gripped-by) ?hand)
+      (effects (bind ?hand (spatial ?thing gripped-by))
                (maintain-proposal {@self PRESENT ?recipient ?hand})
                (maintain-proposal {@self AWAIT ?recipient})))
     (try

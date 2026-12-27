@@ -10,46 +10,45 @@
 ; (referent ?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line) - the object the name or
 ; address ?said means of the ?candidates @self holds by it, said in the line ?line (?asserts: a statement).
 (define-func /resolve referent (?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line)
-  (bind @nothing ?named)
-  (bind (cond (case (is-object ?discourse) ?discourse)
-              (case (is-object ?speaker) (shared-talk ?speaker))
-              (else @nothing))
-        ?talk)
+  (bind ?named @nothing)
+  (bind ?talk (cond (case (is-object ?discourse) ?discourse)
+                    (case (is-object ?speaker) (shared-talk ?speaker))
+                    (else @nothing)))
   (if (and (is-object ?talk) (not (is-address ?said)))
-      (then (bind (referent-named-in ?said ?talk ?speaker ?addressee) ?named)))
+      (then (bind ?named (referent-named-in ?said ?talk ?speaker ?addressee))))
   (cond (case (is-object ?named) (referent-bound ?named ?said ?asserts ?speaker ?discourse ?line))
         (else (referent-held ?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line))))
 
 ; (referent-held ?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line) - what ?said means of the
 ; ?candidates @self holds by it, tier by tier, when the talk names no one man by it.
 (define-func referent-held (?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line)
-  (bind (referent-standing ?candidates ?speaker ?addressee) ?left)
-  (bind (> (count ?left) 1) ?contested)
-  (bind @nothing ?meant)
-  (bind @false ?cleared)
-  (bind @false ?circle)
-  (bind @false ?mine)
+  (bind ?left (referent-standing ?candidates ?speaker ?addressee))
+  (bind ?contested (> (count ?left) 1))
+  (bind ?meant @nothing)
+  (bind ?cleared @false)
+  (bind ?circle @false)
+  (bind ?mine @false)
   (if ?contested
       (then
-        (bind (referent-discussed ?left ?speaker ?discourse) ?discussed)
-        (cond (case (= (count ?discussed) 1) (bind (head ?discussed) ?meant))
-              (case (> (count ?discussed) 1) (bind @true ?cleared))
+        (bind ?discussed (referent-discussed ?left ?speaker ?discourse))
+        (cond (case (= (count ?discussed) 1) (bind ?meant (head ?discussed)))
+              (case (> (count ?discussed) 1) (bind ?cleared @true))
               (else
-                (bind (referent-bonded ?left ?speaker) ?bonded)
-                (cond (case (= (count ?bonded) 1) (bind (head ?bonded) ?meant))
-                      (case (> (count ?bonded) 1) (bind @true ?cleared) (bind @true ?circle)))))))
-  (if ?cleared (then (bind [] ?left)))
+                (bind ?bonded (referent-bonded ?left ?speaker))
+                (cond (case (= (count ?bonded) 1) (bind ?meant (head ?bonded)))
+                      (case (> (count ?bonded) 1) (bind ?cleared @true) (bind ?circle @true)))))))
+  (if ?cleared (then (bind ?left [])))
   (if (and ?contested (not ?cleared) (unsubstantial ?meant))
       (then
-        (bind (referent-present ?left) ?present)
-        (cond (case (= (count ?present) 1) (bind (head ?present) ?meant))
+        (bind ?present (referent-present ?left))
+        (cond (case (= (count ?present) 1) (bind ?meant (head ?present)))
               (else
-                (bind (exactly-named ?left ?said) ?left)
-                (bind (count ?left) ?exact)
+                (bind ?left (exactly-named ?left ?said))
+                (bind ?exact (count ?left))
                 (if (> ?exact 1)
                     (then
-                      (bind (and (in-list ?left @self) (referent-mine ?said)) ?mine)
-                      (if (not ?mine) (then (bind (reconciliation-survivor-of ?left) ?meant)))))))))
+                      (bind ?mine (and (in-list ?left @self) (referent-mine ?said)))
+                      (if (not ?mine) (then (bind ?meant (reconciliation-survivor-of ?left))))))))))
   (cond (case ?mine @self)
         (case (is-object ?meant) (referent-bound ?meant ?said ?asserts ?speaker ?discourse ?line))
         (case (= (count ?left) 1) (referent-bound (head ?left) ?said ?asserts ?speaker ?discourse ?line))
@@ -59,66 +58,66 @@
 ; (referent-standing ?candidates ?speaker ?addressee) - the ?candidates the line can mean: neither whom it is
 ; said between, and none known only from lines while another answers.
 (define-func referent-standing (?candidates ?speaker ?addressee)
-  (bind [] ?others)
+  (bind ?others [])
   (for-each ?candidate ?candidates
     (if (and (neq ?candidate ?speaker) (neq ?candidate ?addressee))
-        (then (bind (concat ?others ?candidate) ?others))))
-  (bind [] ?held)
+        (then (bind ?others (concat ?others ?candidate)))))
+  (bind ?held [])
   (for-each ?candidate ?others
-    (if (not (reported ?candidate)) (then (bind (concat ?held ?candidate) ?held))))
+    (if (not (reported ?candidate)) (then (bind ?held (concat ?held ?candidate)))))
   (cond (case (empty ?held) ?others) (else ?held)))
 
 ; (referent-named-in ?said ?discourse ?speaker ?addressee) - the one man, neither whom the line is said
 ; between, the talk ?discourse mentioned who goes by the name ?said, whole or a part of his; @nothing when
 ; none or several do.
 (define-func referent-named-in (?said ?discourse ?speaker ?addressee)
-  (bind [] ?found)
+  (bind ?found [])
   (for-each ?mention (bb-read-keys ?discourse bbk-mention)
     (if (and (is-object ?mention) (neq ?mention ?speaker) (neq ?mention ?addressee))
         (then
-          (bind (name ?mention) ?held)
-          (if (and (substantial ?held) (matches ?held ?said)) (then (bind (concat ?found ?mention) ?found))))))
+          (bind ?held (name ?mention))
+          (if (and (substantial ?held) (matches ?held ?said)) (then (bind ?found (concat ?found ?mention)))))))
   (cond (case (= (count ?found) 1) (head ?found)) (else @nothing)))
 
 ; (referent-mentioned-in ?talk ?candidates) - the ?candidates the talk ?talk has mentioned.
 (define-func referent-mentioned-in (?talk ?candidates)
-  (bind [] ?found)
+  (bind ?found [])
   (for-each ?mention (bb-read-keys ?talk bbk-mention)
-    (if (in-list ?candidates ?mention) (then (bind (concat ?found ?mention) ?found))))
+    (if (in-list ?candidates ?mention) (then (bind ?found (concat ?found ?mention)))))
   ?found)
 
 ; (referent-discussed ?candidates ?speaker ?discourse) - the ?candidates the talk ?discourse mentioned, else
 ; those the newest other talk ?speaker took part in that mentions any of them mentioned.
 (define-func referent-discussed (?candidates ?speaker ?discourse)
-  (bind [] ?found)
-  (if (is-object ?discourse) (then (bind (referent-mentioned-in ?discourse ?candidates) ?found)))
+  (bind ?found [])
+  (if (is-object ?discourse) (then (bind ?found (referent-mentioned-in ?discourse ?candidates))))
   (if (and (empty ?found) (is-object ?speaker))
       (then
         (for-each ?talk (talks-of ?speaker)
           (if (neq ?talk ?discourse)
               (then
-                (bind (referent-mentioned-in ?talk ?candidates) ?found)
+                (bind ?found (referent-mentioned-in ?talk ?candidates))
                 (if (not (empty ?found)) (then (break))))))))
   ?found)
 
 ; (referent-bonded ?candidates ?speaker) - the ?candidates @self holds ?speaker bonded to.
 (define-func referent-bonded (?candidates ?speaker)
-  (bind [] ?found)
+  (bind ?found [])
   (if (is-object ?speaker)
       (then
         (for-each ?other (tied ?speaker)
-          (if (in-list ?candidates ?other) (then (bind (concat ?found ?other) ?found))))))
+          (if (in-list ?candidates ?other) (then (bind ?found (concat ?found ?other)))))))
   ?found)
 
 ; (referent-present ?candidates) - the ?candidates but @self he holds to stand in the space he stands in.
 (define-func referent-present (?candidates)
-  (bind (space-of @self) ?here)
-  (bind [] ?found)
+  (bind ?here (space-of @self))
+  (bind ?found [])
   (if (is-object ?here)
       (then
         (for-each ?candidate ?candidates
           (if (and (neq ?candidate @self) (eq (space-of ?candidate) ?here))
-              (then (bind (concat ?found ?candidate) ?found))))))
+              (then (bind ?found (concat ?found ?candidate)))))))
   ?found)
 
 ; (referent-mine ?said) - ?said is @self's own name, or address, exactly.
@@ -128,13 +127,13 @@
 ; (referent-fragment ?said ?discourse ?bound) - the one unperceived man other than ?bound the talk ?discourse
 ; mentioned by a name ?said completes ("John", then "John Walker"); @nothing when none or several are.
 (define-func referent-fragment (?said ?discourse ?bound)
-  (bind [] ?found)
+  (bind ?found [])
   (for-each ?mention (bb-read-keys ?discourse bbk-mention)
     (if (and (is-object ?mention) (neq ?mention ?bound))
         (then
-          (bind (name ?mention) ?held)
+          (bind ?held (name ?mention))
           (if (and (substantial ?held) (neq ?held ?said) (matches ?said ?held) (not (perceived ?mention)))
-              (then (bind (concat ?found ?mention) ?found))))))
+              (then (bind ?found (concat ?found ?mention)))))))
   (cond (case (= (count ?found) 1) (head ?found)) (else @nothing)))
 
 ; (referent-noted ?object ?asserts ?speaker ?line) - ?object, one more line ?line its source when it is known
@@ -149,7 +148,7 @@
 (define-func referent-bound (?object ?said ?asserts ?speaker ?discourse ?line)
   (if (and ?asserts (is-object ?discourse) (not (is-address ?said)) (neq ?object @self) (not (reported ?object)))
       (then
-        (bind (referent-fragment ?said ?discourse ?object) ?fragment)
+        (bind ?fragment (referent-fragment ?said ?discourse ?object))
         (if (and (is-object ?fragment) (is-object (take-name ?fragment ?said)))
             (then (try-reconcile ?fragment)))))
   (referent-noted ?object ?asserts ?speaker ?line))
@@ -158,13 +157,13 @@
 ; nothing held is meant: the fragment of it the talk left, else a new one, reported in the line a speaker
 ; said, and armed at once when several were in the speaker's own circle.
 (define-func referent-new (?said ?speaker ?discourse ?line ?circle)
-  (bind @nothing ?fragment)
+  (bind ?fragment @nothing)
   (if (and (is-object ?discourse) (not (is-address ?said)))
-      (then (bind (referent-fragment ?said ?discourse @nothing) ?fragment)))
+      (then (bind ?fragment (referent-fragment ?said ?discourse @nothing))))
   (cond (case (and (is-object ?fragment) (is-object (take-name ?fragment ?said)))
           (referent-noted ?fragment @true ?speaker ?line))
         (else
-          (bind (mint-referent ?said) ?minted)
+          (bind ?minted (mint-referent ?said))
           (if (and (is-object ?minted) (is-object ?speaker) (is-belief ?line))
               (then (note-report ?minted ?line)))
           (if (and (is-object ?minted) ?circle) (then (set-reconcilable ?minted @true)))

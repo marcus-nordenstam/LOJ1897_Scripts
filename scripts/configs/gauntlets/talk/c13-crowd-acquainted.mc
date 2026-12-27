@@ -39,25 +39,25 @@
 ; (c13-far-pub ?near) - the pub farthest from ?near: the unpresented crowd's, out of the presented
 ; crowd's bubble and earshot.
 (define-func c13-far-pub (?near)
-  (bind @nothing ?far)
-  (bind 0.0 ?far-m)
+  (bind ?far @nothing)
+  (bind ?far-m 0.0)
   (for-each ?pub (env-entities pub-building)
     (distance (spatial ?pub bounds /env) (spatial ?near bounds /env)): ?pub-m
-    (if (> ?pub-m ?far-m) (then (bind ?pub ?far) (bind ?pub-m ?far-m))))
+    (if (> ?pub-m ?far-m) (then (bind ?far ?pub) (bind ?far-m ?pub-m))))
   (check (> ?far-m k-talk-apart-m))
   ?far)
 
 ; (c13-homes ?skip) - k-c13-crowd residential units, past the first ?skip: a chapel is a residential
 ; building too, and has none.
 (define-func c13-homes (?skip)
-  (bind (concat) ?homes)
-  (bind 0 ?seen)
+  (bind ?homes (concat))
+  (bind ?seen 0)
   (for-each ?house (env-entities residential-building)
     (head (spatial ?house parts unit /env)): ?unit
     (if (substantial ?unit)
         (then (if (and (>= ?seen ?skip) (< (count ?homes) k-c13-crowd))
-                  (then (bind (concat ?homes ?unit) ?homes)))
-              (bind (+ ?seen 1) ?seen))))
+                  (then (bind ?homes (concat ?homes ?unit))))
+              (bind ?seen (+ ?seen 1)))))
   (check (= (count ?homes) k-c13-crowd))
   ?homes)
 
@@ -66,21 +66,21 @@
 (define-func c13-crowd (?homes ?bar)
   (make-human (head ?homes) lower male): ?c13-first
   (relocate ?c13-first (find-spot ?c13-first /(on-floor-of ?bar)))
-  (bind 0 ?c13-i)
+  (bind ?c13-i 0)
   (for-each ?c13-home ?homes
     (if (> ?c13-i 0)
         (then
           (make-human ?c13-home lower (flip (eq (modulo ?c13-i 2) 0) male female)): ?c13-other
           (relocate ?c13-other (find-spot ?c13-other /(on-floor-of ?bar) /(near ?c13-first)))))
-    (bind (+ ?c13-i 1) ?c13-i))
+    (bind ?c13-i (+ ?c13-i 1)))
   ?c13-first)
 
 ; (c13-in-pub ?pub) - every man stood in ?pub's bar-room at the start.
 (define-func c13-in-pub (?pub)
-  (bind (concat) ?crowd)
+  (bind ?crowd (concat))
   (for-each ?c13-a (env-entities human)
     (if (eq (spatial ?c13-a building /env) ?pub)
-        (then (bind (concat ?crowd ?c13-a) ?crowd))))
+        (then (bind ?crowd (concat ?crowd ?c13-a)))))
   ?crowd)
 
 (define-func c13-startup ()
@@ -95,37 +95,37 @@
 
 ; (c13-acquainted-count ?crowd) - how many of ?crowd hold another of it an acquaintance.
 (define-func c13-acquainted-count (?crowd)
-  (bind 0 ?c13-acquainted)
+  (bind ?c13-acquainted 0)
   (for-each ?c13-a ?crowd
-    (bind @false ?c13-met)
+    (bind ?c13-met @false)
     (enter-mind ?c13-a)
     (for-each ?c13-b ?crowd
       (if (and (neq ?c13-a ?c13-b) (substantial (any {@self acquaintance (debug-to-mind ?c13-b)})))
-          (then (bind @true ?c13-met) (break))))
+          (then (bind ?c13-met @true) (break))))
     (exit-mind)
-    (if ?c13-met (then (bind (+ ?c13-acquainted 1) ?c13-acquainted))))
+    (if ?c13-met (then (bind ?c13-acquainted (+ ?c13-acquainted 1)))))
   ?c13-acquainted)
 
 ; (c13-unknown-count ?crowd) - how many acquaintances in ?crowd are held without knowing the man's name
 ; or what he does.
 (define-func c13-unknown-count (?crowd)
-  (bind 0 ?c13-unknown)
+  (bind ?c13-unknown 0)
   (for-each ?c13-a ?crowd
     (enter-mind ?c13-a)
     (for-each ?c13-b ?crowd
       (if (neq ?c13-a ?c13-b)
           (then
-            (bind (debug-to-mind ?c13-b) ?c13-other)
+            (bind ?c13-other (debug-to-mind ?c13-b))
             (if (and (substantial (any {@self acquaintance ?c13-other})) (not (and (substantial (any {?c13-other name ?})) (job-known ?c13-other))))
-                (then (bind (+ ?c13-unknown 1) ?c13-unknown))))))
+                (then (bind ?c13-unknown (+ ?c13-unknown 1)))))))
     (exit-mind))
   ?c13-unknown)
 
 (define-func c13-validate ()
   (setup-cast crowd-first): ?first
   (setup-cast crowd-first-u): ?first-u
-  (bind (c13-in-pub (spatial ?first building /env)) ?crowd)
-  (bind (c13-in-pub (spatial ?first-u building /env)) ?crowd-u)
+  (bind ?crowd (c13-in-pub (spatial ?first building /env)))
+  (bind ?crowd-u (c13-in-pub (spatial ?first-u building /env)))
   (expect (presented-lod ?first) "c13: the presented crowd's first man is not presented")
   (expect (unpresented-lod ?first-u) "c13: the far crowd's first man is presented")
   (expect (> (c13-acquainted-count ?crowd) (/ k-c13-crowd 2)) "c13: half the presented crowd or fewer got acquainted with anyone")

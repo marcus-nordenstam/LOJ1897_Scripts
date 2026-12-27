@@ -144,10 +144,10 @@
 ; (lamplighter-desk-spot ?kind ?home) - where a thing of ?kind is left lying in ?home: on a table of it, else on
 ; the floor of the room he stands in at home.
 (define-func lamplighter-desk-spot (?kind ?home)
-  (bind @nothing ?lds-table)
+  (bind ?lds-table @nothing)
   (for-each ?lds-room (spatial ?home rooms /env)
     (for-each ?lds-each (spatial ?lds-room contents table /env)
-      (if (unsubstantial ?lds-table) (then (bind ?lds-each ?lds-table)))))
+      (if (unsubstantial ?lds-table) (then (bind ?lds-table ?lds-each)))))
   (cond (case (substantial ?lds-table) (find-spot ?kind /(on-top-of ?lds-table)))
         (else (find-spot ?kind /(on-floor-of (stand-room ?home @nothing))))))
 
@@ -229,31 +229,31 @@
 
 ; (lamplighter-way ?kind ?address) - the scene's way of ?kind at ?address.
 (define-func lamplighter-way (?kind ?address)
-  (bind @nothing ?lw-found)
+  (bind ?lw-found @nothing)
   (for-each ?lw-way (env-entities ?kind)
-    (if (eq (attr ?lw-way address) ?address) (then (bind ?lw-way ?lw-found))))
+    (if (eq (attr ?lw-way address) ?address) (then (bind ?lw-found ?lw-way))))
   (check (substantial ?lw-found))
   ?lw-found)
 
 ; (lamplighter-tree ?street ?passage) - the tree Elias stood by when he saw the man: of the trees along
 ; ?street, the furthest from ?passage.
 (define-func lamplighter-tree (?street ?passage)
-  (bind @nothing ?lt-tree)
-  (bind 0.0 ?lt-far)
+  (bind ?lt-tree @nothing)
+  (bind ?lt-far 0.0)
   (for-each ?lt-each (env-entities tree)
-    (bind (distance ?lt-each ?passage) ?lt-off)
+    (bind ?lt-off (distance ?lt-each ?passage))
     (if (and (< (distance ?lt-each ?street) k-lamplighter-along-street-m) (> ?lt-off ?lt-far))
-        (then (bind ?lt-each ?lt-tree) (bind ?lt-off ?lt-far))))
+        (then (bind ?lt-tree ?lt-each) (bind ?lt-far ?lt-off))))
   (check (substantial ?lt-tree))
   ?lt-tree)
 
 ; (lamplighter-lamp ?passage) - the passage's lamp: the street light nearest it.
 (define-func lamplighter-lamp (?passage)
-  (bind @nothing ?ll-lamp)
-  (bind 1000000.0 ?ll-near)
+  (bind ?ll-lamp @nothing)
+  (bind ?ll-near 1000000.0)
   (for-each ?ll-each (env-entities street-light)
-    (bind (distance ?ll-each ?passage) ?ll-off)
-    (if (< ?ll-off ?ll-near) (then (bind ?ll-each ?ll-lamp) (bind ?ll-off ?ll-near))))
+    (bind ?ll-off (distance ?ll-each ?passage))
+    (if (< ?ll-off ?ll-near) (then (bind ?ll-lamp ?ll-each) (bind ?ll-near ?ll-off))))
   (check (substantial ?ll-lamp))
   ?ll-lamp)
 
@@ -300,7 +300,7 @@
   (lamplighter-threat (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-threat
   (lamplighter-bristle (nth 1 ?ln-places) (nth 4 ?ln-places)): ?ln-bristle
   (for-each ?ln-piece [?ln-weapon ?ln-threat ?ln-bristle] (add-attr-item ?ln-victim crime-evidence ?ln-piece))
-  (bind (flip ?named (attr (setup-cast victim-friend) name) @nothing) ?ln-friend-name)
+  (bind ?ln-friend-name (flip ?named (attr (setup-cast victim-friend) name) @nothing))
   (enter-mind (setup-cast lamplighter))
   (begin-belief {@self job (o lamplighter {org (o /invent town-org [n Port Christie])} {job-id 1})})
   (observe (nth 0 ?ln-places)): ?ln-bond
@@ -309,14 +309,14 @@
   (observe (nth 3 ?ln-places)): ?ln-tree
   (observe (nth 4 ?ln-places)): ?ln-lamp
   (observe ?ln-weapon): ?ln-pickaxe
-  (bind (o /invent warehouse (addr /(place warehouse) /(place-name [n the old warehouse]))) ?ln-warehouse)
+  (bind ?ln-warehouse (o /invent warehouse (addr /(place warehouse) /(place-name [n the old warehouse]))))
   (observe /omniscient ?ln-victim): ?ln-dead
   (if ?named
       (then (begin-belief {?ln-dead name (attr ?ln-victim name)})
             (begin-belief {?ln-dead job (lamplighter-victim-job)})
             (seed-stance ?ln-dead like)
             (begin-belief {?ln-dead friend (lamplighter-named-only ?ln-friend-name)})))
-  (bind (o /invent human) ?ln-man)
+  (bind ?ln-man (o /invent human))
   (setup-as-of (lamplighter-minutes-ago k-lamplighter-sighting-min)
     (setup-seen {?ln-passage light-level dim})
     (setup-seen {?ln-man gender male})
@@ -647,7 +647,7 @@
   (lamplighter-player-beside): ?lk-player
   (enter-mind (setup-cast lamplighter))
   (observe ?lk-player): ?lk-seen
-  (bind (any /most-substantial {? name [n Walter Pike]}).subject ?lk-walter)
+  (bind ?lk-walter (any /most-substantial {? name [n Walter Pike]}).subject)
   (begin-belief {?lk-seen acquaintance ?lk-walter})
   (exit-mind))
 
@@ -662,8 +662,8 @@
 (define-func lamplighter-friend-knows-grievance-setup ()
   (lamplighter-acquaintance-player-setup)
   (enter-mind (setup-cast victim-friend))
-  (bind (any /most-substantial {? name [n Walter Pike]}).subject ?lfa-walter)
-  (bind (any /most-substantial {? name [n Edwin Bowden]}).subject ?lfa-edwin)
+  (bind ?lfa-walter (any /most-substantial {? name [n Walter Pike]}).subject)
+  (bind ?lfa-edwin (any /most-substantial {? name [n Edwin Bowden]}).subject)
   (begin-belief {?lfa-edwin emotion humiliation ?lfa-walter})
   (exit-mind))
 

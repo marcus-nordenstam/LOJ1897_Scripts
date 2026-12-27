@@ -60,16 +60,16 @@
 ; (c09-all-know ?a ?b ?c ?d) - all four men know the supper hour.
 (define-func c09-all-know (?a ?b ?c ?d)
   (enter-mind ?a)
-  (bind (knows-supper-hour) ?a-knows)
+  (bind ?a-knows (knows-supper-hour))
   (exit-mind)
   (enter-mind ?b)
-  (bind (knows-supper-hour) ?b-knows)
+  (bind ?b-knows (knows-supper-hour))
   (exit-mind)
   (enter-mind ?c)
-  (bind (knows-supper-hour) ?c-knows)
+  (bind ?c-knows (knows-supper-hour))
   (exit-mind)
   (enter-mind ?d)
-  (bind (knows-supper-hour) ?d-knows)
+  (bind ?d-knows (knows-supper-hour))
   (exit-mind)
   (and ?a-knows ?b-knows ?c-knows ?d-knows))
 
@@ -92,10 +92,10 @@
              2)
           "c09: fewer than three men hailed her")
   (enter-mind ?cook)
-  (bind (talked-with (debug-to-mind ?first)) ?talked-with-first)
-  (bind (talked-with (debug-to-mind ?second)) ?talked-with-second)
-  (bind (talked-with (debug-to-mind ?third)) ?talked-with-third)
-  (bind (talked-with (debug-to-mind ?fourth)) ?talked-with-fourth)
+  (bind ?talked-with-first (talked-with (debug-to-mind ?first)))
+  (bind ?talked-with-second (talked-with (debug-to-mind ?second)))
+  (bind ?talked-with-third (talked-with (debug-to-mind ?third)))
+  (bind ?talked-with-fourth (talked-with (debug-to-mind ?fourth)))
   (expect (= (spoken-over) 0) "c09: two men spoke to her at once")
   (exit-mind)
   (expect (> (+ (flip ?talked-with-first 1 0) (flip ?talked-with-second 1 0)
@@ -116,10 +116,10 @@
 ; (took-in ?hailer) - in a mind: @self answered a hail ?hailer made to her by taking him in -
 ; taking his talk up, or answering it inside her own talk, which a hailer joins before he opens.
 (define-func took-in (?hailer)
-  (bind (substantial (any {@self take-up ?hailer /succ /ever})) ?took)
+  (bind ?took (substantial (any {@self take-up ?hailer /succ /ever})))
   (for-each ?opening (every {?hailer SAY (formulaic opening-phrase ?..) @self /past})
     (if (replied-by-me ?opening)
-        (then (bind @true ?took) (break))))
+        (then (bind ?took @true) (break))))
   ?took)
 
 ; (talked-with ?hailer) - in a mind: @self came to talk with ?hailer, whose hail she turned down or

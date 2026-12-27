@@ -24,7 +24,7 @@
     (check (spatial @self can-reach ?thing /env)))
 
   (effects
-    (bind (min 1.0 (+ (attr ?thing open-amount) (/ (act-dt) k-open-seconds))) ?amount)
+    (bind ?amount (min 1.0 (+ (attr ?thing open-amount) (/ (act-dt) k-open-seconds))))
     (if (eq (attr ?thing lock-status) locked)
         (then (set-outcome ?OPEN /fail))
         (else

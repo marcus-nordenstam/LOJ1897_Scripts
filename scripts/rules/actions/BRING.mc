@@ -26,10 +26,10 @@
               (then
                 (attr ?item content-kind): ?deposited-kind
                 (spatial ?item space /env): ?deposited-space
-                (bind 0 ?larder)
+                (bind ?larder 0)
                 (for-each ?other (spatial ?deposited-space contents pile /env)
                   (if (and (!= ?other ?item) (attr-is ?other content-kind ?deposited-kind))
-                      (then (bind ?other ?larder))))
+                      (then (bind ?larder ?other))))
                 (if ?larder
                     (then (set-attr ?larder count (+ (attr ?larder count) (attr ?item count)))
                           (destroy-entity ?item))))))))

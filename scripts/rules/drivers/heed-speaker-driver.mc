@@ -8,7 +8,7 @@
 
 (driver heed-speaker-driver
   (belief {@self isa human}
-    (bind (what-talk @self) ?talk)
+    (bind ?talk (what-talk @self))
     (belief (substantial ?talk) (turn-held-by-another ?talk))
     (declare-utility unbeatable)
     (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)} /(activity ?talk)))))

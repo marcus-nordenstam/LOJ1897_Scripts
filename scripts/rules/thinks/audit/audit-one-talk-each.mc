@@ -5,12 +5,12 @@
   (> (count (bb-public-every ? bbk-roster @self)) 1))
 
 (define-func report-two-boards ()
-  (bind (what-talk @self) ?first)
+  (bind ?first (what-talk @self))
   (for-each ?talk (bb-public-every ? bbk-roster @self)
     (if (neq ?talk ?first)
         (then
-          (bind (standing-in ?talk @self) ?standing)
-          (bind (standing-in ?first @self) ?first-standing)
+          (bind ?standing (standing-in ?talk @self))
+          (bind ?first-standing (standing-in ?first @self))
           (debug-print "talk-invariant I4 ONE-TALK-EACH: @self is on the boards of ?talk, ?standing, and of ?first, ?first-standing")))))
 
 (audit audit-one-talk-each

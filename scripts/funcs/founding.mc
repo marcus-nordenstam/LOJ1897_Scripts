@@ -14,9 +14,9 @@
                                hiring-date (time date)
                                offered @nothing offer-date @nothing)))
       (then
-        (bind 0 ?fp-line)
+        (bind ?fp-line 0)
         (for-each-row (attr ?reg writing) /(job-id ?fp-seen)
-          (bind ?fp-seen ?fp-line))
+          (bind ?fp-line ?fp-seen))
         (table-add ?reg job-id (+ ?fp-line 1)
                         worker (name @self) job ?job-kind level ?level
                         hiring-date (time date)
@@ -35,8 +35,8 @@
 
 (define-func draw-shift (?job-kind)
   (flip (table-match occupation-shifts job ?job-kind) ?job-kind job): ?key
-  (bind 0 ?top)
+  (bind ?top 0)
   (for-each-row occupation-shifts /(job ?j) /(shift-id ?sid)
     (if (and (= ?j ?key) (> ?sid ?top))
-        (then (bind ?sid ?top))))
+        (then (bind ?top ?sid))))
   (random-int 0 ?top))

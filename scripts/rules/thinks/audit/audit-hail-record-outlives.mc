@@ -4,7 +4,7 @@
 (audit audit-hail-record-outlives
   (on-end {@self hail ?partner}:?hail)
   (after-seconds k-talk-settle-grace-s)
-  (bind (bb-any ?hail bbk-talk) ?talk)
+  (bind ?talk (bb-any ?hail bbk-talk))
   (belief (substantial ?talk)
           (eq (bb-public-read-rec ?talk bbk-hail ?partner /hailer) @self)
           (unsubstantial (any {@self hail ?partner /pres})))

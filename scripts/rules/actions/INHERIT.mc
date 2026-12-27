@@ -29,7 +29,7 @@
 ;    ; belief re-point in @self's own mind (founder is @excl, so it supersedes). No
 ;    ; doc scan: @self walks his OWN {? founder ?dead} beliefs.
 ;    (for-each ?founder (every {? founder ?dead})
-;      (bind ?founder.subject ?iorg)
+;      (bind ?iorg ?founder.subject)
 ;      (begin-belief {?iorg founder @self}))
 ;    ; Coins: merge the bequeathed pile into @self's carrying-cash-pile, then destroy the empty.
 ;    (if (substantial ?pile)

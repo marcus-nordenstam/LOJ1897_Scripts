@@ -55,9 +55,9 @@
         (any /most-substantial {?victim decorum ?}):?decorum)
 
       (select-row (table contempt-ladder)
-        (bind context ?ctx)
-        (bind rank ?rank)
-        (bind barb-eval ?barb)
+        (bind ?ctx context)
+        (bind ?rank rank)
+        (bind ?barb barb-eval)
         (when (= ?ctx cold-contempt))
         (score (flip (is-belief ?barb) ?rank 0))
         (policy roulette))

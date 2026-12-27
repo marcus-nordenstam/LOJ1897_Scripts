@@ -18,7 +18,7 @@
       (preemptive-or
         (try
           (belief (takes-by-reason ?giver))
-          (bind (receive-reason-utility ?giver) ?reason)
+          (bind ?reason (receive-reason-utility ?giver))
           (declare-utility (utility-band ?reason) (utility-value ?reason))
           (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail /(activity (what-exchange ?giver)))))
         (try
@@ -30,6 +30,6 @@
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self turn-down ?giver (formulaic averse-offer-refusal)} /quit-trying-on-fail)))
         (try
-          (bind (offer-utility ?giver) ?utility)
+          (bind ?utility (offer-utility ?giver))
           (declare-utility (utility-band ?utility) (utility-value ?utility))
           (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail /(activity (what-exchange ?giver)))))))))

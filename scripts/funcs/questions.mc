@@ -30,7 +30,7 @@
 ; Which of ?one and ?other a man meant, asked of a he or she that could be either - ?meant, what he meant
 ; by it, {<him> means @he ?}: the two he may have meant.
 (define-func which-meant (?meant ?one ?other)
-  (bind [?one ?other] ?wm-either)
+  (bind ?wm-either [?one ?other])
   ?wm-either)
 
 ; Who ?who holds ?relation to: a bond the REL word class names, kin or not (mother, spouse, fiancee).
@@ -123,11 +123,11 @@
 ; How ?who knew ?whom: the bond he held to him, kin or else the closest tie (he was my cousin, a friend);
 ; with none, whether he knew him at all - a man knows his own acquaintance (flags self-known), so his own "No".
 (define-func how-known (?who ?whom)
-  (bind (any /most-substantial {?who /ever kinship ?whom}) ?hk-kin)
-  (bind (any /most-substantial {?who /ever (flag-labels intimate-partner) ?whom}) ?hk-intimate)
-  (bind (any /most-substantial <ever-close ?who ?whom>:@o) ?hk-close)
-  (bind (any /most-substantial {?who /ever friend ?whom}) ?hk-friend)
-  (bind (any /most-substantial {?who /ever relationship ?whom}) ?hk-acquainted)
+  (bind ?hk-kin (any /most-substantial {?who /ever kinship ?whom}))
+  (bind ?hk-intimate (any /most-substantial {?who /ever (flag-labels intimate-partner) ?whom}))
+  (bind ?hk-close (any /most-substantial <ever-close ?who ?whom>:@o))
+  (bind ?hk-friend (any /most-substantial {?who /ever friend ?whom}))
+  (bind ?hk-acquainted (any /most-substantial {?who /ever relationship ?whom}))
   (cond (case (substantial ?hk-kin) ?hk-kin)
         (case (substantial ?hk-intimate) ?hk-intimate)
         (case (substantial ?hk-close) ?hk-close)
@@ -138,7 +138,7 @@
 ; (knew ?who ?whom) - whether ?who knew ?whom, a yes or a no: any bond how-known finds is a yes, else whether he held
 ; him an acquaintance - of his own acquaintance a man knows, so his own "No".
 (define-func knew (?who ?whom)
-  (bind (how-known ?who ?whom) ?k-how)
+  (bind ?k-how (how-known ?who ?whom))
   (cond (case (is-belief ?k-how) @true)
         (else ?k-how)))
 
@@ -201,11 +201,11 @@
 ; Whether any of the doors or windows of ?kind out of ?place stood open during ?when (now, for
 ; @nothing), of the ones @self has met: yes when he saw one open, no when he saw every one shut.
 (define-func any-open (?place ?kind ?when)
-  (bind @false ?open)
+  (bind ?open @false)
   (for-each ?barrier (spatial ?place exits ?kind)
-    (bind (was-open ?barrier ?when) ?seen)
-    (cond (case (eq ?seen @true) (bind @true ?open) (break))
-          (case (and (neq ?seen @false) (eq ?open @false)) (bind ?seen ?open))))
+    (bind ?seen (was-open ?barrier ?when))
+    (cond (case (eq ?seen @true) (bind ?open @true) (break))
+          (case (and (neq ?seen @false) (eq ?open @false)) (bind ?open ?seen))))
   ?open)
 
 ; More about ?kind: what the asker probes.
@@ -225,7 +225,7 @@
 ; he alone of them stands in to a fixed point; asked of one @self holds, his name. @unknown when it means
 ; none he holds, or nothing tells him apart.
 (define-func which (?asked ?asker)
-  (bind (asked-man ?asked ?asker) ?one)
+  (bind ?one (asked-man ?asked ?asker))
   (cond (case (not (is-object ?one)) @unknown)
         (case (is-object ?asked) (held-name-or-unknown ?one))
         (else (told-apart ?one ?asker))))
@@ -233,7 +233,7 @@
 ; (told-apart ?one ?asker) - what tells ?one from the others of his name @self holds, said to ?asker: the
 ; relation he alone of them stands in to a fixed point; @unknown when none does.
 (define-func told-apart (?one ?asker)
-  (bind (identifying-belief ?one @nothing ?asker (concat [?one] (unsettled-namesakes ?one))) ?held)
+  (bind ?held (identifying-belief ?one @nothing ?asker (concat [?one] (unsettled-namesakes ?one))))
   (cond (case (substantial ?held) (relation-description ?held))
         (else @unknown)))
 
@@ -241,18 +241,18 @@
 ; son"; else his job - "a clerk at Smithfield's"; else the state he is best known for. @unknown when @self
 ; holds none it means, or nothing of him but the name.
 (define-func who-is (?asked ?asker)
-  (bind (asked-man ?asked ?asker) ?man)
-  (bind (cond (case (is-object ?man) (known-bond-belief ?man ?asker)) (else @nothing)) ?bond)
-  (bind (cond (case (is-object ?man) (any /most-substantial <holds-job ?man ?>:@o)) (else @nothing)) ?job)
-  (bind (cond (case (is-object ?man) (most-notable ?man)) (else @nothing)) ?notable)
+  (bind ?man (asked-man ?asked ?asker))
+  (bind ?bond (cond (case (is-object ?man) (known-bond-belief ?man ?asker)) (else @nothing)))
+  (bind ?job (cond (case (is-object ?man) (any /most-substantial <holds-job ?man ?>:@o)) (else @nothing)))
+  (bind ?notable (cond (case (is-object ?man) (most-notable ?man)) (else @nothing)))
   (cond (case (not (is-object ?man)) @unknown)
         (case (substantial ?bond) (relation-description ?bond))
         (case (and (substantial ?job) (is-object ?job.target))
-          (bind ?job.target ?post)
+          (bind ?post ?job.target)
           {?man /pres job ?post})
         (case (substantial ?notable)
-          (bind ?notable.label ?label)
-          (bind ?notable.target ?value)
+          (bind ?label ?notable.label)
+          (bind ?value ?notable.target)
           '(o {@o /pres ?label ?value}))
         (else @unknown)))
 
@@ -260,8 +260,8 @@
 ; with it, and the job ?job he holds - "The name's Elias. Elias Pirouet. Lamplighter at Port Christie.";
 ; the line identifying him by that name. @unknown when he holds no name of his own.
 (define-func self-introduction (?name ?job)
-  (bind (formulaic own-name (name-part /first ?name) ?name) ?si-named)
-  (bind (flip (substantial ?job) ?job.target @nothing) ?si-post)
+  (bind ?si-named (formulaic own-name (name-part /first ?name) ?name))
+  (bind ?si-post (flip (substantial ?job) ?job.target @nothing))
   (cond (case (unsubstantial ?name) @unknown)
         (case (unsubstantial ?si-post)
               (set-msg-rider (formulaic self-introduction ?si-named) /(identifies @self ?name)))
@@ -275,54 +275,54 @@
 ; of it he will say is the vet's (formulate-utterance). @unknown when he holds none it means, or
 ; nothing to tell.
 (define-func tell-about (?asked ?asker ?by-bond)
-  (bind (asked-man ?asked ?asker) ?man)
-  (bind [] ?told)
+  (bind ?man (asked-man ?asked ?asker))
+  (bind ?told [])
   (if (and (is-object ?man) (is-object ?asker))
       (then
-        (bind (describing-facts ?man (/pres)) ?told)
-        (if (empty ?told) (then (bind (describing-facts ?man (/ever)) ?told)))))
-  (bind (cond (case (empty ?told) []) (else (volunteered ?man (tell-ordered ?told) (speaker-voice)))) ?said)
+        (bind ?told (describing-facts ?man (/pres)))
+        (if (empty ?told) (then (bind ?told (describing-facts ?man (/ever)))))))
+  (bind ?said (cond (case (empty ?told) []) (else (volunteered ?man (tell-ordered ?told) (speaker-voice)))))
   (if (and (is-object ?man) (not ?by-bond) (is-belief (how-known @self ?man)))
-      (then (bind (concat [(how-known @self ?man)] ?said) ?said)))
-  (bind (cond (case (is-object ?man) (any /most-substantial <ever-named ?man ?>:@o)) (else @nothing)) ?ta-named)
+      (then (bind ?said (concat [(how-known @self ?man)] ?said))))
+  (bind ?ta-named (cond (case (is-object ?man) (any /most-substantial <ever-named ?man ?>:@o)) (else @nothing)))
   (if (and (not (empty ?said)) (not ?by-bond) (is-belief ?ta-named))
-      (then (bind (concat [(formulaic name-echo ?ta-named.target)] ?said) ?said)))
+      (then (bind ?said (concat [(formulaic name-echo ?ta-named.target)] ?said))))
   (cond (case (empty ?said) @unknown)
         (else (set-msg-rider (with-sentences (msg /utterable /reply) ?said) /(telling account)))))
 
 ; (describing-facts ?man ?tense) - the facts of ?man @self holds in ?tense that a description says, his name and his
 ; ties to @self apart.
 (define-func describing-facts (?man ?tense)
-  (bind [] ?df-told)
+  (bind ?df-told [])
   (for-each ?df-fact (every {?man /(riders ?tense) ? ?})
-    (bind (cond (case (is-object ?df-fact.target) (eq ?df-fact.target @self)) (else @false)) ?df-to-self)
+    (bind ?df-to-self (cond (case (is-object ?df-fact.target) (eq ?df-fact.target @self)) (else @false)))
     (if (and (describing-label ?df-fact.label) (neq ?df-fact.label name) (not ?df-to-self))
-        (then (bind (concat ?df-told [?df-fact]) ?df-told))))
+        (then (bind ?df-told (concat ?df-told [?df-fact])))))
   ?df-told)
 
 ; (known-bond-belief ?man ?asker) - the bond belief @self holds of one standing to ?man that ?asker knows
 ; the holder of: @self first, then ?asker, then a man ?asker is no stranger to. @nothing for none.
 (define-func known-bond-belief (?man ?asker)
-  (bind @nothing ?best)
-  (bind k-no-fixed-point-rank ?best-rank)
+  (bind ?best @nothing)
+  (bind ?best-rank k-no-fixed-point-rank)
   (for-each ?held (every <holds-now ? ? ?man>:@o)
-    (bind ?held.subject ?holder)
-    (bind (fixed-point-rank ?holder ?asker) ?rank)
+    (bind ?holder ?held.subject)
+    (bind ?rank (fixed-point-rank ?holder ?asker))
     (if (and (< ?rank ?best-rank)
              (tie-label ?held.label)
              (or (< ?rank k-named-fixed-point-rank)
                  (substantial (any {?holder relationship ?asker}))
                  (substantial (any {?asker relationship ?holder}))))
-        (then (bind ?held ?best) (bind ?rank ?best-rank))))
+        (then (bind ?best ?held) (bind ?best-rank ?rank))))
   ?best)
 
 ; (most-notable ?man) - the news-worthy state of ?man told first, a bond, his job and his name apart; @nothing
 ; for none.
 (define-func most-notable (?man)
-  (bind [] ?candidates)
+  (bind ?candidates [])
   (for-each ?fact (every <holds-now ?man ? ?>:@o)
     (if (and (not (tie-label ?fact.label)) (neq ?fact.label job) (neq ?fact.label name) (has-flag ?fact news-worthy))
-        (then (bind (concat ?candidates [?fact]) ?candidates))))
+        (then (bind ?candidates (concat ?candidates [?fact])))))
   (cond (case (empty ?candidates) @nothing)
         (else (nth 0 (tell-ordered ?candidates)))))
 
@@ -354,12 +354,11 @@
 (define-const k-unmeasured-trait-mean 0.5)
 
 (define-func /trait-estimate trait-estimate (?te-trait ?te-who)
-  (bind k-unmeasured-trait-mean ?te-mean)
+  (bind ?te-mean k-unmeasured-trait-mean)
   (if (table-match continuous-traits trait ?te-trait mean-male ?te-male mean-female ?te-female)
-      (then (bind (cond (case {?te-who gender female} ?te-female)
-                        (case {?te-who gender male} ?te-male)
-                        (else (/ (+ ?te-male ?te-female) 2.0)))
-                  ?te-mean)))
+      (then (bind ?te-mean (cond (case {?te-who gender female} ?te-female)
+                                 (case {?te-who gender male} ?te-male)
+                                 (else (/ (+ ?te-male ?te-female) 2.0))))))
   (cond (case (and (table-match impressions trait ?te-trait kind ?te-kind weight ?te-weight)
                    {?te-who impression ?te-kind})
               (+ ?te-mean (* (* ?te-weight (prob {?te-who impression ?te-kind})) (- 1.0 ?te-mean))))
@@ -369,7 +368,7 @@
 ; ?victim, most likely bring to an intent to ?act against him (? for any act against him), said by what moves him;
 ; @unknown for none.
 (define-func who-would (?ww-victim ?ww-act)
-  (bind (suspect ?ww-victim ?ww-act @nothing) ?ww-suspect)
+  (bind ?ww-suspect (suspect ?ww-victim ?ww-act @nothing))
   (cond (case (is-list ?ww-suspect) (suspicion-reply (nth 0 ?ww-suspect) (nth 1 ?ww-suspect)))
         (else @unknown)))
 
@@ -389,7 +388,7 @@
 
 ; (whether-would ?victim ?act ?who) - whether any man (?who @nothing), or ?who, would come to it, the same way.
 (define-func whether-would (?wh-victim ?wh-act ?wh-who)
-  (bind (suspect ?wh-victim ?wh-act ?wh-who) ?wh-suspect)
+  (bind ?wh-suspect (suspect ?wh-victim ?wh-act ?wh-who))
   (cond (case (is-list ?wh-suspect) (suspicion-granted (nth 1 ?wh-suspect)))
         (else @unknown)))
 
@@ -400,8 +399,8 @@
 ; (his-trouble ?who) - the trouble ?who was in, as @self holds it: the terms set him, else his debt; @unknown for
 ; none.
 (define-func his-trouble (?who)
-  (bind (any /most-substantial {? /ever terms ?who}) ?ht-trouble)
-  (if (unsubstantial ?ht-trouble) (then (bind (any /most-substantial {?who /ever owe ?}) ?ht-trouble)))
+  (bind ?ht-trouble (any /most-substantial {? /ever terms ?who}))
+  (if (unsubstantial ?ht-trouble) (then (bind ?ht-trouble (any /most-substantial {?who /ever owe ?}))))
   (cond (case (substantial ?ht-trouble) ?ht-trouble)
         (else @unknown)))
 
@@ -421,7 +420,7 @@
 ; (why-leaving ?who) - why ?who meant to leave, as @self holds: what his intent to was caused by; @unknown when he
 ; holds no cause, or no such intent.
 (define-func why-leaving (?who)
-  (bind (any /most-substantial {?who /ever intent {?who emigrate}}) ?wl-intent)
+  (bind ?wl-intent (any /most-substantial {?who /ever intent {?who emigrate}}))
   (cond (case (unsubstantial ?wl-intent) @unknown)
         (case (is-belief (caused-by ?wl-intent {? /ever ? ?})) (caused-by ?wl-intent {? /ever ? ?}))
         (else @unknown)))
@@ -443,28 +442,28 @@
 
 ; (where-gambled ?who) - where ?who played at a game of chance, as @self holds; @unknown for nowhere he holds.
 (define-func where-gambled (?who)
-  (bind (a-game-of ?who) ?wg-game)
-  (bind (cond (case (substantial ?wg-game) (place-of ?wg-game)) (else @nothing)) ?wg-place)
+  (bind ?wg-game (a-game-of ?who))
+  (bind ?wg-place (cond (case (substantial ?wg-game) (place-of ?wg-game)) (else @nothing)))
   (cond (case (substantial ?wg-place) ?wg-place)
         (else @unknown)))
 
 ; (who-played-with ?who) - the men @self holds played at the same table as ?who: one, or a list of them; @unknown for
 ; none.
 (define-func who-played-with (?who)
-  (bind (a-game-of ?who) ?wpw-game)
-  (bind [] ?wpw-men)
+  (bind ?wpw-game (a-game-of ?who))
+  (bind ?wpw-men [])
   (if (substantial ?wpw-game)
       (then (for-each ?wpw-other (every <ever-played ?>:@o)
-              (if (same-game ?wpw-game ?wpw-other) (then (bind (concat ?wpw-men [?wpw-other.subject]) ?wpw-men))))))
+              (if (same-game ?wpw-game ?wpw-other) (then (bind ?wpw-men (concat ?wpw-men [?wpw-other.subject])))))))
   (cond (case (empty ?wpw-men) @unknown)
         (case (= (count ?wpw-men) 1) (nth 0 ?wpw-men))
         (else ?wpw-men)))
 
 (define-func played-with (?who ?whom)
-  (bind (a-game-of ?who) ?pw-game)
-  (bind @false ?pw-with)
+  (bind ?pw-game (a-game-of ?who))
+  (bind ?pw-with @false)
   (if (substantial ?pw-game)
-      (then (bind (substantial (any <ever-played ?whom (where (same-game ?pw-game @o))>:@o)) ?pw-with)))
+      (then (bind ?pw-with (substantial (any <ever-played ?whom (where (same-game ?pw-game @o))>:@o)))))
   ?pw-with)
 
 ; (how-much-owed ?who) - how much ?who owed, as @self holds; @unknown when he holds no sum.
@@ -484,7 +483,7 @@
 (define-func whose (?thing)
   (any /most-substantial {?wh-owner /ever own ?thing})
   (cond (case (substantial ?wh-owner) ?wh-owner)
-        (else (bind (owning-its-kind ? ?thing) ?wh-kin-owning)
+        (else (bind ?wh-kin-owning (owning-its-kind ? ?thing))
               (flip (substantial ?wh-kin-owning) ?wh-kin-owning.subject @unknown))))
 
 ; (owned-by ?thing ?who) - ?who owned ?thing, or a thing of its kind, as @self holds; @unknown when he holds neither.
@@ -496,8 +495,7 @@
 ; (owning-its-kind ?who ?thing) - @self's belief that ?who (any man, ?) owned a thing of ?thing's kind; @nothing for
 ; none.
 (define-func owning-its-kind (?who ?thing)
-  (pick (bind (any /most-substantial {?who /ever own ?} (where (and (is-object @o.target) (eq (kind @o.target) (kind ?thing)))))
-              ?oik-owning)
+  (pick (bind ?oik-owning (any /most-substantial {?who /ever own ?} (where (and (is-object @o.target) (eq (kind @o.target) (kind ?thing))))))
         /(substantial-pick ?oik-owning) /(else-pick @nothing)))
 
 ; (why-has ?who ?thing) - why ?who had ?thing, as @self holds: a steamer ticket, for he meant to leave the island;

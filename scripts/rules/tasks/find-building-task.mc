@@ -18,15 +18,15 @@
 ; The house he has seen at the premises of ?sought's address, when it is not ?sought itself: the
 ; house he reads the doors of. @nothing for a kind, or before he has seen one.
 (define-func find-building-house (?sought)
-  (bind (flip (is-kind ?sought) @nothing (find-building-found ?sought)) ?house)
+  (bind ?house (flip (is-kind ?sought) @nothing (find-building-found ?sought)))
   (flip (and (substantial ?house) (neq ?house ?sought)) ?house @nothing))
 
 ; The homes of ?house whose address @self has not read.
 (define-func unread-homes (?house)
-  (bind [] ?unread)
+  (bind ?unread [])
   (for-each ?unit (spatial ?house parts unit)
     (if (not (is-address (address ?unit)))
-        (then (bind (concat ?unread [?unit]) ?unread))))
+        (then (bind ?unread (concat ?unread [?unit])))))
   ?unread)
 
 (task {@self find-building ?sought ?region}:?find-building

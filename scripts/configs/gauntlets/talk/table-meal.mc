@@ -35,9 +35,9 @@
 ; a new one.
 (define-func table-meal-larder (?home)
   (spatial ?home room kitchen /env): ?kitchen
-  (bind @nothing ?larder)
+  (bind ?larder @nothing)
   (for-each ?pile (spatial ?kitchen contents pile /env)
-    (if (attr-is ?pile content-kind food) (then (bind ?pile ?larder))))
+    (if (attr-is ?pile content-kind food) (then (bind ?larder ?pile))))
   (if (unsubstantial ?larder)
       (then (create-entity pile ?kitchen): ?larder
             (set-attr ?larder content-kind food)
@@ -145,16 +145,16 @@
 ; started within a meal.
 (define-func table-meal-talk-within-meal (?man ?other)
   (enter-mind ?man)
-  (bind (debug-to-mind ?other) ?known)
-  (bind @false ?found)
+  (bind ?known (debug-to-mind ?other))
+  (bind ?found @false)
   (if (is-object ?known)
       (then
         (for-each ?part (every {? participant @self /ever})
-          (bind ?part.subject ?talk)
-          (bind (any /most-substantial {?talk occasion ?}) ?within)
+          (bind ?talk ?part.subject)
+          (bind ?within (any /most-substantial {?talk occasion ?}))
           (if (and (substantial (any {?talk participant ?known /ever}))
                    (is-belief ?within) (is-a ?within.target meal))
-              (then (bind @true ?found) (break))))))
+              (then (bind ?found @true) (break))))))
   (exit-mind)
   ?found)
 
@@ -166,10 +166,10 @@
 ; ?kind.
 (define-func table-meal-within (?man ?kind)
   (enter-mind ?man)
-  (bind @false ?found)
+  (bind ?found @false)
   (for-each ?within (every {? occasion ? /ever})
     (if (and (is-a ?within.subject meal) (is-a ?within.target ?kind))
-        (then (bind @true ?found) (break))))
+        (then (bind ?found @true) (break))))
   (exit-mind)
   ?found)
 

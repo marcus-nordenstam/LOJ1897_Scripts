@@ -10,14 +10,14 @@
           (belief (cook-claim ?household))
           (effects (bb-public-write ?household bbk-cook @self))))
       (try
-        (bind (bb-public-read ?household bbk-cook) ?cook)
+        (bind ?cook (bb-public-read ?household bbk-cook))
         (when (substantial ?cook))
         (effects (maintain-belief {?household cook ?cook}))))))
 
 ; (cook-claim ?household) - @self should cook for ?household: nobody does, or his claim is the
 ; stronger; an equal claim leaves the cook it has.
 (define-func cook-claim (?household)
-  (bind (bb-public-read ?household bbk-cook) ?cc-cook)
+  (bind ?cc-cook (bb-public-read ?household bbk-cook))
   (or (unsubstantial ?cc-cook)
       (and (neq ?cc-cook @self)
            (> (bb-public-read-rec ?household bbk-member @self /claim)

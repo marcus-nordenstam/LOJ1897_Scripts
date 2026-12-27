@@ -17,7 +17,7 @@
     (check (spatial @self can-reach ?thing /env)))
 
   (effects
-    (bind (max 0.0 (- (attr ?thing open-amount) (/ (act-dt) k-open-seconds))) ?amount)
+    (bind ?amount (max 0.0 (- (attr ?thing open-amount) (/ (act-dt) k-open-seconds))))
     (articulate ?thing ?amount)
     (if (<= ?amount 0.0)
         (then

@@ -54,16 +54,16 @@
 ; a shift.
 (define-func shift-talk-with (?man ?other)
   (enter-mind ?man)
-  (bind (debug-to-mind ?other) ?known)
-  (bind @false ?found)
+  (bind ?known (debug-to-mind ?other))
+  (bind ?found @false)
   (if (is-object ?known)
       (then
         (for-each ?part (every {? participant @self /ever})
-          (bind ?part.subject ?talk)
-          (bind (any /most-substantial {?talk occasion ?}) ?within)
+          (bind ?talk ?part.subject)
+          (bind ?within (any /most-substantial {?talk occasion ?}))
           (if (and (substantial (any {?talk participant ?known /ever}))
                    (is-belief ?within) (is-a ?within.target shift))
-              (then (bind @true ?found) (break))))))
+              (then (bind ?found @true) (break))))))
   (exit-mind)
   ?found)
 

@@ -8,13 +8,13 @@
 (define-const k-reckless-games-per-day 0.5)
 
 (define-func games-within-lookback (?player)
-  (bind 0.0 ?games)
+  (bind ?games 0.0)
   (for-each ?PLAY-GAME (every <ever-played ?player>:@o)
     (if (< (elapsed /days ?PLAY-GAME) k-sobriety-lookback-days)
-        (then (bind (+ ?games 1.0) ?games))))
+        (then (bind ?games (+ ?games 1.0)))))
   ?games)
 
 ; 1 for a man who does not gamble, falling to 0 at k-reckless-games-per-day.
 (define-func what-prudence (?player)
-  (bind (/ (games-within-lookback ?player) (max 1.0 (nights-slept-within-lookback))) ?rate)
+  (bind ?rate (/ (games-within-lookback ?player) (max 1.0 (nights-slept-within-lookback))))
   (clamp (- 1.0 (/ ?rate k-reckless-games-per-day)) 0.0 1.0))

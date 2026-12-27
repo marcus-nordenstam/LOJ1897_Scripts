@@ -24,12 +24,12 @@
 
 ; (lamplighter-level-home ?n) - the (?n + 1)th of the level's own homes, past the terrace.
 (define-func lamplighter-level-home (?n)
-  (bind @nothing ?llh-home)
-  (bind 0 ?llh-seen)
+  (bind ?llh-home @nothing)
+  (bind ?llh-seen 0)
   (for-each ?llh-unit (env-entities unit)
     (if (not (is-a (spatial ?llh-unit building /env) rowhouse))
-        (then (if (eq ?llh-seen ?n) (then (bind ?llh-unit ?llh-home)))
-              (bind (+ ?llh-seen 1) ?llh-seen))))
+        (then (if (eq ?llh-seen ?n) (then (bind ?llh-home ?llh-unit)))
+              (bind ?llh-seen (+ ?llh-seen 1)))))
   (check (substantial ?llh-home))
   ?llh-home)
 

@@ -31,7 +31,7 @@
 
 ; (occasion-place-of ?occ) - where ?occ is held (occasion-place), its venue read off it.
 (define-func occasion-place-of (?occ)
-  (bind (any /most-substantial {?occ venue ?}) ?venue)
+  (bind ?venue (any /most-substantial {?occ venue ?}))
   (flip (is-belief ?venue) (occasion-place ?occ ?venue.target) @nothing))
 
 ; (occurrence-end-hour ?held-on) - the hour after the last minute of the occurrence of ?held-on on now,
@@ -48,7 +48,7 @@
 ; kitchen, when the venue has one; a meal held at a table, the room the table stands in; anything else
 ; anywhere in the venue.
 (define-func occasion-place (?occ ?venue)
-  (bind (flip (is-a ?occ meal) (spatial ?venue room kitchen) @nothing) ?op-table)
+  (bind ?op-table (flip (is-a ?occ meal) (spatial ?venue room kitchen) @nothing))
   (cond (case (substantial ?op-table) ?op-table)
         (case (is-a ?venue table) (tolerate (spatial ?venue space)))
         (else ?venue)))

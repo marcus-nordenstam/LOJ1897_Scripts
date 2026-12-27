@@ -14,47 +14,47 @@
 
 ; (wondered-ever ?man) - @self wonders, or has wondered, who ?man is.
 (define-func wondered-ever (?man)
-  (bind (substantial (any {@self wonder ? /ever} (where (eq (whom-asked @o.target) ?man)))) ?ever)
+  (bind ?ever (substantial (any {@self wonder ? /ever} (where (eq (whom-asked @o.target) ?man)))))
   ?ever)
 
 ; (held-namesakes ?man) - how many men @self holds, not known from lines alone, ?man's name could be.
 (define-func held-namesakes (?man)
-  (bind 0 ?count)
+  (bind ?count 0)
   (for-each ?other (namesakes ?man)
     (if (not (reported ?other))
-        (then (bind (+ ?count 1) ?count))))
+        (then (bind ?count (+ ?count 1)))))
   ?count)
 
 ; (held-name ?man) - the name @self holds ?man by, or @nothing.
 (define-func held-name (?man)
-  (bind (any /most-substantial {?man name ?}) ?named)
+  (bind ?named (any /most-substantial {?man name ?}))
   (flip (is-belief ?named) ?named.target @nothing))
 
 ; (names-tell-apart ?man) - every man @self holds, not known from lines alone, that ?man's name could
 ; be holds a fuller name of his own, no two the same: completing it tells which he is.
 (define-func names-tell-apart (?man)
-  (bind (held-name ?man) ?name)
-  (bind @true ?apart)
+  (bind ?name (held-name ?man))
+  (bind ?apart @true)
   (for-each ?other (namesakes ?man)
     (if (not (reported ?other))
         (then
-          (bind (held-name ?other) ?other-name)
-          (bind 0 ?alike)
+          (bind ?other-name (held-name ?other))
+          (bind ?alike 0)
           (for-each ?third (namesakes ?man)
             (if (and (not (reported ?third)) (eq (held-name ?third) ?other-name))
-                (then (bind (+ ?alike 1) ?alike))))
+                (then (bind ?alike (+ ?alike 1)))))
           (if (or (unsubstantial ?other-name) (eq ?other-name ?name) (> ?alike 1))
-              (then (bind @false ?apart))))))
+              (then (bind ?apart @false))))))
   ?apart)
 
 ; (wonder-identity ?man) - @self, knowing ?man only from lines, wonders what tells who he is.
 (define-func wonder-identity (?man)
   (if (and (is-object ?man) (reported ?man) (is-a ?man human) (not (wondered-ever ?man)))
       (then
-        (bind (held-name ?man) ?name)
-        (bind (full-named ?man) ?full)
-        (bind (rest-of-name ?man) ?rest)
-        (bind (held-namesakes ?man) ?held)
+        (bind ?name (held-name ?man))
+        (bind ?full (full-named ?man))
+        (bind ?rest (rest-of-name ?man))
+        (bind ?held (held-namesakes ?man))
         (cond (case (unsubstantial ?name) (begin-belief {@self wonder {?man name ?}}))
               (case (and (not ?full) (names-tell-apart ?man)) (begin-belief {@self wonder ?rest}))
               (case (or (not ?full) (> ?held 1)) (begin-belief {@self wonder ?man}))
@@ -75,7 +75,7 @@
 ; what tells him apart or introduces him (adopt-identity; a statement of him was adopted on hearing):
 ; the question is answered, however that then settles him, unless the answer was "I don't know".
 (define-func answer-identity (?SAY ?man ?talk)
-  (bind (adopt-identity ?SAY ?man ?talk) ?out)
+  (bind ?out (adopt-identity ?SAY ?man ?talk))
   (if (not (matches ?SAY.target (msg @unknown)))
       (then
         (for-each ?wonder (every {@self wonder ?})

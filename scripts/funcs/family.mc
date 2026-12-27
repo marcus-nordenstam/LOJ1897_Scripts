@@ -13,12 +13,12 @@
 
 ; (family-of ?person) - the family ?person is a spouse in, as @self holds it, or @nothing.
 (define-func family-of (?person)
-  (bind (any /most-substantial {?person family ?}) ?spouse-in)
+  (bind ?spouse-in (any /most-substantial {?person family ?}))
   (flip (is-belief ?spouse-in) ?spouse-in.target @nothing))
 
 ; (birth-family-of ?person) - the family ?person was born into, as @self holds it, or @nothing.
 (define-func birth-family-of (?person)
-  (bind (any /most-substantial {?person birth-family ?}) ?born-in)
+  (bind ?born-in (any /most-substantial {?person birth-family ?}))
   (flip (is-belief ?born-in) ?born-in.target @nothing))
 
 ; (has-spouse ?family) - @self holds someone a spouse in ?family.
@@ -38,7 +38,7 @@
 
 ; (bear-into ?person ?family) - ?person was born into ?family, and into no other.
 (define-func bear-into (?person ?family)
-  (bind (birth-family-of ?person) ?born-in)
+  (bind ?born-in (birth-family-of ?person))
   (if (and (substantial ?born-in) (neq ?born-in ?family))
       (then
         (end-belief {?person birth-family ?born-in})
@@ -54,7 +54,7 @@
   (if (and (substantial ?merged) (neq ?kept ?merged))
       (then
         (for-each ?spouse-in (every {? family ?merged})
-          (bind ?spouse-in.subject ?spouse)
+          (bind ?spouse ?spouse-in.subject)
           (end-belief ?spouse-in)
           (enter-family ?spouse ?kept))
         (for-each ?born-in (every {? birth-family ?merged})
@@ -72,10 +72,10 @@
 ; (may-be-spouse-in ?family ?person) - ?person may be a spouse in ?family: nobody is, or only his
 ; spouse is.
 (define-func may-be-spouse-in (?family ?person)
-  (bind @true ?may)
+  (bind ?may @true)
   (for-each ?spouse-in (every {? family ?family})
     (if (and (neq ?spouse-in.subject ?person) (not (married ?person ?spouse-in.subject)))
-        (then (bind @false ?may) (break))))
+        (then (bind ?may @false) (break))))
   ?may)
 
 ; (parent-in ?family ?person) - @self holds ?person the parent of a child born into ?family.
@@ -86,16 +86,15 @@
 ; he founds, or hers when a child of his was born into it. Hers merges into his only when each has a
 ; child born into his own; a bride who has none in hers leaves it for his, and it stays as it was.
 (define-func wed-families (?husband ?wife)
-  (bind (family-of ?husband) ?his)
-  (bind (family-of ?wife) ?hers)
-  (bind (flip (substantial ?hers) (parent-in ?hers ?husband) @false) ?hers-is-his)
-  (bind (flip (and (substantial ?his) (substantial ?hers))
-              (and (parent-in ?his ?husband) (parent-in ?hers ?wife))
-              @false)
-        ?both-with-children)
+  (bind ?his (family-of ?husband))
+  (bind ?hers (family-of ?wife))
+  (bind ?hers-is-his (flip (substantial ?hers) (parent-in ?hers ?husband) @false))
+  (bind ?both-with-children (flip (and (substantial ?his) (substantial ?hers))
+                                  (and (parent-in ?his ?husband) (parent-in ?hers ?wife))
+                                  @false))
   (cond (case (substantial ?his) @nothing)
-        (case ?hers-is-his (bind ?hers ?his))
-        (else (bind (o /invent family) ?his)))
+        (case ?hers-is-his (bind ?his ?hers))
+        (else (bind ?his (o /invent family))))
   (if (or ?both-with-children ?hers-is-his)
       (then (merge-families ?his ?hers)))
   (enter-family ?husband ?his)
@@ -105,13 +104,13 @@
 ; his whatever was held of him before; his father's is, when no mother of his is held. A parent
 ; known in no family is a spouse in the child's, when it has no spouse but his own, or founds one.
 (define-func parent-families (?child ?parent)
-  (bind (mother-of ?child) ?mother)
-  (bind (or (unsubstantial ?mother) (eq ?mother ?parent)) ?decides)
-  (bind (birth-family-of ?child) ?born-in)
-  (bind (family-of ?parent) ?parents)
+  (bind ?mother (mother-of ?child))
+  (bind ?decides (or (unsubstantial ?mother) (eq ?mother ?parent)))
+  (bind ?born-in (birth-family-of ?child))
+  (bind ?parents (family-of ?parent))
   (cond (case (substantial ?parents) @nothing)
-        (case (and (substantial ?born-in) (may-be-spouse-in ?born-in ?parent)) (bind ?born-in ?parents))
-        (case ?decides (bind (o /invent family) ?parents))
+        (case (and (substantial ?born-in) (may-be-spouse-in ?born-in ?parent)) (bind ?parents ?born-in))
+        (case ?decides (bind ?parents (o /invent family)))
         (else @nothing))
   (if (substantial ?parents)
       (then (enter-family ?parent ?parents)))
@@ -125,11 +124,11 @@
 ; stay two when both have spouses (half-siblings), unless ?always (step-siblings, whose parents'
 ; families are one by the marriage).
 (define-func sibling-families (?a ?b ?always)
-  (bind (birth-family-of ?a) ?a-born-in)
-  (bind (birth-family-of ?b) ?b-born-in)
+  (bind ?a-born-in (birth-family-of ?a))
+  (bind ?b-born-in (birth-family-of ?b))
   (if (and (unsubstantial ?a-born-in) (unsubstantial ?b-born-in))
       (then
-        (bind (o /invent family) ?a-born-in)
+        (bind ?a-born-in (o /invent family))
         (bear-into ?a ?a-born-in)))
   (cond (case (unsubstantial ?a-born-in) (bear-into ?a ?b-born-in))
         (case (unsubstantial ?b-born-in) (bear-into ?b ?a-born-in))
@@ -141,12 +140,12 @@
 ; (step-families ?child ?step) - ?step is a spouse in the family ?child was born into: his own
 ; family, when he has one, and the child's are one.
 (define-func step-families (?child ?step)
-  (bind (birth-family-of ?child) ?born-in)
+  (bind ?born-in (birth-family-of ?child))
   (if (unsubstantial ?born-in)
       (then
-        (bind (o /invent family) ?born-in)
+        (bind ?born-in (o /invent family))
         (bear-into ?child ?born-in)))
-  (bind (family-of ?step) ?steps)
+  (bind ?steps (family-of ?step))
   (if (unsubstantial ?steps)
       (then (enter-family ?step ?born-in))
       (else (merge-families ?steps ?born-in))))

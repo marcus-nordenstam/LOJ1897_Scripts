@@ -52,10 +52,10 @@
 ; what they demand, or his forgoing what they forbid, is caused by them. A man who means to pay his
 ; blackmailer answers him, however he fears him; one who refuses avoids him.
 (define-func honours-terms-of (?maker)
-  (bind @false ?honours)
+  (bind ?honours @false)
   (for-each ?terms (every {?maker terms @self ?})
     (if (substantial (any {@self intent|forgo ? /(caused-by ?terms)}))
-        (then (bind @true ?honours) (break))))
+        (then (bind ?honours @true) (break))))
   ?honours)
 
 ; (means-to-speak-to ?speaker) - @self means to speak to ?speaker himself: a line to him intended that
@@ -70,10 +70,10 @@
 ; a hail of him, a loan sought of him, a question put to him. Answering his hail, taking it up or
 ; turning it down, is none: it is what the reason decides.
 (define-func pursues (?man)
-  (bind @false ?pursues)
+  (bind ?pursues @false)
   (for-each ?act (concat (proposals {@self ? ?man}) (proposals {@self ? ? ?man}))
     (if (and (is-a ?act.label task) (neq ?act.label take-up) (neq ?act.label turn-down))
-        (then (bind @true ?pursues) (break))))
+        (then (bind ?pursues @true) (break))))
   ?pursues)
 
 (driver answer-hail-driver
@@ -85,11 +85,11 @@
           (belief (substantial (left-for ?talk)) (not (obligation-hail ?speaker)))
           (declare-utility unbeatable)
           (effects
-            (bind (under-way (left-for ?talk)) ?reason)
+            (bind ?reason (under-way (left-for ?talk)))
             (maintain-proposal {@self turn-down ?speaker (formulaic excused-refusal ?reason)} /quit-trying-on-fail)))
         (try
           (belief (answers-by-reason ?speaker))
-          (bind (reason-utility ?speaker) ?reason)
+          (bind ?reason (reason-utility ?speaker))
           (declare-utility (utility-band ?reason) (utility-value ?reason))
           (effects (maintain-proposal {@self take-up ?speaker})))
         (try
@@ -105,6 +105,6 @@
           (declare-utility unbeatable)
           (effects (maintain-proposal {@self turn-down ?speaker (formulaic weary-refusal)} /quit-trying-on-fail)))
         (try
-          (bind (hail-utility ?speaker) ?utility)
+          (bind ?utility (hail-utility ?speaker))
           (declare-utility (utility-band ?utility) (utility-value ?utility))
           (effects (maintain-proposal {@self take-up ?speaker})))))))

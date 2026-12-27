@@ -12,10 +12,10 @@
 
 ; (roster-lacks ?talk) - a participant in ?talk is not yet a participant of it in @self's mind.
 (define-func roster-lacks (?talk)
-  (bind @false ?lacks)
+  (bind ?lacks @false)
   (for-each ?participant (talk-participants ?talk)
     (if (unsubstantial (any {?talk participant ?participant}))
-        (then (bind @true ?lacks) (break))))
+        (then (bind ?lacks @true) (break))))
   ?lacks)
 
 ; (roster-add ?talk) - every participant in ?talk takes part in it from now in @self's mind.

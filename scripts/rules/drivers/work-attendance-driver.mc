@@ -18,7 +18,7 @@
     (role ?job {@self job ?job}
     (role ?org {?job org ?org}           ; PRODUCED-RESTRICTED: ?org threaded off ?job (unified)
       (role ?wp {?org workplace ?wp}
-        (bind (initially (current-shift ?job)) ?hours)
+        (bind ?hours (initially (current-shift ?job)))
         (when (on-shift ?hours))
         (declare-utility duty (* k-work-drive-value (* (clamp (+ 1.0 (delib-ctr ?industriousness k-drive-trait-swing)) 0.0 2.0)
                                                    (clamp (+ 1.0 (delib-ctrc (any /most-substantial {@self stress ?=0.5}).target (- 0.0 k-drive-mood-swing))) 0.0 2.0))))

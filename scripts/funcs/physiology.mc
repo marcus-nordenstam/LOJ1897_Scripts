@@ -52,7 +52,7 @@
 ; The band a drive ?v stands in - 0 below ?low, 1 below ?high, 2 above - as mint-band settles
 ; it: within the dead band of a threshold it keeps the band ?was.
 (define-func drive-band (?v ?low ?high ?was)
-  (bind (band-dead-band) ?dead)
+  (bind ?dead (band-dead-band))
   (cond (case (>= ?v (+ ?high ?dead)) 2)
         (case (and (>= ?v (+ ?low ?dead)) (< ?v (- ?high ?dead))) 1)
         (case (< ?v (- ?low ?dead)) 0)
@@ -63,31 +63,31 @@
 ; the body as last charged plus the ?uncharged minutes since. ?max when nothing crosses within
 ; it. The engine cuts an act longer than an hour to this, so he decides again as it changes.
 (define-func /body-horizon body-horizon (?uncharged ?max)
-  (bind (attr @self fatigue) ?fatigue)
-  (bind (attr @self hunger) ?hunger)
-  (bind (attr @self adrenaline) ?adrenaline)
-  (bind (drive-band (attr @self sleepiness) k-tired-min k-sleepy-min 0) ?alertness-was)
-  (bind (drive-band (attr @self appetite) k-hungry-min k-famished-min 0) ?satiety-was)
-  (bind ?max ?horizon)
-  (bind 0.0 ?k)
+  (bind ?fatigue (attr @self fatigue))
+  (bind ?hunger (attr @self hunger))
+  (bind ?adrenaline (attr @self adrenaline))
+  (bind ?alertness-was (drive-band (attr @self sleepiness) k-tired-min k-sleepy-min 0))
+  (bind ?satiety-was (drive-band (attr @self appetite) k-hungry-min k-famished-min 0))
+  (bind ?horizon ?max)
+  (bind ?k 0.0)
   (repeat k-body-clock-search-steps
-    (bind (+ ?k 1.0) ?k)
-    (bind (* ?k k-body-clock-step-min) ?m)
+    (bind ?k (+ ?k 1.0))
+    (bind ?m (* ?k k-body-clock-step-min))
     (if (> ?m ?max) (then (break)))
-    (bind (/ (+ ?uncharged ?m) k-minutes-per-hour) ?hours)
-    (bind (circadian-pressure (+ (time seconds) (seconds ?m min))) ?clock)
-    (bind (- 1.0 (clamp (- ?adrenaline (* ?hours k-adrenaline-decay-per-hour)) 0.0 k-adrenaline-max)) ?mask)
-    (bind (clamp (+ ?fatigue (* ?hours k-fatigue-accrue-per-hour)) 0.0 k-fatigue-max) ?f)
-    (bind (clamp (* ?mask (+ ?f ?clock)) 0.0 k-fatigue-max) ?sleepiness)
-    (bind (clamp (+ ?hunger (* ?hours k-hunger-accrue-per-hour)) 0.0 k-hunger-max) ?h)
-    (bind (clamp (* ?mask (- ?h (max 0.0 ?clock))) 0.0 k-hunger-max) ?appetite)
+    (bind ?hours (/ (+ ?uncharged ?m) k-minutes-per-hour))
+    (bind ?clock (circadian-pressure (+ (time seconds) (seconds ?m min))))
+    (bind ?mask (- 1.0 (clamp (- ?adrenaline (* ?hours k-adrenaline-decay-per-hour)) 0.0 k-adrenaline-max)))
+    (bind ?f (clamp (+ ?fatigue (* ?hours k-fatigue-accrue-per-hour)) 0.0 k-fatigue-max))
+    (bind ?sleepiness (clamp (* ?mask (+ ?f ?clock)) 0.0 k-fatigue-max))
+    (bind ?h (clamp (+ ?hunger (* ?hours k-hunger-accrue-per-hour)) 0.0 k-hunger-max))
+    (bind ?appetite (clamp (* ?mask (- ?h (max 0.0 ?clock))) 0.0 k-hunger-max))
     (if (or (not (= (drive-band ?sleepiness k-tired-min k-sleepy-min ?alertness-was) ?alertness-was))
             (not (= (drive-band ?appetite k-hungry-min k-famished-min ?satiety-was) ?satiety-was)))
-        (then (bind ?m ?horizon) (break))))
+        (then (bind ?horizon ?m) (break))))
   ?horizon)
 
 (define-func clear-intoxication (?hours)
-  (bind (attr @self intoxication) ?intoxication)
+  (bind ?intoxication (attr @self intoxication))
   (if (> ?intoxication 0.0)
       (then (set-attr @self intoxication
                       (max 0.0 (- ?intoxication (* ?hours k-intoxication-clear-per-hour)))))))
@@ -97,14 +97,14 @@
 ; one lump fades the sting only from the instant pain was last written - a blow late in the span is
 ; fresh.
 (define-func settle-pain (?span)
-  (bind (attr @self pain) ?pain)
+  (bind ?pain (attr @self pain))
   (if (> ?pain 0.0)
       (then
-        (bind (min ?span (elapsed /minutes /float (attr-timestamp @self pain))) ?stung-for)
-        (bind (pow 0.5 (/ ?stung-for k-pain-sting-half-life-min)) ?fade)
-        (bind (wound-ache @self) ?ache)
-        (bind (+ ?ache (* (max 0.0 (- ?pain ?ache)) ?fade)) ?faded)
-        (bind (flip (< (- ?faded ?ache) k-pain-settled-margin) ?ache ?faded) ?settled)
+        (bind ?stung-for (min ?span (elapsed /minutes /float (attr-timestamp @self pain))))
+        (bind ?fade (pow 0.5 (/ ?stung-for k-pain-sting-half-life-min)))
+        (bind ?ache (wound-ache @self))
+        (bind ?faded (+ ?ache (* (max 0.0 (- ?pain ?ache)) ?fade)))
+        (bind ?settled (flip (< (- ?faded ?ache) k-pain-settled-margin) ?ache ?faded))
         (if (not (= ?settled ?pain))
             (then (set-attr @self pain ?settled))))))
 
@@ -168,10 +168,10 @@
 
 ; True when ?instant lies in any of ?job's working hours.
 (define-func working-at (?job ?instant)
-  (bind @nothing ?wa-in)
+  (bind ?wa-in @nothing)
   (for-each ?wh (every {?job working-hours ?})
     (if (within ?instant ?wh.target)
-        (then (bind 1 ?wa-in))))
+        (then (bind ?wa-in 1))))
   (substantial ?wa-in))
 
 ; True when @self lives by night: his working hours hold last night's midnight or tonight's.
@@ -304,23 +304,23 @@
 
 ; His warmth toward the others in his talk through its neutral point, (1 + warmth) / 2.
 (define-func company-warmth ()
-  (bind (what-talk @self) ?talk)
-  (bind 0.0 ?sum)
-  (bind 0.0 ?count)
+  (bind ?talk (what-talk @self))
+  (bind ?sum 0.0)
+  (bind ?count 0.0)
   (if (substantial ?talk)
       (then
         (for-each ?participant (talk-participants ?talk)
           (if (neq ?participant @self)
-              (then (bind (+ ?sum (* 0.5 (+ 1.0 (stance ?participant warmth)))) ?sum)
-                    (bind (+ ?count 1.0) ?count))))))
+              (then (bind ?sum (+ ?sum (* 0.5 (+ 1.0 (stance ?participant warmth)))))
+                    (bind ?count (+ ?count 1.0)))))))
   (cond (case (> ?count 0.0) (/ ?sum ?count))
         (else 0.5)))
 
 ; Above zero company relieves the hunger; below zero each social hour wears him toward crowded.
 (define-func company-relief (?was ?hours ?warmth ?sociability)
-  (bind (* k-social-relief-per-hour ?warmth) ?relief-rate)
-  (bind (* k-social-relief-per-hour (- k-sociability-max ?sociability) (- 1.0 ?warmth)) ?wear-rate)
-  (bind (* ?hours ?relief-rate) ?relief)
+  (bind ?relief-rate (* k-social-relief-per-hour ?warmth))
+  (bind ?wear-rate (* k-social-relief-per-hour (- k-sociability-max ?sociability) (- 1.0 ?warmth)))
+  (bind ?relief (* ?hours ?relief-rate))
   (clamp (cond (case (<= ?was 0.0) (- ?was (* ?hours ?wear-rate)))
                (case (< ?relief ?was) (- ?was ?relief))
                (else (- 0.0 (* (- ?hours (/ ?was ?relief-rate)) ?wear-rate))))
@@ -383,16 +383,16 @@
 
 ; The soreness an unhealed ?wound on ?part aches with, else 0.
 (define-func wound-soreness (?part ?wound)
-  (bind 0.0 ?aching)
+  (bind ?aching 0.0)
   (if (and (table-match wound-healing wound ?wound soreness ?soreness)
            (not (wound-healed ?part ?wound)))
-      (then (bind ?soreness ?aching)))
+      (then (bind ?aching ?soreness)))
   ?aching)
 
 ; The ache of ?body's unhealed wounds, the largest soreness among them.
 (define-func wound-ache (?body)
-  (bind 0.0 ?ache)
+  (bind ?ache 0.0)
   (for-each ?part (spatial ?body parts /env)
     (for-each ?wound (attr-values ?part blemish)
-      (bind (max ?ache (wound-soreness ?part ?wound)) ?ache)))
+      (bind ?ache (max ?ache (wound-soreness ?part ?wound)))))
   ?ache)

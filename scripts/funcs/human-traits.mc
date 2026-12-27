@@ -173,20 +173,20 @@
 ; per human, so population means stay put. The jitter spreads the forced
 ; standouts instead of piling them on the threshold.
 (define-func accentuate-traits (?h ?gender)
-  (bind @nothing ?hi-trait)
-  (bind 0.0 ?hi-mean)
-  (bind -2.0 ?hi-dev)
-  (bind @nothing ?lo-trait)
-  (bind 0.0 ?lo-mean)
-  (bind 2.0 ?lo-dev)
+  (bind ?hi-trait @nothing)
+  (bind ?hi-mean 0.0)
+  (bind ?hi-dev -2.0)
+  (bind ?lo-trait @nothing)
+  (bind ?lo-mean 0.0)
+  (bind ?lo-dev 2.0)
   (for-each-row continuous-traits
       /(trait ?t) /(mean-male ?mm) /(mean-female ?mf)
     (sex-trait-mean ?gender ?mm ?mf): ?mean
     (- (attr ?h ?t) ?mean): ?dev
     (if (> ?dev ?hi-dev)
-      (then (bind ?t ?hi-trait) (bind ?mean ?hi-mean) (bind ?dev ?hi-dev)))
+      (then (bind ?hi-trait ?t) (bind ?hi-mean ?mean) (bind ?hi-dev ?dev)))
     (if (< ?dev ?lo-dev)
-      (then (bind ?t ?lo-trait) (bind ?mean ?lo-mean) (bind ?dev ?lo-dev))))
+      (then (bind ?lo-trait ?t) (bind ?lo-mean ?mean) (bind ?lo-dev ?dev))))
   (if (and (substantial ?hi-trait) (< ?hi-dev k-standout-delta))
     (then
       (set-attr ?h ?hi-trait
@@ -203,18 +203,17 @@
 ; The school ?h is taught to write in: a child learns its mother's, anyone else the one
 ; its class buys.
 (define-func handwriting-school (?class ?mother)
-  (bind @nothing ?school)
+  (bind ?school @nothing)
   (if (substantial ?mother)
     (then
       (for-each-row handwriting-schools /(school ?s)
-        (if (is-a (attr ?mother handwriting) ?s) (then (bind ?s ?school) (break)))))
+        (if (is-a (attr ?mother handwriting) ?s) (then (bind ?school ?s) (break)))))
     (else
-      (bind (table-sample-weighted (switch (kind ?class)
-                                     (on upper handwriting-upper-dist)
-                                     (on middle handwriting-middle-dist)
-                                     (else handwriting-lower-dist))
-                                   value weight)
-            ?school)))
+      (bind ?school (table-sample-weighted (switch (kind ?class)
+                                             (on upper handwriting-upper-dist)
+                                             (on middle handwriting-middle-dist)
+                                             (else handwriting-lower-dist))
+                                           value weight))))
   ?school)
 
 ; One aspect of a hand: a bell-shaped draw about the middle of [?lo ?hi], clamped to it.
@@ -316,14 +315,13 @@
 ; worth noting.
 (define-func deal-features (?h ?gender)
   (rng-stream features)
-  (bind (cond (case (eq ?gender male)
-                    (compose-qualities head-hair full-head
-                                   (table-sample-weighted hair-length-dist value male)
-                                   (table-sample-weighted hair-style-dist value male)))
-              (else (compose-qualities head-hair full-head
-                                   (table-sample-weighted hair-length-dist value female)
-                                   (table-sample-weighted hair-style-dist value female))))
-        ?dressed)
+  (bind ?dressed (cond (case (eq ?gender male)
+                             (compose-qualities head-hair full-head
+                                            (table-sample-weighted hair-length-dist value male)
+                                            (table-sample-weighted hair-style-dist value male)))
+                       (else (compose-qualities head-hair full-head
+                                            (table-sample-weighted hair-length-dist value female)
+                                            (table-sample-weighted hair-style-dist value female)))))
   (set-attr ?h hair (refine-qualities (attr ?h hair) ?dressed))
   (if (chance k-notable-nose-chance)
       (then (set-attr ?h nose (compose-qualities nose (table-sample-weighted nose-shape-dist value weight))))))

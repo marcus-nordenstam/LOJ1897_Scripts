@@ -16,9 +16,9 @@
     (stage
       (effects
         (if (bb-any ?LET bbk-listing)
-            (then (bind (bb-read ?LET bbk-listing) ?listing))
+            (then (bind ?listing (bb-read ?LET bbk-listing)))
             (else (maintain-proposal {@self CREATE-ENTITY for-lease-listing}:?CREATE-ENTITY
-                    /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?listing)
+                    /(postlude (bind ?listing (bb-read ?CREATE-ENTITY bbk-created))
                                (bb-write ?LET bbk-listing ?listing)))))))
 
     (stage

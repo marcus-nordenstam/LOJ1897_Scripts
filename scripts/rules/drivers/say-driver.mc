@@ -67,8 +67,8 @@
       (lod presented)
       (belief (line-ready ?intent ?audience ?msg) (my-turn ?audience))
       (effects
-        (bind (formulate-utterance ?msg ?audience ?intent) ?vetted)
-        (bind (vetted-line ?vetted) ?line)
+        (bind ?vetted (formulate-utterance ?msg ?audience ?intent))
+        (bind ?line (vetted-line ?vetted))
         (set-lied-to ?intent (vetted-lies ?vetted))
         (if (substantial ?line)
             (then (record-told ?intent ?line ?audience)
@@ -79,8 +79,8 @@
       (sync talk @self ?audience)
       (belief (line-ready ?intent ?audience ?msg))
       (effects
-        (bind (formulate-utterance ?msg ?audience ?intent) ?vetted)
-        (bind (vetted-line ?vetted) ?line)
+        (bind ?vetted (formulate-utterance ?msg ?audience ?intent))
+        (bind ?line (vetted-line ?vetted))
         (set-lied-to ?intent (vetted-lies ?vetted))
         (if (substantial ?line)
             (then (record-told ?intent ?line ?audience)
@@ -88,7 +88,7 @@
             (else (forsake-intent ?intent)))))
     (try
       (lod presented)
-      (bind (what-talk-has-line ?audience @nothing) ?board)
+      (bind ?board (what-talk-has-line ?audience @nothing))
       (belief (line-ready ?intent ?audience ?msg) (substantial ?board) (not (holds-turn ?board)))
       (effects (turn-request ?board (line-rank ?msg ?audience))))
     (try
@@ -118,18 +118,18 @@
 ; (participant-out-of-earshot ?talk ?msg) - a participant on the board of the talk ?talk who would not hear @self
 ; say ?msg where he stands, or @nothing - as for an audience that is no talk.
 (define-func participant-out-of-earshot (?talk ?msg)
-  (bind @nothing ?far)
+  (bind ?far @nothing)
   (if (and (is-object ?talk) (is-a ?talk talk))
       (then
         (for-each ?who (talk-participants ?talk)
           (if (and (neq ?who @self) (not (in-earshot ?who (voice-sound ?msg))))
-              (then (bind ?who ?far) (break))))))
+              (then (bind ?far ?who) (break))))))
   ?far)
 
 ; (answering-line ?msg ?audience) - the line @self is telling ?audience answers one ?audience said
 ; to him: the line its message replies to is his.
 (define-func answering-line (?msg ?audience)
-  (bind (replied-to ?msg) ?line)
+  (bind ?line (replied-to ?msg))
   (and (is-belief ?line) (eq ?line.subject ?audience)))
 
 ; (line-rank ?msg ?audience) - how soon a line waits its turn: an answer goes first.
@@ -157,7 +157,7 @@
 ; toward a listener; a line to a talk is said as formally as its most deferential participant
 ; asks, and as nobody's friend.
 (define-func voice-line (?msg ?audience)
-  (bind (line-subject ?msg) ?subject)
+  (bind ?subject (line-subject ?msg))
   (cond
     (case (not (is-object ?audience))
       (with-regard ?msg @nothing ?subject))
@@ -172,13 +172,13 @@
 
 ; (line-subject ?msg) - the first one besides @self a sentence of ?msg is about, or @nothing.
 (define-func line-subject (?msg)
-  (bind @nothing ?subject)
+  (bind ?subject @nothing)
   (for-each ?sentence (msg-content ?msg)
     (if (is-relation ?sentence)
         (then
-          (bind ?sentence.subject ?about)
+          (bind ?about ?sentence.subject)
           (if (and (is-object ?about) (neq ?about @self))
-              (then (bind ?about ?subject) (break))))))
+              (then (bind ?subject ?about) (break))))))
   ?subject)
 
 (define-func class-rank (?person)
@@ -192,8 +192,8 @@
 ; office he holds her in (office-title) and his debt to her, less the familiarity a friend, a partner or
 ; his family allows - a brother he dislikes is still spoken to as family.
 (define-func deference-toward (?person)
-  (bind (class-rank @self) ?own)
-  (bind (class-rank ?person) ?theirs)
+  (bind ?own (class-rank @self))
+  (bind ?theirs (class-rank ?person))
   (+ (flip (and (>= ?own 0) (>= ?theirs 0)) (* k-class-deference (- ?theirs ?own)) 0)
      (+ (flip (substantial (office-title ?person)) k-office-deference 0)
         (+ (flip (any {@self owe ?person}) k-owed-deference 0)
@@ -205,12 +205,12 @@
       (substantial (any {@self (flag-labels intimate-partner) ?person}))))
 
 (define-func talk-deference (?talk)
-  (bind @nothing ?most)
+  (bind ?most @nothing)
   (for-each ?participant (talk-participants ?talk)
     (if (neq ?participant @self)
         (then
-          (bind (deference-toward ?participant) ?deference)
-          (bind (flip (unsubstantial ?most) ?deference (max ?most ?deference)) ?most))))
+          (bind ?deference (deference-toward ?participant))
+          (bind ?most (flip (unsubstantial ?most) ?deference (max ?most ?deference))))))
   (flip (unsubstantial ?most) 0 ?most))
 
 (define-func what-formality (?deference)

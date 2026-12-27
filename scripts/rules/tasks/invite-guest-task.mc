@@ -30,7 +30,7 @@
       (stage
         (effects
           (if (and (bb-any ?invite-guest bbk-letter) (within-place @self (any /most-substantial <what-home @self>)))
-              (then (bind (bb-read ?invite-guest bbk-letter) ?ltr)
+              (then (bind ?ltr (bb-read ?invite-guest bbk-letter))
                     (if (and (= (spatial ?ltr held-by) @self) (none {@self WRITE ?ltr ?}))
                         (then (if (substantial (attr ?ltr writing))
                                   (then (out-stack-in (any /most-substantial <what-home @self>)): ?out
@@ -51,9 +51,9 @@
         (stage
           (effects
             (if (bb-any ?invite-guest bbk-letter)
-                (then (bind (bb-read ?invite-guest bbk-letter) ?ltr))
+                (then (bind ?ltr (bb-read ?invite-guest bbk-letter)))
                 (else (maintain-proposal {@self CREATE-ENTITY invitation-letter}:?CREATE-ENTITY
-                        /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
+                        /(postlude (bind ?ltr (bb-read ?CREATE-ENTITY bbk-created))
                                    (bb-write ?invite-guest bbk-letter ?ltr)))))))
 
         ; The DOC-TABLE. An occasion is a nameless abstract object and cannot be named in a msg as
@@ -90,16 +90,16 @@
 
 ; The free spot nearest @self on a writing desk he knows in ?place, a building or a unit.
 (define-func desk-spot (?item ?place)
-  (bind @fail ?best)
+  (bind ?best @fail)
   (for-each ?room (spatial ?place rooms)
     (for-each ?desk (spatial ?room contents writing-desk)
-      (bind (nearer-top-spot ?item ?desk ?best) ?best)))
+      (bind ?best (nearer-top-spot ?item ?desk ?best))))
   ?best)
 
 ; The outgoing mail stack @self knows in ?place, a building or a unit; @nothing when he knows none.
 (define-func out-stack-in (?place)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each ?room (spatial ?place rooms)
     (for-each ?stack (spatial ?room contents outgoing-mail-stack)
-      (bind ?stack ?found)))
+      (bind ?found ?stack)))
   ?found)

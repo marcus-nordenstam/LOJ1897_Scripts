@@ -42,7 +42,7 @@
     ; rung: the shift, plus the starts-soon lead because the duty is taken up while the officer
     ; is still at home. The moment it stops holding the round stops firing, and the (cease ..)
     ; is where it says what that meant - a day's duty done.
-    (bind (initially (current-shift ?shift-job)) ?hours)
+    (bind ?hours (initially (current-shift ?shift-job)))
     (when (on-shift ?hours))
     (cease (if (not (on-shift ?hours))
                (then (set-outcome ?recruit-staff /succ))))
@@ -166,7 +166,7 @@
 ; (count-notices-for-kind ?org ?kind): how many notices this mind believes ?org has up for
 ; posts of ?kind. Belief-only, so legal in a (when).
 (define-func count-notices-for-kind (?org ?kind)
-  (bind 0 ?n)
+  (bind ?n 0)
   (for-each ?display-ad (every {?org display-ad ?})
     (if (= (kind ?display-ad.target) ?kind) (then (+= ?n 1))))
   ?n)

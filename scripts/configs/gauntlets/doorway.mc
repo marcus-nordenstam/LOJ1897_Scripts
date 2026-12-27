@@ -29,7 +29,7 @@
   (setup-cast resident): ?resident
   (setup-cast watcher): ?watcher
   (enter-mind ?watcher)
-  (bind (debug-to-mind ?resident) ?watched)
+  (bind ?watched (debug-to-mind ?resident))
   (expect (substantial (spatial ?watched unit))
           "watcher: saw the resident through the doorway, but not the unit he stands in")
   (expect (substantial (movement-right-hand-holds ?watched))

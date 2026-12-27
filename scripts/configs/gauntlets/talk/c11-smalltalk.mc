@@ -71,10 +71,10 @@
   (expect (> (acts ?lodger hail succ) 0) "c11: he never sought her company")
   (expect (> (+ (acts ?lodger smalltalk started) (acts ?cook smalltalk started)) 0) "c11: nobody made smalltalk")
   (enter-mind ?lodger)
-  (bind (answered-smalltalk (debug-to-mind ?cook)) ?lodger-answered)
+  (bind ?lodger-answered (answered-smalltalk (debug-to-mind ?cook)))
   (exit-mind)
   (enter-mind ?cook)
-  (bind (answered-smalltalk (debug-to-mind ?lodger)) ?cook-answered)
+  (bind ?cook-answered (answered-smalltalk (debug-to-mind ?lodger)))
   (expect (unsubstantial (any {@self unease ?})) "c11: she is still ill at ease")
   (exit-mind)
   (expect (or ?lodger-answered ?cook-answered) "c11: no remark on the weather was answered")
@@ -87,8 +87,8 @@
 ; (answered-smalltalk ?other) - in a mind: ?other made a smalltalk remark to @self, and @self
 ; responded to it.
 (define-func answered-smalltalk (?other)
-  (bind @false ?answered)
+  (bind ?answered @false)
   (for-each ?line (every {?other SAY (msg /smalltalk ?..) @self /past})
     (if (replied-by-me ?line)
-        (then (bind @true ?answered) (break))))
+        (then (bind ?answered @true) (break))))
   ?answered)

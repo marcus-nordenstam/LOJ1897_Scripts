@@ -10,8 +10,8 @@
 ; state at k-knowing-state-weight; his acts count for nothing, since seeing what a man does is
 ; familiarity's.
 (define-func knowing (?other)
-  (bind (count (every {?other ? ? /state})) ?states)
-  (bind (count (every {?other (flag-labels self-disclosable) ?})) ?disclosed)
+  (bind ?states (count (every {?other ? ? /state})))
+  (bind ?disclosed (count (every {?other (flag-labels self-disclosable) ?})))
   (+ (* /float k-knowing-disclosed-weight ?disclosed) (* /float k-knowing-state-weight (- ?states ?disclosed))))
 
 ; (familiar ?other) - @self knows ?other's face: he has seen him on k-familiar-days days or more, the
@@ -39,8 +39,8 @@
 ; it is unknown, else what he does, else what he likes to do; with ?all, every one of the three still
 ; unknown, in one line.
 (define-func acquaint-inquiry (?other ?all)
-  (bind (unsubstantial (any {?other name ?})) ?name-unknown)
-  (bind (not (job-known ?other)) ?job-unknown)
+  (bind ?name-unknown (unsubstantial (any {?other name ?})))
+  (bind ?job-unknown (not (job-known ?other)))
   (cond (case (and ?all ?name-unknown ?job-unknown)
               (qs /utterable (any /most-substantial {?other /pres name @o}) (any /most-substantial {?other /pres job}).target
                   (any /most-substantial {?other /pres interest}).target))
@@ -52,7 +52,7 @@
 ; ?other's age is the years @self holds for him, and while he holds none, anyone he does not see as
 ; an infant.
 (define-func may-talk-with (?age ?other)
-  (bind (any /most-substantial {?other age ?}) ?known-age)
+  (bind ?known-age (any /most-substantial {?other age ?}))
   (and (>= ?age k-talk-min-age)
        (or (and (is-belief ?known-age) (>= ?known-age.target k-talk-min-age))
            (and (not (is-belief ?known-age)) (unsubstantial (any <an-infant ?other>))))))

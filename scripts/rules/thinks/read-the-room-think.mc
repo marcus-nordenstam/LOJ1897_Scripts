@@ -10,7 +10,7 @@
 (think read-the-room
   (role ?activity (or {@self take-part|attend ?activity} {?activity participant @self})
                   (has-flag ?activity social)
-    (bind (last-reading ?activity) ?read-at)
+    (bind ?read-at (last-reading ?activity))
     (when (or (unsubstantial ?read-at) (>= (elapsed /seconds ?read-at) k-read-room-seconds)))
     (effects (read-the-room))))
 
@@ -23,7 +23,7 @@
 ; (last-reading ?activity) - when @self last read the room of ?activity, @nothing when he has not since he
 ; took part in it or since a man joined it, a talk.
 (define-func last-reading (?activity)
-  (bind (bb-read-rec @self bbk-room-read ?activity /at) ?read-at)
+  (bind ?read-at (bb-read-rec @self bbk-room-read ?activity /at))
   (flip (and (substantial ?read-at)
              (unsubstantial (any {?activity participant ?} (where (not (happened-since ?read-at @o))))))
         ?read-at @nothing))
@@ -33,17 +33,16 @@
 ; cleared, one newly found written, one still found left as he was; and every social activity he takes
 ; part in is noted as read now.
 (define-func read-the-room ()
-  (bind (what-talk @self) ?rr-talk)
-  (bind (flip (substantial ?rr-talk) (talk-participants ?rr-talk) []) ?rr-talkers)
-  (bind (spatial (spatial @self space) contents human /nearest /perceived-within k-acquaint-perceived-seconds)
-        ?rr-seen)
-  (bind (room-strangers (flip (substantial ?rr-talk) ?rr-talkers ?rr-seen)) ?rr-strangers)
+  (bind ?rr-talk (what-talk @self))
+  (bind ?rr-talkers (flip (substantial ?rr-talk) (talk-participants ?rr-talk) []))
+  (bind ?rr-seen (spatial (spatial @self space) contents human /nearest /perceived-within k-acquaint-perceived-seconds))
+  (bind ?rr-strangers (room-strangers (flip (substantial ?rr-talk) ?rr-talkers ?rr-seen)))
   (for-each ?rr-held (bb-read-keys @self bbk-room-stranger)
     (if (not (in-list ?rr-strangers ?rr-held)) (then (bb-clear-rec @self bbk-room-stranger ?rr-held))))
   (for-each ?rr-new ?rr-strangers
     (if (unsubstantial (bb-read-rec @self bbk-room-stranger ?rr-new /at))
         (then (bb-write-rec @self bbk-room-stranger ?rr-new /(at (time seconds))))))
-  (bind (fancies-in ?rr-talkers) ?rr-fancies)
+  (bind ?rr-fancies (fancies-in ?rr-talkers))
   (for-each ?rr-held (bb-read-keys @self bbk-room-fancy)
     (if (not (in-list ?rr-fancies ?rr-held)) (then (bb-clear-rec @self bbk-room-fancy ?rr-held))))
   (for-each ?rr-new ?rr-fancies
@@ -58,7 +57,7 @@
 ; unless getting acquainted costs him nothing here (impropriety: it is done here, or nothing holds him
 ; back), he is getting to know nobody, and he waits on no man's hail back.
 (define-func room-strangers (?men)
-  (bind [] ?rs-found)
+  (bind ?rs-found [])
   (if (and (= (impropriety get-acquainted) 0.0) (unsubstantial (any {@self get-acquainted ?}))
            (not (awaiting-acquaintance)))
       (then
@@ -66,13 +65,13 @@
           (if (and (neq ?rs-other @self) (unsubstantial (any {@self acquaintance ?rs-other}))
                    (not (knows-name-job-interests ?rs-other)) (not (acquaint-failed-today ?rs-other))
                    (not (averse-to ?rs-other)) (not (in-list ?rs-found ?rs-other)))
-              (then (bind (concat ?rs-found [?rs-other]) ?rs-found))))))
+              (then (bind ?rs-found (concat ?rs-found [?rs-other])))))))
   ?rs-found)
 
 ; (fancies-in ?talkers) - of the men in @self's talk, those he fancies, desires or craves.
 (define-func fancies-in (?talkers)
-  (bind [] ?fi-found)
+  (bind ?fi-found [])
   (for-each ?fi-other ?talkers
     (if (and (neq ?fi-other @self) (substantial (any {@self fancy|desire|crave ?fi-other})))
-        (then (bind (concat ?fi-found [?fi-other]) ?fi-found))))
+        (then (bind ?fi-found (concat ?fi-found [?fi-other])))))
   ?fi-found)

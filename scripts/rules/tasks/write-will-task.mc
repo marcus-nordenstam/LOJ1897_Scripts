@@ -21,16 +21,16 @@
     (stage
       (effects
         (for-each ?own (every {@self own ?})
-          (bind ?own.target ?owned)
+          (bind ?owned ?own.target)
           (if (and (is-a ?owned will) (spatial @self can-reach ?owned /env))
               (then (maintain-proposal {@self DESTROY-ENTITY ?owned}))))))
 
     (stage
       (effects
         (if (bb-any ?write-will bbk-will)
-            (then (bind (bb-read ?write-will bbk-will) ?will))
+            (then (bind ?will (bb-read ?write-will bbk-will)))
             (else (maintain-proposal {@self CREATE-ENTITY will}:?CREATE-ENTITY
-                    /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?will)
+                    /(postlude (bind ?will (bb-read ?CREATE-ENTITY bbk-created))
                                (bb-write ?write-will bbk-will ?will)))))))
 
     (stage

@@ -13,7 +13,7 @@
 ; (leave-family ?wife ?husband) - ?wife is a spouse in her family with ?husband no more, and a
 ; member of it only while a child of hers was born into it.
 (define-func leave-family (?wife ?husband)
-  (bind (family-of ?wife) ?left)
+  (bind ?left (family-of ?wife))
   (if (and (substantial ?left) (eq ?left (family-of ?husband)))
       (then
         (end-belief {?wife family ?left})

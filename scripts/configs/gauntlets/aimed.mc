@@ -44,14 +44,14 @@
 ; (aimed-laws ?suitor ?beloved ?lodger) - the laws of one home.
 (define-func aimed-laws (?suitor ?beloved ?lodger)
   (enter-mind ?suitor)
-  (bind (substantial (any {@self flirt ? ? /pres})) ?flirting)
+  (bind ?flirting (substantial (any {@self flirt ? ? /pres})))
   (exit-mind)
-  (bind (> (acts ?suitor flirt started) 0) ?flirted)
-  (bind (> (acts ?suitor flirt succ) 0) ?flirt-done)
+  (bind ?flirted (> (acts ?suitor flirt started) 0))
+  (bind ?flirt-done (> (acts ?suitor flirt succ) 0))
   (expect ?flirted "aimed: he never flirted")
   ; The man it is aimed at sees it begin.
   (enter-mind ?beloved)
-  (bind (debug-to-mind ?suitor) ?her-suitor)
+  (bind ?her-suitor (debug-to-mind ?suitor))
   (expect (substantial (any {?her-suitor flirt @self /ever})) "aimed: she never saw his flirt")
   (expect (substantial (any {?her-suitor fancy @self /likely})) "aimed: she does not take him to fancy her")
   ; Nothing she saw outlives it: running in her mind only while it runs, ended with its outcome.
@@ -61,8 +61,8 @@
   (exit-mind)
   ; An onlooker is told nothing; what he saw of it, he saw end.
   (enter-mind ?lodger)
-  (bind (debug-to-mind ?suitor) ?lodgers-suitor)
-  (bind (debug-to-mind ?beloved) ?lodgers-beloved)
+  (bind ?lodgers-suitor (debug-to-mind ?suitor))
+  (bind ?lodgers-beloved (debug-to-mind ?beloved))
   (expect (or ?flirting (none {?lodgers-suitor flirt ?lodgers-beloved /pres})) "aimed: the lodger still sees a flirt he ended")
   (exit-mind))
 

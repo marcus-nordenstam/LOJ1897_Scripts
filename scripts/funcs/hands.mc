@@ -40,8 +40,8 @@
 
 ; The hand @self has free, the right before the left; @nothing with both full.
 (define-func free-hand ()
-  (bind (spatial @self right-hand) ?right)
-  (bind (spatial @self left-hand) ?left)
+  (bind ?right (spatial @self right-hand))
+  (bind ?left (spatial @self left-hand))
   (cond (case (empty (tolerate (spatial ?right grip))) ?right)
         (case (empty (tolerate (spatial ?left grip))) ?left)
         (else @nothing)))

@@ -10,8 +10,8 @@
 
 (driver respond-driver
   (role ?talk {?talk participant @self}
-    (bind (owed-line ?talk) ?line)
-    (bind (line-speaker ?line) ?speaker)
+    (bind ?line (owed-line ?talk))
+    (bind ?speaker (line-speaker ?line))
     (belief (is-belief ?line) (in-talk @self ?talk))
     (declare-utility obligation)
     (effects (maintain-proposal {@self respond ?speaker ?line}))))
@@ -19,13 +19,13 @@
 ; (owed-line ?talk) - the oldest line in ?talk's log said to @self, or to the talk itself (a goodbye),
 ; by a man still on its board that he owes a reply and that waits on nothing, or @nothing: the line he replies to next.
 (define-func owed-line (?talk)
-  (bind @nothing ?next)
+  (bind ?next @nothing)
   (for-each ?line (bb-public-read-keys ?talk bbk-line /(reply owed))
     (if (and (or (eq ?line.auxiliary @self) (eq ?line.auxiliary ?talk))
              (neq ?line.subject @self)
              (in-talk ?line.subject ?talk)
              (unsubstantial (bb-public-read-rec ?talk bbk-line ?line /waits-on)))
-        (then (bind ?line ?next) (break))))
+        (then (bind ?next ?line) (break))))
   ?next)
 
 ; (line-speaker ?line) - the man who said the line ?line, or @nothing when ?line is none.

@@ -17,12 +17,12 @@
       (belief -{@self SAY (msg {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /(caused-by ?arrange-match)})
       (effects
         (if (not (bb-any ?arrange-match bbk-deadline))
-            (then (bind (time seconds) ?told)
-                  (bind (day-interval (+ ?told (seconds k-arranged-match-grace-days d))) ?due)
+            (then (bind ?told (time seconds))
+                  (bind ?due (day-interval (+ ?told (seconds k-arranged-match-grace-days d))))
                   (bb-write ?arrange-match bbk-deadline ?due)
                   (bb-write ?arrange-match bbk-window (between ?told ?due))))
-        (bind (bb-read ?arrange-match bbk-deadline) ?deadline)
-        (bind (bb-read ?arrange-match bbk-window) ?window)
+        (bind ?deadline (bb-read ?arrange-match bbk-deadline))
+        (bind ?window (bb-read ?arrange-match bbk-window))
         (maintain-intent
           {@self intent {@self SAY (msg /utterable
                         {@self terms ?daughter
@@ -37,8 +37,8 @@
       (belief {@self SAY (msg {@self terms ?daughter ?} {?groom fiancee ?daughter}) ?daughter /succ /(caused-by ?arrange-match)}
                   {@self SAY (msg {?daughter fiancee ?groom}) ?groom /succ /(caused-by ?arrange-match)}
         (effects
-          (bind (bb-read ?arrange-match bbk-deadline) ?deadline)
-          (bind (bb-read ?arrange-match bbk-window) ?window)
+          (bind ?deadline (bb-read ?arrange-match bbk-deadline))
+          (bind ?window (bb-read ?arrange-match bbk-window))
           (begin-belief {@self terms ?daughter
                           (consequence -{?daughter wed ?groom /(during ?window)} {@self disinherit ?daughter} ?deadline)})
           (bb-clear ?arrange-match bbk-deadline)

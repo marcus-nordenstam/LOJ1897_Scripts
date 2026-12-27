@@ -10,7 +10,7 @@
 
 (driver hail-obligation-driver
   (role ?hailer {@self obligation {@self hail ?hailer} ?hailer}:?owed
-    (bind (hail-utility ?hailer) ?utility)
+    (bind ?utility (hail-utility ?hailer))
     (declare-utility (utility-band ?utility) (utility-value ?utility))
     (belief (not (owed-for-what-runs ?owed)))
     (effects (maintain-intent {@self intent {@self SAY (formulaic wanted-word) ?hailer}} /(caused-by ?owed)))))

@@ -12,7 +12,7 @@
 (define-const k-pay-call-again-hours 1)
 
 (driver {@self intent {@self pay ?payee ?amount}}:?intent
-  (bind (last-of <{@self pay ?payee ? /fail /(caused-by ?intent)}>:@o) ?last-failed)
+  (bind ?last-failed (last-of <{@self pay ?payee ? /fail /(caused-by ?intent)}>:@o))
   (when (or (unsubstantial ?last-failed) (passed (* 3600 k-pay-call-again-hours) ?last-failed)))
   (effects (maintain-proposal {@self pay ?payee ?amount} /quit-trying-on-fail
              /(feasible (>= (carrying-cash-pile-count @self) (described-count ?amount))))))

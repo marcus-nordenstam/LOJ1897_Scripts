@@ -30,9 +30,8 @@
         (then (begin-belief {?org membership-roll ?aoc-book})))
     (for-each-row ?oowners /(owner ?aoc-oname) /(is-org ?aoc-oorg) /(struck ?aoc-ostruck)
       (if (not ?aoc-ostruck)
-          (then (bind (flip ?aoc-oorg
-                              (o org ?aoc-oname)
-                              (o human ?aoc-oname))
-                        ?aoc-owner)
+          (then (bind ?aoc-owner (flip ?aoc-oorg
+                                         (o org ?aoc-oname)
+                                         (o human ?aoc-oname)))
                 (begin-belief {?aoc-owner name ?aoc-oname})
                 (begin-belief {?aoc-owner own ?org}))))))

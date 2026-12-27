@@ -10,12 +10,12 @@
 
 ; (shot-street-home ?n) - the (?n + 1)th home of the terrace.
 (define-func shot-street-home (?n)
-  (bind @nothing ?ssh-found)
-  (bind 0 ?ssh-seen)
+  (bind ?ssh-found @nothing)
+  (bind ?ssh-seen 0)
   (for-each ?ssh-house (env-entities rowhouse)
     (for-each ?ssh-unit (spatial ?ssh-house parts unit /env)
-      (if (eq ?ssh-seen ?n) (then (bind ?ssh-unit ?ssh-found)))
-      (bind (+ ?ssh-seen 1) ?ssh-seen)))
+      (if (eq ?ssh-seen ?n) (then (bind ?ssh-found ?ssh-unit)))
+      (bind ?ssh-seen (+ ?ssh-seen 1))))
   (check (substantial ?ssh-found))
   ?ssh-found)
 

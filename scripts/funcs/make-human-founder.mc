@@ -23,24 +23,24 @@
 ; (first-stand-room ?rooms ?circulation) - the first of ?rooms with a free standing spot that is a
 ; circulation-room (a hall, a stair) when ?circulation, and is not one when not; @nothing when none.
 (define-func first-stand-room (?rooms ?circulation)
-  (bind @nothing ?room)
+  (bind ?room @nothing)
   (for-each ?home-room ?rooms
     (if (and (eq (is-a ?home-room circulation-room) ?circulation) (has-standing-spot ?home-room))
-        (then (bind ?home-room ?room) (break))))
+        (then (bind ?room ?home-room) (break))))
   ?room)
 
 ; (stand-room ?home ?first) - the room a body made now stands in: ?first when it has a free standing
 ; spot, else the first room of ?home that has one - a room a household stays in before a hall or a
 ; stair (circulation-room); @nothing when none has. ?first and ?home may each be @nothing.
 (define-func stand-room (?home ?first)
-  (bind @nothing ?room)
+  (bind ?room @nothing)
   (if (and (substantial ?first) (has-standing-spot ?first))
-      (then (bind ?first ?room)))
+      (then (bind ?room ?first)))
   (if (and (unsubstantial ?room) (substantial ?home))
       (then
         (spatial ?home rooms /env): ?home-rooms
         (first-stand-room ?home-rooms @false): ?regular
-        (bind (flip (substantial ?regular) ?regular (first-stand-room ?home-rooms @true)) ?room)))
+        (bind ?room (flip (substantial ?regular) ?regular (first-stand-room ?home-rooms @true)))))
   ?room)
 
 (define-func make-human (?home ?class ?gender)

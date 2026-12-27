@@ -48,5 +48,5 @@
 
 ; (held-to-set-down) - what @self sets down to free a hand: what his left hand holds, else his right's.
 (define-func held-to-set-down ()
-  (bind (tolerate (spatial (spatial @self left-hand) grip)) ?left)
+  (bind ?left (tolerate (spatial (spatial @self left-hand) grip)))
   (flip (empty ?left) (nth 0 (spatial (spatial @self right-hand) grip)) (nth 0 ?left)))

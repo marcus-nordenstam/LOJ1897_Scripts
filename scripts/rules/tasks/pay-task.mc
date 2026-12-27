@@ -20,7 +20,7 @@
       (belief -{?payee condition dead}
               (unsubstantial (offer-said ?payee ?pay)))
       (effects
-        (bind (offer-phrase ?pay) ?offer)
+        (bind ?offer (offer-phrase ?pay))
         (maintain-intent {@self intent {@self SAY (formulaic /opener ?offer) ?payee}})))
     (try
       (role ?counted ^pile <of-coin ?counted>

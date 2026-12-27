@@ -32,7 +32,7 @@
 
 ; ?place, a building or a unit, is @self's home, holds it, or is where he works.
 (define-func lives-or-works-in (?place)
-  (bind (substantial (any {@self home ?} (where (or (eq @o.target ?place) (within-place @o.target ?place))))) ?lives)
+  (bind ?lives (substantial (any {@self home ?} (where (or (eq @o.target ?place) (within-place @o.target ?place))))))
   (or ?lives (works-at ?place)))
 
 ; ?place is one premises - one home, one shop: a unit, or a building holding no unit he knows.
@@ -72,22 +72,22 @@
 
 ; He knows a room of kind ?kind in ?place, a building or a unit.
 (define-func is-room-known (?kind ?place)
-  (bind @false ?known)
+  (bind ?known @false)
   (for-each ?room (spatial ?place rooms)
     (if (is-a ?room ?kind)
       (then
-        (bind @true ?known)
+        (bind ?known @true)
         (break))))
   ?known)
 
 ; The house he has seen at ?x's address: its household's unit, else the premises' building, or
 ; @nothing.
 (define-func what-seen-house (?x)
-  (bind @nothing ?house)
+  (bind ?house @nothing)
   (if (any {?x address}): ?address
-    (then (bind (seen-premises-at (address-household ?address.target)) ?house)
+    (then (bind ?house (seen-premises-at (address-household ?address.target)))
           (if (unsubstantial ?house)
-            (then (bind (seen-premises-at (address-premises ?address.target)) ?house)))))
+            (then (bind ?house (seen-premises-at (address-premises ?address.target)))))))
   ?house)
 
 ; Where a thing set down "at ?dest" comes to rest: a free spot where the whole thing fits, on
@@ -109,10 +109,10 @@
 ; The free spot nearest @self on any table-top he knows in ?room - a table, a counter or a desk.
 ; @fail when none has room.
 (define-func table-top-spot (?item ?room)
-  (bind @fail ?best)
+  (bind ?best @fail)
   (for-each ?surface (spatial ?room contents furniture)
     (if (or (is-a ?surface table) (is-a ?surface counter) (is-a ?surface writing-desk))
-        (then (bind (nearer-top-spot ?item ?surface ?best) ?best))))
+        (then (bind ?best (nearer-top-spot ?item ?surface ?best)))))
   ?best)
 
 ; Where @self sets ?item down in ?room: the free table-top spot nearest him, else the free floor
@@ -155,13 +155,13 @@
 ; ----------------------------------------------------------------------------
 
 (define-func seen-premises-at (?address)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each ?address-of-premises (every {? address ?address})
-    (bind ?address-of-premises.subject ?p)
+    (bind ?p ?address-of-premises.subject)
     (if (and (or (is-a ?p building) (is-a ?p unit))
              (observed ?p))
       (then
-        (bind ?p ?found)
+        (bind ?found ?p)
         (break))))
   ?found)
 

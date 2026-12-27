@@ -51,8 +51,8 @@
       ; Anger load is @self-only and (emotion-load) is not cheap - compute it ONCE and
       ; derive the ladder context from it, so neither the (when) nor the per-row
       ; select-row (when) re-evaluates it.
-      (bind (emotion-load anger) ?emo-load)
-      (bind (flip (> ?emo-load 0.5) displaced-anger dispositional) ?emo-ctx)
+      (bind ?emo-load (emotion-load anger))
+      (bind ?emo-ctx (flip (> ?emo-load 0.5) displaced-anger dispositional))
 
       ; The actor's impulse (dispositional base + displaced anger) and the victim-
       ; stance gate are both non-belief (chance) tests, so they live in (when).
@@ -80,9 +80,9 @@
       ; Compose the barb: context is the anger-driven ladder choice; ?barb the
       ; belief @self voices. No material in that context -> nothing binds -> silence.
       (select-row (table barb-ladder)
-        (bind context ?ctx)
-        (bind rank ?rank)
-        (bind barb-eval ?barb)
+        (bind ?ctx context)
+        (bind ?rank rank)
+        (bind ?barb barb-eval)
         (when (= ?ctx ?emo-ctx))
         (score (flip (is-belief ?barb) ?rank 0))
         (policy roulette))

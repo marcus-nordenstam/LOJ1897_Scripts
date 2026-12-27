@@ -47,11 +47,11 @@
 ; (act-severity ?act) - the weight of the gravest kind ?act is construed as; an ordinary wrong's when
 ; none.
 (define-func act-severity (?act)
-  (bind 0.0 ?gravest)
+  (bind ?gravest 0.0)
   (if (is-belief ?act)
       (then
         (for-each-row wrong-severity-table /(category ?category) /(severity ?severity)
-          (if (construed-as ?act ?category) (then (bind (max ?gravest ?severity) ?gravest))))))
+          (if (construed-as ?act ?category) (then (bind ?gravest (max ?gravest ?severity)))))))
   (flip (> ?gravest 0.0) ?gravest k-ordinary-wrong-severity))
 
 ; (wrong-severity ?grievance ?focus) - the severity of the act of ?focus's that caused ?grievance; an
@@ -89,8 +89,8 @@
 
 ; (class-above ?focus) - how many classes ?focus stands above @self, 0 when not above or unknown.
 (define-func class-above (?focus)
-  (bind (class-rank @self) ?own)
-  (bind (class-rank ?focus) ?theirs)
+  (bind ?own (class-rank @self))
+  (bind ?theirs (class-rank ?focus))
   (flip (and (>= ?own 0) (> ?theirs ?own)) (+ /float (- ?theirs ?own) 0) 0.0))
 
 (define-func answered-share (?focus)

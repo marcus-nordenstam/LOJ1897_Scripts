@@ -18,9 +18,9 @@
     (tolerate (closest employee-register): ?reg)
     (check (substantial ?reg))
     (check (spatial @self can-reach ?reg /env))
-    (bind (table-set ?reg (where job-id ?job-id worker @nothing)
-                          worker (name ?worker) level trainee
-                          hiring-date (time date)
-                          offered @nothing offer-date @nothing) ?hire-written)
+    (bind ?hire-written (table-set ?reg (where job-id ?job-id worker @nothing)
+                                        worker (name ?worker) level trainee
+                                        hiring-date (time date)
+                                        offered @nothing offer-date @nothing))
     (check ?hire-written)
     (set-outcome ?HIRE /succ)))

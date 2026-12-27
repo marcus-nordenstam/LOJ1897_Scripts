@@ -64,11 +64,11 @@
 ; The room of ?rooms the wedding is kept in: the front room, whose door opens onto ?town, else the
 ; first room.
 (define-func wedding-news-parlour (?rooms ?town)
-  (bind (nth 0 ?rooms) ?parlour)
+  (bind ?parlour (nth 0 ?rooms))
   (for-each ?wnp-room ?rooms
     (for-each ?wnp-door (spatial ?wnp-room exits /env)
       (if (and (is-a ?wnp-door door) (substantial (spatial ?wnp-door beyond ?town /env)))
-          (then (bind ?wnp-room ?parlour) (break)))))
+          (then (bind ?parlour ?wnp-room) (break)))))
   ?parlour)
 
 (define-func wedding-news-startup ()
@@ -94,7 +94,7 @@
   (wedding-news-siblings ?estranged ?finder)
   (wedding-news-siblings ?daughter ?finder)
   (wedding-news-siblings ?daughter ?estranged)
-  (bind (wedding-news-parlour ?rooms ?town) ?parlour)
+  (bind ?parlour (wedding-news-parlour ?rooms ?town))
   (relocate ?father (find-spot ?father /(on-floor-of ?parlour)))
   (relocate ?estranged (find-spot ?estranged /(on-floor-of ?parlour)))
   (relocate ?finder (find-spot ?finder /(on-floor-of (spatial ?daughter space /env)) /(near ?daughter)))
@@ -111,39 +111,39 @@
 ; (wedding-news-lines ?teller ?father) - how many lines ?teller said to ?father that told urgent news.
 (define-func wedding-news-lines (?teller ?father)
   (enter-mind ?teller)
-  (bind (debug-to-mind ?father) ?wnl-father)
-  (bind 0 ?told)
+  (bind ?wnl-father (debug-to-mind ?father))
+  (bind ?told 0)
   (for-each ?SAY (every {@self SAY ? ?wnl-father /succ /ever})
     (if (urgent-line ?SAY.target)
-        (then (bind (+ ?told 1) ?told))))
+        (then (bind ?told (+ ?told 1)))))
   (exit-mind)
   ?told)
 
 ; (wedding-news-opened ?father) - a hail of ?father opened with the news.
 (define-func wedding-news-opened (?father)
   (enter-mind ?father)
-  (bind (substantial (any {? SAY (formulaic urgent-opening ?..) @self /succ /ever})) ?opened)
+  (bind ?opened (substantial (any {? SAY (formulaic urgent-opening ?..) @self /succ /ever})))
   (exit-mind)
   ?opened)
 
 ; (wedding-news-went ?man ?dead) - ?man went to ?dead.
 (define-func wedding-news-went (?man ?dead)
   (enter-mind ?man)
-  (bind (substantial (any {@self go-to (debug-to-mind ?dead) ? /succ /ever})) ?went)
+  (bind ?went (substantial (any {@self go-to (debug-to-mind ?dead) ? /succ /ever})))
   (exit-mind)
   ?went)
 
 ; (wedding-news-grieves ?man ?dead) - ?man grieves ?dead.
 (define-func wedding-news-grieves (?man ?dead)
   (enter-mind ?man)
-  (bind (substantial (any {@self emotion grief (debug-to-mind ?dead) /ever})) ?grieves)
+  (bind ?grieves (substantial (any {@self emotion grief (debug-to-mind ?dead) /ever})))
   (exit-mind)
   ?grieves)
 
 ; (wedding-news-knows-dead ?man ?dead) - ?man holds ?dead dead.
 (define-func wedding-news-knows-dead (?man ?dead)
   (enter-mind ?man)
-  (bind (substantial (any {(debug-to-mind ?dead) condition dead})) ?knows)
+  (bind ?knows (substantial (any {(debug-to-mind ?dead) condition dead})))
   (exit-mind)
   ?knows)
 

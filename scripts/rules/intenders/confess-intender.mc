@@ -19,22 +19,22 @@
       (role ?player {?talk participant ?player} (is-player ?player)
         (when (crime-act ?crime))
         (belief (link-opportunity ?player ?crime) (link-means ?player ?crime))
-        (bind (full-burden ?crime) ?burden)
+        (bind ?burden (full-burden ?crime))
         (poll (confession-cost ?crime ?player): ?cost)
         (when (> (* ?burden (carried-share ?crime)) ?cost))
         (poll (is-belief (pressing-line ?talk ?player ?crime)))
         (declare-utility want (- (burden-carried ?crime) (confession-cost ?crime ?player)))
         (effects
-          (bind (as-reply-to (msg /utterable ?crime) (pressing-line ?talk ?player ?crime)) ?confession)
+          (bind ?confession (as-reply-to (msg /utterable ?crime) (pressing-line ?talk ?player ?crime)))
           (maintain-intent {@self intent {@self SAY ?confession ?player}} /(caused-by ?guilt)))))))
 
 ; (pressing-line ?talk ?man ?crime) - the line ?man said to @self in the talk ?talk that @self owes a reply
 ; and that presses him on the crime ?crime (pressed-by, funcs/links.mc), or @nothing.
 (define-func pressing-line (?talk ?man ?crime)
-  (bind @nothing ?pressing)
+  (bind ?pressing @nothing)
   (for-each ?line (bb-public-read-keys ?talk bbk-line /(reply owed))
     (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self) (pressed-by ?line ?crime))
-        (then (bind ?line ?pressing) (break))))
+        (then (bind ?pressing ?line) (break))))
   ?pressing)
 
 ; (confession-cost ?crime ?listener) - what confessing ?crime to ?listener still costs @self: what the

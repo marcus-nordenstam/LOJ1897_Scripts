@@ -14,10 +14,10 @@
 
 ; (will-heir) - whom the last will @self wrote names, @nothing when he wrote none.
 (define-func will-heir ()
-  (bind @nothing ?last)
+  (bind ?last @nothing)
   (for-each ?write-will (every {@self write-will ? /succ /ever})
     (if (or (unsubstantial ?last) (> (start-time ?write-will) (start-time ?last)))
-        (then (bind ?write-will ?last))))
+        (then (bind ?last ?write-will))))
   (flip (substantial ?last) ?last.target @nothing))
 
 (task {@self disinherit ?victim}:?disinherit

@@ -16,9 +16,9 @@
             (o <occasion-at breakfast ?home>): ?breakfast
             (o <occasion-at lunch ?home>): ?lunch
             (o <occasion-at supper ?home>): ?supper
-            (bind (meal-hours breakfast) ?breakfast-hours)
-            (bind (meal-hours lunch) ?lunch-hours)
-            (bind (meal-hours supper) ?supper-hours)
+            (bind ?breakfast-hours (meal-hours breakfast))
+            (bind ?lunch-hours (meal-hours lunch))
+            (bind ?supper-hours (meal-hours supper))
             (maintain-intent {@self intent {@self SAY (msg /utterable {?breakfast held-on ?breakfast-hours}
                                                           {?lunch held-on ?lunch-hours}
                                                           {?supper held-on ?supper-hours}) _}}))))

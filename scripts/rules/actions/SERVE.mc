@@ -19,7 +19,7 @@
         (then (observe ?pile)
               (set-outcome ?SERVE /fail))
         (else
-          (bind (attr ?pile dish) ?dish)
+          (bind ?dish (attr ?pile dish))
           (create-entity (flip (substantial ?dish) ?dish (attr ?pile content-kind)) (spatial ?hand bounds /env)): ?portion
           (set-attr ?portion bites k-food-bites)
           (pile-add ?pile -1)

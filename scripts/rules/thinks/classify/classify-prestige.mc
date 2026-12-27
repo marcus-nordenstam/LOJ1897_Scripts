@@ -34,11 +34,11 @@
       ; level rung; a job with no level rung reads the entry band; the jobless read -1.
       (any /most-substantial {@self job ?job=@nothing})
       (any /most-substantial {?job level ?level=@nothing})
-      (bind (cond
-              (case (unsubstantial ?job) -1)
-              (case (is-a ?job head-of-non-household-org) 5)
-              (case (table-match level-rank level ?level rank ?rung) ?rung)
-              (else 0)) ?rank)
+      (bind ?rank (cond
+                    (case (unsubstantial ?job) -1)
+                    (case (is-a ?job head-of-non-household-org) 5)
+                    (case (table-match level-rank level ?level rank ?rung) ?rung)
+                    (else 0)))
       (begin-belief {@self prestige
         (clamp (+ (flip (table-match prestige-by-rank rank ?rank prestige ?curve) ?curve 0.15)
                   (* 0.15

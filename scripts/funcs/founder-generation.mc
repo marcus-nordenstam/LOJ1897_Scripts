@@ -19,9 +19,9 @@
   (any /most-substantial {@self age ?age})
   (if (>= ?age k-founding-head-age-min)
     (then
-      (bind (headless-charter-for-self public-orgs) ?sfh-art)
+      (bind ?sfh-art (headless-charter-for-self public-orgs))
       (if (unsubstantial ?sfh-art)
-        (then (bind (headless-charter-for-self cornerstone-businesses) ?sfh-art)))
+        (then (bind ?sfh-art (headless-charter-for-self cornerstone-businesses))))
       (if (substantial ?sfh-art)
         (then (take-up-charter ?sfh-art (charter-head-pos ?sfh-art))))))
   (exit-mind))
@@ -29,7 +29,7 @@
 ; headless-charter-for-self ?table - the first headless charter among ?table's kinds whose
 ; class floor @self meets, or @nothing.
 (define-func headless-charter-for-self (?table)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each-row ?table /(kind ?hcs-kind) /(class-floor ?hcs-cf)
     (headless-charter ?hcs-kind): ?hcs-art
     (if (and (substantial ?hcs-art) (>= (cond
@@ -41,7 +41,7 @@
                                                        (on middle 1)
                                                        (else 0))))
       (then
-        (bind ?hcs-art ?found)
+        (bind ?found ?hcs-art)
         (break))))
   ?found)
 
@@ -70,12 +70,12 @@
 ; join-parishes - every founder belongs to the parish: he knows the church org by its articles,
 ; as its head does (seat-org-head), and is a member of it.
 (define-func join-parishes ()
-  (bind @nothing ?jp-art)
+  (bind ?jp-art @nothing)
   (for-each ?art (env-entities articles-of-incorporation)
     (doc-table-match (attr ?art writing) articles-doc-table /(org-kind ?jp-kind))
     (if (is-a ?jp-kind church-org)
         (then
-          (bind ?art ?jp-art)
+          (bind ?jp-art ?art)
           (break))))
   (if (substantial ?jp-art)
       (then
@@ -131,13 +131,13 @@
           (stamp-shift-hours ?job ?head-role ?soh-shift)))))
 
 (define-func articles-register (?art)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (articles-premises ?art): ?ar-wp
   (doc-table-match (attr ?art writing) articles-doc-table /(org-name ?ar-name) /(register ?ar-kind))
   (for-each ?book (env-entities ?ar-kind)
     (if (and (= (attr ?book title) ?ar-name)
              (or (spatial ?book building ?ar-wp /env) (spatial ?book unit ?ar-wp /env)))
       (then
-        (bind ?book ?found)
+        (bind ?found ?book)
         (break))))
   ?found)

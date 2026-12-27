@@ -48,7 +48,7 @@
                 (spatial @self unit ?home)
       (role ?breakfast ^breakfast {?breakfast venue ?home} {?breakfast held-on ?held-on}
         (when (meal-due ?breakfast ?held-on))
-        (bind (last-of <{@self eat breakfast ? /succ /ever}>:@o) ?last-breakfast)
+        (bind ?last-breakfast (last-of <{@self eat breakfast ? /succ /ever}>:@o))
         (when (not (ate-lately ?last-breakfast)))
         (belief (> (believed-home-food-count ?home) 0))
         (declare-utility (meal-utility-band) default)
@@ -66,7 +66,7 @@
         (role ?wp {?org workplace ?wp}
                   (within-space @self ?wp)                        ; residual gate, re-checked at the when-seam
           (when (hours 12 14))
-          (bind (last-of <{@self eat lunch ? /succ /ever}>:@o) ?last-lunch)
+          (bind ?last-lunch (last-of <{@self eat lunch ? /succ /ever}>:@o))
           (when (not (ate-lately ?last-lunch)))
           (belief (substantial (stowed-portion)))
           (declare-utility (meal-utility-band) default)
@@ -83,7 +83,7 @@
                 (spatial @self unit ?home)
       (role ?lunch ^lunch {?lunch venue ?home} {?lunch held-on ?held-on}
         (when (meal-due ?lunch ?held-on))
-        (bind (last-of <{@self eat lunch ? /succ /ever}>:@o) ?last-lunch)
+        (bind ?last-lunch (last-of <{@self eat lunch ? /succ /ever}>:@o))
         (when (not (ate-lately ?last-lunch)))
         (belief (> (believed-home-food-count ?home) 0))
         (declare-utility (meal-utility-band) default)
@@ -100,7 +100,7 @@
     (role ?home {@self home ?home}
       (role ?supper ^supper {?supper venue ?home} {?supper held-on ?held-on}
         (when (meal-due ?supper ?held-on))
-        (bind (last-of <{@self eat supper ? /succ /ever}>:@o) ?last-supper)
+        (bind ?last-supper (last-of <{@self eat supper ? /succ /ever}>:@o))
         (when (not (ate-lately ?last-supper)))
         (belief (> (believed-home-food-count ?home) 0))
         (declare-utility (meal-utility-band) default)
@@ -136,7 +136,7 @@
       (role ?supper ^supper {?supper venue ?home} {?supper held-on ?held-on}
         (role ?venue ^pub-building (select (score (near @self ?venue)) (policy roulette unknown-last))
           (when (meal-due ?supper ?held-on))
-          (bind (last-of <{@self eat supper ? /succ /ever}>:@o) ?last-supper)
+          (bind ?last-supper (last-of <{@self eat supper ? /succ /ever}>:@o))
           (when (not (ate-lately ?last-supper)))
           (belief (eat-affordable supper ?venue)
                   (= (believed-home-food-count ?home) 0))
@@ -156,7 +156,7 @@
       (role ?supper ^supper {?supper venue ?home} {?supper held-on ?held-on}
         (role ?venue ^restaurant-building (select (score (near @self ?venue)) (policy roulette unknown-last))
           (when (meal-due ?supper ?held-on))
-          (bind (last-of <{@self eat supper ? /succ /ever}>:@o) ?last-supper)
+          (bind ?last-supper (last-of <{@self eat supper ? /succ /ever}>:@o))
           (when (not (ate-lately ?last-supper)))
           (belief (eat-affordable supper ?venue)
                   (= (believed-home-food-count ?home) 0))
@@ -177,10 +177,10 @@
 
 ; (meal-tail ?meal) - the hours after ?meal ends a member come late may still eat it.
 (define-func meal-tail (?meal)
-  (bind 0 ?mt-tail)
+  (bind ?mt-tail 0)
   (for-each-row household-meals /(meal ?mt-kind) /(tail ?mt-each)
     (if (is-a ?meal ?mt-kind)
-        (then (bind ?mt-each ?mt-tail) (break))))
+        (then (bind ?mt-tail ?mt-each) (break))))
   ?mt-tail)
 
 ; (meal-due ?meal ?held-on) - ?meal, held on ?held-on, is to be eaten now.

@@ -63,7 +63,7 @@
 
 ; The first lived day's morning, to its hour.
 (define-func terms-morning-deadline ()
-  (bind (terms-first-day-at k-terms-gauntlet-morning-hour) ?morning)
+  (bind ?morning (terms-first-day-at k-terms-gauntlet-morning-hour))
   (between ?morning ?morning))
 
 ; A month hence, whole: a father's word that outlasts the run.
@@ -73,7 +73,7 @@
 ; ?maker has threatened to expose ?victim unless he pays him the gauntlet's price by ?deadline: both
 ; hold the threat.
 (define-func terms-threaten (?maker ?victim ?deadline)
-  (bind (between (time seconds) (deadline-end ?deadline)) ?window)
+  (bind ?window (between (time seconds) (deadline-end ?deadline)))
   (enter-mind ?victim)
   (observe ?maker): ?tt-maker
   (begin-belief {?tt-maker terms @self (consequence -{@self pay ?tt-maker <a-coin-pile k-terms-gauntlet-price> /succ /(during ?window)} {?tt-maker expose @self} ?deadline)})
@@ -108,7 +108,7 @@
 
 ; ?father holds ?son his son, and has said ?son is cut off if he weds by ?deadline; both hold it.
 (define-func terms-forbid-wedding (?father ?son ?deadline)
-  (bind (between (time seconds) (deadline-end ?deadline)) ?window)
+  (bind ?window (between (time seconds) (deadline-end ?deadline)))
   (enter-mind ?father)
   (observe ?son): ?tf-son
   (seat-bond child ?tf-son)
@@ -134,7 +134,7 @@
 ; ?father holds ?elder his son, by name, and ?younger too unless he is @nothing; his last will was
 ; written for ?elder; he has said ?elder is cut off if he weds, and ?elder wed ?bride a day ago.
 (define-func terms-cut-off (?father ?elder ?younger ?bride)
-  (bind (time seconds) ?now)
+  (bind ?now (time seconds))
   (enter-mind ?father)
   (observe ?elder): ?tc-elder
   (observe ?bride): ?tc-bride
@@ -145,9 +145,9 @@
   (begin-belief {?tc-bride name (attr ?bride name)})
   (seat-bond child ?tc-elder)
   (setup-implant-act {@self write-will ?tc-elder} (- ?now (seconds k-terms-gauntlet-word-days d)) /succ)
-  (bind (between (- ?now (seconds k-terms-gauntlet-word-days d)) (+ ?now (seconds k-terms-gauntlet-word-days d))) ?window)
+  (bind ?window (between (- ?now (seconds k-terms-gauntlet-word-days d)) (+ ?now (seconds k-terms-gauntlet-word-days d))))
   (begin-belief {@self terms ?tc-elder (consequence (every {?tc-elder wed ? /(during ?window)}) {@self disinherit ?tc-elder} @ongoing)})
-  (bind (- ?now (seconds k-terms-gauntlet-wed-days d)) ?wed)
+  (bind ?wed (- ?now (seconds k-terms-gauntlet-wed-days d)))
   (begin-belief {?tc-elder wed ?tc-bride /succ /(i ?wed ?wed)})
   (exit-mind))
 

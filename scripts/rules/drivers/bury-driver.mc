@@ -9,7 +9,7 @@
 (driver bury-obligation-driver
   (role ?corpse <obliged-to-bury @self ?corpse ?corpse>
                 (select (score (month-number (learned-at {?corpse condition dead}))) (policy argmin))
-    (bind (learned-at {?corpse condition dead}) ?learned)
+    (bind ?learned (learned-at {?corpse condition dead}))
     (when (>= (months-since ?learned) 1))
     (declare-utility obligation (above attend-church-service))
     (effects (maintain-proposal {@self bury ?corpse}))))

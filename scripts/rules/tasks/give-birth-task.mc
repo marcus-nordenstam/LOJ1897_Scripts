@@ -16,28 +16,28 @@
     ; child is born where they will be together.
     (stage
       (role ?home {@self home ?home})
-      (bind (spatial ?home room kitchen) ?kitchen)
+      (bind ?kitchen (spatial ?home room kitchen))
       (effects
         (if (and (not (bb-any ?give-birth bbk-child)) (not (spatial @self space ?kitchen)))
             (then (maintain-proposal {@self enter-room ?kitchen})))))
     (stage
       (effects
         (if (bb-any ?give-birth bbk-child)
-            (then (bind (bb-read ?give-birth bbk-child) ?child))
+            (then (bind ?child (bb-read ?give-birth bbk-child)))
             (else (maintain-proposal {@self GIVE-BIRTH ?home}:?GIVE-BIRTH
-                    /(postlude (bind (bb-read ?GIVE-BIRTH bbk-created) ?child)
+                    /(postlude (bind ?child (bb-read ?GIVE-BIRTH bbk-created))
                                (bb-write ?give-birth bbk-child ?child)))))))
 
     (stage
       (effects
-        (bind (kin-label child ?child) ?bond)
+        (bind ?bond (kin-label child ?child))
         (begin-belief {@self ?bond ?child})
-        (bind (kin-label parent ?father) ?fathered)
+        (bind ?fathered (kin-label parent ?father))
         (begin-belief {?child ?fathered ?father})))
 
     ; Its father's surname when she knows his name, else hers.
     (stage
-      (bind (flip (substantial (name ?father)) (name ?father) (name @self)) ?family-name)
+      (bind ?family-name (flip (substantial (name ?father)) (name ?father) (name @self)))
       (effects
         (if (unsubstantial (name ?child))
             (then (maintain-proposal {@self CHRISTEN ?child ?family-name}:?CHRISTEN
@@ -46,7 +46,7 @@
     (stage
       (effects
         (for-each ?bore (every {@self child ?})
-          (bind ?bore.target ?sibling)
+          (bind ?sibling ?bore.target)
           (if (and (neq ?sibling ?child) (unsubstantial (any <dead ?sibling>)))
               (then (begin-intent {@self intent {@self introduce ?child ?sibling}}
                                   /(utility crisis 1000)))))

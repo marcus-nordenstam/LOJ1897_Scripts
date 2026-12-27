@@ -1,12 +1,12 @@
 (define-func dialogue-room-in-a-home (?room-kind ?not-in)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each ?b (env-entities residential-building)
     (if (neq ?b ?not-in)
         (then
           (for-each ?unit (spatial ?b parts unit /env)
             (for-each ?room (spatial ?unit rooms /env)
               (if (eq (kind ?room) ?room-kind)
-                  (then (bind ?room ?found) (break))))
+                  (then (bind ?found ?room) (break))))
             (if (substantial ?found) (then (break))))))
     (if (substantial ?found) (then (break))))
   (check (substantial ?found))
@@ -26,13 +26,13 @@
 ; The n-th residential building in ?town that holds a unit, 0-based, as its unit: a chapel is a
 ; residential building too, and has none.
 (define-func movement-nth-home (?town ?n)
-  (bind @nothing ?home)
-  (bind 0 ?seen)
+  (bind ?home @nothing)
+  (bind ?seen 0)
   (for-each ?house (env-entities residential-building)
     (head (spatial ?house parts unit /env)): ?unit
     (if (and (substantial ?unit) (eq (spatial ?house space /env) ?town))
-        (then (if (= ?seen ?n) (then (bind ?unit ?home) (break)))
-              (bind (+ ?seen 1) ?seen))))
+        (then (if (= ?seen ?n) (then (bind ?home ?unit) (break)))
+              (bind ?seen (+ ?seen 1)))))
   (check (substantial ?home))
   ?home)
 
@@ -50,10 +50,10 @@
 
 ; The door of ?place that opens onto ?street: an exit may be a window.
 (define-func movement-street-door (?place ?street)
-  (bind @nothing ?front)
+  (bind ?front @nothing)
   (for-each ?door (spatial ?place exits /env)
     (if (and (is-a ?door door) (substantial (spatial ?door beyond ?street /env)))
-        (then (bind ?door ?front) (break))))
+        (then (bind ?front ?door) (break))))
   (check (substantial ?front))
   ?front)
 
@@ -138,10 +138,10 @@
   (free-land ?bt-row (+ ?bt-depth k-lane-width-m) ?near ?clearance ?radius): ?bt-centre
   (check (substantial ?bt-centre))
   (head (env-entities land)): ?bt-land
-  (bind (/ (- ?bt-width ?bt-row) 2.0) ?bt-x)
+  (bind ?bt-x (/ (- ?bt-width ?bt-row) 2.0))
   (repeat ?count
     (create-entity ?kind (offset-spot ?bt-centre ?bt-x (/ k-lane-width-m -2.0)) ?bt-land)
-    (bind (+ ?bt-x ?bt-width) ?bt-x))
+    (bind ?bt-x (+ ?bt-x ?bt-width)))
   (create-entity road
                  [(offset-spot ?bt-centre (/ ?bt-row -2.0) (/ ?bt-depth 2.0))
                   (offset-spot ?bt-centre (/ ?bt-row 2.0) (/ ?bt-depth 2.0))]

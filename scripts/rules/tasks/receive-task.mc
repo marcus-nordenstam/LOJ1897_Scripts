@@ -24,24 +24,24 @@
         (belief (substantial (offered-thing ?giver)))
         (effects
           (bb-write ?receive bbk-offered (offered-thing ?giver))
-          (bind (offer-response ?giver) ?response)
-          (bind (offer-line ?giver @self) ?line)
+          (bind ?response (offer-response ?giver))
+          (bind ?line (offer-line ?giver @self))
           (if (and (substantial ?response) (is-belief ?line))
               (then (bb-write ?receive bbk-reply (flip (gives-opening ?line) ?response (as-reply-to ?response ?line)))))
           (set-offer-state ?giver taken)))
       (stage
         (belief (spatial @self can-reach ?giver /env)))
       (stage
-        (bind (bb-any ?receive bbk-offered) ?thing)
+        (bind ?thing (bb-any ?receive bbk-offered))
         (effects
           (if (and (!= (spatial ?thing held-by) @self) (not (is-object (free-hand))))
               (then
-                (bind (nth 0 (spatial (spatial @self right-hand) grip)) ?held)
-                (bind (claim (set-down-spot ?held (spatial @self space)) ?held) ?spot)
+                (bind ?held (nth 0 (spatial (spatial @self right-hand) grip)))
+                (bind ?spot (claim (set-down-spot ?held (spatial @self space)) ?held))
                 (if (is-spot ?spot)
                     (then (maintain-proposal {@self put ?held ?spot})))))))
       (stage
-        (bind (bb-any ?receive bbk-offered) ?thing)
+        (bind ?thing (bb-any ?receive bbk-offered))
         (effects
           (if (!= (spatial ?thing held-by) @self)
               (then
@@ -49,18 +49,18 @@
                     (then (maintain-proposal {@self take ?thing}))
                     (else (set-outcome ?receive /fail)))))))
       (stage
-        (bind (bb-any ?receive bbk-offered) ?thing)
+        (bind ?thing (bb-any ?receive bbk-offered))
         (effects
           (if (and (= (spatial ?thing held-by) @self) (substantial (any <of-coin ?thing>)))
               (then (maintain-proposal {@self pocket-coins ?thing})))))
       (stage
-        (bind (bb-any ?receive bbk-offered) ?thing)
+        (bind ?thing (bb-any ?receive bbk-offered))
         (belief (or (and (= (spatial ?thing held-by) @self) (unsubstantial (any <of-coin ?thing>)))
                     (substantial (any {@self pocket-coins ?thing /succ}))))
         (effects
           (if (substantial (tolerate (bb-any ?receive bbk-reply)))
               (then
-                (bind (bb-any ?receive bbk-reply) ?reply)
+                (bind ?reply (bb-any ?receive bbk-reply))
                 (begin-intent {@self intent {@self SAY ?reply ?giver}})))
           (bb-write ?receive bbk-received @true)
           (done-opening-transition ?receive)))))

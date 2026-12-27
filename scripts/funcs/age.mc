@@ -44,20 +44,20 @@
 (define-func refresh-age (?h)
   (age (attr ?h birth-date)): ?yrs
   (set-attr ?h age ?yrs)
-  (bind @nothing ?band)
-  (bind @nothing ?span-lo)
-  (bind @nothing ?span-mid)
-  (bind @nothing ?span-hi)
+  (bind ?band @nothing)
+  (bind ?span-lo @nothing)
+  (bind ?span-mid @nothing)
+  (bind ?span-hi @nothing)
   ; The rows ascend, so the LAST row the age has reached is the band - no
   ; comparison against an upper bound, and adding a band is a row, not a branch.
   (for-each-row age-bands
       /(band ?b) /(span-lo ?sl) /(span-mid ?sm) /(span-hi ?sh)
     (if (>= ?yrs (from-age ?b))
       (then
-        (bind ?b ?band)
-        (bind ?sl ?span-lo)
-        (bind ?sm ?span-mid)
-        (bind ?sh ?span-hi))))
+        (bind ?band ?b)
+        (bind ?span-lo ?sl)
+        (bind ?span-mid ?sm)
+        (bind ?span-hi ?sh))))
   (if (substantial ?band)
     (then
       (set-attr ?h age-band ?band)
@@ -102,9 +102,9 @@
       (then
         (attr ?h hair): ?hair
         (qualities-value ?hair hair-amount): ?was
-        (bind ?was ?amount)
+        (bind ?amount ?was)
         (repeat (max 0 ?years)
-          (bind (thinned-hair ?amount) ?amount))
+          (bind ?amount (thinned-hair ?amount)))
         (if (not (eq ?amount ?was))
             (then (set-attr ?h hair (refine-qualities ?hair (compose-qualities head-hair ?amount))))))))
 

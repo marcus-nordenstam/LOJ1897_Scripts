@@ -17,12 +17,12 @@
 ; (coin-pile-in-hand ?who): a coin pile ?who BELIEVES he holds in a hand, or @nothing. His
 ; carrying-cash-pile is stowed about him, never in a hand.
 (define-func coin-pile-in-hand (?who)
-  (bind @nothing ?in-hand)
+  (bind ?in-hand @nothing)
   (for-each ?cand (spatial ?who hold)
     (if (and (is-a ?cand pile)
              {?cand content-kind coin}
              (= (spatial ?cand held-by) ?who))
-        (then (bind ?cand ?in-hand)
+        (then (bind ?in-hand ?cand)
               (break))))
   ?in-hand)
 
@@ -30,20 +30,20 @@
 ; pile (0 if none) - belief-honest (no /env), so it is legal in a (when). Reading
 ; one's OWN hand is not telepathy; the perceived {pile count N} is it.
 (define-func held-pile-count (?who ?kind)
-  (bind 0 ?pile)
+  (bind ?pile 0)
   (for-each ?cand (spatial ?who hold pile)
     (if {?cand content-kind ?kind}
-        (then (bind ?cand ?pile))))
+        (then (bind ?pile ?cand))))
   (flip {?pile count ?count} ?count 0))
 
 ; (believed-pile-count ?place ?kind): the loaf-count this MIND believes the ?kind pile
 ; at ?place holds (0 if it believes there is none) - per-mind and no-telepathy. Reads
 ; the believed contents (never /env) + the perceived {pile count N}.
 (define-func believed-pile-count (?place ?kind)
-  (bind 0 ?pile)
+  (bind ?pile 0)
   (for-each ?cand (spatial ?place contents pile)
     (if {?cand content-kind ?kind}
-        (then (bind ?cand ?pile))))
+        (then (bind ?pile ?cand))))
   (flip {?pile count ?count} ?count 0))
 
 ; (provision-basket ?kitchen): how much food a cook still buys for the larder at ?kitchen - its

@@ -30,12 +30,12 @@
       (lod presented)
       (belief (substantial (spatial ?item gripped-by)))
       (stage
-        (bind (claim (what-stand-spot-in-reach ?spot)) ?stance)
+        (bind ?stance (claim (what-stand-spot-in-reach ?spot)))
         (effects
           (if (not (stands on-spot ?stance))
               (then (maintain-proposal {@self go-to ?stance on-spot})))))
       (stage
-        (bind (spatial ?item gripped-by) ?hand)
+        (bind ?hand (spatial ?item gripped-by))
         (effects (maintain-proposal {@self TURN-TO ?spot})))
       (stage
         (effects (maintain-proposal {@self REACH-FOR ?spot ?hand})))

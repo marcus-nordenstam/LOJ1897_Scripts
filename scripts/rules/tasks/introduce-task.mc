@@ -24,8 +24,8 @@
       (effects (maintain-proposal {@self CONVEY ?a})))
     (try
       (belief (visible ?a) (visible ?b))
-      (bind (what-kin-bond ?b ?a) ?bond-to-a)
-      (bind (what-kin-bond ?a ?b) ?bond-to-b)
+      (bind ?bond-to-a (what-kin-bond ?b ?a))
+      (bind ?bond-to-b (what-kin-bond ?a ?b))
       (effects
         (maintain-intent {@self intent {@self SAY (formulaic introduction
                                           (msg /utterable {(this ?b) ?bond-to-a (this ?a)} {(this ?a) ?bond-to-b (this ?b)}))

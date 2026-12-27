@@ -29,13 +29,13 @@
 ; press, and never shorter than the inertia floor.
 (define-func sleep-duration-min ()
   (attr @self fatigue): ?f
-  (bind 0.0 ?k)
-  (bind (* k-body-clock-search-steps k-body-clock-step-min) ?min)
+  (bind ?k 0.0)
+  (bind ?min (* k-body-clock-search-steps k-body-clock-step-min))
   (repeat k-body-clock-search-steps
-    (bind (+ ?k 1.0) ?k)
-    (bind (* ?k k-body-clock-step-min) ?m)
-    (bind (max 0.0 (- ?f (* (/ ?m k-minutes-per-hour) k-fatigue-recover-per-hour))) ?left)
+    (bind ?k (+ ?k 1.0))
+    (bind ?m (* ?k k-body-clock-step-min))
+    (bind ?left (max 0.0 (- ?f (* (/ ?m k-minutes-per-hour) k-fatigue-recover-per-hour))))
     (if (and (>= ?m k-sleep-inertia-min)
              (<= (+ ?left (circadian-pressure (+ (time seconds) (seconds ?m min)))) 0.0))
-        (then (bind ?m ?min) (break))))
+        (then (bind ?min ?m) (break))))
   ?min)

@@ -25,8 +25,8 @@
     (check (spatial @self can-reach ?food /env))
     (if (>= (act-elapsed) (act-length))
         (then
-          (bind (attr ?food bites) ?bites)
-          (bind (flip (> ?bites 0) ?bites k-food-bites) ?left)
+          (bind ?bites (attr ?food bites))
+          (bind ?left (flip (> ?bites 0) ?bites k-food-bites))
           (set-attr @self hunger (max 0.0 (- (attr @self hunger) k-bite-relief)))
           (charge-body)
           (if (> ?left 1)

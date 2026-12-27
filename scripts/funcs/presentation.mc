@@ -59,11 +59,11 @@
 (define-func /spawn-body npc-spawn-file (?who)
   (attr ?who gender): ?g
   (enter-mind ?who)
-  (bind @nothing ?class)
+  (bind ?class @nothing)
   (if {@self class-situation ?band}
-      (then (bind ?band ?class)))
+      (then (bind ?class ?band)))
   (exit-mind)
-  (bind (setup-spawn-file ?who) ?pinned)
+  (bind ?pinned (setup-spawn-file ?who))
   (cond (case (substantial ?pinned) ?pinned)
         (case (table-match npc-default-spawns gender ?g class ?class file ?exact) ?exact)
         (case (table-match npc-default-spawns gender ?g class any file ?catch-all) ?catch-all)
@@ -88,22 +88,22 @@
 (define-const k-female-speech-jaw 0.9)
 
 (define-func speech-class ()
-  (bind @nothing ?sc-class)
+  (bind ?sc-class @nothing)
   (if {@self class-situation ?sc-band}
-      (then (bind ?sc-band ?sc-class)))
+      (then (bind ?sc-class ?sc-band)))
   ?sc-class)
 
 (define-func speech-class-lips ()
-  (bind (speech-class) ?scl-class)
+  (bind ?scl-class (speech-class))
   (flip (table-match speech-style-by-class class ?scl-class lips ?scl-lips) ?scl-lips k-average-speech-dial))
 
 (define-func speech-class-jaw ()
-  (bind (speech-class) ?scj-class)
+  (bind ?scj-class (speech-class))
   (flip (table-match speech-style-by-class class ?scj-class jaw ?scj-jaw) ?scj-jaw k-average-speech-dial))
 
 (define-func speech-calling-shift (?oratory ?manual)
-  (bind (any /most-substantial {@self job ?}) ?scs-held)
-  (bind (flip (is-belief ?scs-held) ?scs-held.target @nothing) ?scs-job)
+  (bind ?scs-held (any /most-substantial {@self job ?}))
+  (bind ?scs-job (flip (is-belief ?scs-held) ?scs-held.target @nothing))
   (cond (case (not (is-object ?scs-job)) 0.0)
         (case (or (is-a ?scs-job performer) (is-a ?scs-job priest) (is-a ?scs-job preacher)
                   (is-a ?scs-job lecturer) (is-a ?scs-job professor) (is-a ?scs-job teacher)
@@ -119,11 +119,10 @@
   (any /most-substantial {@self orderliness ?sl-order=0.5})
   (any /most-substantial {@self politeness ?sl-polite=0.5})
   (any /most-substantial {@self withdrawal ?sl-withdrawn=0.5})
-  (bind (clamp (+ (speech-class-lips)
-                  (speech-calling-shift k-oratory-speech-lips k-manual-speech-lips)
-                  (* k-temperament-speech-gain (+ (- ?sl-order 0.5) (- ?sl-polite 0.5) (- 0.5 ?sl-withdrawn))))
-               k-speech-dial-min k-speech-dial-max)
-        ?sl-dial)
+  (bind ?sl-dial (clamp (+ (speech-class-lips)
+                           (speech-calling-shift k-oratory-speech-lips k-manual-speech-lips)
+                           (* k-temperament-speech-gain (+ (- ?sl-order 0.5) (- ?sl-polite 0.5) (- 0.5 ?sl-withdrawn))))
+                        k-speech-dial-min k-speech-dial-max))
   (exit-mind)
   ?sl-dial)
 
@@ -133,12 +132,11 @@
   (any /most-substantial {@self assertiveness ?sj-assert=0.5})
   (any /most-substantial {@self enthusiasm ?sj-enthused=0.5})
   (any /most-substantial {@self withdrawal ?sj-withdrawn=0.5})
-  (bind (clamp (* (flip (eq ?sj-sex female) k-female-speech-jaw 1.0)
-                  (+ (speech-class-jaw)
-                     (speech-calling-shift k-oratory-speech-jaw k-manual-speech-jaw)
-                     (* k-temperament-speech-gain (+ (- ?sj-assert 0.5) (- ?sj-enthused 0.5) (- 0.5 ?sj-withdrawn)))))
-               k-speech-dial-min k-speech-dial-max)
-        ?sj-dial)
+  (bind ?sj-dial (clamp (* (flip (eq ?sj-sex female) k-female-speech-jaw 1.0)
+                           (+ (speech-class-jaw)
+                              (speech-calling-shift k-oratory-speech-jaw k-manual-speech-jaw)
+                              (* k-temperament-speech-gain (+ (- ?sj-assert 0.5) (- ?sj-enthused 0.5) (- 0.5 ?sj-withdrawn)))))
+                        k-speech-dial-min k-speech-dial-max))
   (exit-mind)
   ?sj-dial)
 
@@ -268,7 +266,7 @@
 ; (rain-presented ?who) - how hard the rain the host shows falls where ?who stands: his region's, so
 ; it rains on a roof over him too and the host leaves the roof to keep it off.
 (define-func /rain rain-presented (?who)
-  (bind (spatial ?who region /env) ?rp-region)
+  (bind ?rp-region (spatial ?who region /env))
   (cond (case (unsubstantial ?rp-region) k-no-rain-presented)
         (case (table-match rain-presented-table strength (attr ?rp-region rain) amount ?rp-amount) ?rp-amount)
         (else k-no-rain-presented)))
@@ -303,27 +301,27 @@
 ; host to show: the month's mean low and high, the hour's place between them, less what his region's
 ; rain and wind take.
 (define-func /temperature temperature-presented (?who)
-  (bind (spatial ?who region /env) ?tp-region)
-  (bind (month-air (hour-warmth)) ?tp-air)
+  (bind ?tp-region (spatial ?who region /env))
+  (bind ?tp-air (month-air (hour-warmth)))
   (- (- ?tp-air (rain-chill ?tp-region)) (wind-chill ?tp-region)))
 
 (define-const k-on-road-m 0.0)
 
 ; (road-underfoot ?who) - the road, street, lane or row ?who stands on; @nothing off every one.
 (define-func road-underfoot (?who)
-  (bind @nothing ?ru-road)
+  (bind ?ru-road @nothing)
   (for-each ?ru-each (env-entities way)
     (if (<= (distance ?ru-each ?who) k-on-road-m)
       (then
-        (bind ?ru-each ?ru-road)
+        (bind ?ru-road ?ru-each)
         (break))))
   ?ru-road)
 
 ; (wider-place ?who ?place) - the next place out from ?place that the host names as where ?who is:
 ; the town he is in, then the land; @nothing past the land.
 (define-func wider-place (?who ?place)
-  (bind (spatial ?who town /env) ?wd-town)
-  (bind (spatial ?who land /env) ?wd-land)
+  (bind ?wd-town (spatial ?who town /env))
+  (bind ?wd-land (spatial ?who land /env))
   (cond (case (= ?place ?wd-land) @nothing)
         (case (and (substantial ?wd-town) (not (= ?place ?wd-town))) ?wd-town)
         (else ?wd-land)))
@@ -332,7 +330,7 @@
 ; finest: the road he stands on, the town he is in, the land. ?finer is the place named before,
 ; @nothing for the first.
 (define-func /whereabouts whereabouts-presented (?who ?finer)
-  (bind (road-underfoot ?who) ?wp-road)
+  (bind ?wp-road (road-underfoot ?who))
   (cond (case (and (unsubstantial ?finer) (substantial ?wp-road)) ?wp-road)
         (else (wider-place ?who ?finer))))
 
@@ -340,12 +338,12 @@
 ; ?holder grips after ?after (@nothing for the first), a coin pile aside; @nothing past the last. Asked
 ; of a man it is what he has stowed about him, of one of his hands what that hand holds.
 (define-func /stowed stowed-presented (?holder ?after)
-  (bind @nothing ?sp-next)
-  (bind (unsubstantial ?after) ?sp-passed)
+  (bind ?sp-next @nothing)
+  (bind ?sp-passed (unsubstantial ?after))
   (for-each ?sp-thing (spatial ?holder grip /env)
     (if (and ?sp-passed (not (is-a ?sp-thing pile)))
-        (then (bind ?sp-thing ?sp-next) (break)))
-    (if (eq ?sp-thing ?after) (then (bind @true ?sp-passed))))
+        (then (bind ?sp-next ?sp-thing) (break)))
+    (if (eq ?sp-thing ?after) (then (bind ?sp-passed @true))))
   ?sp-next)
 
 ; ----------------------------------------------------------------------------
@@ -357,7 +355,7 @@
 ; (carry-hand ?thing) - the hand of @self gripping ?thing; @nothing while it is stowed about him or
 ; held by anything else.
 (define-func /carry-hand carry-hand (?thing)
-  (bind (spatial ?thing gripped-by /env) ?ch-holder)
+  (bind ?ch-holder (spatial ?thing gripped-by /env))
   (flip (or (eq ?ch-holder (spatial @self left-hand /env)) (eq ?ch-holder (spatial @self right-hand /env)))
         ?ch-holder
         @nothing))
@@ -369,37 +367,37 @@
 
 ; (hand-held ?hand) - the thing ?hand grips, @nothing while it is empty.
 (define-func hand-held (?hand)
-  (bind @nothing ?hh-held)
+  (bind ?hh-held @nothing)
   (for-each ?hh-thing (spatial ?hand grip /env)
-    (bind ?hh-thing ?hh-held)
+    (bind ?hh-held ?hh-thing)
     (break))
   ?hh-held)
 
 ; (equip-hand) - the hand @self takes a thing into: the right while it is empty, else the left, whose
 ; thing he stows first when it has one. World hands, as the host's acts take them.
 (define-func equip-hand ()
-  (bind (spatial @self right-hand /env) ?eh-right)
+  (bind ?eh-right (spatial @self right-hand /env))
   (flip (unsubstantial (hand-held ?eh-right)) ?eh-right (spatial @self left-hand /env)))
 
 ; (equip-act ?thing) - the act the host starts next to put ?thing in a hand of @self and hold it out,
 ; on equip-target with equip-aux: STOW of what the hand it goes into holds, then GRASP, then its
 ; carry-arm-act once it is in the hand.
 (define-func /equip-act equip-act (?thing)
-  (bind (carry-hand ?thing) ?ea-hand)
-  (bind (hand-held (equip-hand)) ?ea-occupant)
+  (bind ?ea-hand (carry-hand ?thing))
+  (bind ?ea-occupant (hand-held (equip-hand)))
   (cond (case (substantial ?ea-hand) (carry-arm-act ?thing))
         (case (substantial ?ea-occupant) "STOW")
         (else "GRASP")))
 
 (define-func /equip-target equip-target (?thing)
-  (bind (carry-hand ?thing) ?et-hand)
-  (bind (hand-held (equip-hand)) ?et-occupant)
+  (bind ?et-hand (carry-hand ?thing))
+  (bind ?et-occupant (hand-held (equip-hand)))
   (cond (case (substantial ?et-hand) ?et-hand)
         (case (substantial ?et-occupant) ?et-occupant)
         (else ?thing)))
 
 (define-func /equip-aux equip-aux (?thing)
-  (bind (equip-hand) ?ex-hand)
+  (bind ?ex-hand (equip-hand))
   (flip (or (substantial (carry-hand ?thing)) (substantial (hand-held ?ex-hand)))
         @nothing
         ?ex-hand))
@@ -412,8 +410,8 @@
 ; (introduced ?msg ?label) - what the self-introduction ?msg tells of its speaker's ?label: his name, or
 ; the job he names with it; @nothing for any other label.
 (define-func introduced (?msg ?label)
-  (bind (nth k-introduction-name-field ?msg) ?in-named)
-  (bind (nth k-introduction-job-field ?msg) ?in-job)
+  (bind ?in-named (nth k-introduction-name-field ?msg))
+  (bind ?in-job (nth k-introduction-job-field ?msg))
   (cond (case (eq ?label name) (nth k-own-name-whole-field ?in-named))
         (case (and (eq ?label job) (substantial ?in-job)) ?in-job.target)
         (else @nothing)))
@@ -421,11 +419,11 @@
 ; (introduction-facts ?said) - what the self-introduction ?said tells of its speaker: his name, and the job he names
 ; with it.
 (define-func introduction-facts (?if-said)
-  (bind (introduced ?if-said name) ?if-name)
-  (bind (introduced ?if-said job) ?if-job)
-  (bind [] ?if-facts)
-  (if (substantial ?if-name) (then (bind (concat ?if-facts {@i name ?if-name}) ?if-facts)))
-  (if (substantial ?if-job) (then (bind (concat ?if-facts {@i job ?if-job}) ?if-facts)))
+  (bind ?if-name (introduced ?if-said name))
+  (bind ?if-job (introduced ?if-said job))
+  (bind ?if-facts [])
+  (if (substantial ?if-name) (then (bind ?if-facts (concat ?if-facts {@i name ?if-name}))))
+  (if (substantial ?if-job) (then (bind ?if-facts (concat ?if-facts {@i job ?if-job}))))
   ?if-facts)
 
 ; (said-facts ?said) - the facts ?said, a line or a part of one, asserts, in the order said: a content relation itself, each
@@ -433,30 +431,28 @@
 ; self-introduction tells of its speaker; a question none; and a bare answer - a value, a yes - what it says in
 ; answer to the question of the player's it replies to, as its hearer takes it (filled-answer).
 (define-func said-facts (?sf-said)
-  (bind [] ?sf-facts)
-  (bind @nothing ?sf-question)
+  (bind ?sf-facts [])
+  (bind ?sf-question @nothing)
   (if (matches ?sf-said (msg ?..))
       (then
-        (bind (replied-to ?sf-said) ?sf-replied)
+        (bind ?sf-replied (replied-to ?sf-said))
         (if (and (is-belief ?sf-replied) (eq ?sf-replied.subject @self) (matches ?sf-replied.target (qs ?..)))
-            (then (bind (msg-content ?sf-replied.target) ?sf-question)))))
-  (cond (case (is-content-relation ?sf-said) (bind (concat ?sf-said) ?sf-facts))
+            (then (bind ?sf-question (msg-content ?sf-replied.target))))))
+  (cond (case (is-content-relation ?sf-said) (bind ?sf-facts (concat ?sf-said)))
         (case (is-list ?sf-said)
-              (for-each ?sf-item ?sf-said (bind (concat ?sf-facts (said-facts ?sf-item)) ?sf-facts)))
-        (case (matches ?sf-said (formulaic self-introduction ?..)) (bind (introduction-facts ?sf-said) ?sf-facts))
+              (for-each ?sf-item ?sf-said (bind ?sf-facts (concat ?sf-facts (said-facts ?sf-item)))))
+        (case (matches ?sf-said (formulaic self-introduction ?..)) (bind ?sf-facts (introduction-facts ?sf-said)))
         (case (or (matches ?sf-said (msg ?..)) (matches ?sf-said (formulaic ?..)))
               (for-each ?sf-part (msg-payload ?sf-said)
-                (bind (and (substantial ?sf-question) (not (is-content-relation ?sf-part)) (not (is-list ?sf-part))
-                           (not (matches ?sf-part (msg ?..))) (not (matches ?sf-part (formulaic ?..))))
-                      ?sf-answer)
-                (bind (concat ?sf-facts (cond (case ?sf-answer (filled-answer ?sf-question ?sf-part))
-                                              (else (said-facts ?sf-part))))
-                      ?sf-facts))))
+                (bind ?sf-answer (and (substantial ?sf-question) (not (is-content-relation ?sf-part)) (not (is-list ?sf-part))
+                                      (not (matches ?sf-part (msg ?..))) (not (matches ?sf-part (formulaic ?..)))))
+                (bind ?sf-facts (concat ?sf-facts (cond (case ?sf-answer (filled-answer ?sf-question ?sf-part))
+                                                        (else (said-facts ?sf-part))))))))
   ?sf-facts)
 
 ; (line-facts ?msg ?index) - the fact at ?index, from 0, of those the line ?msg, said where the player heard it,
 ; asserts; @nothing past the last. The host keeps what each tells him.
 (define-func /line-facts line-facts (?lf-msg ?lf-index)
-  (bind (said-facts ?lf-msg) ?lf-all)
+  (bind ?lf-all (said-facts ?lf-msg))
   (cond (case (< ?lf-index (count ?lf-all)) (nth ?lf-index ?lf-all))
         (else @nothing)))

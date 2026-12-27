@@ -61,9 +61,9 @@
 
 ; Every child @self holds hers is one she knows by name.
 (define-func introductions-children-named ()
-  (bind @true ?named)
+  (bind ?named @true)
   (for-each ?bore (every {@self child ?})
-    (if (unsubstantial (name ?bore.target)) (then (bind @false ?named))))
+    (if (unsubstantial (name ?bore.target)) (then (bind ?named @false))))
   ?named)
 
 (define-func introductions-validate ()

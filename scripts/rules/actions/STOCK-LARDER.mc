@@ -21,10 +21,10 @@
   (effects
     (spatial @self space /env): ?kitchen
     (check (is-a ?kitchen kitchen))
-    (bind 0 ?pile)
+    (bind ?pile 0)
     (for-each ?pile-cand (spatial ?kitchen contents pile /env)
       (if (attr-is ?pile-cand content-kind food)
-          (then (bind ?pile-cand ?pile))))
+          (then (bind ?pile ?pile-cand))))
     (if (not ?pile)
         (then (create-entity pile ?spot): ?pile
               (set-attr ?pile content-kind food)

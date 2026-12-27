@@ -13,35 +13,34 @@
 
 ; A drink seen taken without seeing what it was is not known to be alcoholic.
 (define-func alcoholic-drinks-within-lookback (?drinker)
-  (bind 0.0 ?drinks)
+  (bind ?drinks 0.0)
   (for-each ?DRINK (every {?drinker DRINK ? /ever})
     (if (and (< (elapsed /days ?DRINK) k-sobriety-lookback-days)
              (not (unknown ?DRINK.target))
              (is-a ?DRINK.target alcoholic-drink))
-        (then (bind (+ ?drinks 1.0) ?drinks))))
+        (then (bind ?drinks (+ ?drinks 1.0)))))
   ?drinks)
 
 (define-func nights-slept-within-lookback ()
-  (bind 0.0 ?nights)
+  (bind ?nights 0.0)
   (for-each ?SLEEP (every {@self SLEEP /succ /ever})
     (if (< (elapsed /days ?SLEEP) k-sobriety-lookback-days)
-        (then (bind (+ ?nights 1.0) ?nights))))
+        (then (bind ?nights (+ ?nights 1.0)))))
   ?nights)
 
 (define-func drunken-staggers-within-lookback (?drinker)
-  (bind 0.0 ?staggers)
+  (bind ?staggers 0.0)
   (for-each ?gait (every {?drinker gait drunken-stagger /ever})
     (if (< (elapsed /days ?gait) k-sobriety-lookback-days)
-        (then (bind (+ ?staggers 1.0) ?staggers))))
+        (then (bind ?staggers (+ ?staggers 1.0)))))
   ?staggers)
 
 ; 1 for a man who does not drink, falling to 0 at heavy_drinks_per_day. A drunken stagger seen is
 ; the drinks it takes to stagger; drinks and staggers both seen are the one drinking, so the
 ; larger count stands for it.
 (define-func what-sobriety (?drinker)
-  (bind (max (alcoholic-drinks-within-lookback ?drinker)
-             (* (drunken-staggers-within-lookback ?drinker)
-                (/ k-staggering-intoxication k-intoxication-per-drink)))
-        ?drinks)
-  (bind (/ ?drinks (max 1.0 (nights-slept-within-lookback))) ?rate)
+  (bind ?drinks (max (alcoholic-drinks-within-lookback ?drinker)
+                     (* (drunken-staggers-within-lookback ?drinker)
+                        (/ k-staggering-intoxication k-intoxication-per-drink))))
+  (bind ?rate (/ ?drinks (max 1.0 (nights-slept-within-lookback))))
   (clamp (- 1.0 (/ ?rate k-heavy-drinks-per-day)) 0.0 1.0))

@@ -12,10 +12,10 @@
 (driver busy-decline-driver
   (role ?talk (bb-public-every ?talk bbk-hail @self)
     (role ?speaker (bb-public-read-rec ?talk bbk-hail @self /hailer)
-      (bind (outbids {@self take-up ?speaker}) ?away)
+      (bind ?away (outbids {@self take-up ?speaker}))
       (belief (hailed-in ?talk) (may-answer ?speaker) (substantial ?away)
               (not (in-exclusive-group ?away verbal-act)))
       (declare-utility unbeatable)
       (effects
-        (bind (under-way ?away) ?reason)
+        (bind ?reason (under-way ?away))
         (maintain-proposal {@self turn-down ?speaker (formulaic excused-refusal ?reason)} /quit-trying-on-fail)))))

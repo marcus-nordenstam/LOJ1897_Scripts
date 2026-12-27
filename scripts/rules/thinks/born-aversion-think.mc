@@ -9,5 +9,5 @@
   (belief {@self age ?}
     (chance k-sensitivity-chance)
     (effects
-      (bind (draw-particular) ?hated)
+      (bind ?hated (draw-particular))
       (begin-belief {@self aversion ?hated}))))

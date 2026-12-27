@@ -17,7 +17,7 @@
       (belief -{?victim condition dead}
               -{@self bribe ?victim /succ /ever})
       (effects
-        (bind (price-to k-bribe-coins ?victim) ?price)
+        (bind ?price (price-to k-bribe-coins ?victim))
         (maintain-proposal {@self pay ?victim <a-coin-pile ?price>})))
     (try
       (belief {@self pay ?victim ? /succ /(caused-by ?bribe)}

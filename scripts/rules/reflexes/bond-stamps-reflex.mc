@@ -46,6 +46,5 @@
 ; strongest, bent by his psychopathy past the onset.
 (define-func kin-care-stamp-felt ()
   (any /most-substantial {@self psychopathy ?psychopathy=0.5})
-  (bind (clamp (/ (- ?psychopathy k-psychopathy-stamp-onset) (- 1.0 k-psychopathy-stamp-onset)) 0.0 1.0)
-        ?callous)
+  (bind ?callous (clamp (/ (- ?psychopathy k-psychopathy-stamp-onset) (- 1.0 k-psychopathy-stamp-onset)) 0.0 1.0))
   (* k-kin-care-stamp-felt (- 1.0 (* k-psychopathy-care-bend ?callous))))

@@ -29,7 +29,7 @@
   ; Merlin's - the .act declared `transmission = read` and the codec adopts the
   ; target's writing into the reader's mind.
   (effects
-    (bind (attr ?doc writing) ?writing)
+    (bind ?writing (attr ?doc writing))
     (if (and (substantial ?writing) (not (is-list ?writing)))
         (then (learn-envelope ?doc ?writing (msg-rider ?writing /dated))))
     (switch (kind ?doc)
@@ -111,7 +111,7 @@
         (any /most-substantial {? employee-register ?doc}): ?employee-register
         (if (substantial ?employee-register)
             (then
-              (bind ?employee-register.subject ?eorg)
+              (bind ?eorg ?employee-register.subject)
               (for-each-row (attr ?doc writing) /(job-id ?eline) /(worker ?ewname) /(job ?ejk)
                             /(advertise-date ?ead)
                 (o ?ejk <job-seat ?eorg ?eline>): ?ejob

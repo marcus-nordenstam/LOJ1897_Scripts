@@ -72,7 +72,7 @@
 ; the phrases they drew (spend-phrases).
 (define-func line-said (?xsay ?SAY ?audience)
   (deliver-line ?xsay (voice-sound ?SAY.target) (line-hearers ?audience))
-  (bind (log-said ?SAY ?audience) ?talk)
+  (bind ?talk (log-said ?SAY ?audience))
   (if (is-npc)
       (then
         (record-said ?SAY ?talk)
@@ -97,12 +97,11 @@
 ; hail whoever says it, made in a new talk when it goes into none: the talk's record of that man
 ; says he is hailed, by @self (bbk-hail, boards/talk.mc).
 (define-func record-line (?SAY ?audience)
-  (bind (and (is-object ?audience) (is-a ?audience human)
-             (matches ?SAY.target (formulaic opening-phrase ?..)))
-        ?opening)
-  (bind (what-talk-has-line ?audience (replied-line ?SAY)) ?talk)
+  (bind ?opening (and (is-object ?audience) (is-a ?audience human)
+                      (matches ?SAY.target (formulaic opening-phrase ?..))))
+  (bind ?talk (what-talk-has-line ?audience (replied-line ?SAY)))
   (if (and ?opening (unsubstantial ?talk))
-      (then (bind (new-talk) ?talk)))
+      (then (bind ?talk (new-talk))))
   (if (substantial ?talk)
       (then
         (bb-public-write-rec ?talk bbk-line ?SAY)
@@ -113,6 +112,6 @@
 ; (log-said ?SAY ?audience) - the line ?SAY, said by @self to ?audience to its end, is logged in the
 ; talk it goes into; that talk, or @nothing for a broadcast. A line logged already is not logged again.
 (define-func log-said (?SAY ?audience)
-  (bind (said-in ?SAY) ?logged)
+  (bind ?logged (said-in ?SAY))
   (cond (case (substantial ?logged) ?logged)
         (else (record-line ?SAY ?audience))))

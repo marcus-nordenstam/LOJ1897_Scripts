@@ -25,7 +25,7 @@
                     (and (unsubstantial ?for) (goodbye-heard-in ?talk))))
   (try
     (belief (not (gift-unanswered-in ?talk)))
-    (bind (leave-line ?say-goodbye ?for ?talk) ?line)
+    (bind ?line (leave-line ?say-goodbye ?for ?talk))
     (effects (maintain-intent {@self intent {@self SAY ?line ?talk}}))))
 
 ; (settle-goodbyes-owed ?talk) - the goodbyes others said to ?talk that @self owed a goodbye back are
@@ -37,10 +37,10 @@
 
 ; (goodbye-heard-in ?talk) - another man in ?talk has said his leave-taking in it since @self took his part.
 (define-func goodbye-heard-in (?talk)
-  (bind (any /most-substantial {?talk participant @self}) ?part)
-  (bind @false ?heard)
+  (bind ?part (any /most-substantial {?talk participant @self}))
+  (bind ?heard @false)
   (if (is-belief ?part)
       (then (for-each ?line (bb-public-read-keys ?talk bbk-line)
               (if (and (neq ?line.subject @self) (leave-taking-line ?line.target) (happened-since ?line ?part))
-                  (then (bind @true ?heard) (break))))))
+                  (then (bind ?heard @true) (break))))))
   ?heard)

@@ -5,7 +5,7 @@
 (audit audit-taken-hail-standing
   (on-end {@self take-up ?hailer}:?take-up)
   (after-seconds k-talk-settle-grace-s)
-  (bind (hail-talk ?hailer @self) ?talk)
+  (bind ?talk (hail-talk ?hailer @self))
   (belief (substantial ?talk)
           (eq (hail-state ?hailer @self) taken)
           (not (in-talk ?hailer ?talk)))

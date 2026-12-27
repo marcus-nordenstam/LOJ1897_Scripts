@@ -15,6 +15,6 @@
           (is-a ?audience human)
           (> (world-gap ?audience) (voice-reach ?msg)))
   (effects
-    (bind (world-gap ?audience) ?metres)
+    (bind ?metres (world-gap ?audience))
     (debug-print "talk-invariant F5 LINE-OUT-OF-EARSHOT: @self said ?msg to ?audience ?metres m away")
     (expect @false "talk-invariant F5 LINE-OUT-OF-EARSHOT: a man said a line to one who could not hear it")))

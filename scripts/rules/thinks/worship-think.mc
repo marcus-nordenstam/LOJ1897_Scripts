@@ -24,7 +24,7 @@
   (role ?church {@self duty-to ?church attend-church-service}:?duty
     (when (= (time weekday) k-sunday-weekday))
     (belief (none <obliged-to-worship @self ?church>))
-    (bind (last-of <{@self obligation {@self attend-church-service} ?church /past}>:@o) ?last-obligation)
+    (bind ?last-obligation (last-of <{@self obligation {@self attend-church-service} ?church /past}>:@o))
     (when (>= (days-since ?last-obligation) 1))
     (effects
       (begin-belief {@self obligation {@self attend-church-service} ?church /(caused-by ?duty)}))))

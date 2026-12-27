@@ -15,11 +15,11 @@
 
 ; Every room of ?place that @self knows and is free to enter has been toured by ?wander.
 (define-func toured-all (?place ?wander)
-  (bind @nothing ?untoured)
+  (bind ?untoured @nothing)
   (for-each ?room (spatial ?place rooms)
     (if (and (bb-none ?room bbk-toured ?wander) (free-to-enter ?room))
       (then
-        (bind ?room ?untoured)
+        (bind ?untoured ?room)
         (break))))
   (unsubstantial ?untoured))
 

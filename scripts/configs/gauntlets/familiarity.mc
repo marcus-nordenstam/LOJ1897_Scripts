@@ -20,7 +20,7 @@
 ; (familiarity-familiar ?who ?other) - ?who, in his own mind, holds ?other's face familiar.
 (define-func familiarity-familiar (?who ?other)
   (enter-mind ?who)
-  (bind (debug-to-mind ?other) ?fam-other)
+  (bind ?fam-other (debug-to-mind ?other))
   (if (is-object ?fam-other) (then (familiar ?fam-other)) (else @false)): ?fam-familiar
   (exit-mind)
   ?fam-familiar)

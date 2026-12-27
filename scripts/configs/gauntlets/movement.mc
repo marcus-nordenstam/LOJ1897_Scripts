@@ -29,20 +29,20 @@
 
 ; The pub standing in ?town.
 (define-func movement-town-pub (?town)
-  (bind @nothing ?pub)
+  (bind ?pub @nothing)
   (for-each ?candidate (env-entities pub-building)
     (if (eq (spatial ?candidate space /env) ?town)
-        (then (bind ?candidate ?pub) (break))))
+        (then (bind ?pub ?candidate) (break))))
   (check (substantial ?pub))
   ?pub)
 
 ; A town with a pub other than ?town.
 (define-func movement-other-pub-town (?town)
-  (bind @nothing ?other)
+  (bind ?other @nothing)
   (for-each ?pub (env-entities pub-building)
     (spatial ?pub space /env): ?pub-town
     (if (not (eq ?pub-town ?town))
-        (then (bind ?pub-town ?other) (break))))
+        (then (bind ?other ?pub-town) (break))))
   (check (substantial ?other))
   ?other)
 

@@ -30,7 +30,7 @@
       (lod presented)
       (claim ?item)
       (stage
-        (bind (claim (what-stand-spot-in-reach ?item)) ?stance)
+        (bind ?stance (claim (what-stand-spot-in-reach ?item)))
         (effects
           (if (not (stands on-spot ?stance))
               (then (maintain-proposal {@self go-to ?stance on-spot})))))

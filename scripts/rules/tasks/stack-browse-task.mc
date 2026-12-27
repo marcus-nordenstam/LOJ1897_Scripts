@@ -97,7 +97,7 @@
           ; in the rule that evaluates the body, which is the whole of the late-bound mechanism.
           (stage
             (effects
-              (bind ?doc ?item)
+              (bind ?item ?doc)
               (eval ?do-this)))
 
           ; RE-FILE, unless the body kept it or disposed of it: either way it is not his to put

@@ -20,16 +20,16 @@
 
   (belief {@self age ?age}
 
-    (bind (cond
-            (case (< ?age 15) 0.006)
-            (case (< ?age 40) 0.005)
-            (case (< ?age 55) 0.010)
-            (case (< ?age 65) 0.022)
-            (case (< ?age 75) 0.050)
-            (case (< ?age 85) 0.110)
-            (case (< ?age 95) 0.220)
-            (else 1.000)) ?per-year)
-    (bind (/ ?per-year 12.0) ?per-month)
+    (bind ?per-year (cond
+                      (case (< ?age 15) 0.006)
+                      (case (< ?age 40) 0.005)
+                      (case (< ?age 55) 0.010)
+                      (case (< ?age 65) 0.022)
+                      (case (< ?age 75) 0.050)
+                      (case (< ?age 85) 0.110)
+                      (case (< ?age 95) 0.220)
+                      (else 1.000)))
+    (bind ?per-month (/ ?per-year 12.0))
 
     (when (>= ?age 15))
     (chance ?per-month)

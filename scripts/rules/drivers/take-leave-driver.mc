@@ -13,8 +13,8 @@
   (lod presented)
   (role ?talk {?talk participant @self}:?part
     (belief (leave-due ?talk))
-    (bind (quiet-from ?talk ?part) ?quiet-from)
-    (bind (obliger-heard ?talk) ?obliger-heard)
+    (bind ?quiet-from (quiet-from ?talk ?part))
+    (bind ?obliger-heard (obliger-heard ?talk))
     (when (talked-out ?quiet-from ?obliger-heard))
     (declare-utility want default)
     (effects (maintain-proposal {@self say-goodbye ?talk @nothing} /(caused-by ?part)
@@ -31,22 +31,22 @@
 ; (obliger-heard ?talk) - the last line in ?talk of another participant whose hail of @self obliges him
 ; and he took up there (took-up-in), or that man's part in it when it came after; @nothing for none.
 (define-func obliger-heard (?talk)
-  (bind @nothing ?heard)
+  (bind ?heard @nothing)
   (for-each ?participant (talk-participants ?talk)
     (if (and (neq ?participant @self)
              (obligation-hail ?participant)
              (took-up-in ?talk ?participant))
         (then
-          (bind (last-heard-in ?talk ?participant) ?last)
+          (bind ?last (last-heard-in ?talk ?participant))
           (if (and (is-belief ?last) (or (unsubstantial ?heard) (happened-since ?last ?heard)))
-              (then (bind ?last ?heard))))))
+              (then (bind ?heard ?last))))))
   ?heard)
 
 ; (last-heard-in ?talk ?participant) - the last line ?participant said in ?talk's log, or his part in it
 ; when he has said none since he took it.
 (define-func last-heard-in (?talk ?participant)
-  (bind (any /most-substantial {?talk participant ?participant}) ?last)
+  (bind ?last (any /most-substantial {?talk participant ?participant}))
   (for-each ?line (bb-public-read-keys ?talk bbk-line)
     (if (and (eq ?line.subject ?participant) (happened-since ?line ?last))
-        (then (bind ?line ?last))))
+        (then (bind ?last ?line))))
   ?last)

@@ -10,15 +10,15 @@
 ; The virtue of the band ?who holds on ?dim, ?unknown when he holds none.
 (define-func band-virtue (?who ?dim ?unknown)
   (any /most-substantial {?who ?dim ?band=@nothing})
-  (bind ?unknown ?virtue)
+  (bind ?virtue ?unknown)
   (for-each-row band-virtue-table /(band ?held) /(virtue ?worth)
-    (if (= ?band ?held) (then (bind ?worth ?virtue) (break))))
+    (if (= ?band ?held) (then (bind ?virtue ?worth) (break))))
   ?virtue)
 
 ; repute-fold - the seven-term mean the repute band-cut reads, for @self or ?other.
 (define-func repute-fold (?who)
   (any /most-substantial {?who decorum ?decorum=k-unknown-band-virtue})
-  (bind (count (every <ever-lover ?who ?>:@o)) ?liaisons)
+  (bind ?liaisons (count (every <ever-lover ?who ?>:@o)))
   (/ (+ (band-virtue ?who honesty k-unknown-band-virtue)
         (band-virtue ?who diligence k-unknown-band-virtue)
         (band-virtue ?who generosity k-unknown-band-virtue)

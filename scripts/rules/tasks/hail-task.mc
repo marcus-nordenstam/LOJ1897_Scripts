@@ -79,7 +79,7 @@
       (stage
         (in-transition)
         (belief (not (hailing ?partner)))
-        (bind (hail-opening ?partner) ?opening)
+        (bind ?opening (hail-opening ?partner))
         (effects (maintain-intent {@self intent {@self SAY ?opening ?partner}})))
       (stage
         (effects

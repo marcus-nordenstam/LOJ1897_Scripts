@@ -21,22 +21,22 @@
   (and
     (try
       (lod presented)
-      (bind (what-focus ?talk) ?focus)
+      (bind ?focus (what-focus ?talk))
       (when (substantial ?focus))
       (effects (maintain-proposal {@self LOOK-AT ?focus})))
     (try
       (lod presented)
-      (bind (what-focus ?talk) ?focus)
+      (bind ?focus (what-focus ?talk))
       (when (substantial ?focus))
       (belief (not (is-spot (talk-place-off ?talk))) (not (is-facing ?focus)))
       (effects (maintain-proposal {@self TURN-TO ?focus})))
     (try
       (lod presented)
-      (bind (seat-held) ?seat)
+      (bind ?seat (seat-held))
       (when (is-object ?seat))
       (effects (maintain-proposal {@self SIT ?seat})))
     (try
       (lod presented)
-      (bind (talk-place-off ?talk) ?place)
+      (bind ?place (talk-place-off ?talk))
       (when (is-spot ?place))
       (effects (maintain-proposal {@self go-to ?place on-spot})))))

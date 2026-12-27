@@ -30,9 +30,9 @@
         (stage
           (effects
             (if (bb-any ?post-ad bbk-ad)
-                (then (bind (bb-read ?post-ad bbk-ad) ?ad))
+                (then (bind ?ad (bb-read ?post-ad bbk-ad)))
                 (else (maintain-proposal {@self CREATE-ENTITY job-posting}:?CREATE-ENTITY
-                        /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ad)
+                        /(postlude (bind ?ad (bb-read ?CREATE-ENTITY bbk-created))
                                    (bb-write ?post-ad bbk-ad ?ad)))))))
 
         ; The notice is a DOC-TABLE: the job's kind, the org by name, the org's own reference for

@@ -33,9 +33,9 @@
 
         ; The most senior LIVING member on the wage book.
         (select-row (entity ?reg)
-          (bind worker ?senior-name)
-          (bind job ?sjk)
-          (bind level ?slvl)
+          (bind ?senior-name worker)
+          (bind ?sjk job)
+          (bind ?slvl level)
           ; The book NAMES the man; liveness is a fact about the man, so the name is resolved to
           ; whoever @self holds under it (a colleague he reads off this same roster every quarter).
           (when (and (substantial ?senior-name)
@@ -67,7 +67,7 @@
                 (if (is-a ?ok ?dk)
                     (then
                       (for-each ?duty-holder (every {?org duty-holder ? ?duty})
-                        (bind ?duty-holder.target ?p)
+                        (bind ?p ?duty-holder.target)
                         (if (!= ?p ?senior)
                             (then (end-belief {?org duty-holder ?p ?duty}))))
                       (begin-belief {?org duty-holder ?senior ?duty})))))))))))

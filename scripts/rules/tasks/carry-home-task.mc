@@ -13,7 +13,7 @@
         (effects (maintain-proposal {@self enter-room ?dest}))))
     (try
       (belief (spatial @self space ?dest)
-        (bind (claim (rest-spot ?dest (held-ware @self ?ware)) (held-ware @self ?ware)) ?spot)
+        (bind ?spot (claim (rest-spot ?dest (held-ware @self ?ware)) (held-ware @self ?ware)))
         (when (substantial ?spot))
         (effects (maintain-proposal {@self BRING ?ware ?spot}))))
     (try
@@ -28,10 +28,10 @@
 ; the kind, or a pile whose content is the kind - or @nothing. What he has stowed is held
 ; too, so a ware is never matched by the pile kind alone.
 (define-func held-ware (?who ?ware)
-  (bind @nothing ?held)
+  (bind ?held @nothing)
   (for-each ?cand (spatial ?who hold)
     (if (or (is-a ?cand ?ware)
             (and (is-a ?cand pile) {?cand content-kind ?ware}))
-        (then (bind ?cand ?held)
+        (then (bind ?held ?cand)
               (break))))
   ?held)

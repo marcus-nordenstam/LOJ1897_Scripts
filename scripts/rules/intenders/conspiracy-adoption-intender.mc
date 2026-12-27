@@ -14,25 +14,25 @@
   (rng-stream perpetration)
   (belief ?desire {@self desire|crave ?instigator}:?desire
               {@self psychopathy ?psychopathy}
-    (bind (killing-intended-by ?instigator) ?their-intent)
+    (bind ?their-intent (killing-intended-by ?instigator))
     (belief (is-belief ?their-intent)
             (believed-alive ?instigator))
     (belief (>= (stance-band ?instigator attraction) 2.0))
     (chance ?psychopathy)
     (declare-utility want)
     (effects
-      (bind ?their-intent.target ?killing)
-      (bind ?killing.target ?victim)
+      (bind ?killing ?their-intent.target)
+      (bind ?victim ?killing.target)
       (begin-belief {@self accomplice ?instigator ?their-intent}): ?accomplice
       (maintain-intent {@self intent {@self kill ?victim}} /(caused-by ?accomplice)))))
 
 ; (killing-intended-by ?instigator) - the belief that ?instigator means to kill a living man other than
 ; @self, or @nothing.
 (define-func killing-intended-by (?instigator)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each ?intended (every {?instigator intent {?instigator kill ?}})
-    (bind ?intended.target ?killing)
-    (bind ?killing.target ?victim)
+    (bind ?killing ?intended.target)
+    (bind ?victim ?killing.target)
     (if (and (neq ?victim @self) (believed-alive ?victim))
-        (then (bind ?intended ?found) (break))))
+        (then (bind ?found ?intended) (break))))
   ?found)

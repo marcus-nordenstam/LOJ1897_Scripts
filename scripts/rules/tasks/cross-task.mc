@@ -21,13 +21,13 @@
              (then (set-outcome ?cross /succ))))
   (and
     (sequence
-      (stage (bind (flip (barred ?passage) (claim (passage-stance ?passage)) @nothing) ?before)
+      (stage (bind ?before (flip (barred ?passage) (claim (passage-stance ?passage)) @nothing))
              (effects (if (and (is-spot ?before) (not (stands on-spot ?before)))
                           (then (maintain-proposal {@self go-to ?before on-spot})))))
       (stage (belief (or (not (barred ?passage)) (spatial @self can-reach ?passage /env)))
              (effects (if (barred ?passage)
                           (then (maintain-proposal {@self OPEN ?passage})))))
-      (stage (bind (claim (passage-spot-beyond ?passage)) ?beyond)
+      (stage (bind ?beyond (claim (passage-spot-beyond ?passage)))
              (effects (cond (case (runs-to ?cross) (maintain-proposal {@self RUN ?beyond k-hurried-run-push}))
                             (case (hurried ?cross) (maintain-proposal {@self WALK ?beyond k-hurried-walk-push}))
                             (else (maintain-proposal {@self WALK ?beyond})))))

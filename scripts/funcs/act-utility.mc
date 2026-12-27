@@ -70,7 +70,7 @@
   (impropriety ?act.label))
 
 (define-func /act-effort act-effort (?act)
-  (bind (act-place ?act) ?place)
+  (bind ?place (act-place ?act))
   (cond (case (is-object ?place) (* (walk-effort ?place) (effort-weight)))
         (else 0.0)))
 
@@ -97,8 +97,8 @@
 ; the man himself where @self can place him, else the premises he last saw him in, else his home;
 ; @nothing when he knows none of these.
 (define-func whereabouts (?man)
-  (bind (place-holding (tolerate (spatial ?man space /most-recent-memory))) ?wb-seen)
-  (bind (any /most-substantial {?man home ?}) ?wb-home)
+  (bind ?wb-seen (place-holding (tolerate (spatial ?man space /most-recent-memory))))
+  (bind ?wb-home (any /most-substantial {?man home ?}))
   (cond (case (substantial (tolerate (spatial ?man space))) ?man)
         (case (substantial ?wb-seen) ?wb-seen)
         (case (is-belief ?wb-home) ?wb-home.target)
@@ -107,7 +107,7 @@
 ; (walk-effort ?dest) - the effort of walking from where @self stands to ?dest, nothing where he does
 ; not know where that is.
 (define-func walk-effort (?dest)
-  (bind (tolerate (distance @self ?dest)) ?metres)
+  (bind ?metres (tolerate (distance @self ?dest)))
   (flip (unknown ?metres) 0.0 (* k-walk-effort-per-metre ?metres)))
 
 ; (impropriety ?label) - what doing an act of ?label here costs @self: how unfitting it is here
@@ -120,24 +120,23 @@
 ; (unfitting ?label) - how unfitting an act of ?label is where @self is now: the worst row a setting
 ; here matches, else the act's `_` row.
 (define-func unfitting (?label)
-  (bind (spatial @self building) ?building)
-  (bind (occasion-held-here-today) ?occasion)
-  (bind (max (setting-unfitting ?label (flip (is-object ?building) (kind ?building) @nothing))
-             (setting-unfitting ?label (flip (is-object ?occasion) (kind ?occasion) @nothing))
-             (setting-unfitting ?label (flip (at-work) at-work @nothing))
-             (setting-unfitting ?label (flip (officer-in-talk) law-officer @nothing)))
-        ?worst)
+  (bind ?building (spatial @self building))
+  (bind ?occasion (occasion-held-here-today))
+  (bind ?worst (max (setting-unfitting ?label (flip (is-object ?building) (kind ?building) @nothing))
+                    (setting-unfitting ?label (flip (is-object ?occasion) (kind ?occasion) @nothing))
+                    (setting-unfitting ?label (flip (at-work) at-work @nothing))
+                    (setting-unfitting ?label (flip (officer-in-talk) law-officer @nothing))))
   (flip (< ?worst 0.0) (default-unfitting ?label) ?worst))
 
 ; (setting-unfitting ?label ?setting) - the worst row of ?label naming ?setting, or a kind it is a kind
 ; of; -1.0 when none does or ?setting is absent.
 (define-func setting-unfitting (?label ?setting)
-  (bind -1.0 ?worst)
+  (bind ?worst -1.0)
   (if (substantial ?setting)
       (then
         (for-each-row propriety /(act ?row-act) /(setting ?row-setting) /(unfitting ?row-unfitting)
           (if (and (eq ?row-act ?label) (substantial ?row-setting) (setting-is ?setting ?row-setting))
-              (then (bind (max ?worst ?row-unfitting) ?worst))))))
+              (then (bind ?worst (max ?worst ?row-unfitting)))))))
   ?worst)
 
 ; (setting-is ?setting ?row-setting) - the setting ?setting is the one a row names: a kind of its kind, or
@@ -149,36 +148,36 @@
 
 ; (default-unfitting ?label) - the `_` row of ?label, 0.0 when it has none.
 (define-func default-unfitting (?label)
-  (bind 0.0 ?default)
+  (bind ?default 0.0)
   (for-each-row propriety /(act ?row-act) /(setting ?row-setting) /(unfitting ?row-unfitting)
     (if (and (eq ?row-act ?label) (unsubstantial ?row-setting))
-        (then (bind ?row-unfitting ?default) (break))))
+        (then (bind ?default ?row-unfitting) (break))))
   ?default)
 
 ; (at-work) - @self stands in the workplace of an org he holds a job at.
 (define-func at-work ()
-  (bind (spatial @self building) ?building)
+  (bind ?building (spatial @self building))
   (and (is-object ?building) (works-at ?building)))
 
 ; (works-at ?place) - ?place, a building or a unit, is the workplace of an org @self holds a job at, or
 ; lies in it (a shop's unit in its building).
 (define-func works-at (?place)
-  (bind @false ?works)
+  (bind ?works @false)
   (for-each ?held (every {@self job ?})
-    (bind (job-workplace ?held.target) ?workplace)
+    (bind ?workplace (job-workplace ?held.target))
     (if (and (is-object ?workplace) (or (eq ?workplace ?place) (within-place ?place ?workplace)))
-        (then (bind @true ?works) (break))))
+        (then (bind ?works @true) (break))))
   ?works)
 
 ; (officer-in-talk) - someone in the talk @self is in holds, as he believes, an officer of the law's job.
 (define-func officer-in-talk ()
-  (bind (what-talk @self) ?talk)
-  (bind @false ?present)
+  (bind ?talk (what-talk @self))
+  (bind ?present @false)
   (if (substantial ?talk)
       (then
         (for-each ?participant (talk-participants ?talk)
           (if (and (neq ?participant @self) (matches ?participant <a-lawman>))
-              (then (bind @true ?present) (break))))))
+              (then (bind ?present @true) (break))))))
   ?present)
 
 (define-func act-kind-utility (?act)
@@ -245,13 +244,13 @@
   (> (sum-over ?e {@self emotion grief|distress|fear|shame|guilt ?} (emotion-intensity ?e)) k-felt-floor))
 
 (define-func act-involves-utility (?act)
-  (bind (flip (act-against ?act) -1.0 1.0) ?sign)
+  (bind ?sign (flip (act-against ?act) -1.0 1.0))
   (+ (named-utility ?act.target ?sign) (named-utility ?act.auxiliary ?sign)))
 
 ; (act-against ?act) - ?act is done against the one it names: its label, or the line a SAY says, is
 ; construed as a wrong done him (the wronging construals, ontology/concepts.mon).
 (define-func act-against (?act)
-  (bind (msg-construal ?act.target) ?line)
+  (bind ?line (msg-construal ?act.target))
   (or (construed-against ?act)
       (and (is-kind ?line) (construed-against ?line))))
 
@@ -271,12 +270,12 @@
 
 ; The mean of what the others in ?talk are to @self.
 (define-func talk-utility (?talk ?sign)
-  (bind 0.0 ?sum)
-  (bind 0.0 ?count)
+  (bind ?sum 0.0)
+  (bind ?count 0.0)
   (for-each ?participant (talk-participants ?talk)
     (if (neq ?participant @self)
-        (then (bind (+ ?sum (felt-utility ?participant ?sign)) ?sum)
-              (bind (+ ?count 1.0) ?count))))
+        (then (bind ?sum (+ ?sum (felt-utility ?participant ?sign)))
+              (bind ?count (+ ?count 1.0)))))
   (flip (> ?count 0.0) (/ ?sum ?count) 0.0))
 
 (define-func felt-utility (?x ?sign)

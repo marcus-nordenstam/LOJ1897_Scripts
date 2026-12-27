@@ -5,13 +5,13 @@
 
 ; (place-to-take ?talk) - a place by whom @self talks to in ?talk is there for him to walk to.
 (define-func place-to-take (?talk)
-  (bind (talk-place-off ?talk) ?place)
+  (bind ?place (talk-place-off ?talk))
   (or (is-spot ?place) (is-object ?place)))
 
 (audit audit-talk-from-afar
   (on-begin {@self SAY ? ?audience}:?SAY)
-  (bind (what-talk @self) ?talk)
-  (bind (any /most-substantial {?talk participant @self}) ?part)
+  (bind ?talk (what-talk @self))
+  (bind ?part (any /most-substantial {?talk participant @self}))
   (belief (presented-lod)
           (none {@self WALK|RUN ?})
           (is-object ?audience)
@@ -22,7 +22,7 @@
   (belief (> (distance @self ?audience) k-talk-spot-far-m)
           (place-to-take ?talk))
   (effects
-    (bind (distance @self ?audience) ?metres)
+    (bind ?metres (distance @self ?audience))
     (debug-print "talk spot: @self spoke to ?audience from ?metres m in ?talk")
     (expect @false "talk spot: a man spoke from beyond 3 m once he could have taken his place")))
 

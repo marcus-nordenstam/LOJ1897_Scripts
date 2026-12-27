@@ -9,12 +9,12 @@
   (role ?job {@self job ?job}
     (role ?org {?job org ?org}
       (role ?wp {?org workplace ?wp}
-        (bind (initially (current-shift ?job)) ?hours)
+        (bind ?hours (initially (current-shift ?job)))
         (when (on-shift ?hours))
         (effects
           (o shift {@o org ?org} {@o held-on ?hours}): ?shift
           (take-role ?shift worker)
-          (bind (place-holding ?wp) ?venue)
+          (bind ?venue (place-holding ?wp))
           (if (and (substantial ?venue) (unsubstantial (venue-of ?shift)))
               (then (begin-belief {?shift venue ?venue}))))
         (cease (leave-role (tolerate (o /known shift {@o org ?org} {@o held-on ?hours})) worker))))))

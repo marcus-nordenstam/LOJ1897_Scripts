@@ -15,13 +15,12 @@
   (stable-or
     (try
       (lod presented)
-      (bind (initially (head (gossip-for ?friend))) ?heard)
+      (bind ?heard (initially (head (gossip-for ?friend))))
       (effects (maintain-intent {@self intent {@self SAY (msg /utterable /tidings ?heard) ?friend}})))
     (try
       (lod unpresented)
-      (bind (initially (gossip-for ?friend)) ?gossip-items)
+      (bind ?gossip-items (initially (gossip-for ?friend)))
       (when (not (empty ?gossip-items)))
-      (bind (set-msg-rider (with-sentences (msg /utterable /tidings) ?gossip-items) /(telling account))
-            ?gossip-line)
+      (bind ?gossip-line (set-msg-rider (with-sentences (msg /utterable /tidings) ?gossip-items) /(telling account)))
       (effects
         (maintain-intent {@self intent {@self SAY ?gossip-line ?friend}})))))

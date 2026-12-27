@@ -67,17 +67,17 @@
   (expect (unsubstantial (what-talk ?first)) "c10: the first is still in a talk")
   (expect (unsubstantial (what-talk ?second)) "c10: the second is still in a talk")
   (enter-mind ?first)
-  (bind (debug-to-mind ?second) ?firsts-friend)
+  (bind ?firsts-friend (debug-to-mind ?second))
   (expect (substantial (any {? participant @self /ever})) "c10: the first never held a talk")
-  (bind (answered-news-asks ?firsts-friend) ?first-responded)
+  (bind ?first-responded (answered-news-asks ?firsts-friend))
   (expect (= (spoken-over) 0) "c10: two spoke to the first at once")
   (expect (is-engagement-known ?firsts-friend) "c10: the first does not hold the second's news")
   (expect (not (means-to-tell ?firsts-friend)) "c10: the first parted with something still to tell the second")
   (exit-mind)
   (enter-mind ?second)
-  (bind (debug-to-mind ?first) ?seconds-friend)
+  (bind ?seconds-friend (debug-to-mind ?first))
   (expect (substantial (any {? participant @self /ever})) "c10: the second never held a talk")
-  (bind (answered-news-asks ?seconds-friend) ?second-responded)
+  (bind ?second-responded (answered-news-asks ?seconds-friend))
   (expect (= (spoken-over) 0) "c10: two spoke to the second at once")
   (expect (is-engagement-known ?seconds-friend) "c10: the second does not hold the first's news")
   (expect (not (means-to-tell ?seconds-friend)) "c10: the second parted with something still to tell the first")
@@ -95,8 +95,8 @@
 ; (talk-third-home ?a ?b) - the residential unit farthest from both ?a and ?b: a home for
 ; people the groups know of but who live in neither of their homes.
 (define-func talk-third-home (?a ?b)
-  (bind @nothing ?third)
-  (bind 0.0 ?third-m)
+  (bind ?third @nothing)
+  (bind ?third-m 0.0)
   (for-each ?house (env-entities residential-building)
     (head (spatial ?house parts unit /env)): ?unit
     (if (substantial ?unit)
@@ -104,7 +104,7 @@
           (distance (spatial ?unit bounds /env) (spatial ?a bounds /env)): ?unit-a-m
           (distance (spatial ?unit bounds /env) (spatial ?b bounds /env)): ?unit-b-m
           (min ?unit-a-m ?unit-b-m): ?unit-m
-          (if (> ?unit-m ?third-m) (then (bind ?unit ?third) (bind ?unit-m ?third-m))))))
+          (if (> ?unit-m ?third-m) (then (bind ?third ?unit) (bind ?third-m ?unit-m))))))
   (check (> ?third-m k-talk-apart-m))
   ?third)
 
@@ -114,10 +114,10 @@
 
 ; (answered-news-asks ?other) - in a mind: @self replied to every "What is new?" ?other asked him.
 (define-func answered-news-asks (?other)
-  (bind @true ?answered)
+  (bind ?answered @true)
   (for-each ?line (every {?other SAY ? @self /past})
     (if (and (asks-news ?line) (not (replied-by-me ?line)))
-        (then (bind @false ?answered) (break))))
+        (then (bind ?answered @false) (break))))
   ?answered)
 
 ; (means-to-tell ?other) - in a mind: @self still means to say something to ?other.

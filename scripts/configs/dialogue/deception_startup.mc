@@ -15,8 +15,8 @@
 ; (deception-own-home ?skip ?not-in ?nor-in) - the unit of a bedroom in neither building, the (?skip + 1)th
 ; such: a man asked in his own home needs room beside him to stand another in.
 (define-func deception-own-home (?skip ?not-in ?nor-in)
-  (bind @nothing ?found)
-  (bind 0 ?seen)
+  (bind ?found @nothing)
+  (bind ?seen 0)
   (for-each ?b (env-entities residential-building)
     (if (and (neq ?b ?not-in) (neq ?b ?nor-in))
         (then
@@ -24,8 +24,8 @@
             (for-each ?room (spatial ?unit rooms /env)
               (if (eq (kind ?room) bedroom)
                   (then
-                    (if (eq ?seen ?skip) (then (bind ?unit ?found)))
-                    (bind (+ ?seen 1) ?seen)
+                    (if (eq ?seen ?skip) (then (bind ?found ?unit)))
+                    (bind ?seen (+ ?seen 1))
                     (break))))
             (if (substantial ?found) (then (break))))))
     (if (substantial ?found) (then (break))))
@@ -57,8 +57,8 @@
   (setup-cast bedroom ?bedroom)
   (dialogue-room-in-a-home bedroom (spatial ?his-home building /env)): ?other-bedroom
   (spatial ?other-bedroom unit /env): ?other-home
-  (bind ?other-home ?family-home)
-  (if ?household (then (bind ?his-home ?family-home)))
+  (bind ?family-home ?other-home)
+  (if ?household (then (bind ?family-home ?his-home)))
   (setup-cast wife (make-named-human ?family-home female [n Annie Parker]))
   (setup-cast son (make-named-human ?family-home male [n Ned Parker]))
   (setup-cast lover (make-named-human ?other-home female [n Rose Marsh]))

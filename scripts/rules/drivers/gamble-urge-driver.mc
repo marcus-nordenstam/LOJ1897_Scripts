@@ -18,7 +18,7 @@
               {@self industriousness ?industriousness}
               {@self age-band youth|young-adult|middle-aged|mature|elderly}
     (role ?venue ^pub-building (select (score (near @self ?venue)) (policy roulette unknown-last))
-      (bind (last-of <{@self PLAY-GAME /succ /ever}>:@o) ?last-game)
+      (bind ?last-game (last-of <{@self PLAY-GAME /succ /ever}>:@o))
       (when (>= (days-since ?last-game) 10))
       (when (> ?gambling-addiction 0.0))
       (declare-utility want (gamble-urge-value ?industriousness ?gambling-addiction))
@@ -31,7 +31,7 @@
               {@self age-band youth|young-adult|middle-aged|mature|elderly}
     (role ?venue ^pub-building (or {@self stimulation bored|restless} {@self gamble ?venue})
                  (select (score (near @self ?venue)) (policy roulette unknown-last))
-      (bind (last-of <{@self PLAY-GAME /succ /ever}>:@o) ?last-game)
+      (bind ?last-game (last-of <{@self PLAY-GAME /succ /ever}>:@o))
       (when (>= (days-since ?last-game) 10))
       (declare-utility want (gamble-urge-value ?industriousness ?gambling-addiction))
       (effects (maintain-proposal {@self gamble ?venue})))))

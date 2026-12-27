@@ -4,9 +4,8 @@
 
 (audit audit-talk-spot-churn
   (on-end {@self attend-talk ?talk}:?attend-talk)
-  (bind (+ (count (every {@self go-to ? ? /ever /(caused-by ?attend-talk)}))
-           (count (every {@self enter-room ? /ever /(caused-by ?attend-talk)})))
-        ?moves)
+  (bind ?moves (+ (count (every {@self go-to ? ? /ever /(caused-by ?attend-talk)}))
+                  (count (every {@self enter-room ? /ever /(caused-by ?attend-talk)}))))
   (belief (> ?moves k-talk-spot-max-moves))
   (effects
     (debug-print "talk spot: @self walked ?moves times to take his place in ?talk")

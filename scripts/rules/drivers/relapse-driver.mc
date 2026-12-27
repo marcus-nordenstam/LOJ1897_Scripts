@@ -12,7 +12,7 @@
               {@self belonging ?belonging}
               {@self age-band youth|young-adult|middle-aged|mature|elderly}
               {@self craving alcohol}
-    (bind (last-of <{@self go-drink /succ /ever}>:@o) ?last-drink)
+    (bind ?last-drink (last-of <{@self go-drink /succ /ever}>:@o))
     (when (>= (days-since ?last-drink) 1))
     ; Withdrawal is a drive, not a trait, so escalating the band on it is legitimate.
     (declare-utility (flip (>= ?withdrawal 0.7) crisis need)

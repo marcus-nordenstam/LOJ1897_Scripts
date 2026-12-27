@@ -28,14 +28,14 @@
       (declare-utility always-pick)
       (effects
         (if (not (bb-any ?coerce bbk-deadline))
-            (then (bind (time seconds) ?told)
-                  (bind (day-interval (+ ?told (seconds k-threat-grace-days d))) ?due)
+            (then (bind ?told (time seconds))
+                  (bind ?due (day-interval (+ ?told (seconds k-threat-grace-days d))))
                   (bb-write ?coerce bbk-deadline ?due)
                   (bb-write ?coerce bbk-window (between ?told ?due))
                   (bb-write ?coerce bbk-price (price-to k-blackmail-coins ?victim))))
-        (bind (bb-read ?coerce bbk-deadline) ?deadline)
-        (bind (bb-read ?coerce bbk-window) ?window)
-        (bind (bb-read ?coerce bbk-price) ?price)
+        (bind ?deadline (bb-read ?coerce bbk-deadline))
+        (bind ?window (bb-read ?coerce bbk-window))
+        (bind ?price (bb-read ?coerce bbk-price))
         (maintain-intent
           {@self intent {@self SAY (msg /utterable
                         {@self terms ?victim
@@ -44,9 +44,9 @@
     (try
       (belief {@self SAY (msg {@self terms ?victim ?}) ?victim /succ /(caused-by ?coerce)}
         (effects
-          (bind (bb-read ?coerce bbk-deadline) ?deadline)
-          (bind (bb-read ?coerce bbk-window) ?window)
-          (bind (bb-read ?coerce bbk-price) ?price)
+          (bind ?deadline (bb-read ?coerce bbk-deadline))
+          (bind ?window (bb-read ?coerce bbk-window))
+          (bind ?price (bb-read ?coerce bbk-price))
           (begin-belief {@self terms ?victim
                           (consequence -{?victim pay @self <a-coin-pile ?price> /succ /(during ?window)} {@self expose ?victim} ?deadline)})
           (record-crime @self ?victim coerce coerce @u @u)

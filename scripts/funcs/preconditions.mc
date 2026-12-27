@@ -28,8 +28,8 @@
 ; (sought-in-vain ?who ?since) - @self searched for ?who and failed to find him since ?since, an act or
 ; intent of his, began.
 (define-func sought-in-vain (?who ?since)
-  (bind (start-time ?since) ?began)
-  (bind (substantial (any {@self find-person ?who ? /fail /ever} (where (>= (start-time @o) ?began)))) ?vain)
+  (bind ?began (start-time ?since))
+  (bind ?vain (substantial (any {@self find-person ?who ? /fail /ever} (where (>= (start-time @o) ?began)))))
   ?vain)
 
 ; He stands inside ?place, a building or a unit.
@@ -90,7 +90,7 @@
 
 ; (focus-heard ?talk) - @self talks to nobody in ?talk, or whom he talks to is within his earshot.
 (define-func focus-heard (?talk)
-  (bind (what-focus ?talk) ?focus)
+  (bind ?focus (what-focus ?talk))
   (or (unsubstantial ?focus) (in-earshot ?focus speech)))
 
 ; @self stands in a building of kind ?kind, as he believes it.
@@ -102,12 +102,12 @@
 ; whose address he holds, or the house he has seen at the sought PLACE's premises. @nothing
 ; while it is still out there.
 (define-func find-building-found (?sought)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (cond (case (is-kind ?sought)
           (if (any {?sought address}): ?kind-address
-            (then (bind ?kind-address.subject ?found))))
+            (then (bind ?found ?kind-address.subject))))
         (case (any {?sought address}): ?address
-          (bind (seen-premises-at (address-premises ?address.target)) ?found)))
+          (bind ?found (seen-premises-at (address-premises ?address.target)))))
   ?found)
 
 ; He knows ?thing - in ?place when one is given. An object must be seen there: one known only by

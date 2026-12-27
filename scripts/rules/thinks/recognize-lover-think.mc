@@ -17,6 +17,6 @@
   (role ?paramour <living-human ?paramour>
                   {@self HAVE-SEX-WITH ?paramour /ever}
                   -{@self spouse|lover ?paramour}
-    (bind (last-of <{@self HAVE-SEX-WITH ?paramour /ever}>:@o) ?last-tryst)
+    (bind ?last-tryst (last-of <{@self HAVE-SEX-WITH ?paramour /ever}>:@o))
     (when (< (days-since ?last-tryst) 365))
     (effects (begin-belief {@self lover ?paramour}))))

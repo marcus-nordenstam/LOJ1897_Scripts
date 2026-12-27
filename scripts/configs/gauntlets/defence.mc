@@ -63,10 +63,10 @@
 ; Whether ?man holds guilt that traces to violence of his own.
 (define-func defence-self-blamed (?man)
   (enter-mind ?man)
-  (bind @false ?blamed)
+  (bind ?blamed @false)
   (for-each ?violation (every {@self emotion guilt ?})
     (if (has-cause ?violation {@self (theme-labels violent-to) ? /ever})
-        (then (bind @true ?blamed))))
+        (then (bind ?blamed @true))))
   (exit-mind)
   ?blamed)
 

@@ -39,12 +39,12 @@
 
 ; (venue-of ?activity) - where ?activity is held, as @self holds it, or @nothing.
 (define-func venue-of (?activity)
-  (bind (any /most-substantial {?activity venue ?}) ?vo-venue)
+  (bind ?vo-venue (any /most-substantial {?activity venue ?}))
   (flip (is-belief ?vo-venue) ?vo-venue.target @nothing))
 
 ; (role-in ?activity) - the role @self holds in ?activity, or @nothing.
 (define-func role-in (?activity)
-  (bind (any /most-substantial {@self take-part ?activity ?}) ?ri-held)
+  (bind ?ri-held (any /most-substantial {@self take-part ?activity ?}))
   (flip (is-belief ?ri-held) ?ri-held.auxiliary @nothing))
 
 ; (part-of ?activity ?label ?target ?aux) - whether the act ?label on ?target and ?aux is a part of
@@ -71,19 +71,19 @@
   (flip (and (is-a ?activity talk) (leave-due ?activity)) {@self say-goodbye ?activity ?act} @nothing))
 
 (define-func /taking-part taking-part ()
-  (bind (concat (every <{@self take-part @o ?}>) (every <{@o participant @self}>)) ?tp-taken)
+  (bind ?tp-taken (concat (every <{@self take-part @o ?}>) (every <{@o participant @self}>)))
   (for-each ?tp-bound (every <obliged-to-attend @self ? ?>:@o)
-    (bind ?tp-bound.target ?tp-attend)
-    (bind ?tp-attend.target ?tp-occ)
-    (bind (any /most-substantial {?tp-occ held-on ?}) ?tp-on)
+    (bind ?tp-attend ?tp-bound.target)
+    (bind ?tp-occ ?tp-attend.target)
+    (bind ?tp-on (any /most-substantial {?tp-occ held-on ?}))
     (if (and (is-belief ?tp-on) (due ?tp-on.target 0 0) (takes-part @self ?tp-occ))
-        (then (bind (concat ?tp-taken [?tp-occ]) ?tp-taken))))
+        (then (bind ?tp-taken (concat ?tp-taken [?tp-occ])))))
   ?tp-taken)
 
 ; (held-role ?role) - the activity @self holds the role ?role in, as he holds it, or @nothing: the
 ; shift whose worker or customer he is.
 (define-func held-role (?role)
-  (bind (any /most-substantial {@self take-part ? ?role}) ?hr-part)
+  (bind ?hr-part (any /most-substantial {@self take-part ? ?role}))
   (flip (is-belief ?hr-part) ?hr-part.target @nothing))
 
 ; (within-activity ?activity) - the activity ?activity is PART OF now, as @self holds it, which task
@@ -94,16 +94,16 @@
 ; sat down at, while both still sit at it; an exchange is part of the talk he is in while its giver
 ; and the man offered are both in it.
 (define-func /activity-parent within-activity (?activity)
-  (bind (flip (is-a ?activity exchange) (what-talk @self) (started-within ?activity)) ?wa-within)
+  (bind ?wa-within (flip (is-a ?activity exchange) (what-talk @self) (started-within ?activity)))
   (flip (and (substantial ?wa-within) (objects-in (activity-men ?activity) ?wa-within)) ?wa-within @nothing))
 
 ; (objects-in ?objects ?activity) - every one of ?objects, the args of an act or the men taking part in
 ; an activity, is in ?activity (object-in).
 (define-func objects-in (?objects ?activity)
-  (bind @true ?oi-in)
+  (bind ?oi-in @true)
   (for-each ?oi-object ?objects
     (if (not (object-in ?oi-object ?activity))
-        (then (bind @false ?oi-in) (break))))
+        (then (bind ?oi-in @false) (break))))
   ?oi-in)
 
 ; (object-in ?x ?activity) - ?x, an arg of an act, is in ?activity as @self knows it: @self, a man taking
@@ -113,7 +113,7 @@
 ; objects; task selection passes only the fields that hold objects, never what an act is ABOUT
 ; (find-out's fact: a @pattern field; the dead man a report is of: a @thing field).
 (define-func object-in (?x ?activity)
-  (bind (flip (is-object ?x) (tolerate (spatial ?x held-by)) @nothing) ?oi-holder)
+  (bind ?oi-holder (flip (is-object ?x) (tolerate (spatial ?x held-by)) @nothing))
   (cond (case (not (is-object ?x)) @true)
         (case (eq ?x @self) @true)
         (case (is-a ?x human) (takes-part ?x ?activity))
@@ -131,12 +131,12 @@
 ; (started-within-of ?inner ?activity) - ?inner was started within ?activity, however deep, as @self
 ; holds it.
 (define-func started-within-of (?inner ?activity)
-  (bind (started-within ?inner) ?swo-within)
-  (bind @false ?swo-found)
+  (bind ?swo-within (started-within ?inner))
+  (bind ?swo-found @false)
   (repeat k-max-activity-depth
     (if (and (not ?swo-found) (substantial ?swo-within))
-        (then (bind (eq ?swo-within ?activity) ?swo-found)
-              (bind (started-within ?swo-within) ?swo-within))))
+        (then (bind ?swo-found (eq ?swo-within ?activity))
+              (bind ?swo-within (started-within ?swo-within)))))
   ?swo-found)
 
 ; (within-venue ?x ?venue) - ?x, a thing or a space, is ?venue or lies within it, as @self knows where it
@@ -167,10 +167,10 @@
 
 ; (hailing-into ?hailer ?talk) - a hail of ?hailer's stands in ?talk.
 (define-func hailing-into (?hailer ?talk)
-  (bind @false ?hi-hailing)
+  (bind ?hi-hailing @false)
   (for-each ?hi-hailed (bb-public-members ?talk bbk-hail)
     (if (eq (bb-public-read-rec ?talk bbk-hail ?hi-hailed /hailer) ?hailer)
-        (then (bind @true ?hi-hailing) (break))))
+        (then (bind ?hi-hailing @true) (break))))
   ?hi-hailing)
 
 ; How many links of a lineage (within-activity) or a provenance (started-within) are followed.
@@ -200,21 +200,21 @@
   (substantial (any {@self catch-up|tell-gossip ?other} (where (eq (act-activity @o) ?activity)))))
 
 (define-func make-shift (?act ?within)
-  (bind (tolerate (spatial @self building)) ?ms-venue)
-  (bind (held-role worker) ?ms-shift)
+  (bind ?ms-venue (tolerate (spatial @self building)))
+  (bind ?ms-shift (held-role worker))
   (if (and (not (eq ?act.label work)) (substantial ?ms-venue)
            (activity-role-at shift customer ?ms-venue) (not (works-on ?ms-venue)))
       (then (o shift {@o venue ?ms-venue}): ?ms-joined
             (take-role ?ms-joined customer)
-            (bind ?ms-joined ?ms-shift)))
+            (bind ?ms-shift ?ms-joined)))
   ?ms-shift)
 
 ; (works-on ?venue) - @self holds the worker's role in a shift held at ?venue, or at a unit of it (a
 ; shopkeeper's shop in its building).
 (define-func works-on (?venue)
-  (bind @false ?works)
+  (bind ?works @false)
   (for-each ?part (every <working-in @self ?>:@o)
-    (bind (venue-of ?part.target) ?wo-venue)
+    (bind ?wo-venue (venue-of ?part.target))
     (if (and (is-object ?wo-venue) (or (eq ?wo-venue ?venue) (within-place ?wo-venue ?venue)))
-        (then (bind @true ?works) (break))))
+        (then (bind ?works @true) (break))))
   ?works)

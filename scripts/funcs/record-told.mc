@@ -2,14 +2,14 @@
 ; ?line, said for the intent ?intent to those ?audience reaches, tells or asks, one row; a line that
 ; says no content relation (a greeting, most questions) one row telling @nothing.
 (define-func record-told (?intent ?line ?audience)
-  (bind (caused-by ?intent {? ? ?}) ?cause)
-  (bind (cond (case (is-belief ?cause) ?cause.label) (else @nothing)) ?path)
-  (bind (hearers-of ?audience) ?hearers)
-  (bind (cond (case (empty ?hearers) @nothing) (else (nth 0 ?hearers))) ?listener)
-  (bind (matches ?line (qs ?..)) ?asked)
-  (bind (cond (case (is-object ?listener) (floor (* 100.0 (stance-band ?listener warmth)))) (else 0)) ?warmth)
-  (bind (cond (case (is-object ?listener) (floor (* 100.0 (stance-band ?listener trust)))) (else 0)) ?trust)
-  (bind (said-content-relations ?line) ?content-relations)
+  (bind ?cause (caused-by ?intent {? ? ?}))
+  (bind ?path (cond (case (is-belief ?cause) ?cause.label) (else @nothing)))
+  (bind ?hearers (hearers-of ?audience))
+  (bind ?listener (cond (case (empty ?hearers) @nothing) (else (nth 0 ?hearers))))
+  (bind ?asked (matches ?line (qs ?..)))
+  (bind ?warmth (cond (case (is-object ?listener) (floor (* 100.0 (stance-band ?listener warmth)))) (else 0)))
+  (bind ?trust (cond (case (is-object ?listener) (floor (* 100.0 (stance-band ?listener trust)))) (else 0)))
+  (bind ?content-relations (said-content-relations ?line))
   (if (empty ?content-relations)
       (then (write-chronicle told speaker @self listener ?listener said-for ?path told @nothing asked ?asked
                              warmth ?warmth trust ?trust)))

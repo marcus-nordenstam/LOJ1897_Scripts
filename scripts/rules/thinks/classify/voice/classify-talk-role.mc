@@ -12,10 +12,10 @@
           {@self politeness ?politeness}
           {@self narcissism ?narcissism}
 
-    (bind (trait-deviation ?intellect) ?intellect-deviation)
-    (bind (trait-deviation ?assertiveness) ?assertiveness-deviation)
-    (bind (trait-deviation ?compassion) ?compassion-deviation)
-    (bind (trait-deviation ?politeness) ?politeness-deviation)
+    (bind ?intellect-deviation (trait-deviation ?intellect))
+    (bind ?assertiveness-deviation (trait-deviation ?assertiveness))
+    (bind ?compassion-deviation (trait-deviation ?compassion))
+    (bind ?politeness-deviation (trait-deviation ?politeness))
 
     (effects
       (mint-argmax {@self talk-role} k-voice-argmax-floor explainer-role

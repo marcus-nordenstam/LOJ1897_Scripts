@@ -55,10 +55,10 @@
           ; a full shelf writes the same count it already holds.
           (for-each ?room ?rooms /(limit 1)
             (do
-              (bind 0 ?food-pile)
+              (bind ?food-pile 0)
               (for-each ?pile-cand (spatial ?room contents pile /env)
                 (if (attr-is ?pile-cand content-kind food)
-                    (then (bind ?pile-cand ?food-pile))))
+                    (then (bind ?food-pile ?pile-cand))))
               (if (not ?food-pile)
                   (then (create-entity pile ?room): ?food-pile
                         (set-attr ?food-pile content-kind food)))

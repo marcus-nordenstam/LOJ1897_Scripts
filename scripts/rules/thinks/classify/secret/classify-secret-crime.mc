@@ -20,30 +20,30 @@
 ; (lowest-crime ?crime) - no other crime of @self's was done for ?crime: of the acts of one task,
 ; the most precise one is the crime (strangle, not the kill it was the means of).
 (define-func lowest-crime (?crime)
-  (bind @true ?lc-lowest)
+  (bind ?lc-lowest @true)
   (for-each ?lc-other (crimes-done)
     (if (and (neq ?lc-other ?crime) (has-cause ?lc-other ?crime))
-        (then (bind @false ?lc-lowest) (break))))
+        (then (bind ?lc-lowest @false) (break))))
   ?lc-lowest)
 
 ; (what-exposes ?crime) - every belief of @self's that would expose ?crime, a crime of his: the act
 ; itself and the acts of his it was done for, what he was doing across it (his whereabouts), what he holds of its
 ; victim, what he intended toward him, and what ties a thing of his to him (the weapon that made the wound).
 (define-func what-exposes (?crime)
-  (bind ?crime.target ?we-victim)
-  (bind (seconds k-exposes-whereabouts-hours h) ?we-margin)
-  (bind (interval (- (start-time ?crime) ?we-margin) (+ (end-time ?crime) ?we-margin)) ?we-span)
-  (bind [] ?we-done-for)
+  (bind ?we-victim ?crime.target)
+  (bind ?we-margin (seconds k-exposes-whereabouts-hours h))
+  (bind ?we-span (interval (- (start-time ?crime) ?we-margin) (+ (end-time ?crime) ?we-margin)))
+  (bind ?we-done-for [])
   (for-each ?we-act (crimes-done)
     (if (and (neq ?we-act ?crime) (has-cause ?crime ?we-act))
-        (then (bind (concat ?we-done-for ?we-act) ?we-done-for))))
-  (bind (doing-during @self ?we-span) ?we-there)
+        (then (bind ?we-done-for (concat ?we-done-for ?we-act)))))
+  (bind ?we-there (doing-during @self ?we-span))
   (cond
     (case (is-object ?we-victim)
-      (bind [] ?we-weapon)
+      (bind ?we-weapon [])
       (for-each ?we-tie (every <ever-held ? ? ?we-victim>:@o)
         (if (and (is-object ?we-tie.subject) (substantial (any <owns @self ?we-tie.subject>)))
-            (then (bind (concat ?we-weapon ?we-tie) ?we-weapon))))
+            (then (bind ?we-weapon (concat ?we-weapon ?we-tie)))))
       (concat ?crime ?we-done-for ?we-there (every <ever-held @self ? ?we-victim>:@o)
               (every {@self intent {@self ? ?we-victim} /ever}) ?we-weapon))
     (else (concat ?crime ?we-done-for ?we-there))))

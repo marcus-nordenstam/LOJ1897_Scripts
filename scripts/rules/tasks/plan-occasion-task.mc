@@ -29,7 +29,7 @@
       (stage
         (effects
           (if (bb-any ?plan-occasion bbk-occasion)
-              (then (bind (bb-read ?plan-occasion bbk-occasion) ?occ))
+              (then (bind ?occ (bb-read ?plan-occasion bbk-occasion)))
               (else
                 (o /invent ?kind): ?occ
                 (bb-write ?plan-occasion bbk-occasion ?occ)))))

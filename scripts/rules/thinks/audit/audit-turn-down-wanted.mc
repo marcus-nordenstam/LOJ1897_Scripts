@@ -17,7 +17,7 @@
 
 (audit audit-rehail-turned-down
   (on-begin {@self hail ?partner}:?hail)
-  (bind (any /most-substantial {@self obligation {@self hail ?partner} ?partner}) ?owed)
+  (bind ?owed (any /most-substantial {@self obligation {@self hail ?partner} ?partner}))
   (belief (is-belief ?owed) (owed-for-what-runs ?owed))
   (effects
     (debug-print "talk-invariant F8b REHAIL-TURNED-DOWN: @self hails ?partner while what he turned him down or left him for still runs")

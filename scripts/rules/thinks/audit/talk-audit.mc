@@ -64,7 +64,7 @@
 (audit audit-unanswered-hail
   (lint-waive say-search)
   (on-end {@self hail ?partner}:?hail)
-  (bind (bb-any ?hail bbk-talk) ?opened)
+  (bind ?opened (bb-any ?hail bbk-talk))
   (belief (not (succeeded ?hail))
           (substantial ?opened)
           (unsubstantial (any {?partner SAY ? @self /ever} (where (>= (start-time @o) (start-time ?hail)))))
@@ -85,8 +85,8 @@
 ; (find-out-apart ?begun) - another find-out of @self's runs beside the find-out ?begun in no talk they
 ; share.
 (define-func find-out-apart (?begun)
-  (bind (act-activity ?begun) ?talk)
-  (bind (substantial (any {@self find-out ? /pres} (where (and (neq @o ?begun) (or (unsubstantial ?talk) (neq (act-activity @o) ?talk)))))) ?apart)
+  (bind ?talk (act-activity ?begun))
+  (bind ?apart (substantial (any {@self find-out ? /pres} (where (and (neq @o ?begun) (or (unsubstantial ?talk) (neq (act-activity @o) ?talk)))))))
   ?apart)
 
 ; (taking-up ?hailer) - @self has begun taking up ?hailer's talk.
@@ -96,14 +96,14 @@
 ; (talks-with-lately ?other) - how many talks @self has begun with ?other within the last hour
 ; k-talks-lately-seconds.
 (define-func talks-with-lately (?other)
-  (bind 0 ?count)
-  (bind (time seconds) ?twl-now)
-  (bind (- ?twl-now (seconds k-talks-lately-seconds s)) ?twl-since)
+  (bind ?count 0)
+  (bind ?twl-now (time seconds))
+  (bind ?twl-since (- ?twl-now (seconds k-talks-lately-seconds s)))
   (for-each ?mine (every {? participant @self /(during ?twl-since ?twl-now)})
-    (bind ?mine.subject ?talk)
+    (bind ?talk ?mine.subject)
     (if (and (<= (seconds-between ?twl-now (start-time ?mine)) k-talks-lately-seconds)
              (substantial (any <ever-in-talk ?talk ?other>)))
-        (then (bind (+ ?count 1) ?count))))
+        (then (bind ?count (+ ?count 1)))))
   ?count)
 
 ; (turning-down ?speaker) - @self has begun turning down ?speaker's talk.

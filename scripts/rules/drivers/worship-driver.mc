@@ -20,7 +20,7 @@
   (cooldown 3 d try-until-succ)
   (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
     (role ?church ^church-org {@self member-of ?church}
-      (bind (every {?church service-hours ?}).target ?services)
+      (bind ?services (every {?church service-hours ?}).target)
       (when (substantial (service-due ?services)))
       (belief (initially {@self company lonely|isolated}))
       (declare-utility want default)
@@ -29,7 +29,7 @@
 
 (driver sunday-observance-driver
   (role ?church <obliged-to-worship @self ?church>
-    (bind (every {?church service-hours ?}).target ?services)
+    (bind ?services (every {?church service-hours ?}).target)
     (when (substantial (service-due ?services)))
     (declare-utility obligation)
     (effects (maintain-proposal {@self attend-church-service}))))
@@ -40,8 +40,8 @@
 ; (service-due ?services) - the hours, of those ?services, of the service that is on or about to begin,
 ; else @nothing.
 (define-func service-due (?services)
-  (bind @nothing ?due)
+  (bind ?due @nothing)
   (for-each ?hours ?services
     (if (due ?hours k-service-lead-hours 0)
-        (then (bind ?hours ?due))))
+        (then (bind ?due ?hours))))
   ?due)

@@ -28,10 +28,10 @@
 
 ; The first room of the home ?home a man can stand in beside another: no staircase.
 (define-func handling-home-room (?home)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each ?room (spatial ?home rooms /env)
     (if (not (is-a ?room staircase))
-        (then (bind ?room ?found) (break))))
+        (then (bind ?found ?room) (break))))
   (check (substantial ?found))
   ?found)
 
@@ -66,10 +66,10 @@
 
 ; Every glass in ?bar but one full one goes to ?store, so no restock refills it.
 (define-func handling-leave-one-glass (?bar ?store)
-  (bind @nothing ?kept)
+  (bind ?kept @nothing)
   (for-each ?glass (spatial ?bar contents drinking-glass /env)
     (if (and (unsubstantial ?kept) (substantial (spatial ?glass grip /env)))
-        (then (bind ?glass ?kept))
+        (then (bind ?kept ?glass))
         (else (relocate ?glass (find-spot ?glass /(on-floor-of ?store))))))
   (check (substantial ?kept))
   ?kept)
@@ -96,9 +96,9 @@
 ; window and deadline of the threat, for ?payee's own copy.
 (define-func handling-owe-held (?payer ?payee)
   (pile-add (attr ?payer carrying-cash-pile) (* k-handling-purse-debts k-handling-debt-coins))
-  (bind (time seconds) ?told)
-  (bind (day-interval (+ ?told (seconds k-handling-debt-days d))) ?deadline)
-  (bind (between ?told ?deadline) ?window)
+  (bind ?told (time seconds))
+  (bind ?deadline (day-interval (+ ?told (seconds k-handling-debt-days d))))
+  (bind ?window (between ?told ?deadline))
   (enter-mind ?payer)
   (observe ?payee): ?creditor
   (begin-belief {?creditor terms @self (consequence -{@self pay ?creditor <a-coin-pile k-handling-debt-coins> /succ /(during ?window)} {?creditor expose @self} ?deadline)})
@@ -127,10 +127,10 @@
 ; reached for at the bar after.
 (define-func handling-failed-taking-coins (?man)
   (enter-mind ?man)
-  (bind @false ?hftc-failed)
+  (bind ?hftc-failed @false)
   (for-each ?take (every {@self take ? /fail /ever})
     (if (is-a ?take.target pile)
-        (then (bind @true ?hftc-failed) (break))))
+        (then (bind ?hftc-failed @true) (break))))
   (exit-mind)
   ?hftc-failed)
 
@@ -138,12 +138,12 @@
 (define-func handling-set-out-after-taking (?man)
   (enter-mind ?man)
   (any /most-substantial {@self receive ? /succ /ever}): ?receive
-  (bind @false ?went)
+  (bind ?went @false)
   (if (is-belief ?receive)
       (then
         (for-each ?set-out (every {@self enter-room-kind ? ? /ever})
           (if (>= (start-time ?set-out) (end-time ?receive))
-              (then (bind @true ?went) (break))))))
+              (then (bind ?went @true) (break))))))
   (exit-mind)
   ?went)
 

@@ -37,12 +37,12 @@
 
 ; (described-count ?amount): the count the description ?amount (<a-coin-pile ..>) gives, 0 when none.
 (define-func described-count (?amount)
-  (bind 0 ?count)
+  (bind ?count 0)
   (if (is-list ?amount)
       (then
         (for-each ?item ?amount
           (if (and (is-content-relation ?item) (eq ?item.label count))
-              (then (bind ?item.target ?count))))))
+              (then (bind ?count ?item.target))))))
   ?count)
 
 ; (price-to ?coins ?who): ?coins, the price asked of a man of the lower class, asked of ?who by the class

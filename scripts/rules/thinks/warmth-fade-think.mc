@@ -14,7 +14,7 @@
   (belief {@self name ?}
     (effects
       (for-each ?warmth (every {@self like|adore|dislike|detest ?})
-        (bind ?warmth.target ?other)
+        (bind ?other ?warmth.target)
         (if (and (is-a ?other human)
                  (none {@self drift-from ?other})
                  (>= (elapsed /days ?warmth) k-warmth-fade-days)

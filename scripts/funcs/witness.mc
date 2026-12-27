@@ -82,56 +82,55 @@
 
 ; ?act began before ?other, a start he never saw coming last.
 (define-func began-before (?act ?other)
-  (bind (start-time ?act) ?began)
-  (bind (start-time ?other) ?other-began)
+  (bind ?began (start-time ?act))
+  (bind ?other-began (start-time ?other))
   (cond (case (unknown ?began) @false)
         (case (unknown ?other-began) @true)
         (else (< ?began ?other-began))))
 
 ; ?act began first of its run among ?acts.
 (define-func run-first (?act ?acts)
-  (bind @true ?first)
+  (bind ?first @true)
   (for-each ?other ?acts
     (if (and (same-run ?act ?other) (began-before ?other ?act))
-        (then (bind @false ?first) (break))))
+        (then (bind ?first @false) (break))))
   ?first)
 
 ; How many acts of ?act's run are among ?acts.
 (define-func run-count (?act ?acts)
-  (bind 0 ?count)
+  (bind ?count 0)
   (for-each ?other ?acts
-    (if (same-run ?act ?other) (then (bind (+ ?count 1) ?count))))
+    (if (same-run ?act ?other) (then (bind ?count (+ ?count 1)))))
   ?count)
 
 ; The act of ?acts that began last before ?act (?later @false), or first after it (?later @true);
 ; @nothing when none did.
 (define-func act-beside (?act ?acts ?later)
-  (bind @nothing ?beside)
+  (bind ?beside @nothing)
   (for-each ?other ?acts
-    (bind (cond (case ?later (began-before ?act ?other)) (else (began-before ?other ?act))) ?side)
-    (bind (cond (case (unsubstantial ?beside) @true)
-                (case ?later (began-before ?other ?beside))
-                (else (began-before ?beside ?other)))
-          ?nearer)
+    (bind ?side (cond (case ?later (began-before ?act ?other)) (else (began-before ?other ?act))))
+    (bind ?nearer (cond (case (unsubstantial ?beside) @true)
+                        (case ?later (began-before ?other ?beside))
+                        (else (began-before ?beside ?other))))
     (if (and (neq ?other ?act) ?side ?nearer)
-        (then (bind ?other ?beside))))
+        (then (bind ?beside ?other))))
   ?beside)
 
 ; ?act begins a stretch of its run among ?acts: the act before it is of another run, or there is none.
 (define-func stretch-first (?act ?acts)
-  (bind (act-beside ?act ?acts @false) ?before)
+  (bind ?before (act-beside ?act ?acts @false))
   (cond (case (unsubstantial ?before) @true)
         (else (not (same-run ?act ?before)))))
 
 ; How many acts of ?act's run follow one another from ?act, nothing else between, ?act among them.
 (define-func stretch-count (?act ?acts)
-  (bind 1 ?count)
-  (bind ?act ?at)
+  (bind ?count 1)
+  (bind ?at ?act)
   (repeat (count ?acts)
-    (bind (act-beside ?at ?acts @true) ?at)
+    (bind ?at (act-beside ?at ?acts @true))
     (if (cond (case (unsubstantial ?at) @true) (else (not (same-run ?act ?at))))
         (then (break)))
-    (bind (+ ?count 1) ?count))
+    (bind ?count (+ ?count 1)))
   ?count)
 
 ; ?act begins a beat of the telling: what was going on, the first of its run; what happened, the
@@ -141,17 +140,17 @@
 
 ; How many acts that begin beats, at the instant ?act began, come before ?act in ?acts.
 (define-func tie-index (?act ?acts ?progressive)
-  (bind 0 ?index)
+  (bind ?index 0)
   (for-each ?other ?acts
     (cond (case (eq ?other ?act) (break))
           (case (and (eq (start-time ?other) (start-time ?act)) (beat-first ?other ?acts ?progressive))
-                (bind (+ ?index 1) ?index))))
+                (bind ?index (+ ?index 1)))))
   ?index)
 
 ; ?act is told after the ?beats told so far, the last of them begun at ?after, the ?ties-th of
 ; those begun then.
 (define-func told-later (?act ?acts ?progressive ?after ?ties ?beats)
-  (bind (start-time ?act) ?began)
+  (bind ?began (start-time ?act))
   (cond (case (= ?beats 0) @true)
         (case (eq ?began ?after) (>= (tie-index ?act ?acts ?progressive) ?ties))
         (case (unknown ?after) @false)
@@ -160,16 +159,16 @@
 
 ; The line a man told @self ?belief in, or @nothing when he saw it himself.
 (define-func told-line (?belief)
-  (bind @nothing ?line)
+  (bind ?line @nothing)
   (for-each ?source (sources ?belief)
     (if (and (is-belief ?source) (eq ?source.label SAY))
-        (then (bind ?source ?line) (break))))
+        (then (bind ?line ?source) (break))))
   ?line)
 
 ; The beat ?said that tells ?act, hedged: told - by ?asker himself, @you, or by another - else as sure
 ; as @self is of it.
 (define-func hedged (?said ?act ?asker)
-  (bind (told-line ?act) ?told)
+  (bind ?told (told-line ?act))
   (cond (case (not (is-belief ?told)) (as-sure-as ?said (belief-certainty ?act)))
         (case (eq ?told.subject ?asker) (set-msg-rider ?said /(told ?told @you)))
         (else (set-msg-rider ?said /(told ?told)))))
@@ -177,24 +176,24 @@
 ; How many acts of ?act's run @self holds in his habit of it - the most a merged memory of it stands
 ; for - or 1 when he holds no habit of it.
 (define-func habit-times (?act)
-  (bind 1 ?most)
-  (bind ?act.label ?label)
+  (bind ?most 1)
+  (bind ?label ?act.label)
   (for-each ?habit (every <ever-held ?act.subject ?label ? (where (same-run ?act @o))>:@o)
-    (bind (times ?habit) ?times)
-    (if (> ?times ?most) (then (bind ?times ?most))))
+    (bind ?times (times ?habit))
+    (if (> ?times ?most) (then (bind ?most ?times))))
   ?most)
 
 ; The beat ?said that tells ?act among ?acts, said as its telling counts it: a run said as what kept
 ; going on, a stretch with its count, a stretch of a run told before said again, and as he often does
 ; when he holds a habit of its run.
 (define-func counted (?said ?act ?acts ?progressive)
-  (bind ?said ?beat)
-  (bind (cond (case ?progressive (run-count ?act ?acts)) (else (stretch-count ?act ?acts))) ?run)
-  (if (and ?progressive (>= ?run k-kept-times)) (then (bind (set-msg-rider ?beat /(verb-aspect iterative)) ?beat)))
-  (if (and (not ?progressive) (> ?run 1)) (then (bind (set-msg-rider ?beat /(times ?run)) ?beat)))
-  (if (and (not ?progressive) (not (run-first ?act ?acts))) (then (bind (set-msg-rider ?beat /(again @true)) ?beat)))
-  (bind (habit-times ?act) ?habit)
-  (if (> ?habit 1) (then (bind (set-msg-rider ?beat /(habitual ?habit)) ?beat)))
+  (bind ?beat ?said)
+  (bind ?run (cond (case ?progressive (run-count ?act ?acts)) (else (stretch-count ?act ?acts))))
+  (if (and ?progressive (>= ?run k-kept-times)) (then (bind ?beat (set-msg-rider ?beat /(verb-aspect iterative)))))
+  (if (and (not ?progressive) (> ?run 1)) (then (bind ?beat (set-msg-rider ?beat /(times ?run)))))
+  (if (and (not ?progressive) (not (run-first ?act ?acts))) (then (bind ?beat (set-msg-rider ?beat /(again @true)))))
+  (bind ?habit (habit-times ?act))
+  (if (> ?habit 1) (then (bind ?beat (set-msg-rider ?beat /(habitual ?habit)))))
   ?beat)
 
 ; The telling of ?acts to ?asker, a line riding ?riders: what was going on when they say so
@@ -209,48 +208,48 @@
 ; (going-on-through ?act ?acts) - another of ?acts began while ?act was going on: in an account it is
 ; the setting the later beat befell in, said as what was going on ("I was coming up Bond Street").
 (define-func going-on-through (?act ?acts)
-  (bind @false ?got)
+  (bind ?got @false)
   (for-each ?other ?acts
     (if (and (neq ?other ?act) (> (start-time ?other) (start-time ?act))
              (< (start-time ?other) (end-time ?act)))
-        (then (bind @true ?got) (break))))
+        (then (bind ?got @true) (break))))
   ?got)
 
 ; (acts-teller-up-to ?acts ?riders ?asker ?most) - acts-teller telling at most ?most beats.
 (define-func acts-teller-up-to (?acts ?riders ?asker ?most)
-  (bind (msg /utterable /reply ?riders) ?told)
-  (bind (eq (msg-rider ?told /verb-aspect) progressive) ?progressive)
-  (bind (eq (msg-rider ?told /telling) account) ?account)
-  (bind (formulaic /reply only-told-response) ?only)
-  (bind @nothing ?after)
-  (bind 0 ?ties)
-  (bind 0 ?beats)
-  (bind 0 ?theirs)
-  (bind @nothing ?last-when)
+  (bind ?told (msg /utterable /reply ?riders))
+  (bind ?progressive (eq (msg-rider ?told /verb-aspect) progressive))
+  (bind ?account (eq (msg-rider ?told /telling) account))
+  (bind ?only (formulaic /reply only-told-response))
+  (bind ?after @nothing)
+  (bind ?ties 0)
+  (bind ?beats 0)
+  (bind ?theirs 0)
+  (bind ?last-when @nothing)
   (repeat ?most
-    (bind @nothing ?next)
+    (bind ?next @nothing)
     (for-each ?act ?acts
       (if (and (beat-first ?act ?acts ?progressive)
                (told-later ?act ?acts ?progressive ?after ?ties ?beats)
                (cond (case (unsubstantial ?next) @true) (else (began-before ?act ?next))))
-          (then (bind ?act ?next))))
+          (then (bind ?next ?act))))
     (if (unsubstantial ?next) (then (break)))
-    (bind (recalled-when /start ?next) ?when)
-    (bind (recalled-when /start /told ?next) ?told-when)
-    (bind (and (not ?progressive) (not ?account) (not (unknown ?when)) (neq ?told-when ?last-when)) ?timed)
-    (bind (flip ?timed (msg ?when ?next) (msg ?next)) ?said)
+    (bind ?when (recalled-when /start ?next))
+    (bind ?told-when (recalled-when /start /told ?next))
+    (bind ?timed (and (not ?progressive) (not ?account) (not (unknown ?when)) (neq ?told-when ?last-when)))
+    (bind ?said (flip ?timed (msg ?when ?next) (msg ?next)))
     (if (and ?account (going-on-through ?next ?acts))
-        (then (bind (set-msg-rider ?said /(verb-aspect progressive)) ?said)))
-    (bind ?told-when ?last-when)
-    (bind (flip ?account (account-beat ?next ?said) ?said) ?beat)
-    (bind (add-func-arg ?told (counted (hedged ?beat ?next ?asker) ?next ?acts ?progressive)) ?told)
-    (bind (add-func-arg ?only ?next) ?only)
-    (bind (told-line ?next) ?line)
-    (if (and (is-belief ?line) (eq ?line.subject ?asker)) (then (bind (+ ?theirs 1) ?theirs)))
-    (bind (+ ?beats 1) ?beats)
-    (bind (flip (eq (start-time ?next) ?after) (+ ?ties 1) 1) ?ties)
-    (bind (start-time ?next) ?after))
-  (bind (flip (= ?theirs ?beats) ?only ?told) ?said)
+        (then (bind ?said (set-msg-rider ?said /(verb-aspect progressive)))))
+    (bind ?last-when ?told-when)
+    (bind ?beat (flip ?account (account-beat ?next ?said) ?said))
+    (bind ?told (add-func-arg ?told (counted (hedged ?beat ?next ?asker) ?next ?acts ?progressive)))
+    (bind ?only (add-func-arg ?only ?next))
+    (bind ?line (told-line ?next))
+    (if (and (is-belief ?line) (eq ?line.subject ?asker)) (then (bind ?theirs (+ ?theirs 1))))
+    (bind ?beats (+ ?beats 1))
+    (bind ?ties (flip (eq (start-time ?next) ?after) (+ ?ties 1) 1))
+    (bind ?after (start-time ?next)))
+  (bind ?said (flip (= ?theirs ?beats) ?only ?told))
   (cond (case (= ?beats 0) @nothing)
         (case ?progressive (set-msg-rider (set-msg-rider ?said /(verb-aspect progressive)) /(telling list)))
         (case ?account (set-msg-rider ?said /(telling account)))
@@ -260,12 +259,11 @@
 ; another do is said as his seeing it (seen-beat), and a walk of his own made to do something with
 ; what it was for (purposed-beat).
 (define-func account-beat (?act ?said)
-  (bind (and (neq ?act.subject @self) (saw-it ?act)) ?seen)
-  (bind (and (eq ?act.subject @self) (eq ?act.label go-to)) ?own-walk)
-  (bind (cond (case ?own-walk (walk-purpose ?act)) (else @fail)) ?purpose)
-  (bind (cond (case (and (eq ?act.subject @self) (eq ?act.label DISCOVER)) (scene-of ?act.target))
-              (else []))
-        ?scene)
+  (bind ?seen (and (neq ?act.subject @self) (saw-it ?act)))
+  (bind ?own-walk (and (eq ?act.subject @self) (eq ?act.label go-to)))
+  (bind ?purpose (cond (case ?own-walk (walk-purpose ?act)) (else @fail)))
+  (bind ?scene (cond (case (and (eq ?act.subject @self) (eq ?act.label DISCOVER)) (scene-of ?act.target))
+                     (else [])))
   (cond (case ?seen (seen-beat ?said ?act))
         (case (is-belief ?purpose) (purposed-beat ?said ?act ?purpose))
         (case (not (empty ?scene)) (scene-beat ?said ?act ?scene))
@@ -274,48 +272,48 @@
 ; What @self took in of ?found when he came upon it: the happenings he holds of it that are no acts - he
 ; lies in a pool of blood, a pickaxe is stuck in him.
 (define-func scene-of (?found)
-  (bind [] ?scene)
+  (bind ?scene [])
   (for-each ?held (concat (every {?found (flag-labels happening) ? /ever})
                           (every {? (flag-labels happening) ?found /ever}))
-    (if (not (is-act ?held)) (then (bind (concat ?scene ?held) ?scene))))
+    (if (not (is-act ?held)) (then (bind ?scene (concat ?scene ?held)))))
   ?scene)
 
 ; The beat ?said of the find ?act told with ?scene, what he took in of what he found: "and found Walter
 ; Pike, in a pool of blood, pickaxe in his back".
 (define-func scene-beat (?said ?act ?scene)
-  (bind (as-content-relation ?act) ?found)
-  (bind (formulaic with-scene ?found) ?with)
+  (bind ?found (as-content-relation ?act))
+  (bind ?with (formulaic with-scene ?found))
   (for-each ?state ?scene
-    (bind (add-func-arg ?with (as-content-relation ?state)) ?with))
+    (bind ?with (add-func-arg ?with (as-content-relation ?state))))
   (msg ?with))
 
 ; (walk-purpose ?walk) - the act @self's walk ?walk was made for: the act among its causes, else the
 ; nearest task up them, past the intents and duties between - his walk up to a man to tell him a crime
 ; was made to report it. @fail for none.
 (define-func walk-purpose (?walk)
-  (bind (caused-by ?walk {@self ? ? ? /ever}) ?wp-cause)
+  (bind ?wp-cause (caused-by ?walk {@self ? ? ? /ever}))
   (cond (case (and (is-belief ?wp-cause) (is-act ?wp-cause)) ?wp-cause)
         (else (caused-by ?walk {@self ? ? ? /task /ever} /recurse))))
 
 ; The beat ?said of @self's walk ?act told with the act ?purpose it was made for: "I was coming up Bond
 ; Street to light Cooper's Passage" - a man going somewhere in order to do something says so.
 (define-func purposed-beat (?said ?act ?purpose)
-  (bind (as-content-relation ?act) ?walk)
-  (bind (as-content-relation ?purpose) ?for)
-  (bind (msg (formulaic in-order-to ?walk ?for)) ?beat)
+  (bind ?walk (as-content-relation ?act))
+  (bind ?for (as-content-relation ?purpose))
+  (bind ?beat (msg (formulaic in-order-to ?walk ?for)))
   (flip (eq (msg-rider ?said /verb-aspect) progressive) (set-msg-rider ?beat /(verb-aspect progressive)) ?beat))
 
 ; @self saw ?act with his own eyes: one of its sources is his sight.
 (define-func saw-it (?act)
-  (bind @false ?saw)
+  (bind ?saw @false)
   (for-each ?source (sources ?act)
-    (if (eq (sense ?source) observed) (then (bind @true ?saw) (break))))
+    (if (eq (sense ?source) observed) (then (bind ?saw @true) (break))))
   ?saw)
 
 ; How far off @self was when he saw ?act - near, distant or far - from where his eyes took it in to
 ; where it was; unsure when he cannot say.
 (define-func sight-band (?act)
-  (bind (distance (perceived-from ?act) (place-of ?act)) ?metres)
+  (bind ?metres (distance (perceived-from ?act) (place-of ?act)))
   (cond (case (unsubstantial ?metres) unsure)
         (case (<= ?metres k-near-sight-m) near)
         (case (<= ?metres k-far-sight-m) distant)
@@ -364,7 +362,7 @@
 ; Where ?who was during ?when, the place ?whereabouts describes, else what ?who is wont to do then
 ; (or-habit).
 (define-func place-teller (?who ?when ?whereabouts)
-  (bind (highest /start ?whereabouts) ?where)
+  (bind ?where (highest /start ?whereabouts))
   (cond (case (unsubstantial ?where) (or-habit ?who ?when))
         (else ?where)))
 
@@ -408,34 +406,34 @@
 ; The episode begun first, of his beliefs the lines of his talk with ?asker say, that is among ?episodes; @nothing when
 ; no line says one.
 (define-func first-told-of (?episodes ?asker)
-  (bind (shared-talk ?asker) ?talk)
-  (bind @nothing ?first)
+  (bind ?talk (shared-talk ?asker))
+  (bind ?first @nothing)
   (if (substantial ?talk)
       (then (for-each ?line (bb-public-read-keys ?talk bbk-line)
               (for-each ?one (said-beliefs ?line.target)
                 (if (and (among ?one ?episodes) (or (nothing ?first) (< (start-time ?one) (start-time ?first))))
-                    (then (bind ?one ?first)))))))
+                    (then (bind ?first ?one)))))))
   ?first)
 
 ; Whether ?am-one is in the list ?am-list.
 (define-func among (?am-one ?am-list)
-  (bind @false ?am-found)
+  (bind ?am-found @false)
   (for-each ?am-each ?am-list
-    (if (eq ?am-each ?am-one) (then (bind @true ?am-found) (break))))
+    (if (eq ?am-each ?am-one) (then (bind ?am-found @true) (break))))
   ?am-found)
 
 ; The episode of the list ?lo-list begun last; @nothing for none.
 (define-func latest-of (?lo-list)
-  (bind @nothing ?lo-latest)
+  (bind ?lo-latest @nothing)
   (for-each ?lo-one ?lo-list
     (if (or (nothing ?lo-latest) (> (start-time ?lo-one) (start-time ?lo-latest)))
-        (then (bind ?lo-one ?lo-latest))))
+        (then (bind ?lo-latest ?lo-one))))
   ?lo-latest)
 
 ; when-began's answer of ?episode when the talk told none of its episodes: when it began, reckoned; "The last time
 ; was at eight" when ?said-last; that he does not know, when he holds none or no longer knows when it began.
 (define-func last-time-reply (?episode ?said-last)
-  (bind (flip (is-belief ?episode) (recalled-when /start ?episode) @unknown) ?when)
+  (bind ?when (flip (is-belief ?episode) (recalled-when /start ?episode) @unknown))
   (cond (case (not (is-belief ?episode)) (msg /utterable /reply @unknown))
         (case (not ?said-last) (reckoned-time ?episode))
         (case (unknown ?when) (msg /utterable /reply @unknown))
@@ -451,7 +449,7 @@
 ; Passage"); @nothing when it says none of his. More than one expression, so a question's unwinding keeps its call
 ; and the line is read by the man asked, never by the player's parse.
 (define-func said-episode (?that)
-  (bind (flip (is-belief ?that) (said-beliefs ?that.target) []) ?said)
+  (bind ?said (flip (is-belief ?that) (said-beliefs ?that.target) []))
   (cond (case (> (count ?said) 0) (nth 0 ?said))
         (else @nothing)))
 
@@ -460,19 +458,19 @@
 ; day>}, at most k-told-habits. He does not know - or, placing himself somewhere else then, he
 ; was not there - but she is in the Red Lion most evenings. @unknown when no habit answers either.
 (define-func or-habit (?who ?when)
-  (bind (every <frequents ?who ? ? (where (part-during @o.auxiliary ?when))>:@o) ?habits)
-  (bind (highest /start <whereabouts @self ?when>) ?mine)
-  (bind (substantial ?mine) ?elsewhere)
+  (bind ?habits (every <frequents ?who ? ? (where (part-during @o.auxiliary ?when))>:@o))
+  (bind ?mine (highest /start <whereabouts @self ?when>))
+  (bind ?elsewhere (substantial ?mine))
   (for-each ?habit ?habits
     (if (and ?elsewhere (spatial ?mine building ?habit.target))
-        (then (bind @false ?elsewhere))))
-  (bind (flip ?elsewhere wasnt-there-habit-response dont-know-habit-response) ?opener)
-  (bind (formulaic /reply ?opener) ?said)
-  (bind 0 ?told)
+        (then (bind ?elsewhere @false))))
+  (bind ?opener (flip ?elsewhere wasnt-there-habit-response dont-know-habit-response))
+  (bind ?said (formulaic /reply ?opener))
+  (bind ?told 0)
   (for-each ?habit ?habits
     (if (< ?told k-told-habits)
-        (then (bind (add-func-arg ?said ?habit) ?said)
-              (bind (+ ?told 1) ?told))))
+        (then (bind ?said (add-func-arg ?said ?habit))
+              (bind ?told (+ ?told 1)))))
   (flip (= ?told 0) @unknown ?said))
 
 ; How @self knows what ?that states, the line "that" means in his talk with ?asker, asked who told
@@ -480,18 +478,18 @@
 ; now", "Silas Brennan told me"; a line of his own, who told him the first of its beats he was told -
 ; or nobody did, he saw it himself. @unknown when ?that is no line.
 (define-func source-teller (?asker ?asked ?that)
-  (bind (shared-talk ?asker) ?talk)
-  (bind (and (is-belief ?that) (eq ?that.subject @self)) ?own)
-  (bind (flip (and (is-belief ?that) (not ?own)) ?that @nothing) ?source)
+  (bind ?talk (shared-talk ?asker))
+  (bind ?own (and (is-belief ?that) (eq ?that.subject @self)))
+  (bind ?source (flip (and (is-belief ?that) (not ?own)) ?that @nothing))
   (if ?own
       (then
         (for-each ?beat (msg-sentences /whole ?that.target)
-          (bind (beat-source-line ?beat) ?told)
+          (bind ?told (beat-source-line ?beat))
           (if (is-belief ?told)
-              (then (bind ?told ?source) (break))))))
+              (then (bind ?source ?told) (break))))))
   (if (and ?own (matches ?that.target (formulaic only-told-response ?..)))
       (then (for-each ?told (beliefs-saying (nth k-formulaic-payload-field ?that.target))
-              (bind (told-line ?told) ?source)
+              (bind ?source (told-line ?told))
               (if (is-belief ?source) (then (break))))))
   (cond (case (and (is-belief ?source) (eq ?source.subject ?asker)) (told-by-you ?source ?talk ?asked))
         (case (is-belief ?source) (formulaic told-by-response ?asked ?source.subject))
@@ -507,7 +505,7 @@
 
 ; The line that told @self the beat ?beat, or @nothing when he saw it: its /(told <line> ..) rider.
 (define-func beat-source-line (?beat)
-  (bind (msg-rider ?beat /told) ?told)
+  (bind ?told (msg-rider ?beat /told))
   (flip (is-list ?told) (head ?told) ?told))
 
 
@@ -553,53 +551,50 @@
 ; is the telling, not the account: his walk up to ?asker is told last, as one beat with what it was for
 ; - "Then I came to see you, to report the crime" - and nothing he did once he set out on it is.
 (define-func happened-teller (?asker ?happenings)
-  (bind (shared-talk ?asker) ?ht-talk)
-  (bind (walk-up ?asker ?happenings) ?ht-walk)
-  (bind (every ?happenings
-               (where (and (is-act @o) (not (has-flag @o expressive))
-                           (unsubstantial (caused-by @o {@self attend-talk ?ht-talk /ever} /recurse))
-                           (unsubstantial (caused-by @o {@self intent {@self SAY ? ?asker} /ever} /recurse))
-                           (or (unsubstantial ?ht-walk) (began-before @o ?ht-walk)))))
-        ?acts)
-  (bind (acts-teller-up-to ?acts (/(telling account)) ?asker (count ?acts)) ?told)
-  (bind (mourned ?acts) ?ht-dead)
-  (bind (cond (case (unsubstantial ?ht-dead) ?told)
-              (else (add-func-arg ?told (msg (formulaic god-rest ?ht-dead)))))
-        ?ht-told)
-  (bind (came-to-tell ?ht-walk) ?ht-came)
-  (bind (cond (case (or (unsubstantial ?ht-told) (unsubstantial ?ht-came)) ?ht-told)
-              (else (add-func-arg ?ht-told ?ht-came)))
-        ?ht-told)
+  (bind ?ht-talk (shared-talk ?asker))
+  (bind ?ht-walk (walk-up ?asker ?happenings))
+  (bind ?acts (every ?happenings
+                     (where (and (is-act @o) (not (has-flag @o expressive))
+                                 (unsubstantial (caused-by @o {@self attend-talk ?ht-talk /ever} /recurse))
+                                 (unsubstantial (caused-by @o {@self intent {@self SAY ? ?asker} /ever} /recurse))
+                                 (or (unsubstantial ?ht-walk) (began-before @o ?ht-walk))))))
+  (bind ?told (acts-teller-up-to ?acts (/(telling account)) ?asker (count ?acts)))
+  (bind ?ht-dead (mourned ?acts))
+  (bind ?ht-told (cond (case (unsubstantial ?ht-dead) ?told)
+                       (else (add-func-arg ?told (msg (formulaic god-rest ?ht-dead))))))
+  (bind ?ht-came (came-to-tell ?ht-walk))
+  (bind ?ht-told (cond (case (or (unsubstantial ?ht-told) (unsubstantial ?ht-came)) ?ht-told)
+                       (else (add-func-arg ?ht-told ?ht-came))))
   (cond (case (or (unsubstantial ?told) (eq ?ht-told ?told)) ?told)
         (else (set-msg-rider ?ht-told /(telling account)))))
 
 ; (walk-up ?asker ?happenings) - @self's walk up to ?asker among ?happenings, made for an act of his - to
 ; tell him something; @nothing when he made none.
 (define-func walk-up (?asker ?happenings)
-  (bind @nothing ?wu-walk)
+  (bind ?wu-walk @nothing)
   (for-each ?walk (every ?happenings (where (and (eq @o.subject @self) (eq @o.label go-to) (is-object @o.target) (eq @o.target ?asker))))
-    (if (is-belief (walk-purpose ?walk)) (then (bind ?walk ?wu-walk) (break))))
+    (if (is-belief (walk-purpose ?walk)) (then (bind ?wu-walk ?walk) (break))))
   ?wu-walk)
 
 ; (came-to-tell ?walk) - the beat that tells @self's walk ?walk up to a man, with the act it was for: "Then I
 ; came to see you, to report the crime"; @nothing for no walk.
 (define-func came-to-tell (?walk)
   (cond (case (unsubstantial ?walk) @nothing)
-        (else (bind (as-content-relation ?walk) ?ctt-went)
-              (bind (as-content-relation (walk-purpose ?walk)) ?ctt-done)
-              (bind (formulaic in-order-to ?ctt-went ?ctt-done) ?ctt-came)
+        (else (bind ?ctt-went (as-content-relation ?walk))
+              (bind ?ctt-done (as-content-relation (walk-purpose ?walk)))
+              (bind ?ctt-came (formulaic in-order-to ?ctt-went ?ctt-done))
               (msg (formulaic then ?ctt-came)))))
 
 ; The man @self tells of finding dead among ?acts whom he held dear, his death said with a blessing; @nothing
 ; when he found none.
 (define-func mourned (?acts)
-  (bind @nothing ?dear)
+  (bind ?dear @nothing)
   (for-each ?act ?acts
-    (bind ?act.target ?found)
+    (bind ?found ?act.target)
     (if (and (eq ?act.subject @self) (eq ?act.label DISCOVER)
              (substantial (any {?found condition dead /ever}))
              (substantial (any {@self like|adore|love|cherish|admire|revere ?found /ever})))
-        (then (bind ?found ?dear) (break))))
+        (then (bind ?dear ?found) (break))))
   ?dear)
 
 ; (who-was-around ?asker ?where ?when ?else) - "who was there?" of the matter at hand: every man he holds at
@@ -614,17 +609,17 @@
 
 ; (around-teller ?asker ?men ?window ?else) - who-was-around's telling.
 (define-func around-teller (?asker ?men ?window ?else)
-  (bind (flip ?else (bb-read-keys (shared-talk ?asker) bbk-mention) []) ?at-named)
-  (bind [] ?at-all)
-  (bind [] ?at-men)
-  (bind [] ?at-acts)
+  (bind ?at-named (flip ?else (bb-read-keys (shared-talk ?asker) bbk-mention) []))
+  (bind ?at-all [])
+  (bind ?at-men [])
+  (bind ?at-acts [])
   (for-each ?man (every ?men)
-    (bind (and (neq ?man @self) (neq ?man ?asker)) ?at-other)
-    (if ?at-other (then (bind (concat ?at-all [?man]) ?at-all)))
+    (bind ?at-other (and (neq ?man @self) (neq ?man ?asker)))
+    (if ?at-other (then (bind ?at-all (concat ?at-all [?man]))))
     (if (and ?at-other (not (in-list ?at-named ?man))
              (unsubstantial (any {?man condition dead /(during ?window)})))
-        (then (bind (concat ?at-men [?man]) ?at-men)
-              (bind (concat ?at-acts (top-acts <doing ?man ?window>)) ?at-acts))))
+        (then (bind ?at-men (concat ?at-men [?man]))
+              (bind ?at-acts (concat ?at-acts (top-acts <doing ?man ?window>))))))
   (cond (case (not (empty ?at-acts)) (acts-teller-up-to ?at-acts [] ?asker (count ?at-acts)))
         (case (not (empty ?at-men)) ?at-men)
         (case (and ?else (not (empty ?at-all))) (formulaic none-else ?at-all))
@@ -636,23 +631,23 @@
 ; less sure apart: "The light was dim, but I could make out that he was tall. And it looked like he was
 ; limping." @unknown when he holds nothing of how the man looks.
 (define-func looks-teller (?asker ?asked)
-  (bind (asked-man ?asked ?asker) ?lt-man)
-  (bind [] ?lt-sure)
-  (bind [] ?lt-unsure)
+  (bind ?lt-man (asked-man ?asked ?asker))
+  (bind ?lt-sure [])
+  (bind ?lt-unsure [])
   (if (is-object ?lt-man)
       (then
         (for-each ?fact (every {?lt-man ? ? ? /ever /prob?})
           (if (describing-label ?fact.label looks)
               (then
                 (if (eq (belief-certainty ?fact) @true)
-                    (then (bind (concat ?lt-sure [?fact]) ?lt-sure))
-                    (else (bind (concat ?lt-unsure [?fact]) ?lt-unsure))))))))
-  (bind (sighting-light ?lt-man) ?lt-light)
-  (bind (and (substantial ?lt-light) (neq ?lt-light lit)) ?lt-poor)
-  (bind (looks-said (looks-seen ?lt-man ?lt-sure)) ?lt-made-out)
-  (bind (looks-said (looks-seen ?lt-man ?lt-unsure)) ?lt-looked)
-  (bind (not (empty ?lt-sure)) ?lt-some-sure)
-  (bind (not (empty ?lt-unsure)) ?lt-some-unsure)
+                    (then (bind ?lt-sure (concat ?lt-sure [?fact])))
+                    (else (bind ?lt-unsure (concat ?lt-unsure [?fact])))))))))
+  (bind ?lt-light (sighting-light ?lt-man))
+  (bind ?lt-poor (and (substantial ?lt-light) (neq ?lt-light lit)))
+  (bind ?lt-made-out (looks-said (looks-seen ?lt-man ?lt-sure)))
+  (bind ?lt-looked (looks-said (looks-seen ?lt-man ?lt-unsure)))
+  (bind ?lt-some-sure (not (empty ?lt-sure)))
+  (bind ?lt-some-unsure (not (empty ?lt-unsure)))
   (cond (case (and (not ?lt-some-sure) (not ?lt-some-unsure)) @unknown)
         (case (and ?lt-poor ?lt-some-sure ?lt-some-unsure) (formulaic made-out ?lt-light ?lt-made-out ?lt-looked))
         (case (and ?lt-poor ?lt-some-sure) (formulaic made-out ?lt-light ?lt-made-out))
@@ -663,16 +658,16 @@
 ; (looks-told ?man ?looks ?after) - the beliefs ?looks of how ?man looks that @self volunteers, told as
 ; an account a look a sentence (looks-seen), then the sentences ?after.
 (define-func looks-told (?man ?looks ?after)
-  (bind (concat (looks-seen ?man (volunteered ?man ?looks (speaker-voice))) ?after) ?lt-told)
+  (bind ?lt-told (concat (looks-seen ?man (volunteered ?man ?looks (speaker-voice))) ?after))
   (set-msg-rider (with-sentences (msg /utterable /reply) ?lt-told) /(telling account)))
 
 ; (looks-seen ?man ?looks) - each belief of ?looks of how ?man looks, said of when he was seen.
 (define-func looks-seen (?man ?looks)
-  (bind [] ?ls-said)
+  (bind ?ls-said [])
   (for-each ?look ?looks
-    (bind ?look.label ?ls-label)
-    (bind ?look.target ?ls-look)
-    (bind (concat ?ls-said [(quote {?man /past ?ls-label ?ls-look})]) ?ls-said))
+    (bind ?ls-label ?look.label)
+    (bind ?ls-look ?look.target)
+    (bind ?ls-said (concat ?ls-said [(quote {?man /past ?ls-label ?ls-look})])))
   ?ls-said)
 
 ; (looks-said ?looks) - the facts of a man's looks ?looks said as one: the fact alone, else all of them.
@@ -682,13 +677,13 @@
 ; (sighting-light ?man) - how lit @self held the space he saw ?man do something in, at the darkest; @nothing
 ; when he holds no light of any.
 (define-func sighting-light (?man)
-  (bind @nothing ?sl-light)
+  (bind ?sl-light @nothing)
   (for-each ?seen (every <ever-held ?man ? ?>:@o)
     (if (and (is-act ?seen) (saw-it ?seen))
         (then
-          (bind (any /most-substantial {(place-of ?seen) light-level ?}) ?sl-held)
+          (bind ?sl-held (any /most-substantial {(place-of ?seen) light-level ?}))
           (if (is-belief ?sl-held)
               (then
-                (cond (case (eq ?sl-held.target unlit) (bind unlit ?sl-light))
-                      (case (neq ?sl-light unlit) (bind ?sl-held.target ?sl-light))))))))
+                (cond (case (eq ?sl-held.target unlit) (bind ?sl-light unlit))
+                      (case (neq ?sl-light unlit) (bind ?sl-light ?sl-held.target))))))))
   ?sl-light)

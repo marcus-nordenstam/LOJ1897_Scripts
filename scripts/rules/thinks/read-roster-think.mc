@@ -57,9 +57,9 @@
           ; job objects I believe belong to ?org, bind each holder, and drop the tie for any holder
           ; (not me) no longer on a worker row.
           (for-each ?job-of-org (every {? org ?org})
-            (bind ?job-of-org.subject ?ojob)
+            (bind ?ojob ?job-of-org.subject)
             (for-each ?holder-of-job (every {? job ?ojob})
-              (bind ?holder-of-job.subject ?other)
+              (bind ?other ?holder-of-job.subject)
               (if (and (!= ?other @self)
                        (not (table-match (attr ?reg writing) worker (name ?other))))
                   (then (end-belief ?holder-of-job))))))))))

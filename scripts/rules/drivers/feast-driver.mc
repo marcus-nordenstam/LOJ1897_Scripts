@@ -13,7 +13,7 @@
       (belief (not (is-a ?occ meal)))
       (when (due ?held-on 0 0))
       (when (meal-of-hour): ?meal)
-      (bind (last-of <{@self eat ?meal ? /succ /ever}>:@o) ?last-eaten)
+      (bind ?last-eaten (last-of <{@self eat ?meal ? /succ /ever}>:@o))
       (when (not (ate-lately ?last-eaten)))
       (belief (> (believed-pile-count (meal-larder-room (occasion-place-of ?occ)) food) 0))
       (declare-utility (meal-utility-band) always-pick)
@@ -23,8 +23,8 @@
 ; (meal-of-hour) - the kind of meal whose hours are on now, or not long over (household-meals); @nothing
 ; between meals.
 (define-func meal-of-hour ()
-  (bind @nothing ?moh-meal)
+  (bind ?moh-meal @nothing)
   (for-each-row household-meals /(meal ?moh-kind) /(held-on ?moh-held-on) /(tail ?moh-tail)
     (if (due ?moh-held-on 0 ?moh-tail)
-        (then (bind ?moh-kind ?moh-meal) (break))))
+        (then (bind ?moh-meal ?moh-kind) (break))))
   ?moh-meal)

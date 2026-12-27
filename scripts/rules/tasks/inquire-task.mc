@@ -20,13 +20,13 @@
       (belief (not (asked-in-our-talk ?partner ?inquire))
               (substantial (prompting-line ?partner ?qs)))
       (effects
-        (bind (as-reply-to ?qs (prompting-line ?partner ?qs)) ?question)
+        (bind ?question (as-reply-to ?qs (prompting-line ?partner ?qs)))
         (maintain-intent {@self intent {@self SAY ?question ?partner}})))
     (try
       (belief (not (asked-in-our-talk ?partner ?inquire))
               (unsubstantial (prompting-line ?partner ?qs)))
       (effects
-        (bind (inquiry-in-context ?partner ?qs) ?question)
+        (bind ?question (inquiry-in-context ?partner ?qs))
         (maintain-intent {@self intent {@self SAY ?question ?partner}})))))
 
 ; (asked-in-our-talk ?who ?inquire) - the question of the inquiry ?inquire was put to ?who in the talk he
@@ -38,16 +38,16 @@
 ; inquiry or an earlier one, and with ?answered @true ?who has answered it there: a man asked twice over
 ; answers once.
 (define-func question-put (?who ?qs ?answered)
-  (bind (nth k-msg-first-content-field ?qs) ?question)
-  (bind @false ?put)
-  (bind (shared-talk ?who) ?talk)
+  (bind ?question (nth k-msg-first-content-field ?qs))
+  (bind ?put @false)
+  (bind ?talk (shared-talk ?who))
   (if (substantial ?talk)
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
           (if (and (eq ?line.subject @self) (eq ?line.auxiliary ?who) (matches ?line.target (qs ?..))
                    (eq (nth k-msg-first-content-field ?line.target) ?question)
                    (or (not ?answered) (question-answered ?who ?line)))
-              (then (bind @true ?put) (break))))))
+              (then (bind ?put @true) (break))))))
   ?put)
 
 ; (prompting-line ?who ?qs) - the line ?who said to @self in the talk they are in now whose record waits on
@@ -56,16 +56,16 @@
 ; it told of is, "Tom is ailing" - "Which Tom?". Asking it answers that line; a line that waits on nothing
 ; is no line's repair, and the question is a line of its own. @fail when no line of his waits on it.
 (define-func prompting-line (?who ?qs)
-  (bind (asked-of ?qs) ?asked)
-  (bind (shared-talk ?who) ?talk)
-  (bind @fail ?prompting)
+  (bind ?asked (asked-of ?qs))
+  (bind ?talk (shared-talk ?who))
+  (bind ?prompting @fail)
   (if (substantial ?talk)
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
-          (bind (bb-public-read-rec ?talk bbk-line ?line /waits-on) ?wait)
+          (bind ?wait (bb-public-read-rec ?talk bbk-line ?line /waits-on))
           (if (and (eq ?line.subject ?who) (eq ?line.auxiliary @self)
                    (cond (case (and (is-content-relation ?asked) (eq ?asked.label means)) (eq ?wait ?asked.target))
                          (case (eq ?wait identity) (eq (bb-read ?line bbk-awaited) (whom-asked ?asked)))
                          (else @false)))
-              (then (bind ?line ?prompting) (break))))))
+              (then (bind ?prompting ?line) (break))))))
   ?prompting)

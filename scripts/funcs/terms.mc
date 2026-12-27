@@ -4,7 +4,7 @@
 
 ; Terms that demand an act, an absence condition -{..}, rather than forbid one, a presence (every {..}).
 (define-func terms-demand (?terms)
-  (bind (terms-condition ?terms) ?condition)
+  (bind ?condition (terms-condition ?terms))
   (eq-func-name ?condition none))
 
 ; Standing terms have no deadline: time never lapses them and carrying them out never spends them.
@@ -19,8 +19,8 @@
 ; (terms-act ?terms) - the act the condition of the terms ?terms names, as @self would do it: what a
 ; demand asks of him, or what a prohibition forbids him.
 (define-func terms-act (?terms)
-  (bind (terms-condition-act ?terms) ?condition-act)
-  (bind ?condition-act.label ?label)
+  (bind ?condition-act (terms-condition-act ?terms))
+  (bind ?label ?condition-act.label)
   {@self ?label ?condition-act.target ?condition-act.auxiliary})
 
 ; (spend-terms ?intent) - terms carried out are spent: ?intent, an intent to do their outcome which they
@@ -33,17 +33,17 @@
 
 ; (terms-outcome-intent ?intent ?terms) - ?intent is an intent to do the outcome of the terms ?terms.
 (define-func terms-outcome-intent (?intent ?terms)
-  (bind ?intent.target ?act)
-  (bind (nth 2 ?terms.auxiliary) ?outcome)
+  (bind ?act ?intent.target)
+  (bind ?outcome (nth 2 ?terms.auxiliary))
   (eq ?act.label ?outcome.label))
 
 ; The first of ?meeting, the beliefs a presence condition found, that the outcome has not yet
 ; answered, @fail when none.
 (define-func unanswered-met (?meeting ?outcome)
-  (bind @fail ?unanswered)
+  (bind ?unanswered @fail)
   (for-each ?met ?meeting
     (if (and (unsubstantial ?unanswered) (none {@self intent ?outcome /succ /(caused-by ?met) /ever}))
-        (then (bind ?met ?unanswered))))
+        (then (bind ?unanswered ?met))))
   ?unanswered)
 
 ; ---------------------------------------------------------------- the hearer's judgement
@@ -87,9 +87,9 @@
 ; the worst deed of his ?maker could reveal, as surely as he holds ?maker to know it.
 (define-func exposure-loss (?maker)
   (any /most-substantial {@self class-situation ?class=@nothing})
-  (bind 0.0 ?worst)
+  (bind ?worst 0.0)
   (for-each ?deed (exposable-deeds @self)
-    (bind (max ?worst (* (exposed-loss ?deed) (flip (told-already ?deed ?maker) 1.0 k-exposure-guess))) ?worst))
+    (bind ?worst (max ?worst (* (exposed-loss ?deed) (flip (told-already ?deed ?maker) 1.0 k-exposure-guess)))))
   (+ (* k-exposure-repute-utility (class-stake ?class)) ?worst))
 
 ; (inheritance-loss ?maker) - what being cut out of ?maker's estate costs @self, by his class.
@@ -127,18 +127,18 @@
 ; (act-want ?act) - how much @self wants to do ?act, what holding back from it costs him, act by act: a
 ; wedding he means, by how dear the one he means to wed is to him; nothing for any other act.
 (define-func act-want (?act)
-  (bind 0.0 ?want)
+  (bind ?want 0.0)
   (if (eq ?act.label wed)
       (then
         (for-each ?intent (every {@self intent {@self wed ?}})
-          (bind ?intent.target ?wedding)
-          (bind (max ?want (* k-wed-want-utility (dearness ?wedding.target))) ?want))))
+          (bind ?wedding ?intent.target)
+          (bind ?want (max ?want (* k-wed-want-utility (dearness ?wedding.target)))))))
   ?want)
 
 ; (terms-called-for ?terms) - the condition of the terms ?terms holds as their outcome needs: an absence
 ; nobody ended, a presence something met.
 (define-func terms-called-for (?terms)
-  (bind (eval (terms-condition ?terms)) ?held)
+  (bind ?held (eval (terms-condition ?terms)))
   (cond (case (is-list ?held) (not (empty ?held)))
         (else (eq ?held @true))))
 

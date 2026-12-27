@@ -69,17 +69,17 @@
 
 ; What a man feels on meeting ?kind.
 (define-func particular-felt (?kind)
-  (bind 0.0 ?base)
+  (bind ?base 0.0)
   (if (table-match drink-particulars particular ?kind base ?drink-base)
-      (then (bind ?drink-base ?base)))
+      (then (bind ?base ?drink-base)))
   (if (table-match reading-particulars particular ?kind base ?reading-base)
-      (then (bind ?reading-base ?base)))
+      (then (bind ?base ?reading-base)))
   (if (table-match food-particulars particular ?kind base ?food-base)
-      (then (bind ?food-base ?base)))
-  (bind (trait-bent ?kind taste ?base) ?felt)
+      (then (bind ?base ?food-base)))
+  (bind ?felt (trait-bent ?kind taste ?base))
   (any /most-substantial {@self class-situation ?class=@nothing})
   (if (and (substantial ?class) (table-match particular-class particular ?kind class ?class felt ?class-felt))
-      (then (bind (+ ?felt ?class-felt) ?felt)))
+      (then (bind ?felt (+ ?felt ?class-felt))))
   ?felt)
 
 ; How strongly the feeling a sensitivity sets off is felt, and for how many hours.
@@ -90,24 +90,24 @@
 
 ; The ?label (fondness or aversion) @self holds toward ?kind or a kind it is a kind of, or @nothing.
 (define-func sensitivity-to (?label ?kind)
-  (pick (bind (any /most-substantial {@self ?label ?} (where (is-a ?kind @o.target))) ?held)
+  (pick (bind ?held (any /most-substantial {@self ?label ?} (where (is-a ?kind @o.target))))
         /(substantial-pick ?held) /(else-pick @nothing)))
 
 ; @self meets ?kind in his own ?act: his taste for it moves, and a sensitivity he holds toward it is
 ; felt at once - delight or disgust, caused by the act and by the sensitivity.
 (define-func meet-particular (?kind ?act)
   (feel-stance ?kind warmth (particular-felt ?kind) ?act)
-  (bind (sensitivity-to fondness ?kind) ?fond)
+  (bind ?fond (sensitivity-to fondness ?kind))
   (if (substantial ?fond)
       (then (feel joy ?act k-sensitivity-weight @false k-sensitivity-delight-hours @nothing ?act ?fond)))
-  (bind (sensitivity-to aversion ?kind) ?averse)
+  (bind ?averse (sensitivity-to aversion ?kind))
   (if (substantial ?averse)
       (then (feel disgust ?act k-sensitivity-weight @false k-sensitivity-disgust-hours @nothing ?act ?averse))))
 
 ; @self sees ?doer at ?act on a thing of ?kind: an aversion he holds toward it angers him at ?doer,
 ; caused by the act and by the aversion - his pet peeve.
 (define-func witness-aversion (?doer ?kind ?act)
-  (bind (sensitivity-to aversion ?kind) ?averse)
+  (bind ?averse (sensitivity-to aversion ?kind))
   (if (substantial ?averse)
       (then (feel anger ?doer k-sensitivity-weight @false k-sensitivity-anger-hours @nothing ?act ?averse))))
 
@@ -127,10 +127,10 @@
 
 ; The bar-room of ?pub, or @nothing.
 (define-func what-bar-room (?pub)
-  (bind @nothing ?bar)
+  (bind ?bar @nothing)
   (for-each ?room (spatial (premises-place ?pub) rooms /env)
     (if (is-a ?room bar-room)
-        (then (bind ?room ?bar) (break))))
+        (then (bind ?bar ?room) (break))))
   ?bar)
 
 ; THE BAR'S STOCK: the glasses each bar-room is authored with, standing full, in place of a
@@ -156,11 +156,11 @@
     (what-bar-room ?pub): ?bar
     (if (substantial ?bar)
         (then
-          (bind @nothing ?larder)
-          (bind @nothing ?till)
+          (bind ?larder @nothing)
+          (bind ?till @nothing)
           (for-each ?pile (spatial ?bar contents pile /env)
-            (if (attr-is ?pile content-kind food) (then (bind ?pile ?larder)))
-            (if (attr-is ?pile content-kind coin) (then (bind ?pile ?till))))
+            (if (attr-is ?pile content-kind food) (then (bind ?larder ?pile)))
+            (if (attr-is ?pile content-kind coin) (then (bind ?till ?pile))))
           (if (unsubstantial ?larder)
               (then (create-entity pile ?bar): ?larder
                     (set-attr ?larder content-kind food)))

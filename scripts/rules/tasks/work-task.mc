@@ -29,7 +29,7 @@
   (role ?job {@self job ?job}
     (role ?org {?job org ?org}
                {?org workplace ?wp}
-      (bind (initially (current-shift ?job)) ?hours)
+      (bind ?hours (initially (current-shift ?job)))
       (when (on-shift ?hours))
       (cease (if (not (on-shift ?hours))
                  (then (set-outcome ?work /succ))))

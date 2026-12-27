@@ -9,7 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 (define-func count-orgs-isa (?kind)
-  (bind 0 ?n)
+  (bind ?n 0)
   (for-each ?art (env-entities articles-of-incorporation)
     (doc-table-match (attr ?art writing) articles-doc-table /(org-kind ?coi-kind))
     (if (is-a ?coi-kind ?kind) (then (+= ?n 1))))
@@ -20,7 +20,7 @@
 ; when it has one - the book as the one of the register kind carrying the org's name there.
 ; @nothing when none stands.
 (define-func articles-premises (?art)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (doc-table-match (attr ?art writing) articles-doc-table /(workplace ?ap-addr))
   (building-at (address-premises ?ap-addr)): ?ap-bldg
   (flip (substantial ?ap-bldg) (premises-place ?ap-bldg) @nothing))
@@ -34,12 +34,12 @@
 ; ----------------------------------------------------------------------------
 
 (define-func headless-charter (?kind)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each ?art (env-entities articles-of-incorporation)
     (doc-table-match (attr ?art writing) articles-doc-table /(org-kind ?hc-kind) /(owners ?hc-owners))
     (if (and (is-a ?hc-kind ?kind) (nothing ?hc-owners))
       (then
-        (bind ?art ?found)
+        (bind ?found ?art)
         (break))))
   ?found)
 
@@ -47,10 +47,10 @@
 ; The world's answer, not a mind's: for the town's own services and the acts that file and
 ; re-point its records.
 (define-func building-at (?address)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each ?b (env-entities building)
     (if (= (address-premises (attr ?b address)) (address-premises ?address))
       (then
-        (bind ?b ?found)
+        (bind ?found ?b)
         (break))))
   ?found)

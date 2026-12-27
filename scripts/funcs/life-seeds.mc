@@ -17,7 +17,7 @@
 ; their courtship left - a love match or a prudent one, drawn once for the pair by the groom's class.
 (define-func seed-founding-match (?groom ?bride ?day)
   (enter-mind ?groom)
-  (bind (match-love-drawn) ?sfm-love)
+  (bind ?sfm-love (match-love-drawn))
   (exit-mind)
   (seed-match-half ?groom ?bride ?sfm-love)
   (seed-match-half ?bride ?groom ?sfm-love)
@@ -66,10 +66,10 @@
 (define-func seed-courtship (?other ?love ?cause)
   (any /most-substantial {@self compassion ?sc-compassion=0.5})
   (any /most-substantial {@self enthusiasm ?sc-enthusiasm=0.5})
-  (bind (or ?love (chance (* k-courtship-keen-share (+ ?sc-compassion ?sc-enthusiasm)))) ?sc-adores)
-  (bind (fit ?other) ?sc-fit)
-  (if (> ?sc-fit k-courtship-fit-band) (then (bind @true ?sc-adores)))
-  (if (< ?sc-fit (- 0.0 k-courtship-fit-band)) (then (bind @false ?sc-adores)))
+  (bind ?sc-adores (or ?love (chance (* k-courtship-keen-share (+ ?sc-compassion ?sc-enthusiasm)))))
+  (bind ?sc-fit (fit ?other))
+  (if (> ?sc-fit k-courtship-fit-band) (then (bind ?sc-adores @true)))
+  (if (< ?sc-fit (- 0.0 k-courtship-fit-band)) (then (bind ?sc-adores @false)))
   (seed-stance ?other (flip ?sc-adores adore like) ?cause)
   (seed-stance ?other cherish ?cause)
   (seed-stance ?other trust ?cause)
@@ -77,7 +77,7 @@
       (then (seed-stance ?other admire ?cause)))
   (any /most-substantial {@self gender ?sc-mine=@nothing})
   (any /most-substantial {?other gender ?sc-theirs=@nothing})
-  (bind (drawn-to (and (substantial ?sc-mine) (= ?sc-mine ?sc-theirs))) ?sc-drawn)
+  (bind ?sc-drawn (drawn-to (and (substantial ?sc-mine) (= ?sc-mine ?sc-theirs))))
   (cond
     (case (not ?sc-drawn) @nothing)
     (case ?love (seed-stance ?other desire ?cause))
@@ -133,7 +133,7 @@
   (enter-mind ?bride)
   (o /invent wedding): ?sw-wedding
   (begin-belief {?sw-wedding host @self})
-  (bind (any /most-substantial <what-home @self>) ?sw-home)
+  (bind ?sw-home (any /most-substantial <what-home @self>))
   (if (substantial ?sw-home)
       (then (begin-belief {?sw-wedding venue ?sw-home})))
   (begin-belief {?sw-wedding held-on (occasion-held-on ?day k-occasion-start-hour k-occasion-end-hour)})
@@ -145,7 +145,7 @@
   (enter-mind ?self)
   (observe ?other): ?shh-other
   (begin-belief {?shh-other name (attr ?other name)})
-  (bind (any /most-substantial {@self home ?}) ?shh-home)
+  (bind ?shh-home (any /most-substantial {@self home ?}))
   (if (is-belief ?shh-home)
       (then (begin-belief {?shh-other home ?shh-home.target})))
   (exit-mind))
@@ -155,21 +155,21 @@
 ; weddings spread a day apart over ?days days.
 (define-func seed-founding-matches (?first-day ?days)
   (next-lived-date (time date)): ?sfm-first
-  (bind 0 ?sfm-n)
+  (bind ?sfm-n 0)
   (for-each ?unit (env-entities unit)
-    (bind @nothing ?sfm-groom)
-    (bind @nothing ?sfm-bride)
+    (bind ?sfm-groom @nothing)
+    (bind ?sfm-bride @nothing)
     (for-each ?h (env-entities human)
       (if (spatial ?h unit ?unit /env)
           (then
             (if (and (unsubstantial ?sfm-groom) (= (attr ?h gender) male))
-                (then (bind ?h ?sfm-groom)))
+                (then (bind ?sfm-groom ?h)))
             (if (and (unsubstantial ?sfm-bride) (= (attr ?h gender) female))
-                (then (bind ?h ?sfm-bride))))))
+                (then (bind ?sfm-bride ?h))))))
     (if (and (substantial ?sfm-groom) (substantial ?sfm-bride))
         (then
           (seed-founding-match ?sfm-groom ?sfm-bride (founding-wedding-day ?sfm-first ?first-day ?days ?sfm-n))
-          (bind (+ ?sfm-n 1) ?sfm-n)))))
+          (bind ?sfm-n (+ ?sfm-n 1))))))
 
 (define-func founding-wedding-day (?first ?first-day ?days ?n)
   (create-date (year ?first) (month ?first) (+ (day ?first) ?first-day (modulo ?n ?days))))

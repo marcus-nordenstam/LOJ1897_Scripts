@@ -54,15 +54,15 @@
 ; The address of the home ?who believes he lives in, cut at its unit.
 (define-func household-home-address (?who)
   (enter-mind ?who)
-  (bind (any /most-substantial {@self home ?}) ?hha-lives)
-  (bind (flip (is-belief ?hha-lives) (address-household (address ?hha-lives.target)) @nothing) ?hha-address)
+  (bind ?hha-lives (any /most-substantial {@self home ?}))
+  (bind ?hha-address (flip (is-belief ?hha-lives) (address-household (address ?hha-lives.target)) @nothing))
   (exit-mind)
   ?hha-address)
 
 ; The households ?who knows himself a member of.
 (define-func household-memberships (?who)
   (enter-mind ?who)
-  (bind 0 ?hm-n)
+  (bind ?hm-n 0)
   (for-each ?hm-member (every {@self member-of ?})
     (if (is-a (kind ?hm-member.target) household) (then (+ ?hm-n 1): ?hm-n)))
   (exit-mind)
@@ -70,17 +70,17 @@
 
 ; The child ?mother bore in the run, or @nothing.
 (define-func household-newborn (?mother)
-  (bind @nothing ?hn-baby)
+  (bind ?hn-baby @nothing)
   (for-each ?h (env-entities human)
     (if (and (= (attr ?h parentless) 0) (neq ?h ?mother))
-        (then (bind ?h ?hn-baby) (break))))
+        (then (bind ?hn-baby ?h) (break))))
   ?hn-baby)
 
 ; Whether the household of the home ?who believes he lives in is his own.
 (define-func household-home-is-his (?who)
   (enter-mind ?who)
-  (bind (any /most-substantial {@self home ?}) ?hhi-lives)
-  (bind (and (is-belief ?hhi-lives) (= (household-at ?hhi-lives.target) (household-of @self))) ?hhi-his)
+  (bind ?hhi-lives (any /most-substantial {@self home ?}))
+  (bind ?hhi-his (and (is-belief ?hhi-lives) (= (household-at ?hhi-lives.target) (household-of @self))))
   (exit-mind)
   ?hhi-his)
 
@@ -90,7 +90,7 @@
   (for-each ?a (env-entities human)
     (expect (= (household-memberships ?a) 1) "household: a man holds himself no member, or two")
     (household-of ?a): ?hv-household
-    (bind (bb-public-read ?hv-household bbk-cook) ?hv-cook)
+    (bind ?hv-cook (bb-public-read ?hv-household bbk-cook))
     (expect (substantial ?hv-cook) "household: a household has no cook")
     (if (substantial ?hv-cook)
         (then (expect (= (household-of ?hv-cook) ?hv-household) "household: its cook is no member")))

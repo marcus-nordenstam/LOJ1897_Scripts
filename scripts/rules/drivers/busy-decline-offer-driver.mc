@@ -11,10 +11,10 @@
 (driver busy-decline-offer-driver
   (role ?exchange (bb-public-every ?exchange bbk-offer @self)
     (role ?giver (bb-public-read-rec ?exchange bbk-offer @self /giver)
-      (bind (outbids {@self receive ?giver}) ?away)
+      (bind ?away (outbids {@self receive ?giver}))
       (belief (offered-by ?giver) (in-same-talk @self ?giver) (substantial ?away)
               (not (in-exclusive-group ?away verbal-act)))
       (declare-utility unbeatable)
       (effects
-        (bind (under-way ?away) ?reason)
+        (bind ?reason (under-way ?away))
         (maintain-proposal {@self turn-down ?giver (formulaic excused-offer-refusal ?reason)} /quit-trying-on-fail)))))

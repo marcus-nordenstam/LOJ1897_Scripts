@@ -68,11 +68,11 @@
 ; The letter grade @self leaves ?curriculum with, rolled against the school-grades-table row for its
 ; tier and his industriousness and intellect bands.
 (define-func school-grade (?curriculum)
-  (bind (school-band (pick (any /most-substantial {@self industriousness ?industriousness}) /(substantial-pick ?industriousness))) ?sg-industry)
-  (bind (school-band (pick (any /most-substantial {@self intellect ?intellect}) /(substantial-pick ?intellect))) ?sg-intellect)
+  (bind ?sg-industry (school-band (pick (any /most-substantial {@self industriousness ?industriousness}) /(substantial-pick ?industriousness))))
+  (bind ?sg-intellect (school-band (pick (any /most-substantial {@self intellect ?intellect}) /(substantial-pick ?intellect))))
   (table-match school-grades-table tier (school-tier ?curriculum) industry ?sg-industry intellect ?sg-intellect
                a ?sg-a b ?sg-b c ?sg-c d ?sg-d f ?sg-f)
-  (bind (random-int 1 (+ ?sg-a ?sg-b ?sg-c ?sg-d ?sg-f)) ?sg-roll)
+  (bind ?sg-roll (random-int 1 (+ ?sg-a ?sg-b ?sg-c ?sg-d ?sg-f)))
   (cond (case (<= ?sg-roll ?sg-a) A)
         (case (<= ?sg-roll (+ ?sg-a ?sg-b)) B)
         (case (<= ?sg-roll (+ ?sg-a ?sg-b ?sg-c)) C)
@@ -84,7 +84,7 @@
 ; credential. A university discipline also kindles a standing interest. No-op when not enrolled.
 (define-func graduate-from-study ()
   (for-each ?study (every {@self study ?})
-    (bind ?study.target ?curriculum)
+    (bind ?curriculum ?study.target)
     (if (is-kind ?curriculum)
         (then
           (end-belief {@self study ?curriculum} /(salience unforgettable))

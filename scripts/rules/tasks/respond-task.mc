@@ -56,10 +56,10 @@
         (set-outcome ?respond /succ)))
     (try
       (role ?speaker {?speaker SAY ?msg ? /past}:?line
-        (bind (initially (reply-to ?line ?speaker)) ?reply)
+        (bind ?reply (initially (reply-to ?line ?speaker)))
         (belief (not (reply-intended ?line ?respond)))
         (effects
-          (bind (prefaced (as-reply-to ?reply ?line) ?line) ?said)
+          (bind ?said (prefaced (as-reply-to ?reply ?line) ?line))
           (maintain-intent {@self intent {@self SAY ?said ?speaker}}))))
     (try
       (role ?speaker {?speaker SAY ?msg ? /past}:?line
@@ -71,44 +71,44 @@
 ; (answered ?line) - @self has said a line answering ?line, as the log of the talk it was said in has it: a
 ; reply to it that asks nothing back.
 (define-func answered (?line)
-  (bind @false ?answered)
-  (bind (said-in ?line) ?talk)
+  (bind ?answered @false)
+  (bind ?talk (said-in ?line))
   (if (substantial ?talk)
       (then (for-each ?said (bb-public-read-keys ?talk bbk-line)
               (if (and (eq ?said.subject @self) (eq (replied-line ?said) ?line) (not (matches ?said.target (qs ?..))))
-                  (then (bind @true ?answered) (break))))))
+                  (then (bind ?answered @true) (break))))))
   ?answered)
 
 ; (reply-intended ?line ?respond) - @self intends an answer to the line ?line that the respond ?respond did
 ; not draft.
 (define-func reply-intended (?line ?respond)
-  (bind @false ?intended)
+  (bind ?intended @false)
   (for-each ?intent (every <intends-to-say @self ? ?line.subject>:@o)
-    (bind ?intent.target ?said)
+    (bind ?said ?intent.target)
     (if (and (eq (replied-to ?said.target) ?line) (not (matches ?said.target (qs ?..)))
              (not (has-cause ?intent ?respond)))
-        (then (bind @true ?intended) (break))))
+        (then (bind ?intended @true) (break))))
   ?intended)
 
 ; (reply-settled ?speaker ?line) - @self has responded to ?speaker's line ?line: its record no longer
 ; says a reply is owed.
 (define-func reply-settled (?speaker ?line)
-  (bind (said-in ?line) ?talk)
+  (bind ?talk (said-in ?line))
   (if (and (substantial ?talk) (substantial (bb-public-read-rec ?talk bbk-line ?line /reply)))
       (then (bb-public-write-rec ?talk bbk-line ?line /(reply @nothing)))))
 
 ; (replied-out-of-order ?line) - @self has already replied to a line said after ?line in the talk
 ; ?line was said in: a reply to ?line now comes out of the order the lines were said in.
 (define-func replied-out-of-order (?line)
-  (bind @false ?past)
-  (bind @false ?out)
-  (bind (said-in ?line) ?talk)
+  (bind ?past @false)
+  (bind ?out @false)
+  (bind ?talk (said-in ?line))
   (if (substantial ?talk)
       (then
         (for-each ?later (bb-public-read-keys ?talk bbk-line)
-          (cond (case (eq ?later ?line) (bind @true ?past))
+          (cond (case (eq ?later ?line) (bind ?past @true))
                 (case (and ?past (neq ?later.subject @self) (replied @self ?later))
-                      (bind @true ?out) (break))))))
+                      (bind ?out @true) (break))))))
   ?out)
 
 ; (prefaced ?reply ?line) - the reply ?reply to the line ?line, as it is said: out of order
@@ -122,7 +122,7 @@
 
 ; (reply-to ?line ?speaker) - the response @self gives ?speaker's heard line ?line, or @nothing.
 (define-func reply-to (?line ?speaker)
-  (bind ?line.target ?msg)
+  (bind ?msg ?line.target)
   (switch (line-kind ?line)
     (on question (answer-to ?msg ?speaker))
     (on flirtation (flirt-reply ?speaker))
@@ -140,7 +140,7 @@
 ; (smalltalk-reply ?talk) - what @self answers a remark with in ?talk: his own remark, building on
 ; it, or having none, agreement.
 (define-func smalltalk-reply (?talk)
-  (bind (smalltalk-line ?talk) ?remark)
+  (bind ?remark (smalltalk-line ?talk))
   (if (substantial ?remark)
       (then ?remark)
       (else (formulaic agree-response))))
@@ -155,7 +155,7 @@
 ; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: one line for every question
 ; it asks (answer-all), else its one question's answer (answer-one).
 (define-func answer-to (?qs ?partner)
-  (bind (msg-sentences ?qs) ?questions)
+  (bind ?questions (msg-sentences ?qs))
   (if (> (count ?questions) 1)
       (then (answer-all ?questions ?partner))
       (else (answer-one ?qs ?partner))))
@@ -164,24 +164,23 @@
 ; fact it asks; what he cannot answer with a fact is left unsaid, and when no question has one, the
 ; first's answer is the line ("I don't know").
 (define-func answer-all (?questions ?partner)
-  (bind (concat) ?facts)
-  (bind @nothing ?first)
+  (bind ?facts (concat))
+  (bind ?first @nothing)
   (for-each ?question ?questions
-    (bind (qs /utterable ?question) ?single)
-    (bind (answer-one ?single ?partner) ?answer)
-    (if (unsubstantial ?first) (then (bind ?answer ?first)))
+    (bind ?single (qs /utterable ?question))
+    (bind ?answer (answer-one ?single ?partner))
+    (if (unsubstantial ?first) (then (bind ?first ?answer)))
     (if (and (matches ?answer (msg ?..)) (not (matches ?answer (msg @unknown))))
-        (then (bind (concat ?facts (if (whole-facts ?answer)
-                                       (then (msg-sentences ?answer))
-                                       (else (said-content-relations ?answer ?single ?partner))))
-                    ?facts))))
+        (then (bind ?facts (concat ?facts (if (whole-facts ?answer)
+                                              (then (msg-sentences ?answer))
+                                              (else (said-content-relations ?answer ?single ?partner))))))))
   (if (> (count ?facts) 0)
       (then (set-msg-rider (with-sentences (msg /utterable /reply) ?facts) /(telling account)))
       (else ?first)))
 
 ; The reply of a man who holds what he was asked only by the asker's telling: what that was, ?told's first.
 (define-func only-told-reply (?told)
-  (bind (nth 0 ?told) ?otr-first)
+  (bind ?otr-first (nth 0 ?told))
   (formulaic /reply only-told-response ?otr-first))
 
 ; (answer-one ?qs ?partner) - what @self says to ?partner's question ?qs: its content evaluated in
@@ -194,19 +193,17 @@
 ; question read only as its words corrected (/(rewritten @true), the typo pass) is answered in full, saying
 ; which question it answers: "Thomas Baker killed him", never "Thomas Baker".
 (define-func answer-one (?qs ?partner)
-  (bind (eval-msg /output-unknown-on-fail ?qs ?partner) ?answer)
-  (bind (asked-in (msg-content ?qs ?partner)) ?searched)
-  (bind (flip (and (is-object ?answer) (is-content-relation ?searched)) (episodes-of ?searched) []) ?ao-rests-on)
-  (bind (and (eq (msg-rider ?qs /rewritten) @true) (substantial ?answer) (not (matches ?answer (msg ?..)))
-             (not (matches ?answer (formulaic ?..))))
-        ?ao-in-full)
-  (bind (flip ?ao-in-full (filled-answer (msg-content ?qs ?partner) ?answer) []) ?ao-filled)
-  (bind (> (count ?ao-filled) 0) ?ao-filled-any)
-  (bind (cond (case ?ao-filled-any (nth 0 ?ao-filled)) (else ?answer)) ?ao-said)
-  (bind (cond (case (and (is-content-relation ?searched) (matches ?searched.label name) (is-object ?searched.subject))
-                    ?searched.subject)
-              (else @nothing))
-        ?ao-named)
+  (bind ?answer (eval-msg /output-unknown-on-fail ?qs ?partner))
+  (bind ?searched (asked-in (msg-content ?qs ?partner)))
+  (bind ?ao-rests-on (flip (and (is-object ?answer) (is-content-relation ?searched)) (episodes-of ?searched) []))
+  (bind ?ao-in-full (and (eq (msg-rider ?qs /rewritten) @true) (substantial ?answer) (not (matches ?answer (msg ?..)))
+                         (not (matches ?answer (formulaic ?..)))))
+  (bind ?ao-filled (flip ?ao-in-full (filled-answer (msg-content ?qs ?partner) ?answer) []))
+  (bind ?ao-filled-any (> (count ?ao-filled) 0))
+  (bind ?ao-said (cond (case ?ao-filled-any (nth 0 ?ao-filled)) (else ?answer)))
+  (bind ?ao-named (cond (case (and (is-content-relation ?searched) (matches ?searched.label name) (is-object ?searched.subject))
+                              ?searched.subject)
+                        (else @nothing)))
   (cond
     (case (and (is-object ?ao-named) (is-name ?answer))
       (answer-as-sure (set-msg-rider (msg /utterable /reply ?ao-said) /(identifies ?ao-named ?answer)) ?qs ?partner))

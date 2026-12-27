@@ -13,7 +13,7 @@
                 -{@self CONVEY ?corpse /past}
                 (eq (bb-public-read ?corpse bbk-bearer) @self)
                 (select (score (month-number (learned-at {?corpse condition dead}))) (policy argmin))
-    (bind (learned-at {?corpse condition dead}) ?learned)
+    (bind ?learned (learned-at {?corpse condition dead}))
     (when (and (>= (months-since ?learned) 1) (< (months-since ?learned) 6)))
     (declare-utility obligation)
     (stable-or

@@ -8,7 +8,7 @@
 
 ; A home of ?creditor's that go-to can take @self to.
 (define-func has-reachable-home (?creditor)
-  (bind (substantial (any {?creditor home ?} (where (go-reachable @o.target)))) ?found)
+  (bind ?found (substantial (any {?creditor home ?} (where (go-reachable @o.target)))))
   ?found)
 
 (driver borrowing-driver

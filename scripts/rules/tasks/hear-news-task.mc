@@ -40,7 +40,7 @@
               (not (told-me-news ?friend))
               (unsubstantial (any {@self SAY (formulaic ask-back-response) ?friend /succ /(caused-by ?hear-news)})))
       (effects
-        (bind (ask-back ?asked) ?said)
+        (bind ?said (ask-back ?asked))
         (maintain-intent {@self intent {@self SAY ?said ?friend}})))))
 
 ; (awaited-news-line ?said ?asked) - ?said is the line whose answer a hear-news waits on: its "What is new?"

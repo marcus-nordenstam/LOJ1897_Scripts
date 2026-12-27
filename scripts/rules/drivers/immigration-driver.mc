@@ -56,7 +56,7 @@
           ;; (< ...) guard fires the (and ...) only below the threshold, so the (chance ...)
           ;; argument is strictly positive whenever it is rolled.
           (poll (< (population-pressure) k-homeostat-immigration-pressure))
-          (bind (population-pressure) ?pressure)
+          (bind ?pressure (population-pressure))
           (chance (* k-immigrant-admit-scale
                      (- k-homeostat-immigration-pressure ?pressure)))
 

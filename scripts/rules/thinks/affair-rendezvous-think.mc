@@ -74,7 +74,7 @@
 ;     ; the hotel is an org premises - the note names it by the org's name.
 ;     (if (and (chance 0.30) {?paramour home ?paramour_home}
 ;              {? workplace ?venue}: ?workplace
-;              (bind ?workplace.subject ?org)
+;              (bind ?org ?workplace.subject)
 ;              {?org name ?venue_name})
 ;         (then
 ;           (post-letter tryst-note
@@ -192,7 +192,7 @@
 ;     ; the theatre / pub is an org premises - the note names it by the org's name.
 ;     (if (and (chance 0.30) {?paramour home ?paramour_home}
 ;              {? workplace ?venue}: ?workplace
-;              (bind ?workplace.subject ?org)
+;              (bind ?org ?workplace.subject)
 ;              {?org name ?venue_name})
 ;         (then
 ;           (post-letter tryst-note

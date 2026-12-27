@@ -5,9 +5,9 @@
 
 ; (evidence-room) - where the law keeps its evidence boxes: a room of the level's police station.
 (define-func evidence-room ()
-  (bind @nothing ?evr-room)
+  (bind ?evr-room @nothing)
   (for-each ?evr-part (spatial (head (env-entities police-station)) rooms /env)
-    (if (is-a ?evr-part room) (then (bind ?evr-part ?evr-room))))
+    (if (is-a ?evr-part room) (then (bind ?evr-room ?evr-part))))
   ?evr-room)
 
 ; (open-report-case ?focus) - a report of the crime ?focus names is made, and with a player in the
@@ -30,29 +30,29 @@
 ; (crime-victim ?after) - the next man murdered after ?after (@nothing for the first), whose scene the player may
 ; come upon; @nothing past the last.
 (define-func /crime-victim crime-victim (?cv-after)
-  (bind @nothing ?cv-next)
-  (bind (unsubstantial ?cv-after) ?cv-passed)
+  (bind ?cv-next @nothing)
+  (bind ?cv-passed (unsubstantial ?cv-after))
   (for-each ?cv-man (env-entities human)
     (if (and ?cv-passed (murdered-body ?cv-man))
-        (then (bind ?cv-man ?cv-next) (break)))
-    (if (eq ?cv-man ?cv-after) (then (bind @true ?cv-passed))))
+        (then (bind ?cv-next ?cv-man) (break)))
+    (if (eq ?cv-man ?cv-after) (then (bind ?cv-passed @true))))
   ?cv-next)
 
 ; (crime-scene ?victim ?after) - the next thing the scene of the crime against ?victim must hold after ?after
 ; (@nothing for the first): the building he lies in, alone; out of doors his body, then each piece of its evidence.
 ; @nothing past the last.
 (define-func /crime-scene crime-scene (?cs-victim ?cs-after)
-  (bind (spatial ?cs-victim building /env) ?cs-building)
-  (bind (unsubstantial ?cs-after) ?cs-first)
-  (bind @nothing ?cs-next)
-  (cond (case (and (substantial ?cs-building) ?cs-first) (bind ?cs-building ?cs-next))
-        (case (substantial ?cs-building) (bind @nothing ?cs-next))
-        (case ?cs-first (bind ?cs-victim ?cs-next))
+  (bind ?cs-building (spatial ?cs-victim building /env))
+  (bind ?cs-first (unsubstantial ?cs-after))
+  (bind ?cs-next @nothing)
+  (cond (case (and (substantial ?cs-building) ?cs-first) (bind ?cs-next ?cs-building))
+        (case (substantial ?cs-building) (bind ?cs-next @nothing))
+        (case ?cs-first (bind ?cs-next ?cs-victim))
         (else
-          (bind (eq ?cs-after ?cs-victim) ?cs-passed)
+          (bind ?cs-passed (eq ?cs-after ?cs-victim))
           (for-each ?cs-thing (attr-values ?cs-victim crime-evidence)
-            (if ?cs-passed (then (bind ?cs-thing ?cs-next) (break)))
-            (if (eq ?cs-thing ?cs-after) (then (bind @true ?cs-passed))))))
+            (if ?cs-passed (then (bind ?cs-next ?cs-thing) (break)))
+            (if (eq ?cs-thing ?cs-after) (then (bind ?cs-passed @true))))))
   ?cs-next)
 
 ; (discover-crime ?victim) - the player comes upon the scene of the crime against ?victim: a case is opened of it,
@@ -67,9 +67,9 @@
 
 ; (found-place ?thing) - where ?thing is found lying: the road under it, else its building, else its town.
 (define-func found-place (?fpl-thing)
-  (bind (road-underfoot ?fpl-thing) ?fpl-place)
-  (if (unsubstantial ?fpl-place) (then (bind (spatial ?fpl-thing building /env) ?fpl-place)))
-  (if (unsubstantial ?fpl-place) (then (bind (spatial ?fpl-thing town /env) ?fpl-place)))
+  (bind ?fpl-place (road-underfoot ?fpl-thing))
+  (if (unsubstantial ?fpl-place) (then (bind ?fpl-place (spatial ?fpl-thing building /env))))
+  (if (unsubstantial ?fpl-place) (then (bind ?fpl-place (spatial ?fpl-thing town /env))))
   ?fpl-place)
 
 ; (stamp-find ?evidence ?lying) - ?evidence is found now, where ?lying lies, unless it was found before or is no
@@ -78,7 +78,7 @@
   (if (and (has-attr ?sf-evidence found-at) (unsubstantial (attr ?sf-evidence found-at)))
       (then
         (set-attr ?sf-evidence found-at (time seconds))
-        (bind (found-place ?sf-lying) ?sf-place)
+        (bind ?sf-place (found-place ?sf-lying))
         (if (substantial ?sf-place) (then (set-attr ?sf-evidence found-on ?sf-place))))))
 
 ; (file-evidence ?thing ?box) - ?thing is filed in the case's evidence box ?box, out of sight: found now, where it is,
@@ -118,21 +118,21 @@
 ; (evidence-filed ?box ?after) - the next thing filed in the evidence box ?box after ?after, @nothing for the
 ; first; @nothing past the last.
 (define-func /evidence evidence-filed (?ef-box ?ef-after)
-  (bind @nothing ?ef-next)
-  (bind (unsubstantial ?ef-after) ?ef-passed)
+  (bind ?ef-next @nothing)
+  (bind ?ef-passed (unsubstantial ?ef-after))
   (for-each ?ef-thing (spatial ?ef-box items /env)
-    (if ?ef-passed (then (bind ?ef-thing ?ef-next) (break)))
-    (if (eq ?ef-thing ?ef-after) (then (bind @true ?ef-passed))))
+    (if ?ef-passed (then (bind ?ef-next ?ef-thing) (break)))
+    (if (eq ?ef-thing ?ef-after) (then (bind ?ef-passed @true))))
   ?ef-next)
 
 ; (printed-man ?after) - the next man the police have printed after ?after, @nothing for the first; @nothing
 ; past the last.
 (define-func /printed printed-man (?pm-after)
-  (bind @nothing ?pm-next)
-  (bind (unsubstantial ?pm-after) ?pm-passed)
+  (bind ?pm-next @nothing)
+  (bind ?pm-passed (unsubstantial ?pm-after))
   (for-each ?pm-man (env-entities human)
-    (if (and ?pm-passed (substantial (attr ?pm-man printed-at))) (then (bind ?pm-man ?pm-next) (break)))
-    (if (eq ?pm-man ?pm-after) (then (bind @true ?pm-passed))))
+    (if (and ?pm-passed (substantial (attr ?pm-man printed-at))) (then (bind ?pm-next ?pm-man) (break)))
+    (if (eq ?pm-man ?pm-after) (then (bind ?pm-passed @true))))
   ?pm-next)
 
 ; (lift-source ?thing) and (lift-index ?thing) - the thing a lift's print was lifted from and its place among
@@ -168,12 +168,12 @@
 ; (coroner-hour ?body) - the instant the clock hour ?body died in began, so the death lies anywhere in the
 ; hour the coroner names; @nothing for a living man.
 (define-func /coroner-hour coroner-hour (?ch-body)
-  (bind @nothing ?ch-hour)
+  (bind ?ch-hour @nothing)
   (if (not (alive ?ch-body))
       (then
-        (bind (attr-timestamp ?ch-body condition) ?ch-died)
+        (bind ?ch-died (attr-timestamp ?ch-body condition))
         (if (substantial ?ch-died)
-            (then (bind (- ?ch-died (+ (seconds (minute ?ch-died) min) (second ?ch-died))) ?ch-hour)))))
+            (then (bind ?ch-hour (- ?ch-died (+ (seconds (minute ?ch-died) min) (second ?ch-died))))))))
   ?ch-hour)
 
 ; (coroner-place ?body) - where ?body lies: the road under him, else his building, else his town; @nothing
@@ -185,40 +185,40 @@
 ; (coroner-weapon ?body) - the weapon left in ?body: the first thing a part of him grips that can have caused
 ; his death; @nothing for a living man, or when no such thing is in him.
 (define-func /coroner-weapon coroner-weapon (?cw-body)
-  (bind @nothing ?cw-weapon)
-  (bind (coroner-cause ?cw-body) ?cw-cause)
+  (bind ?cw-weapon @nothing)
+  (bind ?cw-cause (coroner-cause ?cw-body))
   (if (substantial ?cw-cause)
       (then
         (for-each ?cw-thing (spatial ?cw-body hold /env)
           (if (means-fits ?cw-cause ?cw-thing)
-              (then (bind ?cw-thing ?cw-weapon) (break))))))
+              (then (bind ?cw-weapon ?cw-thing) (break))))))
   ?cw-weapon)
 
 ; (means-fits ?cause ?thing) - ?thing, a thing or a man, can have caused a death of the kind ?cause by a row of
 ; cause-means.
 (define-func /means-fits means-fits (?mf-cause ?mf-thing)
-  (bind @false ?mf-fits)
+  (bind ?mf-fits @false)
   (for-each-row cause-means /(cause ?mf-row-cause) /(means ?mf-row-means)
     (if (and (is-a ?mf-cause ?mf-row-cause) (means-is ?mf-thing ?mf-row-means))
-        (then (bind @true ?mf-fits) (break))))
+        (then (bind ?mf-fits @true) (break))))
   ?mf-fits)
 
 ; (act-fits ?cause ?act) - a deed of the label ?act, done to a man, can have caused a death of the kind ?cause by a row
 ; of cause-acts: a beating is no drowning.
 (define-func /act-fits act-fits (?af-cause ?af-act)
-  (bind @false ?af-fits)
+  (bind ?af-fits @false)
   (for-each-row cause-acts /(cause ?af-row-cause) /(act ?af-row-act)
     (if (and (is-a ?af-cause ?af-row-cause) (eq ?af-act ?af-row-act))
-        (then (bind @true ?af-fits) (break))))
+        (then (bind ?af-fits @true) (break))))
   ?af-fits)
 
 ; (act-cause ?act) - the kind of violence a deed of the label ?act kills by: its row of cause-acts; @nothing for a
 ; deed of none.
 (define-func act-cause (?ac-act)
-  (bind @nothing ?ac-cause)
+  (bind ?ac-cause @nothing)
   (for-each-row cause-acts /(cause ?ac-row-cause) /(act ?ac-row-act)
     (if (eq ?ac-act ?ac-row-act)
-        (then (bind ?ac-row-cause ?ac-cause) (break))))
+        (then (bind ?ac-cause ?ac-row-cause) (break))))
   ?ac-cause)
 
 ; (means-is ?thing ?means) - ?thing is of the kind ?means names, or carries the flag it names.
@@ -249,17 +249,17 @@
 ; writer @i, its reader @you; @nothing past the last, and for a thing with nothing written on it. A steamer ticket
 ; claims its passenger is leaving.
 (define-func /document-claim document-claim (?dcl-document ?dcl-index)
-  (bind @nothing ?dcl-claim)
+  (bind ?dcl-claim @nothing)
   (if (and (has-attr ?dcl-document writing) (substantial (attr ?dcl-document writing)))
       (then
-        (bind (attr ?dcl-document writing) ?dcl-said)
+        (bind ?dcl-said (attr ?dcl-document writing))
         (cond (case (is-a ?dcl-document ferry-ticket)
-                (if (= ?dcl-index 0) (then (bind (ticket-claim ?dcl-said) ?dcl-claim))))
+                (if (= ?dcl-index 0) (then (bind ?dcl-claim (ticket-claim ?dcl-said)))))
               (else
-                (bind 0 ?dcl-at)
+                (bind ?dcl-at 0)
                 (for-each ?dcl-part (msg-payload ?dcl-said)
-                  (if (= ?dcl-at ?dcl-index) (then (bind ?dcl-part ?dcl-claim) (break)))
-                  (bind (+ ?dcl-at 1) ?dcl-at))))))
+                  (if (= ?dcl-at ?dcl-index) (then (bind ?dcl-claim ?dcl-part) (break)))
+                  (bind ?dcl-at (+ ?dcl-at 1)))))))
   ?dcl-claim)
 
 ; (ticket-claim ?said) - what a steamer ticket written ?said claims: its passenger is leaving.
@@ -282,10 +282,10 @@
 ; (founds-motive ?label) - a claim of ?label can found a motive: it is a motivation, or an act that leaves a
 ; feeling held in someone it is done to, done by or seen by (the reactions table).
 (define-func founds-motive (?fm-label)
-  (bind (has-flag ?fm-label motivation) ?fm-founds)
+  (bind ?fm-founds (has-flag ?fm-label motivation))
   (for-each-row reactions /(category ?fm-category) /(course ?fm-course)
     (if (and (eq ?fm-course held) (construed-as ?fm-label ?fm-category))
-        (then (bind @true ?fm-founds) (break))))
+        (then (bind ?fm-founds @true) (break))))
   ?fm-founds)
 
 ; (held-against-a-man ?target ?auxiliary) - a claim's motivation is held against a man, or against one it leaves
@@ -323,12 +323,12 @@
 ; backs it otherwise: the same motivation between them again, or a sign of it (motive-signs). @nothing when it does
 ; not bear on it.
 (define-func /motive-backs motive-backs (?mb-motive ?mb-holder ?mb-focus ?mb-label ?mb-subject ?mb-target ?mb-auxiliary)
-  (bind (between-men ?mb-subject ?mb-target ?mb-holder ?mb-focus) ?mb-between)
-  (bind (and ?mb-between (eq ?mb-label ?mb-motive)) ?mb-backs)
+  (bind ?mb-between (between-men ?mb-subject ?mb-target ?mb-holder ?mb-focus))
+  (bind ?mb-backs (and ?mb-between (eq ?mb-label ?mb-motive)))
   (for-each-row motive-signs /(motive ?mb-row-motive) /(label ?mb-row-label) /(whose ?mb-row-whose)
     (if (and (eq ?mb-row-motive ?mb-motive) (eq ?mb-row-label ?mb-label)
              (same-man ?mb-subject (flip (eq ?mb-row-whose focus) ?mb-focus ?mb-holder)))
-        (then (bind @true ?mb-backs) (break))))
+        (then (bind ?mb-backs @true) (break))))
   (cond (case ?mb-backs @true)
         (case (and ?mb-between (has-flag ?mb-label motivation)) ?mb-label)
         (else @nothing)))
@@ -344,30 +344,23 @@
 ; also the list of what is missing. An accused the board holds as no one it can name is a person unknown.
 (define-func /complaint complaint (?cp-accused ?cp-victim ?cp-cause ?cp-place ?cp-hour ?cp-means ?cp-means-tied
                                    ?cp-motive ?cp-root ?cp-opportunity)
-  (bind (flip (a-man ?cp-accused) ?cp-accused @unknown) ?cp-who)
-  (bind (cond (case (unsubstantial ?cp-hour) @nothing)
-              (else (clock-interval (date ?cp-hour) (clock (hour ?cp-hour) k-half-hour-minutes) k-half-hour-minutes)))
-        ?cp-when)
-  (bind (cond (case (and (is-object ?cp-place) (has-attr ?cp-place address)) (attr ?cp-place address)) (else @nothing))
-        ?cp-where)
-  (bind (cond (case (and (substantial ?cp-where) (substantial ?cp-when))
-                (formulaic complaint-charge ?cp-who ?cp-victim ?cp-when ?cp-where))
-              (else (formulaic complaint-charge ?cp-who ?cp-victim)))
-        ?cp-charge)
-  (bind (cond (case (substantial ?cp-cause) (formulaic complaint-cause ?cp-victim ?cp-cause))
-              (else (formulaic complaint-no-cause)))
-        ?cp-death)
-  (bind (cond (case (unsubstantial ?cp-means) (formulaic complaint-no-means))
-              (case ?cp-means-tied (formulaic complaint-means ?cp-who ?cp-means))
-              (else (formulaic complaint-untied-means ?cp-who ?cp-means)))
-        ?cp-with)
-  (bind (cond (case ?cp-opportunity (formulaic complaint-opportunity ?cp-who))
-              (else (formulaic complaint-no-opportunity)))
-        ?cp-there)
-  (bind (cond (case (unsubstantial ?cp-motive) (formulaic complaint-no-motive))
-              (case (substantial ?cp-root) (formulaic complaint-motive ?cp-who ?cp-victim ?cp-motive ?cp-root))
-              (else (formulaic complaint-motive ?cp-who ?cp-victim ?cp-motive)))
-        ?cp-why)
+  (bind ?cp-who (flip (a-man ?cp-accused) ?cp-accused @unknown))
+  (bind ?cp-when (cond (case (unsubstantial ?cp-hour) @nothing)
+                       (else (clock-interval (date ?cp-hour) (clock (hour ?cp-hour) k-half-hour-minutes) k-half-hour-minutes))))
+  (bind ?cp-where (cond (case (and (is-object ?cp-place) (has-attr ?cp-place address)) (attr ?cp-place address)) (else @nothing)))
+  (bind ?cp-charge (cond (case (and (substantial ?cp-where) (substantial ?cp-when))
+                           (formulaic complaint-charge ?cp-who ?cp-victim ?cp-when ?cp-where))
+                         (else (formulaic complaint-charge ?cp-who ?cp-victim))))
+  (bind ?cp-death (cond (case (substantial ?cp-cause) (formulaic complaint-cause ?cp-victim ?cp-cause))
+                        (else (formulaic complaint-no-cause))))
+  (bind ?cp-with (cond (case (unsubstantial ?cp-means) (formulaic complaint-no-means))
+                       (case ?cp-means-tied (formulaic complaint-means ?cp-who ?cp-means))
+                       (else (formulaic complaint-untied-means ?cp-who ?cp-means))))
+  (bind ?cp-there (cond (case ?cp-opportunity (formulaic complaint-opportunity ?cp-who))
+                        (else (formulaic complaint-no-opportunity))))
+  (bind ?cp-why (cond (case (unsubstantial ?cp-motive) (formulaic complaint-no-motive))
+                      (case (substantial ?cp-root) (formulaic complaint-motive ?cp-who ?cp-victim ?cp-motive ?cp-root))
+                      (else (formulaic complaint-motive ?cp-who ?cp-victim ?cp-motive))))
   [?cp-charge ?cp-death ?cp-with ?cp-there ?cp-why])
 
 ; THE WARRANT. (grant-warrant ?holder ?accused ?victim) - a warrant to arrest ?accused on the charge the crime against
@@ -390,14 +383,14 @@
 ; (warrant-for ?holder ?man) - the name of the dead man whose murder a warrant ?holder carries is to arrest ?man for,
 ; the warrant naming ?man by his name; @nothing for none.
 (define-func /warrant-for warrant-for (?wf-holder ?wf-man)
-  (bind @nothing ?wf-victim)
-  (bind (cond (case (has-attr ?wf-man name) (attr ?wf-man name)) (else @nothing)) ?wf-name)
+  (bind ?wf-victim @nothing)
+  (bind ?wf-name (cond (case (has-attr ?wf-man name) (attr ?wf-man name)) (else @nothing)))
   (for-each ?wf-thing (spatial ?wf-holder grip /env)
     (if (and (substantial ?wf-name) (is-a ?wf-thing arrest-warrant) (has-attr ?wf-thing writing)
              (substantial (attr ?wf-thing writing))
              (doc-table-match (attr ?wf-thing writing) arrest-warrant-doc-table /(accused ?wf-accused) /(victim ?wf-dead))
              (eq ?wf-accused ?wf-name))
-        (then (bind ?wf-dead ?wf-victim) (break))))
+        (then (bind ?wf-victim ?wf-dead) (break))))
   ?wf-victim)
 
 ; (written-name ?who) - ?who as a paper names him: a name itself, else the name he bears.

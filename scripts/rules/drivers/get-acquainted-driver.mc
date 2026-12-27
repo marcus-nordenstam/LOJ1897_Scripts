@@ -39,8 +39,8 @@
 ; (awaiting-acquaintance) - a man @self set out to get to know within k-acquaint-retry-days turned
 ; him down for what he had going, and @self holds him busy still (holds-busy, funcs/talk.mc).
 (define-func awaiting-acquaintance ()
-  (bind (substantial (any {@self get-acquainted ? /past} (where (and (bb-any @o.target bbk-acquaint-tried)
-             (holds-busy @o.target))))) ?awaiting)
+  (bind ?awaiting (substantial (any {@self get-acquainted ? /past} (where (and (bb-any @o.target bbk-acquaint-tried)
+                       (holds-busy @o.target))))))
   ?awaiting)
 
 ; How long a get-acquainted that failed keeps @self from trying the man again.
@@ -49,5 +49,5 @@
 ; (acquaint-failed-today ?other) - a get-acquainted of @self's with ?other failed within
 ; k-acquaint-retry-days.
 (define-func acquaint-failed-today (?other)
-  (bind (bb-read ?other bbk-acquaint-tried) ?tried)
+  (bind ?tried (bb-read ?other bbk-acquaint-tried))
   (and (is-belief ?tried) (matches ?tried {@self get-acquainted ?other /fail /ever})))

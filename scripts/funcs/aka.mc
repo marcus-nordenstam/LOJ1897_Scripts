@@ -17,7 +17,7 @@
 (define-func link-by-report (?object)
   (if (unsubstantial (any {?object face|aka ? /maybe}))
       (then
-        (bind (reported-as ?object) ?man)
+        (bind ?man (reported-as ?object))
         (if (is-object ?man)
             (then (begin-belief {?object aka ?man /likely}))))))
 
@@ -25,8 +25,8 @@
 ; values both are held to have refutes it, and enough agree. Three make it maybe that they are one man;
 ; four or more make it likely, but only when he alone fits - of several, each stays maybe.
 (define-func link-by-comparison (?object)
-  (bind (identity-candidates ?object k-aka-agreements-maybe) ?candidates)
-  (bind (= (count ?candidates) 1) ?alone)
+  (bind ?candidates (identity-candidates ?object k-aka-agreements-maybe))
+  (bind ?alone (= (count ?candidates) 1))
   (for-each ?man ?candidates
     (if (unlinked ?object ?man)
         (then
@@ -43,22 +43,22 @@
 ; only one of that name, or a fuller one, in the reporter's circle; of several there, the only one
 ; standing in every bond ?object does. @nothing when that is not clear.
 (define-func reported-as (?object)
-  (bind (reporter ?object) ?reporter)
-  (bind @nothing ?found)
-  (bind 0 ?count)
-  (bind @nothing ?alike)
-  (bind 0 ?alike-count)
+  (bind ?reporter (reporter ?object))
+  (bind ?found @nothing)
+  (bind ?count 0)
+  (bind ?alike @nothing)
+  (bind ?alike-count 0)
   (if (is-object ?reporter)
       (then
         (for-each ?candidate (namesakes ?object)
           (if (is-in-circle ?candidate ?reporter)
               (then
-                (bind ?candidate ?found)
-                (bind (+ ?count 1) ?count)
+                (bind ?found ?candidate)
+                (bind ?count (+ ?count 1))
                 (if (ties-alike ?object ?candidate)
                     (then
-                      (bind ?candidate ?alike)
-                      (bind (+ ?alike-count 1) ?alike-count))))))))
+                      (bind ?alike ?candidate)
+                      (bind ?alike-count (+ ?alike-count 1)))))))))
   (cond (case (= ?count 1) ?found)
         (case (= ?alike-count 1) ?alike)
         (else @nothing)))

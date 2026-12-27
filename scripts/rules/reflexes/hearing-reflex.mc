@@ -74,18 +74,18 @@
 (define-func fear-discovery (?crime ?audience)
   (if (substantial ?crime)
       (then
-        (bind (min (/ (act-severity ?crime) k-gravest-wrong-severity) 1.0) ?gravity)
-        (bind (cornered-share [?crime] ?audience) ?cornered)
-        (bind (+ k-uncornered-fear-share (* (- 1.0 k-uncornered-fear-share) ?cornered)) ?cornering)
+        (bind ?gravity (min (/ (act-severity ?crime) k-gravest-wrong-severity) 1.0))
+        (bind ?cornered (cornered-share [?crime] ?audience))
+        (bind ?cornering (+ k-uncornered-fear-share (* (- 1.0 k-uncornered-fear-share) ?cornered)))
         (feel fear ?crime (* k-discovery-fear-weight ?gravity ?cornering) @false k-discovery-fear-hours
               @nothing @nothing @nothing))))
 
 ; (pressed-crime ?line) - the gravest crime of @self's the line ?line presses him on (pressed-by,
 ; funcs/links.mc), or @nothing.
 (define-func pressed-crime (?line)
-  (bind @nothing ?pressed)
+  (bind ?pressed @nothing)
   (for-each ?crime (crimes-done)
-    (if (pressed-by ?line ?crime) (then (bind (graver-crime ?pressed ?crime) ?pressed))))
+    (if (pressed-by ?line ?crime) (then (bind ?pressed (graver-crime ?pressed ?crime)))))
   ?pressed)
 
 ; (feel-told ?teller ?SAY) - what the statement ?SAY ?teller said to @self makes him feel.
@@ -102,7 +102,7 @@
 ; him over ?cause: as he hears the line (@nothing, the telling the reflex construes), or as he hears it
 ; again once he knows what its speaker meant (rehear-line, the line itself).
 (define-func feel-news (?SAY ?cause)
-  (bind (told-fact ?SAY) ?fact)
+  (bind ?fact (told-fact ?SAY))
   (if (and (is-belief ?fact) (not (knew-of ?fact ?SAY)))
       (then (feel surprise ?fact (* k-news-surprise-weight (news-weight ?fact)) @false k-surprise-hours
                   @nothing ?cause @nothing))))
@@ -119,10 +119,10 @@
 ; (news-weight ?fact) - how much the fact ?fact is news to @self, 0..1: in full when it tells a misfortune
 ; or a crime, else as closely he is tied to whom it is of (bond-share), when he is close to him.
 (define-func news-weight (?fact)
-  (bind (flip (or (misfortune ?fact) (crime-act ?fact)) 1.0 0.0) ?weight)
+  (bind ?weight (flip (or (misfortune ?fact) (crime-act ?fact)) 1.0 0.0))
   (for-each ?about [?fact.subject ?fact.target]
     (if (and (is-object ?about) (neq ?about @self))
         (then
-          (bind (bond-share @self ?about) ?tie)
-          (if (>= ?tie k-news-tie-share) (then (bind (max ?weight ?tie) ?weight))))))
+          (bind ?tie (bond-share @self ?about))
+          (if (>= ?tie k-news-tie-share) (then (bind ?weight (max ?weight ?tie)))))))
   ?weight)

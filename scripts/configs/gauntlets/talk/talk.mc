@@ -5,10 +5,10 @@
 ; building too, and has none.
 
 (define-func talk-first-home ()
-  (bind @nothing ?home)
+  (bind ?home @nothing)
   (for-each ?house (env-entities residential-building)
     (head (spatial ?house parts unit /env)): ?unit
-    (if (substantial ?unit) (then (bind ?unit ?home) (break))))
+    (if (substantial ?unit) (then (bind ?home ?unit) (break))))
   (check (substantial ?home))
   ?home)
 
@@ -19,14 +19,14 @@
 ; (talk-far-home ?near) - the residential unit farthest from ?near: the unpresented group's
 ; home, out of the presented group's bubble and earshot.
 (define-func talk-far-home (?near)
-  (bind @nothing ?far)
-  (bind 0.0 ?far-m)
+  (bind ?far @nothing)
+  (bind ?far-m 0.0)
   (for-each ?house (env-entities residential-building)
     (head (spatial ?house parts unit /env)): ?unit
     (if (substantial ?unit)
         (then
           (distance (spatial ?unit bounds /env) (spatial ?near bounds /env)): ?unit-m
-          (if (> ?unit-m ?far-m) (then (bind ?unit ?far) (bind ?unit-m ?far-m))))))
+          (if (> ?unit-m ?far-m) (then (bind ?far ?unit) (bind ?far-m ?unit-m))))))
   (check (> ?far-m k-talk-apart-m))
   ?far)
 
@@ -75,9 +75,9 @@
 ; (replied-by-me ?line) - in a mind: @self said a line replying to the line ?line, as his own memory of
 ; his lines carries it (its reply-to rider), so it holds after the talk's log is gone.
 (define-func replied-by-me (?line)
-  (bind @false ?replied)
+  (bind ?replied @false)
   (for-each ?said (every {@self SAY ? ? /past})
-    (if (eq (replied-to ?said.target) ?line) (then (bind @true ?replied) (break))))
+    (if (eq (replied-to ?said.target) ?line) (then (bind ?replied @true) (break))))
   ?replied)
 
 ; (is-life-aim-known ?other) - in a mind: @self knows what ?other wants her life to amount to.
@@ -92,7 +92,7 @@
 ; (had-life-aim-answer ?asker ?other) - ?asker had his answer from ?other about what ?other wants of life.
 (define-func had-life-aim-answer (?asker ?other)
   (enter-mind ?asker)
-  (bind (is-life-aim-answered (debug-to-mind ?other)) ?answered)
+  (bind ?answered (is-life-aim-answered (debug-to-mind ?other)))
   (exit-mind)
   ?answered)
 
@@ -105,16 +105,16 @@
 ; from both of its lines. A jump-clock line lasts exactly one second, so two that overlap end in
 ; the same second.
 (define-func spoken-over ()
-  (bind 0 ?pairs)
-  (bind (every {? SAY ? @self /past}) ?lines)
+  (bind ?pairs 0)
+  (bind ?lines (every {? SAY ? @self /past}))
   (for-each ?first-line ?lines
-    (bind ?first-line.subject ?first-speaker)
-    (bind (elapsed /seconds ?first-line) ?first-end)
+    (bind ?first-speaker ?first-line.subject)
+    (bind ?first-end (elapsed /seconds ?first-line))
     (for-each ?second-line ?lines
-      (bind ?second-line.subject ?second-speaker)
-      (bind (elapsed /seconds ?second-line) ?second-end)
+      (bind ?second-speaker ?second-line.subject)
+      (bind ?second-end (elapsed /seconds ?second-line))
       (if (and (neq ?first-speaker ?second-speaker) (= ?first-end ?second-end))
-          (then (bind (+ ?pairs 1) ?pairs)))))
+          (then (bind ?pairs (+ ?pairs 1))))))
   ?pairs)
 
 ; (talk-befriend ?a ?b) - ?a and ?b are friends, each in his own mind.
@@ -153,15 +153,15 @@
 ; away, gave his account of what drew him.
 (define-func left-talk (?who)
   (enter-mind ?who)
-  (bind (substantial (any {@self SAY (formulaic leave-taking ?..) ? /past})) ?left)
+  (bind ?left (substantial (any {@self SAY (formulaic leave-taking ?..) ? /past})))
   (exit-mind)
   ?left)
 
 ; (knows-talk-with ?a ?b) - in a mind: @self knows a talk he took part in that ?a and ?b took part in too.
 (define-func knows-talk-with (?a ?b)
-  (bind @false ?found)
+  (bind ?found @false)
   (for-each ?part (every {? participant @self /ever})
-    (bind ?part.subject ?talk)
+    (bind ?talk ?part.subject)
     (if (and (substantial (any {?talk participant ?a /ever})) (substantial (any {?talk participant ?b /ever})))
-        (then (bind @true ?found) (break))))
+        (then (bind ?found @true) (break))))
   ?found)

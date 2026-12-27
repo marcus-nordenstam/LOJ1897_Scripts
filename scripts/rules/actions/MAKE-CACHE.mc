@@ -22,7 +22,7 @@
   (motor body-motor)
   (duration 0)
   (effects
-    (bind 0 ?made)
+    (bind ?made 0)
     (spatial ?building rooms /env): ?rooms
     ; Tier 1 - claim the home's built-in secret chamber.
     (for-each ?room ?rooms
@@ -33,7 +33,7 @@
               (observe /hidden ?room)
               (observe ?chamber): ?known
               (begin-belief {@self hiding-spot ?known})
-              (bind 1 ?made)))))
+              (bind ?made 1)))))
     ; Tier 2 - a cavity behind a painting.
     (for-each ?room ?rooms
       (for-each ?painting (spatial ?room contents painting /env)
@@ -43,7 +43,7 @@
               (observe /hidden ?painting)
               (observe ?cache): ?known
               (begin-belief {@self hiding-spot ?known})
-              (bind 1 ?made)))))
+              (bind ?made 1)))))
     ; Tier 3 - a false lining in a jewelry box.
     (for-each ?room ?rooms
       (for-each ?box (spatial ?room contents jewelry-box /env)
@@ -53,7 +53,7 @@
               (observe /hidden ?box)
               (observe ?cache): ?known
               (begin-belief {@self hiding-spot ?known})
-              (bind 1 ?made)))))
+              (bind ?made 1)))))
     ; Tier 4 - a hollowed-out book.
     (for-each ?room ?rooms
       (for-each ?book (spatial ?room contents book /env)
@@ -63,7 +63,7 @@
               (observe /hidden ?book)
               (observe ?cache): ?known
               (begin-belief {@self hiding-spot ?known})
-              (bind 1 ?made)))))
+              (bind ?made 1)))))
     ; Tier 5 - the always-available loose floorboard in the bedroom. The bedroom
     ; walk plus the hiding-spot guard carves exactly one, same as the tiers above.
     (for-each ?bedroom (spatial ?building rooms bedroom /env)
@@ -73,5 +73,5 @@
               (observe /hidden ?bedroom)
               (observe ?cache): ?known
               (begin-belief {@self hiding-spot ?known})
-              (bind 1 ?made))))
+              (bind ?made 1))))
     (set-outcome ?MAKE-CACHE /succ)))

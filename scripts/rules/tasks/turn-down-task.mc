@@ -21,7 +21,7 @@
       (stage
         (belief (is-belief (answered-line ?partner)))
         (effects
-          (bind (as-reply-to ?msg (answered-line ?partner)) ?refusal)
+          (bind ?refusal (as-reply-to ?msg (answered-line ?partner)))
           (maintain-intent {@self intent {@self SAY ?refusal ?partner}})))
       (stage
         (effects

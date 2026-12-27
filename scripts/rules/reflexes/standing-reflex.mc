@@ -99,8 +99,8 @@
   (any /most-substantial {@self prestige ?my-prestige=-1.0})
   (any /most-substantial {?other wealth ?their-wealth=-1.0})
   (any /most-substantial {@self wealth ?my-wealth=-1.0})
-  (bind (flip (and (>= ?their-prestige 0.0) (>= ?my-prestige 0.0)) 1.0 0.0) ?np)
-  (bind (flip (and (>= ?their-wealth 0.0) (>= ?my-wealth 0.0)) 1.0 0.0) ?nw)
+  (bind ?np (flip (and (>= ?their-prestige 0.0) (>= ?my-prestige 0.0)) 1.0 0.0))
+  (bind ?nw (flip (and (>= ?their-wealth 0.0) (>= ?my-wealth 0.0)) 1.0 0.0))
   (flip (> (+ ?np ?nw) 0.0)
         (/ (+ (* ?np (- ?their-prestige ?my-prestige)) (* ?nw (- ?their-wealth ?my-wealth)))
            (+ ?np ?nw))
@@ -119,8 +119,8 @@
   (if (and (substantial ?theirs)
            (table-match conduct-stance dim ?dim esteem ?we warmth ?ww trust ?wt))
       (then
-        (bind (+ k-caring-base (band-virtue @self ?dim 0.5)) ?caring)
-        (bind (* k-standing-felt-scale (* ?caring (* (- ?theirs 0.5) 2.0))) ?pull)
+        (bind ?caring (+ k-caring-base (band-virtue @self ?dim 0.5)))
+        (bind ?pull (* k-standing-felt-scale (* ?caring (* (- ?theirs 0.5) 2.0))))
         (feel-stance ?other esteem (* ?we ?pull) ?cause)
         (feel-stance ?other warmth (* ?ww ?pull) ?cause)
         (feel-stance ?other trust (* ?wt ?pull) ?cause))))
@@ -139,7 +139,7 @@
 
 ; A fortune above @self's own, felt as envy and on esteem.
 (define-func feel-fortune (?other ?cause)
-  (bind (fortune-gap ?other) ?gap)
+  (bind ?gap (fortune-gap ?other))
   (if (> ?gap k-envy-gap-min)
       (then
         (feel-stance ?other esteem (* k-standing-felt-scale (- 0.0 (* k-envy-esteem ?gap))) ?cause)
@@ -147,25 +147,25 @@
 
 ; The company he keeps: his friendship with a man @self dislikes, felt on warmth.
 (define-func feel-company (?other ?companion ?cause)
-  (bind (min (stance ?companion warmth) 0.0) ?ill)
+  (bind ?ill (min (stance ?companion warmth) 0.0))
   (if (< ?ill 0.0)
       (then (feel-stance ?other warmth (* k-standing-felt-scale (* k-transitive-warmth ?ill)) ?cause))))
 
 ; Does @self's orientation draw him to ?other's sex? An unknown orientation reads as the common one.
 (define-func drawn-to (?same-sex)
   (any /most-substantial {@self sexual-orient ?orient=@nothing})
-  (bind (flip (substantial ?orient) ?orient hetero) ?orient)
+  (bind ?orient (flip (substantial ?orient) ?orient hetero))
   (flip (table-match orientation-draw orient ?orient same-sex ?same opposite-sex ?opposite)
         (= (flip ?same-sex ?same ?opposite) 1)
         @false))
 
 (define-func feel-attraction (?other ?cause)
-  (bind (birth-family-of @self) ?born-in)
+  (bind ?born-in (birth-family-of @self))
   (any /most-substantial {@self gender ?my-sex=@nothing})
   (any /most-substantial {?other gender ?their-sex=@nothing})
   (any /most-substantial {@self age ?age=-1})
-  (bind (+ /float ?age 0) ?my-age)
-  (bind (known-age ?other) ?their-age)
+  (bind ?my-age (+ /float ?age 0))
+  (bind ?their-age (known-age ?other))
   (if (and (substantial ?my-sex) (substantial ?their-sex)
            (drawn-to (= ?my-sex ?their-sex))
            -{@self parent|child|stepparent|stepchild ?other}
@@ -176,10 +176,10 @@
       (then
         (any /most-substantial {?other attractiveness ?their-looks=-1.0})
         (any /most-substantial {?other prestige ?their-prestige=-1.0})
-        (bind (+ (* ?w-looks (max ?their-looks 0.0))
-                 (* ?w-status (max ?their-prestige 0.0))) ?value)
+        (bind ?value (+ (* ?w-looks (max ?their-looks 0.0))
+                        (* ?w-status (max ?their-prestige 0.0))))
         (if (and (>= ?my-age 0.0) (>= ?their-age 0.0))
-            (then (bind (- ?value (* k-age-gap-penalty (/ (difference ?my-age ?their-age) 10.0))) ?value)))
+            (then (bind ?value (- ?value (* k-age-gap-penalty (/ (difference ?my-age ?their-age) 10.0))))))
         (if (> ?value 0.0)
             (then
               (feel-stance ?other attraction (* ?value k-attraction-felt-scale) ?cause)

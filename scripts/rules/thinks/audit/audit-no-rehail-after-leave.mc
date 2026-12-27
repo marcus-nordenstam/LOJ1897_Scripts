@@ -5,12 +5,12 @@
 ; (line-to-after ?partner ?parting) - @self means to say a line to ?partner that he came to mean since their
 ; parting ?parting.
 (define-func line-to-after (?partner ?parting)
-  (bind (substantial (any <intends-to-say @self ? ?partner (where (happened-since @o ?parting))>:@o)) ?newer)
+  (bind ?newer (substantial (any <intends-to-say @self ? ?partner (where (happened-since @o ?parting))>:@o)))
   ?newer)
 
 (audit audit-no-rehail-after-leave
   (on-begin {@self hail ?partner}:?hail)
-  (bind (last-parting ?partner) ?parting)
+  (bind ?parting (last-parting ?partner))
   (belief (substantial ?parting) (not (hailed-by ?partner)) (not (line-to-after ?partner ?parting)))
   (effects
     (debug-print "talk-invariant I10 NO-REHAIL-AFTER-LEAVE: @self hails ?partner after they parted (?parting), for no line meant since")

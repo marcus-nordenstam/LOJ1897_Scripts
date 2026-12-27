@@ -13,7 +13,7 @@
       (role ?org {?job org ?org}
         (role ?wp {?org workplace ?wp}
           (belief (is-a (what-building ?wp) shop))
-          (bind (last-of <{@self STOCKTAKE /succ /ever}>:@o) ?last-stocktake)
+          (bind ?last-stocktake (last-of <{@self STOCKTAKE /succ /ever}>:@o))
           (when (>= (days-since ?last-stocktake) 1))
           (declare-utility duty)
           (effects (maintain-proposal {@self take-stock (what-building ?wp)})))))))

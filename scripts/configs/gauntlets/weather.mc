@@ -27,7 +27,7 @@
 
 ; (weather-held ?strength) - in a mind: @self has held that his region's fog is ?strength.
 (define-func weather-held (?strength)
-  (bind (spatial @self region) ?region)
+  (bind ?region (spatial @self region))
   (and (substantial ?region) (substantial (any {?region fog ?strength /ever}))))
 
 ; (weather-outdoors ?body) - ?body stands out of doors.
@@ -38,7 +38,7 @@
 ; where both stand now. Between two men indoors all of it; at a man in a lit room from out of doors a
 ; fifth; at a man out of doors a fifth or less, the daylight leaving its own share.
 (define-func weather-sight-law (?body)
-  (bind (sight-conditions ?body) ?left)
+  (bind ?left (sight-conditions ?body))
   (cond (case (weather-outdoors ?body) (and (> ?left 0.0) (<= ?left k-weather-fog-sight)))
         (case (weather-outdoors @self) (= ?left k-weather-fog-sight))
         (else (= ?left 1.0))))
@@ -46,11 +46,11 @@
 ; (weather-remarked ?speaker ?label) - in a mind: ?speaker made @self a smalltalk remark on the
 ; weather under ?label.
 (define-func weather-remarked (?speaker ?label)
-  (bind @false ?remarked)
+  (bind ?remarked @false)
   (for-each ?line (every {?speaker SAY (msg /smalltalk ?..) @self /past})
-    (bind (nth k-msg-first-content-field ?line.target) ?said)
+    (bind ?said (nth k-msg-first-content-field ?line.target))
     (if (and (is-content-relation ?said) (eq ?said.label ?label))
-        (then (bind @true ?remarked) (break))))
+        (then (bind ?remarked @true) (break))))
   ?remarked)
 
 (define-func weather-startup ()
@@ -98,9 +98,9 @@
   (setup-cast lodger): ?lodger
   (setup-cast cook): ?cook
   (enter-mind ?lodger)
-  (bind (weather-remarked (debug-to-mind ?cook) fog) ?lodger-remarked)
+  (bind ?lodger-remarked (weather-remarked (debug-to-mind ?cook) fog))
   (exit-mind)
   (enter-mind ?cook)
-  (bind (weather-remarked (debug-to-mind ?lodger) fog) ?cook-remarked)
+  (bind ?cook-remarked (weather-remarked (debug-to-mind ?lodger) fog))
   (exit-mind)
   (expect (or ?lodger-remarked ?cook-remarked) "weather: nobody remarked on the fog"))

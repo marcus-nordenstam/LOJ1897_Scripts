@@ -38,7 +38,7 @@
   (aspect labour)
   (on-begin {@self job ?job}:?held)
   (after-seconds 2592000)
-  (bind (/ (seconds-between (time seconds) (start-time ?held)) 86400.0) ?held-days)
+  (bind ?held-days (/ (seconds-between (time seconds) (start-time ?held)) 86400.0))
   (belief (>= (days-since-last-float <{@self work ? /succ}>:@o) ?held-days))
   (effects
     (debug-print "labour audit: @self has held ?job ?held-days days and concluded no day's work since")
@@ -53,13 +53,13 @@
   (on-begin {@self duty-to ?org recruit-staff}:?duty-to)
   (every-seconds 86400)
   (effects
-    (bind 0 ?offers)
-    (bind 0 ?open)
+    (bind ?offers 0)
+    (bind ?open 0)
     (for-each ?job-of-org (every {? org ?org})
-      (bind ?job-of-org.subject ?j)
+      (bind ?j ?job-of-org.subject)
       (if (and {?j job-id ?} -{? job ?j})
-          (then (bind (+ ?open 1) ?open)
-                (if {?j offered-to ?} (then (bind (+ ?offers 1) ?offers))))))
+          (then (bind ?open (+ ?open 1))
+                (if {?j offered-to ?} (then (bind ?offers (+ ?offers 1)))))))
     (debug-print "labour audit: offers outstanding ?offers against open seats ?open")
     (expect (<= ?offers ?open) "labour: more offers outstanding than open seats")))
 

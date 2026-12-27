@@ -7,16 +7,16 @@
 
 ; (begun-lately ?acts) - how many of the acts ?acts began within the last hour.
 (define-func begun-lately (?acts)
-  (bind 0 ?lately)
+  (bind ?lately 0)
   (for-each ?act ?acts
     (if (<= (seconds-between (time seconds) (start-time ?act)) k-talks-lately-seconds)
-        (then (bind (+ ?lately 1) ?lately))))
+        (then (bind ?lately (+ ?lately 1)))))
   ?lately)
 
 ; (hails-with-lately ?partner) - the hails between @self and ?partner begun within the last hour.
 (define-func hails-with-lately (?partner)
-  (bind (time seconds) ?now)
-  (bind (- ?now (seconds k-talks-lately-seconds s)) ?since)
+  (bind ?now (time seconds))
+  (bind ?since (- ?now (seconds k-talks-lately-seconds s)))
   (+ (begun-lately (every {@self hail ?partner /(during ?since ?now)}))
      (begun-lately (every {@self take-up ?partner /(during ?since ?now)}))
      (begun-lately (every {@self turn-down ?partner ? /(during ?since ?now)}))))
@@ -25,6 +25,6 @@
   (on-begin {@self hail ?partner}:?hail)
   (belief (>= (hails-with-lately ?partner) k-ping-pong-count))
   (effects
-    (bind (hails-with-lately ?partner) ?hails)
+    (bind ?hails (hails-with-lately ?partner))
     (debug-print "talk-invariant I7 NO-PING-PONG: @self hails ?partner, ?hails hails between them within the hour")
     (expect @false "talk-invariant I7 NO-PING-PONG: a pair hailed each other four times within an hour")))

@@ -52,8 +52,8 @@
 ; the episode with an @unknown start, as a when-question asks it. His own curiosity asks it
 ; (want-to-know-driver); the line never waits on it. Not when he already holds when it began.
 (define-func wonder-when (?fact)
-  (bind (as-content-relation ?fact) ?episode)
-  (bind (end-time ?fact) ?end)
+  (bind ?episode (as-content-relation ?fact))
+  (bind ?end (end-time ?fact))
   (if (and (says-so ?fact) (unknown (start-time ?fact)) (not (unknown ?end)) (neq ?end @ongoing)
            (not (found-when ?episode)) (not (wondered-when ?episode)))
       (then (begin-belief {@self wonder ?episode}))))
@@ -61,27 +61,27 @@
 ; (found-when ?episode) - @self holds when the episode ?episode, a content relation, began: a belief of it, its
 ; start known.
 (define-func found-when (?episode)
-  (bind (episode-held ?episode) ?held)
+  (bind ?held (episode-held ?episode))
   (and (is-belief ?held) (not (unknown (start-time ?held)))))
 
 ; (episode-held ?episode) - the belief @self holds of the episode the content relation ?episode says - its
 ; subject, label and target, at any time - the first whose start he holds, else any; @nothing for none.
 (define-func episode-held (?episode)
-  (bind ?episode.label ?label)
-  (bind @nothing ?held)
+  (bind ?label ?episode.label)
+  (bind ?held @nothing)
   (for-each ?belief (every <ever-held ?episode.subject ?label ?episode.target>:@o)
-    (if (unsubstantial ?held) (then (bind ?belief ?held)))
-    (if (not (unknown (start-time ?belief))) (then (bind ?belief ?held) (break))))
+    (if (unsubstantial ?held) (then (bind ?held ?belief)))
+    (if (not (unknown (start-time ?belief))) (then (bind ?held ?belief) (break))))
   ?held)
 
 ; (wondered-when ?episode) - @self wonders when the episode ?episode, a content relation, was.
 (define-func wondered-when (?episode)
-  (bind @false ?wondered)
+  (bind ?wondered @false)
   (for-each ?wonder (every {@self wonder ?})
-    (bind ?wonder.target ?asked)
+    (bind ?asked ?wonder.target)
     (if (and (is-content-relation ?asked) (eq ?asked.label ?episode.label) (unknown (start-time ?asked))
              (same-thing ?asked.subject ?episode.subject) (same-thing ?asked.target ?episode.target))
-        (then (bind @true ?wondered) (break))))
+        (then (bind ?wondered @true) (break))))
   ?wondered)
 
 ; (same-thing ?one ?other) - ?one and ?other, each a thing or a kind, are the same one.
@@ -92,13 +92,13 @@
 ; (hold-false ?fact) - @self holds the claim ?fact told him false: its denial, which stands in its place
 ; (the claim that he was not somewhere, denied, says he was).
 (define-func hold-false (?fact)
-  (bind ?fact.subject ?subject)
-  (bind ?fact.label ?label)
-  (bind ?fact.target ?target)
-  (bind ?fact.auxiliary ?auxiliary)
-  (bind (place-of ?fact) ?place)
-  (bind (start-time ?fact) ?start)
-  (bind (end-time ?fact) ?end)
+  (bind ?subject ?fact.subject)
+  (bind ?label ?fact.label)
+  (bind ?target ?fact.target)
+  (bind ?auxiliary ?fact.auxiliary)
+  (bind ?place (place-of ?fact))
+  (bind ?start (start-time ?fact))
+  (bind ?end (end-time ?fact))
   (if (says-so ?fact)
       (then (begin-belief {?subject ?label ?target ?auxiliary /not /(at ?place) /(i ?start ?end)}))
       (else (begin-belief {?subject ?label ?target ?auxiliary /(at ?place) /(i ?start ?end)}))))
@@ -116,7 +116,7 @@
 ; the kind he introduced himself by: the job he already knows him to hold of that kind, else a
 ; new one.
 (define-func adopt-authority-introduction (?msg ?speaker ?SAY)
-  (bind (nth k-formulaic-office-field ?msg) ?kind)
+  (bind ?kind (nth k-formulaic-office-field ?msg))
   (absorb-heard-fact (begin-belief {?speaker job (o ?kind {?speaker job @o})}) ?SAY))
 
 ; (asked-content-relation ?msg) - the fact the line ?msg answers for @self: what the question of his own that it
@@ -124,28 +124,28 @@
 ; which man one is, who he is - answers the man it asks after. @nothing when the line replies to no
 ; question of @self's: an answer he overhears to another man's question names that man's line, not his.
 (define-func asked-content-relation (?msg)
-  (bind @nothing ?answered)
-  (bind (replied-to ?msg) ?replied)
+  (bind ?answered @nothing)
+  (bind ?replied (replied-to ?msg))
   (if (and (is-belief ?replied) (eq ?replied.subject @self) (matches ?replied.target (qs ?..)))
       (then
-        (bind (nth k-msg-first-content-field ?replied.target) ?question)
-        (bind (as-content-relation ?question) ?answered)
+        (bind ?question (nth k-msg-first-content-field ?replied.target))
+        (bind ?answered (as-content-relation ?question))
         (if (not (is-content-relation ?answered))
-            (then (bind (asked-in ?question) ?answered)))))
+            (then (bind ?answered (asked-in ?question))))))
   ?answered)
 
 ; (adopt-not-knowing ?speaker ?SAY) - ?speaker answered "I don't know" (?SAY) to a question @self
 ; inquired of him: the hearer takes him not to know what it asked - of which man one is, anything of
 ; him but his name.
 (define-func adopt-not-knowing (?speaker ?SAY)
-  (bind (asked-content-relation ?SAY.target) ?asked)
+  (bind ?asked (asked-content-relation ?SAY.target))
   (cond (case (is-content-relation ?asked) (set-knows /not ?speaker (as-content-relation ?asked) ?SAY))
         (case (is-object ?asked) (set-knows /not ?speaker {?asked !name ?} ?SAY))))
 
 ; (adopt-withholding ?speaker ?SAY) - ?speaker refused or rebuffed (?SAY) a question @self inquired of
 ; him: the hearer takes him to withhold what it asked from @self.
 (define-func adopt-withholding (?speaker ?SAY)
-  (bind (asked-content-relation ?SAY.target) ?asked)
+  (bind ?asked (asked-content-relation ?SAY.target))
   (if (is-content-relation ?asked)
       (then (absorb-heard-fact (begin-belief {?speaker withhold ?asked @self}) ?SAY))))
 
@@ -153,14 +153,14 @@
 ; name he asked, when his msg ?msg replies to that question (its reply-to rider) and answers it bare;
 ; @nothing otherwise - a reply in whole facts says whom each is about.
 (define-func identity-asked (?speaker ?msg)
-  (bind @nothing ?asked)
+  (bind ?asked @nothing)
   (if (and (matches ?msg (msg ?..)) (is-belief (replied-to ?msg)) (not (whole-facts ?msg)))
-      (then (bind (whom-asked (asked-content-relation ?msg)) ?asked)))
+      (then (bind ?asked (whom-asked (asked-content-relation ?msg)))))
   ?asked)
 
 ; (whole-facts ?msg) - the line ?msg says whole facts, a content relation or a list of them, not a bare value.
 (define-func whole-facts (?msg)
-  (bind (head (msg-sentences ?msg)) ?said)
+  (bind ?said (head (msg-sentences ?msg)))
   (or (is-content-relation ?said) (is-list ?said)))
 
 ; The engine's hear hook: what the line says is adopted (adopt-heard-content); a line said to him or
@@ -169,12 +169,12 @@
 ; started within an activity once he takes it up (tasks/take-up-task.mc). A line that waits on what its
 ; speaker meant carries no fact yet by design: @nothing.
 (define-func /hear adopt-heard-msg (?SAY)
-  (bind (tolerate (adopt-heard-content ?SAY)) ?adopted)
+  (bind ?adopted (tolerate (adopt-heard-content ?SAY)))
   (note-busy ?SAY)
-  (bind @false ?waits)
-  (bind ?SAY.auxiliary ?audience)
+  (bind ?waits @false)
+  (bind ?audience ?SAY.auxiliary)
   (if (or (eq ?audience @self) (and (is-object ?audience) (is-a ?audience talk) (in-talk @self ?audience)))
-      (then (bind (tolerate (note-reply-state ?SAY)) ?waits)))
+      (then (bind ?waits (tolerate (note-reply-state ?SAY)))))
   (if ?waits
       (then @nothing)
       (else ?adopted)))
@@ -182,8 +182,8 @@
 ; (note-busy ?SAY) - the line ?SAY, said to @self or to a talk he is in, leaves him holding its speaker
 ; busy when it is a busy line (busy-reason, funcs/talk.mc), and frees him of it when it is any other.
 (define-func note-busy (?SAY)
-  (bind ?SAY.subject ?speaker)
-  (bind ?SAY.auxiliary ?audience)
+  (bind ?speaker ?SAY.subject)
+  (bind ?audience ?SAY.auxiliary)
   (if (and (is-object ?speaker)
            (or (eq ?audience @self) (and (is-object ?audience) (is-a ?audience talk) (in-talk @self ?audience))))
       (then
@@ -192,8 +192,8 @@
             (then (begin-belief {?speaker busy ?SAY}))))))
 
 (define-func adopt-heard-content (?SAY)
-  (bind ?SAY.target ?msg)
-  (bind ?SAY.subject ?speaker)
+  (bind ?msg ?SAY.target)
+  (bind ?speaker ?SAY.subject)
   (if (matches ?msg (formulaic authority-opening ?..))
       (then (adopt-authority-introduction ?msg ?speaker ?SAY)))
   (if (matches ?msg (msg @unknown))
@@ -215,7 +215,7 @@
       ; facts about him, never as a claim of its own: a name answered lands on him, not on whoever
       ; else holds it. @fail binds through: an undecodable message is no facts,
       ; not an abort.
-      (bind (identity-asked ?speaker ?msg) ?asked)
+      (bind ?asked (identity-asked ?speaker ?msg))
       (if (is-object ?asked)
           (then (tolerate (answer-identity ?SAY ?asked (shared-talk ?speaker))): ?out)
           (else (tolerate (adopt-msg /described ?SAY (shared-talk ?speaker))): ?out))
@@ -227,7 +227,7 @@
 ; (set-heard ?fact ?SAY) - the fact ?fact @self took from the line ?SAY he heard: its speaker knows
 ; it, and so does everyone else the line was said to.
 (define-func set-heard (?fact ?SAY)
-  (bind (as-content-relation ?fact) ?content-relation)
+  (bind ?content-relation (as-content-relation ?fact))
   (set-fact-told ?content-relation ?SAY.subject ?SAY)
   (if (substantial ?SAY.auxiliary)
       (then (set-fact-heard-by ?content-relation ?SAY.auxiliary ?SAY))))
@@ -238,9 +238,9 @@
 ; funcs/talk.mc) or tells of him what his memory holds false (told-false-of-me), which he answers whatever he
 ; was waiting on, nor a goodbye once he has said his own.
 (define-func owed-reply (?line)
-  (bind ?line.subject ?speaker)
-  (bind (line-kind ?line) ?kind)
-  (bind (said-in ?line) ?talk)
+  (bind ?speaker ?line.subject)
+  (bind ?kind (line-kind ?line))
+  (bind ?talk (said-in ?line))
   (and (neq ?speaker @self)
        (not (and (eq ?kind statement) (substantial (asked-content-relation ?line.target)) (answers-asked ?line)
                  (not (pressing-statement ?line)) (not (told-false-of-me ?line))))
@@ -253,18 +253,17 @@
 ; that asks no man or content relation ("What's new?"). Told something else - "Walter is alive" after "Who's this
 ; Thomas Baker?" - it is a line of its own, owed its own reply.
 (define-func answers-asked (?line)
-  (bind (asked-content-relation ?line.target) ?asked)
-  (bind @false ?answers)
-  (cond (case (unsubstantial ?asked) (bind @true ?answers))
-        (case (not (whole-facts ?line.target)) (bind @true ?answers))
+  (bind ?asked (asked-content-relation ?line.target))
+  (bind ?answers @false)
+  (cond (case (unsubstantial ?asked) (bind ?answers @true))
+        (case (not (whole-facts ?line.target)) (bind ?answers @true))
         (else
           (for-each ?told (told-claims ?line)
-            (bind (cond (case (is-object ?asked)
-                          (or (and (is-object ?told.subject) (eq ?told.subject ?asked))
-                              (and (is-object ?told.target) (eq ?told.target ?asked))))
-                        (case (is-content-relation ?asked) (eq ?told.label ?asked.label))
-                        (else @false))
-                  ?answers)
+            (bind ?answers (cond (case (is-object ?asked)
+                                   (or (and (is-object ?told.subject) (eq ?told.subject ?asked))
+                                       (and (is-object ?told.target) (eq ?told.target ?asked))))
+                                 (case (is-content-relation ?asked) (eq ?told.label ?asked.label))
+                                 (else @false)))
             (if ?answers (then (break))))))
   ?answers)
 
@@ -273,25 +272,25 @@
 ; a man still only hailed is answered by his taking the hail up or turning it down - and what it
 ; waits on. @true when it waits on what its speaker meant, so nothing it says is taken in yet.
 (define-func note-reply-state (?SAY)
-  (bind (said-in ?SAY) ?talk)
-  (bind @false ?waits)
+  (bind ?talk (said-in ?SAY))
+  (bind ?waits @false)
   (if (substantial ?talk)
       (then
-        (bind (and (in-talk @self ?talk) (eq (tolerate (owed-reply ?SAY)) @true)) ?owed)
+        (bind ?owed (and (in-talk @self ?talk) (eq (tolerate (owed-reply ?SAY)) @true)))
         (wonder-told-identities ?SAY)
-        (bind (line-wait ?SAY ?owed) ?wait)
+        (bind ?wait (line-wait ?SAY ?owed))
         (if ?owed
             (then (bb-public-write-rec ?talk bbk-line ?SAY /(reply owed))))
         (if (substantial ?wait)
             (then (bb-public-write-rec ?talk bbk-line ?SAY /(waits-on ?wait))))
         (note-awaited ?SAY ?wait)
-        (bind (and (substantial ?wait) (not (waits-on-identity ?wait))) ?waits)))
+        (bind ?waits (and (substantial ?wait) (not (waits-on-identity ?wait))))))
   ?waits)
 
 ; (wonder-told-identities ?line) - the men the statement ?line said to @self tells him of, known only
 ; from lines, wonder him who they are as he hears it, so the line can wait on his asking.
 (define-func wonder-told-identities (?line)
-  (bind (told-fact ?line) ?fact)
+  (bind ?fact (told-fact ?line))
   (if (is-belief ?fact)
       (then
         (wonder-identity ?fact.subject)

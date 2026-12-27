@@ -26,13 +26,12 @@
 ; k-talk-fresh-full-minutes and the last, to its settled value, at k-talk-fresh-fade-minutes. Each step
 ; is a (passed ..), so the price turns at its instant whether or not anything else makes him think.
 (define-func fresh-talk-value (?part)
-  (bind (/ (* 60.0 (- k-talk-fresh-fade-minutes k-talk-fresh-full-minutes)) (- k-talk-fresh-fade-steps 1.0))
-        ?gap)
-  (bind (* 60.0 k-talk-fresh-full-minutes) ?mark)
-  (bind 0.0 ?steps)
+  (bind ?gap (/ (* 60.0 (- k-talk-fresh-fade-minutes k-talk-fresh-full-minutes)) (- k-talk-fresh-fade-steps 1.0)))
+  (bind ?mark (* 60.0 k-talk-fresh-full-minutes))
+  (bind ?steps 0.0)
   (repeat k-talk-fresh-fade-steps
-    (bind (+ ?steps (passed ?mark ?part)) ?steps)
-    (bind (+ ?mark ?gap) ?mark))
+    (bind ?steps (+ ?steps (passed ?mark ?part)))
+    (bind ?mark (+ ?mark ?gap)))
   (- k-talk-fresh-value (* (/ ?steps k-talk-fresh-fade-steps) (- k-talk-fresh-value k-talk-settled-value))))
 (driver stay-obliged-driver
   (role ?talk {?talk participant @self}:?part
@@ -41,17 +40,17 @@
                  (obligation-hail ?participant)
                  (took-up-in ?talk ?participant)
       (belief (in-talk @self ?talk))
-      (bind (hail-utility ?participant) ?utility)
+      (bind ?utility (hail-utility ?participant))
       (declare-utility (utility-band ?utility) (utility-value ?utility))
       (effects (maintain-proposal {@self attend-talk ?talk} /(activity ?talk))))))
 
 ; (took-up-in ?talk ?man) - @self came into the talk ?talk by taking ?man's hail of him up: a take-up of
 ; his that ended as his part in it began, or later.
 (define-func took-up-in (?talk ?man)
-  (bind (any /most-substantial {?talk participant @self}) ?part)
-  (bind @false ?took)
+  (bind ?part (any /most-substantial {?talk participant @self}))
+  (bind ?took @false)
   (if (is-belief ?part)
-      (then (bind (substantial (any {@self take-up ?man /succ /ever} (where (>= (end-time @o) (start-time ?part))))) ?took)))
+      (then (bind ?took (substantial (any {@self take-up ?man /succ /ever} (where (>= (end-time @o) (start-time ?part))))))))
   ?took)
 
 ; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's, or one
@@ -64,11 +63,11 @@
 ; @nothing while a hail stands in it or the player is in it: a talk with him ends by his goodbye or his
 ; leaving.
 (define-func quiet-from (?talk ?part)
-  (bind @nothing ?last)
+  (bind ?last @nothing)
   (for-each ?line (bb-public-read-keys ?talk bbk-line)
     (if (and (not (farewell-line ?line.target))
              (or (unsubstantial ?last) (happened-since ?line ?last)))
-        (then (bind ?line ?last))))
+        (then (bind ?last ?line))))
   (cond (case (or (substantial (bb-public-any ?talk bbk-hail)) (player-in ?talk)) @nothing)
         (case (substantial ?last) ?last)
         (else ?part)))
@@ -81,8 +80,8 @@
 
 ; (player-in ?talk) - the player is on ?talk's board.
 (define-func player-in (?talk)
-  (bind @false ?player)
+  (bind ?player @false)
   (for-each ?participant (talk-participants ?talk)
     (if (is-player ?participant)
-        (then (bind @true ?player) (break))))
+        (then (bind ?player @true) (break))))
   ?player)

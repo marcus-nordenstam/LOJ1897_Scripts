@@ -29,17 +29,17 @@
 
 ; (inv-apart-home) - the residential unit farthest from every man made so far.
 (define-func inv-apart-home ()
-  (bind @nothing ?apart)
-  (bind 0.0 ?apart-m)
+  (bind ?apart @nothing)
+  (bind ?apart-m 0.0)
   (for-each ?house (env-entities residential-building)
     (head (spatial ?house parts unit /env)): ?unit
     (if (substantial ?unit)
         (then
-          (bind 1000000.0 ?nearest-m)
+          (bind ?nearest-m 1000000.0)
           (for-each ?made (env-entities human)
             (distance (spatial ?unit bounds /env) (spatial ?made bounds /env)): ?made-m
-            (bind (min ?nearest-m ?made-m) ?nearest-m))
-          (if (> ?nearest-m ?apart-m) (then (bind ?unit ?apart) (bind ?nearest-m ?apart-m))))))
+            (bind ?nearest-m (min ?nearest-m ?made-m)))
+          (if (> ?nearest-m ?apart-m) (then (bind ?apart ?unit) (bind ?apart-m ?nearest-m))))))
   (check (> ?apart-m k-inv-apart-m))
   ?apart)
 
@@ -137,9 +137,9 @@
 ; he never tried.
 (define-func inv-trying-since (?who ?other)
   (enter-mind ?who)
-  (bind -1.0 ?since)
+  (bind ?since -1.0)
   (for-each ?find-out (every {@self find-out {(debug-to-mind ?other) life-aim ?} /ever})
-    (bind (max ?since (seconds-between (time seconds) (start-time ?find-out))) ?since))
+    (bind ?since (max ?since (seconds-between (time seconds) (start-time ?find-out)))))
   (exit-mind)
   ?since)
 
@@ -147,12 +147,12 @@
 ; ?other's; -1 when he never did.
 (define-func inv-engaged-since (?who ?other)
   (enter-mind ?who)
-  (bind (debug-to-mind ?other) ?his-other)
-  (bind -1.0 ?since)
+  (bind ?his-other (debug-to-mind ?other))
+  (bind ?since -1.0)
   (for-each ?hail (every {@self hail ?his-other /ever})
-    (bind (max ?since (seconds-between (time seconds) (start-time ?hail))) ?since))
+    (bind ?since (max ?since (seconds-between (time seconds) (start-time ?hail)))))
   (for-each ?take-up (every {@self take-up ?his-other /ever})
-    (bind (max ?since (seconds-between (time seconds) (start-time ?take-up))) ?since))
+    (bind ?since (max ?since (seconds-between (time seconds) (start-time ?take-up)))))
   (exit-mind)
   ?since)
 
@@ -160,9 +160,9 @@
 ; taken the other up: the crossing was exercised, whatever then brought them into one talk. Read from each
 ; man's own mind.
 (define-func inv-crossing-tried (?a ?b)
-  (bind (inv-trying-since ?a ?b) ?a-trying)
-  (bind (inv-trying-since ?b ?a) ?b-trying)
-  (bind (max (inv-engaged-since ?a ?b) (inv-engaged-since ?b ?a)) ?first-engaged)
+  (bind ?a-trying (inv-trying-since ?a ?b))
+  (bind ?b-trying (inv-trying-since ?b ?a))
+  (bind ?first-engaged (max (inv-engaged-since ?a ?b) (inv-engaged-since ?b ?a)))
   (and (>= ?first-engaged 0.0) (>= ?a-trying ?first-engaged) (>= ?b-trying ?first-engaged)))
 
 ; (turned-down ?other) - in a mind: @self turned a hail of ?other's down.
@@ -172,16 +172,16 @@
 ; (turned-down-busy ?other) - in a mind: @self turned a hail of ?other's down naming what he had under
 ; way, which leaves him owing ?other a hail of his own.
 (define-func turned-down-busy (?other)
-  (bind @false ?busy)
+  (bind ?busy @false)
   (for-each ?turn-down (every {@self turn-down ?other ? /succ /ever})
     (if (is-content-relation (named-business ?turn-down.auxiliary))
-        (then (bind @true ?busy) (break))))
+        (then (bind ?busy @true) (break))))
   ?busy)
 
 ; (hailed-back ?other) - in a mind: since @self last turned ?other down he hailed ?other, or took up a
 ; hail of ?other's, which ended the need.
 (define-func hailed-back (?other)
-  (bind (any /most-substantial {@self turn-down ?other ? /succ /ever /most-recent}) ?turn-down)
+  (bind ?turn-down (any /most-substantial {@self turn-down ?other ? /succ /ever /most-recent}))
   (or (any-happened-since (every {@self hail ?other /ever}) ?turn-down)
       (any-happened-since (every {@self take-up ?other /succ /ever}) ?turn-down)))
 
@@ -189,31 +189,31 @@
 ; ?other back since, or the need ended.
 (define-func inv-hailed-back-if-owed (?who ?other)
   (enter-mind ?who)
-  (bind (debug-to-mind ?other) ?his-other)
-  (bind (or (not (turned-down-busy ?his-other)) (hailed-back ?his-other)) ?settled)
+  (bind ?his-other (debug-to-mind ?other))
+  (bind ?settled (or (not (turned-down-busy ?his-other)) (hailed-back ?his-other)))
   (exit-mind)
   ?settled)
 
 ; (inv-knows-life-aim ?who ?other) - ?who knows what ?other wants her life to amount to.
 (define-func inv-knows-life-aim (?who ?other)
   (enter-mind ?who)
-  (bind (is-life-aim-known (debug-to-mind ?other)) ?knows)
+  (bind ?knows (is-life-aim-known (debug-to-mind ?other)))
   (exit-mind)
   ?knows)
 
 ; (inv-knows-supper ?who) - ?who knows his house's supper hour.
 (define-func inv-knows-supper (?who)
   (enter-mind ?who)
-  (bind (knows-supper-hour) ?knows)
+  (bind ?knows (knows-supper-hour))
   (exit-mind)
   ?knows)
 
 ; (inv-on-two-boards) - how many men are on more than one talk's board now.
 (define-func inv-on-two-boards ()
-  (bind 0 ?doubled)
+  (bind ?doubled 0)
   (for-each ?who (env-entities human)
     (if (> (count (bb-public-every ? bbk-roster ?who)) 1)
-        (then (bind (+ ?doubled 1) ?doubled))))
+        (then (bind ?doubled (+ ?doubled 1)))))
   ?doubled)
 
 (define-func inv-validate ()
@@ -236,13 +236,13 @@
   ; cross: both hails stood at once, both are in one talk and neither turned the other down; the
   ; second question is asked inside it.
   (enter-mind ?cross-a)
-  (bind (debug-to-mind ?cross-b) ?a-other)
+  (bind ?a-other (debug-to-mind ?cross-b))
   (expect (knows-talk-with @self ?a-other) "I6 CROSSING-HAILS-JOIN: cross-a never held her part in one talk with cross-b")
   (expect (not (turned-down ?a-other)) "I6 CROSSING-HAILS-JOIN: cross-a turned cross-b's hail down")
   (expect (is-life-aim-answered ?a-other) "I1 NO-HAIL-WITHIN-TALK: cross-a never had her answer from cross-b")
   (exit-mind)
   (enter-mind ?cross-b)
-  (bind (debug-to-mind ?cross-a) ?b-other)
+  (bind ?b-other (debug-to-mind ?cross-a))
   (expect (knows-talk-with @self ?b-other) "I6 CROSSING-HAILS-JOIN: cross-b never held her part in one talk with cross-a")
   (expect (not (turned-down ?b-other)) "I6 CROSSING-HAILS-JOIN: cross-b turned cross-a's hail down")
   (expect (is-life-aim-answered ?b-other) "I1 NO-HAIL-WITHIN-TALK: cross-b never had her answer from cross-a")
@@ -285,10 +285,10 @@
 ; (inv-hailing-now ?a ?b) - ?a or ?b has a hail of the other under way: the hailer, else @nothing.
 (define-func inv-hailing-now (?a ?b)
   (enter-mind ?a)
-  (bind (substantial (any {@self hail (debug-to-mind ?b)})) ?a-hails)
+  (bind ?a-hails (substantial (any {@self hail (debug-to-mind ?b)})))
   (exit-mind)
   (enter-mind ?b)
-  (bind (substantial (any {@self hail (debug-to-mind ?a)})) ?b-hails)
+  (bind ?b-hails (substantial (any {@self hail (debug-to-mind ?a)})))
   (exit-mind)
   (cond (case ?a-hails ?a) (case ?b-hails ?b) (else @nothing)))
 
@@ -300,14 +300,14 @@
 ; their parts in his talk since a minute before it, each by a take-up of the other.
 (define-func inv-selftest-i1 (?hailer ?hailed)
   (enter-mind ?hailer)
-  (bind (debug-to-mind ?hailed) ?partner)
+  (bind ?partner (debug-to-mind ?hailed))
   (check (substantial (any {@self hail ?partner})))
-  (bind (what-talk @self) ?talk)
-  (if (unsubstantial ?talk) (then (bind (new-talk) ?talk)))
+  (bind ?talk (what-talk @self))
+  (if (unsubstantial ?talk) (then (bind ?talk (new-talk))))
   (bb-public-write-rec ?talk bbk-roster @self /(standing in))
   (bb-public-write-rec ?talk bbk-roster ?partner /(standing in))
   (setup-implant-act {@self take-up ?partner} (inv-ago 60) /succ)
-  (bind (any /most-substantial {@self take-up ?partner /succ /ever}) ?take-up)
+  (bind ?take-up (any /most-substantial {@self take-up ?partner /succ /ever}))
   (setup-as-of (inv-ago 50)
     (begin-belief {?talk participant @self /(caused-by ?take-up)})
     (begin-belief {?talk participant ?partner}))
@@ -317,12 +317,11 @@
 ; in the talk began before the line did.
 (define-func inv-speaking-in-talk (?who)
   (enter-mind ?who)
-  (bind (any /most-substantial {@self SAY ? ?}) ?SAY)
-  (bind (what-talk @self) ?talk)
-  (bind (and (is-belief ?SAY) (is-object ?SAY.auxiliary) (is-a ?SAY.auxiliary human)
-             (not (hail-own-line ?SAY)) (in-same-talk @self ?SAY.auxiliary)
-             (< (start-time (any /most-substantial {?talk participant ?SAY.auxiliary})) (start-time ?SAY)))
-        ?speaking)
+  (bind ?SAY (any /most-substantial {@self SAY ? ?}))
+  (bind ?talk (what-talk @self))
+  (bind ?speaking (and (is-belief ?SAY) (is-object ?SAY.auxiliary) (is-a ?SAY.auxiliary human)
+                       (not (hail-own-line ?SAY)) (in-same-talk @self ?SAY.auxiliary)
+                       (< (start-time (any /most-substantial {?talk participant ?SAY.auxiliary})) (start-time ?SAY))))
   (exit-mind)
   ?speaking)
 
@@ -331,11 +330,11 @@
 (define-func inv-selftest-i2 (?speaker)
   (setup-cast i2-speaker ?speaker)
   (enter-mind ?speaker)
-  (bind (any /most-substantial {@self SAY ? ?}) ?SAY)
+  (bind ?SAY (any /most-substantial {@self SAY ? ?}))
   (check (is-belief ?SAY))
-  (bind ?SAY.auxiliary ?listener)
-  (bind (what-talk @self) ?talk)
-  (bind (any /most-substantial {?talk participant ?listener}) ?his-part)
+  (bind ?listener ?SAY.auxiliary)
+  (bind ?talk (what-talk @self))
+  (bind ?his-part (any /most-substantial {?talk participant ?listener}))
   (check (< (start-time ?his-part) (start-time ?SAY)))
   (bb-public-clear-rec ?talk bbk-roster ?listener)
   (setup-as-of (- (start-time ?SAY) (seconds 1 s)) (end-belief ?his-part))
@@ -371,7 +370,7 @@
 ; implant of each act: a second implant of a hail, a preparatory act, replaces the first.
 (define-func inv-selftest-i7 (?hailer ?hailed)
   (enter-mind ?hailer)
-  (bind (debug-to-mind ?hailed) ?partner)
+  (bind ?partner (debug-to-mind ?hailed))
   (setup-implant-act {@self hail ?partner} (inv-ago 1500) /fail)
   (setup-implant-act {@self take-up ?partner} (inv-ago 1000) /fail)
   (setup-implant-act {@self turn-down ?partner (formulaic busy-refusal)} (inv-ago 600) /succ)
@@ -381,8 +380,8 @@
 ; five seconds before ?hailer's hail of him began.
 (define-func inv-selftest-i10 (?hailer ?hailed)
   (enter-mind ?hailer)
-  (bind (debug-to-mind ?hailed) ?partner)
-  (bind (any /most-substantial {@self hail ?partner}) ?hail)
+  (bind ?partner (debug-to-mind ?hailed))
+  (bind ?hail (any /most-substantial {@self hail ?partner}))
   (check (is-belief ?hail))
   (new-talk): ?talk
   (setup-as-of (- (start-time ?hail) (seconds 60 s))
@@ -407,35 +406,34 @@
 ; he had under way, naming it, and has not hailed him since.
 (define-func inv-selftest-i9 (?decliner ?hailer)
   (enter-mind ?decliner)
-  (bind (setup-implant-act {@self rest (spatial @self unit)} (inv-ago 60) /succ) ?rest)
-  (bind (under-way ?rest) ?reason)
+  (bind ?rest (setup-implant-act {@self rest (spatial @self unit)} (inv-ago 60) /succ))
+  (bind ?reason (under-way ?rest))
   (setup-implant-act {@self turn-down (debug-to-mind ?hailer) (formulaic excused-refusal ?reason)} (inv-ago 20) /succ)
   (exit-mind))
 
 ; (inv-what-hailer ?hailed) - a man with a hail of ?hailed under way, or @nothing.
 (define-func inv-what-hailer (?hailed)
-  (bind @nothing ?hailer)
+  (bind ?hailer @nothing)
   (for-each ?who (env-entities human)
     (if (neq ?who ?hailed)
         (then
           (enter-mind ?who)
-          (bind (debug-to-mind ?hailed) ?known)
-          (bind (and (substantial ?known) (substantial (any {@self hail ?known}))) ?hails)
+          (bind ?known (debug-to-mind ?hailed))
+          (bind ?hails (and (substantial ?known) (substantial (any {@self hail ?known}))))
           (exit-mind)
-          (if ?hails (then (bind ?who ?hailer) (break))))))
+          (if ?hails (then (bind ?hailer ?who) (break))))))
   ?hailer)
 
 ; (inv-selftest-check ?holds ?what) - the self-test's own verdict on a law or a check it implanted for.
 (define-func inv-selftest-check (?holds ?what)
-  (bind (flip ?holds "PROVEN" "FAILED") ?verdict)
+  (bind ?verdict (flip ?holds "PROVEN" "FAILED"))
   (debug-print "talk-invariants selftest ?verdict: ?what"))
 
 ; (inv-i2-gate-holds) - in the I2 implant's speaker's mind: the line he is saying is one I2's audit counts.
 (define-func inv-i2-gate-holds ()
   (enter-mind (setup-cast i2-speaker))
-  (bind (any /most-substantial {@self SAY ? ?}) ?SAY)
-  (bind (and (is-belief ?SAY) (substantial ?SAY.auxiliary) (not (participant-with ?SAY.auxiliary))
-             (not (hail-own-line ?SAY)) (not (left-talk-since ?SAY ?SAY.auxiliary)))
-        ?counted)
+  (bind ?SAY (any /most-substantial {@self SAY ? ?}))
+  (bind ?counted (and (is-belief ?SAY) (substantial ?SAY.auxiliary) (not (participant-with ?SAY.auxiliary))
+                      (not (hail-own-line ?SAY)) (not (left-talk-since ?SAY ?SAY.auxiliary))))
   (exit-mind)
   ?counted)

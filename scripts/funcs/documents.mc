@@ -22,23 +22,23 @@
 ; (letter-reader ?msg) - whom @self writes ?msg for: the man he holds by the name its /addressee rider
 ; gives; @nothing for a writing addressed to nobody, or to no man he holds (an org, a notice).
 (define-func letter-reader (?msg)
-  (bind (msg-rider ?msg /addressee) ?to)
-  (bind @nothing ?reader)
+  (bind ?to (msg-rider ?msg /addressee))
+  (bind ?reader @nothing)
   (if (substantial ?to)
       (then
-        (bind (any /most-substantial {? name ?to}) ?named)
-        (if (is-belief ?named) (then (bind ?named.subject ?reader)))))
+        (bind ?named (any /most-substantial {? name ?to}))
+        (if (is-belief ?named) (then (bind ?reader ?named.subject)))))
   ?reader)
 
 ; (learn-envelope ?doc ?msg ?date) - @self takes ?doc to be signed, addressed and dated as ?msg's
 ; riders say, and written on ?date. An unsigned or unaddressed document teaches neither.
 (define-func learn-envelope (?doc ?msg ?date)
-  (bind (msg-rider ?msg /author) ?signed)
+  (bind ?signed (msg-rider ?msg /author))
   (if (substantial ?signed)
       (then
         (o human ?signed): ?author
         (begin-belief {?doc author ?author})))
-  (bind (msg-rider ?msg /addressee) ?to)
+  (bind ?to (msg-rider ?msg /addressee))
   (if (substantial ?to)
       (then (begin-belief {?doc addressee ?to})))
   (if (substantial ?date)

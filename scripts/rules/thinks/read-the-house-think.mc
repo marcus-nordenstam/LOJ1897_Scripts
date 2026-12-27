@@ -8,14 +8,14 @@
 (think read-the-house
   (answer half-hourly)
   (belief (is-a (spatial @self building) residential-building)
-    (bind (spatial @self space) ?space)
-    (bind (spatial ?space contents human @self) ?company)
+    (bind ?space (spatial @self space))
+    (bind ?company (spatial ?space contents human @self))
     (effects (read-the-house ?space ?company))))
 
 (define-func read-the-house (?space ?company)
-  (bind ?company ?rth-present)
+  (bind ?rth-present ?company)
   (for-each ?rth-room (spatial (place-holding ?space) rooms ?space)
-    (bind (concat ?rth-present (spatial ?rth-room contents human @self)) ?rth-present))
+    (bind ?rth-present (concat ?rth-present (spatial ?rth-room contents human @self))))
   (for-each ?rth-held (bb-read-keys @self bbk-house-present)
     (if (not (in-list ?rth-present ?rth-held)) (then (bb-clear-rec @self bbk-house-present ?rth-held))))
   (for-each ?rth-new ?rth-present

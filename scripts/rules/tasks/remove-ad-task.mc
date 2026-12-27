@@ -27,7 +27,7 @@
       (stage
         (effects
           (for-each ?WRITE (every <wrote @self ? ?>:@o)
-            (bind ?WRITE.target ?ad)
+            (bind ?ad ?WRITE.target)
             (if (and (is-a ?ad job-posting)
                      (spatial @self can-reach ?ad /env))
                 (then (maintain-proposal {@self DESTROY-ENTITY ?ad})

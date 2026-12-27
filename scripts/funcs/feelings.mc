@@ -86,7 +86,7 @@
 
 ; One trait-affect row applied to ?felt by a trait at ?value.
 (define-func trait-felt (?felt ?gain ?offset ?one-sided ?value)
-  (bind (flip (= ?one-sided 1) (max (- ?value 0.5) 0.0) (- ?value 0.5)) ?lean)
+  (bind ?lean (flip (= ?one-sided 1) (max (- ?value 0.5) 0.0) (- ?value 0.5)))
   (+ (* ?felt (+ 1.0 (* ?gain ?lean))) (* ?offset ?lean)))
 
 ; ?felt bent by every trait-affect row for ?kind and ?category, by the trait @self holds.
@@ -94,7 +94,7 @@
   (for-each-row trait-affect /(trait ?trait) /(kind ?row-kind) /(category ?row-category)
                              /(gain ?gain) /(offset ?offset) /(one-sided ?one-sided)
     (if (and (= ?row-kind ?kind) (trait-row-covers ?row-category ?category))
-        (then (bind (trait-felt ?felt ?gain ?offset ?one-sided (held-trait ?trait)) ?felt))))
+        (then (bind ?felt (trait-felt ?felt ?gain ?offset ?one-sided (held-trait ?trait))))))
   ?felt)
 
 ; (held-trait ?trait) - the value @self holds of the trait ?trait, the mean when he holds none.
@@ -113,7 +113,7 @@
 ; category, then by how far his agitation stands from calm.
 (define-func onset-strength (?kind ?weight ?category)
   (any /most-substantial {@self agitation ?agitation=0.5})
-  (bind (trait-bent ?kind ?category (+ /float ?weight 0.0)) ?felt)
+  (bind ?felt (trait-bent ?kind ?category (+ /float ?weight 0.0)))
   (clamp (* ?felt (+ 1.0 (* (- (clamp ?agitation 0.0 1.0) 0.5) k-agitation-onset-gain))) 0.0 1.0))
 
 ; (feel ?kind ?focus ?weight ?held ?span ?category ?cause ?through) - @self feels ?kind about ?focus
@@ -123,7 +123,7 @@
 ; belief or @nothing, is the standing disposition it was felt through, a second cause. Too faint to
 ; be felt, it is not minted.
 (define-func feel (?kind ?focus ?weight ?held ?span ?category ?cause ?through)
-  (bind (onset-strength ?kind ?weight ?category) ?strength)
+  (bind ?strength (onset-strength ?kind ?weight ?category))
   (if (>= ?strength k-felt-floor)
       (then
         (if (substantial ?through)
@@ -134,9 +134,9 @@
 ; (felt-most ?kind) - how strongly @self feels ?kind now, the strongest of his feelings of that kind;
 ; 0 when he feels none.
 (define-func felt-most (?kind)
-  (bind 0.0 ?most)
+  (bind ?most 0.0)
   (for-each ?feeling (every {@self emotion ?kind ?})
-    (bind (max ?most (emotion-intensity ?feeling)) ?most))
+    (bind ?most (max ?most (emotion-intensity ?feeling))))
   ?most)
 
 ; The faintest strength a feeling is felt at; below it, nothing is felt, and a feeling moved below it
@@ -154,16 +154,16 @@
 ; (stir-about ?about) - a reminder of ?about (the deed or the man named, asked about, met) stirs every
 ; feeling @self holds about it, or about a deed of his (stir-feeling).
 (define-func stir-about (?about)
-  (bind @false ?stirred)
+  (bind ?stirred @false)
   (for-each ?feeling (every {@self emotion ? ?})
-    (bind ?feeling.auxiliary ?focus)
+    (bind ?focus ?feeling.auxiliary)
     (if (and (or (and (is-object ?focus) (is-object ?about) (eq ?focus ?about))
                  (and (is-belief ?focus) (is-belief ?about) (eq ?focus ?about))
                  (and (is-belief ?focus) (is-object ?about)
                       (or (and (is-object ?focus.subject) (eq ?focus.subject ?about))
                           (and (is-object ?focus.target) (eq ?focus.target ?about)))))
              (stir-feeling ?feeling))
-        (then (bind @true ?stirred))))
+        (then (bind ?stirred @true))))
   (if ?stirred (then (settle-mood))))
 
 ; (move-feeling ?feeling ?factor) - what happened moves the feeling ?feeling: its strength scaled by

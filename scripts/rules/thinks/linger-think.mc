@@ -10,7 +10,7 @@
 (think linger
   (belief {@self satiety sated}:?satiety
     (belief ?eat {@self eat ? ? /succ /past /most-recent}:?eat
-      (bind (initially (meal-at ?eat.target ?eat.auxiliary)) ?meal)
+      (bind ?meal (initially (meal-at ?eat.target ?eat.auxiliary)))
       (belief (initially (is-object ?meal)
                          (is-table-meal ?meal)))
       (when (not (passed (* 60 k-linger-minutes) ?eat)))

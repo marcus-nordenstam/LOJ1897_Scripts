@@ -28,8 +28,8 @@
     (try
       (belief (substantial (the-player)) (not (bb-any ?report-crime bbk-report)))
       (effects
-        (bind (observe /omniscient (the-player)) ?player)
-        (bind (report-of ?focus ?player) ?report)
+        (bind ?player (observe /omniscient (the-player)))
+        (bind ?report (report-of ?focus ?player))
         (if (substantial ?report)
             (then (bb-write ?report-crime bbk-report ?report)
                   (bb-write ?report-crime bbk-report-hearer ?player)
@@ -79,9 +79,9 @@
                   (is-a (spatial @self building) police-station))
           (effects
             (if (bb-any ?report-crime bbk-letter)
-                (then (bind (bb-read ?report-crime bbk-letter) ?ltr))
+                (then (bind ?ltr (bb-read ?report-crime bbk-letter)))
                 (else (maintain-proposal {@self CREATE-ENTITY crime-report-letter}:?CREATE-ENTITY
-                        /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
+                        /(postlude (bind ?ltr (bb-read ?CREATE-ENTITY bbk-created))
                                    (bb-write ?report-crime bbk-letter ?ltr)))))))
         (stage
           (belief (spatial @self can-reach ?ltr /env))

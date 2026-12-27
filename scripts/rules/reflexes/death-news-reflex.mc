@@ -29,13 +29,13 @@
 ; each close tie of ?dead he holds (close-tie) whom he has seen, holds alive and does not take to know
 ; it, unless he owes it him already; ?cause is what obliges him.
 (define-func owe-death-news (?dead ?death ?cause)
-  (bind (as-content-relation ?death) ?fact)
+  (bind ?fact (as-content-relation ?death))
   (for-each ?tie-bond (every <ever-close ?dead ?>:@o)
     (owe-death-news-to ?tie-bond.target ?dead ?fact ?cause))
   (for-each ?tie-bond (every <ever-close ? ?dead>:@o)
     (owe-death-news-to ?tie-bond.subject ?dead ?fact ?cause))
   (for-each ?membership (every {? member ?dead /ever})
-    (bind ?membership.subject ?family)
+    (bind ?family ?membership.subject)
     (for-each ?member (every {?family member ?})
       (owe-death-news-to ?member.target ?dead ?fact ?cause))))
 

@@ -13,11 +13,11 @@
           {@self volatility ?volatility}
           {@self compassion ?compassion}
 
-    (bind (trait-deviation ?intellect) ?intellect-deviation)
-    (bind (trait-deviation ?openness) ?openness-deviation)
-    (bind (trait-deviation ?orderliness) ?orderliness-deviation)
-    (bind (trait-deviation ?enthusiasm) ?enthusiasm-deviation)
-    (bind (trait-deviation ?volatility) ?volatility-deviation)
+    (bind ?intellect-deviation (trait-deviation ?intellect))
+    (bind ?openness-deviation (trait-deviation ?openness))
+    (bind ?orderliness-deviation (trait-deviation ?orderliness))
+    (bind ?enthusiasm-deviation (trait-deviation ?enthusiasm))
+    (bind ?volatility-deviation (trait-deviation ?volatility))
 
     (effects
       (mint-argmax {@self cognitive-style} k-voice-argmax-floor abstract-cognition

@@ -33,7 +33,7 @@
                     (within-place @self ?venue)
                     (within-place ?partner ?venue)
                     -{@self SAY (msg {@self spouse ?partner}) ?partner /succ /(caused-by ?wed)}
-          (bind (spatial ?partner space) ?room)
+          (bind ?room (spatial ?partner space))
           (when (due ?held-on k-attend-prep-lead 0)
                 (substantial ?room))
           (belief (not (spatial ?partner co-located @self)))
@@ -55,7 +55,7 @@
                     -{@self spouse ?}
           (role ?partner {?partner SAY (msg {@i spouse @you}) @self /past}
             (effects
-              (bind (kin-label spouse ?partner) ?bond)
+              (bind ?bond (kin-label spouse ?partner))
               (begin-belief {@self ?bond ?partner})
               (if (substantial (any <a-woman @self>))
                   (then (wed-into-home ?partner)))
@@ -71,20 +71,20 @@
 ; (wed-occasion ?partner) - the wedding @self weds ?partner at: the one he hosts or ?partner invited him
 ; to, or @nothing.
 (define-func wed-occasion (?partner)
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each ?held (every {? venue ?})
-    (bind ?held.subject ?occ)
+    (bind ?occ ?held.subject)
     (if (and (is-a ?occ wedding)
              (or (substantial (any {?occ host @self}))
                  (substantial (any {?partner invite-guest @self ?occ /succ /ever}))))
-        (then (bind ?occ ?found) (break))))
+        (then (bind ?found ?occ) (break))))
   ?found)
 
 ; (wedding-venue ?partner) - where @self weds ?partner: the venue of his wedding with her, or @nothing.
 (define-func wedding-venue (?partner)
-  (bind (wed-occasion ?partner) ?occ)
-  (bind @nothing ?venue)
+  (bind ?occ (wed-occasion ?partner))
+  (bind ?venue @nothing)
   (if (substantial ?occ)
       (then (any /most-substantial {?occ venue ?held})
-            (bind ?held ?venue)))
+            (bind ?venue ?held)))
   ?venue)

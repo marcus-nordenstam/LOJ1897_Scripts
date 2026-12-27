@@ -34,13 +34,13 @@
       (stage
         (belief (or (is-belief (hail-line ?partner @self)) (unsubstantial (hail-talk ?partner @self))))
         (effects
-          (bind (hail-line ?partner @self) ?opening)
+          (bind ?opening (hail-line ?partner @self))
           (if (is-belief ?opening)
               (then
-                (bind (as-reply-to (hail-response ?opening.target) ?opening) ?response)
+                (bind ?response (as-reply-to (hail-response ?opening.target) ?opening))
                 (maintain-intent {@self intent {@self SAY ?response ?partner}})))))
       (stage
-        (bind (hail-talk ?partner @self) ?talk)
+        (bind ?talk (hail-talk ?partner @self))
         (effects
           (note-talk-within ?talk (act-activity ?take-up))
           (if (add-hailed-participant ?partner ?take-up)

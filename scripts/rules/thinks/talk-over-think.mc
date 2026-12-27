@@ -13,8 +13,8 @@
 
 (think talk-over
   (role ?talk {?talk participant @self}:?part {?talk venue ?}
-    (bind (quiet-from ?talk ?part) ?quiet-from)
-    (bind (obliger-heard ?talk) ?obliger-heard)
+    (bind ?quiet-from (quiet-from ?talk ?part))
+    (bind ?obliger-heard (obliger-heard ?talk))
     (preemptive-or
       (try
         (lod unpresented)
@@ -46,12 +46,12 @@
 ; (took-leave ?talk ?part) - ?talk's log holds a leave-taking @self said in it since he took his part
 ; ?part in it.
 (define-func took-leave (?talk ?part)
-  (bind @false ?took)
+  (bind ?took @false)
   (for-each ?line (bb-public-read-keys ?talk bbk-line)
     (if (and (eq ?line.subject @self)
              (leave-taking-line ?line.target)
              (happened-since ?line ?part))
-        (then (bind @true ?took) (break))))
+        (then (bind ?took @true) (break))))
   ?took)
 
 ; (leave-taking-line ?msg) - ?msg takes leave of a talk, in any of the ways a man does.
@@ -66,28 +66,28 @@
 ; it, is under way: his goodbye naming it is over, said or not, and that act - of its label, done to the
 ; same parties - runs, or ran on after it (an act begun before it, whose leave he had still to take).
 (define-func left-by-act (?talk ?part)
-  (bind @false ?left)
+  (bind ?left @false)
   (for-each ?say-goodbye (every {@self say-goodbye ?talk ? /past})
-    (bind ?say-goodbye.auxiliary ?for)
+    (bind ?for ?say-goodbye.auxiliary)
     (if (and (substantial ?for) (happened-since ?say-goodbye ?part) (act-under-way-since ?for ?say-goodbye))
-        (then (bind @true ?left) (break))))
+        (then (bind ?left @true) (break))))
   ?left)
 
 ; (act-under-way-since ?act ?since) - an act of @self's of the act content relation ?act's label, done to its
 ; parties, runs, or came since ?since (happened-since: its end no earlier).
 (define-func act-under-way-since (?act ?since)
-  (bind ?act.label ?label)
-  (bind (act-field ?act.target) ?target)
-  (bind (act-field ?act.auxiliary) ?aux)
+  (bind ?label ?act.label)
+  (bind ?target (act-field ?act.target))
+  (bind ?aux (act-field ?act.auxiliary))
   (substantial (any {@self ?label ? ? /ever} (where (and (act-alike @o ?target ?aux)
                                  (or (eq (end-time @o) @ongoing) (happened-since @o ?since)))))))
 
 ; (sees-nobody-in ?talk) - @self sees no other participant of ?talk he believes conscious.
 (define-func sees-nobody-in (?talk)
-  (bind @true ?nobody)
+  (bind ?nobody @true)
   (for-each ?participant (talk-participants ?talk)
     (if (and (neq ?participant @self) (sees-conscious ?participant))
-        (then (bind @false ?nobody) (break))))
+        (then (bind ?nobody @false) (break))))
   ?nobody)
 
 ; (sees-conscious ?man) - @self sees ?man, and does not believe him asleep or unconscious.

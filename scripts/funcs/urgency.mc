@@ -9,7 +9,7 @@
   (/ 1.0 (pow (+ 1.0 (* ?k (urgency-hours-until ?due))) ?p)))
 
 (define-func urgency-ramp (?due ?lead-hours ?floor)
-  (bind (urgency-hours-until ?due) ?hours-until)
+  (bind ?hours-until (urgency-hours-until ?due))
   (cond (case (<= ?hours-until 0.0) 1.0)
         (case (>= ?hours-until ?lead-hours) ?floor)
         (else (+ ?floor (* (- 1.0 ?floor) (- 1.0 (/ ?hours-until ?lead-hours)))))))

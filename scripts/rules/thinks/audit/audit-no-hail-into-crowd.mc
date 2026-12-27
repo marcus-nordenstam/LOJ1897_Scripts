@@ -6,18 +6,18 @@
 
 ; (parts-in ?talk) - how many hold their part in ?talk.
 (define-func parts-in (?talk)
-  (bind 0 ?parts)
+  (bind ?parts 0)
   (for-each ?participant (talk-participants ?talk)
-    (if (in-talk ?participant ?talk) (then (bind (+ ?parts 1) ?parts))))
+    (if (in-talk ?participant ?talk) (then (bind ?parts (+ ?parts 1)))))
   ?parts)
 
 (audit audit-no-hail-into-crowd
   (on-begin {@self hail ?partner}:?hail)
-  (bind (what-talk ?partner) ?theirs)
+  (bind ?theirs (what-talk ?partner))
   (belief (substantial ?theirs)
           (not (in-talk @self ?theirs))
           (>= (parts-in ?theirs) k-crowded-talk))
   (effects
-    (bind (parts-in ?theirs) ?parts)
+    (bind ?parts (parts-in ?theirs))
     (debug-print "talk-invariant I8 NO-HAIL-INTO-CROWD: @self hailed ?partner in ?theirs, ?parts holding their part in it")
     (expect @false "talk-invariant I8 NO-HAIL-INTO-CROWD: a man hailed one in a crowded talk")))

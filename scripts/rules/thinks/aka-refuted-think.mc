@@ -23,5 +23,5 @@
 
 ; (holds-excluded-aka ?object) - one of the men @self believes ?object may be is excluded.
 (define-func holds-excluded-aka (?object)
-  (bind (substantial (any <maybe-aka ?object ? (where (aka-excluded ?object @o.target))>:@o)) ?excluded)
+  (bind ?excluded (substantial (any <maybe-aka ?object ? (where (aka-excluded ?object @o.target))>:@o)))
   ?excluded)

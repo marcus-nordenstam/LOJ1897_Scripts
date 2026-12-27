@@ -60,7 +60,7 @@
         (else steady)))
 
 (define-func derive-gait (?h)
-  (bind (body-gait ?h) ?gait)
+  (bind ?gait (body-gait ?h))
   (if (not (eq ?gait (attr ?h gait)))
       (then (set-attr ?h gait ?gait))))
 
@@ -79,15 +79,15 @@
 (define-const k-woman-stride 0.95)
 
 (define-func deal-stride (?h ?gender)
-  (bind (flip (eq ?gender female) k-woman-stride 1.0) ?base)
+  (bind ?base (flip (eq ?gender female) k-woman-stride 1.0))
   (set-attr ?h stride (* ?base (+ 1.0 (* k-stride-spread (- (+ (rng-unit) (rng-unit)) 1.0))))))
 
 ; (body-pace ?h) - how fast ?h's body takes him on foot now, as a share of the pace an act declares: his
 ; stride at the pace his manner of moving allows.
 (define-func body-pace (?h)
-  (bind (flip (has-attr ?h stride) (attr ?h stride) 1.0) ?stride)
-  (bind (body-gait ?h) ?gait)
-  (bind 1.0 ?allowed)
+  (bind ?stride (flip (has-attr ?h stride) (attr ?h stride) 1.0))
+  (bind ?gait (body-gait ?h))
+  (bind ?allowed 1.0)
   (for-each-row gait-pace /(gait ?row-gait) /(pace ?row-pace)
-    (if (eq ?row-gait ?gait) (then (bind ?row-pace ?allowed))))
+    (if (eq ?row-gait ?gait) (then (bind ?allowed ?row-pace))))
   (* ?stride ?allowed))

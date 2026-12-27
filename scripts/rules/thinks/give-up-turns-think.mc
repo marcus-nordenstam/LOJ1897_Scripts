@@ -11,10 +11,10 @@
 ; (line-waits-on ?board) - @self means to say a line that takes the turn of the talk ?board and lacks
 ; nothing else (line-ready): a line to a man he must hail first waits on the hail, not the turn.
 (define-func line-waits-on (?board)
-  (bind @false ?waits)
+  (bind ?waits @false)
   (for-each ?intent (every <intends-to-say @self ? ?>:@o)
-    (bind ?intent.target ?act)
+    (bind ?act ?intent.target)
     (if (and (eq (what-talk-has-line ?act.auxiliary @nothing) ?board)
              (line-ready ?intent ?act.auxiliary ?act.target))
-        (then (bind @true ?waits) (break))))
+        (then (bind ?waits @true) (break))))
   ?waits)

@@ -35,7 +35,7 @@
 ; (identity-settled ?wonder) - ?wonder asked which man one is, and he is known by more than lines now -
 ; reconciled into one seen.
 (define-func identity-settled (?wonder)
-  (bind ?wonder.target ?asked)
+  (bind ?asked ?wonder.target)
   (if (is-object ?asked)
       (then (not (reported ?asked)))
       (else @false)))

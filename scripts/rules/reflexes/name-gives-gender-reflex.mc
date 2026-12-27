@@ -9,6 +9,6 @@
   (belief (is-a ?person human)
           (unsubstantial (any {?person gender ?})))
   (effects
-    (bind (name-gender ?name) ?gender)
+    (bind ?gender (name-gender ?name))
     (if (substantial ?gender)
         (then (begin-belief {?person gender ?gender})))))

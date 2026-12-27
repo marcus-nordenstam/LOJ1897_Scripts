@@ -69,5 +69,5 @@
 
 ; (same-household ?person) - ?person is of @self's household.
 (define-func same-household (?person)
-  (bind (household-of @self) ?mine)
+  (bind ?mine (household-of @self))
   (and (is-object ?mine) (eq (household-of ?person) ?mine)))

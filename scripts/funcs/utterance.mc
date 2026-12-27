@@ -63,36 +63,34 @@
 ; (@nothing for a writing), voiced as he says it, or @nothing when he had better say nothing; what saying
 ; it costs him; and the beliefs it lies about. A confession (confessing) is said as drafted.
 (define-func formulate-utterance (?draft ?listener ?intent)
-  (bind (cond (case (confessing ?intent ?draft) [?draft 0.0 []])
-              (else (vetted-choice ?draft ?listener)))
-        ?choice)
-  (bind (nth 0 ?choice) ?chosen)
-  (bind (cond (case (substantial ?chosen) (voice-line (with-variation (with-descriptions (with-name-forms ?chosen) ?listener) ?listener) ?listener))
-              (else @nothing))
-        ?line)
+  (bind ?choice (cond (case (confessing ?intent ?draft) [?draft 0.0 []])
+                      (else (vetted-choice ?draft ?listener))))
+  (bind ?chosen (nth 0 ?choice))
+  (bind ?line (cond (case (substantial ?chosen) (voice-line (with-variation (with-descriptions (with-name-forms ?chosen) ?listener) ?listener) ?listener))
+                    (else @nothing)))
   [?line (nth 1 ?choice) (nth 2 ?choice)])
 
 ; (confessing ?intent ?draft) - the line ?draft is said for the intent ?intent his guilt for a crime the
 ; line tells of caused (rules/intenders/confess-intender.mc): a confession, a decision already made,
 ; passed as drafted - the one line that tells the truth of a crime (RULED Marcus 2026-12-01, 7.1 (a)).
 (define-func confessing (?intent ?draft)
-  (bind @false ?confess)
+  (bind ?confess @false)
   (if (is-belief ?intent)
       (then (for-each ?belief (said-beliefs ?draft)
-              (bind (crime-root ?belief) ?crime)
+              (bind ?crime (crime-root ?belief))
               (if (and (substantial ?crime) (substantial (caused-by ?intent {@self emotion guilt ?crime})))
-                  (then (bind @true ?confess) (break))))))
+                  (then (bind ?confess @true) (break))))))
   ?confess)
 
 ; (with-name-forms ?draft) - ?draft carrying how @self names each man it names, in its name-forms rider:
 ; the man, his term of reference (term-of-reference, funcs/address.mc), and the word said after an honorific
 ; (name-after-honorific), @nothing when the term is no honorific.
 (define-func with-name-forms (?draft)
-  (bind [] ?forms)
+  (bind ?forms [])
   (for-each ?person (said-persons ?draft)
-    (bind (term-of-reference ?person) ?term)
-    (bind (cond (case (is-kind ?term) (name-after-honorific ?person ?term)) (else @nothing)) ?after)
-    (bind (concat ?forms [[?person ?term ?after]]) ?forms))
+    (bind ?term (term-of-reference ?person))
+    (bind ?after (cond (case (is-kind ?term) (name-after-honorific ?person ?term)) (else @nothing)))
+    (bind ?forms (concat ?forms [[?person ?term ?after]])))
   (cond (case (empty ?forms) ?draft)
         (else (set-msg-rider ?draft /(name-forms ?forms)))))
 
@@ -109,7 +107,7 @@
 ; it tells ?listener nothing that costs @self (costly-said, the fast path), else the cheapest of what
 ; he could say instead (best-utterance).
 (define-func vetted-choice (?draft ?listener)
-  (bind (costly-said ?draft ?listener) ?costly)
+  (bind ?costly (costly-said ?draft ?listener))
   (cond (case (empty ?costly) [?draft 0.0 []])
         (else (best-utterance ?draft ?listener ?costly))))
 
@@ -121,59 +119,58 @@
 ; trusts him; a lesser crime is weighed like any secret; a confession is its own path. A statement
 ; that puts him somewhere and names no source (unsourced-sighting) may be answered by asking who said it.
 (define-func best-utterance (?draft ?listener ?costly)
-  (bind (sober-share) ?sober)
-  (bind 0.0 ?exposure)
+  (bind ?sober (sober-share))
+  (bind ?exposure 0.0)
   (for-each ?belief ?costly
-    (bind (+ ?exposure (* ?sober (disclosure-cost ?belief ?listener))) ?exposure))
-  (bind (replied-to ?draft) ?asked)
-  (bind (+ (* ?sober (lie-cost ?listener)) (drink-noise ?asked)) ?lie)
-  (bind [?draft (- ?exposure (line-worth ?draft ?listener)) []] ?truth)
-  (bind (grave-crime-kept-in ?costly) ?unsayable)
-  (bind (omit-lie ?draft ?costly) ?omitted)
+    (bind ?exposure (+ ?exposure (* ?sober (disclosure-cost ?belief ?listener)))))
+  (bind ?asked (replied-to ?draft))
+  (bind ?lie (+ (* ?sober (lie-cost ?listener)) (drink-noise ?asked)))
+  (bind ?truth [?draft (- ?exposure (line-worth ?draft ?listener)) []])
+  (bind ?unsayable (grave-crime-kept-in ?costly))
+  (bind ?omitted (omit-lie ?draft ?costly))
   (cond
     (case (is-belief ?asked)
-      (bind (+ (* ?sober k-refusal-suspicion) (refusal-rapport ?listener) (refusal-suspects ?costly ?listener)) ?refusal)
-      (bind [(as-reply-to (refusal-line ?asked ?listener) ?asked) ?refusal []] ?best)
-      (if (not ?unsayable) (then (bind (better ?best ?truth) ?best)))
-      (bind (refused-with-reason ?costly ?listener) ?reasoned)
+      (bind ?refusal (+ (* ?sober k-refusal-suspicion) (refusal-rapport ?listener) (refusal-suspects ?costly ?listener)))
+      (bind ?best [(as-reply-to (refusal-line ?asked ?listener) ?asked) ?refusal []])
+      (if (not ?unsayable) (then (bind ?best (better ?best ?truth))))
+      (bind ?reasoned (refused-with-reason ?costly ?listener))
       (if (substantial ?reasoned)
-          (then (bind (better ?best [(as-reply-to ?reasoned ?asked) (* k-norm-reason-suspicion ?refusal) []]) ?best)))
-      (bind (better ?best [(as-reply-to (formulaic answer-rebuff) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []])
-            ?best)
-      (bind (better ?best [(ignorance-lie ?draft) (+ ?lie (ignorance-suspicion ?draft ?refusal)) ?costly]) ?best)
+          (then (bind ?best (better ?best [(as-reply-to ?reasoned ?asked) (* k-norm-reason-suspicion ?refusal) []]))))
+      (bind ?best (better ?best [(as-reply-to (formulaic answer-rebuff) ?asked) (rebuff-cost ?costly ?listener ?refusal ?sober) []]))
+      (bind ?best (better ?best [(ignorance-lie ?draft) (+ ?lie (ignorance-suspicion ?draft ?refusal)) ?costly]))
       (if (said-yes ?draft)
-          (then (bind (better ?best (scored-lie (deny-lie ?draft) ?listener ?lie ?exposure ?costly)) ?best)))
-      (bind (whereabouts-said ?draft) ?where)
+          (then (bind ?best (better ?best (scored-lie (deny-lie ?draft) ?listener ?lie ?exposure ?costly)))))
+      (bind ?where (whereabouts-said ?draft))
       (if (is-content-relation ?where)
           (then (for-each ?elsewhere (elsewhere-lies ?where.subject (what-interval ?where))
-                  (bind (better ?best (scored-lie (whereabouts-moved ?draft ?where ?elsewhere) ?listener ?lie ?exposure ?costly)) ?best))
+                  (bind ?best (better ?best (scored-lie (whereabouts-moved ?draft ?where ?elsewhere) ?listener ?lie ?exposure ?costly))))
                 (for-each ?activity (activity-lies ?where)
-                  (bind (better ?best (scored-lie (msg-keeping ?draft [?activity]) ?listener ?lie ?exposure ?costly)) ?best))
+                  (bind ?best (better ?best (scored-lie (msg-keeping ?draft [?activity]) ?listener ?lie ?exposure ?costly))))
                 (for-each ?alibi (opportunity-explanations ?costly ?listener)
-                  (bind (better ?best (scored-lie (msg-keeping ?draft ?alibi) ?listener ?lie ?exposure ?costly)) ?best))))
+                  (bind ?best (better ?best (scored-lie (msg-keeping ?draft ?alibi) ?listener ?lie ?exposure ?costly))))))
       (if (unsourced-sighting ?asked)
-          (then (bind (better ?best [(as-reply-to (qs /utterable (source-teller @self who-question @that)) ?asked) (bluff-call-cost) []]) ?best)))
+          (then (bind ?best (better ?best [(as-reply-to (qs /utterable (source-teller @self who-question @that)) ?asked) (bluff-call-cost) []]))))
       (for-each ?excuse (innocent-explanations ?costly ?listener)
-        (bind (better ?best (scored-lie (msg-keeping ?draft [?excuse]) ?listener ?lie ?exposure ?costly)) ?best))
-      (bind (shaded-line ?draft ?costly) ?shaded)
+        (bind ?best (better ?best (scored-lie (msg-keeping ?draft [?excuse]) ?listener ?lie ?exposure ?costly))))
+      (bind ?shaded (shaded-line ?draft ?costly))
       (if (substantial ?shaded)
-          (then (bind (better ?best (scored-lie ?shaded ?listener ?lie ?exposure ?costly)) ?best)))
+          (then (bind ?best (better ?best (scored-lie ?shaded ?listener ?lie ?exposure ?costly)))))
       (if (said-some ?omitted)
-          (then (bind (better ?best [?omitted ?lie ?costly]) ?best))))
+          (then (bind ?best (better ?best [?omitted ?lie ?costly])))))
     (else
-      (bind [@nothing 0.0 []] ?best)
-      (if (not ?unsayable) (then (bind (better ?best ?truth) ?best)))
+      (bind ?best [@nothing 0.0 []])
+      (if (not ?unsayable) (then (bind ?best (better ?best ?truth))))
       (if (said-some ?omitted)
-          (then (bind (better ?best [?omitted (- ?lie (line-worth ?omitted ?listener)) ?costly]) ?best)))))
+          (then (bind ?best (better ?best [?omitted (- ?lie (line-worth ?omitted ?listener)) ?costly]))))))
   ?best)
 
 ; (line-worth ?line ?audience) - what saying ?line earns @self toward those ?audience reaches, the
 ; most it earns toward any of them (told-worth over the beliefs it says).
 (define-func line-worth (?line ?audience)
-  (bind (said-beliefs ?line) ?beliefs)
-  (bind 0.0 ?worth)
+  (bind ?beliefs (said-beliefs ?line))
+  (bind ?worth 0.0)
   (for-each ?listener (hearers-of ?audience)
-    (bind (max ?worth (told-worth ?beliefs ?listener)) ?worth))
+    (bind ?worth (max ?worth (told-worth ?beliefs ?listener))))
   ?worth)
 
 ; (better ?held ?other) - of two [<line> <cost> <lies>], the one that costs less, ?held on a tie.
@@ -185,11 +182,11 @@
 ; (caught-chance, as cornered as he is over the crime behind ?costly), what it hid ?exposure and being
 ; known a liar.
 (define-func scored-lie (?line ?listener ?lie ?exposure ?costly)
-  (bind (cornered-share ?costly ?listener) ?cornered)
-  (bind (foresight) ?foresight)
-  (bind 0.0 ?caught)
+  (bind ?cornered (cornered-share ?costly ?listener))
+  (bind ?foresight (foresight))
+  (bind ?caught 0.0)
   (for-each ?claim (said-content-relations ?line)
-    (bind (max ?caught (caught-chance ?claim ?listener ?cornered ?foresight)) ?caught))
+    (bind ?caught (max ?caught (caught-chance ?claim ?listener ?cornered ?foresight))))
   [?line (+ ?lie (* ?caught (+ ?exposure k-known-liar))) ?costly])
 
 ; (cornered-share ?costly ?audience) - how cornered @self is toward those ?audience reaches over the
@@ -198,12 +195,12 @@
 ; chance a lie to him that someone could contradict is caught besides what the claim itself risks
 ; (caught-chance); nothing when no crime is behind them (crime-behind, funcs/links.mc).
 (define-func cornered-share (?costly ?audience)
-  (bind 0.0 ?share)
+  (bind ?share 0.0)
   (for-each ?belief ?costly
-    (bind (crime-behind ?belief ?audience) ?crime)
+    (bind ?crime (crime-behind ?belief ?audience))
     (if (substantial ?crime)
         (then (for-each ?hearer (hearers-of ?audience)
-                (bind (max ?share (/ (* /float 1.0 (links-known ?hearer ?crime)) k-crime-links)) ?share)))))
+                (bind ?share (max ?share (/ (* /float 1.0 (links-known ?hearer ?crime)) k-crime-links)))))))
   ?share)
 
 ; (caught-chance ?claim ?audience ?cornered ?foresight) - the chance the claim ?claim is found false:
@@ -214,12 +211,12 @@
 ; people could be asked, and one of him and another man, whom or whose people could be (checkable).
 ; What he cannot foresee, ?foresight short of all, he weighs as plain.
 (define-func caught-chance (?claim ?audience ?cornered ?foresight)
-  (bind (hearers-of ?audience) ?hearers)
-  (bind @false ?told-false)
+  (bind ?hearers (hearers-of ?audience))
+  (bind ?told-false @false)
   (for-each ?listener ?hearers
-    (if (contradicted ?claim ?listener) (then (bind @true ?told-false) (break))))
-  (bind ?claim.label ?label)
-  (bind (and (says-so ?claim) (is-act ?claim) (has-flag ?label other-party)) ?party)
+    (if (contradicted ?claim ?listener) (then (bind ?told-false @true) (break))))
+  (bind ?label ?claim.label)
+  (bind ?party (and (says-so ?claim) (is-act ?claim) (has-flag ?label other-party)))
   (cond (case ?told-false 1.0)
         (case (contradicted-there ?claim ?hearers) (either-chance k-asked-in-matter ?cornered))
         (case ?party (either-chance (foreseen-chance k-asked-in-matter ?foresight) (* ?cornered ?foresight)))
@@ -230,25 +227,25 @@
 ; test: it is placed at a public venue, whose people could be asked, or it is of its subject and another
 ; man besides ?hearers - a bond, a debt, a stance - whom, or whose people, could be.
 (define-func checkable (?claim ?hearers)
-  (bind (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing) ?place)
-  (bind @false ?checked)
-  (if (is-object ?place) (then (bind (has-flag (kind ?place) public-space) ?checked)))
+  (bind ?place (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing))
+  (bind ?checked @false)
+  (if (is-object ?place) (then (bind ?checked (has-flag (kind ?place) public-space))))
   (for-each ?other [(flip (is-object ?claim.target) ?claim.target @nothing) (flip (is-object ?claim.auxiliary) ?claim.auxiliary @nothing)]
     (if (and (is-object ?other) (neq ?other @self) (neq ?other ?claim.subject) (not (holds-item ?hearers ?other))
              (is-a ?other human))
-        (then (bind @true ?checked))))
+        (then (bind ?checked @true))))
   ?checked)
 
 ; (asked-chance ?claim) - the chance the claim ?claim, which nobody @self knows of could contradict, is
 ; looked into: least at a place its subject's habit puts him in that part of the day, most for an act
 ; @self holds he never did, else plain.
 (define-func asked-chance (?claim)
-  (bind ?claim.subject ?subject)
-  (bind ?claim.label ?label)
-  (bind (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing) ?place)
-  (bind @false ?habitual)
+  (bind ?subject ?claim.subject)
+  (bind ?label ?claim.label)
+  (bind ?place (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing))
+  (bind ?habitual @false)
   (if (and (is-object ?subject) (is-object ?place))
-      (then (bind (substantial (any <frequents ?subject ?place ? (where (part-during @o.auxiliary (what-interval ?claim)))>:@o)) ?habitual)))
+      (then (bind ?habitual (substantial (any <frequents ?subject ?place ? (where (part-during @o.auxiliary (what-interval ?claim)))>:@o)))))
   (cond (case ?habitual k-asked-habit)
         (case (and (is-act ?claim) (is-object ?subject) (unsubstantial (any <ever-held ?subject ?label ?>))) k-asked-unusual)
         (else k-asked-anyone)))
@@ -272,14 +269,14 @@
 ; there could tell, and names nobody who knows it ("Joseph Lane saw you .." is a (set-knows ..)):
 ; "someone saw you on the cove path", "you were on the cove path" - a claim whose source he can ask after.
 (define-func unsourced-sighting (?line)
-  (bind @false ?sighting)
-  (bind @false ?sourced)
+  (bind ?sighting @false)
+  (bind ?sourced @false)
   (if (and (is-belief ?line) (not (matches ?line.target (qs ?..))))
       (then (for-each ?sentence (msg-sentences ?line.target)
-              (cond (case (eq-func-name ?sentence set-knows) (bind @true ?sourced))
+              (cond (case (eq-func-name ?sentence set-knows) (bind ?sourced @true))
                     (case (and (is-content-relation ?sentence) (is-object ?sentence.subject) (eq ?sentence.subject @self)
                                (says-so ?sentence) (substantial (place-of ?sentence)))
-                          (bind @true ?sighting))))))
+                          (bind ?sighting @true))))))
   (and ?sighting (not ?sourced)))
 
 ; (bluff-call-cost) - what asking who said it costs @self: his nerves - volatility and withdrawal against
@@ -293,23 +290,23 @@
 ; (contradicted-there ?claim ?hearers) - someone besides @self and the men ?hearers whom @self holds at
 ; the claim's place in its time, or where its subject was then (who saw him there), could contradict it.
 (define-func contradicted-there (?claim ?hearers)
-  (bind @false ?there)
+  (bind ?there @false)
   (if (is-object (place-of ?claim))
       (then
-        (bind (place-of ?claim) ?place)
-        (bind (what-interval ?claim) ?when)
-        (bind (every <at ? ?place ?when /(limit k-memories-weighed)>:@o) ?held)
-        (bind ?claim.subject ?subject)
+        (bind ?place (place-of ?claim))
+        (bind ?when (what-interval ?claim))
+        (bind ?held (every <at ? ?place ?when /(limit k-memories-weighed)>:@o))
+        (bind ?subject ?claim.subject)
         (if (is-object ?subject)
             (then (for-each ?was (every <doing ?subject ?when /(limit k-memories-weighed)>)
-                    (bind (place-of ?was) ?where)
+                    (bind ?where (place-of ?was))
                     (if (is-object ?where)
-                        (then (bind (concat ?held (every <at ? ?where (what-interval ?was) /(limit k-memories-weighed)>:@o)) ?held))))))
+                        (then (bind ?held (concat ?held (every <at ? ?where (what-interval ?was) /(limit k-memories-weighed)>:@o))))))))
         (for-each ?each ?held
-          (bind ?each.subject ?other)
+          (bind ?other ?each.subject)
           (if (and (is-object ?other) (neq ?other @self) (neq ?other ?subject) (not (holds-item ?hearers ?other))
                    (contradicted ?claim ?other))
-              (then (bind @true ?there) (break))))))
+              (then (bind ?there @true) (break))))))
   ?there)
 
 ; (lie-cost ?audience) - what lying to those ?audience reaches costs @self himself: his scruple -
@@ -320,10 +317,10 @@
   (any /most-substantial {@self politeness ?politeness=0.5})
   (any /most-substantial {@self machiavellianism ?machiavellianism=0.5})
   (any /most-substantial {@self psychopathy ?psychopathy=0.5})
-  (bind (/ (+ ?compassion ?politeness (- 1.0 ?machiavellianism) (- 1.0 ?psychopathy)) 4.0) ?scruple)
-  (bind 0.0 ?warmth)
+  (bind ?scruple (/ (+ ?compassion ?politeness (- 1.0 ?machiavellianism) (- 1.0 ?psychopathy)) 4.0))
+  (bind ?warmth 0.0)
   (for-each ?listener (hearers-of ?audience)
-    (bind (max ?warmth (clamp (stance-band ?listener warmth) 0.0 1.0)) ?warmth))
+    (bind ?warmth (max ?warmth (clamp (stance-band ?listener warmth) 0.0 1.0))))
   (+ (* k-lie-distaste ?scruple) (* k-lie-warmth ?warmth)))
 
 ; (refusal-line ?asked ?audience) - how @self refuses the question ?asked: "I'd rather not say", or,
@@ -334,19 +331,19 @@
 ; (refused-before ?asked ?audience) - @self refused, in the talk he is in, a question that asked what
 ; ?asked asks of one of those ?audience reaches.
 (define-func refused-before (?asked ?audience)
-  (bind @false ?refused)
-  (bind ?asked.target ?question)
-  (bind (what-talk @self) ?talk)
-  (bind (hearers-of ?audience) ?hearers)
+  (bind ?refused @false)
+  (bind ?question ?asked.target)
+  (bind ?talk (what-talk @self))
+  (bind ?hearers (hearers-of ?audience))
   (if (substantial ?talk)
       (then (for-each ?line (bb-public-read-keys ?talk bbk-line)
               (if (and (is-belief ?line) (eq ?line.subject @self)
                        (or (holds-item ?hearers ?line.auxiliary) (eq ?line.auxiliary ?talk))
                        (matches ?line.target (formulaic question-refusal ?..)))
                   (then
-                    (bind (replied-to ?line.target) ?before)
+                    (bind ?before (replied-to ?line.target))
                     (if (and (is-belief ?before) (neq ?before ?asked) (matches ?before.target ?question))
-                        (then (bind @true ?refused) (break))))))))
+                        (then (bind ?refused @true) (break))))))))
   ?refused)
 
 ; (innocent-explanations ?costly ?audience) - the acts @self could say explain away a thing of his the
@@ -354,13 +351,13 @@
 ; those ?audience reaches (crime-behind, funcs/links.mc; excuse-lies, funcs/lies.mc): "it went missing a
 ; week ago", "I lent it to him", "I left it in the boat".
 (define-func innocent-explanations (?costly ?audience)
-  (bind [] ?excuses)
+  (bind ?excuses [])
   (for-each ?belief ?costly
-    (bind (crime-behind ?belief ?audience) ?crime)
+    (bind ?crime (crime-behind ?belief ?audience))
     (if (substantial ?crime)
         (then (for-each ?owned (every <owns @self ?>:@o)
                 (if (or (eq ?owned.target ?belief.subject) (eq ?owned.target ?belief.target))
-                    (then (bind (concat ?excuses (excuse-lies ?owned.target (start-time ?crime))) ?excuses)))))))
+                    (then (bind ?excuses (concat ?excuses (excuse-lies ?owned.target (start-time ?crime))))))))))
   ?excuses)
 
 ; (opportunity-explanations ?costly ?listener) - the lines' contents @self could say explain away his presence at the
@@ -371,30 +368,30 @@
 ; sentences; what ?listener holds with no time of its own cannot be moved to another. From an innocent
 ; man the same line is the truth.
 (define-func opportunity-explanations (?costly ?listener)
-  (bind [] ?excuses)
-  (bind [] ?crimes)
+  (bind ?excuses [])
+  (bind ?crimes [])
   (for-each ?belief ?costly
-    (bind (crime-root ?belief) ?crime)
+    (bind ?crime (crime-root ?belief))
     (if (and (substantial ?crime) (not (holds-item ?crimes ?crime))
              (or (link-opportunity ?listener ?crime) (seen-at-crime ?crime ?listener)))
         (then
-          (bind (concat ?crimes ?crime) ?crimes)
-          (bind (place-of ?crime) ?place)
-          (bind (seconds k-elsewhen-days d) ?shift)
-          (bind (interval (start-time ?crime) (end-time ?crime)) ?when)
+          (bind ?crimes (concat ?crimes ?crime))
+          (bind ?place (place-of ?crime))
+          (bind ?shift (seconds k-elsewhen-days d))
+          (bind ?when (interval (start-time ?crime) (end-time ?crime)))
           (for-each ?seen (knows-every ?listener {@self ? ? ? /(at ?place) /(during (crime-span ?crime)) /maybe-during})
             (if (and (neq (start-time ?seen) ?) (neq (end-time ?seen) ?))
                 (then
-                  (bind ?seen.label ?label)
-                  (bind ?seen.target ?target)
-                  (bind ?seen.auxiliary ?auxiliary)
-                  (bind (- (start-time ?seen) ?shift) ?start)
-                  (bind (- (end-time ?seen) ?shift) ?end)
-                  (bind (interval ?start ?end) ?then)
-                  (bind (concat ?excuses [[?then {@self ?label ?target ?auxiliary /(at ?place) /(i ?start ?end)}]]) ?excuses))))
+                  (bind ?label ?seen.label)
+                  (bind ?target ?seen.target)
+                  (bind ?auxiliary ?seen.auxiliary)
+                  (bind ?start (- (start-time ?seen) ?shift))
+                  (bind ?end (- (end-time ?seen) ?shift))
+                  (bind ?then (interval ?start ?end))
+                  (bind ?excuses (concat ?excuses [[?then {@self ?label ?target ?auxiliary /(at ?place) /(i ?start ?end)}]])))))
           (for-each-row day-parts /(part ?band)
             (if (part-during ?band ?when)
-                (then (bind (concat ?excuses [[{@self frequent ?place ?band}]]) ?excuses)))))))
+                (then (bind ?excuses (concat ?excuses [[{@self frequent ?place ?band}]]))))))))
   ?excuses)
 
 (define-const k-elsewhen-days 1)
@@ -402,15 +399,15 @@
 ; (seen-at-crime ?crime ?listener) - someone besides @self, ?listener and the crime ?crime's victim saw
 ; @self at its spot in its hour, as @self holds them there then (seen-by): a witness ?listener may ask.
 (define-func seen-at-crime (?crime ?listener)
-  (bind (place-of ?crime) ?place)
-  (bind (crime-span ?crime) ?span)
-  (bind @false ?seen)
+  (bind ?place (place-of ?crime))
+  (bind ?span (crime-span ?crime))
+  (bind ?seen @false)
   (if (is-object ?place)
       (then (for-each ?there (every <at ? ?place ?span /(limit k-memories-weighed)>:@o)
-              (bind ?there.subject ?witness)
+              (bind ?witness ?there.subject)
               (if (and (is-object ?witness) (neq ?witness @self) (neq ?witness ?listener) (neq ?witness ?crime.target)
                        (not (empty (placed-at (seen-by ?witness @self ?span) ?place))))
-                  (then (bind @true ?seen) (break))))))
+                  (then (bind ?seen @true) (break))))))
   ?seen)
 
 ; (refusal-rapport ?audience) - the rapport refusing those ?audience reaches costs @self: the warmth
@@ -419,9 +416,9 @@
 (define-func refusal-rapport (?audience)
   (any /most-substantial {@self compassion ?compassion=0.5})
   (any /most-substantial {@self withdrawal ?withdrawal=0.5})
-  (bind 0.0 ?close)
+  (bind ?close 0.0)
   (for-each ?listener (hearers-of ?audience)
-    (bind (max ?close (closeness-share ?listener)) ?close))
+    (bind ?close (max ?close (closeness-share ?listener))))
   (* k-refusal-rapport ?close (/ (+ ?compassion ?withdrawal) 2.0)))
 
 ; (closeness-share ?person) - how close @self feels to ?person, from nothing to 1: the stronger of his
@@ -436,10 +433,10 @@
 ; ?costly raises: a share of the whole penalty of the crime one of them is kept for, or bears out a link
 ; to toward those ?audience reaches (crime-behind, funcs/links.mc), the gravest; nothing when none is.
 (define-func refusal-suspects (?costly ?audience)
-  (bind 0.0 ?penalty)
+  (bind ?penalty 0.0)
   (for-each ?belief ?costly
-    (bind (crime-behind ?belief ?audience) ?crime)
-    (if (substantial ?crime) (then (bind (max ?penalty (crime-penalty ?crime)) ?penalty))))
+    (bind ?crime (crime-behind ?belief ?audience))
+    (if (substantial ?crime) (then (bind ?penalty (max ?penalty (crime-penalty ?crime))))))
   (* k-refusal-suspects ?penalty))
 
 ; (refused-with-reason ?costly ?audience) - the refusal that gives its reason, when what decides it is
@@ -447,14 +444,14 @@
 ; they bring on @self - "it is not fit to speak of" (decorum), "I'll not blacken a name" (the dead).
 ; @nothing when the cost is his own: a guilty man does not say why.
 (define-func refused-with-reason (?costly ?audience)
-  (bind 0.0 ?secret)
-  (bind 0.0 ?improper)
-  (bind 0.0 ?dead)
+  (bind ?secret 0.0)
+  (bind ?improper 0.0)
+  (bind ?dead 0.0)
   (for-each ?belief ?costly
     (for-each ?listener (hearers-of ?audience)
-      (bind (max ?secret (secret-cost ?belief ?listener)) ?secret)
-      (bind (max ?improper (indecorum-cost ?belief ?listener ?audience)) ?improper))
-    (bind (max ?dead (ill-of-dead-cost ?belief)) ?dead))
+      (bind ?secret (max ?secret (secret-cost ?belief ?listener)))
+      (bind ?improper (max ?improper (indecorum-cost ?belief ?listener ?audience))))
+    (bind ?dead (max ?dead (ill-of-dead-cost ?belief))))
   (cond (case (and (> ?dead ?secret) (>= ?dead ?improper)) (formulaic speak-ill-of-dead-refusal))
         (case (> ?improper ?secret) (formulaic decorum-refusal))
         (else @nothing)))
@@ -472,27 +469,27 @@
   (any /most-substantial {@self assertiveness ?assertiveness=0.5})
   (any /most-substantial {@self politeness ?politeness=0.5})
   (any /most-substantial {@self decorum ?decorum=0.5})
-  (bind @false ?improper)
+  (bind ?improper @false)
   (for-each ?belief ?costly
-    (if (has-flag ?belief indecorous-telling) (then (bind @true ?improper) (break))))
-  (bind 0.0 ?regard)
-  (bind 0.0 ?affront)
+    (if (has-flag ?belief indecorous-telling) (then (bind ?improper @true) (break))))
+  (bind ?regard 0.0)
+  (bind ?affront 0.0)
   (for-each ?listener (hearers-of ?audience)
-    (bind (max ?regard (clamp (stance-band ?listener esteem) 0.0 1.0)) ?regard)
-    (bind (max ?affront (clamp (- 0.0 (stance-band ?listener warmth)) 0.0 1.0)) ?affront))
-  (bind (flip ?improper 1.0 ?affront) ?affront)
-  (bind (* k-rebuff-warmth ?regard (- 1.0 (flip ?improper k-improper-license 0.0)) (/ (+ ?compassion ?withdrawal) 2.0)) ?warmth)
-  (bind (* ?refusal (flip ?improper k-indignation-believed 1.0)) ?suspicion)
-  (bind (* k-rebuff-expression ?affront (/ (+ ?tilt ?assertiveness) 2.0) (- 2.0 ?sober)) ?expression)
-  (bind (* k-rebuff-rudeness (/ (+ ?politeness ?decorum) 2.0) ?sober) ?rudeness)
+    (bind ?regard (max ?regard (clamp (stance-band ?listener esteem) 0.0 1.0)))
+    (bind ?affront (max ?affront (clamp (- 0.0 (stance-band ?listener warmth)) 0.0 1.0))))
+  (bind ?affront (flip ?improper 1.0 ?affront))
+  (bind ?warmth (* k-rebuff-warmth ?regard (- 1.0 (flip ?improper k-improper-license 0.0)) (/ (+ ?compassion ?withdrawal) 2.0)))
+  (bind ?suspicion (* ?refusal (flip ?improper k-indignation-believed 1.0)))
+  (bind ?expression (* k-rebuff-expression ?affront (/ (+ ?tilt ?assertiveness) 2.0) (- 2.0 ?sober)))
+  (bind ?rudeness (* k-rebuff-rudeness (/ (+ ?politeness ?decorum) 2.0) ?sober))
   (- (+ ?warmth ?suspicion ?rudeness) (+ ?expression k-pressed-again)))
 
 ; (ignorance-suspicion ?draft ?refusal) - what saying he does not know raises: as much as refusing
 ; when what he is asked is his own, which no man forgets (?refusal), else nothing.
 (define-func ignorance-suspicion (?draft ?refusal)
-  (bind @false ?own)
+  (bind ?own @false)
   (for-each ?content-relation (said-content-relations ?draft)
-    (if (eq ?content-relation.subject @self) (then (bind @true ?own) (break))))
+    (if (eq ?content-relation.subject @self) (then (bind ?own @true) (break))))
   (flip ?own ?refusal 0.0))
 
 ; (drink-noise ?asked) - what drink past staggering adds to the cost of every lie @self might tell in
@@ -501,16 +498,16 @@
 ; sober, nor for a line nobody asked for.
 (define-func drink-noise (?asked)
   (any /most-substantial {@self intoxication ?intoxication=0.0})
-  (bind (clamp (/ (- ?intoxication k-staggering-intoxication) (- 1.0 k-staggering-intoxication)) 0.0 1.0) ?past)
-  (bind 0.0 ?noise)
+  (bind ?past (clamp (/ (- ?intoxication k-staggering-intoxication) (- 1.0 k-staggering-intoxication)) 0.0 1.0))
+  (bind ?noise 0.0)
   (if (and (> ?past 0.0) (is-belief ?asked))
       (then
-        (bind (bb-read ?asked bbk-drink-noise) ?latched)
+        (bind ?latched (bb-read ?asked bbk-drink-noise))
         (if (unsubstantial ?latched)
             (then
-              (bind (- (/ (* /float 1.0 (random-int 0 (* 2 k-drink-noise-grain))) (* /float 1.0 k-drink-noise-grain)) 1.0) ?latched)
+              (bind ?latched (- (/ (* /float 1.0 (random-int 0 (* 2 k-drink-noise-grain))) (* /float 1.0 k-drink-noise-grain)) 1.0))
               (bb-write ?asked bbk-drink-noise ?latched)))
-        (bind (* k-drink-noise ?past ?latched) ?noise)))
+        (bind ?noise (* k-drink-noise ?past ?latched))))
   ?noise)
 
 ; (sober-share) - how much of what lies ahead still weighs with @self: all of it sober, less as drink
@@ -530,36 +527,36 @@
 ; (whereabouts-said ?line) - the content relation ?line says that puts someone at a place, a bare place answering
 ; "where was he": {him be _ _ /(at <place>)}; @nothing when it says none.
 (define-func whereabouts-said (?line)
-  (bind @nothing ?where)
+  (bind ?where @nothing)
   (for-each ?content-relation (said-content-relations ?line)
     (if (and (eq ?content-relation.label be) (substantial (place-of ?content-relation)))
-        (then (bind ?content-relation ?where) (break))))
+        (then (bind ?where ?content-relation) (break))))
   ?where)
 
 ; (whereabouts-moved ?line ?where ?place) - ?line, which puts someone at a place (whereabouts-said:
 ; ?where), putting him at ?place instead: a bare place answering "where was he" said as the bare
 ; place, a whole content relation ("I was on the cove path then") as the same content relation at ?place.
 (define-func whereabouts-moved (?line ?where ?place)
-  (bind ?where.subject ?subject)
-  (bind ?where.label ?label)
-  (bind ?where.target ?target)
-  (bind ?where.auxiliary ?auxiliary)
-  (bind (start-time ?where) ?start)
-  (bind (end-time ?where) ?end)
+  (bind ?subject ?where.subject)
+  (bind ?label ?where.label)
+  (bind ?target ?where.target)
+  (bind ?auxiliary ?where.auxiliary)
+  (bind ?start (start-time ?where))
+  (bind ?end (end-time ?where))
   (msg-keeping ?line (flip (whole-facts ?line) [{?subject ?label ?target ?auxiliary /(at ?place) /(i ?start ?end)}] [?place])))
 
 ; (shaded-line ?line ?costly) - ?line with each stance or bond it says of the beliefs ?costly shaded:
 ; the stance stepped toward nothing, the bond to an acquaintance (shade-stance); @nothing when it says
 ; none.
 (define-func shaded-line (?line ?costly)
-  (bind [] ?said)
-  (bind @false ?shaded)
+  (bind ?said [])
+  (bind ?shaded @false)
   (for-each ?item (msg-sentences /whole ?line)
-    (bind @false ?costs)
+    (bind ?costs @false)
     (if (is-content-relation ?item)
         (then (for-each ?belief (beliefs-saying ?item)
-                (if (holds-item ?costly ?belief) (then (bind @true ?costs) (break))))))
-    (bind (cond (case ?costs (shade-stance ?item @false)) (else @nothing)) ?shade)
-    (cond (case (substantial ?shade) (bind @true ?shaded) (bind (concat ?said ?shade) ?said))
-          (else (bind (concat ?said ?item) ?said))))
+                (if (holds-item ?costly ?belief) (then (bind ?costs @true) (break))))))
+    (bind ?shade (cond (case ?costs (shade-stance ?item @false)) (else @nothing)))
+    (cond (case (substantial ?shade) (bind ?shaded @true) (bind ?said (concat ?said ?shade)))
+          (else (bind ?said (concat ?said ?item)))))
   (flip ?shaded (msg-keeping ?line ?said) @nothing))

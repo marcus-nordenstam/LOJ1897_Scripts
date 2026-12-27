@@ -93,12 +93,12 @@
 ; kind the businesses table gives ?org-kind (an office when it names none), or @nothing.
 (define-func free-premises-for (?org-kind)
   (flip (table-match businesses org-kind ?org-kind building ?fp-bk) ?fp-bk office): ?fp-kind
-  (bind @nothing ?found)
+  (bind ?found @nothing)
   (for-each ?fp-reg (env-entities for-sale-listings)
     (for-each ?fp-b (env-entities ?fp-kind)
       (if (table-match (attr ?fp-reg writing) building (attr ?fp-b address))
         (then
-          (bind ?fp-b ?found)
+          (bind ?found ?fp-b)
           (break)))))
   ?found)
 
@@ -164,12 +164,12 @@
     (table-init ?reg job-id job worker level hiring-date offered offer-date advertise-date shift)
     (if (table-match org-staffing org-kind ?org-kind staff-role ?ep-role)
       (then
-        (bind 0 ?ep-line)
+        (bind ?ep-line 0)
         (repeat (flip (table-match public-orgs kind ?org-kind employee-count ?ep-n)
                       ?ep-n
                       k-default-staff-posts)
           (do
-            (bind (+ ?ep-line 1) ?ep-line)
+            (bind ?ep-line (+ ?ep-line 1))
             (table-add ?reg job-id ?ep-line worker @nothing job ?ep-role
                             shift (draw-shift ?ep-role))))))))
 
@@ -179,7 +179,7 @@
 (define-func seed-study-books ()
   (for-each ?study (env-entities study)
     (repeat k-study-books
-      (bind (table-sample-weighted reading-particulars particular draw) ?genre)
+      (bind ?genre (table-sample-weighted reading-particulars particular draw))
       (if (find-spot ?genre /(on-floor-of ?study)): ?spot
           (then (create-entity ?genre ?spot))))))
 
@@ -187,14 +187,14 @@
 ; table in any of its rooms, @fail when none has room. Mindless: the world is read as it stands
 ; and nothing is claimed - each call sees what the calls before it placed.
 (define-func seed-table-spot (?place ?kind)
-  (bind @fail ?found)
+  (bind ?found @fail)
   (for-each ?room (spatial ?place rooms /env)
     (if (is-spot ?found) (then (break)))
     (for-each ?surface (spatial ?room contents furniture /env)
       (if (and (or (is-a ?surface writing-desk) (is-a ?surface table))
                (find-spot ?kind /(on-top-of ?surface)): ?spot)
         (then
-          (bind ?spot ?found)
+          (bind ?found ?spot)
           (break)))))
   ?found)
 

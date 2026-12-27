@@ -8,7 +8,7 @@
   (flip (none ?what) @nothing (highest /end ?what)))
 
 ; (days-since ?episode) - the days since the episode ?episode, 36500 (a hundred years) for @nothing: what a
-; (when ..) asks of an episode bound before it, (bind (last-of <..>) ?episode).
+; (when ..) asks of an episode bound before it, (bind ?episode (last-of <..>)).
 (define-func days-since (?episode)
   (flip (unsubstantial ?episode) 36500 (elapsed /days ?episode)))
 

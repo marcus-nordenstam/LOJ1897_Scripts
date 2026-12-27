@@ -22,13 +22,13 @@
 ; (asking-talk ?fact) - the talk @self finds out ?fact in: the one he is in when a man in it could tell
 ; him, else none.
 (define-func asking-talk (?fact)
-  (bind (what-talk @self) ?talk)
-  (bind @nothing ?asking)
+  (bind ?talk (what-talk @self))
+  (bind ?asking @nothing)
   (if (substantial ?talk)
       (then
         (for-each ?who (talk-participants ?talk)
           (if (could-ask ?who ?fact)
-              (then (bind ?talk ?asking) (break))))))
+              (then (bind ?asking ?talk) (break))))))
   ?asking)
 
 (task {@self find-out ?fact}:?find-out
@@ -62,15 +62,15 @@
 ; (none-to-ask ?fact ?find-out) - nobody the fact ?fact brings to mind is left for @self to ask: none
 ; he could ask whom he has not sought in vain since he set out on the find-out ?find-out.
 (define-func none-to-ask (?fact ?find-out)
-  (bind @true ?none)
+  (bind ?none @true)
   (for-each ?who (who-could-know ?fact)
     (if (and (is-a ?who human) (could-ask ?who ?fact) (not (sought-in-vain ?who ?find-out)))
-        (then (bind @false ?none) (break))))
+        (then (bind ?none @false) (break))))
   ?none)
 
 ; (asked-here ?who ?find-out) - @self asked ?who for the find-out ?find-out in the talk they are in now.
 (define-func asked-here (?who ?find-out)
-  (bind (substantial (any {@self inquire ?who ? /ever /(caused-by ?find-out)} (where (asked-in-our-talk ?who @o)))) ?asked)
+  (bind ?asked (substantial (any {@self inquire ?who ? /ever /(caused-by ?find-out)} (where (asked-in-our-talk ?who @o)))))
   ?asked)
 
 ; (found-out ?fact) - @self knows what he wondered, ?fact: a fact content relation he holds, when it began for an

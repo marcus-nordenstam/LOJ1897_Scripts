@@ -10,7 +10,7 @@
               {@self withdrawal ?withdrawal}
               {@self age-band youth|young-adult|middle-aged|mature|elderly}
               -{@self craving alcohol}
-    (bind (last-of <{@self go-drink /succ /ever}>:@o) ?last-drink)
+    (bind ?last-drink (last-of <{@self go-drink /succ /ever}>:@o))
     (when (>= (days-since ?last-drink) 3))
     (declare-utility want (* 10.0 (* (min (+ 0.35
                                     (* 0.9 (- 1.0 ?industriousness))

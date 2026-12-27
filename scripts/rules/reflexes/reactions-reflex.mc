@@ -110,24 +110,24 @@
 ; (react ?category ?pov ?actor ?patient ?act) - what @self feels, at ?pov, over the act ?act construed
 ; as ?category: every reactions row of the two.
 (define-func react (?category ?pov ?actor ?patient ?act)
-  (bind (act-severity ?act) ?severity)
+  (bind ?severity (act-severity ?act))
   (for-each-row reactions /(category ?row-category) /(pov ?row-pov) /(kind ?kind) /(focus ?role)
                           /(weight ?weight) /(course ?course) /(span ?span) /(by ?by)
     (if (and (eq ?row-category ?category) (eq ?row-pov ?pov))
         (then
-          (bind (cond (case (eq ?role agent) ?actor)
-                      (case (eq ?role patient) ?patient)
-                      (case (eq ?role self) @self)
-                      (else ?act)) ?focus)
-          (bind (cond (case (eq ?by felt-for) (* ?weight (felt-for ?patient)))
-                      (case (or (eq ?by gravity) (eq ?by grave-holds))
-                        (* ?weight (/ ?severity k-gravest-wrong-severity)))
-                      (case (and (eq ?by crime) (not (and (crime-act ?act) (could-tell ?patient ?act))))
-                        0.0)
-                      (else ?weight)) ?felt)
-          (bind (cond (case (eq ?by gravity) (* ?span ?severity))
-                      (case (and (eq ?by grave-holds) (>= ?severity k-ordinary-wrong-severity)) 0.0)
-                      (else ?span)) ?felt-span)
+          (bind ?focus (cond (case (eq ?role agent) ?actor)
+                             (case (eq ?role patient) ?patient)
+                             (case (eq ?role self) @self)
+                             (else ?act)))
+          (bind ?felt (cond (case (eq ?by felt-for) (* ?weight (felt-for ?patient)))
+                            (case (or (eq ?by gravity) (eq ?by grave-holds))
+                              (* ?weight (/ ?severity k-gravest-wrong-severity)))
+                            (case (and (eq ?by crime) (not (and (crime-act ?act) (could-tell ?patient ?act))))
+                              0.0)
+                            (else ?weight)))
+          (bind ?felt-span (cond (case (eq ?by gravity) (* ?span ?severity))
+                                 (case (and (eq ?by grave-holds) (>= ?severity k-ordinary-wrong-severity)) 0.0)
+                                 (else ?span)))
           (if (or (is-object ?focus) (is-belief ?focus))
               (then (feel ?kind ?focus ?felt (eq ?course held) ?felt-span ?category @nothing @nothing)))))))
 
@@ -332,18 +332,18 @@
 ; feels for ?victim moves him toward ?actor (feel-toward-actor). A death he brought about himself moves
 ; nothing new: he felt it at the deed.
 (define-func feel-for-misfortune (?victim ?misfortune ?actor)
-  (bind (stance-band ?victim care) ?care)
-  (bind (stance-band ?victim warmth) ?warmth)
-  (bind (stance-band ?victim esteem) ?esteem)
-  (bind (stance-band ?victim dread) ?dread)
-  (bind (> ?dread 0.0) ?feared)
-  (bind (and (< ?esteem 0.0) (<= ?care 0.0)) ?despised)
-  (bind (and (>= ?care 0.0) (or (> ?care 0.0) (> ?warmth 0.0))) ?fond)
-  (bind (and ?fond (>= ?care k-deep-care-band)) ?deep)
-  (bind (death-misfortune ?misfortune) ?death)
-  (bind (and ?death ?deep) ?grieves)
-  (bind (max ?care ?warmth) ?fondness)
-  (bind (and ?death (killed-by-self ?victim)) ?his-deed)
+  (bind ?care (stance-band ?victim care))
+  (bind ?warmth (stance-band ?victim warmth))
+  (bind ?esteem (stance-band ?victim esteem))
+  (bind ?dread (stance-band ?victim dread))
+  (bind ?feared (> ?dread 0.0))
+  (bind ?despised (and (< ?esteem 0.0) (<= ?care 0.0)))
+  (bind ?fond (and (>= ?care 0.0) (or (> ?care 0.0) (> ?warmth 0.0))))
+  (bind ?deep (and ?fond (>= ?care k-deep-care-band)))
+  (bind ?death (death-misfortune ?misfortune))
+  (bind ?grieves (and ?death ?deep))
+  (bind ?fondness (max ?care ?warmth))
+  (bind ?his-deed (and ?death (killed-by-self ?victim)))
   (if ?death (then (end-where ?fear {@self emotion fear ?victim} (feeling-held ?fear))))
   (if (and (not ?his-deed) (or ?death (unsubstantial (any <dead ?victim>))))
       (then
@@ -369,10 +369,10 @@
 
 ; (killed-by-self ?victim) - @self killed ?victim: a kill of his on him among his crimes.
 (define-func killed-by-self (?victim)
-  (bind @false ?killed)
+  (bind ?killed @false)
   (for-each ?crime (crimes-done)
     (if (and (is-a ?crime.label kill) (eq ?crime.target ?victim))
-        (then (bind @true ?killed) (break))))
+        (then (bind ?killed @true) (break))))
   ?killed)
 
 ; (death-misfortune ?misfortune) - the misfortune ?misfortune is a death: a condition dead, the act of
@@ -400,7 +400,7 @@
 ; more if he holds that he loved him, as a courtesy to him. Told by anyone else, or by one he holds
 ; to have felt nothing for ?victim, he feels nothing.
 (define-func friend-loss (?victim ?misfortune)
-  (bind (what-teller ?misfortune) ?teller)
+  (bind ?teller (what-teller ?misfortune))
   (if (and (is-object ?teller)
            (neq ?teller ?victim)
            (or (> (stance-band ?teller care) 0.0) (> (stance-band ?teller warmth) 0.0)))
@@ -433,7 +433,7 @@
 
 ; (felt-for ?patient) - how strongly @self feels a wrong done to ?patient; 1 when ?patient is no one.
 (define-func felt-for (?patient)
-  (bind (stance-band ?patient care) ?care)
+  (bind ?care (stance-band ?patient care))
   (any /most-substantial {@self compassion ?compassion=0.5})
   (cond
     (case (not (is-object ?patient)) 1.0)

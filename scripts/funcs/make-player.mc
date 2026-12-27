@@ -24,7 +24,7 @@
   (if ?p
     (then
       (flip (= ?female 1) female male): ?gender
-      (bind middle ?class)
+      (bind ?class middle)
       (table-sample-weighted nationality-dist value weight): ?nat
       (set-attr ?p gender ?gender)
       (set-attr ?p game-role player)

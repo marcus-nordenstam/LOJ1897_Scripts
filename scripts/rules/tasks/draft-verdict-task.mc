@@ -31,11 +31,11 @@
         (stage
           (effects
             (if (bb-any ?draft-verdict bbk-letter)
-                (then (bind (bb-read ?draft-verdict bbk-letter) ?ltr)
-                      (bind (kind ?ltr) ?kind))
-                (else (bind (flip -{? job ?job} offer-letter rejection-letter) ?kind)
+                (then (bind ?ltr (bb-read ?draft-verdict bbk-letter))
+                      (bind ?kind (kind ?ltr)))
+                (else (bind ?kind (flip -{? job ?job} offer-letter rejection-letter))
                       (maintain-proposal {@self CREATE-ENTITY ?kind}:?CREATE-ENTITY
-                        /(postlude (bind (bb-read ?CREATE-ENTITY bbk-created) ?ltr)
+                        /(postlude (bind ?ltr (bb-read ?CREATE-ENTITY bbk-created))
                                    (bb-write ?draft-verdict bbk-letter ?ltr)))))))
 
         ; THE PAGE. Both letters name the seat by its anchors. The offer adds the seat's
@@ -54,18 +54,17 @@
           (effects
             (if (unsubstantial (attr ?ltr writing))
                 (then
-                  (bind (flip (= ?kind offer-letter)
-                              (table-msg offer-letter-doc-table
-                                         [[applicant ?rname] [job-kind ?jk]
-                                          [org-name ?org-name] [job-id ?line]
-                                          [level trainee] [salary ?salary]
-                                          [shift ?shift]]
-                                         /(addressee ?rname) /(address ?raddress))
-                              (table-msg rejection-letter-doc-table
-                                         [[applicant ?rname] [job-kind ?jk]
-                                          [org-name ?org-name] [job-id ?line]]
-                                         /(addressee ?rname) /(address ?raddress)))
-                        ?verdict-msg)
+                  (bind ?verdict-msg (flip (= ?kind offer-letter)
+                                           (table-msg offer-letter-doc-table
+                                                      [[applicant ?rname] [job-kind ?jk]
+                                                       [org-name ?org-name] [job-id ?line]
+                                                       [level trainee] [salary ?salary]
+                                                       [shift ?shift]]
+                                                      /(addressee ?rname) /(address ?raddress))
+                                           (table-msg rejection-letter-doc-table
+                                                      [[applicant ?rname] [job-kind ?jk]
+                                                       [org-name ?org-name] [job-id ?line]]
+                                                      /(addressee ?rname) /(address ?raddress))))
                   (maintain-proposal {@self write-doc ?ltr ?verdict-msg})))))
 
         (stage
@@ -101,9 +100,9 @@
 
 ; The workplace of the org he believes ?job belongs to, or @nothing.
 (define-func job-workplace (?job)
-  (bind @nothing ?workplace)
+  (bind ?workplace @nothing)
   (if (any {?job org ?}): ?of-org
-    (then (bind ?of-org.target ?org)
+    (then (bind ?org ?of-org.target)
           (if (any {?org workplace ?}): ?working
-            (then (bind ?working.target ?workplace)))))
+            (then (bind ?workplace ?working.target)))))
   ?workplace)

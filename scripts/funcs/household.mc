@@ -10,30 +10,30 @@
 
 ; (household-of ?person) - the household whose board holds ?person, or @nothing.
 (define-func household-of (?person)
-  (bind @nothing ?household)
+  (bind ?household @nothing)
   (for-each ?one (bb-public-every ? bbk-member ?person)
-    (bind ?one ?household)
+    (bind ?household ?one)
     (break))
   ?household)
 
 ; (household-at ?unit) - the household of the home ?unit, or @nothing.
 (define-func household-at (?unit)
-  (bind @nothing ?household)
+  (bind ?household @nothing)
   (for-each ?one (bb-public-every ? bbk-home ?unit)
-    (bind ?one ?household)
+    (bind ?household ?one)
     (break))
   ?household)
 
 ; (join-home-household ?unit ?role) - @self, who lives in ?unit, is a member of its household as
 ; ?role, or founds it as its head when it has none.
 (define-func join-home-household (?unit ?role)
-  (bind (household-at ?unit) ?jh-household)
-  (bind ?role ?jh-role)
+  (bind ?jh-household (household-at ?unit))
+  (bind ?jh-role ?role)
   (if (unsubstantial ?jh-household)
       (then
-        (bind (share-object (o /invent household)) ?jh-household)
+        (bind ?jh-household (share-object (o /invent household)))
         (bb-public-write ?jh-household bbk-home ?unit)
-        (bind household-head ?jh-role)))
+        (bind ?jh-role household-head)))
   (join-household ?jh-household ?jh-role))
 
 ; (join-household ?household ?role) - @self is a member of ?household, as ?role.
@@ -51,7 +51,7 @@
 ; (cook-claim-of ?role) - @self's claim, as ?role, to cook for his household: what he knows of
 ; himself, written on his record so every member reads the one number.
 (define-func cook-claim-of (?role)
-  (bind (substantial (any <a-woman @self>)) ?cc-woman)
+  (bind ?cc-woman (substantial (any <a-woman @self>)))
   (cond (case (and ?cc-woman (eq ?role spouse)) k-cook-wife-claim)
         (case (and ?cc-woman (eq ?role child)) k-cook-daughter-claim)
         (case ?cc-woman k-cook-woman-claim)
@@ -73,11 +73,11 @@
 ; betrothed to a man he knows lives there, else as lodger - or founds it as its head.
 (define-func found-household (?h)
   (enter-mind ?h)
-  (bind lodger ?fh-role)
+  (bind ?fh-role lodger)
   (any /most-substantial {@self home @o}): ?fh-home
   (for-each ?fh-lives (every {? home ?fh-home})
     (if (and (neq ?fh-lives.subject @self) (substantial (any {@self spouse|fiancee ?fh-lives.subject})))
-        (then (bind spouse ?fh-role) (break))))
+        (then (bind ?fh-role spouse) (break))))
   (join-home-household ?fh-home ?fh-role)
   (exit-mind))
 
