@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; MIRROR - @self turns to face the way ?other faces, not to face ?other.
 ;
-; PORTED from the C++ handler (action_unification_plan.md). The distinction is the whole
+; The distinction is the whole
 ; act: two men side by side at a counter face the same way, and that is mirroring.
 ; Same branch as TURN-TO - snap unpresented, swing presented - over (face-as ..)
 ; instead of (face-toward ..).

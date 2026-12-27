@@ -1,11 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; INGEST - a draught or a mouthful of ?thing goes down.
-;
-; PORTED from the C++ handler (action_unification_plan.md). Its run_func returned success and nothing
-; else: what a draught DOES to what is drunk - how much it takes, and whether that
-; empties the vessel - was never the handler's, and is not here either. It arrives
-; with the eating and drinking set, which needs an `amount` attr the food archetype
-; does not yet carry (plan section 11).
+; What it takes from the vessel is not built (Merlin docs/plans/action_unification_plan.md section 6).
 ; ----------------------------------------------------------------------------
 
 (action {@self INGEST ?thing}:?INGEST

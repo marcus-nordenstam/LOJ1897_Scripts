@@ -1,6 +1,5 @@
 ; ----------------------------------------------------------------------------
-; classify-secret-crime - FEAR OF EXPOSURE (Merlin docs/plans/deception_plan.md, "Where a secret
-; comes from"): a crime @self remembers doing or trying makes a SET of secrets with the crime their
+; classify-secret-crime - FEAR OF EXPOSURE (Merlin docs/social/deception.md): a crime @self remembers doing or trying makes a SET of secrets with the crime their
 ; one root - the act, the acts of his it was done for, his whereabouts across it, what he holds of its
 ; victim and what he meant toward him (what-exposes, funcs/secrets.mc). A crime he broke off before it
 ; concluded is no deed (crimes-done). Of the acts of one task the most precise is the crime

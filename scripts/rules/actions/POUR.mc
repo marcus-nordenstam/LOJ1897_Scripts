@@ -1,10 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; POUR - fluid runs from ?source into ?vessel.
-;
-; PORTED from the C++ handler (action_unification_plan.md). Its run_func returned success and nothing
-; else: "minting the fluid, how much of it there is and which vessel holds it" was
-; left to the corpus, and the corpus has no fluid model yet - it arrives with the
-; eating and drinking set, whose `amount` attr this waits on (plan section 11).
+; The fluid itself is not built (Merlin docs/plans/action_unification_plan.md section 6).
 ; ----------------------------------------------------------------------------
 
 (action {@self POUR ?source ?vessel}:?POUR

@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; giving - a thing handed from one man to another is an exchange, offered in a talk and always
-; answered (Merlin docs/plans/give_activity_plan.md). Each scenario seeds men into the states the
+; answered (Merlin docs/plans/talk_and_top_task_design.md section 3). Each scenario seeds men into the states the
 ; corpus's own drivers key on; nothing here proposes (mlint gauntlet-purity). The funcs are written once
 ; here; giving-jump.mc runs them under the jump clock, giving-real.mc under the real clock, presented
 ; round the man who is thanked.

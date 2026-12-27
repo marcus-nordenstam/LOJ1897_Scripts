@@ -3,7 +3,7 @@
 ; a question or a telling's beat - without the .mgr templates enumerating every combination. Each
 ; block's first row whose conditions hold says its text, and the rows that share that row's
 ; conditions are its alternatives, drawn among by the speaker's tendency to their styles (`:: <style>`
-; after the text, Merlin docs/plans/variation_plan.md). The conditions are the phrasebook's.
+; after the text, Merlin docs/nlg/dialogue_nlg.md section 3). The conditions are the phrasebook's.
 ; A question vouches for or doubts no one: its subject: conditions never hold.
 ; -----------------------------------------------------------------------------
 

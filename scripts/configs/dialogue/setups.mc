@@ -1,5 +1,5 @@
 ; The deception world's setups: each a no-arg func the bring-up calls right after the world's startup,
-; at its start instant (Merlin docs/plans/setups_plan.md).
+; at its start instant (Merlin docs/setups.md).
 
 ; (arc11-homes) - the Hamons' home and Matthew Vautrin's, each in a building apart from Wilbur's and the
 ; shared home's.

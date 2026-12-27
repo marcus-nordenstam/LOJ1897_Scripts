@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; aka - that a man @self holds no face for is one he knows (identity plan R17, R21, R30): by the
+; aka - that a man @self holds no face for is one he knows (Merlin docs/knowledge_and_terms.md 4.10): by the
 ; report that named him, as he is named, and by what is held of both, over the night. The two stay two
 ; objects; the belief says they are one man.
 ; ----------------------------------------------------------------------------

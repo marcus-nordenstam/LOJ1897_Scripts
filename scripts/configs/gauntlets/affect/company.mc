@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; affect-company - friendship as the affect design has it (affect_design.md section 6): contact ->
+; affect-company - friendship as the affect design has it (docs/knowledge_and_terms.md 4.4): contact ->
 ; warmth -> friend, one-sided and held while the liking holds; the liking fades only after
 ; k-warmth-fade-days with no contact (drift). Four pairs of men, each pair of one class:
 ;   lodgers  - two acquaintances lodging under one roof with an interest in common, so they meet and fit:

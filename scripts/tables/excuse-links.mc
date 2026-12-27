@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; excuse-links - the ways a man explains away a link between him and a thing of his found where it
-; should not be (Merlin docs/plans/deception_plan.md, "The answer": excuse-lie), each an act the town
+; should not be (Merlin docs/social/deception.md: excuse-lie), each an act the town
 ; already does, ended before the crime: it was stolen from him, he gave it away, he left it somewhere.
 ; Read by excuse-lies (funcs/lies.mc), which captures the thing, its kind and the instant the act ended before;
 ; the vet weighs each by what it asserts.

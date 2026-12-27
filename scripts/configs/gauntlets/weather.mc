@@ -1,4 +1,4 @@
-; The weather gauntlet's funcs (identity plan step 1c), included by weather-jump.mc and
+; The weather gauntlet's funcs, included by weather-jump.mc and
 ; weather-real.mc: a thick fog lies on the town, a region. Out of doors a man sees his region's
 ; weather and holds it; the fog leaves a fifth of a look at a man in a lit room from out of doors, a
 ; fifth or less - the daylight too - at a man out of doors, and all of it between two men indoors; and

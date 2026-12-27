@@ -1,6 +1,5 @@
 ; ----------------------------------------------------------------------------
-; utterance.mc - THE VET (Merlin docs/plans/deception_plan.md, "Choosing what to say", "The answer",
-; "Recording the lie"): every line @self says or writes is drafted by what he wants and passes
+; utterance.mc - THE VET (Merlin docs/social/deception.md): every line @self says or writes is drafted by what he wants and passes
 ; (formulate-utterance ?draft ?listener ?intent) on its way. A draft that tells ?listener nothing that costs him
 ; is said as drafted; one that does is weighed against what he could say instead - the refusal, the
 ; rewordings a lie is made of (funcs/lies.mc), or, for a line nobody asked for, saying nothing - by what

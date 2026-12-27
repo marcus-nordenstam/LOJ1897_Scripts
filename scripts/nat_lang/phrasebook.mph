@@ -1,6 +1,6 @@
 ; -----------------------------------------------------------------------------
 ; phrasebook.mph - the shared, language-neutral phrasing-selection layer. No content relation text and no
-; belief shapes: those live in packs/<lang>/*.mgr. See Merlin docs/plans/variation_plan.md.
+; belief shapes: those live in packs/<lang>/*.mgr. See Merlin docs/nlg/dialogue_nlg.md section 3.
 ;
 ;   attitudes: / styles: / positions:  the tags a pack's productions carry (`:: warm elaborated`).
 ;              The first attitude is the unmarked one, carried by a production that names none.

@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; alibi-activities - what a man may say he was doing instead of what he did (Merlin
-; docs/plans/deception_plan.md, "The alibi, the bluff, the correction"): each an act the town already
+; docs/social/deception.md): each an act the town already
 ; does, read by activity-lies (funcs/lies.mc), which captures who is said to do it, where and when; the
 ; vet weighs each by who could contradict it.
 ;

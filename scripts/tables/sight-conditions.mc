@@ -1,4 +1,4 @@
-; How far a look carries (identity plan R20): the true distance is divided by the beholder's eyesight
+; How far a look carries: the true distance is divided by the beholder's eyesight
 ; times what the light where the man seen stands leaves of a look, times what the weather leaves of it
 ; when either of them is outdoors. It bears on a man noticeable about a crime alone: anyone else in view
 ; within 30 m is known in any light. A level or strength no row names leaves all of it.

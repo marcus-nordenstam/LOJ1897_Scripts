@@ -3,7 +3,7 @@
 ; REMEMBERS ({?focus <reportable-crime act> @self}), or ?focus, a man he came on dead
 ; (reflexes/report-crime-reflex.mc). What he reports is (report-of ?focus ?listener) (funcs/report.mc).
 ; A world with a PLAYER: the law is the player, and the report is told him in person, wherever
-; he is (Merlin docs/plans/crime_report_plan.md R1), within the crime report it makes
+; he is, within the crime report it makes
 ; (make-crime-report) - he owes it him, and the say driver seeks him out and hails him with it;
 ; the law hailing him first, the report is a part of their talk, its crime report made within it.
 ; once told, he stays in the report while the two talk, the talk about what he reports

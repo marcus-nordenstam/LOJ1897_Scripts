@@ -1,7 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; STOW - ?thing goes out of the hand, onto the body, out of sight.
 ;
-; PORTED from the C++ handler (action_unification_plan.md). The handler's whole run_func is here: the
+; The
 ; grip moves from the hand to the MAN (the grip store is exclusive, so gripping onto
 ; @self drops the hand's hold on its own - there is no detach), and the thing stops
 ; being there to be seen. The scene half is the same two moves in pictures: off the

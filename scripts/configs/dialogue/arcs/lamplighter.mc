@@ -658,7 +658,7 @@
   (lamplighter-player-by (setup-cast gambler)))
 
 ; (lamplighter-friend-knows-grievance-setup) - Elias has found Walter Pike, and Thomas Gallichan holds Edwin Bowden
-; humiliated by Walter: the man he supposes meant Walter harm (Merlin docs/plans/supposition_plan.md).
+; humiliated by Walter: the man he supposes meant Walter harm (Merlin docs/knowledge_and_terms.md 4.12).
 (define-func lamplighter-friend-knows-grievance-setup ()
   (lamplighter-acquaintance-player-setup)
   (enter-mind (setup-cast victim-friend))

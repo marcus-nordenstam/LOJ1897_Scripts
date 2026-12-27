@@ -1,11 +1,9 @@
 ; ----------------------------------------------------------------------------
 ; TURN-TO - @self turns on the spot until he faces ?target.
 ;
-; PORTED from the C++ handler (action_unification_plan.md). ONE ALGORITHM, ONE BRANCH,
+; ONE ALGORITHM, ONE BRANCH,
 ; and the branch is at the write: unpresented SNAPS the box round and is done in that
 ; instant, presented swings the body at its turn rate over as many frames as it takes.
-; The handler's own shape exactly - the whole of its unpresented path was a yaw write
-; and a success, and its presented path was Turn() and no outcome.
 ; ----------------------------------------------------------------------------
 
 (action {@self TURN-TO ?target}:?TURN-TO

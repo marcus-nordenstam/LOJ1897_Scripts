@@ -127,7 +127,7 @@
 ; may extend the set.
 (.state role (.sub ^human) (.flags appraisal-input) (.tar role))
 
-; Relational stance (see Docs/social/relational_stance.md) - the durable, signed,
+; Relational stance (see docs/knowledge_and_terms.md 4.4) - the durable, signed,
 ; per-target orientation toward another person: the slow leaky integral
 ; of the directed emotions felt about that target (Class I) plus standing
 ; contributions (Class II). FOUR orthogonal scalars; the structural tie
@@ -675,7 +675,7 @@
 (.state threaten-act (.sub ^human) (.tar ^threaten-act))
 (.state unease (.sub ^human) (.tar ^talk) (.flags motivation))
 ; aka <man> - the subject, a man @self holds no face for, is <man>, as sure as the evidence makes it: two
-; objects kept and believed one man, never made one (identity plan R17). Minted and ended by the aka
+; objects kept and believed one man, never made one. Minted and ended by the aka
 ; thinks (thinks/aka-*-think.mc).
 (.state aka (.sub ^human) (.tar ^human))
 ; wonder <fact> - @self wants to know the fact content relation <fact> ({?home supper-hour ?}), or which man the

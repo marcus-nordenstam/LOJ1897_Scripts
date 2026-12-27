@@ -106,7 +106,7 @@
 ; (claim-known-false ?fact) - ?fact, told @self of himself, is one his own memory says is false
 ; (contradicted): "Pirouet saw you throw it in the sea" when he hid it under the gorse. He holds it as
 ; false; what the speaker believes is the who-knows entry set-heard wrote, and it ties nothing (Merlin
-; docs/plans/deception_plan.md, step 7, RULED 7.5 (b)). An act of his own is his memory's alone to say: a
+; docs/social/deception.md). An act of his own is his memory's alone to say: a
 ; told act is not a claim of this kind. A claim of no time ("you were on the cove path") is false when he
 ; was never there.
 (define-func claim-known-false (?fact)

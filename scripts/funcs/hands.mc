@@ -3,7 +3,7 @@
 ;
 ; A thing is held by a HAND and let go AT A PLACE, and both of those are writes on
 ; the spatial index - the same two writes at either LOD, because two hands is two
-; things carried whoever is watching (action_unification_plan.md 5.2 finding 3).
+; things carried whoever is watching.
 ; GRASP and STACK-TAKE take; UNGRASP and PUT release. The PICTURE of it - the socket
 ; the thing hangs on, the transform it comes to rest at - is the presentation wall's
 ; and lives in funcs/presentation.mc.

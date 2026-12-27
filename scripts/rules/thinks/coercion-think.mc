@@ -1,6 +1,5 @@
 ; ----------------------------------------------------------------------------
-; coercion.mc - the repeat-demand loop (see Docs/hsim/hsim_crime.md "Blackmail /
-; coercion").
+; coercion.mc - the repeat-demand loop.
 ;
 ; PURE .mc (no C++ generator). An actor holding a standing coercion anchor
 ; ({@self extort X <demand>}, the ONGOING verb state the silence_coerce

@@ -296,7 +296,7 @@
   ; (Relational stance no longer uses band-kind aux taxonomies; the continuous
   ; warmth/esteem/trust/attraction scalar projects directly to infinitive
   ; verb-state beliefs - like/dislike/admire/... - declared in states.mon's
-  ; (stance) block. See Docs/social/relational_stance.md.)
+  ; (stance) block. See docs/knowledge_and_terms.md 4.4.)
 
   (death-cause
     (.. disease-death accident-death old-age childbirth suicide)

@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; exchange.mc - a thing handed from one man to another (Merlin docs/plans/give_activity_plan.md).
+; exchange.mc - a thing handed from one man to another (Merlin docs/plans/talk_and_top_task_design.md section 3).
 ; The giver makes his OFFER in a talk the two are in, once his offering line is said - in the talk,
 ; or as the opening of the hail that began it: an exchange, its offer record on its board keyed by the
 ; man offered (bbk-offer, boards/giving.mc). The man offered always answers it, as a hail is answered:

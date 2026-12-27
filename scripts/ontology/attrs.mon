@@ -30,7 +30,7 @@
 ; Bounds are DECLARED per-archetype via (spatial bounds) and live in the env's
 ; t_bounds_store - there is no obb attr and no bounds state: (spatial ?x bounds) reads them.
 ; Structural topology (parent/parts) lives in the struct skeleton (engine substrate),
-; not in attrs - see spatial_mind_index_plan.md; the skeleton is fed by set_parent at
+; not in attrs - see docs/spatial_mind_index.md; the skeleton is fed by set_parent at
 ; creation and read via the fused (spatial ?ent parts K? /env?) op + the C++
 ; struct_children_of helpers.
 
@@ -418,7 +418,7 @@
 (.attr presentation-variant (.entity ^physical-object|^space -^being -^body-part -^gm -^region) (.type str) (.flags imperceptible presentation-variant))
 
 ; /blocks-nav-terrain - when 1, the entity's OBB footprint rasterises as a
-; terrain-walkability blocker during t_nav_terrain::build (nav_v2_plan.md §7).
+; terrain-walkability blocker during t_nav_terrain::build.
 ; Defaults to 0 on plain `structure`; archetypes that physically obstruct the
 ; ground (buildings, walls, fences, gates, large rocks, tree trunks) override
 ; to 1 in their own pop. Connector throat clearing (§7.3) overrides

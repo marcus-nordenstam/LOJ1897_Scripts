@@ -1,4 +1,4 @@
-; The Shot_Street world's setups (Merlin docs/plans/setups_plan.md).
+; The Shot_Street world's setups (Merlin docs/setups.md).
 ; The lamplighter's setups begin at nine in the evening, after nightfall, in place of the world's
 ; afternoon start.
 

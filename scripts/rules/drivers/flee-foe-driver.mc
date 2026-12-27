@@ -8,7 +8,7 @@
 ; The flight is a run for home: breaking co-presence interrupts the assault (the current
 ; blow needs the parties together), so a pursuer must re-close before the next blow. This
 ; is the compact flee - the probabilistic escape-roll + the scream-for-help / cry-alarm
-; sub-chains are a deferred refinement (see fight_decomposition_plan section 4).
+; sub-chains are a deferred refinement.
 ;
 ; MAINTAINED on the RECORD of the blow (/ever), as fight-defence is: the blow itself lasts a
 ; minute, so a flight kept on it would be withdrawn the moment the blow ends. The concluded-flight

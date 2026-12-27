@@ -1,6 +1,5 @@
 ; ----------------------------------------------------------------------------
-; jilt-driver - the Smith genesis (see Docs/hsim/hsim_social.md "Ending an affair by
-; choice: jilt").
+; jilt-driver - the Smith genesis: ending an affair by choice.
 ;
 ; A lover bond endable by CHOICE - before this rule, lover bonds ended only
 ; by death, marriage or divorce. The lead form is betrothal-triggered: an NPC

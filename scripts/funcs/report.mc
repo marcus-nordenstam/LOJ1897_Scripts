@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; report - what a man reports of a crime (Merlin docs/plans/crime_report_plan.md 3.2), told to the
+; report - what a man reports of a crime, told to the
 ; player when the world has one, written for the record when it has none (tasks/report-crime-task.mc).
 ; Its content is what he holds and nothing else; how it is said is his voice's.
 ; ----------------------------------------------------------------------------
@@ -26,7 +26,7 @@
   (flip (empty ?pairs) ?line (set-msg-rider ?line /(descriptions ?pairs))))
 
 ; (dead-body-discovery-report ?find ?listener) - what @self tells ?listener of his find ?find of a dead man, by what he
-; takes ?listener to know (crime_report_plan.md 3.2): a man ?listener knows is named, with the state he
+; takes ?listener to know: a man ?listener knows is named, with the state he
 ; was found in; any other is introduced as a body where he found it, then, when @self holds his name,
 ; who he is - the bond @self stood in to him, else who-is - "I have found a body in Cooper's Passage.
 ; It's a fellow named Walter Pike, an acquaintance." - the line identifying the dead man by that name.

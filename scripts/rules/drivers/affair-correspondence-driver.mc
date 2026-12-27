@@ -1,6 +1,5 @@
 ; ----------------------------------------------------------------------------
-; affair-correspondence.mc - the letter channel of a covert affair
-; (see Docs/hsim/hsim_social.md "Conduct channel 1: correspondence").
+; affair-correspondence.mc - the letter channel of a covert affair.
 ;
 ; PURE .mc (no C++ generator) - sibling of the other affair/motive rules:
 ;   - ?paramour is the actor's first live third-party lover (a lover who is

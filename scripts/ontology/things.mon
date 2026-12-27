@@ -394,7 +394,7 @@
           (forged-letter (.inherit-bounds letter))
           ; A dying ancestor's grievance, written for his descendants to read.
           (family-history-letter (.inherit-bounds letter))
-          ; Affair correspondence (see Docs/hsim/hsim_social.md).
+          ; Affair correspondence.
           ; A love-letter's writing carries the affair fact itself
           ; ({author lover recipient}) - reading one IS discovering
           ; the affair. A tryst-note's writing carries a concrete

@@ -345,7 +345,7 @@
         (case (substantial (any /most-substantial {?wk-acquainted /ever acquaintance ?whom})) ?wk-acquainted)
         (else @unknown)))
 
-; The supposition's hooks (Merlin docs/plans/supposition_plan.md). An act is against the one it names when it is
+; The supposition's hooks (Merlin docs/knowledge_and_terms.md 4.12). An act is against the one it names when it is
 ; construed a wrong done him. Another man's trait only he feels is the asker's estimate: the population's mean,
 ; moved toward the impression of him that evidences it by the impression's weight times the asker's certainty.
 (define-func /against-act against-act (?aa-act)

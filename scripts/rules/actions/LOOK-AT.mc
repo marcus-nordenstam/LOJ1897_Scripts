@@ -1,13 +1,13 @@
 ; ----------------------------------------------------------------------------
 ; LOOK-AT - @self puts his attention on ?target and his head round to it.
 ;
-; PORTED from the C++ handler (action_unification_plan.md). TWO EFFECTS, one mental and one
+; TWO EFFECTS, one mental and one
 ; physical, and the mental one is the point: (push-attention ..) is what makes the
 ; attended-whereabouts verify notice that the thing he is looking at has moved or gone.
 ; The head yaw is a PART write - the head carries its own box parented to the man - so
 ; a man can look at something without turning his shoulders to it.
 ;
-; PROCEDURAL: the handler returned no outcome and the .act said run = ?. A look lasts
+; PROCEDURAL: a look lasts
 ; until the proposer stops wanting it, which is why the animation layer re-resolves the
 ; target's position every frame rather than this act re-aiming it.
 ; ----------------------------------------------------------------------------

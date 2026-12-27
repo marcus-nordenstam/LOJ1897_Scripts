@@ -33,23 +33,22 @@ scripts/
     tables/         authored data the rules and the engine read by table lookup
     ontology/       the game's ontology (.mon, one s-expr tree language): things.mon the physical
                     tree with its pops, concepts.mon the abstract tree, the name pools, states.mon
-                    + tasks.mon the relation definitions, attrs.mon + spatials.mon the attr /
+                    the relation definitions, attrs.mon + spatials.mon the attr /
                     spatial / struct definitions, ontology.mon the (using ..) index
     configs/        run configs (.mc): historical_1yr.mc and its siblings, and gauntlets/
                     (one funcs file per gauntlet - <name>.mc, its scenarios and laws - included
                     by one config per clock, <name>-jump.mc and <name>-real.mc; the suite is
                     Merlin/tests/gauntlets/run_gauntlets.ps1). A relative --cfg resolves here
-    chronicle/      the (chronicle ..) stream declarations: crime, verdict, tombstone
+    boards/         the blackboard keys, public and private, each declared once
+    bounds/         the sizes of the kinds no asset gives one
+    descriptions/   the named descriptions, (define-description ..), written <name ..>
+    dialogue/       the player's common questions
+    chronicle/      the (chronicle ..) stream declarations: crime, told, verdict, tombstone
     nat_lang/       grammar packs and the phrasebook, for converting between the Merlin
                     knowledge representation and natural language
-    tests/          corpus-side probes
-    ms1/            identity drivers and reactions
-    interactive/    THE DEAD TREE, nothing loads it: 57 .ms2 skill and reasoning files, 47
-                    .act binding files (still read by GrymEngine's ActionBindingTable), a
-                    knowledge/ folder and actions_hs/ holding two unported .mc actions.
-                    It is deleted file by file as each skill is ported into rules/ or ruled
-                    dead - see docs/plans/hse_unification_plan.md section 6 in the Merlin
-                    repo. Do NOT author anything new here.
+    interactive/    THE DEAD TREE, nothing loads it: .ms2 skill and reasoning files and a
+                    knowledge/ folder, deleted file by file as each skill is ported into
+                    rules/ or ruled dead. Do NOT author anything new here.
 
 AUTHORING RULES live in `Merlin/CLAUDE.md` (the NPC behaviour authoring conventions) and are
 enforced by mlint:

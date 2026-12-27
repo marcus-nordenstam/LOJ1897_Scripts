@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; identity - the evidence short of an anchor that a man @self holds no face for is one he knows
-; (identity plan R17, R30): what it is is read here, and the aka thinks believe it.
+; (Merlin docs/knowledge_and_terms.md 4.10): what it is is read here, and the aka thinks believe it.
 ; ----------------------------------------------------------------------------
 
 ; WHAT @self WONDERS OF WHO A MAN IS (R14, R31). Of a man he knows only from lines (reported): his

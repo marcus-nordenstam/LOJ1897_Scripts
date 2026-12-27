@@ -1,4 +1,4 @@
-; The voice a man's lines carry (funcs/variation.mc, Merlin docs/plans/variation_plan.md).
+; The voice a man's lines carry (funcs/variation.mc, Merlin docs/nlg/dialogue_nlg.md section 3).
 
 ; A trait at or below this is low in his voice, at or above the next high, between them mid.
 (define-const k-trait-band-low-max 0.33)

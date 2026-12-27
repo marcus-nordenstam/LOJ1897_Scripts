@@ -1,7 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; lies.mc - what a line says that a man believes, what it costs him to say, whether a listener could
-; contradict it, and the rewordings a lie is made of (Merlin docs/plans/deception_plan.md, "The answer",
-; "Keeping the stories straight", "What a listener knows"). The vet (formulate-utterance,
+; contradict it, and the rewordings a lie is made of (Merlin docs/social/deception.md). The vet (formulate-utterance,
 ; funcs/utterance.mc) weighs them; nothing here chooses.
 ; ----------------------------------------------------------------------------
 

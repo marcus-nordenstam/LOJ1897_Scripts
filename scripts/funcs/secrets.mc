@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; secrets.mc - what a man keeps secret and what it costs or relieves him to tell it (Merlin
-; docs/plans/deception_plan.md, "The secret", "Where a secret comes from", "The costs"). A secret
+; docs/social/deception.md). A secret
 ; is a belief kept for a ROOT, the belief its motive stands on (set-secret / secret); E and R are
 ; reckoned toward a listener when they are needed, never stored.
 ; ----------------------------------------------------------------------------

@@ -1,6 +1,5 @@
 ; ----------------------------------------------------------------------------
-; affair_rendezvous - the lovers MEET (see Docs/hsim/hsim_social.md "Conduct
-; channel 2: rendezvous"). The think sibling of affair-correspondence (the
+; affair_rendezvous - the lovers MEET. The think sibling of affair-correspondence (the
 ; letter channel).
 ;
 ; PURE .mc (no C++ generator), no shared macro: ONE rule per rendezvous KIND,

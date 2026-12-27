@@ -33,8 +33,8 @@
 ; tell_about response that names a deceased person renders cleanly in Swedish
 ; instead of falling through to a realize miss in _assemble_nl. "framlidne" is
 ; the standard Swedish formal form for "the late"; v1 ships it for both
-; masculine and feminine subjects (gender-inflected variants are a Phase 7.1
-; morphology follow-up - see dialogue_nlg_phase7_design.md section 7.5).
+; masculine and feminine subjects (gender-inflected variants are not
+; written yet).
 "framlidne $pname(PNAME)"
 (o {@o /past name $pname(PNAME)})
 .

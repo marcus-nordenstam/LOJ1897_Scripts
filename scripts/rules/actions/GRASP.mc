@@ -4,7 +4,7 @@
 ;
 ; THE HAND IS AN ARGUMENT, not part of the label. (sided aux ..) resolves the engaged
 ; motor per belief from the side-bearing value in the aux slot, so one action serves
-; both hands and the two labels disappear (action_unification_plan.md 5.2 finding 1).
+; both hands and the two labels disappear.
 ;
 ; Presented, the task has already stood within reach and reached, so the hand is at the
 ; thing; unpresented, being in its space is the whole precondition. THE GRIP IS THE SAME

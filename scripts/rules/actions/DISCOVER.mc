@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; DISCOVER ?thing - ?thing befalls @self: he comes on it where it lies, never having set out to find
-; it (Merlin docs/plans/discover_plan.md). Nothing proposes it and it runs on no motor: its memory is
+; it. Nothing proposes it and it runs on no motor: its memory is
 ; minted born ended, at the spot it lay at. A sought find stays find-thing's success.
 ; ----------------------------------------------------------------------------
 

@@ -1,6 +1,5 @@
 ; ----------------------------------------------------------------------------
-; links.mc - HOW CORNERED HE IS (Merlin docs/plans/deception_plan.md, "What makes knowledge
-; incriminating", "Step 7, drafted"): what @self takes a man to know that, taken together, ties him or a
+; links.mc - HOW CORNERED HE IS (Merlin docs/social/deception.md): what @self takes a man to know that, taken together, ties him or a
 ; thing of his to a crime of his - the four links the detective works by. Nothing is stored: each link is
 ; read off the who-knows table and the lies he told that man when it is asked.
 ;   MOTIVE      - a state of his toward the victim (the debt, the bond): "you owed Kerrigan eleven pounds".

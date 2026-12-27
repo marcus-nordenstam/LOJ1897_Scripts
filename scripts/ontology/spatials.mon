@@ -1,4 +1,4 @@
-; Spatial-struct + spatial-label declarations (spatial_struct_unification_plan.md sections 3-4).
+; Spatial-struct + spatial-label declarations (docs/spatial_mind_index.md).
 ;
 ; A SPATIAL-STRUCT is a physical edge store (the storage). A SPATIAL-LABEL is a named
 ; lens / belief-label over one struct; the (spatial ?ent <label>) read op and the

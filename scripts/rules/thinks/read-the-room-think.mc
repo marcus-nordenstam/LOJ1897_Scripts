@@ -1,6 +1,5 @@
 ; ----------------------------------------------------------------------------
-; read-the-room - THE THREEFOLD DESIGN for the social drives (Merlin docs/plans/social_reading_plan.md
-; part 3): the right situation, reading the situation, the drive on the reading's results. A man reads
+; read-the-room - THE THREEFOLD DESIGN for the social drives: the right situation, reading the situation, the drive on the reading's results. A man reads
 ; the room only while he takes part in a social activity ((.flags social): a talk, an occasion, a shift,
 ; impromptu socializing), the first time in each and then once every k-read-room-seconds. One reading
 ; writes onto his own board (boards/social.mc) what changed in it: the strangers worth getting to know

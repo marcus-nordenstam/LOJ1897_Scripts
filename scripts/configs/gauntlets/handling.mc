@@ -17,7 +17,7 @@
 ;                 glass. He sets it down on the floor.
 ;   on-his-way  - a man who owes another money has called on him at home to pay him, as the creditor's
 ;                 shift across the town calls him: "Your money" - the creditor stops for it, takes it,
-;                 and then sets out for his shift (Merlin docs/plans/give_activity_plan.md).
+;                 and then sets out for his shift (Merlin docs/plans/talk_and_top_task_design.md section 3).
 ;   clean-give  - before pub C: the same debt, the payee at hand and free. The coins change hands.
 ;   laden-give  - before pub C: the same debt, the payee a book in each hand. He sets one down to
 ;                 take the coins.

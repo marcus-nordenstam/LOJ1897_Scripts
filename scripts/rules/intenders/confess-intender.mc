@@ -1,6 +1,5 @@
 ; ----------------------------------------------------------------------------
-; confess (intender) - THE CONFESSION (Merlin docs/plans/deception_plan.md, step 7, RULED Marcus
-; 2026-12-01: 7.1 (a); to the player alone; weighed against the crime's own penalty). A man who feels
+; confess (intender) - THE CONFESSION (Merlin docs/social/deception.md; to the player alone; weighed against the crime's own penalty). A man who feels
 ; guilt for a crime of his, talking with the player who holds the core of it - his presence at its spot in
 ; its hour and a thing of his there (link-opportunity, link-means, funcs/links.mc) - confesses when the
 ; burden he would set down (burden-carried, funcs/secrets.mc) outweighs what confessing still costs him:
