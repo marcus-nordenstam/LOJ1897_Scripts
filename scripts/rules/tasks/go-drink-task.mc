@@ -44,7 +44,7 @@
       (role ?glass ^drinking-glass (= (spatial ?glass held-by) @self)
         (belief (unsubstantial (glass-drink ?glass)))
         (bind (claim (set-down-spot ?glass (spatial @self space)) ?glass) ?spot)
-        (latch-eval (substantial ?spot))
+        (when (substantial ?spot))
         (effects (maintain-proposal {@self put ?glass ?spot}))))
     ; No glass in hand and a hand free, the session not done and the hour since the last drink
     ; gone: fetch a full glass off the bar, the drink he is drawn to most likely - presented, one

@@ -48,5 +48,5 @@
                                           /(addressee ?betrayed-name) /(address ?cheater-address) /(author ?author-name))}))))))
 
           (try
-            (latch-eval (chance (* 0.3 ?infidelity-disposition)))
+            (chance (* 0.3 ?infidelity-disposition))
             (effects (maintain-proposal {@self CREATE-ENTITY denunciation-letter}))))))))

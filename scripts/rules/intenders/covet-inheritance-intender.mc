@@ -21,7 +21,7 @@
 ;     wealth belief does). The victim is the benefactor's heir-apparent: if the ACTOR
 ;     is that heir, the benefactor is the obstacle (impatient heir); otherwise the
 ;     front-running heir is the obstacle (clear the succession). The (when) drops the
-;     drive when the victim dies, and latches the one-time impulse so it is not re-rolled.
+;     drive when the victim dies; the impulse is rolled once and not again while it stands.
 ; pursue-kill (drivers/kill-driver.mc) carries it out.
 ;
 ; Kept rare by design (the 0.02 base rate below). To A/B the motive, rename /
@@ -69,13 +69,13 @@
 
         ; Disposition pre-gate + wealth floor. greed = mean(machiavellianism, psychopathy);
         ; propensity = (1 - inhibition) * greed; fire at k_covet_base_rate * propensity. The
-        ; tip fires ONCE then the latch holds it; drop the drive if the
+        ; tip is rolled ONCE; drop the drive if the
         ; victim dies.
         (when (>= ?benefactor-wealth 0.5))
-        (latch-eval (chance (* (crime-scale) 0.02
-                       (* (- 1.0 ?inhibition)
-                          (* 0.5 (+ ?machiavellianism
-                                    ?psychopathy))))))
+        (chance (* (crime-scale) 0.02
+           (* (- 1.0 ?inhibition)
+              (* 0.5 (+ ?machiavellianism
+                        ?psychopathy)))))
 
         (declare-utility want)
         (effects

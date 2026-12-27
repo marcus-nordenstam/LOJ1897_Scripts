@@ -60,7 +60,7 @@
 
       ; The per-suitor (chance) that paces repeated courting is not a belief query,
       ; so it gates the fire here rather than filtering the role.
-      (latch-eval (chance 0.5))
+      (chance 0.5)
 
       (effects
         ; Attention from her suitor grows her attraction toward him (reciprocal fancy

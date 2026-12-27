@@ -22,7 +22,7 @@
     (role ?church ^church-org {@self member-of ?church}
       (bind (every {?church service-hours ?}).target ?services)
       (when (substantial (service-due ?services)))
-      (latch-eval (substantial (any {@self company lonely|isolated})))
+      (belief (initially {@self company lonely|isolated}))
       (declare-utility want default)
       (effects (maintain-proposal {@self attend-church-service})))))
 

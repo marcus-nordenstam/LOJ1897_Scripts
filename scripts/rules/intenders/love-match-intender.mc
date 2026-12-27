@@ -74,7 +74,7 @@
       ;; race is left to a future public-blackboard claim, never a mind peek.
       ;; (chance 0.3) is the per-suitor courtship-duration knob; a non-role gate
       ;; (role-belief purity keeps it out of the role filters).
-      (latch-eval (chance 0.3))
+      (chance 0.3)
 
       (declare-utility want)
       (effects (maintain-intent {@self intent {@self wed ?beloved}} /(caused-by ?fancy))))))

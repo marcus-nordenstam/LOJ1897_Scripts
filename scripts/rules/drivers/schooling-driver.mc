@@ -57,7 +57,7 @@
     ; ~0.85) into school almost always, a working-class child (~0.25) only rarely.
     (when (>= ?age 5)
           (<= ?age 7))
-    (latch-eval (chance (* 0.0833 ?breeding ?breeding)))
+    (chance (* 0.0833 ?breeding ?breeding))
 
     (declare-utility errand)
     (effects (maintain-proposal {@self matriculate primary-school-curriculum}))))
@@ -82,7 +82,7 @@
     ; ONSET: the middle+ breeding-squared (chance) is rolled at the fire and LOCKED once holding.
     (when (>= ?age 12)
           (<= ?age 14))
-    (latch-eval (chance (* 0.0833 ?breeding ?breeding)))
+    (chance (* 0.0833 ?breeding ?breeding))
 
     (declare-utility errand)
     (effects (maintain-proposal {@self matriculate secondary-school-curriculum}))))
@@ -108,7 +108,7 @@
     ; gateway - rolled at the fire and LOCKED once holding.
     (when (>= ?age 18)
           (<= ?age 20))
-    (latch-eval (chance (* 0.0833 ?breeding (* ?breeding ?breeding))))
+    (chance (* 0.0833 ?breeding (* ?breeding ?breeding)))
 
     (declare-utility errand)
     (effects (maintain-proposal {@self matriculate academic-field}))))

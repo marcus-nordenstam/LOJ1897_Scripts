@@ -42,7 +42,7 @@
     ; rung: the shift, plus the starts-soon lead because the duty is taken up while the officer
     ; is still at home. The moment it stops holding the round stops firing, and the (cease ..)
     ; is where it says what that meant - a day's duty done.
-    (latch-eval (current-shift ?shift-job): ?hours)
+    (bind (initially (current-shift ?shift-job)) ?hours)
     (when (on-shift ?hours))
     (cease (if (not (on-shift ?hours))
                (then (set-outcome ?recruit-staff /succ))))

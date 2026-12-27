@@ -10,6 +10,6 @@
   (cooldown 1 m try-once)
   (rng-stream deliberation)
   (belief ?grievance {@self emotion envy ?target}:?grievance
-    (latch-eval (chance (* k-grievance-rate
-                           (* 0.6 (grievance-drive ?grievance ?target 1.0)))))
+    (chance (* k-grievance-rate
+               (* 0.6 (grievance-drive ?grievance ?target 1.0))))
     (effects (move-feeling ?grievance k-spent-feeling-factor))))

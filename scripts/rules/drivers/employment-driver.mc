@@ -21,7 +21,7 @@
 ; --- staff review: the boss reviews each worker he has assessed ------------------
 ; Whoever holds the org's dismiss / promote-staff duty reads his own {?w work-standing}
 ; of each worker: below 0.4 risks the sack (the dismiss task), above 0.7 earns a promotion.
-; The roll is latched, so the task holds until it concludes.
+; The roll is made once, so the task holds until it concludes.
 (driver sack-review-driver
   (cooldown 1 m try-once)
   (rng-stream employment)
@@ -29,7 +29,7 @@
     (role ?w    {?w work-standing ?ws}
       (when (!= ?w @self)
             (> 0.4 ?ws))
-      (latch-eval (chance (* 0.08 (- 0.4 ?ws))))
+      (chance (* 0.08 (- 0.4 ?ws)))
       (declare-utility errand)
       (effects (maintain-proposal {@self dismiss ?w})))))
 
@@ -40,18 +40,18 @@
     (role ?w    {?w work-standing ?ws}
       (when (!= ?w @self)
             (> ?ws 0.7))
-      (latch-eval (chance (* 0.12 (- ?ws 0.7))))
+      (chance (* 0.12 (- ?ws 0.7)))
       (declare-utility errand)
       (effects (maintain-proposal {@self promote-staff ?w})))))
 
 ; --- retirement: an employed worker of 65+ leaves working life, at his workplace (the retire
-; task), so it happens where his colleagues see it. The roll is latched.
+; task), so it happens where his colleagues see it. The roll is made once.
 (driver retirement-driver
   (cooldown 1 m try-once)
   (rng-stream employment)
   (belief {@self age ?age}
               {@self job ?}
     (when (>= ?age 65))
-    (latch-eval (chance 0.033))
+    (chance 0.033)
     (declare-utility errand)
     (effects (maintain-proposal {@self retire}))))

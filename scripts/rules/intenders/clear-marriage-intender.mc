@@ -27,12 +27,12 @@
                       (select (policy first-match))
         (belief (>= (* ?psychopathy ?machiavellianism) 0.36)
                 (>= (- (stance-band ?paramour attraction) (stance-band ?spouse warmth)): ?drive 2.0))
-        (latch-eval (chance
-          (* (crime-scale) 0.03
-             (* ?psychopathy
-                (* ?machiavellianism
-                   (* (- 1.0 ?inhibition)
-                      (* (- 1.0 ?compassion) ?drive)))))))
+        (chance
+(* (crime-scale) 0.03
+ (* ?psychopathy
+    (* ?machiavellianism
+       (* (- 1.0 ?inhibition)
+          (* (- 1.0 ?compassion) ?drive))))))
         (declare-utility want)
         (effects
           (maintain-intent {@self intent {@self kill ?spouse}} /(caused-by ?want)))))))

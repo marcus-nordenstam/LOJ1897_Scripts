@@ -70,11 +70,11 @@
 
       ; Disposition floor + rate. lethal = mean(psychopathy, sadism); propensity =
       ; (1 - inhibition) * lethal, DOUBLED for {@self life-aim power-aim}. The lethal tip
-      ; fires ONCE then the latch holds it.
+      ; is rolled ONCE.
       (when (>= (* 0.5 (+ ?psychopathy ?sadism)) 0.65))
-      (latch-eval (chance (* (crime-scale) 0.005
-                     (* (* (- 1.0 ?inhibition) (* 0.5 (+ ?psychopathy ?sadism)))
-                        (flip {@self life-aim power-aim} 2.0 1.0)))))
+      (chance (* (crime-scale) 0.005
+         (* (* (- 1.0 ?inhibition) (* 0.5 (+ ?psychopathy ?sadism)))
+            (flip {@self life-aim power-aim} 2.0 1.0))))
       (declare-utility want)
       (effects
         (maintain-intent {@self intent {@self kill ?victim}} /(caused-by ?fixation-bond))))))

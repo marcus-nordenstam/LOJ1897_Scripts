@@ -20,7 +20,7 @@
 ;   - (effects ...) mints the intent {@self intent kill <head>} caused by his power-aim,
 ;     the life-aim the ambition is (the succession stake lives in the role gates). The
 ;     intent ends when the
-;     victim dies and latches the one-time impulse so it is not re-rolled.
+;     victim dies; the impulse is rolled once and not again while it stands.
 ; pursue-kill (drivers/kill-driver.mc) carries it out. The payoff is real:
 ; promote_on_vacancy (propagate_death) lifts the actor into the vacated head rank.
 ;
@@ -54,13 +54,13 @@
                   (select (policy first-match))
 
       ; Same-org pin + disposition pre-gate. ambition = mean(machiavellianism, narcissism);
-      ; propensity = (1 - inhibition) * ambition; fire at 0.03 * propensity. The tip fires
-      ; ONCE then the latch holds it; drop the drive if the victim dies.
+      ; propensity = (1 - inhibition) * ambition; fire at 0.03 * propensity. The tip is
+      ; rolled ONCE; drop the drive if the victim dies.
       (belief {?victim job.org ?org})
-      (latch-eval (chance (* (crime-scale) 0.03
-                     (* (- 1.0 ?inhibition)
-                        (* 0.5 (+ ?machiavellianism
-                                  ?narcissism))))))
+      (chance (* (crime-scale) 0.03
+         (* (- 1.0 ?inhibition)
+            (* 0.5 (+ ?machiavellianism
+                      ?narcissism)))))
 
       (declare-utility want)
       (effects

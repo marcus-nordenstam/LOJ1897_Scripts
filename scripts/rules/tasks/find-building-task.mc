@@ -55,15 +55,15 @@
               (substantial ?house))
       (effects (maintain-proposal {@self go-to ?house reach})))
     (try
-      (latch-eval (closest-unobserved building ?region): ?dest)
-      (belief (substantial ?dest)
+      (belief (initially (closest-unobserved building ?region): ?dest)
+              (substantial ?dest)
               (observed ?dest /not))
       (poll (travel-spot (spatial ?dest bounds /env)): ?spot)
       (belief {@self go-to ?spot on-spot /succ /(caused-by ?find-building)})
       (effects (observe ?dest)))
     (try
-      (latch-eval (closest-unobserved building ?region): ?dest)
-      (belief (substantial ?dest)
+      (belief (initially (closest-unobserved building ?region): ?dest)
+              (substantial ?dest)
               (observed ?dest /not))
       (poll (travel-spot (spatial ?dest bounds /env)): ?spot)
       (effects

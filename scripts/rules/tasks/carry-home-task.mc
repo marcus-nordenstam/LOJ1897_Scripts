@@ -14,7 +14,7 @@
     (try
       (belief (spatial @self space ?dest)
         (bind (claim (rest-spot ?dest (held-ware @self ?ware)) (held-ware @self ?ware)) ?spot)
-        (latch-eval (substantial ?spot))
+        (when (substantial ?spot))
         (effects (maintain-proposal {@self BRING ?ware ?spot}))))
     (try
       (belief (spatial @self space ?dest)

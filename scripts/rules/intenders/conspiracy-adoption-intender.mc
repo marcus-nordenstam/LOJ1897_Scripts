@@ -18,7 +18,7 @@
     (belief (is-belief ?their-intent)
             (believed-alive ?instigator))
     (belief (>= (stance-band ?instigator attraction) 2.0))
-    (latch-eval (chance ?psychopathy))
+    (chance ?psychopathy)
     (declare-utility want)
     (effects
       (bind ?their-intent.target ?killing)

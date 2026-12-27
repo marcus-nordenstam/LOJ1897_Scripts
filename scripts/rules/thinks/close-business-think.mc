@@ -53,17 +53,16 @@
 
 ;        ; The once-a-year failure roll (base x climate x means-penalty x merit-penalty;
 ;        ; wealth / diligence are his OWN derived dims, read as the founding rules do), an
-;        ; ONSET: (latch-eval) rolls it at the fire and LOCKS it once the goal holds (it
-;        ; re-rolls each year until it lands). MAINTENANCE - the decision OWNS the winding-up
+;        ; ONSET, made as the rule fires and never again while the goal holds (once a year
+;        ; until it lands). MAINTENANCE - the decision OWNS the winding-up
 ;        ; goal focused on his OWN articles end to end. The ?org role's {?job org
 ;        ; business:?org} filter is the CONTINUOUS completion gate: while he is still the seated
 ;        ; proprietor the goal stands; once close_business_act shutters the premises and
 ;        ; reconcile-closed (perceiving the closed doors) ends his {@self job ?job}, the
 ;        ; ?job role drops (and ?org with it) and the when-unsupported-effects retract the goal.
-;        (when (latch-eval
-;                (chance (* (* (business_failure_base) (business_failure_climate_mult))
-;                           (* (+ 1.0 (* (business_failure_means_weight) (- 1.0 ?wealth)))
-;                              (+ 1.0 (* (business_failure_merit_weight)  (- 1.0 (diligence)))))))))
+;        (chance (* (* (business_failure_base) (business_failure_climate_mult))
+;                   (* (+ 1.0 (* (business_failure_means_weight) (- 1.0 ?wealth)))
+;                      (+ 1.0 (* (business_failure_merit_weight)  (- 1.0 (diligence)))))))
 ;        (declare-utility errand)
 ;        (effects       (begin-goal {@self CLOSE-BUSINESS ?art}))
 ;        (when-unsupported-effects (set-outcome {@self goal {@self CLOSE-BUSINESS ?art}} /succ))))))

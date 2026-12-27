@@ -61,7 +61,8 @@ load error; never commit NEW findings.
 ROLE-IFY BY DEFAULT. Belief conditions on @self or on a candidate belong in cached
 (role ..) filters (shared-witness joins, K:?x kind-cast identity, chain labels) and
 (belief ..) sections; (when ..) asks only the clock and values already bound, (poll ..) what
-nothing pushes, and a roll is its own (latch-eval ..) section. Never write the 2-arg (believes @self {..}) - the
+nothing pushes, and a roll is its own (chance ..) section. What a rule needs only to start is
+written (initially <condition>) where the condition would stand. Never write the 2-arg (believes @self {..}) - the
 1-arg form is identical and cache-eligible.
 
 THE SCRIPTS REPO MOVES WITH THE ENGINE. A Merlin baseline run names both repos' HEADs, and

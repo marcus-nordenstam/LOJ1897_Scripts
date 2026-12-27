@@ -18,7 +18,7 @@
         (belief (provision-basket ?kitchen): ?basket
                 (> ?basket 0))
         (bind (claim (rest-spot ?kitchen pile) pile) ?spot)
-        (latch-eval (substantial ?spot))
+        (when (substantial ?spot))
         (effects (maintain-proposal {@self STOCK-LARDER ?spot ?basket}))))
     (try
       (belief (spatial @self space ?kitchen)

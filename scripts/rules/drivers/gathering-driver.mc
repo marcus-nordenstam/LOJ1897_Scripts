@@ -17,7 +17,7 @@
   (cooldown 1 m try-once)
   (rng-stream behaviour)
   (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
-    (latch-eval (chance 0.02))
+    (chance 0.02)
     (declare-utility want)
     (effects (maintain-proposal {@self plan-occasion dinner-party (occasion-date-ahead k-dinner-lead-months)}))))
 
@@ -30,7 +30,7 @@
   (cooldown 1 m try-once)
   (rng-stream behaviour)
   (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
-    (latch-eval (chance 0.015))
+    (chance 0.015)
     (declare-utility want)
     (effects (maintain-proposal {@self plan-occasion dinner-party (time date)}))))
 

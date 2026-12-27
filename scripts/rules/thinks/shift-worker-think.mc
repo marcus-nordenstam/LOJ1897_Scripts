@@ -9,7 +9,7 @@
   (role ?job {@self job ?job}
     (role ?org {?job org ?org}
       (role ?wp {?org workplace ?wp}
-        (latch-eval (current-shift ?job): ?hours)
+        (bind (initially (current-shift ?job)) ?hours)
         (when (on-shift ?hours))
         (effects
           (o shift {@o org ?org} {@o held-on ?hours}): ?shift

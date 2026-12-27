@@ -61,7 +61,7 @@
       ;; OWN beliefs (his own bond, and what he knows of ?b's). The per-NPC (chance) -
       ;; the pacing knob, rolled once per NPC per month - is a non-belief filter, so
       ;; it lives in (when), not a role.
-      (latch-eval (chance 0.2))
+      (chance 0.2)
 
       (declare-utility want)
 

@@ -81,5 +81,5 @@
           ; The monthly writer rate gates the MAKING alone - once a letter exists it is finished off
           ; whatever the roll says, or a half-written affair sits on the desk for ever.
           (try
-            (latch-eval (chance 0.5))
+            (chance 0.5)
             (effects (maintain-proposal {@self CREATE-ENTITY love-letter}))))))))

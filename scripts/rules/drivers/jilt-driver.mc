@@ -46,7 +46,7 @@
       ;; (chance 0.6) is a non-belief gate, so it lives in (when).
       ;; Live re-check: an earlier firing this tick may already have ended the
       ;; jilter's lover bond (one jilt per jilter per tick).
-      (latch-eval (chance (* (crime-scale) 0.6)))
+      (chance (* (crime-scale) 0.6))
 
       (declare-utility want)
       (effects (maintain-proposal {@self break-off ?jilted})))))
@@ -88,7 +88,7 @@
 
       ;; The chance gate is a non-belief gate, so it lives in (when); the +0.3 base keeps a
       ;; low-decorum jilter in play.
-      (latch-eval (chance (* (crime-scale) 0.15 (+ 0.3 ?decorum))))
+      (chance (* (crime-scale) 0.15 (+ 0.3 ?decorum)))
 
       (declare-utility want)
       (effects (maintain-proposal {@self break-off ?jilted})))))

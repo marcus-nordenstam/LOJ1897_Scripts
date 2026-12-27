@@ -8,7 +8,7 @@
 ; The blame decision reads the layered score macros (score_macros.mc) over the minted
 ; emotions: kill BOTH when (dual-outrage-score) >= 2.5 (rare); else the partner when
 ; (blame-partner-score) >= (blame-interloper-score); else the interloper. The rage tip
-; (dark-propensity over rage-disposition) fires ONCE and the latch holds it,
+; (dark-propensity over rage-disposition) is rolled ONCE,
 ; keeping this the lethal tail (siblings: crime-of-passion / clear_marriage /
 ; rid-of-spouse; non-lethal fallout: affair-fallout).
 ; ----------------------------------------------------------------------------
@@ -39,10 +39,10 @@
         {@self emotion contempt ?interloper}:?contempt-bond
         (select (policy first-match))
 
-        ; Fires only once the betrayal is appraised (anger present); the rage tip fires ONCE
-        ; (0.02 base * dark-propensity), then the latch holds it.
-        (latch-eval (chance (* (crime-scale) 0.02
-                            (* (- 1.0 ?inhibition) (* 0.5 (+ ?volatility ?psychopathy))))))
+        ; Fires only once the betrayal is appraised (anger present); the rage tip is rolled ONCE
+        ; (0.02 base * dark-propensity).
+        (chance (* (crime-scale) 0.02
+                (* (- 1.0 ?inhibition) (* 0.5 (+ ?volatility ?psychopathy)))))
         (declare-utility want)
         ; Dual (kill BOTH) when the outrage clears the bar; else the more-blamed corner.
         (preemptive-or

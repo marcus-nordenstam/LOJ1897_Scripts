@@ -59,7 +59,7 @@
 
       ;; Only the non-cacheable gates stay live: the per-groom (chance) pacing and the
       ;; per-observer chastity count.
-      (latch-eval (chance 0.0208))
+      (chance 0.0208)
       ;; Not KNOWN to be disgraced: fewer than two liaisons the groom himself
       ;; has heard of (per-observer chastity, any tense). A bride whose past he
       ;; has not heard passes - the market gives the benefit of the doubt.

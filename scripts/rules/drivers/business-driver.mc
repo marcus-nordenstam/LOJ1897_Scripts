@@ -64,14 +64,14 @@
         ; MAINTENANCE: the decision OWNS the back goal end to end. (not backed-by) is the
         ; CONTINUOUS completion gate - while he is still unbacked the goal stands; the moment
         ; invest_act seals it ({@self backed-by ?}) the gate falls and the goal ends. The
-        ; (chance) is an ONSET roll - (latch-eval) rolls it at the fire and LOCKS it once
-        ; holding (re-rolling each month until it lands). The working-age band, not-already-an-
+        ; (chance ..) is rolled as the rule fires and never again while it holds (once a
+        ; month until it lands). The working-age band, not-already-an-
         ; owner and the merit + means dims stay live gates.
         (when (>= ?age 25)
               (<= ?age 55)
               (>= ?industriousness 0.55)
               (< ?wealth 0.5))
-        (latch-eval (chance (* 0.033 (+ 0.5 ?assertiveness))))
+        (chance (* 0.033 (+ 0.5 ?assertiveness)))
 
         ; think: the clerk resolves to secure his firm's backing. Mints {@self goal
         ; {@self back ?org}} (focus = the firm); the action (invest_errand.mc)
@@ -120,13 +120,13 @@
 ;        ;; MAINTENANCE: that same "not org-head" test is ALSO the CONTINUOUS completion
 ;        ;; gate - the hold re-checks the (when) each pass, so the moment partner_act seats
 ;        ;; him as proprietor (org-head) it falls and the goal ceases. The (chance) is the
-;        ;; ONSET roll: (latch-eval) rolls it at the fire and LOCKS it once holding. The
+;        ;; ONSET roll, made as the rule fires and never again while it holds. The
 ;        ;; working-age band and the merit + means dims stay live gates.
 ;        (when (and (>= (years-old @self) 25)
 ;                   (<= (years-old @self) 55)
 ;                   (>= (diligence) 0.55)
 ;                   (< ?wealth 0.5)
-;                   (latch-eval (chance (* 0.01 (+ 0.5 (any {@self assertiveness ?=0.0}).target))))))
+;                   (chance (* 0.01 (+ 0.5 (any {@self assertiveness ?=0.0}).target)))))
 
 ;        ; SPLIT (Item 5): the think - the clerk decides to buy in. Mints {@self
 ;        ; goal {@self PARTNER <articles>}}; the action (partner_errand.mc) sends him to
@@ -179,7 +179,7 @@
 ;                 (>= (diligence) 0.55)
 ;                 (or (>= ?wealth 0.5)
 ;                     {@self backed-by ?})
-;                 (latch-eval (chance (* 0.025 (+ 0.5 (any {@self assertiveness ?=0.0}).target))))))
+;                 (chance (* 0.025 (+ 0.5 (any {@self assertiveness ?=0.0}).target)))))
 
 ;      (declare-utility errand)
 ;      (effects       (begin-goal {@self FOUND}))
@@ -217,16 +217,16 @@
 ;              -{@self job ^head-of-non-household-org}
 
 ;    ; MAINTENANCE floor-net (co-minter of {@self FOUND} alongside business_founding). The
-;    ; CONTINUOUS completion gate is org-head (falls when he founds -> cease). The ONSET group
-;    ; (latch-eval) is rolled at the fire and locked once holding: the monthly chance, the
+;    ; CONTINUOUS completion gate is org-head (falls when he founds -> cease). What it
+;    ; takes only to start is asked as the rule fires: the monthly chance, the
 ;    ; not-already-pursuing self-dedup (would self-defeat if re-checked - it minted the goal), and
 ;    ; the LIVE business-floor gate (do not abort a founding-in-flight if the floor recovers).
 ;    (when (and (>= (years-old @self) 25)
 ;               (<= (years-old @self) 55)
-;               (latch-eval (chance 0.05)
-;                                -{@self goal {@self FOUND}}
-;                                (< (* (count-orgs-isa business) 12)
-;                                   (living-npc-count)))))
+;               (chance 0.05)
+;               (initially (and -{@self goal {@self FOUND}}
+;                               (< (* (count-orgs-isa business) 12)
+;                                  (living-npc-count))))))
 
 ;    (declare-utility errand)
 ;    (effects       (begin-goal {@self FOUND}))

@@ -56,8 +56,7 @@
         (set-outcome ?respond /succ)))
     (try
       (role ?speaker {?speaker SAY ?msg ? /past}:?line
-        (bind (reply-to ?line ?speaker) ?reply)
-        (latch-eval (substantial ?reply))
+        (bind (initially (reply-to ?line ?speaker)) ?reply)
         (belief (not (reply-intended ?line ?respond)))
         (effects
           (bind (prefaced (as-reply-to ?reply ?line) ?line) ?said)

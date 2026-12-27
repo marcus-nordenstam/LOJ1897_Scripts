@@ -40,12 +40,12 @@
       ; [0.3, 1.0] so the whole product stays <= 1 - sober high-tetrad actors still
       ; occasionally fire, drunk ones much more).
       (belief {@self intoxication ?intoxication})
-      (latch-eval (chance (* (crime-scale)
-                             ?volatility
-                             ?psychopathy
-                             ?sadism
-                             (- 1.0 ?politeness)
-                             (+ 0.3 (* 0.7 ?intoxication)))))
+      (chance (* (crime-scale)
+                 ?volatility
+                 ?psychopathy
+                 ?sadism
+                 (- 1.0 ?politeness)
+                 (+ 0.3 (* 0.7 ?intoxication))))
 
       (declare-utility want)
       (effects

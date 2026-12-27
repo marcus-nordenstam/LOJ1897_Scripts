@@ -19,7 +19,7 @@
 ;   - (effects ...) mints the intent {@self intent kill <spouse>} /caused-by-pinned to the
 ;     held detest / dislike belief - READ, never re-minted, so the intent fades as the
 ;     reason does ("kill <spouse> <- {@self detest <spouse>}"). The intent ends when the
-;     spouse dies and latches the one-time impulse so it is not re-rolled.
+;     spouse dies; the impulse is rolled once and not again while it stands.
 ; pursue-kill (drivers/kill-driver.mc) carries it out.
 ;
 ; Kept rare by design (the misery gate + base rate). To A/B, rename / remove this
@@ -46,14 +46,14 @@
       ; (0.5 + psychopathy) * (1 - inhibition) * (1 - compassion) * (1 + spouse-wealth).
       (belief (or (<= (stance-band ?spouse warmth) k-detest-warmth-max)
                   {?spouse (theme-labels violent-to) @self /ever}))
-      (latch-eval (chance
-            (* (crime-scale) 0.02
-               (* (+ (flip (<= (stance-band ?spouse warmth) k-detest-warmth-max) 1.0 0.0)
-                     (flip {?spouse (theme-labels violent-to) @self /ever} 1.0 0.0))
-                  (* (+ 0.5 ?psychopathy)
-                     (* (- 1.0 ?inhibition)
-                        (* (- 1.0 ?compassion)
-                           (+ 1.0 ?spouse-wealth))))))))
+      (chance
+(* (crime-scale) 0.02
+   (* (+ (flip (<= (stance-band ?spouse warmth) k-detest-warmth-max) 1.0 0.0)
+         (flip {?spouse (theme-labels violent-to) @self /ever} 1.0 0.0))
+      (* (+ 0.5 ?psychopathy)
+         (* (- 1.0 ?inhibition)
+            (* (- 1.0 ?compassion)
+               (+ 1.0 ?spouse-wealth)))))))
 
       (declare-utility want)
       (effects

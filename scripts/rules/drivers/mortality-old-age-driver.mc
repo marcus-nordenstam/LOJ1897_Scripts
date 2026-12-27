@@ -14,7 +14,7 @@
 (driver mortality-old-age-driver
   ; PER-NPC: fires once a month for each living NPC (self_actor = @self).
   ; The per-age (when (chance ?per-month)) IS the rate; the monthly cooldown is the cadence. The
-  ; roll is latched, so the DIE it proposes holds until it is done.
+  ; roll is made once, so the DIE it proposes holds until it is done.
   (cooldown 1 m try-once)
   (rng-stream deaths)
 
@@ -32,7 +32,7 @@
     (bind (/ ?per-year 12.0) ?per-month)
 
     (when (>= ?age 15))
-    (latch-eval (chance ?per-month))
+    (chance ?per-month)
 
     (declare-utility survival)
     (effects (maintain-proposal {@self DIE old-age}))

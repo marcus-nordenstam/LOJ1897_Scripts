@@ -38,7 +38,7 @@
                        (and {@self    class-situation middle}
                             {?protege class-situation lower}))
 
-      (latch-eval (chance 0.005))
+      (chance 0.005)
       (when (>= ?age 35)
             (>= ?prestige 0.65))
 

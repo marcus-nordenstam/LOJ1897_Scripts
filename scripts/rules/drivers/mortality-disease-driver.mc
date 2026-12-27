@@ -8,7 +8,7 @@
 ; sets an epidemic env state and a per-NPC roll tests against it. This rule is
 ; only the age-independent background rate.
 ;
-; The roll is latched: the DIE it proposes holds until it is done, and a hold re-check must not
+; The roll is made once: the DIE it proposes holds until it is done, and a hold re-check must not
 ; roll again. (die @self) marks @self dead (condition); the zero-role burial sweep
 ; destroys the corpse later. propagate-death first (reads @self's living ties).
 ; ----------------------------------------------------------------------------
@@ -21,7 +21,7 @@
   (belief {@self age ?age}
 
     (when (>= ?age 1))
-    (latch-eval (chance 0.0008))   ; ~1% per year background disease rate
+    (chance 0.0008)   ; ~1% per year background disease rate
 
     (declare-utility survival)
     (effects (maintain-proposal {@self DIE disease-death}))))

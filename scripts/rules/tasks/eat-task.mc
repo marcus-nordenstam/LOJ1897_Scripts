@@ -91,7 +91,7 @@
       (role ?home {@self home ?home}
         (belief -{@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) ? /succ /(caused-by ?eat)}
           (belief (= ?place ?home) (at-meal-place ?place))
-          (latch-eval (chance 0.25))
+          (chance 0.25)
           (effects
             (any /most-substantial <occasion-at breakfast ?home>): ?breakfast
             (any /most-substantial <occasion-at lunch ?home>): ?lunch

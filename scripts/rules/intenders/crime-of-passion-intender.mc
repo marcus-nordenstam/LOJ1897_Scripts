@@ -57,13 +57,12 @@
                             (policy argmax))
 
         ; MAINTAIN the kill while the crave holds and the victim lives. The jealous-rage
-        ; tip fires ONCE (chance = 0.02 * (1-inhibition) * mean(volatility,psychopathy)),
-        ; then the RUNNING kill act latches it so it is not re-rolled; the
+        ; tip is rolled ONCE (chance = 0.02 * (1-inhibition) * mean(volatility,psychopathy)); the
         ; drive drops when the crave fades or the victim dies. (knows-affair) keeps crave the
         ; FALLBACK - a discovered betrayal routes to betrayal-kill.mc.
         (belief (not (knows-affair)))
-        (latch-eval (chance (* (crime-scale) 0.02
-                       (* (- 1.0 ?inhibition) (* 0.5 (+ ?volatility ?psychopathy))))))
+        (chance (* (crime-scale) 0.02
+           (* (- 1.0 ?inhibition) (* 0.5 (+ ?volatility ?psychopathy)))))
         (declare-utility want)
         (effects
           (maintain-intent {@self intent {@self kill ?victim}} /(caused-by ?crave-bond)))))))

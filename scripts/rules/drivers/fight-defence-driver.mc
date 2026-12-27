@@ -30,10 +30,10 @@
                -{@self fight ?foe /succ /(caused-by ?violent-to)}
                -{@self fight ?foe /fail /(caused-by ?violent-to)}
   
-      (latch-eval (chance (clamp (+ ?volatility
-                        ?sadism
-                        (- 1.0 ?compassion))
-                     0.05 0.95)))
+      (chance (clamp (+ ?volatility
+            ?sadism
+            (- 1.0 ?compassion))
+         0.05 0.95))
   
       (declare-utility survival always-pick)
   

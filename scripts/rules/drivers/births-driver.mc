@@ -41,7 +41,7 @@
     (role ?husband {@self spouse ?husband}
                    (spatial ?husband co-located-building @self)
 
-      (latch-eval (chance k-marital-coupling-chance))
+      (chance k-marital-coupling-chance)
 
       (declare-utility want)
 

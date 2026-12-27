@@ -35,13 +35,13 @@
 ;               {?job salary ?}          ; threaded job.salary existence
 
 ;      ; MAINTENANCE: the decision OWNS the found_club goal end to end. The (chance) is an
-;      ; ONSET roll - (latch-eval) rolls it at the fire and LOCKS it once holding, so the
-;      ; held re-check never re-rolls it (it re-rolls each month until it lands). (not member-of)
+;      ; ONSET roll, made as the rule fires and never again while it holds (once a month
+;      ; until it lands). (not member-of)
 ;      ; is the CONTINUOUS gate: while he is still clubless the goal stands; the moment
 ;      ; found-club-seq enrols him ({@self member-of}) it falls and the goal ends. The act never
 ;      ; ends the goal.
 ;      (when (and (>= (years-old @self) 30)
-;                 (latch-eval (chance 0.0033))))
+;                 (chance 0.0033)))
 
 ;      ; SPLIT (Item 5): the action (club_found_errand.mc) takes the founder out to found it
 ;      ; (found-club-seq acquires the clubhouse + enrols him). found_club_go routes; there is no
@@ -82,8 +82,8 @@
 ;      ; produced off @self's {?club_org founder ?founder} belief (minted at orientation)
 ;      ; in the ?club_org role. chance + age + club-count are non-belief gates in (when).
 ;      ; MAINTENANCE: the decision OWNS the join-club goal end to end. (chance) is the ONSET
-;      ; roll - (latch-eval) rolls it at the fire and LOCKS it once holding (it re-rolls
-;      ; each month until it lands). (not member-of ?club_org) is the CONTINUOUS completion
+;      ; roll, made as the rule fires and never again while it holds (once a month
+;      ; until it lands). (not member-of ?club_org) is the CONTINUOUS completion
 ;      ; gate: while he is not yet on THIS club's roster the goal stands; the moment
 ;      ; join_club_act enrols him (register-member mints {@self member-of ?club_org}) it falls
 ;      ; and the goal ends. The act never ends the goal.
@@ -91,7 +91,7 @@
 ;                 (< (count (every {@self member-of ?})) 2)
 ;                 (= (any {?founder class-situation}).target
 ;                    (any {@self class-situation}).target)
-;                 (latch-eval (chance 0.005))))
+;                 (chance 0.005)))
 
 ;      ; SPLIT (Item 5): the think - the decision to join. Mints {@self goal {@self
 ;      ; join-club <articles>}} (focus = the club's articles, {?club_org record}); the action
@@ -116,11 +116,11 @@
 ;              {@self member-of ?}
 
 ;    ; MAINTENANCE: the decision OWNS the resign-club goal end to end. (chance) is the ONSET
-;    ; roll - (latch-eval) locks it once holding. (believes member-of) is the CONTINUOUS
+;    ; roll, made once. (believes member-of) is the CONTINUOUS
 ;    ; completion gate: while he still holds a membership the goal stands; the moment
 ;    ; resign_club_act unregisters him (unregister-member ENDS {@self member-of}) it falls and
 ;    ; the goal ends. The act never ends the goal.
-;    (when (latch-eval (chance 0.004)))
+;    (when (chance 0.004))
 
 ;    ; SPLIT (Item 5): the think - the decision to resign. Mints {@self goal {@self
 ;    ; resign-club}}; the action (club_resign_errand.mc) sends the member to a clubhouse and

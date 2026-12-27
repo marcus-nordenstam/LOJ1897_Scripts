@@ -10,22 +10,21 @@
 ; Its duty-band value is scaled by industriousness and stress.
 ; ----------------------------------------------------------------------------
 
-; A MAINTENANCE rung. Its (when) binds ?hours, the working hours on or about to be, as an ONSET
-; step: wrapped in (latch-eval ...) it runs at the fire and is SKIPPED on the hold test (which
-; restores the fire-time binding). on-shift, read live against the latched hours, owns the cease.
+; ?hours are the working hours on or about to be as he sets out, kept until they are over: on-shift, asked
+; of those hours, is what ends the day.
 
 (driver day-work-driver
   (belief {@self industriousness ?industriousness}
     (role ?job {@self job ?job}
     (role ?org {?job org ?org}           ; PRODUCED-RESTRICTED: ?org threaded off ?job (unified)
       (role ?wp {?org workplace ?wp}
-        (latch-eval (current-shift ?job): ?hours)
+        (bind (initially (current-shift ?job)) ?hours)
         (when (on-shift ?hours))
         (declare-utility duty (* k-work-drive-value (* (clamp (+ 1.0 (delib-ctr ?industriousness k-drive-trait-swing)) 0.0 2.0)
                                                    (clamp (+ 1.0 (delib-ctrc (any /most-substantial {@self stress ?=0.5}).target (- 0.0 k-drive-mood-swing))) 0.0 2.0))))
         ; SPAWN the day's WORK TASK (tasks/work-task.mc): its performance tries fan the shift
         ; into the held duties' tasks; its (cease ..) concludes it once the shift is over.
-        ; MAINTAINED on the shift window alone: arrival is latched at onset, so leaving for an
+        ; MAINTAINED on the shift window alone: his arrival is not asked again, so leaving for an
         ; errand never withdraws the day's work.
         (effects (maintain-proposal {@self work ?wp} /(activity (held-role worker)))))))))
 

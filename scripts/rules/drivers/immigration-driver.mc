@@ -57,8 +57,8 @@
           ;; argument is strictly positive whenever it is rolled.
           (poll (< (population-pressure) k-homeostat-immigration-pressure))
           (bind (population-pressure) ?pressure)
-          (latch-eval (chance (* k-immigrant-admit-scale
-                                 (- k-homeostat-immigration-pressure ?pressure))))
+          (chance (* k-immigrant-admit-scale
+                     (- k-homeostat-immigration-pressure ?pressure)))
 
           (declare-utility duty)
 

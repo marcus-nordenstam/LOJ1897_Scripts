@@ -26,7 +26,7 @@
               {@self friend ?}
 
     ; Roll the disclosure - once per discloser per month, weighted by extraversion.
-    (latch-eval (chance (* 0.08 (+ 0.5 ?enthusiasm))))
+    (chance (* 0.08 (+ 0.5 ?enthusiasm)))
 
     (declare-utility want)
 

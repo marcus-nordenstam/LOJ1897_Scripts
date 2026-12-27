@@ -50,7 +50,7 @@
 
     (when (>= ?age 3)
           (<= ?age 14))
-    (latch-eval (chance (* 0.015 (+ 0.3 ?politeness))))
+    (chance (* 0.015 (+ 0.3 ?politeness)))
 
     (effects
       ; One novel domain copied off a parent's interests (a 50/50 pick when both
@@ -87,7 +87,7 @@
       (select (score 1) (policy roulette))
 
       (when (>= ?age 8))
-      (latch-eval (chance (* 0.0167 ?openness (+ 0.5 ?enthusiasm))))
+      (chance (* 0.0167 ?openness (+ 0.5 ?enthusiasm)))
 
       (effects
         (cond (case (substantial (any <dead ?friend>)) @fail)
@@ -107,7 +107,7 @@
   (belief {@self openness ?openness} 
               {@self master ?master}
 
-    (latch-eval (chance (* 0.025 (+ 0.3 ?openness))))
+    (chance (* 0.025 (+ 0.3 ?openness)))
 
     (effects
       ; The master's craft becomes the apprentice's casual interest (which
@@ -131,7 +131,7 @@
               {@self age ?age}
 
     (when (>= ?age 10))
-    (latch-eval (chance (* 0.0083 ?openness ?openness)))
+    (chance (* 0.0083 ?openness ?openness))
 
     (effects
       ; A brand-new interest sampled off the whole domain value kind (leaf-only, so a
@@ -152,7 +152,7 @@
   (belief 
               {@self interest ?}
 
-    (latch-eval (chance 0.0025))
+    (chance 0.0025)
 
     (effects
       ; Drop one interest never built into a skill (an overlapping skill-level
