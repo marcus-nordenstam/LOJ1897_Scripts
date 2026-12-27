@@ -15,6 +15,8 @@
 
 ; What @self tried with a man, held on that man for a day: bbk-hailed-in-vain the last hail of him that
 ; failed (reflexes/hailed-in-vain-reflex.mc), bbk-acquaint-tried the last get-acquainted with him that
-; ended (reflexes/acquaint-tried-reflex.mc).
+; ended (reflexes/acquaint-tried-reflex.mc), bbk-gossiped the last telling of gossip to him
+; (reflexes/gossiped-reflex.mc).
 (bb-key bbk-hailed-in-vain /(scope private) /(shape single))
 (bb-key bbk-acquaint-tried /(scope private) /(shape single))
+(bb-key bbk-gossiped /(scope private) /(shape single))

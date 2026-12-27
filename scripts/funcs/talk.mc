@@ -1176,6 +1176,13 @@
                      (has-told-worth @o.target ?listener))))))
   ?hg-has)
 
+; How long after telling a friend gossip @self tells him no more.
+(define-const k-gossip-days 1)
+
+; (gossiped-lately ?friend) - @self told ?friend gossip within k-gossip-days (reflexes/gossiped-reflex.mc).
+(define-func gossiped-lately (?friend)
+  (bb-any ?friend bbk-gossiped))
+
 ; (has-told-worth ?told ?listener) - telling ?listener the belief ?told is worth something known, as
 ; by-told-worth ranks only what is.
 (define-func has-told-worth (?told ?listener)
