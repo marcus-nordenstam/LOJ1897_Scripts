@@ -7,7 +7,7 @@
 (define-func talk-first-home ()
   (bind ?home @nothing)
   (for-each ?house (env-entities residential-building)
-    (head (spatial ?house parts unit /env)): ?unit
+    (head (spatial ?house parts residential-unit /env)): ?unit
     (if (substantial ?unit) (then (bind ?home ?unit) (break))))
   (check (substantial ?home))
   ?home)
@@ -22,7 +22,7 @@
   (bind ?far @nothing)
   (bind ?far-m 0.0)
   (for-each ?house (env-entities residential-building)
-    (head (spatial ?house parts unit /env)): ?unit
+    (head (spatial ?house parts residential-unit /env)): ?unit
     (if (substantial ?unit)
         (then
           (distance (spatial ?unit bounds /env) (spatial ?near bounds /env)): ?unit-m

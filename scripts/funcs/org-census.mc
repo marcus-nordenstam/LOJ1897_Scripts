@@ -16,14 +16,12 @@
   ?n)
 
 ; articles-premises / articles-register - the premises and the book an org's articles name,
-; found in the world: the premises by the workplace address - the building at it, or its one unit
-; when it has one - the book as the one of the register kind carrying the org's name there.
+; found in the world: the premises by the workplace address, a building or a unit - the book as the one of the register kind carrying the org's name there.
 ; @nothing when none stands.
 (define-func articles-premises (?art)
   (bind ?found @nothing)
   (doc-table-match (attr ?art writing) articles-doc-table /(workplace ?ap-addr))
-  (building-at (address-premises ?ap-addr)): ?ap-bldg
-  (flip (substantial ?ap-bldg) (premises-place ?ap-bldg) @nothing))
+  (premises-at ?ap-addr))
 
 ; ----------------------------------------------------------------------------
 ; headless-charter - the first charter of ?kind that no owner has been entered on, or @nothing.
@@ -43,14 +41,17 @@
         (break))))
   ?found)
 
-; building-at ?address - the building that stands at that premises address, or @nothing.
+; premises-at ?address - the business's unit or the building that stands at that address, or @nothing.
 ; The world's answer, not a mind's: for the town's own services and the acts that file and
 ; re-point its records.
-(define-func building-at (?address)
+(define-func premises-at (?address)
   (bind ?found @nothing)
-  (for-each ?b (env-entities building)
-    (if (= (address-premises (attr ?b address)) (address-premises ?address))
+  (for-each ?premises-kind [commercial-unit building]
+    (if (unsubstantial ?found)
       (then
-        (bind ?found ?b)
-        (break))))
+        (for-each ?place (env-entities ?premises-kind)
+          (if (= (address-household (attr ?place address)) (address-household ?address))
+            (then
+              (bind ?found ?place)
+              (break)))))))
   ?found)

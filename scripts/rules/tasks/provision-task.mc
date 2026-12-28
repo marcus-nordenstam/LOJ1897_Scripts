@@ -12,11 +12,11 @@
               (spatial ?home room kitchen): ?kitchen
     (and
       (try
-        (belief (not (spatial @self building ?shop))
+        (belief (not (spatial @self unit ?shop))
           (belief (> (provision-basket ?kitchen) 0))
           (effects (maintain-proposal {@self enter-building ?shop}))))
       (try
-        (belief (spatial @self building ?shop)
+        (belief (spatial @self unit ?shop)
           (belief (provision-basket ?kitchen): ?cap
                   (> ?cap 0))
           (effects (maintain-proposal {@self PROVISION ?cap}))))

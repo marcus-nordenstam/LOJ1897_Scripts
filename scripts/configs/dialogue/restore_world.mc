@@ -10,7 +10,7 @@
 
 (define-func restore-founders ()
   (for-each ?b (env-entities residential-building)
-    (for-each ?unit (spatial ?b parts unit /env)
+    (for-each ?unit (spatial ?b parts residential-unit /env)
       (if (chance k-restore-founder-density)
           (make-founder-household ?unit (class-for-residence ?b))))))
 

@@ -32,7 +32,7 @@
   (bind ?apart @nothing)
   (bind ?apart-m 0.0)
   (for-each ?house (env-entities residential-building)
-    (head (spatial ?house parts unit /env)): ?unit
+    (head (spatial ?house parts residential-unit /env)): ?unit
     (if (substantial ?unit)
         (then
           (bind ?nearest-m 1000000.0)

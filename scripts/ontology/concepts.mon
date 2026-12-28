@@ -491,7 +491,7 @@
 
       ; A shift is an org's working hours at its workplace: ONE activity for every man who works those
       ; hours there, known by the org it is worked for and when ({<shift> org <org>} {<shift> held-on
-      ; <hours>}). Its venue is the workplace building, and whoever stands in it takes part in it: a
+      ; <hours>}). Its venue is the workplace, a building or a unit of one, and whoever stands in it takes part in it: a
       ; man working his hours there as its worker, anyone else, where the venue's kind has customers,
       ; as its customer, each by what he himself knows (funcs/activities.mc). A customer's own act
       ; there makes or joins the shift held at the venue he stands in (make-shift).

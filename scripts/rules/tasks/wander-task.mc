@@ -1,6 +1,7 @@
 ; ----------------------------------------------------------------------------
-; wander ?place - tour every room ?place holds, a unit or a unit-less building, one room at a
-; time, from inside it: its precondition is that he stands inside ?place, which enter-building achieves.
+; wander ?place - tour every room of ?place, a unit or a building, one room at a time, from
+; inside it; a building's are the rooms no unit of it holds, its shared halls and stairs, never the
+; homes and shops off them: its precondition is that he stands inside ?place, which enter-building achieves.
 ; He tours only the rooms he is free to enter: a private room only where he lives or works.
 ; Standing in a room shows him the doorways out of it, so the rooms he knows grow as he goes: he walks into one he has not toured, and the tour is done when every room of ?place he
 ; knows has been toured. Every room is reachable from every other, so a tour that has run out of
@@ -13,11 +14,15 @@
 ; wander reads an old mark as untoured and writes over it.
 ; ----------------------------------------------------------------------------
 
+; ?room is one he tours in ?place: no unit's within it, and free for him to enter.
+(define-func on-tour (?place ?room)
+  (and (eq (place-holding ?room) ?place) (free-to-enter ?room)))
+
 ; Every room of ?place that @self knows and is free to enter has been toured by ?wander.
 (define-func toured-all (?place ?wander)
   (bind ?untoured @nothing)
   (for-each ?room (spatial ?place rooms)
-    (if (and (bb-none ?room bbk-toured ?wander) (free-to-enter ?room))
+    (if (and (bb-none ?room bbk-toured ?wander) (on-tour ?place ?room))
       (then
         (bind ?untoured ?room)
         (break))))
@@ -28,7 +33,6 @@
   (tar @excl ^building|^unit)
   (preconditions (inside ?place))
   (init
-    (check (one-premises ?place))
     (check (within-place @self ?place)))
   (and
     ; A room he knows and has not toured: he walks into it.
@@ -37,7 +41,7 @@
                   (bb-none ?room bbk-toured ?wander)
                   -{@self enter-room ?room /succ /(caused-by ?wander)}
                   -{@self enter-room ?room /fail /(caused-by ?wander)}
-                  (free-to-enter ?room)
+                  (on-tour ?place ?room)
                   (select (score (near @self ?room)) (policy roulette unknown-first))
         (effects (maintain-proposal {@self enter-room ?room} /tolerate-fail))))
     ; The walk arrived: the room is toured.

@@ -99,8 +99,7 @@
 (define-func take-premises (?wp)
   (do
     (observe ?wp)
-    (for-each ?room (spatial ?wp rooms /env)
-      (observe ?room))))
+    (observe-rooms-of ?wp)))
 
 ; seat-org-head - the MENTAL half of founding, shared by every route into a head seat. The
 ; head gets his org object the same way anyone else does: he LOOKS AT the articles and READS

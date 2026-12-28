@@ -98,7 +98,7 @@
   (bind ?third @nothing)
   (bind ?third-m 0.0)
   (for-each ?house (env-entities residential-building)
-    (head (spatial ?house parts unit /env)): ?unit
+    (head (spatial ?house parts residential-unit /env)): ?unit
     (if (substantial ?unit)
         (then
           (distance (spatial ?unit bounds /env) (spatial ?a bounds /env)): ?unit-a-m

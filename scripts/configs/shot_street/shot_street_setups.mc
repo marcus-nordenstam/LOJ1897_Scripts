@@ -26,7 +26,7 @@
 (define-func lamplighter-level-home (?n)
   (bind ?llh-home @nothing)
   (bind ?llh-seen 0)
-  (for-each ?llh-unit (env-entities unit)
+  (for-each ?llh-unit (env-entities residential-unit)
     (if (not (is-a (spatial ?llh-unit building /env) rowhouse))
         (then (if (eq ?llh-seen ?n) (then (bind ?llh-home ?llh-unit)))
               (bind ?llh-seen (+ ?llh-seen 1)))))

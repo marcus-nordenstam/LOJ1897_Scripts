@@ -18,7 +18,7 @@
     ; The shelf is ONE food pile; the basket is ONE food pile in hand. Buying
     ; is a pile-to-pile transfer: decrement the shelf, top up the basket - never
     ; more than one bread-loaf explicitly represented, shop to hand to home.
-    (spatial @self building): ?shop
+    (spatial @self unit): ?shop
     (for-each ?room (spatial ?shop rooms /env)
       (do
         (bind ?shop-pile 0)

@@ -6,7 +6,7 @@
 ; where it stands (placed) - and fails ONLY once every structure in the region is observed without it.
 ; Searching STRUCTURES, not the sought kind, keeps it non-telepathic.
 ; A HOME IN A HOUSE OF SEVERAL - 8a Dirty Lane, told by its address - is not told by the house: the
-; house at its premises found, he goes to stand by it and reads the door of each home in it he does
+; house at its premises found - or, for a kind of unit, the house he has seen one in - he goes to stand by it and reads the door of each home in it he does
 ; not know the address of, and the one at the address is the sought one. Read them all without it,
 ; and the address he was told names no home there: the search fails.
 ; ----------------------------------------------------------------------------
@@ -18,8 +18,22 @@
 ; The house he has seen at the premises of ?sought's address, when it is not ?sought itself: the
 ; house he reads the doors of. @nothing for a kind, or before he has seen one.
 (define-func find-building-house (?sought)
-  (bind ?house (flip (is-kind ?sought) @nothing (find-building-found ?sought)))
+  (bind ?house (flip (is-kind ?sought) (house-of-unread ?sought) (find-building-found ?sought)))
   (flip (and (substantial ?house) (neq ?house ?sought)) ?house @nothing))
+
+; The house of a unit of kind ?kind he has seen and whose address he has not read, a shop he passed;
+; @nothing when he has seen none, and for a kind of building.
+(define-func house-of-unread (?kind)
+  (bind ?house @nothing)
+  (if (is-a ?kind unit)
+    (then
+      (for-each ?known (every {? isa ?kind})
+        (bind ?unit ?known.subject)
+        (if (and (observed ?unit) (not (is-address (address ?unit))))
+          (then
+            (bind ?house (tolerate (spatial ?unit building)))
+            (break))))))
+  ?house)
 
 ; The homes of ?house whose address @self has not read.
 (define-func unread-homes (?house)

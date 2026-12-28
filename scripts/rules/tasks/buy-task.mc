@@ -12,7 +12,7 @@
   (and
     ; not at a shop -> head to a shop @self KNOWS (any shop carries the stock).
     (try
-      (role ?shop ^shop (not (spatial @self building ?shop))
+      (role ?shop ^shop (not (spatial @self unit ?shop))
                     (select (score (near @self ?shop)) (policy roulette unknown-last))
         (belief (empty (spatial @self hold ?kind)))
         (declare-utility fallback)
@@ -24,7 +24,7 @@
                   (spatial @self can-reach ?till /env)
                   (unknown (spatial ?till gripped-by))
         (belief (empty (spatial @self hold ?kind))
-                (is-a (spatial @self building): ?shop shop))
+                (is-a (spatial @self unit): ?shop shop))
 
         (stage
           (role ?goods (spatial (spatial @self space) contents) (is-a ?goods ?kind) (claimable ?goods)

@@ -12,7 +12,7 @@
 ; what kept this out of the think: the gatekeeper decides to admit someone, the
 ; world decides which house is standing empty. The pick is RANDOM - taking the
 ; first rowhouse on the register lodged every newcomer who ever arrived in the
-; same building. He joins the household of the home he is put in, or founds it
+; same building. He lodges in a rowhouse or a flat, and joins the household of the home he is put in, or founds it
 ; when nobody lives there (join-home-household).
 ; ----------------------------------------------------------------------------
 
@@ -21,11 +21,11 @@
   (motor body-motor)
   (duration (seconds k-admission-minutes min))
   (effects
-    (env-entities rowhouse): ?homes
+    (concat (env-entities rowhouse) (env-entities apartment-building)): ?homes
     (count ?homes): ?n
     (check (> ?n 0))
     (nth ?homes (random-int 0 (- ?n 1))): ?imm-house
-    (spatial ?imm-house parts unit /env): ?imm-units
+    (spatial ?imm-house parts residential-unit /env): ?imm-units
     (check (not (empty ?imm-units)))
     (nth ?imm-units (random-int 0 (- (count ?imm-units) 1))): ?imm-home
     (table-sample-weighted gender-dist value weight): ?gender

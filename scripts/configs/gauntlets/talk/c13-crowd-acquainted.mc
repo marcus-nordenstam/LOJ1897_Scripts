@@ -53,7 +53,7 @@
   (bind ?homes (concat))
   (bind ?seen 0)
   (for-each ?house (env-entities residential-building)
-    (head (spatial ?house parts unit /env)): ?unit
+    (head (spatial ?house parts residential-unit /env)): ?unit
     (if (substantial ?unit)
         (then (if (and (>= ?seen ?skip) (< (count ?homes) k-c13-crowd))
                   (then (bind ?homes (concat ?homes ?unit))))
