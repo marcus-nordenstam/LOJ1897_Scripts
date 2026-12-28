@@ -26,14 +26,8 @@
         (effects (maintain-proposal {@self go-to ?doc reach}))))
     (try
       (belief (or (spatial ?doc held-by @self)
-                      (spatial @self can-reach ?doc /env))
-                  -{@self WRITE ?doc ? /succ /(caused-by ?write-doc)}
+                  (spatial @self can-reach ?doc /env))
         (bind ?vetted (initially (formulate-utterance ?sentence (letter-reader ?sentence) @nothing)))
         (bind ?writing (vetted-line ?vetted))
         (when (substantial ?writing))
-        (effects (maintain-proposal {@self WRITE ?doc ?writing} /(cost (vetted-cost ?vetted))))))
-    ; The sentence is a composed msg, freshly built at each fire, so the done-test
-    ; wildcards it and leans on /caused-by to scope the record to THIS activation.
-    (try
-      (belief {@self WRITE ?doc ? /succ /(caused-by ?write-doc)}
-        (effects (set-outcome ?write-doc /succ))))))
+        (effects (maintain-proposal {@self WRITE ?doc ?writing} /(cost (vetted-cost ?vetted))))))))

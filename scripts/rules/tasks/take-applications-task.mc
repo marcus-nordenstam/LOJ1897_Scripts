@@ -24,7 +24,4 @@
               '(if (is-a .?item application)
                    (then (if -{@self READ .?item /succ}
                              (then (bb-write .?stack-browse bbk-keep @true))
-                             (else (maintain-proposal {@self DESTROY-ENTITY .?item})))))}))))
-    (try
-      (belief {@self stack-browse ?stack ? /succ /(caused-by ?take-applications)}
-        (effects (set-outcome ?take-applications /succ))))))
+                             (else (maintain-proposal {@self DESTROY-ENTITY .?item})))))}))))))

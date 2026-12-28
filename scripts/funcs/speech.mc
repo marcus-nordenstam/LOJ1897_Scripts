@@ -42,7 +42,7 @@
       (if (claim-known-false ?fact)
           (then (hold-false ?fact))
           (else (wonder-when ?fact))))
-    ; A told act of his own is no belief of his (a mind knows what it did): only what its speaker
+    ; A told act or tie of his own is no belief of his (a mind knows its own): only what its speaker
     ; claims, weighed against his memory whenever it is asked of (contradicting, funcs/lies.mc).
     (case (is-content-relation ?fact)
       (set-heard ?fact ?SAY))))
@@ -282,9 +282,9 @@
         (if ?owed
             (then (bb-public-write-rec ?talk bbk-line ?SAY /(reply owed))))
         (if (substantial ?wait)
-            (then (bb-public-write-rec ?talk bbk-line ?SAY /(waits-on ?wait))))
+            (then (bb-public-write-rec ?talk bbk-line ?SAY /(unsaid ?wait))))
         (note-awaited ?SAY ?wait)
-        (bind ?waits (and (substantial ?wait) (not (waits-on-identity ?wait))))))
+        (bind ?waits (and (substantial ?wait) (not (identity-unsaid ?wait))))))
   ?waits)
 
 ; (wonder-told-identities ?line) - the men the statement ?line said to @self tells him of, known only

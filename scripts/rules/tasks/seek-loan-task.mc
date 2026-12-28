@@ -8,6 +8,7 @@
 (task {@self seek-loan ?creditor}:?seek-loan
   (belief-timeout 2 h)
   (tar ^human)
+  (success-cond {@self TAKE-LOAN ?creditor /succ /(caused-by ?seek-loan)})
   (and
     (try
       (belief (in-same-talk @self ?creditor))
@@ -23,9 +24,6 @@
                        (within-place @self ?cred-home)
         (belief (not (in-same-talk @self ?creditor)))
         (effects (maintain-proposal {@self TAKE-LOAN ?creditor}))))
-    (try
-      (belief {@self TAKE-LOAN ?creditor /succ /(caused-by ?seek-loan)}
-        (effects (set-outcome ?seek-loan /succ))))
     (try
       (role ?creditor <dead ?creditor>
         (effects (set-outcome ?seek-loan /fail))))))

@@ -81,17 +81,6 @@
         (if (presented-lod)
             (then (spend-phrases ?xsay))))))
 
-; (line-hearers ?audience) - whom a line said to ?audience is for: the people on the board of the
-; talk it is said in - ?audience when its board holds participants, else the talk ?audience is in -
-; or @nothing for
-; a line said in no talk, which everyone in earshot hears. Nobody listens in on a talk he is not
-; in: eavesdropping is a thing a man sets out to do, and no rule has him do it yet.
-(define-func line-hearers (?audience)
-  (cond (case (unsubstantial ?audience) @nothing)
-        (case (not (empty (talk-participants ?audience))) (talk-participants ?audience))
-        (case (substantial (what-talk ?audience)) (talk-participants (what-talk ?audience)))
-        (else @nothing)))
-
 ; (record-line ?SAY ?audience) - the line ?SAY @self said to ?audience, logged in the talk it went
 ; into (what-talk-has-line); that talk, or @nothing when it went into none. An opening said to a man is a
 ; hail whoever says it, made in a new talk when it goes into none: the talk's record of that man
@@ -106,7 +95,7 @@
       (then
         (bb-public-write-rec ?talk bbk-line ?SAY)
         (if ?opening
-            (then (bb-public-write-rec ?talk bbk-hail ?audience /(hailer @self) /(state hailed) /(line ?SAY))))))
+            (then (bb-public-write-rec ?talk bbk-hail ?audience /(owner (running-act hail ?audience)) /(hailer @self) /(state hailed) /(line ?SAY))))))
   ?talk)
 
 ; (log-said ?SAY ?audience) - the line ?SAY, said by @self to ?audience to its end, is logged in the

@@ -15,7 +15,8 @@
 ; what complying is. A demand, -{@self X}: while the outcome weighs more than doing X costs
 ; (compliance-cost), X is his intent, caused by the terms, pressing more as the deadline nears, so
 ; he plays for time while it is far; else he refuses and lets the outcome come. A man who misses the
-; deadline still means to comply while the terms stand - a delay, an honest mistake. A prohibition,
+; deadline still means to comply while the terms stand - a delay, an honest mistake - and once he has,
+; late or not, he is done with it. A prohibition,
 ; {@self X}: while the outcome weighs more than he wants X (act-want), he holds back from it,
 ; {@self forgo X}, and no driver pursues an intent to X; once that lapses - the terms lapse, the maker
 ; dies, or he comes to want X more - the intent he kept goes ahead.
@@ -44,6 +45,7 @@
     (and
       (try
         (belief (terms-demand ?terms)
+                (none {@self intent (terms-act ?terms) /succ /(caused-by ?terms) /ever})
                 (> (terms-weight ?maker ?outcome) (compliance-cost (terms-act ?terms))))
         (poll (eval (terms-condition ?terms)))
         (declare-utility errand)

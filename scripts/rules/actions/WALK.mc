@@ -7,9 +7,13 @@
 ; his proposer finds him another. Every proposer is go-to or cross (mlint walk-proposer).
 ;
 ; HOW FAST: his body's own pace (body-pace, looks.mc: his stride at the pace his gait allows) times
-; ?push, how hard his proposer has him push (hurried, funcs/pace.mc) - 1, his own pace, when it
-; names none - times the (movement-speed ..) the act declares; the act sets it at its start
+; how hard he pushes (walk-push), which the walk reads off how pressing it is (hurried, funcs/pace.mc),
+; times the (movement-speed ..) the act declares; the act sets it at its start
 ; (set-movement-pace), and a walk nobody watches takes as long as that speed would.
+;
+; WHEN HE IS THERE is this act's to say and no other's: ?proximity is what the walk is for - on-spot,
+; in-space, the space ?dest is in, or the nearness to what its go-to goes to - and (stands ..), funcs/proximity.mc, is the measure.
+; Whoever sent him takes this act's outcome for its own.
 ;
 ; The WORLD decides where a walk stops, never what he believes: a way that crosses a passage the
 ; world holds shut or locked stops before it, he sees it there, and the walk fails with the
@@ -45,18 +49,44 @@
 
 ; The go-to that sent him on this walk is told, once, when he comes within k-go-walk-within-m of
 ; ?dest, so a man it has running or hurrying walks the last of the way.
-(define-func walk-closing (?WALK ?dest ?offset)
+(define-func /inline walk-closing (?WALK ?dest ?offset)
   (caused-by ?WALK {@self go-to ?}): ?go-to
   (if (and (substantial ?go-to)
            (<= ?offset k-go-walk-within-m)
            (bb-none ?go-to bbk-closing ?dest))
-      (then (bb-write ?go-to bbk-closing ?dest))))
+      (then (bb-write ?go-to bbk-closing ?dest)
+            (set-movement-pace @self (body-pace @self)))))
 
 ; What the walk told the go-to that sent it goes with the walk.
 (define-func walk-closed (?WALK)
   (caused-by ?WALK {@self go-to ?}): ?go-to
   (if (substantial ?go-to)
       (then (bb-clear ?go-to bbk-closing))))
+
+; He is there: on ?dest, in its space, or already as near what his go-to goes to as ?proximity asks.
+(define-func walk-arrived (?WALK ?dest ?proximity)
+  (cond (case (stands on-spot ?dest) @true)
+        (case (eq ?proximity on-spot) @false)
+        (case (eq ?proximity in-space) (eq (spatial @self space /env) (spatial ?dest space /env)))
+        (else (stands ?proximity (caused-by ?WALK {@self go-to ?}).target))))
+
+; Ends the walk when he is there, on the spot itself when he stands at it; @true when it did.
+(define-func walk-arrive (?WALK ?dest ?proximity)
+  (bind ?there (walk-arrived ?WALK ?dest ?proximity))
+  (if ?there
+      (then (if (stands on-spot ?dest) (then (relocate @self ?dest)))
+            (set-outcome ?WALK /succ)))
+  ?there)
+
+; How hard he pushes: a pressing walk he hurries, a run at a jog, and he walks the last of a go-to's
+; way at his own pace.
+(define-func walk-push (?WALK ?dest)
+  (cond (case (not (is-npc)) 1.0)
+        (case (eq ?WALK.label RUN) k-hurried-run-push)
+        (case (not (hurried ?WALK)) 1.0)
+        (case (and (substantial (caused-by ?WALK {@self go-to ?}))
+                   (<= (stand-offset @self ?dest) k-go-walk-within-m)) 1.0)
+        (else k-hurried-walk-push)))
 
 ; Where the world stops a walk nobody watches: before the first passage it bars on every way to
 ; ?dest, which he sees there, failing the walk - else on ?dest itself.
@@ -71,15 +101,15 @@
 ; (walk-pace ?push) - the pace @self's walk goes at, as a share of the speed it declares: his body's,
 ; pushed ?push times.
 (define-func walk-pace (?push)
-  (* (body-pace @self) (flip (substantial ?push) ?push 1.0)))
+  (* (body-pace @self) ?push))
 
 ; (walk-minutes ?WALK ?dest ?push) - the minutes a walk nobody watches takes to ?dest: the town's walk
 ; there, at the speed this one goes.
-(define-func walk-minutes (?WALK ?dest ?push)
+(define-func walk-minutes (?WALK ?dest)
   (/ (* (travel-minutes @self ?dest k-default-errand-min) k-walk-speed-mps)
-     (* (declared-speed ?WALK) (walk-pace ?push))))
+     (* (declared-speed ?WALK) (walk-pace (walk-push ?WALK ?dest)))))
 
-(action {@self WALK ?dest ?push}:?WALK
+(action {@self WALK ?dest ?proximity}:?WALK
   (flags happening movement walking procedural-locomotion-proc)
   (construed-act exertion-act)
   (motor legs-motor)
@@ -92,15 +122,17 @@
     (preroll 0.0) (in 0.2) (player-in 0.0) (out 0.4))
   (duration
     (cond (case (and (real-clock) (presented-lod)) procedural)
-          (else (seconds (max k-go-travel-floor-min (walk-minutes ?WALK ?dest ?push)) min))))
+          (else (seconds (max k-go-travel-floor-min (walk-minutes ?WALK ?dest)) min))))
 
   ; A presented walk starts its search now, so the first effects tick already has a plan to
   ; poll. The player walks where his keys point, to no spot at all.
   (init
     (derive-gait @self)
-    (set-movement-pace @self (walk-pace ?push))
+    (set-movement-pace @self (walk-pace (walk-push ?WALK ?dest)))
     (if (is-npc)
         (then (check (is-spot ?dest))
+              (check (is-a ?proximity proximity))
+              (walk-arrive ?WALK ?dest ?proximity)
               (if (walk-navigates)
                   (then (nav-ensure-path @self ?dest (walk-since ?WALK)))))))
 
@@ -125,10 +157,8 @@
             (nav-steer-target @self ?dest):?steer
             (stand-offset @self ?dest): ?offset
             (stand-offset @self ?steer): ?to-steer
-            (if (<= ?offset k-walk-arrive-m)
-                (then (relocate @self ?dest)
-                      (set-outcome ?WALK /succ))
-                (else
+            (if (not (walk-arrive ?WALK ?dest ?proximity))
+                (then
                   (walk-closing ?WALK ?dest ?offset)
                   ; The closest he has come to the point he steers at, and how long since he last
                   ; came closer: a road winds away from the spot it leads to, and a new steer point
@@ -144,7 +174,8 @@
                       (then (mark-unreachable-spot ?dest)
                             (set-outcome ?WALK /fail))
                       (else (move @self ?steer)
-                            (steer-to @self ?steer ?dest))))))))))
+                            (steer-to @self ?steer ?dest)
+                            (walk-arrive ?WALK ?dest ?proximity))))))))))
 
   ; Runs on every end, and cancels only while this act still owns the plan: a cease
   ; that fires after the OUT fade must not clobber a successor's route. The scratch the body
@@ -173,10 +204,6 @@
 ; How fast a steered man gets up to pace (m/s^2): a run's is a sprinter's start, at its pace in
 ; about 0.7 s, and the walk and the debug sprint take as long to reach theirs.
 (define-const k-walk-accel-mps2 2.0)
-
-; A presented walker has ARRIVED when his centre stands within this of his spot across the
-; floor, and sets his own /succ.
-(define-const k-walk-arrive-m 0.1)
 
 ; A walker who has not drawn this much closer to his spot in walk_lock_seconds cannot get
 ; onto it: something stands in the way, so the spot is refused and the walk fails, and

@@ -9,6 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self give-birth ?father}:?give-birth
+  (try-again-after 10 min)
   (belief-timeout 12 h)
   (tar ^human)
   (sequence

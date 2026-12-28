@@ -18,10 +18,12 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self report-crime ?focus}:?report-crime
+  (try-again-after 1 h)
   (belief-timeout 30 min)
   (music "the-crime-report")
   (lint-waive task-no-preparation env-read-outside-action)
   (tar @thing)
+  (cease (leave-role reporter))
   (and
     ; told in person, to the player: the report is drawn up once, kept on the task's board, and owed
     ; him (drivers/say-obligation-driver.mc) until a line of @self's has told him all it says
@@ -46,7 +48,6 @@
               (report-told (bb-read ?report-crime bbk-report) (bb-read ?report-crime bbk-report-hearer))
               (unsubstantial (shared-talk (bb-read ?report-crime bbk-report-hearer))))
       (effects
-        (leave-role (bb-read ?report-crime bbk-crime-report) reporter)
         (bb-clear ?report-crime bbk-report)
         (bb-clear ?report-crime bbk-report-hearer)
         (set-outcome ?report-crime /succ)))

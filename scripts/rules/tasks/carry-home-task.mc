@@ -18,11 +18,9 @@
         (effects (maintain-proposal {@self BRING ?ware ?spot}))))
     (try
       (belief (spatial @self space ?dest)
-        (belief (unsubstantial (rest-spot ?dest (held-ware @self ?ware))))
-        (effects (set-outcome ?carry-home /fail))))
-    (try
-      (belief {@self BRING ?ware ? /succ /(caused-by ?carry-home)}
-        (effects (set-outcome ?carry-home /succ))))))
+        (belief (substantial (held-ware @self ?ware))
+                (unsubstantial (rest-spot ?dest (held-ware @self ?ware))))
+        (effects (set-outcome ?carry-home /fail))))))
 
 ; (held-ware ?who ?ware): a thing ?who BELIEVES it holds that is ?ware - an instance of
 ; the kind, or a pile whose content is the kind - or @nothing. What he has stowed is held

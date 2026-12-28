@@ -41,10 +41,7 @@
     ; HOLDS until he is back at it.
     (stage
       (belief (spatial @self can-reach ?out /env))
-      (effects (maintain-proposal {@self STACK-PUT ?doc ?out})))
-
-    (stage
-      (effects (set-outcome ?send-mail /succ)))))
+      (effects (maintain-proposal {@self STACK-PUT ?doc ?out})))))
 
 ; (held-to-set-down) - what @self sets down to free a hand: what his left hand holds, else his right's.
 (define-func held-to-set-down ()

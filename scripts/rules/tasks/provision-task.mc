@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self provision ?shop}:?provision
+  (try-again-after 3 h)
   (belief-timeout 2 h)
   (tar ^shop)
   (role ?household ^household {@self member-of ?household} <the-cooked-for-household @self>
@@ -19,7 +20,4 @@
         (belief (spatial @self building ?shop)
           (belief (provision-basket ?kitchen): ?cap
                   (> ?cap 0))
-          (effects (maintain-proposal {@self PROVISION ?cap}))))
-      (try
-        (belief {@self PROVISION ? /succ /(caused-by ?provision)}
-          (effects (set-outcome ?provision /succ))))))))
+          (effects (maintain-proposal {@self PROVISION ?cap}))))))))

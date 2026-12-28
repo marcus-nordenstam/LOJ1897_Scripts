@@ -2,7 +2,7 @@
 ; read-doc ?doc - go to a document and READ it. The one generic "read that paper" task:
 ; the wage book in the back office, an application doc-table in hand, a deed on a desk. Getting
 ; there is the task's job (go handles a room in another building as well as the next
-; room); reading is READ's. Concluded once THIS activation's READ has succeeded.
+; room); reading is READ's.
 ; ----------------------------------------------------------------------------
 
 (task {@self read-doc ?doc}:?read-doc
@@ -11,9 +11,6 @@
   ; THE CONDITION THE TASK RUNS UNDER: he has not read it yet. Stated once here rather
   ; than on the rung that proposes the READ, because it is true of the whole errand -
   ; walking to the room is equally pointless once the page has been read.
-  (belief -{@self READ ?doc /succ /(caused-by ?read-doc)})
-  (cease (if (any {@self READ ?doc /succ /(caused-by ?read-doc)})
-             (then (set-outcome ?read-doc /succ))))
   (and
     (try
       ; AT HAND is held OR within reach: a doc-table in the hand has no space to walk to.

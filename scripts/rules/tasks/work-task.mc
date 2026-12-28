@@ -4,8 +4,8 @@
 ; funcs/preconditions.mc) takes him to the workplace and holds him within its premises while it runs;
 ; its tries fan the shift into the held duties' tasks.
 ;
-; IT IS HIS SHIFT'S OWN ACT: the worker's primary act (the shift's (.primary ..)), a role he holds while his
-; hours there are on (thinks/shift-worker-think.mc). A co-worker and a customer in the shift's venue
+; IT IS HIS SHIFT'S OWN ACT: the worker's primary act (the shift's (.primary ..)), a role he holds from its
+; start to its end, its driver naming the shift (job-shift, funcs/shifts.mc). A co-worker and a customer in the shift's venue
 ; take part in it too, so a talk begun by a hail between them is started within it, and never competes
 ; with his work (funcs/activities.mc).
 ;
@@ -22,10 +22,13 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self work ?wp}:?work
+  (try-again-after 1 h)
   (belief-timeout 10 h)
   (construed-act toil-act)
   (tar ^structure|^org|^space)
   (running-requirements (at-place ?wp))
+  (init (if (is-object (act-activity ?work)) (then (take-role (act-activity ?work) worker))))
+  (cease (leave-role worker))
   (role ?job {@self job ?job}
     (role ?org {?job org ?org}
                {?org workplace ?wp}

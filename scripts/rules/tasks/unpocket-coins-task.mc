@@ -22,9 +22,6 @@
         (effects
           (maintain-proposal {@self PILE-SPLIT-LEFT ?carrying-cash-pile ?count}))))
     (try
-      (belief {@self /succ PILE-SPLIT-LEFT|PILE-SPLIT-RIGHT ? ? /(caused-by ?unpocket-coins)}
-        (effects (set-outcome ?unpocket-coins /succ))))
-    (try
       (belief -{@self /succ PILE-SPLIT-LEFT|PILE-SPLIT-RIGHT ? ? /(caused-by ?unpocket-coins)}
               (or (< (carrying-cash-pile-count @self) ?count)
                   (and (not (empty (spatial (spatial @self right-hand) grip)))

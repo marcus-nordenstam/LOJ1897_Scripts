@@ -5,6 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self open-till ?shop}:?open-till
+  (try-again-after 1 h)
   (belief-timeout 10 min)
   (tar ^shop)
   (and
@@ -17,10 +18,7 @@
       (stage
         (bind ?till (coin-pile-in-hand @self))
         (bind ?spot (flip (substantial ?till) (claim (till-spot ?till (spatial @self space)) ?till) @fail))
-        (effects (maintain-proposal {@self put ?till ?spot}))))
-    (try
-      (belief {@self /succ put ? ? /(caused-by ?open-till)}
-        (effects (set-outcome ?open-till /succ))))))
+        (effects (maintain-proposal {@self put ?till ?spot}))))))
 
 ; Where a shopkeeper sets the till in ?room: at one end of a counter, the end against the wall.
 (define-func till-spot (?till ?room)

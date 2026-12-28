@@ -11,7 +11,6 @@
   (and
     (try
       (role ?mine (is-a ?mine ?kind) {@self own ?mine} (spatial ?mine building (any /most-substantial {@self home ?}).target)
-                  -{@self get ?mine /fail /(caused-by ?intent)}
         (belief (unknown (spatial ?mine held-by)))
         (declare-utility always-pick)
         (effects (maintain-proposal {@self get ?mine}))))

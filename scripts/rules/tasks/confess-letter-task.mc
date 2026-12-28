@@ -75,10 +75,6 @@
           (effects (set-outcome ?confess-letter /fail)))))
     ; The letter is in the post: the confession is made.
     (try
-      (belief {@self send-mail ? ? /succ /(caused-by ?confess-letter)}
-        (effects
-          (set-outcome ?confess-letter /succ))))
-    (try
       (belief (or (not (and {@self lover|HAVE-SEX-WITH ?partner /ever}
                             -{@self spouse ?partner /ever}))
                   -{@self parent|fiancee|spouse|sibling ?}))

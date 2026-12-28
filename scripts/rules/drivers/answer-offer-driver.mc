@@ -20,16 +20,16 @@
           (belief (takes-by-reason ?giver))
           (bind ?reason (receive-reason-utility ?giver))
           (declare-utility (utility-band ?reason) (utility-value ?reason))
-          (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail /(activity (what-exchange ?giver)))))
+          (effects (maintain-proposal {@self receive ?giver} /(activity (what-exchange ?giver)))))
         (try
           (belief (hush-offered ?giver) (honest))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?giver (formulaic hush-offer-refusal)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?giver (formulaic hush-offer-refusal)})))
         (try
           (belief (averse-hailer ?giver))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?giver (formulaic averse-offer-refusal)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?giver (formulaic averse-offer-refusal)})))
         (try
           (bind ?utility (offer-utility ?giver))
           (declare-utility (utility-band ?utility) (utility-value ?utility))
-          (effects (maintain-proposal {@self receive ?giver} /quit-trying-on-fail /(activity (what-exchange ?giver)))))))))
+          (effects (maintain-proposal {@self receive ?giver} /(activity (what-exchange ?giver)))))))))

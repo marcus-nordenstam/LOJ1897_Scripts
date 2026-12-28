@@ -55,6 +55,15 @@
 (define-func passage-near-side (?passage)
   (spatial ?passage before (spatial @self space)))
 
+; ?door leads out of the home ?home, or out of the building it is in.
+(define-func door-of-home (?door ?home)
+  (or (in-list (spatial ?home exits) ?door)
+      (in-list (spatial (spatial ?home building) exits) ?door)))
+
+; ?who lives in ?home, as @self believes.
+(define-func lives-in (?who ?home)
+  (substantial (any {?who home ?home})))
+
 ; @self stands in the room on his side of ?passage, as he believes it: where a cross of it begins.
 (define-func in-near-room (?passage)
   (passage-near-side ?passage): ?near

@@ -2,8 +2,7 @@
 ; collect-applications ?wp - the recruiting officer's OFFICE post: fetch the job
 ; applications that have arrived in ?wp's incoming mail-stack. Its precondition is that @self knows
 ; where that stack is (knows-thing-in), which find-thing achieves; the sequence walks to it and
-; lifts the applications via take-applications. Concluded once the stack is
-; swept this round. This is the work-side twin of read-mail (the HOME post): the home
+; lifts the applications via take-applications. This is the work-side twin of read-mail (the HOME post): the home
 ; task keeps letters addressed to ME, this one keeps every application, whoever it names.
 ; ----------------------------------------------------------------------------
 
@@ -27,7 +26,4 @@
             (then (maintain-proposal {@self go-to ?stk reach})))))
 
     (stage
-      (effects (maintain-proposal {@self take-applications ?stk})))
-
-    (stage
-      (effects (set-outcome ?collect-applications /succ)))))
+      (effects (maintain-proposal {@self take-applications ?stk})))))

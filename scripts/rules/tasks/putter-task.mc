@@ -2,10 +2,6 @@
 ; putter - the monthly home round: one `wander` of home, which walks every known room - and
 ; a hidden cache in one is noticed, now and then, by perception itself (the sensor's
 ; notices_hidden_space), as anyone's eye may catch it. Mail is `read-mail` on its own cadence.
-;
-;   wander : MAINTAIN one wander of home until it succeeds - an interrupted putter withdraws
-;            it, a resumed putter mints it fresh.
-;   done   : the wander concluded -> end.
 ; ----------------------------------------------------------------------------
 
 (task {@self putter ?home}:?putter
@@ -13,8 +9,4 @@
   (tar ^unit)
   (and
     (try
-      (belief -{@self wander ?home /succ /(caused-by ?putter)}
-        (effects (maintain-proposal {@self wander ?home}))))
-    (try
-      (belief {@self wander ?home /succ /(caused-by ?putter)}
-        (effects (set-outcome ?putter /succ))))))
+      (effects (maintain-proposal {@self wander ?home})))))

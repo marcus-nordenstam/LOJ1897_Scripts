@@ -34,8 +34,7 @@
 ; no answer comes within the opening's give-up budget, from the instant he set out to hail - a hail
 ; always gets an answer, a refusal pausing whatever he has going. Turned down or never answered,
 ; it is a parting: @self hails ?partner again only for a line he comes to mean after it
-; (new-reason-to-hail, funcs/talk.mc). Over without being taken up, it lets go of a new talk it made
-; that nobody is on (let-go-talk).
+; (new-reason-to-hail, funcs/talk.mc).
 ; ----------------------------------------------------------------------------
 
 ; (hail-taken-up ?partner ?hail) - @self's hail of ?partner is taken up: he holds his part in the talk
@@ -60,10 +59,7 @@
     (check (is-a ?partner human)))
   (cease
     (if (hail-accepted ?partner)
-        (then (hail-taken-up ?partner ?hail)))
-    (clear-hail ?partner)
-    (clear-hail-in (bb-read ?hail bbk-talk))
-    (let-go-talk (bb-read ?hail bbk-talk)))
+        (then (hail-taken-up ?partner ?hail))))
   (opening-transition
     (give-up k-hail-answer-minutes min)
     (sequence
@@ -87,6 +83,7 @@
           (note-talk-within (hail-talk @self ?partner) (act-activity ?hail))
           (offer-by-hail ?partner)))
       (stage
+        (wait-on ?partner take-up k-hail-answer-minutes min)
         (belief (or (hail-accepted ?partner) (hailed-by ?partner)))
         (effects
           (if (hailed-by ?partner)
@@ -99,15 +96,6 @@
     (effects
       (add-participant (hail-talk @self ?partner) ?hail)
       (set-outcome ?hail /succ))))
-
-; (clear-hail-in ?talk) - @self's hail in ?talk is over: its record goes, whoever the man it is kept
-; under is to @self now - his body may have left the object @self hailed it as.
-(define-func clear-hail-in (?talk)
-  (if (substantial ?talk)
-      (then
-        (for-each ?hailed (bb-public-members ?talk bbk-hail)
-          (if (eq (bb-public-read-rec ?talk bbk-hail ?hailed /hailer) @self)
-              (then (bb-public-clear-rec ?talk bbk-hail ?hailed)))))))
 
 ; (hail-accepted ?partner) - ?partner took up @self's hail of him - by answering it, or by hailing
 ; @self himself - and holds his part in the talk it is made in.

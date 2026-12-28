@@ -97,7 +97,7 @@
         (case (eq ?honour lady-honorific) lady-vocative)
         (case (not (is-belief ?sex)) @nothing)
         (case (eq ?sex.target male) sir-vocative)
-        (case (and (young-to ?person) (unsubstantial (any {?person spouse ? /ever}))) miss-vocative)
+        (case (and (young-to ?person) (unsubstantial (any <ever-spouse ?person ?>))) miss-vocative)
         (else madam-vocative)))
 
 ; (young-to ?person) - @self takes ?person for a young adult or younger, by the age he sees on her.
@@ -126,5 +126,5 @@
         (case (eq ?rank captain) captain-honorific)
         (case (not (is-belief ?sex)) @nothing)
         (case (eq ?sex.target male) mister-honorific)
-        (case (substantial (any {?person spouse ? /ever})) missus-honorific)
+        (case (substantial (any <ever-spouse ?person ?>)) missus-honorific)
         (else miss-honorific)))

@@ -2,7 +2,7 @@
 ; get ?item - fetch a KNOWN item into hand. The item is CLAIMED - another's claim fails the get -
 ; and presented he also claims a stance within reach of it, waiting while every stance is taken and
 ; failing only when none can be stood at. Presented, he goes to the stance and takes the item;
-; unpresented, he need only be in its space. Concludes when the take it caused has succeeded.
+; unpresented, he need only be in its space.
 ; ----------------------------------------------------------------------------
 
 (task {@self get ?item}:?get
@@ -35,7 +35,4 @@
           (if (not (stands on-spot ?stance))
               (then (maintain-proposal {@self go-to ?stance on-spot})))))
       (stage
-        (effects (maintain-proposal {@self take ?item}))))
-    (try
-      (belief {@self take ?item /succ /(caused-by ?get)}
-        (effects (set-outcome ?get /succ))))))
+        (effects (maintain-proposal {@self take ?item}))))))

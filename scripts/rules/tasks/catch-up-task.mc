@@ -21,5 +21,9 @@
     (try
       (belief {@self hear-news ?friend ? /succ /(caused-by ?catch-up)}:?hear-news
         (belief (not (is-belief (asked-back-by ?friend ?hear-news))))
+        (wait-on ?friend SAY k-answer-minutes min)))
+    (try
+      (belief {@self hear-news ?friend ? /succ /(caused-by ?catch-up)}:?hear-news
+        (belief (not (is-belief (asked-back-by ?friend ?hear-news))))
         (when (>= (elapsed /seconds /float ?hear-news) (* 60.0 k-talk-lull-minutes)))
         (effects (set-outcome ?catch-up /fail))))))

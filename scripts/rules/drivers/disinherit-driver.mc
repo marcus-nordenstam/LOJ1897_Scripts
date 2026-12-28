@@ -5,4 +5,4 @@
 ; ----------------------------------------------------------------------------
 
 (driver {@self intent {@self disinherit ?heir}}:?intent
-  (effects (maintain-proposal {@self disinherit ?heir} /quit-trying-on-fail)))
+  (effects (maintain-proposal {@self disinherit ?heir})))

@@ -33,6 +33,12 @@
                 (unsubstantial (shared-talk ?friend)))
         (effects (set-outcome ?hear-news /fail))))
     (try
+      (belief {@self SAY ?said ?friend /succ /(caused-by ?hear-news)}:?SAY
+        (belief (awaited-news-line ?said ?asked)
+                (not (question-answered ?friend ?SAY))
+                (substantial (shared-talk ?friend)))
+        (wait-on ?friend SAY k-answer-minutes min)))
+    (try
       (belief (is-belief ?asked) (told-me-news ?friend))
       (effects (set-outcome ?hear-news /succ)))
     (try

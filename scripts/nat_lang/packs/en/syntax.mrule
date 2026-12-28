@@ -65,6 +65,9 @@ ask tells  "Q"  pres=/pres  past=/past
 ; One said by what a man is to him, where no noun says it: "someone Ada is close to".
 ask someone  "Q"  pres=/pres
 
+; One of several who stand to a man so, a message on its own: "a neighbour of mine".
+ask one-of  "Q"  pres=/pres
+
 ; The class a content relation's place is said in, where a rule writes <at>: "at the Red Lion"; the
 ; one the time a rule's <when> reads is read in: "last night"; and the one a bare kind standing in a
 ; slot is said in, as one of its kind: "a lamp", "someone".
@@ -264,5 +267,6 @@ REG-NP  NP subj : the person who <verb:fin> <rest>                              
 REG-NP  POSS obj : <poss> <noun>                                                       => one
 REG-NP  NP none : someone <subj> <be> <pred>                                               => someone
 
+MSG   NP   none : <pred> of <subj>                                         => one-of
 MSG   NP   none : <subj> <verb:fin> <rest>                                 => tells
 MSG   NP   none : <subj> <be> <pred> <rest>                                => tells

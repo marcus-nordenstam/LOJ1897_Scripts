@@ -15,9 +15,7 @@
                            (select (score (book-appeal (kind ?book))) (policy roulette)))
       (effects (maintain-proposal {@self read-doc ?book})))
     (stage
-      (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)})))
-    (stage
-      (effects (set-outcome ?read-at /succ)))))
+      (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)})))))
 
 ; How strongly @self is drawn to a book of ?genre on his shelf.
 (define-func book-appeal (?genre)

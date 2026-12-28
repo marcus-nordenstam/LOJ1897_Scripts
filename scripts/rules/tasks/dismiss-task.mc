@@ -19,7 +19,4 @@
           (role ?wp {?org workplace ?wp}
                     (within-space @self ?wp)
             (role ?reg {?org employee-register ?reg}
-              (effects (maintain-proposal {@self SACK ?w ?reg})))))))
-    (try
-      (belief {@self SACK ?w ? /succ /(caused-by ?dismiss)}
-        (effects (set-outcome ?dismiss /succ))))))
+              (effects (maintain-proposal {@self SACK ?w ?reg})))))))))

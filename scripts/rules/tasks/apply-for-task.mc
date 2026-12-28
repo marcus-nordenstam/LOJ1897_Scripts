@@ -43,7 +43,4 @@
         (effects
           (check (substantial (attr ?app writing)))
           (check (substantial (attr ?app destination)))
-          (maintain-proposal {@self send-mail ?app ?out})))
-
-      (stage
-        (effects (set-outcome ?apply-for /succ))))))
+          (maintain-proposal {@self send-mail ?app ?out}))))))

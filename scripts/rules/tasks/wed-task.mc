@@ -11,6 +11,7 @@
 
 
 (task {@self wed ?partner}:?wed
+  (try-again-after 1 h)
   (belief-timeout 3 h)
   (success-cond (substantial (any {@self spouse ?partner})))
   (tar ^human)
@@ -19,6 +20,9 @@
              (or {?occ host @self} {?partner invite-guest @self ?occ /succ})
              (select (policy first-match))
     (and
+      (try
+        (belief {@self fiancee ?partner} -{@self spouse ?} (within-place @self ?venue))
+        (wait-on ?partner wed k-wedding-patience-hours h))
       (try
         (belief {@self fiancee ?partner} -{@self spouse ?}
                     (within-place @self ?venue)

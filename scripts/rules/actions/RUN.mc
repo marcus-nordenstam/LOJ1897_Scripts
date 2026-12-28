@@ -6,7 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 
-(action {@self RUN ?dest ?push}:?RUN
+(action {@self RUN ?dest ?proximity}:?RUN
   (inherit WALK)
   (flags happening movement running procedural-locomotion-proc)
   (presentation

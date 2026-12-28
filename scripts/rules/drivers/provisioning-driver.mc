@@ -19,7 +19,7 @@
                 (spatial ?home room kitchen): ?kitchen
       (belief (< (believed-pile-count ?kitchen food) k-larder-low-water))
       (declare-utility duty)
-      (effects (maintain-proposal {@self stock-larder ?kitchen} /quit-trying-on-fail)))))
+      (effects (maintain-proposal {@self stock-larder ?kitchen})))))
 
 ; ---- the delivery drive ------------------------------------------------------
 ; Laden with food: carry it home to the kitchen (tasks/carry-home-task.mc). 900 on the road
@@ -31,6 +31,6 @@
               (spatial ?home room kitchen): ?kitchen
     (belief (> (held-pile-count @self food) 0))
     (declare-utility duty (flip (spatial @self space ?kitchen) 1000 900))
-    (effects (maintain-proposal {@self carry-home food ?kitchen} /quit-trying-on-fail))))
+    (effects (maintain-proposal {@self carry-home food ?kitchen}))))
 
 (define-const k-larder-low-water 8)

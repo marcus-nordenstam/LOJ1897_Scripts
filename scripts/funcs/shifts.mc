@@ -26,3 +26,12 @@
 
 ; (on-shift ?hours): the hours before a shift starts a man sets out for work.
 (define-const k-work-lead-hours 2.0)
+
+; (job-shift ?org ?wp ?hours) - the shift worked for ?org at its workplace ?wp in the hours ?hours: one for
+; every man who works them (ontology/concepts.mon), held at the workplace's building or unit, its venue.
+(define-func job-shift (?org ?wp ?hours)
+  (o shift {@o org ?org} {@o held-on ?hours}): ?shift
+  (bind ?venue (place-holding ?wp))
+  (if (and (substantial ?venue) (unsubstantial (venue-of ?shift)))
+      (then (begin-belief {?shift venue ?venue})))
+  ?shift)

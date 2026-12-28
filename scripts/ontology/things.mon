@@ -748,7 +748,7 @@
     (.decorations
       (.spatials space bounds))
     (.population (.cap 512) (.flags non-occluder))
-    (.. squeak speech shout song scream laugh crash boom))
+    (.. squeak speech shout song scream laugh rap crash boom))
   ; Kinds of spaces
   ;
   ; EVERY space is a space, at every scale. A room, a park, a town and a country are the

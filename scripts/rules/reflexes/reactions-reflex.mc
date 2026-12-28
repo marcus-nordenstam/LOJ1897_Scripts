@@ -35,10 +35,12 @@
 ; never does. by: felt-for (a witness feels as strongly as he feels for the victim), gravity
 ; (weight and span grow with the wrong's severity: a graver grievance is stronger and slower to
 ; fade), grave-holds (weight grows with the severity; a wrong of ordinary severity or worse never
-; habituates), crime (only over a crime whose patient lives to tell of it, could-tell), or _.
+; habituates), crime (only over a crime whose patient lives to tell of it, could-tell), shame (as
+; much as the patient learning of it would cost him, kept-cost), or _.
 ;   A wrong done to @self leaves a grievance (anger held at the wrongdoer), and degradation at his
 ; hands (humiliation, which drives revenge where shame drives withdrawal). A wrong of his own leaves
-; guilt over the deed, and, over a crime, fear of the one who could tell while the secret stands. A
+; guilt over the deed, and, over a crime, fear of the one who could tell while the secret stands; a
+; faith he broke leaves him uneasy that it will come out, not afraid of the one he deceives. A
 ; loss leaves distress until it is made good, a bereavement or desertion grief, a disgrace shame. A
 ; harm or a coercion leaves a passing fear: a man stands in fear of another only while that man holds
 ; a threat over him (thinks/threatened-think.mc).
@@ -76,7 +78,7 @@
   (record betray-act        patient anger       agent   0.7 passing 24.0   _)
   (record betray-act        patient grief       agent   0.8 held    8760.0 _)
   (record betray-act        agent   guilt       act     1.0 held    720.0  grave-holds)
-  (record betray-act        agent   fear        patient 0.7 held    0.0    _)
+  (record betray-act        agent   anxiety     act     0.7 held    0.0    shame)
   (record betray-act        witness contempt    agent   0.4 passing 48.0   _)
   (record betray-act        witness joy         act     0.0 passing 48.0   _)
   (record betray-act        witness pride       self    0.0 passing 48.0   _)
@@ -124,6 +126,8 @@
                               (* ?weight (/ ?severity k-gravest-wrong-severity)))
                             (case (and (eq ?by crime) (not (and (crime-act ?act) (could-tell ?patient ?act))))
                               0.0)
+                            (case (eq ?by shame)
+                              (* ?weight (flip (told-already ?act ?patient) 0.0 (/ (kept-cost ?act ?patient) k-gravest-shame-utility))))
                             (else ?weight)))
           (bind ?felt-span (cond (case (eq ?by gravity) (* ?span ?severity))
                                  (case (and (eq ?by grave-holds) (>= ?severity k-ordinary-wrong-severity)) 0.0)

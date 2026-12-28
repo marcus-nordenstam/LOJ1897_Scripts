@@ -15,9 +15,8 @@
 ;     divorce - exposing the affair would advertise the motive;
 ;   - the betray-act reflex rows leave anger at the partner, contempt for the
 ;     interloper and humiliation held, which the grievance outlets read
-;     (expose / humiliate / coerce), so
-;     the betrayed spouse confronts / exposes / shames the cheat on later
-;     ticks. No kill goal is minted here;
+;     (humiliate); the betrayed
+;     spouse says it to the cheat's face (confront-betrayal-intender). No kill goal is minted here;
 ;   - DIVORCE: a betrayed HUSBAND (never a wife - the period gives her no such
 ;     remedy) may put the marriage away at 0.35 x decorum (an unknown decorum
 ;     reads 0.5): both spouse bonds end, and the {husband divorce wife}

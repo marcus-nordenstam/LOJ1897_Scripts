@@ -25,11 +25,10 @@
   (if (unsubstantial (any {@self take-part ?activity ?role}))
       (then (begin-belief {@self take-part ?activity ?role}))))
 
-; (leave-role ?activity ?role) - @self takes part in ?activity in ?role no more.
-(define-func leave-role (?activity ?role)
+; (leave-role ?role) - @self takes part in nothing in ?role any more.
+(define-func leave-role (?role)
   (for-each ?part (every {@self take-part ? ?role})
-    (if (eq ?part.target ?activity)
-        (then (end-belief ?part)))))
+    (end-belief ?part)))
 
 ; (leave-role-at ?venue ?role) - @self takes part in no activity held at ?venue in ?role.
 (define-func leave-role-at (?venue ?role)
@@ -57,11 +56,22 @@
         (case (objects-in [?target ?aux] ?activity) @true)
         (else @false)))
 
-; (taking-part) - the activities @self takes part in now, as a list: those he holds a role in
-; ({@self take-part <activity> <role>}: a shift's worker or customer, a meal's diner), the talks he
-; is a participant of, and an occasion on now that he is obliged to attend (its guest or host) and is
-; present at (takes-part). With the activities his running acts are in, it is what task selection's
-; test 0 ranges over.
+; A PART IS HELD FROM ITS ONE BEGINNING TO ITS ONE END. Where an act is the whole of it - the attending of
+; an occasion, the work of a shift, a give and its receive, the reporting of a crime - it is that act, from
+; its start to its end, however it ends. Where a man stays on beside or after the act - in a talk, at the
+; table when he has eaten, in the pub between two glasses - it is a belief of his, and it ends at the first
+; of: an act that leaves the activity starts (leave-part, which the engine asks once, on that start); the
+; activity is over; he can be in it no longer (thinks/talk-over-think.mc, thinks/linger-think.mc,
+; thinks/shift-customer-think.mc).
+
+; (leave-part ?activity ?act) - the act ?act, which leaves the running activity ?activity, starts: @self
+; takes part in ?activity no more.
+(define-func /leave-part leave-part (?activity ?act)
+  (if (is-a ?activity talk)
+      (then (clear-participant ?activity))
+      (else (for-each ?part (every {@self take-part ?activity ?})
+              (end-belief ?part)))))
+
 ; (leave-act ?activity ?act) - the act by which @self takes his leave of the running activity ?activity
 ; before he does ?act outside it: his goodbye to a talk he has his leave to take of (leave-due,
 ; funcs/talk.mc); @nothing for an activity he leaves by going. Before each selection the engine asks it
@@ -70,15 +80,12 @@
 (define-func /leave-act leave-act (?activity ?act)
   (flip (and (is-a ?activity talk) (leave-due ?activity)) {@self say-goodbye ?activity ?act} @nothing))
 
+; (taking-part) - the activities @self takes part in now beyond his running acts, as a list: those he
+; holds a role in ({@self take-part <activity> <role>}: a shift's worker or customer, a meal's diner) and
+; the talks he is a participant of. With the activities his running acts are in, it is what task
+; selection's test 0 ranges over.
 (define-func /taking-part taking-part ()
-  (bind ?tp-taken (concat (every <{@self take-part @o ?}>) (every <{@o participant @self}>)))
-  (for-each ?tp-bound (every <obliged-to-attend @self ? ?>:@o)
-    (bind ?tp-attend ?tp-bound.target)
-    (bind ?tp-occ ?tp-attend.target)
-    (bind ?tp-on (any /most-substantial {?tp-occ held-on ?}))
-    (if (and (is-belief ?tp-on) (due ?tp-on.target 0 0) (takes-part @self ?tp-occ))
-        (then (bind ?tp-taken (concat ?tp-taken [?tp-occ])))))
-  ?tp-taken)
+  (concat (every <{@self take-part @o ?}>) (every <{@o participant @self}>)))
 
 ; (held-role ?role) - the activity @self holds the role ?role in, as he holds it, or @nothing: the
 ; shift whose worker or customer he is.
@@ -189,7 +196,7 @@
 ; customers and holds no worker's role there - the shift held at that venue as he knows it, whose
 ; customer's role he takes; else the one he holds a worker's role in; @nothing before he is there.
 ; (make-impromptu-socializing ?act ?within) - the impromptu socializing @self's catch-up or tell-gossip ?act
-; makes as it starts when it is part of no activity, kept with its proposal from then on. @nothing within
+; makes as it starts when it is part of no activity, its own while it runs. @nothing within
 ; an activity, of which ?act is then a part.
 (define-func make-impromptu-socializing (?act ?within)
   (flip (is-object ?within) @nothing (share-object (o /invent impromptu-socializing))))

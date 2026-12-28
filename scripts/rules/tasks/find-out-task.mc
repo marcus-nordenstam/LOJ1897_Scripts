@@ -10,7 +10,7 @@
 ; know" rules him out, and so does a search for him that failed since @self set out to find out
 ; (sought-in-vain); the next is asked. A man who turned it down for what he had under way owes him a
 ; hail of his own (owe-hail-back, funcs/talk.mc). It is done when he knows it (found-out), and fails
-; once no man is left to ask. A man he asked in the talk they are in, who passed it over, he does not ask
+; once no man is left to ask; while those left are all busy he waits for one to be free. A man he asked in the talk they are in, who passed it over, he does not ask
 ; again there (asked-here): "Who's this Thomas Baker?" is asked once, whatever else is said after it.
 ; A man in the talk he is in who could tell him is asked there, first (asking-talk). An act a talk allows,
 ; whose only arg is what it is about, finding out is a part of the deepest activity he takes part in that
@@ -30,6 +30,9 @@
           (if (could-ask ?who ?fact)
               (then (bind ?asking ?talk) (break))))))
   ?asking)
+
+; How long @self waits for a man who could tell him to be free.
+(define-const k-free-to-ask-minutes 30)
 
 (task {@self find-out ?fact}:?find-out
   (belief-timeout 2 h)
@@ -55,22 +58,40 @@
                  (not (asked-here ?who ?find-out))
                  (select (score (near @self ?who)) (policy argmax unknown-last))
         (effects (maintain-proposal {@self inquire ?who (what-inquiry ?who ?fact)}))))
+    ; Everyone who could tell him is busy: he waits for one of them to be free.
     (try
-      (belief (none-to-ask ?fact ?find-out))
+      (role ?who (who-could-know ?fact)
+                 <a-human ?who>
+                 (would-ask ?who ?fact)
+                 (not (in-same-talk @self ?who))
+                 (not (sought-in-vain ?who ?find-out))
+                 (select (policy first-match))
+        (wait-on ?who take-up k-free-to-ask-minutes min)))
+    (try
+      (belief (none-to-ask ?fact ?find-out) (not (put-off-asking ?fact)))
       (effects (set-outcome ?find-out /fail)))))
 
 ; (none-to-ask ?fact ?find-out) - nobody the fact ?fact brings to mind is left for @self to ask: none
-; he could ask whom he has not sought in vain since he set out on the find-out ?find-out.
+; he would ask, busy or not, whom he has not sought in vain since he set out on the find-out ?find-out.
 (define-func none-to-ask (?fact ?find-out)
   (bind ?none @true)
   (for-each ?who (who-could-know ?fact)
-    (if (and (is-a ?who human) (could-ask ?who ?fact) (not (sought-in-vain ?who ?find-out)))
+    (if (and (is-a ?who human) (would-ask ?who ?fact) (not (sought-in-vain ?who ?find-out)))
         (then (bind ?none @false) (break))))
   ?none)
 
+; (put-off-asking ?fact) - a man who could tell @self ?fact has turned his hail down today and was never asked:
+; @self has not failed to find out, and asks him when they next talk.
+(define-func put-off-asking (?fact)
+  (bind ?put-off @false)
+  (for-each ?who (who-could-know ?fact)
+    (if (and (is-a ?who human) (hailed-in-vain ?who) (askable ?who ?fact))
+        (then (bind ?put-off @true) (break))))
+  ?put-off)
+
 ; (asked-here ?who ?find-out) - @self asked ?who for the find-out ?find-out in the talk they are in now.
 (define-func asked-here (?who ?find-out)
-  (bind ?asked (substantial (any {@self inquire ?who ? /ever /(caused-by ?find-out)} (where (asked-in-our-talk ?who @o)))))
+  (bind ?asked (substantial (any {@self inquire ?who ? /past /(caused-by ?find-out)} (where (asked-in-our-talk ?who @o)))))
   ?asked)
 
 ; (found-out ?fact) - @self knows what he wondered, ?fact: a fact content relation he holds, when it began for an

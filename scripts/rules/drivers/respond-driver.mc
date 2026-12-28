@@ -24,7 +24,7 @@
     (if (and (or (eq ?line.auxiliary @self) (eq ?line.auxiliary ?talk))
              (neq ?line.subject @self)
              (in-talk ?line.subject ?talk)
-             (unsubstantial (bb-public-read-rec ?talk bbk-line ?line /waits-on)))
+             (unsubstantial (bb-public-read-rec ?talk bbk-line ?line /unsaid)))
         (then (bind ?next ?line) (break))))
   ?next)
 

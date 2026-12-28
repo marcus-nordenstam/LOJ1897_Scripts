@@ -22,6 +22,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self take-up ?partner}:?take-up
+  (try-again-after 10 min)
   (belief-timeout 15 min)
   (construed-act social-act)
   (exclusive-group verbal-act)
@@ -32,6 +33,7 @@
     (give-up 2 min)
     (sequence
       (stage
+        (wait-on ?partner SAY k-hail-answer-minutes min)
         (belief (or (is-belief (hail-line ?partner @self)) (unsubstantial (hail-talk ?partner @self))))
         (effects
           (bind ?opening (hail-line ?partner @self))

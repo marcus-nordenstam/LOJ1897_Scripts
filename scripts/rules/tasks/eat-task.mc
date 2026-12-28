@@ -18,6 +18,7 @@
 
 
 (task {@self eat ?meal ?place}:?eat
+  (try-again-after 30 min)
   (belief-timeout 1 h)
   (holds legs-motor)
   (construed-act sensual-act social-act)

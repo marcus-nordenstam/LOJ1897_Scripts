@@ -81,7 +81,7 @@
 ; and the shame of it before everyone it is kept from.
 (define-func exposed-loss (?deed)
   (+ (flip (crime-act ?deed) (crime-penalty ?deed) 0.0)
-     (sum-over ?kept (concealed-from ?deed) (* k-shame-utility (dearness ?kept)))))
+     (sum-over ?kept (concealed-from ?deed) (kept-cost ?deed ?kept))))
 
 ; (exposure-loss ?maker) - what being exposed by ?maker brings on @self: his name before the town, and
 ; the worst deed of his ?maker could reveal, as surely as he holds ?maker to know it.

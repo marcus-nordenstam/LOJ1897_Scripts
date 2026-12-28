@@ -22,3 +22,4 @@
 (bb-key bbk-keep /(scope private) /(shape single))
 (bb-key bbk-toured /(scope private) /(shape single))
 (bb-key bbk-drink-noise /(scope private) /(shape single))
+(bb-key bbk-pub-crowded /(scope private) /(shape single))

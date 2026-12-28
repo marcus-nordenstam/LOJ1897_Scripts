@@ -8,6 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self find-person ?person ?place}:?find-person
+  (try-again-after 1 h)
   (belief-timeout 2 h)
   (tar ^human)
   (aux ?)
@@ -40,8 +41,9 @@
                        (perceived ?work)
                        (not (premises-searched ?work ?find-person)))
                (effects (maintain-proposal {@self wander ?work} /tolerate-fail))))))
-    (try (belief (substantial (what-seen-house ?person))
-                     (one-premises (what-seen-house ?person))
-                     (not (premises-searched (what-seen-house ?person) ?find-person))
-           (effects (maintain-proposal {@self wander (what-seen-house ?person)} /tolerate-fail))))
+    (try (bind ?house (what-seen-house ?person))
+         (belief (substantial ?house)
+                 (one-premises ?house)
+                 (not (premises-searched ?house ?find-person)))
+         (effects (maintain-proposal {@self wander ?house} /tolerate-fail)))
     (try (effects (set-outcome ?find-person /fail)))))

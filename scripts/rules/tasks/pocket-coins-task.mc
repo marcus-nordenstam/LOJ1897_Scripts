@@ -13,9 +13,6 @@
         (belief (= (spatial ?pile held-by) @self))
         (effects (maintain-proposal {@self PILE-TRANSFER ?pile ?carrying-cash-pile}))))
     (try
-      (belief {@self /succ PILE-TRANSFER ?pile ? /(caused-by ?pocket-coins)}
-        (effects (set-outcome ?pocket-coins /succ))))
-    (try
       (belief (!= (spatial ?pile held-by) @self)
               -{@self /succ PILE-TRANSFER ?pile ? /(caused-by ?pocket-coins)})
       (effects (set-outcome ?pocket-coins /fail)))))

@@ -12,7 +12,8 @@
   (belief ?wonder {@self wonder ?fact}:?wonder
     (role ?who (who-could-know ?fact)
                <a-human ?who>
-               (could-ask ?who ?fact)
+               (would-ask ?who ?fact)
+               (initially (could-ask ?who ?fact))
                (select (policy first-match))
       ; Learning a thing one wonders about beats settling into a leisure hour.
       (declare-utility want (above rest))

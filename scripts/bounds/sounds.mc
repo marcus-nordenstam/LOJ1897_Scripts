@@ -16,6 +16,7 @@
 (define-bounds song (radius k-speech-earshot))
 (define-bounds laugh (radius k-speech-earshot))
 (define-bounds scream (radius 30.0))
+(define-bounds rap (radius k-rap-earshot))
 (define-bounds crash (radius 25.0))
 (define-bounds boom (radius 300.0))
 

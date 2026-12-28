@@ -102,7 +102,7 @@
 
   ; How near an act needs a man to what it is done to: the aux of every go-to (funcs/proximity.mc).
   (proximity
-    (.. reach talk-distance on-spot))
+    (.. reach talk-distance on-spot in-space))
 
   (legal-right
     (.. property))
@@ -505,10 +505,10 @@
       ; taking part), where and when ({<conv> venue <space> /(i <began> <ended>)}) and the
       ; activity it was started within ({<conv> occasion <activity>}), said instead of the venue when
       ; held. The live contract between the participants is its public bb (funcs/talk.mc).
-      (talk (.flags talk social) (.anchors participant (.prefer occasion venue))
+      (talk (.flags talk social) (.memory-cap 64) (.anchors participant (.prefer occasion venue))
         (.primary attend-talk)
         (.allows hail take-up turn-down respond receive catch-up find-out inquire flirt get-acquainted
-                 introduce smalltalk tell-gossip seek-loan bribe pay exchange humiliate
+                 introduce smalltalk tell-gossip seek-loan bribe pay exchange humiliate expose
                  arrange-match propose-marriage take-lover break-off divorce hire-applicant
                  promote-staff sponsor hire-assassin hire-procure disinherit report-crime))
 

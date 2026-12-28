@@ -19,7 +19,9 @@
   (preemptive-or
     (try
       (lod presented)
-      (effects (maintain-proposal {@self inquire ?other (acquaint-inquiry ?other @false)})))
+      (bind ?question (acquaint-inquiry ?other @false))
+      (effects (maintain-proposal {@self inquire ?other ?question})))
     (try
       (lod unpresented)
-      (effects (maintain-proposal {@self inquire ?other (acquaint-inquiry ?other @true)})))))
+      (bind ?question (acquaint-inquiry ?other @true))
+      (effects (maintain-proposal {@self inquire ?other ?question})))))

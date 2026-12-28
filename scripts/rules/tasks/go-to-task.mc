@@ -6,9 +6,6 @@
 ; It requires that he knows where ?dest is for as long as it runs (placed): a find achieves that before
 ; go-to is proposed, and again when he loses it on the way.
 ;
-;   he stands as ?proximity has it, facing it   -> succeed; a man he goes up to he stands before,
-;                                                  on the spot his walk took him to
-;   he stands there, not facing it              -> TURN-TO it
 ;   no box for it, believed in a space          -> enter that space, where he will see it;
 ;                                                  there and still unseen -> fail
 ;   with the man he goes to, no stance free by him -> fail
@@ -16,10 +13,12 @@
 ;   out of his sight                            -> WALK toward the box he holds for it, else the
 ;                                                  space it is in, claiming nothing; walked
 ;                                                  there, still unseen -> fail
-;   otherwise                                   -> WALK to the spot he will stand on; hurried, RUN
-;                                                  there, or walk fast if he cannot (funcs/pace.mc),
-;                                                  but only while it lies further off than
-;                                                  k-go-walk-within-m
+;   otherwise                                   -> WALK to the spot he will stand on, then TURN-TO
+;                                                  it; hurried, RUN there, or walk fast if he
+;                                                  cannot (funcs/pace.mc), but only while it lies
+;                                                  further off than k-go-walk-within-m
+;
+; Whether he is there is his walk's to say: the go-to is done once he has walked and faced it.
 ; ----------------------------------------------------------------------------
 
 
@@ -64,6 +63,14 @@
 (define-func go-walk-spot (?dest ?proximity)
   (flip (go-in-sight ?dest) (claim (proximity-spot ?proximity ?dest)) (go-sight-spot ?dest)))
 
+; What that walk is for: ?proximity to a thing he sees; a man's stance, a spot, or a place on the way
+; to what he does not see is a spot to stand on.
+(define-func go-walk-proximity (?dest ?proximity)
+  (cond (case (is-spot ?dest) on-spot)
+        (case (is-a ?dest human) on-spot)
+        (case (go-in-sight ?dest) ?proximity)
+        (else on-spot)))
+
 ; He walked to where ?dest is for this go-to and still does not see it - the walk go-walk-spot
 ; heads on when he does not.
 (define-func go-walked-blind (?dest ?go-to)
@@ -71,15 +78,6 @@
         @false
         (and (is-spot (go-sight-spot ?dest))
              (substantial (any {@self WALK|RUN (go-sight-spot ?dest) /succ /(caused-by ?go-to)})))))
-
-; He stands by ?dest as ?proximity has it and has come up to it: a man he goes up to he
-; stands before, where a walk of this go-to's ended - within reach of him on the way, beside or
-; behind him, is not yet before him.
-(define-func go-arrived (?dest ?proximity ?go-to)
-  (and (stands ?proximity ?dest)
-       (cond (case (is-spot ?dest) @true)
-             (case (not (is-a ?dest human)) @true)
-             (else (substantial (any <walked-for @self ? ?go-to>))))))
 
 ; A spot nearer him than this, across the floor, he walks to however pressed he is: a few strides
 ; are no run.
@@ -91,17 +89,18 @@
   (and (> (stand-offset @self ?spot) k-go-walk-within-m)
        (bb-none ?go-to bbk-closing ?spot)))
 
-; He faces ?dest; a spot, or a thing he stands on, has nothing to face.
+; He faces ?dest; a spot, a thing he stands on, or what he does not see has nothing to face.
 (define-func go-faces (?dest ?proximity)
   (cond (case (is-spot ?dest) @true)
         (case (eq ?proximity on-spot) @true)
+        (case (not (go-in-sight ?dest)) @true)
         (else (is-facing ?dest))))
 
 (task {@self go-to ?dest ?proximity}:?go-to
+  (try-again-after 1 h)
   (flags happening movement)
   (belief-timeout 1 h)
   (running-requirements (placed ?dest))
-  (success-cond (and (go-arrived ?dest ?proximity ?go-to) (go-faces ?dest ?proximity)))
   (failure-cond (or (go-unplaceable ?dest ?go-to) (go-no-room ?dest ?proximity)))
   (init
     (check (or (is-spot ?dest) (is-a ?dest thing)))
@@ -122,21 +121,16 @@
            (belief (not (within-space @self ?space))
                        {@self enter-room ?space /fail /(caused-by ?go-to)}
              (effects (set-outcome ?go-to /fail)))))
-    (try (belief (go-arrived ?dest ?proximity ?go-to))
-         (effects (maintain-proposal {@self TURN-TO ?dest})))
     (try (belief (runs-to ?go-to))
          (bind ?spot (go-walk-spot ?dest ?proximity))
          (belief (is-spot ?spot)
                  (go-far ?go-to ?spot))
-         (effects (maintain-proposal {@self RUN ?spot k-hurried-run-push})))
-    (try (belief (hurried ?go-to))
-         (bind ?spot (go-walk-spot ?dest ?proximity))
-         (belief (is-spot ?spot)
-                 (go-far ?go-to ?spot))
-         (effects (maintain-proposal {@self WALK ?spot k-hurried-walk-push})))
-    (try (bind ?spot (go-walk-spot ?dest ?proximity))
-         (belief (is-spot ?spot))
-         (effects (maintain-proposal {@self WALK ?spot})))))
+         (effects (maintain-proposal {@self RUN ?spot (go-walk-proximity ?dest ?proximity)})))
+    (sequence (bind ?spot (go-walk-spot ?dest ?proximity))
+      (belief (is-spot ?spot))
+      (stage (effects (maintain-proposal {@self WALK ?spot (go-walk-proximity ?dest ?proximity)})))
+      (stage (effects (if (not (go-faces ?dest ?proximity))
+                          (then (maintain-proposal {@self TURN-TO ?dest}))))))))
 
 (define-func proximity-spot (?proximity ?dest)
   (cond (case (eq ?proximity on-spot) ?dest)

@@ -4,14 +4,18 @@
 ; full glass - the drink he is drawn to most likely - and drinks it; an empty glass he sets down.
 ; Raised by want-drink and relapse. It requires that he stands in a bar-room for as long as it runs
 ; (stands-in-room-of), which enter-room-kind achieves before go-drink is proposed and again
-; whenever something takes him out; a pub he cannot get into holds it out with the outing.
+; whenever something takes him out; a pub he cannot get into holds it out with the outing. With no full
+; glass to be had he waits for one a while, and then has no way forward and gives the outing up.
 ; ----------------------------------------------------------------------------
 
 ; How many drinks a session runs to, and the minutes between one and the next.
 (define-const k-session-drinks 3)
 (define-const k-drink-interval-minutes 60)
+; How long he waits for a full glass to be had.
+(define-const k-glass-minutes 10)
 
 (task {@self go-drink}:?go-drink
+  (try-again-after 3 h)
   (belief-timeout 3 h)
   (running-requirements (stands-in-room-of bar-room pub-building))
   ; Ending with a glass in hand, he sets it down - on the nearest free table-top, else the floor -
@@ -53,10 +57,12 @@
       (lod unpresented)
       (belief (unsubstantial (held-glass @self)))
       (belief (is-object (free-hand)))
+      (bind ?bar (spatial @self space))
       (belief (< (session-drink-count ?go-drink) k-session-drinks))
       (bind ?last-drink (last-of <{@self DRINK ? /succ /(caused-by ?go-drink)}>:@o))
       (when (or (unsubstantial ?last-drink) (>= (elapsed /minutes ?last-drink) k-drink-interval-minutes)))
       (stage
+        (wait-on ?bar get k-glass-minutes min)
         (role ?glass ^drinking-glass (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))
                                         (claimable ?glass)
@@ -69,10 +75,12 @@
       (lod presented)
       (belief (unsubstantial (held-glass @self)))
       (belief (is-object (free-hand)))
+      (bind ?bar (spatial @self space))
       (belief (< (session-drink-count ?go-drink) k-session-drinks))
       (bind ?last-drink (last-of <{@self DRINK ? /succ /(caused-by ?go-drink)}>:@o))
       (when (or (unsubstantial ?last-drink) (>= (elapsed /minutes ?last-drink) k-drink-interval-minutes)))
       (stage
+        (wait-on ?bar get k-glass-minutes min)
         (role ?glass ^drinking-glass (spatial ?glass space (spatial @self space))
                                         (unsubstantial (spatial ?glass gripped-by))
                                         (claimable ?glass)
@@ -108,6 +116,26 @@
 (define-func held-glass (?who)
   (bind ?held (glass-in-hand (spatial ?who right-hand)))
   (flip (substantial ?held) ?held (glass-in-hand (spatial ?who left-hand))))
+
+; The last drink @self drank, the word none when he remembers none.
+(define-func last-drink ()
+  (bind ?drink (last-of <{@self DRINK ? /succ /ever}>:@o))
+  (flip (is-belief ?drink) ?drink none))
+
+; (out-for-drink ?last-drink) - whether what @self wants since ?last-drink, the last he had when he began to
+; want one, still takes him out: he has had none since, or is out drinking. Called away with a drink in
+; him, he has had his outing.
+(define-func out-for-drink (?last-drink)
+  (bind ?latest (last-drink))
+  (cond (case (substantial (any {@self go-drink ?})) @true)
+        (case (and (is-belief ?latest) (is-belief ?last-drink)) (eq ?latest ?last-drink))
+        (else (not (is-belief ?latest)))))
+
+; (drinking) - @self is out drinking and has his drink, or has had one: no crowd turns him out.
+(define-func drinking ()
+  (bind ?go-drink (any {@self go-drink ?}))
+  (and (is-belief ?go-drink)
+       (or (substantial (held-glass @self)) (> (session-drink-count ?go-drink) 0))))
 
 ; The drinks of a session.
 (define-func session-drink-count (?session)

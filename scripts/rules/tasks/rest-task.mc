@@ -9,6 +9,4 @@
   (running-requirements (inside ?home))
   (sequence
     (stage
-      (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)})))
-    (stage
-      (effects (set-outcome ?rest /succ)))))
+      (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)})))))

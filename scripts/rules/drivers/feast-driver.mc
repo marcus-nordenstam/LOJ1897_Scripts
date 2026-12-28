@@ -1,15 +1,16 @@
 ; ----------------------------------------------------------------------------
-; feast-driver - a hungry man bound to attend an occasion that is on, held where he knows food is kept -
-; a wedding's feast in the house it is held in - eats there when a meal's hour comes (meal-of-hour)
+; feast-driver - a hungry man attending an occasion that is on, held where he knows food is kept - a
+; wedding's feast in the house it is held in - eats there when a meal's hour comes (meal-of-hour)
 ; rather than going home for it, the meal at home never outbidding it: the meal of the hour at the
 ; venue (tasks/eat-task.mc), a part of the occasion, which allows a meal (ontology/concepts.mon),
-; until he eats at its table, whose meal is started within it (make-meal, funcs/table-meals.mc). A household's own meal at its home's table is the meal
-; drivers' (drivers/meals-driver.mc).
+; until he eats at its table, whose meal is started within it (make-meal, funcs/table-meals.mc). One
+; still at home when he is hungry eats before he goes. A household's own meal at its home's table is
+; the meal drivers' (drivers/meals-driver.mc).
 ; ----------------------------------------------------------------------------
 
 (driver want-feast-driver
   (belief {@self satiety hungry|famished}
-    (role ?occ {?occ held-on ?held-on} <obliged-to-attend @self ?occ ?>
+    (role ?occ ^occasion {@self attend ?occ} {?occ held-on ?held-on}
       (belief (not (is-a ?occ meal)))
       (when (due ?held-on 0 0))
       (when (meal-of-hour): ?meal)

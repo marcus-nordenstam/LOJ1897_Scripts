@@ -12,7 +12,4 @@
         (effects (maintain-proposal {@self enter-building ?shop}))))
     (try
       (belief (spatial @self building ?shop)
-        (effects (maintain-proposal {@self STOCKTAKE}))))
-    (try
-      (belief {@self STOCKTAKE /succ /(caused-by ?take-stock)}
-        (effects (set-outcome ?take-stock /succ))))))
+        (effects (maintain-proposal {@self STOCKTAKE}))))))

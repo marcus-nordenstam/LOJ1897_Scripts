@@ -105,7 +105,7 @@
               (new-reason-to-hail ?intent ?audience)
               (or (placed ?audience) (not (sought-in-vain ?audience ?intent)))
               (free-to-hail ?audience))
-      (effects (maintain-proposal {@self hail ?audience} /preparatory /quit-trying-on-fail)))))
+      (effects (maintain-proposal {@self hail ?audience} /preparatory)))))
 
 ; (msg-in-earshot ?listener ?msg) - ?listener would hear @self say ?msg: a person within earshot,
 ; a talk when every participant @self knows to be in it is. tell closes on its audience until

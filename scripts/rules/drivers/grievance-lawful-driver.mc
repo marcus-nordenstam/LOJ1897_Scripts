@@ -49,7 +49,7 @@
 ; ---- confess-letter --------------------------------------------------------
 ; Put it in writing. The letter confesses a liaison, so only a feeling over a liaison proposes it.
 ; Confessing because the secret is about to break and confessing because you cannot carry it are
-; different acts - one is calculated (fear of the one who could tell, held over the liaison), one is
+; different acts - one is calculated (unease that the liaison will come out), one is
 ; remorse (guilt over it).
 (driver confess-at-risk-driver
   (cooldown 1 m try-once)
@@ -57,9 +57,9 @@
   (belief {@self inhibition ?inhibition}
               {@self prosocial-tilt ?prosocial-tilt}
     (role ?target <living-human ?target>
-      {@self emotion fear ?target}:?grievance
+      {@self (faithful-tie-labels) ?target}
+      {@self emotion anxiety {@self lover|HAVE-SEX-WITH ? /ever}}:?grievance
       -{@self confess-letter ?target /succ /(caused-by ?grievance)}
-      (belief (substantial (caused-by ?grievance {@self lover|HAVE-SEX-WITH ? /ever})))
       (chance (* k-grievance-rate
                  (* 0.2 (grievance-drive ?grievance ?target ?prosocial-tilt))))
       (declare-utility want (* (- 1.0 ?inhibition) 1000.0))

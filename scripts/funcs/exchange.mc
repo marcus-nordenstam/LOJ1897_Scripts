@@ -95,7 +95,7 @@
   (bind ?exchange (make-exchange ?give @nothing))
   (if (substantial (offer-of @self ?recipient))
       (then (bb-public-write-rec ?exchange bbk-offer ?recipient /(thing ?thing)))
-      (else (bb-public-write-rec ?exchange bbk-offer ?recipient /(giver @self) /(thing ?thing) /(state offered) /(line ?line)))))
+      (else (bb-public-write-rec ?exchange bbk-offer ?recipient /(owner ?give) /(giver @self) /(thing ?thing) /(state offered) /(line ?line)))))
 
 ; (offer-by-hail ?partner) - @self's hail of ?partner opened with a give: just as a hail starts a talk, it
 ; starts the exchange, from its first line - the offer is made by that opening in the exchange of the act
@@ -109,13 +109,7 @@
   (if (and (gives-opening ?line) (is-belief ?act) (unsubstantial (offer-of @self ?partner)))
       (then
         (bind ?exchange (make-exchange ?act @nothing))
-        (bb-public-write-rec ?exchange bbk-offer ?partner /(giver @self) /(state offered) /(line ?line)))))
-
-; (clear-offer ?give ?recipient) - @self's give ?give to ?recipient is over: its offer record goes.
-(define-func clear-offer (?give ?recipient)
-  (bind ?exchange (bb-any (offer-since ?give) bbk-exchange))
-  (if (substantial ?exchange)
-      (then (bb-public-clear-rec ?exchange bbk-offer ?recipient))))
+        (bb-public-write-rec ?exchange bbk-offer ?partner /(owner ?act) /(giver @self) /(state offered) /(line ?line)))))
 
 ; (offer-msg ?msg) - ?msg offers a thing: an offering line, or a hail's opening stating a give.
 (define-func offer-msg (?msg)

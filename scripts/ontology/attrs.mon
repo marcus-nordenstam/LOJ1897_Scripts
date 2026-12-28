@@ -352,6 +352,9 @@
 ; it they contradict, and the contradiction pipeline ends the loser on source reliability -
 ; so a PERCEIVED address (self-observe, top of the ladder) supersedes a told one with no
 ; special-casing anywhere.
+; 1 while the people in a room hold more than half of the floor its furniture leaves free, 0 otherwise: the
+; engine writes it as someone enters or leaves (t_environment::note_crowding).
+(.attr crowded (.entity ^interior-space) (.type int) (.range 0 1) (.default 0) (.per obs) (.flags auto-percept crowded) (.belief-timeout 1 h) (.tar @excl))
 (.attr address (.entity ^structure|^area|^interior-space|^exterior-space) (.type address) (.spec-attr address) (.tar @excl) (.per obs) (.flags auto-percept))
 ; Where a document is bound (the envelope's delivery line). An ADDRESS-VALUED ordinary
 ; attr - NOT the canonical address relation. Named `destination` rather than `address` on

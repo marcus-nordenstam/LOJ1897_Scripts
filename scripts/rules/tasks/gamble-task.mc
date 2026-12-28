@@ -11,7 +11,4 @@
         (effects (maintain-proposal {@self enter-building ?venue}))))
     (try
       (belief (spatial @self building ?venue)
-        (effects (maintain-proposal {@self PLAY-GAME}))))
-    (try
-      (belief {@self PLAY-GAME /succ /(caused-by ?gamble)}
-        (effects (set-outcome ?gamble /succ))))))
+        (effects (maintain-proposal {@self PLAY-GAME}))))))

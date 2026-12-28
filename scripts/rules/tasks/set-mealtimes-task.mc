@@ -20,7 +20,4 @@
             (bind ?supper-hours (meal-hours supper))
             (maintain-intent {@self intent {@self SAY (msg /utterable {?breakfast held-on ?breakfast-hours}
                                                           {?lunch held-on ?lunch-hours}
-                                                          {?supper held-on ?supper-hours}) _}}))))
-      (try
-        (belief {@self SAY (msg {^breakfast held-on ?} {^lunch held-on ?} {^supper held-on ?}) _ /succ /(caused-by ?set-mealtimes)}
-          (effects (set-outcome ?set-mealtimes /succ)))))))
+                                                          {?supper held-on ?supper-hours}) _}})))))))

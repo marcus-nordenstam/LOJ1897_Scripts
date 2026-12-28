@@ -9,6 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self read-mail ?prem}:?read-mail
+  (try-again-after 3 h)
   (belief-timeout 30 min)
   (tar @excl ^building|^unit)
   (and

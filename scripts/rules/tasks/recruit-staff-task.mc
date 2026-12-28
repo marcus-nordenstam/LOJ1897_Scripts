@@ -15,6 +15,7 @@
 ;   a man, a seat       -> draft-verdict ?p offer-letter
 ;   a man, no seat      -> draft-verdict ?p rejection-letter
 ;   a man at the counter-> hire-applicant ?man ?job (first through the door)
+;   none of these       -> he waits at the book for whoever comes
 ;   the shift over       -> the (cease ..) says so, and nothing else concludes it
 ; Every rung reads what he now KNOWS - the beliefs the book and the doc-tables put there -
 ; never what this task instance has done, which cannot span a shift.
@@ -95,7 +96,7 @@
                                      <has-read @self ?spent>
           (role ?wp {?org workplace ?wp}
                     {?org display-ad ?}
-            (effects (maintain-proposal {@self collect-applications ?wp})))))
+            (effects (maintain-proposal {@self collect-applications ?wp} /repeat)))))
 
       ; READ each doc-table in hand, ONE AT A TIME. Reading is how the man on it comes to be
       ; known. The lock matters: this proposes a TASK per doc-table, and every activation's
@@ -144,6 +145,12 @@
           (belief (not (proposed {@self draft-verdict ? ?})))
           (effects (begin-proposal {@self draft-verdict ?p ?job}))))
 
+      ; WITH NOTHING ELSE TO DO he keeps the book open, and waits at his workplace for whoever comes
+      ; to take a seat up.
+      (try
+        (role ?wp {?org workplace ?wp}
+          (wait-on ?wp accept-job-offer k-book-open-hours h)))
+
       ; A MAN AT THE COUNTER: his accept-job-offer is observable - running, or concluded the
       ; moment he announced himself, which is why it reads /ever - and he has named himself.
       ; Speaking to someone present tops the band outright: he gets his answer before the
@@ -162,6 +169,9 @@
                              (spatial ?man co-located @self /env)
           (declare-utility always-pick)
           (effects (maintain-proposal {@self hire-applicant ?man ?job} /tolerate-fail)))))))
+
+; The longest he waits at the book for a man to come, longer than any shift.
+(define-const k-book-open-hours 16)
 
 ; (count-notices-for-kind ?org ?kind): how many notices this mind believes ?org has up for
 ; posts of ?kind. Belief-only, so legal in a (when).

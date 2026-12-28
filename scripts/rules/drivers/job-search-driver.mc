@@ -43,7 +43,7 @@
                                        (on middle 1)
                                        (else 0)))
                     -{@self apply-for ?job /succ})
-            (effects (maintain-proposal {@self apply-for ?job} /quit-trying-on-fail))))))
+            (effects (maintain-proposal {@self apply-for ?job}))))))
 
     (try
       (belief -{@self apply-for ? /pres}

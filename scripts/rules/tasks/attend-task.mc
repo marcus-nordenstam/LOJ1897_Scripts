@@ -14,6 +14,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self attend ?occ}:?attend
+  (try-again-after 1 h)
   (belief-timeout 3 h)
   (construed-act social-act)
   (tar ^occasion)

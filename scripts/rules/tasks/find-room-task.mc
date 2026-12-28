@@ -9,6 +9,7 @@
   (flip (is-kind ?room) (is-room-known ?room ?place) (placed ?room)))
 
 (task {@self find-room ?room ?place}:?find-room
+  (try-again-after 1 h)
   (belief-timeout 30 min)
   (tar ?)
   (aux ^building|^unit)

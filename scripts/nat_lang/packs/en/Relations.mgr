@@ -10,6 +10,7 @@
 "sisters"               sister                  .
 "friends"               friend                  .
 "acquaintances"         acquaintance            .
+"neighbours"            neighbour               .
 "lovers"                lover                   .
 
 :REL
@@ -30,6 +31,7 @@
 "sister"                sister                  .
 "friend"                friend                  .
 "acquaintance"          acquaintance            .
+"neighbour"             neighbour               .
 "lover"                 lover                   .
 "game-role"             game-role               .
 

@@ -16,10 +16,10 @@
     (preemptive-or
       (try
         (belief {@self interest academic-field|literature}
-          (effects (maintain-proposal {@self read-at ?home} /quit-trying-on-fail))))
+          (effects (maintain-proposal {@self read-at ?home}))))
       (try
         (when (>= ?intellect k-read-intellect-threshold))
-        (effects (maintain-proposal {@self read-at ?home} /quit-trying-on-fail))))))
+        (effects (maintain-proposal {@self read-at ?home}))))))
 
 (driver household-retreat-driver
   (belief {@self company crowded}
@@ -28,15 +28,15 @@
     (preemptive-or
       (try
         (belief (spatial ?home room study)
-          (effects (maintain-proposal {@self read-at ?home} /quit-trying-on-fail))))
+          (effects (maintain-proposal {@self read-at ?home}))))
       (try
-        (effects (maintain-proposal {@self rest ?home} /quit-trying-on-fail))))))
+        (effects (maintain-proposal {@self rest ?home}))))))
 
 (driver household-rest-driver
   (belief {@self ease strained|frayed}
               {@self home ?home}
     (declare-utility want (flip {@self ease frayed} k-frayed-rest-value k-strained-rest-value))
-    (effects (maintain-proposal {@self rest ?home} /quit-trying-on-fail))))
+    (effects (maintain-proposal {@self rest ?home}))))
 
 ; ----------------------------------------------------------------------------
 ; set-mealtimes-driver - the one who cooks for the household tells it the meal hours he decided, once: he

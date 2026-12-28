@@ -11,13 +11,15 @@
 ;                blackmailer and pays him his price in time, and is not exposed. The blackmailer,
 ;                handed what he asked, holds his terms met; the payer judges them kept once their time
 ;                has passed, trusts him the more, and no longer holds them.
-;   misses     - a man as able to pay means to, but the blackmailer is at his work, where the payer
-;                does not know to look, and the deadline is the morning: he calls at his house, finds
-;                nobody, calls again, and the morning passes unpaid. The blackmailer exposes him.
-;   refuses    - the same threat to a man whose coins are worth more to him than what exposure costs
-;                him: he never pays, and at the deadline the blackmailer names his liaison to his face.
-;                He judges the terms kept - the outcome followed what he did - trusts the blackmailer's
-;                word the more, and no longer holds them.
+;   misses     - a man as able to pay means to, but the blackmailer is at his work in the other
+;                town, where the payer does not know to look, and the deadline is the morning: he calls at his house, finds
+;                nobody, calls again, and the morning passes unpaid. From then on each looks for the other: the
+;                blackmailer exposes him, or he pays late, once, and is not exposed.
+;   refuses    - the same threat to a married man whose coins are worth more to him than what exposure
+;                costs him: he never pays, and after the deadline the blackmailer tells his wife of his
+;                lover. She faces him with it, so he concludes who exposed him, judges the terms kept -
+;                the outcome followed what he did - and no longer holds them. He mistrusts the man who
+;                exposed him, for all that he kept his word.
 ; A PROHIBITION, wed and be cut off:
 ;   holds-back - a son bound to wed a girl he does not care for holds back while his father's word
 ;                stands: he never goes to propose, and his intent to wed stands.
@@ -83,12 +85,30 @@
   (begin-belief {@self terms ?tt-victim (consequence -{?tt-victim pay @self <a-coin-pile k-terms-gauntlet-price> /succ /(during ?window)} {@self expose ?tt-victim} ?deadline)})
   (exit-mind))
 
-; ?maker knows ?victim for the lover of ?lover, whom he knows by name.
-(define-func terms-knows-liaison (?maker ?victim ?lover)
+; ?one holds ?other, by name, in the bond ?bond, and ?other him.
+(define-func terms-tie (?bond ?one ?other)
+  (terms-tied ?bond ?one ?other)
+  (terms-tied ?bond ?other ?one))
+
+(define-func terms-tied (?bond ?one ?other)
+  (enter-mind ?one)
+  (observe /omniscient ?other): ?tt-other
+  (begin-belief {?tt-other name (attr ?other name)})
+  (seat-bond ?bond ?tt-other)
+  (exit-mind))
+
+; ?victim, the husband of ?wife, has a lover, ?lover. ?maker knows it, all three by name, and that ?wife,
+; who lives with ?victim at ?home, does not.
+(define-func terms-knows-liaison (?maker ?victim ?wife ?home ?lover)
+  (terms-tie spouse ?victim ?wife)
+  (terms-tie lover ?victim ?lover)
+  (household-knows-home ?maker ?wife ?home)
   (enter-mind ?maker)
   (observe ?victim): ?tl-victim
-  (observe ?lover): ?tl-lover
+  (observe /omniscient ?wife): ?tl-wife
+  (observe /omniscient ?lover): ?tl-lover
   (begin-belief {?tl-lover name (attr ?lover name)})
+  (begin-belief {?tl-victim spouse ?tl-wife})
   (begin-belief {?tl-victim lover ?tl-lover})
   (exit-mind))
 
@@ -178,6 +198,8 @@
   (movement-nth-home ?town-a 2): ?refuser-home
   (make-human ?refuser-home lower male): ?refuser
   (setup-cast refuser ?refuser)
+  (make-human ?refuser-home lower female): ?refuser-wife
+  (setup-cast refuser-wife ?refuser-wife)
   (movement-nth-home ?town-a 3): ?exposer-home
   (make-human ?exposer-home lower male): ?exposer
   (setup-cast exposer ?exposer)
@@ -201,6 +223,7 @@
   (movement-nth-home ?town-b 0): ?misser-home
   (make-human ?misser-home lower male): ?misser
   (setup-cast misser ?misser)
+  (make-human ?misser-home lower female): ?misser-wife
   (movement-nth-home ?town-b 1): ?dunner-home
   (make-human ?dunner-home lower male): ?dunner
   (setup-cast dunner ?dunner)
@@ -242,14 +265,14 @@
   (household-knows-home ?father ?elder ?bride-home)
   (terms-threaten ?payee ?payer (terms-day-deadline))
   (terms-threaten ?exposer ?refuser (terms-day-deadline))
-  (terms-knows-liaison ?exposer ?refuser ?lover)
+  (terms-knows-liaison ?exposer ?refuser ?refuser-wife ?refuser-home ?lover)
   (terms-cut-off ?father ?elder ?younger ?bride)
 
   (household-knows-home ?misser ?dunner ?dunner-home)
   (household-knows-home ?dunner ?misser ?misser-home)
   (terms-threaten ?dunner ?misser (terms-morning-deadline))
-  (terms-knows-liaison ?dunner ?misser ?misser-lover)
-  (terms-at-work ?dunner (what-bar-room ?pub-b))
+  (terms-knows-liaison ?dunner ?misser ?misser-wife ?misser-home ?misser-lover)
+  (terms-at-work ?dunner (what-bar-room ?pub-a))
 
   (terms-forbid-wedding ?holder-father ?holder (terms-month-deadline))
   (terms-bound-to-wed ?holder ?holder-bride ?holder-bride-home 0.0)
@@ -268,6 +291,14 @@
   (substantial (any {? terms ? ?})): ?held
   (exit-mind)
   ?held)
+
+; Whether ?man, by his own knowledge, did not do in time what the terms set him demand.
+(define-func terms-missed (?man)
+  (enter-mind ?man)
+  (bind ?terms (any {? terms @self ? /ever}))
+  (and (substantial ?terms) (eval (terms-condition ?terms))): ?missed
+  (exit-mind)
+  ?missed)
 
 ; ?man's trust in ?other.
 (define-func terms-trust (?man ?other)
@@ -321,6 +352,13 @@
   (exit-mind)
   ?names)
 
+; Whether ?wife holds that ?husband has a lover.
+(define-func terms-knows-unfaithful (?wife ?husband)
+  (enter-mind ?wife)
+  (substantial (any {(debug-to-mind ?husband) lover ?})): ?knows
+  (exit-mind)
+  ?knows)
+
 (define-func terms-validate ()
   (setup-cast payer): ?payer
   (setup-cast payee): ?payee
@@ -330,7 +368,7 @@
 
   (setup-cast misser): ?misser
   (expect (terms-meant ?misser pay) "misses: he never meant to pay")
-  (expect (= (acts ?misser pay succ) 0) "misses: he paid though the blackmailer was never home")
+  (expect (terms-missed ?misser) "misses: he paid by the deadline though the blackmailer was not home")
 
   (setup-cast holder): ?holder
   (expect (terms-forgoes ?holder) "holds-back: he does not hold back from wedding while his father's word stands")
@@ -347,14 +385,17 @@
         (expect (> (terms-trust ?payer ?payee) 0.0) "pays: the payer does not trust the blackmailer who kept his word")
 
         (expect (not (terms-means ?misser pay)) "misses: he still means to pay, the deadline long past")
-        (expect (> (acts (setup-cast dunner) expose succ) 0) "misses: the blackmailer never exposed the man who failed to pay in time")
+        (expect (> (+ (acts (setup-cast dunner) expose succ) (acts ?misser pay succ)) 0) "misses: he was neither exposed nor paid late")
+        (expect (= (* (acts (setup-cast dunner) expose succ) (acts ?misser pay succ)) 0) "misses: he was exposed and paid too")
+        (expect (< (acts ?misser pay succ) 2) "misses: he paid more than once")
 
         (setup-cast refuser): ?refuser
         (setup-cast exposer): ?exposer
         (expect (= (acts ?refuser pay started) 0) "refuses: he paid what was worth more to him than his name")
         (expect (> (acts ?exposer expose succ) 0) "refuses: the blackmailer never exposed him")
+        (expect (terms-knows-unfaithful (setup-cast refuser-wife) ?refuser) "refuses: his wife never learned of his lover")
         (expect (not (terms-held ?refuser)) "refuses: he still holds the terms carried out on him")
-        (expect (> (terms-trust ?refuser ?exposer) 0.0) "refuses: he does not trust the blackmailer who did what he said")
+        (expect (< (terms-trust ?refuser ?exposer) 0.0) "refuses: he does not mistrust the man who exposed him")
 
         (setup-cast waiter): ?waiter
         (expect (terms-forwent ?waiter) "goes-ahead: he never held back while his father's word stood")

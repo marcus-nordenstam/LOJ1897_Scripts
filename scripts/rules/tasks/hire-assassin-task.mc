@@ -33,9 +33,4 @@
       (try
         (belief (or (spatial ?killer co-located @self) (spatial ?killer space)))
         (declare-utility always-pick)
-        (effects (maintain-intent {@self intent {@self SAY (msg /utterable {@self intent {@self kill ?victim}} {?killer kill ?victim}) ?killer}})))
-
-      ; CONCLUDE once the solicitation has been spoken.
-      (try
-        (belief {@self SAY (msg {@self intent {@self kill ?victim}} {?killer kill ?victim}) ?killer /succ /(caused-by ?hire-assassin)}
-          (effects (set-outcome ?hire-assassin /succ)))))))
+        (effects (maintain-intent {@self intent {@self SAY (msg /utterable {@self intent {@self kill ?victim}} {?killer kill ?victim}) ?killer}}))))))

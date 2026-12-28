@@ -7,6 +7,7 @@
 
 
 (task {@self stock-larder ?kitchen}:?stock-larder
+  (try-again-after 1 h)
   (belief-timeout 1 h)
   (tar ?)
   (and

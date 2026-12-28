@@ -57,7 +57,7 @@
       (when (held-after-today ?held-on))
       (belief (not (same-household ?guest)))
       (declare-utility errand)
-      (effects (maintain-proposal {@self invite-guest ?guest ?occ} /quit-trying-on-fail)))))
+      (effects (maintain-proposal {@self invite-guest ?guest ?occ})))))
 
 (define-const k-dinner-lead-months 3)       ; months between planning a dinner party and its day
 

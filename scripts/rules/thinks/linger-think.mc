@@ -15,7 +15,7 @@
                          (is-table-meal ?meal)))
       (when (not (passed (* 60 k-linger-minutes) ?eat)))
       (effects (take-role ?meal diner))
-      (cease (leave-role ?meal diner)))))
+      (cease (leave-role diner)))))
 
 ; How long a sated man sits on at the table after his last bite, at most.
 (define-const k-linger-minutes 30)

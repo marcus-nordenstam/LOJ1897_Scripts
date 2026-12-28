@@ -9,12 +9,13 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self pay ?payee ?amount}:?pay
+  (try-again-after 1 h)
   (belief-timeout 5 min)
   (tar ^human)
   (aux ?)
   (obs)
+  (success-cond {@self give ? ?payee /succ /(caused-by ?pay)})
   (failure-cond (substantial (any <dead ?payee>)))
-  (cease (clear-offer ?pay ?payee))
   (and
     (try
       (belief -{?payee condition dead}
@@ -35,9 +36,6 @@
       (belief -{?payee condition dead}
               (none {@self give ? ?payee}))
       (effects (maintain-proposal {@self unpocket-coins (described-count ?amount)})))
-    (try
-      (belief {@self give ? ?payee /succ /(caused-by ?pay)}
-        (effects (set-outcome ?pay /succ))))
     (try
       (belief {@self hail ?payee /fail /(caused-by ?pay)}
         (effects (set-outcome ?pay /fail))))

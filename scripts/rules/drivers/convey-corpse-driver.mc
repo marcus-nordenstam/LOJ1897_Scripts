@@ -23,4 +23,4 @@
         (effects (maintain-proposal {@self find-building church-building (current-exterior @self)})))
       (try
         (role ?church ^church-building (select (policy first-match))
-          (effects (maintain-proposal {@self convey-corpse ?corpse} /quit-trying-on-fail)))))))
+          (effects (maintain-proposal {@self convey-corpse ?corpse})))))))

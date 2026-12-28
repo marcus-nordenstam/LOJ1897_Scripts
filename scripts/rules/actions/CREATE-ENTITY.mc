@@ -1,8 +1,8 @@
 ; ----------------------------------------------------------------------------
 ; create_entity ?kind - the one general act of bringing an entity of ?kind into
-; being out of thin air, born in the space where @self stands (a document, a
-; listing, a letter - any prop). Dumb: it only creates. What to do with the fresh
-; entity (WRITE on it, ADDRESS it, STACK-PUT it, give it) is the task's job; the
+; being out of thin air, on the floor within reach of @self, or on a stair, where
+; there is no such floor, anywhere on it (a document, a listing, a letter - any prop).
+; Dumb: it only creates. What to do with the fresh entity (WRITE on it, ADDRESS it, STACK-PUT it, give it) is the task's job; the
 ; task binds the new entity by kind at @self afterwards.
 ;
 ; (apply-variation ?thing <name>) dresses a fresh entity as the named variation of its kind.
@@ -19,7 +19,8 @@
   (flags one-at-a-time)
   (duration (seconds 5 min))
   (effects
-    (create-entity ?kind (spatial @self space)): ?made
+    (find-spot ?kind /(on-floor-of (spatial @self space /env)) /(at-or-near @self) /(can-reach @self) /env): ?spot
+    (create-entity ?kind (flip (is-spot ?spot) ?spot (spatial @self space /env))): ?made
     (observe ?made): ?known
     (bb-write ?CREATE-ENTITY bbk-created ?known)
     (set-outcome ?CREATE-ENTITY /succ)))

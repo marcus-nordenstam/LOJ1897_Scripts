@@ -16,9 +16,6 @@
 (define-description <invited ?host ?guest ?occasion>
   {?host invite-guest ?guest ?occasion /succ})
 
-(define-description <walked-for ?who ?where ?cause>
-  {?who WALK|RUN ?where /succ /(caused-by ?cause)})
-
 (define-description <made-smalltalk ?who ?whom ?cause>
   {?who SAY (msg /smalltalk ?..) ?whom /succ /(caused-by ?cause)})
 

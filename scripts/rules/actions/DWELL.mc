@@ -14,6 +14,7 @@
 ; drink, a speaker's line - so it is part of what its proposer does and rides its utility like
 ; any other act. Staying at a post is the post's task's own running requirement, never a dwell.
 (action {@self DWELL ?place ?until}:?DWELL
+  (try-again-after 10 min)
   (flags procedural-locomotion-proc standing-posture)
   (belief-timeout 1 h)
   (motor legs-motor)

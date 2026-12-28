@@ -47,9 +47,9 @@
 
 ; busy: what a man holds of another who told him he was busy - turned his hail down, or broke off
 ; their talk, for a top-task of his: {?other busy ?line}, the line that told him. Heard, it stands
-; until the other says him another line; while it stands he hails the other only once he sees him idle
+; until the other says him another line, and wears off in a few hours; while it stands he hails the other only once he sees him idle
 ; or dwelling away from where he said it (note-busy, funcs/speech.mc; holds-busy, funcs/talk.mc).
-(.state busy (.sub ^human) (.flags keeps-history) (.tar ?))
+(.state busy (.sub ^human) (.flags keeps-history) (.tar ?) (.belief-timeout 2 h))
 
 ; look-idle: a man he holds busy is at nothing before his eyes: {?other look-idle ?line}, the line that told
 ; him he was busy; it begins as he sees him so (thinks/look-idle-think.mc).
@@ -727,3 +727,12 @@
 (.state in-front-of (.sub ^physical-object) (.tar ^physical-object) (.flags landmark))
 (.state foot-of (.sub ^physical-object) (.tar ^physical-object) (.flags landmark))
 (.state against (.sub ^physical-object) (.tar ^physical-object) (.flags landmark))
+; wait-on <whom> <act> - @self has nothing left to do for a task but wait for <whom> to do <act>, or for
+; those before him to <act> a doorway, his turn at it, or for a place to have what he would <act> or for
+; whoever comes there to <act>: ended /succ when it comes, /fail when his patience runs out (the
+; (wait-on ..) section of a task's rung or stage).
+(.state wait-on (.sub ^human) (.tar ^human|^portal|^building|^space) (.aux act))
+; hindered-by <what> <hindrance> - @self has given up, for now, something he wanted (its cause) because of
+; <what>: a door that is locked. Held for as long as he has given it up, and only for a hindrance some
+; driver does something about (note-hindrance).
+(.state hindered-by (.sub ^human) (.tar ^physical-object) (.aux lock-status))

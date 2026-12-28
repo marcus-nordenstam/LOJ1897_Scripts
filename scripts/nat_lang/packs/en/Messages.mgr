@@ -199,6 +199,14 @@ $form(FORM)
 [asked @you (qs $asked(QSP))]
 :: realize-only their-words
 .
+"you asked ++, $a(QSP) ++, and $b(QSP) ++?"
+[asked @you (qs $a(QSP) $b(QSP))]
+:: realize-only their-words
+.
+"you asked ++, $a(QSP) ++, $b(QSP) ++, and $c(QSP) ++?"
+[asked @you (qs $a(QSP) $b(QSP) $c(QSP))]
+:: realize-only their-words
+.
 
 ; A man reported in a document: the document the question is about.
 "I have read $doc(NP) ++."

@@ -14,9 +14,6 @@
   (aux ^human)
   (preemptive-or
     (try
-      (belief {@self SAY (formulaic introduction ?..) /succ /(caused-by ?introduce)}
-        (effects (set-outcome ?introduce /succ))))
-    (try
       (belief (or (not (spatial ?b co-located @self /env)) (not (visible ?b))))
       (effects (maintain-proposal {@self go-to ?b talk-distance})))
     (try

@@ -8,5 +8,5 @@
   (role ?friend (bb-read-keys @self bbk-room-friend)
     (belief (has-gossip-for ?friend) (not (gossiped-lately ?friend)))
     (declare-utility want (below catch-up))
-    (effects (maintain-proposal {@self tell-gossip ?friend} /quit-trying-on-fail
+    (effects (maintain-proposal {@self tell-gossip ?friend}
                                 /(cost (pursuit-cost ?friend))))))

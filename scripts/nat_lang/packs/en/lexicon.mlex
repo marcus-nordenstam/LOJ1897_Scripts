@@ -106,6 +106,8 @@ pred married    {spouse}   subj:subject  (to:target)
 
 ; What a man is, asked as a value of his: "what is your name". The one it is of the subject, the
 ; value the target.
+; The name of a man a talk has told of, as one who wonders it asks it. Said only: read as the next.
+noun name            "value (any /most-substantial {subject /pres name}).target"  subj:subject  obj:target  :: present realize-only
 noun name            {name}             subj:subject  obj:target  :: value
 noun "full name"     {name}             subj:subject  obj:target  :: value parse-only
 noun nationality     {nationality}      subj:subject  obj:target  :: value
@@ -617,6 +619,9 @@ noun reputation  {repute}         subj:subject  obj:target  :: value parse-only
 ; the corpus question func, its fields filled by the entry's slots (`<field>:<what it is unsaid>`),
 ; `tense` the tense it is asked in. One is said, its other wordings read alone.
 ; -----------------------------------------------------------------------------
+; The job he has now, and no former one. Said only: the same words are read as what-job, which
+; asks that first, and stand after it, a later twin being dropped.
+verb do       "value (any /most-substantial {subject /pres job}).target"  subj:subject  obj:target?what  obj2:"for a living"  :: present realize-only
 verb do       "value (what-job subject)"  subj:subject  obj:target?what  obj2:"for a living"  :: present
 verb do       "value (what-job subject)"  subj:subject  obj:target?what  :: present parse-only
 verb do       "value (what-job subject)"  subj:subject  obj:target?what  obj2:"[for a living|for work|for his living]"  :: parse-only
@@ -628,7 +633,8 @@ verb make  "value (what-job subject)"  subj:subject  obj:target?how  obj2:"#own-
 verb get  "value (what-job subject)"  subj:subject  obj:target?how  obj2:"#own-word living"  :: parse-only
 verb earn  "value (what-job subject)"  subj:subject  obj:target?"by what #job-noun"  obj2:"#own-word living"  :: parse-only
 verb make  "value (what-job subject)"  subj:subject  obj:target?"by what #job-noun"  obj2:"#own-word living"  :: parse-only
-verb like     "value (what-interests subject)"  subj:subject  obj:target?what  obj2:"to do"
+verb like     "value (what-interests subject)"  subj:subject  obj:target?what  obj2:"to do"  :: present
+verb like     "value (what-interests subject)"  subj:subject  obj:target?what  obj2:"to do"  :: past parse-only
 verb like     "whether (is-interested-in subject target)"  subj:subject  obj:target:KIND  :: parse-only
 verb like     "whether (is-interested-in subject target)"  subj:subject  obj:"[a|an]"  obj2:target:KIND  :: parse-only
 noun religion  "value (is-interested-in subject religion)"  subj:subject  obj:target  :: parse-only
@@ -804,6 +810,8 @@ noun "maiden name"  "value (any /most-substantial <{subject /ever name @o}>)"  s
 noun "own name"  {name}  subj:subject  obj:target  :: value parse-only
 pred ""       "value (when-held subject)"  subj:subject:NP  obj:target?#asked-when
 pred ""       "value (when-held <occasion-at subject target>)"  subj:subject:NP  obj:auxiliary?#asked-when  at:target
+; A meal's hour as a man who wonders it asks it. Said only: its words are read as when-held.
+pred ""       "value (any /most-substantial {subject /pres held-on})"  subj:subject:MEAL-AT  obj:target?#asked-when  :: present realize-only
 verb happen   "value (when-that @that)"  subj:"[that|this|it]"  obj:target?#asked-when
 pred ""       "value (when-that @that)"  subj:"[that|this|it]"  obj:target?#asked-when  :: past parse-only
 noun "military record"  "whether (did-serve subject)"  subj:subject  :: parse-only
@@ -842,6 +850,10 @@ noun "[wife|husband]"  "whether (prob {subject /(riders tense) spouse ?})"  subj
 ; Statements a man makes of what he holds, each label's own words.
 ; -----------------------------------------------------------------------------
 pred "a neighbour"   {neighbour}     subj:target  of:subject:NP-OWNER
+; One of several who stand to a man so, said on his own: "a neighbour of mine", "a friend of Tom's".
+pred "a neighbour"     "one-of (msg (o {subject /pres neighbour @o}))"     subj:subject:NP-OWNER
+pred "a friend"        "one-of (msg (o {subject /pres friend @o}))"        subj:subject:NP-OWNER
+pred "an acquaintance" "one-of (msg (o {subject /pres acquaintance @o}))"  subj:subject:NP-OWNER
 pred "no"             {isa}           subj:subject  obj:target:KIND/prop  :: denied
 verb die             {condition=dead}  subj:subject  :: perfect parse-only unasked
 verb die             {DIE}           subj:subject  :: deed parse-only unasked

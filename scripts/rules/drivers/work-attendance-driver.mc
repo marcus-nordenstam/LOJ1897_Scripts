@@ -26,7 +26,7 @@
         ; into the held duties' tasks; its (cease ..) concludes it once the shift is over.
         ; MAINTAINED on the shift window alone: his arrival is not asked again, so leaving for an
         ; errand never withdraws the day's work.
-        (effects (maintain-proposal {@self work ?wp} /(activity (held-role worker)))))))))
+        (effects (maintain-proposal {@self work ?wp} /(activity (job-shift ?org ?wp ?hours)))))))))
 
 ; Routine-drive tilt swings (worship / work). Larger than the crime buckets': a
 ; drive aspect carries ONE or TWO trait rows, so each needs a wider spread to give

@@ -4,6 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self back ?org}:?back
+  (try-again-after 10 min)
   (belief-timeout 15 min)
   (tar ^org)
   (role ?wp {?org workplace ?wp}

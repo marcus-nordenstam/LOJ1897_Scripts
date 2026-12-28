@@ -4,7 +4,7 @@
 ; he is doing at its real price, which a reason sets high (reason-utility) - he means to speak to the
 ; hailer (a line of his to him, a take-up begun, a task of his toward him), the hailer obliges him (an
 ; officer of the law, one he answers to), his opening gives him money he holds is owed him
-; (hail-offers-owed, funcs/exchange.mc), or he means to honour terms the hailer holds over him
+; (hail-offers-owed, funcs/exchange.mc), it calls him to urgent news (hail-urgent), or he means to honour terms the hailer holds over him
 ; (honours-terms-of). A REFUSAL is a decision made, and bids unbeatable (CLAUDE.md, the utility bands):
 ; a hail made in a talk he took his leave of for a purpose still pending (left-for, funcs/talk.mc) he
 ; turns down naming that purpose, unless the hailer obliges him; averse to him (averse-hailer), he REBUFFS him - the retort when he despises him or is less polite than
@@ -35,14 +35,21 @@
   (or (substantial (any {@self despise ?speaker})) (< ?politeness k-rebuff-politeness)))
 
 ; (answers-by-reason ?speaker) - @self has a reason to take ?speaker's hail up: he means to speak to him
-; himself, ?speaker obliges him, ?speaker's opening gives him what he is owed, or he honours his terms.
+; himself, ?speaker obliges him, ?speaker's opening gives him what he is owed or calls him to urgent news,
+; or he honours his terms.
 (define-func answers-by-reason (?speaker)
   (or (means-to-speak-to ?speaker) (obligation-hail ?speaker) (hail-offers-owed ?speaker)
-      (honours-terms-of ?speaker)))
+      (hail-urgent ?speaker) (honours-terms-of ?speaker)))
+
+; (hail-urgent ?speaker) - ?speaker's hail of @self opens with a call to urgent news: a man stops to hear
+; it whoever brings it.
+(define-func hail-urgent (?speaker)
+  (matches (hail-line ?speaker @self) (formulaic urgent-opening ?..)))
 
 ; (reason-utility ?speaker) - what taking ?speaker's hail up is worth to @self by his reason to: the
 ; hail's own worth when it obliges him or offers what he is owed (hail-utility), the obligation band for
-; terms he means to honour, else the need band for a man he means to speak to.
+; terms he means to honour, else the need band for a man he means to speak to or who calls him to urgent
+; news.
 (define-func reason-utility (?speaker)
   (cond (case (or (obligation-hail ?speaker) (hail-offers-owed ?speaker)) (hail-utility ?speaker))
         (case (honours-terms-of ?speaker) (utility obligation k-hail-terms-value))
@@ -86,7 +93,7 @@
           (declare-utility unbeatable)
           (effects
             (bind ?reason (under-way (left-for ?talk)))
-            (maintain-proposal {@self turn-down ?speaker (formulaic excused-refusal ?reason)} /quit-trying-on-fail)))
+            (maintain-proposal {@self turn-down ?speaker (formulaic excused-refusal ?reason)})))
         (try
           (belief (answers-by-reason ?speaker))
           (bind ?reason (reason-utility ?speaker))
@@ -95,15 +102,15 @@
         (try
           (belief (averse-hailer ?speaker) (retorts-to ?speaker))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic hail-rebuff)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic hail-rebuff)})))
         (try
           (belief (averse-hailer ?speaker))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic busy-refusal)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic busy-refusal)})))
         (try
           (belief (substantial (any {@self company crowded})))
           (declare-utility unbeatable)
-          (effects (maintain-proposal {@self turn-down ?speaker (formulaic weary-refusal)} /quit-trying-on-fail)))
+          (effects (maintain-proposal {@self turn-down ?speaker (formulaic weary-refusal)})))
         (try
           (bind ?utility (hail-utility ?speaker))
           (declare-utility (utility-band ?utility) (utility-value ?utility))

@@ -9,3 +9,6 @@
 
 (define-description <ever-close ?who ?whom>
   {?who (flag-labels close-to) ?whom /ever})
+
+(define-description <ever-spouse ?who ?whom>
+  {?who spouse ?whom /ever})

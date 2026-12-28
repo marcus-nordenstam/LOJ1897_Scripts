@@ -6,6 +6,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self bury ?corpse}:?bury
+  (try-again-after 1 h)
   (belief-timeout 2 h)
   (tar ^human)
   (and
@@ -21,7 +22,4 @@
     (try
       (belief {@self BURY ?corpse /succ /(caused-by ?bury)}
                   -{@self SAY (msg {?corpse internment buried}) /succ /(caused-by ?bury)}
-        (effects (maintain-intent {@self intent {@self SAY (msg /utterable {?corpse internment buried}) _}}))))
-    (try
-      (belief {@self SAY (msg {?corpse internment buried}) /succ /(caused-by ?bury)}
-        (effects (set-outcome ?bury /succ))))))
+        (effects (maintain-intent {@self intent {@self SAY (msg /utterable {?corpse internment buried}) _}}))))))

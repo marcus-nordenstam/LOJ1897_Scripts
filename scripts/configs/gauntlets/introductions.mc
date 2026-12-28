@@ -41,16 +41,22 @@
   (setup-cast father ?father)
   (make-human ?home lower female): ?mother
   (setup-cast mother ?mother)
-  (enter-mind ?mother)
-  (observe ?father): ?known-father
-  (begin-belief {?known-father name (attr ?father name)})
-  (exit-mind)
+  (introductions-wed-half ?mother ?father)
+  (introductions-wed-half ?father ?mother)
   (introductions-make-child ?home ?mother ?father k-small-child-years): ?elder
   (setup-cast elder ?elder)
   (introductions-at-term ?mother ?father)
   (initialize-minds)
   (introductions-housemates ?father ?mother ?elder)
   (found-households))
+
+; ?one holds ?other as spouse, and knows the name.
+(define-func introductions-wed-half (?one ?other)
+  (enter-mind ?one)
+  (observe ?other): ?iw-other
+  (begin-belief {?iw-other name (attr ?other name)})
+  (seat-bond spouse ?iw-other)
+  (exit-mind))
 
 ; Each of the three knows the other two share his home, as the town's founders know theirs.
 (define-func introductions-housemates (?father ?mother ?elder)

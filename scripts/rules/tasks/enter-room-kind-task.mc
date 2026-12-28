@@ -14,6 +14,7 @@
        (unsubstantial (any {@self enter-room|enter-room-kind ? ? /(caused-by ?enter-room-kind)}))))
 
 (task {@self enter-room-kind ?kind ?bldg}:?enter-room-kind
+  (try-again-after 1 h)
   (belief-timeout 5 min)
   (tar ?)
   (aux ?)

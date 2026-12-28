@@ -6,9 +6,6 @@
   (belief-timeout 1 d)
   (preemptive-or
     (try
-      (belief {@self DEPART /succ /(caused-by ?emigrate)}
-        (effects (set-outcome ?emigrate /succ))))
-    (try
       (belief {@self job ?}
         (effects (maintain-proposal {@self retire}))))
     (try

@@ -12,6 +12,6 @@
     (try
       (belief -{@self introduce ?a ?b}
         (belief (not (placed ?b)))
-        (effects (maintain-proposal {@self find-person ?b @nothing} /quit-trying-on-fail))))
+        (effects (maintain-proposal {@self find-person ?b @nothing}))))
     (try
       (effects (maintain-proposal {@self introduce ?a ?b})))))

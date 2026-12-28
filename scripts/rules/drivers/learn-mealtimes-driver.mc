@@ -12,7 +12,8 @@
               {@self satiety hungry|famished}:?satiety
     (role ?who (who-could-know ?wonder.target)
                <a-human ?who>
-               (could-ask ?who ?wonder.target)
+               (would-ask ?who ?wonder.target)
+               (initially (could-ask ?who ?wonder.target))
                (select (policy first-match))
       (declare-utility (meal-utility-band) default)
       (declare-urgency (urgency-overdue (start-time ?satiety) k-hunger-urgency-per-hour))

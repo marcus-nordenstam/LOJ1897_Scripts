@@ -24,8 +24,4 @@
                             (and (substantial (tolerate (attr .?item addressee-duty)))
                                  {@self duty-to ? (tolerate (attr .?item addressee-duty))}))
                         -{@self READ .?item /succ})
-                   (then (maintain-proposal {@self READ .?item})))}))))
-    (try
-      (belief {@self stack-browse ?stack ? /succ /(caused-by ?take-my-letters)}
-        (effects
-                 (set-outcome ?take-my-letters /succ))))))
+                   (then (maintain-proposal {@self READ .?item})))}))))))

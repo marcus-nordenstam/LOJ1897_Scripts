@@ -7,10 +7,14 @@
 (define-func last-of (?what)
   (flip (none ?what) @nothing (highest /end ?what)))
 
-; (days-since ?episode) - the days since the episode ?episode, 36500 (a hundred years) for @nothing: what a
+; (days-since ?episode) - the days since the episode ?episode, 36500 (a hundred years) for anything else: what a
 ; (when ..) asks of an episode bound before it, (bind ?episode (last-of <..>)).
 (define-func days-since (?episode)
-  (flip (unsubstantial ?episode) 36500 (elapsed /days ?episode)))
+  (flip (is-belief ?episode) (elapsed /days ?episode) 36500))
+
+; (days-since-float ?episode) - the same count as a float, for a caller that weighs it.
+(define-func days-since-float (?episode)
+  (flip (is-belief ?episode) (elapsed /days /float ?episode) 36500.0))
 
 ; (days-since-last ?what) - the days since the most recent episode ?what describes, 36500 (a hundred
 ; years) when there is none. The (none ..) gate answers "never done" FIRST, so the recall only runs

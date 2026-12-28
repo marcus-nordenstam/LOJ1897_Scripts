@@ -30,13 +30,12 @@
 ; outcome followed exactly when the condition held - he learned of the outcome when it was called for,
 ; or its time passed without it, k-terms-overdue-hours past the deadline, when it was not - else
 ; broken. Either way his copy ends. He learns of
-; the outcome outcome by outcome: the maker naming his liaison to his face (learn-terms-exposed), the
-; maker cutting him off, as he comes to know it (learn-terms-disinherited), a payment made him (learn-terms-repaid). Standing terms are judged by no one deadline.
+; the outcome outcome by outcome: the maker exposing him, as he comes to conclude it
+; (learn-terms-exposed, thinks/deduce-exposed-think.mc), the maker cutting him off, as he comes to know it (learn-terms-disinherited), a payment made him (learn-terms-repaid). Standing terms are judged by no one deadline.
 (think learn-terms-exposed
-  (lint-waive say-search)
   (role ?maker {?maker terms @self (consequence ? {?maker expose @self} ?deadline)}:?terms
     (belief (neq ?deadline @ongoing)
-            {?maker SAY (msg {@you lover ?}) @self /past})
+            {?maker expose @self /ever})
     (effects (judge-terms ?terms ?maker (terms-called-for ?terms)))))
 
 (think learn-terms-disinherited

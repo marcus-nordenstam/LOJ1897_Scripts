@@ -22,7 +22,6 @@
   (failure-cond (or (eq (offer-state @self ?recipient) turned-down)
                     (and (substantial (offer-of @self ?recipient)) (not (in-same-talk @self ?recipient))
                          (not (hailing ?recipient)))))
-  (cease (clear-offer ?give ?recipient))
   (and
     (try
       (belief (unsubstantial (offer-thing @self ?recipient))

@@ -17,6 +17,9 @@
       (belief (question-put ?partner ?qs @true))
       (effects (set-outcome ?inquire /succ)))
     (try
+      (belief (asked-in-our-talk ?partner ?inquire) (not (question-put ?partner ?qs @true)))
+      (wait-on ?partner SAY k-answer-minutes min))
+    (try
       (belief (not (asked-in-our-talk ?partner ?inquire))
               (substantial (prompting-line ?partner ?qs)))
       (effects
@@ -51,7 +54,7 @@
   ?put)
 
 ; (prompting-line ?who ?qs) - the line ?who said to @self in the talk they are in now whose record waits on
-; what the question ?qs asks (waits-on, written as he heard it: note-reply-state, funcs/speech.mc): the
+; what the question ?qs asks (unsaid, written as he heard it: note-reply-state, funcs/speech.mc): the
 ; then, there, he, she or it it left unsaid, "Who was there?" - "Where do you mean?", or which one the man
 ; it told of is, "Tom is ailing" - "Which Tom?". Asking it answers that line; a line that waits on nothing
 ; is no line's repair, and the question is a line of its own. @fail when no line of his waits on it.
@@ -62,7 +65,7 @@
   (if (substantial ?talk)
       (then
         (for-each ?line (bb-public-read-keys ?talk bbk-line)
-          (bind ?wait (bb-public-read-rec ?talk bbk-line ?line /waits-on))
+          (bind ?wait (bb-public-read-rec ?talk bbk-line ?line /unsaid))
           (if (and (eq ?line.subject ?who) (eq ?line.auxiliary @self)
                    (cond (case (and (is-content-relation ?asked) (eq ?asked.label means)) (eq ?wait ?asked.target))
                          (case (eq ?wait identity) (eq (bb-read ?line bbk-awaited) (whom-asked ?asked)))

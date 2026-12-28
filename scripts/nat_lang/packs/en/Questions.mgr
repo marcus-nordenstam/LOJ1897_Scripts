@@ -6,6 +6,15 @@
 (qs $qs-phrase(QSP))
 .
 
+; Questions asked in one breath, in the order they are asked.
+"$a(QSP) ++, and $b(QSP) ++?"
+(qs $a(QSP) $b(QSP))
+.
+
+"$a(QSP) ++, $b(QSP) ++, and $c(QSP) ++?"
+(qs $a(QSP) $b(QSP) $c(QSP))
+.
+
 ; A question put inside a wrapper - "could you tell me what your name is", "do you know who
 ; this is", "tell me, what is your name" - is the bare question: the wrapper is a word class
 ; (#ask-wrapper, words.mwrd) and carries nothing into the MC. "do you know X" is answered as
@@ -17,6 +26,26 @@
 
 "#ask-wrapper ++, $qs-phrase(QSP) ++?"
 (qs $qs-phrase(QSP))
+:: elaborated
+.
+
+"#ask-wrapper ++, $a(QSP) ++, and $b(QSP) ++?"
+(qs $a(QSP) $b(QSP))
+:: elaborated
+.
+
+"#ask-wrapper ++, $a(QSP) ++, $b(QSP) ++, and $c(QSP) ++?"
+(qs $a(QSP) $b(QSP) $c(QSP))
+:: elaborated
+.
+
+"#ask-wrapper $a(EMBQ) ++, and $b(EMBQ)"
+(qs $a(EMBQ) $b(EMBQ))
+:: elaborated
+.
+
+"#ask-wrapper $a(EMBQ) ++, $b(EMBQ) ++, and $c(EMBQ)"
+(qs $a(EMBQ) $b(EMBQ) $c(EMBQ))
 :: elaborated
 .
 

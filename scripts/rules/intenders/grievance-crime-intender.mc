@@ -13,7 +13,8 @@
 ;
 ; The preconditions each outlet needs are ROLE FILTERS / gate conjuncts here, not
 ; multiply-by-zero factors in a scorer: an other-directed aggression never aims at
-; @self, and an expose needs discreditable material about its focus to expose.
+; @self, and an expose, or a threat of one (coerce), needs a liaison of its focus's and someone
+; left to tell it to (exposable-affair, funcs/exposure.mc).
 ;
 ; An answer aimed at the man who did the wrong - exposing, humiliating, coercing him - weighs who
 ; he is (own-answer, funcs/grievance.mc): a man @self cares for, dreads or stands below he is
@@ -25,7 +26,7 @@
 
 
 ; ---- expose ----------------------------------------------------------------
-; Make the focus's discreditable material public. Two grievances drive it and they
+; Tell the focus's liaison to someone he keeps it from. Two grievances drive it and they
 ; are different acts: answering a slight against yourself, and answering a wrong.
 (intender expose-slight
   (answer half-hourly)
@@ -35,8 +36,8 @@
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target <living-human ?target>
       {@self emotion humiliation|envy ?target}:?grievance
-      <ever-intimate ?target ?>
       (when (not (= ?target @self)))
+      (belief (initially (substantial (exposable-affair ?target))))
       (chance (* (crime-scale)
                  (* 0.4 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                           (own-answer ?target)))))
@@ -51,8 +52,8 @@
               {@self aggressive-tilt ?aggressive-tilt}
     (role ?target <living-human ?target>
       {@self emotion anger ?target}:?grievance
-      <ever-intimate ?target ?>
       (when (not (= ?target @self)))
+      (belief (initially (substantial (exposable-affair ?target))))
       (chance (* (crime-scale)
                  (* 0.5 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                           (own-answer ?target)))))
@@ -88,6 +89,7 @@
     (role ?target <living-human ?target>
       {@self emotion humiliation ?target}:?grievance
       (when (not (= ?target @self)))
+      (belief (initially (substantial (exposable-affair ?target))))
       (chance (* (crime-scale)
                  (* 0.10 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                           (own-answer ?target)))))
@@ -103,6 +105,7 @@
     (role ?target <living-human ?target>
       {@self emotion grief ?target}:?grievance
       (when (not (= ?target @self)))
+      (belief (initially (substantial (exposable-affair ?target))))
       (chance (* (crime-scale)
                  (* 0.20 (* (grievance-drive ?grievance ?target ?aggressive-tilt)
                           (own-answer ?target)))))

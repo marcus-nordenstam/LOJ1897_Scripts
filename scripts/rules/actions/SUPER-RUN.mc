@@ -9,7 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 
-(action {@self SUPER-RUN ?dest ?push}:?SUPER-RUN
+(action {@self SUPER-RUN ?dest ?proximity}:?SUPER-RUN
   (inherit WALK)
   (flags happening movement sprinting procedural-locomotion-proc)
   (presentation

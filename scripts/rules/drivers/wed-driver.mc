@@ -17,7 +17,7 @@
     (try
       (role ?occ ^wedding {?occ host @self}
                  -{@self invite-guest ?partner ?occ /succ}
-        (effects (maintain-proposal {@self invite-guest ?partner ?occ} /quit-trying-on-fail))))
+        (effects (maintain-proposal {@self invite-guest ?partner ?occ}))))
     (try
       (role ?occ ^wedding {?occ host @self} {?occ held-on ?held-on}
         (when (due ?held-on k-attend-prep-lead 0))

@@ -1,8 +1,7 @@
 ; ----------------------------------------------------------------------------
 ; stack-take ?stack - lift ?stack's top paper into a free hand. The twin of `take` for a
 ; pile: the sanity try asserts a hand is free (a proposer lifting with full hands is an
-; authoring error); the two hand tries propose STACK-TAKE with the hand as an ARGUMENT;
-; the outcome try concludes once a lift succeeded /caused-by this task.
+; authoring error); the two hand tries propose STACK-TAKE with the hand as an ARGUMENT.
 ;
 ; The hand preference is a CONDITION for the same reason it is in `take`: one act, so
 ; nothing to outbid, and "the right hand unless it is busy" is what the rule actually
@@ -16,16 +15,7 @@
 (task {@self stack-take ?stack}:?stack-take
   (belief-timeout 5 min)
   (tar @excl ^stack)
-  ; THE CONDITION THE TASK RUNS UNDER: nothing off this pile is in hand yet. Its own,
-  ; not any proposer's - the moment the lift lands this stops holding and the task
-  ; stops firing, whoever was asking for it.
-  (belief -{@self /succ STACK-TAKE ?stack ? /(caused-by ?stack-take)})
-  ; ...and the same test says which ending it was. A lift that landed is /succ; called
-  ; off with empty hands, the cease says nothing and the withdrawal's /interrupted
-  ; stands. A BARE PATTERN would not do here - evaluated in a payload it yields the
-  ; content relation itself, which is substantial, so it would always read true.
-  (cease (if (any {@self /succ STACK-TAKE ?stack ? /(caused-by ?stack-take)})
-             (then (set-outcome ?stack-take /succ))))
+  (success-cond {@self STACK-TAKE ?stack ? /succ /(caused-by ?stack-take)})
   (and
     (try
       (effects (check (or (empty (spatial (spatial @self left-hand) grip))

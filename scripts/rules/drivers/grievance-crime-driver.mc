@@ -7,13 +7,8 @@
 ; ----------------------------------------------------------------------------
 
 (driver {@self intent {@self expose ?target}}:?intent
-  (role ?partner <a-human ?partner>
-                 <ever-intimate ?target ?partner>
-                 -{?target spouse ?partner /ever}
-                 -{@self spouse ?partner}
-                 -{@self spouse ?target}
-                 (select (policy first-match))
-    (effects (maintain-proposal {@self expose ?target}))))
+  (belief (initially (substantial (exposable-affair ?target))))
+  (effects (maintain-proposal {@self expose ?target})))
 
 (driver {@self intent {@self humiliate ?target}}:?intent
   (effects (maintain-proposal {@self humiliate ?target})))
@@ -25,5 +20,5 @@
   (effects (maintain-proposal {@self seduce ?target})))
 
 (driver {@self intent {@self bribe ?target}}:?intent
-  (effects (maintain-proposal {@self bribe ?target} /quit-trying-on-fail
+  (effects (maintain-proposal {@self bribe ?target}
              /(feasible (>= (carrying-cash-pile-count @self) k-bribe-coins)))))

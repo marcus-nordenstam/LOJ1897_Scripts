@@ -13,6 +13,12 @@
 ; How long a hail waits for its answer before it is given up (hail-task's opening).
 (define-const k-hail-answer-minutes 2)
 
+; How long a man waits in a talk for the answer to what he asked.
+(define-const k-answer-minutes 5)
+
+; How long a man waits at his wedding for the one he is to marry.
+(define-const k-wedding-patience-hours 2)
+
 
 ; KNOWING (funcs/acquaintance.mc): each self-disclosable fact @self holds of a man weighs
 ; k-knowing-disclosed-weight, each other present state of his k-knowing-state-weight. He is an

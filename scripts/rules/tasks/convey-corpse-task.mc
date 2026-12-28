@@ -4,6 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self convey-corpse ?corpse}:?convey-corpse
+  (try-again-after 1 h)
   (flags happening)
   (belief-timeout 1 h)
   (tar ?)
@@ -15,9 +16,6 @@
     (try
       (belief (is-a (spatial @self building) church-building))
       (effects (maintain-proposal {@self CONVEY ?corpse})))
-    (try
-      (belief {@self CONVEY ?corpse /succ /(caused-by ?convey-corpse)}
-        (effects (set-outcome ?convey-corpse /succ))))
     (try
       (role ?corpse {?corpse internment buried}
         (effects (set-outcome ?convey-corpse /fail))))))

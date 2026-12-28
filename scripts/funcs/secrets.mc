@@ -14,6 +14,15 @@
 ; What a man he holds dearest learning a thing kept from him costs, and the chance a listener carries
 ; it to such a man: one who knows him, one who does not.
 (define-const k-shame-utility 200.0)
+; What being found unfaithful costs besides, whoever he is to them, as a share of that: a man is
+; forgiven what ruins a woman.
+(define-const k-unfaithful-woman-share 1.0)
+(define-const k-unfaithful-man-share 0.4)
+; How far the temper of the one a thing is kept from bends what his learning it costs, as a trait bends
+; a feeling (trait-affect).
+(define-const k-kept-temper-gain 0.8)
+; What an unfaithful woman pays when a husband she holds dearest learns of it.
+(define-const k-gravest-shame-utility 400.0)
 (define-const k-shame-passed-known 0.3)
 (define-const k-shame-passed-unknown 0.05)
 ; What saying an improper thing costs a man of every decorum, for each way it is improper (the other
@@ -102,7 +111,7 @@
   (* (crime-penalty ?crime) (law-reach ?listener)))
 
 ; (shame-cost ?belief ?listener) - E for shame: for each man ?belief is kept from (concealed-from: the
-; wife a lover is kept from), his care and esteem for him, times the chance ?listener tells him -
+; wife a lover is kept from), what his learning it costs (kept-cost), times the chance ?listener tells him -
 ; certain when ?listener is he, likelier when @self holds ?listener knows him. Read off the label,
 ; whether or not any classifier has made the belief a secret. Only his own: another man's shame is not
 ; his to fear.
@@ -112,8 +121,26 @@
     (bind ?chance (cond (case (eq ?kept ?listener) 1.0)
                         (case (substantial (any {?listener relationship ?kept})) k-shame-passed-known)
                         (else k-shame-passed-unknown)))
-    (bind ?cost (+ ?cost (* k-shame-utility ?chance (dearness ?kept)))))
+    (bind ?cost (+ ?cost (* ?chance (kept-cost ?belief ?kept)))))
   ?cost)
+
+; (kept-cost ?belief ?kept) - what it costs @self that ?kept, whom his ?belief is kept from, learns it: as
+; dear as he holds ?kept, and, unfaithful to him, his own name besides (unfaithful-share); more the more
+; volatile he holds ?kept to be.
+(define-func kept-cost (?belief ?kept)
+  (any /most-substantial {?kept volatility ?volatility=0.5})
+  (* k-shame-utility (+ (dearness ?kept) (unfaithful-share ?belief ?kept))
+     (trait-felt 1.0 k-kept-temper-gain 0.0 0 ?volatility)))
+
+; (unfaithful-share ?belief ?kept) - the name @self loses by ?belief, a lover or a liaison of his, before
+; ?kept, whom he is to be faithful to: a woman more than a man; nothing for any other belief.
+(define-func unfaithful-share (?belief ?kept)
+  (any /most-substantial {@self gender ?gender=@nothing})
+  (cond (case (not (and (matches ?belief <ever-intimate @self ?>)
+                        (substantial (any {@self (faithful-tie-labels) ?kept}))))
+          0.0)
+        (case (eq ?gender female) k-unfaithful-woman-share)
+        (else k-unfaithful-man-share)))
 
 ; (dearness ?person) - how dear @self holds ?person, from nothing to 1: his care and esteem for him.
 (define-func dearness (?person)
