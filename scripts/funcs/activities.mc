@@ -3,7 +3,7 @@
 ; declares (ontology/concepts.mon): its PRIMARY acts and what it ALLOWS.
 ;
 ; Every activity is held at a venue, {<activity> venue <place>}: an occasion's is prescribed, a shift's
-; is the workplace building, a meal's the table it is eaten at (the room, where it holds none), a talk's
+; is the workplace, a meal's the table it is eaten at (the room, where it holds none), a talk's
 ; the smallest space holding its participants when it began (talk-venue, funcs/talk.mc).
 ; An activity kind declares its PRIMARY acts, (.primary ..), per role where it has roles held as
 ; {@self take-part <activity> <role>} - attending the wedding, attending the talk, eating at the meal,
@@ -207,21 +207,21 @@
   (substantial (any {@self catch-up|tell-gossip ?other} (where (eq (act-activity @o) ?activity)))))
 
 (define-func make-shift (?act ?within)
-  (bind ?ms-venue (tolerate (spatial @self building)))
+  (bind ?ms-venue (place-holding (tolerate (spatial @self space))))
   (bind ?ms-shift (held-role worker))
   (if (and (not (eq ?act.label work)) (substantial ?ms-venue)
-           (activity-role-at shift customer ?ms-venue) (not (works-on ?ms-venue)))
+           (serves-customers ?ms-venue) (not (works-on ?ms-venue)))
       (then (o shift {@o venue ?ms-venue}): ?ms-joined
             (take-role ?ms-joined customer)
             (bind ?ms-shift ?ms-joined)))
   ?ms-shift)
 
-; (works-on ?venue) - @self holds the worker's role in a shift held at ?venue, or at a unit of it (a
-; shopkeeper's shop in its building).
+; (serves-customers ?venue) - ?venue is a business's premises, a building or a unit, and a shift there
+; has customers.
+(define-func serves-customers (?venue)
+  (and (or (is-a ?venue commercial-building) (is-a ?venue commercial-unit))
+       (activity-role-at shift customer ?venue)))
+
+; (works-on ?venue) - @self holds the worker's role in a shift held at ?venue.
 (define-func works-on (?venue)
-  (bind ?works @false)
-  (for-each ?part (every <working-in @self ?>:@o)
-    (bind ?wo-venue (venue-of ?part.target))
-    (if (and (is-object ?wo-venue) (or (eq ?wo-venue ?venue) (within-place ?wo-venue ?venue)))
-        (then (bind ?works @true) (break))))
-  ?works)
+  (substantial (any <working-in @self ? (where (eq (venue-of @o.target) ?venue))>)))

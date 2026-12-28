@@ -13,7 +13,7 @@
   (bind ?ssh-found @nothing)
   (bind ?ssh-seen 0)
   (for-each ?ssh-house (env-entities rowhouse)
-    (for-each ?ssh-unit (spatial ?ssh-house parts unit /env)
+    (for-each ?ssh-unit (spatial ?ssh-house parts residential-unit /env)
       (if (eq ?ssh-seen ?n) (then (bind ?ssh-found ?ssh-unit)))
       (bind ?ssh-seen (+ ?ssh-seen 1))))
   (check (substantial ?ssh-found))

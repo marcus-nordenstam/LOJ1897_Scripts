@@ -8,8 +8,8 @@
   (tar ^shop)
   (and
     (try
-      (belief (not (spatial @self building ?shop))
+      (belief (not (spatial @self unit ?shop))
         (effects (maintain-proposal {@self enter-building ?shop}))))
     (try
-      (belief (spatial @self building ?shop)
+      (belief (spatial @self unit ?shop)
         (effects (maintain-proposal {@self STOCKTAKE}))))))

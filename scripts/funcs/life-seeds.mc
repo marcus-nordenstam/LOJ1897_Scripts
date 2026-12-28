@@ -156,7 +156,7 @@
 (define-func seed-founding-matches (?first-day ?days)
   (next-lived-date (time date)): ?sfm-first
   (bind ?sfm-n 0)
-  (for-each ?unit (env-entities unit)
+  (for-each ?unit (env-entities residential-unit)
     (bind ?sfm-groom @nothing)
     (bind ?sfm-bride @nothing)
     (for-each ?h (env-entities human)

@@ -16,18 +16,21 @@
 (define-func seed-property ()
   ; The singleton for-sale register, created once in the first building's room.
   (for-each ?b0 (env-entities building)
-    (tolerate (premises-place ?b0)): ?p0
-    (if (and (substantial ?p0) (spatial ?p0 room /env) (= (count (env-entities for-sale-listings)) 0))
+    (if (and (spatial ?b0 room /env) (= (count (env-entities for-sale-listings)) 0))
       (then
-        (create-entity for-sale-listings (seed-rest-spot ?p0 for-sale-listings)): ?reg0
+        (create-entity for-sale-listings (seed-rest-spot ?b0 for-sale-listings)): ?reg0
         (table-init ?reg0 building)
         (break))))
-  ; Every premises is on the market at seed: a building with rooms of its own or units to let.
+  ; Every premises is on the market at seed: a building with rooms of its own or units to let, and
+  ; each unit a business may take.
   (for-each ?b (env-entities building)
     (if (or (spatial ?b room /env) (not (empty (spatial ?b parts unit /env))))
       (then
         (for-each ?reg (env-entities for-sale-listings)
           (table-add ?reg building (attr ?b address))))))
+  (for-each ?premises (env-entities commercial-unit)
+    (for-each ?reg (env-entities for-sale-listings)
+      (table-add ?reg building (attr ?premises address))))
   ; Per-building MAIL PILES: the INCOMING pile letters are delivered to, and the OUTGOING
   ; pile a sender deposits into (the mail service drains it each morning and teleports each
   ; letter to the incoming pile of the address written on it). The ontology already declares
@@ -66,33 +69,32 @@
   (restock-venues)
   (seed-study-books))
 
-; charter-org - file one org's charter on a free building of its kind. A no-op if the town
+; charter-org - file one org's charter on free premises of its kind. A no-op if the town
 ; already holds a charter of this kind (the census counts charters, headed or not, so a kind
-; is chartered once) or if no free building of the right kind is left on the register. The
+; is chartered once) or if no free premises of the right kind are left on the register. The
 ; deed stays UNOWNED: taking a post is not buying the premises, and pulling the row off the
 ; register is what stops anyone else claiming them.
 (define-func charter-org (?kind)
   (if (= (count-orgs-isa ?kind) 0)
     (then
-      (free-premises-for ?kind): ?bldg
-      (if (substantial ?bldg)
+      (free-premises-for ?kind): ?cplace
+      (if (substantial ?cplace)
         (then
-          (premises-place ?bldg): ?cplace
           (spatial ?cplace room /env): ?croom
           (if (= (count (env-entities incorporation-stack)) 0)
             (then (create-entity incorporation-stack (seed-rest-spot ?cplace incorporation-stack))))
           (create-entity articles-of-incorporation ?croom): ?art
           (create-entity employee-register (seed-rest-spot ?cplace employee-register)): ?creg
           (establish-posts ?creg ?kind)
-          (delist ?bldg)
+          (delist ?cplace)
           (table-match businesses org-kind ?kind name ?cname)
-          (name-premises ?bldg ?kind ?cname)
+          (name-premises ?cplace ?kind ?cname)
           (file-articles ?art ?kind ?cname ?cplace ?creg))))))
 
-; free-premises-for ?org-kind - the first building on the for-sale register of the premises
+; free-premises-for ?org-kind - the first building or unit on the for-sale register of the premises
 ; kind the businesses table gives ?org-kind (an office when it names none), or @nothing.
 (define-func free-premises-for (?org-kind)
-  (flip (table-match businesses org-kind ?org-kind building ?fp-bk) ?fp-bk office): ?fp-kind
+  (flip (table-match businesses org-kind ?org-kind premises ?fp-bk) ?fp-bk office): ?fp-kind
   (bind ?found @nothing)
   (for-each ?fp-reg (env-entities for-sale-listings)
     (for-each ?fp-b (env-entities ?fp-kind)
@@ -107,8 +109,7 @@
 (define-func seed-land-registry ()
   (headless-charter land-registry): ?slr-art
   (check (substantial ?slr-art))
-  (articles-premises ?slr-art): ?slr-bldg
-  (premises-place ?slr-bldg): ?slr-place
+  (articles-premises ?slr-art): ?slr-place
   (spatial ?slr-place room /env): ?slr-room
   (create-entity title-deed-stack (seed-rest-spot ?slr-place title-deed-stack)): ?slr-stack
   (for-each ?b (env-entities building)
@@ -122,22 +123,23 @@
 ; emergent business does not, so it is chartered with this many staff posts.
 (define-const k-default-staff-posts 2)
 
-; name-premises - an org that NAMES its building (businesses names-building = yes: a pub, a
-; hotel, a factory) writes its name into the building's address, and so into the address of
-; every unit and room in it. The name is the BUILDING's from then on - a building already
-; named keeps its name (first namer wins; a later tenant works "at the Laughing Pig").
-(define-func name-premises (?bldg ?org-kind ?org-name)
+; name-premises - an org that NAMES its premises (businesses names-premises = yes: a pub, a
+; shop, a factory) writes its name into their address, and so into the address of every unit
+; and room in them; a shop's name is no part of the flats' above it. The name is the PREMISES'
+; from then on - premises already named keep it (first namer wins; a later tenant works "at the
+; Laughing Pig").
+(define-func name-premises (?place ?org-kind ?org-name)
   (do
-    (table-match businesses org-kind ?org-kind names-building ?np-names)
+    (table-match businesses org-kind ?org-kind names-premises ?np-names)
     (if (and (substantial ?org-name)
              (= ?np-names yes)
-             (nothing (address-place-name (attr ?bldg address))))
-      (then (set-place-name ?bldg ?org-name)))))
+             (nothing (address-place-name (attr ?place address))))
+      (then (set-place-name ?place ?org-name)))))
 
-; delist ?b - pull building ?b's row off every for-sale register.
-(define-func delist (?b)
+; delist ?place - pull the row of the building or unit ?place off every for-sale register.
+(define-func delist (?place)
   (for-each ?listings (env-entities for-sale-listings)
-    (table-remove ?listings building (attr ?b address))))
+    (table-remove ?listings building (attr ?place address))))
 
 ; file-articles - write an org's articles and file them at the companies house (the company
 ; registry's incorporation stack), not the org's own premises - the town's org record lives

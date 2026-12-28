@@ -697,6 +697,14 @@ $person(NP)
 (addr /(place-name $name(PNAME)) /(room @nothing))
 .
 
+"the $room(KIND) of the $shop(KIND|/(isa unit)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND)))
+.
+
+"the $shop(KIND|/(isa unit)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room @nothing))
+.
+
 "the $room(KIND) at $number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
 (addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment $unit(PNAME)) /(room $room(KIND)))
 .
@@ -705,8 +713,8 @@ $person(NP)
 (addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(floor $floor(NUM)) /(room $room(KIND)))
 .
 
-"the $room(KIND) at $number(NUM) $street(PNAME)"
-(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(floor @nothing) /(room $room(KIND)))
+"the $room(KIND|/(isa room)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(floor @nothing) /(room $room(KIND|/(isa room))))
 .
 
 "$number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
@@ -718,7 +726,7 @@ $person(NP)
 .
 
 "$number(NUM) $street(PNAME)"
-(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(floor @nothing) /(room @nothing))
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(floor @nothing) /(room @nothing))
 .
 
 ; The way a walk is along: a path or a road by its name, "Bond Street" - or by its kind, "the road", when

@@ -13,19 +13,6 @@
 (include "../gauntlet-helpers.mc")
 (include "talk.mc")
 
-; ?man holds a job at ?org, whose workplace is ?pub, on shift all day every day: in his own mind, an org
-; known by its name and workplace.
-(define-func shift-employ (?man ?pub)
-  (enter-mind ?man)
-  (o org [n Shift Taverners]): ?org
-  (begin-belief {?org name [n Shift Taverners]})
-  (begin-belief {?org workplace (observe ?pub)})
-  (o job {org ?org}): ?job
-  (begin-belief {?job org ?org})
-  (begin-belief {@self job ?job})
-  (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #22:00)})
-  (exit-mind))
-
 (define-func shift-startup ()
   (seed-property)
   (nth 0 (env-entities pub-building)): ?pub
@@ -42,8 +29,8 @@
   (make-human ?customer-home lower male): ?customer
   (setup-cast customer ?customer)
   (initialize-minds)
-  (shift-employ ?barman-a ?pub)
-  (shift-employ ?barman-b ?pub)
+  (gauntlet-employ ?barman-a ?pub [n Shift Taverners])
+  (gauntlet-employ ?barman-b ?pub [n Shift Taverners])
   (talk-befriend ?barman-a ?barman-b)
   (movement-teach ?customer ?pub)
   (relocate ?barman-a (find-spot ?barman-a /(on-floor-of ?bar)))

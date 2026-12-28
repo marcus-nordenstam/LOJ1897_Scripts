@@ -24,6 +24,15 @@
         (case (substantial (tolerate (spatial ?space unit)): ?ph-unit) ?ph-unit)
         (else (tolerate (spatial ?space building)))))
 
+; @self has lived or worked in ?place, so he has seen every room of it, and the halls and stairs its
+; building's units share, which are his way in and out.
+(define-func observe-rooms-of (?place)
+  (for-each ?room (spatial ?place rooms /env)
+    (observe ?room))
+  (for-each ?room (spatial (spatial ?place building /env) rooms /env)
+    (if (unsubstantial (tolerate (spatial ?room unit /env)))
+        (then (observe ?room)))))
+
 ; @self may go into ?room: it is no private space (a back office, a study), or it lies where he
 ; lives or works.
 (define-func free-to-enter (?room)
@@ -131,15 +140,6 @@
   (if (is-spot ?top)
       (then ?top)
       (else (find-spot ?item /(on-floor-of ?room) /(at-or-near @self)))))
-
-; The place a business or a household holds in ?bldg: its one unit, or the building itself when
-; it holds none. A building of several units does not say which of them - the caller must.
-(define-func premises-place (?bldg)
-  (spatial ?bldg parts unit /env): ?units
-  (expect (<= (count ?units) 1) "premises-place: a building of several units names no one premises")
-  (cond (case (empty ?units) ?bldg)
-        (case (= (count ?units) 1) (head ?units))
-        (else @fail)))
 
 ; Where @self stands within reach of a thing or a spot: the free floor spot of its space nearest
 ; it from which he reaches it; @fail while every such stance is taken.

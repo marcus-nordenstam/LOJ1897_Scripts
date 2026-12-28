@@ -168,7 +168,7 @@
               (begin-belief {?iocc held-on ?iheld-on})
               (if (and (substantial ?ivenue) -{?iocc venue ?})
                   (then (cond (case (eq (address-premises ?ivenue) (address-household ?ivenue)) (o building ?ivenue))
-                              (else (o unit ?ivenue))): ?ivenue-obj
+                              (else (o residential-unit ?ivenue))): ?ivenue-obj
                         (begin-belief {?iocc venue ?ivenue-obj})))
               ; The appointment itself: the host invited him, what the attend chain's guest rung reads.
               (begin-belief {?ihost invite-guest @self ?iocc /succ}))))

@@ -128,7 +128,7 @@
 ; The bar-room of ?pub, or @nothing.
 (define-func what-bar-room (?pub)
   (bind ?bar @nothing)
-  (for-each ?room (spatial (premises-place ?pub) rooms /env)
+  (for-each ?room (spatial ?pub rooms /env)
     (if (is-a ?room bar-room)
         (then (bind ?bar ?room) (break))))
   ?bar)

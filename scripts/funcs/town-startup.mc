@@ -19,11 +19,11 @@
 
 (define-const k-founding-wedding-days 5)      ; the window days the founding weddings are spread over
 
-; The founder population: what fraction of the town's residential buildings seat a
+; The founder population: what fraction of the town's homes, whatever building holds them, seat a
 ; founder at populate, and the adult age band each is minted into.
 (define-const k-founder-density 0.2)
 
 (define-func make-human-founder ()
-  (for-each ?b (env-entities residential-building)
-    (for-each ?unit (spatial ?b parts unit /env)
-      (if (chance k-founder-density) (make-founder-household ?unit (class-for-residence ?b))))))
+  (for-each ?home (env-entities residential-unit)
+    (if (chance k-founder-density)
+      (then (make-founder-household ?home (class-for-residence (spatial ?home building /env)))))))

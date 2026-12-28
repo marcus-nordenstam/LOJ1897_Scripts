@@ -618,7 +618,7 @@
 (.state parent (.sub ^human) (.flags keeps-history mutual pronounceable share-telling close-to appraisal-input talkable cannot-marry) (.is-a blood-kin) (.tar ^human) (.converse child) (.describe-in parents))
 (.state physical-mobility (.sub ^human) (.tar @excl))
 (.state provision-act (.sub ^human) (.tar ^provision-act))
-(.state provisions-shop (.sub ^human) (.tar ^structure @excl))
+(.state provisions-shop (.sub ^human) (.tar ^shop @excl))
 (.state record (.sub ^org) (.tar ^document @excl))
 (.state repudiation-act (.sub ^human) (.tar ^repudiation-act))
 (.state repute (.sub ^human) (.flags keeps-history motivation) (.tar @excl))

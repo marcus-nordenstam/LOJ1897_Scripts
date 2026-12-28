@@ -20,7 +20,7 @@
   (for-each ?b (env-entities residential-building)
     (if (and (neq ?b ?not-in) (neq ?b ?nor-in))
         (then
-          (for-each ?unit (spatial ?b parts unit /env)
+          (for-each ?unit (spatial ?b parts residential-unit /env)
             (for-each ?room (spatial ?unit rooms /env)
               (if (eq (kind ?room) bedroom)
                   (then

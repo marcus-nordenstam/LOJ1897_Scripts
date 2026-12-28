@@ -3,7 +3,7 @@
   (for-each ?b (env-entities residential-building)
     (if (neq ?b ?not-in)
         (then
-          (for-each ?unit (spatial ?b parts unit /env)
+          (for-each ?unit (spatial ?b parts residential-unit /env)
             (for-each ?room (spatial ?unit rooms /env)
               (if (eq (kind ?room) ?room-kind)
                   (then (bind ?found ?room) (break))))
@@ -23,14 +23,14 @@
   (set-attr ?mother pregnant-when (create-date (- (time year) 1) (time month) (time day)))
   (set-attr ?mother pregnant-by ?father))
 
-; The n-th residential building in ?town that holds a unit, 0-based, as its unit: a chapel is a
-; residential building too, and has none.
+; The n-th house in ?town, 0-based, as its first home, which has a street door of its own: a flat has
+; none, and a chapel is a residential building that holds no home.
 (define-func movement-nth-home (?town ?n)
   (bind ?home @nothing)
   (bind ?seen 0)
   (for-each ?house (env-entities residential-building)
-    (head (spatial ?house parts unit /env)): ?unit
-    (if (and (substantial ?unit) (eq (spatial ?house space /env) ?town))
+    (head (spatial ?house parts residential-unit /env)): ?unit
+    (if (and (substantial ?unit) (not (is-a ?house apartment-building)) (eq (spatial ?house space /env) ?town))
         (then (if (= ?seen ?n) (then (bind ?home ?unit) (break)))
               (bind ?seen (+ ?seen 1)))))
   (check (substantial ?home))
@@ -146,3 +146,16 @@
                  [(offset-spot ?bt-centre (/ ?bt-row -2.0) (/ ?bt-depth 2.0))
                   (offset-spot ?bt-centre (/ ?bt-row 2.0) (/ ?bt-depth 2.0))]
                  ?bt-land k-lane-width-m ?street))
+
+; ?man holds a job at the business ?org-name, whose workplace is ?place, on shift all day every day: in
+; his own mind, an org known by its name and workplace.
+(define-func gauntlet-employ (?man ?place ?org-name)
+  (enter-mind ?man)
+  (o org ?org-name): ?org
+  (begin-belief {?org name ?org-name})
+  (begin-belief {?org workplace (observe ?place)})
+  (o job {org ?org}): ?job
+  (begin-belief {?job org ?org})
+  (begin-belief {@self job ?job})
+  (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #22:00)})
+  (exit-mind))

@@ -191,7 +191,7 @@
   (handling-hand-book ?full-hands (spatial ?full-hands right-hand /env))
   (handling-hand-book ?full-hands (spatial ?full-hands left-hand /env))
 
-  (setup-cast one-glass (handling-leave-one-glass ?bar-b (head (spatial (premises-place ?pub-b) rooms back-office /env))))
+  (setup-cast one-glass (handling-leave-one-glass ?bar-b (head (spatial ?pub-b rooms back-office /env))))
   (movement-nth-home ?town-b 0): ?first-home
   (make-human ?first-home lower male): ?first-drinker
   (setup-cast first-drinker ?first-drinker)

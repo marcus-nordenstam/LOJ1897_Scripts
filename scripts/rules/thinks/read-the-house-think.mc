@@ -1,13 +1,13 @@
 ; ----------------------------------------------------------------------------
 ; read-the-house - in a house somebody lives in, @self takes stock, at the half-hour after the company in
 ; the room with him changes, of everyone he believes to be in its rooms, on his own board
-; (bbk-house-present, boards/social.mc), written as what changed. The premises are one home, a unit or a
-; building (place-holding). What reads it is thinks/pry-think.mc.
+; (bbk-house-present, boards/social.mc), written as what changed. The premises are one home
+; (place-holding), never a shop below it. What reads it is thinks/pry-think.mc.
 ; ----------------------------------------------------------------------------
 
 (think read-the-house
   (answer half-hourly)
-  (belief (is-a (spatial @self building) residential-building)
+  (belief (is-a (spatial @self unit) residential-unit)
     (bind ?space (spatial @self space))
     (bind ?company (spatial ?space contents human @self))
     (effects (read-the-house ?space ?company))))

@@ -13,7 +13,7 @@
 ; morning. It folds into the SAME stocktake completion (same grocer, same
 ; shop, same day): after validating the shelves he tops the shopfront back
 ; up to the daily cap. No world scan of the incorporation register - the
-; grocer already bound his own premises via (spatial @self building) off his
+; grocer already bound his own premises via (spatial @self unit) off his
 ; {@self job.org ?org}->{?org workplace ?wp} presence; the count-then-spawn
 ; is idempotent (a full shelf is a no-op), so only the day's shortfall (sold
 ; / stolen / eaten down) is re-seeded. Replaces world-act/grocer_restock.mc.
@@ -40,7 +40,7 @@
   (track-skill-level accountancy)
   (duration (seconds 30 min))
   (effects
-    (spatial @self building): ?shop
+    (spatial @self unit): ?shop
     (check ?shop)
     (if ?shop
         (then
@@ -50,27 +50,41 @@
           (for-each ?room ?rooms
             (for-each ?item (spatial ?room contents)
               (push-attention ?item)))
+          (shop-front ?shop): ?front
+          (check ?front)
           ; Re-seed the shopfront to the daily cap (the morning delivery): top
-          ; the ONE food pile (/(limit 1) room) back up to the cap. Idempotent -
+          ; the ONE food pile back up to the cap. Idempotent -
           ; a full shelf writes the same count it already holds.
-          (for-each ?room ?rooms /(limit 1)
-            (do
-              (bind ?food-pile 0)
-              (for-each ?pile-cand (spatial ?room contents pile /env)
-                (if (attr-is ?pile-cand content-kind food)
-                    (then (bind ?food-pile ?pile-cand))))
-              (if (not ?food-pile)
-                  (then (create-entity pile ?room): ?food-pile
-                        (set-attr ?food-pile content-kind food)))
-              (set-attr ?food-pile count k-grocer-shelf-stock)))
-          ; Restock the weapons + household-chemicals shelf the same way (one room
-          ; carries the stock). Poison counts by the toxin FAMILY, spawns the
-          ; household staple (white-arsenic) - just another provision the shop carries.
-          (for-each ?room ?rooms /(limit 1)
-            (repeat (- k-shop-weapon-stock (count (spatial ?room contents firearm /env)))
-              (create-entity pistol ?room): ?gun)
-            (repeat (- k-shop-weapon-stock (count (spatial ?room contents knife /env)))
-              (create-entity knife ?room): ?blade)
-            (repeat (- k-shop-weapon-stock (count (spatial ?room contents toxin /env)))
-              (create-entity white-arsenic ?room): ?tox))))
+          (bind ?food-pile @nothing)
+          (for-each ?pile-cand (spatial ?front contents pile /env)
+            (if (attr-is ?pile-cand content-kind food)
+                (then (bind ?food-pile ?pile-cand))))
+          (if (unsubstantial ?food-pile)
+              (then (create-entity pile ?front): ?food-pile
+                    (set-attr ?food-pile content-kind food)))
+          (set-attr ?food-pile count k-grocer-shelf-stock)
+          ; Restock the weapons + household-chemicals shelf the same way. Poison counts by
+          ; the toxin FAMILY, spawns the household staple (white-arsenic) - just another
+          ; provision the shop carries.
+          (repeat (- k-shop-weapon-stock (count (spatial ?front contents firearm /env)))
+            (create-entity pistol ?front): ?gun)
+          (repeat (- k-shop-weapon-stock (count (spatial ?front contents knife /env)))
+            (create-entity knife ?front): ?blade)
+          (repeat (- k-shop-weapon-stock (count (spatial ?front contents toxin /env)))
+            (create-entity white-arsenic ?front): ?tox)))
     (set-outcome ?STOCKTAKE /succ)))
+
+; The room of ?shop its customers come into from the street, neither its back office nor a hall;
+; @nothing when no such room has a street door.
+(define-func shop-front (?shop)
+  (bind ?front @nothing)
+  (for-each ?room (spatial ?shop rooms /env)
+    (if (not (or (has-flag ?room private-space) (is-a ?room circulation-room)))
+      (then
+        (for-each ?door (spatial ?room exits /env)
+          (if (is-a (spatial ?door beyond ?room /env) exterior-space)
+            (then
+              (bind ?front ?room)
+              (break))))
+        (if (substantial ?front) (then (break))))))
+  ?front)

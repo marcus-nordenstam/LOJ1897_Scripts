@@ -12,11 +12,11 @@
     (role ?job {@self job ?job}
       (role ?org {?job org ?org}
         (role ?wp {?org workplace ?wp}
-          (belief (is-a (what-building ?wp) shop))
+          (belief (is-a ?wp shop))
           (bind ?last-stocktake (last-of <{@self STOCKTAKE /succ /ever}>:@o))
           (when (>= (days-since ?last-stocktake) 1))
           (declare-utility duty)
-          (effects (maintain-proposal {@self take-stock (what-building ?wp)})))))))
+          (effects (maintain-proposal {@self take-stock ?wp})))))))
 
 ; A shop its keeper stands in with no till he knows of gets one: buyers pay into it.
 (driver plan-open-till-driver
@@ -27,10 +27,6 @@
           (role -?coins ^pile <of-coin ?coins>
                             (within-space ?coins ?wp)
                             (unknown (spatial ?coins gripped-by)))
-          (belief (is-a (what-building ?wp) shop))
+          (belief (is-a ?wp shop))
           (declare-utility duty)
-          (effects (maintain-proposal {@self open-till (what-building ?wp)})))))))
-
-; The building ?place is, or stands in: itself for a building, else the building that holds it.
-(define-func what-building (?place)
-  (flip (is-a ?place building) ?place (spatial ?place building)))
+          (effects (maintain-proposal {@self open-till ?wp})))))))

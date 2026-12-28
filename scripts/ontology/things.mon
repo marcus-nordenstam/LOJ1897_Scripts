@@ -596,20 +596,21 @@
       (building (.flags building) (.composition enclosure)
           (.population (.cap 2048))
           (residential-building
-            (.. manor townhouse rowhouse farmhouse chapel))
+            (.. manor townhouse rowhouse farmhouse chapel)
+            ; Mostly flats, a shop on its ground floor where it has one.
+            (.. apartment-building))
           (commercial-building
             (.. office)
             ; (flags public-space) on open-to-public
             ; leaves: any actor is welcome_at without a personal
             ; invitation. Authored per-leaf so private
             ; commercial spaces (office / factory / warehouse /
-            ; hotel / school / police-station / newspaper /
-            ; shop) do NOT inherit. bank carries the flag for
+            ; hotel / school / police-station / newspaper)
+            ; do NOT inherit. bank carries the flag for
             ; the lobby; a future refinement can split bank into
             ; bank_lobby / bank_vault.
             (bank-building (.flags public-space))
             (newspaper-building (.flags public-space))
-            (shop (.flags public-space))
             (barbershop-building (.flags public-space))
             (restaurant-building (.flags public-space) (.markup 3))
             (pub-building (.flags public-space) (.markup 2))
@@ -774,9 +775,13 @@
       (.decorations
         (.spatials bounds))
       (.population (.cap 4096) (.flags non-occluder))
-      ; One home: the rooms, passages and fixed parts a household holds. Always a building's
-      ; part - a house has one, a duplex two, an apartment building one per apartment.
-      (unit (.composition unit))
+      ; One household's or one business's own part of a building: its rooms, passages and fixed
+      ; parts. A house has one home, a duplex two, an apartment building one per apartment, and a
+      ; shop is the unit its keeper trades in, whatever else the building holds.
+      (unit (.composition unit)
+        (residential-unit (.flags home))
+        (commercial-unit
+          (shop (.flags public-space))))
       (room (.flags room)
         (.. kitchen dining-room restaurant-dining-room living-room bedroom nave bar-room)
         (.. auditorium)
