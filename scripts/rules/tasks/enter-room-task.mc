@@ -11,8 +11,8 @@
 ; nearest its middle once he sees it, toward it until then; walked there and still not seeing it, he
 ; fails it.
 ;
-; Whether he is in it is his walk's to say, which is for being in the space it leads to: the room is
-; entered once what he crossed and walked for it is done.
+; It is done when he stands in it and nothing it set moving still runs: a man is filed in a room
+; part way through the step that takes him there, and the step is his walk's to end.
 ; ----------------------------------------------------------------------------
 
 ; The premises a room stands in - a unit, or a building holding no unit he knows - or @nothing for
@@ -46,12 +46,18 @@
         @false
         (substantial (any {@self WALK|RUN (travel-spot ?room) /succ /(caused-by ?enter-room)}))))
 
+; In the room, with no cross, walk or enter of this one still running.
+(define-func enter-room-done (?room ?enter-room)
+  (and (within-space @self ?room)
+       (unsubstantial (any {@self enter-building|cross|WALK|RUN|enter-room ? /(caused-by ?enter-room)}))))
+
 (task {@self enter-room ?room}:?enter-room
   (try-again-after 1 h)
   (flags happening)
   (belief-timeout 5 min)
   (tar ?)
   (preconditions (placed ?room))
+  (success-cond (enter-room-done ?room ?enter-room))
   (preemptive-or
     ; A BUILDING OR A UNIT.
     (try (belief (enter-room-enclosure ?room)
@@ -90,13 +96,11 @@
              (set-outcome ?enter-room /fail))))
     (try (belief (enter-room-walked-blind ?room ?enter-room)
            (effects (set-outcome ?enter-room /fail))))
-    (try (belief (not (within-space @self ?room))
-                 (runs-to ?enter-room))
+    (try (belief (runs-to ?enter-room))
          (bind ?spot (enter-room-walk-spot ?room))
          (belief (is-spot ?spot))
          (effects (maintain-proposal {@self RUN ?spot in-space})))
-    (try (belief (not (within-space @self ?room)))
-         (bind ?spot (enter-room-walk-spot ?room))
+    (try (bind ?spot (enter-room-walk-spot ?room))
          (belief (is-spot ?spot))
          (effects (maintain-proposal {@self WALK ?spot in-space})))))
 

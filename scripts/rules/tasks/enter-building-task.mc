@@ -1,7 +1,8 @@
 ; ----------------------------------------------------------------------------
 ; enter-building ?place - stand INSIDE ?place, a building or a unit, coming from outside it: he goes
-; to stand by it, then crosses one of its doors, and that done he is in. Every door he can cross
-; failing, or none of it known once he stands by it, fails it.
+; to stand by it, then crosses one of its doors. Done when he stands in it and no cross of this one
+; still runs - at once when he already does; every door he can cross failing, or none of it known once
+; he stands by it, fails it.
 ; Its precondition is that he knows where ?place is (placed): a find achieves that.
 ; ----------------------------------------------------------------------------
 
@@ -11,17 +12,16 @@
   (belief-timeout 10 min)
   (tar @excl ^building|^unit)
   (preconditions (placed ?place))
+  (success-cond (and (within-place @self ?place)
+                     (unsubstantial (any {@self cross ? /(caused-by ?enter-building)}))))
   (preemptive-or
     (try (role ?door (spatial ?place exits)
-                     (not (within-place @self ?place))
                      (not (has-flag ?door nav-last-resort))
                      (in-near-room ?door)
                      -{@self cross ?door /fail /(caused-by ?enter-building)}
                      (select (score (near @self ?door)) (policy argmax unknown-last))
            (effects (maintain-proposal {@self cross ?door} /tolerate-fail))))
-    (try (belief (not (within-place @self ?place))
-                     -{@self go-to ?place reach /succ /(caused-by ?enter-building)}
+    (try (belief -{@self go-to ?place reach /succ /(caused-by ?enter-building)}
                      -{@self go-to ?place reach /fail /(caused-by ?enter-building)}
            (effects (maintain-proposal {@self go-to ?place reach} /tolerate-fail))))
-    (try (belief (not (within-place @self ?place)))
-         (effects (set-outcome ?enter-building /fail)))))
+    (try (effects (set-outcome ?enter-building /fail)))))

@@ -18,7 +18,8 @@
 ;                                                  cannot (funcs/pace.mc), but only while it lies
 ;                                                  further off than k-go-walk-within-m
 ;
-; Whether he is there is his walk's to say: the go-to is done once he has walked and faced it.
+; Whether he is there is his walk's to say: the go-to is done once that walk to where he
+; sees it has ended there and he has faced it.
 ; ----------------------------------------------------------------------------
 
 
@@ -130,7 +131,9 @@
       (belief (is-spot ?spot))
       (stage (effects (maintain-proposal {@self WALK ?spot (go-walk-proximity ?dest ?proximity)})))
       (stage (effects (if (not (go-faces ?dest ?proximity))
-                          (then (maintain-proposal {@self TURN-TO ?dest}))))))))
+                          (then (maintain-proposal {@self TURN-TO ?dest})))))
+      (stage (belief (go-in-sight ?dest))
+             (effects (set-outcome ?go-to /succ))))))
 
 (define-func proximity-spot (?proximity ?dest)
   (cond (case (eq ?proximity on-spot) ?dest)
