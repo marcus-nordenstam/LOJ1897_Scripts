@@ -9,7 +9,7 @@
   clock real
   fps 10
   presented customer
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup shift-startup)
 
 ; Every errand but drinking, working and getting to know a man is inhibited, so what is judged is the

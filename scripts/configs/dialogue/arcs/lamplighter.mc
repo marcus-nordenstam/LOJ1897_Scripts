@@ -207,7 +207,7 @@
 ; the killer a pig farmer, with an unsent letter to her in his home.
 (define-func lamplighter-cast ()
   (setup-cast lamplighter (make-named-human (lamplighter-home) male [n Elias Pirouet]))
-  (setup-spawn-file (setup-cast lamplighter) "Lamplighter_3.spawn")
+  (setup-spawn-file (setup-cast lamplighter) "Lamplighter_3.gr-spawn")
   (lamplighter-killer)
   (lamplighter-victim)
   (lamplighter-former-fiancee)
@@ -636,7 +636,7 @@
 (define-func lamplighter-acquaintance-corner-setup ()
   (lamplighter-acquaintance-setup)
   (lamplighter-player-beside): ?lac-player
-  (setup-spawn-file ?lac-player "1_NewDetective.spawn")
+  (setup-spawn-file ?lac-player "1_NewDetective.gr-spawn")
   (lamplighter-at-corner)
   (face-toward ?lac-player (setup-cast lamplighter)))
 

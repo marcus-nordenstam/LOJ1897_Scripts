@@ -31,7 +31,7 @@
   start "1700-01-01"
   end "1701-12-31"
   clock jump
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup restore-startup
   inhibit want-read-mail-driver want-drink-driver idle-go-home-driver want-putter-driver
           feel-charitable-driver want-worship-driver want-attend-guest-driver

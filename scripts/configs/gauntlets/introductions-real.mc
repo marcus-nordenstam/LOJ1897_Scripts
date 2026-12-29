@@ -10,7 +10,7 @@
   clock real
   fps 10
   presented mother
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup introductions-startup)
 
 ; The three stay home for the birth and the introductions: the errands that would take the father or

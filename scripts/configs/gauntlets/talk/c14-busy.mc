@@ -15,7 +15,7 @@
   clock real
   fps 10
   presented cook
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup c14-startup)
 
 ; The household is primed - everyone under the roof knows the others, that they live there and its

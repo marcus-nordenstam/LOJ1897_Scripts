@@ -10,7 +10,7 @@
   clock real
   fps 10
   presented lodger
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup weather-startup)
 
 ; Everything that would take the cast elsewhere, or open a talk beside the one judged, is inhibited:

@@ -5,14 +5,14 @@
 ; route an entity into the player population, and that population choice cannot be
 ; changed afterwards. So the layer that turns that bare entity into a PERSON - sex,
 ; age, name, the genetic profile every NPC reads off him - is called on it after the
-; fact, with the gender the player's own .spawn already fixed by choosing his body.
+; fact, with the gender the player's own .gr-spawn already fixed by choosing his body.
 ;
 ; No self-beliefs: seed-human-self-beliefs enters the subject's mind, and the player
 ; is not sentient - he carries no mind to hold them. What he needs is the PERCEIVABLE
 ; layer, which is exactly the attrs below.
 ;
 ; ?female is a 0/1 flag, not a kind: the engine knows only which body the player's
-; .spawn picked, and every world term the answer implies - the gender kinds, the class
+; .gr-spawn picked, and every world term the answer implies - the gender kinds, the class
 ; he is taken for - is named HERE, where world terms belong.
 ; ----------------------------------------------------------------------------
 

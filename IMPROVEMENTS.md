@@ -295,7 +295,7 @@ GRYM engine cleanup
 
   11. Pre-instantiation sky/weather pollution
 
-  This isn't a bug per se, but: today anything in a .grs is dragged in when you instantiate, including the sun/moon/weather entities the prefab author left behind. Two scenes with prefabs end up
+  This isn't a bug per se, but: today anything in a .gr-scene is dragged in when you instantiate, including the sun/moon/weather entities the prefab author left behind. Two scenes with prefabs end up
   with duplicate weather components, fighting over realistic-sky state. There's no current filter - your proposal directly addresses this.
 
   12. Minor / stylistic

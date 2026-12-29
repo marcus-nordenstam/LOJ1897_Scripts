@@ -5,5 +5,5 @@
   start "1700-01-01"
   end "1704-12-31"
   clock jump
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup town-startup)

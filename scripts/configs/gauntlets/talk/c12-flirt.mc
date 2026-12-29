@@ -15,7 +15,7 @@
   clock real
   fps 10
   presented suitor
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup c12-startup)
 
 ; The households are primed - everyone under a roof knows the others, that they live there and its

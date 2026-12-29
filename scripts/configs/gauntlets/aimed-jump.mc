@@ -8,7 +8,7 @@
   start "1700-01-01"
   end "1700-01-31"
   clock jump
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup aimed-startup)
 
 ; As the real clock's (aimed-real.mc): what is judged is the flirt and who sees it.

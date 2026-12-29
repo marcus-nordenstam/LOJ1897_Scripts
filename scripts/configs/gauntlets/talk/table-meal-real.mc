@@ -10,7 +10,7 @@
   clock real
   fps 10
   presented guest
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup table-meal-startup)
 
 (define-list gauntlet validate table-meal-validate deadline 5

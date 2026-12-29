@@ -10,7 +10,7 @@
   clock real
   fps 10
   presented door-caller
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup places-startup)
 
 (define-list gauntlet validate places-validate-real deadline 4

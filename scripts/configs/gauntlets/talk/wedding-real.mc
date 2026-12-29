@@ -10,7 +10,7 @@
   clock real
   fps 10
   presented caller
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup wedding-startup)
 
 (define-list gauntlet validate wedding-validate deadline 4

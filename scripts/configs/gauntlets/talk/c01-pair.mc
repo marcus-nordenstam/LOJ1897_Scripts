@@ -14,7 +14,7 @@
   clock real
   fps 10
   presented opener
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup c01-startup)
 
 ; The household is primed - everyone under the roof knows the others and that they live there - and

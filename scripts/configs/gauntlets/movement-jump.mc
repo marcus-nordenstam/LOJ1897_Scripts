@@ -8,7 +8,7 @@
   start "1700-01-01"
   end "1700-06-30"
   clock jump
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup movement-startup)
 
 ; Every errand but the journeys judged is inhibited - the want of a drink, fatigue and work move these

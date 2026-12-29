@@ -11,7 +11,7 @@
   clock real
   fps 10
   presented regular
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup movement-startup)
 
 ; Every errand but the journeys judged is inhibited - the want of a drink, fatigue and work move these

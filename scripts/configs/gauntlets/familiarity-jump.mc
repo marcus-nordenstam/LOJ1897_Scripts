@@ -7,7 +7,7 @@
   start "1700-01-01"
   end "1700-01-31"
   clock jump
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup familiarity-startup)
 
 ; Nothing is inhibited: the lodgers live the week as the town does.

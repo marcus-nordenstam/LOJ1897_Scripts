@@ -8,7 +8,7 @@
   start "1700-01-01"
   end "1700-02-28"
   clock jump
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup inv-startup)
 
 ; Everything that would take the cast out of the house or busy them elsewhere, the introductions and

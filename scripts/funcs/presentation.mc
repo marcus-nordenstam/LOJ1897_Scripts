@@ -2,7 +2,7 @@
 ; presentation.mc - what a man LOOKS like, answered by the world rather than by
 ; the engine.
 ;
-; GrymEngine owns the .spawn assets; which of them a given person wears is a fact
+; GrymEngine owns the .gr-spawn assets; which of them a given person wears is a fact
 ; about him - his sex and his standing - and so it is content. The host asks
 ; through mx_call and loads whatever comes back; it needs to know no label, no
 ; band and no table.
@@ -12,10 +12,10 @@
 ;
 ; hsim-created NPCs (the murder victim / body, townsfolk, anyone the player
 ; walks up to) carry NO authored presentation. This table picks the default
-; character .spawn each one renders as, by gender + class-situation.
+; character .gr-spawn each one renders as, by gender + class-situation.
 ;
 ; Read by (npc-spawn-file ?who) in funcs/presentation.mc, which the host calls
-; through mx_call. The .spawn files are GrymEngine assets, but WHICH one a given
+; through mx_call. The .gr-spawn files are GrymEngine assets, but WHICH one a given
 ; man wears is a fact about him, so the choosing is content and lives here.
 ;
 ;   gender - matches the NPC's `gender` attr.
@@ -34,19 +34,19 @@
   (fields gender class file)
 
   ; -- female (only FM_LowClass / FM_MidClass spawns exist; upper borrows MidClass) --
-  (record female upper  "FM_MidClass_01.spawn")
-  (record female middle "FM_MidClass_02.spawn")
-  (record female lower  "FM_LowClass_01.spawn")
-  (record female any                        "FM_LowClass_01.spawn")
+  (record female upper  "FM_MidClass_01.gr-spawn")
+  (record female middle "FM_MidClass_02.gr-spawn")
+  (record female lower  "FM_LowClass_01.gr-spawn")
+  (record female any                        "FM_LowClass_01.gr-spawn")
 
   ; -- male --
-  (record male   upper  "Male_Medium_UpperClass_01.spawn")
-  (record male   middle "Male_Medium_MiddleClass_01.spawn")
-  (record male   lower  "Male_Medium_WorkingClass_01.spawn")
-  (record male   any                        "Male_Medium_WorkingClass_01.spawn"))
+  (record male   upper  "Male_Medium_UpperClass_01.gr-spawn")
+  (record male   middle "Male_Medium_MiddleClass_01.gr-spawn")
+  (record male   lower  "Male_Medium_WorkingClass_01.gr-spawn")
+  (record male   any                        "Male_Medium_WorkingClass_01.gr-spawn"))
 
-; (npc-spawn-file ?who) - the character .spawn ?who renders as: the one a setup
-; dressed him in with (setup-spawn-file ?who "<name>.spawn"), else by gender and
+; (npc-spawn-file ?who) - the character .gr-spawn ?who renders as: the one a setup
+; dressed him in with (setup-spawn-file ?who "<name>.gr-spawn"), else by gender and
 ; class-situation, off the npc-default-spawns table. The rows are tried specific
 ; first and then the per-gender `any` catch-all, which is what a man with no
 ; settled standing falls back to - a newborn, or one the classifiers have not

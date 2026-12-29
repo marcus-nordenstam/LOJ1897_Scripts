@@ -14,7 +14,7 @@
   clock real
   fps 30
   presented interviewee
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup deception-household-startup
   inhibit classify-wealth
           want-read-mail-driver want-drink-driver idle-go-home-driver sleep-driver want-putter-driver

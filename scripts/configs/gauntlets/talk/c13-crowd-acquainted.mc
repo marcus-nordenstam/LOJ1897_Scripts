@@ -20,7 +20,7 @@
   clock real
   fps 10
   presented crowd-first
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup c13-startup)
 
 ; Everything that would take the crowd out of the pub or busy them elsewhere is inhibited: what is

@@ -12,7 +12,7 @@
   clock real
   fps 30
   presented witness
-  level "Theatres/Demo_Lamplighter.grs"
+  level "Theatres/Demo_Lamplighter.gr-scene"
   startup shot-street-startup
   inhibit classify-wealth
           want-read-mail-driver want-drink-driver idle-go-home-driver sleep-driver want-putter-driver

@@ -10,7 +10,7 @@
   clock real
   fps 10
   presented payer
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup terms-startup)
 
 (define-list gauntlet validate terms-validate deadline 8

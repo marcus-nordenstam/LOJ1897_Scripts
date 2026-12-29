@@ -11,5 +11,5 @@
   clock real
   fps uncapped
   presented player
-  level "Theatres/demo_tech_level_v2.grs"
+  level "Theatres/demo_tech_level_v2.gr-scene"
   startup town-real-startup)
