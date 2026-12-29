@@ -125,28 +125,6 @@
   (set-attr ?mnh-man name ?name)
   ?mnh-man)
 
-(define-const k-lane-width-m 6.0)
-
-; (build-terrace ?kind ?count ?near ?clearance ?radius ?street) - ?count houses of ?kind side by side on
-; the free land nearest ?near, ?clearance clear of every structure and road, and a lane named ?street
-; along their fronts. A house made on the land stands as the land is turned, its front to +z.
-(define-func build-terrace (?kind ?count ?near ?clearance ?radius ?street)
-  (kind-size ?kind): ?bt-size
-  (nth 0 ?bt-size): ?bt-width
-  (nth 2 ?bt-size): ?bt-depth
-  (* ?count ?bt-width /float): ?bt-row
-  (free-land ?bt-row (+ ?bt-depth k-lane-width-m) ?near ?clearance ?radius): ?bt-centre
-  (check (substantial ?bt-centre))
-  (head (env-entities land)): ?bt-land
-  (bind ?bt-x (/ (- ?bt-width ?bt-row) 2.0))
-  (repeat ?count
-    (create-entity ?kind (offset-spot ?bt-centre ?bt-x (/ k-lane-width-m -2.0)) ?bt-land)
-    (bind ?bt-x (+ ?bt-x ?bt-width)))
-  (create-entity road
-                 [(offset-spot ?bt-centre (/ ?bt-row -2.0) (/ ?bt-depth 2.0))
-                  (offset-spot ?bt-centre (/ ?bt-row 2.0) (/ ?bt-depth 2.0))]
-                 ?bt-land k-lane-width-m ?street))
-
 ; ?man holds a job at the business ?org-name, whose workplace is ?place, on shift all day every day: in
 ; his own mind, an org known by its name and workplace.
 (define-func gauntlet-employ (?man ?place ?org-name)

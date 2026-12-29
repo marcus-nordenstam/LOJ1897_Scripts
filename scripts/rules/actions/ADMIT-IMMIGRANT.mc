@@ -11,7 +11,7 @@
 ; Finding him a roof is an env read, which is what an action is licensed for and
 ; what kept this out of the think: the gatekeeper decides to admit someone, the
 ; world decides which house is standing empty. The pick is RANDOM - taking the
-; first rowhouse on the register lodged every newcomer who ever arrived in the
+; first duplex on the register lodged every newcomer who ever arrived in the
 ; same building. He lodges in a rowhouse or a flat, and joins the household of the home he is put in, or founds it
 ; when nobody lives there (join-home-household).
 ; ----------------------------------------------------------------------------
@@ -21,7 +21,7 @@
   (motor body-motor)
   (duration (seconds k-admission-minutes min))
   (effects
-    (concat (env-entities rowhouse) (env-entities apartment-building)): ?homes
+    (concat (env-entities duplex) (env-entities apartment-building)): ?homes
     (count ?homes): ?n
     (check (> ?n 0))
     (nth ?homes (random-int 0 (- ?n 1))): ?imm-house

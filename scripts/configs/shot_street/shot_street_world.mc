@@ -1,7 +1,6 @@
 ; The Shot_Street world: the street of the Demo_Lamplighter level on the dialogue worlds' Sunday
-; afternoon, on the real clock. Its startup names the land, adds a terrace of row houses on a lane off
-; Main Street and makes the people its setups share; the arcs' own people are their setups'
-; (shot_street_setups.mc).
+; afternoon, on the real clock. Its startup names the land and makes the people its setups
+; share; the arcs' own people are their setups' (shot_street_setups.mc).
 
 (include "shot_street_startup.mc")
 (include "shot_street_setups.mc")

@@ -17,7 +17,7 @@
 
 ; The building or unit a search for something in ?space walks: ?space itself when it is one, else
 ; the unit holding it, else the building; @nothing out of doors or for nothing. A unit, not its
-; building: the rooms of a rowhouse's other units are reached only through the street.
+; building: the rooms of a duplex's other home are reached only through the street.
 (define-func place-holding (?space)
   (cond (case (unsubstantial ?space) @nothing)
         (case (or (is-a ?space building) (is-a ?space unit)) ?space)

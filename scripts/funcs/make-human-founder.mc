@@ -102,7 +102,7 @@
 ; ----------------------------------------------------------------------------
 ; class-for-residence - the class a founder is born into, read off the residence he
 ; heads. The house IS the class marker in 1700: a manor seats gentry, a townhouse the
-; middle, and everything else that people live in (rowhouse / farmhouse / chapel / flat) the
+; middle, and everything else that people live in (duplex / farmhouse / chapel / flat) the
 ; working class. This is what spreads founders across the class floors the public-orgs
 ; and cornerstone-businesses tables gate on - a town of nothing but townhouse-dwellers
 ; can seat neither an upper-class hospital nor a lower-class registry.

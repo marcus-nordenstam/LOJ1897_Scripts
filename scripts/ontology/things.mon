@@ -635,7 +635,7 @@
       ; The structure a man goes INTO: an enclosure of units, rooms, fixtures and compartments.
       (building (.flags building) (.composition enclosure) (.population (.cap 2048))
           (residential-building
-            (.. manor townhouse rowhouse farmhouse)
+            (.. manor townhouse duplex farmhouse)
             (chapel (.radii 5.0 6.0 8.0))
             ; Mostly flats, a shop on its ground floor where it has one.
             (.. apartment-building))
@@ -793,10 +793,11 @@
     ; An interior space is a room of its enclosure unless its kind says otherwise.
     (interior-space (.flags interior-space) (.composition room) (.spatials bounds) (.population (.cap 4096) (.flags non-occluder))
       ; One household's or one business's own part of a building: its rooms, passages and fixed
-      ; parts. A house has one home, a duplex two, an apartment building one per apartment, and a
+      ; parts. A house has one home, a duplex two rowhouses, an apartment building one per apartment, and a
       ; shop is the unit its keeper trades in, whatever else the building holds.
       (unit (.composition unit)
         (residential-unit (.flags home)
+          (.. rowhouse)
           (apartment (.radii 5.0 1.5 4.0)))
         (commercial-unit
           (shop (.flags public-space))))

@@ -2,17 +2,17 @@
 ; The lamplighter's setups begin at nine in the evening, after nightfall, in place of the world's
 ; afternoon start.
 
-; (arc11-homes) - the Hamons' home and Matthew Vautrin's: the terrace's next two.
+; (arc11-homes) - the Hamons' home and Matthew Vautrin's: the duplexes' next two.
 (define-func arc11-homes ()
   [(shot-street-home 3) (shot-street-home 4)])
 
 (include "../dialogue/arcs/arc11.mc")
 
-; (lamplighter-home) - Elias Pirouet's home: the terrace's next.
+; (lamplighter-home) - Elias Pirouet's home: the duplexes' last.
 (define-func lamplighter-home ()
   (shot-street-home 5))
 
-; (lamplighter-killer-home) - the home of the man who killed in Cooper's Passage: the terrace has six, and
+; (lamplighter-killer-home) - the home of the man who killed in Cooper's Passage: the duplexes hold six, and
 ; this one is Matthew Vautrin's only in arc 11's setups, never run beside the lamplighter's.
 (define-func lamplighter-killer-home ()
   (shot-street-home 4))
@@ -22,12 +22,12 @@
 (define-func lamplighter-victim-home ()
   (shot-street-home 3))
 
-; (lamplighter-level-home ?n) - the (?n + 1)th of the level's own homes, past the terrace.
+; (lamplighter-level-home ?n) - the (?n + 1)th of the level's homes outside its duplexes.
 (define-func lamplighter-level-home (?n)
   (bind ?llh-home @nothing)
   (bind ?llh-seen 0)
   (for-each ?llh-unit (env-entities residential-unit)
-    (if (not (is-a (spatial ?llh-unit building /env) rowhouse))
+    (if (not (is-a (spatial ?llh-unit building /env) duplex))
         (then (if (eq ?llh-seen ?n) (then (bind ?llh-home ?llh-unit)))
               (bind ?llh-seen (+ ?llh-seen 1)))))
   (check (substantial ?llh-home))
