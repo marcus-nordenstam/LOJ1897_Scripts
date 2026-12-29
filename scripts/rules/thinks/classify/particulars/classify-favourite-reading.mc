@@ -4,7 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-favourite-reading
-  (belief {@self like|adore|dislike|detest sermon-book|romance-novel|adventure-novel|detective-novel|scientific-romance|penny-dreadful|poetry-book|almanac}
+  (belief {@self like-feeling|dislike-feeling sermon-book|romance-novel|adventure-novel|detective-novel|scientific-romance|penny-dreadful|poetry-book|almanac}
     (effects
       (mint-argmax {@self favourite} k-favourite-warmth-min @nothing
         sermon-book        (stance sermon-book warmth)

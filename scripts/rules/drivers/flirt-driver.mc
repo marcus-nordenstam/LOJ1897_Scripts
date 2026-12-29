@@ -6,7 +6,7 @@
 
 (driver flirt-fancy-driver
   (role ?talk {?talk participant @self}
-    (role ?partner {@self fancy|desire|crave ?partner}:?fancy
+    (role ?partner {@self fancy-feeling ?partner}:?fancy
                    (substantial (bb-read-rec @self bbk-room-fancy ?partner /at))
       (belief (in-talk @self ?talk) (in-talk ?partner ?talk) (not (flirted-in ?talk))
               (not (averse-to ?partner)))

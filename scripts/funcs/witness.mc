@@ -593,7 +593,7 @@
     (bind ?found ?act.target)
     (if (and (eq ?act.subject @self) (eq ?act.label DISCOVER)
              (substantial (any {?found condition dead /ever}))
-             (substantial (any {@self like|adore|love|cherish|admire|revere ?found /ever})))
+             (substantial (any {@self like-feeling|care-feeling|respect-feeling ?found /ever})))
         (then (bind ?dear ?found) (break))))
   ?dear)
 

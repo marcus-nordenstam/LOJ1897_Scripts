@@ -15,10 +15,10 @@
 ; form is a future refinement).
 ;
 ; Actor gates on the (openness x enthusiasm x compassion) trait product (people
-; open to new feeling, outgoing, and warm) AND no current desire / lover / spouse
+; open to new feeling, outgoing, and warm) AND no current desire / craving / lover / spouse
 ; (single people develop crushes; the already-attached don't refresh). The
 ; not-already-infatuated gate is implicit in the not-desire filter - a person
-; deep in a crush (at the `desire` band) skips. Victim binds via personally-knows
+; deep in a crush (at the `desire` or `crave` band) skips. Victim binds via personally-knows
 ; plus opposite-sex, non-kin and an age-band check.
 ; ----------------------------------------------------------------------------
 
@@ -34,7 +34,7 @@
               {@self enthusiasm ?enthusiasm}
               {@self compassion ?compassion}
               {@self age-band youth|young-adult|middle-aged}
-              -{@self desire|lover|spouse ?}
+              -{@self desire|crave|lover|spouse ?}
               {@self age-band ?peer-band}
     (role ?victim <living-human ?victim>
                   <grown ?victim>

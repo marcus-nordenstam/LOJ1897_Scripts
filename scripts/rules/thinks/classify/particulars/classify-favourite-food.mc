@@ -4,7 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-favourite-food
-  (belief {@self like|adore|dislike|detest roast-beef|mutton|pie|fish|oyster|curry|pickles|pudding|bread|cheese-food}
+  (belief {@self like-feeling|dislike-feeling roast-beef|mutton|pie|fish|oyster|curry|pickles|pudding|bread|cheese-food}
     (effects
       (mint-argmax {@self favourite} k-favourite-warmth-min @nothing
         roast-beef   (stance roast-beef warmth)

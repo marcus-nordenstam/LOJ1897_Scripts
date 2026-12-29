@@ -33,7 +33,7 @@
                  ;; attached; a secret he has not heard does not stop the match).
                  (or -{?bride fiancee ?} {?bride fiancee @self})
                  (or -{@self fiancee ?} {@self fiancee ?bride})
-                 {@self fancy|desire|crave ?bride}:?fancy
+                 {@self fancy-feeling ?bride}:?fancy
                  ;; A fallen woman (divorced for adultery) is shut out absolutely.
                  -{?bride prototype fallen-woman}
                  -{?bride repute scandalous}

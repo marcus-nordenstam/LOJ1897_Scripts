@@ -13,7 +13,7 @@
   (cease-after-fire)
   (belief {@self name ?}
     (effects
-      (for-each ?warmth (every {@self like|adore|dislike|detest ?})
+      (for-each ?warmth (every {@self like-feeling|dislike-feeling ?})
         (bind ?other ?warmth.target)
         (if (and (is-a ?other human)
                  (none {@self drift-from ?other})

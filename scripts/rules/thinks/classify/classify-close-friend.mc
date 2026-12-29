@@ -7,11 +7,11 @@
   (answer half-hourly)
   (and
     (try
-      (role ?other {@self friend ?other} {@self adore ?other} {@self cherish|love ?other}
-                   {@self trust|rely ?other} -{@self close-friend ?other}
+      (role ?other {@self friend ?other} {@self adore ?other} {@self care-feeling ?other}
+                   {@self trust-feeling ?other} -{@self close-friend ?other}
         (effects (begin-belief {@self close-friend ?other}))))
     (try
       (role ?other {@self close-friend ?other}
-                   (or -{@self friend ?other} (none {@self adore ?other}) (none {@self cherish|love ?other})
-                       (none {@self trust|rely ?other}))
+                   (or -{@self friend ?other} (none {@self adore ?other}) (none {@self care-feeling ?other})
+                       (none {@self trust-feeling ?other}))
         (effects (end-belief {@self close-friend ?other}))))))

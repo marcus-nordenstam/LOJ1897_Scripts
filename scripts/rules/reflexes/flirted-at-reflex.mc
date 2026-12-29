@@ -5,5 +5,5 @@
 ; ----------------------------------------------------------------------------
 
 (reflex {?speaker SAY (formulaic flirt-phrase) @self /ever}:?SAY
-  (belief (neq ?speaker @self) (none {@self dislike|detest ?speaker}))
+  (belief (neq ?speaker @self) (none {@self dislike-feeling ?speaker}))
   (effects (feel-stance ?speaker attraction 0.25 ?SAY)))

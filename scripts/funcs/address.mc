@@ -20,7 +20,7 @@
                   (substantial (any {@self (flag-labels intimate-partner) ?person})))
               @true)
         (case (and (substantial (any <ever-acquainted @self ?person>))
-                   (substantial (any {@self like|adore|love|cherish|admire|revere ?person}))
+                   (substantial (any {@self like-feeling|care-feeling|respect-feeling ?person}))
                    (= (class-above ?person) 0.0))
               @true)
         (else (what-honorific ?person))))

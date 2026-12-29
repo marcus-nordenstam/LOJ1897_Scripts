@@ -1219,8 +1219,14 @@
     ; The dims of a mind's felt stance toward a man or a kind, one signal-dim row each
     ; (tables/appraisal.mc): is he pleasant to me, do I look up or down at him, will he keep faith,
     ; his pull on me, fear of him, does his welfare count as mine.
+    ; The verbs a man holds a stance by (like, adore ..) are states under these, one kind for each side of a dim.
     (stance-dim
-      (.. warmth esteem trust attraction dread care))
+      (warmth (.. like-feeling dislike-feeling))
+      (esteem (.. respect-feeling disrespect-feeling))
+      (trust (.. trust-feeling distrust-feeling))
+      (attraction (.. fancy-feeling))
+      (dread (.. fear-feeling))
+      (care (.. care-feeling begrudge-feeling)))
     ; Roles an NPC self-identifies as. Held as {@self role
     ; <role>} self-beliefs; derived by the role classifiers from
     ; substrate state (kids -> parent, spouse -> spouse, job -> worker,

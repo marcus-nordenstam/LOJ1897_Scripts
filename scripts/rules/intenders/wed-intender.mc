@@ -9,7 +9,7 @@
 
 (intender decide-wed-for-love
   (role ?partner {@self fiancee ?partner}
-                 {@self fancy|desire|crave ?partner}:?fancy
+                 {@self fancy-feeling ?partner}:?fancy
                  -{@self spouse ?}
     (declare-utility want)
     (effects (maintain-intent {@self intent {@self wed ?partner}} /(caused-by ?fancy)))))

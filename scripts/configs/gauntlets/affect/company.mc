@@ -93,7 +93,7 @@
 (define-func company-kept (?who ?other)
   (enter-mind ?who)
   (bind ?ck-other (debug-to-mind ?other))
-  (or (substantial (any {@self friend ?ck-other})) (none {@self like|adore ?ck-other})): ?ck-kept
+  (or (substantial (any {@self friend ?ck-other})) (none {@self like-feeling ?ck-other})): ?ck-kept
   (exit-mind)
   ?ck-kept)
 

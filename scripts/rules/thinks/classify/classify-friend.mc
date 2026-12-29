@@ -12,11 +12,11 @@
   (answer half-hourly)
   (and
     (try
-      (role ?other {@self like|adore ?other}:?warmth -{@self friend|parent|stepparent|child|stepchild ?other}
+      (role ?other {@self like-feeling ?other}:?warmth -{@self friend|parent|stepparent|child|stepchild ?other}
         (belief (< (count (every {@self friend ?})) k-friend-cap))
         (effects (begin-belief {@self friend ?other /(caused-by ?warmth)}))))
     (try
-      (role ?other {@self friend ?other}:?friend (none {@self like|adore ?other})
+      (role ?other {@self friend ?other}:?friend (none {@self like-feeling ?other})
         (effects (end-belief ?friend))))
     (try
       (role ?other {@self friend ?other}:?friend {@self parent|stepparent|child|stepchild ?other}

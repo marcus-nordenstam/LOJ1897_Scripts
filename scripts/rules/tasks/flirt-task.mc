@@ -15,10 +15,10 @@
   (aux ?)
   (and
     (try
-      (role ?partner {@self fancy|desire|crave ?partner}
+      (role ?partner {@self fancy-feeling ?partner}
         (belief (not (flirted-in ?talk)) (not (awaits-answer ?talk ?partner flirtation)))
         (effects (maintain-intent {@self intent {@self SAY (formulaic compliment) ?partner}}))))
     (try
-      (belief (or (flirted-in ?talk) (none {@self fancy|desire|crave ?partner}))
+      (belief (or (flirted-in ?talk) (none {@self fancy-feeling ?partner}))
               (not (awaits-answer ?talk ?partner flirtation)))
       (effects (set-outcome ?flirt /succ)))))

@@ -27,7 +27,7 @@
   (belief 
               {@self age-band youth|young-adult|middle-aged|mature|elderly}
               -{@self spouse|fiancee ?}
-              {@self fancy ?}
+              {@self fancy-feeling ?}
     ;; SELF-POV (telepathy purge CAT-3): the suitor reads the beloved from his OWN
     ;; knowledge - her marital state / lover / fallen mark as HE knows them
     ;; (permissive on the unknown), and her receptivity as SHE has signalled it to
@@ -43,7 +43,7 @@
                   ; the specific person @self is attracted to (the attraction
                   ; stance has reached at least the `fancy` band, read as the
                   ; explicit band-ladder verb-state belief) ...
-                  {@self fancy|desire|crave ?beloved}
+                  {@self fancy-feeling ?beloved}
                   ; RECEPTIVITY: courting only sways an AVAILABLE heart - she has
                   ; TOLD HIM she fancies him (deepening), or - as far as HE knows -
                   ; she fancies NO ONE yet (winnable). A girl HE KNOWS to fancy

@@ -44,7 +44,7 @@
                       {?beloved class-situation lower})
                   ; the heart of it: @self is attracted to this person (attraction
                   ; at least the `fancy` band, the explicit band-ladder belief) ...
-                  {@self fancy|desire|crave ?beloved}:?fancy
+                  {@self fancy-feeling ?beloved}:?fancy
                   ; ... and MUTUAL fancy - she fancies him BACK, and SAID SO. A love
                   ; match is a meeting of two hearts: court builds her fancy toward
                   ; him, confess-fancy carries her admission into his mind, and only

@@ -4,7 +4,7 @@
 ; ----------------------------------------------------------------------------
 
 (think classify-favourite-drink
-  (belief {@self like|adore|dislike|detest beer|porter|gin|whisky|claret|tea-drink|coffee|lemonade}
+  (belief {@self like-feeling|dislike-feeling beer|porter|gin|whisky|claret|tea-drink|coffee|lemonade}
     (effects
       (mint-argmax {@self favourite} k-favourite-warmth-min @nothing
         beer      (stance beer warmth)

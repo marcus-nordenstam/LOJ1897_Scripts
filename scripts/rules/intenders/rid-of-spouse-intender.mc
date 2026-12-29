@@ -37,7 +37,7 @@
               {@self inhibition ?inhibition} 
               {@self age-band young-adult|middle-aged|mature|elderly}
     (role ?spouse <living-human ?spouse> {@self spouse ?spouse} {?spouse wealth ?spouse-wealth}
-                  {@self detest|dislike ?spouse}:?spouse-bond
+                  {@self dislike-feeling ?spouse}:?spouse-bond
                   (select (policy first-match))
 
       ; Misery gate (deep hatred OR abuse) + propensity. misery counts the two:

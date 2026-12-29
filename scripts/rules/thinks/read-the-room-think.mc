@@ -73,6 +73,6 @@
 (define-func fancies-in (?talkers)
   (bind ?fi-found [])
   (for-each ?fi-other ?talkers
-    (if (and (neq ?fi-other @self) (substantial (any {@self fancy|desire|crave ?fi-other})))
+    (if (and (neq ?fi-other @self) (substantial (any {@self fancy-feeling ?fi-other})))
         (then (bind ?fi-found (concat ?fi-found [?fi-other])))))
   ?fi-found)

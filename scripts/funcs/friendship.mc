@@ -175,7 +175,7 @@
 ; ill or dreads him: he starts nothing social with him, and turns his hail down (answer-hail-driver.mc).
 (define-func averse-to (?other)
   (or (> (sum-over ?e {@self emotion anger|fear ?other} (emotion-intensity ?e)) k-felt-floor)
-      (substantial (any {@self dislike|detest|despise|wish-ill|dread|terror ?other}))))
+      (substantial (any {@self dislike-feeling|despise|wish-ill|dread|terror ?other}))))
 
 ; (org-of-job ?job) - the org the job ?job is held at, as @self holds it, or @nothing.
 (define-func org-of-job (?job)

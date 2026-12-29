@@ -87,7 +87,7 @@
   (enter-mind ?suitor)
   (bind ?his-beloved (debug-to-mind ?beloved))
   (expect (knows-talk-with @self ?his-beloved) "c12: he never came to be in a talk with her")
-  (expect (substantial (any {@self fancy|desire|crave ?})) "c12: he does not fancy her")
+  (expect (substantial (any {@self fancy-feeling ?})) "c12: he does not fancy her")
   (exit-mind)
   (expect (> (acts ?suitor flirt started) 0) "c12: he never flirted")
   (expect (unsubstantial (what-talk ?suitor)) "c12: he is still in a talk")

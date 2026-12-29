@@ -148,8 +148,8 @@
 ; (flirt-reply ?partner) - what @self answers a flirt of ?partner's with, his motives choosing: a flirt
 ; back to one he fancies, a rebuff - heard as the slight it is - to one he dislikes, else flattered.
 (define-func flirt-reply (?partner)
-  (cond (case (substantial (any {@self fancy|desire|crave ?partner})) (formulaic return-compliment))
-        (case (substantial (any {@self dislike|detest ?partner})) (formulaic manners-refusal))
+  (cond (case (substantial (any {@self fancy-feeling ?partner})) (formulaic return-compliment))
+        (case (substantial (any {@self dislike-feeling ?partner})) (formulaic manners-refusal))
         (else (formulaic flattered-response))))
 
 ; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: one line for every question

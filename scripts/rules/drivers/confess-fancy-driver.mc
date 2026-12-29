@@ -29,12 +29,12 @@
   ; no-ops for the deliberating self, so drop them from the cached self-gate.
   (belief {@self age-band youth|young-adult|middle-aged|mature|elderly}
               -{@self spouse ?}
-              {@self fancy ?}
+              {@self fancy-feeling ?}
     ; ?target is the specific person @self is attracted to (attraction at least
     ; the `fancy` band - the same gate court / love-match read).
     (role ?target <living-human ?target>
                   <grown ?target>
-                  {@self fancy|desire|crave ?target}
+                  {@self fancy-feeling ?target}
                   (spatial ?target co-located @self)
 
       ; Begun, not maintained: co-presence decides whether he says it, and once begun the line is
