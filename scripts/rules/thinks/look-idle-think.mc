@@ -7,6 +7,6 @@
 (think look-idle
   (role ?man {?man busy ?}:?busy
     (belief (in-sight ?man)
-            (neq (spatial ?man space) (place-of ?busy.target))
+            (not (same-place (spatial ?man space) (place-of ?busy.target)))
             (none {?man ? ? ? /act /pres}))
     (effects (maintain-belief {?man look-idle ?busy.target}))))

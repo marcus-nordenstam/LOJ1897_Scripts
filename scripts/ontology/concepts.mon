@@ -22,7 +22,7 @@
         answer-owed       ; a line class its hearer owes an answer wherever it is said
         answer-owed-in-talk   ; a line class owed an answer only from one in his talk
         urgent                ; a value whose news those close to whom it befell must hear now
-        private-space         ; a room only those whose premises it is go into: a back office, a study
+        private-space         ; a room or an area only those whose premises it is go into: a back office, a study, behind the counter
         landmark              ; a state placing a thing by a fixed thing anyone there could find: near, behind
         ; What telling a fact does (Merlin docs/plans/relationship_plan.md, "What telling a label
         ; does"), a label's or its value's kind's; a label with none is a public fact. boast earns the
@@ -495,9 +495,7 @@
       ; man working his hours there as its worker, anyone else, where the venue's kind has customers,
       ; as its customer, each by what he himself knows (funcs/activities.mc). A customer's own act
       ; there makes or joins the shift held at the venue he stands in (make-shift).
-      (shift (.flags social) (.anchors org held-on) (.make make-shift)
-        (.primary (.role worker work) (.role customer (pub-building go-drink) (shop buy)))
-        (.allows talk (.role customer meal)))
+      (shift (.flags social) (.anchors org held-on) (.make make-shift) (.primary (.role worker work) (.role customer (pub-building go-drink) (shop buy))) (.allows talk (.role customer meal)))
 
       ; Talks - a talk between people. ONE bodiless abs object, created when the talk
       ; begins, and every participant holds his own mental talk linked to it. It has no name:
@@ -505,12 +503,7 @@
       ; taking part), where and when ({<conv> venue <space> /(i <began> <ended>)}) and the
       ; activity it was started within ({<conv> occasion <activity>}), said instead of the venue when
       ; held. The live contract between the participants is its public bb (funcs/talk.mc).
-      (talk (.flags talk social) (.memory-cap 64) (.anchors participant (.prefer occasion venue))
-        (.primary attend-talk)
-        (.allows hail take-up turn-down respond receive catch-up find-out inquire flirt get-acquainted
-                 introduce smalltalk tell-gossip seek-loan bribe pay exchange humiliate expose
-                 arrange-match propose-marriage take-lover break-off divorce hire-applicant
-                 promote-staff sponsor hire-assassin hire-procure disinherit report-crime))
+      (talk (.flags talk social) (.memory-cap 64) (.anchors participant (.prefer occasion venue)) (.primary attend-talk) (.allows hail take-up turn-down respond receive catch-up find-out inquire flirt get-acquainted introduce smalltalk tell-gossip seek-loan bribe pay exchange humiliate expose arrange-match propose-marriage take-lover break-off divorce hire-applicant promote-staff sponsor hire-assassin hire-procure disinherit report-crime))
 
       ; Exchanges - a thing handed from one man to another in a talk they are both in: ONE bodiless
       ; abs object the giver invents as he makes his offer. It is known by its offer record on its

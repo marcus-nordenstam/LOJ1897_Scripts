@@ -297,6 +297,36 @@ $kind(KIND)
 :: realize-only
 .
 
+:FROM-PLACE
+
+"$room(KIND|/(worded from))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+"$room(KIND|/(worded from)) på $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded from))))
+.
+"$room(KIND|/(worded from)) i $shop(KIND|/(isa unit)|/(form def)) på $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded from))))
+.
+"$room(KIND|/(worded from)) på $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+
+:TO-PLACE
+
+"$room(KIND|/(worded to))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+"$room(KIND|/(worded to)) på $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded to))))
+.
+"$room(KIND|/(worded to)) i $shop(KIND|/(isa unit)|/(form def)) på $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded to))))
+.
+"$room(KIND|/(worded to)) på $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+
 :AT-PLACE
 
 "hemma"
@@ -304,6 +334,18 @@ $kind(KIND)
 .
 "på jobbet"
 (o {?_I /pres workplace @o})
+.
+"$room(KIND|/(worded place))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
+.
+"$room(KIND|/(worded place)) på $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded place))))
+.
+"$room(KIND|/(worded place)) i $shop(KIND|/(isa unit)|/(form def)) på $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded place))))
+.
+"$room(KIND|/(worded place)) på $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
 .
 "i $where(ADDRESS)"
 (addr $where(ADDRESS) /(room $room(KIND)))

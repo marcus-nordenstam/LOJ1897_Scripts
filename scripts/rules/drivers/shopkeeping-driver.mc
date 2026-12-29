@@ -2,7 +2,8 @@
 ; shopkeeping - whoever runs a shop, proprietor or clerk, takes stock once a month
 ; (tasks/take-stock-task.mc) and keeps a till in it (tasks/open-till-task.mc). Taking stock
 ; is how the keeper's beliefs about his shelves stay honest; the shop's stock is the only
-; source of goods, so it cannot wait on the labour market hiring clerks.
+; source of goods, so it cannot wait on the labour market hiring clerks. What he does behind his counter
+; is his shift's (tasks/work-task.mc).
 ; ----------------------------------------------------------------------------
 
 (driver plan-stocktake-driver

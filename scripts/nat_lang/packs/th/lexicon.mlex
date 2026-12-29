@@ -238,6 +238,10 @@ verb เลี้ยว    {go-to}  subj:subject  obj:"เข้า"  obj2:targe
 verb กลับ     {go-to}  subj:subject  obj:target:OWN-HOME  :: realize-only
 verb ไป      {go-to}  subj:subject  ที่:target  :: realize-only
 verb เดิน     {go-to}  subj:subject  obj:"ไป"  ตาม:place:ROUTE  obj2:"ไป"  ที่:target  :: going realize-only
+verb เดิน     {go-to}  subj:subject  obj:"ออกมา"  จาก:place:FROM-PLACE  :: past
+verb เดิน     {go-to}  subj:subject  obj:"ออกมา"  จาก:place:FROM-PLACE  :: present realize-only
+verb ไป      {go-to}  subj:subject  obj:target:TO-PLACE  :: past
+verb ไป      {go-to}  subj:subject  obj:target:TO-PLACE  :: present realize-only
 
 ; Tasks: an act said in its own words, its target unsaid. Said only, as a deed's own entry reads it.
 verb ปล่อย  {LET}  subj:subject  obj:"เช่า"  w2:"บ้าน"  :: deed realize-only unsaid-target unasked

@@ -979,6 +979,60 @@ $person(NP)
 :: realize-only
 .
 
+; Where one came from and where one goes to, of the places worded so (kinds.mkind's .from and .to): "from
+; behind the counter at Smith's", "to the public side".
+:FROM-PLACE
+
+"$room(KIND|/(worded from))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+
+"$room(KIND|/(worded from)) at $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded from))))
+.
+
+"$room(KIND|/(worded from)) of the $shop(KIND|/(isa unit)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded from))))
+.
+
+"$room(KIND|/(worded from)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+
+"$room(KIND|/(worded from)) at $whose(NP-POSS|/possessive) work"
+(o <what-room <what-workplace $whose(NP-POSS|/possessive) /pres> $room(KIND|/(worded from))>)
+.
+
+"$room(KIND|/(worded from)) in $whose(NP-POSS|/possessive) house"
+(o <what-room <what-home $whose(NP-POSS|/possessive) /pres> $room(KIND|/(worded from))>)
+.
+
+:TO-PLACE
+
+"$room(KIND|/(worded to))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+
+"$room(KIND|/(worded to)) at $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded to))))
+.
+
+"$room(KIND|/(worded to)) of the $shop(KIND|/(isa unit)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded to))))
+.
+
+"$room(KIND|/(worded to)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+
+"$room(KIND|/(worded to)) at $whose(NP-POSS|/possessive) work"
+(o <what-room <what-workplace $whose(NP-POSS|/possessive) /pres> $room(KIND|/(worded to))>)
+.
+
+"$room(KIND|/(worded to)) in $whose(NP-POSS|/possessive) house"
+(o <what-room <what-home $whose(NP-POSS|/possessive) /pres> $room(KIND|/(worded to))>)
+.
+
 ; Where an act was, said after it: the space by its address, "in" a room and "at" a building.
 :AT-PLACE
 
@@ -996,6 +1050,33 @@ $person(NP)
 
 "at $whose(NP-POSS|/possessive) work"
 (o {$whose(NP-POSS|/possessive) /pres workplace @o})
+.
+
+; A part of a room that has a place phrase of its own (kinds.mkind's .place) is said by it, never "in
+; the X": "behind the counter", "on the public side", with whose it is or its address after it. Written
+; before the lines of a room, which say any kind.
+"$room(KIND|/(worded place))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
+.
+
+"$room(KIND|/(worded place)) at $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded place))))
+.
+
+"$room(KIND|/(worded place)) of the $shop(KIND|/(isa unit)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded place))))
+.
+
+"$room(KIND|/(worded place)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
+.
+
+"$room(KIND|/(worded place)) at $whose(NP-POSS|/possessive) work"
+(o <what-room <what-workplace $whose(NP-POSS|/possessive) /pres> $room(KIND|/(worded place))>)
+.
+
+"$room(KIND|/(worded place)) in $whose(NP-POSS|/possessive) house"
+(o <what-room <what-home $whose(NP-POSS|/possessive) /pres> $room(KIND|/(worded place))>)
 .
 
 "in the $room(KIND) in $whose(NP-POSS|/possessive) house"

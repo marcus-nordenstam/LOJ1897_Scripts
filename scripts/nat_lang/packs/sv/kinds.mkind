@@ -281,3 +281,23 @@ foyer.cg                      foajé
 foyer.def                     foajén
 shop.cg                       butik
 shop.def                      butiken
+
+; === shops: the room they sell in, its two sides and their shelves (things.mon) =====
+; .place, .from and .to are the phrases said for "in the X", "from the X" and "to the X"
+; (NounPhrases.mgr's AT-PLACE, FROM-PLACE and TO-PLACE): a phrase, never a name of the kind.
+front-shop.cg                 butikslokal
+front-shop.def                butikslokalen
+shop-passage.cg               butiksgång
+shop-passage.def              butiksgången
+public-side.cg                kundsida
+public-side.def               kundsidan
+behind-the-counter.cg         plats bakom disken
+behind-the-counter.def        platsen bakom disken
+shop-shelves.cg               butikshylla
+shop-shelves.def              butikshyllan
+public-side.place             på kundsidan
+public-side.from              från kundsidan
+public-side.to                till kundsidan
+behind-the-counter.place      bakom disken
+behind-the-counter.from       bakom disken
+behind-the-counter.to         bakom disken

@@ -320,6 +320,36 @@ $np(Q-NP)
 :: realize-only
 .
 
+:FROM-PLACE
+
+"$room(KIND|/(worded from))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+"$name(PNAME) $room(KIND|/(worded from))"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded from))))
+.
+"$street(PNAME) $number(NUM) 번지 $shop(KIND|/(isa unit)) $room(KIND|/(worded from))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded from))))
+.
+"$street(PNAME) $number(NUM) 번지 $room(KIND|/(worded from))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+
+:TO-PLACE
+
+"$room(KIND|/(worded to))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+"$name(PNAME) $room(KIND|/(worded to))"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded to))))
+.
+"$street(PNAME) $number(NUM) 번지 $shop(KIND|/(isa unit)) $room(KIND|/(worded to))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded to))))
+.
+"$street(PNAME) $number(NUM) 번지 $room(KIND|/(worded to))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+
 :AT-PLACE
 
 "집에"
@@ -327,6 +357,38 @@ $np(Q-NP)
 .
 "일터에"
 (o {?_I /pres workplace @o})
+.
+"$room(KIND|/(worded place)) ++에"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
+:: realize-only
+.
+"$room(KIND|/(worded place)) 에"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
+:: parse-only
+.
+"$name(PNAME) $room(KIND|/(worded place)) ++에"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded place))))
+:: realize-only
+.
+"$name(PNAME) $room(KIND|/(worded place)) 에"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded place))))
+:: parse-only
+.
+"$street(PNAME) $number(NUM) 번지 $shop(KIND|/(isa unit)) $room(KIND|/(worded place)) ++에"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded place))))
+:: realize-only
+.
+"$street(PNAME) $number(NUM) 번지 $shop(KIND|/(isa unit)) $room(KIND|/(worded place)) 에"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded place))))
+:: parse-only
+.
+"$street(PNAME) $number(NUM) 번지 $room(KIND|/(worded place)) ++에"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
+:: realize-only
+.
+"$street(PNAME) $number(NUM) 번지 $room(KIND|/(worded place)) 에"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
+:: parse-only
 .
 "$where(ADDRESS) ++에"
 (addr $where(ADDRESS) /(room $room(KIND)))

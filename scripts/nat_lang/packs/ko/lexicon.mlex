@@ -413,6 +413,8 @@ verb 들어가는        {WALK}                 subj:subject  obj:target:OUT-OF 
 verb 다가가는        {go-to==talk-distance} subj:subject  -++에게:target  :: realize-only
 verb 나오는         {go-to}                subj:subject  -++에서:place:OUT-OF  :: realize-only
 verb 있는          {go-to}                subj:subject  obj:place:ROUTE  obj2:"위쪽으로"  obj3:"올라가고"  unsaid:target  :: going realize-only
+verb 나오는         {go-to}                subj:subject  -++에서:place:FROM-PLACE
+verb 들어가는        {go-to}                subj:subject  obj:target:TO-PLACE
 verb 접어드는        {go-to}                subj:subject  obj:target:ROUTE  obj2:"쪽으로"  :: realize-only
 verb 찾아가는        {go-to}                subj:subject  -++{을|를}:target  :: deed
 verb 않는          {go-to}                subj:subject  -++{을|를}:target  obj:"찾아가지"  :: denied deed

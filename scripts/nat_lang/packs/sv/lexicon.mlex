@@ -127,6 +127,8 @@ verb kliva       {go-to}  subj:subject  obj:"ut ur"  obj2:place:OUT-OF  :: reali
 verb svänga      {go-to}  subj:subject  obj:"in på"  obj2:target:ROUTE  :: realize-only
 verb gå          {go-to}  subj:subject  till:target  :: realize-only
 pred "på väg"    {go-to}  subj:subject  uppför:place:ROUTE  unsaid:target  :: going realize-only
+verb komma       {go-to}  subj:subject  obj:"fram"  obj2:place:FROM-PLACE
+verb gå          {go-to}  subj:subject  obj:target:TO-PLACE
 
 ; Tasks: an act said in its own words, its target unsaid. Said only, as a deed's own entry reads it.
 verb hyra {LET} subj:subject obj:"ut en fastighet" :: deed realize-only unsaid-target

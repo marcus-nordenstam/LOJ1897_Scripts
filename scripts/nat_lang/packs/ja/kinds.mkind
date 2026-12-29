@@ -272,3 +272,18 @@ back-office                   奥の事務室
 bar-room                      酒場の広間
 foyer                         玄関
 shop                          店
+
+; === shops: the room they sell in, its two sides and their shelves (things.mon) =====
+; .place, .from and .to are the phrases said for "in the X", "from the X" and "to the X"
+; (NounPhrases.mgr's AT-PLACE, FROM-PLACE and TO-PLACE): a phrase, never a name of the kind.
+front-shop                    売り場
+shop-passage                  店の通路
+public-side                   客側の売り場
+behind-the-counter            カウンター裏
+shop-shelves                  商品棚
+public-side.place             客側
+public-side.from              客側
+public-side.to                客側
+behind-the-counter.place      カウンターの後ろ
+behind-the-counter.from       カウンターの後ろ
+behind-the-counter.to         カウンターの後ろ

@@ -253,6 +253,9 @@ verb 走进  {WALK}   subj:subject  obj:target:OUT-OF  unsaid:place:ROUTE  :: re
 verb 来找  {go-to==talk-distance}  subj:subject  obj:target  :: deed realize-only
 verb 从    {go-to}  subj:subject  obj:place:OUT-OF  obj2:"走了出来"  :: realize-only
 verb 从    {go-to}  subj:subject  obj:place:OUT-OF  obj2:"钻了出来"  :: realize-only colloquial
+verb 从    {go-to}  subj:subject  obj:place:FROM-PLACE  obj2:"走了出来"  :: past
+verb 从    {go-to}  subj:subject  obj:place:FROM-PLACE  obj2:"走了出来"  :: present realize-only
+verb 去    {go-to}  subj:subject  obj:target:TO-PLACE
 verb 拐进  {go-to}  subj:subject  obj:target:ROUTE  :: realize-only
 verb 去    {go-to}  subj:subject  obj:target  :: realize-only
 verb 回    {go-to}  subj:subject  obj:target:OWN-HOME  :: realize-only

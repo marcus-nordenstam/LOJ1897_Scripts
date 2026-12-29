@@ -272,6 +272,8 @@ verb doblar {go-to}  subj:subject  por:target:ROUTE  :: realize-only
 verb ir {go-to}  subj:subject  obj:target:OWN-HOME
 verb ir {go-to}  subj:subject  a:target
 verb venir "subiendo" {go-to}  subj:subject  por:place:ROUTE  unsaid:target  :: going realize-only
+verb salir {go-to}  subj:subject  obj:place:FROM-PLACE
+verb ir {go-to}  subj:subject  obj:target:TO-PLACE
 
 ; Tasks: an act said in its own words, its target unsaid.
 verb alquilar "una propiedad" {LET}  subj:subject  :: deed unsaid-target

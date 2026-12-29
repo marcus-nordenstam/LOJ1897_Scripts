@@ -1,5 +1,5 @@
 ; ----------------------------------------------------------------------------
-; enter-room ?room - stand INSIDE a room he knows, or an exterior space, which is how he steps out
+; enter-room ?room - stand INSIDE a room he knows, or an area of one, or an exterior space, which is how he steps out
 ; of doors. A proposer whose place may be a building or a room (a workplace, a venue) names it as
 ; ?room, and a building or a unit is entered by enter-building. A room of a kind is enter-room-kind's.
 ;
@@ -38,15 +38,19 @@
 ; claiming nothing. @nothing for a building or a unit: a door is the way into one, never a walk.
 (define-func enter-room-walk-spot (?room)
   (cond (case (enter-room-enclosure ?room) @nothing)
-        (case (visible ?room) (claim (stand-spot-in ?room)))
+        (case (visible (room-of ?room)) (claim (stand-spot-in ?room)))
         (else (travel-spot ?room))))
 
 ; He walked toward ?room for this enter-room and still does not see it - the walk
 ; enter-room-walk-spot heads on when he does not.
 (define-func enter-room-walked-blind (?room ?enter-room)
-  (flip (or (enter-room-enclosure ?room) (visible ?room))
+  (flip (or (enter-room-enclosure ?room) (visible (room-of ?room)))
         @false
         (substantial (any {@self WALK|RUN (travel-spot ?room) /succ /(caused-by ?enter-room)}))))
+
+; How near the walk in comes: into the room; onto his spot in an area, whose room he may stand in already.
+(define-func enter-room-nearness (?room)
+  (flip (is-a ?room area) on-spot in-space))
 
 ; In the room, with no cross, walk or enter of this one still running.
 (define-func enter-room-done (?room ?enter-room)
@@ -101,15 +105,16 @@
     (try (belief (runs-to ?enter-room))
          (bind ?spot (enter-room-walk-spot ?room))
          (belief (is-spot ?spot))
-         (effects (maintain-proposal {@self RUN ?spot in-space})))
+         (effects (maintain-proposal {@self RUN ?spot (enter-room-nearness ?room)})))
     (try (bind ?spot (enter-room-walk-spot ?room))
          (belief (is-spot ?spot))
-         (effects (maintain-proposal {@self WALK ?spot in-space})))))
+         (effects (maintain-proposal {@self WALK ?spot (enter-room-nearness ?room)})))))
 
 ; Where @self stands inside a space: a free spot on its floor - in a room the one nearest its
 ; middle, out of doors the one nearest him. A search: the rung that stands him there claims it.
 (define-func stand-spot-in (?space)
   (find-spot @self /(on-floor-of ?space)
-                       /(near (flip (is-a ?space exterior-space) @self ?space)) /(at-or-near @self)): ?spot
-  (check (or (not (is-spot ?spot)) (= (spatial ?spot space) ?space)))
+                       /(near (flip (is-a ?space exterior-space) @self ?space)) /(at-or-near @self)
+                       /(outside (closed-area ?space))): ?spot
+  (check (or (not (is-spot ?spot)) (= (spatial ?spot space) (room-of ?space))))
   ?spot)

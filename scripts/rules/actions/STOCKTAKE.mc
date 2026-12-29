@@ -67,19 +67,27 @@
           ; the toxin FAMILY, spawns the household staple (white-arsenic) - just another
           ; provision the shop carries.
           (repeat (- k-shop-weapon-stock (count (spatial ?front contents firearm /env)))
-            (create-entity pistol ?front): ?gun)
+            (create-entity pistol (shelf-spot pistol ?front)): ?gun)
           (repeat (- k-shop-weapon-stock (count (spatial ?front contents knife /env)))
-            (create-entity knife ?front): ?blade)
+            (create-entity knife (shelf-spot knife ?front)): ?blade)
           (repeat (- k-shop-weapon-stock (count (spatial ?front contents toxin /env)))
-            (create-entity white-arsenic ?front): ?tox)))
+            (create-entity white-arsenic (shelf-spot white-arsenic ?front)): ?tox)))
     (set-outcome ?STOCKTAKE /succ)))
 
-; The room of ?shop its customers come into from the street, neither its back office nor a hall;
-; @nothing when no such room has a street door.
+; Where goods of ?kind are put out in ?front: a free spot on its shop shelves, else the room itself.
+(define-func shelf-spot (?kind ?front)
+  (bind ?spot @fail)
+  (for-each ?shelves (spatial ?front contents shop-shelves /env)
+    (bind ?spot (find-spot ?kind /(on-top-of ?shelves) /env))
+    (if (is-spot ?spot) (then (break))))
+  (flip (is-spot ?spot) ?spot ?front))
+
+; The room of ?shop it sells in: its front-shop, else the room its customers come into from the street,
+; neither its back office nor a hall; @nothing when no such room has a street door.
 (define-func shop-front (?shop)
-  (bind ?front @nothing)
+  (bind ?front (head (spatial ?shop rooms front-shop /env)))
   (for-each ?room (spatial ?shop rooms /env)
-    (if (not (or (has-flag ?room private-space) (is-a ?room circulation-room)))
+    (if (not (or (substantial ?front) (has-flag ?room private-space) (is-a ?room circulation-room)))
       (then
         (for-each ?door (spatial ?room exits /env)
           (if (is-a (spatial ?door beyond ?room /env) exterior-space)

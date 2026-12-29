@@ -352,6 +352,36 @@ $kind(KIND)
 :: realize-only
 .
 
+:FROM-PLACE
+
+"$room(KIND|/(worded from))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+"$name(PNAME) $room(KIND|/(worded from))"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded from))))
+.
+"$street(PNAME) $number(NUM) 号 $shop(KIND|/(isa unit)) $room(KIND|/(worded from))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded from))))
+.
+"$street(PNAME) $number(NUM) 号 $room(KIND|/(worded from))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+
+:TO-PLACE
+
+"$room(KIND|/(worded to))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+"$name(PNAME) $room(KIND|/(worded to))"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded to))))
+.
+"$street(PNAME) $number(NUM) 号 $shop(KIND|/(isa unit)) $room(KIND|/(worded to))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded to))))
+.
+"$street(PNAME) $number(NUM) 号 $room(KIND|/(worded to))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+
 :AT-PLACE
 
 "家 里"
@@ -359,6 +389,18 @@ $kind(KIND)
 .
 "单位 里"
 (o {?_I /pres workplace @o})
+.
+"$room(KIND|/(worded place))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
+.
+"$name(PNAME) $room(KIND|/(worded place))"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded place))))
+.
+"$street(PNAME) $number(NUM) 号 $shop(KIND|/(isa unit)) $room(KIND|/(worded place))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded place))))
+.
+"$street(PNAME) $number(NUM) 号 $room(KIND|/(worded place))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
 .
 "$where(ADDRESS)"
 (addr $where(ADDRESS) /(room $room(KIND)))

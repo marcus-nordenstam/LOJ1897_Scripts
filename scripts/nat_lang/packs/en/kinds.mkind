@@ -215,3 +215,18 @@ threat-letter                 threatening letter
 ferry-ticket                  ferry ticket
 arrest-warrant                arrest warrant
 pig-bristle                   pig bristle
+
+; === shops: the room they sell in, its two sides and their shelves (things.mon) =====
+; .place, .from and .to are the phrases said for "in the X", "from the X" and "to the X"
+; (NounPhrases.mgr's AT-PLACE, FROM-PLACE and TO-PLACE): a phrase, never a name of the kind.
+front-shop                    front shop
+shop-passage                  shop passage
+public-side                   public side
+behind-the-counter            area behind the counter
+shop-shelves                  shop shelves
+public-side.place             on the public side
+public-side.from              from the public side
+public-side.to                to the public side
+behind-the-counter.place      behind the counter
+behind-the-counter.from       from behind the counter
+behind-the-counter.to         behind the counter

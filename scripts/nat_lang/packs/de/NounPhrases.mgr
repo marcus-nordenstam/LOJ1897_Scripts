@@ -279,6 +279,36 @@ $kind(KIND)
 :: realize-only
 .
 
+:FROM-PLACE
+
+"$room(KIND|/(worded from))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+"$room(KIND|/(worded from)) bei $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded from))))
+.
+"$room(KIND|/(worded from)) in $shop(KIND|/(isa unit)|/(form def)|/(form dat)) ++, $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded from))))
+.
+"$room(KIND|/(worded from)) ++, $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+
+:TO-PLACE
+
+"$room(KIND|/(worded to))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+"$room(KIND|/(worded to)) bei $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded to))))
+.
+"$room(KIND|/(worded to)) in $shop(KIND|/(isa unit)|/(form def)|/(form dat)) ++, $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded to))))
+.
+"$room(KIND|/(worded to)) ++, $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+
 :AT-PLACE
 
 "zu Hause"
@@ -286,6 +316,18 @@ $kind(KIND)
 .
 "bei der Arbeit"
 (o {?_I /pres workplace @o})
+.
+"$room(KIND|/(worded place))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
+.
+"$room(KIND|/(worded place)) bei $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded place))))
+.
+"$room(KIND|/(worded place)) in $shop(KIND|/(isa unit)|/(form def)|/(form dat)) ++, $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded place))))
+.
+"$room(KIND|/(worded place)) ++, $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
 .
 "in $where(ADDRESS)"
 (addr $where(ADDRESS) /(room $room(KIND)))

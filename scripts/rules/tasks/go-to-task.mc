@@ -144,7 +144,7 @@
 ; when his front is taken - within reach of him either way.
 (define-func stand-spot-before (?person)
   (find-spot @self /(in-front-of ?person) /(near ?person) /(at-or-near @self)
-                       /(can-reach ?person)): ?front
+                       /(can-reach ?person) /(outside (closed-area (spatial ?person space)))): ?front
   (if (is-spot ?front) (then ?front) (else (what-stand-spot-in-reach ?person))))
 
 ; The box @self heads for: the one he sees, else the one he remembers. A structure he never had

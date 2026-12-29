@@ -208,7 +208,7 @@
 (define-func pressing-content-relation (?content-relation ?crime ?speaker)
   (bind ?at (flip (is-object (place-of ?content-relation)) (place-of ?content-relation) @nothing))
   (bind ?pressing (and (is-object ?content-relation.subject) (eq ?content-relation.subject @self)
-                       (or (and (is-object ?at) (eq ?at (place-of ?crime)))
+                       (or (and (is-object ?at) (same-place ?at (place-of ?crime)))
                            (and (neq (start-time ?content-relation) ?) (> (within (start-time ?crime) (what-interval ?content-relation)) 0.0)))))
   (for-each ?thing [?content-relation.subject ?content-relation.target]
     (if (and (is-object ?thing) (substantial (any <owns @self ?thing>))) (then (bind ?pressing @true))))
@@ -223,6 +223,6 @@
     (bind ?told (lied-to ?belief ?who))
     (if (is-belief ?told)
         (then (for-each ?claim (said-content-relations ?told.target)
-                (if (eq (place-of ?claim) ?place) (then (bind ?put @true) (break))))))
+                (if (same-place (place-of ?claim) ?place) (then (bind ?put @true) (break))))))
     (if ?put (then (break))))
   ?put)

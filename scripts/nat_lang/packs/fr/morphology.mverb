@@ -168,6 +168,14 @@ verb remonter /past/1sg = remontais
 verb remonter /past/2sg = remontiez
 verb remonter /past/pl = remontaient
 
+verb passer /pres = passe
+verb passer /pres/2sg = passez
+verb passer /pres/pl = passent
+verb passer /past = passait
+verb passer /past/1sg = passais
+verb passer /past/2sg = passiez
+verb passer /past/pl = passaient
+
 verb tourner /pres = tourne
 verb tourner /pres/2sg = tournez
 verb tourner /pres/pl = tournent

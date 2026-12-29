@@ -15,6 +15,7 @@
 ; holds plural jobs by design). The moment the window stops holding the task stops firing,
 ; and the (cease ..) is where it says what that meant: the day's work concluded.
 ;
+;   a shop's counter    : behind it he stands, and serves who buys (serve-customer-task.mc).
 ;   spawn_recruit_staff : while the wage book shows an open staff line, or a notice of the
 ;                         org's still stands, begin the held recruit-staff duty performance
 ;                         (one drive at a time). The round concludes every day, so this
@@ -37,6 +38,20 @@
       (cease (if (not (on-shift ?hours))
                  (then (set-outcome ?work /succ))))
       (and
+        ; a shop with a counter to stand behind -> behind it, whenever nothing else calls him from it.
+        (try
+          (role ?behind ^behind-the-counter (within-place ?behind ?wp)
+            (belief (within-space @self ?wp) (not (within-space @self ?behind)))
+            (declare-utility fallback)
+            (effects (maintain-proposal {@self enter-room ?behind}))))
+        ; a customer buying goods of a kind he keeps there -> served them, once a purchase.
+        (try
+          (role ?customer ^human {?customer buy ?kind}:?buying (spatial ?customer co-located @self)
+            (role ?behind ^behind-the-counter (within-place ?behind ?wp)
+              (belief (none {@self serve-customer ?customer ?kind /succ} (where (happened-since @o ?buying)))
+                      (goods-to-serve ?kind ?behind))
+              (declare-utility 2)
+              (effects (maintain-proposal {@self serve-customer ?customer ?kind})))))
         (try
           (lock)
           (rng-stream employment)

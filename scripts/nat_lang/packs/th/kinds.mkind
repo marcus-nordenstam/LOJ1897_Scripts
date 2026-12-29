@@ -314,3 +314,18 @@ back-office                   ห้องทำงานด้านหลั�
 bar-room                      ห้องบาร์
 foyer                         โถงทางเข้า
 shop                          ร้าน
+
+; === shops: the room they sell in, its two sides and their shelves (things.mon) =====
+; .place, .from and .to are the phrases said for "in the X", "from the X" and "to the X"
+; (NounPhrases.mgr's AT-PLACE, FROM-PLACE and TO-PLACE): a phrase, never a name of the kind.
+front-shop                    หน้าร้าน
+shop-passage                  ทางเดินในร้าน
+public-side                   บริเวณลูกค้า
+behind-the-counter            บริเวณหลังเคาน์เตอร์
+shop-shelves                  ชั้นวางสินค้า
+public-side.place             ฝั่งลูกค้า
+public-side.from              ฝั่งลูกค้า
+public-side.to                ฝั่งลูกค้า
+behind-the-counter.place      หลังเคาน์เตอร์
+behind-the-counter.from       หลังเคาน์เตอร์
+behind-the-counter.to         หลังเคาน์เตอร์

@@ -245,6 +245,8 @@ verb surgir {go-to}  subj:subject  obj:place:FROM  :: realize-only elaborated
 verb tourner {go-to}  subj:subject  dans:target:ROUTE  :: realize-only
 verb avoir-pc "abordé" {go-to==talk-distance}  subj:subject  obj:target  :: deed past
 verb remonter {go-to}  subj:subject  obj:place:ROUTE  unsaid:target  :: going realize-only
+verb sortir {go-to}  subj:subject  obj:place:FROM-PLACE
+verb passer {go-to}  subj:subject  obj:target:TO-PLACE
 verb avoir-pc "pris le chemin" {go-to}  subj:subject  de:target  :: past
 
 ; Tasks: an act said in its own words, its target unsaid: the act going on or yet to do, and the act done.

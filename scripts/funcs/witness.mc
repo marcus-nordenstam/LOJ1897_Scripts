@@ -681,7 +681,7 @@
   (for-each ?seen (every <ever-held ?man ? ?>:@o)
     (if (and (is-act ?seen) (saw-it ?seen))
         (then
-          (bind ?sl-held (any /most-substantial {(place-of ?seen) light-level ?}))
+          (bind ?sl-held (any /most-substantial {(room-of (place-of ?seen)) light-level ?}))
           (if (is-belief ?sl-held)
               (then
                 (cond (case (eq ?sl-held.target unlit) (bind ?sl-light unlit))

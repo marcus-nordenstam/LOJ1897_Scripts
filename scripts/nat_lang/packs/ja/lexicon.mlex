@@ -145,6 +145,8 @@ verb 曲がっていく  {WALK}  subj:subject  -の:target:ON-WAY  obj:"方" obj
 verb 入る          {WALK}  subj:subject  -に:target:OUT-OF  unsaid:place:ROUTE  :: realize-only
 verb 行く          {go-to==talk-distance}  subj:subject  -の:target  obj:"ところ" obj2:"へ"  :: realize-only
 verb 出てくる      {go-to}  subj:subject  -から:place:OUT-OF  :: realize-only
+verb 出てくる      {go-to}  subj:subject  -から:place:FROM-PLACE
+verb 行く          {go-to}  subj:subject  -へ:target:TO-PLACE
 verb 曲がっていく  {go-to}  subj:subject  -へ:target:ROUTE  :: realize-only
 verb 行く          {go-to}  subj:subject  -に:target  :: deed
 

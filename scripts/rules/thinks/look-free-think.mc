@@ -11,7 +11,7 @@
     (preemptive-or
       (try
         (belief (in-sight ?man)
-                (neq (spatial ?man space) (place-of ?busy.target))
+                (not (same-place (spatial ?man space) (place-of ?busy.target)))
                 {?man DWELL ? ? /pres}:?DWELL
                 (not (happened-since ?busy ?DWELL)))
         (effects (maintain-belief {?man look-free ?busy.target})))

@@ -305,3 +305,18 @@ back-office                   里间办公室
 bar-room                      酒吧间
 foyer                         门厅
 shop                          店铺
+
+; === shops: the room they sell in, its two sides and their shelves (things.mon) =====
+; .place, .from and .to are the phrases said for "in the X", "from the X" and "to the X"
+; (NounPhrases.mgr's AT-PLACE, FROM-PLACE and TO-PLACE): a phrase, never a name of the kind.
+front-shop                    店堂
+shop-passage                  店铺过道
+public-side                   顾客区
+behind-the-counter            柜台内侧
+shop-shelves                  货架
+public-side.place             顾客一侧
+public-side.from              顾客一侧
+public-side.to                顾客一侧
+behind-the-counter.place      柜台后面
+behind-the-counter.from       柜台后面
+behind-the-counter.to         柜台后面

@@ -7,27 +7,32 @@
 ; ----------------------------------------------------------------------------
 
 (task {@self buy ?kind}:?buy
+  (obs)
   (belief-timeout 30 min)
   (tar ?)
   (and
-    ; not at a shop -> head to a shop @self KNOWS (any shop carries the stock).
+    ; in no shop that has goods of the kind and a till -> head to a shop @self KNOWS.
     (try
       (role ?shop ^shop (not (spatial @self unit ?shop))
                     (select (score (near @self ?shop)) (policy roulette unknown-last))
-        (belief (empty (spatial @self hold ?kind)))
+        (belief (empty (spatial @self hold ?kind)) (not (sold-here ?kind)))
         (declare-utility fallback)
         (effects (maintain-proposal {@self enter-building ?shop}))))
-    ; at a shop with a till -> the goods, the price counted into the hand, paid into the
-    ; till, the goods taken. The goods are taken only once the price is in the till.
+    ; in one -> up to its till, the goods, the price counted into the hand, paid into the till.
     (sequence
-      (role ?till ^pile <of-coin ?till>
-                  (spatial @self can-reach ?till /env)
+      (role ?till ^pile <of-coin ?till> (spatial ?till space (spatial @self space))
                   (unknown (spatial ?till gripped-by))
-        (belief (empty (spatial @self hold ?kind))
-                (is-a (spatial @self unit): ?shop shop))
+        (belief (empty (spatial @self hold ?kind)) (sold-here ?kind)
+                -{@self /succ PILE-TRANSFER ? ? /(caused-by ?buy)})
+
+        (stage
+          (effects
+            (if (not (spatial @self can-reach ?till /env))
+                (then (maintain-proposal {@self go-to ?till reach})))))
 
         (stage
           (role ?goods (spatial (spatial @self space) contents) (is-a ?goods ?kind) (claimable ?goods)
+                       (set-out-for-sale ?goods)
                        (select (policy first-match)))
           (claim ?goods)
           (effects
@@ -49,15 +54,30 @@
           (effects
             (if (and (substantial ?counted)
                      -{@self /succ PILE-TRANSFER ?counted ?till /(caused-by ?buy)})
-                (then (maintain-proposal {@self PILE-TRANSFER ?counted ?till})))))
-
-        (stage
-          (belief {@self /succ PILE-TRANSFER ? ?till /(caused-by ?buy)})
-          (bind ?goods (bb-read ?buy bbk-goods))
-          (effects
-            (if (spatial @self can-reach ?goods /env)
-                (then (maintain-proposal {@self GRASP ?goods (spatial @self right-hand)})))))))
+                (then (maintain-proposal {@self PILE-TRANSFER ?counted ?till})))))))
+    ; paid -> he takes the goods.
+    (try
+      (belief {@self /succ PILE-TRANSFER ? ? /(caused-by ?buy)} (empty (spatial @self hold ?kind)))
+      (bind ?goods (bb-read ?buy bbk-goods))
+      (effects (maintain-proposal {@self get ?goods})))
     ; concluded: an instance of the kind is in hand.
     (try
       (belief (not (empty (spatial @self hold ?kind))))
       (effects (set-outcome ?buy /succ)))))
+
+; ?goods lie where a customer takes them himself, not behind the counter: those wait until the keeper
+; has set them on it (tasks/serve-customer-task.mc).
+(define-func set-out-for-sale (?goods)
+  (bind ?closed (closed-area (spatial ?goods space)))
+  (or (unsubstantial ?closed) (not (within-space ?goods ?closed))))
+
+; The room @self is in is a shop's, with a till in it and goods of ?kind - in its keeper's hand, while he
+; is served.
+(define-func sold-here (?kind)
+  (spatial @self space): ?room
+  (bind ?till @nothing)
+  (for-each ?pile (spatial ?room contents pile)
+    (if {?pile content-kind coin} (then (bind ?till ?pile))))
+  (and (is-a (spatial @self unit) shop) (substantial ?till)
+       (or (not (empty (spatial ?room contents ?kind)))
+           (substantial (any {? serve-customer @self ?kind})))))

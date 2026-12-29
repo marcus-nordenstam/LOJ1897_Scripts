@@ -1765,6 +1765,7 @@
                       @nothing)
                 (case (not ?tpo-sees) (other-space-of ?tpo-focus))
                 (else (find-spot @self /(on-floor-of (spatial ?tpo-focus space)) /(at-or-near @self)
+                                 /(outside (closed-area (spatial ?tpo-focus space)))
                                  /(around ?tpo-focus) /(min-m k-talk-place-near-m)
                                  /(max-m k-talk-place-far-m)))))))
 

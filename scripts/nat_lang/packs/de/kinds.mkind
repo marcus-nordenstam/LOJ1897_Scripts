@@ -305,3 +305,28 @@ foyer.def.dat                 der Eingangshalle
 shop.m                        Laden
 shop.def                      der Laden
 shop.def.dat                  dem Laden
+
+; === shops: the room they sell in, its two sides and their shelves (things.mon) =====
+; .place, .from and .to are the phrases said for "in the X", "from the X" and "to the X"
+; (NounPhrases.mgr's AT-PLACE, FROM-PLACE and TO-PLACE): a phrase, never a name of the kind.
+front-shop.m                  Verkaufsraum
+front-shop.def                der Verkaufsraum
+front-shop.def.dat            dem Verkaufsraum
+shop-passage.m                Ladengang
+shop-passage.def              der Ladengang
+shop-passage.def.dat          dem Ladengang
+public-side.f                 Kundenseite
+public-side.def               die Kundenseite
+public-side.def.dat           der Kundenseite
+behind-the-counter.m          Platz hinter der Theke
+behind-the-counter.def        der Platz hinter der Theke
+behind-the-counter.def.dat    dem Platz hinter der Theke
+shop-shelves.nt               Ladenregal
+shop-shelves.def              das Ladenregal
+shop-shelves.def.dat          dem Ladenregal
+public-side.place             auf der Kundenseite
+public-side.from              von der Kundenseite
+public-side.to                auf die Kundenseite
+behind-the-counter.place      hinter der Theke
+behind-the-counter.from       hinter der Theke
+behind-the-counter.to         hinter die Theke

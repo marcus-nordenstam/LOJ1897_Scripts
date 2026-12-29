@@ -264,6 +264,36 @@ $kind(KIND)
 :: realize-only
 .
 
+:FROM-PLACE
+
+"$room(KIND|/(worded from))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+"$room(KIND|/(worded from)) ของ $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded from))))
+.
+"$room(KIND|/(worded from)) ของ $shop(KIND|/(isa unit)) เลขที่ $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded from))))
+.
+"$room(KIND|/(worded from)) เลขที่ $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded from))))
+.
+
+:TO-PLACE
+
+"$room(KIND|/(worded to))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+"$room(KIND|/(worded to)) ของ $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded to))))
+.
+"$room(KIND|/(worded to)) ของ $shop(KIND|/(isa unit)) เลขที่ $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded to))))
+.
+"$room(KIND|/(worded to)) เลขที่ $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded to))))
+.
+
 :AT-PLACE
 
 "ที่ บ้าน"
@@ -271,6 +301,18 @@ $kind(KIND)
 .
 "ที่ ทำงาน"
 (o {?_I /pres workplace @o})
+.
+"$room(KIND|/(worded place))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
+.
+"$room(KIND|/(worded place)) ของ $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(room $room(KIND|/(worded place))))
+.
+"$room(KIND|/(worded place)) ของ $shop(KIND|/(isa unit)) เลขที่ $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND|/(worded place))))
+.
+"$room(KIND|/(worded place)) เลขที่ $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(worded place))))
 .
 "ใน $where(ADDRESS)"
 (addr $where(ADDRESS) /(room $room(KIND)))

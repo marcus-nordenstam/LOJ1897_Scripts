@@ -726,3 +726,28 @@ foyer.indef                   un vestíbulo
 shop.f                        tienda
 shop.def                      la tienda
 shop.indef                    una tienda
+
+; === shops: the room they sell in, its two sides and their shelves (things.mon) =====
+; .place, .from and .to are the phrases said for "in the X", "from the X" and "to the X"
+; (NounPhrases.mgr's AT-PLACE, FROM-PLACE and TO-PLACE): a phrase, never a name of the kind.
+front-shop.f                  sala de ventas
+front-shop.def                la sala de ventas
+front-shop.indef              una sala de ventas
+shop-passage.m                pasillo de la tienda
+shop-passage.def              el pasillo de la tienda
+shop-passage.indef            un pasillo de la tienda
+public-side.m                 lado del público
+public-side.def               el lado del público
+public-side.indef             un lado del público
+behind-the-counter.m          espacio detrás del mostrador
+behind-the-counter.def        el espacio detrás del mostrador
+behind-the-counter.indef      un espacio detrás del mostrador
+shop-shelves.f                estantería de la tienda
+shop-shelves.def              la estantería de la tienda
+shop-shelves.indef            una estantería de la tienda
+public-side.place             en el lado del público
+public-side.from              del lado del público
+public-side.to                hacia el lado del público
+behind-the-counter.place      detrás del mostrador
+behind-the-counter.from       de detrás del mostrador
+behind-the-counter.to         detrás del mostrador

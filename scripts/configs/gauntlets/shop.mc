@@ -22,10 +22,11 @@
   (setup-cast flat ?flat)
   (make-human ?flat lower male): ?tenant
   (setup-cast tenant ?tenant)
-  (head (spatial (head (env-entities rowhouse)) parts residential-unit /env)): ?keeper-home
+  (homes-outside ?building): ?homes
+  (nth 0 ?homes): ?keeper-home
   (make-human ?keeper-home middle male): ?keeper
   (setup-cast keeper ?keeper)
-  (head (spatial (nth 1 (env-entities rowhouse)) parts residential-unit /env)): ?customer-home
+  (nth 1 ?homes): ?customer-home
   (make-human ?customer-home middle male): ?customer
   (setup-cast customer ?customer)
   (initialize-minds)
@@ -33,6 +34,14 @@
   (relocate ?keeper (find-spot ?keeper /(on-floor-of ?front)))
   (relocate ?customer (find-spot ?customer /(on-floor-of ?front) /(near ?till)))
   (movement-teach ?customer ?shop))
+
+; The homes that have rooms to live in, but for those in ?building.
+(define-func homes-outside (?building)
+  (bind ?homes [])
+  (for-each ?home (env-entities residential-unit)
+    (if (and (neq (spatial ?home building /env) ?building) (not (empty (spatial ?home rooms /env))))
+        (then (bind ?homes (concat ?homes [?home])))))
+  ?homes)
 
 ; ?man knows he was a customer of a shift held at a place of kind ?kind.
 (define-func shop-was-customer (?man ?kind)

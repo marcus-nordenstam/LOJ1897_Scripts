@@ -278,3 +278,18 @@ back-office                   뒷방
 bar-room                      술청
 foyer                         현관
 shop                          가게
+
+; === shops: the room they sell in, its two sides and their shelves (things.mon) =====
+; .place, .from and .to are the phrases said for "in the X", "from the X" and "to the X"
+; (NounPhrases.mgr's AT-PLACE, FROM-PLACE and TO-PLACE): a phrase, never a name of the kind.
+front-shop                    매장
+shop-passage                  가게 통로
+public-side                   손님 자리
+behind-the-counter            계산대 안쪽
+shop-shelves                  진열대
+public-side.place             손님 쪽
+public-side.from              손님 쪽
+public-side.to                손님 쪽으로
+behind-the-counter.place      계산대 뒤
+behind-the-counter.from       계산대 뒤
+behind-the-counter.to         계산대 뒤로

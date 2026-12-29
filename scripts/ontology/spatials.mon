@@ -17,9 +17,11 @@
 ;                                engine never names a level. NOT used by `space`: a space
 ;                                is whatever directly contains the entity (see below).
 ;   (rung-role <role>)           a ladder rung, or a (first) child range, by COMPOSITION role
-;                                (enclosure|unit|room|compartment|fixture) instead of kind:
+;                                (enclosure|unit|room|area|compartment|fixture) instead of kind:
 ;                                the first node whose kind takes that role. A room range
-;                                looks inside the units of the whole it reads.
+;                                looks inside the units of the whole it reads. An area holds
+;                                nothing: what stands on it is in the room, and the area rung
+;                                is read by where it stands, @nothing in none.
 ;   (payload box|curve)          the finest rung: the entity's exact extent, a handle into the
 ;                                shared store of that shape. (spatial ?x bounds) yields the box
 ;                                as the mind last perceived it, (spatial ?road spline) the curve
@@ -106,6 +108,7 @@
 (.spatial-label bounds     (.store space) (.payload box))
 (.spatial-label spline     (.store space) (.payload curve))
 (.spatial-label space      (.store space))
+(.spatial-label area       (.store space) (.rung-role area))
 (.spatial-label building   (.store space) (.rung building) (.theme frequent))
 (.spatial-label enclosure  (.store space) (.rung-role enclosure))
 (.spatial-label unit       (.store space) (.rung-role unit))

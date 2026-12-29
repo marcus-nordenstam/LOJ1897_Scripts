@@ -244,6 +244,8 @@ verb treten      {go-to}  subj:subject  aus:place:OUT-OF~dat  :: colloquial unde
 verb biegen "ein"  {go-to}  subj:subject  in:target:ROUTE~acc  :: undenied realize-only
 verb gehen       {go-to}  subj:subject  obj:target:GOAL  :: undenied realize-only
 pred "gerade auf dem Weg"  {go-to}  subj:subject  -hinauf:place:ROUTE~acc  unsaid:target  :: going realize-only undenied
+verb kommen "hervor"  {go-to}  subj:subject  obj:place:FROM-PLACE  :: undenied
+verb gehen       {go-to}  subj:subject  obj:target:TO-PLACE  :: undenied
 verb gehen       {go-to}  subj:subject  obj:"nicht"  obj2:target:GOAL  :: denied realize-only
 
 ; Tasks: an act said in its own words, its target unsaid. Said only, as a deed's own entry reads it.

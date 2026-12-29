@@ -117,7 +117,7 @@
 (define-func placed-at (?held ?place)
   (bind ?at [])
   (for-each ?each ?held
-    (if (or (not (is-object ?place)) (eq (place-of ?each) ?place)) (then (bind ?at (concat ?at ?each)))))
+    (if (or (not (is-object ?place)) (same-place (place-of ?each) ?place)) (then (bind ?at (concat ?at ?each)))))
   ?at)
 
 ; (placed-apart ?held ?place) - the beliefs or content relations of ?held that, saying they are so, are placed

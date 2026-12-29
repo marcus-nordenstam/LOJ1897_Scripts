@@ -162,6 +162,11 @@ verb come    {go-to}  subj:subject  obj:"up"  obj2:place:ROUTE  unsaid:target  :
 verb come    {go-to}  subj:subject  obj:"out"  of:place:OUT-OF  :: realize-only
 verb step    {go-to}  subj:subject  obj:"out"  of:place:OUT-OF   :: realize-only colloquial
 verb emerge  {go-to}  subj:subject  from:place:OUT-OF            :: realize-only elaborated
+; Out of and into a place worded by its own phrases (kinds.mkind's .from and .to): "he came out from
+; behind the counter", "she went behind the counter at Smith's".
+verb come    {go-to}  subj:subject  obj:"out"  obj2:place:FROM-PLACE
+verb step    {go-to}  subj:subject  obj:"out"  obj2:place:FROM-PLACE   :: colloquial
+verb go      {go-to}  subj:subject  obj:target:TO-PLACE
 ; Where a man was, doing nobody said what: "I was at the Red Lion last night", "he was not on the
 ; cove path". Asked, it is where-was and was-at (Questions.mgr), which ask any episode of his there.
 pred ""      {be=_}          subj:subject  obj:place:AT-PLACE             :: unasked

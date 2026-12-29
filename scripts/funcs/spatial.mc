@@ -33,11 +33,27 @@
     (if (unsubstantial (tolerate (spatial ?room unit /env)))
         (then (observe ?room)))))
 
-; @self may go into ?room: it is no private space (a back office, a study), or it lies where he
-; lives or works.
+; @self may go into ?room, a room or an area: it is no private space (a back office, a study, behind the
+; counter), or it lies where he lives or works.
 (define-func free-to-enter (?room)
   (or (not (has-flag ?room private-space))
       (lives-or-works-in (place-holding ?room))))
+
+; The area of ?space he knows that @self is not free to enter - behind the counter, in a shop he does not
+; keep - which no spot he stands on is in; @nothing when none.
+(define-func closed-area (?space)
+  (bind ?closed @nothing)
+  (for-each ?area (spatial ?space parts area)
+    (if (not (free-to-enter ?area)) (then (bind ?closed ?area) (break))))
+  ?closed)
+
+; The room ?place is, or lies in when it is an area of one.
+(define-func room-of (?place)
+  (flip (and (is-object ?place) (is-a ?place area)) (spatial ?place space) ?place))
+
+; ?here and ?there are one place: the same, or parts of one room.
+(define-func same-place (?here ?there)
+  (eq (room-of ?here) (room-of ?there)))
 
 ; ?place, a building or a unit, is @self's home, holds it, or is where he works.
 (define-func lives-or-works-in (?place)
@@ -146,15 +162,16 @@
 (define-func what-stand-spot-in-reach (?ent)
   (spatial ?ent space): ?space
   (find-spot @self /(on-floor-of ?space) /(near ?ent) /(at-or-near @self)
-                       /(can-reach ?ent)): ?spot
+                       /(can-reach ?ent) /(outside (closed-area ?space))): ?spot
   (check (or (not (is-spot ?spot)) (= (spatial ?spot space) ?space)))
   ?spot)
 
 ; There is a stance within reach of ?ent, though others may hold every one: it can be stood at,
 ; crowd or no crowd.
 (define-func stand-spot-in-reach-exists (?ent)
-  (is-spot (find-spot @self /(on-floor-of (spatial ?ent space)) /(near ?ent) /(at-or-near @self)
-                      /(can-reach ?ent) /unclaimed)))
+  (spatial ?ent space): ?space
+  (is-spot (find-spot @self /(on-floor-of ?space) /(near ?ent) /(at-or-near @self)
+                      /(can-reach ?ent) /(outside (closed-area ?space)) /unclaimed)))
 
 ; ----------------------------------------------------------------------------
 ; seen-premises-at ?address - the building or unit @self has PERCEIVED at that address, or
