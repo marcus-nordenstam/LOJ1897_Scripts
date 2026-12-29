@@ -267,3 +267,41 @@ accident-death                Unfalltod
 accident-incident             Unfall
 apothecary-org.f              Apotheke
 sporting-occasion.f           Sportveranstaltung
+
+; The rooms of a building, and a shop in one.
+hallway.m                     Flur
+hallway.def                   der Flur
+hallway.def.dat               dem Flur
+staircase.nt                  Treppenhaus
+staircase.def                 das Treppenhaus
+staircase.def.dat             dem Treppenhaus
+kitchen.f                     Küche
+kitchen.def                   die Küche
+kitchen.def.dat               der Küche
+bedroom.nt                    Schlafzimmer
+bedroom.def                   das Schlafzimmer
+bedroom.def.dat               dem Schlafzimmer
+living-room.nt                Wohnzimmer
+living-room.def               das Wohnzimmer
+living-room.def.dat           dem Wohnzimmer
+dining-room.nt                Esszimmer
+dining-room.def               das Esszimmer
+dining-room.def.dat           dem Esszimmer
+study.nt                      Arbeitszimmer
+study.def                     das Arbeitszimmer
+study.def.dat                 dem Arbeitszimmer
+drawing-room.m                Salon
+drawing-room.def              der Salon
+drawing-room.def.dat          dem Salon
+back-office.nt                Hinterzimmer
+back-office.def               das Hinterzimmer
+back-office.def.dat           dem Hinterzimmer
+bar-room.f                    Schankstube
+bar-room.def                  die Schankstube
+bar-room.def.dat              der Schankstube
+foyer.f                       Eingangshalle
+foyer.def                     die Eingangshalle
+foyer.def.dat                 der Eingangshalle
+shop.m                        Laden
+shop.def                      der Laden
+shop.def.dat                  dem Laden

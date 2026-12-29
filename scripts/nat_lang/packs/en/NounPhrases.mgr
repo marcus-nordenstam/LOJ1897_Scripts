@@ -670,6 +670,120 @@ $person(NP)
 ?_third-s
 .
 
+; The floor of a building an address says, counted as the British do: the ground floor is 0 and the first
+; is the one above it. A place on the ground floor is said without it.
+:FLOOR
+
+"basement"
+-1
+.
+
+"cellar"
+-1
+:: parse-only
+.
+
+"ground floor"
+0
+:: parse-only
+.
+
+"first floor"
+1
+.
+
+"second floor"
+2
+.
+
+"third floor"
+3
+.
+
+"fourth floor"
+4
+.
+
+"fifth floor"
+5
+.
+
+"sixth floor"
+6
+.
+
+"seventh floor"
+7
+.
+
+"eighth floor"
+8
+.
+
+"ninth floor"
+9
+.
+
+"tenth floor"
+10
+.
+
+:ON-FLOOR
+
+"in the basement"
+-1
+.
+
+"in the cellar"
+-1
+:: parse-only
+.
+
+"on the ground floor"
+0
+:: parse-only
+.
+
+"on the first floor"
+1
+.
+
+"on the second floor"
+2
+.
+
+"on the third floor"
+3
+.
+
+"on the fourth floor"
+4
+.
+
+"on the fifth floor"
+5
+.
+
+"on the sixth floor"
+6
+.
+
+"on the seventh floor"
+7
+.
+
+"on the eighth floor"
+8
+.
+
+"on the ninth floor"
+9
+.
+
+"on the tenth floor"
+10
+.
+
 ; An address, taken apart by its parts (`(addr [$whole] /(<part> <$hole | @nothing>) ..)`): every address the
 ; realizer says is said here. A space's name is in its address: a town's in its town slot, the land's
 ; in its country slot, a road's in its street slot, a premises' in its place-name.
@@ -689,6 +803,14 @@ $person(NP)
 :: realize-only
 .
 
+"the $floor(FLOOR) $room(KIND|/(isa room))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+
+"the $floor(FLOOR) $room(KIND) at $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(floor $floor(FLOOR)) /(room $room(KIND)))
+.
+
 "the $room(KIND) at $name(PNAME)"
 (addr /(place-name $name(PNAME)) /(room $room(KIND)))
 .
@@ -697,32 +819,48 @@ $person(NP)
 (addr /(place-name $name(PNAME)) /(room @nothing))
 .
 
+"the $floor(FLOOR) $room(KIND) of the $shop(KIND|/(isa unit)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(floor $floor(FLOOR)) /(room $room(KIND)))
+.
+
 "the $room(KIND) of the $shop(KIND|/(isa unit)) at $number(NUM) $street(PNAME)"
 (addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room $room(KIND)))
+.
+
+"the $shop(KIND|/(isa unit)) $floor(ON-FLOOR) of $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(floor $floor(ON-FLOOR)) /(room @nothing))
 .
 
 "the $shop(KIND|/(isa unit)) at $number(NUM) $street(PNAME)"
 (addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(room @nothing))
 .
 
+"the $floor(FLOOR) $room(KIND) at $number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment $unit(PNAME)) /(floor $floor(FLOOR)) /(room $room(KIND)))
+.
+
 "the $room(KIND) at $number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
 (addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment $unit(PNAME)) /(room $room(KIND)))
 .
 
-"the $room(KIND) at $number(NUM) $street(PNAME) ++, floor $floor(NUM)"
-(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(floor $floor(NUM)) /(room $room(KIND)))
+"the $floor(FLOOR) $room(KIND|/(isa room)) at $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
 .
 
 "the $room(KIND|/(isa room)) at $number(NUM) $street(PNAME)"
-(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(floor @nothing) /(room $room(KIND|/(isa room))))
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(room $room(KIND|/(isa room))))
+.
+
+"$number(NUM) $street(PNAME) ++, apartment $unit(PNAME) ++, $floor(FLOOR)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment $unit(PNAME)) /(floor $floor(FLOOR)) /(room @nothing))
 .
 
 "$number(NUM) $street(PNAME) ++, apartment $unit(PNAME)"
 (addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment $unit(PNAME)) /(room @nothing))
 .
 
-"$number(NUM) $street(PNAME) ++, floor $floor(NUM)"
-(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(floor $floor(NUM)) /(room @nothing))
+"the $floor(FLOOR) of $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(apartment @nothing) /(unit @nothing) /(floor $floor(FLOOR)) /(room @nothing))
 .
 
 "$number(NUM) $street(PNAME)"

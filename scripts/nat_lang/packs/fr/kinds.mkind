@@ -373,3 +373,41 @@ table.f                       table
 chair.f                       chaise
 bed.m                         lit
 wardrobe.f                    armoire
+
+; The rooms of a building, and a shop in one.
+hallway.m                     couloir
+hallway.def                   le couloir
+hallway.indef                 un couloir
+staircase.m                   escalier
+staircase.def                 l'escalier
+staircase.indef               un escalier
+kitchen.f                     cuisine
+kitchen.def                   la cuisine
+kitchen.indef                 une cuisine
+bedroom.f                     chambre
+bedroom.def                   la chambre
+bedroom.indef                 une chambre
+living-room.m                 séjour
+living-room.def               le séjour
+living-room.indef             un séjour
+dining-room.f                 salle à manger
+dining-room.def               la salle à manger
+dining-room.indef             une salle à manger
+study.m                       bureau
+study.def                     le bureau
+study.indef                   un bureau
+drawing-room.m                salon
+drawing-room.def              le salon
+drawing-room.indef            un salon
+back-office.f                 arrière-boutique
+back-office.def               l'arrière-boutique
+back-office.indef             une arrière-boutique
+bar-room.f                    salle de bar
+bar-room.def                  la salle de bar
+bar-room.indef                une salle de bar
+foyer.m                       vestibule
+foyer.def                     le vestibule
+foyer.indef                   un vestibule
+shop.f                        boutique
+shop.def                      la boutique
+shop.indef                    une boutique

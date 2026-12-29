@@ -291,3 +291,17 @@ candle          蜡烛
 coin            硬币
 lunch           午餐
 umbrella        雨伞
+
+; The rooms of a building, and a shop in one.
+hallway                       走廊
+staircase                     楼梯
+kitchen                       厨房
+bedroom                       卧室
+living-room                   起居室
+dining-room                   餐厅
+study                         书房
+drawing-room                  客厅
+back-office                   里间办公室
+bar-room                      酒吧间
+foyer                         门厅
+shop                          店铺

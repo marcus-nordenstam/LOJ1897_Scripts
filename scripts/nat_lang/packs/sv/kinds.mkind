@@ -255,3 +255,29 @@ denunciation-letter.nt        angivelsebrev
 threat-letter.nt              hotbrev
 ferry-ticket.cg               färjebiljett
 arrest-warrant.cg             häktningsorder
+
+; The rooms of a building, and a shop in one.
+hallway.cg                    hall
+hallway.def                   hallen
+staircase.nt                  trapphus
+staircase.def                 trapphuset
+kitchen.nt                    kök
+kitchen.def                   köket
+bedroom.nt                    sovrum
+bedroom.def                   sovrummet
+living-room.nt                vardagsrum
+living-room.def               vardagsrummet
+dining-room.cg                matsal
+dining-room.def               matsalen
+study.nt                      arbetsrum
+study.def                     arbetsrummet
+drawing-room.cg               salong
+drawing-room.def              salongen
+back-office.nt                bakrum
+back-office.def               bakrummet
+bar-room.cg                   barsal
+bar-room.def                  barsalen
+foyer.cg                      foajé
+foyer.def                     foajén
+shop.cg                       butik
+shop.def                      butiken

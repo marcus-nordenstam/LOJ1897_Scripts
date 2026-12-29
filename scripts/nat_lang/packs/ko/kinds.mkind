@@ -264,3 +264,17 @@ threat-letter                 협박장
 ferry-ticket                  나룻배 표
 arrest-warrant                체포 영장
 pig-bristle                   돼지털
+
+; The rooms of a building, and a shop in one.
+hallway                       복도
+staircase                     계단
+kitchen                       부엌
+bedroom                       침실
+living-room                   거실
+dining-room                   식당
+study                         서재
+drawing-room                  응접실
+back-office                   뒷방
+bar-room                      술청
+foyer                         현관
+shop                          가게

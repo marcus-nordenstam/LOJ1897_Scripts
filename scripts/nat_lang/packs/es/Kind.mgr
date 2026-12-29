@@ -69,3 +69,18 @@ $kind(KIND)
 (o $kind(KIND))
 :: agree:f
 .
+
+; Things the speaker cannot name, each said by its kind (as en/Kind.mgr).
+:THING-PLUR
+"$kind(KIND|/(isa prop)|/(form indef))"
+$kind(KIND|/(isa prop))
+.
+"$kind(KIND|/(isa prop)|/(form indef)) y $kind(KIND|/(isa prop)|/(form indef))"
+$kind(KIND|/(isa prop)) and $kind(KIND|/(isa prop))
+.
+"$kind(KIND|/(isa prop)|/(form indef)) y $kind(KIND|/(isa prop)|/(form indef))"
+$kind(KIND|/(isa prop)) , and $kind(KIND|/(isa prop))
+.
+"$kind(KIND|/(isa prop)|/(form indef)) ++, $things(THING-PLUR)"
+$kind(KIND|/(isa prop)) , $things(THING-PLUR)
+.

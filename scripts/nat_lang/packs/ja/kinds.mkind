@@ -258,3 +258,17 @@ stable-finances               安定した暮らし
 gun-strap                     銃の負い革
 gaming                        賭博
 claret                        クラレット
+
+; The rooms of a building, and a shop in one.
+hallway                       廊下
+staircase                     階段
+kitchen                       台所
+bedroom                       寝室
+living-room                   居間
+dining-room                   食堂
+study                         書斎
+drawing-room                  応接間
+back-office                   奥の事務室
+bar-room                      酒場の広間
+foyer                         玄関
+shop                          店

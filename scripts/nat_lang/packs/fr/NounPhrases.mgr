@@ -174,6 +174,48 @@ $kind(KIND)
 (o {?_you /pres home @o})
 .
 
+; The floor an address says: 0 the ground floor, 1 the first above it. A
+; place on the ground floor is said without it.
+:FLOOR
+
+"du sous-sol"
+-1
+.
+"du rez-de-chaussée"
+0
+:: parse-only
+.
+"du premier étage"
+1
+.
+"du deuxième étage"
+2
+.
+"du troisième étage"
+3
+.
+"du quatrième étage"
+4
+.
+"du cinquième étage"
+5
+.
+"du sixième étage"
+6
+.
+"du septième étage"
+7
+.
+"du huitième étage"
+8
+.
+"du neuvième étage"
+9
+.
+"du dixième étage"
+10
+.
+
 :ADDRESS
 
 "$town(TOWN)"
@@ -182,6 +224,15 @@ $kind(KIND)
 "$street(PNAME)"
 (addr /(street $street(PNAME)) /(number @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
+.
+"$room(KIND|/(isa room)|/(form def)) $floor(FLOOR)"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+"$room(KIND|/(isa room)|/(form def)) $floor(FLOOR) de $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+"$shop(KIND|/(isa unit)|/(form def)) $floor(FLOOR) au $number(NUM) ++, $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(floor $floor(FLOOR)) /(room @nothing))
 .
 "$name(PNAME)"
 (addr /(place-name $name(PNAME)) /(room @nothing))

@@ -128,6 +128,48 @@ $kind(KIND)
 :: parse-only
 .
 
+; The floor an address says: 0 the ground floor, 1 the first above it. A
+; place on the ground floor is said without it.
+:FLOOR
+
+"del sótano"
+-1
+.
+"de la planta baja"
+0
+:: parse-only
+.
+"del primer piso"
+1
+.
+"del segundo piso"
+2
+.
+"del tercer piso"
+3
+.
+"del cuarto piso"
+4
+.
+"del quinto piso"
+5
+.
+"del sexto piso"
+6
+.
+"del séptimo piso"
+7
+.
+"del octavo piso"
+8
+.
+"del noveno piso"
+9
+.
+"del décimo piso"
+10
+.
+
 :ADDRESS
 
 "$town(TOWN)"
@@ -136,6 +178,15 @@ $kind(KIND)
 "$street(PNAME)"
 (addr /(street $street(PNAME)) /(number @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
+.
+"$room(KIND|/(isa room)|/(form def)) $floor(FLOOR)"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+"$room(KIND|/(isa room)|/(form def)) $floor(FLOOR) de $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+"$shop(KIND|/(isa unit)|/(form def)) $floor(FLOOR) de $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(floor $floor(FLOOR)) /(room @nothing))
 .
 "$name(PNAME)"
 (addr /(place-name $name(PNAME)) /(room @nothing))
@@ -234,8 +285,13 @@ $kind(KIND)
 "en el trabajo"
 (o {?_I /pres workplace @o})
 .
+"en $where(ADDRESS)"
+(addr $where(ADDRESS) /(room $room(KIND)))
+:: realize-only
+.
 "dentro de $where(ADDRESS)"
 (addr $where(ADDRESS) /(room $room(KIND)))
+:: parse-only
 .
 "en $where(ADDRESS)"
 (addr $where(ADDRESS) /(room @nothing))

@@ -35,14 +35,16 @@
   (and (is-object ?room) (or (is-a ?room building) (is-a ?room unit))))
 
 ; Where the walk in heads: the free spot nearest its middle once he sees it, else toward it,
-; claiming nothing.
+; claiming nothing. @nothing for a building or a unit: a door is the way into one, never a walk.
 (define-func enter-room-walk-spot (?room)
-  (flip (visible ?room) (claim (stand-spot-in ?room)) (travel-spot ?room)))
+  (cond (case (enter-room-enclosure ?room) @nothing)
+        (case (visible ?room) (claim (stand-spot-in ?room)))
+        (else (travel-spot ?room))))
 
 ; He walked toward ?room for this enter-room and still does not see it - the walk
 ; enter-room-walk-spot heads on when he does not.
 (define-func enter-room-walked-blind (?room ?enter-room)
-  (flip (visible ?room)
+  (flip (or (enter-room-enclosure ?room) (visible ?room))
         @false
         (substantial (any {@self WALK|RUN (travel-spot ?room) /succ /(caused-by ?enter-room)}))))
 

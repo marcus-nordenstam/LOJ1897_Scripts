@@ -6,3 +6,18 @@
 "พ่อแม่"                parent              .
 "ความสนใจ"              interest                .
 "ความสัมพันธ์"          relationship        .
+
+; Things the speaker cannot name, each said by its kind (as en/Kind.mgr).
+:THING-PLUR
+"$kind(KIND|/(isa prop))"
+$kind(KIND|/(isa prop))
+.
+"$kind(KIND|/(isa prop)) และ $kind(KIND|/(isa prop))"
+$kind(KIND|/(isa prop)) and $kind(KIND|/(isa prop))
+.
+"$kind(KIND|/(isa prop)) ++, และ $kind(KIND|/(isa prop))"
+$kind(KIND|/(isa prop)) , and $kind(KIND|/(isa prop))
+.
+"$kind(KIND|/(isa prop)) ++, $things(THING-PLUR)"
+$kind(KIND|/(isa prop)) , $things(THING-PLUR)
+.

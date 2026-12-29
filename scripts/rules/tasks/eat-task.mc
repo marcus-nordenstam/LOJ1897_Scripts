@@ -54,14 +54,18 @@
       (declare-utility (meal-utility ?meal))
       (stage
         (bind ?till (meal-till ?place))
-        (bind ?room (meal-larder-room ?place))
         (effects
-          (if (and (meal-unpaid ?meal ?place ?eat) (substantial ?till) (not (spatial @self can-reach ?till /env)))
-              (then
-                (if (not (spatial @self space ?room))
-                    (then (maintain-proposal {@self enter-room ?room}))
-                    (else (bind ?spot (claim (what-stand-spot-in-reach ?till)))
-                          (if (is-spot ?spot) (then (maintain-proposal {@self go-to ?spot on-spot})))))))))
+          (if (and (meal-unpaid ?meal ?place ?eat) (substantial ?till)
+                   (not (spatial @self can-reach ?till /env))
+                   (not (spatial @self space (meal-larder-room ?place))))
+              (then (maintain-proposal {@self enter-room (meal-larder-room ?place)})))))
+      (stage
+        (bind ?stance (flip (and (meal-unpaid ?meal ?place ?eat) (substantial ?till)
+                                 (not (spatial @self can-reach ?till /env)))
+                            (claim (what-stand-spot-in-reach ?till))
+                            @nothing))
+        (effects
+          (if (is-spot ?stance) (then (maintain-proposal {@self go-to ?stance on-spot})))))
       (stage
         (effects
           (if (and (meal-unpaid ?meal ?place ?eat) (unsubstantial (coin-pile-in-hand @self)))
@@ -76,14 +80,16 @@
         (role ?larder ^pile {?larder content-kind food} {?larder count >0}
                       (= (spatial ?larder space) (meal-larder-room ?place))
                       (select (policy first-match))
-          (bind ?room (meal-larder-room ?place))
           (effects
-            (if (not (spatial @self can-reach ?larder /env))
-                (then
-                  (if (not (spatial @self space ?room))
-                      (then (maintain-proposal {@self enter-room ?room}))
-                      (else (bind ?spot (claim (what-stand-spot-in-reach ?larder)))
-                            (if (is-spot ?spot) (then (maintain-proposal {@self go-to ?spot on-spot}))))))))))
+            (if (and (not (spatial @self can-reach ?larder /env))
+                     (not (spatial @self space (meal-larder-room ?place))))
+                (then (maintain-proposal {@self enter-room (meal-larder-room ?place)}))))))
+      (stage
+        (bind ?larder-stance (flip (spatial @self can-reach ?larder /env)
+                                   @nothing
+                                   (claim (what-stand-spot-in-reach ?larder))))
+        (effects
+          (if (is-spot ?larder-stance) (then (maintain-proposal {@self go-to ?larder-stance on-spot})))))
       (stage
         (effects
           (if (substantial (any {?larder count >0}))

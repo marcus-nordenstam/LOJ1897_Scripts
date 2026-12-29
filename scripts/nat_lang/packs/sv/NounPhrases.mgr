@@ -148,6 +148,48 @@ $kind(KIND)
 (o {?_you /pres home @o})
 .
 
+; The floor an address says: 0 the ground floor, 1 the first above it, said by the flights up to it. A
+; place on the ground floor is said without it.
+:FLOOR
+
+"i källaren"
+-1
+.
+"på bottenvåningen"
+0
+:: parse-only
+.
+"en trappa upp"
+1
+.
+"två trappor upp"
+2
+.
+"tre trappor upp"
+3
+.
+"fyra trappor upp"
+4
+.
+"fem trappor upp"
+5
+.
+"sex trappor upp"
+6
+.
+"sju trappor upp"
+7
+.
+"åtta trappor upp"
+8
+.
+"nio trappor upp"
+9
+.
+"tio trappor upp"
+10
+.
+
 :ADDRESS
 
 "$town(TOWN)"
@@ -156,6 +198,15 @@ $kind(KIND)
 "$street(PNAME)"
 (addr /(street $street(PNAME)) /(number @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
+.
+"$room(KIND|/(isa room)|/(form def)) $floor(FLOOR)"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+"$room(KIND|/(isa room)|/(form def)) $floor(FLOOR) på $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+"$shop(KIND|/(isa unit)|/(form def)) $floor(FLOOR) på $street(PNAME) $number(NUM)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(floor $floor(FLOOR)) /(room @nothing))
 .
 "$name(PNAME)"
 (addr /(place-name $name(PNAME)) /(room @nothing))

@@ -300,3 +300,17 @@ trench-coat                   เสื้อกันฝน
 pig-bristle                   ขนหมู
 cheese-smell                  กลิ่นเนยแข็ง
 gun-strap                     สายสะพายปืน
+
+; The rooms of a building, and a shop in one.
+hallway                       โถงทางเดิน
+staircase                     บันได
+kitchen                       ห้องครัว
+bedroom                       ห้องนอน
+living-room                   ห้องนั่งเล่น
+dining-room                   ห้องอาหาร
+study                         ห้องหนังสือ
+drawing-room                  ห้องรับแขก
+back-office                   ห้องทำงานด้านหลัง
+bar-room                      ห้องบาร์
+foyer                         โถงทางเข้า
+shop                          ร้าน

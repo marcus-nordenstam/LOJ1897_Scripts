@@ -688,3 +688,41 @@ stable-trajectory             estable
 struggling-finances           apurado
 struggling-finances.m         apurado
 struggling-finances.f         apurada
+
+; The rooms of a building, and a shop in one.
+hallway.m                     pasillo
+hallway.def                   el pasillo
+hallway.indef                 un pasillo
+staircase.f                   escalera
+staircase.def                 la escalera
+staircase.indef               una escalera
+kitchen.f                     cocina
+kitchen.def                   la cocina
+kitchen.indef                 una cocina
+bedroom.m                     dormitorio
+bedroom.def                   el dormitorio
+bedroom.indef                 un dormitorio
+living-room.f                 sala
+living-room.def               la sala
+living-room.indef             una sala
+dining-room.m                 comedor
+dining-room.def               el comedor
+dining-room.indef             un comedor
+study.m                       despacho
+study.def                     el despacho
+study.indef                   un despacho
+drawing-room.m                salón
+drawing-room.def              el salón
+drawing-room.indef            un salón
+back-office.f                 trastienda
+back-office.def               la trastienda
+back-office.indef             una trastienda
+bar-room.f                    taberna
+bar-room.def                  la taberna
+bar-room.indef                una taberna
+foyer.m                       vestíbulo
+foyer.def                     el vestíbulo
+foyer.indef                   un vestíbulo
+shop.f                        tienda
+shop.def                      la tienda
+shop.indef                    una tienda

@@ -171,6 +171,48 @@ $np(Q-NP)
 (o {?_you /pres home @o})
 .
 
+; The floor an address says: 0 the ground floor, 1 the first above it, the ground floor the first, as Koreans count. A
+; place on the ground floor is said without it.
+:FLOOR
+
+"지하층"
+-1
+.
+"일층"
+0
+:: parse-only
+.
+"이층"
+1
+.
+"삼층"
+2
+.
+"사층"
+3
+.
+"오층"
+4
+.
+"육층"
+5
+.
+"칠층"
+6
+.
+"팔층"
+7
+.
+"구층"
+8
+.
+"십층"
+9
+.
+"십일층"
+10
+.
+
 :ADDRESS
 
 "$town(TOWN)"
@@ -179,6 +221,15 @@ $np(Q-NP)
 "$street(PNAME)"
 (addr /(street $street(PNAME)) /(number @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
+.
+"$floor(FLOOR) $room(KIND|/(isa room))"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+"$name(PNAME) $floor(FLOOR) $room(KIND|/(isa room))"
+(addr /(place-name $name(PNAME)) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+"$street(PNAME) $number(NUM) 번지 $floor(FLOOR) $shop(KIND|/(isa unit))"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(floor $floor(FLOOR)) /(room @nothing))
 .
 "$name(PNAME)"
 (addr /(place-name $name(PNAME)) /(room @nothing))
@@ -277,7 +328,7 @@ $np(Q-NP)
 "일터에"
 (o {?_I /pres workplace @o})
 .
-"$where(ADDRESS) ++의 $room(KIND) ++에"
+"$where(ADDRESS) ++에"
 (addr $where(ADDRESS) /(room $room(KIND)))
 :: realize-only
 .

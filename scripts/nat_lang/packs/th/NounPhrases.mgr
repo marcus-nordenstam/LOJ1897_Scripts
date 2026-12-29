@@ -115,6 +115,48 @@ $kind(KIND)
 (o {?_you /pres home @o})
 .
 
+; The floor an address says: 0 the ground floor, 1 the first above it, the ground floor the first, as the Thai count. A
+; place on the ground floor is said without it.
+:FLOOR
+
+"ชั้น ใต้ดิน"
+-1
+.
+"ชั้น หนึ่ง"
+0
+:: parse-only
+.
+"ชั้น สอง"
+1
+.
+"ชั้น สาม"
+2
+.
+"ชั้น สี่"
+3
+.
+"ชั้น ห้า"
+4
+.
+"ชั้น หก"
+5
+.
+"ชั้น เจ็ด"
+6
+.
+"ชั้น แปด"
+7
+.
+"ชั้น เก้า"
+8
+.
+"ชั้น สิบ"
+9
+.
+"ชั้น สิบเอ็ด"
+10
+.
+
 :ADDRESS
 
 "$town(TOWN)"
@@ -123,6 +165,15 @@ $kind(KIND)
 "$street(PNAME)"
 (addr /(street $street(PNAME)) /(number @nothing) /(place-name @nothing) /(room @nothing))
 :: realize-only
+.
+"$room(KIND|/(isa room)) $floor(FLOOR)"
+(addr /(street @nothing) /(place-name @nothing) /(apartment @nothing) /(unit @nothing) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+"$room(KIND|/(isa room)) $floor(FLOOR) ของ $name(PNAME)"
+(addr /(place-name $name(PNAME)) /(floor $floor(FLOOR)) /(room $room(KIND|/(isa room))))
+.
+"$shop(KIND|/(isa unit)) $floor(FLOOR) เลขที่ $number(NUM) $street(PNAME)"
+(addr /(place-name @nothing) /(number $number(NUM)) /(street $street(PNAME)) /(unit $shop(KIND|/(isa unit))) /(floor $floor(FLOOR)) /(room @nothing))
 .
 "$name(PNAME)"
 (addr /(place-name $name(PNAME)) /(room @nothing))
