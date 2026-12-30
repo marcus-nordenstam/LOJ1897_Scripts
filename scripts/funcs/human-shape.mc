@@ -62,14 +62,13 @@
                                 ?sigma)))))
   ?deviation)
 
-; ?h of ?gender is ?cm tall and weighs ?kg, and looks it.
-(define-func set-size (?h ?gender ?cm ?kg)
-  (set-attr ?h height-cm ?cm)
-  (set-attr ?h weight-kg ?kg)
-  (weight-index ?cm ?kg): ?index
+; The words others see the size of ?h by.
+(define-func name-size (?h)
+  (attr ?h height-cm): ?cm
+  (weight-index ?cm (attr ?h weight-kg)): ?index
   (for-each-row size-odds
       /(gender ?g) /(short-below ?short) /(tall-from ?tall) /(thin-below ?thin) /(fat-from ?fat)
-    (if (eq ?g ?gender)
+    (if (eq ?g (attr ?h gender))
       (then
         (set-attr ?h height
           (cond (case (< ?cm ?short) short) (case (>= ?cm ?tall) tall) (else medium-height)))
@@ -89,19 +88,21 @@
     (if (eq ?g ?gender)
       (then
         (+ ?hm (* ?taller ?hs)): ?cm
-        (set-size ?h ?gender ?cm (weight-of-index ?cm (+ ?im (* ?fuller ?is))))))))
+        (set-attr ?h height-cm ?cm)
+        (set-attr ?h weight-kg (weight-of-index ?cm (+ ?im (* ?fuller ?is))))))))
 
-; (reshape ?h ?years) - deals ?h, ?years old, a shape of his sex, ancestry and size.
-(define-func reshape (?h ?years)
+; Gives ?h, whose sex, ancestry, size and birth-date are set, the body they make.
+(define-func embody (?h)
   (rng-stream shape)
+  (name-size ?h)
+  (age (attr ?h birth-date)): ?years
   (deal-shape ?h face-shape body-shape hand-shape (attr ?h gender) (attr ?h ancestry)
               (attr ?h height-cm) (attr ?h weight-kg)
               (clamp (/ (- /float ?years k-young-face-until-age) k-face-aging-years) 0.0 1.0)))
 
-(define-func seed-shape (?h ?gender ?years ?mother ?father)
+(define-func seed-build (?h ?gender ?mother ?father)
   (rng-stream shape)
   (set-attr ?h ancestry
     (inherit-trait ancestry @nothing (table-sample-weighted ancestry-dist value weight)
                    ?mother ?father))
-  (seed-size ?h ?gender ?mother ?father)
-  (reshape ?h ?years))
+  (seed-size ?h ?gender ?mother ?father))

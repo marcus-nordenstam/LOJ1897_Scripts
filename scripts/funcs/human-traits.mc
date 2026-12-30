@@ -246,9 +246,9 @@
 ; THE genetic layer: everything a human inherits or is dealt at the moment it
 ; exists. The one call every creation path makes - founder and immigrant with
 ; unsubstantial parents, newborn with both.
-(define-func seed-human-genetics (?h ?gender ?years ?mother ?father)
+(define-func seed-human-genetics (?h ?gender ?mother ?father)
   (seed-singular-traits ?h ?mother ?father)
-  (seed-shape ?h ?gender ?years ?mother ?father)
+  (seed-build ?h ?gender ?mother ?father)
   (seed-looks ?h ?gender)
   (seed-continuous-traits ?h ?gender ?mother ?father)
   (accentuate-traits ?h ?gender)

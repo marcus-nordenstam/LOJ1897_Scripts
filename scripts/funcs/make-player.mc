@@ -16,24 +16,13 @@
 ; he is taken for - is named HERE, where world terms belong.
 ; ----------------------------------------------------------------------------
 
-(include "human-traits.mc")
-(include "age.mc")
+(include "make-person.mc")
 
 (define-func humanize-player (?p ?female)
   (check ?p)
   (if ?p
     (then
-      (flip (= ?female 1) female male): ?gender
-      (bind ?class middle)
-      (table-sample-weighted nationality-dist value weight): ?nat
-      (set-attr ?p gender ?gender)
+      (make-person ?p (flip (= ?female 1) female male) middle
+                   (table-sample-weighted nationality-dist value weight) @nothing)
       (set-attr ?p game-role player)
-      (+ k-founder-age-min (random-int 0 (- k-founder-age-max k-founder-age-min))): ?age
-      (seed-human-genetics ?p ?gender ?age @nothing @nothing)
-      (seed-handwriting ?p ?class @nothing)
-      (seed-human-vitals ?p)
-      (set-attr ?p birth-date
-        (create-date (- (time year) ?age) (random-int 1 12) (random-int 1 28)))
-      (set-attr ?p name (sample-name ?gender ?nat ?class))
-      (start-aging ?p)
       ?p)))

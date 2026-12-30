@@ -1,18 +1,16 @@
 ; ----------------------------------------------------------------------------
-; make-human - mint ONE fully-specified NPC human housed in ?home, a unit: stand him on a free
-; standing spot of one of its rooms (stand-room), sample appearance / traits / name, and seed his
-; self-beliefs (home = ?home). Returns the created human; a unit with no spot free in any room is
-; an authoring error.
+; make-human-from - mint ONE fully-specified NPC human housed in ?home, a unit: stand him on a free
+; standing spot of one of its rooms (stand-room), make him the person ?character says and the rest
+; by chance (make-person.mc), and seed his self-beliefs (home = ?home). Returns the created human; a
+; unit with no spot free in any room is an authoring error.
 ;
-;   (make-human ?home ?class ?gender)
+;   (make-human-from ?home ?character)     ?character a table under tables/characters, or its rows
+;   (make-human ?home ?class ?gender)      a human of that class and gender, all else by chance
 ;
-; The gender is the CALLER's, not a roll made in here: a founder household needs one
-; of each, and a rule that rolled its own could not ask for that. A caller with no
-; stake in it draws (table-sample-weighted gender-dist value weight) and passes it.
+; The gender of make-human is the CALLER's: a founder household needs one of each.
 ; ----------------------------------------------------------------------------
 
-(include "human-traits.mc")
-(include "age.mc")
+(include "make-person.mc")
 (include "money.mc")
 
 ; (has-standing-spot ?room) - a body made now could stand somewhere on ?room's floor that no other
@@ -43,33 +41,30 @@
         (bind ?room (flip (substantial ?regular) ?regular (first-stand-room ?home-rooms @true)))))
   ?room)
 
-(define-func make-human (?home ?class ?gender)
+(define-func make-human-from (?home ?character)
   (stand-room ?home @nothing): ?room
   (check ?room)
   (if ?room
     (then
-      (table-sample-weighted nationality-dist value weight): ?nat
+      (given ?character gender (table-sample-weighted gender-dist value weight)): ?gender
+      (given ?character nationality (table-sample-weighted nationality-dist value weight)): ?nat
+      (bind ?class (given ?character class-situation @nothing))
+      (if (unsubstantial ?class)
+        (then (bind ?class (class-for-residence (spatial ?home building /env)))))
       (create-entity human ?room): ?h
       (check ?h)
       (if ?h
         (then
-          (set-attr ?h gender ?gender)
+          (make-person ?h ?gender ?class ?nat ?character)
           (set-attr ?h game-role nonplayer)
-          ; Parentless: both lineage args unsubstantial, so every trait is a fresh
-          ; draw on the population distribution (see human-traits.mc).
-          (+ k-founder-age-min (random-int 0 (- k-founder-age-max k-founder-age-min))): ?age
-          (seed-human-genetics ?h ?gender ?age @nothing @nothing)
-          (seed-handwriting ?h ?class @nothing)
-          (seed-human-vitals ?h)
           (seed-npc-habits ?h)
           (set-attr ?h parentless 1)
-          (set-attr ?h birth-date
-            (create-date (- (time year) ?age) (random-int 1 12) (random-int 1 28)))
-          (set-attr ?h name (sample-name ?gender ?nat ?class))
-          (start-aging ?h)
           (seed-carrying-cash-pile ?h)
           (seed-human-self-beliefs ?h ?class ?nat ?home)
           ?h)))))
+
+(define-func make-human (?home ?class ?gender)
+  (make-human-from ?home [[attr value] [class-situation ?class] [gender ?gender]]))
 
 ; ----------------------------------------------------------------------------
 ; seed-human-self-beliefs - the mental layer every human starts life holding: who

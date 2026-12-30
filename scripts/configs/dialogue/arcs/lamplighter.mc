@@ -29,11 +29,6 @@
 (define-func lamplighter-minutes-ago (?minutes)
   (- (time seconds) (seconds ?minutes min)))
 
-; How lame the killer's leg is: past k-limping-lameness, so he limps as Elias saw him.
-(define-const k-lamplighter-killer-lameness 0.5)
-(define-const k-lamplighter-killer-height-cm 184.0)
-(define-const k-lamplighter-killer-weight-kg 80.0)
-
 ; How many of the killer's prints the pickaxe carries.
 (define-const k-lamplighter-killer-prints 3)
 
@@ -73,14 +68,10 @@
   (+ (time seconds) (seconds ?days d)))
 
 ; (lamplighter-killer) - the man Elias saw come out of the passage, who killed there with the pickaxe:
-; Edwin Bowden, a real townsman, tall and limping as Elias saw him, at home in (lamplighter-killer-home).
+; Edwin Bowden (tables/characters/edwin-bowden.mc), a real townsman, at home in (lamplighter-killer-home).
 ; Elias's memory of him stays the stranger he glimpsed in the dim light.
 (define-func lamplighter-killer ()
-  (setup-cast killer (make-named-human (lamplighter-killer-home) male [n Edwin Bowden]))
-  (set-size (setup-cast killer) male k-lamplighter-killer-height-cm k-lamplighter-killer-weight-kg)
-  (reshape (setup-cast killer) (attr (setup-cast killer) age))
-  (set-attr (setup-cast killer) lameness k-lamplighter-killer-lameness)
-  (derive-gait (setup-cast killer)))
+  (setup-cast killer (make-human-from (lamplighter-killer-home) edwin-bowden)))
 
 ; (lamplighter-victim) - the man killed in the passage: a real townsman, at home in
 ; (lamplighter-victim-home), whom (lamplighter-dead) lays there dead.

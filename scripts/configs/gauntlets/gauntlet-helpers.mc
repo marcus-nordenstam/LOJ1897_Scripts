@@ -121,9 +121,7 @@
 
 ; (make-named-human ?home ?gender ?name) - a lower-class man of ?gender named ?name, living in ?home.
 (define-func make-named-human (?home ?gender ?name)
-  (make-human ?home lower ?gender): ?mnh-man
-  (set-attr ?mnh-man name ?name)
-  ?mnh-man)
+  (make-human-from ?home [[attr value] [class-situation lower] [gender ?gender] [name ?name]]))
 
 ; ?man holds a job at the business ?org-name, whose workplace is ?place, on shift all day every day: in
 ; his own mind, an org known by its name and workplace.
