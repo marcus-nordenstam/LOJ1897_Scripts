@@ -68,7 +68,7 @@
   (+ (time seconds) (seconds ?days d)))
 
 ; (lamplighter-killer) - the man Elias saw come out of the passage, who killed there with the pickaxe:
-; Edwin Bowden (tables/characters/edwin-bowden.mc), a real townsman, at home in (lamplighter-killer-home).
+; Edwin Bowden (tables/humans/edwin-bowden.mc), a real townsman, at home in (lamplighter-killer-home).
 ; Elias's memory of him stays the stranger he glimpsed in the dim light.
 (define-func lamplighter-killer ()
   (setup-cast killer (make-human-from (lamplighter-killer-home) edwin-bowden)))
@@ -201,7 +201,6 @@
 ; the killer a pig farmer, with an unsent letter to her in his home.
 (define-func lamplighter-cast ()
   (setup-cast lamplighter (make-named-human (lamplighter-home) male [n Elias Pirouet]))
-  (setup-spawn-file (setup-cast lamplighter) "Lamplighter_3.gr-spawn")
   (lamplighter-killer)
   (lamplighter-victim)
   (lamplighter-former-fiancee)
@@ -567,7 +566,7 @@
 
 ; (lamplighter-player-by ?man) - the player beside ?man, a detective as he has already told him; the player.
 (define-func lamplighter-player-by (?man)
-  (make-player ?man male): ?lpby-player
+  (make-player ?man player-detective): ?lpby-player
   (introduced-as ?man ?lpby-player detective)
   ?lpby-player)
 
@@ -630,7 +629,6 @@
 (define-func lamplighter-acquaintance-corner-setup ()
   (lamplighter-acquaintance-setup)
   (lamplighter-player-beside): ?lac-player
-  (setup-spawn-file ?lac-player "1_NewDetective.gr-spawn")
   (lamplighter-at-corner)
   (face-toward ?lac-player (setup-cast lamplighter)))
 

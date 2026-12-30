@@ -103,5 +103,5 @@
   (stand-in-street (setup-cast scapegoat) pub-building)
   (stand-before-home (setup-cast quarryman-wife))
   (stand-before-home (setup-cast witness))
-  (make-player (setup-cast quarryman) male): ?a11p-player
+  (make-player (setup-cast quarryman) player-detective): ?a11p-player
   (introduced-as (setup-cast quarryman) ?a11p-player constable))

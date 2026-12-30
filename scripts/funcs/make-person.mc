@@ -1,10 +1,11 @@
 ; ----------------------------------------------------------------------------
 ; make-person - what makes a bare human entity a person: what his character table says of him, and
-; everything else by chance. A character is one define-table under tables/characters,
+; everything else by chance. A character is one define-table under tables/humans,
 ;
 ;   (define-table <character> (fields attr value) (record name [n ..]) (record height-cm 184.0) ..)
 ;
-; with a row for each attr he is designed with. Four rows are no plain attr: age, his years;
+; with a row for each attr he is designed with; GRYM's Editor writes the rows of his size, shape and looks and
+; leaves the others as they are. Four rows are no plain attr: age, his years;
 ; class-situation and nationality, which he believes of himself; and wear, his outfit, one
 ; define-table under tables/outfits, innermost first:
 ;
@@ -13,6 +14,7 @@
 
 (include "human-traits.mc")
 (include "human-shape.mc")
+(include "person-looks.mc")
 (include "age.mc")
 (include "hands.mc")
 
@@ -88,7 +90,11 @@
   (if (unsubstantial (given ?character name @nothing))
     (then (set-attr ?h name (sample-name ?gender ?nationality ?class))))
   (give-attrs ?h ?character)
+  (if (unsubstantial (given ?character ancestry @nothing))
+    (then (take-ancestry-of-skin ?h)))
+  (name-looks ?h ?character)
   (embody ?h)
   (start-aging ?h)
   (give-attrs ?h ?character)
+  (name-looks ?h ?character)
   (dress ?h (given ?character wear @nothing)))

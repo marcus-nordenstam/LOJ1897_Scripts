@@ -15,6 +15,8 @@
 ; created, and once more at creation so nobody waits a year for their first band.
 ; ----------------------------------------------------------------------------
 
+(include "person-looks.mc")
+
 ; age-bands - the perceptible age ladder, as authored data.
 ;
 ; A man reads his own age as a number; of others he holds only the PERCEIVED
@@ -81,6 +83,7 @@
   (refresh-age ?h)
   ; A man first stamped past middle age has thinned through the years before this one.
   (thin-hair ?h (- (attr ?h age) (from-age middle-aged) 1))
+  (choose-looks ?h)
   (attr ?h birth-date): ?bd
   (register-annual-func (month ?bd) (day ?bd) refresh-age ?h))
 
@@ -106,7 +109,9 @@
         (repeat (max 0 ?years)
           (bind ?amount (thinned-hair ?amount)))
         (if (not (eq ?amount ?was))
-            (then (set-attr ?h hair (refine-qualities ?hair (compose-qualities head-hair ?amount))))))))
+            (then
+              (set-attr ?h hair (refine-qualities ?hair (compose-qualities head-hair ?amount)))
+              (choose-hair ?h))))))
 
 ; Facial hair of ?kind as he grows it: his head hair's colour, trimmed, bushy or waxed.
 (define-func grown-facial-hair (?h ?kind)
@@ -122,7 +127,9 @@
   (if (and (eq (attr ?h gender) male)
            (>= ?years (from-age young-adult))
            (unsubstantial (attr ?h facial-hair)))
-      (then (set-attr ?h facial-hair (grown-facial-hair ?h (table-sample-weighted facial-hair-dist value weight)))))
+      (then
+        (set-attr ?h facial-hair (grown-facial-hair ?h (table-sample-weighted facial-hair-dist value weight)))
+        (choose-beard ?h)))
   (if (>= ?years (from-age middle-aged))
       (then (thin-hair ?h 1)))
   (derive-gait ?h))

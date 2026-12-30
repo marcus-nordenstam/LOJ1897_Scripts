@@ -24,10 +24,6 @@
 ; the town stays as varied as it was.
 (define-const k-child-size-sigma 0.9)
 
-; The years a face looks its youngest until, and those over which it grows old.
-(define-const k-young-face-until-age 20.0)
-(define-const k-face-aging-years 50.0)
-
 (define-const k-cm-per-metre 100.0)
 
 (define-func weight-index (?cm ?kg)
@@ -91,14 +87,20 @@
         (set-attr ?h height-cm ?cm)
         (set-attr ?h weight-kg (weight-of-index ?cm (+ ?im (* ?fuller ?is))))))))
 
+; How old a face of ?years looks, 0 its youngest to 1 its oldest.
+(define-func face-oldness (?years)
+  (bind ?oldness 0.0)
+  (for-each-row face-years /(young-until ?young) /(aging ?aging)
+    (bind ?oldness (clamp (/ (- /float ?years ?young) ?aging) 0.0 1.0)))
+  ?oldness)
+
 ; Gives ?h, whose sex, ancestry, size and birth-date are set, the body they make.
 (define-func embody (?h)
   (rng-stream shape)
   (name-size ?h)
-  (age (attr ?h birth-date)): ?years
   (deal-shape ?h face-shape body-shape hand-shape (attr ?h gender) (attr ?h ancestry)
               (attr ?h height-cm) (attr ?h weight-kg)
-              (clamp (/ (- /float ?years k-young-face-until-age) k-face-aging-years) 0.0 1.0)))
+              (face-oldness (age (attr ?h birth-date)))))
 
 (define-func seed-build (?h ?gender ?mother ?father)
   (rng-stream shape)

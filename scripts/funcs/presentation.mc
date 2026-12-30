@@ -1,73 +1,8 @@
 ; ----------------------------------------------------------------------------
-; presentation.mc - what a man LOOKS like, answered by the world rather than by
-; the engine.
-;
-; GrymEngine owns the .gr-spawn assets; which of them a given person wears is a fact
-; about him - his sex and his standing - and so it is content. The host asks
-; through mx_call and loads whatever comes back; it needs to know no label, no
-; band and no table.
+; presentation.mc - what the host shows of the world and cannot tell for itself, answered by the
+; world: it asks through its hooks and shows whatever comes back, knowing no label, no band and no
+; table. What a person looks like is funcs/person-looks.mc.
 ; ----------------------------------------------------------------------------
-
-; npc-default-spawns - default character appearance for hsim-created NPCs.
-;
-; hsim-created NPCs (the murder victim / body, townsfolk, anyone the player
-; walks up to) carry NO authored presentation. This table picks the default
-; character .gr-spawn each one renders as, by gender + class-situation.
-;
-; Read by (npc-spawn-file ?who) in funcs/presentation.mc, which the host calls
-; through mx_call. The .gr-spawn files are GrymEngine assets, but WHICH one a given
-; man wears is a fact about him, so the choosing is content and lives here.
-;
-;   gender - matches the NPC's `gender` attr.
-;   class  - matches the NPC's `class-situation` self-belief band.
-;   file   - resolves against the project Content/Spawn directory.
-;
-; `any` is a CONVENTION, not a matcher wildcard: (table-match ..) compares cells
-; literally, so a row's `any` matches only a filter that asks for `any`, which is
-; what the catch-all query in (npc-spawn-file ?who) does after the exact query
-; misses. A kind filter never matches an `any` cell. Rows are tried
-; top-to-bottom; the FIRST whose every filter matches wins.
-;
-; (Age / role refinement can be added later as extra fields; a reader that does
-; not know a field ignores it, so adding one is additive.)
-(define-table npc-default-spawns
-  (fields gender class file)
-
-  ; -- female (only FM_LowClass / FM_MidClass spawns exist; upper borrows MidClass) --
-  (record female upper  "FM_MidClass_01.gr-spawn")
-  (record female middle "FM_MidClass_02.gr-spawn")
-  (record female lower  "FM_LowClass_01.gr-spawn")
-  (record female any                        "FM_LowClass_01.gr-spawn")
-
-  ; -- male --
-  (record male   upper  "Male_Medium_UpperClass_01.gr-spawn")
-  (record male   middle "Male_Medium_MiddleClass_01.gr-spawn")
-  (record male   lower  "Male_Medium_WorkingClass_01.gr-spawn")
-  (record male   any                        "Male_Medium_WorkingClass_01.gr-spawn"))
-
-; (npc-spawn-file ?who) - the character .gr-spawn ?who renders as: the one a setup
-; dressed him in with (setup-spawn-file ?who "<name>.gr-spawn"), else by gender and
-; class-situation, off the npc-default-spawns table. The rows are tried specific
-; first and then the per-gender `any` catch-all, which is what a man with no
-; settled standing falls back to - a newborn, or one the classifiers have not
-; reached yet.
-;
-; Gender is an ATTR (it is on the body, and anyone can see it). Class-situation is
-; a SELF-BELIEF (it is what he takes himself to be), so it is read from inside his
-; own mind - which is also why the attr read comes first, before the mind is
-; entered.
-(define-func /spawn-body npc-spawn-file (?who)
-  (attr ?who gender): ?g
-  (enter-mind ?who)
-  (bind ?class @nothing)
-  (if {@self class-situation ?band}
-      (then (bind ?class ?band)))
-  (exit-mind)
-  (bind ?pinned (setup-spawn-file ?who))
-  (cond (case (substantial ?pinned) ?pinned)
-        (case (table-match npc-default-spawns gender ?g class ?class file ?exact) ?exact)
-        (case (table-match npc-default-spawns gender ?g class any file ?catch-all) ?catch-all)
-        (else @nothing)))
 
 ; How far a man's lips and jaw commit to each viseme as he speaks, 1 for an average speaker: the host
 ; asks once as it presents him, and whatever he does not hold leaves the dial at an average speaker's.

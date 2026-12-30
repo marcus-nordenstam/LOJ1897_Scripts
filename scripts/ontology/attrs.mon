@@ -108,6 +108,15 @@
 (.attr face-shape (.entity ^human) (.type float array 138) (.range -20 20) (.flags imperceptible))
 (.attr body-shape (.entity ^human) (.type float array 88) (.range -20 20) (.flags imperceptible))
 (.attr hand-shape (.entity ^human) (.type float array 8) (.range -20 20) (.flags imperceptible))
+; What the renderer shows of him, by its own names, "none" for nothing there: designed, or chosen when he is
+; made to fit his hair, beard, eyes, ancestry and age (funcs/person-looks.mc), and kept from then on. lash-style is how long, thick and dense his lashes are, each 1 as made.
+(.attr skin-look (.entity ^human) (.type str) (.flags imperceptible))
+(.attr eye-look (.entity ^human) (.type str) (.flags imperceptible))
+(.attr hair-look (.entity ^human) (.type str) (.flags imperceptible))
+(.attr hair-color-look (.entity ^human) (.type str) (.flags imperceptible))
+(.attr beard-look (.entity ^human) (.type str) (.flags imperceptible))
+(.attr lash-look (.entity ^human) (.type str) (.flags imperceptible))
+(.attr lash-style (.entity ^human) (.type float array 3) (.range 0 3) (.flags imperceptible))
 ; His head hair, his facial hair, his eyes and a nose worth noting, each one descriptor of the feature
 ; (funcs/human-traits.mc, funcs/looks.mc): how far a look takes in each value is declared on the
 ; feature's kind (things.mon). An ordinary nose is unassigned, so nobody notes it. Each is (seen-on) the

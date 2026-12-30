@@ -49,7 +49,7 @@
 ; told him, beside him.
 (define-func feelings-player-beside (?man)
   (stand-in-public ?man)
-  (make-player ?man male): ?fp-player
+  (make-player ?man player-detective): ?fp-player
   (introduced-as ?man ?fp-player constable)
   ?fp-player)
 
