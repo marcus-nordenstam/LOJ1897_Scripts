@@ -68,7 +68,7 @@
   (+ (time seconds) (seconds ?days d)))
 
 ; (lamplighter-killer) - the man Elias saw come out of the passage, who killed there with the pickaxe:
-; Edwin Bowden (tables/humans/edwin-bowden.mc), a real townsman, at home in (lamplighter-killer-home).
+; Edwin Bowden (human-tables/edwin-bowden.mc), a real townsman, at home in (lamplighter-killer-home).
 ; Elias's memory of him stays the stranger he glimpsed in the dim light.
 (define-func lamplighter-killer ()
   (setup-cast killer (make-human-from (lamplighter-killer-home) edwin-bowden)))

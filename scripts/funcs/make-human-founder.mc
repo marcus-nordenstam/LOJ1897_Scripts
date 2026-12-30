@@ -4,7 +4,7 @@
 ; by chance (make-person.mc), and seed his self-beliefs (home = ?home). Returns the created human; a
 ; unit with no spot free in any room is an authoring error.
 ;
-;   (make-human-from ?home ?character)     ?character a table under tables/humans, or its rows
+;   (make-human-from ?home ?character)     ?character a table of the human-tables folder, or its rows
 ;   (make-human ?home ?class ?gender)      a human of that class and gender, all else by chance
 ;
 ; The gender of make-human is the CALLER's: a founder household needs one of each.

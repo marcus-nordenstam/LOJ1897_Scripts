@@ -1,6 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; make-person - what makes a bare human entity a person: what his character table says of him, and
-; everything else by chance. A character is one define-table under tables/humans,
+; everything else by chance. A character is one define-table in the content folder Merlin/human-tables,
 ;
 ;   (define-table <character> (fields attr value) (record name [n ..]) (record height-cm 184.0) ..)
 ;
