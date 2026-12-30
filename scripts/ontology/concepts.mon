@@ -1193,6 +1193,8 @@
       (.. thin medium-girth fat))
     (height (.persistence fixed)
       (.. short medium-height tall))
+    (ancestry (.persistence fixed)
+      (.. european african asian middle-eastern))
     ; How a man moves, each manner named for its cause: limping is a lame leg (born so, or
     ; later a leg injury), shuffling age, drunken-stagger drink.
     (gait

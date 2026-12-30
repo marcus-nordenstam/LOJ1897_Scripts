@@ -100,6 +100,14 @@
 (.attr appearance (.entity ^human) (.per obs) (.flags auto-percept keeps-history) (.noted-within 20) (.seen-on face) (.describe-in looks) (.tar @excl))
 (.attr height (.entity ^human) (.per obs) (.flags auto-percept) (.noted-within 60) (.describe-in looks) (.tar @excl))
 (.attr girth (.entity ^human) (.per obs) (.flags auto-percept) (.noted-within 60) (.describe-in looks) (.tar @excl))
+; His size grown, and the shape of him: dealt at birth (funcs/human-shape.mc). height and girth are how
+; others see the size. The shapes are the weights the renderer builds him from, tables/person-odds.mc.
+(.attr height-cm (.entity ^human) (.type float) (.range 120 230) (.flags imperceptible))
+(.attr weight-kg (.entity ^human) (.type float) (.range 30 250) (.flags imperceptible))
+(.attr ancestry (.entity ^human) (.flags imperceptible))
+(.attr face-shape (.entity ^human) (.type float array 138) (.range -20 20) (.flags imperceptible))
+(.attr body-shape (.entity ^human) (.type float array 88) (.range -20 20) (.flags imperceptible))
+(.attr hand-shape (.entity ^human) (.type float array 8) (.range -20 20) (.flags imperceptible))
 ; His head hair, his facial hair, his eyes and a nose worth noting, each one descriptor of the feature
 ; (funcs/human-traits.mc, funcs/looks.mc): how far a look takes in each value is declared on the
 ; feature's kind (things.mon). An ordinary nose is unassigned, so nobody notes it. Each is (seen-on) the

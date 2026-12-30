@@ -52,7 +52,7 @@
     (check (substantial ?baby))
     (set-attr ?baby gender ?gender)
     (set-attr ?baby game-role nonplayer)
-    (seed-human-genetics ?baby ?gender @self ?father)
+    (seed-human-genetics ?baby ?gender 0 @self ?father)
     (seed-handwriting ?baby @nothing @self)
     (seed-npc-habits ?baby)
     (set-attr ?baby parentless 0)

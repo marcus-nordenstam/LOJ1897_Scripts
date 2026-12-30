@@ -57,18 +57,6 @@
   (record auburn-haired 1)
   (record red-haired    1))
 
-(define-table height-dist
-  (fields value weight)
-  (record short  1)
-  (record medium-height 4)
-  (record tall   1))
-
-(define-table girth-dist
-  (fields value weight)
-  (record thin   1)
-  (record medium-girth 4)
-  (record fat    2))
-
 ; The school a hand is taught in follows the schooling a class buys.
 (define-table handwriting-upper-dist
   (fields value weight)
@@ -135,7 +123,7 @@
   (cond (case (substantial ?value-kind) (qualities-value (attr ?parent ?trait) ?value-kind))
         (else (attr ?parent ?trait))))
 
-; One SINGULAR kind-typed trait (appearance, girth, height, hair colour, eye colour).
+; One SINGULAR kind-typed trait (appearance, ancestry, hair colour, eye colour).
 ; A child takes its mother's, its father's, or a fresh draw, at even odds; a parentless
 ; human always takes the draw. ?value-kind names the kind a descriptor trait's parents
 ; pass on (@nothing for a kind attr). ?sampled is the caller's draw from that trait's
@@ -246,12 +234,6 @@
   (set-attr ?h appearance
     (inherit-trait appearance @nothing (table-sample-weighted appearance-dist value weight)
                    ?mother ?father))
-  (set-attr ?h girth
-    (inherit-trait girth @nothing (table-sample-weighted girth-dist value weight)
-                   ?mother ?father))
-  (set-attr ?h height
-    (inherit-trait height @nothing (table-sample-weighted height-dist value weight)
-                   ?mother ?father))
   (set-attr ?h hair
     (compose-qualities head-hair
       (inherit-trait hair hair-color (table-sample-weighted hair-color-dist value weight)
@@ -264,8 +246,9 @@
 ; THE genetic layer: everything a human inherits or is dealt at the moment it
 ; exists. The one call every creation path makes - founder and immigrant with
 ; unsubstantial parents, newborn with both.
-(define-func seed-human-genetics (?h ?gender ?mother ?father)
+(define-func seed-human-genetics (?h ?gender ?years ?mother ?father)
   (seed-singular-traits ?h ?mother ?father)
+  (seed-shape ?h ?gender ?years ?mother ?father)
   (seed-looks ?h ?gender)
   (seed-continuous-traits ?h ?gender ?mother ?father)
   (accentuate-traits ?h ?gender)

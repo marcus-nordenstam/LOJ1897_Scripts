@@ -28,10 +28,10 @@
       (table-sample-weighted nationality-dist value weight): ?nat
       (set-attr ?p gender ?gender)
       (set-attr ?p game-role player)
-      (seed-human-genetics ?p ?gender @nothing @nothing)
+      (+ k-founder-age-min (random-int 0 (- k-founder-age-max k-founder-age-min))): ?age
+      (seed-human-genetics ?p ?gender ?age @nothing @nothing)
       (seed-handwriting ?p ?class @nothing)
       (seed-human-vitals ?p)
-      (+ k-founder-age-min (random-int 0 (- k-founder-age-max k-founder-age-min))): ?age
       (set-attr ?p birth-date
         (create-date (- (time year) ?age) (random-int 1 12) (random-int 1 28)))
       (set-attr ?p name (sample-name ?gender ?nat ?class))

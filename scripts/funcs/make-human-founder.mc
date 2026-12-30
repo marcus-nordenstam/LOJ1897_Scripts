@@ -57,12 +57,12 @@
           (set-attr ?h game-role nonplayer)
           ; Parentless: both lineage args unsubstantial, so every trait is a fresh
           ; draw on the population distribution (see human-traits.mc).
-          (seed-human-genetics ?h ?gender @nothing @nothing)
+          (+ k-founder-age-min (random-int 0 (- k-founder-age-max k-founder-age-min))): ?age
+          (seed-human-genetics ?h ?gender ?age @nothing @nothing)
           (seed-handwriting ?h ?class @nothing)
           (seed-human-vitals ?h)
           (seed-npc-habits ?h)
           (set-attr ?h parentless 1)
-          (+ k-founder-age-min (random-int 0 (- k-founder-age-max k-founder-age-min))): ?age
           (set-attr ?h birth-date
             (create-date (- (time year) ?age) (random-int 1 12) (random-int 1 28)))
           (set-attr ?h name (sample-name ?gender ?nat ?class))
