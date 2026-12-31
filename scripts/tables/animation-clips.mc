@@ -18,4 +18,4 @@
   (record "right-lantern-hold"    "Right_Lantern_Hold.gr-anim"             _)
   (record "male-death"            "Male_Death_Pose.gr-anim"                lying)
   (record "female-death"          "Female_Death_Pose.gr-anim"              lying)
-  (record "stabbed-in-back-death" "MM_Pose_Death_StabbedInBack_01.gr-anim" lying))
+  (record "stabbed-in-back-death" "Male_Pose_Death_StabbedInBack_01.gr-anim" lying))
