@@ -220,11 +220,11 @@
 ; How far off Bond Street's carriageway a man stands to be on it.
 (define-const k-lamplighter-on-street-m 0.0)
 
-; (lamplighter-way ?kind ?address) - the scene's way of ?kind at ?address.
+; (lamplighter-way ?kind ?address) - the scene's way of ?kind at ?address, whatever town and country it is in.
 (define-func lamplighter-way (?kind ?address)
   (bind ?lw-found @nothing)
   (for-each ?lw-way (env-entities ?kind)
-    (if (eq (attr ?lw-way address) ?address) (then (bind ?lw-found ?lw-way))))
+    (if (eq (addr (attr ?lw-way address) /(town @nothing) /(country @nothing)) ?address) (then (bind ?lw-found ?lw-way))))
   (check (substantial ?lw-found))
   ?lw-found)
 
