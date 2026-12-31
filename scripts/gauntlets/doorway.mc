@@ -37,7 +37,7 @@
   (exit-mind))
 
 (define-setup doorway
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   inhibit errands want-drink-driver idle-go-home-driver sleep-driver want-work get-acquainted-driver
   make doorway-startup)

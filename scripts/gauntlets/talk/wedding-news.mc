@@ -167,7 +167,7 @@
   (expect (not (wedding-news-went ?estranged ?daughter)) "wedding-news: the elder son went to her"))
 
 (define-setup wedding-news
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented finder
   inhibit feel-charitable-driver want-worship-driver plan-occasion-driver want-read-mail-driver

@@ -303,7 +303,7 @@
       (then (expect (presented-lod ?outbid) "outbid: not presented under the real clock"))))
 
 (define-setup handling
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented outbid
   inhibit errands idle-go-home-driver get-acquainted-driver want-work

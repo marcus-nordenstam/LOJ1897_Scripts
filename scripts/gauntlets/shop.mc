@@ -66,7 +66,7 @@
   (expect (not (shop-was-customer ?tenant physical-object)) "tenant: a customer at home"))
 
 (define-setup shop
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   inhibit errands idle-go-home-driver get-acquainted-driver want-drink-driver want-work
   make shop-startup)

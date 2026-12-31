@@ -110,7 +110,7 @@
           "street: the man who hailed never took his place"))
 
 (define-setup places
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented door-caller
   inhibit errands idle-go-home-driver get-acquainted-driver want-drink-driver want-work

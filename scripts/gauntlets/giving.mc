@@ -66,7 +66,7 @@
       (then (expect (presented-lod ?thanker) "thanked: not presented under the real clock"))))
 
 (define-setup giving
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented thanker
   inhibit errands idle-go-home-driver get-acquainted-driver want-work

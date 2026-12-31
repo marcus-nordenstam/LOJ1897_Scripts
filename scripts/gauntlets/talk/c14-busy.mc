@@ -14,7 +14,7 @@
 ; would send her on to the church's board among them - and the household's table too, so the lodger
 ; does not sit at it beside her: what is judged is the busy cook.
 (define-setup c14
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-19-06"
   presented cook
   inhibit errands household-table-driver want-drink-driver get-acquainted-driver want-work

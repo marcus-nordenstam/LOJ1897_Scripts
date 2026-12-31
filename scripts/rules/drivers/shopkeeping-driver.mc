@@ -13,7 +13,7 @@
     (role ?job {@self job ?job}
       (role ?org {?job org ?org}
         (role ?wp {?org workplace ?wp}
-          (belief (is-a ?wp shop))
+          (belief (is-a ?wp shop) (is-a ?org business))
           (bind ?last-stocktake (last-of <{@self STOCKTAKE /succ /ever}>:@o))
           (when (>= (days-since ?last-stocktake) 1))
           (declare-utility duty)
@@ -28,6 +28,6 @@
           (role -?coins ^pile <of-coin ?coins>
                             (within-space ?coins ?wp)
                             (unknown (spatial ?coins gripped-by)))
-          (belief (is-a ?wp shop))
+          (belief (is-a ?wp shop) (is-a ?org business))
           (declare-utility duty)
           (effects (maintain-proposal {@self open-till ?wp})))))))

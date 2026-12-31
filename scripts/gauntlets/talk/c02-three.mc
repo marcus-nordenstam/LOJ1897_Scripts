@@ -16,7 +16,7 @@
 ; send her on too: what is judged is the talk. A man in a talk hails nobody from inside it, so a talk the
 ; men open between themselves first keeps them from her.
 (define-setup c02
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-19-06"
   presented first
   inhibit errands set-mealtimes-driver household-table-driver want-drink-driver get-acquainted-driver

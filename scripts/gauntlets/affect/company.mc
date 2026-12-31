@@ -138,6 +138,6 @@
 ; Nothing is inhibited: the four pairs live their six months as the town does, the pubs, the church and
 ; the job board included.
 (define-setup company
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   make company-startup)

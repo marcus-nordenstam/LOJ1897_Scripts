@@ -31,7 +31,7 @@
   (expect (> (shop-takings ?shop) 0) "till: not a coin in it"))
 
 (define-setup shop-buy
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   inhibit errands idle-go-home-driver get-acquainted-driver want-drink-driver want-work
   make shop-buy-startup)

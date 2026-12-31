@@ -72,7 +72,7 @@
 
 ; As the real clock's (aimed-real.mc): what is judged is the flirt and who sees it.
 (define-setup aimed
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented suitor
   inhibit errands want-drink-driver get-acquainted-driver borrowing-driver

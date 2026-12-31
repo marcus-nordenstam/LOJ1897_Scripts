@@ -28,7 +28,7 @@
 
 (define-setup restore
   label "Restore: the town at a low founder density, lived a year and saved"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   inhibit errands want-drink-driver idle-go-home-driver learn-mealtimes-driver
   make restore-startup)

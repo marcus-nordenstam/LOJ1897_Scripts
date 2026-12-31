@@ -107,7 +107,7 @@
 
 ; As weather-real.mc: the walker stays in the street, the lodgers at home.
 (define-setup weather
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented lodger
   inhibit errands want-drink-driver get-acquainted-driver idle-go-home-driver want-work

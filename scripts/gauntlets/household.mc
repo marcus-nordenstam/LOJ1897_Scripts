@@ -130,7 +130,7 @@
   (expect (= (bb-public-read (household-of ?groom) bbk-cook) ?bride) "household: the bride does not cook"))
 
 (define-setup household
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented mother
   make household-startup)

@@ -13,7 +13,7 @@
 ; one judged (getting acquainted) is inhibited, and so is the wedding each engagement would set her
 ; planning: what is judged is the talk.
 (define-setup c10
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-19-06"
   presented first
   inhibit errands want-drink-driver get-acquainted-driver honour-betrothal

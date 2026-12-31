@@ -442,7 +442,7 @@
 ; getting acquainted that would open talks beside the ones judged, and the wedding each engagement
 ; would set planning, are inhibited: what is judged is how the talks are entered and kept.
 (define-setup inv
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented cross-a
   inhibit errands household-table-driver want-drink-driver get-acquainted-driver honour-betrothal

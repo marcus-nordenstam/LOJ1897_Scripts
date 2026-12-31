@@ -16,7 +16,7 @@
 ; Everything that would take the crowd out of the pub or busy them elsewhere is inhibited: what is
 ; judged is a crowd getting acquainted.
 (define-setup c13
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-19-06"
   presented crowd-first
   inhibit errands want-drink-driver want-work idle-go-home-driver sleep-driver household-rest-driver

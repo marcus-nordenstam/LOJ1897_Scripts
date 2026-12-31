@@ -140,7 +140,7 @@
 ; Every errand but the journeys judged is inhibited - the want of a drink, fatigue and work move these
 ; men - and idle-go-home too, so it is go-to-bed that takes the homebody home.
 (define-setup movement
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented regular
   inhibit errands idle-go-home-driver want-work

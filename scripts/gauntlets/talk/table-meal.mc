@@ -202,7 +202,7 @@
           "table-meal pub: their talk was not started within their meal"))
 
 (define-setup table-meal
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented guest
   inhibit feel-charitable-driver want-worship-driver plan-occasion-driver want-read-mail-driver

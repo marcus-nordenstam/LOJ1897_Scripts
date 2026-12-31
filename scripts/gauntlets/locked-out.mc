@@ -46,7 +46,7 @@
   (expect (< (acts ?alone go-to-bed started) 9) "alone: went to his bed again and again"))
 
 (define-setup locked-out
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   inhibit errands want-drink-driver idle-go-home-driver want-work
   make locked-out-startup)

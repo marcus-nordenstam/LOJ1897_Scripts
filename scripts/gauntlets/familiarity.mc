@@ -32,6 +32,6 @@
 
 ; Nothing is inhibited: the lodgers live the week as the town does.
 (define-setup familiarity
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   make familiarity-startup)

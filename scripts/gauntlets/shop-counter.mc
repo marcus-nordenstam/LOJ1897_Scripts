@@ -50,7 +50,7 @@
   (expect (not (went-behind-counter ?customer)) "customer: went behind the counter"))
 
 (define-setup shop-counter
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   inhibit errands idle-go-home-driver get-acquainted-driver want-drink-driver want-work
   make shop-counter-startup)

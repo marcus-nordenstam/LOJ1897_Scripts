@@ -81,7 +81,7 @@
   (expect (wedding-stayed ?asked) "wedding: the man asked left the wedding"))
 
 (define-setup wedding
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented caller
   inhibit feel-charitable-driver want-worship-driver plan-occasion-driver want-read-mail-driver

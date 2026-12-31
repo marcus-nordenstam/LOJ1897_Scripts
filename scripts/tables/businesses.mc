@@ -62,7 +62,7 @@
   (record [n Victoria Park]       sports-ground-org   sports-ground-building      yes)
 
   ;; --- Civic administration: registries and agencies, seated in general offices ---
-  (record [n the Land Registry]   land-registry   office             yes)
+  (record [n the Land Registry]   land-registry   shop               yes)
   (record [n Companies House]     company-registry office            yes)
 
   ;; --- The estate and the household ---

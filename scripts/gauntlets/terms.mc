@@ -415,7 +415,7 @@
         (expect (terms-will-names ?sole-father (setup-cast sole-friend)) "sole-heir: the father's last will does not name his friend"))))
 
 (define-setup terms
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented payer
   inhibit errands idle-go-home-driver get-acquainted-driver want-work

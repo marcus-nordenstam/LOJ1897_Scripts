@@ -74,7 +74,7 @@
 ; Every errand but drinking, working and getting to know a man is inhibited, so what is judged is the
 ; shift: the talk within it beside the work and the drink.
 (define-setup shift
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-01"
   presented customer
   inhibit errands idle-go-home-driver want-work

@@ -13,7 +13,7 @@
 ; everything that would take the cast out of the house, busy them elsewhere or open a talk beside the
 ; one judged (getting acquainted) is inhibited: what is judged is the courtship.
 (define-setup c12
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-19-06"
   presented suitor
   inhibit errands want-drink-driver get-acquainted-driver

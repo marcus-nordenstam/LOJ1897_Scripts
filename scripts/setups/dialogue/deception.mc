@@ -86,7 +86,7 @@
 
 (define-setup deception
   label "Deception: Wilbur Parker and the cast of the arcs"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -94,7 +94,7 @@
 
 (define-setup deception-household
   label "Deception: Wilbur Parker with his wife and son at home, and the cast of the arcs"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -106,7 +106,7 @@
 
 (define-setup arc11
   label "Arc 11: the morning after Silas Hamon killed the foreman in the tool shed"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -118,7 +118,7 @@
 
 (define-setup arc11-control
   label "Arc 11: the same morning, with no quarrel of Matthew Vautrin's to frame"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -130,7 +130,7 @@
 
 (define-setup arc11-player
   label "Arc 11: the same morning, the player a constable stood beside Silas Hamon"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -142,7 +142,7 @@
 
 (define-setup feelings-bereaved
   label "Feelings: Jack Dixon, not yet told that his brother Arthur is dead"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -154,7 +154,7 @@
 
 (define-setup feelings-bereaved-player
   label "Feelings: Jack Dixon, not yet told that his brother Arthur is dead - the player beside him"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -166,7 +166,7 @@
 
 (define-setup feelings-cold-killer
   label "Feelings: Wilbur Parker, a cold man, killed his cousin Silas Brennan last Sunday"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -178,7 +178,7 @@
 
 (define-setup feelings-cold-killer-player
   label "Feelings: Wilbur Parker, the cold killer - the player beside him"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -190,7 +190,7 @@
 
 (define-setup feelings-remorseful-killer
   label "Feelings: Wilbur Parker, a remorseful man, killed his cousin Silas Brennan last Sunday"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -202,7 +202,7 @@
 
 (define-setup feelings-remorseful-killer-player
   label "Feelings: Wilbur Parker, the remorseful killer - the player beside him"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -214,7 +214,7 @@
 
 (define-setup feelings-dislikes-you-player
   label "Feelings: Henry Marsh, a stranger who dislikes and distrusts the player - the player beside him"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -226,7 +226,7 @@
 
 (define-setup feelings-found-dead
   label "Feelings: Jack Dixon found Abel Martin, an acquaintance, dead ten minutes ago"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
@@ -238,7 +238,7 @@
 
 (define-setup feelings-found-dead-player
   label "Feelings: Jack Dixon found Abel Martin dead ten minutes ago - the player beside him"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house

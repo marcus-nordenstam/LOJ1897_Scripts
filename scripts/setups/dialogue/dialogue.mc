@@ -30,7 +30,7 @@
 
 (define-setup dialogue
   label "Dialogue: Wilbur Parker at home on a Sunday afternoon"
-  level "Theatres/demo_tech_level_v2.gr-scene"
+  level "Theatres/S_Marcus_MiniTown.gr-scene"
   start "1700-01-24-15"
   presented interviewee
   inhibit errands quiet-house
