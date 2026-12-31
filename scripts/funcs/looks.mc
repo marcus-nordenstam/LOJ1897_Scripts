@@ -85,7 +85,7 @@
 ; (body-pace ?h) - how fast ?h's body takes him on foot now, as a share of the pace an act declares: his
 ; stride at the pace his manner of moving allows.
 (define-func body-pace (?h)
-  (bind ?stride (flip (has-attr ?h stride) (attr ?h stride) 1.0))
+  (bind ?stride (flip (and (has-attr ?h stride) (substantial (attr ?h stride))) (attr ?h stride) 1.0))
   (bind ?gait (body-gait ?h))
   (bind ?allowed 1.0)
   (for-each-row gait-pace /(gait ?row-gait) /(pace ?row-pace)
