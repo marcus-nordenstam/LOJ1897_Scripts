@@ -1,0 +1,34 @@
+; The restore gauntlet's setup (Merlin tests/talkie/restore/): the town at the func tests' founder
+; density, lived a year to the January 1701 window and saved on its Sunday afternoon, when the town is up
+; (run_restore_tests.ps1), then restored for every script. What the scripts judge is that a lived,
+; saved and restored mind still talks: they read nothing the run happened to do, only what each man's
+; own restored memory holds and what the player tells him. Three residents are cast, the first three
+; the founding made. No errand takes anyone out of the house, so each is at home when hailed.
+
+
+(define-const k-restore-founder-density 0.08)
+
+(define-func restore-founders ()
+  (for-each ?b (env-entities residential-building)
+    (for-each ?unit (spatial ?b parts residential-unit /env)
+      (if (chance k-restore-founder-density)
+          (make-founder-household ?unit (class-for-residence ?b))))))
+
+(define-func restore-startup ()
+  (restore-founders)
+  (seed-property)
+  (initialize-minds)
+  (seed-founding-matches k-founding-wedding-first-day 1)
+  (seat-founding-heads)
+  (found-households)
+  (join-parishes)
+  (setup-cast first-resident (nth 0 (env-entities human)))
+  (setup-cast second-resident (nth 1 (env-entities human)))
+  (setup-cast third-resident (nth 2 (env-entities human))))
+
+(define-setup restore
+  label "Restore: the town at a low founder density, lived a year and saved"
+  level "Theatres/demo_tech_level_v2.gr-scene"
+  start "1700-01-01"
+  inhibit errands want-drink-driver idle-go-home-driver learn-mealtimes-driver
+  make restore-startup)

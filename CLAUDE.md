@@ -35,10 +35,11 @@ scripts/
                     tree with its pops, concepts.mon the abstract tree, the name pools, states.mon
                     the relation definitions, attrs.mon + spatials.mon the attr /
                     spatial / struct definitions, ontology.mon the (using ..) index
-    configs/        run configs (.mc): historical_1yr.mc and its siblings, and gauntlets/
-                    (one funcs file per gauntlet - <name>.mc, its scenarios and laws - included
-                    by one config per clock, <name>-jump.mc and <name>-real.mc; the suite is
-                    Merlin/tests/gauntlets/run_gauntlets.ps1). A relative --cfg resolves here
+    setups/         the worlds a host can begin, each a (define-setup ..) with its make func:
+                    town.mc, dialogue/, shot_street/, and the funcs they share, setup-helpers.mc
+    gauntlets/      the behaviour gauntlets: one file with the setup, scenarios and laws
+                    (<name>.mc), included by one file per clock, <name>-jump.mc and
+                    <name>-real.mc; the suite is Merlin/tests/gauntlets/run_gauntlets.ps1
     boards/         the blackboard keys, public and private, each declared once
     bounds/         the sizes of the kinds no asset gives one
     descriptions/   the named descriptions, (define-description ..), written <name ..>

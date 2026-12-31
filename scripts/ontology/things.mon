@@ -15,7 +15,7 @@
     (plant (.spatials bounds) (.population (.cap 4096) (.flags blocks-spots))
       (flower
         (rose (.radii 0.03 0.25 0.03)))
-      (.. tree))
+      (tree (.radii 2.0 4.0 2.0)))
     (being
       (.. robot cyborg)
       (animal
@@ -75,7 +75,7 @@
         (kitchen-table (.radii 0.6 0.38 0.45))
         (dining-table (.radii 1.0 0.38 0.5)))
       (counter
-        (.. bar-counter))
+        (bar-counter (.radii 1.5 0.55 0.35)))
       ; A man sits on a spot within a seat's footprint, so a chair seats one and a couch as many as its width holds.
       (seat
         (chair (.radii 0.25 0.45 0.25))
@@ -83,11 +83,11 @@
         (armchair (.radii 0.45 0.5 0.45))
         (couch (.radii 1.0 0.45 0.45))
         (bench (.radii 0.9 0.25 0.2)))
-      (.. bed)
+      (bed (.radii 0.75 0.5 1.0))
       (wardrobe (.radii 0.6 0.95 0.3))
       (chest (.radii 0.45 0.25 0.25))
       (crate (.radii 0.3 0.25 0.25))
-      (.. writing-desk)
+      (writing-desk (.radii 0.7 0.4 0.4))
       (writing-bureau (.radii 0.5 0.55 0.25))
       (bookshelf (.radii 0.45 0.9 0.15))
       (shop-shelves (.radii 0.6 1.0 0.2))
@@ -100,32 +100,32 @@
       (sewing-machine (.radii 0.25 0.4 0.2))
       (drying-rack (.radii 0.5 0.6 0.2))
       (fireplace (.radii 0.75 0.6 0.25))
-      (.. public-notice-board)
+      (public-notice-board (.radii 0.75 1.0 0.1))
       (cupboard (.radii 0.5 0.95 0.25))
       ; Beside a bed or under a wash-basin: no table, for a meal is eaten at any table.
       (side-table (.radii 0.25 0.36 0.22))
       (piano
         (upright-piano (.radii 0.75 0.65 0.3))
-        (.. grand-piano)))
+        (grand-piano (.radii 0.75 0.5 1.0))))
     ; A sign indoors - over a bar, on a desk: immobile, never carried, a part of the room that holds
     ; it as furniture is.
-    (interior-sign (.spatials bounds) (.population (.cap 1024) (.flags blocks-spots non-occluder)))
+    (interior-sign (.radii 0.3 0.15 0.02) (.spatials bounds) (.population (.cap 1024) (.flags blocks-spots non-occluder)))
     (prop (.spatials gripped-by grip space in-stack bounds) (.population (.cap 32768) (.flags blocks-spots non-occluder presented))
       ; A print lifted off a thing and filed in a case's evidence box (funcs/cases.mc).
       (fingerprint-lift (.radii 0.05 0.002 0.075) (.population (.cap 1024)))
       (container (.flags totable) (.radii 0.125 0.125 0.125)
-        (.. drinking-glass)
+        (drinking-glass (.radii 0.04 0.06 0.04))
         ; Table-service vessels - the poison-delivery layer's concrete
         ; props. The victim's drink (a wine / tea fluid) sits in one of
         ; these; a poisoning TAINTS that drink fluid (the `taint` attr),
         ; so the vessel is the recovered delivery object and the tainted
         ; fluid inside it is the forensic proof.
         (cup (.radii 0.045 0.05 0.045))
-        (.. decanter)
+        (decanter (.radii 0.05 0.13 0.05))
         (jewelry-box (.price 25) (.radii 0.1 0.05 0.075))
         ; A case's evidence box, kept in the evidence room (funcs/cases.mc): the evidence the player
         ; keeps for the case is filed in it.
-        (evidence-box (.spatials items) (.population (.cap 64))))
+        (evidence-box (.radii 0.2 0.125 0.15) (.spatials items) (.population (.cap 64))))
       ; A loose fibre a man leaves where he has been, off his clothes or his trade.
       (fibre (.flags totable) (.radii 0.03 0.001 0.001)
         (pig-bristle (.inherit-bounds fibre)))
@@ -137,18 +137,18 @@
       ; garment tools list a thing as wearable when its kind sits under either.
       (accessory (.flags totable) (.radii 0.075 0.05 0.075)
         (cufflink (.radii 0.01 0.005 0.01))
-        (.. umbrella)
+        (umbrella (.radii 0.05 0.45 0.05))
         (backpack (.radii 0.175 0.25 0.1))
         (ring (.worn-on ring-finger) (.radii 0.01 0.01 0.005)
           (engagement-ring (.radii 0.01 0.01 0.005))
           (wedding-band (.radii 0.01 0.01 0.005)))
         (hat (.worn-on head) (.presentation-socket "hat")
-          (.. bowler))
+          (bowler (.radii 0.13 0.07 0.15)))
         (eyewear (.worn-on head) (.presentation-socket "eyewear") (.radii 0.06 0.02 0.015)
-          (.. spectacles)
+          (spectacles (.radii 0.07 0.02 0.07))
           (monocle (.radii 0.02 0.02 0.005)))
         (mouth-accessory (.presentation-socket "mouth-accessory") (.radii 0.04 0.015 0.015)
-          (.. pipe)
+          (pipe (.radii 0.07 0.025 0.015))
           (cigar (.radii 0.075 0.01 0.01))
           (cigarette-holder (.radii 0.075 0.005 0.005)))
         ; Footwear, the muddy-prints clue class.
@@ -190,7 +190,7 @@
           (morning-coat (.inherit-bounds coat))
           (duster (.inherit-bounds coat))
           (overcoat (.inherit-bounds coat)))
-        (cloak (.presentation-socket "garment-cloak")
+        (cloak (.radii 0.35 0.6 0.2) (.presentation-socket "garment-cloak")
           (cape (.inherit-bounds cloak))
           (shawl (.inherit-bounds cloak)))
         (lower-garment (.worn-on legs) (.presentation-socket "garment-bottom") (.radii 0.2 0.45 0.1)
@@ -206,7 +206,7 @@
           (scarf (.inherit-bounds neckwear))
           (cravat (.inherit-bounds neckwear))
           (collar (.inherit-bounds neckwear)))
-        (chestwear (.presentation-socket "garment-chestwear")
+        (chestwear (.radii 0.2 0.25 0.125) (.presentation-socket "garment-chestwear")
           (.. suspenders)
           (holster (.radii 0.06 0.13 0.03))
           (.. watch-chain)
@@ -231,10 +231,10 @@
         ; sales-record); the acquisition calculus has careful buyers
         ; prefer a safe theft over the paper trail. Per-leaf.
         (firearm (.price 60) (.radii 0.2 0.075 0.025)
-          (pistol (.flags conspicuous))
+          (pistol (.radii 0.12 0.07 0.02) (.flags conspicuous))
           (duelling-pistol (.flags conspicuous) (.radii 0.19 0.075 0.02))
           (musket (.flags conspicuous) (.radii 0.04 0.75 0.025))
-          (revolver (.flags conspicuous))
+          (revolver (.radii 0.13 0.07 0.02) (.flags conspicuous))
           (shotgun (.flags conspicuous) (.radii 0.04 0.575 0.025))
           (hunting-rifle (.flags conspicuous) (.radii 0.04 0.6 0.025)))
         (explosive (.price 40) (.radii 0.05 0.1 0.05)
@@ -259,18 +259,18 @@
       ; smother / suffocate use.
       (textile (.flags totable) (.radii 0.25 0.025 0.25)
         (pillow (.flags smother) (.radii 0.3 0.075 0.2))
-        (bedsheet (.flags smother strangle))
+        (bedsheet (.radii 0.75 0.01 1.0) (.flags smother strangle))
         (towel (.flags smother) (.radii 0.25 0.005 0.5))
         (blanket (.flags smother) (.radii 0.75 0.01 1.0)))
       ; Lighting fixtures. A candlestick can also be used to bludgeon
       ; (the brass-base variety); an oil-lamp carries fuel as well as
       ; being an ignition source.
       (lighting (.population (.cap 512))
-        (candle (.flags totable ignite))
+        (candle (.radii 0.015 0.1 0.015) (.flags totable ignite))
         (candlestick (.flags totable bludgeon ignite) (.price 12) (.radii 0.06 0.15 0.06))
-        (oil-lamp (.flags totable ignite burn-fuel) (.price 4))
-        (lantern (.flags totable ignite))
-        (gas-lamp (.flags ignite))
+        (oil-lamp (.radii 0.09 0.22 0.09) (.flags totable ignite burn-fuel) (.price 4))
+        (lantern (.radii 0.09 0.17 0.09) (.flags totable ignite))
+        (gas-lamp (.radii 0.1 0.2 0.1) (.flags ignite))
         (chandelier (.flags ignite) (.radii 0.4 0.35 0.4))
         (street-light (.flags ignite)))
       ; Fire-starting implements that aren't themselves a light fixture.
@@ -285,7 +285,7 @@
         (scissors (.flags pierce) (.radii 0.1 0.01 0.04))
         (saw (.radii 0.325 0.075 0.01))
         (axe (.flags chop slash bludgeon) (.price 3) (.radii 0.15 0.4 0.025))
-        (pickaxe (.flags pierce bludgeon) (.price 3))
+        (pickaxe (.radii 0.3 0.45 0.03) (.flags pierce bludgeon) (.price 3))
         (fire-poker (.flags bludgeon) (.radii 0.02 0.375 0.02)))
       ; Surgical instruments - a hospital / surgeon's sharps. They pierce
       ; and slash like any blade, so they satisfy the same perpetration
@@ -299,7 +299,7 @@
       ; Stoppered glass containers - the generic carriable vessel. There
       ; is NO `poison_bottle` kind: a bottle is just a bottle, and the
       ; poison it holds is a `toxin` fluid with its own fill level.
-      (bottle (.flags totable))
+      (bottle (.radii 0.04 0.15 0.04) (.flags totable))
       ; Clocks and timepieces. Inert household time-keeping props; a stopped
       ; mantel / grandfather clock is the classic time-of-death clue.
       (timepiece
@@ -346,7 +346,7 @@
         (flatiron (.flags totable) (.radii 0.09 0.06 0.045))
         (tin-cup (.flags totable) (.radii 0.045 0.05 0.045))
         (tin-plate (.flags totable) (.radii 0.125 0.01 0.125))
-        (teacup (.flags totable))
+        (teacup (.radii 0.05 0.035 0.05) (.flags totable))
         (inkstand (.flags totable) (.radii 0.125 0.04 0.075)))
       ; Tea / dinner services - class-signalling tableware (a silver service
       ; marks an upper-class home).
@@ -356,7 +356,7 @@
         (sugar-bowl (.radii 0.055 0.055 0.055))
         (cake-stand (.radii 0.14 0.09 0.14))
         (salt-cellar (.radii 0.03 0.03 0.03))
-        (tea-set (.price 10))
+        (tea-set (.radii 0.225 0.1 0.15) (.price 10))
         (silver-tea-service (.price 30) (.radii 0.275 0.15 0.175))
         (china-service (.price 20) (.radii 0.225 0.15 0.175)))
       ; Parlour games. (`game` proper is a concepts.mon activity object; these
@@ -365,7 +365,7 @@
         (chess-set (.radii 0.225 0.04 0.225))
         (playing-cards (.radii 0.03 0.01 0.045)))
       (collection
-        (stack (.flags totable) (.spatials -grip -in-stack items) (.population (.cap 2048))
+        (stack (.radii 0.11 0.03 0.15) (.flags totable) (.spatials -grip -in-stack items) (.population (.cap 2048))
           (root-npc-knowledge-stack (.inherit-bounds stack))
           (for-sale-listing-stack (.inherit-bounds stack))
           (for-lease-listing-stack (.inherit-bounds stack))
@@ -404,14 +404,14 @@
       ; create-entity can create them; the org / property documents the
       ; historical sim builds depend on that. A document is first seen
       ; face up, to be read.
-      (document (.flags totable face-up)
+      (document (.radii 0.105 0.002 0.149) (.flags totable face-up)
         (diploma (.inherit-bounds document))
         ; A passage on a steamer, printed with the passenger's name, the port and the day it sails.
-        (.. ferry-ticket)
+        (ferry-ticket (.radii 0.04 0.001 0.025))
         ; A magistrate's warrant to arrest a man, granted on a sworn complaint against him.
-        (.. arrest-warrant)
+        (arrest-warrant (.radii 0.105 0.002 0.149))
         ; A letter is said by its envelope: "your letter to me of the 14th".
-        (letter (.anchors author addressee write-date)
+        (letter (.radii 0.09 0.002 0.115) (.anchors author addressee write-date)
           (adverts-letter (.inherit-bounds letter))
           ; The occasion aspect's invitation: its writing names the occasion, and
           ; holding one is how a guest knows an occasion exists at all.
@@ -446,7 +446,7 @@
           ; cache caps don't share a budget with conspiracy letters.
           (blackmail-note (.inherit-bounds letter))
           ; What the writer will do to the reader unless he does as it says: a terms sentence.
-          (.. threat-letter)
+          (threat-letter (.radii 0.09 0.002 0.115))
           ; A victim's report to the police station: sentence 1 the
           ; crime that befell them (the grievance act), sentence 2 -
           ; when the wrongdoer is known - {victim suspect culprit}.
@@ -475,7 +475,7 @@
         (newspaper-document (.radii 0.2 0.005 0.3))
         (pamphlet (.inherit-bounds document))
         ; The books a study holds, each kind a particular a reader comes to like (funcs/particulars.mc).
-        (book
+        (book (.radii 0.065 0.015 0.1)
           (sermon-book (.inherit-bounds book))
           (romance-novel (.inherit-bounds book))
           (adventure-novel (.inherit-bounds book))
@@ -537,7 +537,7 @@
     (fluid (.spatials gripped-by space bounds) (.population (.cap 256) (.flags blocks-spots non-occluder presented))
       ; The drinks a man can take and come to like, each a particular (funcs/particulars.mc).
       (alcoholic-drink
-        (.. beer)
+        (beer (.radii 0.04 0.06 0.04))
         (porter (.radii 0.04 0.075 0.04))
         (gin (.radii 0.025 0.04 0.025))
         (whisky (.radii 0.03 0.04 0.03))
@@ -615,14 +615,15 @@
     ; holds it.
     (group (.composition arrangement) (.spatials bounds) (.population (.cap 16) (.flags non-occluder))
       (furniture-arrangement
-        (.. home-office-arrangement bedroom-arrangement)))
+        (bedroom-arrangement (.radii 1.5 0.95 1.25))
+        (home-office-arrangement (.radii 1.0 0.6 1.0))))
     ; Man-made structures
     ; ANCHORS. A place is matched by its ADDRESS: the room a notice sends a man to and the
     ; room he walks into are one when the address agrees. Perceiving it is still the WALKING
     ; IN - an address off a page tells you where a place is, not which place you are in.
     (structure (.flags structure) (.anchors address) (.spatials bounds) (.population (.cap 256) (.flags children-block-spots))
       (path (.flags path)
-        (sidewalk (.population (.cap 128) (.flags -children-block-spots non-occluder)))
+        (sidewalk (.radii 5.0 0.075 1.0) (.population (.cap 128) (.flags -children-block-spots non-occluder)))
         ; The ways a town runs along, a spline numbered along its length: a road, a street or a row a
         ; man is on; a lane, an alley or a passage one he is in. passage-way and row-way are
         ; named apart from the passage through a wall and the row of things.
@@ -635,12 +636,15 @@
       ; The structure a man goes INTO: an enclosure of units, rooms, fixtures and compartments.
       (building (.flags building) (.composition enclosure) (.population (.cap 2048))
           (residential-building
-            (.. manor townhouse duplex farmhouse)
+            (.. townhouse)
+            (manor (.radii 12.5 6.5 8.0))
+            (farmhouse (.radii 6.0 4.0 5.0))
+            (duplex (.radii 6.0 4.5 5.0))
             (chapel (.radii 5.0 6.0 8.0))
             ; Mostly flats, a shop on its ground floor where it has one.
-            (.. apartment-building))
+            (apartment-building (.radii 7.5 7.5 7.5)))
           (commercial-building
-            (.. office)
+            (office (.radii 6.0 6.0 7.5))
             ; (flags public-space) on open-to-public
             ; leaves: any actor is welcome_at without a personal
             ; invitation. Authored per-leaf so private
@@ -649,18 +653,18 @@
             ; do NOT inherit. bank carries the flag for
             ; the lobby; a future refinement can split bank into
             ; bank_lobby / bank_vault.
-            (bank-building (.flags public-space))
-            (newspaper-building (.flags public-space))
-            (barbershop-building (.flags public-space))
+            (bank-building (.radii 7.5 6.0 7.5) (.flags public-space))
+            (newspaper-building (.radii 7.5 6.0 7.5) (.flags public-space))
+            (barbershop-building (.radii 4.0 4.5 5.0) (.flags public-space))
             (restaurant-building (.flags public-space) (.markup 3) (.radii 8.0 5.0 8.0))
-            (pub-building (.flags public-space) (.markup 2))
+            (pub-building (.radii 6.0 5.0 6.0) (.flags public-space) (.markup 2))
             (factory-building
-              (.. warehouse))
+              (warehouse (.radii 10.0 5.0 15.0)))
             (hotel-building (.radii 12.0 10.0 10.0))
-            (.. school)
-            (hospital-building (.flags public-space))
-            (.. police-station)
-            (church-building (.flags public-space))
+            (school (.radii 12.5 5.0 7.5))
+            (hospital-building (.radii 15.0 7.0 10.0) (.flags public-space))
+            (police-station (.radii 7.5 5.0 7.5))
+            (church-building (.radii 7.5 10.0 15.0) (.flags public-space))
             (theatre-building (.flags public-space) (.radii 15.0 10.0 20.0))
             ; Public civic / cultural venues - founded + minimally
             ; staffed at sim start by the govt-bootstrap pass
@@ -668,7 +672,7 @@
             ; aspect sends enthusiasts to (activity plan L5). All
             ; open-to-public, so they carry the public-space flag.
             (library-building (.flags public-space) (.radii 12.0 7.0 10.0))
-            (museum-building (.flags public-space))
+            (museum-building (.radii 15.0 7.5 12.5) (.flags public-space))
             (meeting-hall-building (.flags public-space) (.radii 10.0 6.0 12.0))
             (sports-ground-building (.flags public-space) (.radii 8.0 4.0 6.0))
             ; Private members' club premises (activity plan L8). NOT
@@ -694,7 +698,7 @@
       ; container - its compartment space parts (an open one for what it holds, a hidden one
       ; where it has one) and everything loose in them ride it. Never a prop: nothing grips
       ; or carries a drawer, and nothing presents it on its own.
-      (drawer (.flags movable-container) (.population (.cap 1024) (.flags blocks-spots)))
+      (drawer (.radii 0.2 0.075 0.2) (.flags movable-container) (.population (.cap 1024) (.flags blocks-spots)))
       ; A leaf of a double-door: it swings about its own hinge-side edge as its double-door opens,
       ; and keeps no state of its own.
       (door-leaf (.radii 0.45 1.0 0.025) (.population (.cap 4096) (.flags blocks-spots)))
@@ -739,7 +743,7 @@
         ; A sign on a structure's face carries no text of its own: an address-sign shows its
         ; building's `address`, its name with it when the building has one.
         (exterior-sign (.flags exterior)
-          (.. address-sign))
+          (address-sign (.radii 0.15 0.1 0.01)))
         ; A portal is a way through a wall and never a space: nothing is filed in one and nobody
         ; stands in one. Every way into a building or between its rooms is one, so a body enters by
         ; crossing it. An opening has nothing in it and never bars the way (an open front, a
@@ -751,7 +755,7 @@
             (door
               (.. front-door)
               (double-door (.radii 0.9 1.1 0.03)))
-            (window (.flags nav-last-resort see-through))))))
+            (window (.radii 0.5 0.75 0.05) (.flags nav-last-resort see-through))))))
     (gm (.population (.cap 1) (.flags imperceptible))))
   ; Kinds of smells
   (smell (+ .per smell) (.per smell) (.spatials space bounds) (.population (.cap 512) (.flags non-occluder))
@@ -800,22 +804,26 @@
           (.. rowhouse)
           (apartment (.radii 5.0 1.5 4.0)))
         (commercial-unit
-          (shop (.flags public-space))))
+          (shop (.radii 3.0 1.6 4.0) (.flags public-space))))
       (room (.flags room)
         (.. kitchen dining-room)
         (restaurant-dining-room (.radii 5.0 1.6 4.0))
         ; The room a shop sells in, whichever way its customers come into it.
         (front-shop (.radii 3.0 1.6 3.0))
-        (.. living-room bedroom nave bar-room)
+        (.. living-room bedroom)
+        (nave (.radii 5.0 5.0 10.0))
+        (bar-room (.radii 4.0 1.6 4.0))
         (auditorium (.radii 10.0 4.0 15.0))
         ; Rooms the crime arcs need.
         ; study: private workroom; canonical Victorian crime-scene
         ; room (where a gentleman drinks port and reads in the
         ; evening). drawing-room: formal sitting room for receiving
         ; callers. back-office: commercial-building private workspace.
-        (study (.flags private-space))
+        (study (.radii 2.0 1.5 2.0) (.flags private-space))
         (.. drawing-room)
-        (back-office (.flags private-space))
+        (back-office (.radii 2.0 1.5 2.0) (.flags private-space))
+        (attic (.radii 3.0 1.1 4.0))
+        (basement (.radii 3.0 1.2 4.0))
         ; A room a household passes through to reach the others, and does not stay in.
         (circulation-room
           ; shop-passage: a way in from the street that a shop shares with the homes over it.
