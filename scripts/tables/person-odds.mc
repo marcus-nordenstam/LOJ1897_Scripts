@@ -7,7 +7,7 @@
 
 (define-table person-odds-source
   (fields basis body-weights height-base weight-base most-deviation face-individuality build-individuality)
-  (record 1686532344 88 170.3383484 77.443306 2.2 0.9 0.9))
+  (record 1001856098 88 170.3383484 77.443306 2.2 0.9 0.9))
 
 (define-table face-years
   (fields young-until aging)
