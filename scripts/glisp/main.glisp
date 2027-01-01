@@ -1,0 +1,20 @@
+; Legends of Justice: 1897, from the moment it is started.
+
+(define-func play-on () under-way
+  (start-world "Theatres/Demo_Lamplighter.gr-scene" "1897-01-24-21" make-lamplighter-acquaintance-corner
+               (presented lamplighter)
+               (leave-out [errands quiet-house])
+               (resumed (save-chosen))))
+
+(define-sequence main ()
+  (play-music "Audio/Music/main_menu.mp3")
+  (wait-for (start-menu))
+  (loading-screen "Starting..")
+  (wait-for (play-on))
+  (fade-music 3)
+  (while @true
+    (wait-for (pressed ESC))
+    (wait-for (start-menu))
+    (if (save-chosen)
+      (then (loading-screen "Loading the saved game..")
+            (wait-for (play-on))))))

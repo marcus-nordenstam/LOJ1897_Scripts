@@ -1,0 +1,9 @@
+; A face is familiar once seen on k-familiar-days distinct days: familiarity-jump.mc as a script. Nothing
+; is left out: the lodgers live the week as the town does.
+
+(include "familiarity.mc")
+
+(define-sequence main ()
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-01" familiarity-startup
+                         (clock jump)))
+  (wait-for (live-until "1700-01-31" familiarity-validate (deadline 3))))
