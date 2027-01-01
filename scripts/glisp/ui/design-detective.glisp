@@ -1,0 +1,376 @@
+; design-detective.glisp - the pages on which the player makes the detective, before there is a world.
+
+(include "item-wheel.glisp")
+(include "widgets.glisp")
+
+(define-const k-file-bytes 64)
+(define-const k-man-wear ["G_Male_ShirtCombo_ClosedCollar_A_Verm.gr-obj" "G_Male_Pants_Slacks_01_Vermeer.gr-obj"])
+(define-const k-woman-wear ["G_Female_Shirt_HighCollar_A.gr-obj" "G_Female_Skirt_HighWaist_A.gr-obj"])
+
+; What is chosen on each page's list, and how the page is laid out. Lengths in the world are in metres.
+(define-data k-designer
+  (backdrop "Theatres/Stage_Conjurer_01.gr-scene")
+  (pose "GNM_Idle_01")
+  (left 80)
+  (top 90)
+  (width 520)
+  (padding 30)
+  (row-height 46)
+  (row-gap 10)
+  (section-gap 24)
+  (panel #1C1710E0)
+  (border #4A3C28)
+  (title (text-look (font k-plain-font) (size 44) (color #D4C4A0)))
+  (name (text-look (font k-plain-font) (size 22) (color #D4C4A0)))
+  (value (text-look (font k-plain-font) (size 22) (color #F4E8CC)))
+  (button (button-look (text (text-look (font k-plain-font) (size 22) (color #D4C4A0)))))
+  (chosen (button-look (text (text-look (font k-plain-font) (size 22) (color #1C1710))) (fill #D4C4A0) (hovered #F4E8CC)))
+  (entry (entry-look (text (text-look (font k-plain-font) (size 24) (color #F4E8CC)))))
+  (hint (text-look (font k-plain-font) (size 18) (color #D08060)))
+  (slider (slider-look (text (text-look (font k-plain-font) (size 22) (color #D4C4A0))) (label-width 100) (length 250)))
+  (beside 0.55)
+  (body-middle 0.95)
+  (body-distance 3.4)
+  (head-below-top 0.13)
+  (head-beside 0.16)
+  (head-distance 1.0)
+  (turn-a-pixel 0.008)
+  (zoom-seconds 0.5))
+
+; The places clothes are worn at, in the order they are gone through. Without what is not optional nobody goes out.
+(define-record wear-place (place text) (said text) (optional bool @true))
+(define-const k-wear-places
+  [(wear-place "Garment_Top_Innerwear" "Shirt or dress" @false) (wear-place "Garment_Bottom" "Trousers or skirt" @false)
+   (wear-place "Shoes" "Shoes") (wear-place "Garment_Top_Outerwear" "Waistcoat or jacket") (wear-place "Garment_Coat" "Coat")
+   (wear-place "Garment_Cloak" "Cloak") (wear-place "Hat" "Hat") (wear-place "Garment_Neckwear" "Neckwear")
+   (wear-place "Garment_Chestwear" "Chest") (wear-place "Garment_Belt" "Belt") (wear-place "Garment_Gloves" "Gloves")
+   (wear-place "Eyewear" "Glasses") (wear-place "Mouth_Accessory" "Mouth")])
+
+(define-const k-wheel (wheel-look))
+(define-const k-wheel-seconds 0.3)
+
+(define-data k-ages (least 20) (most 70))
+(define-data k-heights-of-man (least 155) (most 200))
+(define-data k-heights-of-woman (least 145) (most 188))
+
+; The materials hair and eyes are coloured with, as the player reads them.
+(define-record color-name (file text) (said text))
+(define-const k-color-names
+  [(color-name "GNM_Hair_Black" "Black") (color-name "GNM_Hair_Dark" "Dark brown") (color-name "GNM_Hair_Brown" "Brown")
+   (color-name "GNM_Hair_Light" "Light brown") (color-name "GNM_Hair_Blond" "Blond") (color-name "GNM_Hair_Red" "Red")
+   (color-name "GNM_Hair_Grey" "Grey") (color-name "GNM_Hair_White" "White")
+   (color-name "GNM_Eye_Blue" "Blue") (color-name "GNM_Eye_Grey" "Grey") (color-name "GNM_Eye_Green" "Green")
+   (color-name "GNM_Eye_Hazel" "Hazel") (color-name "GNM_Eye_Brown" "Brown") (color-name "GNM_Eye_Dark" "Dark")])
+
+; Where a detective can be from and the classes, as the .mc corpus calls them and as the player reads them.
+(define-record told-choice (value text) (said text))
+(define-const k-origins [(told-choice "english" "ENGLAND") (told-choice "irish" "IRELAND") (told-choice "french" "FRANCE")])
+(define-const k-classes [(told-choice "upper" "UPPER") (told-choice "middle" "MIDDLE") (told-choice "lower" "LOWER")])
+
+(define-record worn-thing (place (text 32)) (file (text k-file-bytes)))
+
+(define-mode (design-detective)
+  (gives bool)
+  (state
+    (page (text 16) "body")
+    (sex sex man)
+    (archetype (text k-file-bytes) "")
+    (height float 176)
+    (weight float 0)
+    (age float 34)
+    (face int 1)
+    (hair (text k-file-bytes) "G_Male_Hair_3D_A_01.mesh.0.gr-obj")
+    (hair-color (text k-file-bytes) "GNM_Hair_Brown")
+    (beard (text k-file-bytes) "")
+    (beard-color (text k-file-bytes) "")
+    (called (text 48) "")
+    (origin (text 16) "english")
+    (class (text 16) "middle")
+    (is-name-missing bool @false)
+    (eyes (text k-file-bytes) "GNM_Eye_Blue")
+    (worn (array worn-thing 16))
+    (place-index int 0)
+    (slot int 0)
+    (slot-shown float 0)
+    (turn float 0)
+    (closeness float 0))
+  (on-key ESC (close @false))
+  (frame (draw-designer)))
+
+(in-mode design-detective)
+
+(define-func (the-person) person-design
+  (person-design (sex ?sex) (archetype ?archetype) (height ?height) (weight ?weight) (age ?age) (face ?face)
+                 (hair ?hair) (hair-color ?hair-color) (beard ?beard) (beard-color ?beard-color) (eyes ?eyes)))
+
+(define-func (draw-designer)
+  (free-mouse)
+  (if (empty ?worn) (then (dress-plainly)))
+  (canvas-rect): ?screen
+  (turn-person ?screen)
+  (show-person (the-person) (vec3 0 0 0) (turn ?turn) (pose k-designer.pose)
+               (wear (worn-files)))
+  (look-at-person)
+  (rect (vec2 k-designer.left k-designer.top) (vec2 k-designer.width (- ?screen.size.y (* 2 k-designer.top)))): ?panel
+  (draw-framed ?panel k-designer.panel k-designer.border 2 8)
+  (inset ?panel k-designer.padding): ?inside
+  (label "YOUR DETECTIVE" ?inside.at k-designer.title)
+  (rect (+ ?inside.at (vec2 0 70)) (vec2 ?inside.size.x k-designer.row-height)): ?tabs
+  (if (choice tab-button 0 (share-of ?tabs 0 4) "BODY" (eq ?page "body")) (then (show-design-page "body")))
+  (if (choice tab-button 1 (share-of ?tabs 1 4) "FACE" (eq ?page "face")) (then (show-design-page "face")))
+  (if (choice tab-button 2 (share-of ?tabs 2 4) "CLOTHES" (eq ?page "wear")) (then (show-design-page "wear")))
+  (if (choice tab-button 3 (share-of ?tabs 3 4) "NAME" (eq ?page "name")) (then (show-design-page "name")))
+  (below ?tabs k-designer.section-gap k-designer.row-height): ?first
+  (cond (case (eq ?page "body") (draw-body-page ?first))
+        (case (eq ?page "face") (draw-face-page ?first))
+        (case (eq ?page "wear") (draw-wear-page ?first))
+        (else (draw-name-page ?first)))
+  (rect (vec2 ?inside.at.x (- (+ ?inside.at.y ?inside.size.y) k-designer.row-height)) (vec2 ?inside.size.x k-designer.row-height)): ?last
+  (if (button designer-back (share-of ?last 0 2) "BACK" k-designer.button) (then (close @false)))
+  (if (button designer-done (share-of ?last 1 2) "BEGIN" k-designer.button) (then (finish-person))))
+
+; Whatever is drawn later lies on top of it and has the mouse first.
+(define-func (turn-person ?screen rect)
+  (box person-box ?screen (drag left)): ?box
+  (if ?box.dragged (then (set ?turn (- ?turn (* ?box.moved.x k-designer.turn-a-pixel))))))
+
+(define-func (between ?from float ?to float ?share float) float (+ ?from (* ?share (- ?to ?from))))
+
+(define-func (look-at-person)
+  (- (/ ?height 100) k-designer.head-below-top): ?head
+  (orbit-camera (vec3 (between k-designer.beside k-designer.head-beside ?closeness) (between k-designer.body-middle ?head ?closeness) 0)
+                0 0 (between k-designer.body-distance k-designer.head-distance ?closeness)))
+
+(define-func (show-design-page ?name text)
+  (set ?page ?name)
+  (start move-camera (flip (eq ?name "face") 1.0 0.0)))
+
+(define-sequence (move-camera ?to float)
+  (bind ?from ?closeness)
+  (over k-designer.zoom-seconds ?share
+    (set ?closeness (between ?from ?to (* ?share ?share (- 3 (* 2 ?share)))))))
+
+; The place of one of ?count things side by side in a row.
+(define-func (share-of ?row rect ?index int ?count int) rect
+  (/ (- ?row.size.x (* k-designer.row-gap (- (float ?count) 1))) (float ?count)): ?wide
+  (rect (+ ?row.at (vec2 (* (float ?index) (+ ?wide k-designer.row-gap)) 0)) (vec2 ?wide ?row.size.y)))
+
+(define-func (next-row ?row rect) rect (below ?row k-designer.row-gap k-designer.row-height))
+
+(define-func (choice ?name word ?index int ?where rect ?text text ?is-chosen bool) bool
+  (row-button ?name ?index ?where ?text (flip ?is-chosen k-designer.chosen k-designer.button)))
+
+(define-func (choose-sex ?as sex)
+  (if (neq ?as ?sex)
+    (then
+      (set ?sex ?as)
+      (set ?archetype "")
+      (set ?weight 0)
+      (set ?beard "")
+      (set ?beard-color "")
+      (set ?height (flip (eq ?as man) 176 163))
+      (dress-plainly)
+      (looks hair ?as): ?styles
+      (set ?hair (flip (empty ?styles) "" (nth 0 ?styles)))
+      (if (not (has (looks hair-color ?as) ?hair-color)) (then (set ?hair-color "GNM_Hair_Brown"))))))
+
+(define-func (draw-body-page ?first rect)
+  (if (choice sex-button 0 (share-of ?first 0 2) "MAN" (eq ?sex man)) (then (choose-sex man)))
+  (if (choice sex-button 1 (share-of ?first 1 2) "WOMAN" (eq ?sex woman)) (then (choose-sex woman)))
+  (below ?first k-designer.section-gap k-designer.row-height): ?rows
+  (looks archetype ?sex): ?figures
+  (bind ?place ?rows)
+  (if (choice figure-button 0 (share-of ?place 0 2) "Average" (empty ?archetype)) (then (choose-figure "")))
+  (for-each ?i (range (count ?figures))
+    (+ ?i 1): ?cell
+    (if (eq (mod ?cell 2) 0) (then (bind ?place (next-row ?place))))
+    (nth ?i ?figures): ?figure
+    (if (choice figure-button ?cell (share-of ?place (mod ?cell 2) 2) ?figure (eq ?archetype ?figure)) (then (choose-figure ?figure))))
+  (below ?place k-designer.section-gap k-designer.row-height): ?height-row
+  (flip (eq ?sex man) k-heights-of-man.least k-heights-of-woman.least): ?least
+  (flip (eq ?sex man) k-heights-of-man.most k-heights-of-woman.most): ?most
+  (set ?height (measured height-slider ?height-row "Height" ?height ?least ?most "cm"))
+  (next-row ?height-row): ?weight-row
+  (weight-range (the-person)): ?kilograms
+  (flip (eq ?weight 0) ?kilograms.y ?weight): ?weighs
+  (measured weight-slider ?weight-row "Weight" ?weighs ?kilograms.x ?kilograms.z "kg"): ?wanted
+  (if (neq ?wanted ?weighs) (then (set ?weight ?wanted)))
+  (set ?age (measured age-slider (next-row ?weight-row) "Age" ?age k-ages.least k-ages.most "years")))
+
+(define-func (choose-figure ?name text)
+  (set ?archetype ?name)
+  (set ?weight 0))
+
+(define-func (measured ?name word ?row rect ?text text ?value float ?least float ?most float ?unit text) float
+  (+ ?row.at (vec2 0 (* 0.5 ?row.size.y))): ?at
+  (min 1 (max 0 (/ (- ?value ?least) (- ?most ?least)))): ?share
+  (slider ?name ?at ?text ?share k-designer.slider): ?now
+  (label (concat (decimals ?value 0) " " ?unit) (+ ?at (vec2 ?row.size.x 0)) k-designer.value (align right middle))
+  (flip (eq ?now ?share) ?value (between ?least ?most ?now)))
+
+(define-func (draw-face-page ?first rect)
+  (if (> ?face 0)
+    (then (if (choice face-button 0 (share-of ?first 0 2) "FACE BEFORE" @false) (then (set ?face (- ?face 1))))))
+  (if (choice face-button 1 (share-of ?first 1 2) "ANOTHER FACE" @false) (then (set ?face (+ ?face 1))))
+  (below ?first k-designer.section-gap k-designer.row-height): ?hair-row
+  (set ?hair (stepped 0 ?hair-row "Hair" (looks hair ?sex) ?hair))
+  (next-row ?hair-row): ?color-row
+  (set ?hair-color (stepped 1 ?color-row "Hair colour" (looks hair-color ?sex) ?hair-color))
+  (next-row ?color-row): ?eyes-row
+  (set ?eyes (stepped 2 ?eyes-row "Eyes" (looks eyes ?sex) ?eyes))
+  (if (eq ?sex man) (then
+      (next-row ?eyes-row): ?beard-row
+      (set ?beard (stepped 3 ?beard-row "Beard" (looks beard ?sex) ?beard))
+      (if (not (empty ?beard))
+        (then (set ?beard-color (stepped 4 (next-row ?beard-row) "Beard colour" (beard-colors) ?beard-color (none "As the hair"))))))))
+
+; As the hair, or any colour hair has.
+(define-func (beard-colors) (array text)
+  (array text 16): ?colors
+  (push ?colors "")
+  (append ?colors (looks hair-color ?sex))
+  ?colors)
+
+(define-func (said-of ?file text ?index int ?count int ?none text) text
+  (index-of k-color-names '(eq (late-bind ?item).file ?file)): ?known
+  (cond (case (empty ?file) ?none)
+        (case (>= ?known 0) (nth ?known k-color-names).said)
+        (else (concat (+ ?index 1) " of " ?count))))
+
+; One of a list, gone through with an arrow on each side; gives the one it is now.
+(define-func (stepped ?row-index int ?row rect ?text text ?files (array text) ?now text (none text "None")) text
+  (label ?text (+ ?row.at (vec2 0 (* 0.5 ?row.size.y))) k-designer.name (align left middle))
+  (rect (+ ?row.at (vec2 (* 0.32 ?row.size.x) 0)) (vec2 (* 0.68 ?row.size.x) ?row.size.y)): ?place
+  (rect ?place.at (vec2 ?place.size.y ?place.size.y)): ?left
+  (rect (+ ?place.at (vec2 (- ?place.size.x ?place.size.y) 0)) ?left.size): ?right
+  (count ?files): ?many
+  (index-of ?files '(eq (late-bind ?item) ?now)): ?index
+  (label (said-of ?now ?index ?many ?none) (middle-of ?place) k-designer.value (align centre middle))
+  (row-button step-button (* 2 ?row-index) ?left "<" k-designer.button): ?back
+  (row-button step-button (+ 1 (* 2 ?row-index)) ?right ">" k-designer.button): ?on
+  (cond (case (eq ?many 0) ?now)
+        (case ?on (nth (mod (+ ?index 1) ?many) ?files))
+        (case ?back (nth (mod (+ (max 0 ?index) (- ?many 1)) ?many) ?files))
+        (else ?now)))
+
+(define-func (worn-at ?place text) text
+  (index-of ?worn '(eq (late-bind ?item).place ?place)): ?index
+  (flip (< ?index 0) "" (nth ?index ?worn).file))
+
+(define-func (put-on ?place text ?file text)
+  (keep ?worn '(neq (late-bind ?item).place ?place))
+  (if (not (empty ?file)) (then (push ?worn (worn-thing ?place ?file)))))
+
+(define-func (worn-files) (array text)
+  (array text 16): ?files
+  (for-each ?thing ?worn (push ?files ?thing.file))
+  ?files)
+
+; Nobody is shown with nothing on: an inner top and a bottom, the plain ones or else the first there are.
+(define-func (dress-plainly)
+  (clear ?worn)
+  (wearables ?sex): ?all
+  (flip (eq ?sex man) k-man-wear k-woman-wear): ?plain
+  (for-each ?at k-wear-places
+    (if (not ?at.optional)
+      (then
+        (index-of ?all '(and (eq (late-bind ?item).place ?at.place) (has ?plain (late-bind ?item).file))): ?named
+        (flip (< ?named 0) (index-of ?all '(eq (late-bind ?item).place ?at.place)) ?named): ?index
+        (if (< ?index 0)
+          (then (log-error "nothing in the library can be worn as " ?at.said))
+          (else (put-on ?at.place (nth ?index ?all).file))))))
+  (show-place ?place-index))
+
+(define-func (can-wear ?file text ?place text) bool
+  (not (exists ?worn '(and (neq (late-bind ?item).place ?place) (not (goes-with ?file (late-bind ?item).file))))))
+
+; What can be worn at a place, with none of it first where it can be left off.
+(define-func (cells-of ?at wear-place) (array picture-cell)
+  (array picture-cell 64): ?cells
+  (worn-at ?at.place): ?now
+  (if ?at.optional (then (push ?cells (picture-cell (equipped (empty ?now))))))
+  (for-each ?one (wearables ?sex)
+    (if (eq ?one.place ?at.place)
+      (then (push ?cells (picture-cell (file ?one.file) (equipped (eq ?one.file ?now)) (refused (not (can-wear ?one.file ?at.place))))))))
+  ?cells)
+
+; Turns to another place to wear something at, with what is worn there in the middle.
+(define-func (show-place ?index int)
+  (count k-wear-places): ?many
+  (set ?place-index (mod (+ ?index ?many) ?many))
+  (set ?slot (max 0 (index-of (cells-of (nth ?place-index k-wear-places)) '(late-bind ?item).equipped)))
+  (set ?slot-shown ?slot))
+
+(define-func (turn-wheel ?to int ?many int)
+  (min (- ?many 1) (max 0 ?to)): ?next
+  (if (neq ?next ?slot) (then (set ?slot ?next) (start move-wheel))))
+
+(define-sequence (move-wheel)
+  (one-at-a-time wheel)
+  (while (neq ?slot-shown ?slot)
+    (bind ?from ?slot-shown)
+    (bind ?to (float ?slot))
+    (over k-wheel-seconds ?share
+      (set ?slot-shown (between ?from ?to (* ?share ?share (- 3 (* 2 ?share))))))))
+
+(define-func (kind-of ?file text) text
+  (wearables ?sex): ?all
+  (index-of ?all '(eq (late-bind ?item).file ?file)): ?index
+  (flip (< ?index 0) "None" (capitalized (nth ?index ?all).kind)))
+
+(define-func (draw-wear-page ?first rect)
+  (rect ?first.at (vec2 ?first.size.y ?first.size.y)): ?left
+  (rect (+ ?first.at (vec2 (- ?first.size.x ?first.size.y) 0)) ?left.size): ?right
+  (if (or (row-button place-button 0 ?left "<" k-designer.button) (pressed LEFT)) (then (show-place (- ?place-index 1))))
+  (if (or (row-button place-button 1 ?right ">" k-designer.button) (pressed RIGHT)) (then (show-place (+ ?place-index 1))))
+  (nth ?place-index k-wear-places): ?at
+  (label ?at.said (middle-of ?first) k-designer.value (align centre middle))
+  (cells-of ?at): ?cells
+  (below ?first k-designer.row-gap (wheel-height k-wheel)): ?wheel
+  (box wheel-box ?wheel): ?box
+  (cond (case (or (pressed UP) (> ?box.wheel 0)) (turn-wheel (- ?slot 1) (count ?cells)))
+        (case (or (pressed DOWN) (< ?box.wheel 0)) (turn-wheel (+ ?slot 1) (count ?cells))))
+  (draw-wheel wheel-cell-box k-wheel ?wheel ?cells ?slot-shown): ?picked
+  (below ?wheel k-designer.row-gap k-designer.row-height): ?named
+  (if (< ?slot (count ?cells))
+    (then
+      (nth ?slot ?cells): ?cell
+      (label (concat (kind-of ?cell.file) "   " (+ ?slot 1) " of " (count ?cells)) (middle-of ?named) k-designer.value (align centre middle))
+      (if (or (pressed ENTER) (and (eq ?picked ?slot) (eq ?slot-shown ?slot)))
+        (then (if (not ?cell.refused) (then (put-on ?at.place ?cell.file)))))))
+  (if (and (>= ?picked 0) (neq ?picked ?slot)) (then (turn-wheel ?picked (count ?cells)))))
+
+(define-func (name-fits) bool (is-person-name ?called))
+
+; What is designed is who the stories call player-detective.
+(define-func (finish-person)
+  (if (name-fits)
+    (then
+      (write-character player-detective (the-person) (name ?called) (wear (worn-files))
+        (facts [(character-fact "nationality" ?origin) (character-fact "class-situation" ?class)]))
+      (close @true))
+    (else
+      (set ?is-name-missing @true)
+      (show-design-page "name"))))
+
+(define-func (draw-name-page ?first rect)
+  (label "Name" ?first.at k-designer.name)
+  (below ?first -10 k-designer.row-height): ?line
+  (set ?called (text-entry name-entry ?line ?called k-designer.entry (most 40)))
+  (if (and ?is-name-missing (not (name-fits)))
+    (then (label "First the detective needs a name, of letters" (+ ?line.at (vec2 0 (+ ?line.size.y 6))) k-designer.hint)))
+  (below ?line 50 k-designer.row-height): ?origin-title
+  (label "From" ?origin-title.at k-designer.name)
+  (below ?origin-title -10 k-designer.row-height): ?origins
+  (set ?origin (told-of origin-button ?origins k-origins ?origin))
+  (below ?origins k-designer.section-gap k-designer.row-height): ?class-title
+  (label "Social class" ?class-title.at k-designer.name)
+  (set ?class (told-of class-button (below ?class-title -10 k-designer.row-height) k-classes ?class)))
+
+; One of a few things side by side; gives the one it is now.
+(define-func (told-of ?name-of-box word ?row rect ?choices (array told-choice) ?now text) text
+  (bind ?chosen ?now)
+  (for-each ?i (range (count ?choices))
+    (nth ?i ?choices): ?one
+    (if (choice ?name-of-box ?i (share-of ?row ?i (count ?choices)) ?one.said (eq ?one.value ?now)) (then (bind ?chosen ?one.value))))
+  ?chosen)

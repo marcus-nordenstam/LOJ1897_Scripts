@@ -18,8 +18,10 @@
   (check ?p)
   (if ?p
     (then
-      (make-person ?p (given ?character gender male) (given ?character class-situation middle)
-                   (given ?character nationality (table-sample-weighted nationality-dist value weight))
-                   ?character)
+      (given ?character class-situation middle): ?class
+      (given ?character nationality (table-sample-weighted nationality-dist value weight)): ?nationality
+      (make-person ?p (given ?character gender male) ?class ?nationality ?character)
+      (set-attr ?p own-class ?class)
+      (set-attr ?p own-nationality ?nationality)
       (set-attr ?p game-role player)
       ?p)))

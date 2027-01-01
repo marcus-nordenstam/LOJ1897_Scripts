@@ -1,5 +1,6 @@
 ; Legends of Justice: 1897, from the moment it is started.
 
+(include "ui/design-detective.glisp")
 (include "ui/loading.glisp")
 (include "ui/main-menu.glisp")
 (include "walkabout.glisp")
@@ -20,12 +21,30 @@
   (open region-rain)
   (end-loading))
 
+(define-state is-designed bool @false)
+
+; The player makes the detective. ?is-designed stays @false when they went back instead.
+(define-sequence (design)
+  (show-loading "Setting the stage...")
+  (wait-for (show-scene k-designer.backdrop))
+  (end-loading)
+  (wait-for (open design-detective)): ?done
+  (set ?is-designed (and (substantial ?done) ?done)))
+
+; The menu, until there is a game to play: a saved one, or a new one with its detective.
+(define-sequence (choose-game)
+  (set ?is-designed @false)
+  (wait-for (open main-menu))
+  (while (not (or (save-chosen) ?is-designed))
+    (wait-for (design))
+    (if (not ?is-designed) (then (wait-for (open main-menu))))))
+
 ; Without a screen nobody could leave a menu, so the game begins at once.
 (define-sequence (main)
   (if (is-drawn)
     (then (play-music "Audio/Music/main_menu.mp3")
-          (wait-for (open main-menu))))
-  (wait-for (begin-play "Starting game..."))
+          (wait-for (choose-game))))
+  (wait-for (begin-play (flip (save-chosen) "Loading the saved game..." "Starting game...")))
   (fade-music 3)
   (while @true
     (wait-for (pressed ESC))
