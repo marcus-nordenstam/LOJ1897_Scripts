@@ -18,7 +18,7 @@
 
   (effects
     (bind ?amount (max 0.0 (- (attr ?thing open-amount) (/ (act-dt) k-open-seconds))))
-    (articulate ?thing ?amount)
+    (articulate ?thing ?amount @self)
     (if (<= ?amount 0.0)
         (then
           (set-attr ?thing opening-status shut)

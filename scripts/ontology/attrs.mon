@@ -344,8 +344,8 @@
 (.attr light-status (.entity ^lighting) (.default extinguished) (.per obs) (.flags auto-percept keeps-history))
 ; How far open, 0 shut .. 1 fully open: the pose (articulate ..) swings or slides a part to.
 (.attr open-amount (.entity ^drawer|^movable-barrier) (.type float) (.range 0 1) (.default 0) (.per obs) (.flags auto-percept continuous))
-; A door's hinge: the side of its own box it swings about, and the signed degrees of a
-; full swing (negative swings the other way).
+; A door's or window's hinge: the side of its own box it swings about, and the degrees of a full
+; swing. Their sign is which way a window swings; a door swings away from whoever opens it.
 (.attr hinge-side (.entity ^door-leaf|^movable-barrier) (.type kind side) (.default right) (.flags imperceptible))
 (.attr swing-angle (.entity ^door-leaf|^movable-barrier) (.type float) (.range -180 180) (.default 90) (.flags imperceptible))
 ; A drawer's travel when fully open, as a fraction of its own depth.

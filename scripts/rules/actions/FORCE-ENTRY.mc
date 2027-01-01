@@ -11,7 +11,7 @@
   (tar ^door) (duration (seconds 2 min))
   (effects
     (check (spatial @self can-reach ?door /env))
-    (articulate ?door 1.0)
+    (articulate ?door 1.0 @self)
     (set-attr ?door integrity broken)
     (set-attr ?door lock-status unlocked)
     (set-attr ?door opening-status ajar)

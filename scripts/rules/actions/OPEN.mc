@@ -28,7 +28,7 @@
     (if (eq (attr ?thing lock-status) locked)
         (then (set-outcome ?OPEN /fail))
         (else
-          (articulate ?thing ?amount)
+          (articulate ?thing ?amount @self)
           (if (>= ?amount 1.0)
               (then
                 (set-attr ?thing opening-status ajar)
