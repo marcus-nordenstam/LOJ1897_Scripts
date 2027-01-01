@@ -14,7 +14,7 @@
     (preroll 0.0) (in 0.2) (out 0.2))
 
   (init
-    (check (spatial @self can-reach ?thing /env)))
+    (check (openable-in-reach ?thing)))
 
   (effects
     (bind ?amount (max 0.0 (- (attr ?thing open-amount) (/ (act-dt) k-open-seconds))))

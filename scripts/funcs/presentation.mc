@@ -160,11 +160,15 @@
 (define-func /openable-target (openable-target ?thing)
   (flip (is-a ?thing door-leaf) (spatial ?thing parent /env) ?thing))
 
-; (openable-in-reach ?thing) - ?thing swings or slides and @self can reach it: the
+; (openable-in-reach ?thing) - ?thing swings or slides and lies within k-openable-reach of @self: the
 ; precondition OPEN and CLOSE check, asserted here by their proposer, the player's aim.
 (define-func (openable-in-reach ?thing)
   (and (articulated ?thing)
-       (spatial @self can-reach ?thing /env)))
+       (< (distance (spatial @self bounds /env) (spatial ?thing bounds /env)) k-openable-reach)))
+
+; How far from a door, window or drawer, box to box, it is opened and closed: a metre beyond what can-reach
+; allows a man who faces it, so the player opens a door as he walks up to it.
+(define-const k-openable-reach 2.25)
 
 ; (openable-hint ?thing) - the word the host shows beside the aim dot for ?thing: Locked for a
 ; locked door or drawer, Open for a shut one, Close for an ajar one; @false for a thing that
