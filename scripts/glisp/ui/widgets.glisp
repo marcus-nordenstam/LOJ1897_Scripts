@@ -56,7 +56,7 @@
   (bitmap-size ?picture): ?size
   (max (/ ?screen.size.x ?size.x) (/ ?screen.size.y ?size.y)): ?scale
   (* ?scale ?size): ?drawn
-  (quad (rect (- (middle-of ?screen) (* 0.5 ?drawn)) ?drawn) (texture ?picture) (linear @true)))
+  (quad (rect (- (middle-of ?screen) (* 0.5 ?drawn)) ?drawn) (texture ?picture)))
 
 (define-func (draw-button ?where rect ?text text ?look button-look ?hovered bool)
   (draw-framed ?where (flip ?hovered ?look.hovered ?look.fill) ?look.border ?look.border-width ?look.rounding)
