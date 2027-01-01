@@ -1,0 +1,5 @@
+; The town lives its first days of 1789. Without a screen it lives a week of them by the jump clock.
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1789-01-01" town-startup (clock jump)))
+  (wait-for (live-until "1789-01-31")))
