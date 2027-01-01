@@ -63,6 +63,14 @@
   (handling-hold ?man ?book ?hand)
   ?book)
 
+; A room of ?pub other than ?bar, preferably its back-office.
+(define-func (handling-store ?pub ?bar)
+  (bind ?rooms [])
+  (for-each ?room (spatial ?pub rooms /env)
+    (if (and (neq ?room ?bar) (has-standing-spot ?room)) (then (bind ?rooms (concat ?rooms ?room)))))
+  (check (not (empty ?rooms)))
+  (head (preferably ?rooms back-office)))
+
 ; Every glass in ?bar but one full one goes to ?store, so no restock refills it.
 (define-func (handling-leave-one-glass ?bar ?store)
   (bind ?kept @nothing)
@@ -190,7 +198,7 @@
   (handling-hand-book ?full-hands (spatial ?full-hands right-hand /env))
   (handling-hand-book ?full-hands (spatial ?full-hands left-hand /env))
 
-  (story-cast one-glass (handling-leave-one-glass ?bar-b (head (spatial ?pub-b rooms back-office /env))))
+  (story-cast one-glass (handling-leave-one-glass ?bar-b (handling-store ?pub-b ?bar-b)))
   (movement-nth-home ?town-b 0): ?first-home
   (make-human ?first-home lower male): ?first-drinker
   (story-cast first-drinker ?first-drinker)

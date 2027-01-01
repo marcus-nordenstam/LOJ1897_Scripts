@@ -10,19 +10,17 @@
 ; to be talked to is found there.
 (define-list quiet-house classify-wealth want-drink-driver idle-go-home-driver sleep-driver)
 
+; (dialogue-room-in-a-home ?room-kind ?not-in) - a room of a home outside the building ?not-in, where a man can stand:
+; preferably one of ?room-kind.
 (define-func (dialogue-room-in-a-home ?room-kind ?not-in)
-  (bind ?found @nothing)
-  (for-each ?b (env-entities residential-building)
-    (if (neq ?b ?not-in)
+  (bind ?rooms [])
+  (for-each ?unit (env-entities residential-unit)
+    (if (neq (spatial ?unit building /env) ?not-in)
         (then
-          (for-each ?unit (spatial ?b parts residential-unit /env)
-            (for-each ?room (spatial ?unit rooms /env)
-              (if (eq (kind ?room) ?room-kind)
-                  (then (bind ?found ?room) (break))))
-            (if (substantial ?found) (then (break))))))
-    (if (substantial ?found) (then (break))))
-  (check (substantial ?found))
-  ?found)
+          (for-each ?room (spatial ?unit rooms /env)
+            (if (has-standing-spot ?room) (then (bind ?rooms (concat ?rooms ?room))))))))
+  (check (not (empty ?rooms)))
+  (head (preferably ?rooms ?room-kind)))
 
 (define-func (dialogue-nationality ?h ?nat)
   (enter-mind ?h)
