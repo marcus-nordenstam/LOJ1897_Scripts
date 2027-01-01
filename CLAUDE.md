@@ -52,10 +52,10 @@ scripts/
                     knowledge/ folder, deleted file by file as each skill is ported into
                     rules/ or ruled dead. Do NOT author anything new here.
 
-AUTHORING RULES live in `GrymEngine/Engine/Merlin/CLAUDE.md` (the NPC behaviour authoring conventions) and are
+AUTHORING RULES live in `GrymEngine/src/lib/engine/merlin/CLAUDE.md` (the NPC behaviour authoring conventions) and are
 enforced by mlint:
 
-    E:/Repos/GrymEngine/cmake-build-release-clang-cl/Apps/mlint/mlint.exe --rulebook E:/Repos/LOJ1897_Scripts/scripts/rules
+    E:/Repos/GrymEngine/out/build/release-clang-cl/apps/mlint/mlint.exe --rulebook E:/Repos/LOJ1897_Scripts/scripts/rules
 
 Run it on every rule change, before committing. Exit 0 clean, 1 ISSUE findings, 2 corpus
 load error; never commit NEW findings.
