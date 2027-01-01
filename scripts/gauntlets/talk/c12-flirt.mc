@@ -12,26 +12,11 @@
 ; meal hours, so no hail is sought to set or ask them - and
 ; everything that would take the cast out of the house, busy them elsewhere or open a talk beside the
 ; one judged (getting acquainted) is inhibited: what is judged is the courtship.
-(define-setup c12
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-19-06"
-  presented suitor
-  inhibit errands want-drink-driver get-acquainted-driver
-  make c12-startup)
-
-(define-list gauntlet
-  setup c12
-  seeds 4242
-  end "1700-01-19-22"
-  clock real
-  fps 10
-  validate c12-validate
-  deadline 3)
 
 ; (c12-court ?suitor ?beloved) - ?suitor counts ?beloved a friend and fancies her.
 (define-func (c12-court ?suitor ?beloved)
   (enter-mind ?suitor)
-  (observe ?beloved): ?c12-beloved
+  (observe /omniscient ?beloved): ?c12-beloved
   (debug-befriend ?c12-beloved)
   (feel-stance ?c12-beloved attraction 2.5)
   (exit-mind))
@@ -41,17 +26,17 @@
   (talk-first-home): ?home
   (talk-far-home ?home): ?far-home
   (make-human ?home lower male): ?suitor
-  (setup-cast suitor ?suitor)
+  (story-cast suitor ?suitor)
   (make-human ?home lower female): ?beloved
-  (setup-cast beloved ?beloved)
+  (story-cast beloved ?beloved)
   (make-human ?home lower male): ?lodger
-  (setup-cast lodger ?lodger)
+  (story-cast lodger ?lodger)
   (make-human ?far-home lower male): ?suitor-u
-  (setup-cast suitor-u ?suitor-u)
+  (story-cast suitor-u ?suitor-u)
   (make-human ?far-home lower female): ?beloved-u
-  (setup-cast beloved-u ?beloved-u)
+  (story-cast beloved-u ?beloved-u)
   (make-human ?far-home lower male): ?lodger-u
-  (setup-cast lodger-u ?lodger-u)
+  (story-cast lodger-u ?lodger-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -75,12 +60,12 @@
   (substantial (any {?suitor flirt ?beloved /ever})))
 
 (define-func (c12-validate)
-  (setup-cast suitor): ?suitor
-  (setup-cast beloved): ?beloved
-  (setup-cast lodger): ?lodger
-  (setup-cast suitor-u): ?suitor-u
-  (setup-cast beloved-u): ?beloved-u
-  (setup-cast lodger-u): ?lodger-u
+  (story-cast suitor): ?suitor
+  (story-cast beloved): ?beloved
+  (story-cast lodger): ?lodger
+  (story-cast suitor-u): ?suitor-u
+  (story-cast beloved-u): ?beloved-u
+  (story-cast lodger-u): ?lodger-u
   (expect (presented-lod ?suitor) "c12: the presented suitor is not presented")
   (expect (unpresented-lod ?suitor-u) "c12: the far suitor is presented")
   ; The presented courtship: its decorum, then what she came to know.

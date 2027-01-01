@@ -1,0 +1,11 @@
+; The night of the killing, the player beside one who played cards with the dead man. ESC ends it.
+
+(include "../../stories/lamplighter.mc")
+
+(define-sequence (main)
+  (loading-screen "The night of the killing, the player beside one who played cards with the dead man")
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1897-01-24-21" make-lamplighter-gambler-player
+                         (presented gambler)
+                         (leave-out [errands quiet-house])))
+  (wait-for (pressed ESC))
+  (quit))

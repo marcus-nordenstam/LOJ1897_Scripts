@@ -1,0 +1,10 @@
+; c02 three (c02-three.mc), frame by frame at a locked dt.
+
+(include "c02-three.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" c02-startup
+                         (presented first)
+                         (leave-out [errands set-mealtimes-driver household-table-driver
+                                     want-drink-driver get-acquainted-driver want-work])))
+  (wait-for (live-until "1700-01-19-22" c02-validate (deadline 3))))

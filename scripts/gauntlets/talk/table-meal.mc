@@ -56,7 +56,7 @@
   (set-attr ?man hunger k-table-meal-hunger)
   (set-attr ?man chronotype k-table-meal-chronotype)
   (enter-mind ?man)
-  (observe ?larder)
+  (observe /omniscient ?larder)
   (exit-mind))
 
 ; (table-meal-pub-diner ?man ?pub) - ?man is hungry, carries a comfortable purse, so his supper's price
@@ -85,7 +85,7 @@
 (define-func (table-meal-early-supper ?who ?home)
   (talk-knows-mealtimes ?who ?home)
   (enter-mind ?who)
-  (o /known <occasion-at supper (observe ?home)>): ?tmes-supper
+  (o /known <occasion-at supper (observe /omniscient ?home)>): ?tmes-supper
   (end-belief {?tmes-supper held-on ?})
   (begin-belief {?tmes-supper held-on (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #7:00)})
   (exit-mind))
@@ -96,24 +96,24 @@
   (nth 0 (env-entities pub-building)): ?pub
   (movement-nth-home ?town 0): ?home
   (make-human ?home lower male): ?householder
-  (setup-cast householder ?householder)
+  (story-cast householder ?householder)
   (make-human ?home lower male): ?lodger
-  (setup-cast lodger ?lodger)
+  (story-cast lodger ?lodger)
   (movement-nth-home ?town 1): ?house
   (make-human ?house lower female): ?host
-  (setup-cast host ?host)
+  (story-cast host ?host)
   (movement-nth-home ?town 2): ?guest-home
   (make-human ?guest-home lower male): ?guest
-  (setup-cast guest ?guest)
+  (story-cast guest ?guest)
   (movement-nth-home ?town 3): ?friend-home
   (make-human ?friend-home lower male): ?friend
-  (setup-cast friend ?friend)
+  (story-cast friend ?friend)
   (movement-nth-home ?town 4): ?diner-home
   (make-human ?diner-home lower male): ?diner
-  (setup-cast diner ?diner)
+  (story-cast diner ?diner)
   (movement-nth-home ?town 5): ?neighbour-home
   (make-human ?neighbour-home lower male): ?neighbour
-  (setup-cast neighbour ?neighbour)
+  (story-cast neighbour ?neighbour)
   (table-meal-empty-larders ?diner-home)
   (table-meal-empty-larders ?neighbour-home)
   (initialize-minds)
@@ -177,12 +177,12 @@
 ; meal; the guests' and the diners' meal was started within the wedding and the shift; neither guest
 ; left the wedding.
 (define-func (table-meal-validate)
-  (setup-cast householder): ?householder
-  (setup-cast lodger): ?lodger
-  (setup-cast guest): ?guest
-  (setup-cast friend): ?friend
-  (setup-cast diner): ?diner
-  (setup-cast neighbour): ?neighbour
+  (story-cast householder): ?householder
+  (story-cast lodger): ?lodger
+  (story-cast guest): ?guest
+  (story-cast friend): ?friend
+  (story-cast diner): ?diner
+  (story-cast neighbour): ?neighbour
   (expect (table-meal-ate ?lodger ?householder) "table-meal household: a man never ate")
   (expect (had-life-aim-answer ?lodger ?householder) "table-meal household: the lodger never had his answer")
   (expect (table-meal-talk-within-meal ?lodger ?householder)
@@ -200,13 +200,3 @@
   (expect (had-life-aim-answer ?neighbour ?diner) "table-meal pub: the neighbour never had his answer")
   (expect (table-meal-talk-within-meal ?neighbour ?diner)
           "table-meal pub: their talk was not started within their meal"))
-
-(define-setup table-meal
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented guest
-  inhibit feel-charitable-driver want-worship-driver plan-occasion-driver want-read-mail-driver
-          want-putter-driver want-eat-out-restaurant-driver want-provisions-driver gamble-urge-driver
-          bored-gamble-driver plan-impromptu-supper-driver idle-go-home-driver get-acquainted-driver
-          want-drink-driver want-work
-  make table-meal-startup)

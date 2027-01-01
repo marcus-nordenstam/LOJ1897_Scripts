@@ -1,0 +1,10 @@
+; c10 friends (c10-friends.mc), frame by frame at a locked dt.
+
+(include "c10-friends.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" c10-startup
+                         (presented first)
+                         (leave-out [errands want-drink-driver get-acquainted-driver
+                                     honour-betrothal])))
+  (wait-for (live-until "1700-01-19-22" c10-validate (deadline 3))))

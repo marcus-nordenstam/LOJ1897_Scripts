@@ -1,0 +1,11 @@
+; The aimed gauntlet under the real clock, a day: the first home presented round its suitor, the second out
+; of the bubble.
+
+(include "aimed.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" aimed-startup
+                         (presented suitor)
+                         (leave-out [errands want-drink-driver get-acquainted-driver
+                                     borrowing-driver])))
+  (wait-for (live-until "1700-01-19-22" aimed-validate (deadline 3))))

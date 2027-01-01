@@ -8,7 +8,7 @@
   (seed-property)
   (head (env-entities shop)): ?shop
   (check (substantial ?shop))
-  (setup-cast shop ?shop)
+  (story-cast shop ?shop)
   (shop-front ?shop): ?front
   (create-entity pile ?front): ?till
   (set-attr ?till content-kind coin)
@@ -17,16 +17,16 @@
   (spatial ?building space /env): ?town
   (head (spatial ?building parts residential-unit /env)): ?flat
   (check (substantial ?flat))
-  (setup-cast flat ?flat)
+  (story-cast flat ?flat)
   (make-human ?flat lower male): ?tenant
-  (setup-cast tenant ?tenant)
+  (story-cast tenant ?tenant)
   (homes-outside ?building): ?homes
   (nth 0 ?homes): ?keeper-home
   (make-human ?keeper-home middle male): ?keeper
-  (setup-cast keeper ?keeper)
+  (story-cast keeper ?keeper)
   (nth 1 ?homes): ?customer-home
   (make-human ?customer-home middle male): ?customer
-  (setup-cast customer ?customer)
+  (story-cast customer ?customer)
   (initialize-minds)
   (gauntlet-employ ?keeper ?shop [n Gauntlet Stores])
   (relocate ?keeper (find-spot ?keeper /(on-floor-of ?front)))
@@ -52,11 +52,11 @@
   ?found)
 
 (define-func (shop-validate)
-  (setup-cast shop): ?shop
-  (setup-cast flat): ?flat
-  (setup-cast keeper): ?keeper
-  (setup-cast customer): ?customer
-  (setup-cast tenant): ?tenant
+  (story-cast shop): ?shop
+  (story-cast flat): ?flat
+  (story-cast keeper): ?keeper
+  (story-cast customer): ?customer
+  (story-cast tenant): ?tenant
   (expect (substantial (address-place-name (attr ?shop address))) "shop: its address carries no business's name")
   (expect (unsubstantial (address-place-name (attr ?flat address))) "flat: its address carries the shop's name")
   (expect (neq (attr ?shop address) (attr ?flat address)) "shop and flat: one address")
@@ -64,9 +64,3 @@
   (expect (> (count (spatial (shop-front ?shop) contents pistol /env)) 0) "shop: nothing on its shelves")
   (expect (shop-was-customer ?customer shop) "customer: never a customer of the shop")
   (expect (not (shop-was-customer ?tenant physical-object)) "tenant: a customer at home"))
-
-(define-setup shop
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  inhibit errands idle-go-home-driver get-acquainted-driver want-drink-driver want-work
-  make shop-startup)

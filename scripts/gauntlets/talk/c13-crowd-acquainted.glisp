@@ -1,0 +1,12 @@
+; c13 crowd getting acquainted (c13-crowd-acquainted.mc), frame by frame at a locked dt.
+
+(include "c13-crowd-acquainted.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" c13-startup
+                         (presented crowd-first)
+                         (leave-out [errands want-drink-driver want-work idle-go-home-driver
+                                     sleep-driver household-rest-driver household-retreat-driver
+                                     household-read-driver household-table-driver
+                                     want-to-know-driver])))
+  (wait-for (live-until "1700-01-19-22" c13-validate (deadline 8))))

@@ -14,7 +14,7 @@
 ; (aimed-court ?suitor ?beloved) - ?suitor counts ?beloved a friend and fancies her.
 (define-func (aimed-court ?suitor ?beloved)
   (enter-mind ?suitor)
-  (observe ?beloved): ?ac-beloved
+  (observe /omniscient ?beloved): ?ac-beloved
   (debug-befriend ?ac-beloved)
   (feel-stance ?ac-beloved attraction 2.5)
   (exit-mind))
@@ -24,17 +24,17 @@
   (talk-first-home): ?home
   (talk-far-home ?home): ?far-home
   (make-human ?home lower male): ?suitor
-  (setup-cast suitor ?suitor)
+  (story-cast suitor ?suitor)
   (make-human ?home lower female): ?beloved
-  (setup-cast beloved ?beloved)
+  (story-cast beloved ?beloved)
   (make-human ?home lower male): ?lodger
-  (setup-cast lodger ?lodger)
+  (story-cast lodger ?lodger)
   (make-human ?far-home lower male): ?suitor-u
-  (setup-cast suitor-u ?suitor-u)
+  (story-cast suitor-u ?suitor-u)
   (make-human ?far-home lower female): ?beloved-u
-  (setup-cast beloved-u ?beloved-u)
+  (story-cast beloved-u ?beloved-u)
   (make-human ?far-home lower male): ?lodger-u
-  (setup-cast lodger-u ?lodger-u)
+  (story-cast lodger-u ?lodger-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -67,13 +67,7 @@
   (exit-mind))
 
 (define-func (aimed-validate)
-  (aimed-laws (setup-cast suitor) (setup-cast beloved) (setup-cast lodger))
-  (aimed-laws (setup-cast suitor-u) (setup-cast beloved-u) (setup-cast lodger-u)))
+  (aimed-laws (story-cast suitor) (story-cast beloved) (story-cast lodger))
+  (aimed-laws (story-cast suitor-u) (story-cast beloved-u) (story-cast lodger-u)))
 
 ; As the real clock's (aimed-real.mc): what is judged is the flirt and who sees it.
-(define-setup aimed
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented suitor
-  inhibit errands want-drink-driver get-acquainted-driver borrowing-driver
-  make aimed-startup)

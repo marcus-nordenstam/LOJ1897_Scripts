@@ -1,0 +1,10 @@
+; The movement gauntlet under the real clock: one day, frame by frame at a locked dt, presented round the
+; regular - he walks the navmesh, and so does whoever is within the bubble's range of him; the rest relocate
+; at their walks' caps.
+
+(include "movement.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" movement-startup
+                         (presented regular) (leave-out [errands idle-go-home-driver want-work])))
+  (wait-for (live-until "1700-01-19-22" movement-validate (deadline 13))))

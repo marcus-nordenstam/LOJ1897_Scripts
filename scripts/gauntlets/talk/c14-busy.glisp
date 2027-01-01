@@ -1,0 +1,10 @@
+; c14 busy (c14-busy.mc), frame by frame at a locked dt.
+
+(include "c14-busy.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" c14-startup
+                         (presented cook)
+                         (leave-out [errands household-table-driver want-drink-driver
+                                     get-acquainted-driver want-work])))
+  (wait-for (live-until "1700-01-19-10" c14-validate (deadline 3))))

@@ -51,7 +51,7 @@
 ; who set them holds them: she has no need to set them, and those who wonder about them can ask her.
 (define-func (talk-knows-mealtimes ?who ?home)
   (enter-mind ?who)
-  (observe ?home): ?ckm-home
+  (observe /omniscient ?home): ?ckm-home
   (for-each-row household-meals /(meal ?ckm-kind) /(held-on ?ckm-held-on)
     (o <occasion-at ?ckm-kind ?ckm-home>): ?ckm-meal
     (begin-belief {?ckm-meal held-on ?ckm-held-on}))
@@ -64,7 +64,7 @@
   (begin-belief {@self life-aim respectability-aim})
   (exit-mind)
   (enter-mind ?asker)
-  (observe ?other): ?cwl-other
+  (observe /omniscient ?other): ?cwl-other
   (begin-belief {@self wonder {?cwl-other life-aim ?}})
   (exit-mind))
 
@@ -120,18 +120,18 @@
 ; (talk-befriend ?a ?b) - ?a and ?b are friends, each in his own mind.
 (define-func (talk-befriend ?a ?b)
   (enter-mind ?a)
-  (observe ?b): ?cb-friend
+  (observe /omniscient ?b): ?cb-friend
   (debug-befriend ?cb-friend)
   (exit-mind)
   (enter-mind ?b)
-  (observe ?a): ?cb-friend-back
+  (observe /omniscient ?a): ?cb-friend-back
   (debug-befriend ?cb-friend-back)
   (exit-mind))
 
 ; (talk-see-weather ?who ?town) - ?who has seen the town's weather: he perceives the town.
 (define-func (talk-see-weather ?who ?town)
   (enter-mind ?who)
-  (observe ?town)
+  (observe /omniscient ?town)
   (exit-mind))
 
 ; (talk-engage ?who ?home ?gender) - ?who has just got engaged to someone of ?gender from ?home: news
@@ -143,7 +143,7 @@
   (spatial ?ce-other space /env): ?ce-other-room
   (relocate ?ce-other (find-spot ?ce-other /(on-floor-of (spatial ?who space /env)) /(near ?who)))
   (enter-mind ?who)
-  (observe ?ce-other): ?ce-fiance
+  (observe /omniscient ?ce-other): ?ce-fiance
   (seat-bond fiancee ?ce-fiance): ?ce-engaged
   (begin-belief {@self news ?ce-engaged})
   (exit-mind)

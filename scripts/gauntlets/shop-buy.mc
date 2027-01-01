@@ -7,7 +7,7 @@
 
 (define-func (shop-buy-startup)
   (shop-startup)
-  (customer-wants (setup-cast customer) knife))
+  (customer-wants (story-cast customer) knife))
 
 ; ?customer carries coins enough, and means to have goods of ?kind.
 (define-func (customer-wants ?customer ?kind)
@@ -25,13 +25,7 @@
   ?coins)
 
 (define-func (shop-buy-validate)
-  (setup-cast shop): ?shop
-  (setup-cast customer): ?customer
+  (story-cast shop): ?shop
+  (story-cast customer): ?customer
   (expect (> (acts ?customer buy succ) 0) "customer: never bought the knife")
   (expect (> (shop-takings ?shop) 0) "till: not a coin in it"))
-
-(define-setup shop-buy
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  inhibit errands idle-go-home-driver get-acquainted-driver want-drink-driver want-work
-  make shop-buy-startup)

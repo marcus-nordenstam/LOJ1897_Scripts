@@ -12,34 +12,19 @@
 ; everything that would take the cast out of the house, busy them elsewhere or open a talk beside the
 ; one judged (getting acquainted) is inhibited, and so is the wedding each engagement would set her
 ; planning: what is judged is the talk.
-(define-setup c10
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-19-06"
-  presented first
-  inhibit errands want-drink-driver get-acquainted-driver honour-betrothal
-  make c10-startup)
-
-(define-list gauntlet
-  setup c10
-  seeds 4242
-  end "1700-01-19-22"
-  clock real
-  fps 10
-  validate c10-validate
-  deadline 3)
 
 (define-func (c10-startup)
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower female): ?first
-  (setup-cast first ?first)
+  (story-cast first ?first)
   (make-human ?home lower female): ?second
-  (setup-cast second ?second)
+  (story-cast second ?second)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home lower female): ?first-u
-  (setup-cast first-u ?first-u)
+  (story-cast first-u ?first-u)
   (make-human ?far-home lower female): ?second-u
-  (setup-cast second-u ?second-u)
+  (story-cast second-u ?second-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -52,10 +37,10 @@
   (talk-engage ?second-u ?third-home male))
 
 (define-func (c10-validate)
-  (setup-cast first): ?first
-  (setup-cast second): ?second
-  (setup-cast first-u): ?first-u
-  (setup-cast second-u): ?second-u
+  (story-cast first): ?first
+  (story-cast second): ?second
+  (story-cast first-u): ?first-u
+  (story-cast second-u): ?second-u
   (expect (presented-lod ?first) "c10: the presented first friend is not presented")
   (expect (unpresented-lod ?first-u) "c10: the far first friend is presented")
   ; The presented pair: the talk's protocol, then what they came to know.

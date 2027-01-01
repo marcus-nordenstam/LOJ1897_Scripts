@@ -1,0 +1,14 @@
+; The wedding-news gauntlet under the jump clock: unpresented, every walk a relocation.
+
+(include "wedding-news.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-01" wedding-news-startup
+                         (leave-out [feel-charitable-driver want-worship-driver
+                                     plan-occasion-driver want-read-mail-driver want-putter-driver
+                                     want-eat-out-pub-driver want-eat-out-restaurant-driver
+                                     want-provisions-driver gamble-urge-driver bored-gamble-driver
+                                     plan-impromptu-supper-driver idle-go-home-driver
+                                     get-acquainted-driver want-drink-driver want-work])
+                         (clock jump)))
+  (wait-for (live-until "1700-02-28" wedding-news-validate (deadline 4))))

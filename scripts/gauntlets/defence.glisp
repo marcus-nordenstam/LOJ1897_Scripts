@@ -1,0 +1,14 @@
+; The defence gauntlet under the jump clock: the January window, a week. The attacker is sober by the
+; window, rolling 0.3 of the crime scale, so a scale of 4 makes his assault sure.
+
+(include "defence.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-01" defence-startup
+                         (leave-out [feel-charitable-driver want-worship-driver
+                                     plan-occasion-driver want-read-mail-driver want-putter-driver
+                                     want-drink-driver idle-go-home-driver sleep-driver
+                                     want-attend-guest-driver want-work flee-foe-driver
+                                     stock-larder get-acquainted-driver])
+                         (clock jump) (crime-scale 4.0)))
+  (wait-for (live-until "1700-02-28" defence-validate (deadline 3))))

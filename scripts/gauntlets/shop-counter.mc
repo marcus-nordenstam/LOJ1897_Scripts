@@ -14,17 +14,17 @@
 
 (define-func (shop-counter-startup)
   (shop-startup)
-  (shop-front (setup-cast shop)): ?front
+  (shop-front (story-cast shop)): ?front
   (nth k-long-counter-index (spatial ?front contents counter /env)): ?counter
-  (setup-cast counter ?counter)
+  (story-cast counter ?counter)
   (create-entity behind-the-counter (offset-spot (find-spot cleaver /(on-top-of ?counter) /(near ?counter) /env) k-behind-counter-dx-m k-behind-counter-dz-m) ?front): ?behind
-  (setup-cast behind ?behind)
+  (story-cast behind ?behind)
   (create-entity cleaver (find-spot cleaver /(on-floor-of ?behind) /env) ?front): ?goods
-  (setup-cast goods ?goods)
+  (story-cast goods ?goods)
   (for-each ?pile (spatial ?front contents pile /env)
     (relocate ?pile (find-spot ?pile /(on-top-of ?counter) /env)))
-  (setup-cast customer): ?customer
-  (setup-cast keeper): ?keeper
+  (story-cast customer): ?customer
+  (story-cast keeper): ?keeper
   (relocate ?keeper (find-spot ?keeper /(on-floor-of ?front) /env))
   (relocate ?customer (find-spot ?customer /(on-floor-of ?front) /(near ?counter) /(outside ?behind) /env))
   (movement-teach ?keeper ?behind)
@@ -42,15 +42,9 @@
   ?went)
 
 (define-func (shop-counter-validate)
-  (setup-cast customer): ?customer
-  (setup-cast keeper): ?keeper
+  (story-cast customer): ?customer
+  (story-cast keeper): ?keeper
   (expect (went-behind-counter ?keeper) "keeper: never went behind his counter")
   (expect (> (acts ?keeper serve-customer succ) 0) "keeper: served nobody")
   (expect (> (acts ?customer buy succ) 0) "customer: never bought the cleaver")
   (expect (not (went-behind-counter ?customer)) "customer: went behind the counter"))
-
-(define-setup shop-counter
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  inhibit errands idle-go-home-driver get-acquainted-driver want-drink-driver want-work
-  make shop-counter-startup)

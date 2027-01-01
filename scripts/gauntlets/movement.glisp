@@ -1,0 +1,8 @@
+; The movement gauntlet under the jump clock: the January and April windows, a week each.
+
+(include "movement.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-01" movement-startup
+                         (leave-out [errands idle-go-home-driver want-work]) (clock jump)))
+  (wait-for (live-until "1700-06-30" movement-validate (deadline 3))))

@@ -16,16 +16,16 @@
   (set-attr ?child birth-date (create-date (- (time year) ?years) (time month) (time day)))
   (refresh-age ?child)
   (enter-mind ?child)
-  (seat-bond mother (observe ?mother))
-  (seat-bond father (observe ?father))
+  (seat-bond mother (observe /omniscient ?mother))
+  (seat-bond father (observe /omniscient ?father))
   (exit-mind)
   (enter-mind ?mother)
-  (observe ?child): ?known-child
+  (observe /omniscient ?child): ?known-child
   (seat-bond (kin-label child ?gender) ?known-child)
   (begin-belief {?known-child name (attr ?child name)})
   (exit-mind)
   (enter-mind ?father)
-  (observe ?child): ?fathered-child
+  (observe /omniscient ?child): ?fathered-child
   (seat-bond (kin-label child ?gender) ?fathered-child)
   (begin-belief {?fathered-child name (attr ?child name)})
   (exit-mind)
@@ -36,13 +36,13 @@
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?home
   (make-human ?home lower male): ?father
-  (setup-cast father ?father)
+  (story-cast father ?father)
   (make-human ?home lower female): ?mother
-  (setup-cast mother ?mother)
+  (story-cast mother ?mother)
   (introductions-wed-half ?mother ?father)
   (introductions-wed-half ?father ?mother)
   (introductions-make-child ?home ?mother ?father k-small-child-years): ?elder
-  (setup-cast elder ?elder)
+  (story-cast elder ?elder)
   (introductions-at-term ?mother ?father)
   (initialize-minds)
   (introductions-housemates ?father ?mother ?elder)
@@ -51,7 +51,7 @@
 ; ?one holds ?other as spouse, and knows the name.
 (define-func (introductions-wed-half ?one ?other)
   (enter-mind ?one)
-  (observe ?other): ?iw-other
+  (observe /omniscient ?other): ?iw-other
   (begin-belief {?iw-other name (attr ?other name)})
   (seat-bond spouse ?iw-other)
   (exit-mind))
@@ -71,9 +71,9 @@
   ?named)
 
 (define-func (introductions-validate)
-  (setup-cast mother): ?mother
-  (setup-cast elder): ?elder
-  (setup-cast father): ?father
+  (story-cast mother): ?mother
+  (story-cast elder): ?elder
+  (story-cast father): ?father
   (expect (> (acts ?mother give-birth succ) 0) "mother: never gave birth")
   (enter-mind ?mother)
   (expect (= (count (every {@self child ?})) 2) "mother: does not hold the newborn hers")
@@ -89,9 +89,3 @@
 
 ; The three stay home for the birth and the introductions: the errands that would take the father or
 ; the elder out at the hour the mother introduces the newborn are inhibited.
-(define-setup introductions
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented mother
-  inhibit want-putter-driver want-work want-read-mail-driver want-drink-driver relapse-driver
-  make introductions-startup)

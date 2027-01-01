@@ -15,39 +15,23 @@
 ; one judged (getting acquainted, introductions) is inhibited, the job search her seeded life-aim would
 ; send her on too: what is judged is the talk. A man in a talk hails nobody from inside it, so a talk the
 ; men open between themselves first keeps them from her.
-(define-setup c02
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-19-06"
-  presented first
-  inhibit errands set-mealtimes-driver household-table-driver want-drink-driver get-acquainted-driver
-          want-work
-  make c02-startup)
-
-(define-list gauntlet
-  setup c02
-  seeds 4242
-  end "1700-01-19-22"
-  clock real
-  fps 10
-  validate c02-validate
-  deadline 3)
 
 (define-func (c02-startup)
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?first
-  (setup-cast first ?first)
+  (story-cast first ?first)
   (make-human ?home lower male): ?second
-  (setup-cast second ?second)
+  (story-cast second ?second)
   (make-human ?home lower female): ?cook
-  (setup-cast cook ?cook)
+  (story-cast cook ?cook)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home lower male): ?first-u
-  (setup-cast first-u ?first-u)
+  (story-cast first-u ?first-u)
   (make-human ?far-home lower male): ?second-u
-  (setup-cast second-u ?second-u)
+  (story-cast second-u ?second-u)
   (make-human ?far-home lower female): ?cook-u
-  (setup-cast cook-u ?cook-u)
+  (story-cast cook-u ?cook-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -59,12 +43,12 @@
   (talk-wonder-life-aim ?first-u ?cook-u))
 
 (define-func (c02-validate)
-  (setup-cast first): ?first
-  (setup-cast second): ?second
-  (setup-cast cook): ?cook
-  (setup-cast first-u): ?first-u
-  (setup-cast second-u): ?second-u
-  (setup-cast cook-u): ?cook-u
+  (story-cast first): ?first
+  (story-cast second): ?second
+  (story-cast cook): ?cook
+  (story-cast first-u): ?first-u
+  (story-cast second-u): ?second-u
+  (story-cast cook-u): ?cook-u
   (expect (presented-lod ?first) "c02: the presented first man is not presented")
   (expect (unpresented-lod ?first-u) "c02: the far first man is presented")
   ; The presented three: a talk she was hailed into, then what the men came to know.

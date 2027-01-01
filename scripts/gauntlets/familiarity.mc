@@ -11,8 +11,8 @@
   (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?lodging
-  (setup-cast lodger-a (make-human ?lodging lower male))
-  (setup-cast lodger-b (make-human ?lodging lower male))
+  (story-cast lodger-a (make-human ?lodging lower male))
+  (story-cast lodger-b (make-human ?lodging lower male))
   (initialize-minds)
   (talk-household ?lodging))
 
@@ -25,13 +25,9 @@
   ?fam-familiar)
 
 (define-func (familiarity-validate)
-  (expect (familiarity-familiar (setup-cast lodger-a) (setup-cast lodger-b))
+  (expect (familiarity-familiar (story-cast lodger-a) (story-cast lodger-b))
           "familiarity: a lodger seen every day is no familiar face")
-  (expect (familiarity-familiar (setup-cast lodger-b) (setup-cast lodger-a))
+  (expect (familiarity-familiar (story-cast lodger-b) (story-cast lodger-a))
           "familiarity: a lodger seen every day is no familiar face"))
 
 ; Nothing is inhibited: the lodgers live the week as the town does.
-(define-setup familiarity
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  make familiarity-startup)

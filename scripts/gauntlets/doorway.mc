@@ -12,20 +12,20 @@
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?resident-home
   (make-human ?resident-home lower male): ?resident
-  (setup-cast resident ?resident)
+  (story-cast resident ?resident)
   (movement-open-doors ?resident-home)
   (spatial (spatial ?resident-home building /env) space /env): ?street
   (movement-stand-inside-door ?resident ?resident-home ?street)
   (movement-hand-book ?resident)
   (movement-nth-home ?town 1): ?watcher-home
   (make-human ?watcher-home lower male): ?watcher
-  (setup-cast watcher ?watcher)
+  (story-cast watcher ?watcher)
   (movement-stand-before-door ?watcher ?resident-home ?street)
   (initialize-minds))
 
 (define-func (doorway-validate)
-  (setup-cast resident): ?resident
-  (setup-cast watcher): ?watcher
+  (story-cast resident): ?resident
+  (story-cast watcher): ?watcher
   (enter-mind ?watcher)
   (bind ?watched (debug-to-mind ?resident))
   (expect (substantial (spatial ?watched unit))
@@ -35,9 +35,3 @@
   (expect (< (distance (movement-right-hand-holds ?watched) (spatial ?watched right-hand)) 1.0)
           "watcher: saw the almanac in the resident's hand, but not where it is")
   (exit-mind))
-
-(define-setup doorway
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  inhibit errands want-drink-driver idle-go-home-driver sleep-driver want-work get-acquainted-driver
-  make doorway-startup)

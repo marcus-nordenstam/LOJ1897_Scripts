@@ -1,0 +1,9 @@
+; The shift gauntlet under the real clock: one morning, presented round the customer.
+
+(include "shift.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" shift-startup
+                         (presented customer)
+                         (leave-out [errands idle-go-home-driver want-work])))
+  (wait-for (live-until "1700-01-19-12" shift-validate (deadline 6))))

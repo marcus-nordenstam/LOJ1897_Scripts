@@ -1,0 +1,9 @@
+; The household gauntlet under the real clock: a morning, presented on the mother, judged on all but the
+; wedding, which falls on a later day.
+
+(include "household.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" household-startup
+                         (presented mother)))
+  (wait-for (live-until "1700-01-19-12" household-real-validate (deadline 5))))

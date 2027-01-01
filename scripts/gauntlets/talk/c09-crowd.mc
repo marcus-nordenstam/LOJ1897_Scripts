@@ -9,46 +9,31 @@
 ; The household is primed - everyone under the roof knows the others and that they live there - and
 ; everything that would take the cast out of the house, busy them elsewhere or open a talk beside the
 ; one judged (getting acquainted, introductions) is inhibited: what is judged is the talk.
-(define-setup c09
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-19-06"
-  presented first
-  inhibit errands set-mealtimes-driver household-table-driver want-drink-driver get-acquainted-driver
-  make c09-startup)
-
-(define-list gauntlet
-  setup c09
-  seeds 4242
-  end "1700-01-19-22"
-  clock real
-  fps 10
-  validate c09-validate
-  deadline 3)
 
 (define-func (c09-startup)
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?first
-  (setup-cast first ?first)
+  (story-cast first ?first)
   (make-human ?home lower male): ?second
-  (setup-cast second ?second)
+  (story-cast second ?second)
   (make-human ?home lower male): ?third
-  (setup-cast third ?third)
+  (story-cast third ?third)
   (make-human ?home lower male): ?fourth
-  (setup-cast fourth ?fourth)
+  (story-cast fourth ?fourth)
   (make-human ?home lower female): ?cook
-  (setup-cast cook ?cook)
+  (story-cast cook ?cook)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home lower male): ?first-u
-  (setup-cast first-u ?first-u)
+  (story-cast first-u ?first-u)
   (make-human ?far-home lower male): ?second-u
-  (setup-cast second-u ?second-u)
+  (story-cast second-u ?second-u)
   (make-human ?far-home lower male): ?third-u
-  (setup-cast third-u ?third-u)
+  (story-cast third-u ?third-u)
   (make-human ?far-home lower male): ?fourth-u
-  (setup-cast fourth-u ?fourth-u)
+  (story-cast fourth-u ?fourth-u)
   (make-human ?far-home lower female): ?cook-u
-  (setup-cast cook-u ?cook-u)
+  (story-cast cook-u ?cook-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -74,16 +59,16 @@
   (and ?a-knows ?b-knows ?c-knows ?d-knows))
 
 (define-func (c09-validate)
-  (setup-cast first): ?first
-  (setup-cast second): ?second
-  (setup-cast third): ?third
-  (setup-cast fourth): ?fourth
-  (setup-cast cook): ?cook
-  (setup-cast first-u): ?first-u
-  (setup-cast second-u): ?second-u
-  (setup-cast third-u): ?third-u
-  (setup-cast fourth-u): ?fourth-u
-  (setup-cast cook-u): ?cook-u
+  (story-cast first): ?first
+  (story-cast second): ?second
+  (story-cast third): ?third
+  (story-cast fourth): ?fourth
+  (story-cast cook): ?cook
+  (story-cast first-u): ?first-u
+  (story-cast second-u): ?second-u
+  (story-cast third-u): ?third-u
+  (story-cast fourth-u): ?fourth-u
+  (story-cast cook-u): ?cook-u
   (expect (presented-lod ?first) "c09: the presented first man is not presented")
   (expect (unpresented-lod ?first-u) "c09: the far first man is presented")
   ; The presented crowd: the hails, and never two speaking to her at once.

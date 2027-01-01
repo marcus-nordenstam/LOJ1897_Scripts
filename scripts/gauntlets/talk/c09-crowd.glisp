@@ -1,0 +1,10 @@
+; c09 crowd (c09-crowd.mc), frame by frame at a locked dt.
+
+(include "c09-crowd.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" c09-startup
+                         (presented first)
+                         (leave-out [errands set-mealtimes-driver household-table-driver
+                                     want-drink-driver get-acquainted-driver])))
+  (wait-for (live-until "1700-01-19-22" c09-validate (deadline 3))))

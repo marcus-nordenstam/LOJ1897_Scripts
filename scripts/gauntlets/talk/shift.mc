@@ -17,16 +17,16 @@
   (nth 0 (env-entities pub-building)): ?pub
   (what-bar-room ?pub): ?bar
   (spatial ?pub space /env): ?town
-  (setup-cast pub ?pub)
+  (story-cast pub ?pub)
   (movement-nth-home ?town 0): ?barman-a-home
   (make-human ?barman-a-home lower male): ?barman-a
-  (setup-cast barman-a ?barman-a)
+  (story-cast barman-a ?barman-a)
   (movement-nth-home ?town 1): ?barman-b-home
   (make-human ?barman-b-home lower male): ?barman-b
-  (setup-cast barman-b ?barman-b)
+  (story-cast barman-b ?barman-b)
   (movement-nth-home ?town 2): ?customer-home
   (make-human ?customer-home lower male): ?customer
-  (setup-cast customer ?customer)
+  (story-cast customer ?customer)
   (initialize-minds)
   (gauntlet-employ ?barman-a ?pub [n Shift Taverners])
   (gauntlet-employ ?barman-b ?pub [n Shift Taverners])
@@ -55,9 +55,9 @@
 
 ; The laws every clock keeps.
 (define-func (shift-validate)
-  (setup-cast barman-a): ?barman-a
-  (setup-cast barman-b): ?barman-b
-  (setup-cast customer): ?customer
+  (story-cast barman-a): ?barman-a
+  (story-cast barman-b): ?barman-b
+  (story-cast customer): ?customer
   (expect (> (acts ?barman-a work started) 0) "barman a: never worked his shift")
   (expect (> (acts ?barman-b work started) 0) "barman b: never worked his shift")
   (expect (or (shift-talk-with ?barman-a ?barman-b) (shift-talk-with ?barman-b ?barman-a))
@@ -73,9 +73,3 @@
 
 ; Every errand but drinking, working and getting to know a man is inhibited, so what is judged is the
 ; shift: the talk within it beside the work and the drink.
-(define-setup shift
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented customer
-  inhibit errands idle-go-home-driver want-work
-  make shift-startup)

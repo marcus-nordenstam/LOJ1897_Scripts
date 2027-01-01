@@ -30,20 +30,20 @@
   (movement-street-door ?pub ?street): ?door
   (movement-nth-home ?town 0): ?drinker-home
   (make-human ?drinker-home lower male): ?drinker
-  (setup-cast door-drinker ?drinker)
+  (story-cast door-drinker ?drinker)
   (relocate ?drinker (find-spot ?drinker /(on-floor-of ?bar)))
   (movement-nth-home ?town 1): ?caller-home
   (make-human ?caller-home lower male): ?caller
-  (setup-cast door-caller ?caller)
+  (story-cast door-caller ?caller)
   (relocate ?caller (find-spot ?caller /(on-floor-of ?bar) /(near ?drinker)))
   (movement-nth-home ?town 2): ?stander-home
   (make-human ?stander-home lower male): ?stander
-  (setup-cast street-stander ?stander)
+  (story-cast street-stander ?stander)
   (relocate ?stander (find-spot ?stander /(on-floor-of ?street) /(at-or-near ?door) /(around ?door)
                                 /(min-m 12.0) /(max-m 15.0)))
   (movement-nth-home ?town 3): ?walker-home
   (make-human ?walker-home lower male): ?walker
-  (setup-cast street-walker ?walker)
+  (story-cast street-walker ?walker)
   (relocate ?walker (find-spot ?walker /(on-floor-of ?street) /(near ?stander)))
   (initialize-minds)
   (places-would-ask ?caller ?drinker)
@@ -64,7 +64,7 @@
   ?walks)
 
 ; (places-door-hailer ?caller ?drinker) - the one of the doorway pair whose hail succeeded: the caller
-; when his did. Which of the two hails first the setup leaves open - both want the other's company - and
+; when his did. Which of the two hails first the make func leaves open - both want the other's company - and
 ; the sync lets only one hail stand.
 (define-func (places-door-hailer ?caller ?drinker)
   (flip (> (acts ?caller hail succ) 0) ?caller ?drinker))
@@ -77,10 +77,10 @@
 ; The laws every clock keeps: exactly one hail between each pair, whichever man made it, taken up, the man
 ; hailed never walking for his place in the talk, the question answered.
 (define-func (places-validate)
-  (setup-cast door-drinker): ?drinker
-  (setup-cast door-caller): ?caller
-  (setup-cast street-stander): ?stander
-  (setup-cast street-walker): ?walker
+  (story-cast door-drinker): ?drinker
+  (story-cast door-caller): ?caller
+  (story-cast street-stander): ?stander
+  (story-cast street-walker): ?walker
   (expect (= (+ (acts ?caller hail succ) (acts ?drinker hail succ)) 1)
           "doorway: not exactly one hail between them succeeded")
   (expect (not (and (> (acts ?caller hail started) 0) (> (acts ?drinker hail started) 0)))
@@ -99,19 +99,12 @@
 ; Presented, the man who hailed also takes his place: at the doorway he crosses to the other.
 (define-func (places-validate-real)
   (places-validate)
-  (setup-cast door-caller): ?caller
-  (setup-cast street-walker): ?walker
+  (story-cast door-caller): ?caller
+  (story-cast street-walker): ?walker
   (expect (presented-lod ?caller) "places: the doorway caller is not presented")
   (expect (presented-lod ?walker) "places: the street walker is not presented")
-  (bind ?door-hailer (places-door-hailer ?caller (setup-cast door-drinker)))
+  (bind ?door-hailer (places-door-hailer ?caller (story-cast door-drinker)))
   (expect (> (acts ?door-hailer attend-talk started) 0) "doorway: the man who hailed never took his place")
   (expect (> (places-walks-for-talk ?door-hailer) 0) "doorway: the man who hailed never came to him")
-  (expect (> (acts (places-street-hailer ?walker (setup-cast street-stander)) attend-talk started) 0)
+  (expect (> (acts (places-street-hailer ?walker (story-cast street-stander)) attend-talk started) 0)
           "street: the man who hailed never took his place"))
-
-(define-setup places
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented door-caller
-  inhibit errands idle-go-home-driver get-acquainted-driver want-drink-driver want-work
-  make places-startup)
