@@ -11,6 +11,7 @@
 ; ----------------------------------------------------------------------------
 
 (include "make-person.mc")
+(include "choose-outfit.mc")
 (include "money.mc")
 
 ; (has-standing-spot ?room) - a body made now could stand somewhere on ?room's floor that no other
@@ -56,6 +57,8 @@
       (if ?h
         (then
           (make-person ?h ?gender ?class ?nat ?character)
+          (if (unsubstantial (given ?character wear @nothing))
+            (then (dress ?h (choose-outfit ?gender ?class))))
           (set-attr ?h game-role nonplayer)
           (seed-npc-habits ?h)
           (set-attr ?h parentless 1)
