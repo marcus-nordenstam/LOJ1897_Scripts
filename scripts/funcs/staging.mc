@@ -51,7 +51,7 @@
 ; He has seen ?thing: it is in his mind as a thing of its kind, with its box.
 (define-func (movement-teach ?man ?thing)
   (enter-mind ?man)
-  (observe ?thing)
+  (observe /omniscient ?thing)
   (exit-mind))
 
 ; ?man holds an almanac in his right hand, and knows he does.
@@ -115,10 +115,10 @@
 ; on a neighbour knows him.
 (define-func (household-knows-home ?who ?other ?home)
   (enter-mind ?who)
-  (observe ?other): ?hk-other
-  (observe ?home): ?hk-home
+  (observe /omniscient ?other): ?hk-other
+  (observe /omniscient ?home): ?hk-home
   (for-each ?hk-room (spatial ?home rooms /env)
-    (observe ?hk-room))
+    (observe /omniscient ?hk-room))
   (begin-belief {?hk-other name (attr ?other name)})
   (begin-belief {?hk-other home ?hk-home})
   (exit-mind))
@@ -128,7 +128,7 @@
 ; test or a story presumes he has already told.
 (define-func (introduced-as ?hearer ?speaker ?job)
   (enter-mind ?hearer)
-  (adopt-heard-content (story-heard (observe ?speaker) (formulaic authority-opening ?job)))
+  (adopt-heard-content (story-heard (observe /omniscient ?speaker) (formulaic authority-opening ?job)))
   (exit-mind))
 
 ; (make-named-human ?home ?gender ?name) - a lower-class man of ?gender named ?name, living in ?home.
@@ -141,7 +141,7 @@
   (enter-mind ?man)
   (o org ?org-name): ?org
   (begin-belief {?org name ?org-name})
-  (begin-belief {?org workplace (observe ?place)})
+  (begin-belief {?org workplace (observe /omniscient ?place)})
   (o job {org ?org}): ?job
   (begin-belief {?job org ?org})
   (begin-belief {@self job ?job})

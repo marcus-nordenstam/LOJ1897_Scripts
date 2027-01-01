@@ -46,7 +46,7 @@
 
 (define-func (movement-lock-doors ?building)
   (for-each ?door (spatial ?building exits /env)
-    (set-attr ?door lock-status locked)))
+    (if (has-attr ?door lock-status) (then (set-attr ?door lock-status locked)))))
 
 ; He holds a job, on shift all day every day, at an org whose workplace is ?premises's address: the
 ; premises is in his mind by that address alone.

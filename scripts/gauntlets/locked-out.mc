@@ -7,7 +7,7 @@
 
 (define-func (locked-out-lock ?place)
   (for-each ?door (spatial ?place exits /env)
-    (set-attr ?door lock-status locked)))
+    (if (has-attr ?door lock-status) (then (set-attr ?door lock-status locked)))))
 
 ; ?man, who lives in ?home, stands worn out in the street, and every door of his home is locked.
 (define-func (locked-out-shut-out ?man ?home)

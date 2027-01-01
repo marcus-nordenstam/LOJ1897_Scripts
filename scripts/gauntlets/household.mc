@@ -14,7 +14,7 @@
 ; ?who is betrothed to ?other.
 (define-func (household-betroth-half ?who ?other)
   (enter-mind ?who)
-  (observe ?other): ?hb-other
+  (observe /omniscient ?other): ?hb-other
   (seat-bond fiancee ?hb-other)
   (begin-belief {@self obligation {@self wed ?hb-other} ?hb-other})
   (exit-mind))

@@ -16,10 +16,10 @@
 ; wedding as he holds it.
 (define-func (wedding-invite ?guest ?host ?house)
   (enter-mind ?guest)
-  (observe ?host): ?wi-host
+  (observe /omniscient ?host): ?wi-host
   (o /invent wedding): ?wi-wedding
   (begin-belief {?wi-wedding host ?wi-host})
-  (begin-belief {?wi-wedding venue (observe ?house)})
+  (begin-belief {?wi-wedding venue (observe /omniscient ?house)})
   (begin-belief {?wi-wedding held-on (occasion-held-on (next-lived-date (time date)) k-wedding-from-hour
                                                        k-wedding-to-hour)})
   (begin-belief {?wi-host invite-guest @self ?wi-wedding /succ})

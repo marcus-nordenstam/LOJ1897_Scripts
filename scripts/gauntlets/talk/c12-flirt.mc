@@ -16,7 +16,7 @@
 ; (c12-court ?suitor ?beloved) - ?suitor counts ?beloved a friend and fancies her.
 (define-func (c12-court ?suitor ?beloved)
   (enter-mind ?suitor)
-  (observe ?beloved): ?c12-beloved
+  (observe /omniscient ?beloved): ?c12-beloved
   (debug-befriend ?c12-beloved)
   (feel-stance ?c12-beloved attraction 2.5)
   (exit-mind))

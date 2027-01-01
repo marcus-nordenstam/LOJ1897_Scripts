@@ -14,7 +14,7 @@
 ; (aimed-court ?suitor ?beloved) - ?suitor counts ?beloved a friend and fancies her.
 (define-func (aimed-court ?suitor ?beloved)
   (enter-mind ?suitor)
-  (observe ?beloved): ?ac-beloved
+  (observe /omniscient ?beloved): ?ac-beloved
   (debug-befriend ?ac-beloved)
   (feel-stance ?ac-beloved attraction 2.5)
   (exit-mind))

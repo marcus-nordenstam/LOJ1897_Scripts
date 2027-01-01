@@ -72,7 +72,7 @@
   (talk-see-weather ?lodger ?region)
   (talk-see-weather ?cook ?region)
   (enter-mind ?lodger)
-  (observe ?cook): ?weather-friend
+  (observe /omniscient ?cook): ?weather-friend
   (debug-befriend ?weather-friend)
   (exit-mind))
 

@@ -20,7 +20,7 @@
 ; ?a and ?b know each other: each holds the other's name and work, so an acquaintance.
 (define-func (company-acquaint ?a ?b)
   (enter-mind ?a)
-  (observe ?b): ?ca-other
+  (observe /omniscient ?b): ?ca-other
   (begin-belief {?ca-other name (attr ?b name)})
   (begin-belief {?ca-other job (o /invent factory-worker)})
   (exit-mind))
@@ -29,14 +29,14 @@
 (define-func (company-share-interest ?who ?other ?domain)
   (enter-mind ?who)
   (begin-belief {@self interest ?domain})
-  (observe ?other): ?cs-other
+  (observe /omniscient ?other): ?cs-other
   (begin-belief {?cs-other interest ?domain})
   (exit-mind))
 
 ; ?a holds ?b a friend, as a friendship is held (debug-befriend).
 (define-func (company-befriend ?a ?b)
   (enter-mind ?a)
-  (observe ?b): ?cb-other
+  (observe /omniscient ?b): ?cb-other
   (begin-belief {?cb-other name (attr ?b name)})
   (debug-befriend ?cb-other)
   (exit-mind))

@@ -24,7 +24,7 @@
   (talk-see-weather ?lodger ?town)
   (talk-see-weather ?cook ?town)
   (enter-mind ?lodger)
-  (observe ?cook): ?c11-friend
+  (observe /omniscient ?cook): ?c11-friend
   (debug-befriend ?c11-friend)
   (exit-mind)
   (talk-engage ?lodger ?elsewhere female))

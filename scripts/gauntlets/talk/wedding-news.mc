@@ -20,7 +20,7 @@
 ; younger son, wish-ill for the elder.
 (define-func (wedding-news-care ?man ?other ?verb)
   (enter-mind ?man)
-  (seed-stance (observe ?other) ?verb)
+  (seed-stance (observe /omniscient ?other) ?verb)
   (exit-mind))
 
 ; A child of ?father's, of ?gender, born ?years ago, living at ?home: he holds him his son or daughter
@@ -31,12 +31,12 @@
   (set-attr ?child birth-date (create-date (- (time year) ?years) (time month) (time day)))
   (refresh-age ?child)
   (enter-mind ?child)
-  (observe ?father): ?wnmc-father
+  (observe /omniscient ?father): ?wnmc-father
   (seat-bond father ?wnmc-father)
   (begin-belief {?wnmc-father name (attr ?father name)})
   (exit-mind)
   (enter-mind ?father)
-  (observe ?child): ?wnmc-child
+  (observe /omniscient ?child): ?wnmc-child
   (seat-bond (flip (eq ?gender female) daughter son) ?wnmc-child)
   (begin-belief {?wnmc-child name (attr ?child name)})
   (exit-mind)
@@ -45,7 +45,7 @@
 ; ?child holds ?other his brother or sister and knows his name, having seen him.
 (define-func (wedding-news-siblings ?child ?other)
   (enter-mind ?child)
-  (observe ?other): ?wns-other
+  (observe /omniscient ?other): ?wns-other
   (seat-bond (flip (eq (attr ?other gender) female) sister brother) ?wns-other)
   (begin-belief {?wns-other name (attr ?other name)})
   (exit-mind))
@@ -55,10 +55,10 @@
 (define-func (wedding-news-knows-where ?finder ?guest ?house)
   (enter-mind ?finder)
   (for-each ?wnkw-room (spatial ?house rooms /env)
-    (observe ?wnkw-room)
+    (observe /omniscient ?wnkw-room)
     (for-each ?wnkw-exit (spatial ?wnkw-room exits /env)
-      (observe ?wnkw-exit)))
-  (observe ?guest)
+      (observe /omniscient ?wnkw-exit)))
+  (observe /omniscient ?guest)
   (exit-mind))
 
 ; The room of ?rooms the wedding is kept in: the front room, whose door opens onto ?town, else the

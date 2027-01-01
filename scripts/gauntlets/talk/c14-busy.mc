@@ -37,7 +37,7 @@
   (set-attr ?larder count k-c14-larder)
   (set-attr ?larder dish (table-sample-weighted food-particulars particular draw))
   (enter-mind ?cook)
-  (observe ?larder)
+  (observe /omniscient ?larder)
   (exit-mind)
   (talk-wonder-life-aim ?lodger ?cook))
 

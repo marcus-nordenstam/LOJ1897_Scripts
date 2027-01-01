@@ -75,11 +75,11 @@
 (define-func (terms-threaten ?maker ?victim ?deadline)
   (bind ?window (between (time seconds) (deadline-end ?deadline)))
   (enter-mind ?victim)
-  (observe ?maker): ?tt-maker
+  (observe /omniscient ?maker): ?tt-maker
   (begin-belief {?tt-maker terms @self (consequence -{@self pay ?tt-maker <a-coin-pile k-terms-gauntlet-price> /succ /(during ?window)} {?tt-maker expose @self} ?deadline)})
   (exit-mind)
   (enter-mind ?maker)
-  (observe ?victim): ?tt-victim
+  (observe /omniscient ?victim): ?tt-victim
   (begin-belief {@self terms ?tt-victim (consequence -{?tt-victim pay @self <a-coin-pile k-terms-gauntlet-price> /succ /(during ?window)} {@self expose ?tt-victim} ?deadline)})
   (exit-mind))
 
@@ -102,7 +102,7 @@
   (terms-tie lover ?victim ?lover)
   (household-knows-home ?maker ?wife ?home)
   (enter-mind ?maker)
-  (observe ?victim): ?tl-victim
+  (observe /omniscient ?victim): ?tl-victim
   (observe /omniscient ?wife): ?tl-wife
   (observe /omniscient ?lover): ?tl-lover
   (begin-belief {?tl-lover name (attr ?lover name)})
@@ -128,12 +128,12 @@
 (define-func (terms-forbid-wedding ?father ?son ?deadline)
   (bind ?window (between (time seconds) (deadline-end ?deadline)))
   (enter-mind ?father)
-  (observe ?son): ?tf-son
+  (observe /omniscient ?son): ?tf-son
   (seat-bond child ?tf-son)
   (begin-belief {@self terms ?tf-son (consequence (every {?tf-son wed ? /(during ?window)}) {@self disinherit ?tf-son} ?deadline)})
   (exit-mind)
   (enter-mind ?son)
-  (observe ?father): ?tf-father
+  (observe /omniscient ?father): ?tf-father
   (begin-belief {?tf-father child @self})
   (begin-belief {?tf-father terms @self (consequence (every {@self wed ? /(during ?window)}) {?tf-father disinherit @self} ?deadline)})
   (exit-mind))
@@ -142,7 +142,7 @@
 (define-func (terms-bound-to-wed ?son ?bride ?home ?felt)
   (household-knows-home ?son ?bride ?home)
   (enter-mind ?son)
-  (observe ?bride): ?tb-bride
+  (observe /omniscient ?bride): ?tb-bride
   (begin-belief {@self obligation {@self wed ?tb-bride} ?tb-bride})
   (if (> ?felt 0.0)
       (then (feel-stance ?tb-bride care ?felt)
@@ -154,10 +154,10 @@
 (define-func (terms-cut-off ?father ?elder ?younger ?bride)
   (bind ?now (time seconds))
   (enter-mind ?father)
-  (observe ?elder): ?tc-elder
-  (observe ?bride): ?tc-bride
+  (observe /omniscient ?elder): ?tc-elder
+  (observe /omniscient ?bride): ?tc-bride
   (if (substantial ?younger)
-      (then (observe ?younger): ?tc-younger
+      (then (observe /omniscient ?younger): ?tc-younger
             (begin-belief {?tc-younger name (attr ?younger name)})
             (seat-bond child ?tc-younger)))
   (begin-belief {?tc-bride name (attr ?bride name)})
@@ -172,7 +172,7 @@
 ; ?man holds ?friend a friend, by name.
 (define-func (terms-befriend ?man ?friend)
   (enter-mind ?man)
-  (observe ?friend): ?tb-friend
+  (observe /omniscient ?friend): ?tb-friend
   (begin-belief {?tb-friend name (attr ?friend name)})
   (debug-befriend ?tb-friend)
   (exit-mind))

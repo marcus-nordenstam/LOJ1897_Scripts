@@ -16,16 +16,16 @@
   (set-attr ?child birth-date (create-date (- (time year) ?years) (time month) (time day)))
   (refresh-age ?child)
   (enter-mind ?child)
-  (seat-bond mother (observe ?mother))
-  (seat-bond father (observe ?father))
+  (seat-bond mother (observe /omniscient ?mother))
+  (seat-bond father (observe /omniscient ?father))
   (exit-mind)
   (enter-mind ?mother)
-  (observe ?child): ?known-child
+  (observe /omniscient ?child): ?known-child
   (seat-bond (kin-label child ?gender) ?known-child)
   (begin-belief {?known-child name (attr ?child name)})
   (exit-mind)
   (enter-mind ?father)
-  (observe ?child): ?fathered-child
+  (observe /omniscient ?child): ?fathered-child
   (seat-bond (kin-label child ?gender) ?fathered-child)
   (begin-belief {?fathered-child name (attr ?child name)})
   (exit-mind)
@@ -51,7 +51,7 @@
 ; ?one holds ?other as spouse, and knows the name.
 (define-func (introductions-wed-half ?one ?other)
   (enter-mind ?one)
-  (observe ?other): ?iw-other
+  (observe /omniscient ?other): ?iw-other
   (begin-belief {?iw-other name (attr ?other name)})
   (seat-bond spouse ?iw-other)
   (exit-mind))

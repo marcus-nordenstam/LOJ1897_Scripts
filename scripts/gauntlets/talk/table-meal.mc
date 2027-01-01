@@ -56,7 +56,7 @@
   (set-attr ?man hunger k-table-meal-hunger)
   (set-attr ?man chronotype k-table-meal-chronotype)
   (enter-mind ?man)
-  (observe ?larder)
+  (observe /omniscient ?larder)
   (exit-mind))
 
 ; (table-meal-pub-diner ?man ?pub) - ?man is hungry, carries a comfortable purse, so his supper's price
@@ -85,7 +85,7 @@
 (define-func (table-meal-early-supper ?who ?home)
   (talk-knows-mealtimes ?who ?home)
   (enter-mind ?who)
-  (o /known <occasion-at supper (observe ?home)>): ?tmes-supper
+  (o /known <occasion-at supper (observe /omniscient ?home)>): ?tmes-supper
   (end-belief {?tmes-supper held-on ?})
   (begin-belief {?tmes-supper held-on (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #7:00)})
   (exit-mind))

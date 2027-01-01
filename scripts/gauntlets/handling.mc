@@ -99,7 +99,7 @@
   (bind ?deadline (day-interval (+ ?told (seconds k-handling-debt-days d))))
   (bind ?window (between ?told ?deadline))
   (enter-mind ?payer)
-  (observe ?payee): ?creditor
+  (observe /omniscient ?payee): ?creditor
   (begin-belief {?creditor terms @self (consequence -{@self pay ?creditor <a-coin-pile k-handling-debt-coins> /succ /(during ?window)} {?creditor expose @self} ?deadline)})
   (exit-mind)
   [?window ?deadline])
@@ -111,7 +111,7 @@
   (nth 0 ?terms): ?window
   (nth 1 ?terms): ?deadline
   (enter-mind ?payee)
-  (observe ?payer): ?debtor
+  (observe /omniscient ?payer): ?debtor
   (begin-belief {@self terms ?debtor (consequence -{?debtor pay @self <a-coin-pile k-handling-debt-coins> /succ /(during ?window)} {@self expose ?debtor} ?deadline)})
   (exit-mind))
 
@@ -240,12 +240,12 @@
 
   (initialize-minds)
   (enter-mind ?hailer)
-  (observe ?outbid): ?friend
+  (observe /omniscient ?outbid): ?friend
   (debug-befriend ?friend)
   (exit-mind)
   (talk-wonder-life-aim ?hailer ?outbid)
   (enter-mind ?outbid)
-  (observe ?hailer): ?officer
+  (observe /omniscient ?hailer): ?officer
   (o detective): ?office
   (begin-belief {?officer job ?office})
   (exit-mind)

@@ -42,7 +42,7 @@
 
   (initialize-minds)
   (enter-mind ?attacker)
-  (observe ?defender): ?victim
+  (observe /omniscient ?defender): ?victim
   (begin-belief {?victim name (attr ?defender name)})
   (begin-belief {?victim job (o /invent factory-worker)})
   (exit-mind))
