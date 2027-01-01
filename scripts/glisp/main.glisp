@@ -2,6 +2,7 @@
 
 (include "ui/loading.glisp")
 (include "ui/main-menu.glisp")
+(include "walkabout.glisp")
 (include "../stories/lamplighter.mc")
 
 (define-func (play-on) under-way
@@ -14,6 +15,8 @@
 (define-sequence (begin-play ?said (text 64))
   (show-loading ?said)
   (wait-for (play-on))
+  (present-around @self)
+  (open walkabout)
   (end-loading))
 
 ; Without a screen nobody could leave a menu, so the game begins at once.

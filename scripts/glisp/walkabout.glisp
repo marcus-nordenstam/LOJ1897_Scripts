@@ -1,0 +1,76 @@
+; walkabout.glisp - the player goes about in the world: walks, looks round, aims, and opens doors and drawers.
+
+(include "ui/widgets.glisp")
+
+(declare-mc-func (openable-target ?thing entity) entity)
+(declare-mc-func (openable-hint ?thing entity) symbol)
+(declare-mc-func (openable-act ?thing entity) symbol)
+
+(define-data k-aim-dot
+  (size 8)
+  (color #FFFFFF4D)
+  (inner-size 4)
+  (inner-color #FFFFFF)
+  (hint-offset 20))
+
+(define-data k-key-hint
+  (height 28)
+  (least-width 28)
+  (padding 7)
+  (gap 8)
+  (rounding 5)
+  (border-width 1)
+  (border-bottom 3)
+  (fill #000000E0)
+  (border #FFFFFFA0)
+  (key (text-look (font k-plain-font) (size 16)))
+  (label (text-look (font k-plain-font) (size 18) (shadow #000000E6))))
+
+(define-mode (walkabout)
+  (on-key RMB (use-door (aimed-door)))
+  (frame
+    (if (world-stands) (then (go-about)))))
+
+(define-func (go-about)
+  (steer @self (way-held) (runs (key-held SHIFT)) (sprints (key-held CTRL)) (jumps (and (player-free) (pressed SPACE))))
+  (follow-camera @self (turn (mouse-turn)) (zoom (mouse-wheel)))
+  (if (player-free) (then (draw-aim-dot (aimed-door)))))
+
+(define-func (way-held) vec2
+  (vec2 (- (flip (key-held D) 1.0 0.0) (flip (key-held A) 1.0 0.0))
+        (- (flip (key-held W) 1.0 0.0) (flip (key-held S) 1.0 0.0))))
+
+(define-func (mouse-turn) vec2
+  (* (setting mouse-speed) (mouse-move)): ?turn
+  (vec2 ?turn.x (flip (>= (setting inverted-mouse) 0.5) (- 0 ?turn.y) ?turn.y)))
+
+; The door or drawer the player aims at and can reach, @nothing for none.
+(define-func (aimed-door) entity
+  (flip (player-free) (aimed-thing @self) @nothing): ?thing
+  (flip (substantial ?thing) (openable-target ?thing) @nothing): ?door
+  (flip (and (substantial ?door) (substantial (openable-hint ?door))) ?door @nothing))
+
+(define-func (use-door ?door entity)
+  (flip (substantial ?door) (openable-act ?door) @nothing): ?act
+  (if (substantial ?act) (then (start-act ?act ?door))))
+
+(define-func (draw-aim-dot ?door entity)
+  (middle-of (canvas-rect)): ?middle
+  (draw-dot ?middle k-aim-dot.size k-aim-dot.color)
+  (draw-dot ?middle k-aim-dot.inner-size k-aim-dot.inner-color)
+  (if (substantial ?door)
+    (then (draw-key-hint (+ ?middle (vec2 k-aim-dot.hint-offset 0)) "RMB" (say (openable-hint ?door))))))
+
+(define-func (draw-dot ?middle vec2 ?size float ?color color)
+  (quad (rect (- ?middle (* 0.5 ?size)) (vec2 ?size ?size)) (color ?color) (rounding (* 0.5 ?size))))
+
+(define-func (draw-key-hint ?middle vec2 ?key text ?does text)
+  (max k-key-hint.least-width (+ (text-size ?key k-key-hint.key).x (* 2 k-key-hint.padding))): ?key-width
+  (+ ?key-width k-key-hint.gap (text-size ?does k-key-hint.label).x): ?width
+  (rect (- ?middle (vec2 (* 0.5 ?width) (* 0.5 k-key-hint.height))) (vec2 ?key-width k-key-hint.height)): ?cap
+  (rect (+ ?cap.at k-key-hint.border-width)
+        (- ?cap.size (vec2 (* 2 k-key-hint.border-width) (+ k-key-hint.border-width k-key-hint.border-bottom)))): ?face
+  (quad ?cap (color k-key-hint.border) (rounding k-key-hint.rounding))
+  (quad ?face (color k-key-hint.fill) (rounding (- k-key-hint.rounding k-key-hint.border-width)))
+  (label ?key (middle-of ?face) k-key-hint.key (align centre middle))
+  (label ?does (+ ?cap.at (vec2 (+ ?key-width k-key-hint.gap) (* 0.5 k-key-hint.height))) k-key-hint.label (align left middle)))
