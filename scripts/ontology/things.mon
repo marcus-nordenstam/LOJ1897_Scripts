@@ -134,8 +134,9 @@
       ; Worn things. A garment binds to a wearable socket of the body (tops, bottoms,
       ; coats, cloaks, belts, neckwear, chestwear, gloves); an accessory is worn or
       ; carried without binding to the body (hats, eyewear, footwear, jewelry). The
-      ; garment tools list a thing as wearable when its kind sits under either.
-      (accessory (.flags totable) (.radii 0.075 0.05 0.075)
+      ; garment tools list a thing as wearable when its kind sits under either. Each is a population of
+      ; its own, so what a crowd wears never takes the room other props have to be shown near the player.
+      (accessory (.flags totable) (.radii 0.075 0.05 0.075) (.population (.cap 8192))
         (cufflink (.radii 0.01 0.005 0.01))
         (umbrella (.radii 0.05 0.45 0.05))
         (backpack (.radii 0.175 0.25 0.1))
@@ -166,6 +167,7 @@
           (putty-nose (.worn-on face) (.radii 0.02 0.025 0.02))
           (face-mask (.worn-on lower-face) (.flags covers hides-face) (.radii 0.09 0.06 0.04))))
       (garment (.flags totable) (.worn-on torso) (.presentation-socket "garment-top-innerwear") (.radii 0.25 0.35 0.125)
+        (.population (.cap 8192))
         ; Grouped by the body part a garment is worn on: the torso unless a group says otherwise.
         (police-uniform (.radii 0.275 0.7 0.15))
         (dress (.radii 0.25 0.65 0.15)

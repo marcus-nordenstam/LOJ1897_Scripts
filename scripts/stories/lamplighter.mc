@@ -122,7 +122,8 @@
 
 ; (lamplighter-people) - the seven of the town it happened to.
 (define-func (lamplighter-people)
-  (cast-from-town lamplighter (lamplighter-finders))
+  (cast-from-town lamplighter (lamplighter-finders)): ?lpe-lamplighter
+  (dress-for-work ?lpe-lamplighter lamplighter)
   (cast-from-town killer (townspeople male)): ?lpe-killer
   (cast-from-town victim (townspeople male))
   (cast-from-town gambler (townspeople male))

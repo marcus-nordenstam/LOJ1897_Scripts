@@ -24,10 +24,10 @@
     (concat (env-entities duplex) (env-entities apartment-building)): ?homes
     (count ?homes): ?n
     (check (> ?n 0))
-    (nth ?homes (random-int 0 (- ?n 1))): ?imm-house
+    (nth (random-int 0 (- ?n 1)) ?homes): ?imm-house
     (spatial ?imm-house parts residential-unit /env): ?imm-units
     (check (not (empty ?imm-units)))
-    (nth ?imm-units (random-int 0 (- (count ?imm-units) 1))): ?imm-home
+    (nth (random-int 0 (- (count ?imm-units) 1)) ?imm-units): ?imm-home
     (table-sample-weighted gender-dist value weight): ?gender
     (make-human ?imm-home lower ?gender): ?newcomer
     (check (substantial ?newcomer))
