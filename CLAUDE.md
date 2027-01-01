@@ -39,7 +39,7 @@ scripts/
                     town.mc, dialogue/, shot_street/, and the funcs they share, setup-helpers.mc
     gauntlets/      the behaviour gauntlets: one file with the setup, scenarios and laws
                     (<name>.mc), included by one file per clock, <name>-jump.mc and
-                    <name>-real.mc; the suite is Merlin/tests/gauntlets/run_gauntlets.ps1
+                    <name>-real.mc; the suite is GrymEngine/Tests/Merlin/gauntlets/run_gauntlets.ps1
     boards/         the blackboard keys, public and private, each declared once
     bounds/         the sizes of the kinds no asset gives one
     descriptions/   the named descriptions, (define-description ..), written <name ..>
@@ -51,10 +51,10 @@ scripts/
                     knowledge/ folder, deleted file by file as each skill is ported into
                     rules/ or ruled dead. Do NOT author anything new here.
 
-AUTHORING RULES live in `Merlin/CLAUDE.md` (the NPC behaviour authoring conventions) and are
+AUTHORING RULES live in `GrymEngine/Engine/Merlin/CLAUDE.md` (the NPC behaviour authoring conventions) and are
 enforced by mlint:
 
-    E:/Repos/Merlin/cmake-build-release-visual-studio/src/apps/mlint/mlint.exe --rulebook E:/Repos/LOJ1897_Scripts/scripts/rules
+    E:/Repos/GrymEngine/cmake-build-release-clang-cl/Apps/mlint/mlint.exe --rulebook E:/Repos/LOJ1897_Scripts/scripts/rules
 
 Run it on every rule change, before committing. Exit 0 clean, 1 ISSUE findings, 2 corpus
 load error; never commit NEW findings.
