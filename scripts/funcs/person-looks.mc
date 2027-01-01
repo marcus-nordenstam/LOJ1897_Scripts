@@ -116,7 +116,7 @@
   (if (unsubstantial (attr ?h lash-look)) (then (set-attr ?h lash-look k-no-look))))
 
 ; (person-looks ?h) - all the renderer builds ?h from: his sex, the names of his skin, eyes, hair, hair colour,
-; beard and lashes, "none" for nothing, how his lashes grow, the numbers of his face, body and hands, and the articles he wears.
+; beard and lashes, "none" for nothing, how his lashes grow, how his eyelids fold, the numbers of his face, body and hands, and the articles he wears.
 (define-func /person-looks (person-looks ?h)
   [(flip (eq (attr ?h gender) female) "female" "male")
    (attr ?h skin-look)
@@ -126,6 +126,7 @@
    (attr ?h beard-look)
    (attr ?h lash-look)
    (attr-values ?h lash-style)
+   (attr-values ?h eye-style)
    (attr-values ?h face-shape)
    (attr-values ?h body-shape)
    (attr-values ?h hand-shape)
