@@ -1,4 +1,4 @@
-; walkabout.glisp - the player goes about in the world: walks, looks round, aims, and opens doors and drawers, and is rained on.
+; walkabout.glisp - the player goes about in the world: walks, looks round, aims, opens doors and drawers, and hears the rain.
 
 (include "ui/widgets.glisp")
 
@@ -38,12 +38,15 @@
 (define-func (go-about)
   (steer @self (way-held) (runs (key-held SHIFT)) (sprints (key-held CTRL)) (jumps (and (player-free) (pressed SPACE))))
   (follow-camera @self (turn (mouse-turn)) (zoom (mouse-wheel)))
-  (let-it-rain)
+  (hear-rain)
   (if (player-free) (then (draw-aim-dot (aimed-door)))))
 
-; The rain of the region the player is in, seen and heard.
-(define-func (let-it-rain)
-  (set-weather rain (rain-presented @self) (pace k-rain-pace))
+; The rain that falls is the rain of the region the player is in. Without this mode it is the level's own.
+(define-mode (region-rain)
+  (frame
+    (if (world-stands) (then (set-weather rain (rain-presented @self) (pace k-rain-pace))))))
+
+(define-func (hear-rain)
   (loop-sound "Audio/Ambient/ESM_Rain_Loop_Country_Forest_Light_Steady_NoThunder.wav" (volume (weather rain))))
 
 (define-func (way-held) vec2

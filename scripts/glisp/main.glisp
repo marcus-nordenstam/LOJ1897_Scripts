@@ -17,6 +17,7 @@
   (wait-for (play-on))
   (present-around @self)
   (open walkabout)
+  (open region-rain)
   (end-loading))
 
 ; Without a screen nobody could leave a menu, so the game begins at once.

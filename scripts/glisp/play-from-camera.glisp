@@ -1,0 +1,15 @@
+; The player goes about in the scene that is open in the Editor, from under its camera. Hour and weather are
+; the Editor's, and nobody else is made. ESC ends it.
+
+(include "ui/loading.glisp")
+(include "walkabout.glisp")
+(include "../stories/play-from-camera.mc")
+
+(define-sequence (main)
+  (show-loading "Making the scene ready...")
+  (wait-for (start-open-scene make-player-alone))
+  (present-around @self)
+  (open walkabout)
+  (end-loading)
+  (wait-for (pressed ESC))
+  (quit))
