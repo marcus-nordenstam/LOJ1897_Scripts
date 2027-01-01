@@ -1,11 +1,13 @@
 ; A man not yet told that his brother is dead, the player beside him. ESC ends it.
 
+(include "../ui/loading.glisp")
 (include "../../stories/feelings.mc")
 
 (define-sequence (main)
-  (loading-screen "A man not yet told that his brother is dead, the player beside him")
+  (show-loading "A man not yet told that his brother is dead, the player beside him")
   (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1789-01-25-15" make-feelings-bereaved
                          (presented feeler)
                          (leave-out [errands quiet-house])))
+  (end-loading)
   (wait-for (pressed ESC))
   (quit))

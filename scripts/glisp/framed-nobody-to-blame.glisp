@@ -1,11 +1,13 @@
 ; The day after a killing, with no quarrel of another man to put it on, the player a constable beside the killer. ESC ends it.
 
+(include "ui/loading.glisp")
 (include "../stories/framed.mc")
 
 (define-sequence (main)
-  (loading-screen "The day after a killing, with no quarrel of another man to put it on, the player a constable beside the killer")
+  (show-loading "The day after a killing, with no quarrel of another man to put it on, the player a constable beside the killer")
   (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1789-01-25-15" make-framed-nobody-to-blame
                          (presented killer)
                          (leave-out [errands quiet-house])))
+  (end-loading)
   (wait-for (pressed ESC))
   (quit))

@@ -1,0 +1,177 @@
+; main-menu.glisp - the menu the game begins with, and stops at on ESC.
+
+(include "widgets.glisp")
+
+(define-const k-save-name-bytes 48)
+(define-const k-rows-a-page 8)
+
+(define-data k-menu
+  (width 240)
+  (top 350)
+  (button-height 54)
+  (list-height 40)
+  (label-gap 4)
+  (item-gap 10)
+  (section-gap 20)
+  (left 40)
+  (bottom 40)
+  (volume-pitch 34)
+  (heading (text-look (font k-plain-font) (size 26) (color #D4C4A0)))
+  (status (text-look (font k-plain-font) (size 28) (color #D4C4A0) (shadow #000000CC)))
+  (status-rise 60)
+  (button (button-look))
+  (list (list-look))
+  (slider (slider-look))
+  (checkbox (checkbox-look))
+  (seed-height 44)
+  (entry (entry-look (text (text-look (font k-hand-font) (size 28) (color #D4C4A0)))))
+  (saves-width 640)
+  (saves-top 300)
+  (row-height 40)
+  (row (button-look (text (text-look (font k-plain-font) (size 22) (color #D4C4A0))) (fill #2C2416) (border #4A3C28) (border-width 1))))
+
+(define-state seed (text 20) "78913227")
+
+(define-mode (main-menu)
+  (state
+    (page (text 16) "main")
+    (save-name (text k-save-name-bytes) "")
+    (first-row int 0)
+    (status (text 200) ""))
+  (on-key ESC (leave-page))
+  (frame (draw-menu)))
+
+(in-mode main-menu)
+
+(define-func (leave-page)
+  (cond (case (neq ?open-list "") (set ?open-list ""))
+        (case (neq ?page "main") (show-page "main"))
+        (case (world-stands) (close))))
+
+(define-func (show-page ?name text)
+  (set ?page ?name)
+  (set ?first-row 0)
+  (set ?status "")
+  (set ?open-list ""))
+
+(define-func (draw-menu)
+  (free-mouse)
+  (pause-world)
+  (cover-screen (bitmap "GUI/Main_Menu_Bg.png"))
+  (canvas-rect): ?screen
+  (draw-sound ?screen)
+  (cond (case (eq ?page "save") (draw-save-page ?screen))
+        (case (eq ?page "load") (draw-load-page ?screen))
+        (else (draw-main-page ?screen)))
+  (label ?status (vec2 (middle-of ?screen).x (- ?screen.size.y k-menu.status-rise)) k-menu.status (align centre bottom)))
+
+(define-func (heading ?text text ?at vec2) float
+  (label ?text ?at k-menu.heading)
+  (+ ?at.y (text-size ?text k-menu.heading).y k-menu.label-gap))
+
+(define-func (next-button ?above rect) rect (below ?above k-menu.item-gap k-menu.button-height))
+
+(define-func (draw-main-page ?screen rect)
+  (- (middle-of ?screen).x (* 0.5 k-menu.width)): ?x
+  (heading "SIMULATION SEED" (vec2 ?x k-menu.top)): ?y
+  (rect (vec2 ?x ?y) (vec2 k-menu.width k-menu.seed-height)): ?seed-place
+  (set ?seed (text-entry seed-entry ?seed-place ?seed k-menu.entry (most 9)))
+  (heading "GRAPHICS" (vec2 ?x (+ ?y k-menu.seed-height k-menu.section-gap))): ?graphics-y
+  (rect (vec2 ?x ?graphics-y) (vec2 k-menu.width k-menu.list-height)): ?graphics
+  (choice-box graphics-box ?graphics graphics k-menu.list)
+  (below ?graphics k-menu.item-gap k-menu.list-height): ?display
+  (choice-box display-box ?display display k-menu.list)
+  (heading "Choose Language" (+ ?display.at (vec2 0 (+ k-menu.list-height k-menu.section-gap)))): ?language-y
+  (rect (vec2 ?x ?language-y) (vec2 k-menu.width k-menu.list-height)): ?language
+  (choice-box language-box ?language language k-menu.list)
+  (below ?language k-menu.section-gap k-menu.button-height): ?play
+  (next-button ?play): ?second
+  (next-button ?second): ?third
+  (next-button ?third): ?fourth
+  (if (button play-button ?play (flip (world-stands) "RESUME" "PLAY GAME") k-menu.button) (then (play-game)))
+  (if (world-stands)
+      (then (if (button save-button ?second "SAVE GAME" k-menu.button) (then (open-save-page)))
+            (if (button load-button ?third "LOAD GAME" k-menu.button) (then (show-page "load")))
+            (if (button quit-button ?fourth "QUIT" k-menu.button) (then (quit))))
+      (else (if (button load-button ?second "LOAD GAME" k-menu.button) (then (show-page "load")))
+            (if (button quit-button ?third "QUIT" k-menu.button) (then (quit)))))
+  (choice-rows graphics-box graphics-row ?graphics graphics k-menu.list)
+  (choice-rows display-box display-row ?display display k-menu.list)
+  (choice-rows language-box language-row ?language language k-menu.list))
+
+(define-func (play-game)
+  (if (and (not (world-stands)) (< (whole-number-in ?seed -1) 0))
+      (then (set ?status "The seed is a whole number"))
+      (else (close))))
+
+(define-func (draw-sound ?screen rect)
+  (- ?screen.size.y k-menu.bottom): ?y
+  (volume-slider music-slider 0 "Music" music-volume ?y)
+  (volume-slider voice-slider 1 "Voice" voice-volume ?y)
+  (volume-slider sound-slider 2 "Sound FX" sound-volume ?y)
+  (>= (setting voices) 0.5): ?on
+  (checkbox voices-box (vec2 k-menu.left (- ?y (* 3 k-menu.volume-pitch))) "Voices" ?on k-menu.checkbox): ?now-on
+  (if (neq ?on ?now-on) (then (set-setting voices (flip ?now-on 1 0)))))
+
+(define-func (volume-slider ?name word ?row int ?text text ?what setting ?y float)
+  (setting ?what): ?value
+  (slider ?name (vec2 k-menu.left (- ?y (* ?row k-menu.volume-pitch))) ?text ?value k-menu.slider): ?now
+  (if (neq ?now ?value) (then (set-setting ?what ?now))))
+
+(define-func (saves-place ?screen rect) vec2
+  (vec2 (- (middle-of ?screen).x (* 0.5 k-menu.saves-width)) k-menu.saves-top))
+
+(define-func (is-saved ?name text) bool (exists (saved-games) '(eq (late-bind ?item).name ?name)))
+
+(define-func (open-save-page)
+  (show-page "save")
+  (bind ?n (+ (count (saved-games)) 1))
+  (while (is-saved (concat "Save " ?n)) (bind ?n (+ ?n 1)))
+  (set ?save-name (concat "Save " ?n))
+  (focus-entry save-entry))
+
+(define-func (draw-save-page ?screen rect)
+  (saves-place ?screen): ?at
+  (heading "Save the game as" ?at): ?y
+  (rect (vec2 ?at.x ?y) (vec2 k-menu.saves-width k-menu.seed-height)): ?place
+  (set ?save-name (text-entry save-entry ?place ?save-name k-menu.entry (most k-save-name-bytes)))
+  (below ?place k-menu.item-gap k-menu.button-height): ?save
+  (concat (flip (is-saved ?save-name) "SAVE OVER " "SAVE AS ") ?save-name): ?text
+  (if (or (button save-as-button ?save ?text k-menu.button) (pressed ENTER)) (then (save-as-named)))
+  (draw-saves (below ?save k-menu.section-gap k-menu.row-height)))
+
+(define-func (save-as-named)
+  (cond (case (not (is-save-name ?save-name)) (set ?status "A save is named with letters, digits, spaces, - _ and ."))
+        (case (not (can-save)) (set ?status "Finish the talk or what you are doing first, then save"))
+        (case (save-game ?save-name) (show-page "main") (set ?status (concat "Saved as " ?save-name)))
+        (else (set ?status "The game could not be saved (see log)"))))
+
+(define-func (draw-load-page ?screen rect)
+  (saves-place ?screen): ?at
+  (heading (flip (empty (saved-games)) "No game has been saved yet" "Load a saved game") ?at): ?y
+  (draw-saves (rect (vec2 ?at.x ?y) (vec2 k-menu.saves-width k-menu.row-height))))
+
+(define-func (row-text ?save saved-game) text
+  (flip (empty ?save.title) ?save.name (concat ?save.name "  -  " ?save.title ", " ?save.date " " ?save.time)))
+
+; A page of the saved games from the place of the first on, and the way back under them.
+(define-func (draw-saves ?first rect)
+  (saved-games): ?saves
+  (bind ?place ?first)
+  (for-each ?i (range ?first-row (min (count ?saves) (+ ?first-row k-rows-a-page)))
+    (nth ?i ?saves): ?save
+    (if (row-button saved-row ?i ?place (row-text ?save) k-menu.row) (then (pick-save ?save)))
+    (bind ?place (below ?place k-menu.label-gap k-menu.row-height)))
+  (rect ?place.at (vec2 (* 0.5 (- k-menu.saves-width k-menu.item-gap)) k-menu.button-height)): ?half
+  (rect (+ ?half.at (vec2 (+ ?half.size.x k-menu.item-gap) 0)) ?half.size): ?other-half
+  (> ?first-row 0): ?earlier
+  (< (+ ?first-row k-rows-a-page) (count ?saves)): ?later
+  (if ?earlier (then (if (button newer-button ?half "NEWER" k-menu.button) (then (set ?first-row (- ?first-row k-rows-a-page))))))
+  (if ?later (then (if (button older-button ?other-half "OLDER" k-menu.button) (then (set ?first-row (+ ?first-row k-rows-a-page))))))
+  (+ ?place.at (vec2 0 (flip (or ?earlier ?later) (+ k-menu.button-height k-menu.section-gap) k-menu.section-gap))): ?at
+  (if (button back-button (rect ?at (vec2 k-menu.saves-width k-menu.button-height)) "BACK" k-menu.button) (then (show-page "main"))))
+
+(define-func (pick-save ?save saved-game)
+  (if (eq ?page "save")
+      (then (set ?save-name ?save.name))
+      (else (if (choose-save ?save.name) (then (close))))))

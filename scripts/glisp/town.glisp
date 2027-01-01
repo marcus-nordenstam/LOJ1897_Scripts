@@ -1,9 +1,12 @@
 ; The town living by itself from the new year of 1789, the first of its people the one it is shown round.
 ; ESC ends it.
 
+(include "ui/loading.glisp")
+
 (define-sequence (main)
-  (loading-screen "The town, from the new year of 1789")
+  (show-loading "The town, from the new year of 1789")
   (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1789-01-01" town-real-startup
                          (presented player)))
+  (end-loading)
   (wait-for (pressed ESC))
   (quit))

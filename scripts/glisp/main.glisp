@@ -1,22 +1,30 @@
 ; Legends of Justice: 1897, from the moment it is started.
 
+(include "ui/loading.glisp")
+(include "ui/main-menu.glisp")
 (include "../stories/lamplighter.mc")
 
 (define-func (play-on) under-way
   (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1897-01-24-21" make-lamplighter
                (presented lamplighter)
                (leave-out [errands quiet-house])
-               (resumed (save-chosen))))
+               (resumed (save-chosen))
+               (seed (whole-number-in ?seed -1))))
 
-(define-sequence (main)
-  (play-music "Audio/Music/main_menu.mp3")
-  (wait-for (start-menu))
-  (loading-screen "Starting..")
+(define-sequence (begin-play ?said (text 64))
+  (show-loading ?said)
   (wait-for (play-on))
+  (end-loading))
+
+; Without a screen nobody could leave a menu, so the game begins at once.
+(define-sequence (main)
+  (if (is-drawn)
+    (then (play-music "Audio/Music/main_menu.mp3")
+          (wait-for (open main-menu))))
+  (wait-for (begin-play "Starting game..."))
   (fade-music 3)
   (while @true
     (wait-for (pressed ESC))
-    (wait-for (start-menu))
+    (wait-for (open main-menu))
     (if (save-chosen)
-      (then (loading-screen "Loading the saved game..")
-            (wait-for (play-on))))))
+      (then (wait-for (begin-play "Loading the saved game..."))))))

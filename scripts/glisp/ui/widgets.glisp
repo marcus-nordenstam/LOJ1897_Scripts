@@ -1,0 +1,130 @@
+; widgets.glisp - what menus and pages are made of. Each is drawn where it is told to and says what the
+; player did with it. How one looks is a record: hand on another to make one that looks different.
+
+(define-const k-plain-font "Fonts/YoungSerif-Regular.ttf")
+(define-const k-hand-font "Fonts/LaBelleAurore-Regular.ttf")
+
+(define-record button-look
+  (text text-look (text-look (font k-plain-font) (size 30) (color #D4C4A0)))
+  (fill color #4A3C28)
+  (hovered color #5C4C34)
+  (border color #8B7355)
+  (border-width float 2)
+  (rounding float 0))
+
+(define-record checkbox-look
+  (text text-look (text-look (font k-plain-font) (size 20) (color #D4C4A0)))
+  (size float 24)
+  (gap float 10)
+  (fill color #2C2416)
+  (border color #4A3C28)
+  (border-width float 2)
+  (mark color #D4C4A0)
+  (mark-margin float 6))
+
+(define-record slider-look
+  (text text-look (text-look (font k-plain-font) (size 20) (color #D4C4A0)))
+  (label-width float 110)
+  (length float 180)
+  (thickness float 6)
+  (track color #2C2416)
+  (filled color #8B7355)
+  (knob float 18)
+  (knob-color color #D4C4A0)
+  (knob-hovered color #F4E8CC))
+
+(define-record list-look
+  (text text-look (text-look (font k-plain-font) (size 26) (color #D4C4A0)))
+  (fill color #2C2416)
+  (hovered color #4A3C28)
+  (border color #4A3C28)
+  (border-width float 2)
+  (padding float 12))
+
+(define-func (middle-of ?where rect) vec2 (+ ?where.at (* 0.5 ?where.size)))
+(define-func (inset ?where rect ?by float) rect (rect (+ ?where.at ?by) (- ?where.size (* 2 ?by))))
+(define-func (below ?where rect ?gap float ?height float) rect
+  (rect (+ ?where.at (vec2 0 (+ ?where.size.y ?gap))) (vec2 ?where.size.x ?height)))
+
+(define-func (draw-framed ?where rect ?fill color ?border color ?width float ?rounding float)
+  (quad ?where (color ?border) (rounding ?rounding))
+  (quad (inset ?where ?width) (color ?fill) (rounding (max 0 (- ?rounding ?width)))))
+
+; A picture that fills the screen, cut where its shape is another.
+(define-func (cover-screen ?picture texture)
+  (canvas-rect): ?screen
+  (bitmap-size ?picture): ?size
+  (max (/ ?screen.size.x ?size.x) (/ ?screen.size.y ?size.y)): ?scale
+  (* ?scale ?size): ?drawn
+  (quad (rect (- (middle-of ?screen) (* 0.5 ?drawn)) ?drawn) (texture ?picture) (linear @true)))
+
+(define-func (draw-button ?where rect ?text text ?look button-look ?hovered bool)
+  (draw-framed ?where (flip ?hovered ?look.hovered ?look.fill) ?look.border ?look.border-width ?look.rounding)
+  (label ?text (middle-of ?where) ?look.text (align centre middle)))
+
+; @true in the frame it is pressed.
+(define-func (button ?name word ?where rect ?text text ?look button-look) bool
+  (box ?name ?where): ?box
+  (draw-button ?where ?text ?look ?box.hovered)
+  ?box.pressed)
+
+(define-func (row-button ?name word ?row int ?where rect ?text text ?look button-look) bool
+  (box ?name ?row ?where): ?box
+  (draw-button ?where ?text ?look ?box.hovered)
+  ?box.pressed)
+
+; Whether it is on now. ?at is the middle of its left side.
+(define-func (checkbox ?name word ?at vec2 ?text text ?on bool ?look checkbox-look) bool
+  (rect (- ?at (vec2 0 (* 0.5 ?look.size))) (vec2 ?look.size ?look.size)): ?square
+  (text-size ?text ?look.text): ?text-size
+  (rect ?square.at (vec2 (+ ?look.size ?look.gap ?text-size.x) ?look.size)): ?whole
+  (box ?name ?whole): ?box
+  (draw-framed ?square ?look.fill ?look.border ?look.border-width 0)
+  (if ?on (then (quad (inset ?square ?look.mark-margin) (color ?look.mark))))
+  (label ?text (+ ?at (vec2 (+ ?look.size ?look.gap) 0)) ?look.text (align left middle))
+  (flip ?box.pressed (not ?on) ?on))
+
+; Its value now, from 0 to 1. ?at is the middle of its left side.
+(define-func (slider ?name word ?at vec2 ?text text ?value float ?look slider-look) float
+  (+ ?at (vec2 ?look.label-width 0)): ?from
+  (rect (- ?from (vec2 (* 0.5 ?look.knob) (* 0.5 ?look.knob))) (vec2 (+ ?look.length ?look.knob) ?look.knob)): ?reach
+  (box ?name ?reach (drag left)): ?box
+  (flip ?box.dragged (min 1 (max 0 (/ (- ?box.pointer.x ?from.x) ?look.length))) ?value): ?now
+  (+ ?from (vec2 (* ?now ?look.length) 0)): ?knob
+  (- ?from (vec2 0 (* 0.5 ?look.thickness))): ?corner
+  (label ?text ?at ?look.text (align left middle))
+  (quad (rect ?corner (vec2 ?look.length ?look.thickness)) (color ?look.track) (rounding (* 0.5 ?look.thickness)))
+  (quad (rect ?corner (vec2 (* ?now ?look.length) ?look.thickness)) (color ?look.filled) (rounding (* 0.5 ?look.thickness)))
+  (quad (rect (- ?knob (* 0.5 ?look.knob)) (vec2 ?look.knob ?look.knob))
+    (color (flip (or ?box.hovered ?box.dragged) ?look.knob-hovered ?look.knob-color)) (rounding (* 0.5 ?look.knob)))
+  ?now)
+
+; A list one thing is chosen from. Only one is open at a time, known by its name.
+(define-state open-list (text 48) "")
+
+(define-func (draw-arrow ?where rect ?look list-look)
+  (+ ?where.at (vec2 (- ?where.size.x 20) (* 0.5 ?where.size.y))): ?tip
+  (stroke [(+ ?tip (vec2 -6 -3)) (+ ?tip (vec2 0 4)) (+ ?tip (vec2 6 -3))] 2 ?look.text.color))
+
+(define-func (choice-box ?name word ?where rect ?list choice-list ?look list-look)
+  (box ?name ?where): ?box
+  (choices ?list): ?choices
+  (chosen ?list): ?chosen
+  (draw-framed ?where (flip ?box.hovered ?look.hovered ?look.fill) ?look.border ?look.border-width 0)
+  (if (>= ?chosen 0)
+      (then (label (nth ?chosen ?choices) (+ ?where.at (vec2 ?look.padding (* 0.5 ?where.size.y))) ?look.text (align left middle))))
+  (draw-arrow ?where ?look)
+  (if ?box.pressed (then (set ?open-list (flip (eq ?open-list (say ?name)) "" (say ?name))))))
+
+; The list itself, when it is open. Draw it after all it may lie over.
+(define-func (choice-rows ?name word ?rows word ?where rect ?list choice-list ?look list-look)
+  (if (eq ?open-list (say ?name))
+      (then
+        (choices ?list): ?choices
+        (chosen ?list): ?chosen
+        (for-each ?i (range (count ?choices))
+          (rect (+ ?where.at (vec2 0 (* (+ ?i 1) ?where.size.y))) ?where.size): ?row
+          (box ?rows ?i ?row): ?box
+          (draw-framed ?row (flip (or ?box.hovered (eq ?i ?chosen)) ?look.hovered ?look.fill) ?look.border 1 0)
+          (label (nth ?i ?choices) (+ ?row.at (vec2 ?look.padding (* 0.5 ?row.size.y))) ?look.text (align left middle))
+          (if ?box.pressed (then (choose ?list ?i) (set ?open-list "")))))))

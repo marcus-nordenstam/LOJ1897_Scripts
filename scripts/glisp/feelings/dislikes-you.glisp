@@ -1,11 +1,13 @@
 ; A stranger who dislikes and distrusts the player, who stands beside him. ESC ends it.
 
+(include "../ui/loading.glisp")
 (include "../../stories/feelings.mc")
 
 (define-sequence (main)
-  (loading-screen "A stranger who dislikes and distrusts the player, who stands beside him")
+  (show-loading "A stranger who dislikes and distrusts the player, who stands beside him")
   (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1789-01-25-15" make-feelings-dislikes-you
                          (presented feeler)
                          (leave-out [errands quiet-house])))
+  (end-loading)
   (wait-for (pressed ESC))
   (quit))

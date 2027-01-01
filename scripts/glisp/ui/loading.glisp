@@ -1,0 +1,19 @@
+; loading.glisp - what is shown while a world is made ready.
+
+(include "widgets.glisp")
+
+(define-state loads bool @false)
+(define-const k-loading-look (text-look (font k-plain-font) (size 28) (color #D4C4A0) (shadow #000000CC)))
+
+(define-mode (loading-page ?said (text 300))
+  (frame
+    (free-mouse)
+    (canvas-rect): ?screen
+    (cover-screen (bitmap "GUI/Main_Menu_Bg.png"))
+    (label ?said (vec2 (middle-of ?screen).x (- ?screen.size.y 60)) k-loading-look (align centre bottom) (wrap (* 0.8 ?screen.size.x)))
+    (if (not ?loads) (then (close)))))
+
+(define-func (show-loading ?text text)
+  (set ?loads @true)
+  (open loading-page ?text))
+(define-func (end-loading) (set ?loads @false))
