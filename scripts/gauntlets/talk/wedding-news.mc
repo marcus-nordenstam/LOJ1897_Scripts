@@ -78,16 +78,16 @@
   (spatial ?house rooms /env): ?rooms
   (check (>= (count ?rooms) 1))
   (make-human ?house lower female): ?host
-  (setup-cast host ?host)
+  (story-cast host ?host)
   (movement-nth-home ?town 1): ?home
   (make-human ?home lower male): ?father
-  (setup-cast father ?father)
+  (story-cast father ?father)
   (wedding-news-make-child ?home ?father female k-wedding-news-daughter-years): ?daughter
-  (setup-cast daughter ?daughter)
+  (story-cast daughter ?daughter)
   (wedding-news-make-child ?home ?father male k-wedding-news-finder-years): ?finder
-  (setup-cast finder ?finder)
+  (story-cast finder ?finder)
   (wedding-news-make-child ?home ?father male k-wedding-news-estranged-years): ?estranged
-  (setup-cast estranged ?estranged)
+  (story-cast estranged ?estranged)
   (wedding-news-siblings ?finder ?daughter)
   (wedding-news-siblings ?finder ?estranged)
   (wedding-news-siblings ?estranged ?daughter)
@@ -151,10 +151,10 @@
 ; made no small talk; the father grieves, left the wedding and went to her; the elder son, who wished her
 ; ill, knows she is dead and neither grieves her nor went to her.
 (define-func (wedding-news-validate)
-  (setup-cast finder): ?finder
-  (setup-cast father): ?father
-  (setup-cast estranged): ?estranged
-  (setup-cast daughter): ?daughter
+  (story-cast finder): ?finder
+  (story-cast father): ?father
+  (story-cast estranged): ?estranged
+  (story-cast daughter): ?daughter
   (expect (wedding-news-opened ?father) "wedding-news: no hail of the father opened with the news")
   (expect (<= (wedding-news-lines ?finder ?father) 1) "wedding-news: the son told his father twice")
   (expect (= (acts ?finder catch-up started) 0) "wedding-news: the grieving son made small talk")
@@ -165,13 +165,3 @@
   (expect (wedding-news-knows-dead ?estranged ?daughter) "wedding-news: nobody told the elder son")
   (expect (not (wedding-news-grieves ?estranged ?daughter)) "wedding-news: the elder son grieves her")
   (expect (not (wedding-news-went ?estranged ?daughter)) "wedding-news: the elder son went to her"))
-
-(define-setup wedding-news
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented finder
-  inhibit feel-charitable-driver want-worship-driver plan-occasion-driver want-read-mail-driver
-          want-putter-driver want-eat-out-pub-driver want-eat-out-restaurant-driver want-provisions-driver
-          gamble-urge-driver bored-gamble-driver plan-impromptu-supper-driver idle-go-home-driver
-          get-acquainted-driver want-drink-driver want-work
-  make wedding-news-startup)

@@ -57,11 +57,11 @@
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?lodger
-  (setup-cast lodger ?lodger)
+  (story-cast lodger ?lodger)
   (make-human ?home lower female): ?cook
-  (setup-cast cook ?cook)
+  (story-cast cook ?cook)
   (make-human ?home lower male): ?walker
-  (setup-cast walker ?walker)
+  (story-cast walker ?walker)
   (weather-fog-over ?home)
   (weather-stand-outside ?walker ?home)
   (initialize-minds)
@@ -77,9 +77,9 @@
   (exit-mind))
 
 (define-func (weather-validate)
-  (setup-cast lodger): ?lodger
-  (setup-cast cook): ?cook
-  (setup-cast walker): ?walker
+  (story-cast lodger): ?lodger
+  (story-cast cook): ?cook
+  (story-cast walker): ?walker
   ; Out of doors he saw the fog and held it. The sight law reads each body as the world holds it:
   ; the walker has never seen the cook.
   (enter-mind ?walker)
@@ -95,8 +95,8 @@
 ; The real clock's laws: those above, and the presented lodgers make their smalltalk on the fog.
 (define-func (weather-real-validate)
   (weather-validate)
-  (setup-cast lodger): ?lodger
-  (setup-cast cook): ?cook
+  (story-cast lodger): ?lodger
+  (story-cast cook): ?cook
   (enter-mind ?lodger)
   (bind ?lodger-remarked (weather-remarked (debug-to-mind ?cook) fog))
   (exit-mind)
@@ -106,9 +106,3 @@
   (expect (or ?lodger-remarked ?cook-remarked) "weather: nobody remarked on the fog"))
 
 ; As weather-real.mc: the walker stays in the street, the lodgers at home.
-(define-setup weather
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented lodger
-  inhibit errands want-drink-driver get-acquainted-driver idle-go-home-driver want-work
-  make weather-startup)

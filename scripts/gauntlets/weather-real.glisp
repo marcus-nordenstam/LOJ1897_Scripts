@@ -1,0 +1,11 @@
+; The weather gauntlet under the real clock, by day: the lodger is presented, so the bubble holds the
+; household and the walker before its door, and the two lodgers make their smalltalk.
+
+(include "weather.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-10" weather-startup
+                         (presented lodger)
+                         (leave-out [errands want-drink-driver get-acquainted-driver
+                                     idle-go-home-driver want-work])))
+  (wait-for (live-until "1700-01-19-11" weather-real-validate (deadline 5))))

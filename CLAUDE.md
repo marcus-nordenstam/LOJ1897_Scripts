@@ -35,11 +35,12 @@ scripts/
                     tree with its pops, concepts.mon the abstract tree, the name pools, states.mon
                     the relation definitions, attrs.mon + spatials.mon the attr /
                     spatial / struct definitions, ontology.mon the (using ..) index
-    setups/         the worlds a host can begin, each a (define-setup ..) with its make func:
-                    town.mc, dialogue/, shot_street/, and the funcs they share, setup-helpers.mc
-    gauntlets/      the behaviour gauntlets: one file with the setup, scenarios and laws
-                    (<name>.mc), included by one file per clock, <name>-jump.mc and
-                    <name>-real.mc; the suite is GrymEngine/Tests/Merlin/gauntlets/run_gauntlets.ps1
+    glisp/          the game scripts: main.glisp is the game, the rest start one story or one town
+    stories/        the make funcs of the stories, cast from the town (funcs/casting.mc); loaded only
+                    by a script that includes them
+    gauntlets/      the behaviour gauntlets: one funcs file with the make func, scenarios and laws
+                    (<name>.mc), included by one script per clock, <name>.glisp and <name>-real.glisp;
+                    the suite is GrymEngine/src/tests/merlin/gauntlets/run_gauntlets.ps1
     boards/         the blackboard keys, public and private, each declared once
     bounds/         the sizes of the kinds no asset gives one
     descriptions/   the named descriptions, (define-description ..), written <name ..>

@@ -1,0 +1,11 @@
+; The places gauntlet under the real clock: a morning, frame by frame at a locked dt, presented round the
+; doorway caller, the street pair within the bubble with him.
+
+(include "places.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" places-startup
+                         (presented door-caller)
+                         (leave-out [errands idle-go-home-driver get-acquainted-driver
+                                     want-drink-driver want-work])))
+  (wait-for (live-until "1700-01-19-12" places-validate-real (deadline 4))))

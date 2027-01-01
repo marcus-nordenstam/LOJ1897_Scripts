@@ -1,0 +1,10 @@
+; The counter gauntlet under the jump clock: the January window.
+
+(include "shop-counter.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-01" shop-counter-startup
+                         (leave-out [errands idle-go-home-driver get-acquainted-driver
+                                     want-drink-driver want-work])
+                         (clock jump)))
+  (wait-for (live-until "1700-01-31" shop-counter-validate (deadline 4))))

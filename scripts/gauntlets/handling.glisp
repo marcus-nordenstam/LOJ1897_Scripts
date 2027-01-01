@@ -1,0 +1,9 @@
+; The handling gauntlet under the jump clock: the January window, a week.
+
+(include "handling.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-01" handling-startup
+                         (leave-out [errands idle-go-home-driver get-acquainted-driver want-work])
+                         (clock jump)))
+  (wait-for (live-until "1700-02-28" handling-validate (deadline 3))))

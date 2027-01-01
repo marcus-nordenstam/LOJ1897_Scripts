@@ -1,0 +1,9 @@
+; The giving gauntlet under the real clock: a day, presented round the man who is thanked.
+
+(include "giving.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" giving-startup
+                         (presented thanker)
+                         (leave-out [errands idle-go-home-driver get-acquainted-driver want-work])))
+  (wait-for (live-until "1700-01-19-22" giving-validate (deadline 4))))

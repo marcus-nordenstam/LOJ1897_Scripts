@@ -13,21 +13,6 @@
 ; talk beside the one judged (getting acquainted) is inhibited - the job search her seeded life-aim
 ; would send her on to the church's board among them - and the household's table too, so the lodger
 ; does not sit at it beside her: what is judged is the busy cook.
-(define-setup c14
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-19-06"
-  presented cook
-  inhibit errands household-table-driver want-drink-driver get-acquainted-driver want-work
-  make c14-startup)
-
-(define-list gauntlet
-  setup c14
-  seeds 4242
-  end "1700-01-19-10"
-  clock real
-  fps 10
-  validate c14-validate
-  deadline 3)
 
 ; How hungry the cook rises: past any meal's eligibility.
 (define-const k-c14-hunger 0.8)
@@ -60,14 +45,14 @@
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower female): ?cook
-  (setup-cast cook ?cook)
+  (story-cast cook ?cook)
   (make-human ?home lower male): ?lodger
-  (setup-cast lodger ?lodger)
+  (story-cast lodger ?lodger)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home lower female): ?cook-u
-  (setup-cast cook-u ?cook-u)
+  (story-cast cook-u ?cook-u)
   (make-human ?far-home lower male): ?lodger-u
-  (setup-cast lodger-u ?lodger-u)
+  (story-cast lodger-u ?lodger-u)
   (initialize-minds)
   (c14-household ?home ?cook ?lodger)
   (c14-household ?far-home ?cook-u ?lodger-u))
@@ -146,10 +131,10 @@
   (expect (= (c14-meals-ended-by-reply ?cook) 0) "c14: a reply ended the cook's meal"))
 
 (define-func (c14-validate)
-  (setup-cast cook): ?cook
-  (setup-cast lodger): ?lodger
-  (setup-cast cook-u): ?cook-u
-  (setup-cast lodger-u): ?lodger-u
+  (story-cast cook): ?cook
+  (story-cast lodger): ?lodger
+  (story-cast cook-u): ?cook-u
+  (story-cast lodger-u): ?lodger-u
   (expect (presented-lod ?cook) "c14: the presented cook is not presented")
   (expect (unpresented-lod ?cook-u) "c14: the far cook is presented")
   (c14-judge ?cook ?lodger)

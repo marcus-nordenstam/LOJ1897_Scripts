@@ -174,67 +174,67 @@
 
   (movement-nth-home ?town-a 0): ?outbid-home
   (make-human ?outbid-home lower male): ?outbid
-  (setup-cast outbid ?outbid)
+  (story-cast outbid ?outbid)
   (movement-open-doors ?pub-a)
   (movement-stand-inside-door ?outbid ?pub-a ?street-a)
-  (setup-cast outbid-glass (handling-hand-glass ?outbid @true))
+  (story-cast outbid-glass (handling-hand-glass ?outbid @true))
   (movement-nth-home ?town-a 1): ?hailer-home
   (make-human ?hailer-home lower male): ?hailer
-  (setup-cast hailer ?hailer)
+  (story-cast hailer ?hailer)
   (handling-stand-in ?hailer ?bar-a)
 
   (movement-nth-home ?town-a 2): ?full-hands-home
   (make-human ?full-hands-home lower male): ?full-hands
-  (setup-cast full-hands ?full-hands)
+  (story-cast full-hands ?full-hands)
   (handling-stand-in ?full-hands ?bar-a)
   (handling-hand-book ?full-hands (spatial ?full-hands right-hand /env))
   (handling-hand-book ?full-hands (spatial ?full-hands left-hand /env))
 
-  (setup-cast one-glass (handling-leave-one-glass ?bar-b (head (spatial ?pub-b rooms back-office /env))))
+  (story-cast one-glass (handling-leave-one-glass ?bar-b (head (spatial ?pub-b rooms back-office /env))))
   (movement-nth-home ?town-b 0): ?first-home
   (make-human ?first-home lower male): ?first-drinker
-  (setup-cast first-drinker ?first-drinker)
+  (story-cast first-drinker ?first-drinker)
   (handling-stand-in ?first-drinker ?bar-b)
   (movement-nth-home ?town-b 1): ?second-home
   (make-human ?second-home lower male): ?second-drinker
-  (setup-cast second-drinker ?second-drinker)
+  (story-cast second-drinker ?second-drinker)
   (handling-stand-in ?second-drinker ?bar-b)
 
   (handling-cover-tops ?bar-c)
   (movement-nth-home ?town-c 0): ?full-tables-home
   (make-human ?full-tables-home lower male): ?full-tables
-  (setup-cast full-tables ?full-tables)
+  (story-cast full-tables ?full-tables)
   (handling-stand-in ?full-tables ?bar-c)
-  (setup-cast empty-glass (handling-hand-glass ?full-tables @false))
+  (story-cast empty-glass (handling-hand-glass ?full-tables @false))
 
   (spatial (spatial ?bar-c building /env) space /env): ?street-c
   (movement-nth-home ?town-c 1): ?payer-home
   (make-human ?payer-home lower male): ?payer
-  (setup-cast payer ?payer)
+  (story-cast payer ?payer)
   (movement-stand-before-door ?payer ?pub-c ?street-c)
   (movement-nth-home ?town-c 2): ?payee-home
   (make-human ?payee-home lower male): ?payee
-  (setup-cast payee ?payee)
+  (story-cast payee ?payee)
   (handling-stand-by ?payee ?payer ?street-c)
 
   (movement-nth-home ?town-c 3): ?laden-payer-home
   (make-human ?laden-payer-home lower male): ?laden-payer
-  (setup-cast laden-payer ?laden-payer)
+  (story-cast laden-payer ?laden-payer)
   (movement-stand-before-door ?laden-payer ?pub-c ?street-c)
   (movement-nth-home ?town-c 4): ?laden-payee-home
   (make-human ?laden-payee-home lower male): ?laden-payee
-  (setup-cast laden-payee ?laden-payee)
+  (story-cast laden-payee ?laden-payee)
   (handling-stand-by ?laden-payee ?laden-payer ?street-c)
   (handling-hand-book ?laden-payee (spatial ?laden-payee right-hand /env))
   (handling-hand-book ?laden-payee (spatial ?laden-payee left-hand /env))
 
   (movement-nth-home ?town-a 5): ?debtor-home
   (make-human ?debtor-home lower male): ?debtor
-  (setup-cast debtor ?debtor)
+  (story-cast debtor ?debtor)
   (movement-stand-before-door ?debtor ?pub-a ?street-a)
   (movement-nth-home ?town-b 2): ?creditor-home
   (make-human ?creditor-home lower male): ?creditor
-  (setup-cast creditor ?creditor)
+  (story-cast creditor ?creditor)
   (handling-stand-by ?creditor ?debtor ?street-a)
   (handling-employ ?creditor ?pub-a)
 
@@ -258,40 +258,40 @@
   (handling-stand-by ?debtor ?creditor (handling-home-room ?creditor-home)))
 
 (define-func (handling-validate)
-  (setup-cast outbid): ?outbid
+  (story-cast outbid): ?outbid
   (expect (> (acts ?outbid go-drink interrupted) 0) "outbid: his go-drink was never outbid")
   (expect (> (acts ?outbid put succ) 0) "outbid: never set the glass down")
-  (expect (unsubstantial (spatial (setup-cast outbid-glass) gripped-by /env)) "outbid: the glass is still in a hand")
+  (expect (unsubstantial (spatial (story-cast outbid-glass) gripped-by /env)) "outbid: the glass is still in a hand")
 
-  (setup-cast full-hands): ?full-hands
+  (story-cast full-hands): ?full-hands
   (expect (= (acts ?full-hands get started) 0) "full-hands: went to get a glass with both hands full")
   (expect (= (acts ?full-hands take started) 0) "full-hands: tried to take a glass with both hands full")
 
-  (setup-cast first-drinker): ?first-drinker
-  (setup-cast second-drinker): ?second-drinker
+  (story-cast first-drinker): ?first-drinker
+  (story-cast second-drinker): ?second-drinker
   (expect (> (+ (acts ?first-drinker DRINK succ) (acts ?second-drinker DRINK succ)) 0) "one-glass: nobody drank the glass")
-  (expect (unsubstantial (spatial (setup-cast one-glass) gripped-by /env)) "one-glass: the glass is still in a hand")
+  (expect (unsubstantial (spatial (story-cast one-glass) gripped-by /env)) "one-glass: the glass is still in a hand")
 
-  (setup-cast full-tables): ?full-tables
+  (story-cast full-tables): ?full-tables
   (expect (> (acts ?full-tables put succ) 0) "full-tables: never set the empty glass down")
-  (expect (unsubstantial (spatial (setup-cast empty-glass) gripped-by /env)) "full-tables: the empty glass is still in a hand")
+  (expect (unsubstantial (spatial (story-cast empty-glass) gripped-by /env)) "full-tables: the empty glass is still in a hand")
 
-  (setup-cast payer): ?payer
-  (setup-cast payee): ?payee
+  (story-cast payer): ?payer
+  (story-cast payee): ?payee
   (expect (> (acts ?payer give succ) 0) "clean-give: the give never succeeded")
   (expect (> (acts ?payee receive succ) 0) "clean-give: the receive never succeeded")
   (expect (> (attr (attr ?payee carrying-cash-pile) count) 0) "clean-give: the payee carries no coins")
   (expect (not (handling-threatens ?payee)) "clean-give: the payee still holds the threat he was paid off")
 
-  (setup-cast laden-payee): ?laden-payee
+  (story-cast laden-payee): ?laden-payee
   (expect (> (acts ?laden-payee put succ) 0) "laden-give: never set a book down")
   (expect (> (acts ?laden-payee receive succ) 0) "laden-give: the receive never succeeded")
   (expect (not (handling-failed-taking-coins ?laden-payee)) "laden-give: tried to take the coins with both hands full")
   (expect (> (attr (attr ?laden-payee carrying-cash-pile) count) 0) "laden-give: the payee carries no coins")
   (expect (not (handling-threatens ?laden-payee)) "laden-give: the payee still holds the threat he was paid off")
 
-  (setup-cast debtor): ?debtor
-  (setup-cast creditor): ?creditor
+  (story-cast debtor): ?debtor
+  (story-cast creditor): ?creditor
   (expect (> (acts ?debtor pay succ) 0) "on-his-way: the debtor never paid")
   (expect (= (acts ?debtor give fail) 0) "on-his-way: the give broke")
   (expect (> (acts ?creditor receive succ) 0) "on-his-way: the creditor never took his money")
@@ -301,10 +301,3 @@
 
   (if (real-clock)
       (then (expect (presented-lod ?outbid) "outbid: not presented under the real clock"))))
-
-(define-setup handling
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented outbid
-  inhibit errands idle-go-home-driver get-acquainted-driver want-work
-  make handling-startup)

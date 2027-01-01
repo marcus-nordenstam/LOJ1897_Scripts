@@ -1,0 +1,11 @@
+; The day after a killing: the killer has another man to put it on, the player a constable beside him. ESC ends it.
+
+(include "../stories/framed.mc")
+
+(define-sequence (main)
+  (loading-screen "The day after a killing: the killer has another man to put it on, the player a constable beside him")
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1789-01-25-15" make-framed
+                         (presented killer)
+                         (leave-out [errands quiet-house])))
+  (wait-for (pressed ESC))
+  (quit))

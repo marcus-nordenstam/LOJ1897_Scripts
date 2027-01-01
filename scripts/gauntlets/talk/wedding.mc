@@ -33,14 +33,14 @@
   (spatial ?house rooms /env): ?rooms
   (check (>= (count ?rooms) 2))
   (make-human ?house lower female): ?host
-  (setup-cast host ?host)
+  (story-cast host ?host)
   (movement-nth-home ?town 1): ?caller-home
   (make-human ?caller-home lower male): ?caller
-  (setup-cast caller ?caller)
+  (story-cast caller ?caller)
   (relocate ?caller (find-spot ?caller /(on-floor-of (nth 0 ?rooms))))
   (movement-nth-home ?town 2): ?asked-home
   (make-human ?asked-home lower male): ?asked
-  (setup-cast asked ?asked)
+  (story-cast asked ?asked)
   (relocate ?asked (find-spot ?asked /(on-floor-of (nth 1 ?rooms))))
   (initialize-minds)
   (wedding-invite ?caller ?host ?house)
@@ -68,8 +68,8 @@
 ; The laws: one walked over to the other, a hail between them was taken up while its hailer attended,
 ; the caller had his answer, and neither left the wedding.
 (define-func (wedding-validate)
-  (setup-cast caller): ?caller
-  (setup-cast asked): ?asked
+  (story-cast caller): ?caller
+  (story-cast asked): ?asked
   (expect (> (+ (acts ?caller go-to started) (acts ?asked go-to started)) 0)
           "wedding: neither walked over to the other")
   (expect (> (+ (acts ?caller hail succ) (acts ?asked hail succ)) 0)
@@ -79,13 +79,3 @@
           "wedding: the hail was not taken up while its hailer attended")
   (expect (wedding-stayed ?caller) "wedding: the caller left the wedding")
   (expect (wedding-stayed ?asked) "wedding: the man asked left the wedding"))
-
-(define-setup wedding
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented caller
-  inhibit feel-charitable-driver want-worship-driver plan-occasion-driver want-read-mail-driver
-          want-putter-driver want-eat-out-pub-driver want-eat-out-restaurant-driver want-provisions-driver
-          gamble-urge-driver bored-gamble-driver plan-impromptu-supper-driver idle-go-home-driver
-          get-acquainted-driver want-drink-driver want-work
-  make wedding-startup)

@@ -1,0 +1,11 @@
+; The lamplighter has just found a dead stranger. ESC ends it.
+
+(include "../../stories/lamplighter.mc")
+
+(define-sequence (main)
+  (loading-screen "The lamplighter has just found a dead stranger")
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1897-01-24-21" make-lamplighter-stranger
+                         (presented lamplighter)
+                         (leave-out [errands quiet-house])))
+  (wait-for (pressed ESC))
+  (quit))

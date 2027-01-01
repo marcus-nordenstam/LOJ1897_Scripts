@@ -52,24 +52,24 @@
   (movement-nth-home ?town 1): ?mates-lodging
   (talk-far-home ?lodging): ?far
   (movement-nth-home ?town 2): ?near
-  (setup-cast lodger-a (company-man ?lodging))
-  (setup-cast lodger-b (company-man ?lodging))
-  (setup-cast mate-a (company-man ?mates-lodging))
-  (setup-cast mate-b (company-man ?mates-lodging))
-  (setup-cast parted-a (company-man ?near))
-  (setup-cast parted-b (company-man ?far))
-  (setup-cast stranger-a (company-man ?mates-lodging))
-  (setup-cast stranger-b (company-man ?far))
+  (story-cast lodger-a (company-man ?lodging))
+  (story-cast lodger-b (company-man ?lodging))
+  (story-cast mate-a (company-man ?mates-lodging))
+  (story-cast mate-b (company-man ?mates-lodging))
+  (story-cast parted-a (company-man ?near))
+  (story-cast parted-b (company-man ?far))
+  (story-cast stranger-a (company-man ?mates-lodging))
+  (story-cast stranger-b (company-man ?far))
   (initialize-minds)
   (talk-household ?lodging)
   (talk-household ?mates-lodging)
-  (company-acquaint (setup-cast lodger-a) (setup-cast lodger-b))
-  (company-acquaint (setup-cast lodger-b) (setup-cast lodger-a))
-  (company-share-interest (setup-cast lodger-a) (setup-cast lodger-b) literature)
-  (company-share-interest (setup-cast lodger-b) (setup-cast lodger-a) literature)
-  (company-befriend (setup-cast mate-a) (setup-cast mate-b))
-  (company-befriend (setup-cast mate-b) (setup-cast mate-a))
-  (company-part (setup-cast parted-a) (setup-cast parted-b)))
+  (company-acquaint (story-cast lodger-a) (story-cast lodger-b))
+  (company-acquaint (story-cast lodger-b) (story-cast lodger-a))
+  (company-share-interest (story-cast lodger-a) (story-cast lodger-b) literature)
+  (company-share-interest (story-cast lodger-b) (story-cast lodger-a) literature)
+  (company-befriend (story-cast mate-a) (story-cast mate-b))
+  (company-befriend (story-cast mate-b) (story-cast mate-a))
+  (company-part (story-cast parted-a) (story-cast parted-b)))
 
 ; ?a and ?b met once: ?b, from his far home, stood by ?a long enough for each to know the other, then
 ; went home again, and neither will seek the other out.
@@ -113,14 +113,14 @@
   (or (company-holds ?who ?other like) (company-holds ?who ?other adore)))
 
 (define-func (company-validate)
-  (setup-cast lodger-a): ?lodger-a
-  (setup-cast lodger-b): ?lodger-b
-  (setup-cast mate-a): ?mate-a
-  (setup-cast mate-b): ?mate-b
-  (setup-cast parted-a): ?parted-a
-  (setup-cast parted-b): ?parted-b
-  (setup-cast stranger-a): ?stranger-a
-  (setup-cast stranger-b): ?stranger-b
+  (story-cast lodger-a): ?lodger-a
+  (story-cast lodger-b): ?lodger-b
+  (story-cast mate-a): ?mate-a
+  (story-cast mate-b): ?mate-b
+  (story-cast parted-a): ?parted-a
+  (story-cast parted-b): ?parted-b
+  (story-cast stranger-a): ?stranger-a
+  (story-cast stranger-b): ?stranger-b
   (expect (or (company-holds ?lodger-a ?lodger-b friend) (company-holds ?lodger-b ?lodger-a friend))
           "company: lodgers who meet and fit never became friends")
   (expect (and (company-kept ?mate-a ?mate-b) (company-kept ?mate-b ?mate-a))
@@ -137,7 +137,3 @@
 
 ; Nothing is inhibited: the four pairs live their six months as the town does, the pubs, the church and
 ; the job board included.
-(define-setup company
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  make company-startup)

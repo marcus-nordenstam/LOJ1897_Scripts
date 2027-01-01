@@ -30,18 +30,18 @@
 
   (movement-nth-home ?town-a 0): ?thanker-home
   (make-human ?thanker-home lower male): ?thanker
-  (setup-cast thanker ?thanker)
+  (story-cast thanker ?thanker)
   (movement-nth-home ?town-a 1): ?giver-home
   (make-human ?giver-home lower male): ?giver
-  (setup-cast giver ?giver)
+  (story-cast giver ?giver)
 
   (movement-nth-home ?town-a 2): ?busy-home
   (make-human ?busy-home middle male): ?busy
-  (setup-cast busy ?busy)
+  (story-cast busy ?busy)
   (handling-employ ?busy ?pub-a)
   (movement-nth-home ?town-a 3): ?caller-home
   (make-human ?caller-home lower male): ?caller
-  (setup-cast caller ?caller)
+  (story-cast caller ?caller)
 
   (initialize-minds)
   (handling-owe-held ?giver ?thanker)
@@ -50,24 +50,17 @@
   (giving-call-on ?busy ?caller ?busy-home))
 
 (define-func (giving-validate)
-  (setup-cast thanker): ?thanker
-  (setup-cast giver): ?giver
+  (story-cast thanker): ?thanker
+  (story-cast giver): ?giver
   (expect (> (acts ?giver give succ) 0) "thanked: the gift never changed hands")
   (expect (> (acts ?thanker receive succ) 0) "thanked: he never took the gift")
   (expect (= (acts ?thanker turn-down started) 0) "thanked: he turned the gift down")
 
-  (setup-cast busy): ?busy
-  (setup-cast caller): ?caller
+  (story-cast busy): ?busy
+  (story-cast caller): ?caller
   (expect (> (acts ?busy turn-down succ) 0) "not-now: he never turned the money down for his work")
   (expect (= (acts ?busy receive started) 0) "not-now: he took the money though his shift called him")
   (expect (> (acts ?caller pay fail) 0) "not-now: the payment did not fail on his refusal")
 
   (if (real-clock)
       (then (expect (presented-lod ?thanker) "thanked: not presented under the real clock"))))
-
-(define-setup giving
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented thanker
-  inhibit errands idle-go-home-driver get-acquainted-driver want-work
-  make giving-startup)

@@ -26,17 +26,17 @@
   (movement-nth-home ?town 1): ?bride-home
   (movement-nth-home ?town 2): ?birth-home
   (make-human ?groom-home lower male): ?groom
-  (setup-cast groom ?groom)
+  (story-cast groom ?groom)
   (make-human ?groom-home lower female): ?groom-mother
-  (setup-cast groom-mother ?groom-mother)
+  (story-cast groom-mother ?groom-mother)
   (make-human ?bride-home lower female): ?bride
-  (setup-cast bride ?bride)
+  (story-cast bride ?bride)
   (make-human ?bride-home lower male): ?bride-father
-  (setup-cast bride-father ?bride-father)
+  (story-cast bride-father ?bride-father)
   (make-human ?birth-home lower male): ?father
-  (setup-cast father ?father)
+  (story-cast father ?father)
   (make-human ?birth-home lower female): ?mother
-  (setup-cast mother ?mother)
+  (story-cast mother ?mother)
   (introductions-at-term ?mother ?father)
   (household-knows-home ?bride ?groom ?groom-home)
   (household-knows-home ?groom ?bride ?bride-home)
@@ -97,7 +97,7 @@
 
 ; The mother's child, born in the run, in her household and home.
 (define-func (household-birth-validate)
-  (setup-cast mother): ?mother
+  (story-cast mother): ?mother
   (expect (> (acts ?mother give-birth succ) 0) "household: the mother never gave birth")
   (household-newborn ?mother): ?baby
   (expect (substantial ?baby) "household: no child was born")
@@ -108,7 +108,7 @@
 
 ; The newborn sleeps where it is laid, and walks nowhere to do it.
 (define-func (household-newborn-sleeps-validate)
-  (bind ?baby (household-newborn (setup-cast mother)))
+  (bind ?baby (household-newborn (story-cast mother)))
   (if (substantial ?baby)
       (then
         (expect (> (acts ?baby SLEEP succ) 0) "household: the newborn never slept")
@@ -119,8 +119,8 @@
   (household-birth-validate))
 
 (define-func (household-validate)
-  (setup-cast groom): ?groom
-  (setup-cast bride): ?bride
+  (story-cast groom): ?groom
+  (story-cast bride): ?bride
   (household-homes-validate)
   (household-birth-validate)
   (household-newborn-sleeps-validate)
@@ -128,9 +128,3 @@
   (expect (= (household-of ?bride) (household-of ?groom)) "household: the bride is not in his household")
   (expect (= (household-home-address ?bride) (household-home-address ?groom)) "household: the bride lives elsewhere")
   (expect (= (bb-public-read (household-of ?groom) bbk-cook) ?bride) "household: the bride does not cook"))
-
-(define-setup household
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented mother
-  make household-startup)

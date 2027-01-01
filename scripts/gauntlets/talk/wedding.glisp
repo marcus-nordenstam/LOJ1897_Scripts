@@ -1,0 +1,14 @@
+; The wedding gauntlet under the jump clock: unpresented, the walk over is a relocation.
+
+(include "wedding.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-01" wedding-startup
+                         (leave-out [feel-charitable-driver want-worship-driver
+                                     plan-occasion-driver want-read-mail-driver want-putter-driver
+                                     want-eat-out-pub-driver want-eat-out-restaurant-driver
+                                     want-provisions-driver gamble-urge-driver bored-gamble-driver
+                                     plan-impromptu-supper-driver idle-go-home-driver
+                                     get-acquainted-driver want-drink-driver want-work])
+                         (clock jump)))
+  (wait-for (live-until "1700-02-28" wedding-validate (deadline 4))))

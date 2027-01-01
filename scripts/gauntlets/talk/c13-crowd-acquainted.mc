@@ -15,22 +15,6 @@
 
 ; Everything that would take the crowd out of the pub or busy them elsewhere is inhibited: what is
 ; judged is a crowd getting acquainted.
-(define-setup c13
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-19-06"
-  presented crowd-first
-  inhibit errands want-drink-driver want-work idle-go-home-driver sleep-driver household-rest-driver
-          household-retreat-driver household-read-driver household-table-driver want-to-know-driver
-  make c13-startup)
-
-(define-list gauntlet
-  setup c13
-  seeds 4242
-  end "1700-01-19-22"
-  clock real
-  fps 10
-  validate c13-validate
-  deadline 8)
 
 (define-const k-c13-crowd 18)
 
@@ -86,9 +70,9 @@
   (nth 0 (env-entities pub-building)): ?pub
   (c13-far-pub ?pub): ?far-pub
   (c13-crowd (c13-homes 0) (what-bar-room ?pub)): ?first
-  (setup-cast crowd-first ?first)
+  (story-cast crowd-first ?first)
   (c13-crowd (c13-homes k-c13-crowd) (what-bar-room ?far-pub)): ?first-u
-  (setup-cast crowd-first-u ?first-u)
+  (story-cast crowd-first-u ?first-u)
   (initialize-minds))
 
 ; (c13-acquainted-count ?crowd) - how many of ?crowd hold another of it an acquaintance.
@@ -120,8 +104,8 @@
   ?c13-unknown)
 
 (define-func (c13-validate)
-  (setup-cast crowd-first): ?first
-  (setup-cast crowd-first-u): ?first-u
+  (story-cast crowd-first): ?first
+  (story-cast crowd-first-u): ?first-u
   (bind ?crowd (c13-in-pub (spatial ?first building /env)))
   (bind ?crowd-u (c13-in-pub (spatial ?first-u building /env)))
   (expect (presented-lod ?first) "c13: the presented crowd's first man is not presented")

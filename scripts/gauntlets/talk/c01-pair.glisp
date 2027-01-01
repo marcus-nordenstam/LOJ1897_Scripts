@@ -1,0 +1,9 @@
+; c01 pair (c01-pair.mc), frame by frame at a locked dt.
+
+(include "c01-pair.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-19-06" c01-startup
+                         (presented opener)
+                         (leave-out [errands want-drink-driver get-acquainted-driver])))
+  (wait-for (live-until "1700-01-19-22" c01-validate (deadline 3))))

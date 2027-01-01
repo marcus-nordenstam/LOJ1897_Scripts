@@ -13,21 +13,6 @@
 ; meal hours, so no hail is sought to set or ask them - and
 ; everything that would take the cast out of the house, busy them elsewhere or open a talk beside the
 ; one judged (getting acquainted) is inhibited: what is judged is the talk.
-(define-setup c11
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-19-06"
-  presented lodger
-  inhibit errands want-drink-driver get-acquainted-driver
-  make c11-startup)
-
-(define-list gauntlet
-  setup c11
-  seeds 4242
-  end "1700-01-19-22"
-  clock real
-  fps 10
-  validate c11-validate
-  deadline 3)
 
 ; (c11-lodgers ?home ?lodger ?cook ?elsewhere) - the two under ?home's roof know each other and have seen
 ; the day's weather; he counts her a friend and has news for her, engaged to a woman of ?elsewhere.
@@ -48,23 +33,23 @@
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?lodger
-  (setup-cast lodger ?lodger)
+  (story-cast lodger ?lodger)
   (make-human ?home lower female): ?cook
-  (setup-cast cook ?cook)
+  (story-cast cook ?cook)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home lower male): ?lodger-u
-  (setup-cast lodger-u ?lodger-u)
+  (story-cast lodger-u ?lodger-u)
   (make-human ?far-home lower female): ?cook-u
-  (setup-cast cook-u ?cook-u)
+  (story-cast cook-u ?cook-u)
   (initialize-minds)
   (c11-lodgers ?home ?lodger ?cook ?far-home)
   (c11-lodgers ?far-home ?lodger-u ?cook-u ?home))
 
 (define-func (c11-validate)
-  (setup-cast lodger): ?lodger
-  (setup-cast cook): ?cook
-  (setup-cast lodger-u): ?lodger-u
-  (setup-cast cook-u): ?cook-u
+  (story-cast lodger): ?lodger
+  (story-cast cook): ?cook
+  (story-cast lodger-u): ?lodger-u
+  (story-cast cook-u): ?cook-u
   (expect (presented-lod ?lodger) "c11: the presented lodger is not presented")
   (expect (unpresented-lod ?lodger-u) "c11: the far lodger is presented")
   ; The presented pair: the talk, her unease in it, the smalltalk it asks for.

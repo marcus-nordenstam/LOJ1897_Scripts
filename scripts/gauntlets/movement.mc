@@ -69,24 +69,24 @@
 
   (movement-nth-home ?town 0): ?regular-home
   (make-human ?regular-home lower male): ?regular
-  (setup-cast regular ?regular)
+  (story-cast regular ?regular)
   (movement-teach ?regular (movement-town-pub ?town))
   (movement-hand-book ?regular)
 
   (movement-nth-home ?town 1): ?explorer-home
   (make-human ?explorer-home lower male): ?explorer
-  (setup-cast explorer ?explorer)
+  (story-cast explorer ?explorer)
 
   (movement-nth-home ?locked-town 0): ?locked-out-home
   (make-human ?locked-out-home lower male): ?locked-out
-  (setup-cast locked-out ?locked-out)
+  (story-cast locked-out ?locked-out)
   (movement-town-pub ?locked-town): ?locked-pub
   (movement-teach ?locked-out ?locked-pub)
   (movement-lock-doors ?locked-pub)
 
   (movement-nth-home ?town 2): ?homebody-home
   (make-human ?homebody-home lower male): ?homebody
-  (setup-cast homebody ?homebody)
+  (story-cast homebody ?homebody)
   (set-attr ?homebody fatigue k-fatigue-max)
   (spatial ?homebody-home building /env): ?homebody-house
   (spatial ?homebody-house space /env): ?street
@@ -95,28 +95,28 @@
 
   (movement-nth-home ?town 3): ?commuter-home
   (make-human ?commuter-home lower male): ?commuter
-  (setup-cast commuter ?commuter)
-  (setup-cast workplace (movement-town-pub ?town))
+  (story-cast commuter ?commuter)
+  (story-cast workplace (movement-town-pub ?town))
   (movement-employ-at-address ?commuter (movement-town-pub ?town))
 
   (initialize-minds))
 
 (define-func (movement-validate)
-  (setup-cast regular): ?regular
+  (story-cast regular): ?regular
   (expect (> (acts ?regular go-to succ) 0) "regular: no go-to succeeded")
   (expect (> (acts ?regular WALK succ) 1) "regular: fewer than two walks")
   (expect (> (acts ?regular DRINK succ) 0) "regular: never drank")
 
-  (setup-cast explorer): ?explorer
+  (story-cast explorer): ?explorer
   (expect (> (acts ?explorer find-building succ) 0) "explorer: never found a pub")
   (expect (> (acts ?explorer DRINK succ) 0) "explorer: never drank")
 
-  (setup-cast locked-out): ?locked-out
+  (story-cast locked-out): ?locked-out
   (expect (> (acts ?locked-out cross fail) 0) "locked-out: no cross failed at the locked door")
   (expect (> (acts ?locked-out enter-room-kind fail) 0) "locked-out: entering the locked pub never failed")
   (expect (= (acts ?locked-out DRINK succ) 0) "locked-out: drank in a town whose only pub is locked")
 
-  (setup-cast homebody): ?homebody
+  (story-cast homebody): ?homebody
   (expect (> (acts ?homebody enter-room succ) 0) "homebody: never entered a room of his home")
   (expect (> (acts ?homebody cross succ) 0) "homebody: never came in through a door")
   (expect (> (acts ?homebody SLEEP started) 0) "homebody: never slept")
@@ -126,9 +126,9 @@
           "regular: the almanac in his hand stayed behind in his mind when he walked")
   (exit-mind)
 
-  (setup-cast commuter): ?commuter
+  (story-cast commuter): ?commuter
   (expect (> (acts ?commuter work started) 0) "commuter: never started work at the workplace he knew by its address")
-  (attr (setup-cast workplace) address): ?workplace-address
+  (attr (story-cast workplace) address): ?workplace-address
   (enter-mind ?commuter)
   (expect (substantial (seen-premises-at ?workplace-address))
           "commuter: never saw the premises at his workplace's address")
@@ -139,9 +139,3 @@
 
 ; Every errand but the journeys judged is inhibited - the want of a drink, fatigue and work move these
 ; men - and idle-go-home too, so it is go-to-bed that takes the homebody home.
-(define-setup movement
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented regular
-  inhibit errands idle-go-home-driver want-work
-  make movement-startup)

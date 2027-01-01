@@ -23,30 +23,24 @@
   (bind ?called-in-home (movement-nth-home ?town 0))
   (bind ?called-in (make-human ?called-in-home lower male))
   (bind ?wife (make-human ?called-in-home lower female))
-  (setup-cast called-in ?called-in)
-  (setup-cast wife ?wife)
+  (story-cast called-in ?called-in)
+  (story-cast wife ?wife)
   (locked-out-shut-out ?called-in ?called-in-home)
   (bind ?alone-home (movement-nth-home ?town 1))
   (bind ?alone (make-human ?alone-home lower male))
-  (setup-cast alone ?alone)
+  (story-cast alone ?alone)
   (locked-out-shut-out ?alone ?alone-home)
   (initialize-minds)
   (household-knows-home ?called-in ?wife ?called-in-home)
   (household-knows-home ?wife ?called-in ?called-in-home))
 
 (define-func (locked-out-validate)
-  (bind ?called-in (setup-cast called-in))
+  (bind ?called-in (story-cast called-in))
   (expect (> (acts ?called-in KNOCK succ) 0) "called-in: never knocked at his locked door")
-  (expect (> (acts (setup-cast wife) let-in succ) 0) "wife: never let her husband in")
+  (expect (> (acts (story-cast wife) let-in succ) 0) "wife: never let her husband in")
   (expect (> (acts ?called-in enter-room-kind succ) 0) "called-in: never came into his bedroom")
   (expect (> (acts ?called-in SLEEP started) 0) "called-in: never slept")
-  (bind ?alone (setup-cast alone))
+  (bind ?alone (story-cast alone))
   (expect (= (acts ?alone KNOCK started) 0) "alone: knocked though nobody is at home")
   (expect (> (acts ?alone SLEEP started) 0) "alone: never slept")
   (expect (< (acts ?alone go-to-bed started) 9) "alone: went to his bed again and again"))
-
-(define-setup locked-out
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  inhibit errands want-drink-driver idle-go-home-driver want-work
-  make locked-out-startup)

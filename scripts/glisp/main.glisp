@@ -1,7 +1,9 @@
 ; Legends of Justice: 1897, from the moment it is started.
 
+(include "../stories/lamplighter.mc")
+
 (define-func (play-on) under-way
-  (start-world "Theatres/Demo_Lamplighter.gr-scene" "1897-01-24-21" make-lamplighter-acquaintance-corner
+  (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1897-01-24-21" make-lamplighter
                (presented lamplighter)
                (leave-out [errands quiet-house])
                (resumed (save-chosen))))

@@ -10,21 +10,6 @@
 ; The household is primed - everyone under the roof knows the others and that they live there - and
 ; everything that would take the cast out of the house, busy them elsewhere or open a talk beside the
 ; one judged (getting acquainted) is inhibited: what is judged is the talk.
-(define-setup c01
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-19-06"
-  presented opener
-  inhibit errands want-drink-driver get-acquainted-driver
-  make c01-startup)
-
-(define-list gauntlet
-  setup c01
-  seeds 4242
-  end "1700-01-19-22"
-  clock real
-  fps 10
-  validate c01-validate
-  deadline 3)
 
 (include "talk.mc")
 
@@ -32,14 +17,14 @@
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?opener
-  (setup-cast opener ?opener)
+  (story-cast opener ?opener)
   (make-human ?home lower female): ?hailed
-  (setup-cast hailed ?hailed)
+  (story-cast hailed ?hailed)
   (talk-far-home ?home): ?far-home
   (make-human ?far-home lower male): ?opener-u
-  (setup-cast opener-u ?opener-u)
+  (story-cast opener-u ?opener-u)
   (make-human ?far-home lower female): ?hailed-u
-  (setup-cast hailed-u ?hailed-u)
+  (story-cast hailed-u ?hailed-u)
   (initialize-minds)
   (talk-household ?home)
   (talk-household ?far-home)
@@ -53,10 +38,10 @@
   (talk-knows-mealtimes ?hailed-u ?far-home))
 
 (define-func (c01-validate)
-  (setup-cast opener): ?opener
-  (setup-cast hailed): ?hailed
-  (setup-cast opener-u): ?opener-u
-  (setup-cast hailed-u): ?hailed-u
+  (story-cast opener): ?opener
+  (story-cast hailed): ?hailed
+  (story-cast opener-u): ?opener-u
+  (story-cast hailed-u): ?hailed-u
   (expect (presented-lod ?opener) "c01: the presented opener is not presented")
   (expect (unpresented-lod ?opener-u) "c01: the far opener is presented")
   ; The presented pair: the talk's protocol, then what they came to know.

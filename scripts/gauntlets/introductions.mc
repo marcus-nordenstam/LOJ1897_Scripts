@@ -36,13 +36,13 @@
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?home
   (make-human ?home lower male): ?father
-  (setup-cast father ?father)
+  (story-cast father ?father)
   (make-human ?home lower female): ?mother
-  (setup-cast mother ?mother)
+  (story-cast mother ?mother)
   (introductions-wed-half ?mother ?father)
   (introductions-wed-half ?father ?mother)
   (introductions-make-child ?home ?mother ?father k-small-child-years): ?elder
-  (setup-cast elder ?elder)
+  (story-cast elder ?elder)
   (introductions-at-term ?mother ?father)
   (initialize-minds)
   (introductions-housemates ?father ?mother ?elder)
@@ -71,9 +71,9 @@
   ?named)
 
 (define-func (introductions-validate)
-  (setup-cast mother): ?mother
-  (setup-cast elder): ?elder
-  (setup-cast father): ?father
+  (story-cast mother): ?mother
+  (story-cast elder): ?elder
+  (story-cast father): ?father
   (expect (> (acts ?mother give-birth succ) 0) "mother: never gave birth")
   (enter-mind ?mother)
   (expect (= (count (every {@self child ?})) 2) "mother: does not hold the newborn hers")
@@ -89,9 +89,3 @@
 
 ; The three stay home for the birth and the introductions: the errands that would take the father or
 ; the elder out at the hour the mother introduces the newborn are inhibited.
-(define-setup introductions
-  level "Theatres/S_Marcus_MiniTown.gr-scene"
-  start "1700-01-01"
-  presented mother
-  inhibit want-putter-driver want-work want-read-mail-driver want-drink-driver relapse-driver
-  make introductions-startup)

@@ -12,10 +12,10 @@
   (join-parishes))
 
 ; The town on the real clock: the same town, and the first founder cast as the `player` the
-; world is presented round (the setup town-with-player).
+; world is presented round (glisp/main.glisp).
 (define-func (town-real-startup)
   (town-startup)
-  (setup-cast player (head (env-entities human))))
+  (story-cast player (head (env-entities human))))
 
 (define-const k-founding-wedding-days 5)      ; the window days the founding weddings are spread over
 

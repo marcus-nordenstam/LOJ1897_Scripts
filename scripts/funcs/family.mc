@@ -162,7 +162,7 @@
 (define-func (wife-in ?bond)
   (flip (eq (husband-in ?bond) ?bond.subject) ?bond.target ?bond.subject))
 
-; (wed-in-minds ?a ?b) - ?a and ?b are married, each in his own mind: a test's or a setup's implant of a
+; (wed-in-minds ?a ?b) - ?a and ?b are married, each in his own mind: a test's or a story's implant of a
 ; marriage made before it.
 (define-func (wed-in-minds ?a ?b)
   (enter-mind ?a)

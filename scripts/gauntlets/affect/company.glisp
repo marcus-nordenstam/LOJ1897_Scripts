@@ -1,0 +1,8 @@
+; The company gauntlet under the jump clock: from the January window to the July window.
+
+(include "company.mc")
+
+(define-sequence (main)
+  (wait-for (start-world "Theatres/S_Marcus_MiniTown.gr-scene" "1700-01-01" company-startup
+                         (clock jump)))
+  (wait-for (live-until "1700-07-31" company-validate (deadline 10))))
