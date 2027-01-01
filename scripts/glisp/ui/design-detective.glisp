@@ -13,7 +13,7 @@
   (pose "GNM_Idle_01")
   (left 80)
   (top 90)
-  (width 520)
+  (width 560)
   (padding 30)
   (row-height 46)
   (row-gap 10)
@@ -62,23 +62,73 @@
    (color-name "GNM_Eye_Blue" "Blue") (color-name "GNM_Eye_Grey" "Grey") (color-name "GNM_Eye_Green" "Green")
    (color-name "GNM_Eye_Hazel" "Hazel") (color-name "GNM_Eye_Brown" "Brown") (color-name "GNM_Eye_Dark" "Dark")])
 
-; Where a detective can be from and the classes, as the .mc corpus calls them and as the player reads them.
 (define-record told-choice (value text) (said text))
+(define-const k-pages
+  [(told-choice "person" "PERSON") (told-choice "face" "FACE") (told-choice "body" "BODY")
+   (told-choice "wear" "CLOTHES") (told-choice "name" "NAME")])
+
+; Where a detective can be from and the classes, as the .mc corpus calls them and as the player reads them.
 (define-const k-origins [(told-choice "english" "ENGLAND") (told-choice "irish" "IRELAND") (told-choice "french" "FRANCE")])
+(define-const k-ancestries
+  [(told-choice "european" "EUROPEAN") (told-choice "african" "AFRICAN")
+   (told-choice "asian" "ASIAN") (told-choice "middle-eastern" "MIDDLE EASTERN")])
 (define-const k-classes [(told-choice "upper" "UPPER") (told-choice "middle" "MIDDLE") (told-choice "lower" "LOWER")])
+
+; What each class has to wear, from how tables/outfits.mc dresses them. Anyone may wear what is in none of these.
+(define-record class-wear (class text) (files (array text 64)))
+(define-const k-class-wear
+  [(class-wear "lower"
+     ["G_Female_Layered_Sweater_A.gr-obj" "G_Female_Skirt_HighWaist_A.gr-obj" "G_Male_Coat_Police_01_Vermeer.gr-obj"
+      "G_Male_Coat_Police_01_Vermeer_lamplighter.gr-obj" "G_Male_Collar_Tie_Short_A_Dickens.gr-obj"
+      "G_Male_Jacket_Suit_Worker_A_CE.gr-obj" "G_Male_Pants_A_MAF_Worker_CE.gr-obj" "G_Male_Pants_Peaky_CGT.gr-obj"
+      "G_Male_Scarf_A.gr-obj" "G_Male_Shirt_ClosedCollar_LongSleeve_B_CE_var2.gr-obj"
+      "G_Male_Shirt_ClosedCollar_LongSleeve_CE.gr-obj" "G_Male_Shirt_RolledSleeves_ClosedCollar_A_MAF_var3.gr-obj"
+      "G_Male_Shirt_RolledSleeves_OpenCollar_Peaky_CGT.gr-obj" "G_Male_Suspenders_A_Peaky_CGT.gr-obj"])
+   (class-wear "middle"
+     ["G_Female_BowTie_01.gr-obj" "G_Female_BowTie_02.gr-obj" "G_Female_BowTie_14.gr-obj" "G_Female_Cardigan_A.gr-obj"
+      "G_Female_Jacket_A.gr-obj" "G_Female_PocketWatch_A.gr-obj" "G_Female_Shirt_HighCollar_A_var2.gr-obj"
+      "G_Female_Shirt_HighCollar_A_var3.gr-obj" "G_Female_Shirt_HighCollar_B.gr-obj" "G_Female_Skirt_HighWaist_A.gr-obj"
+      "G_Female_Skirt_HighWaist_B.gr-obj" "G_Female_Vest_A.gr-obj" "G_Female_Vest_A_var2.gr-obj" "G_Female_Vest_A_var3.gr-obj"
+      "G_Male_Bowtie_A_Verm.gr-obj" "G_Male_Coat_Police_01_Vermeer.gr-obj" "G_Male_Frock_B_Dickens.gr-obj"
+      "G_Male_Gloves_A.gr-obj" "G_Male_Gloves_B.gr-obj" "G_Male_Jacket_Suit_A_Verm.gr-obj"
+      "G_Male_NeckScarf_SkinTight_A_Dickens.gr-obj" "G_Male_NeckTie_B_Dickens.gr-obj" "G_Male_Necktie_A_Verm.gr-obj"
+      "G_Male_Pants_A_Dickens.gr-obj" "G_Male_Pants_A_MAF.gr-obj" "G_Male_Pants_B_Dickens.gr-obj"
+      "G_Male_Pants_Slacks_01_Vermeer.gr-obj" "G_Male_ShirtCombo_B_Dickens.gr-obj"
+      "G_Male_ShirtCombo_ClosedCollar_A_Verm.gr-obj" "G_Male_ShirtCombo_HighCollar_Dickens.gr-obj"
+      "G_Male_ShirtCombo_OpenCollar_A_Verm.gr-obj" "G_Male_Shirt_ClosedCollar_LongSleeve_B_CE.gr-obj"
+      "G_Male_Shirt_ClosedCollar_LongSleeve_CE.gr-obj" "G_Male_Shoes_Oxfords_01_Vermeer.gr-obj" "G_Male_Tie_A_MAF.gr-obj"
+      "G_Male_Vest_A_Dickens_var2.gr-obj" "G_Male_Vest_A_MAF.gr-obj" "G_Male_Vest_Cardigan_CE.gr-obj"
+      "G_Male_Vest_Suede_A_Verm.gr-obj"])
+   (class-wear "upper"
+     ["G_Female_BowTie_01.gr-obj" "G_Female_BowTie_02.gr-obj" "G_Female_BowTie_14.gr-obj" "G_Female_Dress_Tea_Bottom.gr-obj"
+      "G_Female_Dress_Tea_Top.gr-obj" "G_Female_Jacket_A.gr-obj" "G_Female_PocketWatch_A.gr-obj"
+      "G_Female_Shirt_HighCollar_A_var2.gr-obj" "G_Female_Shirt_HighCollar_A_var3.gr-obj" "G_Female_Shirt_HighCollar_B.gr-obj"
+      "G_Female_Skirt_HighWaist_B.gr-obj" "G_Female_Trenchcoat_A.gr-obj" "G_Female_Vest_A.gr-obj" "G_Female_Vest_A_var2.gr-obj"
+      "G_Female_Vest_A_var3.gr-obj" "G_Male_Bowtie_A_Verm.gr-obj" "G_Male_FrockMix_VP_01_PN.gr-obj"
+      "G_Male_FrockMix_VP_02_PN.gr-obj" "G_Male_FrockMix_VP_03_PN.gr-obj" "G_Male_Frock_A_Vermeer.gr-obj"
+      "G_Male_Frock_B_Dickens.gr-obj" "G_Male_Frock_Fancy_Dickens.gr-obj" "G_Male_Gloves_A.gr-obj" "G_Male_Gloves_B.gr-obj"
+      "G_Male_Jacket_Suit_A_Verm.gr-obj" "G_Male_NeckScarf_SkinTight_A_Dickens.gr-obj" "G_Male_NeckTie_B_Dickens.gr-obj"
+      "G_Male_Necktie_A_Verm.gr-obj" "G_Male_PantBoots_VP_03_PN.gr-obj" "G_Male_Pants_A_Dickens.gr-obj"
+      "G_Male_Pants_A_MAF.gr-obj" "G_Male_Pants_B_Dickens.gr-obj" "G_Male_Pants_Fancy_Dickens.gr-obj"
+      "G_Male_Pants_Slacks_01_Vermeer.gr-obj" "G_Male_ShirtCombo_B_Dickens.gr-obj"
+      "G_Male_ShirtCombo_ClosedCollar_A_Verm.gr-obj" "G_Male_ShirtCombo_Fancy_Dickens.gr-obj"
+      "G_Male_ShirtCombo_HighCollar_Dickens.gr-obj" "G_Male_ShirtCombo_OpenCollar_A_Verm.gr-obj"
+      "G_Male_Shoes_Oxfords_01_Vermeer.gr-obj" "G_Male_Tie_A_MAF.gr-obj" "G_Male_Vest_A_Dickens_var2.gr-obj"
+      "G_Male_Vest_A_MAF.gr-obj" "G_Male_Vest_Suede_A_Verm.gr-obj"])])
 
 (define-record worn-thing (place (text 32)) (file (text k-file-bytes)))
 
 (define-mode (design-detective)
   (gives bool)
   (state
-    (page (text 16) "body")
+    (page (text 16) "person")
     (sex sex man)
     (archetype (text k-file-bytes) "")
     (height float 176)
     (weight float 0)
     (age float 34)
-    (face int 1)
+    (face int 3)
+    (ancestry (text 16) "european")
     (hair (text k-file-bytes) "G_Male_Hair_3D_A_01.mesh.0.gr-obj")
     (hair-color (text k-file-bytes) "GNM_Hair_Brown")
     (beard (text k-file-bytes) "")
@@ -100,7 +150,7 @@
 (in-mode design-detective)
 
 (define-func (the-person) person-design
-  (person-design (sex ?sex) (archetype ?archetype) (height ?height) (weight ?weight) (age ?age) (face ?face)
+  (person-design (sex ?sex) (archetype ?archetype) (ancestry ?ancestry) (height ?height) (weight ?weight) (age ?age) (face ?face)
                  (hair ?hair) (hair-color ?hair-color) (beard ?beard) (beard-color ?beard-color) (eyes ?eyes)))
 
 (define-func (draw-designer)
@@ -116,13 +166,14 @@
   (inset ?panel k-designer.padding): ?inside
   (label "YOUR DETECTIVE" ?inside.at k-designer.title)
   (rect (+ ?inside.at (vec2 0 70)) (vec2 ?inside.size.x k-designer.row-height)): ?tabs
-  (if (choice tab-button 0 (share-of ?tabs 0 4) "BODY" (eq ?page "body")) (then (show-design-page "body")))
-  (if (choice tab-button 1 (share-of ?tabs 1 4) "FACE" (eq ?page "face")) (then (show-design-page "face")))
-  (if (choice tab-button 2 (share-of ?tabs 2 4) "CLOTHES" (eq ?page "wear")) (then (show-design-page "wear")))
-  (if (choice tab-button 3 (share-of ?tabs 3 4) "NAME" (eq ?page "name")) (then (show-design-page "name")))
+  (count k-pages): ?page-count
+  (for-each ?i (range ?page-count)
+    (nth ?i k-pages): ?one
+    (if (choice tab-button ?i (share-of ?tabs ?i ?page-count) ?one.said (eq ?page ?one.value)) (then (show-design-page ?one.value))))
   (below ?tabs k-designer.section-gap k-designer.row-height): ?first
-  (cond (case (eq ?page "body") (draw-body-page ?first))
+  (cond (case (eq ?page "person") (draw-person-page ?first))
         (case (eq ?page "face") (draw-face-page ?first))
+        (case (eq ?page "body") (draw-body-page ?first))
         (case (eq ?page "wear") (draw-wear-page ?first))
         (else (draw-name-page ?first)))
   (rect (vec2 ?inside.at.x (- (+ ?inside.at.y ?inside.size.y) k-designer.row-height)) (vec2 ?inside.size.x k-designer.row-height)): ?last
@@ -174,12 +225,22 @@
       (set ?hair (flip (empty ?styles) "" (nth 0 ?styles)))
       (if (not (has (looks hair-color ?as) ?hair-color)) (then (set ?hair-color "GNM_Hair_Brown"))))))
 
-(define-func (draw-body-page ?first rect)
+(define-func (draw-person-page ?first rect)
   (if (choice sex-button 0 (share-of ?first 0 2) "MAN" (eq ?sex man)) (then (choose-sex man)))
   (if (choice sex-button 1 (share-of ?first 1 2) "WOMAN" (eq ?sex woman)) (then (choose-sex woman)))
-  (below ?first k-designer.section-gap k-designer.row-height): ?rows
+  (bind ?line (below ?first k-designer.section-gap k-designer.row-height))
+  (for-each ?i (range (count k-ancestries))
+    (if (and (> ?i 0) (eq (mod ?i 2) 0)) (then (bind ?line (next-row ?line))))
+    (nth ?i k-ancestries): ?one
+    (if (choice ancestry-button ?i (share-of ?line (mod ?i 2) 2) ?one.said (eq ?ancestry ?one.value)) (then (set ?ancestry ?one.value))))
+  (below ?line k-designer.section-gap k-designer.row-height): ?classes
+  (choose-class (told-of class-button ?classes k-classes ?class))
+  (below ?classes k-designer.section-gap k-designer.row-height): ?age-row
+  (set ?age (measured age-slider ?age-row "Age" ?age k-ages.least k-ages.most "years")))
+
+(define-func (draw-body-page ?first rect)
   (looks archetype ?sex): ?figures
-  (bind ?place ?rows)
+  (bind ?place ?first)
   (if (choice figure-button 0 (share-of ?place 0 2) "Average" (empty ?archetype)) (then (choose-figure "")))
   (for-each ?i (range (count ?figures))
     (+ ?i 1): ?cell
@@ -194,8 +255,24 @@
   (weight-range (the-person)): ?kilograms
   (flip (eq ?weight 0) ?kilograms.y ?weight): ?weighs
   (measured weight-slider ?weight-row "Weight" ?weighs ?kilograms.x ?kilograms.z "kg"): ?wanted
-  (if (neq ?wanted ?weighs) (then (set ?weight ?wanted)))
-  (set ?age (measured age-slider (next-row ?weight-row) "Age" ?age k-ages.least k-ages.most "years")))
+  (if (neq ?wanted ?weighs) (then (set ?weight ?wanted))))
+
+(define-func (befits ?file text) bool
+  (or (exists k-class-wear '(and (eq (late-bind ?item).class ?class) (has (late-bind ?item).files ?file)))
+      (not (exists k-class-wear '(has (late-bind ?item).files ?file)))))
+
+; What one of this sex and class can wear.
+(define-func (wardrobe) (array wearable)
+  (array wearable 128): ?suiting
+  (append ?suiting (wearables ?sex))
+  (keep ?suiting '(befits (late-bind ?item).file))
+  ?suiting)
+
+(define-func (choose-class ?as text)
+  (if (neq ?as ?class)
+    (then
+      (set ?class ?as)
+      (if (exists ?worn '(not (befits (late-bind ?item).file))) (then (dress-plainly))))))
 
 (define-func (choose-figure ?name text)
   (set ?archetype ?name)
@@ -269,7 +346,7 @@
 ; Nobody is shown with nothing on: an inner top and a bottom, the plain ones or else the first there are.
 (define-func (dress-plainly)
   (clear ?worn)
-  (wearables ?sex): ?all
+  (wardrobe): ?all
   (flip (eq ?sex man) k-man-wear k-woman-wear): ?plain
   (for-each ?at k-wear-places
     (if (not ?at.optional)
@@ -289,7 +366,7 @@
   (array picture-cell 64): ?cells
   (worn-at ?at.place): ?now
   (if ?at.optional (then (push ?cells (picture-cell (equipped (empty ?now))))))
-  (for-each ?one (wearables ?sex)
+  (for-each ?one (wardrobe)
     (if (eq ?one.place ?at.place)
       (then (push ?cells (picture-cell (file ?one.file) (equipped (eq ?one.file ?now)) (refused (not (can-wear ?one.file ?at.place))))))))
   ?cells)
@@ -347,7 +424,7 @@
   (if (name-fits)
     (then
       (write-character player-detective (the-person) (name ?called) (wear (worn-files))
-        (facts [(character-fact "nationality" ?origin) (character-fact "class-situation" ?class)]))
+        (facts [(character-fact "ancestry" ?ancestry) (character-fact "nationality" ?origin) (character-fact "class-situation" ?class)]))
       (close @true))
     (else
       (set ?is-name-missing @true)
@@ -362,10 +439,7 @@
   (below ?line 50 k-designer.row-height): ?origin-title
   (label "From" ?origin-title.at k-designer.name)
   (below ?origin-title -10 k-designer.row-height): ?origins
-  (set ?origin (told-of origin-button ?origins k-origins ?origin))
-  (below ?origins k-designer.section-gap k-designer.row-height): ?class-title
-  (label "Social class" ?class-title.at k-designer.name)
-  (set ?class (told-of class-button (below ?class-title -10 k-designer.row-height) k-classes ?class)))
+  (set ?origin (told-of origin-button ?origins k-origins ?origin)))
 
 ; One of a few things side by side; gives the one it is now.
 (define-func (told-of ?name-of-box word ?row rect ?choices (array told-choice) ?now text) text
