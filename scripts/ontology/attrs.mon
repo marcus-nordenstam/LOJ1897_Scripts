@@ -102,6 +102,9 @@
 (.attr girth (.entity ^human) (.per obs) (.flags auto-percept) (.noted-within 60) (.describe-in looks) (.tar @excl))
 ; His size grown, and the shape of him: dealt at birth (funcs/human-shape.mc). height and girth are how
 ; others see the size. The shapes are the weights the renderer builds him from, tables/person-odds.mc.
+; Where the player is from and the class he was born to: he has no mind to believe them of himself, as others do.
+(.attr own-nationality (.entity ^human) (.type kind nationality) (.flags imperceptible))
+(.attr own-class (.entity ^human) (.type kind class-situation) (.flags imperceptible))
 (.attr height-cm (.entity ^human) (.type float) (.range 120 230) (.flags imperceptible))
 (.attr weight-kg (.entity ^human) (.type float) (.range 30 250) (.flags imperceptible))
 (.attr ancestry (.entity ^human) (.flags imperceptible))
@@ -115,6 +118,7 @@
 (.attr hair-look (.entity ^human) (.type str) (.flags imperceptible))
 (.attr hair-color-look (.entity ^human) (.type str) (.flags imperceptible))
 (.attr beard-look (.entity ^human) (.type str) (.flags imperceptible))
+(.attr beard-color-look (.entity ^human) (.type str) (.flags imperceptible))
 (.attr lash-look (.entity ^human) (.type str) (.flags imperceptible))
 (.attr lash-style (.entity ^human) (.type float array 3) (.range 0 3) (.flags imperceptible))
 ; The fold of his upper lids, how high it lies and how much shows of the inner corner of his eyes, each 1 as made.
