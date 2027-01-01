@@ -23,6 +23,7 @@
                                         hiring-date (time date)
                                         offered @nothing offer-date @nothing))
     (check ?hire-written)
-    (check (table-match (attr ?reg writing) job-id ?job-id job ?hired-as))
+    (bind ?line-read (table-match (attr ?reg writing) job-id ?job-id job ?hired-as))
+    (check ?line-read)
     (dress-for-work ?worker ?hired-as)
     (set-outcome ?HIRE /succ)))
