@@ -18,10 +18,10 @@
         (effects
           (maintain-proposal
             {@self stack-browse ?stack
-              '(if (and (or (and (substantial (tolerate (attr .?item addressee)))
-                                 (= (tolerate (attr .?item addressee)) ?name))
-                            (unsubstantial (tolerate (attr .?item addressee)))
-                            (and (substantial (tolerate (attr .?item addressee-duty)))
-                                 {@self duty-to ? (tolerate (attr .?item addressee-duty))}))
-                        -{@self READ .?item /succ})
-                   (then (maintain-proposal {@self READ .?item})))}))))))
+              '(if (and (or (and (substantial (tolerate (attr (late-bind ?item) addressee)))
+                                 (= (tolerate (attr ?item addressee)) ?name))
+                            (unsubstantial (tolerate (attr ?item addressee)))
+                            (and (substantial (tolerate (attr ?item addressee-duty)))
+                                 {@self duty-to ? (tolerate (attr ?item addressee-duty))}))
+                        -{@self READ ?item /succ})
+                   (then (maintain-proposal {@self READ ?item})))}))))))

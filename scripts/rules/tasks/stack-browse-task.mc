@@ -4,14 +4,14 @@
 ; handed it, re-files the doc and goes round. It knows nothing about why any doc matters.
 ;
 ; ?do-this is a QUOTED body, evaluated once per doc with the doc bound. It reads the doc as
-; .?item and the running browse as .?stack-browse - late-bound vars, so they resolve HERE, in
+; (late-bind ?item) and the running browse as (late-bind ?stack-browse), so they resolve HERE, in
 ; the rule doing the walking, not in the rule that wrote them. Whatever the caller wants
 ; done is what it writes:
 ;
-;   '(if (and (mine .?item) -{@self READ .?item /succ})       - read my post as I go
-;        (then (maintain-proposal {@self READ .?item})))
-;   '(if (is-a .?item application)                        - take the one I came for
-;        (then (bb-write .?stack-browse keep @true)))
+;   '(if (and (mine (late-bind ?item)) -{@self READ ?item /succ})  - read my post as I go
+;        (then (maintain-proposal {@self READ ?item})))
+;   '(if (is-a (late-bind ?item) application)                      - take the one I came for
+;        (then (bb-write (late-bind ?stack-browse) bbk-keep @true)))
 ;
 ; WHAT HAPPENS TO THE DOC after the body has run is decided by where the doc IS:
 ;   not in his hand  - the body disposed of it (burnt, posted, handed over). Nothing to
@@ -93,8 +93,8 @@
       (role ?doc ^document (= (bb-read ?doc bbk-from-stack) ?stack)
         (belief (spatial @self can-reach ?stack /env)
 
-          ; THE CALLER'S WORK. ?item is what the body's .?item resolves to - it is named here,
-          ; in the rule that evaluates the body, which is the whole of the late-bound mechanism.
+          ; THE CALLER'S WORK. ?item is what the body's (late-bind ?item) resolves to: it is named
+          ; here, in the rule that evaluates the body, which is the whole of the mechanism.
           (stage
             (effects
               (bind ?item ?doc)

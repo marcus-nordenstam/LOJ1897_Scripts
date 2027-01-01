@@ -21,7 +21,7 @@
         (effects
           (maintain-proposal
             {@self stack-browse ?stack
-              '(if (is-a .?item application)
-                   (then (if -{@self READ .?item /succ}
-                             (then (bb-write .?stack-browse bbk-keep @true))
-                             (else (maintain-proposal {@self DESTROY-ENTITY .?item})))))}))))))
+              '(if (is-a (late-bind ?item) application)
+                   (then (if -{@self READ ?item /succ}
+                             (then (bb-write (late-bind ?stack-browse) bbk-keep @true))
+                             (else (maintain-proposal {@self DESTROY-ENTITY ?item})))))}))))))
