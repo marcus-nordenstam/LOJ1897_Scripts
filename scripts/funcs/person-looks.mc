@@ -113,10 +113,11 @@
             (named-look (best-look eye-looks eye-words [(qualities-value (attr ?h eyes) eye-color)] ?h @false)))))
   (if (unsubstantial (attr ?h hair-look)) (then (choose-hair ?h)))
   (if (unsubstantial (attr ?h beard-look)) (then (choose-beard ?h)))
+  (if (unsubstantial (attr ?h beard-color-look)) (then (set-attr ?h beard-color-look k-no-look)))
   (if (unsubstantial (attr ?h lash-look)) (then (set-attr ?h lash-look k-no-look))))
 
 ; (person-looks ?h) - all the renderer builds ?h from: his sex, the names of his skin, eyes, hair, hair colour,
-; beard and lashes, "none" for nothing, how his lashes grow, how his eyelids fold, the numbers of his face, body and hands, and the articles he wears.
+; beard and lashes, "none" for nothing, how his lashes grow, how his eyelids fold, the numbers of his face, body and hands, the articles he wears, and the colour of his beard where it is not his hair's.
 (define-func /person-looks (person-looks ?h)
   [(flip (eq (attr ?h gender) female) "female" "male")
    (attr ?h skin-look)
@@ -130,7 +131,8 @@
    (attr-values ?h face-shape)
    (attr-values ?h body-shape)
    (attr-values ?h hand-shape)
-   (attr-values ?h wear)])
+   (attr-values ?h wear)
+   (attr ?h beard-color-look)])
 
 ; Whoever is designed with a skin and no ancestry has one the skin suits, his own when it does.
 (define-func (take-ancestry-of-skin ?h)
@@ -162,6 +164,8 @@
   (take-words ?h hair head-hair hair-color-words (given ?character hair-color-look @nothing))
   (take-words ?h eyes eye eye-words (given ?character eye-look @nothing))
   (given ?character beard-look @nothing): ?beard
+  (given ?character beard-color-look @nothing): ?colored
+  (flip (substantial ?colored) (look-says hair-color-words ?colored) @nothing): ?beard-color
   (if (substantial ?beard)
     (then
       (look-says beard-words ?beard): ?says
@@ -170,5 +174,6 @@
           (set-attr ?h facial-hair
             (flip (= (count ?says) 1)
                   (compose-qualities (head ?says))
-                  (compose-qualities (head ?says) (qualities-value (attr ?h hair) hair-color)
+                  (compose-qualities (head ?says)
+                                 (flip (substantial ?beard-color) (head ?beard-color) (qualities-value (attr ?h hair) hair-color))
                                  (nth 1 ?says)))))))))

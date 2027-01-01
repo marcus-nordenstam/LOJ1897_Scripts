@@ -1,0 +1,65 @@
+; item-wheel.glisp - a column of things with their pictures that turns under the middle, where the thing is largest.
+
+; One thing that is shown by its picture: a file of the library or an entity, or neither for none of them.
+(define-record picture-cell
+  (file (text 64) "")
+  (entity entity @nothing)
+  (equipped bool @false)
+  (refused bool @false))
+
+(define-record wheel-look
+  (cell-size float 84)
+  (middle-size float 168)
+  (gap float 10)
+  (seen int 5)
+  (rounding float 4)
+  (picture-margin float 8)
+  (cell color #2C2416)
+  (hovered color #4A3C28)
+  (equipped color #6E5936)
+  (border color #4A3C28)
+  (middle-border color #D4C4A0)
+  (refused-shade color #1C1710B0)
+  (none text-look (text-look (font k-plain-font) (size 22) (color #D4C4A0))))
+
+; How tall a wheel is.
+(define-func (wheel-height ?look wheel-look) float
+  (+ ?look.middle-size (* (- (float ?look.seen) 1) (+ ?look.cell-size ?look.gap))))
+
+; Where the cell ?away places from the middle stands; less than one place away it is between the two sizes.
+(define-func (wheel-cell ?look wheel-look ?where rect ?away float) rect
+  (min 1 (abs ?away)): ?near
+  (- ?look.middle-size ?look.cell-size): ?grown
+  (+ ?look.cell-size (* ?grown (- 1 ?near))): ?size
+  (+ (* ?away (+ ?look.cell-size ?look.gap)) (* 0.5 ?grown ?near (flip (< ?away 0) -1 1))): ?down
+  (rect (- (+ (middle-of ?where) (vec2 0 ?down)) (* 0.5 ?size)) (vec2 ?size ?size)))
+
+; ?at is the place in the list that stands in the middle, between two while it turns. Gives the cell that was pressed, -1
+; for none. Only one wheel can be drawn at a time, as there is one picture of things a frame.
+(define-func (draw-wheel ?name word ?look wheel-look ?where rect ?cells (array picture-cell) ?at float) int
+  (bind ?pressed -1)
+  (array laid-thing 16): ?things
+  (+ 0.5 (* 0.5 (float ?look.seen))): ?reach
+  (clipped ?where
+    (for-each ?i (range (count ?cells))
+      (- (float ?i) ?at): ?away
+      (if (< (abs ?away) ?reach)
+        (then
+          (nth ?i ?cells): ?cell
+          (wheel-cell ?look ?where ?away): ?place
+          (box ?name ?i ?place): ?box
+          (if ?box.pressed (then (bind ?pressed ?i)))
+          (draw-framed ?place (cond (case ?cell.equipped ?look.equipped) (case ?box.hovered ?look.hovered) (else ?look.cell))
+                       (flip (< (abs ?away) 0.5) ?look.middle-border ?look.border) 2 ?look.rounding)
+          (if (and (empty ?cell.file) (unsubstantial ?cell.entity))
+            (then (label "None" (middle-of ?place) ?look.none (align centre middle)))
+            (else (inset ?place ?look.picture-margin): ?room
+                  (push ?things (laid-thing (file ?cell.file) (entity ?cell.entity) (at (- ?room.at ?where.at)) (size ?room.size)))))))))
+  (things-picture ?where.size ?things): ?picture
+  (if (substantial ?picture) (then (quad ?where (texture ?picture) (linear @true))))
+  (clipped ?where
+    (for-each ?i (range (count ?cells))
+      (- (float ?i) ?at): ?away
+      (if (and (< (abs ?away) ?reach) (nth ?i ?cells).refused)
+        (then (quad (wheel-cell ?look ?where ?away) (color ?look.refused-shade) (rounding ?look.rounding))))))
+  ?pressed)
