@@ -79,6 +79,27 @@
         (then (bind ?best ?ntb-each) (bind ?least ?ntb-off))))
   ?best)
 
+; WHAT A STORY NEEDS IS THINGS, never kinds of room: a drawer, a bed, a window, in whatever room it is. The kind of
+; room, or of furniture, only says which of several it would rather have, and no town is refused for lacking it.
+
+; (preferably ?things ?kind) - those of ?things that are of ?kind, or all of them when none is.
+(define-func (preferably ?things ?kind)
+  (bind ?found [])
+  (for-each ?pr-each ?things
+    (if (is-a ?pr-each ?kind) (then (bind ?found (concat ?found ?pr-each)))))
+  (flip (empty ?found) ?things ?found))
+
+; (preferably-in ?things ?kind) - those of ?things in a room of ?kind, or that are part of a piece of furniture of
+; ?kind, or all of them when none is.
+(define-func (preferably-in ?things ?kind)
+  (bind ?found [])
+  (for-each ?pi-each ?things
+    (spatial ?pi-each space /env): ?pi-room
+    (spatial ?pi-each parent /env): ?pi-whole
+    (if (or (and (substantial ?pi-room) (is-a ?pi-room ?kind)) (and (substantial ?pi-whole) (is-a ?pi-whole ?kind)))
+        (then (bind ?found (concat ?found ?pi-each)))))
+  (flip (empty ?found) ?things ?found))
+
 ; (knows-job ?man ?job) - @self knows ?man, his own of him, by his job of the kind ?job, when he has one.
 (define-func (knows-job ?man ?job)
   (if (substantial ?job) (then (begin-belief {?man job (o /invent ?job)}))))
