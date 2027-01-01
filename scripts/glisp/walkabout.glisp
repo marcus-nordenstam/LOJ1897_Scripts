@@ -1,10 +1,14 @@
-; walkabout.glisp - the player goes about in the world: walks, looks round, aims, and opens doors and drawers.
+; walkabout.glisp - the player goes about in the world: walks, looks round, aims, and opens doors and drawers, and is rained on.
 
 (include "ui/widgets.glisp")
 
 (declare-mc-func (openable-target ?thing entity) entity)
 (declare-mc-func (openable-hint ?thing entity) symbol)
 (declare-mc-func (openable-act ?thing entity) symbol)
+(declare-mc-func (rain-presented ?who entity) float)
+
+; How fast rain grows and dies down: from none to the heaviest in five seconds.
+(define-const k-rain-pace 0.2)
 
 (define-data k-aim-dot
   (size 8)
@@ -34,7 +38,13 @@
 (define-func (go-about)
   (steer @self (way-held) (runs (key-held SHIFT)) (sprints (key-held CTRL)) (jumps (and (player-free) (pressed SPACE))))
   (follow-camera @self (turn (mouse-turn)) (zoom (mouse-wheel)))
+  (let-it-rain)
   (if (player-free) (then (draw-aim-dot (aimed-door)))))
+
+; The rain of the region the player is in, seen and heard.
+(define-func (let-it-rain)
+  (set-weather rain (rain-presented @self) (pace k-rain-pace))
+  (loop-sound "Audio/Ambient/ESM_Rain_Loop_Country_Forest_Light_Steady_NoThunder.wav" (volume (weather rain))))
 
 (define-func (way-held) vec2
   (vec2 (- (flip (key-held D) 1.0 0.0) (flip (key-held A) 1.0 0.0))

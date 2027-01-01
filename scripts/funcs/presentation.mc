@@ -204,7 +204,7 @@
 
 ; (rain-presented ?who) - how hard the rain the host shows falls where ?who stands: his region's, so
 ; it rains on a roof over him too and the host leaves the roof to keep it off.
-(define-func /rain (rain-presented ?who)
+(define-func (rain-presented ?who)
   (bind ?rp-region (spatial ?who region /env))
   (cond (case (unsubstantial ?rp-region) k-no-rain-presented)
         (case (table-match rain-presented-table strength (attr ?rp-region rain) amount ?rp-amount) ?rp-amount)
