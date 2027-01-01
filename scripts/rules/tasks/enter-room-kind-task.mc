@@ -9,7 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 ; In a room of ?kind in ?bldg, with no enter of this one still running.
-(define-func enter-room-kind-done (?kind ?bldg ?enter-room-kind)
+(define-func (enter-room-kind-done ?kind ?bldg ?enter-room-kind)
   (and (stands-in-room-of ?kind ?bldg)
        (unsubstantial (any {@self enter-room|enter-room-kind ? ? /(caused-by ?enter-room-kind)}))))
 

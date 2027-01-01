@@ -20,7 +20,7 @@
 
 ; (kin-heirs) - the kin @self would leave his estate to: his spouse, children and siblings living, none
 ; he has cut out.
-(define-func kin-heirs ()
+(define-func (kin-heirs)
   (bind ?heirs [])
   (for-each ?kin (every {@self spouse|child|sibling ?})
     (bind ?heir ?kin.target)

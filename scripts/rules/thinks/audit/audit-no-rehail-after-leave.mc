@@ -4,7 +4,7 @@
 
 ; (line-to-after ?partner ?parting) - @self means to say a line to ?partner that he came to mean since their
 ; parting ?parting.
-(define-func line-to-after (?partner ?parting)
+(define-func (line-to-after ?partner ?parting)
   (bind ?newer (substantial (any <intends-to-say @self ? ?partner (where (happened-since @o ?parting))>:@o)))
   ?newer)
 

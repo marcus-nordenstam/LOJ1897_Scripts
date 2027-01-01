@@ -21,7 +21,7 @@
 
 ; (neighbour-of ?other) - the home @self holds for ?other is not his own and stands within
 ; k-neighbour-metres of it, as his spatial memory places the two.
-(define-func neighbour-of (?other)
+(define-func (neighbour-of ?other)
   (bind ?mine (pick (any /most-substantial {@self home ?home}) /(substantial-pick ?home)))
   (bind ?theirs (pick (any /most-substantial {?other home ?home-2}) /(substantial-pick ?home-2)))
   (bind ?near @false)

@@ -54,25 +54,25 @@
 (define-const k-terms-gauntlet-dear-felt 4.0)
 
 ; The first lived day's instant at ?hour o'clock.
-(define-func terms-first-day-at (?hour)
+(define-func (terms-first-day-at ?hour)
   (- (next-end (day-interval (next-lived-date (time date))) (time seconds)) (seconds (- 24 ?hour) h)))
 
 ; The day after the first the run lives, whole: a demand's deadline.
-(define-func terms-day-deadline ()
+(define-func (terms-day-deadline)
   (day-interval (+ (next-end (day-interval (next-lived-date (time date))) (time seconds)) (seconds k-terms-gauntlet-grace-days d))))
 
 ; The first lived day's morning, to its hour.
-(define-func terms-morning-deadline ()
+(define-func (terms-morning-deadline)
   (bind ?morning (terms-first-day-at k-terms-gauntlet-morning-hour))
   (between ?morning ?morning))
 
 ; A month hence, whole: a father's word that outlasts the run.
-(define-func terms-month-deadline ()
+(define-func (terms-month-deadline)
   (day-interval (+ (time seconds) (seconds k-terms-gauntlet-word-days d))))
 
 ; ?maker has threatened to expose ?victim unless he pays him the gauntlet's price by ?deadline: both
 ; hold the threat.
-(define-func terms-threaten (?maker ?victim ?deadline)
+(define-func (terms-threaten ?maker ?victim ?deadline)
   (bind ?window (between (time seconds) (deadline-end ?deadline)))
   (enter-mind ?victim)
   (observe ?maker): ?tt-maker
@@ -84,11 +84,11 @@
   (exit-mind))
 
 ; ?one holds ?other, by name, in the bond ?bond, and ?other him.
-(define-func terms-tie (?bond ?one ?other)
+(define-func (terms-tie ?bond ?one ?other)
   (terms-tied ?bond ?one ?other)
   (terms-tied ?bond ?other ?one))
 
-(define-func terms-tied (?bond ?one ?other)
+(define-func (terms-tied ?bond ?one ?other)
   (enter-mind ?one)
   (observe /omniscient ?other): ?tt-other
   (begin-belief {?tt-other name (attr ?other name)})
@@ -97,7 +97,7 @@
 
 ; ?victim, the husband of ?wife, has a lover, ?lover. ?maker knows it, all three by name, and that ?wife,
 ; who lives with ?victim at ?home, does not.
-(define-func terms-knows-liaison (?maker ?victim ?wife ?home ?lover)
+(define-func (terms-knows-liaison ?maker ?victim ?wife ?home ?lover)
   (terms-tie spouse ?victim ?wife)
   (terms-tie lover ?victim ?lover)
   (household-knows-home ?maker ?wife ?home)
@@ -111,7 +111,7 @@
   (exit-mind))
 
 ; ?man works in ?room the first lived day's morning, and stands there at its start.
-(define-func terms-at-work (?man ?room)
+(define-func (terms-at-work ?man ?room)
   (relocate ?man (find-spot ?man /(on-floor-of ?room)))
   (attr (spatial ?room building /env) address): ?address
   (enter-mind ?man)
@@ -125,7 +125,7 @@
   (exit-mind))
 
 ; ?father holds ?son his son, and has said ?son is cut off if he weds by ?deadline; both hold it.
-(define-func terms-forbid-wedding (?father ?son ?deadline)
+(define-func (terms-forbid-wedding ?father ?son ?deadline)
   (bind ?window (between (time seconds) (deadline-end ?deadline)))
   (enter-mind ?father)
   (observe ?son): ?tf-son
@@ -139,7 +139,7 @@
   (exit-mind))
 
 ; ?son is bound to wed ?bride, whose home ?home he knows; ?felt is how dear she is to him.
-(define-func terms-bound-to-wed (?son ?bride ?home ?felt)
+(define-func (terms-bound-to-wed ?son ?bride ?home ?felt)
   (household-knows-home ?son ?bride ?home)
   (enter-mind ?son)
   (observe ?bride): ?tb-bride
@@ -151,7 +151,7 @@
 
 ; ?father holds ?elder his son, by name, and ?younger too unless he is @nothing; his last will was
 ; written for ?elder; he has said ?elder is cut off if he weds, and ?elder wed ?bride a day ago.
-(define-func terms-cut-off (?father ?elder ?younger ?bride)
+(define-func (terms-cut-off ?father ?elder ?younger ?bride)
   (bind ?now (time seconds))
   (enter-mind ?father)
   (observe ?elder): ?tc-elder
@@ -170,14 +170,14 @@
   (exit-mind))
 
 ; ?man holds ?friend a friend, by name.
-(define-func terms-befriend (?man ?friend)
+(define-func (terms-befriend ?man ?friend)
   (enter-mind ?man)
   (observe ?friend): ?tb-friend
   (begin-belief {?tb-friend name (attr ?friend name)})
   (debug-befriend ?tb-friend)
   (exit-mind))
 
-(define-func terms-startup ()
+(define-func (terms-startup)
   (seed-property)
   (nth 0 (env-entities pub-building)): ?pub-a
   (nth 1 (env-entities pub-building)): ?pub-b
@@ -284,14 +284,14 @@
   (terms-befriend ?sole-father ?sole-friend))
 
 ; Whether ?man holds terms, set by anyone or set him.
-(define-func terms-held (?man)
+(define-func (terms-held ?man)
   (enter-mind ?man)
   (substantial (any {? terms ? ?})): ?held
   (exit-mind)
   ?held)
 
 ; Whether ?man, by his own knowledge, did not do in time what the terms set him demand.
-(define-func terms-missed (?man)
+(define-func (terms-missed ?man)
   (enter-mind ?man)
   (bind ?terms (any {? terms @self ? /ever}))
   (and (substantial ?terms) (eval (terms-condition ?terms))): ?missed
@@ -299,65 +299,65 @@
   ?missed)
 
 ; ?man's trust in ?other.
-(define-func terms-trust (?man ?other)
+(define-func (terms-trust ?man ?other)
   (enter-mind ?man)
   (stance (debug-to-mind ?other) trust): ?trust
   (exit-mind)
   ?trust)
 
 ; Whether ?man ever meant to do an act labelled ?label, and whether he means to now.
-(define-func terms-meant (?man ?label)
+(define-func (terms-meant ?man ?label)
   (enter-mind ?man)
   (substantial (any {@self intent {@self ?label ?} /ever})): ?meant
   (exit-mind)
   ?meant)
-(define-func terms-means (?man ?label)
+(define-func (terms-means ?man ?label)
   (enter-mind ?man)
   (substantial (any {@self intent {@self ?label ?}})): ?means
   (exit-mind)
   ?means)
 
 ; Whether ?man holds back from an act now, and whether he ever did.
-(define-func terms-forgoes (?man)
+(define-func (terms-forgoes ?man)
   (enter-mind ?man)
   (substantial (any {@self forgo ?})): ?forgoes
   (exit-mind)
   ?forgoes)
-(define-func terms-forwent (?man)
+(define-func (terms-forwent ?man)
   (enter-mind ?man)
   (substantial (any {@self forgo ? /ever})): ?forwent
   (exit-mind)
   ?forwent)
 
 ; Whether ?benefactor told ?man he is cut off.
-(define-func terms-told-disinherited (?man ?benefactor)
+(define-func (terms-told-disinherited ?man ?benefactor)
   (enter-mind ?man)
   (substantial (any {(debug-to-mind ?benefactor) SAY (msg {@i /past disinherit @you}) @self /past})): ?told
   (exit-mind)
   ?told)
 
 ; Whether ?man holds that ?benefactor cut him off.
-(define-func terms-knows-disinherited (?man ?benefactor)
+(define-func (terms-knows-disinherited ?man ?benefactor)
   (enter-mind ?man)
   (substantial (any {(debug-to-mind ?benefactor) disinherit @self /ever})): ?knows
   (exit-mind)
   ?knows)
 
 ; Whether the last will ?man wrote names ?heir.
-(define-func terms-will-names (?man ?heir)
+(define-func (terms-will-names ?man ?heir)
   (enter-mind ?man)
   (eq (will-heir) (debug-to-mind ?heir)): ?names
   (exit-mind)
   ?names)
 
 ; Whether ?wife holds that ?husband has a lover.
-(define-func terms-knows-unfaithful (?wife ?husband)
+(define-func (terms-knows-unfaithful ?wife ?husband)
   (enter-mind ?wife)
   (substantial (any {(debug-to-mind ?husband) lover ?})): ?knows
   (exit-mind)
   ?knows)
 
-(define-func terms-validate ()
+(define-func (terms-validate)
   (setup-cast payer): ?payer
   (setup-cast payee): ?payee
   (expect (> (acts ?payer pay succ) 0) "pays: he never paid the blackmailer")

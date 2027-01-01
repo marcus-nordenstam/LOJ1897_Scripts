@@ -30,7 +30,7 @@
 
 ; (pressing-line ?talk ?man ?crime) - the line ?man said to @self in the talk ?talk that @self owes a reply
 ; and that presses him on the crime ?crime (pressed-by, funcs/links.mc), or @nothing.
-(define-func pressing-line (?talk ?man ?crime)
+(define-func (pressing-line ?talk ?man ?crime)
   (bind ?pressing @nothing)
   (for-each ?line (bb-public-read-keys ?talk bbk-line /(reply owed))
     (if (and (eq ?line.subject ?man) (eq ?line.auxiliary @self) (pressed-by ?line ?crime))
@@ -40,5 +40,5 @@
 ; (confession-cost ?crime ?listener) - what confessing ?crime to ?listener still costs @self: what the
 ; law brings on him for it (exposure-cost) as far as ?listener does not hold it already - the share of
 ; the four links he holds is lost whatever is said.
-(define-func confession-cost (?crime ?listener)
+(define-func (confession-cost ?crime ?listener)
   (* (exposure-cost ?crime ?listener) (- 1.0 (cornered-share [?crime] ?listener))))

@@ -16,14 +16,14 @@
 (include "handling.mc")
 
 ; ?guest, who has seen ?host, stands by him in a room of ?host's home ?home.
-(define-func giving-call-on (?host ?guest ?home)
+(define-func (giving-call-on ?host ?guest ?home)
   (movement-teach ?host ?guest)
   (movement-teach ?guest ?host)
   (handling-home-room ?home): ?room
   (handling-stand-in ?host ?room)
   (handling-stand-by ?guest ?host ?room))
 
-(define-func giving-startup ()
+(define-func (giving-startup)
   (seed-property)
   (nth 0 (env-entities pub-building)): ?pub-a
   (spatial ?pub-a space /env): ?town-a
@@ -49,7 +49,7 @@
   (giving-call-on ?thanker ?giver ?thanker-home)
   (giving-call-on ?busy ?caller ?busy-home))
 
-(define-func giving-validate ()
+(define-func (giving-validate)
   (setup-cast thanker): ?thanker
   (setup-cast giver): ?giver
   (expect (> (acts ?giver give succ) 0) "thanked: the gift never changed hands")

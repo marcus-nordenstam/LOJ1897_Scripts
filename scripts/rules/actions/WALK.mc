@@ -38,18 +38,18 @@
 ; ----------------------------------------------------------------------------
 
 
-(define-func walk-navigates ()
+(define-func (walk-navigates)
   (and (real-clock) (presented-lod)))
 
 ; When the movement task this walk serves began, or the walk itself when nothing proposed it (an
 ; injected walk): a barrier he has seen shut since then bars its route.
-(define-func walk-since (?WALK)
+(define-func (walk-since ?WALK)
   (caused-by ?WALK {@self go-to|cross ?}): ?ws-mover
   (start-time (flip (substantial ?ws-mover) ?ws-mover ?WALK)))
 
 ; The go-to that sent him on this walk is told, once, when he comes within k-go-walk-within-m of
 ; ?dest, so a man it has running or hurrying walks the last of the way.
-(define-func /inline walk-closing (?WALK ?dest ?offset)
+(define-func /inline (walk-closing ?WALK ?dest ?offset)
   (caused-by ?WALK {@self go-to ?}): ?go-to
   (if (and (substantial ?go-to)
            (<= ?offset k-go-walk-within-m)
@@ -58,20 +58,20 @@
             (set-movement-pace @self (body-pace @self)))))
 
 ; What the walk told the go-to that sent it goes with the walk.
-(define-func walk-closed (?WALK)
+(define-func (walk-closed ?WALK)
   (caused-by ?WALK {@self go-to ?}): ?go-to
   (if (substantial ?go-to)
       (then (bb-clear ?go-to bbk-closing))))
 
 ; He is there: on ?dest, in its space, or already as near what his go-to goes to as ?proximity asks.
-(define-func walk-arrived (?WALK ?dest ?proximity)
+(define-func (walk-arrived ?WALK ?dest ?proximity)
   (cond (case (stands on-spot ?dest) @true)
         (case (eq ?proximity on-spot) @false)
         (case (eq ?proximity in-space) (eq (spatial @self space /env) (spatial ?dest space /env)))
         (else (stands ?proximity (caused-by ?WALK {@self go-to ?}).target))))
 
 ; Ends the walk when he is there, on the spot itself when he stands at it; @true when it did.
-(define-func walk-arrive (?WALK ?dest ?proximity)
+(define-func (walk-arrive ?WALK ?dest ?proximity)
   (bind ?there (walk-arrived ?WALK ?dest ?proximity))
   (if ?there
       (then (if (stands on-spot ?dest) (then (relocate @self ?dest)))
@@ -80,7 +80,7 @@
 
 ; How hard he pushes: a pressing walk he hurries, a run at a jog, and he walks the last of a go-to's
 ; way at his own pace.
-(define-func walk-push (?WALK ?dest)
+(define-func (walk-push ?WALK ?dest)
   (cond (case (not (is-npc)) 1.0)
         (case (eq ?WALK.label RUN) k-hurried-run-push)
         (case (not (hurried ?WALK)) 1.0)
@@ -90,7 +90,7 @@
 
 ; Where the world stops a walk nobody watches: before the first passage it bars on every way to
 ; ?dest, which he sees there, failing the walk - else on ?dest itself.
-(define-func walk-relocate (?WALK ?dest)
+(define-func (walk-relocate ?WALK ?dest)
   (way-barrier-spot @self ?dest (walk-since ?WALK)): ?stop
   (if (is-spot ?stop)
       (then (way-barrier @self ?dest (walk-since ?WALK))
@@ -100,12 +100,12 @@
 
 ; (walk-pace ?push) - the pace @self's walk goes at, as a share of the speed it declares: his body's,
 ; pushed ?push times.
-(define-func walk-pace (?push)
+(define-func (walk-pace ?push)
   (* (body-pace @self) ?push))
 
 ; (walk-minutes ?WALK ?dest ?push) - the minutes a walk nobody watches takes to ?dest: the town's walk
 ; there, at the speed this one goes.
-(define-func walk-minutes (?WALK ?dest)
+(define-func (walk-minutes ?WALK ?dest)
   (/ (* (travel-minutes @self ?dest k-default-errand-min) k-walk-speed-mps)
      (* (declared-speed ?WALK) (walk-pace (walk-push ?WALK ?dest)))))
 

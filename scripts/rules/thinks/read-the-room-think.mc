@@ -22,7 +22,7 @@
 
 ; (last-reading ?activity) - when @self last read the room of ?activity, @nothing when he has not since he
 ; took part in it or since a man joined it, a talk.
-(define-func last-reading (?activity)
+(define-func (last-reading ?activity)
   (bind ?read-at (bb-read-rec @self bbk-room-read ?activity /at))
   (flip (and (substantial ?read-at)
              (unsubstantial (any {?activity participant ?} (where (not (happened-since ?read-at @o))))))
@@ -32,7 +32,7 @@
 ; k-acquaint-perceived-seconds. Each finding is written as what changed: a man no longer found is
 ; cleared, one newly found written, one still found left as he was; and every social activity he takes
 ; part in is noted as read now.
-(define-func read-the-room ()
+(define-func (read-the-room)
   (bind ?rr-talk (what-talk @self))
   (bind ?rr-talkers (flip (substantial ?rr-talk) (talk-participants ?rr-talk) []))
   (bind ?rr-seen (spatial (spatial @self space) contents human /nearest /perceived-within k-acquaint-perceived-seconds))
@@ -56,7 +56,7 @@
 ; (room-strangers ?men) - of ?men, nearest first, the strangers @self finds worth getting to know: none
 ; unless getting acquainted costs him nothing here (impropriety: it is done here, or nothing holds him
 ; back) and he waits on no man's hail back. While he is getting to know a man, it is that man alone.
-(define-func room-strangers (?men)
+(define-func (room-strangers ?men)
   (bind ?rs-found [])
   (bind ?rs-now (any {@self get-acquainted ?}))
   (cond
@@ -70,7 +70,7 @@
   ?rs-found)
 
 ; (fancies-in ?talkers) - of the men in @self's talk, those he fancies, desires or craves.
-(define-func fancies-in (?talkers)
+(define-func (fancies-in ?talkers)
   (bind ?fi-found [])
   (for-each ?fi-other ?talkers
     (if (and (neq ?fi-other @self) (substantial (any {@self fancy-feeling ?fi-other})))

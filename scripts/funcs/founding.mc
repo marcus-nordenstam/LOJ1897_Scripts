@@ -7,7 +7,7 @@
 ;
 ; Signing a man on SPENDS whatever promise stood against the line: the offer has been
 ; taken up, so the pencil goes and the seat is his outright.
-(define-func fill-post (?reg ?job-kind ?level)
+(define-func (fill-post ?reg ?job-kind ?level)
   (if (and (not (table-match (attr ?reg writing) worker (name @self) job ?job-kind))
            (not (table-set ?reg (where worker @nothing job ?job-kind)
                                worker (name @self) level ?level
@@ -25,7 +25,7 @@
 ; stamp-shift-hours - the working-hours beliefs of ONE authored shift of ?job-kind on ?job
 ; (the job week when the kind has none), one per row: what a reader of the offer letter
 ; mints from its shift line, and what the officer holds of the seat he keeps.
-(define-func stamp-shift-hours (?job ?job-kind ?ssh-shift)
+(define-func (stamp-shift-hours ?job ?job-kind ?ssh-shift)
   (do
     (flip (table-match occupation-shifts job ?job-kind) ?job-kind job): ?ssh-key
     (for-each-row occupation-shifts
@@ -33,7 +33,7 @@
       (if (and (= ?ssh-j ?ssh-key) (= ?ssh-sid ?ssh-shift))
           (then (begin-belief {?job working-hours ?ssh-hours}))))))
 
-(define-func draw-shift (?job-kind)
+(define-func (draw-shift ?job-kind)
   (flip (table-match occupation-shifts job ?job-kind) ?job-kind job): ?key
   (bind ?top 0)
   (for-each-row occupation-shifts /(job ?j) /(shift-id ?sid)

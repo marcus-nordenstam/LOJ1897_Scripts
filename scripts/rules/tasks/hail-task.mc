@@ -39,7 +39,7 @@
 
 ; (hail-taken-up ?partner ?hail) - @self's hail of ?partner is taken up: he holds his part in the talk
 ; it was made in, and the hail is done.
-(define-func hail-taken-up (?partner ?hail)
+(define-func (hail-taken-up ?partner ?hail)
   (if (not (in-talk @self (hail-talk @self ?partner)))
       (then (add-participant (hail-talk @self ?partner) ?hail)))
   (set-outcome ?hail /succ))
@@ -99,10 +99,10 @@
 
 ; (hail-accepted ?partner) - ?partner took up @self's hail of him - by answering it, or by hailing
 ; @self himself - and holds his part in the talk it is made in.
-(define-func hail-accepted (?partner)
+(define-func (hail-accepted ?partner)
   (and (hail-taken @self ?partner) (in-talk ?partner (hail-talk @self ?partner))))
 
 ; (hail-stands-for ?partner) - @self's hail of ?partner may still be answered: taken up already, or
 ; still answerable. A talk of his that grows crowded while the hail stands does not end it.
-(define-func hail-stands-for (?partner)
+(define-func (hail-stands-for ?partner)
   (or (hail-accepted ?partner) (hail-answerable ?partner)))

@@ -17,7 +17,7 @@
 ; It is started within ?within, the activity his eating was a part of before it stood - the wedding he
 ; attends in that house, the shift held in that building - recorded once, as he first holds it.
 ; @nothing before his first bite there.
-(define-func make-meal (?eat ?within)
+(define-func (make-meal ?eat ?within)
   (bind ?mm-meal (o /known <occasion-at ?eat.target ?eat.auxiliary>))
   (if (and (unsubstantial ?mm-meal) (substantial (any {@self EAT ? ? /ever /(caused-by ?eat)})))
       (then
@@ -31,13 +31,13 @@
 ; (meal-at ?meal ?place) - the meal of the kind ?meal @self eats at ?place, as he knows it: the one held
 ; there on hours he knows (his household's), else the one held today at the table he eats at there
 ; (table-meal-at); @nothing.
-(define-func meal-at (?meal ?place)
+(define-func (meal-at ?meal ?place)
   (bind ?ma-held (o /known <occasion-at ?meal ?place>))
   (flip (substantial ?ma-held) ?ma-held (table-meal-at ?meal ?place)))
 
 ; (table-meal-at ?meal ?place) - the meal of the kind ?meal held now, today, at a table of ?place - a
 ; table in it, or a room of it - as @self knows it; @nothing.
-(define-func table-meal-at (?meal ?place)
+(define-func (table-meal-at ?meal ?place)
   (bind ?tma-meal @nothing)
   (for-each ?tma-each (every <occasion-at ?meal ?>)
     (bind ?tma-on (any /most-substantial {?tma-each held-on ?}))
@@ -48,7 +48,7 @@
 
 ; (is-table-meal ?activity) - ?activity is a meal held at a table, or a room, not at a home on its
 ; household's hours.
-(define-func is-table-meal (?activity)
+(define-func (is-table-meal ?activity)
   (bind ?itm-held (venue-of ?activity))
   (and (is-a ?activity meal) (is-object ?itm-held)
        (or (is-a ?itm-held table) (is-a ?itm-held room))))
@@ -56,7 +56,7 @@
 ; (dines-at ?other ?meal) - ?other takes part in ?meal at its table, as @self sees him: at it
 ; (table-at), eating or lingering after his last bite (thinks/linger-think.mc) - @self himself while
 ; his meal is under way, between bites too, or while he lingers at it as its diner.
-(define-func dines-at (?other ?meal)
+(define-func (dines-at ?other ?meal)
   (and (eq (table-at ?other) (venue-of ?meal))
        (or (substantial (any {?other EAT ? ?}))
            (lingers-after-bite ?other)
@@ -65,13 +65,13 @@
 
 ; (lingers-after-bite ?other) - ?other's last bite, as @self saw it, ended no longer ago than a diner
 ; lingers at the table.
-(define-func lingers-after-bite (?other)
+(define-func (lingers-after-bite ?other)
   (bind ?lab-bite (any /most-substantial <last-ate ?other ? ?>:@o))
   (and (is-belief ?lab-bite) (< (time seconds) (+ (end-time ?lab-bite) (seconds k-linger-minutes min)))))
 
 ; (table-at ?who) - the table ?who eats at, as @self knows where he is: the table nearest him in his
 ; room, else the room itself; @nothing.
-(define-func table-at (?who)
+(define-func (table-at ?who)
   (bind ?ta-room (tolerate (spatial ?who space)))
   (bind ?ta-table ?ta-room)
   (bind ?ta-nearest -1.0)
@@ -85,7 +85,7 @@
 
 ; (meal-day) - the day a meal at a table is held on: today, its whole length. Its kind says which meal
 ; of the day it is.
-(define-func meal-day ()
+(define-func (meal-day)
   (occasion-held-on (time date) 0 k-meal-day-hours))
 
 (define-const k-meal-day-hours 24)

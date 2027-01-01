@@ -18,14 +18,14 @@
 
 ; ?man's care for ?other is the band ?verb names, as their history left it: love for the father and the
 ; younger son, wish-ill for the elder.
-(define-func wedding-news-care (?man ?other ?verb)
+(define-func (wedding-news-care ?man ?other ?verb)
   (enter-mind ?man)
   (seed-stance (observe ?other) ?verb)
   (exit-mind))
 
 ; A child of ?father's, of ?gender, born ?years ago, living at ?home: he holds him his son or daughter
 ; and the child holds him its father, each knowing the other's name.
-(define-func wedding-news-make-child (?home ?father ?gender ?years)
+(define-func (wedding-news-make-child ?home ?father ?gender ?years)
   (make-human ?home lower ?gender): ?child
   (set-attr ?child parentless 0)
   (set-attr ?child birth-date (create-date (- (time year) ?years) (time month) (time day)))
@@ -43,7 +43,7 @@
   ?child)
 
 ; ?child holds ?other his brother or sister and knows his name, having seen him.
-(define-func wedding-news-siblings (?child ?other)
+(define-func (wedding-news-siblings ?child ?other)
   (enter-mind ?child)
   (observe ?other): ?wns-other
   (seat-bond (flip (eq (attr ?other gender) female) sister brother) ?wns-other)
@@ -52,7 +52,7 @@
 
 ; ?finder knows the house the wedding is held in, its rooms and their doors, and has seen ?guest
 ; there.
-(define-func wedding-news-knows-where (?finder ?guest ?house)
+(define-func (wedding-news-knows-where ?finder ?guest ?house)
   (enter-mind ?finder)
   (for-each ?wnkw-room (spatial ?house rooms /env)
     (observe ?wnkw-room)
@@ -63,7 +63,7 @@
 
 ; The room of ?rooms the wedding is kept in: the front room, whose door opens onto ?town, else the
 ; first room.
-(define-func wedding-news-parlour (?rooms ?town)
+(define-func (wedding-news-parlour ?rooms ?town)
   (bind ?parlour (nth 0 ?rooms))
   (for-each ?wnp-room ?rooms
     (for-each ?wnp-door (spatial ?wnp-room exits /env)
@@ -71,7 +71,7 @@
           (then (bind ?parlour ?wnp-room) (break)))))
   ?parlour)
 
-(define-func wedding-news-startup ()
+(define-func (wedding-news-startup)
   (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?house
@@ -109,7 +109,7 @@
   (die ?daughter))
 
 ; (wedding-news-lines ?teller ?father) - how many lines ?teller said to ?father that told urgent news.
-(define-func wedding-news-lines (?teller ?father)
+(define-func (wedding-news-lines ?teller ?father)
   (enter-mind ?teller)
   (bind ?wnl-father (debug-to-mind ?father))
   (bind ?told 0)
@@ -120,28 +120,28 @@
   ?told)
 
 ; (wedding-news-opened ?father) - a hail of ?father opened with the news.
-(define-func wedding-news-opened (?father)
+(define-func (wedding-news-opened ?father)
   (enter-mind ?father)
   (bind ?opened (substantial (any {? SAY (formulaic urgent-opening ?..) @self /succ /ever})))
   (exit-mind)
   ?opened)
 
 ; (wedding-news-went ?man ?dead) - ?man went to ?dead.
-(define-func wedding-news-went (?man ?dead)
+(define-func (wedding-news-went ?man ?dead)
   (enter-mind ?man)
   (bind ?went (substantial (any {@self go-to (debug-to-mind ?dead) ? /succ /ever})))
   (exit-mind)
   ?went)
 
 ; (wedding-news-grieves ?man ?dead) - ?man grieves ?dead.
-(define-func wedding-news-grieves (?man ?dead)
+(define-func (wedding-news-grieves ?man ?dead)
   (enter-mind ?man)
   (bind ?grieves (substantial (any {@self emotion grief (debug-to-mind ?dead) /ever})))
   (exit-mind)
   ?grieves)
 
 ; (wedding-news-knows-dead ?man ?dead) - ?man holds ?dead dead.
-(define-func wedding-news-knows-dead (?man ?dead)
+(define-func (wedding-news-knows-dead ?man ?dead)
   (enter-mind ?man)
   (bind ?knows (substantial (any {(debug-to-mind ?dead) condition dead})))
   (exit-mind)
@@ -150,7 +150,7 @@
 ; The laws: a hail of the father opened with the news, and his son said it to him at most once, and
 ; made no small talk; the father grieves, left the wedding and went to her; the elder son, who wished her
 ; ill, knows she is dead and neither grieves her nor went to her.
-(define-func wedding-news-validate ()
+(define-func (wedding-news-validate)
   (setup-cast finder): ?finder
   (setup-cast father): ?father
   (setup-cast estranged): ?estranged

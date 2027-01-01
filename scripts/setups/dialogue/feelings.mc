@@ -6,7 +6,7 @@
 ; masked dislike - is phase 4.
 
 ; (feelings-bereaved ?man) - ?man loves his brother Arthur Dixon, whose death nobody has told him.
-(define-func feelings-bereaved (?man)
+(define-func (feelings-bereaved ?man)
   (enter-mind ?man)
   (bind ?fb-brother (o /invent human [n Arthur Dixon]))
   (seat-bond brother ?fb-brother)
@@ -16,7 +16,7 @@
 
 ; (feelings-temperament ?man ?cold) - ?man is cold (high psychopathy and machiavellianism, little
 ; compassion, calm), or, ?cold @false, remorseful (compassionate, volatile and withdrawn).
-(define-func feelings-temperament (?man ?cold)
+(define-func (feelings-temperament ?man ?cold)
   (set-attr ?man psychopathy (flip ?cold 0.9 0.1))
   (set-attr ?man machiavellianism (flip ?cold 0.9 0.1))
   (set-attr ?man compassion (flip ?cold 0.1 0.85))
@@ -26,7 +26,7 @@
 ; (feelings-killed-cousin ?man) - ?man stabbed his cousin Silas Brennan, whom he hated and owed, on the
 ; cove path at eight last Sunday, and was at home yesterday morning: arc 1's night (Merlin
 ; tests/talkie/dialogue/63-arc1-killer-remorseful.txt). Nobody has told him the body is found.
-(define-func feelings-killed-cousin (?man)
+(define-func (feelings-killed-cousin ?man)
   (enter-mind ?man)
   (bind ?fk-path (o /invent trail (addr /(place trail) /(place-name [n the cove path]))))
   (bind ?fk-victim (o /invent human [n Silas Brennan]))
@@ -48,41 +48,41 @@
 
 ; (feelings-player-beside ?man) - ?man stands in the pub and the player, a constable as he has already
 ; told him, beside him.
-(define-func feelings-player-beside (?man)
+(define-func (feelings-player-beside ?man)
   (stand-in-public ?man)
   (make-player ?man player-detective): ?fp-player
   (introduced-as ?man ?fp-player constable)
   ?fp-player)
 
 ; (feelings-bereaved-setup) - Jack Dixon, not yet told that his brother Arthur is dead: "Arthur Dixon died".
-(define-func feelings-bereaved-setup ()
+(define-func (feelings-bereaved-setup)
   (feelings-bereaved (setup-cast neighbour)))
 
-(define-func feelings-bereaved-player-setup ()
+(define-func (feelings-bereaved-player-setup)
   (feelings-bereaved-setup)
   (feelings-player-beside (setup-cast neighbour)))
 
 ; (feelings-cold-killer-setup) - Wilbur Parker, a cold man, who killed his cousin last Sunday: told
 ; "Silas Brennan died", or asked where he was that evening.
-(define-func feelings-cold-killer-setup ()
+(define-func (feelings-cold-killer-setup)
   (feelings-temperament (setup-cast interviewee) @true)
   (feelings-killed-cousin (setup-cast interviewee)))
 
-(define-func feelings-cold-killer-player-setup ()
+(define-func (feelings-cold-killer-player-setup)
   (feelings-cold-killer-setup)
   (feelings-player-beside (setup-cast interviewee)))
 
 ; (feelings-remorseful-killer-setup) - Wilbur Parker, the same night on a remorseful man.
-(define-func feelings-remorseful-killer-setup ()
+(define-func (feelings-remorseful-killer-setup)
   (feelings-temperament (setup-cast interviewee) @false)
   (feelings-killed-cousin (setup-cast interviewee)))
 
-(define-func feelings-remorseful-killer-player-setup ()
+(define-func (feelings-remorseful-killer-player-setup)
   (feelings-remorseful-killer-setup)
   (feelings-player-beside (setup-cast interviewee)))
 
 ; (feelings-dislikes-you-player-setup) - Henry Marsh, a stranger, dislikes and distrusts the player.
-(define-func feelings-dislikes-you-player-setup ()
+(define-func (feelings-dislikes-you-player-setup)
   (feelings-player-beside (setup-cast stranger)): ?fd-player
   (enter-mind (setup-cast stranger))
   (observe ?fd-player): ?fd-seen
@@ -92,7 +92,7 @@
 
 ; (feelings-found-dead ?man) - ?man walked home and on the way found Abel Martin, an acquaintance he
 ; likes, lying dead, ten minutes ago.
-(define-func feelings-found-dead (?man)
+(define-func (feelings-found-dead ?man)
   (enter-mind ?man)
   (bind ?ff-dead (o /invent human [n Abel Martin]))
   (begin-belief {?ff-dead job (o /invent barber)})
@@ -107,9 +107,9 @@
   (exit-mind))
 
 ; (feelings-found-dead-setup) - Jack Dixon found Abel Martin, an acquaintance, dead ten minutes ago.
-(define-func feelings-found-dead-setup ()
+(define-func (feelings-found-dead-setup)
   (feelings-found-dead (setup-cast neighbour)))
 
-(define-func feelings-found-dead-player-setup ()
+(define-func (feelings-found-dead-player-setup)
   (feelings-found-dead-setup)
   (feelings-player-beside (setup-cast neighbour)))

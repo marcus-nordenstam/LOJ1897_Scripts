@@ -12,7 +12,7 @@
     (bind ?company (spatial ?space contents human @self))
     (effects (read-the-house ?space ?company))))
 
-(define-func read-the-house (?space ?company)
+(define-func (read-the-house ?space ?company)
   (bind ?rth-present ?company)
   (for-each ?rth-room (spatial (place-holding ?space) rooms ?space)
     (bind ?rth-present (concat ?rth-present (spatial ?rth-room contents human @self))))

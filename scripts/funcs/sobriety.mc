@@ -12,7 +12,7 @@
 (define-const k-heavy-drinks-per-day 4.0)
 
 ; A drink seen taken without seeing what it was is not known to be alcoholic.
-(define-func alcoholic-drinks-within-lookback (?drinker)
+(define-func (alcoholic-drinks-within-lookback ?drinker)
   (bind ?drinks 0.0)
   (for-each ?DRINK (every {?drinker DRINK ? /ever})
     (if (and (< (elapsed /days ?DRINK) k-sobriety-lookback-days)
@@ -21,14 +21,14 @@
         (then (bind ?drinks (+ ?drinks 1.0)))))
   ?drinks)
 
-(define-func nights-slept-within-lookback ()
+(define-func (nights-slept-within-lookback)
   (bind ?nights 0.0)
   (for-each ?SLEEP (every {@self SLEEP /succ /ever})
     (if (< (elapsed /days ?SLEEP) k-sobriety-lookback-days)
         (then (bind ?nights (+ ?nights 1.0)))))
   ?nights)
 
-(define-func drunken-staggers-within-lookback (?drinker)
+(define-func (drunken-staggers-within-lookback ?drinker)
   (bind ?staggers 0.0)
   (for-each ?gait (every {?drinker gait drunken-stagger /ever})
     (if (< (elapsed /days ?gait) k-sobriety-lookback-days)
@@ -38,7 +38,7 @@
 ; 1 for a man who does not drink, falling to 0 at heavy_drinks_per_day. A drunken stagger seen is
 ; the drinks it takes to stagger; drinks and staggers both seen are the one drinking, so the
 ; larger count stands for it.
-(define-func what-sobriety (?drinker)
+(define-func (what-sobriety ?drinker)
   (bind ?drinks (max (alcoholic-drinks-within-lookback ?drinker)
                      (* (drunken-staggers-within-lookback ?drinker)
                         (/ k-staggering-intoxication k-intoxication-per-drink))))

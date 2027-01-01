@@ -32,7 +32,7 @@
   validate c02-validate
   deadline 3)
 
-(define-func c02-startup ()
+(define-func (c02-startup)
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?first
@@ -58,7 +58,7 @@
   (talk-wonder-life-aim ?first ?cook)
   (talk-wonder-life-aim ?first-u ?cook-u))
 
-(define-func c02-validate ()
+(define-func (c02-validate)
   (setup-cast first): ?first
   (setup-cast second): ?second
   (setup-cast cook): ?cook

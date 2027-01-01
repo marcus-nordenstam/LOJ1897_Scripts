@@ -4,5 +4,5 @@
 ; plus a 1/(1+distance) pull toward the near ones. Roulette (not argmin) so the
 ; town SPREADS across the venues it knows instead of every NPC funnelling into the
 ; single nearest one (which overruns a venue's occupancy).
-(define-func near (?a ?b)
+(define-func (near ?a ?b)
   (+ 0.1 (/ 1.0 (+ 1.0 (distance ?a ?b)))))

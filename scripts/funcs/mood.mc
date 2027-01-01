@@ -35,20 +35,20 @@
   (record anxiety     -0.6  0.6  0.5))
 
 ; (mood-states) - @self's mood: his contentment, agitation and stress beliefs.
-(define-func mood-states ()
+(define-func (mood-states)
   (every {@self contentment|agitation|stress ?}))
 
-(define-func emotion-valence (?kind)
+(define-func (emotion-valence ?kind)
   (flip (table-match emotion-affect kind ?kind valence ?v) ?v 0.0))
 
-(define-func emotion-arousal (?kind)
+(define-func (emotion-arousal ?kind)
   (flip (table-match emotion-affect kind ?kind arousal ?a) ?a 0.0))
 
-(define-func emotion-stress (?kind)
+(define-func (emotion-stress ?kind)
   (flip (table-match emotion-affect kind ?kind stress ?s) ?s 0.0))
 
 ; A mood value is kept to hundredths.
-(define-func mood-grain (?x)
+(define-func (mood-grain ?x)
   (* (floor (+ (* ?x 100.0) 0.5)) 0.01))
 
 ; Where agitation rests with nothing felt: the mean for a man of middling volatility, higher for a
@@ -57,13 +57,13 @@
 
 (define-const k-agitation-volatility-weight 0.4)
 
-(define-func agitation-rest ()
+(define-func (agitation-rest)
   (any /most-substantial {@self volatility ?volatility=0.5})
   (clamp (+ k-agitation-rest (* (- ?volatility 0.5) k-agitation-volatility-weight)) 0.0 1.0))
 
 ; (settle-mood) - @self's mood as his feelings leave it now. Each value is written only when it
 ; moves by a grain.
-(define-func settle-mood ()
+(define-func (settle-mood)
   (bind ?felt (sum-over ?e {@self emotion ? ?} (emotion-intensity ?e)))
   (bind ?pull (clamp ?felt 0.0 1.0))
   (bind ?content-rest (contentment-baseline))
@@ -92,7 +92,7 @@
 
 ; At sleep a feeling that has run its course ends, and so does one whose every cause is forgotten;
 ; the night settles the mood.
-(define-func /sleep settle-mood-at-night ()
+(define-func /sleep (settle-mood-at-night)
   (end-where ?e {@self emotion ? ?} (not (has-live-cause ?e)))
   (end-where ?e {@self emotion ? ?} (< (emotion-strength ?e) k-felt-floor))
   (settle-mood))
@@ -111,7 +111,7 @@
 (define-const k-contentment-frayed-penalty -0.06)
 (define-const k-contentment-isolated-penalty -0.08)
 
-(define-func contentment-baseline ()
+(define-func (contentment-baseline)
   (any /most-substantial {@self enthusiasm ?enthusiasm=0.5})
   (any /most-substantial {@self withdrawal ?withdrawal=0.5})
   (any /most-substantial {@self belonging ?belonging=0.5})
@@ -131,7 +131,7 @@
 
 ; shown-mood (define-func /mood) - @self's mood as a host colours him, [<valence -1..1> <arousal 0..1>]:
 ; his contentment off its neutral middle and his agitation, a mood not yet settled neutral and calm.
-(define-func /mood shown-mood ()
+(define-func /mood (shown-mood)
   (any /most-substantial {@self contentment ?contentment=0.5})
   (any /most-substantial {@self agitation ?agitation=0.0})
   [(- (* 2.0 ?contentment) 1.0) ?agitation])

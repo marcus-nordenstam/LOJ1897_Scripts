@@ -9,7 +9,7 @@
 ; holds from its first step. No errand takes anyone out of the house, so the interviewee is at home
 ; and free when the player hails him.
 
-(define-func dialogue-startup ()
+(define-func (dialogue-startup)
   (seed-property)
   (dialogue-room-in-a-home bedroom @nothing): ?bedroom
   (spatial ?bedroom unit /env): ?his-home

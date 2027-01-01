@@ -15,11 +15,11 @@
                (bb-public-write ?corpse bbk-bearer-claim ?claim)))))
 
 ; (bearer-claim-of ?corpse) - @self's claim to bear ?corpse.
-(define-func bearer-claim-of (?corpse)
+(define-func (bearer-claim-of ?corpse)
   (flip (substantial (any {@self kinship ?corpse})) k-kin-bearer-claim k-bearer-claim))
 
 ; (bearer-claim-held ?corpse) - the claim ?corpse's bearer holds, 0 when it has none or @self knows him dead.
-(define-func bearer-claim-held (?corpse)
+(define-func (bearer-claim-held ?corpse)
   (bind ?held (bb-public-read ?corpse bbk-bearer-claim))
   (bind ?bearer (bb-public-read ?corpse bbk-bearer))
   (cond (case (unsubstantial ?held) 0)

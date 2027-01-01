@@ -62,7 +62,7 @@
 ; draft ?draft to ?listener (a man, a talk, or @nothing for nobody in particular), for the intent ?intent
 ; (@nothing for a writing), voiced as he says it, or @nothing when he had better say nothing; what saying
 ; it costs him; and the beliefs it lies about. A confession (confessing) is said as drafted.
-(define-func formulate-utterance (?draft ?listener ?intent)
+(define-func (formulate-utterance ?draft ?listener ?intent)
   (bind ?choice (cond (case (confessing ?intent ?draft) [?draft 0.0 []])
                       (else (vetted-choice ?draft ?listener))))
   (bind ?chosen (nth 0 ?choice))
@@ -73,7 +73,7 @@
 ; (confessing ?intent ?draft) - the line ?draft is said for the intent ?intent his guilt for a crime the
 ; line tells of caused (rules/intenders/confess-intender.mc): a confession, a decision already made,
 ; passed as drafted - the one line that tells the truth of a crime (RULED Marcus 2026-12-01, 7.1 (a)).
-(define-func confessing (?intent ?draft)
+(define-func (confessing ?intent ?draft)
   (bind ?confess @false)
   (if (is-belief ?intent)
       (then (for-each ?belief (said-beliefs ?draft)
@@ -85,7 +85,7 @@
 ; (with-name-forms ?draft) - ?draft carrying how @self names each man it names, in its name-forms rider:
 ; the man, his term of reference (term-of-reference, funcs/address.mc), and the word said after an honorific
 ; (name-after-honorific), @nothing when the term is no honorific.
-(define-func with-name-forms (?draft)
+(define-func (with-name-forms ?draft)
   (bind ?forms [])
   (for-each ?person (said-persons ?draft)
     (bind ?term (term-of-reference ?person))
@@ -94,19 +94,19 @@
   (cond (case (empty ?forms) ?draft)
         (else (set-msg-rider ?draft /(name-forms ?forms)))))
 
-(define-func vetted-line (?vetted)
+(define-func (vetted-line ?vetted)
   (nth 0 ?vetted))
 
-(define-func vetted-cost (?vetted)
+(define-func (vetted-cost ?vetted)
   (nth 1 ?vetted))
 
-(define-func vetted-lies (?vetted)
+(define-func (vetted-lies ?vetted)
   (nth 2 ?vetted))
 
 ; (vetted-choice ?draft ?listener) - [<line> <cost> <lies>], unvoiced: the draft itself at no cost when
 ; it tells ?listener nothing that costs @self (costly-said, the fast path), else the cheapest of what
 ; he could say instead (best-utterance).
-(define-func vetted-choice (?draft ?listener)
+(define-func (vetted-choice ?draft ?listener)
   (bind ?costly (costly-said ?draft ?listener))
   (cond (case (empty ?costly) [?draft 0.0 []])
         (else (best-utterance ?draft ?listener ?costly))))
@@ -118,7 +118,7 @@
 ; belief kept for a grave crime (grave-crime-kept-in): nobody tells anyone of a killing, however he
 ; trusts him; a lesser crime is weighed like any secret; a confession is its own path. A statement
 ; that puts him somewhere and names no source (unsourced-sighting) may be answered by asking who said it.
-(define-func best-utterance (?draft ?listener ?costly)
+(define-func (best-utterance ?draft ?listener ?costly)
   (bind ?sober (sober-share))
   (bind ?exposure 0.0)
   (for-each ?belief ?costly
@@ -166,7 +166,7 @@
 
 ; (line-worth ?line ?audience) - what saying ?line earns @self toward those ?audience reaches, the
 ; most it earns toward any of them (told-worth over the beliefs it says).
-(define-func line-worth (?line ?audience)
+(define-func (line-worth ?line ?audience)
   (bind ?beliefs (said-beliefs ?line))
   (bind ?worth 0.0)
   (for-each ?listener (hearers-of ?audience)
@@ -174,14 +174,14 @@
   ?worth)
 
 ; (better ?held ?other) - of two [<line> <cost> <lies>], the one that costs less, ?held on a tie.
-(define-func better (?held ?other)
+(define-func (better ?held ?other)
   (flip (< (nth 1 ?other) (nth 1 ?held)) ?other ?held))
 
 ; (scored-lie ?line ?listener ?lie ?exposure ?costly) - [?line <cost> ?costly]: what saying the false
 ; ?line costs @self - the lie's own cost ?lie, and, as likely as any false claim it makes is caught
 ; (caught-chance, as cornered as he is over the crime behind ?costly), what it hid ?exposure and being
 ; known a liar.
-(define-func scored-lie (?line ?listener ?lie ?exposure ?costly)
+(define-func (scored-lie ?line ?listener ?lie ?exposure ?costly)
   (bind ?cornered (cornered-share ?costly ?listener))
   (bind ?foresight (foresight))
   (bind ?caught 0.0)
@@ -194,7 +194,7 @@
 ; most cornering of them holds. A man who holds more of them tests every answer harder, so it is the
 ; chance a lie to him that someone could contradict is caught besides what the claim itself risks
 ; (caught-chance); nothing when no crime is behind them (crime-behind, funcs/links.mc).
-(define-func cornered-share (?costly ?audience)
+(define-func (cornered-share ?costly ?audience)
   (bind ?share 0.0)
   (for-each ?belief ?costly
     (bind ?crime (crime-behind ?belief ?audience))
@@ -210,7 +210,7 @@
 ; raises it only for a claim someone could contradict - those, one placed at a public venue, whose
 ; people could be asked, and one of him and another man, whom or whose people could be (checkable).
 ; What he cannot foresee, ?foresight short of all, he weighs as plain.
-(define-func caught-chance (?claim ?audience ?cornered ?foresight)
+(define-func (caught-chance ?claim ?audience ?cornered ?foresight)
   (bind ?hearers (hearers-of ?audience))
   (bind ?told-false @false)
   (for-each ?listener ?hearers
@@ -226,7 +226,7 @@
 ; (checkable ?claim ?hearers) - someone @self knows of none of could still put the claim ?claim to the
 ; test: it is placed at a public venue, whose people could be asked, or it is of its subject and another
 ; man besides ?hearers - a bond, a debt, a stance - whom, or whose people, could be.
-(define-func checkable (?claim ?hearers)
+(define-func (checkable ?claim ?hearers)
   (bind ?place (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing))
   (bind ?checked @false)
   (if (is-object ?place) (then (bind ?checked (has-flag (kind ?place) public-space))))
@@ -239,7 +239,7 @@
 ; (asked-chance ?claim) - the chance the claim ?claim, which nobody @self knows of could contradict, is
 ; looked into: least at a place its subject's habit puts him in that part of the day, most for an act
 ; @self holds he never did, else plain.
-(define-func asked-chance (?claim)
+(define-func (asked-chance ?claim)
   (bind ?subject ?claim.subject)
   (bind ?label ?claim.label)
   (bind ?place (flip (is-object (place-of ?claim)) (place-of ?claim) @nothing))
@@ -252,23 +252,23 @@
 
 ; (foreseen-chance ?chance ?foresight) - the chance ?chance as a man who foresees ?foresight of it weighs
 ; it: what it holds beyond the plain k-asked-anyone, in that share.
-(define-func foreseen-chance (?chance ?foresight)
+(define-func (foreseen-chance ?chance ?foresight)
   (+ k-asked-anyone (* ?foresight (- ?chance k-asked-anyone))))
 
 ; (either-chance ?one ?other) - the chance either of two chances comes to pass.
-(define-func either-chance (?one ?other)
+(define-func (either-chance ?one ?other)
   (- 1.0 (* (- 1.0 ?one) (- 1.0 ?other))))
 
 ; (foresight) - how far @self foresees who could be asked of a story: in full at k-keen-intellect, less
 ; as he is duller.
-(define-func foresight ()
+(define-func (foresight)
   (any /most-substantial {@self intellect ?intellect=0.5})
   (clamp (/ ?intellect k-keen-intellect) 0.0 1.0))
 
 ; (unsourced-sighting ?line) - the statement ?line puts @self at a place, what only a man who saw him
 ; there could tell, and names nobody who knows it ("Joseph Lane saw you .." is a (set-knows ..)):
 ; "someone saw you on the cove path", "you were on the cove path" - a claim whose source he can ask after.
-(define-func unsourced-sighting (?line)
+(define-func (unsourced-sighting ?line)
   (bind ?sighting @false)
   (bind ?sourced @false)
   (if (and (is-belief ?line) (not (matches ?line.target (qs ?..))))
@@ -281,7 +281,7 @@
 
 ; (bluff-call-cost) - what asking who said it costs @self: his nerves - volatility and withdrawal against
 ; the boldness of psychopathy - in k-bluff-call-nerve; a question claims nothing, so nothing else.
-(define-func bluff-call-cost ()
+(define-func (bluff-call-cost)
   (any /most-substantial {@self volatility ?volatility=0.5})
   (any /most-substantial {@self withdrawal ?withdrawal=0.5})
   (any /most-substantial {@self psychopathy ?psychopathy=0.5})
@@ -289,7 +289,7 @@
 
 ; (contradicted-there ?claim ?hearers) - someone besides @self and the men ?hearers whom @self holds at
 ; the claim's place in its time, or where its subject was then (who saw him there), could contradict it.
-(define-func contradicted-there (?claim ?hearers)
+(define-func (contradicted-there ?claim ?hearers)
   (bind ?there @false)
   (if (is-object (place-of ?claim))
       (then
@@ -312,7 +312,7 @@
 ; (lie-cost ?audience) - what lying to those ?audience reaches costs @self himself: his scruple -
 ; compassion and politeness raise it, machiavellianism and psychopathy lower it - and his warmth toward
 ; the one of them he warms to most.
-(define-func lie-cost (?audience)
+(define-func (lie-cost ?audience)
   (any /most-substantial {@self compassion ?compassion=0.5})
   (any /most-substantial {@self politeness ?politeness=0.5})
   (any /most-substantial {@self machiavellianism ?machiavellianism=0.5})
@@ -325,12 +325,12 @@
 
 ; (refusal-line ?asked ?audience) - how @self refuses the question ?asked: "I'd rather not say", or,
 ; asked the same again by a man he refused it before, closing it in words (refused-before).
-(define-func refusal-line (?asked ?audience)
+(define-func (refusal-line ?asked ?audience)
   (flip (refused-before ?asked ?audience) (formulaic closed-refusal) (formulaic answer-refusal)))
 
 ; (refused-before ?asked ?audience) - @self refused, in the talk he is in, a question that asked what
 ; ?asked asks of one of those ?audience reaches.
-(define-func refused-before (?asked ?audience)
+(define-func (refused-before ?asked ?audience)
   (bind ?refused @false)
   (bind ?question ?asked.target)
   (bind ?talk (what-talk @self))
@@ -350,7 +350,7 @@
 ; beliefs ?costly tie him by, each ended before the crime it is kept for, or completes a link to toward
 ; those ?audience reaches (crime-behind, funcs/links.mc; excuse-lies, funcs/lies.mc): "it went missing a
 ; week ago", "I lent it to him", "I left it in the boat".
-(define-func innocent-explanations (?costly ?audience)
+(define-func (innocent-explanations ?costly ?audience)
   (bind ?excuses [])
   (for-each ?belief ?costly
     (bind ?crime (crime-behind ?belief ?audience))
@@ -367,7 +367,7 @@
 ; his takes him there in that part of the day - the habit the link discounts. Each a list of the line's
 ; sentences; what ?listener holds with no time of its own cannot be moved to another. From an innocent
 ; man the same line is the truth.
-(define-func opportunity-explanations (?costly ?listener)
+(define-func (opportunity-explanations ?costly ?listener)
   (bind ?excuses [])
   (bind ?crimes [])
   (for-each ?belief ?costly
@@ -398,7 +398,7 @@
 
 ; (seen-at-crime ?crime ?listener) - someone besides @self, ?listener and the crime ?crime's victim saw
 ; @self at its spot in its hour, as @self holds them there then (seen-by): a witness ?listener may ask.
-(define-func seen-at-crime (?crime ?listener)
+(define-func (seen-at-crime ?crime ?listener)
   (bind ?place (place-of ?crime))
   (bind ?span (crime-span ?crime))
   (bind ?seen @false)
@@ -413,7 +413,7 @@
 ; (refusal-rapport ?audience) - the rapport refusing those ?audience reaches costs @self: the warmth
 ; lost toward the closest of them, by how close he is (closeness-share), weighed by his compassion and
 ; withdrawal.
-(define-func refusal-rapport (?audience)
+(define-func (refusal-rapport ?audience)
   (any /most-substantial {@self compassion ?compassion=0.5})
   (any /most-substantial {@self withdrawal ?withdrawal=0.5})
   (bind ?close 0.0)
@@ -424,7 +424,7 @@
 ; (closeness-share ?person) - how close @self feels to ?person, from nothing to 1: the stronger of his
 ; care for him and his liking of him, a love or an adoration whole, cherishing or liking half; nothing
 ; for one he feels neither for.
-(define-func closeness-share (?person)
+(define-func (closeness-share ?person)
   (/ (max 0.0 (max (stance-band ?person care) (stance-band ?person warmth))) k-strong-band))
 
 (define-const k-strong-band 2.0)
@@ -432,7 +432,7 @@
 ; (refusal-suspects ?costly ?audience) - the suspicion of the act itself refusing to tell the beliefs
 ; ?costly raises: a share of the whole penalty of the crime one of them is kept for, or bears out a link
 ; to toward those ?audience reaches (crime-behind, funcs/links.mc), the gravest; nothing when none is.
-(define-func refusal-suspects (?costly ?audience)
+(define-func (refusal-suspects ?costly ?audience)
   (bind ?penalty 0.0)
   (for-each ?belief ?costly
     (bind ?crime (crime-behind ?belief ?audience))
@@ -443,7 +443,7 @@
 ; a norm both men hold: what the beliefs ?costly break before those ?audience reaches outweighing what
 ; they bring on @self - "it is not fit to speak of" (decorum), "I'll not blacken a name" (the dead).
 ; @nothing when the cost is his own: a guilty man does not say why.
-(define-func refused-with-reason (?costly ?audience)
+(define-func (refused-with-reason ?costly ?audience)
   (bind ?secret 0.0)
   (bind ?improper 0.0)
   (bind ?dead 0.0)
@@ -462,7 +462,7 @@
 ; invites, saved; the suspicion, down when the matter is improper (indignation is believed); his
 ; affront vented (aggressive-tilt, assertiveness), the more drink frees it; and its rudeness
 ; (politeness, decorum), the less drink restrains it.
-(define-func rebuff-cost (?costly ?audience ?refusal ?sober)
+(define-func (rebuff-cost ?costly ?audience ?refusal ?sober)
   (any /most-substantial {@self compassion ?compassion=0.5})
   (any /most-substantial {@self withdrawal ?withdrawal=0.5})
   (any /most-substantial {@self aggressive-tilt ?tilt=0.5})
@@ -486,7 +486,7 @@
 
 ; (ignorance-suspicion ?draft ?refusal) - what saying he does not know raises: as much as refusing
 ; when what he is asked is his own, which no man forgets (?refusal), else nothing.
-(define-func ignorance-suspicion (?draft ?refusal)
+(define-func (ignorance-suspicion ?draft ?refusal)
   (bind ?own @false)
   (for-each ?content-relation (said-content-relations ?draft)
     (if (eq ?content-relation.subject @self) (then (bind ?own @true) (break))))
@@ -496,7 +496,7 @@
 ; answer to ?asked: a draw from the rules' rng, up to k-drink-noise either way as he is drunker past
 ; staggering, latched on the question so he weighs it the same way however often he weighs it; nothing
 ; sober, nor for a line nobody asked for.
-(define-func drink-noise (?asked)
+(define-func (drink-noise ?asked)
   (any /most-substantial {@self intoxication ?intoxication=0.0})
   (bind ?past (clamp (/ (- ?intoxication k-staggering-intoxication) (- 1.0 k-staggering-intoxication)) 0.0 1.0))
   (bind ?noise 0.0)
@@ -512,21 +512,21 @@
 
 ; (sober-share) - how much of what lies ahead still weighs with @self: all of it sober, less as drink
 ; narrows him to the moment (intoxication).
-(define-func sober-share ()
+(define-func (sober-share)
   (any /most-substantial {@self intoxication ?intoxication=0.0})
   (- 1.0 (clamp ?intoxication 0.0 1.0)))
 
 ; (said-yes ?line) - the line ?line answers yes.
-(define-func said-yes (?line)
+(define-func (said-yes ?line)
   (or (matches ?line (msg @true)) (matches ?line (msg @likely))))
 
 ; (said-some ?line) - the line ?line says something: not nothing, and not only nothing.
-(define-func said-some (?line)
+(define-func (said-some ?line)
   (not (matches ?line (msg @nothing))))
 
 ; (whereabouts-said ?line) - the content relation ?line says that puts someone at a place, a bare place answering
 ; "where was he": {him be _ _ /(at <place>)}; @nothing when it says none.
-(define-func whereabouts-said (?line)
+(define-func (whereabouts-said ?line)
   (bind ?where @nothing)
   (for-each ?content-relation (said-content-relations ?line)
     (if (and (eq ?content-relation.label be) (substantial (place-of ?content-relation)))
@@ -536,7 +536,7 @@
 ; (whereabouts-moved ?line ?where ?place) - ?line, which puts someone at a place (whereabouts-said:
 ; ?where), putting him at ?place instead: a bare place answering "where was he" said as the bare
 ; place, a whole content relation ("I was on the cove path then") as the same content relation at ?place.
-(define-func whereabouts-moved (?line ?where ?place)
+(define-func (whereabouts-moved ?line ?where ?place)
   (bind ?subject ?where.subject)
   (bind ?label ?where.label)
   (bind ?target ?where.target)
@@ -548,7 +548,7 @@
 ; (shaded-line ?line ?costly) - ?line with each stance or bond it says of the beliefs ?costly shaded:
 ; the stance stepped toward nothing, the bond to an acquaintance (shade-stance); @nothing when it says
 ; none.
-(define-func shaded-line (?line ?costly)
+(define-func (shaded-line ?line ?costly)
   (bind ?said [])
   (bind ?shaded @false)
   (for-each ?item (msg-sentences /whole ?line)

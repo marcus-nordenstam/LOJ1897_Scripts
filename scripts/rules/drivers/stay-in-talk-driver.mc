@@ -25,7 +25,7 @@
 ; band's top while it is new, falling in k-talk-fresh-fade-steps even steps, the first at
 ; k-talk-fresh-full-minutes and the last, to its settled value, at k-talk-fresh-fade-minutes. Each step
 ; is a (passed ..), so the price turns at its instant whether or not anything else makes him think.
-(define-func fresh-talk-value (?part)
+(define-func (fresh-talk-value ?part)
   (bind ?gap (/ (* 60.0 (- k-talk-fresh-fade-minutes k-talk-fresh-full-minutes)) (- k-talk-fresh-fade-steps 1.0)))
   (bind ?mark (* 60.0 k-talk-fresh-full-minutes))
   (bind ?steps 0.0)
@@ -46,7 +46,7 @@
 
 ; (took-up-in ?talk ?man) - @self came into the talk ?talk by taking ?man's hail of him up: a take-up of
 ; his that ended as his part in it began, or later.
-(define-func took-up-in (?talk ?man)
+(define-func (took-up-in ?talk ?man)
   (bind ?part (any /most-substantial {?talk participant @self}))
   (bind ?took @false)
   (if (is-belief ?part)
@@ -55,14 +55,14 @@
 
 ; (obligation-hail ?speaker) - a hail @self must take up however he feels: a law officer's, or one
 ; from a man he answers to.
-(define-func obligation-hail (?speaker)
+(define-func (obligation-hail ?speaker)
   (or (matches ?speaker <a-lawman>) (matches ?speaker <what-authority-over @self>)))
 
 ; (quiet-from ?talk ?part) - what the quiet of ?talk is counted from: the last line said in it, or
 ; @self's part ?part in it while its log holds none; a goodbye, and a goodbye bid back, break no quiet.
 ; @nothing while a hail stands in it or the player is in it: a talk with him ends by his goodbye or his
 ; leaving.
-(define-func quiet-from (?talk ?part)
+(define-func (quiet-from ?talk ?part)
   (bind ?last @nothing)
   (for-each ?line (bb-public-read-keys ?talk bbk-line)
     (if (and (not (farewell-line ?line.target))
@@ -74,12 +74,12 @@
 
 ; (fallen-quiet ?quiet-from) - nothing has been said for k-talk-lull-minutes since ?quiet-from
 ; (quiet-from).
-(define-func fallen-quiet (?quiet-from)
+(define-func (fallen-quiet ?quiet-from)
   (and (substantial ?quiet-from)
        (>= (elapsed /seconds /float ?quiet-from) (* 60.0 k-talk-lull-minutes))))
 
 ; (player-in ?talk) - the player is on ?talk's board.
-(define-func player-in (?talk)
+(define-func (player-in ?talk)
   (bind ?player @false)
   (for-each ?participant (talk-participants ?talk)
     (if (is-player ?participant)

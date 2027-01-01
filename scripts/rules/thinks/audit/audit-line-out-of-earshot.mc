@@ -1,10 +1,10 @@
 ; talk-invariant F5 - a line is said only to a man who hears it: judged as it ends, by where the two
 ; stand in the world, against the reach of the voice it was said in.
 
-(define-func voice-reach (?msg)
+(define-func (voice-reach ?msg)
   (flip (eq (voice-sound ?msg) shout) k-shouting-distance k-speech-earshot))
 
-(define-func world-gap (?other)
+(define-func (world-gap ?other)
   (distance (spatial @self bounds /env) (spatial ?other bounds /env)))
 
 (audit audit-line-out-of-earshot

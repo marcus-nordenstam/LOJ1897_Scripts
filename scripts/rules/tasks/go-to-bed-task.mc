@@ -5,7 +5,7 @@
 ; wherever he stands in it. He is done when he has slept.
 ; ----------------------------------------------------------------------------
 
-(define-func go-to-bed-in-bedroom (?home)
+(define-func (go-to-bed-in-bedroom ?home)
   (tolerate (spatial @self space)): ?here
   (cond (case (unsubstantial ?here) @false)
         (else (and (is-a ?here bedroom)

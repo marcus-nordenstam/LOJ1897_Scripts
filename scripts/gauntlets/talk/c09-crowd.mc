@@ -25,7 +25,7 @@
   validate c09-validate
   deadline 3)
 
-(define-func c09-startup ()
+(define-func (c09-startup)
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?first
@@ -58,7 +58,7 @@
   (talk-knows-mealtimes ?cook-u ?far-home))
 
 ; (c09-all-know ?a ?b ?c ?d) - all four men know the supper hour.
-(define-func c09-all-know (?a ?b ?c ?d)
+(define-func (c09-all-know ?a ?b ?c ?d)
   (enter-mind ?a)
   (bind ?a-knows (knows-supper-hour))
   (exit-mind)
@@ -73,7 +73,7 @@
   (exit-mind)
   (and ?a-knows ?b-knows ?c-knows ?d-knows))
 
-(define-func c09-validate ()
+(define-func (c09-validate)
   (setup-cast first): ?first
   (setup-cast second): ?second
   (setup-cast third): ?third
@@ -115,7 +115,7 @@
 
 ; (took-in ?hailer) - in a mind: @self answered a hail ?hailer made to her by taking him in -
 ; taking his talk up, or answering it inside her own talk, which a hailer joins before he opens.
-(define-func took-in (?hailer)
+(define-func (took-in ?hailer)
   (bind ?took (substantial (any {@self take-up ?hailer /succ /ever})))
   (for-each ?opening (every {?hailer SAY (formulaic opening-phrase ?..) @self /past})
     (if (replied-by-me ?opening)
@@ -124,5 +124,5 @@
 
 ; (talked-with ?hailer) - in a mind: @self came to talk with ?hailer, whose hail she turned down or
 ; took in: she took him in, or he took up the hail she owed him back.
-(define-func talked-with (?hailer)
+(define-func (talked-with ?hailer)
   (or (took-in ?hailer) (substantial (any {@self hail ?hailer /succ /ever}))))

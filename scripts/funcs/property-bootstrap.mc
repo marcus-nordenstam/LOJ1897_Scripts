@@ -13,7 +13,7 @@
 ; Every org files its articles-of-incorporation on the company registry's incorporation-stack.
 ; ----------------------------------------------------------------------------
 
-(define-func seed-property ()
+(define-func (seed-property)
   ; The singleton for-sale register, created once in the first building's room.
   (for-each ?b0 (env-entities building)
     (if (and (spatial ?b0 room /env) (= (count (env-entities for-sale-listings)) 0))
@@ -74,7 +74,7 @@
 ; is chartered once) or if no free premises of the right kind are left on the register. The
 ; deed stays UNOWNED: taking a post is not buying the premises, and pulling the row off the
 ; register is what stops anyone else claiming them.
-(define-func charter-org (?kind)
+(define-func (charter-org ?kind)
   (if (= (count-orgs-isa ?kind) 0)
     (then
       (free-premises-for ?kind): ?cplace
@@ -93,7 +93,7 @@
 
 ; free-premises-for ?org-kind - the first building or unit on the for-sale register of the premises
 ; kind the businesses table gives ?org-kind (an office when it names none), or @nothing.
-(define-func free-premises-for (?org-kind)
+(define-func (free-premises-for ?org-kind)
   (flip (table-match businesses org-kind ?org-kind premises ?fp-bk) ?fp-bk office): ?fp-kind
   (bind ?found @nothing)
   (for-each ?fp-reg (env-entities for-sale-listings)
@@ -106,7 +106,7 @@
 
 ; seed-land-registry - a title deed per building, owned by nobody, filed on a title-deed stack
 ; in the land registry's premises.
-(define-func seed-land-registry ()
+(define-func (seed-land-registry)
   (headless-charter land-registry): ?slr-art
   (check (substantial ?slr-art))
   (articles-premises ?slr-art): ?slr-place
@@ -128,7 +128,7 @@
 ; and room in them; a shop's name is no part of the flats' above it. The name is the PREMISES'
 ; from then on - premises already named keep it (first namer wins; a later tenant works "at the
 ; Laughing Pig").
-(define-func name-premises (?place ?org-kind ?org-name)
+(define-func (name-premises ?place ?org-kind ?org-name)
   (do
     (table-match businesses org-kind ?org-kind names-premises ?np-names)
     (if (and (substantial ?org-name)
@@ -137,7 +137,7 @@
       (then (set-place-name ?place ?org-name)))))
 
 ; delist ?place - pull the row of the building or unit ?place off every for-sale register.
-(define-func delist (?place)
+(define-func (delist ?place)
   (for-each ?listings (env-entities for-sale-listings)
     (table-remove ?listings building (attr ?place address))))
 
@@ -146,7 +146,7 @@
 ; there. The page names the founder by his name (@nothing for a charter), the premises by
 ; their address and the book by its kind; the book itself is titled with the org's name,
 ; which is how a reader of the articles knows it when he sees it.
-(define-func file-articles (?art ?fa-kind ?fa-name ?fa-wp ?fa-book)
+(define-func (file-articles ?art ?fa-kind ?fa-name ?fa-wp ?fa-book)
   (do
     (set-attr ?fa-book title ?fa-name)
     (attr ?fa-wp address): ?fa-addr
@@ -161,7 +161,7 @@
 ; staff posts on it, all vacant. The header and the rows that fill it are written
 ; together, in one place: spelled per-site, they drifted (`line` against `job-id`) and
 ; every business's establishment came out blank.
-(define-func establish-posts (?reg ?org-kind)
+(define-func (establish-posts ?reg ?org-kind)
   (do
     (table-init ?reg job-id job worker level hiring-date offered offer-date advertise-date shift)
     (if (table-match org-staffing org-kind ?org-kind staff-role ?ep-role)
@@ -178,7 +178,7 @@
 ; Every study is shelved with a few books, drawn from the reading particulars.
 (define-const k-study-books 3)
 
-(define-func seed-study-books ()
+(define-func (seed-study-books)
   (for-each ?study (env-entities study)
     (repeat k-study-books
       (bind ?genre (table-sample-weighted reading-particulars particular draw))
@@ -188,7 +188,7 @@
 ; Where world-gen sets a new ?kind down on a table in ?place: a free spot on a writing-desk or
 ; table in any of its rooms, @fail when none has room. Mindless: the world is read as it stands
 ; and nothing is claimed - each call sees what the calls before it placed.
-(define-func seed-table-spot (?place ?kind)
+(define-func (seed-table-spot ?place ?kind)
   (bind ?found @fail)
   (for-each ?room (spatial ?place rooms /env)
     (if (is-spot ?found) (then (break)))
@@ -201,6 +201,6 @@
   ?found)
 
 ; Where world-gen sets a new ?kind down in ?place: on a table (seed-table-spot), else a room's floor.
-(define-func seed-rest-spot (?place ?kind)
+(define-func (seed-rest-spot ?place ?kind)
   (seed-table-spot ?place ?kind): ?found
   (flip (is-spot ?found) ?found (spatial ?place room /env)))

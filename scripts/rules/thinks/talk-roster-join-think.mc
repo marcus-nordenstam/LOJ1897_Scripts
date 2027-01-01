@@ -11,7 +11,7 @@
     (effects (roster-add ?talk))))
 
 ; (roster-lacks ?talk) - a participant in ?talk is not yet a participant of it in @self's mind.
-(define-func roster-lacks (?talk)
+(define-func (roster-lacks ?talk)
   (bind ?lacks @false)
   (for-each ?participant (talk-participants ?talk)
     (if (unsubstantial (any {?talk participant ?participant}))
@@ -19,7 +19,7 @@
   ?lacks)
 
 ; (roster-add ?talk) - every participant in ?talk takes part in it from now in @self's mind.
-(define-func roster-add (?talk)
+(define-func (roster-add ?talk)
   (for-each ?participant (talk-participants ?talk)
     (if (unsubstantial (any {?talk participant ?participant}))
         (then (begin-belief {?talk participant ?participant})))))

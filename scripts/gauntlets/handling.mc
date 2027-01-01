@@ -26,7 +26,7 @@
 (include "talk/talk.mc")
 
 ; The first room of the home ?home a man can stand in beside another: no staircase.
-(define-func handling-home-room (?home)
+(define-func (handling-home-room ?home)
   (bind ?found @nothing)
   (for-each ?room (spatial ?home rooms /env)
     (if (not (is-a ?room staircase))
@@ -35,20 +35,20 @@
   ?found)
 
 ; ?man stands in ?room, anywhere on its floor.
-(define-func handling-stand-in (?man ?room)
+(define-func (handling-stand-in ?man ?room)
   (relocate ?man (find-spot ?man /(on-floor-of ?room))))
 
 ; ?man stands in ?room, as near ?other as he can.
-(define-func handling-stand-by (?man ?other ?room)
+(define-func (handling-stand-by ?man ?other ?room)
   (relocate ?man (find-spot ?man /(on-floor-of ?room) /(near ?other))))
 
 ; ?thing is in ?man's ?hand, and he knows it.
-(define-func handling-hold (?man ?thing ?hand)
+(define-func (handling-hold ?man ?thing ?hand)
   (spatial-write ?thing gripped-by ?hand /env)
   (movement-teach ?man ?thing))
 
 ; A new drinking glass in ?man's right hand, holding a drink when ?full.
-(define-func handling-hand-glass (?man ?full)
+(define-func (handling-hand-glass ?man ?full)
   (create-entity drinking-glass (find-spot drinking-glass /(at-or-near ?man))): ?glass
   (if ?full
       (then (fill-glass ?glass (table-sample-weighted drink-particulars particular draw))))
@@ -58,13 +58,13 @@
   ?glass)
 
 ; A new almanac in ?man's ?hand.
-(define-func handling-hand-book (?man ?hand)
+(define-func (handling-hand-book ?man ?hand)
   (create-entity almanac (find-spot almanac /(at-or-near ?man))): ?book
   (handling-hold ?man ?book ?hand)
   ?book)
 
 ; Every glass in ?bar but one full one goes to ?store, so no restock refills it.
-(define-func handling-leave-one-glass (?bar ?store)
+(define-func (handling-leave-one-glass ?bar ?store)
   (bind ?kept @nothing)
   (for-each ?glass (spatial ?bar contents drinking-glass /env)
     (if (and (unsubstantial ?kept) (substantial (spatial ?glass grip /env)))
@@ -74,7 +74,7 @@
   ?kept)
 
 ; Every table-top in ?room is covered with almanacs until no free spot is left on it.
-(define-func handling-cover-tops (?room)
+(define-func (handling-cover-tops ?room)
   (for-each ?surface (spatial ?room contents furniture /env)
     (if (or (is-a ?surface table) (is-a ?surface counter) (is-a ?surface writing-desk))
         (then
@@ -93,7 +93,7 @@
 
 ; ?payer holds he owes ?payee money - ?payee threatened him - and carries the coins to pay. The
 ; window and deadline of the threat, for ?payee's own copy.
-(define-func handling-owe-held (?payer ?payee)
+(define-func (handling-owe-held ?payer ?payee)
   (pile-add (attr ?payer carrying-cash-pile) (* k-handling-purse-debts k-handling-debt-coins))
   (bind ?told (time seconds))
   (bind ?deadline (day-interval (+ ?told (seconds k-handling-debt-days d))))
@@ -106,7 +106,7 @@
 
 ; ?payer owes ?payee money: ?payee has threatened him, both hold the threat, and he carries the
 ; coins to pay.
-(define-func handling-owe (?payer ?payee)
+(define-func (handling-owe ?payer ?payee)
   (handling-owe-held ?payer ?payee): ?terms
   (nth 0 ?terms): ?window
   (nth 1 ?terms): ?deadline
@@ -116,7 +116,7 @@
   (exit-mind))
 
 ; Whether ?man still holds a threat over anyone.
-(define-func handling-threatens (?man)
+(define-func (handling-threatens ?man)
   (enter-mind ?man)
   (substantial (any {@self terms ? ?})): ?threatens
   (exit-mind)
@@ -124,7 +124,7 @@
 
 ; ?man failed to take a coin pile: a take of his that failed, of a pile, as he remembers it - not a glass he
 ; reached for at the bar after.
-(define-func handling-failed-taking-coins (?man)
+(define-func (handling-failed-taking-coins ?man)
   (enter-mind ?man)
   (bind ?hftc-failed @false)
   (for-each ?take (every {@self take ? /fail /ever})
@@ -134,7 +134,7 @@
   ?hftc-failed)
 
 ; ?man set out for his shift once he had taken his money: a set-out of his began after his receive ended.
-(define-func handling-set-out-after-taking (?man)
+(define-func (handling-set-out-after-taking ?man)
   (enter-mind ?man)
   (any /most-substantial {@self receive ? /succ /ever}): ?receive
   (bind ?went @false)
@@ -147,7 +147,7 @@
   ?went)
 
 ; ?man works at ?premises, known by its address, from the start of each day: he sets out as it begins.
-(define-func handling-employ (?man ?premises)
+(define-func (handling-employ ?man ?premises)
   (attr ?premises address): ?address
   (enter-mind ?man)
   (o org [n Handling Works]): ?org
@@ -159,7 +159,7 @@
   (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #23:00)})
   (exit-mind))
 
-(define-func handling-startup ()
+(define-func (handling-startup)
   (seed-property)
   (nth 0 (env-entities pub-building)): ?pub-a
   (nth 1 (env-entities pub-building)): ?pub-b
@@ -257,7 +257,7 @@
   (handling-stand-in ?creditor (handling-home-room ?creditor-home))
   (handling-stand-by ?debtor ?creditor (handling-home-room ?creditor-home)))
 
-(define-func handling-validate ()
+(define-func (handling-validate)
   (setup-cast outbid): ?outbid
   (expect (> (acts ?outbid go-drink interrupted) 0) "outbid: his go-drink was never outbid")
   (expect (> (acts ?outbid put succ) 0) "outbid: never set the glass down")

@@ -5,7 +5,7 @@
 ; ----------------------------------------------------------------------------
 
 ; He knows ?room, or a room of the kind ?room in ?place.
-(define-func find-room-known (?room ?place)
+(define-func (find-room-known ?room ?place)
   (flip (is-kind ?room) (is-room-known ?room ?place) (placed ?room)))
 
 (task {@self find-room ?room ?place}:?find-room

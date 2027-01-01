@@ -9,7 +9,7 @@
 
 ; (referent ?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line) - the object the name or
 ; address ?said means of the ?candidates @self holds by it, said in the line ?line (?asserts: a statement).
-(define-func /resolve referent (?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line)
+(define-func /resolve (referent ?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line)
   (bind ?named @nothing)
   (bind ?talk (cond (case (is-object ?discourse) ?discourse)
                     (case (is-object ?speaker) (shared-talk ?speaker))
@@ -21,7 +21,7 @@
 
 ; (referent-held ?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line) - what ?said means of the
 ; ?candidates @self holds by it, tier by tier, when the talk names no one man by it.
-(define-func referent-held (?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line)
+(define-func (referent-held ?said ?candidates ?asserts ?speaker ?addressee ?discourse ?line)
   (bind ?left (referent-standing ?candidates ?speaker ?addressee))
   (bind ?contested (> (count ?left) 1))
   (bind ?meant @nothing)
@@ -57,7 +57,7 @@
 
 ; (referent-standing ?candidates ?speaker ?addressee) - the ?candidates the line can mean: neither whom it is
 ; said between, and none known only from lines while another answers.
-(define-func referent-standing (?candidates ?speaker ?addressee)
+(define-func (referent-standing ?candidates ?speaker ?addressee)
   (bind ?others [])
   (for-each ?candidate ?candidates
     (if (and (neq ?candidate ?speaker) (neq ?candidate ?addressee))
@@ -70,7 +70,7 @@
 ; (referent-named-in ?said ?discourse ?speaker ?addressee) - the one man, neither whom the line is said
 ; between, the talk ?discourse mentioned who goes by the name ?said, whole or a part of his; @nothing when
 ; none or several do.
-(define-func referent-named-in (?said ?discourse ?speaker ?addressee)
+(define-func (referent-named-in ?said ?discourse ?speaker ?addressee)
   (bind ?found [])
   (for-each ?mention (bb-read-keys ?discourse bbk-mention)
     (if (and (is-object ?mention) (neq ?mention ?speaker) (neq ?mention ?addressee))
@@ -80,7 +80,7 @@
   (cond (case (= (count ?found) 1) (head ?found)) (else @nothing)))
 
 ; (referent-mentioned-in ?talk ?candidates) - the ?candidates the talk ?talk has mentioned.
-(define-func referent-mentioned-in (?talk ?candidates)
+(define-func (referent-mentioned-in ?talk ?candidates)
   (bind ?found [])
   (for-each ?mention (bb-read-keys ?talk bbk-mention)
     (if (in-list ?candidates ?mention) (then (bind ?found (concat ?found ?mention)))))
@@ -88,7 +88,7 @@
 
 ; (referent-discussed ?candidates ?speaker ?discourse) - the ?candidates the talk ?discourse mentioned, else
 ; those the newest other talk ?speaker took part in that mentions any of them mentioned.
-(define-func referent-discussed (?candidates ?speaker ?discourse)
+(define-func (referent-discussed ?candidates ?speaker ?discourse)
   (bind ?found [])
   (if (is-object ?discourse) (then (bind ?found (referent-mentioned-in ?discourse ?candidates))))
   (if (and (empty ?found) (is-object ?speaker))
@@ -101,7 +101,7 @@
   ?found)
 
 ; (referent-bonded ?candidates ?speaker) - the ?candidates @self holds ?speaker bonded to.
-(define-func referent-bonded (?candidates ?speaker)
+(define-func (referent-bonded ?candidates ?speaker)
   (bind ?found [])
   (if (is-object ?speaker)
       (then
@@ -110,7 +110,7 @@
   ?found)
 
 ; (referent-present ?candidates) - the ?candidates but @self he holds to stand in the space he stands in.
-(define-func referent-present (?candidates)
+(define-func (referent-present ?candidates)
   (bind ?here (space-of @self))
   (bind ?found [])
   (if (is-object ?here)
@@ -121,12 +121,12 @@
   ?found)
 
 ; (referent-mine ?said) - ?said is @self's own name, or address, exactly.
-(define-func referent-mine (?said)
+(define-func (referent-mine ?said)
   (eq (cond (case (is-address ?said) (address @self)) (else (name @self))) ?said))
 
 ; (referent-fragment ?said ?discourse ?bound) - the one unperceived man other than ?bound the talk ?discourse
 ; mentioned by a name ?said completes ("John", then "John Walker"); @nothing when none or several are.
-(define-func referent-fragment (?said ?discourse ?bound)
+(define-func (referent-fragment ?said ?discourse ?bound)
   (bind ?found [])
   (for-each ?mention (bb-read-keys ?discourse bbk-mention)
     (if (and (is-object ?mention) (neq ?mention ?bound))
@@ -138,14 +138,14 @@
 
 ; (referent-noted ?object ?asserts ?speaker ?line) - ?object, one more line ?line its source when it is known
 ; only from lines and the line asserts it.
-(define-func referent-noted (?object ?asserts ?speaker ?line)
+(define-func (referent-noted ?object ?asserts ?speaker ?line)
   (if (and ?asserts (is-object ?speaker) (is-belief ?line) (reported ?object))
       (then (note-report ?object ?line)))
   ?object)
 
 ; (referent-bound ?object ?said ?asserts ?speaker ?discourse ?line) - ?object, the one ?said means: a fuller
 ; name a statement binds completes the fragment of it the talk left, which may then be him.
-(define-func referent-bound (?object ?said ?asserts ?speaker ?discourse ?line)
+(define-func (referent-bound ?object ?said ?asserts ?speaker ?discourse ?line)
   (if (and ?asserts (is-object ?discourse) (not (is-address ?said)) (neq ?object @self) (not (reported ?object)))
       (then
         (bind ?fragment (referent-fragment ?said ?discourse ?object))
@@ -156,7 +156,7 @@
 ; (referent-new ?said ?speaker ?discourse ?line ?circle) - what a statement's ?said means when
 ; nothing held is meant: the fragment of it the talk left, else a new one, reported in the line a speaker
 ; said, and armed at once when several were in the speaker's own circle.
-(define-func referent-new (?said ?speaker ?discourse ?line ?circle)
+(define-func (referent-new ?said ?speaker ?discourse ?line ?circle)
   (bind ?fragment @nothing)
   (if (and (is-object ?discourse) (not (is-address ?said)))
       (then (bind ?fragment (referent-fragment ?said ?discourse @nothing))))

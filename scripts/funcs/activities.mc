@@ -21,28 +21,28 @@
 ; ----------------------------------------------------------------------------
 
 ; (take-role ?activity ?role) - @self takes part in ?activity in ?role, unless he does already.
-(define-func take-role (?activity ?role)
+(define-func (take-role ?activity ?role)
   (if (unsubstantial (any {@self take-part ?activity ?role}))
       (then (begin-belief {@self take-part ?activity ?role}))))
 
 ; (leave-role ?role) - @self takes part in nothing in ?role any more.
-(define-func leave-role (?role)
+(define-func (leave-role ?role)
   (for-each ?part (every {@self take-part ? ?role})
     (end-belief ?part)))
 
 ; (leave-role-at ?venue ?role) - @self takes part in no activity held at ?venue in ?role.
-(define-func leave-role-at (?venue ?role)
+(define-func (leave-role-at ?venue ?role)
   (for-each ?part (every {@self take-part ? ?role})
     (if (eq (venue-of ?part.target) ?venue)
         (then (end-belief ?part)))))
 
 ; (venue-of ?activity) - where ?activity is held, as @self holds it, or @nothing.
-(define-func venue-of (?activity)
+(define-func (venue-of ?activity)
   (bind ?vo-venue (any /most-substantial {?activity venue ?}))
   (flip (is-belief ?vo-venue) ?vo-venue.target @nothing))
 
 ; (role-in ?activity) - the role @self holds in ?activity, or @nothing.
-(define-func role-in (?activity)
+(define-func (role-in ?activity)
   (bind ?ri-held (any /most-substantial {@self take-part ?activity ?}))
   (flip (is-belief ?ri-held) ?ri-held.auxiliary @nothing))
 
@@ -51,7 +51,7 @@
 ; @self in the role he holds in it, at its venue) and every object of it is in it; @false when it
 ; allows it but an object of it is outside - doing it takes him out of ?activity; @nothing when it
 ; does not allow it.
-(define-func /part-of part-of (?activity ?label ?target ?aux)
+(define-func /part-of (part-of ?activity ?label ?target ?aux)
   (cond (case (not (activity-allows ?activity ?label (role-in ?activity) (venue-of ?activity))) @nothing)
         (case (objects-in [?target ?aux] ?activity) @true)
         (else @false)))
@@ -66,7 +66,7 @@
 
 ; (leave-part ?activity ?act) - the act ?act, which leaves the running activity ?activity, starts: @self
 ; takes part in ?activity no more.
-(define-func /leave-part leave-part (?activity ?act)
+(define-func /leave-part (leave-part ?activity ?act)
   (if (is-a ?activity talk)
       (then (clear-participant ?activity))
       (else (for-each ?part (every {@self take-part ?activity ?})
@@ -77,19 +77,19 @@
 ; funcs/talk.mc); @nothing for an activity he leaves by going. Before each selection the engine asks it
 ; of each act not yet begun that would end his part in an activity, and proposes what it answers as that
 ; act's preparation, the act waiting until he has taken his leave (tasks/say-goodbye-task.mc).
-(define-func /leave-act leave-act (?activity ?act)
+(define-func /leave-act (leave-act ?activity ?act)
   (flip (and (is-a ?activity talk) (leave-due ?activity)) {@self say-goodbye ?activity ?act} @nothing))
 
 ; (taking-part) - the activities @self takes part in now beyond his running acts, as a list: those he
 ; holds a role in ({@self take-part <activity> <role>}: a shift's worker or customer, a meal's diner) and
 ; the talks he is a participant of. With the activities his running acts are in, it is what task
 ; selection's test 0 ranges over.
-(define-func /taking-part taking-part ()
+(define-func /taking-part (taking-part)
   (concat (every <{@self take-part @o ?}>) (every <{@o participant @self}>)))
 
 ; (held-role ?role) - the activity @self holds the role ?role in, as he holds it, or @nothing: the
 ; shift whose worker or customer he is.
-(define-func held-role (?role)
+(define-func (held-role ?role)
   (bind ?hr-part (any /most-substantial {@self take-part ? ?role}))
   (flip (is-belief ?hr-part) ?hr-part.target @nothing))
 
@@ -100,13 +100,13 @@
 ; while every man he knows takes part in it takes part in that one too - the supper two men in a talk
 ; sat down at, while both still sit at it; an exchange is part of the talk he is in while its giver
 ; and the man offered are both in it.
-(define-func /activity-parent within-activity (?activity)
+(define-func /activity-parent (within-activity ?activity)
   (bind ?wa-within (flip (is-a ?activity exchange) (what-talk @self) (started-within ?activity)))
   (flip (and (substantial ?wa-within) (objects-in (activity-men ?activity) ?wa-within)) ?wa-within @nothing))
 
 ; (objects-in ?objects ?activity) - every one of ?objects, the args of an act or the men taking part in
 ; an activity, is in ?activity (object-in).
-(define-func objects-in (?objects ?activity)
+(define-func (objects-in ?objects ?activity)
   (bind ?oi-in @true)
   (for-each ?oi-object ?objects
     (if (not (object-in ?oi-object ?activity))
@@ -119,7 +119,7 @@
 ; (within-venue). An arg that is no object - a kind, a content relation, a number, nothing - is none of the act's
 ; objects; task selection passes only the fields that hold objects, never what an act is ABOUT
 ; (find-out's fact: a @pattern field; the dead man a report is of: a @thing field).
-(define-func object-in (?x ?activity)
+(define-func (object-in ?x ?activity)
   (bind ?oi-holder (flip (is-object ?x) (tolerate (spatial ?x held-by)) @nothing))
   (cond (case (not (is-object ?x)) @true)
         (case (eq ?x @self) @true)
@@ -132,12 +132,12 @@
 
 ; (activity-place ?activity) - where things of ?activity lie: an occasion's place (a household's meal is held
 ; at its kitchen table, a wedding in its house), any other's venue.
-(define-func activity-place (?activity)
+(define-func (activity-place ?activity)
   (flip (is-a ?activity occasion) (occasion-place-of ?activity) (venue-of ?activity)))
 
 ; (started-within-of ?inner ?activity) - ?inner was started within ?activity, however deep, as @self
 ; holds it.
-(define-func started-within-of (?inner ?activity)
+(define-func (started-within-of ?inner ?activity)
   (bind ?swo-within (started-within ?inner))
   (bind ?swo-found @false)
   (repeat k-max-activity-depth
@@ -148,7 +148,7 @@
 
 ; (within-venue ?x ?venue) - ?x, a thing or a space, is ?venue or lies within it, as @self knows where it
 ; is: in its room for a table or a room, within it for a building or a unit.
-(define-func within-venue (?x ?venue)
+(define-func (within-venue ?x ?venue)
   (cond (case (unsubstantial ?venue) @false)
         (case (eq ?x ?venue) @true)
         (case (is-a ?venue table) (within-venue ?x (tolerate (spatial ?venue space))))
@@ -160,7 +160,7 @@
 ; or one whose hail is filed into it, which makes him one while it stands; an exchange's giver or the man
 ; offered; a crime report's participant, its reporter or the law; else by being where it is held
 ; (present-at).
-(define-func takes-part (?other ?activity)
+(define-func (takes-part ?other ?activity)
   (cond (case (is-a ?activity talk) (or (in-talk ?other ?activity) (hailing-into ?other ?activity)))
         (case (is-a ?activity exchange) (in-list (exchange-men ?activity) ?other))
         (case (is-a ?activity crime-report) (substantial (any {?activity participant ?other})))
@@ -169,11 +169,11 @@
 
 ; (activity-men ?activity) - the men taking part in ?activity as @self knows them: an exchange's by its
 ; offer record (exchange-men, funcs/exchange.mc), any other's by its participants.
-(define-func activity-men (?activity)
+(define-func (activity-men ?activity)
   (flip (is-a ?activity exchange) (exchange-men ?activity) (every <{?activity participant @o /pres}>)))
 
 ; (hailing-into ?hailer ?talk) - a hail of ?hailer's stands in ?talk.
-(define-func hailing-into (?hailer ?talk)
+(define-func (hailing-into ?hailer ?talk)
   (bind ?hi-hailing @false)
   (for-each ?hi-hailed (bb-public-members ?talk bbk-hail)
     (if (eq (bb-public-read-rec ?talk bbk-hail ?hi-hailed /hailer) ?hailer)
@@ -186,7 +186,7 @@
 ; (present-at ?other ?activity) - ?other, a man, takes part in ?activity by being where it is held, as
 ; @self knows it: a meal at a table by eating at it (dines-at, funcs/table-meals.mc); any other occasion
 ; by being at the place it is held; a shift by standing within its venue.
-(define-func present-at (?other ?activity)
+(define-func (present-at ?other ?activity)
   (cond (case (is-table-meal ?activity) (dines-at ?other ?activity))
         (case (is-a ?activity occasion) (at-occasion-place ?other (occasion-place-of ?activity)))
         (else (within-venue ?other (venue-of ?activity)))))
@@ -198,15 +198,15 @@
 ; (make-impromptu-socializing ?act ?within) - the impromptu socializing @self's catch-up or tell-gossip ?act
 ; makes as it starts when it is part of no activity, its own while it runs. @nothing within
 ; an activity, of which ?act is then a part.
-(define-func make-impromptu-socializing (?act ?within)
+(define-func (make-impromptu-socializing ?act ?within)
   (flip (is-object ?within) @nothing (share-object (o /invent impromptu-socializing))))
 
 ; (socializing-with ?other ?activity) - ?other takes part in the impromptu socializing ?activity: a running
 ; catch-up or tell-gossip of @self's is about him and is that activity's own act.
-(define-func socializing-with (?other ?activity)
+(define-func (socializing-with ?other ?activity)
   (substantial (any {@self catch-up|tell-gossip ?other} (where (eq (act-activity @o) ?activity)))))
 
-(define-func make-shift (?act ?within)
+(define-func (make-shift ?act ?within)
   (bind ?ms-venue (place-holding (tolerate (spatial @self space))))
   (bind ?ms-shift (held-role worker))
   (if (and (not (eq ?act.label work)) (substantial ?ms-venue)
@@ -218,10 +218,10 @@
 
 ; (serves-customers ?venue) - ?venue is a business's premises, a building or a unit, and a shift there
 ; has customers.
-(define-func serves-customers (?venue)
+(define-func (serves-customers ?venue)
   (and (or (is-a ?venue commercial-building) (is-a ?venue commercial-unit))
        (activity-role-at shift customer ?venue)))
 
 ; (works-on ?venue) - @self holds the worker's role in a shift held at ?venue.
-(define-func works-on (?venue)
+(define-func (works-on ?venue)
   (substantial (any <working-in @self ? (where (eq (venue-of @o.target) ?venue))>)))

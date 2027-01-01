@@ -28,7 +28,7 @@
 
 ; (killing-intended-by ?instigator) - the belief that ?instigator means to kill a living man other than
 ; @self, or @nothing.
-(define-func killing-intended-by (?instigator)
+(define-func (killing-intended-by ?instigator)
   (bind ?found @nothing)
   (for-each ?intended (every {?instigator intent {?instigator kill ?}})
     (bind ?killing ?intended.target)

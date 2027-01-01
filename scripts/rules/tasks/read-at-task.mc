@@ -18,5 +18,5 @@
       (effects (maintain-proposal {@self DWELL (spatial @self space) (+ (time hour) 1)})))))
 
 ; How strongly @self is drawn to a book of ?genre on his shelf.
-(define-func book-appeal (?genre)
+(define-func (book-appeal ?genre)
   (+ k-drink-appeal-floor (+ 1.0 (stance ?genre warmth))))

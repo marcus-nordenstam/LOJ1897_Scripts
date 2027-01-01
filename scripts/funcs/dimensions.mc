@@ -8,7 +8,7 @@
   (record secular   0.25))
 
 ; The virtue of the band ?who holds on ?dim, ?unknown when he holds none.
-(define-func band-virtue (?who ?dim ?unknown)
+(define-func (band-virtue ?who ?dim ?unknown)
   (any /most-substantial {?who ?dim ?band=@nothing})
   (bind ?virtue ?unknown)
   (for-each-row band-virtue-table /(band ?held) /(virtue ?worth)
@@ -16,7 +16,7 @@
   ?virtue)
 
 ; repute-fold - the seven-term mean the repute band-cut reads, for @self or ?other.
-(define-func repute-fold (?who)
+(define-func (repute-fold ?who)
   (any /most-substantial {?who decorum ?decorum=k-unknown-band-virtue})
   (bind ?liaisons (count (every <ever-lover ?who ?>:@o)))
   (/ (+ (band-virtue ?who honesty k-unknown-band-virtue)

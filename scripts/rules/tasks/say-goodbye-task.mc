@@ -30,13 +30,13 @@
 
 ; (settle-goodbyes-owed ?talk) - the goodbyes others said to ?talk that @self owed a goodbye back are
 ; answered by his own: no record of them says he owes one any more.
-(define-func settle-goodbyes-owed (?talk)
+(define-func (settle-goodbyes-owed ?talk)
   (for-each ?line (bb-public-read-keys ?talk bbk-line /(reply owed))
     (if (and (neq ?line.subject @self) (eq ?line.auxiliary ?talk))
         (then (reply-settled ?line.subject ?line)))))
 
 ; (goodbye-heard-in ?talk) - another man in ?talk has said his leave-taking in it since @self took his part.
-(define-func goodbye-heard-in (?talk)
+(define-func (goodbye-heard-in ?talk)
   (bind ?part (any /most-substantial {?talk participant @self}))
   (bind ?heard @false)
   (if (is-belief ?part)

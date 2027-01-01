@@ -39,7 +39,7 @@
 
 ; (service-due ?services) - the hours, of those ?services, of the service that is on or about to begin,
 ; else @nothing.
-(define-func service-due (?services)
+(define-func (service-due ?services)
   (bind ?due @nothing)
   (for-each ?hours ?services
     (if (due ?hours k-service-lead-hours 0)

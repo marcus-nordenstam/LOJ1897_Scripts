@@ -30,11 +30,11 @@
         (effects (set-outcome ?serve-customer /succ))))))
 
 ; Goods of ?kind lie in the area ?behind, or @self has fetched one.
-(define-func goods-to-serve (?kind ?behind)
+(define-func (goods-to-serve ?kind ?behind)
   (or (not (empty (spatial ?behind contents ?kind))) (not (empty (spatial @self hold ?kind)))))
 
 ; The free spot nearest ?customer on a counter of the room, for ?item; @fail when none has room.
-(define-func spot-before-customer (?item ?customer)
+(define-func (spot-before-customer ?item ?customer)
   (bind ?best @fail)
   (for-each ?counter (spatial (spatial @self space) contents counter)
     (find-spot ?item /(on-top-of ?counter) /(near ?customer)): ?spot

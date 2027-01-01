@@ -175,7 +175,7 @@
 
 ; (count-notices-for-kind ?org ?kind): how many notices this mind believes ?org has up for
 ; posts of ?kind. Belief-only, so legal in a (when).
-(define-func count-notices-for-kind (?org ?kind)
+(define-func (count-notices-for-kind ?org ?kind)
   (bind ?n 0)
   (for-each ?display-ad (every {?org display-ad ?})
     (if (= (kind ?display-ad.target) ?kind) (then (+= ?n 1))))

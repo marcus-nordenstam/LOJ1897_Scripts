@@ -4,7 +4,7 @@
 
 
 ; (place-to-take ?talk) - a place by whom @self talks to in ?talk is there for him to walk to.
-(define-func place-to-take (?talk)
+(define-func (place-to-take ?talk)
   (bind ?place (talk-place-off ?talk))
   (or (is-spot ?place) (is-object ?place)))
 

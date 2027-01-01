@@ -11,7 +11,7 @@
 ; (land-blow): ONE roll of the striker's own body - adrenaline surges, and strength,
 ; dexterity and drink decide whether the blow lands (hit), glances (graze) or misses.
 ; Answers hit / graze / miss.
-(define-func land-blow ()
+(define-func (land-blow)
   (set-attr @self adrenaline 1)
   (clamp (+ 0.45
             (* 0.30 (- (attr @self strength) 0.5))
@@ -26,7 +26,7 @@
 
 ; (inflict-pain ?victim ?amount): a blow's hurt adds to what the victim already feels,
 ; capped at agony.
-(define-func /inline inflict-pain (?victim ?amount)
+(define-func /inline (inflict-pain ?victim ?amount)
   (set-attr ?victim pain (min 1.0 (+ (attr ?victim pain) ?amount))))
 
 ; (yield-evidence ?target ?site ?blemish) - the forensic trace a blow leaves on the body.
@@ -35,7 +35,7 @@
 ; auto-percept, so anyone who looks at the body reads it - that is the whole evidence
 ; channel. Every blow leaves its own mark, so a part struck twice carries the leaf twice; a
 ; body with no such part is a no-op. A wound dates its part, which it heals from (wounds.mc).
-(define-func /inline yield-evidence (?ye-target ?ye-site ?ye-blemish)
+(define-func /inline (yield-evidence ?ye-target ?ye-site ?ye-blemish)
   (for-each ?ye-part (spatial ?ye-target parts ?ye-site /env) /(limit 1)
     (add-attr-item ?ye-part blemish ?ye-blemish)
     (if (is-a ?ye-blemish wound)
@@ -46,7 +46,7 @@
 ; telepathy; witnesses learn via observation, absentees via the learn-of-death keystone).
 ; ?method is the striking verb literal, ?act the label of the deed, which kills by the kind of
 ; violence its cause-acts row names (act-cause).
-(define-func kill-blow (?foe ?method ?act)
+(define-func (kill-blow ?foe ?method ?act)
   (record-crime @self ?foe ?method kill @u @u)
   (set-attr ?foe death-cause (act-cause ?act))
   (die ?foe))

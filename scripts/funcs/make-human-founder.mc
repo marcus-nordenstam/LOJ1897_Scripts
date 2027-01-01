@@ -15,12 +15,12 @@
 
 ; (has-standing-spot ?room) - a body made now could stand somewhere on ?room's floor that no other
 ; body stands on.
-(define-func has-standing-spot (?room)
+(define-func (has-standing-spot ?room)
   (is-spot (find-spot human /(on-floor-of ?room) /env)))
 
 ; (first-stand-room ?rooms ?circulation) - the first of ?rooms with a free standing spot that is a
 ; circulation-room (a hall, a stair) when ?circulation, and is not one when not; @nothing when none.
-(define-func first-stand-room (?rooms ?circulation)
+(define-func (first-stand-room ?rooms ?circulation)
   (bind ?room @nothing)
   (for-each ?home-room ?rooms
     (if (and (eq (is-a ?home-room circulation-room) ?circulation) (has-standing-spot ?home-room))
@@ -30,7 +30,7 @@
 ; (stand-room ?home ?first) - the room a body made now stands in: ?first when it has a free standing
 ; spot, else the first room of ?home that has one - a room a household stays in before a hall or a
 ; stair (circulation-room); @nothing when none has. ?first and ?home may each be @nothing.
-(define-func stand-room (?home ?first)
+(define-func (stand-room ?home ?first)
   (bind ?room @nothing)
   (if (and (substantial ?first) (has-standing-spot ?first))
       (then (bind ?room ?first)))
@@ -41,7 +41,7 @@
         (bind ?room (flip (substantial ?regular) ?regular (first-stand-room ?home-rooms @true)))))
   ?room)
 
-(define-func make-human-from (?home ?character)
+(define-func (make-human-from ?home ?character)
   (stand-room ?home @nothing): ?room
   (check ?room)
   (if ?room
@@ -63,7 +63,7 @@
           (seed-human-self-beliefs ?h ?class ?nat ?home)
           ?h)))))
 
-(define-func make-human (?home ?class ?gender)
+(define-func (make-human ?home ?class ?gender)
   (make-human-from ?home [[attr value] [class-situation ?class] [gender ?gender]]))
 
 ; ----------------------------------------------------------------------------
@@ -73,7 +73,7 @@
 ; newborn also carries.
 ; ----------------------------------------------------------------------------
 
-(define-func seed-human-self-beliefs (?h ?class ?nat ?home)
+(define-func (seed-human-self-beliefs ?h ?class ?nat ?home)
   (enter-mind ?h)
   ; SEE the home before believing anything about it. A belief field is passively
   ; converted into the believer's own realm, so an object the mind has never met
@@ -103,7 +103,7 @@
 ; can seat neither an upper-class hospital nor a lower-class registry.
 ; ----------------------------------------------------------------------------
 
-(define-func class-for-residence (?b)
+(define-func (class-for-residence ?b)
   (switch (kind ?b)
     (on manor     upper)
     (on townhouse middle)
@@ -122,7 +122,7 @@
 ; the first window through the corpus's own acts.
 ; ----------------------------------------------------------------------------
 
-(define-func make-founder-household (?home ?class)
+(define-func (make-founder-household ?home ?class)
   (make-human ?home ?class male): ?husband
   (make-human ?home ?class female): ?wife
   ?husband)
@@ -145,7 +145,7 @@
 ; is later re-derived from breeding + prestige + wealth, so breeding must not
 ; itself read class-situation - seeding it from the raw origin class keeps that
 ; derivation acyclic.
-(define-func breeding-for-class (?class)
+(define-func (breeding-for-class ?class)
   (switch (kind ?class)
     (on upper  k-breeding-upper)
     (on middle k-breeding-middle)

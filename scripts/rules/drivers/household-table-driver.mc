@@ -14,7 +14,7 @@
         (effects (maintain-proposal {@self attend ?meal} /(activity ?meal)))))))
 
 ; (meal-tabled ?meal) - the household keeps its table over ?meal.
-(define-func meal-tabled (?meal)
+(define-func (meal-tabled ?meal)
   (bind ?mtb-tabled @false)
   (for-each-row household-meals /(meal ?mtb-kind) /(table ?mtb-each)
     (if (is-a ?meal ?mtb-kind)
@@ -22,5 +22,5 @@
   ?mtb-tabled)
 
 ; (table-due ?meal ?held-on) - the household keeps its table over ?meal, held on ?held-on, now.
-(define-func table-due (?meal ?held-on)
+(define-func (table-due ?meal ?held-on)
   (and (due ?held-on (meal-lead ?meal) 0) (meal-tabled ?meal)))

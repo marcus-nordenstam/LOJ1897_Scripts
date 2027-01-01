@@ -28,7 +28,7 @@
 
 (include "talk.mc")
 
-(define-func c01-startup ()
+(define-func (c01-startup)
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?opener
@@ -52,7 +52,7 @@
   (talk-knows-mealtimes ?hailed ?home)
   (talk-knows-mealtimes ?hailed-u ?far-home))
 
-(define-func c01-validate ()
+(define-func (c01-validate)
   (setup-cast opener): ?opener
   (setup-cast hailed): ?hailed
   (setup-cast opener-u): ?opener-u

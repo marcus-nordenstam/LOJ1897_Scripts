@@ -20,5 +20,5 @@
     (effects
       (end-belief {@self fiancee ?betrothed}))))
 
-(define-func held-before-today (?held-on)
+(define-func (held-before-today ?held-on)
   (date-before-today (date (held-on-start ?held-on))))

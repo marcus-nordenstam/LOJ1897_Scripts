@@ -27,13 +27,13 @@
 
 
 ; The hour of the instant ?t on @self's own clock, 0 .. 24.
-(define-func circadian-hour (?t)
+(define-func (circadian-hour ?t)
   (modulo (- (+ /float (hour ?t) (/ /float (minute ?t) k-minutes-per-hour)) (attr @self chronotype))
           k-hours-per-day))
 
 ; The body clock's pressure toward sleep at the instant ?t: +amp at night, -amp by day,
 ; ramping across his midnight and his morning hour.
-(define-func circadian-pressure (?t)
+(define-func (circadian-pressure ?t)
   (circadian-hour ?t): ?u
   (cond (case (< ?u k-circadian-ramp-hours)
               (* k-circadian-amp (/ ?u k-circadian-ramp-hours)))
@@ -45,13 +45,13 @@
               (- 0.0 k-circadian-amp))
         (else (* k-circadian-amp (/ (- ?u k-hours-per-day) k-circadian-ramp-hours)))))
 
-(define-func emit-body-bands (?sleepiness ?appetite)
+(define-func (emit-body-bands ?sleepiness ?appetite)
   (mint-band {@self alertness} ?sleepiness sleepy k-sleepy-min tired k-tired-min alert -1)
   (mint-band {@self satiety} ?appetite famished k-famished-min hungry k-hungry-min sated -1))
 
 ; The band a drive ?v stands in - 0 below ?low, 1 below ?high, 2 above - as mint-band settles
 ; it: within the dead band of a threshold it keeps the band ?was.
-(define-func drive-band (?v ?low ?high ?was)
+(define-func (drive-band ?v ?low ?high ?was)
   (bind ?dead (band-dead-band))
   (cond (case (>= ?v (+ ?high ?dead)) 2)
         (case (and (>= ?v (+ ?low ?dead)) (< ?v (- ?high ?dead))) 1)
@@ -62,7 +62,7 @@
 ; alertness or satiety - stepped forward through the same drives run-physiology advances, from
 ; the body as last charged plus the ?uncharged minutes since. ?max when nothing crosses within
 ; it. The engine cuts an act longer than an hour to this, so he decides again as it changes.
-(define-func /body-horizon body-horizon (?uncharged ?max)
+(define-func /body-horizon (body-horizon ?uncharged ?max)
   (bind ?fatigue (attr @self fatigue))
   (bind ?hunger (attr @self hunger))
   (bind ?adrenaline (attr @self adrenaline))
@@ -86,7 +86,7 @@
         (then (bind ?horizon ?m) (break))))
   ?horizon)
 
-(define-func clear-intoxication (?hours)
+(define-func (clear-intoxication ?hours)
   (bind ?intoxication (attr @self intoxication))
   (if (> ?intoxication 0.0)
       (then (set-attr @self intoxication
@@ -96,7 +96,7 @@
 ; over the ?span minutes charged, and a sting within the settled margin is gone. A span charged in
 ; one lump fades the sting only from the instant pain was last written - a blow late in the span is
 ; fresh.
-(define-func settle-pain (?span)
+(define-func (settle-pain ?span)
   (bind ?pain (attr @self pain))
   (if (> ?pain 0.0)
       (then
@@ -108,7 +108,7 @@
         (if (not (= ?settled ?pain))
             (then (set-attr @self pain ?settled))))))
 
-(define-func /physiology run-physiology (?duration ?act)
+(define-func /physiology (run-physiology ?duration ?act)
   (cond (case (eq ?act SLEEP) 1.0)
         (else                 0.0)): ?recovers
   (/ ?duration k-minutes-per-hour): ?hours
@@ -143,7 +143,7 @@
 ; (aged-eyesight) - @self's eyesight as age has left it: whole until k-eyesight-decline-start-years,
 ; then falling to k-eyesight-late-life-factor of it by k-eyesight-decline-end-years, so sharp eyes stay
 ; the sharper ones to the end.
-(define-func aged-eyesight ()
+(define-func (aged-eyesight)
   (* (attr @self eyesight)
      (- 1.0 (* (clamp (/ (- /float (attr @self age) k-eyesight-decline-start-years)
                          (- k-eyesight-decline-end-years k-eyesight-decline-start-years))
@@ -153,7 +153,7 @@
 ; (body-sight) - what multiplies how far @self takes in: his eyes as age has left them, dimmed toward
 ; k-drunk-sight-floor by drink and toward k-drowsy-sight-floor by sleepiness past
 ; k-sleepiness-dims-sight-from - blind drunk he takes in at half the distance.
-(define-func body-sight ()
+(define-func (body-sight)
   (* (aged-eyesight)
      (- 1.0 (* (clamp (attr @self intoxication) 0.0 1.0) (- 1.0 k-drunk-sight-floor)))
      (- 1.0 (* (clamp (- (attr @self sleepiness) k-sleepiness-dims-sight-from) 0.0 1.0)
@@ -161,13 +161,13 @@
 
 ; (body-noticing) - the chance a hidden cache in a room @self walks catches his eye, one attempt: one
 ; low chance, grown by his openness and his eyes, each factor 1.0 at the town's mean.
-(define-func body-noticing ()
+(define-func (body-noticing)
   (* k-hiding-spot-noticed-chance
      (+ k-noticing-trait-floor (attr @self openness))
      (+ k-noticing-trait-floor (aged-eyesight))))
 
 ; True when ?instant lies in any of ?job's working hours.
-(define-func working-at (?job ?instant)
+(define-func (working-at ?job ?instant)
   (bind ?wa-in @nothing)
   (for-each ?wh (every {?job working-hours ?})
     (if (within ?instant ?wh.target)
@@ -175,7 +175,7 @@
   (substantial ?wa-in))
 
 ; True when @self lives by night: his working hours hold last night's midnight or tonight's.
-(define-func lives-by-night ()
+(define-func (lives-by-night)
   (any /most-substantial {@self job ?}): ?lbn-job
   (flip (unsubstantial ?lbn-job)
         @false
@@ -186,7 +186,7 @@
 ; night's sleep leaves - rested, calm, sober, as hungry as the night's fast made him, aching only
 ; from the wounds the month has not healed. A man who lives by night comes to it spent from his
 ; shift instead, with the debt that sleeps him till his rising hour.
-(define-func /window-start morning-body ()
+(define-func /window-start (morning-body)
   (* (- k-night-rising-hour (+ /float (hour (time seconds)) (/ /float (minute (time seconds)) k-minutes-per-hour)))
      k-minutes-per-hour): ?until-rising-min
   (flip (lives-by-night)
@@ -299,11 +299,11 @@
 
 (define-const k-hungry-min 0.5)
 
-(define-func leisure-mult (?swing-sum)
+(define-func (leisure-mult ?swing-sum)
   (clamp (+ 1.0 ?swing-sum) k-leisure-rate-mult-min k-leisure-rate-mult-max))
 
 ; His warmth toward the others in his talk through its neutral point, (1 + warmth) / 2.
-(define-func company-warmth ()
+(define-func (company-warmth)
   (bind ?talk (what-talk @self))
   (bind ?sum 0.0)
   (bind ?count 0.0)
@@ -317,7 +317,7 @@
         (else 0.5)))
 
 ; Above zero company relieves the hunger; below zero each social hour wears him toward crowded.
-(define-func company-relief (?was ?hours ?warmth ?sociability)
+(define-func (company-relief ?was ?hours ?warmth ?sociability)
   (bind ?relief-rate (* k-social-relief-per-hour ?warmth))
   (bind ?wear-rate (* k-social-relief-per-hour (- k-sociability-max ?sociability) (- 1.0 ?warmth)))
   (bind ?relief (* ?hours ?relief-rate))
@@ -326,7 +326,7 @@
                (else (- 0.0 (* (- ?hours (/ ?was ?relief-rate)) ?wear-rate))))
          -1.0 1.0))
 
-(define-func run-leisure-drives (?hours ?act)
+(define-func (run-leisure-drives ?hours ?act)
   (eq ?act SLEEP): ?asleep
   (min ?hours (/ (construed-minutes toil-act) k-minutes-per-hour)): ?toil
   (min ?hours (/ (construed-minutes rest-act) k-minutes-per-hour)): ?rest
@@ -375,14 +375,14 @@
   (set-attr @self social-hunger ?social-hunger)
   (emit-leisure-bands ?strain ?tedium ?social-hunger))
 
-(define-func morning-leisure-drives ()
+(define-func (morning-leisure-drives)
   (set-attr @self strain 0.0)
   (set-attr @self tedium 0.0)
   (set-attr @self social-hunger 0.0)
   (emit-leisure-bands 0.0 0.0 0.0))
 
 ; The soreness an unhealed ?wound on ?part aches with, else 0.
-(define-func wound-soreness (?part ?wound)
+(define-func (wound-soreness ?part ?wound)
   (bind ?aching 0.0)
   (if (and (table-match wound-healing wound ?wound soreness ?soreness)
            (not (wound-healed ?part ?wound)))
@@ -390,7 +390,7 @@
   ?aching)
 
 ; The ache of ?body's unhealed wounds, the largest soreness among them.
-(define-func wound-ache (?body)
+(define-func (wound-ache ?body)
   (bind ?ache 0.0)
   (for-each ?part (spatial ?body parts /env)
     (for-each ?wound (attr-values ?part blemish)

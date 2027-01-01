@@ -7,7 +7,7 @@
 ; in the outgoing pile.
 ; ----------------------------------------------------------------------------
 
-(define-func /nightly magic-mail-service ()
+(define-func /nightly (magic-mail-service)
   (for-each ?out (env-entities outgoing-mail-stack)
     (for-each ?ltr (spatial ?out items /env)
       (attr ?ltr destination): ?dest

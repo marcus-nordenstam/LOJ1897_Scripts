@@ -41,7 +41,7 @@
         (effects (maintain-proposal {@self enter-room ?room}))))))
 
 ; (tryst-room ?paramour) - the room the man named for @self's tryst with ?paramour, on the woman's board.
-(define-func tryst-room (?paramour)
+(define-func (tryst-room ?paramour)
   (bb-public-read (flip (substantial (any <a-man @self>)) ?paramour @self) bbk-tryst))
 
 ; ACT: alone in a room with the lover -> consummate. ?paramour is a live third-party
@@ -62,6 +62,6 @@
         (maintain-proposal {@self HAVE-SEX-WITH ?paramour})))))
 
 ; Is the deliberator's spouse in the room with him? The unmarried have none to be.
-(define-func spouse-co-located ()
+(define-func (spouse-co-located)
   (any /most-substantial {@self spouse ?spouse=@nothing})
   (and (substantial ?spouse) (spatial ?spouse co-located @self)))

@@ -5,7 +5,7 @@
 ; the brother and the constable, whom other arcs share; the arc's own people live in the two homes its
 ; setup is given.
 
-(define-func arc11-killer (?quarryman)
+(define-func (arc11-killer ?quarryman)
   (set-attr ?quarryman psychopathy 0.8)
   (set-attr ?quarryman machiavellianism 0.85)
   (set-attr ?quarryman compassion 0.1)
@@ -25,21 +25,21 @@
     (setup-implant-act {@self go-to ?a11k-home @nothing /(at ?a11k-home)} ?a11k-killed /succ))
   (exit-mind))
 
-(define-func arc11-saw-scapegoat (?quarryman)
+(define-func (arc11-saw-scapegoat ?quarryman)
   (enter-mind ?quarryman)
   (bind ?a11s-matthew (o /invent human [n Matthew Vautrin]))
   (bind ?a11s-shed (o /known area (addr /(place-name [n the tool shed]))))
   (setup-as-of (- (time seconds) (seconds 23 h)) (setup-seen {?a11s-matthew go-to ?a11s-shed @nothing /(at ?a11s-shed)}))
   (exit-mind))
 
-(define-func arc11-quarrel (?quarryman)
+(define-func (arc11-quarrel ?quarryman)
   (enter-mind ?quarryman)
   (bind ?a11q-foreman (o /known human [n Etienne Le Maistre]))
   (bind ?a11q-matthew (o /known human [n Matthew Vautrin]))
   (setup-as-of (- (time seconds) (seconds 25 h)) (begin-belief {?a11q-matthew terms ?a11q-foreman}))
   (exit-mind))
 
-(define-func arc11-seen-by-luc (?quarryman)
+(define-func (arc11-seen-by-luc ?quarryman)
   (enter-mind ?quarryman)
   (bind ?a11l-shed (o /known area (addr /(place-name [n the tool shed]))))
   (bind ?a11l-luc (o /invent human [n Ada Burton]))
@@ -47,14 +47,14 @@
   (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11l-luc go-to ?a11l-shed @nothing /(at ?a11l-shed)}))
   (exit-mind))
 
-(define-func arc11-witness (?witness)
+(define-func (arc11-witness ?witness)
   (enter-mind ?witness)
   (bind ?a11w-shed (o /invent area (addr /(place-name [n the tool shed]))))
   (bind ?a11w-silas (o /invent human [n Silas Hamon]))
   (setup-as-of (- (time seconds) (seconds 1245 min)) (setup-seen {?a11w-silas go-to ?a11w-shed @nothing /(at ?a11w-shed)}))
   (exit-mind))
 
-(define-func arc11-constable (?constable)
+(define-func (arc11-constable ?constable)
   (enter-mind ?constable)
   (bind ?a11c-foreman (o /invent human [n Etienne Le Maistre]))
   (begin-belief {?a11c-foreman condition dead})
@@ -62,7 +62,7 @@
   (begin-belief {?a11c-silas job (o /invent factory-worker)})
   (exit-mind))
 
-(define-func arc11-night (?quarryman)
+(define-func (arc11-night ?quarryman)
   (arc11-killer ?quarryman)
   (arc11-saw-scapegoat ?quarryman)
   (arc11-quarrel ?quarryman)
@@ -70,7 +70,7 @@
 
 ; (arc11-cast ?homes) - the arc's own people: Silas and Jeanne Hamon, man and wife in the first of the two
 ; homes the setup gives them, and Matthew Vautrin in the second.
-(define-func arc11-cast (?a11c-homes)
+(define-func (arc11-cast ?a11c-homes)
   (setup-cast quarryman (make-named-human (nth 0 ?a11c-homes) male [n Silas Hamon]))
   (setup-cast quarryman-wife (make-named-human (nth 0 ?a11c-homes) female [n Jeanne Hamon]))
   (setup-cast scapegoat (make-named-human (nth 1 ?a11c-homes) male [n Matthew Vautrin]))
@@ -78,7 +78,7 @@
   (wed-in-minds (setup-cast quarryman) (setup-cast quarryman-wife)))
 
 ; (arc11-control-setup ?homes) - the morning after, with no quarrel of Matthew's to hand: no frame is born.
-(define-func arc11-control-setup (?homes)
+(define-func (arc11-control-setup ?homes)
   (arc11-cast ?homes)
   (arc11-killer (setup-cast quarryman))
   (arc11-saw-scapegoat (setup-cast quarryman))
@@ -87,7 +87,7 @@
   (arc11-constable (setup-cast constable)))
 
 ; (arc11-setup ?homes) - the morning after the pickaxe: the control, and Matthew's quarrel with the foreman.
-(define-func arc11-setup (?homes)
+(define-func (arc11-setup ?homes)
   (arc11-control-setup ?homes)
   (arc11-quarrel (setup-cast quarryman)))
 
@@ -95,7 +95,7 @@
 ; come on him in the pub. The town is out of doors of a Sunday afternoon: Pierre drinks there too, the
 ; constable stands in the street before a shop and Matthew before the pub, Jeanne and Ada before their
 ; own doors.
-(define-func arc11-player-setup (?homes)
+(define-func (arc11-player-setup ?homes)
   (arc11-setup ?homes)
   (stand-in-public (setup-cast quarryman))
   (stand-in-public (setup-cast brother))

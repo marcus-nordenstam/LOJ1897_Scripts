@@ -6,7 +6,7 @@
 ; (exposure-hearer ?affair) - whom @self would tell ?affair, a liaison of another's: a living man or
 ; woman it is kept from (concealed-from) and @self does not take to know it, neither the lover nor
 ; @self, the wronged spouse before any other; @nothing when there is none.
-(define-func exposure-hearer (?affair)
+(define-func (exposure-hearer ?affair)
   (bind ?hearer @nothing)
   (for-each ?kept (concealed-from ?affair)
     (if (and (neq ?kept @self) (neq ?kept ?affair.target)
@@ -18,7 +18,7 @@
 
 ; (can-expose ?affair) - @self could expose a man for ?affair, a liaison of his: the lover was never his
 ; spouse, is neither @self nor @self's own spouse, and somebody is left to be told of it.
-(define-func can-expose (?affair)
+(define-func (can-expose ?affair)
   (and (neq ?affair.target @self)
        (none <ever-spouse ?affair.subject ?affair.target>)
        (none {@self spouse ?affair.target})
@@ -26,7 +26,7 @@
 
 ; (exposable-affair ?victim) - a liaison of ?victim's @self could expose him for (can-expose); @nothing
 ; for a dead man, for @self's own spouse, and when there is none.
-(define-func exposable-affair (?victim)
+(define-func (exposable-affair ?victim)
   (cond
     (case (substantial (any <dead ?victim>)) @nothing)
     (case (substantial (any {@self spouse ?victim})) @nothing)

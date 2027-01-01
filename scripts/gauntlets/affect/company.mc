@@ -18,7 +18,7 @@
 (include "../talk/talk.mc")
 
 ; ?a and ?b know each other: each holds the other's name and work, so an acquaintance.
-(define-func company-acquaint (?a ?b)
+(define-func (company-acquaint ?a ?b)
   (enter-mind ?a)
   (observe ?b): ?ca-other
   (begin-belief {?ca-other name (attr ?b name)})
@@ -26,7 +26,7 @@
   (exit-mind))
 
 ; ?who holds an interest in ?domain, and knows ?other does too.
-(define-func company-share-interest (?who ?other ?domain)
+(define-func (company-share-interest ?who ?other ?domain)
   (enter-mind ?who)
   (begin-belief {@self interest ?domain})
   (observe ?other): ?cs-other
@@ -34,7 +34,7 @@
   (exit-mind))
 
 ; ?a holds ?b a friend, as a friendship is held (debug-befriend).
-(define-func company-befriend (?a ?b)
+(define-func (company-befriend ?a ?b)
   (enter-mind ?a)
   (observe ?b): ?cb-other
   (begin-belief {?cb-other name (attr ?b name)})
@@ -42,10 +42,10 @@
   (exit-mind))
 
 ; (company-man ?home) - a lower-class man living in ?home.
-(define-func company-man (?home)
+(define-func (company-man ?home)
   (make-human ?home lower male))
 
-(define-func company-startup ()
+(define-func (company-startup)
   (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?lodging
@@ -73,7 +73,7 @@
 
 ; ?a and ?b met once: ?b, from his far home, stood by ?a long enough for each to know the other, then
 ; went home again, and neither will seek the other out.
-(define-func company-part (?a ?b)
+(define-func (company-part ?a ?b)
   (spatial ?b space /env): ?cp-home-room
   (relocate ?b (find-spot ?b /(on-floor-of (spatial ?a space /env)) /(near ?a)))
   (company-befriend ?a ?b)
@@ -81,7 +81,7 @@
   (relocate ?b (find-spot ?b /(on-floor-of ?cp-home-room))))
 
 ; (company-holds ?who ?other ?label) - ?who holds ?other under ?label, in his own mind.
-(define-func company-holds (?who ?other ?label)
+(define-func (company-holds ?who ?other ?label)
   (enter-mind ?who)
   (substantial (any {@self ?label (debug-to-mind ?other)})): ?ch-held
   (exit-mind)
@@ -89,7 +89,7 @@
 
 ; (company-kept ?who ?other) - ?who holds ?other a friend still, or likes him no longer: a quarrel may
 ; cool the liking, and the friendship goes with it.
-(define-func company-kept (?who ?other)
+(define-func (company-kept ?who ?other)
   (enter-mind ?who)
   (bind ?ck-other (debug-to-mind ?other))
   (or (substantial (any {@self friend ?ck-other})) (none {@self like-feeling ?ck-other})): ?ck-kept
@@ -97,7 +97,7 @@
   ?ck-kept)
 
 ; (company-met ?who ?other) - ?who has seen ?other: met, not only told of.
-(define-func company-met (?who ?other)
+(define-func (company-met ?who ?other)
   (enter-mind ?who)
   (bind ?cm-other (debug-to-mind ?other))
   (and (is-object ?cm-other) (perceived ?cm-other)): ?cm-met
@@ -109,10 +109,10 @@
 (define-const k-company-parted-month 7)
 
 ; (company-warm ?who ?other) - ?who likes or adores ?other.
-(define-func company-warm (?who ?other)
+(define-func (company-warm ?who ?other)
   (or (company-holds ?who ?other like) (company-holds ?who ?other adore)))
 
-(define-func company-validate ()
+(define-func (company-validate)
   (setup-cast lodger-a): ?lodger-a
   (setup-cast lodger-b): ?lodger-b
   (setup-cast mate-a): ?mate-a

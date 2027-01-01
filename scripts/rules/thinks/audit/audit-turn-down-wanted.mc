@@ -4,7 +4,7 @@
 ; hail a man he owes a hail, having turned him down or left him, while the business he named still
 ; runs (owed-for-what-runs, funcs/talk.mc). Each judged as the act it is about begins.
 
-(define-func pursuing-line-to (?partner)
+(define-func (pursuing-line-to ?partner)
   (or (substantial (any {@self hail|go-to ?partner}))
       (substantial (any {@self SAY ? ?partner}))))
 

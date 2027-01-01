@@ -15,13 +15,13 @@
 
 ; (aka-excluded ?object ?man) - @self holds what excludes that ?object is ?man: a value both are held to have
 ; refutes it; @self sees both at once; or one is held dead and @self sees the other.
-(define-func aka-excluded (?object ?man)
+(define-func (aka-excluded ?object ?man)
   (or (identity-refuted ?object ?man)
       (and (in-sight ?object) (in-sight ?man))
       (and (substantial (any <dead ?object>)) (in-sight ?man))
       (and (substantial (any <dead ?man>)) (in-sight ?object))))
 
 ; (holds-excluded-aka ?object) - one of the men @self believes ?object may be is excluded.
-(define-func holds-excluded-aka (?object)
+(define-func (holds-excluded-aka ?object)
   (bind ?excluded (substantial (any <maybe-aka ?object ? (where (aka-excluded ?object @o.target))>:@o)))
   ?excluded)

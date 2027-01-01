@@ -31,7 +31,7 @@
 
 ; (c11-lodgers ?home ?lodger ?cook ?elsewhere) - the two under ?home's roof know each other and have seen
 ; the day's weather; he counts her a friend and has news for her, engaged to a woman of ?elsewhere.
-(define-func c11-lodgers (?home ?lodger ?cook ?elsewhere)
+(define-func (c11-lodgers ?home ?lodger ?cook ?elsewhere)
   (talk-household ?home)
   (talk-knows-mealtimes ?lodger ?home)
   (talk-knows-mealtimes ?cook ?home)
@@ -44,7 +44,7 @@
   (exit-mind)
   (talk-engage ?lodger ?elsewhere female))
 
-(define-func c11-startup ()
+(define-func (c11-startup)
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?lodger
@@ -60,7 +60,7 @@
   (c11-lodgers ?home ?lodger ?cook ?far-home)
   (c11-lodgers ?far-home ?lodger-u ?cook-u ?home))
 
-(define-func c11-validate ()
+(define-func (c11-validate)
   (setup-cast lodger): ?lodger
   (setup-cast cook): ?cook
   (setup-cast lodger-u): ?lodger-u
@@ -86,7 +86,7 @@
 
 ; (answered-smalltalk ?other) - in a mind: ?other made a smalltalk remark to @self, and @self
 ; responded to it.
-(define-func answered-smalltalk (?other)
+(define-func (answered-smalltalk ?other)
   (bind ?answered @false)
   (for-each ?line (every {?other SAY (msg /smalltalk ?..) @self /past})
     (if (replied-by-me ?line)

@@ -1,9 +1,9 @@
 ; Per-dimension centered swing: swing * (2v - 1), v the 0..1 reading (raw for
 ; trait self-beliefs / attrs; clamped for the transient mood dims).
-(define-func delib-ctr (?v ?swing)
+(define-func (delib-ctr ?v ?swing)
   (* ?swing (- (* 2.0 ?v) 1.0)))
 
-(define-func delib-ctrc (?v ?swing)
+(define-func (delib-ctrc ?v ?swing)
   (* ?swing (- (* 2.0 (clamp ?v 0.0 1.0)) 1.0)))
 
 ; (spend-grievance ?act): the act ?act was done on a feeling's behalf and succeeded - an outlet taken
@@ -12,13 +12,13 @@
 ; confession sets down part of the burden, not the deed.
 (define-const k-spent-feeling-factor 0.5)
 
-(define-func spend-grievance (?act)
+(define-func (spend-grievance ?act)
   (step-feelings-causing ?act k-spent-feeling-factor))
 
 ; (grievance-drive ?grievance ?focus ?tilt) - how hard the held feeling ?grievance pushes @self toward
 ; an outlet against ?focus: how strongly he carries it (a passing feeling drives no outlet), his tilt,
 ; the justifications he holds against ?focus, and the kind of wrong it was.
-(define-func grievance-drive (?grievance ?focus ?tilt)
+(define-func (grievance-drive ?grievance ?focus ?tilt)
   (* (* (flip (feeling-held ?grievance) (emotion-strength ?grievance) 0.0)
         (* ?tilt (+ 1.0 (* k-justify-per (prob {@self justify ? ?focus})))))
      (wrong-severity ?grievance ?focus)))
@@ -46,7 +46,7 @@
 
 ; (act-severity ?act) - the weight of the gravest kind ?act is construed as; an ordinary wrong's when
 ; none.
-(define-func act-severity (?act)
+(define-func (act-severity ?act)
   (bind ?gravest 0.0)
   (if (is-belief ?act)
       (then
@@ -56,7 +56,7 @@
 
 ; (wrong-severity ?grievance ?focus) - the severity of the act of ?focus's that caused ?grievance; an
 ; ordinary wrong's when it caused none.
-(define-func wrong-severity (?grievance ?focus)
+(define-func (wrong-severity ?grievance ?focus)
   (act-severity (caused-by ?grievance {?focus ? ? ? /ever})))
 
 ; WHO DID IT: what @self holds of the wrongdoer ?focus bends how he answers the wrong. His care for him
@@ -75,23 +75,23 @@
 (define-const k-answered-grievance-share 0.5)
 
 ; (lawful-answer ?focus) - how far @self's standing with ?focus moves him to answer a wrong by the law.
-(define-func lawful-answer (?focus)
+(define-func (lawful-answer ?focus)
   (* (* (cared-restraint ?focus) (+ 1.0 (* k-class-above-lawful (class-above ?focus))))
      (answered-share ?focus)))
 
 ; (own-answer ?focus) - how far @self's standing with ?focus moves him to answer a wrong himself.
-(define-func own-answer (?focus)
+(define-func (own-answer ?focus)
   (* (* (cared-restraint ?focus) (- 1.0 (* k-dread-restraint (/ (stance-band ?focus dread) 3.0))))
      (* (max 0.0 (- 1.0 (* k-class-above-restraint (class-above ?focus)))) (answered-share ?focus))))
 
-(define-func cared-restraint (?focus)
+(define-func (cared-restraint ?focus)
   (- 1.0 (* k-care-restraint (/ (max 0.0 (stance-band ?focus care)) 2.0))))
 
 ; (class-above ?focus) - how many classes ?focus stands above @self, 0 when not above or unknown.
-(define-func class-above (?focus)
+(define-func (class-above ?focus)
   (bind ?own (class-rank @self))
   (bind ?theirs (class-rank ?focus))
   (flip (and (>= ?own 0) (> ?theirs ?own)) (+ /float (- ?theirs ?own) 0) 0.0))
 
-(define-func answered-share (?focus)
+(define-func (answered-share ?focus)
   (flip (any {@self report-crime|expose|humiliate|coerce ?focus /succ /ever}) k-answered-grievance-share 1.0))

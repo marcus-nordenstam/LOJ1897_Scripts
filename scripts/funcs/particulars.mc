@@ -68,7 +68,7 @@
 (define-const k-favourite-warmth-min 0.2)
 
 ; What a man feels on meeting ?kind.
-(define-func particular-felt (?kind)
+(define-func (particular-felt ?kind)
   (bind ?base 0.0)
   (if (table-match drink-particulars particular ?kind base ?drink-base)
       (then (bind ?base ?drink-base)))
@@ -89,13 +89,13 @@
 (define-const k-sensitivity-anger-hours 24)
 
 ; The ?label (fondness or aversion) @self holds toward ?kind or a kind it is a kind of, or @nothing.
-(define-func sensitivity-to (?label ?kind)
+(define-func (sensitivity-to ?label ?kind)
   (pick (bind ?held (any /most-substantial {@self ?label ?} (where (is-a ?kind @o.target))))
         /(substantial-pick ?held) /(else-pick @nothing)))
 
 ; @self meets ?kind in his own ?act: his taste for it moves, and a sensitivity he holds toward it is
 ; felt at once - delight or disgust, caused by the act and by the sensitivity.
-(define-func meet-particular (?kind ?act)
+(define-func (meet-particular ?kind ?act)
   (feel-stance ?kind warmth (particular-felt ?kind) ?act)
   (bind ?fond (sensitivity-to fondness ?kind))
   (if (substantial ?fond)
@@ -106,13 +106,13 @@
 
 ; @self sees ?doer at ?act on a thing of ?kind: an aversion he holds toward it angers him at ?doer,
 ; caused by the act and by the aversion - his pet peeve.
-(define-func witness-aversion (?doer ?kind ?act)
+(define-func (witness-aversion ?doer ?kind ?act)
   (bind ?averse (sensitivity-to aversion ?kind))
   (if (substantial ?averse)
       (then (feel anger ?doer k-sensitivity-weight @false k-sensitivity-anger-hours @nothing ?act ?averse))))
 
 ; One particular of any category, a category as likely as another.
-(define-func draw-particular ()
+(define-func (draw-particular)
   (random-int 0 2): ?category
   (table-sample-weighted (cond (case (= ?category 0) drink-particulars)
                                (case (= ?category 1) reading-particulars)
@@ -121,12 +121,12 @@
 
 ; ?glass is filled with ?drink: a fluid of that kind, the glass's size, that the glass grips
 ; (drink.ms2's control).
-(define-func fill-glass (?glass ?drink)
+(define-func (fill-glass ?glass ?drink)
   (create-entity ?drink (spatial ?glass bounds /env) /fit): ?fluid
   (spatial-write ?fluid gripped-by ?glass /env))
 
 ; The bar-room of ?pub, or @nothing.
-(define-func what-bar-room (?pub)
+(define-func (what-bar-room ?pub)
   (bind ?bar @nothing)
   (for-each ?room (spatial ?pub rooms /env)
     (if (is-a ?room bar-room)
@@ -136,7 +136,7 @@
 ; THE BAR'S STOCK: the glasses each bar-room is authored with, standing full, in place of a
 ; bartender's service - a man takes one and drinks it. Filled with the town, and every night again
 ; where a glass stands empty.
-(define-func /nightly restock-bars ()
+(define-func /nightly (restock-bars)
   (for-each ?pub (env-entities pub-building)
     (what-bar-room ?pub): ?bar
     (if (substantial ?bar)
@@ -150,7 +150,7 @@
 ; are drawn from a stream of their own, so stocking the pubs changes no other draw in the town.
 (define-const k-venue-servings 20)
 
-(define-func /nightly restock-venues ()
+(define-func /nightly (restock-venues)
   (rng-stream venues)
   (for-each ?pub (env-entities pub-building)
     (what-bar-room ?pub): ?bar

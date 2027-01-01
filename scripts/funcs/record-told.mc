@@ -1,7 +1,7 @@
 ; record-told - the one place a told row is spelled (chronicle/told.mc): for each content relation the line
 ; ?line, said for the intent ?intent to those ?audience reaches, tells or asks, one row; a line that
 ; says no content relation (a greeting, most questions) one row telling @nothing.
-(define-func record-told (?intent ?line ?audience)
+(define-func (record-told ?intent ?line ?audience)
   (bind ?cause (caused-by ?intent {? ? ?}))
   (bind ?path (cond (case (is-belief ?cause) ?cause.label) (else @nothing)))
   (bind ?hearers (hearers-of ?audience))

@@ -53,21 +53,21 @@
 (define-const k-school-band-high-edge 0.6)
 
 ; A trait value's band for the school-grades-table table: 0 low, 1 middle, 2 high.
-(define-func school-band (?value)
+(define-func (school-band ?value)
   (cond (case (< ?value k-school-band-low-edge) 0)
         (case (> ?value k-school-band-high-edge) 2)
         (else 1)))
 
 ; The school-grades-table tier a studied curriculum belongs to: primary, secondary, or a university
 ; discipline (any academic field).
-(define-func school-tier (?curriculum)
+(define-func (school-tier ?curriculum)
   (cond (case (is-a ?curriculum primary-school-curriculum) primary-school-curriculum)
         (case (is-a ?curriculum secondary-school-curriculum) secondary-school-curriculum)
         (else academic-field)))
 
 ; The letter grade @self leaves ?curriculum with, rolled against the school-grades-table row for its
 ; tier and his industriousness and intellect bands.
-(define-func school-grade (?curriculum)
+(define-func (school-grade ?curriculum)
   (bind ?sg-industry (school-band (pick (any /most-substantial {@self industriousness ?industriousness}) /(substantial-pick ?industriousness))))
   (bind ?sg-intellect (school-band (pick (any /most-substantial {@self intellect ?intellect}) /(substantial-pick ?intellect))))
   (table-match school-grades-table tier (school-tier ?curriculum) industry ?sg-industry intellect ?sg-intellect
@@ -82,7 +82,7 @@
 ; graduate-from-study - end each ongoing {@self study <curriculum>} (unforgettable, so the
 ; schooling years survive as history) and mint the {@self school-grades <curriculum> <grade>}
 ; credential. A university discipline also kindles a standing interest. No-op when not enrolled.
-(define-func graduate-from-study ()
+(define-func (graduate-from-study)
   (for-each ?study (every {@self study ?})
     (bind ?curriculum ?study.target)
     (if (is-kind ?curriculum)

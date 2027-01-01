@@ -14,7 +14,7 @@
 ; (opened-for ?talk ?intent) - @self opened ?talk, the talk he is in, by a hail ?intent made, from the
 ; moment his own hail is filed into it: the hail runs, or it has been taken up, while the line it wants
 ; said is still unsaid.
-(define-func opened-for (?talk ?intent)
+(define-func (opened-for ?talk ?intent)
   (and (in-talk @self ?talk)
        (or (substantial (any {@self hail ? /(caused-by ?intent)}))
            (substantial (any {@self hail ? /succ /ever /(caused-by ?intent)})))))

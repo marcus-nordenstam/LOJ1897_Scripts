@@ -38,7 +38,7 @@
 ; (c14-household ?home ?cook ?lodger) - the two under ?home's roof know each other and its meal hours;
 ; she is hungry and has seen the larder she keeps in its kitchen, he has eaten and wonders what she
 ; wants of life.
-(define-func c14-household (?home ?cook ?lodger)
+(define-func (c14-household ?home ?cook ?lodger)
   (talk-household ?home)
   (found-household ?cook)
   (found-household ?lodger)
@@ -56,7 +56,7 @@
   (exit-mind)
   (talk-wonder-life-aim ?lodger ?cook))
 
-(define-func c14-startup ()
+(define-func (c14-startup)
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower female): ?cook
@@ -74,7 +74,7 @@
 
 ; (c14-busy-since ?cook ?lodger) - when ?cook first said ?lodger, or a talk he was in, a line naming her
 ; meal as her business - a refusal or an excuse - as her mind holds it; @nothing when she never did.
-(define-func c14-busy-since (?cook ?lodger)
+(define-func (c14-busy-since ?cook ?lodger)
   (enter-mind ?cook)
   (bind ?his (debug-to-mind ?lodger))
   (bind ?first @nothing)
@@ -88,7 +88,7 @@
   ?since)
 
 ; (c14-paid-back ?cook ?lodger) - ?cook said her wanted word to ?lodger once her meal was done.
-(define-func c14-paid-back (?cook ?lodger)
+(define-func (c14-paid-back ?cook ?lodger)
   (enter-mind ?cook)
   (bind ?his (debug-to-mind ?lodger))
   (bind ?wanted (any /most-substantial {@self SAY (formulaic wanted-word ?..) ?his /succ /ever}))
@@ -100,7 +100,7 @@
 
 ; (c14-meal-done ?cook) - when ?cook's last meal ended, as her mind holds it; @nothing while it runs or
 ; when she had none.
-(define-func c14-meal-done (?cook)
+(define-func (c14-meal-done ?cook)
   (enter-mind ?cook)
   (bind ?eat (any /most-substantial {@self eat ? ? /ever /most-recent}))
   (bind ?done (flip (and (is-belief ?eat) (neq (end-time ?eat) @ongoing)) (end-time ?eat) @nothing))
@@ -110,7 +110,7 @@
 ; (c14-hailed-while-busy ?lodger ?since ?done) - how many hails ?lodger began after ?since, when the cook
 ; named her meal to him, and before ?done, when it was over: none, for he holds her busy and sees her at
 ; her meal.
-(define-func c14-hailed-while-busy (?lodger ?since ?done)
+(define-func (c14-hailed-while-busy ?lodger ?since ?done)
   (enter-mind ?lodger)
   (bind ?hailed 0)
   (for-each ?hail (every {@self hail ? /ever})
@@ -121,7 +121,7 @@
 
 ; (c14-meals-ended-by-reply ?who) - how many of ?who's meals ended, short of done, while a reply he began
 ; over them ran.
-(define-func c14-meals-ended-by-reply (?who)
+(define-func (c14-meals-ended-by-reply ?who)
   (enter-mind ?who)
   (bind ?ended 0)
   (for-each ?respond (every {@self respond ? ? /ever})
@@ -134,7 +134,7 @@
   ?ended)
 
 ; (c14-judge ?cook ?lodger) - the laws, for the pair in one home.
-(define-func c14-judge (?cook ?lodger)
+(define-func (c14-judge ?cook ?lodger)
   (bind ?since (c14-busy-since ?cook ?lodger))
   (expect (substantial ?since) "c14: the cook never named her meal to the lodger, refusing or leaving him")
   (bind ?done (c14-meal-done ?cook))
@@ -145,7 +145,7 @@
   (expect (had-life-aim-answer ?lodger ?cook) "c14: the lodger never had his answer")
   (expect (= (c14-meals-ended-by-reply ?cook) 0) "c14: a reply ended the cook's meal"))
 
-(define-func c14-validate ()
+(define-func (c14-validate)
   (setup-cast cook): ?cook
   (setup-cast lodger): ?lodger
   (setup-cast cook-u): ?cook-u

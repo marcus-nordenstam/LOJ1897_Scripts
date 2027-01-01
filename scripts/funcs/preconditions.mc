@@ -11,7 +11,7 @@
 
 ; He knows where ?x is: a box for it, seen or remembered, or the space it is in. A spot or a kind is
 ; nowhere to find.
-(precondition placed (?x)
+(precondition (placed ?x)
   (condition (flip (is-object ?x)
                (or (substantial (tolerate (spatial ?x bounds)))
                    (substantial (tolerate (spatial ?x space))))
@@ -27,81 +27,81 @@
 
 ; (sought-in-vain ?who ?since) - @self searched for ?who and failed to find him since ?since, an act or
 ; intent of his, began.
-(define-func sought-in-vain (?who ?since)
+(define-func (sought-in-vain ?who ?since)
   (bind ?began (start-time ?since))
   (bind ?vain (substantial (any {@self find-person ?who ? /fail /ever} (where (>= (start-time @o) ?began)))))
   ?vain)
 
 ; He stands inside ?place, a building or a unit.
-(precondition inside (?place)
+(precondition (inside ?place)
   (condition (within-place @self ?place))
   (achieve {@self enter-building ?place}))
 
 ; He is at ?place - in it, a room, or within it, a building or a unit.
-(precondition at-place (?place)
+(precondition (at-place ?place)
   (condition (or (within-place @self ?place) (spatial @self space ?place)))
   (achieve (cond (case (is-a ?place room) {@self enter-room ?place})
                  (else {@self enter-building ?place}))))
 
 ; He is within earshot of whom he talks to in ?talk (what-focus), or talks to nobody there: a talk across
 ; a doorway moves nobody, and he follows whom he talks to only out of earshot.
-(precondition in-earshot-of-focus (?talk)
+(precondition (in-earshot-of-focus ?talk)
   (condition (focus-heard ?talk))
   (achieve {@self go-to (what-focus ?talk) talk-distance}))
 
 ; He is within earshot of ?who: a hail stands only while the man hailed can be heard answering.
-(precondition hearing-of (?who)
+(precondition (hearing-of ?who)
   (condition (in-earshot ?who speech))
   (achieve {@self go-to ?who talk-distance}))
 
 ; He sees ?who within earshot of him: nobody hails a man he cannot see, and earshot is judged where
 ; ?who stands.
-(precondition sees-within-earshot (?who)
+(precondition (sees-within-earshot ?who)
   (condition (poll (and (visible ?who) (in-earshot ?who speech))))
   (achieve {@self go-to ?who talk-distance}))
 
 ; He knows a room of kind ?kind in ?place, a building or a unit. A building kind is no such question.
-(precondition knows-room-of (?kind ?place)
+(precondition (knows-room-of ?kind ?place)
   (condition (flip (is-object ?place) (is-room-known ?kind ?place) @true))
   (achieve {@self find-room ?kind ?place}))
 
 ; He stands in a room of kind ?kind in ?bldg, a building or a unit, or in a building of the kind ?bldg.
-(precondition stands-in-room-of (?kind ?bldg)
+(precondition (stands-in-room-of ?kind ?bldg)
   (condition (and (stands-in-room ?kind)
               (flip (is-kind ?bldg) (stands-in-building ?bldg) (within-place @self ?bldg))))
   (achieve {@self enter-room-kind ?kind ?bldg}))
 
 ; He knows ?thing, an object or any thing of a kind, in ?place, a building or a unit. Nowhere known
 ; to look is no such question.
-(precondition knows-thing-in (?thing ?place)
+(precondition (knows-thing-in ?thing ?place)
   (condition (flip (substantial ?place) (find-thing-known ?thing ?place) @true))
   (achieve {@self find-thing ?thing ?place}))
 
 ; He knows a building of kind ?kind. Anything but a kind is no such question.
-(precondition knows-building-of (?kind)
+(precondition (knows-building-of ?kind)
   (condition (flip (is-kind ?kind) (substantial (find-building-found ?kind)) @true))
   (achieve {@self find-building ?kind (current-exterior @self)}))
 
 ; His hail of ?partner would not take him back into a talk he took his leave of for a purpose that still
 ; runs (left-for, funcs/talk.mc): a goodbye holds him to what it named. Until that is done or
 ; has failed, the hail waits.
-(precondition not-back-into (?partner)
+(precondition (not-back-into ?partner)
   (condition (poll (unsubstantial (left-for (what-talk-has-line ?partner @nothing))))))
 
 ; (focus-heard ?talk) - @self talks to nobody in ?talk, or whom he talks to is within his earshot.
-(define-func focus-heard (?talk)
+(define-func (focus-heard ?talk)
   (bind ?focus (what-focus ?talk))
   (or (unsubstantial ?focus) (in-earshot ?focus speech)))
 
 ; @self stands in a building of kind ?kind, as he believes it.
-(define-func stands-in-building (?kind)
+(define-func (stands-in-building ?kind)
   (tolerate (spatial @self building)): ?here
   (and (substantial ?here) (is-a ?here ?kind)))
 
 ; What the search was for, once @self knows where it stands: a building of the sought KIND
 ; whose address he holds, or the house he has seen at the sought PLACE's premises. @nothing
 ; while it is still out there.
-(define-func find-building-found (?sought)
+(define-func (find-building-found ?sought)
   (bind ?found @nothing)
   (cond (case (is-kind ?sought)
           (if (any {?sought address}): ?kind-address
@@ -112,7 +112,7 @@
 
 ; He knows ?thing - in ?place when one is given. An object must be seen there: one known only by
 ; report is still nowhere he can walk to.
-(define-func find-thing-known (?thing ?place)
+(define-func (find-thing-known ?thing ?place)
   (flip (substantial ?place)
         (and (flip (is-object ?thing) (perceived ?thing) @true)
              (within-place ?thing ?place))

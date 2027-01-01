@@ -4,7 +4,7 @@
 ; one murdered at no known instant, else any man dead, else any man at all; @nothing in a world
 ; of none.
 ; ----------------------------------------------------------------------------
-(define-func /murder-victim murder-victim ()
+(define-func /murder-victim (murder-victim)
   (bind ?mv-dated @nothing)
   (bind ?mv-undated @nothing)
   (bind ?mv-dead @nothing)
@@ -27,5 +27,5 @@
         (else ?mv-living)))
 
 ; (murdered ?body) - ?body died by another's hand: of violence, poison among it.
-(define-func murdered (?body)
+(define-func (murdered ?body)
   (and (substantial (attr ?body death-cause)) (is-a (attr ?body death-cause) violence)))

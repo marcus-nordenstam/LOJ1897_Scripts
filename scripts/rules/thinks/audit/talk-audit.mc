@@ -84,18 +84,18 @@
 
 ; (find-out-apart ?begun) - another find-out of @self's runs beside the find-out ?begun in no talk they
 ; share.
-(define-func find-out-apart (?begun)
+(define-func (find-out-apart ?begun)
   (bind ?talk (act-activity ?begun))
   (bind ?apart (substantial (any {@self find-out ? /pres} (where (and (neq @o ?begun) (or (unsubstantial ?talk) (neq (act-activity @o) ?talk)))))))
   ?apart)
 
 ; (taking-up ?hailer) - @self has begun taking up ?hailer's talk.
-(define-func taking-up (?hailer)
+(define-func (taking-up ?hailer)
   (substantial (any {@self take-up ?hailer})))
 
 ; (talks-with-lately ?other) - how many talks @self has begun with ?other within the last hour
 ; k-talks-lately-seconds.
-(define-func talks-with-lately (?other)
+(define-func (talks-with-lately ?other)
   (bind ?count 0)
   (bind ?twl-now (time seconds))
   (bind ?twl-since (- ?twl-now (seconds k-talks-lately-seconds s)))
@@ -107,5 +107,5 @@
   ?count)
 
 ; (turning-down ?speaker) - @self has begun turning down ?speaker's talk.
-(define-func turning-down (?speaker)
+(define-func (turning-down ?speaker)
   (substantial (any {@self turn-down ?speaker ?})))

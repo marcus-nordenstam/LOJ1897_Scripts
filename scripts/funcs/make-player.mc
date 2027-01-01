@@ -14,7 +14,7 @@
 
 (include "make-person.mc")
 
-(define-func humanize-player (?p ?character)
+(define-func (humanize-player ?p ?character)
   (check ?p)
   (if ?p
     (then

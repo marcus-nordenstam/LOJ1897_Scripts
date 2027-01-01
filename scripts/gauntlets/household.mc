@@ -12,14 +12,14 @@
 (include "talk/talk.mc")
 
 ; ?who is betrothed to ?other.
-(define-func household-betroth-half (?who ?other)
+(define-func (household-betroth-half ?who ?other)
   (enter-mind ?who)
   (observe ?other): ?hb-other
   (seat-bond fiancee ?hb-other)
   (begin-belief {@self obligation {@self wed ?hb-other} ?hb-other})
   (exit-mind))
 
-(define-func household-startup ()
+(define-func (household-startup)
   (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?groom-home
@@ -51,7 +51,7 @@
   (found-households))
 
 ; The address of the home ?who believes he lives in, cut at its unit.
-(define-func household-home-address (?who)
+(define-func (household-home-address ?who)
   (enter-mind ?who)
   (bind ?hha-lives (any /most-substantial {@self home ?}))
   (bind ?hha-address (flip (is-belief ?hha-lives) (address-household (address ?hha-lives.target)) @nothing))
@@ -59,7 +59,7 @@
   ?hha-address)
 
 ; The households ?who knows himself a member of.
-(define-func household-memberships (?who)
+(define-func (household-memberships ?who)
   (enter-mind ?who)
   (bind ?hm-n 0)
   (for-each ?hm-member (every {@self member-of ?})
@@ -68,7 +68,7 @@
   ?hm-n)
 
 ; The child ?mother bore in the run, or @nothing.
-(define-func household-newborn (?mother)
+(define-func (household-newborn ?mother)
   (bind ?hn-baby @nothing)
   (for-each ?h (env-entities human)
     (if (and (= (attr ?h parentless) 0) (neq ?h ?mother))
@@ -76,7 +76,7 @@
   ?hn-baby)
 
 ; Whether the household of the home ?who believes he lives in is his own.
-(define-func household-home-is-his (?who)
+(define-func (household-home-is-his ?who)
   (enter-mind ?who)
   (bind ?hhi-lives (any /most-substantial {@self home ?}))
   (bind ?hhi-his (and (is-belief ?hhi-lives) (= (household-at ?hhi-lives.target) (household-of @self))))
@@ -85,7 +85,7 @@
 
 ; Every home its one household, every resident in it alone, one of them its cook. A home names one
 ; household, so men who share a home share it, and men who share a household share its home.
-(define-func household-homes-validate ()
+(define-func (household-homes-validate)
   (for-each ?a (env-entities human)
     (expect (= (household-memberships ?a) 1) "household: a man holds himself no member, or two")
     (household-of ?a): ?hv-household
@@ -96,7 +96,7 @@
     (expect (household-home-is-his ?a) "household: his home's household is not his - one home, two households, or two homes, one")))
 
 ; The mother's child, born in the run, in her household and home.
-(define-func household-birth-validate ()
+(define-func (household-birth-validate)
   (setup-cast mother): ?mother
   (expect (> (acts ?mother give-birth succ) 0) "household: the mother never gave birth")
   (household-newborn ?mother): ?baby
@@ -107,18 +107,18 @@
         (expect (= (household-home-address ?baby) (household-home-address ?mother)) "household: the child lives elsewhere"))))
 
 ; The newborn sleeps where it is laid, and walks nowhere to do it.
-(define-func household-newborn-sleeps-validate ()
+(define-func (household-newborn-sleeps-validate)
   (bind ?baby (household-newborn (setup-cast mother)))
   (if (substantial ?baby)
       (then
         (expect (> (acts ?baby SLEEP succ) 0) "household: the newborn never slept")
         (expect (= (acts ?baby WALK started) 0) "household: the newborn walked"))))
 
-(define-func household-real-validate ()
+(define-func (household-real-validate)
   (household-homes-validate)
   (household-birth-validate))
 
-(define-func household-validate ()
+(define-func (household-validate)
   (setup-cast groom): ?groom
   (setup-cast bride): ?bride
   (household-homes-validate)

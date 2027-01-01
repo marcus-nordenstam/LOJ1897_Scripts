@@ -4,7 +4,7 @@
 ; The first residential building that holds a unit, as its unit: a chapel is a residential
 ; building too, and has none.
 
-(define-func talk-first-home ()
+(define-func (talk-first-home)
   (bind ?home @nothing)
   (for-each ?house (env-entities residential-building)
     (head (spatial ?house parts residential-unit /env)): ?unit
@@ -18,7 +18,7 @@
 
 ; (talk-far-home ?near) - the residential unit farthest from ?near: the unpresented group's
 ; home, out of the presented group's bubble and earshot.
-(define-func talk-far-home (?near)
+(define-func (talk-far-home ?near)
   (bind ?far @nothing)
   (bind ?far-m 0.0)
   (for-each ?house (env-entities residential-building)
@@ -32,7 +32,7 @@
 
 ; (talk-household ?home) - everyone under ?home's roof knows every other one by name, and
 ; that they share the home.
-(define-func talk-household (?home)
+(define-func (talk-household ?home)
   (for-each ?ch-a (env-entities human)
     (if (spatial ?ch-a unit ?home /env)
         (then
@@ -42,14 +42,14 @@
 
 ; (talk-found-households ?home) - everyone under ?home's roof belongs to its household, as the
 ; town's bring-up seats them: its cook is the one its members know to ask when supper is.
-(define-func talk-found-households (?home)
+(define-func (talk-found-households ?home)
   (for-each ?tfh (env-entities human)
     (if (spatial ?tfh unit ?home /env)
         (then (found-household ?tfh)))))
 
 ; (talk-knows-mealtimes ?who ?home) - ?who has long known when ?home's meals are held, as the one
 ; who set them holds them: she has no need to set them, and those who wonder about them can ask her.
-(define-func talk-knows-mealtimes (?who ?home)
+(define-func (talk-knows-mealtimes ?who ?home)
   (enter-mind ?who)
   (observe ?home): ?ckm-home
   (for-each-row household-meals /(meal ?ckm-kind) /(held-on ?ckm-held-on)
@@ -59,7 +59,7 @@
 
 ; (talk-wonder-life-aim ?asker ?other) - ?other holds what she wants her life to amount to, and
 ; ?asker wonders what it is: a question he will seek her out to ask.
-(define-func talk-wonder-life-aim (?asker ?other)
+(define-func (talk-wonder-life-aim ?asker ?other)
   (enter-mind ?other)
   (begin-belief {@self life-aim respectability-aim})
   (exit-mind)
@@ -69,42 +69,42 @@
   (exit-mind))
 
 ; (withheld-from-me ?other) - in a mind: ?other would not tell @self something @self asked.
-(define-func withheld-from-me (?other)
+(define-func (withheld-from-me ?other)
   (substantial (any {?other withhold ? @self})))
 
 ; (replied-by-me ?line) - in a mind: @self said a line replying to the line ?line, as his own memory of
 ; his lines carries it (its reply-to rider), so it holds after the talk's log is gone.
-(define-func replied-by-me (?line)
+(define-func (replied-by-me ?line)
   (bind ?replied @false)
   (for-each ?said (every {@self SAY ? ? /past})
     (if (eq (replied-to ?said.target) ?line) (then (bind ?replied @true) (break))))
   ?replied)
 
 ; (is-life-aim-known ?other) - in a mind: @self knows what ?other wants her life to amount to.
-(define-func is-life-aim-known (?other)
+(define-func (is-life-aim-known ?other)
   (substantial (any {?other life-aim ?})))
 
 ; (is-life-aim-answered ?other) - in a mind: @self had his answer from ?other about what she wants of
 ; life - told it, or told it is none of his business.
-(define-func is-life-aim-answered (?other)
+(define-func (is-life-aim-answered ?other)
   (or (is-life-aim-known ?other) (withheld-from-me ?other)))
 
 ; (had-life-aim-answer ?asker ?other) - ?asker had his answer from ?other about what ?other wants of life.
-(define-func had-life-aim-answer (?asker ?other)
+(define-func (had-life-aim-answer ?asker ?other)
   (enter-mind ?asker)
   (bind ?answered (is-life-aim-answered (debug-to-mind ?other)))
   (exit-mind)
   ?answered)
 
 ; (knows-supper-hour) - in a mind: @self knows when his home's supper is held.
-(define-func knows-supper-hour ()
+(define-func (knows-supper-hour)
   (any /most-substantial {@self home ?ksh-home})
   (meal-known supper ?ksh-home))
 
 ; (spoken-over) - in a mind: the lines two different men said to @self at once, each pair counted
 ; from both of its lines. A jump-clock line lasts exactly one second, so two that overlap end in
 ; the same second.
-(define-func spoken-over ()
+(define-func (spoken-over)
   (bind ?pairs 0)
   (bind ?lines (every {? SAY ? @self /past}))
   (for-each ?first-line ?lines
@@ -118,7 +118,7 @@
   ?pairs)
 
 ; (talk-befriend ?a ?b) - ?a and ?b are friends, each in his own mind.
-(define-func talk-befriend (?a ?b)
+(define-func (talk-befriend ?a ?b)
   (enter-mind ?a)
   (observe ?b): ?cb-friend
   (debug-befriend ?cb-friend)
@@ -129,7 +129,7 @@
   (exit-mind))
 
 ; (talk-see-weather ?who ?town) - ?who has seen the town's weather: he perceives the town.
-(define-func talk-see-weather (?who ?town)
+(define-func (talk-see-weather ?who ?town)
   (enter-mind ?who)
   (observe ?town)
   (exit-mind))
@@ -138,7 +138,7 @@
 ; of his own he has told nobody. The other proposed or accepted where he stands and has gone home: he
 ; knows that one by the look he had there. A belief seeded before the run is not born in it, so the
 ; news the speech-value reflex would mint is seeded with it.
-(define-func talk-engage (?who ?home ?gender)
+(define-func (talk-engage ?who ?home ?gender)
   (make-human ?home lower ?gender): ?ce-other
   (spatial ?ce-other space /env): ?ce-other-room
   (relocate ?ce-other (find-spot ?ce-other /(on-floor-of (spatial ?who space /env)) /(near ?who)))
@@ -151,14 +151,14 @@
 
 ; (left-talk ?who) - ?who ended his part in a talk himself: he said his goodbye to it, or, drawn
 ; away, gave his account of what drew him.
-(define-func left-talk (?who)
+(define-func (left-talk ?who)
   (enter-mind ?who)
   (bind ?left (substantial (any {@self SAY (formulaic leave-taking ?..) ? /past})))
   (exit-mind)
   ?left)
 
 ; (knows-talk-with ?a ?b) - in a mind: @self knows a talk he took part in that ?a and ?b took part in too.
-(define-func knows-talk-with (?a ?b)
+(define-func (knows-talk-with ?a ?b)
   (bind ?found @false)
   (for-each ?part (every {? participant @self /ever})
     (bind ?talk ?part.subject)

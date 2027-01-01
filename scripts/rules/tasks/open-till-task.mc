@@ -21,7 +21,7 @@
         (effects (maintain-proposal {@self put ?till ?spot}))))))
 
 ; Where a shopkeeper sets the till in ?room: at one end of a counter, the end against the wall.
-(define-func till-spot (?till ?room)
+(define-func (till-spot ?till ?room)
   (bind ?spot @fail)
   (for-each ?counter (spatial ?room contents counter)
     (find-spot ?till /(on-wall-of ?room) /(near ?counter)): ?wall-spot

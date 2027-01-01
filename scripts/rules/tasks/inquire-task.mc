@@ -34,13 +34,13 @@
 
 ; (asked-in-our-talk ?who ?inquire) - the question of the inquiry ?inquire was put to ?who in the talk he
 ; and @self are in now: one put in a talk that is over goes unanswered, and is put again in the next.
-(define-func asked-in-our-talk (?who ?inquire)
+(define-func (asked-in-our-talk ?who ?inquire)
   (question-put ?who ?inquire.auxiliary @false))
 
 ; (question-put ?who ?qs ?answered) - @self put the question ?qs to ?who in the talk they are in now, by this
 ; inquiry or an earlier one, and with ?answered @true ?who has answered it there: a man asked twice over
 ; answers once.
-(define-func question-put (?who ?qs ?answered)
+(define-func (question-put ?who ?qs ?answered)
   (bind ?question (nth k-msg-first-content-field ?qs))
   (bind ?put @false)
   (bind ?talk (shared-talk ?who))
@@ -58,7 +58,7 @@
 ; then, there, he, she or it it left unsaid, "Who was there?" - "Where do you mean?", or which one the man
 ; it told of is, "Tom is ailing" - "Which Tom?". Asking it answers that line; a line that waits on nothing
 ; is no line's repair, and the question is a line of its own. @fail when no line of his waits on it.
-(define-func prompting-line (?who ?qs)
+(define-func (prompting-line ?who ?qs)
   (bind ?asked (asked-of ?qs))
   (bind ?talk (shared-talk ?who))
   (bind ?prompting @fail)

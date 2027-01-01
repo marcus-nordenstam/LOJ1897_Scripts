@@ -23,14 +23,14 @@
 ; instant a setup-as-of around it stands at), entered as any talk is: ?other's hail of him and his taking
 ; it up, each a memory of that instant alone - an act implanted open would overlap whatever he has done
 ; since - and the part of each begun by them. @self's part.
-(define-func debug-seat-talk (?talk ?other ?when)
+(define-func (debug-seat-talk ?talk ?other ?when)
   (bind ?hail (begin-belief {?other hail @self /succ /(i ?when ?when)}))
   (bind ?take-up (begin-belief {@self take-up ?other /succ /(i ?when ?when)}))
   (begin-belief {?talk participant ?other /(caused-by ?hail)})
   (begin-belief {?talk participant @self /(caused-by ?take-up)}))
 
 ; (debug-befriend ?other) - @self likes ?other, and talked with him a day ago: the whole past talk.
-(define-func debug-befriend (?other)
+(define-func (debug-befriend ?other)
   (feel-stance ?other warmth k-seated-friend-warmth-felt)
   (bind ?talked (- (time seconds) (seconds k-seated-friend-talk-days d)))
   (setup-as-of ?talked
@@ -41,7 +41,7 @@
 
 ; (debug-befriend-closely ?other) - @self adores, cherishes and trusts ?other, and talked with him a day
 ; ago.
-(define-func debug-befriend-closely (?other)
+(define-func (debug-befriend-closely ?other)
   (debug-befriend ?other)
   (feel-stance ?other warmth k-seated-close-warmth-felt)
   (feel-stance ?other care k-seated-close-care-felt)
@@ -51,7 +51,7 @@
 ; seats the player in a tie group and a gauntlet seats its cast: a friend or a close friend by the
 ; feelings it is held for; any other bond as itself, with what the history behind it left in him
 ; (seed-bond-history, funcs/life-seeds.mc). The bond's belief, or nothing for a friend.
-(define-func seat-bond (?bond ?person)
+(define-func (seat-bond ?bond ?person)
   (cond
     (case (eq ?bond friend) (debug-befriend ?person))
     (case (eq ?bond close-friend) (debug-befriend-closely ?person))
@@ -74,7 +74,7 @@
 
 ; (feel-talk ?talk ?part) - @self, leaving ?talk, feels it with each man he exchanged lines with in it;
 ; his part in it, ?part, is the cause.
-(define-func feel-talk (?talk ?part)
+(define-func (feel-talk ?talk ?part)
   (bind ?lines (bb-public-read-keys ?talk bbk-line))
   (for-each ?other (talk-participants ?talk)
     (if (and (neq ?other @self) (said-to-in ?lines ?other @self ?talk) (said-to-in ?lines @self ?other ?talk)
@@ -87,7 +87,7 @@
 
 ; (said-to-in ?lines ?speaker ?listener ?talk) - one of the logged ?lines is ?speaker's, to ?listener or
 ; to ?talk.
-(define-func said-to-in (?lines ?speaker ?listener ?talk)
+(define-func (said-to-in ?lines ?speaker ?listener ?talk)
   (bind ?said @false)
   (for-each ?line ?lines
     (if (and (eq ?line.subject ?speaker) (or (eq ?line.auxiliary ?listener) (eq ?line.auxiliary ?talk)))
@@ -95,7 +95,7 @@
   ?said)
 
 ; (slighted-in ?lines ?other) - one of the logged ?lines is ?other's, said against @self.
-(define-func slighted-in (?lines ?other)
+(define-func (slighted-in ?lines ?other)
   (bind ?slighted @false)
   (for-each ?line ?lines
     (if (and (eq ?line.subject ?other) (act-against ?line))
@@ -105,7 +105,7 @@
 ; (fit ?other) - how well ?other fits @self, -1..1, from what @self perceives of him: the mean, over
 ; what he knows of it, of their class, their interests and values in common, and each conduct of his
 ; against @self's own. 0 when he knows none of it.
-(define-func fit (?other)
+(define-func (fit ?other)
   (bind ?terms (concat (class-fit ?other) (shared-fit ?other interest) (shared-fit ?other value)
                        (conduct-fits ?other)))
   (bind ?sum 0.0)
@@ -115,7 +115,7 @@
       (else 0.0)))
 
 ; (class-fit ?other) - 1 when ?other's class is @self's, -1 when not, @nothing when either is unknown.
-(define-func class-fit (?other)
+(define-func (class-fit ?other)
   (any /most-substantial {@self class-situation ?mine=@nothing})
   (any /most-substantial {?other class-situation ?theirs=@nothing})
   (cond (case (or (unsubstantial ?mine) (unsubstantial ?theirs)) @nothing)
@@ -124,7 +124,7 @@
 
 ; (shared-fit ?other ?label) - of ?other's known ?label beliefs (interest, value), how many @self
 ; shares, from -1 (none) to 1 (all); @nothing when he knows none.
-(define-func shared-fit (?other ?label)
+(define-func (shared-fit ?other ?label)
   (bind ?known 0)
   (bind ?shared 0)
   (for-each ?his (every {?other ?label ?})
@@ -137,7 +137,7 @@
 
 ; (conduct-fits ?other) - for each conduct of ?other's @self has judged (standing.mc's conduct-stance
 ; rows), how near it is to his own, 1 alike to -1 opposite.
-(define-func conduct-fits (?other)
+(define-func (conduct-fits ?other)
   (bind ?fits (concat))
   (for-each-row conduct-stance /(dim ?dim)
     (bind ?theirs (band-virtue ?other ?dim @nothing))
@@ -148,7 +148,7 @@
 ; (talked-within ?other ?days) - the last talk @self knows ?other took part in was one @self took part in
 ; too, and it ended no more than ?days ago, or he is in it now. Read off that last talk alone: a man
 ; talks with his household many times a day, past what one search may list.
-(define-func talked-within (?other ?days)
+(define-func (talked-within ?other ?days)
   (bind ?talked @false)
   (if (substantial (any <ever-in-talk ? ?other>))
       (then
@@ -160,11 +160,11 @@
 ; (in-contact-within ?other ?days) - @self has dealt with ?other within ?days: a talk both took part
 ; in - every line one says to the other is said in one - or a letter of ?other's he read. Seeing him
 ; pass is none.
-(define-func in-contact-within (?other ?days)
+(define-func (in-contact-within ?other ?days)
   (or (talked-within ?other ?days) (read-from-within ?other ?days)))
 
 ; (read-from-within ?other ?days) - @self read a paper ?other wrote no more than ?days ago.
-(define-func read-from-within (?other ?days)
+(define-func (read-from-within ?other ?days)
   (bind ?read @false)
   (for-each ?authored (every {? author ?other})
     (bind ?reading (any /most-substantial {@self READ ?authored.subject /succ /ever}))
@@ -173,12 +173,12 @@
 
 ; (averse-to ?other) - @self is angry at ?other or fears him, or dislikes, detests, despises, wishes him
 ; ill or dreads him: he starts nothing social with him, and turns his hail down (answer-hail-driver.mc).
-(define-func averse-to (?other)
+(define-func (averse-to ?other)
   (or (> (sum-over ?e {@self emotion anger|fear ?other} (emotion-intensity ?e)) k-felt-floor)
       (substantial (any {@self dislike-feeling|despise|wish-ill|dread|terror ?other}))))
 
 ; (org-of-job ?job) - the org the job ?job is held at, as @self holds it, or @nothing.
-(define-func org-of-job (?job)
+(define-func (org-of-job ?job)
   (bind ?oj-org (any /most-substantial {?job org ?}))
   (flip (is-belief ?oj-org) ?oj-org.target @nothing))
 
@@ -186,7 +186,7 @@
 ; his home, with those he holds living there; the workplace of the org he works for, with those he
 ; holds working for it; the place of each club or society he belongs to, with those he holds its
 ; members.
-(define-func shared-places ()
+(define-func (shared-places)
   (bind ?sp-shared (concat))
   (bind ?sp-home (any /most-substantial {@self home ?}))
   (if (is-belief ?sp-home)

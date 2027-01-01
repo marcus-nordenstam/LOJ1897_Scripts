@@ -9,10 +9,10 @@
 ; ----------------------------------------------------------------------------
 
 ; ?man stands in ?room, as near ?other as he can.
-(define-func defence-stand-by (?man ?other ?room)
+(define-func (defence-stand-by ?man ?other ?room)
   (relocate ?man (find-spot ?man /(on-floor-of ?room) /(near ?other))))
 
-(define-func defence-startup ()
+(define-func (defence-startup)
   (seed-property)
   (nth 0 (env-entities pub-building)): ?pub
   (what-bar-room ?pub): ?bar
@@ -48,7 +48,7 @@
   (exit-mind))
 
 ; Whether ?man holds his fight and his blow both as caused by violence done to him.
-(define-func defence-provoked (?man)
+(define-func (defence-provoked ?man)
   (enter-mind ?man)
   (any /most-substantial {@self fight ? /ever}): ?fight
   (any /most-substantial {@self PUNCH ? /ever}): ?blow
@@ -59,7 +59,7 @@
   ?provoked)
 
 ; Whether ?man holds guilt that traces to violence of his own.
-(define-func defence-self-blamed (?man)
+(define-func (defence-self-blamed ?man)
   (enter-mind ?man)
   (bind ?blamed @false)
   (for-each ?violation (every {@self emotion guilt ?})
@@ -69,13 +69,13 @@
   ?blamed)
 
 ; Whether ?man holds a ?kind feeling about another man ?about, in his own mind.
-(define-func defence-pressed (?man ?kind ?about)
+(define-func (defence-pressed ?man ?kind ?about)
   (enter-mind ?man)
   (substantial (any {@self emotion ?kind (debug-to-mind ?about)})): ?pressed
   (exit-mind)
   ?pressed)
 
-(define-func defence-validate ()
+(define-func (defence-validate)
   (setup-cast attacker): ?attacker
   (setup-cast defender): ?defender
   (setup-cast witness): ?witness

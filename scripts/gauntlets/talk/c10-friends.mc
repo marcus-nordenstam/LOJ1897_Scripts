@@ -28,7 +28,7 @@
   validate c10-validate
   deadline 3)
 
-(define-func c10-startup ()
+(define-func (c10-startup)
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower female): ?first
@@ -51,7 +51,7 @@
   (talk-engage ?first-u ?third-home male)
   (talk-engage ?second-u ?third-home male))
 
-(define-func c10-validate ()
+(define-func (c10-validate)
   (setup-cast first): ?first
   (setup-cast second): ?second
   (setup-cast first-u): ?first-u
@@ -93,7 +93,7 @@
 
 ; (talk-third-home ?a ?b) - the residential unit farthest from both ?a and ?b: a home for
 ; people the groups know of but who live in neither of their homes.
-(define-func talk-third-home (?a ?b)
+(define-func (talk-third-home ?a ?b)
   (bind ?third @nothing)
   (bind ?third-m 0.0)
   (for-each ?house (env-entities residential-building)
@@ -108,11 +108,11 @@
   ?third)
 
 ; (is-engagement-known ?other) - in a mind: @self knows whom ?other is engaged to.
-(define-func is-engagement-known (?other)
+(define-func (is-engagement-known ?other)
   (substantial (any {?other fiancee ?})))
 
 ; (answered-news-asks ?other) - in a mind: @self replied to every "What is new?" ?other asked him.
-(define-func answered-news-asks (?other)
+(define-func (answered-news-asks ?other)
   (bind ?answered @true)
   (for-each ?line (every {?other SAY ? @self /past})
     (if (and (asks-news ?line) (not (replied-by-me ?line)))
@@ -120,5 +120,5 @@
   ?answered)
 
 ; (means-to-tell ?other) - in a mind: @self still means to say something to ?other.
-(define-func means-to-tell (?other)
+(define-func (means-to-tell ?other)
   (substantial (any {@self intent {@self SAY ? ?other}})))

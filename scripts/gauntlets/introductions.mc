@@ -9,7 +9,7 @@
 
 ; ?child is ?mother's and ?father's, born ?years ago: each holds the bond he stands in, and both
 ; parents know his name.
-(define-func introductions-make-child (?home ?mother ?father ?years)
+(define-func (introductions-make-child ?home ?mother ?father ?years)
   (table-sample-weighted gender-dist value weight): ?gender
   (make-human ?home lower ?gender): ?child
   (set-attr ?child parentless 0)
@@ -31,7 +31,7 @@
   (exit-mind)
   ?child)
 
-(define-func introductions-startup ()
+(define-func (introductions-startup)
   (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?home
@@ -49,7 +49,7 @@
   (found-households))
 
 ; ?one holds ?other as spouse, and knows the name.
-(define-func introductions-wed-half (?one ?other)
+(define-func (introductions-wed-half ?one ?other)
   (enter-mind ?one)
   (observe ?other): ?iw-other
   (begin-belief {?iw-other name (attr ?other name)})
@@ -57,20 +57,20 @@
   (exit-mind))
 
 ; Each of the three knows the other two share his home, as the town's founders know theirs.
-(define-func introductions-housemates (?father ?mother ?elder)
+(define-func (introductions-housemates ?father ?mother ?elder)
   (for-each ?ih-a [?father ?mother ?elder]
     (for-each ?ih-b [?father ?mother ?elder]
       (if (neq ?ih-a ?ih-b)
           (then (seed-housemate-half ?ih-a ?ih-b))))))
 
 ; Every child @self holds hers is one she knows by name.
-(define-func introductions-children-named ()
+(define-func (introductions-children-named)
   (bind ?named @true)
   (for-each ?bore (every {@self child ?})
     (if (unsubstantial (name ?bore.target)) (then (bind ?named @false))))
   ?named)
 
-(define-func introductions-validate ()
+(define-func (introductions-validate)
   (setup-cast mother): ?mother
   (setup-cast elder): ?elder
   (setup-cast father): ?father

@@ -17,43 +17,43 @@
 
 ; The premises a room stands in - a unit, or a building holding no unit he knows - or @nothing for
 ; an exterior space.
-(define-func enter-room-premises (?room)
+(define-func (enter-room-premises ?room)
   (place-holding ?room))
 
 ; He stands in a premises that does not hold ?room.
-(define-func enter-room-beyond-my-place (?room)
+(define-func (enter-room-beyond-my-place ?room)
   (place-holding (spatial @self space)): ?mine
   (and (substantial ?mine) (not (eq ?mine (enter-room-premises ?room)))))
 
 ; He stands out of doors and ?room stands in a premises.
-(define-func enter-room-outside-its-place (?room)
+(define-func (enter-room-outside-its-place ?room)
   (and (unsubstantial (place-holding (spatial @self space)))
        (substantial (enter-room-premises ?room))))
 
 ; ?room is a building or a unit: enter-building's to enter.
-(define-func enter-room-enclosure (?room)
+(define-func (enter-room-enclosure ?room)
   (and (is-object ?room) (or (is-a ?room building) (is-a ?room unit))))
 
 ; Where the walk in heads: the free spot nearest its middle once he sees it, else toward it,
 ; claiming nothing. @nothing for a building or a unit: a door is the way into one, never a walk.
-(define-func enter-room-walk-spot (?room)
+(define-func (enter-room-walk-spot ?room)
   (cond (case (enter-room-enclosure ?room) @nothing)
         (case (visible (room-of ?room)) (claim (stand-spot-in ?room)))
         (else (travel-spot ?room))))
 
 ; He walked toward ?room for this enter-room and still does not see it - the walk
 ; enter-room-walk-spot heads on when he does not.
-(define-func enter-room-walked-blind (?room ?enter-room)
+(define-func (enter-room-walked-blind ?room ?enter-room)
   (flip (or (enter-room-enclosure ?room) (visible (room-of ?room)))
         @false
         (substantial (any {@self WALK|RUN (travel-spot ?room) /succ /(caused-by ?enter-room)}))))
 
 ; How near the walk in comes: into the room; onto his spot in an area, whose room he may stand in already.
-(define-func enter-room-nearness (?room)
+(define-func (enter-room-nearness ?room)
   (flip (is-a ?room area) on-spot in-space))
 
 ; In the room, with no cross, walk or enter of this one still running.
-(define-func enter-room-done (?room ?enter-room)
+(define-func (enter-room-done ?room ?enter-room)
   (and (within-space @self ?room)
        (unsubstantial (any {@self enter-building|cross|WALK|RUN|enter-room ? /(caused-by ?enter-room)}))))
 
@@ -112,7 +112,7 @@
 
 ; Where @self stands inside a space: a free spot on its floor - in a room the one nearest its
 ; middle, out of doors the one nearest him. A search: the rung that stands him there claims it.
-(define-func stand-spot-in (?space)
+(define-func (stand-spot-in ?space)
   (find-spot @self /(on-floor-of ?space)
                        /(near (flip (is-a ?space exterior-space) @self ?space)) /(at-or-near @self)
                        /(outside (closed-area ?space))): ?spot

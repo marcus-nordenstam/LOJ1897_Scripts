@@ -2,7 +2,7 @@
 ; pass, then the founder generation's pledged marriages and heads.
 
 
-(define-func town-startup ()
+(define-func (town-startup)
   (make-human-founder)
   (seed-property)
   (initialize-minds)
@@ -13,7 +13,7 @@
 
 ; The town on the real clock: the same town, and the first founder cast as the `player` the
 ; world is presented round (the setup town-with-player).
-(define-func town-real-startup ()
+(define-func (town-real-startup)
   (town-startup)
   (setup-cast player (head (env-entities human))))
 
@@ -23,7 +23,7 @@
 ; founder at populate, and the adult age band each is minted into.
 (define-const k-founder-density 0.2)
 
-(define-func make-human-founder ()
+(define-func (make-human-founder)
   (for-each ?home (env-entities residential-unit)
     (if (chance k-founder-density)
       (then (make-founder-household ?home (class-for-residence (spatial ?home building /env)))))))

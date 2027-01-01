@@ -16,19 +16,19 @@
 ; (close-tie ?a ?b) - @self holds ?a and ?b close: a bond flagged close-to either way between them, or
 ; both of one family (funcs/family.mc), a couple and their children. A tie decides a duty, never a
 ; feeling.
-(define-func close-tie (?a ?b)
+(define-func (close-tie ?a ?b)
   (or (substantial (any <ever-close ?a ?b>))
       (substantial (any <ever-close ?b ?a>))
       (share-family ?a ?b)))
 
 ; (share-family ?a ?b) - @self holds ?a and ?b members of one family, now or before a death ended it.
-(define-func share-family (?a ?b)
+(define-func (share-family ?a ?b)
   (substantial (any {?sf-family member ?a /ever} {?sf-family member ?b /ever})))
 
 ; (owe-death-news ?dead ?death ?cause) - @self owes word of ?death, the belief that ?dead is dead, to
 ; each close tie of ?dead he holds (close-tie) whom he has seen, holds alive and does not take to know
 ; it, unless he owes it him already; ?cause is what obliges him.
-(define-func owe-death-news (?dead ?death ?cause)
+(define-func (owe-death-news ?dead ?death ?cause)
   (bind ?fact (as-content-relation ?death))
   (for-each ?tie-bond (every <ever-close ?dead ?>:@o)
     (owe-death-news-to ?tie-bond.target ?dead ?fact ?cause))
@@ -40,7 +40,7 @@
       (owe-death-news-to ?member.target ?dead ?fact ?cause))))
 
 ; (owe-death-news-to ?tie ?dead ?fact ?cause) - owe-death-news's test and obligation for one tie.
-(define-func owe-death-news-to (?tie ?dead ?fact ?cause)
+(define-func (owe-death-news-to ?tie ?dead ?fact ?cause)
   (if (and (is-object ?tie)
            (neq ?tie @self)
            (neq ?tie ?dead)

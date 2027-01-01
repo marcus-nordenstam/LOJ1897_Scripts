@@ -16,7 +16,7 @@
 
 ; (bound-company) - the people @self is bound to, each once at his strongest bond, as belonging weighs
 ; them.
-(define-func bound-company ()
+(define-func (bound-company)
   (bind ?company (* 2.0 (prob {@self spouse ?})))
   (for-each ?close (every {@self close-friend ?})
     (if (unsubstantial (any {@self spouse ?close.target}))
@@ -31,7 +31,7 @@
 
 ; (count-friends-apart) - how many friends @self has besides his spouse, his close friends and his
 ; parents, children and siblings.
-(define-func count-friends-apart ()
+(define-func (count-friends-apart)
   (bind ?friends 0.0)
   (for-each ?friend (every {@self friend ?})
     (if (unsubstantial (any {@self spouse|close-friend|parent|child|sibling ?friend.target}))
@@ -39,7 +39,7 @@
   ?friends)
 
 ; (count-close-friends-apart) - how many close friends @self has besides his spouse and his siblings.
-(define-func count-close-friends-apart ()
+(define-func (count-close-friends-apart)
   (bind ?close 0.0)
   (for-each ?close-friend (every {@self close-friend ?})
     (if (unsubstantial (any {@self spouse|sibling ?close-friend.target}))

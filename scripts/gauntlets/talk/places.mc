@@ -17,11 +17,11 @@
 
 ; ?asker and ?other are friends, and ?asker wonders what ?other wants of life: they meet where they see
 ; each other, and the startup parts them after.
-(define-func places-would-ask (?asker ?other)
+(define-func (places-would-ask ?asker ?other)
   (talk-befriend ?asker ?other)
   (talk-wonder-life-aim ?asker ?other))
 
-(define-func places-startup ()
+(define-func (places-startup)
   (seed-property)
   (nth 0 (env-entities pub-building)): ?pub
   (what-bar-room ?pub): ?bar
@@ -53,7 +53,7 @@
                                /(min-m 6.0) /(max-m 9.0))))
 
 ; (places-walks-for-talk ?man) - how many times ?man walked to take his place in a talk.
-(define-func places-walks-for-talk (?man)
+(define-func (places-walks-for-talk ?man)
   (enter-mind ?man)
   (bind ?walks 0)
   (for-each ?went (every {@self go-to ? ? /ever})
@@ -66,17 +66,17 @@
 ; (places-door-hailer ?caller ?drinker) - the one of the doorway pair whose hail succeeded: the caller
 ; when his did. Which of the two hails first the setup leaves open - both want the other's company - and
 ; the sync lets only one hail stand.
-(define-func places-door-hailer (?caller ?drinker)
+(define-func (places-door-hailer ?caller ?drinker)
   (flip (> (acts ?caller hail succ) 0) ?caller ?drinker))
 
 ; (places-street-hailer ?walker ?stander) - the one of the street pair whose hail was taken up first
 ; looked for: the walker when his was.
-(define-func places-street-hailer (?walker ?stander)
+(define-func (places-street-hailer ?walker ?stander)
   (flip (> (acts ?walker hail succ) 0) ?walker ?stander))
 
 ; The laws every clock keeps: exactly one hail between each pair, whichever man made it, taken up, the man
 ; hailed never walking for his place in the talk, the question answered.
-(define-func places-validate ()
+(define-func (places-validate)
   (setup-cast door-drinker): ?drinker
   (setup-cast door-caller): ?caller
   (setup-cast street-stander): ?stander
@@ -97,7 +97,7 @@
   (expect (had-life-aim-answer ?walker ?stander) "street: the walker never had his answer"))
 
 ; Presented, the man who hailed also takes his place: at the doorway he crosses to the other.
-(define-func places-validate-real ()
+(define-func (places-validate-real)
   (places-validate)
   (setup-cast door-caller): ?caller
   (setup-cast street-walker): ?walker

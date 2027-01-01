@@ -11,7 +11,7 @@
 ;   (adopt-aoc ?art)  - ?art = an articles-of-incorporation document.
 ; ----------------------------------------------------------------------------
 
-(define-func adopt-aoc (?art)
+(define-func (adopt-aoc ?art)
   (do
     (doc-table-match (attr ?art writing) articles-doc-table
         /(org-kind ?ok) /(org-name ?onm) /(workplace ?owp) /(register ?oreg) /(owners ?oowners))

@@ -116,12 +116,12 @@
 ; through (money-cost-util) to the felt utility of the diner's marginal value of money. Only a
 ; BOUGHT-OUT meal is charged; a home / workplace meal is eaten from one's own larder. How sociable
 ; he is, the meal's company, is the act's own utility (act-utility).
-(define-func meal-cost (?meal ?place)
+(define-func (meal-cost ?meal ?place)
   (any /most-substantial {@self carrying-cash-pile.count ?coins=0})
   (money-cost-util ?coins (flip (eat-dining-out ?place) (price ?meal ?place) 0)))
 
 ; @self ate ?meal within a meal's window: he has had it, whatever his stomach tells him yet.
-(define-func ate-lately (?eat)
+(define-func (ate-lately ?eat)
   (and (is-belief ?eat) (< (+ /float (elapsed /minutes ?eat) 0.0) (* /float k-minutes-per-hour k-ate-lately-hours))))
 
 ; EATING OUT - no food at home (as the diner KNOWS) in the supper window and
@@ -176,7 +176,7 @@
 ; there and runs the meal - no venue prop consumed.)
 
 ; (meal-tail ?meal) - the hours after ?meal ends a member come late may still eat it.
-(define-func meal-tail (?meal)
+(define-func (meal-tail ?meal)
   (bind ?mt-tail 0)
   (for-each-row household-meals /(meal ?mt-kind) /(tail ?mt-each)
     (if (is-a ?meal ?mt-kind)
@@ -184,5 +184,5 @@
   ?mt-tail)
 
 ; (meal-due ?meal ?held-on) - ?meal, held on ?held-on, is to be eaten now.
-(define-func meal-due (?meal ?held-on)
+(define-func (meal-due ?meal ?held-on)
   (due ?held-on (meal-lead ?meal) (meal-tail ?meal)))

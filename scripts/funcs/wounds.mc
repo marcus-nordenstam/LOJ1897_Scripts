@@ -15,15 +15,15 @@
   (record burn-wound     0.08 42 1))
 
 ; True when ?wound on ?part has healed: its heal-days have passed since the part was wounded.
-(define-func wound-healed (?part ?wound)
+(define-func (wound-healed ?part ?wound)
   (and (table-match wound-healing wound ?wound heal-days ?heal-days)
        (>= (elapsed /days (attr ?part wounded-at)) ?heal-days)))
 
-(define-func wound-scars (?wound)
+(define-func (wound-scars ?wound)
   (and (table-match wound-healing wound ?wound scars ?scars) (= ?scars 1)))
 
 ; A healed wound leaves its part, and a scar where it scars.
-(define-func /nightly heal-wounds ()
+(define-func /nightly (heal-wounds)
   (for-each ?body (env-entities human)
     (for-each ?part (spatial ?body parts /env)
       (for-each ?wound (attr-values ?part blemish)

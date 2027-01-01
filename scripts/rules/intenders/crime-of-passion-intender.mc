@@ -70,14 +70,14 @@
 ; Does the deliberator believe ?p keeps a THIRD-PARTY lover: more known lover
 ; bonds than the benign ones (@self, and ?p's own spouse - stale courtship
 ; gossip can name either) - the surplus IS an interloper.
-(define-func partner-keeps-interloper (?p)
+(define-func (partner-keeps-interloper ?p)
   (any /most-substantial {?p spouse ?spouse=@nothing})
   (> (count (every {?p lover ?}))
      (+ (count (every {?p lover @self}))
         (flip (substantial ?spouse) (count (every {?p lover ?spouse})) 0))))
 
 ; Does the deliberator believe his own spouse or lover keeps an interloper?
-(define-func knows-affair ()
+(define-func (knows-affair)
   (any /most-substantial {@self spouse ?spouse=@nothing})
   (any /most-substantial {@self lover ?lover=@nothing})
   (or (and (substantial ?spouse) (partner-keeps-interloper ?spouse))

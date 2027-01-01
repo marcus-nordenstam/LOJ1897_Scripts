@@ -10,7 +10,7 @@
 ; k-copresence-hours or more of the day, he feels warmer toward when he leans warm, colder when he
 ; leans cold, by k-copresence-warmth, once however many places they share. One he feels nothing for
 ; stays so, since company alone starts no liking. The hours are read off his own memories.
-(define-func /sleep review-daily-copresence ()
+(define-func /sleep (review-daily-copresence)
   (bind ?dr-felt (concat))
   (for-each ?dr-shared (shared-places)
     (if (spent-hours-at (nth 0 ?dr-shared) k-copresence-hours)
@@ -29,7 +29,7 @@
 ; (spent-hours-at ?place ?hours) - in ?hours or more of the k-hours-per-day hours before now an act
 ; of @self's he remembers was placed in ?place, a building or a unit. It looks back hour by hour and
 ; stops as soon as the answer is known either way.
-(define-func spent-hours-at (?place ?hours)
+(define-func (spent-hours-at ?place ?hours)
   (bind ?sh-need (+ /float 0.0 ?hours))
   (bind ?sh-found 0.0)
   (bind ?sh-back 0.0)

@@ -4,7 +4,7 @@
 ;   tenant   - lives in a flat over the shop and is at home: he is nobody's customer.
 ; The shop carries its business's name in its own address, and the flats over it do not.
 
-(define-func shop-startup ()
+(define-func (shop-startup)
   (seed-property)
   (head (env-entities shop)): ?shop
   (check (substantial ?shop))
@@ -34,7 +34,7 @@
   (movement-teach ?customer ?shop))
 
 ; The homes that have rooms to live in, but for those in ?building.
-(define-func homes-outside (?building)
+(define-func (homes-outside ?building)
   (bind ?homes [])
   (for-each ?home (env-entities residential-unit)
     (if (and (neq (spatial ?home building /env) ?building) (not (empty (spatial ?home rooms /env))))
@@ -42,7 +42,7 @@
   ?homes)
 
 ; ?man knows he was a customer of a shift held at a place of kind ?kind.
-(define-func shop-was-customer (?man ?kind)
+(define-func (shop-was-customer ?man ?kind)
   (enter-mind ?man)
   (bind ?found @false)
   (for-each ?part (every {@self take-part ? customer /ever})
@@ -51,7 +51,7 @@
   (exit-mind)
   ?found)
 
-(define-func shop-validate ()
+(define-func (shop-validate)
   (setup-cast shop): ?shop
   (setup-cast flat): ?flat
   (setup-cast keeper): ?keeper

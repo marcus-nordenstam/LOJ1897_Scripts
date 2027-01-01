@@ -8,7 +8,7 @@
 ;   (count-orgs-isa K)  - how many live orgs is-a K.
 ; ----------------------------------------------------------------------------
 
-(define-func count-orgs-isa (?kind)
+(define-func (count-orgs-isa ?kind)
   (bind ?n 0)
   (for-each ?art (env-entities articles-of-incorporation)
     (doc-table-match (attr ?art writing) articles-doc-table /(org-kind ?coi-kind))
@@ -18,7 +18,7 @@
 ; articles-premises / articles-register - the premises and the book an org's articles name,
 ; found in the world: the premises by the workplace address, a building or a unit - the book as the one of the register kind carrying the org's name there.
 ; @nothing when none stands.
-(define-func articles-premises (?art)
+(define-func (articles-premises ?art)
   (bind ?found @nothing)
   (doc-table-match (attr ?art writing) articles-doc-table /(workplace ?ap-addr))
   (premises-at ?ap-addr))
@@ -31,7 +31,7 @@
 ; try the next row. Gate the answer with (substantial ...).
 ; ----------------------------------------------------------------------------
 
-(define-func headless-charter (?kind)
+(define-func (headless-charter ?kind)
   (bind ?found @nothing)
   (for-each ?art (env-entities articles-of-incorporation)
     (doc-table-match (attr ?art writing) articles-doc-table /(org-kind ?hc-kind) /(owners ?hc-owners))
@@ -44,7 +44,7 @@
 ; premises-at ?address - the business's unit or the building that stands at that address, or @nothing.
 ; The world's answer, not a mind's: for the town's own services and the acts that file and
 ; re-point its records.
-(define-func premises-at (?address)
+(define-func (premises-at ?address)
   (bind ?found @nothing)
   (for-each ?premises-kind [commercial-unit building]
     (if (unsubstantial ?found)

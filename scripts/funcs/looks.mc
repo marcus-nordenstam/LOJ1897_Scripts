@@ -50,7 +50,7 @@
 (define-const k-limping-lameness 0.3)
 
 ; His manner of moving now, named for its cause: drink, then a lame leg, then age.
-(define-func body-gait (?h)
+(define-func (body-gait ?h)
   (cond (case (and (has-attr ?h intoxication) (>= (attr ?h intoxication) k-staggering-intoxication))
               drunken-stagger)
         (case (>= (attr ?h lameness) k-limping-lameness)
@@ -59,7 +59,7 @@
               shuffling)
         (else steady)))
 
-(define-func derive-gait (?h)
+(define-func (derive-gait ?h)
   (bind ?gait (body-gait ?h))
   (if (not (eq ?gait (attr ?h gait)))
       (then (set-attr ?h gait ?gait))))
@@ -78,13 +78,13 @@
 
 (define-const k-woman-stride 0.95)
 
-(define-func deal-stride (?h ?gender)
+(define-func (deal-stride ?h ?gender)
   (bind ?base (flip (eq ?gender female) k-woman-stride 1.0))
   (set-attr ?h stride (* ?base (+ 1.0 (* k-stride-spread (- (+ (rng-unit) (rng-unit)) 1.0))))))
 
 ; (body-pace ?h) - how fast ?h's body takes him on foot now, as a share of the pace an act declares: his
 ; stride at the pace his manner of moving allows.
-(define-func body-pace (?h)
+(define-func (body-pace ?h)
   (bind ?stride (flip (and (has-attr ?h stride) (substantial (attr ?h stride))) (attr ?h stride) 1.0))
   (bind ?gait (body-gait ?h))
   (bind ?allowed 1.0)

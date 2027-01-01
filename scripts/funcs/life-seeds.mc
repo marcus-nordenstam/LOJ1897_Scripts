@@ -15,7 +15,7 @@
 ; seed-founding-match ?groom ?bride ?day - the two are pledged to wed on ?day: each is the other's
 ; fiancee and owes him the wedding, knows the other's name and that they share his home, and holds what
 ; their courtship left - a love match or a prudent one, drawn once for the pair by the groom's class.
-(define-func seed-founding-match (?groom ?bride ?day)
+(define-func (seed-founding-match ?groom ?bride ?day)
   (enter-mind ?groom)
   (bind ?sfm-love (match-love-drawn))
   (exit-mind)
@@ -23,7 +23,7 @@
   (seed-match-half ?bride ?groom ?sfm-love)
   (seed-wedding ?bride ?day))
 
-(define-func seed-match-half (?self ?other ?love)
+(define-func (seed-match-half ?self ?other ?love)
   (seed-housemate-half ?self ?other)
   (enter-mind ?self)
   (observe ?other): ?smh-other
@@ -42,7 +42,7 @@
 (define-const k-match-love-chance-unknown 0.6)
 
 ; (match-love-drawn) - whether @self's match was a love match, drawn by his class.
-(define-func match-love-drawn ()
+(define-func (match-love-drawn)
   (any /most-substantial {@self class-situation ?mld-class=@nothing})
   (chance (flip (table-match match-love-chance class ?mld-class chance ?mld-chance)
                 ?mld-chance
@@ -63,7 +63,7 @@
 ; and fancies him at k-prudent-fancy-chance. Either cherishes and trusts him, and admires one of
 ; greater fortune. Their fit moves the liking a band either way between like and adore. Attraction
 ; only where @self is drawn to ?other's sex.
-(define-func seed-courtship (?other ?love ?cause)
+(define-func (seed-courtship ?other ?love ?cause)
   (any /most-substantial {@self compassion ?sc-compassion=0.5})
   (any /most-substantial {@self enthusiasm ?sc-enthusiasm=0.5})
   (bind ?sc-adores (or ?love (chance (* k-courtship-keen-share (+ ?sc-compassion ?sc-enthusiasm)))))
@@ -99,7 +99,7 @@
 ; no birth lived, holds as one born with it would: the birth's stamp (stamp-kin), and what a childhood
 ; together left - seated-kin-stance's rows, or at k-kin-damaged-chance a childhood that went wrong.
 ; Care is the stamp's whatever the childhood: it is stiff.
-(define-func seed-kin-history (?kin ?bond)
+(define-func (seed-kin-history ?kin ?bond)
   (stamp-kin ?kin ?bond)
   (if (chance k-kin-damaged-chance)
       (then
@@ -119,7 +119,7 @@
 ; ?person with nothing lived, left in him: kin the birth and a childhood (seed-kin-history); a spouse, a
 ; betrothed or a lover the courtship that led to it (seed-courtship; a spouse's vow stamps its care as
 ; the bond is born); anyone else only what their fit makes of him.
-(define-func seed-bond-history (?person ?bond)
+(define-func (seed-bond-history ?person ?bond)
   (cond
     (case (substantial (any {@self parent|child|sibling ?person}))
       (seed-kin-history ?person ?bond))
@@ -129,7 +129,7 @@
 
 ; seed-wedding ?bride ?day - the wedding her family set for ?day: an occasion she hosts at her home,
 ; held on that day's occasion hours, as she would plan it.
-(define-func seed-wedding (?bride ?day)
+(define-func (seed-wedding ?bride ?day)
   (enter-mind ?bride)
   (o /invent wedding): ?sw-wedding
   (begin-belief {?sw-wedding host @self})
@@ -141,7 +141,7 @@
 
 ; seed-housemate-half ?self ?other - ?self knows ?other's name and, when he has a home, that they
 ; share it.
-(define-func seed-housemate-half (?self ?other)
+(define-func (seed-housemate-half ?self ?other)
   (enter-mind ?self)
   (observe ?other): ?shh-other
   (begin-belief {?shh-other name (attr ?other name)})
@@ -153,7 +153,7 @@
 ; seed-founding-matches ?first-day ?days - in every unit the first man and the first woman under
 ; its roof are pledged to wed in the first window the run lives, ?first-day days into it, the
 ; weddings spread a day apart over ?days days.
-(define-func seed-founding-matches (?first-day ?days)
+(define-func (seed-founding-matches ?first-day ?days)
   (next-lived-date (time date)): ?sfm-first
   (bind ?sfm-n 0)
   (for-each ?unit (env-entities residential-unit)
@@ -171,5 +171,5 @@
           (seed-founding-match ?sfm-groom ?sfm-bride (founding-wedding-day ?sfm-first ?first-day ?days ?sfm-n))
           (bind ?sfm-n (+ ?sfm-n 1))))))
 
-(define-func founding-wedding-day (?first ?first-day ?days ?n)
+(define-func (founding-wedding-day ?first ?first-day ?days ?n)
   (create-date (year ?first) (month ?first) (+ (day ?first) ?first-day (modulo ?n ?days))))

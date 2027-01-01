@@ -19,7 +19,7 @@
 
 ; (lowest-crime ?crime) - no other crime of @self's was done for ?crime: of the acts of one task,
 ; the most precise one is the crime (strangle, not the kill it was the means of).
-(define-func lowest-crime (?crime)
+(define-func (lowest-crime ?crime)
   (bind ?lc-lowest @true)
   (for-each ?lc-other (crimes-done)
     (if (and (neq ?lc-other ?crime) (has-cause ?lc-other ?crime))
@@ -29,7 +29,7 @@
 ; (what-exposes ?crime) - every belief of @self's that would expose ?crime, a crime of his: the act
 ; itself and the acts of his it was done for, what he was doing across it (his whereabouts), what he holds of its
 ; victim, what he intended toward him, and what ties a thing of his to him (the weapon that made the wound).
-(define-func what-exposes (?crime)
+(define-func (what-exposes ?crime)
   (bind ?we-victim ?crime.target)
   (bind ?we-margin (seconds k-exposes-whereabouts-hours h))
   (bind ?we-span (interval (- (start-time ?crime) ?we-margin) (+ (end-time ?crime) ?we-margin)))

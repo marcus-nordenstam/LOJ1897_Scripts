@@ -8,7 +8,7 @@
 ; ----------------------------------------------------------------------------
 
 ; @self knows a door out of ?place, windows left out.
-(define-func enter-building-knows-door (?place)
+(define-func (enter-building-knows-door ?place)
   (bind ?knows @false)
   (for-each ?door (spatial ?place exits)
     (if (not (has-flag ?door nav-last-resort))

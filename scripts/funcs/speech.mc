@@ -32,7 +32,7 @@
 ; formulaic with nothing in it to adopt - and is never counted as dropped.
 ; ----------------------------------------------------------------------------
 
-(define-func absorb-heard-fact (?fact ?SAY)
+(define-func (absorb-heard-fact ?fact ?SAY)
   (cond
     (case (is-belief ?fact)
       ; HOW this mind came to know it: the utterance, not its own eyes.
@@ -51,7 +51,7 @@
 ; instant: told with no time, so before the line (Marcus 2026-12-03) - leaves him wondering when it was:
 ; the episode with an @unknown start, as a when-question asks it. His own curiosity asks it
 ; (want-to-know-driver); the line never waits on it. Not when he already holds when it began.
-(define-func wonder-when (?fact)
+(define-func (wonder-when ?fact)
   (bind ?episode (as-content-relation ?fact))
   (bind ?end (end-time ?fact))
   (if (and (says-so ?fact) (unknown (start-time ?fact)) (not (unknown ?end)) (neq ?end @ongoing)
@@ -60,13 +60,13 @@
 
 ; (found-when ?episode) - @self holds when the episode ?episode, a content relation, began: a belief of it, its
 ; start known.
-(define-func found-when (?episode)
+(define-func (found-when ?episode)
   (bind ?held (episode-held ?episode))
   (and (is-belief ?held) (not (unknown (start-time ?held)))))
 
 ; (episode-held ?episode) - the belief @self holds of the episode the content relation ?episode says - its
 ; subject, label and target, at any time - the first whose start he holds, else any; @nothing for none.
-(define-func episode-held (?episode)
+(define-func (episode-held ?episode)
   (bind ?label ?episode.label)
   (bind ?held @nothing)
   (for-each ?belief (every <ever-held ?episode.subject ?label ?episode.target>:@o)
@@ -75,7 +75,7 @@
   ?held)
 
 ; (wondered-when ?episode) - @self wonders when the episode ?episode, a content relation, was.
-(define-func wondered-when (?episode)
+(define-func (wondered-when ?episode)
   (bind ?wondered @false)
   (for-each ?wonder (every {@self wonder ?})
     (bind ?asked ?wonder.target)
@@ -85,13 +85,13 @@
   ?wondered)
 
 ; (same-thing ?one ?other) - ?one and ?other, each a thing or a kind, are the same one.
-(define-func same-thing (?one ?other)
+(define-func (same-thing ?one ?other)
   (or (and (is-object ?one) (is-object ?other) (eq ?one ?other))
       (and (is-kind ?one) (is-kind ?other) (eq ?one ?other))))
 
 ; (hold-false ?fact) - @self holds the claim ?fact told him false: its denial, which stands in its place
 ; (the claim that he was not somewhere, denied, says he was).
-(define-func hold-false (?fact)
+(define-func (hold-false ?fact)
   (bind ?subject ?fact.subject)
   (bind ?label ?fact.label)
   (bind ?target ?fact.target)
@@ -109,13 +109,13 @@
 ; docs/social/deception.md). An act of his own is his memory's alone to say: a
 ; told act is not a claim of this kind. A claim of no time ("you were on the cove path") is false when he
 ; was never there.
-(define-func claim-known-false (?fact)
+(define-func (claim-known-false ?fact)
   (and (eq ?fact.subject @self) (not (is-act ?fact)) (contradicted ?fact @nothing)))
 
 ; (adopt-authority-introduction ?msg ?speaker ?SAY) - the hearer takes ?speaker to hold a job of
 ; the kind he introduced himself by: the job he already knows him to hold of that kind, else a
 ; new one.
-(define-func adopt-authority-introduction (?msg ?speaker ?SAY)
+(define-func (adopt-authority-introduction ?msg ?speaker ?SAY)
   (bind ?kind (nth k-formulaic-office-field ?msg))
   (absorb-heard-fact (begin-belief {?speaker job (o ?kind {?speaker job @o})}) ?SAY))
 
@@ -123,7 +123,7 @@
 ; replies to asks (its reply-to rider, replied-to), left open (as-content-relation); a question that asks no content relation -
 ; which man one is, who he is - answers the man it asks after. @nothing when the line replies to no
 ; question of @self's: an answer he overhears to another man's question names that man's line, not his.
-(define-func asked-content-relation (?msg)
+(define-func (asked-content-relation ?msg)
   (bind ?answered @nothing)
   (bind ?replied (replied-to ?msg))
   (if (and (is-belief ?replied) (eq ?replied.subject @self) (matches ?replied.target (qs ?..)))
@@ -137,14 +137,14 @@
 ; (adopt-not-knowing ?speaker ?SAY) - ?speaker answered "I don't know" (?SAY) to a question @self
 ; inquired of him: the hearer takes him not to know what it asked - of which man one is, anything of
 ; him but his name.
-(define-func adopt-not-knowing (?speaker ?SAY)
+(define-func (adopt-not-knowing ?speaker ?SAY)
   (bind ?asked (asked-content-relation ?SAY.target))
   (cond (case (is-content-relation ?asked) (set-knows /not ?speaker (as-content-relation ?asked) ?SAY))
         (case (is-object ?asked) (set-knows /not ?speaker {?asked !name ?} ?SAY))))
 
 ; (adopt-withholding ?speaker ?SAY) - ?speaker refused or rebuffed (?SAY) a question @self inquired of
 ; him: the hearer takes him to withhold what it asked from @self.
-(define-func adopt-withholding (?speaker ?SAY)
+(define-func (adopt-withholding ?speaker ?SAY)
   (bind ?asked (asked-content-relation ?SAY.target))
   (if (is-content-relation ?asked)
       (then (absorb-heard-fact (begin-belief {?speaker withhold ?asked @self}) ?SAY))))
@@ -152,14 +152,14 @@
 ; (identity-asked ?speaker ?msg) - the man @self asked ?speaker which one he is, or the rest of whose
 ; name he asked, when his msg ?msg replies to that question (its reply-to rider) and answers it bare;
 ; @nothing otherwise - a reply in whole facts says whom each is about.
-(define-func identity-asked (?speaker ?msg)
+(define-func (identity-asked ?speaker ?msg)
   (bind ?asked @nothing)
   (if (and (matches ?msg (msg ?..)) (is-belief (replied-to ?msg)) (not (whole-facts ?msg)))
       (then (bind ?asked (whom-asked (asked-content-relation ?msg)))))
   ?asked)
 
 ; (whole-facts ?msg) - the line ?msg says whole facts, a content relation or a list of them, not a bare value.
-(define-func whole-facts (?msg)
+(define-func (whole-facts ?msg)
   (bind ?said (head (msg-sentences ?msg)))
   (or (is-content-relation ?said) (is-list ?said)))
 
@@ -168,7 +168,7 @@
 ; (a goodbye), gets what he makes of it on its record (note-reply-state, funcs/talk.mc). The talk a hail of him is made in he holds as
 ; started within an activity once he takes it up (tasks/take-up-task.mc). A line that waits on what its
 ; speaker meant carries no fact yet by design: @nothing.
-(define-func /hear adopt-heard-msg (?SAY)
+(define-func /hear (adopt-heard-msg ?SAY)
   (bind ?adopted (tolerate (adopt-heard-content ?SAY)))
   (note-busy ?SAY)
   (bind ?waits @false)
@@ -181,7 +181,7 @@
 
 ; (note-busy ?SAY) - the line ?SAY, said to @self or to a talk he is in, leaves him holding its speaker
 ; busy when it is a busy line (busy-reason, funcs/talk.mc), and frees him of it when it is any other.
-(define-func note-busy (?SAY)
+(define-func (note-busy ?SAY)
   (bind ?speaker ?SAY.subject)
   (bind ?audience ?SAY.auxiliary)
   (if (and (is-object ?speaker)
@@ -191,7 +191,7 @@
         (if (substantial (busy-reason ?SAY.target))
             (then (begin-belief {?speaker busy ?SAY}))))))
 
-(define-func adopt-heard-content (?SAY)
+(define-func (adopt-heard-content ?SAY)
   (bind ?msg ?SAY.target)
   (bind ?speaker ?SAY.subject)
   (if (matches ?msg (formulaic authority-opening ?..))
@@ -226,7 +226,7 @@
 
 ; (set-heard ?fact ?SAY) - the fact ?fact @self took from the line ?SAY he heard: its speaker knows
 ; it, and so does everyone else the line was said to.
-(define-func set-heard (?fact ?SAY)
+(define-func (set-heard ?fact ?SAY)
   (bind ?content-relation (as-content-relation ?fact))
   (set-fact-told ?content-relation ?SAY.subject ?SAY)
   (if (substantial ?SAY.auxiliary)
@@ -237,7 +237,7 @@
 ; statement that answers what he asked (answers-asked), unless it presses him on a crime of his (pressing-statement,
 ; funcs/talk.mc) or tells of him what his memory holds false (told-false-of-me), which he answers whatever he
 ; was waiting on, nor a goodbye once he has said his own.
-(define-func owed-reply (?line)
+(define-func (owed-reply ?line)
   (bind ?speaker ?line.subject)
   (bind ?kind (line-kind ?line))
   (bind ?talk (said-in ?line))
@@ -252,7 +252,7 @@
 ; answer ("My brother."), or facts of the man or the content relation it asked after - any statement, of a question
 ; that asks no man or content relation ("What's new?"). Told something else - "Walter is alive" after "Who's this
 ; Thomas Baker?" - it is a line of its own, owed its own reply.
-(define-func answers-asked (?line)
+(define-func (answers-asked ?line)
   (bind ?asked (asked-content-relation ?line.target))
   (bind ?answers @false)
   (cond (case (unsubstantial ?asked) (bind ?answers @true))
@@ -271,7 +271,7 @@
 ; said in, what he makes of it: a reply owed, when he holds his part in that talk - a line said to
 ; a man still only hailed is answered by his taking the hail up or turning it down - and what it
 ; waits on. @true when it waits on what its speaker meant, so nothing it says is taken in yet.
-(define-func note-reply-state (?SAY)
+(define-func (note-reply-state ?SAY)
   (bind ?talk (said-in ?SAY))
   (bind ?waits @false)
   (if (substantial ?talk)
@@ -289,7 +289,7 @@
 
 ; (wonder-told-identities ?line) - the men the statement ?line said to @self tells him of, known only
 ; from lines, wonder him who they are as he hears it, so the line can wait on his asking.
-(define-func wonder-told-identities (?line)
+(define-func (wonder-told-identities ?line)
   (bind ?fact (told-fact ?line))
   (if (is-belief ?fact)
       (then

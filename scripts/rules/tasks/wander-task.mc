@@ -15,11 +15,11 @@
 ; ----------------------------------------------------------------------------
 
 ; ?room is one he tours in ?place: no unit's within it, and free for him to enter.
-(define-func on-tour (?place ?room)
+(define-func (on-tour ?place ?room)
   (and (eq (place-holding ?room) ?place) (free-to-enter ?room)))
 
 ; Every room of ?place that @self knows and is free to enter has been toured by ?wander.
-(define-func toured-all (?place ?wander)
+(define-func (toured-all ?place ?wander)
   (bind ?untoured @nothing)
   (for-each ?room (spatial ?place rooms)
     (if (and (bb-none ?room bbk-toured ?wander) (on-tour ?place ?room))

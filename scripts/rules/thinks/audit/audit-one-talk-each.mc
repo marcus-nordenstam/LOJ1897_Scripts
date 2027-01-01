@@ -1,10 +1,10 @@
 ; talk-invariant I4 - nobody is on more than one talk's board, hailed or in: judged as his part or his
 ; hail begins, and every minute while it holds.
 
-(define-func on-two-boards ()
+(define-func (on-two-boards)
   (> (count (bb-public-every ? bbk-roster @self)) 1))
 
-(define-func report-two-boards ()
+(define-func (report-two-boards)
   (bind ?first (what-talk @self))
   (for-each ?talk (bb-public-every ? bbk-roster @self)
     (if (neq ?talk ?first)
@@ -31,5 +31,5 @@
 
 ; (standing-in ?talk ?participant) - ?participant's standing on ?talk's board: in, or @fail when he
 ; is not on it.
-(define-func standing-in (?talk ?participant)
+(define-func (standing-in ?talk ?participant)
   (bb-public-read-rec ?talk bbk-roster ?participant /standing))

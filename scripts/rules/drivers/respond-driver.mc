@@ -18,7 +18,7 @@
 
 ; (owed-line ?talk) - the oldest line in ?talk's log said to @self, or to the talk itself (a goodbye),
 ; by a man still on its board that he owes a reply and that waits on nothing, or @nothing: the line he replies to next.
-(define-func owed-line (?talk)
+(define-func (owed-line ?talk)
   (bind ?next @nothing)
   (for-each ?line (bb-public-read-keys ?talk bbk-line /(reply owed))
     (if (and (or (eq ?line.auxiliary @self) (eq ?line.auxiliary ?talk))
@@ -29,5 +29,5 @@
   ?next)
 
 ; (line-speaker ?line) - the man who said the line ?line, or @nothing when ?line is none.
-(define-func line-speaker (?line)
+(define-func (line-speaker ?line)
   (flip (is-belief ?line) ?line.subject @nothing))

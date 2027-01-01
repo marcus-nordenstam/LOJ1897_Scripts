@@ -90,11 +90,11 @@
 (define-const k-longing-hours 96.0)
 
 ; ?who's age in years when his birth date is known, else -1.0.
-(define-func known-age (?who)
+(define-func (known-age ?who)
   (flip (any {?who birth-date ?}): ?born (floor (age ?born.target)) -1.0))
 
 ; The mean upward gap between ?other's prestige and wealth and @self's, over the ones known of both.
-(define-func fortune-gap (?other)
+(define-func (fortune-gap ?other)
   (any /most-substantial {?other prestige ?their-prestige=-1.0})
   (any /most-substantial {@self prestige ?my-prestige=-1.0})
   (any /most-substantial {?other wealth ?their-wealth=-1.0})
@@ -107,14 +107,14 @@
         0.0))
 
 ; Envy of ?other's fortune, over what @self knows of it.
-(define-func feel-envy (?other ?gap)
+(define-func (feel-envy ?other ?gap)
   (cond (case (any {?other prestige ?}): ?fortune
           (feel envy ?other (* k-standing-envy-weight ?gap) @false k-standing-envy-hours @nothing ?fortune @nothing))
         (case (any {?other wealth ?}): ?riches
           (feel envy ?other (* k-standing-envy-weight ?gap) @false k-standing-envy-hours @nothing ?riches @nothing))))
 
 ; His conduct on ?dim against @self's own standard, felt on esteem, warmth and trust.
-(define-func feel-conduct (?other ?dim ?cause)
+(define-func (feel-conduct ?other ?dim ?cause)
   (band-virtue ?other ?dim @nothing): ?theirs
   (if (and (substantial ?theirs)
            (table-match conduct-stance dim ?dim esteem ?we warmth ?ww trust ?wt))
@@ -126,7 +126,7 @@
         (feel-stance ?other trust (* ?wt ?pull) ?cause))))
 
 ; His class against @self's, felt on warmth.
-(define-func feel-class (?other ?cause)
+(define-func (feel-class ?other ?cause)
   (any /most-substantial {@self class-situation ?my-class=@nothing})
   (any /most-substantial {?other class-situation ?their-class=@nothing})
   (if (and (substantial ?my-class) (substantial ?their-class))
@@ -138,7 +138,7 @@
                          ?cause))))
 
 ; A fortune above @self's own, felt as envy and on esteem.
-(define-func feel-fortune (?other ?cause)
+(define-func (feel-fortune ?other ?cause)
   (bind ?gap (fortune-gap ?other))
   (if (> ?gap k-envy-gap-min)
       (then
@@ -146,20 +146,20 @@
         (feel-envy ?other ?gap))))
 
 ; The company he keeps: his friendship with a man @self dislikes, felt on warmth.
-(define-func feel-company (?other ?companion ?cause)
+(define-func (feel-company ?other ?companion ?cause)
   (bind ?ill (min (stance ?companion warmth) 0.0))
   (if (< ?ill 0.0)
       (then (feel-stance ?other warmth (* k-standing-felt-scale (* k-transitive-warmth ?ill)) ?cause))))
 
 ; Does @self's orientation draw him to ?other's sex? An unknown orientation reads as the common one.
-(define-func drawn-to (?same-sex)
+(define-func (drawn-to ?same-sex)
   (any /most-substantial {@self sexual-orient ?orient=@nothing})
   (bind ?orient (flip (substantial ?orient) ?orient hetero))
   (flip (table-match orientation-draw orient ?orient same-sex ?same opposite-sex ?opposite)
         (= (flip ?same-sex ?same ?opposite) 1)
         @false))
 
-(define-func feel-attraction (?other ?cause)
+(define-func (feel-attraction ?other ?cause)
   (bind ?born-in (birth-family-of @self))
   (any /most-substantial {@self gender ?my-sex=@nothing})
   (any /most-substantial {?other gender ?their-sex=@nothing})
@@ -189,7 +189,7 @@
                       (feel longing ?other (* k-longing-weight ?value) @false k-longing-hours @nothing ?standing @nothing))))))))
 
 ; Everything @self knows of him, felt at once: what meeting him is.
-(define-func judge-standing (?other ?cause)
+(define-func (judge-standing ?other ?cause)
   (for-each-row conduct-stance /(dim ?dim)
     (feel-conduct ?other ?dim ?cause))
   (feel-class ?other ?cause)

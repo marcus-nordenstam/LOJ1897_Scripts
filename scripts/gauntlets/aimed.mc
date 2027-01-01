@@ -12,14 +12,14 @@
 (include "talk/talk.mc")
 
 ; (aimed-court ?suitor ?beloved) - ?suitor counts ?beloved a friend and fancies her.
-(define-func aimed-court (?suitor ?beloved)
+(define-func (aimed-court ?suitor ?beloved)
   (enter-mind ?suitor)
   (observe ?beloved): ?ac-beloved
   (debug-befriend ?ac-beloved)
   (feel-stance ?ac-beloved attraction 2.5)
   (exit-mind))
 
-(define-func aimed-startup ()
+(define-func (aimed-startup)
   (seed-property)
   (talk-first-home): ?home
   (talk-far-home ?home): ?far-home
@@ -42,7 +42,7 @@
   (aimed-court ?suitor-u ?beloved-u))
 
 ; (aimed-laws ?suitor ?beloved ?lodger) - the laws of one home.
-(define-func aimed-laws (?suitor ?beloved ?lodger)
+(define-func (aimed-laws ?suitor ?beloved ?lodger)
   (enter-mind ?suitor)
   (bind ?flirting (substantial (any {@self flirt ? ? /pres})))
   (exit-mind)
@@ -66,7 +66,7 @@
   (expect (or ?flirting (none {?lodgers-suitor flirt ?lodgers-beloved /pres})) "aimed: the lodger still sees a flirt he ended")
   (exit-mind))
 
-(define-func aimed-validate ()
+(define-func (aimed-validate)
   (aimed-laws (setup-cast suitor) (setup-cast beloved) (setup-cast lodger))
   (aimed-laws (setup-cast suitor-u) (setup-cast beloved-u) (setup-cast lodger-u)))
 

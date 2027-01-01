@@ -36,7 +36,7 @@
 
 ; (c13-far-pub ?near) - the pub farthest from ?near: the unpresented crowd's, out of the presented
 ; crowd's bubble and earshot.
-(define-func c13-far-pub (?near)
+(define-func (c13-far-pub ?near)
   (bind ?far @nothing)
   (bind ?far-m 0.0)
   (for-each ?pub (env-entities pub-building)
@@ -47,7 +47,7 @@
 
 ; (c13-homes ?skip) - k-c13-crowd residential units, past the first ?skip: a chapel is a residential
 ; building too, and has none.
-(define-func c13-homes (?skip)
+(define-func (c13-homes ?skip)
   (bind ?homes (concat))
   (bind ?seen 0)
   (for-each ?house (env-entities residential-building)
@@ -61,7 +61,7 @@
 
 ; (c13-crowd ?homes ?bar) - eighteen strangers, one living in each of ?homes so no two share a roof, its
 ; first a man, stood in the bar-room ?bar; returns the first.
-(define-func c13-crowd (?homes ?bar)
+(define-func (c13-crowd ?homes ?bar)
   (make-human (head ?homes) lower male): ?c13-first
   (relocate ?c13-first (find-spot ?c13-first /(on-floor-of ?bar)))
   (bind ?c13-i 0)
@@ -74,14 +74,14 @@
   ?c13-first)
 
 ; (c13-in-pub ?pub) - every man stood in ?pub's bar-room at the start.
-(define-func c13-in-pub (?pub)
+(define-func (c13-in-pub ?pub)
   (bind ?crowd (concat))
   (for-each ?c13-a (env-entities human)
     (if (eq (spatial ?c13-a building /env) ?pub)
         (then (bind ?crowd (concat ?crowd ?c13-a)))))
   ?crowd)
 
-(define-func c13-startup ()
+(define-func (c13-startup)
   (seed-property)
   (nth 0 (env-entities pub-building)): ?pub
   (c13-far-pub ?pub): ?far-pub
@@ -92,7 +92,7 @@
   (initialize-minds))
 
 ; (c13-acquainted-count ?crowd) - how many of ?crowd hold another of it an acquaintance.
-(define-func c13-acquainted-count (?crowd)
+(define-func (c13-acquainted-count ?crowd)
   (bind ?c13-acquainted 0)
   (for-each ?c13-a ?crowd
     (bind ?c13-met @false)
@@ -106,7 +106,7 @@
 
 ; (c13-unknown-count ?crowd) - how many acquaintances in ?crowd are held without knowing the man's name
 ; or what he does.
-(define-func c13-unknown-count (?crowd)
+(define-func (c13-unknown-count ?crowd)
   (bind ?c13-unknown 0)
   (for-each ?c13-a ?crowd
     (enter-mind ?c13-a)
@@ -119,7 +119,7 @@
     (exit-mind))
   ?c13-unknown)
 
-(define-func c13-validate ()
+(define-func (c13-validate)
   (setup-cast crowd-first): ?first
   (setup-cast crowd-first-u): ?first-u
   (bind ?crowd (c13-in-pub (spatial ?first building /env)))

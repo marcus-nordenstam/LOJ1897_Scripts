@@ -70,7 +70,7 @@
 
 ; (answered ?line) - @self has said a line answering ?line, as the log of the talk it was said in has it: a
 ; reply to it that asks nothing back.
-(define-func answered (?line)
+(define-func (answered ?line)
   (bind ?answered @false)
   (bind ?talk (said-in ?line))
   (if (substantial ?talk)
@@ -81,7 +81,7 @@
 
 ; (reply-intended ?line ?respond) - @self intends an answer to the line ?line that the respond ?respond did
 ; not draft.
-(define-func reply-intended (?line ?respond)
+(define-func (reply-intended ?line ?respond)
   (bind ?intended @false)
   (for-each ?intent (every <intends-to-say @self ? ?line.subject>:@o)
     (bind ?said ?intent.target)
@@ -92,14 +92,14 @@
 
 ; (reply-settled ?speaker ?line) - @self has responded to ?speaker's line ?line: its record no longer
 ; says a reply is owed.
-(define-func reply-settled (?speaker ?line)
+(define-func (reply-settled ?speaker ?line)
   (bind ?talk (said-in ?line))
   (if (and (substantial ?talk) (substantial (bb-public-read-rec ?talk bbk-line ?line /reply)))
       (then (bb-public-write-rec ?talk bbk-line ?line /(reply @nothing)))))
 
 ; (replied-out-of-order ?line) - @self has already replied to a line said after ?line in the talk
 ; ?line was said in: a reply to ?line now comes out of the order the lines were said in.
-(define-func replied-out-of-order (?line)
+(define-func (replied-out-of-order ?line)
   (bind ?past @false)
   (bind ?out @false)
   (bind ?talk (said-in ?line))
@@ -115,13 +115,13 @@
 ; (replied-out-of-order) it carries, as its context, the line it replies to - the question he was
 ; asked or what he was told - said before it as a sentence of its own. The wording is the pack's
 ; (:CONTEXT, Messages.mgr).
-(define-func prefaced (?reply ?line)
+(define-func (prefaced ?reply ?line)
   (cond (case (not (replied-out-of-order ?line)) ?reply)
         (case (matches ?line.target (qs ?..)) (set-msg-rider ?reply /(context asked ?line.subject ?line.target)))
         (else (set-msg-rider ?reply /(context quote ?line.subject ?line.target)))))
 
 ; (reply-to ?line ?speaker) - the response @self gives ?speaker's heard line ?line, or @nothing.
-(define-func reply-to (?line ?speaker)
+(define-func (reply-to ?line ?speaker)
   (bind ?msg ?line.target)
   (switch (line-kind ?line)
     (on question (answer-to ?msg ?speaker))
@@ -134,12 +134,12 @@
 
 ; (tidings-reply ?speaker) - what @self answers ?speaker's tidings with: their receipt. His own news he
 ; tells only when asked (tasks/tell-news-task.mc).
-(define-func tidings-reply (?speaker)
+(define-func (tidings-reply ?speaker)
   (formulaic receipt-response))
 
 ; (smalltalk-reply ?talk) - what @self answers a remark with in ?talk: his own remark, building on
 ; it, or having none, agreement.
-(define-func smalltalk-reply (?talk)
+(define-func (smalltalk-reply ?talk)
   (bind ?remark (smalltalk-line ?talk))
   (if (substantial ?remark)
       (then ?remark)
@@ -147,14 +147,14 @@
 
 ; (flirt-reply ?partner) - what @self answers a flirt of ?partner's with, his motives choosing: a flirt
 ; back to one he fancies, a rebuff - heard as the slight it is - to one he dislikes, else flattered.
-(define-func flirt-reply (?partner)
+(define-func (flirt-reply ?partner)
   (cond (case (substantial (any {@self fancy-feeling ?partner})) (formulaic return-compliment))
         (case (substantial (any {@self dislike-feeling ?partner})) (formulaic manners-refusal))
         (else (formulaic flattered-response))))
 
 ; (answer-to ?qs ?partner) - what @self says to ?partner's question ?qs: one line for every question
 ; it asks (answer-all), else its one question's answer (answer-one).
-(define-func answer-to (?qs ?partner)
+(define-func (answer-to ?qs ?partner)
   (bind ?questions (msg-sentences ?qs))
   (if (> (count ?questions) 1)
       (then (answer-all ?questions ?partner))
@@ -163,7 +163,7 @@
 ; (answer-all ?questions ?partner) - one line answering each of ?partner's ?questions with the whole
 ; fact it asks; what he cannot answer with a fact is left unsaid, and when no question has one, the
 ; first's answer is the line ("I don't know").
-(define-func answer-all (?questions ?partner)
+(define-func (answer-all ?questions ?partner)
   (bind ?facts (concat))
   (bind ?first @nothing)
   (for-each ?question ?questions
@@ -179,7 +179,7 @@
       (else ?first)))
 
 ; The reply of a man who holds what he was asked only by the asker's telling: what that was, ?told's first.
-(define-func only-told-reply (?told)
+(define-func (only-told-reply ?told)
   (bind ?otr-first (nth 0 ?told))
   (formulaic /reply only-told-response ?otr-first))
 
@@ -192,7 +192,7 @@
 ; ?partner himself told him he answers with that: "Only what you told me: that Thomas Baker killed him." A
 ; question read only as its words corrected (/(rewritten @true), the typo pass) is answered in full, saying
 ; which question it answers: "Thomas Baker killed him", never "Thomas Baker".
-(define-func answer-one (?qs ?partner)
+(define-func (answer-one ?qs ?partner)
   (bind ?answer (eval-msg /output-unknown-on-fail ?qs ?partner))
   (bind ?searched (asked-in (msg-content ?qs ?partner)))
   (bind ?ao-rests-on (flip (and (is-object ?answer) (is-content-relation ?searched)) (episodes-of ?searched) []))

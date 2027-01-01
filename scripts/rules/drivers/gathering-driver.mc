@@ -61,13 +61,13 @@
 
 (define-const k-dinner-lead-months 3)       ; months between planning a dinner party and its day
 
-(define-func date-after-today (?d)
+(define-func (date-after-today ?d)
   (not (or (date-is-today ?d) (date-before-today ?d))))
 
-(define-func held-after-today (?held-on)
+(define-func (held-after-today ?held-on)
   (date-after-today (date (held-on-start ?held-on))))
 
 ; (same-household ?person) - ?person is of @self's household.
-(define-func same-household (?person)
+(define-func (same-household ?person)
   (bind ?mine (household-of @self))
   (and (is-object ?mine) (eq (household-of ?person) ?mine)))

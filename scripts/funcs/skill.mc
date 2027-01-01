@@ -9,11 +9,11 @@
 ; ----------------------------------------------------------------------------
 
 ; (practise ?domain) - one more act carried through in ?domain.
-(define-func practise (?domain)
+(define-func (practise ?domain)
   (keep-practice ?domain (+ (ebbed-practice ?domain) k-skill-gain-per-run)))
 
 ; (ebbed-practice ?domain) - @self's practice in ?domain, ebbed to now; 0 for none.
-(define-func ebbed-practice (?domain)
+(define-func (ebbed-practice ?domain)
   (bind ?accum (bb-read-rec @self bbk-practice ?domain /accum))
   (cond (case (unsubstantial ?accum) 0.0)
         (else (* ?accum
@@ -23,7 +23,7 @@
 
 ; (keep-practice ?domain ?accum) - ?accum is @self's practice in ?domain from now, and he holds the
 ; rung it clears: a crossing ends the rung he held and begins the new one.
-(define-func keep-practice (?domain ?accum)
+(define-func (keep-practice ?domain ?accum)
   (bind ?held (bb-read-rec @self bbk-practice ?domain /rung))
   (bind ?rung (skill-rung ?accum ?held (- (count k-skill-rungs) 1)))
   (bb-write-rec @self bbk-practice ?domain /(accum ?accum) /(at (time seconds)) /(rung ?rung))
@@ -35,14 +35,14 @@
 
 ; (skill-rung ?accum ?held ?index) - the strongest rung from ?index down that practice ?accum clears,
 ; @nothing below the first, @self holding the rung ?held.
-(define-func skill-rung (?accum ?held ?index)
+(define-func (skill-rung ?accum ?held ?index)
   (cond (case (< ?index 0) @nothing)
         (case (>= ?accum (skill-rung-min ?index ?held)) (nth ?index k-skill-rungs))
         (else (skill-rung ?accum ?held (- ?index 1)))))
 
 ; (skill-rung-min ?index ?held) - the practice the rung at ?index needs: entered at a little above its
 ; mark, held down to a little below it.
-(define-func skill-rung-min (?index ?held)
+(define-func (skill-rung-min ?index ?held)
   (* k-skill-first-rung-accum
      (pow k-skill-rung-accum-ratio ?index)
      (cond (case (<= ?index (skill-rung-index ?held (- (count k-skill-rungs) 1)))
@@ -51,13 +51,13 @@
 
 ; (skill-rung-index ?rung ?index) - where ?rung stands on the ladder, searched from ?index down; -1 for
 ; none.
-(define-func skill-rung-index (?rung ?index)
+(define-func (skill-rung-index ?rung ?index)
   (cond (case (< ?index 0) -1)
         (case (eq ?rung (nth ?index k-skill-rungs)) ?index)
         (else (skill-rung-index ?rung (- ?index 1)))))
 
 ; ebb-practice (define-func /sleep) - every domain @self has practised ebbs to the night, and a rung
 ; his practice no longer clears is lost.
-(define-func /sleep ebb-practice ()
+(define-func /sleep (ebb-practice)
   (for-each ?domain (bb-read-keys @self bbk-practice)
     (keep-practice ?domain (ebbed-practice ?domain))))

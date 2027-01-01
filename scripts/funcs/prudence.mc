@@ -7,7 +7,7 @@
 ; The games a day at which prudence reaches nothing.
 (define-const k-reckless-games-per-day 0.5)
 
-(define-func games-within-lookback (?player)
+(define-func (games-within-lookback ?player)
   (bind ?games 0.0)
   (for-each ?PLAY-GAME (every <ever-played ?player>:@o)
     (if (< (elapsed /days ?PLAY-GAME) k-sobriety-lookback-days)
@@ -15,6 +15,6 @@
   ?games)
 
 ; 1 for a man who does not gamble, falling to 0 at k-reckless-games-per-day.
-(define-func what-prudence (?player)
+(define-func (what-prudence ?player)
   (bind ?rate (/ (games-within-lookback ?player) (max 1.0 (nights-slept-within-lookback))))
   (clamp (- 1.0 (/ ?rate k-reckless-games-per-day)) 0.0 1.0))

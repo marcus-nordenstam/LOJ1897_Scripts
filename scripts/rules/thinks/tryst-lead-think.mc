@@ -23,7 +23,7 @@
 
 ; (tryst-room-rank ?room ?paramour) - how well the free room ?room suits @self's tryst with ?paramour:
 ; the room already on her board, then the room he is in, then any other.
-(define-func tryst-room-rank (?room ?paramour)
+(define-func (tryst-room-rank ?room ?paramour)
   (cond (case (eq (bb-public-read ?paramour bbk-tryst) ?room) 3.0)
         (case (spatial @self space ?room) 2.0)
         (else 1.0)))

@@ -99,7 +99,7 @@
             (set-outcome ?draft-verdict /succ)))))))
 
 ; The workplace of the org he believes ?job belongs to, or @nothing.
-(define-func job-workplace (?job)
+(define-func (job-workplace ?job)
   (bind ?workplace @nothing)
   (if (any {?job org ?}): ?of-org
     (then (bind ?org ?of-org.target)

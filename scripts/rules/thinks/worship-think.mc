@@ -46,6 +46,6 @@
 (define-const k-devout-min 0.6)
 
 ; learn-service-hours - @self knows the hours of divine service ?church keeps.
-(define-func learn-service-hours (?church)
+(define-func (learn-service-hours ?church)
   (for-each-row church-services /(service-hours ?lsh-hours)
     (begin-belief {?church service-hours ?lsh-hours})))

@@ -15,6 +15,6 @@
   (effects (lift-withheld ?who)))
 
 ; (lift-withheld ?who) - what ?who withheld from @self may be asked of him again.
-(define-func lift-withheld (?who)
+(define-func (lift-withheld ?who)
   (for-each ?withheld (every {?who withhold ? @self})
     (end-belief ?withheld)))

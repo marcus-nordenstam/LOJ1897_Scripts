@@ -33,7 +33,7 @@
 
 ; (table-meal-larder ?home) - the food pile in ?home's kitchen, laid in for the run: its own larder, else
 ; a new one.
-(define-func table-meal-larder (?home)
+(define-func (table-meal-larder ?home)
   (spatial ?home room kitchen /env): ?kitchen
   (bind ?larder @nothing)
   (for-each ?pile (spatial ?kitchen contents pile /env)
@@ -46,13 +46,13 @@
   ?larder)
 
 ; (table-meal-empty-larders ?home) - every food pile in ?home's kitchen is empty.
-(define-func table-meal-empty-larders (?home)
+(define-func (table-meal-empty-larders ?home)
   (spatial ?home room kitchen /env): ?kitchen
   (for-each ?pile (spatial ?kitchen contents pile /env)
     (if (attr-is ?pile content-kind food) (then (set-attr ?pile count 0)))))
 
 ; (table-meal-diner ?man ?larder) - ?man is hungry and has seen ?larder.
-(define-func table-meal-diner (?man ?larder)
+(define-func (table-meal-diner ?man ?larder)
   (set-attr ?man hunger k-table-meal-hunger)
   (set-attr ?man chronotype k-table-meal-chronotype)
   (enter-mind ?man)
@@ -61,7 +61,7 @@
 
 ; (table-meal-pub-diner ?man ?pub) - ?man is hungry, carries a comfortable purse, so his supper's price
 ; weighs on him as on any man of means, and stands in the pub's bar-room, which he knows.
-(define-func table-meal-pub-diner (?man ?pub)
+(define-func (table-meal-pub-diner ?man ?pub)
   (set-attr ?man hunger k-table-meal-hunger)
   (set-attr ?man chronotype k-table-meal-chronotype)
   (set-attr (attr ?man carrying-cash-pile) count k-money-reference-balance)
@@ -71,18 +71,18 @@
   (movement-teach ?man ?bar))
 
 ; (table-meal-guest ?man ?house) - ?man stands in ?house's kitchen.
-(define-func table-meal-guest (?man ?house)
+(define-func (table-meal-guest ?man ?house)
   (relocate ?man (find-spot ?man /(on-floor-of (spatial ?house room kitchen /env)))))
 
 ; (table-meal-table ?man ?other) - a dining table stands beside ?man, a part of his room, and ?other stands
 ; at it too.
-(define-func table-meal-table (?man ?other)
+(define-func (table-meal-table ?man ?other)
   (create-entity dining-table (find-spot dining-table /(at-or-near ?man)) (spatial ?man space /env)): ?table
   (relocate ?other (find-spot ?other /(on-floor-of (spatial ?man space /env)) /(near ?table))))
 
 ; (table-meal-early-supper ?who ?home) - ?who knows his household's meals, its supper kept at the run's
 ; opening hour.
-(define-func table-meal-early-supper (?who ?home)
+(define-func (table-meal-early-supper ?who ?home)
   (talk-knows-mealtimes ?who ?home)
   (enter-mind ?who)
   (o /known <occasion-at supper (observe ?home)>): ?tmes-supper
@@ -90,7 +90,7 @@
   (begin-belief {?tmes-supper held-on (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #7:00)})
   (exit-mind))
 
-(define-func table-meal-startup ()
+(define-func (table-meal-startup)
   (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (nth 0 (env-entities pub-building)): ?pub
@@ -143,7 +143,7 @@
 
 ; (table-meal-talk-within-meal ?man ?other) - ?man knows a talk he and ?other took part in that was
 ; started within a meal.
-(define-func table-meal-talk-within-meal (?man ?other)
+(define-func (table-meal-talk-within-meal ?man ?other)
   (enter-mind ?man)
   (bind ?known (debug-to-mind ?other))
   (bind ?found @false)
@@ -159,12 +159,12 @@
   ?found)
 
 ; (table-meal-ate ?a ?b) - ?a and ?b each ate something.
-(define-func table-meal-ate (?a ?b)
+(define-func (table-meal-ate ?a ?b)
   (and (> (acts ?a EAT succ) 0) (> (acts ?b EAT succ) 0)))
 
 ; (table-meal-within ?man ?kind) - ?man holds a meal at a table that was started within an activity of
 ; ?kind.
-(define-func table-meal-within (?man ?kind)
+(define-func (table-meal-within ?man ?kind)
   (enter-mind ?man)
   (bind ?found @false)
   (for-each ?within (every {? occasion ? /ever})
@@ -176,7 +176,7 @@
 ; The laws: at each table both ate, the one had his answer and their talk was started within their
 ; meal; the guests' and the diners' meal was started within the wedding and the shift; neither guest
 ; left the wedding.
-(define-func table-meal-validate ()
+(define-func (table-meal-validate)
   (setup-cast householder): ?householder
   (setup-cast lodger): ?lodger
   (setup-cast guest): ?guest

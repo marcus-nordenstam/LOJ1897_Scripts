@@ -12,7 +12,7 @@
 (define-const k-behind-counter-dx-m 1.3)
 (define-const k-behind-counter-dz-m -0.4)
 
-(define-func shop-counter-startup ()
+(define-func (shop-counter-startup)
   (shop-startup)
   (shop-front (setup-cast shop)): ?front
   (nth k-long-counter-index (spatial ?front contents counter /env)): ?counter
@@ -33,7 +33,7 @@
   (customer-wants ?customer cleaver))
 
 ; ?man has gone behind a counter, as he remembers it.
-(define-func went-behind-counter (?man)
+(define-func (went-behind-counter ?man)
   (enter-mind ?man)
   (bind ?went @false)
   (for-each ?enter-room (every {@self enter-room ? /ever})
@@ -41,7 +41,7 @@
   (exit-mind)
   ?went)
 
-(define-func shop-counter-validate ()
+(define-func (shop-counter-validate)
   (setup-cast customer): ?customer
   (setup-cast keeper): ?keeper
   (expect (went-behind-counter ?keeper) "keeper: never went behind his counter")

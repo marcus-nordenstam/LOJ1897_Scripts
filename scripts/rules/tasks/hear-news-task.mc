@@ -51,5 +51,5 @@
 
 ; (awaited-news-line ?said ?asked) - ?said is the line whose answer a hear-news waits on: its "What is new?"
 ; when it asks one (?asked @nothing), else its "And you?", said in reply to ?asked.
-(define-func awaited-news-line (?said ?asked)
+(define-func (awaited-news-line ?said ?asked)
   (flip (is-belief ?asked) (eq (replied-to ?said) ?asked) (news-asked ?said)))

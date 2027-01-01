@@ -85,12 +85,12 @@
   (record volatility  pudding            taste       0.0 0.5    0))
 
 ; One trait-affect row applied to ?felt by a trait at ?value.
-(define-func trait-felt (?felt ?gain ?offset ?one-sided ?value)
+(define-func (trait-felt ?felt ?gain ?offset ?one-sided ?value)
   (bind ?lean (flip (= ?one-sided 1) (max (- ?value 0.5) 0.0) (- ?value 0.5)))
   (+ (* ?felt (+ 1.0 (* ?gain ?lean))) (* ?offset ?lean)))
 
 ; ?felt bent by every trait-affect row for ?kind and ?category, by the trait @self holds.
-(define-func trait-bent (?kind ?category ?felt)
+(define-func (trait-bent ?kind ?category ?felt)
   (for-each-row trait-affect /(trait ?trait) /(kind ?row-kind) /(category ?row-category)
                              /(gain ?gain) /(offset ?offset) /(one-sided ?one-sided)
     (if (and (= ?row-kind ?kind) (trait-row-covers ?row-category ?category))
@@ -98,12 +98,12 @@
   ?felt)
 
 ; (held-trait ?trait) - the value @self holds of the trait ?trait, the mean when he holds none.
-(define-func held-trait (?trait)
+(define-func (held-trait ?trait)
   (any /most-substantial {@self ?trait ?value=0.5})
   ?value)
 
 ; Does a trait-affect row of ?row-category cover a feeling over ?category.
-(define-func trait-row-covers (?row-category ?category)
+(define-func (trait-row-covers ?row-category ?category)
   (flip (substantial ?row-category)
         (flip (substantial ?category) (= ?row-category ?category) @false)
         @true))
@@ -111,7 +111,7 @@
 ; The strength a feeling of ?kind over an act of ?category (@nothing = none named) is felt with at
 ; its onset, from the weight of what happened: bent by every trait-affect row for the kind and the
 ; category, then by how far his agitation stands from calm.
-(define-func onset-strength (?kind ?weight ?category)
+(define-func (onset-strength ?kind ?weight ?category)
   (any /most-substantial {@self agitation ?agitation=0.5})
   (bind ?felt (trait-bent ?kind ?category (+ /float ?weight 0.0)))
   (clamp (* ?felt (+ 1.0 (* (- (clamp ?agitation 0.0 1.0) 0.5) k-agitation-onset-gain))) 0.0 1.0))
@@ -122,7 +122,7 @@
 ; (?held @true) or passing, over ?span hours (0: a held feeling that never habituates). ?through, a
 ; belief or @nothing, is the standing disposition it was felt through, a second cause. Too faint to
 ; be felt, it is not minted.
-(define-func feel (?kind ?focus ?weight ?held ?span ?category ?cause ?through)
+(define-func (feel ?kind ?focus ?weight ?held ?span ?category ?cause ?through)
   (bind ?strength (onset-strength ?kind ?weight ?category))
   (if (>= ?strength k-felt-floor)
       (then
@@ -133,7 +133,7 @@
 
 ; (felt-most ?kind) - how strongly @self feels ?kind now, the strongest of his feelings of that kind;
 ; 0 when he feels none.
-(define-func felt-most (?kind)
+(define-func (felt-most ?kind)
   (bind ?most 0.0)
   (for-each ?feeling (every {@self emotion ?kind ?})
     (bind ?most (max ?most (emotion-intensity ?feeling))))
@@ -153,7 +153,7 @@
 
 ; (stir-about ?about) - a reminder of ?about (the deed or the man named, asked about, met) stirs every
 ; feeling @self holds about it, or about a deed of his (stir-feeling).
-(define-func stir-about (?about)
+(define-func (stir-about ?about)
   (bind ?stirred @false)
   (for-each ?feeling (every {@self emotion ? ?})
     (bind ?focus ?feeling.auxiliary)
@@ -168,19 +168,19 @@
 
 ; (move-feeling ?feeling ?factor) - what happened moves the feeling ?feeling: its strength scaled by
 ; ?factor. Moved below k-felt-floor, it is gone.
-(define-func move-feeling (?feeling ?factor)
+(define-func (move-feeling ?feeling ?factor)
   (step-feeling ?feeling ?factor)
   (if (< (emotion-strength ?feeling) k-felt-floor) (then (end-belief ?feeling)))
   (settle-mood))
 
 ; (step-feelings-causing ?act ?factor) - every feeling @self holds that caused ?act is moved by ?factor:
 ; what was done on its behalf moves it.
-(define-func step-feelings-causing (?act ?factor)
+(define-func (step-feelings-causing ?act ?factor)
   (for-each ?feeling (every {@self emotion ? ?})
     (if (has-cause ?act ?feeling) (then (move-feeling ?feeling ?factor)))))
 
 ; (close-feelings-caused-by ?cause) - every feeling @self holds over ?cause ends: its situation is
 ; closed.
-(define-func close-feelings-caused-by (?cause)
+(define-func (close-feelings-caused-by ?cause)
   (end-where ?feeling {@self emotion ? ?} (has-cause ?feeling ?cause))
   (settle-mood))

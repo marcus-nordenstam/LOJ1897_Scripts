@@ -26,31 +26,31 @@
 (define-const k-rebuff-politeness 0.5)
 
 ; (averse-hailer ?speaker) - @self is averse to ?speaker, who holds no office and is not one he answers to.
-(define-func averse-hailer (?speaker)
+(define-func (averse-hailer ?speaker)
   (and (averse-to ?speaker) (not (obligation-hail ?speaker))))
 
 ; (retorts-to ?speaker) - @self answers ?speaker's hail with a retort: he despises him, or is not polite.
-(define-func retorts-to (?speaker)
+(define-func (retorts-to ?speaker)
   (any /most-substantial {@self politeness ?politeness=0.5})
   (or (substantial (any {@self despise ?speaker})) (< ?politeness k-rebuff-politeness)))
 
 ; (answers-by-reason ?speaker) - @self has a reason to take ?speaker's hail up: he means to speak to him
 ; himself, ?speaker obliges him, ?speaker's opening gives him what he is owed or calls him to urgent news,
 ; or he honours his terms.
-(define-func answers-by-reason (?speaker)
+(define-func (answers-by-reason ?speaker)
   (or (means-to-speak-to ?speaker) (obligation-hail ?speaker) (hail-offers-owed ?speaker)
       (hail-urgent ?speaker) (honours-terms-of ?speaker)))
 
 ; (hail-urgent ?speaker) - ?speaker's hail of @self opens with a call to urgent news: a man stops to hear
 ; it whoever brings it.
-(define-func hail-urgent (?speaker)
+(define-func (hail-urgent ?speaker)
   (matches (hail-line ?speaker @self) (formulaic urgent-opening ?..)))
 
 ; (reason-utility ?speaker) - what taking ?speaker's hail up is worth to @self by his reason to: the
 ; hail's own worth when it obliges him or offers what he is owed (hail-utility), the obligation band for
 ; terms he means to honour, else the need band for a man he means to speak to or who calls him to urgent
 ; news.
-(define-func reason-utility (?speaker)
+(define-func (reason-utility ?speaker)
   (cond (case (or (obligation-hail ?speaker) (hail-offers-owed ?speaker)) (hail-utility ?speaker))
         (case (honours-terms-of ?speaker) (utility obligation k-hail-terms-value))
         (else (utility need k-hail-means-value))))
@@ -58,7 +58,7 @@
 ; (honours-terms-of ?maker) - @self means to honour terms ?maker holds over him: an intent of his to do
 ; what they demand, or his forgoing what they forbid, is caused by them. A man who means to pay his
 ; blackmailer answers him, however he fears him; one who refuses avoids him.
-(define-func honours-terms-of (?maker)
+(define-func (honours-terms-of ?maker)
   (bind ?honours @false)
   (for-each ?terms (every {?maker terms @self ?})
     (if (substantial (any {@self intent|forgo ? /(caused-by ?terms)}))
@@ -68,7 +68,7 @@
 ; (means-to-speak-to ?speaker) - @self means to speak to ?speaker himself: a line to him intended that
 ; is none of a hail's own (hail-own-intent, funcs/talk.mc) - his refusal of the hail is his answer, not a
 ; reason to take it up - a take-up of his hail begun, or a task of his toward him (pursues).
-(define-func means-to-speak-to (?speaker)
+(define-func (means-to-speak-to ?speaker)
   (or (substantial (any <intends-to-say @self ? ?speaker (where (not (hail-own-intent @o)))>:@o))
       (substantial (any {@self take-up ?speaker}))
       (pursues ?speaker)))
@@ -76,7 +76,7 @@
 ; (pursues ?man) - a task of @self's, proposed or running, has ?man for its target or its auxiliary:
 ; a hail of him, a loan sought of him, a question put to him. Answering his hail, taking it up or
 ; turning it down, is none: it is what the reason decides.
-(define-func pursues (?man)
+(define-func (pursues ?man)
   (bind ?pursues @false)
   (for-each ?act (concat (proposals {@self ? ?man}) (proposals {@self ? ? ?man}))
     (if (and (is-a ?act.label task) (neq ?act.label take-up) (neq ?act.label turn-down))

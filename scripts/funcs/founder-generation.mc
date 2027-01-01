@@ -10,11 +10,11 @@
 
 ; seat-founding-heads - every founder old enough to head an institution takes up the first
 ; headless charter his class qualifies for, public orgs before businesses, one each.
-(define-func seat-founding-heads ()
+(define-func (seat-founding-heads)
   (for-each ?h (env-entities human)
     (seat-founding-head ?h)))
 
-(define-func seat-founding-head (?h)
+(define-func (seat-founding-head ?h)
   (enter-mind ?h)
   (any /most-substantial {@self age ?age})
   (if (>= ?age k-founding-head-age-min)
@@ -28,7 +28,7 @@
 
 ; headless-charter-for-self ?table - the first headless charter among ?table's kinds whose
 ; class floor @self meets, or @nothing.
-(define-func headless-charter-for-self (?table)
+(define-func (headless-charter-for-self ?table)
   (bind ?found @nothing)
   (for-each-row ?table /(kind ?hcs-kind) /(class-floor ?hcs-cf)
     (headless-charter ?hcs-kind): ?hcs-art
@@ -46,7 +46,7 @@
   ?found)
 
 ; charter-head-pos ?art - the head's job for the org kind ?art charters.
-(define-func charter-head-pos (?art)
+(define-func (charter-head-pos ?art)
   (doc-table-match (attr ?art writing) articles-doc-table /(org-kind ?chp-kind))
   (cond (case (table-match public-orgs kind ?chp-kind head-pos ?chp-hp) ?chp-hp)
         (case (table-match cornerstone-businesses kind ?chp-kind head-pos ?chp-cb) ?chp-cb)
@@ -56,7 +56,7 @@
 ; staff book exist and only the head seat is open, so heading it is his name entered as the
 ; articles' owner and his seat on the book. The deed is NOT claimed - taking a post is not buying the
 ; premises.
-(define-func take-up-charter (?art ?head-role)
+(define-func (take-up-charter ?art ?head-role)
   (articles-premises ?art): ?tuc-wp
   (articles-register ?art): ?tuc-reg
   (check (substantial ?tuc-wp))
@@ -69,7 +69,7 @@
 
 ; join-parishes - every founder belongs to the parish: he knows the church org by its articles,
 ; as its head does (seat-org-head), and is a member of it.
-(define-func join-parishes ()
+(define-func (join-parishes)
   (bind ?jp-art @nothing)
   (for-each ?art (env-entities articles-of-incorporation)
     (doc-table-match (attr ?art writing) articles-doc-table /(org-kind ?jp-kind))
@@ -82,7 +82,7 @@
         (for-each ?h (env-entities human)
           (join-parish ?h ?jp-art)))))
 
-(define-func join-parish (?h ?art)
+(define-func (join-parish ?h ?art)
   (enter-mind ?h)
   (observe ?art): ?jp-seen-art
   (adopt-aoc ?jp-seen-art)
@@ -96,7 +96,7 @@
 ; take-premises - the head takes possession of the org's building: he SEES it and its rooms,
 ; and seeing a room teaches its whole containment chain - its unit, the building, the exterior.
 ; Owning the premises stands in for exploring them.
-(define-func take-premises (?wp)
+(define-func (take-premises ?wp)
   (do
     (observe ?wp)
     (observe-rooms-of ?wp)))
@@ -106,7 +106,7 @@
 ; them through adopt-aoc, the one decoder (ORIENT and hire-beliefs call it too) - no
 ; privileged minting. adopt-aoc anchors the org to the articles, so the org is READ BACK off
 ; that anchor rather than searched for a second time. Heading is NOT employment - no salary.
-(define-func seat-org-head (?art ?wp ?reg ?head-role)
+(define-func (seat-org-head ?art ?wp ?reg ?head-role)
   (do
     (observe ?art): ?soh-art
     (observe ?reg)
@@ -129,7 +129,7 @@
           (begin-belief {?job since (time year)})
           (stamp-shift-hours ?job ?head-role ?soh-shift)))))
 
-(define-func articles-register (?art)
+(define-func (articles-register ?art)
   (bind ?found @nothing)
   (articles-premises ?art): ?ar-wp
   (doc-table-match (attr ?art writing) articles-doc-table /(org-name ?ar-name) /(register ?ar-kind))

@@ -37,20 +37,20 @@
 ; ----------------------------------------------------------------------------
 
 ; (owed-intent ?intent) - ?intent is for a line @self owes (drivers/say-obligation-driver.mc).
-(define-func owed-intent (?intent)
+(define-func (owed-intent ?intent)
   (is-belief (caused-by ?intent {@self obligation ? ?})))
 
 ; (line-in-earshot ?audience ?msg) - whoever ?msg is said to would hear it where @self stands.
-(define-func line-in-earshot (?audience ?msg)
+(define-func (line-in-earshot ?audience ?msg)
   (or (unsubstantial ?audience) (msg-in-earshot ?audience ?msg)))
 
 ; (one-verbal-act ?intent) - the line ?intent wants said is one of a hail's own, or no hail of @self's runs.
-(define-func one-verbal-act (?intent)
+(define-func (one-verbal-act ?intent)
   (or (hail-own-intent ?intent) (not (in-a-hail))))
 
 ; (line-ready ?intent ?audience ?msg) - the line ?intent wants said to ?audience lacks nothing but its
 ; turn: it has a talk to be said in, whoever it is said to would hear it, and it is his one verbal act.
-(define-func line-ready (?intent ?audience ?msg)
+(define-func (line-ready ?intent ?audience ?msg)
   (and (line-has-talk ?intent ?audience) (line-in-earshot ?audience ?msg) (one-verbal-act ?intent)))
 
 (driver {@self intent {@self SAY ?msg ?audience}}:?intent
@@ -110,14 +110,14 @@
 ; (msg-in-earshot ?listener ?msg) - ?listener would hear @self say ?msg: a person within earshot,
 ; a talk when every participant @self knows to be in it is. tell closes on its audience until
 ; this holds.
-(define-func msg-in-earshot (?listener ?msg)
+(define-func (msg-in-earshot ?listener ?msg)
   (if (and (is-object ?listener) (is-a ?listener talk))
       (then (unsubstantial (participant-out-of-earshot ?listener ?msg)))
       (else (in-earshot ?listener (voice-sound ?msg)))))
 
 ; (participant-out-of-earshot ?talk ?msg) - a participant on the board of the talk ?talk who would not hear @self
 ; say ?msg where he stands, or @nothing - as for an audience that is no talk.
-(define-func participant-out-of-earshot (?talk ?msg)
+(define-func (participant-out-of-earshot ?talk ?msg)
   (bind ?far @nothing)
   (if (and (is-object ?talk) (is-a ?talk talk))
       (then
@@ -128,16 +128,16 @@
 
 ; (answering-line ?msg ?audience) - the line @self is telling ?audience answers one ?audience said
 ; to him: the line its message replies to is his.
-(define-func answering-line (?msg ?audience)
+(define-func (answering-line ?msg ?audience)
   (bind ?line (replied-to ?msg))
   (and (is-belief ?line) (eq ?line.subject ?audience)))
 
 ; (line-rank ?msg ?audience) - how soon a line waits its turn: an answer goes first.
-(define-func line-rank (?msg ?audience)
+(define-func (line-rank ?msg ?audience)
   (flip (answering-line ?msg ?audience) 1 0))
 
 ; (in-a-hail) - a hail of @self's runs: one verbal act at a time, he says no line but its own until it ends.
-(define-func in-a-hail ()
+(define-func (in-a-hail)
   (substantial (any {@self hail ?})))
 
 (define-const k-class-deference 1)
@@ -156,7 +156,7 @@
 ; (voice-line ?msg ?audience) - ?msg as @self says it to ?audience. A broadcast takes no register
 ; toward a listener; a line to a talk is said as formally as its most deferential participant
 ; asks, and as nobody's friend.
-(define-func voice-line (?msg ?audience)
+(define-func (voice-line ?msg ?audience)
   (bind ?subject (line-subject ?msg))
   (cond
     (case (not (is-object ?audience))
@@ -171,7 +171,7 @@
                    ?audience ?subject))))
 
 ; (line-subject ?msg) - the first one besides @self a sentence of ?msg is about, or @nothing.
-(define-func line-subject (?msg)
+(define-func (line-subject ?msg)
   (bind ?subject @nothing)
   (for-each ?sentence (msg-content ?msg)
     (if (is-relation ?sentence)
@@ -181,7 +181,7 @@
               (then (bind ?subject ?about) (break))))))
   ?subject)
 
-(define-func class-rank (?person)
+(define-func (class-rank ?person)
   (cond
     (case {?person class-situation upper} 2)
     (case {?person class-situation middle} 1)
@@ -191,7 +191,7 @@
 ; (deference-toward ?person) - how far @self defers to ?person: the classes she stands above him, an
 ; office he holds her in (office-title) and his debt to her, less the familiarity a friend, a partner or
 ; his family allows - a brother he dislikes is still spoken to as family.
-(define-func deference-toward (?person)
+(define-func (deference-toward ?person)
   (bind ?own (class-rank @self))
   (bind ?theirs (class-rank ?person))
   (+ (flip (and (>= ?own 0) (>= ?theirs 0)) (* k-class-deference (- ?theirs ?own)) 0)
@@ -200,11 +200,11 @@
            (flip (familiar-with ?person) (- 0 k-closeness-familiarity) 0)))))
 
 ; (familiar-with ?person) - @self holds ?person a friend, a partner or his kin.
-(define-func familiar-with (?person)
+(define-func (familiar-with ?person)
   (or (substantial (any {@self kinship|friend ?person}))
       (substantial (any {@self (flag-labels intimate-partner) ?person}))))
 
-(define-func talk-deference (?talk)
+(define-func (talk-deference ?talk)
   (bind ?most @nothing)
   (for-each ?participant (talk-participants ?talk)
     (if (neq ?participant @self)
@@ -213,7 +213,7 @@
           (bind ?most (flip (unsubstantial ?most) ?deference (max ?most ?deference))))))
   (flip (unsubstantial ?most) 0 ?most))
 
-(define-func what-formality (?deference)
+(define-func (what-formality ?deference)
   (cond
     (case (>= ?deference k-deferential-deference) deferential)
     (case (>= ?deference k-formal-deference) formal)
@@ -222,7 +222,7 @@
     (else @nothing)))
 
 ; (bond-to ?person) - the closest tie @self holds ?person in, of his partners and his friends.
-(define-func bond-to (?person)
+(define-func (bond-to ?person)
   (cond
     (case (substantial (any {@self spouse ?person})) spouse)
     (case (substantial (any {@self fiancee ?person})) fiancee)

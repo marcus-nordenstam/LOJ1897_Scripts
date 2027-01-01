@@ -25,7 +25,7 @@
 ; (held-ware ?who ?ware): a thing ?who BELIEVES it holds that is ?ware - an instance of
 ; the kind, or a pile whose content is the kind - or @nothing. What he has stowed is held
 ; too, so a ware is never matched by the pile kind alone.
-(define-func held-ware (?who ?ware)
+(define-func (held-ware ?who ?ware)
   (bind ?held @nothing)
   (for-each ?cand (spatial ?who hold)
     (if (or (is-a ?cand ?ware)

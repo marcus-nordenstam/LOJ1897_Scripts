@@ -40,13 +40,13 @@
   (effects (feel-told ?teller ?telling-act)))
 
 ; (said-to-me ?audience) - a line said to ?audience is said to @self: to him, or to a talk he is in.
-(define-func said-to-me (?audience)
+(define-func (said-to-me ?audience)
   (or (eq ?audience @self)
       (and (is-object ?audience) (is-a ?audience talk) (in-talk @self ?audience))))
 
 ; (stir-line ?msg ?own) - the line ?msg stirs what @self feels about each man, place and thing it names,
 ; and, said by him (?own), about each belief of his it says and what that belief is of.
-(define-func stir-line (?msg ?own)
+(define-func (stir-line ?msg ?own)
   (for-each ?named (concat (said-persons ?msg) (said-places ?msg) (said-things ?msg))
     (stir-about ?named))
   (if ?own
@@ -56,13 +56,13 @@
               (stir-about ?belief.target)))))
 
 ; (feel-questioned ?asker ?SAY) - what the question ?asker put to @self in ?SAY makes him feel.
-(define-func feel-questioned (?asker ?SAY)
+(define-func (feel-questioned ?asker ?SAY)
   (if (matches ?asker <a-lawman>)
       (then (feel anxiety ?asker k-questioned-anxiety-weight @false k-anxiety-hours @nothing @nothing @nothing)))
   (fear-discovery (pressed-crime ?SAY) ?asker))
 
 ; (graver-crime ?crime ?other) - the graver of the crimes ?crime and ?other, either @nothing for none.
-(define-func graver-crime (?crime ?other)
+(define-func (graver-crime ?crime ?other)
   (cond (case (unsubstantial ?other) ?crime)
         (case (unsubstantial ?crime) ?other)
         (case (> (act-severity ?other) (act-severity ?crime)) ?other)
@@ -71,7 +71,7 @@
 ; (fear-discovery ?crime ?audience) - @self fears the discovery of his crime ?crime (@nothing for none)
 ; by those ?audience reaches: as grave as the crime, and as cornered toward them as he is
 ; (cornered-share).
-(define-func fear-discovery (?crime ?audience)
+(define-func (fear-discovery ?crime ?audience)
   (if (substantial ?crime)
       (then
         (bind ?gravity (min (/ (act-severity ?crime) k-gravest-wrong-severity) 1.0))
@@ -82,14 +82,14 @@
 
 ; (pressed-crime ?line) - the gravest crime of @self's the line ?line presses him on (pressed-by,
 ; funcs/links.mc), or @nothing.
-(define-func pressed-crime (?line)
+(define-func (pressed-crime ?line)
   (bind ?pressed @nothing)
   (for-each ?crime (crimes-done)
     (if (pressed-by ?line ?crime) (then (bind ?pressed (graver-crime ?pressed ?crime)))))
   ?pressed)
 
 ; (feel-told ?teller ?SAY) - what the statement ?SAY ?teller said to @self makes him feel.
-(define-func feel-told (?teller ?SAY)
+(define-func (feel-told ?teller ?SAY)
   (fear-discovery (pressed-crime ?SAY) ?teller)
   (cond (case (falsely-accused ?SAY)
           (feel anger ?teller k-accused-anger-weight @false k-accused-anger-hours @nothing @nothing @nothing))
@@ -101,7 +101,7 @@
 ; (feel-news ?SAY ?cause) - the fact the statement ?SAY told @self, when he did not hold it, surprises
 ; him over ?cause: as he hears the line (@nothing, the telling the reflex construes), or as he hears it
 ; again once he knows what its speaker meant (rehear-line, the line itself).
-(define-func feel-news (?SAY ?cause)
+(define-func (feel-news ?SAY ?cause)
   (bind ?fact (told-fact ?SAY))
   (if (and (is-belief ?fact) (not (knew-of ?fact ?SAY)))
       (then (feel surprise ?fact (* k-news-surprise-weight (news-weight ?fact)) @false k-surprise-hours
@@ -109,7 +109,7 @@
 
 ; (knew-of ?fact ?SAY) -@self knew what the fact ?fact tells before the line ?SAY told it: he held it,
 ; or it is the death of a man he killed.
-(define-func knew-of (?fact ?SAY)
+(define-func (knew-of ?fact ?SAY)
   (or (learned-before ?fact ?SAY)
       (and (death-misfortune ?fact) (killed-by-self ?fact.subject))))
 
@@ -118,7 +118,7 @@
 
 ; (news-weight ?fact) - how much the fact ?fact is news to @self, 0..1: in full when it tells a misfortune
 ; or a crime, else as closely he is tied to whom it is of (bond-share), when he is close to him.
-(define-func news-weight (?fact)
+(define-func (news-weight ?fact)
   (bind ?weight (flip (or (misfortune ?fact) (crime-act ?fact)) 1.0 0.0))
   (for-each ?about [?fact.subject ?fact.target]
     (if (and (is-object ?about) (neq ?about @self))

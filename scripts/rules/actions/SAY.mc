@@ -70,7 +70,7 @@
 ; mind notes the line in his own record of that talk (record-said), whom it has told what
 ; (set-told) and whom it lied to (set-lies-heard), and, presented, where its words are said, spends
 ; the phrases they drew (spend-phrases).
-(define-func line-said (?xsay ?SAY ?audience)
+(define-func (line-said ?xsay ?SAY ?audience)
   (deliver-line ?xsay (voice-sound ?SAY.target) (line-hearers ?audience))
   (bind ?talk (log-said ?SAY ?audience))
   (if (is-npc)
@@ -85,7 +85,7 @@
 ; into (what-talk-has-line); that talk, or @nothing when it went into none. An opening said to a man is a
 ; hail whoever says it, made in a new talk when it goes into none: the talk's record of that man
 ; says he is hailed, by @self (bbk-hail, boards/talk.mc).
-(define-func record-line (?SAY ?audience)
+(define-func (record-line ?SAY ?audience)
   (bind ?opening (and (is-object ?audience) (is-a ?audience human)
                       (matches ?SAY.target (formulaic opening-phrase ?..))))
   (bind ?talk (what-talk-has-line ?audience (replied-line ?SAY)))
@@ -100,7 +100,7 @@
 
 ; (log-said ?SAY ?audience) - the line ?SAY, said by @self to ?audience to its end, is logged in the
 ; talk it goes into; that talk, or @nothing for a broadcast. A line logged already is not logged again.
-(define-func log-said (?SAY ?audience)
+(define-func (log-said ?SAY ?audience)
   (bind ?logged (said-in ?SAY))
   (cond (case (substantial ?logged) ?logged)
         (else (record-line ?SAY ?audience))))

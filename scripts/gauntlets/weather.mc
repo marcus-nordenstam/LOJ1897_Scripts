@@ -13,31 +13,31 @@
 (define-const k-weather-fog-sight 0.2)
 
 ; The region ?home's building stands in carries the fog.
-(define-func weather-fog-over (?home)
+(define-func (weather-fog-over ?home)
   (spatial ?home region /env): ?region
   (check (substantial ?region))
   (set-attr ?region fog k-weather-fog))
 
 ; ?man stands in the street ?home's building stands in: out of doors.
-(define-func weather-stand-outside (?man ?home)
+(define-func (weather-stand-outside ?man ?home)
   (spatial ?home building /env): ?house
   (spatial ?house space /env): ?street
   (check (is-a ?street exterior-space))
   (relocate ?man (travel-spot ?street)))
 
 ; (weather-held ?strength) - in a mind: @self has held that his region's fog is ?strength.
-(define-func weather-held (?strength)
+(define-func (weather-held ?strength)
   (bind ?region (spatial @self region))
   (and (substantial ?region) (substantial (any {?region fog ?strength /ever}))))
 
 ; (weather-outdoors ?body) - ?body stands out of doors.
-(define-func weather-outdoors (?body)
+(define-func (weather-outdoors ?body)
   (not (is-a (spatial ?body space /env) interior-space)))
 
 ; (weather-sight-law ?body) - in a mind: what the fog and the light leave of @self's look at ?body,
 ; where both stand now. Between two men indoors all of it; at a man in a lit room from out of doors a
 ; fifth; at a man out of doors a fifth or less, the daylight leaving its own share.
-(define-func weather-sight-law (?body)
+(define-func (weather-sight-law ?body)
   (bind ?left (sight-conditions ?body))
   (cond (case (weather-outdoors ?body) (and (> ?left 0.0) (<= ?left k-weather-fog-sight)))
         (case (weather-outdoors @self) (= ?left k-weather-fog-sight))
@@ -45,7 +45,7 @@
 
 ; (weather-remarked ?speaker ?label) - in a mind: ?speaker made @self a smalltalk remark on the
 ; weather under ?label.
-(define-func weather-remarked (?speaker ?label)
+(define-func (weather-remarked ?speaker ?label)
   (bind ?remarked @false)
   (for-each ?line (every {?speaker SAY (msg /smalltalk ?..) @self /past})
     (bind ?said (nth k-msg-first-content-field ?line.target))
@@ -53,7 +53,7 @@
         (then (bind ?remarked @true) (break))))
   ?remarked)
 
-(define-func weather-startup ()
+(define-func (weather-startup)
   (seed-property)
   (talk-first-home): ?home
   (make-human ?home lower male): ?lodger
@@ -76,7 +76,7 @@
   (debug-befriend ?weather-friend)
   (exit-mind))
 
-(define-func weather-validate ()
+(define-func (weather-validate)
   (setup-cast lodger): ?lodger
   (setup-cast cook): ?cook
   (setup-cast walker): ?walker
@@ -93,7 +93,7 @@
   @true)
 
 ; The real clock's laws: those above, and the presented lodgers make their smalltalk on the fog.
-(define-func weather-real-validate ()
+(define-func (weather-real-validate)
   (weather-validate)
   (setup-cast lodger): ?lodger
   (setup-cast cook): ?cook

@@ -2,7 +2,7 @@
 ; line was said in. "And you?" said after the answer to "What is new?" (asks-back) is a reply to it too
 ; and not counted twice (tasks/respond-task.mc).
 
-(define-func replies-logged (?line)
+(define-func (replies-logged ?line)
   (bind ?replies 0)
   (bind ?talk (said-in ?line))
   (if (substantial ?talk)
@@ -13,7 +13,7 @@
               (then (bind ?replies (+ ?replies 1)))))))
   ?replies)
 
-(define-func line-replied-to (?msg)
+(define-func (line-replied-to ?msg)
   (cond (case (or (matches ?msg (msg ?..)) (matches ?msg (qs ?..)) (matches ?msg (formulaic ?..)))
               (replied-to ?msg))
         (else @nothing)))

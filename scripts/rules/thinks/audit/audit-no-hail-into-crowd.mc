@@ -5,7 +5,7 @@
 (define-const k-crowded-talk 4)
 
 ; (parts-in ?talk) - how many hold their part in ?talk.
-(define-func parts-in (?talk)
+(define-func (parts-in ?talk)
   (bind ?parts 0)
   (for-each ?participant (talk-participants ?talk)
     (if (in-talk ?participant ?talk) (then (bind ?parts (+ ?parts 1)))))

@@ -8,13 +8,13 @@
 
 (define-const k-restore-founder-density 0.08)
 
-(define-func restore-founders ()
+(define-func (restore-founders)
   (for-each ?b (env-entities residential-building)
     (for-each ?unit (spatial ?b parts residential-unit /env)
       (if (chance k-restore-founder-density)
           (make-founder-household ?unit (class-for-residence ?b))))))
 
-(define-func restore-startup ()
+(define-func (restore-startup)
   (restore-founders)
   (seed-property)
   (initialize-minds)

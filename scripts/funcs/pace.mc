@@ -15,21 +15,21 @@
 (define-const k-hurried-walk-push 1.35)
 
 ; (hurried ?act) - @self's ?act is pressing enough that he hurries on his way to it.
-(define-func hurried (?act)
+(define-func (hurried ?act)
   (>= (urgency ?act) k-hurry-urgency))
 
 ; (at-least ?value ?floor) - ?value is something, and no less than ?floor.
-(define-func at-least (?value ?floor)
+(define-func (at-least ?value ?floor)
   (cond (case (unsubstantial ?value) @false)
         (else (>= ?value ?floor))))
 
 ; (can-run) - @self feels nothing in himself that stops him running: no lame leg, not old, not
 ; staggering drunk - what gives his body a gait other than steady (body-gait, looks.mc).
-(define-func can-run ()
+(define-func (can-run)
   (not (or (at-least (pick (any /most-substantial {@self lameness ?lameness}) /(substantial-pick ?lameness)) k-limping-lameness)
            (at-least (pick (any /most-substantial {@self age ?age}) /(substantial-pick ?age)) (from-age elderly))
            (at-least (pick (any /most-substantial {@self intoxication ?intoxication}) /(substantial-pick ?intoxication)) k-staggering-intoxication))))
 
 ; (runs-to ?act) - @self runs on his way to ?act: it is pressing, and he can.
-(define-func runs-to (?act)
+(define-func (runs-to ?act)
   (and (hurried ?act) (can-run)))

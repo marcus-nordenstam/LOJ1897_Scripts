@@ -35,14 +35,14 @@
   (record age-band)
   (record age-span))
 
-(define-func names-attr (?table ?attr)
+(define-func (names-attr ?table ?attr)
   (bind ?names @false)
   (for-each-row ?table /(attr ?named)
     (if (eq ?named ?attr) (then (bind ?names @true) (break))))
   ?names)
 
 ; What ?character says of ?attr, else ?otherwise; ?character may be @nothing.
-(define-func given (?character ?attr ?otherwise)
+(define-func (given ?character ?attr ?otherwise)
   (bind ?value ?otherwise)
   (if (substantial ?character)
     (then
@@ -50,7 +50,7 @@
         (if (eq ?named ?attr) (then (bind ?value ?given) (break))))))
   ?value)
 
-(define-func give-attrs (?h ?character)
+(define-func (give-attrs ?h ?character)
   (if (substantial ?character)
     (then
       (for-each-row ?character /(attr ?attr) /(value ?value)
@@ -59,14 +59,14 @@
           (then (set-attr ?h ?attr ?value)))))))
 
 ; A day he was born on to be ?age years old today.
-(define-func birth-date-at-age (?age)
+(define-func (birth-date-at-age ?age)
   (random-int 1 12): ?month
   (random-int 1 28): ?day
   (create-date (- (time year) ?age) ?month ?day): ?date
   (flip (< (age ?date) ?age) (create-date (- (time year) ?age 1) ?month ?day) ?date))
 
 ; ?h wears everything ?outfit lists, each on the body part its kind is worn on.
-(define-func dress (?h ?outfit)
+(define-func (dress ?h ?outfit)
   (if (substantial ?outfit)
     (then
       (for-each-row ?outfit /(kind ?kind) /(variant ?variant) /(color ?color)
@@ -79,7 +79,7 @@
 
 ; The character is written before what follows from it is worked out - his size's words, his shape,
 ; his band of age and gait - and again after, over what was dealt meanwhile.
-(define-func make-person (?h ?gender ?class ?nationality ?character)
+(define-func (make-person ?h ?gender ?class ?nationality ?character)
   (set-attr ?h gender ?gender)
   (seed-human-genetics ?h ?gender @nothing @nothing)
   (seed-handwriting ?h ?class @nothing)

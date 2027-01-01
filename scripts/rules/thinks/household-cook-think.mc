@@ -16,7 +16,7 @@
 
 ; (cook-claim ?household) - @self should cook for ?household: nobody does, or his claim is the
 ; stronger; an equal claim leaves the cook it has.
-(define-func cook-claim (?household)
+(define-func (cook-claim ?household)
   (bind ?cc-cook (bb-public-read ?household bbk-cook))
   (or (unsubstantial ?cc-cook)
       (and (neq ?cc-cook @self)

@@ -5,19 +5,19 @@
 ; The funcs are written once here; locked-out-jump.mc runs them.
 ; ----------------------------------------------------------------------------
 
-(define-func locked-out-lock (?place)
+(define-func (locked-out-lock ?place)
   (for-each ?door (spatial ?place exits /env)
     (set-attr ?door lock-status locked)))
 
 ; ?man, who lives in ?home, stands worn out in the street, and every door of his home is locked.
-(define-func locked-out-shut-out (?man ?home)
+(define-func (locked-out-shut-out ?man ?home)
   (bind ?house (spatial ?home building /env))
   (locked-out-lock ?home)
   (locked-out-lock ?house)
   (set-attr ?man fatigue k-fatigue-max)
   (movement-stand-before-door ?man ?house (spatial ?house space /env)))
 
-(define-func locked-out-startup ()
+(define-func (locked-out-startup)
   (seed-property)
   (bind ?town (spatial (head (env-entities pub-building)) space /env))
   (bind ?called-in-home (movement-nth-home ?town 0))
@@ -34,7 +34,7 @@
   (household-knows-home ?called-in ?wife ?called-in-home)
   (household-knows-home ?wife ?called-in ?called-in-home))
 
-(define-func locked-out-validate ()
+(define-func (locked-out-validate)
   (bind ?called-in (setup-cast called-in))
   (expect (> (acts ?called-in KNOCK succ) 0) "called-in: never knocked at his locked door")
   (expect (> (acts (setup-cast wife) let-in succ) 0) "wife: never let her husband in")

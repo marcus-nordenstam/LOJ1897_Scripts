@@ -9,14 +9,14 @@
 
 (define-const k-no-look "none")
 
-(define-func look-says (?words-table ?look)
+(define-func (look-says ?words-table ?look)
   (bind ?found @nothing)
   (for-each-row ?words-table /(look ?named) /(says ?says)
     (if (eq ?named ?look) (then (bind ?found ?says) (break))))
   ?found)
 
 ; How many of ?words the look ?look is called.
-(define-func words-met (?words-table ?look ?words)
+(define-func (words-met ?words-table ?look ?words)
   (bind ?met 0)
   (look-says ?words-table ?look): ?says
   (if (substantial ?says)
@@ -28,7 +28,7 @@
 
 ; Of ?looks, [<look> <the look its words are under> <how many it meets>] of the one that suits ?h and meets most of ?words;
 ; @nothing when none suits him. ?ages: whether it must suit how old his face looks too.
-(define-func best-look (?looks ?words-table ?words ?h ?ages)
+(define-func (best-look ?looks ?words-table ?words ?h ?ages)
   (attr ?h ancestry): ?ancestry
   (attr ?h gender): ?gender
   (face-oldness (attr ?h age)): ?oldness
@@ -51,7 +51,7 @@
   ?best)
 
 ; What ?h's facial hair is called: its kind and its style.
-(define-func beard-words-of (?h)
+(define-func (beard-words-of ?h)
   (attr ?h facial-hair): ?beard
   (bind ?kind clean-shaven)
   (if (substantial ?beard)
@@ -63,10 +63,10 @@
     (then [?kind])
     (else [?kind (qualities-value ?beard hair-style)])))
 
-(define-func named-look (?best) (flip (substantial ?best) (head ?best) k-no-look))
+(define-func (named-look ?best) (flip (substantial ?best) (head ?best) k-no-look))
 
 ; The hair colour called ?color: that of the skin chosen when it is called so, else the first that is.
-(define-func hair-color-called (?of-skin ?color)
+(define-func (hair-color-called ?of-skin ?color)
   (bind ?chosen ?of-skin)
   (if (= (words-met hair-color-words ?of-skin [?color]) 0)
     (then
@@ -76,7 +76,7 @@
   ?chosen)
 
 ; Of the skins that suit ?h, one whose hair is called ?color, else the colour nearest to it.
-(define-func skin-with-hair (?h ?color)
+(define-func (skin-with-hair ?h ?color)
   (best-look skin-looks hair-color-words [?color] ?h @true): ?best
   (check (substantial ?best))
   (flip (> (nth 2 ?best) 0)
@@ -84,7 +84,7 @@
         (best-look skin-looks hair-color-words
                    [(flip (eq ?color brown-haired) black-haired brown-haired)] ?h @true)))
 
-(define-func choose-hair (?h)
+(define-func (choose-hair ?h)
   (rng-stream shown-looks)
   (attr ?h hair): ?hair
   (set-attr ?h hair-look
@@ -92,12 +92,12 @@
                            [(qualities-value ?hair hair-amount) (qualities-value ?hair hair-length)
                             (qualities-value ?hair hair-style)] ?h @false))))
 
-(define-func choose-beard (?h)
+(define-func (choose-beard ?h)
   (rng-stream shown-looks)
   (set-attr ?h beard-look (named-look (best-look beard-looks beard-words (beard-words-of ?h) ?h @false))))
 
 ; Every look ?h does not have yet; his ancestry, sex, age and what others see of him are settled.
-(define-func choose-looks (?h)
+(define-func (choose-looks ?h)
   (rng-stream shown-looks)
   (qualities-value (attr ?h hair) hair-color): ?color
   (bind ?with-skin k-no-look)
@@ -117,7 +117,7 @@
 
 ; (person-looks ?h) - all the renderer builds ?h from: his sex, the names of his skin, eyes, hair, hair colour,
 ; beard and lashes, "none" for nothing, how his lashes grow, the numbers of his face, body and hands, and the articles he wears.
-(define-func /person-looks person-looks (?h)
+(define-func /person-looks (person-looks ?h)
   [(flip (eq (attr ?h gender) female) "female" "male")
    (attr ?h skin-look)
    (attr ?h eye-look)
@@ -132,7 +132,7 @@
    (attr-values ?h wear)])
 
 ; Whoever is designed with a skin and no ancestry has one the skin suits, his own when it does.
-(define-func take-ancestry-of-skin (?h)
+(define-func (take-ancestry-of-skin ?h)
   (attr ?h skin-look): ?skin
   (bind ?suits @nothing)
   (if (substantial ?skin)
@@ -145,7 +145,7 @@
         (then (set-attr ?h ancestry ?suits))))))
 
 ; ?h's descriptor ?attr, of ?feature, with every word ?look is called.
-(define-func take-words (?h ?attr ?feature ?words-table ?look)
+(define-func (take-words ?h ?attr ?feature ?words-table ?look)
   (if (substantial ?look)
     (then
       (look-says ?words-table ?look): ?says
@@ -156,7 +156,7 @@
               (refine-qualities (attr ?h ?attr) (compose-qualities ?feature ?word)))))))))
 
 ; The looks ?character designs ?h with, said of him as others see them.
-(define-func name-looks (?h ?character)
+(define-func (name-looks ?h ?character)
   (take-words ?h hair head-hair hair-words (given ?character hair-look @nothing))
   (take-words ?h hair head-hair hair-color-words (given ?character hair-color-look @nothing))
   (take-words ?h eyes eye eye-words (given ?character eye-look @nothing))

@@ -24,7 +24,7 @@
 
 ; (no-bed-to-be-had ?sleepy) - @self has no home to sleep in, or has failed to get to it, or to a bed in it,
 ; since he grew sleepy (?sleepy).
-(define-func no-bed-to-be-had (?sleepy)
+(define-func (no-bed-to-be-had ?sleepy)
   (or (none {@self home ?})
       (any-happened-since (every {@self go-to-bed|enter-building (any {@self home ?}).target /fail /past}) ?sleepy)))
 

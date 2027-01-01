@@ -42,7 +42,7 @@
 
 ; (took-leave ?talk ?part) - ?talk's log holds a leave-taking @self said in it since he took his part
 ; ?part in it.
-(define-func took-leave (?talk ?part)
+(define-func (took-leave ?talk ?part)
   (bind ?took @false)
   (for-each ?line (bb-public-read-keys ?talk bbk-line)
     (if (and (eq ?line.subject @self)
@@ -52,15 +52,15 @@
   ?took)
 
 ; (leave-taking-line ?msg) - ?msg takes leave of a talk, in any of the ways a man does.
-(define-func leave-taking-line (?msg)
+(define-func (leave-taking-line ?msg)
   (matches ?msg (formulaic leave-taking ?..)))
 
 ; (farewell-line ?msg) - ?msg is a goodbye: a leave-taking, or a goodbye bid back to one.
-(define-func farewell-line (?msg)
+(define-func (farewell-line ?msg)
   (or (leave-taking-line ?msg) (matches ?msg (formulaic farewell-response))))
 
 ; (sees-nobody-in ?talk) - @self sees no other participant of ?talk he believes conscious.
-(define-func sees-nobody-in (?talk)
+(define-func (sees-nobody-in ?talk)
   (bind ?nobody @true)
   (for-each ?participant (talk-participants ?talk)
     (if (and (neq ?participant @self) (sees-conscious ?participant))
@@ -68,7 +68,7 @@
   ?nobody)
 
 ; (sees-conscious ?man) - @self sees ?man, and does not believe him asleep or unconscious.
-(define-func sees-conscious (?man)
+(define-func (sees-conscious ?man)
   (and (eq (visible ?man) @true)
        (unsubstantial (any <asleep ?man>))
        (unsubstantial (any <unconscious ?man>))))

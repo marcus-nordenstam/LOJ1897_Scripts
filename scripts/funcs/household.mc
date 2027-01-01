@@ -9,7 +9,7 @@
 ; ----------------------------------------------------------------------------
 
 ; (household-of ?person) - the household whose board holds ?person, or @nothing.
-(define-func household-of (?person)
+(define-func (household-of ?person)
   (bind ?household @nothing)
   (for-each ?one (bb-public-every ? bbk-member ?person)
     (bind ?household ?one)
@@ -17,7 +17,7 @@
   ?household)
 
 ; (household-at ?unit) - the household of the home ?unit, or @nothing.
-(define-func household-at (?unit)
+(define-func (household-at ?unit)
   (bind ?household @nothing)
   (for-each ?one (bb-public-every ? bbk-home ?unit)
     (bind ?household ?one)
@@ -26,7 +26,7 @@
 
 ; (join-home-household ?unit ?role) - @self, who lives in ?unit, is a member of its household as
 ; ?role, or founds it as its head when it has none.
-(define-func join-home-household (?unit ?role)
+(define-func (join-home-household ?unit ?role)
   (bind ?jh-household (household-at ?unit))
   (bind ?jh-role ?role)
   (if (unsubstantial ?jh-household)
@@ -37,19 +37,19 @@
   (join-household ?jh-household ?jh-role))
 
 ; (join-household ?household ?role) - @self is a member of ?household, as ?role.
-(define-func join-household (?household ?role)
+(define-func (join-household ?household ?role)
   (bind ?membership (begin-belief {@self member-of ?household}))
   (bb-public-write-rec ?household bbk-member @self /(owner ?membership) /(role ?role) /(claim (cook-claim-of ?role))))
 
 ; (leave-household ?household) - @self is a member of ?household no more, nor its cook.
-(define-func leave-household (?household)
+(define-func (leave-household ?household)
   (if (eq (bb-public-read ?household bbk-cook) @self)
       (then (bb-public-clear ?household bbk-cook)))
   (end-belief {@self member-of ?household}))
 
 ; (cook-claim-of ?role) - @self's claim, as ?role, to cook for his household: what he knows of
 ; himself, written on his record so every member reads the one number.
-(define-func cook-claim-of (?role)
+(define-func (cook-claim-of ?role)
   (bind ?cc-woman (substantial (any <a-woman @self>)))
   (cond (case (and ?cc-woman (eq ?role spouse)) k-cook-wife-claim)
         (case (and ?cc-woman (eq ?role child)) k-cook-daughter-claim)
@@ -60,7 +60,7 @@
 ; (take-home ?unit ?role) - @self comes to live in ?unit: he leaves his old home and its household,
 ; and joins ?unit's household as ?role (join-home-household). Every way a man comes to live
 ; somewhere after bring-up is this one func.
-(define-func take-home (?unit ?role)
+(define-func (take-home ?unit ?role)
   (household-of @self): ?th-old
   (if (substantial ?th-old)
       (then (leave-household ?th-old)))
@@ -70,7 +70,7 @@
 
 ; (found-household ?h) - ?h, at bring-up, joins his home's household - as spouse when he is
 ; betrothed to a man he knows lives there, else as lodger - or founds it as its head.
-(define-func found-household (?h)
+(define-func (found-household ?h)
   (enter-mind ?h)
   (bind ?fh-role lodger)
   (any /most-substantial {@self home @o}): ?fh-home
@@ -81,7 +81,7 @@
   (exit-mind))
 
 ; found-households - every founder joins or founds his home's household.
-(define-func found-households ()
+(define-func (found-households)
   (for-each ?h (env-entities human)
     (found-household ?h)))
 

@@ -111,7 +111,7 @@
 
 ; (react ?category ?pov ?actor ?patient ?act) - what @self feels, at ?pov, over the act ?act construed
 ; as ?category: every reactions row of the two.
-(define-func react (?category ?pov ?actor ?patient ?act)
+(define-func (react ?category ?pov ?actor ?patient ?act)
   (bind ?severity (act-severity ?act))
   (for-each-row reactions /(category ?row-category) /(pov ?row-pov) /(kind ?kind) /(focus ?role)
                           /(weight ?weight) /(course ?course) /(span ?span) /(by ?by)
@@ -335,7 +335,7 @@
 ; victim he bears no feeling moves him only through the friend who told him (friend-loss). What he
 ; feels for ?victim moves him toward ?actor (feel-toward-actor). A death he brought about himself moves
 ; nothing new: he felt it at the deed.
-(define-func feel-for-misfortune (?victim ?misfortune ?actor)
+(define-func (feel-for-misfortune ?victim ?misfortune ?actor)
   (bind ?care (stance-band ?victim care))
   (bind ?warmth (stance-band ?victim warmth))
   (bind ?esteem (stance-band ?victim esteem))
@@ -372,7 +372,7 @@
       (then (feel-toward-actor ?victim ?actor))))
 
 ; (killed-by-self ?victim) - @self killed ?victim: a kill of his on him among his crimes.
-(define-func killed-by-self (?victim)
+(define-func (killed-by-self ?victim)
   (bind ?killed @false)
   (for-each ?crime (crimes-done)
     (if (and (is-a ?crime.label kill) (eq ?crime.target ?victim))
@@ -381,7 +381,7 @@
 
 ; (death-misfortune ?misfortune) - the misfortune ?misfortune is a death: a condition dead, the act of
 ; dying or a killing.
-(define-func death-misfortune (?misfortune)
+(define-func (death-misfortune ?misfortune)
   (or (and (is-kind ?misfortune.target) (is-a ?misfortune.target dead))
       (is-a ?misfortune.label DIE)
       (is-a ?misfortune.label kill)))
@@ -390,7 +390,7 @@
 ; toward ?actor, who brought a misfortune on him: a grievance against the man who harmed one he
 ; grieves, anger at one who harmed a man he is sorry for, gratitude to the man who harmed one whose
 ; misfortune gladdened or relieved him.
-(define-func feel-toward-actor (?victim ?actor)
+(define-func (feel-toward-actor ?victim ?actor)
   (cond
     (case (substantial (any {@self emotion grief ?victim}))
       (feel anger ?actor k-grieved-anger-weight @true k-grieved-anger-hours @nothing @nothing @nothing))
@@ -403,7 +403,7 @@
 ; one he cares for or likes, whom he holds to have cared for ?victim: he is sorry for the friend, the
 ; more if he holds that he loved him, as a courtesy to him. Told by anyone else, or by one he holds
 ; to have felt nothing for ?victim, he feels nothing.
-(define-func friend-loss (?victim ?misfortune)
+(define-func (friend-loss ?victim ?misfortune)
   (bind ?teller (what-teller ?misfortune))
   (if (and (is-object ?teller)
            (neq ?teller ?victim)
@@ -430,13 +430,13 @@
 
 ; (could-tell ?patient ?act) - ?patient, the one ?act was done to, lives to tell of it: @self holds him
 ; not dead, and ?act did not kill him.
-(define-func could-tell (?patient ?act)
+(define-func (could-tell ?patient ?act)
   (and (is-object ?patient)
        (unsubstantial (any <dead ?patient>))
        (not (is-a ?act.label kill))))
 
 ; (felt-for ?patient) - how strongly @self feels a wrong done to ?patient; 1 when ?patient is no one.
-(define-func felt-for (?patient)
+(define-func (felt-for ?patient)
   (bind ?care (stance-band ?patient care))
   (any /most-substantial {@self compassion ?compassion=0.5})
   (cond
@@ -448,5 +448,5 @@
     (else (* k-stranger-felt-for ?compassion))))
 
 ; (kin-to ?person) - @self holds ?person of his blood.
-(define-func kin-to (?person)
+(define-func (kin-to ?person)
   (substantial (any {@self blood-kin ?person})))

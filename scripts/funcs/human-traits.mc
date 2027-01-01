@@ -108,7 +108,7 @@
 ; somewhat strong but still below the male centre. The remaining weight on the
 ; mean is what keeps population SD near sigma instead of collapsing generation
 ; over generation.
-(define-func trait-value (?trait ?mean ?sigma ?mother ?father)
+(define-func (trait-value ?trait ?mean ?sigma ?mother ?father)
   (tolerate (and (substantial ?mother) (substantial ?father))): ?has-parents
   (flip ?has-parents
         (clamp (+ (* k-trait-heritability (attr ?mother ?trait))
@@ -119,7 +119,7 @@
         (clamp (sample-gaussian ?mean ?sigma) 0.0 1.0)))
 
 ; A parent's value of a trait: the attr itself, or the kind of ?value-kind its descriptor holds.
-(define-func parent-trait (?parent ?trait ?value-kind)
+(define-func (parent-trait ?parent ?trait ?value-kind)
   (cond (case (substantial ?value-kind) (qualities-value (attr ?parent ?trait) ?value-kind))
         (else (attr ?parent ?trait))))
 
@@ -129,7 +129,7 @@
 ; pass on (@nothing for a kind attr). ?sampled is the caller's draw from that trait's
 ; own distribution table - the tables differ per trait, so the draw cannot be
 ; made here.
-(define-func inherit-trait (?trait ?value-kind ?sampled ?mother ?father)
+(define-func (inherit-trait ?trait ?value-kind ?sampled ?mother ?father)
   (tolerate (and (substantial ?mother) (substantial ?father))): ?has-parents
   (if ?has-parents
     (then
@@ -142,11 +142,11 @@
 
 ; The sex-conditioned population centre for one continuous trait, off its row.
 ; Most traits are not dimorphic and carry the same figure in both columns.
-(define-func sex-trait-mean (?gender ?mean-male ?mean-female)
+(define-func (sex-trait-mean ?gender ?mean-male ?mean-female)
   (flip (= ?gender male) ?mean-male ?mean-female))
 
 ; Write every continuous genetic trait onto ?h.
-(define-func seed-continuous-traits (?h ?gender ?mother ?father)
+(define-func (seed-continuous-traits ?h ?gender ?mother ?father)
   (for-each-row continuous-traits
       /(trait ?t) /(mean-male ?mm) /(mean-female ?mf) /(sigma ?sg)
     (sex-trait-mean ?gender ?mm ?mf): ?mean
@@ -160,7 +160,7 @@
 ; tendency survives the regression toward the mean; the two traits pushed differ
 ; per human, so population means stay put. The jitter spreads the forced
 ; standouts instead of piling them on the threshold.
-(define-func accentuate-traits (?h ?gender)
+(define-func (accentuate-traits ?h ?gender)
   (bind ?hi-trait @nothing)
   (bind ?hi-mean 0.0)
   (bind ?hi-dev -2.0)
@@ -190,7 +190,7 @@
 
 ; The school ?h is taught to write in: a child learns its mother's, anyone else the one
 ; its class buys.
-(define-func handwriting-school (?class ?mother)
+(define-func (handwriting-school ?class ?mother)
   (bind ?school @nothing)
   (if (substantial ?mother)
     (then
@@ -205,12 +205,12 @@
   ?school)
 
 ; One aspect of a hand: a bell-shaped draw about the middle of [?lo ?hi], clamped to it.
-(define-func deal-hand-aspect (?lo ?hi)
+(define-func (deal-hand-aspect ?lo ?hi)
   (clamp (sample-gaussian (* 0.5 (+ ?lo ?hi)) (* 0.25 (- ?hi ?lo))) ?lo ?hi))
 
 ; ?h's own hand: a leaf of its school no other human holds, and the aspects it is written
 ; with, dealt within the school's bounds.
-(define-func seed-handwriting (?h ?class ?mother)
+(define-func (seed-handwriting ?h ?class ?mother)
   (handwriting-school ?class ?mother): ?school
   (set-attr ?h handwriting (random-unheld-subkind ?school human handwriting))
   (for-each-row handwriting-aspect-bounds
@@ -230,7 +230,7 @@
 ; Write every singular kind-typed trait onto ?h. Each is drawn from its own
 ; distribution table; with parents the draw is one of three even chances against
 ; the parents' own values.
-(define-func seed-singular-traits (?h ?mother ?father)
+(define-func (seed-singular-traits ?h ?mother ?father)
   (set-attr ?h appearance
     (inherit-trait appearance @nothing (table-sample-weighted appearance-dist value weight)
                    ?mother ?father))
@@ -246,7 +246,7 @@
 ; THE genetic layer: everything a human inherits or is dealt at the moment it
 ; exists. The one call every creation path makes - founder and immigrant with
 ; unsubstantial parents, newborn with both.
-(define-func seed-human-genetics (?h ?gender ?mother ?father)
+(define-func (seed-human-genetics ?h ?gender ?mother ?father)
   (seed-singular-traits ?h ?mother ?father)
   (seed-build ?h ?gender ?mother ?father)
   (seed-looks ?h ?gender)
@@ -256,7 +256,7 @@
                                  (- 0.0 k-chronotype-max-hours) k-chronotype-max-hours)))
 
 ; The body at rest: the drives run-physiology advances from here.
-(define-func seed-human-vitals (?h)
+(define-func (seed-human-vitals ?h)
   (set-attr ?h adrenaline 0)
   (set-attr ?h fatigue 0)
   (set-attr ?h sleepiness 0)
@@ -268,7 +268,7 @@
   (set-attr ?h social-hunger 0))
 
 ; An NPC starts sober and unhooked; DRINK and PLAY-GAME move these from here.
-(define-func seed-npc-habits (?h)
+(define-func (seed-npc-habits ?h)
   (set-attr ?h intoxication 0)
   (set-attr ?h gambling-addiction 0))
 
@@ -296,7 +296,7 @@
 
 ; A full head of his hair's colour, cut and dressed as a man's or a woman's, and one nose in four
 ; worth noting.
-(define-func deal-features (?h ?gender)
+(define-func (deal-features ?h ?gender)
   (rng-stream features)
   (bind ?dressed (cond (case (eq ?gender male)
                              (compose-qualities head-hair full-head
@@ -311,7 +311,7 @@
 
 ; At birth a woman's face is clean and his features are dealt; a man is dealt a lasting lameness rarely,
 ; and every one his stride (looks.mc).
-(define-func seed-looks (?h ?gender)
+(define-func (seed-looks ?h ?gender)
   (rng-stream looks)
   (deal-features ?h ?gender)
   (if (eq ?gender female)

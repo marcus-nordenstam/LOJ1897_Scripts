@@ -67,13 +67,13 @@
 
 ; ?goods lie where a customer takes them himself, not behind the counter: those wait until the keeper
 ; has set them on it (tasks/serve-customer-task.mc).
-(define-func set-out-for-sale (?goods)
+(define-func (set-out-for-sale ?goods)
   (bind ?closed (closed-area (spatial ?goods space)))
   (or (unsubstantial ?closed) (not (within-space ?goods ?closed))))
 
 ; The room @self is in is a shop's, with a till in it and goods of ?kind - in its keeper's hand, while he
 ; is served.
-(define-func sold-here (?kind)
+(define-func (sold-here ?kind)
   (spatial @self space): ?room
   (bind ?till @nothing)
   (for-each ?pile (spatial ?room contents pile)

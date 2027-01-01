@@ -23,14 +23,14 @@
 ; (talked-out ?quiet-from ?obliger-heard) - the talk quiet from ?quiet-from (quiet-from,
 ; drivers/stay-in-talk-driver.mc) has fallen quiet, and the last a man who obliges @self was heard in it,
 ; ?obliger-heard (obliger-heard), is k-obliger-wait-minutes gone.
-(define-func talked-out (?quiet-from ?obliger-heard)
+(define-func (talked-out ?quiet-from ?obliger-heard)
   (and (fallen-quiet ?quiet-from)
        (or (unsubstantial ?obliger-heard)
            (>= (elapsed /seconds /float ?obliger-heard) (* 60.0 k-obliger-wait-minutes)))))
 
 ; (obliger-heard ?talk) - the last line in ?talk of another participant whose hail of @self obliges him
 ; and he took up there (took-up-in), or that man's part in it when it came after; @nothing for none.
-(define-func obliger-heard (?talk)
+(define-func (obliger-heard ?talk)
   (bind ?heard @nothing)
   (for-each ?participant (talk-participants ?talk)
     (if (and (neq ?participant @self)
@@ -44,7 +44,7 @@
 
 ; (last-heard-in ?talk ?participant) - the last line ?participant said in ?talk's log, or his part in it
 ; when he has said none since he took it.
-(define-func last-heard-in (?talk ?participant)
+(define-func (last-heard-in ?talk ?participant)
   (bind ?last (any /most-substantial {?talk participant ?participant}))
   (for-each ?line (bb-public-read-keys ?talk bbk-line)
     (if (and (eq ?line.subject ?participant) (happened-since ?line ?last))

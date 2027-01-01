@@ -92,7 +92,7 @@
         (effects (maintain-proposal {@self get ?glass}))))))
 
 ; The drink a glass holds, as @self knows it: the fluid it grips, or @nothing.
-(define-func glass-drink (?glass)
+(define-func (glass-drink ?glass)
   (bind ?drink @nothing)
   (for-each ?held (tolerate (spatial ?glass grip))
     (if (is-a ?held fluid)
@@ -100,12 +100,12 @@
   ?drink)
 
 ; The man whose hand holds the glass that grips ?fluid, or @nothing.
-(define-func what-drinker (?fluid)
+(define-func (what-drinker ?fluid)
   (bind ?glass (tolerate (spatial ?fluid gripped-by)))
   (flip (substantial ?glass) (tolerate (spatial ?glass held-by)) @nothing))
 
 ; The glass ?hand grips, or @nothing.
-(define-func glass-in-hand (?hand)
+(define-func (glass-in-hand ?hand)
   (bind ?held @nothing)
   (for-each ?thing (tolerate (spatial ?hand grip))
     (if (is-a ?thing drinking-glass)
@@ -113,36 +113,36 @@
   ?held)
 
 ; The glass ?who holds, or @nothing.
-(define-func held-glass (?who)
+(define-func (held-glass ?who)
   (bind ?held (glass-in-hand (spatial ?who right-hand)))
   (flip (substantial ?held) ?held (glass-in-hand (spatial ?who left-hand))))
 
 ; The last drink @self drank, the word none when he remembers none.
-(define-func last-drink ()
+(define-func (last-drink)
   (bind ?drink (last-of <{@self DRINK ? /succ /ever}>:@o))
   (flip (is-belief ?drink) ?drink none))
 
 ; (out-for-drink ?last-drink) - whether what @self wants since ?last-drink, the last he had when he began to
 ; want one, still takes him out: he has had none since, or is out drinking. Called away with a drink in
 ; him, he has had his outing.
-(define-func out-for-drink (?last-drink)
+(define-func (out-for-drink ?last-drink)
   (bind ?latest (last-drink))
   (cond (case (substantial (any {@self go-drink ?})) @true)
         (case (and (is-belief ?latest) (is-belief ?last-drink)) (eq ?latest ?last-drink))
         (else (not (is-belief ?latest)))))
 
 ; (drinking) - @self is out drinking and has his drink, or has had one: no crowd turns him out.
-(define-func drinking ()
+(define-func (drinking)
   (bind ?go-drink (any {@self go-drink ?}))
   (and (is-belief ?go-drink)
        (or (substantial (held-glass @self)) (> (session-drink-count ?go-drink) 0))))
 
 ; The drinks of a session.
-(define-func session-drink-count (?session)
+(define-func (session-drink-count ?session)
   (count (every {@self DRINK ? /succ /(caused-by ?session)})))
 
 (define-const k-craving-drink-pull 3.0)
 
-(define-func drink-appeal (?drink-kind)
+(define-func (drink-appeal ?drink-kind)
   (* (+ k-drink-appeal-floor (+ 1.0 (stance ?drink-kind warmth)))
      (flip (and {@self craving alcohol} (is-a ?drink-kind alcoholic-drink)) k-craving-drink-pull 1.0)))

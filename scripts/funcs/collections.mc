@@ -9,14 +9,14 @@
 
 ; (pile-add ?pile ?count): the one write of a pile's count - ?count units onto it, or off it
 ; when negative. A pile never goes below empty.
-(define-func pile-add (?pile ?count)
+(define-func (pile-add ?pile ?count)
   (+ (attr ?pile count) ?count): ?total
   (check (>= ?total 0))
   (set-attr ?pile count ?total))
 
 ; (coin-pile-in-hand ?who): a coin pile ?who BELIEVES he holds in a hand, or @nothing. His
 ; carrying-cash-pile is stowed about him, never in a hand.
-(define-func coin-pile-in-hand (?who)
+(define-func (coin-pile-in-hand ?who)
   (bind ?in-hand @nothing)
   (for-each ?cand (spatial ?who hold)
     (if (and (is-a ?cand pile)
@@ -29,7 +29,7 @@
 ; (held-pile-count ?who ?kind): the loaf-count ?who BELIEVES it carries in the ?kind
 ; pile (0 if none) - belief-honest (no /env), so it is legal in a (when). Reading
 ; one's OWN hand is not telepathy; the perceived {pile count N} is it.
-(define-func held-pile-count (?who ?kind)
+(define-func (held-pile-count ?who ?kind)
   (bind ?pile 0)
   (for-each ?cand (spatial ?who hold pile)
     (if {?cand content-kind ?kind}
@@ -39,7 +39,7 @@
 ; (believed-pile-count ?place ?kind): the loaf-count this MIND believes the ?kind pile
 ; at ?place holds (0 if it believes there is none) - per-mind and no-telepathy. Reads
 ; the believed contents (never /env) + the perceived {pile count N}.
-(define-func believed-pile-count (?place ?kind)
+(define-func (believed-pile-count ?place ?kind)
   (bind ?pile 0)
   (for-each ?cand (spatial ?place contents pile)
     (if {?cand content-kind ?kind}
@@ -48,14 +48,14 @@
 
 ; (provision-basket ?kitchen): how much food a cook still buys for the larder at ?kitchen - its
 ; shortfall to the larder target, no more than he can carry, less what he already holds.
-(define-func provision-basket (?kitchen)
+(define-func (provision-basket ?kitchen)
   (- (min k-carry-cap (- k-larder-target (believed-pile-count ?kitchen food)))
      (held-pile-count @self food)))
 
 ; (believed-home-food-count ?home): the loaf-count this mind believes is in its home
 ; LARDER (the kitchen pile). The larder lives in the kitchen room, so it resolves the
 ; believed kitchen first (0 if the mind knows no kitchen).
-(define-func believed-home-food-count (?home)
+(define-func (believed-home-food-count ?home)
   (spatial ?home room kitchen): ?bhf-kitchen
   (flip ?bhf-kitchen (believed-pile-count ?bhf-kitchen food) 0))
 

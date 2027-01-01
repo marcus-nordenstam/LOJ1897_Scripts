@@ -14,14 +14,14 @@
 ; (crime-span ?crime) - the hour around the crime ?crime the links read: its interval, open while he is
 ; still doing it, widened by the margin his whereabouts are kept secret for
 ; (k-exposes-whereabouts-hours, classify-secret-crime.mc).
-(define-func crime-span (?crime)
+(define-func (crime-span ?crime)
   (bind ?margin (seconds k-exposes-whereabouts-hours h))
   (interval (- (start-time ?crime) ?margin)
             (flip (eq (end-time ?crime) @ongoing) @nothing (+ (end-time ?crime) ?margin))))
 
 ; (link-opportunity ?who ?crime) - ?who holds @self at the crime ?crime's spot in its hour, and no habit
 ; of his takes him there then.
-(define-func link-opportunity (?who ?crime)
+(define-func (link-opportunity ?who ?crime)
   (bind ?place (place-of ?crime))
   (bind ?span (crime-span ?crime))
   (bind ?habitual @false)
@@ -32,7 +32,7 @@
 
 ; (link-motive ?who ?crime) - ?who holds a state of @self's toward the crime ?crime's victim that
 ; would make him want it done (motive-state).
-(define-func link-motive (?who ?crime)
+(define-func (link-motive ?who ?crime)
   (bind ?victim ?crime.target)
   (bind ?held @false)
   (if (is-object ?victim)
@@ -44,13 +44,13 @@
 ; the other harmed: a stance against him, a debt, a bond closer than knowing him. Knowing a man, and a
 ; stance toward him that is no stance against him, are no reason to harm him: they are what a shaded
 ; answer claims (shade-stance, funcs/lies.mc).
-(define-func motive-state (?fact)
+(define-func (motive-state ?fact)
   (and (not (is-act ?fact))
        (neq ?fact.label acquaintance)
        (or (negative-stance ?fact.label) (not (stance-label ?fact.label)))))
 
 ; (stance-label ?label) - ?label is a stance, a signal verb of any sign.
-(define-func stance-label (?label)
+(define-func (stance-label ?label)
   (bind ?stance @false)
   (for-each-row signal-verbs /(neg0 ?neg0) /(neg1 ?neg1) /(pos0 ?pos0) /(pos1 ?pos1) /(pos2 ?pos2)
     (if (or (eq ?label ?neg0) (eq ?label ?neg1) (eq ?label ?pos0) (eq ?label ?pos1) (eq ?label ?pos2))
@@ -60,7 +60,7 @@
 ; (link-means ?who ?crime) - ?who holds a thing @self owns tied both to him - a content relation of his with the
 ; thing its target: he owns it, put it, carried it - and to the crime ?crime (tied-to-crime). Either half
 ; alone is nothing: a knife that made the wound is no man's until he is known to own it.
-(define-func link-means (?who ?crime)
+(define-func (link-means ?who ?crime)
   (bind ?held @false)
   (for-each ?owned (every <owns @self ?>:@o)
     (bind ?thing ?owned.target)
@@ -72,7 +72,7 @@
 ; (tied-to-crime ?who ?thing ?crime) - ?who holds the thing ?thing tied to the crime ?crime: at its spot
 ; in its hour, found at its spot after it where @self left it then (left-there) - a find told with no
 ; time, before the line, may be after it - or the thing that made the wound on its victim.
-(define-func tied-to-crime (?who ?thing ?crime)
+(define-func (tied-to-crime ?who ?thing ?crime)
   (bind ?place (place-of ?crime))
   (bind ?span (crime-span ?crime))
   (bind ?tied (and (is-object ?place)
@@ -90,7 +90,7 @@
 ; man who holds that thing tied to the crime - "this knife is yours" after "this knife made the wound"
 ; (Marcus 2026-12-03, ruling 4 (i)). His own claim of it is no link until it is conceded. @nothing for
 ; none.
-(define-func link-completed (?belief ?listener)
+(define-func (link-completed ?belief ?listener)
   (bind ?thing ?belief.target)
   (bind ?completed @nothing)
   (if (and (is-object ?listener) (is-object ?belief.subject) (eq ?belief.subject @self) (is-object ?thing)
@@ -102,14 +102,14 @@
 ; (link-share ?belief ?listener) - what ?listener taking in ?belief costs @self in the link it completes
 ; to a crime of his (link-completed): the share of that crime's exposure one of the k-crime-links links
 ; carries; nothing when it completes none.
-(define-func link-share (?belief ?listener)
+(define-func (link-share ?belief ?listener)
   (bind ?crime (link-completed ?belief ?listener))
   (cond (case (substantial ?crime) (/ (crime-exposure ?crime ?listener) k-crime-links))
         (else 0.0)))
 
 ; (crime-behind ?belief ?audience) - the crime telling the belief ?belief costs @self for: the one it is
 ; kept for (crime-root), else one it completes a link to for one of those ?audience reaches.
-(define-func crime-behind (?belief ?audience)
+(define-func (crime-behind ?belief ?audience)
   (bind ?crime (crime-root ?belief))
   (if (unsubstantial ?crime)
       (then (for-each ?listener (hearers-of ?audience)
@@ -119,7 +119,7 @@
 
 ; (left-there ?thing ?place ?span) - @self's own memory has him put the thing ?thing down at ?place in
 ; ?span, and no act of his on it since: where it was found after is where he left it.
-(define-func left-there (?thing ?place ?span)
+(define-func (left-there ?thing ?place ?span)
   (bind ?put (any /most-substantial {@self put ?thing ? /(at ?place) /(during ?span) /ever}))
   (bind ?left (is-belief ?put))
   (if ?left
@@ -129,7 +129,7 @@
   ?left)
 
 ; (link-broken-story ?who) - a lie @self told ?who that ?who can contradict.
-(define-func link-broken-story (?who)
+(define-func (link-broken-story ?who)
   (bind ?broken @false)
   (for-each ?belief (lies-told ?who)
     (bind ?line (lied-to ?belief ?who))
@@ -140,7 +140,7 @@
   ?broken)
 
 ; (links-known ?who ?crime) - how many of the four links to the crime ?crime @self takes ?who to hold.
-(define-func links-known (?who ?crime)
+(define-func (links-known ?who ?crime)
   (+ (flip (link-motive ?who ?crime) 1 0)
      (flip (link-means ?who ?crime) 1 0)
      (flip (link-opportunity ?who ?crime) 1 0)
@@ -151,7 +151,7 @@
 ; victim (the act, or what he holds of him: motive) or the crime's spot, or what it asks or says is of
 ; him there or in the crime's hour (opportunity), of a thing of his (means), or of a place a lie he told
 ; its speaker put him (a broken story). A greeting, or a question of anything else, presses nothing.
-(define-func pressed-by (?line ?crime)
+(define-func (pressed-by ?line ?crime)
   (bind ?msg ?line.target)
   (bind ?speaker ?line.subject)
   (bind ?place (place-of ?crime))
@@ -164,7 +164,7 @@
 
 ; (line-content-relations ?line) - what the line ?line asks or says, as content relations: a question's search (as-content-relation),
 ; else the content relation it asks after (asked-in); a statement's claims as @self took them in (told-claims).
-(define-func line-content-relations (?line)
+(define-func (line-content-relations ?line)
   (bind ?msg ?line.target)
   (cond
     (case (matches ?msg (qs ?..))
@@ -179,7 +179,7 @@
 ; and its descriptions say of what they name (described-content-relations: "your knife" says it is his): the
 ; beliefs they were adopted as, else, for a claim he held false and so holds no belief of
 ; (hold-false, funcs/speech.mc), the fact as he takes its speaker to know it by the line (set-heard).
-(define-func told-claims (?line)
+(define-func (told-claims ?line)
   (bind ?claims [])
   (bind ?labels [])
   (for-each ?content-relation (concat (said-content-relations ?line.target) (described-content-relations ?line.target))
@@ -195,7 +195,7 @@
 
 ; (known-by-line ?line ?label) - the facts under ?label @self takes the speaker of the heard line ?line
 ; to know by it.
-(define-func known-by-line (?line ?label)
+(define-func (known-by-line ?line ?label)
   (bind ?speaker ?line.subject)
   (bind ?known [])
   (if (is-object ?speaker)
@@ -205,7 +205,7 @@
 
 ; (pressing-content-relation ?content-relation ?crime ?speaker) - the content relation ?content-relation is of @self at the crime ?crime's spot or
 ; in its hour, of a thing he owns, or at a place a lie he told ?speaker put him.
-(define-func pressing-content-relation (?content-relation ?crime ?speaker)
+(define-func (pressing-content-relation ?content-relation ?crime ?speaker)
   (bind ?at (flip (is-object (place-of ?content-relation)) (place-of ?content-relation) @nothing))
   (bind ?pressing (and (is-object ?content-relation.subject) (eq ?content-relation.subject @self)
                        (or (and (is-object ?at) (same-place ?at (place-of ?crime)))
@@ -217,7 +217,7 @@
   ?pressing)
 
 ; (lied-at ?place ?who) - a lie @self told ?who put him at ?place.
-(define-func lied-at (?place ?who)
+(define-func (lied-at ?place ?who)
   (bind ?put @false)
   (for-each ?belief (lies-told ?who)
     (bind ?told (lied-to ?belief ?who))

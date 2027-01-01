@@ -28,20 +28,20 @@
 
 ; (wonder-true-name ?man) - @self, knowing ?man by his face, holds his name only at maybe: another
 ; man's face contests it (R12), and he wonders which name is his.
-(define-func wonder-true-name (?man)
+(define-func (wonder-true-name ?man)
   (if (and (not (reported ?man)) (not (wondered-ever ?man)))
       (then (begin-belief {@self wonder {?man name ?}}))))
 
 ; (identity-settled ?wonder) - ?wonder asked which man one is, and he is known by more than lines now -
 ; reconciled into one seen.
-(define-func identity-settled (?wonder)
+(define-func (identity-settled ?wonder)
   (bind ?asked ?wonder.target)
   (if (is-object ?asked)
       (then (not (reported ?asked)))
       (else @false)))
 
 ; (end-settled-wonders) - every wonder @self holds of which man one is that needs no answer now ends.
-(define-func end-settled-wonders ()
+(define-func (end-settled-wonders)
   (for-each ?wonder (every {@self wonder ?})
     (if (identity-settled ?wonder)
         (then (end-belief ?wonder)))))

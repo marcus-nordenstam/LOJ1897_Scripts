@@ -2,7 +2,7 @@
 ; audience would not hear it, or that waits behind a hail of his own, it keeps everyone else silent.
 ; Judged as an intent to say a line begins, and every half minute while it stands.
 
-(define-func holds-turn-idle (?board)
+(define-func (holds-turn-idle ?board)
   (bind ?idle @false)
   (for-each ?intent (every <intends-to-say @self ? ?>:@o)
     (bind ?act ?intent.target)
@@ -12,7 +12,7 @@
         (then (bind ?idle @true) (break))))
   ?idle)
 
-(define-func turn-held-idle ()
+(define-func (turn-held-idle)
   (bind ?held @nothing)
   (for-each ?board (bb-public-every ? bbk-turn @self)
     (if (holds-turn-idle ?board) (then (bind ?held ?board) (break))))

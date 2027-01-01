@@ -7,7 +7,7 @@
 ; no gambling.
 ; ----------------------------------------------------------------------------
 
-(define-func gamble-urge-value (?industriousness ?gambling-addiction)
+(define-func (gamble-urge-value ?industriousness ?gambling-addiction)
   (* 10.0 (* (- 1.0 ?industriousness)
              (+ 2.0 (* 22.0 ?gambling-addiction))
              (min (* (days-since-last-float <{@self PLAY-GAME /succ /ever}>:@o) 0.04) 1.0))))

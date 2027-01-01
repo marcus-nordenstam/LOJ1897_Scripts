@@ -14,7 +14,7 @@
 
 ; ?guest is invited by ?host to the wedding ?host holds at ?house today, and owes his attendance: the
 ; wedding as he holds it.
-(define-func wedding-invite (?guest ?host ?house)
+(define-func (wedding-invite ?guest ?host ?house)
   (enter-mind ?guest)
   (observe ?host): ?wi-host
   (o /invent wedding): ?wi-wedding
@@ -26,7 +26,7 @@
   (begin-belief {@self obligation {@self attend ?wi-wedding} ?wi-host})
   (exit-mind))
 
-(define-func wedding-startup ()
+(define-func (wedding-startup)
   (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?house
@@ -49,13 +49,13 @@
   (talk-wonder-life-aim ?caller ?asked))
 
 ; (wedding-stayed ?guest) - ?guest attended the wedding and never left it.
-(define-func wedding-stayed (?guest)
+(define-func (wedding-stayed ?guest)
   (and (> (acts ?guest attend started) 0)
        (= (+ (acts ?guest attend fail) (acts ?guest attend interrupted)) 0)))
 
 ; (wedding-hailed-attending ?caller) - ?caller's hail was taken up while he attended: his attendance
 ; still runs, or ended after the hail did.
-(define-func wedding-hailed-attending (?caller)
+(define-func (wedding-hailed-attending ?caller)
   (enter-mind ?caller)
   (bind ?hail (any /most-substantial {@self hail ? /succ /ever}))
   (bind ?attend (any /most-substantial {@self attend ? /ever}))
@@ -67,7 +67,7 @@
 
 ; The laws: one walked over to the other, a hail between them was taken up while its hailer attended,
 ; the caller had his answer, and neither left the wedding.
-(define-func wedding-validate ()
+(define-func (wedding-validate)
   (setup-cast caller): ?caller
   (setup-cast asked): ?asked
   (expect (> (+ (acts ?caller go-to started) (acts ?asked go-to started)) 0)

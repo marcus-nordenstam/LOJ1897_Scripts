@@ -7,7 +7,7 @@
 
 ; How readily @self takes ?suitor as a lover: the pull towards them (none when he holds no
 ; belief of one), or the stray in their own character, whichever is the greater.
-(define-func lover-acceptance (?suitor)
+(define-func (lover-acceptance ?suitor)
   (any /most-substantial {@self infidelity-disposition ?infidelity-disposition=0.0})
   (prob {@self fancy-feeling ?suitor}): ?pull
   (max (flip (substantial ?pull) ?pull 0.0) ?infidelity-disposition))

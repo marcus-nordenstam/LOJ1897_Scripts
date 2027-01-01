@@ -75,7 +75,7 @@
     (set-outcome ?STOCKTAKE /succ)))
 
 ; Where goods of ?kind are put out in ?front: a free spot on its shop shelves, else the room itself.
-(define-func shelf-spot (?kind ?front)
+(define-func (shelf-spot ?kind ?front)
   (bind ?spot @fail)
   (for-each ?shelves (spatial ?front contents shop-shelves /env)
     (bind ?spot (find-spot ?kind /(on-top-of ?shelves) /env))
@@ -84,7 +84,7 @@
 
 ; The room of ?shop it sells in: its front-shop, else the room its customers come into from the street,
 ; neither its back office nor a hall; @nothing when no such room has a street door.
-(define-func shop-front (?shop)
+(define-func (shop-front ?shop)
   (bind ?front (head (spatial ?shop rooms front-shop /env)))
   (for-each ?room (spatial ?shop rooms /env)
     (if (not (or (substantial ?front) (has-flag ?room private-space) (is-a ?room circulation-room)))

@@ -5,7 +5,7 @@
 ; named here and calls it once as the corpus loads, before any other table, func or rule is read, so
 ; a rule naming a stance dim is checked against the dims it gives and a (weekly ..) reads its days.
 ; ----------------------------------------------------------------------------
-(define-func /configure configure-engine ()
+(define-func /configure (configure-engine)
   (configure-appraisal signal-dim signal-verbs salience-tuning identity-driver stance-stiffness)
   (configure-calendar weekdays months)
   (configure-day-parts day-parts)

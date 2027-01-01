@@ -61,22 +61,22 @@
 ; The inhibition of a man not yet judged for it: the population's mean.
 (define-const k-mean-inhibition 0.5)
 
-(define-func /act-utility act-utility (?act)
+(define-func /act-utility (act-utility ?act)
   (if (and (construed-as ?act chat-act) (grieving))
       (then (- 0.0 (* k-grief-chat-spans k-band-value-span)))
       (else (+ (act-kind-utility ?act) (act-involves-utility ?act)))))
 
-(define-func /act-cost act-cost (?act)
+(define-func /act-cost (act-cost ?act)
   (impropriety ?act.label))
 
-(define-func /act-effort act-effort (?act)
+(define-func /act-effort (act-effort ?act)
   (bind ?place (act-place ?act))
   (cond (case (is-object ?place) (* (walk-effort ?place) (effort-weight)))
         (else 0.0)))
 
 ; (effort-weight) - how heavily an effort weighs on @self now: more for each band of strain, less the
 ; more industrious he is.
-(define-func effort-weight ()
+(define-func (effort-weight)
   (any /most-substantial {@self industriousness ?industriousness=0.5})
   (* (+ 1.0 (* k-strain-effort-per-band (strain-bands)))
      (- 1.0 (* k-industry-effort-pull (trait-pull ?industriousness)))))
@@ -84,7 +84,7 @@
 ; (act-place ?act) - where ?act takes @self: what a walk ends at, else its target when that is a
 ; building, a unit or a space, else the whereabouts of the man it is done to or addressed to - its
 ; target, else its auxiliary; @nothing when none.
-(define-func act-place (?act)
+(define-func (act-place ?act)
   (cond (case (and (eq ?act.label go-to) (is-object ?act.target)) ?act.target)
         (case (and (is-object ?act.target)
                    (or (is-a ?act.target building) (is-a ?act.target unit) (is-a ?act.target space)))
@@ -96,7 +96,7 @@
 ; (whereabouts ?man) - where @self believes ?man is, as he would look for him (tasks/find-person-task.mc):
 ; the man himself where @self can place him, else the premises he last saw him in, else his home;
 ; @nothing when he knows none of these.
-(define-func whereabouts (?man)
+(define-func (whereabouts ?man)
   (bind ?wb-seen (place-holding (tolerate (spatial ?man space /most-recent-memory))))
   (bind ?wb-home (any /most-substantial {?man home ?}))
   (cond (case (substantial (tolerate (spatial ?man space))) ?man)
@@ -106,20 +106,20 @@
 
 ; (walk-effort ?dest) - the effort of walking from where @self stands to ?dest, nothing where he does
 ; not know where that is.
-(define-func walk-effort (?dest)
+(define-func (walk-effort ?dest)
   (bind ?metres (tolerate (distance @self ?dest)))
   (flip (unknown ?metres) 0.0 (* k-walk-effort-per-metre ?metres)))
 
 ; (impropriety ?label) - what doing an act of ?label here costs @self: how unfitting it is here
 ; (tables/propriety.mc), times how far his inhibition holds him back.
-(define-func impropriety (?label)
+(define-func (impropriety ?label)
   (cond (case (not (table-match propriety act ?label)) 0.0)
         (else (any /most-substantial {@self inhibition ?inhibition=k-mean-inhibition})
               (* k-propriety-spans k-band-value-span (unfitting ?label) ?inhibition))))
 
 ; (unfitting ?label) - how unfitting an act of ?label is where @self is now: the worst row a setting
 ; here matches, else the act's `_` row.
-(define-func unfitting (?label)
+(define-func (unfitting ?label)
   (bind ?building (spatial @self building))
   (bind ?occasion (occasion-held-here-today))
   (bind ?worst (max (setting-unfitting ?label (flip (is-object ?building) (kind ?building) @nothing))
@@ -130,7 +130,7 @@
 
 ; (setting-unfitting ?label ?setting) - the worst row of ?label naming ?setting, or a kind it is a kind
 ; of; -1.0 when none does or ?setting is absent.
-(define-func setting-unfitting (?label ?setting)
+(define-func (setting-unfitting ?label ?setting)
   (bind ?worst -1.0)
   (if (substantial ?setting)
       (then
@@ -141,13 +141,13 @@
 
 ; (setting-is ?setting ?row-setting) - the setting ?setting is the one a row names: a kind of its kind, or
 ; the same word.
-(define-func setting-is (?setting ?row-setting)
+(define-func (setting-is ?setting ?row-setting)
   (cond (case (and (is-kind ?setting) (is-kind ?row-setting)) (is-a ?setting ?row-setting))
         (case (or (is-kind ?setting) (is-kind ?row-setting)) @false)
         (else (eq ?setting ?row-setting))))
 
 ; (default-unfitting ?label) - the `_` row of ?label, 0.0 when it has none.
-(define-func default-unfitting (?label)
+(define-func (default-unfitting ?label)
   (bind ?default 0.0)
   (for-each-row propriety /(act ?row-act) /(setting ?row-setting) /(unfitting ?row-unfitting)
     (if (and (eq ?row-act ?label) (unsubstantial ?row-setting))
@@ -155,13 +155,13 @@
   ?default)
 
 ; (at-work) - @self stands in the workplace of an org he holds a job at.
-(define-func at-work ()
+(define-func (at-work)
   (bind ?building (spatial @self building))
   (and (is-object ?building) (works-at ?building)))
 
 ; (works-at ?place) - ?place, a building or a unit, is the workplace of an org @self holds a job at, or
 ; lies in it (a shop's unit in its building).
-(define-func works-at (?place)
+(define-func (works-at ?place)
   (bind ?works @false)
   (for-each ?held (every {@self job ?})
     (bind ?workplace (job-workplace ?held.target))
@@ -170,7 +170,7 @@
   ?works)
 
 ; (officer-in-talk) - someone in the talk @self is in holds, as he believes, an officer of the law's job.
-(define-func officer-in-talk ()
+(define-func (officer-in-talk)
   (bind ?talk (what-talk @self))
   (bind ?present @false)
   (if (substantial ?talk)
@@ -180,7 +180,7 @@
               (then (bind ?present @true) (break))))))
   ?present)
 
-(define-func act-kind-utility (?act)
+(define-func (act-kind-utility ?act)
   (* k-kind-band-utility (strain-bands)): ?strain
   (+ (cond (case (or (construed-as ?act social-act) (talk-approach ?act)) (social-act-utility)) (else 0.0))
      (cond (case (construed-as ?act toil-act) (toil-act-utility)) (else 0.0))
@@ -193,75 +193,75 @@
 
 ; (talk-approach ?act) - ?act is a walk up to a man to talk with him: as social as the talk it is for, so
 ; it never outbids the hail it prepares.
-(define-func talk-approach (?act)
+(define-func (talk-approach ?act)
   (and (eq ?act.label go-to) (eq ?act.auxiliary talk-distance)))
 
 ; A trait's pull, -1 at 0 through 1 at 1 (the population mean is 0.5).
-(define-func trait-pull (?trait)
+(define-func (trait-pull ?trait)
   (* 2.0 (- ?trait 0.5)))
 
 ; How far his leisure bands are from comfortable: strained 1, frayed 2; bored 1, restless 2;
 ; lonely 1, isolated 2, crowded -2 (company wanted, or too much of it).
-(define-func strain-bands ()
+(define-func (strain-bands)
   (cond (case {@self ease frayed} 2.0) (case {@self ease strained} 1.0) (else 0.0)))
 
-(define-func tedium-bands ()
+(define-func (tedium-bands)
   (cond (case {@self stimulation restless} 2.0) (case {@self stimulation bored} 1.0) (else 0.0)))
 
-(define-func company-bands ()
+(define-func (company-bands)
   (cond (case {@self company isolated} 2.0) (case {@self company lonely} 1.0)
         (case {@self company crowded} -2.0) (else 0.0)))
 
-(define-func social-act-utility ()
+(define-func (social-act-utility)
   (any /most-substantial {@self enthusiasm ?enthusiasm=0.5})
   (any /most-substantial {@self withdrawal ?withdrawal=0.5})
   (+ (* k-kind-disposition-utility (- ?enthusiasm ?withdrawal))
      (* k-kind-band-utility (company-bands))))
 
-(define-func toil-act-utility ()
+(define-func (toil-act-utility)
   (any /most-substantial {@self industriousness ?industriousness=0.5})
   (- (* k-kind-disposition-utility (trait-pull ?industriousness))
      (* k-kind-band-utility (strain-bands))))
 
-(define-func play-act-utility ()
+(define-func (play-act-utility)
   (any /most-substantial {@self openness ?openness=0.5})
   (any /most-substantial {@self enthusiasm ?enthusiasm=0.5})
   (+ (* k-kind-disposition-utility (trait-pull (* 0.5 (+ ?openness ?enthusiasm))))
      (* k-kind-band-utility (tedium-bands))))
 
-(define-func devotion-act-utility ()
+(define-func (devotion-act-utility)
   (any /most-substantial {@self devoutness ?devoutness=0.5})
   (* k-kind-disposition-utility (trait-pull ?devoutness)))
 
-(define-func enjoyed-act (?act)
+(define-func (enjoyed-act ?act)
   (construed-as ?act social-act play-act sensual-act rest-act devotion-act))
 
 ; (grieving) - @self feels grief for someone now.
-(define-func grieving ()
+(define-func (grieving)
   (> (sum-over ?e {@self emotion grief ?} (emotion-intensity ?e)) k-felt-floor))
 
-(define-func distressed ()
+(define-func (distressed)
   (> (sum-over ?e {@self emotion grief|distress|fear|shame|guilt ?} (emotion-intensity ?e)) k-felt-floor))
 
-(define-func act-involves-utility (?act)
+(define-func (act-involves-utility ?act)
   (bind ?sign (flip (act-against ?act) -1.0 1.0))
   (+ (named-utility ?act.target ?sign) (named-utility ?act.auxiliary ?sign)))
 
 ; (act-against ?act) - ?act is done against the one it names: its label, or the line a SAY says, is
 ; construed as a wrong done him (the wronging construals, ontology/concepts.mon).
-(define-func act-against (?act)
+(define-func (act-against ?act)
   (bind ?line (msg-construal ?act.target))
   (or (construed-against ?act)
       (and (is-kind ?line) (construed-against ?line))))
 
-(define-func construed-against (?x)
+(define-func (construed-against ?x)
   (construed-as ?x wrong-act harm-act slight-act appropriation-act coercion-act
                    abandonment-act betray-act expose-act threaten-act rivalrous-act
                    repudiation-act degrade-act))
 
 ; (named-utility ?named ?sign) - what one thing an act names is to @self: a person, a thing and the
 ; kind it is, a kind, or a talk by the others in it; nothing for himself or for a value.
-(define-func named-utility (?named ?sign)
+(define-func (named-utility ?named ?sign)
   (cond (case (is-kind ?named) (felt-utility ?named ?sign))
         (case (not (is-object ?named)) 0.0)
         (case (eq ?named @self) 0.0)
@@ -269,7 +269,7 @@
         (else (+ (felt-utility ?named ?sign) (felt-utility (kind ?named) ?sign)))))
 
 ; The mean of what the others in ?talk are to @self.
-(define-func talk-utility (?talk ?sign)
+(define-func (talk-utility ?talk ?sign)
   (bind ?sum 0.0)
   (bind ?count 0.0)
   (for-each ?participant (talk-participants ?talk)
@@ -278,6 +278,6 @@
               (bind ?count (+ ?count 1.0)))))
   (flip (> ?count 0.0) (/ ?sum ?count) 0.0))
 
-(define-func felt-utility (?x ?sign)
+(define-func (felt-utility ?x ?sign)
   (- (* ?sign (stance ?x warmth) k-warmth-utility)
      (* (stance ?x dread) k-dread-utility)))

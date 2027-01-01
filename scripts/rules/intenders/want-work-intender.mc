@@ -25,7 +25,7 @@
 ; not disgraced, and not rich enough to live without a wage unless his life-aim is wealth. The wealth leg reads as
 ; "needs work" for a seeker with no wealth belief yet (the inner (and ..) is false).
 ; Shared by the two job_search pre-commit cases (head to a known board / search for one).
-(define-func job-seeker (?w ?age)
+(define-func (job-seeker ?w ?age)
   (any /most-substantial {?w repute ?repute=@nothing})
   (and (>= ?age 16)
        (<= ?age 55)

@@ -12,7 +12,7 @@
 
 (include "talk.mc")
 
-(define-func shift-startup ()
+(define-func (shift-startup)
   (seed-property)
   (nth 0 (env-entities pub-building)): ?pub
   (what-bar-room ?pub): ?bar
@@ -38,7 +38,7 @@
 
 ; (shift-talk-with ?man ?other) - ?man knows a talk he and ?other took part in that was started within
 ; a shift.
-(define-func shift-talk-with (?man ?other)
+(define-func (shift-talk-with ?man ?other)
   (enter-mind ?man)
   (bind ?known (debug-to-mind ?other))
   (bind ?found @false)
@@ -54,7 +54,7 @@
   ?found)
 
 ; The laws every clock keeps.
-(define-func shift-validate ()
+(define-func (shift-validate)
   (setup-cast barman-a): ?barman-a
   (setup-cast barman-b): ?barman-b
   (setup-cast customer): ?customer

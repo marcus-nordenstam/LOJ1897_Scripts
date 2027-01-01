@@ -4,7 +4,7 @@
 ; default.
 ; ----------------------------------------------------------------------------
 
-(define-func /inline crime-scale ()
+(define-func /inline (crime-scale)
   (run-crime-scale k-crime-scale-default))
 
 ; The crime-scale where the run names none (funcs/crime-scale.mc).

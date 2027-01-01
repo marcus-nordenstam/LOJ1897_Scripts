@@ -113,23 +113,23 @@
                                                   {?supper held-on ?supper-held}) _}})))))))))
 
 ; (meal-utility ?meal) - what eating ?meal is worth to him, by its kind.
-(define-func /inline meal-utility (?meal)
+(define-func /inline (meal-utility ?meal)
   (switch (kind ?meal)
     (on breakfast 820)
     (on lunch     850)
     (else             780)))
 
 ; At the meal's place: in its building, or in its room for a meal taken in one.
-(define-func at-meal-place (?place)
+(define-func (at-meal-place ?place)
   (or (spatial @self building ?place) (spatial @self space ?place)))
 
 ; The room a meal at ?place is served from: a venue's bar-room, a home's kitchen.
-(define-func meal-larder-room (?place)
+(define-func (meal-larder-room ?place)
   (flip (eat-dining-out ?place) (spatial ?place room bar-room) (spatial ?place room kitchen)))
 
 ; The till a meal bought out at ?place is paid into, as @self knows it: the coin pile in its larder
 ; room that no hand holds; @nothing.
-(define-func meal-till (?place)
+(define-func (meal-till ?place)
   (bind ?till @nothing)
   (for-each ?pile (tolerate (spatial (meal-larder-room ?place) contents pile))
     (if (and (substantial (any <of-coin ?pile>)) (unknown (spatial ?pile gripped-by)))
@@ -137,12 +137,12 @@
   ?till)
 
 ; A meal bought out at ?place and not yet paid into its till by the eat task ?eat.
-(define-func meal-unpaid (?meal ?place ?eat)
+(define-func (meal-unpaid ?meal ?place ?eat)
   (and (eat-dining-out ?place)
        (unsubstantial (any {@self PILE-TRANSFER ? ? /succ /(caused-by ?eat)}))))
 
 ; A food item (never a pile) in one of @self's hands, or @nothing.
-(define-func portion-in-hand ()
+(define-func (portion-in-hand)
   (bind ?portion @nothing)
   (for-each ?hand [(spatial @self right-hand) (spatial @self left-hand)]
     (for-each ?held (tolerate (spatial ?hand grip))
@@ -152,7 +152,7 @@
 
 ; The portion @self has for ?meal at ?place: the one in his hand, or at lunch away from home the one
 ; he carried there; @nothing.
-(define-func meal-portion (?meal ?place)
+(define-func (meal-portion ?meal ?place)
   (bind ?held (portion-in-hand))
   (cond (case (substantial ?held) ?held)
         (case (and (is-a ?meal lunch) (unsubstantial (any {@self home ?place}))) (stowed-portion))
@@ -160,13 +160,13 @@
 
 ; A meal is to be had at ?place: a portion to hand - his own, or a lunch to take - or a larder room
 ; there to serve one from.
-(define-func meal-to-be-had (?meal ?place)
+(define-func (meal-to-be-had ?meal ?place)
   (or (substantial (meal-portion ?meal ?place))
       (packs-lunch ?meal)
       (substantial (meal-larder-room ?place))))
 
 ; At breakfast a man with a job, carrying no lunch, serves himself one to take.
-(define-func packs-lunch (?meal)
+(define-func (packs-lunch ?meal)
   (and (is-a ?meal breakfast)
        (substantial (any {@self job ?}))
        (unsubstantial (stowed-portion))))
@@ -175,6 +175,6 @@
 (define-const k-bite-pace-minutes 5.0)
 
 ; (last-bite-of ?eat) - the last bite he ate at the meal ?eat, @nothing before the first.
-(define-func last-bite-of (?eat)
+(define-func (last-bite-of ?eat)
   (bind ?bite (any /most-substantial <last-ate @self ? ?>:@o))
   (flip (and (is-belief ?bite) (>= (start-time ?bite) (start-time ?eat))) ?bite @nothing))

@@ -43,7 +43,7 @@
   (record mature       middle-aged  mature       elderly)
   (record elderly      mature       elderly      elderly))
 
-(define-func refresh-age (?h)
+(define-func (refresh-age ?h)
   (age (attr ?h birth-date)): ?yrs
   (set-attr ?h age ?yrs)
   (bind ?band @nothing)
@@ -79,7 +79,7 @@
 ; arrival, and a birth.
 ; ----------------------------------------------------------------------------
 
-(define-func start-aging (?h)
+(define-func (start-aging ?h)
   (refresh-age ?h)
   ; A man first stamped past middle age has thinned through the years before this one.
   (thin-hair ?h (- (attr ?h age) (from-age middle-aged) 1))
@@ -93,13 +93,13 @@
 (define-const k-bald-chance-per-year 0.05)
 
 ; How much hair a year older: full may begin to thin, thinning may go.
-(define-func thinned-hair (?amount)
+(define-func (thinned-hair ?amount)
   (cond (case (and (eq ?amount full-head) (chance k-balding-chance-per-year)) balding)
         (case (and (eq ?amount balding) (chance k-bald-chance-per-year)) bald)
         (else ?amount)))
 
 ; A man's hair after ?years more of thinning; a woman's keeps.
-(define-func thin-hair (?h ?years)
+(define-func (thin-hair ?h ?years)
   (rng-stream looks)
   (if (eq (attr ?h gender) male)
       (then
@@ -114,7 +114,7 @@
               (choose-hair ?h))))))
 
 ; Facial hair of ?kind as he grows it: his head hair's colour, trimmed, bushy or waxed.
-(define-func grown-facial-hair (?h ?kind)
+(define-func (grown-facial-hair ?h ?kind)
   (rng-stream features)
   (cond (case (eq ?kind clean-shaven) (compose-qualities ?kind))
         (else (compose-qualities ?kind (qualities-value (attr ?h hair) hair-color)
@@ -122,7 +122,7 @@
 
 ; At each age stamp: a man's facial hair is chosen when he comes of age, from middle age his hair
 ; thins a year at a time, and his gait follows his years.
-(define-func age-looks (?h ?years)
+(define-func (age-looks ?h ?years)
   (rng-stream looks)
   (if (and (eq (attr ?h gender) male)
            (>= ?years (from-age young-adult))

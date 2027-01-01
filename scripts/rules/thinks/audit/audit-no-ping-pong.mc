@@ -6,7 +6,7 @@
 (define-const k-ping-pong-count 4)
 
 ; (begun-lately ?acts) - how many of the acts ?acts began within the last hour.
-(define-func begun-lately (?acts)
+(define-func (begun-lately ?acts)
   (bind ?lately 0)
   (for-each ?act ?acts
     (if (<= (seconds-between (time seconds) (start-time ?act)) k-talks-lately-seconds)
@@ -14,7 +14,7 @@
   ?lately)
 
 ; (hails-with-lately ?partner) - the hails between @self and ?partner begun within the last hour.
-(define-func hails-with-lately (?partner)
+(define-func (hails-with-lately ?partner)
   (bind ?now (time seconds))
   (bind ?since (- ?now (seconds k-talks-lately-seconds s)))
   (+ (begun-lately (every {@self hail ?partner /(during ?since ?now)}))

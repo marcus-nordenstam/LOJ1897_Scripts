@@ -23,7 +23,7 @@
 
 ; (meal-of-hour) - the kind of meal whose hours are on now, or not long over (household-meals); @nothing
 ; between meals.
-(define-func meal-of-hour ()
+(define-func (meal-of-hour)
   (bind ?moh-meal @nothing)
   (for-each-row household-meals /(meal ?moh-kind) /(held-on ?moh-held-on) /(tail ?moh-tail)
     (if (due ?moh-held-on 0 ?moh-tail)

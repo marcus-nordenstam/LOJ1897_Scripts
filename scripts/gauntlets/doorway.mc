@@ -7,7 +7,7 @@
 ; the doorway taught him. The funcs are written once here; doorway-jump.mc runs them.
 ; ----------------------------------------------------------------------------
 
-(define-func doorway-startup ()
+(define-func (doorway-startup)
   (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-nth-home ?town 0): ?resident-home
@@ -23,7 +23,7 @@
   (movement-stand-before-door ?watcher ?resident-home ?street)
   (initialize-minds))
 
-(define-func doorway-validate ()
+(define-func (doorway-validate)
   (setup-cast resident): ?resident
   (setup-cast watcher): ?watcher
   (enter-mind ?watcher)

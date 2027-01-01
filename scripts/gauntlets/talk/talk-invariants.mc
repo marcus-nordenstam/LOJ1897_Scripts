@@ -28,7 +28,7 @@
 (define-const k-inv-apart-m 100.0)
 
 ; (inv-apart-home) - the residential unit farthest from every man made so far.
-(define-func inv-apart-home ()
+(define-func (inv-apart-home)
   (bind ?apart @nothing)
   (bind ?apart-m 0.0)
   (for-each ?house (env-entities residential-building)
@@ -44,13 +44,13 @@
   ?apart)
 
 ; (inv-fray ?who) - ?who is worn to the bone: his strain is at its full, and he knows himself frayed.
-(define-func inv-fray (?who)
+(define-func (inv-fray ?who)
   (set-attr ?who strain 1.0)
   (enter-mind ?who)
   (emit-leisure-bands 1.0 (attr @self tedium) (attr @self social-hunger))
   (exit-mind))
 
-(define-func inv-startup ()
+(define-func (inv-startup)
   (seed-property)
   (talk-first-home): ?cross-home
   (make-human ?cross-home lower female): ?cross-a
@@ -135,7 +135,7 @@
 ; (inv-trying-since ?who ?other) - how many seconds ago ?who began trying to say something to ?other: his
 ; find-out of what ?other wants of life, which is what hails ?other (rules/tasks/find-out-task.mc); -1 when
 ; he never tried.
-(define-func inv-trying-since (?who ?other)
+(define-func (inv-trying-since ?who ?other)
   (enter-mind ?who)
   (bind ?since -1.0)
   (for-each ?find-out (every {@self find-out {(debug-to-mind ?other) life-aim ?} /ever})
@@ -145,7 +145,7 @@
 
 ; (inv-engaged-since ?who ?other) - how many seconds ago ?who first hailed ?other or took up a hail of
 ; ?other's; -1 when he never did.
-(define-func inv-engaged-since (?who ?other)
+(define-func (inv-engaged-since ?who ?other)
   (enter-mind ?who)
   (bind ?his-other (debug-to-mind ?other))
   (bind ?since -1.0)
@@ -159,19 +159,19 @@
 ; (inv-crossing-tried ?a ?b) - ?a and ?b were each trying to hail the other before either had hailed or
 ; taken the other up: the crossing was exercised, whatever then brought them into one talk. Read from each
 ; man's own mind.
-(define-func inv-crossing-tried (?a ?b)
+(define-func (inv-crossing-tried ?a ?b)
   (bind ?a-trying (inv-trying-since ?a ?b))
   (bind ?b-trying (inv-trying-since ?b ?a))
   (bind ?first-engaged (max (inv-engaged-since ?a ?b) (inv-engaged-since ?b ?a)))
   (and (>= ?first-engaged 0.0) (>= ?a-trying ?first-engaged) (>= ?b-trying ?first-engaged)))
 
 ; (turned-down ?other) - in a mind: @self turned a hail of ?other's down.
-(define-func turned-down (?other)
+(define-func (turned-down ?other)
   (substantial (any {@self turn-down ?other ? /succ /ever})))
 
 ; (turned-down-busy ?other) - in a mind: @self turned a hail of ?other's down naming what he had under
 ; way, which leaves him owing ?other a hail of his own.
-(define-func turned-down-busy (?other)
+(define-func (turned-down-busy ?other)
   (bind ?busy @false)
   (for-each ?turn-down (every {@self turn-down ?other ? /succ /ever})
     (if (is-content-relation (named-business ?turn-down.auxiliary))
@@ -180,14 +180,14 @@
 
 ; (hailed-back ?other) - in a mind: since @self last turned ?other down he hailed ?other, or took up a
 ; hail of ?other's, which ended the need.
-(define-func hailed-back (?other)
+(define-func (hailed-back ?other)
   (bind ?turn-down (any /most-substantial {@self turn-down ?other ? /succ /ever /most-recent}))
   (or (any-happened-since (every {@self hail ?other /ever}) ?turn-down)
       (any-happened-since (every {@self take-up ?other /succ /ever}) ?turn-down)))
 
 ; (inv-hailed-back-if-owed ?who ?other) - ?who, if he turned ?other down for something keener, hailed
 ; ?other back since, or the need ended.
-(define-func inv-hailed-back-if-owed (?who ?other)
+(define-func (inv-hailed-back-if-owed ?who ?other)
   (enter-mind ?who)
   (bind ?his-other (debug-to-mind ?other))
   (bind ?settled (or (not (turned-down-busy ?his-other)) (hailed-back ?his-other)))
@@ -195,28 +195,28 @@
   ?settled)
 
 ; (inv-knows-life-aim ?who ?other) - ?who knows what ?other wants her life to amount to.
-(define-func inv-knows-life-aim (?who ?other)
+(define-func (inv-knows-life-aim ?who ?other)
   (enter-mind ?who)
   (bind ?knows (is-life-aim-known (debug-to-mind ?other)))
   (exit-mind)
   ?knows)
 
 ; (inv-knows-supper ?who) - ?who knows his house's supper hour.
-(define-func inv-knows-supper (?who)
+(define-func (inv-knows-supper ?who)
   (enter-mind ?who)
   (bind ?knows (knows-supper-hour))
   (exit-mind)
   ?knows)
 
 ; (inv-on-two-boards) - how many men are on more than one talk's board now.
-(define-func inv-on-two-boards ()
+(define-func (inv-on-two-boards)
   (bind ?doubled 0)
   (for-each ?who (env-entities human)
     (if (> (count (bb-public-every ? bbk-roster ?who)) 1)
         (then (bind ?doubled (+ ?doubled 1)))))
   ?doubled)
 
-(define-func inv-validate ()
+(define-func (inv-validate)
   (setup-cast cross-a): ?cross-a
   (setup-cast cross-b): ?cross-b
   (setup-cast teller): ?teller
@@ -279,11 +279,11 @@
 ; the gauntlet itself.
 
 ; (inv-ago ?seconds) - the instant ?seconds before now.
-(define-func inv-ago (?seconds)
+(define-func (inv-ago ?seconds)
   (- (time seconds) (seconds ?seconds s)))
 
 ; (inv-hailing-now ?a ?b) - ?a or ?b has a hail of the other under way: the hailer, else @nothing.
-(define-func inv-hailing-now (?a ?b)
+(define-func (inv-hailing-now ?a ?b)
   (enter-mind ?a)
   (bind ?a-hails (substantial (any {@self hail (debug-to-mind ?b)})))
   (exit-mind)
@@ -293,12 +293,12 @@
   (cond (case ?a-hails ?a) (case ?b-hails ?b) (else @nothing)))
 
 ; (inv-what-other ?who ?a ?b) - whichever of ?a and ?b is not ?who.
-(define-func inv-what-other (?who ?a ?b)
+(define-func (inv-what-other ?who ?a ?b)
   (flip (eq ?who ?a) ?b ?a))
 
 ; (inv-selftest-i1 ?hailer ?hailed) - I1: ?hailer's hail of ?hailed is under way while the two have held
 ; their parts in his talk since a minute before it, each by a take-up of the other.
-(define-func inv-selftest-i1 (?hailer ?hailed)
+(define-func (inv-selftest-i1 ?hailer ?hailed)
   (enter-mind ?hailer)
   (bind ?partner (debug-to-mind ?hailed))
   (check (substantial (any {@self hail ?partner})))
@@ -315,7 +315,7 @@
 
 ; (inv-speaking-in-talk ?who) - ?who says a line, not a hail's own, to a man he talks with, whose part
 ; in the talk began before the line did.
-(define-func inv-speaking-in-talk (?who)
+(define-func (inv-speaking-in-talk ?who)
   (enter-mind ?who)
   (bind ?SAY (any /most-substantial {@self SAY ? ?}))
   (bind ?talk (what-talk @self))
@@ -327,7 +327,7 @@
 
 ; (inv-selftest-i2 ?speaker) - I2: the man ?speaker is saying a line to had left their talk a second
 ; before the line began: he is off its board, and his part in it ended then in ?speaker's mind.
-(define-func inv-selftest-i2 (?speaker)
+(define-func (inv-selftest-i2 ?speaker)
   (setup-cast i2-speaker ?speaker)
   (enter-mind ?speaker)
   (bind ?SAY (any /most-substantial {@self SAY ? ?}))
@@ -341,14 +341,14 @@
   (exit-mind))
 
 ; (inv-selftest-i3 ?who) - I3: ?who holds his part in a talk he entered by no hail or take-up.
-(define-func inv-selftest-i3 (?who)
+(define-func (inv-selftest-i3 ?who)
   (enter-mind ?who)
   (new-talk): ?talk
   (bb-public-write-rec ?talk bbk-roster @self /(standing in))
   (exit-mind))
 
 ; (inv-selftest-i4 ?who) - I4: ?who is on two talks' boards at once.
-(define-func inv-selftest-i4 (?who)
+(define-func (inv-selftest-i4 ?who)
   (enter-mind ?who)
   (new-talk): ?first
   (bb-public-write-rec ?first bbk-roster @self /(standing in))
@@ -358,7 +358,7 @@
 
 ; (inv-selftest-i4-undo ?who) - once I4 is counted, ?who comes off the boards of the talks only he is
 ; on, so the impossible state drives nothing after it: a man joining a talk leaves every other he is on.
-(define-func inv-selftest-i4-undo (?who)
+(define-func (inv-selftest-i4-undo ?who)
   (enter-mind ?who)
   (for-each ?talk (bb-public-every ? bbk-roster @self)
     (if (not (other-participant-in ?talk))
@@ -368,7 +368,7 @@
 ; (inv-selftest-i7 ?hailer ?hailed) - I7: within the last half hour ?hailer hailed ?hailed, took up a hail
 ; of hers and turned another down: three hails between them, so the next he makes is the fourth. One
 ; implant of each act: a second implant of a hail, a preparatory act, replaces the first.
-(define-func inv-selftest-i7 (?hailer ?hailed)
+(define-func (inv-selftest-i7 ?hailer ?hailed)
   (enter-mind ?hailer)
   (bind ?partner (debug-to-mind ?hailed))
   (setup-implant-act {@self hail ?partner} (inv-ago 1500) /fail)
@@ -378,7 +378,7 @@
 
 ; (inv-selftest-i10 ?hailer ?hailed) - I10: ?hailed took leave of ?hailer, in a talk the two were in,
 ; five seconds before ?hailer's hail of him began.
-(define-func inv-selftest-i10 (?hailer ?hailed)
+(define-func (inv-selftest-i10 ?hailer ?hailed)
   (enter-mind ?hailer)
   (bind ?partner (debug-to-mind ?hailed))
   (bind ?hail (any /most-substantial {@self hail ?partner}))
@@ -393,7 +393,7 @@
 
 ; (inv-selftest-i6 ?a ?b) - I6's exercise check: ?a and ?b were each trying to find out about the other
 ; when ?a hailed ?b.
-(define-func inv-selftest-i6 (?a ?b)
+(define-func (inv-selftest-i6 ?a ?b)
   (enter-mind ?a)
   (setup-implant-act {@self find-out {(debug-to-mind ?b) life-aim ?}} (inv-ago 30) /succ)
   (setup-implant-act {@self hail (debug-to-mind ?b)} (inv-ago 20) /succ)
@@ -404,7 +404,7 @@
 
 ; (inv-selftest-i9 ?decliner ?hailer) - I9's law: ?decliner remembers turning ?hailer down for the rest
 ; he had under way, naming it, and has not hailed him since.
-(define-func inv-selftest-i9 (?decliner ?hailer)
+(define-func (inv-selftest-i9 ?decliner ?hailer)
   (enter-mind ?decliner)
   (bind ?rest (setup-implant-act {@self rest (spatial @self unit)} (inv-ago 60) /succ))
   (bind ?reason (under-way ?rest))
@@ -412,7 +412,7 @@
   (exit-mind))
 
 ; (inv-what-hailer ?hailed) - a man with a hail of ?hailed under way, or @nothing.
-(define-func inv-what-hailer (?hailed)
+(define-func (inv-what-hailer ?hailed)
   (bind ?hailer @nothing)
   (for-each ?who (env-entities human)
     (if (neq ?who ?hailed)
@@ -425,12 +425,12 @@
   ?hailer)
 
 ; (inv-selftest-check ?holds ?what) - the self-test's own verdict on a law or a check it implanted for.
-(define-func inv-selftest-check (?holds ?what)
+(define-func (inv-selftest-check ?holds ?what)
   (bind ?verdict (flip ?holds "PROVEN" "FAILED"))
   (debug-print "talk-invariants selftest ?verdict: ?what"))
 
 ; (inv-i2-gate-holds) - in the I2 implant's speaker's mind: the line he is saying is one I2's audit counts.
-(define-func inv-i2-gate-holds ()
+(define-func (inv-i2-gate-holds)
   (enter-mind (setup-cast i2-speaker))
   (bind ?SAY (any /most-substantial {@self SAY ? ?}))
   (bind ?counted (and (is-belief ?SAY) (substantial ?SAY.auxiliary) (not (participant-with ?SAY.auxiliary))

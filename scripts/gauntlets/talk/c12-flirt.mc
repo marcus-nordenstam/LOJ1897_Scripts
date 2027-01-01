@@ -29,14 +29,14 @@
   deadline 3)
 
 ; (c12-court ?suitor ?beloved) - ?suitor counts ?beloved a friend and fancies her.
-(define-func c12-court (?suitor ?beloved)
+(define-func (c12-court ?suitor ?beloved)
   (enter-mind ?suitor)
   (observe ?beloved): ?c12-beloved
   (debug-befriend ?c12-beloved)
   (feel-stance ?c12-beloved attraction 2.5)
   (exit-mind))
 
-(define-func c12-startup ()
+(define-func (c12-startup)
   (seed-property)
   (talk-first-home): ?home
   (talk-far-home ?home): ?far-home
@@ -66,15 +66,15 @@
 
 ; (c12-takes-to-fancy ?suitor ?beloved) - in a mind: it saw ?suitor flirt with ?beloved and so takes
 ; him to likely fancy her.
-(define-func c12-takes-to-fancy (?suitor ?beloved)
+(define-func (c12-takes-to-fancy ?suitor ?beloved)
   (and (substantial (any {?suitor flirt ?beloved /ever}))
        (substantial (any {?suitor fancy ?beloved /likely}))))
 
 ; (c12-saw-flirt ?suitor ?beloved) - in a mind: it saw ?suitor flirt with ?beloved.
-(define-func c12-saw-flirt (?suitor ?beloved)
+(define-func (c12-saw-flirt ?suitor ?beloved)
   (substantial (any {?suitor flirt ?beloved /ever})))
 
-(define-func c12-validate ()
+(define-func (c12-validate)
   (setup-cast suitor): ?suitor
   (setup-cast beloved): ?beloved
   (setup-cast lodger): ?lodger
@@ -123,7 +123,7 @@
   (exit-mind))
 
 ; (answered-flirt ?other) - in a mind: ?other flirted with @self, and @self responded to it.
-(define-func answered-flirt (?other)
+(define-func (answered-flirt ?other)
   (bind ?answered @false)
   (for-each ?line (every {?other SAY (formulaic compliment) @self /past})
     (if (replied-by-me ?line)

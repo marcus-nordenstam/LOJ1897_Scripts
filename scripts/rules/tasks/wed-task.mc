@@ -67,14 +67,14 @@
 
 ; (wed-into-home ?husband) - @self, a bride, comes to live in ?husband's home and household, as
 ; spouse, when she knows where he lives and does not live there already.
-(define-func wed-into-home (?husband)
+(define-func (wed-into-home ?husband)
   (any /most-substantial {?husband home ?wh-lives})
   (if (and (substantial ?wh-lives) (unsubstantial (any {@self home ?wh-lives})))
       (then (take-home ?wh-lives spouse))))
 
 ; (wed-occasion ?partner) - the wedding @self weds ?partner at: the one he hosts or ?partner invited him
 ; to, or @nothing.
-(define-func wed-occasion (?partner)
+(define-func (wed-occasion ?partner)
   (bind ?found @nothing)
   (for-each ?held (every {? venue ?})
     (bind ?occ ?held.subject)
@@ -85,7 +85,7 @@
   ?found)
 
 ; (wedding-venue ?partner) - where @self weds ?partner: the venue of his wedding with her, or @nothing.
-(define-func wedding-venue (?partner)
+(define-func (wedding-venue ?partner)
   (bind ?occ (wed-occasion ?partner))
   (bind ?venue @nothing)
   (if (substantial ?occ)

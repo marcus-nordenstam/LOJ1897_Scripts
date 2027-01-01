@@ -26,15 +26,15 @@
 
 (define-const k-cm-per-metre 100.0)
 
-(define-func weight-index (?cm ?kg)
+(define-func (weight-index ?cm ?kg)
   (/ ?kg (* (/ ?cm k-cm-per-metre) (/ ?cm k-cm-per-metre))))
 
-(define-func weight-of-index (?cm ?index)
+(define-func (weight-of-index ?cm ?index)
   (* ?index (/ ?cm k-cm-per-metre) (/ ?cm k-cm-per-metre)))
 
 ; How far from the mean of his sex a human is made, in sigmas: a parentless one by chance, a child
 ; after both his parents.
-(define-func deal-size-deviation (?has-parents ?of-mother ?of-father)
+(define-func (deal-size-deviation ?has-parents ?of-mother ?of-father)
   (clamp (flip ?has-parents
                (+ (* k-trait-heritability (+ ?of-mother ?of-father))
                   (sample-gaussian 0.0 k-child-size-sigma))
@@ -42,7 +42,7 @@
          (- 0.0 k-most-size-deviation) k-most-size-deviation))
 
 ; How far ?h's height lies from the mean of his sex, in sigmas.
-(define-func height-deviation (?h)
+(define-func (height-deviation ?h)
   (bind ?deviation 0.0)
   (for-each-row size-odds /(gender ?g) /(height-mean ?mean) /(height-sigma ?sigma)
     (if (eq ?g (attr ?h gender))
@@ -50,7 +50,7 @@
   ?deviation)
 
 ; How far ?h's weight index lies from the mean of his sex, in sigmas.
-(define-func index-deviation (?h)
+(define-func (index-deviation ?h)
   (bind ?deviation 0.0)
   (for-each-row size-odds /(gender ?g) /(index-mean ?mean) /(index-sigma ?sigma)
     (if (eq ?g (attr ?h gender))
@@ -59,7 +59,7 @@
   ?deviation)
 
 ; The words others see the size of ?h by.
-(define-func name-size (?h)
+(define-func (name-size ?h)
   (attr ?h height-cm): ?cm
   (weight-index ?cm (attr ?h weight-kg)): ?index
   (for-each-row size-odds
@@ -71,7 +71,7 @@
         (set-attr ?h girth
           (cond (case (< ?index ?thin) thin) (case (>= ?index ?fat) fat) (else medium-girth)))))))
 
-(define-func seed-size (?h ?gender ?mother ?father)
+(define-func (seed-size ?h ?gender ?mother ?father)
   (tolerate (and (substantial ?mother) (substantial ?father))): ?has-parents
   (deal-size-deviation ?has-parents
     (flip ?has-parents (height-deviation ?mother) 0.0)
@@ -88,21 +88,21 @@
         (set-attr ?h weight-kg (weight-of-index ?cm (+ ?im (* ?fuller ?is))))))))
 
 ; How old a face of ?years looks, 0 its youngest to 1 its oldest.
-(define-func face-oldness (?years)
+(define-func (face-oldness ?years)
   (bind ?oldness 0.0)
   (for-each-row face-years /(young-until ?young) /(aging ?aging)
     (bind ?oldness (clamp (/ (- /float ?years ?young) ?aging) 0.0 1.0)))
   ?oldness)
 
 ; Gives ?h, whose sex, ancestry, size and birth-date are set, the body they make.
-(define-func embody (?h)
+(define-func (embody ?h)
   (rng-stream shape)
   (name-size ?h)
   (deal-shape ?h face-shape body-shape hand-shape (attr ?h gender) (attr ?h ancestry)
               (attr ?h height-cm) (attr ?h weight-kg)
               (face-oldness (age (attr ?h birth-date)))))
 
-(define-func seed-build (?h ?gender ?mother ?father)
+(define-func (seed-build ?h ?gender ?mother ?father)
   (rng-stream shape)
   (set-attr ?h ancestry
     (inherit-trait ancestry @nothing (table-sample-weighted ancestry-dist value weight)

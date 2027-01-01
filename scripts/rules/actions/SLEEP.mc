@@ -28,7 +28,7 @@
 
 ; How long a sleep begun now lasts: until the debt left and the body clock together no longer
 ; press, and never shorter than the inertia floor.
-(define-func sleep-duration-min ()
+(define-func (sleep-duration-min)
   (attr @self fatigue): ?f
   (bind ?k 0.0)
   (bind ?min (* k-body-clock-search-steps k-body-clock-step-min))

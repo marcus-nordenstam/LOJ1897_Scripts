@@ -26,7 +26,7 @@
 ; ----------------------------------------------------------------------------
 
 ; The pub standing in ?town.
-(define-func movement-town-pub (?town)
+(define-func (movement-town-pub ?town)
   (bind ?pub @nothing)
   (for-each ?candidate (env-entities pub-building)
     (if (eq (spatial ?candidate space /env) ?town)
@@ -35,7 +35,7 @@
   ?pub)
 
 ; A town with a pub other than ?town.
-(define-func movement-other-pub-town (?town)
+(define-func (movement-other-pub-town ?town)
   (bind ?other @nothing)
   (for-each ?pub (env-entities pub-building)
     (spatial ?pub space /env): ?pub-town
@@ -44,13 +44,13 @@
   (check (substantial ?other))
   ?other)
 
-(define-func movement-lock-doors (?building)
+(define-func (movement-lock-doors ?building)
   (for-each ?door (spatial ?building exits /env)
     (set-attr ?door lock-status locked)))
 
 ; He holds a job, on shift all day every day, at an org whose workplace is ?premises's address: the
 ; premises is in his mind by that address alone.
-(define-func movement-employ-at-address (?man ?premises)
+(define-func (movement-employ-at-address ?man ?premises)
   (attr ?premises address): ?address
   (enter-mind ?man)
   (o org [n Movement Works]): ?org
@@ -62,7 +62,7 @@
   (begin-belief {?job working-hours (weekly [sunday monday tuesday wednesday thursday friday saturday] #6:00 #22:00)})
   (exit-mind))
 
-(define-func movement-startup ()
+(define-func (movement-startup)
   (seed-property)
   (spatial (head (env-entities pub-building)) space /env): ?town
   (movement-other-pub-town ?town): ?locked-town
@@ -101,7 +101,7 @@
 
   (initialize-minds))
 
-(define-func movement-validate ()
+(define-func (movement-validate)
   (setup-cast regular): ?regular
   (expect (> (acts ?regular go-to succ) 0) "regular: no go-to succeeded")
   (expect (> (acts ?regular WALK succ) 1) "regular: fewer than two walks")

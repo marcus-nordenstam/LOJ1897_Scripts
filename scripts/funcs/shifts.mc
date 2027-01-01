@@ -11,12 +11,12 @@
 ; (cease ..). The lead is part of it because a duty is taken up while the man is still at home.
 ; ----------------------------------------------------------------------------
 
-(define-func on-shift (?hours)
+(define-func (on-shift ?hours)
   (due ?hours k-work-lead-hours 0))
 
 ; current-shift - the one of ?job's working hours that is on, or about to be; @false when none
 ; is, so a (:) bind of it ends the rung.
-(define-func current-shift (?job)
+(define-func (current-shift ?job)
   (bind ?cs-hours @nothing)
   (for-each ?wh (every {?job working-hours ?})
     (bind ?cs-each ?wh.target)
@@ -29,7 +29,7 @@
 
 ; (job-shift ?org ?wp ?hours) - the shift worked for ?org at its workplace ?wp in the hours ?hours: one for
 ; every man who works them (ontology/concepts.mon), held at the workplace's building or unit, its venue.
-(define-func job-shift (?org ?wp ?hours)
+(define-func (job-shift ?org ?wp ?hours)
   (o shift {@o org ?org} {@o held-on ?hours}): ?shift
   (bind ?venue (place-holding ?wp))
   (if (and (substantial ?venue) (unsubstantial (venue-of ?shift)))

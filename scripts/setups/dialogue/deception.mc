@@ -12,7 +12,7 @@
 
 ; (deception-own-home ?skip ?not-in ?nor-in) - the unit of a bedroom in neither building, the (?skip + 1)th
 ; such: a man asked in his own home needs room beside him to stand another in.
-(define-func deception-own-home (?skip ?not-in ?nor-in)
+(define-func (deception-own-home ?skip ?not-in ?nor-in)
   (bind ?found @nothing)
   (bind ?seen 0)
   (for-each ?b (env-entities residential-building)
@@ -32,18 +32,18 @@
 
 ; (deception-man-apart ?skip ?his-home ?other-home ?gender ?name) - make-named-human in his own home, the
 ; (?skip + 1)th apart from Wilbur's and the other home's buildings.
-(define-func deception-man-apart (?skip ?his-home ?other-home ?gender ?name)
+(define-func (deception-man-apart ?skip ?his-home ?other-home ?gender ?name)
   (make-named-human (deception-own-home ?skip (spatial ?his-home building /env) (spatial ?other-home building /env))
                  ?gender ?name))
 
-(define-func deception-startup ()
+(define-func (deception-startup)
   (deception-bring-up @false))
 
-(define-func deception-household-startup ()
+(define-func (deception-household-startup)
   (deception-bring-up @true))
 
 ; (deception-bring-up ?household) - the cast, Wilbur's wife and son in his home when ?household holds.
-(define-func deception-bring-up (?household)
+(define-func (deception-bring-up ?household)
   (seed-property)
   (dialogue-room-in-a-home bedroom @nothing): ?bedroom
   (spatial ?bedroom unit /env): ?his-home
@@ -79,7 +79,7 @@
 
 ; (deception-arc11-homes) - the Hamons' home and Matthew Vautrin's, each in a building apart from Wilbur's and the
 ; shared home's.
-(define-func deception-arc11-homes ()
+(define-func (deception-arc11-homes)
   (spatial (spatial (setup-cast bedroom) unit /env) building /env): ?a11h-his
   (spatial (spatial (setup-cast friend) unit /env) building /env): ?a11h-other
   [(deception-own-home 1 ?a11h-his ?a11h-other) (deception-own-home 3 ?a11h-his ?a11h-other)])
@@ -100,7 +100,7 @@
   inhibit errands quiet-house
   make deception-household-startup)
 
-(define-func make-arc11 ()
+(define-func (make-arc11)
   (deception-startup)
   (arc11-setup (deception-arc11-homes)))
 
@@ -112,7 +112,7 @@
   inhibit errands quiet-house
   make make-arc11)
 
-(define-func make-arc11-control ()
+(define-func (make-arc11-control)
   (deception-startup)
   (arc11-control-setup (deception-arc11-homes)))
 
@@ -124,7 +124,7 @@
   inhibit errands quiet-house
   make make-arc11-control)
 
-(define-func make-arc11-player ()
+(define-func (make-arc11-player)
   (deception-startup)
   (arc11-player-setup (deception-arc11-homes)))
 
@@ -136,7 +136,7 @@
   inhibit errands quiet-house
   make make-arc11-player)
 
-(define-func make-feelings-bereaved ()
+(define-func (make-feelings-bereaved)
   (deception-startup)
   (feelings-bereaved-setup))
 
@@ -148,7 +148,7 @@
   inhibit errands quiet-house
   make make-feelings-bereaved)
 
-(define-func make-feelings-bereaved-player ()
+(define-func (make-feelings-bereaved-player)
   (deception-startup)
   (feelings-bereaved-player-setup))
 
@@ -160,7 +160,7 @@
   inhibit errands quiet-house
   make make-feelings-bereaved-player)
 
-(define-func make-feelings-cold-killer ()
+(define-func (make-feelings-cold-killer)
   (deception-startup)
   (feelings-cold-killer-setup))
 
@@ -172,7 +172,7 @@
   inhibit errands quiet-house
   make make-feelings-cold-killer)
 
-(define-func make-feelings-cold-killer-player ()
+(define-func (make-feelings-cold-killer-player)
   (deception-startup)
   (feelings-cold-killer-player-setup))
 
@@ -184,7 +184,7 @@
   inhibit errands quiet-house
   make make-feelings-cold-killer-player)
 
-(define-func make-feelings-remorseful-killer ()
+(define-func (make-feelings-remorseful-killer)
   (deception-startup)
   (feelings-remorseful-killer-setup))
 
@@ -196,7 +196,7 @@
   inhibit errands quiet-house
   make make-feelings-remorseful-killer)
 
-(define-func make-feelings-remorseful-killer-player ()
+(define-func (make-feelings-remorseful-killer-player)
   (deception-startup)
   (feelings-remorseful-killer-player-setup))
 
@@ -208,7 +208,7 @@
   inhibit errands quiet-house
   make make-feelings-remorseful-killer-player)
 
-(define-func make-feelings-dislikes-you-player ()
+(define-func (make-feelings-dislikes-you-player)
   (deception-startup)
   (feelings-dislikes-you-player-setup))
 
@@ -220,7 +220,7 @@
   inhibit errands quiet-house
   make make-feelings-dislikes-you-player)
 
-(define-func make-feelings-found-dead ()
+(define-func (make-feelings-found-dead)
   (deception-startup)
   (feelings-found-dead-setup))
 
@@ -232,7 +232,7 @@
   inhibit errands quiet-house
   make make-feelings-found-dead)
 
-(define-func make-feelings-found-dead-player ()
+(define-func (make-feelings-found-dead-player)
   (deception-startup)
   (feelings-found-dead-player-setup))
 

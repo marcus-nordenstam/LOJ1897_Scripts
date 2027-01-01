@@ -8,7 +8,7 @@
 
 ; A double-door holds still as its passage's throat while its door-leaf parts swing, each by its
 ; own hinge-side and swing-angle.
-(define-func articulate (?thing ?amount)
+(define-func (articulate ?thing ?amount)
   (cond (case (is-a ?thing drawer)
               (slide ?thing ?amount (attr ?thing drawer-travel)))
         (case (is-a ?thing double-door)

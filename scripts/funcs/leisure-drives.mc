@@ -2,12 +2,12 @@
 ; (construed-act ..) category since the last one (construed-minutes).
 
 
-(define-func sociability (?enthusiasm ?withdrawal)
+(define-func (sociability ?enthusiasm ?withdrawal)
   (clamp (- (+ 1.0 (delib-ctr ?enthusiasm k-drive-trait-swing))
             (delib-ctr ?withdrawal k-drive-trait-swing))
          0.0 k-sociability-max))
 
-(define-func emit-leisure-bands (?strain ?tedium ?social-hunger)
+(define-func (emit-leisure-bands ?strain ?tedium ?social-hunger)
   (mint-band {@self ease} ?strain frayed k-frayed-min strained k-strained-min at-ease -1)
   (mint-band {@self stimulation} ?tedium restless k-restless-min bored k-bored-min engaged -1)
   (mint-band {@self company} ?social-hunger isolated k-isolated-min lonely k-lonely-min
@@ -15,7 +15,7 @@
              crowded -2))
 
 ; A night's sleep takes most of his crowding away: an introvert rises still carrying more of it.
-(define-func /sleep restore-company ()
+(define-func /sleep (restore-company)
   (attr @self social-hunger): ?was
   (clamp (* k-sleep-crowding-kept
             (- k-sociability-max (sociability (attr @self enthusiasm) (attr @self withdrawal))))

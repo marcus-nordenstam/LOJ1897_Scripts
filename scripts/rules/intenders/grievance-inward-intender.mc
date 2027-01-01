@@ -46,7 +46,7 @@
 
 ; (despairing ?who) - ?who is past the despair + withdrawal gate a suicide is decided on:
 ; stress unrelieved by contentment, and withdrawn from others.
-(define-func despairing (?who)
+(define-func (despairing ?who)
   (any /most-substantial {?who stress ?stress=0.0})
   (any /most-substantial {?who contentment ?contentment=0.5})
   (any /most-substantial {?who withdrawal ?withdrawal=0.0})

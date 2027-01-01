@@ -4,5 +4,5 @@
 ; for a trait that evidences nothing. The engine asks it once per trait as it builds its abduction
 ; index, and mints the state declared (flags abduced) at that weight.
 ; ----------------------------------------------------------------------------
-(define-func /abduce impression-evidenced (?trait)
+(define-func /abduce (impression-evidenced ?trait)
   (flip (table-match impressions trait ?trait kind ?kind weight ?weight) [?kind ?weight] @fail))

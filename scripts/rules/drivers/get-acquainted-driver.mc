@@ -30,12 +30,12 @@
 ; (acquaint-here ?other) - ?other is where @self may get to know him: in @self's space, and in sight on
 ; his latest look. Both the setting out and the going on read it, so a man who walks over to a
 ; stranger keeps at it until the stranger leaves his sight or space.
-(define-func acquaint-here (?other)
+(define-func (acquaint-here ?other)
   (and (in-sight ?other) (spatial ?other space (spatial @self space))))
 
 ; (awaiting-acquaintance) - a man @self set out to get to know within k-acquaint-retry-days turned
 ; him down for what he had going, and @self holds him busy still (holds-busy, funcs/talk.mc).
-(define-func awaiting-acquaintance ()
+(define-func (awaiting-acquaintance)
   (bind ?awaiting (substantial (any {@self get-acquainted ? /past} (where (and (bb-any @o.target bbk-acquaint-tried)
                        (holds-busy @o.target))))))
   ?awaiting)
@@ -45,6 +45,6 @@
 
 ; (acquaint-failed-today ?other) - a get-acquainted of @self's with ?other failed within
 ; k-acquaint-retry-days: he is no stranger worth a look now (thinks/read-the-room-think.mc).
-(define-func acquaint-failed-today (?other)
+(define-func (acquaint-failed-today ?other)
   (bind ?tried (bb-read ?other bbk-acquaint-tried))
   (and (is-belief ?tried) (matches ?tried {@self get-acquainted ?other /fail /ever})))

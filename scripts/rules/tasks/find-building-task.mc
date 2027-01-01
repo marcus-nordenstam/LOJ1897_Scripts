@@ -12,18 +12,18 @@
 ; ----------------------------------------------------------------------------
 
 ; ?sought is found: a kind's building whose address he holds, a place he knows where it stands.
-(define-func find-building-done (?sought)
+(define-func (find-building-done ?sought)
   (flip (is-kind ?sought) (substantial (find-building-found ?sought)) (placed ?sought)))
 
 ; The house he has seen at the premises of ?sought's address, when it is not ?sought itself: the
 ; house he reads the doors of. @nothing for a kind, or before he has seen one.
-(define-func find-building-house (?sought)
+(define-func (find-building-house ?sought)
   (bind ?house (flip (is-kind ?sought) (house-of-unread ?sought) (find-building-found ?sought)))
   (flip (and (substantial ?house) (neq ?house ?sought)) ?house @nothing))
 
 ; The house of a unit of kind ?kind he has seen and whose address he has not read, a shop he passed;
 ; @nothing when he has seen none, and for a kind of building.
-(define-func house-of-unread (?kind)
+(define-func (house-of-unread ?kind)
   (bind ?house @nothing)
   (if (is-a ?kind unit)
     (then
@@ -36,7 +36,7 @@
   ?house)
 
 ; The homes of ?house whose address @self has not read.
-(define-func unread-homes (?house)
+(define-func (unread-homes ?house)
   (bind ?unread [])
   (for-each ?unit (spatial ?house parts unit)
     (if (not (is-address (address ?unit)))

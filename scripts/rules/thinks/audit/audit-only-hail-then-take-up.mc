@@ -2,7 +2,7 @@
 ; only by taking a hail up, or by his own hail being taken up.
 
 ; (joined-by-hail ?part) - @self's part ?part in a talk was begun by a take-up or a hail of his.
-(define-func joined-by-hail (?part)
+(define-func (joined-by-hail ?part)
   (or (substantial (caused-by ?part {@self take-up ? /ever}))
       (substantial (caused-by ?part {@self hail ? /ever}))))
 
