@@ -49,43 +49,6 @@
   (mint-band {@self alertness} ?sleepiness sleepy k-sleepy-min tired k-tired-min alert -1)
   (mint-band {@self satiety} ?appetite famished k-famished-min hungry k-hungry-min sated -1))
 
-; The band a drive ?v stands in - 0 below ?low, 1 below ?high, 2 above - as mint-band settles
-; it: within the dead band of a threshold it keeps the band ?was.
-(define-func (drive-band ?v ?low ?high ?was)
-  (bind ?dead (band-dead-band))
-  (cond (case (>= ?v (+ ?high ?dead)) 2)
-        (case (and (>= ?v (+ ?low ?dead)) (< ?v (- ?high ?dead))) 1)
-        (case (< ?v (- ?low ?dead)) 0)
-        (else ?was)))
-
-; How long a conscious act begun now may run before his body crosses a band he knows it by -
-; alertness or satiety - stepped forward through the same drives run-physiology advances, from
-; the body as last charged plus the ?uncharged minutes since. ?max when nothing crosses within
-; it. The engine cuts an act longer than an hour to this, so he decides again as it changes.
-(define-func /body-horizon (body-horizon ?uncharged ?max)
-  (bind ?fatigue (attr @self fatigue))
-  (bind ?hunger (attr @self hunger))
-  (bind ?adrenaline (attr @self adrenaline))
-  (bind ?alertness-was (drive-band (attr @self sleepiness) k-tired-min k-sleepy-min 0))
-  (bind ?satiety-was (drive-band (attr @self appetite) k-hungry-min k-famished-min 0))
-  (bind ?horizon ?max)
-  (bind ?k 0.0)
-  (repeat k-body-clock-search-steps
-    (bind ?k (+ ?k 1.0))
-    (bind ?m (* ?k k-body-clock-step-min))
-    (if (> ?m ?max) (then (break)))
-    (bind ?hours (/ (+ ?uncharged ?m) k-minutes-per-hour))
-    (bind ?clock (circadian-pressure (+ (time seconds) (seconds ?m min))))
-    (bind ?mask (- 1.0 (clamp (- ?adrenaline (* ?hours k-adrenaline-decay-per-hour)) 0.0 k-adrenaline-max)))
-    (bind ?f (clamp (+ ?fatigue (* ?hours k-fatigue-accrue-per-hour)) 0.0 k-fatigue-max))
-    (bind ?sleepiness (clamp (* ?mask (+ ?f ?clock)) 0.0 k-fatigue-max))
-    (bind ?h (clamp (+ ?hunger (* ?hours k-hunger-accrue-per-hour)) 0.0 k-hunger-max))
-    (bind ?appetite (clamp (* ?mask (- ?h (max 0.0 ?clock))) 0.0 k-hunger-max))
-    (if (or (not (= (drive-band ?sleepiness k-tired-min k-sleepy-min ?alertness-was) ?alertness-was))
-            (not (= (drive-band ?appetite k-hungry-min k-famished-min ?satiety-was) ?satiety-was)))
-        (then (bind ?horizon ?m) (break))))
-  ?horizon)
-
 (define-func (clear-intoxication ?hours)
   (bind ?intoxication (attr @self intoxication))
   (if (> ?intoxication 0.0)
