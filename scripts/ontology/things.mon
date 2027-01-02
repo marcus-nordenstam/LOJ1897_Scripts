@@ -35,7 +35,8 @@
         (dog
           (.. whippet german-shepard))
         (cat
-          (.. siamese))))
+          (.. siamese))
+        (.. horse)))
     ; Forensic-trace families. The `blemish` parent unifies three
     ; sub-trees so the `blemish` plural-kind attr (attrs.mon) can
     ; hold any mix and the forensic-detective layer reasons over the
@@ -104,6 +105,16 @@
       (cupboard (.radii 0.5 0.95 0.25))
       ; Beside a bed or under a wash-basin: no table, for a meal is eaten at any table.
       (side-table (.radii 0.25 0.36 0.22))
+      ; No table and no seat either: nobody eats at a billiard table or sits down on a footstool.
+      (billiard-table (.radii 1.18 0.43 0.65))
+      (footstool (.radii 0.31 0.22 0.25))
+      (chest-of-drawers (.radii 0.44 0.43 0.23))
+      (filing-cabinet (.radii 0.32 0.83 0.21))
+      (safe (.radii 0.33 0.87 0.34))
+      (cash-register (.radii 0.3 0.22 0.2))
+      (altar (.radii 0.96 0.47 0.54))
+      (lectern (.radii 0.23 0.58 0.2))
+      (postbox (.radii 0.4 0.75 0.35))
       (piano
         (upright-piano (.radii 0.75 0.65 0.3))
         (grand-piano (.radii 0.75 0.5 1.0))))
@@ -131,6 +142,10 @@
         (pig-bristle (.inherit-bounds fibre)))
       ; Currency - the unit a coin pile counts: cash is a pile whose content-kind is coin.
       (coin (.price 1) (.flags totable) (.radii 0.015 0.0015 0.015))
+      ; Paper money to look at: nobody is paid in it, for cash is counted in coin.
+      (banknote (.flags totable) (.radii 0.08 0.005 0.035))
+      ; Rounds for a firearm, no weapon by themselves.
+      (ammunition (.flags totable) (.radii 0.06 0.04 0.06))
       ; Worn things. A garment binds to a wearable socket of the body (tops, bottoms,
       ; coats, cloaks, belts, neckwear, chestwear, gloves); an accessory is worn or
       ; carried without binding to the body (hats, eyewear, footwear, jewelry). The
@@ -349,7 +364,13 @@
         (tin-cup (.flags totable) (.radii 0.045 0.05 0.045))
         (tin-plate (.flags totable) (.radii 0.125 0.01 0.125))
         (teacup (.radii 0.05 0.035 0.05) (.flags totable))
-        (inkstand (.flags totable) (.radii 0.125 0.04 0.075)))
+        (inkstand (.flags totable) (.radii 0.125 0.04 0.075))
+        (pen (.flags totable) (.radii 0.09 0.007 0.007))
+        (ashtray (.flags totable) (.radii 0.07 0.011 0.07))
+        (bucket (.flags totable) (.radii 0.15 0.18 0.15))
+        (telephone (.radii 0.2 0.15 0.09))
+        (ladder (.radii 0.25 1.2 0.1))
+        (curtain (.radii 0.75 1.2 0.1)))
       ; Tea / dinner services - class-signalling tableware (a silver service
       ; marks an upper-class home).
       (tableware (.flags totable) (.radii 0.125 0.025 0.125)
@@ -701,6 +722,13 @@
       ; where it has one) and everything loose in them ride it. Never a prop: nothing grips
       ; or carries a drawer, and nothing presents it on its own.
       (drawer (.radii 0.2 0.075 0.2) (.flags movable-container) (.population (.cap 1024) (.flags blocks-spots)))
+      ; A door of a piece of furniture - a cupboard, a wardrobe, a safe: a furniture part that opens, and
+      ; no way through a wall, so no portal. A cabinet-door swings about its hinge-side edge and only the
+      ; way its swing-angle is signed, for the furniture stands behind it; a sliding-door runs sideways
+      ; along its own front, which is the edge that leads as it opens.
+      (furniture-door
+        (cabinet-door (.radii 0.25 0.35 0.0125) (.population (.cap 2048) (.flags blocks-spots)))
+        (sliding-door (.radii 0.0125 0.35 0.5) (.population (.cap 256) (.flags blocks-spots))))
       ; A leaf of a double-door: it swings about its own hinge-side edge as its double-door opens,
       ; and keeps no state of its own.
       (door-leaf (.radii 0.45 1.0 0.025) (.population (.cap 4096) (.flags blocks-spots)))

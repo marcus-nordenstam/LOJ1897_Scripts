@@ -189,9 +189,9 @@
         (case (eq (attr ?thing opening-status) shut) "OPEN")
         (else "CLOSE")))
 
-; ?thing swings or slides: a movable barrier or a drawer.
+; ?thing swings or slides: a movable barrier, a drawer or a door of a piece of furniture.
 (define-func (articulated ?thing)
-  (or (is-a ?thing door) (is-a ?thing window) (is-a ?thing drawer)))
+  (or (is-a ?thing door) (is-a ?thing window) (is-a ?thing drawer) (is-a ?thing furniture-door)))
 
 ; How hard the rain the host shows falls, 0 for none to 1 for the heaviest, by the strength of the
 ; rain a region holds. A strength no row names shows none.

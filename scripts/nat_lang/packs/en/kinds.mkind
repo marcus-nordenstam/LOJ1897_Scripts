@@ -216,6 +216,16 @@ ferry-ticket                  ferry ticket
 arrest-warrant                arrest warrant
 pig-bristle                   pig bristle
 
+; === furniture and its doors (things.mon) =====================================
+billiard-table                billiard table
+chest-of-drawers              chest of drawers
+chest-of-drawers.pl           chests of drawers
+filing-cabinet                filing cabinet
+cash-register                 cash register
+furniture-door                furniture door
+cabinet-door                  cabinet door
+sliding-door                  sliding door
+
 ; === shops: the room they sell in, its two sides and their shelves (things.mon) =====
 ; .place, .from and .to are the phrases said for "in the X", "from the X" and "to the X"
 ; (NounPhrases.mgr's AT-PLACE, FROM-PLACE and TO-PLACE): a phrase, never a name of the kind.

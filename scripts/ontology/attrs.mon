@@ -336,24 +336,25 @@
 ; it mirrors as a clean belief like `condition`. Lives on buildings and vehicles.
 (.attr struct-status (.entity ^building|^vehicle) (.type kind status) (.default open) (.per obs) (.flags auto-percept))
 ; An articulated part's opening state (ajar|shut) and lock state (locked|unlocked) - a
-; door, a window, a drawer. Kind-valued @excl, perceived on sight (a thief cases a lock).
+; door, a window, a drawer, a cupboard's door. Kind-valued @excl, perceived on sight (a thief cases a lock).
 ; A part loads SHUT and UNLOCKED. The act that moves a part writes its opening-status once,
 ; when it concludes, so a part half way through a swing still reads what it was.
 ; (flags nav-gate): on a movable barrier, the attr whose value decides whether the opening it
 ; closes lets a body through - a nav-passable value (concepts.mon) does. (flags nav-lock): the one
 ; attr whose nav-locked value keeps a shut barrier shut.
-(.attr opening-status (.entity ^drawer|^movable-barrier) (.default shut) (.per obs) (.flags auto-percept keeps-history nav-gate) (.tar @excl))
-(.attr lock-status (.entity ^drawer|^movable-barrier) (.default unlocked) (.per obs) (.flags auto-percept keeps-history nav-lock) (.tar @excl))
+(.attr opening-status (.entity ^drawer|^furniture-door|^movable-barrier) (.default shut) (.per obs) (.flags auto-percept keeps-history nav-gate) (.tar @excl))
+(.attr lock-status (.entity ^drawer|^furniture-door|^movable-barrier) (.default unlocked) (.per obs) (.flags auto-percept keeps-history nav-lock) (.tar @excl))
 ; A lamp's flame, alight or extinguished: what LIGHT changes, seen by anyone who looks.
 (.attr light-status (.entity ^lighting) (.default extinguished) (.per obs) (.flags auto-percept keeps-history))
 ; How far open, 0 shut .. 1 fully open: the pose (articulate ..) swings or slides a part to.
-(.attr open-amount (.entity ^drawer|^movable-barrier) (.type float) (.range 0 1) (.default 0) (.per obs) (.flags auto-percept continuous))
+(.attr open-amount (.entity ^drawer|^furniture-door|^movable-barrier) (.type float) (.range 0 1) (.default 0) (.per obs) (.flags auto-percept continuous))
 ; A door's or window's hinge: the side of its own box it swings about, and the degrees of a full
-; swing. Their sign is which way a window swings; a door swings away from whoever opens it.
-(.attr hinge-side (.entity ^door-leaf|^movable-barrier) (.type kind side) (.default right) (.flags imperceptible))
-(.attr swing-angle (.entity ^door-leaf|^movable-barrier) (.type float) (.range -180 180) (.default 90) (.flags imperceptible))
-; A drawer's travel when fully open, as a fraction of its own depth.
-(.attr drawer-travel (.entity ^drawer) (.type float) (.range 0 1) (.default 0.8) (.flags imperceptible))
+; swing. Their sign is which way a window or a cabinet-door swings, out along its front where the
+; hinge is right and the angle positive, or left and negative; a door swings away from whoever opens it.
+(.attr hinge-side (.entity ^door-leaf|^cabinet-door|^movable-barrier) (.type kind side) (.default right) (.flags imperceptible))
+(.attr swing-angle (.entity ^door-leaf|^cabinet-door|^movable-barrier) (.type float) (.range -180 180) (.default 90) (.flags imperceptible))
+; A drawer's or a sliding-door's travel when fully open, as a fraction of its own depth.
+(.attr drawer-travel (.entity ^drawer|^sliding-door) (.type float) (.range 0 1) (.default 0.8) (.flags imperceptible))
 ; Structural integrity of a barrier (intact|broken) - distinct from its condition.
 (.attr integrity (.entity ^movable-barrier) (.default intact) (.per obs) (.flags auto-percept keeps-history nav-gate) (.tar @excl))
 ; Era bounds - the building physically exists from era-min to era-max.
