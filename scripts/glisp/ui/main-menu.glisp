@@ -1,6 +1,7 @@
 ; main-menu.glisp - the menu the game begins with, and stops at on ESC.
 
 (include "widgets.glisp")
+(include "../carrying.glisp")
 
 (define-const k-save-name-bytes 48)
 (define-const k-rows-a-page 8)
@@ -142,7 +143,7 @@
 
 (define-func (save-as-named)
   (cond (case (not (is-save-name ?save-name)) (set ?status "A save is named with letters, digits, spaces, - _ and ."))
-        (case (not (can-save)) (set ?status "Finish the talk or what you are doing first, then save"))
+        (case (or (not (can-save)) (running carrying)) (set ?status "Finish the talk or what you are doing first, then save"))
         (case (save-game ?save-name) (show-page "main") (set ?status (concat "Saved as " ?save-name)))
         (else (set ?status "The game could not be saved (see log)"))))
 

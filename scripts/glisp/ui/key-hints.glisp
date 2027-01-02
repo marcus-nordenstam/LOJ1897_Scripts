@@ -1,0 +1,57 @@
+; key-hints.glisp - a key drawn as a cap with what it does beside it, alone or in a row.
+
+(define-record key-hint
+  (key text)
+  (does text))
+
+(define-data k-key-hint
+  (height 28)
+  (least-width 28)
+  (padding 7)
+  (gap 8)
+  (spacing 24)
+  (rounding 5)
+  (border-width 1)
+  (border-bottom 3)
+  (fill #000000E0)
+  (border #FFFFFFA0)
+  (refused #E8302A)
+  (key (text-look (font k-plain-font) (size 16)))
+  (label (text-look (font k-plain-font) (size 18) (shadow #000000E6))))
+
+; The colour of a look itself, as an ink.
+(define-const k-own-ink #00000000)
+
+(define-func (key-cap-width ?key text) float
+  (max k-key-hint.least-width (+ (text-size ?key k-key-hint.key).x (* 2 k-key-hint.padding))))
+
+(define-func (key-hint-width ?key text ?does text) float
+  (+ (key-cap-width ?key) k-key-hint.gap (text-size ?does k-key-hint.label).x))
+
+; A hint in an ink of its own, such as k-key-hint.refused for what cannot be done now.
+(define-func (draw-inked-key-hint ?middle vec2 ?key text ?does text ?ink color)
+  (key-cap-width ?key): ?key-width
+  (rect (- ?middle (vec2 (* 0.5 (key-hint-width ?key ?does)) (* 0.5 k-key-hint.height))) (vec2 ?key-width k-key-hint.height)): ?cap
+  (rect (+ ?cap.at k-key-hint.border-width)
+        (- ?cap.size (vec2 (* 2 k-key-hint.border-width) (+ k-key-hint.border-width k-key-hint.border-bottom)))): ?face
+  (quad ?cap (color k-key-hint.border) (rounding k-key-hint.rounding))
+  (quad ?face (color k-key-hint.fill) (rounding (- k-key-hint.rounding k-key-hint.border-width)))
+  (label ?key (middle-of ?face) k-key-hint.key (align centre middle) (ink ?ink))
+  (label ?does (+ ?cap.at (vec2 (+ ?key-width k-key-hint.gap) (* 0.5 k-key-hint.height))) k-key-hint.label
+    (align left middle) (ink ?ink)))
+
+(define-func (draw-key-hint ?middle vec2 ?key text ?does text)
+  (draw-inked-key-hint ?middle ?key ?does k-own-ink))
+
+(define-func (key-row-width ?hints (array key-hint)) float
+  (bind ?width (- 0.0 k-key-hint.spacing))
+  (for-each ?hint ?hints
+    (bind ?width (+ ?width k-key-hint.spacing (key-hint-width ?hint.key ?hint.does))))
+  (max 0.0 ?width))
+
+(define-func (draw-key-row ?middle vec2 ?hints (array key-hint))
+  (bind ?x (- ?middle.x (* 0.5 (key-row-width ?hints))))
+  (for-each ?hint ?hints
+    (key-hint-width ?hint.key ?hint.does): ?width
+    (draw-key-hint (vec2 (+ ?x (* 0.5 ?width)) ?middle.y) ?hint.key ?hint.does)
+    (bind ?x (+ ?x ?width k-key-hint.spacing))))

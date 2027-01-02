@@ -1820,14 +1820,13 @@
        (< (distance (spatial @self bounds /env) (spatial ?thing bounds /env)) k-hail-reach)
        (or (hailed-by ?thing) (sync-takeable hail @self ?thing))))
 
-; (hail-refusal ?thing) - why (can-hail ?thing) refuses a man within k-hail-reach: the first of its other
-; tests to fail; "" when he can be hailed or is out of reach. For the host's aim indicator and log.
-(define-func /hail-refusal (hail-refusal ?thing)
-  (cond (case (not (is-a ?thing human)) "not a man")
-        (case (eq (attr ?thing condition) dead) "dead")
-        (case (not (< (distance (spatial @self bounds /env) (spatial ?thing bounds /env)) k-hail-reach)) "")
-        (case (not (or (hailed-by ?thing) (sync-takeable hail @self ?thing))) "his hail sync is not takeable")
-        (else "")))
+; (is-person ?thing) - ?thing is a human, living or dead.
+(define-func (is-person ?thing)
+  (is-a ?thing human))
+
+; (is-living ?man) - ?man is not dead.
+(define-func (is-living ?man)
+  (neq (attr ?man condition) dead))
 
 ; (engaged-here ?npc) - the player and ?npc talk together (in-same-talk) and the player is still
 ; within earshot of his speech: the host opens the dialogue on it.
@@ -1939,6 +1938,13 @@
 (define-func (owes-player-line)
   (bind ?opl-owed (substantial (any <obliged-to-say @self ? ? ? (where (is-player @o.auxiliary))>:@o)))
   ?opl-owed)
+
+; (player-is-owed ?npc) - ?npc owes the player a line he has not yet told, as his own mind has it.
+(define-func (player-is-owed ?npc)
+  (enter-mind ?npc)
+  (bind ?pio-owed (owes-player-line))
+  (exit-mind)
+  ?pio-owed)
 
 ; The most a talk seats: an NPC's hail to a man in a full one is turned down.
 (define-const k-talk-size-max 5)

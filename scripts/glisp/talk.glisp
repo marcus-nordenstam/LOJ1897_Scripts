@@ -1,0 +1,50 @@
+; talk.glisp - the player hails people and is hailed by them, and the two talk. The talk itself is ui/talk-page.glisp.
+
+(include "ui/talk-page.glisp")
+(include "ui/hailed.glisp")
+
+(declare-mc-func (can-hail ?thing entity) bool)
+(declare-mc-func (is-person ?thing entity) bool)
+(declare-mc-func (is-living ?man entity) bool)
+(declare-mc-func (engaged-here ?npc entity) bool)
+
+(define-data k-hail
+  (key "T")
+  (does "Talk")
+  (name-gap 6)
+  (name (text-look (font k-plain-font) (size 16) (shadow #000000E6)))
+  ; How many seconds the player waits for an answer.
+  (patience 60.0))
+
+; The key under the aim dot, red for one who cannot be hailed now, with the person's name under it.
+(define-func (draw-hail-hint ?middle vec2 ?who entity)
+  (draw-inked-key-hint ?middle k-hail.key k-hail.does (flip (can-hail ?who) k-own-ink k-key-hint.refused))
+  (label (person-name ?who) (+ ?middle (vec2 0 (+ (* 0.5 k-key-hint.height) k-hail.name-gap))) k-hail.name (align centre top)))
+
+(define-func (hail-person ?who entity)
+  (if (and (substantial ?who) (is-person ?who) (not (running talking)))
+    (then (if (and (can-hail ?who) (hail ?who)) (then (start talk-with ?who))))))
+
+; Whom the player waits for to come and talk. ESC gives up on them.
+(define-state awaited entity @nothing)
+
+(define-mode (awaiting)
+  (on-key ESC (set ?awaited @nothing))
+  (frame (if (unsubstantial ?awaited) (then (close)))))
+
+; From the hail, made or taken up, to the end of the talk.
+(define-sequence (talk-with ?who entity)
+  (one-at-a-time talking)
+  (set ?awaited ?who)
+  (open awaiting)
+  (bind ?joined @false)
+  (bind ?left k-hail.patience)
+  (while (and (substantial ?awaited) (not (and (engaged-here ?who) (player-free))))
+    (wait-for 0.1)
+    (bind ?left (- ?left 0.1))
+    (in-same-talk @self ?who): ?talks
+    (if (or (<= ?left 0) (not (is-living ?who)) (and ?joined (not ?talks))) (then (set ?awaited @nothing)))
+    (bind ?joined (or ?joined ?talks)))
+  (if (substantial ?awaited)
+    (then (set ?awaited @nothing) (wait-for (open talk-page ?who)))
+    (else (leave-talk ?who))))

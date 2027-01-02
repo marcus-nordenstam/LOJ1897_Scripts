@@ -1,0 +1,416 @@
+; talk-page.glisp - the player talks with somebody: what was said on the right, and the bar at the foot in which the player
+; types and the other's words appear.
+
+(include "widgets.glisp")
+(include "inventory.glisp")
+(include "subtitles.glisp")
+
+(declare-mc-func (in-same-talk ?participant entity ?partner entity) bool)
+(declare-mc-func (player-is-owed ?npc entity) bool)
+(declare-mc-func (thing-kind ?thing entity) symbol)
+
+(define-data k-talk-words
+  (unknown "Unknown person")
+  (player "YOU")
+  (between "  -  ")
+  (placeholder "You say...")
+  (unclear "I don't understand that phrasing.")
+  (points-at-nothing "Pick what you mean with Talk About an Item first.")
+  (owed " has something to tell you.")
+  (noted "Testimonial evidence added to the caseboard.")
+  (note-hint "Double-click to add as testimony")
+  (phrases "Show Common Phrases")
+  (show "Talk About an Item")
+  (unshow "Stop talking about the ")
+  (shown "this")
+  (bye "Bye..")
+  (phrases-title "Common Phrases"))
+
+(define-const k-phrases
+  ["Tell me what happened." "Where were you on.." "Who are you?" "What do you do for a living?" "Did you know the victim?"])
+
+; What was said.
+(define-data k-talk-log
+  (width 600)
+  (top 160)
+  (bar-gap 80)
+  (rounding 4)
+  (margin 28)
+  (line-padding 8)
+  (scroll-step 40)
+  (background #000000CC)
+  (hovered #FFFF003C)
+  (look (text-look (font k-plain-font) (size 23)))
+  (player-ink #EBE9E1)
+  (other-ink #9ABED6)
+  (noted-icon-size (vec2 16 22))
+  (noted-icon-inset 4)
+  (hint (text-look (font k-plain-font) (size 16) (color #D4C4A0)))
+  (hint-background #14120DE6)
+  (hint-padding 6)
+  (hint-offset (vec2 14 20)))
+
+(define-data k-toast
+  (seconds 3)
+  (refusal-seconds 2)
+  (padding 6)
+  (background #1A1A1ACC)
+  (look (text-look (font k-plain-font) (size 20) (color #FFFF00))))
+
+; The bar at the foot, in which the player types.
+(define-data k-talk-bar
+  (height 68)
+  (side-margin 80)
+  (bottom-margin 80)
+  (padding (vec2 28 14))
+  (rounding 6)
+  (typed-background #FFFFFFB0)
+  (said-background #000000B0)
+  ; The most of the bar the other's words take, from 0 to 1.
+  (said-width 0.3333)
+  (said (text-look (font k-plain-font) (size 40)))
+  (placeholder (text-look (font k-plain-font) (size 40) (color #808080) (slant 0.2)))
+  (entry (entry-look (text (text-look (font k-plain-font) (size 40) (color #000000))) (background #00000000) (border #00000000)
+                     (border-width 0) (padding 28) (selection #3366D959) (caret #000000)))
+  (button-gap 12)
+  (button-padding 20)
+  (picture-gap 6)
+  (picture-background #000000B0)
+  (picture-label (text-look (font k-plain-font) (size 15) (shadow #000000E0))))
+
+; The buttons in the bar, pale until the mouse is on them.
+(define-data k-talk-button
+  (idle (button-look (text (text-look (font k-plain-font) (size 21) (color #BFB398C0)))
+                     (fill #40393480) (hovered #40393480) (border #57575780) (border-width 1) (rounding 4)))
+  (lit (button-look (text (text-look (font k-plain-font) (size 21) (color #D4C4A0)))
+                    (fill #2B2417) (hovered #3D3321BF) (border #4A4A4A80) (border-width 1) (rounding 4)))
+  (idle-stop (button-look (text (text-look (font k-plain-font) (size 21) (color #D4B6B0C0)))
+                          (fill #76312E80) (hovered #76312E80) (border #6C45428C) (border-width 1) (rounding 4)))
+  (lit-stop (button-look (text (text-look (font k-plain-font) (size 21) (color #F0C8C0)))
+                         (fill #731712) (hovered #991F17CC) (border #66332E99) (border-width 1) (rounding 4))))
+
+(define-data k-phrase-list
+  (width 640)
+  (padding 24)
+  (title-gap 16)
+  (row-height 48)
+  (row-inset 16)
+  (rounding 4)
+  (dim #00000073)
+  (background #14120DF2)
+  (border #8C7354)
+  (row-hovered #FFFF003C)
+  (title (text-look (font k-plain-font) (size 28) (color #D4C4A0)))
+  (row (text-look (font k-plain-font) (size 24) (color #EBE9E1))))
+
+; How the camera and the light are while two talk.
+(define-data k-talk-view
+  ; From the player's eyes: how far the body stands before them, the least that is left, and how much of it the camera keeps.
+  (body-depth 1.0)
+  (least-gap 0.7)
+  (gap-share 0.79)
+  (blur 1.0)
+  (light-seconds 2.0))
+
+; A stop at the end of what is typed, or so many seconds without a key, is a pause in the player's words; after so many
+; the other no longer waits for more.
+(define-const k-stops ["," "." ";" ":" "?" "!"])
+(define-const k-typing-pause 0.6)
+(define-const k-typing-rest 0.9)
+
+(define-const k-line-bytes 200)
+(define-const k-most-lines 48)
+
+(define-record talk-line
+  (text (text 700) "")
+  (line symbol @nothing)
+  (asked (text k-line-bytes) "")
+  (is-player bool @false)
+  (is-noted bool @false))
+
+; What was said in the talk, oldest first.
+(define-state talk-lines (array talk-line k-most-lines) (when-full drop-oldest))
+
+(define-func (person-name ?who entity) text
+  (known-name ?who): ?name
+  (flip (empty ?name) k-talk-words.unknown ?name))
+
+; ---- a line of news at the foot of the log
+
+(define-state toast (text 200) "")
+(define-state toast-left float 0)
+(define-state toast-number int 0)
+
+(define-func (show-toast ?text text ?seconds float)
+  (set ?toast ?text)
+  (set ?toast-number (+ ?toast-number 1))
+  (start fade-toast ?toast-number ?seconds))
+
+(define-sequence (fade-toast ?number int ?seconds float)
+  (over ?seconds ?share (if (eq ?number ?toast-number) (then (set ?toast-left (- 1 ?share))))))
+
+; ---- the other listens while the player types
+
+(define-state has-typed bool @false)
+(define-state typed-a-stop bool @false)
+
+(define-func (note-typing ?line text)
+  (set ?has-typed @true)
+  (set ?typed-a-stop (exists k-stops '(ends-with ?line (late-bind ?item))))
+  (if (not (running heeding)) (then (start heed-typing))))
+
+(define-func (ends-with ?line text ?end text) bool
+  (and (not (empty ?line)) (eq ?line (concat (shortened ?line (- (count ?line) 1)) ?end))))
+
+(define-sequence (heed-typing)
+  (one-at-a-time heeding)
+  (while (and ?has-typed (substantial ?talk-partner))
+    (set ?has-typed @false)
+    (listens ?talk-partner (pause ?typed-a-stop))
+    (over k-typing-pause ?share (keep-listening))
+    (if (and (not ?has-typed) (substantial ?talk-partner))
+      (then (listens ?talk-partner (pause @true))
+            (over k-typing-rest ?share (keep-listening))))))
+
+(define-func (keep-listening)
+  (if (and (not ?has-typed) (substantial ?talk-partner)) (then (listens ?talk-partner))))
+
+; ---- the page
+
+(define-state talk-partner entity @nothing)
+; What "this" means in the player's words.
+(define-state shown-thing entity @nothing)
+
+(define-mode (talk-page ?who entity)
+  (group desk)
+  (over walkabout)
+  (state
+    (typed (text k-line-bytes) "")
+    (scrolled float 0)
+    (distance float 0)
+    (lists-phrases bool @false)
+    (has-picked bool @false))
+  (on-open (begin-talk))
+  (on-key ESC (if ?lists-phrases (then (set ?lists-phrases @false)) (else (take-leave ""))))
+  (on-key ENTER (submit))
+  (frame (show-talk)))
+
+(in-mode talk-page)
+
+(define-func (begin-talk)
+  (set ?talk-partner ?who)
+  (set ?shown-thing @nothing)
+  (set ?toast-left 0)
+  (clear ?talk-lines)
+  (- (place-of ?who) (place-of @self)): ?between
+  (set ?distance (length (vec2 ?between.x ?between.z))))
+
+(define-func (end-talk ?said text)
+  (leave-talk ?who (with ?said))
+  (set ?talk-partner @nothing)
+  (set ?subtitles-without @nothing)
+  (close))
+
+; Nobody is left while they still have something to tell the player.
+(define-func (take-leave ?said text)
+  (if (player-is-owed ?who)
+    (then (show-toast (concat (person-name ?who) k-talk-words.owed) k-toast.refusal-seconds))
+    (else (end-talk ?said))))
+
+(define-func (show-talk)
+  (free-mouse)
+  (close-in ?who (* k-talk-view.gap-share (max k-talk-view.least-gap (- ?distance k-talk-view.body-depth))))
+  (sharp-on ?who (blur k-talk-view.blur))
+  (light-up ?who (seconds k-talk-view.light-seconds))
+  (hear-lines)
+  (talk-bar-place): ?bar
+  (log-place ?bar): ?panel
+  (if ?is-picking
+    (then (set ?subtitles-without @nothing))
+    (else (set ?subtitles-without ?who)
+          (set ?subtitles-room (rect (vec2 0 0) (vec2 ?panel.at.x ?bar.at.y)))
+          (draw-log ?panel)
+          (draw-bar ?bar)
+          (if ?lists-phrases (then (draw-phrases)))))
+  (if (not (in-same-talk @self ?who)) (then (end-talk ""))))
+
+(define-func (talk-bar-place) rect
+  (canvas-rect): ?screen
+  (rect (vec2 k-talk-bar.side-margin (- ?screen.size.y k-talk-bar.bottom-margin k-talk-bar.height))
+        (vec2 (- ?screen.size.x (* 2 k-talk-bar.side-margin)) k-talk-bar.height)))
+
+(define-func (log-place ?bar rect) rect
+  (rect (vec2 (- (+ ?bar.at.x ?bar.size.x) k-talk-log.width) k-talk-log.top)
+        (vec2 k-talk-log.width (- ?bar.at.y k-talk-log.bar-gap k-talk-log.top))))
+
+; ---- what was said
+
+(define-func (add-line ?speaker text ?text text ?line symbol ?asked text ?is-player bool)
+  (push ?talk-lines (talk-line (text (shortened (concat ?speaker k-talk-words.between ?text) 700)) (line ?line) (asked ?asked) (is-player ?is-player)))
+  (set ?scrolled 0))
+
+(define-func (hear-lines)
+  (for-each ?heard (heard-lines)
+    (add-line (person-name ?heard.speaker) ?heard.text ?heard.line (flip ?heard.answers (latest-question) "") @false)))
+
+; What the player said last.
+(define-func (latest-question) text
+  (bind ?asked "")
+  (for-each ?said ?talk-lines (if ?said.is-player (then (bind ?asked ?said.asked))))
+  ?asked)
+
+(define-func (log-wrap) float (- k-talk-log.width (* 2 k-talk-log.margin)))
+
+(define-func (line-height ?line talk-line) float
+  (+ (text-size ?line.text k-talk-log.look (wrap (log-wrap))).y (* 2 k-talk-log.line-padding)))
+
+; The newest line lies lowest, and the wheel goes back to the older ones.
+(define-func (draw-log ?panel rect)
+  (quad ?panel (color k-talk-log.background) (rounding k-talk-log.rounding))
+  (box talk-log ?panel): ?panel-box
+  (bind ?wheel ?panel-box.wheel)
+  (bind ?height 0.0)
+  (- k-talk-log.margin k-talk-log.line-padding): ?inset
+  (flip (> ?toast-left 0) (+ (text-size ?toast k-toast.look).y (* 2 k-toast.padding)) 0.0): ?toast-height
+  (rect (+ ?panel.at (vec2 0 ?inset)) (- ?panel.size (vec2 0 (+ (* 2 ?inset) ?toast-height)))): ?room
+  (+ ?room.at.y ?room.size.y): ?bottom
+  (bind ?hints @false)
+  (clipped ?room
+    (for-each ?k (range (count ?talk-lines))
+      (- (count ?talk-lines) ?k 1): ?i
+      (nth ?i ?talk-lines): ?line
+      (line-height ?line): ?line-height
+      (bind ?height (+ ?height ?line-height))
+      (rect (vec2 ?room.at.x (- (+ ?bottom ?scrolled) ?height)) (vec2 ?room.size.x ?line-height)): ?place
+      (if (and (< ?place.at.y ?bottom) (> (+ ?place.at.y ?line-height) ?room.at.y))
+        (then
+          (box logged-line ?i ?place): ?box
+          (bind ?wheel (+ ?wheel ?box.wheel))
+          (and ?box.hovered (not ?line.is-player) (not ?line.is-noted)): ?can-note
+          (if ?can-note (then (bind ?hints @true)))
+          (if (and ?can-note (pressed double-click)) (then (note-down ?line)))
+          (draw-logged-line ?line ?place (or ?can-note ?line.is-noted))))))
+  (set ?scrolled (min (max 0 (- ?height ?room.size.y)) (max 0 (+ ?scrolled (* ?wheel k-talk-log.scroll-step)))))
+  (if (> ?toast-left 0) (then (draw-toast (rect (vec2 ?panel.at.x (- (+ ?panel.at.y ?panel.size.y) ?toast-height)) (vec2 ?panel.size.x ?toast-height)))))
+  (if ?hints (then (draw-note-hint ?panel-box.pointer))))
+
+(define-func (draw-logged-line ?line talk-line ?place rect ?is-lit bool)
+  (if ?is-lit (then (quad ?place (color k-talk-log.hovered))))
+  (if ?line.is-noted
+    (then (quad (rect (+ ?place.at k-talk-log.noted-icon-inset) k-talk-log.noted-icon-size)
+            (texture (bitmap "GUI/Cards/Card_TESTIMONY_BLANK.png")))))
+  (label ?line.text (+ ?place.at (vec2 k-talk-log.margin k-talk-log.line-padding)) k-talk-log.look (wrap (log-wrap))
+    (ink (flip ?line.is-player k-talk-log.player-ink k-talk-log.other-ink))))
+
+(define-func (note-down ?line talk-line)
+  (note-line ?line.line (asked ?line.asked))
+  (set ?line.is-noted @true)
+  (show-toast k-talk-words.noted k-toast.seconds))
+
+; It fades in the second half of its time.
+(define-func (draw-toast ?place rect)
+  (min 1 (* 2 ?toast-left)): ?strength
+  (quad ?place (color (mix #1A1A1A00 k-toast.background ?strength)))
+  (label ?toast (+ ?place.at (vec2 k-talk-log.margin k-toast.padding)) k-toast.look (ink (mix #FFFF0000 k-toast.look.color ?strength))))
+
+(define-func (draw-note-hint ?pointer vec2)
+  (+ (text-size k-talk-words.note-hint k-talk-log.hint) (* 2 k-talk-log.hint-padding)): ?size
+  (- (canvas-rect).size ?size): ?most
+  (+ ?pointer k-talk-log.hint-offset): ?at
+  (rect (vec2 (min ?at.x ?most.x) (min ?at.y ?most.y)) ?size): ?place
+  (quad ?place (color k-talk-log.hint-background) (rounding k-talk-log.rounding))
+  (label k-talk-words.note-hint (+ ?place.at k-talk-log.hint-padding) k-talk-log.hint))
+
+; ---- the bar
+
+(define-func (draw-bar ?bar rect)
+  (bind ?said "")
+  (for-each ?spoken (spoken-lines) (if (eq ?spoken.speaker ?who) (then (bind ?said ?spoken.said))))
+  (if (empty ?said) (then (draw-typing ?bar)) (else (draw-said ?bar ?said)))
+  (if (substantial ?shown-thing) (then (draw-shown-thing ?bar))))
+
+; What the other says now, the newest word always in view.
+(define-func (draw-said ?bar rect ?said text)
+  (- (* ?bar.size.x k-talk-bar.said-width) (* 2 k-talk-bar.padding.x)): ?most
+  (min ?most (text-size ?said k-talk-bar.said).x): ?width
+  (rect (vec2 (- (middle-of ?bar).x (* 0.5 ?width)) ?bar.at.y) (vec2 ?width ?bar.size.y)): ?room
+  (quad (rect (- ?room.at (vec2 k-talk-bar.padding.x 0)) (+ ?room.size (vec2 (* 2 k-talk-bar.padding.x) 0)))
+    (color k-talk-bar.said-background) (rounding k-talk-bar.rounding))
+  (clipped ?room
+    (label ?said (+ ?room.at (vec2 ?width (* 0.5 ?room.size.y))) k-talk-bar.said (align right middle))))
+
+(define-func (draw-typing ?bar rect)
+  (quad ?bar (color k-talk-bar.typed-background) (rounding k-talk-bar.rounding))
+  (text-entry talk-entry ?bar ?typed k-talk-bar.entry (most k-line-bytes)): ?now
+  (if (neq ?now ?typed)
+    (then (set ?typed ?now)
+          (set ?has-picked @false)
+          (if (not (empty ?typed)) (then (note-typing ?typed)))))
+  (if (and ?has-picked (pressed double-click)) (then (set ?has-picked @false) (submit)))
+  (if (not (entry-focused talk-entry)) (then (focus-entry talk-entry (choose-all @false))))
+  (if (empty ?typed) (then (draw-prompts ?bar))))
+
+; While nothing is typed the bar offers what else can be done.
+(define-func (draw-prompts ?bar rect)
+  (+ ?bar.at (vec2 k-talk-bar.padding.x (* 0.5 ?bar.size.y))): ?at
+  (label k-talk-words.placeholder ?at k-talk-bar.placeholder (align left middle))
+  (+ ?at.x (text-size k-talk-words.placeholder k-talk-bar.placeholder).x k-talk-bar.button-gap): ?phrases-x
+  (+ ?phrases-x (prompt-width k-talk-words.phrases) k-talk-bar.button-gap): ?show-x
+  (flip (substantial ?shown-thing) (concat k-talk-words.unshow (say (thing-kind ?shown-thing))) k-talk-words.show): ?show-text
+  (+ ?show-x (prompt-width ?show-text) k-talk-bar.button-gap): ?bye-x
+  (if (prompt phrases-prompt ?bar ?phrases-x k-talk-words.phrases @false) (then (set ?lists-phrases @true)))
+  (if (prompt show-prompt ?bar ?show-x ?show-text (substantial ?shown-thing))
+    (then (if (substantial ?shown-thing) (then (set ?shown-thing @nothing)) (else (start pick-what-is-meant)))))
+  (if (prompt bye-prompt ?bar ?bye-x k-talk-words.bye @false) (then (take-leave ""))))
+
+(define-func (prompt-width ?text text) float
+  (+ (text-size ?text k-talk-button.lit.text).x (* 2 k-talk-bar.button-padding)))
+
+(define-func (prompt ?name word ?bar rect ?x float ?text text ?stops bool) bool
+  (rect (vec2 ?x (+ ?bar.at.y k-talk-bar.padding.y)) (vec2 (prompt-width ?text) (- ?bar.size.y (* 2 k-talk-bar.padding.y)))): ?place
+  (button ?name ?place ?text
+    (flip (box-hovered ?name) (flip ?stops k-talk-button.lit-stop k-talk-button.lit)
+                              (flip ?stops k-talk-button.idle-stop k-talk-button.idle))))
+
+(define-sequence (pick-what-is-meant)
+  (wait-for (open pick-carried)): ?thing
+  (if (substantial ?thing) (then (set ?shown-thing ?thing))))
+
+(define-func (draw-shown-thing ?bar rect)
+  (rect (- ?bar.at (vec2 (+ ?bar.size.y k-talk-bar.picture-gap) 0)) (vec2 ?bar.size.y ?bar.size.y)): ?place
+  (quad ?place (color k-talk-bar.picture-background) (rounding k-talk-bar.rounding))
+  (things-picture ?place.size
+    [(laid-thing (entity ?shown-thing) (at (vec2 0 0)) (size ?place.size) (turn (flip (lies-flat ?shown-thing) k-flat-turn k-side-turn)))]): ?picture
+  (if (substantial ?picture) (then (quad ?place (texture ?picture) (linear @true))))
+  (label k-talk-words.shown (+ ?place.at (vec2 (* 0.5 ?place.size.x) (- ?place.size.y 3))) k-talk-bar.picture-label (align centre bottom)))
+
+(define-func (submit)
+  (if (not (empty ?typed))
+    (then (if (is-leave-taking ?who ?typed) (then (take-leave ?typed)) (else (say-line))))))
+
+(define-func (say-line)
+  (tell ?who ?typed (showing ?shown-thing)): ?told
+  (if (eq ?told said)
+    (then (add-line k-talk-words.player ?typed @nothing ?typed @true)
+          (set ?typed ""))
+    (else (show-toast (flip (eq ?told points-at-nothing) k-talk-words.points-at-nothing k-talk-words.unclear) k-toast.refusal-seconds))))
+
+; ---- the common phrases: a click puts one in the bar, a double click says it
+
+(define-func (draw-phrases)
+  (canvas-rect): ?screen
+  (box phrases-dim ?screen): ?outside
+  (quad ?screen (color k-phrase-list.dim))
+  (+ (text-size k-talk-words.phrases-title k-phrase-list.title).y k-phrase-list.title-gap): ?title-height
+  (vec2 k-phrase-list.width (+ (* 2 k-phrase-list.padding) ?title-height (* (count k-phrases) k-phrase-list.row-height))): ?size
+  (rect (- (middle-of ?screen) (* 0.5 ?size)) ?size): ?window
+  (draw-framed ?window k-phrase-list.background k-phrase-list.border 1 k-phrase-list.rounding)
+  (label k-talk-words.phrases-title (vec2 (middle-of ?window).x (+ ?window.at.y k-phrase-list.padding)) k-phrase-list.title (align centre top))
+  (for-each ?i (range (count k-phrases))
+    (rect (+ ?window.at (vec2 k-phrase-list.padding (+ k-phrase-list.padding ?title-height (* ?i k-phrase-list.row-height))))
+          (vec2 (- k-phrase-list.width (* 2 k-phrase-list.padding)) k-phrase-list.row-height)): ?row
+    (box phrase-row ?i ?row): ?box
+    (if ?box.hovered (then (quad ?row (color k-phrase-list.row-hovered))))
+    (label (nth ?i k-phrases) (+ ?row.at (vec2 k-phrase-list.row-inset (* 0.5 ?row.size.y))) k-phrase-list.row (align left middle))
+    (if ?box.pressed (then (set ?typed (nth ?i k-phrases)) (set ?has-picked @true) (set ?lists-phrases @false))))
+  (if ?outside.pressed (then (set ?lists-phrases @false))))

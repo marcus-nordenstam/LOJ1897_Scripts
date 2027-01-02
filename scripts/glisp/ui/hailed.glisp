@@ -1,0 +1,55 @@
+; hailed.glisp - somebody hails the player, who takes it up or not.
+
+(include "widgets.glisp")
+
+(declare-mc-func (player-hailer) entity)
+
+(define-data k-hailed
+  (says " hails you")
+  (title (text-look (font k-plain-font) (size 40) (color #F0E6CC) (shadow #000000C8)))
+  (accept-text "ACCEPT")
+  (decline-text "DECLINE")
+  (accept (button-look (text (text-look (font k-plain-font) (size 32) (color #F4FFF0)))
+                       (fill #1A6B29F2) (hovered #249438) (border #4A4A4A) (border-width 1)))
+  (decline (button-look (text (text-look (font k-plain-font) (size 32) (color #FFF0EE)))
+                        (fill #801A17F2) (hovered #AD241F) (border #4A4A4A) (border-width 1)))
+  (button-size (vec2 240 72))
+  (button-gap 48)
+  ; How far down the screen the buttons begin, from 0 to 1.
+  (down 0.55))
+
+; Who was turned down is not shown again until they have stopped hailing.
+(define-state turned-down entity @nothing)
+
+(define-mode (hail-watch)
+  (frame (if (world-stands) (then (watch-for-hails)))))
+
+(define-func (watch-for-hails)
+  (player-hailer): ?who
+  (if (unsubstantial ?who) (then (set ?turned-down @nothing)))
+  (if (and (substantial ?who) (neq ?who ?turned-down) (player-free) (not (running talking)))
+    (then (open hailed ?who))))
+
+(define-mode (hailed ?who entity)
+  (group desk)
+  (over walkabout)
+  (frame (draw-hailed ?who)))
+
+(in-mode hailed)
+
+(define-func (draw-hailed ?hailer entity)
+  (free-mouse)
+  (canvas-rect): ?screen
+  (+ ?screen.at (vec2 (* 0.5 ?screen.size.x) (* k-hailed.down ?screen.size.y))): ?middle
+  (label (concat (person-name ?hailer) k-hailed.says) (- ?middle (vec2 0 k-hailed.button-size.y)) k-hailed.title (align centre bottom))
+  (rect (- ?middle (vec2 (+ k-hailed.button-size.x (* 0.5 k-hailed.button-gap)) 0)) k-hailed.button-size): ?left
+  (rect (+ ?middle (vec2 (* 0.5 k-hailed.button-gap) 0)) k-hailed.button-size): ?right
+  (if (button accept-hail ?left k-hailed.accept-text k-hailed.accept) (then (answer ?hailer @true)))
+  (if (button decline-hail ?right k-hailed.decline-text k-hailed.decline) (then (answer ?hailer @false)))
+  (if (neq (player-hailer) ?hailer) (then (close))))
+
+(define-func (answer ?hailer entity ?takes-up bool)
+  (if ?takes-up
+    (then (if (take-up-hail ?hailer) (then (start talk-with ?hailer))))
+    (else (turn-down-hail ?hailer) (set ?turned-down ?hailer)))
+  (close))

@@ -1,0 +1,45 @@
+; subtitles.glisp - what people near the player say, written on the screen as they say it, each line under its speaker.
+
+(include "widgets.glisp")
+
+(define-data k-subtitles
+  (look (text-look (font k-plain-font) (size 40)))
+  (background #000000B0)
+  (rounding 6)
+  (padding (vec2 28 14))
+  (most-width 1000)
+  (side-margin 40)
+  (bottom-margin 80)
+  (line-gap 10))
+
+; The mode talk-page shows what the partner says itself, and keeps the rest clear of its panel.
+(define-state subtitles-without entity @nothing)
+(define-state subtitles-room rect (rect (vec2 0 0) (vec2 0 0)))
+
+(define-func (room-for-subtitles) rect
+  (flip (substantial ?subtitles-without) ?subtitles-room (canvas-rect)))
+
+(define-mode (subtitles)
+  (frame
+    (if (and (world-stands) (>= (setting subtitles) 0.5)) (then (draw-subtitles (room-for-subtitles))))))
+
+; The newest line lies lowest.
+(define-func (draw-subtitles ?room rect)
+  (spoken-lines): ?lines
+  (bind ?bottom (- (+ ?room.at.y ?room.size.y) k-subtitles.bottom-margin))
+  (for-each ?i (range (count ?lines))
+    (nth (- (count ?lines) ?i 1) ?lines): ?line
+    (if (and (neq ?line.speaker ?subtitles-without) (not (empty ?line.said)))
+      (then (bind ?bottom (- (draw-subtitle ?line ?room ?bottom) k-subtitles.line-gap))))))
+
+; Gives the upper edge of its box.
+(define-func (draw-subtitle ?line spoken-line ?room rect ?bottom float) float
+  (- (min k-subtitles.most-width (- ?room.size.x (* 2 k-subtitles.side-margin))) (* 2 k-subtitles.padding.x)): ?wrap
+  (text-size ?line.text k-subtitles.look (wrap ?wrap)): ?text-size
+  (+ ?text-size (* 2 k-subtitles.padding)): ?size
+  (+ (* 0.5 ?size.x) k-subtitles.side-margin): ?from-edge
+  (min (- (+ ?room.at.x ?room.size.x) ?from-edge) (max (+ ?room.at.x ?from-edge) (screen-place ?line.speaker).at.x)): ?x
+  (rect (vec2 (- ?x (* 0.5 ?size.x)) (- ?bottom ?size.y)) ?size): ?place
+  (quad ?place (color k-subtitles.background) (rounding k-subtitles.rounding))
+  (label ?line.text (middle-of ?place) k-subtitles.look (align centre middle) (wrap ?wrap) (share ?line.share))
+  ?place.at.y)

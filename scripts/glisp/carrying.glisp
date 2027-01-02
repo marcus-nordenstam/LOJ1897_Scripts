@@ -1,0 +1,39 @@
+; carrying.glisp - the player puts what they carry in a hand, away again, and takes things along, by the acts anyone
+; would do it with. Which act comes next is .mc's to say (funcs/presentation.mc).
+
+(declare-mc-func (carry-hand ?thing entity) entity)
+(declare-mc-func (carry-arm-act ?thing entity) symbol)
+(declare-mc-func (equip-act ?thing entity) symbol)
+(declare-mc-func (equip-target ?thing entity) entity)
+(declare-mc-func (equip-aux ?thing entity) entity)
+(declare-mc-func (unequip-act ?thing entity) symbol)
+
+(define-func (is-in-hand ?thing entity) bool (substantial (carry-hand ?thing)))
+
+; The arm that holds a thing out sinks, before anything else is done with the thing.
+(define-func (let-down ?thing entity)
+  (if (is-in-hand ?thing) (then (stop-act (carry-arm-act ?thing) (carry-hand ?thing)))))
+
+(define-sequence (into-hand ?thing entity)
+  (while (neq (equip-act ?thing) (carry-arm-act ?thing))
+    (let-down (equip-target ?thing))
+    (wait-act (equip-act ?thing) (equip-target ?thing) (equip-aux ?thing))))
+
+; Into a hand, and held out. What the hand held is put away first.
+(define-sequence (equip ?thing entity)
+  (one-at-a-time carrying)
+  (wait-for (into-hand ?thing))
+  (start-act (carry-arm-act ?thing) (carry-hand ?thing)))
+
+; Out of the hand, stowed about the player.
+(define-sequence (unequip ?thing entity)
+  (one-at-a-time carrying)
+  (unequip-act ?thing): ?act
+  (let-down ?thing)
+  (wait-act ?act ?thing))
+
+; Something that lies about is taken into a hand and stowed.
+(define-sequence (take ?thing entity)
+  (one-at-a-time carrying)
+  (wait-for (into-hand ?thing))
+  (wait-act (unequip-act ?thing) ?thing))

@@ -1,0 +1,127 @@
+; item-grid.glisp - a panel with a cell for each thing, its picture and its name, and what can be done with the one
+; under the mouse.
+
+(include "widgets.glisp")
+(include "key-hints.glisp")
+
+(define-const k-most-grid-cells 16)
+
+(define-record grid-look
+  (title text "")
+  (columns int 3)
+  (rows int 3)
+  (background color #000000D0)
+  (rounding float 6)
+  (padding float 28)
+  (title-look text-look (text-look (font k-plain-font) (size 28) (color #D4C4A0) (shadow #000000CC)))
+  (title-gap float 18)
+  (cell-size float 140)
+  (cell-gap float 12)
+  (cell color #2C241680)
+  (filled-cell color #4A3C28)
+  (hovered-cell color #5E4D34)
+  (marked-cell color #806840)
+  (cell-rounding float 4)
+  (cell-padding float 10)
+  (name-look text-look (text-look (font k-plain-font) (size 20) (color #D4C4A0) (shadow #000000E6)))
+  (name-height float 24)
+  (picture-fill float 0.85)
+  (light vec2 (vec2 -0.6 0.7))
+  (light-color color #FFF2E0)
+  (light-power float 15)
+  (action-gap float 6)
+  (hints-gap float 20))
+
+; One thing in a grid. Turn is how it is seen: unturned from its front.
+(define-record grid-cell
+  (entity entity)
+  (name (text 64) "")
+  (marked bool @false)
+  (turn quat (turned-by 0 0 0)))
+
+; What a key does with the thing under the mouse. One that is refused is shown so.
+(define-record cell-action
+  (key text)
+  (does text)
+  (refused bool @false))
+
+(define-func (grid-capacity ?look grid-look) int (min k-most-grid-cells (* ?look.columns ?look.rows)))
+
+(define-func (grid-size ?look grid-look) vec2
+  (- (* (vec2 ?look.columns ?look.rows) (+ ?look.cell-size ?look.cell-gap)) ?look.cell-gap))
+
+; The place of a cell from the grid's corner.
+(define-func (cell-place ?look grid-look ?i int) rect
+  (rect (* (vec2 (mod ?i ?look.columns) (div ?i ?look.columns)) (+ ?look.cell-size ?look.cell-gap))
+        (vec2 ?look.cell-size ?look.cell-size)))
+
+; The part of a cell its picture has, above the name.
+(define-func (picture-place ?look grid-look ?i int) rect
+  (cell-place ?look ?i): ?cell
+  (- ?look.cell-size (* 2 ?look.cell-padding)): ?side
+  (rect (+ ?cell.at ?look.cell-padding) (vec2 ?side (- ?side ?look.name-height ?look.cell-padding))))
+
+(define-func (moved ?where rect ?by vec2) rect (rect (+ ?where.at ?by) ?where.size))
+
+(define-func (grid-frame ?look grid-look ?hints (array key-hint)) rect
+  (text-size ?look.title ?look.title-look): ?title
+  (grid-size ?look): ?grid
+  (+ (vec2 (max ?title.x ?grid.x (key-row-width ?hints))
+           (+ ?title.y ?look.title-gap ?grid.y ?look.hints-gap k-key-hint.height))
+     (* 2 ?look.padding)): ?size
+  (rect (- (middle-of (canvas-rect)) (* 0.5 ?size)) ?size))
+
+(define-func (grid-corner ?look grid-look ?frame rect) vec2
+  (vec2 (- (middle-of ?frame).x (* 0.5 (grid-size ?look).x))
+        (+ ?frame.at.y ?look.padding (text-size ?look.title ?look.title-look).y ?look.title-gap)))
+
+(define-func (draw-pictures ?look grid-look ?corner vec2 ?cells (array grid-cell))
+  (array laid-thing k-most-grid-cells): ?things
+  (for-each ?i (range (min (count ?cells) (grid-capacity ?look)))
+    (nth ?i ?cells): ?cell
+    (picture-place ?look ?i): ?place
+    (* ?look.picture-fill ?place.size): ?size
+    (push ?things (laid-thing (entity ?cell.entity) (at (- (middle-of ?place) (* 0.5 ?size))) (size ?size) (turn ?cell.turn))))
+  (grid-size ?look): ?size
+  (things-picture ?size ?things (light ?look.light) (light-color ?look.light-color) (light-power ?look.light-power)): ?picture
+  (if (substantial ?picture) (then (quad (rect ?corner ?size) (texture ?picture) (linear @true)))))
+
+; What can be done with the thing of a cell, its keys one under the other over the picture.
+(define-func (draw-cell-actions ?look grid-look ?picture rect ?actions (array cell-action))
+  (+ k-key-hint.height ?look.action-gap): ?pitch
+  (- (middle-of ?picture) (vec2 0 (* 0.5 ?pitch (- (float (count ?actions)) 1)))): ?first
+  (for-each ?i (range (count ?actions))
+    (nth ?i ?actions): ?action
+    (draw-inked-key-hint (+ ?first (vec2 0 (* ?i ?pitch))) ?action.key ?action.does
+      (flip ?action.refused k-key-hint.refused k-own-ink))))
+
+; The whole panel, in the middle of the screen, with the hints under the grid. ?actions-of tells what can be done with a
+; cell. Gives the cell under the mouse, -1 for none. Only one grid can be drawn at a time, as there is one picture of
+; things a frame.
+(define-func (item-grid ?name word ?look grid-look ?cells (array grid-cell) ?hints (array key-hint)
+                        ?actions-of (form (?cell grid-cell) (array cell-action))) int
+  (grid-frame ?look ?hints): ?frame
+  (grid-corner ?look ?frame): ?corner
+  (bind ?over -1)
+  (quad ?frame (color ?look.background) (rounding ?look.rounding))
+  (label ?look.title (vec2 (middle-of ?frame).x (+ ?frame.at.y ?look.padding)) ?look.title-look (align centre top))
+  (for-each ?i (range (grid-capacity ?look))
+    (moved (cell-place ?look ?i) ?corner): ?place
+    (box ?name ?i ?place): ?box
+    (< ?i (count ?cells)): ?filled
+    (if (and ?filled ?box.hovered) (then (bind ?over ?i)))
+    (quad ?place (rounding ?look.cell-rounding)
+      (color (cond (case (not ?filled) ?look.cell)
+                   (case (nth ?i ?cells).marked ?look.marked-cell)
+                   (case ?box.hovered ?look.hovered-cell)
+                   (else ?look.filled-cell)))))
+  (draw-pictures ?look ?corner ?cells)
+  (if (>= ?over 0)
+    (then (draw-cell-actions ?look (moved (picture-place ?look ?over) ?corner) (run ?actions-of (nth ?over ?cells)))))
+  (- ?look.cell-size (* 2 ?look.cell-padding)): ?wrap
+  (for-each ?i (range (min (count ?cells) (grid-capacity ?look)))
+    (moved (cell-place ?look ?i) ?corner): ?place
+    (label (nth ?i ?cells).name (vec2 (middle-of ?place).x (- (+ ?place.at.y ?place.size.y) ?look.cell-padding))
+      ?look.name-look (align centre bottom) (wrap ?wrap)))
+  (draw-key-row (vec2 (middle-of ?frame).x (- (+ ?frame.at.y ?frame.size.y) ?look.padding (* 0.5 k-key-hint.height))) ?hints)
+  ?over)

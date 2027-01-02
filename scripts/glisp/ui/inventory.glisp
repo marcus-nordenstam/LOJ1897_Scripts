@@ -1,0 +1,90 @@
+; inventory.glisp - what the player carries, stowed or in a hand, each thing in a cell of a grid: to put it in a hand and
+; away again, look at it closely, or pick one.
+
+(include "item-grid.glisp")
+(include "../carrying.glisp")
+
+(declare-mc-func (carried-next ?after entity) entity)
+(declare-mc-func (lies-flat ?thing entity) bool)
+
+(define-data k-inventory
+  (grid (grid-look (title "Inventory")))
+  (equip "Equip")
+  (unequip "Unequip")
+  (examine "Examine")
+  (file "To evidence")
+  (pick "Talk about")
+  (close "Close"))
+
+; How a thing is turned to be seen: from its side, or from above when it lies flat.
+(define-const k-side-turn (turned-by 0 90 0))
+(define-const k-flat-turn (turned-by 90 0 180))
+
+; A thing keeps its cell for as long as it is carried.
+(define-state carried (array grid-cell k-most-grid-cells))
+
+(define-func (read-carried)
+  (array entity 64): ?found
+  (append ?found (chain '(carried-next (late-bind ?last))))
+  (keep ?carried '(has ?found (late-bind ?item).entity))
+  (for-each ?thing ?found
+    (if (and (< (count ?carried) k-most-grid-cells) (not (exists ?carried '(eq (late-bind ?item).entity ?thing))))
+      (then (push ?carried (grid-cell (entity ?thing) (name (shortened (capitalized (say ?thing)) 64))
+                                      (turn (flip (lies-flat ?thing) k-flat-turn k-side-turn)))))))
+  (for-each ?cell ?carried (set ?cell.marked (is-in-hand ?cell.entity))))
+
+(define-func (can-file ?cell grid-cell) bool
+  (and (not ?cell.marked) (not (running carrying)) (offers file-evidence ?cell.entity)))
+
+(define-func (carried-actions ?cell grid-cell) (array cell-action)
+  (array cell-action 3): ?actions
+  (push ?actions (cell-action "Q" (flip ?cell.marked k-inventory.unequip k-inventory.equip) (running carrying)))
+  (if (offers examine ?cell.entity) (then (push ?actions (cell-action "E" k-inventory.examine))))
+  (if (offers file-evidence ?cell.entity) (then (push ?actions (cell-action "F" k-inventory.file (not (can-file ?cell))))))
+  ?actions)
+
+(define-mode (inventory)
+  (group desk)
+  (over walkabout)
+  (on-key ESC (close))
+  (on-key I (close))
+  (frame (draw-inventory)))
+
+(in-mode inventory)
+
+(define-func (draw-inventory)
+  (free-mouse)
+  (read-carried)
+  (item-grid carried-cell k-inventory.grid ?carried [(key-hint "I" k-inventory.close)] '(carried-actions (late-bind ?cell))): ?over
+  (if (>= ?over 0) (then (use-cell (nth ?over ?carried)))))
+
+(define-func (use-cell ?cell grid-cell)
+  (cond (case (and (pressed Q) (not (running carrying)))
+              (if ?cell.marked (then (start unequip ?cell.entity)) (else (start equip ?cell.entity))))
+        (case (and (pressed E) (offers examine ?cell.entity)) (run-built-in examine ?cell.entity) (close))
+        (case (and (pressed F) (can-file ?cell)) (run-built-in file-evidence ?cell.entity))))
+
+; The same grid to pick one thing from: a double click gives it, ESC nothing.
+(define-state is-picking bool @false)
+
+(define-mode (pick-carried)
+  (gives entity)
+  (over walkabout)
+  (on-open (set ?is-picking @true))
+  (on-key ESC (end-pick @nothing))
+  (frame (draw-pick)))
+
+(in-mode pick-carried)
+
+(define-func (end-pick ?thing entity)
+  (set ?is-picking @false)
+  (close ?thing))
+
+(define-func (draw-pick)
+  (free-mouse)
+  (read-carried)
+  (item-grid picked-cell k-inventory.grid ?carried [(key-hint "ESC" k-inventory.close)] '(pick-actions (late-bind ?cell))): ?over
+  (if (and (>= ?over 0) (pressed double-click)) (then (end-pick (nth ?over ?carried).entity))))
+
+(define-func (pick-actions ?cell grid-cell) (array cell-action)
+  [(cell-action "Double-click" k-inventory.pick)])
